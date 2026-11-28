@@ -569,3 +569,12 @@ wording instead.
   - Fixing it touches `sim/core`, so every build goes stale (probe, then re-sim what moves).
   - Then try an MCP swap on Ret Shock (`paladin__level_60_shock_ret`) and Ret twist.
   - Source: Grayston's `shock_mcp_sor_2.siml`.
+- [ ] 2026-11-28 — Record server pushes 114403–114448 (Nov 25–26, build 71139) in orchestration/update_ledger.md: no ledger row or TASKS item names them except 114402 and 114415 (the daily update found them on wago.tools/hotfixes, product wowf, regions 91 and 93) [source: foreverchanges]
+  - 114405 Genesis 1223081: SpellEffect 1210794 EffectSpellClassMask_0 2228818 → 2228946 (+Tranquility 740), SpellEffect 1291838 mask_0 0 → 4194304 (+Hurricane 16914). In PR #141.
+  - 114407 Don Julio's Band 19325 and Don Rodrigo's Band 21563: new ItemLimitCategory 722 "Band of Don" (Quantity 1), LimitCategory 0 → 722 and MaxCount 1 → 0 on both; 21563 AllowableClass −1136 → −1 (every class). See the next item.
+  - 114440: new Arcanoweave Cloak 272411 (ilvl 65, req 60, StatPercentEditor 7619/4762/4000, bonusStat 45/31/5), only in the db_inputs scrapes, not in the gear DB; QualityModifier → 0 on 8198, 12610, 12611, 12613, 12614, 15053 (no stat change); Well Fed 1319310 SpellEffect 1353206 EffectAura 465 → 674.
+  - Not modelled or no numeric effect: 114406 The Quick and the Dead masks, 114433 Feral Charge (Cat) Attributes_1, 114420 Summon Hawk SummonProperties flags, 114410 recipe reagents, 114404/114411 Bonding, 114435 NPC spells, 114437 Alterac Valley buffs.
+- [ ] 2026-11-28 — Model the "Band of Don" unique-equip category (server push 114407): Don Julio's Band 19325 and Don Rodrigo's Band 21563 can't be worn together, and 21563 is now open to every class [source: foreverchanges]
+  - The item DB's `unique` comes from Wowhead tooltips (tools/database/wowhead_tooltips.go:469), so the BiS finder could pair 19325 with 21563. No gear set wears both today; caster BiS lists (ui/mage/bis, ui/warlock/bis, ui/shadow_priest/bis) rank both.
+  - 21563's class allowlist comes from wago ItemSparse (tools/database/gen_db/main.go:422) and the push is server-only, so regenerating from 71139 keeps −1136 until a client build carries it.
+  - Check the Arcanoweave Cloak 272411 (same push) once Wowhead or foreverchanges shows its stats; add it to ForeverItems if a sim spec wants it.
