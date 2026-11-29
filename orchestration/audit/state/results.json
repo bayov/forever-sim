@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "196ad75980739a4027431bad00650dbe7e66022a"
+  "master": "01403bf3fc4dfc8c921900ac29b5f2dd986b6aae"
  },
  "last_pass_at": "2026-11-27T13:00:00Z",
  "pass": 115,
  "result": "quiet",
  "note": "pass 115: only ui/tank_warrior/presets.ts changed (leveling plan comment and tooltip text); no sim, request, mksettings or database change; shared run unchanged (max 1.5 vs published).",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-11-29T00:44:36Z",
+ "checked_at": "2026-11-29T06:44:31Z",
  "baseline": "0facd9428"
 }
