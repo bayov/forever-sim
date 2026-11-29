@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "02d9457871f246c73a7e307ed4973162680e9025"
+  "master": "7f14653723e5bece12515b230cb1f80c8f4b5bad"
  },
  "last_pass_at": "2026-11-27T18:49:09Z",
  "pass": 38,
@@ -8,5 +8,5 @@
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
  "note": "Pass 38, master 4a6dad5c2. Only the warrior leveling Prot plan (talent order without Defiance) and its presets.ts comment/tooltip changed; leveling only. No sims; pass-35 baseline stands.",
- "checked_at": "2026-11-29T12:44:27Z"
+ "checked_at": "2026-11-29T18:45:02Z"
 }
