@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "7f14653723e5bece12515b230cb1f80c8f4b5bad"
+  "master": "6903d105642b1b6d0c929adedcb70334d1739043"
  },
- "last_pass_at": "2026-11-26T18:50:32Z",
- "pass": 37,
+ "last_pass_at": "2026-11-30T00:50:00Z",
+ "pass": 38,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-11-29T18:45:02Z",
+ "checked_at": "2026-11-30T00:48:49Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -23,5 +23,5 @@
    "date": "2026-11-25T23:25:08Z"
   }
  },
- "note": "Racial lines pinned by racials_apl_test.go; Eureka! scope item stays open."
+ "note": "Pass 38: forum JSON rate-limited (all three threads), dev_notes_seen not advanced; re-read Blizzard posts since 2026-11-25T23:25 next pass. Eureka! scope item stays open."
 }

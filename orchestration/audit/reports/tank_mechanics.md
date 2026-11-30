@@ -1,24 +1,21 @@
-# tank_mechanics pass 37 (2026-11-26, master f9fa79917)
+# tank_mechanics pass 38 (2026-11-30, master 6903d1056)
 
-Gate: 15 watched files changed since pass 36 (2af970d74). Client build still 1.60.1.71139 (wago.py latest);
-Blizzard posts not re-read, the state's check was 13:01 today.
+Why due: periodic outside-source check (78 h since pass 37). No watched files changed since pass 37
+(7f1465372): the one commit, 6903d1056, touches only `orchestration/audit/state/client_update.json`.
 
-## What changed
+## Get current
 
-| File | Commit | Change | Verdict | Tier |
-|---|---|---|---|---|
-| sim/druid/bear_attacks.go | 95962a7d3 | Lacerate hit 10% weapon x min(stacks before + 1, 5) x Rend and Tear | right (finding 20261125-1, already resolved); the hit rolls first, a miss refunds 80% and adds no stack; TestLacerate pins it | 1.5 (wowsims/forever EV-0040, in-game) |
-| sim/shaman/water_shield.go, items.go | 7de8438a6 | Totem of Sustaining (23200) gives Water Shield 4 globes | right: 28856 effect 6 aura 107 misc 4 (SPELLMOD charges) points 1, mask word 1 0x20 = 408510's class mask; 408510 ProcCharges 3 | 1 (client 71139) |
-| tools/tankbench/req/*.json (12) | many | Phase 0 gear, Warden races (Troll / Tauren), paladin consumables, trinket casts, bear APL knobs | no mechanic change; bear Balanced and Max threat drop Demoralizing Roar (paired +46 / +144, TestForeverBear pins Balanced) as a scored choice under the own-debuff ruling | - |
-
-## Notes
-
-- Totem of Sustaining: no tank request or tank gear set wears it, and the Warden casts no Water Shield, so no
-  tank score moves. No test pins the 4th globe (Enhancement's shields_test.go covers own-crit globes only); that is
-  the DPS mechanics pass's scope.
-- Open findings unchanged: 20261124-4 (Stoneform autocast), 20261124-3 (racial tests), 20261117-1, 20261108-1,
-  20261107-1.
+| Source | Result |
+|---|---|
+| Client build (`wago.py latest --probe 300`) | 1.60.1.71139, unchanged since pass 37; no verdict reopens |
+| `orchestration/update_ledger.md`, TASKS.md since 7f1465372 | no changes; no merged forever-update PRs |
+| Blizzard forums (2360696 dev notes, 2403040 hotfixes, 2404092 class tuning) | blocked: every `.json?print=true` fetch returned "performed this action too many times" (3 tries, 45 s apart); news.blizzard.com renders client side. `dev_notes_seen` left at hotfixes post 16 (2026-11-25T23:25) |
+| client_update pass 18 (2026-11-26) | Nov 25 hotfixes are Balance, pet and hawk crit, server side: no tank mechanic |
 
 ## Result
 
-Quiet: no new findings.
+Quiet: no new findings, no code to re-read. Open findings unchanged: 20261124-4 (Stoneform autocast),
+20261124-3 (racial tests), 20261117-1 (Unbridled Wrath and Sunder, user ruling), 20261108-1, 20261107-1.
+
+Open item for pass 39: read the three Blizzard threads for blue posts created or edited after
+2026-11-25T23:25 before anything else.
