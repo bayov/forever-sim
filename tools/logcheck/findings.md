@@ -23,7 +23,8 @@ sections 2 and 6 have the format).
 - **Nov 26 update, level 63**: `112626_185144` `19:27:04` (Vanndar Stormpike, level 63, 49s). Vanndar had Curse of the Elements, Curse of Recklessness, Faerie Fire, Sunder and Expose Armor from other players, but they change the hit's amount, not the raw field logcheck compares (spell amount/raw is 1.10 on him and 1.00 to 1.03 on the level 59 lieutenants, and raw is the same with or without each debuff). Raw vs the sim: Fiery Weapon 43 on all 8 hits (1.075, after 41 at 61 and 42 at 62), Magma Totem 98 vs 90 (6 hits, 1.09), Flame Shock ticks 100.1 vs 91.0 (14 hits, 1.10), Earth Shock 653 vs 590 (4 hits, 1.11), Fire Nova 341.5 vs about 308 (4 hits, 1.11). Physical runs higher: Melee 410 vs 337 (12 hits, 1.22), Stormstrike 438 vs 371 (1.18), Windfury Weapon 488 vs 417 (1.17), against 345 and 372 on the level 59 to 60 lieutenants in the same battleground. Level 61 Commanders Mortimer and Duffy: Magma Totem 91 to 92 (3 hits). So spells step about 2.5 to 3.5% a level from 60 to 63, and physical more. **Found by**: the audit and search (mob side).
 - **Decision (2026-11-26)**: the user wants more data on mobs above level 60 before the sim gets a damage factor by mob level. Collect hits on level 61 to 63 mobs (melee and fixed-damage spells), then fit the factor and ask again.
 - **Nov 28 update**: `112726_110830` Nov 27 18:50 to 22:11 (79 windows run, levels 56 to 62), summed hits log vs sim by mob level, flagged hits only. Magma Totem 1.010 at 58 to 59 (1446 hits), 1.005 at 60 (762), 1.023 at 61 (469), 1.046 at 62 (165). Flame Shock ticks 1.025 at 59 (197), 1.021 at 60 (225), 1.046 at 61 (243), 1.076 at 62 (84). Earth Shock 1.014 at 60 (12), 1.048 at 61 (24), 1.076 at 62 (14). Fire Nova 1.042 at 61 (79), 1.049 at 62 (43). Cloud of Chained Essence 1.024 at 61 (26), 1.05 at 62 (9). Same curve as Nov 18 to 26, so more data above 60, still no factor. The level 56 and 57 Magma Totem and Fire Nova rows at 0.6 (`20:34:38`, Mindless Undead) are the known Fire trait.
-- **Status**: open, first seen 2026-11-16, last updated 2026-11-28 (level 61 and 62 data).
+- **Nov 30 update, levels 61 to 63**: `112926_184708` (Nov 29, 7 windows run) and `113026_185928` (Nov 30, 2 windows run), flagged hits only. Level 61: Magma Totem 1.02 (33 hits), Flame Shock ticks 1.02 (46 hits), Melee 467.2 vs 432.9 (21 hits, 1.08). Level 62: Magma Totem 1.054 and 1.064 (42 hits, 95.5 vs 90.6 in `20:46:35`), Flame Shock ticks 1.05 to 1.09 (37 hits). Level 63 (BG, like Vanndar): Magma Totem 99.4 vs 91.0 (51 hits, 1.09), Flame Shock ticks 106.4 vs 96.2 (43 hits, 1.11), Earth Shock 658.7 vs 601.0 (7 hits, 1.10), Stormstrike 452.7 vs 414.3 (7 hits, 1.09), Melee 462 to 465 vs 407 to 411 (31 hits, 1.13), Windfury Weapon 571 to 624 vs 503 to 547 (23 hits, 1.14). It matches the Nov 26 curve (spells 1.09 to 1.11 at 63, physical higher). The sheet gap in these windows is only +0.2 to +0.5 Nature power, so the sheet doesn't explain it.
+- **Status**: open, first seen 2026-11-16, last updated 2026-11-30 (level 61 to 63 data).
 
 ### Fiery Weapon rounding
 
@@ -115,7 +116,8 @@ sections 2 and 6 have the format).
 - **Nov 25 update**: all 34 windows run have the sheet flag. Nature power is within +1.2 to +2.3 of the sim's in 26 windows and -13.6 to -16.6 in 5, Attack power is within 3 in most (-80 in 2, -16 in 1). `Melee: raw` is 1.04 to 1.06x at 57 and 58 (124 hits), 0.98x at 59 (20 hits), 1.08x at 61 (30 hits), 1.07x at 63 (12 hits). The Nov 22 morning 1.25x does not come back.
 - **Nov 26 update**: `112626_185144` `19:27:04` (Vanndar, sheet read with the fishing pole and other trinkets, which the check now uses): every stat matches except Nature power, 143 on the sheet vs 143.6 in the sim. That's the same small sim-over gap as the +1.2 to +2.3 of Nov 25, likely a fractional spell power source the game floors.
 - **Nov 28 update**: `112726_110830` Nov 27 18:50 to 22:11 (79 windows run, 34 skipped under 50 attacks): every window has the sheet flag with Nature power 22 to 23 over the sim's. `Melee: raw` is 1.09 to 1.23 over at levels 58 to 61 (86 to 93 hits per level) and 1.30 at 62, Stormstrike 1.13 to 1.19 and Windfury Weapon 1.10 to 1.12. The same sheet and Attack power gap as before, no new cause.
-- **Status**: open, first seen 2026-11-12, updated 2026-11-28.
+- **Nov 30 update**: `112926_184708` and `113026_185928` (9 windows run): every window has the sheet flag, Nature power +0.20 to +0.50 over the sim's, nothing else.
+- **Status**: open, first seen 2026-11-12, updated 2026-11-30.
 
 ### Trinket swaps and skill ups flag as a character change
 
@@ -146,6 +148,14 @@ sections 2 and 6 have the format).
 - **What we think**: logcheck built the fight wrong. The replay leaves out debuffs mobs put on us (Banshee Curse lowers our hit chance) and other players' consumables on our targets (Holy Water, one is not our cast). Not a sim error.
 - **Next step**: have logcheck skip Holy Water when we aren't the caster, and say in the report when a mob debuff on us changes hit chance. One-off flags in `known.json` only if they keep coming (Stratholme runs).
 - **Status**: open, first seen 2026-11-28.
+
+### Warrior windows can't run
+
+- **Flag**: error `logcheck doesn't know which spec to sim a WARRIOR as yet` (`tools/logcheck/export.go`, line 374), not a flag.
+- **Windows**: `112926_190404` for `Bayov-EU PvP` (Player-6950-08125761, a warrior): `20:26:11 to 20:37:29` (202 attacks), `20:41:04 to 20:46:18` (107), `21:25:59 to 21:28:18` (64). The audit retries them every run, so they show as new each time.
+- **What we think**: logcheck has no spec for warriors, so none of the warrior's play is checked.
+- **Next step**: change `export.go` to pick the spec from the history's talents, or make the audit skip warrior windows with one line instead of an error. Not changed in an unattended run.
+- **Status**: open, first seen 2026-11-30, last updated 2026-11-30.
 
 ## Watching
 
@@ -208,6 +218,14 @@ sections 2 and 6 have the format).
 - **What we think**: noise from logcheck counting immune ticks as attempts. If it flags again in a window with immunes, logcheck should take immune ticks out of the crit count.
 - **Next step**: none unless it shows again.
 - **Status**: watching, first seen 2026-11-27.
+
+### Melee block 4 of 6 at level 58, and Windfury Totem procs
+
+- **Flag**: `Melee: block` (level 58), `Windfury Totem (10610): procs` (level 63).
+- **Windows**: `112926_184708 20:40:58` Melee block 4 of 6 (66.7%) vs the sim's 4.8%. `22:46:01` Windfury Totem 38.9 per 100 white swings (7 procs) and `113026_185928 19:30:46` 35.7, against the sim's 0.0.
+- **What we think**: the block is noise (6 attempts, the only block flag in the ledger). The totem procs have the same cause as the `never` flag in `known.json` (another shaman's totem in our party, which the sim doesn't run), so the sim's 0.0 is expected. `procs` was left out of `known.json` to watch our own totem's rate, but the sim gives no rate while the party's totem isn't in it.
+- **Next step**: none for the block. For the totem procs, add `procs` to `known.json` with the user.
+- **Status**: open, first seen 2026-11-30, last updated 2026-11-30.
 
 ## Done
 
