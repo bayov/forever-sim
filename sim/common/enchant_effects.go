@@ -298,20 +298,19 @@ func init() {
 	// +100% crit chance for 15 sec.
 	//
 	// Which hits roll it (wowsims/forever EV-0149, R-0051, on 1,356 Warcraft Logs reports): every
-	// landed direct hit of a magic spell that deals damage, the wearer's own or an item's, each
-	// target of an area spell on its own, and each hit of a channel that casts a spell a tick
-	// (Arcane Missiles' missiles, Blizzard, Rain of Fire, Hellfire, Hurricane: their area ticks
-	// are hits in game). Periodic ticks, damage shields and melee or ranged attacks (the paladin's
+	// landed direct hit of a magic spell that deals damage, the wearer's own or an item's, and each
+	// hit of a channel that casts a spell a tick (Arcane Missiles' missiles, Blizzard, Rain of
+	// Fire, Hellfire, Hurricane: their area ticks are hits in game). Since Blizzard's hotfix of
+	// 2026-11-25 an area spell rolls once per wave, not once for each target. Periodic ticks, damage shields and melee or ranged attacks (the paladin's
 	// judgements) roll nothing. The user saw an enhancement shaman's Windfury and Flametongue
 	// Weapon procs, its totems and Fire Nova neither roll nor spend it (2026-10-05), so the sim
 	// keeps the shaman's imbue procs and the spells that go off from a totem out, though EV-0149
 	// counts Fire Nova at 7.6% (left to the user).
 	//
-	// What spends the charge (EV-0028, EV-0149, R-0048): the cast of a spell it reaches, as the
-	// cast completes, so every target an area spell hits crits and a spell in flight keeps its
-	// crit; a channel keeps the charge to its end and every hit of it crits meanwhile, and a charge
-	// gained during a channel is kept to that channel's end too. Until 2026-11-25 the first target
-	// an area spell hit spent the charge, and channels neither rolled nor spent it.
+	// What spends the charge (EV-0028, EV-0149): the cast of a spell it reaches, as the cast
+	// completes, so every target an area spell hits crits and a spell in flight keeps its crit.
+	// Since the hotfix of 2026-11-25 a channel's first tick spends it and only that tick crits.
+	// Before it, the logs (R-0048) showed every tick of the channel crit.
 	core.AddWeaponEffect(RevelationEffectID, func(agent core.Agent, _ proto.ItemSlot) {
 		character := agent.GetCharacter()
 		if character.HasAura("Revelation Weapon") {
@@ -363,25 +362,25 @@ func init() {
 		}
 
 		var buff *core.Aura
-		// The channel holding the charge, which goes as it ends, clipped or not.
-		var heldBy *core.Dot
-		character.OnSpellRegistered(func(spell *core.Spell) {
-			if !spell.Flags.Matches(core.SpellFlagChanneled) || !buffed(spell) {
+		// The buff comes and goes at the end of the moment that gave or spent it, so a wave (the
+		// targets of one area cast, or of one tick of an area channel) is all one: no target of
+		// the wave that gave it crits by it, and every target of the wave that spent it does.
+		later := func(sim *core.Simulation, action func(*core.Simulation)) {
+			core.StartDelayedAction(sim, core.DelayedActionOptions{DoAt: sim.CurrentTime, OnAction: action})
+		}
+		spending := false
+		spend := func(sim *core.Simulation, aura *core.Aura) {
+			if spending || aura.StartedAt() == sim.CurrentTime {
 				return
 			}
-			for _, dot := range append([]*core.Dot{spell.AOEDot()}, spell.Dots()...) {
-				if dot == nil {
-					continue
-				}
-				dot.ApplyOnExpire(func(_ *core.Aura, sim *core.Simulation) {
-					if heldBy == dot {
-						heldBy = nil
-						buff.Deactivate(sim)
-					}
-				})
-			}
-		})
-		runningChannel := func() *core.Dot {
+			spending = true
+			later(sim, func(sim *core.Simulation) {
+				spending = false
+				buff.Deactivate(sim)
+			})
+		}
+		// The channel the buff reaches that we're in, or nil.
+		channel := func() *core.Dot {
 			if dot := character.ChanneledDot; dot != nil && dot.IsActive() && buffed(dot.Spell) {
 				return dot
 			}
@@ -398,44 +397,63 @@ func init() {
 						spell.BonusCritRating += 100 * core.SpellCritRatingPerCritChance
 					}
 				}
-				// R-0048: a charge gained during a channel the buff reaches goes at its end.
-				heldBy = runningChannel()
 			},
 			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-				heldBy = nil
 				for _, spell := range character.Spellbook {
 					if buffed(spell) {
 						spell.BonusCritRating -= 100 * core.SpellCritRatingPerCritChance
 					}
 				}
 			},
+			// A cast spends it as it completes, so every target of an area spell crits. A channel
+			// spends it on its first tick instead (below).
 			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
-				// A hit of this cast that gave the charge doesn't spend it, nor does a cast while a
-				// channel holds it.
-				if !spell.Flags.Matches(core.SpellFlagAPL) || !buffed(spell) || aura.StartedAt() == sim.CurrentTime || heldBy != nil {
-					return
+				if spell.Flags.Matches(core.SpellFlagAPL) && buffed(spell) && !spell.Flags.Matches(core.SpellFlagChanneled) {
+					spend(sim, aura)
 				}
-				if spell.Flags.Matches(core.SpellFlagChanneled) {
-					if dot := runningChannel(); dot != nil && dot.Spell == spell {
-						heldBy = dot
-						return
-					}
+			},
+			// Since the hotfix of 2026-11-25 a channel's first tick takes the charge, and only that
+			// tick crits (Blizzard: "no longer affects the entire duration of channeled spells").
+			// A charge gained during a channel goes on its next tick. A tick is a periodic hit
+			// (Blizzard, Mind Flay) or a missile (Arcane Missiles).
+			OnPeriodicDamageDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if dot := channel(); dot != nil && dot.Spell == spell {
+					spend(sim, aura)
 				}
-				aura.Deactivate(sim)
+			},
+			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if dot := channel(); dot != nil && dot.Spell != spell && buffed(spell) && !spell.Flags.Matches(core.SpellFlagAPL) {
+					spend(sim, aura)
+				}
 			},
 		})
 
+		// Since the hotfix of 2026-11-25 an area spell rolls once per wave, not once per target
+		// (Blizzard: "It now rolls once per wave"). Like wowsims/forever, the first hit of a spell
+		// that lands at a moment decides for the wave: when it crits, the wave rolls nothing.
+		var waveSpell *core.Spell
+		var waveAt time.Duration
+		hit := func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+			if !result.Landed() || result.Damage <= 0 {
+				return
+			}
+			if spell == waveSpell && sim.CurrentTime == waveAt {
+				return
+			}
+			waveSpell, waveAt = spell, sim.CurrentTime
+			if rolls(spell, result) && roll(sim, spell) {
+				later(sim, func(sim *core.Simulation) { buff.Activate(sim) })
+			}
+		}
 		core.MakePermanent(character.RegisterAura(core.Aura{
 			Label: "Revelation Weapon",
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-				if rolls(spell, result) && roll(sim, spell) {
-					buff.Activate(sim)
-				}
+				hit(sim, spell, result)
 			},
 			// An area channel's ticks are hits of the spell it casts each tick.
 			OnPeriodicDamageDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-				if spell.Flags.Matches(core.SpellFlagChanneled) && spell.AOEDot() != nil && rolls(spell, result) && roll(sim, spell) {
-					buff.Activate(sim)
+				if spell.Flags.Matches(core.SpellFlagChanneled) && spell.AOEDot() != nil {
+					hit(sim, spell, result)
 				}
 			},
 		}))

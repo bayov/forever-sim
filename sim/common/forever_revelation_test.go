@@ -71,8 +71,20 @@ func TestForeverRevelationChance(t *testing.T) {
 	}
 }
 
-// TestForeverRevelationRollsAndSpends checks which hits roll Revelation and that a cast spends it
-// as it completes, so every target of an area spell crits (EV-0028, EV-0149, R-0051).
+// settle runs what the sim has left for this moment. Revelation comes and goes at the end of the
+// moment that gave or spent it, so a test that casts by hand lets that happen before it looks.
+func settle(sim *core.Simulation) {
+	at := sim.CurrentTime
+	for range 100 {
+		if sim.Step() || sim.CurrentTime > at {
+			return
+		}
+	}
+}
+
+// TestForeverRevelationRollsAndSpends checks which hits roll Revelation, that an area spell rolls
+// once per wave (the hotfix of 2026-11-25), and that a cast spends it as it completes, so every
+// target of an area spell crits (EV-0028, EV-0149, R-0051).
 func TestForeverRevelationRollsAndSpends(t *testing.T) {
 	defer func(old float64) { common.RevelationProcChance = old }(common.RevelationProcChance)
 	common.RevelationProcChance = 1
@@ -109,9 +121,23 @@ func TestForeverRevelationRollsAndSpends(t *testing.T) {
 	}
 	bolt := newSpell(1, core.ProcMaskSpellDamage, core.SpellFlagAPL, alwaysHit, false)
 	area := newSpell(2, core.ProcMaskSpellDamage, core.SpellFlagAPL, alwaysCrit, true)
+	areaHit := newSpell(3, core.ProcMaskSpellDamage, core.SpellFlagAPL, alwaysHit, true)
+
+	// The wave that gives the charge rolls once, and no target of it crits by it.
+	areaHit.Cast(sim, m.CurrentTarget)
+	if len(critRatings) != 2 || critRatings[0] != 0 || critRatings[1] != 0 {
+		t.Errorf("the wave that gives it: crit rating per target %v, want 0 on both", critRatings)
+	}
+	settle(sim)
+	if !buff.IsActive() {
+		t.Fatal("an area hit without a crit gave no Revelation")
+	}
+	buff.Deactivate(sim)
+	sim.CurrentTime += time.Second
 
 	// A hit that lands without a crit gives the charge; its own cast doesn't spend it.
 	bolt.Cast(sim, m.CurrentTarget)
+	settle(sim)
 	if !buff.IsActive() || bolt.BonusCritRating != full {
 		t.Fatalf("after a landed hit: Revelation %v and %.0f crit rating, want it up and %.0f", buff.IsActive(), bolt.BonusCritRating, full)
 	}
@@ -123,6 +149,7 @@ func TestForeverRevelationRollsAndSpends(t *testing.T) {
 	if len(critRatings) != 2 || critRatings[0] != full || critRatings[1] != full {
 		t.Errorf("area spell crit rating per target %v, want %.0f on both", critRatings, full)
 	}
+	settle(sim)
 	if buff.IsActive() || area.BonusCritRating != 0 {
 		t.Errorf("after the area cast: Revelation %v and %.0f crit rating, want it spent", buff.IsActive(), area.BonusCritRating)
 	}
@@ -143,14 +170,16 @@ func TestForeverRevelationRollsAndSpends(t *testing.T) {
 		buff.Deactivate(sim)
 		sim.CurrentTime += time.Second
 		newSpell(int32(10+len(c.name)), c.procMask, c.flags, alwaysHit, false).Cast(sim, m.CurrentTarget)
+		settle(sim)
 		if buff.IsActive() != c.want {
 			t.Errorf("%s gives Revelation: %v, want %v", c.name, buff.IsActive(), c.want)
 		}
 	}
 }
 
-// TestForeverRevelationChannel checks that a channel keeps the charge to its end, every missile
-// critting meanwhile, and that a charge a missile gives is kept to the channel's end (R-0048).
+// TestForeverRevelationChannel checks that since the hotfix of 2026-11-25 a channel's first
+// missile spends the charge and only it crits, and that a charge a missile gives goes on a later
+// missile, not at the channel's end.
 func TestForeverRevelationChannel(t *testing.T) {
 	defer func(old float64) { common.RevelationProcChance = old }(common.RevelationProcChance)
 	common.RevelationProcChance = 1
@@ -162,7 +191,6 @@ func TestForeverRevelationChannel(t *testing.T) {
 		for rank := len(m.ArcaneMissiles) - 1; rank > 0 && missiles == nil; rank-- {
 			missiles = m.ArcaneMissiles[rank]
 		}
-		full := float64(100 * core.SpellCritRatingPerCritChance)
 
 		sim.CurrentTime = time.Second
 		if buffedAtStart {
@@ -176,32 +204,21 @@ func TestForeverRevelationChannel(t *testing.T) {
 		if dot == nil {
 			t.Fatal("Arcane Missiles is not channeling")
 		}
-		end := dot.ExpiresAt()
-		var tick *core.Spell
-		for _, s := range m.Spellbook {
-			if s.ActionID == missiles.ActionID.WithTag(1) {
-				tick = s
-			}
-		}
-		sawBuff := false
+		start, end := sim.CurrentTime, dot.ExpiresAt()
+		cameUp, spentAt := buffedAtStart, time.Duration(0)
 		for !sim.Step() && sim.CurrentTime < end {
-			if buffedAtStart && !buff.IsActive() {
-				t.Fatalf("Revelation went at %s, before the channel's end at %s", sim.CurrentTime, end)
-			}
 			if buff.IsActive() {
-				sawBuff = true
-				if tick != nil && tick.BonusCritRating != full {
-					t.Errorf("a missile at %s has %.0f crit rating, want %.0f", sim.CurrentTime, tick.BonusCritRating, full)
-				}
+				cameUp = true
+			} else if cameUp && spentAt == 0 {
+				spentAt = sim.CurrentTime
 			}
 		}
-		for m.ChanneledDot == dot && !sim.Step() {
-		}
-		if !sawBuff {
+		if !cameUp {
 			t.Errorf("buffed at start %v: Revelation never came up during the channel", buffedAtStart)
 		}
-		if buff.IsActive() {
-			t.Errorf("buffed at start %v: Revelation still up after the channel ended at %s (now %s)", buffedAtStart, end, sim.CurrentTime)
+		if spentAt == 0 || spentAt <= start || spentAt >= end {
+			t.Errorf("buffed at start %v: Revelation went at %s, want a missile between %s and %s to spend it",
+				buffedAtStart, spentAt, start, end)
 		}
 	}
 }
