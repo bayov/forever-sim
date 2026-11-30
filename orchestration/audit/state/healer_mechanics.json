@@ -1,15 +1,15 @@
 {
  "last": {
-  "master": "1532254c4665375457c23bc9b60fdb0c55b07a9f"
+  "master": "10efce8eddb15d428a70ab6270285044ba8bd2fa"
  },
- "last_pass_at": "2026-11-27T07:00:00Z",
- "pass": 35,
+ "last_pass_at": "2026-11-30T12:51:32Z",
+ "pass": 36,
  "result": "quiet",
- "note": "Master 5ab589d858. Only tools/healbench/req changed (gear/enchant swaps, priest Flash Heal pacing APL condition); no heal, talent or engine code. No new client build or Blizzard post.",
+ "note": "Pass 36, master 10efce8edd: periodic outside-source check. Only commit since 1532254c is the audit-loop quiet run (no heal, talent or engine code). Client still 1.60.1.71139 (wago latest --probe 300). Hotfix thread t/2403040 last post/edit 2026-11-25 23:25; blue tracker and dev-notes t/2360696 (2026-11-04) have nothing newer for Forever.",
  "client_build": "1.60.1.71139",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040",
   "date": "2026-11-25T23:25:08Z"
  },
- "checked_at": "2026-11-30T06:45:23Z"
+ "checked_at": "2026-11-30T12:54:47Z"
 }
