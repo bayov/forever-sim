@@ -56,8 +56,10 @@ func (shaman *Shaman) newSearingTotemSpellConfig(rank int) core.SpellConfig {
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskEmpty,
 		// EV-0142: the totem's attacks take none of the shaman's Spell Piercing (3 bonuses in 3,160
-		// hits of 58 shamans with piercing against 334 expected; 6 of 4,088 without it).
-		Flags: core.SpellFlagNoSpellPiercing,
+		// hits of 58 shamans with piercing against 334 expected; 6 of 4,088 without it). They go off
+		// from the totem, so they neither roll nor spend Revelation (the user's sighting of
+		// 2026-10-05; EV-0149 neither).
+		Flags: core.SpellFlagNoSpellPiercing | core.SpellFlagCastFromTotem,
 
 		DamageMultiplier: shaman.callOfFlameMultiplier(),
 		BonusCoefficient: spellCoeff,
@@ -172,8 +174,9 @@ func (shaman *Shaman) newMagmaTotemSpellConfig(rank int) core.SpellConfig {
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskEmpty,
 		// EV-0142: the totem's pulses take none of the shaman's Spell Piercing (186 bonuses in 26,257
-		// hits of 76 shamans with piercing against 3,042 expected, the floor without it).
-		Flags: core.SpellFlagNoSpellPiercing,
+		// hits of 76 shamans with piercing against 3,042 expected, the floor without it). They go off
+		// from the totem, so they neither roll nor spend Revelation (as the Searing Totem's).
+		Flags: core.SpellFlagNoSpellPiercing | core.SpellFlagCastFromTotem,
 
 		DamageMultiplier: shaman.callOfFlameMultiplier(),
 		BonusCoefficient: spellCoeff,

@@ -11,7 +11,9 @@ const CastTagLightningOverload = 1
 // A copy is a triggered spell without Not a Proc (the client's overload rows, 408477 for Lightning
 // Bolt rank 10, carry no Attributes 3), so it reaches only listeners with Can Proc From Procs. Judgement
 // of Wisdom (20355), Elemental Devastation and Water Shield lack it, so they don't hear the copy, as
-// with Fire Nova's hits. wowsims/forever marks the copy a proc too (electric_spell.go).
+// with Fire Nova's hits. wowsims/forever marks the copy a proc too (electric_spell.go). Revelation
+// does hear it: the copy rolls the enchant apart from the bolt it copies (EV-0149), so it carries
+// SpellFlagOverload, where Fire Nova's hits, also procs, stay out.
 func (shaman *Shaman) registerOverloadSpell(config core.SpellConfig) *core.Spell {
 	if shaman.Talents.LightningOverload == 0 {
 		return nil
@@ -19,7 +21,7 @@ func (shaman *Shaman) registerOverloadSpell(config core.SpellConfig) *core.Spell
 
 	config.ActionID.Tag = CastTagLightningOverload
 	config.ProcMask = core.ProcMaskSpellDamageProc
-	config.Flags = config.Flags&^core.SpellFlagAPL | core.SpellFlagPassiveSpell | core.SpellFlagNoOnCastComplete
+	config.Flags = config.Flags&^core.SpellFlagAPL | core.SpellFlagPassiveSpell | core.SpellFlagNoOnCastComplete | core.SpellFlagOverload
 	config.Cast = core.CastConfig{}
 	config.ManaCost = core.ManaCostOptions{}
 	config.DamageMultiplier *= .5

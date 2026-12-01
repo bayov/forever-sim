@@ -44,7 +44,10 @@ func (mage *Mage) newFrostfireBoltSpellConfig(rank int) core.SpellConfig {
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskSpellDamage,
 		// EV-0142: binary on the live realms, as Frostbolt is, and its DoT ticks take no partial.
-		Flags:        SpellFlagMage | SpellFlagChillSpell | core.SpellFlagAPL | core.BinaryUnderForever(mage.Env),
+		// EV-0092: its DoT ticks take the Spell Piercing bonus at about the caster's direct rate
+		// (rank 3 ticks 350 of 1,511 against 364.5 expected at the full share, 0.96; all ranks
+		// 0.82), like Pyroblast's, where Fireball's take none (0.08).
+		Flags:        SpellFlagMage | SpellFlagChillSpell | core.SpellFlagAPL | core.BinaryUnderForever(mage.Env) | core.SpellFlagFullResistanceTicks,
 		MissileSpeed: 24,
 
 		RequiredLevel: FrostfireBoltLevel[rank],

@@ -104,14 +104,17 @@ func (mage *Mage) newArcaneBlastSpellConfig(rank int) core.SpellConfig {
 		BonusCoefficient: 0.429,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			baseDamage := sim.Roll(baseDamageLow, baseDamageHigh)
-			spell.DealDamage(sim, spell.CalcDamage(sim, target, baseDamage, spell.OutcomeMagicHitAndCrit))
-			// The stack comes after the hit, so this cast doesn't use its own spell damage.
-			// More stacks don't move the 18 sec on from the first one.
+			// The stack comes before the damage, so the hit counts its own stack's spell damage
+			// (wowsims/forever EV-0190: 203 of 212 hits of one Arcane mage count it, and the log
+			// puts the charge's apply ahead of the cast and the damage, misses included). The cost
+			// reads the stacks held before the cast. More stacks don't move the 18 sec on from the
+			// first one.
 			if !mage.ArcaneBlastAura.IsActive() {
 				mage.ArcaneBlastAura.Activate(sim)
 			}
 			mage.ArcaneBlastAura.AddStack(sim)
+			baseDamage := sim.Roll(baseDamageLow, baseDamageHigh)
+			spell.DealDamage(sim, spell.CalcDamage(sim, target, baseDamage, spell.OutcomeMagicHitAndCrit))
 		},
 	}
 }

@@ -265,6 +265,14 @@ func (character *Character) registerForeverBloodFury() {
 		character.NewDynamicMultiplyStat(stats.SpellPower, 1.1),
 		character.NewDynamicMultiplyStat(stats.HealingPower, 1.1),
 		character.NewDynamicMultiplyStat(stats.SpellDamage, 1.1),
+		// One school's spell damage too, like +Shadow on gear (wowsims/forever EV-0238: two Orc
+		// warlocks' and an Orc mage's fixed-damage hits and ticks with 30 to 43 school spell damage).
+		character.NewDynamicMultiplyStat(stats.ArcanePower, 1.1),
+		character.NewDynamicMultiplyStat(stats.FirePower, 1.1),
+		character.NewDynamicMultiplyStat(stats.FrostPower, 1.1),
+		character.NewDynamicMultiplyStat(stats.HolyPower, 1.1),
+		character.NewDynamicMultiplyStat(stats.NaturePower, 1.1),
+		character.NewDynamicMultiplyStat(stats.ShadowPower, 1.1),
 	}
 	var bonusWeaponDamage [3]float64
 	weapons := func() [3]*Weapon {

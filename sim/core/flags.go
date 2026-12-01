@@ -216,7 +216,7 @@ const (
 	SpellFlagNoPeriodicCrit                                // Indicates this spell's periodic damage can never crit, even under rulesets where dots normally can
 	SpellFlagCastFromTotem                                 // Indicates this spell goes off from a totem, not the caster (Forever's Fire Nova), so effects on the caster's next spell cast skip it
 	SpellFlagCastWhileCasting                              // Indicates this spell can go off while the caster is casting another (Forever's Auto Shot)
-	SpellFlagFullResistanceTicks                           // Under Forever its ticks meet the target's full resistance and take the Spell Piercing bonus, where other ticks, a channel's included, meet a tenth and take none (Insect Swarm, Mind Flay, Starshards, Devouring Plague, Pyroblast's DoT; EV-0142)
+	SpellFlagFullResistanceTicks                           // Under Forever its ticks meet the target's full resistance and take the Spell Piercing bonus, where other ticks, a channel's included, meet a tenth and take none (Insect Swarm, Mind Flay, Starshards, Devouring Plague, Pyroblast's and Frostfire Bolt's DoTs; EV-0142, EV-0092)
 	SpellFlagNoPartialResist                               // Under Forever its hits never lose damage to a partial resist or gain the Spell Penetration bonus (damage shields)
 	SpellFlagKeepsSwingTimer                               // Under Forever completing its cast leaves the melee swing timer running: the client's Do Not Reset Combat Timers (Attributes[2] 0x20000)
 	SpellFlagNoProcs                                       // Activates no ProcTrigger on its casts, and its hits and ticks reach none of the caster's OnSpellHitDealt or OnPeriodicDamageDealt listeners, raw talent auras included (Forever's Volley, Blizzard hotfix 2026-11-11; Suppress Caster Procs on Warblade of Caer Darrow's and Iceblade Hacker's on-hit spells, EV-0165)
@@ -225,6 +225,7 @@ const (
 	SpellFlagBinaryPartialResist                           // Under Forever a binary spell with this flag still rolls a partial resist when it lands (Earth Shock, on the user's beta log; EV-0142 has none).
 	SpellFlagRollsWeaponProcsTwice                         // Its landed hit rolls each weapon proc and combat enchant twice (Forever's Judgement of Command until hotfix push 114399, EV-0155; no spell now); see WeaponProcRolls
 	SpellFlagRollsWindfuryTotem                            // Under Forever its landed hit rolls Windfury Totem though it strikes with the off hand (a rogue's Shank, EV-0155); see windfuryTotemRollsOnForever
+	SpellFlagOverload                                      // A free copy of a spell its caster cast (Lightning Overload): a proc to most listeners, but its hits roll Revelation like the spell's own (EV-0149)
 
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1

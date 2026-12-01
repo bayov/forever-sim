@@ -394,6 +394,18 @@ func (warlock *Warlock) soulSiphonMultiplier(target *core.Unit) float64 {
 	return 1 + 0.04*float64(warlock.Talents.SoulSiphon)*float64(effects)
 }
 
+// soulSiphonTick is a tick of Drain Life, Drain Soul or Wrack with Soul Siphon. The count is read at
+// each tick, not when the channel lands (wowsims/forever EV-0205: 728 Wrack and 224 Drain Life ticks
+// of an Affliction warlock, where a pair of ticks with one effect falling off between them reads the
+// per-tick ratio, not 1).
+func (warlock *Warlock) soulSiphonTick(sim *core.Simulation, target *core.Unit, dot *core.Dot, outcome core.OutcomeApplier) *core.SpellResult {
+	snapshot := dot.SnapshotAttackerMultiplier
+	dot.SnapshotAttackerMultiplier *= warlock.soulSiphonMultiplier(target)
+	result := dot.CalcSnapshotDamage(sim, target, outcome)
+	dot.SnapshotAttackerMultiplier = snapshot
+	return result
+}
+
 ///////////////////////////////////////////////////////////////////////////
 //                            Demonology Talents
 ///////////////////////////////////////////////////////////////////////////
@@ -803,9 +815,12 @@ func (warlock *Warlock) applyDecimation() {
 		},
 	})
 
+	// EV-0232 (wowsims/forever, 31 logs of 8 warlocks with Decimation, 16 controls): Shadow Bolt's
+	// and Searing Pain's bonus has no health gate, 0.996 of it below 35% against 40% and up. So it
+	// is on the whole fight; only the Soul Fire buff waits for 35% (procDecimation).
 	bonus := 0.03 * points
 	var affectedSpells []*core.Spell
-	executeAura := warlock.RegisterAura(core.Aura{
+	core.MakePermanent(warlock.RegisterAura(core.Aura{
 		Label:    "Decimation - Execute",
 		ActionID: core.ActionID{SpellID: 440870},
 		Duration: core.NeverExpires,
@@ -821,17 +836,6 @@ func (warlock *Warlock) applyDecimation() {
 			for _, spell := range affectedSpells {
 				changeImpactDamagePercent(spell, bonus, false)
 			}
-		},
-	})
-	// Registered after the execute aura, so that aura is reset before this one turns it on.
-	core.MakePermanent(warlock.RegisterAura(core.Aura{
-		Label: "Decimation - Execute Trigger",
-		OnReset: func(aura *core.Aura, sim *core.Simulation) {
-			sim.RegisterExecutePhaseCallback(func(sim *core.Simulation, isExecute int32) {
-				if isExecute <= 35 && !executeAura.IsActive() {
-					executeAura.Activate(sim)
-				}
-			})
 		},
 	}))
 }

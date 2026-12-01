@@ -374,11 +374,12 @@ func TestWarlockConflagrateMiss(t *testing.T) {
 	}
 }
 
-// TestWarlockDecimation checks Decimation 2/2 with the fight under 35% from the start: Shadow Bolt
-// and Searing Pain hit for 6% more as a factor on the hit, and only a Searing Pain that lands gives
-// the Soul Fire buff (wowsims/forever 13b1bd31c5).
+// TestWarlockDecimation checks Decimation 2/2: Shadow Bolt and Searing Pain hit for 6% more as a
+// factor on the hit at any target health (EV-0232), and only a Searing Pain that lands with the
+// fight under 35% gives the Soul Fire buff (wowsims/forever 13b1bd31c5).
 func TestWarlockDecimation(t *testing.T) {
-	for _, lands := range []bool{false, true} {
+	for _, c := range []struct{ under, lands bool }{{true, false}, {true, true}, {false, true}} {
+		under, lands := c.under, c.lands
 		player := &proto.Player{
 			Race:          proto.Race_RaceOrc,
 			Class:         proto.Class_ClassWarlock,
@@ -390,7 +391,7 @@ func TestWarlockDecimation(t *testing.T) {
 		}
 		sim := core.NewSim(&proto.RaidSimRequest{
 			Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
-			Encounter:  &proto.Encounter{Duration: 60, ExecuteProportion_35: 1, Targets: []*proto.Target{core.NewDefaultTarget()}},
+			Encounter:  &proto.Encounter{Duration: 60, ExecuteProportion_35: core.TernaryFloat64(under, 1, 0), Targets: []*proto.Target{core.NewDefaultTarget()}},
 			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 		}, simsignals.CreateSignals())
 		sim.Reset()
@@ -399,14 +400,14 @@ func TestWarlockDecimation(t *testing.T) {
 
 		at(sim, 0.5, func(sim *core.Simulation) {
 			if got := last(lock.ShadowBolt).ImpactDamageMultiplierAdditive; math.Abs(got-1.06) > 1e-9 {
-				t.Errorf("Shadow Bolt's hit under 35%%: x%.4f, want x1.06", got)
+				t.Errorf("Shadow Bolt's hit, fight under 35%% %v: x%.4f, want x1.06", under, got)
 			}
 			lock.AddStatDynamic(sim, stats.SpellHit, core.TernaryFloat64(lands, 20, -300)*core.SpellHitRatingPerHitChance)
 			castNow(t, sim, lock, last(lock.SearingPain))
 		})
 		at(sim, 3, func(sim *core.Simulation) {
-			if up := lock.DecimationAura.IsActive(); up != lands {
-				t.Errorf("Searing Pain landing %v: Decimation up %v, want %v", lands, up, lands)
+			if up := lock.DecimationAura.IsActive(); up != (lands && under) {
+				t.Errorf("Searing Pain landing %v under 35%% %v: Decimation up %v, want %v", lands, under, up, lands && under)
 			}
 		})
 		runSim(sim)
