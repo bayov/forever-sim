@@ -224,6 +224,7 @@ const (
 	SpellFlagNoSpellPiercing                               // Under Forever the caster's Spell Piercing does not reach its hits (Searing and Magma Totem's attacks, EV-0142)
 	SpellFlagBinaryPartialResist                           // Under Forever a binary spell with this flag still rolls a partial resist when it lands (Earth Shock, on the user's beta log; EV-0142 has none).
 	SpellFlagRollsWeaponProcsTwice                         // Its landed hit rolls each weapon proc and combat enchant twice (Forever's Judgement of Command, EV-0156); see WeaponProcRolls
+	SpellFlagRollsWindfuryTotem                            // Under Forever its landed hit rolls Windfury Totem though it strikes with the off hand (a rogue's Shank, EV-0155); see windfuryTotemRollsOnForever
 
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1

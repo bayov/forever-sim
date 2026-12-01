@@ -111,3 +111,36 @@ func TestOrcRogueWindfuryTotemOffHand(t *testing.T) {
 		t.Errorf("%d Windfury Totem procs from the off hand, want none", procs[core.ProcMaskMeleeOHAuto])
 	}
 }
+
+// TestRogueShankRollsWindfuryTotem checks that a Forever Shank rolls Windfury Totem once, though it
+// strikes with the off hand (wowsims/forever's EV-0155: 5,486 totem hits after 53,871 lone Shanks,
+// 10.18%), where the off hand's white swings never do.
+func TestRogueShankRollsWindfuryTotem(t *testing.T) {
+	sim, rogue := newTotemRogueSim(60, proto.TotemWeaponBuff_TotemWeaponBuffWindfury, 300)
+	totem := rogue.GetAura("Windfury Totem Raid")
+	buff := rogue.GetAura("Windfury Attack")
+	if totem == nil || buff == nil || buff.Icd == nil || rogue.Shank == nil {
+		t.Fatalf("no Windfury Totem or no Shank")
+	}
+	procs := 0
+	onHit := totem.OnSpellHitDealt
+	totem.OnSpellHitDealt = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+		ready := buff.Icd.IsReady(sim)
+		onHit(aura, sim, spell, result)
+		if spell == rogue.Shank && ready && !buff.Icd.IsReady(sim) {
+			procs++
+		}
+	}
+	const casts = 1000
+	for i := 0; i < casts; i++ {
+		buff.Icd.Reset()
+		rogue.Shank.CD.Reset()
+		rogue.SetGCDTimer(sim, sim.CurrentTime)
+		rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+		rogue.Shank.Cast(sim, rogue.CurrentTarget)
+	}
+	// One roll at the totem's 20% gives 200; 3 standard deviations is about 38.
+	if procs < 150 || procs > 250 {
+		t.Errorf("%d of %d Shanks proced Windfury Totem, want about 200", procs, casts)
+	}
+}

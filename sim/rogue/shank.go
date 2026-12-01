@@ -42,7 +42,9 @@ func (rogue *Rogue) registerShank() {
 		SpellSchool: core.SpellSchoolPhysical,
 		DefenseType: core.DefenseTypeMelee,
 		ProcMask:    core.ProcMaskMeleeOHSpecial,
-		Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagAPL,
+		// It rolls Windfury Totem once, at a Sinister Strike's rate, though it strikes with the off
+		// hand: wowsims/forever's EV-0155, 5,486 totem hits after 53,871 lone Shanks (10.18%).
+		Flags: core.SpellFlagMeleeMetrics | core.SpellFlagAPL | core.SpellFlagRollsWindfuryTotem,
 
 		EnergyCost: core.EnergyCostOptions{
 			Cost: 5,
