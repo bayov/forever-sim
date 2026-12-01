@@ -24,7 +24,8 @@ sections 2 and 6 have the format).
 - **Decision (2026-11-26)**: the user wants more data on mobs above level 60 before the sim gets a damage factor by mob level. Collect hits on level 61 to 63 mobs (melee and fixed-damage spells), then fit the factor and ask again.
 - **Nov 28 update**: `112726_110830` Nov 27 18:50 to 22:11 (79 windows run, levels 56 to 62), summed hits log vs sim by mob level, flagged hits only. Magma Totem 1.010 at 58 to 59 (1446 hits), 1.005 at 60 (762), 1.023 at 61 (469), 1.046 at 62 (165). Flame Shock ticks 1.025 at 59 (197), 1.021 at 60 (225), 1.046 at 61 (243), 1.076 at 62 (84). Earth Shock 1.014 at 60 (12), 1.048 at 61 (24), 1.076 at 62 (14). Fire Nova 1.042 at 61 (79), 1.049 at 62 (43). Cloud of Chained Essence 1.024 at 61 (26), 1.05 at 62 (9). Same curve as Nov 18 to 26, so more data above 60, still no factor. The level 56 and 57 Magma Totem and Fire Nova rows at 0.6 (`20:34:38`, Mindless Undead) are the known Fire trait.
 - **Nov 30 update, levels 61 to 63**: `112926_184708` (Nov 29, 7 windows run) and `113026_185928` (Nov 30, 2 windows run), flagged hits only. Level 61: Magma Totem 1.02 (33 hits), Flame Shock ticks 1.02 (46 hits), Melee 467.2 vs 432.9 (21 hits, 1.08). Level 62: Magma Totem 1.054 and 1.064 (42 hits, 95.5 vs 90.6 in `20:46:35`), Flame Shock ticks 1.05 to 1.09 (37 hits). Level 63 (BG, like Vanndar): Magma Totem 99.4 vs 91.0 (51 hits, 1.09), Flame Shock ticks 106.4 vs 96.2 (43 hits, 1.11), Earth Shock 658.7 vs 601.0 (7 hits, 1.10), Stormstrike 452.7 vs 414.3 (7 hits, 1.09), Melee 462 to 465 vs 407 to 411 (31 hits, 1.13), Windfury Weapon 571 to 624 vs 503 to 547 (23 hits, 1.14). It matches the Nov 26 curve (spells 1.09 to 1.11 at 63, physical higher). The sheet gap in these windows is only +0.2 to +0.5 Nature power, so the sheet doesn't explain it.
-- **Status**: open, first seen 2026-11-16, last updated 2026-11-30 (level 61 to 63 data).
+- **Dec 1 update**: `113026_185928` (Nov 30, 14 windows) and `120126_102450` (Dec 1), flagged hits only, summed log vs sim by mob level. Magma Totem 1.010 at 58 (321 hits), 1.003 at 59 (374), 1.007 at 60 (261), 1.020 at 61 (348), 1.058 at 62 (129), 1.095 at 63 (27). Flame Shock ticks 1.031 at 58, 1.023 at 60, 1.034 at 61 (245), 1.058 at 62 (215), 1.094 at 63 (46). Earth Shock 1.009 at 60 (29), 1.035 at 61 (60), 1.058 at 62 (11), 1.093 at 63 (6). Fire Nova 1.019 at 60 (70), 1.032 at 61 (38), 1.068 at 62 (12). Cloud of Chained Essence 1.025 at 61 (18). Same curve as before, and the biggest sample yet at 61 and 62.
+- **Status**: open, first seen 2026-11-16, last updated 2026-12-01 (level 61 to 63 data).
 
 ### Fiery Weapon rounding
 
@@ -147,7 +148,9 @@ sections 2 and 6 have the format).
 - **Windows**: `112726_110830` `20:54:10` (Melee miss 6 of 16, Stormstrike 2 of 6) and `21:51:17` (Melee 7 of 23), both Baroness Anastari. Banshee Curse (16867) is on us in both. Over both kills, our swings at her miss 16 of 39 (41%) with the curse on us and 0 of 35 without. `20:25:17`: Holy Water (5 hits) is thrown by a party member (Grim-Pathofblood), not by us.
 - **What we think**: logcheck built the fight wrong. The replay leaves out debuffs mobs put on us (Banshee Curse lowers our hit chance) and other players' consumables on our targets (Holy Water, one is not our cast). Not a sim error.
 - **Next step**: have logcheck skip Holy Water when we aren't the caster, and say in the report when a mob debuff on us changes hit chance. One-off flags in `known.json` only if they keep coming (Stratholme runs).
-- **Status**: open, first seen 2026-11-28.
+- **Dec 1 update**: `120126_102450` `16:00:06` and `16:03:46` (level 60 and 62, Ironhide Ravasaur in Un'Goro): Venomhide Poison (14795) flags `never` (5 events, 55.6 and 36.8 per 100 white swings). It is the mob's poison on us, not ours. Also `113026_185928` `22:58:09`: `other` 2 of 22 on Searing Totem (10436), 1 of 7 on Earth Shock, 1 of 5 on Lightning Bolt, all REFLECT from Mor Grayhoof at `23:02:30` to `23:02:33` (he reflected the whole group's spells, our pet's and other players' too). Both are mob abilities the replay doesn't have.
+- **Next step, added**: have logcheck leave debuffs a mob puts on us out of the `never` check, and leave `REFLECT` misses out of the outcome rows. Add to `known.json` only if they keep coming.
+- **Status**: open, first seen 2026-11-28, last updated 2026-12-01.
 
 ### Warrior windows can't run
 
@@ -155,7 +158,8 @@ sections 2 and 6 have the format).
 - **Windows**: `112926_190404` for `Bayov-EU PvP` (Player-6950-08125761, a warrior): `20:26:11 to 20:37:29` (202 attacks), `20:41:04 to 20:46:18` (107), `21:25:59 to 21:28:18` (64). The audit retries them every run, so they show as new each time.
 - **What we think**: logcheck has no spec for warriors, so none of the warrior's play is checked.
 - **Next step**: change `export.go` to pick the spec from the history's talents, or make the audit skip warrior windows with one line instead of an error. Not changed in an unattended run.
-- **Status**: open, first seen 2026-11-30, last updated 2026-11-30.
+- **Dec 1 update**: the warrior played again in `120126_185614` (Dec 1, same character): `18:57:52 to 19:07:05` (183 attacks) and `19:08:58 to 19:18:03` (152, ends at level 7 to 8) fail the same way. `19:18:17` (32 attacks) is skipped as too small. 5 warrior windows now error on every run.
+- **Status**: open, first seen 2026-11-30, last updated 2026-12-01.
 
 ## Watching
 
@@ -226,6 +230,14 @@ sections 2 and 6 have the format).
 - **What we think**: the block is noise (6 attempts, the only block flag in the ledger). The totem procs have the same cause as the `never` flag in `known.json` (another shaman's totem in our party, which the sim doesn't run), so the sim's 0.0 is expected. `procs` was left out of `known.json` to watch our own totem's rate, but the sim gives no rate while the party's totem isn't in it.
 - **Next step**: none for the block. For the totem procs, add `procs` to `known.json` with the user.
 - **Status**: open, first seen 2026-11-30, last updated 2026-11-30.
+
+### Flame Shock ticks crit 8 of 11 in one window
+
+- **Flag**: `Flame Shock (10448) ticks: crit` (NEW), level 60.
+- **Windows**: `113026_185928` `23:49:06 to 23:58:11` (Stormpike NPCs): 8 of 11 ticks crit, the sim gives 20.9%.
+- **What we think**: chance in a small window. Over the whole logs the tick crit rate is 143 of 823 (17.4%) on Nov 30 and 118 of 657 (18.0%) on Dec 1, in line with the sim's 17 to 21%.
+- **Next step**: none unless it shows again.
+- **Status**: watching, first seen 2026-12-01.
 
 ## Done
 
