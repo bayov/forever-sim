@@ -99,8 +99,8 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-ArcanistRegalia"
  value: {
-  dps: 802.93267
-  tps: 609.02329
+  dps: 802.376
+  tps: 608.47131
  }
 }
 dps_results: {
@@ -127,8 +127,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-EnigmaVestments"
  value: {
-  dps: 937.652
-  tps: 813.04724
+  dps: 938.8775
+  tps: 814.05657
  }
 }
 dps_results: {
@@ -141,8 +141,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-FrostfireRegalia"
  value: {
-  dps: 976.66033
-  tps: 713.13903
+  dps: 975.27567
+  tps: 712.31577
  }
 }
 dps_results: {
@@ -155,8 +155,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 635.84217
-  tps: 553.83001
+  dps: 636.8275
+  tps: 554.56799
  }
 }
 dps_results: {
