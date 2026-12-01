@@ -56,6 +56,11 @@ def stats_map(arr, hit=0, crit=0):
     m = {}
     for i, v in enumerate(arr or []):
         if v:
+            if OS.get(i) in ('StatMeleeCrit', 'StatMeleeHit') and i not in SMAP:
+                # A real item's percent (ours) is a rating in theirs: 14 crit or 10 hit rating a percent (level 60;
+                # Feral panicked on Crystal Spiked Maul 20696, 2026-12-01).
+                k = TS['StatCritRating' if OS[i] == 'StatMeleeCrit' else 'StatHitRating']
+                m[k] = m.get(k, 0) + v * (14 if OS[i] == 'StatMeleeCrit' else 10); continue
             if i not in SMAP: raise SystemExit(f'unmapped stat {OS.get(i)}={v}')
             m[SMAP[i]] = v
     if hit: m[TS['StatHitRating']] = hit
@@ -86,11 +91,15 @@ if '--no-raid-damage' in args:
 if cs.get('fillerExplosive') and '--keep-filler' not in args:
     print('ours drops its filler explosive', cs.pop('fillerExplosive'), '(theirs applies one explosive)')
 
-# Our synthetic gear (ids 990000 and up) as theirs' items. Their real items come from their own database.
+# Our synthetic gear (ids 990000 and up) as theirs' items, and any real item their database lacks (Crystal Spiked Maul
+# 20696, Rugged Mantle 227808, Knowledge of the Timbermaw 228190; 2026-12-01). Their other real items come from theirs.
+_TDB = json.load(open(os.path.join(WSF, 'assets/database/db.json')))
+THEIR_IDS = {i_['id'] for i_ in _TDB['items']}
 sim_items = []
 for it in p['equipment']['items']:
-    if not it or it.get('id', 0) < 990000: continue
+    if not it or not it.get('id') or (it['id'] < 990000 and it['id'] in THEIR_IDS): continue
     i = ours_items[it['id']]
+    if it['id'] < 990000: print('theirs lacks item', it['id'], i['name'], '(exported from ours)')
     so = {'stats': {str(k): v for k, v in stats_map(i.get('stats'), i.get('hitRating', 0), i.get('critRating', 0)).items()}, 'ilvl': i['ilvl']}
     if 'weaponDamageMin' in i:
         so['weaponDamageMin'] = i['weaponDamageMin']; so['weaponDamageMax'] = i['weaponDamageMax']
@@ -101,6 +110,26 @@ for it in p['equipment']['items']:
     for f in EN:
         if i.get(f): item[f] = EN[f][i[f]]
     sim_items.append({k: v for k, v in item.items() if v})
+# A random suffix theirs' database lacks (ours' "of Shadow Wrath" 1851-1865, our synthetic "of Magic"): the item goes to
+# theirs as a synthetic item (970000 + slot) with the suffix's flat stats on it (sim-casters 2026-12-01).
+THEIR_SUFFIXES = {s_['id'] for s_ in _TDB['randomSuffixes']}
+OUR_SUFFIXES = {s_['id']: s_ for s_ in json.load(open(os.path.join(ROOT, 'assets/database/db.json'))).get('randomSuffixes', [])}
+SUFFIX_SWAP = {}
+for slot, it in enumerate(p['equipment']['items']):
+    if not it or not it.get('randomSuffix') or it['randomSuffix'] in THEIR_SUFFIXES: continue
+    i = ours_items[it['id']]; sfx = OUR_SUFFIXES[it['randomSuffix']]
+    st = [a + b for a, b in zip(i.get('stats') or [0] * len(sfx['stats']), sfx['stats'])]
+    nid = 970000 + slot
+    so = {'stats': {str(k): v for k, v in stats_map(st, i.get('hitRating', 0), i.get('critRating', 0)).items()}, 'ilvl': i['ilvl']}
+    if 'weaponDamageMin' in i:
+        so['weaponDamageMin'] = i['weaponDamageMin']; so['weaponDamageMax'] = i['weaponDamageMax']
+    item = {'id': nid, 'name': i['name'] + ' ' + sfx['name'], 'weaponSpeed': i.get('weaponSpeed', 0),
+            'classAllowlist': [CLS[c] for c in i.get('classAllowlist', [])], 'scalingOptions': {'0': so}}
+    for f in EN:
+        if i.get(f): item[f] = EN[f][i[f]]
+    sim_items.append({k: v for k, v in item.items() if v})
+    SUFFIX_SWAP[slot] = nid
+    print(f'suffix {sfx["id"]} ({sfx["name"]}) on {i["name"]} not in theirs: synthetic {nid}')
 json.dump({'items': sim_items}, open(os.path.join(out, 'items.json'), 'w'), indent=1)
 
 # Enchants: ours keys Forever's spell ids, theirs the enchant (effect) ids.
@@ -119,6 +148,8 @@ def ench(v):
             return e['effectId']
     raise SystemExit(f'enchant {v} ({o["name"]}): no match in theirs, add it to ENCH')
 equip = [{k: (ench(v) if k == 'enchant' else v) for k, v in it.items()} for it in p['equipment']['items']]
+for slot, nid in SUFFIX_SWAP.items():
+    equip[slot] = {**{k: v for k, v in equip[slot].items() if k != 'randomSuffix'}, 'id': nid}
 
 # Consumables: our enum name -> their item id. A new one is looked up in theirs' database by name.
 C = {'FlaskOfNaturalAggression': 274274, 'FlaskOfNaturalPrecision': 274275, 'FlaskOfNaturalAccuracy': 274273,
@@ -191,11 +222,17 @@ debuffs['judgementOfTheCrusader'] = 'TristateEffectRegular' if debuffs['judgemen
 
 # Cooldowns of the spells spellUsesLostByDelay names, which theirs lacks (it is rewritten from remainingTime).
 CD = {20572: '120s', 1259799: '180s', ('item', 993016): '120s', ('item', 993117): '120s', ('item', 991018): '120s',
+      ('item', 10455): '600s',  # Chained Essence of Eranikus (real gear since Phase 0; convert.py stopped on it)
       ('other', 'OtherActionPotion'): '120s'}
 SELF_SPENT = set()  # spells whose own cast spends what their rotation line asks for
 STACKS = {}  # spell -> the aura its own cast adds a stack of
 REMAP = {}  # (spellId, frozenset of the other keys) handled per class in remap()
 SET_BONUS = {}  # theirs' stat index -> value for a synthetic set bonus theirs doesn't register
+def worn(lo, hi):
+    """Whether the build wears one of our synthetic set pieces (ids lo to hi). Requests wear real gear since Phase 0
+    (77031b2e7), whose set bonuses theirs registers itself: a SET_BONUS there is a stray 1% hit (9.3 DPS for theirs on
+    Elemental, sim-paladin-shaman 2026-12-01). Every SET_BONUS line checks this."""
+    return any(lo <= (it or {}).get('id', 0) <= hi for it in p['equipment']['items'])
 
 # ---- classes ----------------------------------------------------------------------------------------------------
 talents = p['talentsString']
@@ -208,7 +245,7 @@ if klass == 'ClassRogue':
     ro = p['rogue']['options']
     consumables['mhWeaponImbueId'] = C[ro['mainHandPoison']]; consumables['ohWeaponImbueId'] = C[ro['offHandPoison']]
     class_opts = {'rogue': {'options': {'classOptions': {}}}}
-    SET_BONUS[TS['StatHitRating']] = 10  # Grimstitch Armor's 2 piece, 1% hit, on our synthetic set
+    if worn(994000, 994999): SET_BONUS[TS['StatHitRating']] = 10  # Grimstitch Armor's 2 piece, 1% hit, on our synthetic set
     def remap(n):
         if n.get('spellId') == 26297:  # Berserking: ours keys the rogue's 26297 (tagged), theirs Forever's 20554
             n = {k: v for k, v in n.items() if k != 'tag'}; n['spellId'] = 20554
@@ -286,7 +323,7 @@ elif klass == 'ClassShaman':
     copt = {'shieldProcrate': ours['encounter'].get('raidDamageHitsPerMinute', 0)}
     if so.get('shamanImbue') in IMBUE: copt['imbueMh'] = IMBUE[so['shamanImbue']]
     class_opts = {spec: {'options': {'classOptions': copt}}}
-    if spec == 'elementalShaman':  # The Spiritcaller's Storm's 2 piece on our synthetic set: 1% hit (theirs: 10 rating)
+    if spec == 'elementalShaman' and worn(990000, 990999):  # The Spiritcaller's Storm's 2 piece on our synthetic set: 1% hit
         SET_BONUS[TS['StatHitRating']] = 10
     CD.update({20572: "120s", 20554: "180s", 26297: "180s", 425336: "180s", ('item', 990015): '120s', ('item', 990115): '120s'})
     # Our rotations ask whether a totem stands by its buff on the shaman (auraIsActive) or, for a fire totem, as a
@@ -312,7 +349,7 @@ elif klass == 'ClassMage':
     # Forever's staff imbue scrolls go in their class imbue slot (277500 to 277502), beside the weapon oil.
     STAFF = {'ImbueGreaterFlame': 277500, 'ImbueGreaterFrost': 277501, 'ImbuePrecision': 277502}
     if mo.get('staffImbue') in STAFF: consumables['mhWeaponImbueId'] = STAFF[mo['staffImbue']]
-    SET_BONUS[TS['StatHitRating']] = 10  # the Manaflare Regalia's 2 piece on our synthetic set: 1% hit
+    if worn(996000, 996999): SET_BONUS[TS['StatHitRating']] = 10  # the Manaflare Regalia's 2 piece on our synthetic set: 1% hit
     SELF_SPENT.update({18809})  # Pyroblast spends Heating Up
     STACKS.update({10207: 22959, 1239700: 400573})  # Scorch: Fire Vulnerability; Arcane Blast: its own buff
     CD.update({20572: '120s', 20554: '180s', 26297: '180s', 11129: '180s', 12042: '180s', 12043: '180s', 12051: '480s',
@@ -336,7 +373,7 @@ elif klass == 'ClassWarlock':
     # Forever's Spellstone and Firestone are weapon imbues (Effect 360), beside the oil: theirs' class imbue slot.
     STONE = {'Spellstone': 13603, 'Firestone': 13701}  # Major, the level 60 ranks
     if wo.get('weaponImbue') in STONE: consumables['mhWeaponImbueId'] = STONE[wo['weaponImbue']]
-    SET_BONUS[TS['StatHitRating']] = 10  # Demonheart Raiment's 2 piece on our synthetic set: 1% hit
+    if worn(997000, 997999): SET_BONUS[TS['StatHitRating']] = 10  # Demonheart Raiment's 2 piece on our synthetic set: 1% hit
     CD.update({20572: '120s', 20554: '180s', 26297: '180s', ('item', 997022): '120s'})
     def remap(n):
         if n.get('spellId') == 26297:  # Berserking: ours keys 26297 (tagged), theirs Forever's 20554
@@ -361,7 +398,7 @@ elif klass == 'ClassDruid':
     copt = {'classOptions': {'innervateTarget': do.get('innervateTarget') or {}}}
     if spec == 'balanceDruid':
         class_opts = {'balanceDruid': {'options': copt}}
-        SET_BONUS[TS['StatHitRating']] = 10  # Grovekeeper's Eclipse's 2 piece on our synthetic set: 1% hit
+        if worn(998000, 998999): SET_BONUS[TS['StatHitRating']] = 10  # Grovekeeper's Eclipse's 2 piece on our synthetic set
     else:  # The Grovekeeper's Ferocity 2 piece (1% attack speed) is registered by cmpsim on the head, 998101.
         class_opts = {'feralCatDruid': {'options': {**copt, 'prepullClearcasting': do.get('prepullClearcasting', False)}}}
     CD.update({('item', 998015): '120s', ('item', 998115): '120s'})
@@ -517,6 +554,13 @@ if not APL.startswith('theirs:'):
     for k in ('spellUsesRemaining', 'spellUsesLostByDelay', 'moveTime', 'inMeleeRange'):
         assert k not in json.dumps(apl), f'{k} left in theirs\' rotation'
 
+# Improved Tracking in theirs needs the Track spell of the target's type up (e26d635da4, 2026-11-24): with
+# --their-mob-type, a hunter tracks that type from the prepull, so the talent counts on both sides.
+TRACK = {'MobTypeBeast': 1494, 'MobTypeDemon': 19878, 'MobTypeDragonkin': 19879, 'MobTypeElemental': 19880,
+         'MobTypeGiant': 19882, 'MobTypeHumanoid': 19883, 'MobTypeUndead': 19884}
+if klass == 'ClassHunter' and opt('--their-mob-type') in TRACK and isinstance(apl, dict):
+    apl.setdefault('prepullActions', []).insert(0, {'action': {'castSpell': {'spellId': {'spellId': TRACK[opt('--their-mob-type')]}}},
+                                                     'doAtValue': {'const': {'val': '-25s'}}})
 ALIGN = {int(k): float(v) for k, v in (x.split('=') for x in os.environ.get('ALIGN', '').split(',') if x)}
 bonus = dict(SET_BONUS)
 for k, v in ALIGN.items(): bonus[k] = bonus.get(k, 0) + v
