@@ -66,6 +66,14 @@ func (rogue *Rogue) registerShank() {
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			rogue.BreakStealth(sim)
+			// Venom goes up before the Shank's damage, so the poison its hit procs already rolls at
+			// Venom's chance and deals its damage (wowsims/forever's EV-0222, Warcraft Logs: of the
+			// Venoms logged with their Shank, 33,743 before its damage, 36,359 in the same
+			// millisecond, 1 after; a fresh Shank's Instant Poison reads 1.24 of a normal hit, as
+			// under Venom). Shank always hits (Always Hit), so it lands.
+			if rogue.VenomAura != nil {
+				rogue.VenomAura.Activate(sim)
+			}
 			baseDamage := rogue.OHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialCritOnly)
 
@@ -73,9 +81,6 @@ func (rogue *Rogue) registerShank() {
 				rogue.AddEnergy(sim, energyGain, energyMetrics)
 				if bootKnifeChance > 0 && sim.Proc(bootKnifeChance, "Boot Knife") {
 					rogue.AddComboPoints(sim, 2, target, cpMetrics)
-				}
-				if rogue.VenomAura != nil {
-					rogue.VenomAura.Activate(sim)
 				}
 			}
 		},

@@ -121,6 +121,36 @@ func TestForeverVenomFromShank(t *testing.T) {
 	}
 }
 
+// Venom goes up before its Shank's damage, so the off hand's poison rolls on the Shank's hit with
+// Venom already up (wowsims/forever's EV-0222).
+func TestForeverVenomBeforeShankDamage(t *testing.T) {
+	options := DefaultRogue.Rogue.Options
+	DefaultRogue.Rogue.Options = &proto.RogueOptions{OffHandPoison: proto.WeaponImbue_InstantPoison}
+	defer func() { DefaultRogue.Rogue.Options = options }()
+	sim, rogue := newForeverRogueSim(t, "00000000000001", 18805, 18816, 1) // Venom only
+	poison := rogue.GetAura("Instant Poison")
+	if rogue.VenomAura == nil || poison == nil || rogue.Shank == nil {
+		t.Fatal("no Venom, Shank or off-hand Instant Poison")
+	}
+	heard := 0
+	onHit := poison.OnSpellHitDealt
+	poison.OnSpellHitDealt = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+		if spell == rogue.Shank {
+			heard++
+			if !rogue.VenomAura.IsActive() {
+				t.Errorf("the Shank's hit reached its poison with Venom down")
+			}
+		}
+		onHit(aura, sim, spell, result)
+	}
+	rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+	rogue.SetGCDTimer(sim, sim.CurrentTime)
+	rogue.Shank.Cast(sim, rogue.CurrentTarget)
+	if heard != 1 {
+		t.Fatalf("the poison heard %d Shank hits, want 1", heard)
+	}
+}
+
 // Ghostly Strike lets the next Ambush or Garrote within 7 sec go without Stealth.
 func TestForeverGhostlyStrikeOpener(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, subtletyPresetTalents, 18805, 18805, 1)
