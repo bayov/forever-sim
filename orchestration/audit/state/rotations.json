@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "b46ca6510f078458c26bf7033453503eb2596566"
+  "master": "b014dfa861df7783c3cac098889f0f2082540e0a"
  },
  "last_pass_at": "2026-12-01T00:54:01Z",
  "pass": 88,
@@ -8,5 +8,5 @@
  "note": "56d0bfbc3..9c69e1c64: Revelation 2026-11-25 hotfix (area once per wave, channel first tick spends charge). No APL changed. Tested Revelation-aware lines on Shadow and Arcane: both lose. Baseline refreshed.",
  "client_build": "1.60.1.71139",
  "baseline": "baseline_9c69e1c_3000it_seed424242.tsv",
- "checked_at": "2026-12-01T06:44:35Z"
+ "checked_at": "2026-12-01T12:45:18Z"
 }
