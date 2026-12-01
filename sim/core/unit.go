@@ -482,6 +482,15 @@ func (unit *Unit) RangedSwingSpeed() float64 {
 	return unit.PseudoStats.RangedSpeedMultiplier
 }
 
+// The ranged speed the unit's auras give it, over its speed at the start of the fight (gear and
+// quiver): 1.3 under Quick Shots, 1.3 x 1.4 with Rapid Fire too.
+func (unit *Unit) RangedSpeedFromAuras() float64 {
+	if unit.initialRangedSwingSpeed == 0 { // before finalize
+		return 1
+	}
+	return unit.RangedSwingSpeed() / unit.initialRangedSwingSpeed
+}
+
 // MultiplyMeleeSpeed will alter the attack speed multiplier and change swing speed of all autoattack swings in progress.
 func (unit *Unit) MultiplyMeleeSpeed(sim *Simulation, amount float64) {
 	unit.PseudoStats.MeleeSpeedMultiplier *= amount

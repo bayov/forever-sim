@@ -13,6 +13,12 @@ import (
 // A Forever hunter on the synthetic ranged set (15% quiver), changed by edit, before the pull.
 func newHasteHunter(t *testing.T, edit func(*proto.Player)) *Hunter {
 	t.Helper()
+	_, hunter := newHasteSim(t, edit)
+	return hunter
+}
+
+func newHasteSim(t *testing.T, edit func(*proto.Player)) (*core.Simulation, *Hunter) {
+	t.Helper()
 	player := &proto.Player{
 		Class:              proto.Class_ClassHunter,
 		Race:               proto.Race_RaceOrc,
@@ -32,7 +38,7 @@ func newHasteHunter(t *testing.T, edit func(*proto.Player)) *Hunter {
 		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 	}, simsignals.CreateSignals())
 	sim.Reset()
-	return sim.Raid.Parties[0].Players[0].(HunterAgent).GetHunter()
+	return sim, sim.Raid.Parties[0].Players[0].(HunterAgent).GetHunter()
 }
 
 func withBonusHaste(percent float64) func(*proto.Player) {
@@ -92,5 +98,34 @@ func TestMeleeOnlyHasteEnchant(t *testing.T) {
 		if got := hunter.RangedSwingSpeed() / base.RangedSwingSpeed(); math.Abs(got-c.ranged) > 1e-9 {
 			t.Errorf("%s makes the ranged speed x%.6f, want x%.2f", c.name, got, c.ranged)
 		}
+	}
+}
+
+// A Forever pet's focus comes back 10 a second times Bestial Discipline, faster by each of the
+// hunter's ranged haste auras while they last (EV-0072: Quick Shots 1.290, Rapid Fire 1.391, both
+// 1.797 of 490 pets' regen). The quiver's 15% and the gear's haste don't count.
+func TestForeverPetFocusFollowsRangedHasteAuras(t *testing.T) {
+	sim, hunter := newHasteSim(t, func(player *proto.Player) {
+		player.Spec = PlayerOptionsCat
+		player.Equipment.Items[proto.ItemSlot_ItemSlotHands] = &proto.ItemSpec{Id: 239514}
+	})
+	pet := hunter.pet
+	discipline := 1 + 0.1*float64(hunter.Talents.BestialDiscipline)
+	perSecond := func() float64 { return pet.CurrentFocusPerSecond() / discipline }
+	if got := perSecond(); math.Abs(got-10) > 1e-9 {
+		t.Errorf("with a 15%% quiver and 2%% gear haste the pet regains %.4f focus a second over Bestial Discipline, want 10", got)
+	}
+	hunter.RapidFireAura.Activate(sim)
+	if got := perSecond(); math.Abs(got-14) > 1e-9 {
+		t.Errorf("under Rapid Fire the pet regains %.4f focus a second over Bestial Discipline, want 14", got)
+	}
+	hunter.MultiplyRangedSpeed(sim, 1.3) // Quick Shots
+	if got := perSecond(); math.Abs(got-18.2) > 1e-9 {
+		t.Errorf("under Rapid Fire and Quick Shots the pet regains %.4f focus a second over Bestial Discipline, want 18.2", got)
+	}
+	hunter.MultiplyRangedSpeed(sim, 1/1.3)
+	hunter.RapidFireAura.Deactivate(sim)
+	if got := perSecond(); math.Abs(got-10) > 1e-9 {
+		t.Errorf("after Rapid Fire the pet regains %.4f focus a second over Bestial Discipline, want 10", got)
 	}
 }
