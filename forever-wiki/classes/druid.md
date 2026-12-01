@@ -10,6 +10,19 @@ Warning on multi-rank NEW and CHANGED talents: the footage showed rank 1 only. T
 
 Update 2026-10-12: every multi-rank talent below that is still in the tree was checked against the client's per-rank curves (TraitDefinitionEffectPoints and CurvePoint, build 1.60.1.70338) and the sim's per-rank values match them, so those are marked [ranks settled by the 70338 trait curves]. Talents marked [not in client 70338] are no longer in the tree; the current tree is in the "Beta client 1.60.1.70338" section.
 
+## Balance rework, hotfix push 114344 (2026-11-25)
+
+Blizzard's "Balance Druid Adjustments - November 25" (us.forums.blizzard.com t/2429007) reached the launch realms as server hotfix push 114344 on client 1.60.1.71139 (wago.tools hotfixes, region 91, 59 enUS rows; the client's own Trait tables are unchanged). `tools/forever_talents/client/druid.json` is generated from `1.60.1.71139+hf`. The tree keeps its shape: the renamed talents sit on their old squares, so talent strings keep their positions, but Improved Starfire has 2 ranks.
+
+- **Starlight Wrath** (16814, was Improved Wrath): 0.1 sec a point off Wrath and Starfire (cast time row 695185's class mask 1 -> 5), 10% a point off Wrath's mana cost.
+- **Moon and Stars** (16821, was Improved Moonfire): its Moonfire crit and damage, plus a 50 / 100% chance that a hit taken doesn't push back Starfire (row 1375503, aura 108 misc 9; curve 129045).
+- **Improved Starfire** (16850): 2 ranks, an 8 / 15% chance to stun (curve 109039). Its cast time row 695079 is a dummy now.
+- **Eclipse** (408248): also 7 / 13 / 20% crit on Wrath at all times (row 1375522, aura 107 misc 7, curve 129042).
+- **Dreamstate** (408258, on Moonfury's square, 5 ranks): an Innervate cast on someone else gives the druid 20% a point of its effect (curve 85335). Moonfury's 2% a point Arcane and Nature damage is gone.
+- **Moonkin Form**: 10% more Arcane and Nature damage while in the form (24905's row 1375519, aura 79 misc 72).
+
+The sim has all six (`sim/druid/talents.go`, `forms.go`, `innervate.go`). The Level 60 Balance and Balance Wrath presets are both `5532220115001301--555203` now: Improved Starfire and Dreamstate do no damage, so their 10 points go to Genesis 5 and Moonglow 3 (Moonkin Form needs 30 points above it) and to Heart of the Wild 5 and Reflection 2.
+
 ## Client 1.60.1.70753 and the November 2 development notes (2026-11-03)
 
 Client 70753 bakes the 2026-10-30 hotfix's tree into its own tables (the druid tree below is unchanged) and adds Poised. Blizzard's notes of 2 November (post 9) also raise the cat's and Balance's damage, but none of those values is in the client, Wowhead or a hotfix yet; under standards 37 the sim takes the notes' numbers (gated under Forever, `sim/druid/tuning_70753.go`). The ledger is `orchestration/round_70753/druid.md`.
