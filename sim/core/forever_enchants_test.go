@@ -3,6 +3,10 @@
 package core
 
 import (
+	"encoding/json"
+	"os"
+	"regexp"
+	"strconv"
 	"testing"
 
 	"github.com/wowsims/classic/sim/core/stats"
@@ -39,5 +43,56 @@ func TestForeverHighLevelEnchants(t *testing.T) {
 			continue
 		}
 		expectStats(t, c.name, enchant.Stats, c.want)
+	}
+}
+
+// Every enchant with attack speed hastes ranged unless the client's spell is melee haste alone:
+// meleeOnlyHasteEnchants must hold exactly those whose spell has no ranged haste aura, 140
+// (A_MOD_RANGED_HASTE) or 342 (melee and ranged), in the client's enchants (forever_enchants.json).
+func TestMeleeOnlyHasteEnchants(t *testing.T) {
+	raw, err := os.ReadFile("../../assets/db_inputs/forever_enchants.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var file struct {
+		Enchants map[string]struct {
+			Enchant int32    `json:"enchant"`
+			Other   []string `json:"other"`
+		} `json:"enchants"`
+	}
+	if err := json.Unmarshal(raw, &file); err != nil {
+		t.Fatal(err)
+	}
+	auraRe := regexp.MustCompile(`aura (\d+)`)
+	auras := map[int32][]int{}
+	for _, e := range file.Enchants {
+		for _, o := range e.Other {
+			if m := auraRe.FindStringSubmatch(o); m != nil {
+				aura, _ := strconv.Atoi(m[1])
+				auras[e.Enchant] = append(auras[e.Enchant], aura)
+			}
+		}
+	}
+	checked := 0
+	for id, enchant := range EnchantsByEffectID {
+		if enchant.Stats[stats.MeleeHaste] == 0 {
+			continue
+		}
+		checked++
+		list, ok := auras[id]
+		if !ok {
+			t.Errorf("haste enchant %d is not in forever_enchants.json", id)
+			continue
+		}
+		ranged := false
+		for _, aura := range list {
+			ranged = ranged || aura == 140 || aura == 342
+		}
+		if meleeOnlyHasteEnchants[id] == ranged {
+			t.Errorf("haste enchant %d has auras %v: melee only %v, want %v", id, list, meleeOnlyHasteEnchants[id], !ranged)
+		}
+	}
+	if checked == 0 {
+		t.Error("no haste enchant in the database")
 	}
 }

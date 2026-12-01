@@ -474,8 +474,12 @@ func (unit *Unit) ArmorPenetrationPercentage(armorPenRating float64) float64 {
 	return max(min(armorPenRating/ArmorPenPerPercentArmor, 100.0)*0.01, 0.0)
 }
 
+// The ranged speed, as SwingSpeed is the melee: gear and enchant haste (the MeleeHaste stat) are
+// in RangedSpeedMultiplier already (Character.applyEquipment), so the stat isn't counted again.
+// It was, which hasted a hunter's Auto Shot twice by its gear (Lone Wolf 35.5 DPS, the 2026-12-01
+// wowsims/forever sweep).
 func (unit *Unit) RangedSwingSpeed() float64 {
-	return unit.PseudoStats.RangedSpeedMultiplier * (1 + (unit.stats[stats.MeleeHaste] / (HasteRatingPerHastePercent * 100)))
+	return unit.PseudoStats.RangedSpeedMultiplier
 }
 
 // MultiplyMeleeSpeed will alter the attack speed multiplier and change swing speed of all autoattack swings in progress.
