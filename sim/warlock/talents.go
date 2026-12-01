@@ -394,6 +394,18 @@ func (warlock *Warlock) soulSiphonMultiplier(target *core.Unit) float64 {
 	return 1 + 0.04*float64(warlock.Talents.SoulSiphon)*float64(effects)
 }
 
+// soulSiphonTick is a tick of Drain Life, Drain Soul or Wrack with Soul Siphon. The count is read at
+// each tick, not when the channel lands (wowsims/forever EV-0205: 728 Wrack and 224 Drain Life ticks
+// of an Affliction warlock, where a pair of ticks with one effect falling off between them reads the
+// per-tick ratio, not 1).
+func (warlock *Warlock) soulSiphonTick(sim *core.Simulation, target *core.Unit, dot *core.Dot, outcome core.OutcomeApplier) *core.SpellResult {
+	snapshot := dot.SnapshotAttackerMultiplier
+	dot.SnapshotAttackerMultiplier *= warlock.soulSiphonMultiplier(target)
+	result := dot.CalcSnapshotDamage(sim, target, outcome)
+	dot.SnapshotAttackerMultiplier = snapshot
+	return result
+}
+
 ///////////////////////////////////////////////////////////////////////////
 //                            Demonology Talents
 ///////////////////////////////////////////////////////////////////////////

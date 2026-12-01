@@ -172,9 +172,10 @@ func TestWarlockWrackAgonyMidChannel(t *testing.T) {
 }
 
 // TestWarlockSoulSiphon70888 checks Soul Siphon 3/3 on Wrack: 12% for each of Corruption, Siphon
-// Life and Bane of Agony on the target, 36% with all three, and nothing for a curse.
+// Life and Bane of Agony on the target, 36% with all three, and nothing for a curse. The count is
+// read at each tick (EV-0205), so Corruption falling off mid-channel takes its 12% off the next tick.
 func TestWarlockSoulSiphon70888(t *testing.T) {
-	multiplier := func(withDots bool) float64 {
+	tick := func(withDots, corruptionFalls bool) float64 {
 		sim, lock := newWarlockSim(t, wrackTalents, &proto.WarlockOptions{})
 		target := lock.CurrentTarget
 		var got float64
@@ -186,12 +187,19 @@ func TestWarlockSoulSiphon70888(t *testing.T) {
 				agony.Apply(sim)
 			}
 			lock.Wrack.Dot(target).Apply(sim)
-			got = lock.Wrack.Dot(target).SnapshotAttackerMultiplier
+			if corruptionFalls {
+				last(lock.Corruption).Dot(target).Deactivate(sim)
+			}
+			got = lock.Wrack.ExpectedTickDamageFromCurrentSnapshot(sim, target)
 		})
 		runSim(sim)
 		return got
 	}
-	if got := multiplier(true) / multiplier(false); math.Abs(got-1.36) > 1e-9 {
+	without := tick(false, false)
+	if got := tick(true, false) / without; math.Abs(got-1.36) > 1e-9 {
 		t.Errorf("Wrack with Corruption, Siphon Life and Bane of Agony up and Soul Siphon 3/3: x%.4f, want x1.36", got)
+	}
+	if got := tick(true, true) / without; math.Abs(got-1.24) > 1e-9 {
+		t.Errorf("Wrack's tick after Corruption fell off mid-channel: x%.4f, want x1.24", got)
 	}
 }
