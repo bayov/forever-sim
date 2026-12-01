@@ -90,6 +90,13 @@ func revealSim(t *testing.T, set revealSet, n int) *core.Character {
 // revealSimWith is revealSim with other items in the slots the set's pieces leave free.
 func revealSimWith(t *testing.T, set revealSet, n int, others map[proto.ItemSlot]int32) *core.Character {
 	t.Helper()
+	_, c := revealSimAndCharacter(t, set, n, others)
+	return c
+}
+
+// revealSimAndCharacter is revealSimWith that also returns the sim.
+func revealSimAndCharacter(t *testing.T, set revealSet, n int, others map[proto.ItemSlot]int32) (*core.Simulation, *core.Character) {
+	t.Helper()
 	specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
 	for i := range specs {
 		specs[i] = &proto.ItemSpec{}
@@ -110,7 +117,7 @@ func revealSimWith(t *testing.T, set revealSet, n int, others map[proto.ItemSlot
 		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 	}, simsignals.CreateSignals())
 	s.Reset()
-	return s.Raid.Parties[0].Players[0].GetCharacter()
+	return s, s.Raid.Parties[0].Players[0].GetCharacter()
 }
 
 // checkProc checks that the 4-piece bonus registers the aura and 3 pieces don't.
@@ -183,6 +190,29 @@ func TestForeverSoulforgeArmor(t *testing.T) {
 	checkProc(t, set, "Crusader's Wrath (Melee)")
 	checkProc(t, set, "Crusader's Wrath (Spell)")
 	checkProc(t, set, "Crusader's Wrath")
+
+	// EV-0144: a landed white swing rolls Crusader's Wrath, and a Windfury Totem hit never does.
+	sim, c := revealSimAndCharacter(t, set, 4, nil)
+	buff := c.GetAura("Crusader's Wrath")
+	procs := func(source core.ActionID) int {
+		restore := c.AutoAttacks.SetExtraAttackSourceForTest(source)
+		defer restore()
+		n := 0
+		for range 2000 {
+			buff.Deactivate(sim)
+			c.OnSpellHitDealt(sim, c.AutoAttacks.MHAuto(), &core.SpellResult{Target: sim.GetTargetUnit(0), Outcome: core.OutcomeHit})
+			if buff.IsActive() {
+				n++
+			}
+		}
+		return n
+	}
+	if n := procs(core.ActionID{}); n == 0 {
+		t.Errorf("2000 white swings procced no Crusader's Wrath")
+	}
+	if n := procs(core.ActionID{SpellID: core.WindfuryBuffSpellId[3]}); n != 0 {
+		t.Errorf("Windfury Totem hits procced Crusader's Wrath %d times, want none", n)
+	}
 }
 
 func TestForeverVestmentsOfTheVirtuous(t *testing.T) {

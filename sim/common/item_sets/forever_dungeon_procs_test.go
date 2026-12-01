@@ -6,6 +6,8 @@ import (
 	"time"
 
 	"github.com/wowsims/classic/sim/core"
+	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/sim/core/stats"
 )
 
 // EV-0144: the dungeon set procs whose rows state 100% and no rate fire at the procs per minute
@@ -15,7 +17,7 @@ func TestForeverDungeonSetProcRates(t *testing.T) {
 		name      string
 		got, want float64
 	}{
-		{"Crusader's Wrath", CrusadersWrathPPM, 0.9},
+		{"Crusader's Wrath", CrusadersWrathPPM, 1},
 		{"The Furious Storm", FuriousStormPPM, 1},
 		{"Nature's Bounty", naturesBountyPPM, 1},
 		{"Rogue Armor Energize", rogueArmorEnergizePPM, 0.8},
@@ -61,5 +63,31 @@ func TestForeverScholomanceSetChances(t *testing.T) {
 	}
 	if len(windfuryWeaponHits) != 4 || windfuryWeaponHits[3] != 16362 {
 		t.Errorf("Windfury Weapon hits: %v", windfuryWeaponHits)
+	}
+}
+
+type devilsaurAgent struct{ core.Character }
+
+func (a *devilsaurAgent) GetCharacter() *core.Character { return &a.Character }
+func (a *devilsaurAgent) Initialize()                   {}
+func (a *devilsaurAgent) ApplyTalents()                 {}
+func (a *devilsaurAgent) Reset(_ *core.Simulation)      {}
+
+// Devilsaur Armor's 2-piece gives 2% melee hit, and under Forever 2% spell hit too (460230:
+// ItemSetSpell 7872, SpellEffect auras 54 and 55, client 1.60.1.71091).
+func TestDevilsaurArmorHit(t *testing.T) {
+	for _, c := range []struct {
+		ruleset  proto.Ruleset
+		spellHit float64
+	}{{proto.Ruleset_RulesetForever, float64(2 * core.SpellHitRatingPerHitChance)}, {proto.Ruleset_RulesetClassic, 0}} {
+		agent := &devilsaurAgent{Character: core.Character{Unit: core.Unit{Env: &core.Environment{Ruleset: c.ruleset}}}}
+		ItemSetDevilsaurArmor.Bonuses[2](agent)
+		ch := agent.GetCharacter()
+		if got, want := ch.GetStat(stats.MeleeHit), float64(2*core.MeleeHitRatingPerHitChance); got != want {
+			t.Errorf("%v: melee hit %v, want %v", c.ruleset, got, want)
+		}
+		if got := ch.GetStat(stats.SpellHit); got != c.spellHit {
+			t.Errorf("%v: spell hit %v, want %v", c.ruleset, got, c.spellHit)
+		}
 	}
 }

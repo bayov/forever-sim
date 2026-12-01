@@ -94,10 +94,15 @@ var ItemSetDevilsaurArmor = core.NewItemSet(core.ItemSet{
 	Name: "Devilsaur Armor",
 	ID:   143,
 	Bonuses: map[int32]core.ApplyEffect{
-		// Improves your chance to hit by 2%.
+		// Improves your chance to hit by 2%. Under Forever the 2-piece casts 460230, "Improves your
+		// chance to hit with all spells and attacks by 2%" (client 1.60.1.71091: ItemSetSpell 7872,
+		// set 143 at 2 pieces; SpellEffect auras 54 and 55, melee and spell hit, 2 each).
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStat(stats.MeleeHit, 2*core.MeleeHitRatingPerHitChance)
+			if character.Env.IsForever() {
+				character.AddStat(stats.SpellHit, 2*core.SpellHitRatingPerHitChance)
+			}
 		},
 	},
 })
