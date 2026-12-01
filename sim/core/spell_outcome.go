@@ -277,6 +277,10 @@ func (spell *Spell) OutcomeMeleeWhiteNoHitCounter(sim *Simulation, result *Spell
 }
 func (spell *Spell) outcomeMeleeWhite(sim *Simulation, result *SpellResult, attackTable *AttackTable, countHits bool) {
 	unit := spell.Unit
+	if unit.PseudoStats.HitTakesAllAvoidance {
+		spell.outcomeMeleeWhiteHitTakesAllAvoidance(sim, result, attackTable, countHits)
+		return
+	}
 	roll := sim.RandomFloat("White Hit Table")
 	glanceRoll := sim.RandomFloat("White Hit Glancing Penalty")
 	chance := 0.0
@@ -297,6 +301,66 @@ func (spell *Spell) outcomeMeleeWhite(sim *Simulation, result *SpellResult, atta
 			!result.applyAttackTableCrit(spell, attackTable, roll, &chance, countHits) {
 			result.applyAttackTableHit(spell, countHits)
 		}
+	}
+}
+
+// A white swing whose hit takes misses, dodges and parries off by the same share: the swing is
+// avoided max(0, miss + dodge + parry - hit) of the time, split between the three as their base
+// chances are. While the hit is below the miss chance this avoids as often as the usual table,
+// which takes the hit off the misses alone; past it, the hit goes on taking dodges and parries.
+// Summon Hawk's hawk (EV-0074: 455,452 hawk swings of 1,334 characters in 1,616 Warcraft Logs
+// reports, 2026-11-24 to 11-26; 3.86% missed, 3.19% dodged and 0.64% parried at the owner's 0%
+// hit, 0.13%, 0.08% and 0.03% at 5%).
+func (spell *Spell) outcomeMeleeWhiteHitTakesAllAvoidance(sim *Simulation, result *SpellResult, attackTable *AttackTable, countHits bool) {
+	unit := spell.Unit
+	roll := sim.RandomFloat("White Hit Table")
+	glanceRoll := sim.RandomFloat("White Hit Glancing Penalty")
+
+	miss := attackTable.BaseMissChance
+	if unit.AutoAttacks.IsDualWielding && !unit.PseudoStats.DisableDWMissPenalty {
+		miss += 0.19
+	}
+	dodge, parry := 0.0, 0.0
+	if !result.Target.PseudoStats.Stunned {
+		expertise := attackTable.Attacker.stats[stats.Expertise] / 100
+		dodge = max(0, attackTable.BaseDodgeChance-attackTable.Defender.PseudoStats.DodgeReduction-expertise)
+		if unit.PseudoStats.InFrontOfTarget {
+			parry = max(0, attackTable.BaseParryChance-expertise)
+		}
+	}
+	share := 0.0
+	if avoided := miss + dodge + parry; avoided > 0 {
+		share = max(0, avoided-spell.PhysicalHitChance(attackTable)) / avoided
+	}
+
+	chance := miss * share
+	avoid := func(outcome HitOutcome, counter *int32) bool {
+		if roll >= chance {
+			return false
+		}
+		result.Outcome = outcome
+		if countHits {
+			*counter++
+		}
+		result.Damage = 0
+		return true
+	}
+	metrics := &spell.SpellMetrics()[result.Target.UnitIndex]
+	if avoid(OutcomeMiss, &metrics.Misses) {
+		return
+	}
+	chance += dodge * share
+	if avoid(OutcomeDodge, &metrics.Dodges) {
+		return
+	}
+	chance += parry * share
+	if avoid(OutcomeParry, &metrics.Parries) {
+		return
+	}
+	if !result.applyAttackTableGlance(spell, attackTable, roll, &chance, glanceRoll, countHits) &&
+		!(unit.PseudoStats.InFrontOfTarget && result.applyAttackTableBlock(spell, attackTable, roll, &chance, countHits)) &&
+		!result.applyAttackTableCrit(spell, attackTable, roll, &chance, countHits) {
+		result.applyAttackTableHit(spell, countHits)
 	}
 }
 
