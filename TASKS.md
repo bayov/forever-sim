@@ -578,3 +578,9 @@ wording instead.
   - The item DB's `unique` comes from Wowhead tooltips (tools/database/wowhead_tooltips.go:469), so the BiS finder could pair 19325 with 21563. No gear set wears both today; caster BiS lists (ui/mage/bis, ui/warlock/bis, ui/shadow_priest/bis) rank both.
   - 21563's class allowlist comes from wago ItemSparse (tools/database/gen_db/main.go:422) and the push is server-only, so regenerating from 71139 keeps −1136 until a client build carries it.
   - Check the Arcanoweave Cloak 272411 (same push) once Wowhead or foreverchanges shows its stats; add it to ForeverItems if a sim spec wants it.
+- [ ] 2026-12-01 — Record server pushes 114450–114510 (after 114448, still build 71139) in orchestration/update_ledger.md: no ledger row or TASKS item names them, and none changes a number the sim models (the daily update found them on wago.tools/hotfixes, product wowf, region 91) [source: foreverchanges]
+  - 114450 Wrack 1316697: SpellMisc 862720 Attributes_14 0 → 64 (flag only; sim/warlock/wrack.go unchanged).
+  - 114473 Muculent Rot debuff 1316387 (from 1316388): SpellEffect 1349077/1349078 base −15 → −5, per level −0.75 → 0 (Stamina and Spirit −15% → −5%, decoded by column position). Not in the sim.
+  - 114464 Band of Don ItemLimitCategory 722 again (see the 2026-11-28 item); 114480 Sap and 114481 Demoralizing Roar re-push rows identical to client 71139.
+  - 114509/114510: new Item/ItemSparse rows 279024–279042 and 278228 with no payload (class 15, subclass 8, likely cosmetic). Check names once a build or foreverchanges shows them.
+  - wago's created_at is ingest time, so the push dates are unknown; https://wago.tools/hotfixes?product=wowf
