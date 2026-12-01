@@ -4,7 +4,7 @@
     "backgroundUrl": "https://wow.zamimg.com/images/wow/talents/backgrounds/classic/283.jpg",
     "talents": [
       {
-        "fieldName": "improvedWrath",
+        "fieldName": "starlightWrath",
         "location": {
           "rowIdx": 0,
           "colIdx": 1
@@ -17,8 +17,8 @@
           16818
         ],
         "maxPoints": 5,
-        "name": "Improved Wrath",
-        "description": "Reduces the cast time of your Wrath spell by {0} sec and its Mana cost by {1}%.",
+        "name": "Starlight Wrath",
+        "description": "Reduces the cast time of your Wrath and Starfire spells by {0} sec and the Mana cost of your Wrath spell by {1}%.",
         "ranks": [
           [
             0.1,
@@ -106,7 +106,7 @@
         "icon": "spell_nature_sentinal"
       },
       {
-        "fieldName": "improvedMoonfire",
+        "fieldName": "moonAndStars",
         "location": {
           "rowIdx": 1,
           "colIdx": 1
@@ -119,14 +119,16 @@
           16825
         ],
         "maxPoints": 2,
-        "name": "Improved Moonfire",
-        "description": "Increases the damage and critical strike chance of your Moonfire spell by {0}%.",
+        "name": "Moon and Stars",
+        "description": "Increases the damage and critical strike chance of your Moonfire spell by {0}% and gives your Starfire spell a {1}% chance not to lose casting time from taking damage.",
         "ranks": [
           [
-            5
+            5,
+            50
           ],
           [
-            10
+            10,
+            100
           ]
         ],
         "icon": "spell_nature_starfall"
@@ -308,37 +310,21 @@
           16925,
           16926
         ],
-        "maxPoints": 5,
+        "maxPoints": 2,
         "name": "Improved Starfire",
-        "description": "Reduces the cast time of Starfire by {0} sec and Starfire has a {1}% chance to stun its target for {2} sec.",
+        "description": "Your Starfire spell has a {0}% chance to stun its target for {1} sec.",
         "ranks": [
           [
-            0.1,
-            3,
+            8,
             3
           ],
           [
-            0.2,
-            6,
-            3
-          ],
-          [
-            0.3,
-            9,
-            3
-          ],
-          [
-            0.4,
-            12,
-            3
-          ],
-          [
-            0.5,
             15,
             3
           ]
         ],
-        "icon": "spell_arcane_starfire"
+        "icon": "spell_arcane_starfire",
+        "notSimulated": true
       },
       {
         "fieldName": "overgrowth",
@@ -397,21 +383,24 @@
         ],
         "maxPoints": 3,
         "name": "Eclipse",
-        "description": "Your Wrath spell reduces the cast time of your next {0} Starfire spells by {1} sec. Stores up to {2} charges. Lasts {3} sec.",
+        "description": "Increases the critical strike chance of your Wrath spell by {0}%, and your Wrath spell reduces the cast time of your next {1} Starfire spells by {2} sec. Stores up to {3} charges. Lasts {4} sec.",
         "ranks": [
           [
+            7,
             2,
             0.17,
             4,
             15
           ],
           [
+            13,
             2,
             0.33,
             4,
             15
           ],
           [
+            20,
             2,
             0.5,
             4,
@@ -421,39 +410,39 @@
         "icon": "ability_druid_eclipse"
       },
       {
-        "fieldName": "moonfury",
+        "fieldName": "dreamstate",
         "location": {
           "rowIdx": 5,
           "colIdx": 1
         },
         "spellIds": [
-          16896,
-          16897,
-          16899,
-          16900,
-          16901
+          408258,
+          408258,
+          408258,
+          408258,
+          408258
         ],
         "maxPoints": 5,
-        "name": "Moonfury",
-        "description": "Increases the damage done by your Arcane and Nature spells by {0}%.",
+        "name": "Dreamstate",
+        "description": "When you cast Innervate on a target other than yourself, you gain {0}% of the effect as well.",
         "ranks": [
           [
-            2
+            20
           ],
           [
-            4
+            40
           ],
           [
-            6
+            60
           ],
           [
-            8
+            80
           ],
           [
-            10
+            100
           ]
         ],
-        "icon": "spell_nature_moonglow"
+        "icon": "ability_druid_dreamstate"
       },
       {
         "fieldName": "moonkinForm",
@@ -469,6 +458,7 @@
         "description": "Transforms the Druid into Moonkin Form. While in this form, the armor contribution from items is increased by {0}% and all party members within {1} yards have their critical chance increased by {2}%, exclusive with Leader of the Pack. The Moonkin cannot cast healing spells while shapeshifted. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
         "ranks": [
           [
+            10,
             100,
             360,
             45,
@@ -1395,7 +1385,7 @@
         ],
         "maxPoints": 1,
         "name": "Swiftmend",
-        "description": "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect of the consumed spell.",
+        "description": "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect.",
         "ranks": [
           []
         ],

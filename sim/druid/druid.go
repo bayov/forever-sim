@@ -98,6 +98,7 @@ type Druid struct {
 	ClearcastingAura         *core.Aura
 	EclipseAura              *core.Aura
 	DemoralizingRoarAuras    core.AuraArray
+	DreamstateAura           *core.Aura
 	EnrageAura               *core.Aura
 	FaerieFireAuras          core.AuraArray
 	FrenziedRegenerationAura *core.Aura

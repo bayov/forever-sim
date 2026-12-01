@@ -22,8 +22,8 @@ import (
 
 // The druid's talent trees, in the order of their talent strings (proto/druid.proto).
 var druidTrees = [3][]string{
-	{"improvedWrath", "genesis", "moonglow", "improvedMoonfire", "naturesMajesty", "naturesReach", "improvedEntanglingRoots",
-		"naturesSplendor", "insectSwarm", "vengeance", "improvedStarfire", "overgrowth", "naturesGrace", "eclipse", "moonfury", "moonkinForm"},
+	{"starlightWrath", "genesis", "moonglow", "moonAndStars", "naturesMajesty", "naturesReach", "improvedEntanglingRoots",
+		"naturesSplendor", "insectSwarm", "vengeance", "improvedStarfire", "overgrowth", "naturesGrace", "eclipse", "dreamstate", "moonkinForm"},
 	{"ferocity", "furor", "feralSwiftness", "feralInstinct", "brutalImpact", "thickHide", "shreddingAttacks", "savageFury",
 		"feralCharge", "sharpenedClaws", "predatoryStrikes", "lacerate", "predatoryDiscipline", "bloodFrenzy", "leaderOfThePack",
 		"naturalInstinct", "rendAndTear", "naturalReaction", "primalBite", "shiftingPower"},
