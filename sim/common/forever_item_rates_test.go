@@ -90,10 +90,18 @@ func TestForeverWeaponProcRates(t *testing.T) {
 		forever, classic float64 // procs per minute
 		ignore           []int32 // the item's spells that are not its proc
 	}{
-		{"Felstriker (EV-0136)", common.Felstriker, 0.55, 1, nil},
+		{"Felstriker (EV-0136)", common.Felstriker, 0.5, 1, nil},
 		{"Brain Hacker (EV-0132)", common.BrainHacker, 0.95, 0, nil},
 		{"Destiny (EV-0132)", common.Destiny, 1.05, 1, nil},
-		{"Sword of Zeal (EV-0175)", common.SwordOfZeal, 1.95, 1, nil},
+		{"Sword of Zeal (EV-0175)", common.SwordOfZeal, 2, 1, nil},
+		{"Alcor's Sunrazor (EV-0221)", common.AlcorsSunrazor, 1.95, 1, nil},
+		{"Ebon Hilt of Marduk (EV-0234)", common.EbonHiltOfMarduk, 1.95, 1, nil},
+		{"Hand of Edward the Odd (EV-0234)", common.HandOfEdwardTheOdd, 1.15, 1, nil},
+		{"Seeping Willow (EV-0003)", common.SeepingWillow, 2.1, 0.5, nil},
+		{"Electrified Dagger (EV-0183)", common.ElectrifiedDagger, 1.35, 1.4, nil},
+		{"Witchfury (EV-0136)", common.Witchfury, 1, 0, nil},
+		{"Soul Breaker (EV-0234)", common.SoulBreaker, 1.85, 0, nil},
+		{"Shimmering Platinum Warhammer (EV-0177)", common.ShimmeringPlatinumWarhammer, 2.05, 0, nil},
 		{"Iceblade Hacker (EV-0136)", common.IcebladeHacker, 2, 0, []int32{1298414}},
 		{"Heart of Wyrmthalak (EV-0133)", common.HeartOfWyrmthalak, 1.95, 0.4, nil},
 		// Weapons the sim had no effect for (forever_item_procs_ev.go).
@@ -112,6 +120,24 @@ func TestForeverWeaponProcRates(t *testing.T) {
 			if math.Abs(got-want)*n > 4*math.Sqrt(want*n)+1 {
 				t.Errorf("%s on %v: procs on %.4f of hits, want %.4f (%.2f PPM)", c.name, r.ruleset, got, want, r.ppm)
 			}
+		}
+	}
+}
+
+// Destiny's Strength lasts 12 sec under Forever (SpellMisc 17152, DurationIndex 29, clients 70938
+// and 71091; the Forever tooltip) and 10 sec on Classic.
+func TestForeverDestinyDuration(t *testing.T) {
+	for _, c := range []struct {
+		ruleset proto.Ruleset
+		want    time.Duration
+	}{{proto.Ruleset_RulesetForever, 12 * time.Second}, {proto.Ruleset_RulesetClassic, 10 * time.Second}} {
+		_, ch := newWarriorWith(t, c.ruleset, common.Destiny, proto.MobFamily_MobFamilyUnknown)
+		aura := ch.GetAura("Destiny")
+		if aura == nil {
+			t.Fatalf("%v: no Destiny aura", c.ruleset)
+		}
+		if aura.Duration != c.want {
+			t.Errorf("%v: Destiny lasts %v, want %v", c.ruleset, aura.Duration, c.want)
 		}
 	}
 }

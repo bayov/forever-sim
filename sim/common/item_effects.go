@@ -230,8 +230,12 @@ func init() {
 	// 1 PPM from Armaments Discord
 	// Forever: Firebolt (18833) is 105 with variance 0.2, 94.5 to 115.5, since client 1.60.1.70425
 	// (90 with variance 0.333, 75 to 105, through 70374). Not in the development notes.
-	itemhelpers.CreateWeaponCoHProcDamageByRuleset(AlcorsSunrazor, "Alcor's Sunrazor", 1.0, 18833, core.SpellSchoolFire,
-		[2]float64{75, 30}, [2]float64{94.5, 21}, 0, core.DefenseTypeMagic)
+	// EV-0221: under Forever it procs 1.95 times a minute, measured 1.95 [1.84, 1.99] on 595 procs
+	// in 14,084 hits of 6 wearers (wowsims/forever, Warcraft Logs).
+	itemhelpers.CreateWeaponCoHProcByRuleset(AlcorsSunrazor, "Alcor's Sunrazor", core.SpellSchoolFire,
+		itemhelpers.WeaponProc{PPM: 1.0, SpellID: 18833, DmgMin: 75, DmgRange: 30},
+		itemhelpers.WeaponProc{PPM: 1.95, SpellID: 18833, DmgMin: 94.5, DmgRange: 21},
+		0, core.DefenseTypeMagic)
 
 	//https://www.wowhead.com/classic/item=12798/annihilator
 	// Chance on hit: Reduces an enemy's armor by 200.  Stacks up to 3 times.
@@ -1056,11 +1060,14 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=647/destiny
 	// EV-0132: under Forever it procs 1.05 times a minute (wowsims/forever, Warcraft Logs).
+	// Under Forever the buff lasts 12 sec: SpellMisc of 17152 has DurationIndex 29 (12 sec) in
+	// clients 70938 and 71091, where Classic's is 10 sec, and Forever's tooltip says "for 12 sec"
+	// (tools/dps_report/forever_tt_cache/forever/spell/17152.json).
 	itemhelpers.CreateWeaponProcAuraByRuleset(Destiny, "Destiny", 1.0, 1.05, func(character *core.Character) *core.Aura {
 		return character.RegisterAura(core.Aura{
 			ActionID: core.ActionID{SpellID: 17152},
 			Label:    "Destiny",
-			Duration: time.Second * 10,
+			Duration: core.Ternary(character.Env.IsForever(), time.Second*12, time.Second*10),
 			OnGain: func(aura *core.Aura, sim *core.Simulation) {
 				character.AddStatDynamic(sim, stats.Strength, 200)
 			},
@@ -1195,8 +1202,9 @@ func init() {
 	// Chance on hit: Corrupts the target, causing 210 damage over 3 sec.
 	// Forever (revealed Nov 11-12, 1.60.1.70888): the same spell 18656 deals 84 over 9 sec,
 	// 28 every 3 sec (SpellEffect base points 28, period 3000 ms).
-	// TODO: Proc rate assumed and needs testing
-	itemhelpers.CreateWeaponProcSpell(EbonHiltOfMarduk, "Ebon Hilt of Marduk", 1.0, func(character *core.Character) *core.Spell {
+	// Classic's proc rate is assumed. EV-0234: under Forever it procs 1.95 times a minute, measured
+	// 1.96 [1.84, 2.02] on 804 procs in 9,105 hits of 8 wearers (wowsims/forever, Warcraft Logs).
+	itemhelpers.CreateWeaponProcSpellByRuleset(EbonHiltOfMarduk, "Ebon Hilt of Marduk", 1.0, 1.95, func(character *core.Character) *core.Spell {
 		tickLength, tickDamage := time.Second, 70.0
 		if character.Env.IsForever() {
 			tickLength, tickDamage = 3*time.Second, 28.0
@@ -1236,10 +1244,11 @@ func init() {
 	// https://www.wowhead.com/classicaitem=19100/electrified-dagger
 	// Chance on hit: Blasts a target for 45 Nature damage.
 	// 1.4 PPM from Armaments Discord - assumed same as horde Glacial Dagger
-	// EV-0183: under Forever it procs 1.25 times a minute (wowsims/forever, Warcraft Logs).
+	// EV-0183: under Forever it procs 1.35 times a minute, 1.36 [1.27, 1.46] on 979 procs in
+	// 24,050 hits of 15 wearers (wowsims/forever's count of 2026-11-13 to 11-26, Warcraft Logs).
 	itemhelpers.CreateWeaponCoHProcByRuleset(ElectrifiedDagger, "Electrified Dagger", core.SpellSchoolNature,
 		itemhelpers.WeaponProc{PPM: 1.4, SpellID: 23592, DmgMin: 45, DmgRange: 0},
-		itemhelpers.WeaponProc{PPM: 1.25, SpellID: 23592, DmgMin: 45, DmgRange: 0},
+		itemhelpers.WeaponProc{PPM: 1.35, SpellID: 23592, DmgMin: 45, DmgRange: 0},
 		0, core.DefenseTypeMagic)
 
 	// https://www.wowhead.com/classic/item=20578/emerald-dragonfang
@@ -1351,8 +1360,9 @@ func init() {
 			Outcome:           core.OutcomeLanded,
 			ProcMask:          procMask,
 			SpellFlagsExclude: core.SpellFlagSuppressWeaponProcs,
-			// EV-0136: 0.55 procs a minute under Forever, measured on 57,996 hits of 21 wearers.
-			PPM: core.TernaryFloat64(character.Env.IsForever(), 0.55, 1),
+			// EV-0136: 0.5 procs a minute under Forever, measured 0.52 [0.51, 0.53] on 10,971 procs in
+			// 743,591 hits of 397 wearers (wowsims/forever's count of 2026-11-15 to 12-01).
+			PPM: core.TernaryFloat64(character.Env.IsForever(), 0.5, 1),
 			Handler: func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 				effectAura.Activate(sim)
 			},
@@ -1869,7 +1879,9 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=2243/hand-of-edward-the-odd
 	// Chance on hit: Next spell cast within 4 sec will cast instantly.
-	itemhelpers.CreateWeaponProcAura(HandOfEdwardTheOdd, "Hand of Edward the Odd", 1.0, func(character *core.Character) *core.Aura {
+	// EV-0234: under Forever it procs 1.15 times a minute, observed 1.17 [1.02, 1.37] on 123 procs in
+	// 3,930 hits of 19 wearers (wowsims/forever, Warcraft Logs).
+	itemhelpers.CreateWeaponProcAuraByRuleset(HandOfEdwardTheOdd, "Hand of Edward the Odd", 1.0, 1.15, func(character *core.Character) *core.Aura {
 		return character.GetOrRegisterAura(core.Aura{
 			ActionID: core.ActionID{SpellID: 18803},
 			Label:    "Focus (Hand of Edward the Odd)",
@@ -2580,10 +2592,12 @@ func init() {
 	//
 	// Forever: Seeping Willow (17196) deals 51 Nature every 2 sec for 10 sec to every enemy
 	// around us, and it no longer lowers their stats (client 1.60.1.70959 SpellEffect has only
-	// the periodic damage, bp 51, period 2000, DurationIndex 1). We proc it at 0.9 PPM, the rate
-	// wowsims/forever measured on 78 procs in Forever dungeon logs (their EV-0003). The client's
-	// proc chance reads the 101 placeholder.
-	itemhelpers.CreateWeaponProcSpellByRuleset(SeepingWillow, "Seeping Willow", 0.5, 0.9, func(character *core.Character) *core.Spell {
+	// the periodic damage, bp 51, period 2000, DurationIndex 1). We proc it at 2.1 PPM, the rate
+	// wowsims/forever's EV-0003 reads on a paladin's combat log of 2026-11-25 (237 procs, 2.10
+	// [1.84, 2.39], white swings, Holy Strikes, Judgements of Command and the seals' strikes all
+	// rolling, as here); its earlier 0.9 came from cat druids, whose paw swings roll it. The
+	// client's proc chance reads the 101 placeholder.
+	itemhelpers.CreateWeaponProcSpellByRuleset(SeepingWillow, "Seeping Willow", 0.5, 2.1, func(character *core.Character) *core.Spell {
 		forever := character.Env.IsForever()
 		tickDamage, numTicks, tickLength := 20.0, int32(10), time.Second*3
 		if forever {
@@ -2886,8 +2900,9 @@ func init() {
 	// Chance on hit: A burst of energy fills the caster, increasing his damage by 10 and armor by 150 for 15 sec.
 	// 1.8 PPM from Armaments discord
 	// Forever: the item's chance-on-hit entry carries 1.8 PPM (wowsims/forever's db.json).
-	// EV-0175: under Forever it procs 1.95 times a minute (wowsims/forever, Warcraft Logs).
-	itemhelpers.CreateWeaponProcAuraByRuleset(SwordOfZeal, "Sword of Zeal", 1.0, 1.95, func(character *core.Character) *core.Aura {
+	// EV-0175: under Forever it procs 2 times a minute, measured 1.99 [1.96, 2.03] on 9,519 procs in
+	// 102,544 hits of 48 wearers (wowsims/forever, Warcraft Logs).
+	itemhelpers.CreateWeaponProcAuraByRuleset(SwordOfZeal, "Sword of Zeal", 1.0, 2, func(character *core.Character) *core.Aura {
 		return character.GetOrRegisterAura(core.Aura{
 			ActionID: core.ActionID{SpellID: 8191},
 			Label:    "Zeal",
@@ -3312,12 +3327,13 @@ func init() {
 	})
 
 	// https://www.wowhead.com/forever/item=13051/witchfury
-	// Forever: Chance on hit: Shadow Bolt (18214), 150 Shadow, at the 1.25 PPM the item's
-	// chance-on-hit entry carries (wowsims/forever's client store and db.json). Not simulated under
-	// Classic.
+	// Forever: Chance on hit: Shadow Bolt (18214), 150 Shadow. The item's chance-on-hit entry
+	// carries 1.25 PPM (wowsims/forever's client store and db.json), but EV-0136 observes 1 PPM,
+	// 1.02 [0.87, 1.16] on 215 procs in 4,525 hits of 6 wearers (Warcraft Logs). Not simulated
+	// under Classic.
 	itemhelpers.CreateWeaponCoHProcByRuleset(Witchfury, "Witchfury", core.SpellSchoolShadow,
 		itemhelpers.WeaponProc{},
-		itemhelpers.WeaponProc{PPM: 1.25, SpellID: 18214, DmgMin: 150},
+		itemhelpers.WeaponProc{PPM: 1, SpellID: 18214, DmgMin: 150},
 		0, core.DefenseTypeMagic)
 
 	// https://www.wowhead.com/classic/item=11920/wraith-scythe
