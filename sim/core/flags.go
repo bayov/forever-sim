@@ -216,7 +216,7 @@ const (
 	SpellFlagNoPeriodicCrit                                // Indicates this spell's periodic damage can never crit, even under rulesets where dots normally can
 	SpellFlagCastFromTotem                                 // Indicates this spell goes off from a totem, not the caster (Forever's Fire Nova), so effects on the caster's next spell cast skip it
 	SpellFlagCastWhileCasting                              // Indicates this spell can go off while the caster is casting another (Forever's Auto Shot)
-	SpellFlagFullResistanceTicks                           // Under Forever its ticks meet the target's full resistance and take the Spell Piercing bonus, where other ticks, a channel's included, meet a tenth and take none (Insect Swarm, Mind Flay, Starshards, Devouring Plague, Pyroblast's DoT; EV-0142)
+	SpellFlagFullResistanceTicks                           // Under Forever its ticks meet the target's full resistance and take the Spell Piercing bonus, where other ticks, a channel's included, meet a tenth and take none (Insect Swarm, Mind Flay, Starshards, Devouring Plague, Pyroblast's and Frostfire Bolt's DoTs; EV-0142, EV-0092)
 	SpellFlagNoPartialResist                               // Under Forever its hits never lose damage to a partial resist or gain the Spell Penetration bonus (damage shields)
 	SpellFlagKeepsSwingTimer                               // Under Forever completing its cast leaves the melee swing timer running: the client's Do Not Reset Combat Timers (Attributes[2] 0x20000)
 	SpellFlagNoProcs                                       // Activates no ProcTrigger, on its casts or its hits (Forever's Volley, Blizzard hotfix 2026-11-11)

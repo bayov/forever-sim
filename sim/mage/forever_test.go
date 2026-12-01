@@ -208,6 +208,24 @@ func TestMageArcaneBlastCountsItsStack(t *testing.T) {
 	}
 }
 
+// Frostfire Bolt's DoT ticks meet the target's full resistance and take the Spell Piercing bonus,
+// as Pyroblast's do, where Fireball's meet a tenth (EV-0092).
+func TestMageFrostfireBoltTicksTakePiercing(t *testing.T) {
+	_, mage := newMageSim(t, "")
+	for _, c := range []struct {
+		name  string
+		spell *core.Spell
+		want  bool
+	}{
+		{"Frostfire Bolt", topRank(t, "Frostfire Bolt", mage.FrostfireBolt), true},
+		{"Fireball", topRank(t, "Fireball", mage.Fireball), false},
+	} {
+		if got := c.spell.Flags.Matches(core.SpellFlagFullResistanceTicks); got != c.want {
+			t.Errorf("%s's ticks take the full resistance and Spell Piercing: %v, want %v", c.name, got, c.want)
+		}
+	}
+}
+
 // Arcane Wrath casts in 3.5 sec, has a 6 sec cooldown and gets 5% of maximum mana as spell damage
 // at a full coefficient.
 func TestMageArcaneWrath(t *testing.T) {

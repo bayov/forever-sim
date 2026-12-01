@@ -259,7 +259,8 @@ func resistedShare(tenths int) float64 {
 // bonus (Corruption, Siphon Life, Wrack 0.06 to 0.08 of the expected bonuses; Drain Life ticks a
 // tenth, 0.087; Hurricane 19 of 7,577). Spells flagged SpellFlagFullResistanceTicks meet the full
 // share and take the bonus in full (Devouring Plague 0.95, Pyroblast's DoT 0.98, Starshards 1.19;
-// EV-0092: Pyroblast's DoT 175 of 632 binned against the casters' 27.3% direct rate).
+// EV-0092: Pyroblast's DoT 175 of 632 binned against the casters' 27.3% direct rate; Frostfire
+// Bolt's DoT about that rate, 0.82, its rank 3 ticks 0.96).
 func (unit *Unit) foreverAverageResist(spell *Spell, attacker *Unit, isPeriodic bool) float64 {
 	if spell.SchoolIndex <= stats.SchoolIndexPhysical || spell.SpellSchool.Matches(SpellSchoolHoly) {
 		return 0
