@@ -38,6 +38,10 @@ Reference files here:
 
 ## 1. Set up
 
+Bring our checkout to origin first: `git -C /home/user/forever-sim fetch origin master` and fast-forward
+(the 2026-12-01 sweep ran against a 6-day-old master by mistake). `setup.sh` builds ours from the local
+checkout, not from origin, and warns when local master is behind.
+
 ```bash
 tools/wsf_compare/setup.sh
 ```

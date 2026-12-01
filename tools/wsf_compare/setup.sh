@@ -52,6 +52,11 @@ for f in "$WSF"/ui/specs/*/*/builds/*.siml "$WSF"/ui/specs/*/*/builds/*.build.js
 done
 
 # --- ours ---
+# Ours is built from this checkout, not from origin: warn when it is behind (the 2026-12-01 sweep ran on a 6-day-old master).
+if git -C "$ROOT" fetch -q origin master 2>/dev/null; then
+  BEHIND=$(git -C "$ROOT" rev-list --count HEAD..origin/master)
+  [ "$BEHIND" -eq 0 ] || echo "WARNING: $ROOT is $BEHIND commits behind origin/master: fast-forward it first ('git merge --ff-only origin/master'), or ours is stale." >&2
+fi
 (
   cd "$ROOT"
   protoc -I=./proto --go_out=./sim/core ./proto/*.proto  # always: a stale one fails the build

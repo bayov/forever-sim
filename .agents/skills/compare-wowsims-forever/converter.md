@@ -13,11 +13,25 @@ gives a wrong result. A new class or rotation may need more of the same kind.
   `cmpsim`.
 - **Weapon DPS:** their Cat and Bear paw reads the item's `unroundedDps`, which `items.json` sets
   for our synthetic weapons (without it Feral is 164 DPS low).
+- **Items theirs lacks** (Crystal Spiked Maul 20696, Rugged Mantle 227808, Knowledge of the
+  Timbermaw 228190; 2026-12-01) go into `items.json` from ours, like the synthetic ones, and
+  the converter prints `theirs lacks item`. Otherwise theirs drops the slot or cmpsim panics.
+  A random suffix theirs lacks (ours' "of Shadow Wrath" 1851-1865, the synthetic "of Magic")
+  becomes a synthetic item 970000 + slot with the suffix's flat stats added.
+- **Percent stats on a real item.** Ours' `StatMeleeCrit` and `StatMeleeHit` are percents; theirs
+  has ratings, so they go in at 14 crit and 10 hit rating a percent.
 - **Set bonuses theirs doesn't register** go in as bonus stats (`SET_BONUS`), 1% hit as 10 hit
   rating: Grimstitch Armor, the Elemental set's The Spiritcaller's Storm, Manaflare, Demonheart
   Raiment, Raiments of Conviction (Shadow), Grovekeeper's Eclipse (Balance). Vestments of
   Conviction (Smite) gives 10 Spirit. Our synthetic priest sets name two pieces, so only the
-  2 piece is live.
+  2 piece is live. **Only when the build wears a synthetic piece of that class's set**
+  (`worn(lo, hi)`, ids 990000-999999 by class): requests wear real Phase 0 gear since
+  77031b2e7, whose set bonuses theirs registers itself, and a stray 1% hit gave theirs 9.3 DPS on
+  Elemental (2026-12-01). Every new `SET_BONUS` line checks the gear.
+- **Improved Tracking:** with `--their-mob-type`, a hunter gets a prepull Track spell of that
+  type (theirs needs it up, e26d635da4), so the talent counts on both sides.
+- **Cooldowns:** `CD` names the on-use items' and spells' cooldowns, including real ones like
+  Chained Essence of Eranikus (10455, 600 s); the converter stops on one it lacks.
 - **Enchants:** ours keys Forever's spell ids, theirs enchant ids. Matched by effect id, else
   name and stats; `ENCH` holds hand picks. Theirs silently drops an unmapped enchant.
 - **Stats:** their spell stats are `...Damage` where ours are `...Power`; their `SpellDamage` is
