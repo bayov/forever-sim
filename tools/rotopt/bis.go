@@ -369,6 +369,11 @@ func (s *searcher) rankBis(path string, pool [][]gearOption, best []*proto.ItemS
 			zero := s.zeroTrinkets(slots, best, knobs)
 			slots = rankCooldowns(markZero(slots, zero), zero)
 		}
+		if *gearRankUseReady {
+			if slots, err = s.rankUseReady(slots, best, knobs); err != nil {
+				return err
+			}
+		}
 		s.setGear(best)
 		for _, slot := range slots {
 			fmt.Printf("  %s:\n", slot.name)

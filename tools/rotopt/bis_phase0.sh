@@ -31,6 +31,13 @@
 #
 #   EFFECTS_ONLY=1 tools/rotopt/bis_phase0.sh
 #
+# USE_READY_ONLY=1 skips the search and the ranking too. It ranks the main hand items of FROM that
+# have a use as pull openers on its picks, and writes their "use ready" lines into OUT (FROM by
+# default), for a list ranked before the opener lines existed (bis_use_ready.go). A full run and
+# a RANK_ONLY run rank them with the rest.
+#
+#   USE_READY_ONLY=1 tools/rotopt/bis_phase0.sh
+#
 # SPEC picks the spec from tools/rotopt/phase0_specs.json, one entry per DPS spec of the DPS
 # Report: the report build the fight comes from, the talents, the starting gear, the weapon
 # setup and where the lists go. Most specs start with no gear, and the search fills each slot.
@@ -452,6 +459,10 @@ fi
 jq '.raid.parties[0].players[0].rotation' "$req" >"$tmp/enh.apl.json"
 settings "$spec" >"$tmp/enh.json"
 rank_only=""
+if [ -n "$USE_READY_ONLY" ]; then
+	EFFECTS_ONLY=1
+	effects_out=none
+fi
 if [ -n "$EFFECTS_ONLY" ]; then
 	RANK_ONLY=1
 	if [ -n "$SLOTS" ]; then
@@ -491,6 +502,9 @@ fi
 if [ "$effects_out" != none ]; then
 	outputs="$outputs -gear-effects-out $effects_out"
 fi
+if [ -n "$USE_READY_ONLY" ]; then
+	outputs="-gear-use-ready-out $tmp/use_ready.json -gear-rank-from $from"
+fi
 
 # A tank or healer set's score is many sims (six or fourteen boss runs), each at the report's 1000
 # iterations or more, so it runs fewer iterations and keeps fewer items for the full sims
@@ -503,7 +517,7 @@ if [ -n "$bench" ]; then
 fi
 # The conditional and cooldown ranks need the uses valued on their own (USE_DUR), and a boss file
 # sets the fight a condition would change, so a tank or healer list has neither.
-rank_extra="-gear-rank-conditions -gear-rank-cooldowns"
+rank_extra="-gear-rank-conditions -gear-rank-cooldowns -gear-rank-use-ready"
 if [ -n "$bench" ]; then
 	rank_extra=""
 fi
@@ -517,6 +531,16 @@ go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/en
 	$rank_extra -gear-effects-iters 10000 \
 	-use-dur "$use_dur" -use-iters 20000 -use-aoe-targets "$aoe_targets" $outputs $rank_only "$@"
 
+if [ -n "$USE_READY_ONLY" ]; then
+	# Each main hand entry's "use ready" line takes the place of its old one.
+	jq --slurpfile lines "$tmp/use_ready.json" '.slots.mainhand |= map(. as $e
+		| ([$lines[0][] | select(.id == $e.id and (.suffix // 0) == ($e.suffix // 0))] | first) as $l
+		| if $l then .conditional = ([(.conditional // [])[] | select(.label != "use ready")] + [$l.conditional]) else . end)' \
+		"$from" >"$tmp/list.json"
+	mv "$tmp/list.json" "$out"
+	echo "wrote the use ready lines into $out"
+	exit 0
+fi
 if [ -n "$EFFECTS_ONLY" ]; then
 	exit 0
 fi

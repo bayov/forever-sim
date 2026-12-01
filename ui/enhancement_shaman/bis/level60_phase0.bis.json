@@ -2594,6 +2594,12 @@
             "label": "vs 4 mobs",
             "rank": 24,
             "loss": 26.2
+          },
+          {
+            "label": "use ready",
+            "rank": 1,
+            "loss": -10,
+            "bis": true
           }
         ],
         "cooldown": {

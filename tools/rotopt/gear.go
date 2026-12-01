@@ -732,6 +732,14 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 			os.Exit(1)
 		}
 	}
+	// With -gear-use-ready-out we rank the -gear-rank-from list's main hand items as openers
+	// (bis_use_ready.go).
+	if *gearUseReadyOut != "" {
+		if err := s.writeUseReady(*gearUseReadyOut, pool, best, knobs); err != nil {
+			fmt.Fprintf(os.Stderr, "writing %s: %v\n", *gearUseReadyOut, err)
+			os.Exit(1)
+		}
+	}
 	// With -gear-effects-out we also measure what each item's effects add on the set
 	// (bis_effects.go).
 	if *gearEffectsOut != "" {
