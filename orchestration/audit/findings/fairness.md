@@ -4,6 +4,22 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261201-1: The Revelation hotfix (9c69e1c64) cut the channel casters but the report wasn't re-simmed; Shadow is 16.6 under its published DPS and drops from 16th to 18th, Arcane 8.0 (20th to 21st), Affliction 4.7
+- severity: high (Shadow -1.93%, two specs change place)
+- affects: every report build wearing Revelation (1248805) with a channel: priest__shadow (-16.6), priest__shadow-holy (-15.5), mage__arcane (-8.0), warlock__affliction (-4.7) and its two duty variants (-4.8, -4.9). Revelation builds without a channel (Destruction, Demonology, Balance, Smite) moved under 1.2.
+- found: 2026-12-01, master 9c69e1c64
+- evidence: shared run /tmp/audit-work/runs/master (20k, seed 1) against meta.published (/tmp/audit-work/runs/vs_published.txt): priest__shadow 861.7 -> 845.1, priest__shadow-holy 819.3 -> 803.8, mage__arcane 834.0 -> 826.0, warlock__affliction 945.1 -> 940.4. The only sim change in 56d0bfbc..9c69e1c64 is 9c69e1c64 (sim/common/enchant_effects.go: a channel's first tick spends the charge and only that tick crits; area spells roll once per wave; Blizzard hotfix 2026-11-25, tier 1, us.forums.blizzard.com/en/wow/t/2403040/16), so the moves are the hotfix, not a leak. Base-build ranking by published vs current: Shadow 16 -> 18 (behind Elemental 858.9 and Seal Fate Swords 848.7), Arcane 20 -> 21 (behind Combat Daggers 829.2). Every other build is within 1.6 of published.
+- proposed fix: re-sim and republish the six Revelation channel builds (regenerate-dps-report picks them up from the sim change), with a Changes line naming the hotfix. Also re-check their enchant pick (see fairness-20261201-2).
+- needs: orchestrator fix
+
+### fairness-20261201-2: After the Revelation hotfix, Mighty Intellect beats Revelation on Affliction by 2.2 DPS; Shadow's margin narrows to 4.0
+- severity: low (0.23%; no place change)
+- affects: warlock__affliction (and its duty variants, same weapon); Shadow and Arcane keep Revelation
+- found: 2026-12-01, master 9c69e1c64
+- evidence: report request with the weapon enchant swapped, 20k iterations, seed 1, same binary (script /tmp/audit-work/fairness/rev/run.py, scratch): Affliction Revelation 940.4, Mighty Intellect (2568) 942.6, none 939.2 (Revelation is now worth +1.2, Mighty Intellect +3.4); Shadow 845.1 / 841.1 / 838.1; Arcane 826.0 / 804.4 / 793.3. Weapon - Spell Power (2504) sims higher for all three but is out (MC formula, standards 7, tools/audit/gear/std.py BAD_ENCH). Mighty Intellect is the allowed caster alternative (standards 7, borderline Revered).
+- proposed fix: re-run the warlock Phase 0 enchant pick (tools/rotopt/phase0_enchants.json) on the current sim; expect Mighty Intellect on the Affliction weapon (+2.2). Check the Affliction duty variants the same way.
+- needs: orchestrator fix
+
 ### fairness-20261126-3: Blackblade of Shahram's Might of Shahram stuns the stun-immune boss, and since 8f5b59325 a stunned target can't dodge, parry or block, so seven Ret paladin builds gain about 1.2 DPS
 - severity: low (0.13%; no place in the ranking changes)
 - affects: paladin__level_60, paladin__level_60_sub_holy, paladin__level_60_sub_holy_undead and their four duty variants (every request wearing Blackblade of Shahram 12592); not Shock Ret (other weapon)

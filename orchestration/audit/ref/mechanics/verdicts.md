@@ -112,6 +112,7 @@ Tier: 1 = Forever client or Blizzard Forever notes, 2 = Season of Discovery, 3 =
 
 ## Open items (not blocking)
 
+- Revelation after the 2026-11-25 hotfix (9c69e1c64, pass 115, tier 1 text, model from wowsims/forever): one roll per wave decided by the first landed hit (a crit there means no roll for the wave), a channel's first tick or missile spends the charge. Unverified in a log: the crit-first-hit rule, and that any non-APL spell hit landing during a buffed channel (an item proc) spends the charge there while outside a channel it does not. Rare; unmeasured.
 - Mana-gain threat (49f02184c, pass 66): 0.5 threat a mana, split, with no threat multiplier under Forever (to verify, standards 40). Classic and wowsims/forever leave it unmultiplied (tier 3 / sim); no Forever log measures it. Tank threat only, no DPS effect. Direct heals now take the school crit bonus (0aed93989), as HoT ticks already did: healing only.
 - warr_dt_rage_mods resolved 2026-10-23 (none of our modifiers); warr_dt_rage_k now holds the 2.5 of the new damage-taken formula.
 - Furious Howl shares Battle Shout's exclusive slot under Forever (1ca4850e1, wowsims/forever b1c943e9ac); no client or Blizzard source says so, and Era stacks them (tier 3). No preset uses a Wolf (the hunter presets take the Cat), so it moves nothing today.

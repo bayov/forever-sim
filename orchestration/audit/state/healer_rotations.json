@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "56d0bfbc361038308790ea9509336654d9bd2384"
+  "master": "9c69e1c64fff819bb9d457dc848d5f84a2b5b3be"
  },
  "last_pass_at": "2026-11-27T07:04:16Z",
  "pass": 32,
@@ -8,5 +8,5 @@
  "note": "All 63 rows identical to the ref (refreshed by the phase0-cleanup branch pass at this code). Non-priest moves vs 849024cbb are Phase 0 gear (druid tank -0.05..-0.11, Chromaggus 0.904); intended, no finding.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-11-30T18:46:20Z"
+ "checked_at": "2026-12-01T00:56:12Z"
 }

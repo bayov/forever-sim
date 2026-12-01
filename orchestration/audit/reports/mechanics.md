@@ -1,21 +1,24 @@
-# mechanics: branch pass, phase0-cleanup 782ad6089 (2026-11-27)
+# mechanics: pass 115, master 9c69e1c64 (2026-12-01)
 
-Scoped by hand to the branch's one mechanic change (README "Running a pass by hand"); state/mechanics.json not advanced
-(it tracks master). Full pass still due on master.
+## Moved since 56d0bfbc3
+- 9c69e1c64 "Revelation: the 2026-11-25 hotfix" (`sim/common/enchant_effects.go`, test, notes.md). Only sim commit;
+  no mksettings, TASKS.md, update ledger or forever-update merges.
 
 ## Checked
-- 413f06cb, Talisman of Ascendance (22678, use 28200): every non-auto cast of ours spends a charge
-  (`sim/common/item_effects.go:4790`, SpellFlagAPL and not white melee). Matches ProcTypeMask 87376 (melee and ranged
-  class spells, ranged autos, helpful and harmful none/magic spells, no melee autos) in client 1.60.1.71139 and
-  1.15.7.61186. The use's own spell has SpellFlagNoOnCastComplete, so it doesn't eat a charge. Cooldown 60 s and the
-  20 s shared trinket category match ItemEffect 104401. `TestTalismanOfAscendanceCountsEveryCast` passes.
-- Left as is: potions, runes and racials carry SpellFlagNoOnCastComplete and so spend no charge. The mask's "helpful
-  spell, no damage class" would count item spells in game. Rarely inside the 20 s, unmeasured, not filed.
+- The diff against mechanics-20261126-5 and Blizzard's November 25 hotfix text (tier 1, t/2403040/16):
+  - "rolls once per wave": a `(spell, time)` wave key; the first landed, damaging hit of a wave decides (rolls nothing
+    if it crits, as `rolls` excludes crits). Buff activation and spending are deferred to the end of the moment, so the
+    wave that gave it doesn't crit by it and every target of the wave that spends it does.
+  - "no longer affects the entire duration of channeled spells": the `heldBy` hold is gone; a channel's first periodic
+    tick (Blizzard, Mind Flay) or missile hit (Arcane Missiles) spends the charge; a mid-channel charge goes on the next tick.
+  - Matches both halves of the proposed fix. Finding moved to Resolved.
+- Left open (verdicts.md "Open items"): the crit-first-hit wave rule, and that a non-APL buffed spell hit (an item proc)
+  during a buffed channel spends the charge, which it doesn't outside a channel. Rare, unmeasured, not filed.
+- `go test ./sim/common -run Revelation` didn't run here (proto package not generated in this checkout); not measured.
 
-## New finding
-- mechanics-20261127-1 (high, needs user ruling): 28200 has ProcCharges 0 in both clients. The 6-cast end rests on the
-  tooltip, and the code comment (:4758) misquotes the tables. Running the full 20 s at 5 stacks is +13 to +22 DPS on the
-  19 wearers (paired 20k).
+## Current state
+- Client: 1.60.1.71139 still newest (`wago.py latest --probe 300`).
+- Blizzard: t/2360696 (8 posts, last 2026-11-04) and t/2403040 (14 posts, last 2026-11-25 23:25) unchanged.
 
-## Context
-- The wearers' requests still carry 22678 although the Phase 0 lists took it out (gear-20261127-1, fairness-20261127-1, open).
+## New findings
+None.

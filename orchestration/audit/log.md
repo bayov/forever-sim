@@ -723,3 +723,8 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-11-30 00:48 | tank_mechanics | pass 38 | master 6903d1056 | quiet | No watched files changed; Blizzard forum threads rate-limited, dev_notes_seen unchanged, pass 39 reads them first
 2026-11-30 12:54 | healer_mechanics | pass 36 | master 10efce8edd | quiet | No new Blizzard posts, client still 1.60.1.71139, no repo changes to audit
 2026-11-30 18:46 | mechanics | pass 114 | master 56d0bfbc3 | quiet | no sim changes, client 71139 still newest, no new Blizzard posts
+2026-12-01 00:56 | results | pass 116 | master 9c69e1c64 | quiet | Revelation hotfix moves only Shadow -16.6, Shadow+Holy -15.5, Arcane -8.0, Affliction -4.7; parent binary explains it
+2026-12-01 00:56 | rotations | pass 88 | master 9c69e1c64 | quiet | no APL change; Revelation-reactive rotation lines both lose, APLs stay; new baseline 9c69e1c
+2026-12-01 00:56 | consumables | pass 119 | master 9c69e1c64 | quiet | only the Revelation mechanic changed; no consumable, buff or enchant values touched
+2026-12-01 00:56 | mechanics | pass 115 | master 9c69e1c64 | quiet | Revelation hotfix modelled; mechanics-20261126-5 resolved; two rare cases left unconfirmed
+2026-12-01 00:56 | fairness | pass 69 | master 9c69e1c64 | 2 new findings | report not re-simmed after Revelation hotfix (high); Mighty Intellect beats Revelation on Affliction by 2.2 (low)
