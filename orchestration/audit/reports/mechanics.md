@@ -1,24 +1,27 @@
-# mechanics: pass 115, master 9c69e1c64 (2026-12-01)
+# mechanics: pass 116, master c4c24b024 (2026-12-01)
 
-## Moved since 56d0bfbc3
-- 9c69e1c64 "Revelation: the 2026-11-25 hotfix" (`sim/common/enchant_effects.go`, test, notes.md). Only sim commit;
-  no mksettings, TASKS.md, update ledger or forever-update merges.
+## Moved since b014dfa86
+- 009e4425a "sim: weapon swaps keep each weapon's imbue, effects, PPM and use rules" (core attack.go, character.go,
+  consumes.go, item_swaps.go, major_cooldown.go, apl_actions_misc.go, spell.go; common item_effects.go,
+  itemhelpers/weaponprocs.go; shaman imbues). Only sim commit; no mksettings change.
+- c4c24b024 TASKS.md: daily update logged server pushes 114450-114510 (Wrack flag, Muculent Rot, Band of Don, cosmetic
+  items); none touches a shared mechanic the sim models. No forever-update merges.
 
 ## Checked
-- The diff against mechanics-20261126-5 and Blizzard's November 25 hotfix text (tier 1, t/2403040/16):
-  - "rolls once per wave": a `(spell, time)` wave key; the first landed, damaging hit of a wave decides (rolls nothing
-    if it crits, as `rolls` excludes crits). Buff activation and spending are deferred to the end of the moment, so the
-    wave that gave it doesn't crit by it and every target of the wave that spends it does.
-  - "no longer affects the entire duration of channeled spells": the `heldBy` hold is gone; a channel's first periodic
-    tick (Blizzard, Mind Flay) or missile hit (Arcane Missiles) spends the charge; a mid-channel charge goes on the next tick.
-  - Matches both halves of the proposed fix. Finding moved to Resolved.
-- Left open (verdicts.md "Open items"): the crit-first-hit wave rule, and that a non-APL buffed spell hit (an item proc)
-  during a buffed channel spends the charge, which it doesn't outside a channel. Rare, unmeasured, not filed.
-- `go test ./sim/common -run Revelation` didn't run here (proto package not generated in this checkout); not measured.
+- Non-swap paths keep their values: `imbueStats` carries the old wizard / mana oil numbers (Forever healing parts
+  included), `imbueWeaponDamage` the old 6 / 8 stone damage with the same feral gate; `NewItemPPMManager` resolves the
+  same `GetProcMaskForItem` mask; Shadow / Frost Oil now also require the worn weapon to carry the oil, which the main
+  set always does (Imbue set where the oil is applied, consumes.go:134-138).
+- New swap rules: 30 s use cooldown on equipping a weapon (tier 3, Classic rule); in-combat swap takes a GCD and the
+  Pummeler's haste ends when it comes off (user rulings 2026-12-01). Settled, recorded in verdicts.md.
+- Swap-set weapons now register their item effects; procs and uses are gated on wearing them, but an item effect that
+  isn't a PPM proc or a use would run from the bags. No report request sets `itemSwap`
+  (`grep -il itemSwap tools/dps_report/req/*.json` is empty), so no report number moves. Not filed.
 
 ## Current state
-- Client: 1.60.1.71139 still newest (`wago.py latest --probe 300`).
-- Blizzard: t/2360696 (8 posts, last 2026-11-04) and t/2403040 (14 posts, last 2026-11-25 23:25) unchanged.
+- Client: 1.60.1.71139 still newest (gate).
+- Blizzard: t/2360696 (8 posts, last 2026-11-04) and t/2403040 (last post 16, 2026-11-25 23:25) unchanged; blue
+  tracker's newest Forever post is still Kaivax 2026-11-25 23:25 (newer posts are retail Midnight).
 
 ## New findings
 None.

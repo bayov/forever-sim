@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b014dfa861df7783c3cac098889f0f2082540e0a"
+  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
  },
- "last_pass_at": "2026-11-27T07:04:16Z",
- "pass": 32,
+ "last_pass_at": "2026-12-01T19:00:12Z",
+ "pass": 33,
  "result": "quiet",
- "note": "All 63 rows identical to the ref (refreshed by the phase0-cleanup branch pass at this code). Non-priest moves vs 849024cbb are Phase 0 gear (druid tank -0.05..-0.11, Chromaggus 0.904); intended, no finding.",
+ "note": "All 63 rows identical to the ref. Only healer-adjacent change is 009e4425a (shaman weapon imbue/swap refactor); both shaman requests use Wizard Oil and do not swap.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T12:45:18Z"
+ "checked_at": "2026-12-01T19:00:40Z"
 }

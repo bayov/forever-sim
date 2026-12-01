@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b014dfa861df7783c3cac098889f0f2082540e0a"
+  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
  },
- "last_pass_at": "2026-11-27T18:49:09Z",
- "pass": 38,
+ "last_pass_at": "2026-12-01T18:52:36Z",
+ "pass": 39,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 38, master 4a6dad5c2. Only the warrior leveling Prot plan (talent order without Defiance) and its presets.ts comment/tooltip changed; leveling only. No sims; pass-35 baseline stands.",
- "checked_at": "2026-12-01T12:45:18Z"
+ "note": "Pass 39, master c4c24b0243. Weapon-swap imbue/PPM refactor (009e4425a) is gated on item swaps; no tank request uses them. All 12 presets x 6 bosses identical to b014dfa861 (300 it, seed 1). Bear bis.json: Pummeler note text only. Pass-35 baseline stands.",
+ "checked_at": "2026-12-01T19:00:40Z"
 }

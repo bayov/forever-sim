@@ -1,25 +1,31 @@
-# Healer fairness pass 36 (2026-11-27, master f4c45c3f9)
+# Healer fairness pass 37 (2026-12-01, master c4c24b024)
 
 Result: quiet (no new finding, none resolved). Still open: -20261124-1 (raid filler tracks the DPS report; ruled),
 -20261115-1 (raid druid not re-tuned for the 0.066 Wild Growth), -20261104-4 (no healing by class in the boss files).
 
-Due for watched files in 5ab589d85..f4c45c3f9:
+Due for watched files in b014dfa86..c4c24b024 (all from 009e4425a, "weapon swaps keep each weapon's imbue, effects, PPM
+and use rules"):
 
 | File | Change | Reaches a healer? |
 |---|---|---|
-| `orchestration/standards.md` | standards 11 rogue filler talents ruling; standards 40 Shield Slam stays 2x block value | no (rogue and warrior tank rules) |
-| `sim/common/item_effects.go` | Talisman of Ascendance comment only (6 casts from the tooltip, 71139 tables) | no (comment; item 237283 in no healer request, pass 35) |
-| `sim/common/talisman_of_ascendance_test.go` | test text | no |
+| `sim/shaman/weapon_imbues.go` | imbue state per weapon, so a swapped-in weapon keeps its own Windfury/Flametongue/... | no (no healer request has an item swap) |
+| `sim/shaman/{flametongue,frostbrand,rockbiter,windfury}_weapon.go` | read the imbue from the weapon that hits | no (resto shaman presets wear Wizard Oil, no shaman imbue) |
 
-No file under `tools/healbench/`, the healer `ui/` presets, the healer class packages or the core heal/mana/raid-damage
-files changed, and the raid filler `tools/dps_report/req/mage__frost.json` is byte-identical (git diff --quiet). So no
-re-bench: pass 35's 63 cells (`ref/healer_fairness/bench_5ab589d.tsv`) stand on this master.
+The same commit changed core `consumes.go` (swap set imbues), `item_swaps.go`, `attack.go`, `character.go`,
+`major_cooldown.go`, `spell.go`; the swap paths are gated on `ItemSwap.IsEnabled()`. No file under `tools/healbench/`,
+`tools/encounters/` or the raid filler `tools/dps_report/req/mage__frost.json` changed (git diff --quiet), and no request
+(nor the filler) mentions a swap.
 
-Same terms (step 1): unchanged from pass 35; every request wears its preset's gear set, consumables, buffs, race,
-professions, level, heal assignment and reaction settings as before.
+Re-bench to confirm: healbench built at c4c24b024 (`--tags=with_db`), `tools/audit/healer_fairness/screen.sh`, seed 101,
+1,000 iterations, 9 presets x 7 boss files in their role: all 63 cells (carry, EHPS, overheal) byte-identical to
+`ref/healer_fairness/bench_5ab589d.tsv`, so that file stands as the baseline.
 
-Ranking (pass 35 numbers): tank Disc 1.234, shaman 1.206, Holy 1.200, druid 1.188, paladin 1.106; raid Holy 1.440,
-shaman 1.346, paladin 1.343, druid 1.340. Spread: tank 11.5% first to last, raid Holy 7% ahead of a three-way tie inside
-noise. Nothing past 15%.
+Same terms (step 1): unchanged from pass 35.
+
+Ranking: tank Disc 1.234, shaman 1.206, Holy 1.200, druid 1.188, paladin 1.106 (11.5% first to last); raid Holy 1.440,
+shaman 1.346, paladin 1.343, druid 1.340 (Holy 7% ahead of a three-way tie inside noise). Nothing past 15%.
 
 Roles (step 3): unchanged. Logs (step 2): still blocked by -20261104-4.
+
+Note for the next pass: healbench needs `go build --tags=with_db -o <out> ./tools/healbench`; without the tag every
+sim panics on "No item with id".

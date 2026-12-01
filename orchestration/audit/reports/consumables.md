@@ -1,7 +1,12 @@
-# Consumables report, pass 119
+# Consumables pass 120 (master c4c24b0243)
 
-Master 9c69e1c64 (previous audited 56d0bfbc3). changes.sh: watched-path change is `sim/common/enchant_effects.go` (+ its Revelation test). The diff is the Revelation weapon effect following Blizzard's 2026-11-25 hotfix (area spell rolls once per wave; a channel's first tick spends the charge). It is a mechanic, not a consumable, buff or enchant value, so nothing to check against the client tables. No presets, mksettings, consumes, buffs or debuffs moved. Client still 1.60.1.71139 (wago probe).
+No new findings. Client still 1.60.1.71139 (wago latest probe).
 
-scan.sh: its "banned" block lists Revelation 1248805 and Arcanum 2544 in Phase 0 gear sets (gear pass owns those); not new. The pass doc's "Revelation only on the shamans" line looks stale against the Phase 0 sets, left for the orchestrator to confirm.
+Moved watched files since b014dfa86: sim/common/item_effects.go, sim/common/itemhelpers/weaponprocs.go, sim/core/consumes.go.
+- item_effects.go, weaponprocs.go: weapon proc PPM managers now come from character.NewItemPPMManager (item swap support); Manual Crowd Pummeler haste ends on swap-off. No value changed.
+- consumes.go: imbue stats moved to imbueStats() with item-swap imbues (applySwapSetImbues, weaponCarries). Checked values unchanged: wizard oils 8/16/24/36 (+1% crit Brilliant) plus equal healing, mana oils 5/10/15 MP5 with 10/20/30 healing (Era 4/8/12), stones 6/8. Oil procs unchanged.
+- No presets.ts, mksettings, buffs.go, debuffs.go or enchant file moved. No class branch ahead.
 
-Result: quiet. Open findings unchanged: 20261125-2, 20261125-1, 20261110-1.
+scan.sh: nothing above counts except expected NONSYN real Phase 0 trinkets; counts same as before (minor-armor effects 3, already in consumables-20261125-2).
+
+Open items: consumables-20261125-1, -2 and 20261110-1 still open.

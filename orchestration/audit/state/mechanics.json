@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "b014dfa861df7783c3cac098889f0f2082540e0a"
+  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
  },
- "last_pass_at": "2026-12-01T00:51:29Z",
- "pass": 115,
+ "last_pass_at": "2026-12-01T18:50:46Z",
+ "pass": 116,
  "result": "quiet",
- "note": "9c69e1c64 implements the Nov 25 Revelation hotfix; mechanics-20261126-5 resolved. Client 71139 still newest; threads 2360696 / 2403040 unchanged (last 2026-11-04 / 2026-11-25 23:25).",
+ "note": "009e4425a item swap rework: non-swap values unchanged, no report request uses itemSwap; swap rules settled (tier 3 / user rulings 2026-12-01). Client 71139 newest; threads 2360696 / 2403040 unchanged.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T12:45:18Z",
+ "checked_at": "2026-12-01T19:00:40Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -25,9 +25,9 @@
    "70959",
    "71037"
   ],
-  "newest_push": 114432,
+  "newest_push": 114510,
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
-  "note": "114327-114432 read on wago.tools '71139 spell' pages 2026-11-30: only Revelation 248540 (filed) and SpellScript/SpellScriptText deletions"
+  "note": "114450-114510 via the daily update (TASKS.md c4c24b024): Wrack flag, Muculent Rot, Band of Don, cosmetic items; no shared sim mechanic"
  },
  "blue_tracker_seen": "2026-11-25T23:25:08Z",
  "hotfix_post_seen": {

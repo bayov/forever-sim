@@ -728,3 +728,12 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-01 00:56 | consumables | pass 119 | master 9c69e1c64 | quiet | only the Revelation mechanic changed; no consumable, buff or enchant values touched
 2026-12-01 00:56 | mechanics | pass 115 | master 9c69e1c64 | quiet | Revelation hotfix modelled; mechanics-20261126-5 resolved; two rare cases left unconfirmed
 2026-12-01 00:56 | fairness | pass 69 | master 9c69e1c64 | 2 new findings | report not re-simmed after Revelation hotfix (high); Mighty Intellect beats Revelation on Affliction by 2.2 (low)
+2026-12-01 19:00 | gear | pass 88 | master c4c24b024 | quiet | Enhancement list and report agree (972.6 vs 972.1); no new gear ruling
+2026-12-01 19:00 | consumables | pass 120 | master c4c24b024 | quiet | item-swap refactor left oil, stone and mana oil values unchanged
+2026-12-01 19:00 | mechanics | pass 116 | master c4c24b024 | quiet | item swap rework only runs with swaps on; swap rulings recorded as settled
+2026-12-01 19:00 | healer_mechanics | pass 37 | master c4c24b024 | quiet | imbue helper change does not reach Restoration shaman
+2026-12-01 19:00 | healer_rotations | pass 33 | master c4c24b024 | quiet | all 63 bench rows byte-identical to reference
+2026-12-01 19:00 | healer_fairness | pass 37 | master c4c24b024 | quiet | all 63 cells match baseline; rankings unchanged
+2026-12-01 19:00 | tank_mechanics | pass 39 | master c4c24b024 | quiet | swap change inert for tanks; tests pass
+2026-12-01 19:00 | tank_rotations | pass 37 | master c4c24b024 | quiet | rows match except Revelation-hotfix drift on Warden threat rows
+2026-12-01 19:00 | tank_fairness | pass 39 | master c4c24b024 | quiet | 72 outputs identical to previous build

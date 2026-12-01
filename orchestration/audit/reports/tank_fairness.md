@@ -1,11 +1,13 @@
-# tank_fairness pass 38
+# tank_fairness pass 39
 
-Master 4a6dad5c2 (last: f4c45c3f9). Due: 2 watched files, `ui/tank_warrior/presets.ts` and
-`ui/tank_warrior/apls/leveling_plan_prot.json`. Quiet, no sims run.
-- dc7eb8c8f: the warrior Leveling mode's Prot plan now plays a 5/15/31 talent order without Defiance by 20; the
-  presets.ts change is that plan's comment and the Leveling: Prot build tooltip (96.4h, 26 deaths). Leveling only: no
-  level-60 tank preset, gear set, talent string, APL or `tools/tankbench/req/*.json` request changes.
-- No change under `tools/tankbench`, `tools/tankscore`, `tools/encounters`, `sim/` or the other tank UIs in the range.
+Master c4c24b0243 (last: b014dfa861). Due: 9 watched files. Quiet.
+- 009e4425a (weapon swaps keep each weapon's imbue, effects, PPM and use rules): `sim/core/attack.go` PPMManager
+  rebuilds its chances after a weapon swap, item procs use `NewItemPPMManager`; `sim/shaman/*_weapon.go` imbue the swap
+  set's weapons too (`imbueTargets`); `sim/core/consumes.go` swap-set stones and oils. All of it is gated on item swaps,
+  and no `tools/tankbench/req/*.json` request enables them.
+- 8e4abf324: the three bear `bis.json` files change only Manual Crowd Pummeler's note text (Battery Pack recharges it).
+- Checked by sim: tankbench built `--tags=with_db` at b014dfa861 and c4c24b0243, all 12 presets x six scoring bosses,
+  300 iterations, seed 1: all 72 outputs identical apart from the log timestamps.
 - So the pass-35 tables below and ref/tank_fairness/summary.tsv still hold. All open findings stay open.
 
 ## Pass 35 (master f9fa79917), still current

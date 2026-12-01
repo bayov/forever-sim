@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b014dfa861df7783c3cac098889f0f2082540e0a"
+  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
  },
- "last_pass_at": "2026-11-27T12:49:19Z",
- "pass": 36,
+ "last_pass_at": "2026-12-01T19:00:24Z",
+ "pass": 37,
  "result": "quiet",
  "baseline": "5ab589d85",
- "note": "5ab589d85..f4c45c3f9: standards (rogue filler talents, Shield Slam ruling) and a comment-only Talisman of Ascendance change; no healer request, filler or healer code changed. bench_5ab589d.tsv stands.",
+ "note": "b014dfa86..c4c24b024: weapon swaps keep each weapon's imbue (009e4425a, core + shaman imbues), rotopt use-ready, notes. No healer request or filler has an item swap; all 63 cells re-benched (seed 101, 1,000 it) identical to bench_5ab589d.tsv, which stands.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-01T12:45:18Z"
+ "checked_at": "2026-12-01T19:00:40Z"
 }
