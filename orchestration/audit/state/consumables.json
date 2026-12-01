@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "9c69e1c64fff819bb9d457dc848d5f84a2b5b3be"
+  "master": "b46ca6510f078458c26bf7033453503eb2596566"
  },
  "last_pass_at": "2026-12-01T00:00:00Z",
  "pass": 119,
  "result": "quiet",
  "note": "Only sim/common/enchant_effects.go moved (Revelation 2026-11-25 hotfix: area spells roll once per wave, channel first tick spends the charge). Mechanics only; no consumable, buff or enchant value changed. Client still 1.60.1.71139.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T00:56:12Z"
+ "checked_at": "2026-12-01T06:44:35Z"
 }

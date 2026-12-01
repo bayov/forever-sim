@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "9c69e1c64fff819bb9d457dc848d5f84a2b5b3be"
+  "master": "b46ca6510f078458c26bf7033453503eb2596566"
  },
  "last_pass_at": "2026-12-01T00:51:29Z",
  "pass": 115,
  "result": "quiet",
  "note": "9c69e1c64 implements the Nov 25 Revelation hotfix; mechanics-20261126-5 resolved. Client 71139 still newest; threads 2360696 / 2403040 unchanged (last 2026-11-04 / 2026-11-25 23:25).",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T00:56:12Z",
+ "checked_at": "2026-12-01T06:44:35Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
