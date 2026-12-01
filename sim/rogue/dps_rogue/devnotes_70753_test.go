@@ -209,7 +209,8 @@ func TestForeverFlawlessExecutionAndAggression(t *testing.T) {
 }
 
 // Death Mark (client 1325758 at 60): 12% of the rogue's damage to the target a combo point is
-// stored for 6 sec, Rupture and Garrote twice, then dealt up to (156 + 245 a point + 4% attack power
+// stored for 6 sec, Rupture and Garrote twice and nothing of the poisons or other magic (EV-0192),
+// then dealt up to (156 + 245 a point + 4% attack power
 // a point) x (1 + the sheet's melee crit), the current tooltip. Coup de Grace 3/3 raises the rate and
 // the damage by 20%.
 func TestForeverDeathMark(t *testing.T) {
@@ -235,8 +236,10 @@ func TestForeverDeathMark(t *testing.T) {
 		}
 		ap := rogue.DeathMark.MeleeAttackPower(target)
 		damageCap := (156 + 245*float64(points) + 0.04*float64(points)*ap) * (1 + rogue.GetStat(stats.MeleeCrit)/core.CritRatingPerCritChance/100)
-		// 1000 damage of Garrote is 2 x 12% x points x 1.2 stored.
+		// 1000 damage of Garrote is 2 x 12% x points x 1.2 stored; Instant Poison, Nature, stores
+		// nothing (EV-0192).
 		rogue.Garrote.CalcAndDealPeriodicDamage(sim, target, 1000, rogue.Garrote.OutcomeAlwaysHitNoHitCounter)
+		rogue.InstantPoison.CalcAndDealDamage(sim, target, 1000, rogue.InstantPoison.OutcomeAlwaysHitNoHitCounter)
 		dealt := rogue.Garrote.SpellMetrics()[target.UnitIndex].TotalDamage
 		rogue.Garrote.SpellMetrics()[target.UnitIndex].TotalDamage = 0
 		before := detonation.SpellMetrics()[target.UnitIndex].TotalDamage
