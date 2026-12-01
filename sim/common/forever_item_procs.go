@@ -163,7 +163,9 @@ func registerForeverOnHitDamage(character *core.Character, name string, spellID 
 	flags := core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagSuppressEquipProcs | core.SpellFlagSuppressWeaponProcs
 	// EV-0165: Warblade of Caer Darrow's 1298499 states Suppress Caster Procs, and none of its
 	// 3,045 lone crits refreshed the wearer's Vengeance, where 36 to 53% of the other crits did.
-	if spellID == 1298499 {
+	// Iceblade Hacker's 1298414 has the same Attributes[3] (0x40070000, build 71091's SpellMisc);
+	// in that build only one other spell does, Yjn'raathma's 1306934, which the sim has no effect for.
+	if spellID == 1298499 || spellID == 1298414 {
 		flags |= core.SpellFlagNoProcs
 	}
 	spell := character.RegisterSpell(core.SpellConfig{
