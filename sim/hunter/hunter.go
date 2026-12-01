@@ -88,6 +88,10 @@ type Hunter struct {
 	pet   *HunterPet
 	hawks []*HawkPet // Summon Hawk's, summon_hawk.go
 
+	// A bow, gun or crossbow in the ranged slot (shootableRangedWeapon). Without one the hunter
+	// has no Auto Shot and casts none of its shots.
+	canShoot bool
+
 	AmmoDPS                   float64
 	AmmoDamageBonus           float64
 	NormalizedAmmoDamageBonus float64
@@ -267,9 +271,11 @@ func NewHunter(character *core.Character, options *proto.Player) *Hunter {
 
 	hunter.PseudoStats.CanParry = true
 
-	rangedWeapon := hunter.WeaponFromRanged()
-
-	if hunter.HasRangedWeapon() {
+	// A thrown weapon (or an empty slot) shoots nothing: the slot's stats count, the weapon doesn't.
+	rangedWeapon := core.Weapon{}
+	hunter.canShoot = shootableRangedWeapon(hunter.GetRangedWeapon())
+	if hunter.canShoot {
+		rangedWeapon = hunter.WeaponFromRanged()
 		// Ammo
 		switch hunter.Options.Ammo {
 		case proto.Hunter_Options_RazorArrow:
@@ -377,9 +383,27 @@ func NewHunter(character *core.Character, options *proto.Player) *Hunter {
 func (hunter *Hunter) OnGCDReady(_ *core.Simulation) {
 }
 
+// Auto Shot (75) and the hunter's shots need a bow, gun or crossbow equipped: their
+// SpellEquippedItems subclass mask is 262156 (bows 4, guns 8, crossbows 262144; build 71037), and
+// leaves out thrown (65536). The game casts none of them with a thrown weapon or an empty slot.
+func shootableRangedWeapon(item *core.Item) bool {
+	if item == nil {
+		return false
+	}
+	switch item.RangedWeaponType {
+	case proto.RangedWeaponType_RangedWeaponTypeBow, proto.RangedWeaponType_RangedWeaponTypeGun, proto.RangedWeaponType_RangedWeaponTypeCrossbow:
+		return true
+	}
+	return false
+}
+
 // The hunter's ranged spells need the target out of melee range, its melee spells need it in.
 // Forever's deadzone ends at core.ForeverMinRangedAttackDistance (see minRangedAttackDistance).
+// The shots also need a bow, gun or crossbow (shootableRangedWeapon).
 func (hunter *Hunter) inRangedRange() bool {
+	if !hunter.canShoot {
+		return false
+	}
 	if hunter.Env.IsForever() {
 		return hunter.DistanceFromTarget >= core.ForeverMinRangedAttackDistance
 	}
