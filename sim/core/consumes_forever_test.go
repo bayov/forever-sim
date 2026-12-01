@@ -43,6 +43,20 @@ func TestForeverConsumeStats(t *testing.T) {
 		{"Elixir of the Grizzly", &proto.Consumes{StrengthBuff: proto.StrengthBuff_ElixirOfTheGrizzly}, crit.Add(stats.Stats{stats.Strength: 25})},
 		{"Elixir of Ferocity", &proto.Consumes{StrengthBuff: proto.StrengthBuff_ElixirOfFerocity}, stats.Stats{stats.Strength: 18, stats.Agility: 18}},
 		{"Elixir of Cunning", &proto.Consumes{AgilityElixir: proto.AgilityElixir_ElixirOfCunning}, stats.Stats{stats.Agility: 25, stats.Intellect: 25}},
+		// Two elixirs of one stat count only the stronger, each stat on its own (the user's ruling of
+		// 2026-12-01, wowsims/forever R-0054).
+		{"Ferocity beside Mongoose", &proto.Consumes{AgilityElixir: proto.AgilityElixir_ElixirOfTheMongoose, StrengthBuff: proto.StrengthBuff_ElixirOfFerocity},
+			crit.Add(stats.Stats{stats.Agility: 25, stats.Strength: 18})},
+		{"Ferocity beside Elixir of Agility", &proto.Consumes{AgilityElixir: proto.AgilityElixir_ElixirOfAgility, StrengthBuff: proto.StrengthBuff_ElixirOfFerocity},
+			stats.Stats{stats.Agility: 18, stats.Strength: 18}},
+		{"Cunning beside Greater Intellect", &proto.Consumes{AgilityElixir: proto.AgilityElixir_ElixirOfCunning, IntellectElixir: proto.IntellectElixir_ElixirOfGreaterIntellect},
+			stats.Stats{stats.Agility: 25, stats.Intellect: 25}},
+		{"Cunning beside Elixir of Intellect", &proto.Consumes{AgilityElixir: proto.AgilityElixir_ElixirOfCunning, IntellectElixir: proto.IntellectElixir_ElixirOfIntellect},
+			stats.Stats{stats.Agility: 25, stats.Intellect: 25}},
+		{"Phalanx beside Greater Fortitude", &proto.Consumes{ArmorElixir: proto.ArmorElixir_ElixirOfThePhalanx, HealthElixir: proto.HealthElixir_ElixirOfGreaterFortitude},
+			stats.Stats{stats.BonusArmor: 500, stats.Health: 400}},
+		{"Phalanx beside Fortitude", &proto.Consumes{ArmorElixir: proto.ArmorElixir_ElixirOfThePhalanx, HealthElixir: proto.HealthElixir_ElixirOfFortitudeForever},
+			stats.Stats{stats.BonusArmor: 500, stats.Health: 400}},
 		{"Elixir of Nature Power", &proto.Consumes{NaturePowerBuff: proto.NaturePowerBuff_ElixirOfNaturePower}, stats.Stats{stats.NaturePower: 40}},
 		{"Greater Mageblood Elixir", &proto.Consumes{ManaRegenElixir: proto.ManaRegenElixir_GreaterMagebloodElixir}, stats.Stats{stats.MP5: 20}},
 		{"Greater Cleric's Elixir", &proto.Consumes{HealingPowerBuff: proto.HealingPowerBuff_GreaterClericsElixir}, stats.Stats{stats.HealingPower: 40}},
@@ -56,6 +70,7 @@ func TestForeverConsumeStats(t *testing.T) {
 	for _, c := range cases {
 		character := foreverTestCharacter()
 		applyFoodConsumes(character, c.consumes)
+		applyDefensiveBuffConsumes(character, c.consumes)
 		applyPhysicalBuffConsumes(character, c.consumes)
 		applySpellBuffConsumes(character, c.consumes, &proto.RaidBuffs{})
 		applyForeverElixirCrit(character, c.consumes)
@@ -510,10 +525,11 @@ func TestForeverElixirUnderRaidBuffs(t *testing.T) {
 	character = foreverTestCharacter()
 	character.Level = 50
 	applySpellBuffConsumes(character, consumes, raidBuffs)
-	expectStats(t, "level 50 under Arcane Brilliance and Divine Spirit", character.GetStats(), stats.Stats{stats.Intellect: 2 * (25 - 22)})
+	expectStats(t, "level 50 under Arcane Brilliance and Divine Spirit", character.GetStats(), stats.Stats{stats.Intellect: 25 - 22})
 
-	// Classic keeps stacking them.
+	// Classic keeps stacking them with the raid buffs (Cunning's Intellect and Greater Intellect's
+	// still count once, as two elixirs of one stat).
 	character = &Character{Unit: Unit{Env: &Environment{Ruleset: proto.Ruleset_RulesetClassic}, Level: 60}}
 	applySpellBuffConsumes(character, consumes, raidBuffs)
-	expectStats(t, "Classic", character.GetStats(), stats.Stats{stats.Intellect: 50, stats.Spirit: 25})
+	expectStats(t, "Classic", character.GetStats(), stats.Stats{stats.Intellect: 25, stats.Spirit: 25})
 }

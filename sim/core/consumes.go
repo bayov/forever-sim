@@ -797,29 +797,27 @@ func applyDefensiveBuffConsumes(character *Character, consumes *proto.Consumes) 
 		case proto.ArmorElixir_ScrollOfProtection:
 			character.AddStat(stats.BonusArmor, scrollOfProtection[HighestRankAt(character.Level, scrollOfProtectionLevel[:])])
 		case proto.ArmorElixir_ElixirOfThePhalanx:
-			character.AddStats(stats.Stats{
-				stats.Health:     400,
-				stats.BonusArmor: 500,
-			})
+			character.AddStat(stats.BonusArmor, 500)
 		}
 	}
 
-	if consumes.HealthElixir != proto.HealthElixir_HealthElixirUnknown {
-		switch consumes.HealthElixir {
-		case proto.HealthElixir_ElixirOfFortitude:
-			character.AddStats(stats.Stats{
-				stats.Health: 120,
-			})
-		case proto.HealthElixir_ElixirOfMinorFortitude:
-			character.AddStats(stats.Stats{
-				stats.Health: 27,
-			})
-		case proto.HealthElixir_ElixirOfFortitudeForever:
-			character.AddStat(stats.Health, 200)
-		case proto.HealthElixir_ElixirOfGreaterFortitude:
-			character.AddStat(stats.Health, 400)
-		}
+	// Elixir of the Phalanx's 400 Health and a Health elixir's count only the stronger, as two elixirs
+	// of one stat do (the user's ruling of 2026-12-01, see applyPhysicalBuffConsumes).
+	var health float64
+	if consumes.ArmorElixir == proto.ArmorElixir_ElixirOfThePhalanx {
+		health = 400
 	}
+	switch consumes.HealthElixir {
+	case proto.HealthElixir_ElixirOfFortitude:
+		health = max(health, 120)
+	case proto.HealthElixir_ElixirOfMinorFortitude:
+		health = max(health, 27)
+	case proto.HealthElixir_ElixirOfFortitudeForever:
+		health = max(health, 200)
+	case proto.HealthElixir_ElixirOfGreaterFortitude:
+		health = max(health, 400)
+	}
+	character.AddStat(stats.Health, health)
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -841,68 +839,53 @@ func applyPhysicalBuffConsumes(character *Character, consumes *proto.Consumes) {
 		}
 	}
 
-	if consumes.AgilityElixir != proto.AgilityElixir_AgilityElixirUnknown {
-		switch consumes.AgilityElixir {
-		case proto.AgilityElixir_ElixirOfTheMongoose:
-			if character.Env.IsForever() {
-				// Forever's Mongoose (17538) is all crit (aura 290), like the other +2% elixirs.
-				// The crit is applyForeverElixirCrit's.
-				character.AddStat(stats.Agility, 25)
-			} else {
-				character.AddStats(stats.Stats{
-					stats.Agility:   25,
-					stats.MeleeCrit: 2 * CritRatingPerCritChance,
-				})
-			}
-		case proto.AgilityElixir_ElixirOfGreaterAgility:
-			character.AddStats(stats.Stats{
-				stats.Agility: 25,
-			})
-		case proto.AgilityElixir_ElixirOfAgility:
-			character.AddStats(stats.Stats{
-				stats.Agility: 15,
-			})
-		case proto.AgilityElixir_ElixirOfLesserAgility:
-			character.AddStats(stats.Stats{
-				stats.Agility: 8,
-			})
-		case proto.AgilityElixir_ScrollOfAgility:
-			character.AddStat(stats.Agility, scrollValue(character.Level))
-		case proto.AgilityElixir_ElixirOfCunning:
-			// Its 25 Intellect is added with the Intellect elixirs (applySpellBuffConsumes).
-			character.AddStat(stats.Agility, 25)
+	// Each stat the elixirs grant counts only its strongest elixir's amount: Elixir of Ferocity's 18
+	// Agility adds nothing beside Elixir of the Mongoose's 25, while its 18 Strength still counts. The
+	// user's ruling of 2026-12-01, like wowsims/forever's R-0054 (their EV-0185: the owner's statement
+	// that Mongoose overwrites Ferocity's Agility, and Juju Power or Greater Strength its Strength).
+	// Before it ours added Ferocity's Agility on top, 18 Agility too many for every build drinking both.
+	var agility, strength float64
+	switch consumes.AgilityElixir {
+	case proto.AgilityElixir_ElixirOfTheMongoose:
+		agility = 25
+		// Forever's Mongoose (17538) is all crit (aura 290), like the other +2% elixirs.
+		// The crit is applyForeverElixirCrit's.
+		if !character.Env.IsForever() {
+			character.AddStat(stats.MeleeCrit, 2*CritRatingPerCritChance)
 		}
+	case proto.AgilityElixir_ElixirOfGreaterAgility:
+		agility = 25
+	case proto.AgilityElixir_ElixirOfAgility:
+		agility = 15
+	case proto.AgilityElixir_ElixirOfLesserAgility:
+		agility = 8
+	case proto.AgilityElixir_ScrollOfAgility:
+		agility = scrollValue(character.Level)
+	case proto.AgilityElixir_ElixirOfCunning:
+		// Its 25 Intellect is added with the Intellect elixirs (applySpellBuffConsumes).
+		agility = 25
 	}
 
-	if consumes.StrengthBuff != proto.StrengthBuff_StrengthBuffUnknown {
-		switch consumes.StrengthBuff {
-		case proto.StrengthBuff_JujuPower:
-			character.AddStats(stats.Stats{
-				stats.Strength: 30,
-			})
-		case proto.StrengthBuff_ElixirOfGiants:
-			character.AddStats(stats.Stats{
-				stats.Strength: 25,
-			})
-		case proto.StrengthBuff_ElixirOfOgresStrength:
-			character.AddStats(stats.Stats{
-				stats.Strength: 8,
-			})
-		case proto.StrengthBuff_ScrollOfStrength:
-			character.AddStat(stats.Strength, scrollValue(character.Level))
-		case proto.StrengthBuff_ElixirOfGiantGrowth:
-			character.AddStat(stats.Strength, 8)
-		case proto.StrengthBuff_ElixirOfStrength:
-			character.AddStat(stats.Strength, 10)
-		case proto.StrengthBuff_ElixirOfTheGrizzly:
-			character.AddStat(stats.Strength, 25)
-		case proto.StrengthBuff_ElixirOfFerocity:
-			character.AddStats(stats.Stats{
-				stats.Strength: 18,
-				stats.Agility:  18,
-			})
-		}
+	switch consumes.StrengthBuff {
+	case proto.StrengthBuff_JujuPower:
+		strength = 30
+	case proto.StrengthBuff_ElixirOfGiants:
+		strength = 25
+	case proto.StrengthBuff_ElixirOfOgresStrength:
+		strength = 8
+	case proto.StrengthBuff_ScrollOfStrength:
+		strength = scrollValue(character.Level)
+	case proto.StrengthBuff_ElixirOfGiantGrowth:
+		strength = 8
+	case proto.StrengthBuff_ElixirOfStrength:
+		strength = 10
+	case proto.StrengthBuff_ElixirOfTheGrizzly:
+		strength = 25
+	case proto.StrengthBuff_ElixirOfFerocity:
+		strength = 18
+		agility = max(agility, 18)
 	}
+	character.AddStats(stats.Stats{stats.Agility: agility, stats.Strength: strength})
 }
 
 // Forever's best elixirs add 2% critical strike chance (client aura 290, all crit), which is both
@@ -1040,15 +1023,16 @@ func applySpellBuffConsumes(character *Character, consumes *proto.Consumes, raid
 	// Intellect II (8) already on, the elixir's 6 adds nothing, and under Arcane Brilliance's
 	// 31 neither does Elixir of Greater Intellect's 25. The buffs went on before the consumes,
 	// so each elixir adds only what it gives above the buff.
+	//
+	// Elixir of Cunning's 25 Intellect and an Intellect elixir's count only the stronger, as two
+	// elixirs of one stat do (the user's ruling of 2026-12-01, see applyPhysicalBuffConsumes).
 	intellectOver, spiritOver := elixirStatsOverwritten(character, raidBuffs)
-	elixirIntellect := []float64{intellectElixirs[consumes.IntellectElixir]}
+	elixirIntellect := intellectElixirs[consumes.IntellectElixir]
 	if consumes.AgilityElixir == proto.AgilityElixir_ElixirOfCunning {
-		elixirIntellect = append(elixirIntellect, 25)
+		elixirIntellect = max(elixirIntellect, 25)
 	}
-	for _, elixir := range elixirIntellect {
-		if elixir > intellectOver {
-			character.AddStat(stats.Intellect, elixir-intellectOver)
-		}
+	if elixirIntellect > intellectOver {
+		character.AddStat(stats.Intellect, elixirIntellect-intellectOver)
 	}
 	if elixir := spiritElixirs[consumes.SpiritElixir]; elixir > spiritOver {
 		character.AddStat(stats.Spirit, elixir-spiritOver)
