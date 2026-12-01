@@ -177,6 +177,37 @@ func TestMageArcaneBlastStacks(t *testing.T) {
 	}
 }
 
+// The Arcane Blast that adds a stack counts that stack's spell damage in its own hit (EV-0190: 203
+// of 212 hits). With a huge Intellect the one stack is most of the hit, so a hit that misses it is
+// far smaller: about 140 against 3,200 here. The check asks for a quarter of the stack's share,
+// which leaves room for the level's resists and the spell's other factors.
+func TestMageArcaneBlastCountsItsStack(t *testing.T) {
+	sim, mage := newMageSim(t, "00000520310001")
+	arcaneBlast := topRank(t, "Arcane Blast", mage.ArcaneBlast)
+	mage.AddStatDynamic(sim, stats.Intellect, 100000)
+	mage.AddStatDynamic(sim, stats.SpellHit, 100*core.SpellHitRatingPerHitChance)
+	baseSpellPower := mage.GetStat(stats.SpellPower)
+
+	mage.SetGCDTimer(sim, sim.CurrentTime)
+	if !arcaneBlast.Cast(sim, mage.CurrentTarget) {
+		t.Fatal("Arcane Blast didn't cast")
+	}
+	for !sim.Step() && mage.Hardcast.Expires > sim.CurrentTime {
+	}
+	metrics := arcaneBlast.SpellMetrics()[mage.CurrentTarget.UnitIndex]
+	if metrics.Hits+metrics.Crits != 1 {
+		t.Fatalf("%d Arcane Blast hits, want 1", metrics.Hits+metrics.Crits)
+	}
+	damage := metrics.TotalDamage
+	if metrics.Crits > 0 {
+		damage /= 1.5 + arcaneBlast.CritDamageBonus
+	}
+	stack := mage.GetStat(stats.SpellPower) - baseSpellPower
+	if want := 0.429 * stack / 4; stack <= 0 || damage < want {
+		t.Errorf("Arcane Blast hit for %.0f with its first stack giving %.0f spell damage, want at least %.0f", damage, stack, want)
+	}
+}
+
 // Arcane Wrath casts in 3.5 sec, has a 6 sec cooldown and gets 5% of maximum mana as spell damage
 // at a full coefficient.
 func TestMageArcaneWrath(t *testing.T) {
