@@ -32,7 +32,8 @@ func (unit *Unit) IsInMeleeRange() bool {
 }
 
 // Whether the melee downtime keeps this spell from being cast right now: a melee ability,
-// or a spell that goes off from a totem, while the player is out of melee range. In a
+// or a spell we cast that goes off from a totem (Fire Nova), while the player is out of melee
+// range. A totem's own attacks (Searing, Magma) go on where the totem stands. In a
 // leveling session (leveling.go) a melee ability waits while our target hasn't reached us;
 // totems there have their own ranges.
 func (spell *Spell) outOfPvPRange() bool {
@@ -43,7 +44,7 @@ func (spell *Spell) outOfPvPRange() bool {
 	if enc.leveling != nil {
 		return spell.ProcMask.Matches(ProcMaskMelee)
 	}
-	return spell.ProcMask.Matches(ProcMaskMelee) || spell.Flags.Matches(SpellFlagCastFromTotem)
+	return spell.ProcMask.Matches(ProcMaskMelee) || spell.Flags.Matches(SpellFlagCastFromTotem) && spell.Flags.Matches(SpellFlagAPL)
 }
 
 func (env *Environment) startPvPDowntime(sim *Simulation) {

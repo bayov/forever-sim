@@ -301,11 +301,13 @@ func init() {
 	// landed direct hit of a magic spell that deals damage, the wearer's own or an item's, and each
 	// hit of a channel that casts a spell a tick (Arcane Missiles' missiles, Blizzard, Rain of
 	// Fire, Hellfire, Hurricane: their area ticks are hits in game). Since Blizzard's hotfix of
-	// 2026-11-25 an area spell rolls once per wave, not once for each target. Periodic ticks, damage shields and melee or ranged attacks (the paladin's
-	// judgements) roll nothing. The user saw an enhancement shaman's Windfury and Flametongue
-	// Weapon procs, its totems and Fire Nova neither roll nor spend it (2026-10-05), so the sim
-	// keeps the shaman's imbue procs and the spells that go off from a totem out, though EV-0149
-	// counts Fire Nova at 7.6% (left to the user).
+	// 2026-11-25 an area spell rolls once per wave, not once for each target. Lightning
+	// Overload's copies roll apart from their bolt. Periodic ticks, damage shields and melee or
+	// ranged attacks (the paladin's judgements) roll nothing. The user saw an enhancement shaman's
+	// Windfury and Flametongue Weapon procs, its totems and Fire Nova neither roll nor spend it
+	// (2026-10-05), so the sim keeps the shaman's imbue procs and the spells that go off from a
+	// totem (Fire Nova, the Searing and Magma Totem attacks) out, though EV-0149 counts Fire Nova
+	// at 7.6% (left to the user).
 	//
 	// What spends the charge (EV-0028, EV-0149): the cast of a spell it reaches, as the cast
 	// completes, so every target an area spell hits crits and a spell in flight keeps its crit.
@@ -343,10 +345,10 @@ func init() {
 			if spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged | core.ProcMaskSpellHealing) {
 				return false
 			}
-			// Flametongue Weapon's and Flametongue Totem's procs (the imbues), not the item procs
-			// that carry the damage proc mask beside the spell proc one (Thunderfury, Dragonbreath
-			// Chili).
-			if spell.ProcMask.Matches(core.ProcMaskDamageProc) && !spell.ProcMask.Matches(core.ProcMaskSpellProc) {
+			// Flametongue Weapon's and Flametongue Totem's procs (the imbues) and Fire Nova's hits,
+			// not the item procs that carry the damage proc mask beside the spell proc one
+			// (Thunderfury, Dragonbreath Chili) or Lightning Overload's copies (EV-0149).
+			if spell.ProcMask.Matches(core.ProcMaskDamageProc) && !spell.ProcMask.Matches(core.ProcMaskSpellProc) && !spell.Flags.Matches(core.SpellFlagOverload) {
 				return false
 			}
 			if spell.Flags.Matches(core.SpellFlagCastFromTotem | core.SpellFlagNoPartialResist | core.SpellFlagHelpful) {
@@ -386,6 +388,9 @@ func init() {
 			}
 			return nil
 		}
+		// The spells a channel casts a tick (Arcane Missiles' missiles). A missile can land after
+		// its channel ends, so they're noted as they launch.
+		missiles := map[*core.Spell]bool{}
 
 		buff = character.RegisterAura(core.Aura{
 			Label:    "Revelation",
@@ -421,8 +426,12 @@ func init() {
 					spend(sim, aura)
 				}
 			},
+			// A missile rolls its crit as it launches and spends the charge as it lands, so the first
+			// missile launched after the gain spends it, crit by it. One already in flight at the gain
+			// keeps its own roll and spends it only when it crits (EV-0149: 305 of 306 missiles
+			// launched after the gain spend it, 70 of 543 launched before it, 66 of those crit).
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-				if dot := channel(); dot != nil && dot.Spell != spell && buffed(spell) && !spell.Flags.Matches(core.SpellFlagAPL) {
+				if missiles[spell] && result.DidCrit() {
 					spend(sim, aura)
 				}
 			},
@@ -447,6 +456,11 @@ func init() {
 		}
 		core.MakePermanent(character.RegisterAura(core.Aura{
 			Label: "Revelation Weapon",
+			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+				if dot := channel(); dot != nil && dot.Spell != spell && buffed(spell) && !spell.Flags.Matches(core.SpellFlagAPL) {
+					missiles[spell] = true
+				}
+			},
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 				hit(sim, spell, result)
 			},

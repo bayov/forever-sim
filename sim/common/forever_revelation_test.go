@@ -164,6 +164,8 @@ func TestForeverRevelationRollsAndSpends(t *testing.T) {
 		{"Thunderfury's proc", core.ProcMaskSpellProc | core.ProcMaskSpellDamageProc, 0, true},
 		{"Flametongue Weapon", core.ProcMaskSpellDamageProc, 0, false},
 		{"a totem's spell", core.ProcMaskSpellDamage, core.SpellFlagCastFromTotem, false},
+		{"a Searing or Magma Totem attack", core.ProcMaskEmpty, core.SpellFlagCastFromTotem | core.SpellFlagNoSpellPiercing, false},
+		{"a Lightning Overload copy (EV-0149)", core.ProcMaskSpellDamageProc, core.SpellFlagOverload | core.SpellFlagPassiveSpell | core.SpellFlagNoOnCastComplete, true},
 		{"a damage shield", core.ProcMaskEmpty, core.SpellFlagNoPartialResist, false},
 		{"a judgement", core.ProcMaskMeleeMHSpecial, core.SpellFlagAPL, false},
 	} {
@@ -220,5 +222,47 @@ func TestForeverRevelationChannel(t *testing.T) {
 			t.Errorf("buffed at start %v: Revelation went at %s, want a missile between %s and %s to spend it",
 				buffedAtStart, spentAt, start, end)
 		}
+	}
+}
+
+// TestForeverRevelationMissileInFlight checks Arcane Missiles against a far target, where a missile
+// is still in flight when the one before it lands: a missile rolls its crit as it launches, so one
+// in flight at the gain keeps its own roll and spends the charge only when it crits, and the first
+// missile launched after the gain crits and spends it (EV-0149: 305 of 306 against 70 of 543).
+func TestForeverRevelationMissileInFlight(t *testing.T) {
+	defer func(old float64) { common.RevelationProcChance = old }(common.RevelationProcChance)
+	common.RevelationProcChance = 1
+
+	sim, m := newRevelationMage(t, 1)
+	buff := m.GetAura("Revelation")
+	var missiles, tick *core.Spell
+	for rank := len(m.ArcaneMissiles) - 1; rank > 0 && missiles == nil; rank-- {
+		missiles, tick = m.ArcaneMissiles[rank], m.ArcaneMissilesTickSpell[rank]
+	}
+	m.DistanceFromTarget = 40 // 2 sec of flight at 20 yards a second, two 1 sec ticks
+
+	sim.CurrentTime = time.Second
+	if !missiles.Cast(sim, m.CurrentTarget) {
+		t.Fatal("Arcane Missiles did not cast")
+	}
+	end := m.ChanneledDot.ExpiresAt() + 3*time.Second
+	// The metrics count a missile's crit as it launches, which is when it rolls.
+	crits := func() int32 { return tick.SpellMetrics()[m.CurrentTarget.UnitIndex].Crits }
+	lastCrits, critLaunches := crits(), map[time.Duration]bool{}
+	wasUp, spends := false, 0
+	for !sim.Step() && sim.CurrentTime < end {
+		if c := crits(); c != lastCrits {
+			lastCrits, critLaunches[sim.CurrentTime] = c, true
+		}
+		if wasUp && !buff.IsActive() {
+			spends++
+			if !critLaunches[sim.CurrentTime-2*time.Second] {
+				t.Errorf("Revelation went at %s, where no missile that crit landed (crits launched at %v)", sim.CurrentTime, critLaunches)
+			}
+		}
+		wasUp = buff.IsActive()
+	}
+	if spends == 0 {
+		t.Error("no missile spent Revelation")
 	}
 }
