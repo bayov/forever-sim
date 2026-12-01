@@ -2296,8 +2296,15 @@ func (character *Character) RollWindfuryTotemOnCast(sim *Simulation, spell *Spel
 
 // windfuryTotemRollsOnForever says whether a landed hit rolls Windfury Totem under Forever: any
 // main hand melee hit, white or special (Windfury Weapon's main hand attacks too), but not an
-// off-hand one or a seal's on-hit proc.
+// off-hand one or a seal's on-hit proc. A rogue's Shank is the off-hand exception
+// (SpellFlagRollsWindfuryTotem): wowsims/forever's EV-0155 count of the 2026-11-20 to 11-27
+// Warcraft Logs reports has 5,486 totem hits after 53,871 lone Shanks (10.18%, a Sinister
+// Strike's rate), against 2 in 26,981 baselines 2 sec later; the hit it sets off strikes with the
+// main hand like any other (EV-0230).
 func windfuryTotemRollsOnForever(spell *Spell) bool {
+	if spell.Flags.Matches(SpellFlagRollsWindfuryTotem) {
+		return true
+	}
 	return spell.ProcMask.Matches(ProcMaskMeleeMH) && !spell.Flags.Matches(SpellFlagNoWindfuryTotem)
 }
 

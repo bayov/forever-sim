@@ -23,8 +23,9 @@ import (
 // (156 + 245 a combo point + 4% of attack power a combo point) x (1 + $mcrit / 100), $mcrit the
 // melee crit the character sheet shows; rank 1's base is 63 + 102 a point.
 //
-// Modelled: the rogue's damage to the marked target (direct, periodic, auto attacks and poisons,
-// Rupture and Garrote twice) is stored at 12% a combo point; after 6 sec the store, up to the cap
+// Modelled: the rogue's physical damage to the marked target (direct, periodic and auto attacks,
+// Rupture and Garrote twice; no poison or other magic, EV-0192) is stored at 12% a combo point;
+// after 6 sec the store, up to the cap
 // (attack power and crit read at the cast), is dealt as one physical hit that cannot crit (the
 // crit is in the cap; wowsims/forever's death_mark.go) and that no armor or modifier touches again,
 // since the stored damage already went through them. Coup de Grace raises the storage rate and the
@@ -78,7 +79,10 @@ func (rogue *Rogue) registerDeathMark() {
 	})
 
 	store := func(spell *core.Spell, result *core.SpellResult) {
-		if result.Damage <= 0 || spell == detonate || spell == rogue.DeathMark {
+		// Physical damage only: poisons, Fiery Weapon and Touch of the Grave store nothing
+		// (wowsims/forever's EV-0192, a level 60 rogue's log, build 71091: the 43 payouts under the
+		// cap fit physical 1, magic 0, bleeds 2 at a median of 1.000).
+		if result.Damage <= 0 || spell == detonate || spell == rogue.DeathMark || !spell.SpellSchool.Matches(core.SpellSchoolPhysical) {
 			return
 		}
 		aura := rogue.DeathMarkAuras.Get(result.Target)

@@ -927,7 +927,16 @@ func (at *auraTracker) OnCastComplete(sim *Simulation, spell *Spell) {
 }
 
 // Invokes the OnSpellHit event for all tracked Auras.
+//
+// A SpellFlagNoProcs spell's hits and ticks reach none of its caster's listeners, the raw talent
+// auras as well as the ProcTriggers: Warblade of Caer Darrow's Frost hit (Suppress Caster Procs,
+// wowsims/forever's EV-0165: none of 3,045 lone crits refreshed the wearer's Vengeance) rolled
+// Weaponmaster and Unbridled Wrath while only ProcTriggers checked the flag. The target's own
+// listeners (OnSpellHitTaken) still hear it.
 func (at *auraTracker) OnSpellHitDealt(sim *Simulation, spell *Spell, result *SpellResult) {
+	if spell.Flags.Matches(SpellFlagNoProcs) {
+		return
+	}
 	for _, aura := range at.onSpellHitDealtAuras {
 		// this check is to handle a case where auras are deactivated during iteration.
 		if !aura.active {
@@ -951,6 +960,9 @@ func (at *auraTracker) OnSpellHitTaken(sim *Simulation, spell *Spell, result *Sp
 //	As a debuff when target is being hit by dot.
 //	As a buff when caster's dots are ticking.
 func (at *auraTracker) OnPeriodicDamageDealt(sim *Simulation, spell *Spell, result *SpellResult) {
+	if spell.Flags.Matches(SpellFlagNoProcs) { // as OnSpellHitDealt
+		return
+	}
 	for _, aura := range at.onPeriodicDamageDealtAuras {
 		aura.OnPeriodicDamageDealt(aura, sim, spell, result)
 	}

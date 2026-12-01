@@ -17,11 +17,14 @@ import (
 // Deadly Poison over 12 sec: 24 at 30, 36 at 38, 56 at 46, 72 at 54, 92 at 60 (rank 5 is by book).
 // Wound Poison is unchanged from Classic, it only lowers healing.
 //
-// Forever's poisons also scale with attack power: Instant Poison adds 0.5% of it a hit, and each
-// Deadly Poison stack 0.45% of it over the whole 12 sec, read when each tick lands (wowsims/forever
-// 16d879ae28 and a8f1e0b5d2, "Confirmed by Zirene"). The client has no coefficient for either.
-// Blizzard's November 2 development notes double both: Deadly Poison 0.009 (was 0.0045) and
-// Instant Poison 0.01 (was 0.005).
+// Forever's poisons also scale with attack power: Instant Poison adds 1% of it a hit, and each
+// Deadly Poison tick 0.9% of it a stack, read when the tick lands (wowsims/forever 16d879ae28 and
+// a8f1e0b5d2, "Confirmed by Zirene"). The client has no coefficient for either. Blizzard's
+// November 2 development notes doubled both: Deadly Poison 0.009 (was 0.0045) and Instant Poison
+// 0.01 (was 0.005). wowsims/forever's EV-0086 count (a level 60 rogue's Scholomance log, build
+// 71091, 955 Deadly Poison IV ticks) reads the 0.009 a tick and a stack, not spread over the 4
+// ticks: two parts 68 attack power apart differ by 0.71 a stack, where a per tick share gives 0.61
+// and a spread one 0.15.
 const (
 	instantPoisonAPCoefficient = 0.01
 	deadlyPoisonAPCoefficient  = 0.009
@@ -167,7 +170,7 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 		30: 2823, 38: 2824, 46: 11355, 54: 11356, 60: core.TernaryInt32(rogue.Env.IncludeAQRanks(), 25347, 11356),
 	})
 	core.RegisterSpellRanks(11356, 25347)
-	apPerTick := core.TernaryFloat64(rogue.Env.IsForever(), deadlyPoisonAPCoefficient/4, 0)
+	apPerTick := core.TernaryFloat64(rogue.Env.IsForever(), deadlyPoisonAPCoefficient, 0)
 
 	rogue.deadlyPoisonTick = rogue.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: spellID, Tag: 100},

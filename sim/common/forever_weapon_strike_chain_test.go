@@ -116,11 +116,16 @@ func TestWeaponProcRollsTwice(t *testing.T) {
 }
 
 // TestForeverWarbladeSuppressesCasterProcs checks that Warblade of Caer Darrow's on-hit damage
-// reaches none of the wearer's procs (EV-0165).
+// reaches none of the wearer's procs (EV-0165), nor Iceblade Hacker's, whose row carries the same
+// Suppress Caster Procs.
 func TestForeverWarbladeSuppressesCasterProcs(t *testing.T) {
-	_, m := newMageVs(t, proto.Ruleset_RulesetForever, proto.MobType_MobTypeHumanoid, proto.ItemSlot_ItemSlotMainHand, common.WarbladeOfCaerDarrow)
-	proc := m.GetSpell(core.ActionID{SpellID: 1298499})
-	if proc == nil || !proc.Flags.Matches(core.SpellFlagNoProcs) {
-		t.Fatal("Warblade of Caer Darrow's 1298499 is missing or reaches the wearer's procs")
+	for _, c := range []struct {
+		item, spellID int32
+	}{{common.WarbladeOfCaerDarrow, 1298499}, {common.IcebladeHacker, 1298414}} {
+		_, m := newMageVs(t, proto.Ruleset_RulesetForever, proto.MobType_MobTypeHumanoid, proto.ItemSlot_ItemSlotMainHand, c.item)
+		proc := m.GetSpell(core.ActionID{SpellID: c.spellID})
+		if proc == nil || !proc.Flags.Matches(core.SpellFlagNoProcs) {
+			t.Errorf("item %d's %d is missing or reaches the wearer's procs", c.item, c.spellID)
+		}
 	}
 }
