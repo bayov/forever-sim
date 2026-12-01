@@ -35,11 +35,12 @@ func foreverDungeonManaRegen(agent core.Agent) {
 
 // The rates wowsims/forever measured for the dungeon set procs whose rows state 100% and no rate
 // (EV-0144, Warcraft Logs 2026-11-11 to 17): procs per minute, a white swing priced on its weapon's
-// base speed and a spell cast on its cast time, at least 1.5 sec. Crusader's Wrath reads 0.92 fitted
-// to swings and casts together, The Furious Storm and Nature's Bounty about 1, Rogue Armor Energize
-// 0.83 (sim rate 0.8) and Warrior's Resolve 0.94 (sim rate 1).
+// base speed and a spell cast on its cast time, at least 1.5 sec. Crusader's Wrath reads 1.00 on
+// swings and on casts (1,033 paladins, 3,467 swing and 10,313 cast procs, reports of 2026-11-13 to
+// 11-30; 0.92 in the first count), The Furious Storm and Nature's Bounty about 1, Rogue Armor
+// Energize 0.83 (sim rate 0.8) and Warrior's Resolve 0.94 (sim rate 1).
 const (
-	CrusadersWrathPPM     = 0.9
+	CrusadersWrathPPM     = 1.0
 	FuriousStormPPM       = 1.0
 	naturesBountyPPM      = 1.0
 	rogueArmorEnergizePPM = 0.8
@@ -159,8 +160,10 @@ func foreverNaturesBounty(name string) core.ApplyEffect {
 // Furious Storm 27775): +65 spell damage and healing for 10 sec, on melee swings and magic spell
 // casts (proc flags 0x14004). The rows state 100% and no rate, so the server sets one: EV-0144
 // measured it as procs per minute on landed white swings and on the casts foreverCastRolls takes,
-// priced on their cast time. Soulforge's 4-piece (set 1673) uses the Lightforge row too. Two sets
-// that proc the same buff share it, since 4 + 4 pieces fit.
+// priced on their cast time. A Windfury Totem hit rolls neither (EV-0144: a swing with one beside
+// it reads 0.89 a minute of Crusader's Wrath on the swing alone, 176 of 4,405, where a rolling hit
+// would double it), nor does a seal's strike, a melee special. Soulforge's 4-piece (set 1673) uses
+// the Lightforge row too. Two sets that proc the same buff share it, since 4 + 4 pieces fit.
 func ForeverSpellPowerProc(procID int32, buffID int32, buffName string, ppm float64) core.ApplyEffect {
 	return func(agent core.Agent) {
 		c := agent.GetCharacter()
@@ -176,6 +179,10 @@ func ForeverSpellPowerProc(procID int32, buffID int32, buffName string, ppm floa
 			ProcMask: core.ProcMaskMeleeWhiteHit,
 			PPM:      ppm,
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
+				// No cooldown, so dropping the totem's hit after the roll is the same as not rolling.
+				if c.AutoAttacks.IsWindfuryTotemAttack() {
+					return
+				}
 				buff.Activate(sim)
 			},
 		})

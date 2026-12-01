@@ -284,12 +284,15 @@ func init() {
 
 	// Shimmering Platinum Warhammer: Lightning Bolt (19874), 252 Nature, variance 0.3256 (211 to
 	// 293).
-	// EV-0177: 1.85 procs a minute (wowsims/forever, Warcraft Logs).
-	newForeverWeaponProc(ShimmeringPlatinumWarhammer, "Shimmering Platinum Warhammer", foreverProc{PPM: 1.85, SpellID: 19874,
+	// EV-0177: 2.05 procs a minute, observed 2.03 [1.91, 2.16] on 924 procs in 8,797 hits of 6
+	// wearers (wowsims/forever's count of 2026-11-13 to 11-26, Warcraft Logs).
+	newForeverWeaponProc(ShimmeringPlatinumWarhammer, "Shimmering Platinum Warhammer", foreverProc{PPM: 2.05, SpellID: 19874,
 		School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic, DmgMin: 252 * (1 - 0.32558140159/2), DmgRange: 252 * 0.32558140159})
 
 	// Soul Breaker (17506): 10 Shadow every sec for 10 sec, and as much mana.
-	newForeverWeaponProc(SoulBreaker, "Soul Breaker", foreverProc{PPM: 1, SpellID: 17506,
+	// EV-0234: 1.85 procs a minute, observed 1.87 [1.66, 2.04] on 380 procs in 7,617 hits of 7
+	// wearers (wowsims/forever, Warcraft Logs).
+	newForeverWeaponProc(SoulBreaker, "Soul Breaker", foreverProc{PPM: 1.85, SpellID: 17506,
 		School: core.SpellSchoolShadow, DefenseType: core.DefenseTypeMagic,
 		Tick: 10, Ticks: 10, TickLength: time.Second})
 
@@ -338,7 +341,9 @@ func init() {
 		School: core.SpellSchoolFire, DefenseType: core.DefenseTypeRanged, DmgMin: 49 * (1 - 0.3902438879/2), DmgRange: 49 * 0.3902438879})
 
 	// Shell Launcher Shotgun: Flaming Shell (29647), 38.5 Fire, variance 0.364 (31.5 to 45.5).
-	newForeverWeaponProc(ShellLauncherShotgun, "Shell Launcher Shotgun", foreverProc{PPM: 1, SpellID: 29647,
+	// EV-0209: 3.75 procs a minute, observed 3.75 [3.65, 3.87] on 4,519 procs in 31,398 hits of 22
+	// wearers, Auto Shots, ranged abilities and Serpent Sting landings (wowsims/forever, Warcraft Logs).
+	newForeverWeaponProc(ShellLauncherShotgun, "Shell Launcher Shotgun", foreverProc{PPM: 3.75, SpellID: 29647,
 		School: core.SpellSchoolFire, DefenseType: core.DefenseTypeRanged, DmgMin: 31.5, DmgRange: 14})
 
 	// Xorothian Firestick: Xorothian Fire (1302343), 14 Fire every sec for 3 sec.
