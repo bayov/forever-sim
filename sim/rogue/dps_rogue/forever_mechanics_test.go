@@ -138,6 +138,31 @@ func TestForeverInstantPoisonAttackPower(t *testing.T) {
 	}
 }
 
+// Each Forever Deadly Poison tick adds 0.9% of attack power a stack, read when the tick lands
+// (wowsims/forever's EV-0086 count: 955 Deadly Poison IV ticks of a level 60 rogue's log, build
+// 71091, read 18 + 0.009 x attack power a stack and tick, not the 0.009 spread over the 4 ticks).
+func TestForeverDeadlyPoisonAttackPower(t *testing.T) {
+	sim, rogue := newForeverRogueSim(t, "", 18832, 18805, 1)
+	target := rogue.CurrentTarget
+	rogue.AddStatDynamic(sim, stats.SpellHit, 100*core.SpellHitRatingPerHitChance)
+	tickSpell := rogue.GetSpell(core.ActionID{SpellID: rogue.DeadlyPoison.SpellID, Tag: 100})
+	dot := tickSpell.Dot(target)
+	for i := 0; i < 50 && dot.GetStacks() < 3; i++ {
+		rogue.DeadlyPoison.Cast(sim, target)
+	}
+	if dot.GetStacks() != 3 {
+		t.Fatalf("Deadly Poison has %d stacks, want 3", dot.GetStacks())
+	}
+	for _, extra := range []float64{0, 1000} {
+		rogue.AddStatDynamic(sim, stats.AttackPower, extra)
+		dot.TickOnce(sim)
+		ap := tickSpell.MeleeAttackPower(target)
+		if got, want := dot.SnapshotBaseDamage, (18+0.009*ap)*3; math.Abs(got-want) > 0.001 {
+			t.Errorf("a 3 stack tick at %.0f attack power takes %.3f before modifiers, want %.3f", ap, got, want)
+		}
+	}
+}
+
 // Forever's Eviscerate adds 4% of attack power per combo point (wowsims/forever's in-game tests;
 // Era's is 3%). The same seed gives the same rolls, so 2000 more attack power adds 400 to every
 // 5 point hit before the multipliers, and twice that on a crit. The target has no armor.
