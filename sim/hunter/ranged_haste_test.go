@@ -64,13 +64,24 @@ func TestRangedHasteCountsOnce(t *testing.T) {
 		player.Equipment.Items[proto.ItemSlot_ItemSlotHands] = &proto.ItemSpec{Id: 239514}
 	})
 	bonus := newHasteHunter(t, withBonusHaste(2))
+	// Their 2% spell haste counts once too: updateCastSpeed no longer multiplies the SpellHaste
+	// stat on top of the cast speed multiplier that holds it. Bonus stats' melee and spell haste
+	// go into the multipliers, so the stat weights and rotopt's EP see them.
+	bonusSpell := newHasteHunter(t, func(player *proto.Player) {
+		stats := make([]float64, len(proto.Stat_name))
+		stats[proto.Stat_StatSpellHaste] = 2
+		player.BonusStats = &proto.UnitStats{Stats: stats}
+	})
 	for _, c := range []struct {
 		name      string
 		got, want float64
 	}{
 		{"gear's ranged", gear.RangedSwingSpeed() / base.RangedSwingSpeed(), 1.02},
 		{"gear's melee", gear.SwingSpeed() / base.SwingSpeed(), 1.02},
+		{"gear's spell", base.CastSpeed / gear.CastSpeed, 1.02},
 		{"bonus stats' ranged", bonus.RangedSwingSpeed() / base.RangedSwingSpeed(), 1.02},
+		{"bonus stats' melee", bonus.SwingSpeed() / base.SwingSpeed(), 1.02},
+		{"bonus stats' spell", base.CastSpeed / bonusSpell.CastSpeed, 1.02},
 	} {
 		if math.Abs(c.got-c.want) > 1e-9 {
 			t.Errorf("2%% of the %s haste makes the speed x%.6f, want x%.2f", c.name, c.got, c.want)

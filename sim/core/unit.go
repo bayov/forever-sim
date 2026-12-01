@@ -441,8 +441,12 @@ func (unit *Unit) SpellGCD() time.Duration {
 	return max(GCDMin, unit.ApplyCastSpeed(GCDDefault))
 }
 
+// Gear and enchant spell haste (the SpellHaste stat) are in CastSpeedMultiplier already
+// (Character.applyEquipment), so the stat isn't counted again. It was, which hasted a caster's
+// spells twice by its gear's spell haste, as RangedSwingSpeed did Auto Shot (the 2026-12-01
+// wowsims/forever sweep).
 func (unit *Unit) updateCastSpeed() {
-	unit.CastSpeed = (1 / (unit.PseudoStats.CastSpeedMultiplier * (1 + (unit.stats[stats.SpellHaste] / (HasteRatingPerHastePercent * 100)))))
+	unit.CastSpeed = 1 / unit.PseudoStats.CastSpeedMultiplier
 }
 
 func (unit *Unit) MultiplyCastSpeed(amount float64) {

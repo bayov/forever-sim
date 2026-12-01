@@ -235,6 +235,16 @@ func (swap *ItemSwap) swapItems(sim *Simulation, slots []proto.ItemSlot, reset b
 		character.MultiplyRangedSpeed(sim, hasteAfter/hasteBefore)
 	}
 	newStats[stats.MeleeHaste] = 0
+	// Spell haste likewise is the cast speed multiplier's, which updateCastSpeed reads alone.
+	castBefore, castAfter := 1.0, 1.0
+	for slot := proto.ItemSlot_ItemSlotMainHand; slot <= proto.ItemSlot_ItemSlotRanged; slot++ {
+		castBefore *= itemCastSpeed(before[slot])
+		castAfter *= itemCastSpeed(character.Equipment[slot])
+	}
+	if castAfter != castBefore {
+		character.MultiplyCastSpeed(castAfter / castBefore)
+	}
+	newStats[stats.SpellHaste] = 0
 
 	character.AddStatsDynamic(sim, newStats)
 
@@ -278,6 +288,10 @@ func (swap *ItemSwap) swapItems(sim *Simulation, slots []proto.ItemSlot, reset b
 
 func itemAttackSpeed(item Item) float64 {
 	return (1 + item.Stats[stats.MeleeHaste]/100) * (1 + item.Enchant.Stats[stats.MeleeHaste]/100)
+}
+
+func itemCastSpeed(item Item) float64 {
+	return (1 + item.Stats[stats.SpellHaste]/100) * (1 + item.Enchant.Stats[stats.SpellHaste]/100)
 }
 
 func (swap *ItemSwap) swapItem(slot proto.ItemSlot, has2H bool) (bool, stats.Stats) {

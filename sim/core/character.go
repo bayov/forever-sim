@@ -363,11 +363,16 @@ func (character *Character) applyEquipment() {
 		character.PseudoStats.BonusPhysicalDamage += item.BonusPhysicalDamage
 	}
 
-	// Haste in the bonus stats (the stat weights' and rotopt's EP runs) hastes ranged as gear haste
-	// does. RangedSwingSpeed read the stat until it stopped counting gear haste twice, and this
-	// keeps the weight it gave ranged haste.
+	// Haste in the bonus stats (the stat weights' and rotopt's EP runs) hastes as gear haste does.
+	// RangedSwingSpeed and the cast speed read the stats until they stopped counting gear haste
+	// twice, and this keeps the weight they gave ranged and spell haste. Melee speed never read
+	// the stat, so melee haste weighed 0 until it went in here too.
 	if bonus := character.bonusStats[stats.MeleeHaste]; bonus != 0 {
+		character.PseudoStats.MeleeSpeedMultiplier *= 1 + bonus/100
 		character.PseudoStats.RangedSpeedMultiplier *= 1 + bonus/100
+	}
+	if bonus := character.bonusStats[stats.SpellHaste]; bonus != 0 {
+		character.PseudoStats.CastSpeedMultiplier *= 1 + bonus/100
 	}
 
 }
