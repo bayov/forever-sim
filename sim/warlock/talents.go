@@ -803,9 +803,12 @@ func (warlock *Warlock) applyDecimation() {
 		},
 	})
 
+	// EV-0232 (wowsims/forever, 31 logs of 8 warlocks with Decimation, 16 controls): Shadow Bolt's
+	// and Searing Pain's bonus has no health gate, 0.996 of it below 35% against 40% and up. So it
+	// is on the whole fight; only the Soul Fire buff waits for 35% (procDecimation).
 	bonus := 0.03 * points
 	var affectedSpells []*core.Spell
-	executeAura := warlock.RegisterAura(core.Aura{
+	core.MakePermanent(warlock.RegisterAura(core.Aura{
 		Label:    "Decimation - Execute",
 		ActionID: core.ActionID{SpellID: 440870},
 		Duration: core.NeverExpires,
@@ -821,17 +824,6 @@ func (warlock *Warlock) applyDecimation() {
 			for _, spell := range affectedSpells {
 				changeImpactDamagePercent(spell, bonus, false)
 			}
-		},
-	})
-	// Registered after the execute aura, so that aura is reset before this one turns it on.
-	core.MakePermanent(warlock.RegisterAura(core.Aura{
-		Label: "Decimation - Execute Trigger",
-		OnReset: func(aura *core.Aura, sim *core.Simulation) {
-			sim.RegisterExecutePhaseCallback(func(sim *core.Simulation, isExecute int32) {
-				if isExecute <= 35 && !executeAura.IsActive() {
-					executeAura.Activate(sim)
-				}
-			})
 		},
 	}))
 }
