@@ -266,11 +266,13 @@ func (mcdm *majorCooldownManager) AddMajorCooldown(mcd MajorCooldown) {
 	}
 	// A cooldown registered while an item's effect is applied is that item's use.
 	if item := mcdm.character.applyingItem; item != 0 {
-		itemsWithUse.Store(item, true)
+		itemsWithUse.Store(item, mcd.Spell.ActionID)
 		if mcdm.character.itemUsesOff[item] {
 			neverCast(mcd.Spell)
 			return
 		}
+		mcd.Spell.itemUse = item
+		mcdm.character.itemUses = append(mcdm.character.itemUses, mcd.Spell)
 	}
 	mcd.Spell.Flags |= SpellFlagAPL | SpellFlagMCD
 
@@ -284,7 +286,7 @@ func (mcdm *majorCooldownManager) AddMajorCooldown(mcd MajorCooldown) {
 }
 
 // itemsWithUse are the items whose effect registered a major cooldown (their use) in a sim
-// built so far, see ItemHasUse.
+// built so far, with the use's action ID, see ItemHasUse.
 var itemsWithUse sync.Map
 
 // ItemHasUse says whether the item has a use the sim models: its effect registers a major
@@ -293,6 +295,16 @@ var itemsWithUse sync.Map
 func ItemHasUse(itemID int32) bool {
 	_, ok := itemsWithUse.Load(itemID)
 	return ok
+}
+
+// ItemUseActionID is the action ID of the item's use, the spell an APL casts to press it, once
+// ItemHasUse knows it. A use's buff mostly has the same ID (Manual Crowd Pummeler's Haste).
+func ItemUseActionID(itemID int32) (ActionID, bool) {
+	id, ok := itemsWithUse.Load(itemID)
+	if !ok {
+		return ActionID{}, false
+	}
+	return id.(ActionID), true
 }
 
 // neverCast keeps the spell from ever being cast, for the use of an item in

@@ -91,12 +91,8 @@ func (shaman *Shaman) ApplyFlametongueImbueToItem(item *core.Item) {
 }
 
 func (shaman *Shaman) ApplyFlametongueImbue(procMask core.ProcMask) {
-	if procMask.Matches(core.ProcMaskMeleeMH) && shaman.HasMHWeapon() {
-		shaman.ApplyFlametongueImbueToItem(shaman.MainHand())
-	}
-
-	if procMask.Matches(core.ProcMaskMeleeOH) && shaman.HasOHWeapon() {
-		shaman.ApplyFlametongueImbueToItem(shaman.OffHand())
+	for _, item := range shaman.imbueTargets(procMask) {
+		shaman.ApplyFlametongueImbueToItem(item)
 	}
 }
 

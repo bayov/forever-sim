@@ -83,6 +83,12 @@ type Item struct {
 
 	//Internal use
 	TempEnchant int32
+	// The stone, oil or scroll on this weapon. A weapon keeps its own when an item swap takes it
+	// off or puts it on.
+	Imbue proto.WeaponImbue
+	// The flat weapon damage our enchant (Impact, Striking, a scope) and stone add to this weapon.
+	// An item swap builds the swing weapon from the item again, so it adds this back.
+	weaponBonusDamage float64
 }
 
 func ItemFromProto(pData *proto.SimItem) Item {

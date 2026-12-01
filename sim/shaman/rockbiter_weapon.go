@@ -85,12 +85,8 @@ func (shaman *Shaman) RegisterRockbiterImbue(procMask core.ProcMask) {
 }
 
 func (shaman *Shaman) ApplyRockbiterImbue(procMask core.ProcMask) {
-	if procMask.Matches(core.ProcMaskMeleeMH) && shaman.HasMHWeapon() {
-		shaman.ApplyRockbiterImbueToItem(shaman.MainHand())
-	}
-
-	if procMask.Matches(core.ProcMaskMeleeOH) && shaman.HasOHWeapon() {
-		shaman.ApplyRockbiterImbueToItem(shaman.OffHand())
+	for _, item := range shaman.imbueTargets(procMask) {
+		shaman.ApplyRockbiterImbueToItem(item)
 	}
 }
 

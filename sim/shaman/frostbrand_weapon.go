@@ -113,12 +113,8 @@ func (shaman *Shaman) RegisterFrostbrandImbue(procMask core.ProcMask) {
 }
 
 func (shaman *Shaman) ApplyFrostbrandImbue(procMask core.ProcMask) {
-	if procMask.Matches(core.ProcMaskMeleeMH) && shaman.HasMHWeapon() {
-		shaman.ApplyFrostbrandImbueToItem(shaman.MainHand())
-	}
-
-	if procMask.Matches(core.ProcMaskMeleeOH) && shaman.HasOHWeapon() {
-		shaman.ApplyFrostbrandImbueToItem(shaman.OffHand())
+	for _, item := range shaman.imbueTargets(procMask) {
+		shaman.ApplyFrostbrandImbueToItem(item)
 	}
 }
 

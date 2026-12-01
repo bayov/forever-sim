@@ -95,6 +95,9 @@ type Spell struct {
 	// Used to identify spells with multiple ranks that need to be referenced
 	SpellCode int32
 
+	// The item whose use this spell is, or 0 (AddMajorCooldown).
+	itemUse int32
+
 	// The unit who will perform this spell.
 	Unit *Unit
 

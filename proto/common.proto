@@ -1533,6 +1533,14 @@ message ItemSwap {
 	ItemSpec mh_item = 1;
 	ItemSpec oh_item = 2;
 	ItemSpec ranged_item = 3;
+
+	// How long the use of a weapon swapped in before the pull still has to wait at the pull.
+	// Putting a weapon on starts a 30s cooldown on its use, so a swap 8s before the pull leaves
+	// 22000. 0 is ready, for a weapon put on well before. A swap in combat always starts the 30s.
+	//
+	// Each weapon keeps its own stone or oil: the swap set's carry the same ones as the main
+	// set's weapons in their hands (Consumes.main_hand_imbue and off_hand_imbue), when they fit.
+	int32 use_cooldown_at_pull_ms = 4;
 }
 
 message Duration {

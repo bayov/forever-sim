@@ -92,6 +92,8 @@ type Character struct {
 	// applyingItem is the item whose effect we're applying, or 0. A major cooldown registered
 	// meanwhile is that item's use (AddMajorCooldown).
 	applyingItem int32
+	// The uses of our items (AddMajorCooldown), each spell's itemUse its item.
+	itemUses []*Spell
 
 	// Base stats for this Character.
 	baseStats stats.Stats
@@ -463,22 +465,54 @@ func (character *Character) applyItemEffects(agent Agent) {
 		}
 
 		if applyWeaponEffect, ok := weaponEffects[eq.Enchant.EffectID]; ok {
-			applyWeaponEffect(agent, proto.ItemSlot(slot))
+			character.Equipment[slot].weaponBonusDamage += character.applyWeaponEffect(agent, applyWeaponEffect, proto.ItemSlot(slot), true)
 		}
 	}
 
+	// The swap set's weapons get their effects too: a weapon's proc goes by the hands that hold it
+	// (NewItemPPMManager) and its use works only while we wear it (ItemSwap.finalize).
 	if character.ItemSwap.IsEnabled() {
 		offset := int(proto.ItemSlot_ItemSlotMainHand)
-		for i, item := range character.ItemSwap.unEquippedItems {
+		for i := range character.ItemSwap.unEquippedItems {
+			item := &character.ItemSwap.unEquippedItems[i]
+			if applyItemEffect, ok := itemEffects[item.ID]; ok && !character.itemEffectsOff[item.ID] && !character.wearsWeapon(item.ID) {
+				character.applyingItem = item.ID
+				applyItemEffect(agent)
+				character.applyingItem = 0
+			}
+
 			if applyEnchantEffect, ok := enchantEffects[item.Enchant.EffectID]; ok {
 				applyEnchantEffect(agent)
 			}
 
 			if applyWeaponEffect, ok := weaponEffects[item.Enchant.EffectID]; ok {
-				applyWeaponEffect(agent, proto.ItemSlot(offset+i))
+				item.weaponBonusDamage += character.applyWeaponEffect(agent, applyWeaponEffect, proto.ItemSlot(offset+i), false)
 			}
 		}
 	}
+}
+
+// applyWeaponEffect applies an enchant's weapon effect and returns the flat damage it added to
+// the slot's swing weapon. For an enchant on a weapon of the swap set (keep false) we take the
+// damage back off the weapon we wear, and the swap adds it when it puts that weapon on.
+func (character *Character) applyWeaponEffect(agent Agent, effect ApplyWeaponEffect, slot proto.ItemSlot, keep bool) float64 {
+	aa := &character.AutoAttacks
+	mh, oh, ranged := *aa.MH(), *aa.OH(), *aa.Ranged()
+	effect(agent, slot)
+
+	bonus := 0.0
+	switch slot {
+	case proto.ItemSlot_ItemSlotMainHand:
+		bonus = aa.MH().BaseDamageMin - mh.BaseDamageMin
+	case proto.ItemSlot_ItemSlotOffHand:
+		bonus = aa.OH().BaseDamageMin - oh.BaseDamageMin
+	case proto.ItemSlot_ItemSlotRanged:
+		bonus = aa.Ranged().BaseDamageMin - ranged.BaseDamageMin
+	}
+	if !keep {
+		*aa.MH(), *aa.OH(), *aa.Ranged() = mh, oh, ranged
+	}
+	return bonus
 }
 
 func (character *Character) AddPet(pet PetAgent) {
@@ -568,6 +602,7 @@ func (character *Character) Finalize() {
 	character.Unit.finalize()
 
 	character.majorCooldownManager.finalize()
+	character.ItemSwap.finalize()
 }
 
 func (character *Character) FillPlayerStats(playerStats *proto.PlayerStats) {

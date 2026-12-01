@@ -237,6 +237,10 @@ func (rot *APLRotation) newActionItemSwap(config *proto.APLActionItemSwap) APLAc
 	}
 }
 func (action *APLActionItemSwap) IsReady(sim *Simulation) bool {
+	// In combat a swap is a global cooldown of its own, so it waits for a free one (SwapItems).
+	if sim.CurrentTime > 0 && !action.character.GCD.IsReady(sim) {
+		return false
+	}
 	return (action.swapSet == proto.APLActionItemSwap_Main) == action.character.ItemSwap.IsSwapped()
 }
 func (action *APLActionItemSwap) Execute(sim *Simulation) {
@@ -245,7 +249,7 @@ func (action *APLActionItemSwap) Execute(sim *Simulation) {
 	}
 
 	if action.swapSet == proto.APLActionItemSwap_Main {
-		action.character.ItemSwap.reset(sim)
+		action.character.ItemSwap.SwapBack(sim)
 	} else {
 		action.character.ItemSwap.SwapItems(sim, action.character.ItemSwap.slots)
 	}

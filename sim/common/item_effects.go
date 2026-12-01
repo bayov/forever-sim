@@ -1963,7 +1963,7 @@ func init() {
 		character := agent.GetCharacter()
 		if !character.Env.IsForever() {
 			procSpell := ironfoeSpell(character)
-			ppmm := character.AutoAttacks.NewPPMManager(0.8, character.GetProcMaskForItem(Ironfoe))
+			ppmm := character.NewItemPPMManager(Ironfoe, 0.8)
 			core.MakePermanent(character.GetOrRegisterAura(core.Aura{
 				Label: "Ironfoe Proc Aura",
 				OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
@@ -1978,10 +1978,11 @@ func init() {
 			return
 		}
 		procSpell := ironfoeSpell(character)
-		procMask := character.GetProcMaskForItem(Ironfoe)
 		core.MakePermanent(character.GetOrRegisterAura(core.Aura{
 			Label: "Ironfoe Proc Aura",
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				// The hands that hold it now, which an item swap can change.
+				procMask := character.GetProcMaskForItem(Ironfoe)
 				if spell.Flags.Matches(core.SpellFlagSuppressWeaponProcs) || !spell.ProcMask.Matches(procMask) || !result.Landed() {
 					return
 				}
@@ -2201,8 +2202,12 @@ func init() {
 	//
 	// Forever's tooltip (Wowhead, 2026-11-17) has a 3 min cooldown on the haste and 3 charges.
 	// Classic 1.12 had no cooldown, so we used to give the haste again every 30 sec, which made it
-	// last the whole fight. The charges never come back, so the item is spent after three uses.
-	// We don't count them: a fight of 3 min or less uses one.
+	// last the whole fight. A 9-60 Battery Pack (274048) charges it again, so we don't count the
+	// charges.
+	//
+	// The haste ends when we take the Pummeler off (the user, 2026-12-01), so an opener that swaps
+	// back to the main weapon loses what's left of it. Its use works only while we wear it, and
+	// putting it on starts the use's cooldown (ItemSwap).
 
 	core.NewItemEffect(ManualCrowdPummeler, func(agent core.Agent) {
 		character := agent.GetCharacter()
@@ -2237,6 +2242,11 @@ func init() {
 		character.AddMajorCooldown(core.MajorCooldown{
 			Type:  core.CooldownTypeDPS,
 			Spell: spell,
+		})
+		character.RegisterOnItemSwap(func(sim *core.Simulation) {
+			if character.MainHand().ID != ManualCrowdPummeler {
+				mcpAura.Deactivate(sim)
+			}
 		})
 	})
 
@@ -3073,8 +3083,7 @@ func init() {
 	core.NewItemEffect(Thunderfury, func(agent core.Agent) {
 		character := agent.GetCharacter()
 
-		procMask := character.GetProcMaskForItem(Thunderfury)
-		ppmm := character.AutoAttacks.NewPPMManager(6.0, procMask)
+		ppmm := character.NewItemPPMManager(Thunderfury, 6.0)
 		thunderfuryASAuras := character.NewEnemyAuraArray(core.ThunderfuryASAura)
 		procActionID := core.ActionID{SpellID: 21992}
 

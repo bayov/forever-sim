@@ -131,10 +131,50 @@ func applyWeaponImbueConsumes(character *Character, consumes *proto.Consumes) {
 	}
 
 	if character.HasMHWeapon() && character.imbueFits(consumes.MainHandImbue, character.MainHand(), "main hand") {
+		character.MainHand().Imbue = consumes.MainHandImbue
 		addImbueStats(character, consumes.MainHandImbue, true, shadowOilIcd)
 	}
 	if character.OffHand() != nil && character.imbueFits(consumes.OffHandImbue, character.OffHand(), "off hand") {
+		character.OffHand().Imbue = consumes.OffHandImbue
 		addImbueStats(character, consumes.OffHandImbue, false, shadowOilIcd)
+	}
+	applySwapSetImbues(character, consumes, shadowOilIcd)
+}
+
+// applySwapSetImbues puts the main set's stone or oil of each hand on the swap set's weapon in
+// that hand too, when it fits. Each weapon keeps its own: an oil's timer keeps running in the
+// bags (the user, 2026-12-01), and its proc goes only on the hits of a weapon that carries it.
+func applySwapSetImbues(character *Character, consumes *proto.Consumes, shadowOilIcd Cooldown) {
+	if !character.ItemSwap.IsEnabled() {
+		return
+	}
+	for i, imbue := range []proto.WeaponImbue{consumes.MainHandImbue, consumes.OffHandImbue} {
+		slot := proto.ItemSlot_ItemSlotMainHand + proto.ItemSlot(i)
+		isMh := i == 0
+		item := character.ItemSwap.GetItem(slot)
+		if item.ID == 0 || imbue == proto.WeaponImbue_WeaponImbueUnknown || item.ID == character.Equipment[slot].ID {
+			continue
+		}
+		if !ImbueFitsWeapon(imbue, item.WeaponType) {
+			continue
+		}
+		item.Imbue = imbue
+		item.weaponBonusDamage += imbueWeaponDamage(character, isMh, imbue)
+		if character.Equipment[slot].Imbue == imbue {
+			continue
+		}
+		// The main set's weapon doesn't carry it, so its proc or its effect isn't there yet.
+		switch {
+		case imbue == proto.WeaponImbue_ShadowOil && character.weaponEffectsWork():
+			registerShadowOil(character, isMh, shadowOilIcd)
+		case imbue == proto.WeaponImbue_FrostOil && character.weaponEffectsWork():
+			registerFrostOil(character, isMh)
+		case imbueStats(character.Env, imbue) != stats.Stats{}, imbueWeaponDamage(character, isMh, imbue) != 0:
+			// The swap adds its stats or its damage.
+		default:
+			character.SetupWarnings = append(character.SetupWarnings, fmt.Sprintf(
+				"%s on the swap set's %s isn't modeled, only on the main set's weapon.", imbueName(imbue), item.Name))
+		}
 	}
 }
 
@@ -208,16 +248,64 @@ func (character *Character) weaponEffectsWork() bool {
 // addImbueWeaponDamage adds a sharpening stone's or weightstone's flat damage to a weapon. A
 // Forever cat takes it on its paw whole, like a weapon enchant's (sim/druid/forms.go,
 // GetCatWeapon).
-func addImbueWeaponDamage(character *Character, isMh bool, amount float64) {
-	if character.PseudoStats.FeralCombatEnabled && !(character.Env.IsForever() && isMh) {
+func addImbueWeaponDamage(character *Character, isMh bool, imbue proto.WeaponImbue) {
+	amount := imbueWeaponDamage(character, isMh, imbue)
+	if amount == 0 {
 		return
 	}
-	weapon := character.AutoAttacks.MH()
+	weapon, item := character.AutoAttacks.MH(), character.MainHand()
 	if !isMh {
-		weapon = character.AutoAttacks.OH()
+		weapon, item = character.AutoAttacks.OH(), character.OffHand()
 	}
 	weapon.BaseDamageMin += amount
 	weapon.BaseDamageMax += amount
+	item.weaponBonusDamage += amount
+}
+
+// imbueWeaponDamage is the flat damage a sharpening stone or weightstone adds to the weapon.
+func imbueWeaponDamage(character *Character, isMh bool, imbue proto.WeaponImbue) float64 {
+	if character.PseudoStats.FeralCombatEnabled && !(character.Env.IsForever() && isMh) {
+		return 0
+	}
+	switch imbue {
+	case proto.WeaponImbue_SolidSharpeningStone, proto.WeaponImbue_SolidWeightstone:
+		return 6
+	case proto.WeaponImbue_DenseSharpeningStone, proto.WeaponImbue_DenseWeightstone:
+		return 8
+	}
+	return 0
+}
+
+// imbueStats are the stats a wizard oil or mana oil adds. Forever's add healing too, and give
+// more mana.
+func imbueStats(env *Environment, imbue proto.WeaponImbue) stats.Stats {
+	forever := env.IsForever()
+	switch imbue {
+	case proto.WeaponImbue_MinorWizardOil:
+		return stats.Stats{stats.SpellPower: 8, stats.HealingPower: TernaryFloat64(forever, 8, 0)}
+	case proto.WeaponImbue_LesserWizardOil:
+		return stats.Stats{stats.SpellPower: 16, stats.HealingPower: TernaryFloat64(forever, 16, 0)}
+	case proto.WeaponImbue_WizardOil:
+		return stats.Stats{stats.SpellPower: 24, stats.HealingPower: TernaryFloat64(forever, 24, 0)}
+	case proto.WeaponImbue_BrilliantWizardOil:
+		return stats.Stats{stats.SpellPower: 36, stats.SpellCrit: 1 * SpellCritRatingPerCritChance, stats.HealingPower: TernaryFloat64(forever, 36, 0)}
+	case proto.WeaponImbue_MinorManaOil:
+		if forever {
+			return stats.Stats{stats.MP5: 5, stats.HealingPower: 10}
+		}
+		return stats.Stats{stats.MP5: 4}
+	case proto.WeaponImbue_LesserManaOil:
+		if forever {
+			return stats.Stats{stats.MP5: 10, stats.HealingPower: 20}
+		}
+		return stats.Stats{stats.MP5: 8}
+	case proto.WeaponImbue_BrilliantManaOil:
+		if forever {
+			return stats.Stats{stats.MP5: 15, stats.HealingPower: 30}
+		}
+		return stats.Stats{stats.MP5: 12, stats.HealingPower: 25}
+	}
+	return stats.Stats{}
 }
 
 // addForeverWeaponCrit is Forever's Elemental Sharpening Stone, Critical Weapon +2 (22755): its
@@ -244,38 +332,10 @@ func addForeverWeaponCrit(character *Character, isMh bool, crit float64) {
 	})
 }
 
-// Forever's wizard oils add as much healing as spell damage.
-func addForeverOilHealing(character *Character, amount float64) {
-	if character.Env.IsForever() {
-		character.AddStat(stats.HealingPower, amount)
-	}
-}
-
 func addImbueStats(character *Character, imbue proto.WeaponImbue, isMh bool, shadowOilIcd Cooldown) {
+	character.AddStats(imbueStats(character.Env, imbue))
 	if imbue != proto.WeaponImbue_WeaponImbueUnknown {
 		switch imbue {
-		// Wizard Oils. Forever's add the same amount of healing.
-		case proto.WeaponImbue_MinorWizardOil:
-			character.AddStats(stats.Stats{
-				stats.SpellPower: 8,
-			})
-			addForeverOilHealing(character, 8)
-		case proto.WeaponImbue_LesserWizardOil:
-			character.AddStats(stats.Stats{
-				stats.SpellPower: 16,
-			})
-			addForeverOilHealing(character, 16)
-		case proto.WeaponImbue_WizardOil:
-			character.AddStats(stats.Stats{
-				stats.SpellPower: 24,
-			})
-			addForeverOilHealing(character, 24)
-		case proto.WeaponImbue_BrilliantWizardOil:
-			character.AddStats(stats.Stats{
-				stats.SpellPower: 36,
-				stats.SpellCrit:  1 * SpellCritRatingPerCritChance,
-			})
-			addForeverOilHealing(character, 36)
 		// Forever's Blessed Wizard Oil is 58 spell damage against Undead (wowsims/forever's client
 		// store 28890, "Increase Spell Dam Undead 58").
 		case proto.WeaponImbue_BlessedWizardOil:
@@ -292,31 +352,11 @@ func addImbueStats(character *Character, imbue proto.WeaponImbue, isMh bool, sha
 				}
 			})
 
-		// Mana Oils. Forever's give more mana and all of them add healing.
-		case proto.WeaponImbue_MinorManaOil:
-			if character.Env.IsForever() {
-				character.AddStats(stats.Stats{stats.MP5: 5, stats.HealingPower: 10})
-			} else {
-				character.AddStat(stats.MP5, 4)
-			}
-		case proto.WeaponImbue_LesserManaOil:
-			if character.Env.IsForever() {
-				character.AddStats(stats.Stats{stats.MP5: 10, stats.HealingPower: 20})
-			} else {
-				character.AddStat(stats.MP5, 8)
-			}
-		case proto.WeaponImbue_BrilliantManaOil:
-			if character.Env.IsForever() {
-				character.AddStats(stats.Stats{stats.MP5: 15, stats.HealingPower: 30})
-			} else {
-				character.AddStats(stats.Stats{stats.MP5: 12, stats.HealingPower: 25})
-			}
-
 		// Sharpening Stones
 		case proto.WeaponImbue_SolidSharpeningStone:
-			addImbueWeaponDamage(character, isMh, 6)
+			addImbueWeaponDamage(character, isMh, imbue)
 		case proto.WeaponImbue_DenseSharpeningStone:
-			addImbueWeaponDamage(character, isMh, 8)
+			addImbueWeaponDamage(character, isMh, imbue)
 		case proto.WeaponImbue_ElementalSharpeningStone:
 			if character.Env.IsForever() {
 				addForeverWeaponCrit(character, isMh, 2)
@@ -344,9 +384,9 @@ func addImbueStats(character *Character, imbue proto.WeaponImbue, isMh bool, sha
 
 		// Weightstones
 		case proto.WeaponImbue_SolidWeightstone:
-			addImbueWeaponDamage(character, isMh, 6)
+			addImbueWeaponDamage(character, isMh, imbue)
 		case proto.WeaponImbue_DenseWeightstone:
-			addImbueWeaponDamage(character, isMh, 8)
+			addImbueWeaponDamage(character, isMh, imbue)
 		// Windfury Totem from another shaman. It used to take the main hand imbue slot, and
 		// old settings still carry it there. It is the raid buffs' totem weapon buff now.
 		case proto.WeaponImbue_Windfury:
@@ -417,7 +457,7 @@ func registerShadowOil(character *Character, isMh bool, icd Cooldown) {
 	MakePermanent(character.GetOrRegisterAura(Aura{
 		Label: "Shadow Oil" + label,
 		OnSpellHitDealt: func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
-			if !result.Landed() {
+			if !result.Landed() || !weaponCarries(character, isMh, proto.WeaponImbue_ShadowOil) {
 				return
 			}
 
@@ -468,7 +508,7 @@ func registerFrostOil(character *Character, isMh bool) {
 	MakePermanent(character.GetOrRegisterAura(Aura{
 		Label: "Frost Oil" + label,
 		OnSpellHitDealt: func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
-			if !result.Landed() {
+			if !result.Landed() || !weaponCarries(character, isMh, proto.WeaponImbue_FrostOil) {
 				return
 			}
 
@@ -2030,4 +2070,13 @@ func registerConjuredCD(agent Agent, consumes *proto.Consumes) {
 	}
 
 	character.AddMajorCooldown(mcd)
+}
+
+// weaponCarries says whether the weapon we wear in the hand carries the imbue. Only an item swap
+// changes it.
+func weaponCarries(character *Character, isMh bool, imbue proto.WeaponImbue) bool {
+	if isMh {
+		return character.MainHand().Imbue == imbue
+	}
+	return character.OffHand().Imbue == imbue
 }

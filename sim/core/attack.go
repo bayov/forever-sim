@@ -531,6 +531,10 @@ type AutoAttacks struct {
 	// Under Forever starting a ranged auto turns the melee attack off, so the next walk into melee
 	// starts it again (see EnableAutoSwing).
 	meleeAttackOff bool
+
+	// weaponSwaps counts the item swaps that changed a weapon, so a PPMManager knows when to
+	// work out its chances again.
+	weaponSwaps int32
 }
 
 // Options for initializing auto attacks.
@@ -1154,10 +1158,26 @@ type PPMManager struct {
 	// instead of their paw attack speed.
 	mhSpecialProcChance float64
 	ohSpecialProcChance float64
+
+	// What we built it from. A weapon swap changes the weapons' speeds, and for an item's proc
+	// which hands hold the item, so the first use after a swap builds it again (refresh).
+	aa       *AutoAttacks
+	procMask ProcMask
+	itemID   int32
+	swaps    int32
+}
+
+// refresh builds the chances again when a weapon swap happened since we last built them. Without
+// item swaps it never does.
+func (ppmm *PPMManager) refresh() {
+	if ppmm.aa != nil && ppmm.swaps != ppmm.aa.weaponSwaps {
+		*ppmm = ppmm.aa.newPPMManager(ppmm.ppm, ppmm.procMask, ppmm.itemID)
+	}
 }
 
 // Returns whether the effect procced.
 func (ppmm *PPMManager) Proc(sim *Simulation, procMask ProcMask, label string) bool {
+	ppmm.refresh()
 	for i, m := range ppmm.procMasks {
 		if m.Matches(procMask) {
 			return sim.RandomFloat(label) < ppmm.procChances[i]
@@ -1170,6 +1190,7 @@ func (ppmm *PPMManager) Proc(sim *Simulation, procMask ProcMask, label string) b
 // This is different from Proc() in that yellow melee hits use a proc chance based on the equipped
 // weapon speed rather than the base attack speed. This distinction matters for feral druids.
 func (ppmm *PPMManager) ProcWithWeaponSpecials(sim *Simulation, procMask ProcMask, label string) bool {
+	ppmm.refresh()
 	if procMask.Matches(ProcMaskMeleeMHSpecial) {
 		return sim.RandomFloat(label) < ppmm.mhSpecialProcChance
 	} else if procMask.Matches(ProcMaskMeleeOHSpecial) {
@@ -1180,6 +1201,7 @@ func (ppmm *PPMManager) ProcWithWeaponSpecials(sim *Simulation, procMask ProcMas
 }
 
 func (ppmm *PPMManager) Chance(procMask ProcMask) float64 {
+	ppmm.refresh()
 	for i, m := range ppmm.procMasks {
 		if m.Matches(procMask) {
 			return ppmm.procChances[i]
@@ -1193,11 +1215,25 @@ func (ppmm *PPMManager) GetPPM() float64 {
 }
 
 func (aa *AutoAttacks) NewPPMManager(ppm float64, procMask ProcMask) PPMManager {
+	return aa.newPPMManager(ppm, procMask, 0)
+}
+
+// NewItemPPMManager is a PPMManager for a weapon's own proc. It procs on the hits of the hands
+// that hold the item, which an item swap can change.
+func (character *Character) NewItemPPMManager(itemID int32, ppm float64) PPMManager {
+	return character.AutoAttacks.newPPMManager(ppm, 0, itemID)
+}
+
+func (aa *AutoAttacks) newPPMManager(ppm float64, procMask ProcMask, itemID int32) PPMManager {
 	if !aa.AutoSwingMelee && !aa.AutoSwingRanged {
 		return PPMManager{}
 	}
 
-	ppmm := PPMManager{ppm: ppm, procMasks: make([]ProcMask, 0, 2), procChances: make([]float64, 0, 2)}
+	ppmm := PPMManager{ppm: ppm, procMasks: make([]ProcMask, 0, 2), procChances: make([]float64, 0, 2),
+		aa: aa, procMask: procMask, itemID: itemID, swaps: aa.weaponSwaps}
+	if itemID != 0 {
+		procMask = aa.mh.agent.GetCharacter().GetProcMaskForItem(itemID)
+	}
 
 	mergeOrAppend := func(speed float64, mask ProcMask) {
 		if speed == 0 || mask == 0 {

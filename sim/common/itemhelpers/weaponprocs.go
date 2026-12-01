@@ -111,8 +111,7 @@ func createWeaponProcDamage(itemId int32, itemName string, school core.SpellScho
 		}
 
 		procSpell := character.RegisterSpell(sc)
-		procMask := character.GetProcMaskForItem(itemId)
-		ppmm := character.AutoAttacks.NewPPMManager(ppm, procMask)
+		ppmm := character.NewItemPPMManager(itemId, ppm)
 
 		character.GetOrRegisterAura(core.Aura{
 			Label:    fmt.Sprintf("%s Proc Aura", itemName),
@@ -197,8 +196,7 @@ func CreateWeaponProcSpellByRuleset(itemId int32, itemName string, classicPPM fl
 		procSpell := procSpellGenerator(character)
 		procSpell.Flags |= core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell
 
-		procMask := character.GetProcMaskForItem(itemId)
-		ppmm := character.AutoAttacks.NewPPMManager(ppm, procMask)
+		ppmm := character.NewItemPPMManager(itemId, ppm)
 		procLabel := itemName + " Proc"
 
 		core.MakePermanent(character.GetOrRegisterAura(core.Aura{
@@ -237,8 +235,7 @@ func CreateWeaponProcAuraByRuleset(itemId int32, itemName string, classicPPM flo
 
 		procAura := procAuraGenerator(character)
 
-		procMask := character.GetProcMaskForItem(itemId)
-		ppmm := character.AutoAttacks.NewPPMManager(ppm, procMask)
+		ppmm := character.NewItemPPMManager(itemId, ppm)
 		procLabel := itemName + " Proc"
 
 		core.MakePermanent(character.GetOrRegisterAura(core.Aura{

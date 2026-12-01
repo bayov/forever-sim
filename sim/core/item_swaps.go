@@ -21,6 +21,10 @@ type ItemSwap struct {
 	// Holds items that are currently not equipped
 	unEquippedItems [3]Item
 	swapped         bool
+
+	// How long the use of a weapon swapped in before the pull still has to wait at the pull
+	// (ItemSwap.use_cooldown_at_pull_ms).
+	useCooldownAtPull time.Duration
 }
 
 // TODO All the extra parameters here and the code in multiple places for handling the Weapon struct is really messy,
@@ -63,11 +67,62 @@ func (character *Character) enableItemSwap(itemSwap *proto.ItemSwap) {
 	}
 
 	character.ItemSwap = ItemSwap{
-		character:       character,
-		slots:           slots,
-		unEquippedItems: swapItems,
-		swapped:         false,
+		character:         character,
+		slots:             slots,
+		unEquippedItems:   swapItems,
+		swapped:           false,
+		useCooldownAtPull: time.Duration(itemSwap.UseCooldownAtPullMs) * time.Millisecond,
 	}
+}
+
+// equipCooldown is the cooldown that putting a weapon on in combat starts on its use (the
+// Classic rule, which Forever keeps).
+const equipCooldown = 30 * time.Second
+
+// finalize makes each weapon use usable only while we wear the weapon, for the weapons of both
+// sets. A weapon in the swap set registers its effects too (applyItemEffects), so its use is a
+// spell even while it's in the bags.
+func (swap *ItemSwap) finalize() {
+	if !swap.IsEnabled() {
+		return
+	}
+	character := swap.character
+	for _, spell := range swap.weaponUses() {
+		itemID := spell.itemUse
+		condition := spell.ExtraCastCondition
+		spell.ExtraCastCondition = func(sim *Simulation, target *Unit) bool {
+			return character.wearsWeapon(itemID) && (condition == nil || condition(sim, target))
+		}
+	}
+}
+
+// weaponUses are the uses of the weapons in both sets.
+func (swap *ItemSwap) weaponUses() []*Spell {
+	var uses []*Spell
+	for _, spell := range swap.character.itemUses {
+		if swap.character.wearsWeapon(spell.itemUse) || swap.holds(spell.itemUse) {
+			uses = append(uses, spell)
+		}
+	}
+	return uses
+}
+
+func (swap *ItemSwap) holds(itemID int32) bool {
+	for _, item := range swap.unEquippedItems {
+		if item.ID == itemID {
+			return true
+		}
+	}
+	return false
+}
+
+func (character *Character) wearsWeapon(itemID int32) bool {
+	for slot := proto.ItemSlot_ItemSlotMainHand; slot <= proto.ItemSlot_ItemSlotRanged; slot++ {
+		if character.Equipment[slot].ID == itemID {
+			return true
+		}
+	}
+	return false
 }
 
 func (swap *ItemSwap) initialize(character *Character) {
@@ -139,12 +194,19 @@ func (swap *ItemSwap) CalcStatChanges(slots []proto.ItemSlot) stats.Stats {
 }
 
 func (swap *ItemSwap) SwapItems(sim *Simulation, slots []proto.ItemSlot) {
+	swap.swapItems(sim, slots, false)
+}
+
+// swapItems swaps the slots' items. A reset puts the main set back on for the next iteration,
+// which starts no equip cooldown.
+func (swap *ItemSwap) swapItems(sim *Simulation, slots []proto.ItemSlot, reset bool) {
 	if !swap.IsEnabled() {
 		return
 	}
 
 	character := swap.character
 
+	before := character.Equipment
 	meleeWeaponSwapped := false
 	newStats := stats.Stats{}
 	has2H := swap.GetItem(proto.ItemSlot_ItemSlotMainHand).HandType == proto.HandType_HandTypeTwoHand
@@ -159,6 +221,20 @@ func (swap *ItemSwap) SwapItems(sim *Simulation, slots []proto.ItemSlot) {
 			meleeWeaponSwapped = slot == proto.ItemSlot_ItemSlotMainHand || slot == proto.ItemSlot_ItemSlotOffHand || meleeWeaponSwapped
 		}
 	}
+	character.AutoAttacks.weaponSwaps++
+
+	// An item's or enchant's attack speed (Iron Counterweight) is a speed multiplier, as
+	// applyEquipment puts it on, not a stat.
+	hasteBefore, hasteAfter := 1.0, 1.0
+	for slot := proto.ItemSlot_ItemSlotMainHand; slot <= proto.ItemSlot_ItemSlotRanged; slot++ {
+		hasteBefore *= itemAttackSpeed(before[slot])
+		hasteAfter *= itemAttackSpeed(character.Equipment[slot])
+	}
+	if hasteAfter != hasteBefore {
+		character.MultiplyMeleeSpeed(sim, hasteAfter/hasteBefore)
+		character.MultiplyRangedSpeed(sim, hasteAfter/hasteBefore)
+	}
+	newStats[stats.MeleeHaste] = 0
 
 	character.AddStatsDynamic(sim, newStats)
 
@@ -174,12 +250,34 @@ func (swap *ItemSwap) SwapItems(sim *Simulation, slots []proto.ItemSlot) {
 		character.AutoAttacks.StopMeleeUntil(sim, sim.CurrentTime, false)
 	}
 
-	// If GCD is ready then use the GCD, otherwise we assume it's being used along side a spell.
-	if character.GCD.IsReady(sim) {
+	// Putting a weapon with a use on starts its use's cooldown. Before the pull we take what's
+	// left of it at the pull from the settings.
+	if !reset {
+		for _, spell := range swap.weaponUses() {
+			if !character.wearsWeapon(spell.itemUse) || before[proto.ItemSlot_ItemSlotMainHand].ID == spell.itemUse ||
+				before[proto.ItemSlot_ItemSlotOffHand].ID == spell.itemUse || before[proto.ItemSlot_ItemSlotRanged].ID == spell.itemUse {
+				continue
+			}
+			readyAt := sim.CurrentTime + equipCooldown
+			if sim.CurrentTime <= 0 {
+				readyAt = swap.useCooldownAtPull
+			}
+			spell.CD.Set(max(spell.CD.ReadyAt(), readyAt))
+		}
+	}
+
+	// A swap in combat is a global cooldown of its own: the APL action waits for a free one
+	// (the user, 2026-12-01). Before the pull it takes the GCD when it's free, and otherwise we
+	// assume it goes along with a spell.
+	if !reset && (sim.CurrentTime > 0 || character.GCD.IsReady(sim)) {
 		newGCD := sim.CurrentTime + 1500*time.Millisecond
 		character.SetGCDTimer(sim, newGCD)
 	}
 	swap.swapped = !swap.swapped
+}
+
+func itemAttackSpeed(item Item) float64 {
+	return (1 + item.Stats[stats.MeleeHaste]/100) * (1 + item.Enchant.Stats[stats.MeleeHaste]/100)
 }
 
 func (swap *ItemSwap) swapItem(slot proto.ItemSlot, has2H bool) (bool, stats.Stats) {
@@ -210,6 +308,7 @@ func (swap *ItemSwap) swapItem(slot proto.ItemSlot, has2H bool) (bool, stats.Sta
 func (swap *ItemSwap) getItemStats(item Item) stats.Stats {
 	itemStats := item.Stats
 	itemStats = itemStats.Add(item.Enchant.Stats)
+	itemStats = itemStats.Add(imbueStats(swap.character.Env, item.Imbue))
 
 	return itemStats
 }
@@ -217,14 +316,22 @@ func (swap *ItemSwap) getItemStats(item Item) stats.Stats {
 func (swap *ItemSwap) swapWeapon(slot proto.ItemSlot) {
 	character := swap.character
 
+	// The fresh weapon lacks our enchant's and stone's damage, which we add back.
+	withBonus := func(weapon Weapon) Weapon {
+		bonus := character.Equipment[slot].weaponBonusDamage
+		weapon.BaseDamageMin += bonus
+		weapon.BaseDamageMax += bonus
+		return weapon
+	}
+
 	switch slot {
 	case proto.ItemSlot_ItemSlotMainHand:
 		if character.AutoAttacks.AutoSwingMelee {
-			character.AutoAttacks.SetMH(character.WeaponFromMainHand())
+			character.AutoAttacks.SetMH(withBonus(character.WeaponFromMainHand()))
 		}
 	case proto.ItemSlot_ItemSlotOffHand:
 		if character.AutoAttacks.AutoSwingMelee {
-			weapon := character.WeaponFromOffHand()
+			weapon := withBonus(character.WeaponFromOffHand())
 			character.AutoAttacks.SetOH(weapon)
 
 			character.AutoAttacks.IsDualWielding = weapon.SwingSpeed != 0
@@ -232,17 +339,28 @@ func (swap *ItemSwap) swapWeapon(slot proto.ItemSlot) {
 		}
 	case proto.ItemSlot_ItemSlotRanged:
 		if character.AutoAttacks.AutoSwingRanged {
-			character.AutoAttacks.SetRanged(character.WeaponFromRanged())
+			character.AutoAttacks.SetRanged(withBonus(character.WeaponFromRanged()))
 		}
 	}
 }
 
+// SwapBack puts the main set back on, as the APL's swap to the main set does. It's a swap like
+// any other: in combat it takes the GCD.
+func (swap *ItemSwap) SwapBack(sim *Simulation) {
+	if !swap.IsEnabled() || !swap.IsSwapped() {
+		return
+	}
+
+	swap.swapItems(sim, swap.slots, false)
+}
+
+// reset puts the main set back on for the next iteration.
 func (swap *ItemSwap) reset(sim *Simulation) {
 	if !swap.IsEnabled() || !swap.IsSwapped() {
 		return
 	}
 
-	swap.SwapItems(sim, swap.slots)
+	swap.swapItems(sim, swap.slots, true)
 }
 
 func getInitialEquippedItems(character *Character) [3]Item {

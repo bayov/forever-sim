@@ -138,12 +138,8 @@ func (shaman *Shaman) RegisterWindfuryImbue(procMask core.ProcMask) {
 }
 
 func (shaman *Shaman) ApplyWindfuryImbue(procMask core.ProcMask) {
-	if procMask.Matches(core.ProcMaskMeleeMH) && shaman.HasMHWeapon() {
-		shaman.ApplyWindfuryImbueToItem(shaman.MainHand())
-	}
-
-	if procMask.Matches(core.ProcMaskMeleeOH) && shaman.HasOHWeapon() {
-		shaman.ApplyWindfuryImbueToItem(shaman.OffHand())
+	for _, item := range shaman.imbueTargets(procMask) {
+		shaman.ApplyWindfuryImbueToItem(item)
 	}
 }
 
