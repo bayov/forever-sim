@@ -123,13 +123,11 @@ func (paladin *Paladin) registerSealOfCommand() {
 				spell.CalcAndDealDamage(sim, target, baseDamage, outcomeApplier)
 			},
 		}
-		if paladin.Env.IsForever() {
-			// EV-0155, EV-0156: the judgement's dummy lands on the melee table before the damage,
-			// and both roll the weapon procs and combat enchants, so a landed Judgement of Command
-			// rolls them twice (1.85 times one roll's procs over 17,148 judgements, 1.75 after hotfix
-			// push 114313). Windfury Totem and Vindication hear only the damage and roll once.
-			judgeConfig.Flags |= core.SpellFlagRollsWeaponProcsTwice
-		}
+		// Under Forever a landed Judgement of Command rolls the weapon procs and combat enchants
+		// once, as Windfury Totem and Vindication: hotfix push 114399 (2026-11-25) set Suppress
+		// Weapon Procs on its dummies, and wowsims/forever EV-0155 reads 0.91 [0.73, 1.12] rolls
+		// per judgement after it (2,852 lone judgements, 45 wearers). Before it, the dummy rolled
+		// them too, 1.85 rolls (SpellFlagRollsWeaponProcsTwice, EV-0155, EV-0156).
 		judgeSpell := paladin.RegisterSpell(judgeConfig)
 
 		procSpell := paladin.RegisterSpell(core.SpellConfig{
@@ -137,7 +135,10 @@ func (paladin *Paladin) registerSealOfCommand() {
 			SpellSchool: core.SpellSchoolHoly,
 			DefenseType: core.DefenseTypeMelee,
 			ProcMask:    core.ProcMaskMeleeMHSpecial | core.ProcMaskMeleeProc | core.ProcMaskMeleeDamageProc,
-			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagNotAProc | core.SpellFlagNoWindfuryTotem,
+			// It rolls Windfury Totem like a main hand melee hit: wowsims/forever EV-0008, logs of
+			// 2026-11-25 to 11-27, 335 of 1,982 lone seal hits under the totem brought a Windfury Totem
+			// hit, 0.89 [0.79, 1.00] of the same 53 paladins' white swings (0.85 to 0.95 by the split).
+			Flags: core.SpellFlagMeleeMetrics | core.SpellFlagNotAProc,
 
 			BonusCritRating:  paladin.holyPowerCrit(),
 			DamageMultiplier: 0.7 * paladin.getWeaponSpecializationModifier() * improvedSeals,

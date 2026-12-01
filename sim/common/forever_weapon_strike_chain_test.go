@@ -73,8 +73,8 @@ func TestForeverWeaponStrikeChain(t *testing.T) {
 }
 
 // TestWeaponProcRollsTwice checks that a weapon proc trigger (one that skips Suppress Weapon Procs
-// hits) rolls twice on a hit flagged SpellFlagRollsWeaponProcsTwice, Forever's Judgement of Command
-// (EV-0155, EV-0156), and that any other trigger hears it once.
+// hits) rolls twice on a hit flagged SpellFlagRollsWeaponProcsTwice (Forever's Judgement of Command
+// until hotfix push 114399, EV-0155), and that any other trigger hears it once.
 func TestWeaponProcRollsTwice(t *testing.T) {
 	sim, m := newMageVs(t, proto.Ruleset_RulesetForever, proto.MobType_MobTypeHumanoid, proto.ItemSlot_ItemSlotMainHand, common.HanzoSword)
 	weaponProcs, equipProcs := 0, 0

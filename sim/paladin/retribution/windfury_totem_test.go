@@ -106,9 +106,10 @@ func TestUnsealedWrathWindfuryTotemSwingFromAnyTrigger(t *testing.T) {
 // (t/2403040): "Windfury Totem is now correctly activated by all melee abilities" and "Judgement
 // of Command now activates on-hit effects and counts as a melee attack. All other judgements will
 // continue to be considered Ranged attacks." So Judgement of Command (a main hand melee special
-// again) and Holy Strike roll it at 20%, as a white swing does, while Judgement of Righteousness
-// and of Fury (ranged attacks since the November 11 hotfixes) and the seals' on-hit procs
-// (Righteousness, Command, Fury: SpellFlagNoWindfuryTotem) never do. The paladin has Unsealed
+// again), Holy Strike and Seal of Command's hit (wowsims/forever EV-0008, 0.89 of a white swing on
+// 53 paladins) roll it at 20%, as a white swing does, while Judgement of Righteousness and of Fury
+// (ranged attacks since the November 11 hotfixes) and the other seals' on-hit procs (Righteousness,
+// Fury: SpellFlagNoWindfuryTotem) never do. The paladin has Unsealed
 // Wrath and Seal of Command, so every damaging Judgement is registered.
 func TestJudgementsAndWindfuryTotem(t *testing.T) {
 	const n = 150
@@ -137,7 +138,7 @@ func TestJudgementsAndWindfuryTotem(t *testing.T) {
 		{"Judgement of Righteousness", byID(20286), core.ProcMaskRangedSpecial, false},
 		{"Judgement of Fury", byID(20414), core.ProcMaskRangedSpecial, false},
 		{"Seal of Righteousness proc", byID(25713), 0, false},
-		{"Seal of Command proc", byID(20947), 0, false},
+		{"Seal of Command proc", byID(20947), 0, true},
 		{"Seal of Fury proc", byID(20418), 0, false},
 	} {
 		// A fresh sim for each, as the fight is 60 sec.

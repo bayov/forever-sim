@@ -2220,8 +2220,10 @@ func GetWindfuryAP(aura *Aura, rank int32) float64 {
 // abilities still does." So Holy Strike, Stormstrike, Bloodthirst and a weaponless main hand
 // melee special (Judgement of Command, melee again since the same hotfixes) roll it, where the
 // client flag list of the November 12 rule (Attributes_3 0x400 / Attributes_0 0x4) left them out.
-// Off-hand swings and strikes don't. Nor do the paladin seals' on-hit procs, which are no melee
-// ability (SpellFlagNoWindfuryTotem).
+// Off-hand swings and strikes don't. Nor do Seal of Righteousness and Seal of Fury's on-hit procs,
+// which are no melee ability (SpellFlagNoWindfuryTotem). Seal of Command's hit does, at about a
+// white swing's chance (wowsims/forever EV-0008: 0.89 of the same paladins' white swings, 53
+// paladins, logs of 2026-11-25 to 11-27).
 //
 // Extra attack swings roll it like any main hand swing (Hand of Justice, Sword Specialization,
 // Thrash, Reckoning, and an ability one of them swings): wowsims/forever EV-0008, logs after the
