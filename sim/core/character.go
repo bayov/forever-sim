@@ -320,6 +320,13 @@ func (character *Character) BaseEquipStats() stats.Stats {
 	return bonusEquipStats.DotProduct(character.itemStatMultipliers)
 }
 
+// The enchants whose attack speed is melee only. Iron Counterweight (effect 34) casts Weapon
+// Counterweight (7217), aura 319 (melee haste) alone. The other two haste enchants haste ranged
+// too: Arcanum of Rapidity (2543) is auras 319 and 140 (ranged haste), Minor Haste (931) aura 342
+// (melee and ranged). assets/db_inputs/forever_enchants.json, client 1.60.1.70938;
+// TestMeleeOnlyHasteEnchants checks every haste enchant of the database against it.
+var meleeOnlyHasteEnchants = map[int32]bool{34: true}
+
 func (character *Character) applyEquipment() {
 	if character.equipStatsApplied {
 		panic("Equipment stats already applied to character!")
@@ -340,7 +347,9 @@ func (character *Character) applyEquipment() {
 
 		if item.Enchant.Stats[stats.MeleeHaste] != 0 {
 			character.PseudoStats.MeleeSpeedMultiplier *= 1 + item.Enchant.Stats[stats.MeleeHaste]/100
-			character.PseudoStats.RangedSpeedMultiplier *= 1 + item.Enchant.Stats[stats.MeleeHaste]/100
+			if !meleeOnlyHasteEnchants[item.Enchant.EffectID] {
+				character.PseudoStats.RangedSpeedMultiplier *= 1 + item.Enchant.Stats[stats.MeleeHaste]/100
+			}
 		}
 
 		if item.Stats[stats.SpellHaste] != 0 {
@@ -352,6 +361,13 @@ func (character *Character) applyEquipment() {
 		}
 
 		character.PseudoStats.BonusPhysicalDamage += item.BonusPhysicalDamage
+	}
+
+	// Haste in the bonus stats (the stat weights' and rotopt's EP runs) hastes ranged as gear haste
+	// does. RangedSwingSpeed read the stat until it stopped counting gear haste twice, and this
+	// keeps the weight it gave ranged haste.
+	if bonus := character.bonusStats[stats.MeleeHaste]; bonus != 0 {
+		character.PseudoStats.RangedSpeedMultiplier *= 1 + bonus/100
 	}
 
 }

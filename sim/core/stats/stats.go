@@ -424,6 +424,10 @@ type PseudoStats struct {
 	// If true, allows block/parry.
 	InFrontOfTarget bool
 
+	// If true, the unit's hit takes its white swings' misses, dodges and parries off by the same
+	// share (Summon Hawk's hawk, EV-0074), not misses alone.
+	HitTakesAllAvoidance bool
+
 	// "Apply Aura: Mod Damage Done (Physical)", applies to abilities with EffectSpellCoefficient > 0.
 	//  This includes almost all "(Normalized) Weapon Damage", but also some "School Damage (Physical)" abilities.
 	BonusPhysicalDamage float64 // Comes from '+X Weapon Damage' effects

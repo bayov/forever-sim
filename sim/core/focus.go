@@ -22,6 +22,9 @@ type focusBar struct {
 	focusRegenMultiplier float64
 	tickDuration         time.Duration
 
+	// Multiplies the regen at each tick when set (SetFocusRegenHaste).
+	regenHaste func() float64
+
 	currentFocus float64
 
 	onFocusGain OnFocusGain
@@ -53,6 +56,9 @@ func (fb *focusBar) CurrentFocus() float64 {
 }
 
 func (fb *focusBar) CurrentFocusPerTick() float64 {
+	if fb.regenHaste != nil {
+		return fb.focusPerTick * fb.focusRegenMultiplier * fb.regenHaste()
+	}
 	return fb.focusPerTick * fb.focusRegenMultiplier
 }
 
@@ -64,6 +70,12 @@ func (fb *focusBar) CurrentFocusPerSecond() float64 {
 func (fb *focusBar) SetFocusRegen(focusPerTick float64, tick time.Duration) {
 	fb.focusPerTick = focusPerTick
 	fb.tickDuration = tick
+}
+
+// SetFocusRegenHaste has the regen follow a haste read at each tick: a Forever hunter pet's
+// follows its owner's ranged haste auras (EV-0072).
+func (fb *focusBar) SetFocusRegenHaste(haste func() float64) {
+	fb.regenHaste = haste
 }
 
 func (fb *focusBar) AddFocusRegenMultiplier(multiplier float64) {
@@ -131,8 +143,7 @@ func (fb *focusBar) RunTask(sim *Simulation) time.Duration {
 	if sim.CurrentTime < fb.nextFocusTick {
 		return fb.nextFocusTick
 	}
-	focus := fb.focusPerTick * fb.focusRegenMultiplier
-	fb.AddFocus(sim, focus, fb.regenMetrics)
+	fb.AddFocus(sim, fb.CurrentFocusPerTick(), fb.regenMetrics)
 
 	fb.nextFocusTick = sim.CurrentTime + fb.tickDuration
 	return fb.nextFocusTick

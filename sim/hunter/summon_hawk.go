@@ -57,20 +57,23 @@ func (hunter *Hunter) hawkWeaponAP() float64 {
 // A hawk swings on arrival and every 2.5 sec after at its owner's ranged speed, the quiver, Quick
 // Shots and Rapid Fire included, following each change while it is up; attack speed (Berserking)
 // does not reach it (0fc13fcb30, e759dc1802: 2.277 sec with a 10% quiver, 1.764 sec with Quick Shots
-// too, 2.27 and 2.22 sec under Berserking alone). Its crit is half the hunter's (the tamed pet's,
-// pet.go) with none from Agility, plus Ferocity whole: 4,340 swings with Ferocity 5/5 read 10 plus
-// half the owner's crit against targets 2 levels below to 3 above, and 0-Ferocity logs half the
-// tamed pet's (b89878e6f9). Its melee hit and expertise are the hunter's, as the tamed pet's are: 1%
-// hit took a hawk from 1 miss in 32 swings to none in 515 against a target 8 levels below it
-// (81651da664). 30% of the hunter's armor, as the tamed pet; its health (5% of the creature's) is
+// too, 2.27 and 2.22 sec under Berserking alone). Its crit is the tamed pet's: all of the hunter's
+// (pet.go), none from Agility, plus Ferocity whole (EV-0074: 407 Warcraft Logs reports of
+// 2026-11-25 to 11-26, after the hotfix that raised it; at Ferocity 5 hawks crit 22.8% of 119,911
+// and tamed pets 23.8% under 60, 27.7% and 28.9% at 60, 0.2 to 2.5 points under the tamed pet at
+// every rank. It was half the hunter's before, b89878e6f9). Its melee hit is the hunter's, as the
+// tamed pet's is, and takes the hawk's misses, dodges and parries off by the same share
+// (HitTakesAllAvoidance; EV-0074: 455,452 swings of 1,334 characters). The hunter's expertise,
+// which the tamed pet takes, doesn't reach it: the hawks of 13 owners with 1% or 2% expertise were
+// dodged 1.47% of 7,621 swings, as without it (1.41%), where full expertise gives 0.56%.
+// 30% of the hunter's armor, as the tamed pet; its health (5% of the creature's) is
 // left out, as nothing hits it. The hunter's ranged attack power, crit and hit reach it live; Hunter's
 // Mark, a bonus to ranged attackers of the target, does not, as the hawk attacks in melee.
 func (hunter *Hunter) hawkStatInheritance(ownerStats stats.Stats) stats.Stats {
 	return stats.Stats{
 		stats.AttackPower: 0.8 * (ownerStats[stats.RangedAttackPower] + hunter.hawkWeaponAP()),
-		stats.MeleeCrit:   0.5 * ownerStats[stats.MeleeCrit],
+		stats.MeleeCrit:   ownerStats[stats.MeleeCrit],
 		stats.MeleeHit:    ownerStats[stats.MeleeHit],
-		stats.Expertise:   ownerStats[stats.Expertise],
 		stats.Armor:       0.3 * ownerStats[stats.Armor],
 	}
 }
@@ -112,6 +115,7 @@ func (hunter *Hunter) newHawks() []*HawkPet {
 			Pet: core.NewPet("Hawk "+strconv.Itoa(i+1), &hunter.Character, stats.Stats{}, hunter.hawkStatInheritance, false, true),
 		}
 		hawk.FollowsOwnerRangedSpeed = true
+		hawk.PseudoStats.HitTakesAllAvoidance = true
 		hawk.EnableAutoAttacks(hawk, core.AutoAttackOptions{
 			MainHand: core.Weapon{
 				BaseDamageMin:     hawkSwingAverage * (1 - 0.22),

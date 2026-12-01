@@ -519,7 +519,8 @@ func TestForeverHunterCritPerAgility(t *testing.T) {
 // Summon Hawk's hawk, wowsims/forever's log fit after the 2026-11-10 hotfix (EV-0073): a 2.5 sec swing
 // of 0.153 of the creature dps over the swing before Unleashed Fury 5/5 and Focused Fire 2/2, 22%
 // either side, at 60 × 1.15 × 1.02 attack power a point of dps, on 80% of the hunter's ranged attack
-// power plus 14 a point of the main hand's dps; half the hunter's crit plus Ferocity whole, its hit;
+// power plus 14 a point of the main hand's dps; the hunter's crit plus Ferocity whole (the tamed
+// pet's), its hit taking misses, dodges and parries off alike, none of its expertise (EV-0074);
 // Unleashed Fury and the hunter's damage done at the summon. The dive lands and the hawk appears
 // 1 sec after the cast and swings at once, also when it replaces another (EV-0127). It follows the
 // hunter's ranged speed but not its attack speed, and a third hawk replaces the one with the least
@@ -572,8 +573,19 @@ func TestSummonHawkHawks(t *testing.T) {
 	if got, want := hawk1.GetStat(stats.AttackPower), 0.8*(hunter.GetStat(stats.RangedAttackPower)+weaponAP); math.Abs(got-want) > 1e-6 {
 		t.Errorf("hawk attack power %.2f, want 80%% of ranged attack power and 14 x the main hand's dps, %.2f", got, want)
 	}
-	if got, want := hawk1.GetStat(stats.MeleeCrit), 0.5*hunter.GetStat(stats.MeleeCrit)+10*core.CritRatingPerCritChance; math.Abs(got-want) > 1e-6 {
-		t.Errorf("hawk crit %.4f, want half the hunter's plus Ferocity's 10%%, %.4f", got, want)
+	if got, want := hawk1.GetStat(stats.MeleeCrit), hunter.GetStat(stats.MeleeCrit)+10*core.CritRatingPerCritChance; math.Abs(got-want) > 1e-6 {
+		t.Errorf("hawk crit %.4f, want the hunter's plus Ferocity's 10%% (EV-0074), %.4f", got, want)
+	}
+	if hunter.pet != nil {
+		if got, want := hawk1.GetStat(stats.MeleeCrit), hunter.pet.GetStat(stats.MeleeCrit); math.Abs(got-want) > 1e-6 {
+			t.Errorf("hawk crit %.4f, want the tamed pet's %.4f (EV-0074)", got, want)
+		}
+	}
+	if got := hawk1.GetStat(stats.Expertise); got != 0 {
+		t.Errorf("hawk expertise %.2f, want none of the hunter's (EV-0074)", got)
+	}
+	if !hawk1.PseudoStats.HitTakesAllAvoidance {
+		t.Error("the hawk's hit takes its misses alone, want its misses, dodges and parries (EV-0074)")
 	}
 	if got, want := hawk1.GetStat(stats.MeleeHit), hunter.GetStat(stats.MeleeHit); got != want {
 		t.Errorf("hawk hit %.4f, want the hunter's %.4f", got, want)
@@ -821,6 +833,45 @@ func TestForeverPetWhiteSwingTakesInheritedCrit(t *testing.T) {
 		}
 		if got, want := bite.PhysicalCritChance(attackTable), own+inherited-attackTable.MeleeCritSuppression; math.Abs(got-want) > 1e-9 {
 			t.Errorf("hunter crit %.2f: Bite crit %.4f, want %.4f with the hunter's", inherited, got, want)
+		}
+	}
+}
+
+// A hawk's hit takes its misses, dodges and parries off by the same share (EV-0074): against the
+// level 63 boss from behind (8% miss, 6.5% dodge), 12% hit leaves 2.5% of its swings avoided,
+// 8/14.5 of that missed and 6.5/14.5 dodged, where the usual table would leave 6.5% dodged.
+// Below the miss chance it avoids as often as the usual table.
+func TestHawkHitTakesAllAvoidance(t *testing.T) {
+	sim, hunter := newHunterSim(t, BeastMasteryHawkTalents, &proto.Debuffs{})
+	hawk := hunter.hawks[0]
+	target := hunter.CurrentTarget
+	swing := hawk.AutoAttacks.MHAuto()
+	table := hawk.AttackTables[target.UnitIndex][swing.CastType]
+	if math.Abs(table.BaseMissChance-0.08) > 1e-9 || math.Abs(table.BaseDodgeChance-0.065) > 1e-9 || hawk.PseudoStats.InFrontOfTarget {
+		t.Fatalf("the hawk's table is %.4f miss, %.4f dodge, in front %v; want 0.08, 0.065 from behind", table.BaseMissChance, table.BaseDodgeChance, hawk.PseudoStats.InFrontOfTarget)
+	}
+	for _, c := range []struct {
+		hit, miss, dodge float64
+	}{{0.12, 0.025 * 8 / 14.5, 0.025 * 6.5 / 14.5}, {0.04, 0.105 * 8 / 14.5, 0.105 * 6.5 / 14.5}} {
+		hawk.AddStatDynamic(sim, stats.MeleeHit, c.hit*100*core.MeleeHitRatingPerHitChance-hawk.GetStat(stats.MeleeHit))
+		const n = 200000
+		misses, dodges := 0, 0
+		for i := 0; i < n; i++ {
+			result := swing.CalcOutcome(sim, target, swing.OutcomeMeleeWhiteNoHitCounter)
+			switch {
+			case result.Outcome.Matches(core.OutcomeMiss):
+				misses++
+			case result.Outcome.Matches(core.OutcomeDodge):
+				dodges++
+			}
+		}
+		for _, o := range []struct {
+			name      string
+			got, want float64
+		}{{"missed", float64(misses) / n, c.miss}, {"dodged", float64(dodges) / n, c.dodge}} {
+			if math.Abs(o.got-o.want) > 4*math.Sqrt(o.want*(1-o.want)/n) {
+				t.Errorf("at %.0f%% hit the hawk %s %.4f of its swings, want %.4f", c.hit*100, o.name, o.got, o.want)
+			}
 		}
 	}
 }

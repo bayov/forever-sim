@@ -286,6 +286,17 @@ func (hp *HunterPet) applyForeverRules() {
 	// Focus comes back 10 a second, continuously (client PowerType Focus RegenCombat 10, and beta
 	// logs where busy pets spend 9.5+ a second). Classic's is 26.25 every 5.25 sec.
 	hp.SetFocusRegen(2.5, time.Millisecond*250)
+
+	// It comes back faster by each of the hunter's ranged haste auras while they last, times
+	// Bestial Discipline: Quick Shots x1.3, Rapid Fire x1.4, Berserking x1.1, multiplied. The
+	// quiver's haste does not count, nor the pet's own Frenzy or Bestial Wrath (EV-0072: 490 level
+	// 60 pets in 411 Warcraft Logs reports of 2026-11-11 to 11-26, focus regained between two casts
+	// over 10/s x Bestial Discipline, median 1.290 under Quick Shots in 58,017 pairs, 1.391 under
+	// Rapid Fire in 15,448, 1.797 under both, 1.088 under Berserking, 0.991 under none). Here that
+	// is every aura that hastes the hunter's ranged attacks, so the gear's haste is out with the
+	// quiver's.
+	owner := hp.hunterOwner
+	hp.SetFocusRegenHaste(owner.RangedSpeedFromAuras)
 }
 
 func (hp *HunterPet) Reset(_ *core.Simulation) {
