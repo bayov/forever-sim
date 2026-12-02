@@ -737,3 +737,6 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-01 19:00 | tank_mechanics | pass 39 | master c4c24b024 | quiet | swap change inert for tanks; tests pass
 2026-12-01 19:00 | tank_rotations | pass 37 | master c4c24b024 | quiet | rows match except Revelation-hotfix drift on Warden threat rows
 2026-12-01 19:00 | tank_fairness | pass 39 | master c4c24b024 | quiet | 72 outputs identical to previous build
+2026-12-02 12:50 | gear | pass 89 | master 3523065f4 | quiet | 54 changed files differ only in effects/condition text; no pick or dps change; 31 flags same as pass 88
+2026-12-02 12:50 | consumables | pass 121 | master 3523065f4 | quiet | item condition renames only; no consumable/buff/enchant value changed
+2026-12-02 12:50 | mechanics | pass 117 | master 3523065f4 | quiet | Orc/Ogre condition split (5912744f7) only relabels conditions; no proc or damage change

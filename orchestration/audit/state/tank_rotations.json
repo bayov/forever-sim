@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "b5692686723905cd49783053ea1eab907c8612a6"
+  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
  },
  "last_pass_at": "2026-12-01T18:53:05Z",
  "pass": 37,
@@ -8,5 +8,5 @@
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.70959",
  "note": "009e4425a weapon-swap PPM/imbue change: no tank request swaps, rows identical old vs new build. Baseline rerun; paladin and Warden rows moved within error from the Revelation hotfix (9c69e1c64). Two user-call findings open. Windfury timing item not done.",
- "checked_at": "2026-12-02T06:45:16Z"
+ "checked_at": "2026-12-02T12:50:44Z"
 }
