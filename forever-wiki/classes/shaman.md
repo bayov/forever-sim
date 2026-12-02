@@ -28,7 +28,8 @@ paired at 20000 iterations on seeds 1 and 1000003 at 120 / 180 / 300 sec; a chan
 ## Re-search after the Nov 13 log audit (2026-11-13)
 
 The log audit let Windfury Weapon's extra attacks roll Windfury Totem (in the log they proced it on 47 of 162 imbue
-procs), so the two chain, and cut Flametongue Weapon rank 6 by 5.5 a hit. Re-searched with rotopt on the four
+procs), so the two chained (reversed 2026-12-02: from Nov 17 the server stopped it, 0 of 1,174 imbue procs in the user's
+logs and 0 of 13,207 in wowsims/forever's EV-0008, so the imbue's attacks roll no totem now), and cut Flametongue Weapon rank 6 by 5.5 a hit. Re-searched with rotopt on the four
 Enhancement builds (talents, rotation knobs, imbue and totems, hit steps), paired at 20000 iterations on seeds 1 and
 1000003 at 120 / 180 / 300 sec; a change is kept only where it wins at all six.
 
