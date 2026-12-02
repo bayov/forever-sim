@@ -3698,6 +3698,9 @@ func init() {
 	// The cloud's debuff never misses. Its spell has no defense type in the client (no
 	// SpellCategories row), and in the Nov 13 log it landed on all 85 enemies it was cast on.
 	//
+	// The ticks are never resisted in part either. Over our logs of Nov 11 to Dec 2, none of 3665
+	// ticks lost any damage to a resist, so each tick deals its full 140.
+	//
 	// The cloud has no target cap, so it hits every enemy. We take it that the boss stays in it
 	// for the whole 20 sec.
 	//
@@ -3740,7 +3743,7 @@ func init() {
 			SpellSchool: core.SpellSchoolNature,
 			DefenseType: core.DefenseTypeMagic,
 			ProcMask:    core.ProcMaskEmpty,
-			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagPureDot,
+			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagPureDot | core.SpellFlagIgnoreResists,
 
 			DamageMultiplier: 1,
 			ThreatMultiplier: 1,
@@ -4677,6 +4680,10 @@ func init() {
 	//
 	// We take it that every enemy is in front of us, as we do for Adaptive Combat Assistant. A
 	// Plant is a target with mob_family Plant. Classic's lighter (125 Fire, 5 min) has no use here.
+	//
+	// The flick never misses and is never resisted in part. In the user's logs of 2026-12-01 and
+	// 02 it hit 347 times with no miss and no partial resist, about 70 of them on mobs of level 59
+	// to 62. The only hits that didn't land were 2 immunes. So we roll only its crit (1.5x).
 	core.NewItemEffect(SmokeysLighter, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		if !character.Env.IsForever() {
@@ -4688,7 +4695,7 @@ func init() {
 			SpellSchool: core.SpellSchoolFire,
 			DefenseType: core.DefenseTypeMagic,
 			ProcMask:    core.ProcMaskEmpty,
-			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagOffensiveEquipment,
+			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagOffensiveEquipment | core.SpellFlagIgnoreResists,
 
 			Cast: core.CastConfig{
 				CD: core.Cooldown{
@@ -4710,7 +4717,7 @@ func init() {
 					if target.MobFamily == proto.MobFamily_MobFamilyPlant {
 						damage *= 2
 					}
-					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHitAndCrit)
+					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicCrit)
 				}
 			},
 		})
