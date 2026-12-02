@@ -20,7 +20,7 @@ const (
 	TotemOfChargedFlames     = 263412
 	FirestormTotem           = 263436
 	TidalTotem               = 272431
-	ForeverTotemOfTheStorm   = 272432
+	TotemOfTheMaelstrom      = 272432
 	BurningTotem             = 272433
 	TotemOfUrgency           = 279249
 	RageOfTheStorm           = 280604
@@ -160,11 +160,12 @@ func init() {
 		})
 	})
 
-	// https://www.wowhead.com/forever/item=272432/totem-of-the-storm
+	// https://www.wowhead.com/forever/item=272432/totem-of-the-maelstrom
 	// Equip: Your Lightning Bolt ability can now also trigger the Maelstrom Weapon talent, but with a 50% reduced chance.
 	//
-	// Forever reused the name of the Classic Totem of the Storm (23199) for a new item.
-	core.NewItemEffect(ForeverTotemOfTheStorm, func(agent core.Agent) {
+	// Forever first named it Totem of the Storm, like the Classic relic (23199), and renamed it
+	// in client build 1.60.1.71139.
+	core.NewItemEffect(TotemOfTheMaelstrom, func(agent core.Agent) {
 		agent.(ShamanAgent).GetShaman().lightningBoltTriggersMaelstrom = true
 	})
 

@@ -122,7 +122,7 @@ func TestOrcShamanRelics(t *testing.T) {
 		}
 	})
 
-	t.Run("Totem of the Storm (Forever)", func(t *testing.T) {
+	t.Run("Totem of the Maelstrom", func(t *testing.T) {
 		// A Lightning Bolt that lands rolls half the chance of a main hand swing to give a
 		// Maelstrom Weapon stack. Without the relic a bolt never gives one. We land 20,000 bolts
 		// with each and count the stacks.
@@ -131,7 +131,7 @@ func TestOrcShamanRelics(t *testing.T) {
 			name  string
 			relic int32
 			half  bool
-		}{{"without the relic", 0, false}, {"with the relic", shaman.ForeverTotemOfTheStorm, true}} {
+		}{{"without the relic", 0, false}, {"with the relic", shaman.TotemOfTheMaelstrom, true}} {
 			sim, enh := relicSim(c.relic)
 			lb := topRank(t, "Lightning Bolt", enh.LightningBolt)
 			mw := enh.MaelstromWeaponAura
