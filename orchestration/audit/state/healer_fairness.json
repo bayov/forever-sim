@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-01T19:00:24Z",
- "pass": 37,
+ "last_pass_at": "2026-12-02T19:18:21Z",
+ "pass": 38,
  "result": "quiet",
- "baseline": "5ab589d85",
- "note": "b014dfa86..c4c24b024: weapon swaps keep each weapon's imbue (009e4425a, core + shaman imbues), rotopt use-ready, notes. No healer request or filler has an item swap; all 63 cells re-benched (seed 101, 1,000 it) identical to bench_5ab589d.tsv, which stands.",
+ "baseline": "1a6cd9c6e",
+ "note": "3523065f4..1a6cd9c6e: all 63 cells re-benched (seed 101, 1,000 it, bench_1a6cd9c.tsv). Tank row -0.032..-0.040 for every healer from 98574786e (one elixir per stat: the bench tank's Greater Fortitude adds nothing beside Phalanx, -400 HP; already tank_mechanics-20261202-1); ranking unchanged. Raid row identical but the shaman (-0.005, RNG only: 77f695752 stops Smokey's Lighter, which it wears, rolling hit; EHPS unchanged). Druid Balance rework, Dreamstate, Moonkin, shaman/paladin Windfury and SoC changes reach no healer request.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-02T12:50:44Z"
+ "checked_at": "2026-12-02T19:44:18Z"
 }

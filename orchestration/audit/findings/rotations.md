@@ -12,6 +12,42 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: in Might of Shahram's ApplyEffects, skip `aoeTarget.StunImmune` targets under `sim.IsForever()` (as consumes.go:1438 does). Expected effect: the 7 builds go back by the amounts above.
 - needs: orchestrator fix
 
+### rotations-20261112-1: Dagger and Seal Fate rogues: Instant Poison on the main hand, Deadly Poison on the off hand
+- severity: medium since 2026-12-02 (Seal Fate Daggers +6.7 at 180 s, 0.79%; Seal Fate Swords +2.2; Subtlety +1.1). Was high (Seal Fate Daggers +16.3, Mutilate +14.3) on a0b4d3be9
+- affects: rogue__mutilate, rogue__seal-fate-daggers, rogue__seal-fate-swords, rogue__subtlety. Not the two Combat builds (swap loses 2.3-3.2).
+- found: 2026-11-12, master a0b4d3be9
+- evidence: every rogue req carries `"rogue":{"options":{"mainHandPoison":"DeadlyPoison","offHandPoison":"InstantPoison"}}`
+  (e.g. `tools/dps_report/req/rogue__mutilate.json:1101`), from the shared `ui/rogue/presets.ts:345-346`. B swaps the two.
+  Paired `ab.py --req-b` (20k it, 8 blocks, CLI a0b4d3be9859), B-A at 120 / 180 / 300 s:
+  | preset | S0 1e6 | S0 2e8 | pooled | A at 180 |
+  |---|---|---|---|---|
+  | mutilate | +14.91 / +14.47 / +14.13 | +15.02 / +14.18 / +13.77 | **+14.97 / +14.33 / +13.95** | 865.0 |
+  | seal-fate-daggers | +16.41 / +16.26 / +15.70 | +16.63 / +16.28 / +15.78 | **+16.52 / +16.27 / +15.74** | 903.6 |
+  | seal-fate-swords | +10.34 / +9.60 / +9.23 | +9.98 / +10.04 / +9.68 | **+10.16 / +9.82 / +9.46** | 939.0 |
+  | subtlety | +2.08 / +2.27 / +2.04 | +2.44 / +2.61 / +2.65 | **+2.26 / +2.44 / +2.35** | 862.6 |
+  | combat-daggers | -1.96 / -2.72 / -3.28 | -2.57 / -2.73 / -3.19 | -2.27 / -2.73 / -3.24 | 936.2 |
+  | combat-swords | -2.63 / -2.81 / -3.17 | - | - | - |
+  SE 0.2-0.7 a set. Instant Poison on both hands loses on every build (-13 to -20; Seal Fate Daggers -1.5).
+  Part of this predates the change: the old CLI (71994fca6) gives the swap +7.4 (Mutilate) and +6.3 (Seal Fate
+  Daggers) at 180 s, set 1. This master's Windfury Totem rolls on main hand abilities (a0b4d3be9) and Venom's
+  +20% reaching Instant Poison (e2322baa1) roughly double it. High confidence on the sign; numbers as measured.
+- re-measured 2026-12-02, master 1a6cd9c6e (Deadly Poison now 0.9% of AP a tick and stack, 325ca0a56; Shank rolls Windfury
+  Totem, 746cead3f). `ab.py --req-b <swapped req>`, 20k it, 8 blocks, B-A at 120 / 180 / 300 s, sets S0 1e6 | 2e8, pooled:
+  | preset | S0 1e6 | S0 2e8 | pooled | A at 180 |
+  |---|---|---|---|---|
+  | seal-fate-daggers | +7.58 / +7.22 / +6.82 | +6.57 / +6.15 / +6.06 | **+7.08 / +6.69 / +6.44** | 847.0 |
+  | seal-fate-swords | +2.10 / +1.88 / +1.82 | +3.23 / +2.46 / +2.14 | **+2.67 / +2.17 / +1.98** | 875.6 |
+  | subtlety | +0.78 / +1.07 / +1.38 | +0.57 / +1.09 / +1.53 | **+0.68 / +1.08 / +1.46** (at the bar) | 795.3 |
+  | mutilate | -3.95 / -4.03 / -4.39 | -2.66 / -3.21 / -3.82 | -3.31 / -3.62 / -4.11 (now loses) | 817.3 |
+  | combat-daggers | -3.76 / -3.61 / -3.50 | -3.52 / -3.58 / -3.93 | -3.64 / -3.60 / -3.72 | 845.7 |
+  SE 0.1-0.8 a set. Severity now medium (Seal Fate Daggers 0.79%). Mutilate drops out of the fix.
+- proposed fix (revised 2026-12-02): swap to `mainHandPoison: InstantPoison`, `offHandPoison: DeadlyPoison` on both Seal Fate
+  builds and Subtlety only; Mutilate and Combat keep the current pairing. Was: give Mutilate, both Seal Fate builds and Subtlety their own options with `mainHandPoison: InstantPoison`,
+  `offHandPoison: DeadlyPoison` (presets.ts and the four req files); Combat keeps the current pairing.
+- needs: orchestrator fix
+
+## Resolved
+
 ### rotations-20261122-1: Shock Ret: Hammer of Wrath and Holy Strike ahead of Judgement and Seal of Command
 - severity: low (+2.2 at 180 s, 0.22%)
 - affects: paladin__level_60_shock_ret (its duty-crusader and duty-wisdom variants share the order; not measured)
@@ -31,31 +67,11 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: in level60_shock_ret.apl.json (and the two duty copies, after an A/B on each) move Hammer of Wrath then
   Holy Strike to right after Consecration. Fits the open "re-time the paladin rotations" item, which 1b4a74f33 triggered.
 - needs: orchestrator fix
+- re-measured 2026-12-02, master 1a6cd9c6e (Seal of Command rolls Windfury Totem, Judgement of Command rolls weapon procs once,
+  e59cadba3): pooled B-A +0.99 / +1.20 / -0.55 at 120 / 180 / 300 s (S0 1e6: +0.74 / +1.23 / -0.62; S0 2e8: +1.23 / +1.16 / -0.48;
+  SE 0.3-0.6), A at 180 888.1. Duty-crusader copy: -0.22 / +0.05 / -0.02. Now a fight-length trade-off under the bar.
+- resolved: 2026-12-02, 1a6cd9c6e (withdrawn: no longer clears the bar; kept under Optional in the report)
 
-### rotations-20261112-1: Dagger and Seal Fate rogues: Instant Poison on the main hand, Deadly Poison on the off hand
-- severity: high (Seal Fate Daggers +16.3 at 180 s, 1.8%; Mutilate +14.3, 1.65%; Seal Fate Swords +9.8, 1.05%; Subtlety +2.4, 0.28%)
-- affects: rogue__mutilate, rogue__seal-fate-daggers, rogue__seal-fate-swords, rogue__subtlety. Not the two Combat builds (swap loses 2.3-3.2).
-- found: 2026-11-12, master a0b4d3be9
-- evidence: every rogue req carries `"rogue":{"options":{"mainHandPoison":"DeadlyPoison","offHandPoison":"InstantPoison"}}`
-  (e.g. `tools/dps_report/req/rogue__mutilate.json:1101`), from the shared `ui/rogue/presets.ts:345-346`. B swaps the two.
-  Paired `ab.py --req-b` (20k it, 8 blocks, CLI a0b4d3be9859), B-A at 120 / 180 / 300 s:
-  | preset | S0 1e6 | S0 2e8 | pooled | A at 180 |
-  |---|---|---|---|---|
-  | mutilate | +14.91 / +14.47 / +14.13 | +15.02 / +14.18 / +13.77 | **+14.97 / +14.33 / +13.95** | 865.0 |
-  | seal-fate-daggers | +16.41 / +16.26 / +15.70 | +16.63 / +16.28 / +15.78 | **+16.52 / +16.27 / +15.74** | 903.6 |
-  | seal-fate-swords | +10.34 / +9.60 / +9.23 | +9.98 / +10.04 / +9.68 | **+10.16 / +9.82 / +9.46** | 939.0 |
-  | subtlety | +2.08 / +2.27 / +2.04 | +2.44 / +2.61 / +2.65 | **+2.26 / +2.44 / +2.35** | 862.6 |
-  | combat-daggers | -1.96 / -2.72 / -3.28 | -2.57 / -2.73 / -3.19 | -2.27 / -2.73 / -3.24 | 936.2 |
-  | combat-swords | -2.63 / -2.81 / -3.17 | - | - | - |
-  SE 0.2-0.7 a set. Instant Poison on both hands loses on every build (-13 to -20; Seal Fate Daggers -1.5).
-  Part of this predates the change: the old CLI (71994fca6) gives the swap +7.4 (Mutilate) and +6.3 (Seal Fate
-  Daggers) at 180 s, set 1. This master's Windfury Totem rolls on main hand abilities (a0b4d3be9) and Venom's
-  +20% reaching Instant Poison (e2322baa1) roughly double it. High confidence on the sign; numbers as measured.
-- proposed fix: give Mutilate, both Seal Fate builds and Subtlety their own options with `mainHandPoison: InstantPoison`,
-  `offHandPoison: DeadlyPoison` (presets.ts and the four req files); Combat keeps the current pairing.
-- needs: orchestrator fix
-
-## Resolved
 
 ### rotations-20261127-1: Duty-curse warlocks: Talisman of Ascendance fires before the duty curse, which eats a charge
 - severity: medium (+4.6 at 180 s, 0.49%, on the Affliction duty builds; +2.2 to +2.6 Demonology; +1.4 Destruction Recklessness)

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-01T00:00:00Z",
- "pass": 116,
- "result": "quiet",
- "note": "pass 116: 9c69e1c64 (Revelation 2026-11-25 hotfix, sim/common/enchant_effects.go) moves Shadow -16.6 (-1.9%), Shadow+Holy -15.5, Arcane -8.0 (-1.0%), Affliction -4.7 (-0.5%) vs published; paired 20k seed 1 on e1d0bdad9 matches published (within 0.7), so the whole move is the commit. Waiting on the report re-sim.",
+ "last_pass_at": "2026-12-02T13:30:00Z",
+ "pass": 117,
+ "result": "findings",
+ "note": "pass 117: 61 of 68 builds moved vs published, all traced to Dec 1-2 commits by paired runs; waiting on report re-sim.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-02T12:50:44Z",
+ "checked_at": "2026-12-02T19:44:18Z",
  "baseline": "0facd9428"
 }

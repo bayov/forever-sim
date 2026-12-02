@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-02T12:50:09Z",
- "pass": 117,
- "result": "quiet",
- "note": "5912744f7 split Orc/Ogre item conditions: ranking labels and MetBy only (OrMobFamily), no damage change; Heart of Wyrmthalak Orcs-only matches 27656 effect 2. No new build or Blizzard/daily-update info since 06:45Z check.",
+ "last_pass_at": "2026-12-02T18:54:42Z",
+ "pass": 118,
+ "result": "findings",
+ "note": "Dec 1 wowsims/forever sweep triaged (client attribute flags, haste double count, elixirs, Blood Fury, WF Weapon/Totem); Dec 1 hotfix read, PR #142 open applies it; 20261125-1 resolved; new 20261202-1 low.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-02T12:50:44Z",
+ "checked_at": "2026-12-02T19:44:18Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -29,11 +29,12 @@
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114450-114510 via the daily update (TASKS.md c4c24b024): Wrack flag, Muculent Rot, Band of Don, cosmetic items; no shared sim mechanic"
  },
- "blue_tracker_seen": "2026-11-25T23:25:08Z",
+ "blue_tracker_seen": "2026-12-01T21:58:48Z",
  "hotfix_post_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/16",
-  "date": "2026-11-25T23:25:08Z",
-  "note": "notes dated November 25"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/17",
+  "date": "2026-12-01T21:58:48Z",
+  "edited": "2026-12-01T22:27:31Z",
+  "note": "notes dated December 1"
  },
  "blue_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2429007",

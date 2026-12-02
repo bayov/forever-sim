@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-01T18:53:05Z",
- "pass": 37,
+ "last_pass_at": "2026-12-02T19:18:41Z",
+ "pass": 38,
  "result": "quiet",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.70959",
- "note": "009e4425a weapon-swap PPM/imbue change: no tank request swaps, rows identical old vs new build. Baseline rerun; paladin and Warden rows moved within error from the Revelation hotfix (9c69e1c64). Two user-call findings open. Windfury timing item not done.",
- "checked_at": "2026-12-02T12:50:44Z"
+ "note": "Every baseline row moved down; bisected to four sourced rules/rulings (4ded70d27 Suppress Caster Procs on Iceblade/Warblade, b8a4afd7e Revelation totems, 98574786e one elixir per stat, e90ebb4b8 Templar Bulwark no Crusader Wrath). No rotation change. Two user-call findings open. Windfury timing item not done.",
+ "checked_at": "2026-12-02T19:44:18Z"
 }

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-01T00:54:01Z",
- "pass": 88,
- "result": "quiet",
- "note": "56d0bfbc3..9c69e1c64: Revelation 2026-11-25 hotfix (area once per wave, channel first tick spends charge). No APL changed. Tested Revelation-aware lines on Shadow and Arcane: both lose. Baseline refreshed.",
+ "last_pass_at": "2026-12-02T19:35:52Z",
+ "pass": 89,
+ "result": "findings",
+ "note": "3523065f4..1a6cd9c6e: no APL changed; Balance rework, haste, WF totem, poisons, Decimation. Balance APLs hold. Rogue poison finding re-measured (medium, Mutilate out); Shock Ret finding withdrawn; Enh Flametongue imbue loses 86.",
  "client_build": "1.60.1.71139",
- "baseline": "baseline_9c69e1c_3000it_seed424242.tsv",
- "checked_at": "2026-12-02T12:50:44Z"
+ "baseline": "baseline_1a6cd9c_3000it_seed424242.tsv",
+ "checked_at": "2026-12-02T19:44:18Z"
 }

@@ -2,6 +2,14 @@
 
 ## Open
 
+### tank_mechanics-20261202-1: Greater Fortitude adds nothing beside Elixir of the Phalanx since the one-elixir-per-stat rule, yet every tank preset drinks both and the docs still price it
+- severity: low (no score moves from removing it; the health and objective it was worth are already gone)
+- affects: all twelve tank requests (Protection warrior, Protection paladin, Feral tank, Warden); docs/tank_sim.md:460, docs/tank_warrior.md:217-218, docs/tank_druid.md:221-222, docs/tank_paladin.md:339, :431
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: 98574786e (the user's ruling of 2026-12-01, wowsims/forever R-0054 / EV-0185) makes Elixir of the Phalanx's 400 Health and a Health elixir's count the stronger only (sim/core/consumes.go:804-820: `health = max(400, 400)`), so Elixir of Greater Fortitude (400) beside the Phalanx gives 0. Every tank request in tools/tankbench/req/ carries `armorElixir: ElixirOfThePhalanx` and `healthElixir: ElixirOfGreaterFortitude`. docs/tank_warrior.md:217 still prices Greater Fortitude at -26 / -58 / -131 objective (so health does reach the objective) and tank_sim.md:460 says every tank carries it (tank_fairness-20261104-1). Phalanx stays right over Superior Defense (it still has 50 more armor). Read from the code, not simmed (the gate gave this pass no sims).
+- proposed fix: drop Greater Fortitude from the tank requests (or keep it and label it inert), relabel the docs' elixir lines "Greater Fortitude adds nothing beside the Phalanx (98574786e)", and re-measure the published tank objectives, which this rule and the Dec 1 Stamina change (08ddfa19d, 15 health a point) both moved.
+- needs: worker fix
+
 ### tank_mechanics-20261124-4: A Dwarf Protection paladin or Warden never casts Stoneform: their APLs leave it to autocast, which a scoring run never fires
 - severity: low (the warrior's Stoneform is worth -7 / +10 / +44 on the rotopt encounters, dfd015925; Dwarf is the paladin's last race by 100 to 365)
 - affects: Protection paladin (Dwarf), Warden shaman (Dwarf); docs/tank_paladin.md race table

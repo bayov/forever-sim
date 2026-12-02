@@ -4,11 +4,20 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261202-1: After 4ded70d27 (Warblade's frost hit no longer procs Weaponmaster / Unbridled Wrath) Destiny beats Warblade of Caer Darrow by 38 DPS on Arms and 23 to 47 on the other Warblade builds; their weapon was picked on the old sim
+- severity: high (Arms +4.1%: 935.2 -> 973.3 would move it from 10th to 7th on master; Shock Ret +2.6%)
+- affects: every request wearing Warblade (13982): warrior__arms, warrior__arms_dragonkin, warrior__arms-duty-battle-shout, warrior__arms-duty-sunder, paladin__level_60_shock_ret (and its two duty variants), paladin__level_60_sub_holy_undead; the Arms Phase 0 lists (ui/warrior/bis/level60_phase0_arms.bis.json, sim 6a5cacef822d, Warblade picked 38.9 above Destiny)
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: report request with only items[14].id changed (enchant kept), 20k, seeds 1 / 1000003, CLI 1a6cd9c6e (script $AUDIT_WORK/fairness/wb/run.py, scratch): warrior__arms Warblade 935.2 / 935.1, Destiny (647) 973.4 / 973.2 (+38.2), Blackblade of Shahram 946.8 / 947.1, Demonshear 934.5 / 935.6; arms_dragonkin Warblade 965.8 / 965.2, Destiny 1012.1 / 1013.6 (+47.4); shock_ret 887.7 / 887.8 -> 910.7 / 910.6 (+22.9); sub_holy_undead 1016.3 / 1015.8 -> 1040.8 / 1040.7 (+24.7). Destiny is already the Fury 2H and Ret pick, so it passes the same Phase 0 rules. Only the Enhancement list was re-ranked after the Dec 1-2 proc fixes; every other Phase 0 list is on a sim from before them (sim 287da91d / 34fe148a / 6a5cacef / 8d45b49e), so other picks that leaned on a now-fixed proc may be stale too; the Warblade is the one measured. Sure of the numbers.
+- proposed fix: re-rank the Arms (Horde and Alliance) and Ret Phase 0 mainhand on the current sim (expect Destiny), move the eight requests and their presets to the new pick, and re-sim them with the report re-sim of results-20261202-1.
+- needs: orchestrator fix
+
 ### fairness-20261201-1: The Revelation hotfix (9c69e1c64) cut the channel casters but the report wasn't re-simmed; Shadow is 16.6 under its published DPS and drops from 16th to 18th, Arcane 8.0 (20th to 21st), Affliction 4.7
 - severity: high (Shadow -1.93%, two specs change place)
 - affects: every report build wearing Revelation (1248805) with a channel: priest__shadow (-16.6), priest__shadow-holy (-15.5), mage__arcane (-8.0), warlock__affliction (-4.7) and its two duty variants (-4.8, -4.9). Revelation builds without a channel (Destruction, Demonology, Balance, Smite) moved under 1.2.
 - found: 2026-12-01, master 9c69e1c64
 - evidence: shared run /tmp/audit-work/runs/master (20k, seed 1) against meta.published (/tmp/audit-work/runs/vs_published.txt): priest__shadow 861.7 -> 845.1, priest__shadow-holy 819.3 -> 803.8, mage__arcane 834.0 -> 826.0, warlock__affliction 945.1 -> 940.4. The only sim change in 56d0bfbc..9c69e1c64 is 9c69e1c64 (sim/common/enchant_effects.go: a channel's first tick spends the charge and only that tick crits; area spells roll once per wave; Blizzard hotfix 2026-11-25, tier 1, us.forums.blizzard.com/en/wow/t/2403040/16), so the moves are the hotfix, not a leak. Base-build ranking by published vs current: Shadow 16 -> 18 (behind Elemental 858.9 and Seal Fate Swords 848.7), Arcane 20 -> 21 (behind Combat Daggers 829.2). Every other build is within 1.6 of published.
+- 2026-12-02 (pass 70, 1a6cd9c6e): still not republished; now part of the wider stale report (results-20261202-1). Shadow 845.1 (unchanged), Arcane 831.4 (b8a4afd7e's missile change gave some back), Affliction 930.5 (also Soul Siphon b050cd0e4). Still open.
 - proposed fix: re-sim and republish the six Revelation channel builds (regenerate-dps-report picks them up from the sim change), with a Changes line naming the hotfix. Also re-check their enchant pick (see fairness-20261201-2).
 - needs: orchestrator fix
 
@@ -17,6 +26,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - affects: warlock__affliction (and its duty variants, same weapon); Shadow and Arcane keep Revelation
 - found: 2026-12-01, master 9c69e1c64
 - evidence: report request with the weapon enchant swapped, 20k iterations, seed 1, same binary (script /tmp/audit-work/fairness/rev/run.py, scratch): Affliction Revelation 940.4, Mighty Intellect (2568) 942.6, none 939.2 (Revelation is now worth +1.2, Mighty Intellect +3.4); Shadow 845.1 / 841.1 / 838.1; Arcane 826.0 / 804.4 / 793.3. Weapon - Spell Power (2504) sims higher for all three but is out (MC formula, standards 7, tools/audit/gear/std.py BAD_ENCH). Mighty Intellect is the allowed caster alternative (standards 7, borderline Revered).
+- 2026-12-02 (pass 70, 1a6cd9c6e): same script, 20k seeds 1 / 1000003 ($AUDIT_WORK/fairness/rev2/run.py): Affliction Revelation 930.5 / 930.5, Mighty Intellect 932.6 / 932.3 (+1.95), none 929.2 / 929.0; Shadow 845.1 / 841.1 / 838.1 (Revelation +4.0); Arcane 831.4 / 813.1 / 801.6 (Revelation +18.2). Still open for Affliction.
 - proposed fix: re-run the warlock Phase 0 enchant pick (tools/rotopt/phase0_enchants.json) on the current sim; expect Mighty Intellect on the Affliction weapon (+2.2). Check the Affliction duty variants the same way.
 - needs: orchestrator fix
 
@@ -26,17 +36,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - found: 2026-11-26, master ab3fff700
 - evidence: no paladin file changed in bfbee78fc..ab3fff700, yet the 5k sweep moved Ret +1.1 and Sub Holy +1.3 at every race (Shock Ret, warlocks, rogues 0.0). Paired 20k, seeds 1 / 1000003, same request, bfbee78fc vs ab3fff700 binaries: paladin__level_60 930.2 / 930.6 -> 931.5 / 931.7 (+1.20), sub_holy 902.3 / 901.7 -> 903.5 / 903.0 (+1.22), shock_ret +0.00, Affliction +0.00. Cause: 8f5b59325 added `if result.Target.PseudoStats.Stunned { return false }` to applyAttackTableBlock / Dodge / Parry (sim/core/spell_outcome.go); the only Level 60 stun on the boss is Might of Shahram (sim/common/item_effects.go:545-565), which sets Stunned on every ActiveTargetUnit with no StunImmune check, though the boss is StunImmune (sim/core/target.go:192; EV-0088: a stun misses a raid boss whole, as consumes.go:1438 does for explosives). Fairly sure of the cause (only stun setter at Level 60, only Blackblade builds moved); not confirmed with a patched binary. Script: $AUDIT_WORK/fairness/shahram/paired.py (scratch).
 - 2026-11-26 (pass 63, 2af970d74): no report request wears Blackblade of Shahram any more (518f23165: Ret to Destiny, Sub Holy and vs Undead back to Warblade), so the leak no longer touches the report; the missing StunImmune check in item_effects.go is still there and still applies to anyone who sims the blade. Kept open (low).
+- 2026-12-02 (pass 70, 1a6cd9c6e): still no StunImmune check in sim/common/item_effects.go; no report request wears the blade (fairness-20261202-1 measures it on Arms: 946.8, below Destiny). Still open (low).
 - proposed fix: in Might of Shahram's ApplyEffects skip targets with StunImmune when sim.IsForever() (as the explosives do); expected -1.2 on the seven builds.
-- needs: orchestrator fix
-
-### fairness-20261126-2: Arcane's best race is Undead (+2.2 over Gnome) and Fury DW's is Undead (+1.6 over Orc)
-- severity: low (0.2% to 0.3%; no place in the ranking changes)
-- affects: mage__arcane (report race Gnome), warrior__fury (report race Orc)
-- found: 2026-11-26, master bfbee78fc
-- evidence: paired 20k, seeds 1 / 1000003, report request with only the race changed (Arcane Undead on its committed Horde race file req/races/mage__arcane.Undead.json): Arcane Gnome 833.9 / 833.9, Undead 836.1 / 836.0 (+2.15); Fury DW Orc 983.6 / 984.0, Undead 985.5 / 985.2 (+1.55). 5k sweep agrees (Arcane Undead 836.2 vs Gnome 834.3; Fury DW Undead 986.2 vs Orc 984.2). Both came with the Phase 0 re-rank (at 85691655a Gnome and Orc were best). Script: $AUDIT_WORK/fairness/race.py (scratch).
-- 2026-11-26 (pass 62, ab3fff700): 5k sweep Arcane Undead 836.2 vs Gnome 834.3 (+1.9, unchanged); Fury DW after its regear Undead 994.6 vs Orc 993.9 (+0.7, now noise). Open for Arcane.
-- 2026-11-26 (pass 63, 2af970d74): Arcane unchanged (Undead +1.9 at 5k); Fury DW after the round 2 trinkets Undead 987.5 vs Orc 986.3 (+1.2, near noise). Open for Arcane.
-- proposed fix: re-pick the report race (standards 16 / 29) with a race rotation check, or record why Gnome / Orc stay.
 - needs: orchestrator fix
 
 ### fairness-20261125-2: The explosive re-pick after EV-0088 reached only the hunters and Feral; every other melee build still takes no filler explosive and loses 2.7 to 7.3 DPS to Goblin Land Mine
@@ -47,6 +48,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 61, bfbee78fc): Survival and the four Enhancement requests now carry Goblin Land Mine. Still none on the rest; paired 10k, seeds 1 / 1000003, tools/audit/fairness/explosives.py, mine / Dynamite over none: Fury DW +4.1 / +3.4, Fury 2H +2.1 / +1.4, Mutilate +6.8 / +5.8, Combat Swords +6.5 / +5.7, Combat Daggers +6.1 / +5.2, Seal Fate Swords +6.5 / +5.8, Ret +6.5 / +5.7, Shock Ret +7.7 / +6.8; Arms -1.2 / -1.9 (stays none). Still open for Fury, four rogues and Ret.
 - 2026-11-26 (pass 62, ab3fff700): Fury, Fury 2H, Mutilate, Combat, Seal Fate Swords and the Ret requests still have no fillerExplosive (the Fury DW regear did not add one). Not re-measured. Still open.
 - 2026-11-26 (pass 63, 2af970d74): after the prices round 2 re-ranks, Fury, Fury 2H, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive (Seal Fate Daggers and Subtlety do). Not re-measured. Still open.
+- 2026-12-02 (pass 70, 1a6cd9c6e): Fury, Fury 2H, Arms, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive. Not re-measured. Still open.
 - proposed fix: set fillerExplosive Goblin Land Mine in the listed requests, their presets.ts and mksettings (Fury, rogues, Ret, Enhancement, Survival), confirm the duty variants with explosives.py, and re-sim; Arms and the casters stay on none.
 - needs: orchestrator fix
 
@@ -58,6 +60,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 61, bfbee78fc): after the warlock re-rank, paired 20k: Demonology Orc 877.6 / 876.5, Undead 882.6 / 883.3 (+5.9); Destruction Orc 868.4 / 867.9, Undead 869.8 / 870.2 (+1.85). Still open.
 - 2026-11-26 (pass 62, ab3fff700): no warlock change; 5k sweep Demonology Undead 882.1 vs Orc 877.9, Destruction 870.9 vs 869.2. Still open.
 - 2026-11-26 (pass 63, 2af970d74): no warlock change; 5k sweep unchanged (Demonology Undead +4.2, Destruction +1.7). Still open.
+- 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Demonology Undead 895.7 vs Orc 891.3 (+4.4), Destruction Undead 870.0 vs Orc 868.4 (+1.6). Still open.
 - proposed fix: move Demonology (and Destruction if the +2.2 holds with a race rotation check, standards 29) to Undead and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -71,6 +74,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 61, bfbee78fc): after the hunter re-rank, 5k sweep MM High Order 1087.5 vs Orc 1082.4 (+5.1); wolf 1067.5 vs 1060.9 (+6.6), tallstrider 1059.5 vs 1052.9 (+6.6). Still open.
 - 2026-11-26 (pass 62, ab3fff700): no MM request change in range, still Orc; 5k sweep unchanged (High Order 1087.5 vs Orc 1082.4, variants +6.6). Still open.
 - 2026-11-26 (pass 63, 2af970d74): still Orc; 5k sweep unchanged (High Order +5.1, variants +6.6). Still open.
+- 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): MM High Order 1033.4 vs Orc 1028.8 (+4.6); wolf 1008.2 vs 1001.5 (+6.7), tallstrider 1001.4 vs 994.9 (+6.5). Still open.
 - proposed fix: move the three Marksmanship requests, metas and preset to Skyborne High Order on level60_phase0_hunter_mm_alliance (or check a High Order race rotation first, standards 29) and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -83,6 +87,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-25 (pass 59, 0404484fb): 5k sweep after the elixir overwrite: Fire Undead 913.9 vs Human 913.1 (+0.8, now near noise; needs a paired check); Shadow Troll 856.0 vs Undead 854.3 (+1.7). Still open.
 - 2026-11-25 (pass 60, 85691655a): Shadow fixed by the rules, not the request: paired 20k Undead 869.2 / 869.2, Troll 865.5 / 865.5 (Undead, the report race, best by 3.7). Fire: paired 20k Human 918.5 / 917.8, Gnome 918.9 / 918.3 (+0.45), Undead 918.7 / 919.7 (+1.05), at the edge of noise. Open for Fire only (low).
 - 2026-11-26 (pass 61, bfbee78fc): after the mage re-rank, 5k sweep Fire Gnome 918.9, Human 917.8 (+1.1), Undead 916.5. At the edge of noise; still open (low).
+- 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Fire Gnome 918.4 vs Human 917.2 (+1.2), edge of noise. Still open (low).
 - proposed fix: re-pick the report race (standards 16 / 29), Fire to Undead and Shadow to Troll, with a race rotation check; or note in the metas why Human / Undead stay.
 - needs: orchestrator fix
 
@@ -100,10 +105,22 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-25 (pass 59, 0404484fb): no druid Balance change; 5k sweep (base rotation) Balance Night Elf 818.8, Wrath High Order 732.4 vs Night Elf 727.7. Still open.
 - 2026-11-25 (pass 60, 85691655a): no Balance code change; 5k sweep (base rotation) Night Elf 816.1, Wrath High Order 735.3 vs Night Elf 731.5. Still open.
 - 2026-11-26 (pass 61, bfbee78fc): Balance re-ranked (a60eb2ca1, 6a6ea270c), still Night Elf. 5k sweep (base rotation): Balance Night Elf 802.4 best; Wrath High Order 718.3 vs Night Elf 714.2 (+4.1). Race rotations not re-checked this pass. Still open.
+- 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): base rotation: Balance Night Elf 837.5 best (Windshaper 832.1); Wrath High Order 786.9 vs Night Elf 779.8 (+7.1) after the Balance rework (8d1932fb5). Race rotations not re-checked. Still open.
 - proposed fix: set the four Balance requests' and presets' race to Skyborne High Order (Balance and Balance FF duty with the race-tuned rotation the race table already uses) and re-sim them; or record in standards why Night Elf stays.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261126-2: Arcane's best race is Undead (+2.2 over Gnome) and Fury DW's is Undead (+1.6 over Orc)
+- severity: low (0.2% to 0.3%; no place in the ranking changes)
+- affects: mage__arcane (report race Gnome), warrior__fury (report race Orc)
+- found: 2026-11-26, master bfbee78fc
+- evidence: paired 20k, seeds 1 / 1000003, report request with only the race changed (Arcane Undead on its committed Horde race file req/races/mage__arcane.Undead.json): Arcane Gnome 833.9 / 833.9, Undead 836.1 / 836.0 (+2.15); Fury DW Orc 983.6 / 984.0, Undead 985.5 / 985.2 (+1.55). 5k sweep agrees (Arcane Undead 836.2 vs Gnome 834.3; Fury DW Undead 986.2 vs Orc 984.2). Both came with the Phase 0 re-rank (at 85691655a Gnome and Orc were best). Script: $AUDIT_WORK/fairness/race.py (scratch).
+- 2026-11-26 (pass 62, ab3fff700): 5k sweep Arcane Undead 836.2 vs Gnome 834.3 (+1.9, unchanged); Fury DW after its regear Undead 994.6 vs Orc 993.9 (+0.7, now noise). Open for Arcane.
+- 2026-11-26 (pass 63, 2af970d74): Arcane unchanged (Undead +1.9 at 5k); Fury DW after the round 2 trinkets Undead 987.5 vs Orc 986.3 (+1.2, near noise). Open for Arcane.
+- proposed fix: re-pick the report race (standards 16 / 29) with a race rotation check, or record why Gnome / Orc stay.
+- needs: orchestrator fix
+- resolved: 2026-12-02, 1a6cd9c6e (no fix; the Dec 1-2 sim changes closed the gaps: 5k sweep Arcane Undead 832.2 vs Gnome 831.6 (+0.6), Fury DW Undead 976.7 vs Orc 976.5 (+0.2), both noise)
 
 ### fairness-20261127-1: The Armaments of Battle removal and the Enhancement trinket re-rank changed nine DPS gear sets, but no report request followed; 37 published builds still wear out-of-game rewards or an old pick, Affliction by +17 and Demonology by +10
 - severity: high (Affliction -1.8% drops below Survival and Enhancement imp-gw; Demonology -1.1% drops below Destruction and Enhancement mana-tide; Enhancement +0.6%)

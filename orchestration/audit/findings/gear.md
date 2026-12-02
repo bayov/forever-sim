@@ -4,6 +4,22 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### gear-20261202-1: 4 Enhancement requests wear the pre-Dec 2 gear set
+- severity: low (two slots, feet and one ring; size not measured)
+- affects: shaman__enhancement-level60, -imp-gw, -mana-tide, -water-shield
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: `python3 tools/audit/gear/phase0_check.py` prints "its equipment is not level60_phase0" for all four. The gear set now has Bloodmail Boots 14616 and Don Julio's Band 19325; the requests have 22240 and 275977.
+- proposed fix: regenerate the four requests from the new gear set.
+- needs: orchestrator fix
+
+### gear-20261202-2: the "already owned" pick rule (2026-12-02) isn't in standards.md and phase0_check.py flags its picks
+- severity: low
+- affects: Enhancement list (Bloodmail Boots 203.8g/DPS over the 30g line; Don Julio's Band, Frostwolf Exalted, infeasible)
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: the rule is only in the `bis_phase0.sh` header comment ("user, 2026-12-02", `owned` field in `phase0_content.json`). `grep -in owned orchestration/standards.md` finds nothing. phase0_check.py prints both picks as gold-line and infeasible breaks. Items are within the ruling, and the list's note says "owned Dec 2".
+- proposed fix: add the ruling to standards 43, and teach phase0_check.py to skip picks whose content entry has `owned` for the build's class.
+- needs: orchestrator fix
+
 ## Resolved
 
 ### gear-20261127-1: 29 DPS requests still wear pre-6bd2d60a2 gear, with Armaments of Battle items now marked out

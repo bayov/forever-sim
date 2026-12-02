@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### consumables-20261202-1: Elixir of Ferocity beside Mongoose or Cunning now gives only its 18 Strength (the 18 Agility is dropped)
+- severity: medium (estimate, not sim-measured: the pass ran without sims; about 18 Agility is roughly 36 AP and 0.9% crit for rogue, feral, warrior, hunter melee, so likely 0.5 to 1.5% DPS on the agility specs)
+- affects: ui/{rogue,warrior,feral_druid,hunter}/presets.ts and mksettings spec_rogue60/warrior/feral/hunter.go (Mongoose + Ferocity); ui/{retribution_paladin,enhancement_shaman}/presets.ts and spec_ret/spec_enh.go (Cunning + Ferocity; Enhancement's Cunning Intellect also adds nothing beside its Greater Intellect)
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: sim/core/consumes.go applyPhysicalBuffConsumes (user ruling 2026-12-01, wowsims/forever R-0054/EV-0185): each stat takes only the strongest elixir, `agility = max(agility, 18)` for Ferocity. Mongoose and Cunning give 25, so Ferocity's Agility adds nothing; before the change it stacked (+18). The Strength slot's 18 Strength is all Ferocity still gives. The presets were picked when it stacked.
+- proposed fix: re-pick the Strength-slot buff for the Mongoose/Cunning builds (Juju Power 30 or Elixir of the Giants 25 Strength, or Grizzly for crit if it is the one +2% elixir), paired sim against Ferocity (20,000 iterations, same seed); hunters likely want a different slot item altogether. Or rule Ferocity stays and the Agility elixir switches to a non-overlapping pick.
+- needs: orchestrator fix
+
 
 ### consumables-20261125-2: Intellect and Spirit elixirs in every preset now add nothing under the raid's Arcane Brilliance and Divine Spirit
 - severity: medium (estimate, not sim-measured; the elixir slot is wasted for mana users, up to about 17 DPS on Marksmanship per the sim comment)

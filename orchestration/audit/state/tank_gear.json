@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-11-27T12:49:02Z",
- "pass": 22,
+ "last_pass_at": "2026-12-02T18:52:00Z",
+ "pass": 23,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-02T12:50:44Z",
- "note": "Pass 22: only standards.md (rogue filler ruling, Shield Slam 2x) and a warrior note changed; no tank list, set or request changed; no new findings."
+ "checked_at": "2026-12-02T19:44:18Z",
+ "note": "Pass 23: only standards.md (rule 44) changed on watched paths; content check gained shaman owned marks, no tank list changed; no new findings."
 }

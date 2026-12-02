@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-02T07:00:00Z",
- "pass": 121,
- "result": "quiet",
- "note": "forever_item_procs.go, item_effects.go moved: only item-condition renames (VsTrollsOrOrcs, VsOrcsOrOgres, VsOrcs) for Angerforge, Blackhands Breadth, Heart of Wyrmthalak. No consumable, buff or enchant value changed. Client still 1.60.1.71139.",
+ "last_pass_at": "2026-12-02T18:52:31Z",
+ "pass": 122,
+ "result": "findings",
+ "note": "consumes.go now takes the strongest elixir per stat (ruling 2026-12-01): Ferocity Agility is dropped beside Mongoose/Cunning (consumables-20261202-1). No other consumable, buff or enchant value changed.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-02T12:50:44Z"
+ "checked_at": "2026-12-02T19:44:18Z"
 }

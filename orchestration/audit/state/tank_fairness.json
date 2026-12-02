@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-01T18:52:36Z",
- "pass": 39,
+ "last_pass_at": "2026-12-02T19:09:03Z",
+ "pass": 40,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 39, master c4c24b0243. Weapon-swap imbue/PPM refactor (009e4425a) is gated on item swaps; no tank request uses them. All 12 presets x 6 bosses identical to b014dfa861 (300 it, seed 1). Bear bis.json: Pummeler note text only. Pass-35 baseline stands.",
- "checked_at": "2026-12-02T12:50:44Z"
+ "note": "Pass 40, master 1a6cd9c6e. All tanks -400 health (98574786e one-elixir-per-stat: Greater Fortitude dead beside Phalanx); warrior/Warden Iceblade Hacker suppress-caster-procs; Warden WFW no totem roll; paladin Bal Crusader's Wrath off Bulwark. Ranking unchanged. Baseline refreshed (3000 it, seed 1).",
+ "checked_at": "2026-12-02T19:44:18Z"
 }

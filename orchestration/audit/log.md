@@ -740,3 +740,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-02 12:50 | gear | pass 89 | master 3523065f4 | quiet | 54 changed files differ only in effects/condition text; no pick or dps change; 31 flags same as pass 88
 2026-12-02 12:50 | consumables | pass 121 | master 3523065f4 | quiet | item condition renames only; no consumable/buff/enchant value changed
 2026-12-02 12:50 | mechanics | pass 117 | master 3523065f4 | quiet | Orc/Ogre condition split (5912744f7) only relabels conditions; no proc or damage change
+2026-12-02 19:44 | results | pass 117 | master 1a6cd9c6e | 1 new finding | results-20261202-1 (low): 61 of 68 published DPS lag master; every large move traced to a commit
+2026-12-02 19:44 | rotations | pass 89 | master 1a6cd9c6e | quiet | no new finding; rotations-20261112-1 high->medium, rotations-20261122-1 withdrawn; baseline refreshed
+2026-12-02 19:44 | gear | pass 90 | master 1a6cd9c6e | 2 new findings | gear-20261202-1 (Enhancement requests wear old gear), -2 (owned rule not in standards.md); both low
+2026-12-02 19:44 | consumables | pass 122 | master 1a6cd9c6e | 1 new finding | consumables-20261202-1 (medium): one-elixir-per-stat rule makes Elixir of Ferocity pairings dead
+2026-12-02 19:44 | mechanics | pass 118 | master 1a6cd9c6e | 1 new finding | mechanics-20261202-1 (low): item swap still applies Iron Counterweight haste to ranged; 20261125-1 resolved
+2026-12-02 19:44 | fairness | pass 70 | master 1a6cd9c6e | 1 new finding | fairness-20261202-1 (high): Warblade picks ranked before 4ded70d27; Destiny now wins; 20261126-2 resolved
+2026-12-02 19:44 | healer_mechanics | pass 38 | master 1a6cd9c6e | quiet | no healing code changed
+2026-12-02 19:44 | healer_rotations | pass 34 | master 1a6cd9c6e | 1 new finding | healer_rotations-20261202-1 (low): tank-role bench moved by 98574786e; no rotation fix
+2026-12-02 19:44 | healer_gear | pass 22 | master 1a6cd9c6e | quiet | only standards.md changed
+2026-12-02 19:44 | healer_fairness | pass 38 | master 1a6cd9c6e | quiet | tank row down 0.03-0.04 from the elixir rule; ranking unchanged
+2026-12-02 19:44 | tank_mechanics | pass 40 | master 1a6cd9c6e | 1 new finding | tank_mechanics-20261202-1 (low): Greater Fortitude adds nothing beside Phalanx
+2026-12-02 19:44 | tank_rotations | pass 38 | master 1a6cd9c6e | quiet | all 104 baseline rows down, bisected to 4 sourced commits; no rotation change
+2026-12-02 19:44 | tank_gear | pass 23 | master 1a6cd9c6e | quiet | no tank list, set or request changed
+2026-12-02 19:44 | tank_fairness | pass 40 | master 1a6cd9c6e | quiet | ranking unchanged at every weight

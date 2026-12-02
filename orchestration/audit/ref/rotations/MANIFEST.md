@@ -1,8 +1,8 @@
 # Rotation audit: reference files
 
-- `baseline_ab3fff7_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
-  ab3fff7007 (pass 82), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/ab3fff700700/wowsimcli`). Moves since
-  8569165 are mostly Phase 0 re-rank gear; the only sim move is +0.8 to +1.6 on the Blackblade paladin builds (rotations-20261126-3).
+- `baseline_1a6cd9c_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
+  1a6cd9c6e (pass 89), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/1a6cd9c6e03c/wowsimcli`). Moves since
+  9c69e1c are sim changes (Balance rework 114344, haste rules, Windfury Totem rolls, poisons, Decimation, item procs): see reports/rotations.md.
 
 ## Not committed (kept locally, re-create as needed)
 

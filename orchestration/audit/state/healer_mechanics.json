@@ -1,15 +1,15 @@
 {
  "last": {
-  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
+  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
  },
- "last_pass_at": "2026-12-01T18:50:04Z",
- "pass": 37,
+ "last_pass_at": "2026-12-02T18:51:57Z",
+ "pass": 38,
  "result": "quiet",
- "note": "Pass 37, master c4c24b0243: 009e4425a moved shaman weapon imbues onto imbueTargets (worn weapon plus item-swap weapons). Resto shaman applies one MH imbue with no item swap, so imbueTargets returns the worn MH exactly as before: no heal, talent or engine change. Other 6 commits are notes, rotopt, bis, log audit. Client still 1.60.1.71139.",
+ "note": "Pass 38, master 1a6cd9c6e: Balance rework of push 114344 (8d1932fb5: Starlight Wrath, Moon and Stars, Eclipse Wrath crit, Moonkin Form 10%, Dreamstate on Moonfury's square), SoC/JoC proc rolls, shaman WF/totem/overload flags, Totem of the Maelstrom rename. Restoration druid talents put 0 in Dreamstate (index 15) and self-Innervate, so no healer change; holy/resto paladin and shaman heals untouched. Client still 1.60.1.71139.",
  "client_build": "1.60.1.71139",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040",
   "date": "2026-11-25T23:25:08Z"
  },
- "checked_at": "2026-12-02T12:50:44Z"
+ "checked_at": "2026-12-02T19:44:18Z"
 }

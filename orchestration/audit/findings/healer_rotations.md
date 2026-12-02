@@ -2,6 +2,14 @@
 
 ## Open
 
+### healer_rotations-20261202-1: Every tank-role healer row lost carry (35 of 35, mean -0.040, Paladin holy Magmadar -0.089) because the bench tank lost Greater Fortitude's 400 Health under the one-elixir-per-stat rule (98574786e)
+- severity: low (a correct, user-ruled rule change moving the shared tank, not a rotation fault; no healer's ranking order changes, but tank deaths rise on every heavy file, e.g. Vaelastrasz shaman 28.8% -> 37.5%, Broodlord paladin 18.0% -> 27.4%)
+- affects: all 5 tank-healer requests on all 7 files (`tools/healbench/req/{druid_restoration,paladin_holy,priest_discipline,priest_holy,shaman_restoration}.json`), via `healscore.DefaultTank` = `tools/tankbench/req/warrior_protection.json` (Phalanx + Greater Fortitude)
+- found: 2026-12-02, master 1a6cd9c6e (last audited 3523065f4)
+- evidence: healbench built at 98574786e~1 and 98574786e, 1,000 it, default seed, shaman_restoration -role tank: Onyxia 1.328 -> 1.292, Broodlord 0.926 -> 0.882 (tank deaths 8.1% -> 13.4%), Vaelastrasz 0.861 -> 0.839 (28.8% -> 38.2%); master gives 1.301 / 0.875 / 0.834, so this commit is the bulk and the rest is within about 0.01. Raid rows of druid, paladin and priest are byte-identical; shaman_restoration_raid moved mixed-sign (Chromaggus -0.025, others within 0.013), likely the shaman totem/Windfury commits (c52117249, b35c343b5) reshuffling its stream. Root cause already filed as tank_mechanics-20261202-1.
+- proposed fix: none for the rotations; accept the new ref (written this pass). If tank_mechanics-20261202-1 swaps the dead Fortitude slot in the warrior request, the next pass re-benches.
+- needs: orchestrator fix (accept, or route through tank_mechanics-20261202-1)
+
 ### healer_rotations-20261125-1: Holy priest tank healer now runs out of mana on Chromaggus at the fight's own length (113 of 115 s), since f1942793d made Arcane Intellect and Divine Spirit overwrite the healers' Greater Intellect and Sages elixirs (-455 mana left on every bench row)
 - severity: medium (a mana failure at a judged length; carry 0.970 -> 0.911, other deaths 4.6% -> 11.4%, over the 5% floor)
 - affects: priest_holy tank healer (`ui/healing_priest/apls/*tank*`, `tools/healbench/req/priest_holy.json`) on Chromaggus; the whole bench's mana scale (60 of 63 rows moved, mean carry -0.006, mean mana left -455)

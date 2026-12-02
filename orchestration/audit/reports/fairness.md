@@ -1,42 +1,65 @@
-# Fairness pass 69 (2026-12-01, master 9c69e1c64)
+# Fairness pass 70 (2026-12-02, master 1a6cd9c6e)
 
-Range 56d0bfbc..9c69e1c64: the Revelation hotfix (9c69e1c64, sim/common/enchant_effects.go: a channel's first
-tick spends the charge and only that tick crits; an area spell rolls once per wave; Blizzard hotfix 2026-11-25),
-a notes.md line (e1d0bdad9) and the mechanics audit commit. Scoped pass: the shared report run (20k, seed 1) plus
-an enchant swap on the three channel casters; no race re-sweep (the change is a weapon enchant on six report
-builds, not shared core code). Baseline stays 2af970d74. Two findings.
+Range 3523065f4..1a6cd9c6e (48 commits): the Dec 1-2 fix batch. Shared: one elixir per stat (98574786e),
+gear haste counted once (179fa0c93, 01cf2cc92), suppressed hits reach no proc listener (4ded70d27, b35c343b5),
+Blood Fury (be5ece4a3). Class: Balance rework (8d1932fb5, 780bf73c3), hunter pet / hawk, rogue Shank and poisons,
+warlock Decimation / Soul Siphon, Seal of Command WF roll, Windfury Weapon off the totem (c52117249), item proc
+rates (Destiny, Crusader's Wrath, Chief's Enforcer), Enhancement Phase 0 re-rank (0c398ab38). Full pass.
 
-## Published against current (/tmp/audit-work/runs/vs_published.txt)
+## What I ran
 
-| Build | Published | Current | Move |
-|---|---|---|---|
-| priest__shadow | 861.7 | 845.1 | -16.6 (-1.93%) |
-| priest__shadow-holy | 819.3 | 803.8 | -15.5 |
-| mage__arcane | 834.0 | 826.0 | -8.0 |
-| warlock__affliction-duty-recklessness | 929.6 | 924.7 | -4.9 |
-| warlock__affliction-duty-curse | 935.3 | 930.5 | -4.8 |
-| warlock__affliction | 945.1 | 940.4 | -4.7 |
+- 5k race sweep (seed 1, every race, report requests), CLI 1a6cd9c6e: now `ref/fairness/sweep_baseline.log`,
+  table in `ref/fairness/table_baseline.md`. Shared 20k run vs published: `/tmp/audit-work/runs/vs_published.txt`.
+- Paired 20k weapon swaps (seeds 1 / 1000003) on every Warblade request; Revelation / Mighty Intellect re-check.
+- `phase0_check.py`: no new DPS '!' beyond the small known open items (Destruction mainhand 1.75, Enh mainhand
+  1.77, Ret Maelstrom 1.85); the rest are tank / healer lists.
 
-Everything else within 1.6 (noise). All six are Revelation wearers with a channel (Mind Flay, Arcane Missiles,
-Drain Life / Soul); Revelation builds without one (Destruction, Demonology, Balance, Smite) moved under 1.2. The
-cause is the hotfix, not a leak. Ranking (base builds): Shadow 16 -> 18, Arcane 20 -> 21. fairness-20261201-1.
+## Published against current
 
-## Weapon enchant after the hotfix (20k, seed 1, report request with the enchant swapped)
+61 of 68 builds moved more than 0.5; all attributed by results-20261202-1 (paired per commit). I confirm it
+independently: the sweep's report-race DPS matches the shared 20k run within 1 on every base build. Not a leak:
+specs whose code didn't change (Fire, Frost, Frostfire, Smite, Destruction Fire, Fury 2H) moved 0.5 or less.
+The change is uneven by design (melee and hunters fell, rogues, Ret, Demonology, Balance rose), so the
+published ranking is now wrong in many places:
 
-| Build | Revelation | Mighty Intellect | None |
-|---|---|---|---|
-| priest__shadow | 845.1 | 841.1 | 838.1 |
-| mage__arcane | 826.0 | 804.4 | 793.3 |
-| warlock__affliction | 940.4 | 942.6 | 939.2 |
+| Spec | Published (rank) | Master 5k (rank) |
+|---|---|---|
+| Arms | 1010.5 (5) | 936.2 (10) |
+| Retribution | 932.4 (11) | 955.1 (7) |
+| Seal Fate Swords | 848.4 (18) | 875.7 (14) |
+| Shadow | 861.7 (16) | 845.2 (21) |
+| Balance | 795.5 (24) | 837.5 (22) |
+| Mutilate | 787.1 (26) | 817.0 (25) |
+| Lone Wolf | 1135.5 (1) | 1064.3 (1) |
+| Marksmanship | 1082.8 (2) | 1028.8 (3, Feral 2nd) |
 
-Affliction should now take Mighty Intellect (+2.2): fairness-20261201-2. Weapon - Spell Power (2504) is out (MC).
+Top over bottom 1.57x (was 1.67x). Needs the full re-sim (results-20261202-1); no duplicate finding filed.
 
-## Results auditor
+## New finding
 
-findings/results.md has nothing open; no duplicate. mechanics-20261126-5 (the hotfix not modelled) is what
-9c69e1c64 addresses; its owner should resolve it.
+- **fairness-20261202-1 (high):** the Warblade fix (4ded70d27, -65 on Arms) leaves Warblade of Caer Darrow
+  picked on a list ranked before it. Destiny now wins: Arms 935.2 -> 973.3 (+38.2), Arms dragonkin +47.4,
+  Shock Ret +22.9, Sub Holy vs Undead +24.7. Arms would go 10th -> 7th. Every Phase 0 list but Enhancement
+  predates the Dec 1-2 proc fixes, so other proc-leaning picks may be stale too.
 
-## Not done
+## Open findings, re-checked
 
-Race sweep for the six moved builds (the Shadow and Arcane best-race findings, fairness-20261124-2 / -20261126-2,
-may shift by a point).
+| Finding | Now |
+|---|---|
+| 20261201-1 Revelation not republished | Shadow -16.6, Arcane -2.4, Affliction -14.4 vs published; open |
+| 20261201-2 Mighty Intellect on Affliction | +1.95 over Revelation (20k paired); open |
+| 20261125-2 filler explosive | still none on Fury, Arms, four rogues, Ret builds; open |
+| 20261125-3 Demonology race | Undead +4.4, Destruction +1.6; open |
+| 20261125-1 MM race | High Order +4.6, variants +6.5 / +6.7; open |
+| 20261124-2 Fire race | Gnome +1.2, edge of noise; open (low) |
+| 20261118-1 Balance race | base NE best; Wrath High Order +7.1; open |
+| 20261126-3 Shahram stun | code unchanged, no request wears it; open (low) |
+| 20261126-2 Arcane / Fury race | resolved: Arcane +0.6, Fury DW +0.2 (noise) |
+
+## Notes (no finding)
+
+- Sub Holy's best race is Dwarf (924.2 vs Undead 921.5, +2.7, as at the last baseline); Affliction Shadow Bolt
+  variant Undead 817.2 vs Orc 812.7 (+4.5). Variants, low; worth a look at the re-sim.
+- Lone Wolf: High Order 1064.3 vs Night Elf 1063.9, noise.
+- consumables-20261202-1 (Ferocity's Agility now dropped beside Mongoose) is the consumables pass's; it hits
+  every Agility melee build and hunter alike, so it is even across specs once re-picked.

@@ -4,7 +4,68 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master 2af970d74: Phase 0 prices round 2, every class's over-the-gold-line picks out and trinkets, weapons and ranged re-ranked; rogue lists re-ranked on the current sim; report re-sim and published DPS refresh (aeaae077c, db7482a0f, 31d2f59e8); client 1.60.1.71139; pass 63, 2026-11-26)
+## 1. Cross-spec table (master 1a6cd9c6e: the Dec 1-2 fix batch, report not re-simmed; client 1.60.1.71139; pass 70, 2026-12-02)
+
+Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) on the 1a6cd9c6e CLI. "Report's published" is meta `published.dps`. "Before" is the 2af970d74 sweep at the best race. This sweep is the new baseline.
+
+| # | Spec | Best race | DPS | Best Horde / Alliance | Report race (DPS here) | Report's published | Gap | Before (2af970d74) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Lone Wolf (hunter) | High Order | 1064.3 | Windshaper 1061.7 / High Order | Night Elf (1063.9) | 1135.5 | -71.6 | 1136.2 (-6.3%) |
+| 2 | Feral | Night Elf | 1040.2 | Windshaper 1024.3 / Night Elf | Night Elf (1040.2) | 1054.0 | -13.8 | 1058.6 (-1.7%) |
+| 3 | Marksmanship | High Order | 1033.4 | Windshaper 1030.3 / High Order | Orc (1028.8) | 1082.8 | -54.0 | 1087.5 (-5.0%) |
+| 4 | Beast Mastery | Orc | 998.6 | Orc / Night Elf 996.7 | Orc (998.6) | 1038.2 | -39.6 | 1038.3 (-3.8%) |
+| 5 | Fury (two-hand) | Orc | 991.1 | Orc / Night Elf 984.9 | Orc (991.1) | 991.3 | -0.2 | 994.8 (-0.4%) |
+| 6 | Fury (dual wield) | Undead | 976.7 | Undead / High Order 976.5 | Orc (976.5) | 986.5 | -10.0 | 987.5 (-1.1%) |
+| 7 | Retribution | Undead | 955.1 | Undead / Human 949.9 | Undead (955.1) | 932.4 | +22.7 | 932.7 (+2.4%) |
+| 8 | Enhancement | Orc | 946.0 | Orc / Dwarf 940.0 | Orc (946.0) | 972.3 | -26.3 | 966.3 (-2.1%) |
+| 9 | Survival | Orc | 942.0 | Orc / High Order 939.9 | Orc (942.0) | 950.0 | -8.0 | 950.5 (-0.9%) |
+| 10 | Arms | Orc | 936.2 | Orc / Night Elf 933.1 | Orc (936.2) | 1010.5 | -74.3 | 1010.6 (-7.4%) |
+| 11 | Affliction | Undead | 930.7 | Undead / Human 928.5 | Undead (930.7) | 945.1 | -14.4 | 962.9 (-3.3%) |
+| 12 | Fire | Gnome | 918.4 | Undead 915.9 / Gnome | Human (917.2) | 917.0 | +0.2 | 918.9 (-0.1%) |
+| 13 | Demonology | Undead | 895.7 | Undead / Human 890.0 | Orc (891.3) | 867.1 | +24.2 | 882.1 (+1.5%) |
+| 14 | Rogue Seal Fate Swords | Undead | 875.7 | Undead / Night Elf 873.0 | Undead (875.7) | 848.4 | +27.4 | 849.3 (+3.1%) |
+| 15 | Destruction | Undead | 870.0 | Undead / Human 865.7 | Orc (868.4) | 866.1 | +2.3 | 870.9 (-0.1%) |
+| 16 | Frostfire | Human | 862.6 | Undead 857.7 / Human | Human (862.6) | 862.1 | +0.5 | 862.8 (-0.0%) |
+| 17 | Rogue Combat Swords | Undead | 858.0 | Undead / High Order 854.2 | Undead (858.0) | 840.4 | +17.6 | 841.3 (+2.0%) |
+| 18 | Elemental | Windshaper | 850.3 | Windshaper / Dwarf 841.8 | Windshaper (850.3) | 857.6 | -7.3 | 857.0 (-0.8%) |
+| 19 | Rogue Seal Fate Daggers | Undead | 847.0 | Undead / Night Elf 842.8 | Undead (847.0) | 820.0 | +27.0 | 820.3 (+3.3%) |
+| 20 | Rogue Combat Daggers | Undead | 845.8 | Undead / Gnome 843.4 | Undead (845.8) | 829.2 | +16.6 | 829.8 (+1.9%) |
+| 21 | Shadow | Undead | 845.2 | Undead / Human 841.1 | Undead (845.2) | 861.7 | -16.5 | 861.8 (-1.9%) |
+| 22 | Balance | Night Elf | 837.5 | Windshaper 832.1 / Night Elf | Night Elf (837.5) | 795.5 | +42.0 | 801.9 (+4.4%) |
+| 23 | Arcane | Undead | 832.2 | Undead / Gnome 831.6 | Gnome (831.6) | 834.0 | -2.4 | 836.2 (-0.5%) |
+| 24 | Destruction Fire | Undead | 823.9 | Undead / Human 817.3 | Undead (823.9) | 824.4 | -0.5 | 826.0 (-0.3%) |
+| 25 | Rogue Mutilate | Undead | 817.0 | Undead / Gnome 813.6 | Undead (817.0) | 787.1 | +29.9 | 787.1 (+3.8%) |
+| 26 | Rogue Subtlety | Night Elf | 795.2 | Undead 792.3 / Night Elf | Night Elf (795.2) | 787.3 | +7.9 | 787.5 (+1.0%) |
+| 27 | Frost | High Order | 724.9 | Undead 723.6 / High Order | High Order (724.9) | 724.8 | +0.1 | 725.4 (-0.1%) |
+| 28 | Smite | Undead | 678.9 | Undead / Human 663.4 | Undead (678.9) | 678.6 | +0.3 | 679.5 (-0.1%) |
+
+| Variant | Best race | DPS | Report's published (at its race) | Before |
+|---|---|---|---|---|
+| druid__balance-wrath | High Order | 786.9 | 711.8 (at Night Elf 779.8) | 718.9 |
+| hunter__beast-mastery-tallstrider | High Order | 940.1 | 986.6 (at Orc 938.8) | 987.0 |
+| hunter__beast-mastery-wolf | High Order | 952.0 | 1000.0 (at Orc 951.7) | 1000.5 |
+| hunter__marksmanship-tallstrider | High Order | 1001.4 | 1053.9 (at Orc 994.9) | 1059.5 |
+| hunter__marksmanship-wolf | High Order | 1008.2 | 1061.4 (at Orc 1001.5) | 1067.5 |
+| hunter__survival-tallstrider | Orc | 909.3 | 918.4 (at Orc 909.3) | 919.0 |
+| hunter__survival-wolf | Orc | 917.7 | 927.6 (at Orc 917.7) | 928.1 |
+| paladin__level_60_shock_ret | Undead | 887.9 | 900.9 (at Undead 887.9) | 902.0 |
+| paladin__level_60_sub_holy | Dwarf | 924.2 | 904.8 (at Undead 921.5) | 908.1 |
+| priest__shadow-holy | Undead | 803.9 | 819.3 (at Undead 803.9) | 819.9 |
+| shaman__elemental-level60-mana-tide | Windshaper | 837.0 | 845.8 (at Windshaper 837.0) | 845.7 |
+| shaman__enhancement-imp-gw | Orc | 939.7 | 965.9 (at Orc 939.7) | 960.2 |
+| shaman__enhancement-mana-tide | Orc | 856.7 | 881.0 (at Orc 856.7) | 876.7 |
+| shaman__enhancement-water-shield | Orc | 899.2 | 924.0 (at Orc 899.2) | 918.4 |
+| warlock__affliction_shadow_bolt | Undead | 817.2 | 811.2 (at Orc 812.7) | 823.6 |
+
+Top over bottom: 1.57x
+
+- What moved: 61 of 68 builds, all traced per commit by results-20261202-1 (Warblade proc fix 4ded70d27 Arms -74; hunter ranged haste and one elixir per stat, hunters -4 to -6%; Balance rework +42; Shank / Deadly Poison rogues +17 to +30; Seal of Command WF roll Ret +23; Decimation Demonology +24; Windfury Weapon off the totem Enhancement -26; Revelation hotfix Shadow -16.6). Specs whose code didn't change moved 0.5 or less, so no leak. The published ranking is stale until the re-sim (Arms 5th -> 10th, Ret 11th -> 7th, Shadow 16th -> 21st).
+- New (fairness-20261202-1, high): Destiny now beats Warblade of Caer Darrow by 38 on Arms (would be 7th), 47 on Arms dragonkin, 23 on Shock Ret, 25 on Sub Holy vs Undead; every Phase 0 list but Enhancement predates the Dec 1-2 proc fixes.
+- Resolved: fairness-20261126-2 (Arcane and Fury DW race gaps now noise). Still open: Revelation re-sim and Affliction enchant (20261201-1/-2), filler explosives (20261125-2), race picks for Demonology, MM, Fire, Balance Wrath.
+
+<details><summary>Previous §1 (2af970d74, 2026-11-26)</summary>
+
+Cross-spec table (master 2af970d74: Phase 0 prices round 2, every class's over-the-gold-line picks out and trinkets, weapons and ranged re-ranked; rogue lists re-ranked on the current sim; report re-sim and published DPS refresh (aeaae077c, db7482a0f, 31d2f59e8); client 1.60.1.71139; pass 63, 2026-11-26)
 
 Re-checked at 9c69e1c64 (pass 69, findings): the Revelation hotfix of 2026-11-25 (9c69e1c64: a channel's first tick spends the charge, area spells roll once per wave) cuts the channel casters that wear it, not yet republished (fairness-20261201-1): Shadow 861.7 -> 845.1 (16th -> 18th), Shadow/Holy 819.3 -> 803.8, Arcane 834.0 -> 826.0 (20th -> 21st), Affliction 945.1 -> 940.4. Every other build within 1.6 of published. On the new sim Mighty Intellect beats Revelation on Affliction by 2.2 (fairness-20261201-2). Table below not re-swept; baseline stays 2af970d74.
 
@@ -73,6 +134,8 @@ Top over bottom: 1.67x
 - Published against current: every build within 1.2 (31d2f59e8); the earlier lags are gone.
 - New (fairness-20261126-4, medium): Ret leaves out Darkmoon Card: Maelstrom as doubtful, against standards 42 and unlike Arms, Feral, Fury DW and Seal Fate Swords; +3.8 on Ret, +2.5 on Sub Holy (paired 20k).
 - Resolved: fairness-20261126-1 (rogue lists now on 6a5cacef8). The Shahram leak (fairness-20261126-3) no longer reaches any report request. Still open: explosives (fairness-20261125-2) and the race picks (Demonology, MM, Arcane, Fire, Balance).
+
+</details>
 
 <details><summary>Previous §1 (ab3fff700, 2026-11-26)</summary>
 

@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### results-20261202-1: 61 of 68 published DPS lag master after the Dec 1-2 fixes (Arms -7.5%, hunters -4 to -6%, Balance +5 to +10%)
+- severity: low (no sim error; every move traced to a commit, the report just needs the re-sim)
+- affects: warrior arms/fury, all hunters, druid balance/feral, rogues, paladins, warlock, enhancement, shadow priest
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: shared run (68, 20k, seed 1) vs published; paired 20k seed 1 on binaries before/after each commit, same request: 4ded70d27 (Warblade of Caer Darrow's frost hit no longer rolls Weaponmaster/Unbridled Wrath) Arms 1011.1 -> 942.8 (message says ~65); fix-fix-hunter merge (01cf2cc92 ranged haste counted once, 0ad046879 hawk) Lone Wolf 1134 -> 1079.5, MM 1081.8 -> 1042.6; 98574786e (one elixir per stat, Ferocity Agility) a further -7.6 Arms, -16 Lone Wolf, -14 MM, -10 Fury, -9 Mutilate, -14 Feral, -6.7 Ret; fix-fix-melee-items e59cadba3 (SoC rolls Windfury Totem) Ret +28, and the warrior/rogue branch (746cead3f Shank rolls WF, 325ca0a56 Deadly Poison) Mutilate +40; f53ec9230 (Decimation at any health, EV-0232) Demonology 866.9 -> 888.0, be5ece4a3 Blood Fury +3.4; c52117249 (Windfury Weapon no longer rolls the totem) Enhancement -19.6 (-2%); 8d1932fb5 Balance rework on the new presets 641.3 -> 780.4; Shadow -16.6 is 9c69e1c64 (pass 116). Final binary reproduces the shared run on all spot-checked builds.
+- proposed fix: full report re-sim and republish, then refresh metas and ref/results/req_summary.txt.
+- needs: orchestrator fix
+
 
 ## Resolved
 
