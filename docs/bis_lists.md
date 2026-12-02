@@ -401,7 +401,7 @@ can be filled in.
 - `enchant` on a pick is the enchant the set has on it, by its `id` in the slot's enchant list.
 - `conditional` (only with `-gear-rank-conditions`, and only on an item with a condition) says
   where the item would go on this list with its condition met, one line for each condition:
-  `{"label":"vs Orcs and Ogres","rank":2,"loss":-0.42,"bis":true}`. `label` is what the player
+  `{"label":"vs Orcs or Ogres","rank":2,"loss":-0.42,"bis":true}`. `label` is what the player
   reads, `rank` is its place on the list, `loss` is what it loses against the set with the
   condition met, and `bis` says it would be the pick then. See Conditional ranks. `vs 4 mobs` is the same
   for an item whose use gains on several mobs, see Uses against several mobs.

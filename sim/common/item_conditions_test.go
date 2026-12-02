@@ -17,7 +17,7 @@ func TestItemConditions(t *testing.T) {
 		id    int32
 		label string
 	}{
-		{common.BlackhandsBreadth, "vs Orcs and Ogres"},
+		{common.BlackhandsBreadth, "vs Orcs or Ogres"},
 		{common.BoltsChargedEyeball, "vs Dinosaurs"},
 		{common.ChainedEssenceOfEranikus, "vs Trolls"},
 		{common.GoldenBanana, "in forest or grassland"},
@@ -37,9 +37,8 @@ func TestItemConditions(t *testing.T) {
 		{common.GrileksCarver, "vs Dragonkin"},
 		// Forever's chances on hit that hit some creatures harder.
 		{common.WraithScythe, "vs Undead"},
-		{common.HeartOfWyrmthalak, "vs Orcs and Ogres"},
-		{common.AngerforgesBattleAxe, "vs Trolls"},
-		{common.AngerforgesBattleAxe, "vs Orcs and Ogres"},
+		{common.HeartOfWyrmthalak, "vs Orcs"},
+		{common.AngerforgesBattleAxe, "vs Trolls or Orcs"},
 		{common.Hedgecutter, "vs Plants"},
 		{common.LightcrestHammer, "vs Undead"},
 		{common.FlamebreakTalisman, "vs Elementals"},
@@ -58,7 +57,7 @@ func TestItemConditions(t *testing.T) {
 // A condition goes on every target of the encounter, and a met condition reads as met.
 func TestItemConditionApply(t *testing.T) {
 	encounter := &proto.Encounter{Targets: []*proto.Target{{}, {}}}
-	for _, c := range []core.ItemCondition{core.ConditionVsOrcsAndOgres, core.ConditionInSnow, core.MobTypeCondition(proto.MobType_MobTypeUndead)} {
+	for _, c := range []core.ItemCondition{core.ConditionVsOrcs, core.ConditionVsOrcsOrOgres, core.ConditionInSnow, core.MobTypeCondition(proto.MobType_MobTypeUndead)} {
 		if c.MetBy(encounter) {
 			t.Errorf("%s: met before Apply", c.Label)
 		}

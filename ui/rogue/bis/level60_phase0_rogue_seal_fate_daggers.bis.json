@@ -2143,7 +2143,7 @@
         "loss": 0.21,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
+            "label": "vs Orcs",
             "rank": 1,
             "loss": -30.53
           }
@@ -2158,7 +2158,7 @@
         "loss": 0.88,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
+            "label": "vs Orcs or Ogres",
             "rank": 1,
             "loss": -5.22,
             "bis": true
