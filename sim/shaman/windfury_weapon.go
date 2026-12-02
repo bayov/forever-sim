@@ -47,7 +47,12 @@ func (shaman *Shaman) newWindfuryImbueSpell(isMH bool) *core.Spell {
 		SpellSchool: core.SpellSchoolPhysical,
 		DefenseType: core.DefenseTypeMelee,
 		ProcMask:    procMask,
-		Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell,
+		// Under Forever the attacks roll no Windfury Totem. In the user's logs (bayov/wow-combat-logs)
+		// they rolled it at about a white swing's chance through Nov 16 (47 of 162 imbue procs on
+		// Nov 13, c7a99fa49; last in 111626_123605) and never from Nov 17 (111726_171435 onward: 0 of
+		// 1,174 imbue procs with the totem up, about 250 expected at the same logs' white swing rate),
+		// as in wowsims/forever's EV-0008 (0 of 13,207, logs of 2026-11-25 to 11-27).
+		Flags: core.SpellFlagMeleeMetrics | core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagNoWindfuryTotem,
 
 		DamageMultiplier: damageMultiplier,
 		ThreatMultiplier: 1,

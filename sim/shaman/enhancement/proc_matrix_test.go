@@ -118,12 +118,9 @@ func testImbueProcs(t *testing.T, level, weapon int32, imbue proto.WeaponImbue, 
 	if enh.WindfuryWeaponMH != nil {
 		// Its attacks only come right after a proc, inside the cooldown. We check that with
 		// the white hits and Stormstrikes, which always bring both attacks and never more.
-		// Under Forever they roll Windfury Totem when it is up (c7a99fa49).
-		var wfAttackProcs []string
-		if totem == proto.TotemWeaponBuff_TotemWeaponBuffWindfury {
-			wfAttackProcs = []string{windfuryTotem}
-		}
-		attacks = append(attacks, attack{"Windfury Weapon attack", enh.WindfuryWeaponMH, core.OutcomeHit, wfAttackProcs, windfuryWeapon})
+		// Under Forever they roll no Windfury Totem since Nov 17 (the user's logs, 0 of 1,174
+		// imbue procs, and wowsims/forever EV-0008; sim/shaman/windfury_weapon.go).
+		attacks = append(attacks, attack{"Windfury Weapon attack", enh.WindfuryWeaponMH, core.OutcomeHit, nil, windfuryWeapon})
 	}
 	sim, enh = weaponSim{level: level, weapon: &proto.ItemSpec{Id: weapon}, imbue: imbue, totem: totem, seconds: every * float64(rolls*len(attacks)+1)}.start()
 	sim.PrePull()
