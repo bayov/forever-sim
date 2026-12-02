@@ -439,6 +439,12 @@ can be filled in.
   item the check marks `out` (not before the raids) and copies `avail` and `note` onto the
   entries after the search. An `infeasible` item is never a pick, but it is still ranked, so
   its `loss` can be negative (see Items we rank but never pick).
+- An item we already have is never `infeasible` or `doubtful` (user, 2026-12-02), so it can be
+  a pick. `tools/rotopt/owned_items.py --write` reads what each of our characters holds (bags,
+  bank, mail, worn) from BayovCore's saved variables and gives each item in
+  `phase0_content.json` the classes that hold it, `"owned": {"shaman": "2026-12-02"}`. On a list
+  of that class `bis_phase0.sh` drops the item's `avail`, never makes it a no-pick, and adds
+  "owned Dec 2" to its note. Then rank the slots it's in again.
 
 ## Regenerating
 

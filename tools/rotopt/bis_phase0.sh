@@ -161,6 +161,8 @@
 # negative loss. Only the "bis" flag marks the picks (user, 2026-11-20).
 # An item that needs Exalted and also isn't known to be open yet (the Defilers' rewards) is
 # "infeasible", not "doubtful".
+# An item we already have is neither (user, 2026-12-02): on a list of the class that holds it,
+# it's open, so it can be a pick (owned_items.py, see nopick_of below).
 #
 # What it lets in anyway: the items phase0_content.json marks "include", whatever -gear-phase
 # and -gear-no-raids say (-gear-include). Our item data takes its phases from Classic, where
@@ -379,6 +381,18 @@ include="$(jq -r '[to_entries[] | select(.value.include) | .key] | join(",")' "$
 # writes each item's goldPerDps into the content check from our auction house scans, one number
 # per spec's list ({"mage_fire": 160}, since an item adds different DPS on each), and should run
 # again after a rerun moves the picks. nopick_of gives a spec's no-pick items.
+#
+# An item we already have is never a no-pick, and never infeasible or doubtful on the list (user,
+# 2026-12-02). Don Julio's Band needs Frostwolf Exalted, but the shaman wears it.
+# tools/rotopt/owned_items.py --write reads what each of our characters holds from BayovCore's
+# saved variables, and marks each item in the content check with the classes that hold it
+# ("owned": {"shaman": "2026-12-02"}). On a list of that class (class_of) the item is open, and
+# "owned Dec 2" joins its note.
+#
+# The class of a spec, as the content check's owned field has it ("shaman").
+class_of() {
+	jq -r '.raid.parties[0].players[0].class | ltrimstr("Class") | ascii_downcase' "$(req_file "$1")"
+}
 max_gpd="${MAX_GOLD_PER_DPS:-30}"
 # A tank or healer list's line is in its score (2026-11-25): 30g per DPS on a build near 1000 DPS
 # is about 3000g per 1% of DPS, so an item over MAX_GOLD_PER_PCT (3000) for each 1% of the spec's
@@ -391,8 +405,9 @@ nopick_of() {
 	if [ -n "$(field "$1" bench)" ]; then
 		max="$(jq -n --argjson g "$max_gold_per_pct" --argjson r "$(field "$1" scoreRef)" '$g * 100 / $r')"
 	fi
-	jq -r --arg s "$1" --argjson max "$max" '[to_entries[] | select(.value.avail == "infeasible"
-		or ((.value.goldPerDps | if type == "object" then .[$s] else null end) // 0) > $max) | .key] | join(",")' "$content"
+	jq -r --arg s "$1" --arg cls "$(class_of "$1")" --argjson max "$max" '[to_entries[]
+		| select((.value.owned // {} | has($cls) | not) and (.value.avail == "infeasible"
+		or ((.value.goldPerDps | if type == "object" then .[$s] else null end) // 0) > $max)) | .key] | join(",")' "$content"
 }
 nopick="$(nopick_of "$(echo "$spec" | cut -d, -f1)")"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
@@ -546,7 +561,8 @@ if [ -n "$EFFECTS_ONLY" ]; then
 fi
 
 # The content check's status on every entry. An item over the gold line is infeasible, and
-# its note says what a DPS (a tank or healer: a score unit) costs on it.
+# its note says what a DPS (a tank or healer: a score unit) costs on it. An item the spec's class
+# holds has no avail, and its note says since when we have it.
 #
 # An "out" item never joins the pool, but a SLOTS run copies the other lists from FROM as they
 # were, so an item that went out since stays on them. We drop it there. A pick that went out
@@ -567,12 +583,16 @@ if [ -n "$bench" ]; then
 	list_max="$(jq -n --argjson g "$max_gold_per_pct" --argjson r "$(field "$spec1" scoreRef)" '$g * 100 / $r')"
 	unit="point of score"
 fi
-jq --slurpfile content "$content" --argjson max "$list_max" --arg spec "$spec1" --arg unit "$unit" '.slots |= map_values(map(
+jq --slurpfile content "$content" --argjson max "$list_max" --arg spec "$spec1" --arg unit "$unit" \
+	--arg cls "$(class_of "$spec1")" '.slots |= map_values(map(
 	. as $e | ($content[0][$e.id | tostring] // {}) as $c
 	| ($c.goldPerDps | if type == "object" then .[$spec] else null end) as $gpd
 	| (($gpd // 0) > $max) as $costly
-	| ([$c.note // empty] + (if $gpd then ["\($gpd | round)g per \($unit)"] else [] end) | join(" · ")) as $note
-	| $e + (if $c.avail then {avail: $c.avail} elif $costly then {avail: "infeasible"} else {} end)
+	| (($c.owned // {})[$cls]) as $owned
+	| ([$c.note // empty] + (if $gpd then ["\($gpd | round)g per \($unit)"] else [] end)
+		+ (if $owned then ["owned \($owned | strptime("%Y-%m-%d") | strftime("%b %-d"))"] else [] end)
+		| join(" · ")) as $note
+	| del($e.avail) + (if $owned then {} elif $c.avail then {avail: $c.avail} elif $costly then {avail: "infeasible"} else {} end)
 		+ (if $note != "" then {note: $note} else {} end)))' \
 	"$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
