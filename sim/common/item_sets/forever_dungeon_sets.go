@@ -61,18 +61,27 @@ func foreverCastRolls(spell *core.Spell) bool {
 	return spell.Cost != nil && spell.Cost.BaseCost > 0
 }
 
+// foreverSpellPowerCastRolls says whether a cast rolls Crusader's Wrath or The Furious Storm: the casts
+// foreverCastRolls takes, but no spell whose client row marks it an ability (SpellFlagAbility,
+// Attributes[0] 0x10). Templar's Bulwark costs mana and rolls nothing: 0 of 1,031 casts, where 1 a
+// minute gives about 26 (EV-0144, the one mana cast the wearers make that the attribute marks; user
+// ruling 2026-12-01).
+func foreverSpellPowerCastRolls(spell *core.Spell) bool {
+	return foreverCastRolls(spell) && !spell.Flags.Matches(core.SpellFlagAbility)
+}
+
 // foreverCastTimePPMChance is a rate's chance on a cast that took castTime, priced on at least the
 // global cooldown's 1.5 sec, so an instant rolls 2.5% at 1 a minute and a 3 sec cast 5% (EV-0144).
 func foreverCastTimePPMChance(ppm float64, castTime time.Duration) float64 {
 	return ppm * max(castTime, core.GCDDefault).Seconds() / 60
 }
 
-// foreverOnCast calls handler on each cast foreverCastRolls takes, at chance(cast time).
-func foreverOnCast(c *core.Character, label string, chance func(castTime time.Duration) float64, handler func(sim *core.Simulation)) {
+// foreverOnCast calls handler on each cast rolls takes, at chance(cast time).
+func foreverOnCast(c *core.Character, label string, rolls func(*core.Spell) bool, chance func(castTime time.Duration) float64, handler func(sim *core.Simulation)) {
 	core.MakePermanent(c.RegisterAura(core.Aura{
 		Label: label,
 		OnCastComplete: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell) {
-			if spell.Flags.Matches(core.SpellFlagNoProcs) || !foreverCastRolls(spell) {
+			if spell.Flags.Matches(core.SpellFlagNoProcs) || !rolls(spell) {
 				return
 			}
 			if sim.Proc(chance(spell.CurCast.CastTime), label) {
@@ -93,7 +102,7 @@ func foreverSpellCastMana(procID int32, manaID int32, name string) core.ApplyEff
 			return
 		}
 		manaMetrics := c.NewManaMetrics(core.ActionID{SpellID: manaID})
-		foreverOnCast(c, name, func(time.Duration) float64 { return 0.05 }, func(sim *core.Simulation) {
+		foreverOnCast(c, name, foreverCastRolls, func(time.Duration) float64 { return 0.05 }, func(sim *core.Simulation) {
 			c.AddMana(sim, 200, manaMetrics)
 		})
 	}
@@ -109,7 +118,7 @@ func foreverNaturesBounty(name string) core.ApplyEffect {
 		c := agent.GetCharacter()
 		if c.HasManaBar() {
 			manaMetrics := c.NewManaMetrics(core.ActionID{SpellID: 27782})
-			foreverOnCast(c, name+" (Mana)", func(castTime time.Duration) float64 {
+			foreverOnCast(c, name+" (Mana)", foreverCastRolls, func(castTime time.Duration) float64 {
 				return foreverCastTimePPMChance(naturesBountyPPM, castTime)
 			}, func(sim *core.Simulation) {
 				c.AddMana(sim, 200, manaMetrics)
@@ -159,8 +168,8 @@ func foreverNaturesBounty(name string) core.ApplyEffect {
 // The 5-piece procs of Lightforge (450625, Crusader's Wrath 27499) and The Elements (450626, The
 // Furious Storm 27775): +65 spell damage and healing for 10 sec, on melee swings and magic spell
 // casts (proc flags 0x14004). The rows state 100% and no rate, so the server sets one: EV-0144
-// measured it as procs per minute on landed white swings and on the casts foreverCastRolls takes,
-// priced on their cast time. A Windfury Totem hit rolls neither (EV-0144: a swing with one beside
+// measured it as procs per minute on landed white swings and on the casts foreverSpellPowerCastRolls
+// takes (no ability-marked spell such as Templar's Bulwark), priced on their cast time. A Windfury Totem hit rolls neither (EV-0144: a swing with one beside
 // it reads 0.89 a minute of Crusader's Wrath on the swing alone, 176 of 4,405, where a rolling hit
 // would double it), nor does a seal's strike, a melee special. Soulforge's 4-piece (set 1673) uses
 // the Lightforge row too. Two sets that proc the same buff share it, since 4 + 4 pieces fit.
@@ -186,7 +195,7 @@ func ForeverSpellPowerProc(procID int32, buffID int32, buffName string, ppm floa
 				buff.Activate(sim)
 			},
 		})
-		foreverOnCast(c, buffName+" (Spell)", func(castTime time.Duration) float64 {
+		foreverOnCast(c, buffName+" (Spell)", foreverSpellPowerCastRolls, func(castTime time.Duration) float64 {
 			return foreverCastTimePPMChance(ppm, castTime)
 		}, func(sim *core.Simulation) {
 			buff.Activate(sim)

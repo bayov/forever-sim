@@ -209,6 +209,10 @@ The rules every class follows so the specs' Level 60 numbers compare fairly. New
    - Windfury Totem has a 100 ms cooldown between procs, as Forever's game data and wowsims/forever have it (standard 17, `wf_totem_icd`; user ruling 2026-10-30).
    - Extra attacks leave the main-hand swing timer alone, as wowsims/forever has it, where Classic restarts it (`extra_attack_swing`; user ruling 2026-10-30, to verify with a log).
    - Eviscerate adds 4% of attack power a combo point, wowsims/forever's in-game estimate, where Era has 3% (`evisc_ap`; user ruling 2026-10-30, to verify in game).
+44. Rules taken from wowsims/forever on the user's rulings of 2026-12-01 (sweep of 2026-12-01):
+   - The client's Suppress Caster Procs bit (SpellMisc Attributes[3] 0x10000) is honoured on every spell the sim registers under a client spell ID, read from the client's rows (`tools/gen_client_spell_attributes.py` → `sim/core/client_spell_attributes_auto_gen.go`, build 1.60.1.71139+hf), not flagged by hand: RegisterSpell sets `SpellFlagNoProcs` under Forever, so its casts start no ProcTrigger and its hits and ticks reach none of the caster's dealt listeners. As wowsims/forever (`resolve_spell.go` rowFlags), only on a row with an effect that acts itself, not only a dummy, a script or a cast of another spell. Volley keeps its hand flag (Blizzard's hotfix of 2026-11-11). Regenerate the list when the client patches.
+   - The client's ability attribute (SpellMisc Attributes[0] 0x10) gives `SpellFlagAbility`, read the same way. Crusader's Wrath and The Furious Storm skip casts so marked: Templar's Bulwark costs mana and rolls none (EV-0144: 0 of 1,031).
+   - The Chief's Enforcer procs at 1 PPM, wowsims/forever's EV-0136 (1.01 [0.92, 1.11], 422 procs, 7 wearers), over the 1.14 of the user's Nov 10 log (69 procs).
 
 ## Rotations
 

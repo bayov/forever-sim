@@ -165,6 +165,17 @@ report what the client says, so they rank with it when they show client data. Th
 - **Refresh:** each new client build. **Behind when:** `stale.py` compares the meta build with
   the newest client build.
 
+### Spell attributes the sim reads: SpellMisc
+
+- **What:** the spells whose client row has Suppress Caster Procs (Attributes[3] 0x10000, on a
+  row with an effect that acts itself) or the ability attribute (Attributes[0] 0x10). Under
+  Forever, RegisterSpell gives a spell of such an ID `SpellFlagNoProcs` or `SpellFlagAbility`
+  (`sim/core/client_spell_attributes.go`; user rulings 2026-12-01, standard 44).
+- **Generator:** `python3 -I tools/gen_client_spell_attributes.py [build]` reads SpellMisc and
+  SpellEffect through `wago.py` into `sim/core/client_spell_attributes_auto_gen.go`, which names
+  the build (default 1.60.1.71139+hf).
+- **Refresh:** each new client build or hotfix push that touches spell attributes.
+
 ### Client gametables and cmangos
 
 - **What:** crit per agility and intellect, base mana, the regen ratios, player base stats

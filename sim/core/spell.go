@@ -240,6 +240,12 @@ func (unit *Unit) RegisterSpell(config SpellConfig) *Spell {
 
 	unit.applyDownrank(&config)
 
+	// The client's Suppress Caster Procs and ability attributes, read from its rows
+	// (client_spell_attributes.go; user ruling 2026-12-01).
+	if unit.Env != nil && unit.Env.IsForever() {
+		config.Flags |= clientSpellFlags(config.ActionID.SpellID)
+	}
+
 	// Default CastSlot to mainhand
 	if config.CastType == proto.CastType_CastTypeUnknown {
 		config.CastType = proto.CastType_CastTypeMainHand

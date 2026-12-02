@@ -104,6 +104,7 @@ func TestForeverWeaponProcRates(t *testing.T) {
 		{"Shimmering Platinum Warhammer (EV-0177)", common.ShimmeringPlatinumWarhammer, 2.05, 0, nil},
 		{"Iceblade Hacker (EV-0136)", common.IcebladeHacker, 2, 0, []int32{1298414}},
 		{"Heart of Wyrmthalak (EV-0133)", common.HeartOfWyrmthalak, 1.95, 0.4, nil},
+		{"The Chief's Enforcer (EV-0136, user ruling 2026-12-01)", common.TheChiefsEnforcer, 1, 0, nil},
 		// Weapons the sim had no effect for (forever_item_procs_ev.go).
 		{"Ripsaw (EV-0022)", 9478, 2, 0, nil},
 		{"Sword of Dismemberment (EV-0024)", 287005, 0.6, 0, nil},
