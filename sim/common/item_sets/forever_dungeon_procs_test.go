@@ -55,6 +55,27 @@ func TestForeverCastRolls(t *testing.T) {
 	}
 }
 
+// EV-0144: Crusader's Wrath and The Furious Storm roll on the casts foreverCastRolls takes, except a
+// spell the client marks an ability: Templar's Bulwark costs mana and rolls nothing (0 of 1,031).
+func TestForeverSpellPowerCastRolls(t *testing.T) {
+	cost := &core.SpellCost{BaseCost: 50}
+	bulwark := &core.Spell{ProcMask: core.ProcMaskEmpty, Cost: cost, Flags: core.SpellFlagAbility}
+	if !foreverCastRolls(bulwark) {
+		t.Errorf("Templar's Bulwark should still be a cast foreverCastRolls takes")
+	}
+	if foreverSpellPowerCastRolls(bulwark) {
+		t.Errorf("Templar's Bulwark rolls Crusader's Wrath")
+	}
+	for _, spell := range []*core.Spell{
+		{ProcMask: core.ProcMaskSpellDamage},
+		{ProcMask: core.ProcMaskEmpty, Cost: cost},
+	} {
+		if !foreverSpellPowerCastRolls(spell) {
+			t.Errorf("%v with cost %v doesn't roll Crusader's Wrath", spell.ProcMask, spell.Cost)
+		}
+	}
+}
+
 // EV-0167 and EV-0168: the Forever Scholomance 3-piece procs fire at the chance per landed hit
 // wowsims/forever read off Warcraft Logs; Windfury Weapon's hits roll Bloodmail's bleed.
 func TestForeverScholomanceSetChances(t *testing.T) {
