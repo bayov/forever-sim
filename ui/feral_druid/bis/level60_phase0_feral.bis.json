@@ -2116,14 +2116,14 @@
         "conditional": [
           {
             "label": "vs Trolls",
-            "rank": 2,
-            "loss": 0,
+            "rank": 1,
+            "loss": -17.3,
             "bis": true
           },
           {
             "label": "vs 4 mobs",
-            "rank": 2,
-            "loss": 0,
+            "rank": 1,
+            "loss": -52.3,
             "bis": true
           }
         ],

@@ -399,8 +399,18 @@ func (s *searcher) rankBis(path string, pool [][]gearOption, best []*proto.ItemS
 				fmt.Println()
 			}
 		}
+		s.lastBis = &bisWrite{path, base, slots, enchants, from}
 		return s.writeBis(path, base, slots, enchants, from)
 	}
+}
+
+// What writeBis took, to write the list again.
+type bisWrite struct {
+	path     string
+	base     result
+	slots    []bisSlot
+	enchants []bisEnchantSlot
+	from     *rankFrom
 }
 
 // How many times rankBis ranks the slots at most: the first ranking and two more after picks

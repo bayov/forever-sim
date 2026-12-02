@@ -59,6 +59,9 @@ type searcher struct {
 	// saveValues asks each run for every iteration's DPS, so gainNoise can pair two results.
 	// The BiS ranking turns it on (rankGear).
 	saveValues bool
+	// lastBis is the BiS list rankBis wrote, so writeEffects can rank its picks' conditions
+	// with the effect values and write it again (pickGains).
+	lastBis *bisWrite
 	// labeledRands gives each kind of roll its own random source (SimOptions.use_labeled_rands),
 	// so a proc in one run doesn't shift every roll after it. The effects pass turns it on, see
 	// writeEffects.
