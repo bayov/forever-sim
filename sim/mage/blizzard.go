@@ -61,7 +61,9 @@ func (mage *Mage) newBlizzardSpellConfig(rank int) core.SpellConfig {
 			Flags:    SpellFlagMage | core.SpellFlagNoLogs | SpellFlagChillSpell,
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				auras.Get(target).Activate(sim)
-				mage.procFingersOfFrost(sim, spell)
+				if !sim.IsForever() {
+					mage.procFingersOfFrost(sim, spell)
+				}
 			},
 		})
 	}
@@ -106,6 +108,13 @@ func (mage *Mage) newBlizzardSpellConfig(rank int) core.SpellConfig {
 					if improvedBlizzardProcApplication != nil {
 						improvedBlizzardProcApplication.Cast(sim, aoeTarget)
 					}
+				}
+				// Under Forever the chill rolls Fingers of Frost once a wave, however many targets it
+				// strikes: Blizzard's "WoW Forever Hotfixes - December 1, 2026" (t/2403040), "Fingers of
+				// Frost no longer rolls 1 time for every target struck by an Area of Effect. It now rolls
+				// 1 time per wave of Blizzard."
+				if improvedBlizzardProcApplication != nil && sim.IsForever() && len(sim.Encounter.ActiveTargetUnits) > 0 {
+					mage.procFingersOfFrost(sim, improvedBlizzardProcApplication)
 				}
 			},
 		},

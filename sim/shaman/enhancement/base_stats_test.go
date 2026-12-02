@@ -35,9 +35,11 @@ func TestOrcShamanBaseStats(t *testing.T) {
 		meleeCrit, spellCrit, dodge float64
 	}
 	cases := []expected{
-		{1, 24, 17, 23, 18, 25, 77, 45, 30, 34, 4.504, 4.617, 4.504},
-		{30, 51, 30, 52, 44, 56, 675, 1045, 142, 60, 4.304, 3.864, 4.304},
-		{60, 91, 49, 97, 84, 103, 2070, 2500, 282, 98, 4.189, 3.720, 4.189},
+		// Health takes 15 a Stamina point above 20 since Blizzard's hotfixes of 2026-12-01 (was 10):
+		// the sheets' 77, 675 and 2070 plus 5 for each point above 20.
+		{1, 24, 17, 23, 18, 25, 77 + 3*5, 45, 30, 34, 4.504, 4.617, 4.504},
+		{30, 51, 30, 52, 44, 56, 675 + 32*5, 1045, 142, 60, 4.304, 3.864, 4.304},
+		{60, 91, 49, 97, 84, 103, 2070 + 77*5, 2500, 282, 98, 4.189, 3.720, 4.189},
 	}
 
 	for _, want := range cases {
@@ -136,7 +138,9 @@ func TestOrcShamanAttributeRates(t *testing.T) {
 	check("Spirit", got[stats.Spirit], 83, 0)
 	check("attack power", got[stats.AttackPower], 40+212, 0)
 	check("armor", got[stats.Armor], 86, 0)
-	check("health", got[stats.Health], 335+880, 0)
+	// 880 health from Stamina on the beta, 15 instead of 10 a point above 20 since Blizzard's
+	// hotfixes of 2026-12-01: 86 × 5 more.
+	check("health", got[stats.Health], 335+880+86*5, 0)
 	check("mana", got[stats.Mana], 665+1775, 0)
 	check("melee crit", got[stats.MeleeCrit]/core.CritRatingPerCritChance, 5.43+savageCrit, 0.005)
 	check("dodge", got[stats.Dodge]/core.DodgeRatingPerDodgeChance, 5.43, 0.005)
@@ -151,7 +155,7 @@ func TestOrcShamanAttributeRates(t *testing.T) {
 // Toughness gives 2% more Stamina a point and drops the fraction, so 5/5 turns 52 Stamina
 // into 57. Improved Reincarnation gives 2% more max health a point, Stamina's part included.
 // Both are the Forever client's values (shaman_audit.md 6.6). Base health is 335, the first
-// 20 Stamina give 1 health each and the rest 10.
+// 20 Stamina give 1 health each and the rest 15 (10 until Blizzard's hotfixes of 2026-12-01).
 func TestOrcShamanHealthTalents(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -159,10 +163,10 @@ func TestOrcShamanHealthTalents(t *testing.T) {
 		stamina float64
 		health  float64
 	}{
-		{"no talents", "", 52, 675},
-		{"Toughness 5/5", "-0000000005", 57, 725},
-		{"Improved Reincarnation 2/2", "--000002", 52, 675 * 1.04},
-		{"both", "-0000000005-000002", 57, 725 * 1.04},
+		{"no talents", "", 52, 835},
+		{"Toughness 5/5", "-0000000005", 57, 910},
+		{"Improved Reincarnation 2/2", "--000002", 52, 835 * 1.04},
+		{"both", "-0000000005-000002", 57, 910 * 1.04},
 	}
 	for _, c := range cases {
 		_, enh := newShamanSim(newOrcShaman(30, c.talents, &proto.EnhancementShaman_Options{}), &proto.Debuffs{}, 10)

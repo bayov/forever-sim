@@ -390,6 +390,11 @@ func newLevelingSession(env *Environment, encounterProto *proto.Encounter) *leve
 	session.food = bestRestorer(levelingFood, session.level)
 	session.drink = bestRestorer(levelingWater, session.level)
 	session.bandage = bestRestorer(levelingBandages, session.level)
+	if env.IsForever() {
+		session.food = foreverRestorer(session.food, 5*time.Second)
+		session.drink = foreverRestorer(session.drink, 5*time.Second)
+		session.bandage = foreverRestorer(session.bandage, time.Second)
+	}
 
 	c := session.character
 	session.healthMetrics = c.NewHealthMetrics(ActionID{SpellID: 20577, Tag: 1}) // Health regen out of combat.

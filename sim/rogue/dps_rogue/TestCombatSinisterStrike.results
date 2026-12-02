@@ -35,7 +35,7 @@ character_stats_results: {
   final_stats: 32.572
   final_stats: 11.28
   final_stats: 0
-  final_stats: 5053
+  final_stats: 6808
   final_stats: 45
   final_stats: 68
   final_stats: 68
@@ -575,43 +575,43 @@ dps_results: {
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Settings-Undead-combat_sinister_strike_prebis-No Poisons-combat_sinister_strike-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 225.71467
-  tps: 160.2592
+  dps: 227.95867
+  tps: 161.85244
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Settings-Undead-combat_sinister_strike_prebis-No Poisons-combat_sinister_strike-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 198.27217
-  tps: 140.76994
+  dps: 200.51617
+  tps: 142.36318
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Settings-Undead-combat_sinister_strike_prebis-No Poisons-combat_sinister_strike-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 276.90417
-  tps: 196.59326
+  dps: 280.0575
+  tps: 198.83213
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Settings-Undead-combat_sinister_strike_prebis-No Poisons-combat_sinister_strike-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 148.22233
-  tps: 105.23855
+  dps: 149.362
+  tps: 106.04875
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Settings-Undead-combat_sinister_strike_prebis-No Poisons-combat_sinister_strike-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 130.75017
-  tps: 92.83154
+  dps: 131.891
+  tps: 93.64174
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Settings-Undead-combat_sinister_strike_prebis-No Poisons-combat_sinister_strike-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 185.57583
-  tps: 131.75843
+  dps: 187.17917
+  tps: 132.89695
  }
 }
 dps_results: {

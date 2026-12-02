@@ -35,7 +35,7 @@ character_stats_results: {
   final_stats: 15.15
   final_stats: 5
   final_stats: 0
-  final_stats: 5589
+  final_stats: 7529
   final_stats: 27
   final_stats: 70
   final_stats: 60
@@ -981,85 +981,85 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 144.688
-  tps: 142.48241
+  dps: 146.30083
+  tps: 143.77241
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 54.92467
-  tps: 54.40432
+  dps: 55.63383
+  tps: 54.97192
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 110.15
-  tps: 109.11236
+  dps: 111.52167
+  tps: 110.20886
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 72.58933
-  tps: 78.71698
+  dps: 73.19283
+  tps: 79.19998
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 30.37933
-  tps: 39.14349
+  dps: 30.68583
+  tps: 39.38849
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 64.27583
-  tps: 74.85962
+  dps: 64.93
+  tps: 75.38462
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 144.688
-  tps: 142.48241
+  dps: 146.30083
+  tps: 143.77241
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 54.92467
-  tps: 54.40432
+  dps: 55.63383
+  tps: 54.97192
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 116.51083
-  tps: 115.2034
+  dps: 117.88167
+  tps: 116.2999
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 72.9615
-  tps: 79.08637
+  dps: 73.565
+  tps: 79.56937
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 30.37933
-  tps: 39.14349
+  dps: 30.68583
+  tps: 39.38849
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 71.90083
-  tps: 82.35564
+  dps: 72.55583
+  tps: 82.88064
  }
 }
 dps_results: {

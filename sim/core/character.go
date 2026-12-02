@@ -389,6 +389,19 @@ func (character *Character) addUniversalStatDependencies() {
 	character.AddStat(stats.Block, 5*BlockRatingPerBlockChance)
 }
 
+// Under Forever each point of Stamina above 20 gives a player 15 health (was 10): Blizzard's
+// "WoW Forever Hotfixes - December 1, 2026" (t/2403040), "Stamina now provides 15 health per point
+// (was 10 health per point) of Stamina above 20 points of Stamina." The note names players, so a
+// pet keeps addUniversalStatDependencies' 10 (it never comes through here). On top of those 10, so
+// the first 20 Stamina still give 1 health each: 20 - 15*20 in all.
+const ForeverHealthPerStamina = 15.0
+
+func (character *Character) addForeverStaminaHealth() {
+	extra := ForeverHealthPerStamina - 10
+	character.AddStat(stats.Health, -extra*20)
+	character.AddStatDependency(stats.Stamina, stats.Health, extra)
+}
+
 func (character *Character) applyWeaponSkills() {
 	for _, item := range character.Equipment {
 		character.PseudoStats.AxesSkill += item.WeaponSkills[int32(proto.WeaponSkill_WeaponSkillAxes)]
@@ -420,6 +433,9 @@ func (character *Character) applyAllEffects(agent Agent, raidBuffs *proto.RaidBu
 		}
 	}
 
+	if character.Env.IsForever() {
+		character.addForeverStaminaHealth()
+	}
 	applyRaceEffects(agent)
 	character.applyBuildPhaseAuras(CharacterBuildPhaseBase)
 	playerStats.BaseStats = measureStats()

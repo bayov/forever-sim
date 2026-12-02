@@ -74,7 +74,8 @@ func TestOrcShamanStatMultipliers(t *testing.T) {
 	check("Stamina with Kings", character.GetStat(stats.Stamina), 116)
 	check("Spirit with Kings", character.GetStat(stats.Spirit), 91)
 	check("attack power with Kings", character.GetStat(stats.AttackPower), 272)
-	check("health with Kings", character.MaxHealth(), 1315)
+	// 15 health a Stamina point above 20 since Blizzard's hotfixes of 2026-12-01: 96 × 5 more.
+	check("health with Kings", character.MaxHealth(), 1315+96*5)
 	check("mana regen with Kings", character.ManaRegenPerSecondWhileNotCasting(), 17.625)
 	// The beta reading is from client 70338 (savageCrit: no Orc crit racial since 2026-10-26).
 	if crit := character.GetStat(stats.MeleeCrit) / core.CritRatingPerCritChance; math.Abs(crit-(1.7+47*0.0868+savageCrit)) > 0.005 {

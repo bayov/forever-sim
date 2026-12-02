@@ -35,7 +35,7 @@ character_stats_results: {
   final_stats: 10.8706
   final_stats: 5
   final_stats: 0
-  final_stats: 3841
+  final_stats: 5061
   final_stats: 27
   final_stats: 60
   final_stats: 60
@@ -393,43 +393,43 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 50.17217
-  tps: 53.79705
+  dps: 50.75383
+  tps: 54.37892
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongSingleTarget"
  value: {
-  dps: 32.494
-  tps: 36.12066
+  dps: 33.06533
+  tps: 36.69232
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-ShortSingleTarget"
  value: {
-  dps: 63.83833
-  tps: 72.54331
+  dps: 64.655
+  tps: 73.35997
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-NoBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 32.1635
-  tps: 34.25729
+  dps: 32.34167
+  tps: 34.43617
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-NoBuffs-P5-Consumes-LongSingleTarget"
  value: {
-  dps: 17.64633
-  tps: 19.73951
+  dps: 17.821
+  tps: 19.91501
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-NoBuffs-P5-Consumes-ShortSingleTarget"
  value: {
-  dps: 31.09
-  tps: 36.19766
+  dps: 31.3575
+  tps: 36.46766
  }
 }
 dps_results: {

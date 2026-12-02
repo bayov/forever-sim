@@ -194,6 +194,7 @@ func main() {
 	AttachFactionInformation(db, wagoItems)
 	AttachItemSetIDs(db, wagoItems)
 	AttachClassLimits(db, wagoItems)
+	ApplyForeverClassLimitHotfixes(db)
 	AttachWandSchools(db, wagoItems)
 	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir))
 
@@ -422,6 +423,26 @@ func AttachClassLimits(db *database.WowDatabase, wagoItems map[int32]database.Wa
 			item.ClassAllowlist = wagoItem.ClassAllowlist()
 		}
 	}
+}
+
+// ApplyForeverClassLimitHotfixes sets the class limits Blizzard's server hotfixes changed after
+// Wowhead and the client read them. An empty list opens the item to every class.
+func ApplyForeverClassLimitHotfixes(db *database.WowDatabase) {
+	for id, classes := range foreverClassLimitHotfixes {
+		if item, ok := db.Items[id]; ok {
+			item.ClassAllowlist = classes
+		}
+	}
+}
+
+// Blizzard's "WoW Forever Hotfixes - December 1, 2026" (t/2403040), Items.
+var foreverClassLimitHotfixes = map[int32][]proto.Class{
+	// "Don Rodrigo's Band is no longer class restricted." (server push 114407: AllowableClass
+	// -1136 -> -1; the client's ItemSparse still has the old mask at 1.60.1.71139.)
+	21563: nil,
+	// "The Magician's Cord purchased with Undermine Reals is now available to priests and
+	// warlocks." Wowhead's Forever listing has it for mages only (classes 128).
+	272393: {proto.Class_ClassMage, proto.Class_ClassPriest, proto.Class_ClassWarlock},
 }
 
 // AttachWandSchools gives each wand its damage school from ItemSparse's DamageType: the
