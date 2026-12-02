@@ -2096,13 +2096,13 @@
           {
             "label": "vs Trolls",
             "rank": 1,
-            "loss": 0,
+            "loss": -22.6,
             "bis": true
           },
           {
             "label": "vs 4 mobs",
             "rank": 1,
-            "loss": 0,
+            "loss": -68.0,
             "bis": true
           }
         ],
@@ -2120,9 +2120,9 @@
         "bis": true,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
-            "rank": 2,
-            "loss": 0,
+            "label": "vs Orcs or Ogres",
+            "rank": 1,
+            "loss": -11.5,
             "bis": true
           }
         ],
@@ -2139,7 +2139,7 @@
         "loss": 5.44,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
+            "label": "vs Orcs",
             "rank": 1,
             "loss": -26.36,
             "bis": true

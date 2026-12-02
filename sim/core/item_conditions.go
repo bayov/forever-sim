@@ -24,12 +24,22 @@ type ItemCondition struct {
 	MobType   proto.MobType
 	MobFamily proto.MobFamily
 	Terrain   proto.OutdoorTerrain
+
+	// OrMobFamily is a second family the effect counts the same as MobFamily, like the Ogres of
+	// Blackhand's Breadth. The label names both with "or" ("vs Orcs or Ogres"), so BayovCore's
+	// Auto Swap reads it as two single-family conditions joined with "or".
+	//
+	// We rank the item against MobFamily only, since the effect is the same on both.
+	OrMobFamily proto.MobFamily
 }
 
-// The conditions the items share. An item that counts two families or terrains alike (Blackhand's
-// Breadth doubles on Orcs and Ogres) uses one of them, since the effect is the same on both.
+// The conditions the items share. Each family has its own condition, since most items count only
+// one ("vs Orcs"). An item that counts two families alike (Blackhand's Breadth doubles on Orcs and
+// on Ogres) uses one condition that names both with "or", so the list shows it once.
 var (
-	ConditionVsOrcsAndOgres      = ItemCondition{Label: "vs Orcs and Ogres", MobFamily: proto.MobFamily_MobFamilyOrc}
+	ConditionVsOrcs              = ItemCondition{Label: "vs Orcs", MobFamily: proto.MobFamily_MobFamilyOrc}
+	ConditionVsOrcsOrOgres       = ItemCondition{Label: "vs Orcs or Ogres", MobFamily: proto.MobFamily_MobFamilyOrc, OrMobFamily: proto.MobFamily_MobFamilyOgre}
+	ConditionVsTrollsOrOrcs      = ItemCondition{Label: "vs Trolls or Orcs", MobFamily: proto.MobFamily_MobFamilyTroll, OrMobFamily: proto.MobFamily_MobFamilyOrc}
 	ConditionVsTrolls            = ItemCondition{Label: "vs Trolls", MobFamily: proto.MobFamily_MobFamilyTroll}
 	ConditionVsDinosaurs         = ItemCondition{Label: "vs Dinosaurs", MobFamily: proto.MobFamily_MobFamilyDinosaur}
 	ConditionInForestOrGrassland = ItemCondition{Label: "in forest or grassland", Terrain: proto.OutdoorTerrain_OutdoorTerrainForest}
@@ -105,7 +115,8 @@ func (c ItemCondition) MetBy(encounter *proto.Encounter) bool {
 		if c.MobType != proto.MobType_MobTypeUnknown && target.MobType != c.MobType {
 			return false
 		}
-		if c.MobFamily != proto.MobFamily_MobFamilyUnknown && target.MobFamily != c.MobFamily {
+		if c.MobFamily != proto.MobFamily_MobFamilyUnknown && target.MobFamily != c.MobFamily &&
+			(c.OrMobFamily == proto.MobFamily_MobFamilyUnknown || target.MobFamily != c.OrMobFamily) {
 			return false
 		}
 	}

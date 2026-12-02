@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
+  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
  },
- "last_pass_at": "2026-12-01T18:50:46Z",
- "pass": 116,
+ "last_pass_at": "2026-12-02T12:50:09Z",
+ "pass": 117,
  "result": "quiet",
- "note": "009e4425a item swap rework: non-swap values unchanged, no report request uses itemSwap; swap rules settled (tier 3 / user rulings 2026-12-01). Client 71139 newest; threads 2360696 / 2403040 unchanged.",
+ "note": "5912744f7 split Orc/Ogre item conditions: ranking labels and MetBy only (OrMobFamily), no damage change; Heart of Wyrmthalak Orcs-only matches 27656 effect 2. No new build or Blizzard/daily-update info since 06:45Z check.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T19:00:40Z",
+ "checked_at": "2026-12-02T12:50:44Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
+  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
  },
  "last_pass_at": "2026-12-01T19:00:12Z",
  "pass": 33,
@@ -8,5 +8,5 @@
  "note": "All 63 rows identical to the ref. Only healer-adjacent change is 009e4425a (shaman weapon imbue/swap refactor); both shaman requests use Wizard Oil and do not swap.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T19:00:40Z"
+ "checked_at": "2026-12-02T12:50:44Z"
 }

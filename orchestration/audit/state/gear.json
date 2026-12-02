@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
+  "master": "3523065f4fadee3a3d81fabcaed44118f7d0ba83"
  },
- "last_pass_at": "2026-12-01T18:49:53Z",
- "pass": 88,
+ "last_pass_at": "2026-12-02T07:00:00Z",
+ "pass": 89,
  "result": "quiet",
- "note": "Pass 88: master c4c24b024. Changes: Enhancement list gained 'use ready' opener lines (no pick change), bear lists effects only, Crowd Pummeler note, bis_phase0.sh USE_READY_ONLY. No gear ruling. phase0_check: 31 flags, none new for DPS (Spellblade 1.75, Blackrock Slicer 1.77, Maelstrom 1.85 same close calls; tank/healer flags belong to their passes). Enh shared run 972.62 vs list 972.12.",
+ "note": "Pass 89: master 3523065f4. 54 list files changed (20 DPS lists + effects): only the effects/condition text changed, no pick, enchant or list dps changed. No gear ruling. phase0_check: 31 flags, same as pass 88 (Spellblade 1.75, Blackrock Slicer 1.77, Maelstrom 1.85 close calls; tank/healer flags belong to their passes).",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-01T19:00:40Z"
+ "checked_at": "2026-12-02T12:50:44Z"
 }

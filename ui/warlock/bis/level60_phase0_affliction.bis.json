@@ -2164,14 +2164,14 @@
         "conditional": [
           {
             "label": "vs Trolls",
-            "rank": 2,
-            "loss": 0,
+            "rank": 1,
+            "loss": -15.8,
             "bis": true
           },
           {
             "label": "vs 4 mobs",
-            "rank": 2,
-            "loss": 0,
+            "rank": 1,
+            "loss": -47.5,
             "bis": true
           }
         ],
@@ -2285,7 +2285,7 @@
         "loss": 9.11,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
+            "label": "vs Orcs or Ogres",
             "rank": 5,
             "loss": 2.18
           }

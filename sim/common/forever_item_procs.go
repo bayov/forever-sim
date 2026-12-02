@@ -231,7 +231,7 @@ func init() {
 
 	// Angerforge's Battle Axe: Slaughter (1300783), 109 Physical on the melee table. Trolls and
 	// Orcs take twice as much (effect 2) and are horrified, which a boss shrugs off.
-	core.RegisterItemConditions(AngerforgesBattleAxe, core.ConditionVsTrolls, core.ConditionVsOrcsAndOgres)
+	core.RegisterItemConditions(AngerforgesBattleAxe, core.ConditionVsTrollsOrOrcs)
 	// EV-0153: 2 procs a minute (wowsims/forever, Warcraft Logs).
 	newForeverWeaponProc(AngerforgesBattleAxe, "Angerforge's Battle Axe", foreverProc{PPM: 2, SpellID: 1300783,
 		School: core.SpellSchoolPhysical, DefenseType: core.DefenseTypeMelee, DmgMin: 109,

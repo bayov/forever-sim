@@ -292,6 +292,49 @@ func (s *searcher) rankConditions(slots []bisSlot, sources map[string][]rankSour
 	return slots
 }
 
+// pickGains gives the picks their conditional loss from what their effects gain with the
+// condition met (items, the effects file's values).
+//
+// rankConditions can't measure it for a pick. It scores an item against the set with the
+// condition met, and a pick is in that set already, so it always loses 0. So Blackhand's Breadth
+// on the enhancement list said 0 "vs Orcs or Ogres", the same as against a plain boss, though its
+// mark doubles there. BayovCore's Auto Swap places a conditional entry by its loss, so the Breadth
+// never moved up against Orcs, while Heart of Wyrmthalak (not a pick, -29.6) did.
+//
+// The effects file has the item's effect value with and without the condition (Breadth: 10.2 and
+// 20.1 DPS). The difference is what the pick gains over its normal place, which loses 0, so its
+// conditional loss is minus that gain. For an item that isn't a pick the two ways agree: Heart of
+// Wyrmthalak's simmed loss is -29.6, and its normal -0.5 less its 28.2 DPS gain is -28.7.
+//
+// A line whose condition gains nothing keeps its 0.
+func pickGains(slots []bisSlot, items map[int32]effectsItem) []bisSlot {
+	for i := range slots {
+		entries := slots[i].entries
+		for j := range entries {
+			e := &entries[j]
+			item, ok := items[e.ID]
+			if !e.BiS || !ok {
+				continue
+			}
+			for k := range e.Conditional {
+				c := &e.Conditional[k]
+				at := slices.IndexFunc(item.Conditional, func(x effectsConditional) bool { return x.Label == c.Label })
+				if at < 0 {
+					continue
+				}
+				gain := item.Conditional[at].DPS - item.DPS
+				if gain <= 0 {
+					continue
+				}
+				c.Loss = round2(e.Loss - gain)
+				c.Rank = bisRank(entries, j, c.Loss)
+				c.BiS = true
+			}
+		}
+	}
+	return slots
+}
+
 // round2 rounds to the list's two decimals, without a negative zero.
 func round2(x float64) float64 {
 	if r := math.Round(x*100) / 100; r != 0 {

@@ -3498,7 +3498,7 @@ func init() {
 	// tooltip's word that it doubles.
 	//
 	// Classic's Blackhand's Breadth (2% crit, no use) gets no use effect here.
-	core.RegisterItemConditions(BlackhandsBreadth, core.ConditionVsOrcsAndOgres)
+	core.RegisterItemConditions(BlackhandsBreadth, core.ConditionVsOrcsOrOgres)
 	core.NewItemEffect(BlackhandsBreadth, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		if !character.Env.IsForever() {
@@ -4390,7 +4390,7 @@ func init() {
 	// TODO: Proc rate assumed from a wowhead comment and needs testing
 	// Forever's Flame Lash (27655) deals 140 with variance 0.4 (112 to 168), procs from melee and
 	// ranged attacks, and deals three times as much to Orcs (27656 effect 2, client 1.60.1.71037).
-	core.RegisterItemConditions(HeartOfWyrmthalak, core.ConditionVsOrcsAndOgres)
+	core.RegisterItemConditions(HeartOfWyrmthalak, core.ConditionVsOrcs)
 	core.NewItemEffect(HeartOfWyrmthalak, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		forever := character.Env.IsForever()

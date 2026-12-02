@@ -156,8 +156,15 @@ Its conditional `rank` is its place among the list's other entries by that loss:
 entry whose normal loss is the same or less. The picks lose 0, so an item that loses 0 or more
 comes after them. The rank doesn't say whether the item is BiS under the condition, since an item
 we never pick can sit above the picks. Its `bis` flag does: it is set when the item beats the set
-with the condition met (a negative loss) and isn't one we never pick. A pick with a condition
-keeps its place: its rank is its own position, its loss 0, and it is `bis`.
+with the condition met (a negative loss) and isn't one we never pick.
+
+A pick can't be scored this way, since the set with the condition met already holds it, so it
+would always lose 0. Blackhand's Breadth on the enhancement list then said 0 "vs Orcs or Ogres",
+though its mark doubles there, and BayovCore's Auto Swap never moved it up. So with
+`-gear-effects-out` too, a pick's conditional loss is its normal loss less what its effects gain
+with the condition met (the effects file's conditional `dps` less its `dps`): -9.9 for the Breadth.
+Its rank is the place that loss gives it, and it is `bis`. A condition its effects gain nothing
+under keeps its own place and loss 0. Without `-gear-effects-out` every pick keeps that.
 
 An item can make the list only with its condition met, like Seal of the Dawn on a trinket list. So
 we look at every conditional item of the slot's pool (the same filters as the search), not only
@@ -401,7 +408,7 @@ can be filled in.
 - `enchant` on a pick is the enchant the set has on it, by its `id` in the slot's enchant list.
 - `conditional` (only with `-gear-rank-conditions`, and only on an item with a condition) says
   where the item would go on this list with its condition met, one line for each condition:
-  `{"label":"vs Orcs and Ogres","rank":2,"loss":-0.42,"bis":true}`. `label` is what the player
+  `{"label":"vs Orcs or Ogres","rank":2,"loss":-0.42,"bis":true}`. `label` is what the player
   reads, `rank` is its place on the list, `loss` is what it loses against the set with the
   condition met, and `bis` says it would be the pick then. See Conditional ranks. `vs 4 mobs` is the same
   for an item whose use gains on several mobs, see Uses against several mobs.

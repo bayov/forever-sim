@@ -2178,15 +2178,15 @@
         "bis": true,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
-            "rank": 3,
-            "loss": 0,
+            "label": "vs Orcs or Ogres",
+            "rank": 1,
+            "loss": -10.2,
             "bis": true
           },
           {
             "label": "vs 4 mobs",
-            "rank": 3,
-            "loss": 0,
+            "rank": 1,
+            "loss": -1.3,
             "bis": true
           }
         ],
@@ -2203,7 +2203,7 @@
         "loss": 0.16,
         "conditional": [
           {
-            "label": "vs Orcs and Ogres",
+            "label": "vs Orcs",
             "rank": 1,
             "loss": -39.54,
             "bis": true

@@ -201,6 +201,32 @@ All four races wear the preset's gear.
 | | Max threat | 4124.0 | 4077.7 | 4013.5 | 4120.0 |
 | | Max survival | 1371.3 | 1441.7 | 1380.8 | 1635.7 |
 
+### All legal races (2026-12-01, code at 13c51f3)
+
+The same method, every race on each preset's Phase 0 set. The four old races were simmed again, because the Thunder Clap
+change (3aeced173) moved balanced and max threat by about 6. The Human, High Order and Dwarf columns wear the Horde set,
+as in the Warden round.
+
+| Preset | Orc | Troll | Tauren | Undead | Windshaper | Human | High Order | Dwarf |
+|---|---|---|---|---|---|---|---|---|
+| Balanced | 3264.2 | 3286.3 | 3234.8 | **3373.0** | 3188.5 | 3190.3 | 3190.8 | 3262.9 |
+| Max threat | 4699.8 | 4694.7 | 4621.2 | **4720.6** | 4616.0 | 4611.7 | 4618.8 | 4586.1 |
+| Max survival | 854.0 | 974.8 | 903.4 | **1203.7** | 783.0 | 789.5 | 787.1 | 898.0 |
+
+The Alliance max threat set, scored on its own max threat column:
+- Night Elf 4720.3
+- Gnome 4669.5
+- High Order 4593.9
+- Human 4584.9
+- Dwarf 4558.0
+
+Windshaper trails Undead by 185, 105 and 421, so the preset race stays Undead. The Tank tab's race rows
+(`tank_races.json`, from `tankheal.py race_sims` at 1000 iterations) already cover all ten legal races on the Phase 0
+requests and agree on the order, so they were not regenerated.
+
+Open: the Alliance set was ranked at Human, but Night Elf (+135) and Gnome (+85) beat Human on it. A re-rank of that set
+at Night Elf is the next step.
+
 The ranking:
 - Undead first, on all three presets with the Phase 0 set.
 - Orc is level on max threat (within 13, which is noise at this size). The set trap ran with Force Reactive Disk on both sides, so its result holds.

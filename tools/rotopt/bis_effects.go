@@ -282,6 +282,14 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 		return err
 	}
 	fmt.Printf("effects: wrote %s, %d items in %s\n", path, len(items), time.Since(started).Round(time.Second))
+	// The list's picks get their conditional ranks from what their effects gain (pickGains).
+	if w := s.lastBis; w != nil && *gearRankConditions {
+		w.slots = pickGains(w.slots, items)
+		if err := s.writeBis(w.path, w.base, w.slots, w.enchants, w.from); err != nil {
+			return err
+		}
+		fmt.Printf("effects: wrote %s again, with its picks' conditional ranks\n", w.path)
+	}
 	return nil
 }
 
