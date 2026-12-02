@@ -39,7 +39,7 @@ func TestP1Balance(t *testing.T) {
 	}))
 }
 
-var P1Talents = "5232220115501351--505003"
+var P1Talents = "5532220115001301--555203"
 
 var P1Consumes = core.ConsumesCombo{
 	Label: "P1-Consumes",

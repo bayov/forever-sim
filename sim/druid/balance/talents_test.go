@@ -98,13 +98,13 @@ func TestBalanceWrathRankTuning(t *testing.T) {
 	}
 }
 
-// TestBalanceCostAndCastTalents checks Improved Wrath (0.1 sec and 10% a point), Moonglow
-// (8, 17, 25%, multiplying with Improved Wrath like every client cost modifier), Improved
-// Starfire (0.1 sec a point) and Nature's Splendor (one more tick on both dots).
+// TestBalanceCostAndCastTalents checks Starlight Wrath (0.1 sec off Wrath and Starfire and 10% off
+// Wrath a point), Moonglow (8, 17, 25%, multiplying with Starlight Wrath like every client cost
+// modifier) and Nature's Splendor (one more tick on both dots).
 func TestBalanceCostAndCastTalents(t *testing.T) {
-	// Improved Wrath 5, Moonglow 3, Nature's Majesty 2, Nature's Splendor, Insect Swarm,
-	// Improved Starfire 5.
-	_, moonkin := newMoonkinSim(t, "50302001105")
+	// Starlight Wrath 5, Moonglow 3, Nature's Majesty 2, Nature's Splendor, Insect Swarm,
+	// Improved Starfire 2.
+	_, moonkin := newMoonkinSim(t, "50302001102")
 	wrath := topRank(moonkin.Wrath)
 	if got, want := wrath.Cost.GetCurrentCost(), 120*0.5*0.75; math.Abs(got-want) > 1e-9 {
 		t.Errorf("Wrath costs %.2f, want %.2f", got, want)
@@ -131,7 +131,7 @@ func TestBalanceCostAndCastTalents(t *testing.T) {
 // each one takes 0.5 sec (Eclipse 3/3) off the next Starfire.
 func TestBalanceEclipse(t *testing.T) {
 	// Eclipse sits in row 5, so the build needs 20 points above it.
-	sim, moonkin := newMoonkinSim(t, "55302200105003")
+	sim, moonkin := newMoonkinSim(t, "55302200102003")
 	starfire := topRank(moonkin.Starfire)
 	base := starfire.DefaultCast.CastTime
 	moonkin.EclipseAura.Activate(sim)
@@ -149,7 +149,7 @@ func TestBalanceEclipse(t *testing.T) {
 // TestClearcastingMidCast checks that a Starfire that started before Clearcasting procs pays
 // its full mana cost and leaves Clearcasting up for the next spell.
 func TestClearcastingMidCast(t *testing.T) {
-	sim, moonkin := newMoonkinSim(t, "55302200105003")
+	sim, moonkin := newMoonkinSim(t, "55302200102003")
 	starfire := topRank(moonkin.Starfire)
 	fullCost := starfire.Cost.GetCurrentCost()
 	manaBefore := moonkin.CurrentMana()
@@ -177,8 +177,9 @@ func TestClearcastingMidCast(t *testing.T) {
 
 // TestNaturesFocus checks Nature's Focus 5 (spell 17063): a 70% chance for Wrath, Starfire and
 // Hurricane to keep their cast time on a hit taken, and none without the talent or for Moonfire.
+// The build has no Moon and Stars, which adds to Starfire's (TestMoonAndStars).
 func TestNaturesFocus(t *testing.T) {
-	_, moonkin := newMoonkinSim(t, "5232220115501351--505003")
+	_, moonkin := newMoonkinSim(t, "5230220115201351--505003")
 	for name, spell := range map[string]*druid.DruidSpell{
 		"Wrath":     topRank(moonkin.Wrath),
 		"Starfire":  topRank(moonkin.Starfire),
@@ -421,5 +422,161 @@ func TestGenesisAndNaturalist(t *testing.T) {
 	_, naturalist := newMoonkinSim(t, "--505")
 	if got := naturalist.PseudoStats.DamageDealtMultiplier / focus.PseudoStats.DamageDealtMultiplier; math.Abs(got-1.1) > 1e-9 {
 		t.Errorf("Naturalist 5 multiplies damage by %.3f, want 1.10", got)
+	}
+}
+
+// TestStarlightWrath checks Starlight Wrath 5 (16814 after hotfix push 114344): 0.5 sec off both
+// Wrath and Starfire (row 695185's class mask 5) and 50% off Wrath's cost alone, and that
+// Improved Starfire, a stun alone since the push, takes nothing more off Starfire.
+func TestStarlightWrath(t *testing.T) {
+	// Starlight Wrath 5, Genesis 5, Moonglow 0, Nature's Majesty 2, Nature's Reach 2,
+	// Insect Swarm, Improved Starfire 2.
+	_, moonkin := newMoonkinSim(t, "55002200102")
+	wrath, starfire := topRank(moonkin.Wrath), topRank(moonkin.Starfire)
+	if got := wrath.DefaultCast.CastTime; got != 1500*time.Millisecond {
+		t.Errorf("Wrath casts in %s, want 1.5s", got)
+	}
+	if got := starfire.DefaultCast.CastTime; got != 3*time.Second {
+		t.Errorf("Starfire casts in %s, want 3s", got)
+	}
+	if got, want := wrath.Cost.GetCurrentCost(), 120*0.5; math.Abs(got-want) > 1e-9 {
+		t.Errorf("Wrath costs %.2f, want %.2f", got, want)
+	}
+	if got := starfire.Cost.GetCurrentCost(); math.Abs(got-315) > 1e-9 {
+		t.Errorf("Starfire costs %.2f, want 315", got)
+	}
+}
+
+// TestMoonAndStars checks Moon and Stars (16821 after hotfix push 114344): its Moonfire crit and
+// damage, and 50% a point that a hit taken doesn't push back Starfire (row 1375503), added to
+// Nature's Focus's 14% a point and capped at 100%.
+func TestMoonAndStars(t *testing.T) {
+	for _, c := range []struct {
+		talents  string
+		pushback float64
+	}{
+		{"0001", 0.5},
+		{"0002", 1},
+		{"0001--1", 0.5 + 0.14},
+		{"0002--5", 1},
+	} {
+		_, moonkin := newMoonkinSim(t, c.talents)
+		if got := topRank(moonkin.Starfire).PushbackReduction; math.Abs(got-c.pushback) > 1e-9 {
+			t.Errorf("%s: Starfire pushback reduction %.2f, want %.2f", c.talents, got, c.pushback)
+		}
+		if got := topRank(moonkin.Wrath).PushbackReduction; got > 0.7+1e-9 {
+			t.Errorf("%s: Wrath pushback reduction %.2f, Moon and Stars names Starfire alone", c.talents, got)
+		}
+	}
+	_, moonkin := newMoonkinSim(t, "0002")
+	moonfire := topRank(moonkin.Moonfire)
+	if got, want := moonfire.BonusCritRating, float64(10*core.SpellCritRatingPerCritChance); math.Abs(got-want) > 1e-9 {
+		t.Errorf("Moonfire bonus crit rating %.2f, want %.2f", got, want)
+	}
+	if got := moonfire.ImpactDamageMultiplierAdditive; math.Abs(got-1.1) > 1e-9 {
+		t.Errorf("Moonfire hit multiplier %.2f, want 1.10", got)
+	}
+}
+
+// TestEclipseWrathCrit checks that since hotfix push 114344 Eclipse gives Wrath 7, 13 or 20% crit
+// at all times (row 1375522), and Starfire none.
+func TestEclipseWrathCrit(t *testing.T) {
+	_, none := newMoonkinSim(t, "55302200102000")
+	base := topRank(none.Wrath).BonusCritRating
+	for points, crit := range []float64{0, 7, 13, 20} {
+		talents := "5530220010200" + string(rune('0'+points))
+		_, moonkin := newMoonkinSim(t, talents)
+		if got, want := topRank(moonkin.Wrath).BonusCritRating-base, crit*core.SpellCritRatingPerCritChance; math.Abs(got-want) > 1e-9 {
+			t.Errorf("Eclipse %d: Wrath bonus crit rating +%.2f, want +%.2f", points, got, want)
+		}
+		if got, want := topRank(moonkin.Starfire).BonusCritRating, topRank(none.Starfire).BonusCritRating; math.Abs(got-want) > 1e-9 {
+			t.Errorf("Eclipse %d: Starfire bonus crit rating %.2f, want %.2f", points, got, want)
+		}
+	}
+}
+
+// TestMoonkinFormSchoolDamage checks that since hotfix push 114344 Moonkin Form gives 10% more
+// Arcane and Nature damage while it is up (24905's row 1375519) and nothing out of it, and that
+// Dreamstate, on Moonfury's square, gives no damage.
+func TestMoonkinFormSchoolDamage(t *testing.T) {
+	sim, moonkin := newMoonkinSim(t, P1Talents)
+	if !moonkin.MoonkinFormAura.IsActive() {
+		t.Fatalf("not in Moonkin Form")
+	}
+	school := func() (float64, float64, float64) {
+		m := moonkin.PseudoStats.SchoolDamageDealtMultiplier
+		return m[stats.SchoolIndexArcane], m[stats.SchoolIndexNature], m[stats.SchoolIndexFire]
+	}
+	if arcane, nature, fire := school(); math.Abs(arcane-1.1) > 1e-9 || math.Abs(nature-1.1) > 1e-9 || math.Abs(fire-1) > 1e-9 {
+		t.Errorf("in Moonkin Form: Arcane x%.3f, Nature x%.3f, Fire x%.3f, want 1.1, 1.1, 1", arcane, nature, fire)
+	}
+	moonkin.MoonkinFormAura.Deactivate(sim)
+	if arcane, nature, _ := school(); math.Abs(arcane-1) > 1e-9 || math.Abs(nature-1) > 1e-9 {
+		t.Errorf("out of Moonkin Form: Arcane x%.3f, Nature x%.3f, want 1", arcane, nature)
+	}
+}
+
+// TestDreamstate checks Dreamstate (408258 since hotfix push 114344, 20% a point): an Innervate the
+// druid casts on another player gives the druid that share of it, and one on itself gives nothing more.
+func TestDreamstate(t *testing.T) {
+	newPlayer := func(talents string, innervate *proto.UnitReference) *proto.Player {
+		return &proto.Player{
+			Race:          proto.Race_RaceTauren,
+			Class:         proto.Class_ClassDruid,
+			Level:         60,
+			Equipment:     &proto.EquipmentSpec{},
+			TalentsString: talents,
+			Rotation:      &proto.APLRotation{},
+			Spec: &proto.Player_BalanceDruid{BalanceDruid: &proto.BalanceDruid{Options: &proto.BalanceDruid_Options{
+				InnervateTarget: innervate,
+			}}},
+		}
+	}
+	// Dreamstate 3 (60%), 30 points above Moonkin Form's row.
+	const talents = "5532220115001331"
+	for _, c := range []struct {
+		name      string
+		innervate *proto.UnitReference
+		share     float64
+	}{
+		{"on another player", &proto.UnitReference{Type: proto.UnitReference_Player, Index: 1}, 0.6},
+		{"on itself", &proto.UnitReference{Type: proto.UnitReference_Self}, 0},
+	} {
+		raid := core.SinglePlayerRaidProto(newPlayer(talents, c.innervate), &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{})
+		raid.Parties[0].Players = append(raid.Parties[0].Players, newPlayer("", &proto.UnitReference{}))
+		sim := core.NewSim(&proto.RaidSimRequest{
+			Raid:       raid,
+			Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+		}, simsignals.CreateSignals())
+		sim.Reset()
+		sim.PrePull()
+		moonkin := sim.Raid.Parties[0].Players[0].(*BalanceDruid)
+		before := moonkin.PseudoStats
+		if !moonkin.Innervate.Cast(sim, moonkin.CurrentTarget) {
+			t.Fatalf("%s: Innervate not cast", c.name)
+		}
+		after := moonkin.PseudoStats
+		if c.share == 0 {
+			if moonkin.DreamstateAura != nil && moonkin.DreamstateAura.IsActive() {
+				t.Errorf("%s: Dreamstate is up", c.name)
+			}
+			continue
+		}
+		if moonkin.DreamstateAura == nil || !moonkin.DreamstateAura.IsActive() {
+			t.Fatalf("%s: no Dreamstate", c.name)
+		}
+		for _, d := range []struct {
+			what      string
+			got, want float64
+		}{
+			{"Spirit regen multiplier", after.SpiritRegenMultiplier - before.SpiritRegenMultiplier, 4 * c.share},
+			{"MP5 multiplier", after.MP5RegenMultiplier - before.MP5RegenMultiplier, 4 * c.share},
+			{"regen while casting", after.SpiritRegenRateCasting - before.SpiritRegenRateCasting, c.share},
+		} {
+			if math.Abs(d.got-d.want) > 1e-9 {
+				t.Errorf("%s: %s +%.2f, want +%.2f", c.name, d.what, d.got, d.want)
+			}
+		}
 	}
 }

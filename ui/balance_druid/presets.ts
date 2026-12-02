@@ -163,8 +163,17 @@ export const DefaultAPL = APLLevel60;
 // point). Re-scored on the hotfix trees (2026-11-01, 20,000 iterations, seed 1, 120 / 180 / 300 sec
 // together), it stays the best: Genesis 5 for Moonglow 3 loses 39 (the mana), 3 / 2 loses 9, and
 // Heart of the Wild (now Restoration row 1, 10% Intellect) for Nature's Focus 2.7 to 4.5.
-export const TalentsLevel60 = PresetUtils.makePresetTalents('Balance', SavedTalents.create({ talentsString: '5232220115501351--505003' }), {
-	tooltip: "The talent search best on the synthetic Phase 1 set with Subtlety: 38 Balance, Nature's Focus, Naturalist and Subtlety from Restoration.",
+//
+// Hotfix push 114344 (2026-11-25, the Balance rework) took Improved Starfire to 2 points of stun
+// alone and turned Moonfury into Dreamstate (a share of an Innervate cast on someone else, nothing
+// to a druid who Innervates itself), so their 10 points left the build. Moonkin Form needs 30
+// points above it, so 3 go to Genesis (5/5) and 7 to Restoration: Heart of the Wild 5 and
+// Reflection 2. On the report request (180 sec, 10,000 iterations, seed 1, 2026-12-01): 837.2,
+// against 836.6 for Heart of the Wild 4 and Reflection 3 (827.3 against 826.0 at 300 sec), 835.2
+// with Dreamstate 2, 832.9 keeping Dreamstate 5 (Reflection 2) and 825.7 with Genesis 2.
+export const TalentsLevel60 = PresetUtils.makePresetTalents('Balance', SavedTalents.create({ talentsString: '5532220115001301--555203' }), {
+	tooltip:
+		"Hotfix push 114344's tree: 31 Balance (Starlight Wrath, Genesis, Moonglow, no Improved Starfire or Dreamstate), Nature's Focus, Heart of the Wild, Naturalist, Reflection and Subtlety from Restoration.",
 	group: 'Synthetic',
 });
 // The Wrath rotation's own search: Genesis 5 in place of Moonglow 3 (Wrath's mana cost is already
@@ -175,8 +184,14 @@ export const TalentsLevel60 = PresetUtils.makePresetTalents('Balance', SavedTale
 // seed 1; the same on seed 1000003). On the 2026-10-30 hotfix trees the same build reads
 // 5502220115501351--505003 (Subtlety moved to row 3), and stays the best when re-scored (2026-11-01):
 // Heart of the Wild for Nature's Focus loses 2.6 to 4.2, Moonglow for Genesis 4.2 to 12.9.
-export const TalentsLevel60Wrath = PresetUtils.makePresetTalents('Balance Wrath', SavedTalents.create({ talentsString: '5502220115501351--505003' }), {
-	tooltip: 'The Wrath rotation talent search best: Genesis in place of Moonglow, Subtlety from Restoration.',
+//
+// Hotfix push 114344 freed Improved Starfire's and Moonfury's 10 points (see TalentsLevel60), and
+// the Wrath build now spends them as the Starfire one does: Moonglow 3 back, which Moonkin Form's 30
+// points need, and 7 in Restoration. On the report request (180 sec, 10,000 iterations, seed 1,
+// 2026-12-01): 780.0, against 779.7 with Dreamstate 3 for Moonglow (773.7 / 773.6 at 300 sec), 779.3
+// for Heart of the Wild 4 and Reflection 3, 776.8 for the old build's points left where they were.
+export const TalentsLevel60Wrath = PresetUtils.makePresetTalents('Balance Wrath', SavedTalents.create({ talentsString: '5532220115001301--555203' }), {
+	tooltip: "Hotfix push 114344's tree: the Balance build's talents (Moonglow back, Starlight Wrath also cuts Starfire), which the Wrath rotation scores best too.",
 	group: 'Synthetic',
 });
 

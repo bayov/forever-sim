@@ -24,7 +24,7 @@ gen() {
 	mv "$dir/${name}_180s.apl.json" "$dir/$name.apl.json"
 	echo "wrote $dir/$name.apl.json ($knobs)"
 }
-# Balance on the Level 60 talents (5232220115501351--505003 on the 2026-10-30 hotfix trees, Subtlety 3 a must-take): a Starfire cast 3 sec before the pull
+# Balance on the Level 60 talents (5232220115501351--505003 on the 2026-10-30 hotfix trees, Subtlety 3 a must-take; 5532220115001301--555203 for both builds since hotfix push 114344, the knobs not searched again): a Starfire cast 3 sec before the pull
 # (it lands at 0), Insect Swarm and Moonfire whenever they are down, a free Starfire on
 # Clearcasting, Wrath once Eclipse is down to 2 charges or fewer with no Wrath flying, Starfire
 # otherwise. Innervate is left to its own trigger. The search kept that at 120, 180 and 300 sec,

@@ -4,7 +4,7 @@
   "className": "Druid",
   "dataVersion": 2,
   "dataSource": "client",
-  "generatedAt": "2026-11-12T06:07:22Z",
+  "generatedAt": "2026-12-01T19:33:58Z",
   "rules": {
     "pointsPerRow": 5,
     "maxPoints": 51,
@@ -29,14 +29,14 @@
       "cols": 4,
       "talents": [
         {
-          "id": "improved-wrath",
-          "name": "Improved Wrath",
+          "id": "starlight-wrath",
+          "name": "Starlight Wrath",
           "row": 0,
           "col": 1,
           "maxRank": 5,
           "icon": "spell_nature_abolishmagic",
           "iconSource": "client",
-          "description": "Reduces the cast time of your Wrath spell by {0} sec and its Mana cost by {1}%.",
+          "description": "Reduces the cast time of your Wrath and Starfire spells by {0} sec and the Mana cost of your Wrath spell by {1}%.",
           "ranks": [
             [
               0.1,
@@ -134,20 +134,22 @@
           "spellId": 16845
         },
         {
-          "id": "improved-moonfire",
-          "name": "Improved Moonfire",
+          "id": "moon-and-stars",
+          "name": "Moon and Stars",
           "row": 1,
           "col": 1,
           "maxRank": 2,
           "icon": "spell_nature_starfall",
           "iconSource": "client",
-          "description": "Increases the damage and critical strike chance of your Moonfire spell by {0}%.",
+          "description": "Increases the damage and critical strike chance of your Moonfire spell by {0}% and gives your Starfire spell a {1}% chance not to lose casting time from taking damage.",
           "ranks": [
             [
-              5
+              5,
+              50
             ],
             [
-              10
+              10,
+              100
             ]
           ],
           "ranksObserved": [
@@ -325,7 +327,7 @@
           "ranksSource": "client",
           "requires": [
             {
-              "talent": "improved-moonfire",
+              "talent": "moon-and-stars",
               "rank": 2
             }
           ],
@@ -336,43 +338,23 @@
           "name": "Improved Starfire",
           "row": 3,
           "col": 2,
-          "maxRank": 5,
+          "maxRank": 2,
           "icon": "spell_arcane_starfire",
           "iconSource": "client",
-          "description": "Reduces the cast time of Starfire by {0} sec and Starfire has a {1}% chance to stun its target for {2} sec.",
+          "description": "Your Starfire spell has a {0}% chance to stun its target for {1} sec.",
           "ranks": [
             [
-              0.1,
-              3,
+              8,
               3
             ],
             [
-              0.2,
-              6,
-              3
-            ],
-            [
-              0.3,
-              9,
-              3
-            ],
-            [
-              0.4,
-              12,
-              3
-            ],
-            [
-              0.5,
               15,
               3
             ]
           ],
           "ranksObserved": [
             1,
-            2,
-            3,
-            4,
-            5
+            2
           ],
           "ranksSource": "client",
           "spellId": 16850
@@ -430,21 +412,24 @@
           "maxRank": 3,
           "icon": "ability_druid_eclipse",
           "iconSource": "client",
-          "description": "Your Wrath spell reduces the cast time of your next {0} Starfire spells by {1} sec. Stores up to {2} charges. Lasts {3} sec.",
+          "description": "Increases the critical strike chance of your Wrath spell by {0}%, and your Wrath spell reduces the cast time of your next {1} Starfire spells by {2} sec. Stores up to {3} charges. Lasts {4} sec.",
           "ranks": [
             [
+              7,
               2,
               0.17,
               4,
               15
             ],
             [
+              13,
               2,
               0.33,
               4,
               15
             ],
             [
+              20,
               2,
               0.5,
               4,
@@ -460,29 +445,29 @@
           "spellId": 408248
         },
         {
-          "id": "moonfury",
-          "name": "Moonfury",
+          "id": "dreamstate",
+          "name": "Dreamstate",
           "row": 5,
           "col": 1,
           "maxRank": 5,
-          "icon": "spell_nature_moonglow",
+          "icon": "ability_druid_dreamstate",
           "iconSource": "client",
-          "description": "Increases the damage done by your Arcane and Nature spells by {0}%.",
+          "description": "When you cast Innervate on a target other than yourself, you gain {0}% of the effect as well.",
           "ranks": [
             [
-              2
+              20
             ],
             [
-              4
+              40
             ],
             [
-              6
+              60
             ],
             [
-              8
+              80
             ],
             [
-              10
+              100
             ]
           ],
           "ranksObserved": [
@@ -493,7 +478,7 @@
             5
           ],
           "ranksSource": "client",
-          "spellId": 16896
+          "spellId": 408258
         },
         {
           "id": "moonkin-form",
@@ -503,9 +488,10 @@
           "maxRank": 1,
           "icon": "spell_nature_forceofnature",
           "iconSource": "client",
-          "description": "Shapeshift into Moonkin Form, increasing Omen of Clarity's chance to trigger by {0}%, Armor contribution from items by {1}%, and all party or raid members within {2} yards have their Critical Strike chance increased by {3}%. Also protects the caster from Polymorph effects and prevents the use of healing spells. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+          "description": "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by {0}%, Omen of Clarity's chance to trigger by {1}%, Armor contribution from items by {2}%, and all party or raid members within {3} yards have their Critical Strike chance increased by {4}%. Also protects the caster from Polymorph effects and prevents the use of healing spells. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
           "ranks": [
             [
+              10,
               100,
               360,
               45,
@@ -1474,7 +1460,7 @@
           "maxRank": 1,
           "icon": "inv_relics_idolofrejuvenation",
           "iconSource": "client",
-          "description": "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect of the consumed spell.",
+          "description": "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect.",
           "ranks": [
             []
           ],
@@ -1639,6 +1625,6 @@
     }
   ],
   "notes": [
-    "wago.tools Trait, TalentTab, SkillLine and Spell tables of the WoW Forever beta client build 1.60.1.70755 (TraitTree 1089), generated by tools/forever_talents/import_db2.py. The trees' removed lists and the hand notes on 2 talents carried over from the hand-assembled files these replaced. 2 notes-only changes from tools/forever_talents/notes/druid.json laid over it."
+    "wago.tools Trait, TalentTab, SkillLine and Spell tables of the WoW Forever beta client build 1.60.1.71139+hf (TraitTree 1089), generated by tools/forever_talents/import_db2.py. That is build 1.60.1.71139 with the launch realms' server hotfix rows laid over it (wago.tools hotfixes, region 91, build 71139, through tools/sources/hotfixes.py). The trees' removed lists and the hand notes on 3 talents carried over from the hand-assembled files these replaced. 1 notes-only change from tools/forever_talents/notes/druid.json laid over it."
   ]
 }

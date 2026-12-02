@@ -447,13 +447,16 @@ func (druid *Druid) manageCooldownsEnabled() {
 
 // Moonkin Form under Forever (1.60.1.70338, wago.tools 24858): 35% of base mana, 360% more
 // armor from items, the party's 3% crit aura (the raid buff, see AddRaidBuffs), and Omen of
-// Clarity procs twice as often with half its cooldown (see applyOmenOfClarity).
+// Clarity procs twice as often with half its cooldown (see applyOmenOfClarity). Since hotfix push
+// 114344 Moonkin Form (Passive) 24905 also gives 10% more Arcane and Nature damage done (its new row
+// 1375519: aura 79, misc 72, 10), which Moonfury's 2% a point used to give in any form.
 func (druid *Druid) registerMoonkinFormSpell() {
 	if !druid.Talents.MoonkinForm {
 		return
 	}
 
 	actionID := core.ActionID{SpellID: 24858}
+	const moonkinSchoolDamage = 1.1
 
 	druid.MoonkinFormAura = druid.RegisterAura(core.Aura{
 		Label:    "Moonkin Form",
@@ -464,9 +467,13 @@ func (druid *Druid) registerMoonkinFormSpell() {
 				druid.CancelShapeshift(sim)
 			}
 			druid.form = Moonkin
+			druid.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexArcane] *= moonkinSchoolDamage
+			druid.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexNature] *= moonkinSchoolDamage
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 			druid.form = Humanoid
+			druid.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexArcane] /= moonkinSchoolDamage
+			druid.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexNature] /= moonkinSchoolDamage
 		},
 	})
 

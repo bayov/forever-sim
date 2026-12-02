@@ -23,6 +23,10 @@ func (druid *Druid) registerInnervateCD() {
 	innervateCD := core.InnervateCD
 
 	innervateAura := core.InnervateAura(innervateTargetChar, actionID.Tag)
+	var dreamstateAura *core.Aura
+	if innervateTarget != &druid.Unit {
+		dreamstateAura = druid.registerDreamstateAura()
+	}
 	var innervateManaThreshold float64
 
 	druid.RegisterResetEffect(func(sim *core.Simulation) {
@@ -63,6 +67,9 @@ func (druid *Druid) registerInnervateCD() {
 
 		ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {
 			innervateAura.Activate(sim)
+			if dreamstateAura != nil {
+				dreamstateAura.Activate(sim)
+			}
 		},
 	})
 
@@ -79,4 +86,38 @@ func (druid *Druid) registerInnervateCD() {
 		// Mana only goes up as time passes, and we only change forms with a cast.
 		ShouldActivateNeedsEvent: true,
 	})
+}
+
+// Dreamstate (408258), on Moonfury's square since hotfix push 114344: "When you cast Innervate on a
+// target other than yourself, you gain $s1% of the effect as well", 20% a point (the talent's curve
+// 85335: 20, 40, 60, 80, 100; wago.tools hotfixes, build 71139). The druid gets that share of each
+// part of Innervate (core.InnervateAura): of its 400% more Spirit regeneration, of the 400% more MP5
+// Forever's Innervate gives (EV-0114), and of its 100% regeneration while casting.
+func (druid *Druid) registerDreamstateAura() *core.Aura {
+	if druid.Talents.Dreamstate == 0 {
+		return nil
+	}
+	share := 0.2 * float64(druid.Talents.Dreamstate)
+	mp5 := 0.0
+	if druid.Env.IsForever() {
+		mp5 = 4 * share
+	}
+	druid.DreamstateAura = druid.RegisterAura(core.Aura{
+		Label:    "Dreamstate",
+		ActionID: core.ActionID{SpellID: 408258},
+		Duration: core.InnervateDuration,
+		OnGain: func(aura *core.Aura, sim *core.Simulation) {
+			druid.PseudoStats.SpiritRegenMultiplier += 4 * share
+			druid.PseudoStats.MP5RegenMultiplier += mp5
+			druid.PseudoStats.SpiritRegenRateCasting += share
+			druid.UpdateManaRegenRates()
+		},
+		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+			druid.PseudoStats.SpiritRegenMultiplier -= 4 * share
+			druid.PseudoStats.MP5RegenMultiplier -= mp5
+			druid.PseudoStats.SpiritRegenRateCasting -= share
+			druid.UpdateManaRegenRates()
+		},
+	})
+	return druid.DreamstateAura
 }

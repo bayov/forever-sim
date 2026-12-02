@@ -15,13 +15,12 @@ func (druid *Druid) ApplyTalents() {
 	// Balance
 	druid.registerMoonkinFormSpell()
 	druid.applyOmenOfClarity()
-	druid.applyImprovedWrath()
+	druid.applyStarlightWrath()
 	druid.applyGenesis()
 	druid.applyMoonglow()
 	druid.applySubtlety()
-	druid.applyImprovedMoonfire()
+	druid.applyMoonAndStars()
 	druid.applyVengeance()
-	druid.applyImprovedStarfire()
 	druid.applyNaturesGrace()
 	druid.applyEclipse()
 
@@ -35,13 +34,9 @@ func (druid *Druid) ApplyTalents() {
 		stats.MeleeHit: 2 * float64(druid.Talents.NaturesReach) * core.MeleeHitRatingPerHitChance,
 		stats.SpellHit: 2 * float64(druid.Talents.NaturesReach) * core.SpellHitRatingPerHitChance,
 	})
-	// Moonfury: 2% a point more Arcane and Nature damage, a school damage aura, so it
-	// multiplies with the spell modifiers.
-	if druid.Talents.Moonfury > 0 {
-		multiplier := 1 + 0.02*float64(druid.Talents.Moonfury)
-		druid.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexArcane] *= multiplier
-		druid.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexNature] *= multiplier
-	}
+	// Dreamstate (408258), on Moonfury's square since hotfix push 114344, gives the druid a share of
+	// an Innervate cast on someone else (innervate.go). Moonfury's 2% a point Arcane and Nature damage
+	// went with it; Moonkin Form carries 10% now (forms.go).
 
 	// Feral
 	druid.applySavageFury()
@@ -98,16 +93,23 @@ func (druid *Druid) onInit(label string, apply func()) {
 	})
 }
 
-// Improved Wrath: 0.1 sec a point off Wrath's cast and 10% a point off its cost.
-func (druid *Druid) applyImprovedWrath() {
-	points := druid.Talents.ImprovedWrath
+// Starlight Wrath (16814, Improved Wrath before hotfix push 114344): 0.1 sec a point off the cast of
+// Wrath and Starfire, and 10% a point off Wrath's cost. The push widens the cast time row 695185
+// (aura 107, misc 10, -100 a point) from Wrath's class mask 1 to 5, Wrath and Starfire (wago.tools
+// hotfixes, build 71139); the cost row 1338352 keeps Wrath alone.
+func (druid *Druid) applyStarlightWrath() {
+	points := druid.Talents.StarlightWrath
 	if points == 0 {
 		return
 	}
-	druid.onInit("Improved Wrath", func() {
+	druid.onInit("Starlight Wrath", func() {
+		cut := time.Millisecond * 100 * time.Duration(points)
 		for _, spell := range druid.balanceSpells(druid.Wrath) {
-			spell.DefaultCast.CastTime -= time.Millisecond * 100 * time.Duration(points)
+			spell.DefaultCast.CastTime -= cut
 			spell.Cost.Factor *= 1 - 0.1*float64(points)
+		}
+		for _, spell := range druid.balanceSpells(druid.Starfire) {
+			spell.DefaultCast.CastTime -= cut
 		}
 	})
 }
@@ -158,18 +160,23 @@ func (druid *Druid) applyMoonglow() {
 	})
 }
 
-// Improved Moonfire: 5% a point more crit chance, hit damage and periodic damage on
-// Moonfire.
-func (druid *Druid) applyImprovedMoonfire() {
-	points := float64(druid.Talents.ImprovedMoonfire)
+// Moon and Stars (16821, Improved Moonfire before hotfix push 114344): 5% a point more crit chance,
+// hit damage and periodic damage on Moonfire, and since the push a 50% chance a point that a hit
+// taken doesn't push back Starfire (row 1375503: aura 108, misc 9, Starfire's class mask 4). It adds
+// to Nature's Focus's chance.
+func (druid *Druid) applyMoonAndStars() {
+	points := float64(druid.Talents.MoonAndStars)
 	if points == 0 {
 		return
 	}
-	druid.onInit("Improved Moonfire", func() {
+	druid.onInit("Moon and Stars", func() {
 		for _, spell := range druid.balanceSpells(druid.Moonfire) {
 			spell.BonusCritRating += 5 * points * core.SpellCritRatingPerCritChance
 			spell.ImpactDamageMultiplierAdditive += 0.05 * points
 			spell.PeriodicDamageMultiplierAdditive += 0.05 * points
+		}
+		for _, spell := range druid.balanceSpells(druid.Starfire) {
+			spell.PushbackReduction = min(1, spell.PushbackReduction+0.5*points)
 		}
 	})
 }
@@ -187,18 +194,9 @@ func (druid *Druid) applyVengeance() {
 	})
 }
 
-// Improved Starfire: 0.1 sec a point off Starfire's cast. Its stun does nothing to a boss.
-func (druid *Druid) applyImprovedStarfire() {
-	points := druid.Talents.ImprovedStarfire
-	if points == 0 {
-		return
-	}
-	druid.onInit("Improved Starfire", func() {
-		for _, spell := range druid.balanceSpells(druid.Starfire) {
-			spell.DefaultCast.CastTime -= time.Millisecond * 100 * time.Duration(points)
-		}
-	})
-}
+// Improved Starfire: since hotfix push 114344 2 ranks and only an 8 or 15% chance to stun, which
+// does nothing to a boss. The push turns its cast time row 695079 into a dummy (aura 107 -> 4), which
+// Starlight Wrath took over.
 
 // Nature's Grace under Forever (16880, 16886): a spell crit that is not periodic gives 10%
 // cast speed and 10% off the global cooldown of the Balance spells for 3 sec. 1.12 took 0.5
@@ -273,13 +271,21 @@ func (druid *Druid) applyNaturesGrace() {
 }
 
 // Eclipse (408248, 408255): each Wrath that lands gives 2 charges, at most 4, for 15 sec.
-// Each charge takes 0.17, 0.33 or 0.5 sec off one Starfire's cast.
+// Each charge takes 0.17, 0.33 or 0.5 sec off one Starfire's cast. Since hotfix push 114344 it
+// also gives Wrath 7, 13 or 20% crit at all times (its new effect 4, row 1375522: aura 107, misc 7,
+// Wrath's class mask 1).
 func (druid *Druid) applyEclipse() {
 	points := druid.Talents.Eclipse
 	if points == 0 {
 		return
 	}
 	cut := time.Millisecond * time.Duration([]int{0, 170, 330, 500}[points])
+	wrathCrit := []float64{0, 7, 13, 20}[points]
+	druid.onInit("Eclipse Wrath Crit", func() {
+		for _, spell := range druid.balanceSpells(druid.Wrath) {
+			spell.BonusCritRating += wrathCrit * core.SpellCritRatingPerCritChance
+		}
+	})
 
 	var starfires []*DruidSpell
 	druid.EclipseAura = druid.RegisterAura(core.Aura{
