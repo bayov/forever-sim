@@ -2942,10 +2942,11 @@ func init() {
 	// Forever: Chance on hit: Farraki Enforcement (1294339) deals 294 Physical damage and stuns for
 	// 1.5 sec. Trolls take twice the damage and twice the stun.
 	//
-	// The client states no rate for it, so the rate comes from the user's Nov 10 log. In the 2.4
-	// hours the history shows it in the main hand, 69 procs came from 1071 landed melee hits, which
-	// is 6.4% a hit (95% interval 5.1% to 8.1%). That is 1.14 PPM at the staff's 3.4 speed. Fixed
-	// chance and PPM look the same with only one weapon speed, and 1 PPM (5.7%) fits the log too.
+	// The client states no rate for it. It procs at 1 PPM: wowsims/forever's EV-0136 measured 1.01
+	// [0.92, 1.11] on 422 procs from 7 wearers (2026-11-10 to 11-16), and the user ruled on
+	// 2026-12-01 to take it over the 1.14 of their own Nov 10 log. In the 2.4 hours the history
+	// shows it in the main hand there, 69 procs came from 1071 landed melee hits, 6.4% a hit (95%
+	// interval 5.1% to 8.1%), or 1.14 PPM at the staff's 3.4 speed, which 1 PPM (5.7%) fits too.
 	// White swings, Stormstrike and Windfury Totem's extra swings all proc it, at the same rate
 	// within the noise. None of the 285 misses, dodges and parries did.
 	//
@@ -2958,7 +2959,7 @@ func init() {
 	// 294 and never the 588 trolls take.
 	itemhelpers.CreateWeaponCoHProcByRuleset(TheChiefsEnforcer, "The Chief's Enforcer", core.SpellSchoolPhysical,
 		itemhelpers.WeaponProc{},
-		itemhelpers.WeaponProc{PPM: 1.14, SpellID: 1294339, DmgMin: 294, NoSelfProc: true},
+		itemhelpers.WeaponProc{PPM: 1, SpellID: 1294339, DmgMin: 294, NoSelfProc: true},
 		0, core.DefenseTypeMelee)
 
 	// https://www.wowhead.com/classic/item=13401/the-cruel-hand-of-timmy
