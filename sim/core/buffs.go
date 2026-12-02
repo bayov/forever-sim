@@ -2221,7 +2221,8 @@ func GetWindfuryAP(aura *Aura, rank int32) float64 {
 // melee special (Judgement of Command, melee again since the same hotfixes) roll it, where the
 // client flag list of the November 12 rule (Attributes_3 0x400 / Attributes_0 0x4) left them out.
 // Off-hand swings and strikes don't. Nor do Seal of Righteousness and Seal of Fury's on-hit procs,
-// which are no melee ability (SpellFlagNoWindfuryTotem). Seal of Command's hit does, at about a
+// which are no melee ability, or Windfury Weapon's attacks since about Nov 17 (SpellFlagNoWindfuryTotem;
+// sim/shaman/windfury_weapon.go has the counts). Seal of Command's hit does, at about a
 // white swing's chance (wowsims/forever EV-0008: 0.89 of the same paladins' white swings, 53
 // paladins, logs of 2026-11-25 to 11-27).
 //
@@ -2297,8 +2298,8 @@ func (character *Character) RollWindfuryTotemOnCast(sim *Simulation, spell *Spel
 }
 
 // windfuryTotemRollsOnForever says whether a landed hit rolls Windfury Totem under Forever: any
-// main hand melee hit, white or special (Windfury Weapon's main hand attacks too), but not an
-// off-hand one or a seal's on-hit proc. A rogue's Shank is the off-hand exception
+// main hand melee hit, white or special, but not an off-hand one, a seal's on-hit proc or
+// Windfury Weapon's attacks (SpellFlagNoWindfuryTotem). A rogue's Shank is the off-hand exception
 // (SpellFlagRollsWindfuryTotem): wowsims/forever's EV-0155 count of the 2026-11-20 to 11-27
 // Warcraft Logs reports has 5,486 totem hits after 53,871 lone Shanks (10.18%, a Sinister
 // Strike's rate), against 2 in 26,981 baselines 2 sec later; the hit it sets off strikes with the

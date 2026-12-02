@@ -145,12 +145,15 @@ func TestOrcShamanImbueWithWeaponTotem(t *testing.T) {
 	})
 }
 
-// TestOrcShamanWindfuryTotemOnSpecials checks that our main hand specials roll another shaman's
-// Windfury Totem under Forever: Windfury Weapon's main hand attacks (our Nov 13 log with both up:
-// 47 totem procs on 162 imbue procs, also when Stormstrike set off the imbue) and Stormstrike
-// (Blizzard's hotfixes of November 13, 2026, t/2403040: "Windfury Totem is now correctly
-// activated by all melee abilities"). Each gets 400 landed hits 2 sec apart, past the totem's
-// 100 ms cooldown, so about 80 should proc it.
+// TestOrcShamanWindfuryTotemOnSpecials checks which of our main hand specials roll another
+// shaman's Windfury Totem under Forever. Stormstrike does (Blizzard's hotfixes of November 13,
+// 2026, t/2403040: "Windfury Totem is now correctly activated by all melee abilities"), and
+// Windfury Weapon's main hand attacks don't. They did through Nov 16 (our Nov 13 log: 47 totem
+// procs on 162 imbue procs, c7a99fa49), but in the user's logs from Nov 17 (111726_171435 onward)
+// they rolled it on 0 of 1,174 imbue procs, about 250 expected at those logs' white swing rate,
+// and wowsims/forever's EV-0008 has 0 of 13,207 (logs of 2026-11-25 to 11-27). Each gets 400
+// landed hits 2 sec apart, past the totem's 100 ms cooldown, so Stormstrike should proc it
+// about 80 times and the imbue's attack never.
 func TestOrcShamanWindfuryTotemOnSpecials(t *testing.T) {
 	const n = 400
 	sim, enh := weaponSim{level: 60, weapon: &proto.ItemSpec{Id: darkEdge}, imbue: proto.WeaponImbue_WindfuryWeapon,
@@ -162,9 +165,10 @@ func TestOrcShamanWindfuryTotemOnSpecials(t *testing.T) {
 	for _, c := range []struct {
 		name  string
 		spell *core.Spell
+		rolls bool
 	}{
-		{"Windfury Weapon's main hand attack", enh.WindfuryWeaponMH},
-		{"Stormstrike", enh.Stormstrike},
+		{"Windfury Weapon's main hand attack", enh.WindfuryWeaponMH, false},
+		{"Stormstrike", enh.Stormstrike, true},
 	} {
 		if c.spell == nil || c.spell.ProcMask != core.ProcMaskMeleeMHSpecial {
 			t.Fatalf("%s isn't registered as a main hand special", c.name)
@@ -180,8 +184,11 @@ func TestOrcShamanWindfuryTotemOnSpecials(t *testing.T) {
 				procs++
 			}
 		}
-		if procs < n/10 || procs > n/3 {
+		if c.rolls && (procs < n/10 || procs > n/3) {
 			t.Errorf("%s procced Windfury Totem %d times in %d landed hits, want about a fifth", c.name, procs, n)
+		}
+		if !c.rolls && procs != 0 {
+			t.Errorf("%s procced Windfury Totem %d times in %d landed hits, want none", c.name, procs, n)
 		}
 	}
 }

@@ -3,7 +3,8 @@ package core
 import "testing"
 
 // Which landed hits roll Windfury Totem under Forever since Blizzard's hotfixes of November 13,
-// 2026: every main hand melee hit, white or special, and no off-hand one or seal proc.
+// 2026: every main hand melee hit, white or special, and no off-hand one, seal proc or Windfury
+// Weapon attack.
 func TestWindfuryTotemRollsOnForever(t *testing.T) {
 	cases := []struct {
 		name     string
@@ -23,7 +24,7 @@ func TestWindfuryTotemRollsOnForever(t *testing.T) {
 		{"Whirlwind main hand", 1680, ProcMaskMeleeMHSpecial, 0, true},
 		{"Whirlwind off-hand", 1680, ProcMaskMeleeOHSpecial, 0, false},
 		{"Judgement of Command", 20966, ProcMaskMeleeMHSpecial, 0, true},
-		{"Windfury Weapon main hand attack", 16362, ProcMaskMeleeMHSpecial, 0, true},
+		{"Windfury Weapon main hand attack", 16362, ProcMaskMeleeMHSpecial, SpellFlagNoWindfuryTotem, false},
 		{"Seal of Righteousness proc", 20293, ProcMaskMeleeMHSpecial, SpellFlagNoWindfuryTotem, false},
 		{"Seal of Command proc", 20424, ProcMaskMeleeMHSpecial | ProcMaskMeleeProc, SpellFlagNoWindfuryTotem, false},
 		{"Mutilate off-hand hit", 1241584, ProcMaskMeleeOHSpecial, 0, false},
