@@ -136,6 +136,14 @@ var foreverWowheadPercentRatings = map[string]struct {
 // Rating stats the sim cannot use. Counted so the run reports how much it dropped.
 var foreverWowheadRatings = []string{"armorpenrtng"}
 
+// foreverRenamedItems holds items the Forever client renamed after our Wowhead scrape.
+//
+// Wowhead keeps the old name for a while, so we take the client's. Drop an entry once a fresh
+// scrape has the new name.
+var foreverRenamedItems = map[int32]string{
+	272432: "Totem of the Maelstrom", // Totem of the Storm until client build 1.60.1.71139
+}
+
 // Weapon skill on the Forever items that had it in Classic, from wowhead's Forever
 // tooltips (2026-10-09).
 //
@@ -496,6 +504,9 @@ func (wi ForeverWowheadItem) ToProto() (*proto.UIItem, int) {
 		Sources:       wi.sources(),
 		HitRating:     wi.num("hitrtng"),
 		CritRating:    wi.num("critstrkrtng"),
+	}
+	if name, ok := foreverRenamedItems[wi.ID]; ok {
+		item.Name = name
 	}
 	if skills, ok := foreverWeaponSkills[wi.ID]; ok {
 		item.WeaponSkills = foreverWeaponSkillSlice(skills)

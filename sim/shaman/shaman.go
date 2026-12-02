@@ -227,7 +227,7 @@ type Shaman struct {
 	MaelstromReadyAura *core.Aura
 	WaterShieldAura    *core.Aura
 
-	// Set by Forever's Totem of the Storm, Lightning Bolt then also triggers Maelstrom Weapon at half the chance.
+	// Set by Totem of the Maelstrom (272432), Lightning Bolt then also triggers Maelstrom Weapon at half the chance.
 	lightningBoltTriggersMaelstrom bool
 	// Whether the latest melee crit that gave Flurry its charges was a Windfury Weapon hit (EV-0010).
 	flurryGainedByImbue bool
