@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
+  "master": "2b5058110d21a35de19a44dca39c3322f7fe5827"
  },
  "last_pass_at": "2026-12-01T18:52:36Z",
  "pass": 39,
@@ -8,5 +8,5 @@
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
  "note": "Pass 39, master c4c24b0243. Weapon-swap imbue/PPM refactor (009e4425a) is gated on item swaps; no tank request uses them. All 12 presets x 6 bosses identical to b014dfa861 (300 it, seed 1). Bear bis.json: Pummeler note text only. Pass-35 baseline stands.",
- "checked_at": "2026-12-01T19:00:40Z"
+ "checked_at": "2026-12-02T00:49:47Z"
 }

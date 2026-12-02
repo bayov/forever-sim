@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "c4c24b024329e5c81b0a3f5acb7aadb8954f48be"
+  "master": "2b5058110d21a35de19a44dca39c3322f7fe5827"
  },
  "last_pass_at": "2026-12-01T19:00:24Z",
  "pass": 37,
@@ -8,5 +8,5 @@
  "baseline": "5ab589d85",
  "note": "b014dfa86..c4c24b024: weapon swaps keep each weapon's imbue (009e4425a, core + shaman imbues), rotopt use-ready, notes. No healer request or filler has an item swap; all 63 cells re-benched (seed 101, 1,000 it) identical to bench_5ab589d.tsv, which stands.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-01T19:00:40Z"
+ "checked_at": "2026-12-02T00:49:47Z"
 }
