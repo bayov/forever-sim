@@ -69,10 +69,16 @@ ALIGN=$A ./run.py hunter__survival ~/wsf_compare/out/sv --iters 3000
 - **Align the sheets first.** `align.py` closes the stat gaps at the pull (Strength and Agility
   before Kings, then attack power; Intellect, Spirit and spell power for casters). Each gap it
   closes is a difference too: find its cause with `layers.py` (race bases, buff ranks, rating
-  conversion) and list it.
+  conversion) and list it. Known on 2026-12-03: attack power +21 and MP5 +4 (the Greater Blessing
+  rank, a ruling), Spirit -10 on builds wielding Grove Subjugator's Blade (their data). Any other
+  gap, Agility included, is new.
 - **The rotation is ours in both** (`--apl ours`, the default), so the run compares mechanics.
 - **Ranged hunters** run standing still (`--turret`, drops our `Weave:` lines): their weave hides
   everything else. Melee specs run as they are.
+- **Every build with points in the Survival tree** (Survival, Marksmanship, Lone Wolf) runs again
+  with `--their-mob-type MobTypeGiant`, to isolate Improved Tracking: ours counts the typeless boss
+  as tracked (standards 19), theirs tracks no typeless boss, and the 5% per hit hides the rest of
+  the gap (36 to 53 DPS on 2026-12-03).
 - `--apl theirs:<name>` runs their rotation (`$WSF_WORK/theirs_builds`,
   `<class>_<spec>_<build>` or `apl_<class>_<spec>_<apl>`). On our gear it runs 72 to 174 DPS
   behind ours for reasons that aren't mechanics, so use it only for a question about their
