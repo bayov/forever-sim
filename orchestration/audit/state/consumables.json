@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
+  "master": "3123c65ce2bfdf04d0cca6bfae2ed56dc66f0d5e"
  },
  "last_pass_at": "2026-12-02T18:52:31Z",
  "pass": 122,
  "result": "findings",
  "note": "consumes.go now takes the strongest elixir per stat (ruling 2026-12-01): Ferocity Agility is dropped beside Mongoose/Cunning (consumables-20261202-1). No other consumable, buff or enchant value changed.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-02T19:44:18Z"
+ "checked_at": "2026-12-03T00:45:04Z"
 }

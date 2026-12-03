@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
+  "master": "3123c65ce2bfdf04d0cca6bfae2ed56dc66f0d5e"
  },
  "last_pass_at": "2026-12-02T19:18:41Z",
  "pass": 38,
@@ -8,5 +8,5 @@
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.70959",
  "note": "Every baseline row moved down; bisected to four sourced rules/rulings (4ded70d27 Suppress Caster Procs on Iceblade/Warblade, b8a4afd7e Revelation totems, 98574786e one elixir per stat, e90ebb4b8 Templar Bulwark no Crusader Wrath). No rotation change. Two user-call findings open. Windfury timing item not done.",
- "checked_at": "2026-12-02T19:44:18Z"
+ "checked_at": "2026-12-03T00:45:04Z"
 }

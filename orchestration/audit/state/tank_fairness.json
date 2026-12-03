@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "1a6cd9c6e03c3bc64db0c6114e58569b1667a705"
+  "master": "3123c65ce2bfdf04d0cca6bfae2ed56dc66f0d5e"
  },
  "last_pass_at": "2026-12-02T19:09:03Z",
  "pass": 40,
@@ -8,5 +8,5 @@
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
  "note": "Pass 40, master 1a6cd9c6e. All tanks -400 health (98574786e one-elixir-per-stat: Greater Fortitude dead beside Phalanx); warrior/Warden Iceblade Hacker suppress-caster-procs; Warden WFW no totem roll; paladin Bal Crusader's Wrath off Bulwark. Ranking unchanged. Baseline refreshed (3000 it, seed 1).",
- "checked_at": "2026-12-02T19:44:18Z"
+ "checked_at": "2026-12-03T00:45:04Z"
 }
