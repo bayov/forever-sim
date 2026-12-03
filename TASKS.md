@@ -595,3 +595,7 @@ wording instead.
   - Fingers of Frost "rolls once per wave": PR #142 applies this to Blizzard only. Cone of Cold and other area spells still roll once per target. Check whether the post's general first sentence covers them.
   - Succubus/Incubus "correct spell crit chance": no number given. The sim gives the demon the warlock's crit (EV-0081). Confirm with a combat log.
   - Pets keep 10 health per Stamina (the post says "players"). Confirm in game.
+- [ ] 2026-12-03 — Check the Dec 1 hotfix lines no PR or ledger row covers: Frostfire Bolt took 2× the Arcane Blast stack benefit, a back-to-back Pyroblast still used Heating Up stacks minus 1, item bleeds (Barman Shanker) partly hit armor, Frigid Power is now dispellable Magic (foreverchanges.pro "Hotfix, December 1, 2026"; the daily update found PR #142 and TASKS.md silent on them) [source: foreverchanges]
+  - Mage: grep the Arcane Blast stack bonus on Frostfire Bolt and the Heating Up spend in `sim/mage/talents.go` `applyHeatingUp`. The sim must give Frostfire Bolt 1× the stack benefit, and a second Pyroblast must find no leftover stacks. Presets: mage arcane/frostfire and fire.
+  - Bleeds: check whether any item bleed in sim/common/item_effects.go applies armor mitigation (Barman Shanker and the like should ignore armor).
+  - Source: https://foreverchanges.pro/patch-notes (Dec 1 entry); https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026
