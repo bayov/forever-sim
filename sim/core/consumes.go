@@ -1560,6 +1560,15 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 		if forever, ok := map[int32]float64{5509: 600, 5510: 960, 9421: 1440}[itemId]; ok {
 			minRoll, maxRoll = forever, forever
 		}
+		// The healing potions restore a quarter more: Blizzard's "WoW Forever Hotfixes - December 1,
+		// 2026" (t/2403040), "Health granted by bandages, food, and healing potions (including
+		// rejuvenation and discolored potions) increased by 25%." Server push 114504 (wago.tools,
+		// build 1.60.1.71139) has the same: 440 160 -> 200, 441 320 -> 400, 2024 520 -> 650, 4042
+		// 800 -> 1000, 17534 1400 -> 1750. Healthstones aren't named.
+		switch itemId {
+		case 858, 929, 1710, 3928, 13446:
+			minRoll, maxRoll = minRoll*1.25, maxRoll*1.25
+		}
 	}
 
 	cdDuration := time.Minute * 2

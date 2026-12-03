@@ -1,6 +1,7 @@
 package core
 
 import (
+	"math"
 	"time"
 
 	"github.com/wowsims/classic/sim/core/proto"
@@ -50,6 +51,23 @@ var levelingBandages = []restorer{
 	{35, 8545, 1104, 8 * time.Second},  // Heavy Mageweave Bandage, 175
 	{40, 14529, 1360, 8 * time.Second}, // Runecloth Bandage, 200
 	{45, 14530, 2000, 8 * time.Second}, // Heavy Runecloth Bandage, 225
+}
+
+// Under Forever food, drinks and bandages restore a quarter more than the tables above (the
+// items' tooltips and the client's spells): Blizzard's "WoW Forever Hotfixes - December 1, 2026"
+// (t/2403040), "Health granted by bandages, food, and healing potions (including rejuvenation and
+// discolored potions) increased by 25%." and "Mana gained from drinks increased by 25%." The
+// server's hotfix push 114504 (wago.tools, product wowf, build 1.60.1.71139) raises each spell's
+// amount a tick by 1.25, rounded half up: drinks 430 42 -> 53 to 1137 489 -> 611 (every 5 sec),
+// food 433 17 -> 21 to 597 -> 746 (every 5 sec), First Aid 746 11 -> 14 to 18610 250 -> 313 (every
+// sec). foreverRestorer works the new total out from the tick the same way.
+const foreverRestorerMultiplier = 1.25
+
+// foreverRestorer is r under Forever: its amount a tick of tickLength, times 1.25 rounded half up.
+func foreverRestorer(r restorer, tickLength time.Duration) restorer {
+	ticks := r.duration.Seconds() / tickLength.Seconds()
+	r.amount = math.Floor(r.amount/ticks*foreverRestorerMultiplier+0.5) * ticks
+	return r
 }
 
 // Recently Bandaged keeps us from the next bandage for 60 sec.

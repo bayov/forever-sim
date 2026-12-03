@@ -35,7 +35,7 @@ character_stats_results: {
   final_stats: 3.2
   final_stats: 5
   final_stats: 0
-  final_stats: 4530
+  final_stats: 6100
   final_stats: 42
   final_stats: 75
   final_stats: 75
@@ -267,43 +267,43 @@ dps_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 911.70683
-  tps: 788.85745
+  dps: 915.26367
+  tps: 792.41433
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 911.70683
-  tps: 788.85745
+  dps: 915.26367
+  tps: 792.41433
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 1006.30667
-  tps: 909.7036
+  dps: 1009.9825
+  tps: 913.3786
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 565.664
-  tps: 482.2024
+  dps: 567.2415
+  tps: 483.77927
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 565.664
-  tps: 482.2024
+  dps: 567.2415
+  tps: 483.77927
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 872.955
-  tps: 780.50864
+  dps: 874.675
+  tps: 782.23052
  }
 }
 dps_results: {

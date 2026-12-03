@@ -210,10 +210,12 @@ func TestSoloNormalMob(t *testing.T) {
 	if got := player.Dtps.Avg; math.Abs(got-wantDTPS) > 0.03*wantDTPS {
 		t.Errorf("from behind we took %.2f damage a second, want %.2f", got, wantDTPS)
 	}
-	// Naked, with 815 health and only white swings, we take about 1000 in the 42 sec it
-	// takes, so we die most of the time but not always.
-	if cod := player.ChanceOfDeath; cod < 0.75 || cod > 0.99 {
-		t.Errorf("a naked level 30 died to one level 30 mob %.1f%% of the time, want 75 to 99%%", 100*cod)
+	// Naked and with only white swings, we take about 1000 in the 42 sec it takes. With 815
+	// health we died 75 to 99% of the time; since Stamina gives 15 health a point above 20
+	// (Blizzard's hotfixes of 2026-12-01, was 10) we have about a fifth more and die about a third
+	// of the time.
+	if cod := player.ChanceOfDeath; cod < 0.15 || cod > 0.6 {
+		t.Errorf("a naked level 30 died to one level 30 mob %.1f%% of the time, want 15 to 60%%", 100*cod)
 	}
 	if got, back := front.RaidMetrics.Parties[0].Players[0].Dtps.Avg, player.Dtps.Avg; got <= back {
 		t.Errorf("from the front we took %.2f damage a second, from behind %.2f: parry haste should add some", got, back)
