@@ -8565,7 +8565,7 @@
    "title": "Mechanic fixes from a sweep against another simulator",
    "date": "2026-12-03",
    "baselineData": "04631ff49241d7691e6d01db09185f8c04e02a8e",
-   "endData": null,
+   "endData": "4f9d0c887909e78dbf53ade4244775a0b2f8b04d",
    "lines": [
     {
      "title": "Windfury Weapon's hits no longer roll Windfury Totem",
@@ -8839,6 +8839,20 @@
      "why": "item renamed, same numbers"
     }
    ]
+  },
+  {
+   "id": "2026-12-01-hotfix",
+   "type": "game",
+   "title": "Blizzard hotfixes of December 1",
+   "date": "2026-12-01",
+   "baselineData": "4f9d0c887909e78dbf53ade4244775a0b2f8b04d",
+   "endData": null,
+   "lines": [],
+   "internal": [],
+   "source": {
+    "label": "Blizzard: WoW Forever Hotfixes, December 1, 2026",
+    "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040/17"
+   }
   }
  ]
 }
