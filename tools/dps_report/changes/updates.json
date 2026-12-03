@@ -8438,7 +8438,7 @@
    "title": "Phase 0 fixes: Talisman of Ascendance and priest tank healers",
    "date": "2026-11-27",
    "baselineData": "2863aac2a74be679540bc53cf8bd75c4fba74f73",
-   "endData": null,
+   "endData": "04631ff49241d7691e6d01db09185f8c04e02a8e",
    "lines": [
     {
      "title": "Talisman of Ascendance loses a charge on every spell cast",
@@ -8556,6 +8556,287 @@
     {
      "commit": "447e6e8f",
      "why": "Talent search tie-break and its standard; no request changes."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-mechanics-sweep",
+   "type": "sim",
+   "title": "Mechanic fixes from a sweep against another simulator",
+   "date": "2026-12-03",
+   "baselineData": "04631ff49241d7691e6d01db09185f8c04e02a8e",
+   "endData": null,
+   "lines": [
+    {
+     "title": "Windfury Weapon's hits no longer roll Windfury Totem",
+     "kind": "sim",
+     "classes": [
+      "Shaman",
+      "Rogue",
+      "Warrior",
+      "Paladin",
+      "Hunter"
+     ],
+     "builds": [],
+     "note": "Windfury Weapon's extra attacks can't trigger Windfury Totem any more, so the weapon and the totem no longer chain. Enhancement loses the extra rolls and keeps Windfury Weapon, which still beats Flametongue Weapon by 70 to 90 DPS on every Enhancement build.",
+     "commits": [
+      "c521172491",
+      "c659786a6d"
+     ]
+    },
+    {
+     "title": "Seal of Command, Shank and Judgement of Command roll the totem and weapon procs as the game does",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Rogue"
+     ],
+     "builds": [],
+     "note": "Seal of Command rolls Windfury Totem, Shank rolls it too, and Judgement of Command makes one weapon-proc roll instead of two.",
+     "commits": [
+      "e59cadba38",
+      "746cead3fe"
+     ]
+    },
+    {
+     "title": "Destiny lasts 12 sec and weapon proc rates follow the measured values",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Warrior",
+      "Rogue",
+      "Hunter",
+      "Shaman"
+     ],
+     "builds": [],
+     "note": "Destiny's buff is 12 seconds. Hand of Edward procs 1.15 times a minute, Felstriker 0.5 and The Chief's Enforcer 1.0, among other measured rates.",
+     "commits": [
+      "8d1ed05682",
+      "0df86fdb9b"
+     ]
+    },
+    {
+     "title": "Crusader's Wrath and The Furious Storm roll once, off swings only",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Warrior",
+      "Rogue",
+      "Shaman"
+     ],
+     "builds": [],
+     "note": "Crusader's Wrath procs 1 time a minute and no longer from the totem's extra swing or from abilities. The Furious Storm likewise no longer rolls off an ability cast. Devilsaur Armor's spell hit works.",
+     "commits": [
+      "c3500b402c",
+      "e90ebb4b81"
+     ]
+    },
+    {
+     "title": "Suppressed hits reach no proc",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Hunter",
+      "Mage",
+      "Warlock",
+      "Priest",
+      "Druid"
+     ],
+     "builds": [],
+     "note": "Hits that the game marks as unable to proc (Warblade's No Procs strikes, Iceblade's hits, and the Suppress Caster Procs rows) trigger nothing. Warblade no longer rolls Weaponmaster or Unbridled Wrath.",
+     "commits": [
+      "4ded70d27b",
+      "b35c343b59"
+     ]
+    },
+    {
+     "title": "Deadly Poison, Death Mark and Venom",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "builds": [],
+     "note": "Deadly Poison does 0.9% of attack power a tick and stack, Death Mark stores physical damage only, and Venom goes up before its Shank's damage.",
+     "commits": [
+      "325ca0a56e",
+      "dd3d7f0d3d",
+      "8ef8125663"
+     ]
+    },
+    {
+     "title": "Hunter haste, pet focus and the hawk",
+     "kind": "sim",
+     "classes": [
+      "Hunter"
+     ],
+     "builds": [],
+     "note": "Gear haste counts once for the ranged weapon, Iron Counterweight hastes melee only, the pet's focus regenerates with the hunter's ranged haste, a thrown weapon shoots nothing, and the hawk crits as the pet with dodges and no expertise.",
+     "commits": [
+      "01cf2cc92f",
+      "a8e5b461096",
+      "fd709dfe1b",
+      "0ad0468790"
+     ]
+    },
+    {
+     "title": "Hunters wear the reranked Phase 0 gear",
+     "kind": "gear",
+     "classes": [
+      "Hunter"
+     ],
+     "builds": [],
+     "note": "Beast Mastery, Marksmanship and Lone Wolf wear new Phase 0 sets, picked again after the haste fixes.",
+     "commits": [
+      "37a2cb0e36",
+      "484e90efd0",
+      "bd004f0d57",
+      "cb6d2ebe4c"
+     ]
+    },
+    {
+     "title": "Gear spell haste counts once",
+     "kind": "sim",
+     "builds": [],
+     "note": "Spell haste from gear is added once, and bonus melee haste reaches the swing timer.",
+     "commits": [
+      "179fa0c937"
+     ]
+    },
+    {
+     "title": "One elixir per stat",
+     "kind": "sim",
+     "builds": [],
+     "note": "Two elixirs of one stat count only the stronger, so Elixir of the Mongoose and Elixir of Ferocity no longer both add Agility.",
+     "commits": [
+      "98574786e4"
+     ]
+    },
+    {
+     "title": "Weapon swaps keep each weapon's imbue and effects",
+     "kind": "sim",
+     "builds": [],
+     "note": "A swapped-in weapon keeps its own oil, stone and imbue, works its procs at its own speed and its use only while worn.",
+     "commits": [
+      "009e4425ad"
+     ]
+    },
+    {
+     "title": "Smokey's Lighter and Chained Essence never miss or resist",
+     "kind": "sim",
+     "builds": [],
+     "note": "Both trinkets land every hit and tick against any level, and the lighter can still crit.",
+     "commits": [
+      "77f695752e"
+     ]
+    },
+    {
+     "title": "Spell fixes: Decimation, Arcane Blast, Soul Siphon, Frostfire Bolt and Blood Fury",
+     "kind": "sim",
+     "classes": [
+      "Warlock",
+      "Mage"
+     ],
+     "builds": [],
+     "note": "Decimation's bonus works at any target health, Arcane Blast adds its charge before its damage, Soul Siphon reads the target's effects at each tick, Frostfire Bolt's damage over time takes Spell Piercing, and Blood Fury raises one school's spell damage too.",
+     "commits": [
+      "f53ec92301",
+      "fd9f5cb1a1",
+      "b050cd0e42",
+      "f3c57e33de",
+      "be5ece4a3f"
+     ]
+    },
+    {
+     "title": "Revelation: totem attacks out, overload copies in, missiles by their launch",
+     "kind": "sim",
+     "classes": [
+      "Shaman"
+     ],
+     "builds": [],
+     "note": "Revelation's totem attacks no longer trigger it, overload copies count, and its missiles are counted when launched.",
+     "commits": [
+      "b8a4afd7ef",
+      "9c69e1c64f"
+     ]
+    },
+    {
+     "title": "Balance reworked after hotfix push 114344",
+     "kind": "game",
+     "classes": [
+      "Druid"
+     ],
+     "builds": [
+      "druid__balance",
+      "druid__balance-duty-ff",
+      "druid__balance-wrath",
+      "druid__balance-wrath-duty-ff"
+     ],
+     "note": "New Balance talents and presets: the points the hotfix freed go to new picks, and the rotation is re-searched.",
+     "commits": [
+      "8d1932fb56",
+      "780bf73c3f"
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "commit": "7f14653723",
+     "why": "BayovCore mailbox scrape, no build input"
+    },
+    {
+     "commit": "dc7eb8c8ff",
+     "why": "leveling plan, not a report build"
+    },
+    {
+     "commit": "8fb7b7518e",
+     "why": "test golden only"
+    },
+    {
+     "commit": "ad432e5887",
+     "why": "test golden only"
+    },
+    {
+     "commit": "4dbd95ff8b",
+     "why": "test golden only"
+    },
+    {
+     "commit": "5bc91ad80b",
+     "why": "test results file only"
+    },
+    {
+     "commit": "a4b5e0d3837",
+     "why": "rotopt ranking tool only"
+    },
+    {
+     "commit": "8e4abf3249",
+     "why": "gear list note only"
+    },
+    {
+     "commit": "0c398ab38b",
+     "why": "gear list ranking, builds' gear unchanged here"
+    },
+    {
+     "commit": "cc4083a542",
+     "why": "gear list rule, no build gear change"
+    },
+    {
+     "commit": "3523065f4f",
+     "why": "gear list ranking only"
+    },
+    {
+     "commit": "5912744f78",
+     "why": "item condition labels only"
+    },
+    {
+     "commit": "2b5058110d",
+     "why": "item database reveal, no worn item"
+    },
+    {
+     "commit": "061f80a0d8",
+     "why": "item renamed, same numbers"
     }
    ]
   }
