@@ -253,8 +253,9 @@ func (druid *Druid) healTarget(target *core.Unit) *core.Unit {
 //   - Gift of Nature (17104): 2% a point on Healing Touch, Regrowth, Tranquility and Swiftmend (its
 //     first effect, all of the spell) and on the periodic part of Rejuvenation, Regrowth and Wild Growth
 //     (its second). Each heal takes it once, Regrowth's HoT too.
-//   - Genesis (1223081): 2% a point on the periodic part of Rejuvenation, Regrowth and Wild Growth, and
-//     on Swiftmend (its second effect), not on Tranquility.
+//   - Genesis (1223081): 2% a point on the periodic part of Rejuvenation, Regrowth, Wild Growth and
+//     Tranquility, and on Swiftmend (its second effect). Tranquility since server push 114405
+//     (2026-11-25): SpellEffect 1210794 EffectSpellClassMask_0 2228818 → 2228946 (+0x80).
 //   - Improved Rejuvenation (17111): 5% a point on Rejuvenation.
 func (druid *Druid) giftOfNatureMultiplier() float64 {
 	return 1 + 0.02*float64(druid.Talents.GiftOfNature)
@@ -546,7 +547,7 @@ func (druid *Druid) newTranquilityConfig(r healRank, rank int) core.SpellConfig 
 			},
 		},
 
-		DamageMultiplier: druid.giftOfNatureMultiplier(),
+		DamageMultiplier: druid.giftOfNatureMultiplier() * druid.genesisHealingMultiplier(),
 		ThreatMultiplier: 1 - 0.5*float64(druid.Talents.ImprovedTranquility),
 		BonusCoefficient: TranquilityTickCoefficient,
 

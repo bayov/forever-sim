@@ -140,8 +140,8 @@ func TestDruidTier1Restoration(t *testing.T) {
 	}
 }
 
-// Gift of Nature 5/5 adds 10% to Tranquility and Wild Growth; Genesis 5/5 10% to Wild Growth and
-// nothing to Tranquility.
+// Gift of Nature 5/5 adds 10% to Tranquility and Wild Growth; Genesis 5/5 10% to both too
+// (Tranquility since server push 114405, 2026-11-25).
 func TestDruidTalentsOnTranquilityAndWildGrowth(t *testing.T) {
 	mults := func(talents map[string]int) (float64, float64) {
 		talents["wildGrowth"] = 1
@@ -160,7 +160,7 @@ func TestDruidTalentsOnTranquilityAndWildGrowth(t *testing.T) {
 		describe string
 	}{
 		{map[string]int{"giftOfNature": 5}, 1.1, 1.1, "Gift of Nature 5/5"},
-		{map[string]int{"genesis": 5}, 1, 1.1, "Genesis 5/5"},
+		{map[string]int{"genesis": 5}, 1.1, 1.1, "Genesis 5/5"},
 	} {
 		tr, wg := mults(c.talents)
 		if !druidNear(tr/tr0, c.tr, 0.002) || !druidNear(wg/wg0, c.wg, 0.002) {

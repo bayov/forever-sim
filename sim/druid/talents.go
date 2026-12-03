@@ -114,10 +114,12 @@ func (druid *Druid) applyStarlightWrath() {
 	})
 }
 
-// Genesis: 2% a point more periodic damage from Moonfire, Insect Swarm, Rake and Rip (its healing
-// over time and on Swiftmend is genesisHealingMultiplier in healing.go). 1% a point before the launch realms'
-// 2026-10-30 hotfix doubled its TraitDefinitionEffectPoints curves (85325, 97153; wago.tools
-// hotfixes, region 91, build 70707).
+// Genesis: 2% a point more periodic damage from Moonfire, Insect Swarm, Rake and Rip, and 2% a point
+// more damage from Hurricane (its healing over time, on Tranquility and on Swiftmend is
+// genesisHealingMultiplier in healing.go). 1% a point before the launch realms' 2026-10-30 hotfix
+// doubled its TraitDefinitionEffectPoints curves (85325, 97153; wago.tools hotfixes, region 91,
+// build 70707). Hurricane since server push 114405 (2026-11-25): SpellEffect 1291838, the modifier on
+// all of the spell, EffectSpellClassMask_0 0 → 4194304 (Hurricane 16914).
 func (druid *Druid) applyGenesis() {
 	points := druid.Talents.Genesis
 	if points == 0 {
@@ -127,6 +129,9 @@ func (druid *Druid) applyGenesis() {
 		spells := druid.balanceSpells(druid.Moonfire, druid.InsectSwarm, []*DruidSpell{druid.Rake, druid.Rip})
 		for _, spell := range spells {
 			spell.PeriodicDamageMultiplierAdditive += 0.02 * float64(points)
+		}
+		for _, spell := range druid.balanceSpells(druid.Hurricane) {
+			spell.DamageMultiplierAdditive += 0.02 * float64(points)
 		}
 	})
 }
