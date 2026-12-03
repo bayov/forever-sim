@@ -7,6 +7,15 @@ import { validWeaponCombo } from './utils.js';
 
 type InternalGear = Record<ItemSlot, EquippedItem | null>;
 
+/**
+ * Whether a character can't wear both items: two copies of a unique item, or two items of
+ * one unique-equip category (Don Julio's Band and Don Rodrigo's Band, say).
+ */
+export function uniqueEquipConflict(a: Item, b: Item): boolean {
+	if (a.id == b.id) return a.unique;
+	return a.uniqueCategory != 0 && a.uniqueCategory == b.uniqueCategory;
+}
+
 abstract class BaseGear {
 	protected readonly gear: InternalGear;
 
@@ -64,15 +73,14 @@ abstract class BaseGear {
 	}
 
 	private removeUniqueItems(gear: Partial<InternalGear>, newItem: EquippedItem) {
-		if (newItem.item.unique) {
-			this.getItemSlots()
-				.map(slot => Number(slot) as ItemSlot)
-				.forEach(slot => {
-					if (gear[slot]?.item.id == newItem.item.id) {
-						gear[slot] = null;
-					}
-				});
-		}
+		this.getItemSlots()
+			.map(slot => Number(slot) as ItemSlot)
+			.forEach(slot => {
+				const worn = gear[slot]?.item;
+				if (worn && uniqueEquipConflict(worn, newItem.item)) {
+					gear[slot] = null;
+				}
+			});
 	}
 
 	private static validateWeaponCombo(gear: Partial<InternalGear>, newSlot: ItemSlot) {

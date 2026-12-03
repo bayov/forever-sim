@@ -108,6 +108,10 @@ message UIItem {
 	double crit_rating = 33;
 	ItemQuality quality = 18;
 	bool unique = 19;
+	// The item's unique-equip category (ItemSparse LimitCategory): a character wears at most
+	// one item of a category, 0 for none. Items in one category conflict like two copies of a
+	// unique item.
+	int32 unique_category = 38;
 	bool heroic = 20;
 
 	// Classes that are allowed to use the item. Empty indicates no special class restrictions.

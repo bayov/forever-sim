@@ -18,6 +18,9 @@ const (
 	damageTypeHeader = "DamageType"
 	// The classes that can wear the item, as a class mask (-1 for all).
 	allowableClassHeader = "AllowableClass"
+	// The item's ItemLimitCategory: a character wears at most one item of a category. Only
+	// Classic's file has the column; the Forever client file does not.
+	limitCategoryHeader = "LimitCategory"
 
 	flag1AllianceOnly = 0x6002
 	flag1HordeOnly    = 0x6001
@@ -31,6 +34,8 @@ type WagoDbItem struct {
 	HasDamageType bool
 	// The ItemSparse class mask, 0 when the row has none.
 	ClassMask int
+	// The ItemSparse LimitCategory, 0 when the item has none.
+	LimitCategory int32
 }
 
 // The class bits of the nine classes Classic has. A mask with all of them limits nothing.
@@ -162,6 +167,13 @@ func ParseWagoDB(dbContents string) map[int32]WagoDbItem {
 		}
 		parseDamageType(&item, row[headerMap[damageTypeHeader]], row)
 		parseClassMask(&item, row[headerMap[allowableClassHeader]], row)
+		if col, ok := headerMap[limitCategoryHeader]; ok && row[col] != "" {
+			category, err := strconv.Atoi(row[col])
+			if err != nil {
+				log.Fatalf("Cannot parse LimitCategory from row %v: %v", row, err)
+			}
+			item.LimitCategory = int32(category)
+		}
 		result[int32(itemID)] = item
 	}
 
