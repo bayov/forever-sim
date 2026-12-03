@@ -71,8 +71,9 @@ func TestLevelingRestorers(t *testing.T) {
 func TestPrepareLevelingEncounter(t *testing.T) {
 	raid := &proto.Raid{Parties: []*proto.Party{{Players: []*proto.Player{{Class: proto.Class_ClassShaman, Level: 30}}}}}
 	spread := int32(2)
-	enc := prepareLevelingEncounter(raid, &proto.Encounter{Leveling: &proto.LevelingOptions{MobLevelOffset: 1, MobLevelSpread: &spread, MaxPackSize: 3},
-		ExecuteProportion_20: 0.2, ExecuteProportion_25: 0.25, ExecuteProportion_35: 0.35, Pvp: true, PvpMeleeDowntime: 0.3})
+	encounter := &proto.Encounter{Leveling: &proto.LevelingOptions{MobLevelOffset: 1, MobLevelSpread: &spread, MaxPackSize: 3},
+		ExecuteProportion_20: 0.2, ExecuteProportion_25: 0.25, ExecuteProportion_35: 0.35, Pvp: true, PvpMeleeDowntime: 0.3}
+	enc := prepareLevelingEncounter(raid, encounter, proto.Ruleset_RulesetForever)
 	if enc.Duration != 1200 || enc.UseHealth {
 		t.Errorf("duration %.0f and use health %v, want 1200 and false", enc.Duration, enc.UseHealth)
 	}
@@ -84,6 +85,15 @@ func TestPrepareLevelingEncounter(t *testing.T) {
 		levels[mob.Level]++
 		if mob.MobType != proto.MobType_MobTypeBeast {
 			t.Errorf("a mob of type %s, want the default beast", mob.MobType)
+		}
+		// Forever's outdoor enemies deal 20% more (Dec 1 2026 hotfix); Classic's don't.
+		if want := NormalMobStatsAt(mob.Level).MinDamage * 1.2; math.Abs(mob.MinBaseDamage-want) > 1e-9 {
+			t.Errorf("a level %d mob swings for at least %.2f under Forever, want %.2f", mob.Level, mob.MinBaseDamage, want)
+		}
+	}
+	for _, mob := range prepareLevelingEncounter(raid, encounter, proto.Ruleset_RulesetClassic).Targets {
+		if want := NormalMobStatsAt(mob.Level).MinDamage; mob.MinBaseDamage != want {
+			t.Errorf("a level %d mob swings for at least %.2f under Classic, want %.2f", mob.Level, mob.MinBaseDamage, want)
 		}
 	}
 	for l := int32(29); l <= 33; l++ {

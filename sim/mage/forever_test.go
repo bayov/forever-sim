@@ -14,6 +14,14 @@ import (
 // Mechanics of the Forever talents that a DPS number alone would not catch.
 
 func newMageSim(t *testing.T, talents string) (*core.Simulation, *Mage) {
+	return newMageSimTargets(t, talents, 1)
+}
+
+func newMageSimTargets(t *testing.T, talents string, numTargets int) (*core.Simulation, *Mage) {
+	targets := make([]*proto.Target, numTargets)
+	for i := range targets {
+		targets[i] = core.NewDefaultTarget()
+	}
 	player := &proto.Player{
 		Race:          proto.Race_RaceGnome,
 		Class:         proto.Class_ClassMage,
@@ -25,7 +33,7 @@ func newMageSim(t *testing.T, talents string) (*core.Simulation, *Mage) {
 	}
 	sim := core.NewSim(&proto.RaidSimRequest{
 		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
-		Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+		Encounter:  &proto.Encounter{Duration: 60, Targets: targets},
 		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 	}, simsignals.CreateSignals())
 	sim.Reset()
@@ -1159,5 +1167,43 @@ func TestMageIgniteOnFlamestrikeBurn(t *testing.T) {
 	advance(8 * time.Second)
 	if got := mage.Ignite.SpellMetrics()[target.UnitIndex].Casts; got != 5 {
 		t.Errorf("%d ignites after Flamestrike's hit and its four burn crits, want 5", got)
+	}
+}
+
+// Fingers of Frost rolls once a Cone of Cold cast, however many targets it strikes: the Dec 1 2026
+// hotfix post's "no longer rolls 1 time for every target struck by an Area of Effect", which the
+// sim takes past Blizzard to every area chill (user ruling 2026-12-03).
+func TestMageConeOfColdFingersOfFrostOncePerCast(t *testing.T) {
+	sim, mage := newMageSimTargets(t, "0002052011003--053500030100331251", 3)
+	if got := len(sim.Encounter.ActiveTargetUnits); got != 3 {
+		t.Fatalf("%d targets, want 3", got)
+	}
+	cone := topRank(t, "Cone of Cold", mage.ConeOfCold)
+	cone.BonusHitRating += 100 * core.SpellHitRatingPerHitChance
+	cone.Cost.Multiplier = 0
+	mage.DistanceFromTarget = 5
+	mage.fingersOfFrostChance = 1
+	landed := func(spell *core.Spell) (n int32) {
+		for _, m := range spell.SpellMetrics() {
+			n += m.Hits + m.Crits
+		}
+		return n
+	}
+	for cast := 1; cast <= 2; cast++ {
+		cone.CD.Reset()
+		mage.SetGCDTimer(sim, sim.CurrentTime)
+		before, hits := mage.fingersOfFrostGrants, landed(cone)
+		if !cone.Cast(sim, mage.CurrentTarget) {
+			t.Fatalf("Cone of Cold didn't cast")
+		}
+		if got := landed(cone) - hits; got != 3 {
+			t.Fatalf("Cone of Cold landed on %d targets, want 3", got)
+		}
+		if got := mage.fingersOfFrostGrants - before; got != 1 {
+			t.Errorf("cast %d: Cone of Cold on 3 targets rolled Fingers of Frost %d times, want 1", cast, got)
+		}
+		sim.AddPendingAction(&core.PendingAction{NextActionAt: sim.CurrentTime + 2*time.Second, OnAction: func(*core.Simulation) {}})
+		for until := sim.CurrentTime + 2*time.Second; sim.CurrentTime < until && !sim.Step(); {
+		}
 	}
 }

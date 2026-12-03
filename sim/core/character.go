@@ -392,7 +392,8 @@ func (character *Character) addUniversalStatDependencies() {
 // Under Forever each point of Stamina above 20 gives a player 15 health (was 10): Blizzard's
 // "WoW Forever Hotfixes - December 1, 2026" (t/2403040), "Stamina now provides 15 health per point
 // (was 10 health per point) of Stamina above 20 points of Stamina." The note names players, so a
-// pet keeps addUniversalStatDependencies' 10 (it never comes through here). On top of those 10, so
+// pet keeps addUniversalStatDependencies' 10 (it never comes through here; user ruling 2026-12-03,
+// standards 45, notes.md Need to Verify). On top of those 10, so
 // the first 20 Stamina still give 1 health each: 20 - 15*20 in all.
 const ForeverHealthPerStamina = 15.0
 

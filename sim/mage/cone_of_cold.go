@@ -32,8 +32,9 @@ const WintersChillCoeffPerStack = 0.07
 
 // Cone of Cold under Forever: an instant cone at the targets in front, which a mage can only cast
 // with the target within its radius (Arctic Reach adds 10% a point). The slow does nothing to a
-// boss. It is a Chill (the Permafrost mask, 0x100000), so each hit rolls Fingers of Frost, and
-// binary like every spell with a slow. Its mask (0x200) takes Improved Cone of Cold, Ice Shards,
+// boss. It is a Chill (the Permafrost mask, 0x100000), so it rolls Fingers of Frost, once a cast
+// however many targets it hits (the Dec 1 2026 hotfix, talents.go), and is binary like every spell
+// with a slow. Its mask (0x200) takes Improved Cone of Cold, Ice Shards,
 // Elemental Precision, Arcane Power, Arcane Instability, Clearcasting and Ice Barrier's and Frigid
 // Power's Frost damage, and Frost Channeling's cost (0x80000); Combustion's mask leaves it out, and
 // Cold Snap resets it. Every rank is a trainer rank, so there is no book rank to leave out.

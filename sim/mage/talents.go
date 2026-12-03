@@ -304,7 +304,11 @@ func (mage *Mage) applyArcaneConcentration() {
 		},
 		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
 			// EV-0116: a Blizzard cast rolls the talent once, however many enemies it hits, and its
-			// ticks never do (in 769 casts and 5,258 tick batches of 35 mages' Forever logs).
+			// ticks never do (in 769 casts and 5,258 tick batches of 35 mages' Forever logs). Every
+			// rank does: the December 1, 2026 hotfix ("Blizzard was still rolling for Clearcasting
+			// activations at lower ranks and rolling twice on max rank") doesn't say whether lower
+			// ranks stop rolling, and the client's tables don't either (user ruling 2026-12-03,
+			// standards 45; notes.md Need to Verify).
 			if forever && spell.SpellCode == SpellCode_MageBlizzard {
 				roll(sim, procChance)
 				return
@@ -866,9 +870,21 @@ func (mage *Mage) applyFingersOfFrost() {
 			aura.Activate(sim)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if result.Landed() && spell.Flags.Matches(SpellFlagChillSpell) {
-				mage.procFingersOfFrost(sim, spell)
+			if !result.Landed() || !spell.Flags.Matches(SpellFlagChillSpell) {
+				return
 			}
+			// Under Forever an area chill rolls once a cast, on its first hit that lands, however
+			// many targets it strikes: Blizzard's Dec 1 2026 hotfix post (t/2403040), "Fingers of
+			// Frost no longer rolls 1 time for every target struck by an Area of Effect". The post
+			// names only Blizzard's waves (blizzard.go); the sim applies its first sentence to Cone
+			// of Cold too (user ruling 2026-12-03, notes.md Need to Verify).
+			if spell.SpellCode == SpellCode_MageConeOfCold && sim.IsForever() {
+				if mage.fingersOfFrostAreaRoll == spell && mage.fingersOfFrostAreaRollAt == sim.CurrentTime {
+					return
+				}
+				mage.fingersOfFrostAreaRoll, mage.fingersOfFrostAreaRollAt = spell, sim.CurrentTime
+			}
+			mage.procFingersOfFrost(sim, spell)
 		},
 	})
 }

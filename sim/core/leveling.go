@@ -280,10 +280,16 @@ func levelingPlayerLevel(raidProto *proto.Raid) int32 {
 	return CharacterMaxLevel
 }
 
+// ForeverOutdoorEnemyDamage is how much more damage every outdoor world enemy deals under Forever:
+// Blizzard's "WoW Forever Hotfixes - December 1, 2026" (t/2403040), "Damage done by all outdoor
+// world enemies increased by 20%", alongside 15 health per Stamina (user ruling 2026-12-03). The
+// mob table (mob_stats_auto_gen.go) is the 1.12 world database's, from before it.
+const ForeverOutdoorEnemyDamage = 1.2
+
 // prepareLevelingEncounter turns a leveling encounter into one the sim can build: a timed
 // fight of the session's length with the mob pool as its targets. Any other encounter comes
 // back as it was.
-func prepareLevelingEncounter(raidProto *proto.Raid, encounterProto *proto.Encounter) *proto.Encounter {
+func prepareLevelingEncounter(raidProto *proto.Raid, encounterProto *proto.Encounter, ruleset proto.Ruleset) *proto.Encounter {
 	if encounterProto == nil || encounterProto.Leveling == nil {
 		return encounterProto
 	}
@@ -307,6 +313,9 @@ func prepareLevelingEncounter(raidProto *proto.Raid, encounterProto *proto.Encou
 	for _, mobLevel := range levelingMobLevels(level, opts) {
 		for range opts.maxPack {
 			mob := NormalMobTarget(mobLevel, opts.mobType, opts.armorMultiplier)
+			if ruleset == proto.Ruleset_RulesetForever {
+				mob.MinBaseDamage *= ForeverOutdoorEnemyDamage
+			}
 			mob.TankIndex = -1 // We tank them all, which newLevelingSession sets.
 			prepared.Targets = append(prepared.Targets, mob)
 		}

@@ -427,6 +427,20 @@ Text, cosmetic or out of scope, no rows: world buffs (Battle Shout 25101, Warchi
 | SHR-HF-11 | client 71139 (Blizzard 11-23 "Darkmoon Faire buffs twice as much power") | Sayge's Dark Fortunes: the cast spells 23735-23738/23766-23769 become dummies; only the self copies 1304769-1304782 (10%, stat fortunes now aura 137) remain, so the doubling was two 10% auras stacking | minor (no request takes a fortune) | SpellEffect 696766 aura 79 -> 4 (23768); 1304769 aura 79 bp 10 unchanged; 1304782 aura 80 -> 137 bp 10 | landed | `sim/core/buffs.go` ApplySaygesFortunes 10% once; closes SHR-HF-08 and finding client_update-20261124-1 |
 | SHR-HF-12 | foreverchanges hotfix 11-24 | Blackhand's Breadth's mark physical and unresistable | yes (24 requests) | server | wrong | `sim/common/item_effects.go` BlackhandsBreadth still Shadow / magic hit; finding mechanics-20261125-2 |
 
+## Blizzard hotfixes of December 1, 2026 (server, still build 1.60.1.71139)
+
+Blizzard's "WoW Forever Hotfixes - December 1, 2026" (t/2403040 post 17), server pushes 114407 and 114504. PR #142 (2026-12-02) applied the Stamina, potion, food and drink, item and Blizzard Fingers of Frost lines; the user's ruling of 2026-12-03 (standards 45) settled the five it left open. The Arcane, Fire, Priest, Shaman and Affliction lines name bugs the sim never had.
+
+| ID | Source | Change | L60 DPS? | Client check | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| SHR-HF-13 | Blizzard 12-01 | Players get 15 health a point of Stamina above 20 (was 10) | yes (health only; tanks and healing benches) | server | landed (PR #142) | `sim/core/character.go` ForeverHealthPerStamina |
+| SHR-HF-14 | Blizzard 12-01 | Pets: the Stamina line names players | minor | server | kept at 10 (to verify, notes.md All classes) | `sim/core/character.go` (pets never take addForeverStaminaHealth) |
+| SHR-HF-15 | Blizzard 12-01 | Outdoor world enemies deal 20% more | no (leveling sim only) | server | landed (2026-12-03) | `sim/core/leveling.go` ForeverOutdoorEnemyDamage on the mobs' MinBaseDamage |
+| MAGE-HF-04 | Blizzard 12-01 | Blizzard "was still rolling for Clearcasting activations at lower ranks and rolling twice on max rank" | no (no preset casts Blizzard) | 71139: ranks 10, 6141, 8427, 10185 to 10187 share SpellClassOptions mask 524416; only 10 has a SpellAuraOptions row (115732, ProcTypeMask 0) | kept: once a cast at every rank, EV-0116 (to verify, notes.md Mage) | `sim/mage/talents.go` applyArcaneConcentration |
+| MAGE-HF-05 | Blizzard 12-01 | Fingers of Frost rolls once a wave of Blizzard, not once a target struck | no (one target) | server | landed (PR #142 for Blizzard; 2026-12-03 for Cone of Cold, to verify) | `sim/mage/blizzard.go` OnTick; `sim/mage/talents.go` Fingers of Frost Talent |
+| WL-HF-09 | Blizzard 12-01 | Succubus and Incubus "not getting the correct spell critical strike chance", no number | yes (Succubus requests) | server | kept: the warlock's spell crit, EV-0081 (to verify, notes.md Warlock) | `sim/warlock/pet.go` makeStatInheritance |
+| SHR-HF-16 | Blizzard 12-01; push 114407 | Don Julio's Band and Don Rodrigo's Band share a unique-equip category; Don Rodrigo's open to every class | minor (no set wears both) | client ItemSparse LimitCategory still 0 | landed (PR #142 class limit; 2026-12-03 category 100001) | `tools/database/gen_db/main.go` uniqueCategoryOverrides, ApplyForeverClassLimitHotfixes |
+
 ## Per-class ledgers
 
 Each section below has five parts:

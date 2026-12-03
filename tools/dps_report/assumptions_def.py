@@ -395,7 +395,7 @@ A = [
  dict(key='mage_cone_of_cold', cls='Mage', group='frost', label='Can Frost stand in Cone of Cold range?',
       short="No. The preset stays at range and never casts Cone of Cold.",
       desc="Standing within 10 yards of the boss depends on the fight, so the preset stays at 30 yards. With its talents, the cone at 10 yards gains only about 1 DPS. wowsims/forever's deep Frost build, with both cone talents, does about 5% less than the preset.",
-      src="Sims of the Frost preset at 10 yards. wowsims/forever's Frost preset and talents. Hotfix 112694 (Winter's Chill).",
+      src="Sims of the Frost preset at 10 yards. wowsims/forever's Frost preset and talents. Hotfix 112694 (Winter's Chill). Blizzard's December 1, 2026 hotfixes: Fingers of Frost rolls once per area spell cast, not once per target, which the sim also applies to Cone of Cold (the same against one boss).",
       builds=['mage__frost'],
       settings=[S('expected', 'At range (30 yards)', 'no Cone of Cold', 'The preset stays at range.')],
       default='expected', expected='expected'),

@@ -71,7 +71,7 @@ func NewEnvironment(raidProto *proto.Raid, encounterProto *proto.Encounter, rule
 	}
 
 	raidProto = prepareLevelingRaid(raidProto, encounterProto)
-	encounterProto = prepareLevelingEncounter(raidProto, encounterProto)
+	encounterProto = prepareLevelingEncounter(raidProto, encounterProto, ruleset)
 	env.construct(raidProto, encounterProto)
 	raidStats := env.initialize(raidProto, encounterProto)
 	env.finalize(raidProto, encounterProto, raidStats, runFakePrepull)

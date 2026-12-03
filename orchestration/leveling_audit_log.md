@@ -103,6 +103,16 @@ the template.
 
 ## shaman_enh_leveling, Level 30 solo (`tools/rotopt/leveling/level30_enh_solo.json`)
 
+### Pass 10, 2026-12-03 (optimizer after the December 1 hotfix's +20% outdoor mob damage, from pass 9's 82.7 mobs)
+
+No auditor round, the optimizer only (`-iters 400 -confirm-iters 2000`, then 4000 sessions on
+seeds 1 and 1000001). Pass 9's rotation: 85.1 before the hotfix, 82.7 after. Pass 10: 91.52 (0.05)
+and 91.41 (0.05), 93.5 with the old mob damage. Kept, in order found: oocHealBelow 40 -> 0,
+chainHealth 70 -> 80, chainTargetBelow 100 -> 70, earthTotem 1 -> 2 (Stoneskin), healingStream
+0 -> 1, restUntilMana 80 -> 90, chainStand 1 -> 0 (run), shockMana 60 -> 30, fireNova 1 -> 0.
+Flat or worse: chainLightning, airTotem, recall, chainDyingMana 20/60/80, healingStream back to
+0 (-3.6) in round 3.
+
 ### Pass 4, 2026-10-15 (one imbue: Windfury Weapon alone, 91.9 mobs)
 
 The settings had Rockbiter Weapon in the consumes and Windfury Weapon in the class options,

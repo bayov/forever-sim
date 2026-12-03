@@ -119,6 +119,10 @@ type Mage struct {
 	// A cast that granted the Fingers of Frost charges from inside its own effects, which spends
 	// none of them.
 	fingersOfFrostGrantedBy *core.Spell
+	// The area chill cast (Cone of Cold) that last rolled Fingers of Frost, and when, so the
+	// cast's other targets don't roll it again.
+	fingersOfFrostAreaRoll   *core.Spell
+	fingersOfFrostAreaRollAt time.Duration
 }
 
 // Agent is a generic way to access underlying mage on any of the agents.
@@ -167,6 +171,7 @@ func (mage *Mage) Initialize() {
 func (mage *Mage) Reset(sim *core.Simulation) {
 	mage.presenceOfMindSpentAt = -1
 	mage.fingersOfFrostGrantedBy = nil
+	mage.fingersOfFrostAreaRoll = nil
 }
 
 func NewMage(character *core.Character, options *proto.Player) *Mage {

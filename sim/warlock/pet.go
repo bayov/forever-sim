@@ -282,7 +282,10 @@ const demonMeleeCritPercent = 0.7
 //     2026-11-25 the demon's melee crit was the warlock's spell crit too, on the user's ruling to model
 //     Blizzard's intent (AidanZMoon on forever-bugs #331: demons "should be getting their master's
 //     spell crit as their own melee AND spell crit chance"), which is not live; the user's ruling of
-//     2026-11-25 replaced it with EV-0081's log.
+//     2026-11-25 replaced it with EV-0081's log. Blizzard's December 1, 2026 hotfix ("succubus and
+//     incubus were not getting the correct spell critical strike chance") gives no number, so the
+//     demon keeps the warlock's spell crit (user ruling 2026-12-03, standards 45; notes.md Need to
+//     Verify).
 //
 // notes.md lists what is still unmeasured.
 func (warlock *Warlock) makeStatInheritance(mp5PerOwnerIntellect float64) core.PetStatInheritance {

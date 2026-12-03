@@ -8,6 +8,10 @@ Row N needs 5*(N-1) points spent in that tree. Row 1 is the top row. Rows 3, 4, 
 
 Warning on multi-rank NEW and CHANGED talents: the footage showed rank 1 only. The dataset scaled the other ranks linearly from rank 1, which sometimes produces nonsense (for example Maelstrom Weapon rank 5 reading 'stacks up to 25 times'). The beta client's rank curves (TraitDefinitionEffectPoints, build 1.60.1.70338) have since settled every rank, see the section above; the tags below say so. Read the Note line, it says when a higher rank was actually seen on a BlizzCon slide.
 
+## Blizzard hotfixes of December 1, 2026
+
+- "Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina" names players. The sim gives the hunter 15 and the pet 10 a point of its Stamina still (user ruling 2026-12-03, orchestration/standards.md 45; notes.md Need to Verify).
+
 ## Launch: client 1.60.1.70753 and the 2026-11-03 hotfix
 
 Blizzard's development notes of 2026-11-02 (post 9) raise the hunter's damage. Client 1.60.1.70753 has none of the numbers, but the launch realms' server hotfix of 2026-11-03 (push 113534 on client 1.60.1.70707, in wago.tools' hotfix log; foreverchanges.pro's "November 3 hotfix") has all of them, rank by rank:

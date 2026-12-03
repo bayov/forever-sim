@@ -8,6 +8,11 @@ Row N needs 5*(N-1) points spent in that tree. Row 1 is the top row. Rows 3, 4, 
 
 Warning on multi-rank NEW and CHANGED talents: the footage showed rank 1 only. The dataset scaled the other ranks linearly from rank 1, which sometimes produces nonsense (for example Maelstrom Weapon rank 5 reading 'stacks up to 25 times'). Treat rank 1 as observed and the rest as a guess until the beta client is out. The [ranks settled: 70338 trait curves] tag marks every multi-rank new or changed talent. Read the Note line, it says when a higher rank was actually seen on a BlizzCon slide.
 
+## Blizzard hotfixes of December 1, 2026
+
+- "Fixed an issue where succubus and incubus were not getting the correct spell critical strike chance." No number. The sim gives the demons the warlock's spell crit and none of their own (EV-0081), which is what Blizzard said they should have, so it stays (user ruling 2026-12-03, orchestration/standards.md 45; notes.md Need to Verify).
+- "Stamina now provides 15 health per point" names players: the sim gives demons 10 a point of their own Stamina still (same ruling, Need to Verify). The demons' health from the warlock's Stamina (2 a point) is unchanged.
+
 ## Hotfix 113766 (November 10, build 1.60.1.70888)
 
 - Wrack: 30% less damage. Server hotfix 113766, SpellEffect 1349556: 25.2 a second plus 1.75 a level above 40 (60.2 at 60, was 86) and a 0.2002 coefficient (was 0.286).

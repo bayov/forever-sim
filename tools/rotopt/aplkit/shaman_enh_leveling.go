@@ -84,7 +84,7 @@ func (ShamanEnhLeveling) Knobs() []Knob {
 		// more, since a heal turns mana into health and eating takes time. oocHealSpell picks
 		// the heal there: 0 Lesser Healing Wave once we know it, 1 Healing Wave, which heals
 		// more for its mana and casts slower. combatHealSpell is the same pick in combat.
-		{Name: "oocHealBelow", Default: 40, Min: 0, Max: 80, Step: 10, Needs: []string{"healingWave", "lesserHealingWave"}, Kind: KnobThreshold},
+		{Name: "oocHealBelow", Default: 0, Min: 0, Max: 80, Step: 10, Needs: []string{"healingWave", "lesserHealingWave"}, Kind: KnobThreshold},
 		{Name: "oocHealMana", Default: 0, Min: 0, Max: 80, Step: 20, Needs: []string{"healingWave", "lesserHealingWave"}, Kind: KnobThreshold},
 		{Name: "oocHealSpell", Default: 0, Min: 0, Max: 1, Step: 1, Needs: []string{"lesserHealingWave"}},
 		{Name: "combatHealSpell", Default: 0, Min: 0, Max: 1, Step: 1, Needs: []string{"lesserHealingWave"}},
@@ -92,14 +92,14 @@ func (ShamanEnhLeveling) Knobs() []Knob {
 		{Name: "restHealth", Default: 90, Min: 20, Max: 90, Step: 10, Kind: KnobThreshold},
 		{Name: "restMana", Default: 50, Min: 10, Max: 70, Step: 10, Kind: KnobThreshold},
 		{Name: "restUntil", Default: 90, Min: 60, Max: 100, Step: 10, Kind: KnobThreshold},
-		{Name: "restUntilMana", Default: 80, Min: 60, Max: 100, Step: 10, Kind: KnobThreshold},
+		{Name: "restUntilMana", Default: 90, Min: 60, Max: 100, Step: 10, Kind: KnobThreshold},
 		// Pulling: 0 none (walk up), 1 Earth Shock rank 1, 2 Earth Shock, 3 Flame Shock.
 		{Name: "pullSpell", Default: 3, Min: 0, Max: 3, Step: 1, Needs: []string{"earthShock", "flameShock"}},
 		{Name: "pullBolt", Default: 0, Min: 0, Max: 1, Step: 1, Kind: KnobSteady},
 		// Chain pulls: 0 off, else look while fewer than chainMax mobs are pulled, and pull
 		// what we find above chainHealth and chainMana.
 		{Name: "chainMax", Default: 2, Min: 0, Max: 4, Step: 1},
-		{Name: "chainHealth", Default: 70, Min: 30, Max: 90, Step: 10, Kind: KnobThreshold},
+		{Name: "chainHealth", Default: 80, Min: 30, Max: 90, Step: 10, Kind: KnobThreshold},
 		{Name: "chainMana", Default: 50, Min: 0, Max: 80, Step: 10, Kind: KnobThreshold},
 		// Look for the next mob above this health even when we won't pull it yet; 0 looks
 		// only when we'd pull it (chainHealth and chainMana).
@@ -112,18 +112,18 @@ func (ShamanEnhLeveling) Knobs() []Knob {
 		// How we look for the next mob while fighting: 0 run around for it, 1 stand and keep
 		// fighting (a longer search), 2 stand while a totem of ours is down and in reach, so
 		// we keep its buff, and run otherwise.
-		{Name: "chainStand", Default: 1, Min: 0, Max: 2, Step: 1, Kind: KnobSteady},
+		{Name: "chainStand", Default: 0, Min: 0, Max: 2, Step: 1, Kind: KnobSteady},
 		// In combat, walk up to the mob we found only when it's within this many yards, and
 		// otherwise leave it for after the fight; 0 always walks up. Out of combat we always do.
 		{Name: "chainWalkMax", Default: 0, Min: 0, Max: 40, Step: 10, Kind: KnobSteady},
 		// In combat, pull the mob we found above chainHealth and chainMana only while our
 		// target is under this share of its health; 100 off. Two mobs at full health on us
 		// is how the low levels die (the 2026-10-19 audit).
-		{Name: "chainTargetBelow", Default: 100, Min: 40, Max: 100, Step: 30, Kind: KnobThreshold},
+		{Name: "chainTargetBelow", Default: 70, Min: 40, Max: 100, Step: 30, Kind: KnobThreshold},
 		// Totems, once a mob is pulled. Earth: 0 none, 1 Strength of Earth, 2 Stoneskin,
 		// which takes a few points off every mob swing, from earthMinPulled mobs pulled.
 		// Fire: 0 none, 1 Flametongue, 2 Searing, 3 Magma with 2 mobs on us.
-		{Name: "earthTotem", Default: 1, Min: 0, Max: 2, Step: 1, Needs: []string{"strengthOfEarth", "stoneskinTotem"}},
+		{Name: "earthTotem", Default: 2, Min: 0, Max: 2, Step: 1, Needs: []string{"strengthOfEarth", "stoneskinTotem"}},
 		{Name: "earthMinPulled", Default: 1, Min: 1, Max: 2, Step: 1, Needs: []string{"strengthOfEarth", "stoneskinTotem"}},
 		{Name: "manaSpring", Default: 1, Min: 0, Max: 1, Step: 1, Needs: []string{"manaSpring"}},
 		{Name: "fireTotem", Default: 2, Min: 0, Max: 3, Step: 1, Needs: []string{"searingTotem", "magmaTotem", "flametongueTotem"}},
@@ -140,7 +140,7 @@ func (ShamanEnhLeveling) Knobs() []Knob {
 		// back to it (1) instead of dropping a new one (0).
 		{Name: "totemWalkBack", Default: 0, Min: 0, Max: 1, Step: 1, Needs: []string{"manaSpring"}, Kind: KnobSteady},
 		// The fight.
-		{Name: "shockMana", Default: 60, Min: 0, Max: 60, Step: 10, Kind: KnobThreshold},
+		{Name: "shockMana", Default: 30, Min: 0, Max: 60, Step: 10, Kind: KnobThreshold},
 		// Earth Shock one rank under the highest we know (1), cheaper for its damage while
 		// mana is what we rest for. It names a fixed rank, so the search tunes it at each
 		// new rank.
@@ -149,7 +149,7 @@ func (ShamanEnhLeveling) Knobs() []Knob {
 		// flameShockFreshAbove of its health, so the DoT ticks out; 0 at any health.
 		{Name: "flameShock", Default: 0, Min: 0, Max: 1, Step: 1, Needs: []string{"flameShock"}},
 		{Name: "flameShockFreshAbove", Default: 0, Min: 0, Max: 70, Step: 35, Needs: []string{"flameShock"}},
-		{Name: "fireNova", Default: 1, Min: 0, Max: 1, Step: 1, Needs: []string{"fireNova"}},
+		{Name: "fireNova", Default: 0, Min: 0, Max: 1, Step: 1, Needs: []string{"fireNova"}},
 		{Name: "lightningShield", Default: 1, Min: 0, Max: 1, Step: 1, Needs: []string{"lightningShield"}, Kind: KnobSteady},
 		{Name: "combatHealBelow", Default: 30, Min: 0, Max: 50, Step: 10, Needs: []string{"healingWave", "lesserHealingWave"}, Kind: KnobThreshold},
 		// Past level 30, off by default so the Level 30 rotations stay as they were.
@@ -161,7 +161,7 @@ func (ShamanEnhLeveling) Knobs() []Knob {
 		// Weapon turns Windfury Totem's buff off for us.
 		{Name: "airTotem", Default: 0, Min: 0, Max: 2, Step: 1, Needs: []string{"windfuryTotem", "graceOfAir"}, WithImbue: true},
 		// Healing Stream Totem in the water slot, in place of Mana Spring Totem (1).
-		{Name: "healingStream", Default: 0, Min: 0, Max: 1, Step: 1, Needs: []string{"healingStream"}},
+		{Name: "healingStream", Default: 1, Min: 0, Max: 1, Step: 1, Needs: []string{"healingStream"}},
 	}
 }
 

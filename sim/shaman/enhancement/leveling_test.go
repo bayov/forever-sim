@@ -133,7 +133,9 @@ func TestLevelingSession(t *testing.T) {
 	}
 
 	m := result.EncounterMetrics.Leveling
-	if pulls < 15 || m.MobsKilled < 15 {
+	// About 14 pulls and 13.6 kills since the Dec 1 2026 hotfix's +20% outdoor enemy damage
+	// (16 before): a naked level 30 rests longer after each mob.
+	if pulls < 13 || m.MobsKilled < 13 {
 		t.Errorf("%d pulls and %.1f mobs killed in 20 min, want a steady stream", pulls, m.MobsKilled)
 	}
 	if total := m.SecondsInCombat + m.SecondsResting + m.SecondsSearching + m.SecondsDead; math.Abs(total-1200) > 0.01 {
@@ -169,8 +171,10 @@ func TestLevelingPacks(t *testing.T) {
 	if three.Deaths < 2 || three.SecondsDead < 300 {
 		t.Errorf("pulling three died %.1f times for %.0f sec, want a few corpse runs", three.Deaths, three.SecondsDead)
 	}
-	if one.Deaths > 0.1 {
-		t.Errorf("single pulls died %.2f times a session", one.Deaths)
+	// Since the Dec 1 2026 hotfix's +20% outdoor enemy damage a naked level 30 now and then dies
+	// to a level 31 mob it pulled alone (0.16 a session, none before), far less than pulling three.
+	if one.Deaths > 0.25 || one.Deaths > three.Deaths/10 {
+		t.Errorf("single pulls died %.2f times a session, pulling three %.2f", one.Deaths, three.Deaths)
 	}
 	if three.MobsKilled >= one.MobsKilled {
 		t.Errorf("pulling three killed %.1f, single pulls %.1f: dying should cost more than it gains", three.MobsKilled, one.MobsKilled)

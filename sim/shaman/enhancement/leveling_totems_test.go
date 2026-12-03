@@ -51,6 +51,10 @@ func TestLevelingTotemReach(t *testing.T) {
 	inReach := false
 	logLines(t, result.Logs, func(at float64, line string) {
 		switch {
+		case strings.Contains(line, "Leveling: died"):
+			// Dying takes the buff with it, wherever the totem is (the Dec 1 2026 hotfix's +20%
+			// outdoor enemy damage kills a naked level 30 now and then).
+			inReach, castAt = false, -1
 		case searchingLine.MatchString(line):
 			searchAt = at
 		case soeCastLine.MatchString(line):
@@ -194,8 +198,9 @@ func TestLevelingChase(t *testing.T) {
 	if walks < 3 {
 		t.Errorf("%d walks back to the totem with a mob running in, want a few", walks)
 	}
-	// About 14.5: every Lesser Healing Wave starts our swing over when it completes.
-	if m.MobsKilled < 12 {
+	// About 10.8 since the Dec 1 2026 hotfix's +20% outdoor enemy damage (15 before): every Lesser
+	// Healing Wave starts our swing over when it completes, and we rest longer after each mob.
+	if m.MobsKilled < 9.5 {
 		t.Errorf("%.1f mobs killed, want a steady stream: a mob chasing us must still reach us", m.MobsKilled)
 	}
 }

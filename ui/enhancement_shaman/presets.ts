@@ -312,11 +312,12 @@ export const APLManaTide = PresetUtils.makePresetAPLRotation('Enh Mana Tide', Ma
 // pulls it with the leveling actions, which do nothing in a single fight. A better rotation
 // from a later optimizer run can replace apls/level30_leveling.apl.json under the same name.
 //
-// What it does is in docs/leveling_sim.md (step 5, pass 9): it rests to 90% health and 80%
-// mana and pulls with Flame Shock. While still fighting it stands and looks for the next mob,
-// from 70% health (50% when its target is nearly dead). It keeps Mana Spring and Strength of
-// Earth Totem down, and with two mobs puts down Searing Totem and casts Fire Nova. It heals
-// with Lesser Healing Wave below 30% health.
+// What it does is in docs/leveling_sim.md (step 5, pass 10, after the December 1, 2026 hotfix's
+// +20% mob damage): it rests to 90% health and 90% mana and pulls with Flame Shock. While still
+// fighting it runs to look for the next mob, and pulls it from 80% health once its target is
+// under 70% health (50% when its target is nearly dead). It keeps Healing Stream and Stoneskin
+// Totem down, with two mobs puts down Searing Totem, shocks above 30% mana and casts no Fire
+// Nova. It heals with Lesser Healing Wave below 30% health.
 export const APLLevel30Leveling = PresetUtils.makePresetAPLRotation('Level 30 Leveling', Level30LevelingAPLJSON, {
 	tooltip: "The leveling optimizer's best rotation for a solo level 30. It rests, finds the next mob and pulls it, for the Leveling mode.",
 	group: 'Leveling',

@@ -156,19 +156,28 @@ func TestLevelingTrollRegen(t *testing.T) {
 	req.SimOptions.Debug = true
 	result := runLeveling(t, req)
 
-	inCombat := false
+	// Since the Dec 1 2026 hotfix's +20% outdoor enemy damage a naked level 30 sits down after
+	// every mob, and sitting adds a third to the regen (sittingHealthRegenMultiplier), which we
+	// take back out to compare the Spirit regen alone.
+	inCombat, sitting := false, false
 	var combat, outside []float64
 	logLines(t, result.Logs, func(at float64, line string) {
 		switch {
 		case strings.Contains(line, "Leveling: pulled"):
-			inCombat = true
-		case strings.Contains(line, "Leveling: searching"), strings.Contains(line, "Leveling: bandaging"), strings.Contains(line, "Leveling: sitting"):
+			inCombat, sitting = true, false
+		case strings.Contains(line, "Leveling: sitting"):
+			inCombat, sitting = false, true
+		case strings.Contains(line, "Leveling: standing up"):
+			sitting = false
+		case strings.Contains(line, "Leveling: searching"), strings.Contains(line, "Leveling: bandaging"):
 			inCombat = false
 		}
 		if m := regenLine.FindStringSubmatch(line); m != nil {
 			gain, _ := strconv.ParseFloat(m[1], 64)
 			if inCombat {
 				combat = append(combat, gain)
+			} else if sitting {
+				outside = append(outside, gain/(4.0/3))
 			} else {
 				outside = append(outside, gain)
 			}

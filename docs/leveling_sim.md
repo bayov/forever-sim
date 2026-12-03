@@ -123,6 +123,13 @@ logs, so we can see where Forever's mobs differ. Besides health, the logs agree 
 armor and on the 2 s swing. The damage of a landed swing is within the table's range at most
 levels, and under it at 27 and 28 (the Thousand Needles mobs hit softer).
 
+Since Blizzard's December 1, 2026 hotfix ("Damage done by all outdoor world enemies increased by
+20%", alongside 15 health a point of Stamina) every mob's swing deals 20% more than the table
+(`core.ForeverOutdoorEnemyDamage`, applied as the session's mobs are made; the user's ruling of
+2026-12-03). The table and the logs above are from before it. A naked level 30 now rests after
+most mobs and dies to a single level 31 mob now and then (0.16 a session in the shaman tests,
+none before).
+
 We fight from in front, so mobs can parry and block our swings, and we can parry, dodge and block
 theirs (the existing "in front of target" option). The swings that still come from behind are in
 "Big pulls" below.
@@ -557,6 +564,9 @@ After the groundwork:
      | Optimizer pass 8: stand for chain searches, Mana Spring and Strength of Earth, full rank Searing, pull in melee | 82.1 | 0.00 | - | 88 s | 294 s | 818 s | 2.37 |
      | Pass 8's rotation with mobs found 10 to 40 yd after a search we run for and 20 to 60 yd after one we stand for | 77.5 | 0.00 | - | 134 s | 277 s | 789 s | 1.76 |
      | Optimizer pass 9: pull with Flame Shock, chain pull above 70% health, look ahead above 40% | 79.6 | 0.00 | - | 92 s | 290 s | 819 s | 2.19 |
+     | Pass 9's rotation on 2026-12-03, before the December 1 hotfix's +20% mob damage | 85.1 | 0.00 | - | 89 s | 254 s | 857 s | 2.35 |
+     | Pass 9's rotation with the +20% mob damage | 82.7 | 0.00 | - | 97 s | 276 s | 827 s | 2.19 |
+     | Optimizer pass 10: run for chain searches, pull mid-fight from 80% health once the target is under 70%, Healing Stream and Stoneskin, no Fire Nova | 91.5 | 0.00 | - | 41 s | 266 s | 893 s | 3.47 |
 
      The rows down to pass 3 ran with Rockbiter Weapon and Windfury Weapon both on the main
      hand: the settings had Rockbiter in the consumes and Windfury in the class options, and
@@ -613,6 +623,16 @@ After the groundwork:
      dead. Running for chain searches with pass 8's other knobs ties it (79.5 on both seeds),
      and a pass that started there found nothing better. Pass 9's dying-target health is the
      knob's lowest value, so a wider range may find a little more.
+
+     Then Blizzard's December 1, 2026 hotfix made every outdoor mob hit 20% harder (Mobs,
+     above). Pass 9's rotation had drifted to 85.1 with the sim changes since it was tuned, and
+     the harder hits take it to 82.7 (4000 sessions, both seeds). Pass 10 (2026-12-03) found 91.5
+     on seed 1 and 91.4 on seed 1000001. It runs for chain searches again and pulls the next mob
+     from 80% health, but only once our target is under 70% (more mobs a pull, 3.47, and far less
+     searching), keeps Healing Stream Totem in place of Mana Spring and Stoneskin in place of
+     Strength of Earth, shocks above 30% mana instead of 60%, drops Fire Nova and the heal
+     between pulls, and rests mana to 90%. Most of the gain isn't the hotfix's: pass 10's knobs
+     give 93.5 without it. No audit round or mob level sweep ran this time.
 
      Pass 1: sit down below 80% health and stand at 90% instead of 50% and 100%, no Flame
      Shock DoT in the fight, Lesser Healing Wave below 30% in combat, no buff totems (their
