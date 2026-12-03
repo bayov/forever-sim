@@ -140,9 +140,16 @@ func TestHealingFightTankSwap(t *testing.T) {
 		t.Errorf("the second tank took %.0f DTPS without a swap", second)
 	}
 
+	// The boss hits for 2000 here, not 3000. The healers keep only the first tank topped up, so at
+	// 3000 the second died in a quarter to two fifths of fights, depending on the seed, and the
+	// boss then stayed on the first: the split measured those deaths, not the swap.
 	rsr = healingRaid(t, 2, 2, 0)
 	rsr.Encounter.Targets[0].TankSwapSeconds = 20
+	rsr.Encounter.Targets[0].MinBaseDamage = 2000
 	res = runRaid(t, rsr)
+	if death := playerMetrics(res, 1).ChanceOfDeath; death != 0 {
+		t.Errorf("the second tank died in %.0f%% of fights with a swap every 20 s", 100*death)
+	}
 	first, second := playerMetrics(res, 0).Dtps.Avg, playerMetrics(res, 1).Dtps.Avg
 	if first <= 0 || second <= 0 || second < 0.5*first || first < 0.5*second {
 		t.Errorf("tanks took %.0f and %.0f DTPS with a swap every 20 s", first, second)
