@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3"
+  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
  },
  "last_pass_at": "2026-12-02T13:00:00Z",
  "pass": 22,
  "result": "findings",
  "client_build": "1.60.1.71139",
  "note": "pass 22: no healer list or request changed (only standards.md Windfury text, no healer effect). Open: -20271127-2 (druid 22659 still in list), -20261126-1.",
- "checked_at": "2026-12-03T06:58:06Z"
+ "checked_at": "2026-12-03T12:44:57Z"
 }

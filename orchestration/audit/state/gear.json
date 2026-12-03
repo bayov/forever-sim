@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3"
+  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
  },
  "last_pass_at": "2026-12-03T01:30:00Z",
  "pass": 91,
  "result": "quiet",
  "note": "Pass 91: master a80418a23. Hunter BM/MM/LW lists re-ranked (dps 1028.3/1066.1/1102.9; shared run 1018.6/1052.9/1088.9, ~1% fight gap), picks legal. Enh findings 1 and 2 still open. phase0_check: 43 flags, all tank/healer, known Enh, or close calls.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T06:58:06Z"
+ "checked_at": "2026-12-03T12:44:57Z"
 }

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3"
+  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
  },
  "last_pass_at": "2026-11-26T00:53:46Z",
  "client_build": "1.60.1.71139",
  "result": "findings",
  "note": "71139: Nov 23/24 fixes in client; Nov 25 hotfixes (Balance, pet and hawk crit) server side. New 20261126-1/-2 (medium); 20261124-1 resolved.",
  "pass": 18,
- "checked_at": "2026-12-03T06:58:06Z"
+ "checked_at": "2026-12-03T12:44:57Z"
 }

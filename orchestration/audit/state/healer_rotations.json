@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3"
+  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
  },
  "last_pass_at": "2026-12-02T19:22:16Z",
  "pass": 34,
@@ -8,5 +8,5 @@
  "note": "42 of 63 rows moved: all 35 tank-role rows by 98574786e (bench tank loses Greater Fortitude HP), shaman raid mixed-sign. Ref rewritten.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T06:58:06Z"
+ "checked_at": "2026-12-03T12:44:57Z"
 }
