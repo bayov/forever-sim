@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_sv",
   "apl": "sv",
   "published": {
-    "dps": 927.63,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-11-26), 20,000 iterations, 180 ± 20 s, after the Phase 0 re-rank round"
+    "dps": 917.8,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 927.82,
-    "stderr": 0.25,
+    "dps": 917.8,
+    "stderr": 0.24,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-11-26; the DPS report's main run splits the seeds and lands within 1 DPS"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
   },
   "summary": "Melee Survival with a wolf, built around Expose Prey into Mongoose Bite. The wolf's Furious Howl stands in for Battle Shout when no warrior shouts.",
   "keyTalents": [

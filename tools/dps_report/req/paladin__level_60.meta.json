@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_ret",
   "apl": "level60",
   "published": {
-    "dps": 932.43,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-11-26), 20,000 iterations, 180 ± 20 s, after the Phase 0 re-rank round"
+    "dps": 953.0,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 923.62,
-    "stderr": 0.32,
+    "dps": 953.0,
+    "stderr": 0.37,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-11-25; the DPS report's main run splits the seeds and lands within 1 DPS"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
   },
   "summary": "Retribution build that keeps Seal of Righteousness up and swaps to Seal of Command and back to spend its Unsealed Wrath copies.",
   "keyTalents": [

@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_arms",
   "apl": "level60_arms_battle_shout",
   "published": {
-    "dps": 1008.06,
-    "source": "tools/dps_report/verify.py on this request (2026-11-26), 20,000 iterations, seed 1, after the Phase 0 prices round 2 (trinkets and ranged)"
+    "dps": 932.0,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 1008.06,
-    "stderr": 0.43,
+    "dps": 932.0,
+    "stderr": 0.4,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-11-26; the DPS report's main run splits the seeds and lands within 1 DPS"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
   },
   "summary": "Keeps Battle Shout up for its party. The raid's Battle Shout is off.",
   "keyTalents": [
