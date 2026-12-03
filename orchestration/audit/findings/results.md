@@ -4,6 +4,16 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### results-20261203-1: four Enhancement requests still wear the old rings and boots; the Phase 0 rerank (0c398ab38) is not in them (+6.1 DPS on regen)
+- severity: low (0.65%; published numbers are the committed requests' own, so the report is consistent, just not on the new picks)
+- affects: shaman__enhancement-{level60,imp-gw,mana-tide,water-shield}
+- found: 2026-12-03, master a80418a23c
+- evidence: regen.py drift: items[9] (feet) committed 22240 vs mksettings 14616, items[10] (ring) committed 275977 vs 19325, on all four. 0c398ab38 (2026-12-02, "Don Julio's Band and Bloodmail Boots are picks now (972.8 DPS)") changed the gear set, the report re-sim 4f9d0c887 ran on the old requests. Paired 20k seed 1: level60 request 946.6, regen request 952.7 (+6.1); imp-gw 940.4 vs 946.5 (+6.1). The regen run is at the drift script's own duration, so the size is approximate.
+- proposed fix: regenerate the four Enhancement requests from the new gear set at the next report re-sim.
+- needs: orchestrator fix
+
+## Resolved
+
 ### results-20261202-1: 61 of 68 published DPS lag master after the Dec 1-2 fixes (Arms -7.5%, hunters -4 to -6%, Balance +5 to +10%)
 - severity: low (no sim error; every move traced to a commit, the report just needs the re-sim)
 - affects: warrior arms/fury, all hunters, druid balance/feral, rogues, paladins, warlock, enhancement, shadow priest
@@ -11,9 +21,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: shared run (68, 20k, seed 1) vs published; paired 20k seed 1 on binaries before/after each commit, same request: 4ded70d27 (Warblade of Caer Darrow's frost hit no longer rolls Weaponmaster/Unbridled Wrath) Arms 1011.1 -> 942.8 (message says ~65); fix-fix-hunter merge (01cf2cc92 ranged haste counted once, 0ad046879 hawk) Lone Wolf 1134 -> 1079.5, MM 1081.8 -> 1042.6; 98574786e (one elixir per stat, Ferocity Agility) a further -7.6 Arms, -16 Lone Wolf, -14 MM, -10 Fury, -9 Mutilate, -14 Feral, -6.7 Ret; fix-fix-melee-items e59cadba3 (SoC rolls Windfury Totem) Ret +28, and the warrior/rogue branch (746cead3f Shank rolls WF, 325ca0a56 Deadly Poison) Mutilate +40; f53ec9230 (Decimation at any health, EV-0232) Demonology 866.9 -> 888.0, be5ece4a3 Blood Fury +3.4; c52117249 (Windfury Weapon no longer rolls the totem) Enhancement -19.6 (-2%); 8d1932fb5 Balance rework on the new presets 641.3 -> 780.4; Shadow -16.6 is 9c69e1c64 (pass 116). Final binary reproduces the shared run on all spot-checked builds.
 - proposed fix: full report re-sim and republish, then refresh metas and ref/results/req_summary.txt.
 - needs: orchestrator fix
-
-
-## Resolved
+- resolved: 2026-12-03, 4f9d0c887 (report re-simmed, all 68 builds; shared run vs published within 1.1, 22 of 68 over 0.5, all noise at 20k)
 
 ### results-20261104-1: five rogue metas' published.dps lag the hotfix re-sim (up to 17.3 DPS)
 - severity: low (builds.json, from e9185b1aa, matches my 20k seed-1 run on all five; only the metas lag)

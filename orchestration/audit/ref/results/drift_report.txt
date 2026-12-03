@@ -67,10 +67,18 @@
 ## rogue__subtlety spec=rogue_subtlety diffs=0 (apl/prepull 0)
 ## shaman__elemental-level60-mana-tide spec=ele_mana_tide diffs=0 (apl/prepull 0)
 ## shaman__elemental-level60 spec=ele diffs=0 (apl/prepull 0)
-## shaman__enhancement-imp-gw spec=enh diffs=0 (apl/prepull 0)
-## shaman__enhancement-level60 spec=enh diffs=0 (apl/prepull 0)
-## shaman__enhancement-mana-tide spec=enh diffs=0 (apl/prepull 0)
-## shaman__enhancement-water-shield spec=enh diffs=0 (apl/prepull 0)
+## shaman__enhancement-imp-gw spec=enh diffs=2 (apl/prepull 0)
+   .raid.parties[0].players[0].equipment.items[10].id: committed=275977 regen=19325
+   .raid.parties[0].players[0].equipment.items[9].id: committed=22240 regen=14616
+## shaman__enhancement-level60 spec=enh diffs=2 (apl/prepull 0)
+   .raid.parties[0].players[0].equipment.items[10].id: committed=275977 regen=19325
+   .raid.parties[0].players[0].equipment.items[9].id: committed=22240 regen=14616
+## shaman__enhancement-mana-tide spec=enh diffs=2 (apl/prepull 0)
+   .raid.parties[0].players[0].equipment.items[10].id: committed=275977 regen=19325
+   .raid.parties[0].players[0].equipment.items[9].id: committed=22240 regen=14616
+## shaman__enhancement-water-shield spec=enh diffs=2 (apl/prepull 0)
+   .raid.parties[0].players[0].equipment.items[10].id: committed=275977 regen=19325
+   .raid.parties[0].players[0].equipment.items[9].id: committed=22240 regen=14616
 ## warlock__affliction-duty-curse spec=affliction diffs=1 (apl/prepull 0)
    .raid.debuffs.curseOfElements: committed=False regen=True
 ## warlock__affliction-duty-recklessness spec=affliction diffs=2 (apl/prepull 0)

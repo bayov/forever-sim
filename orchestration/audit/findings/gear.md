@@ -10,6 +10,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - found: 2026-12-02, master 1a6cd9c6e
 - evidence: `python3 tools/audit/gear/phase0_check.py` prints "its equipment is not level60_phase0" for all four. The gear set now has Bloodmail Boots 14616 and Don Julio's Band 19325; the requests have 22240 and 275977.
 - proposed fix: regenerate the four requests from the new gear set.
+- still open at master a80418a23 (pass 91): same 4 requests flagged.
 - needs: orchestrator fix
 
 ### gear-20261202-2: the "already owned" pick rule (2026-12-02) isn't in standards.md and phase0_check.py flags its picks

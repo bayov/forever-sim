@@ -1,65 +1,72 @@
-# Fairness pass 70 (2026-12-02, master 1a6cd9c6e)
+# Fairness pass 71 (2026-12-03, master a80418a23)
 
-Range 3523065f4..1a6cd9c6e (48 commits): the Dec 1-2 fix batch. Shared: one elixir per stat (98574786e),
-gear haste counted once (179fa0c93, 01cf2cc92), suppressed hits reach no proc listener (4ded70d27, b35c343b5),
-Blood Fury (be5ece4a3). Class: Balance rework (8d1932fb5, 780bf73c3), hunter pet / hawk, rogue Shank and poisons,
-warlock Decimation / Soul Siphon, Seal of Command WF roll, Windfury Weapon off the totem (c52117249), item proc
-rates (Destiny, Crusader's Wrath, Chief's Enforcer), Enhancement Phase 0 re-rank (0c398ab38). Full pass.
+Range 3123c65ce..a80418a23 (11 commits). No sim/ code change (only testdata and a test). Watched changes:
+the report re-sim after the Dec 1-2 batch (4f9d0c887, all 68 builds and meta `published`), the BM / MM / LW
+Phase 0 re-rank after the hunter haste fixes (37a2cb0e3) and its requests (bd004f0d5, base, pet variants and
+race rows), Enhancement imbue re-sim (c659786a6, comments only in presets.ts).
 
 ## What I ran
 
-- 5k race sweep (seed 1, every race, report requests), CLI 1a6cd9c6e: now `ref/fairness/sweep_baseline.log`,
-  table in `ref/fairness/table_baseline.md`. Shared 20k run vs published: `/tmp/audit-work/runs/vs_published.txt`.
-- Paired 20k weapon swaps (seeds 1 / 1000003) on every Warblade request; Revelation / Mighty Intellect re-check.
-- `phase0_check.py`: no new DPS '!' beyond the small known open items (Destruction mainhand 1.75, Enh mainhand
-  1.77, Ret Maelstrom 1.85); the rest are tank / healer lists.
+- Shared 20k run vs published (`/tmp/audit-work/runs/vs_published.txt`): every build within 1.1 (22 of 68
+  moved 0.5 to 1.1, inside the ±1.5 noise). The published ranking now matches master.
+- 5k race sweep (seed 1, every race) of the eight hunter requests whose gear changed, a80418a23 CLI. Every
+  other row is the 1a6cd9c6e sweep, valid since sim/ is unchanged. Merged into `ref/fairness/sweep_baseline.log`
+  and `table_baseline.md` (new baseline a80418a23).
+- Each Phase 0 list's `dps` against its report build in the sweep.
+- `phase0_check.py`: no new DPS '!'. Enhancement's four requests not on level60_phase0 (gear-20261202-1,
+  results-20261203-1) plus small open items: BM Heart of Wyrmthalak 1.03, Bloodseeker 1.18, Ret Maelstrom 1.85,
+  Enh mainhand 1.77.
 
-## Published against current
+## Movement against the baseline (1a6cd9c6e)
 
-61 of 68 builds moved more than 0.5; all attributed by results-20261202-1 (paired per commit). I confirm it
-independently: the sweep's report-race DPS matches the shared 20k run within 1 on every base build. Not a leak:
-specs whose code didn't change (Fire, Frost, Frostfire, Smite, Destruction Fire, Fury 2H) moved 0.5 or less.
-The change is uneven by design (melee and hunters fell, rogues, Ret, Demonology, Balance rose), so the
-published ranking is now wrong in many places:
+| Build | Before | Now | Move | Cause |
+|---|---|---|---|---|
+| Beast Mastery (Orc) | 998.6 | 1018.4 | +19.8 | re-rank 37a2cb0e3 |
+| Marksmanship (Orc) | 1028.8 | 1052.7 | +23.9 | re-rank |
+| Lone Wolf (Night Elf) | 1063.9 | 1089.9 | +26.0 | re-rank |
+| BM tallstrider / wolf | 938.8 / 951.7 | 959.5 / 971.9 | +20.7 / +20.2 | re-rank |
+| MM tallstrider / wolf | 994.9 / 1001.5 | 1018.8 / 1025.7 | +23.9 / +24.2 | re-rank |
+| Survival and every other build | | | 0 | no change |
 
-| Spec | Published (rank) | Master 5k (rank) |
-|---|---|---|
-| Arms | 1010.5 (5) | 936.2 (10) |
-| Retribution | 932.4 (11) | 955.1 (7) |
-| Seal Fate Swords | 848.4 (18) | 875.7 (14) |
-| Shadow | 861.7 (16) | 845.2 (21) |
-| Balance | 795.5 (24) | 837.5 (22) |
-| Mutilate | 787.1 (26) | 817.0 (25) |
-| Lone Wolf | 1135.5 (1) | 1064.3 (1) |
-| Marksmanship | 1082.8 (2) | 1028.8 (3, Feral 2nd) |
+No leak: only the requests whose gear changed moved.
 
-Top over bottom 1.57x (was 1.67x). Needs the full re-sim (results-20261202-1); no duplicate finding filed.
+Ranking (best race): Lone Wolf 1090.1, MM 1055.0, Feral 1040.2, BM 1018.4, Fury 2H 991.1, Fury DW 976.7,
+Ret 955.1, Enh 946.0, Survival 942.0, Arms 936.2 ... Frost 724.9, Smite 678.9. Top over bottom 1.61x (was 1.57x).
+Full table in `orchestration/fairness_report.md` §1.
 
 ## New finding
 
-- **fairness-20261202-1 (high):** the Warblade fix (4ded70d27, -65 on Arms) leaves Warblade of Caer Darrow
-  picked on a list ranked before it. Destiny now wins: Arms 935.2 -> 973.3 (+38.2), Arms dragonkin +47.4,
-  Shock Ret +22.9, Sub Holy vs Undead +24.7. Arms would go 10th -> 7th. Every Phase 0 list but Enhancement
-  predates the Dec 1-2 proc fixes, so other proc-leaning picks may be stale too.
+- **fairness-20261203-1 (high):** the re-rank after the Dec 1-2 batch reached only Enhancement and three hunter
+  lists, and was worth +20 to +26 to them. Survival and 22 other DPS lists are on pre-batch sims, including the
+  specs the batch moved most (Arms -74, Balance +42, rogues +17 to +30, Ret, Demonology, Feral, Affliction,
+  Shadow). Only Warblade is measured as stale (20261202-1). The gain on the other lists isn't measured.
+
+## Lists' `dps` against their builds
+
+Every list's `dps` reads above its request's 5k sweep DPS, even where nothing changed: mages -13 to -16, the
+fresh hunter lists -10 to -13, Destruction -6, Fury 2H -6. Fixing the duration at 180 s (BM) closes only 1. So
+it's the ranking's own measure (likely winner's curse), common to all lists. The pass doc's "within about 2"
+doesn't hold any more, so read a list as stale when it sits well off the common ~-13. Outliers: Arms -80,
+Shadow -33, Feral -27, Affliction -27, Balance +24, rogues +7 to +23, Ret +14, Demonology +7, Elemental -13.
+The pass doc's tolerance line needs an update (not my file to change).
 
 ## Open findings, re-checked
 
 | Finding | Now |
 |---|---|
-| 20261201-1 Revelation not republished | Shadow -16.6, Arcane -2.4, Affliction -14.4 vs published; open |
-| 20261201-2 Mighty Intellect on Affliction | +1.95 over Revelation (20k paired); open |
-| 20261125-2 filler explosive | still none on Fury, Arms, four rogues, Ret builds; open |
-| 20261125-3 Demonology race | Undead +4.4, Destruction +1.6; open |
-| 20261125-1 MM race | High Order +4.6, variants +6.5 / +6.7; open |
-| 20261124-2 Fire race | Gnome +1.2, edge of noise; open (low) |
+| 20261201-1 Revelation not republished | resolved by 4f9d0c887 (all within 0.5) |
+| 20261202-1 Warblade on Arms / Ret | published at 934.7 on Warblade; 8 requests still wear 13982; open |
+| 20261201-2 Mighty Intellect on Affliction | no change in range; open |
+| 20261125-2 filler explosive | no request change outside hunters; open |
+| 20261125-3 Demonology race | Undead +4.4 (unchanged); open |
+| 20261125-1 MM race | now Night Elf +2.3 (High Order +0.5), variants +2.9 / +3.2; open, near noise on base |
+| 20261124-2 Fire race | Gnome +1.2; open (low) |
 | 20261118-1 Balance race | base NE best; Wrath High Order +7.1; open |
-| 20261126-3 Shahram stun | code unchanged, no request wears it; open (low) |
-| 20261126-2 Arcane / Fury race | resolved: Arcane +0.6, Fury DW +0.2 (noise) |
+| 20261126-3 Shahram stun | unchanged; open (low) |
 
 ## Notes (no finding)
 
-- Sub Holy's best race is Dwarf (924.2 vs Undead 921.5, +2.7, as at the last baseline); Affliction Shadow Bolt
-  variant Undead 817.2 vs Orc 812.7 (+4.5). Variants, low; worth a look at the re-sim.
-- Lone Wolf: High Order 1064.3 vs Night Elf 1063.9, noise.
-- consumables-20261202-1 (Ferocity's Agility now dropped beside Mongoose) is the consumables pass's; it hits
-  every Agility melee build and hunter alike, so it is even across specs once re-picked.
+- Lone Wolf: High Order 1090.1 vs Night Elf 1089.9, noise. BM: Orc best.
+- Sub Holy Dwarf +2.7 and the Affliction Shadow Bolt variant Undead +4.5 over Orc are unchanged (variants, low).
+- No overlap with results-20261203-1 (Enhancement requests' old rings and boots): that is the gear pass's
+  and results pass's. Here it is only one more spec whose request lags its list.

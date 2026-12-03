@@ -1,8 +1,12 @@
-# Gear pass 86 (branch phase0-regear, 313069ce, since 046d0e4b8)
+# Gear pass 91 (master a80418a23)
 
-- Rulings: only 8d45b49e (a comment on Talisman of Ascendance); no gear ruling.
-- Changed: 45 requests, 23 race rows, Ret list (re-rank only).
-- phase0_check.py: no DPS pick, enchant, faction or gold-line break; no request or race row off its Phase 0 set; no `_hit` steps. Remaining `!` lines are tank/healer builds (other passes) and DPS close calls: Destruction Spellblade 1.75, Enhancement Blackrock Slicer 1.77, Ret Darkmoon Maelstrom 1.85 (doubtful, unchanged, below 2 DPS).
-- Ret trinkets: picks still Chained Essence of Eranikus and Blackhand's Breadth; list dps 941.51, sim 8d45b49e6369+.
-- Spot sims (5000 it, 180s): Smite 678.9 (list 687.3), Destruction 866.4 (list 874.8); both ~1% low, the known fight difference.
-- gear-20261127-1 resolved.
+Changed since last pass: hunter BM, MM and LW lists, gear sets (and faction copies), requests, content check (Dawn's Edge 12774, Trueaim Gauntlets 13255 listed open).
+
+| spec | list dps | shared run | new picks |
+|---|---|---|---|
+| BM (Horde Orc) | 1028.3 (was 1051.3) | 1018.6 | Heliotrope Cloak 18496, Windreaver Greaves 13967, Dwarven Hand Cannon 2099 |
+| MM (Horde Orc) | 1066.1 (was 1096.8) | 1052.9 | Howler's Furs 272414 |
+| LW (Alliance NE) | 1102.9 (was 1151.9) | 1088.9 | Watcher's Signet of Ferocity 275976 (doubtful, Revered, no source found; tagged) |
+
+Gaps of 0.9 to 1.3% are the known fight difference. phase0_check: 43 flags; non-DPS-hunter ones are tank/healer builds, the Enh findings 1 and 2, and close calls (Destruction 1.75, Enh mainhand 1.77, BM trinket 1.03 and ranged 1.18, Ret Maelstrom card 1.85) within search noise.
+Enchants: no new flag. Caster entries: Revelation (1248805) is open (Merchant's Favor vendor); Winter's Might doubtful; Spell Power weapon enchant 22749 is out and absent from sets. Enh presets.ts hit-1 note concerns the synthetic Phase 1 set; Phase 0 Imp GW request wears level60_phase0 with no hit step, so nothing to flag. Hunter hit re-check not done this pass.

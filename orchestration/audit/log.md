@@ -754,3 +754,9 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-02 19:44 | tank_rotations | pass 38 | master 1a6cd9c6e | quiet | all 104 baseline rows down, bisected to 4 sourced commits; no rotation change
 2026-12-02 19:44 | tank_gear | pass 23 | master 1a6cd9c6e | quiet | no tank list, set or request changed
 2026-12-02 19:44 | tank_fairness | pass 40 | master 1a6cd9c6e | quiet | ranking unchanged at every weight
+2026-12-03 06:58 | results | pass 118 | master a80418a23 | 1 new finding | four Enhancement requests miss the Phase 0 rings/boots (+6.1 DPS); report re-sim resolved results-20261202-1
+2026-12-03 06:58 | rotations | pass 90 | master a80418a23 | quiet | no APL or sim code changed; hunter gear swaps only
+2026-12-03 06:58 | gear | pass 91 | master a80418a23 | quiet | hunter BM/MM/LW re-rank legal; open findings unchanged
+2026-12-03 06:58 | consumables | pass 123 | master a80418a23 | quiet | hunter enchant swaps match client build
+2026-12-03 06:58 | mechanics | pass 119 | master a80418a23 | quiet | no sim code changed, no new Blizzard posts
+2026-12-03 06:58 | fairness | pass 71 | master a80418a23 | 1 new finding | only Enhancement and hunter lists re-ranked; 22 other DPS lists stale; 20261201-1 resolved

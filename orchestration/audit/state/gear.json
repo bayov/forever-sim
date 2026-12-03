@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3123c65ce2bfdf04d0cca6bfae2ed56dc66f0d5e"
+  "master": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3"
  },
- "last_pass_at": "2026-12-02T19:36:38Z",
- "pass": 90,
- "result": "findings",
- "note": "Pass 90: master 1a6cd9c6e. Enhancement list re-run 2026-12-02 (dps 972.83): picks Bloodmail Boots and Don Julio's Band via the owned-items rule; 4 Enh requests still wear the old gear. Balance talents changed, request matches. phase0_check: 37 flags.",
+ "last_pass_at": "2026-12-03T01:30:00Z",
+ "pass": 91,
+ "result": "quiet",
+ "note": "Pass 91: master a80418a23. Hunter BM/MM/LW lists re-ranked (dps 1028.3/1066.1/1102.9; shared run 1018.6/1052.9/1088.9, ~1% fight gap), picks legal. Enh findings 1 and 2 still open. phase0_check: 43 flags, all tank/healer, known Enh, or close calls.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T00:45:04Z"
+ "checked_at": "2026-12-03T06:58:06Z"
 }

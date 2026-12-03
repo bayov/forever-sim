@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3123c65ce2bfdf04d0cca6bfae2ed56dc66f0d5e"
+  "master": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3"
  },
- "last_pass_at": "2026-12-02T18:52:31Z",
- "pass": 122,
- "result": "findings",
- "note": "consumes.go now takes the strongest elixir per stat (ruling 2026-12-01): Ferocity Agility is dropped beside Mongoose/Cunning (consumables-20261202-1). No other consumable, buff or enchant value changed.",
+ "last_pass_at": "2026-12-03T06:51:12Z",
+ "pass": 123,
+ "result": "quiet",
+ "note": "Only hunter Phase 0 gear sets and enhancement preset comments moved; enchant values (2646 Agi +25, 1508 Agi +8, 911 Minor Speed) match client 71139. No new findings; open ones unchanged.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T00:45:04Z"
+ "checked_at": "2026-12-03T06:58:06Z"
 }

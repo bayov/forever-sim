@@ -4,21 +4,21 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261203-1: The re-rank after the Dec 1-2 fix batch reached only Enhancement and the BM / MM / LW hunter lists, worth +20 to +26 DPS to those hunters; Survival and the other 22 DPS lists are still on pre-batch sims
+- severity: high (the hunter re-rank alone moved BM +2.0%, MM +2.1%, LW +2.4%; specs the batch changed most never got the same search)
+- affects: every Phase 0 DPS list except enh, hunter_bm, hunter_mm, hunter_lw (tools/rotopt/phase0_specs.json): hunter_sv (sim 6a5cacef822d), arms, fury_dw and the four rogue lists (6a5cacef822d), the mage and Shadow lists (34fe148a589e), Ret (8d45b49e6369), Balance, Feral, Elemental, Smite, warlock and Fury 2H lists (287da91da7db)
+- found: 2026-12-03, master a80418a23
+- evidence: sim/ is unchanged between the 1a6cd9c6e sweep baseline and a80418a23 (`git diff --stat 1a6cd9c6e a80418a23c -- sim` touches only testdata and a test), so the hunter moves are the re-rank (37a2cb0e3, gear in bd004f0d5) alone. 5k, seed 1, report requests at every race (tools/audit/fairness/sweep.py), a80418a23 CLI: BM Orc 998.6 -> 1018.4 (+19.8), MM Orc 1028.8 -> 1052.7 (+23.9), LW Night Elf 1063.9 -> 1089.9 (+26.0), BM / MM pet variants +19.4 to +24.2; Survival, on its 2026-11-26 list, 942.0 unchanged. The Dec 1-2 batch moved the un-reranked specs at least as much as the hunters (results-20261202-1: Arms -74, Balance +42, rogues +17 to +30, Ret +23, Demonology +24, Feral -14, Affliction -14, Shadow -17), and their lists' `dps` now sit off their builds by far more than the ~-13 common offset (below): Arms -80, Shadow -33, Feral -27, Affliction -27, Balance +24, Seal Fate Swords +23, Mutilate +21, Seal Fate Daggers +18, Ret +14. Only the Warblade pick is measured as stale (fairness-20261202-1, +38 on Arms); the gain on the others is unmeasured and may be small, but they never got the search the hunters got after the same batch. Note on the offset: on lists whose spec code didn't change since they were made (mage -13 to -16) or that were made on the current hunter sim (BM -9.9, MM -13.4, LW -13.0) the list's `dps` reads 10 to 16 above its request, not within 2; a fixed-180 s run of the BM request closes only 1 of it, so it is the ranking's own measure (likely winner's curse on the best of many candidates), common to every list, and no unfairness (compare healer_gear-20261126-1, 1.4% for healers).
+- proposed fix: re-rank the Survival list and every non-hunter, non-Enhancement DPS list on the current sim (the gear pass's step 4, same rules), Arms / Ret first (fairness-20261202-1), then the specs whose list gap is largest (Shadow, Feral, Affliction, Balance, rogues); re-sim the requests that change. Alternatively, record that only proc / haste-affected specs are re-ranked after a batch and list which.
+- needs: orchestrator fix
+
 ### fairness-20261202-1: After 4ded70d27 (Warblade's frost hit no longer procs Weaponmaster / Unbridled Wrath) Destiny beats Warblade of Caer Darrow by 38 DPS on Arms and 23 to 47 on the other Warblade builds; their weapon was picked on the old sim
 - severity: high (Arms +4.1%: 935.2 -> 973.3 would move it from 10th to 7th on master; Shock Ret +2.6%)
 - affects: every request wearing Warblade (13982): warrior__arms, warrior__arms_dragonkin, warrior__arms-duty-battle-shout, warrior__arms-duty-sunder, paladin__level_60_shock_ret (and its two duty variants), paladin__level_60_sub_holy_undead; the Arms Phase 0 lists (ui/warrior/bis/level60_phase0_arms.bis.json, sim 6a5cacef822d, Warblade picked 38.9 above Destiny)
 - found: 2026-12-02, master 1a6cd9c6e
 - evidence: report request with only items[14].id changed (enchant kept), 20k, seeds 1 / 1000003, CLI 1a6cd9c6e (script $AUDIT_WORK/fairness/wb/run.py, scratch): warrior__arms Warblade 935.2 / 935.1, Destiny (647) 973.4 / 973.2 (+38.2), Blackblade of Shahram 946.8 / 947.1, Demonshear 934.5 / 935.6; arms_dragonkin Warblade 965.8 / 965.2, Destiny 1012.1 / 1013.6 (+47.4); shock_ret 887.7 / 887.8 -> 910.7 / 910.6 (+22.9); sub_holy_undead 1016.3 / 1015.8 -> 1040.8 / 1040.7 (+24.7). Destiny is already the Fury 2H and Ret pick, so it passes the same Phase 0 rules. Only the Enhancement list was re-ranked after the Dec 1-2 proc fixes; every other Phase 0 list is on a sim from before them (sim 287da91d / 34fe148a / 6a5cacef / 8d45b49e), so other picks that leaned on a now-fixed proc may be stale too; the Warblade is the one measured. Sure of the numbers.
+- 2026-12-03 (pass 71, a80418a23): the report re-sim (4f9d0c887) published Arms at 934.7 on Warblade; all eight requests still wear 13982, no list re-ranked. Still open.
 - proposed fix: re-rank the Arms (Horde and Alliance) and Ret Phase 0 mainhand on the current sim (expect Destiny), move the eight requests and their presets to the new pick, and re-sim them with the report re-sim of results-20261202-1.
-- needs: orchestrator fix
-
-### fairness-20261201-1: The Revelation hotfix (9c69e1c64) cut the channel casters but the report wasn't re-simmed; Shadow is 16.6 under its published DPS and drops from 16th to 18th, Arcane 8.0 (20th to 21st), Affliction 4.7
-- severity: high (Shadow -1.93%, two specs change place)
-- affects: every report build wearing Revelation (1248805) with a channel: priest__shadow (-16.6), priest__shadow-holy (-15.5), mage__arcane (-8.0), warlock__affliction (-4.7) and its two duty variants (-4.8, -4.9). Revelation builds without a channel (Destruction, Demonology, Balance, Smite) moved under 1.2.
-- found: 2026-12-01, master 9c69e1c64
-- evidence: shared run /tmp/audit-work/runs/master (20k, seed 1) against meta.published (/tmp/audit-work/runs/vs_published.txt): priest__shadow 861.7 -> 845.1, priest__shadow-holy 819.3 -> 803.8, mage__arcane 834.0 -> 826.0, warlock__affliction 945.1 -> 940.4. The only sim change in 56d0bfbc..9c69e1c64 is 9c69e1c64 (sim/common/enchant_effects.go: a channel's first tick spends the charge and only that tick crits; area spells roll once per wave; Blizzard hotfix 2026-11-25, tier 1, us.forums.blizzard.com/en/wow/t/2403040/16), so the moves are the hotfix, not a leak. Base-build ranking by published vs current: Shadow 16 -> 18 (behind Elemental 858.9 and Seal Fate Swords 848.7), Arcane 20 -> 21 (behind Combat Daggers 829.2). Every other build is within 1.6 of published.
-- 2026-12-02 (pass 70, 1a6cd9c6e): still not republished; now part of the wider stale report (results-20261202-1). Shadow 845.1 (unchanged), Arcane 831.4 (b8a4afd7e's missile change gave some back), Affliction 930.5 (also Soul Siphon b050cd0e4). Still open.
-- proposed fix: re-sim and republish the six Revelation channel builds (regenerate-dps-report picks them up from the sim change), with a Changes line naming the hotfix. Also re-check their enchant pick (see fairness-20261201-2).
 - needs: orchestrator fix
 
 ### fairness-20261201-2: After the Revelation hotfix, Mighty Intellect beats Revelation on Affliction by 2.2 DPS; Shadow's margin narrows to 4.0
@@ -75,6 +75,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 62, ab3fff700): no MM request change in range, still Orc; 5k sweep unchanged (High Order 1087.5 vs Orc 1082.4, variants +6.6). Still open.
 - 2026-11-26 (pass 63, 2af970d74): still Orc; 5k sweep unchanged (High Order +5.1, variants +6.6). Still open.
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): MM High Order 1033.4 vs Orc 1028.8 (+4.6); wolf 1008.2 vs 1001.5 (+6.7), tallstrider 1001.4 vs 994.9 (+6.5). Still open.
+- 2026-12-03 (pass 71, a80418a23, 5k sweep after the hunter re-rank 37a2cb0e3): the best race is now Night Elf: MM 1055.0 vs Orc 1052.7 (+2.3, High Order +0.5); tallstrider 1022.0 vs 1018.8 (+3.2), wolf 1028.6 vs 1025.7 (+2.9). Smaller than before, near noise on the base build; a paired 20k check would settle it. Still open.
 - proposed fix: move the three Marksmanship requests, metas and preset to Skyborne High Order on level60_phase0_hunter_mm_alliance (or check a High Order race rotation first, standards 29) and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -110,6 +111,16 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261201-1: The Revelation hotfix (9c69e1c64) cut the channel casters but the report wasn't re-simmed; Shadow is 16.6 under its published DPS and drops from 16th to 18th, Arcane 8.0 (20th to 21st), Affliction 4.7
+- severity: high (Shadow -1.93%, two specs change place)
+- affects: every report build wearing Revelation (1248805) with a channel: priest__shadow (-16.6), priest__shadow-holy (-15.5), mage__arcane (-8.0), warlock__affliction (-4.7) and its two duty variants (-4.8, -4.9). Revelation builds without a channel (Destruction, Demonology, Balance, Smite) moved under 1.2.
+- found: 2026-12-01, master 9c69e1c64
+- evidence: shared run /tmp/audit-work/runs/master (20k, seed 1) against meta.published (/tmp/audit-work/runs/vs_published.txt): priest__shadow 861.7 -> 845.1, priest__shadow-holy 819.3 -> 803.8, mage__arcane 834.0 -> 826.0, warlock__affliction 945.1 -> 940.4. The only sim change in 56d0bfbc..9c69e1c64 is 9c69e1c64 (sim/common/enchant_effects.go: a channel's first tick spends the charge and only that tick crits; area spells roll once per wave; Blizzard hotfix 2026-11-25, tier 1, us.forums.blizzard.com/en/wow/t/2403040/16), so the moves are the hotfix, not a leak. Base-build ranking by published vs current: Shadow 16 -> 18 (behind Elemental 858.9 and Seal Fate Swords 848.7), Arcane 20 -> 21 (behind Combat Daggers 829.2). Every other build is within 1.6 of published.
+- 2026-12-02 (pass 70, 1a6cd9c6e): still not republished; now part of the wider stale report (results-20261202-1). Shadow 845.1 (unchanged), Arcane 831.4 (b8a4afd7e's missile change gave some back), Affliction 930.5 (also Soul Siphon b050cd0e4). Still open.
+- proposed fix: re-sim and republish the six Revelation channel builds (regenerate-dps-report picks them up from the sim change), with a Changes line naming the hotfix. Also re-check their enchant pick (see fairness-20261201-2).
+- needs: orchestrator fix
+- resolved: 2026-12-03, 4f9d0c887 (report re-sim): shared 20k run on a80418a23 against published, Shadow, Arcane, Affliction and the other channel builds all within 0.5 (/tmp/audit-work/runs/vs_published.txt lists none of them).
 
 ### fairness-20261126-2: Arcane's best race is Undead (+2.2 over Gnome) and Fury DW's is Undead (+1.6 over Orc)
 - severity: low (0.2% to 0.3%; no place in the ranking changes)
