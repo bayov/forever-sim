@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-02T18:52:00Z",
- "pass": 23,
+ "last_pass_at": "2026-12-03T18:49:22Z",
+ "pass": 24,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z",
- "note": "Pass 23: only standards.md (rule 44) changed on watched paths; content check gained shaman owned marks, no tank list changed; no new findings."
+ "checked_at": "2026-12-03T19:14:23Z",
+ "note": "Pass 24: only standards.md (rule 45, Dec 1 hotfix items: outdoor mob damage, FoF, pets) changed on watched paths; no tank list, request or gear set changed; no new findings."
 }

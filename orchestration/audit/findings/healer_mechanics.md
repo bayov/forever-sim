@@ -15,20 +15,6 @@
   docs/healing_paladin.md:117,159 and the verdicts row; a test that the Oath is still up at 6 min.
 - needs: worker fix
 
-### healer_mechanics-20261126-18: Genesis reaches Tranquility since the Nov 25 hotfix; the sim leaves Tranquility out
-- severity: low (no healer preset APL casts Tranquility; +10% Tranquility healing at Genesis 5/5, which the Restoration preset talents '05302001--...' take)
-- affects: Restoration druid (Tranquility under Genesis; Hurricane damage is the DPS side, for mechanics)
-- found: 2026-11-26, master bfbee78fcc
-- evidence: tier 1, Blizzard Nov 25 hotfixes (t/2403040 post 16): "Fixed a bug where Genesis was not increasing the damage of
-  Hurricane or the healing of Tranquility." Client 71139 shows no Genesis (1223081) row change (server-side). Sim:
-  `sim/druid/healing.go:255-263` comment "not on Tranquility"; docs/healing_druid.md:164 "not Tranquility (not in its mask)".
-  Whether it is 2% a point on all of Tranquility's healing is inferred from Genesis's periodic modifier (Tranquility heals by
-  periodic trigger); fairly sure, not read from a client row.
-- proposed fix: multiply Tranquility's heal by genesisHealingMultiplier() under Forever (the Tranquility config in healing.go),
-  and Hurricane's damage by Genesis's periodic bonus (talents.go applyGenesis); update healing.go:255, docs/healing_druid.md:164,
-  the verdicts Genesis row; a test pinning Tranquility x1.10 at 5/5.
-- needs: worker fix
-
 ### healer_mechanics-20261124-17: Innervate and Energized scale the camp Mana Well's MP5, a periodic energize they should leave alone
 - severity: low (Horde healers with camp buffs on and Innervate on them; about 464 mana too many per Innervate, estimated, not simmed)
 - affects: engine; whoever is Innervated (Restoration druid self-Innervate) or has Read Leyline, with the camp Mana Well (no Blessing of Wisdom)
@@ -93,8 +79,29 @@
   spell 28856, client-correct, tier 1) but adds no test; `sim/shaman/enhancement/shields_test.go` and
   `healing_untested_test.go` check 3 globes only. Wanted: with 23200 in the ranged slot, a fresh Water Shield has 4 stacks
   and 4 globes are spent before it drops; with another totem, 3.
+- update 2026-12-03 (master 39c0f8df0f): Genesis on Tranquility (23e7db886, finding -18) landed with no test; wanted: a
+  Restoration druid at Genesis 5/5 heals 1.10x per Tranquility tick against Genesis 0 (sim/druid tests have no Genesis case).
 
 ## Resolved
+
+### healer_mechanics-20261126-18: Genesis reaches Tranquility since the Nov 25 hotfix; the sim leaves Tranquility out
+- severity: low (no healer preset APL casts Tranquility; +10% Tranquility healing at Genesis 5/5, which the Restoration preset talents '05302001--...' take)
+- affects: Restoration druid (Tranquility under Genesis; Hurricane damage is the DPS side, for mechanics)
+- found: 2026-11-26, master bfbee78fcc
+- evidence: tier 1, Blizzard Nov 25 hotfixes (t/2403040 post 16): "Fixed a bug where Genesis was not increasing the damage of
+  Hurricane or the healing of Tranquility." Client 71139 shows no Genesis (1223081) row change (server-side). Sim:
+  `sim/druid/healing.go:255-263` comment "not on Tranquility"; docs/healing_druid.md:164 "not Tranquility (not in its mask)".
+  Whether it is 2% a point on all of Tranquility's healing is inferred from Genesis's periodic modifier (Tranquility heals by
+  periodic trigger); fairly sure, not read from a client row.
+- proposed fix: multiply Tranquility's heal by genesisHealingMultiplier() under Forever (the Tranquility config in healing.go),
+  and Hurricane's damage by Genesis's periodic bonus (talents.go applyGenesis); update healing.go:255, docs/healing_druid.md:164,
+  the verdicts Genesis row; a test pinning Tranquility x1.10 at 5/5.
+- needs: worker fix
+- resolved: 2026-12-03, 23e7db886 (merge c76773372, PR #141): Tranquility's DamageMultiplier now takes
+  genesisHealingMultiplier() (sim/druid/healing.go:550), citing push 114405 (SpellEffect 1210794 mask word 0 +0x80, which is
+  Tranquility's SpellClassOptions bit, 128 on 740/8918/9862/9863 in 71139); Hurricane takes Genesis on all of its damage
+  (talents.go applyGenesis). Left over: docs/healing_druid.md:164 still says "not Tranquility (not in its mask)" and :248
+  "Genesis on ... not Tranquility"; no test pins Tranquility x1.10 at Genesis 5/5 (noted under -10).
 
 ### healer_mechanics-20261117-16: Vampiric Embrace heals the party for 20% of Shadow damage; the Nov 16 hotfix makes it 10%, 20% on the caster
 - severity: low (party healing only; no DPS effect, and no healer preset or healbench fight has a Shadow priest in the party)

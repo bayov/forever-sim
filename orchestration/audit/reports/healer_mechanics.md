@@ -1,28 +1,32 @@
-# Healer mechanics, pass 38
+# Healer mechanics, pass 39
 
-- Master: 1a6cd9c6e (from 3523065f4). Run: 2026-12-02T18:51:57Z. Result: quiet.
-- Client: 1.60.1.71139 (wago latest), unchanged.
+- Master: 39c0f8df0f (from 3154d8c4e). Run: 2026-12-03T18:52:34Z. Result: quiet (one finding resolved, none new).
+- Client: 1.60.1.71139 (wago latest), unchanged. Blizzard: t/2403040 post 17 (Dec 1 hotfixes) read.
 
-## What changed
+## What changed (watched files)
 
 | Commit | Files | Healer effect |
 |---|---|---|
-| 8d1932fb5 Balance rework of hotfix push 114344 | sim/druid/{druid,forms,innervate,talents}.go, proto/druid.proto | None for healers. Proto renames keep field numbers (1 Starlight Wrath, 4 Moon and Stars, 15 Dreamstate). Restoration preset `05302001--5253005153113051` puts 0 in Dreamstate (Balance index 15) and both APLs Innervate self, so `registerDreamstateAura` is never reached (it registers only for an Innervate on someone else). Moon and Stars 2/2 in that preset now adds Starfire pushback only; Moonkin Form 10% and Eclipse Wrath crit are damage. |
-| e59cadba3, d58f8852f/c52117249 | sim/paladin/soc.go, sim/shaman/windfury_weapon.go | None: Seal/Judgement of Command and Windfury Weapon weapon-proc and Windfury Totem rolls (melee damage). |
-| b8a4afd7e, 061f80a0d | sim/shaman/{fire_totems,lightning_overload,items,shaman}.go | None: totem attacks and overload copies vs Revelation (damage), Totem of the Storm renamed Totem of the Maelstrom (272432, Lightning Bolt / Maelstrom Weapon). |
-| others (core consumes one-elixir-per-stat, client spell attributes, Blood Fury, goldens) | sim/core/* (not watched) | Skimmed for heal/mana/regen: only Health elixir stacking changed; no heal, regen or healing engine change. |
+| 23e7db886 Genesis covers Hurricane and Tranquility (push 114405) | sim/druid/healing.go, talents.go | Tranquility's DamageMultiplier = Gift of Nature x genesisHealingMultiplier (healing.go:550): +10% Tranquility healing at Genesis 5/5. Push 114405 adds 0x80 to SpellEffect 1210794 mask word 0; 0x80 is Tranquility's SpellClassOptions bit (740/8918/9862/9863 = 128 in 71139). Matches Blizzard Nov 25 "Genesis was not increasing ... the healing of Tranquility" (tier 1). Resolves finding -18. Hurricane damage is the mechanics auditor's. |
+| c071d1819 Chastise in Shadowform | sim/priest/chastise.go | None: damage spell, Shadowform is not a healer stance. |
+| 3ad9ef6b0, 840029bd8 Chain Lightning spends Clearcasting; Maelstrom no WF Totem stack | sim/shaman/talents.go | None: Lightning Bolt / Chain Lightning only; Maelstrom Ready! comment on Healing Wave unchanged. |
 
-## Dreamstate note (not a healer preset)
+## Blizzard Dec 1 hotfixes (post 17), healer lines
 
-Dreamstate gives the druid 0.2/pt of Innervate's three parts (Spirit regen x4, Forever MP5 x4, while-casting regen as
-`SpiritRegenRateCasting += share` where Innervate itself sets ForceFullSpiritRegen). It inherits the camp Mana Well MP5
-scaling of open finding -17. The mechanic is owned by the mechanics auditor (mechanics-20261125-1); no healer preset takes it.
+| Line | Healer effect | Sim |
+|---|---|---|
+| Stamina 15 health a point above 20 | every player's max health in a healing fight (track_health) | on master, character.go:398-404 (08ddfa19d), Forever only |
+| Food, bandages, healing potions +25% health; drinks +25% mana | no healer preset drinks or eats in a fight | n/a |
+| 50+ dungeon enemies +10% damage, outdoor +20% | healing fights are raid encounters | n/a |
+| Priest: Soulstone after Spirit of Redemption; Shaman: Windfury Totem AP | no heal | n/a |
 
-## Engine and spells
+## Checks
 
-No heal, healing talent, healing engine or raid damage file changed; verdicts in `ref/healer_mechanics/verdicts.md` stand.
+- Tests: go test -tags=with_db ./sim/druid/... ./sim/priest/... ./sim/shaman/...: 9 packages ok, none failing.
+- No test pins Genesis on Tranquility (added under -10).
+- Stale docs from the fix: docs/healing_druid.md:164 ("not Tranquility (not in its mask)") and :248.
 
 ## Findings
 
-No new findings. Open: -19 (Oath of Light 60 min), -18 (Genesis reaches Tranquility), -17 (Mana Well MP5 scaling),
--11 (Riptide cost), -10 (missing tests); none fixed in this range (holy_talents.go, healing.go untouched).
+No new findings. Resolved: -18 (23e7db886). Open: -19 (Oath of Light still 5 min, holy_talents.go:114), -17 (Mana Well
+MP5 scaling, camp_buffs.go has no EnergizeMP5), -11 (Riptide cost), -10 (missing tests).

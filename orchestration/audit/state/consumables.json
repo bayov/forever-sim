@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-03T06:51:12Z",
- "pass": 123,
+ "last_pass_at": "2026-12-03T13:10:00Z",
+ "pass": 124,
  "result": "quiet",
- "note": "Only hunter Phase 0 gear sets and enhancement preset comments moved; enchant values (2646 Agi +25, 1508 Agi +8, 911 Minor Speed) match client 71139. No new findings; open ones unchanged.",
+ "note": "Fengus Ferocity +115 SP (Forever), Blackhand Breadth always hits, healing potions +25%, Stormshroud 3% 18 energy; none touch a preset consumable choice. Open findings unchanged.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z"
+ "checked_at": "2026-12-03T19:14:23Z"
 }

@@ -1,35 +1,27 @@
-# mechanics: pass 118, master 1a6cd9c6e (2026-12-02)
+# mechanics: pass 120, master 39c0f8df0 (2026-12-03)
 
-## Moved since 3523065f4
-27 sim commits, mostly the 2026-12-01 wowsims/forever sweep (user rulings of 2026-12-01) and class work.
-Shared ones triaged:
+## Get current
+- Client: newest 1.60 build is still 1.60.1.71139 (`wago.py latest --probe 300`).
+- Blizzard: dev notes t/2360696 unchanged (8 posts, Nov 4); hotfix thread t/2403040 unchanged (15 posts, Dec 1).
+  Blue tracker since 02:38: Midnight posts and the WoW Forever Podcast episode 9 (video only, no mechanics).
+- Daily update: PRs #137-#142 merged today (16:21-17:29), then 5f088bfe2 (Dec 1 hotfix rulings) and 27c0c658a
+  (TASKS: Frostfire Bolt, Pyroblast, item bleeds still unchecked).
+
+## Moved since 3154d8c4e
+19 non-test sim files. Shared and class-claimed values triaged:
 
 | Commit | Change | Verdict |
 |---|---|---|
-| b35c343b5 | Suppress Caster Procs (A3 0x10000) and ability (A0 0x10) read from client rows, Forever only | OK: bits right; 71139 SpellMisc spot check (1298499, 29638, 1130, 16362, 20424) matches the lists |
-| 4ded70d27 | NoProcs spell reaches no caster OnSpellHitDealt / OnPeriodicDamageDealt listener | OK; target listeners still fire. Commit says no report hash moved after b35c343b5 widened the flag |
-| 01cf2cc92 | Auto Shot no longer counts gear haste twice; Iron Counterweight melee only | OK (tier 1 aura 319 only); swap path missed: mechanics-20261202-1 |
-| 179fa0c93 | Casts no longer count gear spell haste twice; bonus melee haste reaches swings | OK; no dynamic Haste stat users left (git grep) |
-| 98574786e | Elixirs of one stat: stronger only | User ruling, settled |
-| be5ece4a3 | Blood Fury x1.1 on school spell damage | Log-backed (EV-0238); verdict row updated |
-| c52117249 | Windfury Weapon attacks don't roll Windfury Totem | Log-backed (0 of 1,174 since Nov 17); overrides the Nov 10 wording; verdict updated |
-| e59cadba3 | Seal of Command rolls WF Totem; JoC rolls weapon procs once | Log-backed (EV-0008, EV-0155) |
-| e90ebb4b8, 0df86fdb9, 77f695752, c3500b402, 8d1ed0568 | Item proc rates / no-roll rules | Log-backed, item-specific |
-| 8d1932fb5 + 780bf73c3 | Balance rework of push 114344 | Resolves mechanics-20261125-1 |
+| 08ddfa19d / PR #142 | 15 health per Stamina above 20, players only | Matches the Dec 1 note: -100 + 5/Sta on top of 10/Sta gives 20 + 15*(Sta-20). Pets keep 10 (user ruling) |
+| 08ddfa19d | Healing potions x1.25 | Push 114504 midpoints 160/320/520/800/1400 -> x1.25 match 858/929/1710/3928/13446 ranges; healthstones untouched (not named) |
+| 08ddfa19d | Leveling food, drink, bandage x1.25 a tick, half up | Matches the note and push 114504 tick values |
+| 5f088bfe2 | Outdoor leveling mobs x1.2 | MinBaseDamage only; DamageSpread is max/min - 1, so the max scales too. Raid targets untouched (correct) |
+| 08ddfa19d, 5f088bfe2 | Fingers of Frost once per Blizzard wave; once per Cone of Cold cast | Wave roll uses the chill spell outside the target loop; the chill cast deals no result, so OnSpellHitDealt can't roll again. Cone of Cold de-dup by spell and time. Cone of Cold part is a user ruling |
+| 3f1c2708d / PR #139 | Fengus' Ferocity +115 SpellPower under Forever | Matches 71139 22817 (115). Resolves mechanics-20261126-2 |
+| 3ad9ef6b0 / PR #140 | Blackhand's Breadth mark Physical, no defense type, always lands | Matches push 114402 and the Nov 25 note. Resolves mechanics-20261125-2 |
+| 2b398b601 / PR #138 | Grimstitch 5P covers Death Mark | Matches 71037 SpellEffect 1326934. Resolves mechanics-20261120-2 |
+| 23e7db886, c071d1819, 3ad9ef6b0 | Genesis on Hurricane/Tranquility, Chastise in Shadowform, Intensity on Incinerate, Chain Lightning spends Clearcasting | Class items with push citations; left to the class auditors |
 
-Class-only commits (hunter pet, mage, rogue, warlock, shaman Revelation) left to their workers.
-
-## Blizzard and daily update
-- New: "WoW: Forever Hotfixes - December 1, 2026" (t/2403040 post 17, 2026-12-01 21:58Z, edited 22:27Z). Sim-relevant:
-  15 health per Stamina, +25% healing potions / food / bandages / drink, Fingers of Frost once per Blizzard wave,
-  +20% outdoor and +10% 50+ dungeon enemy damage, Blizzard Clearcasting at lower ranks, succubus crit.
-- PR #142 (forever-update/2026-12-02) applies Stamina, potions/food/drink and Fingers of Frost; it is open, not on
-  master, so master still has 10 health per Stamina (moves Undead presets slightly through Touch of the Grave, e.g.
-  Combat rogue +2.3 DPS per the PR). Not filed: tracked by the open PR. Check it landed next pass.
-- TASKS.md 1a6cd9c6e holds the leveling +20% and the mage/warlock ambiguities.
-- Dev notes thread 2360696 unchanged (8 posts, last 2026-11-04). Blue tracker: no other Forever post after Dec 1.
-- No new client build (gate: 71139).
-
-## Findings
-- New: mechanics-20261202-1 (low): item swap hastes ranged by Iron Counterweight.
-- Resolved: mechanics-20261125-1 (Balance Nov 25 changes) by 8d1932fb5.
+## Conclusions
+- No new findings. Three open findings resolved.
+- Still open from the Dec 1 post: Frostfire Bolt, Pyroblast and item bleed lines (TASKS.md 27c0c658a).

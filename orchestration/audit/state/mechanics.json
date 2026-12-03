@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-03T06:50:28Z",
- "pass": 119,
+ "last_pass_at": "2026-12-03T18:51:07Z",
+ "pass": 120,
  "result": "quiet",
- "note": "3123c65ce..a80418a23: no sim/**/*.go or mksettings change (only report_hashes, raid_healing_test, hunter gear/bis, Enhancement imbue preset); no TASKS/ledger change; client 71139 unchanged; no Forever blue post since Dec 1 hotfix (t/2403040 still 15 posts, dev notes t/2360696 still Nov 4); blue tracker newest 12-03 02:38 is Midnight only.",
+ "note": "3154d8c4e..39c0f8df0: PRs #137-#142 and 5f088bfe2 (Dec 1 hotfix: Stamina 15, potions/food/drink x1.25, outdoor mobs x1.2, FoF once a wave/cast) verified; resolved mechanics-20261126-2, -20261125-2, -20261120-2; client 71139 unchanged; no new Forever blue post (tracker newest 12-03 18:49 Midnight; Forever podcast ep 9 video only).",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z",
+ "checked_at": "2026-12-03T19:14:23Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -29,7 +29,7 @@
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114450-114510 via the daily update (TASKS.md c4c24b024): Wrack flag, Muculent Rot, Band of Don, cosmetic items; no shared sim mechanic"
  },
- "blue_tracker_seen": "2026-12-03T02:38:43Z",
+ "blue_tracker_seen": "2026-12-03T18:49:00Z",
  "hotfix_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040/17",
   "date": "2026-12-01T21:58:48Z",

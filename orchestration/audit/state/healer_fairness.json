@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-02T19:18:21Z",
- "pass": 38,
- "result": "quiet",
- "baseline": "1a6cd9c6e",
- "note": "3523065f4..1a6cd9c6e: all 63 cells re-benched (seed 101, 1,000 it, bench_1a6cd9c.tsv). Tank row -0.032..-0.040 for every healer from 98574786e (one elixir per stat: the bench tank's Greater Fortitude adds nothing beside Phalanx, -400 HP; already tank_mechanics-20261202-1); ranking unchanged. Raid row identical but the shaman (-0.005, RNG only: 77f695752 stops Smokey's Lighter, which it wears, rolling hit; EHPS unchanged). Druid Balance rework, Dreamstate, Moonkin, shaman/paladin Windfury and SoC changes reach no healer request.",
+ "last_pass_at": "2026-12-03T19:09:25Z",
+ "pass": 39,
+ "result": "findings",
+ "baseline": "39c0f8df0",
+ "note": "3154d8c4e..39c0f8df0: all 63 cells re-benched (seed 101, 1,000 it, bench_39c0f8d.tsv). 08ddfa19d (Dec 1 hotfixes, 15 health per Stamina) lifts tank +0.131..+0.166 and raid +0.324..+0.398, reordering both roles; tank row at 5a5032f09^1 equals pass 38 (tank_pre08ddfa1.tsv). Page heal_builds.json predates it: healer_fairness-20261203-1. Genesis/Tranquility, Chastise, shaman Clearcasting reach no healer request.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-03T12:44:57Z"
+ "checked_at": "2026-12-03T19:14:23Z"
 }

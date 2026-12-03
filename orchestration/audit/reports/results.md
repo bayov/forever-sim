@@ -1,14 +1,21 @@
-# Results audit, pass 118 (master a80418a23c, 2026-12-03)
+# Results pass 119 (master 39c0f8df0f, 2026-12-03)
 
-Why: 96 watched files changed since 3123c65ce (the report re-sim 4f9d0c887 with 68 metas and builds, the hunter Phase 0 rerank, the Enhancement imbue pairing re-sim).
+Shared run (68 requests, 20k, seed 1) vs published (report re-sim 4f9d0c887): 46 of 68 moved over 0.5, all positive and small
+(largest +6.2, +0.74%): rogues +5 to +6, paladins +3 to +5, warlocks +3 to +4, priests +3, warriors/hunters/mages under +1.
 
-| Check | Result |
-|---|---|
-| Shared run (68, 20k, seed 1) vs published | 22 of 68 over 0.5, max 1.1 (paladin duty-crusader -1.1): noise. Arms 935.2, Lone Wolf 1088.9, Frostfire 862.2, Enhancement imp-gw 940.4 match their metas. Pass 117's lag is gone. |
-| builds.json vs run | 68 checked, in line |
-| Unread fields | no output beyond the expected notes |
-| Drift (regen.py) | new: 4 Enhancement requests, feet 22240 vs 14616 and ring 275977 vs 19325 (0c398ab38 rerank not in them). Paired 20k seed 1: +6.1 DPS on level60 (946.6 -> 952.7) and imp-gw (940.4 -> 946.5). Finding results-20261203-1 (low). Everything else equals the reference. |
+Cause, from commits since 4f9d0c887 that touch sim/: Fengus' Ferocity +115 spell power under Forever (fca2024a8, client 71091),
+Grimstitch 5P also cheaper Death Mark (33f88f99b, client 71037). The Dec 1 hotfix (08ddfa19d: 15 health per Stamina, +25%
+potions) moves only Undead presets, as its message says; 5f088bfe2 (+20% outdoor mob damage) is leveling only.
+Paired 20k seed 1, binary at 4f9d0c887 vs master, same request:
 
-Resolved: results-20261202-1 (the report re-simmed in 4f9d0c887).
-Reference req_summary.txt and drift_report.txt replaced with this run.
-Ranking order unchanged in kind: Demonology, Lone Wolf, Fire/Frostfire and Affliction lead; rogues, Feral, Smite and Elemental trail (reasons as in the standing notes).
+| build | old | master | move |
+|---|---|---|---|
+| rogue__combat-daggers | 845.7 | 851.4 | +5.7 |
+| paladin__level_60 | 953.5 | 957.8 | +4.3 |
+| warlock__affliction | 930.5 | 933.6 | +3.1 |
+| priest__shadow | 845.1 | 848.2 | +3.1 |
+| warrior__fury | 976.5 | 977.4 | +0.9 |
+
+Requests are unchanged since 4f9d0c887, so the report needs a re-sim for these moves (no finding; same as the usual lag).
+Enhancement is within noise of published; results-20261203-1 (old ring/boots in four requests) is still open, unchanged.
+Not rerun this pass: regen.py drift, unread_fields.py.
