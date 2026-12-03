@@ -760,3 +760,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-03 06:58 | consumables | pass 123 | master a80418a23 | quiet | hunter enchant swaps match client build
 2026-12-03 06:58 | mechanics | pass 119 | master a80418a23 | quiet | no sim code changed, no new Blizzard posts
 2026-12-03 06:58 | fairness | pass 71 | master a80418a23 | 1 new finding | only Enhancement and hunter lists re-ranked; 22 other DPS lists stale; 20261201-1 resolved
+2026-12-03 19:14 | results | pass 119 | master 39c0f8df0 | quiet | 46 of 68 builds up to +6.2 vs published from Fengus/Grimstitch fixes; re-sim pending (results-20261203-1 open)
+2026-12-03 19:14 | rotations | pass 91 | master 39c0f8df0 | quiet | no APL logic changed; hotfix and talent changes touch no preset rotation line
+2026-12-03 19:14 | gear | pass 92 | master 39c0f8df0 | quiet | only standards.md rule 45 changed
+2026-12-03 19:14 | consumables | pass 124 | master 39c0f8df0 | quiet | no preset consumable value changed
+2026-12-03 19:14 | mechanics | pass 120 | master 39c0f8df0 | quiet | Dec 1 hotfix matches; 3 findings moved to Resolved
+2026-12-03 19:14 | fairness | pass 72 | master 39c0f8df0 | 2 new findings | Undead best race for 8 specs (15 HP/Stamina); Blackhand's Breadth beats Eranikus for rogues/hunter/feral
+2026-12-03 19:14 | healer_mechanics | pass 39 | master 39c0f8df0 | quiet | Genesis on Tranquility resolved; no healer effects
+2026-12-03 19:14 | healer_rotations | pass 35 | master 39c0f8df0 | 1 new finding | all 63 rows up ~+0.25 carry from Stamina hotfix; no rotation change
+2026-12-03 19:14 | healer_gear | pass 23 | master 39c0f8df0 | quiet | only standards.md rule 45 changed
+2026-12-03 19:14 | healer_fairness | pass 39 | master 39c0f8df0 | 1 new finding | healer ranking in report predates Dec 1 hotfixes; regenerate report
+2026-12-03 19:14 | tank_mechanics | pass 41 | master 39c0f8df0 | quiet | no tank build affected
+2026-12-03 19:14 | tank_rotations | pass 39 | master 39c0f8df0 | quiet | all rows up from Stamina hotfix only; no rotation change
+2026-12-03 19:14 | tank_gear | pass 24 | master 39c0f8df0 | quiet | only standards.md rule 45 changed
+2026-12-03 19:14 | tank_fairness | pass 41 | master 39c0f8df0 | quiet | bear passes warrior at Max survival via health; no unequal term

@@ -10,6 +10,7 @@
 - proposed fix: paladin worker: re-search the Balanced preset from the Max threat list and build (as b7b411a01 did for the bear), Spirit of Zanza kept, paired 10,000 on two seeds; take the Max threat build's slots where they win at w 1.
 - needs: worker fix
 - pass 40 (2026-12-02, master 1a6cd9c6e): narrower, now a tie. Max threat build 2834.2 against Balanced 2830.0 at w 1 (two-seed mean, 3,000 iterations). Both lost about 400 health to the one-elixir-per-stat rule (98574786e); the Balanced build also lost its Crusader's Wrath rolls off Templar's Bulwark (e90ebb4b8, EV-0144), -64 at w 1 (seed 1, 300 iterations). Keep open until the paladin re-search; the Crusader's Wrath pieces may no longer pay.
+- pass 41 (2026-12-03, master 39c0f8df0): wider again. After the Dec 1 hotfix (15 health a Stamina, 08ddfa19d) the Max threat build scores 3337.8 against Balanced 3283.6 at w 1 (two-seed mean, 3,000 iterations; seed 1 3343.5 / 3289.3, seed 2 3332.0 / 3277.8), +54 (1.7%). The re-search should re-weigh Stamina under the new health rule.
 
 ### tank_fairness-20261126-2: Price coverage: many tank and healer picks have no gold price, so the gold line never tests them
 - severity: medium (the gold line, standards 43, is blind on 11 crafted picks (every shield tank list, the bear, resto shaman and holy paladin) and on 5 priced items the lists rank at or above their pick)
@@ -34,6 +35,7 @@
 - pass 34 (2026-11-26, master ab3fff7007): not fixed; bear requests unchanged, all six-boss rows identical to pass 33.
 - pass 35 (2026-11-26, master f9fa79917): not fixed, narrower. b7b411a01 re-searched the Balanced set from the Max threat list (+89 at w 1), but the Max threat build still wins at w 1: 3889.4 against 3775.0 (two-seed mean, 3,000 iterations; seed 1 3898.8 / 3783.2, seed 2 3880.0 / 3766.8), 3% ahead, outside the error.
 - pass 40 (2026-12-02, master 1a6cd9c6e): not fixed. Max threat build 3774.7 against Balanced 3664.7 at w 1 (two-seed mean, 3,000 iterations), 3% ahead; both lost 400 health (98574786e).
+- pass 41 (2026-12-03, master 39c0f8df0): not fixed, narrower. After the Dec 1 hotfix (15 health a Stamina) Max threat build 4133.9 against Balanced 4080.7 at w 1 (two-seed mean, 3,000 iterations; seed 1 4134.3 / 4082.3, seed 2 4133.5 / 4079.0), +53 (1.3%).
 - pass 34 (2026-11-26, phase0-tankheal 3e9748641): worse on the Phase 0 sets. At w 1 the Max threat build scores 3889.4 against the Balanced build 3696.0 (two-seed mean, 3,000 iterations; seed 1 / 2 about ±10), 5% ahead, outside the error. Raise to medium; the bear notes ran the Balanced search with the no-Roar APL (tank_rotations-20261125-1), so re-search Balanced after that APL settles.
 
 ### tank_fairness-20261124-1: Only the warrior APLs cast Stoneform; Dwarf paladin and Dwarf Warden race rows go without it

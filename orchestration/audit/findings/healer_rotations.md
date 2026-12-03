@@ -2,12 +2,21 @@
 
 ## Open
 
+### healer_rotations-20261203-1: Every healer row gained carry (63 of 63, mean +0.247, Holy priest raid Golemagg +0.724) from 15 health a Stamina point (08ddfa19d, Blizzard's Dec 1 hotfixes); the bench score and its death floors re-scaled with no rotation change
+- severity: low (a correct, patch-noted rule change, not a rotation fault; no healer rotation changed, but the carry scale and the death-floor verdicts shift: raid other deaths now 0.0-2.5% everywhere, tank deaths on Broodlord/Vaelastrasz fall from 13-57% to 1-13%)
+- affects: all 9 healer requests on all 7 files (bench tank and raid fillers all gain Health)
+- found: 2026-12-03, master 39c0f8df0 (last audited 3154d8c4e)
+- evidence: `tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed. Raid rows +0.215 to +0.724 (priest_holy_raid golemagg 2.516 -> 3.240, druid_restoration_raid onyxia 0.945 -> 1.244, other deaths 7.0% -> 0.7%); tank rows +0.027 to +0.297 (paladin_holy vaelastrasz tank deaths 56.9% -> 12.8%; priest_discipline chromaggus only +0.027, still OOM). Cause confirmed by healbench built at 08ddfa19d^ and 08ddfa19d: shaman_restoration onyxia 1.292 -> 1.476, priest_holy chromaggus 0.908 -> 0.939, priest_holy_raid golemagg 2.516 -> 3.240, druid_restoration_raid onyxia 0.945 -> 1.244 (master 1.483 / 0.939 / 3.240 / 1.244). The other watched changes don't reach the healer requests: Genesis on Tranquility (23e7db886; no request casts Tranquility), Chastise in Shadowform, Chain Lightning spending Clearcasting.
+- proposed fix: none to rotations; accept the new ref (written this pass). Ragnaros tank rows still lose the tank 88-95% of the time and Chromaggus tank rows stay mana-bound, so the score still separates healers there. If healer_fairness or the report quote carry thresholds (1.0 = carries), they need re-reading on the new scale.
+- needs: orchestrator fix (accept)
+
 ### healer_rotations-20261202-1: Every tank-role healer row lost carry (35 of 35, mean -0.040, Paladin holy Magmadar -0.089) because the bench tank lost Greater Fortitude's 400 Health under the one-elixir-per-stat rule (98574786e)
 - severity: low (a correct, user-ruled rule change moving the shared tank, not a rotation fault; no healer's ranking order changes, but tank deaths rise on every heavy file, e.g. Vaelastrasz shaman 28.8% -> 37.5%, Broodlord paladin 18.0% -> 27.4%)
 - affects: all 5 tank-healer requests on all 7 files (`tools/healbench/req/{druid_restoration,paladin_holy,priest_discipline,priest_holy,shaman_restoration}.json`), via `healscore.DefaultTank` = `tools/tankbench/req/warrior_protection.json` (Phalanx + Greater Fortitude)
 - found: 2026-12-02, master 1a6cd9c6e (last audited 3523065f4)
 - evidence: healbench built at 98574786e~1 and 98574786e, 1,000 it, default seed, shaman_restoration -role tank: Onyxia 1.328 -> 1.292, Broodlord 0.926 -> 0.882 (tank deaths 8.1% -> 13.4%), Vaelastrasz 0.861 -> 0.839 (28.8% -> 38.2%); master gives 1.301 / 0.875 / 0.834, so this commit is the bulk and the rest is within about 0.01. Raid rows of druid, paladin and priest are byte-identical; shaman_restoration_raid moved mixed-sign (Chromaggus -0.025, others within 0.013), likely the shaman totem/Windfury commits (c52117249, b35c343b5) reshuffling its stream. Root cause already filed as tank_mechanics-20261202-1.
 - proposed fix: none for the rotations; accept the new ref (written this pass). If tank_mechanics-20261202-1 swaps the dead Fortitude slot in the warrior request, the next pass re-benches.
+- update 2026-12-03, master 39c0f8df0: overtaken by 15 health a Stamina point (-20261203-1): the tank rows rose +0.03 to +0.30 and tank deaths on Broodlord/Vaelastrasz fell to 1-13%; the Fortitude slot is still dead but no longer moves a verdict on its own.
 - needs: orchestrator fix (accept, or route through tank_mechanics-20261202-1)
 
 ### healer_rotations-20261125-1: Holy priest tank healer now runs out of mana on Chromaggus at the fight's own length (113 of 115 s), since f1942793d made Arcane Intellect and Divine Spirit overwrite the healers' Greater Intellect and Sages elixirs (-455 mana left on every bench row)
@@ -17,6 +26,7 @@
 - evidence: cause confirmed by healbench built at f1942793d^ (= 5536db4bc) and at f1942793d, 1,000 it, default seed: priest_holy tank chromaggus 0.970 / 782 mana / no OOM -> 0.912 / 486 / 10.4% other deaths; golemagg 2.000 / 6,501 -> 1.990 / 6,019. The rule change itself is right (wowsims/forever EV-0185, in-game character sheet) and needs no ruling; the healer requests' `intellectElixir: ElixirOfGreaterIntellect` and `spiritElixir: ElixirOfSages` are now (nearly) dead slots under AI and Divine Spirit (dropping both: 0.904 / 463, within noise). Rows over 0.02 on master 0404484fb vs the ref: priest_holy chromaggus -0.059 (OOM 113 s), priest_discipline chromaggus -0.043 (OOM 101 -> 95 s, other deaths 23.6% -> 44.0%), druid_restoration golemagg -0.050, chromaggus -0.026 (mana 2,711 -> 1,874), druid_restoration_raid magmadar -0.038, onyxia -0.027, priest_holy_raid golemagg -0.028, paladin_holy golemagg -0.028, shaman_restoration magmadar -0.026, priest_discipline broodlord -0.023, paladin_holy_raid broodlord -0.022, shaman_restoration_raid chromaggus +0.045, onyxia +0.032, broodlord -0.032 (the raid shaman moves are mixed-sign, likely a reshuffled stream). Other watched changes (spell_result.go PreAbsorbDamage for warrior Rage, totem comments) don't reach healers; world buffs (3275a60b1, 9701cff08) aren't in the healer requests.
 - proposed fix: a worker re-tunes the Holy tank healer's mana use for long heavy tank fights (as -20261104-2 asks for Disc), e.g. a lower bound Greater Heal rank under a mana-percent line; not measured this pass. Separately the healer requests (and presets) could drop the now-dead intellect and spirit elixirs, or the gear pass could check what fills those slots best under AI and Divine Spirit (healer_gear).
 - update 2026-11-25, master 85691655a: unchanged within noise (Chromaggus 0.914, 504 mana, OOM 114 s, other deaths 11.6%). Tried paired, 1,000 it, all 7 files plus Golemagg/Ragnaros at 300 s: Greater Heal 5 (line 7) only at 30% mana or more: Chromaggus 0.912, OOM 114 s, Golemagg 300 0.932 (same); at 50%: Chromaggus 0.920 (+0.006), OOM 114 s, others same; Renew (line 3) only at 30% mana: Chromaggus 0.905, no OOM (116 s), Golemagg 300 0.911 (-0.021); Renew at 50%: Chromaggus 0.902, Golemagg 300 0.895. None stops the OOM without losing carry; the cheaper pattern needs more than a one-line gate.
+- update 2026-12-03, master 39c0f8df0: after 15 health a Stamina point, Chromaggus carry 0.939, still out of mana at 109 s of 115 (403 left), other deaths 18.0% -> 7.0%, still over the 5% floor. Still open.
 - needs: worker fix
 - pass 29 (2026-11-26, phase0-tankheal 3e9748641): worse on the Phase 0 set: out of mana at 106 s of 115 (was 114), carry 0.878 (was 0.914), 412 mana left; same at -dur 180 and 300 (105 / 107 s). The Phase 0 set ends about 1500 mana lower on every boss (paladin_holy notes say the same of the paladin).
 - branch pass (2026-11-27, phase0-cleanup 782ad6089): ff87e66b's paced Flash Heal (mana % at least the fight's remaining %) helps but doesn't fix it: Chromaggus 0.878 -> 0.912, out of mana at 110 s of 115 (was 106), tank deaths 31.6% -> 21.0%, other deaths 14.3%. Still open.
@@ -69,6 +79,7 @@
 - update 2026-11-22, master 8b5137c6d: unchanged (Onyxia 0.946, 5.8% other deaths; byte-identical).
 - update 2026-11-22, master 7a6d1beb9: unchanged (Onyxia 0.946, 5.8% other deaths; byte-identical).
 - update 2026-11-25, master 85691655a: moved with -20261125-2 (Onyxia 0.948, 5.9% other deaths, still over 5%; Vaelastrasz 0.995). Gate fix not re-measured.
+- update 2026-12-03, master 39c0f8df0: re-measured on the new Health scale, paired, 1,000 it, gate x0.75 vs now: onyxia 1.244 -> 1.252, broodlord 1.132 -> 1.132, chromaggus 1.440 -> 1.460, golemagg 3.060 -> 3.051, magmadar 2.226 -> 2.258, ragnaros 1.608 -> 1.629, vaelastrasz 1.372 -> 1.398; mean +0.014, wins 5 of 7. Onyxia other deaths are now 0.7% (under the floor either way), so the case is carry only.
 - needs: worker fix
 
 ### healer_rotations-20261104-2: Discipline tank healer runs out of mana on Chromaggus at the fight's own length (107 of 115 s), and on Golemagg at 300 s
@@ -111,6 +122,7 @@
 - update 2026-11-22, master 8b5137c6d: unchanged (Chromaggus 0.871, 341 mana, OOM 101 s; byte-identical).
 - update 2026-11-22, master 7a6d1beb9: unchanged (Chromaggus 0.871, 341 mana, OOM 101 s; byte-identical).
 - update 2026-11-25, master 85691655a: unchanged (Chromaggus 0.828, 327 mana, OOM 95 s, other deaths 42.8%).
+- update 2026-12-03, master 39c0f8df0: after 15 health a Stamina point, Chromaggus 0.902, still out of mana at 103 s of 115 (361 left), other deaths 12.4%. Still open.
 - needs: worker fix
 
 ## Resolved

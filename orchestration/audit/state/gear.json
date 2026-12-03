@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-03T01:30:00Z",
- "pass": 91,
+ "last_pass_at": "2026-12-03T18:58:16Z",
+ "pass": 92,
  "result": "quiet",
- "note": "Pass 91: master a80418a23. Hunter BM/MM/LW lists re-ranked (dps 1028.3/1066.1/1102.9; shared run 1018.6/1052.9/1088.9, ~1% fight gap), picks legal. Enh findings 1 and 2 still open. phase0_check: 43 flags, all tank/healer, known Enh, or close calls.",
+ "note": "Pass 92: master 39c0f8df0. Only standards 45 (Dec 1 hotfix: outdoor mob damage, FoF, Clearcasting, pets) changed; not a gear rule. No watched gear files changed. Enh findings 1 and 2 still open.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z"
+ "checked_at": "2026-12-03T19:14:23Z"
 }

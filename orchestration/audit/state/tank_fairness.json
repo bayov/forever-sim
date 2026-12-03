@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-02T19:09:03Z",
- "pass": 40,
+ "last_pass_at": "2026-12-03T18:53:00Z",
+ "pass": 41,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 40, master 1a6cd9c6e. All tanks -400 health (98574786e one-elixir-per-stat: Greater Fortitude dead beside Phalanx); warrior/Warden Iceblade Hacker suppress-caster-procs; Warden WFW no totem roll; paladin Bal Crusader's Wrath off Bulwark. Ranking unchanged. Baseline refreshed (3000 it, seed 1).",
- "checked_at": "2026-12-03T12:44:57Z"
+ "note": "Pass 41, master 39c0f8df0. Dec 1 hotfix 15 health/Stamina (08ddfa19d): all tanks up, TPS/DTPS unchanged; bear passes warrior at Max survival (2086 vs 1893). Bear and paladin MT builds beat Balanced at w1 by ~53 (open findings). Baseline refreshed (3000 it, seed 1).",
+ "checked_at": "2026-12-03T19:14:23Z"
 }

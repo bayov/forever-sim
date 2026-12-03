@@ -1,72 +1,81 @@
-# Fairness pass 71 (2026-12-03, master a80418a23)
+# Fairness pass 72 (2026-12-03, master 39c0f8df0)
 
-Range 3123c65ce..a80418a23 (11 commits). No sim/ code change (only testdata and a test). Watched changes:
-the report re-sim after the Dec 1-2 batch (4f9d0c887, all 68 builds and meta `published`), the BM / MM / LW
-Phase 0 re-rank after the hunter haste fixes (37a2cb0e3) and its requests (bd004f0d5, base, pet variants and
-race rows), Enhancement imbue re-sim (c659786a6, comments only in presets.ts).
+Previous: pass 71 at a80418a23 (baseline). Client 1.60.1.71139.
 
-## What I ran
+## What changed on master
+- 08ddfa19d Dec 1 hotfixes: 15 health a Stamina point (players), +25% healing potions, Fingers of Frost once a Blizzard wave, Don Rodrigo's Band all classes, Magician's Cord for mages, priests, warlocks.
+- 5f088bfe2 Dec 1 rulings (standards 45): +20% outdoor mob damage (leveling only), Fingers of Frost once a cast on Cone of Cold.
+- PRs #137-#141: Chastise in Shadowform, Intensity on Incinerate, Fengus' Ferocity +115 spell power, Feralheart 4P Energy, Blackhand's Breadth mark always lands, Chain Lightning spends Clearcasting, Genesis on Hurricane / Tranquility; unique-equip bands; Enhancement presets.
 
-- Shared 20k run vs published (`/tmp/audit-work/runs/vs_published.txt`): every build within 1.1 (22 of 68
-  moved 0.5 to 1.1, inside the ±1.5 noise). The published ranking now matches master.
-- 5k race sweep (seed 1, every race) of the eight hunter requests whose gear changed, a80418a23 CLI. Every
-  other row is the 1a6cd9c6e sweep, valid since sim/ is unchanged. Merged into `ref/fairness/sweep_baseline.log`
-  and `table_baseline.md` (new baseline a80418a23).
-- Each Phase 0 list's `dps` against its report build in the sweep.
-- `phase0_check.py`: no new DPS '!'. Enhancement's four requests not on level60_phase0 (gear-20261202-1,
-  results-20261203-1) plus small open items: BM Heart of Wyrmthalak 1.03, Bloodseeker 1.18, Ret Maelstrom 1.85,
-  Enh mainhand 1.77.
+## What I checked
+- Full 5k race sweep of the 43 base requests (tools/audit/fairness/sweep.py, CLI 39c0f8df0), table below; replaces the baseline.
+- phase0_check.py: no DPS-list '!' line new to this range (Destruction Spellblade +1.75, Enh Blackrock Slicer +1.77, BM trinket / ranged +1.0 / +1.2 are within the step 4 noise).
+- New pool items: Magician's Cord on Affliction / Shadow / Destruction (paired 10k: -7.4 / -8.2 / -12.2, no finding); Don Rodrigo's Band infeasible (Exalted); Fengus' Ferocity in no request.
+- Blackhand's Breadth on the ten melee / hunter requests that don't wear it (new tool tools/audit/fairness/swap.py, paired 10k): fairness-20261203-2.
+- Undead after the Stamina change, paired 20k on the eight specs on another race: fairness-20261203-3.
+- Open findings re-checked on the requests: Warblade still on 8 requests, no fillerExplosive on Fury / rogues / Ret, no StunImmune on Might of Shahram, Demonology / MM still Orc.
 
-## Movement against the baseline (1a6cd9c6e)
+## Movement against the a80418a23 baseline
+- Every Undead build +3 to +6: 08ddfa19d through Touch of the Grave (5% of max health, sim/core/racials_forever.go:557); the commit says DPS moves only in Undead presets.
+- Fury, Fury 2H, Enhancement +0.7 to +1.0 at Orc: Blackhand's Breadth wearers, 3ad9ef6b0 (likely; not isolated).
+- No other report-race row moved more than 0.3. No leak found.
 
-| Build | Before | Now | Move | Cause |
+## Published against current
+The published numbers (4f9d0c887) lag up to +6.4 (rogues, Ret) on the same causes; the brief orders the re-sim after the Dec 1 fixes, and results-20261202-1 / the shared vs_published run (46 of 68 moved > 0.5) already cover it. Independent confirmation, not a new finding.
+
+## Table (5k, seed 1)
+
+| # | Spec | Best race | DPS | Best Horde / Alliance | Report race (DPS here) | Report's published | Gap | Before (a80418a23) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Lone Wolf (hunter) | High Order | 1090.0 | Windshaper 1087.4 / High Order | Night Elf (1088.7) | 1088.3 | +0.4 | 1090.1 (-0.0%) |
+| 2 | Marksmanship | Night Elf | 1055.2 | Orc 1053.6 / Night Elf | Orc (1053.6) | 1052.4 | +1.2 | 1055.0 (+0.0%) |
+| 3 | Feral | Night Elf | 1040.2 | Windshaper 1024.3 / Night Elf | Night Elf (1040.2) | 1040.4 | -0.2 | 1040.2 (+0.0%) |
+| 4 | Beast Mastery | Orc | 1018.2 | Orc / Night Elf 1016.3 | Orc (1018.2) | 1018.5 | -0.3 | 1018.4 (-0.0%) |
+| 5 | Fury (two-hand) | Orc | 991.8 | Orc / Night Elf 986.2 | Orc (991.8) | 990.5 | +1.3 | 991.1 (+0.1%) |
+| 6 | Fury (dual wield) | Undead | 982.0 | Undead / High Order 977.2 | Orc (977.2) | 976.4 | +0.8 | 976.7 (+0.5%) |
+| 7 | Retribution | Undead | 959.3 | Undead / Human 951.2 | Undead (959.3) | 953.0 | +6.3 | 955.1 (+0.4%) |
+| 8 | Enhancement | Orc | 947.0 | Orc / Dwarf 940.8 | Orc (947.0) | 947.0 | +0.0 | 946.0 (+0.1%) |
+| 9 | Survival | Orc | 942.0 | Orc / High Order 939.9 | Orc (942.0) | 941.1 | +0.9 | 942.0 (+0.0%) |
+| 10 | Arms | Undead | 940.2 | Undead / Night Elf 932.6 | Orc (936.5) | 934.7 | +1.8 | 936.2 (+0.4%) |
+| 11 | Affliction | Undead | 933.9 | Undead / Human 928.5 | Undead (933.9) | 930.1 | +3.8 | 930.7 (+0.3%) |
+| 12 | Fire | Undead | 919.7 | Undead / Gnome 918.4 | Human (917.2) | 917.0 | +0.2 | 918.4 (+0.1%) |
+| 13 | Demonology | Undead | 898.6 | Undead / Human 890.0 | Orc (891.3) | 891.5 | -0.2 | 895.7 (+0.3%) |
+| 14 | Rogue Seal Fate Swords | Undead | 881.0 | Undead / Night Elf 873.7 | Undead (881.0) | 875.3 | +5.7 | 875.7 (+0.6%) |
+| 15 | Destruction | Undead | 872.9 | Undead / Human 865.7 | Orc (868.4) | 867.5 | +0.9 | 870.0 (+0.3%) |
+| 16 | Rogue Combat Swords | Undead | 863.5 | Undead / High Order 854.2 | Undead (863.5) | 858.0 | +5.5 | 858.0 (+0.6%) |
+| 17 | Frostfire | Human | 862.6 | Undead 861.2 / Human | Human (862.6) | 861.2 | +1.4 | 862.6 (+0.0%) |
+| 18 | Rogue Seal Fate Daggers | Undead | 852.5 | Undead / Night Elf 842.8 | Undead (852.5) | 846.7 | +5.8 | 847.0 (+0.6%) |
+| 19 | Rogue Combat Daggers | Undead | 851.6 | Undead / Gnome 843.4 | Undead (851.6) | 845.2 | +6.4 | 845.8 (+0.7%) |
+| 20 | Elemental | Windshaper | 850.3 | Windshaper / Dwarf 841.8 | Windshaper (850.3) | 849.1 | +1.2 | 850.3 (+0.0%) |
+| 21 | Shadow | Undead | 848.3 | Undead / Human 841.1 | Undead (848.3) | 845.2 | +3.1 | 845.2 (+0.4%) |
+| 22 | Balance | Night Elf | 837.5 | Windshaper 832.1 / Night Elf | Night Elf (837.5) | 836.8 | +0.7 | 837.5 (+0.0%) |
+| 23 | Arcane | Undead | 835.9 | Undead / Gnome 831.6 | Gnome (831.6) | 831.0 | +0.6 | 832.2 (+0.4%) |
+| 24 | Destruction Fire | Undead | 827.5 | Undead / Human 817.3 | Undead (827.5) | 823.6 | +3.9 | 823.9 (+0.4%) |
+| 25 | Rogue Mutilate | Undead | 822.4 | Undead / Gnome 813.6 | Undead (822.4) | 817.2 | +5.2 | 817.0 (+0.7%) |
+| 26 | Rogue Subtlety | Undead | 797.9 | Undead / Night Elf 795.2 | Night Elf (795.2) | 794.9 | +0.3 | 795.2 (+0.3%) |
+| 27 | Frost | Undead | 727.3 | Undead / High Order 724.9 | High Order (724.9) | 724.2 | +0.7 | 724.9 (+0.3%) |
+| 28 | Smite | Undead | 682.3 | Undead / Human 663.4 | Undead (682.3) | 678.6 | +3.7 | 678.9 (+0.5%) |
+
+| Variant | Best race | DPS | Report's published (at its race) | Before |
 |---|---|---|---|---|
-| Beast Mastery (Orc) | 998.6 | 1018.4 | +19.8 | re-rank 37a2cb0e3 |
-| Marksmanship (Orc) | 1028.8 | 1052.7 | +23.9 | re-rank |
-| Lone Wolf (Night Elf) | 1063.9 | 1089.9 | +26.0 | re-rank |
-| BM tallstrider / wolf | 938.8 / 951.7 | 959.5 / 971.9 | +20.7 / +20.2 | re-rank |
-| MM tallstrider / wolf | 994.9 / 1001.5 | 1018.8 / 1025.7 | +23.9 / +24.2 | re-rank |
-| Survival and every other build | | | 0 | no change |
+| druid__balance-wrath | High Order | 786.9 | 780.0 (at Night Elf 779.8) | 786.9 |
+| hunter__beast-mastery-tallstrider | Night Elf | 959.8 | 959.1 (at Orc 959.8) | 959.5 |
+| hunter__beast-mastery-wolf | Orc | 972.6 | 972.4 (at Orc 972.6) | 971.9 |
+| hunter__marksmanship-tallstrider | Night Elf | 1023.5 | 1018.7 (at Orc 1019.7) | 1022.0 |
+| hunter__marksmanship-wolf | Night Elf | 1029.1 | 1025.7 (at Orc 1025.9) | 1028.6 |
+| hunter__survival-tallstrider | Orc | 909.3 | 908.5 (at Orc 909.3) | 909.3 |
+| hunter__survival-wolf | Orc | 917.7 | 917.8 (at Orc 917.7) | 917.7 |
+| paladin__level_60_shock_ret | Undead | 891.7 | 887.6 (at Undead 891.7) | 887.9 |
+| paladin__level_60_sub_holy | Dwarf | 926.9 | 922.3 (at Undead 925.8) | 924.2 |
+| priest__shadow-holy | Undead | 807.0 | 803.5 (at Undead 807.0) | 803.9 |
+| shaman__elemental-level60-mana-tide | Windshaper | 837.0 | 836.9 (at Windshaper 837.0) | 837.0 |
+| shaman__enhancement-imp-gw | Orc | 939.8 | 940.8 (at Orc 939.8) | 939.7 |
+| shaman__enhancement-mana-tide | Orc | 856.5 | 856.8 (at Orc 856.5) | 856.7 |
+| shaman__enhancement-water-shield | Orc | 898.1 | 899.5 (at Orc 898.1) | 899.2 |
+| warlock__affliction_shadow_bolt | Undead | 820.1 | 814.8 (at Orc 812.7) | 817.2 |
 
-No leak: only the requests whose gear changed moved.
+Top over bottom: 1.60x
 
-Ranking (best race): Lone Wolf 1090.1, MM 1055.0, Feral 1040.2, BM 1018.4, Fury 2H 991.1, Fury DW 976.7,
-Ret 955.1, Enh 946.0, Survival 942.0, Arms 936.2 ... Frost 724.9, Smite 678.9. Top over bottom 1.61x (was 1.57x).
-Full table in `orchestration/fairness_report.md` §1.
-
-## New finding
-
-- **fairness-20261203-1 (high):** the re-rank after the Dec 1-2 batch reached only Enhancement and three hunter
-  lists, and was worth +20 to +26 to them. Survival and 22 other DPS lists are on pre-batch sims, including the
-  specs the batch moved most (Arms -74, Balance +42, rogues +17 to +30, Ret, Demonology, Feral, Affliction,
-  Shadow). Only Warblade is measured as stale (20261202-1). The gain on the other lists isn't measured.
-
-## Lists' `dps` against their builds
-
-Every list's `dps` reads above its request's 5k sweep DPS, even where nothing changed: mages -13 to -16, the
-fresh hunter lists -10 to -13, Destruction -6, Fury 2H -6. Fixing the duration at 180 s (BM) closes only 1. So
-it's the ranking's own measure (likely winner's curse), common to all lists. The pass doc's "within about 2"
-doesn't hold any more, so read a list as stale when it sits well off the common ~-13. Outliers: Arms -80,
-Shadow -33, Feral -27, Affliction -27, Balance +24, rogues +7 to +23, Ret +14, Demonology +7, Elemental -13.
-The pass doc's tolerance line needs an update (not my file to change).
-
-## Open findings, re-checked
-
-| Finding | Now |
-|---|---|
-| 20261201-1 Revelation not republished | resolved by 4f9d0c887 (all within 0.5) |
-| 20261202-1 Warblade on Arms / Ret | published at 934.7 on Warblade; 8 requests still wear 13982; open |
-| 20261201-2 Mighty Intellect on Affliction | no change in range; open |
-| 20261125-2 filler explosive | no request change outside hunters; open |
-| 20261125-3 Demonology race | Undead +4.4 (unchanged); open |
-| 20261125-1 MM race | now Night Elf +2.3 (High Order +0.5), variants +2.9 / +3.2; open, near noise on base |
-| 20261124-2 Fire race | Gnome +1.2; open (low) |
-| 20261118-1 Balance race | base NE best; Wrath High Order +7.1; open |
-| 20261126-3 Shahram stun | unchanged; open (low) |
-
-## Notes (no finding)
-
-- Lone Wolf: High Order 1090.1 vs Night Elf 1089.9, noise. BM: Orc best.
-- Sub Holy Dwarf +2.7 and the Affliction Shadow Bolt variant Undead +4.5 over Orc are unchanged (variants, low).
-- No overlap with results-20261203-1 (Enhancement requests' old rings and boots): that is the gear pass's
-  and results pass's. Here it is only one more spec whose request lags its list.
+## Findings
+- New: fairness-20261203-3 (medium) Undead best race for eight specs; fairness-20261203-2 (medium) Blackhand's Breadth re-pick on Survival, Feral, rogues.
+- Still open: 20261203-1, 20261202-1, 20261201-2, 20261126-3, 20261125-1, 20261125-2, 20261125-3 (folded into 20261203-3).

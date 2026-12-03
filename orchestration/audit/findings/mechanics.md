@@ -38,14 +38,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: in soc.go, multiply the judge spell's DamageMultiplier by `core.TernaryFloat64(paladin.Ranged().ID == LibramOfLaw, 1.04, 1)` under Forever (as sor.go:93), update the items.go comment, re-sim the three Shock Ret requests.
 - needs: worker fix
 
-### mechanics-20261126-2: Fengus' Ferocity gives no spell damage in the sim; client 1.60.1.71139 bakes it at 115 (halved from 230 by the November 23 hotfix)
-- severity: low (no preset takes it, and it is off in every raid fight; only outside_raid / outdoor / leveling fights with the buff set would move)
-- affects: shared raid buffs (sim/core/buffs.go ApplyFengusFerocity); casters and healers with the buff
-- found: 2026-11-26, master bfbee78fc
-- evidence: tier 1, 71139 Spell 22817: Description "Attack power increased by $s1 and spell damage and healing increased by up to $s3"; SpellEffect #0/#1 bp 200, #2/#3 bp 230 -> 115 (71091 -> 71139); hotfix post t/2403040/15 (Nov 23) halved its spell power. Sim buffs.go:2440-2445 gives 200 AP and 200 RAP only.
-- proposed fix: add `{stats.SpellPower, 115, false}` (or SpellDamage plus HealingPower, per the sim's stat for "spell damage and healing") to ApplyFengusFerocity under Forever.
-- needs: orchestrator fix
-
 ### mechanics-20261126-3: The world-buff comment says no spell attribute marks the raid rule; client 71139 marks every world buff with Attributes_6 0x800 (not in raid instances)
 - severity: low (comment only; the rule the sim applies is unchanged and now has tier 1 backing, Spirit of Zandalar included)
 - affects: shared raid buffs (sim/core/buffs.go ForeverRaidInstance comment, 2309-2317)
@@ -53,15 +45,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: tier 1, 71139 SpellMisc Attributes_6 0 -> 2048 (bit 11, SPELL_ATTR6_NOT_IN_RAID_INSTANCES) on 22888, 16609, 460939, 15366, 22817, 22818, 22820, 23735-23738, 23766-23769, 24425 and 25101 (Battle Shout, an NPC world-buff variant). Spirit of Zandalar 24425 has the bit though its tooltip lacks the text, so the user's 2026-11-25 ruling now matches the client. Confidence high: the bit landed on exactly the world-buff set.
 - proposed fix: replace "No spell attribute or zone flag marks them" with the 71139 attribute and drop "on the user's ruling" for Spirit of Zandalar.
 - needs: orchestrator fix
-
-### mechanics-20261125-2: Blackhand's Breadth's mark is still a Shadow spell that can miss; the November 24 launch-realm hotfix made it physical and unresistable
-- severity: low (estimate, not measured: a 5% crit mark for 20 s once in a 180 s fight is about +0.5% DPS; the sim loses it on a spell miss, about 17% of fights for a melee build with no spell hit against level 63, so about 0.1% DPS on the 24 report requests that wear item 13965)
-- affects: shared item effects (sim/common/item_effects.go BlackhandsBreadth); warrior, rogue, paladin, hunter builds wearing it (24 files in tools/dps_report/req/)
-- found: 2026-11-25, master 85691655a
-- evidence: foreverchanges.pro "Hotfix 2026-11-24" (server hotfix data, first seen 20:30 UTC Nov 24): mark 1318944 now physical instead of Shadow and "can no longer be resisted"; recorded by the daily update in TASKS.md (85691655a). Sim item_effects.go:3503-3520: `SpellSchoolShadow`, `DefenseTypeMagic`, `OutcomeMagicHit`, and a missed mark still spends the 5 min cooldown. The hotfix rows (SpellMisc SchoolMask, SpellCategories DefenseType) aren't cached here (`tools/sources/hotfixes.py rows 1.60.1.71091 SpellMisc SpellCategories` returned nothing), so whether it now rolls melee hit or always lands is unknown.
-- proposed fix: under Forever make the use spell `SpellSchoolPhysical` and, reading "can no longer be resisted" as always landing, `spell.OutcomeAlwaysHit` (or `OutcomeMeleeSpecialHit` with DefenseTypeMelee if the hotfix rows show a melee defense type); fix the comment at 3470-3473.
-- needs: orchestrator fix
-- 2026-11-26 (pass 107): tier 1, hotfix post t/2403040/16 (Nov 25): "The Blackhand's Breadth's trinket can no longer be resisted." 71139 leaves the mark's client rows unchanged, so school and defense type are still server side.
 
 ### mechanics-20261124-1: Blizzard's November 23 hotfix halves the Darkmoon Faire buffs; the sim still gives Sayge's fortunes 10%
 - severity: low (no Level 60 preset or report request sets `saygesFortune`, checked over tools/dps_report/req/*.json; a user who ticks Sayge's Dark Fortune of Damage gets about 5% more DPS than the game, if the halving reaches it)
@@ -80,14 +63,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: sim/common/forever_armor_uses.go (efe009fe1) says "no category cooldown, so it doesn't share one with mana gems or runes", reading only ItemEffect 99905 (5 min, SpellCategoryID 0). But client 1.60.1.71037 SpellCategories gives spell 18385 Category 30 (row 75807), and SpellCooldowns gives it CategoryRecoveryTime 60000 (row 55362), the same category and 60 s as the gems' Replenish Mana 10052/10057/10058, the Healthstones (5720, 5723, 6262, 6263, 11732, 23474-23477) and Demonic Rune 16666. The mage gems already model that category through GetConjuredCD() (sim/mage/mana_gem.go:60-65). Tier 1.
 - proposed fix: in the robe's CastConfig add `SharedCD: core.Cooldown{Timer: character.GetConjuredCD(), Duration: time.Minute}` and fix the comment. The conjured timer is one timer, so after a gem (2 min item category) the robe would wait 2 min instead of 1; acceptable, or give the robe its own check of the timer.
 - needs: orchestrator fix
-
-### mechanics-20261120-2: Client 1.60.1.71037 extends the rogue Tier 1 5-piece cost cut to Death Mark; the sim cuts only Eviscerate
-- severity: low (estimate, not measured: Subtlety, the only Level 60 rogue preset that casts Death Mark, casts it about 9.5 times in 180 s, so 5 Energy each is about 48 Energy, about 1.4 Hemorrhages, roughly +0.3% to +0.4% DPS; the other five rogue presets never cast it)
-- affects: rogue (Subtlety; any build wearing 5 pieces of Grimstitch Armor or the synthetic Phase 1 sets that casts Death Mark)
-- found: 2026-11-20, master e6eaa9470
-- evidence: tier 1, client 1.60.1.71037 SpellEffect 1326934 (spell 1301708 "1.60.0 - Item - Tier 1 - Rogue 5P Bonus - Eviscerate and Death Mark", aura 107, MiscValue 14 (cost), base -5): EffectSpellClassMask_1 8 -> 0, EffectSpellClassMask_2 0 -> 4. On 71037, in SpellClassOptions set 8, mask_0 131072 is Eviscerate (2098) and mask_2 4 is Death Mark (1316709 ranks); mask_1 8 matched no rogue spell, so on 70959 the bonus was Eviscerate only. `sim/rogue/items_sets_pve.go:442-450` (5-piece) cuts only `SpellCode_RogueEviscerate`. Subtlety report request (tools/dps_report/req/rogue__subtlety.json, CLI e6eaa94706e6): Death Mark 1325758 17.4% of damage, 9507 hits over 1000 iterations. Diff: `python3 -I tools/sources/wago.py diff 1.60.1.70959 1.60.1.71037 --by-spell`.
-- proposed fix: in the 5-piece bonus, `if spell.SpellCode == SpellCode_RogueEviscerate || spell.SpellCode == SpellCode_RogueDeathMark { spell.Cost.FlatModifier -= 5 }` (use whatever code death_mark.go gives the spell), comment "Eviscerate and Death Mark (client 1.60.1.71037 class mask)", then re-sim the Subtlety preset.
-- needs: worker fix
 
 ### mechanics-20261118-2: The hasted spell GCD tells spells from physical abilities by school, not by the client's damage class, so shouts and aspects keep 1.5s
 - severity: low (estimate, not measured: a warrior's Battle Shout or a hunter's aspect is one or two casts a fight; 0.2s back each under Warchief's Blessing is under 0.05% DPS)
@@ -116,6 +91,34 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-05 (pass 67, master a07941531): the Energy part is fixed. ff56f8ddc takes 0.7 / 1.2 / 1.8 / 2.5 / 3.1 / 3.3 a point of extra Energy under Forever (`ferocious_bite.go` foreverDmgPerEnergy), which matches 70790 SpellEffect #1 of 1328618 / 22568 / 22827 / 22828 / 22829 / 31018 (bp 70 / 120 / 180 / 250 / 310 / 330, tier 1). Still open: the base and per combo point parts (sim 1.25 x 147 = 183.75 against 181 at r6, and the other ranks), Starfire's growth a level (3.36 against 3.4) and the stale "None of it is in the client" comment in `tuning_70753.go`.
 
 ## Resolved
+
+### mechanics-20261126-2: Fengus' Ferocity gives no spell damage in the sim; client 1.60.1.71139 bakes it at 115 (halved from 230 by the November 23 hotfix)
+- severity: low (no preset takes it, and it is off in every raid fight; only outside_raid / outdoor / leveling fights with the buff set would move)
+- affects: shared raid buffs (sim/core/buffs.go ApplyFengusFerocity); casters and healers with the buff
+- found: 2026-11-26, master bfbee78fc
+- evidence: tier 1, 71139 Spell 22817: Description "Attack power increased by $s1 and spell damage and healing increased by up to $s3"; SpellEffect #0/#1 bp 200, #2/#3 bp 230 -> 115 (71091 -> 71139); hotfix post t/2403040/15 (Nov 23) halved its spell power. Sim buffs.go:2440-2445 gives 200 AP and 200 RAP only.
+- proposed fix: add `{stats.SpellPower, 115, false}` (or SpellDamage plus HealingPower, per the sim's stat for "spell damage and healing") to ApplyFengusFerocity under Forever.
+- needs: orchestrator fix
+- resolved: 2026-12-03, fca2024a8 (PR #139, 3f1c2708d: +115 SpellPower under Forever in ApplyFengusFerocity)
+
+### mechanics-20261125-2: Blackhand's Breadth's mark is still a Shadow spell that can miss; the November 24 launch-realm hotfix made it physical and unresistable
+- severity: low (estimate, not measured: a 5% crit mark for 20 s once in a 180 s fight is about +0.5% DPS; the sim loses it on a spell miss, about 17% of fights for a melee build with no spell hit against level 63, so about 0.1% DPS on the 24 report requests that wear item 13965)
+- affects: shared item effects (sim/common/item_effects.go BlackhandsBreadth); warrior, rogue, paladin, hunter builds wearing it (24 files in tools/dps_report/req/)
+- found: 2026-11-25, master 85691655a
+- evidence: foreverchanges.pro "Hotfix 2026-11-24" (server hotfix data, first seen 20:30 UTC Nov 24): mark 1318944 now physical instead of Shadow and "can no longer be resisted"; recorded by the daily update in TASKS.md (85691655a). Sim item_effects.go:3503-3520: `SpellSchoolShadow`, `DefenseTypeMagic`, `OutcomeMagicHit`, and a missed mark still spends the 5 min cooldown. The hotfix rows (SpellMisc SchoolMask, SpellCategories DefenseType) aren't cached here (`tools/sources/hotfixes.py rows 1.60.1.71091 SpellMisc SpellCategories` returned nothing), so whether it now rolls melee hit or always lands is unknown.
+- proposed fix: under Forever make the use spell `SpellSchoolPhysical` and, reading "can no longer be resisted" as always landing, `spell.OutcomeAlwaysHit` (or `OutcomeMeleeSpecialHit` with DefenseTypeMelee if the hotfix rows show a melee defense type); fix the comment at 3470-3473.
+- needs: orchestrator fix
+- 2026-11-26 (pass 107): tier 1, hotfix post t/2403040/16 (Nov 25): "The Blackhand's Breadth's trinket can no longer be resisted." 71139 leaves the mark's client rows unchanged, so school and defense type are still server side.
+- resolved: 2026-12-03, b6434d5c0 (PR #140, 3ad9ef6b0: mark Physical, DefenseTypeNone, OutcomeAlwaysHit)
+
+### mechanics-20261120-2: Client 1.60.1.71037 extends the rogue Tier 1 5-piece cost cut to Death Mark; the sim cuts only Eviscerate
+- severity: low (estimate, not measured: Subtlety, the only Level 60 rogue preset that casts Death Mark, casts it about 9.5 times in 180 s, so 5 Energy each is about 48 Energy, about 1.4 Hemorrhages, roughly +0.3% to +0.4% DPS; the other five rogue presets never cast it)
+- affects: rogue (Subtlety; any build wearing 5 pieces of Grimstitch Armor or the synthetic Phase 1 sets that casts Death Mark)
+- found: 2026-11-20, master e6eaa9470
+- evidence: tier 1, client 1.60.1.71037 SpellEffect 1326934 (spell 1301708 "1.60.0 - Item - Tier 1 - Rogue 5P Bonus - Eviscerate and Death Mark", aura 107, MiscValue 14 (cost), base -5): EffectSpellClassMask_1 8 -> 0, EffectSpellClassMask_2 0 -> 4. On 71037, in SpellClassOptions set 8, mask_0 131072 is Eviscerate (2098) and mask_2 4 is Death Mark (1316709 ranks); mask_1 8 matched no rogue spell, so on 70959 the bonus was Eviscerate only. `sim/rogue/items_sets_pve.go:442-450` (5-piece) cuts only `SpellCode_RogueEviscerate`. Subtlety report request (tools/dps_report/req/rogue__subtlety.json, CLI e6eaa94706e6): Death Mark 1325758 17.4% of damage, 9507 hits over 1000 iterations. Diff: `python3 -I tools/sources/wago.py diff 1.60.1.70959 1.60.1.71037 --by-spell`.
+- proposed fix: in the 5-piece bonus, `if spell.SpellCode == SpellCode_RogueEviscerate || spell.SpellCode == SpellCode_RogueDeathMark { spell.Cost.FlatModifier -= 5 }` (use whatever code death_mark.go gives the spell), comment "Eviscerate and Death Mark (client 1.60.1.71037 class mask)", then re-sim the Subtlety preset.
+- needs: worker fix
+- resolved: 2026-12-03, 33f88f99b (PR #138, 2b398b601: 5P cuts Eviscerate and Death Mark)
 
 ### mechanics-20261125-1: Blizzard's November 25 Balance druid changes are live; the sim has none of them
 - severity: high (estimate, not measured: Moonfury's 10% at 5/5 is replaced by Moonkin Form's 10% and Wrath gains 7/13/20% crit under Eclipse's talent, Starfire loses up to 0.5 s cast time; the Balance talent strings in the presets change shape (Improved Starfire 5 -> 2 points with a reset), so every Balance build's DPS and place in the ranking can move)

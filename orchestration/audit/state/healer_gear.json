@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
  },
- "last_pass_at": "2026-12-02T13:00:00Z",
- "pass": 22,
+ "last_pass_at": "2026-12-03T13:10:00Z",
+ "pass": 23,
  "result": "findings",
  "client_build": "1.60.1.71139",
- "note": "pass 22: no healer list or request changed (only standards.md Windfury text, no healer effect). Open: -20271127-2 (druid 22659 still in list), -20261126-1.",
- "checked_at": "2026-12-03T12:44:57Z"
+ "note": "pass 23: no healer list, request or items.go changed (only standards.md item 45, leveling/mage, no healer effect). Open: -20271127-2, -20261126-1.",
+ "checked_at": "2026-12-03T19:14:23Z"
 }
