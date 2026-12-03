@@ -162,6 +162,10 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 				at := slot
 				if w, ok := weaker[slot]; ok {
 					at = w
+					// It replaces a pick of its unique-equip category rather than wear one.
+					if p := pairedSlot(w); best[p] != nil && sameUnique(best[p].Id, id) {
+						at = p
+					}
 				}
 				if slot == int(proto.ItemSlot_ItemSlotOffHand) && twoHandMain {
 					// An off hand only item can't go next to the two hander, and we have no one

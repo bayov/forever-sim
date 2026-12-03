@@ -572,6 +572,16 @@ func pairedSlot(slot int) int {
 	return -1
 }
 
+// sameUnique is whether the paired slots may not hold items a and b together: the same item,
+// or two items of one unique-equip category (Don Julio's Band and Don Rodrigo's Band).
+func sameUnique(a, b int32) bool {
+	if a == b {
+		return true
+	}
+	itemA, itemB := itemsByID[a], itemsByID[b]
+	return itemA != nil && itemB != nil && itemA.UniqueCategory != 0 && itemA.UniqueCategory == itemB.UniqueCategory
+}
+
 // The other weapon slot, for the items a character can only hold one of.
 func weaponPair(slot int) int {
 	switch proto.ItemSlot(slot) {
@@ -634,8 +644,9 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 				if current != nil && o.spec.Id == current.Id && o.spec.RandomSuffix == current.RandomSuffix {
 					return nil
 				}
-				// Rings and trinkets are mostly unique, so the pair never holds the same item.
-				if p := pairedSlot(slot); p >= 0 && best[p] != nil && best[p].Id == o.spec.Id {
+				// Rings and trinkets are mostly unique, so the pair never holds the same item,
+				// nor two of one unique-equip category.
+				if p := pairedSlot(slot); p >= 0 && best[p] != nil && sameUnique(best[p].Id, o.spec.Id) {
 					return nil
 				}
 				if p := weaponPair(slot); o.once && p >= 0 && best[p] != nil && best[p].Id == o.spec.Id {

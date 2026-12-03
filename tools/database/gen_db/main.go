@@ -196,6 +196,7 @@ func main() {
 	AttachClassLimits(db, wagoItems)
 	ApplyForeverClassLimitHotfixes(db)
 	AttachWandSchools(db, wagoItems)
+	AttachUniqueCategories(db, wagoItems)
 	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir))
 
 	leftovers := db.Clone()
@@ -431,6 +432,30 @@ func ApplyForeverClassLimitHotfixes(db *database.WowDatabase) {
 	for id, classes := range foreverClassLimitHotfixes {
 		if item, ok := db.Items[id]; ok {
 			item.ClassAllowlist = classes
+		}
+	}
+}
+
+// The unique-equip categories the game client doesn't have yet, by item ID. Our own category
+// numbers start at 100001, above every ItemLimitCategory ID the client uses.
+var uniqueCategoryOverrides = map[int32]int32{
+	// Blizzard's Dec 1 2026 hotfix post (push 114407): Don Julio's Band and Don Rodrigo's
+	// Band share a unique-equip category, so a character wears only one of them. The
+	// client's ItemSparse still has LimitCategory 0 for both (build 70938), as the change is
+	// server side.
+	19325: 100001, // Don Julio's Band
+	21563: 100001, // Don Rodrigo's Band
+}
+
+// AttachUniqueCategories gives each item its unique-equip category: ItemSparse's
+// LimitCategory (Classic 1.15.3's, since the Forever client file has no such column), or
+// the hand override above.
+func AttachUniqueCategories(db *database.WowDatabase, wagoItems map[int32]database.WagoDbItem) {
+	for _, item := range db.Items {
+		if category, ok := uniqueCategoryOverrides[item.Id]; ok {
+			item.UniqueCategory = category
+		} else if wagoItem, ok := wagoItems[item.Id]; ok {
+			item.UniqueCategory = wagoItem.LimitCategory
 		}
 	}
 }

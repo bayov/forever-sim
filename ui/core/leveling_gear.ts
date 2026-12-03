@@ -586,7 +586,7 @@ function planDungeonRuns(inputs: LevelingGearInputs, pool: ItemPool): Array<Dung
 
 // The slot a new piece goes in and what it gains us there, or no slot when it beats nothing we
 // wear. A ring or a trinket replaces the weaker of the two, and we don't wear two of a unique
-// item.
+// item or two of one unique-equip category.
 function bestSlotFor(
 	piece: LevelingGearPiece,
 	gear: Partial<Record<ItemSlot, LevelingGearPiece>>,
@@ -608,7 +608,9 @@ function bestSlotFor(
 				: slot == ItemSlot.ItemSlotTrinket2
 				? ItemSlot.ItemSlotTrinket1
 				: undefined;
-		if (other !== undefined && gear[other]?.item.id == item.id) continue;
+		const otherItem = other !== undefined ? gear[other]?.item : undefined;
+		// Nor two items of one unique-equip category (Don Julio's and Don Rodrigo's Bands).
+		if (otherItem && (otherItem.id == item.id || (item.uniqueCategory != 0 && otherItem.uniqueCategory == item.uniqueCategory))) continue;
 		const gain = scorePiece(piece, slot, weights) - currentScore(slot, gear, weights, piece);
 		if (gain > bestGain + 1e-9) {
 			best = slot;

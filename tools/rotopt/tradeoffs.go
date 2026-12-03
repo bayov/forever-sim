@@ -111,7 +111,7 @@ func (s *searcher) slotTradeoffs(pool [][]gearOption, knobs Knobs) {
 			if current != nil && o.spec.Id == current.Id && o.spec.RandomSuffix == current.RandomSuffix {
 				continue
 			}
-			if p := pairedSlot(slot); p >= 0 && gear[p] != nil && gear[p].Id == o.spec.Id {
+			if p := pairedSlot(slot); p >= 0 && gear[p] != nil && sameUnique(gear[p].Id, o.spec.Id) {
 				continue
 			}
 			if proto.ItemSlot(slot) == proto.ItemSlot_ItemSlotMainHand && !o.twoHand {

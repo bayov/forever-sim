@@ -551,14 +551,15 @@ func (s *searcher) rankBisPass(pool [][]gearOption, best []*proto.ItemSpec, name
 			return
 		}
 		picks := append(pickOf(a, nil), pickOf(b, nil)...)
-		// Each slot takes any item but the one the other slot holds.
+		// Each slot takes any item but the one the other slot holds, or one of its
+		// unique-equip category.
 		options := others(a, best[a], best[b])
 		placements := func(o gearOption) [][]*proto.ItemSpec {
 			var out [][]*proto.ItemSpec
-			if best[b] == nil || best[b].Id != o.spec.Id {
+			if best[b] == nil || !sameUnique(best[b].Id, o.spec.Id) {
 				out = append(out, swapped(a, o.spec))
 			}
-			if best[a] == nil || best[a].Id != o.spec.Id {
+			if best[a] == nil || !sameUnique(best[a].Id, o.spec.Id) {
 				out = append(out, swapped(b, o.spec))
 			}
 			return out
