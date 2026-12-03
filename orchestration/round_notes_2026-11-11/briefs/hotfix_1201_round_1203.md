@@ -20,9 +20,17 @@ so fetch and merge master before each merge and before publishing. Never force-p
      could compete (caster and healer first).
    Use `tools/rotopt/bis_phase0.sh` with `SLOTS=`. Update lists, gear sets, report requests and race rows where it
    wins. Standards 41 and 42 apply.
-4. Leave these open in TASKS.md, already listed there, they need the user: +20% outdoor damage in the leveling sim,
-   Blizzard Clearcasting at lower ranks, Succubus/Incubus crit, Fingers of Frost on Cone of Cold, pets keeping 10
-   health per Stamina.
+4. The five open Dec 1 items (user, 2026-12-03: yes to all, unless the data needs verifying, then add it to notes.md
+   "Need to Verify"):
+   - +20% outdoor world enemy damage: apply it in the leveling sim, re-tune the 5 tests it breaks, re-run leveling-opt
+     where it moves.
+   - Blizzard Clearcasting at lower ranks: apply it if the client tables or the post settle it, else keep it and add
+     it to Need to Verify.
+   - Succubus/Incubus crit: keep the warlock's crit and add it to Need to Verify.
+   - Fingers of Frost once per cast on every area spell: apply it and add it to Need to Verify.
+   - Pets keep 10 health per Stamina: keep it and add it to Need to Verify.
+   Record the rulings and close the TASKS.md items.
+5. Order (user, 2026-12-03): every sim logic fix (steps 1, 2 and 4) goes to master before any re-rank or re-sim.
 
 ## Publish
 
