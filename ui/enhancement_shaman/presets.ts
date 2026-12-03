@@ -154,8 +154,9 @@ export const GearLevel60Phase1SyntheticBurningTotem = PresetUtils.makePresetGear
 // The hit-3, hit-4 steps (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/shaman.md): gear hit traded
 // away for other stats, with the build's new talents. Paired sims picked hit-3 for Level 60, hit-4 for Water Shield and
 // hit-4 on the Burning Totem set for Mana Tide. Imp GW wears hit-1 since the re-search after the Nov 13 log audit
-// (Windfury Weapon's attacks roll Windfury Totem): +1.2 to +2.6 at 120 / 180 / 300 sec on seeds 1 and 1000003, paired at
-// 20000 iterations. It had stayed on the base set.
+// (when Windfury Weapon's attacks still rolled Windfury Totem, which they no longer do): +1.2 to +2.6 at 120 / 180 / 300
+// sec on seeds 1 and 1000003, paired at 20000 iterations. It had stayed on the base set. That choice was not redone after
+// the totem rule changed (2026-12-03).
 export const GearLevel60Phase1SyntheticHitMinus1 = PresetUtils.makePresetGear('Enh Imp GW (hit-1)', Level60Phase1SyntheticHitMinus1GearJSON, {
 	tooltip: 'The synthetic Phase 1 set with 1% hit traded away, for the Imp GW build.',
 	group: 'Synthetic',
@@ -288,7 +289,7 @@ export const APLOptimized = PresetUtils.makePresetAPLRotation('Enhancement', Opt
 // (flameShockFirst=0) and Magma Totem goes down 1.5 sec before the pull: +0.5 to +0.8 / 0 to +1.3 / +0.5
 // to +1.1 at 120 / 180 / 300 sec on the Water Shield build, paired at 20000 iterations on two seed sets.
 //
-// Re-search after the Nov 13 log audit (Windfury Weapon's attacks roll Windfury Totem): Flame Shock goes ahead of
+// Re-search after the Nov 13 log audit (when Windfury Weapon's attacks still rolled Windfury Totem): Flame Shock goes ahead of
 // Stormstrike again (flameShockFirst=2): +3.0 / +1.4 / +1.2 and +2.0 / +1.4 / +0.4 at 120 / 180 / 300 sec on seeds 1 and
 // 1000003, paired at 20000 iterations.
 export const APLMagma = PresetUtils.makePresetAPLRotation('Enh Water Shield', MagmaAPLJSON, {
