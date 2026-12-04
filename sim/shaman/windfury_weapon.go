@@ -92,6 +92,12 @@ func (shaman *Shaman) RegisterWindfuryImbue(procMask core.ProcMask) {
 		shaman.OffHand().TempEnchant = enchantId
 	}
 
+	// 20% a landed main hand hit. The user's logs of Nov 17-30 (one shaman, imbue known up from
+	// a proc in the last 60 s, cooldown ready, no totem strike): 2,057 of 10,696 (19.2%, 95% CI
+	// 18.5-20.0), 19.8% in the 10 min after a cast. Dodged, parried and missed hits never roll it
+	// (0 of 1,165). A Windfury Totem strike rolls it like any main hand hit: hits the totem struck
+	// after were followed by the imbue 30.3% of the time, against 1-(1-p)^2 = 30.0% expected and
+	// 16.3% for hits it didn't strike after, on the same denominator (2026-12-04).
 	var proc = 0.2
 	if procMask == core.ProcMaskMelee {
 		proc = 0.36
