@@ -8987,8 +8987,191 @@
    "date": "2026-12-04",
    "baselineData": "6cc4ed02177b07f9a26b1c0491abe6c9a56ee4e3",
    "endData": null,
-   "lines": [],
-   "internal": []
+   "lines": [
+    {
+     "title": "Destiny for Arms, Retribution Shock and sub-Holy vs Undead",
+     "kind": "gear",
+     "classes": [
+      "Warrior",
+      "Paladin"
+     ],
+     "builds": [
+      "warrior__arms",
+      "warrior__arms-duty-battle-shout",
+      "warrior__arms-duty-sunder",
+      "warrior__arms_dragonkin",
+      "paladin__level_60_shock_ret",
+      "paladin__level_60_shock_ret-duty-crusader",
+      "paladin__level_60_shock_ret-duty-wisdom",
+      "paladin__level_60_sub_holy_undead"
+     ],
+     "note": "Destiny replaces Warblade of Caer Darrow, re-ranked on the current sim. Arms 935.1 to 973.2 (vs Dragonkin 965.9 to 1012.4), Retribution Shock 891.8 to 918.6. Arms' best Alliance race is now High Order instead of Night Elf, about tied.",
+     "commits": [
+      "e3c3c5e45"
+     ]
+    },
+    {
+     "title": "Blackhand's Breadth for Feral, Survival, rogues and sub-Holy vs Undead",
+     "kind": "gear",
+     "classes": [
+      "Druid",
+      "Hunter",
+      "Rogue",
+      "Paladin"
+     ],
+     "builds": [
+      "druid__feral-cat",
+      "druid__feral-cat-duty-ff",
+      "hunter__survival",
+      "hunter__survival-tallstrider",
+      "hunter__survival-wolf",
+      "rogue__combat-daggers",
+      "rogue__combat-swords",
+      "rogue__mutilate",
+      "rogue__seal-fate-daggers",
+      "rogue__subtlety",
+      "paladin__level_60_sub_holy_undead"
+     ],
+     "note": "Blackhand's Breadth replaces Chained Essence of Eranikus where it wins now that its mark always lands. Survival 941.1 to 946.4, Feral 1040.4 to 1045.0, Combat Swords 863.5 to 867.4, Seal Fate Daggers 852.3 to 855.2, Subtlety 794.9 to 795.1. Retribution sub-Holy vs Undead, with Destiny too, goes from 1020.0 to 1047.1.",
+     "commits": [
+      "45899417"
+     ]
+    },
+    {
+     "title": "Enhancement wears Bloodmail Boots and Don Julio's Band",
+     "kind": "gear",
+     "classes": [
+      "Shaman"
+     ],
+     "builds": [
+      "shaman__enhancement-level60",
+      "shaman__enhancement-imp-gw",
+      "shaman__enhancement-mana-tide",
+      "shaman__enhancement-water-shield"
+     ],
+     "note": "The four Enhancement presets take the Bloodmail Boots and Don Julio's Band from their gear search. Enhancement 947.6 to 953.4, Improved Ghost Wolf 941.1 to 947.1, Water Shield 899.8 to 905.4, Mana Tide 857.0 to 862.6.",
+     "commits": [
+      "bd534ba0b"
+     ]
+    },
+    {
+     "title": "Ring picks for Fury and Holy Paladin",
+     "kind": "gear",
+     "classes": [
+      "Warrior",
+      "Paladin"
+     ],
+     "builds": [
+      "warrior__fury",
+      "warrior__fury-duty-battle-shout",
+      "warrior__fury-duty-sunder",
+      "warrior__fury_2h",
+      "warrior__fury_2h-duty-battle-shout",
+      "warrior__fury_2h-duty-sunder"
+     ],
+     "note": "Rings re-ranked now that Don Rodrigo's Band and Don Julio's Band are open to both factions (the Band is Exalted, so it is ranked but never picked). Fury two-hand takes Watcher's Signet of Ferocity (990.9 to 993.0), dual-wield Fury Cutthroat's Signet (976.8 to 977.7), and the Holy Paladin healer Don Mauricio's Band of Domination (tank healer carry 1.232 to 1.236, raid healer 1.667 to 1.677).",
+     "commits": [
+      "f430903bd",
+      "8f2dd7826",
+      "23370f998"
+     ]
+    },
+    {
+     "title": "Libram of Law raises Judgement of Command",
+     "kind": "sim",
+     "classes": [
+      "Paladin"
+     ],
+     "builds": [
+      "paladin__level_60",
+      "paladin__level_60-duty-crusader",
+      "paladin__level_60-duty-wisdom",
+      "paladin__level_60_sub_holy",
+      "paladin__level_60_sub_holy-duty-crusader",
+      "paladin__level_60_sub_holy-duty-wisdom"
+     ],
+     "note": "Blizzard's November 25 hotfix made Libram of Law affect Judgement of Command; the sim now applies it. Retribution twist 957.3 to 959.8, sub-Holy 926.4 to 928.9.",
+     "commits": [
+      "9855e5fac"
+     ]
+    },
+    {
+     "title": "Mana gems share their cooldown with Robe of the Archmage, Demonic Rune and Healthstones",
+     "kind": "sim",
+     "classes": [
+      "Mage",
+      "Druid",
+      "Priest",
+      "Shaman",
+      "Paladin"
+     ],
+     "builds": [
+      "mage__fire",
+      "mage__frostfire"
+     ],
+     "note": "They share one 60-second cooldown, as in the game. Fire 917.0 to 913.1 and Frostfire 861.2 to 852.4, which wear the Robe. On the Healing tab the raid healers move a little with the raid's mages and their own Demonic Runes: Restoration Druid 1.726 to 1.739, Holy Priest 1.838 to 1.824.",
+     "commits": [
+      "9855e5fac"
+     ]
+    },
+    {
+     "title": "Riptide's mana cost, Oath of Light and Mana Well",
+     "kind": "sim",
+     "classes": [
+      "Shaman",
+      "Paladin",
+      "Priest"
+     ],
+     "note": "Riptide costs 150, 180 or 230 mana by rank (Restoration Shaman raid healer 1.720 to 1.708, tank healer unchanged at 1.300). Oath of Light lasts 60 minutes and Mana Well's mana regeneration counts as mana per 5 seconds; no preset's number moves from these.",
+     "commits": [
+      "9855e5fac"
+     ]
+    },
+    {
+     "title": "Touch of the Grave doesn't proc from area spells",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Mage",
+      "Warlock"
+     ],
+     "note": "Consecration, Blizzard and Rain of Fire no longer roll Touch of the Grave. The Undead Protection Paladin's scores barely move (balanced 3,289 to 3,296); no damage preset casts these on the boss.",
+     "commits": [
+      "a2fd6e654"
+     ]
+    },
+    {
+     "title": "Smaller fixes with no preset effect",
+     "kind": "sim",
+     "moves": false,
+     "note": "Preparation resets Shank, item swaps scale ranged speed without melee-only haste enchants, Might of Shahram skips stun-immune targets, and Weakening Disease lowers attack power by 92.",
+     "commits": [
+      "9855e5fac"
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "commit": "208dcf8ec",
+     "why": "test expectations and the comp-search cache table only"
+    },
+    {
+     "commit": "b701f8b3d",
+     "why": "code comment only"
+    },
+    {
+     "commit": "984ba9d81",
+     "why": "gear search candidate list; no preset pick moved"
+    },
+    {
+     "commit": "241f2fde0",
+     "why": "leveling plan only, no report preset reads it"
+    },
+    {
+     "commit": "cce938b4b",
+     "why": "leveling plan only, no report preset reads it"
+    }
+   ]
   }
  ]
 }
