@@ -8969,6 +8969,10 @@
     {
      "commit": "41c751122",
      "why": "test only"
+    },
+    {
+     "commit": "cce938b4b",
+     "why": "leveling plan only, no report preset reads it"
     }
    ],
    "source": {

@@ -11,6 +11,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: regen.py drift: items[9] (feet) committed 22240 vs mksettings 14616, items[10] (ring) committed 275977 vs 19325, on all four. 0c398ab38 (2026-12-02, "Don Julio's Band and Bloodmail Boots are picks now (972.8 DPS)") changed the gear set, the report re-sim 4f9d0c887 ran on the old requests. Paired 20k seed 1: level60 request 946.6, regen request 952.7 (+6.1); imp-gw 940.4 vs 946.5 (+6.1). The regen run is at the drift script's own duration, so the size is approximate.
 - proposed fix: regenerate the four Enhancement requests from the new gear set at the next report re-sim.
 - needs: orchestrator fix
+- 2026-12-04 (report regenerated, master 6107065cd1): the full re-sim (all 68 builds) published the Dec 1 hotfix and daily-PR moves, and its numbers match the audit loop's shared 20k run of a707cf97a within 1.1 DPS on all 46 builds that run moved; the four Enhancement requests still wear their old rings and boots (Enhancement moved only +0.2 to +0.6), so this stays open.
 
 ## Resolved
 
