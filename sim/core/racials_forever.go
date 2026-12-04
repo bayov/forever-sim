@@ -568,21 +568,32 @@ func applyEureka(spell *Spell, scope uint8, sign float64) {
 // It is Shadow damage that cannot crit, cannot proc anything and heals the caster for what it
 // deals.
 //
-// The two triggers below share the internal cooldown (15 sec, below).
+// The triggers below share the internal cooldown (15 sec, below).
 //
 // The roll happens when a hostile ability is used, not when it lands, so an ability rolls
 // whether or not it hits. Since the 2026-09-24 beta build the ability needs a damage
-// component: an Expose Armor or a Kidney Shot no longer rolls, but the cast that puts a
-// paladin's Consecration on the ground does (the way Shadow Word: Pain rolls on its cast
-// in the development notes). Only the cast rolls there, the eight seconds of ticks that
-// follow roll for nothing. We use the same test for a damage component as Eureka!: the
-// spell has a damage multiplier.
+// component: an Expose Armor or a Kidney Shot no longer rolls, but a Shadow Word: Pain rolls
+// on its cast (development notes) and its ticks roll for nothing. We use the same test for a
+// damage component as Eureka!: the spell has a damage multiplier.
 //
 // That is what the first trigger below is for. The second one is for everything that
 // lands without announcing a cast: auto attacks, a paladin's judgement, a Windfury
 // attack, anything the engine fires off the back of another spell. SpellFlagNoOnCastComplete
 // is exactly that set, so between them the two triggers give every action one roll and
 // no action two.
+//
+// A spell that lays down an area or self-centred effect (an AOE dot: Consecration, Blizzard,
+// Rain of Fire, Hurricane, Hellfire-like auras, traps, totems) hits no enemy when it is cast, so its
+// cast rolls nothing: Warcraft Logs show 0 drains after 49,856 lone Consecration casts against
+// 74,887 after 952,079 landed white swings of the same Undead paladins (wowsims/forever EV-0115,
+// 2026-11-11 to 11-27), and 0 after 324 Blizzard, 171 Rain of Fire and 100 Hellfire casts while the
+// same casters drained on 21 to 25.5% of their direct hits (EV-0116). Their periodic ticks and
+// waves roll nothing either. Where such a spell also hits on its cast (Flamestrike), the hits
+// dealt at the moment of the cast roll, as the third trigger below.
+//
+// The Blizzard hotfix of 2026-12-01 ("can no longer activate on targets affected by breakable
+// crowd control or roots, such as Frost Nova") has nothing to act on here: the sim never roots or
+// crowd-controls a target (raid bosses are immune, and a leveling Charge's stun breaks on nothing).
 //
 // The split shows up in what a miss does. An ability rolls when you press it, so it rolls
 // whether or not it lands, but a swing only rolls when it connects. We have nothing from
@@ -649,7 +660,20 @@ func (character *Character) registerTouchOfTheGrave() {
 		Callback: CallbackOnCastComplete,
 		ProcMask: ProcMaskDirect,
 		Handler: func(sim *Simulation, spell *Spell, result *SpellResult) {
-			if spell.DamageMultiplier != 0 && sim.Proc(procChance, "Touch of the Grave") {
+			if spell.DamageMultiplier != 0 && spell.AOEDot() == nil && sim.Proc(procChance, "Touch of the Grave") {
+				proc(sim, spell, result)
+			}
+		},
+	})
+	MakeProcTriggerAura(&character.Unit, ProcTrigger{
+		Name:              "Touch of the Grave (Area Casts)",
+		Callback:          CallbackOnSpellHitDealt,
+		ProcMask:          ProcMaskDirect,
+		SpellFlagsExclude: SpellFlagNoOnCastComplete,
+		Outcome:           OutcomeLanded,
+		Handler: func(sim *Simulation, spell *Spell, result *SpellResult) {
+			if spell.AOEDot() != nil && spell.DamageMultiplier != 0 && sim.CurrentTime == spell.LastCastAt &&
+				sim.Proc(procChance, "Touch of the Grave") {
 				proc(sim, spell, result)
 			}
 		},
