@@ -13,14 +13,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated and deployed, master 6107065cd1): the published race tables now show Undead first for all eight (Fury 982.1 vs Orc 976.8, Arms 939.1 vs 935.1, Demonology 897.8 vs 891.5, Destruction 872.2 vs 867.5, Arcane 835.6 vs Gnome 831.0, Fire 920.8 vs Human 917.0, Frost 725.1 vs High Order 724.2, Subtlety 798.2 vs Night Elf 794.9). The preset races are unchanged: the race pick (standards 16, 29) with each spec's Horde set is class work. Still open.
 
-### fairness-20261203-2: After Blackhand's Breadth's mark stopped missing (3ad9ef6b0), it beats Chained Essence of Eranikus on Survival, Feral and four rogue builds by 3 to 6 DPS; their trinkets were picked on the old sim
-- severity: medium (0.35% to 0.6%; no place change measured)
-- affects: hunter__survival (+5.65), hunter__survival-wolf (+5.05), druid__feral-cat (+4.41), rogue__combat-swords (+3.92), rogue__combat-daggers (+3.72), rogue__mutilate (+3.01), rogue__seal-fate-daggers (+2.96); Subtlety ties (-0.03); and their Phase 0 lists (hunter_sv, feral, rogue lists)
-- found: 2026-12-03, master 39c0f8df0
-- evidence: report request with Chained Essence of Eranikus (10455) replaced by Blackhand's Breadth (13965), 10k, seeds 1 / 1000003, CLI 39c0f8df0 (tools/audit/fairness/swap.py <id> <slot> 13965); swapping out Darkmoon Card: Maelstrom instead loses 6.7 to 7.8. Server push 114402 made the mark Physical with no defense type (sim/common/item_effects.go), so it always lands. 31 report requests already wear 13965 and it is Phase 0 legal for both factions (tools/rotopt/phase0_content.json "13965"), so the same rules give it to these builds too. Part of the un-reranked lists of fairness-20261203-1, but measured here. Sure of the numbers (10k paired, each delta well past noise).
-- proposed fix: re-rank the trinket slot of the Survival, Feral and rogue Phase 0 lists on the current sim (expect 13965 over 10455), move the requests and presets, and re-sim.
-- needs: orchestrator fix
-
 ### fairness-20261203-1: The re-rank after the Dec 1-2 fix batch reached only Enhancement and the BM / MM / LW hunter lists, worth +20 to +26 DPS to those hunters; Survival and the other 22 DPS lists are still on pre-batch sims
 - severity: high (the hunter re-rank alone moved BM +2.0%, MM +2.1%, LW +2.4%; specs the batch changed most never got the same search)
 - affects: every Phase 0 DPS list except enh, hunter_bm, hunter_mm, hunter_lw (tools/rotopt/phase0_specs.json): hunter_sv (sim 6a5cacef822d), arms, fury_dw and the four rogue lists (6a5cacef822d), the mage and Shadow lists (34fe148a589e), Ret (8d45b49e6369), Balance, Feral, Elemental, Smite, warlock and Fury 2H lists (287da91da7db)
@@ -135,6 +127,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261203-2: After Blackhand's Breadth's mark stopped missing (3ad9ef6b0), it beats Chained Essence of Eranikus on Survival, Feral and four rogue builds by 3 to 6 DPS; their trinkets were picked on the old sim
+- severity: medium (0.35% to 0.6%; no place change measured)
+- affects: hunter__survival (+5.65), hunter__survival-wolf (+5.05), druid__feral-cat (+4.41), rogue__combat-swords (+3.92), rogue__combat-daggers (+3.72), rogue__mutilate (+3.01), rogue__seal-fate-daggers (+2.96); Subtlety ties (-0.03); and their Phase 0 lists (hunter_sv, feral, rogue lists)
+- found: 2026-12-03, master 39c0f8df0
+- evidence: report request with Chained Essence of Eranikus (10455) replaced by Blackhand's Breadth (13965), 10k, seeds 1 / 1000003, CLI 39c0f8df0 (tools/audit/fairness/swap.py <id> <slot> 13965); swapping out Darkmoon Card: Maelstrom instead loses 6.7 to 7.8. Server push 114402 made the mark Physical with no defense type (sim/common/item_effects.go), so it always lands. 31 report requests already wear 13965 and it is Phase 0 legal for both factions (tools/rotopt/phase0_content.json "13965"), so the same rules give it to these builds too. Part of the un-reranked lists of fairness-20261203-1, but measured here. Sure of the numbers (10k paired, each delta well past noise).
+- proposed fix: re-rank the trinket slot of the Survival, Feral and rogue Phase 0 lists on the current sim (expect 13965 over 10455), move the requests and presets, and re-sim.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 458994177 (hotfix follow-up step 6): matched-seed comparison on every report request wearing either trinket (the one trinket swapped, 20k, seeds 1 / 1000003, labeled rands, CLI on this branch). Blackhand's Breadth now the pick on Feral (+4.7), Survival (+5.2), Combat Daggers (+3.3), Combat Swords (+3.9), Mutilate (+2.2), Seal Fate Daggers (+3.1), Subtlety (+0.14 at 100k a seed, same sign every run) and Ret Undead (+2.6): lists, sets, faction copies, requests, race rows. Chained Essence holds on Balance (-5.9), Arcane (-5.1), Fire (-4.7), Frost (-5.0), Frostfire (-2.2), Shadow (-4.3), Smite (-6.4), Affliction (-4.0), Demonology (-4.2), Elemental Alliance set at Dwarf (-4.3); Blackhand's Breadth holds on Enhancement (+2.7 to +3.2), Arms (+5.6), Fury DW (+8.9), Fury 2H (+7.7), Seal Fate Swords (+6.1). Report re-sim of the changed builds pending.
 
 ### fairness-20261201-1: The Revelation hotfix (9c69e1c64) cut the channel casters but the report wasn't re-simmed; Shadow is 16.6 under its published DPS and drops from 16th to 18th, Arcane 8.0 (20th to 21st), Affliction 4.7
 - severity: high (Shadow -1.93%, two specs change place)
