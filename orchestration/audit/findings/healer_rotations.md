@@ -2,14 +2,6 @@
 
 ## Open
 
-### healer_rotations-20261203-1: Every healer row gained carry (63 of 63, mean +0.247, Holy priest raid Golemagg +0.724) from 15 health a Stamina point (08ddfa19d, Blizzard's Dec 1 hotfixes); the bench score and its death floors re-scaled with no rotation change
-- severity: low (a correct, patch-noted rule change, not a rotation fault; no healer rotation changed, but the carry scale and the death-floor verdicts shift: raid other deaths now 0.0-2.5% everywhere, tank deaths on Broodlord/Vaelastrasz fall from 13-57% to 1-13%)
-- affects: all 9 healer requests on all 7 files (bench tank and raid fillers all gain Health)
-- found: 2026-12-03, master 39c0f8df0 (last audited 3154d8c4e)
-- evidence: `tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed. Raid rows +0.215 to +0.724 (priest_holy_raid golemagg 2.516 -> 3.240, druid_restoration_raid onyxia 0.945 -> 1.244, other deaths 7.0% -> 0.7%); tank rows +0.027 to +0.297 (paladin_holy vaelastrasz tank deaths 56.9% -> 12.8%; priest_discipline chromaggus only +0.027, still OOM). Cause confirmed by healbench built at 08ddfa19d^ and 08ddfa19d: shaman_restoration onyxia 1.292 -> 1.476, priest_holy chromaggus 0.908 -> 0.939, priest_holy_raid golemagg 2.516 -> 3.240, druid_restoration_raid onyxia 0.945 -> 1.244 (master 1.483 / 0.939 / 3.240 / 1.244). The other watched changes don't reach the healer requests: Genesis on Tranquility (23e7db886; no request casts Tranquility), Chastise in Shadowform, Chain Lightning spending Clearcasting.
-- proposed fix: none to rotations; accept the new ref (written this pass). Ragnaros tank rows still lose the tank 88-95% of the time and Chromaggus tank rows stay mana-bound, so the score still separates healers there. If healer_fairness or the report quote carry thresholds (1.0 = carries), they need re-reading on the new scale.
-- needs: orchestrator fix (accept)
-
 ### healer_rotations-20261202-1: Every tank-role healer row lost carry (35 of 35, mean -0.040, Paladin holy Magmadar -0.089) because the bench tank lost Greater Fortitude's 400 Health under the one-elixir-per-stat rule (98574786e)
 - severity: low (a correct, user-ruled rule change moving the shared tank, not a rotation fault; no healer's ranking order changes, but tank deaths rise on every heavy file, e.g. Vaelastrasz shaman 28.8% -> 37.5%, Broodlord paladin 18.0% -> 27.4%)
 - affects: all 5 tank-healer requests on all 7 files (`tools/healbench/req/{druid_restoration,paladin_holy,priest_discipline,priest_holy,shaman_restoration}.json`), via `healscore.DefaultTank` = `tools/tankbench/req/warrior_protection.json` (Phalanx + Greater Fortitude)
@@ -126,6 +118,16 @@
 - needs: worker fix
 
 ## Resolved
+
+### healer_rotations-20261203-1: Every healer row gained carry (63 of 63, mean +0.247, Holy priest raid Golemagg +0.724) from 15 health a Stamina point (08ddfa19d, Blizzard's Dec 1 hotfixes); the bench score and its death floors re-scaled with no rotation change
+- severity: low (a correct, patch-noted rule change, not a rotation fault; no healer rotation changed, but the carry scale and the death-floor verdicts shift: raid other deaths now 0.0-2.5% everywhere, tank deaths on Broodlord/Vaelastrasz fall from 13-57% to 1-13%)
+- affects: all 9 healer requests on all 7 files (bench tank and raid fillers all gain Health)
+- found: 2026-12-03, master 39c0f8df0 (last audited 3154d8c4e)
+- evidence: `tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed. Raid rows +0.215 to +0.724 (priest_holy_raid golemagg 2.516 -> 3.240, druid_restoration_raid onyxia 0.945 -> 1.244, other deaths 7.0% -> 0.7%); tank rows +0.027 to +0.297 (paladin_holy vaelastrasz tank deaths 56.9% -> 12.8%; priest_discipline chromaggus only +0.027, still OOM). Cause confirmed by healbench built at 08ddfa19d^ and 08ddfa19d: shaman_restoration onyxia 1.292 -> 1.476, priest_holy chromaggus 0.908 -> 0.939, priest_holy_raid golemagg 2.516 -> 3.240, druid_restoration_raid onyxia 0.945 -> 1.244 (master 1.483 / 0.939 / 3.240 / 1.244). The other watched changes don't reach the healer requests: Genesis on Tranquility (23e7db886; no request casts Tranquility), Chastise in Shadowform, Chain Lightning spending Clearcasting.
+- proposed fix: none to rotations; accept the new ref (written this pass). Ragnaros tank rows still lose the tank 88-95% of the time and Chromaggus tank rows stay mana-bound, so the score still separates healers there. If healer_fairness or the report quote carry thresholds (1.0 = carries), they need re-reading on the new scale.
+- needs: orchestrator fix (accept)
+- resolved: 2026-12-04, master 6107065cd1. Blizzard's hotfix, not a rotation change: the Healing mode was re-simmed whole and deployed with the re-scaled carry (the Changes tab's December 1 update names it).
+
 - pass 29 (2026-11-26, phase0-tankheal 3e9748641): still out of mana on Chromaggus at 102 s of 115 (was 95 s), carry 0.866; Golemagg at 300 s now 189 s, Magmadar at 300 s 245 s.
 
 ### healer_rotations-20261125-2: Healer baseline moved with efeb06b95 (Forever resist constant 8L+19 and the 75% partial cap); 14 of 63 rows by more than 0.02 carry, nearly all raid healers, Restoration shaman raid Broodlord +0.076, Holy paladin raid Onyxia -0.051

@@ -439,7 +439,27 @@ Blizzard's "WoW Forever Hotfixes - December 1, 2026" (t/2403040 post 17), server
 | MAGE-HF-04 | Blizzard 12-01 | Blizzard "was still rolling for Clearcasting activations at lower ranks and rolling twice on max rank" | no (no preset casts Blizzard) | 71139: ranks 10, 6141, 8427, 10185 to 10187 share SpellClassOptions mask 524416; only 10 has a SpellAuraOptions row (115732, ProcTypeMask 0) | kept: once a cast at every rank, EV-0116 (to verify, notes.md Mage) | `sim/mage/talents.go` applyArcaneConcentration |
 | MAGE-HF-05 | Blizzard 12-01 | Fingers of Frost rolls once a wave of Blizzard, not once a target struck | no (one target) | server | landed (PR #142 for Blizzard; 2026-12-03 for Cone of Cold, to verify) | `sim/mage/blizzard.go` OnTick; `sim/mage/talents.go` Fingers of Frost Talent |
 | WL-HF-09 | Blizzard 12-01 | Succubus and Incubus "not getting the correct spell critical strike chance", no number | yes (Succubus requests) | server | kept: the warlock's spell crit, EV-0081 (to verify, notes.md Warlock) | `sim/warlock/pet.go` makeStatInheritance |
-| SHR-HF-16 | Blizzard 12-01; push 114407 | Don Julio's Band and Don Rodrigo's Band share a unique-equip category; Don Rodrigo's open to every class | minor (no set wears both) | client ItemSparse LimitCategory still 0 | landed (PR #142 class limit; 2026-12-03 category 100001) | `tools/database/gen_db/main.go` uniqueCategoryOverrides, ApplyForeverClassLimitHotfixes |
+| SHR-HF-16 | Blizzard 12-01; push 114407 (again 114464) | Don Julio's Band and Don Rodrigo's Band share a unique-equip category; Don Rodrigo's open to every class | minor (no set wears both) | push 114407: new ItemLimitCategory 722 "Band of Don" (Quantity 1), LimitCategory 0 -> 722 and MaxCount 1 -> 0 on both, 21563 AllowableClass -1136 -> -1; client 71139 LimitCategory still 0 | landed (PR #142 class limit; 2026-12-03 category 100001) | `tools/database/gen_db/main.go` uniqueCategoryOverrides, ApplyForeverClassLimitHotfixes; Phase 0 re-rank 2026-12-03: no new winner |
+| SHR-HF-17 | Blizzard 12-01; push 114504 | Health from bandages, food and healing potions (Rejuvenation and Discolored potions too) +25% | yes (tank and healing benches; DPS presets drink no healing potion) | push 114504: SpellEffect 88 rows x1.25 (e.g. 17534 1400 -> 1750, 1137 489 -> 611); also deletes 35 SpellAuraOptions and 27 SpellEquippedItems rows of the same spells (cleanup) | landed (PR #142) | `sim/core/consumes.go` |
+| SHR-HF-18 | Blizzard 12-01; push 114504 | Mana from drinks +25% | no (no Level 60 preset drinks in combat) | push 114504 (same rows) | landed (PR #142) | `sim/core/consumes.go` |
+| SHR-HF-19 | Blizzard 12-01 | The Magician's Cord (Undermine Reals) opens to priests and warlocks | yes (Shadow, Smite, every warlock build could wear it) | server (client class mask unchanged) | landed (PR #142) | `tools/database/gen_db/main.go:470` 272393 Mage/Priest/Warlock; Phase 0 re-rank 2026-12-03: no new winner |
+| SHR-HF-20 | Blizzard 12-01 | Item bleeds (Barman Shanker and the like) no longer partly hit armor | no | server | landed (the sim never had the bug) | `sim/core/spell_resistances.go:56` every physical periodic tick ignores armor |
+| SHR-HF-21 | Blizzard 12-01 | Plated Armorfish's armor no longer multiplied by Bear and Dire Bear Form | no (no bear preset eats it) | server | landed (the sim never had the bug) | `sim/core/consumes.go:720` BonusArmor, which the form multiplier never touches |
+| SHR-HF-22 | Blizzard 12-01 | Enemies in level 50+ dungeons deal 10% more | n/a (the benches model raid bosses only) | server | n/a | |
+| MAGE-HF-06 | Blizzard 12-01 | Frostfire Bolt took twice the Arcane Blast stack benefit | no | server | landed (the sim never had the bug) | `sim/mage/arcane_blast.go:41-43`: the stacks are spell power from Intellect, the same for every spell |
+| MAGE-HF-07 | Blizzard 12-01 | A back-to-back Pyroblast still used Heating Up stacks minus 1 | no | server | landed (the sim never had the bug) | `sim/mage/talents.go` applyHeatingUp: a Pyroblast's cast ends the whole aura |
+| SHA-HF-12 | Blizzard 12-01 | Windfury Totem did not grant its attack power on the attack | no | server | landed (the sim always grants it) | `sim/core/buffs.go` Windfury Totem |
+
+Pushes after 114448 (wago.tools/hotfixes, product wowf, region 91, still build 71139; wago's created_at is ingest time,
+so the push dates are unknown): 114450 Wrack 1316697 SpellMisc Attributes_14 0 -> 64 (flag only, the Dec 1 Wrack
+action bar fix); 114473 Muculent Rot 1316387 Stamina and Spirit -15% -> -5% (the post's Excavation Site line; not in
+the sim); 114464 the Band of Don category again; 114480 Sap and 114481 Demoralizing Roar re-push rows identical to
+71139 (the post's Sap and Demoralizing Roar lines); 114504 the consumables above; 114509/114510 new Item rows
+279024-279042 and 278228 with no payload (class 15, subclass 8). Text, PvP or out of scope, no rows: Feral Charge
+(Cat) and Prowl, Soulstone with Spirit of Redemption, Shadow Focus on Mana Burn, Hack and Slash in battlegrounds, Sap
+weapon skill, Demonic Sacrifice at login, Bane of Havoc retargeting, Frigid Power dispellable (PvP), Touch of the
+Grave on crowd-controlled targets, dungeon respawns and doors, NPCs, professions and quests. Re-simmed 2026-12-03:
+the whole Tanking and Healing modes and the DPS builds the probe found moved.
 
 ## Per-class ledgers
 
