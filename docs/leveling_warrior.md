@@ -147,7 +147,7 @@ out.
 - No Defiance. It costs about 15% of our threat on dungeon packs (Tanking dungeons, below), but
   1.2h solo.
 - Rotations from the `warrior_leveling` template, all the talent and rotation search's ("Searched
-  1" and so on).
+  1" and so on), with "Hotfix 16" and "Hotfix 26" at 16 to 17 and 26 to 27 (below).
 - Enchant Weapon - Recovery on the main hand from 20 (`recoveryFromLevel`).
 
 The weights are `ui/tank_warrior/leveling_weights_*.json` (two-hand, dual wield and shield), from
@@ -178,6 +178,27 @@ How Prot got there, on gear seeds 41 to 48: Prot with hand-tuned rotations 102.4
 search's rotations 99.5h, with its talents too 97.1h, and with the two-hander until 16 96.6h.
 Arms then DW took 99.2h on those seeds. On seeds 21 to 28, the search's order with Defiance 3
 required by 20 took 97.6h, and the order we play 96.4h.
+
+### The December 1 hotfix
+
+Blizzard's December 1, 2026 hotfix makes outdoor mobs deal 20% more, and gives 15 health a point
+of Stamina and 25% stronger food. Every preset, on gear seeds 21 to 24, 500 sessions a level, seed 1:
+
+| Preset | Before | After | Deaths before, after |
+|---|---|---|---|
+| Leveling: Prot | 96.65h | 95.35h | 26.3, 17.8 |
+| Leveling: Arms then DW | 99.65h | 97.29h | 18.8, 9.6 |
+| Leveling: Arms | 103.07h | 100.25h | 9.4, 5.2 |
+| Leveling: Dual Wield | 102.78h | 100.69h | 9.1, 4.4 |
+| Leveling: Arms, Prot, DW | 101.40h | 99.23h | 19.2, 10.5 |
+| Leveling: Fury Prot | 112.50h | 110.00h | 26.3, 13.9 |
+
+So the extra health more than pays for the harder hits, and the order stays. A rotation search on
+the Prot plan (2026-12-03, 3 passes, 4.9 hours) loses overall (96.50h against 95.20h), but its
+rotations win at 16 to 17 and 26 to 27, by 5 min on seed 1 and 0.09h (±0.01h) on seed 1000001.
+The plan plays them there ("Hotfix 16", "Hotfix 26"), and takes 95.26h. Its 42 to 43 rotation won 11 min on seed 1
+and only 2.5 min on seed 1000001, so it stays out. Mobs a level below us stay best: our level
+takes 4.2h longer (107 deaths), two below 1.2h longer. The other presets weren't searched again.
 
 ### Tanking dungeons
 

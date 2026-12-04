@@ -5,6 +5,18 @@ not, so later audits skip the dead ends. Newest first. Numbers are mobs killed i
 session (standard error), at the iterations given, against the rotation the round started
 from.
 
+## warrior_leveling, the Prot leveling plan 1 to 60 (`tools/levelingplan/configs/undead_warrior_leveling_prot.json`)
+
+Hours on gear seeds 21 to 24, 500 sessions, seed 1.
+
+### Hotfix round, 2026-12-03 (the December 1 hotfix)
+
+Rotation search only, no auditor round. 96.65h before the hotfix, 95.35h after with the plan's
+rotations, 95.26h shipped. Kept: the search's rotations at 16 to 17 and 26 to 27 (-0.085h seed 1,
+-0.09h ±0.01 seed 1000001). Not kept: 42 to 43 (-11 min on seed 1, -2.5 min on seed 1000001),
+and the search's rotations elsewhere (they lose up to 7 min a level at 34 to 49). Mob level: -1
+stays best (0 is +4.2h, -2 is +1.2h). The other warrior presets: measured only (docs/leveling_warrior.md).
+
 ## shaman_enh_leveling, the enhancement leveling plan 10 to 60
 
 Numbers here are XP an hour (the plan's score) at 4000 sessions on seeds 1 and 1000001, or

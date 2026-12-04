@@ -413,7 +413,8 @@ export const EPPresets = [...EPLevelingGearPlanTwoHand, ...EPLevelingGearPlanDua
 // The leveling plan of the Leveling mode (ui/core/leveling_plan.ts), from level 1 to 60, with
 // Talented's first talent at 5 (docs/leveling_warrior.md, Leveling 1-60). Protection all the way,
 // with a two-hander until Shield Block at 16 and a shield from then on. Its talent order and its
-// rotations ("Searched 1" and so on) are the talent and rotation search's. Its talent order is the
+// rotations ("Searched 1" and so on) are the talent and rotation search's, with the December 1,
+// 2026 hotfix search's "Hotfix 16" and "Hotfix 26" at 16 to 17 and 26 to 27. Its talent order is the
 // one we chose to play (docs/leveling_warrior.md, The plan).
 // tools/levelingplan/configs/undead_warrior_leveling_prot.json makes the same plan for the
 // command line.
