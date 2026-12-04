@@ -779,3 +779,14 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-04 06:50 | consumables | pass 125 | master 30f899428e | quiet | only leveling plan changed
 2026-12-04 06:50 | tank_rotations | pass 40 | master 30f899428e | quiet | only Prot leveling plan hotfix rotations changed
 2026-12-04 06:50 | tank_fairness | pass 42 | master 30f899428e | quiet | leveling plan only; level 60 tank presets unaffected
+2026-12-04 18:58 | results | pass 121 | master bebbff3ab8 | quiet | Touch of the Grave area-cast change not separable from noise; 46 builds +0.3-0.7% vs published
+2026-12-04 18:58 | rotations | pass 92 | master bebbff3ab8 | quiet | no APL changes; paladin Consecration line still pays (+88-93 DPS)
+2026-12-04 18:58 | gear | pass 94 | master bebbff3ab8 | quiet | only AV reward faction tags changed; all infeasible
+2026-12-04 18:58 | mechanics | pass 121 | master bebbff3ab8 | 2 new findings | Touch of the Grave verified; Sanctified Judgement mana and Preparation/Shank vs Dec 3 hotfixes (low)
+2026-12-04 18:58 | fairness | pass 73 | master bebbff3ab8 | quiet | Undead Ret -0.6 DPS, still best race
+2026-12-04 18:58 | healer_mechanics | pass 40 | master bebbff3ab8 | quiet | comment-only change
+2026-12-04 18:58 | healer_rotations | pass 36 | master bebbff3ab8 | quiet | healbench baseline identical (63 rows)
+2026-12-04 18:58 | healer_fairness | pass 40 | master bebbff3ab8 | quiet | no healer request affected
+2026-12-04 18:58 | tank_mechanics | pass 42 | master bebbff3ab8 | quiet | Undead paladin ToG change within noise
+2026-12-04 18:58 | tank_rotations | pass 41 | master bebbff3ab8 | quiet | comment-only change
+2026-12-04 18:58 | tank_fairness | pass 43 | master bebbff3ab8 | quiet | ranking unchanged; -20261126-3 re-measured +66

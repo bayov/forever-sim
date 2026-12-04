@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
- "last_pass_at": "2026-12-04T06:49:57Z",
- "pass": 42,
+ "last_pass_at": "2026-12-04T18:53:40Z",
+ "pass": 43,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 42, master 30f899428. Only the warrior leveling plan changed (Hotfix 16/26 rotations); no Go, proto, tankbench request or boss file changed since pass 41 (39c0f8df0), so the level 60 tank rows are pass 41's. Baseline unchanged.",
- "checked_at": "2026-12-04T12:45:01Z"
+ "note": "Pass 43, master bebbff3ab. Touch of the Grave no longer rolls on area casts (a2fd6e654): re-benched the six Undead paladin and warrior presets, seed 1, 3,000 iterations (paladin +0.4 / +7.8 / +6.2, noise; warrior identical); paladin rows in the baseline refreshed. Finding -20261126-3 re-measured +66 on two seeds.",
+ "checked_at": "2026-12-04T18:58:50Z"
 }

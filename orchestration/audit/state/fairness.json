@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
- "last_pass_at": "2026-12-03T19:13:51Z",
- "pass": 72,
- "result": "findings",
+ "last_pass_at": "2026-12-04T18:58:09Z",
+ "pass": 73,
+ "result": "quiet",
  "baseline": "39c0f8df0fc5663f30d150b373eea49ff2af0691",
  "client_build": "1.60.1.71139",
  "baseline_note": "39c0f8df0: full 5k race sweep after the Dec 1 hotfixes and the Nov 22-28 Forever updates; report not re-simmed",
- "note": "Master 39c0f8df0: Undead +3 to +6 from 15 health a Stamina (fairness-20261203-3, Undead best for 8 specs); Blackhand's Breadth re-pick +3 to +6 on Survival, Feral, rogues (fairness-20261203-2).",
- "checked_at": "2026-12-04T12:45:01Z"
+ "note": "Master bebbff3ab: Touch of the Grave area-cast fix (a2fd6e654) -0.3 to -1.0 on Undead Ret only (paired 20k); no leak, no new finding; baseline kept at 39c0f8df0 (no sweep).",
+ "checked_at": "2026-12-04T18:58:50Z"
 }

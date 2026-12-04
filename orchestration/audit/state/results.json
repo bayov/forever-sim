@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
- "last_pass_at": "2026-12-04T06:49:47Z",
- "pass": 120,
+ "last_pass_at": "2026-12-04T13:30:00Z",
+ "pass": 121,
  "result": "quiet",
- "note": "pass 120: master 30f899428e. Watched changes are leveling-plan presets only (enhancement_shaman, tank_warrior) plus the report v-regen builds.json (6cc4ed021). Shared 20k run vs builds.json: 68 of 68 present, 14 differ by >0.5, max 1.1 (noise). Enhancement ring/boot finding still open. Drift and unread-fields not rerun.",
+ "note": "pass 121: master bebbff3ab8. Watched: racials_forever.go (Touch of the Grave: area casts roll nothing), windfury_weapon.go (comment only), report_hashes.txt (paladin hashes). Shared 20k run vs builds.json: 68 present, 46 moved >0.5, max +6.2 (rogues; broad +0.3 to +0.7% lift, undead paladin +3.3 same as non-undead, so ToG change is under noise). Enhancement finding still open. Drift/unread not rerun.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-04T12:45:01Z",
+ "checked_at": "2026-12-04T18:58:50Z",
  "baseline": "a80418a23c"
 }

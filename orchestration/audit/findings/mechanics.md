@@ -4,6 +4,22 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### mechanics-20261204-2: Preparation doesn't reset Shank; Blizzard's December 3 hotfix says it should
+- severity: low (estimate, not measured: one Preparation a fight finishing a cooldown of at most 10 s gains at most one Shank, about 1 DPS on rogue__subtlety)
+- affects: rogue (rogue__subtlety, rogue__mutilate, rogue__seal-fate-daggers: the requests that cast Preparation 14185; Shank 1329549 in Subtlety's)
+- found: 2026-12-04, master bebbff3ab
+- evidence: tier 1, hotfix post us.forums.blizzard.com/en/wow/t/2403040/18 (2026-12-04 00:06Z, notes dated December 3), Subtlety: "Fixed an issue where Shank's cooldowns was not properly reset by Preparation." Sim: sim/rogue/preparation.go:58-61 `preparationSpells()` lists Adrenaline Rush, Blade Flurry, Cold Blood, Evasion, Ghostly Strike, Premeditation, Shadowstep, Vanish; `rogue.Shank` (rogue.go:64) is not in it.
+- proposed fix: add `rogue.Shank` to the slice in `preparationSpells()` (Forever only, Shank is registered only there), and cite the hotfix in the comment at :55. Re-sim the three requests.
+- needs: worker fix
+
+### mechanics-20261204-1: Sanctified Judgement still refunds the Benediction-inflated cost Blizzard fixed on December 3
+- severity: low (estimate, not measured: at Benediction 5/5 and Sanctified Judgement 3/3 the refund drops by 5.4 to 10.8 mana a judgement on a 90 mana seal, about 100 to 200 mana in 180 s; Ret DPS moves only where a build runs dry)
+- affects: paladin (Retribution builds with Benediction and Sanctified Judgement: paladin__level_60*, paladin__level_60_shock_ret*, paladin__level_60_sub_holy*)
+- found: 2026-12-04, master bebbff3ab
+- evidence: tier 1, hotfix post t/2403040/18 (notes dated December 3), Retribution: "Fixed an issue where the Sanctified Judgements talent was restoring more Mana than intended when talented into Benediction." Sim: sim/paladin/judgement.go:61-77 `sanctifiedJudgementBase` returns `baseCost * (2 - percent)`, the measured pre-fix bug (60% of 99 = 59.4 on a 90 mana seal at Benediction 5/5). TASKS.md (2026-12-04, "Rule on Sanctified Judgement's refund") tracks it; the post gives no number, and no wago push from 114511 to 114670 touches 1311074.
+- proposed fix: under Forever refund a share of the discounted cost, as the Classic branch does (`seal.DefaultCast.Cost`, 60% of 81 = 48.6), or of the base cost (60% of 90 = 54) if a Ret log after Dec 3 shows that; fix the comment at :61-66 and notes.md line 155. The bug is settled by the hotfix (standards 41); only the fixed value wants the log.
+- needs: worker fix
+
 ### mechanics-20261202-1: An item swap hastes ranged by Iron Counterweight's melee-only haste; applyEquipment skips it since 01cf2cc92
 - severity: low (no report request sets itemSwap, so no report number moves; a swap to or from a weapon with Iron Counterweight would change Auto Shot speed by 3%; not measured)
 - affects: shared engine (sim/core/item_swaps.go), any hunter or melee build with an item swap that moves a weapon enchanted with Iron Counterweight (enchant effect 34)

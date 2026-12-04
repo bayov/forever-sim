@@ -1,27 +1,34 @@
-# tank_mechanics pass 41 (2026-12-03, master 39c0f8df0)
+# tank_mechanics pass 42 (2026-12-04, master bebbff3ab8)
 
-Why due: 3 watched files changed since pass 40 (3154d8c4e): sim/druid/healing.go, sim/druid/talents.go,
-sim/shaman/talents.go. No sims run (read-only check; nothing reaches a tank request).
+Why due: 1 watched file changed since pass 41 (c71804655): sim/shaman/windfury_weapon.go.
 
 ## Get current
 
 | Source | Result |
 |---|---|
-| Client build (`wago.py latest`) | 1.60.1.71139, unchanged |
-| Blizzard hotfixes thread | checked 2026-12-03T12:44Z, last post 17 (Dec 1), already read in pass 40 |
-| `orchestration/update_ledger.md` | 5f088bfe2 Dec 1 rulings: +20% outdoor mob damage (leveling only), Fingers of Frost (mage) |
+| Client build | 1.60.1.71139, unchanged (gate) |
+| Blizzard hotfixes thread | last post 17 (Dec 1), checked 2026-12-04T12:45Z, already read in pass 40 |
+| `orchestration/update_ledger.md` | no change since pass 41 |
 
 ## What changed
 
 | Commit | Change | Tank reach | Verdict |
 |---|---|---|---|
-| 23e7db886 (push 114405) | Genesis 1223081 adds 2%/pt to Tranquility healing and to Hurricane damage | Feral tank requests take no Balance points (`-50221...-055`), so no Genesis; Tranquility's threat (Improved Tranquility) unchanged | no tank effect |
-| 3ad9ef6b0 (Nov 25 hotfix, tier 1) | Chain Lightning always spends Clearcasting; five-stack Lightning Bolt still keeps it (EV-0180) | Warden APLs cast no Chain Lightning or Lightning Bolt (spells 10408, 10414, 10432, 10438, 10463/10497, 17364, 408345) | no tank effect |
-| TestWardenShaman.results | Health 5150 -> 6475 | from 08ddfa19d (15 health a Stamina point), already checked in pass 40 | matches |
+| b701f8b3d | Windfury Weapon: comment citing the logs for its 20% chance and the totem strike rolling it | none: comment only, and Warden requests use Rockbiter Weapon | matches |
+| a2fd6e654 (not watched, read because it reaches the prot paladin) | Touch of the Grave: area casts (Consecration, Blizzard, Rain of Fire) roll nothing; the hits they deal at the cast roll | Undead prot paladin (all three presets): Consecration casts no longer drain | right (EV-0115: 0 drains in 49,856 lone Consecration casts, tier 1.5 logs); Consecration's ticks begin 1 s after the cast, so the new trigger never fires for it |
+
+## Measured (tankbench, 3000 iterations, -labeled, seed 1, the Max threat request with its race swapped)
+
+| Binary | Undead Max threat / Balanced / Max survival | Night Elf |
+|---|---|---|
+| a2fd6e654^ | 3206 / 2559 / 615 | 3147 / 2472 / 449 |
+| master | 3205 / 2555 / 607 | 3147 / 2472 / 449 |
+
+Undead keeps its lead (about 58 objective at Max threat on the request's own fight), so the paladin's race choice stands.
 
 ## Open findings
 
-All six stay open; none fixed on master (13 tank requests still carry Elixir of Greater Fortitude, 20261202-1).
+All six stay open; none fixed on master.
 
 ## New findings
 

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
  "last_pass_at": "2026-12-04T06:49:57Z",
  "pass": 125,
  "result": "quiet",
  "note": "Only comment and leveling-plan changes in enhancement_shaman and tank_warrior presets.ts (mobLevelOffset -1 on the leveling encounter); no consumes, buffs or debuffs moved. Open findings unchanged.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-04T12:45:01Z"
+ "checked_at": "2026-12-04T18:58:50Z"
 }

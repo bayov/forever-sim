@@ -1,15 +1,15 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
- "last_pass_at": "2026-12-03T18:52:34Z",
- "pass": 39,
+ "last_pass_at": "2026-12-04T18:51:04Z",
+ "pass": 40,
  "result": "quiet",
- "note": "Pass 39, master 39c0f8df0f: Genesis on Tranquility landed (23e7db886), finding -18 resolved (docs/healing_druid.md:164 stale, no test). Chastise/Chain Lightning changes reach no heal. Dec 1 hotfix post 17: Stamina 15/pt on master; drinks/potions/dungeon damage reach no healer preset. Client still 1.60.1.71139.",
+ "note": "Pass 40, master bebbff3ab8: only watched change b701f8b3d adds a comment (log evidence for Windfury Weapon's 20%) to sim/shaman/windfury_weapon.go; no code change, Resto presets use no Windfury Weapon. Client still 1.60.1.71139.",
  "client_build": "1.60.1.71139",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040",
   "date": "2026-12-01T21:58:48Z"
  },
- "checked_at": "2026-12-04T12:45:01Z"
+ "checked_at": "2026-12-04T18:58:50Z"
 }
