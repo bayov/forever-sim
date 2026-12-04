@@ -775,3 +775,7 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-03 19:14 | tank_gear | pass 24 | master 39c0f8df0 | quiet | only standards.md rule 45 changed
 2026-12-03 19:14 | tank_fairness | pass 41 | master 39c0f8df0 | quiet | bear passes warrior at Max survival via health; no unequal term
 2026-12-04 00:48 | gear | pass 93 | master 371d54dfb0 | quiet | 17 files = one re-rank commit (Dec 1 hotfix), no bis pick moved
+2026-12-04 06:50 | results | pass 120 | master 30f899428e | quiet | non-DPS changes only; 14 builds off by >0.5 vs builds.json, max 1.1, noise at 20k
+2026-12-04 06:50 | consumables | pass 125 | master 30f899428e | quiet | only leveling plan changed
+2026-12-04 06:50 | tank_rotations | pass 40 | master 30f899428e | quiet | only Prot leveling plan hotfix rotations changed
+2026-12-04 06:50 | tank_fairness | pass 42 | master 30f899428e | quiet | leveling plan only; level 60 tank presets unaffected

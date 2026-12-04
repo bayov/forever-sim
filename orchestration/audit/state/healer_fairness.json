@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
+  "master": "30f899428e19ba47c2f3ae39cca9900019a07901"
  },
  "last_pass_at": "2026-12-03T19:09:25Z",
  "pass": 39,
@@ -8,5 +8,5 @@
  "baseline": "39c0f8df0",
  "note": "3154d8c4e..39c0f8df0: all 63 cells re-benched (seed 101, 1,000 it, bench_39c0f8d.tsv). 08ddfa19d (Dec 1 hotfixes, 15 health per Stamina) lifts tank +0.131..+0.166 and raid +0.324..+0.398, reordering both roles; tank row at 5a5032f09^1 equals pass 38 (tank_pre08ddfa1.tsv). Page heal_builds.json predates it: healer_fairness-20261203-1. Genesis/Tranquility, Chastise, shaman Clearcasting reach no healer request.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-04T00:48:18Z"
+ "checked_at": "2026-12-04T06:50:08Z"
 }

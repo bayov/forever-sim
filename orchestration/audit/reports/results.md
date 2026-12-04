@@ -1,21 +1,7 @@
-# Results pass 119 (master 39c0f8df0f, 2026-12-03)
+# Results pass (quiet), master 30f899428e
 
-Shared run (68 requests, 20k, seed 1) vs published (report re-sim 4f9d0c887): 46 of 68 moved over 0.5, all positive and small
-(largest +6.2, +0.74%): rogues +5 to +6, paladins +3 to +5, warlocks +3 to +4, priests +3, warriors/hunters/mages under +1.
-
-Cause, from commits since 4f9d0c887 that touch sim/: Fengus' Ferocity +115 spell power under Forever (fca2024a8, client 71091),
-Grimstitch 5P also cheaper Death Mark (33f88f99b, client 71037). The Dec 1 hotfix (08ddfa19d: 15 health per Stamina, +25%
-potions) moves only Undead presets, as its message says; 5f088bfe2 (+20% outdoor mob damage) is leveling only.
-Paired 20k seed 1, binary at 4f9d0c887 vs master, same request:
-
-| build | old | master | move |
-|---|---|---|---|
-| rogue__combat-daggers | 845.7 | 851.4 | +5.7 |
-| paladin__level_60 | 953.5 | 957.8 | +4.3 |
-| warlock__affliction | 930.5 | 933.6 | +3.1 |
-| priest__shadow | 845.1 | 848.2 | +3.1 |
-| warrior__fury | 976.5 | 977.4 | +0.9 |
-
-Requests are unchanged since 4f9d0c887, so the report needs a re-sim for these moves (no finding; same as the usual lag).
-Enhancement is within noise of published; results-20261203-1 (old ring/boots in four requests) is still open, unchanged.
-Not rerun this pass: regen.py drift, unread_fields.py.
+- Watched changes since 371d54dfb: ui/enhancement_shaman/presets.ts and ui/tank_warrior/presets.ts (leveling plans and comments only, no DPS-mode data), ui/dps_report/data/builds.json (report regenerated, 6cc4ed021).
+- No change in sim/, proto/, mksettings, database or requests (cce938b4b and 241f2fde0 touch only leveling presets).
+- Shared 20k seed-1 run (68 builds) vs builds.json: 14 differ by more than 0.5, largest 1.1 (paladin level_60-duty-crusader -1.1, warrior arms +1.0, frostfire +1.0); all within 20k noise. 45 builds moved in builds.json versus the previous one, matching the re-sim.
+- runs/vs_published.txt (46 moved, +3 to +6) looks like the pre-regeneration comparison; it is not consistent with builds.json or the metas' current numbers, so I did not use it.
+- Open: results-20261203-1 (Enhancement rings/boots) unchanged.
