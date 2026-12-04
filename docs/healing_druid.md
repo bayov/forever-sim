@@ -150,8 +150,8 @@ with the other cooldowns.
 
 ### Innervate on ourselves (29166)
 
-400% more Spirit regen and all of it while casting, 20 s, 6 min cooldown, 5% of base mana: the client's, already
-the sim's (`sim/core/buffs.go`). The Restoration druid casts it on itself unless its options name another
+400% more Spirit regen and MP5 (not the periodic energizes: Blessing of Wisdom, Mana Spring or the camp Mana Well) and
+all of it while casting, 20 s, 6 min cooldown, 5% of base mana: the client's, already the sim's (`sim/core/buffs.go`). The Restoration druid casts it on itself unless its options name another
 target. A rotation names it by spell ID alone: an Innervate on oneself no longer carries the druid's raid index as
 its tag (no DPS request changes: the DPS report's druids are each player 0).
 

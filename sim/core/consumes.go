@@ -1531,6 +1531,16 @@ func makePotionActivation(potionType proto.Potions, character *Character, potion
 	return mcd
 }
 
+// replenishCategoryCD is the 60 s spell category cooldown (30) a Healthstone or Demonic Rune shares
+// with the mana gems and Robe of the Archmage (Character.GetReplenishCategoryCD); none for a potion.
+func replenishCategoryCD(character *Character, itemId int32) Cooldown {
+	switch itemId {
+	case 5509, 5510, 9421, 12662:
+		return Cooldown{Timer: character.GetReplenishCategoryCD(), Duration: time.Minute}
+	}
+	return Cooldown{}
+}
+
 func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer) MajorCooldown {
 	// Using min values for healthstones as locks generally don't spec into improved
 	minRoll := map[int32]float64{
@@ -1590,6 +1600,7 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 					Timer:    cdTimer,
 					Duration: cdDuration,
 				},
+				SharedCD: replenishCategoryCD(character, itemId),
 				ModifyCast: func(sim *Simulation, _ *Spell, _ *Cast) {
 					if !character.Env.IsForever() {
 						character.CancelShapeshift(sim)
@@ -1655,6 +1666,7 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 					Timer:    cdTimer,
 					Duration: cdDuration,
 				},
+				SharedCD: replenishCategoryCD(character, itemId),
 				ModifyCast: func(sim *Simulation, _ *Spell, _ *Cast) {
 					if !character.Env.IsForever() {
 						character.CancelShapeshift(sim)

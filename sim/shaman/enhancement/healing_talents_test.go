@@ -96,13 +96,13 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 	}
 
 	// Tidal Focus (16179): 1% off every heal's cost a point, Riptide's too (word 2's 0x10), on
-	// the development notes' Riptide mana (60% of the client's).
+	// the development notes' Riptide mana (client 70790).
 	for points := 1; points <= 5; points++ {
 		_, enh := healSim(t, 60, resto(restoIdxTidalFocus, points, "00000000000001"), 0, 0)
 		for _, c := range []struct {
 			spell *core.Spell
 			cost  float64
-		}{{enh.HealingWave[10], 620}, {enh.LesserHealingWave[6], 380}, {enh.ChainHeal[3], 405}, {enh.RiptideRanks[3], 231}, {enh.RiptideRanks[1], 147}} {
+		}{{enh.HealingWave[10], 620}, {enh.LesserHealingWave[6], 380}, {enh.ChainHeal[3], 405}, {enh.RiptideRanks[3], 230}, {enh.RiptideRanks[1], 150}} {
 			want := c.cost * (1 - .01*float64(points))
 			if got := c.spell.Cost.GetCurrentCost(); math.Abs(got-want) > 0.01 {
 				t.Errorf("Tidal Focus %d: %s costs %.2f, want %.2f", points, c.spell.ActionID, got, want)

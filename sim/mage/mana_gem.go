@@ -63,6 +63,12 @@ func (mage *Mage) newManaGemCooldown(rank int) core.SpellConfig {
 				Timer:    mage.GetConjuredCD(),
 				Duration: time.Minute * 2,
 			},
+			// Replenish Mana's spell category 30: 60 s with Robe of the Archmage, Demonic Rune and
+			// the Healthstones.
+			SharedCD: core.Cooldown{
+				Timer:    mage.GetReplenishCategoryCD(),
+				Duration: time.Minute,
+			},
 		},
 
 		ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {

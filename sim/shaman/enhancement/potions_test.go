@@ -64,6 +64,9 @@ func TestOrcShamanManaConsumables(t *testing.T) {
 			for range 300 {
 				enh.SpendMana(sim, enh.CurrentMana(), enh.GetManaNotCastingMetrics())
 				mcd.Spell.CD.Reset()
+				if mcd.Spell.SharedCD.Timer != nil {
+					mcd.Spell.SharedCD.Reset() // the rune's 60 s category with the gems and Healthstones
+				}
 				if !mcd.Spell.Cast(sim, &enh.Unit) {
 					t.Fatalf("%s didn't cast", c.name)
 				}

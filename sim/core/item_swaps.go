@@ -224,15 +224,20 @@ func (swap *ItemSwap) swapItems(sim *Simulation, slots []proto.ItemSlot, reset b
 	character.AutoAttacks.weaponSwaps++
 
 	// An item's or enchant's attack speed (Iron Counterweight) is a speed multiplier, as
-	// applyEquipment puts it on, not a stat.
+	// applyEquipment puts it on, not a stat, and a melee-only enchant's leaves ranged alone.
 	hasteBefore, hasteAfter := 1.0, 1.0
+	rangedBefore, rangedAfter := 1.0, 1.0
 	for slot := proto.ItemSlot_ItemSlotMainHand; slot <= proto.ItemSlot_ItemSlotRanged; slot++ {
 		hasteBefore *= itemAttackSpeed(before[slot])
 		hasteAfter *= itemAttackSpeed(character.Equipment[slot])
+		rangedBefore *= itemRangedAttackSpeed(before[slot])
+		rangedAfter *= itemRangedAttackSpeed(character.Equipment[slot])
 	}
 	if hasteAfter != hasteBefore {
 		character.MultiplyMeleeSpeed(sim, hasteAfter/hasteBefore)
-		character.MultiplyRangedSpeed(sim, hasteAfter/hasteBefore)
+	}
+	if rangedAfter != rangedBefore {
+		character.MultiplyRangedSpeed(sim, rangedAfter/rangedBefore)
 	}
 	newStats[stats.MeleeHaste] = 0
 	// Spell haste likewise is the cast speed multiplier's, which updateCastSpeed reads alone.
@@ -288,6 +293,15 @@ func (swap *ItemSwap) swapItems(sim *Simulation, slots []proto.ItemSlot, reset b
 
 func itemAttackSpeed(item Item) float64 {
 	return (1 + item.Stats[stats.MeleeHaste]/100) * (1 + item.Enchant.Stats[stats.MeleeHaste]/100)
+}
+
+// itemRangedAttackSpeed is itemAttackSpeed without a melee-only enchant's haste, as applyEquipment.
+func itemRangedAttackSpeed(item Item) float64 {
+	speed := 1 + item.Stats[stats.MeleeHaste]/100
+	if !meleeOnlyHasteEnchants[item.Enchant.EffectID] {
+		speed *= 1 + item.Enchant.Stats[stats.MeleeHaste]/100
+	}
+	return speed
 }
 
 func itemCastSpeed(item Item) float64 {

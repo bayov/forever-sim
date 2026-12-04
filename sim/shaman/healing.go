@@ -2,7 +2,6 @@ package shaman
 
 import (
 	"fmt"
-	"math"
 	"time"
 
 	"github.com/wowsims/classic/sim/core"
@@ -113,8 +112,9 @@ const (
 	RiptideChainHealBonus  = 0.25
 	RiptideTicks           = 5
 
-	// The development notes' Riptide (post 9, 2026-11-02; client 1.60.1.70753 unchanged).
-	RiptideNotesManaScale = 0.6
+	// The development notes' Riptide (post 9, 2026-11-02; client 1.60.1.70753 unchanged). Client
+	// 1.60.1.70790 carries it: 150 / 180 / 230 mana (SpellPower 304804, 310863, 310864), close to
+	// but not exactly 60% of the old 245 / 300 / 385 (147 / 180 / 231); riptideForeverManaCost.
 	RiptideNotesCooldown  = 12 * time.Second
 	riptideClientCooldown = 6 * time.Second
 )
@@ -125,13 +125,16 @@ func (shaman *Shaman) riptideNotes() bool {
 	return shaman.Env != nil && shaman.Env.IsForever()
 }
 
-// RiptideManaCost is a rank's mana: the notes' 60% of the client's under Forever, rounded.
+// riptideForeverManaCost is each rank's mana in client 1.60.1.70790 and later.
+var riptideForeverManaCost = [...]float64{0, 150, 180, 230}
+
+// RiptideManaCost is a rank's mana: client 70790's under Forever (the notes' 40% less), the old
+// client's otherwise.
 func (shaman *Shaman) RiptideManaCost(rank int) float64 {
-	cost := RiptideRanks[rank].manaCost
 	if shaman.riptideNotes() {
-		cost = math.Round(cost * RiptideNotesManaScale)
+		return riptideForeverManaCost[rank]
 	}
-	return cost
+	return RiptideRanks[rank].manaCost
 }
 
 func riptideRankIDs() []int32 {

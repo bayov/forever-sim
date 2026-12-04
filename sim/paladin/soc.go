@@ -89,7 +89,8 @@ func (paladin *Paladin) registerSealOfCommand() {
 			BonusCritRating: paladin.holyPowerCrit(),
 			// Two-Handed Weapon Specialization: the Holy school under Forever, this multiplier in Era
 			// (talents.go, getWeaponSpecializationModifier).
-			DamageMultiplier: paladin.getWeaponSpecializationModifier() * improvedSeals,
+			DamageMultiplier: paladin.getWeaponSpecializationModifier() * improvedSeals *
+				core.TernaryFloat64(paladin.Env.IsForever() && paladin.Ranged().ID == LibramOfLaw, 1.04, 1),
 			ThreatMultiplier: 1,
 			BonusCoefficient: 0.429,
 			DownrankLevel:    int(rank.level),

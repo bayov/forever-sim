@@ -56,6 +56,9 @@ func applyCampBuffs(character *Character, raidBuffs *proto.RaidBuffs, individual
 	}
 	if camp.ManaWell && individualBuffs.BlessingOfWisdom == proto.TristateEffect_TristateEffectMissing {
 		campStatsAura(character, "Mana Well", 1230587, stats.Stats{stats.MP5: 29})
+		// Boosted Mana Regeneration is a periodic energize (aura 24, 29 every 5 s), like Blessing of
+		// Wisdom, so Innervate leaves it unscaled (EV-0114, client 1.60.1.71091).
+		character.PseudoStats.EnergizeMP5 += 29
 	}
 	if camp.EnchantedLute && raidBuffs.GiftOfTheWild == proto.TristateEffect_TristateEffectMissing {
 		campStatsAura(character, "Enchanted Lute", 1230653, stats.Stats{

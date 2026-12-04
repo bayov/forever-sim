@@ -283,16 +283,16 @@ func TestOrcShamanAncestralHealing(t *testing.T) {
 }
 
 // TestOrcShamanRiptide: the development notes' rank 3 (post 9, 2026-11-02) heals nothing at
-// once, then 161 + 10% of healing power every 3 sec for 15 sec with Purification's 10%, for 231
-// mana (the client's 385, 40% less). Chain Heal at us while it's up heals 25% more. The client's
+// once, then 161 + 10% of healing power every 3 sec for 15 sec with Purification's 10%, for 230
+// mana (client 70790; 385 before). Chain Heal at us while it's up heals 25% more. The client's
 // Riptide healed 799 to 883 at once on top.
 func TestOrcShamanRiptide(t *testing.T) {
 	sim, enh := healSim(t, 60, restoRiptidePurif, 100, 0)
 	if enh.Riptide == nil || enh.Riptide != enh.RiptideRanks[3] {
 		t.Fatal("no Riptide rank 3 with the talent at 60")
 	}
-	if got := enh.Riptide.Cost.GetCurrentCost(); math.Abs(got-231) > 0.01 {
-		t.Errorf("Riptide rank 3 costs %.1f, want 231", got)
+	if got := enh.Riptide.Cost.GetCurrentCost(); math.Abs(got-230) > 0.01 {
+		t.Errorf("Riptide rank 3 costs %.1f, want 230", got)
 	}
 	if got := enh.Riptide.BonusCoefficient; got != 0 {
 		t.Errorf("Riptide rank 3 has a direct coefficient %.3f, want none", got)
@@ -339,7 +339,7 @@ func TestOrcShamanRiptide(t *testing.T) {
 
 // TestOrcShamanRiptideRanks: a level 60 with the talent knows all three ranks, which share the
 // notes' 12 sec cooldown, and one of our Riptides on a target replaces another rank's. Rank 1,
-// learned at 40, costs 147 (245, 40% less) and keeps 85% of its tick coefficient at 60
+// learned at 40, costs 150 (client 70790; 245 before) and keeps 85% of its tick coefficient at 60
 // (sim/core's downranking: 5% a level past 40 + 17). A level 50 knows ranks 1 and 2, and a level
 // 40 rank 1.
 func TestOrcShamanRiptideRanks(t *testing.T) {
@@ -365,8 +365,8 @@ func TestOrcShamanRiptideRanks(t *testing.T) {
 
 	sim, enh := healSim(t, 60, restoRiptidePurif, 100, 0)
 	r1, r3 := enh.RiptideRanks[1], enh.RiptideRanks[3]
-	if got := r1.Cost.GetCurrentCost(); math.Abs(got-147) > 0.01 {
-		t.Errorf("Riptide rank 1 costs %.1f, want 147", got)
+	if got := r1.Cost.GetCurrentCost(); math.Abs(got-150) > 0.01 {
+		t.Errorf("Riptide rank 1 costs %.1f, want 150", got)
 	}
 	if got := r1.Hot(&enh.Unit).BonusCoefficient; math.Abs(got-0.1*0.85) > 1e-9 {
 		t.Errorf("Riptide rank 1's tick coefficient at 60 is %.4f, want %.4f", got, 0.1*0.85)

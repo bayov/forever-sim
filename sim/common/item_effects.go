@@ -565,6 +565,11 @@ func init() {
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				for _, aoeTarget := range sim.Encounter.ActiveTargetUnits {
+					// A raid boss is stun immune under Forever (EV-0088, as the explosives' stuns in
+					// consumes.go): the stun misses it, so it keeps its dodge, parry and block.
+					if aoeTarget.StunImmune && sim.IsForever() {
+						continue
+					}
 					mightOfShahramAuras.Get(aoeTarget).Activate(sim)
 				}
 			},
@@ -1579,6 +1584,7 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=14531/frightskull-shaft
 	// Chance on hit: Deals 8 Shadow damage every 2 sec for 30 sec and lowers their Strength for the duration of the disease.
+	// (Classic's tooltip; Forever's below.)
 	// The Classic rate is a guess. Under Forever it is 3.9 PPM: our Nov 13 log has the disease
 	// on 21.8% of landed white swings (190/873) and 22.8% of Stormstrikes (61/268), with the
 	// 3.4 sec shaft. The client has no rate (ProcChance 101, no PPM row).
@@ -1586,9 +1592,15 @@ func init() {
 		// Under Forever the client's disease deals 15 every 2 sec for 14 sec (wago 1.60.1.70425:
 		// SpellEffect base 15, SpellDuration 305). Our Nov 13 log fits it: ticks of 15 (14 on
 		// dungeon mobs), and the next tick comes 2 sec after each refresh.
+		// The client's second effect (aura 99) lowers the target's attack power by 92 under Forever
+		// (1.60.1.70938); Classic's lowers Strength by 50.
+		weakStat, weakBy := stats.Strength, 50.0
 		tickDamage, numTicks := 8.0, int32(15)
 		if character.Env.IsForever() {
 			tickDamage, numTicks = 15, 7
+		}
+		if character.Env.IsForever() {
+			weakStat, weakBy = stats.AttackPower, 92
 		}
 		return character.RegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 18633},
@@ -1603,10 +1615,10 @@ func init() {
 				Aura: core.Aura{
 					Label: "Weakening Disease",
 					OnGain: func(aura *core.Aura, sim *core.Simulation) {
-						aura.Unit.AddStatDynamic(sim, stats.Strength, -50)
+						aura.Unit.AddStatDynamic(sim, weakStat, -weakBy)
 					},
 					OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-						aura.Unit.AddStatDynamic(sim, stats.Strength, 50)
+						aura.Unit.AddStatDynamic(sim, weakStat, weakBy)
 					},
 				},
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {

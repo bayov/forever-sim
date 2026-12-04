@@ -111,7 +111,9 @@ func (paladin *Paladin) registerOathOfLight() {
 		return target.RegisterAura(core.Aura{
 			Label:    "Oath of Light-" + paladin.Label,
 			ActionID: core.ActionID{SpellID: 1328548},
-			Duration: time.Minute * 5,
+			// 60 min since Blizzard's November 25 hotfix ("Oath of Light duration increased to 60
+			// minutes"), server side: client 71139 still reads 5 min.
+			Duration: core.TernaryDuration(paladin.Env.IsForever(), time.Minute*60, time.Minute*5),
 		})
 	})
 

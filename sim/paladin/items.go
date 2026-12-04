@@ -16,7 +16,9 @@ const (
 
 	// Forever's level 60 librams (client 1.60.1.70338). Libram of Law (spell 1291086) is a 4%
 	// damage modifier whose spell mask holds Judgement of Righteousness (and Judgement of Fury)
-	// but not Judgement of Command, though its tooltip says "your Judgement ability". Libram of
+	// but not Judgement of Command, though its tooltip says "your Judgement ability". Blizzard's
+	// November 25 hotfix ("Fixed a bug causing Libram of Law to not affect Judgement of Command")
+	// makes it raise Judgement of Command too, server side (soc.go); client 71139 keeps the old mask. Libram of
 	// Infusion (spell 1306429) is 6% crit on Holy Shock.
 	LibramOfLaw      = 272435
 	LibramOfInfusion = 279248

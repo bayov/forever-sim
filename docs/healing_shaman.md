@@ -24,8 +24,8 @@ for the healing talents are done again here against `sim/shaman/healing.go` and 
 ## What changed
 
 1. **Riptide is the development notes' (round 70753)**: no instant heal, ticks only; a 12 sec cooldown (6 in
-   the client); 40% less mana, 147 / 180 / 231 for ranks 1 / 2 / 3 (the client's 245 / 300 / 385 × 0.6, the
-   notes' "about 40%", rounded to whole mana as SpellPower's ManaCost is). The ticks, their 0.1 coefficient and
+   the client); 40% less mana, 150 / 180 / 230 for ranks 1 / 2 / 3 (client 70790 carries them; the old 245 / 300 / 385
+   × 0.6 would round to 147 / 180 / 231). The ticks, their 0.1 coefficient and
    the Chain Heal bonus are the client's. Its Expected Healing (item 3) is now the whole heal over time.
 2. **Riptide has three ranks** (was one). The talent teaches rank 1 (408521) at 40, and the Restoration
    trainer line has rank 2 (1239242) at 50 and rank 3 (1239243) at 60 (SkillLineAbility 53198 and 53199). The
@@ -77,7 +77,7 @@ The tests (below) cover each change: the old code fails each of them.
 | | heal, growth, variance | 480 + 3.7 to 48; 612 + 4.2 to 58; 841 + 4.9 to 68; 10% | **none under Forever** (the notes); the client's table is kept outside it | SpellEffect eff 0; notes post 9 |
 | | ticks | every 3 sec for 15 sec: 89, 115, 161 (+3.7 a level past 60) | 5 ticks of the same | SpellEffect eff 1 (aura 8), SpellDuration |
 | | coefficients | 0.214 heal, 0.1 a tick | 0.1 a tick, times sim/core's downranking (rank 1 keeps 85% at 60) | |
-| | cost | 245, 300, 385 | **147, 180, 231** (the notes' 40% less) | SpellPower; notes post 9 |
+| | cost | 245, 300, 385 | **150, 180, 230** (client 70790; the notes' 40% less, rounded by Blizzard) | SpellPower; notes post 9 |
 | | cooldown, GCD | 6 sec category 1228 (all ranks), 1.5 sec GCD | **12 sec** (the notes), one timer; 1.5 sec GCD | SpellCooldowns, SpellCategories; notes post 9 |
 | | Chain Heal bonus | 25%, a dummy effect (aura 4): "the effectiveness of your Chain Heal casts directly on that target" | 25% on the whole chain when its first target has our Riptide (a call below) | SpellEffect eff 2, tooltip |
 | Healing Stream Totem 1-5 | levels, cost, heal | 20-60, 40-80 mana, 5/6/7/9/11 every 2 sec, 0.022 coefficient, 5 min | same (`water_totems.go`) | 5394-10463, 5672-10461 |
@@ -116,7 +116,7 @@ never read: it read 408521 alone.
 ### Not changed, and why
 
 - **Notes-only values** (standards 37; client 1.60.1.70753 and 70755 unchanged, no server hotfix): Riptide's
-  missing instant heal, its 12 sec cooldown and its 147 / 180 / 231 mana. All under `Env.IsForever()`
+  missing instant heal, its 12 sec cooldown and its 150 / 180 / 230 mana (client 70790). All under `Env.IsForever()`
   (`riptideNotes`); listed in `orchestration/round_70753/shaman.md` as well. The next hotfix check or the
   launch logs settle them.
 - **Healing Wave below level 20.** Classic's servers cut the coefficient of a spell learned below 20; no
@@ -293,8 +293,8 @@ run against the old code, or with the mechanic taken out, and fail):
 
 ## Calls for the user
 
-1. **The notes' Riptide** (standards 37). Default: modelled under Forever (no instant heal, 12 sec, 147 / 180 /
-   231 mana). The client's instead: about +0.07 raid healer mean carry and +0.035 tank healer (H2's tank APL).
+1. **The notes' Riptide** (standards 37). Default: modelled under Forever (no instant heal, 12 sec, 150 / 180 /
+   230 mana, client 70790). The client's instead: about +0.07 raid healer mean carry and +0.035 tank healer (H2's tank APL).
 2. **Riptide's Chain Heal bonus on the whole chain.** The client's effect is a dummy, and the tooltip's "your
    Chain Heal casts directly on that target" says which casts, not which jumps. Default: the whole chain of a
    Chain Heal cast at a target with our Riptide. The first

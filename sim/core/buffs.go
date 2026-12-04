@@ -2320,9 +2320,10 @@ func windfuryTotemRollsOnForever(spell *Spell) bool {
 // the auras of Rallying Cry of the Dragonslayer (22888, Onyxia's and Nefarian's heads), Warchief's
 // Blessing (16609), Songflower Serenade (15366), Fengus' Ferocity (22817), Mol'dar's Moxie (22818),
 // Slip'kik's Savvy (22820) and every Sayge's Dark Fortune (23735 to 23738, 23766 to 23769) read
-// "No effect while in a raid instance". Spirit of Zandalar (24425) has no such text, but it is cut on
-// the user's ruling that no world buff works in a raid (2026-11-25).
-// No spell attribute or zone flag marks them, so the encounter says where the fight is: a leveling
+// "No effect while in a raid instance". Since client 1.60.1.71139 every one of them, Spirit of
+// Zandalar (24425) included though its tooltip lacks the text, carries SpellMisc Attributes_6 0x800
+// (not in raid instances), as does Warchief's Blessing's NPC variant (460939) and Battle Shout 25101.
+// The sim has no zone to test that flag against, so the encounter says where the fight is: a leveling
 // session, an outdoor fight (outdoor_terrain), a PvP fight or one marked outside_raid is outside a
 // raid instance, and every other fight is a raid boss. Other rulesets have no such rule.
 func (env *Environment) ForeverRaidInstance() bool {

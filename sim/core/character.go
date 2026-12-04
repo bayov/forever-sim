@@ -124,9 +124,10 @@ type Character struct {
 	// This character's index within its party [0-4].
 	PartyIndex int
 
-	defensiveTrinketCD *Timer
-	offensiveTrinketCD *Timer
-	conjuredCD         *Timer
+	defensiveTrinketCD  *Timer
+	offensiveTrinketCD  *Timer
+	conjuredCD          *Timer
+	replenishCategoryCD *Timer
 	// Used by Automatic Crowd Pummeler and Druid's Catnip
 	fiftyPercentHasteBuffCD *Timer
 	// Used by Rapid Fire and Juju Flurry for some strange reason
@@ -869,6 +870,14 @@ func (character *Character) GetOffensiveTrinketCD() *Timer {
 }
 func (character *Character) GetConjuredCD() *Timer {
 	return character.GetOrInitTimer(&character.conjuredCD)
+}
+
+// GetReplenishCategoryCD is spell category 30's timer: a 60 s cooldown that Replenish Mana (the
+// mana gems and Robe of the Archmage), Demonic Rune and the Healthstones share (client
+// 1.60.1.71037 SpellCategories and SpellCooldowns). The gems' and runes' own 2 min item category is
+// the conjured timer.
+func (character *Character) GetReplenishCategoryCD() *Timer {
+	return character.GetOrInitTimer(&character.replenishCategoryCD)
 }
 func (character *Character) GetAttackSpeedBuffCD() *Timer {
 	return character.GetOrInitTimer(&character.attackSpeedBuffCD)
