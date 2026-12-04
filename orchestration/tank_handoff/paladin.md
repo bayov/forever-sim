@@ -119,3 +119,26 @@ rotopt ... -tank <w> -iters 3000 -eval -talents <t> -race <Human|Dwarf|Undead>  
 
 A talent search takes about 7 minutes a round on a loaded 4-core machine, so give background runs the 2-hour
 limit.
+
+## Max survival 1722 -> 1660 in the Dec 1 hotfix re-sim (checked 2026-12-04)
+
+Not a sim bug, and not the hotfix: the "before" number was off. The report's 1722 (mean of the six scored bosses,
+Undead) came from the tank pack committed in 4f9d0c88 (mechanics sweep), whose run.json names sim commit 7fb89fcb.
+That commit isn't in the repo's history, and its rows don't reproduce from 4f9d0c88 or from any later tree: the pack
+gives every tank about 70 to 120 more Defense, about 450 more armor and different health (this preset: Def 463,
+9816 armor, 15.9% parry, 17.9% block, 8291 health) than the unchanged requests make (Def 382, 9391 armor, 12.7%
+parry, 7.7% block, 9071 health before the hotfix). The Nov 27 pack (66ef8a70) agrees with the requests. That inflated
+baseline flattered the Paladin most (Magmadar 3071 against 2034 rebuilt), so the drop against it reads as a loss.
+
+Matched seeds (`tankbench -encounter <boss> -iters 1000`, the request's seed, six scored bosses, mean):
+
+| Max survival preset | Before hotfix (4f9d0c88 tree) | After (HEAD) |
+|---|---|---|
+| Paladin: score / SafeDPS / healing needed / health | 708 / 1668 / 317 / 9071 | 1660 / 1682 / 208 / 12106 |
+| Warrior | 999 / 1727 / 281 / 9869 | 1890 / 1748 / 187 / 13049 |
+| Bear | 856 / 1903 / 364 / 11511 | 2039 / 1903 / 226 / 14987 |
+
+The death floor is 0% on both sides. Gear, talents and rotation are the same request on both sides (unchanged since
+Nov 27). With 15 health per Stamina, the Paladin gains as much as the other tanks (+952), and the post-hotfix pack
+(e77925a2c, sim b3e9012b) reproduces bit for bit. The Changes line comparing against the Dec 3 pack misstates every
+tank's move, not just this one.
