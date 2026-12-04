@@ -2136,7 +2136,6 @@
         "name": "Chained Essence of Eranikus",
         "dps": 871.68,
         "loss": 0,
-        "bis": true,
         "conditional": [
           {
             "label": "vs Trolls",
@@ -2173,7 +2172,8 @@
           "rank": 10,
           "loss": 9.91
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it · pick since 2026-12-04 in place of Chained Essence of Eranikus: on the report's request +3.9 at 180 sec (20,000 iterations, seeds 1 and 1000003, same seeds, one trinket swapped; fairness-20261203-2)",
+        "bis": true
       },
       {
         "id": 280065,
