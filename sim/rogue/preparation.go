@@ -54,11 +54,13 @@ func (rogue *Rogue) registerPreparationCD() {
 
 // Forever's Preparation "finishes the cooldown on your other Rogue abilities", like Classic's,
 // which reset every rogue spell with a cooldown, Adrenaline Rush and Blade Flurry included. The
-// client spell (14185) is a dummy effect, so the list is the tooltip's.
+// client spell (14185) is a dummy effect, so the list is the tooltip's. Shank is on it since
+// Blizzard's December 3 hotfixes (t/2403040): "Fixed an issue where Shank's cooldowns was not
+// properly reset by Preparation."
 func (rogue *Rogue) preparationSpells() []*core.Spell {
 	return core.FilterSlice([]*core.Spell{
 		rogue.AdrenalineRush, rogue.BladeFlurry, rogue.ColdBlood, rogue.Evasion, rogue.GhostlyStrike,
-		rogue.Premeditation, rogue.Shadowstep, rogue.Vanish,
+		rogue.Premeditation, rogue.Shadowstep, rogue.Shank, rogue.Vanish,
 	}, func(spell *core.Spell) bool {
 		return spell != nil
 	})
