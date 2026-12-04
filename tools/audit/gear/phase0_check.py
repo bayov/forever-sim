@@ -136,13 +136,30 @@ def main():
     def line(spec):
         return gold_line(specs.get(spec) or {}, a.max_gpd, a.max_gold_per_pct)
 
+    classes = {}
+
+    def class_of(spec):
+        # The class of a spec, as the content check's owned field has it ("shaman"), from its request (bis_phase0.sh)
+        if spec not in classes:
+            row = specs.get(spec) or {}
+            rp = row.get('reqFile') or f"tools/dps_report/req/{row.get('req')}.json"
+            try:
+                cls = load(rp)['raid']['parties'][0]['players'][0]['class']
+                classes[spec] = cls.removeprefix('Class').lower()
+            except (OSError, KeyError, IndexError):
+                classes[spec] = None
+        return classes[spec]
+
     def item_ok(where, iid, faction, spec):
         c = content.get(str(iid))
         if c is None:
             return flag(f'{where}: item {iid} is not in phase0_content.json')
-        if c.get('avail') in ('out', 'infeasible'):
+        # An item one of our characters of the class already holds is open on that class's lists, whatever its
+        # avail or price (user, 2026-12-02; owned_items.py writes the field, bis_phase0.sh reads it)
+        owned = class_of(spec) in (c.get('owned') or {})
+        if c.get('avail') in ('out', 'infeasible') and not owned:
             flag(f"{where}: {c.get('name')} ({iid}) is {c['avail']}: {c.get('note', '')}")
-        if gpd(c, spec) > line(spec):
+        if gpd(c, spec) > line(spec) and not owned:
             flag(f"{where}: {c.get('name')} ({iid}) costs {gpd(c, spec)}g per {unit_of(specs.get(spec) or {})}, "
                  f"over the {line(spec):g}g line")
         if faction and c.get('faction') and c['faction'] != faction:
