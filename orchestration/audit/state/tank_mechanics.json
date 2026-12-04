@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-02T18:58:00Z",
- "pass": 40,
- "result": "findings",
+ "last_pass_at": "2026-12-03T13:00:00Z",
+ "pass": 41,
+ "result": "quiet",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z",
+ "checked_at": "2026-12-04T00:48:18Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -23,5 +23,5 @@
    "date": "2026-12-01T21:58:48Z"
   }
  },
- "note": "Pass 40: Dec 1 hotfix (post 17) read; tank lines checked against 08ddfa19d. New finding 20261202-1 (Greater Fortitude inert beside Phalanx). Eureka! scope item stays open."
+ "note": "Pass 41: Genesis on Hurricane/Tranquility (push 114405) and Chain Lightning spending Clearcasting (Nov 25 hotfix) reach no tank request. Quiet."
 }

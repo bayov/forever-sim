@@ -2,6 +2,22 @@
 
 ## Open
 
+### healer_fairness-20261203-1: the page's healer ranking predates the Dec 1 hotfixes (15 health per Stamina), which reorder both roles
+- severity: medium (the page shows the wrong order: tank shaman first, now fourth; raid paladin second, now last)
+- affects: `ui/dps_report/data/heal_builds.json` (regenerated 4f9d0c887, 2026-12-03 04:17, before 5a5032f09 merged 08ddfa19d at 17:29)
+- found: 2026-12-03, master 39c0f8df0
+- evidence: 08ddfa19d (Stamina gives 15 health above 20, players only; +25% healing potions) raises every target's health, so
+  carry grows unevenly. Bench (seed 101, 1,000 it, `screen.sh`, `ref/healer_fairness/bench_39c0f8d.tsv` against
+  `bench_1a6cd9c.tsv`): tank Disc 1.202 -> 1.341, Holy 1.166 -> 1.314, druid 1.156 -> 1.311, shaman 1.168 -> 1.299, paladin
+  1.066 -> 1.232; raid Holy 1.440 -> 1.838, druid 1.340 -> 1.726, shaman 1.341 -> 1.720, paladin 1.343 -> 1.667. The tank row on
+  a healbench built at 5a5032f09^1 is pass 38's in every cell (`ref/healer_fairness/tank_pre08ddfa1.tsv`), so the hotfix merge is
+  the whole shift (Genesis on Tranquility, Fengus' Ferocity, Chastise and the shaman Clearcasting change reach no healer
+  request). The page's ranks: tank shaman 1, Disc 2, Holy 3, druid 4, paladin 5; raid Holy 1, paladin 2, druid 3, shaman 4.
+  Sure of the measured order changes for paladin raid (0.053 behind the shaman) and tank shaman (0.012 behind the druid,
+  near noise); tank Holy / druid / shaman stay within 0.015.
+- proposed fix: regenerate the healer part of the DPS Report on master (regenerate-dps-report) and deploy.
+- needs: orchestrator fix
+
 ### healer_fairness-20261124-1: the raid role's filler is the DPS report's Frost mage, so its move to Phase 0 gear cut every raid healer's carry 1-3%, unevenly, and put the shaman last
 - severity: high (raid shaman 1.390 -> 1.344, second-to-last to last; raid druid 1.385 -> 1.372, last to third)
 - affects: every raid healer preset in healbench's raid role (`tools/healbench/req/*_raid.json`); the tank role has no fillers

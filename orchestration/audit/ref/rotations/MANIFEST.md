@@ -1,7 +1,8 @@
 # Rotation audit: reference files
 
-- `baseline_1a6cd9c_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
-  1a6cd9c6e (pass 89), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/1a6cd9c6e03c/wowsimcli`). Moves since
+- `baseline_39c0f8d_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
+  39c0f8df0 (pass 91), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/39c0f8df0fc5/wowsimcli`). Moves since
+  3154d8c are sim changes (Fengus' Ferocity +115 SP, Dec 1 hotfixes, Blackhand's Breadth, Grimstitch 5P): see reports/rotations.md.
   9c69e1c are sim changes (Balance rework 114344, haste rules, Windfury Totem rolls, poisons, Decimation, item procs): see reports/rotations.md.
 
 ## Not committed (kept locally, re-create as needed)

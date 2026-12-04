@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-03T06:51:54Z",
- "pass": 90,
+ "last_pass_at": "2026-12-03T18:57:59Z",
+ "pass": 91,
  "result": "quiet",
- "note": "3123c65ce..a80418a23: no APL logic or sim .go changed; hunter Phase 0 gear reqs only, trinkets unchanged.",
+ "note": "3154d8c4e..39c0f8df0: no APL logic changed; sim changes (Fengus SP, Dec 1 hotfixes, Blackhand, Grimstitch 5P, CL/Chastise/FoF) reach no rotation line; baseline refreshed.",
  "client_build": "1.60.1.71139",
- "baseline": "baseline_1a6cd9c_3000it_seed424242.tsv",
- "checked_at": "2026-12-03T12:44:57Z"
+ "baseline": "baseline_39c0f8d_3000it_seed424242.tsv",
+ "checked_at": "2026-12-04T00:48:18Z"
 }

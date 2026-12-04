@@ -1,9 +1,4 @@
-# Consumables pass 123, master a80418a23c
+# Consumables pass 124 (master 39c0f8df0f)
 
-Result: quiet, 0 new findings. Open findings (20261202-1, 20261125-1/-2, 20261110-1) still stand; none fixed on master.
-
-Moved since 3123c65ce (7 files):
-- ui/enhancement_shaman/presets.ts: comments only (Windfury Weapon no longer rolls Windfury Totem). Note in the comment: the Imp GW hit-1 choice was not redone after the totem rule change; that is a gear/rotation matter, not a consumable one.
-- Hunter Phase 0 gear sets (bm, mm, lw and faction copies): enchant swaps 2543 to 1508 (Lesser Arcanum of Voracity, +8 Agi, client ok), 34 to 2646 (2H Weapon Agility +25, client ok), 1887 to 911 (Minor Speed). None is tagged out in phase0_enchants.json. Item picks belong to the gear pass.
-
-scan.sh: banned section lists only pre-existing Phase 0 caster sets (2544, Revelation on balance/ele; gear pass owns legality). Counts as before (minor-armor effects 3, known). Wago latest: 1.60.1.71139, no new build. No class branch ahead of master.
+Moved: item_effects.go (Blackhand's Breadth always lands), crafted.go (Stormshroud comment), buffs.go (Fengus' Ferocity +115 spell power under Forever, matches foreverchanges 71091 note), consumes.go (healing potions x1.25, push 114504; mana potions and elixirs untouched), assumptions_def.py (src text), enhancement presets.ts (comment only).
+No consumable, enchant or buff value in a preset changed. Client 1.60.1.71139 still latest. scan.sh banned hits are the Phase 0 gear sets (gear pass owns). Open findings unchanged: 20261202-1, 20261125-2, 20261125-1, 20261110-1.

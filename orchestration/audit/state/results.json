@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-03T01:30:00Z",
- "pass": 118,
+ "last_pass_at": "2026-12-03T13:30:00Z",
+ "pass": 119,
  "result": "findings",
- "note": "pass 118: report re-sim landed, 68 of 68 within 1.1 of the run; new low finding: 4 Enhancement requests miss the Phase 0 ring/boot rerank (+6.1).",
+ "note": "pass 119: master 39c0f8df0 vs published: 46 of 68 moved >0.5 (rogue/paladin/warlock/priest +3..+6, up to +0.74%), explained by Fengus Ferocity +115 SP (fca2024a8) and Grimstitch 5P Death Mark (33f88f99b); paired old/new binary checked on 5 builds. Enhancement ring/boot finding still open. Drift and unread-fields not rerun.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z",
+ "checked_at": "2026-12-04T00:48:18Z",
  "baseline": "a80418a23c"
 }

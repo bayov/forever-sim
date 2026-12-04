@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-03T06:57:54Z",
- "pass": 71,
+ "last_pass_at": "2026-12-03T19:13:51Z",
+ "pass": 72,
  "result": "findings",
- "baseline": "a80418a23c1a32358a1e169c9bdf79d8fcf152c3",
+ "baseline": "39c0f8df0fc5663f30d150b373eea49ff2af0691",
  "client_build": "1.60.1.71139",
- "baseline_note": "a80418a23: 1a6cd9c6e sweep with the 8 hunter BM/MM/LW requests re-swept after their re-rank (sim/ unchanged); report re-simmed (4f9d0c887)",
- "note": "Master a80418a23: report re-simmed, all within 1.1 of published; hunter re-rank +20 to +26, no other list re-ranked after the Dec 1-2 batch (fairness-20261203-1); fairness-20261201-1 resolved.",
- "checked_at": "2026-12-03T12:44:57Z"
+ "baseline_note": "39c0f8df0: full 5k race sweep after the Dec 1 hotfixes and the Nov 22-28 Forever updates; report not re-simmed",
+ "note": "Master 39c0f8df0: Undead +3 to +6 from 15 health a Stamina (fairness-20261203-3, Undead best for 8 specs); Blackhand's Breadth re-pick +3 to +6 on Survival, Feral, rogues (fairness-20261203-2).",
+ "checked_at": "2026-12-04T00:48:18Z"
 }

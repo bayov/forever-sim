@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-02T19:18:41Z",
- "pass": 38,
+ "last_pass_at": "2026-12-03T18:59:23Z",
+ "pass": 39,
  "result": "quiet",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.70959",
- "note": "Every baseline row moved down; bisected to four sourced rules/rulings (4ded70d27 Suppress Caster Procs on Iceblade/Warblade, b8a4afd7e Revelation totems, 98574786e one elixir per stat, e90ebb4b8 Templar Bulwark no Crusader Wrath). No rotation change. Two user-call findings open. Windfury timing item not done.",
- "checked_at": "2026-12-03T12:44:57Z"
+ "note": "Every baseline row moved up (healing needed -94 to -219 per scoring mean); all of it at 5a5032f09 (Dec 1 hotfix: 15 health per Stamina), TPS +8 to +17 only on Undead/Tauren requests via health-scaled racials. No rotation change. Two user-call findings open. Windfury timing item not done.",
+ "checked_at": "2026-12-04T00:48:18Z"
 }

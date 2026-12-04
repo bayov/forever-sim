@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3154d8c4e05da1aeae40c4017da8995b4bba3519"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-02T19:22:16Z",
- "pass": 34,
+ "last_pass_at": "2026-12-03T19:14:05Z",
+ "pass": 35,
  "result": "findings",
- "note": "42 of 63 rows moved: all 35 tank-role rows by 98574786e (bench tank loses Greater Fortitude HP), shaman raid mixed-sign. Ref rewritten.",
+ "note": "63 of 63 rows up (mean +0.247) from 15 health a Stamina point (08ddfa19d). Ref rewritten.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T12:44:57Z"
+ "checked_at": "2026-12-04T00:48:18Z"
 }
