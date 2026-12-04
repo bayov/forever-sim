@@ -20,7 +20,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: the rule is only in the `bis_phase0.sh` header comment ("user, 2026-12-02", `owned` field in `phase0_content.json`). `grep -in owned orchestration/standards.md` finds nothing. phase0_check.py prints both picks as gold-line and infeasible breaks. Items are within the ruling, and the list's note says "owned Dec 2".
 - proposed fix: add the ruling to standards 43, and teach phase0_check.py to skip picks whose content entry has `owned` for the build's class.
 - needs: orchestrator fix
-- resolved in part: 2026-12-04, 81efb0692. phase0_check.py skips the infeasible and gold-line flags on a pick whose content entry is `owned` by the list's class (the Enhancement Bloodmail Boots and Don Julio's Band flags are gone). The ruling itself is still only in the bis_phase0.sh header: the orchestrator records it in standards 43 with the user's words.
+- resolved: 2026-12-04, 81efb0692. phase0_check.py skips the infeasible and gold-line flags on a pick whose content entry is `owned` by the list's class (the Enhancement Bloodmail Boots and Don Julio's Band flags are gone). The ruling is in standards 43.
 
 ### gear-20261202-1: 4 Enhancement requests wear the pre-Dec 2 gear set
 - severity: low (two slots, feet and one ring; size not measured)
