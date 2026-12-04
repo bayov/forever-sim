@@ -1177,7 +1177,10 @@ export const EPPresets = [EPLevel30Leveling, ...EPLevelingGearPlan, ...EPLevelin
 // at 41 and 42, Maelstrom Weapon at 43 to 47, Rage of the Farseer at 48, Anticipation 3 at 49
 // to 51, Flurry 5/5 at 52 to 54 and Convection 5 at 55 to 59. The rotations are the audit's
 // "Audited 10" and so on, with the rotation search's "Searched 1", "Searched 20" and so on at 1
-// to 4, 20 to 26 and 40 to 46, where they were faster. All of them on Rockbiter Weapon.
+// to 4, 20 to 26 and 40, where they were faster. Since the December 1, 2026 hotfix (+20% damage
+// from outdoor mobs) 27 to 35 play the rotation searches' "Hotfix" and "Hotfix2" rotations
+// (Windfury Weapon from 30), 42 to 46 too (Flametongue Weapon), and 4 to 8 "Hotfix2 4" to
+// "Hotfix2 8"; the rest are on Rockbiter Weapon.
 export const DefaultLevelingPlan = LevelingPlanSettings.create({
 	// From level 1, with no talents before 10.
 	fromLevel: 1,
@@ -1214,11 +1217,15 @@ export const LevelingRouteOrcShaman = LevelingRoute.fromJson(LevelingRouteJSON);
 // The Leveling mode with the plan above. The plan levels alone without the Settings tab's buffs,
 // so we leave those as they are. The fight's duration and target are the Level 30 encounter's,
 // and they only count when we go back to the DPS mode.
+//
+// Mobs a level below us: since the December 1, 2026 hotfix (+20% damage from outdoor mobs) that
+// is about half an hour faster over 10 to 60 than mobs of our level, with far fewer deaths
+// (docs/leveling_plan.md, The enhancement shaman's plan).
 export const EncounterLevelingPlan = PresetUtils.makePresetEncounter(
 	'Leveling',
 	Encounter.create({
 		...EncounterLevel30.encounter,
-		leveling: LevelingOptions.create({ plan: true }),
+		leveling: LevelingOptions.create({ plan: true, mobLevelOffset: -1 }),
 	}),
 	{ group: 'Leveling' },
 );
@@ -1234,7 +1241,8 @@ export const PresetBuildLeveling1to60 = PresetUtils.makePresetBuild('Leveling 1-
 // The same plan in a one-hander and a shield from level 1, kept for future reference. It's slower
 // than the regular plan at nearly every level (docs/leveling_plan.md, One-hand + shield). Its
 // route and training are searched for the shield. Its rotations are the regular plan's, with the
-// rotation search's Flametongue Weapon ones at 30 to 37 and 40 to 46.
+// rotation search's Flametongue Weapon ones at 30 to 37 and 40 to 41, and the December 1 hotfix
+// search's ("Hotfix 42" to "Hotfix 46") at 42 to 46.
 export const DefaultLevelingPlanShield = LevelingPlanSettings.create({
 	...DefaultLevelingPlan,
 	builds: [LevelingTalentBuild.create({ level: 10, picks: LevelingPlanShieldJSON.route.map(pick => LevelingTalentPick.fromJson(pick as any)) })],

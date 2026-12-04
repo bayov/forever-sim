@@ -11,6 +11,17 @@ Numbers here are XP an hour (the plan's score) at 4000 sessions on seeds 1 and 1
 2000 on seed 1 for the screens, against the searched plan's rotation at the level.
 `docs/leveling_plan.md` (The audit) has what we kept.
 
+### Hotfix round, 2026-12-03 (the December 1 hotfix: +20% outdoor mob damage, 15 health a Stamina, +25% food and drink)
+
+Rotation searches only, no auditor round. Hours on gear seeds 21 to 24, 500 sessions, seed 1:
+the plan 89.93h before the hotfix, 90.08h after, 88.49h shipped; the shield plan 95.27h,
+94.26h, 93.21h. Kept: the search's rotations at 27 to 35 and 42 to 46 (-0.76h ±0.06 over 25 to
+49, seed 1000001; shield plan 42 to 46 only, -0.17h ±0.03); mobs a level below us (-0.49h and
+-0.58h on two seeds, shield -0.88h; two below +0.98h); a search at that level's rotations at 4
+to 8, 32 to 35 and 44 to 46 (-0.24h ±0.03, seed 1000001). Not kept: the searched rotations
+elsewhere (they lose 1 to 7 min a level at 9 to 19, 36 to 41 and 47 to 59, as in November), and
+the shield plan's 30 to 35 (its own Flametongue Weapon rotations win by 2 to 4 min a level).
+
 ### Round 2, 2026-11-01 (the audited plan from level 1, 97.92h and 97.86h: a tidier route and Earth Shock at 22 to 24)
 
 Talents first, with the gear kept, after the sim changes since round 1 (casts reset the swing,

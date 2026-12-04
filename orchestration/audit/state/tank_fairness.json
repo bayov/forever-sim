@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
  "last_pass_at": "2026-12-03T18:53:00Z",
  "pass": 41,
@@ -8,5 +8,5 @@
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
  "note": "Pass 41, master 39c0f8df0. Dec 1 hotfix 15 health/Stamina (08ddfa19d): all tanks up, TPS/DTPS unchanged; bear passes warrior at Max survival (2086 vs 1893). Bear and paladin MT builds beat Balanced at w1 by ~53 (open findings). Baseline refreshed (3000 it, seed 1).",
- "checked_at": "2026-12-03T19:14:23Z"
+ "checked_at": "2026-12-04T00:48:18Z"
 }

@@ -552,6 +552,35 @@ seeds 1 and 1000001:
   Flurry 3 to 5 and Convection 5, toward the level 60 build. That takes 78.66h (78.667h and
   78.659h, ±0.007), 2 min slower than Guardian Totems.
 
+**The December 1, 2026 hotfix** (outdoor mobs deal 20% more, 15 health a point of Stamina, food
+and drink 25% stronger). Numbers here are 4 gear seeds (21 to 24) at 500 sessions a level, seed 1,
+unless they say otherwise, which is why they're higher than the ones above.
+
+- The plan as it was takes 89.93h before the hotfix and 90.08h after (6.1 deaths), so the hotfix
+  about cancels out for the shaman. The shield plan goes from 95.27h to 94.26h.
+- A rotation search (2026-12-03, from the plan, 2 passes) wins at 27 to 35 and 42 to 46 and loses
+  elsewhere, as before. The plan now plays its "Hotfix 26" to "Hotfix 34" at 27 to 35 (Windfury
+  Weapon from 30) and "Hotfix 42" to "Hotfix 46" at 42 to 46 (Flametongue Weapon). Over 25 to 49
+  on seed 1000001 and 1000 sessions that's 0.76h faster (±0.06h): 15 to 20 min at 27 to 35 and
+  17 min at 42 to 46. The shield plan takes the 42 to 46 ones only (its own Flametongue Weapon
+  rotations still win at 30 to 35): 0.17h faster (±0.03h) over 40 to 49 on seed 1.
+- **Mobs a level below us** are now best: 0.49h (±0.07h) faster than mobs of our level over 10
+  to 59, and 0.58h (±0.07h) on seed 1000001 and gear seeds 23 and 24, with 0.2 deaths in place of
+  4.9. Two levels below is 0.98h slower than our level. The Leveling mode's preset plays
+  `mobLevelOffset -1` now (it was our level), like the warrior's.
+- A second rotation search with mobs a level below us (3 passes, 7361 s) again loses overall
+  (87.84h against the plan's 87.07h), but its rotations win at 4 to 8, 32 to 35 and 44 to 46.
+  The plan plays them there ("Hotfix2 4" and so on): 0.24h faster (±0.03h) over 4 to 46 on seed
+  1000001 and 1000 sessions.
+- The shield plan plays mobs a level below us too, since it shares the Leveling encounter: 0.88h
+  faster than our level, with 0.4 deaths in place of 6.8. We didn't search its rotations at that
+  level.
+- Where that leaves them (the numbers of the first bullet): the plan 88.49h (0.7 deaths), 1.59h
+  faster than it was after the hotfix, and the shield plan 93.21h (0.4 deaths), 1.05h faster.
+
+The configs `tools/levelingplan/configs/orc_shaman_leveling_1_60.json` and
+`orc_shaman_leveling_shield.json` make the same requests as the two presets.
+
 The route: Thundering Strikes 5, Mental Dexterity 3, Improved Lightning Shield 2 at 18 and 19,
 Shamanistic Focus, Elemental Weapons 3, Improved Lightning Shield 3/3 at 24, Stormstrike at 25,
 Improved Ghost Wolf at 26 and 27 (required), Flurry 2, Improved Stormstrike, Spirit Weapons at
