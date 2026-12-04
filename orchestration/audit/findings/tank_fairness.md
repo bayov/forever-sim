@@ -11,6 +11,7 @@
 - needs: worker fix
 - pass 40 (2026-12-02, master 1a6cd9c6e): narrower, now a tie. Max threat build 2834.2 against Balanced 2830.0 at w 1 (two-seed mean, 3,000 iterations). Both lost about 400 health to the one-elixir-per-stat rule (98574786e); the Balanced build also lost its Crusader's Wrath rolls off Templar's Bulwark (e90ebb4b8, EV-0144), -64 at w 1 (seed 1, 300 iterations). Keep open until the paladin re-search; the Crusader's Wrath pieces may no longer pay.
 - pass 41 (2026-12-03, master 39c0f8df0): wider again. After the Dec 1 hotfix (15 health a Stamina, 08ddfa19d) the Max threat build scores 3337.8 against Balanced 3283.6 at w 1 (two-seed mean, 3,000 iterations; seed 1 3343.5 / 3289.3, seed 2 3332.0 / 3277.8), +54 (1.7%). The re-search should re-weigh Stamina under the new health rule.
+- pass 43 (2026-12-04, master bebbff3ab): not fixed, slightly wider. After Touch of the Grave stopped rolling on Consecration's cast (a2fd6e654) the Max threat build scores 3346.6 against Balanced 3281.0 at w 1 (two-seed mean, 3,000 iterations; seed 1 3355.3 / 3289.7, seed 2 3337.8 / 3272.3), +66 (2.0%).
 
 ### tank_fairness-20261126-2: Price coverage: many tank and healer picks have no gold price, so the gold line never tests them
 - severity: medium (the gold line, standards 43, is blind on 11 crafted picks (every shield tank list, the bear, resto shaman and holy paladin) and on 5 priced items the lists rank at or above their pick)

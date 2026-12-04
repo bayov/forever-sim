@@ -1,3 +1,19 @@
+# Healer fairness pass 40 (2026-12-04, master bebbff3ab)
+
+Result: quiet. No re-bench: nothing in c71804655..bebbff3ab reaches a healbench request. Baseline stays
+`ref/healer_fairness/bench_39c0f8d.tsv` (pass 39, below). Still open: -20261124-1, -20261115-1, -20261104-4.
+
+| File(s) | Change | Reaches a healer? |
+|---|---|---|
+| `sim/shaman/windfury_weapon.go` (watched) | comment: log evidence for the 20% proc and totem strikes rolling it | no: comment only, and no resto request uses Windfury Weapon |
+| `sim/core/racials_forever.go` | Touch of the Grave: area-dot casts (Consecration, Blizzard, Rain of Fire) roll nothing | no: healer requests are Human or Skyborne Windshaper, none Undead |
+| `tools/rotopt/phase0_content.json` | AV Exalted items 19308-19325, 21563: notes now say both factions | no: all still `infeasible`; no healer gear or raid filler change |
+| `sim/testdata/report_hashes.txt` | only paladin DPS builds moved | no: the raid filler (Frost mage) hash is unchanged |
+
+The previous pass's report follows.
+
+---
+
 # Healer fairness pass 39 (2026-12-03, master 39c0f8df0)
 
 Result: findings (1 new: -20261203-1, the page's healer ranking predates the Dec 1 hotfixes). Still open: -20261124-1

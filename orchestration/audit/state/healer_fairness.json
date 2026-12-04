@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
- "last_pass_at": "2026-12-03T19:09:25Z",
- "pass": 39,
- "result": "findings",
+ "last_pass_at": "2026-12-04T18:51:15Z",
+ "pass": 40,
+ "result": "quiet",
  "baseline": "39c0f8df0",
- "note": "3154d8c4e..39c0f8df0: all 63 cells re-benched (seed 101, 1,000 it, bench_39c0f8d.tsv). 08ddfa19d (Dec 1 hotfixes, 15 health per Stamina) lifts tank +0.131..+0.166 and raid +0.324..+0.398, reordering both roles; tank row at 5a5032f09^1 equals pass 38 (tank_pre08ddfa1.tsv). Page heal_builds.json predates it: healer_fairness-20261203-1. Genesis/Tranquility, Chastise, shaman Clearcasting reach no healer request.",
+ "note": "c71804655..bebbff3ab: nothing reaches a healer request (Windfury Weapon comment only; Touch of the Grave area-cast rule, no Undead healer; AV Exalted notes still infeasible; only paladin DPS hashes moved). Bench baseline stays bench_39c0f8d.tsv. 3154d8c4e..39c0f8df0: all 63 cells re-benched (seed 101, 1,000 it, bench_39c0f8d.tsv). 08ddfa19d (Dec 1 hotfixes, 15 health per Stamina) lifts tank +0.131..+0.166 and raid +0.324..+0.398, reordering both roles; tank row at 5a5032f09^1 equals pass 38 (tank_pre08ddfa1.tsv). Page heal_builds.json predates it: healer_fairness-20261203-1. Genesis/Tranquility, Chastise, shaman Clearcasting reach no healer request.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-04T12:45:01Z"
+ "checked_at": "2026-12-04T18:58:50Z"
 }

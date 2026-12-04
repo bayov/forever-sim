@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "c71804655ce217c7a5e8039bbc8c8933b3015325"
+  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
  },
- "last_pass_at": "2026-12-04T00:48:15Z",
- "pass": 93,
+ "last_pass_at": "2026-12-04T18:54:42Z",
+ "pass": 94,
  "result": "quiet",
- "note": "Pass 93: master 371d54dfb. Dec 3 re-rank (9515f9857, Magician's Cord and Don Rodrigo's Band): 16 lists re-ranked, no bis pick moved, no gear set or request changed, no standards change. phase0_check.py finds only known items (Enh findings 1 and 2, DPS close calls under 2 DPS). Lists vs shared run within about 1%. Enh findings 1 and 2 still open.",
+ "note": "Pass 94: master bebbff3ab8. Only change: phase0_content.json dropped the Horde faction tag from 10 Alterac Valley reward items (now Frostwolf or Stormpike Exalted, open to both; all infeasible, never picked). No list, gear set or request changed, no standards change. phase0_check.py finds only known items (Enh findings 1 and 2, DPS close calls under 2 DPS). Enh findings 1 and 2 still open.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-04T12:45:01Z"
+ "checked_at": "2026-12-04T18:58:50Z"
 }

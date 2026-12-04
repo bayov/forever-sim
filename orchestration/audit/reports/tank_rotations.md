@@ -1,29 +1,25 @@
-# tank_rotations pass 40
+# tank_rotations pass 41
 
-master 30f899428e, 2026-12-04. Previous pass on 371d54dfb0.
+master bebbff3ab8, 2026-12-04. Previous pass on c71804655c.
 
 ## What changed
 
 | path | change | effect on tank scoring |
 |---|---|---|
-| ui/tank_warrior/apls/leveling_plan_prot.json | levels 16 and 26 use new "Hotfix 16"/"Hotfix 26" leveling rotations | none: leveling mode only |
-| ui/tank_warrior/presets.ts | comment on the leveling plan | none |
+| sim/shaman/windfury_weapon.go | 6-line comment (log evidence for the 20% proc and the totem strike rolling it) | none: no code change |
 
-No change under sim/, tools/tankbench, tools/tankscore, tools/encounters, tools/rotopt, or the other tank specs' apls.
-No tools/tankbench/req/*.json embeds the leveling plan (grep for levelingMobs / Searched / Hotfix: no hits).
+No other watched tank path moved (tank apls, tools/tankbench/req, rotopt tank templates, tank sim code, engine,
+tools/encounters, tankbench, tankscore). `sim/core/racials_forever.go` changed (Touch of the Grave on area casts),
+but it is outside this pass's gate and only affects Undead area spells; no tank request is Undead-dependent on it.
 
 ## Baseline
 
-Not re-run: no input to tankbench changed since pass 39, so ref/tank_bench/summary.tsv (pass 39) stands.
+Not re-run: no code a tank request executes changed, so `ref/tank_bench/summary.tsv` stands as written.
 
 ## Rotation lines
 
-No scoring rotation changed; nothing new to test.
+Not re-tested; no tank rotation or request changed.
 
 ## Findings
 
-None new. Open: tank_rotations-20261104-11, tank_rotations-20261104-3 (both await user rulings).
-
-## Open items
-
-- Windfury main-hand ability timing (pass doc, Open items): still not done.
+No new findings. Open user-call findings unchanged. Open item (Windfury main-hand ability timing) still not done.
