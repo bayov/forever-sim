@@ -2,59 +2,6 @@
 
 ## Open
 
-### healer_mechanics-20261126-19: Oath of Light lasts 60 min since the Nov 25 hotfix; the sim keeps 5 min
-- severity: low (Holy paladin tank healer: one extra Oath recast, 8% of base mana and a GCD, on fights past 5 min; estimated, not simmed)
-- affects: Holy paladin (tank_healer APL, which recasts Oath when it drops; every build with Oath of Light)
-- found: 2026-11-26, master bfbee78fcc
-- evidence: tier 1, Blizzard "WoW: Forever Hotfixes - November 25, 2026" (us.forums.blizzard.com/en/wow/t/2403040 post 16,
-  Kaivax 2026-11-25T23:25Z), Paladin, Holy: "Oath of Light duration increased to 60 minutes." Client 1.60.1.71139 still has
-  SpellMisc DurationIndex 5 (300 s) on 1328548 (server-side change). Sim: `sim/paladin/holy_talents.go:114`
-  `Duration: time.Minute * 5`; ui/holy_paladin/apls/tank_healer.apl.json:60-85 recasts it when the aura is down.
-  docs/healing_paladin.md:117,159 say 5 min. Retires the verdicts row "Oath of Light ... 5 min".
-- proposed fix: under Forever set the Oath aura's Duration to 60 min (holy_talents.go:114), cite the hotfix, update
-  docs/healing_paladin.md:117,159 and the verdicts row; a test that the Oath is still up at 6 min.
-- needs: worker fix
-
-### healer_mechanics-20261124-17: Innervate and Energized scale the camp Mana Well's MP5, a periodic energize they should leave alone
-- severity: low (Horde healers with camp buffs on and Innervate on them; about 464 mana too many per Innervate, estimated, not simmed)
-- affects: engine; whoever is Innervated (Restoration druid self-Innervate) or has Read Leyline, with the camp Mana Well (no Blessing of Wisdom)
-- found: 2026-11-24, master eceb090196
-- evidence: ed1df1d51 (EV-0114) scales MP5 under aura 110 except `PseudoStats.EnergizeMP5`, which only Blessing of Wisdom
-  and the raid Mana Spring feed (buffs.go:453, 465). Client 1.60.1.71091 (tier 1): Mana Well's 1230587 "Boosted Mana
-  Regeneration" is Effect 6 aura 24 (periodic energize) 29 every 5000 ms, the same aura as Blessing of Wisdom 19742-25290
-  and Mana Spring 5677/10491; the sim adds it as plain MP5 29 (camp_buffs.go:58), so Innervate gives 4 x 29/5 x 20 s = 464
-  extra mana and Energized 0.5 x 29/5 x 15 s = 87. The other MP5 sources check out: aura 85 (scaled, right) for the
-  Mageblood elixirs 24363/1250942-8, Wicked Regeneration 1250932, Warchief's Blessing 1304594, Epiphany 28804, Atiesh
-  28145, item MP5 (21359-21366...); Nightfin Soup 18194 is aura 24 too but Forever's Nightfin gives spell damage only
-  (consumes.go:615), so it never reaches the scaled path. Doc: docs/healing_druid.md:153 still describes Innervate as
-  Spirit regen only.
-- proposed fix: `$AUDIT_WORK/healer_mechanics/mana_well_energize.patch`: after camp_buffs.go:58 add
-  `character.PseudoStats.EnergizeMP5 += 29`; extend TestForeverAura110ScalesMP5 with the Mana Well; update
-  docs/healing_druid.md "Innervate on ourselves" to "Spirit regen and MP5 (not Blessing of Wisdom or Mana Spring ticks)".
-- needs: orchestrator fix
-
-### healer_mechanics-20261104-11: Riptide's Forever mana is 0.6 x the old client cost; client 70790 now gives 150/180/230
-- severity: low (rank 3, the one the level 60 presets cast, is 1 mana dear at 231 vs 230; rank 1 is 3 mana cheap)
-- affects: Restoration shaman (all presets and leveling)
-- found: 2026-11-04, master 0facd9428
-- evidence: client 1.60.1.70790 (wago.tools, tier 1) puts the dev notes' Riptide into the tables: SpellPower 304804,
-  310863, 310864 ManaCost 245/300/385 -> 150/180/230; SpellCooldowns 84834, 94614, 94615 CategoryRecoveryTime 6000 ->
-  12000; SpellEffect 1072707, 1236793, 1236796 (effect 0) Effect 10 HEAL -> 3 DUMMY, base 0. HoT ticks (89/115/161,
-  coef .1) and the Chain Heal bonus row are unchanged. The sim (`sim/shaman/healing.go:104-135`) keeps the 70755 row
-  values and scales the cost by `RiptideNotesManaScale` 0.6 rounded: 147/180/231. Cooldown and no instant heal already
-  match. `python3 tools/sources/wago.py diff 1.60.1.70755 1.60.1.70790 --set mechanics` reproduces it. Sure.
-- proposed fix: set RiptideRanks' manaCost to 150/180/230, cooldown 12 s, instant heal base 0 from 70790 and drop the
-  notes switch (`riptideNotes`, `RiptideNotesManaScale`, `RiptideNotesCooldown`) so Forever reads the client; update the
-  Riptide table in `docs/healing_shaman.md` (:284), the tests that pin 231/147 (`sim/shaman/enhancement/healing_test.go:294`,
-  `healing_talents_test.go:105`), and close shaman call 1 (the client now agrees with the notes). DPS/HPS
-  effect is negligible (1 mana a cast at 60); not measured.
-- needs: worker fix
-- update 2026-11-07 (master 12aa2796f, client 70862): SpellPower 304804/310863/310864 still 150/180/230; the sim still
-  computes 147/180/231 (`sim/shaman/healing.go:117,132`). Still open.
-- update 2026-11-12 (master cb0d928fd, client 70888): the new talent-tree overlay `tools/forever_talents/notes/shaman.json`
-  (cb0d928fd) now prints "147 Mana" on Riptide, citing the notes with "clients 70753 and 70755 unchanged"; client 70790+ has
-  150 for rank 1, so the tooltip carries the same gap. The fix should also set that overlay's cost to the client's. Still open.
-
 ### healer_mechanics-20261104-10: many heal ranks, healing talents and engine paths have no test that fails when they break
 - severity: low (none found wrong apart from the findings above)
 - affects: all four healers and the engine
@@ -83,6 +30,62 @@
   Restoration druid at Genesis 5/5 heals 1.10x per Tranquility tick against Genesis 0 (sim/druid tests have no Genesis case).
 
 ## Resolved
+
+### healer_mechanics-20261104-11: Riptide's Forever mana is 0.6 x the old client cost; client 70790 now gives 150/180/230
+- severity: low (rank 3, the one the level 60 presets cast, is 1 mana dear at 231 vs 230; rank 1 is 3 mana cheap)
+- affects: Restoration shaman (all presets and leveling)
+- found: 2026-11-04, master 0facd9428
+- evidence: client 1.60.1.70790 (wago.tools, tier 1) puts the dev notes' Riptide into the tables: SpellPower 304804,
+  310863, 310864 ManaCost 245/300/385 -> 150/180/230; SpellCooldowns 84834, 94614, 94615 CategoryRecoveryTime 6000 ->
+  12000; SpellEffect 1072707, 1236793, 1236796 (effect 0) Effect 10 HEAL -> 3 DUMMY, base 0. HoT ticks (89/115/161,
+  coef .1) and the Chain Heal bonus row are unchanged. The sim (`sim/shaman/healing.go:104-135`) keeps the 70755 row
+  values and scales the cost by `RiptideNotesManaScale` 0.6 rounded: 147/180/231. Cooldown and no instant heal already
+  match. `python3 tools/sources/wago.py diff 1.60.1.70755 1.60.1.70790 --set mechanics` reproduces it. Sure.
+- proposed fix: set RiptideRanks' manaCost to 150/180/230, cooldown 12 s, instant heal base 0 from 70790 and drop the
+  notes switch (`riptideNotes`, `RiptideNotesManaScale`, `RiptideNotesCooldown`) so Forever reads the client; update the
+  Riptide table in `docs/healing_shaman.md` (:284), the tests that pin 231/147 (`sim/shaman/enhancement/healing_test.go:294`,
+  `healing_talents_test.go:105`), and close shaman call 1 (the client now agrees with the notes). DPS/HPS
+  effect is negligible (1 mana a cast at 60); not measured.
+- needs: worker fix
+- update 2026-11-07 (master 12aa2796f, client 70862): SpellPower 304804/310863/310864 still 150/180/230; the sim still
+  computes 147/180/231 (`sim/shaman/healing.go:117,132`). Still open.
+- update 2026-11-12 (master cb0d928fd, client 70888): the new talent-tree overlay `tools/forever_talents/notes/shaman.json`
+  (cb0d928fd) now prints "147 Mana" on Riptide, citing the notes with "clients 70753 and 70755 unchanged"; client 70790+ has
+  150 for rank 1, so the tooltip carries the same gap. The fix should also set that overlay's cost to the client's. Still open.
+- resolved: 2026-12-04, 9855e5fac. Under Forever Riptide costs client 70790's 150 / 180 / 230 (`riptideForeverManaCost`), not 0.6 x the old cost rounded (147 / 180 / 231); the 12 s cooldown and no instant heal were already there. Tests and docs/healing_shaman.md updated. Restoration shaman healbench rows move by a mana a cast (not re-benched).
+
+### healer_mechanics-20261124-17: Innervate and Energized scale the camp Mana Well's MP5, a periodic energize they should leave alone
+- severity: low (Horde healers with camp buffs on and Innervate on them; about 464 mana too many per Innervate, estimated, not simmed)
+- affects: engine; whoever is Innervated (Restoration druid self-Innervate) or has Read Leyline, with the camp Mana Well (no Blessing of Wisdom)
+- found: 2026-11-24, master eceb090196
+- evidence: ed1df1d51 (EV-0114) scales MP5 under aura 110 except `PseudoStats.EnergizeMP5`, which only Blessing of Wisdom
+  and the raid Mana Spring feed (buffs.go:453, 465). Client 1.60.1.71091 (tier 1): Mana Well's 1230587 "Boosted Mana
+  Regeneration" is Effect 6 aura 24 (periodic energize) 29 every 5000 ms, the same aura as Blessing of Wisdom 19742-25290
+  and Mana Spring 5677/10491; the sim adds it as plain MP5 29 (camp_buffs.go:58), so Innervate gives 4 x 29/5 x 20 s = 464
+  extra mana and Energized 0.5 x 29/5 x 15 s = 87. The other MP5 sources check out: aura 85 (scaled, right) for the
+  Mageblood elixirs 24363/1250942-8, Wicked Regeneration 1250932, Warchief's Blessing 1304594, Epiphany 28804, Atiesh
+  28145, item MP5 (21359-21366...); Nightfin Soup 18194 is aura 24 too but Forever's Nightfin gives spell damage only
+  (consumes.go:615), so it never reaches the scaled path. Doc: docs/healing_druid.md:153 still describes Innervate as
+  Spirit regen only.
+- proposed fix: `$AUDIT_WORK/healer_mechanics/mana_well_energize.patch`: after camp_buffs.go:58 add
+  `character.PseudoStats.EnergizeMP5 += 29`; extend TestForeverAura110ScalesMP5 with the Mana Well; update
+  docs/healing_druid.md "Innervate on ourselves" to "Spirit regen and MP5 (not Blessing of Wisdom or Mana Spring ticks)".
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac. camp_buffs.go adds the Mana Well's 29 to `PseudoStats.EnergizeMP5`, so Innervate and Energized leave it alone; docs/healing_druid.md's Innervate line says so. No bench request turns the camp Mana Well on, so nothing moves. The suggested test extension wasn't added.
+
+### healer_mechanics-20261126-19: Oath of Light lasts 60 min since the Nov 25 hotfix; the sim keeps 5 min
+- severity: low (Holy paladin tank healer: one extra Oath recast, 8% of base mana and a GCD, on fights past 5 min; estimated, not simmed)
+- affects: Holy paladin (tank_healer APL, which recasts Oath when it drops; every build with Oath of Light)
+- found: 2026-11-26, master bfbee78fcc
+- evidence: tier 1, Blizzard "WoW: Forever Hotfixes - November 25, 2026" (us.forums.blizzard.com/en/wow/t/2403040 post 16,
+  Kaivax 2026-11-25T23:25Z), Paladin, Holy: "Oath of Light duration increased to 60 minutes." Client 1.60.1.71139 still has
+  SpellMisc DurationIndex 5 (300 s) on 1328548 (server-side change). Sim: `sim/paladin/holy_talents.go:114`
+  `Duration: time.Minute * 5`; ui/holy_paladin/apls/tank_healer.apl.json:60-85 recasts it when the aura is down.
+  docs/healing_paladin.md:117,159 say 5 min. Retires the verdicts row "Oath of Light ... 5 min".
+- proposed fix: under Forever set the Oath aura's Duration to 60 min (holy_talents.go:114), cite the hotfix, update
+  docs/healing_paladin.md:117,159 and the verdicts row; a test that the Oath is still up at 6 min.
+- needs: worker fix
+- resolved: 2026-12-04, 9855e5fac. The Oath aura lasts 60 min under Forever (holy_talents.go, hotfix cited); docs/healing_paladin.md rows 117 and 159 updated. The bench bosses are shorter than 5 min, so no healbench row moves. No new test.
 
 ### healer_mechanics-20261126-18: Genesis reaches Tranquility since the Nov 25 hotfix; the sim leaves Tranquility out
 - severity: low (no healer preset APL casts Tranquility; +10% Tranquility healing at Genesis 5/5, which the Restoration preset talents '05302001--...' take)
@@ -322,4 +325,3 @@
 - proposed fix: correct the numbers and the comment; answer paladin call 9 from the client rows.
 - needs: worker fix
 - resolved: 2026-11-04, d64804b9f (paladin call 9), bc8e5473b (druid tables, Genesis comment) (re-checked on master 0facd9428)
-

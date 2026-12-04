@@ -4,13 +4,13 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### rotations-20261126-3: Might of Shahram stuns the stun-immune raid boss, and since 8f5b59325 a stunned target can't dodge, parry or block
-- severity: low (+0.8 to +1.6 DPS, 0.1-0.2%, on the 7 paladin builds that wear Blackblade of Shahram; no rank change)
-- affects: paladin__level_60, -duty-crusader, -duty-wisdom, paladin__level_60_sub_holy, -duty-crusader, -duty-wisdom, paladin__level_60_sub_holy_undead (all wear 12592)
-- found: 2026-11-26, master ab3fff7007
-- evidence: `regress.py` old CLI bfbee78fcca3 vs new ab3fff700700, same new reqs, 3000 it, seed 424242: only these 7 presets moved more than 0.05 DPS (+1.2, +1.6, +1.6, +1.1, +0.8, +1.2, +1.4); every other preset, all warriors included, is unchanged. Cause: 8f5b59325 (warrior leveling) added `if result.Target.PseudoStats.Stunned { return false }` to the dodge, parry and block rolls (sim/core/spell_outcome.go:724, 755, 775). Might of Shahram (sim/common/item_effects.go:541-566) sets `Stunned = true` on every active target with no `StunImmune` check, while the raid boss is `StunImmune` (sim/core/target.go:192, EV-0088) and Forever explosives already skip it (sim/core/consumes.go:1438). So for 5 s per proc the boss stops dodging and parrying the paladin, which can't happen in game.
-- proposed fix: in Might of Shahram's ApplyEffects, skip `aoeTarget.StunImmune` targets under `sim.IsForever()` (as consumes.go:1438 does). Expected effect: the 7 builds go back by the amounts above.
-- needs: orchestrator fix
+### rotations-20261204-1: Robe of the Archmage's press rule now spends the 60 s category a mana gem or Demonic Rune needs
+- severity: medium (mage__frostfire -9.7, -1.1%, from the category fix alone; part of it may be won back by when the robe is pressed)
+- affects: mage__fire, mage__frostfire, mage__frost (Phase 0 sets wear Robe of the Archmage 14152 with a mana gem and Demonic Rune)
+- found: 2026-12-04, master 39e4bce88 + the category fix (9855e5fac)
+- evidence: mechanics-20261123-1's fix puts the robe, the gems, Demonic Rune and the Healthstones on one 60 s spell category timer (client 71037). The robe's MajorCooldown presses it whenever the mage is 625 mana short (sim/common/forever_armor_uses.go), which can hold a gem or rune for 60 s. 20k, seed 1: frostfire 862.2 -> 852.5, fire 917.3 -> 912.9.
+- proposed fix: try pressing the robe only when the gem and rune are both on their own cooldown or spent (or after the first gem), paired 20k on two seeds on the three mage requests; keep the press rule that wins.
+- needs: worker fix
 
 ### rotations-20261112-1: Dagger and Seal Fate rogues: Instant Poison on the main hand, Deadly Poison on the off hand
 - severity: medium since 2026-12-02 (Seal Fate Daggers +6.7 at 180 s, 0.79%; Seal Fate Swords +2.2; Subtlety +1.1). Was high (Seal Fate Daggers +16.3, Mutilate +14.3) on a0b4d3be9
@@ -48,6 +48,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Resolved
 
+### rotations-20261126-3: Might of Shahram stuns the stun-immune raid boss, and since 8f5b59325 a stunned target can't dodge, parry or block
+- severity: low (+0.8 to +1.6 DPS, 0.1-0.2%, on the 7 paladin builds that wear Blackblade of Shahram; no rank change)
+- affects: paladin__level_60, -duty-crusader, -duty-wisdom, paladin__level_60_sub_holy, -duty-crusader, -duty-wisdom, paladin__level_60_sub_holy_undead (all wear 12592)
+- found: 2026-11-26, master ab3fff7007
+- evidence: `regress.py` old CLI bfbee78fcca3 vs new ab3fff700700, same new reqs, 3000 it, seed 424242: only these 7 presets moved more than 0.05 DPS (+1.2, +1.6, +1.6, +1.1, +0.8, +1.2, +1.4); every other preset, all warriors included, is unchanged. Cause: 8f5b59325 (warrior leveling) added `if result.Target.PseudoStats.Stunned { return false }` to the dodge, parry and block rolls (sim/core/spell_outcome.go:724, 755, 775). Might of Shahram (sim/common/item_effects.go:541-566) sets `Stunned = true` on every active target with no `StunImmune` check, while the raid boss is `StunImmune` (sim/core/target.go:192, EV-0088) and Forever explosives already skip it (sim/core/consumes.go:1438). So for 5 s per proc the boss stops dodging and parrying the paladin, which can't happen in game.
+- proposed fix: in Might of Shahram's ApplyEffects, skip `aoeTarget.StunImmune` targets under `sim.IsForever()` (as consumes.go:1438 does). Expected effect: the 7 builds go back by the amounts above.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac (mechanics-20261126-4): Might of Shahram skips stun-immune bosses under Forever.
+
 ### rotations-20261122-1: Shock Ret: Hammer of Wrath and Holy Strike ahead of Judgement and Seal of Command
 - severity: low (+2.2 at 180 s, 0.22%)
 - affects: paladin__level_60_shock_ret (its duty-crusader and duty-wisdom variants share the order; not measured)
@@ -71,7 +80,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
   e59cadba3): pooled B-A +0.99 / +1.20 / -0.55 at 120 / 180 / 300 s (S0 1e6: +0.74 / +1.23 / -0.62; S0 2e8: +1.23 / +1.16 / -0.48;
   SE 0.3-0.6), A at 180 888.1. Duty-crusader copy: -0.22 / +0.05 / -0.02. Now a fight-length trade-off under the bar.
 - resolved: 2026-12-02, 1a6cd9c6e (withdrawn: no longer clears the bar; kept under Optional in the report)
-
 
 ### rotations-20261127-1: Duty-curse warlocks: Talisman of Ascendance fires before the duty curse, which eats a charge
 - severity: medium (+4.6 at 180 s, 0.49%, on the Affliction duty builds; +2.2 to +2.6 Demonology; +1.4 Destruction Recklessness)
@@ -334,4 +342,3 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: on both twist lines in the five APLs above (and the embedded req rotations), drop the `autoTimeToNext < 1.5s` term, or set it to `10s`. Re-check the duty and undead variants after (only level_60 and sub_holy were measured). Update the "1.5 s sharp optimum" settled item in passes/rotations.md.
 - needs: orchestrator fix
 - resolved: 2026-10-31, e1fcd57b7: rotopt paladin_ret twistWindow=0 (no swing gate) on the four twisting APLs against the generic boss and their requests; the report re-simmed the Ret builds (+12.5 to +16.0). level60_undead (sub_holy_undead) keeps the 1.5 sec window: there the free window lost 1.5 in the re-sim, and paired ab.py on two seed sets gives the 1.5 sec window +1.1 to +3.5 at 120 / 180 / 300 sec.
-

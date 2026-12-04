@@ -4,29 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### mechanics-20261204-2: Preparation doesn't reset Shank; Blizzard's December 3 hotfix says it should
-- severity: low (estimate, not measured: one Preparation a fight finishing a cooldown of at most 10 s gains at most one Shank, about 1 DPS on rogue__subtlety)
-- affects: rogue (rogue__subtlety, rogue__mutilate, rogue__seal-fate-daggers: the requests that cast Preparation 14185; Shank 1329549 in Subtlety's)
-- found: 2026-12-04, master bebbff3ab
-- evidence: tier 1, hotfix post us.forums.blizzard.com/en/wow/t/2403040/18 (2026-12-04 00:06Z, notes dated December 3), Subtlety: "Fixed an issue where Shank's cooldowns was not properly reset by Preparation." Sim: sim/rogue/preparation.go:58-61 `preparationSpells()` lists Adrenaline Rush, Blade Flurry, Cold Blood, Evasion, Ghostly Strike, Premeditation, Shadowstep, Vanish; `rogue.Shank` (rogue.go:64) is not in it.
-- proposed fix: add `rogue.Shank` to the slice in `preparationSpells()` (Forever only, Shank is registered only there), and cite the hotfix in the comment at :55. Re-sim the three requests.
-- needs: worker fix
-
 ### mechanics-20261204-1: Sanctified Judgement still refunds the Benediction-inflated cost Blizzard fixed on December 3
 - severity: low (estimate, not measured: at Benediction 5/5 and Sanctified Judgement 3/3 the refund drops by 5.4 to 10.8 mana a judgement on a 90 mana seal, about 100 to 200 mana in 180 s; Ret DPS moves only where a build runs dry)
 - affects: paladin (Retribution builds with Benediction and Sanctified Judgement: paladin__level_60*, paladin__level_60_shock_ret*, paladin__level_60_sub_holy*)
 - found: 2026-12-04, master bebbff3ab
 - evidence: tier 1, hotfix post t/2403040/18 (notes dated December 3), Retribution: "Fixed an issue where the Sanctified Judgements talent was restoring more Mana than intended when talented into Benediction." Sim: sim/paladin/judgement.go:61-77 `sanctifiedJudgementBase` returns `baseCost * (2 - percent)`, the measured pre-fix bug (60% of 99 = 59.4 on a 90 mana seal at Benediction 5/5). TASKS.md (2026-12-04, "Rule on Sanctified Judgement's refund") tracks it; the post gives no number, and no wago push from 114511 to 114670 touches 1311074.
+- 2026-12-04 (hotfix follow-up, master 39e4bce88): still open; the fixed refund value wants a Ret log after Dec 3 (TASKS.md).
 - proposed fix: under Forever refund a share of the discounted cost, as the Classic branch does (`seal.DefaultCast.Cost`, 60% of 81 = 48.6), or of the base cost (60% of 90 = 54) if a Ret log after Dec 3 shows that; fix the comment at :61-66 and notes.md line 155. The bug is settled by the hotfix (standards 41); only the fixed value wants the log.
 - needs: worker fix
-
-### mechanics-20261202-1: An item swap hastes ranged by Iron Counterweight's melee-only haste; applyEquipment skips it since 01cf2cc92
-- severity: low (no report request sets itemSwap, so no report number moves; a swap to or from a weapon with Iron Counterweight would change Auto Shot speed by 3%; not measured)
-- affects: shared engine (sim/core/item_swaps.go), any hunter or melee build with an item swap that moves a weapon enchanted with Iron Counterweight (enchant effect 34)
-- found: 2026-12-02, master 1a6cd9c6e
-- evidence: 01cf2cc92 made Iron Counterweight melee only in applyEquipment (sim/core/character.go:348-352, `meleeOnlyHasteEnchants`; tier 1: effect 34 casts 7217, aura 319 alone). The swap path still multiplies both speeds by the same factor, enchant included: sim/core/item_swaps.go:227-235 (`itemAttackSpeed` at :289-291 multiplies item and enchant MeleeHaste, then `MultiplyMeleeSpeed` and `MultiplyRangedSpeed` by the same ratio).
-- proposed fix: split the factor: `itemRangedAttackSpeed(item)` = item haste times the enchant's only when `!meleeOnlyHasteEnchants[item.Enchant.EffectID]`, and pass its ratio to `MultiplyRangedSpeed` (melee keeps `itemAttackSpeed`).
-- needs: orchestrator fix
 
 ### mechanics-20261127-1: Talisman of Ascendance's use has no charges in the client (ProcCharges 0 on 28200, Forever 71139 and Classic 1.15.7.61186); the sim ends it at the 6th cast on the tooltip alone, and its comment cites a 6-charge count the tables don't hold
 - severity: high (+13 to +22 DPS, 1.4 to 2.7%, on all 19 wearers if the use runs its 20 s; size of the question, not yet a known error)
@@ -38,30 +23,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-27 (pass 112): the branch change landed on master as 413f06cb0 (master 5ab589d858) unchanged: the 6th-cast end at item_effects.go:4794 and the "6 charges" comment at :4758 are on master now, so this applies to master as written.
 - update 2026-11-27 (pass 113): 8d45b49e6 (master f4c45c3f9) corrected the comment (item_effects.go:4758 and the test header now say the 6 casts are the tooltip's and the tables hold no charges), the second half of the proposed fix. Behavior unchanged: the use still ends at the 6th cast. No combat log or ruling on the 6 casts yet, so this stays open for that question only.
 
-### mechanics-20261126-4: Might of Shahram stuns a raid boss the sim marks StunImmune; since 8f5b59325 a stunned target can't dodge, parry or block, so Blackblade of Shahram gains about +1 DPS
-- severity: low
-- affects: every build wielding Blackblade of Shahram (12592): Retribution paladin Level 60 presets (ret, ret_undead gear sets); shared item code
-- found: 2026-11-26, master ab3fff7007
-- evidence: 8f5b59325 added `if result.Target.PseudoStats.Stunned { return false }` to applyAttackTableBlock / Dodge / Parry (sim/core/spell_outcome.go ~721-778), ungated, for leveling mobs (Era rule, tier 3: a stunned unit can't dodge, parry or block; that part is right). But the only stun on a raid target outside leveling is Might of Shahram (16600, sim/common/item_effects.go:541-552), which sets `Stunned = true` on the boss for 5 s with no `StunImmune` check, although target.go:192 marks every level 63 target StunImmune and consumes.go:1438 already makes stun explosives miss it (EV-0088, settled). A boss is immune to the stun in game (tier 3, and the sim's own ruling). Measured, paired seeds, 10k iterations, presets via tools/audit/run_reqs.py at bfbee78fc vs ab3fff7007 (no other change reaches ret): paladin__level_60 930.27 -> 931.52 (+1.25), paladin__level_60-duty-crusader 920.27 -> 921.22 (+0.95), about +0.13%. Before 8f5b59325 the boss stun already slowed nothing that matters for DPS, so the bug only now shows.
-- proposed fix: in Might of Shahram's OnGain/OnExpire (or the spell's ApplyEffects), skip targets with `StunImmune` when `sim.IsForever()`, matching consumes.go:1438; keep Curse of Shahram (attack-speed slow, not a stun). Expected: ret back to 930.27 / 920.27.
-- needs: orchestrator fix
-
-### mechanics-20261126-1: Libram of Law now raises Judgement of Command (November 25 hotfix); the sim applies it to Righteousness and Fury only
-- severity: medium (estimate from a measured share: Judgement of Command 20966 is 13.4% of Shock Ret's damage, `paladin__level_60_shock_ret.json`, 1000 iterations, master bfbee78fc; 4% of it is about +0.5% DPS, +4.8 DPS)
-- affects: paladin (Shock Ret and its duty variants: tools/dps_report/req/paladin__level_60_shock_ret*.json, the Seal of Command builds that wear Libram of Law 272435)
-- found: 2026-11-26, master bfbee78fc
-- evidence: tier 1, hotfix post us.forums.blizzard.com/en/wow/t/2403040/16 (2026-11-25 23:25Z): "Fixed a bug causing Libram of Law to not affect Judgement of Command." Sim: sim/paladin/sor.go:93 and seal_of_fury.go:109 take the 1.04 for LibramOfLaw; soc.go's Judgement of Command does not; items.go:17-20 says the client mask leaves Command out. Client 71139 doesn't change spell 1291086, so the fix is server side.
-- proposed fix: in soc.go, multiply the judge spell's DamageMultiplier by `core.TernaryFloat64(paladin.Ranged().ID == LibramOfLaw, 1.04, 1)` under Forever (as sor.go:93), update the items.go comment, re-sim the three Shock Ret requests.
-- needs: worker fix
-
-### mechanics-20261126-3: The world-buff comment says no spell attribute marks the raid rule; client 71139 marks every world buff with Attributes_6 0x800 (not in raid instances)
-- severity: low (comment only; the rule the sim applies is unchanged and now has tier 1 backing, Spirit of Zandalar included)
-- affects: shared raid buffs (sim/core/buffs.go ForeverRaidInstance comment, 2309-2317)
-- found: 2026-11-26, master bfbee78fc
-- evidence: tier 1, 71139 SpellMisc Attributes_6 0 -> 2048 (bit 11, SPELL_ATTR6_NOT_IN_RAID_INSTANCES) on 22888, 16609, 460939, 15366, 22817, 22818, 22820, 23735-23738, 23766-23769, 24425 and 25101 (Battle Shout, an NPC world-buff variant). Spirit of Zandalar 24425 has the bit though its tooltip lacks the text, so the user's 2026-11-25 ruling now matches the client. Confidence high: the bit landed on exactly the world-buff set.
-- proposed fix: replace "No spell attribute or zone flag marks them" with the 71139 attribute and drop "on the user's ruling" for Spirit of Zandalar.
-- needs: orchestrator fix
-
 ### mechanics-20261124-1: Blizzard's November 23 hotfix halves the Darkmoon Faire buffs; the sim still gives Sayge's fortunes 10%
 - severity: low (no Level 60 preset or report request sets `saygesFortune`, checked over tools/dps_report/req/*.json; a user who ticks Sayge's Dark Fortune of Damage gets about 5% more DPS than the game, if the halving reaches it)
 - affects: shared raid buffs (sim/core/buffs.go `ApplySaygesFortunes`, all five fortunes); any class with the buff ticked
@@ -72,14 +33,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 - 2026-11-26 (pass 107): client 71139 turns every Sayge fortune (23735-23738, 23766-23769) into a dummy aura (EffectAura 4, misc 0); 23768 keeps bp 10. The client no longer carries the effect, so the halving can only be checked in game or in hotfix rows.
 
-### mechanics-20261123-1: Robe of the Archmage's Replenish Mana shares the 60 s spell category cooldown with mana gems, healthstones and Demonic Rune; the sim gives it none
-- severity: low (estimate, not measured: no preset or gear set wears item 14152; it only touches mage builds the Phase 0 gear search tries, where pressing the robe can delay a mana gem or rune by up to 60 s)
-- affects: mage (any build wearing Robe of the Archmage); shared item code
-- found: 2026-11-23, master 5518f4873
-- evidence: sim/common/forever_armor_uses.go (efe009fe1) says "no category cooldown, so it doesn't share one with mana gems or runes", reading only ItemEffect 99905 (5 min, SpellCategoryID 0). But client 1.60.1.71037 SpellCategories gives spell 18385 Category 30 (row 75807), and SpellCooldowns gives it CategoryRecoveryTime 60000 (row 55362), the same category and 60 s as the gems' Replenish Mana 10052/10057/10058, the Healthstones (5720, 5723, 6262, 6263, 11732, 23474-23477) and Demonic Rune 16666. The mage gems already model that category through GetConjuredCD() (sim/mage/mana_gem.go:60-65). Tier 1.
-- proposed fix: in the robe's CastConfig add `SharedCD: core.Cooldown{Timer: character.GetConjuredCD(), Duration: time.Minute}` and fix the comment. The conjured timer is one timer, so after a gem (2 min item category) the robe would wait 2 min instead of 1; acceptable, or give the robe its own check of the timer.
-- needs: orchestrator fix
-
 ### mechanics-20261118-2: The hasted spell GCD tells spells from physical abilities by school, not by the client's damage class, so shouts and aspects keep 1.5s
 - severity: low (estimate, not measured: a warrior's Battle Shout or a hunter's aspect is one or two casts a fight; 0.2s back each under Warchief's Blessing is under 0.05% DPS)
 - affects: shared engine (sim/core/cast.go hasSpellGCD); warriors, hunters, rogues under Warchief's Blessing, Berserking or Wind Blessed cast speed
@@ -87,14 +40,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: ee35da473 / c2efe4ae3 haste a Forever spell's GCD (1.5 / (1 + cast speed), floor 1s) and say physical abilities keep theirs "as the client's rule has it (melee and ranged damage classes)"; Warchief's Blessing now adds 15% cast speed to every class under Forever. But `hasSpellGCD` excludes any spell with `SpellSchoolNone` or physical school too. Client 70959 SpellCategories.DefenseType (tier 1 data; the rule itself is from the 2026-11-18 log, tier 1, which shows only magic spells against Stormstrike, DefenseType 2): Battle Shout 25289 and Demoralizing Shout 27579, Aspect of the Hawk 25296 / Monkey 13163 / Wild 20190 are 1 (magic), as Earth Shock 10414; Death Wish 12328, Berserker Rage 18499, Slice and Dice 6774, Blade Flurry 13877, Hunter's Mark 1213268 are 0 (none); Stormstrike 17364, Recklessness 13847 are 2 (melee). Under the stated damage-class rule the first group, and maybe the second, would be hasted; the sim hastes neither. The log doesn't show a shout or aspect, so which way the game goes is unverified.
 - proposed fix: a ruling: (a) keep the school test (document it as a sim choice in standards 27), or (b) follow the damage class: haste every spell whose client DefenseType is magic (and decide on none), e.g. a per-spell flag set from the client value instead of `SpellSchoolNone`. A log of a warrior or hunter under Warchief's Blessing casting Battle Shout or an aspect settles it.
 - needs: user ruling
-
-### mechanics-20261113-2: Weakening Disease (Frightskull Shaft) lowers the target's Strength by 50 in the sim; the Forever client lowers its attack power by 92
-- severity: low (no player DPS effect: the debuff only weakens the target, and raid damage taken is a fixed 1500 per hit; not measured)
-- affects: shared item effects (Frightskull Shaft; Enhancement leveling and any build wielding it)
-- found: 2026-11-13, master 3a86d4a6b
-- evidence: client 1.60.1.70938 spell 18633 effect #1 is aura 99 (mod attack power) base -92 (`AUDIT_DB=<70938> python3 tools/audit/mechanics/sp.py 18633`); effect #0 (15 every 2 sec, 14 sec) matches the sim since 041bb0a90. `sim/common/item_effects.go` ~1336 still applies `stats.Strength, -50` on gain under both rulesets. Tier 1 (client data).
-- proposed fix: under `IsForever()` apply `stats.AttackPower, -92` instead of Strength -50 in the aura's OnGain / OnExpire; keep -50 Strength for Classic. Also fix the item comment's "8 every 2 sec for 30 sec" to say it is Classic's.
-- needs: orchestrator fix
 
 ### mechanics-20261104-1: Client 70790 carries the November 2 druid values; the sim's "about 25% / 40%" scales differ from them, Ferocious Bite's Energy part most
 - severity: low (estimated, not measured: under 0.5% on the cat presets, under 0.1% on Balance)
@@ -107,6 +52,69 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-05 (pass 67, master a07941531): the Energy part is fixed. ff56f8ddc takes 0.7 / 1.2 / 1.8 / 2.5 / 3.1 / 3.3 a point of extra Energy under Forever (`ferocious_bite.go` foreverDmgPerEnergy), which matches 70790 SpellEffect #1 of 1328618 / 22568 / 22827 / 22828 / 22829 / 31018 (bp 70 / 120 / 180 / 250 / 310 / 330, tier 1). Still open: the base and per combo point parts (sim 1.25 x 147 = 183.75 against 181 at r6, and the other ranks), Starfire's growth a level (3.36 against 3.4) and the stale "None of it is in the client" comment in `tuning_70753.go`.
 
 ## Resolved
+
+### mechanics-20261123-1: Robe of the Archmage's Replenish Mana shares the 60 s spell category cooldown with mana gems, healthstones and Demonic Rune; the sim gives it none
+- severity: low (estimate, not measured: no preset or gear set wears item 14152; it only touches mage builds the Phase 0 gear search tries, where pressing the robe can delay a mana gem or rune by up to 60 s)
+- affects: mage (any build wearing Robe of the Archmage); shared item code
+- found: 2026-11-23, master 5518f4873
+- evidence: sim/common/forever_armor_uses.go (efe009fe1) says "no category cooldown, so it doesn't share one with mana gems or runes", reading only ItemEffect 99905 (5 min, SpellCategoryID 0). But client 1.60.1.71037 SpellCategories gives spell 18385 Category 30 (row 75807), and SpellCooldowns gives it CategoryRecoveryTime 60000 (row 55362), the same category and 60 s as the gems' Replenish Mana 10052/10057/10058, the Healthstones (5720, 5723, 6262, 6263, 11732, 23474-23477) and Demonic Rune 16666. The mage gems already model that category through GetConjuredCD() (sim/mage/mana_gem.go:60-65). Tier 1.
+- proposed fix: in the robe's CastConfig add `SharedCD: core.Cooldown{Timer: character.GetConjuredCD(), Duration: time.Minute}` and fix the comment. The conjured timer is one timer, so after a gem (2 min item category) the robe would wait 2 min instead of 1; acceptable, or give the robe its own check of the timer.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac. A new spell category 30 timer (`Character.GetReplenishCategoryCD`, 60 s) is shared by Robe of the Archmage, the mana gems, Demonic Rune and the Healthstones; the gems and runes keep their own 2 min item category on the conjured timer, so the robe waits 60 s after a gem, not 2 min. The Phase 0 mage requests now wear the robe, so this moves them (20k, seed 1, vs master 39e4bce88): mage__frostfire 862.2 -> 852.5 (-9.7), mage__fire 917.3 -> 912.9 (-4.4), mage__frost and arcane within 0.5. The press rule may now cost a gem or rune its slot: rotations-20261204-1.
+
+### mechanics-20261113-2: Weakening Disease (Frightskull Shaft) lowers the target's Strength by 50 in the sim; the Forever client lowers its attack power by 92
+- severity: low (no player DPS effect: the debuff only weakens the target, and raid damage taken is a fixed 1500 per hit; not measured)
+- affects: shared item effects (Frightskull Shaft; Enhancement leveling and any build wielding it)
+- found: 2026-11-13, master 3a86d4a6b
+- evidence: client 1.60.1.70938 spell 18633 effect #1 is aura 99 (mod attack power) base -92 (`AUDIT_DB=<70938> python3 tools/audit/mechanics/sp.py 18633`); effect #0 (15 every 2 sec, 14 sec) matches the sim since 041bb0a90. `sim/common/item_effects.go` ~1336 still applies `stats.Strength, -50` on gain under both rulesets. Tier 1 (client data).
+- proposed fix: under `IsForever()` apply `stats.AttackPower, -92` instead of Strength -50 in the aura's OnGain / OnExpire; keep -50 Strength for Classic. Also fix the item comment's "8 every 2 sec for 30 sec" to say it is Classic's.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac. Under Forever Weakening Disease lowers the target's attack power by 92; Classic keeps Strength -50. No player DPS moves (target debuff only).
+
+### mechanics-20261126-3: The world-buff comment says no spell attribute marks the raid rule; client 71139 marks every world buff with Attributes_6 0x800 (not in raid instances)
+- severity: low (comment only; the rule the sim applies is unchanged and now has tier 1 backing, Spirit of Zandalar included)
+- affects: shared raid buffs (sim/core/buffs.go ForeverRaidInstance comment, 2309-2317)
+- found: 2026-11-26, master bfbee78fc
+- evidence: tier 1, 71139 SpellMisc Attributes_6 0 -> 2048 (bit 11, SPELL_ATTR6_NOT_IN_RAID_INSTANCES) on 22888, 16609, 460939, 15366, 22817, 22818, 22820, 23735-23738, 23766-23769, 24425 and 25101 (Battle Shout, an NPC world-buff variant). Spirit of Zandalar 24425 has the bit though its tooltip lacks the text, so the user's 2026-11-25 ruling now matches the client. Confidence high: the bit landed on exactly the world-buff set.
+- proposed fix: replace "No spell attribute or zone flag marks them" with the 71139 attribute and drop "on the user's ruling" for Spirit of Zandalar.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac. buffs.go's ForeverRaidInstance comment cites 71139's Attributes_6 0x800 on every world buff, Spirit of Zandalar included.
+
+### mechanics-20261126-4: Might of Shahram stuns a raid boss the sim marks StunImmune; since 8f5b59325 a stunned target can't dodge, parry or block, so Blackblade of Shahram gains about +1 DPS
+- severity: low
+- affects: every build wielding Blackblade of Shahram (12592): Retribution paladin Level 60 presets (ret, ret_undead gear sets); shared item code
+- found: 2026-11-26, master ab3fff7007
+- evidence: 8f5b59325 added `if result.Target.PseudoStats.Stunned { return false }` to applyAttackTableBlock / Dodge / Parry (sim/core/spell_outcome.go ~721-778), ungated, for leveling mobs (Era rule, tier 3: a stunned unit can't dodge, parry or block; that part is right). But the only stun on a raid target outside leveling is Might of Shahram (16600, sim/common/item_effects.go:541-552), which sets `Stunned = true` on the boss for 5 s with no `StunImmune` check, although target.go:192 marks every level 63 target StunImmune and consumes.go:1438 already makes stun explosives miss it (EV-0088, settled). A boss is immune to the stun in game (tier 3, and the sim's own ruling). Measured, paired seeds, 10k iterations, presets via tools/audit/run_reqs.py at bfbee78fc vs ab3fff7007 (no other change reaches ret): paladin__level_60 930.27 -> 931.52 (+1.25), paladin__level_60-duty-crusader 920.27 -> 921.22 (+0.95), about +0.13%. Before 8f5b59325 the boss stun already slowed nothing that matters for DPS, so the bug only now shows.
+- proposed fix: in Might of Shahram's OnGain/OnExpire (or the spell's ApplyEffects), skip targets with `StunImmune` when `sim.IsForever()`, matching consumes.go:1438; keep Curse of Shahram (attack-speed slow, not a stun). Expected: ret back to 930.27 / 920.27.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac. Might of Shahram skips StunImmune targets under Forever (as the explosives). No report request wears Blackblade of Shahram; it stays second on the Arms main hand list (954.2 vs Destiny 979.3, ranked before this fix, so slightly high).
+
+### mechanics-20261202-1: An item swap hastes ranged by Iron Counterweight's melee-only haste; applyEquipment skips it since 01cf2cc92
+- severity: low (no report request sets itemSwap, so no report number moves; a swap to or from a weapon with Iron Counterweight would change Auto Shot speed by 3%; not measured)
+- affects: shared engine (sim/core/item_swaps.go), any hunter or melee build with an item swap that moves a weapon enchanted with Iron Counterweight (enchant effect 34)
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: 01cf2cc92 made Iron Counterweight melee only in applyEquipment (sim/core/character.go:348-352, `meleeOnlyHasteEnchants`; tier 1: effect 34 casts 7217, aura 319 alone). The swap path still multiplies both speeds by the same factor, enchant included: sim/core/item_swaps.go:227-235 (`itemAttackSpeed` at :289-291 multiplies item and enchant MeleeHaste, then `MultiplyMeleeSpeed` and `MultiplyRangedSpeed` by the same ratio).
+- proposed fix: split the factor: `itemRangedAttackSpeed(item)` = item haste times the enchant's only when `!meleeOnlyHasteEnchants[item.Enchant.EffectID]`, and pass its ratio to `MultiplyRangedSpeed` (melee keeps `itemAttackSpeed`).
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac. item_swaps.go multiplies ranged speed by `itemRangedAttackSpeed` (melee-only enchants left out, as applyEquipment). No report request swaps items, so nothing moves.
+
+### mechanics-20261126-1: Libram of Law now raises Judgement of Command (November 25 hotfix); the sim applies it to Righteousness and Fury only
+- severity: medium (estimate from a measured share: Judgement of Command 20966 is 13.4% of Shock Ret's damage, `paladin__level_60_shock_ret.json`, 1000 iterations, master bfbee78fc; 4% of it is about +0.5% DPS, +4.8 DPS)
+- affects: paladin (Shock Ret and its duty variants: tools/dps_report/req/paladin__level_60_shock_ret*.json, the Seal of Command builds that wear Libram of Law 272435)
+- found: 2026-11-26, master bfbee78fc
+- evidence: tier 1, hotfix post us.forums.blizzard.com/en/wow/t/2403040/16 (2026-11-25 23:25Z): "Fixed a bug causing Libram of Law to not affect Judgement of Command." Sim: sim/paladin/sor.go:93 and seal_of_fury.go:109 take the 1.04 for LibramOfLaw; soc.go's Judgement of Command does not; items.go:17-20 says the client mask leaves Command out. Client 71139 doesn't change spell 1291086, so the fix is server side.
+- proposed fix: in soc.go, multiply the judge spell's DamageMultiplier by `core.TernaryFloat64(paladin.Ranged().ID == LibramOfLaw, 1.04, 1)` under Forever (as sor.go:93), update the items.go comment, re-sim the three Shock Ret requests.
+- needs: worker fix
+- resolved: 2026-12-04, 9855e5fac. soc.go multiplies Judgement of Command by 1.04 with Libram of Law under Forever; items.go cites the Nov 25 hotfix. 20k, seed 1, against master 39e4bce88: paladin__level_60 957.2 -> 960.4 (+3.2), sub_holy +3.0, their duty variants +2.9 to +3.0; the Shock Ret requests move with the Destiny swap too (fairness-20261202-1).
+
+### mechanics-20261204-2: Preparation doesn't reset Shank; Blizzard's December 3 hotfix says it should
+- severity: low (estimate, not measured: one Preparation a fight finishing a cooldown of at most 10 s gains at most one Shank, about 1 DPS on rogue__subtlety)
+- affects: rogue (rogue__subtlety, rogue__mutilate, rogue__seal-fate-daggers: the requests that cast Preparation 14185; Shank 1329549 in Subtlety's)
+- found: 2026-12-04, master bebbff3ab
+- evidence: tier 1, hotfix post us.forums.blizzard.com/en/wow/t/2403040/18 (2026-12-04 00:06Z, notes dated December 3), Subtlety: "Fixed an issue where Shank's cooldowns was not properly reset by Preparation." Sim: sim/rogue/preparation.go:58-61 `preparationSpells()` lists Adrenaline Rush, Blade Flurry, Cold Blood, Evasion, Ghostly Strike, Premeditation, Shadowstep, Vanish; `rogue.Shank` (rogue.go:64) is not in it.
+- proposed fix: add `rogue.Shank` to the slice in `preparationSpells()` (Forever only, Shank is registered only there), and cite the hotfix in the comment at :55. Re-sim the three requests.
+- needs: worker fix
+- resolved: 2026-12-04, 9855e5fac. `rogue.Shank` is in `preparationSpells()` with the hotfix cited. Measured 0.0 on rogue__subtlety, rogue__mutilate and rogue__seal-fate-daggers (20k, seed 1, identical DPS): Shank's cooldown is ready again before Preparation would matter, so no request moves (their result hashes do).
 
 ### mechanics-20261126-2: Fengus' Ferocity gives no spell damage in the sim; client 1.60.1.71139 bakes it at 115 (halved from 230 by the November 23 hotfix)
 - severity: low (no preset takes it, and it is off in every raid fight; only outside_raid / outdoor / leveling fights with the buff set would move)
@@ -335,4 +343,3 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: worker fix
 - 2026-10-27 (pass 41): client 1.60.1.70630 now ships it: 1237162 / 1237164 / 1237165 EffectMiscValue_0 36 -> 32 in the build's own SpellEffect table, no hotfix needed. Still open on master d3df9247f. (tools/audit/mechanics/hotfixes.py is not in the repo; the 70630 table is the reproduction now: `python3 -I tools/sources/wago.py diff 1.60.1.70532 1.60.1.70630 --by-spell | grep "Increase Shadow"`.)
 - resolved: 2026-10-27, d6fcdd3 (Spellstone Shadow only under Forever).
-

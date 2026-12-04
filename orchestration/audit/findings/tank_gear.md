@@ -7,12 +7,19 @@
 - affects: tools/audit/gear/phase0_check.py on rows with a bench
 - found: 2026-11-26, phase0-tankheal 3e9748641
 - evidence: flags such as paladin Max survival waist Brigam Girdle +48.4, bear Max survival trinket Adaptive Combat Assistant +51.1, Warden Max survival feet Flame Walkers +17.9 are all bench-tested in phase0_tankheal_*.md (within 2 stderr). The screen lists rank at 1,000 iterations.
+- 2026-12-04 (hotfix follow-up, master 39e4bce88): 27 tank-row flags remain after the ring re-rank, the same kinds (Warden Max survival rings, wrists, feet; paladin Max survival waist and neck; bear Max survival trinket and idol). Still open.
 - proposed fix: for bench rows, default the noise to 1% of the row's scoreRef (tank) or 0.5 points (healer), or read a per-row noise from the list.
 - needs: orchestrator fix
 - update 2026-11-26, f9fa79917: 14e44660e made the bench noise 0.5% of scoreRef (tank); 27 tank-row flags remain, e.g. paladin Max survival waist Brigam Girdle +48.4, Warden Max survival wrist Pyremail +44.7, all bench-tested in the spec notes. Noise still too tight for max survival (stderr 14 to 20).
 
-
 ## Resolved
+
+### tank_gear-20261204-1: Blackhand's Breadth vs Chained Essence of Eranikus on the tank sets (hotfix follow-up step 6)
+- severity: low (no change: every tank set that wears either already wears Chained Essence, and it wins everywhere)
+- affects: bear Balanced / Max threat / Max survival (and the Horde Balanced copy), paladin Balanced / Max threat / Max survival (and its Alliance copy), warrior Balanced / Max threat (and its Alliance copy), Warden Balanced / Max threat
+- found: 2026-12-04, master 39e4bce88
+- evidence: each tankbench request as is (Chained Essence 10455) and with Blackhand's Breadth 13965 in its place, rotopt -eval -tank <preset> on the six scored bosses (the list's score), the same seeds both ways (script /tmp scratch, tank_trink.sh): paladin Balanced 3281.7 -> 3250.4 (-31.3), Max survival 1661.2 -> 1607.2 (-54.0), Max threat 4051.9 -> 4018.0 (-33.9); bear Balanced 4072.0 -> 3922.4 (-149.6), Max survival 2045.1 -> 1791.0 (-254.1), Max threat 5659.3 -> 5574.4 (-84.9); Warden Balanced 2152.3 -> 2117.9 (-34.4), Max threat 3401.9 -> 3359.5 (-42.4); warrior Balanced 3660.4 -> 3459.8 (-200.6), Max threat 4818.9 -> 4619.7 (-199.2). Errors 2.4 to 15 per run, unpaired. The two sets that wear neither (warrior and Warden Max survival) aren't affected; Chained Essence in place of either Warden Max survival use trinket reads -289.3 -> -281.2 / -281.7 (+8, inside its 10 to 12 error), so it stays.
+- resolved: 2026-12-04, no change needed: Chained Essence stays on every tank set.
 
 ### tank_gear-20261126-1: The warrior's Phase 0 lists don't sim to their list score on the bench (5 to 11% high), so the search ranked warrior gear on a different score than the one published
 - severity: medium (the warrior's three presets; the bench is 238 / 244 / 140 below the list, standards 43 asks for "within noise")

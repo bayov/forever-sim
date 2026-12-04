@@ -4,6 +4,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+## Resolved
+
 ### results-20261203-1: four Enhancement requests still wear the old rings and boots; the Phase 0 rerank (0c398ab38) is not in them (+6.1 DPS on regen)
 - severity: low (0.65%; published numbers are the committed requests' own, so the report is consistent, just not on the new picks)
 - affects: shaman__enhancement-{level60,imp-gw,mana-tide,water-shield}
@@ -12,8 +14,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: regenerate the four Enhancement requests from the new gear set at the next report re-sim.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated, master 6107065cd1): the full re-sim (all 68 builds) published the Dec 1 hotfix and daily-PR moves, and its numbers match the audit loop's shared 20k run of a707cf97a within 1.1 DPS on all 46 builds that run moved; the four Enhancement requests still wear their old rings and boots (Enhancement moved only +0.2 to +0.6), so this stays open.
-
-## Resolved
+- resolved: 2026-12-04, bd534ba0b (requests regenerated from the gear set). Shared run on master 39e4bce88, 20k seed 1: enhancement-level60 947.5 -> 953.2 against the last shared run (+5.7; -imp-gw +5.9, -mana-tide +5.5, -water-shield +5.8), in line with the +6.1 measured. The published numbers wait for the parent's re-sim.
 
 ### results-20261202-1: 61 of 68 published DPS lag master after the Dec 1-2 fixes (Arms -7.5%, hunters -4 to -6%, Balance +5 to +10%)
 - severity: low (no sim error; every move traced to a commit, the report just needs the re-sim)
@@ -94,7 +95,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-27, phase0-regear 313069ce: scope is now 29 builds, not 13. builds.json (re-simmed in 313069ce, provenance ee28c064, by sim, 20k) matches my 20k seed-1 run on 29 of 29 (max 1.3, Fury 2H duty-sunder 957.0 vs 958.3); the metas' published.dps still hold the 2026-11-26 numbers: 27 of 29 off by more than 0.5 (max 18.4: Affliction 962.5 vs 945.5, -duty-recklessness 948.2 vs 929.8, Demonology -10.0, Balance +5.3, Enhancement x4 -4.8 to -6.0, Fury 2H -2.4). Affliction, Demonology and Destruction (Fire) 'published.source' still names 2026-11-26. Needs meta refresh for all 29.
 - fixed: 2026-11-27, branch phase0-regear: meta.published of all 29 re-simmed builds (warlocks included) set from builds.json (the 2026-11-27 main run).
 
-
 ### results-20261126-1: Survival and the four Enhancement requests carry Goblin Land Mine that mksettings does not write (drift, -5 DPS)
 - severity: low (no published number is wrong; regenerating by the README loses about 0.5%)
 - affects: hunter__survival (3), shaman__enhancement (4) (tools/dps_report/req/, mksettings spec_hunter_sv, spec_enh.go)
@@ -114,7 +114,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: set SapperExplosive: SapperGoblinSapper in spec_feral.go (and refresh ref/results/drift_report.txt).
 - needs: orchestrator fix
 - resolved: 2026-11-26, master 2af970d74 (spec_feral.go writes the Goblin Sapper Charge and Land Mine; drift report now equals the reference)
-
 
 ### results-20261125-1: 32 metas' published.dps lag 78802e6e and 1fed43cb (up to 4.8 DPS)
 - severity: low (the report's builds.json agrees with the shared run within its own method's noise; only the metas lag)

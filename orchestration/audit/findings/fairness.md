@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261204-1: warlock__affliction_shadow_bolt wears the Affliction set but wants Revelation, which the set no longer has
+- severity: low (no number is wrong now; a request rebuilt from the set would lose 26.7, 3.3%)
+- affects: warlock__affliction_shadow_bolt and its Gnome and Human race rows
+- found: 2026-12-04, e3c3c5e45
+- evidence: the shadow bolt build shares level60_phase0_affliction(_alliance) item for item. 20k seed 1 on the same CLI: Revelation 814.2, Mighty Intellect 787.5. Its request and race rows were left on Revelation, so they no longer match the set's enchant.
+- proposed fix: give the shadow bolt build its own gear set (a copy with Revelation) and point its meta's gearSet at it, or rank the build's enchants on its own row in bis_phase0.sh.
+- needs: orchestrator fix
+
 ### fairness-20261203-3: The Dec 1 Stamina hotfix (15 health a point) makes Undead the best race for eight specs whose report race is another; Touch of the Grave drains 5% of max health, so it grew with it
 - severity: medium (0.3% to 0.7% per spec; no place in the ranking changes by itself, but Demonology +6.6 and Fury DW +5.3 are near neighbours' gaps)
 - affects: warrior__fury (Orc), warrior__arms (Orc), warlock__demonology (Orc), warlock__destruction (Orc), mage__arcane (Gnome), mage__fire (Human), mage__frost (High Order), rogue__subtlety (Night Elf); every Undead build moved +3 to +6 (rogues, Ret, Shadow, Smite, Affliction, Destruction Fire)
@@ -19,38 +27,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - found: 2026-12-03, master a80418a23
 - evidence: sim/ is unchanged between the 1a6cd9c6e sweep baseline and a80418a23 (`git diff --stat 1a6cd9c6e a80418a23c -- sim` touches only testdata and a test), so the hunter moves are the re-rank (37a2cb0e3, gear in bd004f0d5) alone. 5k, seed 1, report requests at every race (tools/audit/fairness/sweep.py), a80418a23 CLI: BM Orc 998.6 -> 1018.4 (+19.8), MM Orc 1028.8 -> 1052.7 (+23.9), LW Night Elf 1063.9 -> 1089.9 (+26.0), BM / MM pet variants +19.4 to +24.2; Survival, on its 2026-11-26 list, 942.0 unchanged. The Dec 1-2 batch moved the un-reranked specs at least as much as the hunters (results-20261202-1: Arms -74, Balance +42, rogues +17 to +30, Ret +23, Demonology +24, Feral -14, Affliction -14, Shadow -17), and their lists' `dps` now sit off their builds by far more than the ~-13 common offset (below): Arms -80, Shadow -33, Feral -27, Affliction -27, Balance +24, Seal Fate Swords +23, Mutilate +21, Seal Fate Daggers +18, Ret +14. Only the Warblade pick is measured as stale (fairness-20261202-1, +38 on Arms); the gain on the others is unmeasured and may be small, but they never got the search the hunters got after the same batch. Note on the offset: on lists whose spec code didn't change since they were made (mage -13 to -16) or that were made on the current hunter sim (BM -9.9, MM -13.4, LW -13.0) the list's `dps` reads 10 to 16 above its request, not within 2; a fixed-180 s run of the BM request closes only 1 of it, so it is the ranking's own measure (likely winner's curse on the best of many candidates), common to every list, and no unfairness (compare healer_gear-20261126-1, 1.4% for healers).
 - 2026-12-03 (pass 72, 39c0f8df0): no list re-ranked since; fairness-20261203-2 measures one stale pick (Blackhand's Breadth, +3 to +6 on Survival, Feral, rogues). Still open.
+- 2026-12-04 (hotfix follow-up, master 39e4bce88): Arms main hand re-ranked (fairness-20261202-1, +37.0) and the Affliction main hand with its enchant (fairness-20261201-2). The other lists named here are still on their Dec 3 sim. Still open.
 - proposed fix: re-rank the Survival list and every non-hunter, non-Enhancement DPS list on the current sim (the gear pass's step 4, same rules), Arms / Ret first (fairness-20261202-1), then the specs whose list gap is largest (Shadow, Feral, Affliction, Balance, rogues); re-sim the requests that change. Alternatively, record that only proc / haste-affected specs are re-ranked after a batch and list which.
-- needs: orchestrator fix
-
-### fairness-20261202-1: After 4ded70d27 (Warblade's frost hit no longer procs Weaponmaster / Unbridled Wrath) Destiny beats Warblade of Caer Darrow by 38 DPS on Arms and 23 to 47 on the other Warblade builds; their weapon was picked on the old sim
-- severity: high (Arms +4.1%: 935.2 -> 973.3 would move it from 10th to 7th on master; Shock Ret +2.6%)
-- affects: every request wearing Warblade (13982): warrior__arms, warrior__arms_dragonkin, warrior__arms-duty-battle-shout, warrior__arms-duty-sunder, paladin__level_60_shock_ret (and its two duty variants), paladin__level_60_sub_holy_undead; the Arms Phase 0 lists (ui/warrior/bis/level60_phase0_arms.bis.json, sim 6a5cacef822d, Warblade picked 38.9 above Destiny)
-- found: 2026-12-02, master 1a6cd9c6e
-- evidence: report request with only items[14].id changed (enchant kept), 20k, seeds 1 / 1000003, CLI 1a6cd9c6e (script $AUDIT_WORK/fairness/wb/run.py, scratch): warrior__arms Warblade 935.2 / 935.1, Destiny (647) 973.4 / 973.2 (+38.2), Blackblade of Shahram 946.8 / 947.1, Demonshear 934.5 / 935.6; arms_dragonkin Warblade 965.8 / 965.2, Destiny 1012.1 / 1013.6 (+47.4); shock_ret 887.7 / 887.8 -> 910.7 / 910.6 (+22.9); sub_holy_undead 1016.3 / 1015.8 -> 1040.8 / 1040.7 (+24.7). Destiny is already the Fury 2H and Ret pick, so it passes the same Phase 0 rules. Only the Enhancement list was re-ranked after the Dec 1-2 proc fixes; every other Phase 0 list is on a sim from before them (sim 287da91d / 34fe148a / 6a5cacef / 8d45b49e), so other picks that leaned on a now-fixed proc may be stale too; the Warblade is the one measured. Sure of the numbers.
-- 2026-12-03 (pass 71, a80418a23): the report re-sim (4f9d0c887) published Arms at 934.7 on Warblade; all eight requests still wear 13982, no list re-ranked. Still open.
-- 2026-12-03 (pass 72, 39c0f8df0): all eight requests still wear Warblade (13982). Still open.
-- proposed fix: re-rank the Arms (Horde and Alliance) and Ret Phase 0 mainhand on the current sim (expect Destiny), move the eight requests and their presets to the new pick, and re-sim them with the report re-sim of results-20261202-1.
-- needs: orchestrator fix
-
-### fairness-20261201-2: After the Revelation hotfix, Mighty Intellect beats Revelation on Affliction by 2.2 DPS; Shadow's margin narrows to 4.0
-- severity: low (0.23%; no place change)
-- affects: warlock__affliction (and its duty variants, same weapon); Shadow and Arcane keep Revelation
-- found: 2026-12-01, master 9c69e1c64
-- evidence: report request with the weapon enchant swapped, 20k iterations, seed 1, same binary (script /tmp/audit-work/fairness/rev/run.py, scratch): Affliction Revelation 940.4, Mighty Intellect (2568) 942.6, none 939.2 (Revelation is now worth +1.2, Mighty Intellect +3.4); Shadow 845.1 / 841.1 / 838.1; Arcane 826.0 / 804.4 / 793.3. Weapon - Spell Power (2504) sims higher for all three but is out (MC formula, standards 7, tools/audit/gear/std.py BAD_ENCH). Mighty Intellect is the allowed caster alternative (standards 7, borderline Revered).
-- 2026-12-02 (pass 70, 1a6cd9c6e): same script, 20k seeds 1 / 1000003 ($AUDIT_WORK/fairness/rev2/run.py): Affliction Revelation 930.5 / 930.5, Mighty Intellect 932.6 / 932.3 (+1.95), none 929.2 / 929.0; Shadow 845.1 / 841.1 / 838.1 (Revelation +4.0); Arcane 831.4 / 813.1 / 801.6 (Revelation +18.2). Still open for Affliction.
-- 2026-12-03 (pass 72, 39c0f8df0): no warlock enchant change; not re-measured. Still open.
-- proposed fix: re-run the warlock Phase 0 enchant pick (tools/rotopt/phase0_enchants.json) on the current sim; expect Mighty Intellect on the Affliction weapon (+2.2). Check the Affliction duty variants the same way.
-- needs: orchestrator fix
-
-### fairness-20261126-3: Blackblade of Shahram's Might of Shahram stuns the stun-immune boss, and since 8f5b59325 a stunned target can't dodge, parry or block, so seven Ret paladin builds gain about 1.2 DPS
-- severity: low (0.13%; no place in the ranking changes)
-- affects: paladin__level_60, paladin__level_60_sub_holy, paladin__level_60_sub_holy_undead and their four duty variants (every request wearing Blackblade of Shahram 12592); not Shock Ret (other weapon)
-- found: 2026-11-26, master ab3fff700
-- evidence: no paladin file changed in bfbee78fc..ab3fff700, yet the 5k sweep moved Ret +1.1 and Sub Holy +1.3 at every race (Shock Ret, warlocks, rogues 0.0). Paired 20k, seeds 1 / 1000003, same request, bfbee78fc vs ab3fff700 binaries: paladin__level_60 930.2 / 930.6 -> 931.5 / 931.7 (+1.20), sub_holy 902.3 / 901.7 -> 903.5 / 903.0 (+1.22), shock_ret +0.00, Affliction +0.00. Cause: 8f5b59325 added `if result.Target.PseudoStats.Stunned { return false }` to applyAttackTableBlock / Dodge / Parry (sim/core/spell_outcome.go); the only Level 60 stun on the boss is Might of Shahram (sim/common/item_effects.go:545-565), which sets Stunned on every ActiveTargetUnit with no StunImmune check, though the boss is StunImmune (sim/core/target.go:192; EV-0088: a stun misses a raid boss whole, as consumes.go:1438 does for explosives). Fairly sure of the cause (only stun setter at Level 60, only Blackblade builds moved); not confirmed with a patched binary. Script: $AUDIT_WORK/fairness/shahram/paired.py (scratch).
-- 2026-11-26 (pass 63, 2af970d74): no report request wears Blackblade of Shahram any more (518f23165: Ret to Destiny, Sub Holy and vs Undead back to Warblade), so the leak no longer touches the report; the missing StunImmune check in item_effects.go is still there and still applies to anyone who sims the blade. Kept open (low).
-- 2026-12-02 (pass 70, 1a6cd9c6e): still no StunImmune check in sim/common/item_effects.go; no report request wears the blade (fairness-20261202-1 measures it on Arms: 946.8, below Destiny). Still open (low).
-- 2026-12-03 (pass 72, 39c0f8df0): still no StunImmune check in sim/common/item_effects.go. Still open (low).
-- proposed fix: in Might of Shahram's ApplyEffects skip targets with StunImmune when sim.IsForever() (as the explosives do); expected -1.2 on the seven builds.
 - needs: orchestrator fix
 
 ### fairness-20261125-2: The explosive re-pick after EV-0088 reached only the hunters and Feral; every other melee build still takes no filler explosive and loses 2.7 to 7.3 DPS to Goblin Land Mine
@@ -127,6 +105,40 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261201-2: After the Revelation hotfix, Mighty Intellect beats Revelation on Affliction by 2.2 DPS; Shadow's margin narrows to 4.0
+- severity: low (0.23%; no place change)
+- affects: warlock__affliction (and its duty variants, same weapon); Shadow and Arcane keep Revelation
+- found: 2026-12-01, master 9c69e1c64
+- evidence: report request with the weapon enchant swapped, 20k iterations, seed 1, same binary (script /tmp/audit-work/fairness/rev/run.py, scratch): Affliction Revelation 940.4, Mighty Intellect (2568) 942.6, none 939.2 (Revelation is now worth +1.2, Mighty Intellect +3.4); Shadow 845.1 / 841.1 / 838.1; Arcane 826.0 / 804.4 / 793.3. Weapon - Spell Power (2504) sims higher for all three but is out (MC formula, standards 7, tools/audit/gear/std.py BAD_ENCH). Mighty Intellect is the allowed caster alternative (standards 7, borderline Revered).
+- 2026-12-02 (pass 70, 1a6cd9c6e): same script, 20k seeds 1 / 1000003 ($AUDIT_WORK/fairness/rev2/run.py): Affliction Revelation 930.5 / 930.5, Mighty Intellect 932.6 / 932.3 (+1.95), none 929.2 / 929.0; Shadow 845.1 / 841.1 / 838.1 (Revelation +4.0); Arcane 831.4 / 813.1 / 801.6 (Revelation +18.2). Still open for Affliction.
+- 2026-12-03 (pass 72, 39c0f8df0): no warlock enchant change; not re-measured. Still open.
+- proposed fix: re-run the warlock Phase 0 enchant pick (tools/rotopt/phase0_enchants.json) on the current sim; expect Mighty Intellect on the Affliction weapon (+2.2). Check the Affliction duty variants the same way.
+- needs: orchestrator fix
+- resolved: 2026-12-04, e3c3c5e45. bis_phase0.sh re-ranked the Affliction main hand and its enchants on the current sim (20k): Mighty Intellect 946.8, Revelation 944.8 (-1.9); Blade of the New Moon stays (Mindfang +7.5 is infeasible). The Affliction set, its Alliance copy, warlock__affliction and its two duty variants, and the Gnome and Human race rows wear Mighty Intellect: 20k seed 1, affliction 933.6 -> 935.7, -duty-curse 923.8 -> 925.9, -duty-recklessness 918.3 -> 920.3. warlock__affliction_shadow_bolt keeps Revelation: with Mighty Intellect it read 787.5 against 814.2 (fairness-20261204-1).
+
+### fairness-20261126-3: Blackblade of Shahram's Might of Shahram stuns the stun-immune boss, and since 8f5b59325 a stunned target can't dodge, parry or block, so seven Ret paladin builds gain about 1.2 DPS
+- severity: low (0.13%; no place in the ranking changes)
+- affects: paladin__level_60, paladin__level_60_sub_holy, paladin__level_60_sub_holy_undead and their four duty variants (every request wearing Blackblade of Shahram 12592); not Shock Ret (other weapon)
+- found: 2026-11-26, master ab3fff700
+- evidence: no paladin file changed in bfbee78fc..ab3fff700, yet the 5k sweep moved Ret +1.1 and Sub Holy +1.3 at every race (Shock Ret, warlocks, rogues 0.0). Paired 20k, seeds 1 / 1000003, same request, bfbee78fc vs ab3fff700 binaries: paladin__level_60 930.2 / 930.6 -> 931.5 / 931.7 (+1.20), sub_holy 902.3 / 901.7 -> 903.5 / 903.0 (+1.22), shock_ret +0.00, Affliction +0.00. Cause: 8f5b59325 added `if result.Target.PseudoStats.Stunned { return false }` to applyAttackTableBlock / Dodge / Parry (sim/core/spell_outcome.go); the only Level 60 stun on the boss is Might of Shahram (sim/common/item_effects.go:545-565), which sets Stunned on every ActiveTargetUnit with no StunImmune check, though the boss is StunImmune (sim/core/target.go:192; EV-0088: a stun misses a raid boss whole, as consumes.go:1438 does for explosives). Fairly sure of the cause (only stun setter at Level 60, only Blackblade builds moved); not confirmed with a patched binary. Script: $AUDIT_WORK/fairness/shahram/paired.py (scratch).
+- 2026-11-26 (pass 63, 2af970d74): no report request wears Blackblade of Shahram any more (518f23165: Ret to Destiny, Sub Holy and vs Undead back to Warblade), so the leak no longer touches the report; the missing StunImmune check in item_effects.go is still there and still applies to anyone who sims the blade. Kept open (low).
+- 2026-12-02 (pass 70, 1a6cd9c6e): still no StunImmune check in sim/common/item_effects.go; no report request wears the blade (fairness-20261202-1 measures it on Arms: 946.8, below Destiny). Still open (low).
+- 2026-12-03 (pass 72, 39c0f8df0): still no StunImmune check in sim/common/item_effects.go. Still open (low).
+- proposed fix: in Might of Shahram's ApplyEffects skip targets with StunImmune when sim.IsForever() (as the explosives do); expected -1.2 on the seven builds.
+- needs: orchestrator fix
+- resolved: 2026-12-04, 9855e5fac (mechanics-20261126-4).
+
+### fairness-20261202-1: After 4ded70d27 (Warblade's frost hit no longer procs Weaponmaster / Unbridled Wrath) Destiny beats Warblade of Caer Darrow by 38 DPS on Arms and 23 to 47 on the other Warblade builds; their weapon was picked on the old sim
+- severity: high (Arms +4.1%: 935.2 -> 973.3 would move it from 10th to 7th on master; Shock Ret +2.6%)
+- affects: every request wearing Warblade (13982): warrior__arms, warrior__arms_dragonkin, warrior__arms-duty-battle-shout, warrior__arms-duty-sunder, paladin__level_60_shock_ret (and its two duty variants), paladin__level_60_sub_holy_undead; the Arms Phase 0 lists (ui/warrior/bis/level60_phase0_arms.bis.json, sim 6a5cacef822d, Warblade picked 38.9 above Destiny)
+- found: 2026-12-02, master 1a6cd9c6e
+- evidence: report request with only items[14].id changed (enchant kept), 20k, seeds 1 / 1000003, CLI 1a6cd9c6e (script $AUDIT_WORK/fairness/wb/run.py, scratch): warrior__arms Warblade 935.2 / 935.1, Destiny (647) 973.4 / 973.2 (+38.2), Blackblade of Shahram 946.8 / 947.1, Demonshear 934.5 / 935.6; arms_dragonkin Warblade 965.8 / 965.2, Destiny 1012.1 / 1013.6 (+47.4); shock_ret 887.7 / 887.8 -> 910.7 / 910.6 (+22.9); sub_holy_undead 1016.3 / 1015.8 -> 1040.8 / 1040.7 (+24.7). Destiny is already the Fury 2H and Ret pick, so it passes the same Phase 0 rules. Only the Enhancement list was re-ranked after the Dec 1-2 proc fixes; every other Phase 0 list is on a sim from before them (sim 287da91d / 34fe148a / 6a5cacef / 8d45b49e), so other picks that leaned on a now-fixed proc may be stale too; the Warblade is the one measured. Sure of the numbers.
+- 2026-12-03 (pass 71, a80418a23): the report re-sim (4f9d0c887) published Arms at 934.7 on Warblade; all eight requests still wear 13982, no list re-ranked. Still open.
+- 2026-12-03 (pass 72, 39c0f8df0): all eight requests still wear Warblade (13982). Still open.
+- proposed fix: re-rank the Arms (Horde and Alliance) and Ret Phase 0 mainhand on the current sim (expect Destiny), move the eight requests and their presets to the new pick, and re-sim them with the report re-sim of results-20261202-1.
+- needs: orchestrator fix
+- resolved: 2026-12-04, e3c3c5e45. Arms main hand re-ranked on the current sim (bis_phase0.sh RANK_ONLY SLOTS=mainhand): Destiny takes Warblade's place, +37.0 (0.6) at 20,000 iterations; the list scores 979.32 (was 939.73). The Arms gear set and its Alliance copy, the four Arms requests and the five Alliance race rows (race_gear.py --write) wear Destiny. The Ret Warblade sets (level60_phase0_ret_shock, _ret_undead) and their four requests take it too: paired 20k, labeled rands, seeds 1 / 1000003, shock_ret +27.5 / +23.4, sub_holy_undead +24.7 / +24.7. Report requests, 20k seed 1 vs master 39e4bce88: arms 936.1 -> 973.2, arms_dragonkin 966.1 -> 1012.9, arms-duty-sunder 892.0 -> 933.0, arms-duty-battle-shout 933.0 -> 970.1, shock_ret 890.7 -> 918.3 (with the Libram fix), shock_ret duty variants +24.8 / +24.9, sub_holy_undead 1022.4 -> 1047.7. Lead check: Arms' list read 1016.7 -> 939.7 at the ring re-rank from sim changes alone; bisected on the master Arms request it is 4ded70d27 (Iceblade's / Warblade's frost hit suppresses procs, -68.2: 1011.1 -> 942.9) plus 98574786e (one elixir per stat, -7.6) and +0.9 since; both are deliberate fixes, so the drop is right, and this re-pick takes back 37 of it.
 
 ### fairness-20261203-2: After Blackhand's Breadth's mark stopped missing (3ad9ef6b0), it beats Chained Essence of Eranikus on Survival, Feral and four rogue builds by 3 to 6 DPS; their trinkets were picked on the old sim
 - severity: medium (0.35% to 0.6%; no place change measured)
@@ -298,4 +310,3 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: re-run the hunter race sweep at 120/180/300 sec on the current Marksmanship presets; if Human still leads, switch the Marksmanship presets (and their duty builds) to Human, regenerate the requests and re-publish (+2.5 DPS).
 - needs: orchestrator fix
 - resolved: 2026-10-26, cdceb56c4 (Marksmanship plays a Human; report at 74b3a5f: Human 1139.6, best race, published 1139.4)
-

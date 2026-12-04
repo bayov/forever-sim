@@ -790,3 +790,11 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-04 18:58 | tank_mechanics | pass 42 | master bebbff3ab8 | quiet | Undead paladin ToG change within noise
 2026-12-04 18:58 | tank_rotations | pass 41 | master bebbff3ab8 | quiet | comment-only change
 2026-12-04 18:58 | tank_fairness | pass 43 | master bebbff3ab8 | quiet | ranking unchanged; -20261126-3 re-measured +66
+2026-12-04 21:00 | mechanics | hotfix follow-up | master 39e4bce88 | 7 resolved | Shank, Libram of Law, swap ranged speed, Shahram stun, Weakening Disease, category 30 (robe -4.4 / -9.7 mage); 5 open
+2026-12-04 21:00 | rotations | hotfix follow-up | master 39e4bce88 | 1 resolved, 1 new | -20261204-1 robe press vs gem / rune
+2026-12-04 21:00 | fairness | hotfix follow-up | master 39e4bce88 | 3 resolved, 1 new | Arms / Ret Destiny (+37 Arms), Affliction Mighty Intellect (+2.1); shadow bolt keeps Revelation
+2026-12-04 21:00 | gear | hotfix follow-up | master 39e4bce88 | 2 resolved, 1 partly | six items added to phase0_content; owned picks skip the check
+2026-12-04 21:00 | results | hotfix follow-up | master 39e4bce88 | 1 resolved | moves since the last shared run match known commits
+2026-12-04 21:00 | tank_gear | hotfix follow-up | master 39e4bce88 | 1 resolved | Chained Essence beats Blackhand's Breadth on every tank preset; no change
+2026-12-04 21:00 | healer_mechanics | hotfix follow-up | master 39e4bce88 | 3 resolved | Oath 60 min, Mana Well EnergizeMP5, Riptide 150 / 180 / 230
+2026-12-04 21:00 | gear | hotfix follow-up | master 39e4bce88 | fix | five rogue effects files re-measured on the Blackhand's Breadth sets (TestEffectsFilesMatchGearSets failed on master)
