@@ -363,9 +363,18 @@ var spiritcallersStormBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Reduces the cooldown of your Lava Burst spell by 1 sec. The November 2 development notes
-	// removed Lava Burst, so it does nothing until the client gives the set a new 5 piece bonus.
-	5: func(agent core.Agent) {},
+	// Reduces the cooldown of your Lightning Mastery spell by 30 sec (1301711), server hotfix push 114145
+	// (Dec 4): SpellEffect 1326937 went from -1000 on Lava Burst (mask 4096) to -30000 on Lightning
+	// Mastery (mask 16384). Before it the bonus took 1 sec off Lava Burst, which the November 2
+	// development notes removed.
+	5: func(agent core.Agent) {
+		shaman := agent.(ShamanAgent).GetShaman()
+		shaman.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 16166 && spell.CD.Timer != nil {
+				spell.CD.Duration -= time.Second * 30
+			}
+		})
+	},
 }
 
 // ItemSetElementalSyntheticPhase1 is the set of the synthetic Phase 1 elemental items

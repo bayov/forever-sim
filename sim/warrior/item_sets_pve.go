@@ -812,11 +812,12 @@ var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Reduces the cooldown of your Recklessness ability by 30 sec.
+	// Reduces the cooldown of your Bloodrage ability by 30 sec (1301721), server hotfix push 114145
+	// (Dec 4): SpellEffect 1326960 moved its -30000 from Recklessness (mask 16) to Bloodrage (mask 256).
 	5: func(agent core.Agent) {
 		warrior := agent.(WarriorAgent).GetWarrior()
 		warrior.OnSpellRegistered(func(spell *core.Spell) {
-			if spell.ActionID.SpellID == 1719 {
+			if spell.ActionID.SpellID == 2687 {
 				spell.CD.Duration -= time.Second * 30
 			}
 		})
@@ -834,17 +835,19 @@ var ItemSetWarriorTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 		2: func(agent core.Agent) {
 			agent.GetCharacter().AddStat(stats.Defense, 7)
 		},
-		// Reduces the cooldown of your Intervene ability by 10 sec (1301071): not simmed.
+		// Reduces the cooldown of your Challenging Shout ability by 5 min (1301071; Intervene -10 sec
+		// before server hotfix push 114145 (Dec 4), SpellEffect 1326014 -10000 to -300000): not simmed.
 		3: func(agent core.Agent) {},
 		// Reduces the chance for your melee attacks to be Dodged or Parried by 1.2% (1301096): not
 		// simmed (the core has no parry reduction; the presets wear two pieces).
 		4: func(agent core.Agent) {},
-		// Reduces the cooldown of your Shield Wall ability by 30 sec (1301722).
+		// Reduces the cooldown of your Last Stand ability by 60 sec (1301722), server hotfix push 114145
+		// (Dec 4): SpellEffect 1326962 went from Shield Wall -30000 to Last Stand -60000.
 		5: func(agent core.Agent) {
 			warrior := agent.(WarriorAgent).GetWarrior()
 			warrior.OnSpellRegistered(func(spell *core.Spell) {
-				if spell.ActionID.SpellID == 871 {
-					spell.CD.Duration -= time.Second * 30
+				if spell.ActionID.SpellID == 12975 {
+					spell.CD.Duration -= time.Second * 60
 				}
 			})
 		},

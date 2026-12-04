@@ -101,12 +101,12 @@ type Mage struct {
 	PresenceOfMindAura  *core.Aura
 	WintersChillAuras   core.AuraArray
 
-	// Chances added up by the talents and the Manaflare set, read when the proc rolls.
-	fingersOfFrostChance         float64
-	wintersChillChance           float64
-	frostfireMissileBarrageBonus float64
-	frostfireFingersOfFrostBonus float64
-	frostfireCombustionCrit      float64
+	// Chances added up by the talents, read when the proc rolls.
+	fingersOfFrostChance float64
+	wintersChillChance   float64
+
+	// Critical strikes Combustion lasts past its 3, from the Manaflare Regalia 5 piece.
+	combustionExtraCrits int
 
 	// Whether the last Arcane Missiles cast used up Missile Barrage, so Clearcasting can stay.
 	arcaneMissilesOnBarrage bool

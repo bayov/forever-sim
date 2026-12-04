@@ -494,14 +494,21 @@ var manaflareRegaliaBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Your Frostfire Bolt spell has a 10% increased chance to trigger Missile Barrage, gains 10%
-	// increased critical strike chance while your Combustion spell is active, and has a 10%
-	// increased chance to trigger Fingers of Frost.
+	// Reduces the cooldown of Arcane Power by 60 sec, Combustion lasts until you have dealt 4
+	// critical strikes, and +5% chance to trigger Fingers of Frost (1301488), server hotfix push
+	// 114145 (Dec 4). It replaced the Frostfire Bolt bonuses (+10% Missile Barrage and Fingers of
+	// Frost chance, +10% crit while Combustion is up). SpellEffect 1326612 takes 60000 off Arcane
+	// Power's cooldown (aura 107 on mask_1 524288) and 1326613 adds 1 to Combustion's crit count.
+	// 1326614 (+5, misc 12, on mask_3 1<<30) is not simmed: no mage spell carries that class mask
+	// bit in client 1.60.1.71139 (Fingers of Frost, 400647, has none), so what it reaches is unclear.
 	5: func(agent core.Agent) {
 		mage := agent.(MageAgent).GetMage()
-		mage.frostfireMissileBarrageBonus += 0.10
-		mage.frostfireFingersOfFrostBonus += 0.10
-		mage.frostfireCombustionCrit += 10 * core.SpellCritRatingPerCritChance
+		mage.combustionExtraCrits++
+		mage.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 12042 && spell.CD.Timer != nil {
+				spell.CD.Duration -= time.Second * 60
+			}
+		})
 	},
 }
 
