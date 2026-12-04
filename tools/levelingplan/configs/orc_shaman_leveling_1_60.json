@@ -1,0 +1,23 @@
+{
+	"player": {
+		"race": "RaceOrc",
+		"class": "ClassShaman",
+		"profession1": "Engineering",
+		"profession2": "Leatherworking",
+		"enhancementShaman": {"options": {"shamanImbue": "RockbiterWeapon"}}
+	},
+	"leveling": {"mobLevelOffset": -1},
+	"fromLevel": 1,
+	"toLevel": 60,
+	"planFile": "../../../ui/enhancement_shaman/apls/leveling_plan_audited.json",
+	"trainingFile": "../../../ui/enhancement_shaman/leveling_training.json",
+	"routeFile": "../../../ui/enhancement_shaman/leveling_route.json",
+	"requiredTalents": [
+		{"talent": "Improved Ghost Wolf", "points": 2, "level": 27},
+		{"talent": "Spirit Weapons", "points": 1, "level": 31}
+	],
+	"rotationTemplate": "shaman_enh_leveling",
+	"weights": {"free": "../../../ui/enhancement_shaman/leveling_weights.json"},
+	"gearSeed": 1,
+	"seed": 1
+}
