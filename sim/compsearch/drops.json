@@ -98,147 +98,67 @@
 		"trueshot_aura"
 	],
 	"hunter__beast-mastery": [
-		"battle_shout",
-		"blessing_of_might",
-		"furious_howl",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury"
+		"power_word_fortitude"
 	],
 	"hunter__beast-mastery+camps": [
-		"battle_shout",
-		"blessing_of_might",
 		"camp.first_aid_kit",
-		"camp.lodestone",
-		"camp.sharpening_wheel",
-		"furious_howl",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury"
+		"power_word_fortitude"
 	],
 	"hunter__beast-mastery-tallstrider": [
-		"battle_shout",
-		"blessing_of_might",
-		"furious_howl",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury"
+		"power_word_fortitude"
 	],
 	"hunter__beast-mastery-tallstrider+camps": [
-		"battle_shout",
-		"blessing_of_might",
 		"camp.first_aid_kit",
-		"camp.lodestone",
-		"camp.sharpening_wheel",
-		"furious_howl",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury"
+		"power_word_fortitude"
 	],
 	"hunter__beast-mastery-wolf": [
-		"battle_shout",
-		"blessing_of_might",
 		"furious_howl",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury"
+		"power_word_fortitude"
 	],
 	"hunter__beast-mastery-wolf+camps": [
-		"battle_shout",
-		"blessing_of_might",
 		"camp.first_aid_kit",
-		"camp.lodestone",
-		"camp.sharpening_wheel",
 		"furious_howl",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury"
+		"power_word_fortitude"
 	],
 	"hunter__marksmanship": [
-		"battle_shout",
-		"blessing_of_might",
-		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury",
 		"trueshot_aura"
 	],
 	"hunter__marksmanship+camps": [
-		"battle_shout",
-		"blessing_of_might",
 		"camp.first_aid_kit",
-		"camp.lodestone",
-		"camp.sharpening_wheel",
-		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury",
 		"trueshot_aura"
 	],
 	"hunter__marksmanship-tallstrider": [
-		"battle_shout",
-		"blessing_of_might",
-		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury",
 		"trueshot_aura"
 	],
 	"hunter__marksmanship-tallstrider+camps": [
-		"battle_shout",
-		"blessing_of_might",
 		"camp.first_aid_kit",
-		"camp.lodestone",
-		"camp.sharpening_wheel",
-		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury",
 		"trueshot_aura"
 	],
 	"hunter__marksmanship-wolf": [
-		"battle_shout",
-		"blessing_of_might",
 		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury",
 		"trueshot_aura"
 	],
 	"hunter__marksmanship-wolf+camps": [
-		"battle_shout",
-		"blessing_of_might",
 		"camp.first_aid_kit",
-		"camp.lodestone",
-		"camp.sharpening_wheel",
 		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude",
-		"strength_of_earth_totem",
-		"totem_weapon_flametongue",
-		"totem_weapon_windfury",
 		"trueshot_aura"
 	],
 	"hunter__survival": [
@@ -260,13 +180,11 @@
 		"power_word_fortitude"
 	],
 	"hunter__survival-wolf": [
-		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude"
 	],
 	"hunter__survival-wolf+camps": [
 		"camp.first_aid_kit",
-		"furious_howl",
 		"judgement_of_the_crusader",
 		"power_word_fortitude"
 	],
@@ -729,7 +647,6 @@
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -738,13 +655,11 @@
 	"warlock__demonology+camps": [
 		"battle_shout",
 		"blessing_of_might",
-		"camp.first_aid_kit",
 		"camp.lodestone",
 		"camp.sharpening_wheel",
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -756,7 +671,6 @@
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -765,13 +679,11 @@
 	"warlock__demonology-duty-curse+camps": [
 		"battle_shout",
 		"blessing_of_might",
-		"camp.first_aid_kit",
 		"camp.lodestone",
 		"camp.sharpening_wheel",
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -783,7 +695,6 @@
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -792,13 +703,11 @@
 	"warlock__demonology-duty-recklessness+camps": [
 		"battle_shout",
 		"blessing_of_might",
-		"camp.first_aid_kit",
 		"camp.lodestone",
 		"camp.sharpening_wheel",
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -810,7 +719,6 @@
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -819,13 +727,11 @@
 	"warlock__destruction+camps": [
 		"battle_shout",
 		"blessing_of_might",
-		"camp.first_aid_kit",
 		"camp.lodestone",
 		"camp.sharpening_wheel",
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -837,7 +743,6 @@
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -846,13 +751,11 @@
 	"warlock__destruction-duty-curse+camps": [
 		"battle_shout",
 		"blessing_of_might",
-		"camp.first_aid_kit",
 		"camp.lodestone",
 		"camp.sharpening_wheel",
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -864,7 +767,6 @@
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -873,13 +775,11 @@
 	"warlock__destruction-duty-recklessness+camps": [
 		"battle_shout",
 		"blessing_of_might",
-		"camp.first_aid_kit",
 		"camp.lodestone",
 		"camp.sharpening_wheel",
 		"furious_howl",
 		"grace_of_air_totem",
 		"judgement_of_the_crusader",
-		"power_word_fortitude",
 		"strength_of_earth_totem",
 		"totem_weapon_flametongue",
 		"totem_weapon_windfury",
@@ -894,14 +794,12 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__arms+camps": [
 		"arcane_brilliance",
 		"blessing_of_wisdom",
 		"camp.faction_banner",
-		"camp.first_aid_kit",
 		"camp.incense_candle",
 		"camp.mana_well",
 		"divine_spirit",
@@ -910,7 +808,6 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__arms-duty-battle-shout": [
@@ -923,14 +820,12 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__arms-duty-battle-shout+camps": [
 		"arcane_brilliance",
 		"blessing_of_wisdom",
 		"camp.faction_banner",
-		"camp.first_aid_kit",
 		"camp.incense_candle",
 		"camp.mana_well",
 		"divine_spirit",
@@ -940,7 +835,6 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__arms-duty-sunder": [
@@ -977,14 +871,12 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__arms_dragonkin+camps": [
 		"arcane_brilliance",
 		"blessing_of_wisdom",
 		"camp.faction_banner",
-		"camp.first_aid_kit",
 		"camp.incense_candle",
 		"camp.mana_well",
 		"divine_spirit",
@@ -993,7 +885,6 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__fury": [
@@ -1005,14 +896,12 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__fury+camps": [
 		"arcane_brilliance",
 		"blessing_of_wisdom",
 		"camp.faction_banner",
-		"camp.first_aid_kit",
 		"camp.incense_candle",
 		"camp.mana_well",
 		"divine_spirit",
@@ -1021,7 +910,6 @@
 		"judgement_of_wisdom",
 		"mana_spring_totem",
 		"mana_tide_totems",
-		"power_word_fortitude",
 		"trueshot_aura"
 	],
 	"warrior__fury-duty-battle-shout": [

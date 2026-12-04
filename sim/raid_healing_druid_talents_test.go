@@ -41,22 +41,48 @@ func TestDruidReflection(t *testing.T) {
 	}
 }
 
-// Nature's Focus 5/5: a 70% chance a hit taken doesn't push a Healing Touch back.
+// Nature's Focus 5/5: a 70% chance a hit taken doesn't push a Healing Touch back. It reads the share of
+// the hits taken during a Healing Touch that push it back, not the pushbacks of two runs against each
+// other: without the talent every pushback makes the cast longer and so catches more hits, and a druid
+// casting faster runs out of mana sooner, so the two runs don't cast for the same time.
 func TestDruidNaturesFocus(t *testing.T) {
-	pushbacks := func(points int) (n int) {
-		hits := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 50, MaxDamage: 50, Who: proto.RaidDamageEvent_NotTanks, EverySeconds: 1, FirstAt: 1}
+	reHit := regexp.MustCompile(`^\[[\d.]+\] \[Target 1\] \[1 \(#2\)\] .* for [\d.]+ damage`)
+	rePush := regexp.MustCompile(`\(#2\)\] Cast \{SpellID: 25297\} pushed back to complete at ([\d.]+)`)
+	share := func(points int) (pushed, hits int) {
+		raidHits := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 50, MaxDamage: 50, Who: proto.RaidDamageEvent_NotTanks, EverySeconds: 1, FirstAt: 1}
 		rsr := druidRaid(t, map[string]int{"naturesFocus": points}, 0, castAt(htTop, "Tank", ""))
-		rsr.Encounter.RaidDamage = []*proto.RaidDamageEvent{hits}
-		for _, line := range runDruidLog(t, rsr).lines {
-			if strings.Contains(line, "(#2)] Cast {SpellID: 25297} pushed back") {
-				n++
+		rsr.Encounter.RaidDamage = []*proto.RaidDamageEvent{raidHits}
+		// Four seeds, for some 300 hits with the talent.
+		for seed := int64(1); seed <= 4; seed++ {
+			rsr.SimOptions.RandomSeed = seed
+			start, end := -1.0, -1.0
+			for _, line := range runDruidLog(t, rsr).lines {
+				if m := reCast.FindStringSubmatch(line); m != nil && m[2] == "25297" {
+					ct, _ := strconv.ParseFloat(m[4], 64)
+					if m[5] == "ms" {
+						ct /= 1000
+					}
+					start, end = logTime(line), logTime(line)+ct
+				} else if m := rePush.FindStringSubmatch(line); m != nil {
+					pushed++
+					end, _ = strconv.ParseFloat(m[1], 64)
+				} else if reHit.MatchString(line) {
+					if at := logTime(line); at > start+0.001 && at < end-0.001 {
+						hits++
+					}
+				}
 			}
 		}
-		return n
+		return pushed, hits
 	}
-	without, with := pushbacks(0), pushbacks(5)
-	if without < 20 || float64(with) > 0.45*float64(without) || float64(with) < 0.15*float64(without) {
-		t.Errorf("%d pushbacks with Nature's Focus 5/5, %d without; want about 30%%", with, without)
+	pushed0, hits0 := share(0)
+	pushed5, hits5 := share(5)
+	t.Logf("pushed back by %d of %d hits without the talent, %d of %d with 5/5", pushed0, hits0, pushed5, hits5)
+	if hits0 < 20 || float64(pushed0) < 0.98*float64(hits0) {
+		t.Errorf("without Nature's Focus %d of %d hits taken during a Healing Touch pushed it back, want all (a hit on the cast's last instant may count either way)", pushed0, hits0)
+	}
+	if r := float64(pushed5) / float64(max(1, hits5)); hits5 < 100 || r < 0.2 || r > 0.4 {
+		t.Errorf("with Nature's Focus 5/5 %d of %d hits taken during a Healing Touch pushed it back, want about 30%%", pushed5, hits5)
 	}
 }
 

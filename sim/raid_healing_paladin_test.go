@@ -46,9 +46,10 @@ func castsBySpell(m *proto.UnitMetrics) map[int32]int32 {
 
 // The tank healer in a 5 minute fight: Oath of Light on the tank, Divine Favor on its cooldown, Holy
 // Light at the tank, Illumination's mana back, and the tank alive for most of it (one healer against
-// 1,500 damage a second runs dry by the end).
+// 1,500 damage a second runs dry by the end). The bench's Phase 0 set (pre-raid gear, since f9808629)
+// runs dry sooner than the gear this was tuned on, so the raid pulse is 500 to 600 (was 600 to 700).
 func TestHealingFightHolyPaladinTankHealer(t *testing.T) {
-	pulse := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 600, MaxDamage: 700, Who: proto.RaidDamageEvent_NotTanks, EverySeconds: 6, FirstAt: 3}
+	pulse := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 500, MaxDamage: 600, Who: proto.RaidDamageEvent_NotTanks, EverySeconds: 6, FirstAt: 3}
 	rsr := paladinHealingRaid(t, false, 1, 1, 3, pulse)
 	rsr.Encounter.Duration = 300
 	res := runRaid(t, rsr)

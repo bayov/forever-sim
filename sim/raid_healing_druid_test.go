@@ -53,6 +53,10 @@ func druidRaid(t *testing.T, talents map[string]int, mages int, items ...string)
 	healer.TalentsString = druidTalents(talents)
 	// A race without haste, so cast times read as the spells'.
 	healer.Race = proto.Race_RaceNightElf
+	// The tests read Swiftmend's cooldown and Regrowth's heal with Idol of Swiftness in the ranged slot,
+	// whichever idol the bench wears (its Phase 0 set wears Idol of Rejuvenation, which adds 5% to
+	// Regrowth on a Rejuvenated target).
+	healer.Equipment.Items[proto.ItemSlot_ItemSlotRanged] = &proto.ItemSpec{Id: druid.IdolOfSwiftness}
 	rsr.Raid.Parties[0].Players = append([]*proto.Player{rsr.Raid.Parties[0].Players[0], healer}, rsr.Raid.Parties[0].Players[1:]...)
 	for i, p := range rsr.Raid.Parties[0].Players {
 		p.Name = strconv.Itoa(i)
