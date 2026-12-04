@@ -8847,8 +8847,130 @@
    "date": "2026-12-01",
    "baselineData": "4f9d0c887909e78dbf53ade4244775a0b2f8b04d",
    "endData": null,
-   "lines": [],
-   "internal": [],
+   "lines": [
+    {
+     "title": "Stamina gives 15 health a point",
+     "kind": "game",
+     "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+     ],
+     "builds": [],
+     "note": "Every point of Stamina above 20 now gives 15 health instead of 10, so every tank and healer number moves: Tanking scores rise for 11 of the 12 presets (Protection Warrior balanced 3,166 to 3,668, Bear balanced 3,570 to 4,059, Warden balanced 1,191 to 2,167); only the Protection Paladin's max survival score dips (1,722 to 1,660). Healers carry 5% to 24% more because the raid has more health to save (Holy Priest raid healer 1.48 to 1.84, Holy Paladin tank healer 1.11 to 1.23). Undead's Touch of the Grave drains a share of the Undead player's own health, so it grew with it: the Undead DPS presets gain 0.4% to 0.7% (Retribution 953.0 to 957.3, Seal Fate Swords 875.3 to 881.4, Combat Daggers 845.2 to 851.0, Shadow 845.2 to 848.3, Smite 678.6 to 682.0, Affliction 930.1 to 933.3, Destruction Fire 823.6 to 827.2).",
+     "commits": [
+      "08ddfa19d"
+     ]
+    },
+    {
+     "title": "Healing potions, food and bandages heal 25% more",
+     "kind": "game",
+     "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+     ],
+     "builds": [],
+     "note": "Health from healing potions, food and bandages, and mana from drinks, are up 25%. No report preset uses these in its fights (tanks drink Greater Stoneshield, healers Major Mana Potions), so no number moves.",
+     "commits": [
+      "08ddfa19d"
+     ],
+     "moves": false
+    },
+    {
+     "title": "Blackhand's Breadth's mark always lands",
+     "kind": "game",
+     "classes": [
+      "Hunter",
+      "Warrior",
+      "Shaman",
+      "Paladin",
+      "Rogue"
+     ],
+     "builds": [],
+     "note": "The trinket's mark is now physical and can't miss. Builds that wear it gain about 0.3 to 0.6 DPS (Marksmanship 1052.4 to 1052.9, Fury 976.4 to 976.8, Enhancement 947.0 to 947.6).",
+     "commits": [
+      "3ad9ef6b0"
+     ]
+    },
+    {
+     "title": "The Magician's Cord and Don Rodrigo's Band open to more classes",
+     "kind": "game",
+     "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+     ],
+     "builds": [],
+     "moves": false,
+     "note": "Priests and warlocks can wear The Magician's Cord, every class can wear Don Rodrigo's Band, and it can't be worn together with Don Julio's Band. Neither beats the gear the presets already wear, so no preset changes.",
+     "commits": [
+      "aaf939b00",
+      "9515f9857"
+     ]
+    },
+    {
+     "title": "Fingers of Frost rolls once a wave of Blizzard",
+     "kind": "game",
+     "classes": [
+      "Mage"
+     ],
+     "builds": [],
+     "moves": false,
+     "note": "Fingers of Frost rolls once a cast of an area spell instead of once a target struck. No preset casts Blizzard or Cone of Cold on the single boss, so nothing moves.",
+     "commits": [
+      "5f088bfe2"
+     ]
+    },
+    {
+     "title": "Fixes with no preset effect: Chastise, Intensity, Grimstitch, Fengus' Ferocity, Genesis, Chain Lightning",
+     "kind": "game",
+     "classes": [
+      "Priest",
+      "Warlock",
+      "Rogue",
+      "Druid",
+      "Shaman"
+     ],
+     "builds": [],
+     "moves": false,
+     "note": "Chastise works in Shadowform, Intensity covers Incinerate, the Grimstitch five-piece bonus covers Death Mark, Fengus' Ferocity gives 115 spell power, Genesis covers Hurricane and Tranquility, and Chain Lightning spends Clearcasting. No report preset casts these spells or wears these items, so no number moves.",
+     "commits": [
+      "c071d1819",
+      "2b398b601",
+      "3f1c2708d",
+      "23e7db886"
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "commit": "ef5bbc2d4",
+     "why": "test only"
+    },
+    {
+     "commit": "41c751122",
+     "why": "test only"
+    }
+   ],
    "source": {
     "label": "Blizzard: WoW Forever Hotfixes, December 1, 2026",
     "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040/17"
