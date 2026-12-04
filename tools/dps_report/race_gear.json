@@ -2228,26 +2228,26 @@
   "presetFaction": "Horde",
   "bonusStats": {
    "MeleeHit": -1.0,
-   "MeleeCrit": 0.182,
-   "Strength": 4.274,
-   "AttackPower": 3.631,
-   "RangedAttackPower": 3.631,
-   "Agility": 1.369
+   "MeleeCrit": 0.177,
+   "Strength": 4.429,
+   "AttackPower": 3.533,
+   "RangedAttackPower": 3.533,
+   "Agility": 1.332
   },
   "shares": {
-   "Strength": 42.7,
-   "CritRating": 25.4,
-   "AttackPowerBoth": 18.2,
-   "Agility": 13.7
+   "Strength": 44.3,
+   "CritRating": 24.7,
+   "AttackPowerBoth": 17.7,
+   "Agility": 13.3
   },
-  "dpsPreset": 995.2,
-  "dpsSwap": 1001.0,
-  "gain": 5.79,
+  "dpsPreset": 957.71,
+  "dpsSwap": 963.2,
+  "gain": 5.49,
   "se": 0.06,
-  "seUnpaired": 0.6,
+  "seUnpaired": 0.64,
   "bonusKept": true,
   "keep": true,
-  "note": "Alliance: wears level60_phase0_arms_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 4.3 Strength, 3.6 attack power, 0.18% crit and 1.4 Agility"
+  "note": "Alliance: wears level60_phase0_arms_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 4.4 Strength, 3.5 attack power, 0.18% crit and 1.3 Agility"
  },
  "warrior__arms.NightElf": {
   "build": "warrior__arms",
