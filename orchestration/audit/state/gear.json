@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
- "last_pass_at": "2026-12-03T18:58:16Z",
- "pass": 92,
+ "last_pass_at": "2026-12-04T00:48:15Z",
+ "pass": 93,
  "result": "quiet",
- "note": "Pass 92: master 39c0f8df0. Only standards 45 (Dec 1 hotfix: outdoor mob damage, FoF, Clearcasting, pets) changed; not a gear rule. No watched gear files changed. Enh findings 1 and 2 still open.",
+ "note": "Pass 93: master 371d54dfb. Dec 3 re-rank (9515f9857, Magician's Cord and Don Rodrigo's Band): 16 lists re-ranked, no bis pick moved, no gear set or request changed, no standards change. phase0_check.py finds only known items (Enh findings 1 and 2, DPS close calls under 2 DPS). Lists vs shared run within about 1%. Enh findings 1 and 2 still open.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T19:14:23Z"
+ "checked_at": "2026-12-04T00:48:18Z"
 }

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "39c0f8df0fc5663f30d150b373eea49ff2af0691"
+  "master": "371d54dfb0c6b23fe69e33e7b4814b89900df3d1"
  },
  "last_pass_at": "2026-12-03T18:49:22Z",
  "pass": 24,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-03T19:14:23Z",
+ "checked_at": "2026-12-04T00:48:18Z",
  "note": "Pass 24: only standards.md (rule 45, Dec 1 hotfix items: outdoor mob damage, FoF, pets) changed on watched paths; no tank list, request or gear set changed; no new findings."
 }

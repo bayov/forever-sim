@@ -774,3 +774,4 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-03 19:14 | tank_rotations | pass 39 | master 39c0f8df0 | quiet | all rows up from Stamina hotfix only; no rotation change
 2026-12-03 19:14 | tank_gear | pass 24 | master 39c0f8df0 | quiet | only standards.md rule 45 changed
 2026-12-03 19:14 | tank_fairness | pass 41 | master 39c0f8df0 | quiet | bear passes warrior at Max survival via health; no unequal term
+2026-12-04 00:48 | gear | pass 93 | master 371d54dfb0 | quiet | 17 files = one re-rank commit (Dec 1 hotfix), no bis pick moved
