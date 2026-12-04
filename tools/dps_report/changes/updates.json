@@ -8846,7 +8846,7 @@
    "title": "Blizzard hotfixes of December 1",
    "date": "2026-12-01",
    "baselineData": "4f9d0c887909e78dbf53ade4244775a0b2f8b04d",
-   "endData": null,
+   "endData": "6cc4ed02177b07f9a26b1c0491abe6c9a56ee4e3",
    "lines": [
     {
      "title": "Stamina gives 15 health a point",
@@ -8979,6 +8979,16 @@
     "label": "Blizzard: WoW Forever Hotfixes, December 1, 2026",
     "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040/17"
    }
+  },
+  {
+   "id": "2026-12-04-hotfix-followup",
+   "type": "sim",
+   "title": "Fixes after the December 1 hotfixes: Touch of the Grave, ring picks and mechanics",
+   "date": "2026-12-04",
+   "baselineData": "6cc4ed02177b07f9a26b1c0491abe6c9a56ee4e3",
+   "endData": null,
+   "lines": [],
+   "internal": []
   }
  ]
 }
