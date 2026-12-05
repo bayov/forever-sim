@@ -1,15 +1,15 @@
 {
  "last": {
-  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
+  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
  },
- "last_pass_at": "2026-12-05T00:55:00Z",
- "pass": 41,
+ "last_pass_at": "2026-12-05T07:30:00Z",
+ "pass": 42,
  "result": "quiet",
- "note": "Pass 41, master fb177b9cbe: 9855e5fac Riptide 150/180/230 (matches client 71139 SpellPower), Oath of Light 60 min, Mana Well EnergizeMP5 re-checked (-11, -17, -19 resolved); Libram of Law and healbench ring change reach no heal. Post 18 (Dec 3 notes) has no healer line. Client 71139.",
- "client_build": "1.60.1.71139",
+ "note": "Pass 42, master b15ab7057c: no code change. Client 71309 writes Genesis->Tranquility and the Dreamstate rework (20%/pt) into the client, both already on master; Revelation proc mask, consumable x1.25 reach no healer. Post 19 (Dec 4) has no healer line.",
+ "client_build": "1.60.1.71309",
  "dev_notes_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/18",
-  "date": "2026-12-04T00:06:30Z"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/19",
+  "date": "2026-12-05T02:13:00Z"
  },
- "checked_at": "2026-12-05T00:55:00Z"
+ "checked_at": "2026-12-05T06:51:11Z"
 }

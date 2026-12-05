@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
+  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
  },
  "last_pass_at": "2026-12-05T01:05:00Z",
  "pass": 41,
@@ -8,5 +8,5 @@
  "baseline": "fb177b9cb",
  "note": "bebbff3ab..fb177b9cb: paladin ring 18103->22433 + Oath of Light 60 min, Riptide client mana, raid filler's mana gem sharing Demonic Rune's 60 s category (9855e5fac). Re-benched 42 cells (all raid, tank paladin and shaman; seed 101, 1,000 it) into bench_fb177b9.tsv, tank priests/druid carried from bench_39c0f8d. Tank Disc 1.341, Holy 1.314, druid 1.311, shaman 1.300, paladin 1.236; raid Holy 1.824, druid 1.739, shaman 1.708, paladin 1.677. Rankings unchanged.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-05T01:10:23Z"
+ "checked_at": "2026-12-05T06:51:11Z"
 }

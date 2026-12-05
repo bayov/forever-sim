@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
+  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
  },
  "last_pass_at": "2026-12-05T01:04:08Z",
  "pass": 37,
@@ -8,5 +8,5 @@
  "note": "41 of 63 rows moved: raid rows by the filler mage gem 60 s category CD (confirmed, update on 20261124-1); paladin ring and Riptide cost moves under 0.015. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T01:10:23Z"
+ "checked_at": "2026-12-05T06:51:11Z"
 }

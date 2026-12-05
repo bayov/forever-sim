@@ -1,31 +1,40 @@
-# tank_mechanics pass 43 (2026-12-05, master fb177b9cb)
+# tank_mechanics pass 44 (2026-12-05, master b15ab7057c)
 
-Why due: 4 watched files changed since pass 42 (bebbff3ab), all in 9855e5fac (hotfix follow-up):
-sim/paladin/holy_talents.go, sim/paladin/items.go, sim/paladin/soc.go, sim/shaman/healing.go.
+Why due: client build 1.60.1.71139 -> 1.60.1.71309. No watched file changed (fb177b9cb..b15ab7057c is the audit loop's own commit).
 
 ## Get current
 
 | Source | Result |
 |---|---|
-| Client build | 1.60.1.71139, unchanged (gate) |
-| Blizzard hotfixes thread | nothing newer than post 17 (Dec 1) is cited on master; the Nov 25 notes the commit applies were already read |
-| `orchestration/update_ledger.md` | no change since pass 42 |
+| Client build | 1.60.1.71309 (wago latest); diffed against 71139 with `wago.py diff --by-spell` (~190 spell rows) |
+| Blizzard hotfixes thread t/2403040 | posts 18 (Dec 3) and 19 (Dec 4) new since pass 43 |
+| Dev notes t/2360696 | 8 posts, unchanged |
+| `orchestration/update_ledger.md` | no change since pass 43 |
 
-## What changed
+## Client 71309, tank-relevant rows
 
-| Commit | Change | Tank reach | Verdict |
-|---|---|---|---|
-| 9855e5fac | Oath of Light (1328548) 5 -> 60 min under Forever (Nov 25 hotfix, server side) | none: a Holy talent, no tank preset takes it | n/a to tanks |
-| 9855e5fac | Libram of Law raises Judgement of Command x1.04 under Forever (Nov 25 hotfix) | none: the three prot paladin requests wear libram 279247 and judge Fury/Righteousness, not Command | n/a to tanks; docs/tank_paladin.md:145 row (Law on JoR and JoF) still right for the tank's seals |
-| 9855e5fac | Riptide mana from client 70790's rows (150/180/230) instead of 60% rounded | none: Warden requests don't cast Riptide | n/a to tanks |
-| (not watched) | consumes.go: Healthstone / Demonic Rune share the 60 s replenish category CD | none in scoring runs: health consumables are survival cooldowns, off when `readsNoHealth()` | n/a |
+| Spell | Change | Sim | Verdict | Tier |
+|---|---|---|---|---|
+| Demoralizing Roar 99/1735/9490/9747/9898 | Attributes_6 +0x800000 (taps immediately) | no effect modelled | ok, nothing to sim | 1 |
+| Battleplate of Glory 3P 1301071 | Intervene -10 s -> Challenging Shout -5 min | comment says Intervene, not simmed | stale (20261205-1) | 1 |
+| Battleplate of Glory 5P 1301722 | Shield Wall -30 s -> Last Stand -60 s | Shield Wall -30 s | wrong, dormant at 2 pieces (20261205-1) | 1 |
+| Guardian T1 3P 1301005 / 5P 1301249 | Challenging Roar -5 min / Barkskin -20 s | not simmed | not worn by any bear preset | 1 |
+| Healing Potion, Healing Draught, Rejuvenation Potion, First Aid, food/drink | +25% | health consumables off in scoring runs | ok (Dec 1 hotfix, checked pass 40) | 1 |
+| Eye for an Eye 9799 | proc mask (Dec 3 hotfix) | not simmed (Ret) | n/a | 1 |
+| Dire Maul tribute buffs | Attributes_3 -0x100000 (death persistence fix) | no effect | ok | 1 |
+| Thunderclap 15588, Stormbolt 19136, Emerald Dream boss spells | creature spells | not in tank encounters | n/a | 1 |
+
+## Hotfix posts
+
+| Post | Tank reach |
+|---|---|
+| Dec 3: Eye for an Eye, Sanctified Judgements, Relentless Strikes, Demonic Aegis, DM tributes | none (no prot preset takes the paladin talents) |
+| Dec 4: Hunter's Mark 90, Trueshot Aura 90 RAP, hunter damage | none: both ranged only under Forever (buffs.go TrueshotAura meleeAP 0); mechanics auditor filed |
 
 ## Open findings
 
-All six stay open; none fixed on master (checked: 13 tank requests still carry Greater Fortitude; no
-20594 line in the paladin or Warden requests; Unbridled Wrath still requires `result.Damage > 0`,
-sim/warrior/talents.go:270).
+The six from pass 43 stay open (nothing changed on master).
 
 ## New findings
 
-None. No sims run (the gate gave none and nothing tank-side moved).
+- tank_mechanics-20261205-1 (low): Battleplate of Glory 3P/5P changed in 71309; sim keeps Shield Wall -30 s. No sims run (dormant bonus).

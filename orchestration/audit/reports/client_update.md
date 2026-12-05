@@ -1,38 +1,37 @@
-# client_update pass 18 (2026-11-26, master bfbee78fcc)
+# client_update pass 19 (2026-12-05, master b15ab7057c)
 
-Build: **1.60.1.71139** (wago.tools `latest --probe 300`), baseline 71091. Note for `.agents/skills/dps-report/state.json` `foreverClientBuild`: 1.60.1.71139.
+Build: **1.60.1.71309** (wago.tools `latest --probe 300`), baseline 71139. Note for `.agents/skills/dps-report/state.json` `foreverClientBuild`: 1.60.1.71309.
 
 ## What was checked
 
-- `table_summary.py 71091 71139`: SpellEffect +3/~23, SpellMisc ~67, SpellInterrupts -15/~3, SpellAuraOptions -7, SpellClassOptions -7, ItemSparse +2/~82 (flags and bonding only), ItemEffect ~6. Trait*, SpellPower, SpellCooldowns, SpellItemEnchantment, ChrRaces identical.
-- `db2diff.py 71091 71139` (346 lines), `items_diff.py` (no request item, no stat change), `enchant_diff.py` (nothing).
-- Sources: Blizzard hotfix thread t/2403040 posts 14-16 (JSON read fine this time), foreverchanges.pro (71139 current; hotfixes 11-24 and 11-25).
-- Each DPS-relevant line grepped in `sim/` and its value read. Open findings in `findings/mechanics.md` checked so nothing is filed twice.
+- `table_summary.py 71139 71309`: SpellEffect +31/-2/~125, SpellMisc +16/~52, SpellAuraOptions +5/-41/~3, SpellClassOptions ~3, TraitDefinition ~1, TraitDefinitionEffectPoints +4, TraitNodeEntry ~1, ItemSparse ~12 (no stat change). SpellPower, SpellCooldowns, SpellCastTimes, ItemEffect, SpellItemEnchantment, ChrRaces identical.
+- `db2diff.py 71139 71309` (853 lines, 210 spells), `items_diff.py` (no request item, no stat), `enchant_diff.py` (nothing).
+- Sources: Blizzard hotfix thread t/2403040 posts 17-19 (Dec 1, 3, 4; JSON read fine); development notes thread unchanged since post 10; foreverchanges.pro lists 71309 (2026-12-05) and the Dec 1/3/4 hotfixes.
+- Each DPS-relevant line grepped in `sim/` and its value read; open findings in `findings/mechanics.md` checked so nothing is filed twice.
 
-## What 71139 is
+## What 71309 is
 
-The client copy of the November 23 world-buff fix (zone-change interrupts removed), the Darkmoon Faire fix, the November 24 realm hotfixes (Fist of Shahram on the wielder) and the temporary bind-on-pickup poisons. Blizzard's November 25 hotfixes (Balance druid rework, pet crit, hawk crit, Judgement refresh, Exorcism crit) are server side; the client's talent tables are unchanged.
+The client copy of the November 25 Balance rework and pushes 114344/114399, the December 1 consumable/profession/item lines, the November 24 Blackhand's Breadth fix and the December 3 fixes, plus an unannounced redesign of the Tier 1 3P/5P bonuses. Blizzard's December 4 hunter nerfs are not in the client (server side).
 
-## DPS-relevant rows (ledger section "Build 1.60.1.71139", 13 rows)
+## DPS-relevant rows (ledger section "Build 1.60.1.71309", 17 rows)
 
 | Row | Change | Status |
 |---|---|---|
-| DRU-HF-04/05/06 | Balance: Starlight Wrath (-0.5 s Starfire), Improved Starfire 2 pts, Eclipse +20% Wrath crit, Moonkin Form +10% Arcane/Nature, Moonfury removed | missing; already filed as mechanics-20261125-1 (high) |
-| HUN-HF-11 | Pets crit on basic attacks | landed |
-| HUN-HF-12 | Hawks +~5% crit | wrong; new client_update-20261126-1 (medium) |
-| PAL-HF-10 | Judgement refresh under 20 s | landed |
-| PAL-HF-11 | Exorcism can crit | landed |
-| WL-HF-07/08 | Demons' melee crit was 0%; Succubus 5% too much crit | wrong / ambiguous; new client_update-20261126-2 (medium) |
-| SHA-HF-11 | Chain Lightning, Clearcasting with 5 Maelstrom stacks | minor, not checked |
-| SHR-HF-10 | Blackblade of Shahram hastes the wielder | landed |
-| SHR-HF-11 | Sayge's fortunes: the doubling was two 10% auras; 71139 keeps one | landed (sim 10%); resolves client_update-20261124-1 |
-| SHR-HF-12 | Blackhand's Breadth physical, unresistable | wrong; already mechanics-20261125-2 |
+| DRU-71309-01 | Balance rework in the client (Starlight Wrath, Improved Starfire 2 pts, Eclipse crit, Moonkin +10%) | landed |
+| DRU-71309-02 | Genesis also raises Hurricane / Tranquility | minor, not checked |
+| PAL-71309-01 | Judgement of Command dummies suppress weapon procs | landed |
+| PAL-71309-02 | Libram of Law covers Judgement of Command | landed |
+| ROG-71309-01 | Relentless Strikes 5/5 bug (Dec 3) | landed (never had the bug) |
+| SHR-71309-01 | Revelation priest/warlock buffs spent by a channel tick | landed |
+| SHR-71309-02 | Blackhand's Breadth physical, unresistable | landed (PR #140) |
+| SHR-71309-03 | Tier 1 3P/5P redesign (warrior, mage, elemental, hunter) | wrong, minor; already mechanics-20261205-3 |
+| PAL-HF-12 | Sanctified Judgements mana (Dec 3) | wrong; already mechanics-20261204-1 |
+| ROG-HF-09 | Preparation resets Shank (Dec 3) | landed |
+| SHR-HF-23/24 | Hunter's Mark 90, Trueshot Aura 90 RAP (Dec 4) | missing; already mechanics-20261205-1 (high) |
+| HUN-HF-13..17 | Arcane Shot -30%, Lone Wolf 15%, Volley 30 s, Strider Kick shared cd, Summon Hawk -25% (Dec 4) | missing; mechanics-20261205-1 |
 
-Also: Fengus' Ferocity 115 spell power is now in the client (SHR-HF-07); its fix is still unmerged on `forever-update/2026-11-24-71091` (update on client_update-20261030-4).
+## Findings
 
-## Conclusions
-
-- Two new medium findings (hawk crit, demon crit), neither sized: both are server-side numbers with no client value.
-- The Balance rework is the biggest change this build window; it is mechanics-20261125-1, not refiled here.
-- Resolved: client_update-20261124-1 (Sayge's 10% is right). mechanics-20261124-1 asks the same question and can close on SHR-HF-11.
-- Left open: the Shahram sim lets up to 8 Fist auras stack (`item_effects.go:573`); whether the game refreshes instead is untested and not part of this hotfix.
+- No new finding: every wrong or missing row is already filed by the mechanics auditor.
+- Resolved: client_update-20261126-1 (hawk crit), fixed by 0ad046879 (2026-12-01).
+- Still open, no new evidence this build: 20261126-2 (demon crit), 20261120-1 (Execute), 20261117-1 (Windfury Totem strike) and the older ones.

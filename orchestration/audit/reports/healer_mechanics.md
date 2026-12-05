@@ -1,32 +1,38 @@
-# Healer mechanics, pass 41
+# Healer mechanics, pass 42
 
-- Master: fb177b9cbe (from bebbff3ab8). Run: 2026-12-05T00:55:00Z. Result: quiet (no new findings; -11, -17, -19 already
-  moved to Resolved at 9855e5fac, re-checked here).
-- Client: 1.60.1.71139 (wago latest), unchanged.
-- Blizzard: t/2403040 post 18 (Kaivax, notes dated December 3, posted 2026-12-04T00:06Z) read. No healer line. Sanctified
-  Judgements with Benediction is a judgement refund (mechanics-20261204-1); the Holy healbench APLs cast no judgement
-  (spells 10310, 10329, 1328548, 19943, 20216, 20930, 25292), so no healer row moves. Eye for an Eye (Ret), Relentless
-  Strikes, Shank, Demonic Aegis and Dire Maul Tribute persisting through death: no healer mechanic modeled.
-- update_ledger.md / TASKS.md: no change in range.
+- Master: b15ab7057c (from fb177b9cbe). Run: 2026-12-05T07:30:00Z. Result: quiet (no new findings).
+- Client: 1.60.1.71309 (wago latest; was 71139). Diff: `python3 tools/sources/wago.py diff 1.60.1.71139 1.60.1.71309 --set mechanics`
+  (`--by-spell` crashes on a table without SpellID; the plain diff works).
+- Blizzard: t/2403040 post 19 (Kaivax, December 4 hotfixes, 2026-12-05T02:13Z) read from the client_update auditor's fetch
+  (the forum rate-limited this pass). Hunter damage, Strider Kick, Blackmaw Hold Purge, a quest: no healer line.
+  Development notes thread unchanged since post 10.
+- update_ledger.md / TASKS.md: no change in range. The only commit in range is the audit loop's own (b15ab7057).
 
 ## What changed (watched files)
 
-| Commit | Files | Healer effect |
-|---|---|---|
-| 9855e5fac Hotfix follow-up | sim/shaman/healing.go | Riptide under Forever costs 150 / 180 / 230 (`riptideForeverManaCost`); client 71139 SpellPower 304804 / 310863 / 310864 on 408521 / 1239242 / 1239243 give 150 / 180 / 230. Match, tier 1. Finding -11 stays resolved. |
-| 9855e5fac | sim/paladin/holy_talents.go | Oath of Light aura 60 min under Forever (Nov 25 hotfix, tier 1; client still 5 min). Match. Bench fights are under 5 min, no number moves. -19 stays resolved. |
-| 9855e5fac | sim/paladin/items.go, soc.go | Libram of Law x1.04 on Judgement of Command (Nov 25 hotfix). Damage only; no healer preset wears it. |
-| 9855e5fac | sim/core/camp_buffs.go (not watched, read) | Mana Well's 29 mp5 on EnergizeMP5, so Innervate leaves it unscaled. Match (aura 24 periodic energize). -17 stays resolved. |
-| 9855e5fac | sim/core/character.go, consumes.go (read) | Category 30 shared 60 s timer for Healthstones / Demonic Rune / mana gems. No healer bench uses them in range; no heal path. |
-| f430903bd Phase 0 ring re-rank | tools/healbench/req/paladin_holy*.json | Ring 18103 -> 22433 (gear only, +0.3 per the commit). No mechanic. |
+None. fb177b9cbe..b15ab7057c touches only orchestration/audit/.
+
+## Client 71139 -> 71309, healer-relevant rows
+
+| Row | 71139 | 71309 | Sim | Verdict | Tier |
+|---|---|---|---|---|---|
+| Genesis 1223081 #0 (misc 22, periodic) mask_0 | 2228818 | 2228946 (+0x80 Tranquility) | Tranquility in since 23e7db886 | match; client now carries the Nov 25 hotfix (-18) | 1 |
+| Genesis 1223081 #1 (misc 0) mask_0 | 0 | 0x400000 (Hurricane, Torrential Downpour) | damage only | no heal effect | 1 |
+| Dreamstate 408258 / TraitDef 134397 | Moonfury 16896, curve 2..10 | Innervate share, bp 100, curve 20/40/60/80/100 | innervate.go:91-100 0.2/pt | match; Resto preset has 0 pts, self-Innervates | 1 |
+| Innervate 29166 | 100% / 400%, 6 min | same; Attributes_8 +4096 | unchanged | no value change | 1 |
+| Revelation 1323377 (priest) / 1323392 | proc 0x14000 | 0x54000 (+done periodic) | enchant_effects.go | no healer preset wears Revelation; DPS auditors' row | 1 |
+| Forever food, drink, Healing / Rejuvenation Potion, Healing Draught, First Aid | base | x1.25 | consumables | consumables auditor's domain; no heal spell | 1 |
+| Emerald Dream (Nythus) 1270810, (DNT) Mana Regen 1270631 3 -> 2 | | | not modeled | world effect, out of scope | 1 |
+
+No change to SpellPower, SpellCastTimes, SpellCooldowns or any heal rank's SpellEffect. The rest of the diff is
+balance druid (Improved Starfire 5 -> 2 ranks, Starlight Wrath, Moon and Stars), Tier 1 3P/5P renames for non-healer
+specs, Relentless Strikes, Thunderclap, creature spells.
 
 ## Checks
 
-- Tests: `go test -tags=with_db ./sim/shaman/enhancement/ -run 'Riptide|Healing'` passes; healing_test.go:294 and :369
-  pin 230 and 150.
-- No test was added for the 60 min Oath or the Mana Well's EnergizeMP5. Both are logged under -10.
-- Spells, talents, engine otherwise untouched; verdicts in ref/healer_mechanics/verdicts.md stand.
+- Engine and heal spells untouched in code and client; verdicts in ref/healer_mechanics/verdicts.md stand.
+- Tests: nothing new to test; -10 (untested paths) unchanged.
 
 ## Findings
 
-None new. Open: -10 (untested paths) only.
+None new. Open: -10 only.

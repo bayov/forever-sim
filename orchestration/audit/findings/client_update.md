@@ -4,14 +4,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### client_update-20261126-1: Summoned Hawks get about 5% more crit since Blizzard's November 25 hotfix; the sim keeps the pre-fix log value
-- severity: medium (estimate, not measured: a hawk crit chance 5 points higher is roughly +3-4% hawk damage; with hawks a sizable share of a hawk build's damage that is about +0.3-1% on those requests)
-- affects: hunter builds that summon hawks (`sim/hunter/summon_hawk.go`; the Beast Mastery requests in tools/dps_report/req/hunter__beast-mastery*.json if they take the hawk talent)
-- found: 2026-11-26, master bfbee78fcc
-- evidence: Blizzard hotfixes November 25 (t/2403040 post 16, Kaivax 2026-11-25 23:25 UTC, tier 1): "Fixed an issue where Summoned Hawks had ~5% less critical strike chance than intended." Server side (nothing in client 71139). `summon_hawk.go:56-71`: hawk MeleeCrit = 0.5 x the hunter's melee crit plus 2% a point of Ferocity, fitted to 4,340 pre-fix swings (b89878e6f9). Ledger HUN-HF-12.
-- proposed fix: under Forever add 5% crit to the hawk (`stats.MeleeCrit += 5 * core.CritRatingPerCritChance`), citing the hotfix and the standards-41 rule that Blizzard's note settles it over the earlier log fit; confirm with a post-11-25 log if one comes in, then size with `dps_beforeafter.sh` on the hawk requests.
-- needs: worker fix
-
 ### client_update-20261126-2: Demons' melee crit was 0% until Blizzard's November 25 hotfix; the sim's 0.7% comes from those pre-fix logs, and the Succubus crit fix has no number
 - severity: medium (estimate, not measured: a Succubus melee crit moving from 0.7% to about 5% or to the warlock's crit is several percent more pet melee damage on 7 warlock requests that summon a Succubus; the "5% higher crit" fix pulls the other way on whichever crit it means; net under 1% of warlock DPS, sign unclear)
 - affects: warlock (the 7 tools/dps_report/req/warlock__*.json requests with `"summon": "Succubus"`; any demon build)
@@ -93,6 +85,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: verify (in game)
 
 ## Resolved
+
+### client_update-20261126-1: Summoned Hawks get about 5% more crit since Blizzard's November 25 hotfix; the sim keeps the pre-fix log value
+- severity: medium (estimate, not measured: a hawk crit chance 5 points higher is roughly +3-4% hawk damage; with hawks a sizable share of a hawk build's damage that is about +0.3-1% on those requests)
+- affects: hunter builds that summon hawks (`sim/hunter/summon_hawk.go`; the Beast Mastery requests in tools/dps_report/req/hunter__beast-mastery*.json if they take the hawk talent)
+- found: 2026-11-26, master bfbee78fcc
+- evidence: Blizzard hotfixes November 25 (t/2403040 post 16, Kaivax 2026-11-25 23:25 UTC, tier 1): "Fixed an issue where Summoned Hawks had ~5% less critical strike chance than intended." Server side (nothing in client 71139). `summon_hawk.go:56-71`: hawk MeleeCrit = 0.5 x the hunter's melee crit plus 2% a point of Ferocity, fitted to 4,340 pre-fix swings (b89878e6f9). Ledger HUN-HF-12.
+- proposed fix: under Forever add 5% crit to the hawk (`stats.MeleeCrit += 5 * core.CritRatingPerCritChance`), citing the hotfix and the standards-41 rule that Blizzard's note settles it over the earlier log fit; confirm with a post-11-25 log if one comes in, then size with `dps_beforeafter.sh` on the hawk requests.
+- needs: worker fix
+- resolved: 2026-12-05 (pass 19), 0ad046879 (2026-12-01): the hawk crits as the tamed pet, all of the hunter's crit plus Ferocity (EV-0074, post-hotfix logs), `sim/hunter/summon_hawk.go:59-63`. The December 4 hotfix's Summon Hawk -25% is a separate change, in mechanics-20261205-1.
 
 ### client_update-20261124-1: Blizzard's Nov 23 hotfix halves the Darkmoon Faire buffs' power, but client 71091 still gives Sayge's fortunes 10%
 - severity: low (no report request or preset takes a Sayge's fortune; a build that does would lose up to 5% damage if the fortunes are now 5%)

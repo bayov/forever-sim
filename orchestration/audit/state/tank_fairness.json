@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
+  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
  },
  "last_pass_at": "2026-12-05T00:50:41Z",
  "pass": 44,
@@ -8,5 +8,5 @@
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
  "note": "Pass 44, master fb177b9cb. No tank input moved: tank bis lists re-ranked fingers only (no pick changed, gear sets and tankbench requests untouched); owned-item notes (standards 43) tag Warden lists only, no owned pick; paladin hotfixes (Oath of Light 60 min, Libram of Law on SoC) and Riptide mana miss every tank preset; core replenish-category CD, camp mana well, Shahram stun and Frightalon reach no tank request. Not re-benched; baseline unchanged.",
- "checked_at": "2026-12-05T01:10:23Z"
+ "checked_at": "2026-12-05T06:51:11Z"
 }

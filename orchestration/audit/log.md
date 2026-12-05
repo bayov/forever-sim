@@ -812,3 +812,8 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-05 01:10 | tank_rotations | pass 42 | master fb177b9cb | quiet | baseline re-run; paladin rows moved within error
 2026-12-05 01:10 | tank_gear | pass 25 | master fb177b9cb | quiet | no tank list or set changed
 2026-12-05 01:10 | tank_fairness | pass 44 | master fb177b9cb | quiet | no tank input changed
+2026-12-05 06:51 | consumables | pass 127 | master b15ab7057 | quiet | 68 low-level consumable spell changes, none used by presets
+2026-12-05 06:51 | mechanics | pass 123 | master b15ab7057 | 1 new finding | Tier 1 set bonuses redesigned in 71309 (low); new evidence on hunter cuts (high)
+2026-12-05 06:51 | client_update | pass 19 | master b15ab7057 | quiet | 71309 ledger added; hawk crit finding resolved
+2026-12-05 06:51 | healer_mechanics | pass 42 | master b15ab7057 | quiet | no heal changes in 71309
+2026-12-05 06:51 | tank_mechanics | pass 44 | master b15ab7057 | 1 new finding | Battleplate of Glory 5P now Last Stand -60s (low)

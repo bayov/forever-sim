@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
+  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
  },
- "last_pass_at": "2026-12-05T00:51:38Z",
- "pass": 122,
+ "last_pass_at": "2026-12-05T06:49:00Z",
+ "pass": 123,
  "result": "findings",
- "note": "bebbff3ab..fb177b9: 9855e5fac (fixes for open findings) verified on 71139; Healthstone category 30 filed (mechanics-20261205-2). Blue post t/2438971 Dec 4/7 class tuning (Hunter's Mark 90, Trueshot 90, five classes) filed as mechanics-20261205-1. Dev notes 8 posts; hotfix thread still post 18.",
- "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T00:51:38Z",
+ "note": "71139 -> 71309: mostly bakes of hotfixes the sim already has (114344 Balance, 114399 JoC, Libram of Law, Blackhand's Breadth, Genesis); Tier 1 3P/5P redesign filed as mechanics-20261205-3 (low). Hotfix post 19 (Dec 4) confirms the hunter wave of mechanics-20261205-1.",
+ "client_build": "1.60.1.71309",
+ "checked_at": "2026-12-05T06:51:11Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -29,17 +29,17 @@
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114450-114510 via the daily update (TASKS.md c4c24b024): Wrack flag, Muculent Rot, Band of Don, cosmetic items; no shared sim mechanic"
  },
- "blue_tracker_seen": "2026-12-04T22:25:26Z",
+ "blue_tracker_seen": "2026-12-05T02:13:31Z",
  "hotfix_post_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/18",
-  "date": "2026-12-04T00:06:30Z",
-  "edited": "2026-12-04T00:06:30Z",
-  "note": "notes dated December 3"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/19",
+  "date": "2026-12-05T02:13:31Z",
+  "edited": "2026-12-05T02:13:31Z",
+  "note": "notes dated December 4 (hunter tuning wave)"
  },
  "blue_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-04T19:36:21Z",
   "edited": "2026-12-04T21:11:10Z",
-  "title": "Class Tuning Incoming – December 4, 7"
+  "title": "Class Tuning Incoming \u2013 December 4, 7"
  }
 }

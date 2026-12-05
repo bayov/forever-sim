@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
  },
- "last_pass_at": "2026-11-26T00:53:46Z",
- "client_build": "1.60.1.71139",
- "result": "findings",
- "note": "71139: Nov 23/24 fixes in client; Nov 25 hotfixes (Balance, pet and hawk crit) server side. New 20261126-1/-2 (medium); 20261124-1 resolved.",
- "pass": 18,
- "checked_at": "2026-12-04T18:58:50Z"
+ "last_pass_at": "2026-12-05T06:55:00Z",
+ "client_build": "1.60.1.71309",
+ "result": "quiet",
+ "note": "71309: Balance rework, Dec 1/Dec 3 fixes and Blackhand's Breadth baked in (landed); unannounced Tier 1 3P/5P redesign (mechanics-20261205-3); Dec 4 hunter nerfs server side, missing (mechanics-20261205-1). 20261126-1 resolved.",
+ "pass": 19,
+ "checked_at": "2026-12-05T06:51:11Z"
 }

@@ -42,16 +42,16 @@ Every change announced for the WoW Forever beta, from build 1.60.1.70009 (the fi
 | Class / system | Rows | Landed | In flight | Missing | Partial | Wrong | Not simulated on purpose | Ambiguous | n/a | Other |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Warrior | 90 | 54 | 0 | 2 | 0 | 3 | 0 | 6 | 25 | 0 |
-| Paladin | 74 | 44 | 5 | 2 | 0 | 3 | 1 | 3 | 14 | 2 superseded |
-| Hunter | 100 | 55 | 2 | 8 | 1 | 4 | 3 | 3 | 23 | 1 info |
-| Rogue | 72 | 41 | 0 | 1 | 2 | 2 | 1 | 3 | 22 | 0 |
+| Paladin | 77 | 46 | 5 | 2 | 0 | 4 | 1 | 3 | 14 | 2 superseded |
+| Hunter | 105 | 55 | 2 | 13 | 1 | 4 | 3 | 3 | 23 | 1 info |
+| Rogue | 74 | 43 | 0 | 1 | 2 | 2 | 1 | 3 | 22 | 0 |
 | Priest | 57 | 21 | 15 | 2 | 0 | 2 | 1 | 1 | 15 | 0 |
 | Shaman | 115 | 67 | 12 | 4 | 0 | 3 | 2 | 2 | 24 | 1 not checked |
 | Mage | 69 | 19 | 9 | 9 | 0 | 2 | 5 | 7 | 18 | 0 |
 | Warlock | 98 | 50 | 5 | 0 | 0 | 4 | 3 | 2 | 33 | 1 covered by another row |
-| Druid | 80 | 33 | 1 | 5 | 3 | 2 | 2 | 0 | 34 | 0 |
-| Shared (races, mechanics, items) | 89 | 36 | 2 | 5 | 3 | 5 | 4 | 9 | 25 | 0 |
-| **Total** | **844** | **420** | **51** | **38** | **9** | **30** | **22** | **36** | **233** | **5** |
+| Druid | 82 | 34 | 1 | 5 | 3 | 2 | 2 | 0 | 34 | 1 not checked |
+| Shared (races, mechanics, items) | 94 | 38 | 2 | 7 | 3 | 6 | 4 | 9 | 25 | 0 |
+| **Total** | **861** | **427** | **51** | **45** | **9** | **32** | **22** | **36** | **233** | **6** |
 
 The counts are as audited, before this audit's own PRs. A row that touches two scopes, such as Eureka!, Touch of the Grave or Grace of Air, appears under each class it affects.
 
@@ -460,6 +460,52 @@ the sim); 114464 the Band of Don category again; 114480 Sap and 114481 Demoraliz
 weapon skill, Demonic Sacrifice at login, Bane of Havoc retargeting, Frigid Power dispellable (PvP), Touch of the
 Grave on crowd-controlled targets, dungeon respawns and doors, NPCs, professions and quests. Re-simmed 2026-12-03:
 the whole Tanking and Healing modes and the DPS builds the probe found moved.
+
+## Build 1.60.1.71309 (first seen 2026-12-05), with the hotfixes of December 3 and 4
+
+71309 (wago.tools `latest --probe 300`; foreverchanges.pro dates it 2026-12-05) bakes into the client the November 25
+Balance rework and pushes 114344/114399, the December 1 consumable (+25%), Muculent Rot, Wrack, Sap, Demoralizing
+Roar, Feral Charge (Cat), Frigid Power, profession and Don Rodrigo's Band lines, and the December 3 fixes (Relentless
+Strikes, Eye for an Eye, Dire Maul tributes, Demon Skin and Demon Armor). It also redesigns the Tier 1 3- and
+5-piece bonuses, which no note announced. `table_summary.py 71139 71309`: SpellEffect +31/-2/~125, SpellMisc +16/~52,
+SpellAuraOptions +5/-41/~3, SpellClassOptions ~3, TraitDefinition ~1, TraitDefinitionEffectPoints +4, TraitNodeEntry
+~1, ItemSparse ~12 (QualityModifier, bonding, the Band of Don category: no stat change, no request item);
+SpellPower, SpellCooldowns, SpellCastTimes, ItemEffect, SpellItemEnchantment and ChrRaces identical. Diff: `db2diff.py
+71139 71309` (853 lines, 210 spells). Blizzard's December 4 hunter changes (t/2403040 post 19) are not in this
+client: they are server side.
+
+Text, cosmetic or out of scope, no rows: Tier 1 2P/4P description rewording; Guardian and Restoration druid Tier 1
+3P/5P (Challenging Roar, Barkskin, Rebirth); Warrior Protection 3P/5P; Hack and Slash and Weaponmaster (passive flag,
+no duration; 13709 subclass mask 48 -> 16); Innervate and Dark Inspiration Attributes_8 0x1000 ($w tooltips);
+Dreamstate's row (50 -> 100 base, TraitDefinition 134397 16896 -> 408258) already landed with push 114344; Quick and
+the Dead (legacy, cost mods gain Moonkin Form, Trueshot Aura, Shadowform); Shadow Focus on Mana Burn; Oath of Light
+5 -> 60 min (healing); Eye for an Eye proc mask (Dec 3); Dire Maul tributes lose Attributes_3 0x100000 (Dec 3 death
+fix); Demon Skin/Armor Attributes_4 0x100000 (Dec 3); Purge 1245883, Sap, Demoralizing Roar, Feral Charge (Cat),
+Wrack, Frigid Power, Combustion/Fingers of Frost/Lightning Mastery class masks (for the new set bonuses);
+Cloud of Chained Essence 1300240 Attributes_0 0x20000000 off (tick spell; damage unchanged); healing potions, food,
+drinks, bandages x1.25 (SHR-HF-17/18); Egg Nog, Windblossom Berries, Skum's Bucket, Ketharas' Hyjal Stew; NPC, zone
+and battleground spells (Unstable Dream, Muculent Rot, Breath of Decay, Emerald Lightning, Stormbolt 19136,
+Thunderclap 15588, Avatar, Enrage, Might of the Alliance/Horde, Alterac Valley reputation), professions and quests.
+
+| ID | Source | Change | L60 DPS? | Client check | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| DRU-71309-01 | client 71309 (Blizzard 11-25, push 114344) | The Balance rework is now in the client | yes (every Balance request) | Starlight Wrath 16814 SpellEffect 695185 mask 1 -> 5 (Wrath and Starfire); Improved Starfire 16850 effect 0 aura 107 -> 4 (stun only), TraitNodeEntry 129593 MaxRanks 5 -> 2; Eclipse 408248 effect 4 added (+20 crit, curve 129042); Moon and Stars 16821 effect 3; Moonkin Form (Passive) 24905 row 1375519 (aura 79, +10, school 72) | landed | confirms DRU-HF-04/05/06 (`sim/druid/talents.go`, `sim/druid/forms.go:451-459`) |
+| DRU-71309-02 | client 71309 | Genesis 1223081 also raises Tranquility and Hurricane periodic damage | minor (no request casts Hurricane) | SpellEffect 1210794 mask_0 2228818 -> 2228946; 1291838 mask_0 0 -> 4194304 | not checked | `sim/druid/healing.go:256` |
+| PAL-71309-01 | client 71309 (push 114399) | Judgement of Command's dummies 20961/20962/20425/20967/20968 suppress weapon procs | yes (Retribution) | SpellMisc 330375, 330376, 330472, 330551, 330811 Attributes_4 0 -> 0x800000 | landed | `sim/paladin/soc.go:127-131` (one roll a landed judgement) |
+| PAL-71309-02 | client 71309 (Blizzard 11-25) | Libram of Law's 4% (Judgement Increased Damage 1291086) covers Judgement of Command | yes (Ret with Libram of Law) | SpellEffect 1310269 mask_1 8 -> 520 (adds 20467/20963-20966) | landed | `sim/paladin/soc.go` x1.04 under Forever (mechanics, resolved 2026-12-04, 9855e5fac) |
+| ROG-71309-01 | Blizzard 12-03; client 71309 | Relentless Strikes "treated as if it were always 5/5" | yes (every rogue) | 14179 SpellEffect 691761 aura 109 -> 4, masks cleared; SpellAuraOptions 249546 added (ProcTypeMask 4112) | landed (the sim never had the bug) | `sim/rogue/talents.go:66-80`: 4% a point a combo point |
+| SHR-71309-01 | client 71309 | Revelation's priest and warlock buffs 1323377 / 1323392 are also spent by periodic damage (a channel tick) | yes (Shadow, Smite and 14 warlock requests wear Revelation) | SpellAuraOptions 248540 / 248543 ProcTypeMask 0x14000 -> 0x54000 (adds done-periodic); the other classes' copies keep 0x14000 | landed | `sim/common/enchant_effects.go:420-427`: a channel's first tick spends it (11-25 hotfix) |
+| SHR-71309-02 | foreverchanges 11-24 hotfix; client 71309 | Blackhand's Breadth's mark physical and unresistable | yes (24 requests) | 1318944 SpellMisc 864728 SchoolMask 32 -> 1; SpellCategories 188830 DefenseType 1 -> 0 | landed (PR #140) | `sim/common/item_effects.go:3542` |
+| SHR-71309-03 | client 71309 (unannounced) | Tier 1 3P/5P redesign: Arms/Fury 5P Recklessness -> Bloodrage -30 s; Mage 5P Frostfire Bolt -> Arcane Power -60 s, Combustion +1 crit, Fingers of Frost +5%; Elemental 5P Lava Burst -> Lightning Mastery -30 s; Hunter 3P all four traps -3 s (adds Immolation and Explosive Trap) | minor (no report request wears 3+ Tier 1 pieces; Phase 1 synthetic sets only) | 1301721 mask_0 16 -> 256; 1301488 effects 0-2 (-60000 misc 11 / 1 misc 4 / 5 misc 12); 1301711 bp -1000 -> -30000, mask_1 16384; 1301012 mask_0 0 -> 128 | wrong | `sim/warrior/item_sets_pve.go:815`, `sim/mage/item_sets_pve.go:497-505`, `sim/shaman/item_sets_pve.go` (5P no-op), `sim/hunter/item_sets_pve.go:307`; finding mechanics-20261205-3 |
+| PAL-HF-12 | Blizzard 12-03 (post 18) | Sanctified Judgements restored too much mana with Benediction | minor (mana) | server | wrong | finding mechanics-20261204-1 |
+| ROG-HF-09 | Blizzard 12-03 | Preparation resets Shank | yes (Subtlety) | server | landed (9855e5fac) | `rogue.Shank` in `preparationSpells()` (mechanics-20261204-2) |
+| SHR-HF-23 | Blizzard 12-04 (post 19; t/2438971) | Hunter's Mark 90 RAP at max rank (was 143), lower ranks in proportion | yes (every hunter request) | server (71309 unchanged) | missing | `sim/core/debuffs.go:1279` still 143; finding mechanics-20261205-1 |
+| SHR-HF-24 | Blizzard 12-04 | Trueshot Aura 90 RAP at max rank (was 100) | yes (every hunter request) | server | missing | `sim/core/buffs.go:1857` still 100; mechanics-20261205-1 |
+| HUN-HF-13 | Blizzard 12-04 | Arcane Shot damage about -30% on every rank | yes | server | missing | mechanics-20261205-1 |
+| HUN-HF-14 | Blizzard 12-04 | Lone Wolf 15% (was 20%) | yes (Lone Wolf builds) | server | missing | `sim/hunter/talents.go:84` still 20%; mechanics-20261205-1 |
+| HUN-HF-15 | Blizzard 12-04 | Volley gets a 30 s cooldown | minor (no single-target preset casts it) | server | missing | mechanics-20261205-1 |
+| HUN-HF-16 | Blizzard 12-04 | Strider Kick shares a cooldown with Aimed Shot and Multi-Shot | yes (Strider Kick builds) | server | missing | mechanics-20261205-1 |
+| HUN-HF-17 | Blizzard 12-04 | Summon Hawk damage about -25% ("an unintended increase to pet damage that was part of a previous fix") | yes (hawk builds) | server | missing | `sim/hunter/summon_hawk.go`; mechanics-20261205-1 |
 
 ## Per-class ledgers
 
