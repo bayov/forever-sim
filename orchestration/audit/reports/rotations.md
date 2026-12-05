@@ -1,64 +1,58 @@
-# Rotations and resources: pass 94
+# Rotations and resources: pass 95
 
-- Master: dcd34ff4c (last audited b15ab7057). Client 1.60.1.71309. Result: findings (0 new; 1 open finding re-measured).
+- Master: 001cdfc3c (last audited dcd34ff4c). Client 1.60.1.71309. Result: findings (1 new, 1 resolved, 1 corrected).
+- Forced pass after the Dec 4/7 class tuning round's step 2 (rotation re-tunes) merged.
 
 ## What changed
 
 | File | Change | Reaches presets |
 |---|---|---|
-| Level 60 APLs, req rotations | `apl_logic_diff.py b15ab7057 dcd34ff4c`: 0 APL files; no req changed | - |
-| sim/rogue/* (class_tuning_1207.go, poisons, eviscerate, garrote, rupture, death_mark, shank, hemorrhage, mutilate, talents) | Dec 7 tuning: Eviscerate x1.11, Deadly Poison x1.35, Instant Poison x1.20, Garrote/Rupture x1.18, Death Mark cap x1.5, Boot Knife finisher -10 energy | every rogue |
-| sim/hunter/* | Dec 4 hotfix: Arcane Shot x0.7, Summon Hawk 108 -> 81, Tier 1 3P traps | BM, MM, Lone Wolf |
-| sim/shaman/* | Dec 7: Maelstrom Weapon, Call of Thunder, Lightning Mastery, Elemental T1 5P | Enhancement, Elemental |
-| sim/priest/talents.go | Shadow Weaving 3% a stack, Improved Mind Flay 18/25% | Shadow |
-| sim/mage, sim/warrior item_sets_pve.go | Tier 1 5P redesign (Arcane Power -60 s etc.; Bloodrage -30 s) | none: no DPS preset wears the 5P (presets.ts: "not measured yet") |
-| sim/druid bear, sim/paladin prot/holy, core buffs/debuffs | tank and healer tuning | no DPS preset moved > 1 |
+| sim/**/*.go (non-test) | none (only goldens, test files, report hashes) | - |
+| rogue APLs (`apl_logic_diff.py dcd34ff4c 001cdfc3c`) | Subtlety: Garrote from Vanish/Shadowmeld, Rupture 3+, SnD 4+, Hemo/Evisc timed to the MH swing; SFD: Vanish dropped, Eviscerate 3+, Thistle Tea 20; Mutilate: Vanish dropped; 10455 cast line -> 13965 on the 4 non-Combat builds | 4 rogue builds |
+| ui/rogue/presets.ts | `InstantMainHandOptions` on SFD, SFS, Subtlety; Combat Daggers talents | rogues |
+| ui/hunter/apls/bm.apl.json, BM talents | Summon Hawk for Spirit Bond; weave slack 0 -> 0.5 s | 3 BM builds |
+| Elemental APLs, talents | downranked bolt line dropped; Mindfulness -> Improved Lightning Shield | 2 Elemental builds |
+| Enhancement Imp GW talents | talent string only (Enhancement APL unchanged: bolt at 5 Maelstrom stacks) | Imp GW |
+| tank/healer APLs (prot paladin, bear, Holy tank healer) | not DPS presets | - |
 
-## Regression (baseline.py, 3000 it, seed 424242, vs baseline_fb177b9)
+Shared run (20k, seed 1): all 68 DPS presets within 1.1 of published. Baseline not refreshed (no sim change).
 
-21 of 68 presets moved more than 1 DPS, all in the tuned classes:
+## Spot checks of the re-tunes (ab.py screen: 8k it, 180 s, S0 1e6, B-A)
 
-| preset | fb177b9 | dcd34ff | diff |
-|---|---|---|---|
-| rogue subtlety | 795.0 | 984.8 | +189.8 (+23.9%) |
-| rogue mutilate | 824.9 | 954.3 | +129.4 (+15.7%) |
-| rogue seal-fate-swords | 880.5 | 980.5 | +100.0 (+11.4%) |
-| rogue combat-swords | 866.3 | 943.9 | +77.6 (+9.0%) |
-| rogue seal-fate-daggers | 855.3 | 929.5 | +74.1 (+8.7%) |
-| rogue combat-daggers | 854.7 | 897.0 | +42.3 (+4.9%) |
-| hunter lone-wolf | 1089.1 | 995.0 | -94.2 (-8.7%) |
-| hunter MM (3 pets) | 1018.8-1053.4 | 978.1-1012.6 | -40.7 to -40.8 (-3.9 to -4.0%) |
-| hunter BM (3 pets) | 959.9-1018.8 | 923.5-982.4 | -36.4 (-3.6 to -3.8%) |
-| Enhancement (4 builds) | 862.3-953.9 | 933.2-1037.2 | +69.3 to +83.3 (+7.3 to +8.7%) |
-| Shadow, Shadow-Holy | 848.7, 806.9 | 901.0, 856.4 | +52.3, +49.4 (+6.2%) |
-| Elemental, Elemental Mana Tide | 849.2, 837.5 | 866.6, 852.0 | +17.4, +14.6 |
+| build (A at 180) | variant | B-A |
+|---|---|---|
+| Subtlety (1026.6) | drop Garrote-from-Vanish and Shadowmeld Garrote | -20.0 |
+| | Rupture 2+ / 4+ | -3.5 / -9.2 |
+| | SnD 3+ / 5+ | -4.0 / -10.0 |
+| | Thistle Tea at 0 / 15 / 20 / 25 / 30 (now 10) | -5.6 / +2.3 / **+2.4** / +2.2 / -4.3 |
+| SFD (950.7) | Eviscerate 4+ (now 3+) | -5.6 |
+| | Thistle Tea 0 / 10 / 30 (now 20) | -0.1 / +0.5 / -3.4 |
+| | Vanish -> Ambush back / Vanish -> Garrote | -3.2 / -1.7 |
+| Mutilate (957.0) | Eviscerate 3+ (now 4+) | -15.5 |
+| | Thistle Tea 0 / 20 / 30 (now 10) | -0.6 / -2.8 / -3.8 |
+| | Vanish -> Ambush back / Vanish -> Garrote | -2.2 / -1.7 |
+| BM (1025.0) | Summon Hawk only with no hawk out (now <2) | -20.2 |
+| Enhancement L60 (1037.9) | bolt at 4 Maelstrom stacks (now 5) | -18.8 |
 
-All match the tuned lines; no unexplained move. New baseline: `ref/rotations/baseline_dcd34ff_3000it_seed424242.tsv`.
+The round's re-tunes hold; the one gain is Subtlety's Thistle Tea threshold, confirmed at 20k on two seed sets
+(pooled +1.66 / +2.06 / +2.15 at 120/180/300 s): **rotations-20261205-2** (low).
 
-## Dead-line screen (dead_lines.py on the shared run)
+## Optional (under the bar)
 
-No new dead line outside the settled kinds (race-specific Berserking/Blood Fury/Arcane Torrent ids, talent-less
-Adrenaline Rush/Cold Blood, Multi-Shot in BM/MM/LW). Chained Essence 10455 lines still dead on five rogue builds
-(open finding rotations-20261205-1). No OOM beyond 2.2 s on any build; rogue energy waste 0.0-0.5%, Arms rage waste 4.7-6.1%.
+- SFD Thistle Tea 10 instead of 20: +0.5 at 180 s (screen only).
 
 ## Open findings checked
 
-- rotations-20261112-1 (rogue poisons swap): re-measured on dcd34ff (DP x1.35, IP x1.20). Still holds, larger on
-  Seal Fate Daggers: pooled +9.06 / +8.62 / +8.25 at 120/180/300 s; Seal Fate Swords +1.94, Subtlety +1.24 (at the
-  bar), Mutilate still loses (-4.36). Medium (0.93%). Evidence added under the finding.
-- rotations-20261205-1 (stale 10455 lines), rotations-20261204-1 (Robe of the Archmage press rule): no APL change, still open.
+- rotations-20261112-1 (poison swap): landed as proposed in 6ee82343b; resolved.
+- rotations-20261205-1 (10455 lines): corrected. Blackhand's Breadth (13965) has a Use under Forever (crit mark,
+  item_effects.go:3495), so the rogue re-tune's 13965 cast line is right. Still naming 10455: Combat Daggers/Swords,
+  feral (2), Enhancement (4), Sub Holy Undead. Swapping 10455 -> 13965 measured: Combat Daggers -0.11, feral 0.00,
+  Enhancement 0.00 (screen). Inert; kept low as a cleanup. Note: many other builds (hunter, mage, paladin, priest,
+  warlock) still wear 10455 and name it legitimately.
+- rotations-20261204-1 (Robe of the Archmage press rule): sim unchanged; still open.
 
-## Not done this pass (left for the next)
+## Not done this pass
 
-- The class tuning round's step 2 (orchestration/round_notes_2026-11-11/class_tuning_1205.md) has class workers
-  re-tuning rotations, thresholds and talents for rogue, hunter, shaman, Shadow priest on worktree branches right now.
-  This pass did not re-search those rotations to avoid duplicating that work. The next pass after step 2 merges should
-  audit the new APLs (logic diff from dcd34ff4c) and spot-check: rogue finisher thresholds with the Boot Knife
-  discount and the Eviscerate/Rupture balance; hunter Arcane Shot priority after x0.7; Enhancement Maelstrom Weapon
-  thresholds; Shadow Mind Flay vs Mind Blast weighting.
-- Tier 1 5P (Arcane Power -60 s, Bloodrage -30 s): no preset wears it; nothing to audit until one does.
-
-## Tooling
-
-- `tools/audit/rotations/ab.py` gained `--req-b REQ_B` (B runs a different req; pass `- -` for the APLs) for option
-  and gear A/Bs such as the poison swap.
+- Baseline TSV not refreshed (no sim change; reqs moved for rogue/hunter/shaman, the shared run covers them).
+- Open items in passes/rotations.md (Windfury main-hand timing, Phase 0 trinket lines for all classes, Enhancement
+  imbue, paladin hasted GCD) untouched: the machine was loaded (load ~9 on 4 CPUs).

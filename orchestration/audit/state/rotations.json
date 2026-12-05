@@ -1,12 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T13:07:01Z",
- "pass": 94,
- "result": "quiet",
- "note": "b15ab7057..dcd34ff4c: no APL logic changed; Dec 4/7 class tuning moved rogue/hunter/shaman/Shadow as expected. Poison swap finding re-measured (SFD +8.6). Step 2 re-tunes pending: audit next pass. Baseline refreshed.",
+ "last_pass_at": "2026-12-05T19:35:00Z",
+ "pass": 95,
+ "result": "findings",
+ "note": "dcd34ff4c..001cdfc3c: class tuning step 2 re-tunes spot-checked (rogue, BM, Enhancement); 1 new (Subtlety Thistle Tea 20, +2.1); poison swap resolved; 10455 finding corrected (13965 has a Use).",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_dcd34ff_3000it_seed424242.tsv",
- "checked_at": "2026-12-05T13:15:11Z"
+ "baseline": "baseline_dcd34ff_3000it_seed424242.tsv"
 }

@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### rotations-20261205-2: Subtlety: Thistle Tea at 20 energy, as Seal Fate Daggers now does
+- severity: low (+2.1 at 180 s, 0.2%)
+- affects: rogue__subtlety
+- found: 2026-12-05, master 001cdfc3c
+- evidence: ui/rogue/apls/level60_subtlety.apl.json:16 (req priorityList[12]) `{"action":{"castSpell":{"spellId":{"itemId":7676}},"condition":{"cmp":{"lhs":{"currentEnergy":{}},"op":"OpLe","rhs":{"const":{"val":"10"}}}}}}`. B sets the threshold to 20 (the round moved Seal Fate Daggers to 20, not Subtlety). `ab.py` 20k it, 8 blocks, B-A at 120 / 180 / 300 s: S0 1e6 +1.97 / +2.35 / +2.30 (SE 0.1-0.3); S0 2e8 +1.34 / +1.77 / +2.00 (SE 0.2-0.5); **pooled +1.66 / +2.06 / +2.15**. A at 180 s: 1026.5. Screen (8k it, 180 s, S0 1e6): 15 +2.31, 25 +2.19 (a plateau 15-25), 0 -5.6, 30 -4.3.
+- proposed fix: `"val":"10"` -> `"val":"20"` on that line; regenerate rogue__subtlety.json.
+- needs: orchestrator fix
+
 ### rotations-20261205-1: Stale Chained Essence of Eranikus (10455) lines in builds that no longer wear it
 - severity: low (inert: measured 0.00 DPS; dead lines and misleading notes only)
 - affects: druid__feral-cat, druid__feral-cat-duty-ff (Elune's Light gate, priorityList[2]); rogue__combat-daggers, rogue__combat-swords, rogue__mutilate, rogue__seal-fate-daggers, rogue__subtlety (trinket cast line, e.g. subtlety priorityList[10]); paladin__level_60_sub_holy_undead (priorityList[0]); all four shaman__enhancement builds (Rage of the Farseer gate, priorityList[4])
