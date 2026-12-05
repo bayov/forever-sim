@@ -14,6 +14,10 @@ func (rogue *Rogue) registerGarrote() {
 	baseDamage := rankAt(rogue.Level, map[int32]float64{
 		14: 24, 22: 34, 30: 47, 38: 59, 46: 74, 54: 92,
 	})
+	// Dec 7: Garrote damage +18% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7), on the
+	// tick's base, flat and attack power parts both (class_tuning_1207.go). Opportunity and
+	// Hemorrhage multiply on top of it.
+	hotfixMultiplier := rogue.hotfix1207(hotfix1207GarroteBase)
 	spellID := rankSpellID(rogue.Level, map[int32]int32{
 		14: 703, 22: 8631, 30: 8632, 38: 8633, 46: 11289, 54: 11290,
 	})
@@ -55,14 +59,14 @@ func (rogue *Rogue) registerGarrote() {
 			NumberOfTicks: core.TernaryInt32(rogue.Talents.BloodSplatter, 9, 6),
 			TickLength:    time.Second * 3,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
-				damage := (baseDamage + dot.Spell.MeleeAttackPower(target)*0.03) * rogue.garroteHemorrhageMultiplier(target)
+				damage := (baseDamage + dot.Spell.MeleeAttackPower(target)*0.03) * hotfixMultiplier * rogue.garroteHemorrhageMultiplier(target)
 				dot.Snapshot(target, damage, isRollover)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				// Under Forever each tick reads attack power and the damage modifiers when it lands
 				// (wowsims/forever 36cfc58328, "Periodic damage does not snapshot in Forever").
 				if sim.IsForever() {
-					damage := (baseDamage + dot.Spell.MeleeAttackPower(target)*0.03) * rogue.garroteHemorrhageMultiplier(target)
+					damage := (baseDamage + dot.Spell.MeleeAttackPower(target)*0.03) * hotfixMultiplier * rogue.garroteHemorrhageMultiplier(target)
 					dot.Spell.CalcAndDealPeriodicDamage(sim, target, damage, dot.OutcomeTick)
 					return
 				}

@@ -419,14 +419,16 @@ func (rogue *Rogue) lethality() float64 {
 	return core.TernaryFloat64(rogue.Env.IsForever(), 0.10, 0.06) * float64(rogue.Talents.Lethality)
 }
 
-// Aggression raises Sinister Strike and Eviscerate by 5/10/15% under Forever (November 2
-// development notes; was 2/4/6% and Backstab too, as client 18427 in 1.60.1.70753 still has it).
-// Classic's is 2/4/6% on Sinister Strike and Eviscerate.
+// Aggression raises Sinister Strike and Eviscerate by 10/20/30% under Forever (Blizzard 2026-12-04
+// class tuning (t/2438971), live Dec 7; 5/10/15% since the November 2 development notes, before that
+// 2/4/6% and Backstab too, as client 18427 in 1.60.1.70753 still has it). Classic's is 2/4/6% on
+// Sinister Strike and Eviscerate. It multiplies with Coup de Grace on Eviscerate (eviscerate.go)
+// and with Eviscerate's +11% base.
 func (rogue *Rogue) aggressionMultiplier() float64 {
 	if !rogue.Env.IsForever() {
 		return []float64{1, 1.02, 1.04, 1.06}[rogue.Talents.Aggression]
 	}
-	return []float64{1, 1.05, 1.10, 1.15}[rogue.Talents.Aggression]
+	return []float64{1, 1.10, 1.20, 1.30}[rogue.Talents.Aggression]
 }
 
 // Coup de Grace (Improved Eviscerate) raises Eviscerate, and Death Mark's damage and storage rate,

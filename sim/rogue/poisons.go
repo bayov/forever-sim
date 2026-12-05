@@ -171,6 +171,11 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 	})
 	core.RegisterSpellRanks(11356, 25347)
 	apPerTick := core.TernaryFloat64(rogue.Env.IsForever(), deadlyPoisonAPCoefficient, 0)
+	// Dec 7: Deadly Poison damage +35% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7),
+	// on the tick's base and its attack power share (class_tuning_1207.go). Vile Poisons and Venom
+	// multiply on top of it.
+	baseDamageTick *= rogue.hotfix1207(hotfix1207DeadlyPoison)
+	apPerTick *= rogue.hotfix1207(hotfix1207DeadlyPoison)
 
 	rogue.deadlyPoisonTick = rogue.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: spellID, Tag: 100},
@@ -251,6 +256,13 @@ func (rogue *Rogue) makeInstantPoison() *core.Spell {
 		20: 8679, 28: 8686, 36: 8688, 44: 11338, 52: 11339, 60: 11340,
 	})
 	apCoefficient := core.TernaryFloat64(rogue.Env.IsForever(), instantPoisonAPCoefficient, 0)
+	// Dec 7: Instant Poison damage +20% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7),
+	// on the base roll and the attack power part (class_tuning_1207.go). Vile Poisons and Venom
+	// multiply on top of it.
+	hotfixMultiplier := rogue.hotfix1207(hotfix1207InstantPoison)
+	baseDamageByLevel *= hotfixMultiplier
+	damageVariance *= hotfixMultiplier
+	apCoefficient *= hotfixMultiplier
 
 	return rogue.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: spellID},

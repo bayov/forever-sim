@@ -99,11 +99,15 @@ var ruptureTotalDamage = map[int32][6]float64{
 	60: {0, 159, 222, 295, 377, 469},
 }
 
+// Dec 7: Rupture damage +18% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7), on the
+// tick's base, the tooltip total and the attack power part both (class_tuning_1207.go). Serrated
+// Blades and Hemorrhage multiply on top of it.
 func (rogue *Rogue) RuptureDamage(target *core.Unit, comboPoints int32) float64 {
 	baseTickDamage := rankAt(rogue.Level, ruptureTotalDamage)[comboPoints] / float64(3+comboPoints)
 
-	return baseTickDamage +
-		[]float64{0, 0.04 / 4, 0.10 / 5, 0.18 / 6, 0.21 / 7, 0.24 / 8}[comboPoints]*rogue.Rupture.MeleeAttackPower(target)
+	return (baseTickDamage +
+		[]float64{0, 0.04 / 4, 0.10 / 5, 0.18 / 6, 0.21 / 7, 0.24 / 8}[comboPoints]*rogue.Rupture.MeleeAttackPower(target)) *
+		rogue.hotfix1207(hotfix1207RuptureBase)
 }
 
 // Blood Splatter adds 6 sec, 3 more ticks at the same damage (November 2 development notes).

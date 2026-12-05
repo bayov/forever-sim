@@ -35,6 +35,9 @@ func (rogue *Rogue) registerShank() {
 	actionID := core.ActionID{SpellID: rankSpellID(rogue.Level, map[int32]int32{24: 1329283, 44: 1329549})}
 	energyMetrics := rogue.NewEnergyMetrics(actionID)
 	cpMetrics := rogue.NewComboPointMetrics(actionID.WithTag(1))
+	if bootKnifeChance > 0 {
+		rogue.registerBootKnifeAura()
+	}
 
 	rogue.Shank = rogue.RegisterSpell(core.SpellConfig{
 		SpellCode:   SpellCode_RogueShank,
@@ -81,6 +84,48 @@ func (rogue *Rogue) registerShank() {
 				rogue.AddEnergy(sim, energyGain, energyMetrics)
 				if bootKnifeChance > 0 && sim.Proc(bootKnifeChance, "Boot Knife") {
 					rogue.AddComboPoints(sim, 2, target, cpMetrics)
+					rogue.BootKnifeAura.Activate(sim)
+				}
+			}
+		},
+	})
+}
+
+// Boot Knife, Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "now also decreases the cost of
+// your next Finishing Move by 10 Energy when it triggers". Modelled as a buff with one charge that
+// takes 10 off every finisher's cost (Eviscerate, Rupture, Slice and Dice, Expose Armor, Death Mark)
+// until the next finisher is cast. It is flat and adds to the other flat cuts (Poised, Flawless
+// Execution, the Grimstitch bonuses); Poised spends on the same cast. Assumed (notes.md, Rogue, Need
+// to Verify): it lasts until used, and a second trigger before a finisher only refreshes it (10, not
+// 20).
+func (rogue *Rogue) registerBootKnifeAura() {
+	var finishers []*core.Spell
+	rogue.BootKnifeAura = rogue.RegisterAura(core.Aura{
+		Label:    "Boot Knife",
+		ActionID: core.ActionID{SpellID: 1329285},
+		Duration: core.NeverExpires,
+		OnInit: func(aura *core.Aura, sim *core.Simulation) {
+			for _, spell := range rogue.Finishers {
+				if spell != nil && spell.Cost != nil {
+					finishers = append(finishers, spell)
+				}
+			}
+		},
+		OnGain: func(aura *core.Aura, sim *core.Simulation) {
+			for _, spell := range finishers {
+				spell.Cost.FlatModifier -= hotfix1207BootKnifeFinisherDiscount
+			}
+		},
+		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+			for _, spell := range finishers {
+				spell.Cost.FlatModifier += hotfix1207BootKnifeFinisherDiscount
+			}
+		},
+		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+			for _, s := range finishers {
+				if s == spell {
+					aura.Deactivate(sim)
+					return
 				}
 			}
 		},

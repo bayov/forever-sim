@@ -116,8 +116,9 @@ func TestForeverFinisherMissRefund(t *testing.T) {
 }
 
 // Forever's Instant Poison adds 1% of attack power a hit (November 2 development notes, doubled from
-// wowsims/forever's 0.5%, "Confirmed by Zirene").
-// The same seed gives the same rolls, so 2000 more attack power adds 20 to every hit before the
+// wowsims/forever's 0.5%, "Confirmed by Zirene"), x1.2 since the Dec 7 tuning (Blizzard 2026-12-04
+// class tuning (t/2438971): Instant Poison damage +20%, on the base and the attack power part).
+// The same seed gives the same rolls, so 2000 more attack power adds 24 to every hit before the
 // multipliers, and half as much again on a crit.
 func TestForeverInstantPoisonAttackPower(t *testing.T) {
 	const casts = 500
@@ -132,7 +133,7 @@ func TestForeverInstantPoisonAttackPower(t *testing.T) {
 	base, _ := damage(0)
 	more, poison := damage(2000)
 	metrics := poison.SpellMetrics()[poison.Unit.CurrentTarget.UnitIndex]
-	want := 0.01 * 2000 * poison.DamageMultiplier * (float64(metrics.Hits) + 1.5*float64(metrics.Crits))
+	want := 0.01 * 1.2 * 2000 * poison.DamageMultiplier * (float64(metrics.Hits) + 1.5*float64(metrics.Crits))
 	if got := more - base; math.Abs(got-want) > 0.01*want {
 		t.Errorf("2000 attack power added %.1f Instant Poison damage over %d casts, want %.1f", got, casts, want)
 	}
@@ -140,7 +141,9 @@ func TestForeverInstantPoisonAttackPower(t *testing.T) {
 
 // Each Forever Deadly Poison tick adds 0.9% of attack power a stack, read when the tick lands
 // (wowsims/forever's EV-0086 count: 955 Deadly Poison IV ticks of a level 60 rogue's log, build
-// 71091, read 18 + 0.009 x attack power a stack and tick, not the 0.009 spread over the 4 ticks).
+// 71091, read 18 + 0.009 x attack power a stack and tick, not the 0.009 spread over the 4 ticks),
+// x1.35 since the Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971): Deadly Poison damage
+// +35%, on the tick's base and its attack power share).
 func TestForeverDeadlyPoisonAttackPower(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "", 18832, 18805, 1)
 	target := rogue.CurrentTarget
@@ -157,15 +160,17 @@ func TestForeverDeadlyPoisonAttackPower(t *testing.T) {
 		rogue.AddStatDynamic(sim, stats.AttackPower, extra)
 		dot.TickOnce(sim)
 		ap := tickSpell.MeleeAttackPower(target)
-		if got, want := dot.SnapshotBaseDamage, (18+0.009*ap)*3; math.Abs(got-want) > 0.001 {
+		if got, want := dot.SnapshotBaseDamage, (18+0.009*ap)*3*1.35; math.Abs(got-want) > 0.001 {
 			t.Errorf("a 3 stack tick at %.0f attack power takes %.3f before modifiers, want %.3f", ap, got, want)
 		}
 	}
 }
 
 // Forever's Eviscerate adds 4% of attack power per combo point (wowsims/forever's in-game tests;
-// Era's is 3%). The same seed gives the same rolls, so 2000 more attack power adds 400 to every
-// 5 point hit before the multipliers, and twice that on a crit. The target has no armor.
+// Era's is 3%), x1.11 since the Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971):
+// Eviscerate damage +11%, on the base, flat and attack power parts). The same seed gives the same
+// rolls, so 2000 more attack power adds 444 to every 5 point hit before the multipliers, and twice
+// that on a crit. The target has no armor.
 func TestForeverEviscerateAttackPower(t *testing.T) {
 	const casts = 300
 	damage := func(bonusAP float64) (float64, *core.Spell) {
@@ -189,7 +194,7 @@ func TestForeverEviscerateAttackPower(t *testing.T) {
 	if metrics.Hits+metrics.Crits < casts/2 {
 		t.Fatalf("only %d of %d Eviscerates landed", metrics.Hits+metrics.Crits, casts)
 	}
-	want := 0.04 * 5 * 2000 * eviscerate.DamageMultiplier * (float64(metrics.Hits) + 2*float64(metrics.Crits))
+	want := 0.04 * 5 * 2000 * 1.11 * eviscerate.DamageMultiplier * (float64(metrics.Hits) + 2*float64(metrics.Crits))
 	if got := more - base; math.Abs(got-want) > 0.01*want {
 		t.Errorf("2000 attack power added %.1f Eviscerate damage over %d casts, want %.1f", got, casts, want)
 	}
@@ -201,7 +206,9 @@ const subtletyPresetTalents = "00530320201-31-005203131321021151"
 
 // Under Forever Rupture's ticks read attack power, the damage modifiers and Hemorrhage when they
 // land, and keep only the combo points from the cast (wowsims/forever 36cfc58328, "Periodic damage
-// does not snapshot in Forever").
+// does not snapshot in Forever"). Since the Dec 7 tuning (Blizzard 2026-12-04 class tuning
+// (t/2438971)) the tick's base is x1.18 (Rupture damage +18%) and Hemorrhage x1.40 (was 1.15),
+// multiplied together.
 func TestForeverRuptureTicksOnLiveStats(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, subtletyPresetTalents, 18805, 18805, 1) // Core Hound Tooth
 	if rogue.HemorrhageAuras == nil {
@@ -233,11 +240,11 @@ func TestForeverRuptureTicksOnLiveStats(t *testing.T) {
 		hemorrhage := 1.0
 		if i == 2 {
 			rogue.HemorrhageAuras.Get(target).Activate(sim)
-			hemorrhage = 1.15
+			hemorrhage = 1.40
 		}
 		ap := rogue.Rupture.MeleeAttackPower(target)
 		multiplier := rogue.Rupture.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], true)
-		want := (469.0/8 + 0.03*ap) * hemorrhage * multiplier
+		want := (469.0/8 + 0.03*ap) * 1.18 * hemorrhage * multiplier
 		if got := tick(); math.Abs(got-want) >= 1 {
 			t.Errorf("Rupture at %.0f attack power ticks for %.3f, want %.3f", ap, got, want)
 		}
@@ -245,7 +252,8 @@ func TestForeverRuptureTicksOnLiveStats(t *testing.T) {
 }
 
 // Under Forever Garrote's ticks read attack power and the damage modifiers when they land
-// (wowsims/forever 36cfc58328).
+// (wowsims/forever 36cfc58328). Since the Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971):
+// Garrote damage +18%) the tick's base is x1.18.
 func TestForeverGarroteTicksOnLiveStats(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "", 18805, 18805, 1)
 	target := rogue.CurrentTarget
@@ -257,7 +265,7 @@ func TestForeverGarroteTicksOnLiveStats(t *testing.T) {
 		rogue.PseudoStats.DamageDealtMultiplier *= 1.1
 		ap := rogue.Garrote.MeleeAttackPower(target)
 		multiplier := rogue.Garrote.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], true)
-		want := (92 + 0.03*ap) * multiplier
+		want := (92 + 0.03*ap) * 1.18 * multiplier
 		before := metrics.TotalDamage
 		dot.TickOnce(sim)
 		if got := metrics.TotalDamage - before; math.Abs(got-want) >= 1 {
