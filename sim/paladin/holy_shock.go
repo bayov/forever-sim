@@ -98,6 +98,9 @@ func (paladin *Paladin) registerHolyShock() {
 	}
 }
 
+// HolyShockHealBaseMultiplier is Forever's 20% on Holy Shock's base heal (registerHolyShockHeal).
+const HolyShockHealBaseMultiplier = 1.2
+
 // holyShockHeal is one rank of Holy Shock's heal spell and its average for Expected Healing.
 type holyShockHeal struct {
 	spell    *core.Spell
@@ -107,6 +110,12 @@ type holyShockHeal struct {
 func (paladin *Paladin) registerHolyShockHeal(rank int, extraCrit float64) *holyShockHeal {
 	r := HolyShockHealRanks[rank]
 	low, high := r.At(paladin.Level)
+	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Holy Shock base healing value
+	// before modifiers increased by 20%". The rank's base heal only: not the Oath of Light's bonus,
+	// the healing power part, or the damage spell (registerHolyShock), which the line leaves alone.
+	if paladin.Env.IsForever() {
+		low, high = low*HolyShockHealBaseMultiplier, high*HolyShockHealBaseMultiplier
+	}
 	oath := paladin.oathOfLightBonus(SpellCode_PaladinHolyShockHeal, r.learnLevel)
 	h := &holyShockHeal{}
 	h.spell = paladin.RegisterSpell(core.SpellConfig{

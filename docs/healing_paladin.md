@@ -75,6 +75,10 @@ had a timer each.
 | 3 | 20929 | 25913 | 48 | 221.3 to 238.7 | 0.429 | 275 | damage only | client |
 | 4 | 20930 | 25903 | 56 | 307.4 to 332.6 | 0.429 | 325 | damage only | client |
 
+Since Dec 7 (Blizzard 2026-12-04 class tuning, t/2438971: "Holy Shock base healing value before modifiers
+increased by 20%"), Forever's heal is 1.2 times the base above: rank 4 heals 368.8 to 399.2 at 60 before
+healing power. The damage spell is unchanged.
+
 Benediction ("all instant cast spells") takes its share off the cost, as it did for the damage.
 
 ### Light's Vigil (the 31 point Holy talent)
@@ -114,7 +118,7 @@ Wowhead's tooltip in the cached guide shows rank 3 as 700 to 740, its value at t
 | Divine Favor (20216) | next Flash of Light, Holy Light or Holy Shock 100% crit, 1 charge; 4% of base mana; 2 min; off the global cooldown | Holy Shock's damage only, free | all of them, 60.48 mana; no Benediction (its class mask is empty; healer_mechanics-20261104-4) |
 | Illumination (20210) | a crit of Flash of Light, Holy Light, Light's Vigil or Holy Shock's heal: 20% a rank of 5 for mana equal to 50% of the spell's base cost (Classic's 100%) | not read | the same; Light's Vigil once a detonation (Calls for the user) |
 | Infusion of Light (426065, buff 437063) | Holy Shock and Flash of Light crits take 0.5 sec a rank of 2 off the next Holy Light within 15 sec (proc flags: helpful and harmful spells) | not read | the same; Holy Shock's damage crits count too |
-| Oath of Light (1328548) | on one ally for 60 min (5 min before the November 25 hotfix): Holy Light up to 400, Flash of Light up to 115, Holy Shock up to 230 more (6.67, 1.92 and 3.83 a level); 8% of base mana; one Oath | not read | the bonus on the heal itself (Calls for the user) |
+| Oath of Light (1328548) | on one ally for 60 min (5 min before the November 25 hotfix): Holy Light up to 400, Flash of Light up to 115, Holy Shock up to 230 more (6.67, 1.92 and 3.83 a level), 600 / 172.5 / 345 since Dec 7 (Blizzard 2026-12-04 class tuning, t/2438971: "approximately 50%", taken as x1.5; Need to Verify); 8% of base mana; one Oath | not read | the bonus on the heal itself (Calls for the user) |
 | Boundless Light (1328550) | +15% a rank of 2 Holy Shock crit at an ally our Oath isn't on | not read | the same |
 | Holy Power (5923) | aura 50 (critical healing amount), Holy school, 10 to 50%; no damage crit since the hotfix | no damage crit (right), no heal | a heal's whole crit 10% bigger a rank: 150% to 225% at 5/5 (Calls for the user) |
 | Light's Vigil | above | stub | above |
