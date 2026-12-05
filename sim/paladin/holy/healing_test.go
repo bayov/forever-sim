@@ -200,8 +200,8 @@ func TestHealAmounts(t *testing.T) {
 		// Learned at 38: 75% of its coefficient at 60.
 		{3472, r(665 * (1 - 0.11096075922/2)), r(665 * (1 + 0.11096075922/2))},
 		{19943, r(308.2*(1-0.11019284278/2)) + 0.429*hp, r(308.2*(1+0.11019284278/2)) + 0.429*hp},
-		// Holy Shock rank 4's heal, at an ally.
-		{20930, r(307.37) + 0.429*hp, r(332.63) + 0.429*hp},
+		// Holy Shock rank 4's heal, at an ally: 307.37 to 332.63 with Forever's Dec 7 20%.
+		{20930, r(1.2*307.37) + 0.429*hp, r(1.2*332.63) + 0.429*hp},
 	} {
 		s := spell(t, pal, c.id)
 		if c.id == 3472 {
@@ -427,8 +427,10 @@ func TestInfusionOfLight(t *testing.T) {
 	}
 }
 
-// TestOathOfLight: the Oath on a player adds 400 to Holy Light, 115 to Flash of Light and 230 to Holy
+// TestOathOfLight: the Oath on a player adds 600 to Holy Light, 172.5 to Flash of Light and 345 to Holy
 // Shock there (times Healing Light), nothing elsewhere, and one Oath at a time. It costs 8% of base mana.
+// The values are the client's 400 / 115 / 230 with Blizzard 2026-12-04 class tuning (t/2438971), live
+// Dec 7: "Oath of Light's benefits increased by approximately 50%".
 func TestOathOfLight(t *testing.T) {
 	sim, pal, units := holySim(t, talentOath, 0, 3)
 	noCrit(sim, pal, 0)
@@ -451,10 +453,10 @@ func TestOathOfLight(t *testing.T) {
 	for _, c := range []struct {
 		id    int32
 		bonus float64
-	}{{25292, 400}, {19943, 115}, {20930, 230}} {
+	}{{25292, 600}, {19943, 172.5}, {20930, 345}} {
 		s := spell(t, pal, c.id)
 		if d := mean(s, units[1]) - mean(s, units[2]); math.Abs(d-c.bonus) > 0.03*c.bonus {
-			t.Errorf("%d heals %.1f more on the Oath's target, want %.0f", c.id, d, c.bonus)
+			t.Errorf("%d heals %.1f more on the Oath's target, want %.1f", c.id, d, c.bonus)
 		}
 	}
 	castAt(t, sim, pal, oath, units[2])
@@ -581,8 +583,8 @@ func TestExpectedHealing(t *testing.T) {
 		id   int32
 		want float64
 	}{
-		{25292, (1580 + 400 + 0.714*hp) * 1.12},
-		{19943, (308.2 + 115 + 0.429*hp) * 1.12},
+		{25292, (1580 + 600 + 0.714*hp) * 1.12},
+		{19943, (308.2 + 172.5 + 0.429*hp) * 1.12},
 	} {
 		pal.SetGCDTimer(sim, sim.CurrentTime)
 		s := spell(t, pal, c.id)
