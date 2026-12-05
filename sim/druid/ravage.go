@@ -9,10 +9,10 @@ import (
 // Ravage under Forever (client rows 6785, 6787, 9866, 9867, as wowsims/forever's ravage.go reads
 // them): 350% weapon damage on the weapon damage plus the rank's flat bonus, which the percent
 // scales too, so rank 4's 98 comes to 343. 60 Energy, 80% back on a miss (Discount Power On Miss)
-// and 1 combo point. It needs stealth (Attributes[0] 0x20000), Prowl or a Night Elf's Shadowmeld,
-// and the target's back, and has no active defense (Attributes[0] 0x200000): it misses or lands,
-// never dodged, parried or blocked. Prowl is never up in a fight (prowl.go), so Shadowmeld in
-// combat is the only way in.
+// and 1 combo point. It needs stealth (Attributes[0] 0x20000), which is Prowl (a Night Elf's Shadowmeld
+// doesn't count since Blizzard's 2026-11-10 hotfix), and the target's back, and has no active defense (Attributes[0] 0x200000): it misses or lands,
+// never dodged, parried or blocked. Prowl is never up in a fight (prowl.go), so the sim never
+// casts Ravage.
 //
 // The client's class masks give it Clearcasting and Natural Instinct (and Berserk, which left the tree
 // in the launch realms' 2026-10-30 hotfix), not Savage Fury or

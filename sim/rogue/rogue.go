@@ -225,10 +225,12 @@ func (rogue *Rogue) HasDagger(hand core.Hand) bool {
 	return rogue.OffHand().WeaponType == proto.WeaponType_WeaponTypeDagger
 }
 
-// Check if the rogue is considered in "stealth" for the purpose of casting abilities. Under
-// Forever a Night Elf's Shadowmeld counts, so Ambush and Garrote can follow it in combat.
+// Check if the rogue is considered in "stealth" for the purpose of casting abilities. Ambush,
+// Garrote and Cheap Shot need the Stealth form (client 71309: ShapeshiftMask 0x20000000, applied
+// by Stealth's aura 36, without Attributes_2 0x80000). A Night Elf's Shadowmeld (20580) applies
+// only auras 16 and 103, not the form, so it doesn't count.
 func (rogue *Rogue) IsStealthed() bool {
-	return rogue.StealthAura.IsActive() || rogue.IsShadowmelded()
+	return rogue.StealthAura.IsActive()
 }
 
 // Ambush and Garrote can be used without Stealth for 7 sec after a Ghostly Strike (ghostly_strike.go).

@@ -359,9 +359,10 @@ func (character *Character) registerElunesLight() {
 // Shadowmeld (20580, client 1.60.1.70532): no global cooldown (no StartRecoveryCategory), a 10
 // sec category cooldown that the tooltip raises to 2 min in combat, A_MOD_STEALTH, a threat drop
 // (A_MOD_TOTAL_THREAT -999999) and the cancel auto attack bit (Attributes[0] 0x100000). Unlike
-// Prowl and Stealth it has no not-in-combat bit, so it goes in combat. While it is up the
-// character counts as stealthed for the abilities that need stealth (Ravage, Ambush, Garrote),
-// melee is paused, and the next cast breaks it (AuraInterruptFlags 0x3C0F). As in
+// Prowl and Stealth it has no not-in-combat bit, so it goes in combat. It does NOT count as
+// stealth for the abilities that need it (Ambush, Garrote, Cheap Shot: the Stealth form of client
+// 71309, which Shadowmeld doesn't apply; Ravage and Pounce: Blizzard's 2026-11-10 hotfix). While it
+// is up melee is paused, and the next cast breaks it (AuraInterruptFlags 0x3C0F). As in
 // wowsims/forever's shadowmeld.go the threat drop is left out: it does not change damage.
 //
 // The fight is in combat from the pull, so it always takes the 2 min cooldown. It cannot go
@@ -409,13 +410,13 @@ func (character *Character) registerShadowmeld() {
 	})
 }
 
-// IsShadowmelded is whether Shadowmeld is up, which counts as stealth for the abilities that
-// need it.
+// IsShadowmelded is whether Shadowmeld is up. It counts as stealth for no ability (see
+// registerShadowmeld).
 func (character *Character) IsShadowmelded() bool {
 	return character.ShadowmeldAura != nil && character.ShadowmeldAura.IsActive()
 }
 
-// BreakShadowmeld ends Shadowmeld, as the stealth abilities do when they land.
+// BreakShadowmeld ends Shadowmeld, as any cast does.
 func (character *Character) BreakShadowmeld(sim *Simulation) {
 	if character.IsShadowmelded() {
 		character.ShadowmeldAura.Deactivate(sim)

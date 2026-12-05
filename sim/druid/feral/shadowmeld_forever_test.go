@@ -33,10 +33,11 @@ func newRaceCatSim(t *testing.T, race proto.Race) (*core.Simulation, *FeralDruid
 }
 
 // Ravage (9867) needs stealth and the target's back. Prowl is out of combat only, so the sim never
-// casts it (orchestration/standards.md item 13), and a Night Elf's Shadowmeld (20580) in combat is
-// the way in: off the global cooldown, 2 min cooldown, and Ravage ends it. Ravage costs 60 Energy
-// and gives a combo point. Other races have no Shadowmeld.
-func TestForeverShadowmeldIntoRavage(t *testing.T) {
+// casts it (orchestration/standards.md item 13). Shadowmeld (20580) doesn't count: Blizzard's
+// 2026-11-10 hotfix "Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce". With
+// Prowl up Ravage goes from behind, costs 60 Energy and gives a combo point. Shadowmeld is off the
+// global cooldown with a 2 min cooldown, and other races have none.
+func TestForeverShadowmeldIsNotProwl(t *testing.T) {
 	_, tauren := newRaceCatSim(t, proto.Race_RaceTauren)
 	if tauren.Shadowmeld != nil {
 		t.Error("a Tauren has Shadowmeld")
@@ -55,11 +56,19 @@ func TestForeverShadowmeldIntoRavage(t *testing.T) {
 		t.Error("Ravage is castable out of stealth")
 	}
 
-	if !cat.Shadowmeld.Cast(sim, target) || !cat.Stealthed() {
+	if !cat.Shadowmeld.Cast(sim, target) || !cat.IsShadowmelded() {
 		t.Fatal("Shadowmeld didn't cast")
+	}
+	if cat.Stealthed() || cat.Ravage.CanCast(sim, target) {
+		t.Error("Ravage is castable from Shadowmeld")
 	}
 	if cat.Shadowmeld.CD.TimeToReady(sim) != 2*time.Minute || !cat.GCD.IsReady(sim) {
 		t.Errorf("Shadowmeld cooldown %s and global cooldown ready %v, want 2m0s and true", cat.Shadowmeld.CD.TimeToReady(sim), cat.GCD.IsReady(sim))
+	}
+
+	cat.ProwlAura.Activate(sim)
+	if !cat.Stealthed() {
+		t.Fatal("Prowl isn't stealth")
 	}
 	cat.PseudoStats.InFrontOfTarget = true
 	if cat.Ravage.CanCast(sim, target) {
@@ -69,10 +78,10 @@ func TestForeverShadowmeldIntoRavage(t *testing.T) {
 
 	energy := cat.CurrentEnergy()
 	if !cat.Ravage.Cast(sim, target) {
-		t.Fatal("Ravage didn't cast from Shadowmeld")
+		t.Fatal("Ravage didn't cast from Prowl")
 	}
 	if cat.Stealthed() {
-		t.Error("Ravage left Shadowmeld up")
+		t.Error("Ravage left Prowl up")
 	}
 	if got := energy - cat.CurrentEnergy(); !near(got, 60) && !near(got, 12) {
 		t.Errorf("Ravage cost %.1f Energy, want 60 (12 on a miss)", got)
@@ -91,7 +100,7 @@ func TestForeverShadowmeldBreaksOnCast(t *testing.T) {
 	if !cat.Shred.Cast(sim, target) {
 		t.Fatal("Shred didn't cast")
 	}
-	if cat.Stealthed() {
+	if cat.IsShadowmelded() {
 		t.Error("Shred left Shadowmeld up")
 	}
 }
