@@ -65,7 +65,8 @@ import Level60Phase1SyntheticFuryHitPlus2GearJSON from './gear_sets/level60_phas
 // Forever's Arms and Fury tier set, so only its 2-piece is live. The 4-piece (+36 attack
 // power against Humanoids) would add 10.8 on Fury, 8.8 on two-hand Fury and 8.4 on Arms against a
 // Humanoid boss (Undead, 180 sec). The 5-piece (Bloodrage -30 sec since client 71309, Recklessness
-// -30 sec before) is not measured yet. Arms and Fury share the
+// -30 sec before) adds 8.8 on Fury, 5.7 on two-hand Fury and 7.8 on Arms (180 sec, Orc, 20,000
+// iterations, seed 1, the set's 2-piece on in both runs; 2026-12-05). Arms and Fury share the
 // armor, rings, bow and trinkets, the file has the details.
 //
 // Enchants: Lesser Arcanum of Voracity (8 Strength) on the head and legs, Forever's +5 Strength on

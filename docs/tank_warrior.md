@@ -95,7 +95,7 @@ talents the talent search may still try.
 
 **Battleplate of Glory** (set 2103, Forever's Tier 1 Protection set, items 280905 to 280910): 2-piece +7 Defense
 (1300970), 3 Challenging Shout's cooldown −300 s (not simmed: no Challenging Shout), 4 −1.2% dodged and parried (not
-simmed: the core has no parry reduction), 5 Last Stand −60 s. Client 71309 redesigned the 3 and 5 piece (Intervene −10 s
+simmed: the core has no parry reduction), 5 Last Stand −60 s (180 s to 120 s; not measured: Last Stand changes max health, which the survival replay doesn't follow, so no preset score moves, see "Last Stand stays out"). Client 71309 redesigned the 3 and 5 piece (Intervene −10 s
 and Shield Wall −30 s until 71139; finding mechanics-20261205-3). The synthetic set carries the 2-piece only (standards 6).
 
 ### Hotfix push 113539 (2026-11-04)
