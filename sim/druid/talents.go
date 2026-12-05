@@ -47,10 +47,13 @@ func (druid *Druid) ApplyTalents() {
 	if druid.Talents.HeartOfTheWild > 0 {
 		druid.MultiplyStat(stats.Intellect, 1+0.02*float64(druid.Talents.HeartOfTheWild))
 	}
-	// Natural Reaction: 1% dodge a point. Its Rage on a dodge is a bear's.
-	druid.AddStat(stats.Dodge, float64(druid.Talents.NaturalReaction)*core.DodgeRatingPerDodgeChance)
-	// Thick Hide: 1 base armor a level a point in the forms. The defense skill part is a
-	// tank's, and the form armor multipliers are left out. The bear's, scaled by its form, is
+	// Natural Reaction: 1% dodge a point, 2% under Forever (Blizzard 2026-12-04 class tuning
+	// (t/2438971), live Dec 7: 2/4/6/8/10%, was 1/2/3/4/5%). Its Rage on a dodge is a bear's.
+	naturalReactionDodge := core.TernaryFloat64(druid.Env.IsForever(), naturalReactionDodgeDec7, 1)
+	druid.AddStat(stats.Dodge, naturalReactionDodge*float64(druid.Talents.NaturalReaction)*core.DodgeRatingPerDodgeChance)
+	// Thick Hide: 1 base armor a level a point in the forms. The defense skill part (1 a point of
+	// Defense a talent point under Forever from Dec 7, 0.67 before) is a tank's, and the form armor
+	// multipliers are left out. The bear's, scaled by its form, is
 	// in bear.go.
 	if druid.Talents.ThickHide > 0 && druid.StartingForm.Matches(Cat|Moonkin) {
 		druid.AddStat(stats.Armor, float64(druid.Talents.ThickHide)*float64(druid.Level))
@@ -74,6 +77,10 @@ func (druid *Druid) ApplyTalents() {
 
 // Spells whose rank list is kept per rank. Moonfire's list holds only the ranks the level
 // knows, the others hold nil for the rest.
+// naturalReactionDodgeDec7 is Natural Reaction's dodge a point under Forever: Blizzard 2026-12-04
+// class tuning (t/2438971), live Dec 7.
+const naturalReactionDodgeDec7 = 2.0
+
 func (druid *Druid) balanceSpells(lists ...[]*DruidSpell) []*DruidSpell {
 	return core.FilterSlice(core.Flatten(lists), func(spell *DruidSpell) bool { return spell != nil })
 }

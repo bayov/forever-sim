@@ -8,7 +8,8 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
-// TestThickHideDefenseChange: Thick Hide's Defense armor (0.67 a point of Defense a talent point,
+// TestThickHideDefenseChange: Thick Hide's Defense armor (1 a point of Defense a talent point from
+// Dec 7, Blizzard 2026-12-04 class tuning, 0.67 before,
 // scaled by the form's armor multiplier) is read when the form comes up and stays as it was while
 // the tank is in the form. Leaving the form removes exactly what was added, and entering it again
 // reads the Defense of that moment.
@@ -18,7 +19,7 @@ func TestThickHideDefenseChange(t *testing.T) {
 		talents: talents(map[string]int{"thickHide": points}, ""),
 		bonus:   stats.Stats{stats.Defense: defense},
 	})
-	perDefense := 0.67 * points * bear.BearArmorMultiplier()
+	perDefense := 1.0 * points * bear.BearArmorMultiplier()
 	inForm := bear.GetStat(stats.Armor)
 
 	bear.AddStatDynamic(sim, stats.Defense, extra)
@@ -34,7 +35,7 @@ func TestThickHideDefenseChange(t *testing.T) {
 		t.Fatal("Bear Form didn't come back up")
 	}
 	if got, want := bear.GetStat(stats.Armor)-inForm, perDefense*extra; !near(got, want, 0.01) {
-		t.Errorf("entering the form with %.0f more Defense added %.2f armor, want %.2f (0.67 x %d x multiplier x %.0f)", extra, got, want, points, extra)
+		t.Errorf("entering the form with %.0f more Defense added %.2f armor, want %.2f (1 x %d x multiplier x %.0f)", extra, got, want, points, extra)
 	}
 
 	bear.BearFormAura.Deactivate(sim)
