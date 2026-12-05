@@ -28,15 +28,18 @@ Built on Balanced's talents and rotation. Nothing we tried cut the healing the w
 threat it costs, so this plays almost exactly like Balanced.
 
 ## paladin__protection_max_threat
-More threat for a Protection Paladin: Improved Seals in place of Anticipation and a point of Toughness. The rotation
-is the same as Balanced.
+Seal of Righteousness and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike
+on cooldown, and Consecration whenever it's ready. Templar's Bulwark on cooldown. With Righteous Fury at 80% more threat,
+Seal of Righteousness's damage now beats Seal of Fury's absorb here.
 
 ## paladin__protection_balanced
-Seal of Fury and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike on
-cooldown, and Consecration while you have mana to spare. Templar's Bulwark on cooldown.
+The same as Max threat: its talents, gear and rotation (Seal of Righteousness, Consecration whenever it's ready) also
+score best when survival counts once.
 
 ## paladin__protection_max_survival
-Balanced's talents and rotation. Nothing we tried cut the healing needed by enough to be worth the threat it costs.
+Seal of Fury and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike on
+cooldown, and Consecration while you have mana to spare. Templar's Bulwark on cooldown. Seal of Fury's absorb is what
+keeps you alive here; Improved Seals still beats Anticipation.
 
 ## druid__bear_max_threat
 Balanced without Frenzied Regeneration or Barkskin, Enrage under 80 Rage, and Primal Bite and Lacerate timed

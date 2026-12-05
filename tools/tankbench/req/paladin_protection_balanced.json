@@ -7,34 +7,34 @@
       "inFrontOfTarget": true,
       "race": "RaceUndead",
       "class": "ClassPaladin",
-      "talentsString": "05005-25300102413001531-5023",
+      "talentsString": "05005-25300100413201531-5023",
       "equipment": {
        "items": [
         {
          "id": 250599,
-         "enchant": 1503
+         "enchant": 2544
         },
         {
-         "id": 19426,
+         "id": 22403,
          "enchant": 1249057
         },
         {
          "id": 226969
         },
         {
-         "id": 272415,
+         "id": 280045,
          "enchant": 1219587
         },
         {
          "id": 12895,
-         "enchant": 1891
+         "enchant": 1254966
         },
         {
          "id": 226970,
          "enchant": 1220624
         },
         {
-         "id": 226990,
+         "id": 12632,
          "enchant": 1213622
         },
         {
@@ -42,17 +42,17 @@
         },
         {
          "id": 226988,
-         "enchant": 1508
+         "enchant": 2544
         },
         {
-         "id": 226991,
-         "enchant": 1887
-        },
-        {
-         "id": 275975
+         "id": 279263,
+         "enchant": 1254966
         },
         {
          "id": 275980
+        },
+        {
+         "id": 275975
         },
         {
          "id": 10455
@@ -80,7 +80,7 @@
          "action": {
           "castSpell": {
            "spellId": {
-            "spellId": 20423
+            "spellId": 20293
            }
           }
          },
@@ -139,7 +139,7 @@
          "action": {
           "castSpell": {
            "spellId": {
-            "spellId": 20423
+            "spellId": 20293
            }
           },
           "condition": {
@@ -147,14 +147,14 @@
             "val": {
              "auraIsActive": {
               "auraId": {
-               "spellId": 20423
+               "spellId": 20293
               }
              }
             }
            }
           }
          },
-         "notes": "Seal of Fury whenever it is down. Judgement does not consume it under Forever."
+         "notes": "Seal of Righteousness whenever it is down. Judgement does not consume it under Forever."
         },
         {
          "action": {
@@ -166,7 +166,7 @@
           "condition": {
            "auraIsActive": {
             "auraId": {
-             "spellId": 20423
+             "spellId": 20293
             }
            }
           }
@@ -186,7 +186,7 @@
              {
               "auraIsActive": {
                "auraId": {
-                "spellId": 20423
+                "spellId": 20293
                }
               }
              }
@@ -222,19 +222,6 @@
            "spellId": {
             "spellId": 20924
            }
-          },
-          "condition": {
-           "cmp": {
-            "lhs": {
-             "currentManaPercent": {}
-            },
-            "op": "OpGe",
-            "rhs": {
-             "const": {
-              "val": "0.6"
-             }
-            }
-           }
           }
          },
          "notes": "Consecration with the mana to spare."
@@ -263,7 +250,7 @@
       },
       "protectionPaladin": {
        "options": {
-        "primarySeal": "Fury",
+        "primarySeal": "Righteousness",
         "righteousFury": true,
         "aura": "DevotionAura"
        }

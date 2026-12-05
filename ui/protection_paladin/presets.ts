@@ -117,19 +117,20 @@ export const P5ProtTalents = {
 	}),
 };
 
-// Max survival's string.
+// Max survival's string (since the 2026-12-04 class tuning round: Improved Seals and Divine Strength 5 over
+// Anticipation and a point of Toughness, docs/tank_paladin.md).
 export const TalentsLevel60 = {
 	name: 'Level 60 Protection (Max survival)',
 	data: SavedTalents.create({
-		talentsString: '04-25300102513501531-5023',
+		talentsString: '05005-25300102413001531-5023',
 	}),
 };
 
-// Max threat's and, since round 5, Balanced's string (docs/tank_paladin.md, call 14 resolved).
+// Max threat's and Balanced's string (docs/tank_paladin.md, the 2026-12-04 class tuning round).
 export const TalentsLevel60MaxThreat = {
 	name: 'Level 60 Protection (Max threat, Balanced)',
 	data: SavedTalents.create({
-		talentsString: '05005-25300102413001531-5023',
+		talentsString: '05005-25300100413201531-5023',
 	}),
 };
 
@@ -300,7 +301,10 @@ export const EncounterLevel60TankMaxSurvival = bench_encounter('Generic boss, ta
 
 // The three Level 60 tank presets (the user's ruling: threat against survival as weights, Balanced the default;
 // docs/tank_sim.md). Undead sims best of the paladin's races at every weight: Touch of the Grave's drain heals and makes threat.
+// Max threat and Balanced seal Righteousness since Righteous Fury's 80% all threat (Blizzard 2026-12-04 class tuning,
+// t/2438971, live Dec 7); Max survival keeps Seal of Fury for its absorb.
 const Level60TankOptions = { primarySeal: PaladinSeal.Fury, righteousFury: true, aura: PaladinAura.DevotionAura };
+const Level60TankThreatOptions = { ...Level60TankOptions, primarySeal: PaladinSeal.Righteousness };
 
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
 	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.',
@@ -309,21 +313,21 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 	rotation: APLLevel60MaxThreat,
 	race: Race.RaceUndead,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
-	options: Level60TankOptions,
+	options: Level60TankThreatOptions,
 	encounter: EncounterLevel60TankMaxThreat,
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
-	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's talents on Undead (round 5), its own enchants (tank_fairness-20261112-2). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
-	gear: GearLevel60Synthetic,
+	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's whole build since the 2026-12-04 class tuning round: its talents, gear, Seal of Righteousness and Consecration at any mana. Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
+	gear: GearLevel60SyntheticMaxThreat,
 	talents: TalentsLevel60MaxThreat,
 	rotation: APLLevel60Balanced,
 	race: Race.RaceUndead,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
-	options: Level60TankOptions,
+	options: Level60TankThreatOptions,
 	encounter: EncounterLevel60Tank,
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
-	tooltip: "Scored with survival weighed at 3 (docs/tank_sim.md). Balanced's rotation on its own talents (Anticipation over Improved Seals) and enchants (Necklace Agility); Dirge's Kickin' Chimaerok Chops for the soup (Flask of Supreme Power and Wizard Oil, as Balanced).",
+	tooltip: "Scored with survival weighed at 3 (docs/tank_sim.md). Seal of Fury (its absorb) and Consecration above 60% mana; Improved Seals and Divine Strength 5 since the 2026-12-04 class tuning round; its own enchants (Necklace Agility); Dirge's Kickin' Chimaerok Chops for the soup (Flask of Supreme Power and Wizard Oil).",
 	gear: GearLevel60SyntheticMaxSurvival,
 	talents: TalentsLevel60,
 	rotation: APLLevel60MaxSurvival,
