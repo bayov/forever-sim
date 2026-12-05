@@ -26,6 +26,12 @@ const arcaniteReaper = 12784     // a two-hander
 // items given), Righteous Fury on, no rotation, against a level 63 boss that attacks the paladin.
 func protSim(t *testing.T, talents string, options *proto.PaladinOptions, items ...int32) (*core.Simulation, *ProtectionPaladin) {
 	t.Helper()
+	return protSimRuleset(t, proto.Ruleset_RulesetForever, talents, options, items...)
+}
+
+// protSimRuleset is protSim under the ruleset given.
+func protSimRuleset(t *testing.T, ruleset proto.Ruleset, talents string, options *proto.PaladinOptions, items ...int32) (*core.Simulation, *ProtectionPaladin) {
+	t.Helper()
 	if options == nil {
 		options = &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Fury, RighteousFury: true}
 	}
@@ -56,7 +62,7 @@ func protSim(t *testing.T, talents string, options *proto.PaladinOptions, items 
 	sim := core.NewSim(&proto.RaidSimRequest{
 		Raid:       raid,
 		Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{target}},
-		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+		SimOptions: &proto.SimOptions{Ruleset: ruleset, RandomSeed: 1},
 	}, simsignals.CreateSignals())
 	sim.Reset()
 	sim.PrePull()
@@ -114,13 +120,14 @@ func TestHolyShieldRank4(t *testing.T) {
 	if proc == nil {
 		t.Fatalf("no rank 4 block damage spell")
 	}
-	// A crit-free, resist-free reading of the damage: base 221 plus 8% of spell power.
+	// A crit-free, resist-free reading of the damage: base 221 plus 8% of spell power, times 0.82
+	// since Blizzard's Dec 4 class tuning (live Dec 7).
 	pal.AddStatDynamic(sim, stats.SpellPower, 100)
 	result := proc.CalcDamage(sim, pal.CurrentTarget, 221, proc.OutcomeAlwaysHit)
-	want := (221 + 0.08*pal.GetStat(stats.SpellPower)) * result.ResistanceMultiplier
+	want := (221 + 0.08*pal.GetStat(stats.SpellPower)) * 0.82 * result.ResistanceMultiplier
 	near(t, "Holy Shield block damage", result.Damage, want, 1e-6)
-	// Threat: 1.2 for the shield, 1.9 for Righteous Fury's Holy threat, 1.33 for its all threat.
-	near(t, "Holy Shield threat a point", result.Threat/result.Damage, 1.2*1.9*1.33, 1e-9)
+	// Threat: 1.2 for the shield, 1.9 for Righteous Fury's Holy threat, 1.8 for its all threat.
+	near(t, "Holy Shield threat a point", result.Threat/result.Damage, 1.2*1.9*1.8, 1e-9)
 
 	// A block spends a charge and deals the damage.
 	boss := sim.Encounter.TargetUnits[0]
@@ -135,9 +142,10 @@ func TestHolyShieldRank4(t *testing.T) {
 }
 
 // TestSealOfFury checks Seal of Fury rank 7 (20423): 200 mana, 30 sec; each landed white swing adds
-// 35 Holy damage plus 10% of spell power (20418), and with a shield on, an absorb of half of it;
+// 35 Holy damage plus 10% of spell power (20418), and with a shield on, an absorb of all of it;
 // Judgement of Fury (20414) does 153 + 2 × 3.69 Holy, an 8.76% spread, plus 42.9% of spell power.
-// All of it is Holy, so Righteous Fury's 1.9 × 1.33 threat.
+// Both take Blizzard's Dec 4 class tuning's x0.82 (live Dec 7). All of it is Holy, so Righteous
+// Fury's 1.9 × 1.8 threat.
 func TestSealOfFury(t *testing.T) {
 	sim, pal := protSim(t, "", nil)
 	seal := spell(t, pal, 20423)
@@ -168,16 +176,18 @@ func TestSealOfFury(t *testing.T) {
 			continue
 		}
 		dealt := after.TotalDamage - before.TotalDamage
-		near(t, "Seal of Fury hit", dealt, (35+0.1*sp)*pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly], 2)
-		near(t, "Seal of Fury threat a point", (after.TotalThreat-before.TotalThreat)/dealt, 1.9*1.33, 1e-6)
+		near(t, "Seal of Fury hit", dealt, (35+0.1*sp)*0.82*pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly], 2)
+		// The hit's damage is booked in whole points and its threat on the unrounded hit, so
+		// within half a point of a 45 point hit.
+		near(t, "Seal of Fury threat a point", (after.TotalThreat-before.TotalThreat)/dealt, 1.9*1.8, 0.04)
 		if !shield.IsActive() {
 			t.Fatalf("no Seal of Fury absorb with a shield on")
 		}
-		// The absorb is half the hit: a boss swing bigger than it loses exactly that much.
+		// The absorb is the whole hit: a boss swing bigger than it loses exactly that much.
 		shield.Deactivate(sim)
 		raw := bossHit(sim, pal, 1000)
 		aura.OnSpellHitDealt(aura, sim, mh, white)
-		near(t, "Seal of Fury absorb", raw-bossHit(sim, pal, 1000), dealt/2, 2)
+		near(t, "Seal of Fury absorb", raw-bossHit(sim, pal, 1000), dealt, 2)
 		if shield.IsActive() {
 			t.Errorf("the absorb is still up after a hit bigger than it")
 		}
@@ -206,8 +216,8 @@ func TestSealOfFury(t *testing.T) {
 		low, high = min(low, d), max(high, d)
 	}
 	base := 153 + 2*3.69
-	near(t, "Judgement of Fury lowest", low, base*(1-0.08759/2)+0.429*sp, 3)
-	near(t, "Judgement of Fury highest", high, base*(1+0.08759/2)+0.429*sp, 3)
+	near(t, "Judgement of Fury lowest", low, (base*(1-0.08759/2)+0.429*sp)*0.82, 3)
+	near(t, "Judgement of Fury highest", high, (base*(1+0.08759/2)+0.429*sp)*0.82, 3)
 
 	// Judgement judges the active seal.
 	jud := spell(t, pal, 20271)
@@ -269,7 +279,8 @@ func TestJudgementOfFuryRanged(t *testing.T) {
 		t.Errorf("Judgement of Fury missed %d of 20 with only the main hand table always missing, want 0", metrics.Misses-before.Misses)
 	}
 	dealt := metrics.TotalDamage - before.TotalDamage
-	near(t, "Judgement of Fury threat a point", (metrics.TotalThreat-before.TotalThreat)/dealt, 1.9*1.33, 1e-6)
+	// Whole points of damage against unrounded threat, over 20 hits.
+	near(t, "Judgement of Fury threat a point", (metrics.TotalThreat-before.TotalThreat)/dealt, 1.9*1.8, 0.01)
 }
 
 // TestSealOfFuryNeedsShield checks that without a shield the seal's hit gives no absorb.
@@ -390,17 +401,18 @@ func TestDivineShieldAndProtection(t *testing.T) {
 	}
 }
 
-// TestRighteousFuryThreat checks Righteous Fury (25780): 33% more of all threat (a white swing) and
-// 90% more again on Holy (Holy Strike), and Improved Righteous Fury's 3% less damage taken a rank.
+// TestRighteousFuryThreat checks Righteous Fury (25780): 80% more of all threat (a white swing,
+// Blizzard's Dec 4 class tuning, live Dec 7; 33% before) and 90% more again on Holy (Holy Strike),
+// and Improved Righteous Fury's 4% less damage taken a rank (3% before Dec 7).
 func TestRighteousFuryThreat(t *testing.T) {
 	_, off := protSim(t, "", &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Fury})
 	_, on := protSim(t, "", nil)
-	near(t, "all threat", on.PseudoStats.ThreatMultiplier/off.PseudoStats.ThreatMultiplier, 1.33, 1e-9)
+	near(t, "all threat", on.PseudoStats.ThreatMultiplier/off.PseudoStats.ThreatMultiplier, 1.8, 1e-9)
 	near(t, "Holy Strike threat", spell(t, on, 10333).ThreatMultiplier/spell(t, off, 10333).ThreatMultiplier, 1.9, 1e-9)
 	near(t, "white swing threat", on.AutoAttacks.MHAuto().ThreatMultiplier/off.AutoAttacks.MHAuto().ThreatMultiplier, 1, 1e-9)
 	near(t, "damage taken with Righteous Fury alone", on.PseudoStats.DamageTakenMultiplier/off.PseudoStats.DamageTakenMultiplier, 1, 1e-9)
 	_, irf := protSim(t, "-00000000003", nil)
-	near(t, "Improved Righteous Fury 3/3", irf.PseudoStats.DamageTakenMultiplier/on.PseudoStats.DamageTakenMultiplier, 0.91, 1e-9)
+	near(t, "Improved Righteous Fury 3/3", irf.PseudoStats.DamageTakenMultiplier/on.PseudoStats.DamageTakenMultiplier, 0.88, 1e-9)
 	_, irfOff := protSim(t, "-00000000003", &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Fury})
 	near(t, "Improved Righteous Fury without Righteous Fury", irfOff.PseudoStats.DamageTakenMultiplier/off.PseudoStats.DamageTakenMultiplier, 1, 1e-9)
 }
