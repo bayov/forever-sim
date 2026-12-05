@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
  },
  "last_pass_at": "2026-12-05T00:00:00Z",
  "pass": 24,
  "result": "findings",
  "client_build": "1.60.1.71139",
  "note": "pass 24: paladin_holy ring 18103 -> 22433 (f430903bd, stats ring, no effect); requests wear lists; standards 43 owned rule only. Open: -20271127-2 (druid neck 22659 still out), -20261126-1 (carry gap, not re-measured).",
- "checked_at": "2026-12-05T13:15:11Z"
+ "checked_at": "2026-12-05T18:44:29Z"
 }
