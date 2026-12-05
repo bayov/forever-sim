@@ -217,16 +217,24 @@ func TestCooldowns70425(t *testing.T) {
 	}
 }
 
-// TestImprovedMindFlay checks 70425's Improved Mind Flay: each tick deals 10% a rank more
-// than the one before it, compounding (1, 1.2, 1.44 at 2 points).
+// TestImprovedMindFlay checks Improved Mind Flay after Blizzard's 2026-12-04 class tuning
+// (t/2438971), live Dec 7: each tick deals 18/25% more than the one before it (was 10/20%),
+// compounding (1, 1.18, 1.3924 at 1 point; 1, 1.25, 1.5625 at 2).
 func TestImprovedMindFlay(t *testing.T) {
-	_, sp := newShadowPriestSim(t, "00503523103--50052101231302051")
-	for tick, want := range []float64{1, 1, 1.2, 1.44} {
-		if tick == 0 {
-			continue
-		}
-		if got := sp.ImprovedMindFlayTickMultiplier(int32(tick)); math.Abs(got-want) > 1e-9 {
-			t.Errorf("Improved Mind Flay tick %d multiplier %.4f, want %.4f", tick, got, want)
+	for _, c := range []struct {
+		points int32
+		want   []float64
+	}{
+		{1, []float64{1, 1.18, 1.18 * 1.18}},
+		{2, []float64{1, 1.25, 1.25 * 1.25}},
+	} {
+		_, sp := newShadowPriestSim(t, "00503523103--50052101231302051")
+		sp.Talents.ImprovedMindFlay = c.points
+		for i, want := range c.want {
+			tick := int32(i + 1)
+			if got := sp.ImprovedMindFlayTickMultiplier(tick); math.Abs(got-want) > 1e-9 {
+				t.Errorf("Improved Mind Flay %d/2 tick %d multiplier %.4f, want %.4f", c.points, tick, got, want)
+			}
 		}
 	}
 }
@@ -287,7 +295,8 @@ func TestPowerInLight(t *testing.T) {
 }
 
 // TestShadowWeavingLive checks that Forever's Shadow Weaving stacks sit on the target as
-// Shadow damage taken from the priest, so a Shadow Word: Pain already ticking gains the
+// Shadow damage taken from the priest, 3% a stack since Blizzard's 2026-12-04 class tuning
+// (t/2438971, live Dec 7; was 2%), so a Shadow Word: Pain already ticking gains the
 // stacks put on after it, and that they do not touch the priest's Holy damage.
 func TestShadowWeavingLive(t *testing.T) {
 	sim, sp := newShadowPriestSim(t, "00503523103--50052101231302051")
@@ -309,7 +318,7 @@ func TestShadowWeavingLive(t *testing.T) {
 	aura.Activate(sim)
 	aura.SetStacks(sim, 5)
 
-	if got, want := pain.TargetDamageMultiplier(at, true), before*1.1; math.Abs(got-want) > 1e-9 {
+	if got, want := pain.TargetDamageMultiplier(at, true), before*1.15; math.Abs(got-want) > 1e-9 {
 		t.Errorf("Shadow Word: Pain ticks take %.4f with 5 stacks, want %.4f", got, want)
 	}
 	if got := dot.SnapshotAttackerMultiplier; got != snapshot {
