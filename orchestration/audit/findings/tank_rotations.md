@@ -2,6 +2,14 @@
 
 ## Open
 
+### tank_rotations-20261205-1: Bear Lacerate filler note still says 50% of weapon damage at 5 stacks; Dec 7 tuning makes it 100%
+- severity: low
+- affects: Feral tank druid Balanced and Max threat (note text only, no score effect)
+- found: 2026-12-05, master dcd34ff4c
+- evidence: 6fe526031 sets Lacerate's hit to 20% weapon damage a stack under Forever (sim/druid/bear_attacks.go, `perStack`; docs/tank_druid.md:72), so 100% at 5 stacks, but the filler line's note still reads "hits for 50% of weapon damage at 5 stacks": tools/rotopt/druid_tank.go:145 (the template that writes it), ui/feral_tank_druid/apls/balanced.apl.json:13, ui/feral_tank_druid/apls/max_threat.apl.json, tools/tankbench/req/druid_bear_{balanced,max_threat}.json, ui/dps_report/data/tank_rotation.json. Standards 31 (a note says what the line does in game terms). Sure: high.
+- proposed fix: change the note to "hits for 100% of weapon damage at 5 stacks (20% a stack under Forever from Dec 7)" in the rotopt template and regenerate the APLs, requests and the report's tank_rotation.json (a DPS Report data file, so deploy after).
+- needs: worker fix
+
 ### tank_rotations-20261104-11: Warrior Max survival's armor trinket held for the last 35 s wins only on Broodlord
 - severity: medium
 - affects: Protection warrior Max survival
@@ -35,6 +43,7 @@
 - pass 35: still open (user call); 34994816e7 touches no warrior request or APL (only the Chained Essence tick crit and BiS lists); not re-tested.
 - pass 39: still open (user call); 39c0f8df0f touches no warrior request or APL; the Dec 1 15 health per Stamina rule moves Max survival's scoring mean +890 (healing needed -94); trinket lines not re-tested.
 - pass 42: still open (user call); fb177b9cb touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
+- pass 43: still open (user call); dcd34ff4c's warrior change (Tier 1 5P redesign) reaches no tank request, warrior baseline bit-identical; not re-tested.
 
 ### tank_rotations-20261104-3: Paladin's Templar's Bulwark timer was searched on a 10 s grid and misses an optimum at 13 s, which mostly fits Broodlord's script
 - severity: high (by the numbers; see the caveat)
@@ -69,6 +78,7 @@
 - pass 35: still open (user ruling); 34994816e7 moves paladin rows -5 to -11 only through the Chained Essence tick crit, Bulwark line untouched; not re-tested.
 - pass 39: still open (user ruling); 39c0f8df0f touches no paladin request or APL; 15 health per Stamina moves paladin rows up (Balanced scoring mean +451), Bulwark line untouched; not re-tested.
 - pass 42: still open (user ruling); fb177b9cb's paladin changes (Oath of Light 60 min, Libram of Law on Judgement of Command) don't reach the tank requests; the paladin rows moved within error (scoring means +6.9 / +0.3 / +0.2) from a2fd6e654 (Touch of the Grave off Consecration, the requests are Undead). Bulwark line untouched; not re-tested.
+- pass 43: still open (user ruling); 5f986aae7's Dec 7 Protection tuning (Righteous Fury 80%, Seal/Judgement of Fury and Holy Shield damage x0.82, Seal of Fury absorbs the whole hit, Improved Righteous Fury 4/8/12%) moves the paladin scoring means +1011 / +1077 / +1101 (Max threat / Balanced / Max survival; TPS about +22%, healing needed -8%). Bulwark line untouched; not re-tested.
 
 ## Resolved
 

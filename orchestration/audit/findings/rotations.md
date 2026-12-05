@@ -50,6 +50,16 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
   | mutilate | -3.95 / -4.03 / -4.39 | -2.66 / -3.21 / -3.82 | -3.31 / -3.62 / -4.11 (now loses) | 817.3 |
   | combat-daggers | -3.76 / -3.61 / -3.50 | -3.52 / -3.58 / -3.93 | -3.64 / -3.60 / -3.72 | 845.7 |
   SE 0.1-0.8 a set. Severity now medium (Seal Fate Daggers 0.79%). Mutilate drops out of the fix.
+- re-measured 2026-12-05, master dcd34ff4c (Dec 7 class tuning: Deadly Poison x1.35, Instant Poison x1.20, Eviscerate,
+  Garrote, Rupture, Death Mark). `ab.py ... - - --req-b <swapped req>` (new `--req-b` flag), 20k it, 8 blocks, B-A at 120 / 180 / 300 s:
+  | preset | S0 1e6 | S0 2e8 | pooled | A at 180 |
+  |---|---|---|---|---|
+  | seal-fate-daggers | +8.75 / +8.47 / +8.19 | +9.37 / +8.77 / +8.30 | **+9.06 / +8.62 / +8.25** (0.93%) | 929.9 |
+  | seal-fate-swords | +2.46 / +2.03 / +1.74 | +2.19 / +1.84 / +1.69 | **+2.33 / +1.94 / +1.72** | 981.3 |
+  | subtlety | +0.94 / +1.40 / +1.47 | +0.64 / +1.07 / +1.40 | **+0.79 / +1.24 / +1.44** (at the bar) | 984.6 |
+  | mutilate | -4.18 / -4.51 / -4.77 | -2.96 / -4.21 / -4.58 | -3.57 / -4.36 / -4.68 (loses) | 954.4 |
+  SE 0.1-0.5 a set. Unchanged in sign and fix; Seal Fate Daggers grows (+6.7 -> +8.6), still medium. The step 2
+  rogue worker of the class tuning round may re-tune poisons; check its merge before applying.
 - proposed fix (revised 2026-12-02): swap to `mainHandPoison: InstantPoison`, `offHandPoison: DeadlyPoison` on both Seal Fate
   builds and Subtlety only; Mutilate and Combat keep the current pairing. Was: give Mutilate, both Seal Fate builds and Subtlety their own options with `mainHandPoison: InstantPoison`,
   `offHandPoison: DeadlyPoison` (presets.ts and the four req files); Combat keeps the current pairing.

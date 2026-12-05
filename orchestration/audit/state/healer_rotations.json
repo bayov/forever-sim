@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T01:04:08Z",
- "pass": 37,
+ "last_pass_at": "2026-12-05T13:11:58Z",
+ "pass": 38,
  "result": "quiet",
- "note": "41 of 63 rows moved: raid rows by the filler mage gem 60 s category CD (confirmed, update on 20261124-1); paladin ring and Riptide cost moves under 0.015. Ref re-based.",
+ "note": "14 of 63 rows moved, all Holy paladin, by the Dec 4 tuning (Holy Shock +20%, Oath of Light +50%; 00e0ab66f): tank +0.02 to +0.08. Holy Shock gate 70%/90% both lose. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T06:51:11Z"
+ "checked_at": "2026-12-05T13:15:11Z"
 }

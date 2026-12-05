@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### consumables-20261205-2: Trueshot Aura and Hunter's Mark text still says +100 / +143 after the 2026-12-04 tuning set both to 90
+- severity: low (docs and report text only; the sim values are right)
+- affects: tools/dps_report/assumptions_def.py `hunter_tsa_hm_rank` (short, desc, src, settings label "Rank 5 at 100"); orchestration/standards.md rule 8a (the "+100 and +140", "+143" and "Trueshot Aura stays at the assumed +100" lines)
+- found: 2026-12-05, master dcd34ff4c
+- evidence: commit 88182851e (sim/core/buffs.go:1857-1862, debuffs.go:1277-1282) sets Trueshot Aura rank 5 to 90 (ranks 18/32/45/68/90) and Hunter's Mark rank 4 to 90 (16/37/62/90) per Blizzard 2026-12-04 class tuning (t/2438971); sim tests agree (forever_ranks_test.go, hunter/talents_test.go:241). The report assumption still tells readers "+100 ranged attack power" and "Hunter's Mark 143", and standards 8a still lists 100 / 143 as the presets' default. Both are retired by the patch note (standards 41), so no ruling is needed. Presets and mksettings hold no hardcoded value (raid Trueshot comes from the sim; the Hunter's Mark toggle is a boolean).
+- proposed fix: reword the assumption (expected: "Rank 5 at 90", src Blizzard 2026-12-04 class tuning) and append an UPDATED 2026-12-05 line to standards 8a.
+- needs: orchestrator fix
+
 ### consumables-20261205-1: standards 7 still says casters don't use Enchant Weapon - Revelation, but the Phase 0 sets and the sim do
 - severity: low (docs only; no DPS effect)
 - affects: orchestration/standards.md rule 7; ui/{balance_druid,mage,shadow_priest,warlock}/gear_sets/level60_phase0_* (weapon enchant 1248805)

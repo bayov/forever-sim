@@ -1,6 +1,7 @@
-# Healer mechanics audit: verdicts (as of 2026-12-05 UTC, master b15ab7057c, client 1.60.1.71309)
+# Healer mechanics audit: verdicts (as of 2026-12-05 UTC, master dcd34ff4c7, client 1.60.1.71309)
 
 Tier: 1 = Forever client (wago.tools) or Blizzard Forever notes, 2 = Season of Discovery, 3 = Era / Classic. Never vmangos.
+Pass 43 (2026-12-05, dcd34ff4c7, client 71309): Dec 7 class tuning (Blizzard t/2438971, server side): Holy Shock heal base x1.2 (rank 4 368.8-399.2; damage, Oath bonus and coefficient untouched; TestHolyShockHealDec7) and Oath of Light x1.5 (600/172.5/345 at 60; TestOathOfLight), Forever only: match, tier 1 notes (Oath exact values 'approximately', unverified). Maelstrom/Call of Thunder (LB/CL only)/Lightning Mastery/Shadow Weaving/IMF/bear/Prot reach no heal.
 Pass 42 (2026-12-05, b15ab7057c, client 71309): no code change since fb177b9cbe. 71309 writes server hotfixes into the client: Genesis 1223081 #0 mask +0x80 (Tranquility, matches -18 fix), #1 +0x400000 (Hurricane, damage only); Dreamstate 408258 Innervate-share, curve 20/40/60/80/100 (= sim 0.2/pt; Resto preset has 0 pts); Innervate Attributes_8 4096 (no value change); Revelation proc mask +periodic for priest/warlock (no healer preset wears it); Forever food/drink/potion/First Aid bases x1.25 (consumables' domain). Post 19 (Dec 4, hunters, Blackmaw Purge): no healer line.
 Pass 41 (2026-12-05, fb177b9cbe, client 71139): 9855e5fac Riptide 150/180/230 = client SpellPower 304804/310863/310864 (-11 resolved), Oath of Light 60 min (-19), Mana Well on EnergizeMP5 (-17); Libram of Law JoC x1.04 and the Holy ring swap reach no heal; post 18 (Dec 3 notes): Sanctified Judgement/Benediction is mechanics-20261204-1, Holy APLs cast no judgement; no healer line.
 Pass 39 (2026-12-03, 39c0f8df0f, client 71139): Genesis on Tranquility landed (23e7db886, -18 resolved; healing_druid.md:164 stale); Chastise in Shadowform and Chain Lightning spending Clearcasting reach no heal; Dec 1 hotfix (post 17): Stamina 15 health/pt is on master (character.go:398, raises healing-fight health), drinks/potions +25% and 50+ dungeon damage reach no healer preset; no other healer line.
@@ -69,7 +70,7 @@ healer spells. Pass 1 checked every heal rank and healing talent of the four hea
 |---|---|---|---|---|
 | Holy Light 1-9 (635…25292) | base/rpl/variance/learn/max exactly as `healing.go:39-49`; coef 0.714; 2.5 s; mana 35…660; no CD | same | match | 1 |
 | Flash of Light 1-6 (19750…19943) | base/rpl/var as table; coef 0.429; 1.5 s; mana 35…140 | same | match | 1 |
-| Holy Shock heal 1-4 (1311605, 25914, 25913, 25903) | 114/156/230/320, rpl 0, var 0.0755-0.0789, coef 0.429 | same | match | 1 |
+| Holy Shock heal 1-4 (1311605, 25914, 25913, 25903) | 114/156/230/320, rpl 0, var 0.0755-0.0789, coef 0.429; Dec 7 notes base x1.2 | same, x1.2 on base under Forever (dcd34ff4c7) | match | 1 |
 | Holy Shock cast 1-4 (1311606, 20473, 20929, 20930) | 160/225/275/325 mana; category 892, category recovery 10 s (shared); GCD 1.5 | same, one shared timer | match | 1 |
 | Holy Shock damage (1311604, 25912, 25911, 25902) | 134/182/258/348 ±var, coef 0.429 | 129-139 … 334-362, 0.429 | match | 1 |
 | Light's Vigil cast 1-3 (1310911/1311590/1311595) | 730/1000/1340 mana, 1.5 s, category recovery 6 s (category 2576); eff#1 dummy bp 75 | same; no refund | match (refund = open Call 4) | 1 |
@@ -84,7 +85,7 @@ healer spells. Pass 1 checked every heal rank and healing talent of the four hea
 | Illumination on Vigil | tooltip lists Light's Vigil | once per detonation, Vigil base cost | open Call 3 | 1 |
 | Infusion of Light (426065 → 437063) | curve −500/−1000 ms; buff 15 s, 1 charge, mask HL; procs on helpful and harmful | 0.5 s/rank, 15 s, 1 charge, FoL/HS (dmg+heal) crits | match | 1 |
 | Holy Power (5923) | aura 50 misc 2 (Holy), curve 10…50 | CritDamageBonus 0.3/rank (225% at 5/5) | reading = open Call 1 | 1 |
-| Oath of Light (1328548) | 8% base mana, GCD 1.5, 5 min (client; 60 min by Nov 25 hotfix, sim 60 min under Forever since 9855e5fac); rpl 6.6667/1.9167/3.8333 → 400/115/230 at 60; **class mask 0** | same; no Benediction (d64804b9f) | match | 1 |
+| Oath of Light (1328548) | 8% base mana, GCD 1.5, 5 min (client; 60 min by Nov 25 hotfix, sim 60 min under Forever since 9855e5fac); rpl 6.6667/1.9167/3.8333 → 400/115/230 at 60 (Dec 7 notes ~+50%); **class mask 0** | x1.5 under Forever → 600/172.5/345; no Benediction (d64804b9f) | match | 1 |
 | Boundless Light (1328550) | curve 15/30, dummy | +15%/rank HS heal crit when not on Oath target | match | 1 |
 | Divine Intellect (20257) | aura 137, Int (bitmask 8), curve 2…10 | ×(1+0.02/rank) Int | match | 1 |
 | Reverence (1310899) | aura 134, curve 15/30 | +0.15/rank casting regen | match | 1 |

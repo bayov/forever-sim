@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T06:46:48Z",
- "pass": 44,
- "result": "findings",
+ "last_pass_at": "2026-12-05T12:52:38Z",
+ "pass": 45,
+ "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T06:51:11Z",
+ "checked_at": "2026-12-05T13:15:11Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -21,7 +21,12 @@
    "url": "https://us.forums.blizzard.com/en/wow/t/2403040",
    "last_post": 19,
    "date": "2026-12-05T02:13:31Z"
+  },
+  "dec4_class_tuning": {
+   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
+   "post1_edited": "2026-12-04T21:11:10Z",
+   "live": "2026-12-07"
   }
  },
- "note": "Pass 44: client 71309; Battleplate of Glory 5P now Last Stand -60 s (sim Shield Wall -30 s, dormant at 2 pieces): 20261205-1. Hotfix posts 18-19 reach no tank."
+ "note": "Pass 45: Dec 4 class tuning (t/2438971) bear and prot paladin lines all match post 1; Battleplate 5P fixed (0b5449ddb), 20261205-1 resolved. No new findings."
 }

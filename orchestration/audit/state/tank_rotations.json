@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T00:51:00Z",
- "pass": 42,
- "result": "quiet",
+ "last_pass_at": "2026-12-05T12:58:00Z",
+ "pass": 43,
+ "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Baseline re-run on fb177b9cb (91 runs, 1000 iters): warrior, bear and Warden bit-identical, paladin within error (Touch of the Grave off Consecration, a2fd6e654). The 18 gated files are paladin/shaman code no tank request reaches and BiS lists tankbench doesn't read. Windfury timing item not done.",
- "checked_at": "2026-12-05T06:51:11Z"
+ "note": "Baseline re-run on dcd34ff4c (91 runs, 1000 iters): warrior and Warden bit-identical; bear (TPS -7%) and paladin (TPS +22%) moved by the Dec 7 class tuning commits. Bear Maul/Swipe/Lacerate and paladin Holy Shield/Holy Strike/Consecration lines re-tested, none wins. Windfury timing item not done.",
+ "checked_at": "2026-12-05T13:15:11Z"
 }

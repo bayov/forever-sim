@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T02:00:00Z",
- "pass": 127,
- "result": "quiet",
- "note": "Build 71309 diff: 68 consumable spell value changes, none in presets, 0 Forever enchants changed. Eclipse gained an effect (aura 107) for the mechanics pass. Nothing moved on master.",
+ "last_pass_at": "2026-12-05T08:00:00Z",
+ "pass": 128,
+ "result": "findings",
+ "note": "Hunter TSA/HM cut to 90 (Blizzard 12-04): sim right, assumption and standards text stale (finding -2). Presets comment-only.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T06:51:11Z"
+ "checked_at": "2026-12-05T13:15:11Z"
 }

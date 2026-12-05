@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
  "last_pass_at": "2026-12-05T00:00:00Z",
  "pass": 25,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T06:51:11Z",
+ "checked_at": "2026-12-05T13:15:11Z",
  "note": "Pass 25: standards.md rule (owned items open, 2026-12-02) changed; tank lists unchanged since the Dec 4 ring re-rank (f430903bd, already audited); requests match gear sets; other-faction sets clean; no new findings."
 }

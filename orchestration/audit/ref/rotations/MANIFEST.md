@@ -1,9 +1,8 @@
 # Rotation audit: reference files
 
-- `baseline_fb177b9_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
-  fb177b9cb (pass 93), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/fb177b9cbef5/wowsimcli`). Moves since
-  39c0f8d are gear (Destiny on Arms and Ret, Blackhand's Breadth for Chained Essence, Enhancement rings) and sim changes
-  (replenish category 30, Libram of Law on Judgement of Command, Oath of Light 60 min): see reports/rotations.md.
+- `baseline_dcd34ff_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
+  dcd34ff4c (pass 94), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/dcd34ff4c758/wowsimcli`). Moves since
+  fb177b9 are the Dec 4/7 class tuning round (rogue, hunter, Enhancement/Elemental, Shadow): see reports/rotations.md.
 
 ## Not committed (kept locally, re-create as needed)
 
