@@ -376,10 +376,8 @@ func (mage *Mage) applyMissileBarrage() {
 			switch spell.SpellCode {
 			case SpellCode_MageArcaneBlast:
 				procChance = 0.20 * points
-			case SpellCode_MageArcaneWrath, SpellCode_MageFireball, SpellCode_MageFrostbolt:
+			case SpellCode_MageArcaneWrath, SpellCode_MageFireball, SpellCode_MageFrostbolt, SpellCode_MageFrostfireBolt:
 				procChance = 0.10 * points
-			case SpellCode_MageFrostfireBolt:
-				procChance = 0.10*points + mage.frostfireMissileBarrageBonus
 			default:
 				return
 			}
@@ -700,7 +698,8 @@ func (mage *Mage) applyHeatingUp() {
 }
 
 // Combustion: every Fire spell hit adds 10% crit to the mage's Fire spells, until 3 non-periodic
-// Fire crits (the 2026-10-08 build put it back to 3 from the beta's 4).
+// Fire crits (the 2026-10-08 build put it back to 3 from the beta's 4), 4 with the Manaflare
+// Regalia 5 piece.
 func (mage *Mage) registerCombustionCD() {
 	if !mage.Talents.Combustion {
 		return
@@ -717,7 +716,7 @@ func (mage *Mage) registerCombustionCD() {
 		fireSpells = append(fireSpells, spell)
 	})
 
-	const maxCrits = 3
+	maxCrits := 3
 	numCrits := 0
 	critPerStack := 10.0 * core.SpellCritRatingPerCritChance
 
@@ -729,6 +728,7 @@ func (mage *Mage) registerCombustionCD() {
 		MaxStacks: 10,
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			numCrits = 0
+			maxCrits = 3 + mage.combustionBonusCharges
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 			cd.Use(sim)
@@ -901,10 +901,7 @@ func (mage *Mage) procFingersOfFrost(sim *core.Simulation, spell *core.Spell) {
 	if mage.FingersOfFrostAura == nil {
 		return
 	}
-	chance := mage.fingersOfFrostChance
-	if spell.SpellCode == SpellCode_MageFrostfireBolt {
-		chance += mage.frostfireFingersOfFrostBonus
-	}
+	chance := mage.fingersOfFrostChance + mage.fingersOfFrostBonus
 	if sim.Proc(chance, "Fingers of Frost") {
 		if spell.MissileSpeed == 0 && spell.Flags.Matches(core.SpellFlagAPL) {
 			mage.fingersOfFrostGrantedBy = spell

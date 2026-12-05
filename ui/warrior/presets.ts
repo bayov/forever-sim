@@ -64,7 +64,8 @@ import Level60Phase1SyntheticFuryHitPlus2GearJSON from './gear_sets/level60_phas
 // Fury set 733.5, the Arms / Fury 2H set 748.5. Only the head and legs carry Battlegear of Glory,
 // Forever's Arms and Fury tier set, so only its 2-piece is live. The 4-piece (+36 attack
 // power against Humanoids) would add 10.8 on Fury, 8.8 on two-hand Fury and 8.4 on Arms against a
-// Humanoid boss (Undead, 180 sec). The 5-piece adds nothing, since Recklessness is used once a fight. Arms and Fury share the
+// Humanoid boss (Undead, 180 sec). The 5-piece (Bloodrage -30 sec since client 71309, Recklessness
+// -30 sec before) is not measured yet. Arms and Fury share the
 // armor, rings, bow and trinkets, the file has the details.
 //
 // Enchants: Lesser Arcanum of Voracity (8 Strength) on the head and legs, Forever's +5 Strength on

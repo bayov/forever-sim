@@ -85,14 +85,7 @@ func (mage *Mage) newFrostfireBoltSpellConfig(rank int) core.SpellConfig {
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			baseDamage := sim.Roll(baseDamageLow, baseDamageHigh)
-			// Manaflare Regalia 5: 10% more crit while Combustion is up.
-			bonusCrit := 0.0
-			if mage.frostfireCombustionCrit > 0 && mage.CombustionAura != nil && mage.CombustionAura.IsActive() {
-				bonusCrit = mage.frostfireCombustionCrit
-			}
-			spell.BonusCritRating += bonusCrit
 			result := spell.CalcDamage(sim, target, baseDamage, spell.OutcomeMagicHitAndCrit)
-			spell.BonusCritRating -= bonusCrit
 
 			spell.WaitTravelTime(sim, func(sim *core.Simulation) {
 				spell.DealDamage(sim, result)
