@@ -4,7 +4,70 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master fb177b9: DPS Report regenerated for the hotfix follow-up (all 68 builds); Destiny on Arms and Ret, Mighty Intellect on Affliction (e3c3c5e45); Blackhand's Breadth re-picks (458994177); ring re-rank for Fury (f430903bd); Enhancement on its Phase 0 set (bd534ba0b); mechanics fixes incl. mana gem / Robe of the Archmage shared cooldown and Libram of Law (9855e5fac); client 1.60.1.71139; pass 74, 2026-12-05)
+## 1. Cross-spec table (master dcd34ff: Blizzard's Dec 4 / Dec 7 class tuning step 1 (hunter 88182851e, rogue aab9b8573, shaman 6fa538cb2, priest 22419e204; warrior / mage T1 5P 0b5449ddb, bear, Protection and Holy paladin moving no DPS build); report not re-simmed (step 2 pending); client 1.60.1.71309; pass 75, 2026-12-05)
+
+Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) on the dcd34ff CLI. "Report's published" is the metas' `published.dps` (stale, results-20261205-1); the report itself predates the class tuning.
+
+| # | Spec | Best race | DPS | Best Horde / Alliance | Report race (DPS here) | Report's published | Gap | Before (fb177b9) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Feral | Night Elf | 1045.7 | Windshaper 1031.3 / Night Elf | Night Elf (1045.7) | 1040.4 | +5.3 | 1045.7 (+0.0%) |
+| 2 | Enhancement | Orc | 1036.8 | Orc / Dwarf 1025.8 | Orc (1036.8) | 947.0 | +89.8 | 952.3 (+8.9%) |
+| 3 | Marksmanship | Night Elf | 1013.9 | Orc 1012.8 / Night Elf | Orc (1012.8) | 1052.4 | -39.6 | 1055.2 (-3.9%) |
+| 4 | Lone Wolf (hunter) | High Order | 995.9 | Windshaper 993.4 / High Order | Night Elf (994.6) | 1088.3 | -93.7 | 1090.0 (-8.6%) |
+| 5 | Fury (two-hand) | Orc | 993.3 | Orc / Night Elf 989.1 | Orc (993.3) | 990.5 | +2.8 | 993.3 (+0.0%) |
+| 6 | Rogue Subtlety | Undead | 990.7 | Undead / Night Elf 985.5 | Night Elf (985.5) | 794.9 | +190.6 | 799.6 (+23.9%) |
+| 7 | Fury (dual wield) | Undead | 984.1 | Undead / High Order 978.5 | Orc (979.4) | 976.4 | +3.0 | 984.1 (+0.0%) |
+| 8 | Beast Mastery | Orc | 981.8 | Orc / Night Elf 979.5 | Orc (981.8) | 1018.5 | -36.7 | 1018.2 (-3.6%) |
+| 9 | Rogue Seal Fate Swords | Undead | 980.9 | Undead / Night Elf 975.5 | Undead (980.9) | 875.3 | +105.6 | 881.0 (+11.3%) |
+| 10 | Arms | Undead | 976.3 | Undead / High Order 970.5 | Orc (974.0) | 934.7 | +39.3 | 976.3 (+0.0%) |
+| 11 | Retribution | Undead | 960.6 | Undead / Human 954.4 | Undead (960.6) | 953.0 | +7.6 | 960.6 (+0.0%) |
+| 12 | Rogue Mutilate | Undead | 954.9 | Undead / Gnome 948.8 | Undead (954.9) | 817.2 | +137.7 | 825.5 (+15.7%) |
+| 13 | Survival | Orc | 947.2 | Orc / High Order 944.7 | Orc (947.2) | 941.1 | +6.1 | 947.4 (-0.0%) |
+| 14 | Rogue Combat Swords | Undead | 945.0 | Undead / Gnome 937.4 | Undead (945.0) | 858.0 | +87.0 | 867.4 (+8.9%) |
+| 15 | Affliction | Undead | 935.8 | Undead / Human 931.7 | Undead (935.8) | 930.1 | +5.7 | 935.8 (+0.0%) |
+| 16 | Rogue Seal Fate Daggers | Undead | 930.1 | Undead / Gnome 920.7 | Undead (930.1) | 846.7 | +83.4 | 855.9 (+8.7%) |
+| 17 | Fire | Undead | 915.5 | Undead / Gnome 914.7 | Human (913.3) | 917.0 | -3.7 | 915.5 (+0.0%) |
+| 18 | Shadow | Undead | 900.5 | Undead / Human 893.7 | Undead (900.5) | 845.2 | +55.3 | 848.3 (+6.2%) |
+| 19 | Demonology | Undead | 898.6 | Undead / Human 890.0 | Orc (891.3) | 891.5 | -0.2 | 898.6 (+0.0%) |
+| 20 | Rogue Combat Daggers | Undead | 897.5 | Undead / Gnome 891.3 | Undead (897.5) | 845.2 | +52.3 | 855.2 (+4.9%) |
+| 21 | Destruction | Undead | 872.9 | Undead / Human 865.7 | Orc (868.4) | 867.5 | +0.9 | 872.9 (+0.0%) |
+| 22 | Elemental | Windshaper | 866.4 | Windshaper / Dwarf 856.7 | Windshaper (866.4) | 849.1 | +17.3 | 850.3 (+1.9%) |
+| 23 | Frostfire | Gnome | 855.7 | Undead 850.2 / Gnome | Human (853.1) | 861.2 | -8.1 | 855.7 (+0.0%) |
+| 24 | Balance | Night Elf | 837.5 | Windshaper 832.1 / Night Elf | Night Elf (837.5) | 836.8 | +0.7 | 837.5 (+0.0%) |
+| 25 | Arcane | Undead | 835.9 | Undead / Gnome 831.6 | Gnome (831.6) | 831.0 | +0.6 | 835.9 (+0.0%) |
+| 26 | Destruction Fire | Undead | 827.5 | Undead / Human 817.3 | Undead (827.5) | 823.6 | +3.9 | 827.5 (+0.0%) |
+| 27 | Frost | Undead | 726.5 | Undead / High Order 724.2 | High Order (724.2) | 724.2 | +0.0 | 726.5 (+0.0%) |
+| 28 | Smite | Undead | 682.3 | Undead / Human 663.4 | Undead (682.3) | 678.6 | +3.7 | 682.3 (+0.0%) |
+
+| Variant | Best race | DPS | Report's published (at its race) | Before |
+|---|---|---|---|---|
+| druid__balance-wrath | High Order | 786.9 | 780.0 (at Night Elf 779.8) | 786.9 |
+| hunter__beast-mastery-tallstrider | Orc | 923.4 | 959.1 (at Orc 923.4) | 959.8 |
+| hunter__beast-mastery-wolf | Orc | 936.3 | 972.4 (at Orc 936.3) | 972.6 |
+| hunter__marksmanship-tallstrider | Night Elf | 982.2 | 1018.7 (at Orc 979.0) | 1023.5 |
+| hunter__marksmanship-wolf | Night Elf | 987.9 | 1025.7 (at Orc 985.2) | 1029.1 |
+| hunter__survival-tallstrider | Orc | 914.4 | 908.5 (at Orc 914.4) | 914.6 |
+| hunter__survival-wolf | Orc | 922.9 | 917.8 (at Orc 922.9) | 923.1 |
+| paladin__level_60_shock_ret | Undead | 919.2 | 887.6 (at Undead 919.2) | 919.2 |
+| paladin__level_60_sub_holy | Dwarf | 930.0 | 922.3 (at Undead 928.9) | 930.0 |
+| priest__shadow-holy | Undead | 856.4 | 803.5 (at Undead 856.4) | 807.0 |
+| shaman__elemental-level60-mana-tide | Windshaper | 851.4 | 836.9 (at Windshaper 851.4) | 837.0 |
+| shaman__enhancement-imp-gw | Orc | 1016.8 | 940.8 (at Orc 1016.8) | 945.4 |
+| shaman__enhancement-mana-tide | Orc | 932.9 | 856.8 (at Orc 932.9) | 861.8 |
+| shaman__enhancement-water-shield | Orc | 976.9 | 899.5 (at Orc 976.9) | 904.9 |
+| warlock__affliction_shadow_bolt | Undead | 820.1 | 814.8 (at Orc 812.7) | 820.1 |
+
+Top over bottom: 1.53x
+
+- What moved (each to its commit, no leak; untouched classes bit-identical): rogues +4.9% to +23.9% (Subtlety +191, Mutilate +129, Seal Fate Swords +100, Combat Swords +78, Seal Fate Daggers +74, Combat Daggers +42; aab9b8573); Enhancement +8.9% and its variants +7.6 to +8.2%, Elemental +1.9% (6fa538cb2); Shadow +6.2%, Shadow-Holy +6.1% (22419e204); Lone Wolf -8.6%, MM -3.9%, BM -3.6% and their variants alike (88182851e); Survival unchanged (melee; the mark and aura are ranged AP only).
+- Published against current: stale for every tuned spec (17 to 191 DPS) until class tuning step 2 re-sims all builds; the published order is wrong meanwhile (rogues climb to 6th-20th, Enhancement 2nd, Lone Wolf 4th, BM 8th). Confirms results-20261205-1; not filed again.
+- Phase 0 lists of the tuned specs are now on an older sim than the rest; step 2 re-ranks where a stat moved (hunter RAP, rogue poison weapons). Check after step 2.
+- New findings: none. Still open: 20261205-1 (Frostfire Gnome +2.6), 20261204-1, 20261203-3 (Subtlety now Undead +5.2), 20261125-1 (MM Night Elf +1.1), 20261125-2 (explosives), 20261125-3, 20261124-2, 20261118-1.
+
+<details><summary>Previous §1 (fb177b9, 2026-12-05)</summary>
+
+
+### 1 (superseded 2026-12-05, dcd34ff) Cross-spec table (master fb177b9: DPS Report regenerated for the hotfix follow-up (all 68 builds); Destiny on Arms and Ret, Mighty Intellect on Affliction (e3c3c5e45); Blackhand's Breadth re-picks (458994177); ring re-rank for Fury (f430903bd); Enhancement on its Phase 0 set (bd534ba0b); mechanics fixes incl. mana gem / Robe of the Archmage shared cooldown and Libram of Law (9855e5fac); client 1.60.1.71139; pass 74, 2026-12-05)
 
 Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) on the fb177b9 CLI. "Published" is ui/dps_report/data/builds.json at fb177b9 (the metas' `published.dps` were not refreshed: results-20261205-1). The variant table's published column still reads the metas. "Before" is the 39c0f8df0 baseline.
 
@@ -64,6 +127,8 @@ Top over bottom: 1.60x
 - New (fairness-20261205-1, low): Frostfire's best race is now Gnome, paired 20k +2.6 over Human. The Robe still holds Fire's and Frostfire's chest (paired 20k, next best -4.9 to -8.0).
 - Resolved: fairness-20261203-1 (every DPS list now on a sim at or after the Dec 1 rulings).
 - Still open: 20261205-1, 20261204-1 (shadow bolt Revelation), 20261203-3 (Undead +2.2 to +7.3 for eight specs), 20261125-1 (MM Night Elf +1.6), 20261125-2 (explosives), 20261125-3, 20261124-2 (Fire), 20261118-1 (Balance Wrath High Order +7.1).
+
+</details>
 
 <details><summary>Previous §1 (39c0f8df0, 2026-12-03)</summary>
 

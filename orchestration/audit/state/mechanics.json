@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T06:49:00Z",
- "pass": 123,
- "result": "findings",
- "note": "71139 -> 71309: mostly bakes of hotfixes the sim already has (114344 Balance, 114399 JoC, Libram of Law, Blackhand's Breadth, Genesis); Tier 1 3P/5P redesign filed as mechanics-20261205-3 (low). Hotfix post 19 (Dec 4) confirms the hunter wave of mechanics-20261205-1.",
+ "last_pass_at": "2026-12-05T12:50:50Z",
+ "pass": 124,
+ "result": "quiet",
+ "note": "Class tuning round landed (8 commits): Hunter's Mark 16/37/62/90, Trueshot Aura 18/32/45/68/90 match t/2438971; resolved mechanics-20261205-1 and -3. Dec 7 wave simmed ahead of live; check the hotfix post confirming it.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T06:51:11Z",
+ "checked_at": "2026-12-05T13:15:11Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

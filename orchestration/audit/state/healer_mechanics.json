@@ -1,15 +1,16 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T07:30:00Z",
- "pass": 42,
+ "last_pass_at": "2026-12-05T09:30:00Z",
+ "pass": 43,
  "result": "quiet",
- "note": "Pass 42, master b15ab7057c: no code change. Client 71309 writes Genesis->Tranquility and the Dreamstate rework (20%/pt) into the client, both already on master; Revelation proc mask, consumable x1.25 reach no healer. Post 19 (Dec 4) has no healer line.",
+ "note": "Pass 43, master dcd34ff4c7: Dec 7 class tuning (t/2438971): Holy Shock heal base x1.2 and Oath of Light x1.5 (600/172.5/345) landed Forever-only with tests; other lines (Maelstrom, Call of Thunder, Shadow Weaving, bear, Prot) reach no heal. Client 71309 unchanged.",
  "client_build": "1.60.1.71309",
  "dev_notes_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/19",
-  "date": "2026-12-05T02:13:00Z"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
+  "date": "2026-12-05T02:13:00Z",
+  "prev": "https://us.forums.blizzard.com/en/wow/t/2403040/19"
  },
- "checked_at": "2026-12-05T06:51:11Z"
+ "checked_at": "2026-12-05T13:15:11Z"
 }

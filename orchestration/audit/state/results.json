@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T00:49:47Z",
- "pass": 122,
- "result": "findings",
- "note": "pass 122: master fb177b9. Report regenerated; shared 20k run matches builds.json (max 1.14, 15 of 68 over 0.5, noise). 45 metas lag builds.json (results-20261205-1). Moves vs old published explained by e3c3c5e45 (Destiny Arms/Ret), 9855e5fac, bd534ba0b. Drift/unread not rerun.",
- "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T06:51:11Z",
+ "last_pass_at": "2026-12-05T12:49:44Z",
+ "pass": 123,
+ "result": "quiet",
+ "note": "pass 123: master dcd34ff. Shared 20k run vs builds.json (fb177b9): 21 of 68 moved over 2, all from the Dec 4/7 class tuning commits (rogue, hunter, shaman, priest, mage). Drift not rerun.",
+ "client_build": "1.60.1.71309",
+ "checked_at": "2026-12-05T13:15:11Z",
  "baseline": "a80418a23c"
 }

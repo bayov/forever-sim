@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T00:50:41Z",
- "pass": 44,
- "result": "quiet",
+ "last_pass_at": "2026-12-05T12:54:32Z",
+ "pass": 45,
+ "result": "findings",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 44, master fb177b9cb. No tank input moved: tank bis lists re-ranked fingers only (no pick changed, gear sets and tankbench requests untouched); owned-item notes (standards 43) tag Warden lists only, no owned pick; paladin hotfixes (Oath of Light 60 min, Libram of Law on SoC) and Riptide mana miss every tank preset; core replenish-category CD, camp mana well, Shahram stun and Frightalon reach no tank request. Not re-benched; baseline unchanged.",
- "checked_at": "2026-12-05T06:51:11Z"
+ "note": "Pass 45, master dcd34ff4c. Dec 7 class tuning: paladin (5f986aae7) +25/+33/+66%, now first at Balanced and Max survival; bear (6fe526031) -7/-6/-0.5%, still first at Max threat; warrior and Warden identical. New -20261205-1 (paladin Balanced build beats Max survival at w 3); -20261125-1 resolved; -20261126-3 wider. Baseline replaced with pass 45 seed 1 rows.",
+ "checked_at": "2026-12-05T13:15:11Z"
 }

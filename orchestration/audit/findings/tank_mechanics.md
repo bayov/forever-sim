@@ -2,14 +2,6 @@
 
 ## Open
 
-### tank_mechanics-20261205-1: Battleplate of Glory's 3- and 5-piece changed in client 71309 (Challenging Shout -5 min, Last Stand -60 s); the sim and docs keep Intervene -10 s and Shield Wall -30 s
-- severity: low (dormant: every Protection warrior preset wears two pieces, so only the 2-piece is live; no score moves today)
-- affects: Protection warrior (ItemSetWarriorTankSyntheticPhase1, anyone wearing 5 pieces in the UI)
-- found: 2026-12-05, master b15ab7057c
-- evidence: client 1.60.1.71309+hf (tier 1), `wago.py diff 1.60.1.71139 1.60.1.71309 --by-spell`; `spellrows.py --mask`: 1301722 aura 107 misc 11 bp -60000 mask [0,524288,0,0] covers Last Stand 12975 (71139: -30000, mask [8192,0,0,0] = Shield Wall 871); 1301071 bp -300000 mask [524288,0,0,0] covers Challenging Shout 1161 (71139: -10000, mask word 1 0x10000, Intervene). sim/warrior/item_sets_pve.go:837-850 and docs/tank_warrior.md:96-98 still say Intervene -10 s and Shield Wall -30 s. The Max survival preset times Shield Wall (wallAt), so a 5-piece wearer would get a wrong Shield Wall cooldown. Same build: Druid Guardian T1 3P is Challenging Roar -5 min (1301005 mask word 2 = 5209) and 5P Barkskin -20 s (1301249, covers 22812); not simmed, no bear preset wears it.
-- proposed fix: bonus 5 -> Last Stand 12975 CD -60 s, bonus 3 comment -> Challenging Shout -5 min (not simmed); update docs/tank_warrior.md:96-98. Patch (scratch, $AUDIT_WORK/tank_mechanics/battleplate_5p.patch): in bonus 5 replace `SpellID == 871` / `time.Second * 30` with `SpellID == 12975` / `time.Second * 60`.
-- needs: worker fix
-
 ### tank_mechanics-20261202-1: Greater Fortitude adds nothing beside Elixir of the Phalanx since the one-elixir-per-stat rule, yet every tank preset drinks both and the docs still price it
 - severity: low (no score moves from removing it; the health and objective it was worth are already gone)
 - affects: all twelve tank requests (Protection warrior, Protection paladin, Feral tank, Warden); docs/tank_sim.md:460, docs/tank_warrior.md:217-218, docs/tank_druid.md:221-222, docs/tank_paladin.md:339, :431
@@ -64,6 +56,15 @@
 - needs: worker fix
 
 ## Resolved
+
+### tank_mechanics-20261205-1: Battleplate of Glory's 3- and 5-piece changed in client 71309 (Challenging Shout -5 min, Last Stand -60 s); the sim and docs keep Intervene -10 s and Shield Wall -30 s
+- severity: low (dormant: every Protection warrior preset wears two pieces, so only the 2-piece is live; no score moves today)
+- affects: Protection warrior (ItemSetWarriorTankSyntheticPhase1, anyone wearing 5 pieces in the UI)
+- found: 2026-12-05, master b15ab7057c
+- evidence: client 1.60.1.71309+hf (tier 1), `wago.py diff 1.60.1.71139 1.60.1.71309 --by-spell`; `spellrows.py --mask`: 1301722 aura 107 misc 11 bp -60000 mask [0,524288,0,0] covers Last Stand 12975 (71139: -30000, mask [8192,0,0,0] = Shield Wall 871); 1301071 bp -300000 mask [524288,0,0,0] covers Challenging Shout 1161 (71139: -10000, mask word 1 0x10000, Intervene). sim/warrior/item_sets_pve.go:837-850 and docs/tank_warrior.md:96-98 still say Intervene -10 s and Shield Wall -30 s. The Max survival preset times Shield Wall (wallAt), so a 5-piece wearer would get a wrong Shield Wall cooldown. Same build: Druid Guardian T1 3P is Challenging Roar -5 min (1301005 mask word 2 = 5209) and 5P Barkskin -20 s (1301249, covers 22812); not simmed, no bear preset wears it.
+- proposed fix: bonus 5 -> Last Stand 12975 CD -60 s, bonus 3 comment -> Challenging Shout -5 min (not simmed); update docs/tank_warrior.md:96-98. Patch (scratch, $AUDIT_WORK/tank_mechanics/battleplate_5p.patch): in bonus 5 replace `SpellID == 871` / `time.Second * 30` with `SpellID == 12975` / `time.Second * 60`.
+- needs: worker fix
+- resolved: 2026-12-05, 0b5449ddb (bonus 5 Last Stand 12975 -60 s, bonus 3 comment Challenging Shout; docs/tank_warrior.md:96-98; TestForeverBattleplateOfGloryFive)
 
 ### tank_mechanics-20261125-1: Lacerate's hit counted the stacks before the cast, so the first Lacerate hit for nothing
 - severity: medium (bear presets +170 to +185 score at their weights, +45 to +51 TPS; 1000 iterations, six scoring bosses, default seed)

@@ -817,3 +817,14 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-05 06:51 | client_update | pass 19 | master b15ab7057 | quiet | 71309 ledger added; hawk crit finding resolved
 2026-12-05 06:51 | healer_mechanics | pass 42 | master b15ab7057 | quiet | no heal changes in 71309
 2026-12-05 06:51 | tank_mechanics | pass 44 | master b15ab7057 | 1 new finding | Battleplate of Glory 5P now Last Stand -60s (low)
+2026-12-05 13:15 | results | pass 123 | master dcd34ff4c | quiet | 21 of 68 builds moved vs published, all traced to Dec 4/7 tuning; report needs re-sim
+2026-12-05 13:15 | rotations | pass 94 | master dcd34ff4c | quiet | no APL changed; new baseline dcd34ff; poison swap finding re-measured
+2026-12-05 13:15 | consumables | pass 128 | master dcd34ff4c | 1 new finding | TSA/HM docs still say +100/+143, sim is 90 (low)
+2026-12-05 13:15 | mechanics | pass 124 | master dcd34ff4c | quiet | Dec 4/7 tuning and T1 3P/5P redesign verified, 2 findings resolved
+2026-12-05 13:15 | fairness | pass 75 | master dcd34ff4c | quiet | published ranking stale for tuned specs; known finding
+2026-12-05 13:15 | healer_mechanics | pass 43 | master dcd34ff4c | quiet | Holy Shock x1.2 and Oath of Light x1.5 verified
+2026-12-05 13:15 | healer_rotations | pass 38 | master dcd34ff4c | quiet | only Holy paladin rows moved; 50% gate holds
+2026-12-05 13:15 | healer_fairness | pass 42 | master dcd34ff4c | quiet | rankings unchanged; tank paladin still last
+2026-12-05 13:15 | tank_mechanics | pass 45 | master dcd34ff4c | quiet | all tank lines of Dec 4 post match; 1 resolved
+2026-12-05 13:15 | tank_rotations | pass 43 | master dcd34ff4c | 1 new finding | Lacerate note says 50%, now 100% (low)
+2026-12-05 13:15 | tank_fairness | pass 45 | master dcd34ff4c | 1 new finding | paladin Balanced build beats Max survival build at its weight (medium)

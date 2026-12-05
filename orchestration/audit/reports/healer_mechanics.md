@@ -1,38 +1,51 @@
-# Healer mechanics, pass 42
+# Healer mechanics, pass 43
 
-- Master: b15ab7057c (from fb177b9cbe). Run: 2026-12-05T07:30:00Z. Result: quiet (no new findings).
-- Client: 1.60.1.71309 (wago latest; was 71139). Diff: `python3 tools/sources/wago.py diff 1.60.1.71139 1.60.1.71309 --set mechanics`
-  (`--by-spell` crashes on a table without SpellID; the plain diff works).
-- Blizzard: t/2403040 post 19 (Kaivax, December 4 hotfixes, 2026-12-05T02:13Z) read from the client_update auditor's fetch
-  (the forum rate-limited this pass). Hunter damage, Strider Kick, Blackmaw Hold Purge, a quest: no healer line.
-  Development notes thread unchanged since post 10.
-- update_ledger.md / TASKS.md: no change in range. The only commit in range is the audit loop's own (b15ab7057).
+- Master: dcd34ff4c7 (from b15ab7057c). Run: 2026-12-05T09:30:00Z. Result: quiet (no new findings).
+- Client: 1.60.1.71309 (wago latest, unchanged since pass 42).
+- Blizzard: the class tuning post t/2438971 (December 4, live December 7), kept in
+  `orchestration/round_notes_2026-11-11/class_tuning_1205_post.txt`. Healer lines: Holy Shock base healing +20%, Oath of
+  Light's benefits about +50%. Other lines that touch a healer class reach no heal: Shadow Weaving, Improved Mind Flay
+  (Shadow), Maelstrom Weapon spell hit and Lightning Bolt damage, Call of Thunder cost on Lightning Bolt / Chain Lightning,
+  Lightning Mastery 2 min, bear and Protection paladin lines. All server side, not in 71309.
+- update_ledger.md: rows PAL-HF-17 and PAL-HF-18 (landed), plus the other Dec 7 lines (none healing).
 
 ## What changed (watched files)
 
-None. fb177b9cbe..b15ab7057c touches only orchestration/audit/.
+| File | Change | Healer effect |
+|---|---|---|
+| sim/paladin/holy_shock.go | `HolyShockHealBaseMultiplier` 1.2 on the heal rank's low/high under Forever | Holy Shock heal (all ranks) |
+| sim/paladin/holy_talents.go | `OathOfLightForeverMultiplier` 1.5 on the Oath's per-level values (600 / 172.5 / 345 at 60) | Oath of Light |
+| sim/shaman/talents.go | Maelstrom Weapon spell hit + LB damage a stack; Call of Thunder halves LB/CL cost (SpellCode match, Chain Heal untouched); Lightning Mastery 2 min | none (no heal) |
+| sim/shaman/item_sets_pve.go | Elemental T1 5P: Lightning Mastery -30 s | none |
+| sim/priest/talents.go | Shadow Weaving 3%, Improved Mind Flay 18/25% | none (Shadow only) |
+| sim/druid/talents.go, bear*.go | Natural Reaction, Thick Hide, Lacerate, Maul, Primal Bite | none (bear) |
+| sim/paladin/holy_shield.go, righteous_fury.go, seal_of_fury.go | Protection tuning | none |
 
-## Client 71139 -> 71309, healer-relevant rows
+TestDisc / TestHoly results: `final_stats` 100 -> 90 only (Trueshot Aura 100 -> 90 RAP in the raid buffs), no heal change.
 
-| Row | 71139 | 71309 | Sim | Verdict | Tier |
-|---|---|---|---|---|---|
-| Genesis 1223081 #0 (misc 22, periodic) mask_0 | 2228818 | 2228946 (+0x80 Tranquility) | Tranquility in since 23e7db886 | match; client now carries the Nov 25 hotfix (-18) | 1 |
-| Genesis 1223081 #1 (misc 0) mask_0 | 0 | 0x400000 (Hurricane, Torrential Downpour) | damage only | no heal effect | 1 |
-| Dreamstate 408258 / TraitDef 134397 | Moonfury 16896, curve 2..10 | Innervate share, bp 100, curve 20/40/60/80/100 | innervate.go:91-100 0.2/pt | match; Resto preset has 0 pts, self-Innervates | 1 |
-| Innervate 29166 | 100% / 400%, 6 min | same; Attributes_8 +4096 | unchanged | no value change | 1 |
-| Revelation 1323377 (priest) / 1323392 | proc 0x14000 | 0x54000 (+done periodic) | enchant_effects.go | no healer preset wears Revelation; DPS auditors' row | 1 |
-| Forever food, drink, Healing / Rejuvenation Potion, Healing Draught, First Aid | base | x1.25 | consumables | consumables auditor's domain; no heal spell | 1 |
-| Emerald Dream (Nythus) 1270810, (DNT) Mana Regen 1270631 3 -> 2 | | | not modeled | world effect, out of scope | 1 |
+## Holy paladin
 
-No change to SpellPower, SpellCastTimes, SpellCooldowns or any heal rank's SpellEffect. The rest of the diff is
-balance druid (Improved Starfire 5 -> 2 ranks, Starlight Wrath, Moon and Stars), Tier 1 3P/5P renames for non-healer
-specs, Relentless Strikes, Thunderclap, creature spells.
+| Spell / talent | Source | Sim | Verdict | Tier |
+|---|---|---|---|---|
+| Holy Shock heal 1-4 base | Blizzard 12-04: "base healing value before modifiers +20%" | x1.2 on the rank's low/high only; not on the Oath bonus, healing power part or the damage spell | match (reading reasonable: "base" excludes the Oath's added heal and the coefficient) | 1 (notes) |
+| Holy Shock damage | untouched by the line | 334-362 at rank 4 kept (`TestHolyShockHealDec7`) | match | 1 |
+| Oath of Light bonus | Blizzard 12-04: "about +50%" | x1.5 on 6.667 / 1.917 / 3.833 a level: 600 / 172.5 / 345 at 60 | match within "approximately"; exact server values unknown (notes.md Need to Verify) | 1 (notes) |
+| Oath duration | Nov 25 hotfix 60 min | 60 min under Forever | match (unchanged) | 1 |
 
-## Checks
+Tests: `TestHolyShockHealDec7` (sim/paladin/holy/healing_more_test.go) pins 368.8-399.2 and the unchanged damage;
+`TestOathOfLight` (healing_test.go) pins 600 / 172.5 / 345; downranked Oath shares updated (450, 94.875, 600).
+Both fail if the multipliers break.
 
-- Engine and heal spells untouched in code and client; verdicts in ref/healer_mechanics/verdicts.md stand.
-- Tests: nothing new to test; -10 (untested paths) unchanged.
+## Engine
 
-## Findings
+No engine file changed in range (sim/core untouched except buffs/debuffs for Trueshot Aura and Hunter's Mark).
 
-None new. Open: -10 only.
+## Tests run
+
+`go test -tags=with_db ./sim/paladin/holy/ ./sim/priest/healing/ ./sim/shaman/enhancement/ ./sim/druid/...`:
+all ok (holy, healing, enhancement, druid, balance, feral, tank). Without `-tags=with_db` the holy and
+enhancement packages panic on missing items (272436, 6975): the tag is required, not a fault.
+
+## Open
+
+- Finding -10 (untested mechanics) stays open; this round's two healer changes did land with tests.

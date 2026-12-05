@@ -1,40 +1,55 @@
-# tank_mechanics pass 44 (2026-12-05, master b15ab7057c)
+# tank_mechanics pass 45 (2026-12-05, master dcd34ff4c)
 
-Why due: client build 1.60.1.71139 -> 1.60.1.71309. No watched file changed (fb177b9cb..b15ab7057c is the audit loop's own commit).
+Why due: 12 watched files changed (b15ab7057c..dcd34ff4c): the class tuning round of 2026-12-05 (Blizzard's
+Dec 4 class tuning, t/2438971, live Dec 7) and the Tier 1 5-piece redesigns of client 71309.
 
 ## Get current
 
 | Source | Result |
 |---|---|
-| Client build | 1.60.1.71309 (wago latest); diffed against 71139 with `wago.py diff --by-spell` (~190 spell rows) |
-| Blizzard hotfixes thread t/2403040 | posts 18 (Dec 3) and 19 (Dec 4) new since pass 43 |
-| Dev notes t/2360696 | 8 posts, unchanged |
-| `orchestration/update_ledger.md` | no change since pass 43 |
+| Client build | 1.60.1.71309 (unchanged since pass 44) |
+| Hotfixes thread t/2403040 | no post since pass 44 (last 2026-12-05T02:13Z) |
+| Class tuning t/2438971 | post 1 (edited 2026-12-04T21:11Z) read in full; tank lines below |
+| Dev notes t/2360696 | unchanged |
+| `orchestration/update_ledger.md` | DRU-HF-07..13, PAL-HF-13..16 tank rows, all "landed" |
 
-## Client 71309, tank-relevant rows
+## Feral tank (bear), Dec 4 tuning (tier 1 notes, server side, not in 71309)
 
-| Spell | Change | Sim | Verdict | Tier |
-|---|---|---|---|---|
-| Demoralizing Roar 99/1735/9490/9747/9898 | Attributes_6 +0x800000 (taps immediately) | no effect modelled | ok, nothing to sim | 1 |
-| Battleplate of Glory 3P 1301071 | Intervene -10 s -> Challenging Shout -5 min | comment says Intervene, not simmed | stale (20261205-1) | 1 |
-| Battleplate of Glory 5P 1301722 | Shield Wall -30 s -> Last Stand -60 s | Shield Wall -30 s | wrong, dormant at 2 pieces (20261205-1) | 1 |
-| Guardian T1 3P 1301005 / 5P 1301249 | Challenging Roar -5 min / Barkskin -20 s | not simmed | not worn by any bear preset | 1 |
-| Healing Potion, Healing Draught, Rejuvenation Potion, First Aid, food/drink | +25% | health consumables off in scoring runs | ok (Dec 1 hotfix, checked pass 40) | 1 |
-| Eye for an Eye 9799 | proc mask (Dec 3 hotfix) | not simmed (Ret) | n/a | 1 |
-| Dire Maul tribute buffs | Attributes_3 -0x100000 (death persistence fix) | no effect | ok | 1 |
-| Thunderclap 15588, Stormbolt 19136, Emerald Dream boss spells | creature spells | not in tank encounters | n/a | 1 |
+| Line | Post | Sim | Verdict |
+|---|---|---|---|
+| Natural Reaction | 2/4/6/8/10% dodge | 2% a point, Forever (talents.go) | right, tested (TestBearTalentStats) |
+| Thick Hide | armor per level 1/2/3 (was 0.66/1.33/2) | Defense part 1 a point a talent point (base part was 1/2/3 already) | right under the sim's reading (a call, notes.md), tested |
+| Lacerate hit | 20% weapon a stack | 0.2 | right, tested |
+| Maul threat | x1.2 (was 1.75) | x1.2 (sim had x1: rises) | right, tested |
+| Lacerate threat | hit x1.5, DoT x2.3 (was 3.33) | hit 1.5, OnTick swaps in 2.3 and restores | right, tested (bear_rules_test 448/473) |
+| Primal Bite threat | x2.1 (was 3) | 2.1 | right, tested |
 
-## Hotfix posts
+## Protection paladin (tier 1 notes)
 
-| Post | Tank reach |
-|---|---|
-| Dec 3: Eye for an Eye, Sanctified Judgements, Relentless Strikes, Demonic Aegis, DM tributes | none (no prot preset takes the paladin talents) |
-| Dec 4: Hunter's Mark 90, Trueshot Aura 90 RAP, hunter damage | none: both ranged only under Forever (buffs.go TrueshotAura meleeAP 0); mechanics auditor filed |
+| Line | Post | Sim | Verdict |
+|---|---|---|---|
+| Righteous Fury | 80% all threat (was 33%) | 1.8, Holy 1.9 on top | right, TestTuning1205RighteousFuryAllThreat |
+| Seal of Fury, Judgement of Fury, Holy Shield | about -18% | x0.82 (exact value open, notes.md) | right as read, TestTuning1205FuryAndHolyShieldDamage |
+| Seal of Fury absorb | 100% of damage (was 50%) | shieldShare 1.0 | right, TestTuning1205SealOfFuryAbsorb |
+| Improved Righteous Fury | 4/8/12% | 0.04 a rank | right, TestTuning1205ImprovedRighteousFury |
 
-## Open findings
+## Protection warrior and Warden
 
-The six from pass 43 stay open (nothing changed on master).
+- No warrior line in the post. Battleplate of Glory 5P is now Last Stand 12975 -60 s and 3P's comment Challenging
+  Shout -5 min (0b5449ddb, client 71309 tier 1; TestForeverBattleplateOfGloryFive): finding 20261205-1 resolved.
+- Maelstrom Weapon's new spell hit and Lightning Bolt damage (SHA-HF-15) don't reach the Warden: all three presets
+  have 0 points in it (talent index 16 of the Enhancement string). Call of Thunder and the Elemental 5P: no Warden reach.
 
-## New findings
+## Engine
 
-- tank_mechanics-20261205-1 (low): Battleplate of Glory 3P/5P changed in 71309; sim keeps Shield Wall -30 s. No sims run (dormant bonus).
+`sim/core/debuffs.go` changed Hunter's Mark only (90 RAP; ranged only under Forever, no tank reach).
+
+## Tests
+
+`go test -tags=with_db ./sim/druid/tank ./sim/paladin/protection ./sim/warrior/tank_warrior ./sim/shaman/warden`: all ok.
+(Without `with_db` they panic on missing items; that's the build tag, not a defect.)
+
+## Findings
+
+- Resolved: 20261205-1 (0b5449ddb).
+- New: none. The other six open findings are unchanged (no watched fix landed for them).

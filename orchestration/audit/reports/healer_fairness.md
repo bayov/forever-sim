@@ -1,3 +1,46 @@
+# Healer fairness pass 42 (2026-12-05, master dcd34ff4c)
+
+Result: quiet. Re-benched all 63 cells (healbench at dcd34ff4c, `--tags=with_db`, `screen.sh`, seed 101, 1,000
+iterations): `ref/healer_fairness/bench_dcd34ff.tsv`. Only the 14 Holy paladin cells moved; the other 49 are identical
+to `bench_fb177b9.tsv`. Both rankings unchanged. Still open: -20261124-1, -20261115-1, -20261104-4.
+
+| File(s) in b15ab7057..dcd34ff4c (class tuning, Dec 4/7) | Change | Reaches a healer? |
+|---|---|---|
+| `sim/paladin/holy_shock.go` | Holy Shock base heal x1.2 | yes, both Holy paladin presets |
+| `sim/paladin/holy_talents.go` | Oath of Light per-level bonus x1.5 (600 / 172.5 / 345 at 60) | yes, tank paladin (Oath on the tank); the raid preset has no Oath line |
+| `sim/paladin/holy_shield.go`, `righteous_fury.go`, `seal_of_fury.go` | Protection tuning | no (the bench tank is a warrior) |
+| `sim/priest/talents.go` | Improved Mind Flay, Shadow Weaving 3% | no: Shadow only; priest healing tests move only by Trueshot Aura in final stats |
+| `sim/shaman/talents.go`, `item_sets_pve.go` | Maelstrom Weapon hit/damage, Call of Thunder mana, Elemental T1 5P | no: resto requests take none (cells identical) |
+| `sim/druid/bear*.go`, `talents.go` | bear tuning | no (cells identical) |
+| `sim/core/buffs.go`, `debuffs.go` (not watched) | Trueshot Aura 90, Hunter's Mark 90 RAP | no: the Frost mage filler and healers use no RAP |
+| `sim/mage/*` (not watched) | T1 5P redesign (Arcane Power CD, Combustion charge, FoF +5%) | no: raid row identical, so the filler wears no T1 5P |
+
+| Role | Healer | Was (pass 41) | Now | Change |
+|---|---|---|---|---|
+| tank | Discipline priest | 1.341 | 1.341 | 0 |
+| tank | Holy priest | 1.314 | 1.314 | 0 |
+| tank | Restoration druid | 1.311 | 1.311 | 0 |
+| tank | Restoration shaman | 1.300 | 1.300 | 0 |
+| tank | Holy paladin | 1.236 | 1.282 | +0.046 (+3.7%) |
+| raid | Holy priest | 1.824 | 1.824 | 0 |
+| raid | Restoration druid | 1.739 | 1.739 | 0 |
+| raid | Restoration shaman | 1.708 | 1.708 | 0 |
+| raid | Holy paladin | 1.677 | 1.681 | +0.004 (noise) |
+
+Tank paladin per file (old -> new): Onyxia 1.400 -> 1.448, Brood 0.996 -> 1.017, Chrom 0.879 -> 0.931, Golemagg
+1.870 -> 1.953, Magmadar 2.000 -> 2.073, Ragnaros 0.615 -> 0.642, Vael 0.895 -> 0.912; overheal +1..+2 points on most
+files (bigger Oath heals). Not split between Holy Shock and Oath (one binary). Raid paladin eHPS 128 -> 129 at most per
+file: no Oath target in the raid role and few Holy Shocks, so the tuning hardly reaches it. Whether an Oath line on a raid
+member would pay is a healer_rotations question (60 min, one target), not measured.
+
+Conclusions: tank Disc, Holy, druid, shaman, paladin; the paladin closes from 5% to 1.4% behind the shaman. Raid Holy,
+druid, shaman, paladin unchanged. Same terms (step 1): no healbench request, gear set, filler request or encounter file
+changed. Roles (step 3) unchanged. Logs (step 2) still blocked by -20261104-4.
+The page (`ui/dps_report/data/heal_builds.json`, last at fb177b9cb) still shows the paladin's 1.236 / 1.677; no rank
+change, so it waits for the next report regen rather than a finding.
+
+---
+
 # Healer fairness pass 41 (2026-12-05, master fb177b9cb)
 
 Result: quiet. Re-benched the 6 presets the range reaches plus the raid row (42 of 63 cells; the tank priests and

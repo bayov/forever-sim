@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T01:10:05Z",
- "pass": 74,
- "result": "findings",
- "baseline": "fb177b9cbef523573e1fc887983b19c05d00006a",
- "client_build": "1.60.1.71139",
- "baseline_note": "fb177b9: full 5k race sweep after the hotfix follow-up and the report regeneration",
- "note": "Master fb177b9: full sweep; all moves attributed (Destiny, Blackhand, rings, Enh set, gem/Robe category, Libram); report current; fairness-20261205-1 new, 20261203-1 resolved.",
- "checked_at": "2026-12-05T06:51:11Z"
+ "last_pass_at": "2026-12-05T13:20:00Z",
+ "pass": 75,
+ "result": "quiet",
+ "baseline": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7",
+ "client_build": "1.60.1.71309",
+ "baseline_note": "dcd34ff: full 5k race sweep after class tuning step 1 (Dec 4/7 hotfixes); report not yet re-simmed",
+ "note": "Master dcd34ff: full sweep; all moves attributed to the class tuning commits (rogue, shaman, priest up; hunters down), untouched classes bit-identical; report stale until step 2 (results-20261205-1); no new findings.",
+ "checked_at": "2026-12-05T13:15:11Z"
 }

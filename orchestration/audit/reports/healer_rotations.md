@@ -1,47 +1,51 @@
-# healer_rotations: pass 37, master fb177b9cb (2026-12-05)
+# healer_rotations: pass 38, master dcd34ff4c (2026-12-05)
 
-Since bebbff3ab, the watched changes (13 files, commits 9855e5fac and f430903bd):
-- `sim/shaman/healing.go`: Riptide costs 150 / 180 / 230 (client 70790) instead of round(0.6 x old) = 147 / 180 / 231.
-- `sim/paladin/holy_talents.go`: Oath of Light lasts 60 min under Forever (was 5 min; matters only past 300 s).
-- `sim/paladin/items.go`, `soc.go`: Libram of Law raises Judgement of Command (Retribution; no heal path).
-- `tools/healbench/req/paladin_holy{,_raid}.json`: ring 18103 (Band of Rumination) -> 22433 (Don Mauricio's Band
-  of Domination), the Phase 0 ring re-rank (+0.3 EHPS-scale per its commit); bis lists of every healer re-ranked
-  (finger slot only; no other healer request changed).
-- Also on master, not watched but reaching the bench: `sim/mage/mana_gem.go` and `sim/core/consumes.go` give mana
-  gems, Demonic Rune and Healthstones spell category 30's shared 60 s cooldown; the camp Mana Well's mp5 is now an
-  EnergizeMP5 (healbench isn't a camp fight).
-No healer APL, encounter file or healbench main.go changed.
+Since b15ab7057, the watched changes (11 files; the Dec 4 Blizzard class tuning, live Dec 7, t/2438971):
+- `sim/paladin/holy_shock.go`, `holy_talents.go` (00e0ab66f): Holy Shock's base heal x1.2 and Oath of Light's
+  per-level bonus x1.5 under Forever (600 Holy Light / 172.5 Flash of Light / 345 Holy Shock at 60).
+- `sim/paladin/holy_shield.go`, `righteous_fury.go`, `seal_of_fury.go` (5f986aae7): Protection only.
+- `sim/druid/bear*.go`, `talents.go` (6fe526031): bear tuning (Natural Reaction, Thick Hide defense); no heal path.
+- `sim/priest/talents.go` (22419e204): Shadow Weaving, Improved Mind Flay; no heal path.
+- `sim/shaman/talents.go`, `item_sets_pve.go` (6fa538cb2): Maelstrom Weapon, Call of Thunder, Lightning Mastery,
+  Elemental T1 5P; no heal path.
+- Also on master: mage T1 5P and talents (0b5449ddb); the Frost mage filler's raid rows did not move, so they
+  don't reach it.
+No healer APL, healbench request, encounter file or healbench main.go changed.
 
 ## Baseline
-`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, 63 rows: 22 byte-identical (every tank row
-of druid, Disc and Holy priest), 41 moved. Ref `ref/healer_bench/summary.tsv` rewritten on fb177b9cb.
+`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, 63 rows: 49 byte-identical, 14 moved, all
+Holy paladin (cause: 00e0ab66f by elimination, the only change on a paladin heal path; not bisected). Ref
+`ref/healer_bench/summary.tsv` rewritten on dcd34ff4c.
 
-| group | rows moved | over 0.02 | cause |
-|---|---|---|---|
-| raid rows, all 4 requests | 28 | 10 | Frost mage filler's mana gem now on the 60 s category CD (confirmed, below) |
-| paladin_holy tank | 7 | 0 (max +0.014 Golemagg) | ring swap; Oath 60 min |
-| shaman_restoration tank | 6 | 0 (max +0.002) | Riptide cost +3 / -1 mana |
+| row | carry ref -> now | mana left | oom_at | tank / other deaths |
+|---|---|---|---|---|
+| paladin_holy golemagg | 1.870 -> 1.953 | 4823 -> 4954 | (408) -> (481) | 0 / 0 |
+| paladin_holy magmadar | 2.000 -> 2.073 | 4988 -> 5022 | | 0 / 0 |
+| paladin_holy chromaggus | 0.879 -> 0.931 | 673 -> 913 | (124) -> (136) | 29.9 -> 9.4% / 24.7 -> 6.3% |
+| paladin_holy onyxia | 1.400 -> 1.448 | | | 0 / 0 |
+| paladin_holy ragnaros | 0.615 -> 0.642 | 3126 -> 2919 | | 92.3 -> 85.8% / 87.0 -> 78.6% |
+| paladin_holy broodlord | 0.996 -> 1.017 | | | 2.2 -> 1.1% / 1.9 -> 1.0% |
+| paladin_holy vaelastrasz | 0.895 -> 0.912 | | | 12.7 -> 9.5% / 3.6 -> 1.8% |
+| paladin_holy_raid ragnaros | 1.585 -> 1.608 | | | 0 / 0 |
+| paladin_holy_raid (other 6) | within 0.013 | | | unchanged |
 
-Raid moves over 0.02 carry: druid Magmadar 2.226 -> 2.292, Vaelastrasz 1.372 -> 1.413; priest Golemagg
-3.240 -> 3.188, Broodlord 1.194 -> 1.146, Ragnaros 1.747 -> 1.720; shaman Golemagg 3.069 -> 3.023, Onyxia
-1.255 -> 1.226, Magmadar 2.237 -> 2.216; paladin Broodlord 1.106 -> 1.140, Golemagg 3.052 -> 3.084.
-No death floor verdict flipped (raid other deaths 0-2.6%).
+A Blizzard-settled buff that raises carry with no rotation change: no finding. Paladin tank Chromaggus other
+deaths drop to 6.3% (still over the 5% floor, down from 24.7%).
 
-Confirmation: master built with the pre-9855e5fac `sim/mage/mana_gem.go` (scratch worktree) gives the old ref
-exactly on druid raid Magmadar 2.226, priest raid Golemagg 3.240, shaman raid Golemagg 3.069; paladin raid
-Broodlord 1.117 (ref 1.106, rest = its ring). Filed as an update on 20261124-1 (filler moves the raid bench).
+## Rotation lines tried (paired, 1,000 it, default seed, own boss lengths)
+Holy Shock is the line the tuning touched; its gate is "whoever is under 50% health".
 
-Still failing at the fight's own length: paladin_holy Chromaggus tank deaths 29.9% (673 mana left,
-projected OOM 124 s), shaman Chromaggus 5.4% tank deaths, every tank healer on Ragnaros (88-95%); Disc and
-Holy priest tank Chromaggus rows unchanged (20261104-2, 20261125-1).
+| variant | paladin_holy tank (onyx/brood/chrom/golem/mag/rag/vael) | paladin_holy_raid |
+|---|---|---|
+| now (50%) | 1.448 / 1.017 / 0.931 / 1.953 / 2.073 / 0.642 / 0.912 | 1.244 / 1.139 / 1.426 / 3.097 / 2.038 / 1.608 / 1.216 |
+| under 70% | 1.470 / 0.965 / 0.923 / 1.916 / 2.058 / 0.622 / 0.893 | 1.185 / 1.094 / 1.423 / 3.076 / 2.047 / 1.577 / 1.223 |
+| under 90% | 1.423 / 0.984 / 0.920 / 1.917 / 2.062 / 0.625 / 0.920 | 1.205 / 1.075 / 1.424 / 3.066 / 2.075 / 1.543 / 1.217 |
 
-## Rotation lines
-No rotation line changed. The Riptide cost change is 1-3 mana a cast (shaman tank rows within 0.002), and the
-Oath duration can't matter inside 300 s, so the earlier A/B results stand (Wild Growth gate x0.75 +0.014 mean,
-20261115-1). Nothing new tried.
+Both lose on most bosses in both roles: the 50% gate stands after the +20%.
+
+Mana side, paladin_holy tank: Chromaggus -dur 180 0.795 (OOM 137 s), 300 0.690 (OOM 144 s); Golemagg 180 1.275
+(3439 left), 300 1.127 (2548 left). Chromaggus past its own 115 s is a long heavy tank fight that every tank
+healer loses (see -20261104-2, -20261125-1); no new finding.
 
 ## Findings
-No new findings. 20261124-1 updated (fourth filler-driven move, through the mage's code this time). No open
-finding fixed on master.
-
-Note: a fresh session needs `make sim/core/proto/api.pb.go` before the healbench build.
+None new. Open findings unchanged by this pass (no request, APL or filler change touched them).

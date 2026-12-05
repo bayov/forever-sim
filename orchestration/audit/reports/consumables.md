@@ -1,14 +1,14 @@
-# Consumables pass 127 (master b15ab7057)
+# Consumables pass 128, master dcd34ff4c
 
-Client build 1.60.1.71139 -> 1.60.1.71309. No watched file moved on master since fb177b9cb (changes.sh lists none). Class branches show only stale "ahead" counts (old divergence, gotcha 1), not audited.
+Findings: consumables-20261205-2 (low, stale +100/+143 text for Trueshot Aura / Hunter's Mark).
+Still open: consumables-20261205-1, 20261202-1, 20261125-2.
 
-| Check | Result |
-|---|---|
-| builddiff.py 71139 -> 71309 | 68 consumable spell changes, 0 of 62 Forever enchants changed |
-| Changed spells | bulk food, drink, healing potion, bandage and discolored-potion value raises (Deprecated/low-level items); none is in a preset or mksettings |
-| Well Fed 1319310 (armor aura 465 -> 674) | generic eat-armor aura, hotfix 114440, already in TASKS.md; no preset food uses it |
-| Eclipse 408248 | new effect 4 (aura 107, value 20, misc 7) in 71309; Balance druid mechanic, not a consumable. Passed to the mechanics pass as a note, unverified against the sim |
-| Dreamstate 408258 | effect 0 base 50 -> 100; sim uses the 20%/point curve 85335 from hotfix 114344 (innervate.go:91), so no change needed on the face of it |
-| scan.sh | banned section lists only Phase 0 2544/1248805 (gear pass, standards 43); counts as before |
+## Verified (b15ab7057..dcd34ff4c, 4 watched files)
+| file | change | result |
+|---|---|---|
+| sim/core/buffs.go | Trueshot Aura ranks 18/32/45/68/90 (was top 100) | matches Blizzard 2026-12-04 note; tests agree |
+| sim/core/debuffs.go | Hunter's Mark ranks 16/37/62/90 (was top 143) | same; order kept, top rank cast |
+| ui/mage/presets.ts | comment only | none |
+| ui/warrior/presets.ts | comment only | none |
 
-Open items: consumables-20261205-1 (low, docs) stays open. No new findings.
+scan.sh: banned list shows only the known Phase 0 Revelation / Arcanum of Focus hits (finding -1); minor-armor count 3 (known, 20261125-2); totem lines unchanged. No new client build (71309 still latest per gate).

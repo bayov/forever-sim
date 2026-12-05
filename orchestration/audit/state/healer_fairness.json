@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "b15ab7057c4b6411b2e2414ecbdbc5a72b5b18d5"
+  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
  },
- "last_pass_at": "2026-12-05T01:05:00Z",
- "pass": 41,
+ "last_pass_at": "2026-12-05T13:05:45Z",
+ "pass": 42,
  "result": "quiet",
- "baseline": "fb177b9cb",
- "note": "bebbff3ab..fb177b9cb: paladin ring 18103->22433 + Oath of Light 60 min, Riptide client mana, raid filler's mana gem sharing Demonic Rune's 60 s category (9855e5fac). Re-benched 42 cells (all raid, tank paladin and shaman; seed 101, 1,000 it) into bench_fb177b9.tsv, tank priests/druid carried from bench_39c0f8d. Tank Disc 1.341, Holy 1.314, druid 1.311, shaman 1.300, paladin 1.236; raid Holy 1.824, druid 1.739, shaman 1.708, paladin 1.677. Rankings unchanged.",
+ "baseline": "dcd34ff4c",
+ "note": "b15ab7057..dcd34ff4c (Dec 4/7 class tuning): Holy Shock heal +20% and Oath of Light +50% lift tank paladin 1.236 -> 1.282 (still last, 0.018 behind the shaman); raid paladin 1.677 -> 1.681 (no Oath line in the raid preset, little Holy Shock). All 63 cells re-benched (seed 101, 1,000 it) into bench_dcd34ff.tsv; the other 49 identical to bench_fb177b9 (filler Frost mage not moved by the T1 5P redesign or TSA/Hunter's Mark). Rankings unchanged; page heal_builds.json still shows the paladin's pre-tuning 1.236/1.677.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-05T06:51:11Z"
+ "checked_at": "2026-12-05T13:15:11Z"
 }
