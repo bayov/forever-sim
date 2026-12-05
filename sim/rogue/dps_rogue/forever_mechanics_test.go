@@ -302,9 +302,10 @@ func TestForeverAmbushFromBehind(t *testing.T) {
 	}
 }
 
-// A Night Elf's Shadowmeld (20580) counts as stealth, so Ambush (from behind) and Garrote can
-// follow it in combat, and Ambush ends it.
-func TestForeverShadowmeldIntoAmbush(t *testing.T) {
+// A Night Elf's Shadowmeld (20580) is not stealth for Ambush and Garrote: client 71309 gives them
+// the Stealth form as a requirement (Cheap Shot too, which the sim doesn't have), and Shadowmeld
+// applies only auras 16 and 103. With Stealth up both go, and Ambush ends it.
+func TestForeverShadowmeldIsNotStealth(t *testing.T) {
 	sim, rogue := newForeverRogueSimRace(t, proto.Race_RaceNightElf, "", map[proto.ItemSlot]int32{
 		proto.ItemSlot_ItemSlotMainHand: 18805, // Core Hound Tooth
 	}, 1)
@@ -314,14 +315,18 @@ func TestForeverShadowmeldIntoAmbush(t *testing.T) {
 	if rogue.Ambush.CanCast(sim, target) || rogue.Garrote.CanCast(sim, target) {
 		t.Fatal("Ambush or Garrote is castable out of stealth")
 	}
-	if !rogue.Shadowmeld.Cast(sim, target) {
+	if !rogue.Shadowmeld.Cast(sim, target) || !rogue.IsShadowmelded() {
 		t.Fatal("Shadowmeld didn't cast")
 	}
+	if rogue.IsStealthed() || rogue.Ambush.CanCast(sim, target) || rogue.Garrote.CanCast(sim, target) {
+		t.Fatal("Ambush or Garrote is castable from Shadowmeld alone")
+	}
+	rogue.StealthAura.Activate(sim)
 	if !rogue.IsStealthed() || !rogue.Ambush.CanCast(sim, target) || !rogue.Garrote.CanCast(sim, target) {
-		t.Fatal("Ambush or Garrote isn't castable from Shadowmeld")
+		t.Fatal("Ambush or Garrote isn't castable from Stealth")
 	}
 	if !rogue.Ambush.Cast(sim, target) || rogue.IsStealthed() {
-		t.Error("Ambush didn't cast or left Shadowmeld up")
+		t.Error("Ambush didn't cast or left Stealth up")
 	}
 }
 

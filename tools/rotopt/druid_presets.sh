@@ -78,7 +78,7 @@ gen druid_balance "$balance" ui/balance_druid/apls level60_wrath_ff "innervateMa
 # wfGate=2 (Shred, Rake, Rip, Bite and Ravage wait while the totem's 100 ms cooldown runs) adds +1.1 / +0.6
 # / +0.8 on top (seed 1000003 +0.9 / +0.8 / +0.8). wfGate=1 (0.1 sec after every swing) added +0.7 / +0.7
 # / +0.5 (+0.5 / +0.4 / +0.1), wfGate=3 (0.1 sec clear on both sides) less than 1.
-gen druid_feral "$feral" ui/feral_druid/apls level60 "rake=1,rakeMinTime=6,shadowmeld=1,shadowmeldEnd=10,meldBeforeRake=1,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=1,tigersFury=0,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1,wfGate=2"
+gen druid_feral "$feral" ui/feral_druid/apls level60 "rake=1,rakeMinTime=6,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=1,tigersFury=0,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1,wfGate=2"
 # The cat's Faerie Fire duty: the caster Faerie Fire from Cat Form (Forever has no Faerie Fire
 # (Feral); it's free in Cat Form, 1.5 sec global cooldown, no cooldown), first after the cooldowns and
 # again once it has under 7 sec left. That was the old 6 sec cooldown's second try; with no cooldown
@@ -86,4 +86,4 @@ gen druid_feral "$feral" ui/feral_druid/apls level60 "rake=1,rakeMinTime=6,shado
 # iterations, 180 sec), so 7 stayed. After Rip, or at 3 sec, was within the noise.
 # Windfury re-tune (2026-11-15): biteEnergy 45 -> 65, +1.6 / +1.7 / +2.5 (seed 1000003 +1.4 / +1.6 /
 # +2.5); wfGate=2 on top is noise here (-0.5 / -0.1 / +0.1, seed 1000003 +0.1 / +0.6 / +0.6), so not taken.
-gen druid_feral "$feral" ui/feral_druid/apls level60_ff "rake=1,rakeMinTime=6,shadowmeld=1,shadowmeldEnd=10,meldBeforeRake=1,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=1,tigersFury=0,faerieFire=1,ffRefresh=7,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1"
+gen druid_feral "$feral" ui/feral_druid/apls level60_ff "rake=1,rakeMinTime=6,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=1,tigersFury=0,faerieFire=1,ffRefresh=7,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1"

@@ -26,7 +26,6 @@ var (
 	deathMark     = spellID(1325758)
 	mutilate      = spellID(1241584)
 	ghostlyOpener = spellIDTag(14278, 1)
-	shadowmeld    = spellID(20580)
 )
 
 func (rogueBS) Knobs() []Knob {
@@ -59,10 +58,7 @@ func (rogueBS) Knobs() []Knob {
 		// Pool energy for the Ambush while Vanish is ready, so the builders do not keep it
 		// below 60 (an energy starved build otherwise leaves Vanish idle).
 		Knob{Name: "vanishPool", Default: 0, Min: 0, Max: 1, Step: 1},
-		// Night Elf: Shadowmeld into Ambush at this many combo points or fewer, 9 for never.
-		// The line does nothing for the other races.
-		Knob{Name: "meldCp", Default: 3, Min: 0, Max: 9, Step: 3},
-		// Garrote instead of Ambush from Stealth (Vanish or Shadowmeld) when it is not ticking
+		// Garrote instead of Ambush from Stealth (Vanish) when it is not ticking
 		// (Blizzard 2026-12-04 class tuning, live Dec 7: Garrote +18%, and Hemorrhage +40% to
 		// the rogue's own Garrote).
 		Knob{Name: "vanishGarrote", Default: 0, Min: 0, Max: 1, Step: 1},
@@ -129,35 +125,8 @@ func (rogueBS) Build(k Knobs) *proto.APLRotation {
 	// Vanish is only an Ambush at a low combo count, so the points are not wasted over 5.
 	// Ambush breaks the stealth right after. Preparation gives a second Vanish once the
 	// first is spent. Cutthroat Ambushes ride on the same line.
-	// Shadowmeld is a Night Elf's second Vanish (standards 13: only in the fight), off the
-	// GCD, and needs the target's back. The Ambush goes out in the same sequence.
-	meldInto := func(opener *proto.ActionID, extra value, notes string) *proto.APLListItem {
-		return &proto.APLListItem{
-			Notes: notes,
-			Action: &proto.APLAction{
-				Condition: and(
-					spellIsReady(shadowmeld),
-					not(&proto.APLValue{Value: &proto.APLValue_FrontOfTarget{FrontOfTarget: &proto.APLValueFrontOfTarget{}}}),
-					not(auraIsActive(stealth)),
-					le(comboPoints(), num(k["meldCp"])),
-					ge(energy(), spellCurrentCost(ambush)),
-					auraIsActive(sliceAndDice),
-					extra,
-				),
-				Action: &proto.APLAction_StrictSequence{StrictSequence: &proto.APLActionStrictSequence{Actions: []*proto.APLAction{
-					{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: shadowmeld}}},
-					{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: opener}}},
-				}}},
-			},
-		}
-	}
-	var meldItems []*proto.APLListItem
-	if garroteFromStealth {
-		meldItems = append(meldItems, meldInto(garrote, garroteOpens,
-			"Night Elf: Shadowmeld into Garrote when it is not ticking, as the Vanish line. Other races can ignore the warning on this line."))
-	}
-	meldItems = append(meldItems, meldInto(ambush, nil,
-		"Night Elf: Shadowmeld into Ambush, as the Vanish line. Other races can ignore the warning on this line."))
+	// Shadowmeld is not stealth for Ambush, Garrote or Cheap Shot (client 71309: they need the Stealth
+	// form, which Shadowmeld doesn't apply), so there is no Shadowmeld line.
 	if k["vanishCp"] < 9 {
 		items = append(items, cast(vanish, and(
 			not(auraIsActive(stealth)),
@@ -166,9 +135,6 @@ func (rogueBS) Build(k Knobs) *proto.APLRotation {
 			auraIsActive(sliceAndDice),
 			gt(remainingTime(), seconds(10)),
 		), "Vanish for an Ambush at low combo points."))
-	}
-	if k["meldCp"] < 9 {
-		items = append(items, meldItems...)
 	}
 	if k["vanishCp"] < 9 {
 		items = append(items,

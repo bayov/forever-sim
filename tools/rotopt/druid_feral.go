@@ -31,8 +31,6 @@ var (
 	druidBiteSpellId   = []int32{0, 1328618, 22568, 22827, 22828, 22829}
 	druidTigersFury    = spellID(5217)
 	druidShiftingPower = spellID(1322605)
-	druidShadowmeld    = spellID(20580)
-	druidRavage        = spellID(9867)
 	// The filler explosive (the dps report's engineering bomb slot): the Goblin Land Mine, the
 	// request's fillerExplosive. The EZ-Thro Dark Bomb (260817) is a stun explosive and does nothing
 	// to a level 63 boss, and the line casting it read the same as no explosive. The mine reads +0.5
@@ -60,13 +58,6 @@ func (druidFeral) Knobs() []Knob {
 		// Keep Rake up, 0/1, but not with rakeMinTime seconds of the fight or less left.
 		{Name: "rake", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "rakeMinTime", Default: 0, Min: 0, Max: 9, Step: 1},
-		// The Night Elf's Shadowmeld into Ravage ahead of the builder, from behind, 0/1: on
-		// Clearcasting, or in the last shadowmeldEnd seconds with the Energy for it. It does nothing
-		// for other races.
-		{Name: "shadowmeld", Default: 1, Min: 0, Max: 1, Step: 1},
-		{Name: "shadowmeldEnd", Default: 10, Min: 0, Max: 20, Step: 5},
-		// With 1 the Shadowmeld line goes ahead of Rake, with 0 between Rake and the builder.
-		{Name: "meldBeforeRake", Default: 1, Min: 0, Max: 1, Step: 1},
 		// The builder: 0 Shred (from behind), 1 Claw.
 		{Name: "builder", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Shifting Power at or below this much Energy, 0 never. Above 60 its 40 Energy can go past
@@ -106,9 +97,6 @@ func (druidFeral) Knobs() []Knob {
 		{Name: "bombEnergy", Default: 100, Min: 20, Max: 100, Step: 20},
 		// Rake also at 5 combo points, 0/1: the bleed is worth more than the wasted point.
 		{Name: "rakeAt5", Default: 0, Min: 0, Max: 1, Step: 1},
-		// The Shadowmeld Ravage line at 5 combo points too on Clearcasting, 0/1: a free Ravage is
-		// worth more than the wasted point.
-		{Name: "meldAt5", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Windfury Totem timing (druidWFGate): 0 none; 1 the main hand abilities wait until 0.1 sec
 		// after a main hand swing; 2 they wait while the totem's 100 ms internal cooldown runs; 3 as 1,
 		// and not in the last 0.1 sec before the next swing either (abilities spread between swings).
@@ -222,31 +210,6 @@ func (druidFeral) Build(k Knobs) *proto.APLRotation {
 		items = append(items, cast(bite, withGate(and(eq(comboPoints(), num(5)), ge(energy(), num(k["biteEnergy"]))), gate),
 			"Ferocious Bite at 5 combo points"+biteEnergyNote(k)+"."))
 	}
-	var meld *proto.APLListItem
-	if k["shadowmeld"] == 1 {
-		trigger := auraIsActive(druidClearcasting)
-		if k["shadowmeldEnd"] > 0 {
-			trigger = or(trigger, and(ge(energy(), spellCurrentCost(druidRavage)), lt(remainingTime(), seconds(k["shadowmeldEnd"]))))
-		}
-		meldCP := lt(comboPoints(), num(5))
-		if k["meldAt5"] == 1 {
-			meldCP = or(meldCP, auraIsActive(druidClearcasting))
-		}
-		meld = &proto.APLListItem{
-			Notes: "Night Elf: Shadowmeld into Ravage on Clearcasting, or in the last seconds with the Energy for it. Other races can ignore the warning on this line.",
-			Action: &proto.APLAction{
-				Condition: withGate(and(spellIsReady(druidShadowmeld), not(&proto.APLValue{Value: &proto.APLValue_FrontOfTarget{FrontOfTarget: &proto.APLValueFrontOfTarget{}}}),
-					meldCP, trigger), gate),
-				Action: &proto.APLAction_StrictSequence{StrictSequence: &proto.APLActionStrictSequence{Actions: []*proto.APLAction{
-					{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: druidShadowmeld}}},
-					{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: druidRavage}}},
-				}}},
-			},
-		}
-	}
-	if meld != nil && k["meldBeforeRake"] == 1 {
-		items = append(items, meld)
-	}
 	if k["rake"] == 1 {
 		cond := not(dotIsActive(rake))
 		if k["rakeAt5"] == 0 {
@@ -258,9 +221,6 @@ func (druidFeral) Build(k Knobs) *proto.APLRotation {
 			note = "Rake whenever it is down, but not at the very end of the fight."
 		}
 		items = append(items, cast(rake, withGate(cond, gate), note))
-	}
-	if meld != nil && k["meldBeforeRake"] == 0 {
-		items = append(items, meld)
 	}
 	items = append(items, cast(builder, withGate(lt(comboPoints(), num(5)), gate), "The builder."+wfGateNote(k)))
 

@@ -9,7 +9,7 @@ import (
 // (Attributes[0] 0x100000), so melee waits until a cast ends it. Its not-in-combat bit
 // (Attributes[0] 0x10000000) keeps it out of the fight, and the fight is in combat from the
 // pull, so the sim never casts it: no class starts the fight in Prowl (orchestration/standards.md
-// item 13). A cat opens from stealth only through a Night Elf's Shadowmeld in combat.
+// item 13). So the sim's cat has no stealth opener (Shadowmeld doesn't count, hotfix 2026-11-10).
 var ProwlSpellId = []int32{0, 5215, 6783, 9913}
 var ProwlLevel = []int32{0, 20, 40, 60}
 
@@ -50,9 +50,11 @@ func (druid *Druid) registerProwlSpell() {
 	})
 }
 
-// Stealthed is whether the abilities that need stealth (Ravage) can go: Prowl or Shadowmeld is up.
+// Stealthed is whether the abilities that need stealth (Ravage) can go: Prowl is up. Shadowmeld
+// doesn't count (Blizzard hotfix 2026-11-10: "Fixed a bug granting Shadowmelded Druids access to
+// Ravage and Pounce").
 func (druid *Druid) Stealthed() bool {
-	return (druid.ProwlAura != nil && druid.ProwlAura.IsActive()) || druid.IsShadowmelded()
+	return druid.ProwlAura != nil && druid.ProwlAura.IsActive()
 }
 
 // BreakStealth ends Prowl and Shadowmeld, as a stealth ability does when it is cast.
