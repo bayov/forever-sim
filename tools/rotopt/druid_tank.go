@@ -43,7 +43,8 @@ func (druidTank) Knobs() []Knob {
 		// Primal Bite on cooldown, 0/1.
 		{Name: "primalBite", Default: 1, Min: 0, Max: 1, Step: 1},
 		// Lacerate: 0 never, 1 build it to 5 stacks and keep them up (again under lacerateRefresh
-		// seconds left), 2 also as the filler whenever the GCD is free.
+		// seconds left), 2 also as the filler whenever the GCD is free. At 2 the keep-up line is left out
+		// (and lacerateRefresh does nothing) when no GCD line sits between it and the filler.
 		{Name: "lacerate", Default: 2, Min: 0, Max: 2, Step: 1},
 		{Name: "lacerateRefresh", Default: 4, Min: 1, Max: 14, Step: 1},
 		// Lacerate's keep-up line ahead of Primal Bite, 0/1.
@@ -130,13 +131,21 @@ func (druidTank) Build(k Knobs) *proto.APLRotation {
 
 	keepLacerate := cast(bearLacerate, withGate(or(lt(targetAuraNumStacks(bearLacerate), num(5)), lt(dotRemainingTime(bearLacerate), seconds(k["lacerateRefresh"]))), gate),
 		fmt.Sprintf("Lacerate to 5 stacks, and again before they drop (under %.0f sec left).", k["lacerateRefresh"]))
-	if k["lacerate"] >= 1 && k["lacerateFirst"] == 1 {
+	// With lacerate=2 the filler casts the same spell behind the same gate, so the keep-up line (and
+	// lacerateRefresh with it) changes nothing unless a GCD line sits between the two: Primal Bite
+	// when the keep-up is ahead of it, Demoralizing Roar after it, or Barkskin in the filler's place
+	// (tank_rotations-20261205-3). Then the line is left out.
+	keepUpLive := k["lacerate"] == 1 ||
+		(k["lacerateFirst"] == 1 && k["primalBite"] == 1) ||
+		(roar != nil && k["roarAfterLacerate"] == 1) ||
+		k["barkskin"] == 2
+	if keepUpLive && k["lacerate"] >= 1 && k["lacerateFirst"] == 1 {
 		items = append(items, keepLacerate)
 	}
 	if k["primalBite"] == 1 {
 		items = append(items, cast(bearPrimalBite, gate, "Primal Bite on cooldown."+wfGateNote(k)))
 	}
-	if k["lacerate"] >= 1 && k["lacerateFirst"] == 0 {
+	if keepUpLive && k["lacerate"] >= 1 && k["lacerateFirst"] == 0 {
 		items = append(items, keepLacerate)
 	}
 	if roar != nil && k["roarAfterLacerate"] == 1 {
