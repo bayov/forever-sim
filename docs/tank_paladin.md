@@ -251,6 +251,14 @@ Re-tuned as in round 5 (rotopt `-template paladin_tank` on the six scoring bosse
 - **Seal.** Seal of Righteousness now beats Seal of Fury at Max threat (+159.6 ± 0.7 / +160.2 ± 0.7: +105 SafeDPS a
   boss for 60 to 90 more healing needed) and at Balanced (+27.2 ± 1.6 / +23.6 ± 1.5, all of it Vaelastrasz, +236; the
   other five lose 10 to 35 each). Max survival keeps Seal of Fury, whose absorb is worth more there (-278 at w = 3).
+- **One seal on every boss (user ruling 2026-12-05, tank_rotations-20261205-2).** No preset switches seal per boss (no
+  APL or request reads the boss), and each keeps the seal that wins the most bosses, paired `abtest`, 3,000
+  iterations, seed 1, the six scoring bosses (Ragnaros reported). Balanced: Seal of Fury wins Broodlord +29.5 ± 13.1,
+  Chromaggus +8.4 ± 2.9, Golemagg +30.4 ± 5.6, Onyxia +52.1 ± 14.5 (four of six; Ragnaros +133.7 ± 38.2) and loses
+  Magmadar -5.7 ± 4.7 and Vaelastrasz -243.5 ± 3.9, so **Balanced goes to Seal of Fury** (scoring mean 4,501.8 to 4,480.5,
+  -21.5 ± 3.6 paired; its gear, talents and Consecration stay Max threat's). Max threat keeps Righteousness (six of six,
+  Fury -131 to -291 a boss, mean -161.6 ± 1.3; Ragnaros -95.3). Max survival keeps Fury (five of six, Righteousness
+  -278.1 ± 8.8; only Vaelastrasz +49.7 ± 8.9; Ragnaros -353.0).
 - **Talents.** The searches at each weight keep Max threat's and Balanced's strings (under either seal); Max threat's
   string is +8.5 ± 5.6 at w = 1, a tie. Max survival's search from its own string finds nothing, but Balanced's string
   (Improved Seals 5 and a fifth point of Divine Strength over Anticipation 5 and a point of Toughness) beats it at w = 3:
@@ -258,8 +266,8 @@ Re-tuned as in round 5 (rotopt `-template paladin_tank` on the six scoring bosse
   survival ones even at w = 3. **Max survival takes `05005-25300102413001531-5023`.**
 - **Balanced is Max threat's build.** Max threat's whole request beat Balanced at w = 1 (+112.3 ± 8.6, 3,000): its
   Phase 0 gear list +85.1 ± 4.6 / +78.9 ± 4.3, Consecration at any mana +17.1 ± 1.8 / +16.5 ± 1.8 on top, its talents
-  inside the noise; the consumables are already the same. So Balanced's request and gear file are now Max threat's,
-  byte for byte (kept as their own files, as Max survival was in round 3). The Balanced gear list was searched under
+  inside the noise; the consumables are already the same. So Balanced's request and gear file are now Max threat's
+  (the seal aside, see above) (kept as their own files, as Max survival was in round 3). The Balanced gear list was searched under
   the old score; a Phase 0 re-search at w = 1 may find better.
 - **Improved Righteous Fury** (12% now): its three points are worth 326 at Balanced and 729 at Max survival (the
   searches' Divine Intellect / Sanctified Judgement swaps); two points 92 at Max threat. Every preset keeps 3/3.

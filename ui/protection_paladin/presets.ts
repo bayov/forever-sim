@@ -301,8 +301,9 @@ export const EncounterLevel60TankMaxSurvival = bench_encounter('Generic boss, ta
 
 // The three Level 60 tank presets (the user's ruling: threat against survival as weights, Balanced the default;
 // docs/tank_sim.md). Undead sims best of the paladin's races at every weight: Touch of the Grave's drain heals and makes threat.
-// Max threat and Balanced seal Righteousness since Righteous Fury's 80% all threat (Blizzard 2026-12-04 class tuning,
-// t/2438971, live Dec 7); Max survival keeps Seal of Fury for its absorb.
+// Max threat seals Righteousness since Righteous Fury's 80% all threat (Blizzard 2026-12-04 class tuning, t/2438971,
+// live Dec 7); Balanced and Max survival seal Fury for its absorb. One seal on every boss, the one that wins the most
+// bosses (user ruling 2026-12-05, tank_rotations-20261205-2).
 const Level60TankOptions = { primarySeal: PaladinSeal.Fury, righteousFury: true, aura: PaladinAura.DevotionAura };
 const Level60TankThreatOptions = { ...Level60TankOptions, primarySeal: PaladinSeal.Righteousness };
 
@@ -317,13 +318,13 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 	encounter: EncounterLevel60TankMaxThreat,
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
-	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's whole build since the 2026-12-04 class tuning round: its talents, gear, Seal of Righteousness and Consecration at any mana. Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
+	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's whole build since the 2026-12-04 class tuning round: its talents, gear and Consecration at any mana, with Seal of Fury (it wins four of the six bosses; one seal on every boss). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
 	gear: GearLevel60SyntheticMaxThreat,
 	talents: TalentsLevel60MaxThreat,
 	rotation: APLLevel60Balanced,
 	race: Race.RaceUndead,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
-	options: Level60TankThreatOptions,
+	options: Level60TankOptions,
 	encounter: EncounterLevel60Tank,
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {

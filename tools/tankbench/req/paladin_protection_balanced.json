@@ -80,7 +80,7 @@
          "action": {
           "castSpell": {
            "spellId": {
-            "spellId": 20293
+            "spellId": 20423
            }
           }
          },
@@ -139,7 +139,7 @@
          "action": {
           "castSpell": {
            "spellId": {
-            "spellId": 20293
+            "spellId": 20423
            }
           },
           "condition": {
@@ -147,14 +147,14 @@
             "val": {
              "auraIsActive": {
               "auraId": {
-               "spellId": 20293
+               "spellId": 20423
               }
              }
             }
            }
           }
          },
-         "notes": "Seal of Righteousness whenever it is down. Judgement does not consume it under Forever."
+         "notes": "Seal of Fury whenever it is down. Judgement does not consume it under Forever."
         },
         {
          "action": {
@@ -166,7 +166,7 @@
           "condition": {
            "auraIsActive": {
             "auraId": {
-             "spellId": 20293
+             "spellId": 20423
             }
            }
           }
@@ -186,7 +186,7 @@
              {
               "auraIsActive": {
                "auraId": {
-                "spellId": 20293
+                "spellId": 20423
                }
               }
              }
@@ -250,7 +250,7 @@
       },
       "protectionPaladin": {
        "options": {
-        "primarySeal": "Righteousness",
+        "primarySeal": "Fury",
         "righteousFury": true,
         "aura": "DevotionAura"
        }

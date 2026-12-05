@@ -33,8 +33,8 @@ on cooldown, and Consecration whenever it's ready. Templar's Bulwark on cooldown
 Seal of Righteousness's damage now beats Seal of Fury's absorb here.
 
 ## paladin__protection_balanced
-The same as Max threat: its talents, gear and rotation (Seal of Righteousness, Consecration whenever it's ready) also
-score best when survival counts once.
+The same as Max threat: its talents, gear and rotation (Consecration whenever it's ready) also score best when survival
+counts once, but with Seal of Fury: its absorb wins four of the six bosses here, and one seal stays up on every boss.
 
 ## paladin__protection_max_survival
 Seal of Fury and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike on
