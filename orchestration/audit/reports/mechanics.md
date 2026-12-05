@@ -1,39 +1,44 @@
-# Mechanics pass 124 (2026-12-05, master dcd34ff4c, client 1.60.1.71309)
+# Mechanics pass 125 (2026-12-05, master 001cdfc3c, client 1.60.1.71309)
 
-Why due: 38 watched files changed (the class tuning round of 2026-12-05, eight sim commits). Client build unchanged
-(71309). No new findings; two resolved.
+Why due: forced, after the class tuning round for Blizzard's "Class Tuning Incoming – December 4, 7" (t/2438971).
+Pass 124 audited dcd34ff4c; no `sim/**/*.go` or mksettings change since (c871ce50b..HEAD touches only test goldens,
+report data, presets and APLs). One new finding; mechanics-20261205-1 and -3 confirmed fixed.
 
-## Blizzard
+## Get current
 
 | Source | Newest | New? |
 |---|---|---|
-| Dev notes t/2360696 | post 10, 2026-11-04 19:35Z | no |
-| Hotfixes t/2403040 | post 19, 2026-12-05 02:13Z ("December 4, 2026", hunter wave) | no |
-| Blue post t/2438971 | post 1 edited 2026-12-04 21:11Z | no (text re-read, unchanged) |
-| Blue tracker (Kaivax, Aggrend, Linxy, Brenoch, Gnedi) | Kaivax 2026-12-05 02:13Z (hotfix post); 02:01Z shop purchase issue (t/2439601, no mechanic) | no |
+| Client (wago.py latest --probe 300) | 1.60.1.71309 | no |
+| Dev notes t/2360696 | 8 posts in JSON, last 2026-11-04 19:35Z; post 1 edited 2026-11-03 03:20Z | no |
+| Hotfixes t/2403040 | post 19, 2026-12-05 02:13Z (December 4, hunter wave) | no; Dec 7 wave not yet posted |
+| Blue post t/2438971 | post 1 edited 2026-12-04 21:11Z; Kaivax reply #537 21:13Z "Fixed the typo there. One of those changes is to Garrote." | text re-read, already in the sim |
+| Blue tracker | Kaivax 2026-12-05 02:13Z (hotfix post) | no |
 
-Daily update: ledger commits 1b91c58fe / c96f50184 add rows for every Dec 4/7 class tuning line; all 35 rows
-citing "Blizzard 12-04" read `landed`.
+## Resolved findings re-checked
 
-## Commits b15ab7057..dcd34ff4c (sim)
-
-| Commit | Area | Check |
+| Finding | Check | Verdict |
 |---|---|---|
-| 88182851e | shared + hunter | Hunter's Mark 16/37/62/90 (x90/143 rounded), Trueshot Aura 18/32/45/68/90 (x0.9) match the post; Arcane Shot x0.7 (280 -> 196), Lone Wolf 1.15, Volley 30 s (Forever), Strider Kick on the Aimed/Multi-Shot timer, Summon Hawk x0.75, Tier 1 3P all four traps -3 s |
-| 22419e204 | priest | Shadow Weaving 0.03 a stack, Improved Mind Flay 0.18 / 0.25 a tick (compounding as before) |
-| aab9b8573 | rogue | Dec 7 wave (not re-derived line by line; class auditor) |
-| 6fa538cb2 | shaman | Call of Thunder cost x0.5 (Forever), Lightning Mastery 2 min (Forever), Maelstrom Weapon 1/3/5/7/9% spell hit and 3% x rank a stack, Elemental 5P Lightning Mastery 16166 -30 s |
-| 0b5449ddb | warrior, mage | Arms/Fury 5P Bloodrage 2687 -30 s; Prot 5P Last Stand 12975 -60 s; Mage 5P Arcane Power 12042 -60 s, Combustion +1, Fingers of Frost +5% (client 71309 rows) |
-| 5f986aae7, 00e0ab66f, 6fe526031 | paladin, druid | tank and healer lines, Forever only |
+| mechanics-20261205-1 | Hunter's Mark 16/37/62/90 (debuffs.go:321, :1282), Trueshot Aura 18/32/45/68/90 (buffs.go:1859-1862); rogue (Eviscerate 1.11, Deadly 1.35, Instant 1.20, Garrote / Rupture 1.18, Mutilate 1.0 and x1.5 poisoned, Aggression 10/20/30, Hemorrhage 1.45 / 2.10 and 1.40, Boot Knife -10, Death Mark cap x1.5), priest (Shadow Weaving 0.03, Improved Mind Flay 0.18/0.25), paladin (Fury x0.82, Righteous Fury 1.8, Improved RF 4%, shield share 1.0, Holy Shock heal x1.2, Oath of Light x1.5), shaman (Call of Thunder cost x0.5, Lightning Mastery 2 min, Maelstrom), bear (Natural Reaction 2%, Thick Hide 1/2/3, Lacerate 20%, threat 1.2 / 1.5 / 2.3 / 2.1) against the post text | fixed; Maelstrom's damage reading is open as -4 |
+| mechanics-20261205-3 | 71309 SpellEffect: 1301721 Bloodrage -30 s; 1301488 Arcane Power -60 s, Combustion +1 charge, op 12 +5 on Fingers of Frost 400647 effect 1 (15 -> 20%); 1301711 Lightning Mastery -30 s; 1301012 traps -3 s | fixed |
 
-Knock-on: `git grep` finds no other user of the old 143 / 100 values in sim/ or mksettings; the Forever paths both
-go through `bestLearnedRank`, and forever_ranks_test.go covers the new tables.
+## New finding
 
-## Findings
+mechanics-20261205-4 (high, user ruling): Maelstrom Weapon's "increases damage done by Lightning Bolt per stack of
+Maelstrom by 3/6/9/12/15%" is simmed as 3% x rank a stack (15% a stack at 5/5, +75% on a five-stack bolt). Read as
+3% a stack (the list as a 1-5 stack table), Enhancement loses 41 DPS:
 
-- Resolved mechanics-20261205-1 (Dec 4/7 class tuning, shared Hunter's Mark and Trueshot Aura) and
-  mechanics-20261205-3 (Tier 1 3P/5P redesign).
-- Note, not a finding: the Dec 7 wave (paladin, priest, rogue, shaman, druid) is simmed ahead of its live date; the
-  hotfix post that confirms it should be checked next pass.
-- Still open: -20261205-2 (Healthstone category), -20261204-1 (Sanctified Judgement), -20261127-1 (Talisman),
-  -20261124-1 (Sayge), -20261118-2 (GCD by school), -20261104-1 (druid rows). None of their files moved.
+| Request (20k, seed 1) | Sim reading | 3% a stack | Δ |
+|---|---|---|---|
+| shaman__enhancement-level60 | 1037.8 | 996.2 | -4.0% |
+| shaman__enhancement-imp-gw | 1037.8 | 996.2 | -4.0% |
+| shaman__enhancement-water-shield | 977.3 | 936.1 | -4.2% |
+| shaman__enhancement-mana-tide | 933.6 | 892.1 | -4.5% |
+
+The Dec 7 hotfix post, a client bake or an Enhancement log after Dec 7 settles it.
+
+## Notes
+
+- The Dec 7 wave (paladin, priest, rogue, shaman, druid) is simmed ahead of its live date; next pass reads the
+  hotfix post that confirms it and checks its wording against each line, Maelstrom first.
+- Bear Maul threat: the post says 1.2 "(was 1.75)", while the sim's Maul ThreatMultiplier was 1 before 6fe526031;
+  left to the tank auditors (where the old 1.75 lived is theirs to trace).

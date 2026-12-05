@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T12:50:50Z",
- "pass": 124,
- "result": "quiet",
- "note": "Class tuning round landed (8 commits): Hunter's Mark 16/37/62/90, Trueshot Aura 18/32/45/68/90 match t/2438971; resolved mechanics-20261205-1 and -3. Dec 7 wave simmed ahead of live; check the hotfix post confirming it.",
+ "last_pass_at": "2026-12-05T19:40:00Z",
+ "pass": 125,
+ "result": "findings",
+ "note": "Forced after the class tuning round: no sim Go change since dcd34ff4c; -1 and -3 re-confirmed; new mechanics-20261205-4 (Maelstrom Weapon damage reading, -4% Enhancement). Dec 7 wave still to be confirmed by the hotfix post.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T13:15:11Z",
+ "checked_at": "2026-12-05T19:40:00Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -40,6 +40,11 @@
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-04T19:36:21Z",
   "edited": "2026-12-04T21:11:10Z",
-  "title": "Class Tuning Incoming \u2013 December 4, 7"
+  "title": "Class Tuning Incoming – December 4, 7",
+  "reply_seen": {
+   "post_number": 537,
+   "date": "2026-12-04T21:13:46Z",
+   "note": "Garrote typo fix"
+  }
  }
 }
