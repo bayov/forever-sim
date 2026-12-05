@@ -6,7 +6,7 @@
   "isDefault": false,
   "pr": 7,
   "race": "Orc",
-  "talents": "053303102-055030110051202141-03",
+  "talents": "053303102-055030110051202151-02",
   "treeNames": [
     "Elemental",
     "Enhancement",
@@ -77,7 +77,7 @@
     "Assumed: the shaman takes 2 damage hits a minute. Each one fires Lightning Shield.",
     "Fire Nova uses client build 70425's values: 0.143 coefficient, rank 5 base damage 232 to 259. Stormstrike (100% weapon damage, 8s) and Mental Dexterity (100% of Intellect as attack power at 3/3) take Blizzard's 2026-11-10 hotfix values; Flurry and the shocks the November 2 notes'. No server row carries them yet.",
     "No Flametongue Totem: it and Windfury Totem replace each other on the beta (2026-11-08), and the group needs Windfury Totem.",
-    "Improved Ghost Wolf moved to row 4 in the November 2 notes, so its two points now need 15 Enhancement points above them. They come out of Ancestral Knowledge and Maelstrom Weapon, and Tidal Focus 3 brings melee hit to the 8% cap.",
+    "Improved Ghost Wolf moved to row 4 in the November 2 notes, so its two points now need 15 Enhancement points above them. They come out of Ancestral Knowledge and Tidal Focus: since Maelstrom Weapon's Dec 7 tuning its fifth point beats a Tidal Focus point, so melee hit sits at 7%, 1% under the cap.",
     "The relic is Burning Totem. Totem of the Storm ties it within 2 DPS at every fight length.",
     "Windfury Weapon and the shaman's own Windfury Totem both proc since the 2026-11-10 hotfixes (each with its own chance and cooldown, an assumption), and Windfury Weapon's extra attacks do not roll the totem. Re-simmed 2026-12-03 at 20,000 iterations: Windfury Weapon with Windfury Totem and Magma Totem beats Flametongue Weapon (with Windfury Totem) by 86 DPS at 180s, and by 83 to 87 across 120 to 300s.",
     "Wears The Five Thunders 6-piece (Phase 0 list). The 4-piece proc rate (The Furious Storm) is unconfirmed, and the 5-piece's disarm isn't simmed."
