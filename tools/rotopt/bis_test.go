@@ -328,7 +328,8 @@ func TestMergeLists(t *testing.T) {
 }
 
 // The effects file is BayovCore's contract (docs/bis_lists.md, Effect values): valid JSON, the
-// items keyed by ID, and cooldown and conditional only where the item has them.
+// items keyed by ID, and cooldown and conditional only where the item has them. The set bonuses
+// are keyed by the client's set ID and then the piece count, in number order (10 after 4).
 func TestWriteEffectsFile(t *testing.T) {
 	path := t.TempDir() + "/effects.json"
 	zero := 0.0
@@ -337,7 +338,8 @@ func TestWriteEffectsFile(t *testing.T) {
 		10455: {Name: "Chained Essence of Eranikus", DPS: 29.5, Cooldown: &zero,
 			Conditional: []effectsConditional{{Label: "vs Trolls", DPS: 59.3}}},
 	}
-	if err := writeEffectsFile(path, 180, 90, 1120.184, 10000, []int32{11815, 10455}, items); err != nil {
+	sets := map[int32]map[int32]float64{1679: {4: 12.3}, 519: {4: 0, 10: -0.4}}
+	if err := writeEffectsFile(path, 180, 90, 1120.184, 10000, []int32{11815, 10455}, items, sets); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(path)
@@ -350,6 +352,7 @@ func TestWriteEffectsFile(t *testing.T) {
 		DPS    float64                    `json:"dps"`
 		Set    []int32                    `json:"set"`
 		Items  map[string]json.RawMessage `json:"items"`
+		Sets   map[string]json.RawMessage `json:"sets"`
 	}
 	if err := json.Unmarshal(data, &got); err != nil {
 		t.Fatalf("%v:\n%s", err, data)
@@ -359,6 +362,11 @@ func TestWriteEffectsFile(t *testing.T) {
 	}
 	if !slices.Equal(got.Set, []int32{11815, 10455}) {
 		t.Errorf("set %v, want [11815 10455]", got.Set)
+	}
+	for id, want := range map[string]string{"1679": `{"4":12.3}`, "519": `{"4":0,"10":-0.4}`} {
+		if string(got.Sets[id]) != want || len(got.Sets) != 2 {
+			t.Errorf("set %s: %s, want %s (of %d sets)", id, got.Sets[id], want, len(got.Sets))
+		}
 	}
 	for id, want := range map[string]string{
 		"11815": `{"name":"Hand of Justice","dps":8.2}`,

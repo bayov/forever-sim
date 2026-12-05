@@ -278,6 +278,29 @@ score.
 - `conditional` is `dps` with each of the item's conditions met. For `vs 4 mobs` (see Uses against
   several mobs) that is the part at `dur` as in `dps`, plus the use value against the 4 mobs.
 
+`sets` holds what each set bonus without plain stats adds (2026-12-05), by the client's set ID
+and then the bonus's piece count: `"1679": {"4": 6.2}` on the Elemental list is Forever's Five
+Thunders' 4-piece bonus, The Furious Storm. BayovCore shows each bonus beside the set's pieces, and it prices a bonus of
+stats with stat weights. A proc, a change to one spell or an energize has no stats, so it takes
+the value from here. The sets are every set with a piece anywhere on the list (`-gear-effects-list`
+in an `EFFECTS_ONLY` run, the list the run wrote otherwise). A bonus's value is the BiS set with
+that bonus forced on (`Player.set_bonuses_on`) less the BiS set with it forced off
+(`Player.set_bonuses_off`), both at `dur` with every use off, like an item's. The set's other
+bonuses go by what the BiS set wears, the same in both runs, so it is the bonus alone whatever
+pieces we wear.
+
+We tell the kinds of bonus apart by forcing each one on and looking at what it changed on the
+character (`core.Character.SetBonusKindOf`). A bonus that only added stats isn't in `sets`.
+Neither is one that changed nothing, since the sim lists it but doesn't model it (Five Thunders'
+5-piece Electrocute isn't in the sim at all, The Elements' 4-piece is "Nothing to do"). A bonus the
+sim models that adds nothing on the set is 0. A bonus that does more than stats, like a proc with
+stats on top, is measured whole. The run prints each set's left out bonuses and why.
+
+A bonus can clash with one the BiS set wears. The Elements' 5-piece is the same proc as Forever's
+Five Thunders' 4-piece (The Furious Storm), and the sim can't register it twice. Their pieces
+share slots, so no set wears both. Such a bonus is measured with the BiS set's other set bonuses
+(those with more than stats) forced off in both runs, which is the bonus alone again.
+
 The file's `set` holds the item IDs of the set the values were measured on. A re-rank that moves
 the gear set makes the file stale, and `TestEffectsFilesMatchGearSets` (`tools/rotopt/bis_test.go`)
 then fails until `EFFECTS_ONLY=1 SPEC=<spec> tools/rotopt/bis_phase0.sh` runs again. A file
@@ -303,6 +326,10 @@ whole effects pass takes about 2.5 min, the uses against several mobs included.
     "9449": {"name":"Manual Crowd Pummeler","dps":76.1,"cooldown":0},
     "10455": {"name":"Chained Essence of Eranikus","dps":16.8,"cooldown":0,"conditional":[{"label":"vs Trolls","dps":35.1}]},
     "11815": {"name":"Hand of Justice","dps":7.5}
+  },
+  "sets": {
+    "187": {"5":6.5},
+    "1679": {"4":6.5}
   }
 }
 ```

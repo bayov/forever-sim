@@ -69,6 +69,12 @@ message Player {
 	// Items whose effects are all left out (equip effects, procs and use), by item ID, so only
 	// their stats count. rotopt measures what an item's effects add with it.
 	repeated int32 item_effects_off = 60;
+	// Set bonuses forced on or off whatever we wear, by the client's set ID and the bonus's piece
+	// count. A bonus forced on applies even when we wear too few pieces, and one forced off is
+	// left out even when we wear them all. The other bonuses of the set go by what we wear.
+	// rotopt measures what one bonus adds with them (docs/bis_lists.md, Effect values).
+	repeated SetBonusTier set_bonuses_on = 61;
+	repeated SetBonusTier set_bonuses_off = 62;
 	Profession profession1 = 10;
 	Profession profession2 = 11;
 	Cooldowns cooldowns = 12;
@@ -918,6 +924,12 @@ message BulkComboResult {
     repeated ItemSpecWithSlot items_added = 1;
     UnitMetrics unit_metrics = 2;
 	TalentLoadout talent_loadout = 3;
+}
+
+// One bonus of an item set: the client's set ID and the pieces it takes.
+message SetBonusTier {
+	int32 set_id = 1;
+	int32 pieces = 2;
 }
 
 message ItemSpecWithSlot {

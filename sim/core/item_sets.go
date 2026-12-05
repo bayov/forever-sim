@@ -1,10 +1,15 @@
 package core
 
 import (
+	"encoding/binary"
 	"fmt"
+	"hash/fnv"
+	"math"
+	"reflect"
 	"slices"
 	"sync"
 
+	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
@@ -135,6 +140,7 @@ func (character *Character) HasSetBonus(set *ItemSet, numItems int32) bool {
 type ActiveSetBonus struct {
 	// Name of the set.
 	Name string
+	Set  *ItemSet
 
 	// Number of pieces required for this bonus.
 	NumPieces int32
@@ -183,6 +189,7 @@ func (character *Character) GetActiveSetBonuses() []ActiveSetBonus {
 			if bonusEffect, ok := foundSet.Bonuses[setItemCount[foundSet]]; ok {
 				activeBonuses = append(activeBonuses, ActiveSetBonus{
 					Name:        foundSet.Name,
+					Set:         foundSet,
 					NumPieces:   setItemCount[foundSet],
 					BonusEffect: bonusEffect,
 				})
@@ -194,12 +201,184 @@ func (character *Character) GetActiveSetBonuses() []ActiveSetBonus {
 }
 
 // Apply effects from item set bonuses.
+//
+// A bonus forced off (Player.set_bonuses_off) is left out even when we wear its pieces. A bonus
+// forced on (Player.set_bonuses_on) applies whatever we wear, once, after the bonuses we wear.
+// For each one forced on we also note what it did (SetBonusKindOf).
 func (character *Character) applyItemSetBonusEffects(agent Agent) {
-	activeSetBonuses := character.GetActiveSetBonuses()
-
-	for _, activeSetBonus := range activeSetBonuses {
+	listed := func(tiers []*proto.SetBonusTier, set *ItemSet, pieces int32) bool {
+		return slices.ContainsFunc(tiers, func(t *proto.SetBonusTier) bool {
+			return t.Pieces == pieces && ItemSetByID(t.SetId) == set
+		})
+	}
+	for _, activeSetBonus := range character.GetActiveSetBonuses() {
+		set, pieces := activeSetBonus.Set, activeSetBonus.NumPieces
+		if listed(character.setBonusesOff, set, pieces) || listed(character.setBonusesOn, set, pieces) {
+			continue
+		}
 		activeSetBonus.BonusEffect(agent)
 	}
+
+	for _, tier := range character.setBonusesOn {
+		kind := SetBonusKindMissing
+		if set := ItemSetByID(tier.SetId); set != nil && set.Bonuses[tier.Pieces] != nil {
+			kind = applyAndWatch(agent, set.Bonuses[tier.Pieces])
+		}
+		if character.setBonusKinds == nil {
+			character.setBonusKinds = map[[2]int32]SetBonusKind{}
+		}
+		character.setBonusKinds[[2]int32{tier.SetId, tier.Pieces}] = kind
+	}
+}
+
+// The sets by the client's set ID, kept once found (ItemSetByID). We don't keep a miss, since a
+// player's own database can add the pieces later (NewCharacter).
+var setsByID sync.Map
+
+// ItemSetByID returns the set whose pieces carry the client's set ID id, or nil. That is the set
+// registered with the ID, or for a set registered by its name only (most Classic sets), the set
+// of the pieces that carry the ID.
+func ItemSetByID(id int32) *ItemSet {
+	if found, ok := setsByID.Load(id); ok {
+		return found.(*ItemSet)
+	}
+	var found *ItemSet
+	for _, set := range sets {
+		if set.ID == id {
+			found = set
+			break
+		}
+	}
+	if found == nil && id > 0 {
+		for _, item := range ItemsByID {
+			if item.SetID == id {
+				if found = findItemSet(item); found != nil {
+					break
+				}
+			}
+		}
+	}
+	if found != nil {
+		setsByID.Store(id, found)
+	}
+	return found
+}
+
+// SetBonusKind is what a set bonus forced on did to the character when we applied it.
+type SetBonusKind int
+
+const (
+	// The bonus wasn't forced on, or the sim has no bonus at that piece count (none at all, or
+	// none under this ruleset).
+	SetBonusKindMissing SetBonusKind = iota
+	// The bonus changed nothing: the sim lists it but doesn't model it ("Nothing to do").
+	SetBonusKindEmpty
+	// The bonus only added stats (AddStat, AddResistances and the like).
+	SetBonusKindStats
+	// The bonus did something else, with or without stats: an aura or a proc, a change to a
+	// spell, a pseudo stat, a handler.
+	SetBonusKindEffect
+)
+
+// SetBonusKindOf tells what the bonus forced on with Player.set_bonuses_on did when we applied
+// it, by the client's set ID and its piece count. rotopt uses it to tell the bonuses of plain
+// stats, which BayovCore prices with stat weights, from the ones it measures.
+func (character *Character) SetBonusKindOf(setID, pieces int32) SetBonusKind {
+	return character.setBonusKinds[[2]int32{setID, pieces}]
+}
+
+// applyAndWatch applies a set bonus and tells what it did.
+//
+// We can't see inside a bonus, so we compare the agent before and after it. We look at every
+// plain value of the agent's struct (numbers, flags, arrays like the stats and the pseudo
+// stats), the length of every slice and map (the auras, the spell handlers, the reset effects)
+// and whether every pointer is set. We follow the pointers the agent embeds, like an
+// ElementalShaman's *Shaman, but no others, and we look at the environment's own fields too (a
+// bonus can register a finalize effect there). The stats arrays count as stats and all the rest
+// as something else.
+func applyAndWatch(agent Agent, bonus ApplyEffect) SetBonusKind {
+	statsBefore, otherBefore := footprint(agent)
+	bonus(agent)
+	statsAfter, otherAfter := footprint(agent)
+	switch {
+	case otherAfter != otherBefore:
+		return SetBonusKindEffect
+	case statsAfter != statsBefore:
+		return SetBonusKindStats
+	default:
+		return SetBonusKindEmpty
+	}
+}
+
+var statsType = reflect.TypeOf(stats.Stats{})
+
+// footprint hashes what applyAndWatch compares: the stats arrays in one hash, all the rest in
+// the other.
+func footprint(agent Agent) (uint64, uint64) {
+	statsHash, otherHash := fnv.New64a(), fnv.New64a()
+	var buf [8]byte
+	write := func(h interface{ Write([]byte) (int, error) }, x uint64) {
+		binary.LittleEndian.PutUint64(buf[:], x)
+		h.Write(buf[:])
+	}
+	seen := map[uintptr]bool{}
+	var walk func(v reflect.Value, inStats bool)
+	walk = func(v reflect.Value, inStats bool) {
+		h := otherHash
+		if inStats {
+			h = statsHash
+		}
+		switch v.Kind() {
+		case reflect.Bool:
+			if v.Bool() {
+				write(h, 1)
+			} else {
+				write(h, 0)
+			}
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			write(h, uint64(v.Int()))
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+			write(h, v.Uint())
+		case reflect.Float32, reflect.Float64:
+			write(h, math.Float64bits(v.Float()))
+		case reflect.String:
+			h.Write([]byte(v.String()))
+			write(h, uint64(v.Len()))
+		case reflect.Array:
+			for i := 0; i < v.Len(); i++ {
+				walk(v.Index(i), inStats)
+			}
+		case reflect.Struct:
+			t := v.Type()
+			for i := 0; i < v.NumField(); i++ {
+				f := v.Field(i)
+				if t.Field(i).Anonymous && f.Kind() == reflect.Pointer && !f.IsNil() && f.Elem().Kind() == reflect.Struct && !seen[f.Pointer()] {
+					seen[f.Pointer()] = true
+					walk(f.Elem(), inStats)
+					continue
+				}
+				walk(f, inStats || f.Type() == statsType)
+			}
+		case reflect.Slice, reflect.Map:
+			write(h, uint64(v.Len()))
+		default: // pointers, funcs, interfaces, channels
+			if v.IsNil() {
+				write(h, 0)
+			} else {
+				write(h, 1)
+			}
+		}
+	}
+	root := reflect.ValueOf(agent)
+	if root.Kind() == reflect.Pointer && !root.IsNil() {
+		seen[root.Pointer()] = true
+		root = root.Elem()
+	}
+	walk(root, false)
+	if env := agent.GetCharacter().Env; env != nil {
+		walk(reflect.ValueOf(env).Elem(), false)
+	}
+	return statsHash.Sum64(), otherHash.Sum64()
 }
 
 // Returns the names of all active set bonuses.

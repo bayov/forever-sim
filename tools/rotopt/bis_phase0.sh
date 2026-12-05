@@ -25,8 +25,8 @@
 #
 # EFFECTS_ONLY=1 skips the search and the ranking and only writes the effects file (EFFECTS_OUT,
 # ui/enhancement_shaman/bis/level60_phase0.effects.json by default) for the picks of FROM: what
-# each item's effects add on the set, for BayovCore's stat score (docs/bis_lists.md, Effect
-# values). A full run and a RANK_ONLY run write it too, after the list, and a SLOTS run only when
+# each item's effects add on the set, for BayovCore's stat score, and what each set bonus without
+# plain stats adds (docs/bis_lists.md, Effect values). A full run and a RANK_ONLY run write it too, after the list, and a SLOTS run only when
 # EFFECTS_OUT is set. EFFECTS_OUT=none skips it.
 #
 #   EFFECTS_ONLY=1 tools/rotopt/bis_phase0.sh
@@ -512,7 +512,8 @@ fi
 mkdir -p "$(dirname "$out")"
 outputs="-gear-rank-out $out"
 if [ -n "$EFFECTS_ONLY" ]; then
-	outputs=""
+	# The sets the effects file values are the ones with a piece on FROM.
+	outputs="-gear-effects-list $from"
 fi
 if [ "$effects_out" != none ]; then
 	outputs="$outputs -gear-effects-out $effects_out"

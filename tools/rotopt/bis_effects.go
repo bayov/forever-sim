@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"maps"
 	"math"
 	"os"
 	"slices"
@@ -32,6 +33,9 @@ import (
 //
 // The items are every one of the gear pool (the search's own filters) that has an item effect
 // in the sim, and the set's picks. The list's other items come from the same pool.
+//
+// The file's "sets" holds what each set bonus without plain stats adds on the set, for the sets
+// with a piece on the list, measured the same way (bis_set_effects.go).
 //
 // Every pair of runs shares its seed, so the noise is the paired one, printed for each item. The
 // runs also give each kind of roll its own random source (SimOptions.use_labeled_rands). Without
@@ -80,6 +84,7 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 		s.iterations, s.saveValues, s.labeledRands = full, false, false
 		s.meet(bisCondition{}, encounter)
 		s.setItemSwitches(nil, nil)
+		s.setBonusSwitches(nil, nil)
 		s.setGear(best)
 	}()
 
@@ -199,7 +204,16 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 		}
 	}
 
-	// The set itself, for the file's dps, then every item with its effects on and off.
+	// The set bonuses to measure (bis_set_effects.go), told apart on the set.
+	listed, err := s.listedItems()
+	if err != nil {
+		return err
+	}
+	s.setGear(best)
+	tiers := s.effectSetTiers(listed, best, knobs)
+
+	// The set itself, for the file's dps, then every item with its effects on and off, then
+	// every set bonus forced on and off.
 	var base result
 	run(best, nil, nil, encounter, func(r result) { base = r })
 	for _, c := range candidates {
@@ -212,8 +226,16 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 			run(c.gear, nil, []int32{c.id}, met, func(r result) { c.cond[2*i+1] = r })
 		}
 	}
-	fmt.Printf("effects: %d items with an effect at %gs, %d runs at %d iterations, %d use runs at %gs\n",
-		len(candidates), s.durations[0], len(pending), iterations, len(s.useRuns), *useDur)
+	for _, t := range tiers {
+		tier := []*proto.SetBonusTier{{SetId: t.set, Pieces: t.pieces}}
+		s.setBonusSwitches(tier, t.alsoOff)
+		run(best, nil, nil, encounter, func(r result) { t.on = r })
+		s.setBonusSwitches(nil, append(tier, t.alsoOff...))
+		run(best, nil, nil, encounter, func(r result) { t.off = r })
+		s.setBonusSwitches(nil, nil)
+	}
+	fmt.Printf("effects: %d items with an effect and %d set bonuses at %gs, %d runs at %d iterations, %d use runs at %gs\n",
+		len(candidates), len(tiers), s.durations[0], len(pending), iterations, len(s.useRuns), *useDur)
 	score()
 
 	// The use values against several mobs (bis_aoe.go), of the items with a use. We only know
@@ -264,13 +286,25 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 		fmt.Println(line)
 		items[c.id] = item
 	}
+	sets := map[int32]map[int32]float64{}
+	var setNoise []float64
+	for _, t := range tiers {
+		v := effects(t.on, t.off)
+		n := gainNoise(t.off, t.on)
+		setNoise = append(setNoise, n)
+		fmt.Printf("  %-40s %+6.1f ± %.1f\n", fmt.Sprintf("%s (%d) %d pieces", t.name, t.set, t.pieces), v, n)
+		if sets[t.set] == nil {
+			sets[t.set] = map[int32]float64{}
+		}
+		sets[t.set][t.pieces] = round1(v)
+	}
 	for _, name := range skipped {
 		fmt.Printf("effects: %s is an off hand only item, left out next to the two hander\n", name)
 	}
 	for _, list := range []struct {
 		name  string
 		noise []float64
-	}{{"equip and procs", noise}, {"use values", useNoise}} {
+	}{{"equip and procs", noise}, {"use values", useNoise}, {"set bonuses", setNoise}} {
 		if n := list.noise; len(n) > 0 {
 			slices.Sort(n)
 			fmt.Printf("effects: paired noise of the %s (1 standard error) median %.2f, max %.2f DPS\n", list.name, n[len(n)/2], n[len(n)-1])
@@ -282,10 +316,10 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 			set = append(set, item.Id)
 		}
 	}
-	if err := writeEffectsFile(path, s.durations[0], *useDur, base.dps, iterations, set, items); err != nil {
+	if err := writeEffectsFile(path, s.durations[0], *useDur, base.dps, iterations, set, items, sets); err != nil {
 		return err
 	}
-	fmt.Printf("effects: wrote %s, %d items in %s\n", path, len(items), time.Since(started).Round(time.Second))
+	fmt.Printf("effects: wrote %s, %d items and %d set bonuses in %s\n", path, len(items), len(tiers), time.Since(started).Round(time.Second))
 	// The list's picks get their conditional ranks from what their effects gain (pickGains).
 	if w := s.lastBis; w != nil && *gearRankConditions {
 		w.slots = pickGains(w.slots, items)
@@ -300,7 +334,12 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 // writeEffectsFile writes the effects file, one item a line in ID order, so a diff of two
 // runs reads item by item. set is the item IDs of the set the values were measured on, so
 // TestEffectsFilesMatchGearSets can tell when the set has moved on since (a stale file).
-func writeEffectsFile(path string, dur, useDur, dps float64, iterations int32, set []int32, items map[int32]effectsItem) error {
+//
+// sets is what each set bonus without plain stats adds, by the client's set ID and then the
+// bonus's piece count: "sets": {"1679": {"4": 12.3}}, one set a line in ID order. A set bonus of
+// plain stats isn't there (BayovCore prices it with stat weights), and neither is one the sim
+// doesn't model. A bonus the sim models that adds nothing on the set is 0.
+func writeEffectsFile(path string, dur, useDur, dps float64, iterations int32, set []int32, items map[int32]effectsItem, sets map[int32]map[int32]float64) error {
 	setJSON, err := json.Marshal(set)
 	if err != nil {
 		return err
@@ -323,7 +362,25 @@ func writeEffectsFile(path string, dur, useDur, dps float64, iterations int32, s
 		}
 		fmt.Fprintf(&b, "\n    \"%d\": %s", id, data)
 	}
-	b.WriteString("\n  }\n}\n")
+	b.WriteString("\n  },\n  \"sets\": {")
+	setIDs := slices.Sorted(maps.Keys(sets))
+	for i, id := range setIDs {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		fmt.Fprintf(&b, "\n    \"%d\": {", id)
+		for j, n := range slices.Sorted(maps.Keys(sets[id])) {
+			if j > 0 {
+				b.WriteString(",")
+			}
+			fmt.Fprintf(&b, "\"%d\":%g", n, sets[id][n])
+		}
+		b.WriteString("}")
+	}
+	if len(setIDs) > 0 {
+		b.WriteString("\n  ")
+	}
+	b.WriteString("}\n}\n")
 	return os.WriteFile(path, []byte(b.String()), 0o644)
 }
 

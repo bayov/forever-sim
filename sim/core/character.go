@@ -89,6 +89,10 @@ type Character struct {
 	// The items whose use we never press, and the items whose effects we leave out, by item
 	// ID (Player.item_uses_off and Player.item_effects_off).
 	itemUsesOff, itemEffectsOff map[int32]bool
+	// The set bonuses forced on and off (Player.set_bonuses_on and Player.set_bonuses_off), and
+	// what each one forced on did when we applied it (SetBonusKindOf).
+	setBonusesOn, setBonusesOff []*proto.SetBonusTier
+	setBonusKinds               map[[2]int32]SetBonusKind
 	// applyingItem is the item whose effect we're applying, or 0. A major cooldown registered
 	// meanwhile is that item's use (AddMajorCooldown).
 	applyingItem int32
@@ -200,6 +204,9 @@ func NewCharacter(party *Party, partyIndex int, player *proto.Player) Character 
 
 		itemUsesOff:    idSet(player.ItemUsesOff),
 		itemEffectsOff: idSet(player.ItemEffectsOff),
+
+		setBonusesOn:  player.SetBonusesOn,
+		setBonusesOff: player.SetBonusesOff,
 	}
 
 	// We drop an off-hand weapon from a class that can't hold one, so it adds no stats, swings
