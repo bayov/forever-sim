@@ -1,4 +1,5 @@
 import json,sys,copy
+import os
 # usage: mk.py A.json B.json variant
 a=json.load(open(sys.argv[1])); v=sys.argv[3]
 r=a['raid']['parties'][0]['players'][0]['rotation']; pl=r['priorityList']

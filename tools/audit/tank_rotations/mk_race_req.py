@@ -1,4 +1,5 @@
 import json,sys,glob
+import os
 # mk_race_req.py <req.json> <Race> <out.json> [apl.json]: the request as another race (e.g. Orc, NightElf),
 # with its rotation replaced by a rotopt-written APL when given (rotopt -eval -iters 10 -out <dir> -knobs ...,racial=2,racialAt=30).
 req,race,out=sys.argv[1:4]

@@ -1,12 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c"
  },
- "last_pass_at": "2026-12-05T12:58:00Z",
- "pass": 43,
+ "last_pass_at": "2026-12-05T19:30:00Z",
+ "pass": 44,
  "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Baseline re-run on dcd34ff4c (91 runs, 1000 iters): warrior and Warden bit-identical; bear (TPS -7%) and paladin (TPS +22%) moved by the Dec 7 class tuning commits. Bear Maul/Swipe/Lacerate and paladin Holy Shield/Holy Strike/Consecration lines re-tested, none wins. Windfury timing item not done.",
- "checked_at": "2026-12-05T13:15:11Z"
+ "note": "Baseline re-run on 001cdfc3c (91 runs, 1000 iters): only the rotation-changed rows moved (bear Max threat, three paladin presets). Round's bear WF gate, Barkskin drop and paladin seals hold; Balanced SoR wins only via Vaelastrasz (20261205-2); bear Lacerate keep-up line dead (20261205-3). Windfury item done for bear and paladin, not warrior/Warden."
 }

@@ -1,4 +1,5 @@
 import json,sys,copy
+import os
 # usage: mk.py A.json out.json op args...
 A,out,op=sys.argv[1:4]; a=sys.argv[4:]
 r=json.load(open(A)); rot=r['raid']['parties'][0]['players'][0]['rotation']; pl=rot['priorityList']

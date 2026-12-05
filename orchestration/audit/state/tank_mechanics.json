@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T12:52:38Z",
- "pass": 45,
- "result": "quiet",
+ "last_pass_at": "2026-12-05T19:40:00Z",
+ "pass": 46,
+ "result": "findings",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T13:15:11Z",
+ "checked_at": "2026-12-05T19:13:00Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -25,8 +25,12 @@
   "dec4_class_tuning": {
    "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
    "post1_edited": "2026-12-04T21:11:10Z",
-   "live": "2026-12-07"
+   "live": "2026-12-07",
+   "blue_posts": [
+    1,
+    537
+   ]
   }
  },
- "note": "Pass 45: Dec 4 class tuning (t/2438971) bear and prot paladin lines all match post 1; Battleplate 5P fixed (0b5449ddb), 20261205-1 resolved. No new findings."
+ "note": "Pass 46: Dec 7 re-tunes (paladin SoR presets, bear wfGate). SoR rows match client 71309. New finding 20261205-2: Righteous Fury stacking (multiply vs add) moves paladin TPS 17%."
 }

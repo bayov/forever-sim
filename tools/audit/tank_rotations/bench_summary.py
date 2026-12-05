@@ -27,4 +27,4 @@ for req in sorted({r['request'] for r in rows}):
         m[c]=sum(v)/len(v) if len(v)==len(s) or c=='score_err' else None
     if m['score_err'] is not None: m['score_err']=None
     out.append('\t'.join(fmt(m[c]) for c in cols))
-open('/home/user/forever-sim/orchestration/audit/ref/tank_bench/summary.tsv','w').write('\n'.join(out)+'\n')
+open(os.environ.get('AUDIT_REPO','.')+'/orchestration/audit/ref/tank_bench/summary.tsv','w').write('\n'.join(out)+'\n')

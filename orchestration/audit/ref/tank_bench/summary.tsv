@@ -1,4 +1,4 @@
-# master dcd34ff4c, 1000 iterations, default seed, date 2026-12-05. tankbench -iters 1000 -encounter tools/encounters/<boss>.json tools/tankbench/req/<request>.json
+# master 001cdfc3c, 1000 iterations, default seed, date 2026-12-05. tankbench -iters 1000 -encounter tools/encounters/<boss>.json tools/tankbench/req/<request>.json
 # weight = the request name's preset (Max threat 1/3, Balanced 1, Max survival 3); score = tankbench's column at that weight, raid DPS; * = legacy request, Balanced assumed. scoring_mean = mean of the 6 bosses without ragnaros; "none" = no healing saves it.
 request	boss	weight	score	score_err	safe_dps	tps	dtps	healing_needed	death_floor	tmi	death_pct	biggest_hit	dps
 druid_bear_balanced	broodlord	1	3723.0	50.0	2745.0	2594.0	655.0	589.0	0.0	48.0	0.0	2051.0	845.0
@@ -17,38 +17,38 @@ druid_bear_max_survival	onyxia	3	3569.0	19.0	1784.0	1704.0	463.0	0.0	0.0	25.0	0.
 druid_bear_max_survival	vaelastrasz	3	2632.0	100.0	1875.0	1768.0	1177.0	296.0	0.0	56.0	0.0	2736.0	598.0
 druid_bear_max_survival	ragnaros	3	-11034.0	200.0	1708.0	1753.0	1296.0	1525.0	0.0	72.0	1.4	1544.0	575.0
 druid_bear_max_survival	scoring_mean	3	2082.2		1752.8	1705.3	564.2	184.7	0.0	28.0	0.0	1890.0	558.2
-druid_bear_max_threat	broodlord	0.333	5226.0	24.0	2984.0	2768.0	667.0	743.0	0.0	55.0	0.0	2061.0	901.0
-druid_bear_max_threat	chromaggus	0.333	4736.0	17.0	2854.0	2704.0	836.0	982.0	0.0	62.0	0.0	2678.0	870.0
-druid_bear_max_threat	golemagg	0.333	5229.0	19.0	2906.0	2719.0	524.0	502.0	0.0	33.0	0.0	1875.0	880.0
-druid_bear_max_threat	magmadar	0.333	5377.0	20.0	2940.0	2735.0	482.0	431.0	0.0	31.0	0.0	1575.0	886.0
-druid_bear_max_threat	onyxia	0.333	5174.0	25.0	3045.0	2811.0	606.0	531.0	0.0	48.0	0.0	1395.0	917.0
-druid_bear_max_threat	vaelastrasz	0.333	5815.0	36.0	3215.0	2886.0	1409.0	1465.0	0.0	93.0	0.0	3047.0	950.0
-druid_bear_max_threat	ragnaros	0.333	3526.0	35.0	2872.0	2701.0	1392.0	2106.0	0.0	112.0	21.2	1720.0	871.0
-druid_bear_max_threat	scoring_mean	0.333	5259.5		2990.7	2770.5	754.0	775.7	0.0	53.7	0.0	2105.2	900.7
-paladin_protection_balanced	broodlord	1	3833.0	34.0	2508.0	2242.0	395.0	394.0	0.0	44.0	0.0	1631.0	721.0
-paladin_protection_balanced	chromaggus	1	3008.0	13.0	2348.0	2150.0	517.0	569.0	0.0	47.0	0.0	2123.0	676.0
-paladin_protection_balanced	golemagg	1	4329.0	15.0	2408.0	2184.0	257.0	140.0	0.0	18.0	0.0	1487.0	695.0
-paladin_protection_balanced	magmadar	1	4658.0	14.0	2459.0	2223.0	219.0	74.0	0.0	16.0	0.0	1246.0	708.0
-paladin_protection_balanced	onyxia	1	4972.0	24.0	2661.0	2359.0	236.0	68.0	0.0	20.0	0.0	1105.0	761.0
-paladin_protection_balanced	vaelastrasz	1	5439.0	33.0	2962.0	2432.0	678.0	385.0	0.0	56.0	0.0	2401.0	805.0
-paladin_protection_balanced	ragnaros	1	31.0	83.0	2178.0	1984.0	911.0	1370.0	0.2	88.0	1.2	1363.0	635.0
-paladin_protection_balanced	scoring_mean	1	4373.2		2557.7	2265.0	383.7	271.7	0.0	33.5	0.0	1665.5	727.7
-paladin_protection_max_survival	broodlord	3	1881.0	105.0	2034.0	1817.0	362.0	243.0	0.0	31.0	0.0	1603.0	595.0
-paladin_protection_max_survival	chromaggus	3	-593.0	50.0	1879.0	1729.0	472.0	488.0	0.0	33.0	0.0	2087.0	551.0
-paladin_protection_max_survival	golemagg	3	3191.0	36.0	1944.0	1763.0	235.0	67.0	0.0	13.0	0.0	1461.0	571.0
-paladin_protection_max_survival	magmadar	3	3762.0	28.0	1985.0	1800.0	205.0	20.0	0.0	12.0	0.0	1225.0	583.0
-paladin_protection_max_survival	onyxia	3	4291.0	25.0	2146.0	1905.0	217.0	0.0	0.0	14.0	0.0	1086.0	625.0
-paladin_protection_max_survival	vaelastrasz	3	4039.0	52.0	2409.0	1980.0	625.0	206.0	0.0	42.0	0.0	2360.0	672.0
-paladin_protection_max_survival	ragnaros	3	-7178.0	169.0	1729.0	1578.0	874.0	1123.0	0.0	65.0	0.0	1340.0	515.0
-paladin_protection_max_survival	scoring_mean	3	2761.8		2066.2	1832.3	352.7	170.7	0.0	24.2	0.0	1637.0	599.5
-paladin_protection_max_threat	broodlord	0.333	4789.0	18.0	2629.0	2360.0	419.0	470.0	0.0	51.0	0.0	1652.0	751.0
-paladin_protection_max_threat	chromaggus	0.333	4328.0	9.0	2468.0	2262.0	547.0	614.0	0.0	52.0	0.0	2151.0	705.0
-paladin_protection_max_threat	golemagg	0.333	4902.0	11.0	2545.0	2314.0	276.0	162.0	0.0	21.0	0.0	1506.0	728.0
-paladin_protection_max_threat	magmadar	0.333	5031.0	12.0	2579.0	2337.0	238.0	109.0	0.0	18.0	0.0	1262.0	736.0
-paladin_protection_max_threat	onyxia	0.333	5376.0	17.0	2780.0	2469.0	251.0	106.0	0.0	23.0	0.0	1120.0	790.0
-paladin_protection_max_threat	vaelastrasz	0.333	5961.0	29.0	3077.0	2533.0	706.0	461.0	0.0	62.0	0.0	2432.0	834.0
-paladin_protection_max_threat	ragnaros	0.333	3096.0	29.0	2284.0	2085.0	931.0	1398.0	0.0	95.0	1.8	1381.0	660.0
-paladin_protection_max_threat	scoring_mean	0.333	5064.5		2679.7	2379.2	406.2	320.3	0.0	37.8	0.0	1687.2	757.3
+druid_bear_max_threat	broodlord	0.333	5187.0	26.0	3039.0	2821.0	718.0	891.0	0.0	64.0	0.0	2061.0	918.0
+druid_bear_max_threat	chromaggus	0.333	4796.0	17.0	2904.0	2744.0	868.0	1021.0	0.0	67.0	0.0	2678.0	882.0
+druid_bear_max_threat	golemagg	0.333	5297.0	21.0	2958.0	2761.0	551.0	532.0	0.0	35.0	0.0	1875.0	893.0
+druid_bear_max_threat	magmadar	0.333	5422.0	20.0	2985.0	2773.0	507.0	472.0	0.0	33.0	0.0	1575.0	899.0
+druid_bear_max_threat	onyxia	0.333	5178.0	26.0	3074.0	2863.0	634.0	563.0	0.0	48.0	0.0	1395.0	934.0
+druid_bear_max_threat	vaelastrasz	0.333	5923.0	34.0	3272.0	2907.0	1409.0	1476.0	0.0	93.0	0.0	3047.0	961.0
+druid_bear_max_threat	ragnaros	0.333	3627.0	37.0	2903.0	2732.0	1404.0	2069.0	0.0	112.0	19.7	1720.0	882.0
+druid_bear_max_threat	scoring_mean	0.333	5300.5		3038.7	2811.5	781.2	825.8	0.0	56.7	0.0	2105.2	914.5
+paladin_protection_balanced	broodlord	1	3808.0	43.0	2739.0	2456.0	461.0	557.0	0.0	55.0	0.0	1652.0	779.0
+paladin_protection_balanced	chromaggus	1	3103.0	14.0	2569.0	2353.0	603.0	685.0	0.0	56.0	0.0	2151.0	731.0
+paladin_protection_balanced	golemagg	1	4491.0	19.0	2652.0	2410.0	332.0	233.0	0.0	25.0	0.0	1506.0	756.0
+paladin_protection_balanced	magmadar	1	4792.0	16.0	2685.0	2432.0	286.0	166.0	0.0	22.0	0.0	1262.0	764.0
+paladin_protection_balanced	onyxia	1	4934.0	37.0	2893.0	2567.0	294.0	165.0	0.0	27.0	0.0	1120.0	818.0
+paladin_protection_balanced	vaelastrasz	1	5815.0	34.0	3234.0	2657.0	753.0	518.0	0.0	66.0	0.0	2432.0	870.0
+paladin_protection_balanced	ragnaros	1	-88.0	119.0	2390.0	2179.0	1001.0	1541.0	0.0	101.0	2.6	1381.0	688.0
+paladin_protection_balanced	scoring_mean	1	4490.5		2795.3	2479.2	454.8	387.3	0.0	41.8	0.0	1687.2	786.3
+paladin_protection_max_survival	broodlord	3	1729.0	106.0	2094.0	1875.0	374.0	273.0	0.0	31.0	0.0	1617.0	613.0
+paladin_protection_max_survival	chromaggus	3	-551.0	32.0	1944.0	1787.0	489.0	498.0	0.0	34.0	0.0	2105.0	569.0
+paladin_protection_max_survival	golemagg	3	3158.0	35.0	2005.0	1820.0	244.0	81.0	0.0	14.0	0.0	1474.0	588.0
+paladin_protection_max_survival	magmadar	3	3774.0	30.0	2049.0	1855.0	212.0	31.0	0.0	12.0	0.0	1235.0	599.0
+paladin_protection_max_survival	onyxia	3	4415.0	45.0	2217.0	1967.0	224.0	1.0	0.0	15.0	0.0	1096.0	644.0
+paladin_protection_max_survival	vaelastrasz	3	4194.0	51.0	2488.0	2045.0	636.0	207.0	0.0	43.0	0.0	2380.0	691.0
+paladin_protection_max_survival	ragnaros	3	-7119.0	125.0	1787.0	1629.0	876.0	1129.0	0.0	65.0	0.0	1351.0	530.0
+paladin_protection_max_survival	scoring_mean	3	2786.5		2132.8	1891.5	363.2	181.8	0.0	24.8	0.0	1651.2	617.3
+paladin_protection_max_threat	broodlord	0.333	4921.0	19.0	2739.0	2456.0	461.0	557.0	0.0	55.0	0.0	1652.0	779.0
+paladin_protection_max_threat	chromaggus	0.333	4459.0	9.0	2569.0	2353.0	603.0	685.0	0.0	56.0	0.0	2151.0	731.0
+paladin_protection_max_threat	golemagg	0.333	5033.0	12.0	2652.0	2410.0	332.0	233.0	0.0	25.0	0.0	1506.0	756.0
+paladin_protection_max_threat	magmadar	0.333	5178.0	12.0	2685.0	2432.0	286.0	166.0	0.0	22.0	0.0	1262.0	764.0
+paladin_protection_max_threat	onyxia	0.333	5502.0	19.0	2893.0	2567.0	294.0	165.0	0.0	27.0	0.0	1120.0	818.0
+paladin_protection_max_threat	vaelastrasz	0.333	6250.0	31.0	3234.0	2657.0	753.0	518.0	0.0	66.0	0.0	2432.0	870.0
+paladin_protection_max_threat	ragnaros	0.333	3157.0	41.0	2390.0	2179.0	1001.0	1541.0	0.0	101.0	2.6	1381.0	688.0
+paladin_protection_max_threat	scoring_mean	0.333	5223.8		2795.3	2479.2	454.8	387.3	0.0	41.8	0.0	1687.2	786.3
 shaman_warden_balanced	broodlord	1	1855.0	37.0	1902.0	1683.0	610.0	650.0	0.0	52.0	0.0	2139.0	793.0
 shaman_warden_balanced	chromaggus	1	883.0	17.0	1628.0	1475.0	728.0	799.0	0.0	52.0	0.0	2785.0	683.0
 shaman_warden_balanced	golemagg	1	2341.0	17.0	1786.0	1598.0	456.0	353.0	0.0	27.0	0.0	1950.0	748.0
