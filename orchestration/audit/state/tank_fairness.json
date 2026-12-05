@@ -1,12 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T12:54:32Z",
- "pass": 45,
+ "last_pass_at": "2026-12-05T19:15:39Z",
+ "pass": 46,
  "result": "findings",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 45, master dcd34ff4c. Dec 7 class tuning: paladin (5f986aae7) +25/+33/+66%, now first at Balanced and Max survival; bear (6fe526031) -7/-6/-0.5%, still first at Max threat; warrior and Warden identical. New -20261205-1 (paladin Balanced build beats Max survival at w 3); -20261125-1 resolved; -20261126-3 wider. Baseline replaced with pass 45 seed 1 rows.",
- "checked_at": "2026-12-05T13:15:11Z"
+ "note": "Pass 46, master 001cdfc3c, forced after the Dec 7 class tuning re-tunes (paladin 1756f280c, bear 92cb8bcfe). Ranking order unchanged: bear first at Max threat (5301 vs paladin 5224), paladin first at Balanced (4491) and Max survival (2787). -20261205-1 and -20261126-3 resolved; new -20261205-2 (paladin Balanced = Max threat byte for byte, SoR won only on Vaelastrasz). Baseline: changed paladin/bear rows at 1,000 iterations seed 1. tankbench needs -tags with_db."
 }

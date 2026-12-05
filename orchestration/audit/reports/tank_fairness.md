@@ -1,66 +1,73 @@
-# tank_fairness pass 45
+# tank_fairness pass 46
 
-Master dcd34ff4c (last: b15ab7057, pass 44). Due: 12 watched files changed in the Dec 4 / Dec 7 class tuning round
-(25a697d0e..dcd34ff4c). Tank-relevant: Protection paladin tuning (5f986aae7) and bear tuning (6fe526031). Re-benched
-all 13 tank requests, six scoring bosses, 3,000 iterations, seed 1; paladin and bear also seed 2.
+Master 001cdfc3c (last: dcd34ff4c, pass 45). Due: forced, after the Dec 4 / Dec 7 class tuning round
+(c871ce50b..001cdfc3c). Tank inputs that moved since pass 45: the paladin re-tune (1756f280c) and the bear re-tune
+(92cb8bcfe). No tank sim code changed in the range (`sim/` diff: only tests and elemental shaman), so the warrior and
+Warden rows are pass 45's (3,000 iterations, seed 1). Re-benched the changed requests, six scoring bosses, 1,000
+iterations, seed 1 (machine shared): paladin Max threat (= Balanced) and Max survival, bear Max threat and Balanced, and
+a Seal of Fury variant of paladin Balanced. Note: tankbench needs `go build -tags with_db`, or every request fails with
+"No item with id".
 
-Not quiet: one new finding, one resolved, two widened.
+Not quiet: one new finding, two resolved.
 
-## What I checked
+## What changed (step 1, same terms)
 
-| change | reaches a tank preset? |
-|---|---|
-| 5f986aae7 paladin: Righteous Fury 80% threat (was 33%), Imp. RF 4/8/12%, Seal of Fury absorb 100%, SoF / JoF / Holy Shield damage x0.82 | yes: paladin +25% / +33% / +66% at Max threat / Balanced / Max survival, TPS +22%, DTPS -9% |
-| 6fe526031 bear: Natural Reaction 2% dodge, Thick Hide 1 Defense a point, Lacerate 20% weapon a stack, threat Maul 1.2, Lacerate 1.5 / 2.3, Primal Bite 2.1 | yes: bear -7% / -6% / -0.5%, TPS -7 to -9%, DTPS -5% |
-| shaman talents / item sets (Maelstrom Weapon hit and bolt damage, Elemental T1) | no: Warden rows identical to pass 44 |
-| warrior T1 5P redesign (0b5449ddb) | no: warrior rows identical |
-| Hunter's Mark 143 -> 90 (core/debuffs.go) | no tank request carries Hunter's Mark |
-| holy_shock / holy_talents (Holy Shock heal, Oath of Light) | Holy; no tank preset effect |
+| change | reaches a tank preset? | fair? |
+|---|---|---|
+| 1756f280c paladin Max threat: Seal of Righteousness (was Fury) | yes, +159 at w 1/3 (worker, paired 10k) | rotation choice, equal |
+| 1756f280c paladin Balanced: Max threat's whole request and gear file, byte for byte | yes | equal terms; but see -20261205-2 |
+| 1756f280c paladin Max survival: talents `05005-25300102413001531-5023` (old Balanced's), Seal of Fury, own gear | yes, +32 at w 3 | equal |
+| 92cb8bcfe bear Max threat: Primal Bite / Lacerate timed to Windfury Totem, Lacerate under 14 s, no Barkskin | yes, +38 at w 1/3 | rotation choice, equal |
+| 92cb8bcfe bear Balanced | notes only; 3834.7 against 3836.2 | - |
 
-Same terms (step 1): no request, gear set, consumable or race changed in the range (`tools/tankbench/req` untouched).
-The legacy `warrior_protection.json` healing-needed moved (788 -> 655) with TPS/DTPS identical; not a preset.
+Consumables, raid buffs, races, levels and reaction time untouched in every request.
 
-## Ranking (six-boss mean, own weight; seeds 1 and 2 mean for paladin and bear, seed 1 otherwise)
+## Ranking (six-boss mean, own weight)
 
 | weight | order | scores |
 |---|---|---|
-| Max threat (w 1/3) | Bear, Paladin, Warrior, Warden | 5267 / 5065 / 4823 / 3409 |
-| Balanced (w 1) | Paladin, Bear, Warrior, Warden | 4356 / 3841 / 3658 / 2156 |
-| Max survival (w 3) | Paladin, Bear, Warrior, Warden | 2745 / 2067 / 1893 / -283 |
+| Max threat (w 1/3) | Bear, Paladin, Warrior, Warden | 5301 / 5224 / 4823 / 3409 |
+| Balanced (w 1) | Paladin, Bear, Warrior, Warden | 4491 / 3835 / 3658 / 2156 |
+| Max survival (w 3) | Paladin, Bear, Warrior, Warden | 2787 / 2075 / 1893 / -283 |
 
-Pass 44: Bear, Warrior, Paladin, Warden at every weight (5663 / 4823 / 4060 / 3409, 4082 / 3658 / 3290 / 2156,
-2086 / 1893 / 1659 / -283).
+Paladin and bear: pass 46, 1,000 iterations, seed 1 (bear Max survival pass 45). Pass 45: 5267 / 5065 / 4823 / 3409,
+4356 / 3841 / 3658 / 2156, 2745 / 2067 / 1893 / -283. Order unchanged; the bear's Max threat lead fell from 4% to 1.5%.
 
-Balanced TPS: bear 2601, paladin 2267, warrior 2193, Warden 1673. Healing needed: paladin 276, warrior 389, bear 589, Warden 598.
+Balanced TPS: bear 2600, paladin 2479, warrior 2193, Warden 1673. Healing needed: warrior 389, paladin 387, bear 585,
+Warden 598 (the paladin's Balanced now takes Max threat's SoR build, so its healing needed rose 276 -> 387).
 
-## Spread and explanations (step 2)
+## Spread (step 2)
 
-- Paladin leads Balanced by 13% over the bear, 19% over the warrior; Max survival by 33% over the bear, 45% over the
-  warrior. Cause: Blizzard's Dec 7 paladin tuning (sourced, t/2438971), mostly Righteous Fury's threat (TPS 1862 -> 2267)
-  and the extra mitigation (DTPS 420 -> 384). Taken as real. The 0.82 "approximately 18%" is a Need to Verify item
-  (tank_mechanics). The Anniversary logs show no paladin main tank on any boss; they predate this tuning, so they
-  neither confirm nor contradict it. Finding -20261104-2 (paladin takes far less damage) widened.
-- Bear: lost its Lacerate threat edge (TPS -7%), still first at Max threat; the bear's survival talents nearly offset at w 3.
-- Warden: unchanged, last everywhere (standards 40, real class gap).
+- Paladin leads Balanced by 17% over the bear, 23% over the warrior; Max survival by 34% over the bear, 47% over the
+  warrior. Cause unchanged from pass 45: Blizzard's Dec 7 tuning (Righteous Fury 80% threat, Improved Righteous Fury
+  12%, Seal of Fury absorbing the whole hit), sourced, taken as real; the re-tune added +159 / +117 / +25. Finding
+  -20261104-2 (paladin damage taken) stands. The Anniversary logs (no paladin main tank on any boss file) predate the
+  tuning, so they neither confirm nor contradict it.
+- Bear: second at Balanced and Max survival, first at Max threat by 77 (1.5%).
+- Warden: last everywhere (standards 40, real class gap).
 
 ## Each preset at its own weight (step 3)
 
 | spec | w 1/3: MT / Bal / MS build | w 1 | w 3 |
 |---|---|---|---|
-| bear (seed 1) | **5263** / 4952 / 3365 | 3816 / **3836** / 3042 | -525 / 489 / **2075** |
-| paladin (seed 1) | **5072** / 4868 / 3979 | **4481** / 4364 / 3673 | 2705 / **2852** / 2755 |
-| warrior | **4823** / 4422 / 3313 | 3599 / **3658** / 2958 | -72 / 1365 / **1893** |
-| Warden | **3409** / 3257 / 2822 | 2069 / **2156** / 2046 | -1953 / -1146 / **-283** |
+| paladin | **5224** (MT = Bal) / 4101 | **4491** (MT = Bal) / 3773 | 2291 (MT = Bal) / **2787** |
+| paladin, Balanced on Seal of Fury | 5065 | 4475 | 2706 |
+| bear | **5301** / 4942 | 3747 / **3835** | -914 / 512 / **2075** (pass 45) |
+| warrior, Warden | as pass 45, each wins its weight | | |
 
-- Bear: Balanced now wins w 1 on both seeds (+20 / +22): -20261125-1 resolved by 6fe526031.
-- Paladin: Max threat build beats Balanced at w 1 (+116 / +114; -20261126-3 widened), and the Balanced build now beats
-  Max survival at w 3 (+97 / +87, both seeds): new -20261205-1. The paladin presets need a re-search under the Dec 7 rules.
+- Paladin Max survival now wins w 3 by 81 over the best other build: -20261205-1 resolved (1756f280c).
+- Paladin Balanced is Max threat's build, so -20261126-3 is resolved by construction, but the paladin now ships two
+  presets that are one build (new -20261205-2). Its Seal of Righteousness wins w 1 by +15.5 here (worker: +27 / +24
+  paired 10k), all of it Vaelastrasz (+241); Seal of Fury wins Broodlord, Chromaggus, Golemagg and Onyxia (-9 to -76).
+- Bear: each preset wins its weight (Max threat's new WF timing keeps Balanced ahead at w 1, +88).
 
 ## Findings
 
-- New: tank_fairness-20261205-1 (medium) paladin Balanced build beats its Max survival build at w 3.
-- Resolved: -20261125-1 (bear Balanced vs Max threat at w 1).
-- Updated: -20261126-3 (wider), -20261104-2 (wider), -20261105-1 (not fixed; decides no place).
-- Still open, unchanged: -20261126-2 (price coverage), -20261124-1 (Stoneform), -20261104-5 (legacy request).
+- New: tank_fairness-20261205-2 (low) paladin Balanced = Max threat byte for byte; its seal rests on Vaelastrasz alone.
+- Resolved: -20261205-1 (paladin Balanced beat Max survival at w 3), -20261126-3 (paladin Max threat beat Balanced at w 1).
+- Updated: -20261105-1 (potion action still absent after the re-tune; decides no place).
+- Still open, unchanged: -20261126-2 (price coverage), -20261124-1 (Stoneform), -20261104-2 (paladin damage taken,
+  user calls), -20261104-5 (legacy request).
 
-Baseline `ref/tank_fairness/summary.tsv` replaced with this pass's seed 1 rows.
+Baseline `ref/tank_fairness/summary.tsv`: paladin and bear Max threat / Balanced and paladin Max survival rows replaced
+with this pass's (1,000 iterations, seed 1); the others stay pass 45's (3,000, seed 1).

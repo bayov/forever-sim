@@ -2,25 +2,13 @@
 
 ## Open
 
-### tank_fairness-20261205-1: After the Dec 7 paladin tuning the paladin's Balanced build beats its Max survival build at the Max survival weight
-- severity: medium (+97 / +87 at w 3, 3.4%; the paladin leads Max survival either way)
-- affects: Protection paladin Max survival preset (tools/tankbench/req/paladin_protection_max_survival.json, its UI preset and the DPS Report Tanking row)
-- found: 2026-12-05, master dcd34ff4c
-- evidence: tankbench, six scoring bosses, 3,000 iterations, Max survival column: seed 1 Balanced build 2852.0 against Max survival 2754.7 (±12.7); seed 2 2821.7 against 2734.7. Before 5f986aae7 (Righteous Fury 80% threat, was 33%; Improved Righteous Fury 4/8/12%; Seal of Fury absorbs 100% of the hit; Seal / Judgement of Fury and Holy Shield damage x0.82) the Max survival build won w 3 (pass 44 baseline 1659 at its own weight). Now the Balanced build's TPS (2267 against 1832) pays more at w 3 than the Max survival build's lower DTPS (352 against 384) and healing needed (172 against 276). Builds differ in talents (05005-25300102413001531-5023 against 04-25300102513501531-5023), flask (Supreme Power against Titans) and gear. Reproduce: `bash tools/audit/tank_fairness/bench.sh <dir> 3000 <seed> tools/tankbench/req/paladin_protection_{balanced,max_survival}.json`, read the Max survival column.
-- proposed fix: paladin worker: re-search all three paladin presets (talents, flask, enchants, gear, APL) under the Dec 7 rules, paired at 10,000 on two seeds, together with -20261126-3 and the potion action (-20261105-1).
-- needs: worker fix
-
-### tank_fairness-20261126-3: The paladin's Max threat build now beats its Balanced build at the Balanced weight
-- severity: low (+31 at w 1, 1%; the paladin stays third at Balanced either way)
-- affects: Protection paladin Balanced preset (tools/tankbench/req/paladin_protection_balanced.json, its UI preset and the DPS Report Tanking row)
-- found: 2026-11-26, master f9fa79917
-- evidence: tankbench, six scoring bosses, 10,000 iterations, score at w 1: seed 1 Max threat build 2977.7 against Balanced 2948.0, seed 2 2971.7 against 2939.3 (3,000 iterations: 2981.8 / 2958.7 and 2960.0 / 2944.8). In pass 34 (phase0-tankheal 3e9748641) Balanced won its weight, 2952 against 2880. 3ae9da70a gave the Max threat preset Spirit of Zanza (was ROIDS): +12 at its own weight, about +90 at w 1. The builds differ in head, neck, shoulder, chest and wrist enchants, waist, hands, both rings' order and two talent points (05005-25300102413001531-5023 against 05005-25300100413201531-5023). Reproduce: `bash tools/audit/tank_fairness/bench.sh <dir> 10000 <seed> tools/tankbench/req/paladin_protection_{balanced,max_threat}.json`, read the Balanced column.
-- proposed fix: paladin worker: re-search the Balanced preset from the Max threat list and build (as b7b411a01 did for the bear), Spirit of Zanza kept, paired 10,000 on two seeds; take the Max threat build's slots where they win at w 1.
-- needs: worker fix
-- pass 40 (2026-12-02, master 1a6cd9c6e): narrower, now a tie. Max threat build 2834.2 against Balanced 2830.0 at w 1 (two-seed mean, 3,000 iterations). Both lost about 400 health to the one-elixir-per-stat rule (98574786e); the Balanced build also lost its Crusader's Wrath rolls off Templar's Bulwark (e90ebb4b8, EV-0144), -64 at w 1 (seed 1, 300 iterations). Keep open until the paladin re-search; the Crusader's Wrath pieces may no longer pay.
-- pass 41 (2026-12-03, master 39c0f8df0): wider again. After the Dec 1 hotfix (15 health a Stamina, 08ddfa19d) the Max threat build scores 3337.8 against Balanced 3283.6 at w 1 (two-seed mean, 3,000 iterations; seed 1 3343.5 / 3289.3, seed 2 3332.0 / 3277.8), +54 (1.7%). The re-search should re-weigh Stamina under the new health rule.
-- pass 43 (2026-12-04, master bebbff3ab): not fixed, slightly wider. After Touch of the Grave stopped rolling on Consecration's cast (a2fd6e654) the Max threat build scores 3346.6 against Balanced 3281.0 at w 1 (two-seed mean, 3,000 iterations; seed 1 3355.3 / 3289.7, seed 2 3337.8 / 3272.3), +66 (2.0%).
-- pass 45 (2026-12-05, master dcd34ff4c): wider after the Dec 7 paladin tuning (5f986aae7). Max threat build 4480.5 / 4461.0 against Balanced 4364.2 / 4346.7 at w 1 (seeds 1 / 2, 3,000 iterations), +115 (2.6%). Re-search with -20261205-1.
+### tank_fairness-20261205-2: Paladin Balanced is now the Max threat preset byte for byte; its seal rests on Vaelastrasz alone
+- severity: low (+15.5 at w 1, 0.3%, inside two errors at 1,000 iterations; the paladin leads Balanced by 17% either way, no place moves)
+- affects: Protection paladin Balanced preset (tools/tankbench/req/paladin_protection_balanced.json, level60_balanced.apl.json, its gear file, the UI default preset and the DPS Report Tanking row)
+- found: 2026-12-05, master 001cdfc3c
+- evidence: 1756f280c copied Max threat's whole request into Balanced (a JSON diff of the two requests is empty), so the spec ships two presets that are one build, which the pass doc reads as the weights not separating them. The build's Seal of Righteousness over Seal of Fury at w 1 is won on one boss: tankbench, 1,000 iterations, seed 1, Balanced column, Seal of Righteousness minus Seal of Fury (same request, 20293 -> 20423): Broodlord -42, Chromaggus -9, Golemagg -34, Magmadar +13, Onyxia -76, Vaelastrasz +241; mean 4490.5 ± 12.0 against 4475.0 ± 10.5. The worker's paired 10,000 on two seeds agrees (+27.2 ± 1.6 / +23.6 ± 1.5, "all of it Vaelastrasz, +236", docs/tank_paladin.md, Class tuning, December 7). Seal of Righteousness buys +101 to +113 SafeDPS on every boss but costs 57 to 87 more healing needed; only on Vaelastrasz (+157 SafeDPS, TPS +124 against +91 to +98 elsewhere; the hardest-hitting stint, DTPS about 700) does the threat outweigh it (why its TPS gain is larger is not isolated). Without Vaelastrasz the Balanced pick would be Seal of Fury (-30 mean on the other five). The worker also notes the Balanced gear list was searched under the old score. Reproduce: `sed 's/"spellId": 20293/"spellId": 20423/' tools/tankbench/req/paladin_protection_balanced.json > sof.json`, then `bash tools/audit/tank_fairness/bench.sh <dir> 1000 1 tools/tankbench/req/paladin_protection_balanced.json sof.json` (tankbench built with `-tags with_db`), read the Balanced column per boss.
+- proposed fix: either (a) keep it (the six-boss mean is the objective; Balanced may equal Max threat when threat pays that much) and note in docs/tank_paladin.md and the report that the paladin's Max threat and Balanced presets are one build; or (b) a Phase 0 gear re-search at w 1 under Seal of Fury and the Dec 7 rules (the worker's own open item), which may separate them. Whether one boss may decide a preset's seal is the same question as any per-boss outlier in the mean.
+- needs: user ruling (a or b)
 
 ### tank_fairness-20261126-2: Price coverage: many tank and healer picks have no gold price, so the gold line never tests them
 - severity: medium (the gold line, standards 43, is blind on 11 crafted picks (every shield tank list, the bear, resto shaman and holy paladin) and on 5 priced items the lists rank at or above their pick)
@@ -71,6 +59,7 @@
 - pass 33 (2026-11-25, master 85691655a): not fixed; requests unchanged. The paladin now leads Max survival without it (1874.5 against the warrior's 1617.0, seed 1) after the warrior threat batch 2f42f4a44, so it no longer decides a place; still the largest unequal term.
 - pass 34 (2026-11-26, master ab3fff7007): not fixed; requests unchanged, rows identical to pass 33.
 - pass 45 (2026-12-05, master dcd34ff4c): not fixed; all three paladin requests have no potion action. Decides no place (the paladin leads Balanced and Max survival after the Dec 7 tuning). Not re-measured.
+- pass 46 (2026-12-05, master 001cdfc3c): not fixed; the re-tuned paladin requests (1756f280c) still have no potion action. Decides no place. Not re-measured.
 
 ### tank_fairness-20261104-2: Paladin takes about half the warrior's damage at the same armor, avoidance and block share
 - severity: medium (sure of the numbers, not of the cause; the paladin leads Max survival on Onyxia and Ragnaros)
@@ -136,6 +125,28 @@
 - pass 33 (2026-11-25, master 85691655a): unchanged; the file is still present (-398 at Balanced on the bench).
 
 ## Resolved
+
+### tank_fairness-20261205-1: After the Dec 7 paladin tuning the paladin's Balanced build beats its Max survival build at the Max survival weight
+- severity: medium (+97 / +87 at w 3, 3.4%; the paladin leads Max survival either way)
+- affects: Protection paladin Max survival preset (tools/tankbench/req/paladin_protection_max_survival.json, its UI preset and the DPS Report Tanking row)
+- found: 2026-12-05, master dcd34ff4c
+- evidence: tankbench, six scoring bosses, 3,000 iterations, Max survival column: seed 1 Balanced build 2852.0 against Max survival 2754.7 (±12.7); seed 2 2821.7 against 2734.7. Before 5f986aae7 (Righteous Fury 80% threat, was 33%; Improved Righteous Fury 4/8/12%; Seal of Fury absorbs 100% of the hit; Seal / Judgement of Fury and Holy Shield damage x0.82) the Max survival build won w 3 (pass 44 baseline 1659 at its own weight). Now the Balanced build's TPS (2267 against 1832) pays more at w 3 than the Max survival build's lower DTPS (352 against 384) and healing needed (172 against 276). Builds differ in talents (05005-25300102413001531-5023 against 04-25300102513501531-5023), flask (Supreme Power against Titans) and gear. Reproduce: `bash tools/audit/tank_fairness/bench.sh <dir> 3000 <seed> tools/tankbench/req/paladin_protection_{balanced,max_survival}.json`, read the Max survival column.
+- proposed fix: paladin worker: re-search all three paladin presets (talents, flask, enchants, gear, APL) under the Dec 7 rules, paired at 10,000 on two seeds, together with -20261126-3 and the potion action (-20261105-1).
+- needs: worker fix
+- resolved: 2026-12-05, 1756f280c (Max survival took `05005-25300102413001531-5023`, the old Balanced talents, keeping Seal of Fury and its own gear). Pass 46 (master 001cdfc3c, 1,000 iterations, seed 1), w 3 column: Max survival 2786.5 ± 23.0 against Balanced (= Max threat build) 2291.0 and that build on Seal of Fury 2705.7; Max survival wins its weight by 81.
+
+### tank_fairness-20261126-3: The paladin's Max threat build now beats its Balanced build at the Balanced weight
+- severity: low (+31 at w 1, 1%; the paladin stays third at Balanced either way)
+- affects: Protection paladin Balanced preset (tools/tankbench/req/paladin_protection_balanced.json, its UI preset and the DPS Report Tanking row)
+- found: 2026-11-26, master f9fa79917
+- evidence: tankbench, six scoring bosses, 10,000 iterations, score at w 1: seed 1 Max threat build 2977.7 against Balanced 2948.0, seed 2 2971.7 against 2939.3 (3,000 iterations: 2981.8 / 2958.7 and 2960.0 / 2944.8). In pass 34 (phase0-tankheal 3e9748641) Balanced won its weight, 2952 against 2880. 3ae9da70a gave the Max threat preset Spirit of Zanza (was ROIDS): +12 at its own weight, about +90 at w 1. The builds differ in head, neck, shoulder, chest and wrist enchants, waist, hands, both rings' order and two talent points (05005-25300102413001531-5023 against 05005-25300100413201531-5023). Reproduce: `bash tools/audit/tank_fairness/bench.sh <dir> 10000 <seed> tools/tankbench/req/paladin_protection_{balanced,max_threat}.json`, read the Balanced column.
+- proposed fix: paladin worker: re-search the Balanced preset from the Max threat list and build (as b7b411a01 did for the bear), Spirit of Zanza kept, paired 10,000 on two seeds; take the Max threat build's slots where they win at w 1.
+- needs: worker fix
+- pass 40 (2026-12-02, master 1a6cd9c6e): narrower, now a tie. Max threat build 2834.2 against Balanced 2830.0 at w 1 (two-seed mean, 3,000 iterations). Both lost about 400 health to the one-elixir-per-stat rule (98574786e); the Balanced build also lost its Crusader's Wrath rolls off Templar's Bulwark (e90ebb4b8, EV-0144), -64 at w 1 (seed 1, 300 iterations). Keep open until the paladin re-search; the Crusader's Wrath pieces may no longer pay.
+- pass 41 (2026-12-03, master 39c0f8df0): wider again. After the Dec 1 hotfix (15 health a Stamina, 08ddfa19d) the Max threat build scores 3337.8 against Balanced 3283.6 at w 1 (two-seed mean, 3,000 iterations; seed 1 3343.5 / 3289.3, seed 2 3332.0 / 3277.8), +54 (1.7%). The re-search should re-weigh Stamina under the new health rule.
+- pass 43 (2026-12-04, master bebbff3ab): not fixed, slightly wider. After Touch of the Grave stopped rolling on Consecration's cast (a2fd6e654) the Max threat build scores 3346.6 against Balanced 3281.0 at w 1 (two-seed mean, 3,000 iterations; seed 1 3355.3 / 3289.7, seed 2 3337.8 / 3272.3), +66 (2.0%).
+- pass 45 (2026-12-05, master dcd34ff4c): wider after the Dec 7 paladin tuning (5f986aae7). Max threat build 4480.5 / 4461.0 against Balanced 4364.2 / 4346.7 at w 1 (seeds 1 / 2, 3,000 iterations), +115 (2.6%). Re-search with -20261205-1.
+- resolved: 2026-12-05, 1756f280c (Balanced's request and gear file are now the Max threat build byte for byte, so it can no longer lose w 1 to it). The two presets being one build is new finding -20261205-2.
 
 ### tank_fairness-20261125-1: The bear's Balanced preset no longer beats its Max threat preset at the Balanced weight
 - severity: low (1% or less, a tie within two sigma; the bear leads Balanced either way)
