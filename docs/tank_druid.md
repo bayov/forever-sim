@@ -387,6 +387,47 @@ Six-boss means at the own weight, 10,000, seed 1 (`rotopt -eval -apl`): Max thre
 TPS): Max threat 4,536 / 2,559 / 2,561 → 4,539 / 2,561 / 2,561; Balanced 3,334 / 2,309 / 2,371; Max survival 1,289 /
 1,763 / 1,794 → 1,329 / 1,775 / 1,817.
 
+## Re-tuned on the Dec 7 bear tuning (2026-12-05)
+
+Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7, in the sim since step 1 of that round: Maul threat x1.2,
+Lacerate's hit x1.5 and ticks x2.3 (were 10/3), Primal Bite x2.1 (was 3), Lacerate's hit 20% weapon damage a stack,
+Natural Reaction 2% dodge a point, Thick Hide 1/2/3 armor a point of Defense. Each preset was searched again the
+2026-11-25 way (knob search from the shipped knobs, then `-talent-search -require feralSwiftness`; candidates paired with
+`abtest`, taken only at 10,000 on seeds 1 and 2). Raw output: the session's scratch, not kept.
+
+- **Priorities hold.** Lacerate is still far the bear's best Rage (Max threat without it -2,660, keep-up only -1,046),
+  Primal Bite on cooldown is still worth +384 (Max threat) / +340 (Balanced) / +427 (Max survival), Lacerate's
+  keep-up above Primal Bite loses 384, and Maul stays the Rage dump: 15 to 30 Rage within 1 at Max threat and
+  Balanced (20 kept), Max survival's 40 holds (35 -0.3, 45 -44).
+- **Max threat**: Primal Bite and Lacerate timed to Windfury Totem (`wfGate=3`: 0.1 sec after a main hand swing and
+  clear of the next), Lacerate refreshed under 14 sec and no Barkskin: **+32.6 ± 4.1 / +15.0 ± 4.2** (10,000, seeds 1 /
+  2; `wfGate=3` alone +30.1 ± 7.7 at 3,000). With Lacerate's threat cut, the Windfury hits those GCDs gain count for more.
+- **Balanced** and **Max survival** kept every knob (Balanced's `wfGate=3` -69, Max survival's -172).
+- **Talents** kept at every weight. Natural Reaction and Thick Hide were maxed already, and worth more now: taking
+  3 points out of either costs 70 / 84 (Max threat), 184 / 201 (Balanced), 461 / 456 (Max survival).
+- **Race**: Night Elf stays first at Max threat and Balanced (about +250 over the other three). At Max survival the
+  Night Elf now ties the Tauren (paired, 10,000: +6.2 ± 11.2 / +22.6 ± 11.0 on seeds 1 / 2); the Tauren stays, as no
+  seed shows the Night Elf ahead by two errors on both.
+- **Maul's "was 1.75"**: the sim's x1 before Dec 7 was the audit's deliberate call (Assumptions that stay, call 3:
+  no client row states a Maul threat factor, wowsims/forever gives damage only, and Classic's 1.75 is a server table),
+  not a slip. The post says the live game had 1.75, so the bear made more Maul threat than the sim gave it before Dec 7;
+  from Dec 7 the sim takes the post's 1.2.
+- The template drops Demoralizing Roar's line at `roarRefresh=0` (as the Balanced and Max threat APLs ship it), so it
+  writes all three APLs byte for byte again.
+
+Tankbench, 1,000 iterations, seed 1, six-boss mean (own score / SafeDPS / healing needed / TPS), the report before the
+round against the re-tuned presets on the Dec 7 rules:
+
+| Preset | Before | After |
+|---|---|---|
+| Max threat | 5,658.8 / 3,212.7 / 819.8 / 2,989 | **5,300.5** / 3,038.7 / 825.8 / 2,812 (the old APL 5,259.5) |
+| Balanced | 4,058.7 / 2,935.7 / 635.7 / 2,809 | **3,834.7** / 2,747.8 / 584.7 / 2,600 |
+| Balanced, Tauren on the Horde set | 3,828.6 / 2,802.3 / 617.8 / 2,732 (Tauren row) | **3,591.5** / 2,622.3 / 576.7 / 2,528 |
+| Max survival | 2,038.7 / 1,903.2 / 225.5 / 1,872 | **2,082.2** / 1,752.8 / 184.7 / 1,705 |
+
+Lacerate's and Primal Bite's threat cuts take 150 to 190 SafeDPS off every preset; the dodge and armor cut the
+healing needed by 41 to 51 at Balanced and Max survival, which is why Max survival gains.
+
 ## Flask after the Natural flask cut (2026-11-12)
 
 Client 70862 halved the Natural flasks (30 Stamina, a 2% zone bonus), so each preset's flask was re-picked by its own objective (tank_fairness-20261111-1): the request against copies with each other flask, 3,000 iterations at seed 1, the winners at 10,000 on seeds 1 and 2 (`abtest`, paired, six-boss mean at the preset's weight). Max survival takes the Flask of the Titans: +115.9 ± 7.8 / +111.6 ± 7.6, -594.3 → **-478.3** (seed 1).

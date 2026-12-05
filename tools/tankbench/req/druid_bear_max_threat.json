@@ -153,36 +153,31 @@
                       "spellId": {
                         "spellId": 1238070
                       }
-                    }
-                  },
-                  "notes": "Primal Bite on cooldown."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1235827
-                      }
                     },
                     "condition": {
-                      "or": {
+                      "and": {
                         "vals": [
                           {
                             "cmp": {
                               "lhs": {
-                                "auraNumStacks": {
-                                  "auraId": {
-                                    "spellId": 1235827
+                                "math": {
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "MainHand"
+                                    }
                                   },
-                                  "sourceUnit": {
-                                    "type": "CurrentTarget"
+                                  "op": "OpSub",
+                                  "rhs": {
+                                    "autoTimeToNext": {
+                                      "autoType": "MainHand"
+                                    }
                                   }
                                 }
                               },
-                              "op": "OpLt",
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
-                                  "val": "5"
+                                  "val": "0.1s"
                                 }
                               }
                             }
@@ -190,16 +185,14 @@
                           {
                             "cmp": {
                               "lhs": {
-                                "dotRemainingTime": {
-                                  "spellId": {
-                                    "spellId": 1235827
-                                  }
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
                                 }
                               },
-                              "op": "OpLt",
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
-                                  "val": "4s"
+                                  "val": "0.1s"
                                 }
                               }
                             }
@@ -208,30 +201,7 @@
                       }
                     }
                   },
-                  "notes": "Lacerate to 5 stacks, and again before they drop (under 4 sec left)."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 22812
-                      }
-                    },
-                    "condition": {
-                      "cmp": {
-                        "lhs": {
-                          "currentTime": {}
-                        },
-                        "op": "OpGt",
-                        "rhs": {
-                          "const": {
-                            "val": "20s"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "notes": "Barkskin on cooldown from 20 sec in: 20% less Physical damage for 15 sec of each minute (on a timer: a scoring run reads no health)."
+                  "notes": "Primal Bite on cooldown. Main hand abilities stay 0.1 sec clear of the swings, so they and the swings can roll Windfury Totem."
                 },
                 {
                   "action": {
@@ -239,9 +209,160 @@
                       "spellId": {
                         "spellId": 1235827
                       }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "auraNumStacks": {
+                                        "auraId": {
+                                          "spellId": 1235827
+                                        },
+                                        "sourceUnit": {
+                                          "type": "CurrentTarget"
+                                        }
+                                      }
+                                    },
+                                    "op": "OpLt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "5"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "dotRemainingTime": {
+                                        "spellId": {
+                                          "spellId": 1235827
+                                        }
+                                      }
+                                    },
+                                    "op": "OpLt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "14s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "math": {
+                                        "lhs": {
+                                          "autoSwingTime": {
+                                            "autoType": "MainHand"
+                                          }
+                                        },
+                                        "op": "OpSub",
+                                        "rhs": {
+                                          "autoTimeToNext": {
+                                            "autoType": "MainHand"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.1s"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "autoTimeToNext": {
+                                        "autoType": "MainHand"
+                                      }
+                                    },
+                                    "op": "OpGe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.1s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
                     }
                   },
-                  "notes": "Lacerate as the filler: it refreshes the bleed and hits for 50% of weapon damage at 5 stacks."
+                  "notes": "Lacerate to 5 stacks, and again before they drop (under 14 sec left)."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1235827
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "math": {
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "MainHand"
+                                    }
+                                  },
+                                  "op": "OpSub",
+                                  "rhs": {
+                                    "autoTimeToNext": {
+                                      "autoType": "MainHand"
+                                    }
+                                  }
+                                }
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "0.1s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
+                                }
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "0.1s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Lacerate as the filler: it refreshes the bleed and hits for 100% of weapon damage at 5 stacks (20% a stack from Dec 7, Blizzard 2026-12-04 class tuning (t/2438971))."
                 },
                 {
                   "action": {

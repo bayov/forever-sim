@@ -39,15 +39,17 @@ cooldown, and Consecration while you have mana to spare. Templar's Bulwark on co
 Balanced's talents and rotation. Nothing we tried cut the healing needed by enough to be worth the threat it costs.
 
 ## druid__bear_max_threat
-Balanced, but Maul from 20 Rage instead of 30. It plays and scores almost the same as Balanced.
+Balanced without Frenzied Regeneration or Barkskin, Enrage under 80 Rage, and Primal Bite and Lacerate timed
+just after a main hand swing and clear of the next one, so they can roll Windfury Totem.
 
 ## druid__bear_balanced
-Lacerate to 5 stacks, Primal Bite on cooldown, Maul from 30 Rage, Demoralizing Roar kept up and Barkskin on cooldown.
-No Furor: shift into Bear Form just before the pull instead.
+Primal Bite on cooldown, Lacerate to 5 stacks and as the filler, Maul from 20 Rage, Barkskin on cooldown, Enrage under
+40 Rage and Frenzied Regeneration at 100 Rage. No Demoralizing Roar. No Furor: shift into Bear Form just before the pull.
 
 ## druid__bear_max_survival
-Balanced plus Frenzied Regeneration at 100 Rage, and Enrage a bit earlier before the pull so its armor loss ends
-sooner. A little less threat for less healing needed.
+Lacerate kept at 5 stacks but not the filler, Maul from 40 Rage, Swipe as the filler at 80 Rage, Frenzied
+Regeneration at 80 Rage, Demoralizing Roar kept up and a Greater Stoneshield Potion on cooldown. Less threat for less
+healing needed.
 
 ## shaman__warden_max_threat
 Elemental Weapons in place of Shamanistic Focus, the attack power trinket and Mana Spring Totem. A bit more threat,
@@ -97,7 +99,8 @@ wrong in game, bears make a lot less threat than shown here.
 Furor's Rage is wasted when you shift into Bear Form before the pull, so none of the setups take it.
 
 ## druid__bear_max_threat, druid__bear_balanced: Max threat and Balanced
-These two are the same setup in practice: they only differ in when Maul is queued.
+These two share their talents, Lacerate filler and Maul at 20 Rage. Max threat drops Frenzied Regeneration and
+Barkskin and times its attacks to Windfury Totem.
 
 ## Shaman: Earth Shock threat
 Earth Shock counts as twice its damage in threat, as in Classic. Forever's tooltip only says it causes "a high amount

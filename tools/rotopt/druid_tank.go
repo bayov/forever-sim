@@ -34,7 +34,8 @@ var (
 
 func (druidTank) Knobs() []Knob {
 	return []Knob{
-		// Demoralizing Roar again once it has less than roarRefresh seconds left on the boss.
+		// Demoralizing Roar again once it has less than roarRefresh seconds left on the boss, 0 never
+		// (no line at all, as Balanced and Max threat ship it since tank_rotations-20261125-1).
 		{Name: "roarRefresh", Default: 3, Min: 0, Max: 9, Step: 1},
 		// Demoralizing Roar's line just below Lacerate's keep-up line, 0/1 (0: ahead of the attacks,
 		// where it takes the pull's first GCD and Rage; tank_rotations-20261104-1).
@@ -120,7 +121,10 @@ func (druidTank) Build(k Knobs) *proto.APLRotation {
 	}
 	roar := cast(bearDemoRoar, lt(targetAuraRemainingTime(bearDemoRoar), seconds(k["roarRefresh"])),
 		"Demoralizing Roar kept up on the boss: the tank applies its own (the bench drops the raid's Roar and Shout).")
-	if k["roarAfterLacerate"] == 0 {
+	if k["roarRefresh"] == 0 {
+		roar = nil
+	}
+	if roar != nil && k["roarAfterLacerate"] == 0 {
 		items = append(items, roar)
 	}
 
@@ -135,14 +139,14 @@ func (druidTank) Build(k Knobs) *proto.APLRotation {
 	if k["lacerate"] >= 1 && k["lacerateFirst"] == 0 {
 		items = append(items, keepLacerate)
 	}
-	if k["roarAfterLacerate"] == 1 {
+	if roar != nil && k["roarAfterLacerate"] == 1 {
 		items = append(items, roar)
 	}
 	if k["barkskin"] == 2 {
 		items = append(items, barkskin)
 	}
 	if k["lacerate"] == 2 {
-		items = append(items, cast(bearLacerate, gate, "Lacerate as the filler: it refreshes the bleed and hits for 50% of weapon damage at 5 stacks."))
+		items = append(items, cast(bearLacerate, gate, "Lacerate as the filler: it refreshes the bleed and hits for 100% of weapon damage at 5 stacks (20% a stack from Dec 7, Blizzard 2026-12-04 class tuning (t/2438971))."))
 	}
 	if k["swipeRage"] > 0 {
 		items = append(items, cast(bearSwipe, withGate(ge(currentRage(), num(k["swipeRage"])), gate), fmt.Sprintf("Swipe as the filler at %.0f Rage or more.", k["swipeRage"])))

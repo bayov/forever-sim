@@ -86,16 +86,15 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 //                                 APL Presets
 ///////////////////////////////////////////////////////////////////////////
 
-// The three presets' rotations (tools/rotopt -template druid_tank, each searched at its weight; round 3 on the
-// unmultiplied mana-gain threat moved only Max threat's Enrage). All three put Primal Bite on cooldown, keep Lacerate at 5 stacks, keep Demoralizing Roar
-// up just below that line (refreshed under 3 sec), use Barkskin on its timer from 15 sec in, in the filler's
-// place, shift into Dire Bear Form 1.5 sec before the pull and Enrage in the fight. Balanced: Lacerate as the
-// filler, Maul at 20 Rage, Enrage under 40 Rage and Frenzied Regeneration at 100 Rage. Max threat: Balanced
-// without Frenzied Regeneration, with Enrage under 70 Rage and Barkskin from 20 sec in (re-tuned on the Windfury
-// Totem rule of 2026-11-12, docs/tank_druid.md). Max survival: Balanced with Lacerate kept up but not the filler,
-// Maul at 40 Rage, Frenzied Regeneration at 80 Rage and Swipe as the filler at 80 Rage (Windfury re-tune), so FR
-// fires every cooldown. No preset enrages before the pull any more
-// (each weight's best build enrages in the fight).
+// The three presets' rotations (tools/rotopt -template druid_tank, each searched at its weight; docs/tank_druid.md).
+// All three put Primal Bite on cooldown, keep Lacerate at 5 stacks, shift into Dire Bear Form 1.5 sec before the
+// pull and Enrage in the fight. Balanced: Lacerate as the filler, Maul at 20 Rage, Barkskin on its timer from 15 sec
+// in, Enrage under 40 Rage, Frenzied Regeneration at 100 Rage and no Demoralizing Roar. Max threat: Balanced without
+// Frenzied Regeneration or Barkskin, Enrage under 80 Rage, and Primal Bite and Lacerate 0.1 sec after a main hand
+// swing and clear of the next, so they roll Windfury Totem (re-tuned on the Dec 7 bear threat, Blizzard 2026-12-04
+// class tuning (t/2438971)). Max survival: Lacerate kept up (refreshed under 10 sec) but not the filler, Roar kept up,
+// Maul at 40 Rage, Frenzied Regeneration at 80 Rage, Swipe as the filler at 80 Rage and the Greater Stoneshield
+// Potion on cooldown.
 export const APLMaxThreat = PresetUtils.makePresetAPLRotation('Max threat', MaxThreatAPLJSON);
 export const APLBalanced = PresetUtils.makePresetAPLRotation('Balanced', BalancedAPLJSON);
 export const APLMaxSurvival = PresetUtils.makePresetAPLRotation('Max survival', MaxSurvivalAPLJSON);
