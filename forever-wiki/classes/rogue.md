@@ -78,6 +78,21 @@ Blizzard's class tuning of 2026-12-04 (t/2438971, Kaivax), live Monday Dec 7, is
 - Death Mark: the cap on stored damage x1.5, on the whole cap.
 What the post leaves open is in notes.md, Need to Verify, Rogue.
 
+The builds were re-tuned for it on 2026-12-05 (rotopt knob search at 120 / 180 / 300 sec combined, each kept change
+confirmed at 20000 iterations; talent moves into Aggression, Vile Poisons, Improved Poisons and Serrated Blades; every
+poison pair; the weapon lists re-ranked):
+- Subtlety: Garrote instead of Ambush out of Vanish and Shadowmeld when Garrote isn't ticking (the new vanishGarrote
+  knob, +20), Rupture at 3+ points (was 1+), Slice and Dice first at 4+ points, Hemorrhage and Eviscerate in the last
+  0.25 sec before a main hand swing, Instant Poison on the main hand.
+- Seal Fate Daggers: no Vanish, Eviscerate at 3+ points, Thistle Tea at 20 Energy, Instant Poison on the main hand,
+  Alcor's Sunrazor for Glacial Blade in the main hand.
+- Seal Fate Swords: Instant Poison on the main hand, Felstriker for Distracting Dagger in the off hand.
+- Mutilate: no Vanish. Combat Daggers: Aggression 3/3 (a point from Weapon Expertise). Combat Swords: unchanged.
+- A Combat / Subtlety Hemorrhage dagger build (Hemorrhage as the builder) sims 842 against Combat Daggers' 897: no new build.
+At 180 sec (20000 iterations), before the tuning -> after the re-tune: Subtlety 794.9 -> 1026.3 (Night Elf), Seal Fate
+Swords 875.3 -> 989.2, Mutilate 817.2 -> 957.0, Seal Fate Daggers 846.7 -> 950.3, Combat Swords 858.0 -> 945.1, Combat
+Daggers 845.2 -> 899.6, each Undead but Subtlety; every preset race still leads its race sweep.
+
 The Level 60 builds after the round (180 sec, 20000 iterations): Combat Swords 963.5 (the class default until 2026-11-12, when Combat Daggers, the best at 180 sec in the deployed report, took it back by the user's ruling, and Combat Swords again later that day, once Windfury Totem rolled on Sinister Strike: 946.4 against 936.3 at 180 sec, standards 17), Seal Fate Swords 957.0, Combat Daggers 946.7, Seal Fate Daggers 920.7, Subtlety 881.7 (Death Mark and Boot Knife, Night Elf) and Mutilate 866.1, each Undead but Subtlety; before it 731.8 to 789.6. Every build takes Shank on cooldown at 75 Energy or less. The talents, searches and races are in `orchestration/round_70753/rogue.md`.
 
 ## Spellbook changes (trainer abilities)

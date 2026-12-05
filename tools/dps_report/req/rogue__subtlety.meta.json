@@ -16,14 +16,14 @@
   "apl": "level60_subtlety",
   "published": {
     "dps": 794.9,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 \u00b1 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 794.9,
-    "stderr": 0.19,
+    "dps": 1026.3,
+    "stderr": 0.24,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request (180 \u00b1 20 s, 20,000 iterations, seed 1, DASH_SPLITS=4), 2026-12-05, after the Blizzard 2026-12-04 class tuning (live Dec 7) and the rogue re-tune"
   },
   "summary": "Deep Subtlety with Death Mark and Boot Knife, Hemorrhage as the builder, on daggers.",
   "keyTalents": [
@@ -37,16 +37,16 @@
     "Blood Splatter"
   ],
   "rotation": [
-    "Ambush first when stealthed (after Vanish)",
-    "Slice and Dice at 1+ combo points when it's down. Refresh it at 5 when it's about to drop",
+    "Garrote first when stealthed (after Vanish or Shadowmeld) and it's not ticking, else Ambush",
+    "Slice and Dice at 4+ combo points when it's down. Refresh it at 5 when it's about to drop",
     "Thistle Tea at 10 energy or less",
-    "Rupture at any combo points when it's not up (Blood Splatter, and Death Mark stores it twice)",
+    "Rupture at 3+ combo points when it's not up (Blood Splatter, and Death Mark stores it twice)",
     "Premeditation at 3 combo points or fewer (no Stealth needed)",
     "Death Mark at 5 combo points on cooldown, when its 6 s store can still go off",
-    "Eviscerate at 5 combo points",
-    "Vanish into Ambush at 3 combo points or fewer, after pooling energy. A Night Elf uses Shadowmeld the same way. Preparation resets Vanish and Premeditation",
+    "Eviscerate at 5 combo points, in the last 0.25 s before a main hand swing (or at 90+ energy)",
+    "Vanish at 3 combo points or fewer, after pooling energy. A Night Elf uses Shadowmeld the same way, into Garrote when it's not ticking. Preparation resets Vanish and Premeditation",
     "Shank on cooldown at 75 energy or less (25 Energy back; with Venom it keeps the poisons' buff up)",
-    "Hemorrhage as filler whenever it's affordable"
+    "Hemorrhage as filler at 40+ energy, in the last 0.25 s before a main hand swing (or at 80+ energy)"
   ],
   "consumes": [
     "Flask of Natural Precision",
@@ -60,7 +60,7 @@
     "Thistle Tea",
     "Goblin Sapper Charge",
     "Goblin Land Mine",
-    "Deadly Poison (main hand) and Instant Poison (off hand), each beside a Dense Sharpening Stone"
+    "Instant Poison (main hand) and Deadly Poison (off hand), each beside a Dense Sharpening Stone"
   ],
   "caveats": [
     "Round 70753: the November 2 notes' rogue rework isn't in client 70753, so Shank, the new talents and the re-ranked ones take the notes' values (standards 37). Shank's damage details are assumed (notes.md, Rogue).",
