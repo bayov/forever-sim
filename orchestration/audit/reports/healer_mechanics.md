@@ -1,51 +1,44 @@
-# Healer mechanics, pass 43
+# Healer mechanics, pass 44
 
-- Master: dcd34ff4c7 (from b15ab7057c). Run: 2026-12-05T09:30:00Z. Result: quiet (no new findings).
-- Client: 1.60.1.71309 (wago latest, unchanged since pass 42).
-- Blizzard: the class tuning post t/2438971 (December 4, live December 7), kept in
-  `orchestration/round_notes_2026-11-11/class_tuning_1205_post.txt`. Healer lines: Holy Shock base healing +20%, Oath of
-  Light's benefits about +50%. Other lines that touch a healer class reach no heal: Shadow Weaving, Improved Mind Flay
-  (Shadow), Maelstrom Weapon spell hit and Lightning Bolt damage, Call of Thunder cost on Lightning Bolt / Chain Lightning,
-  Lightning Mastery 2 min, bear and Protection paladin lines. All server side, not in 71309.
-- update_ledger.md: rows PAL-HF-17 and PAL-HF-18 (landed), plus the other Dec 7 lines (none healing).
+- Master: 001cdfc3c (from dcd34ff4c7). Run: 2026-12-05. Result: quiet (no new findings). Forced after the class
+  tuning round for Blizzard's "Class Tuning Incoming - December 4, 7" (t/2438971).
+- Client: 1.60.1.71309 (wago latest, unchanged since pass 42). Blizzard: no post after t/2438971 to read.
+- update_ledger.md: no new healer rows since pass 43 (PAL-HF-17/18 landed then).
 
-## What changed (watched files)
+## What changed (watched files, dcd34ff4c..001cdfc3c)
 
 | File | Change | Healer effect |
 |---|---|---|
-| sim/paladin/holy_shock.go | `HolyShockHealBaseMultiplier` 1.2 on the heal rank's low/high under Forever | Holy Shock heal (all ranks) |
-| sim/paladin/holy_talents.go | `OathOfLightForeverMultiplier` 1.5 on the Oath's per-level values (600 / 172.5 / 345 at 60) | Oath of Light |
-| sim/shaman/talents.go | Maelstrom Weapon spell hit + LB damage a stack; Call of Thunder halves LB/CL cost (SpellCode match, Chain Heal untouched); Lightning Mastery 2 min | none (no heal) |
-| sim/shaman/item_sets_pve.go | Elemental T1 5P: Lightning Mastery -30 s | none |
-| sim/priest/talents.go | Shadow Weaving 3%, Improved Mind Flay 18/25% | none (Shadow only) |
-| sim/druid/talents.go, bear*.go | Natural Reaction, Thick Hide, Lacerate, Maul, Primal Bite | none (bear) |
-| sim/paladin/holy_shield.go, righteous_fury.go, seal_of_fury.go | Protection tuning | none |
+| `ui/holy_paladin/apls/tank_healer.apl.json`, `tools/healbench/req/paladin_holy.json` | Holy Shock gate 50% -> 35%, main-heal gates 0.7x -> 0.8x | rotation only (healer_rotations) |
+| `sim/paladin/protection/tank_test.go` | Protection test expectations | none |
+| hunter, elemental results and tests | DPS | none |
 
-TestDisc / TestHoly results: `final_stats` 100 -> 90 only (Trueshot Aura 100 -> 90 RAP in the raid buffs), no heal change.
+No file under `sim/core`, `sim/paladin` (but the Protection test), `sim/priest`, `sim/shaman` or `sim/druid` code changed.
 
-## Holy paladin
+## Holy paladin (re-checked on this master)
 
 | Spell / talent | Source | Sim | Verdict | Tier |
 |---|---|---|---|---|
-| Holy Shock heal 1-4 base | Blizzard 12-04: "base healing value before modifiers +20%" | x1.2 on the rank's low/high only; not on the Oath bonus, healing power part or the damage spell | match (reading reasonable: "base" excludes the Oath's added heal and the coefficient) | 1 (notes) |
-| Holy Shock damage | untouched by the line | 334-362 at rank 4 kept (`TestHolyShockHealDec7`) | match | 1 |
-| Oath of Light bonus | Blizzard 12-04: "about +50%" | x1.5 on 6.667 / 1.917 / 3.833 a level: 600 / 172.5 / 345 at 60 | match within "approximately"; exact server values unknown (notes.md Need to Verify) | 1 (notes) |
-| Oath duration | Nov 25 hotfix 60 min | 60 min under Forever | match (unchanged) | 1 |
+| Holy Shock heal 1-4 base | Blizzard 12-04: base healing +20% | `HolyShockHealBaseMultiplier = 1.2` (holy_shock.go:102) on the rank's low/high only | match (pass 43 verdict stands) | 1 (notes) |
+| Oath of Light bonus | Blizzard 12-04: about +50% | `OathOfLightForeverMultiplier = 1.5` (holy_talents.go:179): 600 / 172.5 / 345 at 60 | match within "approximately" | 1 (notes) |
 
-Tests: `TestHolyShockHealDec7` (sim/paladin/holy/healing_more_test.go) pins 368.8-399.2 and the unchanged damage;
-`TestOathOfLight` (healing_test.go) pins 600 / 172.5 / 345; downranked Oath shares updated (450, 94.875, 600).
-Both fail if the multipliers break.
+`go test -tags=with_db ./sim/paladin/holy/`: ok (`TestHolyShockHealDec7`, `TestOathOfLight` pin both).
+
+## Priest: Shadow-only lines can't reach healing
+
+| Line | Sim | Reaches a heal? |
+|---|---|---|
+| Shadow Weaving 3% a stack (talents.go:298-340) | an enemy aura; the multiplier is added to the priest's attack tables against enemy targets through `DamageDoneByCasterMultiplier`, and only for `SpellSchoolShadow` | no: that hook is applied in `TargetDamageMultiplier` (spell_result.go:837/876), the damage path; `calcHealingInternal` (spell_result.go:688) uses only `CasterHealingMultiplier`. Stacks are added only by Mind Blast, SW:P, SW:D and Devouring Plague |
+| Improved Mind Flay 18/25% compounding (talents.go:210-218) | called only from `mind_flay.go:80`, per Mind Flay tick | no |
+| Talents in the healer requests | `priest_holy`/`priest_holy_raid` 00500503113-x (no Shadow tree), `priest_discipline` 005005031330011531-0350510303 (no Shadow tree) | no points in either talent |
+
+Verdict: no leak (code read, tier n/a). No priest healer preset can take Holy Shock; the check covers the Disc and Holy
+lines the healbench runs.
 
 ## Engine
 
-No engine file changed in range (sim/core untouched except buffs/debuffs for Trueshot Aura and Hunter's Mark).
-
-## Tests run
-
-`go test -tags=with_db ./sim/paladin/holy/ ./sim/priest/healing/ ./sim/shaman/enhancement/ ./sim/druid/...`:
-all ok (holy, healing, enhancement, druid, balance, feral, tank). Without `-tags=with_db` the holy and
-enhancement packages panic on missing items (272436, 6975): the tag is required, not a fault.
+No engine file changed in range.
 
 ## Open
 
-- Finding -10 (untested mechanics) stays open; this round's two healer changes did land with tests.
+- Finding -10 (untested mechanics) stays open; nothing in this range adds or removes a heal test.

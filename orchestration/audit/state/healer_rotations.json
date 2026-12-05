@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T13:11:58Z",
- "pass": 38,
+ "last_pass_at": "2026-12-05T19:35:52Z",
+ "pass": 39,
  "result": "quiet",
- "note": "14 of 63 rows moved, all Holy paladin, by the Dec 4 tuning (Holy Shock +20%, Oath of Light +50%; 00e0ab66f): tank +0.02 to +0.08. Holy Shock gate 70%/90% both lose. Ref re-based.",
+ "note": "Pass 39, master 001cdfc3c: only the 7 tank paladin rows moved, by its re-tune (86a5026eb: Holy Shock <35%, main gates 0.8x): mean 1.282 -> 1.298, EHPS 600 -> 607; raid 1.681 / 243.7 unchanged. Holy Shock 25/30% and gates 0.85/0.9x all within 0.003 at 4,000 it. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
  "checked_at": "2026-12-05T13:15:11Z"

@@ -1,51 +1,54 @@
-# healer_rotations: pass 38, master dcd34ff4c (2026-12-05)
+# healer_rotations: pass 39, master 001cdfc3c (2026-12-05)
 
-Since b15ab7057, the watched changes (11 files; the Dec 4 Blizzard class tuning, live Dec 7, t/2438971):
-- `sim/paladin/holy_shock.go`, `holy_talents.go` (00e0ab66f): Holy Shock's base heal x1.2 and Oath of Light's
-  per-level bonus x1.5 under Forever (600 Holy Light / 172.5 Flash of Light / 345 Holy Shock at 60).
-- `sim/paladin/holy_shield.go`, `righteous_fury.go`, `seal_of_fury.go` (5f986aae7): Protection only.
-- `sim/druid/bear*.go`, `talents.go` (6fe526031): bear tuning (Natural Reaction, Thick Hide defense); no heal path.
-- `sim/priest/talents.go` (22419e204): Shadow Weaving, Improved Mind Flay; no heal path.
-- `sim/shaman/talents.go`, `item_sets_pve.go` (6fa538cb2): Maelstrom Weapon, Call of Thunder, Lightning Mastery,
-  Elemental T1 5P; no heal path.
-- Also on master: mage T1 5P and talents (0b5449ddb); the Frost mage filler's raid rows did not move, so they
-  don't reach it.
-No healer APL, healbench request, encounter file or healbench main.go changed.
+Result: quiet. Forced pass after the Holy paladin re-tune for Blizzard's December 4/7 class tuning (t/2438971).
 
-## Baseline
-`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, 63 rows: 49 byte-identical, 14 moved, all
-Holy paladin (cause: 00e0ab66f by elimination, the only change on a paladin heal path; not bisected). Ref
-`ref/healer_bench/summary.tsv` rewritten on dcd34ff4c.
+## What changed since dcd34ff4c (watched paths)
 
-| row | carry ref -> now | mana left | oom_at | tank / other deaths |
-|---|---|---|---|---|
-| paladin_holy golemagg | 1.870 -> 1.953 | 4823 -> 4954 | (408) -> (481) | 0 / 0 |
-| paladin_holy magmadar | 2.000 -> 2.073 | 4988 -> 5022 | | 0 / 0 |
-| paladin_holy chromaggus | 0.879 -> 0.931 | 673 -> 913 | (124) -> (136) | 29.9 -> 9.4% / 24.7 -> 6.3% |
-| paladin_holy onyxia | 1.400 -> 1.448 | | | 0 / 0 |
-| paladin_holy ragnaros | 0.615 -> 0.642 | 3126 -> 2919 | | 92.3 -> 85.8% / 87.0 -> 78.6% |
-| paladin_holy broodlord | 0.996 -> 1.017 | | | 2.2 -> 1.1% / 1.9 -> 1.0% |
-| paladin_holy vaelastrasz | 0.895 -> 0.912 | | | 12.7 -> 9.5% / 3.6 -> 1.8% |
-| paladin_holy_raid ragnaros | 1.585 -> 1.608 | | | 0 / 0 |
-| paladin_holy_raid (other 6) | within 0.013 | | | unchanged |
+- `ui/holy_paladin/apls/tank_healer.apl.json` and `tools/healbench/req/paladin_holy.json` (86a5026eb): Holy Shock at
+  whoever is under 35% health (was 50%); the four main-heal gates (Holy Light / Flash of Light against expected
+  healing) at 0.8x (was 0.7x). The request's rotation is byte-identical to the UI APL. The Flash of Light line's own
+  35% gate is unchanged (it already was 35%).
+- No heal, talent or engine code under `sim/` changed (only `sim/paladin/protection/tank_test.go`, hunter and
+  elemental results). No boss file or `tools/healbench/main.go` change. Raid paladin request unchanged.
 
-A Blizzard-settled buff that raises carry with no rotation change: no finding. Paladin tank Chromaggus other
-deaths drop to 6.3% (still over the 5% floor, down from 24.7%).
+## Baseline (63 rows, 1,000 iterations, seed 101, `-carry`, each boss at its own length)
 
-## Rotation lines tried (paired, 1,000 it, default seed, own boss lengths)
-Holy Shock is the line the tuning touched; its gate is "whoever is under 50% health".
+Only the 7 tank paladin rows moved; the other 56 are byte-identical to the previous `ref/healer_bench/summary.tsv`.
+New baseline written there.
 
-| variant | paladin_holy tank (onyx/brood/chrom/golem/mag/rag/vael) | paladin_holy_raid |
+| Boss | carry old -> new | EHPS | overheal | mana left | tank died |
+|---|---|---|---|---|---|
+| Onyxia | 1.448 -> 1.461 | 525 -> 522 | 27.2 -> 25.6% | 5006 -> 5033 | 0.0% |
+| Broodlord | 1.017 -> 1.042 | 578 -> 579 | 22.3 -> 21.4% | 4673 -> 4714 | 1.1 -> 0.4% |
+| Chromaggus | 0.931 -> 0.944 | 701 -> 700 | 18.3 -> 17.5% | 913 -> 1055 | 9.4 -> 10.5% |
+| Golemagg | 1.953 -> 1.984 | 445 -> 449 | 25.0 -> 21.0% | 4954 -> 5009 | 0.0% |
+| Magmadar | 2.073 -> 2.097 | 411 -> 410 | 27.1 -> 24.5% | 5022 -> 5042 | 0.0% |
+| Ragnaros | 0.642 -> 0.633 | 612 -> 633 | 16.1 -> 15.3% | 2919 -> 2871 | 85.8 -> 83.0% |
+| Vaelastrasz | 0.912 -> 0.922 | 929 -> 958 | 21.0 -> 19.0% | 4832 -> 4793 | 9.5 -> 7.5% |
+| Mean | 1.282 -> 1.298 | 600 -> 607 | | | |
+
+Raid paladin mean 1.681, EHPS 243.7, unchanged. The page's `heal_builds.json` (a1409d3ca) carries 1.2976 / 607.29 and
+1.6811 / 243.71, matching this bench.
+
+## Changes tried (tank paladin, tank role, 7 boss files, seed 101)
+
+1,000 iterations, mean carry: shipped 1.298; Holy Shock gate 30% 1.304, 40% 1.289, 50% (old) 1.283; main gates 0.75x
+1.290, 0.85x 1.302. Settled at 4,000 iterations (delta vs shipped 1.299, per boss Ony/Brood/Chrom/Golem/Mag/Rag/Vael):
+
+| Variant | mean | per boss |
 |---|---|---|
-| now (50%) | 1.448 / 1.017 / 0.931 / 1.953 / 2.073 / 0.642 / 0.912 | 1.244 / 1.139 / 1.426 / 3.097 / 2.038 / 1.608 / 1.216 |
-| under 70% | 1.470 / 0.965 / 0.923 / 1.916 / 2.058 / 0.622 / 0.893 | 1.185 / 1.094 / 1.423 / 3.076 / 2.047 / 1.577 / 1.223 |
-| under 90% | 1.423 / 0.984 / 0.920 / 1.917 / 2.062 / 0.625 / 0.920 | 1.205 / 1.075 / 1.424 / 3.066 / 2.075 / 1.543 / 1.217 |
+| Holy Shock < 25% | 1.297 | +.002 .000 .000 +.004 -.014 -.008 -.002 |
+| Holy Shock < 30% | 1.299 | .000 -.001 -.001 +.013 -.006 -.007 +.001 |
+| gates 0.85x | 1.301 | +.007 +.006 +.006 -.006 -.006 -.003 +.009 |
+| gates 0.9x | 1.299 | -.005 +.003 +.009 -.009 +.003 -.008 +.008 |
+| Holy Shock < 30% + gates 0.85x | 1.302 | +.009 +.005 +.007 +.007 -.007 -.004 +.005 |
 
-Both lose on most bosses in both roles: the 50% gate stands after the +20%.
+All within 0.003 of the shipped line: noise. The re-tuned 35% / 0.8x stand.
 
-Mana side, paladin_holy tank: Chromaggus -dur 180 0.795 (OOM 137 s), 300 0.690 (OOM 144 s); Golemagg 180 1.275
-(3439 left), 300 1.127 (2548 left). Chromaggus past its own 115 s is a long heavy tank fight that every tank
-healer loses (see -20261104-2, -20261125-1); no new finding.
+Mana side (1,000 it): at 300 s the new tank line ends with more mana and later OOM than the old one (Onyxia OOM 244 ->
+262 s, carry 0.881 -> 0.899; Chromaggus OOM 144 -> 156 s, carry 0.690 -> 0.709). At 180 s Onyxia 1,763 mana left,
+Ragnaros 2,789: no OOM. The lower Holy Shock gate saves mana, as intended.
 
-## Findings
-None new. Open findings unchanged by this pass (no request, APL or filler change touched them).
+## Open
+
+Still open, unchanged by this master: -20261202-1, -20261125-1, -20261124-1, -20261118-1, -20261115-1, -20261104-2.

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T13:05:45Z",
- "pass": 42,
+ "last_pass_at": "2026-12-05T19:35:52Z",
+ "pass": 43,
  "result": "quiet",
- "baseline": "dcd34ff4c",
- "note": "b15ab7057..dcd34ff4c (Dec 4/7 class tuning): Holy Shock heal +20% and Oath of Light +50% lift tank paladin 1.236 -> 1.282 (still last, 0.018 behind the shaman); raid paladin 1.677 -> 1.681 (no Oath line in the raid preset, little Holy Shock). All 63 cells re-benched (seed 101, 1,000 it) into bench_dcd34ff.tsv; the other 49 identical to bench_fb177b9 (filler Frost mage not moved by the T1 5P redesign or TSA/Hunter's Mark). Rankings unchanged; page heal_builds.json still shows the paladin's pre-tuning 1.236/1.677.",
+ "baseline": "001cdfc3c",
+ "note": "Pass 43, master 001cdfc3c: tank paladin re-tune lifts it 1.282 -> 1.298, now 0.002 behind the shaman (a tie); raid paladin 1.681 unchanged; other 56 cells identical; rankings unchanged. Page heal_builds.json now matches the bench (1.2976 / 1.6811). bench_001cdfc.tsv.",
  "client_build": "1.60.1.70938",
  "checked_at": "2026-12-05T13:15:11Z"
 }

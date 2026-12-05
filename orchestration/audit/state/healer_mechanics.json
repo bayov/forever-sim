@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
- "last_pass_at": "2026-12-05T09:30:00Z",
- "pass": 43,
+ "last_pass_at": "2026-12-05T19:35:52Z",
+ "pass": 44,
  "result": "quiet",
- "note": "Pass 43, master dcd34ff4c7: Dec 7 class tuning (t/2438971): Holy Shock heal base x1.2 and Oath of Light x1.5 (600/172.5/345) landed Forever-only with tests; other lines (Maelstrom, Call of Thunder, Shadow Weaving, bear, Prot) reach no heal. Client 71309 unchanged.",
+ "note": "Pass 44, master 001cdfc3c (forced after the Holy paladin re-tune): no heal, talent or engine code changed since dcd34ff4c; HolyShockHealBaseMultiplier 1.2 and OathOfLightForeverMultiplier 1.5 in place, holy tests pass. Shadow Weaving (DamageDoneByCasterMultiplier, Shadow school, damage path only) and Improved Mind Flay (mind_flay.go ticks) reach no heal; no healer priest request has Shadow points. Client 71309 unchanged.",
  "client_build": "1.60.1.71309",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
