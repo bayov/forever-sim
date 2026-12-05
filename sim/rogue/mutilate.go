@@ -97,10 +97,16 @@ func (rogue *Rogue) registerMutilateSpell() {
 // 67), added before the percent: 88 x 0.9 = 79.2 a half at 60. It also deletes the level 30 rank
 // (flat 23), so the talent teaches the level 40 rank. Client 1.60.1.70753 still has 75, which is kept
 // outside Forever (Classic has no Mutilate).
+//
+// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Mutilate damage increased to 100% weapon
+// damage (was 90%) and now deals 50% increased damage to Poisoned targets (was 20%)". Under Forever
+// each half is 100% of (weapon damage + flat), the flat still added before the percent as push 113483
+// has it, and x1.5 on a poisoned target (was x1.2). The poison bonus multiplies the base here, so
+// Opportunity, the off hand's halving and the attacker's modifiers all multiply on top of it.
 func (rogue *Rogue) mutilateDamage(target *core.Unit, flatDamage float64, weaponDamage float64) float64 {
-	baseDamage := core.TernaryFloat64(rogue.Env.IsForever(), 0.9, 0.75) * (flatDamage + weaponDamage)
+	baseDamage := core.TernaryFloat64(rogue.Env.IsForever(), 1.0, 0.75) * (flatDamage + weaponDamage)
 	if rogue.isPoisoned(target) {
-		baseDamage *= 1.2
+		baseDamage *= core.TernaryFloat64(rogue.Env.IsForever(), 1.5, 1.2)
 	}
 	return baseDamage
 }

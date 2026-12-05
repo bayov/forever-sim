@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestAssassinationMutilate-Phase5-StatWeights-Default"
  value: {
-  weights: 0.2453
-  weights: 0.41197
+  weights: 0.27973
+  weights: 0.46891
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.223
-  weights: 4.4851
-  weights: 5.0097
+  weights: 0.2543
+  weights: 4.90585
+  weights: 5.77568
   weights: 0
   weights: 0
   weights: 0
@@ -99,231 +99,231 @@ stat_weights_results: {
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-BloodfangArmor"
  value: {
-  dps: 626.0395
-  tps: 444.48579
+  dps: 728.9615
+  tps: 517.55842
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-BonescytheArmor"
  value: {
-  dps: 678.9535
-  tps: 476.82602
+  dps: 789.77133
+  tps: 554.92646
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-Champion'sGuard"
  value: {
-  dps: 570.88533
-  tps: 405.31701
+  dps: 667.72283
+  tps: 474.07119
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-Champion'sVestments"
  value: {
-  dps: 534.49217
-  tps: 379.48383
+  dps: 626.7735
+  tps: 445.00161
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-Champion'sVestments-522"
  value: {
-  dps: 532.9385
-  tps: 378.37728
+  dps: 624.828
+  tps: 443.62234
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-CombatSwordsSynthetic(Phase1)"
  value: {
-  dps: 605.8995
-  tps: 430.1872
+  dps: 707.28883
+  tps: 502.16974
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-DaggersSynthetic(Phase1)"
  value: {
-  dps: 606.4995
-  tps: 430.61482
+  dps: 707.99033
+  tps: 502.67139
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-DarkmantleArmor"
  value: {
-  dps: 592.07
-  tps: 420.36143
+  dps: 693.73967
+  tps: 492.54518
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-DarkmantleArmor-1676"
  value: {
-  dps: 592.17367
-  tps: 420.43617
+  dps: 693.74783
+  tps: 492.55405
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-Deathdealer'sEmbrace"
  value: {
-  dps: 636.10233
-  tps: 451.62613
+  dps: 741.22083
+  tps: 526.25552
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-EmblemsofVeiledShadows"
  value: {
-  dps: 596.64783
-  tps: 423.61172
+  dps: 698.875
+  tps: 496.19144
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-FieldMarshal'sVestments"
  value: {
-  dps: 544.883
-  tps: 386.86256
+  dps: 638.6895
+  tps: 453.46067
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-GrimstitchArmor"
  value: {
-  dps: 492.7495
-  tps: 349.84505
+  dps: 579.61567
+  tps: 411.51536
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-LieutenantCommander'sGuard"
  value: {
-  dps: 570.88533
-  tps: 405.31701
+  dps: 667.72283
+  tps: 474.07119
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-LieutenantCommander'sVestments"
  value: {
-  dps: 532.9385
-  tps: 378.37728
+  dps: 624.828
+  tps: 443.62234
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-Madcap'sOutfit"
  value: {
-  dps: 602.88817
-  tps: 428.04983
+  dps: 708.75
+  tps: 503.21724
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-NightslayerArmor"
  value: {
-  dps: 594.06217
-  tps: 421.78115
+  dps: 693.432
+  tps: 492.32927
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-RogueSyntheticOn-UseTrinket(Phase1)-994202"
  value: {
-  dps: 607.53617
-  tps: 431.34686
+  dps: 711.3415
+  tps: 505.04691
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-AllItems-Warlord'sVestments"
  value: {
-  dps: 544.883
-  tps: 386.86256
+  dps: 638.6895
+  tps: 453.46067
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Average-Default"
  value: {
-  dps: 590.92659
-  tps: 419.55727
+  dps: 692.26654
+  tps: 491.50879
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Human-combat_backstab_prebis-Poisons-forever_mutilate-FullBuffs-P1-Poison-Consumes-LongMultiTarget"
  value: {
-  dps: 246.476
-  tps: 174.99719
+  dps: 293.12483
+  tps: 208.12276
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Human-combat_backstab_prebis-Poisons-forever_mutilate-FullBuffs-P1-Poison-Consumes-LongSingleTarget"
  value: {
-  dps: 246.476
-  tps: 174.99719
+  dps: 293.12483
+  tps: 208.12276
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Human-combat_backstab_prebis-Poisons-forever_mutilate-FullBuffs-P1-Poison-Consumes-ShortSingleTarget"
  value: {
-  dps: 265.10083
-  tps: 188.22484
+  dps: 317.39083
+  tps: 225.34862
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Human-combat_backstab_prebis-Poisons-forever_mutilate-NoBuffs-P1-Poison-Consumes-LongMultiTarget"
  value: {
-  dps: 170.556
-  tps: 121.09222
+  dps: 202.60217
+  tps: 143.84986
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Human-combat_backstab_prebis-Poisons-forever_mutilate-NoBuffs-P1-Poison-Consumes-LongSingleTarget"
  value: {
-  dps: 170.556
-  tps: 121.09222
+  dps: 202.60217
+  tps: 143.84986
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Human-combat_backstab_prebis-Poisons-forever_mutilate-NoBuffs-P1-Poison-Consumes-ShortSingleTarget"
  value: {
-  dps: 182.64417
-  tps: 129.66995
+  dps: 217.58417
+  tps: 154.48444
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Orc-combat_backstab_prebis-Poisons-forever_mutilate-FullBuffs-P1-Poison-Consumes-LongMultiTarget"
  value: {
-  dps: 245.83683
-  tps: 174.54622
+  dps: 292.37917
+  tps: 207.59131
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Orc-combat_backstab_prebis-Poisons-forever_mutilate-FullBuffs-P1-Poison-Consumes-LongSingleTarget"
  value: {
-  dps: 245.83683
-  tps: 174.54622
+  dps: 292.37917
+  tps: 207.59131
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Orc-combat_backstab_prebis-Poisons-forever_mutilate-FullBuffs-P1-Poison-Consumes-ShortSingleTarget"
  value: {
-  dps: 266.2575
-  tps: 189.04589
+  dps: 318.7
+  tps: 226.27379
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Orc-combat_backstab_prebis-Poisons-forever_mutilate-NoBuffs-P1-Poison-Consumes-LongMultiTarget"
  value: {
-  dps: 170.3305
-  tps: 120.93218
+  dps: 202.36483
+  tps: 143.6798
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Orc-combat_backstab_prebis-Poisons-forever_mutilate-NoBuffs-P1-Poison-Consumes-LongSingleTarget"
  value: {
-  dps: 170.3305
-  tps: 120.93218
+  dps: 202.36483
+  tps: 143.6798
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-Settings-Orc-combat_backstab_prebis-Poisons-forever_mutilate-NoBuffs-P1-Poison-Consumes-ShortSingleTarget"
  value: {
-  dps: 184.67583
-  tps: 131.11228
+  dps: 220.08667
+  tps: 156.25791
  }
 }
 dps_results: {
  key: "TestAssassinationMutilate-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 505.08
-  tps: 358.60451
+  dps: 599.47067
+  tps: 425.6177
  }
 }

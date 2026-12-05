@@ -96,6 +96,7 @@ type Rogue struct {
 	VanishAura              *core.Aura
 	VenomAura               *core.Aura
 	PoisedAura              *core.Aura
+	BootKnifeAura           *core.Aura
 	GhostlyStrikeOpenerAura *core.Aura
 
 	woundPoisonDebuffAuras core.AuraArray

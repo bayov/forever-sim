@@ -177,7 +177,8 @@ func TestForeverGhostlyStrikeOpener(t *testing.T) {
 	}
 }
 
-// Hemorrhage raises the rogue's Garrote by 15% too.
+// Hemorrhage raises the rogue's Garrote too: by 40% since the Dec 7 tuning (Blizzard 2026-12-04 class
+// tuning (t/2438971), was 15%), multiplied with Garrote's +18% base.
 func TestForeverHemorrhageGarrote(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, subtletyPresetTalents, 18805, 18805, 1)
 	target := rogue.CurrentTarget
@@ -187,17 +188,18 @@ func TestForeverHemorrhageGarrote(t *testing.T) {
 	rogue.HemorrhageAuras.Get(target).Activate(sim)
 	ap := rogue.Garrote.MeleeAttackPower(target)
 	multiplier := rogue.Garrote.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], true)
-	want := (92 + 0.03*ap) * 1.15 * multiplier
+	want := (92 + 0.03*ap) * 1.18 * 1.40 * multiplier
 	dot.TickOnce(sim)
 	if got := metrics.TotalDamage; math.Abs(got-want) >= 1 {
 		t.Errorf("Garrote under Hemorrhage ticks for %.3f, want %.3f", got, want)
 	}
 }
 
-// Mutilate's halves strike for 90% of (weapon damage + 88) at level 60 (server hotfix push 113483; was
-// 75% of weapon damage + 67): against a
-// target with no armor, the same seed and no crits, the damage is 0.9 times the weapon part.
-func TestForeverMutilateNinetyPercent(t *testing.T) {
+// Mutilate's halves strike for 100% of (weapon damage + 88) at level 60 (Blizzard 2026-12-04 class
+// tuning (t/2438971), live Dec 7; 90% since server hotfix push 113483, 75% of weapon damage + 67
+// before): against a target with no armor or poison, the same seed and no crits, the damage is the
+// weapon part plus 88.
+func TestForeverMutilateHundredPercent(t *testing.T) {
 	sim, rogue := newMutilateRogueSim(t, 600)
 	target := rogue.CurrentTarget
 	target.AddStatsDynamic(sim, stats.Stats{stats.Armor: -target.GetStat(stats.Armor)})
@@ -212,15 +214,15 @@ func TestForeverMutilateNinetyPercent(t *testing.T) {
 	low := mh.BaseDamageMin + mh.NormalizedSwingSpeed*ap/mh.AttackPowerPerDPS
 	high := mh.BaseDamageMax + mh.NormalizedSwingSpeed*ap/mh.AttackPowerPerDPS
 	rogue.Mutilate.Cast(sim, target)
-	got := rogue.Mutilate.SpellMetrics()[target.UnitIndex].TotalDamage / rogue.Mutilate.DamageMultiplier /
+	got := rogue.Mutilate.SpellMetrics()[target.UnitIndex].TotalDamage / // the attacker multiplier holds the spell's own (Opportunity)
 		rogue.Mutilate.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], false)
-	if got < 0.9*(88+low)-1e-6 || got > 0.9*(88+high)+1e-6 {
-		t.Errorf("a Mutilate main hand half hit for %.2f, want between %.2f and %.2f", got, 0.9*(88+low), 0.9*(88+high))
+	if got < 88+low-1e-6 || got > 88+high+1e-6 {
+		t.Errorf("a Mutilate main hand half hit for %.2f, want between %.2f and %.2f", got, 88+low, 88+high)
 	}
 }
 
 // Flawless Execution takes 15 off Eviscerate; Aggression 3/3 raises Sinister Strike and Eviscerate
-// by 15% and no longer Backstab.
+// by 30% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7; was 15%) and no longer Backstab.
 func TestForeverFlawlessExecutionAndAggression(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "-00000000000103", 18805, 18805, 1)
 	if !rogue.Talents.FlawlessExecution || rogue.Talents.Aggression != 3 {
@@ -230,8 +232,11 @@ func TestForeverFlawlessExecutionAndAggression(t *testing.T) {
 	if got := rogue.Eviscerate.Cost.GetCurrentCost(); got != 20 {
 		t.Errorf("Eviscerate costs %.0f, want 20", got)
 	}
-	if got := rogue.SinisterStrike.DamageMultiplier; math.Abs(got-1.15) > 1e-9 {
-		t.Errorf("Sinister Strike's multiplier is %.3f, want 1.15", got)
+	if got := rogue.SinisterStrike.DamageMultiplier; math.Abs(got-1.30) > 1e-9 {
+		t.Errorf("Sinister Strike's multiplier is %.3f, want 1.30", got)
+	}
+	if got := rogue.Eviscerate.DamageMultiplier; math.Abs(got-1.30) > 1e-9 {
+		t.Errorf("Eviscerate's multiplier is %.3f, want 1.30 (Aggression alone)", got)
 	}
 	if got := rogue.Backstab.DamageMultiplier; math.Abs(got-1.5) > 1e-9 {
 		t.Errorf("Backstab's multiplier is %.3f, want 1.5", got)
@@ -265,7 +270,7 @@ func TestForeverDeathMark(t *testing.T) {
 			rogue.DeathMark.Cast(sim, target)
 		}
 		ap := rogue.DeathMark.MeleeAttackPower(target)
-		damageCap := (156 + 245*float64(points) + 0.04*float64(points)*ap) * (1 + rogue.GetStat(stats.MeleeCrit)/core.CritRatingPerCritChance/100)
+		damageCap := (156 + 245*float64(points) + 0.04*float64(points)*ap) * (1 + rogue.GetStat(stats.MeleeCrit)/core.CritRatingPerCritChance/100) * 1.5
 		// 1000 damage of Garrote is 2 x 12% x points x 1.2 stored; Instant Poison, Nature, stores
 		// nothing (EV-0192).
 		rogue.Garrote.CalcAndDealPeriodicDamage(sim, target, 1000, rogue.Garrote.OutcomeAlwaysHitNoHitCounter)
@@ -287,7 +292,8 @@ func TestForeverDeathMark(t *testing.T) {
 // Death Mark is Always Hit (client 1325758 Attributes[3] 0x40000): against a target that dodges
 // everything it still lands, spends the combo points and pays out. With the store over the cap the
 // payout is the tooltip's cap, (156 + 245 x 5 + 0.04 x 5 x attack power) x (1 + melee crit / 100),
-// x 1.2 for Coup de Grace 3/3, and never crits (wowsims/forever's death_mark.go).
+// x 1.5 since the Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971): the cap on stored
+// damage +50%), x 1.2 for Coup de Grace 3/3, and never crits (wowsims/forever's death_mark.go).
 func TestForeverDeathMarkAlwaysHitsAndPaysTheCap(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "-3-000000000000000001", 18805, 18805, 1)
 	target := rogue.CurrentTarget
@@ -308,7 +314,7 @@ func TestForeverDeathMarkAlwaysHitsAndPaysTheCap(t *testing.T) {
 		}
 		ap := rogue.DeathMark.MeleeAttackPower(target)
 		crit := rogue.GetStat(stats.MeleeCrit) / core.CritRatingPerCritChance
-		want := (156 + 245*5 + 0.04*5*ap) * (1 + crit/100) * 1.2
+		want := (156 + 245*5 + 0.04*5*ap) * (1 + crit/100) * 1.5 * 1.2
 		rogue.Garrote.CalcAndDealPeriodicDamage(sim, target, 100000, rogue.Garrote.OutcomeAlwaysHitNoHitCounter)
 		before := detonation.SpellMetrics()[target.UnitIndex].TotalDamage
 		for rogue.DeathMarkAuras.Get(target).IsActive() {
