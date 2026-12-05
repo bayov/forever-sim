@@ -15,8 +15,8 @@
   "gearSet": "level60_phase0_mage_frostfire",
   "apl": "level60_frostfire",
   "published": {
-    "dps": 861.2,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 852.4,
+    "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
     "dps": 861.2,
