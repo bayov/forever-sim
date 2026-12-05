@@ -8986,7 +8986,7 @@
    "title": "Fixes after the December 1 hotfixes: Touch of the Grave, ring picks and mechanics",
    "date": "2026-12-04",
    "baselineData": "6cc4ed02177b07f9a26b1c0491abe6c9a56ee4e3",
-   "endData": null,
+   "endData": "fb177b9cbef523573e1fc887983b19c05d00006a",
    "lines": [
     {
      "title": "Destiny for Arms, Retribution Shock and sub-Holy vs Undead",
@@ -9172,6 +9172,20 @@
      "why": "leveling plan only, no report preset reads it"
     }
    ]
+  },
+  {
+   "id": "2026-12-05-class-tuning",
+   "type": "game",
+   "title": "Class tuning incoming, December 4 and 7",
+   "date": "2026-12-05",
+   "baselineData": "fb177b9cbef523573e1fc887983b19c05d00006a",
+   "endData": null,
+   "lines": [],
+   "internal": [],
+   "source": {
+    "label": "Class Tuning Incoming – December 4, 7",
+    "url": "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-december-4-7/2438971"
+   }
   }
  ]
 }
