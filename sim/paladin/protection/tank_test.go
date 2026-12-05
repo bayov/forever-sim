@@ -707,11 +707,11 @@ func TestBlessingOfSanctuaryGone(t *testing.T) {
 	}
 }
 
-// TestForeverProtTankScore runs the tank bench's Balanced request (the synthetic set, Seal of Fury,
-// the paladin_tank rotation) as a scored tank: the replay agrees with the run, and the rotation keeps
+// TestForeverProtTankScore runs the tank bench's Max survival request (Seal of Fury, the paladin_tank
+// rotation; Balanced and Max threat seal Righteousness since the 2026-12-04 class tuning) as a scored tank: the replay agrees with the run, and the rotation keeps
 // Holy Shield up, casts Seal of Fury's hits and Judgement of Fury, and Templar's Bulwark on its timer.
 func TestForeverProtTankScore(t *testing.T) {
-	data, err := os.ReadFile("../../../tools/tankbench/req/paladin_protection_balanced.json")
+	data, err := os.ReadFile("../../../tools/tankbench/req/paladin_protection_max_survival.json")
 	if err != nil {
 		t.Fatal(err)
 	}

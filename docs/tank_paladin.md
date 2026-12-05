@@ -241,6 +241,41 @@ two seeds), `swingGap` at 1,000 iterations -6.3 to +0.9 against noise 1 to 14. S
 Max threat, -92 Balanced, -204 Max survival). Max survival's talent search moved Precision 1 to Divine Intellect on a
 mana tie-break, -36 at 10,000 iterations on both seeds; Max threat and Balanced kept their strings.
 
+## Class tuning, December 7 (2026-12-05)
+
+Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: Righteous Fury 80% all threat (was 33%), Seal / Judgement of
+Fury and Holy Shield's damage x0.82, Seal of Fury absorbs 100% of its damage, Improved Righteous Fury 4 / 8 / 12%.
+Re-tuned as in round 5 (rotopt `-template paladin_tank` on the six scoring bosses, 1,000 a candidate, 3,000 to confirm,
+`-freeze bulwarkAt`; paired `abtest`, 10,000 on seeds 1 and 2 for every change taken):
+
+- **Seal.** Seal of Righteousness now beats Seal of Fury at Max threat (+159.6 ± 0.7 / +160.2 ± 0.7: +105 SafeDPS a
+  boss for 60 to 90 more healing needed) and at Balanced (+27.2 ± 1.6 / +23.6 ± 1.5, all of it Vaelastrasz, +236; the
+  other five lose 10 to 35 each). Max survival keeps Seal of Fury, whose absorb is worth more there (-278 at w = 3).
+- **Talents.** The searches at each weight keep Max threat's and Balanced's strings (under either seal); Max threat's
+  string is +8.5 ± 5.6 at w = 1, a tie. Max survival's search from its own string finds nothing, but Balanced's string
+  (Improved Seals 5 and a fifth point of Divine Strength over Anticipation 5 and a point of Toughness) beats it at w = 3:
+  +35.9 ± 8.8 / +47.9 ± 8.7. With every threat point worth 80% more, the threat talents now buy more than the
+  survival ones even at w = 3. **Max survival takes `05005-25300102413001531-5023`.**
+- **Balanced is Max threat's build.** Max threat's whole request beat Balanced at w = 1 (+112.3 ± 8.6, 3,000): its
+  Phase 0 gear list +85.1 ± 4.6 / +78.9 ± 4.3, Consecration at any mana +17.1 ± 1.8 / +16.5 ± 1.8 on top, its talents
+  inside the noise; the consumables are already the same. So Balanced's request and gear file are now Max threat's,
+  byte for byte (kept as their own files, as Max survival was in round 3). The Balanced gear list was searched under
+  the old score; a Phase 0 re-search at w = 1 may find better.
+- **Improved Righteous Fury** (12% now): its three points are worth 326 at Balanced and 729 at Max survival (the
+  searches' Divine Intellect / Sanctified Judgement swaps); two points 92 at Max threat. Every preset keeps 3/3.
+- **Gear.** Max survival on Max threat's list -159 ± 19, on Balanced's old list -17 ± 20: it keeps its own.
+
+Before (the published report, 1,000 iterations, seed 1) and after (`tankbench`, the same), six-boss means at each
+preset's own weight:
+
+| Preset | Score | SafeDPS | TPS | DTPS | Healing needed |
+|---|---|---|---|---|---|
+| Max threat | 4,054 → **5,224** | 2,202 → 2,795 | 1,959 → 2,479 | 444 → 455 | 376 → 387 |
+| Balanced | 3,296 → **4,491** | 2,098 → 2,795 | 1,860 → 2,479 | 420 → 455 | 323 → 387 |
+| Max survival | 1,660 → **2,787** | 1,681 → 2,133 | 1,494 → 1,892 | 380 → 363 | 208 → 182 |
+
+The step 1 rules alone, on the old presets: 5,065 / 4,373 / 2,762; the re-tune adds +159 / +117 / +25.
+
 ## Presets (step 6)
 
 The presets now (round 5: Balanced on Max threat's talents and boots, Greater Agility boots at every preset, Max
@@ -248,9 +283,9 @@ threat's Consecration at any mana; the rest of the rotation unchanged since the 
 
 | Preset | Weight | Race | Talents | Rotation | Request, APL |
 |---|---|---|---|---|---|
-| Max threat | 1/3 | Undead | `05005-25300102413001531-5023` | the template's defaults but **`consecrationMana=0`** | `paladin_protection_max_threat.json`, `level60_max_threat.apl.json` |
-| Balanced (default) | 1 | Undead | **`05005-25300102413001531-5023`** (Max threat's) | the template's defaults | `paladin_protection_balanced.json`, `level60_balanced.apl.json` |
-| Max survival | 3 | Undead | `04-25300102513501531-5023` | the template's defaults | `paladin_protection_max_survival.json`, `level60_max_survival.apl.json` |
+| Max threat | 1/3 | Undead | `05005-25300100413201531-5023` | **`seal=2`** (Seal of Righteousness, since the December 7 tuning), `consecrationMana=0` | `paladin_protection_max_threat.json`, `level60_max_threat.apl.json` |
+| Balanced (default) | 1 | Undead | `05005-25300100413201531-5023` (Max threat's whole build since the December 7 tuning) | Max threat's | `paladin_protection_balanced.json`, `level60_balanced.apl.json` |
+| Max survival | 3 | Undead | **`05005-25300102413001531-5023`** (since the December 7 tuning) | the template's defaults (Seal of Fury) | `paladin_protection_max_survival.json`, `level60_max_survival.apl.json` |
 
 Enchants since round 5, every preset, one shared UI gear set (`level60_phase1_synthetic.gear.json`; Max threat's own
 set is gone): wrist Superior Deflection 1248665, shield Lesser Block 863, cloak Agility 1219587, boots Greater Agility
