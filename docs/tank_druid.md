@@ -400,7 +400,7 @@ Natural Reaction 2% dodge a point, Thick Hide 1/2/3 armor a point of Defense. Ea
   keep-up above Primal Bite loses 384, and Maul stays the Rage dump: 15 to 30 Rage within 1 at Max threat and
   Balanced (20 kept), Max survival's 40 holds (35 -0.3, 45 -44).
 - **Max threat**: Primal Bite and Lacerate timed to Windfury Totem (`wfGate=3`: 0.1 sec after a main hand swing and
-  clear of the next), Lacerate refreshed under 14 sec and no Barkskin: **+32.6 ± 4.1 / +15.0 ± 4.2** (10,000, seeds 1 /
+  clear of the next), Lacerate refreshed under 14 sec (a refresh the filler Lacerate below makes anyway: the template now leaves that line out, scores unchanged, tank_rotations-20261205-3) and no Barkskin: **+32.6 ± 4.1 / +15.0 ± 4.2** (10,000, seeds 1 /
   2; `wfGate=3` alone +30.1 ± 7.7 at 3,000). With Lacerate's threat cut, the Windfury hits those GCDs gain count for more.
 - **Balanced** and **Max survival** kept every knob (Balanced's `wfGate=3` -69, Max survival's -172).
 - **Talents** kept at every weight. Natural Reaction and Thick Hide were maxed already, and worth more now: taking
