@@ -47,6 +47,10 @@ var classicBearPaw = core.Weapon{
 	RageAsTwoHand:        true,
 }
 
+// thickHidePerDefenseDec7 is Thick Hide's armor a point of Defense a talent point under Forever:
+// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 (was 0.67, effect 0's curve 67 / 133 / 200).
+const thickHidePerDefenseDec7 = 1.0
+
 // bearFormThreatMultiplier is Bear Form (Passive2) 21178: A_MOD_THREAT on every school, 50 in the
 // hotfixed client. It is the whole form bonus: the sim's Feral Instinct (Swipe damage) adds no threat.
 const bearFormThreatMultiplier = 1.5
@@ -111,8 +115,10 @@ func (druid *Druid) registerBearFormSpell() {
 		statBonus[stats.Armor] += thickHide * float64(druid.Level) * armorMultiplier
 	}
 	// The Defense part is read when the form comes up: the engine has no Defense to Armor
-	// dependency, and the tank stays in its form.
-	thickHidePerDefense := 0.67 * thickHide * armorMultiplier
+	// dependency, and the tank stays in its form. Under Forever it is 1 a point (Blizzard 2026-12-04
+	// class tuning (t/2438971), live Dec 7: "Thick Hide armor per level increased to 1/2/3 (was
+	// 0.66/1.33/2)", the Defense part's curve; the base part was 1 a level already).
+	thickHidePerDefense := core.TernaryFloat64(druid.Env.IsForever(), thickHidePerDefenseDec7, 0.67) * thickHide * armorMultiplier
 	var thickHideDefenseArmor float64
 
 	feralApDep := druid.NewDynamicStatDependency(stats.FeralAttackPower, stats.AttackPower, 1)

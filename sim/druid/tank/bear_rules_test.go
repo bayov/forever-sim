@@ -23,11 +23,14 @@ import (
 const (
 	formThreat   = 2.15
 	rendAndTear5 = 1.15
-	// Primal Bite: 3 times its damage, no flat part (EV-0034; the development notes' "roughly
-	// doubled").
-	primalBiteThreat = 3.0
-	// Lacerate: 10/3 of its damage on the hit and the ticks (EV-0034, EV-0037).
-	lacerateThreat = 10.0 / 3
+	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: Maul 1.2 (was 1.75), Lacerate's
+	// hit 1.5 and its ticks 2.3 (were 10/3, EV-0034, EV-0037), Primal Bite 2.1 (was 3, EV-0034),
+	// each before the form's; Lacerate's hit 20% weapon damage a stack (was 10%).
+	maulThreat          = 1.2
+	primalBiteThreat    = 2.1
+	lacerateHitThreat   = 1.5
+	lacerateTickThreat  = 2.3
+	lacerateWeaponStack = 0.2
 )
 
 // feralOrder is the Feral tree in the talent string's order (proto/druid.proto).
@@ -340,8 +343,8 @@ func TestMaul(t *testing.T) {
 		if h.damage < 128+lo-1 || h.damage > 128+hi+1 {
 			t.Fatalf("a Maul hit for %.0f, want 128 plus the weapon's %.0f to %.0f", h.damage, lo, hi)
 		}
-		if !near(h.threat, formThreat*h.damage, 0.01) {
-			t.Fatalf("a Maul hit for %.0f made %.0f threat, want %.2f times its damage", h.damage, h.threat, formThreat)
+		if !near(h.threat, maulThreat*formThreat*h.damage, 0.01) {
+			t.Fatalf("a Maul hit for %.0f made %.0f threat, want %.2f times its damage", h.damage, h.threat, maulThreat*formThreat)
 		}
 	}
 	if got := bear.Maul.DefaultCast.Cost; got != 15 {
@@ -435,10 +438,14 @@ func TestLacerate(t *testing.T) {
 		if spent[0] != 15 {
 			t.Errorf("Lacerate spent %.0f Rage, want 15", spent[0])
 		}
-		// EV-0040: the hit counts the stacks after the cast, so the first one hits for 10%.
+		// EV-0040: the hit counts the stacks after the cast, so the first one hits for one stack's
+		// 20% (10% before Dec 7).
 		after := float64(min(stacks, 5))
-		if h.outcome == core.OutcomeHit && (h.damage < 0.1*after*lo-0.5 || h.damage > 0.1*after*hi+0.5) {
-			t.Errorf("Lacerate leaving %0.f stacks hit for %.0f, want 10%% of the weapon's %.0f to %.0f a stack", after, h.damage, lo, hi)
+		if h.outcome == core.OutcomeHit && (h.damage < lacerateWeaponStack*after*lo-0.5 || h.damage > lacerateWeaponStack*after*hi+0.5) {
+			t.Errorf("Lacerate leaving %0.f stacks hit for %.0f, want 20%% of the weapon's %.0f to %.0f a stack", after, h.damage, lo, hi)
+		}
+		if !near(h.threat, lacerateHitThreat*formThreat*h.damage, 0.01) {
+			t.Errorf("a Lacerate hit for %.0f made %.2f threat, want 1.5 x %.2f times its damage", h.damage, h.threat, formThreat)
 		}
 		if got, want := dot.GetStacks(), int32(min(stacks, 5)); got != want {
 			t.Errorf("after %d Lacerates the bleed has %d stacks, want %d", stacks, got, want)
@@ -463,8 +470,8 @@ func TestLacerate(t *testing.T) {
 		if !near(h.damage, 75, 0.01) {
 			t.Errorf("a 5 stack Lacerate tick did %.2f, want 75", h.damage)
 		}
-		if !near(h.threat, lacerateThreat*formThreat*h.damage, 0.01) {
-			t.Errorf("a Lacerate tick for %.0f made %.2f threat, want 10/3 x %.2f times its damage", h.damage, h.threat, formThreat)
+		if !near(h.threat, lacerateTickThreat*formThreat*h.damage, 0.01) {
+			t.Errorf("a Lacerate tick for %.0f made %.2f threat, want 2.3 x %.2f times its damage", h.damage, h.threat, formThreat)
 		}
 	}
 
@@ -501,7 +508,7 @@ func TestLacerateRanks(t *testing.T) {
 
 // TestPrimalBite: rank 3 (1238070) at 60: the weapon's damage plus 77, 20 Rage (Ferocity 1 a point
 // less), 6 sec cooldown; 407995 (42) at 40 and 1238069 (62) at 50; 80% of its Rage back when it
-// fails; threat 2 times its damage's, then the form's 2.15 (the notes' "roughly doubled").
+// fails; threat 2.1 times its damage's (Dec 7; 3 before), then the form's 2.15.
 func TestPrimalBite(t *testing.T) {
 	for _, c := range []struct {
 		level int32
@@ -529,7 +536,7 @@ func TestPrimalBite(t *testing.T) {
 			if h.damage < 77+lo-1 || h.damage > 77+hi+1 {
 				t.Fatalf("a Primal Bite hit for %.0f, want 77 plus the weapon's %.0f to %.0f", h.damage, lo, hi)
 			}
-			// The notes' "threat roughly doubled" (client 70170, notes-only, standards 37) times the form's.
+			// Blizzard 2026-12-04 class tuning's 2.1 (notes-only, standards 41) times the form's.
 			if !near(h.threat, primalBiteThreat*formThreat*h.damage, 0.01) {
 				t.Fatalf("a Primal Bite made %.0f threat for %.0f damage, want %.2f times", h.threat, h.damage, primalBiteThreat*formThreat)
 			}
@@ -759,10 +766,10 @@ func statDelta(t *testing.T, stat stats.Stat, with, without bearOpts) float64 {
 	return a.GetStat(stat) - b.GetStat(stat)
 }
 
-// TestBearTalentStats: Feral Swiftness 2% dodge a point, Natural Reaction 1% a point, Sharpened Claws
+// TestBearTalentStats: Feral Swiftness 2% dodge a point, Natural Reaction 2% a point (Dec 7), Sharpened Claws
 // 3% crit a point, Predatory Strikes 50% of the level as attack power a point, Leader of the Pack 3%
 // crit (its raid aura), Heart of the Wild 4% Stamina a point in the bear forms, Thick Hide 1 base
-// armor a level and 0.67 a point of Defense a point, both times the form's 4.6.
+// armor a level and 1 a point of Defense a point (Dec 7; 0.67 before), both times the form's 4.6.
 func TestBearTalentStats(t *testing.T) {
 	none := bearOpts{armor: 0}
 	with := func(name string, points int) bearOpts {
@@ -771,8 +778,9 @@ func TestBearTalentStats(t *testing.T) {
 	if got := statDelta(t, stats.Dodge, with("feralSwiftness", 2), none) / core.DodgeRatingPerDodgeChance; !near(got, 4, 1e-6) {
 		t.Errorf("Feral Swiftness 2/2 adds %.2f%% dodge, want 4", got)
 	}
-	if got := statDelta(t, stats.Dodge, with("naturalReaction", 5), none) / core.DodgeRatingPerDodgeChance; !near(got, 5, 1e-6) {
-		t.Errorf("Natural Reaction 5/5 adds %.2f%% dodge, want 5", got)
+	// Natural Reaction: 2% a point from Dec 7 (Blizzard 2026-12-04 class tuning; 1% before).
+	if got := statDelta(t, stats.Dodge, with("naturalReaction", 5), none) / core.DodgeRatingPerDodgeChance; !near(got, 10, 1e-6) {
+		t.Errorf("Natural Reaction 5/5 adds %.2f%% dodge, want 10", got)
 	}
 	if got := statDelta(t, stats.MeleeCrit, with("sharpenedClaws", 2), none) / core.CritRatingPerCritChance; !near(got, 6, 1e-6) {
 		t.Errorf("Sharpened Claws 2/2 adds %.2f%% crit, want 6", got)
@@ -789,7 +797,7 @@ func TestBearTalentStats(t *testing.T) {
 	}
 	defense := 20.0
 	thick := bearOpts{armor: 0, talents: talents(map[string]int{"thickHide": 3}, ""), bonus: stats.Stats{stats.Defense: defense}}
-	if got, want := statDelta(t, stats.Armor, thick, bearOpts{armor: 0, bonus: stats.Stats{stats.Defense: defense}}), (3*60+2.0*defense)*4.6; !near(got, want, 1) {
+	if got, want := statDelta(t, stats.Armor, thick, bearOpts{armor: 0, bonus: stats.Stats{stats.Defense: defense}}), (3*60+3.0*defense)*4.6; !near(got, want, 1) {
 		t.Errorf("Thick Hide 3/3 with %.0f Defense adds %.0f armor in Dire Bear Form, want %.0f", defense, got, want)
 	}
 }
