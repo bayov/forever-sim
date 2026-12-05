@@ -297,7 +297,7 @@ Vigil against 0.815; Vaelastrasz 1.008 for the Vigil against 0.996). On the merg
 | and Holy Light only above 40, 50 or 60% mana | 0.714 | 0.983 | 0.596 to 0.597 |
 
 Both presets take Holy Light 9 and 8 and the 50% mana line (one set of knobs: it costs the raid healer
-nothing).
+nothing). Since December 7 the tank healer casts Holy Shock under 35% and gates its main heals at 0.8x (below).
 
 **Re-tuned 2026-11-12 (healer_fairness-20261104-5): the raid healer is a Flash of Light healer.** With no tank
 in the raid role, the tank healer's Holy Light lines (target the tank) never fire, and its rotation in the raid
@@ -352,6 +352,47 @@ iterations:
   crit, which feeds Illumination, Infusion of Light and Holy Power. A deeper Holy build has no healing
   talent left to buy: 31 points take every Holy healing talent, and Light's Vigil (the 31st) is only the
   capstone the presets don't cast (their Vigil variant was noise).
+
+### Re-tuned for the December 7 class tuning (2026-12-05)
+
+Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: Holy Shock heals 20% more, the Oath of Light bonus
+is 50% bigger (600 / 172.5 / 345 at 60). Re-tuned on the presets as committed (their Phase 0 gear: the
+generator now keeps a preset's equipment, it used to write the synthetic set back), healbench `-carry`,
+1,000 iterations, the 7 files' mean, seeds 101 / 202:
+
+| Tank healer variant | Seed 101 | Seed 202 |
+|---|---|---|
+| the preset before (Holy Shock under 50%, gates 0.7x) | 1.282 | 1.284 |
+| Holy Shock under 35% | 1.284 | 1.283 |
+| Holy Shock under 25% / 60% / never | 1.278 / 1.281 / 1.271 | 1.280 / 1.280 / 1.272 |
+| gates 0.8x | 1.283 | 1.286 |
+| **Holy Shock under 35%, gates 0.8x (the preset)** | **1.298** | **1.296** |
+| Holy Shock under 35%, Holy Light 9, 8 and 7 | 1.286 | 1.285 |
+| Holy Shock at the tank whenever it misses its heal (the Oath's 345) | 1.264 | 1.266 |
+| no Oath of Light | 1.153 | 1.154 |
+
+- **Holy Shock stays an emergency heal.** Even 20% bigger and with the Oath's 345 at the tank, Holy Shock on
+  cooldown at the tank is 0.02 behind: its mana buys less than Flash of Light's. The bigger heal does let it wait for
+  35% health, and the main heals' gates go to 0.8x (up on 5 of 7 files on both seeds; Ragnaros -0.006 to -0.009).
+- **Oath of Light** is now worth 0.13 (0.03 to 0.12 before) and stays on the tank.
+- **Raid healer: unchanged.** Holy Shock under 35 / 70 / 80% at 500 iterations: 1.684 / 1.664 / 1.673 against
+  1.679; Holy Shock at the most hurt whenever it misses what it heals 1.655. Oath of Light on itself before the
+  pull (`oath_raid=self`, its only target in the raid role that holds without re-casting) 1.689 against 1.681 on both
+  seeds, up on 4 of 7 with Magmadar most of it: noise. A recast on the most hurt can't be written: with the bench's
+  two healer copies, `auraIsActive` by spell ID reads the other copy's Oath and the healer re-casts it every GCD.
+
+Report numbers (healbench `-carry`, 1,000 iterations, seed 101, the 7 files' mean), before = the published report
+on master, after = this re-tune:
+
+| Preset | Carry | HPS | EHPS | Overheal | Mana left |
+|---|---|---|---|---|---|
+| Tank healer, before | 1.236 | 735 | 581 | 21.4% | 3987 |
+| Tank healer, after | **1.298** | 761 | 607 | 20.6% | 4074 |
+| Raid healer, before | 1.677 | 309 | 243 | 24.9% | 5650 |
+| Raid healer, after | **1.681** | 310 | 244 | 24.9% | 5651 |
+
+The races on the same runs (not bench_races.py's paired lattice): tank Human 1.298, Dwarf 1.296, Undead 1.289;
+raid Human 1.681, Dwarf 1.676, Undead 1.672. Human stays the race.
 
 ## The numbers (re-benched 2026-11-04)
 

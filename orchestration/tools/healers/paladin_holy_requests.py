@@ -4,8 +4,9 @@
     python3 -I orchestration/tools/healers/paladin_holy_requests.py --out DIR --role tank --set key=value ...
 
 The presets: tools/healbench/req/paladin_holy.json (tank healer) and paladin_holy_raid.json (raid
-healer), ui/holy_paladin/apls/tank_healer.apl.json and raid_healer.apl.json, and the gear set
-ui/holy_paladin/gear_sets/level60_phase1_synthetic.gear.json. Each request is the
+healer), ui/holy_paladin/apls/tank_healer.apl.json and raid_healer.apl.json. The requests keep the committed presets'
+equipment (the Phase 0 gear); the synthetic set (ui/holy_paladin/gear_sets/level60_phase1_synthetic.gear.json)
+is only the fallback when a preset file is missing. Each request is the
 Restoration shaman's (tools/healbench/req/shaman_restoration*.json: the same raid buffs, debuffs,
 consumables and encounter) with the paladin, its synthetic set and its rotation. --out writes one request
 with the knobs below changed, for tuning on tools/healbench.
@@ -37,6 +38,7 @@ DEFAULTS = {
     'shock_emergency': 0.5,  # Holy Shock at the lowest health under this (0 never)
     'shock_tank': 0,       # Holy Shock at the tank when it misses its heal (1) or never (0)
     'oath': 1,             # keep Oath of Light on the tank
+    'oath_raid': '',       # the raid healer's Oath: '' none, 'self' on ourselves before the pull
     'favor': 1,            # Divine Favor before a Holy Light that what's missing covers
     'favor_low': 0.0,      # Divine Favor once the lowest health is under this (0 never), for the heal that follows
     'vigil': 0,            # Light's Vigil on ourselves and Holy Shock at it, for our party
@@ -53,7 +55,11 @@ DEFAULTS = {
 
 # What one role's preset sets over DEFAULTS (a --set still wins).
 ROLE_DEFAULTS = {
-    'tank': {'fit': 0.7},
+    # The tank healer: Holy Shock under 35% and the main heals' gates at 0.8x since Holy Shock's +20% and the
+    # Oath's +50% (Blizzard 2026-12-04 class tuning, t/2438971, live Dec 7; docs/healing_paladin.md).
+    # The tank healer: Holy Shock under 35% and the main heals' gates at 0.8x since Holy Shock's +20% and the
+    # Oath's +50% (Blizzard 2026-12-04 class tuning, t/2438971, live Dec 7; docs/healing_paladin.md).
+    'tank': {'fit': 0.8, 'shock_emergency': 0.35},
     # The raid healer: Flash of Light 6 and 4 at the most hurt at 0.7x, no Holy Light or Divine Favor
     # (healer_fairness-20261104-5, docs/healing_paladin.md "Raid healer").
     'raid': {'oil': 'LesserManaOil', 'hl': '', 'favor': 0, 'fit': 0.7, 'fol': '6,4'},
@@ -139,6 +145,9 @@ def rotation(k, role):
     if k['oath'] and role == 'tank':
         prepull.append({'action': cast(OATH, TANK)['action'], 'doAtValue': const('-1.5s')})
         items.append(cast(OATH, TANK, NOT(aura_active(OATH, TANK)), 'Oath of Light on the tank whenever it is off.'))
+    if k['oath_raid'] == 'self' and role == 'raid':
+        # Prepull only: it lasts 60 min, and auraIsActive by spell ID can read the other healer copies' Oath.
+        prepull.append({'action': cast(OATH, SELF)['action'], 'doAtValue': const('-1.5s')})
     if k['favor_low']:
         items.append(cast(DIVINE_FAVOR, None, cmp('OpLt', health_pct(LOW), const(k['favor_low'])),
                           f"Divine Favor once someone is under {k['favor_low']:.0%} health: the heal that follows crits."))
@@ -198,6 +207,11 @@ def request(k, role):
         'distanceFromTarget': 20,
         'holyPaladin': {'options': {'aura': k['aura']} if k['aura'] != 'NoPaladinAura' else {}},
     }
+    # The presets now wear the Phase 0 gear the report's gear passes put on them (f430903b and before), not the
+    # synthetic set: keep the committed preset's equipment when there is one.
+    preset = 'tools/healbench/req/%s.json' % ('paladin_holy' if role == 'tank' else 'paladin_holy_raid')
+    if os.path.exists(preset):
+        p['equipment'] = json.load(open(preset))['raid']['parties'][0]['players'][0]['equipment']
     req['raid']['parties'][0]['players'][0] = p
     return req
 
@@ -213,12 +227,11 @@ def main():
         return
     for role, name in (('tank', 'paladin_holy'), ('raid', 'paladin_holy_raid')):
         k = knobs(role, a.set)
-        json.dump(request(k, role), open(f'tools/healbench/req/{name}.json', 'w'), indent=2)
+        text = json.dumps(request(k, role), indent=2) + '\n'  # before the open: request() reads the preset's gear
+        open(f'tools/healbench/req/{name}.json', 'w').write(text)
         os.makedirs('ui/holy_paladin/apls', exist_ok=True)
         apl = {'tank': 'tank_healer', 'raid': 'raid_healer'}[role]
         json.dump(rotation(k, role), open(f'ui/holy_paladin/apls/{apl}.apl.json', 'w'), indent=2)
-    gear = request(knobs('tank', a.set), 'tank')['raid']['parties'][0]['players'][0]['equipment']
-    json.dump(gear, open('ui/holy_paladin/gear_sets/level60_phase1_synthetic.gear.json', 'w'))
 
 
 if __name__ == '__main__':
