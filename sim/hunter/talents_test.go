@@ -216,7 +216,8 @@ func TestForeverPetAbilityRows(t *testing.T) {
 
 // TestHuntersMarkDuty checks the hunter's own Hunter's Mark, which every preset casts with the raid's
 // debuff off (standards 23, Mark duty assumed): it puts the same mark on the target as the
-// debuff (143 ranged attack power at level 60, core.ForeverHuntersMarkRank4), for 2 min, at 60 mana.
+// debuff (90 ranged attack power at level 60 since Blizzard's 2026-12-04 class tuning, t/2438971,
+// core.ForeverHuntersMarkRank4), for 2 min, at 60 mana.
 func TestHuntersMarkDuty(t *testing.T) {
 	sim, hunter := newHunterSim(t, "", &proto.Debuffs{})
 	target := hunter.CurrentTarget
@@ -236,6 +237,9 @@ func TestHuntersMarkDuty(t *testing.T) {
 	}
 	if spent := mana - hunter.CurrentMana(); spent != 60 {
 		t.Errorf("Hunter's Mark cost %v mana, want 60", spent)
+	}
+	if core.ForeverHuntersMarkRank4 != 90 {
+		t.Errorf("Hunter's Mark rank 4: %v, want 90 (Blizzard 2026-12-04, was 143)", core.ForeverHuntersMarkRank4)
 	}
 	if got := table.BonusAttackPowerTaken; got != core.ForeverHuntersMarkRank4 {
 		t.Errorf("ranged attack power against the marked target: %v, want %v", got, core.ForeverHuntersMarkRank4)

@@ -35,7 +35,7 @@ func TestForeverHotfix20261103Damage(t *testing.T) {
 		want []float64
 	}{
 		{"Aimed Shot", AimedShotBonus[1:], []float64{40, 70, 115, 185, 260, 350}},
-		{"Arcane Shot", ArcaneShotBaseDamage[1:], []float64{25, 35, 50, 85, 120, 175, 220, 280}},
+		{"Arcane Shot", ArcaneShotBaseDamage[1:], []float64{18, 25, 35, 60, 84, 123, 154, 196}}, // x0.7 since Blizzard's 2026-12-04 class tuning
 		{"Serpent Sting", SerpentStingDamage[1:], []float64{15, 35, 70, 130, 200, 290, 375, 500, 675}},
 		{"Sniper Shot", SniperShotBonus[1:], []float64{320, 450, 590}},
 	} {

@@ -106,7 +106,6 @@ func init() {
 			},
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				// Forever's Volley has no cooldown.
 				for _, spell := range []*core.Spell{hunter.AimedShot, hunter.MultiShot, hunter.Volley, hunter.ArcaneShot} {
 					if spell != nil && spell.CD.Timer != nil {
 						spell.CD.Reset()

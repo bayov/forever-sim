@@ -11,7 +11,7 @@ import (
 
 // Volley activates no procs (Blizzard hotfix 2026-11-11). The one proc that saw it before was the
 // Undead hunter's Touch of the Grave, a CallbackOnCastComplete trigger on ProcMaskDirect, which
-// takes in Volley's ProcMaskRangedSpecial. Twenty Volleys, each past the 15 sec cooldown, set off
+// takes in Volley's ProcMaskRangedSpecial. Twenty Volleys, each past the 30 sec cooldown (Blizzard 2026-12-04), set off
 // no drain; twenty Multi-Shots, on the same ranged-special mask, do.
 func TestForeverVolleyActivatesNoProcs(t *testing.T) {
 	drains := func(shot func(*Hunter) *core.Spell) int {
@@ -26,7 +26,7 @@ func TestForeverVolleyActivatesNoProcs(t *testing.T) {
 		}
 		sim := core.NewSim(&proto.RaidSimRequest{
 			Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
-			Encounter:  &proto.Encounter{Duration: 600, Targets: []*proto.Target{core.NewDefaultTarget()}},
+			Encounter:  &proto.Encounter{Duration: 700, Targets: []*proto.Target{core.NewDefaultTarget()}},
 			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 		}, simsignals.CreateSignals())
 		sim.Reset()
@@ -47,14 +47,14 @@ func TestForeverVolleyActivatesNoProcs(t *testing.T) {
 		for i := 0; i < 20; i++ {
 			hunter.AddMana(sim, hunter.MaxMana(), manaMetrics)
 			// The idle rotation can hold the GCD a little past the step (the gear's haste rating shortens
-			// Volley's channel under Forever since 2026-11-18, which moves its wait off the 16 s grid).
+			// Volley's channel under Forever since 2026-11-18, which moves its wait off the 31 s grid).
 			hunter.SetGCDTimer(sim, sim.CurrentTime)
 			if !shot(hunter).Cast(sim, target) {
 				t.Fatalf("%v did not cast at %v", shot(hunter).ActionID, sim.CurrentTime)
 			}
 			// No Auto Shots: Touch of the Grave also rolls on those.
 			hunter.AutoAttacks.CancelAutoSwing(sim)
-			stepTo(sim.CurrentTime + 16*time.Second)
+			stepTo(sim.CurrentTime + 31*time.Second)
 		}
 		drain := hunter.GetSpell(core.ActionID{SpellID: 1260189})
 		if drain == nil {

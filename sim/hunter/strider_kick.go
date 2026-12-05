@@ -11,7 +11,11 @@ import (
 // (its row's third effect; wowsims/forever b8c06a0e07), which only a weave walks with. Like every run
 // speed bonus only the highest counts (MoveHeap). Savage Strikes and Predator's Edge cover it, and since client 1.60.1.70425
 // Resourcefulness does too (its mask gained Strider Kick's bit), and since 1.60.1.70707 Efficiency.
-func (hunter *Hunter) registerStriderKickSpell() {
+// Since Blizzard's 2026-12-04 class tuning (t/2438971), live Dec 4, it shares its cooldown with Aimed
+// Shot and Multi-Shot (timer): casting any of the three starts that spell's own cooldown on all of
+// them. The server change has no client category yet, and "the tooltip ... will be updated in a
+// future hotfix".
+func (hunter *Hunter) registerStriderKickSpell(timer *core.Timer) {
 	if !hunter.Talents.StriderKick {
 		return
 	}
@@ -46,7 +50,7 @@ func (hunter *Hunter) registerStriderKickSpell() {
 			},
 			IgnoreHaste: true,
 			CD: core.Cooldown{
-				Timer:    hunter.NewTimer(),
+				Timer:    timer,
 				Duration: time.Second * 8,
 			},
 		},
