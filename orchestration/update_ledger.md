@@ -506,6 +506,34 @@ Thunderclap 15588, Avatar, Enrage, Might of the Alliance/Horde, Alterac Valley r
 | HUN-HF-15 | Blizzard 12-04 | Volley gets a 30 s cooldown | minor (no single-target preset casts it) | server | missing | mechanics-20261205-1 |
 | HUN-HF-16 | Blizzard 12-04 | Strider Kick shares a cooldown with Aimed Shot and Multi-Shot | yes (Strider Kick builds) | server | missing | mechanics-20261205-1 |
 | HUN-HF-17 | Blizzard 12-04 | Summon Hawk damage about -25% ("an unintended increase to pet damage that was part of a previous fix") | yes (hawk builds) | server | missing | `sim/hunter/summon_hawk.go`; mechanics-20261205-1 |
+| DRU-HF-07 | Blizzard 12-04 (t/2438971), live 12-07 | Natural Reaction dodge 2/4/6/8/10% (was 1-5%) | tank (Bear) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| DRU-HF-08 | Blizzard 12-04 (t/2438971), live 12-07 | Thick Hide armor per level 1/2/3 (was 0.66/1.33/2) | tank (Bear) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| DRU-HF-09 | Blizzard 12-04 (t/2438971), live 12-07 | Lacerate weapon damage 20% a stack (was 10%) | tank (Bear) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| DRU-HF-10 | Blizzard 12-04 (t/2438971), live 12-07 | Maul threat multiplier 1.2 (was 1.75) | tank (Bear threat) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| DRU-HF-11 | Blizzard 12-04 (t/2438971), live 12-07 | Lacerate weapon damage threat x1.5 (was 3.33) | tank (Bear threat) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| DRU-HF-12 | Blizzard 12-04 (t/2438971), live 12-07 | Lacerate DoT threat x2.3 (was 3.33) | tank (Bear threat) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| DRU-HF-13 | Blizzard 12-04 (t/2438971), live 12-07 | Primal Bite threat x2.1 (was 3) | tank (Bear threat) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PAL-HF-13 | Blizzard 12-04 (t/2438971), live 12-07 | Righteous Fury threat bonus 80% (was 33%) | tank (Prot) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PAL-HF-14 | Blizzard 12-04 (t/2438971), live 12-07 | Seal of Fury, Judgement of Fury, Holy Shield damage about -18% | tank (Prot) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PAL-HF-15 | Blizzard 12-04 (t/2438971), live 12-07 | Seal of Fury absorbs 100% of its damage (was 50%) | tank (Prot) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PAL-HF-16 | Blizzard 12-04 (t/2438971), live 12-07 | Improved Righteous Fury 4/8/12% damage taken (was 3/6/9%) | tank (Prot) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PAL-HF-17 | Blizzard 12-04 (t/2438971), live 12-07 | Holy Shock base healing +20% | healer (Holy) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PAL-HF-18 | Blizzard 12-04 (t/2438971), live 12-07 | Oath of Light's benefits about +50% | healer (Holy) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PRI-HF-03 | Blizzard 12-04 (t/2438971), live 12-07 | Shadow Weaving 3% a stack (was 2%) | yes (Shadow) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| PRI-HF-04 | Blizzard 12-04 (t/2438971), live 12-07 | Improved Mind Flay 18/25% a later tick (was 10/20%) | yes (Shadow) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-10 | Blizzard 12-04 (t/2438971), live 12-07 | Eviscerate damage +11% | yes (every rogue) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-11 | Blizzard 12-04 (t/2438971), live 12-07 | Deadly Poison damage +35% | yes (poison builds) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-12 | Blizzard 12-04 (t/2438971), live 12-07 | Instant Poison damage +20% | yes (poison builds) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-13 | Blizzard 12-04 (t/2438971), live 12-07 | Garrote damage +18% | yes (Garrote openers) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-14 | Blizzard 12-04 (t/2438971), live 12-07 | Rupture damage +18% | yes (Rupture builds) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-15 | Blizzard 12-04 (t/2438971), live 12-07 | Mutilate 100% weapon damage (was 90%), +50% on poisoned targets (was 20%) | yes (Assassination) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-16 | Blizzard 12-04 (t/2438971), live 12-07 | Aggression 10/20/30% to Eviscerate and Sinister Strike (was 5/10/15%) | yes (Combat) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-17 | Blizzard 12-04 (t/2438971), live 12-07 | Hemorrhage 145%/210% dagger (was 100/145%), Rupture and Garrote +40% (was 15%) | yes (Subtlety) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-18 | Blizzard 12-04 (t/2438971), live 12-07 | Boot Knife also takes 10 Energy off the next finisher | yes (Subtlety) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| ROG-HF-19 | Blizzard 12-04 (t/2438971), live 12-07 | Death Mark's stored damage cap +50% | yes (Subtlety) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| SHA-HF-13 | Blizzard 12-04 (t/2438971), live 12-07 | Call of Thunder also halves Lightning Bolt and Chain Lightning mana cost | yes (Elemental mana) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| SHA-HF-14 | Blizzard 12-04 (t/2438971), live 12-07 | Lightning Mastery cooldown 2 min (was 3) | yes (Elemental) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
+| SHA-HF-15 | Blizzard 12-04 (t/2438971), live 12-07 | Maelstrom Weapon also +1/3/5/7/9% spell hit and +3-15% Lightning Bolt damage a stack | yes (Enhancement) | server (not in 71309) | in progress (class tuning round 12-05) | finding mechanics-20261205-1 |
 
 ## Per-class ledgers
 
