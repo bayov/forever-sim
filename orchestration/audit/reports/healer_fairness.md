@@ -1,16 +1,45 @@
-# Healer fairness pass 40 (2026-12-04, master bebbff3ab)
+# Healer fairness pass 41 (2026-12-05, master fb177b9cb)
 
-Result: quiet. No re-bench: nothing in c71804655..bebbff3ab reaches a healbench request. Baseline stays
-`ref/healer_fairness/bench_39c0f8d.tsv` (pass 39, below). Still open: -20261124-1, -20261115-1, -20261104-4.
+Result: quiet. Re-benched the 6 presets the range reaches plus the raid row (42 of 63 cells; the tank priests and
+tank druid have no filler and no changed input, so they carry over): `ref/healer_fairness/bench_fb177b9.tsv`.
+Both rankings unchanged. Still open: -20261124-1, -20261115-1, -20261104-4.
 
-| File(s) | Change | Reaches a healer? |
+| File(s) in bebbff3ab..fb177b9 | Change | Reaches a healer? |
 |---|---|---|
-| `sim/shaman/windfury_weapon.go` (watched) | comment: log evidence for the 20% proc and totem strikes rolling it | no: comment only, and no resto request uses Windfury Weapon |
-| `sim/core/racials_forever.go` | Touch of the Grave: area-dot casts (Consecration, Blizzard, Rain of Fire) roll nothing | no: healer requests are Human or Skyborne Windshaper, none Undead |
-| `tools/rotopt/phase0_content.json` | AV Exalted items 19308-19325, 21563: notes now say both factions | no: all still `infeasible`; no healer gear or raid filler change |
-| `sim/testdata/report_hashes.txt` | only paladin DPS builds moved | no: the raid filler (Frost mage) hash is unchanged |
+| `sim/paladin/holy_talents.go` | Oath of Light lasts 60 min (Nov 25 hotfix) | yes, both Holy paladin presets (in the bench below) |
+| `sim/paladin/items.go`, `soc.go` | Libram of Law raises Judgement of Command | no: damage only |
+| `sim/shaman/healing.go` | Riptide mana from client 70790 (150/180/230 for 147/180/231) | yes, 1 mana; tank shaman 1.299 -> 1.300 (Chromaggus +0.002 only) |
+| `tools/healbench/req/paladin_holy*.json`, its gear set | ring 18103 -> Don Rodrigo's Band 22433 (f430903bd re-rank) | yes; request still equals the gear set |
+| other healers' `bis.json` | ring re-rank | no: their gear sets (and requests) unchanged; all 9 requests equal their sets |
+| `sim/core/consumes.go`, `sim/mage/mana_gem.go` (not watched) | mana gems share a 60 s category with Demonic Rune and Healthstones | the raid filler (Frost mage: gem + rune), so every raid cell; healers use the rune alone |
+| `orchestration/standards.md` | owned-items rule (43) | text |
 
-The previous pass's report follows.
+Bench: healbench built at fb177b9 (`--tags=with_db`), `screen.sh`, seed 101, 1,000 iterations, against `bench_39c0f8d.tsv`.
+
+| Role | Healer | Was | Now | Change |
+|---|---|---|---|---|
+| tank | Discipline priest | 1.341 | 1.341 (not re-run) | |
+| tank | Holy priest | 1.314 | 1.314 (not re-run) | |
+| tank | Restoration druid | 1.311 | 1.311 (not re-run) | |
+| tank | Restoration shaman | 1.299 | 1.300 | +0.001 |
+| tank | Holy paladin | 1.232 | 1.236 | +0.004 (ring, Oath) |
+| raid | Holy priest | 1.838 | 1.824 | -0.014 (filler) |
+| raid | Restoration druid | 1.726 | 1.739 | +0.013 (filler) |
+| raid | Restoration shaman | 1.720 | 1.708 | -0.012 (filler, Riptide 1 mana) |
+| raid | Holy paladin | 1.667 | 1.677 | +0.010 |
+
+Attribution, raid paladin: the same binary with the old ring (18103) gives 1.672 (`raid_paladin_oldring_fb177b9.tsv`),
+so filler +0.005, ring and Oath +0.005. The raid priest and druid requests did not change, so their moves (Holy per file
+-0.052..+0.012; druid -0.014..+0.066, Magmadar) are the filler's new gem/rune cooldown and its RNG; within the raid row's
+seed noise (about 0.02). Druid raid per file: Onyxia 1.230, Brood 1.135, Chrom 1.441, Golemagg 3.053, Magmadar 2.292,
+Ragnaros 1.609, Vael 1.413.
+
+Conclusions: tank Disc, Holy, druid, shaman, paladin (paladin 5% behind the shaman); raid Holy leads by 0.085, druid
+0.031 ahead of the shaman, paladin last 0.031 behind. Same terms (step 1): only the paladin's ring changed, matching its
+set; consumables, buffs and races as pass 39. Roles (step 3) unchanged. Logs (step 2) still blocked by -20261104-4.
+
+Note: `source tools/audit/setup.sh` in the same shell as each command that uses `$AUDIT_WORK`; this pass's scratch
+landed in `/healer_fairness` because a later call didn't.
 
 ---
 

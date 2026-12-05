@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### consumables-20261205-1: standards 7 still says casters don't use Enchant Weapon - Revelation, but the Phase 0 sets and the sim do
+- severity: low (docs only; no DPS effect)
+- affects: orchestration/standards.md rule 7; ui/{balance_druid,mage,shadow_priest,warlock}/gear_sets/level60_phase0_* (weapon enchant 1248805)
+- found: 2026-12-05, master fb177b9cb
+- evidence: standards 7 says Revelation "is NOT used by casters other than the enhancement shaman (its sim trigger list was written for shaman shocks and misfires on other casters)". Since 2026-11-25 sim/common/enchant_effects.go models it per class from EV-0149 logs (RevelationClassChance: mage 8.94%, warlock 8.84%, priest 8.65%, druid 7.9%), and the Phase 0 sets for balance, arcane mage, shadow/smite priest, demonology and destruction (and the Affliction shadow bolt build) wear 1248805. Commit e3c3c5e45 moved Affliction to Mighty Intellect (+1.9), so the choice is per build and sim-ranked. scan.sh's "Revelation outside the shamans" greps the word, not the id, so it can't see this.
+- proposed fix: reword standards 7 to say Revelation is modeled for every caster and ranked per build against Mighty Intellect; make scan.sh's banned list drop 1248805 and, for Phase 0 sets, 2544 (Arcanum of Focus, a Dire Maul libram the Phase 0 enchant list allows, phase0_enchants.json 22844).
+- needs: orchestrator fix
+
 ### consumables-20261202-1: Elixir of Ferocity beside Mongoose or Cunning now gives only its 18 Strength (the 18 Agility is dropped)
 - severity: medium (estimate, not sim-measured: the pass ran without sims; about 18 Agility is roughly 36 AP and 0.9% crit for rogue, feral, warrior, hunter melee, so likely 0.5 to 1.5% DPS on the agility specs)
 - affects: ui/{rogue,warrior,feral_druid,hunter}/presets.ts and mksettings spec_rogue60/warrior/feral/hunter.go (Mongoose + Ferocity); ui/{retribution_paladin,enhancement_shaman}/presets.ts and spec_ret/spec_enh.go (Cunning + Ferocity; Enhancement's Cunning Intellect also adds nothing beside its Greater Intellect)

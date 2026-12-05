@@ -798,3 +798,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-04 21:00 | tank_gear | hotfix follow-up | master 39e4bce88 | 1 resolved | Chained Essence beats Blackhand's Breadth on every tank preset; no change
 2026-12-04 21:00 | healer_mechanics | hotfix follow-up | master 39e4bce88 | 3 resolved | Oath 60 min, Mana Well EnergizeMP5, Riptide 150 / 180 / 230
 2026-12-04 21:00 | gear | hotfix follow-up | master 39e4bce88 | fix | five rogue effects files re-measured on the Blackhand's Breadth sets (TestEffectsFilesMatchGearSets failed on master)
+2026-12-05 01:10 | results | pass 122 | master fb177b9cb | 1 new finding | 45 of 68 metas' published.dps still hold the 12-03 re-sim (low)
+2026-12-05 01:10 | rotations | pass 93 | master fb177b9cb | 1 new finding | Chained Essence of Eranikus still named in rotations that no longer wear it (low, +0.00)
+2026-12-05 01:10 | gear | pass 95 | master fb177b9cb | quiet | no Phase 0 list or gear set changed; requests wear their lists
+2026-12-05 01:10 | consumables | pass 126 | master fb177b9cb | 1 new finding | standards rule 7 says casters skip Revelation, sim models it (low, docs)
+2026-12-05 01:10 | mechanics | pass 122 | master fb177b9cb | 2 new findings | Dec 4 hunter buff cuts not in sim (high); Healthstone shouldn't start 60 s cooldown (low)
+2026-12-05 01:10 | fairness | pass 74 | master fb177b9cb | 1 new finding | Frostfire best race now Gnome +2.6 over Human (low); fairness-20261203-1 resolved
+2026-12-05 01:10 | healer_mechanics | pass 41 | master fb177b9cb | quiet | Riptide, Oath, Mana Well match client 71139
+2026-12-05 01:10 | healer_rotations | pass 37 | master fb177b9cb | quiet | 41 of 63 bench rows moved from the Frost mage filler cooldown; no verdict flipped
+2026-12-05 01:10 | healer_gear | pass 24 | master fb177b9cb | quiet | Holy paladin ring 22433; open findings unchanged
+2026-12-05 01:10 | healer_fairness | pass 41 | master fb177b9cb | quiet | rankings unchanged
+2026-12-05 01:10 | tank_mechanics | pass 43 | master fb177b9cb | quiet | hotfixes reach no tank preset
+2026-12-05 01:10 | tank_rotations | pass 42 | master fb177b9cb | quiet | baseline re-run; paladin rows moved within error
+2026-12-05 01:10 | tank_gear | pass 25 | master fb177b9cb | quiet | no tank list or set changed
+2026-12-05 01:10 | tank_fairness | pass 44 | master fb177b9cb | quiet | no tank input changed

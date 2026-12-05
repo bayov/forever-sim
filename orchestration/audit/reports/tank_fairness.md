@@ -1,29 +1,26 @@
-# tank_fairness pass 43
+# tank_fairness pass 44
 
-Master bebbff3ab (last: c71804655, pass 42 audited 30f899428). Due: watched `sim/core/racials_forever.go` changed
-(a2fd6e654: Touch of the Grave no longer rolls on the cast of an area spell such as Consecration; a third trigger rolls
-on hits an area spell deals at the moment of its cast, EV-0115 / EV-0116). Also in range: `sim/shaman/windfury_weapon.go`
-(comment only, b701f8b3d).
+Master fb177b9cb (last: bebbff3ab, pass 43). Due: 19 watched files changed in 17 commits: the 14 tank Phase 0 lists
+(f430903bd, ring re-rank after Don Rodrigo's Band opened to both factions), `sim/paladin/{holy_talents,items,soc}.go`
+and `sim/shaman/healing.go` (9855e5fac, hotfix follow-up), and `orchestration/standards.md` (standards 43, the
+already-owned pick rule, user 2026-12-02).
 
-Quiet. The rule applies to every Undead caster alike and is sourced from logs; it barely moves the tanks.
+Quiet. No tank request, gear set, APL or code path a tank preset uses moved, so nothing was re-benched.
 
 ## What I checked
 
-| check | result |
+| change | reaches a tank preset? |
 |---|---|
-| tank preset races (`tools/tankbench/req/*.json`) | paladin x3 and warrior x3 Undead; bear Night Elf / Tauren; Warden Troll / Tauren (no Touch of the Grave) |
-| tankbench, six scoring bosses, 3,000 iterations, seed 1, the six Undead presets | built with `--tags=with_db` from the audit CLI tree at bebbff3ab |
-| warrior rows | identical to pass 41 (no area dot in its APLs) |
-| paladin rows | within about 2 sigma of pass 41 (table below) |
-| requests, boss files, presets | unchanged since pass 41 |
+| tank bis lists, finger re-rank | no: Don Rodrigo's Band is infeasible, ranked not picked; no `gear_sets` or `tools/tankbench/req` file changed for any tank |
+| standards 43, owned items | "owned Dec 2" notes on the four Warden lists only (shaman owned); no owned pick, Warden gear sets unchanged. A user ruling, so the class asymmetry it allows is settled |
+| Oath of Light 5 -> 60 min | Holy talent; tank paladins run 05005 / 04 Holy, fights 180 s, no effect |
+| Libram of Law on Seal of Command | no tank request wears Libram of Law (272435) |
+| Riptide mana (client 70790 costs) | healer spell, not in the Warden APLs |
+| replenish category 60 s CD (gems, Healthstones, Demonic Rune) | Warden's only conjured is the Demonic Rune, which keeps its own 2 min CD; nothing else shares |
+| Mana Well as periodic energize | changes Innervate scaling only; no tank Innervate |
+| Shahram stun on stun-immune bosses, Frightalon's Weakening Disease | neither item in a tank set |
 
-| paladin preset (own weight) | pass 41 | pass 43 | ± | TPS | DTPS |
-|---|---|---|---|---|---|
-| Max threat (w 1/3) | 4052.5 | 4060.3 | 3.7 | 1959 -> 1961 | 445 -> 444 |
-| Balanced (w 1) | 3289.3 | 3289.7 | 6.2 | 1862 -> 1862 | 421 -> 420 |
-| Max survival (w 3) | 1652.8 | 1659.0 | 14.7 | 1495 -> 1493 | 378 -> 379 |
-
-Baseline `ref/tank_fairness/summary.tsv`: the paladin rows replaced with pass 43's; the rest are pass 41's (unchanged code paths).
+Baseline `ref/tank_fairness/summary.tsv` unchanged (paladin rows pass 43, the rest pass 41).
 
 ## Ranking (unchanged)
 
@@ -32,10 +29,9 @@ Max survival 2086 / 1893 / 1659 / -283. See `orchestration/fairness_tanks.md`.
 
 ## Open findings, still open (none fixed in the range)
 
-- -20261126-3 paladin Max threat build beats Balanced at w 1: re-measured, 3346.6 against 3281.0 (two seeds, 3,000
-  iterations), +66 (2.0%, was +54).
+- -20261126-3 paladin Max threat build beats Balanced at w 1 (+66, pass 43).
 - -20261126-2 price coverage of tank and healer picks.
-- -20261125-1 bear Max threat build beats Balanced at w 1 (+53, pass 41; bear unaffected this pass).
+- -20261125-1 bear Max threat build beats Balanced at w 1 (+53, pass 41).
 - -20261124-1 Stoneform only cast by the warrior APLs.
 - -20261105-1 paladin never drinks its potion.
 - -20261104-2 paladin takes about half the warrior's damage (user calls a, b, c).
@@ -44,5 +40,5 @@ Max survival 2086 / 1893 / 1659 / -283. See `orchestration/fairness_tanks.md`.
 No new findings.
 
 Reproduce: build tankbench in `/tmp/audit-cache/cli/<sha>/tree` with `go build --tags=with_db -o $AUDIT_WORK/tank_fairness/tankbench ./tools/tankbench`
-(a plain build has no item db), then `tools/audit/tank_fairness/bench.sh <dir> 3000 1 tools/tankbench/req/paladin_protection_*.json`
+(a plain build has no item db), then `tools/audit/tank_fairness/bench.sh <dir> 3000 1 tools/tankbench/req/<preset>.json`
 and `summary.py <dir>`.

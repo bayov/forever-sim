@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:58:09Z",
- "pass": 73,
- "result": "quiet",
- "baseline": "39c0f8df0fc5663f30d150b373eea49ff2af0691",
+ "last_pass_at": "2026-12-05T01:10:05Z",
+ "pass": 74,
+ "result": "findings",
+ "baseline": "fb177b9cbef523573e1fc887983b19c05d00006a",
  "client_build": "1.60.1.71139",
- "baseline_note": "39c0f8df0: full 5k race sweep after the Dec 1 hotfixes and the Nov 22-28 Forever updates; report not re-simmed",
- "note": "Master bebbff3ab: Touch of the Grave area-cast fix (a2fd6e654) -0.3 to -1.0 on Undead Ret only (paired 20k); no leak, no new finding; baseline kept at 39c0f8df0 (no sweep).",
- "checked_at": "2026-12-04T18:58:50Z"
+ "baseline_note": "fb177b9: full 5k race sweep after the hotfix follow-up and the report regeneration",
+ "note": "Master fb177b9: full sweep; all moves attributed (Destiny, Blackhand, rings, Enh set, gem/Robe category, Libram); report current; fairness-20261205-1 new, 20261203-1 resolved.",
+ "checked_at": "2026-12-05T01:10:23Z"
 }

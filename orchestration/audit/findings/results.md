@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### results-20261205-1: 45 metas' published.dps still hold the 12-03 re-sim; builds.json (fb177b9) is current
+- severity: low (builds.json matches my 20k seed-1 run within 1.2 on all 68; only the metas lag, so runreq.sh and verify.py flag them OFF)
+- affects: tools/dps_report/req/*.meta.json (45 of 68), mainly warrior arms (+38 to +48), Ret/Ret Shock/Sub Holy (+6 to +32), rogues (+6 to +10), Enhancement, Survival, Affliction
+- found: 2026-12-05, master fb177b9
+- evidence: shared run /tmp/audit-work/runs/master vs meta: 56 of 68 moved >0.5, max +47.5 (arms_dragonkin 965.4 -> 1012.9). Same run vs ui/dps_report/data/builds.json: 15 of 68 over 0.5, max 1.14 (fury_2h-duty-sunder), all noise at 20k. Causes are in the commits: e3c3c5e45 Destiny on Arms/Ret (+37 Arms per its message), 984ba9d81/9855e5fac mechanics fixes, bd534ba0b Enhancement gear (+6).
+- proposed fix: set the metas' published.dps and source from builds.json; refresh ref/results/req_summary.txt.
+- needs: orchestrator fix
+
 ## Resolved
 
 ### results-20261203-1: four Enhancement requests still wear the old rings and boots; the Phase 0 rerank (0c398ab38) is not in them (+6.1 DPS on regen)

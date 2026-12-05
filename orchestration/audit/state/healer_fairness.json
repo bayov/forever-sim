@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:51:15Z",
- "pass": 40,
+ "last_pass_at": "2026-12-05T01:05:00Z",
+ "pass": 41,
  "result": "quiet",
- "baseline": "39c0f8df0",
- "note": "c71804655..bebbff3ab: nothing reaches a healer request (Windfury Weapon comment only; Touch of the Grave area-cast rule, no Undead healer; AV Exalted notes still infeasible; only paladin DPS hashes moved). Bench baseline stays bench_39c0f8d.tsv. 3154d8c4e..39c0f8df0: all 63 cells re-benched (seed 101, 1,000 it, bench_39c0f8d.tsv). 08ddfa19d (Dec 1 hotfixes, 15 health per Stamina) lifts tank +0.131..+0.166 and raid +0.324..+0.398, reordering both roles; tank row at 5a5032f09^1 equals pass 38 (tank_pre08ddfa1.tsv). Page heal_builds.json predates it: healer_fairness-20261203-1. Genesis/Tranquility, Chastise, shaman Clearcasting reach no healer request.",
+ "baseline": "fb177b9cb",
+ "note": "bebbff3ab..fb177b9cb: paladin ring 18103->22433 + Oath of Light 60 min, Riptide client mana, raid filler's mana gem sharing Demonic Rune's 60 s category (9855e5fac). Re-benched 42 cells (all raid, tank paladin and shaman; seed 101, 1,000 it) into bench_fb177b9.tsv, tank priests/druid carried from bench_39c0f8d. Tank Disc 1.341, Holy 1.314, druid 1.311, shaman 1.300, paladin 1.236; raid Holy 1.824, druid 1.739, shaman 1.708, paladin 1.677. Rankings unchanged.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-04T18:58:50Z"
+ "checked_at": "2026-12-05T01:10:23Z"
 }

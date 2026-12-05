@@ -28,6 +28,10 @@
   and 4 globes are spent before it drops; with another totem, 3.
 - update 2026-12-03 (master 39c0f8df0f): Genesis on Tranquility (23e7db886, finding -18) landed with no test; wanted: a
   Restoration druid at Genesis 5/5 heals 1.10x per Tranquility tick against Genesis 0 (sim/druid tests have no Genesis case).
+- update 2026-12-05 (master fb177b9cbe): 9855e5fac landed Oath of Light's 60 min (-19) and the Mana Well on EnergizeMP5
+  (-17) with no test. Wanted: under Forever the Oath aura's duration is 60 min (5 min in Era), and an Innervate (or
+  Energized) with the camp Mana Well on raises regen by the multiplier on Spirit regen only, not the Well's 29 mp5.
+  Riptide's 150 / 180 / 230 is pinned (sim/shaman/enhancement/healing_test.go:294, :369).
 
 ## Resolved
 

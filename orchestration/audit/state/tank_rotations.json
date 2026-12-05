@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:51:00Z",
- "pass": 41,
+ "last_pass_at": "2026-12-05T00:51:00Z",
+ "pass": 42,
  "result": "quiet",
  "baseline": "ref/tank_bench/summary.tsv",
- "client_build": "1.60.1.70959",
- "note": "Only a comment in sim/shaman/windfury_weapon.go changed; no tank-executed code, request or encounter moved, so the baseline was not re-run. Open user-call findings unchanged. Windfury timing item not done.",
- "checked_at": "2026-12-04T18:58:50Z"
+ "client_build": "1.60.1.71139",
+ "note": "Baseline re-run on fb177b9cb (91 runs, 1000 iters): warrior, bear and Warden bit-identical, paladin within error (Touch of the Grave off Consecration, a2fd6e654). The 18 gated files are paladin/shaman code no tank request reaches and BiS lists tankbench doesn't read. Windfury timing item not done.",
+ "checked_at": "2026-12-05T01:10:23Z"
 }

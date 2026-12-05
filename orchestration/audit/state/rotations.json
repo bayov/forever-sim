@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:54:22Z",
- "pass": 92,
- "result": "quiet",
- "note": "c71804655..bebbff3ab: no APL logic changed; Touch of the Grave no longer rolls on area casts (Consecration) reaches Undead paladins, Consecration still +88-93 DPS paired; Windfury Weapon comment-only. Baseline unchanged.",
+ "last_pass_at": "2026-12-05T01:01:14Z",
+ "pass": 93,
+ "result": "findings",
+ "note": "bebbff3ab..fb177b9cb: no APL logic changed; gear and sim (category 30, Libram of Law JoC, Oath 60 min) moved builds. New low finding rotations-20261205-1 (stale inert 10455 lines). Arms HS 90 holds on Destiny. Baseline refreshed.",
  "client_build": "1.60.1.71139",
- "baseline": "baseline_39c0f8d_3000it_seed424242.tsv",
- "checked_at": "2026-12-04T18:58:50Z"
+ "baseline": "baseline_fb177b9_3000it_seed424242.tsv",
+ "checked_at": "2026-12-05T01:10:23Z"
 }

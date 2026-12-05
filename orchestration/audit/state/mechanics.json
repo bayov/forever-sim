@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:52:38Z",
- "pass": 121,
+ "last_pass_at": "2026-12-05T00:51:38Z",
+ "pass": 122,
  "result": "findings",
- "note": "c71804655..bebbff3ab: a2fd6e654 (Touch of the Grave: AOEDot casts roll nothing, hit-at-cast rolls; log-backed, test passes with_db) and b701f8b3d (Windfury Weapon comment only) verified; Dec 3 hotfix notes (t/2403040/18) read: Sanctified Judgement and Shank/Preparation filed, Relentless Strikes already by rank, Eye for an Eye / Dire Maul tributes not simmed. Client 71139 unchanged (gate); dev notes thread still 8 posts.",
+ "note": "bebbff3ab..fb177b9: 9855e5fac (fixes for open findings) verified on 71139; Healthstone category 30 filed (mechanics-20261205-2). Blue post t/2438971 Dec 4/7 class tuning (Hunter's Mark 90, Trueshot 90, five classes) filed as mechanics-20261205-1. Dev notes 8 posts; hotfix thread still post 18.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-04T18:58:50Z",
+ "checked_at": "2026-12-05T00:51:38Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -29,7 +29,7 @@
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114450-114510 via the daily update (TASKS.md c4c24b024): Wrack flag, Muculent Rot, Band of Don, cosmetic items; no shared sim mechanic"
  },
- "blue_tracker_seen": "2026-12-03T18:49:00Z",
+ "blue_tracker_seen": "2026-12-04T22:25:26Z",
  "hotfix_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040/18",
   "date": "2026-12-04T00:06:30Z",
@@ -37,8 +37,9 @@
   "note": "notes dated December 3"
  },
  "blue_post_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2429007",
-  "date": "2026-11-25T18:32:04Z",
-  "title": "Balance Druid Adjustments - November 25"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
+  "date": "2026-12-04T19:36:21Z",
+  "edited": "2026-12-04T21:11:10Z",
+  "title": "Class Tuning Incoming – December 4, 7"
  }
 }

@@ -4,11 +4,20 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### rotations-20261205-1: Stale Chained Essence of Eranikus (10455) lines in builds that no longer wear it
+- severity: low (inert: measured 0.00 DPS; dead lines and misleading notes only)
+- affects: druid__feral-cat, druid__feral-cat-duty-ff (Elune's Light gate, priorityList[2]); rogue__combat-daggers, rogue__combat-swords, rogue__mutilate, rogue__seal-fate-daggers, rogue__subtlety (trinket cast line, e.g. subtlety priorityList[10]); paladin__level_60_sub_holy_undead (priorityList[0]); all four shaman__enhancement builds (Rage of the Farseer gate, priorityList[4])
+- found: 2026-12-05, master fb177b9cb
+- evidence: 458994177 (fairness-20261203-2) moved feral, rogue and Sub Holy Undead from 10455 to Blackhand's Breadth (13965, passive); Enhancement already wore 19289 + 13965. None of these builds wears an on-use trinket now, but their rotations still name `{"itemId": 10455}` (feral 3x, Enhancement 3x, Sub Holy Undead 2x, rogues 1x). The sim drops the unknown-item terms: removing the whole condition from feral's Elune's Light (`{"castSpell":{"spellId":{"spellId":1259799}},"condition":{"or":[auraIsActive 10455, spellTimeToReady 10455 > remaining-10s, spellUsesLostByDelay ...]}}`) and from Enhancement's Rage of the Farseer (425336) gives B-A = +0.00 ±0.00 at 120/180/300 s on both seed sets (S0 1e6 and 2e8, 20k it; A at 180: feral 1044.7, Enhancement Level 60 953.9). The Phase 0 trinkets item in passes/rotations.md says a build without an on-use trinket shouldn't keep a trinket line.
+- proposed fix: in the APLs those reqs embed, drop the 10455 cast lines (rogues, Sub Holy Undead's priorityList[0]) and drop the 10455 terms from feral's Elune's Light and Enhancement's Rage of the Farseer conditions (cast on cooldown); no DPS change expected, regenerate the reqs.
+- needs: orchestrator fix
+
 ### rotations-20261204-1: Robe of the Archmage's press rule now spends the 60 s category a mana gem or Demonic Rune needs
 - severity: medium (mage__frostfire -9.7, -1.1%, from the category fix alone; part of it may be won back by when the robe is pressed)
 - affects: mage__fire, mage__frostfire, mage__frost (Phase 0 sets wear Robe of the Archmage 14152 with a mana gem and Demonic Rune)
 - found: 2026-12-04, master 39e4bce88 + the category fix (9855e5fac)
 - evidence: mechanics-20261123-1's fix puts the robe, the gems, Demonic Rune and the Healthstones on one 60 s spell category timer (client 71037). The robe's MajorCooldown presses it whenever the mage is 625 mana short (sim/common/forever_armor_uses.go), which can hold a gem or rune for 60 s. 20k, seed 1: frostfire 862.2 -> 852.5, fire 917.3 -> 912.9.
+- update 2026-12-05, master fb177b9cb: the category fix (9855e5fac) is on master; the press rule in sim/common/forever_armor_uses.go is unchanged. Baseline (3000 it, seed 424242) frostfire 863.0 -> 853.5, fire 918.4 -> 914.9; shared run vs published frostfire -8.7, fire -4.1. Still open.
 - proposed fix: try pressing the robe only when the gem and rune are both on their own cooldown or spent (or after the first gem), paired 20k on two seeds on the three mage requests; keep the press rule that wins.
 - needs: worker fix
 

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:54:42Z",
- "pass": 94,
+ "last_pass_at": "2026-12-05T01:02:03Z",
+ "pass": 95,
  "result": "quiet",
- "note": "Pass 94: master bebbff3ab8. Only change: phase0_content.json dropped the Horde faction tag from 10 Alterac Valley reward items (now Frostwolf or Stormpike Exalted, open to both; all infeasible, never picked). No list, gear set or request changed, no standards change. phase0_check.py finds only known items (Enh findings 1 and 2, DPS close calls under 2 DPS). Enh findings 1 and 2 still open.",
+ "note": "Pass 95: master fb177b9. Requests regenerated, no list or gear set changed. phase0_check: only known close calls (<2 DPS) and tank/healer flags. List dps vs shared run 0.4 to 2.3% under (known fight difference). No findings open.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-04T18:58:50Z"
+ "checked_at": "2026-12-05T01:10:23Z"
 }

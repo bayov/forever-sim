@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T18:53:40Z",
- "pass": 43,
+ "last_pass_at": "2026-12-05T00:50:41Z",
+ "pass": 44,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 43, master bebbff3ab. Touch of the Grave no longer rolls on area casts (a2fd6e654): re-benched the six Undead paladin and warrior presets, seed 1, 3,000 iterations (paladin +0.4 / +7.8 / +6.2, noise; warrior identical); paladin rows in the baseline refreshed. Finding -20261126-3 re-measured +66 on two seeds.",
- "checked_at": "2026-12-04T18:58:50Z"
+ "note": "Pass 44, master fb177b9cb. No tank input moved: tank bis lists re-ranked fingers only (no pick changed, gear sets and tankbench requests untouched); owned-item notes (standards 43) tag Warden lists only, no owned pick; paladin hotfixes (Oath of Light 60 min, Libram of Law on SoC) and Riptide mana miss every tank preset; core replenish-category CD, camp mana well, Shahram stun and Frightalon reach no tank request. Not re-benched; baseline unchanged.",
+ "checked_at": "2026-12-05T01:10:23Z"
 }

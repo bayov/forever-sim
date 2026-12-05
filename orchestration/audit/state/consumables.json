@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "bebbff3ab8032dd7eb42d25a1787752f00f03154"
+  "master": "fb177b9cbef523573e1fc887983b19c05d00006a"
  },
- "last_pass_at": "2026-12-04T06:49:57Z",
- "pass": 125,
- "result": "quiet",
- "note": "Only comment and leveling-plan changes in enhancement_shaman and tank_warrior presets.ts (mobLevelOffset -1 on the leveling encounter); no consumes, buffs or debuffs moved. Open findings unchanged.",
+ "last_pass_at": "2026-12-05T00:50:45Z",
+ "pass": 126,
+ "result": "findings",
+ "note": "No presets.ts, mksettings, debuffs or enchant-table change. Moved: replenish category cooldown (gems, Healthstone, rune, Robe), Might of Shahram and Frightskull Forever values, world-buff raid flag comment, Affliction Revelation to Mighty Intellect, trinket swaps in Phase 0 sets (gear pass). One low docs finding (standards 7 on Revelation).",
  "client_build": "1.60.1.71139",
  "checked_at": "2026-12-04T18:58:50Z"
 }

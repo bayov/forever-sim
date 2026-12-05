@@ -4,11 +4,20 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261205-1: The mana gem / Robe of the Archmage shared cooldown (9855e5fac) cost Frostfire 9.5 and made Gnome its best race, 2.6 over Human
+- severity: low (0.3% on mage__frostfire; no place in the ranking changes)
+- affects: mage__frostfire (report race Human)
+- found: 2026-12-05, master fb177b9
+- evidence: 9855e5fac puts the mana gems on spell category 30 with Robe of the Archmage (sim/mage/mana_gem.go, Character.GetReplenishCategoryCD); Frostfire 862.6 -> 853.1 at Human in the 5k sweep, Fire 919.7 -> 915.5 (both wear the Robe and use gems; Arcane, gems without the Robe, and Frost, the Robe without gems, don't move). Paired 20k, seeds 1 / 1000003, report request with only the race changed, CLI fb177b9: Human 852.5 / 853.1, Gnome 855.0 / 855.9 (+2.62), Undead 851.6 / 851.6 (-1.20). Before the change Human was best (39c0f8df0 sweep: Human 862.6, Undead 861.2). The Robe still holds the chest after the change (paired 20k: Frostfire Robes of Dark Summons -6.2, Alanna's Embrace -5.6; Fire -4.9 / -8.0), so the list is not stale. Script: $AUDIT_WORK/fairness/robe/race.py (scratch).
+- proposed fix: re-pick Frostfire's race (standards 16, 29) with a Gnome race rotation check and move the request if Gnome holds; or record why Human stays.
+- needs: orchestrator fix
+
 ### fairness-20261204-1: warlock__affliction_shadow_bolt wears the Affliction set but wants Revelation, which the set no longer has
 - severity: low (no number is wrong now; a request rebuilt from the set would lose 26.7, 3.3%)
 - affects: warlock__affliction_shadow_bolt and its Gnome and Human race rows
 - found: 2026-12-04, e3c3c5e45
 - evidence: the shadow bolt build shares level60_phase0_affliction(_alliance) item for item. 20k seed 1 on the same CLI: Revelation 814.2, Mighty Intellect 787.5. Its request and race rows were left on Revelation, so they no longer match the set's enchant.
+- 2026-12-05 (pass 74, fb177b9): unchanged; the request still wears Revelation on the shared set (no own set). Still open.
 - proposed fix: give the shadow bolt build its own gear set (a copy with Revelation) and point its meta's gearSet at it, or rank the build's enchants on its own row in bis_phase0.sh.
 - needs: orchestrator fix
 
@@ -17,19 +26,10 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - affects: warrior__fury (Orc), warrior__arms (Orc), warlock__demonology (Orc), warlock__destruction (Orc), mage__arcane (Gnome), mage__fire (Human), mage__frost (High Order), rogue__subtlety (Night Elf); every Undead build moved +3 to +6 (rogues, Ret, Shadow, Smite, Affliction, Destruction Fire)
 - found: 2026-12-03, master 39c0f8df0
 - evidence: cause 08ddfa19d (Character.addForeverStaminaHealth; its message says "DPS moves only in Undead presets (Touch of the Grave drains 5% of max health)"); sim/core/racials_forever.go:557 drains 5% of max health. Paired 20k, seeds 1 / 1000003, report request with only the race changed (tools/audit/fairness/swap.py <id> race Undead, CLI 39c0f8df0): Demonology +6.55 (891.4 / 891.7 -> 898.3 / 898.0), Fury DW +5.29, Arcane +4.87, Destruction +4.71, Arms +3.93, Fire +3.75, Subtlety +2.85, Frost +1.47. 5k sweep agrees (table in reports/fairness.md). The hotfix is Blizzard's (standards 41), so the move is real; the race picks are what's stale. A swap of race alone keeps the request's faction set and rotation, so the Horde set and a race rotation check (standards 29) may shift the numbers a little. Folds in fairness-20261125-3 (Demonology / Destruction), which this widens.
+- 2026-12-05 (pass 74, fb177b9, 5k sweep): preset races unchanged; Undead over the report race: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Subtlety +4.0, Arms +2.3 (Destiny), Fire +2.2, Frost +2.3. Still open.
 - proposed fix: re-run the race pick (standards 16, 29) for the eight specs on the current sim with their Horde Phase 0 set, move the ones where Undead holds, and re-sim with the pending report re-sim (results-20261202-1); or record why each stays.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated and deployed, master 6107065cd1): the published race tables now show Undead first for all eight (Fury 982.1 vs Orc 976.8, Arms 939.1 vs 935.1, Demonology 897.8 vs 891.5, Destruction 872.2 vs 867.5, Arcane 835.6 vs Gnome 831.0, Fire 920.8 vs Human 917.0, Frost 725.1 vs High Order 724.2, Subtlety 798.2 vs Night Elf 794.9). The preset races are unchanged: the race pick (standards 16, 29) with each spec's Horde set is class work. Still open.
-
-### fairness-20261203-1: The re-rank after the Dec 1-2 fix batch reached only Enhancement and the BM / MM / LW hunter lists, worth +20 to +26 DPS to those hunters; Survival and the other 22 DPS lists are still on pre-batch sims
-- severity: high (the hunter re-rank alone moved BM +2.0%, MM +2.1%, LW +2.4%; specs the batch changed most never got the same search)
-- affects: every Phase 0 DPS list except enh, hunter_bm, hunter_mm, hunter_lw (tools/rotopt/phase0_specs.json): hunter_sv (sim 6a5cacef822d), arms, fury_dw and the four rogue lists (6a5cacef822d), the mage and Shadow lists (34fe148a589e), Ret (8d45b49e6369), Balance, Feral, Elemental, Smite, warlock and Fury 2H lists (287da91da7db)
-- found: 2026-12-03, master a80418a23
-- evidence: sim/ is unchanged between the 1a6cd9c6e sweep baseline and a80418a23 (`git diff --stat 1a6cd9c6e a80418a23c -- sim` touches only testdata and a test), so the hunter moves are the re-rank (37a2cb0e3, gear in bd004f0d5) alone. 5k, seed 1, report requests at every race (tools/audit/fairness/sweep.py), a80418a23 CLI: BM Orc 998.6 -> 1018.4 (+19.8), MM Orc 1028.8 -> 1052.7 (+23.9), LW Night Elf 1063.9 -> 1089.9 (+26.0), BM / MM pet variants +19.4 to +24.2; Survival, on its 2026-11-26 list, 942.0 unchanged. The Dec 1-2 batch moved the un-reranked specs at least as much as the hunters (results-20261202-1: Arms -74, Balance +42, rogues +17 to +30, Ret +23, Demonology +24, Feral -14, Affliction -14, Shadow -17), and their lists' `dps` now sit off their builds by far more than the ~-13 common offset (below): Arms -80, Shadow -33, Feral -27, Affliction -27, Balance +24, Seal Fate Swords +23, Mutilate +21, Seal Fate Daggers +18, Ret +14. Only the Warblade pick is measured as stale (fairness-20261202-1, +38 on Arms); the gain on the others is unmeasured and may be small, but they never got the search the hunters got after the same batch. Note on the offset: on lists whose spec code didn't change since they were made (mage -13 to -16) or that were made on the current hunter sim (BM -9.9, MM -13.4, LW -13.0) the list's `dps` reads 10 to 16 above its request, not within 2; a fixed-180 s run of the BM request closes only 1 of it, so it is the ranking's own measure (likely winner's curse on the best of many candidates), common to every list, and no unfairness (compare healer_gear-20261126-1, 1.4% for healers).
-- 2026-12-03 (pass 72, 39c0f8df0): no list re-ranked since; fairness-20261203-2 measures one stale pick (Blackhand's Breadth, +3 to +6 on Survival, Feral, rogues). Still open.
-- 2026-12-04 (hotfix follow-up, master 39e4bce88): Arms main hand re-ranked (fairness-20261202-1, +37.0) and the Affliction main hand with its enchant (fairness-20261201-2). The other lists named here are still on their Dec 3 sim. Still open.
-- proposed fix: re-rank the Survival list and every non-hunter, non-Enhancement DPS list on the current sim (the gear pass's step 4, same rules), Arms / Ret first (fairness-20261202-1), then the specs whose list gap is largest (Shadow, Feral, Affliction, Balance, rogues); re-sim the requests that change. Alternatively, record that only proc / haste-affected specs are re-ranked after a batch and list which.
-- needs: orchestrator fix
 
 ### fairness-20261125-2: The explosive re-pick after EV-0088 reached only the hunters and Feral; every other melee build still takes no filler explosive and loses 2.7 to 7.3 DPS to Goblin Land Mine
 - severity: high (0.3% to 0.9%; Mutilate with the mine (802.1) passes Subtlety (798.1), which already carries it)
@@ -41,6 +41,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 63, 2af970d74): after the prices round 2 re-ranks, Fury, Fury 2H, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive (Seal Fate Daggers and Subtlety do). Not re-measured. Still open.
 - 2026-12-02 (pass 70, 1a6cd9c6e): Fury, Fury 2H, Arms, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive. Not re-measured. Still open.
 - 2026-12-03 (pass 72, 39c0f8df0): Fury, Fury 2H, Mutilate, Combat Swords, Ret and Shock Ret still carry no fillerExplosive. Not re-measured. Still open.
+- 2026-12-05 (pass 74, fb177b9): Fury, Fury 2H, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive; the report was regenerated without them. Not re-measured. Still open.
 - proposed fix: set fillerExplosive Goblin Land Mine in the listed requests, their presets.ts and mksettings (Fury, rogues, Ret, Enhancement, Survival), confirm the duty variants with explosives.py, and re-sim; Arms and the casters stay on none.
 - needs: orchestrator fix
 
@@ -70,6 +71,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): MM High Order 1033.4 vs Orc 1028.8 (+4.6); wolf 1008.2 vs 1001.5 (+6.7), tallstrider 1001.4 vs 994.9 (+6.5). Still open.
 - 2026-12-03 (pass 71, a80418a23, 5k sweep after the hunter re-rank 37a2cb0e3): the best race is now Night Elf: MM 1055.0 vs Orc 1052.7 (+2.3, High Order +0.5); tallstrider 1022.0 vs 1018.8 (+3.2), wolf 1028.6 vs 1025.7 (+2.9). Smaller than before, near noise on the base build; a paired 20k check would settle it. Still open.
 - 2026-12-03 (pass 72, 39c0f8df0, 5k sweep): Night Elf 1055.2 vs Orc 1053.6 (+1.6); tallstrider +3.8, wolf +3.2. Still open.
+- 2026-12-05 (pass 74, fb177b9): no hunter change; 5k sweep unchanged (Night Elf +1.6, tallstrider +3.8, wolf +3.2). Still open.
 - proposed fix: move the three Marksmanship requests, metas and preset to Skyborne High Order on level60_phase0_hunter_mm_alliance (or check a High Order race rotation first, standards 29) and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -105,6 +107,17 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261203-1: The re-rank after the Dec 1-2 fix batch reached only Enhancement and the BM / MM / LW hunter lists, worth +20 to +26 DPS to those hunters; Survival and the other 22 DPS lists are still on pre-batch sims
+- severity: high (the hunter re-rank alone moved BM +2.0%, MM +2.1%, LW +2.4%; specs the batch changed most never got the same search)
+- affects: every Phase 0 DPS list except enh, hunter_bm, hunter_mm, hunter_lw (tools/rotopt/phase0_specs.json): hunter_sv (sim 6a5cacef822d), arms, fury_dw and the four rogue lists (6a5cacef822d), the mage and Shadow lists (34fe148a589e), Ret (8d45b49e6369), Balance, Feral, Elemental, Smite, warlock and Fury 2H lists (287da91da7db)
+- found: 2026-12-03, master a80418a23
+- evidence: sim/ is unchanged between the 1a6cd9c6e sweep baseline and a80418a23 (`git diff --stat 1a6cd9c6e a80418a23c -- sim` touches only testdata and a test), so the hunter moves are the re-rank (37a2cb0e3, gear in bd004f0d5) alone. 5k, seed 1, report requests at every race (tools/audit/fairness/sweep.py), a80418a23 CLI: BM Orc 998.6 -> 1018.4 (+19.8), MM Orc 1028.8 -> 1052.7 (+23.9), LW Night Elf 1063.9 -> 1089.9 (+26.0), BM / MM pet variants +19.4 to +24.2; Survival, on its 2026-11-26 list, 942.0 unchanged. The Dec 1-2 batch moved the un-reranked specs at least as much as the hunters (results-20261202-1: Arms -74, Balance +42, rogues +17 to +30, Ret +23, Demonology +24, Feral -14, Affliction -14, Shadow -17), and their lists' `dps` now sit off their builds by far more than the ~-13 common offset (below): Arms -80, Shadow -33, Feral -27, Affliction -27, Balance +24, Seal Fate Swords +23, Mutilate +21, Seal Fate Daggers +18, Ret +14. Only the Warblade pick is measured as stale (fairness-20261202-1, +38 on Arms); the gain on the others is unmeasured and may be small, but they never got the search the hunters got after the same batch. Note on the offset: on lists whose spec code didn't change since they were made (mage -13 to -16) or that were made on the current hunter sim (BM -9.9, MM -13.4, LW -13.0) the list's `dps` reads 10 to 16 above its request, not within 2; a fixed-180 s run of the BM request closes only 1 of it, so it is the ranking's own measure (likely winner's curse on the best of many candidates), common to every list, and no unfairness (compare healer_gear-20261126-1, 1.4% for healers).
+- 2026-12-03 (pass 72, 39c0f8df0): no list re-ranked since; fairness-20261203-2 measures one stale pick (Blackhand's Breadth, +3 to +6 on Survival, Feral, rogues). Still open.
+- 2026-12-04 (hotfix follow-up, master 39e4bce88): Arms main hand re-ranked (fairness-20261202-1, +37.0) and the Affliction main hand with its enchant (fairness-20261201-2). The other lists named here are still on their Dec 3 sim. Still open.
+- proposed fix: re-rank the Survival list and every non-hunter, non-Enhancement DPS list on the current sim (the gear pass's step 4, same rules), Arms / Ret first (fairness-20261202-1), then the specs whose list gap is largest (Shadow, Feral, Affliction, Balance, rogues); re-sim the requests that change. Alternatively, record that only proc / haste-affected specs are re-ranked after a batch and list which.
+- needs: orchestrator fix
+- resolved: 2026-12-05, master fb177b9 (re-ranks c94033002 / e3c3c5e45, hotfix follow-up): phase0_check.py lists every DPS list on sim 5f088bfe2 (Dec 1 rulings, after the batch), 185c0b6f2 or 39e4bce88; none is on a pre-batch sim. The later 9855e5fac moved only the mages much (gem / Robe category); the Robe still wins the chest by 4.9 to 8.0 (paired 20k, fairness-20261205-1). The report regenerated at fb177b9 is within 1.1 of the shared 20k run on all 68 builds.
 
 ### fairness-20261201-2: After the Revelation hotfix, Mighty Intellect beats Revelation on Affliction by 2.2 DPS; Shadow's margin narrows to 4.0
 - severity: low (0.23%; no place change)
