@@ -10,6 +10,10 @@ import (
 
 // Per rank values are the client's rank curves (wago.tools TraitDefinitionEffectPoints, build
 // 1.60.1.70338), and the spells a talent touches are the ones its class mask names.
+// LoneWolfMultiplier is Lone Wolf's damage done with no pet out: 15% since Blizzard's 2026-12-04
+// class tuning (t/2438971), live Dec 4 (was 20%).
+const LoneWolfMultiplier = 1.15
+
 func (hunter *Hunter) ApplyTalents() {
 	hunter.applyBeastMasteryTalents()
 	hunter.applyMarksmanshipTalents()
@@ -81,15 +85,16 @@ func (hunter *Hunter) applyMarksmanshipTalents() {
 		hunter.AddStatDependency(stats.Intellect, stats.RangedAttackPower, apPerInt)
 	}
 
-	// Lone Wolf: 20% damage done while no pet is out. With a pet out the server takes the 20% back off
-	// the hunter and the pet both, so the hunter gains nothing and the pet deals 1/1.2: a level 30 Cat
-	// at 1.3 sec and 152 attack power read 36-48 on its sheet with the talent, where the pet without it
-	// would read 43.7-57.8 (wowsims/forever a4d0d9e4fc, 56e9bc08e0).
+	// Lone Wolf: 15% damage done while no pet is out (Blizzard 2026-12-04 class tuning, t/2438971, live
+	// Dec 4; it was 20%). With a pet out the server takes the bonus back off the hunter and the pet
+	// both, so the hunter gains nothing and the pet deals 1/1.2 (now taken as 1/1.15): a level 30 Cat
+	// at 1.3 sec and 152 attack power read 36-48 on its sheet with the 20% talent, where the pet
+	// without it would read 43.7-57.8 (wowsims/forever a4d0d9e4fc, 56e9bc08e0).
 	if hunter.Talents.LoneWolf {
 		if hunter.pet == nil {
-			hunter.PseudoStats.DamageDealtMultiplier *= 1.2
+			hunter.PseudoStats.DamageDealtMultiplier *= LoneWolfMultiplier
 		} else {
-			hunter.pet.PseudoStats.DamageDealtMultiplier /= 1.2
+			hunter.pet.PseudoStats.DamageDealtMultiplier /= LoneWolfMultiplier
 		}
 	}
 

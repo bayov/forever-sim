@@ -10,13 +10,17 @@ import (
 )
 
 // Summon Hawk, the 16 point Beast Mastery talent (beta client 1293241 and 1293525 to 1293527, build
-// 1.60.1.70338). The dive bomb deals 32/47/85/108 by rank plus 5% of ranged attack power, costs
+// 1.60.1.70338). The dive bomb deals 24/35/64/81 by rank plus 5% of ranged attack power (Blizzard
+// 2026-12-04 class tuning, t/2438971, live Dec 4: "damage reduced by approximately 25%"; the
+// tracker's rank 4 reads 108 -> 81, so the client's 32/47/85/108 x0.75, rounded), costs
 // 11% of base mana at every rank (server hotfix 113892 of 2026-11-10, SpellPower rows such as 313567;
 // the client had 80/105/135/190) and shares Arcane Shot's 6 sec cooldown. It leaves a hawk that attacks the
 // target for 18 sec (1293248), at most 2 at once (the spell's third effect), so a third replaces the
 // one with the least time left. The dive bomb carries the client's always-hit attribute. Unleashed
 // Fury and Ferocity name Summon Hawk in their class masks, so the dive bomb deals 3% more a rank of
 // the first and crits 2% more a rank of the second.
+var SummonHawkBaseDamage = [5]float64{0, 24, 35, 64, 81}
+
 const hawkDuration = time.Second * 18
 
 // The dive bomb lands, and the hawk appears, 1 sec after the cast (EV-0127).
@@ -153,7 +157,7 @@ func (hunter *Hunter) registerSummonHawkSpell(timer *core.Timer) {
 
 	rank := summonHawkRank(hunter.Level)
 	spellID := [5]int32{0, 1293241, 1293525, 1293526, 1293527}[rank]
-	baseDamage := [5]float64{0, 32, 47, 85, 108}[rank]
+	baseDamage := SummonHawkBaseDamage[rank]
 	unleashedFury := 1 + 0.03*float64(hunter.Talents.UnleashedFury)
 
 	// Each hawk's time out is a dot on the hunter, which the rotations read (Summon Hawk while

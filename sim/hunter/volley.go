@@ -7,6 +7,10 @@ import (
 	"github.com/wowsims/classic/sim/core"
 )
 
+// VolleyCooldown is Forever's Volley cooldown since Blizzard's 2026-12-04 class tuning (t/2438971),
+// live Dec 4 (none before).
+const VolleyCooldown = 30 * time.Second
+
 func (hunter *Hunter) registerVolleySpell() {
 	for rank := 3; rank >= 1; rank-- {
 		config := hunter.getVolleyConfig(rank)
@@ -18,7 +22,8 @@ func (hunter *Hunter) registerVolleySpell() {
 	}
 }
 
-// Forever's Volley (beta client, build 1.60.1.70338) has no cooldown (Classic 1 min) and hits
+// Forever's Volley (beta client, build 1.60.1.70338) had no cooldown (Classic 1 min); Blizzard
+// 2026-12-04 class tuning (t/2438971), live Dec 4, gives it a 30 sec cooldown. It hits
 // harder: 70/91/112 a second by rank (Classic 50/65/80), from the spells it fires each tick
 // (1279721, 1279719 and 1279715). Each tick is a ranged attack that can crit, so Mortal Shots and
 // Barrage count. The spell power coefficient is Classic's, a hunter has no spell power.
@@ -31,6 +36,10 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 	baseDamage := [4]float64{0, 70, 91, 112}[rank]
 	manaCost := [4]float64{0, 350, 420, 490}[rank]
 	level := [4]int{0, 40, 50, 58}[rank]
+	cd := core.Cooldown{}
+	if hunter.Env.IsForever() {
+		cd = core.Cooldown{Timer: hunter.NewTimer(), Duration: VolleyCooldown}
+	}
 
 	return core.SpellConfig{
 		SpellCode:   SpellCode_HunterVolley,
@@ -50,6 +59,7 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 			DefaultCast: core.Cast{
 				GCD: core.GCDDefault,
 			},
+			CD: cd,
 		},
 		ExtraCastCondition: func(sim *core.Simulation, target *core.Unit) bool {
 			return hunter.inRangedRange()

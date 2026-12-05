@@ -304,8 +304,18 @@ var wildstalkerArmorBonuses = map[int32]core.ApplyEffect{
 		c.PseudoStats.RangedSpeedMultiplier *= 1.01
 		c.PseudoStats.CastSpeedMultiplier *= 1.01
 	},
-	// Frost Trap and Freezing Trap cooldown 3 sec shorter. No damage.
+	// Trap cooldowns 3 sec shorter. Client 71309 (finding mechanics-20261205-3) widens spell 1301012's
+	// class mask (mask_0 0 -> 128) from Frost and Freezing Trap to all four traps, so Immolation and
+	// Explosive Trap take it too. The traps share one timer, each with its own 27 sec duration. Frost
+	// Trap isn't modelled.
 	3: func(agent core.Agent) {
+		hunter := agent.(HunterAgent).GetHunter()
+		hunter.OnSpellRegistered(func(spell *core.Spell) {
+			switch spell.SpellCode {
+			case SpellCode_HunterImmolationTrap, SpellCode_HunterExplosiveTrap, SpellCode_HunterFreezingTrap:
+				spell.CD.Duration -= 3 * time.Second
+			}
+		})
 	},
 	// 36 melee attack power against Beasts (aura 102, melee only).
 	4: func(agent core.Agent) {

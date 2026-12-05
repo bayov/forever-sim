@@ -223,6 +223,8 @@ func (hunter *Hunter) Initialize() {
 
 	// Forever pairs Aimed Shot's cooldown with Multi-Shot ("Aimed Shot shares its cooldown with
 	// Multi-Shot", client category 2 on both), and Summon Hawk's with Arcane Shot (category 1173).
+	// Strider Kick joins Aimed Shot and Multi-Shot (Blizzard 2026-12-04 class tuning, t/2438971, live
+	// Dec 4), each keeping its own duration on the one timer.
 	multiShotTimer := hunter.NewTimer()
 	arcaneShotTimer := hunter.NewTimer()
 
@@ -239,7 +241,7 @@ func (hunter *Hunter) Initialize() {
 	hunter.registerRaptorStrikeSpell()
 	hunter.registerMongooseBiteSpell()
 	hunter.registerWingClipSpell()
-	hunter.registerStriderKickSpell()
+	hunter.registerStriderKickSpell(multiShotTimer)
 	hunter.registerLacerateSpell()
 	hunter.registerVolleySpell()
 

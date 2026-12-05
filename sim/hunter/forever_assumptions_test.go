@@ -471,8 +471,8 @@ func TestForeverPetSummonedWithHawk(t *testing.T) {
 	}
 }
 
-// Lone Wolf with a pet out gives the hunter nothing and divides the pet's damage by 1.2
-// (wowsims/forever 56e9bc08e0).
+// Lone Wolf with a pet out gives the hunter nothing and divides the pet's damage by its multiplier,
+// 1.15 since Blizzard's 2026-12-04 class tuning (1.2 before; wowsims/forever 56e9bc08e0).
 func TestLoneWolfWithAPet(t *testing.T) {
 	_, hunter := newHunterSim(t, LoneWolfTalents, &proto.Debuffs{})
 	if !hunter.Talents.LoneWolf {
@@ -481,8 +481,8 @@ func TestLoneWolfWithAPet(t *testing.T) {
 	if got := hunter.PseudoStats.DamageDealtMultiplier; got != 1 {
 		t.Errorf("hunter damage multiplier %.4f with a pet out, want 1", got)
 	}
-	if got, want := hunter.pet.PseudoStats.DamageDealtMultiplier, 1.25/1.2; math.Abs(got-want) > 1e-9 {
-		t.Errorf("pet damage multiplier %.4f, want happiness's 1.25 / 1.2 = %.4f", got, want)
+	if got, want := hunter.pet.PseudoStats.DamageDealtMultiplier, 1.25/1.15; math.Abs(got-want) > 1e-9 {
+		t.Errorf("pet damage multiplier %.4f, want happiness's 1.25 / 1.15 = %.4f", got, want)
 	}
 }
 

@@ -15,12 +15,16 @@ import (
 // one (about 0.11 in ElliotWood/Forever's fit, 10% on the forever-hunter wiki, the sim's 10% by
 // report assumption hunter_shot_ap_shares, user ruling 2026-10-15). Blizzard's 11-02 notes and
 // foreverchanges.pro's reading of them give it as "raised from 0.1 to 0.15", so it is 15% now.
+// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 4 (hotfix post t/2403040/19): "Damage on
+// all ranks of Arcane Shot reduced by approximately 30%". The tracker's rank 8 reads 280 -> 196
+// (x0.7), so every rank is x0.7, halves rounded up: 18 / 25 / 35 / 60 / 84 / 123 / 154 / 196 (only
+// rank 8 is seen; notes.md Need to Verify).
 // The 6 sec cooldown is shared with Summon Hawk (client category 1173). Every rank costs 11% of
 // base mana (server hotfix 113892 of 2026-11-10, SpellPower rows for 3044 and 14281-14287; the
 // client had 25 to 190 by rank).
 const arcaneShotRAPCoefficient = 0.15
 
-var ArcaneShotBaseDamage = [9]float64{0, 25, 35, 50, 85, 120, 175, 220, 280}
+var ArcaneShotBaseDamage = [9]float64{0, 18, 25, 35, 60, 84, 123, 154, 196}
 
 // Outside Forever the Classic values below apply (standards 37: notes-only and hotfix-only values are
 // gated under Forever).

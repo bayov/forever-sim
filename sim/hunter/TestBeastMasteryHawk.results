@@ -28,7 +28,7 @@ character_stats_results: {
   final_stats: 0
   final_stats: 0
   final_stats: 4365
-  final_stats: 1987
+  final_stats: 1977
   final_stats: 0
   final_stats: 5
   final_stats: 0
@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestBeastMasteryHawk-Phase1-StatWeights-Default"
  value: {
   weights: 0
-  weights: 0.86007
+  weights: 0.85417
   weights: 0
   weights: 0
   weights: 0
@@ -68,8 +68,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.00086
-  weights: 7.01701
-  weights: 11.58101
+  weights: 6.82173
+  weights: 11.29611
   weights: 0
   weights: 0
   weights: 0
@@ -99,300 +99,300 @@ stat_weights_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BeastmasterArmor"
  value: {
-  dps: 1168.34217
-  tps: 810.81758
+  dps: 1140.999
+  tps: 783.99557
   dtps: 1.63733
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BeastmasterArmor-1669"
  value: {
-  dps: 1168.34217
-  tps: 810.71406
+  dps: 1140.999
+  tps: 783.89205
   dtps: 1.63733
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1263.06383
-  tps: 867.10413
+  dps: 1233.46667
+  tps: 838.06931
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1268.95467
-  tps: 872.04751
+  dps: 1239.32867
+  tps: 842.97748
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Champion'sPursuance"
  value: {
-  dps: 1238.986
-  tps: 855.2019
+  dps: 1209.87517
+  tps: 826.63947
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Champion'sPursuit"
  value: {
-  dps: 1155.50517
-  tps: 797.51568
+  dps: 1128.117
+  tps: 770.64613
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-CryptstalkerArmor"
  value: {
-  dps: 1358.444
-  tps: 946.73347
+  dps: 1328.34217
+  tps: 917.22608
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1295.742
-  tps: 889.5317
+  dps: 1265.29983
+  tps: 859.66183
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1288.14183
-  tps: 883.1348
+  dps: 1257.65633
+  tps: 853.21901
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DragonstalkerArmor"
  value: {
-  dps: 1276.58167
-  tps: 888.48373
+  dps: 1247.82783
+  tps: 860.29276
   dtps: 1.57033
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-FieldMarshal'sPursuit"
  value: {
-  dps: 1190.17883
-  tps: 825.28013
+  dps: 1162.749
+  tps: 798.3727
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-General'sChainGloves-16571"
  value: {
-  dps: 1283.701
-  tps: 882.91088
+  dps: 1253.85217
+  tps: 853.644
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-GiantstalkerArmor"
  value: {
-  dps: 1227.46
-  tps: 847.14972
+  dps: 1199.02433
+  tps: 819.24965
   dtps: 1.57683
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1293.29917
-  tps: 888.84407
+  dps: 1262.95
+  tps: 859.0784
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1268.40267
-  tps: 870.14172
+  dps: 1238.36
+  tps: 840.68064
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1263.06383
-  tps: 867.10413
+  dps: 1233.46667
+  tps: 838.06931
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1268.95467
-  tps: 872.04751
+  dps: 1239.32867
+  tps: 842.97748
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-LieutenantCommander'sPursuance"
  value: {
-  dps: 1238.986
-  tps: 855.2019
+  dps: 1209.87517
+  tps: 826.63947
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-LieutenantCommander'sPursuit"
  value: {
-  dps: 1155.50517
-  tps: 797.51568
+  dps: 1128.117
+  tps: 770.64613
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Marshal'sChainGrips-16463"
  value: {
-  dps: 1283.701
-  tps: 882.91088
+  dps: 1253.85217
+  tps: 853.644
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1230.67317
-  tps: 846.04586
+  dps: 1201.62333
+  tps: 817.5486
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 1284.92733
-  tps: 880.90436
+  dps: 1254.45833
+  tps: 851.02623
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Striker'sGarb"
  value: {
-  dps: 1307.724
-  tps: 905.68319
+  dps: 1278.1855
+  tps: 876.71231
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1301.63267
-  tps: 895.19493
+  dps: 1271.16667
+  tps: 865.32506
   dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Warlord'sPursuit"
  value: {
-  dps: 1190.17883
-  tps: 825.28013
+  dps: 1162.749
+  tps: 798.3727
   dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Average-Default"
  value: {
-  dps: 1303.24432
-  tps: 896.68494
+  dps: 1273.15484
+  tps: 867.18
   dtps: 1.72003
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm_turret-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1306.235
-  tps: 910.97913
+  dps: 1275.55217
+  tps: 880.87014
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm_turret-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1306.235
-  tps: 910.97913
+  dps: 1275.55217
+  tps: 880.87014
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm_turret-FullBuffs-Ranged-ShortSingleTarget"
  value: {
-  dps: 1415.905
-  tps: 966.18548
+  dps: 1384.59333
+  tps: 935.49447
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm_turret-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 838.70383
-  tps: 545.48519
+  dps: 820.10633
+  tps: 526.8823
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm_turret-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 837.35833
-  tps: 543.45801
+  dps: 818.84017
+  tps: 524.93932
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm_turret-NoBuffs-Ranged-ShortSingleTarget"
  value: {
-  dps: 1018.00667
-  tps: 692.25599
+  dps: 994.85917
+  tps: 669.10298
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm_turret-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1313.13317
-  tps: 909.18486
+  dps: 1282.509
+  tps: 879.13581
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm_turret-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1313.13317
-  tps: 909.18486
+  dps: 1282.509
+  tps: 879.13581
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm_turret-FullBuffs-Ranged-ShortSingleTarget"
  value: {
-  dps: 1413.1
-  tps: 958.25893
+  dps: 1382.25083
+  tps: 928.06928
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm_turret-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 842.2595
-  tps: 541.73434
+  dps: 823.90083
+  tps: 523.37882
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm_turret-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 839.22367
-  tps: 538.41585
+  dps: 820.87217
+  tps: 520.06828
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm_turret-NoBuffs-Ranged-ShortSingleTarget"
  value: {
-  dps: 1013.20583
-  tps: 685.3172
+  dps: 990.7175
+  tps: 662.83367
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1304.30583
-  tps: 898.27033
+  dps: 1274.387
+  tps: 868.94645
   dtps: 1.70567
  }
 }

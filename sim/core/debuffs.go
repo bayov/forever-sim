@@ -313,10 +313,12 @@ var (
 	foreverJudgementOfWisdomMana  = [...]float64{0, 33, 46, 59}
 
 	// Client 70338, wowhead and ForeverChanges all had rank 4 (14325, 71; Classic 110) below
-	// rank 3 (14324, 98). The 2026-10-21 server hotfix gives rank 4 143 (ForeverHuntersMarkRank4),
-	// so the mark gives 98 from level 40 and 143 from 58 (standards 8a; bestLearnedRank).
+	// rank 3 (14324, 98). The 2026-10-21 server hotfix gave rank 4 143, over 26 / 59 / 98 below it.
+	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 4 (hotfix post t/2403040/19): 90 at max
+	// rank (was 143), lower ranks reduced proportionately, so x90/143 rounded: 16 / 37 / 62 / 90
+	// (ForeverHuntersMarkRank4). The ranks keep their order, so the top learned rank is cast.
 	foreverHuntersMarkLevel = [...]int{0, 6, 22, 40, 58}
-	foreverHuntersMark      = [...]float64{0, 26, 59, 98, ForeverHuntersMarkRank4}
+	foreverHuntersMark      = [...]float64{0, 16, 37, 62, ForeverHuntersMarkRank4}
 )
 
 type StormstrikeConfig struct {
@@ -1272,11 +1274,12 @@ func curseOfWeaknessAuraInternal(target *Unit, label string, spellID int32, modD
 
 const HuntersMarkAuraTag = "HuntersMark"
 
-// ForeverHuntersMarkRank4 is Hunter's Mark rank 4's ranged attack power under Forever: 143 since the
-// server hotfix foreverchanges.pro saw on 2026-10-21 (client 70532 still has 71). The sim had 140 by
-// report assumption hunter_tsa_hm_rank (user ruling 2026-10-15: the client's 71 fixed onto the curve);
-// the user took the hotfix's 143 on 2026-10-23.
-const ForeverHuntersMarkRank4 = 143
+// ForeverHuntersMarkRank4 is Hunter's Mark rank 4's ranged attack power under Forever: 90 since
+// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 4 ("90 Ranged Attack Power at max rank (was
+// 143)"; client 71309 doesn't bake it). It retires the 2026-10-23 ruling that took the 2026-10-21
+// server hotfix's 143 (before it the sim had 140 by report assumption hunter_tsa_hm_rank, and client
+// 70532 still read 71).
+const ForeverHuntersMarkRank4 = 90
 
 func HuntersMarkAura(target *Unit, points int32) *Aura {
 	return huntersMarkAura(target, 110.0*(1+0.03*float64(points)))
