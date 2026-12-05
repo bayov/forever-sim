@@ -494,14 +494,20 @@ var manaflareRegaliaBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Your Frostfire Bolt spell has a 10% increased chance to trigger Missile Barrage, gains 10%
-	// increased critical strike chance while your Combustion spell is active, and has a 10%
-	// increased chance to trigger Fingers of Frost.
+	// Reduces the cooldown of Arcane Power by 60 sec, gives Combustion one more charge (a 4th Fire
+	// crit before it ends) and raises Fingers of Frost's chance by 5% (1301488, client 1.60.1.71309:
+	// SpellModOp 11 cooldown -60000 on Arcane Power, 4 charges +1 on Combustion, 12 the second
+	// effect +5 on Fingers of Frost, its 15% chance; finding mechanics-20261205-3). Until 71139 it was
+	// all Frostfire Bolt: +10% Missile Barrage and Fingers of Frost chance and +10% crit under Combustion.
 	5: func(agent core.Agent) {
 		mage := agent.(MageAgent).GetMage()
-		mage.frostfireMissileBarrageBonus += 0.10
-		mage.frostfireFingersOfFrostBonus += 0.10
-		mage.frostfireCombustionCrit += 10 * core.SpellCritRatingPerCritChance
+		mage.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 12042 {
+				spell.CD.Duration -= time.Second * 60
+			}
+		})
+		mage.combustionBonusCharges++
+		mage.fingersOfFrostBonus += 0.05
 	},
 }
 

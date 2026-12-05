@@ -65,8 +65,9 @@ import Level60Phase1SyntheticArcaneHitMinus1Gear from './gear_sets/level60_phase
 // bonus (1% hit, on the head and chest only) the hit is the 16% cap against a level 63 boss. The
 // main set had 10% until 2026-10-23, one over the cap with the hotfix; its head moved those 10 hit
 // rating to 3 Intellect and 8 spell power (+5.3 Fire, +7.3 Frostfire, +2.1 Frost at 180 sec). The 4
-// and 5 piece bonuses would add 56.8 (6%) to Frostfire at 180 sec and nothing to the others (the
-// 5 piece is all Frostfire Bolt, the 4 piece only against Elementals).
+// piece works only against Elementals. The 5 piece (since client 71309: Arcane Power -60 sec, a 4th
+// Combustion crit, Fingers of Frost +5%; it was all Frostfire Bolt, worth 56.8 there) is not
+// measured yet.
 //
 // The trinkets are synthetic too (Forever's real Phase 1 trinkets are gone or not simulated):
 // 41 spell power and 11 crit rating, and an on-use +140 spell power for 20 sec every 2 min.

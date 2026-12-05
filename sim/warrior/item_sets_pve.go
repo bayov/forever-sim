@@ -812,11 +812,13 @@ var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Reduces the cooldown of your Recklessness ability by 30 sec.
+	// Reduces the cooldown of your Bloodrage ability by 30 sec (1301721, client 1.60.1.71309: the
+	// cooldown row's class mask moved from Recklessness to Bloodrage, finding mechanics-20261205-3;
+	// until 71139 it took 30 sec off Recklessness).
 	5: func(agent core.Agent) {
 		warrior := agent.(WarriorAgent).GetWarrior()
 		warrior.OnSpellRegistered(func(spell *core.Spell) {
-			if spell.ActionID.SpellID == 1719 {
+			if spell.ActionID.SpellID == 2687 {
 				spell.CD.Duration -= time.Second * 30
 			}
 		})
@@ -825,8 +827,9 @@ var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 
 // ItemSetWarriorTankSyntheticPhase1 is the synthetic Phase 1 Protection set
 // (tools/database/forever_synthetic_items_warrior_tank.go), with the bonuses of Battleplate of Glory,
-// Forever's Tier 1 Protection set (set 2103, items 280905 to 280910, client 70753). Two pieces carry it,
-// so only the 2-piece is live (standards 6); the rest are for the record.
+// Forever's Tier 1 Protection set (set 2103, items 280905 to 280910, client 70753; the 3 and 5 piece as
+// client 71309 redesigned them, finding mechanics-20261205-3). Two pieces carry it, so only the 2-piece
+// is live (standards 6); the rest are for the record.
 var ItemSetWarriorTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Name: "Protection Warrior Synthetic (Phase 1)",
 	Bonuses: map[int32]core.ApplyEffect{
@@ -834,17 +837,19 @@ var ItemSetWarriorTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 		2: func(agent core.Agent) {
 			agent.GetCharacter().AddStat(stats.Defense, 7)
 		},
-		// Reduces the cooldown of your Intervene ability by 10 sec (1301071): not simmed.
+		// Reduces the cooldown of your Challenging Shout ability by 300 sec (1301071, client 71309; until
+		// 71139 Intervene -10 sec): not simmed, the sim has no Challenging Shout.
 		3: func(agent core.Agent) {},
 		// Reduces the chance for your melee attacks to be Dodged or Parried by 1.2% (1301096): not
 		// simmed (the core has no parry reduction; the presets wear two pieces).
 		4: func(agent core.Agent) {},
-		// Reduces the cooldown of your Shield Wall ability by 30 sec (1301722).
+		// Reduces the cooldown of your Last Stand ability by 60 sec (1301722, client 71309; until 71139
+		// Shield Wall -30 sec).
 		5: func(agent core.Agent) {
 			warrior := agent.(WarriorAgent).GetWarrior()
 			warrior.OnSpellRegistered(func(spell *core.Spell) {
-				if spell.ActionID.SpellID == 871 {
-					spell.CD.Duration -= time.Second * 30
+				if spell.ActionID.SpellID == 12975 {
+					spell.CD.Duration -= time.Second * 60
 				}
 			})
 		},
