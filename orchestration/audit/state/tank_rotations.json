@@ -1,11 +1,12 @@
 {
  "last": {
-  "master": "001cdfc3c"
+  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
  },
  "last_pass_at": "2026-12-05T19:30:00Z",
  "pass": 44,
  "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Baseline re-run on 001cdfc3c (91 runs, 1000 iters): only the rotation-changed rows moved (bear Max threat, three paladin presets). Round's bear WF gate, Barkskin drop and paladin seals hold; Balanced SoR wins only via Vaelastrasz (20261205-2); bear Lacerate keep-up line dead (20261205-3). Windfury item done for bear and paladin, not warrior/Warden."
+ "note": "Baseline re-run on 001cdfc3c (91 runs, 1000 iters): only the rotation-changed rows moved (bear Max threat, three paladin presets). Round's bear WF gate, Barkskin drop and paladin seals hold; Balanced SoR wins only via Vaelastrasz (20261205-2); bear Lacerate keep-up line dead (20261205-3). Windfury item done for bear and paladin, not warrior/Warden.",
+ "checked_at": "2026-12-05T19:30:00Z"
 }
