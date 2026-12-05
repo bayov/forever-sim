@@ -15,12 +15,12 @@
   "gearSet": "level60_phase0_rogue_seal_fate_daggers",
   "apl": "level60_seal_fate_daggers",
   "published": {
-    "dps": 950.3,
+    "dps": 945.3,
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 950.3,
-    "stderr": 0.27,
+    "dps": 945.3,
+    "stderr": 0.28,
     "iters": 20000,
     "ok": true,
     "note": "run_build.py main run on this request (180 ± 20 s, 20,000 iterations, seed 1, DASH_SPLITS=4), 2026-12-05, after the Blizzard 2026-12-04 class tuning (live Dec 7) and the rogue re-tune"

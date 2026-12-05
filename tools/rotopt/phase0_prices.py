@@ -134,6 +134,10 @@ HAND_PRICES = {
             'reason': 'General Drakkisath (UBRS) has no known drop chance, so about 2500g by hand; on the ret list '
                       'Destiny (195g) is better and cheaper, so the rule gives no number; 2500 / 5.89 over Warblade '
                       'of Caer Darrow (2026-11-26)'},
+    14555: {'name': "Alcor's Sunrazor", 'gold': 300.0, 'gpd': {'rogue_seal_fate_daggers': 58.8},
+            'reason': "a random world drop with no dungeon source, so the script can't price it; the note's "
+                      'about 300g on the Classic AH, over Glacial Blade (free) at +5.1 DPS (paired 20k, seeds 1 / '
+                      '1000003, 2026-12-05): 300 / 5.1'},
 }
 
 

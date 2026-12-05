@@ -84,9 +84,11 @@ poison pair; the weapon lists re-ranked):
 - Subtlety: Garrote instead of Ambush out of Vanish and Shadowmeld when Garrote isn't ticking (the new vanishGarrote
   knob, +20), Rupture at 3+ points (was 1+), Slice and Dice first at 4+ points, Hemorrhage and Eviscerate in the last
   0.25 sec before a main hand swing, Instant Poison on the main hand.
-- Seal Fate Daggers: no Vanish, Eviscerate at 3+ points, Thistle Tea at 20 Energy, Instant Poison on the main hand,
-  Alcor's Sunrazor for Glacial Blade in the main hand.
-- Seal Fate Swords: Instant Poison on the main hand, Felstriker for Distracting Dagger in the off hand.
+- Seal Fate Daggers: no Vanish, Eviscerate at 3+ points, Thistle Tea at 20 Energy, Instant Poison on the main hand.
+  Alcor's Sunrazor (about 300g) adds 5.1 over Glacial Blade, 59g per DPS, over the 30g line: Glacial Blade stays.
+- Seal Fate Swords: Instant Poison on the main hand. Felstriker (2353g) adds 5.5 over Distracting Dagger, about 400g
+  per DPS, over the 30g line: Distracting Dagger stays (Alcor's Sunrazor +0.4 and Bonescraper +0.1 over it, no better
+  per gold).
 - Mutilate: no Vanish. Combat Daggers: Aggression 3/3 (a point from Weapon Expertise). Combat Swords: unchanged.
 - A Combat / Subtlety Hemorrhage dagger build (Hemorrhage as the builder) sims 842 against Combat Daggers' 897: no new build.
 At 180 sec (20000 iterations), before the tuning -> after the re-tune: Subtlety 794.9 -> 1026.3 (Night Elf), Seal Fate

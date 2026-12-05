@@ -2695,9 +2695,8 @@
         "dps": 998.26,
         "loss": 0,
         "with": 6622,
-        "bis": true,
-        "enchant": 2564,
-        "note": "Warchief Rend Blackhand · Blackrock Spire"
+        "avail": "infeasible",
+        "note": "Warchief Rend Blackhand · Blackrock Spire · 420g per DPS"
       },
       {
         "id": 13368,
@@ -2713,6 +2712,8 @@
         "dps": 991.21,
         "loss": 7.05,
         "with": 6622,
+        "bis": true,
+        "enchant": 2564,
         "note": "Prince Tortheldrin · Dire Maul · 18g per DPS"
       },
       {

@@ -2457,10 +2457,8 @@
         "loss": 0,
         "unsourced": true,
         "with": 18392,
-        "bis": true,
-        "enchant": 1900,
-        "avail": "doubtful",
-        "note": "Random world drop · epic BoE, about 300g on Classic AH"
+        "avail": "infeasible",
+        "note": "Random world drop · epic BoE, about 300g on Classic AH · 59g per DPS"
       },
       {
         "id": 19099,
@@ -2468,6 +2466,8 @@
         "dps": 952.29,
         "loss": 4.69,
         "with": 18392,
+        "bis": true,
+        "enchant": 1900,
         "avail": "doubtful",
         "note": "Frostwolf Clan Revered · AV queue unconfirmed · unsure, used by standards 42"
       },
