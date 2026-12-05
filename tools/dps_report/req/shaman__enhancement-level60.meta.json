@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0",
   "apl": "optimized",
   "published": {
-    "dps": 947.0,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 1038.0,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-05), 20,000+ iterations, 180 ± 20 s, after the Dec 7 class tuning re-tune"
   },
   "verify": {
-    "dps": 947.0,
-    "stderr": 0.4,
+    "dps": 1038.0,
+    "stderr": 0.43,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "pipeline.sh run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the Dec 7 class tuning re-tune"
   },
   "summary": "Two-hand axe Enhancement built on Stormstrike and Maelstrom Weapon. It drops Windfury Totem for its group, plus Magma Totem.",
   "keyTalents": [
@@ -87,5 +87,5 @@
     "Windfury Weapon and the shaman's own Windfury Totem both proc since the 2026-11-10 hotfixes (each with its own chance and cooldown, an assumption), and Windfury Weapon's extra attacks do not roll the totem. Re-simmed 2026-12-03 at 20,000 iterations: Windfury Weapon with Windfury Totem and Magma Totem beats Flametongue Weapon (with Windfury Totem) by 87 DPS at 180s, and by 83 to 89 across 120 to 300s.",
     "Wears The Five Thunders 6-piece (Phase 0 list). The 4-piece proc rate (The Furious Storm) is unconfirmed, and the 5-piece's disarm isn't simmed."
   ],
-  "notes": "mksettings -spec enh -apl optimized (standards 23: every shaman drops its own party totems; the raid's only totem is a second shaman's Grace of Air, standards 25, the shaman drops Strength of Earth, Windfury Totem and Mana Spring Totem itself). Windshaper Skyborne since the 2026-10-27 race re-pick (the race sweep with each race's own rotation and gear, standards 29), was Orc. Orc since the second 2026-10-27 race re-pick (after dev notes post 8: Orc Blood Fury 2 min, Troll Berserking 15 s, Undead Touch of the Grave 15 s; the race sweep with each race's own rotation and gear, standards 29), was Windshaper Skyborne. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. phase 5 hit trade: new talents and the hit-N step, see hit_trade/shaman.md. Windfury Totem Forever rule re-search (2026-11-15, every landed main-hand hit rolls the totem, Stormstrike's strike too): Stormstrike waits for Windfury Weapon's 1.5 s cooldown (optimized stormstrikeWfHold=1.5, stormstrikeWfIdle=0), +1.8 / +1.7 / +1.6 and +1.7 / +2.1 / +1.6 at 120 / 180 / 300 s on seeds 1 / 1000003, 20,000 iterations; no other knob or talent moved Phase 0 step 4 (2026-11-24): the Phase 0 set (mksettings -gear level60_phase0, Orc, the same talents and APL), was the synthetic set at hit step -3 at 1080.0. A talent search on the set (spiritWeapons pinned, mean of 120 / 180 / 300 s) moved nothing: Tidal Focus 3 puts melee hit on the 8% cap. The list's talents (Improved Ghost Wolf, the user's) lose 9.0 / 8.5 / 9.5 here. Burning Totem and Totem of the Storm tie within 1 DPS; fireNovaManaPerSec 10 and 22 don't beat 16."
+  "notes": "mksettings -spec enh -apl optimized (standards 23: every shaman drops its own party totems; the raid's only totem is a second shaman's Grace of Air, standards 25, the shaman drops Strength of Earth, Windfury Totem and Mana Spring Totem itself). Windshaper Skyborne since the 2026-10-27 race re-pick (the race sweep with each race's own rotation and gear, standards 29), was Orc. Orc since the second 2026-10-27 race re-pick (after dev notes post 8: Orc Blood Fury 2 min, Troll Berserking 15 s, Undead Touch of the Grave 15 s; the race sweep with each race's own rotation and gear, standards 29), was Windshaper Skyborne. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. phase 5 hit trade: new talents and the hit-N step, see hit_trade/shaman.md. Windfury Totem Forever rule re-search (2026-11-15, every landed main-hand hit rolls the totem, Stormstrike's strike too): Stormstrike waits for Windfury Weapon's 1.5 s cooldown (optimized stormstrikeWfHold=1.5, stormstrikeWfIdle=0), +1.8 / +1.7 / +1.6 and +1.7 / +2.1 / +1.6 at 120 / 180 / 300 s on seeds 1 / 1000003, 20,000 iterations; no other knob or talent moved Phase 0 step 4 (2026-11-24): the Phase 0 set (mksettings -gear level60_phase0, Orc, the same talents and APL), was the synthetic set at hit step -3 at 1080.0. A talent search on the set (spiritWeapons pinned, mean of 120 / 180 / 300 s) moved nothing: Tidal Focus 3 puts melee hit on the 8% cap. The list's talents (Improved Ghost Wolf, the user's) lose 9.0 / 8.5 / 9.5 here. Burning Totem and Totem of the Storm tie within 1 DPS; fireNovaManaPerSec 10 and 22 don't beat 16. Dec 7 class tuning re-tune (2026-12-05, Blizzard t/2438971): no knob or talent moved (the bolt still at 5 Maelstrom Weapon stacks). Maelstrom Weapon's 9% spell hit caps spell hit, so gear hit past the 8% melee cap is now worth nothing; a gear re-rank is open."
 }
