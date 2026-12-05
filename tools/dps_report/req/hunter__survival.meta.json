@@ -15,17 +15,17 @@
   "gearSet": "level60_phase0_hunter_sv",
   "apl": "sv",
   "published": {
-    "dps": 941.1,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 946.2,
+    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 941.1,
-    "stderr": 0.24,
+    "dps": 946.2,
+    "stderr": 0.25,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
   },
-  "summary": "Melee Survival with a cat, built around Expose Prey into Mongoose Bite. The pet does about 13% of the damage.",
+  "summary": "Melee Survival with a cat, built around Expose Prey into Mongoose Bite. The pet does about 17% of the damage.",
   "keyTalents": [
     "Predator's Edge",
     "Expose Prey",
@@ -39,7 +39,7 @@
   "rotation": [
     "Pre-pull: walk into melee at -6s, Aspect of the Beast at -3s, Hunter's Mark at -1.5s",
     "Racials, potions and other cooldowns as soon as they're ready",
-    "Hunter's Mark (rank 4, +143 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
+    "Hunter's Mark (rank 4, +90 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
     "Mongoose Bite whenever Expose Prey or a dodge enables it",
     "Strider Kick on cooldown",
     "Immolation Trap on cooldown at 30%+ mana",

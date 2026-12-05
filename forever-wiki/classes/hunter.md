@@ -21,6 +21,13 @@ Blizzard's "Class Tuning Incoming - December 4, 7" (t/2438971, Kaivax, 2026-12-0
 - Summon Hawk's dive bomb deals about 25% less: 24 / 35 / 64 / 81 (rank 4 108 -> 81 on the tracker). The hawk's own swings are left as they were (notes.md Need to Verify).
 - Client 71309 also widens Wildstalker Armor's 3 piece (1301012) from Frost and Freezing Trap to all four traps, 3 sec off each (finding mechanics-20261205-3).
 
+The Level 60 presets after it (re-tuned 2026-12-05; knob searches at 120, 180 and 300 sec, `tools/rotopt/hunter_presets.sh`; 180 sec, 20,000 iterations):
+
+- Beast Mastery takes Summon Hawk for its Spirit Bond point (5021201505101251-00520503005). With Arcane Shot 30% weaker, two hawks on the cooldown they share are worth more than Arcane Shot even after the hawk's own cut: +41 / +43 / +50 at 120 / 180 / 300 sec. Its weave may now cost a shot 0.5 sec (+3 / +3 / +2). 1018.8 -> 1025.2, the best hunter preset.
+- Marksmanship, Lone Wolf and Survival keep their rotations. Arcane Shot stays on cooldown above Aimed Shot at any mana (4 to 5 DPS over below it). Strider Kick's shared cooldown changes nothing: only Survival takes it, and Survival casts neither Aimed Shot nor Multi-Shot.
+- Lone Wolf falls behind the pet: Lone Wolf 1088.8 -> 994.7, Marksmanship with a cat 1052.9 -> 1012.1. Survival doesn't move (946.2): its marks and auras are ranged attack power.
+- Ranged attack power's worth to the gear barely moves (crit and hit against ranged attack power 4 to 10% lower, Agility 1%), so the gear lists stay.
+
 ## Blizzard hotfixes of December 1, 2026
 
 - "Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina" names players. The sim gives the hunter 15 and the pet 10 a point of its Stamina still (user ruling 2026-12-03, orchestration/standards.md 45; notes.md Need to Verify).
