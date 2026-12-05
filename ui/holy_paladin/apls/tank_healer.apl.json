@@ -108,13 +108,13 @@
             },
             "rhs": {
               "const": {
-                "val": "0.5"
+                "val": "0.35"
               }
             }
           }
         }
       },
-      "notes": "Holy Shock at whoever is under 50% health: an instant heal."
+      "notes": "Holy Shock at whoever is under 35% health: an instant heal."
     },
     {
       "action": {
@@ -180,7 +180,7 @@
                 },
                 "rhs": {
                   "const": {
-                    "val": "0.7"
+                    "val": "0.8"
                   }
                 }
               }
@@ -231,7 +231,7 @@
                       },
                       "rhs": {
                         "const": {
-                          "val": "0.7"
+                          "val": "0.8"
                         }
                       }
                     }
@@ -298,7 +298,7 @@
                       },
                       "rhs": {
                         "const": {
-                          "val": "0.7"
+                          "val": "0.8"
                         }
                       }
                     }
@@ -359,7 +359,7 @@
                 },
                 "rhs": {
                   "const": {
-                    "val": "0.7"
+                    "val": "0.8"
                   }
                 }
               }
