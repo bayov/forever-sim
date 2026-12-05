@@ -4,14 +4,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### fairness-20261205-3: Seal Fate Swords' new off hand, Felstriker (2352.9g), was never put through the gold line; every other list that ranks it marks it infeasible
-- severity: medium (4.5 to 5.6 DPS, 0.5% on rogue__seal-fate-swords; it stays 8th)
-- affects: rogue__seal-fate-swords and its Alliance copy (level60_phase0_rogue_seal_fate_swords(_alliance)), its race rows
-- found: 2026-12-05, master 001cdfc3c
-- evidence: tools/rotopt/phase0_content.json prices 12590 Felstriker at 2352.9g with goldPerDps for fury_dw 622.5, rogue_assassination 148.1, rogue_combat_daggers 150.0, rogue_seal_fate_daggers 136.7, rogue_subtlety 152.3 (all over the 30g line, so infeasible on those lists), but has no rogue_seal_fate_swords entry: the content file was last priced 2026-12-04 (984ba9d81) and the SFS list was re-made on 2026-12-05 (6ee82343b / 6e93a0b49, sim dcd34ff), where Felstriker is the off-hand pick with avail None. Paired 10k, seeds 1 / 1000003, report request with only the off hand changed (CLI 001cdfc3c, script $AUDIT_WORK/fairness/ohswap.py, scratch): Felstriker 989.2, Alcor's Sunrazor 984.8 (-4.5), Bonescraper 983.6 (-5.6), Distracting Dagger 983.2 (-6.0). Over Bonescraper (no price) that is about 420g per DPS, 14 times the line (standards 43, user 2026-11-22). Related, lower confidence: Alcor's Sunrazor (14555), Seal Fate Daggers' new main hand, carries "about 300g on Classic AH" in its note but no gold, so the line never tests it, while Teebu's Blazing Longsword, the other world-drop epic, has a hand price (5000g); at 300g it would be about 64g per DPS over Glacial Blade (list loss 4.69). Not measured.
-- proposed fix: re-run tools/rotopt/phase0_prices.py --write after the rogue re-ranks and re-make the SFS lists with Felstriker out (expected pick Alcor's Sunrazor or Bonescraper, -4.5 to -5.6), re-sim SFS and its race rows; decide whether Alcor's Sunrazor gets a hand price like Teebu's (HAND_PRICES) or record why not.
-- needs: orchestrator fix
-
 ### fairness-20261205-2: Enhancement's Phase 0 list was not re-ranked after Maelstrom Weapon's spell hit (about +20 left), and its list row still fights as the pre-tuning Imp GW build; Elemental and Shadow lists not re-checked either
 - severity: high (estimated +20, 1.9%, on shaman__enhancement-level60 and imp-gw: 1038.0 + 20 passes Feral 1045.0 for first)
 - affects: shaman__enhancement-level60, shaman__enhancement-imp-gw, -water-shield, -mana-tide (all wear level60_phase0); shaman__elemental-level60 and priest__shadow lists (unmeasured)
@@ -136,6 +128,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261205-3: Seal Fate Swords' new off hand, Felstriker (2352.9g), was never put through the gold line; every other list that ranks it marks it infeasible
+- severity: medium (4.5 to 5.6 DPS, 0.5% on rogue__seal-fate-swords; it stays 8th)
+- affects: rogue__seal-fate-swords and its Alliance copy (level60_phase0_rogue_seal_fate_swords(_alliance)), its race rows
+- found: 2026-12-05, master 001cdfc3c
+- evidence: tools/rotopt/phase0_content.json prices 12590 Felstriker at 2352.9g with goldPerDps for fury_dw 622.5, rogue_assassination 148.1, rogue_combat_daggers 150.0, rogue_seal_fate_daggers 136.7, rogue_subtlety 152.3 (all over the 30g line, so infeasible on those lists), but has no rogue_seal_fate_swords entry: the content file was last priced 2026-12-04 (984ba9d81) and the SFS list was re-made on 2026-12-05 (6ee82343b / 6e93a0b49, sim dcd34ff), where Felstriker is the off-hand pick with avail None. Paired 10k, seeds 1 / 1000003, report request with only the off hand changed (CLI 001cdfc3c, script $AUDIT_WORK/fairness/ohswap.py, scratch): Felstriker 989.2, Alcor's Sunrazor 984.8 (-4.5), Bonescraper 983.6 (-5.6), Distracting Dagger 983.2 (-6.0). Over Bonescraper (no price) that is about 420g per DPS, 14 times the line (standards 43, user 2026-11-22). Related, lower confidence: Alcor's Sunrazor (14555), Seal Fate Daggers' new main hand, carries "about 300g on Classic AH" in its note but no gold, so the line never tests it, while Teebu's Blazing Longsword, the other world-drop epic, has a hand price (5000g); at 300g it would be about 64g per DPS over Glacial Blade (list loss 4.69). Not measured.
+- proposed fix: re-run tools/rotopt/phase0_prices.py --write after the rogue re-ranks and re-make the SFS lists with Felstriker out (expected pick Alcor's Sunrazor or Bonescraper, -4.5 to -5.6), re-sim SFS and its race rows; decide whether Alcor's Sunrazor gets a hand price like Teebu's (HAND_PRICES) or record why not.
+- needs: orchestrator fix
+- resolved: 2026-12-05, defc9b47b (branch audit-1205): Felstriker (about 400g per DPS over Distracting Dagger) and Alcor's Sunrazor (59g per DPS over Glacial Blade) are over the 30g line, so both lists wear Distracting Dagger and Glacial Blade again, with the prices recorded; Seal Fate Swords 989.2 -> 983.4, Seal Fate Daggers 950.3 -> 945.3.
 
 ### fairness-20261203-1: The re-rank after the Dec 1-2 fix batch reached only Enhancement and the BM / MM / LW hunter lists, worth +20 to +26 DPS to those hunters; Survival and the other 22 DPS lists are still on pre-batch sims
 - severity: high (the hunter re-rank alone moved BM +2.0%, MM +2.1%, LW +2.4%; specs the batch changed most never got the same search)
