@@ -4,7 +4,53 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master dcd34ff: Blizzard's Dec 4 / Dec 7 class tuning step 1 (hunter 88182851e, rogue aab9b8573, shaman 6fa538cb2, priest 22419e204; warrior / mage T1 5P 0b5449ddb, bear, Protection and Holy paladin moving no DPS build); report not re-simmed (step 2 pending); client 1.60.1.71309; pass 75, 2026-12-05)
+## 1. Cross-spec table (master 001cdfc3c: class tuning step 2: rogue re-tune and SF regear (6ee82343b, 6e93a0b49), shaman re-tune (12c6d44ac), BM Summon Hawk (001f66d79), Shadow check (da969770e), race rows for rogue / shaman / hunter / priest, report re-simmed and published; no sim code change; client 1.60.1.71309; pass 76, 2026-12-05)
+
+No full sweep this pass (no sim code moved; healer auditors on the CPUs). Best race and the report race's DPS come from the published race tables (ui/dps_report/data/races.json); "Shared run" is the loop's 20k run of the report requests on the 001cdfc3c CLI; "Before" is the report race in the dcd34ff 5k sweep.
+
+| # | Spec | Best race (report table) | Report race (table) | Published | Shared run | Gap | Before (dcd34ff sweep, 5k) |
+|---|---|---|---|---|---|---|---|
+| 1 | Feral | Night Elf | Night Elf (1045.0) | 1045.0 | 1044.9 | -0.1 | 1045.7 (-0.1%) |
+| 2 | Enhancement | Orc | Orc (1038.0) | 1038.0 | 1037.8 | -0.2 | 1036.8 (+0.1%) |
+| 3 | Rogue Subtlety | Night Elf | Night Elf (1026.3) | 1026.3 | 1026.5 | +0.2 | 985.5 (+4.1%) |
+| 4 | Beast Mastery | Orc | Orc (1025.2) | 1025.2 | 1025.4 | +0.2 | 981.8 (+4.4%) |
+| 5 | Marksmanship | Night Elf 1013.8 | Orc (1012.1) | 1012.1 | 1012.2 | +0.1 | 1012.8 (-0.1%) |
+| 6 | Lone Wolf (hunter) | High Order 995.5 | Night Elf (994.7) | 994.7 | 994.8 | +0.1 | 994.6 (+0.0%) |
+| 7 | Fury (two-hand) | Orc | Orc (993.0) | 993.0 | 993.6 | +0.6 | 993.3 (-0.0%) |
+| 8 | Rogue Seal Fate Swords | Undead | Undead (989.2) | 989.2 | 989.3 | +0.1 | 980.9 (+0.8%) |
+| 9 | Fury (dual wield) | Undead 982.9 | Orc (977.7) | 977.7 | 978.6 | +0.9 | 979.4 (-0.2%) |
+| 10 | Arms | Undead 975.9 | Orc (973.2) | 973.2 | 973.2 | +0.0 | 974.0 (-0.1%) |
+| 11 | Retribution | Undead | Undead (959.8) | 959.8 | 960.4 | +0.6 | 960.6 (-0.1%) |
+| 12 | Rogue Mutilate | Undead | Undead (957.0) | 957.0 | 957.4 | +0.4 | 954.9 (+0.2%) |
+| 13 | Rogue Seal Fate Daggers | Undead | Undead (950.3) | 950.3 | 951.3 | +1.0 | 930.1 (+2.2%) |
+| 14 | Survival | Orc | Orc (946.2) | 946.2 | 946.7 | +0.5 | 947.2 (-0.1%) |
+| 15 | Rogue Combat Swords | Undead | Undead (945.1) | 945.1 | 945.5 | +0.4 | 945.0 (+0.0%) |
+| 16 | Affliction | Undead | Undead (935.4) | 935.4 | 935.7 | +0.3 | 935.8 (-0.0%) |
+| 17 | Fire | Undead 916.4 | Human (913.1) | 913.1 | 912.9 | -0.2 | 913.3 (-0.0%) |
+| 18 | Shadow | Undead | Undead (900.5) | 900.5 | 900.4 | -0.1 | 900.5 (+0.0%) |
+| 19 | Rogue Combat Daggers | Undead | Undead (899.6) | 899.6 | 900.6 | +1.0 | 897.5 (+0.2%) |
+| 20 | Demonology | Undead 897.8 | Orc (891.5) | 891.5 | 891.4 | -0.1 | 891.3 (+0.0%) |
+| 21 | Destruction | Undead 872.2 | Orc (867.5) | 867.5 | 867.6 | +0.1 | 868.4 (-0.1%) |
+| 22 | Elemental | Windshaper | Windshaper (867.0) | 867.0 | 867.5 | +0.5 | 866.4 (+0.1%) |
+| 23 | Frostfire | Gnome 854.8 | Human (852.4) | 852.4 | 852.5 | +0.1 | 853.1 (-0.1%) |
+| 24 | Balance | High Order 840.8 | Night Elf (836.8) | 836.8 | 837.4 | +0.6 | 837.5 (-0.1%) |
+| 25 | Arcane | Undead 835.6 | Gnome (831.0) | 831.0 | 831.4 | +0.4 | 831.6 (-0.1%) |
+| 26 | Destruction Fire | Undead | Undead (827.2) | 827.2 | 827.7 | +0.5 | 827.5 (-0.0%) |
+| 27 | Frost | Undead 725.1 | High Order (724.2) | 724.2 | 724.5 | +0.3 | 724.2 (+0.0%) |
+| 28 | Smite | Undead | Undead (682.0) | 682.0 | 682.0 | +0.0 | 682.3 (-0.0%) |
+
+Top over bottom: 1.53x
+
+- What moved (all step 2 work, no leak; no sim code changed): Subtlety +4.1% (new APL and talents), Beast Mastery +4.4% (Summon Hawk), Seal Fate Daggers +2.2% (Alcor's Sunrazor, APL), Seal Fate Swords +0.8% (Felstriker off hand), the rest within 0.2%. Against the stale pre-step-2 report: rogues now 3rd (Subtlety) to 19th, Enhancement 2nd, Lone Wolf 6th, BM 4th.
+- Published against current: all 68 within 1.1 DPS. The re-sim reached every build at once.
+- Buffs, debuffs, encounter and consumables: identical to dcd34ff on every request.
+- Races: Subtlety's Undead gap is gone (Night Elf best by 3.5). No re-tuned spec gained a gap.
+- New findings: fairness-20261205-2 (Enhancement list not re-ranked, about +20 estimated, would take first; its list row pins the pre-tuning Imp GW talents; Elemental and Shadow lists not re-checked), fairness-20261205-3 (SFS's Felstriker skipped the gold line, -4.5 to -5.6 measured). Explosives re-measured: SF Swords +6.7 with the mine would pass Lone Wolf and Fury 2H (fairness-20261125-2).
+
+<details><summary>Previous §1 (dcd34ff, 2026-12-05)</summary>
+
+
+### 1 (superseded 2026-12-05, 001cdfc3c) Cross-spec table (master dcd34ff: Blizzard's Dec 4 / Dec 7 class tuning step 1 (hunter 88182851e, rogue aab9b8573, shaman 6fa538cb2, priest 22419e204; warrior / mage T1 5P 0b5449ddb, bear, Protection and Holy paladin moving no DPS build); report not re-simmed (step 2 pending); client 1.60.1.71309; pass 75, 2026-12-05)
 
 Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) on the dcd34ff CLI. "Report's published" is the metas' `published.dps` (stale, results-20261205-1); the report itself predates the class tuning.
 
@@ -63,6 +109,9 @@ Top over bottom: 1.53x
 - Published against current: stale for every tuned spec (17 to 191 DPS) until class tuning step 2 re-sims all builds; the published order is wrong meanwhile (rogues climb to 6th-20th, Enhancement 2nd, Lone Wolf 4th, BM 8th). Confirms results-20261205-1; not filed again.
 - Phase 0 lists of the tuned specs are now on an older sim than the rest; step 2 re-ranks where a stat moved (hunter RAP, rogue poison weapons). Check after step 2.
 - New findings: none. Still open: 20261205-1 (Frostfire Gnome +2.6), 20261204-1, 20261203-3 (Subtlety now Undead +5.2), 20261125-1 (MM Night Elf +1.1), 20261125-2 (explosives), 20261125-3, 20261124-2, 20261118-1.
+
+
+</details>
 
 <details><summary>Previous §1 (fb177b9, 2026-12-05)</summary>
 

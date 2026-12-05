@@ -4,12 +4,29 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261205-3: Seal Fate Swords' new off hand, Felstriker (2352.9g), was never put through the gold line; every other list that ranks it marks it infeasible
+- severity: medium (4.5 to 5.6 DPS, 0.5% on rogue__seal-fate-swords; it stays 8th)
+- affects: rogue__seal-fate-swords and its Alliance copy (level60_phase0_rogue_seal_fate_swords(_alliance)), its race rows
+- found: 2026-12-05, master 001cdfc3c
+- evidence: tools/rotopt/phase0_content.json prices 12590 Felstriker at 2352.9g with goldPerDps for fury_dw 622.5, rogue_assassination 148.1, rogue_combat_daggers 150.0, rogue_seal_fate_daggers 136.7, rogue_subtlety 152.3 (all over the 30g line, so infeasible on those lists), but has no rogue_seal_fate_swords entry: the content file was last priced 2026-12-04 (984ba9d81) and the SFS list was re-made on 2026-12-05 (6ee82343b / 6e93a0b49, sim dcd34ff), where Felstriker is the off-hand pick with avail None. Paired 10k, seeds 1 / 1000003, report request with only the off hand changed (CLI 001cdfc3c, script $AUDIT_WORK/fairness/ohswap.py, scratch): Felstriker 989.2, Alcor's Sunrazor 984.8 (-4.5), Bonescraper 983.6 (-5.6), Distracting Dagger 983.2 (-6.0). Over Bonescraper (no price) that is about 420g per DPS, 14 times the line (standards 43, user 2026-11-22). Related, lower confidence: Alcor's Sunrazor (14555), Seal Fate Daggers' new main hand, carries "about 300g on Classic AH" in its note but no gold, so the line never tests it, while Teebu's Blazing Longsword, the other world-drop epic, has a hand price (5000g); at 300g it would be about 64g per DPS over Glacial Blade (list loss 4.69). Not measured.
+- proposed fix: re-run tools/rotopt/phase0_prices.py --write after the rogue re-ranks and re-make the SFS lists with Felstriker out (expected pick Alcor's Sunrazor or Bonescraper, -4.5 to -5.6), re-sim SFS and its race rows; decide whether Alcor's Sunrazor gets a hand price like Teebu's (HAND_PRICES) or record why not.
+- needs: orchestrator fix
+
+### fairness-20261205-2: Enhancement's Phase 0 list was not re-ranked after Maelstrom Weapon's spell hit (about +20 left), and its list row still fights as the pre-tuning Imp GW build; Elemental and Shadow lists not re-checked either
+- severity: high (estimated +20, 1.9%, on shaman__enhancement-level60 and imp-gw: 1038.0 + 20 passes Feral 1045.0 for first)
+- affects: shaman__enhancement-level60, shaman__enhancement-imp-gw, -water-shield, -mana-tide (all wear level60_phase0); shaman__elemental-level60 and priest__shadow lists (unmeasured)
+- found: 2026-12-05, master 001cdfc3c
+- evidence: 930421dbb: "Enhancement's gear hit past the melee cap is now worth nothing (Maelstrom Weapon caps spell hit); the gear re-rank is left open"; the round brief puts the unclaimed gain at about +20 (the worker's estimate; not measured here, since a re-rank needs rotopt). phase0_check.py: enh list made 2026-12-03 on sim 5f088bfe2ddc (before the tuning), dps 950.94 against the report's 1038.0; the Seal Fate lists were re-ranked on dcd34ff and the hunter worker recorded why its gear stays (001f66d79, "stat weights barely move"), so the shaman search is the one that stopped short. tools/rotopt/phase0_specs.json "enh" pins talents 053303102-055030110051202141-03, the pre-tuning Imp GW string; neither report build uses it now (Level 60 ...051012151-03, Imp GW ...051202151-02), so a re-run from that row would rank at the wrong Maelstrom Weapon rank. Elemental (Call of Thunder halves the bolt's cost, so mana stats lose value) and Shadow (Shadow Weaving, Improved Mind Flay) lists are also on 5f088bfe2ddc with no gear note in 12c6d44ac or da969770e.
+- proposed fix: set the enh row's talents to the Level 60 build (or drop the pin), re-rank the Enhancement list on the current sim (all slots, hit first), sync the gear set and re-sim the four Enhancement requests and race rows; re-rank Elemental (Int / MP5 / Spirit slots) and check Shadow's weights, or record in their metas why the gear stays.
+- needs: orchestrator fix
+
 ### fairness-20261205-1: The mana gem / Robe of the Archmage shared cooldown (9855e5fac) cost Frostfire 9.5 and made Gnome its best race, 2.6 over Human
 - severity: low (0.3% on mage__frostfire; no place in the ranking changes)
 - affects: mage__frostfire (report race Human)
 - found: 2026-12-05, master fb177b9
 - evidence: 9855e5fac puts the mana gems on spell category 30 with Robe of the Archmage (sim/mage/mana_gem.go, Character.GetReplenishCategoryCD); Frostfire 862.6 -> 853.1 at Human in the 5k sweep, Fire 919.7 -> 915.5 (both wear the Robe and use gems; Arcane, gems without the Robe, and Frost, the Robe without gems, don't move). Paired 20k, seeds 1 / 1000003, report request with only the race changed, CLI fb177b9: Human 852.5 / 853.1, Gnome 855.0 / 855.9 (+2.62), Undead 851.6 / 851.6 (-1.20). Before the change Human was best (39c0f8df0 sweep: Human 862.6, Undead 861.2). The Robe still holds the chest after the change (paired 20k: Frostfire Robes of Dark Summons -6.2, Alanna's Embrace -5.6; Fire -4.9 / -8.0), so the list is not stale. Script: $AUDIT_WORK/fairness/robe/race.py (scratch).
 - 2026-12-05 (pass 75, dcd34ff): the Manaflare 5P redesign (0b5449ddb) moves no mage build (no Phase 0 set wears 5 pieces); 5k sweep Gnome 855.7 vs Human 853.1, unchanged. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): no mage change; the published race table (report re-sim) has Gnome 854.8 vs Human 852.4 (+2.4). Still open.
 - proposed fix: re-pick Frostfire's race (standards 16, 29) with a Gnome race rotation check and move the request if Gnome holds; or record why Human stays.
 - needs: orchestrator fix
 
@@ -20,6 +37,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: the shadow bolt build shares level60_phase0_affliction(_alliance) item for item. 20k seed 1 on the same CLI: Revelation 814.2, Mighty Intellect 787.5. Its request and race rows were left on Revelation, so they no longer match the set's enchant.
 - 2026-12-05 (pass 74, fb177b9): unchanged; the request still wears Revelation on the shared set (no own set). Still open.
 - 2026-12-05 (pass 75, dcd34ff): no warlock change; unchanged. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): unchanged. Still open.
 - proposed fix: give the shadow bolt build its own gear set (a copy with Revelation) and point its meta's gearSet at it, or rank the build's enchants on its own row in bis_phase0.sh.
 - needs: orchestrator fix
 
@@ -30,6 +48,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: cause 08ddfa19d (Character.addForeverStaminaHealth; its message says "DPS moves only in Undead presets (Touch of the Grave drains 5% of max health)"); sim/core/racials_forever.go:557 drains 5% of max health. Paired 20k, seeds 1 / 1000003, report request with only the race changed (tools/audit/fairness/swap.py <id> race Undead, CLI 39c0f8df0): Demonology +6.55 (891.4 / 891.7 -> 898.3 / 898.0), Fury DW +5.29, Arcane +4.87, Destruction +4.71, Arms +3.93, Fire +3.75, Subtlety +2.85, Frost +1.47. 5k sweep agrees (table in reports/fairness.md). The hotfix is Blizzard's (standards 41), so the move is real; the race picks are what's stale. A swap of race alone keeps the request's faction set and rotation, so the Horde set and a race rotation check (standards 29) may shift the numbers a little. Folds in fairness-20261125-3 (Demonology / Destruction), which this widens.
 - 2026-12-05 (pass 74, fb177b9, 5k sweep): preset races unchanged; Undead over the report race: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Subtlety +4.0, Arms +2.3 (Destiny), Fire +2.2, Frost +2.3. Still open.
 - 2026-12-05 (pass 75, dcd34ff, 5k sweep after the Dec 4/7 class tuning): only Subtlety moved: Undead 990.7 vs Night Elf 985.5 (+5.2, was +4.0). The rest unchanged. Still open; the class tuning step 2 race rows (run_races.py) are the natural place to settle it.
+- 2026-12-05 (pass 76, 001cdfc3c, the published race tables after the class tuning re-sim): Subtlety is off the list: on its new APL and talents (6ee82343b) Night Elf 1026.3 leads Undead 1022.8. The other seven unchanged: Undead over the report race Demonology +6.3, Fury DW +5.2, Destruction +4.7, Arcane +4.6, Fire +3.3, Arms +2.7, Frost +0.9. Still open for those seven.
 - proposed fix: re-run the race pick (standards 16, 29) for the eight specs on the current sim with their Horde Phase 0 set, move the ones where Undead holds, and re-sim with the pending report re-sim (results-20261202-1); or record why each stays.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated and deployed, master 6107065cd1): the published race tables now show Undead first for all eight (Fury 982.1 vs Orc 976.8, Arms 939.1 vs 935.1, Demonology 897.8 vs 891.5, Destruction 872.2 vs 867.5, Arcane 835.6 vs Gnome 831.0, Fire 920.8 vs Human 917.0, Frost 725.1 vs High Order 724.2, Subtlety 798.2 vs Night Elf 794.9). The preset races are unchanged: the race pick (standards 16, 29) with each spec's Horde set is class work. Still open.
@@ -46,6 +65,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-03 (pass 72, 39c0f8df0): Fury, Fury 2H, Mutilate, Combat Swords, Ret and Shock Ret still carry no fillerExplosive. Not re-measured. Still open.
 - 2026-12-05 (pass 74, fb177b9): Fury, Fury 2H, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive; the report was regenerated without them. Not re-measured. Still open.
 - 2026-12-05 (pass 75, dcd34ff): still no fillerExplosive on the same nine requests. The rogue tuning (Eviscerate, poisons +11 to +35%) does not change the mine's damage, so the gain should be about the same in DPS; not re-measured. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): re-measured after the rogue re-tune, paired 10k, seeds 1 / 1000003 (explosives.py with a consumes fix, scratch copy): Goblin Land Mine over none: Mutilate +6.5, Combat Swords +6.3, Combat Daggers +6.6, Seal Fate Swords +6.7, Fury DW +3.2, Fury 2H +2.3, Ret +6.9, Shock Ret +7.7, Sub Holy +7.6. With the mine Seal Fate Swords (995.9) passes Lone Wolf (994.7) and Fury 2H (993.0). Still none on those nine requests. Still open. (tools/audit/fairness/explosives.py reads `consumables` first and fails on requests where it is null beside `consumes`; fix: `if p.get(k) is not None`.)
 - proposed fix: set fillerExplosive Goblin Land Mine in the listed requests, their presets.ts and mksettings (Fury, rogues, Ret, Enhancement, Survival), confirm the duty variants with explosives.py, and re-sim; Arms and the casters stay on none.
 - needs: orchestrator fix
 
@@ -59,6 +79,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 63, 2af970d74): no warlock change; 5k sweep unchanged (Demonology Undead +4.2, Destruction +1.7). Still open.
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Demonology Undead 895.7 vs Orc 891.3 (+4.4), Destruction Undead 870.0 vs Orc 868.4 (+1.6). Still open.
 - 2026-12-03 (pass 72, 39c0f8df0): widened by the Stamina hotfix: paired 20k, Demonology Undead +6.55 over Orc, Destruction +4.71; tracked with six more specs in fairness-20261203-3. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): published race table Demonology Undead +6.3, Destruction +4.7 (tracked in fairness-20261203-3). Still open.
 - proposed fix: move Demonology (and Destruction if the +2.2 holds with a race rotation check, standards 29) to Undead and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -77,6 +98,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-03 (pass 72, 39c0f8df0, 5k sweep): Night Elf 1055.2 vs Orc 1053.6 (+1.6); tallstrider +3.8, wolf +3.2. Still open.
 - 2026-12-05 (pass 74, fb177b9): no hunter change; 5k sweep unchanged (Night Elf +1.6, tallstrider +3.8, wolf +3.2). Still open.
 - 2026-12-05 (pass 75, dcd34ff, 5k sweep after the hunter class tuning 88182851e): Night Elf 1013.9 vs Orc 1012.8 (+1.1); tallstrider +3.2, wolf +2.7. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): published race table Night Elf 1013.8 vs Orc 1012.1 (+1.7); Lone Wolf High Order +0.8 (noise). Still open.
 - proposed fix: move the three Marksmanship requests, metas and preset to Skyborne High Order on level60_phase0_hunter_mm_alliance (or check a High Order race rotation first, standards 29) and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -90,6 +112,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-25 (pass 60, 85691655a): Shadow fixed by the rules, not the request: paired 20k Undead 869.2 / 869.2, Troll 865.5 / 865.5 (Undead, the report race, best by 3.7). Fire: paired 20k Human 918.5 / 917.8, Gnome 918.9 / 918.3 (+0.45), Undead 918.7 / 919.7 (+1.05), at the edge of noise. Open for Fire only (low).
 - 2026-11-26 (pass 61, bfbee78fc): after the mage re-rank, 5k sweep Fire Gnome 918.9, Human 917.8 (+1.1), Undead 916.5. At the edge of noise; still open (low).
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Fire Gnome 918.4 vs Human 917.2 (+1.2), edge of noise. Still open (low).
+- 2026-12-05 (pass 76, 001cdfc3c): published race table Fire Undead 916.4 vs Human 913.1 (+3.3; Undead overlaps fairness-20261203-3). Still open (low).
 - proposed fix: re-pick the report race (standards 16 / 29), Fire to Undead and Shadow to Troll, with a race rotation check; or note in the metas why Human / Undead stay.
 - needs: orchestrator fix
 
@@ -108,6 +131,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-25 (pass 60, 85691655a): no Balance code change; 5k sweep (base rotation) Night Elf 816.1, Wrath High Order 735.3 vs Night Elf 731.5. Still open.
 - 2026-11-26 (pass 61, bfbee78fc): Balance re-ranked (a60eb2ca1, 6a6ea270c), still Night Elf. 5k sweep (base rotation): Balance Night Elf 802.4 best; Wrath High Order 718.3 vs Night Elf 714.2 (+4.1). Race rotations not re-checked this pass. Still open.
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): base rotation: Balance Night Elf 837.5 best (Windshaper 832.1); Wrath High Order 786.9 vs Night Elf 779.8 (+7.1) after the Balance rework (8d1932fb5). Race rotations not re-checked. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): published race table Balance High Order 840.8 vs Night Elf 836.8 (+4.0), Wrath +6.4. Still open.
 - proposed fix: set the four Balance requests' and presets' race to Skyborne High Order (Balance and Balance FF duty with the race-tuned rotation the race table already uses) and re-sim them; or record in standards why Night Elf stays.
 - needs: orchestrator fix
 

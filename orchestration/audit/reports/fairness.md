@@ -1,44 +1,44 @@
-# Fairness pass 75 (2026-12-05, master dcd34ff)
+# Fairness pass 76 (2026-12-05, master 001cdfc3c)
 
-Previous: pass 74 at fb177b9 (last audited b15ab70); baseline sweep fb177b9. Client 1.60.1.71309. Full pass (sim/core buffs and debuffs, eight class directories, mage and warrior presets).
+Previous: pass 75 at dcd34ff (baseline sweep dcd34ff). Client 1.60.1.71309. Forced pass after class tuning step 2 (Blizzard's "Class Tuning Incoming – December 4, 7"): re-tunes, two rogue gear re-ranks, race rows and the report re-sim, published at 001cdfc3c.
 
-## What changed on master (b15ab70..dcd34ff, 23 commits)
-Blizzard's Dec 4 / Dec 7 class tuning (t/2438971), step 1 of the class tuning round, plus client 71309's Tier 1 redesigns:
-- 88182851e hunter: Hunter's Mark 143 -> 90 RAP, Trueshot Aura 100 -> 90 RAP (ranged AP only under Forever, so only hunters move), Arcane Shot x0.7, Lone Wolf 20% -> 15%, Volley 30 s, Strider Kick shared timer, Hawk x0.75, T1 3P traps.
-- aab9b8573 rogue: Eviscerate +11%, Deadly +35%, Instant +20%, Garrote / Rupture +18%, Mutilate 100% and x1.5 poisoned, Aggression doubled, Hemorrhage 145/210%, Boot Knife, Death Mark cap.
-- 6fa538cb2 shaman: Call of Thunder halves LB / CL cost, Lightning Mastery 2 min, Maelstrom Weapon spell hit and 3% a stack per rank on the Lightning Bolt; Elemental T1 5P.
-- 22419e204 priest: Shadow Weaving 3% a stack (applying priest only), Improved Mind Flay 18/25%.
-- 0b5449ddb warrior and mage T1 5P redesign; 6fe526031 bear; 5f986aae7 Protection paladin; 00e0ab66f Holy paladin (none moves a DPS build).
-- 26c22a1c0 goldens; dcd34ff step 2 brief (re-tune, gear re-ranks for hunter RAP and rogue poison weapons, re-sim and race rows; not yet done).
+## What changed (dcd34ff..001cdfc3c, gated paths)
+- No sim code (only shaman test goldens and report hashes).
+- Rogue 6ee82343b / 6e93a0b49: new APLs and talents on all six builds; Seal Fate Daggers main hand Alcor's Sunrazor, Seal Fate Swords off hand Felstriker (both factions); both SF lists re-made on dcd34ff.
+- Shaman 12c6d44ac / 930421dbb: Elemental talents (Mindfulness -> Improved Lightning Shield), Imp GW takes Maelstrom Weapon 5; Enhancement gear re-rank left open.
+- Hunter 001f66d79: BM to Summon Hawk (variants follow); gear kept ("stat weights barely move").
+- Priest da969770e: Shadow knobs re-checked, metas only.
+- Mage / warrior presets: comments only (T1 5P measured). Every other meta: published numbers only (662010109).
+- Race tables re-run for rogue, shaman, hunter, priest; report re-simmed and published (001cdfc3c).
 
 ## What I checked
-- 5k race sweep (tools/audit/fairness/sweep.py) on the dcd34ff CLI; table in orchestration/fairness_report.md §1 and ref/fairness/table_baseline.md. New baseline dcd34ff.
-- Movement against the fb177b9 baseline, each to its commit; every row of an untouched class (warlock, mage, warrior, druid cat / balance, Ret, Smite) is bit-identical, so no shared change leaked:
+No full race sweep this pass: no sim code moved, the shared run matches the published numbers, and the published race tables were just re-run. Sims kept to the checks below (the healer auditors share the 4 CPUs).
 
-| Spec | Before | Now | Move | Cause |
-|---|---|---|---|---|
-| Subtlety | 799.6 | 990.7 | +23.9% | rogue tuning (Hemorrhage, Garrote / Rupture, poisons) |
-| Mutilate | 825.5 | 954.9 | +15.7% | rogue tuning (Mutilate, poisons) |
-| Seal Fate Swords | 881.0 | 980.9 | +11.3% | rogue tuning (Eviscerate, Aggression, poisons) |
-| Combat Swords / SF Daggers | 867.4 / 855.9 | 945.0 / 930.1 | +8.9% / +8.7% | rogue tuning |
-| Combat Daggers | 855.2 | 897.5 | +4.9% | rogue tuning |
-| Enhancement (4 requests) | 952.3 | 1036.8 | +8.9% (variants +7.6 to +8.2%) | Maelstrom Weapon |
-| Elemental | 850.3 | 866.4 | +1.9% | Call of Thunder, Lightning Mastery |
-| Shadow / Shadow-Holy | 848.3 / 807.0 | 900.5 / 856.4 | +6.2% / +6.1% | Shadow Weaving, Improved Mind Flay |
-| Lone Wolf | 1090.0 | 995.9 | -8.6% | Lone Wolf 15%, RAP, Arcane Shot |
-| Marksmanship (3) | 1055.2 | 1013.9 | -3.9% | Hunter's Mark / Trueshot RAP, Arcane Shot |
-| Beast Mastery (3) | 1018.2 | 981.8 | -3.6% | same |
-| Survival (3) | 947.4 | 947.2 | 0 | melee rotation; the mark and aura are ranged AP only |
+- **Published against current:** the shared 20k run (/tmp/audit-work/runs/master) is within 1.1 DPS of every published number, 68 of 68. The tuned specs were re-simmed together with the rest, so the published order matches what the requests sim. Confirms results-20261205-1's re-sim.
+- **Raid buffs, debuffs, party buffs, encounter, sim options:** a per-request diff of all 68 requests against dcd34ff (scratch `consist.py`) shows no change other than key order. The role split is as before (casters without melee totems / Might, warriors and rogues without Mana Spring, hunters without Strength of Earth / Windfury, druid duty variants without Moonkin / LotP), the duty debuffs as before. One encounter everywhere except Sub Holy Undead and Arms dragonkin (by design).
+- **Consumables:** identical to dcd34ff on every request, the re-tuned ones included (flask, food, elixirs, potion, Zanza, Sapper, imbues, conjured). The same nine requests still carry no filler explosive (fairness-20261125-2, re-measured below).
+- **Race picks:** read from the published race tables (ui/dps_report/data/races.json). Subtlety is now Night Elf-best (1026.3 vs Undead 1022.8) on its new APL, so it leaves fairness-20261203-3. No re-tuned spec gained a race gap: SF Swords, Mutilate, Combat, SF Daggers, Shadow (Undead), Enhancement (Orc), Elemental (Windshaper) and BM (Orc, with Summon Hawk) are all best at their report race. Still open: MM Night Elf +1.7, the seven Undead specs (+0.9 to +6.3), Frostfire Gnome +2.4, Fire Undead +3.3, Balance High Order +4.0 / +6.4.
+- **Gear (standards 43):** phase0_check.py: no request is off its list; no legality flag on a DPS list beyond the old sub-2 DPS "open" items (Destruction, Enhancement, BM, Ret). Where the class tuning moved stat values:
 
-- Published against current: every tuned spec is 17 to 191 off its published number; the untouched ones within the existing results-20261205-1 drift. Expected mid-round: the step 2 brief re-sims every build. Not filed again; independent confirmation of results-20261205-1 and of the pending re-sim. The ranking as published is wrong until then: rogues go from the bottom half to 6th to 20th, Lone Wolf drops 1st to 4th, MM 2nd to 3rd, BM 4th to 8th, Enhancement goes 9th to 2nd. Top over bottom 1.60x -> 1.53x.
-- Races: no tuned spec's best race changed against its report race except as noted on open findings (Subtlety Undead +5.2, MM Night Elf +1.1, LW High Order +1.3 as before).
-- phase0_check.py: every DPS list is on a sim before the class tuning. The tuned specs' lists (rogue, hunter, shaman, Shadow) are now behind the rest; step 2 is to re-rank where a stat clearly moved (hunter RAP, rogue poison weapons). Not a finding yet: check after step 2 that Enhancement (spell hit from Maelstrom Weapon now caps differently) and Shadow were re-checked too, not only rogues and hunters.
-- Survival casts Hunter's Mark but loses nothing: the mark adds ranged AP only (sim/core/debuffs.go:1312), consistent with its melee rotation.
-- Explosives: the same nine requests still carry none (fairness-20261125-2).
+| Spec | List made | Re-checked after the tuning | Status |
+|---|---|---|---|
+| Rogue SF Daggers / SF Swords | 2026-12-05, dcd34ff | full re-rank | done, but SFS's Felstriker skipped the gold line (fairness-20261205-3) |
+| Rogue Mutilate, Combat, Subtlety | 12-03 / 12-04 | weapon and poison searches (6ee82343b) | reason recorded |
+| Hunter (4 lists) | 12-03 / 12-04 | stat weights checked (001f66d79) | reason recorded |
+| Enhancement | 12-03, 5f088bf | re-rank left open, about +20 | fairness-20261205-2 |
+| Elemental, Shadow | 12-03, 5f088bf | no gear note | fairness-20261205-2 (unmeasured) |
+
+- **Gold line on the new weapons:** Felstriker (2352.9g in phase0_content.json) is infeasible on Mutilate, Combat Daggers, SF Daggers, Subtlety and Fury DW (137 to 623g per DPS), but has no SFS price, so SFS picks it. Paired 10k, report request, off hand only changed: Felstriker 989.2, Alcor's Sunrazor 984.8, Bonescraper 983.6, Distracting Dagger 983.2: about 420g per DPS over Bonescraper. Alcor's Sunrazor (SFD's new main hand) has no price at all though its note says about 300g; Teebu's has a 5000g hand price.
+- **Explosives re-measured** (paired 10k, seeds 1 / 1000003, mine over none): Mutilate +6.5, Combat Swords +6.3, Combat Daggers +6.6, SF Swords +6.7, Fury DW +3.2, Fury 2H +2.3, Ret +6.9, Shock Ret +7.7, Sub Holy +7.6. SF Swords with the mine (995.9) would pass Lone Wolf and Fury 2H. tools/audit/fairness/explosives.py fails on requests with `"consumables": null` beside `consumes` (all of these); I used a scratch copy with `if p.get(k) is not None`. The helper needs that one-line fix.
+
+## Ranking (published, 001cdfc3c)
+Top over bottom 1.53x (Feral 1045.0 / Smite 682.0). The order is in orchestration/fairness_report.md §1. Moves against the dcd34ff sweep are the step 2 re-tunes: Subtlety +4.1%, BM +4.4% (Summon Hawk), SF Daggers +2.2%, SF Swords +0.8%; everything else within 0.2%.
 
 ## Findings
-- New: none.
-- Re-checked, still open: 20261205-1 (Frostfire Gnome +2.6), 20261204-1, 20261203-3 (Subtlety widened to +5.2), 20261125-1 (MM +1.1), 20261125-2, 20261125-3, 20261124-2, 20261118-1.
+- New: fairness-20261205-2 (high: the Enhancement list was not re-ranked, about +20 left, which would take first place; its phase0_specs row is pinned to the pre-tuning Imp GW talents; the Elemental and Shadow lists were not re-checked). fairness-20261205-3 (medium: the SFS Felstriker off hand skipped the gold line, -4.5 to -5.6).
+- Updated: 20261203-3 (Subtlety resolved out of it; seven specs remain), 20261125-2 (re-measured), 20261125-1, 20261205-1, 20261124-2, 20261118-1, 20261125-3, 20261204-1.
+- Results auditor: results-20261205-3 (Imp GW identical to Level 60) is consistent with the talent strings here. Not filed again.
 
 ## Open items for the next pass
-- After class tuning step 2 lands: check that every tuned spec was re-simmed together (one partial re-sim is the classic unfair state), that the tuned specs' Phase 0 lists were re-ranked or the reason recorded, and re-measure the explosive gain on the rogues.
+- After the Enhancement re-rank, check that the enh row's talents match the report build and re-measure the ranking at the top (Enhancement against Feral and Sub Holy Ret).
+- Take a full 5k sweep and a new baseline once CPUs are free. The baseline stays dcd34ff; this pass used the published race tables instead.
