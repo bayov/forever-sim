@@ -22,6 +22,18 @@ client or hotfix row carries these yet, so the sim takes the post's values under
 - Client 1.60.1.71309 makes the Elemental Tier 1 5 piece (1301711) take 30 sec off Lightning Mastery (and its
   Clearcasting), in place of Lava Burst -1 sec: 90 sec with the new 2 min cooldown.
 
+Re-tune on these (2026-12-05, rotopt, paired at 20000 iterations on seeds 1 and 1000003 unless noted):
+
+- Elemental ends a 300 sec fight with about 6000 mana, so neither build downranks Lightning Bolt any more (Level 60
+  +4.1 at the mean of 120 / 180 / 300 sec at 3000 iterations, +25 at 480 sec). Chain Lightning still loses on one
+  target (-12 to -19 on cooldown, -26 to -31 under Lightning Mastery), and Lightning Mastery stays on cooldown.
+- The talent search finds no damage talent for the mana talents' points. Level 60 moves 2 Mindfulness points into
+  Improved Lightning Shield (`5501331003001351-05500301-051`, +1.0 to +1.4 at every length); Mana Tide keeps its build.
+- Enhancement still casts the bolt at 5 Maelstrom Weapon stacks (4 is 15 to 21 behind). Imp GW takes Maelstrom Weapon
+  5 for a Tidal Focus point (`053303102-055030110051202151-02`, +19.7 to +21.6 at every length). Level 60 already has
+  it at 5/5. Water Shield and Mana Tide keep their talents (talent search): with Maelstrom Weapon's 9% spell hit
+  their Tidal Focus points over the melee cap now add nothing, but no other talent pays for them.
+
 ## Re-search after Windfury Totem's Forever rule (2026-11-15)
 
 Windfury Totem (100 ms cooldown) now rolls on every landed main hand hit, white or special, so Stormstrike's main hand

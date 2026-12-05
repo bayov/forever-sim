@@ -109,6 +109,9 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 // The lower rank once the mana runs short is rank 9, one below the top (lightningBoltDownrank=1, the
 // ranks at 0.78 of Era's now): 0 / 0 / +5.0 to +5.3 at 120 / 180 / 300 sec, paired at 20000
 // iterations on two seed sets. Mana Tide keeps rank 8.
+// Since Call of Thunder halves the bolt's cost (Blizzard 2026-12-04 class tuning, live Dec 7) neither build
+// downranks: the mana lasts (+4.1 at the mean of 120 / 180 / 300 sec, +25 at 480 sec). Chain Lightning still
+// loses: -18 / -19 / -12 on cooldown, -30 / -31 / -26 under Lightning Mastery (5000 iterations).
 export const APLLevel60 = PresetUtils.makePresetAPLRotation('Elemental', Level60APLJson, {
 	tooltip: 'The tools/rotopt search result for the Elemental talents.',
 	group: 'Synthetic',
@@ -150,7 +153,12 @@ export const DefaultAPL = APLLevel60;
 // at 120 / 180 / 300 sec (775.3 / 767.6 / 738.8 before, on the same race base stats).
 // Hotfix push 113380 (Lightning Bolt, Chain Lightning and shock damage by rank): 986.7 / 976.9 / 930.9.
 // Blizzard's 2026-11-10 hotfixes don't move it (DPS report, 2026-11-11).
-export const TalentsLevel60 = PresetUtils.makePresetTalents('Elemental', SavedTalents.create({ talentsString: '5501331003001351-05500101-053' }), {
+// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: Call of Thunder also halves Lightning Bolt's and
+// Chain Lightning's mana cost, so the build ends a 300 sec fight with about 6000 mana. The talent search (mean of
+// 120 / 180 / 300 sec) found no damage talent left for the mana talents' points: its one move is 2 Mindfulness
+// points into Improved Lightning Shield (the orbs the 2 raid hits a minute fire), +1.4 / +1.2 / +1.1 and +1.0 /
+// +1.2 / +1.1 at 120 / 180 / 300 sec on seeds 1 / 1000003, 20000 iterations. The Mana Tide search kept its build.
+export const TalentsLevel60 = PresetUtils.makePresetTalents('Elemental', SavedTalents.create({ talentsString: '5501331003001351-05500301-051' }), {
 	tooltip: 'Level 60 talents from the talent search: Lightning Mastery, Call of Thunder, Eye of the Storm, Thundering Strikes and Tidal Focus.',
 	group: 'Synthetic',
 });

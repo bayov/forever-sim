@@ -102,6 +102,10 @@ gen() {
 # instead is +0.5 to +1.7. Keeping Stormstrike off the totem's 100 ms after a swing or a proc (stormstrikeTotemGate 1 to
 # 4) is -0.3 to +1.3, never a win at all six past 1 DPS: the sim seldom puts a Stormstrike there (5 of 146 in a 20 min
 # fight). No other knob moves.
+# Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 (Maelstrom Weapon +3% Lightning Bolt damage per stack
+# per rank and spell hit): the bolt still goes at 5 stacks (maelstromStacks=5; 4 is -15 / -17 / -21 and 3 is -40 /
+# -44 / -47 at 120 / 180 / 300 sec, 5000 iterations), and a knob search on Level 60 moved nothing that held:
+# stormstrikeTotemGate=2 is +2.0 / +1.6 / +0.3 and +0.8 / +1.1 / +0.7 at 20000 iterations on seeds 1 / 1000003.
 gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,rageHoldForTrinket=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
 # The Water Shield and Mana Tide talent builds have no Improved Fire Nova, so Magma Totem
 # beats Searing Totem there (899.7 against 879.5 at 180 sec on the Water Shield build). A
@@ -187,5 +191,11 @@ ele60="chainLightning=0,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,sh
 # Round 70753: Level 60 drops one rank (rank 9) in place of two once the mana runs short
 # (lightningBoltDownrank=1, the cheaper ranks 8 and 9 deal 0.78 of Era's now): 0 / 0 / +5.0 to +5.3 at
 # 120 / 180 / 300 sec, paired at 20000 iterations on two seed sets. Mana Tide keeps rank 8.
-gen_ele level60 "$ele60,lightningBoltDownrank=1,lightningBoltDownrankManaPerSec=30"
-gen_ele level60_mana_tide "$ele60,lightningBoltDownrank=2,manaTideMana=10,lightningBoltDownrankManaPerSec=20"
+# Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: Call of Thunder halves Lightning Bolt's and Chain
+# Lightning's mana cost, and both builds end a 300 sec fight with about 6000 mana. Downranking only costs now
+# (lightningBoltDownrank=0): Level 60 +4.1 at the mean of 120 / 180 / 300 sec (3000 iterations) and +25 / +28 at
+# 480 / 600; Mana Tide never reached its downrank rule or 10% mana up to 300 sec, +25 / +38 at 480 / 600. Chain
+# Lightning still loses with the mana to spare: -18 / -19 / -12 on cooldown and -30 / -31 / -26 under Lightning
+# Mastery at 120 / 180 / 300 sec (5000 iterations). Lightning Mastery stays on cooldown (2 min now).
+gen_ele level60 "$ele60,lightningBoltDownrank=0"
+gen_ele level60_mana_tide "$ele60,lightningBoltDownrank=0,manaTideMana=10"

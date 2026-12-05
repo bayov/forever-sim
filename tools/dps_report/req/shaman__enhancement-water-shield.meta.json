@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0",
   "apl": "magma",
   "published": {
-    "dps": 899.5,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 977.3,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-05), 20,000+ iterations, 180 ± 20 s, after the Dec 7 class tuning re-tune"
   },
   "verify": {
-    "dps": 899.5,
-    "stderr": 0.38,
+    "dps": 977.3,
+    "stderr": 0.41,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "pipeline.sh run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the Dec 7 class tuning re-tune"
   },
   "summary": "Enhancement with Restoration points for Water Shield. Without Improved Fire Nova, it uses Magma Totem. Lightning Shield still beats Water Shield, however often the shaman is hit.",
   "keyTalents": [
@@ -80,5 +80,5 @@
     "Windfury Weapon and the shaman's own Windfury Totem both proc since the 2026-11-10 hotfixes (each with its own chance and cooldown, an assumption), and Windfury Weapon's extra attacks do not roll the totem. Re-simmed 2026-12-03 at 20,000 iterations: Windfury Weapon with Windfury Totem and Magma Totem beats Flametongue Weapon (with Windfury Totem) by 77 DPS at 180s, and by 77 to 81 across 120 to 300s.",
     "Wears The Five Thunders 6-piece (Phase 0 list). The 4-piece proc rate (The Furious Storm) is unconfirmed, and the 5-piece's disarm isn't simmed."
   ],
-  "notes": "mksettings -spec enh -apl magma -talents 051003-054030021005112151-053020001 -race Orc -gear level60_phase1_synthetic -duration 180 -level 60 (standards 25: the raid's Grace of Air and Flametongue Totem; the shaman drops Strength of Earth, Windfury Totem, Mana Spring Totem and Magma Totem itself). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. phase 5 hit trade: new talents and the hit-N step, see hit_trade/shaman.md. Nov 13 re-search (Windfury Weapon's attacks roll Windfury Totem): Flame Shock goes ahead of Stormstrike (magma flameShockFirst=2), +0.4 to +3.0 at 120 / 180 / 300 s on two seeds. Windfury Totem Forever rule re-search (2026-11-15, every landed main-hand hit rolls the totem, Stormstrike's strike too): Stormstrike waits for Windfury Weapon's 1.5 s cooldown (magma stormstrikeWfHold=1.5, stormstrikeWfIdle=0), +1.2 / +0.9 / +1.2 and +2.2 / +2.1 / +2.4 at 120 / 180 / 300 s on seeds 1 / 1000003, 20,000 iterations; no other knob or talent moved Phase 0 step 4 (2026-11-24): the Phase 0 set (mksettings -gear level60_phase0, Orc, the same talents and APL), was the synthetic set at hit step -4 at 1025.7. Tidal Focus 5 puts melee hit at 10%, 2 over the cap, but a talent search (spiritWeapons, waterShield pinned) found no move: the spell hit still pays. Burning Totem and Totem of the Storm tie."
+  "notes": "mksettings -spec enh -apl magma -talents 051003-054030021005112151-053020001 -race Orc -gear level60_phase1_synthetic -duration 180 -level 60 (standards 25: the raid's Grace of Air and Flametongue Totem; the shaman drops Strength of Earth, Windfury Totem, Mana Spring Totem and Magma Totem itself). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. phase 5 hit trade: new talents and the hit-N step, see hit_trade/shaman.md. Nov 13 re-search (Windfury Weapon's attacks roll Windfury Totem): Flame Shock goes ahead of Stormstrike (magma flameShockFirst=2), +0.4 to +3.0 at 120 / 180 / 300 s on two seeds. Windfury Totem Forever rule re-search (2026-11-15, every landed main-hand hit rolls the totem, Stormstrike's strike too): Stormstrike waits for Windfury Weapon's 1.5 s cooldown (magma stormstrikeWfHold=1.5, stormstrikeWfIdle=0), +1.2 / +0.9 / +1.2 and +2.2 / +2.1 / +2.4 at 120 / 180 / 300 s on seeds 1 / 1000003, 20,000 iterations; no other knob or talent moved Phase 0 step 4 (2026-11-24): the Phase 0 set (mksettings -gear level60_phase0, Orc, the same talents and APL), was the synthetic set at hit step -4 at 1025.7. Tidal Focus 5 puts melee hit at 10%, 2 over the cap, but a talent search (spiritWeapons, waterShield pinned) found no move: the spell hit still pays. Burning Totem and Totem of the Storm tie. Dec 7 class tuning re-tune (2026-12-05, Blizzard t/2438971): no knob or talent moved (the bolt still at 5 Maelstrom Weapon stacks). Maelstrom Weapon's 9% spell hit caps spell hit, so gear hit past the 8% melee cap is now worth nothing; a gear re-rank is open."
 }

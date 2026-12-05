@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_ele",
   "apl": "level60_mana_tide",
   "published": {
-    "dps": 836.9,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 851.4,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-05), 20,000+ iterations, 180 ± 20 s, after the Dec 7 class tuning re-tune"
   },
   "verify": {
-    "dps": 836.9,
+    "dps": 851.4,
     "stderr": 0.25,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "pipeline.sh run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the Dec 7 class tuning re-tune"
   },
   "summary": "The default Elemental build with Mana Tide Totem for the group, cast at 10% mana.",
   "keyTalents": [
@@ -47,7 +47,6 @@
     "Flame Shock when its DoT is down, with at least 9s left",
     "Earth Shock when a Lightning Bolt would not land before the end",
     "Lightning Shield when it is down, above 50% mana with at least 60s left. Its orbs fire at the boss when the shaman takes a hit, about 2 a minute.",
-    "Lightning Bolt rank 8 once mana won't last the fight at 20 mana a second, counting Mana Tide's 1160 while it's ready. Under Clearcasting, the top rank, since it's free.",
     "Lightning Bolt rank 10 as filler. No Chain Lightning on one target."
   ],
   "consumes": [
@@ -73,5 +72,5 @@
     "Eye of the Storm 3 stops 70% of the pushback from the 2 hits a minute.",
     "Uses Major Mana Potion instead of Caustic Smog Potion. That's -4.3 / +1.8 / +27.2 DPS at 120s / 180s / 300s."
   ],
-  "notes": "mksettings -spec ele_mana_tide -apl level60_mana_tide (standards 23: every shaman drops its own party totems; the raid has none, the shaman drops Mana Spring Totem itself) (its own consumes, the Major Mana Potion, ManaTideConsumes); race SkyborneWindshaper (the best race since client 70425's Wind Blessed 3% haste). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Phase 0 step 4 (2026-11-24): the Phase 0 set (mksettings -spec ele_mana_tide -gear level60_phase0_ele, the same talents and APL), was level60_phase1_synthetic at 959.6. Spell hit is 12% against the 16% cap with Tidal Focus 5/5. lightningBoltDownrankManaPerSec 16 is +0.7 at 300 s only, 26 loses, one rank down ties: the preset's stays."
+  "notes": "mksettings -spec ele_mana_tide -apl level60_mana_tide (standards 23: every shaman drops its own party totems; the raid has none, the shaman drops Mana Spring Totem itself) (its own consumes, the Major Mana Potion, ManaTideConsumes); race SkyborneWindshaper (the best race since client 70425's Wind Blessed 3% haste). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Phase 0 step 4 (2026-11-24): the Phase 0 set (mksettings -spec ele_mana_tide -gear level60_phase0_ele, the same talents and APL), was level60_phase1_synthetic at 959.6. Spell hit is 12% against the 16% cap with Tidal Focus 5/5. lightningBoltDownrankManaPerSec 16 is +0.7 at 300 s only, 26 loses, one rank down ties: the preset's stays. Dec 7 class tuning re-tune (2026-12-05, Blizzard t/2438971): with Call of Thunder's halved bolt cost the build never reaches its downrank rule or 10% mana up to 300 s, so the downrank line is gone (+25 / +38 at 480 / 600 s); the talent search with Mana Tide Totem pinned kept the build."
 }
