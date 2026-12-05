@@ -291,7 +291,7 @@ export const TalentsLevel60SealFateSwords = PresetUtils.makePresetTalents(
 );
 export const TalentsLevel60CombatDaggers = PresetUtils.makePresetTalents(
 	'Combat Daggers',
-	SavedTalents.create({ talentsString: '005203002-3203030202012221551-005' }),
+	SavedTalents.create({ talentsString: '005203002-3203030202011321551-005' }),
 	{ tooltip: 'Deep Combat for Backstab: Adrenaline Rush, Flash of Steel, Blade Flurry, Puncturing Wounds, Hack and Slash, Opportunity.', group: 'Synthetic' },
 );
 export const TalentsLevel60SealFateDaggers = PresetUtils.makePresetTalents(
@@ -340,11 +340,21 @@ export const DefaultTalents = TalentsLevel60CombatSwords;
 //                                 Options
 ///////////////////////////////////////////////////////////////////////////
 
-// Deadly Poison on the main hand and Instant Poison on the off hand, the best pair for every spec. They
-// are rogue options because Forever's poisons are class imbues beside the sharpening stones.
+// Deadly Poison on the main hand and Instant Poison on the off hand. They are rogue options because
+// Forever's poisons are class imbues beside the sharpening stones.
 export const DefaultOptions = RogueOptions.create({
 	mainHandPoison: WeaponImbue.DeadlyPoison,
 	offHandPoison: WeaponImbue.InstantPoison,
+});
+
+// The Seal Fate builds and Subtlety swap the hands since the Blizzard 2026-12-04 class tuning (t/2438971,
+// live Dec 7: Deadly Poison +35%, Instant Poison +20%): Instant Poison on the main hand and Deadly Poison
+// on the off hand, +8.0 on Seal Fate Daggers, +2.7 on Seal Fate Swords and +0.9 to +1.3 on Subtlety
+// (rotopt, 120 / 180 / 300 sec combined, 20000 iterations). Combat Swords, Combat Daggers and Mutilate
+// keep Deadly on the main hand (by 4.9 to 7.9 at 180 sec, 8000 iterations).
+export const InstantMainHandOptions = RogueOptions.create({
+	mainHandPoison: WeaponImbue.InstantPoison,
+	offHandPoison: WeaponImbue.DeadlyPoison,
 });
 
 ///////////////////////////////////////////////////////////////////////////
@@ -355,7 +365,7 @@ export const DefaultOptions = RogueOptions.create({
 // has the measurements): Elixir of the Mongoose (the one +2% crit elixir) and Elixir of Ferocity, Juju
 // Might, Ground Scorpok Assay, Flank au Poivre, Dragonbreath Chili, Major Frenzy Potion, Thistle Tea,
 // the Goblin Sapper Charge and Goblin Land Mine (Engineering), Deadly Poison on the main hand and
-// Instant Poison on the off hand (ahead of every other pair for every spec, by 3 to 44). The caster
+// Instant Poison on the off hand (the Seal Fate builds and Subtlety swap the hands since Dec 7, InstantMainHandOptions). The caster
 // flask and elixir are left out, though Dragonbreath Chili makes them worth 8 DPS.
 export const P1Consumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
@@ -622,6 +632,7 @@ const level60Build = (
 	rotation: PresetUtils.PresetRotation,
 	encounter = EncounterLevel60,
 	race = Race.RaceUndead,
+	options = DefaultOptions,
 ) =>
 	PresetUtils.makePresetBuild(name, {
 		group: 'Synthetic',
@@ -634,7 +645,7 @@ const level60Build = (
 		level: 60,
 		bonusTalentPoints: 0,
 		professions: [P1OtherDefaults.profession1, P1OtherDefaults.profession2],
-		options: DefaultOptions,
+		options,
 	});
 export const PresetBuildLevel60CombatDaggers = level60Build(
 	'Combat Daggers',
@@ -653,6 +664,7 @@ export const PresetBuildLevel60SealFateDaggers = level60Build(
 	ROTATION_PRESET_LEVEL60_SEAL_FATE_DAGGERS,
 	EncounterLevel60,
 	Race.RaceUndead,
+	InstantMainHandOptions,
 );
 export const PresetBuildLevel60CombatSwords = level60Build(
 	'Combat Swords',
@@ -671,6 +683,7 @@ export const PresetBuildLevel60SealFateSwords = level60Build(
 	ROTATION_PRESET_LEVEL60_SEAL_FATE_SWORDS,
 	EncounterLevel60SapperOnly,
 	Race.RaceUndead,
+	InstantMainHandOptions,
 );
 export const PresetBuildLevel60Mutilate = level60Build(
 	'Mutilate',
@@ -689,4 +702,5 @@ export const PresetBuildLevel60Subtlety = level60Build(
 	ROTATION_PRESET_LEVEL60_SUBTLETY,
 	EncounterLevel60,
 	Race.RaceNightElf,
+	InstantMainHandOptions,
 );

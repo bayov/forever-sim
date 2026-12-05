@@ -62,6 +62,10 @@ func (rogueBS) Knobs() []Knob {
 		// Night Elf: Shadowmeld into Ambush at this many combo points or fewer, 9 for never.
 		// The line does nothing for the other races.
 		Knob{Name: "meldCp", Default: 3, Min: 0, Max: 9, Step: 3},
+		// Garrote instead of Ambush from Stealth (Vanish or Shadowmeld) when it is not ticking
+		// (Blizzard 2026-12-04 class tuning, live Dec 7: Garrote +18%, and Hemorrhage +40% to
+		// the rogue's own Garrote).
+		Knob{Name: "vanishGarrote", Default: 0, Min: 0, Max: 1, Step: 1},
 		Knob{Name: "bsAfterSwing", Default: 0, Min: 0, Max: 1, Step: 0.25},
 		Knob{Name: "bsEnergy", Default: 0, Min: 0, Max: 100, Step: 10},
 	)
@@ -70,8 +74,15 @@ func (rogueBS) Knobs() []Knob {
 func (rogueBS) Build(k Knobs) *proto.APLRotation {
 	c := buildRogueCooldowns(k)
 	var items []*proto.APLListItem
-	// Out of a Vanish the Ambush goes first, before anything breaks the Stealth.
+	// Out of a Vanish the opener goes first, before anything breaks the Stealth: Garrote when it is
+	// not ticking and the fight lasts for its ticks (vanishGarrote), else Ambush.
+	garroteFromStealth := k["vanishGarrote"] == 1
+	garroteOpens := and(not(dotIsActive(garrote)), gt(remainingTime(), seconds(9)))
 	if k["vanishCp"] < 9 {
+		if garroteFromStealth {
+			items = append(items, cast(garrote, and(auraIsActive(stealth), garroteOpens),
+				"Garrote out of a Vanish before anything else, when it is not ticking and the fight lasts for its ticks."))
+		}
 		items = append(items, cast(ambush, auraIsActive(stealth), "Ambush out of a Vanish before anything else."))
 	}
 	items = append(items, c.sliceAndDice)
@@ -120,23 +131,33 @@ func (rogueBS) Build(k Knobs) *proto.APLRotation {
 	// first is spent. Cutthroat Ambushes ride on the same line.
 	// Shadowmeld is a Night Elf's second Vanish (standards 13: only in the fight), off the
 	// GCD, and needs the target's back. The Ambush goes out in the same sequence.
-	meld := &proto.APLListItem{
-		Notes: "Night Elf: Shadowmeld into Ambush, as the Vanish line. Other races can ignore the warning on this line.",
-		Action: &proto.APLAction{
-			Condition: and(
-				spellIsReady(shadowmeld),
-				not(&proto.APLValue{Value: &proto.APLValue_FrontOfTarget{FrontOfTarget: &proto.APLValueFrontOfTarget{}}}),
-				not(auraIsActive(stealth)),
-				le(comboPoints(), num(k["meldCp"])),
-				ge(energy(), spellCurrentCost(ambush)),
-				auraIsActive(sliceAndDice),
-			),
-			Action: &proto.APLAction_StrictSequence{StrictSequence: &proto.APLActionStrictSequence{Actions: []*proto.APLAction{
-				{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: shadowmeld}}},
-				{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: ambush}}},
-			}}},
-		},
+	meldInto := func(opener *proto.ActionID, extra value, notes string) *proto.APLListItem {
+		return &proto.APLListItem{
+			Notes: notes,
+			Action: &proto.APLAction{
+				Condition: and(
+					spellIsReady(shadowmeld),
+					not(&proto.APLValue{Value: &proto.APLValue_FrontOfTarget{FrontOfTarget: &proto.APLValueFrontOfTarget{}}}),
+					not(auraIsActive(stealth)),
+					le(comboPoints(), num(k["meldCp"])),
+					ge(energy(), spellCurrentCost(ambush)),
+					auraIsActive(sliceAndDice),
+					extra,
+				),
+				Action: &proto.APLAction_StrictSequence{StrictSequence: &proto.APLActionStrictSequence{Actions: []*proto.APLAction{
+					{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: shadowmeld}}},
+					{Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: opener}}},
+				}}},
+			},
+		}
 	}
+	var meldItems []*proto.APLListItem
+	if garroteFromStealth {
+		meldItems = append(meldItems, meldInto(garrote, garroteOpens,
+			"Night Elf: Shadowmeld into Garrote when it is not ticking, as the Vanish line. Other races can ignore the warning on this line."))
+	}
+	meldItems = append(meldItems, meldInto(ambush, nil,
+		"Night Elf: Shadowmeld into Ambush, as the Vanish line. Other races can ignore the warning on this line."))
 	if k["vanishCp"] < 9 {
 		items = append(items, cast(vanish, and(
 			not(auraIsActive(stealth)),
@@ -147,7 +168,7 @@ func (rogueBS) Build(k Knobs) *proto.APLRotation {
 		), "Vanish for an Ambush at low combo points."))
 	}
 	if k["meldCp"] < 9 {
-		items = append(items, meld)
+		items = append(items, meldItems...)
 	}
 	if k["vanishCp"] < 9 {
 		items = append(items,

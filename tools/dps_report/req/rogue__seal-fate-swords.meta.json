@@ -16,14 +16,14 @@
   "apl": "level60_seal_fate_swords",
   "published": {
     "dps": 875.3,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 \u00b1 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 875.4,
-    "stderr": 0.27,
+    "dps": 989.2,
+    "stderr": 0.32,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request (180 \u00b1 20 s, 20,000 iterations, seed 1, DASH_SPLITS=4), 2026-12-05, after the Blizzard 2026-12-04 class tuning (live Dec 7) and the rogue re-tune"
   },
   "summary": "Seal Fate, Relentless Strikes and Venom in Assassination with Aggression in Combat, for Sinister Strike.",
   "keyTalents": [
@@ -58,7 +58,7 @@
     "Major Frenzy Potion",
     "Thistle Tea",
     "Goblin Sapper Charge",
-    "Deadly Poison (main hand) and Instant Poison (off hand), each beside a Dense Sharpening Stone"
+    "Instant Poison (main hand) and Deadly Poison (off hand), each beside a Dense Sharpening Stone"
   ],
   "caveats": [
     "Round 70753: the November 2 notes' rogue rework isn't in client 70753, so Shank, the new talents and the re-ranked ones take the notes' values (standards 37). Shank's damage details are assumed (notes.md, Rogue).",

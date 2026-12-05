@@ -16,14 +16,14 @@
   "apl": "level60_seal_fate_daggers",
   "published": {
     "dps": 846.7,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 \u00b1 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 846.7,
-    "stderr": 0.23,
+    "dps": 950.3,
+    "stderr": 0.27,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request (180 \u00b1 20 s, 20,000 iterations, seed 1, DASH_SPLITS=4), 2026-12-05, after the Blizzard 2026-12-04 class tuning (live Dec 7) and the rogue re-tune"
   },
   "summary": "Seal Fate, Relentless Strikes and Venom in Assassination with Puncturing Wounds, for Backstab.",
   "keyTalents": [
@@ -36,13 +36,12 @@
     "Composure 2/2"
   ],
   "rotation": [
-    "The Combat Daggers rotation with a Vanish and the 3s Slice and Dice refresh, minus Adrenaline Rush and Blade Flurry (not talented)",
+    "The Combat Daggers rotation with the 3s Slice and Dice refresh, minus Adrenaline Rush and Blade Flurry (not talented)",
     "Slice and Dice at 1+ combo points when it's down. Refresh it at 5 when it's about to drop",
     "Cold Blood right before a 5-point Eviscerate",
     "Eureka! (Gnome) on cooldown while Slice and Dice has 8s+ left",
-    "Thistle Tea at 10 energy or less. Sapper, Land Mine and potion while Slice and Dice is up",
-    "Eviscerate at 4+ combo points when Slice and Dice is up, at 79+ energy, or with under 6s left. Spend leftover points in the last 3s",
-    "Vanish into Ambush at 3 combo points or fewer. A Night Elf uses Shadowmeld the same way",
+    "Thistle Tea at 20 energy or less. Sapper, Land Mine and potion while Slice and Dice is up",
+    "Eviscerate at 3+ combo points when Slice and Dice is up, at 79+ energy, or with under 6s left. Spend leftover points in the last 3s",
     "Shank on cooldown at 75 energy or less (25 Energy back; with Venom it keeps the poisons' buff up)",
     "Backstab whenever it's affordable"
   ],
@@ -58,7 +57,7 @@
     "Thistle Tea",
     "Goblin Sapper Charge",
     "Goblin Land Mine",
-    "Deadly Poison (main hand) and Instant Poison (off hand), each beside a Dense Sharpening Stone"
+    "Instant Poison (main hand) and Deadly Poison (off hand), each beside a Dense Sharpening Stone"
   ],
   "caveats": [
     "Round 70753: the November 2 notes' rogue rework isn't in client 70753, so Shank, the new talents and the re-ranked ones take the notes' values (standards 37). Shank's damage details are assumed (notes.md, Rogue).",

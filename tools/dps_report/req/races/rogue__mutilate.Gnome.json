@@ -6,23 +6,6 @@
         "action": {
           "castSpell": {
             "spellId": {
-              "spellId": 11269
-            }
-          },
-          "condition": {
-            "auraIsActive": {
-              "auraId": {
-                "spellId": 1787
-              }
-            }
-          }
-        },
-        "notes": "Ambush out of a Vanish before anything else."
-      },
-      {
-        "action": {
-          "castSpell": {
-            "spellId": {
               "rank": 2,
               "spellId": 6774
             }
@@ -444,7 +427,7 @@
         "action": {
           "castSpell": {
             "spellId": {
-              "itemId": 10455
+              "itemId": 13965
             }
           }
         },
@@ -662,82 +645,6 @@
       },
       {
         "action": {
-          "castSpell": {
-            "spellId": {
-              "spellId": 1856
-            }
-          },
-          "condition": {
-            "and": {
-              "vals": [
-                {
-                  "not": {
-                    "val": {
-                      "auraIsActive": {
-                        "auraId": {
-                          "spellId": 1787
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "currentComboPoints": {}
-                    },
-                    "op": "OpLe",
-                    "rhs": {
-                      "const": {
-                        "val": "3"
-                      }
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "currentEnergy": {}
-                    },
-                    "op": "OpGe",
-                    "rhs": {
-                      "spellCurrentCost": {
-                        "spellId": {
-                          "spellId": 11269
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  "auraIsActive": {
-                    "auraId": {
-                      "rank": 2,
-                      "spellId": 6774
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "remainingTime": {}
-                    },
-                    "op": "OpGt",
-                    "rhs": {
-                      "const": {
-                        "val": "10s"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "notes": "Vanish for an Ambush at low combo points."
-      },
-      {
-        "action": {
           "condition": {
             "and": {
               "vals": [
@@ -830,93 +737,6 @@
         "action": {
           "castSpell": {
             "spellId": {
-              "spellId": 11269
-            }
-          },
-          "condition": {
-            "auraIsActive": {
-              "auraId": {
-                "spellId": 1787
-              }
-            }
-          }
-        },
-        "notes": "Ambush from stealth after Vanish."
-      },
-      {
-        "action": {
-          "castSpell": {
-            "spellId": {
-              "spellId": 14185
-            }
-          },
-          "condition": {
-            "and": {
-              "vals": [
-                {
-                  "not": {
-                    "val": {
-                      "auraIsActive": {
-                        "auraId": {
-                          "spellId": 1787
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "currentComboPoints": {}
-                    },
-                    "op": "OpLe",
-                    "rhs": {
-                      "const": {
-                        "val": "3"
-                      }
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "spellTimeToReady": {
-                        "spellId": {
-                          "spellId": 1856
-                        }
-                      }
-                    },
-                    "op": "OpGt",
-                    "rhs": {
-                      "const": {
-                        "val": "60s"
-                      }
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "remainingTime": {}
-                    },
-                    "op": "OpGt",
-                    "rhs": {
-                      "const": {
-                        "val": "10s"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "notes": "Preparation resets Vanish (and Cold Blood) for a second Ambush once the first is spent."
-      },
-      {
-        "action": {
-          "castSpell": {
-            "spellId": {
               "spellId": 1329549
             }
           },
@@ -960,11 +780,11 @@
   },
   "note": "Rotation tuned for Eureka!: on cooldown (eurekaCp 0) instead of held for a 5 point Eviscerate",
   "gain": {
-    "dps": 0.7,
-    "se": 0.4,
+    "dps": 0.6,
+    "se": 0.28,
     "iterations": 20000,
     "seed": 1,
     "duration": 180
   },
-  "how": "rotopt template rogue_mut, eurekaCp=0 on the preset's knobs, re-made on 2026-11-03 for round 70753 (the reworked tree): 862.3 against the preset rotation's 861.6 at Gnome, -race Gnome -durs 180 -eval -confirm-iters 20000 -seed 1 (seed 1000003: the same sign, +1.1), settings tools/dps_report/req/rogue__mutilate.json; preset knobs arEnergy=59,arSnd=0,berserkingHoldForBf=0,bfHoldForAr=0,bfPrepull=0,bfSnd=0,bloodFuryHoldForAr=1,bloodFurySnd=0,bsAfterSwing=0,bsEnergy=0,cbPool=0,cbSnd=6,deathMarkCp=0,eluneHoldForAr=1,eurekaCp=5,eurekaSnd=8,evisCp=4,evisEnergy=79,ghostly=0,ghostlyAmbush=0,ghostlyGarrote=0,hemoFiller=0,hemoForRupture=1,meldCp=3,mutilate=1,premedCp=9,ruptureCp=0,ruptureSnd=6,shankEnergy=75,sndCp=3,sndRefresh=1,sndRefreshCp=3,teaEnergy=10,trinketHoldForAr=0,trinketSnd=0,vanishCp=3,vanishPool=0. se = sqrt(se_a^2 + se_b^2)."
+  "how": "rotopt template rogue_mut, eurekaCp=0 on the preset's knobs, re-made on 2026-12-05 after the Blizzard 2026-12-04 class tuning (the preset dropped its Vanish, vanishCp=9): 952.6 against the preset rotation's 952.0 at Gnome, -race Gnome -durs 180 -eval -confirm-iters 20000 -seed 1 (seed 1000003: 952.8 against 952.0, +0.8), settings tools/dps_report/req/rogue__mutilate.json; preset knobs arEnergy=59,arSnd=0,berserkingHoldForBf=0,bfHoldForAr=0,bfPrepull=0,bfSnd=0,bloodFuryHoldForAr=1,bloodFurySnd=0,bsAfterSwing=0,bsEnergy=0,cbPool=0,cbSnd=6,deathMarkCp=0,eluneHoldForAr=1,eurekaCp=5,eurekaSnd=8,evisCp=4,evisEnergy=79,evisPreSwing=0,ghostly=0,ghostlyAmbush=0,ghostlyGarrote=0,hemoFiller=0,hemoForRupture=1,meldCp=3,mhGap=0,mutilate=1,preSwing=0,preSwingEnergy=80,premedCp=9,ruptureCp=0,ruptureSnd=6,shankEnergy=75,sndCp=3,sndRefresh=1,sndRefreshCp=3,teaEnergy=10,trinketHoldForAr=0,trinketSnd=0,vanishCp=9,vanishGarrote=0,vanishPool=0. se = sqrt(se_a^2 + se_b^2)."
 }
