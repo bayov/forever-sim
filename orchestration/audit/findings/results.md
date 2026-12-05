@@ -4,6 +4,24 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### results-20261205-2: Subtlety's rank 3 leans on two unverified Forever readings: Death Mark's cap x1.5 on the whole cap, and the Dec 7 Hemorrhage lines
+- severity: medium (estimated 6% of Subtlety's DPS and its place in the ranking; not measured, since the multiplier has no switch)
+- affects: rogue__subtlety (Death Mark is 19.0% of its damage, Hemorrhage 18.7%); other rogue builds far less
+- found: 2026-12-05, master 001cdfc3c
+- evidence: summ.py on the shared run: Death Mark's payout (spell 1325758) 184,635 hits a 20k run, 9.2 a fight at avg 3,820 = 195 DPS; Hemorrhage 16511 is 192 DPS. sim/rogue/class_tuning_1207.go:23-25 applies the post's "+50%" to the whole tooltip cap (base + per point + attack power) x crit because the post names no part; notes.md lists it under Need to Verify. If the 9 payouts all sit at the cap, x1.0 is about -65 DPS (Subtlety about 960, rank 5 behind Fury 2H, estimate). Paired 20k seed 1, current binary, same request: old APL + old poisons 985.3, new APL 1025.4, poison swap +0.7 -> the new Garrote-from-Vanish/Shadowmeld line is worth +40; the other +190 over the published 795 is sim code that was already on master (Dec 4/7 rogue lines in aab9b8573, Death Mark cap, Hemorrhage 145/210% and x1.40, Garrote/Rupture x1.18). No double count found: Death Mark never stores its own payout (death_mark.go:85), Hemorrhage's x1.40 and the x1.18 base multiply once (garrote.go:62, rupture.go:54), 2 Vanish + 2 Shadowmeld a fight match the 10 s/2 min cooldowns.
+- proposed fix: check the Death Mark cap against a Forever log or Blizzard's wording when one exists; until then publish Subtlety with the assumption row (spec_assumptions) so the dashboard says its rank depends on it.
+- needs: user ruling
+
+### results-20261205-3: Enhancement "Imp GW" is bit-identical to "Level 60" (1037.76 both, same 20k histogram)
+- severity: low
+- affects: shaman__enhancement-imp-gw vs shaman__enhancement-level60
+- found: 2026-12-05, master 001cdfc3c
+- evidence: after 12c6d44ac the two talent strings differ only in Improved Ghost Wolf 2 / Improved Stormstrike 0 against 0 / 1 and a Tidal Focus point; the sim gives the same result to the last digit (summary.tsv, and 3,000-iteration runs of 14th-talent variants all 1037.35). Improved Stormstrike's regen is worth nothing now that Maelstrom Weapon feeds the bolts, so the Imp GW row is a duplicate.
+- proposed fix: drop the Imp GW row from the report, or give it a reason to differ (hit-1 gear is what the presets comments describe).
+- needs: orchestrator fix
+
+## Resolved
+
 ### results-20261205-1: 45 metas' published.dps still hold the 12-03 re-sim; builds.json (fb177b9) is current
 - severity: low (builds.json matches my 20k seed-1 run within 1.2 on all 68; only the metas lag, so runreq.sh and verify.py flag them OFF)
 - affects: tools/dps_report/req/*.meta.json (45 of 68), mainly warrior arms (+38 to +48), Ret/Ret Shock/Sub Holy (+6 to +32), rogues (+6 to +10), Enhancement, Survival, Affliction
@@ -11,8 +29,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: shared run /tmp/audit-work/runs/master vs meta: 56 of 68 moved >0.5, max +47.5 (arms_dragonkin 965.4 -> 1012.9). Same run vs ui/dps_report/data/builds.json: 15 of 68 over 0.5, max 1.14 (fury_2h-duty-sunder), all noise at 20k. Causes are in the commits: e3c3c5e45 Destiny on Arms/Ret (+37 Arms per its message), 984ba9d81/9855e5fac mechanics fixes, bd534ba0b Enhancement gear (+6).
 - proposed fix: set the metas' published.dps and source from builds.json; refresh ref/results/req_summary.txt.
 - needs: orchestrator fix
-
-## Resolved
+- resolved: 2026-12-05, 662010109 and 001cdfc3c (metas set from the report; all 68 metas within 1.1 of the shared 20k seed-1 run)
 
 ### results-20261203-1: four Enhancement requests still wear the old rings and boots; the Phase 0 rerank (0c398ab38) is not in them (+6.1 DPS on regen)
 - severity: low (0.65%; published numbers are the committed requests' own, so the report is consistent, just not on the new picks)

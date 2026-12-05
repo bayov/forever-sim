@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "001cdfc3c2fc"
  },
- "last_pass_at": "2026-12-05T12:49:44Z",
- "pass": 123,
- "result": "quiet",
- "note": "pass 123: master dcd34ff. Shared 20k run vs builds.json (fb177b9): 21 of 68 moved over 2, all from the Dec 4/7 class tuning commits (rogue, hunter, shaman, priest, mage). Drift not rerun.",
+ "last_pass_at": "2026-12-05T16:30:00Z",
+ "pass": 124,
+ "result": "findings",
+ "note": "pass 124: master 001cdfc3c. Shared 20k run within 1.1 of builds.json and metas on all 68. Subtlety 1026 checked (new Garrote line +40 paired, no double count; Death Mark cap x1.5 unverified). Drift not rerun.",
  "client_build": "1.60.1.71309",
  "checked_at": "2026-12-05T13:15:11Z",
  "baseline": "a80418a23c"
