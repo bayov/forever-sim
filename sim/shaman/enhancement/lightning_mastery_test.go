@@ -13,7 +13,8 @@ import (
 // renamed it and removed Lava Burst.
 //
 // For 15 sec it takes 0.5 sec off Lightning Bolt's cast and takes Chain
-// Lightning's cooldown away. It is off the global cooldown and comes back after 3 min. A Chain
+// Lightning's cooldown away. It is off the global cooldown and comes back after 2 min under Forever
+// (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7; 3 min before). A Chain
 // Lightning cast under it starts no cooldown, and once it ends the casts and the cooldown are
 // back to normal.
 func TestOrcShamanLightningMastery(t *testing.T) {
@@ -49,7 +50,7 @@ func TestOrcShamanLightningMastery(t *testing.T) {
 		if !enh.GCD.IsReady(sim) {
 			t.Errorf("Lightning Mastery started the global cooldown")
 		}
-		if readyAt, want := mastery.ReadyAt(), sim.CurrentTime+3*time.Minute; readyAt != want {
+		if readyAt, want := mastery.ReadyAt(), sim.CurrentTime+2*time.Minute; readyAt != want {
 			t.Errorf("Lightning Mastery is ready again at %s, want %s", readyAt, want)
 		}
 		if !aura.IsActive() || aura.ExpiresAt() != sim.CurrentTime+15*time.Second {

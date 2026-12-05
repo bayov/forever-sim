@@ -642,14 +642,26 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 	// sets off, like Windfury Weapon's strike, still rolls.
 	//
 	// Classic has no Maelstrom Weapon. Outside Forever it keeps the sim's 2 PPM a point.
+	//
+	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Maelstrom Weapon now also
+	// increases Spell Hit chance by 1/3/5/7/9% and increases damage done by Lightning Bolt per stack
+	// of Maelstrom by 3/6/9/12/15%". Our reading: both lists go by talent rank, as every slash list
+	// in a talent line does. The spell hit is a flat bonus of the talent: 1/3/5/7/9 can't be a
+	// stack count's total, since equal stacks would give 1/2/3/4/5 times one value. The damage is
+	// 3% a stack per rank, so 15% a stack at 5/5 and 75% with all five on the bolt they go into.
+	// It goes on the Lightning Bolt casts, not their overloads ("damage done by Lightning Bolt"),
+	// as an additive percent modifier like Concussion. Both are notes-only (notes.md, Need to Verify).
 	points := float64(shaman.Talents.MaelstromWeapon)
 	ppm := 2 * points
 	castTimeReductionPerStack := .04 * points
 	costReductionPerStack := int32(4 * points)
+	damagePerStack := 0.0
 	if shaman.Env.IsForever() {
 		ppm = 5 + points
 		castTimeReductionPerStack = .2
 		costReductionPerStack = 20
+		damagePerStack = MaelstromWeaponDamagePerStackPerRank * points
+		shaman.AddStat(stats.SpellHit, MaelstromWeaponSpellHit[shaman.Talents.MaelstromWeapon]*core.SpellHitRatingPerHitChance)
 	}
 	ppmm := shaman.AutoAttacks.NewPPMManager(ppm, core.ProcMaskMelee)
 	// meleeChance is a main hand white swing's chance to give a stack.
@@ -690,6 +702,7 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 
 				spell.CastTimeMultiplier -= castTimeReductionPerStack * float64(stacks)
 				spell.Cost.Multiplier -= costReductionPerStack * stacks
+				spell.DamageMultiplierAdditive += damagePerStack * float64(stacks)
 			}
 			if shaman.MaelstromReadyAura != nil && newStacks == aura.MaxStacks && oldStacks < newStacks {
 				shaman.MaelstromReadyAura.Activate(sim)
@@ -729,6 +742,13 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 		},
 	}))
 }
+
+// MaelstromWeaponSpellHit is Maelstrom Weapon's spell hit chance by rank under Forever, and
+// MaelstromWeaponDamagePerStackPerRank its Lightning Bolt damage a stack for each rank (Blizzard
+// 2026-12-04 class tuning (t/2438971), live Dec 7).
+var MaelstromWeaponSpellHit = [6]float64{0, 1, 3, 5, 7, 9}
+
+const MaelstromWeaponDamagePerStackPerRank = 0.03
 
 func (shaman *Shaman) registerRageOfTheFarseerCD() {
 	if !shaman.Talents.RageOfTheFarseer {
@@ -777,21 +797,34 @@ func (shaman *Shaman) registerRageOfTheFarseerCD() {
 // Call of Thunder (16120) takes Lava Burst's place in the Elemental tree under the November 2
 // development notes (post 9; client 1.60.1.70753 unchanged, its tree still has Lava Burst):
 // 5% more critical strike chance for Lightning Bolt and Chain Lightning, their overloads too.
+//
+// Under Forever it also halves the mana cost of every rank of both (Blizzard 2026-12-04 class
+// tuning (t/2438971), live Dec 7: "Call of Thunder talent now also reduces the mana cost of
+// Lightning Bolt and Chain Lightning by 50%"). The talent has one rank in this client, so the 50%
+// is the whole of it. It multiplies with Convection like our other cost talents.
 func (shaman *Shaman) applyCallOfThunder() {
 	if !shaman.Talents.CallOfThunder {
 		return
 	}
+	halveCost := shaman.Env.IsForever()
 	shaman.OnSpellRegistered(func(spell *core.Spell) {
 		if spell.SpellCode == SpellCode_ShamanLightningBolt || spell.SpellCode == SpellCode_ShamanChainLightning {
 			spell.BonusCritRating += 5 * core.SpellCritRatingPerCritChance
+			if halveCost && spell.Cost != nil {
+				spell.Cost.Factor *= CallOfThunderCostFactor
+			}
 		}
 	})
 }
 
+// CallOfThunderCostFactor is Call of Thunder's cost cut under Forever (Blizzard 2026-12-04).
+const CallOfThunderCostFactor = 0.5
+
 // Lightning Mastery (16166, Elemental Mastery until the November 2 development notes renamed it
 // and took Lava Burst out of it) is the Elemental tree's 30-point talent, needing Call of Thunder:
-// for 15 sec Lightning Bolt casts 0.5 sec faster and Chain Lightning has no cooldown. 3 min
-// cooldown, off the global cooldown. The cast time comes off before haste, like the client's flat
+// for 15 sec Lightning Bolt casts 0.5 sec faster and Chain Lightning has no cooldown. 2 min
+// cooldown under Forever (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Lightning
+// Mastery cooldown reduced to 2 minutes (was 3 minutes)"), 3 min outside it; off the global cooldown. The cast time comes off before haste, like the client's flat
 // cast time modifier. The spell keeps its id and its "Elemental Mastery" name in client 1.60.1.70753.
 func (shaman *Shaman) registerLightningMasteryCD() {
 	if !shaman.Talents.LightningMastery {
@@ -844,7 +877,7 @@ func (shaman *Shaman) registerLightningMasteryCD() {
 		Cast: core.CastConfig{
 			CD: core.Cooldown{
 				Timer:    shaman.NewTimer(),
-				Duration: time.Minute * 3,
+				Duration: core.TernaryDuration(shaman.Env.IsForever(), time.Minute*2, time.Minute*3),
 			},
 		},
 		ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {
