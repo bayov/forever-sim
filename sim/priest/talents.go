@@ -203,14 +203,18 @@ func (priest *Priest) applyShadowFocus() {
 	})
 }
 
-// Improved Mind Flay (70425): each Mind Flay tick deals 10% a rank more than the tick
-// before it, read as compounding (1, 1.2, 1.44 at 2 points). 70338 had 10% a rank on every
-// tick, plus range and a slow. Applied per tick in mind_flay.go.
+// Improved Mind Flay (70425): each Mind Flay tick deals more than the tick before it, read
+// as compounding. Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: 18/25% a tick
+// (was 10/20%), so 1, 1.25, 1.5625 at 2 points. 70338 had 10% a rank on every tick, plus
+// range and a slow. Applied per tick in mind_flay.go.
+var improvedMindFlayPerTick = [3]float64{0, 0.18, 0.25}
+
 func (priest *Priest) ImprovedMindFlayTickMultiplier(tick int32) float64 {
 	if priest.Talents.ImprovedMindFlay == 0 || tick <= 1 {
 		return 1
 	}
-	return math.Pow(1+0.1*float64(priest.Talents.ImprovedMindFlay), float64(tick-1))
+	rank := min(int(priest.Talents.ImprovedMindFlay), 2)
+	return math.Pow(1+improvedMindFlayPerTick[rank], float64(tick-1))
 }
 
 // Dark Inspiration (new in 70425, client 1326159): Mind Blast and a fully channeled Mind
@@ -285,10 +289,14 @@ func (priest *Priest) applyDevouringContagion() {
 
 // Shadow Weaving under Forever: each landed Shadow damage spell has a 33, 67 or 100%
 // chance (the client's curve) to put a stack of 15258 on the target, up to 5. Each stack
-// is 2% more Shadow damage taken from the priest who put it there (aura 270 on the
-// target), counted when each hit or tick lands, so a running DoT gains the stacks put on
+// is 3% more Shadow damage taken from the priest who put it there (aura 270 on the
+// target; Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: was 2%), counted when each hit or tick lands, so a running DoT gains the stacks put on
 // after it (wowsims/forever talents_shadow.go). Under Classic it is the 3% a stack debuff
 // for everyone.
+// foreverShadowWeavingPerStack is Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7
+// (was 0.02).
+const foreverShadowWeavingPerStack = 0.03
+
 func (priest *Priest) applyShadowWeaving() {
 	if priest.Talents.ShadowWeaving == 0 {
 		return
@@ -324,7 +332,7 @@ func (priest *Priest) applyShadowWeaving() {
 							multiplier = previous(spell, at)
 						}
 						if aura.IsActive() && spell.SpellSchool.Matches(core.SpellSchoolShadow) {
-							multiplier *= 1 + 0.02*float64(aura.GetStacks())
+							multiplier *= 1 + foreverShadowWeavingPerStack*float64(aura.GetStacks())
 						}
 						return multiplier
 					}
