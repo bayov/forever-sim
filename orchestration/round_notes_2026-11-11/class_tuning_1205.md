@@ -21,3 +21,22 @@ SHR-HF-23/24, HUN-HF-13 to 17 (`orchestration/update_ledger.md`, build 71309 sec
   Hand back under 200 words: branch name, commit(s), each line and how it landed, tests, Need to Verify items,
   anything you could not model and why.
 - Step 2 (re-tune and re-sim) comes in a later brief, on the merged master.
+
+## Step 2 (on master 26c22a1c, every step 1 merged)
+
+Template: `.claude/skills/dps-report/prompts/class_worker.md` (read its "Read first" list for your class), but you
+are a local subagent in a worktree: commit on your worktree branch, push nothing, and hand back in your final
+message (no send_message).
+
+- Re-tune what the change can move for your builds (`tools/dps_report/req/<class>__*.json` and the presets they
+  name): rotation thresholds and APLs, talents where a talent's value moved a lot. Gear re-ranks only where a
+  stat's value clearly moved (the brief names hunter RAP and rogue poison weapons).
+- Re-sim your builds the way `tools/dps_report/README.md` and the `regenerate-dps-report` skill describe
+  (run_build.py / run_races.py, standard iterations and fight lengths), and the race rows. Tanks:
+  `tools/tankbench`. Healers: the healer bench the Holy Paladin docs name. Before = the published report numbers
+  in `ui/dps_report/data` on master; after = your re-sim.
+- The machine has 4 CPUs and up to seven workers share it: search at low iterations, run finals once, keep long
+  output in files.
+- Don't run `pipeline.sh publish`, `build_data.py`, `changes.py` or deploy: the coordinator does those.
+- Hand back under 200 words: branch, commits, what you re-tuned and why, before -> after per build (DPS, or tank
+  and healer preset metrics), race or rank changes, open items.
