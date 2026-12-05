@@ -12,7 +12,7 @@ import (
 //
 // "Fills the Paladin with divine fury for 30 sec, causing melee attacks to deal an additional 35
 // Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 50%
-// of the Holy damage dealt. Only one Seal can be active on the Paladin at any one time.
+// of the Holy damage dealt [100% since Blizzard's Dec 4 tuning, live Dec 7]. Only one Seal can be active on the Paladin at any one time.
 // Unleashing this Seal's energy inflicts 153 Holy damage to an enemy and taunts the target to
 // attack you for 3 sec."
 //
@@ -20,7 +20,7 @@ import (
 //   - Each landed white swing casts the rank's damage spell (20418 at rank 7: 35 Holy, 10% of
 //     spell power; the seal aura's proc type 4, done melee auto attacks). It rolls only crit, as
 //     the Seal of Righteousness hit does (DefenseType melee).
-//   - With a shield on, the hit's damage times 50% (the seal's effect 1) becomes an absorb shield
+//   - With a shield on, the hit's damage times 100% (the seal's effect 1 was 50% before Dec 7) becomes an absorb shield
 //     on the paladin. The rows give the shield no spell or duration of its own, so a new hit's
 //     shield replaces the last one and lasts the seal's 30 sec (report assumption
 //     pal_seal_of_fury_shield).
@@ -37,6 +37,11 @@ import (
 // values and do nothing the tooltip names (Calls for the user in docs/tank_paladin.md). Unsealed
 // Wrath's Echo of Fury (1311701) isn't modelled either; no tank takes the 31 point Retribution
 // talent.
+// ForeverFuryDamageCut is Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Damage from
+// Seal of Fury, Judgement of Fury, and Holy Shield reduced by approximately 18%." No hotfix row or
+// log gives the exact value yet, so the sim takes x0.82 on the whole hit (notes.md Need to Verify).
+const ForeverFuryDamageCut = 0.82
+
 var SealOfFuryLevel = [...]int{0, 10, 18, 26, 34, 42, 50, 58}
 var SealOfFuryRankSpellId = [...]int32{0, 1311649, 1311656, 20163, 20419, 20421, 20422, 20423}
 
@@ -65,7 +70,10 @@ func (paladin *Paladin) registerSealOfFury() {
 		{level: 50, spellID: 20422, procID: 20417, manaCost: 170, damage: 32, judge: judge{20413, 50, 56, 123, 3.69, 0.08759}},
 		{level: 58, spellID: 20423, procID: 20418, manaCost: 200, damage: 35, judge: judge{20414, 58, 64, 153, 3.69, 0.08759}},
 	}
-	const shieldShare = 0.5
+	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Seal of Fury will now convert 100%
+	// of the damage it deals into an absorb (was 50%)", and the seal's hit and Judgement of Fury
+	// deal about 18% less (ForeverFuryDamageCut). Seal of Fury is Forever's alone.
+	const shieldShare = 1.0
 	const sealDuration = time.Second * 30
 
 	// The shield goes through the core absorb pipeline (core/absorb.go), after the paladin's older
@@ -106,7 +114,7 @@ func (paladin *Paladin) registerSealOfFury() {
 			// Libram of Law's 4% names Judgement of Fury too (items.go). Two-Handed Weapon
 			// Specialization reaches it through the Holy school (talents.go,
 			// applyWeaponSpecialization).
-			DamageMultiplier: paladin.improvedSeals() * core.TernaryFloat64(paladin.Ranged().ID == LibramOfLaw, 1.04, 1),
+			DamageMultiplier: paladin.improvedSeals() * core.TernaryFloat64(paladin.Ranged().ID == LibramOfLaw, 1.04, 1) * ForeverFuryDamageCut,
 			ThreatMultiplier: 1,
 			BonusCoefficient: 0.429,
 			// Forever's downranking penalty reads the seal rank's learn level (core/downrank.go).
@@ -128,7 +136,7 @@ func (paladin *Paladin) registerSealOfFury() {
 			ProcMask:    core.ProcMaskMeleeMHSpecial,
 			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem,
 
-			DamageMultiplier: paladin.improvedSeals() * paladin.getWeaponSpecializationModifier(),
+			DamageMultiplier: paladin.improvedSeals() * paladin.getWeaponSpecializationModifier() * ForeverFuryDamageCut,
 			ThreatMultiplier: 1,
 			BonusCoefficient: 0.1,
 			DownrankLevel:    int(rank.level),

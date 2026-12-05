@@ -225,8 +225,9 @@ func TestProtectionTalentRanks(t *testing.T) {
 	rf := &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Righteousness, RighteousFury: true}
 	_, rfBase := retSimOptions(t, "", withWeapon(nil), 1, proto.MobType_MobTypeUnknown, rf)
 	_, irf := retSimOptions(t, "-00000000003", withWeapon(nil), 1, proto.MobType_MobTypeUnknown, rf)
-	if got := irf.PseudoStats.DamageTakenMultiplier / rfBase.PseudoStats.DamageTakenMultiplier; got < 0.9099 || got > 0.9101 {
-		t.Errorf("Improved Righteous Fury 3/3 damage taken = %.4f, want 0.91", got)
+	if got := irf.PseudoStats.DamageTakenMultiplier / rfBase.PseudoStats.DamageTakenMultiplier; got < 0.8799 || got > 0.8801 {
+		// 4% a rank since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7.
+		t.Errorf("Improved Righteous Fury 3/3 damage taken = %.4f, want 0.88", got)
 	}
 
 	_, sd := retSim(t, "-00002", arcaniteReaper)

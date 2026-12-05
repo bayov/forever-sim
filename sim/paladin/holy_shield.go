@@ -72,7 +72,9 @@ func (paladin *Paladin) registerHolyShield() {
 			RequiredLevel: int(level),
 			Rank:          rank,
 
-			DamageMultiplier: 1,
+			// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: about 18% less damage
+			// under Forever (ForeverFuryDamageCut, x0.82).
+			DamageMultiplier: core.TernaryFloat64(paladin.Env.IsForever(), ForeverFuryDamageCut, 1),
 			ThreatMultiplier: 1.2,
 			// Forever's rows give the damage 8% of spell power (client 20925, 20927 and 20928,
 			// effect 1; Classic's 5%).

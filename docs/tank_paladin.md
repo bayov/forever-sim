@@ -32,7 +32,7 @@ the restart checked what came after it and what master's paladin round changed i
 
 | Note | Tier | Sim |
 |---|---|---|
-| Righteous Fury: 33% all threat, 90% more on Holy | N, C | right (`righteous_fury.go`, `TestRighteousFuryThreat`) |
+| Righteous Fury: 33% all threat, 90% more on Holy (80% all threat since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) | N, C | right (`righteous_fury.go`, `TestRighteousFuryThreat`, `TestTuning1205RighteousFuryAllThreat`) |
 | Righteous Fury at level 10, free with The Quick and the Dead | N, C | n/a at level 60 |
 | Salvation, Mass Salvation, Revoke removed | N, C | SafeDPS's reference member makes 1 threat a point of damage (the orchestrator's `tank_score.go` and `tankbench -dps-threat`); no bench request carries Salvation |
 | Judgement of Fury 3 sec | N, C | right (the taunt, 20232, isn't modelled: a tank on top gains nothing) |
@@ -41,7 +41,7 @@ the restart checked what came after it and what master's paladin round changed i
 | Sacred Duty row 2: 30 sec / 1 min off Divine Shield, Divine Protection and Templar's Bulwark, 5 / 10 sec off Forbearance, no Stamina | N, C | right (`TestTemplarsBulwark`) |
 | Improved Seal of Fury, One-Handed Weapon Specialization removed | N, C | right (not in the tree) |
 | Templar's Bulwark is a Magic effect and dispellable | N, **C**: 1311015's SpellCategories DispelType is 1 (Magic) in 70753 and 70755, 0 in 70707 (round 70753's `paladin.md` and foreverchanges.pro list it as notes-only; the client does carry it) | moves nothing: nothing in the sim dispels a tank's buff and no scoring encounter has a boss who dispels; the sim's auras have no dispel type to set |
-| Improved Righteous Fury 3 / 6 / 9% | N, C | right |
+| Improved Righteous Fury 3 / 6 / 9% (4 / 8 / 12% since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) | N, C | right (`TestTuning1205ImprovedRighteousFury`) |
 | Shield Specialization 15 / 30% block value, 50 / 100% for 4% of max mana | N, C | right (its mana makes no threat) |
 | Swift Judgement unleashes the seal, its own cooldown | N, C | right (master's `swift_judgement.go`; it judges Seal of Fury too) |
 | Stoicism 10 / 20% off stun and charm | N, C | not simmed; worth nothing on the scoring bosses |
@@ -87,14 +87,14 @@ Through rotopt's objective (the template's defaults, 2,000 iterations) it is 334
 
 | Ability | Client (70753) | Sim before | Source, tier | Verdict |
 |---|---|---|---|---|
-| Righteous Fury (25780) | +33% all threat, +90% more on Holy (effects 4 and 0, each its own factor), 30 min, 30% of base mana | 1.33 x, Holy 1.9 x on top, on for the fight (option) | client | right |
-| Improved Righteous Fury's damage cut (Righteous Fury effect 1) | 0 base, the talent's 3% a rank | 3% a rank while Righteous Fury is on | client | right |
-| Seal of Fury (20423 at 58, 1311649 to 20422 below) | 200 mana, 30 sec; each white hit 35 Holy (20418) + 10% of spell power; with a shield an absorb of 50% of the hit; Judgement of Fury (20414): 153 + 3.69 a level to 64, 8.76% spread, 42.9% of spell power, ranged table and a ranged special since the Nov 11 hotfixes (never dodged, parried or blocked), then a 3 sec taunt (20232) | **missing** | client; wowsims/forever's seal_of_fury.go reads the same | **built** (`seal_of_fury.go`) |
+| Righteous Fury (25780) | +33% all threat, +90% more on Holy (effects 4 and 0, each its own factor), 30 min, 30% of base mana | 1.33 x, Holy 1.9 x on top, on for the fight (option) | client | right; 1.8 x all threat under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 |
+| Improved Righteous Fury's damage cut (Righteous Fury effect 1) | 0 base, the talent's 3% a rank | 3% a rank while Righteous Fury is on | client | right; 4% a rank under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 |
+| Seal of Fury (20423 at 58, 1311649 to 20422 below) | 200 mana, 30 sec; each white hit 35 Holy (20418) + 10% of spell power; with a shield an absorb of 50% of the hit; Judgement of Fury (20414): 153 + 3.69 a level to 64, 8.76% spread, 42.9% of spell power, ranged table and a ranged special since the Nov 11 hotfixes (never dodged, parried or blocked), then a 3 sec taunt (20232) | **missing** | client; wowsims/forever's seal_of_fury.go reads the same | **built** (`seal_of_fury.go`); since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 the absorb is 100% of the hit and the hit and Judgement of Fury deal x0.82 ("approximately 18%" less, notes.md Need to Verify) |
 | Seal of Fury's effect 0 / Judgement of Fury's effect 2 | a dummy of 1607 + 42 a level, 9% / 18% of spell power | - | client, no tooltip names it | not read, a call (below) |
 | Judgement of Fury's taunt (20232) | taunt, 3 sec | - | client | not modelled: a tank on top gains nothing from a taunt |
 | Seal of Righteousness (20293) | the DPS audit's | right | client, wowsims/forever | right; 97 behind Seal of Fury at Balanced (Valor set) |
 | Judgement (20271) | 6% of base mana, 10 sec, off the global cooldown, doesn't consume the seal | the same | client | right |
-| Holy Shield (20925 / 20927 / 20928) | 30% block, 4 charges, 10 sec, 75 / 110 / 153 a block, 8% of spell power, 1.2 x threat, 100 / 150 / 195 mana at 30 / 40 / 50, one 10 sec category cooldown (931) | the same, each rank its own cooldown | client | right; the ranks now share their cooldown |
+| Holy Shield (20925 / 20927 / 20928) | 30% block, 4 charges, 10 sec, 75 / 110 / 153 a block, 8% of spell power, 1.2 x threat, 100 / 150 / 195 mana at 30 / 40 / 50, one 10 sec category cooldown (931) | the same, each rank its own cooldown | client | right; the ranks now share their cooldown; block damage x0.82 under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 |
 | Holy Shield rank 4 (1239570) | 60, 240 mana, 221 a block, the rest as above | **missing** (the top rank was 20928) | client (new in the hotfix) | **added** |
 | Holy Strike (10333) | 20 mana, 10 sec (category 2404), 50% weapon + 93 Holy, Holy school, melee table | the DPS audit's | client | right; its threat is its damage x Righteous Fury x Iron Creed (no flat threat in the rows) |
 | Consecration (20924) | 565 mana, 8 sec, 8 sec cooldown | the DPS audit's | client | right |
@@ -123,7 +123,7 @@ Through rotopt's objective (the template's defaults, 2,000 iterations) it is 334
 | Shield Specialization | +15% block value a rank; a block (or a Shieldsworn Holy Strike) restores 4% of max mana, 50% a rank, once every 3 sec | the same, but the mana made threat | client: 1310925 has the no threat attribute (Attributes_1 0x400); wowsims/forever reads it the same | **fixed**: its mana makes no threat (`core/mana.go` honours a source's NoThreat for mana, as for Rage) |
 | Toughness | 2% armor from items a rank | the same | client | right |
 | Swift Judgement | a free Judgement on its own 1 min cooldown, off the global cooldown | the same | client | right |
-| Improved Righteous Fury | 3% less damage taken a rank with Righteous Fury | the same | client | right |
+| Improved Righteous Fury | 3% less damage taken a rank with Righteous Fury (4% since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) | the same | client | right |
 | Anticipation | 4 Defense a rank | the same | client | right |
 | Stoicism | stun and charm durations | not simmed | client | worth nothing on the scoring bosses |
 | Holy Shield | see Abilities | ranks 1-3 | client | rank 4 **added** |
@@ -146,7 +146,8 @@ Through rotopt's objective (the template's defaults, 2,000 iterations) it is 334
 
 ### Threat, as the sim has it
 
-- Everything the paladin does is threat = damage x the spell's multiplier x 1.33 (Righteous Fury's all threat),
+- Everything the paladin does is threat = damage x the spell's multiplier x 1.8 (Righteous Fury's all threat;
+  1.33 before Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7),
   and Holy spells x 1.9 more. Holy Shield's block damage carries 1.2 on top, Holy Strike Iron Creed's 1.3 at 3/3.
   The client states no flat threat on any paladin spell, so there is none (wowsims/forever has none either).
 - Mana gains make 0.5 threat a mana under Forever (the raid's Judgement of Wisdom, mana potions), split over
