@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
  },
  "last_pass_at": "2026-12-05T12:49:44Z",
  "pass": 123,
  "result": "quiet",
  "note": "pass 123: master dcd34ff. Shared 20k run vs builds.json (fb177b9): 21 of 68 moved over 2, all from the Dec 4/7 class tuning commits (rogue, hunter, shaman, priest, mage). Drift not rerun.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T13:15:11Z",
+ "checked_at": "2026-12-05T18:44:29Z",
  "baseline": "a80418a23c"
 }

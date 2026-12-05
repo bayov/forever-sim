@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
  },
  "last_pass_at": "2026-12-05T13:07:01Z",
  "pass": 94,
@@ -8,5 +8,5 @@
  "note": "b15ab7057..dcd34ff4c: no APL logic changed; Dec 4/7 class tuning moved rogue/hunter/shaman/Shadow as expected. Poison swap finding re-measured (SFD +8.6). Step 2 re-tunes pending: audit next pass. Baseline refreshed.",
  "client_build": "1.60.1.71309",
  "baseline": "baseline_dcd34ff_3000it_seed424242.tsv",
- "checked_at": "2026-12-05T13:15:11Z"
+ "checked_at": "2026-12-05T18:44:29Z"
 }

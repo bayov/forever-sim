@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
  },
  "last_pass_at": "2026-12-05T13:20:00Z",
  "pass": 75,
@@ -9,5 +9,5 @@
  "client_build": "1.60.1.71309",
  "baseline_note": "dcd34ff: full 5k race sweep after class tuning step 1 (Dec 4/7 hotfixes); report not yet re-simmed",
  "note": "Master dcd34ff: full sweep; all moves attributed to the class tuning commits (rogue, shaman, priest up; hunters down), untouched classes bit-identical; report stale until step 2 (results-20261205-1); no new findings.",
- "checked_at": "2026-12-05T13:15:11Z"
+ "checked_at": "2026-12-05T18:44:29Z"
 }

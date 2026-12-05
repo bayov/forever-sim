@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "dcd34ff4c7580c2dc6d375b7c8a51c39916e79e7"
+  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
  },
  "last_pass_at": "2026-12-05T12:50:50Z",
  "pass": 124,
  "result": "quiet",
  "note": "Class tuning round landed (8 commits): Hunter's Mark 16/37/62/90, Trueshot Aura 18/32/45/68/90 match t/2438971; resolved mechanics-20261205-1 and -3. Dec 7 wave simmed ahead of live; check the hotfix post confirming it.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T13:15:11Z",
+ "checked_at": "2026-12-05T18:44:29Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
