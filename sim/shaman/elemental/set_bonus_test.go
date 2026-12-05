@@ -35,8 +35,8 @@ func newSyntheticSetSim(items []*proto.ItemSpec) *ElementalShaman {
 
 // TestSpiritcallersStormBonuses checks The Spiritcaller's Storm on the synthetic Phase 1
 // elemental set: the hands and legs are its only pieces, so it gives the 2 piece bonus (1% melee
-// and spell hit) and never reaches the 5 piece one (Lava Burst 1 sec sooner, a no-op since the
-// November 2 notes removed Lava Burst).
+// and spell hit) and never reaches the 5 piece one (Lightning Mastery 30 sec sooner since client
+// 1.60.1.71309, TestOrcShamanElementalTier1FivePiece).
 func TestSpiritcallersStormBonuses(t *testing.T) {
 	// The hands have 16 hit rating and the legs 22, the back none and no set.
 	back, hands, legs := int32(990104), int32(990107), int32(990109)

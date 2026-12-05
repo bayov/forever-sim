@@ -43,19 +43,24 @@ func checkManaCosts(t *testing.T, label string, checks []manaCostCheck) {
 // and Shamanistic Focus we pay 0.9 * 0.55 of a shock's cost, 49.5%. Added up, it would be 45%.
 //
 // Fire Nova is a spell and not a totem under Forever, so none of them reach it.
+//
+// Every case has Call of Thunder, which since Blizzard's 2026-12-04 class tuning (live Dec 7) also
+// halves Lightning Bolt's and Chain Lightning's cost, so the bolts pay that half too
+// (TestOrcShamanCallOfThunderHalvesLightningCost).
 func TestOrcShamanManaCostTalents(t *testing.T) {
+	const cot = shaman.CallOfThunderCostFactor
 	cases := []struct {
 		name                       string
 		talents                    string
 		shock, bolt, shield, totem float64
 	}{
-		// Every case has Lava Burst.
-		{"no cost talents", "0000000000001", 1, 1, 1, 1},
-		{"Convection 2/5", "2000000000001", .96, .96, 1, 1},
-		{"Convection 5/5", "5000000000001", .9, .9, 1, 1},
-		{"Shamanistic Focus", "0000000000001-00000001", .55, 1, .55, 1},
-		{"Totemic Focus 5/5", "0000000000001--00005", 1, 1, 1, .75},
-		{"all three", "5000000000001-00000001-00005", .9 * .55, .9, .55, .75},
+		// Every case has Call of Thunder (Lava Burst's square).
+		{"no cost talents", "0000000000001", 1, 1 * cot, 1, 1},
+		{"Convection 2/5", "2000000000001", .96, .96 * cot, 1, 1},
+		{"Convection 5/5", "5000000000001", .9, .9 * cot, 1, 1},
+		{"Shamanistic Focus", "0000000000001-00000001", .55, 1 * cot, .55, 1},
+		{"Totemic Focus 5/5", "0000000000001--00005", 1, 1 * cot, 1, .75},
+		{"all three", "5000000000001-00000001-00005", .9 * .55, .9 * cot, .55, .75},
 	}
 	for _, c := range cases {
 		_, enh := newShamanSim(newOrcShaman(60, c.talents, &proto.EnhancementShaman_Options{}), &proto.Debuffs{}, 10)

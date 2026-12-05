@@ -8,6 +8,20 @@ Row N needs 5*(N-1) points spent in that tree. Row 1 is the top row. Rows 3, 4, 
 
 Warning on multi-rank NEW and CHANGED talents: the footage showed rank 1 only. The dataset scaled the other ranks linearly from rank 1, which sometimes produces nonsense (for example Maelstrom Weapon rank 5 reading 'stacks up to 25 times'). Treat rank 1 as observed and the rest as a guess until the beta client is out. The [ranks settled by the 70338 trait curves] tag marks every multi-rank new or changed talent. Read the Note line, it says when a higher rank was actually seen on a BlizzCon slide.
 
+## Blizzard's class tuning of December 4, live December 7 (2026-12-05)
+
+[Class Tuning Incoming – December 4, 7](https://us.forums.blizzard.com/en/wow/t/2438971) (Kaivax, 2026-12-04). No
+client or hotfix row carries these yet, so the sim takes the post's values under Forever:
+
+- Call of Thunder (1 rank) also halves the mana cost of every rank of Lightning Bolt and Chain Lightning. It multiplies
+  with Convection.
+- Lightning Mastery's cooldown is 2 min (was 3).
+- Maelstrom Weapon also gives 1 / 3 / 5 / 7 / 9% spell hit by rank, and each stack adds 3 / 6 / 9 / 12 / 15% by rank
+  to the damage of the Lightning Bolt it goes into (15% a stack at 5/5, 75% at five). Both lists read by talent rank;
+  notes.md (Need to Verify) has the other reading.
+- Client 1.60.1.71309 makes the Elemental Tier 1 5 piece (1301711) take 30 sec off Lightning Mastery (and its
+  Clearcasting), in place of Lava Burst -1 sec: 90 sec with the new 2 min cooldown.
+
 ## Re-search after Windfury Totem's Forever rule (2026-11-15)
 
 Windfury Totem (100 ms cooldown) now rolls on every landed main hand hit, white or special, so Stormstrike's main hand
@@ -169,7 +183,7 @@ The raid's Flametongue Totem (user ruling 2026-10-16, standards 25): the raid's 
 From wago.tools (build 1.60.1.70338, 2026-10-10, the newest so far), foreverchanges.pro's 70338 talent calculator and the [Mage and Shaman class deep dive](https://worldofwarcraft.blizzard.com/en-us/news/24302097) of 7 October. The Elemental tree matches the sim rank for rank (shaman_audit.md 8.8 to 8.16).
 
 - Tier 1 sets, one per spec, in ItemSet and ItemSetSpell. The items carry no stats yet.
-  - The Spiritcaller's Storm (2111, Elemental): 2 pieces +1% hit, 3 pieces Earthbind Totem cooldown -2 sec, 4 pieces +21 spell damage against Elementals, 5 pieces Lava Burst cooldown -1 sec. The crafted Spiritcaller Kilt, Gloves, Mantle and Boots (276538 to 276541, item level 61) belong to it.
+  - The Spiritcaller's Storm (2111, Elemental): 2 pieces +1% hit, 3 pieces Earthbind Totem cooldown -2 sec, 4 pieces +21 spell damage against Elementals, 5 pieces Lava Burst cooldown -1 sec (Lightning Mastery -30 sec since client 71309). The crafted Spiritcaller Kilt, Gloves, Mantle and Boots (276538 to 276541, item level 61) belong to it.
   - The Spiritcaller's Rage (2110, Enhancement): 2 pieces 1% attack and cast speed, 3 pieces Air and Earth totem radius +10 yd, 4 pieces +36 attack power against Elementals, 5 pieces Stormstrike cooldown -0.5 sec. The same bonuses as the crafted set of build 70205.
   - The Spiritcaller (2109, Restoration): 2 pieces +10 Spirit, 3 pieces Fire and Water totem radius +10 yd, 4 pieces +26 healing and +9 damage, 5 pieces Riptide cooldown -1 sec.
 - Forever shaman relics (ItemEffect): Burning Totem (Flame Shock 3 sec longer), Totem of the Maelstrom (Lightning Bolt can proc Maelstrom Weapon at half the chance), Tidal Totem (Healing Wave cost), Totem of Urgency (Lesser Healing Wave crit, Enchanting) and Polished Driftwood Icon (8% of mana regen while casting).

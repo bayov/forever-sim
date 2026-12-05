@@ -363,9 +363,18 @@ var spiritcallersStormBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Reduces the cooldown of your Lava Burst spell by 1 sec. The November 2 development notes
-	// removed Lava Burst, so it does nothing until the client gives the set a new 5 piece bonus.
-	5: func(agent core.Agent) {},
+	// Reduces the cooldown of Lightning Mastery by 30 sec. Client 1.60.1.71309 redesigned the 5 piece
+	// (1301711: base points -1000 -> -30000, class mask word 1 16384, Lightning Mastery and its
+	// Clearcasting; finding mechanics-20261205-3) in place of Lava Burst's 1 sec, which the November 2
+	// notes removed. The sim's Lightning Mastery has no Clearcasting spell of its own with a cooldown,
+	// so the cut goes on Lightning Mastery (16166) alone: 2 min - 30 sec = 90 sec under Forever.
+	5: func(agent core.Agent) {
+		agent.(ShamanAgent).GetShaman().OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 16166 && spell.CD.Timer != nil {
+				spell.CD.Duration -= 30 * time.Second
+			}
+		})
+	},
 }
 
 // ItemSetElementalSyntheticPhase1 is the set of the synthetic Phase 1 elemental items
