@@ -6,7 +6,7 @@
   "isDefault": false,
   "pr": 5,
   "race": "Orc",
-  "talents": "5021201505011251-00520503005",
+  "talents": "5021201505101251-00520503005",
   "treeNames": [
     "Beast Mastery",
     "Marksmanship",
@@ -15,22 +15,23 @@
   "gearSet": "level60_phase0_hunter_bm",
   "apl": "bm",
   "published": {
-    "dps": 972.4,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 979.1,
+    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 972.4,
-    "stderr": 0.2,
+    "dps": 979.1,
+    "stderr": 0.19,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
   },
-  "summary": "Beast Mastery with a wolf, using Bestial Wrath, Frenzy and Unleashed Fury. Melee weaves between Auto Shots. The wolf's Furious Howl stands in for Battle Shout when no warrior shouts.",
+  "summary": "Beast Mastery with a wolf, using Bestial Wrath, Frenzy, Unleashed Fury and Summon Hawk. Melee weaves between Auto Shots. The wolf's Furious Howl stands in for Battle Shout when no warrior shouts.",
   "keyTalents": [
     "Bestial Wrath",
     "Frenzy",
     "Unleashed Fury",
     "Ferocity",
+    "Summon Hawk",
     "Deadly Aspects",
     "Careful Aim",
     "Lethal Attacks",
@@ -39,12 +40,12 @@
   "rotation": [
     "Pre-pull: Aspect of the Hawk at -3s, walk to 12 yd, Hunter's Mark at -1.5s, Rapid Fire at -0.1s",
     "Bestial Wrath (at 0s and 120s), Rapid Fire, racials, potions and the Dense Dynamite on cooldown",
-    "Hunter's Mark (rank 4, +143 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
-    "Arcane Shot on cooldown, before Aimed Shot, at any mana",
+    "Hunter's Mark (rank 4, +90 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
+    "Summon Hawk on the cooldown it shares with Arcane Shot while fewer than 2 hawks are out, Arcane Shot otherwise; both before Aimed Shot, at any mana",
     "Aimed Shot on the cooldown it shares with Multi-Shot",
     "Sniper Shot on cooldown",
     "Serpent Sting when it's down, last, at any mana",
-    "Melee weave between Auto Shots. Walk in for every main-hand swing, with Raptor Strike queued when it's ready, when the next Auto Shot is 1.2s or less away and no shot comes off cooldown",
+    "Melee weave between Auto Shots. Walk in for every main-hand swing, with Raptor Strike queued when it's ready, when the next Auto Shot is 1.2s or less away and no shot comes off cooldown more than 0.5s before it's back at range",
     "The wolf (1.0s) bites on cooldown and howls when its Furious Howl (83 melee attack power, 60s) runs out. The howl shares Battle Shout's slot. Auto Shot the whole fight"
   ],
   "consumes": [
@@ -64,10 +65,10 @@
     "The wolf costs 57.4 DPS at 180s against the same build without it (1074.3 against 1131.8, 20,000 iterations, seed 1). The search weighs that against what the pet gives the raid.",
     "A wolf has Bite, Dash and Furious Howl and no Claw, so it does less damage than the cat. Furious Howl shares Battle Shout's slot, so beside the raid's Battle Shout it adds nothing to the hunter.",
     "The wolf keeps the cat's 1.0s swing (Faster Attack VII) and Cobra Reflexes. Its hits scale with the speed, so a slower one changes little.",
-    "Trueshot Aura's top rank gives 100 ranged attack power, from the launch realms' hotfix of 2026-11-03 (ranks 20, 35, 50, 75 and 100). Hunter's Mark gives 143 after a server hotfix (older clients said 71).",
+    "Trueshot Aura's top rank gives 90 ranged attack power and Hunter's Mark 90, from Blizzard's class tuning live Dec 4 (t/2438971: ranks 18, 32, 45, 68 and 90; they were 100 and 143).",
     "Uses Aspect of the Hawk rank 6 (110 ranged attack power), from the launch realms' hotfix of 2026-11-03 (the client still says 55).",
     "The pet gets 10% of the hunter's ranged attack power on top of its own 254, plus the hunter's crit and hit (from beta pet sheets).",
-    "Arcane Shot gets 15% of ranged attack power, and Serpent Sting 5% a tick, from Blizzard's November 2 notes. No game data has them.",
+    "Arcane Shot gets 15% of ranged attack power, and Serpent Sting 5% a tick, from Blizzard's November 2 notes. No game data has them. Arcane Shot's base damage is 196 since Blizzard's Dec 4 tuning (x0.7, was 280).",
     "Auto Shot keeps firing during casts. Moving cancels its 0.5s wind-up.",
     "Pet consumables are off (Forever pets get no player buffs). They would add 17 DPS.",
     "Intimidation is talented but not cast.",
@@ -78,7 +79,7 @@
     "Assumed: each hunter keeps up its own Hunter's Mark, and the raid's mark is off. That costs 0 to 2.9 DPS at 180s (0.0 here).",
     "No Scorpid Sting. Balance druids already keep up Insect Swarm, which gives the same 2% hit reduction. Scorpid Sting would replace Serpent Sting and cost about 85 to 100 DPS for nothing."
   ],
-  "notes": "Request: hunter__beast-mastery with hunter.options.petType Wolf instead of Cat, everything else the base request. A raid sim variant (docs/raid_sim.md, Hunter pets, M1b), in the DPS report since 2026-10-30. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Starts at 12 yd since 2026-11-02 (standards 33: a weaving hunter stands where weaving does best; the rotation walks to 12 yd before the pull either way, so this is where the pet starts; +3 to +4 at 120 + 180 + 300 sec against 25 yd on both seeds, orchestration/caster_distance.md), 25 before. No Goblin Sapper since 2026-11-02 (consumables-20261101-1): it reaches only 10 yd and the hunter stands at 12 or 25 yd, so it went off only when a weave happened to be under way at its cooldown, for 0.0 to 0.5 at 180 sec; the Dense Dynamite stays.",
+  "notes": "Request: hunter__beast-mastery with hunter.options.petType Wolf instead of Cat, everything else the base request. A raid sim variant (docs/raid_sim.md, Hunter pets, M1b), in the DPS report since 2026-10-30. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Starts at 12 yd since 2026-11-02 (standards 33: a weaving hunter stands where weaving does best; the rotation walks to 12 yd before the pull either way, so this is where the pet starts; +3 to +4 at 120 + 180 + 300 sec against 25 yd on both seeds, orchestration/caster_distance.md), 25 before. No Goblin Sapper since 2026-11-02 (consumables-20261101-1): it reaches only 10 yd and the hunter stands at 12 or 25 yd, so it went off only when a weave happened to be under way at its cooldown, for 0.0 to 0.5 at 180 sec; the Dense Dynamite stays. Takes Summon Hawk for its Spirit Bond point since 2026-12-05 (Blizzard's 2026-12-04 class tuning cut Arcane Shot by 30%, so two hawks on the cooldown they share beat it: +41 / +43 / +50 at 120 / 180 / 300 sec, 20,000 iterations, seeds 1 and 1000003, with the weave's 0.5 sec shot slack; hunter_presets.sh).",
   "pet": "Wolf",
   "baseBuild": "hunter__beast-mastery"
 }

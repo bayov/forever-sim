@@ -18,7 +18,7 @@ func TestBeastMastery(t *testing.T) {
 	}))
 }
 
-// Beast Mastery with Summon Hawk for a point of Spirit Bond, which no Level 60 preset takes: the
+// Beast Mastery with Summon Hawk for a point of Spirit Bond, as the Level 60 preset takes since 2026-12-05: the
 // rotation sends a hawk on the cooldown it shares with Arcane Shot while fewer than 2 are out. It
 // runs the turret rotation, which stands at range, so the goldens keep one that doesn't weave.
 func TestBeastMasteryHawk(t *testing.T) {

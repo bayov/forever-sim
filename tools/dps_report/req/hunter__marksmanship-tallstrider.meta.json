@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_mm",
   "apl": "mm",
   "published": {
-    "dps": 1018.7,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 978.4,
+    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1018.7,
-    "stderr": 0.24,
+    "dps": 978.4,
+    "stderr": 0.23,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
   },
   "summary": "Marksmanship with a Tallstrider instead of Lone Wolf. The Tallstrider's Dust Cloud fills the minor armor slot when no druid or warlock does.",
   "keyTalents": [
@@ -39,7 +39,7 @@
   "rotation": [
     "Pre-pull: Aspect of the Hawk at -3s, walk to 12 yd, Hunter's Mark at -1.5s, Rapid Fire at -0.1s",
     "Rapid Fire, racials, potions and Demonic Rune on cooldown",
-    "Hunter's Mark (rank 4, +143 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
+    "Hunter's Mark (rank 4, +90 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
     "Serpent Sting when it's down, first",
     "Arcane Shot on cooldown, before Aimed Shot, at any mana",
     "Aimed Shot on the cooldown it shares with Multi-Shot, at any mana",
@@ -64,13 +64,13 @@
     "The Tallstrider costs 40.2 DPS at 180s against the same build without it (1075.4 against 1115.7, 20,000 iterations, seed 1). The search weighs that against what the pet gives the raid.",
     "A Tallstrider has Bite, Dash and Dust Cloud and no Claw, so it does less damage than the cat. This request keeps the raid's Faerie Fire and Curse of Recklessness, so it never casts Dust Cloud: the number is the pet's cost. The raid sim switches them off when nobody gives them, and the pet then keeps Dust Cloud up itself.",
     "The Tallstrider keeps the cat's 1.0s swing (Faster Attack VII) and Cobra Reflexes. Its hits scale with the speed, so a slower one changes little.",
-    "Trueshot Aura's top rank gives 100 ranged attack power, from the launch realms' hotfix of 2026-11-03 (ranks 20, 35, 50, 75 and 100). Hunter's Mark gives 143 after a server hotfix (older clients said 71).",
+    "Trueshot Aura's top rank gives 90 ranged attack power and Hunter's Mark 90, from Blizzard's class tuning live Dec 4 (t/2438971: ranks 18, 32, 45, 68 and 90; they were 100 and 143).",
     "Uses Aspect of the Hawk rank 6 (110 ranged attack power), from the launch realms' hotfix of 2026-11-03 (the client still says 55).",
     "The pet gets 10% of the hunter's ranged attack power on top of its own 254, plus the hunter's crit and hit (from beta pet sheets).",
-    "Arcane Shot gets 15% of ranged attack power, and Serpent Sting 5% a tick, from Blizzard's November 2 notes. No game data has them.",
+    "Arcane Shot gets 15% of ranged attack power, and Serpent Sting 5% a tick, from Blizzard's November 2 notes. No game data has them. Arcane Shot's base damage is 196 since Blizzard's Dec 4 tuning (x0.7, was 280).",
     "Auto Shot keeps firing during casts. Moving cancels its 0.5s wind-up.",
     "Wildstalker Armor 4-piece and 5-piece bonuses aren't counted. They would add 13 DPS.",
-    "Holds back Sniper Shot and the melee weave to save mana. It does 1006.9 DPS at 300s.",
+    "Holds back Sniper Shot and the melee weave to save mana. It does 948.9 DPS at 300s.",
     "Crit per Agility is Classic's level 60 rate (0.0189% per point), from Forever's game files.",
     "Pet hits scale with attack speed, as seen on a level 17 pet. A 1.0s raptor would add about 2 DPS (Savage Rend), but none that fast is known.",
     "Ranged slot is the Phase 0 list's pick, Hyper Deluxe Sniper Rifle Mk XVII (a 2.5s gun). Forever's Auto Shot and hunter shots need a bow, gun or crossbow, so the list has no thrown weapons. The old 2.5s bow against 2.6s gun comparison was for the synthetic gear.",

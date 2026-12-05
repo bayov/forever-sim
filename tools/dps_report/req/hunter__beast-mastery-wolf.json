@@ -87,7 +87,7 @@
               "blessingOfWisdom": "TristateEffectImproved",
               "blessingOfMight": "TristateEffectImproved"
             },
-            "talentsString": "5021201505011251-00520503005",
+            "talentsString": "5021201505101251-00520503005",
             "level": 60,
             "profession1": "Engineering",
             "profession2": "Alchemy",
@@ -652,7 +652,7 @@
                                                   },
                                                   "rhs": {
                                                     "const": {
-                                                      "val": "0s"
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -718,7 +718,7 @@
                                                   },
                                                   "rhs": {
                                                     "const": {
-                                                      "val": "0s"
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -931,7 +931,7 @@
                                                   },
                                                   "rhs": {
                                                     "const": {
-                                                      "val": "0s"
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -997,7 +997,7 @@
                                                   },
                                                   "rhs": {
                                                     "const": {
-                                                      "val": "0s"
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -1241,7 +1241,7 @@
                                         },
                                         "rhs": {
                                           "const": {
-                                            "val": "0s"
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1307,7 +1307,7 @@
                                         },
                                         "rhs": {
                                           "const": {
-                                            "val": "0s"
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1535,7 +1535,7 @@
                                         },
                                         "rhs": {
                                           "const": {
-                                            "val": "0s"
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1601,7 +1601,7 @@
                                         },
                                         "rhs": {
                                           "const": {
-                                            "val": "0s"
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1788,7 +1788,7 @@
                                         },
                                         "rhs": {
                                           "const": {
-                                            "val": "0s"
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1854,7 +1854,7 @@
                                         },
                                         "rhs": {
                                           "const": {
-                                            "val": "0s"
+                                            "val": "0.5s"
                                           }
                                         }
                                       }

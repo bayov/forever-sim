@@ -1,6 +1,6 @@
 #!/bin/sh
 # Regenerates the hunter rotations in ui/hunter/apls from the hunter_ranged and hunter_sv
-# templates, with the knobs the searches settled on (last on 2026-11-03, round 70753; before that 2026-11-02, at 120 / 180 / 300 sec on
+# templates, with the knobs the searches settled on (last on 2026-12-05, after the class tuning of 2026-12-04; round 70753 on 2026-11-03; before that 2026-11-02, at 120 / 180 / 300 sec on
 # the synthetic Phase 1 sets with the 8% hit cap, the Level 60 talents and Classic's crit per
 # Agility at 60; Beast Mastery last on 2026-10-25).
 # Run from the repo root with a settings file the optimizer should sim against, made with
@@ -108,7 +108,19 @@ lw70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMan
 #   nothing else.
 # - Marksmanship (weaveRaptor=0 -0.9 / -0.1 / +0.0, rapidPrepull=0 and weaveManaPerSec=30 within 0.4) and
 #   Survival (trapFirst=0 -1.0 to -2.1, wingClipHold=0 -0.3 to -1.2) keep their rotations.
-gen hunter_ranged bm "$bm,$weave,weaveShotSlack=0,weaveRaptor=0"
+# Class tuning of 2026-12-04 (Blizzard t/2438971, live Dec 4: Hunter's Mark 90, Trueshot Aura 90, Arcane
+# Shot x0.7, Lone Wolf 15%, Summon Hawk's dive bomb x0.75, Strider Kick on the Aimed Shot / Multi-Shot
+# cooldown). Knob searches at 120, 180 and 300 sec combined, 3000 iterations, the report's requests,
+# frozen as in round 70753 (2026-12-05):
+# - Marksmanship, Lone Wolf and Survival move nothing (nothing within 2 standard errors). Arcane Shot
+#   stays above Aimed Shot at any mana (arcaneFirst=0 -3.7 Marksmanship, -4.8 Lone Wolf combined).
+#   Strider Kick's shared cooldown touches no build: only Survival takes it, and Survival casts no
+#   Aimed Shot or Multi-Shot.
+# - Beast Mastery takes Summon Hawk for its Spirit Bond point (5021201505101251-00520503005): Arcane
+#   Shot's cut makes two hawks on the cooldown they share worth more than Arcane Shot, +43 combined
+#   (hawk=2; hawk=1, the hawk on every cooldown, -13 under it). With it the weave may cost a shot 0.5 sec
+#   (weaveShotSlack=0.5: +2.6 on the old talents, +4.6 on the hawk talents over 0).
+gen hunter_ranged bm "$bm,$weave,weaveShotSlack=0.5,weaveRaptor=0"
 gen hunter_ranged mm "$mm70753,$mmWeave"
 gen hunter_ranged lw "$lw70753,$mmWeave"
 # The Beast Mastery rotation at range, which the hunter Go tests run. The UI dropped the turret

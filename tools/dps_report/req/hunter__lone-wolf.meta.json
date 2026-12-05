@@ -15,17 +15,17 @@
   "gearSet": "level60_phase0_hunter_lw",
   "apl": "lw",
   "published": {
-    "dps": 1088.3,
-    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+    "dps": 994.7,
+    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1088.3,
-    "stderr": 0.27,
+    "dps": 994.7,
+    "stderr": 0.24,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
   },
-  "summary": "Marksmanship with Lone Wolf (+20% damage with no pet out). It's ahead of Marksmanship with a cat: Forever pets get no player buffs.",
+  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about 17 DPS behind Marksmanship with a cat.",
   "keyTalents": [
     "Lone Wolf",
     "Deadly Aspects",
@@ -39,7 +39,7 @@
   "rotation": [
     "Pre-pull: Aspect of the Hawk at -3s, walk to 12 yd, Hunter's Mark at -1.5s, Rapid Fire at -0.1s",
     "Rapid Fire, racials, potions and Demonic Rune on cooldown",
-    "Hunter's Mark (rank 4, +143 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
+    "Hunter's Mark (rank 4, +90 ranged attack power) at -1.5s, recast in its last 3s. The raid's mark is off",
     "Arcane Shot on cooldown, before Aimed Shot, at any mana",
     "Aimed Shot on the cooldown it shares with Multi-Shot, at any mana",
     "Serpent Sting when it's down, after Aimed Shot or Multi-Shot",
@@ -61,9 +61,9 @@
     "Dense Dynamite"
   ],
   "caveats": [
-    "Trueshot Aura's top rank gives 100 ranged attack power, from the launch realms' hotfix of 2026-11-03 (ranks 20, 35, 50, 75 and 100). Hunter's Mark gives 143 after a server hotfix (older clients said 71).",
+    "Trueshot Aura's top rank gives 90 ranged attack power and Hunter's Mark 90, from Blizzard's class tuning live Dec 4 (t/2438971: ranks 18, 32, 45, 68 and 90; they were 100 and 143).",
     "Uses Aspect of the Hawk rank 6 (110 ranged attack power), from the launch realms' hotfix of 2026-11-03 (the client still says 55).",
-    "Arcane Shot gets 15% of ranged attack power, and Serpent Sting 5% a tick, from Blizzard's November 2 notes. No game data has them.",
+    "Arcane Shot gets 15% of ranged attack power, and Serpent Sting 5% a tick, from Blizzard's November 2 notes. No game data has them. Arcane Shot's base damage is 196 since Blizzard's Dec 4 tuning (x0.7, was 280).",
     "Auto Shot keeps firing during casts. Moving cancels its 0.5s wind-up.",
     "Wildstalker Armor 4-piece and 5-piece bonuses aren't counted. They would add 17 DPS.",
     "Rapid Killing never triggers on a single boss.",
