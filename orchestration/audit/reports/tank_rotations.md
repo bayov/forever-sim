@@ -1,61 +1,57 @@
-# tank_rotations pass 44
+# tank_rotations pass 45
 
-master 001cdfc3c (audit-1205), 2026-12-05. Forced after the "Class Tuning Incoming – December 4, 7" tuning round.
-Previous pass on dcd34ff4c (pass 43).
+Master d7ac19d25 (since 001cdfc3c), 2026-12-06. Client 1.60.1.71309 (gate's reading; not checked by this pass).
 
-## What changed
+## What changed (gate: 8 watched files)
 
-| path | commit | effect on tank scoring |
+| Files | Commit | Change |
 |---|---|---|
-| ui/feral_tank_druid/apls/max_threat.apl.json, tools/tankbench/req/druid_bear_max_threat.json, tools/rotopt/druid_tank.go | 92cb8bcfe | Max threat: Primal Bite and Lacerate behind the Windfury gate (wfGate 3), keep-up Lacerate under 14 s, Barkskin dropped. Lacerate note now 100% at 5 stacks (closes 20261205-1) |
-| ui/protection_paladin/apls/level60_{max_threat,balanced}.apl.json, presets.ts, the three paladin requests | round commits | Max threat Seal of Righteousness; Balanced = Max threat (APL, talents, gear, SoR, Consecration at any mana); Max survival Seal of Fury with Improved Seals and Divine Strength 5 |
-
-No tank sim code, encounter, tankbench or tankscore change (sim/ diff is hunter and Elemental test data only).
-Requests match their UI APLs (priority list and prepull) for all five changed presets.
+| ui/protection_paladin/apls/level60_balanced.apl.json, presets.ts, tools/tankbench/req/paladin_protection_balanced.json | f370c4102 | Balanced seals Fury (20423) in the prepull, seal line and both Judgement guards; options `Level60TankOptions` (user ruling on 20261205-2). Max threat keeps Righteousness, Max survival Fury. |
+| tools/rotopt/druid_tank.go, ui/feral_tank_druid/apls/max_threat.apl.json, tools/tankbench/req/druid_bear_max_threat.json | 9ae8506d7 | Lacerate keep-up line left out at lacerate=2 when no GCD line sits between it and the filler (closes 20261205-3). `keepUpLive` logic checked: Max threat's Primal Bite sits above the keep-up, so nothing is between; Balanced keeps it (Barkskin=2). |
+| sim/druid/prowl.go, sim/druid/ravage.go | d3a6d1874 | Shadowmeld no longer counts as stealth for Ravage. No tank request casts Ravage or Shadowmeld. |
 
 ## Baseline (91 runs, 1,000 iterations, default seed)
 
-Rewritten `ref/tank_bench/summary.tsv`. Warrior, Warden, bear Balanced and bear Max survival bit-identical. The rows
-that moved are the rotation and build changes above (not findings):
+Written to `ref/tank_bench/summary.tsv`. Every row is bit-identical to pass 44's except paladin Balanced:
 
-| request (weight) | scoring mean before | after | SafeDPS | TPS | healing needed |
-|---|---|---|---|---|---|
-| druid_bear_max_threat (1/3) | 5259.5 | 5300.5 | 2991 -> 3039 | 2771 -> 2812 | 776 -> 826 |
-| paladin_protection_max_threat (1/3) | 5064.5 | 5223.8 | 2680 -> 2795 | 2379 -> 2479 | 320 -> 387 |
-| paladin_protection_balanced (1) | 4373.2 | 4490.5 | 2558 -> 2795 | 2265 -> 2479 | 272 -> 387 |
-| paladin_protection_max_survival (3) | 2761.8 | 2786.5 | 2066 -> 2133 | 1832 -> 1892 | 171 -> 182 |
+| paladin Balanced | pass 44 (SoR) | pass 45 (SoF) | SafeDPS | Healing needed |
+|---|---|---|---|---|
+| Broodlord | 3808 | 3850 ± 38 | 2739 -> 2629 | 557 -> 470 |
+| Chromaggus | 3103 | 3112 ± 15 | 2569 -> 2468 | 685 -> 614 |
+| Golemagg | 4491 | 4525 ± 15 | 2652 -> 2545 | 233 -> 162 |
+| Magmadar | 4792 | 4779 ± 15 | 2685 -> 2579 | 166 -> 109 |
+| Onyxia | 4934 | 5010 ± 30 | 2893 -> 2780 | 165 -> 106 |
+| Vaelastrasz | 5815 | 5574 ± 31 | 3234 -> 3077 | 518 -> 461 |
+| Ragnaros | -88 | 152 ± 84 | 2390 -> 2284 | 1541 -> 1398 |
+| scoring mean | 4490.5 | 4475.0 | 2795 -> 2680 | 387 -> 320 |
 
-## Lines tried (paired, default seed, scoring mean B minus preset, at the preset's weight)
+As pass 44 measured (-21.5 ± 3.6 paired at 3k); the ruling takes the four-of-six seal. Bear Max threat is
+bit-identical without the dead line, as the finding predicted. No row moved without a rotation change.
 
-| preset | change | iters | diff ± se |
-|---|---|---|---|
-| bear Max threat | no Windfury gate (Bite and Lacerate) | 3k | -33.5 ± 8.0 (Brood -50, Golemagg -36, Vael -98) |
-| bear Max threat | gate on Primal Bite only | 1k | -35.4 ± 14.1 |
-| bear Max threat | Lacerate keep-up under 4 s / 8 s (was 14 s) | 1k | 0.0 ± 0.0 / 0.0 ± 0.0 (finding 3) |
-| bear Max threat | Barkskin back from 20 s | 1k | -16.4 ± 3.8 |
-| bear Balanced | Windfury gate on Bite and Lacerate | 1k | -68.8 ± 21.3 |
-| bear Max survival | Windfury gate on Bite and Lacerate | 1k | -193.1 ± 37.4 |
-| paladin Balanced | Seal of Fury for Righteousness | 3k | -21.5 ± 3.6, but Vael -243.5, the rest +8 to +52, Ragnaros +134 (finding 2) |
-| paladin Balanced | Consecration gate 60% mana back | 1k | -17.4 ± 6.5 |
-| paladin Balanced / Max threat | Holy Strike behind the Windfury gate | 1k | -105.9 ± 15.6 / -97.7 ± 8.7 |
-| paladin Max survival | Seal of Righteousness for Fury | 1k | -265.5 ± 13.6 |
-| paladin Max survival | Consecration at any mana | 1k | +2.8 ± 3.1 |
-| paladin Max survival | Holy Strike behind the Windfury gate | 1k | -52.9 ± 35.8 |
+## Windfury main-hand timing (pass doc open item): warrior and Warden
 
-The round's choices hold: the bear gate and dropping Barkskin win at Max threat and lose at the other two weights;
-Righteousness is right for Max threat and loses badly at Max survival. Variants: `tools/audit/tank_rotations/mk_variant.py`
-(new), run with `abtest`; outputs in `$AUDIT_WORK/tank_rotations/ab/` (scratch).
+`mk_variant.py` gained `gate_<id>[+<id>]` (bear Max threat's Windfury gate: at least 0.1 s since the last main-hand
+swing and 0.1 s before the next). Paired, 1,000 iterations, default seed, B minus preset, scoring mean:
+
+| Request | Gate on | Max threat | Balanced | Max survival |
+|---|---|---|---|---|
+| Prot warrior | Shield Slam, Revenge, Sunder (both lines) | -0.5 ± 9.7 | -53.8 ± 14.4 | -105.1 ± 25.8 |
+| Prot warrior | Shield Slam only | -12.4 ± 9.1 | -23.7 ± 13.4 | -50.6 ± 23.8 |
+| Warden | Stormstrike | -17.2 ± 8.0 | -18.5 ± 14.6 | +17.3 ± 37.2 |
+
+Nothing wins: the gate delays the GCD and costs SafeDPS on every boss (warrior Max threat's Ragnaros +132 ± 55 is the
+only positive past 2 se, on the non-scoring boss). Heroic Strike replaces a swing, so it has no gap to time. With pass
+44's bear and paladin results, the item is done for every tank: the gate ships only at bear Max threat.
+**Orchestrator: remove the Windfury open item from passes/tank_rotations.md** (not this auditor's doc to edit).
 
 ## Findings
 
-- New: tank_rotations-20261205-2 (medium, user ruling): Balanced's Seal of Righteousness wins only through Vaelastrasz.
-- New: tank_rotations-20261205-3 (low, worker fix): bear Max threat's Lacerate keep-up line is dead under the Lacerate filler.
-- Resolved: 20261205-1 (Lacerate note) in 92cb8bcfe.
-- Open, user calls, not re-tested: 20261104-11, 20261104-3.
+- No new findings.
+- Resolved (moved): 20261205-3 (9ae8506d7), 20261205-2 (f370c4102, user ruling).
+- Open, user calls, not re-tested: 20261104-11 (warrior armor trinket hold), 20261104-3 (paladin Bulwark 13 s).
 
-## Open items
+## Notes for the next pass
 
-- Windfury main-hand timing (pass doc): partly done. Bear: the gate wins at Max threat (shipped), loses at Balanced
-  and Max survival. Paladin: Holy Strike gated loses at all three. Warrior and Warden not tried yet.
-- Helpers now read `$AUDIT_REPO` instead of the main checkout's path (they used to read and write
-  /home/user/forever-sim, wrong from a worktree).
+- A fresh session needs `make sim/core/proto/api.pb.go` before `go build -tags=with_db ./tools/tankbench`
+  (setup.sh installs protoc but doesn't generate the Go protos).
+- Baseline runner: 13 requests x 7 encounters, `xargs -P 4`, about 40 s; then `bench_summary.py`.

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T08:00:00Z",
- "pass": 128,
+ "last_pass_at": "2026-12-06T00:46:25Z",
+ "pass": 129,
  "result": "findings",
- "note": "Hunter TSA/HM cut to 90 (Blizzard 12-04): sim right, assumption and standards text stale (finding -2). Presets comment-only.",
+ "note": "Rogue poison hand swap in presets.ts not in mksettings (finding -20261206-1).",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T18:44:29Z"
+ "checked_at": "2026-12-06T01:07:17Z"
 }

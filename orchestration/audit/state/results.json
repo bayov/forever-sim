@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "001cdfc3c2fc"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T16:30:00Z",
- "pass": 124,
- "result": "findings",
- "note": "pass 124: master 001cdfc3c. Shared 20k run within 1.1 of builds.json and metas on all 68. Subtlety 1026 checked (new Garrote line +40 paired, no double count; Death Mark cap x1.5 unverified). Drift not rerun.",
+ "last_pass_at": "2026-12-06T00:00:00Z",
+ "pass": 125,
+ "result": "quiet",
+ "note": "pass 125: master d7ac19d25. Shared 20k run vs builds.json: 16 of 68 over 0.5; real moves Subtlety -13.0, Feral cat -9.9/-11.0, explained by d3a6d1874 (Shadowmeld no longer stealth). Drift not rerun.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T13:15:11Z",
+ "checked_at": "2026-12-06T01:07:17Z",
  "baseline": "a80418a23c"
 }

@@ -1,11 +1,12 @@
 {
  "last": {
-  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T19:35:00Z",
- "pass": 95,
- "result": "findings",
- "note": "dcd34ff4c..001cdfc3c: class tuning step 2 re-tunes spot-checked (rogue, BM, Enhancement); 1 new (Subtlety Thistle Tea 20, +2.1); poison swap resolved; 10455 finding corrected (13965 has a Use).",
+ "last_pass_at": "2026-12-06T01:10:00Z",
+ "pass": 96,
+ "result": "quiet",
+ "note": "001cdfc3c..d7ac19d25: Shadowmeld no longer stealth (Shadowmeld lines dropped from feral/rogue APLs, feral -10 as expected); set-bonus plumbing; Prot Balanced seal (tank). No new findings; 20261205-2 withdrawn (Thistle Tea 20 now +0.07).",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_dcd34ff_3000it_seed424242.tsv"
+ "baseline": "baseline_d7ac19d_3000it_seed424242.tsv",
+ "checked_at": "2026-12-06T01:07:17Z"
 }

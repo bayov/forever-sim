@@ -1,26 +1,27 @@
-# Healer fairness pass 43 (2026-12-05, master 001cdfc3c)
+# Healer fairness pass 44 (2026-12-06, master d7ac19d25)
 
-Result: quiet. Forced after the Holy paladin re-tune for the December 4/7 class tuning. All 63 cells re-benched
-(healbench at 001cdfc3c, `-tags=with_db`, seed 101, 1,000 iterations, each boss at its own length, the healer_rotations
-pass's run): `ref/healer_fairness/bench_001cdfc.tsv`. Only the 7 tank paladin cells moved; the other 56 are identical to
-`bench_dcd34ff.tsv`. Still open: -20261124-1, -20261115-1, -20261104-4.
+Result: quiet. No re-bench: the two watched files that changed (001cdfc3c..d7ac19d25) reach no healer request, so
+pass 43's 63 cells (`ref/healer_fairness/bench_001cdfc.tsv`) stand. Still open: -20261124-1, -20261115-1, -20261104-4.
 
-## What changed (dcd34ff4c..001cdfc3c)
+## What changed (001cdfc3c..d7ac19d25)
 
 | File | Change | Reaches a healer? |
 |---|---|---|
-| `ui/holy_paladin/apls/tank_healer.apl.json`, `tools/healbench/req/paladin_holy.json` | Holy Shock under 35% (was 50%), main-heal gates 0.8x (was 0.7x) | yes, tank paladin only |
-| `paladin_holy_raid.json` | none | raid paladin unchanged |
-| Other requests, filler mage, bench tank, boss files, `sim/` heal and engine code | none | no |
+| `sim/druid/prowl.go` | `Stealthed()` no longer counts Shadowmeld (Blizzard hotfix 2026-11-10) | no |
+| `sim/druid/ravage.go` | comment only | no |
+| Healer requests, healer UI/APLs, healbench, boss files, standards, heal/mana/dot engine code | none | no |
+
+`Stealthed()` is read only by Ravage's cast condition (`sim/druid/ravage.go:60`); neither druid healbench request
+casts Ravage, Pounce or Shadowmeld and both are Skyborne Windshaper, not Night Elf. The Protection paladin seal and
+bear template commits touch tank presets, not the Holy paladin or Restoration druid requests. Client build is now
+1.60.1.71309 (was 70938 at pass 43); client data is the client_update pass's, which is quiet.
 
 ## Same terms
 
-No request changed except the tank paladin's rotation: level, gear sets, consumables, buffs, race rule, assignments,
-reaction time and cancelling as in pass 42. The Priest's Shadow Weaving and Improved Mind Flay tuning reach no healer
-(no Shadow points in either priest request; Shadow Weaving acts only in the damage path; see the healer_mechanics
-report).
+Unchanged since pass 43: level, gear sets, consumables, buffs, race rule, assignments, reaction time and cancelling.
 
-## Comparison (mean carry of 7 boss files; mean EHPS)
+## Comparison (pass 43's numbers, carried over)
+ (mean carry of 7 boss files; mean EHPS)
 
 | Role | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T00:00:00Z",
- "pass": 24,
+ "last_pass_at": "2026-12-06T00:46:24Z",
+ "pass": 25,
  "result": "findings",
  "client_build": "1.60.1.71139",
- "note": "pass 24: paladin_holy ring 18103 -> 22433 (f430903bd, stats ring, no effect); requests wear lists; standards 43 owned rule only. Open: -20271127-2 (druid neck 22659 still out), -20261126-1 (carry gap, not re-measured).",
- "checked_at": "2026-12-05T18:44:29Z"
+ "note": "pass 25: only change 86a5026eb (paladin_holy rotation retune, gear unchanged); requests wear lists; list score 145.88 stale vs bench 148.94 (added to -20261126-1). Open: -20271127-2 (druid neck 22659), -20261126-1.",
+ "checked_at": "2026-12-06T01:07:17Z"
 }

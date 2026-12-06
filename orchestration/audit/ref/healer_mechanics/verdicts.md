@@ -1,4 +1,4 @@
-# Healer mechanics audit: verdicts (as of 2026-12-05 UTC, master dcd34ff4c7, client 1.60.1.71309)
+# Healer mechanics audit: verdicts (as of 2026-12-06 UTC, master d7ac19d259, client 1.60.1.71309)
 
 Tier: 1 = Forever client (wago.tools) or Blizzard Forever notes, 2 = Season of Discovery, 3 = Era / Classic. Never vmangos.
 Pass 43 (2026-12-05, dcd34ff4c7, client 71309): Dec 7 class tuning (Blizzard t/2438971, server side): Holy Shock heal base x1.2 (rank 4 368.8-399.2; damage, Oath bonus and coefficient untouched; TestHolyShockHealDec7) and Oath of Light x1.5 (600/172.5/345 at 60; TestOathOfLight), Forever only: match, tier 1 notes (Oath exact values 'approximately', unverified). Maelstrom/Call of Thunder (LB/CL only)/Lightning Mastery/Shadow Weaving/IMF/bear/Prot reach no heal.

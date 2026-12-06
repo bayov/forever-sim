@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T19:35:52Z",
- "pass": 43,
+ "last_pass_at": "2026-12-06T00:46:17Z",
+ "pass": 44,
  "result": "quiet",
  "baseline": "001cdfc3c",
- "note": "Pass 43, master 001cdfc3c: tank paladin re-tune lifts it 1.282 -> 1.298, now 0.002 behind the shaman (a tie); raid paladin 1.681 unchanged; other 56 cells identical; rankings unchanged. Page heal_builds.json now matches the bench (1.2976 / 1.6811). bench_001cdfc.tsv.",
+ "note": "Pass 44, master d7ac19d25: quiet; only sim/druid/prowl.go (Shadowmeld no longer stealth, read only by Ravage) and a ravage.go comment changed, no healer request reaches them; pass 43 table (bench_001cdfc.tsv) stands.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-05T13:15:11Z"
+ "checked_at": "2026-12-06T01:07:17Z"
 }

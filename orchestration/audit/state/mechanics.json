@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T19:40:00Z",
- "pass": 125,
- "result": "findings",
- "note": "Forced after the class tuning round: no sim Go change since dcd34ff4c; -1 and -3 re-confirmed; new mechanics-20261205-4 (Maelstrom Weapon damage reading, -4% Enhancement). Dec 7 wave still to be confirmed by the hotfix post.",
+ "last_pass_at": "2026-12-06T00:47:00Z",
+ "pass": 126,
+ "result": "quiet",
+ "note": "Gate (6 files): d3a6d1874 Shadowmeld-not-stealth verified against 71309 SpellShapeshift; b02ddefd1 set-bonus switches tooling only. No new Blizzard post; Dec 7 wave still pending for -4.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T19:40:00Z",
+ "checked_at": "2026-12-06T01:07:17Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -40,7 +40,7 @@
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-04T19:36:21Z",
   "edited": "2026-12-04T21:11:10Z",
-  "title": "Class Tuning Incoming – December 4, 7",
+  "title": "Class Tuning Incoming \u2013 December 4, 7",
   "reply_seen": {
    "post_number": 537,
    "date": "2026-12-04T21:13:46Z",

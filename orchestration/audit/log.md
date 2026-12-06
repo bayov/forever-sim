@@ -828,3 +828,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-05 13:15 | tank_mechanics | pass 45 | master dcd34ff4c | quiet | all tank lines of Dec 4 post match; 1 resolved
 2026-12-05 13:15 | tank_rotations | pass 43 | master dcd34ff4c | 1 new finding | Lacerate note says 50%, now 100% (low)
 2026-12-05 13:15 | tank_fairness | pass 45 | master dcd34ff4c | 1 new finding | paladin Balanced build beats Max survival build at its weight (medium)
+2026-12-06 01:07 | results | pass 125 | master d7ac19d25 | quiet | 16/68 moved; real: Subtlety -13, Feral cat -10/-11 (Shadowmeld fix)
+2026-12-06 01:07 | rotations | pass 96 | master d7ac19d25 | quiet | Shadowmeld lines removed correctly; 1 withdrawn
+2026-12-06 01:07 | gear | pass 96 | master d7ac19d25 | 1 new finding | 8 Phase 0 lists predate Dec 4/5 tuning, dps off 4-26% (high)
+2026-12-06 01:07 | consumables | pass 129 | master d7ac19d25 | 1 new finding | rotopt rogue poison placement differs from presets (low)
+2026-12-06 01:07 | mechanics | pass 126 | master d7ac19d25 | quiet | Shadowmeld change verified against client data
+2026-12-06 01:07 | fairness | pass 77 | master d7ac19d25 | 1 new finding | Shadowmeld fix never re-simmed; feral/Subtlety rankings shift (high)
+2026-12-06 01:07 | healer_mechanics | pass 45 | master d7ac19d25 | quiet | only Shadowmeld/Ravage change; no healer path
+2026-12-06 01:07 | healer_rotations | pass 40 | master d7ac19d25 | quiet | 63 bench rows match baseline
+2026-12-06 01:07 | healer_gear | pass 25 | master d7ac19d25 | quiet | paladin_holy list score stale after retune (evidence on open finding)
+2026-12-06 01:07 | healer_fairness | pass 44 | master d7ac19d25 | quiet | no healer request reached
+2026-12-06 01:07 | tank_mechanics | pass 47 | master d7ac19d25 | quiet | evidence added to RF stacking finding
+2026-12-06 01:07 | tank_rotations | pass 45 | master d7ac19d25 | quiet | 2 resolved; baseline refreshed
+2026-12-06 01:07 | tank_gear | pass 26 | master d7ac19d25 | 1 new finding | paladin Balanced Phase 0 list stale vs Max threat gear (medium)
+2026-12-06 01:07 | tank_fairness | pass 47 | master d7ac19d25 | quiet | 1 resolved; ranking unchanged

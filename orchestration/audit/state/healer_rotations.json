@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T19:35:52Z",
- "pass": 39,
+ "last_pass_at": "2026-12-06T00:55:28Z",
+ "pass": 40,
  "result": "quiet",
- "note": "Pass 39, master 001cdfc3c: only the 7 tank paladin rows moved, by its re-tune (86a5026eb: Holy Shock <35%, main gates 0.8x): mean 1.282 -> 1.298, EHPS 600 -> 607; raid 1.681 / 243.7 unchanged. Holy Shock 25/30% and gates 0.85/0.9x all within 0.003 at 4,000 it. Ref re-based.",
+ "note": "Pass 40, master d7ac19d25: only feral Shadowmeld/stealth (d3a6d1874) changed; all 63 healer rows byte-identical to ref at 1,000 it.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T13:15:11Z"
+ "checked_at": "2026-12-06T01:07:17Z"
 }

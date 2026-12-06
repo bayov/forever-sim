@@ -4,20 +4,13 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### rotations-20261205-2: Subtlety: Thistle Tea at 20 energy, as Seal Fate Daggers now does
-- severity: low (+2.1 at 180 s, 0.2%)
-- affects: rogue__subtlety
-- found: 2026-12-05, master 001cdfc3c
-- evidence: ui/rogue/apls/level60_subtlety.apl.json:16 (req priorityList[12]) `{"action":{"castSpell":{"spellId":{"itemId":7676}},"condition":{"cmp":{"lhs":{"currentEnergy":{}},"op":"OpLe","rhs":{"const":{"val":"10"}}}}}}`. B sets the threshold to 20 (the round moved Seal Fate Daggers to 20, not Subtlety). `ab.py` 20k it, 8 blocks, B-A at 120 / 180 / 300 s: S0 1e6 +1.97 / +2.35 / +2.30 (SE 0.1-0.3); S0 2e8 +1.34 / +1.77 / +2.00 (SE 0.2-0.5); **pooled +1.66 / +2.06 / +2.15**. A at 180 s: 1026.5. Screen (8k it, 180 s, S0 1e6): 15 +2.31, 25 +2.19 (a plateau 15-25), 0 -5.6, 30 -4.3.
-- proposed fix: `"val":"10"` -> `"val":"20"` on that line; regenerate rogue__subtlety.json.
-- needs: orchestrator fix
-
 ### rotations-20261205-1: Stale Chained Essence of Eranikus (10455) lines in builds that no longer wear it
 - severity: low (inert: measured 0.00 DPS; dead lines and misleading notes only)
 - affects: druid__feral-cat, druid__feral-cat-duty-ff (Elune's Light gate, priorityList[2]); rogue__combat-daggers, rogue__combat-swords, rogue__mutilate, rogue__seal-fate-daggers, rogue__subtlety (trinket cast line, e.g. subtlety priorityList[10]); paladin__level_60_sub_holy_undead (priorityList[0]); all four shaman__enhancement builds (Rage of the Farseer gate, priorityList[4])
 - found: 2026-12-05, master fb177b9cb
 - evidence: 458994177 (fairness-20261203-2) moved feral, rogue and Sub Holy Undead from 10455 to Blackhand's Breadth (13965, passive); Enhancement already wore 19289 + 13965. None of these builds wears an on-use trinket now, but their rotations still name `{"itemId": 10455}` (feral 3x, Enhancement 3x, Sub Holy Undead 2x, rogues 1x). The sim drops the unknown-item terms: removing the whole condition from feral's Elune's Light (`{"castSpell":{"spellId":{"spellId":1259799}},"condition":{"or":[auraIsActive 10455, spellTimeToReady 10455 > remaining-10s, spellUsesLostByDelay ...]}}`) and from Enhancement's Rage of the Farseer (425336) gives B-A = +0.00 ±0.00 at 120/180/300 s on both seed sets (S0 1e6 and 2e8, 20k it; A at 180: feral 1044.7, Enhancement Level 60 953.9). The Phase 0 trinkets item in passes/rotations.md says a build without an on-use trinket shouldn't keep a trinket line.
 - update 2026-12-05, master 001cdfc3c: correction, Blackhand's Breadth is not passive: under Forever it has a Use (crit mark, +5% crit taken from us for 20 s, 5 min cooldown, sim/common/item_effects.go:3495). The rogue re-tune (6ee82343b) replaced the 10455 cast line with `{"castSpell":{"spellId":{"itemId":13965}}}` on mutilate, seal-fate-daggers, seal-fate-swords and subtlety (that part is fixed). Still naming 10455 while wearing 13965: rogue__combat-daggers and rogue__combat-swords (cast line), druid__feral-cat and -duty-ff (Elune's Light gate), the four Enhancement builds (Rage of the Farseer gate), paladin__level_60_sub_holy_undead. The unnamed trinket is still pressed by autocastOtherCooldowns, so the cast lines are inert; the gates are the part that can matter (see the report for the measured 10455 -> 13965 swap).
+- update 2026-12-06, master d7ac19d25: unchanged. Reqs still naming 10455: druid__feral-cat and -duty-ff (3x each), rogue__combat-daggers and -swords (1x), paladin__level_60_sub_holy_undead (2x), ui/enhancement_shaman/apls optimized/magma/mana_tide (1x each). Still open.
 - proposed fix (revised 2026-12-05): in the remaining APLs replace itemId 10455 with 13965 (Combat rogues' cast line, Sub Holy Undead's priorityList[0], feral's Elune's Light and Enhancement's Rage of the Farseer gates), so the gates line up with the trinket the builds wear; regenerate the reqs.
 - needs: orchestrator fix
 
@@ -31,6 +24,17 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: worker fix
 
 ## Resolved
+
+### rotations-20261205-2: Subtlety: Thistle Tea at 20 energy, as Seal Fate Daggers now does
+- severity: low (+2.1 at 180 s, 0.2%)
+- affects: rogue__subtlety
+- found: 2026-12-05, master 001cdfc3c
+- evidence: ui/rogue/apls/level60_subtlety.apl.json:16 (req priorityList[12]) `{"action":{"castSpell":{"spellId":{"itemId":7676}},"condition":{"cmp":{"lhs":{"currentEnergy":{}},"op":"OpLe","rhs":{"const":{"val":"10"}}}}}}`. B sets the threshold to 20 (the round moved Seal Fate Daggers to 20, not Subtlety). `ab.py` 20k it, 8 blocks, B-A at 120 / 180 / 300 s: S0 1e6 +1.97 / +2.35 / +2.30 (SE 0.1-0.3); S0 2e8 +1.34 / +1.77 / +2.00 (SE 0.2-0.5); **pooled +1.66 / +2.06 / +2.15**. A at 180 s: 1026.5. Screen (8k it, 180 s, S0 1e6): 15 +2.31, 25 +2.19 (a plateau 15-25), 0 -5.6, 30 -4.3.
+- proposed fix: `"val":"10"` -> `"val":"20"` on that line; regenerate rogue__subtlety.json.
+- needs: orchestrator fix
+- update 2026-12-06, master d7ac19d25: withdrawn. After d3a6d1874 (Shadowmeld no longer counts as stealth; Subtlety's two Shadowmeld lines removed) the gain is gone: 20k it, 8 blocks, B-A at 120 / 180 / 300 s: S0 1e6 -0.06 / +0.23 / +1.07; S0 2e8 -0.16 / -0.10 / +0.98; pooled -0.11 / +0.07 / +1.03 (A at 180: 1013.0). Under the bar; keep 10.
+- resolved: 2026-12-06, d7ac19d25 (withdrawn, gain gone after the Shadowmeld fix)
+
 
 ### rotations-20261112-1: Dagger and Seal Fate rogues: Instant Poison on the main hand, Deadly Poison on the off hand
 - severity: medium since 2026-12-02 (Seal Fate Daggers +6.7 at 180 s, 0.79%; Seal Fate Swords +2.2; Subtlety +1.1). Was high (Seal Fate Daggers +16.3, Mutilate +14.3) on a0b4d3be9

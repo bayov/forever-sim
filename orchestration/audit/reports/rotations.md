@@ -1,58 +1,48 @@
-# Rotations and resources: pass 95
+# Rotations and resources: pass 96
 
-- Master: 001cdfc3c (last audited dcd34ff4c). Client 1.60.1.71309. Result: findings (1 new, 1 resolved, 1 corrected).
-- Forced pass after the Dec 4/7 class tuning round's step 2 (rotation re-tunes) merged.
+- Master: d7ac19d25 (last audited 001cdfc3c). Client 1.60.1.71309. Result: quiet (no new findings; 1 withdrawn).
+- Gate: 24 watched files; shared run vs published moved 16 of 68 builds >0.5 DPS.
 
-## What changed
+## What changed (001cdfc3c..d7ac19d25)
 
-| File | Change | Reaches presets |
+| Change | Commit | Rotation effect |
 |---|---|---|
-| sim/**/*.go (non-test) | none (only goldens, test files, report hashes) | - |
-| rogue APLs (`apl_logic_diff.py dcd34ff4c 001cdfc3c`) | Subtlety: Garrote from Vanish/Shadowmeld, Rupture 3+, SnD 4+, Hemo/Evisc timed to the MH swing; SFD: Vanish dropped, Eviscerate 3+, Thistle Tea 20; Mutilate: Vanish dropped; 10455 cast line -> 13965 on the 4 non-Combat builds | 4 rogue builds |
-| ui/rogue/presets.ts | `InstantMainHandOptions` on SFD, SFS, Subtlety; Combat Daggers talents | rogues |
-| ui/hunter/apls/bm.apl.json, BM talents | Summon Hawk for Spirit Bond; weave slack 0 -> 0.5 s | 3 BM builds |
-| Elemental APLs, talents | downranked bolt line dropped; Mindfulness -> Improved Lightning Shield | 2 Elemental builds |
-| Enhancement Imp GW talents | talent string only (Enhancement APL unchanged: bolt at 5 Maelstrom stacks) | Imp GW |
-| tank/healer APLs (prot paladin, bear, Holy tank healer) | not DPS presets | - |
+| Shadowmeld no longer counts as stealth (client 71309 Stealth form; Blizzard hotfix 2026-11-10 for Ravage/Pounce) | d3a6d1874 | Shadowmeld->Ambush/Garrote/Ravage lines removed from feral (level60, level60_ff), rogue combat_daggers, mutilate, seal_fate_daggers, subtlety. Removal is correct: the lines are dead under the new rule. |
+| Set bonuses forced on/off, SetBonusKindOf (sim/core/item_sets.go, character.go) | b02ddefd1 | Plumbing for rotopt / effects files; no preset rotation reaches it. |
+| Seal Fate Swords/Daggers weapons back to Distracting Dagger / Glacial Blade | defc9b47b | Gear only; reqs regenerated, rotation unchanged. |
+| Protection paladin Balanced: Seal of Fury | f370c4102 | Tank (tank_rotations' scope). |
+| Bear max_threat dead Lacerate line | 9ae8506d7 | Tank. |
 
-Shared run (20k, seed 1): all 68 DPS presets within 1.1 of published. Baseline not refreshed (no sim change).
+## Moves (shared run vs published, 20k seed 1)
 
-## Spot checks of the re-tunes (ab.py screen: 8k it, 180 s, S0 1e6, B-A)
+| Build | Published | Master | Delta | Cause |
+|---|---|---|---|---|
+| rogue__subtlety (Night Elf) | 1026.3 | 1013.3 | -13.0 | Shadowmeld Ambush/Garrote gone |
+| druid__feral-cat-duty-ff (Night Elf) | 1040.0 | 1029.0 | -11.0 | Shadowmeld Ravage gone |
+| druid__feral-cat (Night Elf) | 1045.0 | 1035.1 | -9.9 | Shadowmeld Ravage gone |
+| others | | | within ±1.1 | noise / set-bonus effects files |
 
-| build (A at 180) | variant | B-A |
-|---|---|---|
-| Subtlety (1026.6) | drop Garrote-from-Vanish and Shadowmeld Garrote | -20.0 |
-| | Rupture 2+ / 4+ | -3.5 / -9.2 |
-| | SnD 3+ / 5+ | -4.0 / -10.0 |
-| | Thistle Tea at 0 / 15 / 20 / 25 / 30 (now 10) | -5.6 / +2.3 / **+2.4** / +2.2 / -4.3 |
-| SFD (950.7) | Eviscerate 4+ (now 3+) | -5.6 |
-| | Thistle Tea 0 / 10 / 30 (now 20) | -0.1 / +0.5 / -3.4 |
-| | Vanish -> Ambush back / Vanish -> Garrote | -3.2 / -1.7 |
-| Mutilate (957.0) | Eviscerate 3+ (now 4+) | -15.5 |
-| | Thistle Tea 0 / 20 / 30 (now 10) | -0.6 / -2.8 / -3.8 |
-| | Vanish -> Ambush back / Vanish -> Garrote | -2.2 / -1.7 |
-| BM (1025.0) | Summon Hawk only with no hawk out (now <2) | -20.2 |
-| Enhancement L60 (1037.9) | bolt at 4 Maelstrom stacks (now 5) | -18.8 |
+New baseline: `ref/rotations/baseline_d7ac19d_3000it_seed424242.tsv` (68 rows); vs the dcd34ff baseline the feral builds read -10, the rest of the moves are last round's re-tunes.
 
-The round's re-tunes hold; the one gain is Subtlety's Thistle Tea threshold, confirmed at 20k on two seed sets
-(pooled +1.66 / +2.06 / +2.15 at 120/180/300 s): **rotations-20261205-2** (low).
+## Re-checks
+
+- rotations-20261205-2 (Subtlety Thistle Tea 20): re-measured on d7ac19d after the Shadowmeld lines left.
+  `ab.py` 20k, 8 blocks, B-A 120/180/300: S0 1e6 -0.06/+0.23/+1.07; S0 2e8 -0.16/-0.10/+0.98;
+  pooled -0.11/+0.07/+1.03 (A at 180: 1013.0). Under the bar: withdrawn, moved to Resolved.
+- rotations-20261205-1 (stale 10455 lines): unchanged on master, still open.
+- rotations-20261204-1 (Robe of the Archmage press rule): sim/common/forever_armor_uses.go unchanged, still open.
+
+## Notes for others
+
+- Feral Cat and Subtlety are Night Elf presets whose race reason (Shadowmeld openers) is gone; whether
+  Night Elf is still their best race is a race-table / fairness question, not filed here.
 
 ## Optional (under the bar)
 
-- SFD Thistle Tea 10 instead of 20: +0.5 at 180 s (screen only).
-
-## Open findings checked
-
-- rotations-20261112-1 (poison swap): landed as proposed in 6ee82343b; resolved.
-- rotations-20261205-1 (10455 lines): corrected. Blackhand's Breadth (13965) has a Use under Forever (crit mark,
-  item_effects.go:3495), so the rogue re-tune's 13965 cast line is right. Still naming 10455: Combat Daggers/Swords,
-  feral (2), Enhancement (4), Sub Holy Undead. Swapping 10455 -> 13965 measured: Combat Daggers -0.11, feral 0.00,
-  Enhancement 0.00 (screen). Inert; kept low as a cleanup. Note: many other builds (hunter, mage, paladin, priest,
-  warlock) still wear 10455 and name it legitimately.
-- rotations-20261204-1 (Robe of the Archmage press rule): sim unchanged; still open.
+- Subtlety Thistle Tea at 20: +1.0 at 300 s only (pooled), flat at 120/180.
+- Earlier optional items in passes/rotations.md unchanged.
 
 ## Not done this pass
 
-- Baseline TSV not refreshed (no sim change; reqs moved for rogue/hunter/shaman, the shared run covers them).
-- Open items in passes/rotations.md (Windfury main-hand timing, Phase 0 trinket lines for all classes, Enhancement
-  imbue, paladin hasted GCD) untouched: the machine was loaded (load ~9 on 4 CPUs).
+- Open items in passes/rotations.md (Phase 0 trinkets, Windfury main-hand timing, warrior HS/Cleave re-search,
+  paladin hasted-GCD re-time, Enhancement imbue swap) were not triggered by this diff and remain open.

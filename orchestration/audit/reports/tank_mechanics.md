@@ -1,60 +1,40 @@
-# tank_mechanics pass 46 (2026-12-05, master 001cdfc3c)
+# tank_mechanics pass 47 (2026-12-06, master d7ac19d25)
 
-Why due: forced, after the class tuning round for Blizzard's "Class Tuning Incoming - December 4, 7" (t/2438971).
-Pass 45 (dcd34ff4c) already checked every tank line of that post against the sim; this pass covers what landed since:
-the bear and Protection paladin re-tunes (92cb8bcfe, 1756f280c) and the re-sims.
+Why due: master, 4 watched files changed since pass 46 (001cdfc3c). Result: quiet.
 
 ## Get current
 
 | Source | Result |
 |---|---|
 | Client build | 1.60.1.71309 (unchanged) |
-| Hotfixes thread t/2403040 | 17 posts, last 2026-12-05T02:13Z: nothing new since pass 45 |
-| Class tuning t/2438971 | post 1 still edited 2026-12-04T21:11Z; the only other blue post (537) is a Garrote typo fix, no tank reach |
-| Dev notes t/2360696 | unchanged |
+| Hotfixes thread t/2403040 | 17 posts, last 2026-12-05T02:13Z: nothing new since pass 46 |
+| Class tuning t/2438971 | post 1 still edited 2026-12-04T21:11Z; blue posts still only 1 and 537 (1437 posts) |
+| update_ledger.md | unchanged since pass 46 |
 
-## What changed for tanks (dcd34ff4c..001cdfc3c)
+## What changed for tanks (001cdfc3c..d7ac19d25)
 
-No tank code changed. Requests, APLs, presets and docs only:
+No tank engine or tank ability code changed.
 
-| Change | Mechanic it leans on | Verdict |
-|---|---|---|
-| Paladin Max threat and Balanced: Seal of Righteousness (20293) for Seal of Fury, Balanced = Max threat's request byte for byte | SoR / JoR rows, Righteous Fury's Holy factor | rows right (below); RF stacking is finding 20261205-2 |
-| Paladin Max survival: `05005-25300102413001531-5023` (Improved Seals 5, Divine Strength 5) | Improved Seals on Seal of Fury (TestImprovedSealsOnSealOfFury) | right, tested |
-| Paladin APLs and tankbench requests | primarySeal and seal ids agree in all three (Righteousness / Righteousness / Fury) | consistent |
-| TestForeverProtTankScore now reads Max survival's request | still scores Seal of Fury, Holy Shield, Judgement of Fury, Bulwark | fine; SoR scored runs covered only by the TestProtection goldens |
-| Bear Max threat: Primal Bite and Lacerate 0.1 s clear of main hand swings (wfGate=3), Lacerate under 14 s, no Barkskin | Windfury Totem's 100 ms cooldown (the same gate the cat and warrior presets use) | rests on the open Windfury ruling (TASKS.md); not new |
-| docs/tank_warrior.md Battleplate 5P note | Last Stand -60 s, not scored | right |
-
-## Seal of Righteousness against client 71309 (tier 1)
-
-| Row | Client | Sim (sor.go) | Verdict |
+| Commit | Change | Mechanic it leans on | Verdict |
 |---|---|---|---|
-| 20293 seal | 1786 + 47 a level, 200 mana, 30 s | 1786 / 47, 200, 30 s | right |
-| 25713 proc | Holy, DefenseType 2 (melee) | Holy, DefenseTypeMelee, crit-only roll, no Windfury Totem | right (no Windfury: pass 17 reading) |
-| 20286 Judgement | 170, variance 0.094 (162-178), coefficient 0.429, DefenseType 3 | 162-178, 0.429, rangedJudgement | right |
-| Threat | none stated | x1 x RF Holy 1.9 x all 1.8 | Holy 1.9 reaches it through the school (righteous_fury.go OnSpellRegistered) |
+| f370c4102 | Paladin Balanced: Seal of Righteousness (20293) for Seal of Fury (20423), primarySeal Fury, request and APL agree | Seal of Fury hit 20418, Judgement of Fury 20414, RF and Improved Seals (verified pass 4, re-checked pass 45 against the Dec 7 notes) | right (tier 1); tankbench run below shows both scoring |
+| 9ae8506d7 | Bear Max threat: the Lacerate keep-up line goes (same spell and gate as the filler) | none, rotation only (tank_rotations-20261205-3) | no mechanic |
+| d3a6d1874 | Shadowmeld no longer counts as stealth for Ravage (prowl.go Stealthed, ravage.go) | Blizzard hotfix 2026-11-10 "Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce" (tier 1 notes) | right; cat only, no bear or tank reach (Ravage needs the back and stealth; no tank preset casts it) |
 
-## Righteous Fury stacking (finding 20261205-2)
+## Checks run
 
-25780: #0 A_MOD_THREAT Holy 90, #4 A_MOD_THREAT all 33 (80 from Dec 7, notes). The sim multiplies (Holy 3.42); adding
-gives 2.7. Long open in verdicts.md, but the Dec 7 raise widened the gap from 12% to 27% and the presets now seal
-Righteousness, so most of their threat is Holy. tankbench -labeled, 3000 iterations, each request's own encounter:
-
-| Request | TPS mult -> add | SafeDPS | Score at its weight |
-|---|---|---|---|
-| paladin Max threat (= Balanced) | 2054 -> 1704 | 2242 -> 1861 | Balanced-weight 3490 -> 2730 |
-| paladin Max survival | 1573 -> 1314 | 1702 -> 1425 | 1267 -> 714 |
-| warrior Balanced (reference) | 2018 | 2142 | 3247 |
-| bear Balanced (reference) | 2502 | 2550 | 3716 |
+- `go test -tags=with_db ./sim/paladin/... ./sim/druid/...`: all pass.
+- `tankbench -actions tools/tankbench/req/paladin_protection_balanced.json` (3,000 iterations): runs clean.
+  Seal of Fury hit 20418 338.7 TPS (130 procs), Judgement of Fury 20414 293.9 TPS (25.8 casts), seal 20423 recast
+  6.5 a fight; TPS 1968, Balanced score 3402 ± 5, 0.0% deaths.
+- `tools/tankbench/req/druid_bear_max_threat.json` still parses; the line removed is the Lacerate keep-up only.
 
 ## Engine
 
-No engine file changed. Tests: `go test -tags=with_db ./sim/druid/tank ./sim/paladin/protection ./sim/warrior/tank_warrior
-./sim/shaman/warden` all ok.
+Untouched this window (attack.go, target, tank_sheet, tank_score, rage, threat, armor, raid_damage, health: no diff).
+Pass 46's engine verdicts stand.
 
-## Findings
+## Open findings
 
-- New: 20261205-2 (high, user ruling): Righteous Fury's two threat rows multiply with no source; adding them costs the
-  paladin 17% TPS and its place above the warrior.
-- The six other open findings are unchanged (no fix landed).
+Unchanged; 20261205-2 (Righteous Fury multiply vs add) remains open. It now also reaches Balanced's Seal of Fury
+threat, as it did Max survival's.

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T01:02:03Z",
- "pass": 95,
- "result": "quiet",
- "note": "Pass 95: master fb177b9. Requests regenerated, no list or gear set changed. phase0_check: only known close calls (<2 DPS) and tank/healer flags. List dps vs shared run 0.4 to 2.3% under (known fight difference). No findings open.",
+ "last_pass_at": "2026-12-06T12:00:00Z",
+ "pass": 96,
+ "result": "findings",
+ "note": "Pass 96: master d7ac19d. Check: only known <2 DPS close calls and tank/healer flags. Finding gear-20261206-1: 8 lists predate the Dec 4/5 class tuning.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T18:44:29Z"
+ "checked_at": "2026-12-06T01:07:17Z"
 }
