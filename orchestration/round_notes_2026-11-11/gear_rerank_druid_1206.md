@@ -1,0 +1,192 @@
+# Gear re-rank: Druid (2026-12-06)
+
+Brief: `briefs/gear_rerank_group_1206.md`. Specs: balance, feral, druid_restoration, druid_bear_balanced,
+druid_bear_max_survival, druid_bear_max_threat. Phase 0, item pool, scored shortlist, full search with 2 paired SE
+swaps, 20000-iteration confirms, set search and enchants. Branch `claude/gear-rerank-druid-1206`.
+
+## Commands and shas
+
+- Full runs: `ALLOW_UNLISTED=1 SPEC=<spec> tools/rotopt/bis_phase0.sh` on master c474660 merged (the enchant phase
+  cap fix; the first Balance run on 4d78e5e picked Power of the Scourge and stopped on unlisted enchants).
+  `ALLOW_UNLISTED=1` because pool phase 0 items and enchants are fair under the new rules; `phase0_check.py` lists
+  what is unlisted.
+- Ring re-rank after the Watchers ruling (master 7b1165f5): `RANK_ONLY=1 SLOTS=finger` on Balance and the three bears.
+- Weapon re-rank after the class_of fix (master bbac49e21, merged as 0fa2e1291): `RANK_ONLY=1 SLOTS=mainhand,offhand`
+  on Feral and the three bears.
+- Resto: full run on 0fa2e1291 (after both rulings and the class_of fix).
+- Recall: `SHORTLIST_CHECK=1 SPEC=<spec>`, no `REQUIRE` (no open auditor item names a druid pick).
+
+## Pool and guide changes
+
+- `guides/druid.json`: "Atalai Spaulders" is **Atal'ai Spaulders 10783** (the guide drops the apostrophe; its
+  Wowhead link is 10783). Sunken Temple Balcony Minibosses, phase 0 in the pool, any suffix. A guide spelling, not a
+  pool gap. The three entries now carry the id; `unresolved.json` has no druid entry left.
+- `phase0_content.json` includes (pool regenerated, +7 items):
+  - 744 Thunderbrew's Boot Flask, 1713 Ankh of Life: Resto guide alts with use effects, below the ilvl 50 floor;
+  - 17774 Mark of the Chosen: bear guide's first trinket;
+  - 226804 Feralheart Armor: the Feralheart set's (1667) bear chest, missed by the hand check, seen in game;
+  - 249396 Mystic Mushroom (Resto idol), 249441 Talons of Wrath (Balance idol), 274615 Heart of the Primeval
+    (Balance trinket).
+- `phase0_specs.json`: balance `shortlistN` 25 (Feralheart Wraps, the current wrist pick, needed N >= 25 by score).
+
+## Per spec
+
+| spec | recall picks (by score at N >=) | above a pick | shortlist options | full run | capped totals, final |
+|---|---|---|---|---|---|
+| Balance | 17/17 (25, Feralheart Wraps) | 0/0 | 556 (N 25) | 12m13 | spell hit 8.0% (below 16%) |
+| Feral | 16/16 (5) | 0/0 | 453 (N 20) | 47m01 | hit 5.0% (below 8%) |
+| Bear Balanced | 16/16 (5) | 1/1 | 542 | 28m48 | hit 7.0%, Defense 306 |
+| Bear Max survival | 16/16 (9) | 3/3 | 540 | 19m13 | hit 2.0%, Defense 321 |
+| Bear Max threat | 16/16 (3) | 0/0 | 499 | 23m52 | hit 8.5% (above 8%), Defense 306 |
+| Resto | RESTO_RECALL | | RESTO_SIZE | RESTO_TIME | RESTO_CAPS |
+
+Ring re-ranks took 22 to 160 s each, weapon re-ranks 108 to 128 s per bear and 268 s for Feral.
+Recall check times: Balance 32 s, Feral 96 s, bears about 100 s each, Resto 932 s. Resto's first check: 15/15 plus
+Medallion of the Dawn 22659, which is not in the pool (excluded).
+
+Recall again after the class_of fix (druid specs had got weapon values): Balance 17/17 (6), Feral 16/16 (3), Bear
+Balanced 16/16 (2), Max survival 16/16 (3), Max threat 16/16 (2), above a pick 0/0 everywhere. Balance's
+mainhand/offhand shortlists were the same; Feral's and the bears' main hand shortlists changed a lot, so their weapon
+slots were re-ranked: no pick and no score changed.
+
+## Slot changes
+
+List value is the list's own score (DPS for Balance and Feral, the tank score for the bears). Before is the list on
+4d78e5e (made on an older sim).
+
+| spec | list before -> after |
+|---|---|
+| Balance | 855.38 -> 888.48 |
+| Feral | 1053.06 -> 1064.60 |
+| Bear Balanced | 4058.83 -> 4048.84 |
+| Bear Max survival | 2038.66 -> 2628.11 |
+| Bear Max threat | 5658.79 -> 5290.14 |
+| Resto | RESTO_LIST |
+
+The bear lists before were scored on an older sim and wore The Watchers' signets. On the current sim at 30000
+iterations, old set -> new set: Balanced 3817.8 (3.8) -> 4009.7 (3.8), Max survival 2052.5 (6.4) -> 2575.4 (6.6),
+Max threat 5292.5 (2.4) -> 5263.5 (2.6) (both with the old rings on; Max threat loses only by the ring ruling).
+
+### Balance
+
+| slot | old | new |
+|---|---|---|
+| wrist | Feralheart Wraps (226775) | Dryad's Wrist Bindings (19595) |
+| waist | Adventurer's Belt of Magic (10259) | Feralheart Sash (226772) |
+| finger | Channeler's Ring (272406), Songstone of Ironforge (12543) | Rune Band of Wizardry (22339), Channeler's Ring (272406) |
+| mainhand | Grove Subjugator's Blade (287034) | Sageclaw (20070) |
+| offhand | Spirit of Aquementas (11904) | Therazane's Touch (19315) |
+| ranged | Idol of the Moon (23197) | Swarming Idol (272430) |
+
+### Feral
+
+| slot | old | new |
+|---|---|---|
+| back | Howler's Furs (272414) | Cape of the Black Baron (13340) |
+| wrist | Adventurer's Bracers of the Tiger (10256) | Forest Stalker's Bracers (19587) |
+| hands | Timbermaw Brawlers (19049) | Theramore Gloves (271948) |
+| finger | Protector's Band (19514), Cutthroat's Signet (272408) | Don Julio's Band (19325), Protector's Band (19514) |
+| trinket | Darkmoon Card: Maelstrom (19289), Blackhand's Breadth (13965) | Chained Essence of Eranikus (10455), Heart of Wyrmthalak (22321) |
+| mainhand | Crystal Spiked Maul (20696) | The Unstoppable Force (19323) |
+
+### Bear Balanced
+
+| slot | old | new |
+|---|---|---|
+| head | Defias Enforcer's Mask (287019) | Mask of the Unforgiven (13404) |
+| neck | Horn of Ve'han (275736) | Amulet of the Darkmoon (19491) |
+| shoulder | Truestrike Shoulders (12927) | Highlander's Leather Shoulders (20059) |
+| hands | Devilsaur Gauntlets (15063) | Theramore Gloves (271948) |
+| legs | Devilsaur Leggings (15062) | Sentinel's Leather Pants (22749) |
+| finger | Watcher's Signet of Vigilance (275980), Tracker's Signet of Vigilance (275975) | Don Julio's Band (19325), Cutthroat's Signet (272408) |
+| mainhand | Hammer of Thundering Hooves (280018) | The Unstoppable Force (19323) |
+| ranged | Idol of the Ursine Twins (279251) | Enraged Idol (272428) |
+| mainhand enchant | Enchant 2H Weapon - Strength | Enchant Weapon - Recovery |
+
+### Bear Max survival
+
+| slot | old | new |
+|---|---|---|
+| head | Feralheart Faceguard (226801) | Outlaw's Collar (279253) |
+| shoulder | Feralheart Pauldrons (226798) | Darkspear Pauldrons (272105) |
+| chest | Dawn Armor (252483) | Feralheart Armor (226804) |
+| wrist | Feralheart Wristguards (226796) | Blackmist Armguards (12966) |
+| waist | Feralheart Waistguard (226797) | Shifter's Belt (272396) |
+| legs | Feralheart Legguards (226799) | Outrider's Leather Pants (22740) |
+| finger | Watcher's Signet of Vigilance (275980), Tracker's Signet of Vigilance (275975) | Myrmidon's Signet (2246), Cutthroat's Signet (272408) |
+| trinket | Chained Essence of Eranikus (10455), Darkmoon Card: Heroism (19287) | Chained Essence of Eranikus (10455), Adaptive Combat Assistant (272437) |
+| mainhand | Unyielding Maul (18531) | The Unstoppable Force (19323) |
+| ranged | Idol of the Ursine Twins (279251) | Idol of Brutality (23198) |
+| hands enchant | Enchant Gloves - Greater Agility | Enchant Gloves - Superior Strength |
+| mainhand enchant | Enchant 2H Weapon - Agility | Enchant Weapon - Recovery |
+
+### Bear Max threat
+
+| slot | old | new |
+|---|---|---|
+| head | Defias Enforcer's Mask (287019) | Mask of the Unforgiven (13404) |
+| chest | Dawn Armor (252483) | Timbermaw Tunic (252484) |
+| wrist | Blackmist Armguards (12966) | Forest Stalker's Bracers (19587) |
+| finger | Watcher's Signet of Vigilance (275980), Tracker's Signet of Vigilance (275975) | Don Julio's Band (19325), Protector's Band (19514) |
+| mainhand | Hammer of Thundering Hooves (280018) | The Unstoppable Force (19323) |
+| mainhand enchant | Enchant 2H Weapon - Strength | Enchant Weapon - Recovery |
+
+## Requests and faction copies
+
+| request | list | request | note |
+|---|---|---|---|
+| `druid__balance` (verify 20000, seed 1) | 888.5 | 869.00 ± 0.29 | standing offset (was 18.6 before) |
+| `druid__feral-cat` | 1064.6 | 1053.39 ± 0.24 | standing offset (was 12.7 before) |
+| `tankbench druid_bear_balanced` | 4048.84 | matches the list at 1000 iterations | |
+| `tankbench druid_bear_max_survival` | 2628.11 | matches | |
+| `tankbench druid_bear_max_threat` | 5290.14 | matches | |
+RESTO_REQ
+
+Only `equipment` was replaced in the requests (Feral's rotation is hand-edited). The duty-ff and wrath variants of
+Balance and Feral wear the same sets.
+
+Faction copies (`RACE=Horde`):
+- Balance Horde 878.81: Mindfang 20214 for Sageclaw. Requests `races/druid__{balance,balance-wrath}.{Tauren,SkyborneWindshaper}.json`.
+- Feral Horde 1049.53: shoulder 272105, hands 272099, ring 19510. `races/druid__feral-cat.Tauren.json`.
+- Bear Balanced Horde 3882.81: Darkspear Pauldrons 272105, Raider Gloves 272099, Outrider's Leather Pants 22740.
+RESTO_COPY
+
+`race_gear.py --write` warned that `druid__balance.SkyborneWindshaper.json`'s rotation was simmed on the preset gear;
+not re-checked with rotopt.
+
+## Rulings and fixes, how each landed
+
+- Enchant phase cap (master c474660): every list is from runs after it.
+- Pool: all-resistance suffix items kept (9f0a6c9): no druid guide item was missing for that reason.
+- The Watchers' signets excluded (7b1165f5): the three bears and Balance wore them; their finger slots were re-ranked
+  (Bear Balanced Don Julio's Band + Cutthroat's Signet, Max survival Myrmidon's Signet + Cutthroat's Signet, Max
+  threat Don Julio's Band + Protector's Band, Balance Rune Band of Wizardry + Channeler's Ring; Balance 890.4 ->
+  888.5). Bear Balanced's idol was re-ranked after: Enraged Idol stays (30000 iterations: 4009.7 (3.8) against
+  Idol of Brutality 4006.0 (4.0); the auditor's 17.7 was noise). RESTO_WATCHERS
+- Skipped avail (The Blackrock Slicer 13285, Don Mauricio's Band 22433): only Resto wore one (22433). RESTO_SKIP
+- class_of (bbac49e21): see recall above; weapon slots re-ranked, nothing changed.
+- `phase0_check.py` at the end: PHASE0_CHECK
+
+## Guide items that missed
+
+Classified with a scratch script over `bis_guides.json` and the shortlists:
+- Other faction, profession crafts the spec can't wear without the profession, class-restricted (Hunter trinket,
+  Glimmering Mithril Insignia), polearms (druids can't use them), phase > 0, excluded by the user.
+- Below the ilvl 50 floor and not added (weak low-level gear): 873, 943 Warden Staff, 9533, 9534, 12470, 13089,
+  17721, 19590, 19597, 20099, 20117, 20429, 20439, 252523, 252533, 252538, 286428.
+- SoD-range ids not in the pool: 219345 Infernal Lasso, 220606 Idol of the Dream, 235044 Goo-Covered Demonic
+  Gauntlet. In Forever's client data but no source and never seen in game: doubtful, left out.
+- 237818, 237820, 237822 (ilvl 78 pants) are not in Forever's client data: guide error.
+- Grovekeeper 273884, 273892, 273893 are phase 1.
+- Added items reach the shortlists: Heart of the Primeval, Talons of Wrath (Balance), Mark of the Chosen, Feralheart
+  Armor (bears; Feralheart Armor is Max survival's chest). RESTO_GUIDE
+
+## Open
+
+- Request offsets: Balance request 869.0 against list 888.5, Feral 1053.4 against 1064.6, both beyond noise. The
+  offset was there before (18.6 and 12.7); it comes from the request's setup (uses counted on 90 s in the list).
+- Arathi Basin rewards are new picks and AB in Forever is unconfirmed (doubtful): Sageclaw 20070, Therazane's Touch
+  19315, Dryad's Wrist Bindings 19595, The Unstoppable Force 19323, Don Julio's Band 19325, Forest Stalker's Bracers
+  19587, Highlander's Leather Shoulders 20059 (the last one is also not in `phase0_content.json`).
+- Enchant Weapon - Recovery (1248760) is new on all three bear main hands.
+RESTO_OPEN
