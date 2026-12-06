@@ -1,0 +1,5439 @@
+{
+ "guides": [
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+   "title": "WoW Forever Retribution Paladin Pre-Raid BiS",
+   "author_or_site": "Timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (level 60) with Phase 1 preview",
+   "specs": [
+    "ret"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+   "title": "Holy Paladin Pre-Raid BiS, WoW Forever",
+   "author_or_site": "Timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (level 60) with Phase 1 preview",
+   "specs": [
+    "paladin_holy"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+   "title": "Protection Paladin Pre-Raid BiS, WoW Forever",
+   "author_or_site": "Timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (level 60) with Phase 1 preview",
+   "specs": [
+    "paladin_protection_balanced",
+    "paladin_protection_max_survival",
+    "paladin_protection_max_threat"
+   ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+   "title": "Retribution Paladin BiS: Pre-Raid (WoW Forever)",
+   "author_or_site": "RankedBoost",
+   "date": "2026-11-28",
+   "phase": "pre-raid (level 60) with Phase 1 preview",
+   "specs": [
+    "ret"
+   ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+   "title": "Holy Paladin BiS List, WoW Forever",
+   "author_or_site": "RankedBoost",
+   "date": "2026-11-28",
+   "phase": "pre-raid (level 60) with Phase 1 preview",
+   "specs": [
+    "paladin_holy"
+   ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+   "title": "Protection Paladin BiS (WoW Forever)",
+   "author_or_site": "RankedBoost",
+   "date": "2026-11-28",
+   "phase": "pre-raid (level 60) with Phase 1 preview",
+   "specs": [
+    "paladin_protection_balanced",
+    "paladin_protection_max_survival",
+    "paladin_protection_max_threat"
+   ]
+  }
+ ],
+ "specs": {
+  "ret": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 23125,
+     "alt_ids": [],
+     "name": "Chains of the Lich",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275737,
+     "alt_ids": [],
+     "name": "Hermit's Pauldron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16733,
+     "alt_ids": [],
+     "name": "Spaulders of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280045,
+     "alt_ids": [],
+     "name": "Regal Direhorn Drape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 22337,
+     "alt_ids": [],
+     "name": "Shroud of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 18734,
+     "alt_ids": [],
+     "name": "Pale Moon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18509,
+     "alt_ids": [],
+     "name": "Chromatic Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 13122,
+     "alt_ids": [],
+     "name": "Dark Phantom Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 4,
+     "note": "alt 4"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16726,
+     "alt_ids": [],
+     "name": "Lightforge Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 226970,
+     "alt_ids": [
+      22088
+     ],
+     "name": "Soulforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 16722,
+     "alt_ids": [],
+     "name": "Lightforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 4,
+     "note": "alt 4"
+    }
+   ],
+   "hands": [
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12632,
+     "alt_ids": [],
+     "name": "Storm Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 19057,
+     "alt_ids": [],
+     "name": "Gloves of the Dawn",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250551,
+     "alt_ids": [],
+     "name": "Officer's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18366,
+     "alt_ids": [],
+     "name": "Gordok's Handguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 252590,
+     "alt_ids": [],
+     "name": "Skirmisher's Mail Belt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19051,
+     "alt_ids": [],
+     "name": "Girdle of the Dawn",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16723,
+     "alt_ids": [],
+     "name": "Lightforge Belt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16736,
+     "alt_ids": [],
+     "name": "Belt of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 18529,
+     "alt_ids": [],
+     "name": "Elemental Plate Girdle",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250598,
+     "alt_ids": [],
+     "name": "Champion's Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 252606,
+     "alt_ids": [],
+     "name": "Pristine Scorpid Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250598,
+     "alt_ids": [],
+     "name": "Champion's Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 22240,
+     "alt_ids": [],
+     "name": "Greaves of Withering Despair",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275627,
+     "alt_ids": [],
+     "name": "Clutchlord's Stompers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 13070,
+     "alt_ids": [],
+     "name": "Sapphiron's Scale Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 275624,
+     "alt_ids": [],
+     "name": "Goregasher Stompers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 20512,
+     "alt_ids": [],
+     "name": "Sanctified Orb",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 280060,
+     "alt_ids": [],
+     "name": "Lucky Shovelnose Tuft",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 9,
+     "note": "alt 9"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 10,
+     "note": "alt 10"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19167,
+     "alt_ids": [],
+     "name": "Blackfury",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280056,
+     "alt_ids": [],
+     "name": "Flameslash Crescent",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/retribution",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Treant's Bane Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 2801,
+     "alt_ids": [],
+     "name": "Blade of Hanna",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Bonecrusher Mace",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Arcanite Reaper Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Stormcarver Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 12796,
+     "alt_ids": [],
+     "name": "Hammer of the Titans",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/retribution/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ]
+  },
+  "paladin_holy": {
+   "head": [
+    {
+     "id": 252561,
+     "alt_ids": [],
+     "name": "Living Crown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12633,
+     "alt_ids": [],
+     "name": "Whitesoul Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18490,
+     "alt_ids": [],
+     "name": "Insightful Hood",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12960,
+     "alt_ids": [],
+     "name": "Tribal War Feathers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 12633,
+     "alt_ids": [],
+     "name": "Whitesoul Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "neck": [
+    {
+     "id": 18723,
+     "alt_ids": [],
+     "name": "Animated Chain Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13960,
+     "alt_ids": [],
+     "name": "Heart of the Fiend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 13141,
+     "alt_ids": [],
+     "name": "Tooth of Gnarr",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 23125,
+     "alt_ids": [],
+     "name": "Chains of the Lich",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12625,
+     "alt_ids": [],
+     "name": "Dawnbringer Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279255,
+     "alt_ids": [],
+     "name": "Eternity Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280935,
+     "alt_ids": [
+      273914
+     ],
+     "name": "Justice Epaulets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250579,
+     "alt_ids": [],
+     "name": "Prefect's Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 12625,
+     "alt_ids": [],
+     "name": "Dawnbringer Shoulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280935,
+     "alt_ids": [
+      273914
+     ],
+     "name": "Justice Epaulets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "back": [
+    {
+     "id": 18510,
+     "alt_ids": [],
+     "name": "Hide of the Wild",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18389,
+     "alt_ids": [],
+     "name": "Cloak of the Cosmos",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 276072,
+     "alt_ids": [],
+     "name": "Soulwoven Drape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 275711,
+     "alt_ids": [],
+     "name": "Chimaera Wing Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18510,
+     "alt_ids": [],
+     "name": "Hide of the Wild",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18509,
+     "alt_ids": [],
+     "name": "Chromatic Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "chest": [
+    {
+     "id": 250601,
+     "alt_ids": [],
+     "name": "Breastplate of Salvation",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 15047,
+     "alt_ids": [],
+     "name": "Red Dragonscale Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280027,
+     "alt_ids": [],
+     "name": "Crownroar Chestplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 276399,
+     "alt_ids": [],
+     "name": "Plate of the Scarlet Bastion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250601,
+     "alt_ids": [],
+     "name": "Breastplate of Salvation",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16726,
+     "alt_ids": [],
+     "name": "Lightforge Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13969,
+     "alt_ids": [],
+     "name": "Loomguard Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18525,
+     "alt_ids": [],
+     "name": "Bracers of Prosperity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250584,
+     "alt_ids": [],
+     "name": "Prefect's Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 252573,
+     "alt_ids": [],
+     "name": "Mender's Mail Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 226970,
+     "alt_ids": [
+      22088
+     ],
+     "name": "Soulforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16722,
+     "alt_ids": [],
+     "name": "Lightforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16735,
+     "alt_ids": [],
+     "name": "Bracers of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "hands": [
+    {
+     "id": 18527,
+     "alt_ids": [],
+     "name": "Harmonious Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250554,
+     "alt_ids": [],
+     "name": "Prefect's Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 20296,
+     "alt_ids": [],
+     "name": "Green Dragonscale Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 18309,
+     "alt_ids": [],
+     "name": "Gloves of Restoration",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250554,
+     "alt_ids": [],
+     "name": "Prefect's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280931,
+     "alt_ids": [
+      273913
+     ],
+     "name": "Justice Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "waist": [
+    {
+     "id": 18391,
+     "alt_ids": [],
+     "name": "Eyestalk Cord",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279252,
+     "alt_ids": [],
+     "name": "Elderwild Waistcord",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 252591,
+     "alt_ids": [],
+     "name": "Mender's Mail Belt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250574,
+     "alt_ids": [],
+     "name": "Prefect's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250574,
+     "alt_ids": [],
+     "name": "Prefect's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16723,
+     "alt_ids": [],
+     "name": "Lightforge Belt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "legs": [
+    {
+     "id": 250600,
+     "alt_ids": [],
+     "name": "Martyr's Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12945,
+     "alt_ids": [],
+     "name": "Legplates of the Chromatic Defier",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280933,
+     "alt_ids": [
+      273912
+     ],
+     "name": "Justice Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250600,
+     "alt_ids": [],
+     "name": "Martyr's Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280933,
+     "alt_ids": [
+      273912
+     ],
+     "name": "Justice Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250598,
+     "alt_ids": [],
+     "name": "Champion's Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "feet": [
+    {
+     "id": 275621,
+     "alt_ids": [],
+     "name": "Broodwatcher's Treaders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280932,
+     "alt_ids": [
+      273915
+     ],
+     "name": "Justice Treads",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 252579,
+     "alt_ids": [],
+     "name": "Mender's Mail Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 252472,
+     "alt_ids": [],
+     "name": "Mender's Leather Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280932,
+     "alt_ids": [
+      273915
+     ],
+     "name": "Justice Treads",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "finger": [
+    {
+     "id": 16058,
+     "alt_ids": [],
+     "name": "Fordring's Seal",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18395,
+     "alt_ids": [],
+     "name": "Emerald Flame Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275738,
+     "alt_ids": [],
+     "name": "Jereman's Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22257,
+     "alt_ids": [],
+     "name": "Bloodclot Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 276073,
+     "alt_ids": [],
+     "name": "Band of the Damned",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 286428,
+     "alt_ids": [],
+     "name": "Band of Bossman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 275740,
+     "alt_ids": [],
+     "name": "Ring of Nature's Cycles",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 20505,
+     "alt_ids": [],
+     "name": "Chivalrous Signet",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 18022,
+     "alt_ids": [
+      16999
+     ],
+     "name": "Royal Seal of Alexis",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 9,
+     "note": "alt 9"
+    },
+    {
+     "id": 275983,
+     "alt_ids": [],
+     "name": "Warden's Signet of Resolve",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12543,
+     "alt_ids": [],
+     "name": "Songstone of Ironforge",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12545,
+     "alt_ids": [],
+     "name": "Eye of Orgrimmar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 4,
+     "note": "alt 4"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 20512,
+     "alt_ids": [],
+     "name": "Sanctified Orb",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 11819,
+     "alt_ids": [],
+     "name": "Second Wind",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 276744,
+     "alt_ids": [],
+     "name": "Zarla's Snack Pouch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 219345,
+     "alt_ids": [],
+     "name": "Infernal Lasso",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 270225,
+     "alt_ids": [],
+     "name": "Jewel of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 9,
+     "note": "alt 9"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22315,
+     "alt_ids": [],
+     "name": "Hammer of Revitalization",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 276404,
+     "alt_ids": [],
+     "name": "Masterwork Crimson Hammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 275698,
+     "alt_ids": [],
+     "name": "Yaely's Mending Tool",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Stormcarver Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250613,
+     "alt_ids": [],
+     "name": "Thorium Greatmace",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Treant's Bane Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 13036,
+     "alt_ids": [],
+     "name": "Assassination Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Dawn's Edge Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 7,
+     "note": "alt 7"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 14528,
+     "alt_ids": [],
+     "name": "Rattlecage Buckler",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 274290,
+     "alt_ids": [],
+     "name": "Painwalker Buckler",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 276754,
+     "alt_ids": [],
+     "name": "Sunderbark Vigil",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/holy",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 15805,
+     "alt_ids": [],
+     "name": "Penelope's Rose",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Sacred Protector Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/holy/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ]
+  },
+  "paladin_protection_balanced": {
+   "head": [
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 20551,
+     "alt_ids": [],
+     "name": "Darkrune Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "neck": [
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 11755,
+     "alt_ids": [],
+     "name": "Verek's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13091,
+     "alt_ids": [],
+     "name": "Medallion of Grand Marshal Morris",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 13166,
+     "alt_ids": [],
+     "name": "Slamshot Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16733,
+     "alt_ids": [],
+     "name": "Spaulders of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280935,
+     "alt_ids": [
+      273914
+     ],
+     "name": "Justice Epaulets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "back": [
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 276737,
+     "alt_ids": [],
+     "name": "Cloak of the Tidemistress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12967,
+     "alt_ids": [],
+     "name": "Bloodmoon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "chest": [
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 15413,
+     "alt_ids": [],
+     "name": "Ornate Adamantium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 16726,
+     "alt_ids": [],
+     "name": "Lightforge Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 20550,
+     "alt_ids": [],
+     "name": "Darkrune Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13951,
+     "alt_ids": [],
+     "name": "Vigorsteel Vambraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16735,
+     "alt_ids": [],
+     "name": "Bracers of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226970,
+     "alt_ids": [
+      22088
+     ],
+     "name": "Soulforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16722,
+     "alt_ids": [],
+     "name": "Lightforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "hands": [
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250553,
+     "alt_ids": [],
+     "name": "Warder's Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250553,
+     "alt_ids": [],
+     "name": "Warder's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250552,
+     "alt_ids": [],
+     "name": "Sentinel's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13072,
+     "alt_ids": [],
+     "name": "Stonegrip Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250573,
+     "alt_ids": [],
+     "name": "Warder's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250573,
+     "alt_ids": [],
+     "name": "Warder's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16736,
+     "alt_ids": [],
+     "name": "Belt of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 275626,
+     "alt_ids": [],
+     "name": "Clutchlord's Support",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 275623,
+     "alt_ids": [],
+     "name": "Goregasher Support",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 16723,
+     "alt_ids": [],
+     "name": "Lightforge Belt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250596,
+     "alt_ids": [],
+     "name": "Enriched Thorium Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12935,
+     "alt_ids": [],
+     "name": "Warmaster Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250596,
+     "alt_ids": [],
+     "name": "Enriched Thorium Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12619,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280927,
+     "alt_ids": [
+      273908
+     ],
+     "name": "Justice Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 280933,
+     "alt_ids": [
+      273912
+     ],
+     "name": "Justice Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 11927,
+     "alt_ids": [],
+     "name": "Legplates of the Eternal Guardian",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 16732,
+     "alt_ids": [],
+     "name": "Legplates of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ],
+   "feet": [
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13381,
+     "alt_ids": [],
+     "name": "Master Cannoneer Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280932,
+     "alt_ids": [
+      273915
+     ],
+     "name": "Justice Treads",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16725,
+     "alt_ids": [],
+     "name": "Lightforge Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 13070,
+     "alt_ids": [],
+     "name": "Sapphiron's Scale Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 276396,
+     "alt_ids": [],
+     "name": "Ezra's Seal of Authenticity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13373,
+     "alt_ids": [],
+     "name": "Band of Flesh",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 22331,
+     "alt_ids": [],
+     "name": "Band of the Steadfast Hero",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 260216,
+     "alt_ids": [],
+     "name": "Ouroboros Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 1490,
+     "alt_ids": [],
+     "name": "Guardian Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 277559,
+     "alt_ids": [],
+     "name": "Shen'dralar Relic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 4130,
+     "alt_ids": [],
+     "name": "Smotts' Compass",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 19024,
+     "alt_ids": [],
+     "name": "Arena Grand Master",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 20512,
+     "alt_ids": [],
+     "name": "Sanctified Orb",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 11811,
+     "alt_ids": [],
+     "name": "Smoking Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 18048,
+     "alt_ids": [],
+     "name": "Mastersmith's Hammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13006,
+     "alt_ids": [],
+     "name": "Mass of McGowan",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280063,
+     "alt_ids": [],
+     "name": "Bloodfur Bulwark",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22336,
+     "alt_ids": [],
+     "name": "Draconian Aegis of the Legion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Darrowshire Strongguard Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Sacred Protector Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Argent Defender Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18499,
+     "alt_ids": [],
+     "name": "Barrier Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Garrett Family Crest Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ]
+  },
+  "paladin_protection_max_survival": {
+   "head": [
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 20551,
+     "alt_ids": [],
+     "name": "Darkrune Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "neck": [
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 11755,
+     "alt_ids": [],
+     "name": "Verek's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13091,
+     "alt_ids": [],
+     "name": "Medallion of Grand Marshal Morris",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 13166,
+     "alt_ids": [],
+     "name": "Slamshot Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16733,
+     "alt_ids": [],
+     "name": "Spaulders of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280935,
+     "alt_ids": [
+      273914
+     ],
+     "name": "Justice Epaulets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "back": [
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 276737,
+     "alt_ids": [],
+     "name": "Cloak of the Tidemistress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12967,
+     "alt_ids": [],
+     "name": "Bloodmoon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "chest": [
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 15413,
+     "alt_ids": [],
+     "name": "Ornate Adamantium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 16726,
+     "alt_ids": [],
+     "name": "Lightforge Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 20550,
+     "alt_ids": [],
+     "name": "Darkrune Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13951,
+     "alt_ids": [],
+     "name": "Vigorsteel Vambraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16735,
+     "alt_ids": [],
+     "name": "Bracers of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226970,
+     "alt_ids": [
+      22088
+     ],
+     "name": "Soulforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16722,
+     "alt_ids": [],
+     "name": "Lightforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "hands": [
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250553,
+     "alt_ids": [],
+     "name": "Warder's Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250553,
+     "alt_ids": [],
+     "name": "Warder's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250552,
+     "alt_ids": [],
+     "name": "Sentinel's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13072,
+     "alt_ids": [],
+     "name": "Stonegrip Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250573,
+     "alt_ids": [],
+     "name": "Warder's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250573,
+     "alt_ids": [],
+     "name": "Warder's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16736,
+     "alt_ids": [],
+     "name": "Belt of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 275626,
+     "alt_ids": [],
+     "name": "Clutchlord's Support",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 275623,
+     "alt_ids": [],
+     "name": "Goregasher Support",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 16723,
+     "alt_ids": [],
+     "name": "Lightforge Belt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250596,
+     "alt_ids": [],
+     "name": "Enriched Thorium Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12935,
+     "alt_ids": [],
+     "name": "Warmaster Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250596,
+     "alt_ids": [],
+     "name": "Enriched Thorium Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12619,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280927,
+     "alt_ids": [
+      273908
+     ],
+     "name": "Justice Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 280933,
+     "alt_ids": [
+      273912
+     ],
+     "name": "Justice Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 11927,
+     "alt_ids": [],
+     "name": "Legplates of the Eternal Guardian",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 16732,
+     "alt_ids": [],
+     "name": "Legplates of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ],
+   "feet": [
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13381,
+     "alt_ids": [],
+     "name": "Master Cannoneer Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280932,
+     "alt_ids": [
+      273915
+     ],
+     "name": "Justice Treads",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16725,
+     "alt_ids": [],
+     "name": "Lightforge Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 13070,
+     "alt_ids": [],
+     "name": "Sapphiron's Scale Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 276396,
+     "alt_ids": [],
+     "name": "Ezra's Seal of Authenticity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13373,
+     "alt_ids": [],
+     "name": "Band of Flesh",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 22331,
+     "alt_ids": [],
+     "name": "Band of the Steadfast Hero",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 260216,
+     "alt_ids": [],
+     "name": "Ouroboros Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 1490,
+     "alt_ids": [],
+     "name": "Guardian Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 277559,
+     "alt_ids": [],
+     "name": "Shen'dralar Relic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 4130,
+     "alt_ids": [],
+     "name": "Smotts' Compass",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 19024,
+     "alt_ids": [],
+     "name": "Arena Grand Master",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 20512,
+     "alt_ids": [],
+     "name": "Sanctified Orb",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 11811,
+     "alt_ids": [],
+     "name": "Smoking Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 18048,
+     "alt_ids": [],
+     "name": "Mastersmith's Hammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13006,
+     "alt_ids": [],
+     "name": "Mass of McGowan",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280063,
+     "alt_ids": [],
+     "name": "Bloodfur Bulwark",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22336,
+     "alt_ids": [],
+     "name": "Draconian Aegis of the Legion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Darrowshire Strongguard Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Sacred Protector Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Argent Defender Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18499,
+     "alt_ids": [],
+     "name": "Barrier Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Garrett Family Crest Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ]
+  },
+  "paladin_protection_max_threat": {
+   "head": [
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250597,
+     "alt_ids": [],
+     "name": "Enriched Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 20551,
+     "alt_ids": [],
+     "name": "Darkrune Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "neck": [
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 11755,
+     "alt_ids": [],
+     "name": "Verek's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13091,
+     "alt_ids": [],
+     "name": "Medallion of Grand Marshal Morris",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 13166,
+     "alt_ids": [],
+     "name": "Slamshot Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280942,
+     "alt_ids": [
+      273918
+     ],
+     "name": "Justice Pauldrons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16733,
+     "alt_ids": [],
+     "name": "Spaulders of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280929,
+     "alt_ids": [
+      273910
+     ],
+     "name": "Justice Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280935,
+     "alt_ids": [
+      273914
+     ],
+     "name": "Justice Epaulets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "back": [
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 276737,
+     "alt_ids": [],
+     "name": "Cloak of the Tidemistress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12967,
+     "alt_ids": [],
+     "name": "Bloodmoon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "chest": [
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 15413,
+     "alt_ids": [],
+     "name": "Ornate Adamantium Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250595,
+     "alt_ids": [],
+     "name": "Enriched Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 16726,
+     "alt_ids": [],
+     "name": "Lightforge Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 20550,
+     "alt_ids": [],
+     "name": "Darkrune Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13951,
+     "alt_ids": [],
+     "name": "Vigorsteel Vambraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16735,
+     "alt_ids": [],
+     "name": "Bracers of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226970,
+     "alt_ids": [
+      22088
+     ],
+     "name": "Soulforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16722,
+     "alt_ids": [],
+     "name": "Lightforge Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    }
+   ],
+   "hands": [
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250553,
+     "alt_ids": [],
+     "name": "Warder's Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280938,
+     "alt_ids": [
+      273917
+     ],
+     "name": "Justice Handguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250553,
+     "alt_ids": [],
+     "name": "Warder's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250552,
+     "alt_ids": [],
+     "name": "Sentinel's Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13072,
+     "alt_ids": [],
+     "name": "Stonegrip Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 280925,
+     "alt_ids": [
+      273909
+     ],
+     "name": "Justice Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250573,
+     "alt_ids": [],
+     "name": "Warder's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 250573,
+     "alt_ids": [],
+     "name": "Warder's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 16736,
+     "alt_ids": [],
+     "name": "Belt of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 275626,
+     "alt_ids": [],
+     "name": "Clutchlord's Support",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 275623,
+     "alt_ids": [],
+     "name": "Goregasher Support",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 250575,
+     "alt_ids": [],
+     "name": "Justicar's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 16723,
+     "alt_ids": [],
+     "name": "Lightforge Belt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250596,
+     "alt_ids": [],
+     "name": "Enriched Thorium Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12935,
+     "alt_ids": [],
+     "name": "Warmaster Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280940,
+     "alt_ids": [
+      273916
+     ],
+     "name": "Justice Legguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 250596,
+     "alt_ids": [],
+     "name": "Enriched Thorium Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 12619,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280927,
+     "alt_ids": [
+      273908
+     ],
+     "name": "Justice Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 280933,
+     "alt_ids": [
+      273912
+     ],
+     "name": "Justice Legplates",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 11927,
+     "alt_ids": [],
+     "name": "Legplates of the Eternal Guardian",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 16732,
+     "alt_ids": [],
+     "name": "Legplates of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 8,
+     "note": "alt 8"
+    }
+   ],
+   "feet": [
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13381,
+     "alt_ids": [],
+     "name": "Master Cannoneer Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 280939,
+     "alt_ids": [
+      273919
+     ],
+     "name": "Justice Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279263,
+     "alt_ids": [],
+     "name": "Depleted Thorium Sabatons",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 280932,
+     "alt_ids": [
+      273915
+     ],
+     "name": "Justice Treads",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 280926,
+     "alt_ids": [
+      273911
+     ],
+     "name": "Justice Greaves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 16725,
+     "alt_ids": [],
+     "name": "Lightforge Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 13070,
+     "alt_ids": [],
+     "name": "Sapphiron's Scale Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 276396,
+     "alt_ids": [],
+     "name": "Ezra's Seal of Authenticity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 13373,
+     "alt_ids": [],
+     "name": "Band of Flesh",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 22331,
+     "alt_ids": [],
+     "name": "Band of the Steadfast Hero",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 260216,
+     "alt_ids": [],
+     "name": "Ouroboros Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 1490,
+     "alt_ids": [],
+     "name": "Guardian Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 277559,
+     "alt_ids": [],
+     "name": "Shen'dralar Relic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": 4130,
+     "alt_ids": [],
+     "name": "Smotts' Compass",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 6,
+     "note": "alt 6"
+    },
+    {
+     "id": 19024,
+     "alt_ids": [],
+     "name": "Arena Grand Master",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 7,
+     "note": "alt 7"
+    },
+    {
+     "id": 20512,
+     "alt_ids": [],
+     "name": "Sanctified Orb",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 8,
+     "note": "alt 8"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 11811,
+     "alt_ids": [],
+     "name": "Smoking Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 18048,
+     "alt_ids": [],
+     "name": "Mastersmith's Hammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 13006,
+     "alt_ids": [],
+     "name": "Mass of McGowan",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280063,
+     "alt_ids": [],
+     "name": "Bloodfur Bulwark",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": 22336,
+     "alt_ids": [],
+     "name": "Draconian Aegis of the Legion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/paladin/protection",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Darrowshire Strongguard Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 2,
+     "note": "alt 2"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Sacred Protector Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 3,
+     "note": "alt 3"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Argent Defender Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 4,
+     "note": "alt 4"
+    },
+    {
+     "id": 18499,
+     "alt_ids": [],
+     "name": "Barrier Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 5,
+     "note": "alt 5"
+    },
+    {
+     "id": null,
+     "alt_ids": [],
+     "name": "Garrett Family Crest Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/paladin/protection/",
+     "rank": 6,
+     "note": "alt 6"
+    }
+   ]
+  }
+ },
+ "none": {},
+ "rejected": [
+  {
+   "url": "https://www.icy-veins.com/wow-forever/retribution-paladin-melee-dps-pve-gear-best-in-slot",
+   "why": "Forever page but HTTP 403, could not read (search says level 60 data thin)"
+  },
+  {
+   "url": "https://www.icy-veins.com/wow-forever/holy-paladin-healer-pve-gear-best-in-slot",
+   "why": "Forever page but HTTP 403, could not read"
+  },
+  {
+   "url": "https://mobalytics.gg/wow-forever/bis-lists/retribution-paladin",
+   "why": "Forever page (updated 2026-12-03 per search) but HTTP 403; same for holy/protection"
+  },
+  {
+   "url": "https://www.method.gg/wow-forever/class-guides/holy-paladin/bis-gear-and-stats",
+   "why": "Forever but table empty/WIP, not fetched (method prot/ret pages not fetched)"
+  },
+  {
+   "url": "https://icy-veins.com/wow-classic/holy-paladin-healer-pre-raid-gear",
+   "why": "Classic Era, not Forever"
+  }
+ ]
+}

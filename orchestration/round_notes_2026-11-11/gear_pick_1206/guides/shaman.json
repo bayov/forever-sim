@@ -1,0 +1,5979 @@
+{
+ "guides": [
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+   "title": "WoW Forever Elemental Shaman Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (Alliance table; Phase 1 preview)",
+   "specs": [
+    "ele"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+   "title": "WoW Forever Enhancement Shaman Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "enh"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+   "title": "WoW Forever Restoration Shaman Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "shaman_restoration"
+   ]
+  },
+  {
+   "url": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+   "title": "WoW Forever Restoration Shaman BIS Gear, Pre-raid BIS & Stats Guide",
+   "author_or_site": "Method.gg",
+   "date": "2026-12-03",
+   "phase": "Pre-Raid BIS",
+   "specs": [
+    "shaman_restoration"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+   "title": "WoW Forever Elemental Shaman Pre-Raid BiS & Gear List",
+   "author_or_site": "ConquestCapped (Sibop)",
+   "date": "2026-12-01",
+   "phase": "pre-raid (BiS and Realistic sets)",
+   "specs": [
+    "ele"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+   "title": "WoW Forever Enhancement Shaman Pre-Raid BiS & Gear List",
+   "author_or_site": "ConquestCapped (Sibop)",
+   "date": "2026-12-01",
+   "phase": "pre-raid (BiS and Realistic sets)",
+   "specs": [
+    "enh"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+   "title": "WoW Forever Restoration Shaman Pre-Raid BiS & Gear List",
+   "author_or_site": "ConquestCapped (Sibop)",
+   "date": "2026-12-01",
+   "phase": "pre-raid (BiS and Realistic sets)",
+   "specs": [
+    "shaman_restoration"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+   "title": "WoW Forever Shaman Tank Guide: Talents, Gear & Rotation",
+   "author_or_site": "ConquestCapped (Sibop)",
+   "date": "2026-12-01",
+   "phase": "pre-raid tank set (no survival/threat split)",
+   "specs": [
+    "shaman_warden_balanced",
+    "shaman_warden_max_survival",
+    "shaman_warden_max_threat"
+   ]
+  },
+  {
+   "url": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+   "title": "Enhancement Shaman Pre-Raid BiS Gear",
+   "author_or_site": "ForeverWoW.gg",
+   "date": "2026-12-02",
+   "phase": "pre-raid (top 3 per slot, head-trinket only)",
+   "specs": [
+    "enh"
+   ]
+  }
+ ],
+ "specs": {
+  "ele": {
+   "head": [
+    {
+     "id": 252604,
+     "alt_ids": [],
+     "name": "Blue Dragonscale Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22407,
+     "alt_ids": [],
+     "name": "Helm of the New Moon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 17740,
+     "alt_ids": [],
+     "name": "Soothsayer's Headdress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227002,
+     "alt_ids": [
+      22097
+     ],
+     "name": "Coif of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252604,
+     "alt_ids": [],
+     "name": "Blue Dragonscale Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18727,
+     "alt_ids": [],
+     "name": "Crimson Felt Hat",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280072,
+     "alt_ids": [],
+     "name": "Cowl of Dark Ambition",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 23125,
+     "alt_ids": [],
+     "name": "Chains of the Lich",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 14558,
+     "alt_ids": [],
+     "name": "Lady Maye's Pendant",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18289,
+     "alt_ids": [],
+     "name": "Barbed Thorn Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 287035,
+     "alt_ids": [],
+     "name": "Demon Worshipper's Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12103,
+     "alt_ids": [],
+     "name": "Star of Mystaria",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280962,
+     "alt_ids": [
+      276540
+     ],
+     "name": "Spiritcaller Mantle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279903,
+     "alt_ids": [],
+     "name": "Diemetradon Scale Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 15067,
+     "alt_ids": [],
+     "name": "Ironfeather Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11842,
+     "alt_ids": [],
+     "name": "Lead Surveyor's Mantle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227003,
+     "alt_ids": [
+      22101
+     ],
+     "name": "Pauldrons of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18681,
+     "alt_ids": [],
+     "name": "Burial Shawl",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19050,
+     "alt_ids": [],
+     "name": "Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18494,
+     "alt_ids": [],
+     "name": "Denwatcher's Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13013,
+     "alt_ids": [],
+     "name": "Elder Wizard's Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "back": [
+    {
+     "id": 279270,
+     "alt_ids": [],
+     "name": "Cloak of Earth and Sky",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 15421,
+     "alt_ids": [],
+     "name": "Shroud of the Exile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11623,
+     "alt_ids": [],
+     "name": "Spritecaster Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18350,
+     "alt_ids": [],
+     "name": "Amplifying Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279270,
+     "alt_ids": [],
+     "name": "Cloak of Earth and Sky",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18350,
+     "alt_ids": [],
+     "name": "Amplifying Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280045,
+     "alt_ids": [],
+     "name": "Regal Direhorn Drape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "chest": [
+    {
+     "id": 22409,
+     "alt_ids": [],
+     "name": "Tunic of the Crescent Moon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18373,
+     "alt_ids": [],
+     "name": "Chestplate of Tranquility",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16666,
+     "alt_ids": [],
+     "name": "Vest of Elements",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 15066,
+     "alt_ids": [],
+     "name": "Ironfeather Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227004,
+     "alt_ids": [
+      22102
+     ],
+     "name": "Vest of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280057,
+     "alt_ids": [],
+     "name": "Robes of Dark Summons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18385,
+     "alt_ids": [],
+     "name": "Robe of Everlasting Night",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 16666,
+     "alt_ids": [],
+     "name": "Vest of Elements",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18373,
+     "alt_ids": [],
+     "name": "Chestplate of Tranquility",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13179,
+     "alt_ids": [],
+     "name": "Brazecore Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252571,
+     "alt_ids": [],
+     "name": "Skycaller's Mail Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252542,
+     "alt_ids": [],
+     "name": "Skycaller's Leather Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227001,
+     "alt_ids": [
+      22095
+     ],
+     "name": "Bindings of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19595,
+     "alt_ids": [
+      19596,
+      19597
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18497,
+     "alt_ids": [],
+     "name": "Sublime Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13969,
+     "alt_ids": [],
+     "name": "Loomguard Armbraces",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 287041,
+     "alt_ids": [],
+     "name": "Time-Forgotten Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "hands": [
+    {
+     "id": 20133,
+     "alt_ids": [],
+     "name": "Skyfury Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280958,
+     "alt_ids": [
+      276539
+     ],
+     "name": "Spiritcaller Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12632,
+     "alt_ids": [],
+     "name": "Storm Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13344,
+     "alt_ids": [],
+     "name": "Dracorian Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227006,
+     "alt_ids": [
+      22099
+     ],
+     "name": "Gauntlets of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12632,
+     "alt_ids": [],
+     "name": "Storm Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13344,
+     "alt_ids": [],
+     "name": "Dracorian Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280064,
+     "alt_ids": [],
+     "name": "Withering Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "waist": [
+    {
+     "id": 18721,
+     "alt_ids": [],
+     "name": "Barrage Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275741,
+     "alt_ids": [],
+     "name": "Ketharas' Linked Belt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18504,
+     "alt_ids": [],
+     "name": "Girdle of Insight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12606,
+     "alt_ids": [],
+     "name": "Crystallized Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227008,
+     "alt_ids": [
+      22098
+     ],
+     "name": "Cord of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18721,
+     "alt_ids": [],
+     "name": "Barrage Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 20163,
+     "alt_ids": [
+      20165,
+      20166,
+      20164
+     ],
+     "name": "Defiler's Cloth Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "legs": [
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252606,
+     "alt_ids": [],
+     "name": "Pristine Scorpid Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280960,
+     "alt_ids": [
+      276538
+     ],
+     "name": "Spiritcaller Kilt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11823,
+     "alt_ids": [],
+     "name": "Luminary Kilt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227005,
+     "alt_ids": [
+      22100
+     ],
+     "name": "Kilt of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13170,
+     "alt_ids": [],
+     "name": "Skyshroud Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 287029,
+     "alt_ids": [],
+     "name": "Nature Guardian's Legguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 11823,
+     "alt_ids": [],
+     "name": "Luminary Kilt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 280025,
+     "alt_ids": [],
+     "name": "Leggings of Curation",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280959,
+     "alt_ids": [
+      276541
+     ],
+     "name": "Spiritcaller Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22240,
+     "alt_ids": [],
+     "name": "Greaves of Withering Despair",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18322,
+     "alt_ids": [],
+     "name": "Waterspout Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275612,
+     "alt_ids": [],
+     "name": "Bileblister Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227007,
+     "alt_ids": [],
+     "name": "Slippers of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275612,
+     "alt_ids": [],
+     "name": "Bileblister Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18322,
+     "alt_ids": [],
+     "name": "Waterspout Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11822,
+     "alt_ids": [],
+     "name": "Omnicast Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12543,
+     "alt_ids": [],
+     "name": "Songstone of Ironforge",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275738,
+     "alt_ids": [],
+     "name": "Jereman's Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 276073,
+     "alt_ids": [],
+     "name": "Band of the Damned",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 12545,
+     "alt_ids": [],
+     "name": "Eye of Orgrimmar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 13392,
+     "alt_ids": [],
+     "name": "The Postmaster's Seal",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12545,
+     "alt_ids": [],
+     "name": "Eye of Orgrimmar",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13001,
+     "alt_ids": [],
+     "name": "Maiden's Circle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 276744,
+     "alt_ids": [],
+     "name": "Zarla's Snack Pouch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 219345,
+     "alt_ids": [],
+     "name": "Infernal Lasso",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 270225,
+     "alt_ids": [],
+     "name": "Jewel of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 10,
+     "note": "alt"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18465,
+     "alt_ids": [
+      18466,
+      18467,
+      18468,
+      18469,
+      18470,
+      18471,
+      18472,
+      18473
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 276744,
+     "alt_ids": [],
+     "name": "Zarla's Snack Pouch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18371,
+     "alt_ids": [],
+     "name": "Mindtap Talisman",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 9,
+     "note": "alt"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 18048,
+     "alt_ids": [],
+     "name": "Mastersmith's Hammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13964,
+     "alt_ids": [],
+     "name": "Witchblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18321,
+     "alt_ids": [],
+     "name": "Energetic Rod",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 17780,
+     "alt_ids": [],
+     "name": "Blade of Eternal Darkness",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13964,
+     "alt_ids": [],
+     "name": "Witchblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20214,
+     "alt_ids": [],
+     "name": "Mindfang",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18396,
+     "alt_ids": [],
+     "name": "Mind Carver",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18048,
+     "alt_ids": [],
+     "name": "Mastersmith's Hammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 287034,
+     "alt_ids": [],
+     "name": "Grove Subjugator's Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18321,
+     "alt_ids": [],
+     "name": "Energetic Rod",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 19101,
+     "alt_ids": [],
+     "name": "Whiteout Staff",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 22336,
+     "alt_ids": [],
+     "name": "Draconian Aegis of the Legion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18316,
+     "alt_ids": [],
+     "name": "Obsidian Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13205,
+     "alt_ids": [],
+     "name": "Rhombeard Protector",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/elemental",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22336,
+     "alt_ids": [],
+     "name": "Draconian Aegis of the Legion",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22253,
+     "alt_ids": [],
+     "name": "Tome of the Lost",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18316,
+     "alt_ids": [],
+     "name": "Obsidian Bauble",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13205,
+     "alt_ids": [],
+     "name": "Rhombeard Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 272433,
+     "alt_ids": [],
+     "name": "Burning Totem",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 228176,
+     "alt_ids": [],
+     "name": "Totem of Thunder",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 23199,
+     "alt_ids": [],
+     "name": "Totem of the Storm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 249398,
+     "alt_ids": [],
+     "name": "Polished Driftwood Icon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ]
+  },
+  "enh": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20134,
+     "alt_ids": [],
+     "name": "Skyfury Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252604,
+     "alt_ids": [],
+     "name": "Blue Dragonscale Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20134,
+     "alt_ids": [],
+     "name": "Skyfury Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 284086,
+     "alt_ids": [],
+     "name": "Scarlet Executioner's Guise",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 227021,
+     "alt_ids": [],
+     "name": "Face of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227021,
+     "alt_ids": [],
+     "name": "Face of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227002,
+     "alt_ids": [
+      22097
+     ],
+     "name": "Coif of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12103,
+     "alt_ids": [],
+     "name": "Star of Mystaria",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 14558,
+     "alt_ids": [],
+     "name": "Lady Maye's Pendant",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22659,
+     "alt_ids": [],
+     "name": "Medallion of the Dawn",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275737,
+     "alt_ids": [],
+     "name": "Hermit's Pauldron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 271956,
+     "alt_ids": [],
+     "name": "Theramore Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227019,
+     "alt_ids": [],
+     "name": "Spaulders of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 275737,
+     "alt_ids": [],
+     "name": "Hermit's Pauldron",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 20203,
+     "alt_ids": [],
+     "name": "Defiler's Mail Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 227019,
+     "alt_ids": [],
+     "name": "Spaulders of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20056,
+     "alt_ids": [],
+     "name": "Highlander's Mail Pauldrons",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20203,
+     "alt_ids": [],
+     "name": "Defiler's Mail Pauldrons",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22337,
+     "alt_ids": [],
+     "name": "Shroud of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18734,
+     "alt_ids": [],
+     "name": "Pale Moon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280062,
+     "alt_ids": [],
+     "name": "Cloak of the Fleshborer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18496,
+     "alt_ids": [],
+     "name": "Heliotrope Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18496,
+     "alt_ids": [],
+     "name": "Heliotrope Cloak",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 276739,
+     "alt_ids": [],
+     "name": "Cutthroat Chestguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227024,
+     "alt_ids": [],
+     "name": "Chain of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 15141,
+     "alt_ids": [],
+     "name": "Onyxia Scale Breastplate",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227024,
+     "alt_ids": [],
+     "name": "Chain of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227004,
+     "alt_ids": [
+      22102
+     ],
+     "name": "Vest of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279256,
+     "alt_ids": [],
+     "name": "Tranquil Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279256,
+     "alt_ids": [],
+     "name": "Tranquil Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227017,
+     "alt_ids": [],
+     "name": "Bands of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19582,
+     "alt_ids": [
+      19583,
+      19584
+     ],
+     "name": "Windtalker's Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19587,
+     "alt_ids": [
+      19589,
+      19590
+     ],
+     "name": "Forest Stalker's Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 19582,
+     "alt_ids": [
+      19583,
+      19584
+     ],
+     "name": "Windtalker's Wristguards",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19587,
+     "alt_ids": [
+      19589,
+      19590
+     ],
+     "name": "Forest Stalker's Bracers",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227017,
+     "alt_ids": [],
+     "name": "Bands of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "hands": [
+    {
+     "id": 20133,
+     "alt_ids": [],
+     "name": "Skyfury Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280958,
+     "alt_ids": [
+      276539
+     ],
+     "name": "Spiritcaller Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 14615,
+     "alt_ids": [],
+     "name": "Bloodmail Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227022,
+     "alt_ids": [],
+     "name": "Fists of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20133,
+     "alt_ids": [],
+     "name": "Skyfury Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18368,
+     "alt_ids": [],
+     "name": "Gordok's Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227022,
+     "alt_ids": [],
+     "name": "Fists of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 14615,
+     "alt_ids": [],
+     "name": "Bloodmail Gauntlets",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18504,
+     "alt_ids": [],
+     "name": "Girdle of Insight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22242,
+     "alt_ids": [],
+     "name": "Verek's Leash",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227018,
+     "alt_ids": [],
+     "name": "Girdle of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22232,
+     "alt_ids": [],
+     "name": "Marksman's Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13956,
+     "alt_ids": [],
+     "name": "Clutch of Andros",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 272410,
+     "alt_ids": [],
+     "name": "Windseeker's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227018,
+     "alt_ids": [],
+     "name": "Girdle of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272410,
+     "alt_ids": [],
+     "name": "Windseeker's Belt",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "legs": [
+    {
+     "id": 252606,
+     "alt_ids": [],
+     "name": "Pristine Scorpid Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280954,
+     "alt_ids": [
+      273932
+     ],
+     "name": "Spiritcaller Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 237819,
+     "alt_ids": [
+      22748
+     ],
+     "name": "Sentinel's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 237821,
+     "alt_ids": [
+      22741
+     ],
+     "name": "Outrider's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227020,
+     "alt_ids": [],
+     "name": "Legplates of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 15065,
+     "alt_ids": [],
+     "name": "Warbear Woolies",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 252606,
+     "alt_ids": [],
+     "name": "Pristine Scorpid Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 14612,
+     "alt_ids": [],
+     "name": "Bloodmail Legguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 237819,
+     "alt_ids": [
+      22748
+     ],
+     "name": "Sentinel's Chain Leggings",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 237821,
+     "alt_ids": [
+      22741
+     ],
+     "name": "Outrider's Lizardhide Pants",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 237817,
+     "alt_ids": [
+      22750
+     ],
+     "name": "Sentinel's Lizardhide Pants",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "feet": [
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22240,
+     "alt_ids": [],
+     "name": "Greaves of Withering Despair",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280953,
+     "alt_ids": [
+      273935
+     ],
+     "name": "Spiritcaller Treads",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275618,
+     "alt_ids": [],
+     "name": "Scalegut Treaders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 14616,
+     "alt_ids": [],
+     "name": "Bloodmail Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227023,
+     "alt_ids": [],
+     "name": "Treads of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22231,
+     "alt_ids": [],
+     "name": "Kayser's Boots of Precision",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 14616,
+     "alt_ids": [],
+     "name": "Bloodmail Boots",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227023,
+     "alt_ids": [],
+     "name": "Treads of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227039,
+     "alt_ids": [
+      22096
+     ],
+     "name": "Boots of the Five Thunders",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 22326,
+     "alt_ids": [],
+     "name": "Amalgam's Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 284716,
+     "alt_ids": [],
+     "name": "Band of the Better Half",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 13143,
+     "alt_ids": [],
+     "name": "Mark of the Dragon Lord",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280060,
+     "alt_ids": [],
+     "name": "Lucky Shovelnose Tuft",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 270225,
+     "alt_ids": [],
+     "name": "Jewel of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 10,
+     "note": "alt"
+    },
+    {
+     "id": 280065,
+     "alt_ids": [],
+     "name": "Behemoth Bones",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11815,
+     "alt_ids": [],
+     "name": "Hand of Justice",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 249470,
+     "alt_ids": [],
+     "name": "Molten Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 280071,
+     "alt_ids": [],
+     "name": "Flamebreak Talisman",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 19289,
+     "alt_ids": [],
+     "name": "Darkmoon Card: Maelstrom",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 272437,
+     "alt_ids": [],
+     "name": "Adaptive Combat Assistant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 10,
+     "note": "alt"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 11,
+     "note": "alt"
+    },
+    {
+     "id": 13209,
+     "alt_ids": [],
+     "name": "Seal of the Dawn",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 12,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 13,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 14,
+     "note": "alt"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 15,
+     "note": "alt"
+    },
+    {
+     "id": 10455,
+     "alt_ids": [],
+     "name": "Chained Essence of Eranikus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 16,
+     "note": "alt"
+    },
+    {
+     "id": 13171,
+     "alt_ids": [],
+     "name": "Smokey's Lighter",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 17,
+     "note": "alt"
+    },
+    {
+     "id": 18371,
+     "alt_ids": [],
+     "name": "Mindtap Talisman",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 18,
+     "note": "alt"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 19,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 20,
+     "note": "alt"
+    },
+    {
+     "id": 280060,
+     "alt_ids": [],
+     "name": "Lucky Shovelnose Tuft",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 21,
+     "note": "alt"
+    },
+    {
+     "id": 11815,
+     "alt_ids": [],
+     "name": "Hand of Justice",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272437,
+     "alt_ids": [],
+     "name": "Adaptive Combat Assistant",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://foreverwow.gg/shaman/enhancement/pre-raid/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280056,
+     "alt_ids": [],
+     "name": "Flameslash Crescent",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12784,
+     "alt_ids": [],
+     "name": "Arcanite Reaper",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 250617,
+     "alt_ids": [],
+     "name": "Stormcarver",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/enhancement",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280018,
+     "alt_ids": [],
+     "name": "Hammer of Thundering Hooves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19323,
+     "alt_ids": [],
+     "name": "The Unstoppable Force",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18538,
+     "alt_ids": [],
+     "name": "Treant's Bane",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280056,
+     "alt_ids": [],
+     "name": "Flameslash Crescent",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12784,
+     "alt_ids": [],
+     "name": "Arcanite Reaper",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18420,
+     "alt_ids": [],
+     "name": "Bonecrusher",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 12969,
+     "alt_ids": [],
+     "name": "Seeping Willow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 8,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 22395,
+     "alt_ids": [],
+     "name": "Totem of Rage",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272432,
+     "alt_ids": [],
+     "name": "Totem of the Maelstrom",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 23199,
+     "alt_ids": [],
+     "name": "Totem of the Storm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 249398,
+     "alt_ids": [],
+     "name": "Polished Driftwood Icon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272433,
+     "alt_ids": [],
+     "name": "Burning Totem",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ]
+  },
+  "shaman_restoration": {
+   "head": [
+    {
+     "id": 252561,
+     "alt_ids": [],
+     "name": "Living Crown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18490,
+     "alt_ids": [],
+     "name": "Insightful Hood",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12960,
+     "alt_ids": [],
+     "name": "Tribal War Feathers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 276434,
+     "alt_ids": [],
+     "name": "Black Guard Skullcap",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252561,
+     "alt_ids": [],
+     "name": "Living Crown",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227013,
+     "alt_ids": [],
+     "name": "Crown of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252561,
+     "alt_ids": [],
+     "name": "Living Crown",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 260212,
+     "alt_ids": [],
+     "name": "Bad Hat",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227013,
+     "alt_ids": [],
+     "name": "Crown of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "neck": [
+    {
+     "id": 18723,
+     "alt_ids": [],
+     "name": "Animated Chain Necklace",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13960,
+     "alt_ids": [],
+     "name": "Heart of the Fiend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13141,
+     "alt_ids": [],
+     "name": "Tooth of Gnarr",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 1443,
+     "alt_ids": [],
+     "name": "Jeweled Amulet of Cainwyn",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18317,
+     "alt_ids": [],
+     "name": "Tempest Talisman",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18723,
+     "alt_ids": [],
+     "name": "Animated Chain Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13141,
+     "alt_ids": [],
+     "name": "Tooth of Gnarr",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20685,
+     "alt_ids": [],
+     "name": "Wavefront Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 1443,
+     "alt_ids": [],
+     "name": "Jeweled Amulet of Cainwyn",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 279255,
+     "alt_ids": [],
+     "name": "Eternity Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280944,
+     "alt_ids": [
+      273938
+     ],
+     "name": "Spiritcaller Epaulets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 15061,
+     "alt_ids": [],
+     "name": "Living Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 14548,
+     "alt_ids": [],
+     "name": "Royal Cap Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227011,
+     "alt_ids": [],
+     "name": "Mantle of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227011,
+     "alt_ids": [],
+     "name": "Mantle of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 14139,
+     "alt_ids": [],
+     "name": "Mooncloth Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22234,
+     "alt_ids": [],
+     "name": "Mantle of Lost Hope",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 272958,
+     "alt_ids": [],
+     "name": "Darkspear Shoulderguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 19050,
+     "alt_ids": [],
+     "name": "Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "back": [
+    {
+     "id": 18510,
+     "alt_ids": [],
+     "name": "Hide of the Wild",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18389,
+     "alt_ids": [],
+     "name": "Cloak of the Cosmos",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 276072,
+     "alt_ids": [],
+     "name": "Soulwoven Drape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275711,
+     "alt_ids": [],
+     "name": "Chimaera Wing Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18510,
+     "alt_ids": [],
+     "name": "Hide of the Wild",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272413,
+     "alt_ids": [],
+     "name": "Drape of Recovery",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18510,
+     "alt_ids": [],
+     "name": "Hide of the Wild",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272413,
+     "alt_ids": [],
+     "name": "Drape of Recovery",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18389,
+     "alt_ids": [],
+     "name": "Cloak of the Cosmos",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279892,
+     "alt_ids": [],
+     "name": "Wisdom of Ursol",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "chest": [
+    {
+     "id": 15047,
+     "alt_ids": [],
+     "name": "Red Dragonscale Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 9469,
+     "alt_ids": [],
+     "name": "Gahz'rilla Scale Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22409,
+     "alt_ids": [],
+     "name": "Tunic of the Crescent Moon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18304,
+     "alt_ids": [],
+     "name": "Greenroot Mail",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227016,
+     "alt_ids": [],
+     "name": "Tunic of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227016,
+     "alt_ids": [],
+     "name": "Tunic of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13346,
+     "alt_ids": [],
+     "name": "Robes of the Exalted",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 15047,
+     "alt_ids": [],
+     "name": "Red Dragonscale Breastplate",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13969,
+     "alt_ids": [],
+     "name": "Loomguard Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18525,
+     "alt_ids": [],
+     "name": "Bracers of Prosperity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252573,
+     "alt_ids": [],
+     "name": "Mender's Mail Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252543,
+     "alt_ids": [],
+     "name": "Mender's Leather Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227009,
+     "alt_ids": [],
+     "name": "Bracers of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13969,
+     "alt_ids": [],
+     "name": "Loomguard Armbraces",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227009,
+     "alt_ids": [],
+     "name": "Bracers of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13969,
+     "alt_ids": [],
+     "name": "Loomguard Armbraces",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19595,
+     "alt_ids": [
+      19596,
+      19597
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "hands": [
+    {
+     "id": 18527,
+     "alt_ids": [],
+     "name": "Harmonious Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20296,
+     "alt_ids": [],
+     "name": "Green Dragonscale Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18309,
+     "alt_ids": [],
+     "name": "Gloves of Restoration",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252587,
+     "alt_ids": [],
+     "name": "Mender's Mail Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227014,
+     "alt_ids": [],
+     "name": "Grasp of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227014,
+     "alt_ids": [],
+     "name": "Grasp of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18527,
+     "alt_ids": [],
+     "name": "Harmonious Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272097,
+     "alt_ids": [
+      272098
+     ],
+     "name": "Raider Handwraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12554,
+     "alt_ids": [],
+     "name": "Hands of the Exalted Herald",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "waist": [
+    {
+     "id": 18391,
+     "alt_ids": [],
+     "name": "Eyestalk Cord",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279252,
+     "alt_ids": [],
+     "name": "Elderwild Waistcord",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252591,
+     "alt_ids": [],
+     "name": "Mender's Mail Belt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252477,
+     "alt_ids": [],
+     "name": "Mender's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227010,
+     "alt_ids": [],
+     "name": "Sash of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 14553,
+     "alt_ids": [],
+     "name": "Sash of Mercy",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18391,
+     "alt_ids": [],
+     "name": "Eyestalk Cord",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18327,
+     "alt_ids": [],
+     "name": "Whipvine Cord",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 227010,
+     "alt_ids": [],
+     "name": "Sash of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272402,
+     "alt_ids": [],
+     "name": "Prophet's Waistcord",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "legs": [
+    {
+     "id": 12945,
+     "alt_ids": [],
+     "name": "Legplates of the Chromatic Defier",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279254,
+     "alt_ids": [],
+     "name": "Elderwild Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280947,
+     "alt_ids": [
+      273936
+     ],
+     "name": "Spiritcaller Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12945,
+     "alt_ids": [],
+     "name": "Legplates of the Chromatic Defier",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18386,
+     "alt_ids": [],
+     "name": "Padre's Trousers",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 227012,
+     "alt_ids": [],
+     "name": "Leggings of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18386,
+     "alt_ids": [],
+     "name": "Padre's Trousers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280945,
+     "alt_ids": [
+      273939
+     ],
+     "name": "Spiritcaller Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275621,
+     "alt_ids": [],
+     "name": "Broodwatcher's Treaders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 252579,
+     "alt_ids": [],
+     "name": "Mender's Mail Sabatons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252472,
+     "alt_ids": [],
+     "name": "Mender's Leather Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 227015,
+     "alt_ids": [],
+     "name": "Greaves of the Five Thunders",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 227015,
+     "alt_ids": [],
+     "name": "Greaves of the Five Thunders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13954,
+     "alt_ids": [],
+     "name": "Verdant Footpads",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13282,
+     "alt_ids": [],
+     "name": "Ogreseer Tower Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18507,
+     "alt_ids": [],
+     "name": "Boots of the Full Moon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "finger": [
+    {
+     "id": 16058,
+     "alt_ids": [],
+     "name": "Fordring's Seal",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18395,
+     "alt_ids": [],
+     "name": "Emerald Flame Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 286428,
+     "alt_ids": [],
+     "name": "Band of Bossman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275740,
+     "alt_ids": [],
+     "name": "Ring of Nature's Cycles",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 22257,
+     "alt_ids": [],
+     "name": "Bloodclot Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 275738,
+     "alt_ids": [],
+     "name": "Jereman's Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 276073,
+     "alt_ids": [],
+     "name": "Band of the Damned",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 18022,
+     "alt_ids": [
+      16999
+     ],
+     "name": "Royal Seal of Alexis",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 22334,
+     "alt_ids": [],
+     "name": "Band of Mending",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16058,
+     "alt_ids": [],
+     "name": "Fordring's Seal",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16058,
+     "alt_ids": [],
+     "name": "Fordring's Seal",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22334,
+     "alt_ids": [],
+     "name": "Band of Mending",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13178,
+     "alt_ids": [],
+     "name": "Rosewine Circle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 272407,
+     "alt_ids": [],
+     "name": "Blessed Band of Light",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11819,
+     "alt_ids": [],
+     "name": "Second Wind",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 276744,
+     "alt_ids": [],
+     "name": "Zarla's Snack Pouch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 274641,
+     "alt_ids": [],
+     "name": "Theka's Last Breath",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 219345,
+     "alt_ids": [],
+     "name": "Infernal Lasso",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 10659,
+     "alt_ids": [],
+     "name": "Shard of the Splithooves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272439,
+     "alt_ids": [],
+     "name": "Serenity Field",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272439,
+     "alt_ids": [],
+     "name": "Serenity Field",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18465,
+     "alt_ids": [
+      18466,
+      18467,
+      18468,
+      18469,
+      18470,
+      18471,
+      18472,
+      18473
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11832,
+     "alt_ids": [],
+     "name": "Burst of Knowledge",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11819,
+     "alt_ids": [],
+     "name": "Second Wind",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 20503,
+     "alt_ids": [],
+     "name": "Enamored Water Spirit",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 272061,
+     "alt_ids": [
+      272059
+     ],
+     "name": "Darkspear Voodoo Seal",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22315,
+     "alt_ids": [],
+     "name": "Hammer of Revitalization",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 276404,
+     "alt_ids": [],
+     "name": "Masterwork Crimson Hammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18491,
+     "alt_ids": [],
+     "name": "Lorespinner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 17710,
+     "alt_ids": [],
+     "name": "Charstone Dirk",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13360,
+     "alt_ids": [],
+     "name": "Gift of the Elven Magi",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18717,
+     "alt_ids": [],
+     "name": "Hammer of the Grand Crusader",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13360,
+     "alt_ids": [],
+     "name": "Gift of the Elven Magi",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 17743,
+     "alt_ids": [],
+     "name": "Resurgence Rod",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22315,
+     "alt_ids": [],
+     "name": "Hammer of Revitalization",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 276404,
+     "alt_ids": [],
+     "name": "Masterwork Crimson Hammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 11923,
+     "alt_ids": [],
+     "name": "The Hammer of Grace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 280605,
+     "alt_ids": [],
+     "name": "Tidebringer's Claw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 7,
+     "note": "alt"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22319,
+     "alt_ids": [],
+     "name": "Tome of Divine Right",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18523,
+     "alt_ids": [],
+     "name": "Brightly Glowing Stone",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 15805,
+     "alt_ids": [],
+     "name": "Penelope's Rose",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/shaman/restoration",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 19312,
+     "alt_ids": [],
+     "name": "Lei of the Lifegiver",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 15805,
+     "alt_ids": [],
+     "name": "Penelope's Rose",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 15805,
+     "alt_ids": [],
+     "name": "Penelope's Rose",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19312,
+     "alt_ids": [],
+     "name": "Lei of the Lifegiver",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 276754,
+     "alt_ids": [],
+     "name": "Sunderbark Vigil",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 22345,
+     "alt_ids": [],
+     "name": "Totem of Tides",
+     "guide": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 23200,
+     "alt_ids": [],
+     "name": "Totem of Sustaining",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272431,
+     "alt_ids": [],
+     "name": "Tidal Totem",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 249398,
+     "alt_ids": [],
+     "name": "Polished Driftwood Icon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
+     "rank": 3,
+     "note": "alt"
+    }
+   ]
+  },
+  "shaman_warden_balanced": {
+   "head": [
+    {
+     "id": 2245,
+     "alt_ids": [],
+     "name": "Helm of Narv",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16677,
+     "alt_ids": [],
+     "name": "Beaststalker's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11729,
+     "alt_ids": [],
+     "name": "Savage Gladiator Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18421,
+     "alt_ids": [],
+     "name": "Backwood Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13177,
+     "alt_ids": [],
+     "name": "Talisman of Evasion",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11755,
+     "alt_ids": [],
+     "name": "Verek's Collar",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18381,
+     "alt_ids": [],
+     "name": "Evil Eye Pendant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20158,
+     "alt_ids": [],
+     "name": "Defiler's Chain Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18686,
+     "alt_ids": [],
+     "name": "Bone Golem Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 227947,
+     "alt_ids": [
+      22212
+     ],
+     "name": "Golem Fitted Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "back": [
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13397,
+     "alt_ids": [],
+     "name": "Stoneskin Gargoyle Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11930,
+     "alt_ids": [],
+     "name": "The Emperor's New Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "chest": [
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280084,
+     "alt_ids": [],
+     "name": "Furbolg Rib Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16674,
+     "alt_ids": [],
+     "name": "Beaststalker's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 1981,
+     "alt_ids": [],
+     "name": "Icemail Jerkin",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 16681,
+     "alt_ids": [],
+     "name": "Beaststalker's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11679,
+     "alt_ids": [],
+     "name": "Rubicund Armguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279256,
+     "alt_ids": [],
+     "name": "Tranquil Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "hands": [
+    {
+     "id": 279257,
+     "alt_ids": [],
+     "name": "Mourning Handguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22410,
+     "alt_ids": [],
+     "name": "Gauntlets of Deftness",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275616,
+     "alt_ids": [],
+     "name": "Scalegut Clenchers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "waist": [
+    {
+     "id": 280067,
+     "alt_ids": [],
+     "name": "Blackmaw Chain Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275617,
+     "alt_ids": [],
+     "name": "Scalegut Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19088,
+     "alt_ids": [],
+     "name": "Frostwolf Mail Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19092,
+     "alt_ids": [],
+     "name": "Stormpike Mail Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "legs": [
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 237819,
+     "alt_ids": [
+      22748
+     ],
+     "name": "Sentinel's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12903,
+     "alt_ids": [],
+     "name": "Legguards of the Chromatic Defier",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12964,
+     "alt_ids": [],
+     "name": "Tristam Legguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18524,
+     "alt_ids": [],
+     "name": "Leggings of Destruction",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 237817,
+     "alt_ids": [
+      22750
+     ],
+     "name": "Sentinel's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 237821,
+     "alt_ids": [
+      22741
+     ],
+     "name": "Outrider's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 7,
+     "note": "alt"
+    }
+   ],
+   "feet": [
+    {
+     "id": 20154,
+     "alt_ids": [
+      20155,
+      20156,
+      20157
+     ],
+     "name": "Defiler's Chain Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20050,
+     "alt_ids": [
+      20091,
+      20092,
+      20093
+     ],
+     "name": "Highlander's Chain Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13402,
+     "alt_ids": [],
+     "name": "Timmy's Galoshes",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11731,
+     "alt_ids": [],
+     "name": "Savage Gladiator Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13284,
+     "alt_ids": [],
+     "name": "Swiftdart Battleboots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 2246,
+     "alt_ids": [],
+     "name": "Myrmidon's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275980,
+     "alt_ids": [],
+     "name": "Watcher's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 275975,
+     "alt_ids": [],
+     "name": "Tracker's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 17909,
+     "alt_ids": [],
+     "name": "Frostwolf Insignia Rank 6",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 17904,
+     "alt_ids": [],
+     "name": "Stormpike Insignia Rank 6",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272440,
+     "alt_ids": [],
+     "name": "Defender's Grip Stabilizer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 10455,
+     "alt_ids": [],
+     "name": "Chained Essence of Eranikus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 6,
+     "note": "alt"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 12794,
+     "alt_ids": [],
+     "name": "Masterwork Stormhammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11684,
+     "alt_ids": [],
+     "name": "Ironfoe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 2243,
+     "alt_ids": [],
+     "name": "Hand of Edward the Odd",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12582,
+     "alt_ids": [],
+     "name": "Keris of Zul'Serak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 1168,
+     "alt_ids": [],
+     "name": "Skullflame Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 249398,
+     "alt_ids": [],
+     "name": "Polished Driftwood Icon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    }
+   ]
+  },
+  "shaman_warden_max_survival": {
+   "head": [
+    {
+     "id": 2245,
+     "alt_ids": [],
+     "name": "Helm of Narv",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16677,
+     "alt_ids": [],
+     "name": "Beaststalker's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11729,
+     "alt_ids": [],
+     "name": "Savage Gladiator Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18421,
+     "alt_ids": [],
+     "name": "Backwood Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13177,
+     "alt_ids": [],
+     "name": "Talisman of Evasion",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11755,
+     "alt_ids": [],
+     "name": "Verek's Collar",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18381,
+     "alt_ids": [],
+     "name": "Evil Eye Pendant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20158,
+     "alt_ids": [],
+     "name": "Defiler's Chain Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18686,
+     "alt_ids": [],
+     "name": "Bone Golem Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 227947,
+     "alt_ids": [
+      22212
+     ],
+     "name": "Golem Fitted Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "back": [
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13397,
+     "alt_ids": [],
+     "name": "Stoneskin Gargoyle Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11930,
+     "alt_ids": [],
+     "name": "The Emperor's New Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "chest": [
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280084,
+     "alt_ids": [],
+     "name": "Furbolg Rib Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16674,
+     "alt_ids": [],
+     "name": "Beaststalker's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 1981,
+     "alt_ids": [],
+     "name": "Icemail Jerkin",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 16681,
+     "alt_ids": [],
+     "name": "Beaststalker's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11679,
+     "alt_ids": [],
+     "name": "Rubicund Armguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279256,
+     "alt_ids": [],
+     "name": "Tranquil Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "hands": [
+    {
+     "id": 279257,
+     "alt_ids": [],
+     "name": "Mourning Handguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22410,
+     "alt_ids": [],
+     "name": "Gauntlets of Deftness",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275616,
+     "alt_ids": [],
+     "name": "Scalegut Clenchers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "waist": [
+    {
+     "id": 280067,
+     "alt_ids": [],
+     "name": "Blackmaw Chain Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275617,
+     "alt_ids": [],
+     "name": "Scalegut Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19088,
+     "alt_ids": [],
+     "name": "Frostwolf Mail Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19092,
+     "alt_ids": [],
+     "name": "Stormpike Mail Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "legs": [
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 237819,
+     "alt_ids": [
+      22748
+     ],
+     "name": "Sentinel's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12903,
+     "alt_ids": [],
+     "name": "Legguards of the Chromatic Defier",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12964,
+     "alt_ids": [],
+     "name": "Tristam Legguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18524,
+     "alt_ids": [],
+     "name": "Leggings of Destruction",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 237817,
+     "alt_ids": [
+      22750
+     ],
+     "name": "Sentinel's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 237821,
+     "alt_ids": [
+      22741
+     ],
+     "name": "Outrider's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 7,
+     "note": "alt"
+    }
+   ],
+   "feet": [
+    {
+     "id": 20154,
+     "alt_ids": [
+      20155,
+      20156,
+      20157
+     ],
+     "name": "Defiler's Chain Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20050,
+     "alt_ids": [
+      20091,
+      20092,
+      20093
+     ],
+     "name": "Highlander's Chain Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13402,
+     "alt_ids": [],
+     "name": "Timmy's Galoshes",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11731,
+     "alt_ids": [],
+     "name": "Savage Gladiator Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13284,
+     "alt_ids": [],
+     "name": "Swiftdart Battleboots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 2246,
+     "alt_ids": [],
+     "name": "Myrmidon's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275980,
+     "alt_ids": [],
+     "name": "Watcher's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 275975,
+     "alt_ids": [],
+     "name": "Tracker's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 17909,
+     "alt_ids": [],
+     "name": "Frostwolf Insignia Rank 6",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 17904,
+     "alt_ids": [],
+     "name": "Stormpike Insignia Rank 6",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272440,
+     "alt_ids": [],
+     "name": "Defender's Grip Stabilizer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 10455,
+     "alt_ids": [],
+     "name": "Chained Essence of Eranikus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 6,
+     "note": "alt"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 12794,
+     "alt_ids": [],
+     "name": "Masterwork Stormhammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11684,
+     "alt_ids": [],
+     "name": "Ironfoe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 2243,
+     "alt_ids": [],
+     "name": "Hand of Edward the Odd",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12582,
+     "alt_ids": [],
+     "name": "Keris of Zul'Serak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 1168,
+     "alt_ids": [],
+     "name": "Skullflame Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 249398,
+     "alt_ids": [],
+     "name": "Polished Driftwood Icon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    }
+   ]
+  },
+  "shaman_warden_max_threat": {
+   "head": [
+    {
+     "id": 2245,
+     "alt_ids": [],
+     "name": "Helm of Narv",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16677,
+     "alt_ids": [],
+     "name": "Beaststalker's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11729,
+     "alt_ids": [],
+     "name": "Savage Gladiator Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18421,
+     "alt_ids": [],
+     "name": "Backwood Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13177,
+     "alt_ids": [],
+     "name": "Talisman of Evasion",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11755,
+     "alt_ids": [],
+     "name": "Verek's Collar",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18381,
+     "alt_ids": [],
+     "name": "Evil Eye Pendant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20158,
+     "alt_ids": [],
+     "name": "Defiler's Chain Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18686,
+     "alt_ids": [],
+     "name": "Bone Golem Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 227947,
+     "alt_ids": [
+      22212
+     ],
+     "name": "Golem Fitted Pauldrons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "back": [
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13397,
+     "alt_ids": [],
+     "name": "Stoneskin Gargoyle Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11930,
+     "alt_ids": [],
+     "name": "The Emperor's New Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "chest": [
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280084,
+     "alt_ids": [],
+     "name": "Furbolg Rib Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16674,
+     "alt_ids": [],
+     "name": "Beaststalker's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 1981,
+     "alt_ids": [],
+     "name": "Icemail Jerkin",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 16681,
+     "alt_ids": [],
+     "name": "Beaststalker's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11679,
+     "alt_ids": [],
+     "name": "Rubicund Armguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279256,
+     "alt_ids": [],
+     "name": "Tranquil Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "hands": [
+    {
+     "id": 279257,
+     "alt_ids": [],
+     "name": "Mourning Handguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22410,
+     "alt_ids": [],
+     "name": "Gauntlets of Deftness",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275616,
+     "alt_ids": [],
+     "name": "Scalegut Clenchers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "waist": [
+    {
+     "id": 280067,
+     "alt_ids": [],
+     "name": "Blackmaw Chain Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275617,
+     "alt_ids": [],
+     "name": "Scalegut Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19088,
+     "alt_ids": [],
+     "name": "Frostwolf Mail Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19092,
+     "alt_ids": [],
+     "name": "Stormpike Mail Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "legs": [
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 237819,
+     "alt_ids": [
+      22748
+     ],
+     "name": "Sentinel's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12903,
+     "alt_ids": [],
+     "name": "Legguards of the Chromatic Defier",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12964,
+     "alt_ids": [],
+     "name": "Tristam Legguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18524,
+     "alt_ids": [],
+     "name": "Leggings of Destruction",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 237817,
+     "alt_ids": [
+      22750
+     ],
+     "name": "Sentinel's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 237821,
+     "alt_ids": [
+      22741
+     ],
+     "name": "Outrider's Lizardhide Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 7,
+     "note": "alt"
+    }
+   ],
+   "feet": [
+    {
+     "id": 20154,
+     "alt_ids": [
+      20155,
+      20156,
+      20157
+     ],
+     "name": "Defiler's Chain Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 20050,
+     "alt_ids": [
+      20091,
+      20092,
+      20093
+     ],
+     "name": "Highlander's Chain Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13402,
+     "alt_ids": [],
+     "name": "Timmy's Galoshes",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11731,
+     "alt_ids": [],
+     "name": "Savage Gladiator Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13284,
+     "alt_ids": [],
+     "name": "Swiftdart Battleboots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 2246,
+     "alt_ids": [],
+     "name": "Myrmidon's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275980,
+     "alt_ids": [],
+     "name": "Watcher's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 275975,
+     "alt_ids": [],
+     "name": "Tracker's Signet of Vigilance",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 17909,
+     "alt_ids": [],
+     "name": "Frostwolf Insignia Rank 6",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 17904,
+     "alt_ids": [],
+     "name": "Stormpike Insignia Rank 6",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272440,
+     "alt_ids": [],
+     "name": "Defender's Grip Stabilizer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 10455,
+     "alt_ids": [],
+     "name": "Chained Essence of Eranikus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 6,
+     "note": "alt"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 12794,
+     "alt_ids": [],
+     "name": "Masterwork Stormhammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 11684,
+     "alt_ids": [],
+     "name": "Ironfoe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 2243,
+     "alt_ids": [],
+     "name": "Hand of Edward the Odd",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12582,
+     "alt_ids": [],
+     "name": "Keris of Zul'Serak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 5,
+     "note": "alt"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 1168,
+     "alt_ids": [],
+     "name": "Skullflame Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 2,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 249398,
+     "alt_ids": [],
+     "name": "Polished Driftwood Icon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/",
+     "rank": 1,
+     "note": "BiS"
+    }
+   ]
+  }
+ },
+ "none": {},
+ "rejected": [
+  {
+   "url": "https://woweternity.com/forever/guides/bis/warden_shaman",
+   "why": "Lists Classic Vanilla Phase 1 MC/Onyxia items (Lionheart Helm, Band of Accuria) and a Nov 4 launch note, no Forever items; undated; not clearly Forever"
+  },
+  {
+   "url": "https://timesaver.gg/guides/wow-forever/shaman/tank",
+   "why": "Forever page, but has no gear list (talents only)"
+  }
+ ]
+}
