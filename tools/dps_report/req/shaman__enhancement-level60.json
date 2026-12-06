@@ -9,12 +9,12 @@
             "equipment":  {
               "items":  [
                 {
-                  "id":  252605,
+                  "id":  227021,
                   "enchant":  2543
                 },
                 {
                   "id":  22403,
-                  "enchant":  1249019
+                  "enchant":  1249057
                 },
                 {
                   "id":  227019
@@ -32,7 +32,7 @@
                   "enchant":  1220624
                 },
                 {
-                  "id":  227006,
+                  "id":  20133,
                   "enchant":  1248640
                 },
                 {
@@ -646,16 +646,6 @@
                   }
                 },
                 {
-                  "notes":  "Earth Shock otherwise.",
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  10414
-                      }
-                    }
-                  }
-                },
-                {
                   "notes":  "Lightning Bolt once Maelstrom Weapon has stacked enough to make it quick. Without the talent ignore the warning on this line.",
                   "action":  {
                     "condition":  {
@@ -678,6 +668,16 @@
                     "castSpell":  {
                       "spellId":  {
                         "spellId":  15208
+                      }
+                    }
+                  }
+                },
+                {
+                  "notes":  "Earth Shock otherwise.",
+                  "action":  {
+                    "castSpell":  {
+                      "spellId":  {
+                        "spellId":  10414
                       }
                     }
                   }
