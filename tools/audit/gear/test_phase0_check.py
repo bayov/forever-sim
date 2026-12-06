@@ -20,15 +20,6 @@ def write(path, data):
         json.dump(data, f)
 
 
-class GoldLine(unittest.TestCase):
-    def test_dps_row(self):
-        self.assertEqual(phase0_check.gold_line({'dir': 'x'}, 30, 3000), 30)
-
-    def test_bench_row(self):
-        # 3000g per 1% of a 3000 score is 100g per point
-        self.assertEqual(phase0_check.gold_line({'bench': 'tank', 'scoreRef': 3000}, 30, 3000), 100)
-
-
 class Noise(unittest.TestCase):
     def test_dps_row(self):
         self.assertEqual(phase0_check.noise_of({'dir': 'x'}, 1.0), 1.0)
@@ -39,31 +30,38 @@ class Noise(unittest.TestCase):
         self.assertAlmostEqual(phase0_check.noise_of({'bench': 'heal', 'scoreRef': 130}, 2.0), 3.9)
 
 
-class Run(unittest.TestCase):
-    """One DPS and one tank spec, each picking an item at 50g per unit of its list."""
+def pool_file(items, excluded=()):
+    """An item pool of rows {id: phase}, and the excluded ids."""
+    return {'items': [{'id': i, 'name': f'Item {i}', 'phase': p, 'phaseWhy': 'raid' if p else 'open'} for i, p in items.items()],
+            'excluded': [{'id': i, 'name': f'Item {i}', 'reason': 'not in Forever'} for i in excluded]}
 
-    def run_check(self, tank_gpd, dps_gpd, tank_list=True):
+
+class Run(unittest.TestCase):
+    """A DPS and a tank spec, each picking one head item, checked against the item pool."""
+
+    def run_check(self, picks, items, excluded=(), above=None, phase=None, tank_list=True):
         with tempfile.TemporaryDirectory() as d:
             specs = {'enh': {'dir': 'enh'},
                      'tank_a': {'dir': 'tank', 'bench': 'tank', 'scoreRef': 3000, 'reqFile': 'req/tank_a.json'}}
             write(f'{d}/tools/rotopt/phase0_specs.json', {'specs': specs})
-            write(f'{d}/tools/rotopt/phase0_content.json', {
-                '1': {'name': 'Tank Pick', 'goldPerDps': {'tank_a': tank_gpd}},
-                '2': {'name': 'Dps Pick', 'goldPerDps': {'enh': dps_gpd}}})
+            write(f'{d}/tools/rotopt/phase0_content.json', {str(i): {'name': f'Item {i}'} for i in list(items) + list(excluded)})
+            write(f'{d}/tools/rotopt/item_pool.json', pool_file(items, excluded))
             write(f'{d}/tools/rotopt/phase0_enchants.json', {})
-            for spec, iid in (('enh', 2), ('tank_a', 1)):
+            for spec, iid in picks.items():
                 if spec == 'tank_a' and not tank_list:
                     continue
                 dr = specs[spec]['dir']
-                write(f'{d}/ui/{dr}/bis/level60_phase0_{spec}.bis.json',
-                      {'slots': {'head': [{'id': iid, 'name': 'x', 'loss': 0, 'bis': True}]}})
+                rows = [{'id': iid, 'name': f'Item {iid}', 'loss': 0, 'bis': True}]
+                if above:
+                    rows.insert(0, {'id': above, 'name': f'Item {above}', 'loss': -5})
+                write(f'{d}/ui/{dr}/bis/level60_phase0_{spec}.bis.json', {'slots': {'head': rows}})
                 write(f'{d}/ui/{dr}/gear_sets/level60_phase0_{spec}.gear.json', {'items': [{'id': iid}]})
-            write(f'{d}/req/tank_a.json', {'raid': {'parties': [{'players': [{'equipment': {'items': [{'id': 1}]}}]}]}})
+            write(f'{d}/req/tank_a.json', {'raid': {'parties': [{'players': [{'equipment': {'items': [{'id': picks['tank_a']}]}}]}]}})
             cwd, argv = os.getcwd(), sys.argv
             out = io.StringIO()
             try:
                 os.chdir(d)
-                sys.argv = ['phase0_check.py']
+                sys.argv = ['phase0_check.py'] + (['--phase', str(phase)] if phase is not None else [])
                 with contextlib.redirect_stdout(out):
                     phase0_check.main()
             finally:
@@ -71,22 +69,32 @@ class Run(unittest.TestCase):
                 sys.argv = argv
             return [l for l in out.getvalue().splitlines() if l.startswith('!')]
 
-    def test_tank_under_its_line(self):
-        # 50g per point is over the 30g DPS line but under the tank's 100g line
-        self.assertEqual(self.run_check(50, 20), [])
+    def test_phase_0_picks(self):
+        self.assertEqual(self.run_check({'enh': 2, 'tank_a': 1}, {1: 0, 2: 0}), [])
 
-    def test_tank_over_its_line(self):
-        found = self.run_check(150, 20)
-        self.assertEqual(len(found), 1)
-        self.assertIn('per point of score, over the 100g line', found[0])
+    def test_later_phase_pick(self):
+        found = self.run_check({'enh': 2, 'tank_a': 1}, {1: 0, 2: 1})
+        self.assertEqual(found, ['! enh head: Item 2 (2) is phase 1 (raid), the lists are phase 0'])
 
-    def test_dps_line_unchanged(self):
-        found = self.run_check(50, 50)
-        self.assertEqual(len(found), 1)
-        self.assertIn('Dps Pick (2) costs 50g per DPS, over the 30g line', found[0])
+    def test_phase_1_lists(self):
+        self.assertEqual(self.run_check({'enh': 2, 'tank_a': 1}, {1: 0, 2: 1}, phase=1), [])
+
+    def test_excluded_pick(self):
+        found = self.run_check({'enh': 2, 'tank_a': 1}, {1: 0}, excluded=[2])
+        self.assertEqual(found, ['! enh head: Item 2 (2) is excluded from the pool: not in Forever'])
+
+    def test_no_budget_exemption(self):
+        # An item of the phase above the pick is a finding whatever it costs (no gold line, no infeasible, 2026-12-06)
+        found = self.run_check({'enh': 2, 'tank_a': 1}, {1: 0, 2: 0, 3: 0}, above=3)
+        self.assertEqual(found, ['! enh head: open Item 3 (3) sits 5.00 above the pick'])
+
+    def test_later_phase_above_the_pick(self):
+        # A later phase's item may sit above the pick on a list made before it went
+        self.assertEqual(self.run_check({'enh': 2, 'tank_a': 1}, {1: 0, 2: 0, 3: 1}, above=3), [])
 
     def test_missing_bench_list(self):
-        self.assertEqual(self.run_check(50, 20, tank_list=False), ['! tank_a: no list at ui/tank/bis/level60_phase0_tank_a.bis.json'])
+        found = self.run_check({'enh': 2, 'tank_a': 1}, {1: 0, 2: 0}, tank_list=False)
+        self.assertEqual(found, ['! tank_a: no list at ui/tank/bis/level60_phase0_tank_a.bis.json'])
 
 
 HEADER = '| Healer | HPS | Carry | Death floor |\n|---|---|---|---|\n'
@@ -124,6 +132,7 @@ class HealBench(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             write(f'{d}/tools/rotopt/phase0_specs.json', {'specs': {'holy': self.ROW}})
             write(f'{d}/tools/rotopt/phase0_content.json', {'1': {'name': 'Pick'}})
+            write(f'{d}/tools/rotopt/item_pool.json', pool_file({1: 0}))
             write(f'{d}/tools/rotopt/phase0_enchants.json', {})
             write(f'{d}/ui/heal/bis/level60_phase0_holy.bis.json',
                   {'dps': list_score, 'slots': {'head': [{'id': 1, 'name': 'x', 'loss': 0, 'bis': True}]}})

@@ -116,6 +116,19 @@ func main() {
 	}
 	levelingObjective = *objective
 
+	// The item pool needs no settings or sim (item_pool.go).
+	if *itemPoolWrite != "" {
+		content := *gearContent
+		if content == "" {
+			content = "tools/rotopt/phase0_content.json"
+		}
+		if err := writeItemPool(*itemPoolWrite, *dbPath, *itemLevelsPath, *foreverItemsPath, content); err != nil {
+			fmt.Fprintf(os.Stderr, "-item-pool-write: %v\n", err)
+			os.Exit(2)
+		}
+		return
+	}
+
 	log.SetOutput(io.Discard)
 	sim.RegisterAll()
 	if *revelationChance >= 0 {
@@ -371,6 +384,22 @@ func main() {
 			return out
 		}
 		exclude, include, noPick := ids(*gearExclude), ids(*gearInclude), ids(*gearNoPick)
+		// With an item pool, an item of a later phase or one the pool leaves out comes off the
+		// starting set like an excluded one.
+		if *gearPoolPath != "" {
+			var err error
+			if searchPool, err = readItemPool(*gearPoolPath); err != nil {
+				fmt.Fprintf(os.Stderr, "-gear-pool: %v\n", err)
+				os.Exit(2)
+			}
+			if equipment := setup.player().Equipment; equipment != nil {
+				for _, item := range equipment.Items {
+					if item != nil && item.Id != 0 && !poolOpen(item.Id, *gearPoolPhase) {
+						exclude = append(exclude, item.Id)
+					}
+				}
+			}
+		}
 		// An excluded item the player is wearing comes off first, or the search would
 		// keep it since nothing in the pool is compared against it. So does an item the
 		// search may not pick, like a pick of the list a RANK_ONLY run starts from.

@@ -64,7 +64,7 @@ python3 tools/audit/fairness/table.py $AUDIT_WORK/sweep.log \
 - **Movement against the baseline:** for every build that moved, attribute the change to a commit. An unexplained move, or a move in a class whose code didn't change, is a finding: it means a shared change leaked.
 - **Gear (Phase 0, standards 43):** the gear pass owns each list's legality. Here, check that the lists are comparable:
   - every spec's row in `tools/rotopt/phase0_specs.json` fights as its report build, and every DPS request wears its spec's Phase 0 set (`phase0_check.py` flags a request that doesn't);
-  - the same rules for every spec: one content check, one gold line, Exalted rewards ranked but not picked, unsure items in (standards 42), the faction check by the build's race;
+  - the same rules for every spec: one item pool at the same phase, no acquisition budget, unsure items in (standards 42), the faction check by the build's race;
   - no spec's search stopped short where another's didn't: an open item above a pick, a list on an older sim than the rest (`sim` in the list), a set bonus several pieces away never tried as a whole (the class's step 4 notes);
   - each list's `dps` against the report build's DPS in the sweep, within about 2 for builds that wear their spec's list with its talents;
   - unmodelled effects and hidden stats on picks or near-picks, which undervalue some specs: estimate the largest and name the specs;

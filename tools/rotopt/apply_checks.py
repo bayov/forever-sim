@@ -16,16 +16,17 @@ Nov 20").
 The rules read the notes as they are:
 
 - "<Faction> <Standing>" (a whole note part, like "Watchers Honored"): we've
-  reached that standing, so a doubtful or infeasible item is open.
+  reached that standing, so a doubtful item is open.
 - "Arathi Basin in Forever unconfirmed", "AV queue unconfirmed" and "no rep
   source found yet": we saw the battleground offered, queued or entered, or
-  the note's faction gained reputation. A doubtful item is open. An
-  infeasible one stays, since its Exalted grind is still too long.
+  the note's faction gained reputation. A doubtful item is open, whatever
+  standing it needs: Exalted counts as obtainable (user ruling 2026-12-06).
 - "Forever card drops unconfirmed": we got any Darkmoon card, so cards drop.
 - "Quest: <name>" first in the note: Forever has that quest, because we took
   it or turned it in.
 
-Items marked "out" never flip, since those are a call about the raids. The
+Items marked "out" (not in Forever) or with a later "phase" never flip, since
+those are a call about the game's content, not about what we've seen. The
 Reals we hold are only printed, since no item waits on them.
 """
 import argparse
@@ -104,7 +105,7 @@ def flips(content, checks):
     out = []
     for iid, item in content.items():
         avail = item.get('avail')
-        if avail not in ('doubtful', 'infeasible'):
+        if avail != 'doubtful':
             continue
         parts = [p.strip() for p in (item.get('note') or '').split('·')]
         found = None
@@ -116,7 +117,7 @@ def flips(content, checks):
                 day = got[1].get('d') or got[1].get('d0')
                 found = (f'{got[0]} {m.group(2)} reached ({day})', f'{m.group(2)} reached {short_date(day)}')
                 break
-        if not found and avail == 'doubtful':
+        if not found:
             rep_word = next((REP_PART.match(p).group(1) for p in parts if REP_PART.match(p)), None)
             rep = rep_word and faction(reps, rep_word)
             for p in parts:

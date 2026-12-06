@@ -51,8 +51,8 @@
 #
 # GEAR_ONLY=1 sims nothing either. It writes each spec's gear set (the table's gearOut, GEAR_OUT
 # to write it elsewhere) from the picks of its list (FROM, the list itself by default), with
-# their enchants, the way a full or RANK_ONLY run writes it after the list. A pick that is a
-# no-pick or "out" item now gives its place to the best entry that isn't (see picks below). SPEC
+# their enchants, the way a full or RANK_ONLY run writes it after the list. A pick the phase
+# doesn't have now gives its place to the best entry it has (see picks below). SPEC
 # is one spec or a comma separated list, every spec in the table by default:
 #
 #   GEAR_ONLY=1 SPEC=affliction tools/rotopt/bis_phase0.sh
@@ -70,17 +70,16 @@
 #
 # DRY_RUN=1 sims nothing. For each spec of SPEC (every spec in the table by default, or a comma
 # separated list) it writes what the search's pool would hold (-gear-pool-report) to
-# DRY_RUN_DIR (orchestration/round_notes_2026-11-11/phase0_pool by default): the pool's size,
-# the items with use or proc effects the sim doesn't model, the items whose stats Forever still
-# hides, and the items the content check doesn't list. That is the hand check's input before a
-# spec's first search.
+# DRY_RUN_DIR (orchestration/round_notes_2026-11-11/phase0_pool by default): the pool's size and
+# item IDs at PHASE, the items with use or proc effects the sim doesn't model, the items whose
+# stats Forever still hides, and the items the content check doesn't list. That is the hand
+# check's input before a spec's first search.
 #
 #   DRY_RUN=1 tools/rotopt/bis_phase0.sh
 #
 # It also lists what the faction check leaves out of each pool (below).
 #
-# Phase 0 is what Forever has before its raids open on 2026-12-09: dungeons, quests, crafting,
-# reputation, world drops and PvP reputation (tools/rotopt/phase0.go has the rules). The fight
+# Phase 0 is what Forever has now, before its raids open on 2026-12-09 (the item pool, below). The fight
 # is the spec's DPS Report build, for Enhancement the default one (tools/dps_report/req/shaman__enhancement-level60.json):
 # Orc, Engineering and Leatherworking, its rotation, enchants, buffs and consumes.
 #
@@ -113,72 +112,47 @@
 # until something beats it, so we start from a real pre-raid set instead: timesaver.gg's level
 # 60 Horde Enhancement list (data of 2026-11-06), with the report's enchants on it. Two of its
 # items aren't out before the raids (Tranquil Wristguards and Forest Defender's Axe), so we
-# start with Wildheart Bracers and Treant's Bane there. An excluded starting item can't survive
+# start with Wildheart Bracers and Treant's Bane there. A starting item the phase lacks can't survive
 # anyway, because rotopt takes it off before the search.
 #
-# What the search leaves out:
-#   - -gear-no-raids: raid and world boss drops, Onyxia's head rewards, legendaries and crafts
-#     that need a raid material.
-#   - -gear-phase 2: Classic phase 3 and later (Blackwing Lair, Zul'Gurub and Ahn'Qiraj era
-#     rewards, Dungeon Set 2). Dire Maul (phase 2) is open in Forever.
-#   - Classic patch 1.10's Dungeon Set 2 chain, which our item data puts in phase 1 or 2: what
-#     the bosses summoned with the Brazier of Beckoning and the Banner of Provocation drop
-#     (Sothos and Jarien, Lord Valthalak, Kormok, Isalien, Mor Grayhoof, Theldren). They are "out"
-#     in phase0_content.json. Forever turned the chain into Mokvar's Five Thunders upgrades
-#     (2026-11-17), so its steps without a summon are open, like Beads of Ogre Might from
-#     Falrin's Vendetta. The head and chest upgrades come at the end, after the Valthalak
-#     summons, so they are doubtful until we know the summons work.
-#   - -gear-min-ilvl 50: nothing under item level 50 competes at 60, and the random suffix rolls
-#     of those greens make the pool three times as big. An "include" item joins anyway, like
-#     Manual Crowd Pummeler (item level 34, its on-use haste is what counts).
-#   - Forever items with no source at item level 66 and up, likely Forever's raid loot:
-#     Leafre's Ring of Precise Spell Power (276765) and Band of the Better Half (284716).
-#     The Tracker's Signets (275972 to 275975) used to be on this list too, but their tooltips
-#     say "Requires The Watchers - Honored", the same reputation as the Warden's Signets
-#     (Exalted). So they're candidates now, doubtful because we know of no reputation source
-#     yet. The Warden's Signets need Exalted, so they're infeasible (below).
-#   - Every item tools/rotopt/phase0_content.json marks "out". That file is the hand check of
-#     what the game has open (2026-11-12): "out" means we know it isn't open before the raids
-#     (orchestration/standards.md item 42, an unsure item is "include" with a note), "doubtful"
-#     means we don't know of a way yet, and "infeasible" is below. Every other item it lists is open,
-#     and its note says what it takes. An item it doesn't list hasn't been checked: when a pick
-#     or one of a list's top 5 is one, the run prints them all and fails (below).
-#   - What only the other faction can get, by the build's race (2026-11-23, faction.go): an
-#     item our data gives a faction, one whose every source is one faction's reputation,
-#     quest or vendor (Theramore and Darkspear in the Barrens), and one the content check
-#     tags with a "faction" (Courier's Clasp, a Horde quest reward our data has no quest
-#     side for). It comes off the starting set too. phase0_enchants.json tags enchants the same
-#     way. The dry run lists what it leaves out (factionDropped).
+# The item pool and PHASE (user rulings 2026-12-06). The candidates are the rows of
+# tools/rotopt/item_pool.json whose phase is PHASE or earlier (0 by default), filtered by what the
+# build can use: slot, armor and weapon type, class, the professions it has and its faction
+# (-gear-pool, -gear-pool-phase, item_pool.go). The next phase adds items by raising PHASE, with no
+# rebuild:
 #
-# What it ranks but never picks: the items phase0_content.json marks "infeasible" (user,
-# 2026-11-20, -gear-no-pick). Those need Exalted reputation, which is a very long grind: the
-# Frostwolf rewards (The Unstoppable Force, Don Julio's Band), Warsong Gulch, the Defilers, the
-# Watchers (the Warden's Signets) and Timbermaw (the Stormcarver plans). The Darkspear Raiders'
-# gloves and shoulders need only Revered (the item data, 2026-11-24), so they're open.
-# The search never puts one in the set, so each slot's pick is the best item we can get. But
-# each slot's list still ranks them on that set, so a player who has the reputation sees where
-# the item goes. Each list is in order of loss, so one that beats the pick sits above it, with a
-# negative loss. Only the "bis" flag marks the picks (user, 2026-11-20).
-# An item that needs Exalted and also isn't known to be open yet (the Defilers' rewards) is
-# "infeasible", not "doubtful".
-# An item we already have is neither (user, 2026-12-02): on a list of the class that holds it,
-# it's open, so it can be a pick (owned_items.py, see nopick_of below).
+#   PHASE=1 SPEC=fury DRY_RUN=1 tools/rotopt/bis_phase0.sh
 #
-# What it lets in anyway: the items phase0_content.json marks "include", whatever -gear-phase
-# and -gear-no-raids say (-gear-include). Our item data takes its phases from Classic, where
-# these came out later, but Forever has them from the start:
-#   - The four Darkmoon cards (Heroism, Blue Dragon, Maelstrom and Twisting Nether) and the
-#     Faire's ticket rewards (Amulet and Orb of the Darkmoon). Forever has the Darkmoon Faire
-#     open, and the cards are the rewards of its decks.
-#   - Totem of Rage (Magmus in Blackrock Depths) and Totem of Sustaining (Scholomance). Classic
-#     added them in patch 1.10, but Wowhead's Forever data has them on those drops, and the game
-#     knows both items (forever_revealed_in_game.json).
-#   - The Arathi Basin rewards of the Defilers (Rutherford Twing in Hammerfall). Wowhead's
-#     Forever data sells them there, but we don't know yet that Arathi Basin is open, so they're
-#     doubtful.
-#   - Every other item the content check keeps (not "out") that our data puts after phase 2,
-#     such as the Silithus Cenarion Circle rewards. Their status shows on the list, so a
-#     doubtful one is marked rather than left out without a word.
+# The phases: 0 is Forever now (dungeons, quests, crafting, reputation at every standing, Exalted
+# too, PvP reputation, world drops, vendors and the auction house), 1 the raids opening 2026-12-09
+# (Barrow Deeps, Hyjal Summit, Onyxia's Lair, their quest rewards and the crafts of their
+# materials), 2 Molten Core (no date yet) and 3 later content (Blackwing Lair, Zul'Gurub,
+# Ahn'Qiraj, Naxxramas, the world bosses, Classic phase 3 and later; no date). The pool's
+# "excluded" list holds what Forever doesn't have at all, with the reason (the Scourge Invasion's
+# rewards, the Armaments of Battle quests, items the client lacks), and PvP rank gear, which stays
+# out as before. Every run writes the pool again first (rotopt -item-pool-write), from db.json and
+# the hand check, so it follows the data. docs/bis_lists.md (The item pool) has the rules.
+#
+# There is no acquisition budget (user ruling 2026-12-06): any item obtainable in the phase is
+# fair, whatever it costs in gold or reputation grind. No gold line, no "infeasible", and so no
+# exception for items we already hold.
+#
+# The hand check, tools/rotopt/phase0_content.json, keeps what our data can't say: a note per item
+# ("Drop: Zul'Farrak trash"), "doubtful" when we don't know a way to get it yet (it stays in, its
+# note says what is unsure, orchestration/standards.md item 42), "include" for an item our Classic
+# data puts after Classic phase 2 that Forever has now (the Darkmoon cards, Totem of Rage), a
+# "faction" for a reward our data gives no side, a "phase" for raid loot or later content our data
+# can't place (the Hyjal Summit tier sets, the Malleable Essence crafts), and "out" for what
+# Forever doesn't have. An item it doesn't list hasn't been checked: when a pick or one of a
+# list's top 5 is one, the run prints them all and fails (below).
+#
+# What the build can't get comes off the starting set too: an item of a later phase, one the pool
+# excludes, and one only the other faction can get (2026-11-23, faction.go: an item our data gives
+# a faction, one whose every source is one faction's reputation, quest or vendor, and one the hand
+# check tags with a "faction"). phase0_enchants.json tags enchants the same way. The dry run lists
+# what the faction check leaves out (factionDropped).
+#
+# Each list is in order of loss, and only the "bis" flag marks the picks (user, 2026-11-20).
 #
 # The pick is a two hander, so the main hand list has only two handers and the off hand list
 # is empty (-gear-rank-two-hand-only). We don't list a one hand setup next to it. That is the
@@ -199,8 +173,8 @@
 # vs Undead, Golden Banana in forest or grassland) are ranked again with it met, and an item that
 # makes the list only that way joins it (-gear-rank-conditions, docs/bis_lists.md).
 #
-# Each slot keeps its 25 best items. After the search we copy `avail` and `note` from
-# phase0_content.json onto every entry of the list, so a rerun keeps them.
+# Each slot keeps its 25 best items. After the search we copy each item's `avail` (doubtful) and
+# its note and doubt from the item pool onto its entry of the list, so a rerun keeps them.
 #
 # Then the unchecked items: every pick and every item in the top 5 of a slot's list that
 # phase0_content.json doesn't list, and every pick and top 5 enchant phase0_enchants.json
@@ -374,42 +348,15 @@ content=tools/rotopt/phase0_content.json
 enchants=tools/rotopt/phase0_enchants.json
 out="${OUT:-$def_out}"
 from="${FROM:-$def_out}"
-exclude="276765,284716,$(jq -r '[to_entries[] | select(.value.avail == "out") | .key] | join(",")' "$content")"
-include="$(jq -r '[to_entries[] | select(.value.include) | .key] | join(",")' "$content")"
-# The most gold an item may cost for each DPS it adds (user, 2026-11-22). An item over it is
-# infeasible like an Exalted reputation item: ranked, but never a pick. tools/rotopt/phase0_prices.py
-# writes each item's goldPerDps into the content check from our auction house scans, one number
-# per spec's list ({"mage_fire": 160}, since an item adds different DPS on each), and should run
-# again after a rerun moves the picks. nopick_of gives a spec's no-pick items.
-#
-# An item we already have is never a no-pick, and never infeasible or doubtful on the list (user,
-# 2026-12-02). Don Julio's Band needs Frostwolf Exalted, but the shaman wears it.
-# tools/rotopt/owned_items.py --write reads what each of our characters holds from BayovCore's
-# saved variables, and marks each item in the content check with the classes that hold it
-# ("owned": {"shaman": "2026-12-02"}). On a list of that class (class_of) the item is open, and
-# "owned Dec 2" joins its note.
-#
-# The class of a spec, as the content check's owned field has it ("shaman").
-class_of() {
-	jq -r '.raid.parties[0].players[0].class | ltrimstr("Class") | ascii_downcase' "$(req_file "$1")"
-}
-max_gpd="${MAX_GOLD_PER_DPS:-30}"
-# A tank or healer list's line is in its score (2026-11-25): 30g per DPS on a build near 1000 DPS
-# is about 3000g per 1% of DPS, so an item over MAX_GOLD_PER_PCT (3000) for each 1% of the spec's
-# score it adds is infeasible. 1% is of the table's scoreRef: a tank class's Balanced score on the
-# synthetic set for all three of its presets (Max survival scores can be near 0 or below), a
-# healer's damage carried on it. goldPerDps by spec then reads as gold per score unit.
-max_gold_per_pct="${MAX_GOLD_PER_PCT:-3000}"
-nopick_of() {
-	local max="$max_gpd"
-	if [ -n "$(field "$1" bench)" ]; then
-		max="$(jq -n --argjson g "$max_gold_per_pct" --argjson r "$(field "$1" scoreRef)" '$g * 100 / $r')"
-	fi
-	jq -r --arg s "$1" --arg cls "$(class_of "$1")" --argjson max "$max" '[to_entries[]
-		| select((.value.owned // {} | has($cls) | not) and (.value.avail == "infeasible"
-		or ((.value.goldPerDps | if type == "object" then .[$s] else null end) // 0) > $max)) | .key] | join(",")' "$content"
-}
-nopick="$(nopick_of "$(echo "$spec" | cut -d, -f1)")"
+# The item pool (see above). Every run writes it again first, so it follows db.json and the hand
+# check. exclude is what the phase doesn't have: the later phases' items and the excluded ones.
+# rotopt leaves them out of the search and takes them off the starting set (-gear-pool), and the
+# list's picks give their place up (picks below).
+pool=tools/rotopt/item_pool.json
+phase="${PHASE:-0}"
+go run --tags=with_db ./tools/rotopt -item-pool-write "$pool" -gear-content "$content"
+exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), .excluded[].id] | join(",")' "$pool")"
+pool_flags="-gear-pool $pool -gear-pool-phase $phase"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
 if [ -n "$DRY_RUN" ]; then
 	dry_dir="${DRY_RUN_DIR:-orchestration/round_notes_2026-11-11/phase0_pool}"
@@ -420,11 +367,10 @@ if [ -n "$DRY_RUN" ]; then
 		settings "$s" >"$tmp/$s.json"
 		# shellcheck disable=SC2046
 		"$tmp/rotopt" -apl "$tmp/$s.apl.json" -settings "$tmp/$s.json" -durs "$dur" \
-			-gear-search -gear-no-raids -gear-phase 2 -gear-min-ilvl 50 \
-			-gear-exclude "$exclude" -gear-include "$include" -gear-no-pick "$(nopick_of "$s")" \
+			-gear-search $pool_flags \
 			$(weapon_flags "$s") $(bench_flags "$s") -gear-pool-spec "$s" \
 			-gear-content "$content" -gear-pool-report "$dry_dir/$s.json" "$@" >/dev/null
-		jq -r '"\(.spec): \(.items) items, \(.unmodelled | length) unmodelled, \(.hiddenStats | length) hidden stats, \(.unlisted) unlisted, \(.factionDropped | length) left out as \(if .faction == "Horde" then "Alliance" else "Horde" end) only"' "$dry_dir/$s.json"
+		jq -r --arg phase "$phase" '"\(.spec): \(.items) items at phase \($phase), \(.unmodelled | length) unmodelled, \(.hiddenStats | length) hidden stats, \(.unlisted) unlisted, \(.factionDropped | length) left out as \(if .faction == "Horde" then "Alliance" else "Horde" end) only"' "$dry_dir/$s.json"
 	done
 	exit 0
 fi
@@ -432,18 +378,14 @@ fi
 # The list's picks, with their suffix and enchant, in the order of the equipment list, as a jq
 # expression on $list[0]. An empty slot (the off hand next to a two hander) has no pick.
 #
-# A pick that is a no-pick item now ($nopick, say one that crossed the gold line since the list was
-# made) gives its place to the best entry of its list that isn't one, and isn't the slot's other
+# A pick the phase doesn't have now ($gone: $exclude, a later phase's item or an excluded one)
+# gives its place to the best entry of its list that the phase has, and isn't the slot's other
 # pick for rings and trinkets. It keeps the pick's enchant when it has none of its own. rotopt
-# takes a no-pick item off the starting set, so without this a RANK_ONLY run started with the
-# slot empty. On 2026-11-22 Treant's Bane went over the line and the run started at 563 DPS with
-# no weapon.
-#
-# A pick that is "out" now ($exclude) gives its place the same way, since rotopt takes an excluded
-# item off the starting set too. On 2026-11-26 the Armaments of Battle rewards went out (the
-# Argent Dawn quests aren't in Forever), and Talisman of Ascendance was a pick on six lists.
+# takes such an item off the starting set, so without this a RANK_ONLY run started with the slot
+# empty: on 2026-11-26 the Armaments of Battle rewards went out (the Argent Dawn quests aren't in
+# Forever), and Talisman of Ascendance was a pick on six lists.
 picks='$list[0].slots as $s
-	| ($nopick | split(",") | map(select(. != "") | tonumber)) as $np
+	| ($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| def start($k): [$s[$k][]? | select(.bis)] as $p
 		| reduce ($p[] | select(.id as $i | $np | index($i))) as $gone ([$p[] | select(.id as $i | $np | index($i) | not)];
 			[.[].id] as $have
@@ -465,7 +407,7 @@ if [ -n "$GEAR_ONLY" ]; then
 		fi
 		f="${FROM:-$(list_path "$s")}"
 		mkdir -p "$(dirname "$g")"
-		jq -n --slurpfile list "$f" --arg nopick "$nopick,$exclude" "$picks"' | {items: .}' >"$g"
+		jq -n --slurpfile list "$f" --arg gone "$exclude" "$picks"' | {items: .}' >"$g"
 		echo "wrote $g from $f"
 	done
 	exit 0
@@ -496,7 +438,7 @@ if [ -n "$RANK_ONLY" ]; then
 		echo "Rebuild it in full, or set MIX_DURS=1 to rerun on it anyway." >&2
 		exit 1
 	fi
-	jq --slurpfile list "$from" --arg nopick "$nopick,$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+	jq --slurpfile list "$from" --arg gone "$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 		"$tmp/enh.json" >"$tmp/picks.json"
 	mv "$tmp/picks.json" "$tmp/enh.json"
 	rank_only=-gear-rank-only
@@ -539,8 +481,8 @@ if [ -n "$bench" ]; then
 fi
 # shellcheck disable=SC2046,SC2086
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
-	-gear-search -gear-no-raids -gear-phase 2 -gear-min-ilvl 50 \
-	-gear-exclude "$exclude" -gear-include "$include" -gear-no-pick "$nopick" -gear-content "$content" \
+	-gear-search $pool_flags \
+	-gear-exclude "$exclude" -gear-content "$content" \
 	-gear-rank-name "Phase 0" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
@@ -561,39 +503,27 @@ if [ -n "$EFFECTS_ONLY" ]; then
 	exit 0
 fi
 
-# The content check's status on every entry. An item over the gold line is infeasible, and
-# its note says what a DPS (a tank or healer: a score unit) costs on it. An item the spec's class
-# holds has no avail, and its note says since when we have it.
+# The pool's status on every entry: avail "doubtful" when we don't know a way to get it yet, and
+# its note and doubt (item_pool.json).
 #
-# An "out" item never joins the pool, but a SLOTS run copies the other lists from FROM as they
-# were, so an item that went out since stays on them. We drop it there. A pick that went out
-# stays and we warn, since its slot needs a ranking of its own (name it in SLOTS).
-spec1="$(echo "$spec" | cut -d, -f1)"
-jq --slurpfile content "$content" '.slots |= map_values(map(select(.bis or $content[0][.id | tostring].avail != "out")))' \
-	"$out" >"$tmp/list.json"
+# An item the phase lacks never joins the search, but a SLOTS run copies the other lists from
+# FROM as they were, so an item that went out since stays on them. We drop it there. A pick that
+# went out stays and we warn, since its slot needs a ranking of its own (name it in SLOTS).
+jq --arg gone "$exclude" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
+	| .slots |= map_values(map(select(.bis or (.id as $i | $np | index($i) | not))))' "$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
-out_picks="$(jq -r --slurpfile content "$content" '.slots | to_entries[] | .key as $slot | .value[]
-	| select(.bis and $content[0][.id | tostring].avail == "out") | "\(.id) \(.name) (\($slot))"' "$out")"
+out_picks="$(jq -r --arg gone "$exclude" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
+	| .slots | to_entries[] | .key as $slot | .value[]
+	| select(.bis and (.id as $i | $np | index($i))) | "\(.id) \(.name) (\($slot))"' "$out")"
 if [ -n "$out_picks" ]; then
-	echo "Picks that are out now, so rank their slots again (SLOTS):" >&2
+	echo "Picks phase $phase doesn't have now, so rank their slots again (SLOTS):" >&2
 	echo "$out_picks" >&2
 fi
-list_max="$max_gpd"
-unit="DPS"
-if [ -n "$bench" ]; then
-	list_max="$(jq -n --argjson g "$max_gold_per_pct" --argjson r "$(field "$spec1" scoreRef)" '$g * 100 / $r')"
-	unit="point of score"
-fi
-jq --slurpfile content "$content" --argjson max "$list_max" --arg spec "$spec1" --arg unit "$unit" \
-	--arg cls "$(class_of "$spec1")" '.slots |= map_values(map(
-	. as $e | ($content[0][$e.id | tostring] // {}) as $c
-	| ($c.goldPerDps | if type == "object" then .[$spec] else null end) as $gpd
-	| (($gpd // 0) > $max) as $costly
-	| (($c.owned // {})[$cls]) as $owned
-	| ([$c.note // empty] + (if $gpd then ["\($gpd | round)g per \($unit)"] else [] end)
-		+ (if $owned then ["owned \($owned | strptime("%Y-%m-%d") | strftime("%b %-d"))"] else [] end)
-		| join(" · ")) as $note
-	| del($e.avail) + (if $owned then {} elif $c.avail then {avail: $c.avail} elif $costly then {avail: "infeasible"} else {} end)
+jq --slurpfile pool "$pool" '([$pool[0].items[] | {key: (.id | tostring), value: .}] | from_entries) as $rows
+	| .slots |= map_values(map(
+	. as $e | ($rows[$e.id | tostring] // {}) as $r
+	| ([$r.note // empty, $r.doubt // empty] | join(" · ")) as $note
+	| del($e.avail, $e.note) + (if $r.avail then {avail: $r.avail} else {} end)
 		+ (if $note != "" then {note: $note} else {} end)))' \
 	"$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
@@ -622,5 +552,5 @@ fi
 gear_out="${GEAR_OUT:-$(field "$spec" gearOut)}"
 gear_out="${gear_out:-none}"
 if [ -z "$OUT" ] && [ "$gear_out" != none ]; then
-	jq -n --slurpfile list "$out" --arg nopick "$nopick,$exclude" "$picks"' | {items: .}' >"$gear_out"
+	jq -n --slurpfile list "$out" --arg gone "$exclude" "$picks"' | {items: .}' >"$gear_out"
 fi

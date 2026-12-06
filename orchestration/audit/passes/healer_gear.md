@@ -15,9 +15,8 @@ per spec, their gear sets (`gearOut`), the requests that wear them (`tools/healb
 - **Score:** the healer report's damage carried (healbench carry), the mean over the seven bosses in each of the
   spec's roles (`healRoles`), the roles weighed alike. The raid role sims the raid request (`raidReqFile`) under the
   list. Not DPS.
-- **Gold line:** `MAX_GOLD_PER_PCT`, 3000g for each 1% of the spec's damage carried (the row's `scoreRef`) an item
-  adds. Only a price made for the spec's own list counts (`goldPerDps` by spec, `phase0_prices.py`).
-  `phase0_check.py`'s `goldPerDps` line is the DPS one: read its gold flags on a healer row against this line instead.
+- **No acquisition budget** (user ruling 2026-12-06, standards 43): any item the phase has is fair, Exalted rewards
+  and costly items included. There is no gold line (`MAX_GOLD_PER_PCT` is gone) and no item ranked but never picked.
 - **Uses:** they count inside the boss fights (no 90s use fight).
 
 ## The pass

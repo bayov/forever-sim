@@ -48,9 +48,9 @@ type gearOption struct {
 	// uses it to drop the weaker rolls of a suffix (bestRolls).
 	suffixStats []float64
 	// noPick marks an item the search never picks, but the BiS list still ranks
-	// (-gear-no-pick). The Phase 0 list uses it for the items that need Exalted reputation:
-	// a player reading down a slot's list sees where they'd rank, but the set doesn't count
-	// on a grind that long.
+	// (-gear-no-pick): a player reading down a slot's list sees where it would rank, but the set
+	// doesn't count on it. The Phase 0 lists used it for Exalted rewards and the gold line until
+	// those budgets went (user ruling 2026-12-06), so bis_phase0.sh no longer passes any.
 	noPick bool
 }
 
@@ -354,7 +354,14 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		// whatever its phase says (the Darkmoon cards are phase 3 in our data, but Forever
 		// has the Darkmoon Faire from the start).
 		included := contains(include, item.Id)
-		if maxPhase > 0 && item.Phase > maxPhase && !included {
+		// With an item pool (-gear-pool, item_pool.go) the pool says what is open: its items at
+		// -gear-pool-phase or earlier. The pool already holds what the phase, raid, item level,
+		// Season of Discovery and PvP rank rules below decide, so they are skipped.
+		pooled := searchPool != nil
+		if pooled && !poolOpen(item.Id, *gearPoolPhase) {
+			continue
+		}
+		if !pooled && maxPhase > 0 && item.Phase > maxPhase && !included {
 			continue
 		}
 		// Forever's new items know no raid tier, so the item level is what keeps a
@@ -364,14 +371,14 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		}
 		// An included item joins whatever its item level, like Manual Crowd Pummeler (item level 34),
 		// whose on-use haste keeps it in the running at 60.
-		if item.Ilvl < minIlvl && !included {
+		if !pooled && item.Ilvl < minIlvl && !included {
 			continue
 		}
 		// The client carries Season of Discovery's items, with sources, but Forever does
 		// not use them (the item level 98 Scarlet Enclave sets came up in a level 60 search).
 		// An included one is in Forever after all (Meilosh trades the Timbermaw upgrades,
 		// Ferocity of the Timbermaw and the rest, seen on Wowhead's Forever vendor page).
-		if isSodItem(item.Id) && !included {
+		if !pooled && isSodItem(item.Id) && !included {
 			continue
 		}
 		// The synthetic Phase 1 items are not in the game. They join only when we ask for them.
@@ -381,7 +388,7 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		if contains(exclude, item.Id) {
 			continue
 		}
-		if noRaids && raidOnly(item) && !included {
+		if !pooled && noRaids && raidOnly(item) && !included {
 			continue
 		}
 		// A few items have no level of their own (Olmann Sewar, the engineering goggles),
@@ -393,7 +400,7 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		// PvP rank gear is a separate grind, it stays out of the pool. Forever's own rank
 		// sets ("Premier High Warlord's Blade", "Warlord's Linked Armor") are not in the wago
 		// export and have no source on wowhead, so their rank title gives them away.
-		if pvpRank[item.Id] || item.Id >= foreverFirstItemID && foreverPvpRankName.MatchString(item.Name) {
+		if !pooled && (pvpRank[item.Id] || item.Id >= foreverFirstItemID && foreverPvpRankName.MatchString(item.Name)) {
 			continue
 		}
 		if len(item.ClassAllowlist) > 0 && !contains(item.ClassAllowlist, class) {

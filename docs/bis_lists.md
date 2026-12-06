@@ -92,45 +92,48 @@ items and the `-gear-include` items. A weapon slot also keeps the best N of each
 (one hander, two hander, shield, held in off hand) by the weights and by weapon DPS. The run
 prints the weights and each slot's count before and after.
 
-### Items we rank but never pick
+## The item pool
 
-`-gear-no-pick` takes item IDs the search never picks, but every list still ranks. The Phase 0
-list uses it for the items that need Exalted reputation (`avail` `infeasible` in
-`phase0_content.json`, user 2026-11-20), like The Unstoppable Force from Frostwolf. That grind
-is very long, so the set doesn't count on it, and each slot's pick is the best item we can get.
+`tools/rotopt/item_pool.json` is every item a level 60 search may consider, one row a line, and
+the one place to read what is open in which phase (user ruling 2026-12-06). Each row has the
+item's `id`, `name`, `slot` (`twohand`, `onehand` and the like for weapons), `ilvl`,
+`reqLevel`, `quality`, `type` (the armor or weapon type), its `sources` (`kind` and `where`: dungeon,
+raid, world boss, quest, crafted, reputation and standing, PvP reputation, PvP, world drop,
+vendor, auction house), its earliest `phase` and `phaseWhy`, the `faction` that alone can get it
+and `factionWhy`, the `profession` it needs, its `classes`, `unique` and `uniqueCategory`, its
+`set`, `avail` `doubtful` when we don't know a way to get it yet, the hand check's `note`, and a
+`doubt` saying what is unsure about the phase tag. `excluded` lists what Forever doesn't have
+at all, with the `reason`, and PvP rank gear, which stays out as before.
 
-It also leaves out items that cost too much gold for what they add: more than 30g for each DPS
-(`MAX_GOLD_PER_DPS`, user 2026-11-22). `tools/rotopt/phase0_prices.py --write` prices the items
-of every spec's list in `phase0_specs.json` in one run (since 2026-11-25, Enhancement's alone
-before) and divides by the DPS each adds over the best cheaper item of its slot on that list (the
-second best for rings and trinkets). It writes `gold` and `goldPerDps` into `phase0_content.json`,
-`goldPerDps` as one number per spec (`{"mage_fire": 160.0, "mage_frost": 12.4}`), since an item
-adds different DPS on each list. The script makes every item over the line on the spec's list
-infeasible there, with "133g per DPS" in its note.
+The phases: 0 is Forever now (dungeons, quests, crafting, reputation at every standing, Exalted
+too, PvP reputation, world drops, vendors and the auction house), 1 the raids opening on
+2026-12-09 (Barrow Deeps, Hyjal Summit, Onyxia's Lair, Onyxia's head quest, the Malleable
+Essence crafts), 2 Molten Core (no date yet; its loot, quests and material crafts) and 3 later
+content (Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas, the world bosses and what Classic added
+in its phase 3 and later; no date). Our data knows no Forever raid, so a Forever item with no
+source at item level 66 and up is phase 1 with a doubt, likely its raid loot.
 
-An item's gold is the cheapest of its auction house price, its recipe's materials and the effort
-of farming it. The first two come from our auction house scans (BayovCore's BayovAuctionData).
-The effort is the hours it takes at 30g an hour (user, 2026-11-22). Without it a rare drop cost
-nothing, so the list picked Treant's Bane, a 0.38% drop from the Dire Maul tribute, over Brain
-Hacker at 255g. The hours are the runs we expect times the time of a run. The runs are 1 / (drop
-chance x roll share), and the share is 1: we assume only we roll on a dungeon drop (user,
-2026-11-25; it was 0.5, one other player, until then). A run takes the dungeon's typical clear
-time plus 20 minutes, for getting there and finding a group. So a bind on pickup drop costs only
-its effort, and a bind on equip drop costs the cheaper of its effort and the auction house.
-Treant's Bane comes to 263 runs, 219 hours and about 6600g, so Brain Hacker is still the better buy. Quest,
-vendor and reputation items get no effort price yet, and neither do world drops outside
-dungeons, since their chance is too small to farm.
+`go run --tags=with_db ./tools/rotopt -item-pool-write tools/rotopt/item_pool.json` writes it
+(`tools/rotopt/item_pool.go`) from `assets/database/db.json`, the wago item exports (PvP rank),
+wowhead's Forever listing (unsourced items), the quest sides (faction.go) and the hand check
+`tools/rotopt/phase0_content.json`, which keeps only what the data can't say: a `note`,
+`doubtful`, `include` (an item our Classic data puts after Classic phase 2 that Forever has now),
+a `faction`, a hand `phase` (the Hyjal Summit tier sets, the quests that need Molten Core) and
+`out` (not in Forever, the note says why). `bis_phase0.sh` writes the pool again before every run,
+so it follows the data. Change the hand check, never the pool.
 
-The chances come from the BayovUI wiki (Naowh's Dungeon Journal), and from AtlasLoot Classic's
-`droprate.lua` where the wiki has none. The clear times are estimates in the script's
-`RUN_MINUTES`. `--gold-per-hour`, `--roll-share` and `--run-overhead` change the three numbers,
-and the table says how it priced each item. Prices move, so run it again before a rerun, and once
-more after one, since new picks change what each item is measured against.
-But a player who has the reputation still sees where the item goes on the set. Such an item is
-ranked like any other, on the set with its real loss, but it never takes a pick's place
-(see above). When it beats the pick, it sits above the pick with a negative loss, since each list
-is in order of loss. A starting item that is on it comes off before the search, like an
-excluded one.
+The search's candidates are the pool's rows at `-gear-pool-phase` or earlier (`-gear-pool`,
+`bis_phase0.sh` `PHASE`, 0 by default), then what the build can use: slot, armor and weapon
+type, class, its professions and its faction. So the next phase adds items by raising `PHASE`,
+with no rebuild. An item of a later phase or an excluded one comes off the starting set. The
+old flags (`-gear-phase`, `-gear-no-raids`, `-gear-min-ilvl`, `-gear-include`) still work for
+a search without a pool.
+
+There is no acquisition budget (user ruling 2026-12-06): any item obtainable in the phase is fair
+and the search may pick it, whatever it costs in gold or grind. The gold line (`MAX_GOLD_PER_DPS`,
+`MAX_GOLD_PER_PCT` and `phase0_prices.py`), the Exalted no-pick (`infeasible`) and the
+already-owned exception (`owned_items.py`) are gone. `-gear-no-pick` still takes item IDs the
+search ranks but never picks, for other uses; the Phase 0 lists pass none.
 
 ## Conditional ranks
 
@@ -424,9 +427,9 @@ can be filled in.
   copy had changes on top.
 - `slots` has `head`, `neck`, `shoulder`, `back`, `chest`, `wrist`, `hands`, `waist`, `legs`,
   `feet`, `finger`, `trinket`, `mainhand`, `offhand` and `ranged`. Each list is in order of
-  `loss`, best first, and on a tie a pick goes first (user, 2026-11-20). An item we never pick
-  (`infeasible`) can sit above the picks, so only `bis` says which entries are the picks, never
-  their place. A slot the set leaves empty has no pick, only the items that do something there.
+  `loss`, best first, and on a tie a pick goes first (user, 2026-11-20). An item within the
+  noise of a pick, or a `-gear-no-pick` one, can sit above the picks, so only `bis` says which
+  entries are the picks, never their place. A slot the set leaves empty has no pick, only the items that do something there.
 - An entry has the item's `id`, its random `suffix` when it has one, its `name` (with the
   suffix), `dps` and `loss`. `loss` is against the set, so a negative loss beats the slot's
   pick. `bis` marks the picks. `unsourced` marks an item wowhead knows no
@@ -457,21 +460,11 @@ can be filled in.
   ("+8 Strength", "+4 all stats"), empty for a proc or weapon damage enchant (Crusader, Fiery
   Weapon). `dps` and `loss` are at `-gear-rank-enchant-iters`, so the pick's `dps` can differ
   a little from the list's. `avail` and `note` are from `phase0_enchants.json` (see Enchants).
-- `avail` and `note` come from checking by hand what the game has open
-  (`tools/rotopt/phase0_content.json`, 2026-11-12). `avail` is `doubtful` (we don't know of
-  a way yet) or `infeasible` (it needs Exalted reputation, user 2026-11-20, or costs over 30g
-  per DPS, user 2026-11-22), and an open entry
-  has none (user, 2026-11-20: the note tells the effort, so open but slow has no tag of its
-  own). `note` says what it takes, or what's still in the way. `bis_phase0.sh` leaves out every
-  item the check marks `out` (not before the raids) and copies `avail` and `note` onto the
-  entries after the search. An `infeasible` item is never a pick, but it is still ranked, so
-  its `loss` can be negative (see Items we rank but never pick).
-- An item we already have is never `infeasible` or `doubtful` (user, 2026-12-02), so it can be
-  a pick. `tools/rotopt/owned_items.py --write` reads what each of our characters holds (bags,
-  bank, mail, worn) from BayovCore's saved variables and gives each item in
-  `phase0_content.json` the classes that hold it, `"owned": {"shaman": "2026-12-02"}`. On a list
-  of that class `bis_phase0.sh` drops the item's `avail`, never makes it a no-pick, and adds
-  "owned Dec 2" to its note. Then rank the slots it's in again.
+- `avail` and `note` come from the item pool (see The item pool): `avail` is `doubtful` when
+  we don't know a way to get it yet, and an open entry has none (user, 2026-11-20: the note
+  tells the effort, so open but slow has no tag of its own). `note` is the hand check's note and
+  the pool's doubt, what it takes or what's still in the way. `bis_phase0.sh` copies them onto
+  the entries after the search.
 
 ## Regenerating
 
@@ -496,15 +489,12 @@ raid logs. The list records them as `durations` and `use_dur`, and the effects f
 It runs the DPS Report's default
 Enhancement fight (Orc, Engineering and Leatherworking, level 63 boss) with the talents
 the user plays, from a real pre-raid set. `TALENTS` sets the talents, and the default is
-`053303102-055030110051012251-02` (2026-11-14). The search uses `-gear-no-raids` and
-`-gear-phase 2`, so only what Forever has before its raids open can come up
-(`tools/rotopt/phase0.go`). It also leaves out the items `tools/rotopt/phase0_content.json`
-marks `out`, and ranks the ones marked `infeasible` without ever picking them (`-gear-no-pick`,
-see Items we rank but never pick). It keeps 25 items a slot. Our item data puts Classic patch 1.10's Dungeon Set 2
+`053303102-055030110051012251-02` (2026-11-14). The search takes the item pool's rows at
+`PHASE` (0, what Forever has now) or earlier, see The item pool. It keeps 25 items a slot. Our item data puts Classic patch 1.10's Dungeon Set 2
 chain in phase 1 or 2, so its summoned bosses' drops (Sothos and Jarien, Lord Valthalak, Kormok,
-Isalien, Mor Grayhoof, Theldren) are `out` there by hand. Forever made the chain Mokvar's Five
-Thunders upgrades, so Beads of Ogre Might (Falrin's Vendetta, a step without a summon) is open. The other way round, the items marked `include` there join whatever their phase
-(`-gear-include`). Our data takes its phases from Classic, where these came later, but Forever has
+Isalien, Mor Grayhoof, Theldren) are `out` in the hand check. Forever made the chain Mokvar's Five
+Thunders upgrades, so Beads of Ogre Might (Falrin's Vendetta, a step without a summon) is open. The other way round, the items the hand check marks `include` are phase 0 whatever
+their Classic phase. Our data takes its phases from Classic, where these came later, but Forever has
 them now: the Darkmoon cards and ticket rewards (the Faire is open), Totem of Rage (Magmus) and
 Totem of Sustaining (Scholomance), the Defilers' Arathi Basin rewards (doubtful until we know
 Arathi Basin is open), and every other item the hand check keeps that our data puts after phase
@@ -525,10 +515,10 @@ a sim or item data change. The ranking still puts in an item that beats its pick
 list it takes the picks from (the list itself by default), `OUT` writes somewhere else, and any
 arguments go on to rotopt after the script's, so `-iters 300` makes a quick check.
 
-A pick that is now `out` or a no-pick item gives its place to the best entry of its list that
-isn't one, so the rerun starts from that item and the ranking takes it from there. On 2026-11-26
+A pick the phase no longer has (a later phase's item, or one now `out`) gives its place to the best entry of its list that
+the phase has, so the rerun starts from that item and the ranking takes it from there. On 2026-11-26
 the Armaments of Battle rewards went out (the Argent Dawn quests aren't in Forever), and
-`RANK_ONLY SLOTS=trinket` replaced Talisman of Ascendance this way. An `out` item never joins the
+`RANK_ONLY SLOTS=trinket` replaced Talisman of Ascendance this way. Such an item never joins the
 pool, and the script drops it from the lists a `SLOTS` run copies from `FROM` too. A copied
 list whose pick went out keeps it, and the run warns, so name that slot in `SLOTS`.
 

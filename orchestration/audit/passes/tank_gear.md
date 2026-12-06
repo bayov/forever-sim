@@ -14,10 +14,8 @@ wear them (`tools/tankbench/req/<preset>.json`, `.raid.parties[0].players[0].equ
 
 - **Score:** the tank report's own score (tankbench, `tools/tankscore`, at the preset's weight: max threat 1/3,
   balanced 1, max survival 3), the mean over the six scored bosses, each at its own length and healing. Not DPS.
-- **Gold line:** `MAX_GOLD_PER_PCT`, 3000g for each 1% of score an item adds. 1% is of the row's `scoreRef`, the
-  class's Balanced score on the synthetic set, for all three presets. Only a price made for the spec's own list
-  counts (`goldPerDps` by spec, `phase0_prices.py`). `phase0_check.py`'s `goldPerDps` line is the DPS one: read its
-  gold flags on a tank row against this line instead.
+- **No acquisition budget** (user ruling 2026-12-06, standards 43): any item the phase has is fair, Exalted rewards
+  and costly items included. There is no gold line (`MAX_GOLD_PER_PCT` is gone) and no item ranked but never picked.
 - **Uses:** they count inside the boss fights (no 90s use fight).
 
 ## The pass
