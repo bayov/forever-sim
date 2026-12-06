@@ -1,6 +1,6 @@
 # Shortlist: ele
 
-Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `7d68a01a084f43d7ed63`, in 2m6s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `f4498fe7d76417b2b131`, in 1m44s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -420,8 +420,8 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Rune Band of Wizardry (22339) | 17.1 |  |  |  | 17.1 | 18.0 | 9.0 | top, current | yes |
-| 2 | Channeler's Ring (272406) | 16.0 |  |  |  | 16.0 | 16.8 | 7.8 | top, current | yes |
+| 1 | Rune Band of Wizardry (22339) | 17.1 |  |  |  | 17.1 | 18.0 | 9.0 | top, current |  |
+| 2 | Channeler's Ring (272406) | 16.0 |  |  |  | 16.0 | 16.8 | 7.8 | top, current |  |
 | 3 | Eye of Orgrimmar (12545) | 16.0 |  |  |  | 16.0 | 15.8 | 16.3 | top, guide |  |
 | 4 | Don Julio's Band (19325) | 14.1 |  |  |  | 14.1 | 15.1 | 5.9 | top, guide |  |
 | 5 | Don Mauricio's Band of Domination (22433) | 13.3 |  |  |  | 13.3 | 13.3 | 13.5 | top, guide |  |
@@ -593,7 +593,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Burning Totem (272433) | 0.0 | 2.5 |  |  | 2.5 | 2.5 | 2.5 | top, guide |  |
+| 1 | Burning Totem (272433) | 0.0 | 2.5 |  |  | 2.5 | 2.5 | 2.5 | top, guide | yes |
 | 2 | Totem of Rage (22395) | 0.0 | 2.2 |  |  | 2.2 | 2.2 | 2.2 | top, current |  |
 | 3 | Totem of Tides (22345) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | top |  |
 | 4 | Totem of Sustaining (23200) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | top |  |

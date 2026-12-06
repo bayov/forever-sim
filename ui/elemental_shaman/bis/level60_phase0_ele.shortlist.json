@@ -1,7 +1,7 @@
 {
  "spec": "ele",
  "made": "2026-12-06",
- "cacheKey": "7d68a01a084f43d7ed63",
+ "cacheKey": "f4498fe7d76417b2b131",
  "n": 20,
  "regimes": [
   "current",
@@ -45,7 +45,7 @@
    "FirePower 0.0771"
   ]
  },
- "seconds": 126.112442521,
+ "seconds": 103.543017042,
  "slots": {
   "back": [
    {
@@ -2557,8 +2557,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -2582,8 +2581,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -8239,7 +8237,8 @@
     "reasons": [
      "top",
      "guide"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",
