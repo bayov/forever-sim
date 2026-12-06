@@ -113,6 +113,20 @@ wowsimcli, 20000 iterations, seed 1, 180 ± 20 s (`verify.py`):
 
 The duty variants wear the same sets. `tools/audit/gear/phase0_check.py`: no Warlock finding.
 
+## Follow-up: Don Mauricio's Band skipped (2026-12-06)
+
+The user ruled Don Mauricio's Band of Domination (22433) "skipped" for now (master 722b3c4). Affliction's finger slot was
+ranked again (`RANK_ONLY=1 SLOTS=finger SPEC=affliction`, 233 s), then the Alliance copy (73 s):
+
+| Set | Old rings | New rings | List DPS |
+|---|---|---|---|
+| Affliction | Don Mauricio's Band of Domination, Eye of Orgrimmar | Eye of Orgrimmar, Maiden's Circle | 960.32 -> 958.81 |
+| Affliction Alliance | Don Mauricio's Band of Domination, Songstone of Ironforge | Songstone of Ironforge, Maiden's Circle | 956.29 -> 955.04 |
+
+The four Affliction requests take the new rings (the Shadow Bolt build keeps Revelation; race_gear put Mighty Intellect on
+its Human and Gnome rows again, set back by hand). warlock__affliction 949.04 -> 947.46 (0.17) against the list's plain
+947.7 (0.2); Shadow Bolt 835.52 -> 835.25 (0.38). `phase0_check.py`: no Warlock line.
+
 ## Open
 
 - Picks now lean on doubtful sources: Mindfang and Sageclaw (Arathi Basin in Forever unconfirmed), Tome of Shadow Force and

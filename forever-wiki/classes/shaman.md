@@ -10,15 +10,20 @@ Warning on multi-rank NEW and CHANGED talents: the footage showed rank 1 only. T
 
 ## Blizzard's class tuning of December 4, live December 7 (2026-12-05)
 
-[Class Tuning Incoming – December 4, 7](https://us.forums.blizzard.com/en/wow/t/2438971) (Kaivax, 2026-12-04). No
-client or hotfix row carries these yet, so the sim takes the post's values under Forever:
+[Class Tuning Incoming – December 4, 7](https://us.forums.blizzard.com/en/wow/t/2438971) (Kaivax, 2026-12-04). Hotfix
+push 114623 (2026-12-05, on client 1.60.1.71309) carries all three, and the sim takes the rows' values under Forever:
 
-- Call of Thunder (1 rank) also halves the mana cost of every rank of Lightning Bolt and Chain Lightning. It multiplies
-  with Convection.
-- Lightning Mastery's cooldown is 2 min (was 3).
-- Maelstrom Weapon also gives 1 / 3 / 5 / 7 / 9% spell hit by rank, and each stack adds 3 / 6 / 9 / 12 / 15% by rank
-  to the damage of the Lightning Bolt it goes into (15% a stack at 5/5, 75% at five). Both lists read by talent rank;
-  notes.md (Need to Verify) has the other reading.
+- Call of Thunder (16120, 1 rank) also halves the mana cost of every rank of Lightning Bolt and Chain Lightning: a new
+  effect, a -50% cost modifier (aura 108, misc 14) on class mask 3 (both spells). It multiplies with Convection, like
+  the class's other cost modifiers (shaman_audit.md 8.1).
+- Lightning Mastery's cooldown is 2 min (16166, SpellCooldowns 55129: 180000 -> 120000).
+- Maelstrom Weapon (talent 408498, trait 134202) gains a flat spell hit chance (effect 3, aura 55) of 1 / 3 / 5 / 7 / 9%
+  by rank (curve 129214), with or without stacks, and each stack adds 3 / 6 / 9 / 12 / 15% by rank (effect 4, curve
+  129216) to the damage of the Lightning Bolt it goes into, through the buff's new damage modifier (408505 effect 2,
+  class mask 1): 15% a stack at 5/5, 75% at five. The other values stay: 20% cast time and mana a stack at every rank
+  (effect 0), 6 / 7 / 8 / 9 / 10 PPM (effect 1, curve 128299; 53% and 58% a swing at 4/5 and 5/5 on a 3.5 speed
+  weapon, as the in-game tooltip reads), 5 stacks at every rank (effect 2, curve 129215), 30 sec. The sim adds the
+  damage like Concussion and leaves it off the overload.
 - Client 1.60.1.71309 makes the Elemental Tier 1 5 piece (1301711) take 30 sec off Lightning Mastery (and its
   Clearcasting), in place of Lava Burst -1 sec: 90 sec with the new 2 min cooldown.
 

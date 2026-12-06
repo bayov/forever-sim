@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestCombatDaggers-Phase5-StatWeights-Default"
  value: {
-  weights: 0.25146
-  weights: 0.43333
+  weights: 0.27584
+  weights: 0.47472
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.2286
-  weights: 4.71404
-  weights: 4.90701
+  weights: 0.25076
+  weights: 5.27709
+  weights: 5.34318
   weights: 0
   weights: 0
   weights: 0
@@ -99,231 +99,231 @@ stat_weights_results: {
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-BloodfangArmor"
  value: {
-  dps: 552.84983
-  tps: 392.52434
+  dps: 596.54717
+  tps: 423.55106
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-BonescytheArmor"
  value: {
-  dps: 619.13067
-  tps: 430.63154
+  dps: 670.958
+  tps: 467.47091
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Champion'sGuard"
  value: {
-  dps: 498.079
-  tps: 353.6326
+  dps: 538.843
+  tps: 382.57807
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Champion'sVestments"
  value: {
-  dps: 457.5855
-  tps: 324.88286
+  dps: 494.67383
+  tps: 351.21641
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Champion'sVestments-522"
  value: {
-  dps: 459.3595
-  tps: 326.13339
+  dps: 496.9715
+  tps: 352.84275
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-CombatSwordsSynthetic(Phase1)"
  value: {
-  dps: 534.9145
-  tps: 379.78178
+  dps: 579.2775
+  tps: 411.27906
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-DaggersSynthetic(Phase1)"
  value: {
-  dps: 535.32267
-  tps: 380.07504
+  dps: 579.71533
+  tps: 411.59522
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-DarkmantleArmor"
  value: {
-  dps: 521.06517
-  tps: 369.95028
+  dps: 562.8885
+  tps: 399.64567
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-DarkmantleArmor-1676"
  value: {
-  dps: 523.10533
-  tps: 371.40726
+  dps: 564.82683
+  tps: 401.02449
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Deathdealer'sEmbrace"
  value: {
-  dps: 553.16067
-  tps: 392.73352
+  dps: 598.88933
+  tps: 425.20258
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-EmblemsofVeiledShadows"
  value: {
-  dps: 527.1875
-  tps: 374.29319
+  dps: 569.19433
+  tps: 404.12206
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-FieldMarshal'sVestments"
  value: {
-  dps: 473.65667
-  tps: 336.29422
+  dps: 512.71317
+  tps: 364.02915
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-GrimstitchArmor"
  value: {
-  dps: 418.78633
-  tps: 297.33628
+  dps: 452.00283
+  tps: 320.91889
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-LieutenantCommander'sGuard"
  value: {
-  dps: 498.079
-  tps: 353.6326
+  dps: 538.843
+  tps: 382.57807
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-LieutenantCommander'sVestments"
  value: {
-  dps: 459.3595
-  tps: 326.13339
+  dps: 496.9715
+  tps: 352.84275
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Madcap'sOutfit"
  value: {
-  dps: 529.0715
-  tps: 375.63804
+  dps: 569.94783
+  tps: 404.65926
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-NightslayerArmor"
  value: {
-  dps: 521.68483
-  tps: 370.39378
+  dps: 564.48317
+  tps: 400.78208
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-RogueSyntheticOn-UseTrinket(Phase1)-994202"
  value: {
-  dps: 539.525
-  tps: 383.05546
+  dps: 582.6915
+  tps: 413.70225
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Warlord'sVestments"
  value: {
-  dps: 473.65667
-  tps: 336.29422
+  dps: 512.71317
+  tps: 364.02915
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Average-Default"
  value: {
-  dps: 523.43818
-  tps: 371.6407
+  dps: 565.10831
+  tps: 401.22686
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Human-combat_backstab_prebis-No Poisons-combat_backstab-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 171.4535
-  tps: 121.73284
+  dps: 170.81767
+  tps: 121.28145
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Human-combat_backstab_prebis-No Poisons-combat_backstab-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 140.59883
-  tps: 99.82414
+  dps: 140.118
+  tps: 99.48196
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Human-combat_backstab_prebis-No Poisons-combat_backstab-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 201.3575
-  tps: 142.95421
+  dps: 200.39
+  tps: 142.26613
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Human-combat_backstab_prebis-No Poisons-combat_backstab-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 115.64467
-  tps: 82.10785
+  dps: 115.333
+  tps: 81.88696
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Human-combat_backstab_prebis-No Poisons-combat_backstab-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 94.43533
-  tps: 67.04768
+  dps: 94.20167
+  tps: 66.88218
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Human-combat_backstab_prebis-No Poisons-combat_backstab-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 136.7225
-  tps: 97.07027
+  dps: 136.2525
+  tps: 96.73504
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Orc-combat_backstab_prebis-No Poisons-combat_backstab-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 172.61417
-  tps: 122.55507
+  dps: 171.95833
+  tps: 122.08915
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Orc-combat_backstab_prebis-No Poisons-combat_backstab-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 140.54533
-  tps: 99.7881
+  dps: 140.05983
+  tps: 99.44322
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Orc-combat_backstab_prebis-No Poisons-combat_backstab-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 204.3275
-  tps: 145.07582
+  dps: 203.32167
+  tps: 144.35985
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Orc-combat_backstab_prebis-No Poisons-combat_backstab-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 116.06133
-  tps: 82.40485
+  dps: 115.73567
+  tps: 82.17363
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Orc-combat_backstab_prebis-No Poisons-combat_backstab-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 94.26083
-  tps: 66.92378
+  dps: 94.021
+  tps: 66.75396
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Settings-Orc-combat_backstab_prebis-No Poisons-combat_backstab-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 138.1925
-  tps: 98.11453
+  dps: 137.68333
+  tps: 97.75163
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 215.25267
-  tps: 152.82726
+  dps: 240.7705
+  tps: 170.94286
  }
 }

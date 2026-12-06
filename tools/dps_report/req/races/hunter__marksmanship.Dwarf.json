@@ -3,18 +3,18 @@
  "equipment": {
   "items": [
    {
-    "id": 226887,
+    "id": 252605,
     "enchant": 1508
    },
    {
-    "id": 15411,
+    "id": 22340,
     "enchant": 1249059
    },
    {
     "id": 271956
    },
    {
-    "id": 272414,
+    "id": 13340,
     "enchant": 1219587
    },
    {
@@ -26,31 +26,31 @@
     "enchant": 1248599
    },
    {
-    "id": 15063,
+    "id": 279257,
     "enchant": 931
    },
    {
     "id": 272397
    },
    {
-    "id": 15062,
+    "id": 22748,
     "enchant": 1508
    },
    {
-    "id": 226881,
+    "id": 13967,
     "enchant": 1887
+   },
+   {
+    "id": 19325
    },
    {
     "id": 272408
    },
    {
-    "id": 260217
+    "id": 13965
    },
    {
     "id": 10455
-   },
-   {
-    "id": 13965
    },
    {
     "id": 279910,
@@ -63,6 +63,21 @@
    }
   ]
  },
- "note": "Alliance: wears level60_phase0_hunter_mm_alliance, the set without the Horde rewards",
- "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_hunter_mm. It wears level60_phase0_hunter_mm_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "bonusStats": {
+  "MeleeHit": -0.6,
+  "MeleeCrit": 0.068,
+  "Agility": 3.641,
+  "Intellect": 1.054,
+  "AttackPower": 0.465,
+  "RangedAttackPower": 0.753
+ },
+ "note": "Alliance: wears level60_phase0_hunter_mm_alliance, the set without the Horde rewards; 0.6% hit over the cap re-spent as 3.6 Agility, 1.1 Intellect, 0.07% crit and 0.8 ranged attack power",
+ "gain": {
+  "dps": 3.99,
+  "se": 0.04,
+  "iterations": 20000,
+  "seed": 1,
+  "duration": 180
+ },
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_hunter_mm. It wears level60_phase0_hunter_mm_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 8.6% against the 8% yellow cap, the set's own hit 7.6%: 0.6% (6 budget points) re-spent over the set's shares at the 1b prices (Agility 60.7%, Intellect 17.6%, CritRating 16.0%, AttackPowerBoth 3.9%, RangedAttackPower 1.9%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1032.1 with the set, 1036.1 with the swap; gain.se is the paired error (the same seeded fights), 0.33 unpaired."
 }

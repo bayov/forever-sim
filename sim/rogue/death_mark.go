@@ -147,7 +147,8 @@ func (rogue *Rogue) registerDeathMark() {
 			storeRate = storedPerPoint * points * coupDeGrace
 			sheetCrit := rogue.GetStat(stats.MeleeCrit) / core.CritRatingPerCritChance
 			// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: the cap +50%, on the whole
-			// cap (class_tuning_1207.go). Coup de Grace multiplies the payout on top of it.
+			// cap, as the tooltip's $coup of server hotfix push 114623 has it (class_tuning_1207.go).
+			// Coup de Grace multiplies the payout on top of it.
 			damageCap = (capBase + capPerPoint*points + capAPPerPoint*points*spell.MeleeAttackPower(target)) * (1 + sheetCrit/100) *
 				rogue.hotfix1207(hotfix1207DeathMarkCap)
 			stored = 0

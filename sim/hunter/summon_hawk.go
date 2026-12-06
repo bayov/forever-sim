@@ -10,9 +10,10 @@ import (
 )
 
 // Summon Hawk, the 16 point Beast Mastery talent (beta client 1293241 and 1293525 to 1293527, build
-// 1.60.1.70338). The dive bomb deals 24/35/64/81 by rank plus 5% of ranged attack power (Blizzard
-// 2026-12-04 class tuning, t/2438971, live Dec 4: "damage reduced by approximately 25%"; the
-// tracker's rank 4 reads 108 -> 81, so the client's 32/47/85/108 x0.75, rounded), costs
+// 1.60.1.70338). The dive bomb deals 24/35/64/81 by rank plus 4% of ranged attack power (Blizzard
+// 2026-12-04 class tuning, t/2438971, live Dec 4: "damage reduced by approximately 25%"; hotfix
+// push 114597 cuts the base from 32/47/85/108 and the share, the spell's fourth effect $s4, from
+// 5%; the rows of rank 4 and of the share are logged for build 71139 only, the same push), costs
 // 11% of base mana at every rank (server hotfix 113892 of 2026-11-10, SpellPower rows such as 313567;
 // the client had 80/105/135/190) and shares Arcane Shot's 6 sec cooldown. It leaves a hawk that attacks the
 // target for 18 sec (1293248), at most 2 at once (the spell's third effect), so a third replaces the
@@ -20,6 +21,8 @@ import (
 // Fury and Ferocity name Summon Hawk in their class masks, so the dive bomb deals 3% more a rank of
 // the first and crits 2% more a rank of the second.
 var SummonHawkBaseDamage = [5]float64{0, 24, 35, 64, 81}
+
+const summonHawkRAPCoefficient = 0.04
 
 const hawkDuration = time.Second * 18
 
@@ -223,7 +226,7 @@ func (hunter *Hunter) registerSummonHawkSpell(timer *core.Timer) {
 		// then, and the hawk appears with it and swings at once, on a fresh swing timer also when it
 		// replaces another.
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			damage := baseDamage + 0.05*spell.RangedAttackPower(target, false)
+			damage := baseDamage + summonHawkRAPCoefficient*spell.RangedAttackPower(target, false)
 			result := spell.CalcDamage(sim, target, damage, spell.OutcomeRangedCritOnly)
 
 			core.StartDelayedAction(sim, core.DelayedActionOptions{
