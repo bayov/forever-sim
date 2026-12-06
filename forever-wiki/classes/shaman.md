@@ -33,6 +33,14 @@ Re-tune on these (2026-12-05, rotopt, paired at 20000 iterations on seeds 1 and 
   5 for a Tidal Focus point (`053303102-055030110051202151-02`, +19.7 to +21.6 at every length). Level 60 already has
   it at 5/5. Water Shield and Mana Tide keep their talents (talent search): with Maelstrom Weapon's 9% spell hit
   their Tidal Focus points over the melee cap now add nothing, but no other talent pays for them.
+- Spirit Weapons pin (2026-12-06, user ruling: every Enhancement build takes it): that Imp GW build had dropped
+  Spirit Weapons, so it was searched again with `-require spiritWeapons,improvedGhostWolf`. Imp GW is now
+  `053303102-055030110051212051-02` (Improved Stormstrike 1 into Tidal Focus 2, melee hit at the 8% cap): 1028.5 at
+  180 sec (1038.0 without Spirit Weapons; the pin costs 8.4 at the 120 / 180 / 300 sec mean). Level 60 kept Spirit
+  Weapons, and its third Tidal Focus point was over the 8% melee cap: Tidal Focus 2 with Improved Stormstrike 2
+  (`053303102-055030110051012251-02`) is 1040.5 at 180 sec (1038.0 before), +3.2 at the mean; Tidal Focus 1 is -10.8.
+  Water Shield and Mana Tide have no spare points (their 10 Restoration points above Water Shield are fixed), so
+  Tidal Focus 5, 3 or 2 there sims the same to the last digit.
 
 ## Re-search after Windfury Totem's Forever rule (2026-11-15)
 
