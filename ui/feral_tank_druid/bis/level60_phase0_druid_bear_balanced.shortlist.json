@@ -127,7 +127,7 @@
    "Spirit -0.0132"
   ]
  },
- "seconds": 98.529927009,
+ "seconds": 0.234683885,
  "slots": {
   "back": [
    {
@@ -2947,8 +2947,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -2976,8 +2975,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -9909,7 +9907,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",

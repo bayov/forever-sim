@@ -1,6 +1,6 @@
 # Shortlist: druid_bear_balanced
 
-Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `f3b09e1f8445903b2b83`, in 1m39s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `f3b09e1f8445903b2b83`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -413,8 +413,8 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Don Julio's Band (19325) | 129.8 |  |  |  | 129.8 | 165.9 | 93.0 | 120.7 | 114.3 | top, current | yes |
-| 2 | Cutthroat's Signet (272408) | 107.4 |  |  |  | 107.4 | 151.1 | 67.7 | 100.5 | 97.9 | top, current | yes |
+| 1 | Don Julio's Band (19325) | 129.8 |  |  |  | 129.8 | 165.9 | 93.0 | 120.7 | 114.3 | top, current |  |
+| 2 | Cutthroat's Signet (272408) | 107.4 |  |  |  | 107.4 | 151.1 | 67.7 | 100.5 | 97.9 | top, current |  |
 | 3 | Blackstone Ring (17713) | 87.9 |  |  |  | 87.9 | 129.6 | 50.8 | 84.6 | 79.3 | top |  |
 | 4 | Venomvessel Ring (280015) | 75.8 |  |  |  | 75.8 | 121.8 | 33.8 | 69.6 | 62.2 | top |  |
 | 5 | Tarnished Elven Ring (18500) | 70.2 |  |  |  | 70.2 | 115.9 | 31.9 | 67.7 | 67.0 | top |  |
@@ -607,7 +607,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Enraged Idol (272428) | 0.0 | 15.3 |  |  | 15.3 | 15.3 | 15.3 | 15.3 | 15.3 | top, current |  |
+| 1 | Enraged Idol (272428) | 0.0 | 15.3 |  |  | 15.3 | 15.3 | 15.3 | 15.3 | 15.3 | top, current | yes |
 | 2 | Idol of the Ursine Twins (279251) | 0.0 | 12.9 |  |  | 12.9 | 12.9 | 12.9 | 12.9 | 12.9 | top, guide |  |
 | 3 | Idol of Ferocity (22397) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
 | 4 | Idol of Rejuvenation (22398) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |

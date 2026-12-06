@@ -16,7 +16,7 @@
   ],
   "dps": 4048.84,
   "made": "2026-12-06",
-  "sim": "8b7234f1fde1",
+  "sim": "ffc8070950ae",
   "slots": {
     "head": [
       {
@@ -1904,14 +1904,14 @@
       {
         "id": 272406,
         "name": "Channeler's Ring",
-        "dps": 3973.87,
+        "dps": 3973.86,
         "loss": 74.98,
         "note": "Pix Xizzix · 75 Reals"
       },
       {
         "id": 18314,
         "name": "Ring of Demonic Guile",
-        "dps": 3971.65,
+        "dps": 3971.64,
         "loss": 77.2,
         "note": "Drop: Alzzin the Wildshaper, Dire Maul East"
       },
@@ -1962,7 +1962,7 @@
       {
         "id": 284102,
         "name": "Signet of the Soulless Rider",
-        "dps": 3957.88,
+        "dps": 3957.87,
         "loss": 90.97,
         "unsourced": true,
         "avail": "doubtful",
@@ -1984,7 +1984,7 @@
       {
         "id": 13098,
         "name": "Painweaver Band",
-        "dps": 3950.74,
+        "dps": 3950.73,
         "loss": 98.11
       },
       {
@@ -2003,7 +2003,7 @@
       {
         "id": 19516,
         "name": "Protector's Band",
-        "dps": 3949.99,
+        "dps": 3949.98,
         "loss": 98.86,
         "note": "Silverwing Sentinels Honored, Alliance only"
       },
@@ -2593,13 +2593,6 @@
     ],
     "ranged": [
       {
-        "id": 23198,
-        "name": "Idol of Brutality",
-        "dps": 4066.55,
-        "loss": -17.71,
-        "note": "Magistrate Barthilas · Stratholme"
-      },
-      {
         "id": 272428,
         "name": "Enraged Idol",
         "dps": 4048.84,
@@ -2610,8 +2603,8 @@
       {
         "id": 279251,
         "name": "Idol of the Ursine Twins",
-        "dps": 4026.31,
-        "loss": 22.53,
+        "dps": 4025.23,
+        "loss": 23.61,
         "avail": "doubtful",
         "note": "Enchanting 300 craft · Formula: Idol of the Ursine Twins (279300) has no known source"
       }
