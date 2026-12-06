@@ -475,3 +475,27 @@ func TestNoPick(t *testing.T) {
 		t.Errorf("firstPickable with only a no pick item = %v, want nil", top.option.name)
 	}
 }
+
+// A -gear-pin item stays on its slot. The other items of that slot are ranked but never picked,
+// the starting set wears the pin in place of what the slot held (with its enchant), and a slot
+// without a pin is left alone.
+func TestPinGear(t *testing.T) {
+	pool := [][]gearOption{
+		{{spec: &proto.ItemSpec{Id: 19595}, name: "Dryad's Wrist Bindings"}, {spec: &proto.ItemSpec{Id: 227017}, name: "Bands of The Five Thunders"}},
+		{{spec: &proto.ItemSpec{Id: 20133}, name: "Skyfury Gauntlets"}, {spec: &proto.ItemSpec{Id: 227006}, name: "Fists of The Five Thunders"}},
+	}
+	equipment := &proto.EquipmentSpec{Items: []*proto.ItemSpec{{Id: 19595, Enchant: 1220624}, {Id: 20133}}}
+	pinGear(pool, equipment, []int32{227017})
+	if got := namesOf(pickable(pool[0])); !slices.Equal(got, []string{"Bands of The Five Thunders"}) {
+		t.Errorf("pinned slot pickable = %v, want [Bands of The Five Thunders]", got)
+	}
+	if len(pickable(pool[1])) != 2 {
+		t.Errorf("a slot without a pin lost options: %v", namesOf(pickable(pool[1])))
+	}
+	if w := equipment.Items[0]; w.Id != 227017 || w.Enchant != 1220624 {
+		t.Errorf("starting wrist = %d enchant %d, want 227017 enchant 1220624", w.Id, w.Enchant)
+	}
+	if equipment.Items[1].Id != 20133 {
+		t.Errorf("starting hands = %d, want 20133", equipment.Items[1].Id)
+	}
+}

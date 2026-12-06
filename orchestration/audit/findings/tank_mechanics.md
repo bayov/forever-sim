@@ -2,6 +2,14 @@
 
 ## Open
 
+### tank_mechanics-20261206-1: TestForeverWardenTank fails on master: the re-ranked Balanced Warden gear gives 4.8% block and 4.8% parry, under the test's 5% floor
+- severity: low (no mechanic is wrong; a red test on master hides the next real Warden break)
+- affects: Warden shaman (sim/shaman/warden/forever_test.go:466-467, tools/tankbench/req/shaman_warden_balanced.json)
+- found: 2026-12-06, master ba4bd132d
+- evidence: `go test -tags=with_db ./sim/shaman/warden/` -> "forever_test.go:467: block 0.048, parry 0.048 and block value 56, want a shield's block and Spirit Weapons' parry". fddbd4ac0 (Warden Balanced Phase 0 re-rank) swapped ten items in the request the test reads and drops its Defense: 5% base block/parry less 0.04% a missing Defense point against a level 63 boss gives 4.8% with about 305 Defense, so the shield (block value 56) and Spirit Weapons are there and the outcome table is right. The same run also shows TestEnhancement's TPS/DPS baselines drifting (336.276 -> 336.559 DPS), likely d1c2861b9's Maelstrom Weapon item-proc change (not tank scope).
+- proposed fix: lower the floor to `sheet.Block < 0.04 || sheet.Parry < 0.04` (a Warden with no shield has 0 block, so the block check still catches that; the parry floor's margin against a missing Spirit Weapons is not measured), or pin the test to its own fixed gear instead of the bench request; regenerate the enhancement baselines.
+- needs: worker fix
+
 ### tank_mechanics-20261205-2: Righteous Fury's two threat rows multiply (Holy x3.42) with no source for that; at 80% all threat, adding them instead (x2.7) takes 17% off the paladin's TPS and drops it below the warrior and bear
 - severity: high (moves Protection paladin's place in the tank ranking; the reading itself may well be right)
 - affects: Protection paladin (all three Level 60 presets; Max threat and Balanced now seal Righteousness, so nearly all their non-white threat is Holy); the same rule decides Defensive Stance x Defiance and Bear Form x Feral Instinct, smaller there

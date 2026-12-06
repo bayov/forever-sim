@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
  },
- "last_pass_at": "2026-12-06T12:55:00Z",
- "pass": 98,
+ "last_pass_at": "2026-12-06T19:45:00Z",
+ "pass": 99,
  "result": "quiet",
- "note": "fec6eefac..6069ef8be: mage and Enhancement Phase 0 gear re-rank (rotations unchanged), Bloodmail Regalia Forever set rows (no preset wears 2+ pieces), rotopt tooling. No APL change. Updated rotations-20261205-1 (mage__frostfire now has a stale 10455 line). req_apl_drift.py missing from repo.",
+ "note": "6069ef8be..ba4bd132d: Dec 7 hotfix exact values (rogue finishers/poisons, Dual Wield Spec 50/100, Improved Mind Flay, hunter, paladin), warrior and Enhancement gear re-ranks, Enhancement Maelstrom Lightning Bolt moved above Earth Shock (confirmed +0.65/+0.92 at 180 s). Rogue finisher re-checks (Rupture in Combat/Mutilate, Subtlety Rupture 5 CP or none, Mutilate Eviscerate 5 CP) all lose. No new finding.",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_d7ac19d_3000it_seed424242.tsv",
- "checked_at": "2026-12-06T12:55:00Z"
+ "baseline": "baseline_ba4bd13_3000it_seed424242.tsv",
+ "checked_at": "2026-12-06T19:24:56Z"
 }
