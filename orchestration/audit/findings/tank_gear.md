@@ -2,6 +2,14 @@
 
 ## Open
 
+### tank_gear-20261206-2: Every tank list and set wears the Watchers' Tracker's and Watcher's Signets, which the pool now excludes (user, 2026-12-06: no Watchers rings yet)
+- severity: medium (two ring slots on all 13 tank lists; swap effect not measured, estimate only)
+- affects: all tank presets: bear (balanced, balanced_horde, max threat, max survival), paladin (4 incl. Alliance copy), Warden (4 incl. Alliance copy), warrior (3 + Alliance copy), their gear sets and tankbench requests
+- found: 2026-12-06, master 6069ef8be
+- evidence: `grep` of ids 275975 and 275980 in ui/*/gear_sets/level60_phase0_{druid_bear,paladin_protection,shaman_warden,warrior_protection}_*.gear.json hits every set; `phase0_check.py` prints "excluded from the pool: Not in Phase 0 (user, 2026-12-06): no Watchers rings yet" for them on each tank row. Check output: /tmp/audit-work/tank_gear/c.txt. Same cause as the healer_gear finding.
+- proposed fix: re-run the tank Phase 0 searches (bis_phase0.sh) with the rings out, then regenerate lists, sets, requests and the other-faction copies.
+- needs: worker fix
+
 ### tank_gear-20261206-1: Paladin Balanced wears Max threat's gear since 1756f280c, but its published Phase 0 list (and score 3295.98) is the old one
 - severity: medium (the Balanced list, its score and the public bis.json describe gear the preset no longer wears; the worn set is +82 on the bench)
 - affects: Protection paladin Balanced (ui/protection_paladin/bis/level60_phase0_paladin_protection_balanced.bis.json, phase0_specs.json row, gear set and request)

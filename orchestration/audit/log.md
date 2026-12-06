@@ -849,3 +849,15 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-06 06:54 | fairness | pass 78 | master fec6eefac | quiet | Enhancement re-rank explains movement; baseline refreshed
 2026-12-06 06:54 | healer_gear | pass 26 | master fec6eefac | quiet | no healer rows changed; open findings updated
 2026-12-06 06:54 | tank_gear | pass 27 | master fec6eefac | quiet | no tank rows changed; open findings unchanged
+2026-12-06 07:00 | results | pass 127 | master 6069ef8be | quiet | no new id; evidence added to results-20261206-1 (mage and Enhancement numbers stale in builds.json)
+2026-12-06 07:00 | rotations | pass 98 | master 6069ef8be | quiet | no APL change; rotations-20261205-1 updated
+2026-12-06 07:00 | gear | pass 98 | master 6069ef8be | 2 new findings | gear-20261206-3 (high): ~40 DPS lists not re-ranked on no-budget pool; -4 imp-gw request stale
+2026-12-06 07:00 | consumables | pass 131 | master 6069ef8be | quiet | new mage sets add evidence to consumables-20261205-1
+2026-12-06 07:00 | mechanics | pass 127 | master 6069ef8be | quiet | Bloodmail set bonuses match client 71309
+2026-12-06 07:00 | fairness | pass 79 | master 6069ef8be | quiet | only Enhancement and mages moved; race evidence added to open findings
+2026-12-06 07:00 | healer_rotations | pass 41 | master 6069ef8be | quiet | mage filler re-gear drops raid carry; evidence on healer_rotations-20261124-1
+2026-12-06 07:00 | healer_gear | pass 27 | master 6069ef8be | 1 new finding | healer_gear-20261206-1 (medium): Watcher's Signet still worn, now out of pool
+2026-12-06 07:00 | healer_fairness | pass 45 | master 6069ef8be | 1 new finding | healer_fairness-20261206-1 (medium): heal_builds.json raid carries stale after mage filler re-gear
+2026-12-06 07:00 | tank_rotations | pass 46 | master 6069ef8be | quiet | baseline unchanged
+2026-12-06 07:00 | tank_gear | pass 28 | master 6069ef8be | 1 new finding | tank_gear-20261206-2 (medium): tank lists wear Watchers rings now out of pool
+2026-12-06 07:00 | tank_fairness | pass 48 | master 6069ef8be | 1 new finding | tank_fairness-20261206-1 (high): no tank list re-searched under no-gold-line ruling

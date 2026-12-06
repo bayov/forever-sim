@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
  },
- "last_pass_at": "2026-12-06T14:00:00Z",
- "pass": 97,
+ "last_pass_at": "2026-12-06T12:53:15Z",
+ "pass": 98,
  "result": "findings",
- "note": "Pass 97: master fec6eefa. Enhancement re-rank clean (list 1060.9, request 1055.4, set equals list). New gear-20261206-2: Subtlety request Undead Horde wears NightElf list with Alliance-only 19100.",
+ "note": "Pass 98: master 6069ef8b. New gear-20261206-3 (lists not re-ranked on no-budget pool; Watchers signets out), -4 (imp-gw request old set).",
  "client_build": "1.60.1.71139",
  "checked_at": "2026-12-06T06:54:27Z"
 }
