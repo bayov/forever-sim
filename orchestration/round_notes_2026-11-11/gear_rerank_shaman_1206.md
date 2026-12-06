@@ -156,7 +156,19 @@ Open: the list's owner decides on the 7 DPS request gap above.
 
 ## Restoration (shaman_restoration)
 
-PENDING
+INCOMPLETE: no list, gear set, effects or requests were written; the shipped Restoration files are unchanged.
+
+- First run (9f0a6c9) crashed after 6995 s in the shortlist set-bonus stage: "Aura The Furious Storm (Spell) already registered"
+  (`foreverOnCast` registering the aura twice when the search forces a set bonus on top of a worn one). Fixed on this branch.
+- Rerun `SPEC=shaman_restoration tools/rotopt/bis_phase0.sh` on 9999639: the shortlist built in 47m57s (crash fix holds), start
+  score 140.4 (mana 5501). Round 1 took 55m53s and picked ranged Totem of Urgency (+0.4, 140.8); round 2 had picked head Crown of
+  The Five Thunders (+0.5, 141.3) when the 2 h background cap killed it. At least 3 more rounds, the 20000-iteration confirms and
+  the enchant ranking remained.
+- The shortlist is cached for 9999639's code, so a rerun skips the 48 min, but it still needs well over 2 h; it needs a session
+  without the 2 h cap (or a smaller SHORTLIST_N / fewer search iterations).
+- Maelstrom Weapon ruling (d1c2861) does not apply: the talents put 3 points in Enhancement. Skipped items, requests, Alliance
+  copy, dc90a47 marks and phase0_check: not done (no list).
+- Recall check and guide items: in the recall section above; ALLOW_UNLISTED did not appear in either log.
 
 ## Warden Balanced (`shaman_warden_balanced`, tank)
 
@@ -319,6 +331,7 @@ with other Shaman runs (same three unlisted items).
 
 ## Open problems
 
+1. Restoration re-rank not finished (2 h cap); rerun in an uncapped session from the cached shortlist.
 1. Hand-check rows for Warden Balanced's unlisted 13091, 19088, 281637 (not picks).
 2. Pool gaps with no row: 1981, 249398 (ilvl floor by the parent's call, yet guide items); Totem of Thunder 228176 dropped by the Enchanting-craft filter.
 3. Enhancement Level 60 request 7 DPS under its list, cause unknown; shipped APLs' Blackhand's Breadth id 10455 stale against 13965.
