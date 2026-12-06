@@ -178,7 +178,7 @@ func TestForeverGhostlyStrikeOpener(t *testing.T) {
 }
 
 // Hemorrhage raises the rogue's Garrote too: by 40% since the Dec 7 tuning (Blizzard 2026-12-04 class
-// tuning (t/2438971), was 15%), multiplied with Garrote's +18% base.
+// tuning (t/2438971), was 15%), on Garrote's tick of 109 (server hotfix push 114623).
 func TestForeverHemorrhageGarrote(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, subtletyPresetTalents, 18805, 18805, 1)
 	target := rogue.CurrentTarget
@@ -188,7 +188,7 @@ func TestForeverHemorrhageGarrote(t *testing.T) {
 	rogue.HemorrhageAuras.Get(target).Activate(sim)
 	ap := rogue.Garrote.MeleeAttackPower(target)
 	multiplier := rogue.Garrote.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], true)
-	want := (92 + 0.03*ap) * 1.18 * 1.40 * multiplier
+	want := (109 + 0.03*ap) * 1.40 * multiplier
 	dot.TickOnce(sim)
 	if got := metrics.TotalDamage; math.Abs(got-want) >= 1 {
 		t.Errorf("Garrote under Hemorrhage ticks for %.3f, want %.3f", got, want)
