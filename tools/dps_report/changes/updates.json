@@ -9179,7 +9179,7 @@
    "title": "Class tuning incoming, December 4 and 7",
    "date": "2026-12-05",
    "baselineData": "fb177b9cbef523573e1fc887983b19c05d00006a",
-   "endData": null,
+   "endData": "defc9b47b9595f19e54ab228ea1b5064b8f3adef",
    "lines": [
     {
      "title": "Class Tuning Incoming – December 4, 7: Hunter lines live since Dec 4, the rest modelled for Monday Dec 7",
@@ -9253,6 +9253,61 @@
     "label": "Class Tuning Incoming – December 4, 7",
     "url": "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-december-4-7/2438971"
    }
+  },
+  {
+   "id": "2026-12-06-tuning-followup",
+   "type": "sim",
+   "title": "Tuning follow-up: Shadowmeld, Protection Paladin seal, Enhancement build",
+   "date": "2026-12-06",
+   "baselineData": "defc9b47b9595f19e54ab228ea1b5064b8f3adef",
+   "endData": null,
+   "lines": [
+    {
+     "title": "Shadowmeld no longer opens Ambush or Ravage; Protection Paladin Balanced on Seal of Fury; Enhancement build and gear re-picked",
+     "kind": "sim",
+     "classes": [
+      "Rogue",
+      "Druid",
+      "Shaman",
+      "Paladin"
+     ],
+     "builds": [
+      "rogue__subtlety",
+      "rogue__mutilate",
+      "rogue__seal-fate-daggers",
+      "rogue__combat-daggers",
+      "druid__feral-cat",
+      "druid__feral-cat-duty-ff",
+      "shaman__enhancement-level60",
+      "shaman__enhancement-imp-gw",
+      "shaman__enhancement-water-shield",
+      "shaman__enhancement-mana-tide"
+     ],
+     "races": [
+      "Night Elf"
+     ],
+     "note": "Shadowmeld isn't the Stealth form, so it no longer opens Ambush or Garrote, and Ravage and Pounce lost it in Blizzard's November 10 hotfix; the Night Elf rotations stop using it. Night Elf rows, DPS at 180 s: Subtlety 1026.3 to 1013.1 (first to third), Feral 1045.0 to 1034.8 (still first; Faerie Fire duty 1040.0 to 1029.1), Mutilate 942.2 to 947.1 (ninth to fifth), Seal Fate Daggers 932.6 to 937.7 (seventh to third), Combat Daggers 888.0 to 886.9. Subtlety now plays Undead, 1022.9. Protection Paladin's Balanced preset holds Seal of Fury on every boss instead of Seal of Righteousness: Balanced score 4,490 to 4,475, Max threat score 5,224 to 5,065, Max survival score 2,291 to 2,706; the Max threat and Max survival presets don't move, nor do the bear presets. Enhancement always takes Spirit Weapons; the Improved Ghost Wolf build takes 053303102-055030110051212051-02 and the main build 053303102-055030110012251-02 (no third point of Tidal Focus over the melee cap). Its Phase 0 gear: The Blackrock Slicer for Brain Hacker, Totem of the Maelstrom for Burning Totem, Heart of Wyrmthalak for Darkmoon Card: Maelstrom, Spellblasting on the two-hander for Crusader, Spell Power on the neck, Mystic Rugged Armor Kit on the feet. Enhancement 1038.0 to 1055.2, Improved Ghost Wolf 1038.0 to 1043.9, Water Shield 977.3 to 992.1, Mana Tide 933.5 to 946.2.",
+     "source": {
+      "label": "Blizzard: WoW Forever Hotfixes, November 10, 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-10-2026"
+     },
+     "commits": [
+      "d3a6d1874",
+      "e34528f99",
+      "f370c4102",
+      "9ae8506d7",
+      "414bc139c",
+      "5f8c0ce3e",
+      "f019dff6e"
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "commit": "b02ddefd1",
+     "why": "gear-list tooling: set bonus values for the effects files; no preset moves (probe)"
+    }
+   ]
   }
  ]
 }
