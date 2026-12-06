@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_mm",
   "apl": "mm",
   "published": {
-    "dps": 1012.1,
-    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 1045.6,
+    "source": "verify.py on this request after the Marksmanship Phase 0 re-rank of 2026-12-06 (new list picks: head, neck, shoulder, back, hands, legs, feet, rings), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1012.1,
+    "dps": 1045.6,
     "stderr": 0.24,
     "iters": 20000,
     "ok": true,
-    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 1045.6 (0.3)"
   },
   "summary": "Marksmanship with a cat instead of Lone Wolf. The pet does about 13% of the damage.",
   "keyTalents": [
