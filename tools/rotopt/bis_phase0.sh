@@ -104,8 +104,8 @@
 # mobs. AOE_TARGETS=0 leaves it out.
 #
 # The talents are the ones the user plays (2026-11-14), not the report's: TALENTS sets them, and
-# the default is 053303102-055030110051202141-03. Next to the report's build it takes Improved
-# Ghost Wolf 2 for Spirit Weapons and one Maelstrom Weapon point (4). The user's string had
+# the default is 053303102-055030110051012251-02. Next to the report's build it takes Improved
+# Ghost Wolf 2 for Spirit Weapons and one Maelstrom Weapon point (4). Since 2026-12-06 it is the Level 60 row's Spirit Weapons string. The user's string had
 # Ancestral Knowledge 4 and Spirit Weapons 1, 14 points above Flurry's row, so it broke the tree
 # rule (2026-11-25).
 #
