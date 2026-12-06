@@ -35,11 +35,14 @@ func (rogue *Rogue) ApplyTalents() {
 	rogue.applyRiposte()
 }
 
-// dwsMultiplier returns the offhand damage multiplier: 25/50% under Forever, from the November 2
-// development notes (was 5 ranks at 5%; client 13715 unchanged in 1.60.1.70753). Classic's is 10% a
-// rank (standards 37: notes-only values are gated under Forever).
+// dwsMultiplier returns the offhand damage multiplier: 50/100% under Forever since Dec 7. The two
+// ranks read trait definition 145965's curve 128136, 25/50 in client 1.60.1.71309 (as the November 2
+// development notes had it) and 50/100 in server hotfix push 114623 (2026-12-05, CurvePoint rows
+// 372078/372079), which Blizzard's 2026-12-04 class tuning post doesn't list. Classic's is 10% a rank.
+const foreverDualWieldSpecializationPerRank = 0.5
+
 func (rogue *Rogue) dwsMultiplier() float64 {
-	return 1 + core.TernaryFloat64(rogue.Env.IsForever(), 0.25, 0.10)*float64(rogue.Talents.DualWieldSpecialization)
+	return 1 + core.TernaryFloat64(rogue.Env.IsForever(), foreverDualWieldSpecializationPerRank, 0.10)*float64(rogue.Talents.DualWieldSpecialization)
 }
 
 // opportunityMultiplier is Backstab, Garrote, Ambush and Mutilate's: 4% a rank, 5 ranks under the

@@ -1854,12 +1854,13 @@ func ForeverFuriousHowlAura(unit *Unit, spellID int32, ap float64) *Aura {
 // 2026-11-03 (foreverchanges.pro, read from the realms' hotfix cache; Blizzard's 11-02 notes give
 // the same values) raised them to 20 / 35 / 50 / 75 / 100. Blizzard 2026-12-04 class tuning
 // (t/2438971), live Dec 4 (hotfix post t/2403040/19): 90 at max rank (was 100), lower ranks reduced
-// proportionately, so x0.9 rounded: 18 / 32 / 45 / 68 / 90, and rank 5 (20906, level 60) gives 90.
+// proportionately: hotfix push 114597 gives 15 / 30 / 45 / 65 / 90 (1299346, 1299348, 19506, 20905,
+// 20906), and rank 5 (20906, level 60) gives 90.
 // A hunter still keeps every rank learned and casts the strongest (standards 8a; bestLearnedRank).
 const ForeverTrueshotAuraRank5RAP = 90
 
 var foreverTrueshotAuraLevel = [...]int{0, 25, 32, 40, 50, 60}
-var foreverTrueshotAuraRAP = [...]float64{0, 18, 32, 45, 68, ForeverTrueshotAuraRank5RAP}
+var foreverTrueshotAuraRAP = [...]float64{0, 15, 30, 45, 65, ForeverTrueshotAuraRank5RAP}
 
 // bestLearnedRank is the strongest value among the ranks learned by level, for Forever spells
 // whose top rank gives less than a lower one. Players can cast any rank they have learned.

@@ -3,6 +3,7 @@ package dpsrogue
 import (
 	"math"
 	"testing"
+	"time"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -10,10 +11,11 @@ import (
 )
 
 // Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: the rogue lines with no older test to
-// carry them. The others are in the tests they changed: Eviscerate +11%
-// (TestForeverEviscerateAttackPower), Deadly Poison +35% (TestForeverDeadlyPoisonAttackPower),
-// Instant Poison +20% (TestForeverInstantPoisonAttackPower), Garrote +18%
-// (TestForeverGarroteTicksOnLiveStats), Rupture +18% (TestForeverRuptureTicksOnLiveStats), Mutilate
+// carry them. The client values of Eviscerate, the poisons, Garrote and Rupture (server hotfix push
+// 114623) are in sim/rogue/class_tuning_1207_test.go, and the ticks in the tests they changed:
+// TestForeverDeadlyPoisonAttackPower, TestForeverGarroteTicksOnLiveStats and
+// TestForeverRuptureTicksOnLiveStats (the attack power shares unchanged:
+// TestForeverEviscerateAttackPower, TestForeverInstantPoisonAttackPower). Mutilate
 // 100% weapon damage (TestForeverMutilateHundredPercent), Aggression 10/20/30%
 // (TestForeverFlawlessExecutionAndAggression), Hemorrhage's 40% on Rupture and Garrote
 // (TestForeverRuptureTicksOnLiveStats, TestForeverHemorrhageGarrote) and Death Mark's cap +50%
@@ -71,8 +73,8 @@ func TestForeverHemorrhageWeaponDamage(t *testing.T) {
 	}
 }
 
-// Boot Knife, when it triggers, takes 10 Energy off the next finishing move and only that one;
-// builders keep their cost. Boot Knife 5/5 triggers on every landed Shank.
+// Boot Knife, when it triggers, takes 10 Energy off the next finishing move and only that one, for
+// 10 sec; builders keep their cost. Boot Knife 5/5 triggers on every landed Shank.
 func TestForeverBootKnifeNextFinisher(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "-000000000200000005-00000000000000005", 18805, 18805, 1)
 	target := rogue.CurrentTarget
@@ -88,6 +90,9 @@ func TestForeverBootKnifeNextFinisher(t *testing.T) {
 	}
 	if !rogue.BootKnifeAura.IsActive() {
 		t.Fatal("Boot Knife triggered but its finisher discount isn't up")
+	}
+	if got := rogue.BootKnifeAura.Duration; got != 10*time.Second {
+		t.Errorf("Boot Knife's discount lasts %s, want 10s (1329285, DurationIndex 1)", got)
 	}
 	if got := rogue.Eviscerate.Cost.GetCurrentCost(); got != eviscerate-10 {
 		t.Errorf("Eviscerate after Boot Knife costs %.0f, want %.0f", got, eviscerate-10)

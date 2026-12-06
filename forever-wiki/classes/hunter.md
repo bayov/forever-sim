@@ -10,15 +10,15 @@ Warning on multi-rank NEW and CHANGED talents: the footage showed rank 1 only. T
 
 ## Blizzard class tuning of December 4, 2026
 
-Blizzard's "Class Tuning Incoming - December 4, 7" (t/2438971, Kaivax, 2026-12-04), live for the hunter on Dec 4 (hotfix post t/2403040/19). Client 71309 bakes none of it; the sim takes the post's values under Forever.
+Blizzard's "Class Tuning Incoming - December 4, 7" (t/2438971, Kaivax, 2026-12-04), live for the hunter on Dec 4 (hotfix post t/2403040/19). Client 71309 bakes none of it; hotfix push 114597 (wago.tools, logged 2026-12-04) carries it, and the sim takes the push's values under Forever (checked 2026-12-06).
 
-- Hunter's Mark grants 90 ranged attack power at max rank (was 143), lower ranks in proportion: 16 / 37 / 62 / 90 (were 26 / 59 / 98 / 143). This retires the 2026-10-23 ruling on 143.
-- Trueshot Aura grants 90 at max rank (was 100), lower ranks in proportion: 18 / 32 / 45 / 68 / 90 (were the 2026-11-03 hotfix's 20 / 35 / 50 / 75 / 100).
-- Arcane Shot deals about 30% less at every rank: 18 / 25 / 35 / 60 / 84 / 123 / 154 / 196 (rank 8 280 -> 196 on the tracker; the lower ranks are x0.7 rounded).
-- Lone Wolf: 15% damage done with no pet out (was 20%).
-- Volley has a 30 sec cooldown (it had none).
-- Strider Kick shares a cooldown with Aimed Shot and Multi-Shot.
-- Summon Hawk's dive bomb deals about 25% less: 24 / 35 / 64 / 81 (rank 4 108 -> 81 on the tracker). The hawk's own swings are left as they were (notes.md Need to Verify).
+- Hunter's Mark grants 90 ranged attack power at max rank (was 143), lower ranks in proportion: 15 / 35 / 60 / 90 (were 26 / 59 / 98 / 143; push 114597's rows for 1130, 14323, 14324, 14325). This retires the 2026-10-23 ruling on 143.
+- Trueshot Aura grants 90 at max rank (was 100), lower ranks in proportion: 15 / 30 / 45 / 65 / 90 (were the 2026-11-03 hotfix's 20 / 35 / 50 / 75 / 100; push 114597's rows for 1299346, 1299348, 19506, 20905, 20906).
+- Arcane Shot deals 30% less at every rank, rounded down: 18 / 25 / 35 / 60 / 84 / 122 / 154 / 196 (push 114597's rows for 3044 and 14281-14287). Its attack power share is server side; the push shows nothing of it, so the sim keeps 15%.
+- Lone Wolf: 15% damage done with no pet out (was 20%): both of 415370's effects, the damage done aura and the dummy, go 20 -> 15.
+- Volley has a 30 sec cooldown (it had none), one category (2521) for its three ranks.
+- Strider Kick shares a cooldown with Aimed Shot and Multi-Shot: push 114597 puts it in their category 2 with an 8 sec category cooldown (Aimed Shot's and Multi-Shot's is 6 sec), and its tooltip now says so. A Strider Kick holds both shots 8 sec, a shot holds Strider Kick 6 sec, as the sim's one timer does.
+- Summon Hawk's dive bomb deals about 25% less: 24 / 35 / 64 / 81 (were 32 / 47 / 85 / 108) plus 4% of ranged attack power (was 5%, the spell's fourth effect, $s4 in the tooltip). Push 114597's rows for rank 4 and for the 4% are logged on build 71139 only (wago.tools caught the rest on 71309 too). No row touches the hawk's own swings (its scaling is server side), so they are left as they were (notes.md Need to Verify).
 - Client 71309 also widens Wildstalker Armor's 3 piece (1301012) from Frost and Freezing Trap to all four traps, 3 sec off each (finding mechanics-20261205-3).
 
 The Level 60 presets after it (re-tuned 2026-12-05; knob searches at 120, 180 and 300 sec, `tools/rotopt/hunter_presets.sh`; 180 sec, 20,000 iterations):
@@ -41,7 +41,7 @@ Blizzard's development notes of 2026-11-02 (post 9) raise the hunter's damage. C
 - Serpent Sting deals 15 / 35 / 70 / 130 / 200 / 290 / 375 / 500 / 675 over 15 sec (was 10 to 555). The notes raise its attack power share from 3% to 5% a tick; no table has it.
 - Sniper Shot adds 320 / 450 / 590 (was 160 / 225 / 295).
 - Aspect of the Hawk gives 20 / 35 / 50 / 70 / 90 / 110, Classic's values, replacing the 2026-10-28 hotfix's 15 / 22 / 30 / 38 / 47 / 55 (which client 70753 still has). Rank 7 stays 120.
-- Trueshot Aura gives 20 / 35 / 50 / 75 / 100 (client 70753 and the 10-28 hotfix: 15 / 22 / 30 / 40 / 50). Superseded by the 2026-12-04 class tuning (18 / 32 / 45 / 68 / 90, above).
+- Trueshot Aura gives 20 / 35 / 50 / 75 / 100 (client 70753 and the 10-28 hotfix: 15 / 22 / 30 / 40 / 50). Superseded by the 2026-12-04 class tuning (15 / 30 / 45 / 65 / 90, above).
 - Barrage is 5 / 10 / 15% on Aimed Shot, Multi-Shot and Volley, and Lightning Reflexes 3% Agility a rank, as in Classic (client 70753: 3 / 7 / 10% and 2% a rank).
 
 From client 70753 itself: every trap shares one 30 sec cooldown (Freezing Trap and Frost Trap join the Fire traps' category 411, renamed "Hunter Traps"). The notes also fix Hunter's Mark (rank 4 above rank 3, and no stacking of ranks), Lacerating Strikes (a new bleed always replaces the old one) and pets keeping their attack speed passives; the sim already had those. Efficiency covers Lacerate (its class mask has Lacerate's bit on every client since 70425). The hunter talent tree is the same as the 10-30 hotfix's.
@@ -55,7 +55,7 @@ Beast Mastery:
 - Deadly Aspects (replaces Improved Aspect of the Hawk): 2% a rank for Auto Shot to give Quick Shots (30% ranged attack speed, 12 sec) while Aspect of the Hawk is up, and for a melee auto attack to give Quick Strikes (30% melee attack speed, 12 sec) while Aspect of the Beast is up. The haste and duration do not grow with the ranks.
 - Endurance Training 3% pet health and armor a rank. Focused Fire 1% a rank on everything the hunter and the pet deal while the pet is out. Unleashed Fury 3% a rank on pets and hawks. Ferocity 2% crit a rank on pets and hawks. Frenzy is Classic's.
 - Improved Mend Pet 15 / 50% cleanse and 10 / 20% cheaper (the cost curve read +10 / +20, a cost increase, until client 1.60.1.70425 turned it to -10 / -20; the sim casts no Mend Pet). Spirit Bond 1% health every 10 / 5 sec. Bestial Discipline 10 / 20% pet focus regen and 25 / 50% mana regen while casting.
-- Summon Hawk (16 points): the dive bomb deals 32 / 47 / 85 / 108 (24 / 35 / 64 / 81 since the 2026-12-04 class tuning) (ranks at 25 / 36 / 48 / 60) plus 5% of ranged attack power, for 11% of base mana at every rank (189 at 60; server hotfix of 2026-11-10, was 80 / 105 / 135 / 190). The hawk it leaves attacks for 18 sec, at most 2 at once. 6 sec cooldown shared with Arcane Shot.
+- Summon Hawk (16 points): the dive bomb deals 32 / 47 / 85 / 108 (24 / 35 / 64 / 81 since the 2026-12-04 class tuning) (ranks at 25 / 36 / 48 / 60) plus 5% of ranged attack power (4% since the 2026-12-04 class tuning), for 11% of base mana at every rank (189 at 60; server hotfix of 2026-11-10, was 80 / 105 / 135 / 190). The hawk it leaves attacks for 18 sec, at most 2 at once. 6 sec cooldown shared with Arcane Shot.
 - Intimidation gives the pet's next attack 100% more crit, 8% of base mana, 1 min. Bestial Wrath is Classic's (50% pet damage for 18 sec, 2 min, 12% of base mana).
 - Gone: Improved Aspect of the Hawk, Thick Hide (folded into Endurance Training), Improved Eyes of the Beast (baseline).
 - The launch realms' hotfix of 2026-10-30 (wago.tools hotfix rows, region 91, on client 1.60.1.70707, read with `tools/sources/hotfixes.py`) moves Pathfinding from row 2 column 3 to row 3 column 1 and Improved Revive Pet from column 4 to column 3 of row 2, so the two swap places in the talent string (5th and 6th digit). With Pathfinding out of row 2, rows 1 and 2 hold one point less, so the Level 60 Beast Mastery build (`5020121505021241-00520503005`) no longer reaches row 3; its Pathfinding point went to Improved Aspect of the Monkey (`5021201505021241-00520503005`, 2026-11-01). Neither talent is simulated, so no result moved.

@@ -218,15 +218,16 @@ func TestCooldowns70425(t *testing.T) {
 }
 
 // TestImprovedMindFlay checks Improved Mind Flay after Blizzard's 2026-12-04 class tuning
-// (t/2438971), live Dec 7: each tick deals 18/25% more than the one before it (was 10/20%),
-// compounding (1, 1.18, 1.3924 at 1 point; 1, 1.25, 1.5625 at 2).
+// (t/2438971), live Dec 7: each tick deals 18/35% more than the one before it (was 10/20%;
+// hotfix push 114623, curve 83151 18/35, where the post says 18/25), compounding (1, 1.18,
+// 1.3924 at 1 point; 1, 1.35, 1.8225 at 2).
 func TestImprovedMindFlay(t *testing.T) {
 	for _, c := range []struct {
 		points int32
 		want   []float64
 	}{
 		{1, []float64{1, 1.18, 1.18 * 1.18}},
-		{2, []float64{1, 1.25, 1.25 * 1.25}},
+		{2, []float64{1, 1.35, 1.35 * 1.35}},
 	} {
 		_, sp := newShadowPriestSim(t, "00503523103--50052101231302051")
 		sp.Talents.ImprovedMindFlay = c.points

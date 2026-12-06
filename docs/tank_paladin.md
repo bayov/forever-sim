@@ -89,13 +89,13 @@ Through rotopt's objective (the template's defaults, 2,000 iterations) it is 334
 |---|---|---|---|---|
 | Righteous Fury (25780) | +33% all threat, +90% more on Holy (effects 4 and 0, each its own factor), 30 min, 30% of base mana | 1.33 x, Holy 1.9 x on top, on for the fight (option) | client | right; 1.8 x all threat under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 |
 | Improved Righteous Fury's damage cut (Righteous Fury effect 1) | 0 base, the talent's 3% a rank | 3% a rank while Righteous Fury is on | client | right; 4% a rank under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 |
-| Seal of Fury (20423 at 58, 1311649 to 20422 below) | 200 mana, 30 sec; each white hit 35 Holy (20418) + 10% of spell power; with a shield an absorb of 50% of the hit; Judgement of Fury (20414): 153 + 3.69 a level to 64, 8.76% spread, 42.9% of spell power, ranged table and a ranged special since the Nov 11 hotfixes (never dodged, parried or blocked), then a 3 sec taunt (20232) | **missing** | client; wowsims/forever's seal_of_fury.go reads the same | **built** (`seal_of_fury.go`); since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 the absorb is 100% of the hit and the hit and Judgement of Fury deal x0.82 ("approximately 18%" less, notes.md Need to Verify) |
+| Seal of Fury (20423 at 58, 1311649 to 20422 below) | 200 mana, 30 sec; each white hit 35 Holy (20418) + 10% of spell power; with a shield an absorb of 50% of the hit; Judgement of Fury (20414): 153 + 3.69 a level to 64, 8.76% spread, 42.9% of spell power, ranged table and a ranged special since the Nov 11 hotfixes (never dodged, parried or blocked), then a 3 sec taunt (20232) | **missing** | client; wowsims/forever's seal_of_fury.go reads the same | **built** (`seal_of_fury.go`); since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 (hotfix push 114696, 1.60.1.71309+hf) the absorb is 100% of the hit (effect 1, 50 -> 100), the hit 29 Holy + 8.2% of spell power at rank 7 (lower ranks 5 / 7 / 11 / 16 / 21 / 26, were 6 / 9 / 14 / 19 / 25 / 32) and Judgement of Fury 125 + 3.03 a level + 35.2% (lower ranks' base and per level cut the same ~18%): the rows' own values, no multiplier |
 | Seal of Fury's effect 0 / Judgement of Fury's effect 2 | a dummy of 1607 + 42 a level, 9% / 18% of spell power | - | client, no tooltip names it | not read, a call (below) |
 | Judgement of Fury's taunt (20232) | taunt, 3 sec | - | client | not modelled: a tank on top gains nothing from a taunt |
 | Seal of Righteousness (20293) | the DPS audit's | right | client, wowsims/forever | right; 97 behind Seal of Fury at Balanced (Valor set) |
 | Judgement (20271) | 6% of base mana, 10 sec, off the global cooldown, doesn't consume the seal | the same | client | right |
-| Holy Shield (20925 / 20927 / 20928) | 30% block, 4 charges, 10 sec, 75 / 110 / 153 a block, 8% of spell power, 1.2 x threat, 100 / 150 / 195 mana at 30 / 40 / 50, one 10 sec category cooldown (931) | the same, each rank its own cooldown | client | right; the ranks now share their cooldown; block damage x0.82 under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 |
-| Holy Shield rank 4 (1239570) | 60, 240 mana, 221 a block, the rest as above | **missing** (the top rank was 20928) | client (new in the hotfix) | **added** |
+| Holy Shield (20925 / 20927 / 20928) | 30% block, 4 charges, 10 sec, 75 / 110 / 153 a block, 8% of spell power, 1.2 x threat, 100 / 150 / 195 mana at 30 / 40 / 50, one 10 sec category cooldown (931) | the same, each rank its own cooldown | client | right; the ranks now share their cooldown; under Forever since Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7 (hotfix push 114696) 62 / 90 / 125 a block and 6.5% of spell power (were 75 / 110 / 153 and 8%) |
+| Holy Shield rank 4 (1239570) | 60, 240 mana, 221 a block (181 since Dec 7, hotfix push 114696), the rest as above | **missing** (the top rank was 20928) | client (new in the hotfix) | **added** |
 | Holy Strike (10333) | 20 mana, 10 sec (category 2404), 50% weapon + 93 Holy, Holy school, melee table | the DPS audit's | client | right; its threat is its damage x Righteous Fury x Iron Creed (no flat threat in the rows) |
 | Consecration (20924) | 565 mana, 8 sec, 8 sec cooldown | the DPS audit's | client | right |
 | Templar's Bulwark (1311015, talent) | absorb 100% of max health, 8 sec, 110 mana, 5 min, off the global cooldown, Forbearance | **missing** (the talent did nothing) | client; wowsims/forever's templars_bulwark.go | **built** (`templars_bulwark.go`) |
@@ -245,6 +245,13 @@ mana tie-break, -36 at 10,000 iterations on both seeds; Max threat and Balanced 
 
 Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: Righteous Fury 80% all threat (was 33%), Seal / Judgement of
 Fury and Holy Shield's damage x0.82, Seal of Fury absorbs 100% of its damage, Improved Righteous Fury 4 / 8 / 12%.
+(Settled 2026-12-06 from hotfix push 114696: the rows cut each rank's base points, per level and coefficient by
+about 18%, rounded to whole points: Seal of Fury 35 -> 29 and 10% -> 8.2%, Judgement of Fury 153 + 3.69 -> 125 + 3.03 a
+level and 42.9% -> 35.2%, Holy Shield 221 -> 181 and 8% -> 6.5%. The sim takes those rows since; the x0.82 below was
+the guess this round tuned on. Base and spell power come out the same as x0.82, but the raid's Judgement of the
+Crusader (161 Holy damage taken, added through each spell's coefficient outside the damage multiplier) now drops with
+the coefficients, so at 180 s, 1,000 iterations, seed 1 (tankbench) the presets move: balanced 3403 -> 3352 (its
+objective; SafeDPS 2145 -> 2121), max survival 1246 -> 1193 (1702 -> 1679), max threat 4148 -> 4136 (2240 -> 2234). Improved Righteous Fury's trait curve 82954 reads -4 / -8 / -12 in push 114696.)
 Re-tuned as in round 5 (rotopt `-template paladin_tank` on the six scoring bosses, 1,000 a candidate, 3,000 to confirm,
 `-freeze bulwarkAt`; paired `abtest`, 10,000 on seeds 1 and 2 for every change taken):
 
