@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
  },
- "last_pass_at": "2026-12-06T00:46:17Z",
- "pass": 44,
- "result": "quiet",
- "baseline": "001cdfc3c",
- "note": "Pass 44, master d7ac19d25: quiet; only sim/druid/prowl.go (Shadowmeld no longer stealth, read only by Ravage) and a ravage.go comment changed, no healer request reaches them; pass 43 table (bench_001cdfc.tsv) stands.",
+ "last_pass_at": "2026-12-06T13:04:00Z",
+ "pass": 45,
+ "result": "findings",
+ "baseline": "6069ef8be",
+ "note": "Pass 45, master 6069ef8be: findings; the Frost mage filler's Phase 0 re-rank (3289048df) cuts every raid healer 0.11-0.13 (Holy 1.703, druid 1.605, shaman 1.586, paladin 1.570, order unchanged), tank row identical; page stale (healer_fairness-20261206-1); bench_6069ef8.tsv.",
  "client_build": "1.60.1.70938",
  "checked_at": "2026-12-06T06:54:27Z"
 }
