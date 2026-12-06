@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "d1c2861b91460884f943e4daa93c362975404a9d"
  },
- "last_pass_at": "2026-12-06T06:48:20Z",
- "pass": 27,
+ "last_pass_at": "2026-12-06T08:00:00Z",
+ "pass": 28,
  "result": "findings",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T06:54:27Z",
- "note": "Pass 27: only the enhancement talents changed in phase0_specs.json; no tank row, set or request changed; paladin Balanced finding still open."
+ "checked_at": "2026-12-06T13:07:06Z",
+ "note": "Pass 28: standards 43 dropped the gold line (tank pass already assumes this); Watchers rings now excluded from the pool but worn by all tank sets (new finding -2); paladin Balanced finding still open."
 }

@@ -1,4 +1,4 @@
-# master d7ac19d25, 1000 iterations, default seed, date 2026-12-06. tankbench -iters 1000 -encounter tools/encounters/<boss>.json tools/tankbench/req/<request>.json
+# master 6069ef8be, 1000 iterations, default seed, date 2026-12-06. tankbench -iters 1000 -encounter tools/encounters/<boss>.json tools/tankbench/req/<request>.json
 # weight = the request name's preset (Max threat 1/3, Balanced 1, Max survival 3); score = tankbench's column at that weight, raid DPS; * = legacy request, Balanced assumed. scoring_mean = mean of the 6 bosses without ragnaros; "none" = no healing saves it.
 request	boss	weight	score	score_err	safe_dps	tps	dtps	healing_needed	death_floor	tmi	death_pct	biggest_hit	dps
 druid_bear_balanced	broodlord	1	3723.0	50.0	2745.0	2594.0	655.0	589.0	0.0	48.0	0.0	2051.0	845.0
