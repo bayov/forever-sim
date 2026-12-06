@@ -358,10 +358,10 @@
     "enchant": 1254966
    },
    {
-    "id": 275982
+    "id": 13001
    },
    {
-    "id": 13001
+    "id": 275738
    },
    {
     "id": 10455
@@ -384,14 +384,14 @@
  },
  "bonusStats": {
   "SpellHit": -1.0,
-  "SpellCrit": 0.061,
-  "Intellect": 2.746,
-  "SpellPower": 7.449
+  "SpellCrit": 0.041,
+  "Intellect": 2.996,
+  "SpellPower": 7.48
  },
- "gearNote": "Alliance: wears level60_phase0_smite_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 7.4 spell power, 2.7 Intellect and 0.06% crit",
- "gearHow": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_smite. It wears level60_phase0_smite_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 21% (with Holy Precision 3/3) against the 16% spell cap, the set's own hit 2%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (SpellPower 64.1%, Intellect 27.5%, CritRating 8.5%). Hit and crit are one pool for the gear, so each is written once. Dwarf 677.5 with the set, 681.0 with the swap; gain.se is the paired error (the same seeded fights), 0.17 unpaired.",
+ "gearNote": "Alliance: wears level60_phase0_smite_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 7.5 spell power and 3.0 Intellect",
+ "gearHow": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_smite. It wears level60_phase0_smite_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 21% (with Holy Precision 3/3) against the 16% spell cap, the set's own hit 2%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (SpellPower 64.3%, Intellect 30.0%, CritRating 5.7%). Hit and crit are one pool for the gear, so each is written once. Dwarf 676.2 with the set, 679.5 with the swap; gain.se is the paired error (the same seeded fights), 0.17 unpaired.",
  "gearGain": {
-  "dps": 3.43,
+  "dps": 3.26,
   "se": 0.05,
   "iterations": 20000,
   "seed": 1,
