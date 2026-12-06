@@ -54,3 +54,6 @@ wowsimsod*.h
 __pycache__/
 /rotopt
 .claude/worktrees/
+
+# rotopt -gear-shortlist measured values (tools/rotopt/shortlist.go)
+/.cache/

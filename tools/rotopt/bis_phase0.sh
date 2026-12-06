@@ -470,8 +470,103 @@ fi
 iters="-iters 2000 -gear-screen-iters 300 -gear-screen-keep 40"
 confirm="-gear-rank-confirm-iters 20000 -gear-rank-enchant-iters 10000"
 if [ -n "$bench" ]; then
-	iters="-iters 1000 -gear-screen-iters 300 -gear-screen-keep 15 -gear-ep-keep 25 -gear-ep-settings $req"
+	iters="-iters 1000 -gear-screen-iters 300 -gear-screen-keep 15"
+	if [ -n "$OLD_SCREEN" ]; then
+		iters="$iters -gear-ep-keep 25 -gear-ep-settings $req"
+	fi
 	confirm="-gear-rank-confirm-iters 5000 -gear-rank-enchant-iters 3000"
+fi
+
+# The scored shortlist (tools/rotopt/shortlist.go, gear pick rework 2026-12-06): before the search,
+# each slot's pool becomes its best SHORTLIST_N items (the table's shortlistN, 20 by default) by a
+# score the sim measures once on the current set (stat weights below and above each cap, effects,
+# weapons, set bonuses), plus the guide items (tools/rotopt/bis_guides.json), the current picks,
+# the items with an effect the score can't value and the other pieces of a valued set. The full
+# sims then pick from it as before. The measured values are cached in .cache/rotopt_shortlist,
+# keyed by the sim's sources and the spec's settings. The table of scores goes next to the list
+# (<list>.shortlist.md and .json). OLD_SCREEN=1 runs the old screen of the whole pool (and the
+# tanks' and healers' EP trim) instead.
+#
+# SHORTLIST_CHECK=1 builds the shortlist only and checks it against the current list: every pick,
+# every entry above a pick (the gear auditor's open items) and REQUIRE (more item ids, comma
+# separated) must be on it. It prints the recall of each and fails when one is missing. The table
+# goes to SHORTLIST_OUT (a temporary file by default, so the list's own table stays).
+#
+#   SHORTLIST_CHECK=1 SPEC=fury_dw tools/rotopt/bis_phase0.sh
+#
+# The caps whose sides get their own stat weights (the table's caps, or by role): 8% hit for
+# melee, hunters and tanks, 16% spell hit for casters, 440 Defense for tanks, none for healers.
+spec_caps() {
+	c="$(field "$1" caps)"
+	if [ -n "$c" ]; then
+		[ "$c" = none ] || echo "$c"
+		return
+	fi
+	case "$(field "$1" bench)" in
+	tank) echo melee:8,defense:440 ;;
+	heal) ;;
+	*)
+		case "$1" in
+		ele | balance | mage_* | shadow | smite | affliction | demonology | destruction) echo spell:16 ;;
+		*) echo melee:8 ;;
+		esac
+		;;
+	esac
+}
+# The slots whose weapons get a measured weapon value: none where weapon damage does nothing
+# (casters, healers, druids in forms), the ranged slot too for hunters.
+spec_weapon_slots() {
+	case "$(class_of "$1")" in
+	hunter) echo mainhand,offhand,ranged ;;
+	druid) ;;
+	*)
+		if [ "$(field "$1" bench)" = heal ] || [ "$(spec_caps "$1")" = spell:16 ]; then
+			echo ""
+		else
+			echo mainhand,offhand
+		fi
+		;;
+	esac
+}
+shortlist=""
+if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
+	# The current set the values are measured on: the current list's picks, or the report's
+	# request when there's no list yet.
+	ref="$req"
+	if [ -f "$from" ]; then
+		jq --slurpfile list "$from" --arg nopick "$nopick,$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+			"$tmp/enh.json" >"$tmp/ref.json"
+		ref="$tmp/ref.json"
+	fi
+	# N: 20, 45 for healers, whose scores sit near the noise (their effects are mostly 0 and
+	# the totals of a slot's top 40 lie within a point of each other).
+	sl_n="${SHORTLIST_N:-$(field "$spec" shortlistN)}"
+	if [ -z "$sl_n" ] && [ "$bench" = heal ]; then
+		sl_n=45
+	fi
+	sl_iters=1000
+	# The check's "above a pick" counts an entry only past the gear auditor's noise: 1 DPS, or
+	# 0.5% (tanks) and 1.5% (healers) of the table's scoreRef.
+	sl_noise=1
+	if [ -n "$bench" ]; then
+		sl_iters=500
+		pct=0.5
+		if [ "$bench" = heal ]; then
+			pct=1.5
+		fi
+		sl_noise="$(jq -n --argjson p "$pct" --argjson r "$(field "$spec" scoreRef)" '$p * $r / 100')"
+	fi
+	sl_out="${SHORTLIST_OUT:-${out%.bis.json}.shortlist}"
+	if [ -n "$SHORTLIST_CHECK" ]; then
+		sl_out="${SHORTLIST_OUT:-$tmp/check.shortlist}"
+	fi
+	shortlist="-gear-shortlist -gear-shortlist-n ${sl_n:-20} -gear-shortlist-settings $ref -gear-shortlist-iters $sl_iters
+		-gear-shortlist-caps=$(spec_caps "$spec") -gear-shortlist-weapon-slots=$(spec_weapon_slots "$spec")
+		-gear-shortlist-guides tools/rotopt/bis_guides.json -gear-shortlist-spec $spec -gear-shortlist-current $from
+		-gear-shortlist-out $sl_out"
+	if [ -n "$SHORTLIST_CHECK" ]; then
+		shortlist="$shortlist -gear-shortlist-check -gear-shortlist-require ${REQUIRE:-none} -gear-shortlist-noise $sl_noise"
+	fi
 fi
 # The conditional and cooldown ranks need the uses valued on their own (USE_DUR), and a boss file
 # sets the fight a condition would change, so a tank or healer list has neither.
@@ -487,7 +582,10 @@ go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/en
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
 	$rank_extra -gear-effects-iters 10000 \
-	-use-dur "$use_dur" -use-iters 20000 -use-aoe-targets "$aoe_targets" $outputs $rank_only "$@"
+	-use-dur "$use_dur" -use-iters 20000 -use-aoe-targets "$aoe_targets" $outputs $rank_only $shortlist "$@"
+if [ -n "$SHORTLIST_CHECK" ]; then
+	exit 0
+fi
 
 if [ -n "$USE_READY_ONLY" ]; then
 	# Each main hand entry's "use ready" line takes the place of its old one.

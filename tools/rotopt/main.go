@@ -498,12 +498,29 @@ func main() {
 			}
 			pool = trimmed
 		}
+		// The scored shortlist (shortlist.go) takes the pool's place before the search.
+		if *gearShortlist {
+			shortlist, err := s.buildShortlist(pool, start)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "-gear-shortlist: %v\n", err)
+				os.Exit(2)
+			}
+			if *gearShortlistCheck {
+				if !s.shortlistCheck(ids(*gearShortlistRequire)) {
+					fmt.Println("recall check: a pick, an item above a pick or a required item is missing")
+					os.Exit(3)
+				}
+				return
+			}
+			pool = shortlist
+		}
 		if *slotTradeoffs {
 			s.survival = true
 			s.slotTradeoffs(pool, start)
 			return
 		}
-		s.searchGear(pool, start)
+		best, _ := s.searchGear(pool, start)
+		s.finishShortlist(best)
 		confirm := &searcher{
 			setup: setup, template: template, durations: durations,
 			iterations: int32(*confirmIterations), cache: map[string]result{},

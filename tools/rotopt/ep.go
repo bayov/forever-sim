@@ -84,6 +84,29 @@ func epStats(o gearOption) []float64 {
 	return v
 }
 
+// addBonusStat adds delta of a stat to bonus stats the way an item gives it. Forever sums the
+// melee and spell hit (and crit) of the equipment and bonus stats and pays the sum to both
+// (core.unifyEquipHitAndCrit), so the melee index alone carries it there: adding it to both
+// indexes gave twice the hit, and the Hit and Crit weights came out about twice too big. Under
+// another ruleset the hit goes to both.
+func addBonusStat(stats []float64, stat int, delta float64, forever bool) {
+	stats[stat] += delta
+	if forever {
+		return
+	}
+	switch proto.Stat(stat) {
+	case proto.Stat_StatMeleeHit:
+		stats[proto.Stat_StatSpellHit] += delta
+	case proto.Stat_StatMeleeCrit:
+		stats[proto.Stat_StatSpellCrit] += delta
+	}
+}
+
+// forever is whether the setup sims under Forever's ruleset.
+func (s *searcher) forever() bool {
+	return s.setup.request.GetSimOptions().GetRuleset() == proto.Ruleset_RulesetForever
+}
+
 // epValue is an option's worth by the weights.
 func epValue(o gearOption, weights []float64) float64 {
 	var sum float64
@@ -265,13 +288,7 @@ func (s *searcher) epWeights(pool [][]gearOption, knobs Knobs) []float64 {
 			bonus.Stats = append(bonus.Stats, 0)
 		}
 		if stat >= 0 {
-			bonus.Stats[stat] += delta
-			switch proto.Stat(stat) {
-			case proto.Stat_StatMeleeHit:
-				bonus.Stats[proto.Stat_StatSpellHit] += delta
-			case proto.Stat_StatMeleeCrit:
-				bonus.Stats[proto.Stat_StatSpellCrit] += delta
-			}
+			addBonusStat(bonus.Stats, stat, delta, s.forever())
 		}
 		player.BonusStats = bonus
 		// The cache key leaves out gear and bonus stats, so every run gets its own.
