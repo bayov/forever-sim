@@ -289,6 +289,10 @@ req_file() {
 	r="$(field "$1" reqFile)"
 	echo "${r:-tools/dps_report/req/$(field "$1" req).json}"
 }
+# The spec's class, lower case, from its request (spec_weapon_slots).
+class_of() {
+	jq -r '.raid.parties[0].players[0].class | ltrimstr("Class") | ascii_downcase' "$(req_file "$1")"
+}
 # The scoring flags of a tank or healer spec (see Tanks and healers above), none for a DPS spec.
 # A tank's score is the tank report's: its preset (tankPreset) on the six scored bosses, the mean.
 # A healer's is the healer report's damage carried, in its roles (healRoles), on the seven bosses,

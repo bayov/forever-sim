@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.15759
+  weights: 0.16257
   weights: 0
-  weights: 0.57457
-  weights: 0
-  weights: 0
+  weights: 0.59742
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.57457
   weights: 0
-  weights: 3.45461
-  weights: 8.37504
+  weights: 0
+  weights: 0.59742
+  weights: 0
+  weights: 3.47713
+  weights: 8.68514
   weights: 0
   weights: 0
   weights: 0
@@ -99,344 +99,344 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Champion'sInvestiture"
  value: {
-  dps: 895.16333
-  tps: 644.56128
+  dps: 929.0715
+  tps: 668.29528
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Champion'sInvestiture-2072"
  value: {
-  dps: 849.4075
-  tps: 613.49463
+  dps: 881.37733
+  tps: 635.87324
   dtps: 1.63617
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Champion'sRaiment"
  value: {
-  dps: 885.47733
-  tps: 638.03471
+  dps: 918.99833
+  tps: 661.49437
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Champion'sRaiment-549"
  value: {
-  dps: 871.7395
-  tps: 629.58824
+  dps: 904.52633
+  tps: 652.54163
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Confessor'sRaiment"
  value: {
-  dps: 890.6035
-  tps: 641.13401
+  dps: 923.539
+  tps: 664.18892
   dtps: 1.65083
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  dps: 864.52967
-  tps: 623.93662
+  dps: 897.07483
+  tps: 646.72109
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  dps: 903.41167
-  tps: 651.6234
+  dps: 937.551
+  tps: 675.52282
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-GarmentsoftheOracle"
  value: {
-  dps: 959.81417
-  tps: 689.93282
+  dps: 995.964
+  tps: 715.23902
   dtps: 1.75983
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 816.61767
-  tps: 590.57828
+  dps: 846.88817
+  tps: 611.76968
   dtps: 1.748
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-LieutenantCommander'sInvestiture"
  value: {
-  dps: 849.4075
-  tps: 613.49463
+  dps: 881.37733
+  tps: 635.87324
   dtps: 1.63617
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-LieutenantCommander'sRaiment"
  value: {
-  dps: 871.7395
-  tps: 629.58824
+  dps: 904.52633
+  tps: 652.54163
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-ShadowSynthetic(Phase1)"
  value: {
-  dps: 995.36467
-  tps: 714.79996
+  dps: 1032.21
+  tps: 740.59121
   dtps: 1.60017
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-SmiteSynthetic(Phase1)"
  value: {
-  dps: 986.77
-  tps: 708.56054
+  dps: 1023.4695
+  tps: 734.24955
   dtps: 1.74383
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-VestmentsofFaith"
  value: {
-  dps: 778.59933
-  tps: 562.02436
+  dps: 807.48333
+  tps: 582.23904
   dtps: 1.75683
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-VestmentsofProphecy"
  value: {
-  dps: 802.48117
-  tps: 579.2282
+  dps: 832.36583
+  tps: 600.14655
   dtps: 1.64683
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-VestmentsofTranscendence"
  value: {
-  dps: 794.44083
-  tps: 572.11537
+  dps: 823.97717
+  tps: 592.78602
   dtps: 1.63767
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-VestmentsoftheVirtuous"
  value: {
-  dps: 849.88383
-  tps: 612.337
+  dps: 881.63483
+  tps: 634.56203
   dtps: 1.71767
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-VestmentsoftheVirtuous-1675"
  value: {
-  dps: 849.72933
-  tps: 613.23224
+  dps: 881.53067
+  tps: 635.49234
   dtps: 1.71767
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Warlord'sInvestiture"
  value: {
-  dps: 864.52967
-  tps: 623.93662
+  dps: 897.07483
+  tps: 646.72109
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Warlord'sRaiment"
  value: {
-  dps: 903.41167
-  tps: 651.6234
+  dps: 937.551
+  tps: 675.52282
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Average-Default"
  value: {
-  dps: 1011.2433
-  tps: 726.49865
+  dps: 1048.81243
+  tps: 752.79724
   dtps: 2.31183
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Dwarf-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 979.5785
-  tps: 698.59426
+  dps: 1016.8055
+  tps: 724.65329
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Dwarf-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 979.5785
-  tps: 698.59426
+  dps: 1016.8055
+  tps: 724.65329
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Dwarf-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 974.78833
-  tps: 699.45011
+  dps: 1013.85083
+  tps: 726.79141
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Dwarf-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 647.2435
-  tps: 465.44745
+  dps: 667.685
+  tps: 479.75745
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Dwarf-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 647.2435
-  tps: 465.44745
+  dps: 667.685
+  tps: 479.75745
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Dwarf-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 850.77917
-  tps: 605.65665
+  dps: 884.70583
+  tps: 629.40107
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Human-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 988.39817
-  tps: 704.76761
+  dps: 1025.9015
+  tps: 731.0199
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Human-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 988.39817
-  tps: 704.76761
+  dps: 1025.9015
+  tps: 731.0199
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Human-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 984.44417
-  tps: 706.20718
+  dps: 1023.77083
+  tps: 733.73373
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Human-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 667.08833
-  tps: 478.82968
+  dps: 688.3535
+  tps: 493.7153
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Human-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 667.08833
-  tps: 478.82968
+  dps: 688.3535
+  tps: 493.7153
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Human-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 859.14667
-  tps: 611.51435
+  dps: 893.62167
+  tps: 635.64241
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-NightElf-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 986.43017
-  tps: 703.39081
+  dps: 1024.03283
+  tps: 729.71296
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-NightElf-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 986.43017
-  tps: 703.39081
+  dps: 1024.03283
+  tps: 729.71296
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-NightElf-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 986.70833
-  tps: 707.79421
+  dps: 1026.4875
+  tps: 735.63925
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-NightElf-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 653.51483
-  tps: 469.74781
+  dps: 674.18617
+  tps: 484.22013
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-NightElf-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 653.51483
-  tps: 469.74781
+  dps: 674.18617
+  tps: 484.22013
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-NightElf-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 864.2875
-  tps: 615.11488
+  dps: 898.71667
+  tps: 639.21039
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Undead-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 997.60667
-  tps: 715.74701
+  dps: 1034.81533
+  tps: 741.78875
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Undead-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 997.60667
-  tps: 715.74701
+  dps: 1034.81533
+  tps: 741.78875
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Undead-level60_phase1_synthetic-Basic-level60-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 992.1425
-  tps: 716.73353
+  dps: 1030.72667
+  tps: 743.73879
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Undead-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 720.9615
-  tps: 521.67951
+  dps: 745.0165
+  tps: 538.51784
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Undead-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 720.9615
-  tps: 521.67951
+  dps: 745.0165
+  tps: 538.51784
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-Settings-Undead-level60_phase1_synthetic-Basic-level60-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 866.88083
-  tps: 620.84393
+  dps: 900.4425
+  tps: 644.34035
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 996.857
-  tps: 715.84459
+  dps: 1033.754
+  tps: 741.67192
   dtps: 1.60017
  }
 }

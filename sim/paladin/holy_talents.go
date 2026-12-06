@@ -98,8 +98,8 @@ func (paladin *Paladin) infusionOfLightReduction() time.Duration {
 // 5 min, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up
 // to 115, and your Holy Shock by up to 230. Only one Oath of Light may be sworn by the Paladin at
 // any one time." 8% of base mana, instant. The three values grow with the paladin's level (6.67,
-// 1.92 and 3.83 a level, so 400, 115 and 230 at 60; half again under Forever since Dec 7,
-// OathOfLightForeverMultiplier). Like Classic's Blessing of Light, a rank of
+// 1.92 and 3.83 a level, so 400, 115 and 230 at 60; 10, 2.92 and 5.75 under Forever since Dec 7,
+// OathOfLightForeverPerLevel). Like Classic's Blessing of Light, a rank of
 // each heal has its own bonus heal spell (Holy Light 19982 to 1313352, Flash of Light 19993 to
 // 1313346); the sim adds the bonus to the heal itself, so it crits with it and Healing Light raises
 // it, gets no healing power, and is "up to": a rank Forever's downranking takes down keeps the
@@ -156,27 +156,34 @@ func (paladin *Paladin) oathOfLightBonus(spellCode int32, learnLevel int32) floa
 	if !paladin.Talents.OathOfLight {
 		return 0
 	}
-	perLevel := 0.0
+	effect := -1
 	switch spellCode {
 	case SpellCode_PaladinHolyLight:
-		perLevel = 6.66666984558
+		effect = 0
 	case SpellCode_PaladinFlashOfLight:
-		perLevel = 1.91666996479
+		effect = 1
 	case SpellCode_PaladinHolyShockHeal:
-		perLevel = 3.833329916
+		effect = 2
 	}
+	if effect < 0 {
+		return 0
+	}
+	perLevel := OathOfLightPerLevel[effect]
 	if paladin.Env.IsForever() {
-		perLevel *= OathOfLightForeverMultiplier
+		perLevel = OathOfLightForeverPerLevel[effect]
 	}
 	return perLevel * float64(paladin.Level) * paladin.downrankFactor(learnLevel)
 }
 
-// OathOfLightForeverMultiplier: Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Oath of
-// Light's benefits increased by approximately 50%". Server side, so no client value yet: the sim
-// takes Blizzard's figure on each per-level value, 6.667 / 1.917 / 3.833 to 10 / 2.875 / 5.75, so
-// 600 Holy Light, 172.5 Flash of Light and 345 Holy Shock at 60 (was 400 / 115 / 230). notes.md's
-// Need to Verify has what would settle it.
-const OathOfLightForeverMultiplier = 1.5
+// OathOfLightPerLevel is 1328548's effects 0, 1 and 2 a level (Holy Light, Flash of Light, Holy
+// Shock) in client 71309: 400, 115 and 230 at 60.
+var OathOfLightPerLevel = [3]float64{6.66666984558, 1.91666996479, 3.833329916}
+
+// OathOfLightForeverPerLevel: Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Oath of
+// Light's benefits increased by approximately 50%". Hotfix push 114623 (1.60.1.71309+hf) sets
+// 1328548's effects to 10, 2.91667 and 5.75 a level, so 600 Holy Light, 175 Flash of Light and 345
+// Holy Shock at 60 (Flash of Light +52%, the other two +50%).
+var OathOfLightForeverPerLevel = [3]float64{10, 2.9166700839996, 5.75}
 
 // HasOathOfLight is whether our Oath of Light is on the unit.
 func (paladin *Paladin) HasOathOfLight(unit *core.Unit) bool {

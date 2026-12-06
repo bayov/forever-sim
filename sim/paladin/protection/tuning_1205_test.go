@@ -29,22 +29,29 @@ func TestTuning1205RighteousFuryAllThreat(t *testing.T) {
 }
 
 // "Damage from Seal of Fury, Judgement of Fury, and Holy Shield reduced by approximately 18%."
-// No exact value exists yet, so x0.82 (notes.md Need to Verify).
+// Hotfix push 114696 (1.60.1.71309+hf) settles it: each rank's own base points and coefficient,
+// about 18% down (Holy Shield 221 -> 181 at rank 4, 8% -> 6.5% of spell power; Seal of Fury 10%
+// -> 8.2%; Judgement of Fury 42.9% -> 35.2%), with no multiplier on the hit. TestHolyShieldRank4
+// and TestSealOfFury read the damage.
 func TestTuning1205FuryAndHolyShieldDamage(t *testing.T) {
 	_, pal := protSim(t, "-00000000000001", withoutRighteousFury)
 	_, classic := protSimRuleset(t, proto.Ruleset_RulesetClassic, "-00000000000001", withoutRighteousFury)
 	// Holy Shield's block damage; rank 3's (20957) is in both rulesets.
-	near(t, "Forever Holy Shield", spell(t, pal, 20957).DamageMultiplier, 0.82, 1e-9)
-	near(t, "Classic Holy Shield", spell(t, classic, 20957).DamageMultiplier, 1, 1e-9)
 	rank4 := pal.GetSpell(core.ActionID{SpellID: 1239570, Tag: 1})
 	if rank4 == nil {
 		t.Fatalf("no Holy Shield rank 4 block damage spell")
 	}
-	near(t, "Forever Holy Shield rank 4", rank4.DamageMultiplier, 0.82, 1e-9)
+	for name, s := range map[string]*core.Spell{"Forever Holy Shield 3": spell(t, pal, 20957), "Forever Holy Shield 4": rank4} {
+		near(t, name+" multiplier", s.DamageMultiplier, 1, 1e-9)
+		near(t, name+" coefficient", s.BonusCoefficient, 0.065, 1e-9)
+	}
+	near(t, "Classic Holy Shield multiplier", spell(t, classic, 20957).DamageMultiplier, 1, 1e-9)
+	near(t, "Classic Holy Shield coefficient", spell(t, classic, 20957).BonusCoefficient, 0.05, 1e-9)
 
 	// Seal of Fury's hit and Judgement of Fury at ranks 7, 4 and 1, with no talents or libram.
-	for _, id := range []int32{20418, 20414, 20415, 20411, 1311647, 1311650} {
-		near(t, fmt.Sprintf("Seal or Judgement of Fury %d", id), spell(t, pal, id).DamageMultiplier, 0.82, 1e-9)
+	for id, coef := range map[int32]float64{20418: 0.082, 20415: 0.082, 1311647: 0.082, 20414: 0.352, 20411: 0.352, 1311650: 0.352} {
+		near(t, fmt.Sprintf("Seal or Judgement of Fury %d multiplier", id), spell(t, pal, id).DamageMultiplier, 1, 1e-9)
+		near(t, fmt.Sprintf("Seal or Judgement of Fury %d coefficient", id), spell(t, pal, id).BonusCoefficient, coef, 1e-9)
 	}
 }
 
