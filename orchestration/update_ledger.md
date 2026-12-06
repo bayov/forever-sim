@@ -535,6 +535,32 @@ Thunderclap 15588, Avatar, Enrage, Might of the Alliance/Horde, Alterac Valley r
 | SHA-HF-14 | Blizzard 12-04 (t/2438971), live 12-07 | Lightning Mastery cooldown 2 min (was 3) | yes (Elemental) | server (not in 71309) | landed (class tuning round 12-05, Forever only) | finding mechanics-20261205-1 |
 | SHA-HF-15 | Blizzard 12-04 (t/2438971), live 12-07 | Maelstrom Weapon also +1/3/5/7/9% spell hit and +3-15% Lightning Bolt damage a stack | yes (Enhancement) | server (not in 71309) | landed (class tuning round 12-05, Forever only) | finding mechanics-20261205-1 |
 
+## Build 1.60.1.71309 plus hotfix pushes 114597, 114623 and 114696 (checked 2026-12-06): the December 7 class tuning
+
+No client build newer than 71309 exists: `wago.py latest --probe 300` and wago.tools' build list (product wowf) both end at
+71309 (2026-12-05). The Dec 7 class tuning (Blizzard 12-04 post, t/2438971, live 12-07) reaches the data as realm hotfix
+rows on build 71309, region 91, which wago.tools logged from 2026-12-04 19:01 UTC. 71309 with those rows applied
+(`hotfixes.py apply`, cached as 1.60.1.71309+hf): `db2diff.py 1.60.1.71309 1.60.1.71309+hf` finds 118 spells; the
+`table_summary.py` counts are Spell +7/~6, SpellName +7, SpellEffect +15/~107, SpellAuraOptions +1, SpellCooldowns ~5,
+SpellCategories +5/~3, SpellLevels +5, SpellMisc +6/~1, SpellClassOptions +1, SpellInterrupts +2,
+TraitDefinitionEffectPoints +3, ItemSparse +15; SpellPower, SpellCastTimes, SpellProcsPerMinute, Trait tables and ItemEffect identical.
+
+| Push | First logged (UTC) | Rows | Changes |
+|---|---|---|---|
+| 114597 | 2026-12-04 19:01 | 40 | Hunter: Arcane Shot, Hunter's Mark, Lone Wolf, Strider Kick, Summon Hawk, Trueshot Aura, Volley |
+| 114623 | 2026-12-05 05:36 | 117 | Rogue poisons, Eviscerate, Garrote, Rupture, Mutilate, Hemorrhage, Boot Knife; Shaman Maelstrom Weapon, Call of Thunder, Lightning Mastery; Holy Shock, Oath of Light; Shadow Weaving |
+| 114696 | 2026-12-05 05:36 | 80 | Lacerate; Holy Shield, Judgement of Fury, Seal of Fury, Righteous Fury |
+| 114504, 114505 | before 71309 | 2 + 41 | potion rounding; new NPC spells Smash, Frost Breath, Knock Away, Rend Flesh, Frost Aura, Prayer of Healing 1334652, Send Event; 15 new ItemSparse rows |
+
+The other pushes above 114510 with build-71309 rows (114516 to 114715, 343 rows in all, listed in the scratchpad's
+pushes.txt) touch only creature, script, quest and visual rows. wago.tools has only the rows some client was sent, so
+the walk (every search text "enus 11450" to "enus 11479", region 91) is complete for those only. Tables and diffs:
+`/tmp/claude-0/s/906649618638/scratchpad/dec7/` (README.md there). The 71309 section's rows marked "server (not in 71309)"
+for these changes are now confirmed as hotfix rows.
+
+Rows filled by the class checkers (one row per line of the Dec 7 post, with the hotfix row it lands on):
+
+
 ## Per-class ledgers
 
 Each section below has five parts:
