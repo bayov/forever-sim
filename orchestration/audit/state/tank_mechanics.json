@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "001cdfc3c2fc33d87c9a1c6085594a945d5dd128"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T19:40:00Z",
- "pass": 46,
- "result": "findings",
+ "last_pass_at": "2026-12-06T00:50:00Z",
+ "pass": 47,
+ "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-05T19:13:00Z",
+ "checked_at": "2026-12-06T01:07:17Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -32,5 +32,5 @@
    ]
   }
  },
- "note": "Pass 46: Dec 7 re-tunes (paladin SoR presets, bear wfGate). SoR rows match client 71309. New finding 20261205-2: Righteous Fury stacking (multiply vs add) moves paladin TPS 17%."
+ "note": "Pass 47: quiet. Balanced paladin now Seal of Fury (rows verified pass 4/45), bear Max threat drops the dead Lacerate keep-up line (rotation only), Shadowmeld no longer stealth (cat Ravage, Nov 10 hotfix tier 1; no tank reach). No new client or blue posts."
 }

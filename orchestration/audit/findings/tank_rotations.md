@@ -2,23 +2,6 @@
 
 ## Open
 
-### tank_rotations-20261205-3: Bear Max threat's Lacerate keep-up line is dead: the ungated-by-stacks filler right below casts the same spell, so its 14 s refresh does nothing
-- severity: low (no score effect; the round reports a change that isn't one)
-- affects: Feral tank druid Max threat (and Balanced, whose keep-up line at 4 s sits the same way above the filler)
-- found: 2026-12-05, master 001cdfc3c
-- evidence: ui/feral_tank_druid/apls/max_threat.apl.json lines 3 and 4 (tools/tankbench/req/druid_bear_max_threat.json): "Lacerate to 5 stacks, and again before they drop (under 14 sec left)" then "Lacerate as the filler", both behind the same Windfury gate, with only Maul (off the GCD) below. Paired (`mk_variant.py ... lacref_4s`), 1,000 iterations, default seed, refresh 14 s -> 4 s: 0.0 ± 0.0 on every boss; -> 8 s: 0.0 ± 0.0. The commit and round notes list "refreshes Lacerate under 14 s" as a tuning change; it can't move anything while the filler is Lacerate.
-- proposed fix: in tools/rotopt/druid_tank.go, skip the keep-up line when `lacerate == 2` and nothing sits between it and the filler (or drop the lacerateRefresh knob from the search there), regenerate, and drop "refreshes Lacerate under 14 s" from the round's change list.
-- needs: worker fix
-- resolved: 2026-12-05 (druid_tank.go leaves the keep-up line out at lacerate=2 when no GCD line sits between it and the filler; Max threat's APL and request lose the line, the other two keep theirs. Balanced's is live: its Barkskin (barkskin=2, a GCD spell) sits between the two, so the keep-up outranks it, and Max survival has lacerate=1. lacerateRefresh stays a knob for those. Paired 10,000, seed 1, old minus new, all seven encounters: 0.0 ± 0.0 for Max threat, Balanced and Max survival; six-boss means 5296.0 / 3818.7 / 2068.5 before and after.)
-
-### tank_rotations-20261205-2: Paladin Balanced's Seal of Righteousness wins its scoring mean only on Vaelastrasz; Seal of Fury wins four of the other five bosses and Ragnaros
-- severity: medium (0.5% of Balanced's mean either way; decides the seal)
-- affects: Protection paladin Balanced (Max threat too, at a lower stake)
-- found: 2026-12-05, master 001cdfc3c
-- evidence: Balanced is now Max threat's build with Seal of Righteousness (ui/protection_paladin/presets.ts `Level60TankThreatOptions`; APL level60_balanced.apl.json = level60_max_threat.apl.json). Paired, 3,000 iterations, default seed, w = 1, Seal of Fury (20423 for 20293 in the prepull and the three seal lines) minus the preset: scoring mean -21.5 ± 3.6, but by boss Broodlord +29.5 ± 13.1, Chromaggus +8.4 ± 2.9, Golemagg +30.4 ± 5.6, Magmadar -5.7 ± 4.7, Onyxia +52.1 ± 14.5, Vaelastrasz -243.5 ± 3.9, Ragnaros +133.7 ± 38.2. Without Vaelastrasz Fury is +22.9 on the mean. SafeDPS is about -105 everywhere with Fury; its absorb pays it back except on Vaelastrasz, where threat is the whole score. Same shape as 20261104-3 (an encounter-set call). Repro: `python3 tools/audit/tank_rotations/mk_variant.py tools/tankbench/req/paladin_protection_balanced.json B.json sof`, then `abtest -iters 3000 A B` on the six scoring encounters and Ragnaros.
-- proposed fix: none needed if Vaelastrasz's weight in the scoring set stands (keep Righteousness). If the set is re-weighted or Vaelastrasz's threat model is in doubt, Balanced goes back to Seal of Fury (+22.9 on the other five, +134 on Ragnaros).
-- resolved: 2026-12-05, user ruling (one seal on every boss, the one winning the most bosses; no per-boss switch). Balanced goes to Seal of Fury: paired 3,000, seed 1, Fury wins Broodlord, Chromaggus, Golemagg and Onyxia (four of six; Ragnaros +133.7), loses Magmadar (-5.7 ± 4.7) and Vaelastrasz; scoring mean 4501.8 -> 4480.5. Max threat keeps Righteousness (six of six) and Max survival keeps Fury (five of six); no APL or request switches seal per boss. Request, APL, presets.ts and tank.md updated (docs/tank_paladin.md, class tuning section).
-
 ### tank_rotations-20261104-11: Warrior Max survival's armor trinket held for the last 35 s wins only on Broodlord
 - severity: medium
 - affects: Protection warrior Max survival
@@ -54,6 +37,7 @@
 - pass 42: still open (user call); fb177b9cb touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
 - pass 43: still open (user call); dcd34ff4c's warrior change (Tier 1 5P redesign) reaches no tank request, warrior baseline bit-identical; not re-tested.
 - pass 44: still open (user call); 001cdfc3c touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
+- pass 45: still open (user call); d7ac19d25 touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
 
 ### tank_rotations-20261104-3: Paladin's Templar's Bulwark timer was searched on a 10 s grid and misses an optimum at 13 s, which mostly fits Broodlord's script
 - severity: high (by the numbers; see the caveat)
@@ -90,8 +74,28 @@
 - pass 42: still open (user ruling); fb177b9cb's paladin changes (Oath of Light 60 min, Libram of Law on Judgement of Command) don't reach the tank requests; the paladin rows moved within error (scoring means +6.9 / +0.3 / +0.2) from a2fd6e654 (Touch of the Grave off Consecration, the requests are Undead). Bulwark line untouched; not re-tested.
 - pass 43: still open (user ruling); 5f986aae7's Dec 7 Protection tuning (Righteous Fury 80%, Seal/Judgement of Fury and Holy Shield damage x0.82, Seal of Fury absorbs the whole hit, Improved Righteous Fury 4/8/12%) moves the paladin scoring means +1011 / +1077 / +1101 (Max threat / Balanced / Max survival; TPS about +22%, healing needed -8%). Bulwark line untouched; not re-tested.
 - pass 44: still open (user ruling); 001cdfc3c moves Max threat and Balanced to Seal of Righteousness and Max survival to Improved Seals, Bulwark line untouched at 10 s in all three; not re-tested.
+- pass 45: still open (user ruling); d7ac19d25 moves only Balanced (to Seal of Fury, per 20261205-2's ruling), Bulwark line untouched at 10 s in all three; not re-tested.
 
 ## Resolved
+
+### tank_rotations-20261205-3: Bear Max threat's Lacerate keep-up line is dead: the ungated-by-stacks filler right below casts the same spell, so its 14 s refresh does nothing
+- severity: low (no score effect; the round reports a change that isn't one)
+- affects: Feral tank druid Max threat (and Balanced, whose keep-up line at 4 s sits the same way above the filler)
+- found: 2026-12-05, master 001cdfc3c
+- evidence: ui/feral_tank_druid/apls/max_threat.apl.json lines 3 and 4 (tools/tankbench/req/druid_bear_max_threat.json): "Lacerate to 5 stacks, and again before they drop (under 14 sec left)" then "Lacerate as the filler", both behind the same Windfury gate, with only Maul (off the GCD) below. Paired (`mk_variant.py ... lacref_4s`), 1,000 iterations, default seed, refresh 14 s -> 4 s: 0.0 ± 0.0 on every boss; -> 8 s: 0.0 ± 0.0. The commit and round notes list "refreshes Lacerate under 14 s" as a tuning change; it can't move anything while the filler is Lacerate.
+- proposed fix: in tools/rotopt/druid_tank.go, skip the keep-up line when `lacerate == 2` and nothing sits between it and the filler (or drop the lacerateRefresh knob from the search there), regenerate, and drop "refreshes Lacerate under 14 s" from the round's change list.
+- needs: worker fix
+- resolved: 2026-12-05, 9ae8506d7 (druid_tank.go leaves the keep-up line out at lacerate=2 when no GCD line sits between it and the filler; Max threat's APL and request lose the line, the other two keep theirs. Balanced's is live: its Barkskin (barkskin=2, a GCD spell) sits between the two, so the keep-up outranks it, and Max survival has lacerate=1. lacerateRefresh stays a knob for those. Paired 10,000, seed 1, old minus new, all seven encounters: 0.0 ± 0.0 for Max threat, Balanced and Max survival; six-boss means 5296.0 / 3818.7 / 2068.5 before and after.)
+- pass 45: confirmed on d7ac19d25: baseline (1,000 iterations) moves only paladin Balanced (scoring mean 4490.5 -> 4475.0, Ragnaros -88 -> +152) and bear Max threat is bit-identical without the line.
+
+### tank_rotations-20261205-2: Paladin Balanced's Seal of Righteousness wins its scoring mean only on Vaelastrasz; Seal of Fury wins four of the other five bosses and Ragnaros
+- severity: medium (0.5% of Balanced's mean either way; decides the seal)
+- affects: Protection paladin Balanced (Max threat too, at a lower stake)
+- found: 2026-12-05, master 001cdfc3c
+- evidence: Balanced is now Max threat's build with Seal of Righteousness (ui/protection_paladin/presets.ts `Level60TankThreatOptions`; APL level60_balanced.apl.json = level60_max_threat.apl.json). Paired, 3,000 iterations, default seed, w = 1, Seal of Fury (20423 for 20293 in the prepull and the three seal lines) minus the preset: scoring mean -21.5 ± 3.6, but by boss Broodlord +29.5 ± 13.1, Chromaggus +8.4 ± 2.9, Golemagg +30.4 ± 5.6, Magmadar -5.7 ± 4.7, Onyxia +52.1 ± 14.5, Vaelastrasz -243.5 ± 3.9, Ragnaros +133.7 ± 38.2. Without Vaelastrasz Fury is +22.9 on the mean. SafeDPS is about -105 everywhere with Fury; its absorb pays it back except on Vaelastrasz, where threat is the whole score. Same shape as 20261104-3 (an encounter-set call). Repro: `python3 tools/audit/tank_rotations/mk_variant.py tools/tankbench/req/paladin_protection_balanced.json B.json sof`, then `abtest -iters 3000 A B` on the six scoring encounters and Ragnaros.
+- proposed fix: none needed if Vaelastrasz's weight in the scoring set stands (keep Righteousness). If the set is re-weighted or Vaelastrasz's threat model is in doubt, Balanced goes back to Seal of Fury (+22.9 on the other five, +134 on Ragnaros).
+- resolved: 2026-12-05, f370c4102, user ruling (one seal on every boss, the one winning the most bosses; no per-boss switch). Balanced goes to Seal of Fury: paired 3,000, seed 1, Fury wins Broodlord, Chromaggus, Golemagg and Onyxia (four of six; Ragnaros +133.7), loses Magmadar (-5.7 ± 4.7) and Vaelastrasz; scoring mean 4501.8 -> 4480.5. Max threat keeps Righteousness (six of six) and Max survival keeps Fury (five of six); no APL or request switches seal per boss. Request, APL, presets.ts and tank.md updated (docs/tank_paladin.md, class tuning section).
+- pass 45: confirmed on d7ac19d25: baseline (1,000 iterations) moves only paladin Balanced (scoring mean 4490.5 -> 4475.0, Ragnaros -88 -> +152) and bear Max threat is bit-identical without the line.
 
 ### tank_rotations-20261205-1: Bear Lacerate filler note still says 50% of weapon damage at 5 stacks; Dec 7 tuning makes it 100%
 - severity: low

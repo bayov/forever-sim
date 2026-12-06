@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "e0a496a4dfeab158b0451e4dd3091db2024d7220"
+  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
  },
- "last_pass_at": "2026-12-05T00:00:00Z",
- "pass": 25,
- "result": "quiet",
+ "last_pass_at": "2026-12-06T00:00:00Z",
+ "pass": 26,
+ "result": "findings",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-05T18:44:29Z",
- "note": "Pass 25: standards.md rule (owned items open, 2026-12-02) changed; tank lists unchanged since the Dec 4 ring re-rank (f430903bd, already audited); requests match gear sets; other-faction sets clean; no new findings."
+ "checked_at": "2026-12-06T01:07:17Z",
+ "note": "Pass 26: paladin Balanced set/request moved to Max threat build (1756f280c) while its list is stale; bear requests APL/notes only; others unchanged."
 }

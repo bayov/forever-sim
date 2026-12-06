@@ -1,4 +1,4 @@
-# Mechanics audit: verdicts and settled items (as of 2026-12-05 UTC, master 001cdfc3c, client 1.60.1.71309)
+# Mechanics audit: verdicts and settled items (as of 2026-12-06 UTC, master d7ac19d25, client 1.60.1.71309)
 
 Tier: 1 = Forever client or Blizzard Forever notes, 2 = Season of Discovery, 3 = Era / Classic. Never cite vmangos.
 
@@ -83,7 +83,7 @@ Tier: 1 = Forever client or Blizzard Forever notes, 2 = Season of Discovery, 3 =
 | Explosives in a form | Goblin Sapper Charge 13241, Goblin Land Mine 4100, EZ-Thro Dark Bomb 1269334, EZ-Thro Thorium Grenade 1269330: SpellMisc Attributes_0 0x0 (no NOT_SHAPESHIFTED 0x10000), usable without leaving Cat/Bear form; Solid/Dense Dynamite 12419/23063, Iron/Thorium Grenade 4068/19769, Holy Hand Grenade 1317268 carry 0x10000 and leave the form. Sim matches (sim/core/consumes.go explosivesUsableInForm, 22a7d7913, pass 67) | 70790 SpellMisc (tier 1) |
 | Caster spell ranges | Mind Flay (all player ranks) and Drain Life RangeIndex 3 = 20 yd; Shadow Bolt, Mind Blast, SW:P, Smite, Holy Fire, Corruption, Immolate, Curse of Agony, Siphon Life RangeIndex 4 = 30 yd; Shadow Reach 17322 / Grim Reach 18218 +20% range. The engine enforces MaxRange only when leveling | 70707 SpellMisc, SpellEffect, pass 54 (mechanics-20261101-1) |
 | Item procs (alignment round) | 22 proc rows checked (Firebolt 13442 90, Shadow Bolt 18211 231 ±30%, Fatal Wound 10373 311, Wound 18107 105, Armor Shatter 16928 165, Phantom Strike 100 armor, Brain Damage 1290950 250, Everlook bot 1295633 467, ...); Nightfall 23605 15% magic damage taken (misc 126) | 70532 SpellEffect, pass 37 |
-| Shadowmeld | Castable in combat (no not-in-combat bit), 2 min in combat per tooltip, A_MOD_STEALTH, cancels auto attack, breaks on the next cast | 70532 20580 (Attributes_0 0xA140010, aura 16 / 103), tooltip; the 2 min is the tooltip's |
+| Shadowmeld | Castable in combat (no not-in-combat bit), 2 min in combat per tooltip, A_MOD_STEALTH, cancels auto attack, breaks on the next cast | 70532 20580 (Attributes_0 0xA140010, aura 16 / 103), tooltip; the 2 min is the tooltip's. Not stealth for any ability (tier 1, verified pass 126, d3a6d1874): 71309 SpellShapeshift gives Ambush 11267, Garrote 11290, Cheap Shot 1833 ShapeshiftMask 0x20000000 (form 30, applied by Stealth 1787 aura 36 misc 30), which 20580 doesn't apply; Ravage / Pounce by Blizzard's 2026-11-10 hotfix |
 | Pet consumables | None under Forever | 70532 scroll rows carry Attributes_3 0x100 (only target players) |
 | Mob crit vs us (leveling) | No base 5%, 0.2% per level over | logs, a950d79d7 |
 | Continuous energy | Confirmed by the user | |

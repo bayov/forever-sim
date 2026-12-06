@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### consumables-20261206-1: rogue presets.ts swaps the poisons for Seal Fate and Subtlety, mksettings still has Deadly main hand / Instant off hand for every rogue spec
+- severity: low (presets.ts against mksettings mismatch; the preset values are the sim-ranked ones, so only rotopt/mksettings-based runs of those builds use the wrong pair; estimated gap +0.9 to +8.0 from the preset comment, not re-measured)
+- affects: tools/rotopt/mksettings/spec_rogue60.go `rogueWithSpec` (used by spec_rogue_assassination/combat/subtlety.go); ui/rogue/presets.ts InstantMainHandOptions (Seal Fate Daggers, Seal Fate Swords, Subtlety)
+- found: 2026-12-06, master d7ac19d25
+- evidence: ui/rogue/presets.ts (since the Blizzard 2026-12-04 class tuning, Deadly +35% / Instant +20%) puts Instant Poison on the main hand and Deadly on the off hand for Seal Fate Daggers/Swords and Subtlety; spec_rogue60.go:54-59 still sets MainHandPoison Deadly, OffHandPoison Instant for every rogue spec and its comment says "best pair for every spec".
+- proposed fix: let rogueWithSpec take the hand order per build (Instant main hand for the seal-fate and subtlety requests), or document that rotopt applies it elsewhere; update the comment.
+- needs: orchestrator fix
+
 ### consumables-20261205-2: Trueshot Aura and Hunter's Mark text still says +100 / +143 after the 2026-12-04 tuning set both to 90
 - severity: low (docs and report text only; the sim values are right)
 - affects: tools/dps_report/assumptions_def.py `hunter_tsa_hm_rank` (short, desc, src, settings label "Rank 5 at 100"); orchestration/standards.md rule 8a (the "+100 and +140", "+143" and "Trueshot Aura stays at the assumed +100" lines)

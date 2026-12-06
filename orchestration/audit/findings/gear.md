@@ -4,6 +4,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### gear-20261206-1: 8 Phase 0 lists were searched before the Dec 4/5 class tuning and are 4 to 26% off the report
+- severity: high (the lists' picks may shift; Rogue lists sit 5 to 26% under the report, Enhancement 9% under)
+- affects: Rogue Assassination, Subtlety, Combat Swords, Combat Daggers; Hunter MM (list 5% over), Lone Wolf (10% over); Enhancement; Shadow (4% under)
+- found: 2026-12-06, master d7ac19d25
+- evidence: list `dps` (sim commit) vs shared run 180s DPS: Assassination 831 (5f088bfe2) vs 957; Subtlety 804 (185c0b6f2) vs 1013; Combat Swords 872 vs 946; Combat Daggers 860 vs 901; Enhancement 951 vs 1038; Shadow 864 vs 900; Hunter MM 1067 vs 1012; Lone Wolf 1104 vs 995. `git log 5f088bfe2..origin/master -- sim/rogue sim/hunter sim/shaman sim/priest` shows the Dec 4/5 class tuning (aab9b8573 rogue, 001f66d79 hunter, 12c6d44ac shaman, 22419e204 priest). Rogue Seal Fate Swords (re-ran Dec 5, 998 vs 984) and the other specs (within about 2%) are fine. Estimate; the pick changes themselves are not measured.
+- proposed fix: re-run the eight lists (tools/rotopt/bis_phase0.sh) on current master, then regenerate their requests.
+- needs: orchestrator fix
+
+
 ## Resolved
 
 ### gear-20261204-1: six items picked or top 5 in a slot were missing from phase0_content.json, so their ranks exited 1

@@ -15,6 +15,7 @@
 - affects: priest_holy (ui/healing_priest/bis/level60_phase0_priest_holy.bis.json), paladin_holy (ui/holy_paladin/bis/level60_phase0_paladin_holy.bis.json)
 - found: 2026-11-26, phase0-tankheal 3e9748641
 - evidence: tools/audit/healer_rotations/baseline.sh, 1,000 iterations, healbench's seed, 7 bosses per role, score = 100 x mean carry with the roles weighed alike: priest_holy (1.194 + 1.440) / 2 = 131.7 against the list's 133.59 (the spec notes' own step 9 also has 131.7); paladin_holy (1.100 + 1.343) / 2 = 122.2 against 123.91 (notes 123.4). shaman_restoration 127.5 against 127.63 and priest_discipline 122.8 against 122.23 match. Standards 43: the request sims to its list's score within noise (about 0.3 points here).
+- new evidence (2026-12-06, master d7ac19d259): 86a5026eb retuned the paladin_holy requests for the Dec 7 tuning (equipment unchanged, requests still equal the gear set); phase0_check now flags paladin_holy list score 145.88 as -2.1% off the Healing bench's 148.94, so the list's score is stale after the retune. Other four healer rows within tolerance.
 - proposed fix: score the final set with the full carry at -heal-seed 101 and at healbench's seed; if healscore's linear estimate (docs/healing_sim.md, The rotopt objective) is what's off, re-rank the picks that won by less than the gap with the full carry.
 - needs: worker fix
 

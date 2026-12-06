@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261206-1: The Shadowmeld fix (d3a6d1874) was not re-simmed: Feral is 10.3 under its published DPS and Subtlety 12.8, so Feral falls from 1st to 2nd and Subtlety from 3rd to 4th; Subtlety's best race is Undead again (+9.2 over Night Elf)
+- severity: high (Feral -1.0%, Subtlety -1.2%; two places change in the ranking; Subtlety's race gap is 0.9%)
+- affects: druid__feral-cat, druid__feral-cat-duty-ff, rogue__subtlety (all Night Elf); no other report build uses Shadowmeld (every other rogue is Undead)
+- found: 2026-12-06, master d7ac19d25
+- evidence: d3a6d1874 ("Shadowmeld no longer counts as stealth", client 71309 Stealth form and Blizzard's 2026-11-10 hotfix on Ravage / Pounce) changed sim/core/racials_forever.go, sim/druid/{prowl,ravage}.go, sim/rogue/rogue.go and the feral APLs, and touched no meta or race table. The loop's 20k shared run against published (/tmp/audit-work/runs/vs_published.txt): Subtlety 1026.3 -> 1013.3, Feral 1045.0 -> 1035.1, Feral FF 1040.0 -> 1029.0; every other build within 1.1. 5k race sweep, seed 1 (tools/audit/fairness/sweep.py, CLI d7ac19d25): Feral Night Elf 1034.7, High Order 1032.8, Windshaper 1031.3, Tauren 1022.6 (Night Elf still best); Subtlety Undead 1022.7, Orc 1014.5, Night Elf 1013.5. 20k seed 7, report request with only the race changed: Subtlety Undead 1023.2 vs Night Elf 1013.3 (+9.9); Feral FF Night Elf 1028.9 vs High Order 1025.6 (+3.3). Current order at the top: Enhancement 1036.8, Feral 1034.7, BM 1025.6, Subtlety 1013.5 (1022.7 at Undead, still 4th), MM 1012.8.
+- proposed fix: re-sim the three builds and the druid and rogue race tables on master (regenerate-dps-report); move Subtlety to Undead with its Horde Phase 0 set and a race rotation check (standards 16, 29), or record why Night Elf stays. Feral keeps Night Elf.
+- needs: orchestrator fix
+
 ### fairness-20261205-2: Enhancement's Phase 0 list was not re-ranked after Maelstrom Weapon's spell hit (about +20 left), and its list row still fights as the pre-tuning Imp GW build; Elemental and Shadow lists not re-checked either
 - severity: high (estimated +20, 1.9%, on shaman__enhancement-level60 and imp-gw: 1038.0 + 20 passes Feral 1045.0 for first)
 - affects: shaman__enhancement-level60, shaman__enhancement-imp-gw, -water-shield, -mana-tide (all wear level60_phase0); shaman__elemental-level60 and priest__shadow lists (unmeasured)
@@ -42,6 +50,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-05 (pass 74, fb177b9, 5k sweep): preset races unchanged; Undead over the report race: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Subtlety +4.0, Arms +2.3 (Destiny), Fire +2.2, Frost +2.3. Still open.
 - 2026-12-05 (pass 75, dcd34ff, 5k sweep after the Dec 4/7 class tuning): only Subtlety moved: Undead 990.7 vs Night Elf 985.5 (+5.2, was +4.0). The rest unchanged. Still open; the class tuning step 2 race rows (run_races.py) are the natural place to settle it.
 - 2026-12-05 (pass 76, 001cdfc3c, the published race tables after the class tuning re-sim): Subtlety is off the list: on its new APL and talents (6ee82343b) Night Elf 1026.3 leads Undead 1022.8. The other seven unchanged: Undead over the report race Demonology +6.3, Fury DW +5.2, Destruction +4.7, Arcane +4.6, Fire +3.3, Arms +2.7, Frost +0.9. Still open for those seven.
+- 2026-12-06 (pass 77, d7ac19d25, 5k sweep): Subtlety is back on the list: with Shadowmeld no longer opening Ambush (d3a6d1874), Undead 1022.7 leads Night Elf 1013.5 (+9.2; +9.9 at 20k seed 7); tracked with the re-sim in fairness-20261206-1. The other seven as at pass 75: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Arms +2.3, Fire +2.2, Frost +2.3. Still open.
 - proposed fix: re-run the race pick (standards 16, 29) for the eight specs on the current sim with their Horde Phase 0 set, move the ones where Undead holds, and re-sim with the pending report re-sim (results-20261202-1); or record why each stays.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated and deployed, master 6107065cd1): the published race tables now show Undead first for all eight (Fury 982.1 vs Orc 976.8, Arms 939.1 vs 935.1, Demonology 897.8 vs 891.5, Destruction 872.2 vs 867.5, Arcane 835.6 vs Gnome 831.0, Fire 920.8 vs Human 917.0, Frost 725.1 vs High Order 724.2, Subtlety 798.2 vs Night Elf 794.9). The preset races are unchanged: the race pick (standards 16, 29) with each spec's Horde set is class work. Still open.

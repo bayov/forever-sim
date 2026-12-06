@@ -2,6 +2,14 @@
 
 ## Open
 
+### tank_gear-20261206-1: Paladin Balanced wears Max threat's gear since 1756f280c, but its published Phase 0 list (and score 3295.98) is the old one
+- severity: medium (the Balanced list, its score and the public bis.json describe gear the preset no longer wears; the worn set is +82 on the bench)
+- affects: Protection paladin Balanced (ui/protection_paladin/bis/level60_phase0_paladin_protection_balanced.bis.json, phase0_specs.json row, gear set and request)
+- found: 2026-12-06, master d7ac19d259
+- evidence: `python3 tools/audit/gear/phase0_check.py`: gear set differs from the list picks (only in set 12632, 22403, 279263, 280045; only in list 19426, 226990, 226991, 272415) and lacks the list enchants 1503, 1508, 1887, 1891. The set now equals Max threat's set exactly and the request equals the set (checked by script). docs/tank_paladin.md:270 says "The Balanced gear list was searched under the old score; a Phase 0 re-search at w = 1 may find better." Gear set was copied by hand, not by bis_phase0.sh.
+- proposed fix: re-run the Balanced Phase 0 search at w = 1 on the new request (Righteous Fury 80% threat, Seal of Righteousness) and regenerate its list, set and request; or record Max threat's list as Balanced's.
+- needs: worker fix
+
 ### tank_gear-20261126-4: phase0_check.py flags tank rows on noise: its --noise is 1.0 in DPS, the tank score's bench error is 5 to 20
 - severity: low (audit tool; 21 of the 26 flags this pass are tank rows, every one re-tested as noise in the spec notes)
 - affects: tools/audit/gear/phase0_check.py on rows with a bench
