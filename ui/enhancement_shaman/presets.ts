@@ -437,8 +437,11 @@ export const DefaultAPL = APLOptimized;
 // 20000 iterations. Reverberation 5 with Tidal Focus 1 on the hit-1 step (053503102-055030110051012151-01) is +1.7 to
 // +4.4 at 120 and 180 sec but -0.3 to +0.7 at 300, so it is not kept. DPS report (2026-11-11): 1041.8 / 1030.6 / 1014.1,
 // from 1159.4 at 180 sec before the hotfixes.
-export const TalentsLevel60 = PresetUtils.makePresetTalents('Enhancement', SavedTalents.create({ talentsString: '053303102-055030110051012151-03' }), {
-	tooltip: 'Level 60 talents from the talent search, with Spirit Weapons, Concussion, Reverberation and Tidal Focus.',
+// Dec 7 class tuning re-tune (2026-12-06, Spirit Weapons pinned): Maelstrom Weapon's 9% spell hit and the Phase 0 set's
+// 6% melee hit make the third Tidal Focus point over the 8% melee cap, so it moves into Improved Stormstrike 2:
+// +3.2 at the mean of 120 / 180 / 300 sec, 20000 iterations (Tidal Focus 1 is -10.8: that point is worth 10.8).
+export const TalentsLevel60 = PresetUtils.makePresetTalents('Enhancement', SavedTalents.create({ talentsString: '053303102-055030110051012251-02' }), {
+	tooltip: 'Level 60 talents from the talent search, with Spirit Weapons, Concussion, Reverberation, Improved Stormstrike 2 and Tidal Focus 2.',
 	group: 'Synthetic',
 });
 // The same search with Improved Ghost Wolf 2 pinned as well (-require
@@ -473,7 +476,10 @@ export const TalentsLevel60 = PresetUtils.makePresetTalents('Enhancement', Saved
 // rotation's new knobs: 1026.8 / 1016.1 / 999.2 at 120 / 180 / 300 sec (1006.2 / 997.7 / 984.2 before on the new rules),
 // +14.7 to +22.2 on two seed sets, 14.5 behind Level 60 at 180. DPS report (2026-11-11): 1027.5 / 1016.2 / 999.7, from
 // 1149.8 at 180 sec before the hotfixes.
-export const TalentsLevel60ImpGW = PresetUtils.makePresetTalents('Enh Imp GW', SavedTalents.create({ talentsString: '053303102-055030110051212151-01' }), {
+// Dec 7 class tuning re-tune (2026-12-06, -require spiritWeapons,improvedGhostWolf): Improved Stormstrike 1 into
+// Tidal Focus 2 (melee hit back at the 8% cap): +2.2 at the mean of 120 / 180 / 300 sec, 20000 iterations. The Dec 5
+// build without Spirit Weapons is 8.4 ahead of it.
+export const TalentsLevel60ImpGW = PresetUtils.makePresetTalents('Enh Imp GW', SavedTalents.create({ talentsString: '053303102-055030110051212051-02' }), {
 	tooltip: 'The Enhancement talents with Improved Ghost Wolf 2 (row 4 since the November 2 notes).',
 	group: 'Synthetic',
 });
