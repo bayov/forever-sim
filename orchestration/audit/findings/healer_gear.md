@@ -2,6 +2,14 @@
 
 ## Open
 
+### healer_gear-20261206-1: The Restoration druid and Restoration shaman lists wear Watcher's Signet of Brilliance (275977), which the pool now excludes
+- severity: medium (finger slot of two lists, four requests and the shaman Alliance copy; carry effect unmeasured)
+- affects: druid_restoration, shaman_restoration (gear sets, tools/healbench/req/{druid,shaman}_restoration{,_raid}.json, shaman alliance set)
+- found: 2026-12-06, master 6069ef8bead9
+- evidence: python3 tools/audit/gear/phase0_check.py: "275977 is excluded from the pool: Not in Phase 0 (user, 2026-12-06): no Watchers rings yet". grep -l 275977 hits both gear sets, the shaman alliance set and the four requests. Priest, paladin and Disc lists do not wear it.
+- proposed fix: re-rank the finger slot without 275977 for both specs (with the 22659 neck fix for the druid), copy the sets into the requests, refresh scores.
+- needs: worker fix
+
 ### healer_gear-20271127-2: The Restoration druid list wears Medallion of the Dawn (22659), an Armaments of Battle reward ruled out of Forever
 - severity: medium (neck slot of the only landed druid list and both druid requests; carry effect unmeasured)
 - affects: druid_restoration (ui/restoration_druid/gear_sets/level60_phase0_druid_restoration.gear.json, tools/healbench/req/druid_restoration.json and _raid.json, bis json)

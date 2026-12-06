@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "bded7595d"
  },
- "last_pass_at": "2026-12-06T02:00:00Z",
- "pass": 130,
- "result": "quiet",
- "note": "Enh Phase 0 enchant/weapon swaps and rogue Subtlety race change checked; open findings unchanged.",
+ "last_pass_at": "2026-12-06T08:00:00Z",
+ "pass": 131,
+ "result": "findings",
+ "note": "Phase 0 mage/warlock/enh gear swaps and Bloodmail set rows checked; one existing finding got new evidence.",
  "client_build": "1.60.1.71309",
  "checked_at": "2026-12-06T06:54:27Z"
 }

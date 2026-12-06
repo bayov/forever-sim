@@ -609,5 +609,73 @@
   "seed": 1,
   "duration": 180
  },
- "how": "rotopt -template warlock -race Gnome -durs 180 -eval, the preset's knobs (bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4) plus eureka=2 (tools/rotopt/warlock.go). At the pull and on cooldown its 8 sec went on the bane, Corruption, Life Tap and Incinerate, none of which it covers (the client mask); the second use covered no damage at all. Paired over 20000 iterations. Remade 2026-10-28 when the presets took berserking=1 (the Troll Berserking line, which does nothing for a Gnome): the same gain over the new preset."
+ "how": "rotopt -template warlock -race Gnome -durs 180 -eval, the preset's knobs (bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4) plus eureka=2 (tools/rotopt/warlock.go). At the pull and on cooldown its 8 sec went on the bane, Corruption, Life Tap and Incinerate, none of which it covers (the client mask); the second use covered no damage at all. Paired over 20000 iterations. Remade 2026-10-28 when the presets took berserking=1 (the Troll Berserking line, which does nothing for a Gnome): the same gain over the new preset.",
+ "gearSet": "level60_phase0_destruction_alliance",
+ "equipment": {
+  "items": [
+   {
+    "id": 22267,
+    "enchant": 2544
+   },
+   {
+    "id": 22403,
+    "enchant": 1249057
+   },
+   {
+    "id": 227808
+   },
+   {
+    "id": 272411
+   },
+   {
+    "id": 14153,
+    "enchant": 1254966
+   },
+   {
+    "id": 19595,
+    "enchant": 1220624
+   },
+   {
+    "id": 226911,
+    "enchant": 1254966
+   },
+   {
+    "id": 228190
+   },
+   {
+    "id": 22752,
+    "enchant": 2544
+   },
+   {
+    "id": 10247,
+    "randomSuffix": 990447,
+    "enchant": 1254966
+   },
+   {
+    "id": 272406
+   },
+   {
+    "id": 22339
+   },
+   {
+    "id": 13968
+   },
+   {
+    "id": 272438
+   },
+   {
+    "id": 20070,
+    "enchant": 1248805
+   },
+   {
+    "id": 19315,
+    "enchant": 1219579
+   },
+   {
+    "id": 13938
+   }
+  ]
+ },
+ "gearNote": "Alliance: wears level60_phase0_destruction_alliance, the set without the Horde rewards",
+ "gearHow": "race_gear.py: Gnome is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_destruction. It wears level60_phase0_destruction_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }
