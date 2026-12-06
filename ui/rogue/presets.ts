@@ -696,11 +696,11 @@ export const PresetBuildLevel60Mutilate = level60Build(
 );
 export const PresetBuildLevel60Subtlety = level60Build(
 	'Subtlety',
-	'Level 60 Night Elf Subtlety (Death Mark, Boot Knife, Hemorrhage, Premeditation, Vanish and Shadowmeld into Ambush) on the synthetic Phase 1 daggers.',
+	'Level 60 Undead Subtlety (Death Mark, Boot Knife, Hemorrhage, Premeditation, Vanish into Ambush) on the synthetic Phase 1 daggers.',
 	GearLevel60SyntheticSubtletyHitPlus2,
 	TalentsLevel60Subtlety,
 	ROTATION_PRESET_LEVEL60_SUBTLETY,
 	EncounterLevel60,
-	Race.RaceNightElf,
+	Race.RaceUndead,
 	InstantMainHandOptions,
 );
