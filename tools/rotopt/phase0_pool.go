@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"os"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -43,7 +44,11 @@ type poolReport struct {
 	Spec    string         `json:"spec"`
 	Options map[string]int `json:"options"`
 	// Items counts the distinct items over every slot, a random suffix item once.
-	Items       int        `json:"items"`
+	Items int `json:"items"`
+	// ItemIDs are those items, and NoPick the ones the search may rank but not pick, for a
+	// comparison of two pools (orchestration/round_notes_2026-11-11/gear_pick_1206/pool.md).
+	ItemIDs     []int32    `json:"itemIds"`
+	NoPick      []int32    `json:"noPick,omitempty"`
 	Unmodelled  []poolItem `json:"unmodelled"`
 	HiddenStats []poolItem `json:"hiddenStats"`
 	NoTooltip   int        `json:"foreverNoTooltip"`
@@ -127,6 +132,10 @@ func writePoolReport(path, spec string, pool [][]gearOption, factions *factionCh
 				continue
 			}
 			seen[id] = true
+			report.ItemIDs = append(report.ItemIDs, id)
+			if o.noPick {
+				report.NoPick = append(report.NoPick, id)
+			}
 			item := itemsByID[id]
 			name := item.GetName()
 			entry := poolItem{ID: id, Name: name, Slot: gearSlotNames[slot]}
@@ -151,6 +160,8 @@ func writePoolReport(path, spec string, pool [][]gearOption, factions *factionCh
 		}
 	}
 	report.Items = len(seen)
+	slices.Sort(report.ItemIDs)
+	slices.Sort(report.NoPick)
 	report.FactionDropped = []poolItem{}
 	if factions != nil {
 		report.Faction = factions.faction.String()

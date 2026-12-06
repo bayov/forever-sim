@@ -346,8 +346,8 @@ What is simmed (the docs say how, `tankheal.py` does not choose):
 - Gear: each request wears its Phase 0 list in `.raid.parties[0].players[0].equipment` (standards 35, 36 and 43, since
   2026-11-25; the synthetic sets before that). `bis_phase0.sh` searches it by the report's own score: a tank preset's
   tank score, the mean over the six scored bosses, one list per preset; a healer's damage carried, one list per spec
-  (its `_raid` request wears the same). An item over `MAX_GOLD_PER_PCT` (3000g) for each 1% of the spec's score is never
-  picked, 1% of a tank class's Balanced score for all three presets. The lists' gearOut is in
+  (its `_raid` request wears the same). The candidates are the item pool's rows at `PHASE` (0 by default,
+  `tools/rotopt/item_pool.json`), with no acquisition budget (2026-12-06). The lists' gearOut is in
   `tools/rotopt/phase0_specs.json` (the rows with a `bench` field). A request not searched yet still wears the
   synthetic set, and the page says so for it.
 - Races (`bench_races.py`, into `<mode>/races.jsonl`; `--no-races` skips them): every race the class can be

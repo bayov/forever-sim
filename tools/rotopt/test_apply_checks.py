@@ -15,12 +15,12 @@ import apply_checks  # noqa: E402
 AB = 'Rutherford Twing · Arathi Basin in Forever unconfirmed'
 CONTENT = {
     '20150': {'avail': 'doubtful', 'name': "Defiler's Chain Girdle", 'note': f'Defilers Honored · {AB}'},
-    '20158': {'avail': 'infeasible', 'name': "Defiler's Chain Pauldrons", 'note': f'Defilers Exalted · {AB}'},
+    '20158': {'avail': 'doubtful', 'name': "Defiler's Chain Pauldrons", 'note': f'Defilers Exalted · {AB}'},
     '275968': {'avail': 'doubtful', 'name': "Initiate's Signet of Ferocity", 'note': 'Watchers Friendly · no rep source found yet'},
-    '275981': {'avail': 'infeasible', 'name': "Warden's Signet of Ferocity", 'note': 'Watchers Exalted · no rep source found yet'},
+    '275981': {'avail': 'doubtful', 'name': "Warden's Signet of Ferocity", 'note': 'Watchers Exalted · no rep source found yet'},
     '19287': {'avail': 'doubtful', 'name': 'Darkmoon Card: Heroism', 'note': 'Darkmoon Faire deck · Forever card drops unconfirmed'},
     '275740': {'avail': 'doubtful', 'name': "Ring of Nature's Cycles", 'note': 'Quest: Work Well Done'},
-    '19325': {'avail': 'infeasible', 'name': "Don Julio's Band", 'note': 'Frostwolf Exalted · AV queue unconfirmed'},
+    '19325': {'avail': 'doubtful', 'name': "Don Julio's Band", 'note': 'Frostwolf Exalted · AV queue unconfirmed'},
     '50000': {'avail': 'out', 'name': 'Raid Thing', 'note': 'Quest: Work Well Done'},
     '272399': {'name': "Stormseeker's Girdle", 'note': 'Pix Xizzix · 100 Reals'},
 }
@@ -36,16 +36,16 @@ class Flips(unittest.TestCase):
 
     def test_arathi_basin_queued(self):
         got = flipped({'bgs': {'Arathi Basin': {'queued': '2026-11-20', 'listed': '2026-11-19', 'canEnter': True}}})
-        self.assertEqual(got, {'20150': 'AB queued Nov 20'})
+        self.assertEqual(got, {'20150': 'AB queued Nov 20', '20158': 'AB queued Nov 20'})
 
     def test_listed_but_closed_is_no_answer(self):
         self.assertEqual(flipped({'bgs': {'Arathi Basin': {'listed': '2026-11-19', 'canEnter': False}}}), {})
 
     def test_defilers_rep_gain_opens_ab_items(self):
         reps = {'The Defilers': {'r': 4, 'v': 200, 'v0': 0, 'top': 4, 'd': '2026-11-21'}}
-        self.assertEqual(flipped({'reps': reps}), {'20150': 'Defilers rep gained Nov 21'})
+        self.assertEqual(flipped({'reps': reps}), {'20150': 'Defilers rep gained Nov 21', '20158': 'Defilers rep gained Nov 21'})
 
-    def test_standing_reached_opens_infeasible_too(self):
+    def test_standing_reached(self):
         reps = {'The Defilers': {'r': 8, 'v': 42000, 'v0': 0, 'top': 8, 'd': '2026-12-01'}}
         got = flipped({'reps': reps})
         self.assertEqual(got['20158'], 'Exalted reached Dec 1')
@@ -55,15 +55,16 @@ class Flips(unittest.TestCase):
         reps = {'The Watchers': {'r': 4, 'v': 0, 'v0': 0, 'top': 4, 'd0': '2026-11-20'}}
         self.assertEqual(flipped({'reps': reps}), {}, 'a faction that never moved is no source')
         reps['The Watchers'].update(v=150, d='2026-11-22')
-        self.assertEqual(flipped({'reps': reps}), {'275968': 'Watchers rep gained Nov 22'})
+        self.assertEqual(flipped({'reps': reps}), {'275968': 'Watchers rep gained Nov 22', '275981': 'Watchers rep gained Nov 22'})
 
     def test_card_and_quest(self):
         checks = {'cards': {'19262': {'name': 'Five of Warlords', 'd': '2026-11-20'}},
                   'quests': {'275000': {'name': 'Work Well Done', 'took': '2026-11-18'}}}
         self.assertEqual(flipped(checks), {'19287': 'card looted Nov 20', '275740': 'quest seen Nov 18'})
 
-    def test_av_gain_leaves_infeasible(self):
-        self.assertEqual(flipped({'bgs': {'Alterac Valley': {'inside': '2026-11-20'}}}), {})
+    def test_av_gain_opens_exalted_rewards(self):
+        # Exalted counts as obtainable (user ruling 2026-12-06), so an AV doubt settles Don Julio's Band too
+        self.assertEqual(flipped({'bgs': {'Alterac Valley': {'inside': '2026-11-20'}}}), {'19325': 'AV inside Nov 20'})
 
 
 class Write(unittest.TestCase):
@@ -87,7 +88,7 @@ class Write(unittest.TestCase):
             got = json.loads(raw)
             self.assertNotIn('avail', got['20150'])
             self.assertEqual(got['20150']['note'], f'Defilers Honored · {AB} · AB inside Nov 20')
-            self.assertEqual(got['20158']['avail'], 'infeasible')
+            self.assertNotIn('avail', got['20158'])
             self.assertEqual(raw, apply_checks.dump(got))
 
     def test_no_checks_section(self):

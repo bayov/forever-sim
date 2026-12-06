@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """The gear pass's mechanical checks on the Phase 0 lists (orchestration/standards.md 43, passes/gear.md).
 
-Run from the repo root: python3 tools/audit/gear/phase0_check.py [--noise 1.0] [--max-gpd 30] [--max-gold-per-pct 3000]
+Run from the repo root: python3 tools/audit/gear/phase0_check.py [--noise 1.0] [--phase 0]
 
-For every spec in tools/rotopt/phase0_specs.json it reads the list (ui/<dir>/bis/...), its gear set and the content
-checks (tools/rotopt/phase0_content.json, phase0_enchants.json), and for every DPS request in tools/dps_report/req
-and every race override in req/races the gear the report sims. Each line starting with '!' is a finding to read:
+For every spec in tools/rotopt/phase0_specs.json it reads the list (ui/<dir>/bis/...), its gear set, the item pool
+(tools/rotopt/item_pool.json) and the hand checks (tools/rotopt/phase0_content.json, phase0_enchants.json), and for
+every DPS request in tools/dps_report/req and every race override in req/races the gear the report sims. Each line
+starting with '!' is a finding to read:
 
-  - a pick or enchant the content check doesn't list, marks "out" or "infeasible", or puts over the gold line;
-  - a pick or enchant of the other faction (the content check's "faction" against the list's faction, or a race
-    override's race);
+  - a pick the hand check doesn't list, or that the pool doesn't have at --phase (PHASE, 0 by default): an item of a
+    later phase or one the pool excludes (not in Forever);
+  - an enchant phase0_enchants.json doesn't list or marks "out";
+  - a pick or enchant of the other faction (the pool's faction, or the hand check's, against the list's faction, or
+    a race override's race);
   - the gear set not matching the list's picks and enchants;
-  - an open item more than --noise DPS above the slot's pick: the search stopped short there. An item tagged
-    "infeasible" or "out" (by the content check today or on the list's own row) or over the gold line ranks but is
-    never a pick, so it may sit above the pick (Nacreous Shell Necklace above the casters' neck picks);
+  - an item of the phase more than --noise DPS above the slot's pick: the search stopped short there. There is no
+    acquisition budget (user ruling 2026-12-06), so no item the phase has may sit above the pick, Exalted rewards and
+    costly items included. An item the phase lacks today may, on a list made before it went.
   - a request whose gearSet isn't a Phase 0 set, has a hit-trade step (_hit), or whose equipment isn't that set's.
 
-A tank or healer row (bench in phase0_specs.json, 2026-11-25) is scored in its report's score, not DPS, so its line
-is bis_phase0.sh's: --max-gold-per-pct (3000g) per 1% of the row's scoreRef, 3000 * 100 / scoreRef gold per point of
-score, against its own goldPerDps. Its request (the row's reqFile) must wear its gear set, like a DPS request.
+A tank or healer row (bench in phase0_specs.json, 2026-11-25) is scored in its report's score, not DPS. Its request
+(the row's reqFile) must wear its gear set, like a DPS request.
 
 A healer row's list score must also match the Healing report's bench (the main carries in
 tools/dps_report/raw/bench/heal.tgz: the mean over its roles of the mean over the bosses) within LIST_BENCH_PCT['heal']
@@ -92,18 +94,6 @@ def noise_of(row, noise):
     return noise
 
 
-def gold_line(row, max_gpd, max_gold_per_pct):
-    """The most gold a spec's list may pay per unit it adds: max_gpd per DPS, or for a tank or healer row (bench)
-    max_gold_per_pct per 1% of its scoreRef, as bis_phase0.sh's nopick_of has it."""
-    if row.get('bench'):
-        return max_gold_per_pct * 100 / row['scoreRef']
-    return max_gpd
-
-
-def unit_of(row):
-    return 'point of score' if row.get('bench') else 'DPS'
-
-
 def load(p):
     with open(p) as f:
         return json.load(f)
@@ -114,12 +104,25 @@ def main():
     ap.add_argument('--noise', type=float, default=1.0, help='DPS an open item may sit above the pick (default 1.0). A tank or healer row (bench) is scored in '
                     'points of score, and its 1000-iteration rank is noisier: --noise * 0.5%% of scoreRef on a tank '
                     '(17 points on the 3454 warrior), --noise * 1.5%% on a healer (about 2 points at 130)')
-    ap.add_argument('--max-gpd', type=float, default=float(os.environ.get('MAX_GOLD_PER_DPS', 30)))
-    ap.add_argument('--max-gold-per-pct', type=float, default=float(os.environ.get('MAX_GOLD_PER_PCT', 3000)),
-                    help="a tank or healer list's line: gold per 1%% of its scoreRef (default 3000)")
+    ap.add_argument('--phase', type=int, default=int(os.environ.get('PHASE', 0)),
+                    help="the phase the lists are for, as bis_phase0.sh's PHASE (default 0)")
     a = ap.parse_args()
     specs = load('tools/rotopt/phase0_specs.json')['specs']
     content = load('tools/rotopt/phase0_content.json')
+    pool = load('tools/rotopt/item_pool.json')
+    pool_rows = {r['id']: r for r in pool['items']}
+    excluded = {r['id']: r for r in pool['excluded']}
+
+    def gone(iid):
+        """Why the phase doesn't have the item, or None when it does."""
+        if iid in excluded:
+            return f"excluded from the pool: {excluded[iid]['reason']}"
+        r = pool_rows.get(iid)
+        if r is None:
+            return 'not in the item pool'
+        if r['phase'] > a.phase:
+            return f"phase {r['phase']} ({r['phaseWhy']}), the lists are phase {a.phase}"
+        return None
     enchants = load('tools/rotopt/phase0_enchants.json')
     bad = 0
 
@@ -128,42 +131,17 @@ def main():
         bad += 1
         print('! ' + msg)
 
-    def gpd(c, spec):
-        # goldPerDps is one number per spec's list (phase0_prices.py)
-        g = c.get('goldPerDps')
-        return (g.get(spec) if isinstance(g, dict) else None) or 0
-
-    def line(spec):
-        return gold_line(specs.get(spec) or {}, a.max_gpd, a.max_gold_per_pct)
-
-    classes = {}
-
-    def class_of(spec):
-        # The class of a spec, as the content check's owned field has it ("shaman"), from its request (bis_phase0.sh)
-        if spec not in classes:
-            row = specs.get(spec) or {}
-            rp = row.get('reqFile') or f"tools/dps_report/req/{row.get('req')}.json"
-            try:
-                cls = load(rp)['raid']['parties'][0]['players'][0]['class']
-                classes[spec] = cls.removeprefix('Class').lower()
-            except (OSError, KeyError, IndexError):
-                classes[spec] = None
-        return classes[spec]
-
-    def item_ok(where, iid, faction, spec):
+    def item_ok(where, iid, faction):
         c = content.get(str(iid))
         if c is None:
-            return flag(f'{where}: item {iid} is not in phase0_content.json')
-        # An item one of our characters of the class already holds is open on that class's lists, whatever its
-        # avail or price (user, 2026-12-02; owned_items.py writes the field, bis_phase0.sh reads it)
-        owned = class_of(spec) in (c.get('owned') or {})
-        if c.get('avail') in ('out', 'infeasible') and not owned:
-            flag(f"{where}: {c.get('name')} ({iid}) is {c['avail']}: {c.get('note', '')}")
-        if gpd(c, spec) > line(spec) and not owned:
-            flag(f"{where}: {c.get('name')} ({iid}) costs {gpd(c, spec)}g per {unit_of(specs.get(spec) or {})}, "
-                 f"over the {line(spec):g}g line")
-        if faction and c.get('faction') and c['faction'] != faction:
-            flag(f"{where}: {c.get('name')} ({iid}) is {c['faction']} only, the build is {faction}")
+            flag(f'{where}: item {iid} is not in phase0_content.json')
+        why = gone(iid)
+        name = (pool_rows.get(iid) or excluded.get(iid) or c or {}).get('name')
+        if why:
+            flag(f"{where}: {name} ({iid}) is {why}")
+        only = (pool_rows.get(iid) or {}).get('faction') or (c or {}).get('faction')
+        if faction and only and only != faction:
+            flag(f"{where}: {name} ({iid}) is {only} only, the build is {faction}")
 
     def ench_ok(where, e, faction):
         t = enchants.get(str(e.get('spell') or e.get('id')))
@@ -178,10 +156,6 @@ def main():
     sets = {}  # gear set name -> its items
     for p in glob.glob('ui/*/gear_sets/level60_phase0*.gear.json'):
         sets[os.path.basename(p)[:-len('.gear.json')]] = load(p)['items']
-    set_spec = {}  # gear set name -> the spec whose list it wears, for the spec's goldPerDps
-    for spec, row in specs.items():
-        gp = row.get('gearOut') or f"ui/{row['dir']}/gear_sets/level60_phase0_{spec}.gear.json"
-        set_spec[os.path.basename(gp)[:-len('.gear.json')]] = spec
     for spec, row in sorted(specs.items()):
         lp = row.get('out') or f"ui/{row['dir']}/bis/level60_phase0_{spec}.bis.json"
         gp = row.get('gearOut') or f"ui/{row['dir']}/gear_sets/level60_phase0_{spec}.gear.json"
@@ -195,14 +169,10 @@ def main():
             pk = [r for r in rows if r.get('bis')]
             picks[slot] = sorted(r['id'] for r in pk)
             for r in pk:
-                item_ok(f'{spec} {slot}', r['id'], fac, spec)
+                item_ok(f'{spec} {slot}', r['id'], fac)
             best = min((r['loss'] for r in pk), default=0)
             for r in rows:
-                c = content.get(str(r['id'])) or {}  # today's tag, and the one the list copied when it ran
-                # an item tagged infeasible (Exalted reputation, or over the gold line when the list ran) ranks but is
-                # never a pick, by design (bis_phase0.sh -gear-no-pick): sitting above the pick is not a finding
-                if (r.get('bis') or c.get('avail') in ('infeasible', 'out') or r.get('avail') in ('infeasible', 'out')
-                        or gpd(c, spec) > line(spec)):
+                if r.get('bis') or gone(r['id']):
                     continue
                 if r['loss'] < best - noise_of(row, a.noise):
                     flag(f"{spec} {slot}: open {r['name']} ({r['id']}) sits {best - r['loss']:.2f} above the pick")
@@ -235,8 +205,7 @@ def main():
                 flag(f"{spec}: list score {lst['dps']} is {100 * (lst['dps'] - bench) / bench:+.1f}% off the Healing "
                      f"bench's {bench:.2f} ({HEAL_PACK}): re-rank the list or re-sim the preset")
         if row.get('bench'):
-            print(f"{spec}: {lst.get('race')} {fac}, list score {lst.get('dps')}, line {line(spec):.1f}g per point of score, "
-                  f"made {lst.get('made')} on sim {lst.get('sim')}")
+            print(f"{spec}: {lst.get('race')} {fac}, list score {lst.get('dps')}, made {lst.get('made')} on sim {lst.get('sim')}")
         else:
             print(f"{spec}: {lst.get('race')} {fac}, list dps {lst.get('dps')}, made {lst.get('made')} on sim {lst.get('sim')}")
 
@@ -257,11 +226,9 @@ def main():
             continue
         bid, race = os.path.basename(op)[:-len('.json')].rsplit('.', 1)
         fac = faction_of(race)
-        mp = f'tools/dps_report/req/{bid}.meta.json'
-        spec = set_spec.get(load(mp).get('gearSet')) if os.path.exists(mp) else None
         for it in ov['equipment'].get('items') or []:
             if it and it.get('id'):
-                item_ok(f'{bid} as {race}', it['id'], fac, spec)
+                item_ok(f'{bid} as {race}', it['id'], fac)
     print(f'{bad} finding(s)')
 
 

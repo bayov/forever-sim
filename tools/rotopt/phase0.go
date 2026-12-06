@@ -9,9 +9,14 @@ import "github.com/wowsims/classic/sim/core/proto"
 // player gears from dungeons, quests, crafting, reputation, world drops and PvP. We call that
 // Phase 0.
 //
+// Since 2026-12-06 the Phase 0 lists use the item pool instead (item_pool.go, -gear-pool),
+// which tags each item with the phase it opens in from these same lists: Onyxia's Lair and
+// its head's rewards phase 1, Molten Core phase 2, the rest phase 3. -gear-no-raids stays for
+// a search without a pool.
+//
 // Forever's own raid loot has no source in our data yet, so these rules can't catch it. A
 // Forever item with no source and an item level above what dungeons drop (66 and up) is
-// probably raid loot, and the search that wants Phase 0 should leave it out by ID.
+// probably raid loot: the pool tags it phase 1, with a doubt.
 
 // raidZones are the Classic raids: Molten Core, Onyxia's Lair, Blackwing Lair, Zul'Gurub,
 // Ruins of Ahn'Qiraj, Ahn'Qiraj and Naxxramas.

@@ -73,6 +73,8 @@
    "watch": [
     "tools/rotopt/phase0_specs.json",
     "tools/rotopt/phase0_content.json",
+    "tools/rotopt/item_pool.json",
+    "tools/rotopt/item_pool.go",
     "tools/rotopt/phase0_enchants.json",
     "tools/rotopt/phase0*.go",
     "tools/rotopt/faction.go",
@@ -177,6 +179,8 @@
     "ui/*/gear_sets/**",
     "ui/*/bis/level60_phase0*",
     "tools/rotopt/phase0_content.json",
+    "tools/rotopt/item_pool.json",
+    "tools/rotopt/item_pool.go",
     "tools/rotopt/phase0_enchants.json",
     "ui/*/apls/**",
     "tools/database/**",

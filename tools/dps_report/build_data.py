@@ -360,13 +360,12 @@ def synthetic_benches():
 
 GEAR_RULES = [
     "Each spec wears its Phase 0 list: the best gear it can get before the first raids open on 2026-12-09, found by a gear search on the spec's preset.",
-    "In: dungeon drops, quest rewards, crafted gear, world drops, the auction house and reputation rewards up to Revered, PvP reputations included.",
-    "Ranked but never picked: Exalted rewards and items that cost a lot of gold for the DPS they add.",
-    "Out: raid and world boss loot, gear made from raid materials, and what only the other faction can get, by the preset's race.",
+    "In: dungeon drops, quest rewards, crafted gear, world drops, vendors, the auction house and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get now is fair, however long the grind or high the price.",
+    "Out: raid and world boss loot and gear made from raid materials, which come with later phases, and what only the other faction can get, by the preset's race.",
     "An item we aren't sure is open yet is used, with a note saying what is unsure.",
     "Every slot gets the best enchant that is open before the raids. Set bonuses count at however many pieces the list wears. Hit is whatever sims best, not forced to the cap.",
     "Trinkets are real. A use or proc counts where the sim models it. An item whose effect isn't modelled counts for its stats alone.",
-    "Tanks and healers are searched by their report's own score, not DPS. A tank's is its tank score, the mean over the six scored bosses, with one list per preset. A healer's is the damage it carries, with one list per spec. An item over 3000g for each 1% of score it adds is never picked.",
+    "Tanks and healers are searched by their report's own score, not DPS. A tank's is its tank score, the mean over the six scored bosses, with one list per preset. A healer's is the damage it carries, with one list per spec.",
 ]
 _synth, _benches = synthetic_benches()
 if _synth and len(_synth) == _benches:

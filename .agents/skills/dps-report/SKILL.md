@@ -114,10 +114,28 @@ auditor with the model the registry names. Usual order after a round: gear, cons
 results, then fairness. Results are in `orchestration/audit/findings/<id>.md` and
 `reports/<id>.md`.
 
-**B6. Gear round.** Only when the budget rules change.
-1. Update standards 1b and gear_targets (re-run `gear_targets_v3.py`).
-2. Message all nine workers the full brief (example: the round near commit da0a4c79e).
-3. Have the gear and fairness auditors check.
+**B6. Gear round.** When the gear rules, the item data or the phase change (standards 42, 43),
+or the lists go stale. Every DPS, tank and healer preset wears a real list made by
+`tools/rotopt/bis_phase0.sh` (one subagent per class: DPS, tank, healer). There is no
+acquisition budget: any item obtainable in the phase is fair, Exalted and long grinds included.
+1. **Pool.** `tools/rotopt/item_pool.json` holds every candidate with its sources and earliest
+   phase (0 now, 1 the raids of 2026-12-09, 2 Molten Core, 3 later); each run writes it again
+   from db.json and the hand check `tools/rotopt/phase0_content.json`. Fix tagging there (a
+   note, `doubtful`, a hand `phase`, `out` with the reason), never by hand in the pool. Set
+   `PHASE` for the phase the lists are for. `DRY_RUN=1` shows each spec's pool.
+2. **Guides.** Per spec, read WoW Forever BiS guides only (never Classic Era or Season of
+   Discovery), sites other than Wowhead first. Every guide item must be in the pool and reach
+   the full sims; one missing from the pool is a pool bug to fix or record with its reason.
+3. **Scored shortlist.** The pre-filter scores each slot's items on the spec's stat weights and
+   measured effect values, and keeps the top items, every guide item, the current pick and any
+   item it can't value.
+4. **Full sims.** The search and ranking on the shortlist decide every pick (screen, paired
+   confirm, whole-set search for set bonuses, enchants after).
+5. **Lists, gear sets, requests.** The run writes the list and the gear set; the report's
+   requests wear the set (`GEAR_ONLY=1` rewrites sets from lists), the other faction's copy for
+   race rows. Re-sim what moved (B7).
+6. **Auditors.** Run the gear, tank gear, healer gear and fairness passes (B5); they check
+   picks against the pool at the phase (`tools/audit/gear/phase0_check.py`).
 
 **B7. Report data refresh.** Run the `regenerate-dps-report` skill. On top of it, when
 classes have unmerged work:

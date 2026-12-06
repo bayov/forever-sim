@@ -175,8 +175,8 @@ export const GearLevel60Phase1SyntheticBurningTotemHitMinus4 = PresetUtils.makeP
 });
 
 // The Phase 0 BiS list's picks with their enchants (ui/enhancement_shaman/bis/level60_phase0.bis.json,
-// docs/bis_lists.md): what we can get before the raids open on 2026-12-09, without the infeasible
-// Exalted rewards. tools/rotopt/bis_phase0.sh writes the gear set when it writes the list.
+// docs/bis_lists.md): what we can get before the raids open on 2026-12-09 (the item
+// pool's phase 0). tools/rotopt/bis_phase0.sh writes the gear set when it writes the list.
 export const GearLevel60Phase0 = PresetUtils.makePresetGear('Phase 0', Level60Phase0GearJSON, {
 	tooltip: 'The Phase 0 BiS picks: dungeons, quests, crafts and rep before the raids.',
 	group: 'Phase 0',
