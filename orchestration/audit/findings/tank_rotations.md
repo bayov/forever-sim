@@ -2,6 +2,20 @@
 
 ## Open
 
+### tank_rotations-20261206-1: Warrior Balanced's Heroic Strike at 40 Rage now loses to 30 on the re-ranked Phase 0 gear
+- severity: low
+- affects: warrior_protection_balanced (tools/tankbench/req and ui/tank_warrior's Balanced APL)
+- found: 2026-12-06, master ba4bd132d
+- evidence: line 16 of the request's priorityList, Heroic Strike (11567 rank 8) when `currentRage >= 40`. Paired
+  (default seed), 3,000 iterations, Balanced score (w = 1): 40 -> 30 gives Broodlord 3498 -> 3518, Chromaggus 2720 -> 2734,
+  Golemagg 3865 -> 3876, Magmadar 4025 -> 4052, Onyxia 3899 -> 3916, Vaelastrasz 4930 -> 4952: scoring mean 3822.8 -> 3841.3
+  (+18.5, +0.5%; every boss gains; unpaired error of the mean diff about 9, paired lower). Ragnaros 215 -> 260 (± 45).
+  1,000 iterations: 20 gives +10.2 at 3,000 (loses Golemagg), 50 -27.5, 60 -44.0. The gear re-rank (7bf01f007,
+  equipment only) moved the optimum; the 40 was searched on the old set.
+- proposed fix: Heroic Strike's Rage floor 40 -> 30 in the Balanced APL and request (or a short rotopt hsRage search
+  on the new set, 25 to 35).
+- needs: worker fix
+
 ### tank_rotations-20261104-11: Warrior Max survival's armor trinket held for the last 35 s wins only on Broodlord
 - severity: medium
 - affects: Protection warrior Max survival

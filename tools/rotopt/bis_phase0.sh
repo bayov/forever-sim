@@ -143,9 +143,10 @@
 # data puts after Classic phase 2 that Forever has now (the Darkmoon cards, Totem of Rage), a
 # "faction" for a reward our data gives no side, a "phase" for raid loot or later content our data
 # can't place (the Hyjal Summit tier sets, the Malleable Essence crafts), "out" for what
-# Forever doesn't have, and "skipped" for what the user leaves out for now (ranked, never
-# picked). An item it doesn't list hasn't been checked: when a pick or one of a list's top 5 is
-# one, the run prints them all and fails (below).
+# Forever doesn't have, "skipped" for what the user leaves out for now (ranked, never
+# picked), and "pin" for the user's picks, which stay on their slot. An item it doesn't list
+# hasn't been checked: when a pick or one of a list's top 5 is one, the run prints them all and
+# fails (below).
 #
 # What the build can't get comes off the starting set too: an item of a later phase, one the pool
 # excludes, and one only the other faction can get (2026-11-23, faction.go: an item our data gives
@@ -366,6 +367,10 @@ exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), 
 # what a pick gives its place up for (picks below).
 skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
 not_picks="$exclude${skipped:+,$skipped}"
+# pinned is what the user has settled on ("pin" in the hand check, Brain Hacker and Five Thunders
+# 7 since 2026-12-06): it stays on its slot (-gear-pin), every other item of that slot is ranked
+# but never picked, and the run ranks the other slots around it.
+pinned="$(jq -r '[.items[] | select(.pin) | .id] | join(",")' "$pool")"
 pool_flags="-gear-pool $pool -gear-pool-phase $phase"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
 if [ -n "$DRY_RUN" ]; then
@@ -587,7 +592,7 @@ fi
 # shellcheck disable=SC2046,SC2086
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
 	-gear-search $pool_flags \
-	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-content "$content" \
+	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-pin "$pinned" -gear-content "$content" \
 	-gear-rank-name "Phase 0" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \

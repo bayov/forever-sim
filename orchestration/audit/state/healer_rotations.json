@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
  },
- "last_pass_at": "2026-12-06T13:03:00Z",
- "pass": 41,
- "result": "findings",
- "note": "Pass 41, master 6069ef8be: resto shaman bis.json changes are text-only; 3289048df's mage__frost gear swap (healbench raid filler) dropped all 28 raid rows (mean -0.124 carry), confirmed via -filler; tank rows identical. Ref re-based; evidence added to -20261124-1.",
+ "last_pass_at": "2026-12-06T19:01:39Z",
+ "pass": 42,
+ "result": "quiet",
+ "note": "Pass 42, master ba4bd132d: Dec 7 hotfix tuning (Holy Shock heal base points 137/187/276/384, Oath of Light per-level table, Improved Mind Flay, shaman MW proc filter) moved only the 7 paladin_holy tank rows, all within 0.005 carry; 56 rows byte-identical. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T06:54:27Z"
+ "checked_at": "2026-12-06T19:24:56Z"
 }

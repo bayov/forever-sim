@@ -427,10 +427,10 @@ func TestInfusionOfLight(t *testing.T) {
 	}
 }
 
-// TestOathOfLight: the Oath on a player adds 600 to Holy Light, 172.5 to Flash of Light and 345 to Holy
+// TestOathOfLight: the Oath on a player adds 600 to Holy Light, 175 to Flash of Light and 345 to Holy
 // Shock there (times Healing Light), nothing elsewhere, and one Oath at a time. It costs 8% of base mana.
-// The values are the client's 400 / 115 / 230 with Blizzard 2026-12-04 class tuning (t/2438971), live
-// Dec 7: "Oath of Light's benefits increased by approximately 50%".
+// The values are Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7, as hotfix push 114623 sets
+// 1328548's effects: 10, 2.91667 and 5.75 a level (was 6.667, 1.917 and 3.833: 400 / 115 / 230).
 func TestOathOfLight(t *testing.T) {
 	sim, pal, units := holySim(t, talentOath, 0, 3)
 	noCrit(sim, pal, 0)
@@ -453,7 +453,7 @@ func TestOathOfLight(t *testing.T) {
 	for _, c := range []struct {
 		id    int32
 		bonus float64
-	}{{25292, 600}, {19943, 172.5}, {20930, 345}} {
+	}{{25292, 600}, {19943, 175}, {20930, 345}} {
 		s := spell(t, pal, c.id)
 		if d := mean(s, units[1]) - mean(s, units[2]); math.Abs(d-c.bonus) > 0.03*c.bonus {
 			t.Errorf("%d heals %.1f more on the Oath's target, want %.1f", c.id, d, c.bonus)
@@ -584,7 +584,7 @@ func TestExpectedHealing(t *testing.T) {
 		want float64
 	}{
 		{25292, (1580 + 600 + 0.714*hp) * 1.12},
-		{19943, (308.2 + 172.5 + 0.429*hp) * 1.12},
+		{19943, (308.2 + 175 + 0.429*hp) * 1.12},
 	} {
 		pal.SetGCDTimer(sim, sim.CurrentTime)
 		s := spell(t, pal, c.id)

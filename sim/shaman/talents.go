@@ -645,12 +645,14 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 	//
 	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Maelstrom Weapon now also
 	// increases Spell Hit chance by 1/3/5/7/9% and increases damage done by Lightning Bolt per stack
-	// of Maelstrom by 3/6/9/12/15%". Our reading: both lists go by talent rank, as every slash list
-	// in a talent line does. The spell hit is a flat bonus of the talent: 1/3/5/7/9 can't be a
-	// stack count's total, since equal stacks would give 1/2/3/4/5 times one value. The damage is
-	// 3% a stack per rank, so 15% a stack at 5/5 and 75% with all five on the bolt they go into.
-	// It goes on the Lightning Bolt casts, not their overloads ("damage done by Lightning Bolt"),
-	// as an additive percent modifier like Concussion. Both are notes-only (notes.md, Need to Verify).
+	// of Maelstrom by 3/6/9/12/15%". Hotfix push 114623 (2026-12-05, client 1.60.1.71309) has both
+	// by talent rank: 408498 gains a flat spell hit effect (index 3, aura 55, curve 129214:
+	// 1/3/5/7/9) and a dummy (index 4, curve 129216: 3/6/9/12/15) that the buff's new damage
+	// modifier (408505 index 2, aura 108 on Lightning Bolt's class mask) applies a stack. Its third
+	// effect, the stack cap, gets curve 129215: 5 at every rank. The PPM (curve 128299) and the 20%
+	// a stack are unchanged, and the in-game tooltip (Dec 6) reads 7% / 53% / 20% / 12% at 4/5 and
+	// 9% / 58% / 20% / 15% at 5/5 (3.5 speed). The spell hit needs no stack. The damage goes on the
+	// Lightning Bolt casts, not their overloads, as an additive percent modifier like Concussion.
 	points := float64(shaman.Talents.MaelstromWeapon)
 	ppm := 2 * points
 	castTimeReductionPerStack := .04 * points
@@ -756,9 +758,9 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 	}))
 }
 
-// MaelstromWeaponSpellHit is Maelstrom Weapon's spell hit chance by rank under Forever, and
-// MaelstromWeaponDamagePerStackPerRank its Lightning Bolt damage a stack for each rank (Blizzard
-// 2026-12-04 class tuning (t/2438971), live Dec 7).
+// MaelstromWeaponSpellHit is Maelstrom Weapon's spell hit chance by rank under Forever (curve
+// 129214), and MaelstromWeaponDamagePerStackPerRank its Lightning Bolt damage a stack for each rank
+// (curve 129216: 3/6/9/12/15), both from hotfix push 114623 for the Dec 7 class tuning.
 var MaelstromWeaponSpellHit = [6]float64{0, 1, 3, 5, 7, 9}
 
 const MaelstromWeaponDamagePerStackPerRank = 0.03
@@ -813,8 +815,9 @@ func (shaman *Shaman) registerRageOfTheFarseerCD() {
 //
 // Under Forever it also halves the mana cost of every rank of both (Blizzard 2026-12-04 class
 // tuning (t/2438971), live Dec 7: "Call of Thunder talent now also reduces the mana cost of
-// Lightning Bolt and Chain Lightning by 50%"). The talent has one rank in this client, so the 50%
-// is the whole of it. It multiplies with Convection like our other cost talents.
+// Lightning Bolt and Chain Lightning by 50%"). Hotfix push 114623 gives 16120 a second effect, a
+// -50% cost modifier (aura 108, misc 14) on class mask 3, Lightning Bolt and Chain Lightning. The
+// talent has one rank (trait node entry max rank 1), so the 50% is the whole of it. It multiplies with Convection like our other cost talents.
 func (shaman *Shaman) applyCallOfThunder() {
 	if !shaman.Talents.CallOfThunder {
 		return

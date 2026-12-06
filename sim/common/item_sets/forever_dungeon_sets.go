@@ -76,8 +76,13 @@ func foreverCastTimePPMChance(ppm float64, castTime time.Duration) float64 {
 	return ppm * max(castTime, core.GCDDefault).Seconds() / 60
 }
 
-// foreverOnCast calls handler on each cast rolls takes, at chance(cast time).
+// foreverOnCast calls handler on each cast rolls takes, at chance(cast time). A second set with the
+// same bonus (or a set bonus the gear search forces on top of a worn one) gets the aura already
+// registered, the way MakeProcTriggerAura's melee trigger does, so the cast rolls once.
 func foreverOnCast(c *core.Character, label string, rolls func(*core.Spell) bool, chance func(castTime time.Duration) float64, handler func(sim *core.Simulation)) {
+	if c.GetAura(label) != nil {
+		return
+	}
 	core.MakePermanent(c.RegisterAura(core.Aura{
 		Label: label,
 		OnCastComplete: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell) {

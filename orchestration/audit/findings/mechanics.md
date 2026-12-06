@@ -4,12 +4,37 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### mechanics-20261206-2: Improved Mind Flay uses the client's 35% at rank 2 where the post says 25%, compounding
+- severity: medium (estimate, not measured: a three-tick Mind Flay at 2/2 sums 4.17 plain ticks at 35% compounding, 4.05 at 35% added, 3.81 at the post's 25% compounding, so Mind Flay damage is 9% above the post's value)
+- affects: priest (Shadow builds with Improved Mind Flay 2/2)
+- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
+- evidence: tier 1 both ways. Push 114623 CurvePoint 241339/241340, curve 83151 (trait 135355 -> 1225139 effect 0): 18/35, was 10/20 in 71309; the post: "18/25% (was 10/20%)". 1225139's effect is a dummy (aura 4), so the client row is only what the tooltip shows and the server holds the value it uses; Blizzard has posted one number and pushed another. The tooltip text, "deals $s1% more damage than its previous instance of damage", reads as compounding (each tick against the tick before), which sim/priest/talents.go:219 does (math.Pow). The sim's use of 35 follows the round's rule that the client row wins; it is right if the server matches its tooltip.
+- proposed fix: none until a Shadow log after Dec 7 at 2/2: the third tick over the first of one Mind Flay is 1.82 (35% compounding), 1.70 (35% added) or 1.56 (25% compounding).
+- needs: user ruling (keep 35 until a log, or take the post's 25)
+
+### mechanics-20261206-3: Rogue Dec 7 tuning leaves the attack power shares unscaled; the post's percentages may mean the whole hit
+- severity: medium (estimate, not measured; the AP part is a large share of Eviscerate and Rupture at 60, so the two readings differ by several percent of those spells)
+- affects: rogue (all Forever builds: Eviscerate, Rupture, Garrote, Instant and Deadly Poison)
+- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
+- evidence: tier 1. Push 114623 raises every rank's EffectBasePointsF and EffectPointsPerResource by the post's percent (Eviscerate 96 -> 107, 151 -> 168 a point, +11%; Deadly 23 -> 31, +35%; Instant 88 -> 106, +20%; Garrote 92 -> 109 and Rupture 35 -> 41, 4.73 -> 5.58, +18%) and no coefficient: these spells carry no client AP field (BonusCoefficientFromAP and EffectBonusCoefficient give none), the shares are server side. So the client can't say whether the server scaled them too. Against unscaled: the same round's Summon Hawk had its AP share in a client field ($s4) and push 114597 cut it with the base (5% -> 4%, base x0.75), so where Blizzard could show the share it moved with the damage. For unscaled: the base values alone account for each percent exactly. The sim reads base only (sim/rogue/class_tuning_1207.go, eviscerate.go, rupture.go, garrote.go, poisons.go); 586f25227 scaled both.
+- proposed fix: settle from a log after Dec 7: Eviscerate's 5 point range at a known attack power (base 107 x (1 +- 0.5) + 5 x 168 plus the AP part, unscaled or x1.11). Until then keep base only, the reading the rows support.
+- needs: user ruling
+
+### mechanics-20261206-4: Righteous Fury's two threat rows multiply (Holy 1.9 x 1.8 = 3.42); confirmed reading, no change
+- severity: low (tank threat only; no DPS request)
+- affects: paladin (Protection with Righteous Fury)
+- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
+- evidence: tier 1 rows, reading by convention. 25780 has two aura 10 (MOD_THREAT) effects: index 0, 90 on Holy (misc 2), and index 4, 80 on all schools (misc 127, 33 before push 114696). Each aura row is its own percent factor on the school's threat modifier, as the Classic server cores apply MOD_THREAT (a percent multiply per aura), and as the sim already read the 33% row on Oct 30; so Holy threat is 1.9 x 1.8 = 3.42 and other schools 1.8 (sim/paladin/righteous_fury.go:42 and 46-49). Adding would give Holy 2.7. No row or post decides it.
+- proposed fix: none; a Prot log's Holy Shield or Consecration threat per damage (3.42 vs 2.7, with the stance's other modifiers) would confirm.
+- needs: user ruling (only if a log disagrees)
+
 ### mechanics-20261205-4: Maelstrom Weapon's new Lightning Bolt bonus is read as 15% a stack at 5/5 (75% on a five-stack bolt); the post's "3/6/9/12/15%" reads as well as 3% a stack, which is 4% less Enhancement DPS
 - severity: high (measured: -41.3 to -41.6 DPS, -4.0 to -4.5%, on all four Enhancement requests under the other reading; paired, 20k iterations, seed 1, HEAD 001cdfc3c)
 - affects: shaman (Enhancement: shaman__enhancement-level60, -imp-gw, -water-shield, -mana-tide)
 - found: 2026-12-05, master 001cdfc3c
 - evidence: tier 1, blue post t/2438971 (Kaivax, 2026-12-04, edited 21:11Z), live Dec 7, not baked in client 71309: "Maelstrom Weapon now also increases Spell Hit chance by 1/3/5/7/9% and increases damage done by Lightning Bolt per stack of Maelstrom by 3/6/9/12/15%." sim/shaman/talents.go:646-663 reads the second list by talent rank, `damagePerStack = 0.03 * points` (0.15 a stack at 5/5, +75% additive on a five-stack bolt), and its comment argues that every slash list in a talent line goes by rank. But 3/6/9/12/15 is exactly 3% times 1-5 stacks, and "per stack of Maelstrom by" fits a stack table as well; the spell-hit list (1/3/5/7/9, not linear) is plainly by rank, the damage list is not. The comment marks both notes-only (notes.md, Need to Verify); ledger SHA-HF-15 says "+3-15% ... a stack". Measured with $AUDIT_WORK/mechanics/maelstrom_flat_3pct.patch (`damagePerStack = MaelstromWeaponDamagePerStackPerRank`, 3% a stack): level60 1037.8 -> 996.2, imp-gw 1037.8 -> 996.2, water-shield 977.3 -> 936.1, mana-tide 933.6 -> 892.1 (APLs not re-tuned for it).
 - proposed fix: settle from the Dec 7 hotfix post's wording, a client bake (Maelstrom Weapon 408505 / the talent rows) or an Enhancement log after Dec 7 (a five-stack Lightning Bolt against a no-stack one). Until then a ruling on which reading the report uses; if 3% a stack, the one-line patch above, then re-sim and re-tune Enhancement.
+- 2026-12-06 (Dec 7 round audit, 427c661b3): the hotfix rows lean to the sim's reading. 408498's new effect 4 reads curve 129216 (TraitDefinitionEffectPoints 25244) by talent rank, 3/6/9/12/15, the same way its spell hit (curve 129214, 1/3/5/7/9) does, and the buff 408505 carries the damage as its effect 2 (aura 108, base 15), shown as $w3, which a stacking aura multiplies by its stacks. So "3/6/9/12/15%" is the talent's rank list, 15% a stack at 5/5. A log would still confirm the server.
 - needs: user ruling
 
 ### mechanics-20261205-2: A Healthstone starts spell category 30's 60 s cooldown in the sim, but the client gives the Healthstones no category recovery time
@@ -68,6 +93,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-05 (pass 67, master a07941531): the Energy part is fixed. ff56f8ddc takes 0.7 / 1.2 / 1.8 / 2.5 / 3.1 / 3.3 a point of extra Energy under Forever (`ferocious_bite.go` foreverDmgPerEnergy), which matches 70790 SpellEffect #1 of 1328618 / 22568 / 22827 / 22828 / 22829 / 31018 (bp 70 / 120 / 180 / 250 / 310 / 330, tier 1). Still open: the base and per combo point parts (sim 1.25 x 147 = 183.75 against 181 at r6, and the other ranks), Starfire's growth a level (3.36 against 3.4) and the stale "None of it is in the client" comment in `tuning_70753.go`.
 
 ## Resolved
+
+### mechanics-20261206-1: Hotfix push 114623 doubles Dual Wield Specialization to 50/100% off-hand damage; the post doesn't list it and the sim kept 25/50%
+- severity: high (Combat goldens +6.9% DPS: TestCombatSinisterStrike 638.9 -> 683.0, Combat Daggers moves too; Mutilate builds take no points)
+- affects: rogue (every Forever build with Dual Wield Specialization: Combat swords and daggers)
+- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
+- evidence: tier 1, client data. Rogue trait definition 145965 (Dual Wield Specialization 13715, 2 ranks) reads curve 128136 (TraitDefinitionEffectPoints 25227). Client 1.60.1.71309 CurvePoint: 1 -> 25, 2 -> 50. Push 114623 (region 91, builds 71309 and 71139, 2026-12-05) rows 372078/372079: 1 -> 50, 2 -> 100. 13715's effect is aura 122 (off-hand damage percent), a client-side modifier, so the tooltip and character sheet follow the row. Blizzard's Dec 4 post (class_tuning_1205_post.txt) has no Dual Wield line; the round's diff_clean.txt misses it because CurvePoint is not in the 39 diffed tables. The same push's other curves were checked against 71309 too: 83151 Improved Mind Flay 10/20 -> 18/35, 83028 Aggression 5/10/15 -> 10/20/30, 82954 Improved Righteous Fury -3/-6/-9 -> -4/-8/-12, 85346 Thick Hide 67/133/200 -> 100/200/300, 85359 Natural Reaction 1-5 -> 2-10, 129214-129216 Maelstrom Weapon new; the sim has all of those. Every other changed row of the six classes in diff_clean.txt matches the sim (Arcane Shot, Hunter's Mark, Trueshot 15/30/45/65/90, hawk 24/35/64/81 and $s4 4%, Lone Wolf, Volley, Strider Kick, Holy Shield 62/90/125/181 and 6.5%, Seal 5/7/11/16/21/26/29 and 8.2%, Judgement base, per level and 35.2% with Variance unchanged, Seal absorb 100, Holy Shock heal 137/187/276/384, Oath of Light 10/2.9167/5.75, Righteous Fury 80, Eviscerate, poisons, Garrote, Rupture, Mutilate, Hemorrhage, Boot Knife, Lightning Mastery 2 min, Call of Thunder -50% cost).
+- fixed: sim/rogue/talents.go:38-46 (`foreverDualWieldSpecializationPerRank` 0.5), test sim/rogue/class_tuning_1207_test.go TestDualWieldSpecialization1207, devnotes_70753_test.go:377 now wants x2.0, Combat goldens regenerated. Still says 25%: update_ledger.md:1187 and the forever-wiki rogue page. A rogue's off-hand white hit at 0 and 2 points after Dec 7 (x2.0 expected) would confirm the server agrees.
+- needs: orchestrator fix (review and merge; the report's rogue rows need a re-sim)
+- resolved: 2026-12-06, c2e84a42a (on master ba4bd132d; ledger ROG-HF-20 landed in af582dd92)
 
 ### mechanics-20261205-1: Blizzard's "Class Tuning Incoming – December 4, 7" cuts Hunter's Mark to 90 and Trueshot Aura to 90 RAP and retunes five classes; the sim has none of it
 - severity: high (estimate, not measured: at 60 the mark loses 53 RAP and the aura 10, about 63 of a Level 60 hunter's roughly 1500-2000 RAP, near -1.5% DPS before the 30% Arcane Shot cut and Lone Wolf 20 -> 15%; the rogue, Shadow and Elemental buffs move the ranking more)

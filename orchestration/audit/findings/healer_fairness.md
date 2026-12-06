@@ -15,6 +15,8 @@
 - proposed fix: regenerate the healer rows of the report (`heal_builds.json`) on master, as the ruling on -20261124-1 expects
   whenever the filler's gear moves.
 - needs: orchestrator fix
+- 2026-12-06, master ba4bd132d (pass 46): still open; `heal_builds.json` unchanged (raid 1.8244 / 1.739 / 1.708 / 1.6811),
+  bench raid row unchanged (1.703 / 1.605 / 1.586 / 1.570, `bench_ba4bd13.tsv`). The tank paladin is now 1.299 (page 1.2976).
 
 ### healer_fairness-20261124-1: the raid role's filler is the DPS report's Frost mage, so its move to Phase 0 gear cut every raid healer's carry 1-3%, unevenly, and put the shaman last
 - severity: high (raid shaman 1.390 -> 1.344, second-to-last to last; raid druid 1.385 -> 1.372, last to third)
