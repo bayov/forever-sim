@@ -236,9 +236,14 @@ var ItemSetCadaverousGarb = core.NewItemSet(core.ItemSet{
 //                                 Mail
 ///////////////////////////////////////////////////////////////////////////
 
+// Bloodmail Regalia's pieces carry client set 123. Forever's rows for it differ from Classic's
+// (client 1.60.1.71309, ItemSetSpell): +10 attack power (9140) at 2 pieces, the bleed (1299740) at 3,
+// +5 all resistances (18676) at 4 and "Increased Critical 1.5 - All" (1299738, 21 melee, ranged and
+// spell crit rating, 1.5%) at 5. Classic's rows (Defense at 2, attack power at 3, 15 resistances
+// at 4, parry at 5) are what the client's set 1788 still has, and that set's pieces aren't in the game.
 var ItemSetBloodmailRegalia = core.NewItemSet(core.ItemSet{
 	Name: "Bloodmail Regalia",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// Increased Defense +3.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
@@ -249,9 +254,6 @@ var ItemSetBloodmailRegalia = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.AttackPower, 10)
 			character.AddStat(stats.RangedAttackPower, 10)
-			if character.Env.IsForever() {
-				foreverBloodmailBleed(character)
-			}
 		},
 		// +15 All Resistances.
 		4: func(agent core.Agent) {
@@ -263,7 +265,23 @@ var ItemSetBloodmailRegalia = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.Parry, 1)
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		// 9140: +10 attack power.
+		2: core.SetBonusStats(stats.Stats{stats.AttackPower: 10, stats.RangedAttackPower: 10}),
+		// 1299740: the Bloodmail bleed.
+		3: func(agent core.Agent) {
+			foreverBloodmailBleed(agent.GetCharacter())
+		},
+		// 18676: +5 all resistances.
+		4: func(agent core.Agent) {
+			agent.GetCharacter().AddResistances(5)
+		},
+		// 1299738: +1.5% crit with melee and ranged attacks and with spells.
+		5: core.SetBonusStats(stats.Stats{
+			stats.MeleeCrit: 1.5 * core.CritRatingPerCritChance,
+			stats.SpellCrit: 1.5 * core.SpellCritRatingPerCritChance,
+		}),
+	}),
 })
 
 ///////////////////////////////////////////////////////////////////////////
@@ -585,8 +603,7 @@ var windfuryWeaponHits = []int32{8232, 8235, 10486, 16362}
 
 // EV-0167: under Forever Bloodmail Regalia's 3-piece (1299740) puts Bloodmail (1299739), 7 Physical a
 // second for 10 sec, on the target of 10.7% of landed white swings and Windfury hits, with no hit roll
-// of its own; melee abilities never roll it (wowsims/forever, Warcraft Logs). The +10 attack power
-// our 3-piece gives is the Forever 2-piece's, so from 3 pieces the totals match.
+// of its own; melee abilities never roll it (wowsims/forever, Warcraft Logs).
 func foreverBloodmailBleed(character *core.Character) {
 	bleed := character.RegisterSpell(core.SpellConfig{
 		ActionID:         core.ActionID{SpellID: 1299739},
