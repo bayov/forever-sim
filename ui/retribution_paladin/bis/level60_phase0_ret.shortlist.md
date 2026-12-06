@@ -1,12 +1,12 @@
 # Shortlist: ret
 
-Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `5cb7016f21d6c3596b0f`, in 1m26s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `a112e0106ceb24a08292`, in 3m13s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Current set: hit 9.0% (above 8% hit).
 
-Final set: hit 8.0% (at 8% hit).
+Final set: hit 9.0% (above 8% hit).
 
 Weights per point (the six largest):
 
@@ -451,7 +451,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Don Julio's Band (19325) | 12.1 |  |  |  | 12.1 | 24.1 | 12.1 | top, current | yes |
-| 2 | Channeler's Ring (272406) | 10.1 |  |  |  | 10.1 | 21.9 | 10.1 | top, current |  |
+| 2 | Channeler's Ring (272406) | 10.1 |  |  |  | 10.1 | 21.9 | 10.1 | top, current | yes |
 | 3 | Rune Band of Wizardry (22339) | 7.5 |  |  |  | 7.5 | 19.5 | 7.5 | top, guide |  |
 | 4 | Cutthroat's Signet (272408) | 7.0 |  |  |  | 7.0 | 19.2 | 7.0 | top, guide |  |
 | 5 | Blackstone Ring (17713) | 6.0 |  |  |  | 6.0 | 18.1 | 6.0 | top, guide |  |
@@ -459,7 +459,7 @@ Weights per point (the six largest):
 | 7 | Ring of Demonic Guile (18314) | 5.0 |  |  |  | 5.0 | 17.1 | 5.0 | top, guide |  |
 | 8 | Venomvessel Ring (280015) | 2.4 |  |  |  | 2.4 | 15.9 | 2.4 | top, guide |  |
 | 9 | Signet of the Soulless Rider (284102) | 7.6 |  |  |  | 7.6 | 13.4 | 7.6 | top, unvalued: set not in the sim |  |
-| 10 | Don Mauricio's Band of Domination (22433) | 12.1 |  |  |  | 12.1 | 11.8 | 12.1 | top, guide | yes |
+| 10 | Don Mauricio's Band of Domination (22433) | 12.1 |  |  |  | 12.1 | 11.8 | 12.1 | top, current |  |
 | 11 | Magus Ring (13283) | 5.1 |  |  |  | 5.1 | 11.0 | 5.1 | top |  |
 | 12 | Engraved Band (260219) | 10.2 |  |  |  | 10.2 | 9.9 | 10.2 | top, guide |  |
 | 13 | Eye of Orgrimmar (12545) | 10.0 |  |  |  | 10.0 | 9.6 | 10.0 | top |  |
@@ -543,7 +543,7 @@ Weights per point (the six largest):
 | 83 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 | 91 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## mainhand (58 of 1435 options)
+## mainhand (58 of 1434 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -551,60 +551,60 @@ Weights per point (the six largest):
 | 2 | Blackblade of Shahram (12592) | 0.0 | 22.8 | 14.2 |  | 36.9 | 36.9 | 36.9 | top, top two-hand, guide |  |
 | 3 | Arcanite Champion (12790) | 0.0 | 43.1 | -6.9 |  | 36.2 | 36.2 | 36.2 | top, top two-hand, guide |  |
 | 4 | The Blackrock Slicer (13285) | 0.0 | 30.7 | 5.3 |  | 35.9 | 35.9 | 35.9 | top, top two-hand, guide |  |
-| 5 | Crystal Spiked Maul (20696) | 21.8 |  | 10.2 |  | 32.0 | 31.6 | 32.0 | top, top two-hand |  |
-| 6 | Brain Hacker (1263) | 7.7 | 18.4 | 5.9 |  | 32.0 | 32.0 | 32.0 | top, top two-hand, guide |  |
-| 7 | The Unstoppable Force (19323) | 23.5 |  | 6.5 |  | 30.0 | 29.5 | 30.0 | top, top two-hand, guide: unmodelled chance on hit |  |
-| 8 | Flameslash Crescent (280056) | 21.5 |  | -9.9 |  | 11.5 | 29.3 | 11.5 | top, top two-hand, guide |  |
-| 9 | Blackhand Doomsaw (12583) | 0.0 | 30.0 | -0.8 |  | 29.2 | 29.2 | 29.2 | top, top two-hand, guide |  |
-| 10 | Demonshear (13348) | 0.0 | 16.5 | 6.7 |  | 23.2 | 23.2 | 23.2 | top, top two-hand, guide |  |
-| 11 | Taran Icebreaker (2915) | 0.6 | 22.4 | -0.7 |  | 22.2 | 22.2 | 22.2 | top, top two-hand, guide |  |
-| 12 | Stormcarver (250617) | 20.9 |  | 0.0 |  | 21.0 | 20.0 | 21.0 | top, guide |  |
-| 13 | Arcanite Reaper (12784) | 12.9 |  | 7.0 |  | 19.9 | 19.2 | 19.9 | top, guide |  |
-| 14 | Seeping Willow (12969) | 0.0 | 18.6 | 0.0 |  | 18.6 | 18.6 | 18.6 | top |  |
-| 15 | Tuskblade Halberd (280059) | 26.3 |  | -9.5 |  | 16.8 | 17.0 | 16.8 | top |  |
-| 16 | Warblade of Caer Darrow (13982) | 0.0 | 29.1 | -13.1 |  | 16.0 | 16.0 | 16.0 | top |  |
-| 17 | Runeblade of Baron Rivendare (13505) | 0.0 | -0.0 | 15.5 |  | 15.5 | 15.5 | 15.5 | top |  |
-| 18 | Beastslayer's Trident (279910) | 12.0 |  | -16.1 |  | -4.1 | 15.4 | -4.1 | top |  |
-| 19 | Hammer of the Titans (12796) | 7.2 |  | 6.9 |  | 14.1 | 13.7 | 14.1 | top, guide: unmodelled chance on hit |  |
-| 20 | Ice Barbed Spear (19106) | 14.4 |  | -0.5 |  | 13.8 | 13.4 | 13.8 | top |  |
-| 21 | Legionite Glaive (250619) | 18.2 |  | -18.2 |  | -0.0 | 11.6 | -0.0 | guide |  |
-| 22 | Brutehammer of Magic (15267, suffix 990707) | 32.4 |  | -20.8 |  | 11.6 | 10.1 | 11.6 | top |  |
-| 27 | Treant's Bane (18538) | 19.3 | 9.4 | -19.6 |  | 9.2 | 8.9 | 9.2 | guide |  |
-| 37 | Malown's Slam (13393) | 0.0 |  | 1.8 |  | 1.8 | 1.8 | 1.8 | guide: unmodelled chance on hit |  |
-| 51 | Bonecrusher (18420) | 19.5 |  | -25.2 |  | -5.7 | -6.3 | -5.7 | guide |  |
-| 64 | Dark Iron Pulverizer (11608) | 0.0 |  | -14.6 |  | -14.6 | -14.6 | -14.6 | unvalued: unmodelled chance on hit |  |
-| 70 | Blade of Hanna (2801) | 0.0 | 19.1 | -37.0 |  | -18.0 | -18.0 | -18.0 | guide |  |
-| 86 | Darkspear (12802) | 0.0 |  | -24.6 |  | -24.6 | -24.6 | -24.6 | unvalued: unmodelled chance on hit |  |
-| 91 | Manual Crowd Pummeler (9449) | 9.4 | 71.6 | -106.7 |  | -25.7 | -26.1 | -25.7 | guide |  |
-| 92 | Blight (7959) | 0.0 |  | -26.1 |  | -26.1 | -26.1 | -26.1 | unvalued: unmodelled chance on hit |  |
-| 93 | Princess Theradras' Scepter (17766) | 0.0 |  | -27.0 |  | -27.0 | -27.0 | -27.0 | unvalued: unmodelled chance on hit |  |
-| 100 | Truesilver Champion (7960) | 0.0 |  | -31.0 |  | -31.0 | -31.0 | -31.0 | unvalued: unmodelled chance on hit |  |
-| 101 | The Judge's Gavel (12528) | 0.0 |  | -31.0 |  | -31.0 | -31.0 | -31.0 | unvalued: unmodelled chance on hit |  |
-| 117 | Dark Iron Sunderer (11607) | 0.0 |  | -44.6 |  | -44.6 | -44.6 | -44.6 | unvalued: unmodelled chance on hit |  |
-| 118 | Bleakwood Hew (12769) | 5.5 |  | -50.1 |  | -44.7 | -44.9 | -44.7 | unvalued: unmodelled chance on hit |  |
-| 120 | Smoldering Claw (12243) | 0.0 |  | -46.3 |  | -46.3 | -46.3 | -46.3 | unvalued: unmodelled chance on hit |  |
-| 121 | Sprinter's Sword (18410) | 0.0 |  | -52.1 |  | -52.1 | -52.1 | -52.1 | unvalued: unmodelled chance on hit |  |
-| 127 | Ironfoe (11684) | 0.0 | 55.8 | -133.8 |  | -78.0 | -78.0 | -78.0 | top one-hand |  |
-| 128 | Thrash Blade (17705) | 0.0 | 42.9 | -137.2 |  | -94.3 | -94.3 | -94.3 | top one-hand |  |
-| 129 | Teebu's Blazing Longsword (1728) | 0.0 | 7.7 | -106.4 |  | -98.7 | -98.7 | -98.7 | top one-hand |  |
-| 130 | Greenhammer (279261) | 5.1 |  | -123.9 |  | -118.8 | -106.7 | -118.8 | top one-hand |  |
-| 131 | Ironwood Blade (279259) | 6.1 |  | -126.7 |  | -120.6 | -108.6 | -120.6 | top one-hand |  |
-| 132 | Axe of the Deep Woods (811) | 0.0 | 12.8 | -122.7 |  | -109.9 | -109.9 | -109.9 | top one-hand |  |
-| 133 | Krol Blade (2244) | 10.6 |  | -123.6 |  | -112.9 | -113.1 | -112.9 | top one-hand |  |
-| 134 | Dal'Rend's Sacred Charge (12940) | 9.0 |  | -122.2 |  | -113.2 | -113.4 | -113.2 | top one-hand |  |
-| 135 | Frostbite (19103) | 7.2 |  | -121.5 |  | -114.3 | -114.6 | -114.3 | top one-hand |  |
-| 136 | Holy War Sword of Magic (15221, suffix 990634) | 27.6 |  | -141.9 |  | -114.3 | -115.6 | -114.3 | top one-hand |  |
-| 137 | Iceblade Hacker (13952) | 0.0 | 67.5 | -181.9 |  | -114.4 | -114.4 | -114.4 | top one-hand |  |
-| 138 | Elemental Attuned Blade (20698) | 15.3 |  | -130.7 |  | -115.4 | -116.1 | -115.4 | top one-hand |  |
-| 145 | Blade of Senseless Slaughter (284101) | 6.9 |  | -125.8 |  | -118.9 | -119.2 | -118.9 | unvalued: set not in the sim |  |
-| 160 | Demonfork (12621) | 0.0 |  | -126.0 |  | -126.0 | -126.0 | -126.0 | unvalued: unmodelled chance on hit |  |
-| 202 | Serenity (12781) | 0.0 |  | -137.6 |  | -137.6 | -137.6 | -137.6 | unvalued: unmodelled chance on hit |  |
-| 234 | Silent Fang (13953) | 0.0 |  | -145.4 |  | -145.4 | -145.4 | -145.4 | unvalued: unmodelled chance on hit |  |
-| 260 | Fist of the Damned (10804) | 0.0 |  | -154.6 |  | -154.6 | -154.6 | -154.6 | unvalued: unmodelled chance on hit |  |
-| 264 | Fist of Stone (17733) | 0.4 |  | -158.0 |  | -157.5 | -157.6 | -157.5 | unvalued: unmodelled chance on hit |  |
-| 265 | Fist of Stone (17943) | 0.0 |  | -158.1 |  | -158.1 | -158.1 | -158.1 | unvalued: unmodelled chance on hit |  |
-| 266 | Jang'thraze the Protector (9380) | 0.0 |  | -159.3 |  | -159.3 | -159.3 | -159.3 | unvalued: unmodelled use, chance on hit |  |
-| 267 | Jang'thraze the Protector (11086) | 0.0 |  | -159.3 |  | -159.3 | -159.3 | -159.3 | unvalued: unmodelled use, chance on hit |  |
+| 5 | Brain Hacker (1263) | 7.7 | 18.4 | 5.9 |  | 32.0 | 32.0 | 32.0 | top, top two-hand, guide |  |
+| 6 | The Unstoppable Force (19323) | 23.5 |  | 6.5 |  | 30.0 | 29.5 | 30.0 | top, top two-hand, guide: unmodelled chance on hit |  |
+| 7 | Flameslash Crescent (280056) | 21.5 |  | -9.9 |  | 11.5 | 29.3 | 11.5 | top, top two-hand, guide |  |
+| 8 | Blackhand Doomsaw (12583) | 0.0 | 30.0 | -0.8 |  | 29.2 | 29.2 | 29.2 | top, top two-hand, guide |  |
+| 9 | Demonshear (13348) | 0.0 | 16.5 | 6.7 |  | 23.2 | 23.2 | 23.2 | top, top two-hand, guide |  |
+| 10 | Taran Icebreaker (2915) | 0.6 | 22.4 | -0.7 |  | 22.2 | 22.2 | 22.2 | top, top two-hand, guide |  |
+| 11 | Stormcarver (250617) | 20.9 |  | 0.0 |  | 21.0 | 20.0 | 21.0 | top, top two-hand, guide |  |
+| 12 | Arcanite Reaper (12784) | 12.9 |  | 7.0 |  | 19.9 | 19.2 | 19.9 | top, guide |  |
+| 13 | Seeping Willow (12969) | 0.0 | 18.6 | 0.0 |  | 18.6 | 18.6 | 18.6 | top |  |
+| 14 | Tuskblade Halberd (280059) | 26.3 |  | -9.5 |  | 16.8 | 17.0 | 16.8 | top |  |
+| 15 | Warblade of Caer Darrow (13982) | 0.0 | 29.1 | -13.1 |  | 16.0 | 16.0 | 16.0 | top |  |
+| 16 | Runeblade of Baron Rivendare (13505) | 0.0 | -0.0 | 15.5 |  | 15.5 | 15.5 | 15.5 | top |  |
+| 17 | Beastslayer's Trident (279910) | 12.0 |  | -16.1 |  | -4.1 | 15.4 | -4.1 | top |  |
+| 18 | Hammer of the Titans (12796) | 7.2 |  | 6.9 |  | 14.1 | 13.7 | 14.1 | top, guide: unmodelled chance on hit |  |
+| 19 | Ice Barbed Spear (19106) | 14.4 |  | -0.5 |  | 13.8 | 13.4 | 13.8 | top |  |
+| 20 | Legionite Glaive (250619) | 18.2 |  | -18.2 |  | -0.0 | 11.6 | -0.0 | top, guide |  |
+| 21 | Brutehammer of Magic (15267, suffix 990707) | 32.4 |  | -20.8 |  | 11.6 | 10.1 | 11.6 | top |  |
+| 23 | Thunderstrike (17223) | 0.0 | 17.3 | -6.4 |  | 10.9 | 10.9 | 10.9 | top |  |
+| 26 | Treant's Bane (18538) | 19.3 | 9.4 | -19.6 |  | 9.2 | 8.9 | 9.2 | guide |  |
+| 36 | Malown's Slam (13393) | 0.0 |  | 1.8 |  | 1.8 | 1.8 | 1.8 | guide: unmodelled chance on hit |  |
+| 50 | Bonecrusher (18420) | 19.5 |  | -25.2 |  | -5.7 | -6.3 | -5.7 | guide |  |
+| 63 | Dark Iron Pulverizer (11608) | 0.0 |  | -14.6 |  | -14.6 | -14.6 | -14.6 | unvalued: unmodelled chance on hit |  |
+| 69 | Blade of Hanna (2801) | 0.0 | 19.1 | -37.0 |  | -18.0 | -18.0 | -18.0 | guide |  |
+| 85 | Darkspear (12802) | 0.0 |  | -24.6 |  | -24.6 | -24.6 | -24.6 | unvalued: unmodelled chance on hit |  |
+| 90 | Manual Crowd Pummeler (9449) | 9.4 | 71.6 | -106.7 |  | -25.7 | -26.1 | -25.7 | guide |  |
+| 91 | Blight (7959) | 0.0 |  | -26.1 |  | -26.1 | -26.1 | -26.1 | unvalued: unmodelled chance on hit |  |
+| 92 | Princess Theradras' Scepter (17766) | 0.0 |  | -27.0 |  | -27.0 | -27.0 | -27.0 | unvalued: unmodelled chance on hit |  |
+| 99 | Truesilver Champion (7960) | 0.0 |  | -31.0 |  | -31.0 | -31.0 | -31.0 | unvalued: unmodelled chance on hit |  |
+| 100 | The Judge's Gavel (12528) | 0.0 |  | -31.0 |  | -31.0 | -31.0 | -31.0 | unvalued: unmodelled chance on hit |  |
+| 116 | Dark Iron Sunderer (11607) | 0.0 |  | -44.6 |  | -44.6 | -44.6 | -44.6 | unvalued: unmodelled chance on hit |  |
+| 117 | Bleakwood Hew (12769) | 5.5 |  | -50.1 |  | -44.7 | -44.9 | -44.7 | unvalued: unmodelled chance on hit |  |
+| 119 | Smoldering Claw (12243) | 0.0 |  | -46.3 |  | -46.3 | -46.3 | -46.3 | unvalued: unmodelled chance on hit |  |
+| 120 | Sprinter's Sword (18410) | 0.0 |  | -52.1 |  | -52.1 | -52.1 | -52.1 | unvalued: unmodelled chance on hit |  |
+| 126 | Ironfoe (11684) | 0.0 | 55.8 | -133.8 |  | -78.0 | -78.0 | -78.0 | top one-hand |  |
+| 127 | Thrash Blade (17705) | 0.0 | 42.9 | -137.2 |  | -94.3 | -94.3 | -94.3 | top one-hand |  |
+| 128 | Teebu's Blazing Longsword (1728) | 0.0 | 7.7 | -106.4 |  | -98.7 | -98.7 | -98.7 | top one-hand |  |
+| 129 | Greenhammer (279261) | 5.1 |  | -123.9 |  | -118.8 | -106.7 | -118.8 | top one-hand |  |
+| 130 | Ironwood Blade (279259) | 6.1 |  | -126.7 |  | -120.6 | -108.6 | -120.6 | top one-hand |  |
+| 131 | Axe of the Deep Woods (811) | 0.0 | 12.8 | -122.7 |  | -109.9 | -109.9 | -109.9 | top one-hand |  |
+| 132 | Krol Blade (2244) | 10.6 |  | -123.6 |  | -112.9 | -113.1 | -112.9 | top one-hand |  |
+| 133 | Dal'Rend's Sacred Charge (12940) | 9.0 |  | -122.2 |  | -113.2 | -113.4 | -113.2 | top one-hand |  |
+| 134 | Frostbite (19103) | 7.2 |  | -121.5 |  | -114.3 | -114.6 | -114.3 | top one-hand |  |
+| 135 | Holy War Sword of Magic (15221, suffix 990634) | 27.6 |  | -141.9 |  | -114.3 | -115.6 | -114.3 | top one-hand |  |
+| 136 | Iceblade Hacker (13952) | 0.0 | 67.5 | -181.9 |  | -114.4 | -114.4 | -114.4 | top one-hand |  |
+| 137 | Elemental Attuned Blade (20698) | 15.3 |  | -130.7 |  | -115.4 | -116.1 | -115.4 | top one-hand |  |
+| 144 | Blade of Senseless Slaughter (284101) | 6.9 |  | -125.8 |  | -118.9 | -119.2 | -118.9 | unvalued: set not in the sim |  |
+| 159 | Demonfork (12621) | 0.0 |  | -126.0 |  | -126.0 | -126.0 | -126.0 | unvalued: unmodelled chance on hit |  |
+| 201 | Serenity (12781) | 0.0 |  | -137.6 |  | -137.6 | -137.6 | -137.6 | unvalued: unmodelled chance on hit |  |
+| 233 | Silent Fang (13953) | 0.0 |  | -145.4 |  | -145.4 | -145.4 | -145.4 | unvalued: unmodelled chance on hit |  |
+| 259 | Fist of the Damned (10804) | 0.0 |  | -154.6 |  | -154.6 | -154.6 | -154.6 | unvalued: unmodelled chance on hit |  |
+| 263 | Fist of Stone (17733) | 0.4 |  | -158.0 |  | -157.5 | -157.6 | -157.5 | unvalued: unmodelled chance on hit |  |
+| 264 | Fist of Stone (17943) | 0.0 |  | -158.1 |  | -158.1 | -158.1 | -158.1 | unvalued: unmodelled chance on hit |  |
+| 265 | Jang'thraze the Protector (9380) | 0.0 |  | -159.3 |  | -159.3 | -159.3 | -159.3 | unvalued: unmodelled use, chance on hit |  |
+| 266 | Jang'thraze the Protector (11086) | 0.0 |  | -159.3 |  | -159.3 | -159.3 | -159.3 | unvalued: unmodelled use, chance on hit |  |
 
 ## offhand (27 of 2043 options)
 
