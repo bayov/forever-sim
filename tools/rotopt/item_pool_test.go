@@ -42,6 +42,30 @@ func TestItemPhase(t *testing.T) {
 	}
 }
 
+func TestPoolAvail(t *testing.T) {
+	cases := []struct {
+		entry contentEntry
+		why   string
+		want  string
+	}{
+		{contentEntry{}, "", ""},
+		{contentEntry{Avail: "doubtful"}, "", "doubtful"},
+		{contentEntry{}, arathiBasinWhy, "doubtful"},
+		// A skipped item stays in the pool (ranked, never picked), even when it is also doubtful.
+		{contentEntry{Avail: "skipped"}, arathiBasinWhy, "skipped"},
+	}
+	for _, c := range cases {
+		if got := poolAvail(c.entry, c.why); got != c.want {
+			t.Errorf("poolAvail(%+v, %q) = %q, want %q", c.entry, c.why, got, c.want)
+		}
+	}
+	n := poolNames{zones: map[int32]string{}, npcs: map[int32]string{}, factions: map[int32]string{}, npcZones: map[int32]int32{}}
+	item := &proto.UIItem{Id: 13285, Ilvl: 63, Phase: 1}
+	if _, _, _, excluded := n.itemPhase(item, contentEntry{Avail: "skipped"}, true, false); excluded != "" {
+		t.Errorf("a skipped item is excluded (%q), want it in the pool", excluded)
+	}
+}
+
 func TestPoolOpen(t *testing.T) {
 	saved := searchPool
 	defer func() { searchPool = saved }()

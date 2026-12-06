@@ -38,6 +38,7 @@
 - pass 43: still open (user call); dcd34ff4c's warrior change (Tier 1 5P redesign) reaches no tank request, warrior baseline bit-identical; not re-tested.
 - pass 44: still open (user call); 001cdfc3c touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
 - pass 45: still open (user call); d7ac19d25 touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
+- pass 46: still open (user call); 6069ef8be touches no tank request or APL (Warden BiS notes, Bloodmail set rows worn by no tank request), baseline bit-identical; not re-tested.
 
 ### tank_rotations-20261104-3: Paladin's Templar's Bulwark timer was searched on a 10 s grid and misses an optimum at 13 s, which mostly fits Broodlord's script
 - severity: high (by the numbers; see the caveat)
@@ -75,6 +76,7 @@
 - pass 43: still open (user ruling); 5f986aae7's Dec 7 Protection tuning (Righteous Fury 80%, Seal/Judgement of Fury and Holy Shield damage x0.82, Seal of Fury absorbs the whole hit, Improved Righteous Fury 4/8/12%) moves the paladin scoring means +1011 / +1077 / +1101 (Max threat / Balanced / Max survival; TPS about +22%, healing needed -8%). Bulwark line untouched; not re-tested.
 - pass 44: still open (user ruling); 001cdfc3c moves Max threat and Balanced to Seal of Righteousness and Max survival to Improved Seals, Bulwark line untouched at 10 s in all three; not re-tested.
 - pass 45: still open (user ruling); d7ac19d25 moves only Balanced (to Seal of Fury, per 20261205-2's ruling), Bulwark line untouched at 10 s in all three; not re-tested.
+- pass 46: still open (user ruling); 6069ef8be keeps 10 s at all three presets, baseline bit-identical; not re-tested.
 
 ## Resolved
 

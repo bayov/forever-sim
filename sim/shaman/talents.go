@@ -729,6 +729,19 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 			if shaman.Env.IsForever() && spell.ProcMask == core.ProcMaskMeleeMHAuto && shaman.AutoAttacks.IsWindfuryTotemAttack() {
 				return
 			}
+			// An item's chance on hit strike (The Blackrock Slicer's Wound, Brain Hacker's hit) gives
+			// no stack under Forever. It sits on the melee table as a melee special, but it isn't a
+			// melee attack of ours.
+			//
+			// Settled 2026-12-06 on the user's Brain Hacker logs (Dec 1 to 6, 4/5): a swing that also
+			// procced Brain Hacker gave 0 double stacks in 289 (about 72 expected if the proc hit
+			// rolled its own), and 176 stacks over 304 clean proc clusters against 183 expected
+			// without a roll and 336 with one. wowsims/forever does the same (their trigger needs
+			// ProcMaskMelee, and item procs have none). Before this these hits rolled a stack, and
+			// that was 8.6 DPS of The Blackrock Slicer's 5.3 DPS lead over Brain Hacker.
+			if shaman.Env.IsForever() && spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
+				return
+			}
 			procced := ppmm.Proc(sim, spell.ProcMask, "Maelstrom Weapon")
 			if spell.SpellCode == SpellCode_ShamanLightningBolt && spell.ProcMask.Matches(core.ProcMaskSpellDamage) && shaman.lightningBoltTriggersMaelstrom {
 				// We take the main hand swing chance, so the bolt procs half as often as a white

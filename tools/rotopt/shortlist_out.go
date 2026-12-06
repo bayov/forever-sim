@@ -293,7 +293,7 @@ func (st *shortlistState) recall(entries []listEntry, slots []string, require []
 			continue
 		}
 		seen[key] = true
-		if e.Loss < -*gearShortlistNoise && !e.BiS && e.Avail != "infeasible" && e.Avail != "out" {
+		if e.Loss < -*gearShortlistNoise && !e.BiS && e.Avail != "infeasible" && e.Avail != "out" && e.Avail != "skipped" {
 			count(kinds[1], slotsOf, e.ID, e.Name)
 		}
 		count(kinds[2], slotsOf, e.ID, e.Name)
