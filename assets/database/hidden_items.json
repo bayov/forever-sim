@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.70938", "fetched": "2026-12-01T22:57Z", "source": "client beta 1.60.1.70938 Item and ItemSparse tables, and our client cache of 2026-11-15T21:36Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
+"meta": {"build": "1.60.1.70938", "fetched": "2026-12-06T21:18Z", "source": "client beta 1.60.1.70938 Item and ItemSparse tables, and our client cache of 2026-11-15T21:36Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
 "counts": {"hidden": 7249, "hiddenGear": 2153, "inSimWithClassicStats": 1423, "inSimPartly": 98, "inSimFromWowhead": 101, "foreverNotInSim": 529, "revealedNotInSim": 14, "revealedGear": 5332},
 "items": {
 "913": {"name": "Huge Ogre Sword", "simStats": "classic", "slot": "two-hand", "sources": [], "state": "hidden"},
