@@ -1,28 +1,38 @@
-# Fairness pass 78 (2026-12-06, master fec6eefac)
+# Fairness pass 79 (2026-12-06, master 6069ef8be)
 
-Previous: pass 77 at d7ac19d25 (baseline sweep d7ac19d25). Client 1.60.1.71309. Due: 13 watched files changed (Enhancement and Subtlety requests, presets, Phase 0 gear).
+Previous: pass 78 at fec6eefac (baseline sweep fec6eefac). Client 1.60.1.71309. Due: watched files changed (standards 42/43, sim/common item sets, mage and Enhancement requests, mage race rows).
 
-## What changed (d7ac19d25..fec6eefac, gated paths)
-- 414bc139c, 5f8c0ce3e, f019dff6e: Enhancement talents (Spirit Weapons in Imp GW, Level 60 drops the over-cap Tidal Focus point) and the Phase 0 re-rank (Blackrock Slicer, Totem of the Maelstrom, Heart of Wyrmthalak, enchants); all four Enhancement requests now wear it.
-- e34528f99: Subtlety moves to Undead (Shadowmeld opens no Ambush since d3a6d1874).
-- caf43ea5b: the moved builds (Feral, Feral FF, Subtlety, Enhancement x4, the Night Elf rogue rows) re-simmed and published.
-- No sim/, proto or standards change, and no other request changed, so every other build carries over from the pass-77 sweep.
+## What changed (fec6eefac..6069ef8be, gated paths)
+- e7e43abb2 (standards 43, 42): one phased item pool, no acquisition budget (user ruling 2026-12-06); gold line, Exalted no-pick and owned exception retired. 7b1165f5b: the Watchers / Warden's / Tracker's signets are out of Phase 0 (user ruling).
+- 3289048df, 6df98de01: all four mages re-ranked on the new pool; requests, metas and race rows (Arcane and new Frost Horde copies). Fire and Frostfire have no faction pick, so no copy.
+- 68e86a240, 7b1165f5b: Enhancement set-combo search and ring re-rank (three of four requests; Imp GW not, gear-20261206-4).
+- 8bc8a137d: Bloodmail Regalia on Forever's set rows (AP at 2, bleed at 3, +5 resists at 4, 1.5% crit at 5). Only the four Enhancement requests wear a piece (the boots, one piece), so no report build moves. The hunter lists have not been searched with the new 5-piece; their re-rank under gear-20261206-3 covers it (the whole-set search).
 
 ## What I checked
-5k race sweep (sweep.py, seed 1, CLI fec6eefac) of the five changed base requests; the other rows carried from the d7ac19d25 baseline. table.py against that baseline; the loop's 20k run against ui/dps_report/data/builds.json; phase0_check.py.
+Full 5k race sweep (sweep.py, seed 1, every race) of all base requests on the shared 6069ef8be CLI; table.py against the fec6eefac baseline; phase0_check.py; paired 20k race checks for the four mages.
 
-- **Published against current:** all 68 builds within 1.1 of builds.json in the shared 20k run (largest Fury 2H Sunder +1.1, Combat Daggers +1.0). vs_published.txt shows Enhancement +13 to +15 and Feral / Subtlety -3 to -11 only because seven metas' `published.dps` lag builds.json: results-20261206-1 already has it; confirmed here. The table below uses builds.json for those seven.
-- **Movement against the baseline, attributed:** Enhancement Level 60 +17.6, Imp GW +6.7, Mana Tide +14.3, Water Shield +16.2 (Orc), all from the re-rank and talent commits above. Subtlety's rows identical (a race swap only; the sweep already covered Undead). Nothing else moved; no leak.
-- **Best race against the report race:** Enhancement Orc is best on all four (Windshaper 1.8 to 3.9 behind). Subtlety's report race is now its best (Undead 1022.7, Orc 1014.5, Night Elf 1013.5). The other gaps as before (fairness-20261203-3, -20261205-1, -20261125-1).
-- **Gear (standards 43):** phase0_check.py: Enhancement list 1060.9 (made today on 46fa3f1f) vs report 1055.2; the set equals the list. Only DPS open flag on it is Lady Maye's Pendant 1.02 above the neck pick (sub-2, like the old ones). Subtlety wears its Night Elf Alliance list as Undead with a Stormpike Revered pick: gear-20261206-2 has it; the stale rogue / hunter / Shadow lists are gear-20261206-1. Not duplicated here. Elemental's list is still on 5f088bfe2ddc (fairness-20261205-2, Elemental part open).
-- **Buffs, debuffs, consumables:** Enhancement requests keep Goblin Land Mine; Subtlety's change is the race line only. Nothing shared moved.
+- **Movement against the baseline, attributed:** Enhancement Level 60 +4.6, Mana Tide +1.9, Water Shield +2.5 (gear commits); Arcane +17.4, Fire +18.1, Frostfire +13.0, Frost +7.9 at best race (3289048df). Nothing else moved, Imp GW included (its request is unchanged). No leak.
+- **Published against current:** the gaps (Arcane +20.6, Enhancement +18.5, Frostfire +13.1, Fire +11.0, Frost +6.6, Feral -10.3, Subtlety -3.6) are stale `published.dps` / builds.json. results-20261206-1 and its 6069ef8be update cover them. Confirmed independently here.
+- **Best race against the report race (paired 20k, seeds 1 / 1000003):**
 
-## Ranking (5k sweep, fec6eefac, best race)
-Enhancement 1054.4, Feral 1034.7, BM 1025.6, Subtlety 1022.7, MM 1013.9, Lone Wolf 995.9, Fury 2H 993.3 ... Frost 726.5, Smite 682.3. Top over bottom 1.55x. Enhancement now leads Feral by 19.7. Full table: ref/fairness/table_baseline.md and orchestration/fairness_report.md §1.
+| Build | Report race | Best | Gap |
+|---|---|---|---|
+| Fire | Human 924.4 | Undead 934.7 (same set) | +10.35 (was +2.2) |
+| Frost | High Order 730.5 | Undead 734.0 (Horde row) | +3.5 |
+| Frostfire | Human 866.5 | Gnome 868.8 | +2.35 |
+| Arcane | Gnome 850.9 | Undead 852.8 (Horde row) | +1.9 |
+
+  These go under fairness-20261203-3 (Fire's part is now 1.1%, high), -20261205-1 and -20261124-2. Other specs unchanged: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arms +2.3, MM +1.1, LW +1.3.
+- **Gear (standards 43):** phase0_check.py has 259 flags. Only Enhancement and the mages are on the no-budget pool. The other DPS lists still have previously "infeasible" or over-gold items 5 to 15 above their picks, and 17 still pick the now-out signets. gear-20261206-3 has this (high); not duplicated. Ranking effect of the partial re-rank: Frostfire passes Elemental (868.7 vs 867.7, noise) and Arcane passes Balance (853.3 vs 837.5), while Elemental (Mindfang +13.4 open) and Balance (Hand of Edward the Odd +10.9) haven't had their re-rank. The places settle once every list is re-ranked.
+- **List dps against the report:** the re-ranked lists sit 8 to 15 above their report builds (Arcane 865.8 / 851.0, Fire 939.0 / 924.4, Frostfire 878.5 / 865.5, Frost 738.8 / 730.6, Enhancement 1067.4 / 1058.5). That is the ruled search scoring (180 s uses-off plus 90 s use value; passes/gear.md "The search's fight"), not a finding.
+- **Buffs, debuffs, consumables:** no shared change. The mage requests changed gear only.
+
+## Ranking (5k sweep, 6069ef8be, best race)
+Enhancement 1059.0, Feral 1034.7, BM 1025.6, Subtlety 1022.7, MM 1013.9 ... Fire 933.6 (17th), Frostfire 868.7 (22nd), Arcane 853.3 (24th), Frost 734.4 (27th), Smite 682.3. Top over bottom 1.55x. Full table: ref/fairness/table_baseline.md and orchestration/fairness_report.md §1.
 
 ## Findings
 - New: none.
-- Updated: fairness-20261205-2 (Enhancement part done incl. Imp GW; open for Elemental and Shadow), fairness-20261203-3 (Subtlety off the list; seven specs left).
-- Results auditor: results-20261206-1 (stale metas) independently confirmed.
+- Updated: fairness-20261203-3 (Fire +10.35, Frost +3.5, Arcane +1.9, paired), -20261205-1 (Frostfire Gnome +2.35), -20261124-2 (Fire), -20261205-2 (Elemental / Shadow still waiting).
+- Confirmed for other auditors: results-20261206-1 (stale metas / builds.json), gear-20261206-3 (uneven no-budget re-rank, with its ranking effect above).
 
-Baseline refreshed: sweep_baseline.log and table_baseline.md at fec6eefac.
+Baseline refreshed: sweep_baseline.log and table_baseline.md at 6069ef8be.

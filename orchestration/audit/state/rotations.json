@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
  },
- "last_pass_at": "2026-12-06T06:51:00Z",
- "pass": 97,
- "result": "findings",
- "note": "d7ac19d25..fec6eefac: Enhancement Phase 0 re-rank (gear/talents), Subtlety -> Undead; no APL or sim change. New: rotations-20261206-1 (six reqs keep Shadowmeld lines removed from APLs; low).",
+ "last_pass_at": "2026-12-06T12:55:00Z",
+ "pass": 98,
+ "result": "quiet",
+ "note": "fec6eefac..6069ef8be: mage and Enhancement Phase 0 gear re-rank (rotations unchanged), Bloodmail Regalia Forever set rows (no preset wears 2+ pieces), rotopt tooling. No APL change. Updated rotations-20261205-1 (mage__frostfire now has a stale 10455 line). req_apl_drift.py missing from repo.",
  "client_build": "1.60.1.71309",
  "baseline": "baseline_d7ac19d_3000it_seed424242.tsv",
- "checked_at": "2026-12-06T06:54:27Z"
+ "checked_at": "2026-12-06T12:55:00Z"
 }

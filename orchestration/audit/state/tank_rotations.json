@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
  },
- "last_pass_at": "2026-12-06T00:55:00Z",
- "pass": 45,
+ "last_pass_at": "2026-12-06T12:50:57Z",
+ "pass": 46,
  "result": "quiet",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Baseline re-run on d7ac19d25 (91 runs, 1000 iters): only paladin Balanced moved (Seal of Fury per ruling, mean 4490.5 -> 4475.0); bear Max threat bit-identical without its dead Lacerate line. 20261205-2/-3 resolved. Windfury gate tried for warrior (SS/Revenge/Sunder) and Warden (Stormstrike): loses or flat at every weight; item done for all tanks.",
+ "note": "Baseline re-run on 6069ef8be (91 runs, 1000 iters): bit-identical to pass 45. Changes since fec6eefac reach no tank request: Warden BiS list notes/avail only; Bloodmail Regalia set rows (8bc8a137d) worn by no tank request.",
  "checked_at": "2026-12-06T06:54:27Z"
 }

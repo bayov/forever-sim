@@ -89,6 +89,14 @@ The request sits 8 to 15 under its list, as before (the list counts uses on 90 s
   `doubtful` with "Arathi Basin in Forever unconfirmed", like their siblings. If Arathi Basin isn't in Forever, Arcane
   falls back to Staff of Sorrow and Frost to its next main hand.
 
+## Follow-up: The Watchers' signets out (user, 2026-12-06, master 7b1165f5)
+
+Frostfire's Warden's Signet of Brilliance (275982) became an excluded pick. `RANK_ONLY=1 SLOTS=finger SPEC=mage_frostfire`
+on 722b3c4 (55 s) picks Channeler's Ring + Don Julio's Band, list 878.53 to 874.82, spell hit 12% to 13%. The effects
+file was measured again (`EFFECTS_ONLY=1`). The request (mksettings, equipment only) verifies at 866.08 to 864.80 (0.50).
+`race_gear.py mage__frostfire --write`: hit 13%, no copy (Don Julio's Band is open to both factions). No other mage list
+picks a Watchers signet. `phase0_check.py` flags no mage line.
+
 ## Guide items
 
 `bis_guides.json`: Fire 152 items, 128 on the shortlist; Arcane 146 / 124; Frost 161 / 134; Frostfire 126 / 105.

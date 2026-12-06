@@ -142,9 +142,10 @@
 # note says what is unsure, orchestration/standards.md item 42), "include" for an item our Classic
 # data puts after Classic phase 2 that Forever has now (the Darkmoon cards, Totem of Rage), a
 # "faction" for a reward our data gives no side, a "phase" for raid loot or later content our data
-# can't place (the Hyjal Summit tier sets, the Malleable Essence crafts), and "out" for what
-# Forever doesn't have. An item it doesn't list hasn't been checked: when a pick or one of a
-# list's top 5 is one, the run prints them all and fails (below).
+# can't place (the Hyjal Summit tier sets, the Malleable Essence crafts), "out" for what
+# Forever doesn't have, and "skipped" for what the user leaves out for now (ranked, never
+# picked). An item it doesn't list hasn't been checked: when a pick or one of a list's top 5 is
+# one, the run prints them all and fails (below).
 #
 # What the build can't get comes off the starting set too: an item of a later phase, one the pool
 # excludes, and one only the other faction can get (2026-11-23, faction.go: an item our data gives
@@ -288,6 +289,10 @@ req_file() {
 	r="$(field "$1" reqFile)"
 	echo "${r:-tools/dps_report/req/$(field "$1" req).json}"
 }
+# The spec's class, lower case, from its request (spec_weapon_slots).
+class_of() {
+	jq -r '.raid.parties[0].players[0].class | ltrimstr("Class") | ascii_downcase' "$(req_file "$1")"
+}
 # The scoring flags of a tank or healer spec (see Tanks and healers above), none for a DPS spec.
 # A tank's score is the tank report's: its preset (tankPreset) on the six scored bosses, the mean.
 # A healer's is the healer report's damage carried, in its roles (healRoles), on the seven bosses,
@@ -356,6 +361,11 @@ pool=tools/rotopt/item_pool.json
 phase="${PHASE:-0}"
 go run --tags=with_db ./tools/rotopt -item-pool-write "$pool" -gear-content "$content"
 exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), .excluded[].id] | join(",")' "$pool")"
+# skipped is what the user leaves out for now (avail "skipped" in the hand check): the search
+# never picks it (-gear-no-pick), but the list still ranks it with its real loss. not_picks is
+# what a pick gives its place up for (picks below).
+skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
+not_picks="$exclude${skipped:+,$skipped}"
 pool_flags="-gear-pool $pool -gear-pool-phase $phase"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
 if [ -n "$DRY_RUN" ]; then
@@ -378,11 +388,11 @@ fi
 # The list's picks, with their suffix and enchant, in the order of the equipment list, as a jq
 # expression on $list[0]. An empty slot (the off hand next to a two hander) has no pick.
 #
-# A pick the phase doesn't have now ($gone: $exclude, a later phase's item or an excluded one)
-# gives its place to the best entry of its list that the phase has, and isn't the slot's other
-# pick for rings and trinkets. It keeps the pick's enchant when it has none of its own. rotopt
-# takes such an item off the starting set, so without this a RANK_ONLY run started with the slot
-# empty: on 2026-11-26 the Armaments of Battle rewards went out (the Argent Dawn quests aren't in
+# A pick the phase doesn't have now ($gone: $not_picks, a later phase's item, an excluded one or
+# a skipped one) gives its place to the best entry of its list that the phase has, and isn't the
+# slot's other pick for rings and trinkets. It keeps the pick's enchant when it has none of its
+# own. rotopt takes such an item off the starting set, so without this a RANK_ONLY run started
+# with the slot empty: on 2026-11-26 the Armaments of Battle rewards went out (the Argent Dawn quests aren't in
 # Forever), and Talisman of Ascendance was a pick on six lists.
 picks='$list[0].slots as $s
 	| ($gone | split(",") | map(select(. != "") | tonumber)) as $np
@@ -407,7 +417,7 @@ if [ -n "$GEAR_ONLY" ]; then
 		fi
 		f="${FROM:-$(list_path "$s")}"
 		mkdir -p "$(dirname "$g")"
-		jq -n --slurpfile list "$f" --arg gone "$exclude" "$picks"' | {items: .}' >"$g"
+		jq -n --slurpfile list "$f" --arg gone "$not_picks" "$picks"' | {items: .}' >"$g"
 		echo "wrote $g from $f"
 	done
 	exit 0
@@ -438,7 +448,7 @@ if [ -n "$RANK_ONLY" ]; then
 		echo "Rebuild it in full, or set MIX_DURS=1 to rerun on it anyway." >&2
 		exit 1
 	fi
-	jq --slurpfile list "$from" --arg gone "$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+	jq --slurpfile list "$from" --arg gone "$not_picks" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 		"$tmp/enh.json" >"$tmp/picks.json"
 	mv "$tmp/picks.json" "$tmp/enh.json"
 	rank_only=-gear-rank-only
@@ -534,7 +544,7 @@ if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
 	# request when there's no list yet.
 	ref="$req"
 	if [ -f "$from" ]; then
-		jq --slurpfile list "$from" --arg gone "$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+		jq --slurpfile list "$from" --arg gone "$not_picks" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 			"$tmp/enh.json" >"$tmp/ref.json"
 		ref="$tmp/ref.json"
 	fi
@@ -577,7 +587,7 @@ fi
 # shellcheck disable=SC2046,SC2086
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
 	-gear-search $pool_flags \
-	-gear-exclude "$exclude" -gear-content "$content" \
+	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-content "$content" \
 	-gear-rank-name "Phase 0" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
@@ -650,5 +660,5 @@ fi
 gear_out="${GEAR_OUT:-$(field "$spec" gearOut)}"
 gear_out="${gear_out:-none}"
 if [ -z "$OUT" ] && [ "$gear_out" != none ]; then
-	jq -n --slurpfile list "$out" --arg gone "$exclude" "$picks"' | {items: .}' >"$gear_out"
+	jq -n --slurpfile list "$out" --arg gone "$not_picks" "$picks"' | {items: .}' >"$gear_out"
 fi
