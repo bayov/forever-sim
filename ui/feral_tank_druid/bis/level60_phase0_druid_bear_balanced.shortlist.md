@@ -1,6 +1,6 @@
 # Shortlist: druid_bear_balanced
 
-Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `f3b09e1f8445903b2b83`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `a83a1efb5bd88b3be448`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -520,57 +520,72 @@ Weights per point (the six largest):
 | 102 | Thunderbrew's Boot Flask (744) | -0.1 |  |  |  | -0.1 | -0.1 | -0.1 | -0.1 | -0.1 | unvalued: unmodelled use |  |
 | 103 | Ankh of Life (1713) | -0.2 |  |  |  | -0.2 | -0.2 | -0.2 | -0.2 | -0.2 | unvalued: unmodelled use |  |
 
-## mainhand (47 of 866 options)
+## mainhand (62 of 865 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | The Unstoppable Force (19323) | 190.5 |  |  |  | 190.5 | 173.3 | 191.6 | 175.7 | 170.3 | top, top two-hand, current: unmodelled chance on hit |  |
-| 2 | Manual Crowd Pummeler (9449) | 69.7 | 684.6 | -599.0 |  | 155.4 | 153.5 | 155.8 | 155.2 | 156.4 | top, top two-hand, guide |  |
-| 3 | Hammer of Thundering Hooves (280018) | 171.7 |  | -57.2 |  | 114.6 | 101.3 | 115.1 | 103.7 | 97.9 | top, top two-hand |  |
-| 4 | Pylon Poker (287046) | 122.4 |  | -55.0 |  | 67.4 | 108.4 | 31.9 | 67.4 | 64.3 | top, top two-hand |  |
-| 5 | Crystal Spiked Maul (20696) | 131.9 |  | -50.2 |  | 81.7 | 69.7 | 84.5 | 74.8 | 75.6 | top, top two-hand |  |
-| 6 | Bonecrusher (18420) | 126.5 |  | -49.5 |  | 77.1 | 68.4 | 79.6 | 74.2 | 74.7 | top, top two-hand |  |
-| 7 | Unyielding Maul (18531) | 127.0 |  | -52.5 |  | 74.5 | 76.4 | 69.0 | 43.1 | 28.0 | top, top two-hand, guide |  |
-| 8 | Impervious Giant (11921) | 156.2 |  | -132.1 |  | 24.1 | 56.2 | -13.7 | 7.8 | -2.0 | top, top two-hand, guide |  |
-| 9 | Slavedriver's Cane (13372) | 134.3 |  | -109.4 |  | 24.8 | 17.1 | 25.4 | 20.2 | 15.9 | top, top two-hand |  |
-| 10 | Fist of Omokk (13167) | 134.3 |  | -110.4 |  | 23.8 | 16.1 | 24.4 | 19.2 | 14.9 | top, top two-hand |  |
-| 11 | Lorekeeper's Staff (19570) | 64.4 |  | -57.7 |  | 6.6 | 0.9 | 4.7 | -3.2 | -10.6 | top, top two-hand |  |
-| 12 | Shimmering Platinum Warhammer (15418) | 0.0 | 50.1 | -56.4 |  | -6.3 | -6.3 | -6.3 | -6.3 | -6.3 | top |  |
-| 13 | Hammer of the Titans (12796) | 50.5 |  | -58.6 |  | -8.1 | -10.3 | -7.1 | -7.6 | -7.5 | top, unvalued: unmodelled chance on hit |  |
-| 14 | Scarlet Bonebreaker (276403) | 104.4 |  | -114.0 |  | -9.7 | -17.8 | -11.6 | -20.1 | -28.5 | top |  |
-| 15 | Enchanted Battlehammer (12776) | 76.9 |  | -179.7 |  | -102.8 | -13.3 | -177.0 | -104.6 | -110.9 | top |  |
-| 16 | Seeping Willow (12969) | 0.0 | 33.9 | -56.0 |  | -22.1 | -22.1 | -22.1 | -22.1 | -22.1 | top |  |
-| 17 | Greenhammer (279261) | 100.5 |  | -165.5 |  | -65.0 | -22.9 | -104.4 | -72.8 | -78.3 | top one-hand, top, guide |  |
-| 18 | Brutehammer of the Beast (15267, suffix 990574) | 126.3 |  | -157.9 |  | -31.6 | -37.6 | -34.6 | -42.4 | -47.0 | top |  |
-| 18 | Brutehammer of the Champion (15267, suffix 990575) | 123.9 |  | -157.9 |  | -34.0 | -37.1 | -37.3 | -50.7 | -60.4 | top |  |
-| 18 | Brutehammer of the Tiger (15267, suffix 720) | 117.8 |  | -157.9 |  | -40.2 | -41.1 | -41.2 | -42.4 | -37.9 | top |  |
-| 19 | Twig of the World Tree (13047) | 111.1 |  | -150.9 |  | -39.8 | -47.9 | -41.2 | -49.1 | -56.7 | top |  |
-| 20 | Taran Icebreaker (2915) | 42.8 | 33.9 | -123.1 |  | -46.4 | -50.5 | -48.0 | -53.0 | -58.1 | top |  |
-| 21 | Lavastone Hammer (22208) | 91.6 |  | -147.5 |  | -55.9 | -61.9 | -56.1 | -61.9 | -66.7 | top |  |
-| 22 | Fierce Mauler of the Beast (15266, suffix 990574) | 126.3 |  | -187.8 |  | -61.4 | -67.5 | -64.4 | -72.2 | -76.8 | top |  |
-| 23 | Staff of Hale Magefire (13000) | 0.7 |  | -68.8 |  | -68.1 | -67.6 | -67.4 | -68.1 | -67.6 | top |  |
-| 26 | Malown's Slam (13393) | 0.0 |  | -94.6 |  | -94.6 | -94.6 | -94.6 | -94.6 | -94.6 | unvalued: unmodelled chance on hit |  |
-| 35 | Ironfoe (11684) | 0.0 | 138.9 | -280.4 |  | -141.5 | -141.5 | -141.5 | -141.5 | -141.5 | top one-hand |  |
-| 37 | Enchanted Azsharite Felbane Staff (10698) | 62.3 |  | -214.0 |  | -151.7 | -154.5 | -150.5 | -151.1 | -151.0 | unvalued: unmodelled use |  |
-| 44 | Dark Iron Pulverizer (11608) | 0.0 |  | -195.8 |  | -195.8 | -195.8 | -195.8 | -195.8 | -195.8 | unvalued: unmodelled chance on hit |  |
-| 46 | Princess Theradras' Scepter (17766) | 0.0 |  | -216.7 |  | -216.7 | -216.7 | -216.7 | -216.7 | -216.7 | unvalued: unmodelled chance on hit |  |
-| 51 | Felstriker (12590) | 0.0 | 59.3 | -305.6 |  | -246.4 | -246.4 | -246.4 | -246.4 | -246.4 | top one-hand |  |
-| 52 | The Judge's Gavel (12528) | 0.0 |  | -248.7 |  | -248.7 | -248.7 | -248.7 | -248.7 | -248.7 | unvalued: unmodelled chance on hit |  |
-| 53 | Stormstrike Hammer (19104) | 50.5 |  | -301.8 |  | -251.3 | -253.5 | -250.3 | -250.7 | -250.7 | top one-hand |  |
-| 58 | Alcor's Sunrazor (14555) | 14.4 | 21.2 | -301.3 |  | -265.7 | -268.5 | -265.7 | -269.6 | -269.6 | top one-hand |  |
-| 59 | Bagh Nakh (250618) | 56.6 |  | -325.1 |  | -268.5 | -268.7 | -270.7 | -272.9 | -271.6 | top one-hand |  |
-| 60 | Guerrilla's Jagged Mace (271936) | 55.3 |  | -328.5 |  | -273.2 | -277.6 | -274.3 | -279.1 | -283.8 | top one-hand |  |
-| 61 | Mass of McGowan (13006) | 64.2 |  | -339.0 |  | -274.8 | -279.1 | -275.2 | -279.1 | -282.7 | top one-hand |  |
-| 63 | Timeworn Mace (18376) | 64.2 |  | -342.9 |  | -278.7 | -283.3 | -279.6 | -285.8 | -290.8 | top one-hand |  |
-| 64 | Lefty's Brass Knuckle (22317) | 65.1 |  | -350.0 |  | -285.0 | -285.0 | -285.9 | -286.6 | -283.6 | top one-hand |  |
-| 105 | Hurd Smasher (13198) | 0.0 |  | -369.7 |  | -369.7 | -369.7 | -369.7 | -369.7 | -369.7 | unvalued: unmodelled chance on hit |  |
-| 111 | Spire of the Stoneshaper (12532) | 76.7 |  | -453.8 |  | -377.2 | -383.3 | -378.2 | -386.2 | -393.2 | unvalued: unmodelled use |  |
-| 125 | Serenity (12781) | 0.0 |  | -410.0 |  | -410.0 | -410.0 | -410.0 | -410.0 | -410.0 | unvalued: unmodelled chance on hit |  |
-| 134 | Fist of Stone (17733) | 33.5 |  | -463.0 |  | -429.4 | -432.6 | -430.7 | -434.6 | -438.6 | unvalued: unmodelled chance on hit |  |
-| 138 | Fist of the Damned (10804) | 8.6 |  | -445.1 |  | -436.5 | -435.1 | -437.1 | -439.1 | -439.9 | unvalued: unmodelled chance on hit |  |
-| 145 | Fist of Stone (17943) | 5.7 |  | -460.5 |  | -454.8 | -455.1 | -454.9 | -456.5 | -457.4 | unvalued: unmodelled chance on hit |  |
-| 162 | Enchanted Azsharite Felbane Dagger (10697) | 28.1 |  | -522.4 |  | -494.3 | -495.6 | -493.8 | -494.0 | -494.0 | unvalued: unmodelled use |  |
-| 165 | Julie's Dagger (6660) | 0.0 |  | -503.4 |  | -503.4 | -503.4 | -503.4 | -503.4 | -503.4 | unvalued: unmodelled chance on hit |  |
+| 1 | Manual Crowd Pummeler (9449) | 69.7 | 684.6 |  |  | 754.4 | 752.5 | 754.8 | 754.2 | 755.4 | top, top two-hand, guide |  |
+| 2 | The Unstoppable Force (19323) | 190.5 |  |  |  | 190.5 | 173.3 | 191.6 | 175.7 | 170.3 | top, top two-hand, current: unmodelled chance on hit | yes |
+| 3 | Impervious Giant (11921) | 156.2 |  |  |  | 156.2 | 188.3 | 118.4 | 139.9 | 130.1 | top, top two-hand, guide |  |
+| 4 | Hammer of Thundering Hooves (280018) | 171.7 |  |  |  | 171.7 | 158.5 | 172.3 | 160.8 | 155.1 | top, top two-hand |  |
+| 5 | Ironbark Staff (20069) | 171.0 |  |  |  | 171.0 | 154.7 | 171.9 | 150.4 | 142.2 | top, top two-hand |  |
+| 6 | Enchanted Battlehammer (12776) | 76.9 |  |  |  | 76.9 | 166.4 | 2.7 | 75.1 | 68.8 | top, top two-hand |  |
+| 7 | Pylon Poker (287046) | 122.4 |  |  |  | 122.4 | 163.4 | 86.9 | 122.4 | 119.3 | top, top two-hand |  |
+| 8 | Lord Valthalak's Staff of Command (22335) | 120.2 |  |  |  | 120.2 | 158.4 | 82.1 | 109.8 | 99.4 | top, top two-hand |  |
+| 9 | Greenhammer (279261) | 100.5 |  |  |  | 100.5 | 142.6 | 61.1 | 92.7 | 87.2 | top one-hand, top, guide |  |
+| 10 | Staff of Sorrow (280082) | 73.3 |  |  |  | 73.3 | 140.0 | 18.8 | 72.3 | 67.9 | top, top two-hand |  |
+| 11 | Ironfoe (11684) | 0.0 | 138.9 |  |  | 138.9 | 138.9 | 138.9 | 138.9 | 138.9 | top, top one-hand |  |
+| 12 | Fist of Omokk (13167) | 134.3 |  |  |  | 134.3 | 126.5 | 134.8 | 129.7 | 125.4 | top, top two-hand |  |
+| 13 | Slavedriver's Cane (13372) | 134.3 |  |  |  | 134.3 | 126.5 | 134.8 | 129.7 | 125.4 | top, top two-hand |  |
+| 14 | Alcaz Willcrusher (276732) | 128.9 |  |  |  | 128.9 | 124.3 | 132.4 | 121.7 | 126.2 | top, top two-hand |  |
+| 15 | Bonecrusher (18420) | 126.5 |  |  |  | 126.5 | 117.8 | 129.1 | 123.7 | 124.1 | top, top two-hand |  |
+| 16 | Unyielding Maul (18531) | 127.0 |  |  |  | 127.0 | 128.9 | 121.5 | 95.7 | 80.5 | top, top two-hand, guide |  |
+| 17 | Fierce Mauler of the Beast (15266, suffix 990574) | 126.3 |  |  |  | 126.3 | 120.3 | 123.4 | 115.5 | 111.0 | top, top two-hand |  |
+| 17 | Fierce Mauler of the Champion (15266, suffix 990575) | 123.9 |  |  |  | 123.9 | 120.8 | 120.6 | 107.2 | 97.6 | top |  |
+| 17 | Fierce Mauler of the Tiger (15266, suffix 720) | 117.8 |  |  |  | 117.8 | 116.8 | 116.7 | 115.6 | 120.0 | top |  |
+| 18 | Brutehammer of the Beast (15267, suffix 990574) | 126.3 |  |  |  | 126.3 | 120.3 | 123.4 | 115.5 | 111.0 | top, top two-hand |  |
+| 18 | Brutehammer of the Champion (15267, suffix 990575) | 123.9 |  |  |  | 123.9 | 120.8 | 120.6 | 107.2 | 97.6 | top |  |
+| 18 | Brutehammer of the Tiger (15267, suffix 720) | 117.8 |  |  |  | 117.8 | 116.8 | 116.7 | 115.6 | 120.0 | top, top two-hand |  |
+| 19 | Mastersmith's Hammer (18048) | 84.8 |  |  |  | 84.8 | 125.9 | 47.4 | 79.6 | 72.8 | top one-hand, top |  |
+| 20 | Hand of the Zealous (276397) | 122.7 |  |  |  | 122.7 | 111.0 | 122.3 | 108.9 | 101.6 | top |  |
+| 21 | Blanchard's Stout (13046) | 120.3 |  |  |  | 120.3 | 111.7 | 120.0 | 112.0 | 106.7 | top |  |
+| 22 | Solstice Staff of the Beast (15278, suffix 990542) | 119.9 |  |  |  | 119.9 | 114.3 | 117.0 | 109.5 | 105.3 | top |  |
+| 22 | Solstice Staff of the Tiger (15278, suffix 717) | 111.2 |  |  |  | 111.2 | 110.3 | 110.2 | 109.2 | 113.4 | top |  |
+| 23 | Headmaster's Charge (13937) | 112.3 | 5.1 |  |  | 117.4 | 107.8 | 115.1 | 103.8 | 92.8 | top |  |
+| 24 | Wild Malleus (260215) | 115.3 |  |  |  | 115.3 | 110.9 | 113.4 | 108.4 | 106.7 | top |  |
+| 25 | Painbringer of the Beast (15265, suffix 990545) | 113.7 |  |  |  | 113.7 | 108.3 | 111.0 | 103.9 | 99.8 | top |  |
+| 25 | Painbringer of the Tiger (15265, suffix 717) | 111.2 |  |  |  | 111.2 | 110.3 | 110.2 | 109.2 | 113.4 | top |  |
+| 26 | Magus Long Staff of the Beast (15276, suffix 990545) | 113.7 |  |  |  | 113.7 | 108.3 | 111.0 | 103.9 | 99.8 | top |  |
+| 26 | Magus Long Staff of the Tiger (15276, suffix 717) | 111.2 |  |  |  | 111.2 | 110.3 | 110.2 | 109.2 | 113.4 | top |  |
+| 27 | Shadowblade (2163) | 54.3 | 12.3 |  |  | 66.6 | 111.8 | 28.9 | 64.9 | 63.0 | top one-hand |  |
+| 29 | Backbreaker of the Tiger (15264, suffix 714) | 104.7 |  |  |  | 104.7 | 103.9 | 103.8 | 102.7 | 106.7 | top |  |
+| 40 | Sageclaw (20070) | 88.2 |  |  |  | 88.2 | 79.9 | 89.1 | 79.8 | 76.6 | top one-hand |  |
+| 41 | Swiftstrike Cudgel (11964) | 46.6 |  |  |  | 46.6 | 82.9 | 16.4 | 45.1 | 43.8 | top one-hand |  |
+| 46 | Spire of the Stoneshaper (12532) | 76.7 |  |  |  | 76.7 | 70.5 | 75.6 | 67.6 | 60.6 | unvalued: unmodelled use |  |
+| 48 | Fist of Revelation (280077) | 50.8 |  |  |  | 50.8 | 75.5 | 28.3 | 47.7 | 43.6 | top one-hand |  |
+| 50 | Grove Subjugator's Blade (287034) | 73.3 |  |  |  | 73.3 | 66.0 | 74.3 | 67.1 | 65.2 | top one-hand |  |
+| 52 | Might of Hakkar (10838) | 52.8 |  |  |  | 52.8 | 72.0 | 33.0 | 47.2 | 41.6 | top one-hand |  |
+| 53 | Bloodfist (11744) | 37.0 | 32.5 |  |  | 69.5 | 66.9 | 69.2 | 66.9 | 64.7 | top one-hand |  |
+| 54 | Lefty's Brass Knuckle (22317) | 65.1 |  |  |  | 65.1 | 65.0 | 64.1 | 63.4 | 66.4 | top one-hand |  |
+| 57 | Timeworn Mace (18376) | 64.2 |  |  |  | 64.2 | 59.7 | 63.4 | 57.2 | 52.1 | top one-hand |  |
+| 58 | Mass of McGowan (13006) | 64.2 |  |  |  | 64.2 | 59.8 | 63.7 | 59.9 | 56.3 | top one-hand |  |
+| 60 | Hammer of the Vesper (18683) | 63.6 |  |  |  | 63.6 | 58.9 | 62.8 | 58.2 | 53.9 | top one-hand |  |
+| 61 | Enchanted Azsharite Felbane Staff (10698) | 62.3 |  |  |  | 62.3 | 59.6 | 63.5 | 63.0 | 63.0 | unvalued: unmodelled use |  |
+| 62 | Tunnelweb Pincer (280085) | 63.4 |  |  |  | 63.4 | 59.7 | 62.1 | 56.9 | 55.9 | top one-hand |  |
+| 68 | Felstriker (12590) | 0.0 | 59.3 |  |  | 59.3 | 59.3 | 59.3 | 59.3 | 59.3 | top one-hand |  |
+| 74 | King Mosh's Tooth (286613) | 55.2 |  |  |  | 55.2 | 55.4 | 54.3 | 53.7 | 56.4 | top one-hand |  |
+| 88 | Hammer of the Titans (12796) | 50.5 |  |  |  | 50.5 | 48.3 | 51.5 | 51.0 | 51.1 | unvalued: unmodelled chance on hit |  |
+| 134 | Fist of Stone (17733) | 33.5 |  |  |  | 33.5 | 30.4 | 32.3 | 28.4 | 24.4 | unvalued: unmodelled chance on hit |  |
+| 143 | Enchanted Azsharite Felbane Dagger (10697) | 28.1 |  |  |  | 28.1 | 26.8 | 28.6 | 28.3 | 28.4 | unvalued: unmodelled use |  |
+| 179 | Fist of the Damned (10804) | 8.6 |  |  |  | 8.6 | 10.0 | 8.0 | 6.0 | 5.2 | unvalued: unmodelled chance on hit |  |
+| 188 | Fist of Stone (17943) | 5.7 |  |  |  | 5.7 | 5.4 | 5.6 | 3.9 | 3.1 | unvalued: unmodelled chance on hit |  |
+| 193 | Julie's Dagger (6660) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 195 | Dark Iron Pulverizer (11608) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 196 | The Judge's Gavel (12528) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 197 | Serenity (12781) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 198 | Hurd Smasher (13198) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 200 | Malown's Slam (13393) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 202 | Princess Theradras' Scepter (17766) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
 
 ## offhand (26 of 723 options)
 
@@ -607,7 +622,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Enraged Idol (272428) | 0.0 | 15.3 |  |  | 15.3 | 15.3 | 15.3 | 15.3 | 15.3 | top, current | yes |
+| 1 | Enraged Idol (272428) | 0.0 | 15.3 |  |  | 15.3 | 15.3 | 15.3 | 15.3 | 15.3 | top, current |  |
 | 2 | Idol of the Ursine Twins (279251) | 0.0 | 12.9 |  |  | 12.9 | 12.9 | 12.9 | 12.9 | 12.9 | top, guide |  |
 | 3 | Idol of Ferocity (22397) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
 | 4 | Idol of Rejuvenation (22398) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
