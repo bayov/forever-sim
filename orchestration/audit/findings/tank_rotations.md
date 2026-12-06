@@ -87,6 +87,7 @@
 - needs: worker fix
 - resolved: 2026-12-05, 9ae8506d7 (druid_tank.go leaves the keep-up line out at lacerate=2 when no GCD line sits between it and the filler; Max threat's APL and request lose the line, the other two keep theirs. Balanced's is live: its Barkskin (barkskin=2, a GCD spell) sits between the two, so the keep-up outranks it, and Max survival has lacerate=1. lacerateRefresh stays a knob for those. Paired 10,000, seed 1, old minus new, all seven encounters: 0.0 ± 0.0 for Max threat, Balanced and Max survival; six-boss means 5296.0 / 3818.7 / 2068.5 before and after.)
 - pass 45: confirmed on d7ac19d25: baseline (1,000 iterations) moves only paladin Balanced (scoring mean 4490.5 -> 4475.0, Ragnaros -88 -> +152) and bear Max threat is bit-identical without the line.
+- 2026-12-06: published in caf43ea5 (Tanking mode re-simmed whole): paladin Balanced 4490.5 -> 4475.0 Balanced score, Max threat and Max survival presets unchanged; all three bear presets unchanged to the digit.
 
 ### tank_rotations-20261205-2: Paladin Balanced's Seal of Righteousness wins its scoring mean only on Vaelastrasz; Seal of Fury wins four of the other five bosses and Ragnaros
 - severity: medium (0.5% of Balanced's mean either way; decides the seal)
@@ -96,6 +97,7 @@
 - proposed fix: none needed if Vaelastrasz's weight in the scoring set stands (keep Righteousness). If the set is re-weighted or Vaelastrasz's threat model is in doubt, Balanced goes back to Seal of Fury (+22.9 on the other five, +134 on Ragnaros).
 - resolved: 2026-12-05, f370c4102, user ruling (one seal on every boss, the one winning the most bosses; no per-boss switch). Balanced goes to Seal of Fury: paired 3,000, seed 1, Fury wins Broodlord, Chromaggus, Golemagg and Onyxia (four of six; Ragnaros +133.7), loses Magmadar (-5.7 ± 4.7) and Vaelastrasz; scoring mean 4501.8 -> 4480.5. Max threat keeps Righteousness (six of six) and Max survival keeps Fury (five of six); no APL or request switches seal per boss. Request, APL, presets.ts and tank.md updated (docs/tank_paladin.md, class tuning section).
 - pass 45: confirmed on d7ac19d25: baseline (1,000 iterations) moves only paladin Balanced (scoring mean 4490.5 -> 4475.0, Ragnaros -88 -> +152) and bear Max threat is bit-identical without the line.
+- 2026-12-06: published in caf43ea5 (Tanking mode re-simmed whole): paladin Balanced 4490.5 -> 4475.0 Balanced score, Max threat and Max survival presets unchanged; all three bear presets unchanged to the digit.
 
 ### tank_rotations-20261205-1: Bear Lacerate filler note still says 50% of weapon damage at 5 stacks; Dec 7 tuning makes it 100%
 - severity: low

@@ -8,6 +8,7 @@
 - found: 2026-12-06, master d7ac19d259
 - evidence: `python3 tools/audit/gear/phase0_check.py`: gear set differs from the list picks (only in set 12632, 22403, 279263, 280045; only in list 19426, 226990, 226991, 272415) and lacks the list enchants 1503, 1508, 1887, 1891. The set now equals Max threat's set exactly and the request equals the set (checked by script). docs/tank_paladin.md:270 says "The Balanced gear list was searched under the old score; a Phase 0 re-search at w = 1 may find better." Gear set was copied by hand, not by bis_phase0.sh.
 - proposed fix: re-run the Balanced Phase 0 search at w = 1 on the new request (Righteous Fury 80% threat, Seal of Righteousness) and regenerate its list, set and request; or record Max threat's list as Balanced's.
+- 2026-12-06: Balanced now holds Seal of Fury on every boss (f370c4102, user ruling; published caf43ea5: Balanced score 4,475.0 +-10.5 against Max threat's 4,490.5 +-12.0 on the same gear, within noise). A re-search should run at Seal of Fury. phase0_check.py still flags the set against the old list.
 - needs: worker fix
 
 ### tank_gear-20261126-4: phase0_check.py flags tank rows on noise: its --noise is 1.0 in DPS, the tank score's bench error is 5 to 20

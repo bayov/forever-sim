@@ -12,6 +12,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - proposed fix: check the Death Mark cap against a Forever log or Blizzard's wording when one exists; until then publish Subtlety with the assumption row (spec_assumptions) so the dashboard says its rank depends on it.
 - needs: user ruling
 
+## Resolved
+
 ### results-20261205-3: Enhancement "Imp GW" is bit-identical to "Level 60" (1037.76 both, same 20k histogram)
 - severity: low
 - affects: shaman__enhancement-imp-gw vs shaman__enhancement-level60
@@ -19,8 +21,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: after 12c6d44ac the two talent strings differ only in Improved Ghost Wolf 2 / Improved Stormstrike 0 against 0 / 1 and a Tidal Focus point; the sim gives the same result to the last digit (summary.tsv, and 3,000-iteration runs of 14th-talent variants all 1037.35). Improved Stormstrike's regen is worth nothing now that Maelstrom Weapon feeds the bolts, so the Imp GW row is a duplicate.
 - proposed fix: drop the Imp GW row from the report, or give it a reason to differ (hit-1 gear is what the presets comments describe).
 - needs: orchestrator fix
-
-## Resolved
+- resolved: 2026-12-06, 414bc139 and f019dff6 (published caf43ea5): Imp GW takes Spirit Weapons and its own talent string, Level 60 drops the over-cap Tidal Focus point; Imp GW 1043.9, Level 60 1055.2.
 
 ### results-20261205-1: 45 metas' published.dps still hold the 12-03 re-sim; builds.json (fb177b9) is current
 - severity: low (builds.json matches my 20k seed-1 run within 1.2 on all 68; only the metas lag, so runreq.sh and verify.py flag them OFF)

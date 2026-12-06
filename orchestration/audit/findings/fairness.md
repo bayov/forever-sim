@@ -4,14 +4,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### fairness-20261206-1: The Shadowmeld fix (d3a6d1874) was not re-simmed: Feral is 10.3 under its published DPS and Subtlety 12.8, so Feral falls from 1st to 2nd and Subtlety from 3rd to 4th; Subtlety's best race is Undead again (+9.2 over Night Elf)
-- severity: high (Feral -1.0%, Subtlety -1.2%; two places change in the ranking; Subtlety's race gap is 0.9%)
-- affects: druid__feral-cat, druid__feral-cat-duty-ff, rogue__subtlety (all Night Elf); no other report build uses Shadowmeld (every other rogue is Undead)
-- found: 2026-12-06, master d7ac19d25
-- evidence: d3a6d1874 ("Shadowmeld no longer counts as stealth", client 71309 Stealth form and Blizzard's 2026-11-10 hotfix on Ravage / Pounce) changed sim/core/racials_forever.go, sim/druid/{prowl,ravage}.go, sim/rogue/rogue.go and the feral APLs, and touched no meta or race table. The loop's 20k shared run against published (/tmp/audit-work/runs/vs_published.txt): Subtlety 1026.3 -> 1013.3, Feral 1045.0 -> 1035.1, Feral FF 1040.0 -> 1029.0; every other build within 1.1. 5k race sweep, seed 1 (tools/audit/fairness/sweep.py, CLI d7ac19d25): Feral Night Elf 1034.7, High Order 1032.8, Windshaper 1031.3, Tauren 1022.6 (Night Elf still best); Subtlety Undead 1022.7, Orc 1014.5, Night Elf 1013.5. 20k seed 7, report request with only the race changed: Subtlety Undead 1023.2 vs Night Elf 1013.3 (+9.9); Feral FF Night Elf 1028.9 vs High Order 1025.6 (+3.3). Current order at the top: Enhancement 1036.8, Feral 1034.7, BM 1025.6, Subtlety 1013.5 (1022.7 at Undead, still 4th), MM 1012.8.
-- proposed fix: re-sim the three builds and the druid and rogue race tables on master (regenerate-dps-report); move Subtlety to Undead with its Horde Phase 0 set and a race rotation check (standards 16, 29), or record why Night Elf stays. Feral keeps Night Elf.
-- needs: orchestrator fix
-
 ### fairness-20261205-2: Enhancement's Phase 0 list was not re-ranked after Maelstrom Weapon's spell hit (about +20 left), and its list row still fights as the pre-tuning Imp GW build; Elemental and Shadow lists not re-checked either
 - severity: high (estimated +20, 1.9%, on shaman__enhancement-level60 and imp-gw: 1038.0 + 20 passes Feral 1045.0 for first)
 - affects: shaman__enhancement-level60, shaman__enhancement-imp-gw, -water-shield, -mana-tide (all wear level60_phase0); shaman__elemental-level60 and priest__shadow lists (unmeasured)
@@ -19,6 +11,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: 930421dbb: "Enhancement's gear hit past the melee cap is now worth nothing (Maelstrom Weapon caps spell hit); the gear re-rank is left open"; the round brief puts the unclaimed gain at about +20 (the worker's estimate; not measured here, since a re-rank needs rotopt). phase0_check.py: enh list made 2026-12-03 on sim 5f088bfe2ddc (before the tuning), dps 950.94 against the report's 1038.0; the Seal Fate lists were re-ranked on dcd34ff and the hunter worker recorded why its gear stays (001f66d79, "stat weights barely move"), so the shaman search is the one that stopped short. tools/rotopt/phase0_specs.json "enh" pins talents 053303102-055030110051202141-03, the pre-tuning Imp GW string; neither report build uses it now (Level 60 ...051012151-03, Imp GW ...051202151-02), so a re-run from that row would rank at the wrong Maelstrom Weapon rank. Elemental (Call of Thunder halves the bolt's cost, so mana stats lose value) and Shadow (Shadow Weaving, Improved Mind Flay) lists are also on 5f088bfe2ddc with no gear note in 12c6d44ac or da969770e.
 - proposed fix: set the enh row's talents to the Level 60 build (or drop the pin), re-rank the Enhancement list on the current sim (all slots, hit first), sync the gear set and re-sim the four Enhancement requests and race rows; re-rank Elemental (Int / MP5 / Spirit slots) and check Shadow's weights, or record in their metas why the gear stays.
 - 2026-12-06: Enhancement list re-ranked on the Level 60 Spirit Weapons talents (orchestration/round_notes_2026-11-11/phase0_rerank_enhancement_1206.md): Level 60 +14.9, Mana Tide +12.7, Water Shield +14.7 from main hand, ranged, trinket and three enchants; the enh row now pins the Level 60 string. Imp GW request and Elemental / Shadow lists not touched.
+- 2026-12-06 (caf43ea5): all four Enhancement requests and race rows re-simmed on the re-ranked list (Level 60 1038.0 -> 1055.2, Imp GW 1038.0 -> 1043.9, Water Shield 977.3 -> 992.1, Mana Tide 933.5 -> 946.2); the Enhancement part is done. Open for the Elemental and Shadow lists only.
 - needs: orchestrator fix
 
 ### fairness-20261205-1: The mana gem / Robe of the Archmage shared cooldown (9855e5fac) cost Frostfire 9.5 and made Gnome its best race, 2.6 over Human
@@ -138,6 +131,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261206-1: The Shadowmeld fix (d3a6d1874) was not re-simmed: Feral is 10.3 under its published DPS and Subtlety 12.8, so Feral falls from 1st to 2nd and Subtlety from 3rd to 4th; Subtlety's best race is Undead again (+9.2 over Night Elf)
+- severity: high (Feral -1.0%, Subtlety -1.2%; two places change in the ranking; Subtlety's race gap is 0.9%)
+- affects: druid__feral-cat, druid__feral-cat-duty-ff, rogue__subtlety (all Night Elf); no other report build uses Shadowmeld (every other rogue is Undead)
+- found: 2026-12-06, master d7ac19d25
+- evidence: d3a6d1874 ("Shadowmeld no longer counts as stealth", client 71309 Stealth form and Blizzard's 2026-11-10 hotfix on Ravage / Pounce) changed sim/core/racials_forever.go, sim/druid/{prowl,ravage}.go, sim/rogue/rogue.go and the feral APLs, and touched no meta or race table. The loop's 20k shared run against published (/tmp/audit-work/runs/vs_published.txt): Subtlety 1026.3 -> 1013.3, Feral 1045.0 -> 1035.1, Feral FF 1040.0 -> 1029.0; every other build within 1.1. 5k race sweep, seed 1 (tools/audit/fairness/sweep.py, CLI d7ac19d25): Feral Night Elf 1034.7, High Order 1032.8, Windshaper 1031.3, Tauren 1022.6 (Night Elf still best); Subtlety Undead 1022.7, Orc 1014.5, Night Elf 1013.5. 20k seed 7, report request with only the race changed: Subtlety Undead 1023.2 vs Night Elf 1013.3 (+9.9); Feral FF Night Elf 1028.9 vs High Order 1025.6 (+3.3). Current order at the top: Enhancement 1036.8, Feral 1034.7, BM 1025.6, Subtlety 1013.5 (1022.7 at Undead, still 4th), MM 1012.8.
+- proposed fix: re-sim the three builds and the druid and rogue race tables on master (regenerate-dps-report); move Subtlety to Undead with its Horde Phase 0 set and a race rotation check (standards 16, 29), or record why Night Elf stays. Feral keeps Night Elf.
+- needs: orchestrator fix
+- resolved: 2026-12-06, caf43ea5 and e34528f9: the moved builds and their race tables re-simmed (Feral 1045.0 -> 1034.8, Night Elf still best; Feral FF 1040.0 -> 1029.1; Subtlety Night Elf row 1026.3 -> 1013.1), and Subtlety re-picked Undead (1022.9; Orc 1014.1, Night Elf 1013.1). Its Phase 0 set has no faction items (race_gear.json gives the Undead row no override), and Undead takes the base rotation as the other Undead rogues do.
 
 ### fairness-20261205-3: Seal Fate Swords' new off hand, Felstriker (2352.9g), was never put through the gold line; every other list that ranks it marks it infeasible
 - severity: medium (4.5 to 5.6 DPS, 0.5% on rogue__seal-fate-swords; it stays 8th)
