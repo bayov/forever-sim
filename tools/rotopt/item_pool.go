@@ -36,7 +36,8 @@ import (
 // tools/rotopt/phase0_content.json, which keeps only what the data can't say: a note per item,
 // "doubtful" when we don't know a way to get it yet, "include" for an item our data puts in
 // a later Classic phase but Forever has now, a "faction" our data lacks, a "phase" for raid
-// loot and later content our data doesn't place, and "out" for what Forever doesn't have.
+// loot and later content our data doesn't place, "out" for what Forever doesn't have, and
+// "skipped" for an item the user leaves out for now (the list still ranks it, but never picks it).
 //
 // Phases:
 //   - 0: Forever now (it opened 2026-11-04 with no raid): dungeons, quests, crafting,
@@ -120,7 +121,9 @@ type poolRow struct {
 	Unique         bool     `json:"unique,omitempty"`
 	UniqueCategory int32    `json:"uniqueCategory,omitempty"`
 	Set            string   `json:"set,omitempty"`
-	// Avail is the hand check's "doubtful": we don't know a way to get it yet.
+	// Avail is "doubtful" when we don't know a way to get the item yet, or the hand check's
+	// "skipped" when the user leaves it out for now: bis_phase0.sh never picks it, but the list
+	// still ranks it.
 	Avail string `json:"avail,omitempty"`
 	// Doubt says what is unsure about the phase tag.
 	Doubt string `json:"doubt,omitempty"`
@@ -392,9 +395,7 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 			Quality: strings.TrimPrefix(item.Quality.String(), "ItemQuality"), Type: poolType(item),
 			Phase: phase, Why: why, Sources: []poolSource{}, Unique: item.Unique, UniqueCategory: item.UniqueCategory,
 			Set: item.SetName, Doubt: doubt, Note: entry.Note}
-		if entry.Avail == "doubtful" || why == arathiBasinWhy {
-			row.Avail = "doubtful"
-		}
+		row.Avail = poolAvail(entry, why)
 		for _, src := range item.Sources {
 			if s := names.describe(src); !slices.Contains(row.Sources, s) {
 				row.Sources = append(row.Sources, s)
@@ -426,6 +427,18 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 }
 
 // writeItemPool builds the pool and writes it, one row a line so a diff reads.
+// poolAvail is a pool row's avail: the hand check's "skipped" (the user leaves the item out for
+// now), or "doubtful" when we don't know a way to get it yet.
+func poolAvail(entry contentEntry, why string) string {
+	switch {
+	case entry.Avail == "skipped":
+		return "skipped"
+	case entry.Avail == "doubtful" || why == arathiBasinWhy:
+		return "doubtful"
+	}
+	return ""
+}
+
 func writeItemPool(path, dbPath, levelsPath, foreverPath, contentPath string) error {
 	data, err := os.ReadFile(dbPath)
 	if err != nil {

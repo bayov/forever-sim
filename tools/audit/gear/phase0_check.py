@@ -122,6 +122,9 @@ def main():
             return 'not in the item pool'
         if r['phase'] > a.phase:
             return f"phase {r['phase']} ({r['phaseWhy']}), the lists are phase {a.phase}"
+        # The user skips some items for now (avail "skipped"): ranked, never picked.
+        if (content.get(str(iid)) or {}).get('avail') == 'skipped':
+            return 'skipped for now by the user (ranked, never picked)'
         return None
     enchants = load('tools/rotopt/phase0_enchants.json')
     bad = 0

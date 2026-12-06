@@ -1,12 +1,11 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
  },
- "last_pass_at": "2026-12-06T00:48:25Z",
- "pass": 47,
- "result": "quiet",
+ "last_pass_at": "2026-12-06T12:52:00Z",
+ "pass": 48,
+ "result": "findings",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 47, master d7ac19d25. Paladin Balanced on Seal of Fury (f370c4102, user ruling): 4490.5 -> 4475.0 at w 1, still first at Balanced; bear Max threat Lacerate-line removal leaves rows identical. -20261205-2 resolved. Baseline: paladin Balanced rows at 1,000 iterations seed 1. tankbench needs -tags with_db.",
- "checked_at": "2026-12-06T06:54:27Z"
+ "note": "Pass 48, master 6069ef8be. No sims (no tank request/gear/sim change). Standards 43 drops the gold line and infeasible: every tank list holds back picks, Max survival 5-15% (finding -20261206-1). -20261126-2 retired. Baseline unchanged from pass 47. tankbench needs -tags with_db."
 }
