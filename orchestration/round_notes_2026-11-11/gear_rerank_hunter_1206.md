@@ -21,7 +21,8 @@ which is what the request must match.
   run was before it, so its ranged slot was ranked again (`RANK_ONLY=1 SLOTS=ranged`). Hyper Deluxe stays, 2.6 over
   Eaglehorn Long Bow.
 - **Content check:** Lone Wolf and Beast Mastery exited 1 after writing their lists. Their top 5s held 8 Phase 0 pool
-  items that `phase0_content.json` didn't list, all non-picks. They are added with their `item_pool.json` sources:
+  items that `phase0_content.json` didn't list, all non-picks. They are added with their `item_pool.json` sources (the
+  Arathi Basin ones as doubtful and Alliance only, as master already had Highlander's Leather Shoulders):
   Houndmaster's Bow 11628, Voone's Twitchbow 13175, Barbarous Blade 18520, and the League of Arathor rewards 20043,
   20055, 20059, 20060, 20073. The gear sets were then written with `GEAR_ONLY=1`.
 
