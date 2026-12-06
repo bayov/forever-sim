@@ -158,7 +158,16 @@ The list's 16 picks are all on the union shortlist (by score at N >= 3), and its
 
 ## Timings
 
-TIMINGS
+mage_fire, gear search alone (`-gear-rank-out ""`, `EFFECTS_OUT=none`), 4 cores shared with another worker's sims:
+
+| | screen + search | rounds | sim runs | final set |
+|---|---|---|---|---|
+| old screen (`OLD_SCREEN=1`) | 616 s | 4m59 + 5m15 | 15429 | 829.8 (0.5) |
+| shortlist (cache warm) | 221 s | 2m03 + 1m37 | 1201 | 829.8 (0.5), same set |
+
+A cold shortlist build adds 26 s on mage_fire (1m45 to 3m46 on the melee, hunter and tank specs, 13m28 on
+priest_holy, see the recall table); later runs read it from the cache. The shortlist holds 22 to 28 options a slot,
+against 330 to 980 in the pool.
 
 ## Open issues
 
