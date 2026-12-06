@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "bded7595d513c2185e741da2fed5a66e7d813498"
  },
- "last_pass_at": "2026-12-06T00:47:00Z",
- "pass": 126,
+ "last_pass_at": "2026-12-06T12:50:18Z",
+ "pass": 127,
  "result": "quiet",
- "note": "Gate (6 files): d3a6d1874 Shadowmeld-not-stealth verified against 71309 SpellShapeshift; b02ddefd1 set-bonus switches tooling only. No new Blizzard post; Dec 7 wave still pending for -4.",
+ "note": "Gate (item_sets_pve.go): 8bc8a137d Bloodmail Regalia Forever rows verified on 71309 ItemSetSpell set 123 (9140 AP 10 at 2, 1299740 bleed at 3, 18676 +5 resists at 4, 1299738 aura 189 misc 1792 bp 21 = 1.5% melee/ranged/spell crit at 5); Enhancement requests wear one piece only (14616), no report effect. No newer build (probe 300), no new Blizzard post; Dec 7 wave still pending for -4.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T06:54:27Z",
+ "checked_at": "2026-12-06T12:50:18Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

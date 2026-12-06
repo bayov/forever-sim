@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
  },
- "last_pass_at": "2026-12-06T00:55:28Z",
- "pass": 40,
- "result": "quiet",
- "note": "Pass 40, master d7ac19d25: only feral Shadowmeld/stealth (d3a6d1874) changed; all 63 healer rows byte-identical to ref at 1,000 it.",
+ "last_pass_at": "2026-12-06T13:03:00Z",
+ "pass": 41,
+ "result": "findings",
+ "note": "Pass 41, master 6069ef8be: resto shaman bis.json changes are text-only; 3289048df's mage__frost gear swap (healbench raid filler) dropped all 28 raid rows (mean -0.124 carry), confirmed via -filler; tank rows identical. Ref re-based; evidence added to -20261124-1.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
  "checked_at": "2026-12-06T06:54:27Z"
