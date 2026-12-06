@@ -1,13 +1,15 @@
-# Results pass 125 (master d7ac19d25, client 1.60.1.71309)
+# Results pass 126, master fec6eefac
 
-Shared 20k seed-1 run vs builds.json (/tmp/audit-work/runs/vs_published.txt): 16 of 68 moved over 0.5.
+Method: shared 20k seed-1 run (/tmp/audit-work/runs/master) vs builds.json and vs the metas. Drift and unread fields not rerun.
 
-| Build | builds.json | now | move | cause |
-|---|---|---|---|---|
-| rogue__subtlety | 1026.3 | 1013.3 | -13.0 | d3a6d1874: Shadowmeld no longer stealth (Ambush/Garrote opener lost) |
-| druid__feral-cat | 1045.0 | 1035.1 | -9.9 | same commit (Ravage/Prowl from Shadowmeld) |
-| druid__feral-cat-duty-ff | 1040.0 | 1029.0 | -11.0 | same |
+| build | run | builds.json | meta |
+|---|---|---|---|
+| enhancement-imp-gw | 1043.9 | 1043.9 | 1028.5 |
+| enhancement-level60 | 1055.4 | 1055.2 | 1040.5 |
+| enhancement-mana-tide | 946.4 | 946.2 | 933.5 |
+| enhancement-water-shield | 992.3 | 992.1 | 977.3 |
+| druid feral-cat | 1035.1 | 1034.8 | 1045.0 |
+| druid feral-cat-duty-ff | 1029.0 | 1029.1 | 1040.0 |
+| rogue subtlety | 1023.2 | 1022.9 | 1026.3 |
 
-The other 13 are within 1.1 (noise at 20k). Seal Fate requests changed weapons (defc9b47b), no move over 0.5.
-Other watched changes (item set values b02ddefd1, protection paladin seal, bear template) do not move DPS builds.
-Not done: drift rerun, paired before/after binaries (move direction and size fit the commit; estimate). Metas/builds.json need the next re-sim.
+All other builds within 1.1 of builds.json (noise at 20k). The Enhancement Imp GW row now differs from Level 60 (1043.9 vs 1055.2), so the duplicate is gone. Open: results-20261205-2 (Death Mark cap) and the new results-20261206-1 (stale metas).

@@ -842,3 +842,10 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-06 01:07 | tank_rotations | pass 45 | master d7ac19d25 | quiet | 2 resolved; baseline refreshed
 2026-12-06 01:07 | tank_gear | pass 26 | master d7ac19d25 | 1 new finding | paladin Balanced Phase 0 list stale vs Max threat gear (medium)
 2026-12-06 01:07 | tank_fairness | pass 47 | master d7ac19d25 | quiet | 1 resolved; ranking unchanged
+2026-12-06 06:54 | results | pass 126 | master fec6eefac | 1 new finding | seven metas' published.dps lag builds.json (low)
+2026-12-06 06:54 | rotations | pass 97 | master fec6eefac | 1 new finding | six reqs keep Shadowmeld opener lines removed from APLs (low)
+2026-12-06 06:54 | gear | pass 97 | master fec6eefac | 1 new finding | Subtlety request is Undead Horde but list/gear set still NE Alliance (medium)
+2026-12-06 06:54 | consumables | pass 130 | master fec6eefac | quiet | no consumes change
+2026-12-06 06:54 | fairness | pass 78 | master fec6eefac | quiet | Enhancement re-rank explains movement; baseline refreshed
+2026-12-06 06:54 | healer_gear | pass 26 | master fec6eefac | quiet | no healer rows changed; open findings updated
+2026-12-06 06:54 | tank_gear | pass 27 | master fec6eefac | quiet | no tank rows changed; open findings unchanged

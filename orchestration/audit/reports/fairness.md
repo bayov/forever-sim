@@ -1,30 +1,28 @@
-# Fairness pass 77 (2026-12-06, master d7ac19d25)
+# Fairness pass 78 (2026-12-06, master fec6eefac)
 
-Previous: pass 76 at 001cdfc3c (baseline sweep dcd34ff). Client 1.60.1.71309. Due: 57 watched files changed; the shared 20k run has 16 builds more than 0.5 DPS off their published numbers.
+Previous: pass 77 at d7ac19d25 (baseline sweep d7ac19d25). Client 1.60.1.71309. Due: 13 watched files changed (Enhancement and Subtlety requests, presets, Phase 0 gear).
 
-## What changed (001cdfc3c..d7ac19d25, gated paths)
-- d3a6d1874 Shadowmeld no longer counts as stealth (Ambush, Garrote, Cheap Shot by client 71309; Ravage, Pounce by Blizzard's 2026-11-10 hotfix): sim/core/racials_forever.go, druid prowl / ravage, rogue.go, feral and Combat Daggers APLs. No meta or race table touched.
-- b02ddefd1 Player.set_bonuses_on / off (rotopt values a set bonus by forcing it): opt-in, empty in every report request, so no build moves (the sweep confirms).
-- defc9b47b Seal Fate Swords / Daggers weapons back to Distracting Dagger and Glacial Blade (gold line), re-simmed and published: resolves fairness-20261205-3 (already moved last pass).
-- f370c4102 Protection paladin preset only (no DPS build).
+## What changed (d7ac19d25..fec6eefac, gated paths)
+- 414bc139c, 5f8c0ce3e, f019dff6e: Enhancement talents (Spirit Weapons in Imp GW, Level 60 drops the over-cap Tidal Focus point) and the Phase 0 re-rank (Blackrock Slicer, Totem of the Maelstrom, Heart of Wyrmthalak, enchants); all four Enhancement requests now wear it.
+- e34528f99: Subtlety moves to Undead (Shadowmeld opens no Ambush since d3a6d1874).
+- caf43ea5b: the moved builds (Feral, Feral FF, Subtlety, Enhancement x4, the Night Elf rogue rows) re-simmed and published.
+- No sim/, proto or standards change, and no other request changed, so every other build carries over from the pass-77 sweep.
 
 ## What I checked
-Full 5k race sweep (sweep.py, seed 1, CLI d7ac19d25, every base request at every playable race), table.py against the dcd34ff baseline, the loop's 20k run against published, and phase0_check.py.
+5k race sweep (sweep.py, seed 1, CLI fec6eefac) of the five changed base requests; the other rows carried from the d7ac19d25 baseline. table.py against that baseline; the loop's 20k run against ui/dps_report/data/builds.json; phase0_check.py.
 
-- **Movement against the baseline, attributed:** Feral -11.0 (Shadowmeld). BM +43.8, Subtlety +32.0 (net of Shadowmeld's -12.8), SF Daggers +16.3, Mutilate +3.3, Combat Daggers +3.0, SF Swords +2.6, Elemental +1.3, Imp GW +20.0: class tuning step 2 and defc9b47b, published at 001cdfc3c / d7ac19d25. Every other build within 0.0 of the baseline. No leak: the core change (set bonuses) moves nothing, and Shadowmeld moves only the Night Elf feral / rogue builds.
-- **Published against current:** all within 1.2 except Feral -10.3 (Feral FF -11.0 in the shared run) and Subtlety -12.8. The Shadowmeld fix was not re-simmed. Feral drops 1st -> 2nd (Enhancement 1036.8 leads) and Subtlety 3rd -> 4th (behind BM). fairness-20261206-1.
-- **Rotations auditor's question (Night Elf still best?):** Feral yes: Night Elf 1034.7, High Order 1032.8, Windshaper 1031.3 (5k); Feral FF Night Elf +3.3 over High Order (20k, seed 7). Subtlety no: Undead 1022.7, Orc 1014.5, Night Elf 1013.5; Undead +9.9 at 20k seed 7. Even at Undead, Subtlety stays 4th.
-- **Other race gaps** (unchanged, open findings): Demonology Undead +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Frostfire Gnome +2.6, Arms +2.3, Frost +2.3, Fire +2.2, Lone Wolf High Order +1.3, MM Night Elf +1.1. Balance base is Night Elf-best in this sweep; Balance Wrath still High Order +7.1.
-- **Gear (standards 43):** phase0_check.py: no DPS request off its list; DPS "open" flags are the old sub-2 ones (Destruction 1.75, Enhancement 1.77, BM 1.03 / 1.18, Ret Maelstrom 1.85, fairness-20261126-4). No list was re-ranked this window, so fairness-20261205-2 (Enhancement) stands.
-- **Buffs, debuffs, consumables:** no request changed except the two SF weapon swaps; nothing shared moved.
+- **Published against current:** all 68 builds within 1.1 of builds.json in the shared 20k run (largest Fury 2H Sunder +1.1, Combat Daggers +1.0). vs_published.txt shows Enhancement +13 to +15 and Feral / Subtlety -3 to -11 only because seven metas' `published.dps` lag builds.json: results-20261206-1 already has it; confirmed here. The table below uses builds.json for those seven.
+- **Movement against the baseline, attributed:** Enhancement Level 60 +17.6, Imp GW +6.7, Mana Tide +14.3, Water Shield +16.2 (Orc), all from the re-rank and talent commits above. Subtlety's rows identical (a race swap only; the sweep already covered Undead). Nothing else moved; no leak.
+- **Best race against the report race:** Enhancement Orc is best on all four (Windshaper 1.8 to 3.9 behind). Subtlety's report race is now its best (Undead 1022.7, Orc 1014.5, Night Elf 1013.5). The other gaps as before (fairness-20261203-3, -20261205-1, -20261125-1).
+- **Gear (standards 43):** phase0_check.py: Enhancement list 1060.9 (made today on 46fa3f1f) vs report 1055.2; the set equals the list. Only DPS open flag on it is Lady Maye's Pendant 1.02 above the neck pick (sub-2, like the old ones). Subtlety wears its Night Elf Alliance list as Undead with a Stormpike Revered pick: gear-20261206-2 has it; the stale rogue / hunter / Shadow lists are gear-20261206-1. Not duplicated here. Elemental's list is still on 5f088bfe2ddc (fairness-20261205-2, Elemental part open).
+- **Buffs, debuffs, consumables:** Enhancement requests keep Goblin Land Mine; Subtlety's change is the race line only. Nothing shared moved.
 
-## Ranking (5k sweep, d7ac19d25, ordered by best race)
-Enhancement 1036.8, Feral 1034.7, BM 1025.6, Subtlety 1022.7 (1013.5 at its Night Elf), MM 1013.9, Lone Wolf 995.9, Fury 2H 993.3 ... Frost 726.5, Smite 682.3. Top over bottom 1.52x. Full table: ref/fairness/table_baseline.md and orchestration/fairness_report.md §1.
+## Ranking (5k sweep, fec6eefac, best race)
+Enhancement 1054.4, Feral 1034.7, BM 1025.6, Subtlety 1022.7, MM 1013.9, Lone Wolf 995.9, Fury 2H 993.3 ... Frost 726.5, Smite 682.3. Top over bottom 1.55x. Enhancement now leads Feral by 19.7. Full table: ref/fairness/table_baseline.md and orchestration/fairness_report.md §1.
 
 ## Findings
-- New: fairness-20261206-1 (high: Shadowmeld fix not re-simmed; Feral -10.3, Subtlety -12.8, two places move; Subtlety Undead +9.2 over Night Elf).
-- Updated: fairness-20261203-3 (Subtlety back on the Undead list).
-- fairness-20261205-3 was already under Resolved.
-- Results auditor: no results finding covers the Shadowmeld re-sim yet (results was quiet this run).
+- New: none.
+- Updated: fairness-20261205-2 (Enhancement part done incl. Imp GW; open for Elemental and Shadow), fairness-20261203-3 (Subtlety off the list; seven specs left).
+- Results auditor: results-20261206-1 (stale metas) independently confirmed.
 
-Baseline refreshed: sweep_baseline.log and table_baseline.md at d7ac19d25.
+Baseline refreshed: sweep_baseline.log and table_baseline.md at fec6eefac.

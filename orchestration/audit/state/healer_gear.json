@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T00:46:24Z",
- "pass": 25,
+ "last_pass_at": "2026-12-06T06:48:22Z",
+ "pass": 26,
  "result": "findings",
  "client_build": "1.60.1.71139",
- "note": "pass 25: only change 86a5026eb (paladin_holy rotation retune, gear unchanged); requests wear lists; list score 145.88 stale vs bench 148.94 (added to -20261126-1). Open: -20271127-2 (druid neck 22659), -20261126-1.",
- "checked_at": "2026-12-06T01:07:17Z"
+ "note": "pass 26: only change 5f8c0ce3e (enh talents, non-heal row); healer lists/requests unchanged. Open: -20271127-2 (druid neck 22659 still worn), -20261126-1 (paladin_holy score 145.88 vs bench 148.94).",
+ "checked_at": "2026-12-06T06:54:27Z"
 }

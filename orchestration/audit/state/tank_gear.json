@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T00:00:00Z",
- "pass": 26,
+ "last_pass_at": "2026-12-06T06:48:20Z",
+ "pass": 27,
  "result": "findings",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T01:07:17Z",
- "note": "Pass 26: paladin Balanced set/request moved to Max threat build (1756f280c) while its list is stale; bear requests APL/notes only; others unchanged."
+ "checked_at": "2026-12-06T06:54:27Z",
+ "note": "Pass 27: only the enhancement talents changed in phase0_specs.json; no tank row, set or request changed; paladin Balanced finding still open."
 }

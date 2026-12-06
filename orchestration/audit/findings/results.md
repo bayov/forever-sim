@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### results-20261206-1: seven metas' published.dps still hold the 12-05 numbers; builds.json (caf43ea5b) is current
+- severity: low (builds.json matches my 20k seed-1 run within 1.1 on all 68; only the metas lag, so runreq.sh and verify.py flag them OFF)
+- affects: tools/dps_report/req/{shaman__enhancement-imp-gw,-level60,-mana-tide,-water-shield,druid__feral-cat,druid__feral-cat-duty-ff,rogue__subtlety}.meta.json
+- found: 2026-12-06, master fec6eefac
+- evidence: shared run /tmp/audit-work/runs/master vs meta: Enhancement +12.9 to +15.4 (imp-gw 1043.9 vs 1028.5), Feral cat -9.9 / -11.0 (1035.1 vs 1045.0), Subtlety -3.1 (1023.2 vs 1026.3). Same run vs builds.json: Enhancement within 0.2, Feral within 0.3, Subtlety 0.3. Causes: f019dff6e/414bc139 (Enhancement gear and talents), d3a6d1874 (Shadowmeld no longer stealth, Feral), e34528f99 (Subtlety race).
+- proposed fix: set the seven metas' published.dps and source from builds.json.
+- needs: orchestrator fix
+
 ### results-20261205-2: Subtlety's rank 3 leans on two unverified Forever readings: Death Mark's cap x1.5 on the whole cap, and the Dec 7 Hemorrhage lines
 - severity: medium (estimated 6% of Subtlety's DPS and its place in the ranking; not measured, since the multiplier has no switch)
 - affects: rogue__subtlety (Death Mark is 19.0% of its damage, Hemorrhage 18.7%); other rogue builds far less

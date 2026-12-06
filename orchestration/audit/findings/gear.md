@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### gear-20261206-2: Subtlety's request is Undead (Horde) but wears its Night Elf (Alliance) list, with an Alliance-only pick
+- severity: medium (one slot; the list's dps 803.7 is also a different race's)
+- affects: rogue__subtlety (request, list `level60_phase0_rogue_subtlety`)
+- found: 2026-12-06, master fec6eefac
+- evidence: e34528f99 switched the request to RaceUndead; the list and gear set are still NightElf Alliance (phase0_check.py lists the list as "NightElf Alliance, 803.73, sim 185c0b6f2"). The gear set holds item 19100 (Stormpike Guard Revered reward) (content check: Alliance only, Stormpike Revered, AV unconfirmed), which a Horde rogue can't get (standards 29). phase0_check.py did not flag it because it reads the list's faction, not the request's race. The request sims 1023.2 at 180s.
+- proposed fix: re-run the Subtlety list as Undead Horde (faction.go then swaps 19100), regenerate the request; fold into gear-20261206-1. Teach phase0_check.py to check picks against the request's race.
+- needs: orchestrator fix
+
 ### gear-20261206-1: 8 Phase 0 lists were searched before the Dec 4/5 class tuning and are 4 to 26% off the report
 - severity: high (the lists' picks may shift; Rogue lists sit 5 to 26% under the report, Enhancement 9% under)
 - affects: Rogue Assassination, Subtlety, Combat Swords, Combat Daggers; Hunter MM (list 5% over), Lone Wolf (10% over); Enhancement; Shadow (4% under)

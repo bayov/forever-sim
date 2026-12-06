@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
  "last_pass_at": "2026-12-06T00:46:17Z",
  "pass": 44,
@@ -8,5 +8,5 @@
  "baseline": "001cdfc3c",
  "note": "Pass 44, master d7ac19d25: quiet; only sim/druid/prowl.go (Shadowmeld no longer stealth, read only by Ravage) and a ravage.go comment changed, no healer request reaches them; pass 43 table (bench_001cdfc.tsv) stands.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-06T01:07:17Z"
+ "checked_at": "2026-12-06T06:54:27Z"
 }

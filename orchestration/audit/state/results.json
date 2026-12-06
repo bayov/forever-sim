@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T00:00:00Z",
- "pass": 125,
- "result": "quiet",
- "note": "pass 125: master d7ac19d25. Shared 20k run vs builds.json: 16 of 68 over 0.5; real moves Subtlety -13.0, Feral cat -9.9/-11.0, explained by d3a6d1874 (Shadowmeld no longer stealth). Drift not rerun.",
+ "last_pass_at": "2026-12-06T04:00:00Z",
+ "pass": 126,
+ "result": "findings",
+ "note": "pass 126: master fec6eefac. Shared 20k run vs builds.json: all 68 within 1.1; 7 metas lag (Enhancement x4, Feral cat x2, Subtlety). Drift not rerun.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T01:07:17Z",
+ "checked_at": "2026-12-06T06:54:27Z",
  "baseline": "a80418a23c"
 }

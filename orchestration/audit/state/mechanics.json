@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
  "last_pass_at": "2026-12-06T00:47:00Z",
  "pass": 126,
  "result": "quiet",
  "note": "Gate (6 files): d3a6d1874 Shadowmeld-not-stealth verified against 71309 SpellShapeshift; b02ddefd1 set-bonus switches tooling only. No new Blizzard post; Dec 7 wave still pending for -4.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T01:07:17Z",
+ "checked_at": "2026-12-06T06:54:27Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

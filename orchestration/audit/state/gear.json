@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T12:00:00Z",
- "pass": 96,
+ "last_pass_at": "2026-12-06T14:00:00Z",
+ "pass": 97,
  "result": "findings",
- "note": "Pass 96: master d7ac19d. Check: only known <2 DPS close calls and tank/healer flags. Finding gear-20261206-1: 8 lists predate the Dec 4/5 class tuning.",
+ "note": "Pass 97: master fec6eefa. Enhancement re-rank clean (list 1060.9, request 1055.4, set equals list). New gear-20261206-2: Subtlety request Undead Horde wears NightElf list with Alliance-only 19100.",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T01:07:17Z"
+ "checked_at": "2026-12-06T06:54:27Z"
 }

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T00:46:25Z",
- "pass": 129,
- "result": "findings",
- "note": "Rogue poison hand swap in presets.ts not in mksettings (finding -20261206-1).",
+ "last_pass_at": "2026-12-06T02:00:00Z",
+ "pass": 130,
+ "result": "quiet",
+ "note": "Enh Phase 0 enchant/weapon swaps and rogue Subtlety race change checked; open findings unchanged.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T01:07:17Z"
+ "checked_at": "2026-12-06T06:54:27Z"
 }

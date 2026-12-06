@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
  "last_pass_at": "2026-12-06T00:48:25Z",
  "pass": 47,
@@ -8,5 +8,5 @@
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
  "note": "Pass 47, master d7ac19d25. Paladin Balanced on Seal of Fury (f370c4102, user ruling): 4490.5 -> 4475.0 at w 1, still first at Balanced; bear Max threat Lacerate-line removal leaves rows identical. -20261205-2 resolved. Baseline: paladin Balanced rows at 1,000 iterations seed 1. tankbench needs -tags with_db.",
- "checked_at": "2026-12-06T01:07:17Z"
+ "checked_at": "2026-12-06T06:54:27Z"
 }

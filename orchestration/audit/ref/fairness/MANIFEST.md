@@ -2,8 +2,8 @@
 
 | File | What it is |
 |---|---|
-| `sweep_baseline.log` | `tools/audit/fairness/sweep.py` output on master d7ac19d25 (2026-12-06, pass 77): every base report request at every race with its req/races/ override, 5000 iterations, seed 1. The next pass compares against it. |
-| `table_baseline.md` | `table.py` output built from that log: the cross-spec ranking. |
+| `sweep_baseline.log` | `tools/audit/fairness/sweep.py` output on master fec6eefac (2026-12-06, pass 78): every base report request at every race with its req/races/ override, 5000 iterations, seed 1 (the four Enhancement requests and Subtlety re-swept at fec6eefac; the rest carried from d7ac19d25, since no sim code or other request changed in between). The next pass compares against it. |
+| `table_baseline.md` | `table.py` output built from that log: the cross-spec ranking (pass 78: "Report's published" taken from ui/dps_report/data/builds.json for the seven builds whose metas lag it, results-20261206-1). |
 | `fairness_report.md` | The full fairness report: section 1 is the current table, with every earlier table kept in `<details>` blocks. It also holds the sensitivities (§3), the asymmetries (§4), the stat-mix work (§7) and the history (§6). |
 
 `gear_targets_v3.json` is not copied, because it is identical to `orchestration/tools/gear_targets_v3.json`, which `audit1b.py` reads directly.

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T01:10:00Z",
- "pass": 96,
- "result": "quiet",
- "note": "001cdfc3c..d7ac19d25: Shadowmeld no longer stealth (Shadowmeld lines dropped from feral/rogue APLs, feral -10 as expected); set-bonus plumbing; Prot Balanced seal (tank). No new findings; 20261205-2 withdrawn (Thistle Tea 20 now +0.07).",
+ "last_pass_at": "2026-12-06T06:51:00Z",
+ "pass": 97,
+ "result": "findings",
+ "note": "d7ac19d25..fec6eefac: Enhancement Phase 0 re-rank (gear/talents), Subtlety -> Undead; no APL or sim change. New: rotations-20261206-1 (six reqs keep Shadowmeld lines removed from APLs; low).",
  "client_build": "1.60.1.71309",
  "baseline": "baseline_d7ac19d_3000it_seed424242.tsv",
- "checked_at": "2026-12-06T01:07:17Z"
+ "checked_at": "2026-12-06T06:54:27Z"
 }

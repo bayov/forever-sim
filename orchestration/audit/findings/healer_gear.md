@@ -7,6 +7,7 @@
 - affects: druid_restoration (ui/restoration_druid/gear_sets/level60_phase0_druid_restoration.gear.json, tools/healbench/req/druid_restoration.json and _raid.json, bis json)
 - found: 2026-11-27, master 5ab589d85
 - evidence: python3 tools/audit/gear/phase0_check.py: "druid_restoration neck: Medallion of the Dawn (22659) is out: Quest: Epic Armaments of Battle - Friend of the Dawn, not in Forever (user, Nov 26)". The list (126.55, made 2026-11-26 on 11d2cc9c9b1b) was ranked before 6bd2d60a2 removed these rewards from the Holy paladin and Resto shaman sets; the druid set was not redone.
+- new evidence (2026-12-06, master fec6eefac0): still open after the 12-04 re-rank (list score now 151.7); 22659 is in the gear set and both requests (grep -c 22659).
 - proposed fix: re-rank the neck without 22659 (as done for paladin and shaman), copy the set into the two requests, refresh the score.
 - needs: worker fix
 

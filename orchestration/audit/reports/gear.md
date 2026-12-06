@@ -1,5 +1,12 @@
-# Gear pass 96 (master d7ac19d)
+# Gear pass 97 (master fec6eefac)
 
-- phase0_check: no DPS pick, faction or gear-set breaks. Close calls under 2 DPS: Destruction, Enhancement, Hunter BM, Ret. Other flags are tank/healer builds.
-- Changed: Seal Fate Swords list re-ran Dec 5 (998.3 DPS, report 983.6); Seal Fate Daggers swapped trinket order only; Felstriker and Alcor's Sunrazor content entries got gold lines.
-- List dps vs shared run: within 2% for Elemental, Ret, Balance, Feral, BM, SV, Mage x4, Smite, Warlock x3, Warrior x3, Seal Fate x2. Off by 4 to 26% for Rogue Assassination, Subtlety, Combat x2, Hunter MM, Lone Wolf, Enhancement, Shadow: finding gear-20261206-1 (lists predate the Dec 4/5 class tuning).
+Changed: Enhancement re-rank (list, effects, gear set, 4 requests, specs talents string), Subtlety request (Undead).
+
+| Build | List dps | Request 180s | Notes |
+|---|---|---|---|
+| Enhancement (Orc Horde) | 1060.94 (sim 46fa3f1f) | 1055.4 | set equals list; neck Lady Maye's 1.02 above pick, a known close call (<2); new picks Blackrock Slicer, Totem of the Maelstrom, Heart of Wyrmthalak (owned) |
+| Imp GW / Water Shield / Mana Tide | n/a | 1043.9 / 992.3 / 946.4 | wear the re-ranked set, no equipment flag |
+| Subtlety | 803.7 (NightElf Alliance, stale) | 1023.2 (Undead) | finding gear-20261206-2 |
+
+phase0_check.py: 37 flags, all tank/healer builds or known DPS close calls (<2 DPS), plus the Subtlety race mismatch it does not see.
+No new standards commits. Open: gear-20261206-1 (rogue, MM, Lone Wolf, Shadow lists stale).

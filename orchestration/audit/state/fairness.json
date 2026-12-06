@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "d7ac19d259a304529afbd74afe883387f9fd5bf5"
+  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
  },
- "last_pass_at": "2026-12-06T01:06:27Z",
- "pass": 77,
- "result": "findings",
- "baseline": "d7ac19d259a304529afbd74afe883387f9fd5bf5",
+ "last_pass_at": "2026-12-06T06:54:14Z",
+ "pass": 78,
+ "result": "quiet",
+ "baseline": "fec6eefac00493f09ba3414514b00f452a1ba564",
  "client_build": "1.60.1.71309",
- "baseline_note": "d7ac19d25: full 5k race sweep after the Shadowmeld fix (d3a6d1874); feral and Subtlety not re-simmed",
- "note": "Master d7ac19d25: full 5k sweep. Only Shadowmeld (d3a6d1874) moved report builds: Feral -10.3, Feral FF -11.0, Subtlety -12.8 vs published, not re-simmed (fairness-20261206-1); Enhancement now 1st, Subtlety 4th; Subtlety Undead +9.2 over Night Elf, Feral stays Night Elf. Set-bonus forcing (b02ddefd1) is opt-in, moves nothing; SF weapons back (defc9b47b) already published.",
- "checked_at": "2026-12-06T01:07:17Z"
+ "baseline_note": "fec6eefac: Enhancement x4 and Subtlety re-swept at 5k; all other rows carried from the d7ac19d25 sweep (no sim or other request change)",
+ "note": "Master fec6eefac: no new findings. Enhancement re-rank/talents (+6.7 to +17.6) and Subtlety Undead published in caf43ea5b; all 68 builds within 1.1 of builds.json; 7 metas published.dps lag builds.json (results-20261206-1). Enhancement leads Feral by 19.7; report race is best for Enhancement and Subtlety.",
+ "checked_at": "2026-12-06T06:54:27Z"
 }
