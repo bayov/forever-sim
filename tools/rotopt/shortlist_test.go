@@ -175,11 +175,17 @@ func TestRecall(t *testing.T) {
 	r1.Slot, r2.Slot = "finger2", "finger2"
 	st.rows[f1], st.rows[f2] = []*slRow{r1, r2}, []*slRow{r1, r2}
 	st.kept[f2] = []*slRow{r1}
-	entries := []bisEntry{
-		{ID: 1, BiS: true}, {ID: 2, Loss: -1}, {ID: 3, Loss: 4}, {ID: 99, Loss: 5},
-		{ID: 10, BiS: true}, {ID: 11, BiS: true},
+	e := func(id int32, bis bool, loss float64, avail string) listEntry {
+		return listEntry{bisEntry: bisEntry{ID: id, BiS: bis, Loss: loss}, Avail: avail}
 	}
-	slots := []string{"head", "head", "head", "head", "finger", "finger"}
+	// Item 3 beats its pick only by noise and item 4 is out of reach: neither counts above a pick.
+	*gearShortlistNoise = 0.5
+	defer func() { *gearShortlistNoise = 0 }()
+	entries := []listEntry{
+		e(1, true, 0, ""), e(2, false, -1, ""), e(3, false, -0.3, ""), e(99, false, 5, ""),
+		e(10, true, 0, ""), e(11, true, 0, ""), e(4, false, -3, "infeasible"),
+	}
+	slots := []string{"head", "head", "head", "head", "finger", "finger", "head"}
 	got := st.recall(entries, slots, []int32{3, 12345})
 	want := map[string][2]int{"picks": {3, 2}, "above a pick": {1, 1}, "listed": {5, 3}, "required": {1, 0}}
 	for _, k := range got {

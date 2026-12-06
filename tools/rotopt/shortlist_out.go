@@ -214,13 +214,13 @@ type slRecall struct {
 	WithoutCurrent int      `json:"withoutCurrent"`
 	NeedN          int      `json:"needN"`
 	NeedNItem      string   `json:"needNItem,omitempty"`
-	NotPool []string `json:"notInPool,omitempty"`
-	Missed  []string `json:"missed,omitempty"`
+	NotPool        []string `json:"notInPool,omitempty"`
+	Missed         []string `json:"missed,omitempty"`
 }
 
 // recall checks the shortlist against the current list's picks, its entries above a pick (the
 // open items the gear auditor flags), every entry, and the required items.
-func (st *shortlistState) recall(entries []bisEntry, slots []string, require []int32) []slRecall {
+func (st *shortlistState) recall(entries []listEntry, slots []string, require []int32) []slRecall {
 	where := func(list string) []int {
 		var out []int
 		for slot := range st.rows {
@@ -293,7 +293,7 @@ func (st *shortlistState) recall(entries []bisEntry, slots []string, require []i
 			continue
 		}
 		seen[key] = true
-		if e.Loss < 0 && !e.BiS {
+		if e.Loss < -*gearShortlistNoise && !e.BiS && e.Avail != "infeasible" && e.Avail != "out" {
 			count(kinds[1], slotsOf, e.ID, e.Name)
 		}
 		count(kinds[2], slotsOf, e.ID, e.Name)

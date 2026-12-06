@@ -541,7 +541,7 @@ fi
 # weapons, set bonuses), plus the guide items (tools/rotopt/bis_guides.json), the current picks,
 # the items with an effect the score can't value and the other pieces of a valued set. The full
 # sims then pick from it as before. The measured values are cached in .cache/rotopt_shortlist,
-# keyed by the rotopt binary and the spec's settings. The table of scores goes next to the list
+# keyed by the sim's sources and the spec's settings. The table of scores goes next to the list
 # (<list>.shortlist.md and .json). OLD_SCREEN=1 runs the old screen of the whole pool (and the
 # tanks' and healers' EP trim) instead.
 #
@@ -596,10 +596,23 @@ if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
 			"$tmp/enh.json" >"$tmp/ref.json"
 		ref="$tmp/ref.json"
 	fi
+	# N: 20, 45 for healers, whose scores sit near the noise (their effects are mostly 0 and
+	# the totals of a slot's top 40 lie within a point of each other).
 	sl_n="${SHORTLIST_N:-$(field "$spec" shortlistN)}"
+	if [ -z "$sl_n" ] && [ "$bench" = heal ]; then
+		sl_n=45
+	fi
 	sl_iters=1000
+	# The check's "above a pick" counts an entry only past the gear auditor's noise: 1 DPS, or
+	# 0.5% (tanks) and 1.5% (healers) of the table's scoreRef.
+	sl_noise=1
 	if [ -n "$bench" ]; then
 		sl_iters=500
+		pct=0.5
+		if [ "$bench" = heal ]; then
+			pct=1.5
+		fi
+		sl_noise="$(jq -n --argjson p "$pct" --argjson r "$(field "$spec" scoreRef)" '$p * $r / 100')"
 	fi
 	sl_out="${SHORTLIST_OUT:-${out%.bis.json}.shortlist}"
 	if [ -n "$SHORTLIST_CHECK" ]; then
@@ -610,7 +623,7 @@ if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
 		-gear-shortlist-guides tools/rotopt/bis_guides.json -gear-shortlist-spec $spec -gear-shortlist-current $from
 		-gear-shortlist-out $sl_out"
 	if [ -n "$SHORTLIST_CHECK" ]; then
-		shortlist="$shortlist -gear-shortlist-check -gear-shortlist-require ${REQUIRE:-none}"
+		shortlist="$shortlist -gear-shortlist-check -gear-shortlist-require ${REQUIRE:-none} -gear-shortlist-noise $sl_noise"
 	fi
 fi
 # The conditional and cooldown ranks need the uses valued on their own (USE_DUR), and a boss file

@@ -72,6 +72,7 @@ var (
 	gearShortlistCheck    = flag.Bool("gear-shortlist-check", false, "with -gear-shortlist: build the shortlist, report how much of -gear-shortlist-current (its picks, the entries above a pick, every entry) and -gear-shortlist-require it holds, and stop")
 	gearShortlistRequire  = flag.String("gear-shortlist-require", "", "with -gear-shortlist-check: more item ids that must be on the shortlist (the gear auditor's open items), comma separated")
 	gearShortlistCapSets  = flag.Bool("gear-shortlist-cap-sets", true, "with -gear-shortlist: each search round also tries whole sets aimed at each side of each cap")
+	gearShortlistNoise    = flag.Float64("gear-shortlist-noise", 0, "with -gear-shortlist-check: an entry counts as above a pick only if it beats the pick by more than this (the gear auditor's noise threshold, in the search's unit)")
 )
 
 // statCap is a threshold that changes a stat's worth: hit's 8% (melee and ranged) or 16%
@@ -1099,8 +1100,15 @@ func (s *searcher) measureSets(pool [][]gearOption, ref []*proto.ItemSpec, bonus
 	return out, nil
 }
 
+// listEntry is a BiS list entry with its availability ("infeasible", "out", ...), which the
+// gear auditor reads to leave an entry out of its open items.
+type listEntry struct {
+	bisEntry
+	Avail string `json:"avail"`
+}
+
 // readListEntries reads a BiS list's entries, every slot's, and its slot names.
-func readListEntries(path string) ([]bisEntry, []string, error) {
+func readListEntries(path string) ([]listEntry, []string, error) {
 	if path == "" {
 		return nil, nil, nil
 	}
@@ -1111,12 +1119,12 @@ func readListEntries(path string) ([]bisEntry, []string, error) {
 		return nil, nil, err
 	}
 	var list struct {
-		Slots map[string][]bisEntry `json:"slots"`
+		Slots map[string][]listEntry `json:"slots"`
 	}
 	if err := json.Unmarshal(data, &list); err != nil {
 		return nil, nil, fmt.Errorf("%s: %w", path, err)
 	}
-	var entries []bisEntry
+	var entries []listEntry
 	var slots []string
 	for _, name := range bisSlotOrder {
 		for _, e := range list.Slots[name] {
