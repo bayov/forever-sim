@@ -534,7 +534,7 @@ if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
 	# request when there's no list yet.
 	ref="$req"
 	if [ -f "$from" ]; then
-		jq --slurpfile list "$from" --arg nopick "$nopick,$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+		jq --slurpfile list "$from" --arg gone "$exclude" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 			"$tmp/enh.json" >"$tmp/ref.json"
 		ref="$tmp/ref.json"
 	fi
