@@ -315,10 +315,10 @@ var (
 	// Client 70338, wowhead and ForeverChanges all had rank 4 (14325, 71; Classic 110) below
 	// rank 3 (14324, 98). The 2026-10-21 server hotfix gave rank 4 143, over 26 / 59 / 98 below it.
 	// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 4 (hotfix post t/2403040/19): 90 at max
-	// rank (was 143), lower ranks reduced proportionately, so x90/143 rounded: 16 / 37 / 62 / 90
-	// (ForeverHuntersMarkRank4). The ranks keep their order, so the top learned rank is cast.
+	// rank (was 143), lower ranks reduced proportionately: hotfix push 114597 gives 15 / 35 / 60 / 90
+	// (1130, 14323, 14324, 14325; ForeverHuntersMarkRank4). The ranks keep their order, so the top learned rank is cast.
 	foreverHuntersMarkLevel = [...]int{0, 6, 22, 40, 58}
-	foreverHuntersMark      = [...]float64{0, 16, 37, 62, ForeverHuntersMarkRank4}
+	foreverHuntersMark      = [...]float64{0, 15, 35, 60, ForeverHuntersMarkRank4}
 )
 
 type StormstrikeConfig struct {
@@ -1276,7 +1276,7 @@ const HuntersMarkAuraTag = "HuntersMark"
 
 // ForeverHuntersMarkRank4 is Hunter's Mark rank 4's ranged attack power under Forever: 90 since
 // Blizzard 2026-12-04 class tuning (t/2438971), live Dec 4 ("90 Ranged Attack Power at max rank (was
-// 143)"; client 71309 doesn't bake it). It retires the 2026-10-23 ruling that took the 2026-10-21
+// 143)"; client 71309 doesn't bake it, hotfix push 114597 does). It retires the 2026-10-23 ruling that took the 2026-10-21
 // server hotfix's 143 (before it the sim had 140 by report assumption hunter_tsa_hm_rank, and client
 // 70532 still read 71).
 const ForeverHuntersMarkRank4 = 90

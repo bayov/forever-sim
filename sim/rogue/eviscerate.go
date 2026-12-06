@@ -29,10 +29,14 @@ func (rogue *Rogue) registerEviscerate() {
 	// in-game tests put it (eviscerate.go, "Estimated from in-game tests"; the user's ruling of
 	// 2026-10-30, to verify in game, notes.md Rogue).
 	apPerComboPoint := core.TernaryFloat64(rogue.Env.IsForever(), 0.04, 0.03)
-	// Dec 7: Eviscerate damage +11% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7), on
-	// the base damage, flat and attack power parts both (class_tuning_1207.go). Coup de Grace and
-	// Aggression multiply on top of it.
-	hotfixMultiplier := rogue.hotfix1207(hotfix1207EviscerateBase)
+	// Dec 7: Eviscerate damage +11% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) is the
+	// client's base and per point values of server hotfix push 114623 (class_tuning_1207.go); the
+	// attack power part stays. Coup de Grace and Aggression multiply on top of it.
+	if rogue.Env.IsForever() {
+		client := rankAt(rogue.Level, foreverEviscerate1207)
+		flatDamage, damageVariance = client.roll()
+		comboDamageBonus = client.perPoint
+	}
 	core.RegisterSpellRanks(11300, 31016)
 
 	rogue.Eviscerate = rogue.RegisterSpell(core.SpellConfig{
@@ -78,7 +82,7 @@ func (rogue *Rogue) registerEviscerate() {
 			flatBaseDamage := flatDamage + comboDamageBonus*float64(comboPoints)
 
 			baseDamage := (sim.Roll(flatBaseDamage, flatBaseDamage+damageVariance) +
-				apPerComboPoint*float64(comboPoints)*spell.MeleeAttackPower(target)) * hotfixMultiplier
+				apPerComboPoint*float64(comboPoints)*spell.MeleeAttackPower(target))
 
 			result := spell.CalcDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialHitAndCrit)
 

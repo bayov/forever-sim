@@ -191,9 +191,10 @@ func TestLowerHealRanks(t *testing.T) {
 	}
 }
 
-// TestHolyShockRanks: Holy Shock 1 to 3 cost 160, 225 and 275 mana; ranks 2 and 3 heal 150.1 to 161.9
-// and 221.3 to 238.7 at 60 before Forever's Dec 7 20% (TestHolyShockHealDec7), with 0.85 and all of
-// the 0.429 coefficient (rank 2 learned at 40).
+// TestHolyShockRanks: Holy Shock 1 to 3 cost 160, 225 and 275 mana; ranks 1 to 3 heal 131.8 to 142.2,
+// 179.9 to 194.1 and 265.5 to 286.5 at 60 on the Dec 7 base points (hotfix push 114623: 137, 187 and
+// 276, was 114, 156 and 230, so 109.7 to 118.3, 150.1 to 161.9 and 221.3 to 238.7), with 0.35, 0.85
+// and all of the 0.429 coefficient (rank 2 learned at 40).
 func TestHolyShockRanks(t *testing.T) {
 	for _, c := range []struct {
 		cast, heal int32
@@ -201,9 +202,9 @@ func TestHolyShockRanks(t *testing.T) {
 		low, high  float64
 		coef       float64
 	}{
-		{1311606, 1311605, 160, 109.7, 118.3, 0.429 * 0.35},
-		{20473, 25914, 225, 150.1, 161.9, 0.429 * 0.85},
-		{20929, 25913, 275, 221.3, 238.7, 0.429},
+		{1311606, 1311605, 160, 137 * (1 - 0.07547169924/2), 137 * (1 + 0.07547169924/2), 0.429 * 0.35},
+		{20473, 25914, 225, 187 * (1 - 0.07547169924/2), 187 * (1 + 0.07547169924/2), 0.429 * 0.85},
+		{20929, 25913, 275, 276 * (1 - 0.07586207241/2), 276 * (1 + 0.07586207241/2), 0.429},
 	} {
 		sim, pal, units := newHolySim(t, holyOpts{talents: talentHolyShock})
 		noCrit(sim, pal, 0)
@@ -211,7 +212,7 @@ func TestHolyShockRanks(t *testing.T) {
 		hs, heal := spell(t, pal, c.cast), spell(t, pal, c.heal)
 		// The game rolls the base heal in whole points (core.Simulation.Roll), so its ends round, and
 		// the healing power goes on top.
-		low, high := math.Round(c.low*paladin.HolyShockHealBaseMultiplier), math.Round(c.high*paladin.HolyShockHealBaseMultiplier)
+		low, high := math.Round(c.low), math.Round(c.high)
 		checkSpan(t, heal.ActionID.String(), sim, hs, heal, units[1], low, high, 0.06)
 		noHealingPower(sim, pal, 500)
 		checkSpan(t, heal.ActionID.String()+" at 500 healing", sim, hs, heal, units[1], low+c.coef*500, high+c.coef*500, 0.06)
@@ -517,7 +518,7 @@ func TestDivineFavorShockDamageAndVigil(t *testing.T) {
 }
 
 // TestOathDownranked: the Oath's bonus on a rank Forever's downranking cuts keeps the rank's share of
-// it: Holy Light 6 (learned 38) 75% of 600, Flash of Light 3 (learned 34) 55% of 172.5; Holy Light 8
+// it: Holy Light 6 (learned 38) 75% of 600, Flash of Light 3 (learned 34) 55% of 175; Holy Light 8
 // (learned 54) all 600 (the Dec 7 values, TestOathOfLight).
 func TestOathDownranked(t *testing.T) {
 	sim, pal, units := newHolySim(t, holyOpts{talents: talentOath, n: 3})
@@ -526,7 +527,7 @@ func TestOathDownranked(t *testing.T) {
 	for _, c := range []struct {
 		id    int32
 		bonus float64
-	}{{3472, 450}, {19940, 94.875}, {10329, 600}} {
+	}{{3472, 450}, {19940, 96.25}, {10329, 600}} {
 		s := spell(t, pal, c.id)
 		_, _, on := span(sim, s, s, units[1], 3000)
 		_, _, off := span(sim, s, s, units[2], 3000)

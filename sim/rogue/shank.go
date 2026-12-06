@@ -92,18 +92,18 @@ func (rogue *Rogue) registerShank() {
 }
 
 // Boot Knife, Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "now also decreases the cost of
-// your next Finishing Move by 10 Energy when it triggers". Modelled as a buff with one charge that
-// takes 10 off every finisher's cost (Eviscerate, Rupture, Slice and Dice, Expose Armor, Death Mark)
-// until the next finisher is cast. It is flat and adds to the other flat cuts (Poised, Flawless
-// Execution, the Grimstitch bonuses); Poised spends on the same cast. Assumed (notes.md, Rogue, Need
-// to Verify): it lasts until used, and a second trigger before a finisher only refreshes it (10, not
-// 20).
+// your next Finishing Move by 10 Energy when it triggers". Server hotfix push 114623 gives 1329286 a
+// third effect that casts 1329285: SPELLMOD_COST -10 on the finishers' class mask (Eviscerate, Rupture,
+// Slice and Dice, Expose Armor, Kidney Shot, Death Mark; the sim has no Kidney Shot), one charge, 10 sec
+// (DurationIndex 1), not cumulative, so a second trigger before a finisher only refreshes it (10, not
+// 20). It is flat and adds to the other flat cuts (Poised, Flawless Execution, the Grimstitch
+// bonuses); Poised spends on the same cast.
 func (rogue *Rogue) registerBootKnifeAura() {
 	var finishers []*core.Spell
 	rogue.BootKnifeAura = rogue.RegisterAura(core.Aura{
 		Label:    "Boot Knife",
 		ActionID: core.ActionID{SpellID: 1329285},
-		Duration: core.NeverExpires,
+		Duration: time.Second * 10,
 		OnInit: func(aura *core.Aura, sim *core.Simulation) {
 			for _, spell := range rogue.Finishers {
 				if spell != nil && spell.Cost != nil {

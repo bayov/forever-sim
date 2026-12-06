@@ -451,7 +451,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 
 ### `hunter_tsa_hm_rank`: Trueshot Aura's top rank at level 60 (Hunter's Mark settled 2026-10-25; one value since 2026-10-28)
 
-- **Changed 2026-12-05 (Blizzard 2026-12-04 class tuning, t/2438971, live Dec 4):** Trueshot Aura 90 at max rank (was 100) and Hunter's Mark 90 (was 143), lower ranks in proportion: 18 / 32 / 45 / 68 / 90 and 16 / 37 / 62 / 90 (`sim/core/buffs.go`, `sim/core/debuffs.go`). This retires the 2026-10-23 ruling on 143 and the 2026-11-03 values below; the report text in `tools/dps_report/assumptions_def.py` still says 100 and 143 until the re-sim (step 2).
+- **Changed 2026-12-05 (Blizzard 2026-12-04 class tuning, t/2438971, live Dec 4):** Trueshot Aura 90 at max rank (was 100) and Hunter's Mark 90 (was 143), lower ranks in proportion: 15 / 30 / 45 / 65 / 90 and 15 / 35 / 60 / 90 (hotfix push 114597's rows, checked 2026-12-06; `sim/core/buffs.go`, `sim/core/debuffs.go`). This retires the 2026-10-23 ruling on 143 and the 2026-11-03 values below; the report text in `tools/dps_report/assumptions_def.py` still says 100 and 143 until the re-sim (step 2).
 
 - **Round 70753 (2026-11-03):** the launch realms' hotfix 113534 of 2026-11-03 carries the November 2 notes' hunter lines: Trueshot Aura 20 / 35 / 50 / 75 / 100 and Aspect of the Hawk rank 6 110 (client 70753 still 15 / 22 / 30 / 40 / 50 and 55). The sim gives rank 5 100 (`foreverTrueshotAuraRAP`, sim/core/buffs.go), and the row's one value is **Rank 5 at 100**.
 
