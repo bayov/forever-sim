@@ -148,6 +148,10 @@ Enrage and Frenzied Regeneration tick were found by them).
 - **Items**: the three idols and the armor trinket.
 - `TestForeverBear` runs the bench's bear: the sheet, its rotation's casts, its own Roar, a tank score.
 
+**Talents (2026-12-06, standards 26):** every preset takes `-5023033212310212551-055`. Feral Charge 1 and Feral Instinct 3 are
+must-take (user ruling), with Feral Swiftness 2; Brutal Impact gave up its points. Talent searches run with
+`-require feralSwiftness,feralCharge,feralInstinct`. The searches below ran before this ruling.
+
 ## Rotation (`tools/rotopt/druid_tank.go`)
 
 The knobs are what a bear decides: Demoralizing Roar's refresh, Primal Bite on cooldown, Lacerate (kept at 5,

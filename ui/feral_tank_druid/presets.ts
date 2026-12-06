@@ -111,17 +111,12 @@ export const DefaultAPL = APLBalanced;
 // Ferocity, Feral Swiftness, Thick Hide, Shredding Attacks (Lacerate 12 Rage), Savage Fury, Sharpened
 // Claws, Predatory Strikes, Lacerate, Blood Frenzy, Leader of the Pack, Natural Instinct, Rend and Tear,
 // Natural Reaction and Primal Bite, with Heart of the Wild and Naturalist in Restoration. Furor scores
-// nothing now (a hair under, at every weight), so its 2 points went to Brutal Impact (Bash, which the
-// scoring fights don't use); Feral Instinct's 2 are Swipe's, for packs.
-export const TalentsBear = PresetUtils.makePresetTalents('Bear', SavedTalents.create({ talentsString: '-5022233202310212551-055' }));
-// Max survival (Windfury re-tune, 2026-11-12): Swipe is its filler at 80 Rage, so Feral Instinct takes Brutal
-// Impact's second point (+2.4 at 10,000 on two seeds).
-export const TalentsBearMaxSurvival = PresetUtils.makePresetTalents(
-	'Bear (Max survival)',
-	SavedTalents.create({ talentsString: '-5023133202310212551-055' }),
-);
+// nothing now (a hair under, at every weight). Must-take (user ruling 2026-12-06, standards 26): Feral Charge 1 and
+// Feral Instinct 3, paid for with Brutal Impact (Bash, which the scoring fights don't use). Every weight takes
+// this build, Max survival too (it had Feral Instinct 3 already, for its Swipe filler).
+export const TalentsBear = PresetUtils.makePresetTalents('Bear', SavedTalents.create({ talentsString: '-5023033212310212551-055' }));
 
-export const TalentPresets = [TalentsBear, TalentsBearMaxSurvival];
+export const TalentPresets = [TalentsBear];
 
 export const DefaultTalents = TalentsBear;
 
@@ -324,7 +319,7 @@ export const PresetBuildBalanced = PresetUtils.makePresetBuild('Balanced', {
 export const PresetBuildMaxSurvival = PresetUtils.makePresetBuild('Max survival', {
 	tooltip: "Scored with survival weighed at 3 (docs/tank_sim.md). Balanced's gear with Greater Agility on the gloves, Feral Instinct 3 and Brutal Impact 1 (Swipe is its filler at 80 Rage), Dirge's chops for the Dumpling, the Greater Stoneshield Potion on cooldown, the Flask of the Titans.",
 	gear: GearLevel60Phase1SyntheticMaxSurvival,
-	talents: TalentsBearMaxSurvival,
+	talents: TalentsBear,
 	rotation: APLMaxSurvival,
 	encounter: EncounterLevel60TankMaxSurvival,
 	race: Race.RaceTauren,
