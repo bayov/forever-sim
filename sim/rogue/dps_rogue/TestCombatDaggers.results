@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestCombatDaggers-Phase5-StatWeights-Default"
  value: {
-  weights: 0.25046
-  weights: 0.43211
+  weights: 0.27584
+  weights: 0.47472
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.22769
-  weights: 4.7056
-  weights: 4.90041
+  weights: 0.25076
+  weights: 5.27709
+  weights: 5.34318
   weights: 0
   weights: 0
   weights: 0
@@ -99,141 +99,141 @@ stat_weights_results: {
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-BloodfangArmor"
  value: {
-  dps: 551.87867
-  tps: 391.83364
+  dps: 596.54717
+  tps: 423.55106
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-BonescytheArmor"
  value: {
-  dps: 617.8865
-  tps: 429.7887
+  dps: 670.958
+  tps: 467.47091
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Champion'sGuard"
  value: {
-  dps: 497.241
-  tps: 353.04128
+  dps: 538.843
+  tps: 382.57807
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Champion'sVestments"
  value: {
-  dps: 456.88667
-  tps: 324.38718
+  dps: 494.67383
+  tps: 351.21641
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Champion'sVestments-522"
  value: {
-  dps: 458.6025
-  tps: 325.59881
+  dps: 496.9715
+  tps: 352.84275
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-CombatSwordsSynthetic(Phase1)"
  value: {
-  dps: 533.9805
-  tps: 379.11743
+  dps: 579.2775
+  tps: 411.27906
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-DaggersSynthetic(Phase1)"
  value: {
-  dps: 534.38283
-  tps: 379.40903
+  dps: 579.71533
+  tps: 411.59522
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-DarkmantleArmor"
  value: {
-  dps: 520.03433
-  tps: 369.21932
+  dps: 562.8885
+  tps: 399.64567
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-DarkmantleArmor-1676"
  value: {
-  dps: 522.0805
-  tps: 370.67849
+  dps: 564.82683
+  tps: 401.02449
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Deathdealer'sEmbrace"
  value: {
-  dps: 552.147
-  tps: 392.01456
+  dps: 598.88933
+  tps: 425.20258
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-EmblemsofVeiledShadows"
  value: {
-  dps: 526.14567
-  tps: 373.55305
+  dps: 569.19433
+  tps: 404.12206
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-FieldMarshal'sVestments"
  value: {
-  dps: 472.86783
-  tps: 335.73113
+  dps: 512.71317
+  tps: 364.02915
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-GrimstitchArmor"
  value: {
-  dps: 418.1215
-  tps: 296.86545
+  dps: 452.00283
+  tps: 320.91889
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-LieutenantCommander'sGuard"
  value: {
-  dps: 497.241
-  tps: 353.04128
+  dps: 538.843
+  tps: 382.57807
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-LieutenantCommander'sVestments"
  value: {
-  dps: 458.6025
-  tps: 325.59881
+  dps: 496.9715
+  tps: 352.84275
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Madcap'sOutfit"
  value: {
-  dps: 527.93233
-  tps: 374.82733
+  dps: 569.94783
+  tps: 404.65926
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-NightslayerArmor"
  value: {
-  dps: 520.7395
-  tps: 369.72607
+  dps: 564.48317
+  tps: 400.78208
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-RogueSyntheticOn-UseTrinket(Phase1)-994202"
  value: {
-  dps: 538.41817
-  tps: 382.27112
+  dps: 582.6915
+  tps: 413.70225
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-AllItems-Warlord'sVestments"
  value: {
-  dps: 472.86783
-  tps: 335.73113
+  dps: 512.71317
+  tps: 364.02915
  }
 }
 dps_results: {
  key: "TestCombatDaggers-Phase5-Average-Default"
  value: {
-  dps: 522.39156
-  tps: 370.89777
+  dps: 565.10831
+  tps: 401.22686
  }
 }
 dps_results: {
@@ -323,7 +323,7 @@ dps_results: {
 dps_results: {
  key: "TestCombatDaggers-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 215.01567
-  tps: 152.65612
+  dps: 240.7705
+  tps: 170.94286
  }
 }

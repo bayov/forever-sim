@@ -3,6 +3,9 @@ package rogue
 import (
 	"math"
 	"testing"
+
+	"github.com/wowsims/classic/sim/core"
+	"github.com/wowsims/classic/sim/core/proto"
 )
 
 // The Dec 7 values are the client's rows of 1.60.1.71309 with server hotfix push 114623 laid over
@@ -38,4 +41,25 @@ func TestClassTuning1207ClientValues(t *testing.T) {
 	near("Rupture rank 6, 5 point tick", rupture.base+5*rupture.perPoint, 68.9)
 	rupture = rankAt(52, foreverRuptureTick1207) // 11274: 26 + 4.89 a point
 	near("Rupture rank 5, 1 point tick", rupture.base+rupture.perPoint, 30.89)
+}
+
+// Dual Wield Specialization under Forever since Dec 7: curve 128136 of hotfix push 114623, 50/100%
+// (25/50% in client 71309). Classic keeps 10% a rank.
+func TestDualWieldSpecialization1207(t *testing.T) {
+	for _, c := range []struct {
+		ruleset proto.Ruleset
+		points  int32
+		want    float64
+	}{
+		{proto.Ruleset_RulesetForever, 1, 1.5},
+		{proto.Ruleset_RulesetForever, 2, 2.0},
+		{proto.Ruleset_RulesetForever, 0, 1.0},
+		{proto.Ruleset_RulesetClassic, 2, 1.2},
+	} {
+		rogue := &Rogue{Talents: &proto.RogueTalents{DualWieldSpecialization: c.points}}
+		rogue.Env = &core.Environment{Ruleset: c.ruleset}
+		if got := rogue.dwsMultiplier(); math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("%v at %d points: %v, want %v", c.ruleset, c.points, got, c.want)
+		}
+	}
 }

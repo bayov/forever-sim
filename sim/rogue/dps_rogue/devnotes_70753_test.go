@@ -366,7 +366,7 @@ func TestForeverBloodSplatter(t *testing.T) {
 	}
 }
 
-// The re-ranked talents: Lethality 10% a rank, Dual Wield Specialization 25%, Opportunity 4%,
+// The re-ranked talents: Lethality 10% a rank, Dual Wield Specialization 50% (25% until hotfix push 114623, Dec 7), Opportunity 4%,
 // Relentless Strikes 4% a combo point a rank.
 func TestForeverReRankedTalents(t *testing.T) {
 	// Malice 5, Lethality 2; Precision 3, Dual Wield Specialization 2; Opportunity 5.
@@ -374,8 +374,8 @@ func TestForeverReRankedTalents(t *testing.T) {
 	if got := rogue.SinisterStrike.CritDamageBonus; math.Abs(got-1.2) > 1e-9 {
 		t.Errorf("Lethality 2/2 gives a crit damage bonus of x%.2f, want x1.20", got)
 	}
-	if got := rogue.AutoAttacks.OHConfig().DamageMultiplier; math.Abs(got-1.5) > 1e-9 {
-		t.Errorf("Dual Wield Specialization 2/2 makes the off hand x%.2f, want x1.5", got)
+	if got := rogue.AutoAttacks.OHConfig().DamageMultiplier; math.Abs(got-2.0) > 1e-9 {
+		t.Errorf("Dual Wield Specialization 2/2 makes the off hand x%.2f, want x2.0", got)
 	}
 	if got := rogue.Backstab.DamageMultiplier; math.Abs(got-1.5*1.2) > 1e-9 {
 		t.Errorf("Backstab with Opportunity 5/5 is x%.3f, want x1.8", got)
