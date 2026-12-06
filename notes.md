@@ -412,6 +412,7 @@ Open questions from the game-update audit (orchestration/update_ledger.md, secti
 - The ranks come from TraitDefinitionEffectPoints curves (not downloaded). The Forever tooltips (hyjal 69876, forever-wiki) read 5% per rank for Dual Wield Specialization (25% at 5/5) and 4% per rank for Lethality, and the sim uses those. The deep dive agrees on direction for both ("increase to off-hand damage reduced", "bonus to critical damage also lowered some").
 - Not moved by any build since 69893. Dual Wield Specialization is worth about 3% to the Combat and Seal Fate Swords presets if the tooltip were wrong.
 - Settles it: the rogue's off-hand white hit range on the character sheet (or log) at Dual Wield Specialization 0 and 5. ×1.25 means the tooltip is right; ×1.5 means it is Classic's.
+- Settled 2026-12-06 for Dual Wield Specialization: the November 2 rework made it 2 ranks on trait curve 128136, 25/50% in client 71309 and 50/100% after hotfix push 114623 (CurvePoint 372078/372079, not in Blizzard's Dec 4 post); the sim uses 50/100 (sim/rogue/talents.go:38, finding mechanics-20261206-1). Lethality stays open.
 
 **NTV-6. The November 2 rogue rework is in Blizzard's notes only (round 70753).**
 - Client 1.60.1.70753 and Wowhead Forever still carry the beta's rogue values, and have no Shank, Blood Splatter, Composure, Flash of Steel or Boot Knife. The sim takes the notes (orchestration/round_70753/rogue.md).

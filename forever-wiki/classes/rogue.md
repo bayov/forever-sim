@@ -349,6 +349,7 @@ Sinister Strike, Backstab, Gouge, Evasion, Sprint, Kick, Feint, Pick Lock, Steal
   - Your damaging finishing moves reduce the remaining cooldown of your Adrenaline Rush, Blade Flurry, Evasion, Sprint, and Vanish abilities by 2 sec per combo point.
   - Note: Placed from the third-party dataset, not yet verified in footage by us.
 - **Dual Wield Specialization** (5 ranks, column 3) [CHANGED] [ranks 2+ unverified]
+  - Since the November 2 rework 2 ranks: 25/50% in client 71309, 50/100% after hotfix push 114623 (live Dec 7, not in Blizzard's post; trait curve 128136). The rank lines below are the older tooltip.
   - Requires: Precision (5/3)
   - Rank 1: Increases the damage done by your off-hand weapon by 5%.
   - Rank 2: Increases the damage done by your off-hand weapon by 10%.
