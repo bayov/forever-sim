@@ -13,8 +13,9 @@ import (
 // Resourcefulness does too (its mask gained Strider Kick's bit), and since 1.60.1.70707 Efficiency.
 // Since Blizzard's 2026-12-04 class tuning (t/2438971), live Dec 4, it shares its cooldown with Aimed
 // Shot and Multi-Shot (timer): casting any of the three starts that spell's own cooldown on all of
-// them. The server change has no client category yet, and "the tooltip ... will be updated in a
-// future hotfix".
+// them. Hotfix pushes 114597 and 114623 put it in Aimed Shot's and Multi-Shot's category 2 with
+// an 8 sec category cooldown (SpellCategories 188627, SpellCooldowns 101528) and its tooltip now
+// says so.
 func (hunter *Hunter) registerStriderKickSpell(timer *core.Timer) {
 	if !hunter.Talents.StriderKick {
 		return
