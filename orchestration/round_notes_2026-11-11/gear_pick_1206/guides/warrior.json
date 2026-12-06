@@ -1,0 +1,5123 @@
+{
+ "guides": [
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+   "title": "WoW Forever Arms Warrior Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (level 60) + Phase 1 preview",
+   "specs": [
+    "arms"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+   "title": "WoW Forever Fury Warrior BiS (dual wield)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (level 60)",
+   "specs": [
+    "fury",
+    "fury_dw"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+   "title": "WoW Forever Protection Warrior BiS (single Balanced priority; no threat/survival split)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (level 60)",
+   "specs": [
+    "warrior_protection_balanced",
+    "warrior_protection_max_survival",
+    "warrior_protection_max_threat"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+   "title": "Timesaver warrior overview table (Alliance, one item per slot)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "warrior_protection_balanced",
+    "warrior_protection_max_survival",
+    "warrior_protection_max_threat"
+   ]
+  },
+  {
+   "url": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+   "title": "Fury Warrior WoW Forever BIS Gear",
+   "author_or_site": "method.gg",
+   "date": "2026-11-30",
+   "phase": "Pre-Raid BIS (patch 1.60.1)",
+   "specs": [
+    "fury",
+    "fury_dw"
+   ]
+  },
+  {
+   "url": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+   "title": "Fury Warrior BiS List - WoW Forever",
+   "author_or_site": "wowtbc.gg",
+   "date": "undated",
+   "phase": "Pre Raid",
+   "specs": [
+    "fury",
+    "fury_dw"
+   ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+   "title": "WoW Forever Warrior BiS list (Arms/Fury/Protection)",
+   "author_or_site": "rankedboost.com",
+   "date": "2026-11-28",
+   "phase": "Pre-Raid (raid empty)",
+   "specs": [
+    "arms",
+    "fury",
+    "fury_dw",
+    "warrior_protection_balanced",
+    "warrior_protection_max_survival",
+    "warrior_protection_max_threat"
+   ]
+  }
+ ],
+ "specs": {
+  "arms": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 20521,
+     "alt_ids": [],
+     "name": "Fury Visor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275737,
+     "alt_ids": [],
+     "name": "Hermit's Pauldron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 277117,
+     "alt_ids": [],
+     "name": "Savage Gladiator Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280903,
+     "alt_ids": [
+      273946
+     ],
+     "name": "Shoulders of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22337,
+     "alt_ids": [],
+     "name": "Shroud of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18734,
+     "alt_ids": [],
+     "name": "Pale Moon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18722,
+     "alt_ids": [],
+     "name": "Death Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18349,
+     "alt_ids": [],
+     "name": "Gauntlets of Accuracy",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 260184,
+     "alt_ids": [],
+     "name": "Cliff Walker's Cinch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280901,
+     "alt_ids": [
+      273944
+     ],
+     "name": "Legplates of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13527,
+     "alt_ids": [],
+     "name": "Lavawalker Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22240,
+     "alt_ids": [],
+     "name": "Greaves of Withering Despair",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18522,
+     "alt_ids": [],
+     "name": "Band of the Ogre King",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "Horde trinket 2 BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 280060,
+     "alt_ids": [],
+     "name": "Lucky Shovelnose Tuft",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19167,
+     "alt_ids": [],
+     "name": "Blackfury",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280056,
+     "alt_ids": [],
+     "name": "Flameslash Crescent",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/arms",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ]
+  },
+  "fury": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 20521,
+     "alt_ids": [],
+     "name": "Fury Visor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275737,
+     "alt_ids": [],
+     "name": "Hermit's Pauldron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 277117,
+     "alt_ids": [],
+     "name": "Savage Gladiator Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22241,
+     "alt_ids": [],
+     "name": "Dark Warder's Pauldrons",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22241,
+     "alt_ids": [],
+     "name": "Dark Warder's Pauldrons",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280903,
+     "alt_ids": [
+      273946
+     ],
+     "name": "Shoulders of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22337,
+     "alt_ids": [],
+     "name": "Shroud of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18734,
+     "alt_ids": [],
+     "name": "Pale Moon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18722,
+     "alt_ids": [],
+     "name": "Death Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18349,
+     "alt_ids": [],
+     "name": "Gauntlets of Accuracy",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 260184,
+     "alt_ids": [],
+     "name": "Cliff Walker's Cinch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272403,
+     "alt_ids": [],
+     "name": "Valiant's Waistguard",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 272403,
+     "alt_ids": [],
+     "name": "Valiant's Waistguard",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280901,
+     "alt_ids": [
+      273944
+     ],
+     "name": "Legplates of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13527,
+     "alt_ids": [],
+     "name": "Lavawalker Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22240,
+     "alt_ids": [],
+     "name": "Greaves of Withering Despair",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 287033,
+     "alt_ids": [],
+     "name": "Furbolg Berserker's Boots",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 226857,
+     "alt_ids": [],
+     "name": "Battleboots of Heroism",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18522,
+     "alt_ids": [],
+     "name": "Band of the Ogre King",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "Horde trinket 2 BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 280060,
+     "alt_ids": [],
+     "name": "Lucky Shovelnose Tuft",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 1728,
+     "alt_ids": [],
+     "name": "Teebu's Blazing Longsword",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18348,
+     "alt_ids": [],
+     "name": "Quel'Serrar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279260,
+     "alt_ids": [],
+     "name": "Forest Defender's Axe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 871,
+     "alt_ids": [],
+     "name": "Flurry Axe",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ]
+  },
+  "fury_dw": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250599,
+     "alt_ids": [],
+     "name": "Stalwart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 20521,
+     "alt_ids": [],
+     "name": "Fury Visor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275737,
+     "alt_ids": [],
+     "name": "Hermit's Pauldron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 277117,
+     "alt_ids": [],
+     "name": "Savage Gladiator Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22241,
+     "alt_ids": [],
+     "name": "Dark Warder's Pauldrons",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22241,
+     "alt_ids": [],
+     "name": "Dark Warder's Pauldrons",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280903,
+     "alt_ids": [
+      273946
+     ],
+     "name": "Shoulders of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22337,
+     "alt_ids": [],
+     "name": "Shroud of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18734,
+     "alt_ids": [],
+     "name": "Pale Moon Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16730,
+     "alt_ids": [],
+     "name": "Breastplate of Valor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18533,
+     "alt_ids": [],
+     "name": "Gordok Bracers of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18722,
+     "alt_ids": [],
+     "name": "Death Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18349,
+     "alt_ids": [],
+     "name": "Gauntlets of Accuracy",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 260184,
+     "alt_ids": [],
+     "name": "Cliff Walker's Cinch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 272403,
+     "alt_ids": [],
+     "name": "Valiant's Waistguard",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 272403,
+     "alt_ids": [],
+     "name": "Valiant's Waistguard",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280901,
+     "alt_ids": [
+      273944
+     ],
+     "name": "Legplates of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13527,
+     "alt_ids": [],
+     "name": "Lavawalker Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22240,
+     "alt_ids": [],
+     "name": "Greaves of Withering Despair",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 287033,
+     "alt_ids": [],
+     "name": "Furbolg Berserker's Boots",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 226857,
+     "alt_ids": [],
+     "name": "Battleboots of Heroism",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18522,
+     "alt_ids": [],
+     "name": "Band of the Ogre King",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 260219,
+     "alt_ids": [],
+     "name": "Engraved Band",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "Horde trinket 2 BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 280060,
+     "alt_ids": [],
+     "name": "Lucky Shovelnose Tuft",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18370,
+     "alt_ids": [],
+     "name": "Vigilance Charm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 1728,
+     "alt_ids": [],
+     "name": "Teebu's Blazing Longsword",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18348,
+     "alt_ids": [],
+     "name": "Quel'Serrar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/fury",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 871,
+     "alt_ids": [],
+     "name": "Flurry Axe",
+     "guide": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ]
+  },
+  "warrior_protection_balanced": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "neck": [
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13091,
+     "alt_ids": [],
+     "name": "Medallion of Grand Marshal Morris",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280903,
+     "alt_ids": [
+      273946
+     ],
+     "name": "Shoulders of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 277117,
+     "alt_ids": [],
+     "name": "Savage Gladiator Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280909,
+     "alt_ids": [
+      273950
+     ],
+     "name": "Pauldrons of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "back": [
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 276737,
+     "alt_ids": [],
+     "name": "Cloak of the Tidemistress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "chest": [
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 226863,
+     "alt_ids": [
+      21996
+     ],
+     "name": "Bracers of Heroism",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280905,
+     "alt_ids": [
+      273949
+     ],
+     "name": "Handguards of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13502,
+     "alt_ids": [],
+     "name": "Handcrafted Mastersmith Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280901,
+     "alt_ids": [
+      273944
+     ],
+     "name": "Legplates of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280907,
+     "alt_ids": [
+      273948
+     ],
+     "name": "Legguards of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280906,
+     "alt_ids": [
+      273951
+     ],
+     "name": "Sabatons of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18521,
+     "alt_ids": [],
+     "name": "Grimy Metal Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280906,
+     "alt_ids": [
+      273951
+     ],
+     "name": "Sabatons of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 276396,
+     "alt_ids": [],
+     "name": "Ezra's Seal of Authenticity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13373,
+     "alt_ids": [],
+     "name": "Band of Flesh",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18522,
+     "alt_ids": [],
+     "name": "Band of the Ogre King",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "Horde trinket 2 BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 4130,
+     "alt_ids": [],
+     "name": "Smotts' Compass",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 19024,
+     "alt_ids": [],
+     "name": "Arena Grand Master",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18348,
+     "alt_ids": [],
+     "name": "Quel'Serrar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18756,
+     "alt_ids": [],
+     "name": "Dreadguard's Protector",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280063,
+     "alt_ids": [],
+     "name": "Bloodfur Bulwark",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16996,
+     "alt_ids": [],
+     "name": "Gorewood Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ]
+  },
+  "warrior_protection_max_survival": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "neck": [
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13091,
+     "alt_ids": [],
+     "name": "Medallion of Grand Marshal Morris",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280903,
+     "alt_ids": [
+      273946
+     ],
+     "name": "Shoulders of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 277117,
+     "alt_ids": [],
+     "name": "Savage Gladiator Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280909,
+     "alt_ids": [
+      273950
+     ],
+     "name": "Pauldrons of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "back": [
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 276737,
+     "alt_ids": [],
+     "name": "Cloak of the Tidemistress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "chest": [
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 226863,
+     "alt_ids": [
+      21996
+     ],
+     "name": "Bracers of Heroism",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280905,
+     "alt_ids": [
+      273949
+     ],
+     "name": "Handguards of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13502,
+     "alt_ids": [],
+     "name": "Handcrafted Mastersmith Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280901,
+     "alt_ids": [
+      273944
+     ],
+     "name": "Legplates of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280907,
+     "alt_ids": [
+      273948
+     ],
+     "name": "Legguards of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280906,
+     "alt_ids": [
+      273951
+     ],
+     "name": "Sabatons of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18521,
+     "alt_ids": [],
+     "name": "Grimy Metal Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280906,
+     "alt_ids": [
+      273951
+     ],
+     "name": "Sabatons of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 276396,
+     "alt_ids": [],
+     "name": "Ezra's Seal of Authenticity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13373,
+     "alt_ids": [],
+     "name": "Band of Flesh",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18522,
+     "alt_ids": [],
+     "name": "Band of the Ogre King",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "Horde trinket 2 BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 4130,
+     "alt_ids": [],
+     "name": "Smotts' Compass",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 19024,
+     "alt_ids": [],
+     "name": "Arena Grand Master",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18348,
+     "alt_ids": [],
+     "name": "Quel'Serrar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18756,
+     "alt_ids": [],
+     "name": "Dreadguard's Protector",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280063,
+     "alt_ids": [],
+     "name": "Bloodfur Bulwark",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16996,
+     "alt_ids": [],
+     "name": "Gorewood Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ]
+  },
+  "warrior_protection_max_threat": {
+   "head": [
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22411,
+     "alt_ids": [],
+     "name": "Helm of the Executioner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12620,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Helm",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12640,
+     "alt_ids": [],
+     "name": "Lionheart Helm",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "neck": [
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19491,
+     "alt_ids": [],
+     "name": "Amulet of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13091,
+     "alt_ids": [],
+     "name": "Medallion of Grand Marshal Morris",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280903,
+     "alt_ids": [
+      273946
+     ],
+     "name": "Shoulders of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 277117,
+     "alt_ids": [],
+     "name": "Savage Gladiator Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280909,
+     "alt_ids": [
+      273950
+     ],
+     "name": "Pauldrons of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 16729,
+     "alt_ids": [],
+     "name": "Lightforge Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "back": [
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 276737,
+     "alt_ids": [],
+     "name": "Cloak of the Tidemistress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18495,
+     "alt_ids": [],
+     "name": "Redoubt Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "chest": [
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280073,
+     "alt_ids": [],
+     "name": "Burnished Pridescales",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12618,
+     "alt_ids": [],
+     "name": "Enchanted Thorium Breastplate",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 12895,
+     "alt_ids": [],
+     "name": "Breastplate of the Chromatic Flight",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280010,
+     "alt_ids": [],
+     "name": "Gargantuan Wristguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12936,
+     "alt_ids": [],
+     "name": "Battleborn Armbraces",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 226863,
+     "alt_ids": [
+      21996
+     ],
+     "name": "Bracers of Heroism",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 22205,
+     "alt_ids": [],
+     "name": "Black Steel Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 280061,
+     "alt_ids": [],
+     "name": "Spike Crested Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12639,
+     "alt_ids": [],
+     "name": "Stronghold Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280905,
+     "alt_ids": [
+      273949
+     ],
+     "name": "Handguards of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279264,
+     "alt_ids": [],
+     "name": "Heavy Thorium Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "waist": [
+    {
+     "id": 13142,
+     "alt_ids": [],
+     "name": "Brigam Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13502,
+     "alt_ids": [],
+     "name": "Handcrafted Mastersmith Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250571,
+     "alt_ids": [],
+     "name": "Officer's Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13959,
+     "alt_ids": [],
+     "name": "Omokk's Girth Restrainer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 250572,
+     "alt_ids": [],
+     "name": "Sentinel's Waistguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "legs": [
+    {
+     "id": 22385,
+     "alt_ids": [],
+     "name": "Titanic Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280901,
+     "alt_ids": [
+      273944
+     ],
+     "name": "Legplates of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 279265,
+     "alt_ids": [],
+     "name": "Azerothium Legplates",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280907,
+     "alt_ids": [
+      273948
+     ],
+     "name": "Legguards of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280900,
+     "alt_ids": [
+      273947
+     ],
+     "name": "Greaves of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280906,
+     "alt_ids": [
+      273951
+     ],
+     "name": "Sabatons of Glory",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18521,
+     "alt_ids": [],
+     "name": "Grimy Metal Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280906,
+     "alt_ids": [
+      273951
+     ],
+     "name": "Sabatons of Glory",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 276396,
+     "alt_ids": [],
+     "name": "Ezra's Seal of Authenticity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13373,
+     "alt_ids": [],
+     "name": "Band of Flesh",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18522,
+     "alt_ids": [],
+     "name": "Band of the Ogre King",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 275984,
+     "alt_ids": [],
+     "name": "Warden's Signet of Vigilance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19120,
+     "alt_ids": [],
+     "name": "Rune of the Guard Captain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "Horde trinket 2 BiS"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 280074,
+     "alt_ids": [],
+     "name": "Scalding Flamehoof",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 4130,
+     "alt_ids": [],
+     "name": "Smotts' Compass",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 19024,
+     "alt_ids": [],
+     "name": "Arena Grand Master",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 13966,
+     "alt_ids": [],
+     "name": "Mark of Tyranny",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18348,
+     "alt_ids": [],
+     "name": "Quel'Serrar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18485,
+     "alt_ids": [],
+     "name": "Observer's Shield",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18756,
+     "alt_ids": [],
+     "name": "Dreadguard's Protector",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280063,
+     "alt_ids": [],
+     "name": "Bloodfur Bulwark",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279262,
+     "alt_ids": [],
+     "name": "Evergreen Shield",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warrior/protection",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16996,
+     "alt_ids": [],
+     "name": "Gorewood Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warrior/",
+     "rank": 1,
+     "note": "secondary guide pick"
+    }
+   ]
+  }
+ },
+ "none": {},
+ "rejected": [
+  {
+   "url": "https://mobalytics.gg/wow-forever/bis-lists/*-warrior",
+   "why": "Forever, but WebFetch returned 403; items not read"
+  },
+  {
+   "url": "https://www.icy-veins.com/wow-forever/*-warrior-melee-dps-pve-gear-best-in-slot",
+   "why": "Forever, but Fury page is placeholder and Arms page text not retrievable"
+  },
+  {
+   "url": "https://www.warcrafttavern.com/forever/guides/fury-warrior/",
+   "why": "says level 60 BiS undeterminable pre-launch"
+  },
+  {
+   "url": "https://noobtoboss.com/wow-classic-warrior-pre-raid-bis/",
+   "why": "Classic, not Forever"
+  },
+  {
+   "url": "https://dotesports.com/wow/news/wow-sod-list-of-all-warrior-pre-raid-bis-gear-in-wow-classic-season-of-discovery",
+   "why": "Season of Discovery"
+  }
+ ]
+}
