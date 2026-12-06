@@ -106,7 +106,11 @@ gen() {
 # per rank and spell hit): the bolt still goes at 5 stacks (maelstromStacks=5; 4 is -15 / -17 / -21 and 3 is -40 /
 # -44 / -47 at 120 / 180 / 300 sec, 5000 iterations), and a knob search on Level 60 moved nothing that held:
 # stormstrikeTotemGate=2 is +2.0 / +1.6 / +0.3 and +0.8 / +1.1 / +0.7 at 20000 iterations on seeds 1 / 1000003.
-gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,rageHoldForTrinket=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
+# 2026-12-06 (user, paired sims by the round's parent): the Maelstrom Weapon bolt at 5 stacks goes ahead of Earth Shock
+# (earthShockBeforeBolt=0). Level 60 +1.65 / +1.30 / +1.24 (+-0.17) at 120 / 180 / 300 sec, seed 1, 20000 iterations; at 180 sec Imp GW +1.57,
+# Water Shield +2.41, Mana Tide +1.74 (+-0.14 to 0.17). Magma keeps Fire Nova after Earth Shock: fireNova=2 writes the same
+# order as fireNova=1 did next to the old Earth Shock-first order. Bolt above Flame Shock or Stormstrike loses.
+gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,rageHoldForTrinket=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=0,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
 # The Water Shield and Mana Tide talent builds have no Improved Fire Nova, so Magma Totem
 # beats Searing Totem there (899.7 against 879.5 at 180 sec on the Water Shield build). A
 # new Magma Totem goes down with as little as 10 sec left.
@@ -126,7 +130,7 @@ gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=
 # Windfury Totem's Forever rule re-search: the same Stormstrike hold for Windfury Weapon (stormstrikeWfHold=1.5,
 # stormstrikeWfIdle=0), +1.2 / +0.9 / +1.2 and +2.2 / +2.1 / +2.4 on Water Shield at 120 / 180 / 300 sec on seeds 1 /
 # 1000003, 20000 iterations.
-gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=1,fireNovaMana=20,waterTotem=1,earthShockFlameShockLeft=1,flameShockFirst=2,earthShockBeforeBolt=1,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
+gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,earthShockFlameShockLeft=1,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
 # On 2026-10-12, on the searched Water Shield build (050031-053030031005112151-052030001), Fire
 # Nova ahead of the shocks is +2.7 here too, and holding Earth Shock while Flame Shock has 1 sec
 # or less left (so the shock cooldown is back when the DoT runs out) +1.0: 762.3 as the mean of
@@ -150,7 +154,7 @@ gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=1,fireNova
 # +2.8 / +1.9 / +2.0 and +2.7 / +2.4 / +2.0 at 120 / 180 / 300 sec on seeds 1 / 1000003, 20000 iterations.
 # Windfury Totem's Forever rule re-search: the same Stormstrike hold for Windfury Weapon, +1.6 / +1.3 / +1.3 and +1.8 /
 # +1.6 / +1.5.
-gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,manaTideMana=20,earthShockFlameShockLeft=0,flameShockFirst=2,earthShockBeforeBolt=1,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
+gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,manaTideMana=20,earthShockFlameShockLeft=0,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0" -level 60
 
 # The elemental presets in ui/elemental_shaman/apls, from the shaman_ele template. Mana Spring and
 # Searing Totem, Flame Shock when its DoT is down, Lightning Bolt, a lower rank once the mana would not
