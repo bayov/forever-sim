@@ -1,0 +1,3205 @@
+{
+ "guides": [
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+   "title": "WoW Forever Beast Mastery Hunter Pre-Raid BiS & Gear List",
+   "author_or_site": "Conquest Capped (Kir)",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "hunter_bm"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+   "title": "WoW Forever Marksmanship Hunter Pre-Raid BiS & Gear List",
+   "author_or_site": "Conquest Capped (Kir)",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "hunter_mm",
+    "hunter_lw"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+   "title": "WoW Forever Survival Hunter Pre-Raid BiS & Gear List",
+   "author_or_site": "Conquest Capped (Kir)",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "hunter_sv"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+   "title": "WoW Forever Hunter Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "hunter_bm",
+    "hunter_mm",
+    "hunter_sv",
+    "hunter_lw"
+   ]
+  },
+  {
+   "url": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+   "title": "Hunter Pre-Raid BiS Guide (WoW Forever)",
+   "author_or_site": "Coach Carry",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "hunter_bm"
+   ]
+  }
+ ],
+ "specs": {
+  "hunter_bm": {
+   "head": [
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226887,
+     "alt_ids": [
+      22013
+     ],
+     "name": "Beastmaster's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18421,
+     "alt_ids": [],
+     "name": "Backwood Helm",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 226887,
+     "alt_ids": [
+      22013
+     ],
+     "name": "Beastmaster's Cap",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "neck": [
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11933,
+     "alt_ids": [],
+     "name": "Imperial Jewel",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13116,
+     "alt_ids": [],
+     "name": "Spaulders of the Unseen",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 15051,
+     "alt_ids": [],
+     "name": "Black Dragonscale Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 226884,
+     "alt_ids": [
+      22016
+     ],
+     "name": "Beastmaster's Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 271956,
+     "alt_ids": [],
+     "name": "Theramore Epaulets",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18742,
+     "alt_ids": [],
+     "name": "Stratholme Militia Shoulderguard",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "back": [
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226886,
+     "alt_ids": [
+      22060
+     ],
+     "name": "Beastmaster's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280084,
+     "alt_ids": [],
+     "name": "Furbolg Rib Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11726,
+     "alt_ids": [],
+     "name": "Savage Gladiator Chain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15050,
+     "alt_ids": [],
+     "name": "Black Dragonscale Breastplate",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 226886,
+     "alt_ids": [
+      22060
+     ],
+     "name": "Beastmaster's Tunic",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226885,
+     "alt_ids": [
+      22011
+     ],
+     "name": "Beastmaster's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19590,
+     "alt_ids": [
+      19589,
+      19587
+     ],
+     "name": "Forest Stalker's Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 226885,
+     "alt_ids": [
+      22011
+     ],
+     "name": "Beastmaster's Bindings",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "hands": [
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226883,
+     "alt_ids": [],
+     "name": "Beastmaster's Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 226883,
+     "alt_ids": [],
+     "name": "Beastmaster's Gauntlets",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "waist": [
+    {
+     "id": 22232,
+     "alt_ids": [],
+     "name": "Marksman's Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272397,
+     "alt_ids": [],
+     "name": "Ranger's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 226888,
+     "alt_ids": [
+      22010
+     ],
+     "name": "Beastmaster's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 22232,
+     "alt_ids": [],
+     "name": "Marksman's Girdle",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 272397,
+     "alt_ids": [],
+     "name": "Ranger's Belt",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "legs": [
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226882,
+     "alt_ids": [
+      22017
+     ],
+     "name": "Beastmaster's Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 15052,
+     "alt_ids": [],
+     "name": "Black Dragonscale Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 226882,
+     "alt_ids": [
+      22017
+     ],
+     "name": "Beastmaster's Pants",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "feet": [
+    {
+     "id": 226881,
+     "alt_ids": [],
+     "name": "Beastmaster's Treads",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 226881,
+     "alt_ids": [],
+     "name": "Beastmaster's Treads",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 4,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280065,
+     "alt_ids": [],
+     "name": "Behemoth Bones",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 249470,
+     "alt_ids": [],
+     "name": "Molten Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 280065,
+     "alt_ids": [],
+     "name": "Behemoth Bones",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 274419,
+     "alt_ids": [],
+     "name": "Bear Poking Stick",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12784,
+     "alt_ids": [],
+     "name": "Arcanite Reaper",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18520,
+     "alt_ids": [],
+     "name": "Barbarous Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 12653,
+     "alt_ids": [],
+     "name": "Riphook",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13023,
+     "alt_ids": [],
+     "name": "Eaglehorn Long Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18388,
+     "alt_ids": [],
+     "name": "Stoneshatter",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-beast-mastery-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 1,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13023,
+     "alt_ids": [],
+     "name": "Eaglehorn Long Bow",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 2,
+     "note": "coachcarry BM guide"
+    },
+    {
+     "id": 12653,
+     "alt_ids": [],
+     "name": "Riphook",
+     "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
+     "rank": 3,
+     "note": "coachcarry BM guide"
+    }
+   ]
+  },
+  "hunter_mm": {
+   "head": [
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226887,
+     "alt_ids": [
+      22013
+     ],
+     "name": "Beastmaster's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16677,
+     "alt_ids": [],
+     "name": "Beaststalker's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "neck": [
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226884,
+     "alt_ids": [
+      22016
+     ],
+     "name": "Beastmaster's Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13116,
+     "alt_ids": [],
+     "name": "Spaulders of the Unseen",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18742,
+     "alt_ids": [],
+     "name": "Stratholme Militia Shoulderguard",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18686,
+     "alt_ids": [],
+     "name": "Bone Golem Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "back": [
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20068,
+     "alt_ids": [],
+     "name": "Deathguard's Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226886,
+     "alt_ids": [
+      22060
+     ],
+     "name": "Beastmaster's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280084,
+     "alt_ids": [],
+     "name": "Furbolg Rib Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226885,
+     "alt_ids": [
+      22011
+     ],
+     "name": "Beastmaster's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "hands": [
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272100,
+     "alt_ids": [
+      272099
+     ],
+     "name": "Raider Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226883,
+     "alt_ids": [],
+     "name": "Beastmaster's Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "waist": [
+    {
+     "id": 22232,
+     "alt_ids": [],
+     "name": "Marksman's Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272397,
+     "alt_ids": [],
+     "name": "Ranger's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20153,
+     "alt_ids": [
+      20152,
+      20151,
+      20150
+     ],
+     "name": "Defiler's Chain Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226888,
+     "alt_ids": [
+      22010
+     ],
+     "name": "Beastmaster's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "legs": [
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226882,
+     "alt_ids": [
+      22017
+     ],
+     "name": "Beastmaster's Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "feet": [
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226881,
+     "alt_ids": [],
+     "name": "Beastmaster's Treads",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16675,
+     "alt_ids": [],
+     "name": "Beaststalker's Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280071,
+     "alt_ids": [],
+     "name": "Flamebreak Talisman",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280065,
+     "alt_ids": [],
+     "name": "Behemoth Bones",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 280021,
+     "alt_ids": [],
+     "name": "Tooth of the Matriarch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18520,
+     "alt_ids": [],
+     "name": "Barbarous Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 12783,
+     "alt_ids": [],
+     "name": "Heartseeker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18680,
+     "alt_ids": [],
+     "name": "Ancient Bone Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18388,
+     "alt_ids": [],
+     "name": "Stoneshatter",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 2099,
+     "alt_ids": [],
+     "name": "Dwarven Hand Cannon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13023,
+     "alt_ids": [],
+     "name": "Eaglehorn Long Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ]
+  },
+  "hunter_lw": {
+   "head": [
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226887,
+     "alt_ids": [
+      22013
+     ],
+     "name": "Beastmaster's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 16677,
+     "alt_ids": [],
+     "name": "Beaststalker's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "neck": [
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226884,
+     "alt_ids": [
+      22016
+     ],
+     "name": "Beastmaster's Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13116,
+     "alt_ids": [],
+     "name": "Spaulders of the Unseen",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18742,
+     "alt_ids": [],
+     "name": "Stratholme Militia Shoulderguard",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18686,
+     "alt_ids": [],
+     "name": "Bone Golem Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "back": [
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20068,
+     "alt_ids": [],
+     "name": "Deathguard's Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226886,
+     "alt_ids": [
+      22060
+     ],
+     "name": "Beastmaster's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280084,
+     "alt_ids": [],
+     "name": "Furbolg Rib Protector",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18530,
+     "alt_ids": [],
+     "name": "Ogre Forged Hauberk",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226885,
+     "alt_ids": [
+      22011
+     ],
+     "name": "Beastmaster's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "hands": [
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 272100,
+     "alt_ids": [
+      272099
+     ],
+     "name": "Raider Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226883,
+     "alt_ids": [],
+     "name": "Beastmaster's Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "waist": [
+    {
+     "id": 22232,
+     "alt_ids": [],
+     "name": "Marksman's Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272397,
+     "alt_ids": [],
+     "name": "Ranger's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20153,
+     "alt_ids": [
+      20152,
+      20151,
+      20150
+     ],
+     "name": "Defiler's Chain Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226888,
+     "alt_ids": [
+      22010
+     ],
+     "name": "Beastmaster's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "legs": [
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226882,
+     "alt_ids": [
+      22017
+     ],
+     "name": "Beastmaster's Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "feet": [
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226881,
+     "alt_ids": [],
+     "name": "Beastmaster's Treads",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 16675,
+     "alt_ids": [],
+     "name": "Beaststalker's Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280071,
+     "alt_ids": [],
+     "name": "Flamebreak Talisman",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280065,
+     "alt_ids": [],
+     "name": "Behemoth Bones",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 280021,
+     "alt_ids": [],
+     "name": "Tooth of the Matriarch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 250619,
+     "alt_ids": [],
+     "name": "Legionite Glaive",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18520,
+     "alt_ids": [],
+     "name": "Barbarous Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 12783,
+     "alt_ids": [],
+     "name": "Heartseeker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18680,
+     "alt_ids": [],
+     "name": "Ancient Bone Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18388,
+     "alt_ids": [],
+     "name": "Stoneshatter",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 2099,
+     "alt_ids": [],
+     "name": "Dwarven Hand Cannon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13023,
+     "alt_ids": [],
+     "name": "Eaglehorn Long Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-marksmanship-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ]
+  },
+  "hunter_sv": {
+   "head": [
+    {
+     "id": 252605,
+     "alt_ids": [],
+     "name": "Black Dragonscale Helm",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226887,
+     "alt_ids": [
+      22013
+     ],
+     "name": "Beastmaster's Cap",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 2245,
+     "alt_ids": [],
+     "name": "Helm of Narv",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 280019,
+     "alt_ids": [],
+     "name": "Dinofrill Casque",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "neck": [
+    {
+     "id": 15411,
+     "alt_ids": [],
+     "name": "Mark of Fordring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11933,
+     "alt_ids": [],
+     "name": "Imperial Jewel",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 272106,
+     "alt_ids": [],
+     "name": "Darkspear Epaulets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13116,
+     "alt_ids": [],
+     "name": "Spaulders of the Unseen",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226884,
+     "alt_ids": [
+      22016
+     ],
+     "name": "Beastmaster's Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "back": [
+    {
+     "id": 272414,
+     "alt_ids": [],
+     "name": "Howler's Furs",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 20068,
+     "alt_ids": [],
+     "name": "Deathguard's Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226886,
+     "alt_ids": [
+      22060
+     ],
+     "name": "Beastmaster's Tunic",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 14637,
+     "alt_ids": [],
+     "name": "Cadaverous Armor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 19590,
+     "alt_ids": [
+      19589,
+      19587
+     ],
+     "name": "Forest Stalker's Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 226885,
+     "alt_ids": [
+      22011
+     ],
+     "name": "Beastmaster's Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13255,
+     "alt_ids": [],
+     "name": "Trueaim Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272100,
+     "alt_ids": [
+      272099
+     ],
+     "name": "Raider Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226883,
+     "alt_ids": [],
+     "name": "Beastmaster's Gauntlets",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 14551,
+     "alt_ids": [],
+     "name": "Edgemaster's Handguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "waist": [
+    {
+     "id": 22207,
+     "alt_ids": [],
+     "name": "Sash of the Grand Hunt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272397,
+     "alt_ids": [],
+     "name": "Ranger's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 22232,
+     "alt_ids": [],
+     "name": "Marksman's Girdle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226888,
+     "alt_ids": [
+      22010
+     ],
+     "name": "Beastmaster's Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "legs": [
+    {
+     "id": 17754,
+     "alt_ids": [],
+     "name": "Infernal Trickster Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 237824,
+     "alt_ids": [
+      22673
+     ],
+     "name": "Outrider's Chain Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 226882,
+     "alt_ids": [
+      22017
+     ],
+     "name": "Beastmaster's Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 13130,
+     "alt_ids": [],
+     "name": "Windrunner Legguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 15062,
+     "alt_ids": [],
+     "name": "Devilsaur Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "feet": [
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 226881,
+     "alt_ids": [],
+     "name": "Beastmaster's Treads",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "finger": [
+    {
+     "id": 272408,
+     "alt_ids": [],
+     "name": "Cutthroat's Signet",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 19325,
+     "alt_ids": [],
+     "name": "Don Julio's Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 22321,
+     "alt_ids": [],
+     "name": "Heart of Wyrmthalak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13965,
+     "alt_ids": [],
+     "name": "Blackhand's Breadth",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 280065,
+     "alt_ids": [],
+     "name": "Behemoth Bones",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 11815,
+     "alt_ids": [],
+     "name": "Hand of Justice",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 249470,
+     "alt_ids": [],
+     "name": "Molten Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 19289,
+     "alt_ids": [],
+     "name": "Darkmoon Card: Maelstrom",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 272437,
+     "alt_ids": [],
+     "name": "Adaptive Combat Assistant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 10,
+     "note": "alt"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 2,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 12940,
+     "alt_ids": [],
+     "name": "Dal'Rend's Sacred Charge",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 811,
+     "alt_ids": [],
+     "name": "Axe of the Deep Woods",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 2244,
+     "alt_ids": [],
+     "name": "Krol Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 280012,
+     "alt_ids": [],
+     "name": "Talon of Tor'Rel",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 2801,
+     "alt_ids": [],
+     "name": "Blade of Hanna",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 18538,
+     "alt_ids": [],
+     "name": "Treant's Bane",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 1263,
+     "alt_ids": [],
+     "name": "Brain Hacker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 8,
+     "note": "alt"
+    },
+    {
+     "id": 12784,
+     "alt_ids": [],
+     "name": "Arcanite Reaper",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 9,
+     "note": "alt"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 18392,
+     "alt_ids": [],
+     "name": "Distracting Dagger",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12939,
+     "alt_ids": [],
+     "name": "Dal'Rend's Tribal Guardian",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 14555,
+     "alt_ids": [],
+     "name": "Alcor's Sunrazor",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 12653,
+     "alt_ids": [],
+     "name": "Riphook",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 2,
+     "note": "alt"
+    },
+    {
+     "id": 2099,
+     "alt_ids": [],
+     "name": "Dwarven Hand Cannon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 3,
+     "note": "alt"
+    },
+    {
+     "id": 13023,
+     "alt_ids": [],
+     "name": "Eaglehorn Long Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 4,
+     "note": "alt"
+    },
+    {
+     "id": 19107,
+     "alt_ids": [],
+     "name": "Bloodseeker",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 5,
+     "note": "alt"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 6,
+     "note": "alt"
+    },
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-survival-hunter-bis/",
+     "rank": 7,
+     "note": "alt"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
+     "rank": 1,
+     "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    }
+   ]
+  }
+ },
+ "none": {
+  "hunter_lw": "no separate Lone Wolf guide found; copied Conquest Capped Marksmanship list (+ timesaver) as proxy. Searched: WoW Forever hunter BiS pre-raid"
+ },
+ "rejected": [
+  {
+   "url": "https://overgear.com/guides/wow-forever/pre-raid-bis/",
+   "why": "not fetched/verified: other aggregator sites (mythicsim, overgear, wowforeverbislist, foreverwow.gg, theforeverera, foreverdb) not checked; some noted as built on Classic data"
+  },
+  {
+   "url": "https://wowforeverbislist.com/preraid/hunter/",
+   "why": "not fetched/verified: other aggregator sites (mythicsim, overgear, wowforeverbislist, foreverwow.gg, theforeverera, foreverdb) not checked; some noted as built on Classic data"
+  },
+  {
+   "url": "https://mythicsim.com/wow-forever/bis/hunter",
+   "why": "not fetched/verified: other aggregator sites (mythicsim, overgear, wowforeverbislist, foreverwow.gg, theforeverera, foreverdb) not checked; some noted as built on Classic data"
+  },
+  {
+   "url": "https://foreverdb.net/bis/hunter",
+   "why": "not fetched/verified: other aggregator sites (mythicsim, overgear, wowforeverbislist, foreverwow.gg, theforeverera, foreverdb) not checked; some noted as built on Classic data"
+  }
+ ]
+}

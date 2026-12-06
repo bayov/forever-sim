@@ -1,0 +1,3196 @@
+{
+ "guides": [
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+   "title": "WoW Forever Affliction Warlock Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "affliction"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+   "title": "WoW Forever Demonology Warlock Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "demonology"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+   "title": "WoW Forever Destruction Warlock Pre-Raid BiS",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "destruction"
+   ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+   "title": "WoW Forever Warlock BiS (rankedboost, per-spec pages identical)",
+   "author_or_site": "rankedboost.com",
+   "date": "2026-11-28",
+   "phase": "pre-raid (level 60)",
+   "specs": [
+    "affliction",
+    "demonology",
+    "destruction"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+   "title": "WoW Forever Affliction Warlock Pre-Raid BiS",
+   "author_or_site": "conquestcapped.com (Kir)",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "affliction"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+   "title": "WoW Forever Demonology Warlock Pre-Raid BiS",
+   "author_or_site": "conquestcapped.com (Kir)",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "demonology"
+   ]
+  },
+  {
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+   "title": "WoW Forever Destruction Warlock Pre-Raid BiS",
+   "author_or_site": "conquestcapped.com (Kir)",
+   "date": "2026-12-01",
+   "phase": "pre-raid",
+   "specs": [
+    "destruction"
+   ]
+  }
+ ],
+ "specs": {
+  "affliction": {
+   "head": [
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 14140,
+     "alt_ids": [],
+     "name": "Mooncloth Circlet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226909,
+     "alt_ids": [
+      22074
+     ],
+     "name": "Deathmist Mask",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18727,
+     "alt_ids": [],
+     "name": "Crimson Felt Hat",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14111,
+     "alt_ids": [],
+     "name": "Felcloth Hood",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 280072,
+     "alt_ids": [],
+     "name": "Cowl of Dark Ambition",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 23125,
+     "alt_ids": [],
+     "name": "Chains of the Lich",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 18691,
+     "alt_ids": [],
+     "name": "Dark Advisor's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18691,
+     "alt_ids": [],
+     "name": "Dark Advisor's Pendant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 12103,
+     "alt_ids": [],
+     "name": "Star of Mystaria",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 272804,
+     "alt_ids": [],
+     "name": "Premier Marshal's Dreadweave Shoulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 19050,
+     "alt_ids": [],
+     "name": "Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226912,
+     "alt_ids": [
+      22073
+     ],
+     "name": "Deathmist Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 227808,
+     "alt_ids": [],
+     "name": "Rugged Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14112,
+     "alt_ids": [],
+     "name": "Felcloth Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18681,
+     "alt_ids": [],
+     "name": "Burial Shawl",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14538,
+     "alt_ids": [],
+     "name": "Deadwalker Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "back": [
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19086,
+     "alt_ids": [],
+     "name": "Stormpike Sage's Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18350,
+     "alt_ids": [],
+     "name": "Amplifying Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19085,
+     "alt_ids": [],
+     "name": "Frostwolf Advisor's Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "chest": [
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 272805,
+     "alt_ids": [],
+     "name": "Premier Field Marshal's Dreadweave Robe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 280057,
+     "alt_ids": [],
+     "name": "Robes of Dark Summons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14136,
+     "alt_ids": [],
+     "name": "Robe of Winter Night",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14106,
+     "alt_ids": [],
+     "name": "Felcloth Robe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18385,
+     "alt_ids": [],
+     "name": "Robe of Everlasting Night",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226906,
+     "alt_ids": [
+      22075
+     ],
+     "name": "Deathmist Robe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 254067,
+     "alt_ids": [],
+     "name": "Netherpearl Cuffs",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 226907,
+     "alt_ids": [
+      22071
+     ],
+     "name": "Deathmist Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19597,
+     "alt_ids": [
+      19596,
+      19595
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13107,
+     "alt_ids": [],
+     "name": "Magiskull Cuffs",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 254067,
+     "alt_ids": [],
+     "name": "Netherpearl Cuffs",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226907,
+     "alt_ids": [
+      22071
+     ],
+     "name": "Deathmist Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19597,
+     "alt_ids": [
+      19596,
+      19595
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13409,
+     "alt_ids": [],
+     "name": "Tearfall Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "hands": [
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226911,
+     "alt_ids": [
+      22077
+     ],
+     "name": "Deathmist Wraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14146,
+     "alt_ids": [],
+     "name": "Gloves of Spell Mastery",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "waist": [
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 20099,
+     "alt_ids": [
+      20098,
+      20097,
+      20047
+     ],
+     "name": "Highlander's Cloth Girdle",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226905,
+     "alt_ids": [
+      22070
+     ],
+     "name": "Deathmist Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 272393,
+     "alt_ids": [],
+     "name": "Magician's Cord",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 228190,
+     "alt_ids": [],
+     "name": "Knowledge of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13956,
+     "alt_ids": [],
+     "name": "Clutch of Andros",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18475,
+     "alt_ids": [],
+     "name": "Oddly Magical Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 22342,
+     "alt_ids": [],
+     "name": "Leggings of Torment",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22342,
+     "alt_ids": [],
+     "name": "Leggings of Torment",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226910,
+     "alt_ids": [
+      22072
+     ],
+     "name": "Deathmist Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13170,
+     "alt_ids": [],
+     "name": "Skyshroud Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 237820,
+     "alt_ids": [
+      22747
+     ],
+     "name": "Outrider's Silk Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14107,
+     "alt_ids": [],
+     "name": "Felcloth Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280889,
+     "alt_ids": [
+      273943
+     ],
+     "name": "Demonheart Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 254111,
+     "alt_ids": [],
+     "name": "Fiery Sandals",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13369,
+     "alt_ids": [],
+     "name": "Fire Striders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 11822,
+     "alt_ids": [],
+     "name": "Omnicast Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22231,
+     "alt_ids": [],
+     "name": "Kayser's Boots of Precision",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18735,
+     "alt_ids": [],
+     "name": "Maleki's Footwraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226908,
+     "alt_ids": [
+      22076
+     ],
+     "name": "Deathmist Sandals",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13101,
+     "alt_ids": [],
+     "name": "Wolfrunner Shoes",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 275738,
+     "alt_ids": [],
+     "name": "Jereman's Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 2,
+     "note": "timesaver BiS alt/other column"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 12543,
+     "alt_ids": [],
+     "name": "Songstone of Ironforge",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 12545,
+     "alt_ids": [],
+     "name": "Eye of Orgrimmar",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13001,
+     "alt_ids": [],
+     "name": "Maiden's Circle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 276073,
+     "alt_ids": [],
+     "name": "Band of the Damned",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 7,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 20534,
+     "alt_ids": [],
+     "name": "Abyss Shard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 2,
+     "note": "timesaver BiS alt/other column"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 4,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 18372,
+     "alt_ids": [],
+     "name": "Blade of the New Moon",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18372,
+     "alt_ids": [],
+     "name": "Blade of the New Moon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 2243,
+     "alt_ids": [],
+     "name": "Hand of Edward the Odd",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13349,
+     "alt_ids": [],
+     "name": "Scepter of the Unholy",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 287034,
+     "alt_ids": [],
+     "name": "Grove Subjugator's Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13964,
+     "alt_ids": [],
+     "name": "Witchblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 13353,
+     "alt_ids": [],
+     "name": "Book of the Dead",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18602,
+     "alt_ids": [],
+     "name": "Tome of Sacrifice",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19311,
+     "alt_ids": [],
+     "name": "Tome of Fiery Arcana",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 4696,
+     "alt_ids": [],
+     "name": "Lapidis Tankard of Tidesippe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18316,
+     "alt_ids": [],
+     "name": "Obsidian Bauble",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 19309,
+     "alt_ids": [],
+     "name": "Tome of Shadow Force",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19315,
+     "alt_ids": [],
+     "name": "Therazane's Touch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 279246,
+     "alt_ids": [],
+     "name": "Torch of Light",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/affliction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 13396,
+     "alt_ids": [],
+     "name": "Skul's Ghastly Touch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22408,
+     "alt_ids": [],
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13938,
+     "alt_ids": [],
+     "name": "Bonecreeper Stylus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 287036,
+     "alt_ids": [],
+     "name": "Satyr's Touch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-affliction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ]
+  },
+  "demonology": {
+   "head": [
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 14140,
+     "alt_ids": [],
+     "name": "Mooncloth Circlet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18727,
+     "alt_ids": [],
+     "name": "Crimson Felt Hat",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 280072,
+     "alt_ids": [],
+     "name": "Cowl of Dark Ambition",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226909,
+     "alt_ids": [
+      22074
+     ],
+     "name": "Deathmist Mask",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 23125,
+     "alt_ids": [],
+     "name": "Chains of the Lich",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 18691,
+     "alt_ids": [],
+     "name": "Dark Advisor's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18691,
+     "alt_ids": [],
+     "name": "Dark Advisor's Pendant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 12103,
+     "alt_ids": [],
+     "name": "Star of Mystaria",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 272804,
+     "alt_ids": [],
+     "name": "Premier Marshal's Dreadweave Shoulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 19050,
+     "alt_ids": [],
+     "name": "Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226912,
+     "alt_ids": [
+      22073
+     ],
+     "name": "Deathmist Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 227808,
+     "alt_ids": [],
+     "name": "Rugged Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14112,
+     "alt_ids": [],
+     "name": "Felcloth Shoulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22412,
+     "alt_ids": [],
+     "name": "Thuzadin Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "back": [
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19086,
+     "alt_ids": [],
+     "name": "Stormpike Sage's Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18350,
+     "alt_ids": [],
+     "name": "Amplifying Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19085,
+     "alt_ids": [],
+     "name": "Frostwolf Advisor's Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "chest": [
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 272805,
+     "alt_ids": [],
+     "name": "Premier Field Marshal's Dreadweave Robe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 280057,
+     "alt_ids": [],
+     "name": "Robes of Dark Summons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14136,
+     "alt_ids": [],
+     "name": "Robe of Winter Night",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14106,
+     "alt_ids": [],
+     "name": "Felcloth Robe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226906,
+     "alt_ids": [
+      22075
+     ],
+     "name": "Deathmist Robe",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 254123,
+     "alt_ids": [],
+     "name": "Runecloth Cuffs",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 226907,
+     "alt_ids": [
+      22071
+     ],
+     "name": "Deathmist Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19597,
+     "alt_ids": [
+      19596,
+      19595
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13107,
+     "alt_ids": [],
+     "name": "Magiskull Cuffs",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18497,
+     "alt_ids": [],
+     "name": "Sublime Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226907,
+     "alt_ids": [
+      22071
+     ],
+     "name": "Deathmist Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19597,
+     "alt_ids": [
+      19596,
+      19595
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "hands": [
+    {
+     "id": 280888,
+     "alt_ids": [
+      273941
+     ],
+     "name": "Demonheart Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 226911,
+     "alt_ids": [
+      22077
+     ],
+     "name": "Deathmist Wraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14146,
+     "alt_ids": [],
+     "name": "Gloves of Spell Mastery",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "waist": [
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 20099,
+     "alt_ids": [
+      20098,
+      20097,
+      20047
+     ],
+     "name": "Highlander's Cloth Girdle",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226905,
+     "alt_ids": [
+      22070
+     ],
+     "name": "Deathmist Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 272393,
+     "alt_ids": [],
+     "name": "Magician's Cord",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 22342,
+     "alt_ids": [],
+     "name": "Leggings of Torment",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13170,
+     "alt_ids": [],
+     "name": "Skyshroud Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226910,
+     "alt_ids": [
+      22072
+     ],
+     "name": "Deathmist Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22342,
+     "alt_ids": [],
+     "name": "Leggings of Torment",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 237820,
+     "alt_ids": [
+      22747
+     ],
+     "name": "Outrider's Silk Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14107,
+     "alt_ids": [],
+     "name": "Felcloth Pants",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280889,
+     "alt_ids": [
+      273943
+     ],
+     "name": "Demonheart Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 254111,
+     "alt_ids": [],
+     "name": "Fiery Sandals",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13369,
+     "alt_ids": [],
+     "name": "Fire Striders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 11822,
+     "alt_ids": [],
+     "name": "Omnicast Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226908,
+     "alt_ids": [
+      22076
+     ],
+     "name": "Deathmist Sandals",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18735,
+     "alt_ids": [],
+     "name": "Maleki's Footwraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 275738,
+     "alt_ids": [],
+     "name": "Jereman's Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 2,
+     "note": "timesaver BiS alt/other column"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 12543,
+     "alt_ids": [],
+     "name": "Songstone of Ironforge",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13001,
+     "alt_ids": [],
+     "name": "Maiden's Circle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18354,
+     "alt_ids": [],
+     "name": "Pimgib's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 2,
+     "note": "timesaver BiS alt/other column"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 4,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 18372,
+     "alt_ids": [],
+     "name": "Blade of the New Moon",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18372,
+     "alt_ids": [],
+     "name": "Blade of the New Moon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13349,
+     "alt_ids": [],
+     "name": "Scepter of the Unholy",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 20214,
+     "alt_ids": [],
+     "name": "Mindfang",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13964,
+     "alt_ids": [],
+     "name": "Witchblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 22253,
+     "alt_ids": [],
+     "name": "Tome of the Lost",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18602,
+     "alt_ids": [],
+     "name": "Tome of Sacrifice",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19311,
+     "alt_ids": [],
+     "name": "Tome of Fiery Arcana",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 4696,
+     "alt_ids": [],
+     "name": "Lapidis Tankard of Tidesippe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 11904,
+     "alt_ids": [],
+     "name": "Spirit of Aquementas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 19309,
+     "alt_ids": [],
+     "name": "Tome of Shadow Force",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19315,
+     "alt_ids": [],
+     "name": "Therazane's Touch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 279246,
+     "alt_ids": [],
+     "name": "Torch of Light",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/demonology",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 13938,
+     "alt_ids": [],
+     "name": "Bonecreeper Stylus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 13396,
+     "alt_ids": [],
+     "name": "Skul's Ghastly Touch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22408,
+     "alt_ids": [],
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-demonology-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ]
+  },
+  "destruction": {
+   "head": [
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 14140,
+     "alt_ids": [],
+     "name": "Mooncloth Circlet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22267,
+     "alt_ids": [],
+     "name": "Spellweaver's Turban",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18727,
+     "alt_ids": [],
+     "name": "Crimson Felt Hat",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226909,
+     "alt_ids": [
+      22074
+     ],
+     "name": "Deathmist Mask",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 280072,
+     "alt_ids": [],
+     "name": "Cowl of Dark Ambition",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "neck": [
+    {
+     "id": 19426,
+     "alt_ids": [],
+     "name": "Orb of the Darkmoon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 23125,
+     "alt_ids": [],
+     "name": "Chains of the Lich",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 18691,
+     "alt_ids": [],
+     "name": "Dark Advisor's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 12103,
+     "alt_ids": [],
+     "name": "Star of Mystaria",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22149,
+     "alt_ids": [],
+     "name": "Beads of Ogre Mojo",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18691,
+     "alt_ids": [],
+     "name": "Dark Advisor's Pendant",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 272804,
+     "alt_ids": [],
+     "name": "Premier Marshal's Dreadweave Shoulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 19050,
+     "alt_ids": [],
+     "name": "Mantle of the Timbermaw",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226912,
+     "alt_ids": [
+      22073
+     ],
+     "name": "Deathmist Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 280882,
+     "alt_ids": [
+      273942
+     ],
+     "name": "Demonheart Spaulders",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18681,
+     "alt_ids": [],
+     "name": "Burial Shawl",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22412,
+     "alt_ids": [],
+     "name": "Thuzadin Mantle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "back": [
+    {
+     "id": 15421,
+     "alt_ids": [],
+     "name": "Shroud of the Exile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19086,
+     "alt_ids": [],
+     "name": "Stormpike Sage's Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18350,
+     "alt_ids": [],
+     "name": "Amplifying Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 19085,
+     "alt_ids": [],
+     "name": "Frostwolf Advisor's Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 279269,
+     "alt_ids": [],
+     "name": "Fel Cape",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 3475,
+     "alt_ids": [],
+     "name": "Cloak of Flames",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13007,
+     "alt_ids": [],
+     "name": "Mageflame Cloak",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "chest": [
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 272805,
+     "alt_ids": [],
+     "name": "Premier Field Marshal's Dreadweave Robe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 14153,
+     "alt_ids": [],
+     "name": "Robe of the Void",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 280057,
+     "alt_ids": [],
+     "name": "Robes of Dark Summons",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18385,
+     "alt_ids": [],
+     "name": "Robe of Everlasting Night",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 14136,
+     "alt_ids": [],
+     "name": "Robe of Winter Night",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 279266,
+     "alt_ids": [],
+     "name": "Robes of Fiery Devastation",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 254123,
+     "alt_ids": [],
+     "name": "Runecloth Cuffs",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 226907,
+     "alt_ids": [
+      22071
+     ],
+     "name": "Deathmist Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19597,
+     "alt_ids": [
+      19596,
+      19595
+     ],
+     "name": "Dryad's Wrist Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13107,
+     "alt_ids": [],
+     "name": "Magiskull Cuffs",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18497,
+     "alt_ids": [],
+     "name": "Sublime Wristguards",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226907,
+     "alt_ids": [
+      22071
+     ],
+     "name": "Deathmist Bracers",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "hands": [
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13253,
+     "alt_ids": [],
+     "name": "Hands of Power",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 226911,
+     "alt_ids": [
+      22077
+     ],
+     "name": "Deathmist Wraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 14146,
+     "alt_ids": [],
+     "name": "Gloves of Spell Mastery",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18407,
+     "alt_ids": [],
+     "name": "Felcloth Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18408,
+     "alt_ids": [],
+     "name": "Inferno Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 280888,
+     "alt_ids": [
+      273941
+     ],
+     "name": "Demonheart Gloves",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "waist": [
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 20099,
+     "alt_ids": [
+      20098,
+      20097,
+      20047
+     ],
+     "name": "Highlander's Cloth Girdle",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18405,
+     "alt_ids": [],
+     "name": "Belt of the Archmage",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 226905,
+     "alt_ids": [
+      22070
+     ],
+     "name": "Deathmist Belt",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 272393,
+     "alt_ids": [],
+     "name": "Magician's Cord",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 22342,
+     "alt_ids": [],
+     "name": "Leggings of Torment",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 13170,
+     "alt_ids": [],
+     "name": "Skyshroud Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 280886,
+     "alt_ids": [
+      273940
+     ],
+     "name": "Demonheart Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226910,
+     "alt_ids": [
+      22072
+     ],
+     "name": "Deathmist Leggings",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280889,
+     "alt_ids": [
+      273943
+     ],
+     "name": "Demonheart Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 280889,
+     "alt_ids": [
+      273943
+     ],
+     "name": "Demonheart Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 11822,
+     "alt_ids": [],
+     "name": "Omnicast Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 280889,
+     "alt_ids": [
+      273943
+     ],
+     "name": "Demonheart Boots",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 226908,
+     "alt_ids": [
+      22076
+     ],
+     "name": "Deathmist Sandals",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18735,
+     "alt_ids": [],
+     "name": "Maleki's Footwraps",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "finger": [
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 275738,
+     "alt_ids": [],
+     "name": "Jereman's Bauble",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 2,
+     "note": "timesaver BiS alt/other column"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 12543,
+     "alt_ids": [],
+     "name": "Songstone of Ironforge",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13001,
+     "alt_ids": [],
+     "name": "Maiden's Circle",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13392,
+     "alt_ids": [],
+     "name": "The Postmaster's Seal",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 6,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 21563,
+     "alt_ids": [],
+     "name": "Don Rodrigo's Band",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 7,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 274615,
+     "alt_ids": [],
+     "name": "Heart of the Primeval",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18354,
+     "alt_ids": [],
+     "name": "Pimgib's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 2,
+     "note": "timesaver BiS alt/other column"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 4,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 12930,
+     "alt_ids": [],
+     "name": "Briarwood Reed",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 18372,
+     "alt_ids": [],
+     "name": "Blade of the New Moon",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 22383,
+     "alt_ids": [],
+     "name": "Sageblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 18396,
+     "alt_ids": [],
+     "name": "Mind Carver",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 287034,
+     "alt_ids": [],
+     "name": "Grove Subjugator's Blade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13964,
+     "alt_ids": [],
+     "name": "Witchblade",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18372,
+     "alt_ids": [],
+     "name": "Blade of the New Moon",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 22253,
+     "alt_ids": [],
+     "name": "Tome of the Lost",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 18602,
+     "alt_ids": [],
+     "name": "Tome of Sacrifice",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 1,
+     "note": "rankedboost BiS"
+    },
+    {
+     "id": 19311,
+     "alt_ids": [],
+     "name": "Tome of Fiery Arcana",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 2,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 4696,
+     "alt_ids": [],
+     "name": "Lapidis Tankard of Tidesippe",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/warlock/",
+     "rank": 3,
+     "note": "rankedboost alt/other column"
+    },
+    {
+     "id": 18316,
+     "alt_ids": [],
+     "name": "Obsidian Bauble",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22253,
+     "alt_ids": [],
+     "name": "Tome of the Lost",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 13353,
+     "alt_ids": [],
+     "name": "Book of the Dead",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 279246,
+     "alt_ids": [],
+     "name": "Torch of Light",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/warlock/destruction",
+     "rank": 1,
+     "note": "timesaver BiS BiS"
+    },
+    {
+     "id": 13938,
+     "alt_ids": [],
+     "name": "Bonecreeper Stylus",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 1,
+     "note": "conquestcapped BiS"
+    },
+    {
+     "id": 22408,
+     "alt_ids": [],
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 2,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 18761,
+     "alt_ids": [],
+     "name": "Oblivion's Touch",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 3,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 249385,
+     "alt_ids": [],
+     "name": "Brilliant Wand",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 4,
+     "note": "conquestcapped alt/other column"
+    },
+    {
+     "id": 15282,
+     "alt_ids": [],
+     "name": "Dragon Finger",
+     "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-destruction-warlock-bis/",
+     "rank": 5,
+     "note": "conquestcapped alt/other column"
+    }
+   ]
+  }
+ },
+ "none": {},
+ "rejected": [
+  {
+   "url": "https://www.icy-veins.com/wow-forever/affliction-warlock-ranged-dps-pve-gear-best-in-slot",
+   "why": "Forever page but placeholder, awaiting max-level gear review (also demonology/destruction)"
+  },
+  {
+   "url": "https://wowvendor.com/media/wow-forever/warlock-bis/",
+   "why": "level 30 beta-build guide"
+  },
+  {
+   "url": "https://wowtbc.gg/warcraftforever/bis-list/demonology-warlock/",
+   "why": "not fetched; unclear phase"
+  },
+  {
+   "url": "https://www.icy-veins.com/wow-classic/warlock-dps-pre-raid-gear",
+   "why": "Classic Era, not Forever"
+  }
+ ]
+}

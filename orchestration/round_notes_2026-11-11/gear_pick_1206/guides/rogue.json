@@ -1,0 +1,4414 @@
+{
+ "guides": [
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+   "title": "WoW Forever Rogue Pre-Raid BiS (Combat)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (+Phase 1 preview)",
+   "specs": [
+    "rogue_combat_swords",
+    "rogue_combat_daggers"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+   "title": "WoW Forever Rogue Pre-Raid BiS (Assassination)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (+Phase 1 preview)",
+   "specs": [
+    "rogue_assassination",
+    "rogue_seal_fate_daggers",
+    "rogue_seal_fate_swords"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/rogue/subtlety",
+   "title": "WoW Forever Rogue Pre-Raid BiS (Subtlety)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-01",
+   "phase": "pre-raid (+Phase 1 preview)",
+   "specs": [
+    "rogue_subtlety"
+   ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+   "title": "WoW Forever Rogue BiS List",
+   "author_or_site": "rankedboost.com",
+   "date": "2026-11-28",
+   "phase": "Pre-Raid",
+   "specs": [
+    "rogue_combat_swords",
+    "rogue_combat_daggers",
+    "rogue_assassination",
+    "rogue_seal_fate_daggers",
+    "rogue_subtlety",
+    "rogue_seal_fate_swords"
+   ]
+  }
+ ],
+ "specs": {
+  "rogue_combat_swords": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19984,
+     "alt_ids": [],
+     "name": "Ebon Mask",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 11626,
+     "alt_ids": [],
+     "name": "Blackveil Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 16721,
+     "alt_ids": [],
+     "name": "Shadowcraft Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 22204,
+     "alt_ids": [],
+     "name": "Wristguards of Renown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 226830,
+     "alt_ids": [
+      22004
+     ],
+     "name": "Darkmantle Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "hands": [
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22325,
+     "alt_ids": [],
+     "name": "Belt of the Trickster",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 252474,
+     "alt_ids": [],
+     "name": "Skulker's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13252,
+     "alt_ids": [],
+     "name": "Cloudrunner Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276746,
+     "alt_ids": [],
+     "name": "Defias Enforcer's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16711,
+     "alt_ids": [],
+     "name": "Shadowcraft Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13210,
+     "alt_ids": [],
+     "name": "Pads of the Dread Wolf",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 9533,
+     "alt_ids": [],
+     "name": "Masons Fraternity Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 275009,
+     "alt_ids": [],
+     "name": "Emblem of Slamming",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "sword"
+    },
+    {
+     "id": 1728,
+     "alt_ids": [],
+     "name": "Teebu's Blazing Longsword",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "sword, BoE"
+    },
+    {
+     "id": 12940,
+     "alt_ids": [],
+     "name": "Dal'Rend's Sacred Charge",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "sword"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "mace, page BiS MH"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "sword"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "mace, page BiS OH"
+    }
+   ]
+  },
+  "rogue_combat_daggers": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19984,
+     "alt_ids": [],
+     "name": "Ebon Mask",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 11626,
+     "alt_ids": [],
+     "name": "Blackveil Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 16721,
+     "alt_ids": [],
+     "name": "Shadowcraft Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 22204,
+     "alt_ids": [],
+     "name": "Wristguards of Renown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 226830,
+     "alt_ids": [
+      22004
+     ],
+     "name": "Darkmantle Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "hands": [
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22325,
+     "alt_ids": [],
+     "name": "Belt of the Trickster",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 252474,
+     "alt_ids": [],
+     "name": "Skulker's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13252,
+     "alt_ids": [],
+     "name": "Cloudrunner Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276746,
+     "alt_ids": [],
+     "name": "Defias Enforcer's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16711,
+     "alt_ids": [],
+     "name": "Shadowcraft Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13210,
+     "alt_ids": [],
+     "name": "Pads of the Dread Wolf",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 9533,
+     "alt_ids": [],
+     "name": "Masons Fraternity Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 275009,
+     "alt_ids": [],
+     "name": "Emblem of Slamming",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "dagger, BiS"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "dagger"
+    },
+    {
+     "id": 14555,
+     "alt_ids": [],
+     "name": "Alcor's Sunrazor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "dagger, BoE"
+    },
+    {
+     "id": 280021,
+     "alt_ids": [],
+     "name": "Tooth of the Matriarch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 1,
+     "note": "mace (page BiS combat OH)"
+    },
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 2,
+     "note": "dagger"
+    },
+    {
+     "id": 12783,
+     "alt_ids": [],
+     "name": "Heartseeker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/combat",
+     "rank": 3,
+     "note": "dagger"
+    }
+   ]
+  },
+  "rogue_assassination": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19984,
+     "alt_ids": [],
+     "name": "Ebon Mask",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 11626,
+     "alt_ids": [],
+     "name": "Blackveil Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 16721,
+     "alt_ids": [],
+     "name": "Shadowcraft Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 22204,
+     "alt_ids": [],
+     "name": "Wristguards of Renown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 226830,
+     "alt_ids": [
+      22004
+     ],
+     "name": "Darkmantle Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "hands": [
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22325,
+     "alt_ids": [],
+     "name": "Belt of the Trickster",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 252474,
+     "alt_ids": [],
+     "name": "Skulker's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13252,
+     "alt_ids": [],
+     "name": "Cloudrunner Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276746,
+     "alt_ids": [],
+     "name": "Defias Enforcer's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16711,
+     "alt_ids": [],
+     "name": "Shadowcraft Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13210,
+     "alt_ids": [],
+     "name": "Pads of the Dread Wolf",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 9533,
+     "alt_ids": [],
+     "name": "Masons Fraternity Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 275009,
+     "alt_ids": [],
+     "name": "Emblem of Slamming",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "dagger, BiS"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "dagger"
+    },
+    {
+     "id": 14555,
+     "alt_ids": [],
+     "name": "Alcor's Sunrazor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "dagger, BoE"
+    },
+    {
+     "id": 280021,
+     "alt_ids": [],
+     "name": "Tooth of the Matriarch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "mace, BiS"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "mace"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "sword"
+    },
+    {
+     "id": 12783,
+     "alt_ids": [],
+     "name": "Heartseeker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ]
+  },
+  "rogue_seal_fate_daggers": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19984,
+     "alt_ids": [],
+     "name": "Ebon Mask",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 11626,
+     "alt_ids": [],
+     "name": "Blackveil Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 16721,
+     "alt_ids": [],
+     "name": "Shadowcraft Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 22204,
+     "alt_ids": [],
+     "name": "Wristguards of Renown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 226830,
+     "alt_ids": [
+      22004
+     ],
+     "name": "Darkmantle Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "hands": [
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22325,
+     "alt_ids": [],
+     "name": "Belt of the Trickster",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 252474,
+     "alt_ids": [],
+     "name": "Skulker's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13252,
+     "alt_ids": [],
+     "name": "Cloudrunner Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276746,
+     "alt_ids": [],
+     "name": "Defias Enforcer's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16711,
+     "alt_ids": [],
+     "name": "Shadowcraft Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13210,
+     "alt_ids": [],
+     "name": "Pads of the Dread Wolf",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 9533,
+     "alt_ids": [],
+     "name": "Masons Fraternity Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 275009,
+     "alt_ids": [],
+     "name": "Emblem of Slamming",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "dagger, BiS"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "dagger"
+    },
+    {
+     "id": 14555,
+     "alt_ids": [],
+     "name": "Alcor's Sunrazor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "dagger, BoE"
+    },
+    {
+     "id": 280021,
+     "alt_ids": [],
+     "name": "Tooth of the Matriarch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "mace, BiS"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "mace"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "sword"
+    },
+    {
+     "id": 12783,
+     "alt_ids": [],
+     "name": "Heartseeker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ]
+  },
+  "rogue_subtlety": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19984,
+     "alt_ids": [],
+     "name": "Ebon Mask",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 11626,
+     "alt_ids": [],
+     "name": "Blackveil Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 16721,
+     "alt_ids": [],
+     "name": "Shadowcraft Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 22204,
+     "alt_ids": [],
+     "name": "Wristguards of Renown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 226830,
+     "alt_ids": [
+      22004
+     ],
+     "name": "Darkmantle Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "hands": [
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22325,
+     "alt_ids": [],
+     "name": "Belt of the Trickster",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 252474,
+     "alt_ids": [],
+     "name": "Skulker's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13252,
+     "alt_ids": [],
+     "name": "Cloudrunner Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276746,
+     "alt_ids": [],
+     "name": "Defias Enforcer's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16711,
+     "alt_ids": [],
+     "name": "Shadowcraft Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13210,
+     "alt_ids": [],
+     "name": "Pads of the Dread Wolf",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 9533,
+     "alt_ids": [],
+     "name": "Masons Fraternity Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 275009,
+     "alt_ids": [],
+     "name": "Emblem of Slamming",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 19166,
+     "alt_ids": [],
+     "name": "Black Amnesty",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "dagger, BiS"
+    },
+    {
+     "id": 12590,
+     "alt_ids": [],
+     "name": "Felstriker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "dagger"
+    },
+    {
+     "id": 14555,
+     "alt_ids": [],
+     "name": "Alcor's Sunrazor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "dagger, BoE"
+    },
+    {
+     "id": 280021,
+     "alt_ids": [],
+     "name": "Tooth of the Matriarch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "mace, BiS"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "mace"
+    },
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "sword"
+    },
+    {
+     "id": 12783,
+     "alt_ids": [],
+     "name": "Heartseeker",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "dagger"
+    }
+   ]
+  },
+  "rogue_seal_fate_swords": {
+   "head": [
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12587,
+     "alt_ids": [],
+     "name": "Eye of Rend",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19984,
+     "alt_ids": [],
+     "name": "Ebon Mask",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 279253,
+     "alt_ids": [],
+     "name": "Outlaw's Collar",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "neck": [
+    {
+     "id": 22150,
+     "alt_ids": [],
+     "name": "Beads of Ogre Might",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 275736,
+     "alt_ids": [],
+     "name": "Horn of Ve'han",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276740,
+     "alt_ids": [],
+     "name": "Sentimental Locket",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 16309,
+     "alt_ids": [],
+     "name": "Drakefire Amulet",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13002,
+     "alt_ids": [],
+     "name": "Lady Alizabeth's Pendant",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "shoulder": [
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12082,
+     "alt_ids": [],
+     "name": "Wyrmhide Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 14503,
+     "alt_ids": [],
+     "name": "Death's Clutch",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280876,
+     "alt_ids": [
+      273930
+     ],
+     "name": "Grimstitch Spaulders",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "back": [
+    {
+     "id": 13340,
+     "alt_ids": [],
+     "name": "Cape of the Black Baron",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22269,
+     "alt_ids": [],
+     "name": "Shadow Prowler's Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 11626,
+     "alt_ids": [],
+     "name": "Blackveil Cape",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "chest": [
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 252484,
+     "alt_ids": [],
+     "name": "Timbermaw Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 16721,
+     "alt_ids": [],
+     "name": "Shadowcraft Tunic",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13944,
+     "alt_ids": [],
+     "name": "Tombstone Breastplate",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "wrist": [
+    {
+     "id": 12966,
+     "alt_ids": [],
+     "name": "Blackmist Armguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 274599,
+     "alt_ids": [],
+     "name": "Oathbound Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18375,
+     "alt_ids": [],
+     "name": "Bracers of the Eclipse",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 22204,
+     "alt_ids": [],
+     "name": "Wristguards of Renown",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 226830,
+     "alt_ids": [
+      22004
+     ],
+     "name": "Darkmantle Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 13120,
+     "alt_ids": [],
+     "name": "Deepfury Bracers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS (crafted/solo list)"
+    }
+   ],
+   "hands": [
+    {
+     "id": 21278,
+     "alt_ids": [],
+     "name": "Stormshroud Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 15063,
+     "alt_ids": [],
+     "name": "Devilsaur Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 19049,
+     "alt_ids": [],
+     "name": "Timbermaw Brawlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280875,
+     "alt_ids": [
+      273929
+     ],
+     "name": "Grimstitch Gloves",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "waist": [
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22325,
+     "alt_ids": [],
+     "name": "Belt of the Trickster",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 252474,
+     "alt_ids": [],
+     "name": "Skulker's Leather Waistguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13252,
+     "alt_ids": [],
+     "name": "Cloudrunner Girdle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 19044,
+     "alt_ids": [],
+     "name": "Might of the Timbermaw",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "legs": [
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18736,
+     "alt_ids": [],
+     "name": "Plaguehound Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 12963,
+     "alt_ids": [],
+     "name": "Blademaster Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 276746,
+     "alt_ids": [],
+     "name": "Defias Enforcer's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280872,
+     "alt_ids": [
+      273928
+     ],
+     "name": "Grimstitch Pants",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "feet": [
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 16711,
+     "alt_ids": [],
+     "name": "Shadowcraft Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18506,
+     "alt_ids": [],
+     "name": "Mongoose Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 13210,
+     "alt_ids": [],
+     "name": "Pads of the Dread Wolf",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 280878,
+     "alt_ids": [
+      273931
+     ],
+     "name": "Grimstitch Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "finger": [
+    {
+     "id": 17713,
+     "alt_ids": [],
+     "name": "Blackstone Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 22339,
+     "alt_ids": [],
+     "name": "Rune Band of Wizardry",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13098,
+     "alt_ids": [],
+     "name": "Painweaver Band",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 12548,
+     "alt_ids": [],
+     "name": "Magni's Will",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 22433,
+     "alt_ids": [],
+     "name": "Don Mauricio's Band of Domination",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 9533,
+     "alt_ids": [],
+     "name": "Masons Fraternity Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 275981,
+     "alt_ids": [],
+     "name": "Warden's Signet of Ferocity",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    },
+    {
+     "id": 18500,
+     "alt_ids": [],
+     "name": "Tarnished Elven Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 2,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "trinket": [
+    {
+     "id": 18473,
+     "alt_ids": [
+      18472,
+      18471,
+      18470,
+      18469,
+      18468,
+      18467,
+      18466,
+      18465
+     ],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 270275,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Medallion",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 13382,
+     "alt_ids": [],
+     "name": "Cannonball Runner",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 5,
+     "note": "alt (rank 5)"
+    },
+    {
+     "id": 276337,
+     "alt_ids": [],
+     "name": "Thaelemaches' Talisman",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 6,
+     "note": "alt (rank 6)"
+    },
+    {
+     "id": 275009,
+     "alt_ids": [],
+     "name": "Emblem of Slamming",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 7,
+     "note": "alt (rank 7)"
+    },
+    {
+     "id": 270276,
+     "alt_ids": [],
+     "name": "Cleansed Vilebranch Icon",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 8,
+     "note": "alt (rank 8)"
+    },
+    {
+     "id": 18537,
+     "alt_ids": [],
+     "name": "Counterattack Lodestone",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "ranged": [
+    {
+     "id": 18323,
+     "alt_ids": [],
+     "name": "Satyr's Bow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 12651,
+     "alt_ids": [],
+     "name": "Blackcrow",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "alt (rank 2)"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "alt (rank 3)"
+    },
+    {
+     "id": 280020,
+     "alt_ids": [],
+     "name": "Deep Jungle Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 4,
+     "note": "alt (rank 4)"
+    },
+    {
+     "id": 22318,
+     "alt_ids": [],
+     "name": "Malgen's Long Bow",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/rogue/",
+     "rank": 1,
+     "note": "rankedboost pre-raid BiS"
+    }
+   ],
+   "mainhand": [
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "sword"
+    },
+    {
+     "id": 1728,
+     "alt_ids": [],
+     "name": "Teebu's Blazing Longsword",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "sword, BoE"
+    },
+    {
+     "id": 12940,
+     "alt_ids": [],
+     "name": "Dal'Rend's Sacred Charge",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 3,
+     "note": "sword"
+    }
+   ],
+   "offhand": [
+    {
+     "id": 279259,
+     "alt_ids": [],
+     "name": "Ironwood Blade",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 1,
+     "note": "sword"
+    },
+    {
+     "id": 279261,
+     "alt_ids": [],
+     "name": "Greenhammer",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/rogue/assassination",
+     "rank": 2,
+     "note": "mace"
+    }
+   ]
+  }
+ },
+ "none": {
+  "rogue_seal_fate_swords": "no dedicated Seal Fate guide for any spec; timesaver/rankedboost give one list per Assassination/Combat/Subtlety with no sword/dagger split. Sword MH/OH options taken from sword items on the Combat/Assassination pages (my inference from db weaponType). Searched: WoW Forever rogue BiS, phase 0 combat swords daggers",
+  "rogue_seal_fate_daggers": "same as above; reuses Assassination page lists"
+ },
+ "rejected": [
+  {
+   "url": "https://www.icy-veins.com/wow-forever/combat-rogue-melee-dps-pve-gear-best-in-slot",
+   "why": "Forever page but 403 on fetch; search snippet says pre-raid list empty/too early (Assassination updated 2026-11-09)"
+  },
+  {
+   "url": "https://www.icy-veins.com/wow-forever/subtlety-rogue-melee-dps-pve-gear-best-in-slot",
+   "why": "Forever, beta-era (level 30), no level 60 gear"
+  },
+  {
+   "url": "https://www.skill-capped.com/wowarticles/forever/guides/subtlety-rogue-pvp-guide/gearing/",
+   "why": "PvP guide, no level 60 gear yet"
+  },
+  {
+   "url": "rankedboost PvP BiS table",
+   "why": "PvP-only gear (Premier Grand Marshal etc.) omitted"
+  }
+ ]
+}
