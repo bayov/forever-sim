@@ -11,10 +11,10 @@ hunter__marksmanship                   NightElf 1013.9  Orc 1012.8  SkyborneHigh
 hunter__survival-tallstrider           Orc 914.4  SkyborneHighOrder 913.2  NightElf 911.1  SkyborneWindshaper 910.7  Human 907.9  Troll 905.0  Dwarf 902.2  Tauren 896.1
 hunter__survival-wolf                  Orc 922.9  SkyborneHighOrder 922.4  SkyborneWindshaper 919.9  NightElf 919.2  Human 916.1  Troll 914.7  Dwarf 910.4  Tauren 904.1
 hunter__survival                       Orc 947.2  SkyborneHighOrder 944.7  NightElf 942.8  SkyborneWindshaper 942.2  Human 939.6  Troll 937.8  Dwarf 933.4  Tauren 927.3
-mage__arcane                           Undead 835.9  Gnome 831.6  Human 826.6  Orc 825.7  Troll 823.8  SkyborneHighOrder 821.3
-mage__fire                             Undead 915.5  Gnome 914.7  Human 913.3  Orc 909.4  Troll 905.6  SkyborneHighOrder 897.7
-mage__frost                            Undead 726.5  SkyborneHighOrder 724.2  Troll 717.5  Gnome 717.1  Orc 716.8  Human 716.0
-mage__frostfire                        Gnome 855.7  Human 853.1  Undead 850.2  SkyborneHighOrder 849.1  Troll 844.0  Orc 842.6
+mage__arcane                           Undead 853.3  Gnome 851.6  Human 846.4  Orc 844.6  Troll 842.5  SkyborneHighOrder 840.5
+mage__fire                             Undead 933.6  Gnome 926.6  Human 924.1  Orc 922.0  Troll 918.7  SkyborneHighOrder 907.4
+mage__frost                            Undead 734.4  SkyborneHighOrder 730.8  Gnome 725.0  Orc 724.9  Troll 724.8  Human 722.9
+mage__frostfire                        Gnome 868.7  Human 865.5  Undead 863.2  SkyborneHighOrder 861.1  Orc 857.0  Troll 856.8
 paladin__level_60                      Undead 960.6  Human 954.4  Dwarf 947.2
 paladin__level_60_shock_ret            Undead 919.2  Dwarf 917.6  Human 914.3
 paladin__level_60_sub_holy             Dwarf 930.0  Undead 928.9  Human 923.8
@@ -30,9 +30,9 @@ rogue__subtlety                        Undead 1022.7  Orc 1014.5  NightElf 1013.
 shaman__elemental-level60-mana-tide    SkyborneWindshaper 851.4  Troll 843.4  Orc 842.7  Dwarf 842.1  Tauren 833.9
 shaman__elemental-level60              SkyborneWindshaper 867.7  Troll 859.9  Orc 858.0  Dwarf 857.5  Tauren 849.1
 shaman__enhancement-imp-gw             Orc 1043.5  SkyborneWindshaper 1041.7  Troll 1037.3  Dwarf 1033.4  Tauren 1031.1
-shaman__enhancement-level60            Orc 1054.4  SkyborneWindshaper 1051.9  Troll 1050.9  Dwarf 1044.0  Tauren 1042.5
-shaman__enhancement-mana-tide          Orc 947.2  SkyborneWindshaper 945.0  Troll 944.2  Dwarf 936.8  Tauren 936.3
-shaman__enhancement-water-shield       Orc 993.1  SkyborneWindshaper 989.2  Troll 986.6  Dwarf 981.8  Tauren 981.4
+shaman__enhancement-level60            Orc 1059.0  SkyborneWindshaper 1056.4  Troll 1053.2  Dwarf 1047.2  Tauren 1046.5
+shaman__enhancement-mana-tide          Orc 949.1  SkyborneWindshaper 945.4  Troll 945.3  Dwarf 938.0  Tauren 937.5
+shaman__enhancement-water-shield       Orc 995.6  SkyborneWindshaper 990.5  Troll 988.7  Dwarf 983.8  Tauren 983.5
 warlock__affliction                    Undead 935.8  Orc 933.6  Human 931.7  Gnome 926.8  Troll 923.4
 warlock__affliction_shadow_bolt        Undead 820.1  Human 812.8  Orc 812.7  Troll 808.0  Gnome 807.0
 warlock__demonology                    Undead 898.6  Orc 891.3  Human 890.0  Gnome 886.7  Troll 886.0

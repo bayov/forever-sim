@@ -2,6 +2,20 @@
 
 ## Open
 
+### healer_fairness-20261206-1: the page's raid healer carry predates the Frost mage filler's Phase 0 re-rank, which cut every raid healer 0.11-0.13
+- severity: medium (the page's raid carries are 6-7% high; the raid order is unchanged)
+- affects: `ui/dps_report/data/heal_builds.json`, raid role (Holy priest, druid, shaman, paladin); the tank row is unchanged
+- found: 2026-12-06, master 6069ef8be
+- evidence: 3289048df re-geared `tools/dps_report/req/mage__frost.json` (the raid role's 7 fillers, ruling on -20261124-1)
+  with the re-ranked Phase 0 list (9 slots). Full bench (seed 101, 1,000 it, `tools/audit/healer_rotations/baseline.sh`,
+  `ref/healer_fairness/bench_6069ef8.tsv` against `bench_001cdfc.tsv`): all 35 tank cells identical; raid Holy 1.824 -> 1.703,
+  druid 1.739 -> 1.605, shaman 1.708 -> 1.586, paladin 1.681 -> 1.570, every one of the 28 raid cells down (-0.058..-0.225).
+  Same binary with `-filler` set to fec6eefac's mage__frost.json gives the raid shaman Onyxia 1.226 and Golemagg 3.023,
+  pass 43's cells exactly, so the filler is the whole shift. The page still shows 1.8244 / 1.739 / 1.708 / 1.6811.
+- proposed fix: regenerate the healer rows of the report (`heal_builds.json`) on master, as the ruling on -20261124-1 expects
+  whenever the filler's gear moves.
+- needs: orchestrator fix
+
 ### healer_fairness-20261124-1: the raid role's filler is the DPS report's Frost mage, so its move to Phase 0 gear cut every raid healer's carry 1-3%, unevenly, and put the shaman last
 - severity: high (raid shaman 1.390 -> 1.344, second-to-last to last; raid druid 1.385 -> 1.372, last to third)
 - affects: every raid healer preset in healbench's raid role (`tools/healbench/req/*_raid.json`); the tank role has no fillers
@@ -27,6 +41,9 @@
   (golemagg -0.042), matching the third filler item swap healer_rotations logged at ab3fff700 (7829e00f1, two
   items in `mage__frost.json`; its 2026-11-26 update in `findings/healer_rotations.md`). Raid row
   now Holy 1.440, druid 1.351, shaman 1.348, paladin 1.343 (the last three on their Phase 0 lists except the druid).
+- evidence (pass 45, 2026-12-06, master 6069ef8be): the mage Phase 0 re-rank (3289048df, 9 filler slots) cuts the raid row
+  again, Holy -0.121, druid -0.134, shaman -0.122, paladin -0.111 (now 1.703 / 1.605 / 1.586 / 1.570, order unchanged); the
+  old filler on the same binary restores pass 43's cells exactly. Page staleness is -20261206-1.
 
 ### healer_fairness-20261115-1: Wild Growth's doubled tick (0.033 -> 0.066) lowers the raid druid's carry, 1.414 -> 1.392, from third to last; the preset isn't re-tuned for it
 - severity: high (the raid druid drops from third to last in the raid role, 0.020 behind the shaman's 1.412)

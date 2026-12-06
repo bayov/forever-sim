@@ -205,7 +205,13 @@ func readPvpRanks(path string, ranked map[int32]bool) error {
 // Lightning Shield and mana pool, a paladin's mana, a druid's forms and spells. A caster counts
 // only the schools it casts (spellSchoolsFor), so a mage's pool skips "of Shadow Wrath".
 func usefulSuffix(class proto.Class, s *proto.ItemRandomSuffix) bool {
-	st := stats.FromFloatArray(s.Stats)
+	return usefulStats(class, s.Stats)
+}
+
+// usefulStats is usefulSuffix's test on any stat array: an item's own stats, for an item
+// whose every suffix is useless (below).
+func usefulStats(class proto.Class, arr []float64) bool {
+	st := stats.FromFloatArray(arr)
 	physical := st[stats.Agility] + st[stats.Strength] + st[stats.AttackPower] + st[stats.MeleeCrit] + st[stats.MeleeHit] + st[stats.Stamina]
 	if class == proto.Class_ClassHunter {
 		physical += st[stats.RangedAttackPower]
@@ -321,8 +327,19 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 			pool[slot] = append(pool[slot], gearOption{spec: &proto.ItemSpec{Id: item.Id}, name: item.Name, twoHand: twoHand, unsourced: unsourced, once: once})
 			return
 		}
+		added := false
 		for _, id := range item.RandomSuffixOptions {
 			if s, ok := suffixes[id]; ok && usefulSuffix(class, s) && (!hitOnly || itemHit || hasHit(s.Stats)) {
+				pool[slot] = append(pool[slot], gearOption{spec: &proto.ItemSpec{Id: item.Id, RandomSuffix: id}, name: item.Name + " " + s.Name,
+					twoHand: twoHand, unsourced: unsourced, once: once, suffixStats: s.Stats})
+				added = true
+			}
+		}
+		// An item with stats of its own whose every roll is a resistance (Dragonskin Cowl,
+		// 2026-12-06) stays in with its first roll, which adds nothing the sim values.
+		if !added && usefulStats(class, item.Stats) && (!hitOnly || itemHit) {
+			id := item.RandomSuffixOptions[0]
+			if s, ok := suffixes[id]; ok {
 				pool[slot] = append(pool[slot], gearOption{spec: &proto.ItemSpec{Id: item.Id, RandomSuffix: id}, name: item.Name + " " + s.Name,
 					twoHand: twoHand, unsourced: unsourced, once: once, suffixStats: s.Stats})
 			}
