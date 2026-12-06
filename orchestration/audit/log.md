@@ -861,3 +861,16 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-06 07:00 | tank_rotations | pass 46 | master 6069ef8be | quiet | baseline unchanged
 2026-12-06 07:00 | tank_gear | pass 28 | master 6069ef8be | 1 new finding | tank_gear-20261206-2 (medium): tank lists wear Watchers rings now out of pool
 2026-12-06 07:00 | tank_fairness | pass 48 | master 6069ef8be | 1 new finding | tank_fairness-20261206-1 (high): no tank list re-searched under no-gold-line ruling
+2026-12-06 19:24 | consumables | pass 132 | master ba4bd132d | quiet | Trueshot/Hunter's Mark rank hotfix only; stale ranks in assumptions_def.py noted on -2
+2026-12-06 19:24 | mechanics | pass 128 | master ba4bd132d | quiet | Dual Wield Spec finding resolved; no new mechanics
+2026-12-06 19:24 | healer_mechanics | pass 46 | master ba4bd132d | quiet | Holy Shock/Oath of Light hotfix values match ledger
+2026-12-06 19:24 | healer_rotations | pass 42 | master ba4bd132d | quiet | baseline moved <=0.005 carry, paladin tank healer only
+2026-12-06 19:24 | healer_fairness | pass 46 | master ba4bd132d | quiet | rankings unchanged; -20261206-1 still open
+2026-12-06 19:24 | tank_mechanics | pass 48 | master ba4bd132d | 1 new finding | tank_mechanics-20261206-1 (low): TestForeverWardenTank floor 0.05 vs 0.048 after gear re-rank
+2026-12-06 19:24 | tank_rotations | pass 47 | master ba4bd132d | 1 new finding | tank_rotations-20261206-1 (low): warrior Balanced Heroic Strike 30 rage beats 40 (+18.5)
+2026-12-06 19:24 | tank_gear | pass 29 | master ba4bd132d | 2 new findings | tank_gear-20261206-3/-4 (medium): skipped Outrider legs/helm worn; Warden presets lack alliance sets
+2026-12-06 19:24 | tank_fairness | pass 49 | master ba4bd132d | 1 new finding | tank_fairness-20261206-2 (high): paladin Balanced should use Seal of Righteousness (+70)
+2026-12-06 19:24 | results | pass 129 | master ba4bd132d | no new findings | published report stale (44 builds >1.2 off); evidence added to results-20261206-1
+2026-12-06 19:24 | rotations | pass 99 | master ba4bd132d | quiet | rogue finisher variants all lose; new baseline ba4bd13
+2026-12-06 19:24 | gear | pass 99 | master ba4bd132d | no new findings | phase0 flags 259->184; three open findings updated
+2026-12-06 19:24 | fairness | pass 80 | master ba4bd132d | 1 new finding | fairness-20261206-2 (high, needs user ruling): skipped items dropped from Enhancement only, 26 requests still wear them

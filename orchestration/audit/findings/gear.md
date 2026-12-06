@@ -9,6 +9,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - affects: shaman__enhancement-imp-gw
 - found: 2026-12-06, master 6069ef8be
 - evidence: `python3 tools/audit/gear/phase0_check.py` prints "its equipment is not level60_phase0". Request has neck 15411, hands 20133, waist 227008, legs 227005, ring 19325; the gear set (7b1165f5b, 68e86a240 re-rank, 1067.4) has 22403, 227006, 227018, 252486, 22433. The other three Enhancement requests match.
+- 2026-12-06 (pass 99): still open; the Enhancement list moved again (pins, 1050.8) and the imp-gw request still has the older set. Report 1029.2 vs main build 1044.0.
 - proposed fix: regenerate the request from the gear set (or note it deliberately differs).
 - needs: orchestrator fix
 
@@ -17,6 +18,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - affects: Affliction, Demonology, Destruction, Shadow, Smite, Arms, Fury 2H/DW, Retribution, Hunter BM/MM/LW/SV, all five rogue lists, Balance, Elemental, Feral; and the 12-06 Mage Frostfire list (Warden's Signet of Brilliance 275982 picked)
 - found: 2026-12-06, master 6069ef8be
 - evidence: `python3 tools/audit/gear/phase0_check.py` (259 flags: 158 "open item above pick", 97 "excluded"). 7b1165f5b ruled the Watchers, Warden's and Tracker's signets out (user, 2026-12-06); lists made 12-03/04 still pick Watcher's Signet of Brilliance/Ferocity (275977, 275976) and, for Frostfire, 275982. Largest gaps: Destruction Mindfang 20214 +15.0 (main hand), Elemental Mindfang +13.4, Subtlety Felstriker 12590 +13.3, Balance Hand of Edward the Odd 2243 +10.9, Combat Swords Teebu's Blazing Longsword 1728 +13.0, Hunter SV Teebu's +10.2, Smite +10.5. Cause: only Enhancement (12-06) and Mage were re-ranked on the new pool; 9a9c8f97e is the brief for the per-class re-rank, so this is the pass-doc case "a re-rank in progress", tracked here so none is forgotten. Tank lists (up to 88) are the tank pass's.
+- 2026-12-06 (pass 99, master ba4bd132d): flags 259 -> 184. Re-ranked and clean of Watchers signets: Affliction, Demonology, Destruction, Arms, Fury 2H/DW, Elemental, Enhancement, Marksmanship, the four Mage lists (remaining flags there: Arms Darkmoon Maelstrom +2.0, Demonology Bonecreeper Stylus +1.4, Enhancement Unstoppable Force +3.9 and Dryad's Wrist Bindings +1.4, and user-skipped picks). Still not re-ranked: Shadow, Smite, Retribution, Hunter BM/SV/LW, five rogue lists, Balance, Feral (all 12-03/04 lists). Druid Bear x3 and Restoration still pick the out signets (tank/healer passes).
 - proposed fix: re-rank each class on the item pool (bis_phase0.sh), then regenerate its requests; start with those already named in gear-20261206-1 (rogues, Marksmanship, Lone Wolf) since they are stale on the sim too. Re-run Mage Frostfire without the Warden signet.
 - needs: orchestrator fix
 
@@ -35,6 +37,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: list `dps` (sim commit) vs shared run 180s DPS: Assassination 831 (5f088bfe2) vs 957; Subtlety 804 (185c0b6f2) vs 1013; Combat Swords 872 vs 946; Combat Daggers 860 vs 901; Enhancement 951 vs 1038; Shadow 864 vs 900; Hunter MM 1067 vs 1012; Lone Wolf 1104 vs 995. `git log 5f088bfe2..origin/master -- sim/rogue sim/hunter sim/shaman sim/priest` shows the Dec 4/5 class tuning (aab9b8573 rogue, 001f66d79 hunter, 12c6d44ac shaman, 22419e204 priest). Rogue Seal Fate Swords (re-ran Dec 5, 998 vs 984) and the other specs (within about 2%) are fine. Estimate; the pick changes themselves are not measured.
 - proposed fix: re-run the eight lists (tools/rotopt/bis_phase0.sh) on current master, then regenerate their requests.
 - 2026-12-06: Enhancement re-ranked (list 1060.9, report 1055.2 at 180 s, set equals the list; phase0_check.py). Open for the four rogue lists, Marksmanship, Lone Wolf and Shadow.
+- 2026-12-06 (pass 99, master ba4bd132d): Enhancement 1050.8 vs 1044.0 report; Marksmanship re-ranked (list 1061.9 on sim c4746604 vs report 1045.5, list predates hunter 61e81e82d); Warlock/Warrior/Mage lists sit 7-18 DPS (about 1%) over their reports with no sim change between (Fury 1017 vs 999, Arcane 865.8 vs 851.0, Fire 939 vs 924.4, Affliction 958.8 vs 947.8): noted, not flagged. Rogues, Lone Wolf, Shadow still unrefreshed.
 - 2026-12-06 (pass 98, master 6069ef8be): unchanged for the four rogue lists, Marksmanship (1067 vs 1012) and Lone Wolf (1104 vs 995); Shadow 864 vs 900 too. Balance (855 vs 837), Demonology (909 vs 891), Feral (1053 vs 1035) and Fury (1000 vs 979) lists are 2 to 3% above the report; Mage lists (re-ranked 12-06) 1.5% above their requests; under the standing 1% fight difference, noted only.
 - needs: orchestrator fix
 

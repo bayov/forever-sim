@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
  },
- "last_pass_at": "2026-12-06T13:06:11Z",
- "pass": 79,
- "result": "quiet",
- "baseline": "6069ef8bead9723597cda60f3a43cf8547a7a5c0",
+ "last_pass_at": "2026-12-06T19:24:27Z",
+ "pass": 80,
+ "result": "findings",
+ "baseline": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378",
  "client_build": "1.60.1.71309",
- "baseline_note": "6069ef8be: full 5k race sweep of every base request on the shared 6069ef8be CLI",
- "note": "Master 6069ef8be: no new findings. Only Enhancement (+1.9 to +4.6) and the mages (+7.9 to +18.1) moved, from the no-budget re-rank; Frostfire passes Elemental, Arcane passes Balance (gear-20261206-3 tracks the uneven re-rank). Fire Undead now +10.4 over Human (paired 20k), under fairness-20261203-3. Bloodmail set rows move no report build.",
- "checked_at": "2026-12-06T13:06:11Z"
+ "baseline_note": "ba4bd132d: full 5k race sweep of every base request on the shared ba4bd132d CLI",
+ "note": "Master ba4bd132d: new fairness-20261206-2 (user skipped items honoured only by Enhancement; MM ~-29, Balance/Elemental ~-12, Ret -5 if global). All moves attributed (warlock/warrior/MM/Ele/Enh re-ranks, rogue Dec 7 + DWS, Improved Mind Flay, Maelstrom item-proc rule); no leak. Report stale (results-20261206-1). Fury DW Undead +6.7.",
+ "checked_at": "2026-12-06T19:24:56Z"
 }

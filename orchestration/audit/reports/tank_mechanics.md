@@ -1,40 +1,37 @@
-# tank_mechanics pass 47 (2026-12-06, master d7ac19d25)
+# tank_mechanics pass 48
 
-Why due: master, 4 watched files changed since pass 46 (001cdfc3c). Result: quiet.
+- master ba4bd132d (last pass fec6eefac), client 1.60.1.71309 (no newer build), result: findings (1 low).
+- Watched files changed: sim/core/debuffs.go (Hunter's Mark ranks only, no tank reach), sim/paladin/{holy_shield,holy_shock,holy_talents,seal_of_fury}.go (158e24386, Dec 7 exact rows), sim/shaman/talents.go (d1c2861b9 Maelstrom Weapon item procs; c32b85984 comments), six tankbench requests (Warden and warrior Phase 0 gear re-ranks, equipment only).
 
-## Get current
+## Protection paladin (Dec 7 rows, hotfix push 114696, tier 1)
 
-| Source | Result |
-|---|---|
-| Client build | 1.60.1.71309 (unchanged) |
-| Hotfixes thread t/2403040 | 17 posts, last 2026-12-05T02:13Z: nothing new since pass 46 |
-| Class tuning t/2438971 | post 1 still edited 2026-12-04T21:11Z; blue posts still only 1 and 537 (1437 posts) |
-| update_ledger.md | unchanged since pass 46 |
-
-## What changed for tanks (001cdfc3c..d7ac19d25)
-
-No tank engine or tank ability code changed.
-
-| Commit | Change | Mechanic it leans on | Verdict |
+| Spell | Client row (push 114696) | Sim | Verdict |
 |---|---|---|---|
-| f370c4102 | Paladin Balanced: Seal of Righteousness (20293) for Seal of Fury (20423), primarySeal Fury, request and APL agree | Seal of Fury hit 20418, Judgement of Fury 20414, RF and Improved Seals (verified pass 4, re-checked pass 45 against the Dec 7 notes) | right (tier 1); tankbench run below shows both scoring |
-| 9ae8506d7 | Bear Max threat: the Lacerate keep-up line goes (same spell and gate as the filler) | none, rotation only (tank_rotations-20261205-3) | no mechanic |
-| d3a6d1874 | Shadowmeld no longer counts as stealth for Ravage (prowl.go Stealthed, ravage.go) | Blizzard hotfix 2026-11-10 "Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce" (tier 1 notes) | right; cat only, no bear or tank reach (Ravage needs the back and stealth; no tank preset casts it) |
+| Seal of Fury hit 20418 (r7) | 29, coef 0.082 | 29, SealOfFuryCoefficient 0.082 | right |
+| Seal of Fury hit r4 | 16, 0.082 | 16, 0.082 | right |
+| Judgement of Fury 20414 (r7) | 125 + 3.03/lvl, 0.352, spread 0.0876 | same | right |
+| Judgement of Fury r4 / r3 | 61 + 2.29 (0.0976) / 44 + 2.07 (0.1) | same | right |
+| Holy Shield r3 20928 | 125 a block, coef 0.065 | foreverDamage 125, 0.065 | right |
+| Holy Shield r1/r2/r4 | not in the paged cache (search truncates at 25 rows) | 62 / 90 / 181 | commit's citation, not re-read |
+| Seal of Fury absorb | 100% (pass 45/46) | shieldShare 1.0 | right |
 
-## Checks run
+The old x0.82 ForeverFuryDamageCut is removed everywhere, so no double cut. docs/tank_paladin.md:92/97/98 carry the new values.
 
-- `go test -tags=with_db ./sim/paladin/... ./sim/druid/...`: all pass.
-- `tankbench -actions tools/tankbench/req/paladin_protection_balanced.json` (3,000 iterations): runs clean.
-  Seal of Fury hit 20418 338.7 TPS (130 procs), Judgement of Fury 20414 293.9 TPS (25.8 casts), seal 20423 recast
-  6.5 a fight; TPS 1968, Balanced score 3402 ± 5, 0.0% deaths.
-- `tools/tankbench/req/druid_bear_max_threat.json` still parses; the line removed is the Lacerate keep-up only.
+## Warden shaman
+
+- Maelstrom Weapon now skips SpellFlagSuppressEquipProcs hits (item procs), settled on the user's logs; no spell in sim/shaman carries the flag, so the Warden's own attacks still stack it. Spell hit 1/3/5/7/9 and 3%/stack/rank match push 114623's trait curves 129214/129216 (seen in the cached rows).
+- Re-ranked gear (fddbd4ac0, cd6e2ab2e) changes no mechanic, but TestForeverWardenTank now fails (finding 20261206-1).
+
+## Protection warrior
+- Requests: equipment only (7bf01f007). `go test ./sim/warrior/tank_warrior/...` passes.
 
 ## Engine
+- No change to the attack table, threat, Rage, tank sheet or tank score files this pass.
 
-Untouched this window (attack.go, target, tank_sheet, tank_score, rage, threat, armor, raid_damage, health: no diff).
-Pass 46's engine verdicts stand.
+## Tests
+- ok: sim/paladin/{holy,protection,retribution}, sim/shaman/elemental, sim/warrior/tank_warrior.
+- FAIL: sim/shaman/warden TestForeverWardenTank (block/parry 4.8% < 5% floor); sim/shaman/enhancement TestEnhancement baseline drift (DPS 336.276 -> 336.559, TPS 295.2 -> 293.2), outside tank scope.
 
-## Open findings
-
-Unchanged; 20261205-2 (Righteous Fury multiply vs add) remains open. It now also reaches Balanced's Seal of Fury
-threat, as it did Max survival's.
+## Not done
+- Blizzard forum posts not re-read this pass (state's hotfixes thread post 19 of Dec 5 stands).
+- Holy Shield ranks 1/2/4 rows: a full "71309 spelleffect" hotfix search ran over 10 minutes and was stopped.

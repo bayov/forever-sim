@@ -4,7 +4,70 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master 6069ef8be: Phase 0 pool ruling (one phased item pool, no acquisition budget, e7e43abb2; Watchers signets out, 7b1165f5b), mage re-rank on the new pool (3289048df, 6df98de01), Enhancement set-combo and ring re-rank (68e86a240, 7b1165f5b), Bloodmail Regalia Forever set rows (8bc8a137d, no report build wears 2+ pieces); client 1.60.1.71309; pass 79, 2026-12-06)
+## 1. Cross-spec table (master ba4bd132d: gear re-rank round 1206 for warlock, warrior, Marksmanship, Elemental, Enhancement (with the user's skipped items), Frostfire ring; Dec 7 exact values for rogue (incl. Dual Wield Specialization), priest (Improved Mind Flay), paladin, hunter, shaman; report not re-simmed; client 1.60.1.71309; pass 80, 2026-12-06)
+
+Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) of all base requests on the ba4bd132d CLI. "Report's published" is the metas' `published.dps`; "Before" is the 6069ef8be sweep at best race.
+
+| # | Spec | Best race | DPS | Best Horde / Alliance | Report race (DPS here) | Report's published | Gap | Before (6069ef8be) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Marksmanship | Orc | 1045.6 | Orc / High Order 1045.5 | Orc (1045.6) | 1045.6 | +0.0 | 1013.9 (+3.1%) |
+| 2 | Enhancement | Orc | 1043.4 | Orc / Dwarf 1032.5 | Orc (1043.4) | 1040.5 | +2.9 | 1059.0 (-1.5%) |
+| 3 | Feral | Night Elf | 1034.7 | Windshaper 1031.3 / Night Elf | Night Elf (1034.7) | 1045.0 | -10.3 | 1034.7 (+0.0%) |
+| 4 | Beast Mastery | Orc | 1023.3 | Orc / Night Elf 1020.3 | Orc (1023.3) | 1025.2 | -1.9 | 1025.6 (-0.2%) |
+| 5 | Rogue Seal Fate Swords | Undead | 1013.3 | Undead / Night Elf 1008.0 | Undead (1013.3) | 983.4 | +29.9 | 983.5 (+3.0%) |
+| 6 | Fury (two-hand) | Orc | 1012.3 | Orc / Night Elf 1006.0 | Orc (1012.3) | 993.0 | +19.3 | 993.3 (+1.9%) |
+| 7 | Fury (dual wield) | Undead | 1005.4 | Undead / High Order 999.1 | Orc (998.7) | 977.7 | +21.0 | 984.1 (+2.2%) |
+| 8 | Rogue Subtlety | Undead | 1002.8 | Undead / Night Elf 993.4 | Undead (1002.8) | 1026.3 | -23.5 | 1022.7 (-1.9%) |
+| 9 | Lone Wolf (hunter) | High Order | 995.9 | Windshaper 993.4 / High Order | Night Elf (994.6) | 994.7 | -0.1 | 995.9 (+0.0%) |
+| 10 | Arms | Undead | 994.0 | Undead / High Order 990.7 | Orc (992.5) | 973.2 | +19.3 | 976.3 (+1.8%) |
+| 11 | Rogue Combat Swords | Undead | 986.3 | Undead / Gnome 978.6 | Undead (986.3) | 945.1 | +41.2 | 945.0 (+4.4%) |
+| 12 | Rogue Seal Fate Daggers | Undead | 972.2 | Undead / Gnome 968.7 | Undead (972.2) | 945.3 | +26.9 | 946.4 (+2.7%) |
+| 13 | Retribution | Undead | 960.6 | Undead / Human 954.4 | Undead (960.6) | 959.8 | +0.8 | 960.6 (+0.0%) |
+| 14 | Affliction | Undead | 947.9 | Undead / Human 943.9 | Undead (947.9) | 935.4 | +12.5 | 935.8 (+1.3%) |
+| 15 | Survival | Orc | 947.2 | Orc / High Order 944.7 | Orc (947.2) | 946.2 | +1.0 | 947.2 (+0.0%) |
+| 16 | Rogue Mutilate | Undead | 939.6 | Undead / Gnome 933.5 | Undead (939.6) | 957.0 | -17.4 | 958.2 (-1.9%) |
+| 17 | Rogue Combat Daggers | Undead | 938.8 | Undead / Gnome 933.2 | Undead (938.8) | 899.6 | +39.2 | 900.5 (+4.3%) |
+| 18 | Fire | Undead | 933.6 | Undead / Gnome 926.6 | Human (924.1) | 913.1 | +11.0 | 933.6 (+0.0%) |
+| 19 | Shadow | Undead | 932.2 | Undead / Human 925.8 | Undead (932.2) | 900.5 | +31.7 | 900.5 (+3.5%) |
+| 20 | Demonology | Undead | 928.8 | Undead / Human 920.9 | Orc (923.4) | 891.5 | +31.9 | 898.6 (+3.4%) |
+| 21 | Destruction | Undead | 903.3 | Undead / Human 897.7 | Orc (898.7) | 867.5 | +31.2 | 872.9 (+3.5%) |
+| 22 | Elemental | Windshaper | 888.4 | Windshaper / Dwarf 878.5 | Windshaper (888.4) | 867.0 | +21.4 | 867.7 (+2.4%) |
+| 23 | Frostfire | Gnome | 867.6 | Undead 861.5 / Gnome | Human (864.8) | 852.4 | +12.4 | 868.7 (-0.1%) |
+| 24 | Destruction Fire | Undead | 857.4 | Undead / Human 844.9 | Undead (857.4) | 827.2 | +30.2 | 827.5 (+3.6%) |
+| 25 | Arcane | Undead | 853.3 | Undead / Gnome 851.6 | Gnome (851.6) | 831.0 | +20.6 | 853.3 (+0.0%) |
+| 26 | Balance | Night Elf | 837.5 | Windshaper 832.1 / Night Elf | Night Elf (837.5) | 836.8 | +0.7 | 837.5 (+0.0%) |
+| 27 | Frost | Undead | 734.4 | Undead / High Order 730.8 | High Order (730.8) | 724.2 | +6.6 | 734.4 (+0.0%) |
+| 28 | Smite | Undead | 682.3 | Undead / Human 663.4 | Undead (682.3) | 682.0 | +0.3 | 682.3 (+0.0%) |
+
+| Variant | Best race | DPS | Report's published (at its race) | Before |
+|---|---|---|---|---|
+| druid__balance-wrath | High Order | 786.9 | 780.0 (at Night Elf 779.8) | 786.9 |
+| hunter__beast-mastery-tallstrider | High Order | 964.0 | 965.9 (at Orc 963.9) | 966.3 |
+| hunter__beast-mastery-wolf | Orc | 976.9 | 979.1 (at Orc 976.9) | 979.2 |
+| hunter__marksmanship-tallstrider | High Order | 1012.0 | 1011.5 (at Orc 1011.0) | 982.2 |
+| hunter__marksmanship-wolf | Night Elf | 1019.1 | 1018.6 (at Orc 1019.0) | 987.9 |
+| hunter__survival-tallstrider | Orc | 914.4 | 913.3 (at Orc 914.4) | 914.4 |
+| hunter__survival-wolf | Orc | 922.9 | 922.7 (at Orc 922.9) | 922.9 |
+| paladin__level_60_shock_ret | Undead | 919.2 | 918.6 (at Undead 919.2) | 919.2 |
+| paladin__level_60_sub_holy | Dwarf | 930.0 | 928.9 (at Undead 928.9) | 930.0 |
+| priest__shadow-holy | Undead | 886.2 | 856.1 (at Undead 886.2) | 856.4 |
+| shaman__elemental-level60-mana-tide | Windshaper | 873.4 | 851.4 (at Windshaper 873.4) | 851.4 |
+| shaman__enhancement-imp-gw | Orc | 1029.1 | 1028.5 (at Orc 1029.1) | 1043.5 |
+| shaman__enhancement-mana-tide | Orc | 931.5 | 933.5 (at Orc 931.5) | 949.1 |
+| shaman__enhancement-water-shield | Orc | 978.1 | 977.3 (at Orc 978.1) | 995.6 |
+| warlock__affliction_shadow_bolt | Undead | 840.2 | 814.8 (at Orc 834.9) | 820.1 |
+
+Top over bottom: 1.53x
+
+- What moved since 6069ef8be: Marksmanship +31.7 (re-rank, published), rogues +25.8 to +41.3 and Mutilate -18.6 / Subtlety -19.9 (rogue Dec 7, DWS), Shadow +31.7 (Improved Mind Flay), warlocks +12.1 to +30.4 and warriors +17.7 to +21.3 (re-ranks), Elemental +20.7 (re-rank), Enhancement -15.6 (Maelstrom item-proc rule and skipped items), BM -2.3 (hunter exact values), Frostfire -1.1 (ring). Each move has a class or request commit; no leak.
+- Ranking: Marksmanship 5th -> 1st; SF Swords, Fury 2H and Fury DW pass Subtlety; Shadow passes Fire; Demonology and Destruction pass Elemental. Several of these rest on a partial re-rank (gear-20261206-3) and on fairness-20261206-2.
+- Published against current: 51 of 68 builds off by more than 0.5; the report has not been re-simmed (results-20261206-1).
+- Races: Fury DW Undead +6.7 over Orc, Demonology +5.4, Destruction +4.6, Fire +9.5, Frost +3.6, Arcane +1.7, Arms +1.5, Affliction Shadow Bolt +5.3 (still Orc); Frostfire Gnome +2.8 (fairness-20261203-3, -20261205-1).
+- New finding: fairness-20261206-2 (high, user ruling): the user's "skipped for now" items were honoured only by Enhancement; Marksmanship (about -29), Balance (-12), Elemental (-12), Ret (-5) and Destruction (-0.3) still wear them.
+
+<details><summary>Previous §1 (6069ef8be, 2026-12-06)</summary>
+
+### 1 (superseded 2026-12-06, ba4bd132d) Cross-spec table (master 6069ef8be: Phase 0 pool ruling (one phased item pool, no acquisition budget, e7e43abb2; Watchers signets out, 7b1165f5b), mage re-rank on the new pool (3289048df, 6df98de01), Enhancement set-combo and ring re-rank (68e86a240, 7b1165f5b), Bloodmail Regalia Forever set rows (8bc8a137d, no report build wears 2+ pieces); client 1.60.1.71309; pass 79, 2026-12-06)
 
 Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) of all base requests on the 6069ef8be CLI. "Report's published" is the metas' `published.dps`; "Before" is the fec6eefac baseline.
 
@@ -64,6 +127,8 @@ Top over bottom: 1.55x (1059.0 / 682.3)
 - Published against current: the mage and Enhancement gaps (+6.6 to +20.6) and Feral / Subtlety (-10.3 / -3.6) are the stale metas / builds.json of results-20261206-1, confirmed.
 - Races: Fire's Undead lead grew to +10.4 over Human (paired 20k, 1.1%); Frost Undead +3.5 and Arcane Undead +1.9 on their Horde sets; Frostfire Gnome +2.4 (fairness-20261203-3, -20261205-1).
 - New findings: none.
+
+</details>
 
 <details><summary>Previous §1 (fec6eefac, 2026-12-06)</summary>
 

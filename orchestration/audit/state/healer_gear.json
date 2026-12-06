@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d1c2861b91460884f943e4daa93c362975404a9d"
+  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
  },
  "last_pass_at": "2026-12-06T12:49:33Z",
  "pass": 27,
  "result": "findings",
  "client_build": "1.60.1.71139",
  "note": "pass 27: standards 43 now has no acquisition budget (already in pass doc); new finding -20261206-1 (Watcher signet 275977 on druid/shaman resto). Open also -20271127-2, -20261126-1.",
- "checked_at": "2026-12-06T13:07:06Z"
+ "checked_at": "2026-12-06T19:24:56Z"
 }
