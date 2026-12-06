@@ -19,11 +19,11 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 917.0,
-    "stderr": 0.39,
+    "dps": 924.83,
+    "stderr": 0.38,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the gear re-rank on the scored shortlist"
   },
   "summary": "Deep Fire to Combustion, plus Arcane Concentration and Missile Barrage from Arcane.",
   "keyTalents": [
@@ -74,5 +74,5 @@
     "Open: when Missile Barrage procs, and how it works with Arcane Power's extra mana cost.",
     "No Ahn'Qiraj book ranks, so Fireball stops at rank XI, Frostbolt at X and Arcane Missiles at VII. The books would add 50 DPS to Frost, 30 to Arcane, 17 to Fire and 0 to Frostfire."
   ],
-  "notes": "Request written by mksettings -spec mage_fire unchanged (shared level 60 raid with Mana Spring Totem and Blessing of Wisdom in place of Might; Mage Armor; Engineering/Tailoring). It carries the spec's staff imbue scroll (Scroll of Imbue Greater Flame) as a mage option, as the preset does. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Distance 30 yd since 2026-11-02 (standards 33, orchestration/caster_distance.md: Scorch, Arcane Missiles, the wand), 25 before; the finisher pad is the Fireball's flight from there (1.25 sec, 1.04 before). Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_mage_fire), was level60_phase1_synthetic (1057.9 at 180s)."
+  "notes": "Request written by mksettings -spec mage_fire unchanged (shared level 60 raid with Mana Spring Totem and Blessing of Wisdom in place of Might; Mage Armor; Engineering/Tailoring). It carries the spec's staff imbue scroll (Scroll of Imbue Greater Flame) as a mage option, as the preset does. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Distance 30 yd since 2026-11-02 (standards 33, orchestration/caster_distance.md: Scorch, Arcane Missiles, the wand), 25 before; the finisher pad is the Fireball's flight from there (1.25 sec, 1.04 before). Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_mage_fire), was level60_phase1_synthetic (1057.9 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, orchestration/round_notes_2026-11-11/gear_rerank_mage_1206.md): Rune Band of Wizardry for Watcher's Signet of Brilliance, Ritssyn's Wand for Dragon Finger of Fiery Wrath, Nacreous Shell Necklace for Orb of the Darkmoon, Rugged Mantle of the Timbermaw for Sorcerer's Mantle, Dryad's Wrist Bindings for Sorcerer's Bindings, staff enchant changed, 917.0 to 924.83 at 180s."
 }
