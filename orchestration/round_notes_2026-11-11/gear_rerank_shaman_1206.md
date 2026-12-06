@@ -77,7 +77,7 @@ Requests (equipment only replaced, `mksettings`, `-duration 180 -sunder ramp`, `
 
 Metas not touched (`published` / `verify` stay for the parent's re-sim). Race rows: `race_gear.json` ele Dwarf rows updated (both builds
 wear `level60_phase0_ele_alliance`, hit 14.8 of 16); Orc, Tauren, Troll (hit 13.8) need no change.
-Dry run for the parent: `DASH_TREE=/home/user/forever-sim DASH_BIN=<bin dir> python3 tools/dps_report/race_gear.py shaman__elemental-level60 shaman__elemental-level60-mana-tide --write`.
+Command (already run with --write; the ranged change does not move hit): `DASH_TREE=/home/user/forever-sim DASH_BIN=<bin dir> python3 tools/dps_report/race_gear.py shaman__elemental-level60 shaman__elemental-level60-mana-tide --write`.
 level60_phase0_ele_alliance.gear.json (new), the two requests.
 Open: list DPS reads about 10 above the 180 s request (uses on 90 s, known). Adventurer's Boots (random suffix 2009), Mindfang and
 Therazane's Touch (Defilers/PvP rep, doubtful) need the gear auditor's eye. The bis file's `sim` stamp is 9f0a6c980e21+ (finger), other slots ranked at c474660.
