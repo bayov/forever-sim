@@ -204,10 +204,12 @@ func (priest *Priest) applyShadowFocus() {
 }
 
 // Improved Mind Flay (70425): each Mind Flay tick deals more than the tick before it, read
-// as compounding. Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: 18/25% a tick
-// (was 10/20%), so 1, 1.25, 1.5625 at 2 points. 70338 had 10% a rank on every tick, plus
-// range and a slow. Applied per tick in mind_flay.go.
-var improvedMindFlayPerTick = [3]float64{0, 0.18, 0.25}
+// as compounding. Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: 18/35% a tick
+// (was 10/20%), from hotfix push 114623's CurvePoint rows for curve 83151 (1225139 effect 0,
+// trait 135355): 18 at rank 1, 35 at rank 2. The post says 18/25%; the client row wins. So
+// 1, 1.35, 1.8225 at 2 points. 70338 had 10% a rank on every tick, plus range and a slow.
+// Applied per tick in mind_flay.go.
+var improvedMindFlayPerTick = [3]float64{0, 0.18, 0.35}
 
 func (priest *Priest) ImprovedMindFlayTickMultiplier(tick int32) float64 {
 	if priest.Talents.ImprovedMindFlay == 0 || tick <= 1 {
