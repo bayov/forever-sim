@@ -177,7 +177,10 @@ type slRow struct {
 	Set     float64   `json:"set"`
 	Total   []float64 `json:"total"` // by regime
 	// Rank is the item's place in the slot by its best regime's total, 1 the best.
-	Rank     int      `json:"rank"`
+	Rank int `json:"rank"`
+	// NeedN is the smallest -gear-shortlist-n that keeps the item by its score alone (its best
+	// place under any regime, overall or in its weapon class), for the recall check.
+	NeedN    int      `json:"needN"`
 	Reasons  []string `json:"reasons,omitempty"`
 	Unvalued string   `json:"unvalued,omitempty"`
 	Picked   bool     `json:"picked,omitempty"`
@@ -244,7 +247,9 @@ func selectShortlist(rows []*slRow, regimes, n int, must func(*slRow) string) []
 			r.Reasons = append(r.Reasons, why)
 		}
 	}
-	top := func(of []*slRow, reg, keep int, why string) {
+	// need is each item's NeedN: the smallest n whose top n (or class top) has it.
+	need := map[int32]int{}
+	top := func(of []*slRow, reg, keep int, why string, perN func(place int) int) {
 		best := map[int32]*slRow{}
 		var order []int32
 		for _, r := range of {
@@ -256,9 +261,22 @@ func selectShortlist(rows []*slRow, regimes, n int, must func(*slRow) string) []
 			}
 		}
 		sort.SliceStable(order, func(a, b int) bool { return best[order[a]].Total[reg] > best[order[b]].Total[reg] })
+		for i, id := range order {
+			if v, ok := need[id]; !ok || perN(i+1) < v {
+				need[id] = perN(i + 1)
+			}
+		}
 		for _, id := range order[:min(keep, len(order))] {
 			reason(best[id], why)
 		}
+	}
+	overall := func(place int) int { return place }
+	// A class keeps max(5, n/2): its first 5 at any n, then place p from n = 2p.
+	inClass := func(place int) int {
+		if place <= 5 {
+			return 1
+		}
+		return 2 * place
 	}
 	classes := map[string][]*slRow{}
 	for _, r := range rows {
@@ -267,12 +285,15 @@ func selectShortlist(rows []*slRow, regimes, n int, must func(*slRow) string) []
 		}
 	}
 	for reg := 0; reg < regimes; reg++ {
-		top(rows, reg, n, "top")
+		top(rows, reg, n, "top", overall)
 		if len(classes) > 1 {
 			for c, of := range classes {
-				top(of, reg, max(5, n/2), "top "+c)
+				top(of, reg, max(5, n/2), "top "+c, inClass)
 			}
 		}
+	}
+	for _, r := range rows {
+		r.NeedN = need[r.ID]
 	}
 	for _, r := range rows {
 		if why := must(r); why != "" {
@@ -329,17 +350,7 @@ func slKey(slot int, id int32) string {
 // scoring inputs. A flag that names a file counts by the file's contents.
 func (s *searcher) shortlistCacheKey(request *proto.RaidSimRequest, rot *proto.APLRotation, caps string) (string, error) {
 	h := sha256.New()
-	exe, err := os.Executable()
-	if err != nil {
-		return "", err
-	}
-	f, err := os.Open(exe)
-	if err != nil {
-		return "", err
-	}
-	_, err = io.Copy(h, f)
-	f.Close()
-	if err != nil {
+	if err := hashSimSources(h); err != nil {
 		return "", err
 	}
 	for _, m := range []goproto.Message{request, rot} {
@@ -366,6 +377,53 @@ func (s *searcher) shortlistCacheKey(request *proto.RaidSimRequest, rot *proto.A
 		}
 	})
 	return hex.EncodeToString(h.Sum(nil))[:20], nil
+}
+
+// hashSimSources hashes the sim's version: run from the repo root, every Go file under sim/
+// and tools/ but the shortlist's own and the tests, the item database and go.sum, so a change
+// to the sim, the scoring code or the items makes a new key and a change to the table doesn't.
+// Anywhere else it hashes the rotopt binary, which has all of that compiled in.
+func hashSimSources(h io.Writer) error {
+	if _, err := os.Stat("sim/core"); err != nil {
+		exe, err := os.Executable()
+		if err != nil {
+			return err
+		}
+		f, err := os.Open(exe)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		_, err = io.Copy(h, f)
+		return err
+	}
+	var files []string
+	for _, root := range []string{"sim", "tools"} {
+		err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return err
+			}
+			base := filepath.Base(path)
+			if strings.HasSuffix(base, ".go") && !strings.HasSuffix(base, "_test.go") && !strings.HasPrefix(base, "shortlist") {
+				files = append(files, path)
+			}
+			return nil
+		})
+		if err != nil {
+			return err
+		}
+	}
+	files = append(files, "go.sum", "assets/database/db.bin", "assets/database/leftover_db.bin")
+	slices.Sort(files)
+	for _, path := range files {
+		data, err := os.ReadFile(path)
+		if err != nil && !os.IsNotExist(err) {
+			return err
+		}
+		fmt.Fprintf(h, "%s %d\n", path, len(data))
+		h.Write(data)
+	}
+	return nil
 }
 
 func loadSlCache(path, key string) *slCache {

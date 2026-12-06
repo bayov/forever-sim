@@ -205,9 +205,15 @@ func (s *searcher) finishShortlist(best []*proto.ItemSpec) {
 // slRecall is the check's count of one kind of item: how many the pool has, and how many of
 // those the shortlist has.
 type slRecall struct {
-	Kind    string   `json:"kind"`
-	InPool  int      `json:"inPool"`
-	Kept    int      `json:"kept"`
+	Kind   string `json:"kind"`
+	InPool int    `json:"inPool"`
+	Kept   int    `json:"kept"`
+	// WithoutCurrent is how many the shortlist keeps without the current-pick rule (by score,
+	// or as a guide, unvalued or set partner item), and NeedN the smallest -gear-shortlist-n
+	// that keeps all of those the score has to keep.
+	WithoutCurrent int      `json:"withoutCurrent"`
+	NeedN          int      `json:"needN"`
+	NeedNItem      string   `json:"needNItem,omitempty"`
 	NotPool []string `json:"notInPool,omitempty"`
 	Missed  []string `json:"missed,omitempty"`
 }
@@ -242,7 +248,35 @@ func (st *shortlistState) recall(entries []bisEntry, slots []string, require []i
 			return
 		}
 		k.InPool++
-		if kept, _ := has(st.kept, slotsOf, id); kept {
+		// The item's rows: kept with which reasons, and its NeedN.
+		need, byRule, kept := 0, false, false
+		var reasons []string
+		for _, slot := range slotsOf {
+			for _, r := range st.rows[slot] {
+				if r.ID != id {
+					continue
+				}
+				if need == 0 || r.NeedN < need {
+					need = r.NeedN
+				}
+				if slices.Contains(st.kept[slot], r) {
+					kept = true
+					reasons = append(reasons, r.Reasons...)
+				}
+			}
+		}
+		for _, why := range reasons {
+			if why != "current" && !strings.HasPrefix(why, "top") {
+				byRule = true
+			}
+		}
+		if kept && (byRule || slices.ContainsFunc(reasons, func(w string) bool { return strings.HasPrefix(w, "top") })) {
+			k.WithoutCurrent++
+		}
+		if !byRule && need > k.NeedN {
+			k.NeedN, k.NeedNItem = need, fmt.Sprintf("%s (%d, %s)", name, id, row.Slot)
+		}
+		if kept {
 			k.Kept++
 		} else {
 			k.Missed = append(k.Missed, fmt.Sprintf("%s (%d, %s rank %d)", name, id, row.Slot, row.Rank))
@@ -302,7 +336,10 @@ func (s *searcher) shortlistCheck(require []int32) bool {
 	ok := true
 	results := st.recall(entries, slots, require)
 	for _, k := range results {
-		line := fmt.Sprintf("recall %-12s %d of %d", k.Kind, k.Kept, k.InPool)
+		line := fmt.Sprintf("recall %-12s %d of %d, %d without the current-pick rule, by score at n >= %d", k.Kind, k.Kept, k.InPool, k.WithoutCurrent, k.NeedN)
+		if k.NeedNItem != "" {
+			line += " (" + k.NeedNItem + ")"
+		}
 		if len(k.NotPool) > 0 {
 			line += fmt.Sprintf(" (%d not in the pool: %s)", len(k.NotPool), strings.Join(k.NotPool, "; "))
 		}

@@ -126,6 +126,12 @@ func TestSelectShortlist(t *testing.T) {
 	if r := kept[2]; !slices.Equal(r.Reasons, []string{"guide"}) {
 		t.Errorf("item 6's reasons %v", r.Reasons)
 	}
+	// The n each item needs: its best place under either regime.
+	for _, c := range [][2]int{{1, 1}, {5, 5}, {6, 5}, {10, 1}} {
+		if got := rows[c[0]-1].NeedN; got != c[1] {
+			t.Errorf("item %d needs n %d, want %d", c[0], got, c[1])
+		}
+	}
 
 	// In a hand each weapon class keeps its own best, at least 5 of each.
 	rows = nil
