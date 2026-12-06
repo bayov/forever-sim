@@ -47,7 +47,7 @@ What the client data says where the tooltips are vague, and what the sim does wi
 - Rupture and Garrote tick on live stats: each tick reads attack power, the damage modifiers and, for Rupture, Hemorrhage's bonus (40% since Dec 7, 15% before) when it lands, and only Rupture's combo points come from the cast (wowsims/forever 36cfc58328, "Periodic damage does not snapshot in Forever", and their Rend log 1172f1c745, where cancelling Battle Shout mid-Rend lowers the next ticks). Until 2026-10-23 the sim snapshotted all of it at the cast.
 - Ambush needs the rogue behind the target, whether from Stealth or through Cutthroat (wowsims/forever's ambush.go). Until 2026-10-23 the sim let it go out in front.
 - Rogues can wield axes (Hack and Slash reads "Axe/Sword"). No racial depends on the weapon since client 70425, so the type is picked on its own merits: Combat Swords carries axes for their speed (see [../sim-status.md](../sim-status.md#rogue)).
-- Poisons: Instant Poison VI 76 to 100 at 20%, Deadly Poison V 23 a tick (92 over 12 sec, 5 stacks) at 30%, Wound Poison 30%. Instant Poison also adds 0.5% of attack power a hit, and each Deadly Poison stack 0.45% over the 12 sec, read at each tick (wowsims/forever 16d879ae28 and a8f1e0b5d2, "Confirmed by Zirene"; the client has no coefficient). The sim has both since 2026-10-23. Deadly Poison V and Backstab and Eviscerate rank 9 are Ahn'Qiraj books in Era and in the client, with no source or trainer, so the sim leaves them out under Forever (`env.IncludeAQRanks()`): ranks 4, 8 and 8 at 60.
+- Poisons: Instant Poison VI 76 to 100 at 20%, Deadly Poison V 23 a tick (92 over 12 sec, 5 stacks) at 30%, Wound Poison 30%. Instant Poison also adds 0.5% of attack power a hit, and each Deadly Poison stack 0.45% over the 12 sec, read at each tick (wowsims/forever 16d879ae28 and a8f1e0b5d2, "Confirmed by Zirene"; the client has no coefficient). The sim has both since 2026-10-23. Deadly Poison V and Backstab and Eviscerate rank 9 are Ahn'Qiraj books in Era and in the client, with no source or trainer, so the sim leaves them out under Forever (`env.IncludeAQRanks()`): ranks 4, 8 and 8 at 60. These are the values before the Dec 7 tuning; its client values are below.
 
 Grimstitch Armor (item set 2099) is Forever's crafted level 60 rogue set (Leatherworking, Grimstitch Mask, Spaulders, Chestpiece, Gloves, Pants and Boots, item level 65, named "Tier 1" in the client): 2 pieces 1% hit, 3 Kidney Shot 3 sec shorter, 4 +36 attack power against Humanoids, 5 Eviscerate (and Envenom) 5 Energy cheaper. The pieces carry only armor so far. They carry the set ID and no set name, so since 2026-10-23 the sim counts them toward set 2099 by ID (Grimstitch Armor, `items_sets_pve.go`) with the same bonuses as the synthetic Phase 1 sets.
 
@@ -66,17 +66,24 @@ Blizzard's November 2 development notes rework the rogue, but client 1.60.1.7075
 - Subtlety: Hemorrhage and Ghostly Strike were hitting too hard with a dagger; the notes give no numbers, and the sim keeps the tooltip's 145% and 180%. Opportunity is 5 ranks at 4%. Ghostly Strike lets the next Ambush or Garrote within 7 sec go without Stealth. Hemorrhage raises Garrote by 15% too. Quietus, Cutthroat, Thousand Cuts and Improved Distract are removed. Boot Knife (row 6) gives Shank a 20% chance a rank to add 2 combo points. **Death Mark** (row 7) is a 25 Energy finisher with a 10 sec cooldown, in the client since 70425 (rank 4 1325758): it stores 12% a combo point of the rogue's damage to the target (Rupture and Garrote twice) and deals it after 6 sec, up to 156 + 245 a point + 4% of attack power a point, and it can crit. Coup de Grace raises the storage rate and the damage.
 
 Blizzard's class tuning of 2026-12-04 (t/2438971, Kaivax), live Monday Dec 7, is in the sim under Forever since 2026-12-05
-(sim/rogue/class_tuning_1207.go), from the post alone:
-- Eviscerate +11%, Deadly Poison +35%, Instant Poison +20%, Garrote +18%, Rupture +18%: each a multiplier on the ability's base
-  damage, flat and attack power parts both, with every talent modifier (Coup de Grace, Aggression, Vile Poisons, Venom, Serrated
-  Blades, Opportunity, Hemorrhage) multiplying on top.
-- Mutilate: 100% weapon damage (was 90%), the flat bonus still inside the percent, and x1.5 on a target with the rogue's Deadly or
-  Wound Poison (was x1.2).
-- Aggression: Sinister Strike and Eviscerate +10 / 20 / 30% (was 5 / 10 / 15%).
-- Hemorrhage: 145% weapon damage, 210% with a dagger (was 100% / 145%); the rogue's Rupture and Garrote +40% on its target (was 15%).
-- Boot Knife: when it adds its 2 combo points, the next finisher costs 10 Energy less (a buff until that finisher).
-- Death Mark: the cap on stored damage x1.5, on the whole cap.
-What the post leaves open is in notes.md, Need to Verify, Rogue.
+(sim/rogue/class_tuning_1207.go), with the client values of server hotfix push 114623 (over 1.60.1.71309) since 2026-12-06:
+- Eviscerate +11%, Deadly Poison +35%, Instant Poison +20%, Garrote +18%, Rupture +18% are edits of each rank's base values
+  (SpellEffect EffectBasePointsF and EffectPointsPerResource), not a final damage multiplier. At 60 under Forever (no AQ ranks):
+  Eviscerate 11300 107 (53.5 to 160.5) + 168 a point (was 96 + 151); Instant Poison VI 11337 106 (91.3 to 120.7, was 88);
+  Deadly Poison IV 11354 24 a tick and stack (was 18); Garrote 11290 109 a tick (was 92); Rupture 11275 41 + 5.58 a point a
+  tick (was 35 + 4.73; 551 at 5 points over 8 ticks, was 469). Every lower rank moved alike. The attack power shares (Eviscerate
+  4% a point, Instant Poison 1%, Deadly Poison 0.9%, Garrote 3%, Rupture's) are server side and stay; every talent modifier (Coup
+  de Grace, Aggression, Vile Poisons, Venom, Serrated Blades, Opportunity, Hemorrhage) multiplies on top.
+- Mutilate: 100% weapon damage (was 90%; the halves' effect 31 90 -> 100), the flat bonus still inside the percent, and x1.5 on a
+  target with the rogue's Deadly or Wound Poison (was x1.2; the casts' poison dummy 20 -> 50).
+- Aggression: Sinister Strike and Eviscerate +10 / 20 / 30% (was 5 / 10 / 15%). From the post: the client's 18427 still reads 2.
+- Hemorrhage (16511): 145% weapon damage, 210% with a dagger (was 100% / 145%); the rogue's Rupture and Garrote +40% on its target
+  (was 15%; aura 271 on the Rupture and Garrote mask).
+- Boot Knife: when it adds its 2 combo points it casts 1329285, the next finisher (Eviscerate, Rupture, Slice and Dice, Expose
+  Armor, Kidney Shot, Death Mark) 10 Energy cheaper, one charge, 10 sec, a second trigger only refreshing it.
+- Death Mark: the cap on stored damage x1.5 on the whole cap, base, per point and attack power part times the crit factor (the
+  tooltip's $coup, SpellDescriptionVariables 1021, is 1.5, or 1.5 x Coup de Grace).
+What the data leaves open is in notes.md, Need to Verify, Rogue.
 
 The builds were re-tuned for it on 2026-12-05 (rotopt knob search at 120 / 180 / 300 sec combined, each kept change
 confirmed at 20000 iterations; talent moves into Aggression, Vile Poisons, Improved Poisons and Serrated Blades; every
@@ -342,6 +349,7 @@ Sinister Strike, Backstab, Gouge, Evasion, Sprint, Kick, Feint, Pick Lock, Steal
   - Your damaging finishing moves reduce the remaining cooldown of your Adrenaline Rush, Blade Flurry, Evasion, Sprint, and Vanish abilities by 2 sec per combo point.
   - Note: Placed from the third-party dataset, not yet verified in footage by us.
 - **Dual Wield Specialization** (5 ranks, column 3) [CHANGED] [ranks 2+ unverified]
+  - Since the November 2 rework 2 ranks: 25/50% in client 71309, 50/100% after hotfix push 114623 (live Dec 7, not in Blizzard's post; trait curve 128136). The rank lines below are the older tooltip.
   - Requires: Precision (5/3)
   - Rank 1: Increases the damage done by your off-hand weapon by 5%.
   - Rank 2: Increases the damage done by your off-hand weapon by 10%.

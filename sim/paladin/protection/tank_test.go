@@ -120,12 +120,17 @@ func TestHolyShieldRank4(t *testing.T) {
 	if proc == nil {
 		t.Fatalf("no rank 4 block damage spell")
 	}
-	// A crit-free, resist-free reading of the damage: base 221 plus 8% of spell power, times 0.82
-	// since Blizzard's Dec 4 class tuning (live Dec 7).
+	// A crit-free reading of the damage: base 181 plus 6.5% of spell power since Blizzard's Dec 4
+	// class tuning (live Dec 7; hotfix push 114696, was 221 and 8%).
 	pal.AddStatDynamic(sim, stats.SpellPower, 100)
-	result := proc.CalcDamage(sim, pal.CurrentTarget, 221, proc.OutcomeAlwaysHit)
-	want := (221 + 0.08*pal.GetStat(stats.SpellPower)) * 0.82 * result.ResistanceMultiplier
-	near(t, "Holy Shield block damage", result.Damage, want, 1e-6)
+	proc.BonusCritRating = -1e6
+	m := &proc.SpellMetrics()[pal.CurrentTarget.UnitIndex]
+	before := m.TotalDamage
+	proc.ApplyEffects(sim, pal.CurrentTarget, proc)
+	near(t, "Holy Shield block damage", m.TotalDamage-before,
+		(181+0.065*pal.GetStat(stats.SpellPower))*pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly], 1)
+	proc.BonusCritRating = 0
+	result := proc.CalcDamage(sim, pal.CurrentTarget, 181, proc.OutcomeAlwaysHit)
 	// Threat: 1.2 for the shield, 1.9 for Righteous Fury's Holy threat, 1.8 for its all threat.
 	near(t, "Holy Shield threat a point", result.Threat/result.Damage, 1.2*1.9*1.8, 1e-9)
 
@@ -142,10 +147,10 @@ func TestHolyShieldRank4(t *testing.T) {
 }
 
 // TestSealOfFury checks Seal of Fury rank 7 (20423): 200 mana, 30 sec; each landed white swing adds
-// 35 Holy damage plus 10% of spell power (20418), and with a shield on, an absorb of all of it;
-// Judgement of Fury (20414) does 153 + 2 × 3.69 Holy, an 8.76% spread, plus 42.9% of spell power.
-// Both take Blizzard's Dec 4 class tuning's x0.82 (live Dec 7). All of it is Holy, so Righteous
-// Fury's 1.9 × 1.8 threat.
+// 29 Holy damage plus 8.2% of spell power (20418), and with a shield on, an absorb of all of it;
+// Judgement of Fury (20414) does 125 + 2 × 3.03 Holy, an 8.76% spread, plus 35.2% of spell power.
+// Those are the Dec 7 rows (Blizzard's Dec 4 class tuning, hotfix push 114696; was 35 + 10% and
+// 153 + 3.69 a level + 42.9%). All of it is Holy, so Righteous Fury's 1.9 × 1.8 threat.
 func TestSealOfFury(t *testing.T) {
 	sim, pal := protSim(t, "", nil)
 	seal := spell(t, pal, 20423)
@@ -176,7 +181,7 @@ func TestSealOfFury(t *testing.T) {
 			continue
 		}
 		dealt := after.TotalDamage - before.TotalDamage
-		near(t, "Seal of Fury hit", dealt, (35+0.1*sp)*0.82*pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly], 2)
+		near(t, "Seal of Fury hit", dealt, (29+0.082*sp)*pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly], 2)
 		// The hit's damage is booked in whole points and its threat on the unrounded hit, so
 		// within half a point of a 45 point hit.
 		near(t, "Seal of Fury threat a point", (after.TotalThreat-before.TotalThreat)/dealt, 1.9*1.8, 0.04)
@@ -215,9 +220,9 @@ func TestSealOfFury(t *testing.T) {
 		d := (after.TotalDamage - before.TotalDamage) / pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly]
 		low, high = min(low, d), max(high, d)
 	}
-	base := 153 + 2*3.69
-	near(t, "Judgement of Fury lowest", low, (base*(1-0.08759/2)+0.429*sp)*0.82, 3)
-	near(t, "Judgement of Fury highest", high, (base*(1+0.08759/2)+0.429*sp)*0.82, 3)
+	base := 125 + 2*3.03
+	near(t, "Judgement of Fury lowest", low, base*(1-0.08759/2)+0.352*sp, 3)
+	near(t, "Judgement of Fury highest", high, base*(1+0.08759/2)+0.352*sp, 3)
 
 	// Judgement judges the active seal.
 	jud := spell(t, pal, 20271)
@@ -229,10 +234,10 @@ func TestSealOfFury(t *testing.T) {
 
 	// Forever's downranking penalty hits heals only (user ruling, 2026-11-08), so every rank of
 	// the seal keeps its full coefficients.
-	near(t, "rank 7 hit's coefficient", proc.BonusCoefficient, 0.1, 1e-9)
-	near(t, "Judgement of Fury rank 7's coefficient", judgement.BonusCoefficient, 0.429, 1e-9)
-	near(t, "rank 4 hit's coefficient", spell(t, pal, 20415).BonusCoefficient, 0.1, 1e-9)
-	near(t, "Judgement of Fury rank 4's coefficient", spell(t, pal, 20411).BonusCoefficient, 0.429, 1e-9)
+	near(t, "rank 7 hit's coefficient", proc.BonusCoefficient, 0.082, 1e-9)
+	near(t, "Judgement of Fury rank 7's coefficient", judgement.BonusCoefficient, 0.352, 1e-9)
+	near(t, "rank 4 hit's coefficient", spell(t, pal, 20415).BonusCoefficient, 0.082, 1e-9)
+	near(t, "Judgement of Fury rank 4's coefficient", spell(t, pal, 20411).BonusCoefficient, 0.352, 1e-9)
 
 	// When the penalty takes damage spells too, the seal's hit and judgement are rank-less
 	// sub-spells that still carry their seal rank's learn level. The top rank (58) keeps its
@@ -241,10 +246,10 @@ func TestSealOfFury(t *testing.T) {
 	defer func(scope core.DownrankKind) { core.ForeverDownrankScope = scope }(core.ForeverDownrankScope)
 	core.ForeverDownrankScope = core.DownrankHeal | core.DownrankDamage
 	_, dr := protSim(t, "", nil)
-	near(t, "rank 7 hit's coefficient with damage downranked", spell(t, dr, 20418).BonusCoefficient, 0.1, 1e-9)
-	near(t, "Judgement of Fury rank 7's coefficient with damage downranked", spell(t, dr, 20414).BonusCoefficient, 0.429, 1e-9)
-	near(t, "rank 4 hit's coefficient with damage downranked", spell(t, dr, 20415).BonusCoefficient, 0.1*0.55, 1e-9)
-	near(t, "Judgement of Fury rank 4's coefficient with damage downranked", spell(t, dr, 20411).BonusCoefficient, 0.429*0.55, 1e-9)
+	near(t, "rank 7 hit's coefficient with damage downranked", spell(t, dr, 20418).BonusCoefficient, 0.082, 1e-9)
+	near(t, "Judgement of Fury rank 7's coefficient with damage downranked", spell(t, dr, 20414).BonusCoefficient, 0.352, 1e-9)
+	near(t, "rank 4 hit's coefficient with damage downranked", spell(t, dr, 20415).BonusCoefficient, 0.082*0.55, 1e-9)
+	near(t, "Judgement of Fury rank 4's coefficient with damage downranked", spell(t, dr, 20411).BonusCoefficient, 0.352*0.55, 1e-9)
 }
 
 // TestJudgementOfFuryRanged checks Judgement of Fury (20414) after the November 11 hotfixes'

@@ -101,7 +101,10 @@ func (rogue *Rogue) registerMutilateSpell() {
 // Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: "Mutilate damage increased to 100% weapon
 // damage (was 90%) and now deals 50% increased damage to Poisoned targets (was 20%)". Under Forever
 // each half is 100% of (weapon damage + flat), the flat still added before the percent as push 113483
-// has it, and x1.5 on a poisoned target (was x1.2). The poison bonus multiplies the base here, so
+// has it, and x1.5 on a poisoned target (was x1.2). Server hotfix push 114623 has both: the halves'
+// weapon percent (1241586/1, 1241590/1 and the lower ranks) 90 -> 100, and the casts' poison dummy
+// (399956/3, 1241582/3, 1241584/3) 20 -> 50; the dummy is server side, so how it applies is not in
+// the client. The poison bonus multiplies the base here, so
 // Opportunity, the off hand's halving and the attacker's modifiers all multiply on top of it.
 func (rogue *Rogue) mutilateDamage(target *core.Unit, flatDamage float64, weaponDamage float64) float64 {
 	baseDamage := core.TernaryFloat64(rogue.Env.IsForever(), 1.0, 0.75) * (flatDamage + weaponDamage)

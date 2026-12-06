@@ -14,10 +14,10 @@ import (
 // hunter line. Hunter's Mark and Trueshot Aura are in sim/core's TestForeverBestLearnedRank and
 // TestHuntersMarkDuty.
 
-// Arcane Shot: every rank x0.7 (the tracker's rank 8: 280 -> 196).
+// Arcane Shot: hotfix push 114597's SpellEffect rows for 3044 and 14281-14287.
 func TestForeverTuning20261204ArcaneShot(t *testing.T) {
-	// 25 / 35 / 50 / 85 / 120 / 175 / 220 / 280 x0.7, halves rounded up.
-	for i, want := range []float64{18, 25, 35, 60, 84, 123, 154, 196} {
+	// 25 / 35 / 50 / 85 / 120 / 175 / 220 / 280 x0.7, rounded down (175 -> 122).
+	for i, want := range []float64{18, 25, 35, 60, 84, 122, 154, 196} {
 		if got := ArcaneShotBaseDamage[i+1]; got != want {
 			t.Errorf("Arcane Shot rank %d: %v, want %v", i+1, got, want)
 		}
@@ -93,15 +93,16 @@ func TestForeverTuning20261204StriderKickSharedCooldown(t *testing.T) {
 	}
 }
 
-// Summon Hawk: the dive bomb x0.75 (the tracker's rank 4: 108 -> 81).
+// Summon Hawk: hotfix push 114597's SpellEffect rows: the dive bomb's base 32 / 47 / 85 / 108 ->
+// 24 / 35 / 64 / 81 (effect 1) and its ranged attack power share 5% -> 4% (effect 4, $s4).
 func TestForeverTuning20261204SummonHawk(t *testing.T) {
-	for i, old := range []float64{32, 47, 85, 108} {
-		if got, want := SummonHawkBaseDamage[i+1], math.Round(old*0.75); got != want {
-			t.Errorf("Summon Hawk rank %d: %v, want %v (x0.75 of %v)", i+1, got, want, old)
+	for i, want := range []float64{24, 35, 64, 81} {
+		if got := SummonHawkBaseDamage[i+1]; got != want {
+			t.Errorf("Summon Hawk rank %d: %v, want %v", i+1, got, want)
 		}
 	}
-	if SummonHawkBaseDamage[4] != 81 {
-		t.Errorf("Summon Hawk rank 4: %v, want 81", SummonHawkBaseDamage[4])
+	if summonHawkRAPCoefficient != 0.04 {
+		t.Errorf("Summon Hawk ranged attack power share %v, want 0.04", summonHawkRAPCoefficient)
 	}
 }
 
