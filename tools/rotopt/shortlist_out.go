@@ -392,6 +392,12 @@ func (s *searcher) searchCapSets(pool [][]gearOption, best []*proto.ItemSpec, na
 	}
 	capStat := func(o gearOption, c *statCap) float64 {
 		v := epStats(o)
+		if c.uncrush {
+			// What an item adds to miss + dodge + parry + block + crit: its dodge, parry and
+			// block chance, and 0.04% a Defense point on each of the four, less the 0.04% it
+			// takes off crit.
+			return v[proto.Stat_StatDodge] + v[proto.Stat_StatParry] + v[proto.Stat_StatBlock] + 0.12*v[proto.Stat_StatDefense]
+		}
 		if c.stat == proto.Stat_StatSpellHit {
 			return v[proto.Stat_StatMeleeHit] // epStats folds spell hit into melee
 		}

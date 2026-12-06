@@ -495,7 +495,7 @@ fi
 #   SHORTLIST_CHECK=1 SPEC=fury_dw tools/rotopt/bis_phase0.sh
 #
 # The caps whose sides get their own stat weights (the table's caps, or by role): 8% hit for
-# melee, hunters and tanks, 16% spell hit for casters, 440 Defense for tanks, none for healers.
+# melee, hunters and tanks, 16% spell hit for casters, 440 Defense for tanks and uncrushable for shield tanks, none for healers.
 spec_caps() {
 	c="$(field "$1" caps)"
 	if [ -n "$c" ]; then
@@ -503,7 +503,14 @@ spec_caps() {
 		return
 	fi
 	case "$(field "$1" bench)" in
-	tank) echo melee:8,defense:440 ;;
+	tank)
+		# Shield tanks (Protection Warrior and Paladin, Warden) also have uncrushable: miss +
+		# dodge + parry + block at 102.4% on the character sheet against a level 63 boss.
+		case "$1" in
+		druid_*) echo melee:8,defense:440 ;;
+		*) echo melee:8,defense:440,uncrushable:102.4 ;;
+		esac
+		;;
 	heal) ;;
 	*)
 		case "$1" in
