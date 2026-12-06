@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -634,6 +635,7 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 	// With -gear-rank-only the starting gear is the set, and we go straight to its ranking.
 	for round := 1; !*gearRankOnly; round++ {
 		improved := false
+		roundStart := time.Now()
 		for slot, options := range searchPool {
 			if len(options) == 0 {
 				continue
@@ -711,9 +713,13 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 		if s.searchSets(searchPool, best, names, unsourced, &bestScore, knobs, round) {
 			improved = true
 		}
+		if s.searchCapSets(searchPool, best, names, unsourced, &bestScore, knobs, round) {
+			improved = true
+		}
 		if s.enchantSearch && s.searchEnchants(best, &bestScore, knobs, s.enchantExclude, round) {
 			improved = true
 		}
+		fmt.Printf("round %d took %s\n", round, time.Since(roundStart).Round(time.Second))
 		if !improved {
 			break
 		}
@@ -754,7 +760,7 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 	// With -gear-effects-out we also measure what each item's effects add on the set
 	// (bis_effects.go).
 	if *gearEffectsOut != "" {
-		if err := s.writeEffects(*gearEffectsOut, pool, best, names, knobs); err != nil {
+		if err := s.writeEffects(*gearEffectsOut, effectsPool(pool), best, names, knobs); err != nil {
 			fmt.Fprintf(os.Stderr, "writing %s: %v\n", *gearEffectsOut, err)
 			os.Exit(1)
 		}
