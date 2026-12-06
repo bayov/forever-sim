@@ -330,6 +330,13 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 	}
 
 	allEnchants, enchantMaxPhase = db.Enchants, maxPhase
+	// The item pool has no enchants and bis_phase0.sh no longer passes -gear-phase, so the
+	// pool's phase sets the enchants' cap on the database's raid phases (1 MC, 2 DM, 3 BWL,
+	// 4 ZG, 5 AQ, 6 Naxx): through Molten Core (pool phases 0 to 2) that is 2, as -gear-phase 2
+	// was, so no Zul'Gurub, Ahn'Qiraj or Naxxramas enchant comes up; pool phase 3 opens all.
+	if searchPool != nil && maxPhase == 0 && *gearPoolPhase < 3 {
+		enchantMaxPhase = 2
+	}
 	for _, enchant := range db.Enchants {
 		// Classic shares an effect between enchants with the same stats on different
 		// slots (852 is Stamina +5 on bracers, boots and shields). Those print without
