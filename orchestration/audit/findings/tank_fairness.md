@@ -2,6 +2,14 @@
 
 ## Open
 
+### tank_fairness-20261207-1: Bear Max survival plays Tauren, but Night Elf scores 28 higher at its weight in the published race sims (while wearing Horde shoulders)
+- severity: medium (the preset's race; Night Elf's lead may be an artifact of tank_gear-20261207-1)
+- affects: Feral bear Max survival
+- found: 2026-12-07, master f2b608d0 (run 20261207-15b2f29)
+- evidence: tools/dps_report/tank/races.jsonl, 40,000 iterations paired: Night Elf 2623.5 against Tauren 2595.6 at weight 3, pse 3.1 (+28, about 9 SE); tank_races.json shows Night Elf 2652.8 above the preset row 2624.8. Night Elf wears the request's set, including Darkspear Pauldrons 272105 (Horde only), since the bear has no Max survival `_alliance` set. Reverses tank_fairness-20261112-3's switch to Tauren.
+- proposed fix: after the bear's `_alliance` set exists, re-run its race sims; switch Max survival to Night Elf (with that set) if the lead holds.
+- needs: worker fix
+
 ### tank_fairness-20261206-2: Paladin Balanced keeps Seal of Fury, but after the Dec 7 exact values Righteousness wins 5 of 6 bosses at w 1
 - severity: high (Balanced +70, 1.6%; no place moves, the paladin leads Balanced by 15%)
 - affects: Protection paladin Balanced preset (tools/tankbench/req/paladin_protection_balanced.json, its APL and UI preset, the DPS Report Tanking row)

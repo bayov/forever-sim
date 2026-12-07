@@ -2,6 +2,22 @@
 
 ## Open
 
+### tank_gear-20261207-1: Bear Max threat and Max survival wear one-faction items with no other-faction set, so the race table sims the other faction in them
+- severity: medium (bear race table; at Max survival it decides the race, see tank_fairness-20261207-1)
+- affects: Feral bear Max threat (Protector's Band 19514, Alliance), Max survival (Darkspear Pauldrons 272105, Horde)
+- found: 2026-12-07, master f2b608d0 (publish run 20261207-15b2f29)
+- evidence: tags from tools/rotopt/phase0_content.json against the gear sets; ui/feral_tank_druid/gear_sets has only `level60_phase0_druid_bear_balanced_horde.gear.json`. bench_races.py: no other-faction file means the race wears the request's gear, so Tauren/Windshaper sim Max threat with an Alliance ring and Night Elf/High Order sim Max survival with Horde shoulders.
+- proposed fix: add `level60_phase0_druid_bear_max_threat_horde.gear.json` and `..._max_survival_alliance.gear.json` (best legal swap per slot), re-run the bear race sims.
+- needs: worker fix
+
+### tank_gear-20261207-2: Warden lists were ranked before the Dec 7 proc fixes; the bench now scores Max threat and Balanced about 3% under their list scores
+- severity: medium (picks not re-checked; Warden's place unaffected)
+- affects: Warden Max threat, Balanced (Max survival within noise)
+- found: 2026-12-07, master f2b608d0
+- evidence: lists made on sim 5db49264 (phase0_check.py). Published (run 20261207-15b2f29, ui/dps_report/data/tank_builds.json): Max threat 3309 ±6 against list 3400.3 and pre-fix baseline 3405.8 ±3.6 (ref/tank_fairness/summary.tsv, same gear); Balanced 2226 ±11 against 2310.5 / 2316.8; TPS 1787 -> 1743 and 1600 -> 1550. Every other tank row is within 0.6% of its list score. Only sim change in between is 1566de8a (no spell miss floor, item strikes return no Judgement of Wisdom mana, Crusader timing); all three Warden sets wield Iceblade Hacker (13952, chance-on-hit strike), the likely cause, not isolated.
+- proposed fix: re-score the Warden lists on current master (weapon and trinket slots first) and refresh their list scores.
+- needs: worker fix
+
 ### tank_gear-20261206-4: Warden Balanced and Max threat wear Horde-only items but have no Alliance set, so Alliance races sim in them
 - severity: medium (the Warden race table for Alliance races; effect not measured)
 - affects: Warden Balanced (Defiler's Chain Pauldrons 20158 Horde, Outrider's Chain Leggings 22673) and Max threat (22673); ui/warden_shaman/gear_sets has `_alliance` only for Max survival
@@ -10,6 +26,7 @@
 - proposed fix: add `_alliance` sets for Balanced and Max threat (once the skipped-item finding is fixed); tag 22673/22676 Horde in phase0_content.json.
 - needs: worker fix
 - 2026-12-07 (pass 31): still open; item pool now tags 22673 Horde; Balanced also wears 20158, Max survival has its copy, Balanced and Max threat have none.
+- 2026-12-07 (master f2b608d0): Max threat now wears no faction-tagged item (that half is moot). Balanced now also wears Defiler's Chain Greaves 20154 (Horde, req and set since 69abf5b5) besides 20158; still no `_alliance` set.
 
 ### tank_gear-20261126-4: phase0_check.py flags tank rows on noise: its --noise is 1.0 in DPS, the tank score's bench error is 5 to 20
 - severity: low (audit tool; 21 of the 26 flags this pass are tank rows, every one re-tested as noise in the spec notes)
