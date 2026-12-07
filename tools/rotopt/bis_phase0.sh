@@ -143,8 +143,9 @@
 # data puts after Classic phase 2 that Forever has now (the Darkmoon cards, Totem of Rage), a
 # "faction" for a reward our data gives no side, a "phase" for raid loot or later content our data
 # can't place (the Hyjal Summit tier sets, the Malleable Essence crafts), "out" for what
-# Forever doesn't have, "skipped" for what the user leaves out for now (ranked, never
-# picked), and "pin" for the user's picks, which stay on their slot. An item it doesn't list
+# Forever doesn't have, "skipped" for what the user leaves out of their own character for now
+# (ranked, never picked, and only on a spec with "character": true in the spec table: the report's
+# lists count it as available, user 2026-12-07), and "pin" for the user's picks, which stay on their slot. An item it doesn't list
 # hasn't been checked: when a pick or one of a list's top 5 is one, the run prints them all and
 # fails (below).
 #
@@ -362,10 +363,15 @@ pool=tools/rotopt/item_pool.json
 phase="${PHASE:-0}"
 go run --tags=with_db ./tools/rotopt -item-pool-write "$pool" -gear-content "$content"
 exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), .excluded[].id] | join(",")' "$pool")"
-# skipped is what the user leaves out for now (avail "skipped" in the hand check): the search
-# never picks it (-gear-no-pick), but the list still ranks it with its real loss. not_picks is
-# what a pick gives its place up for (picks below).
-skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
+# skipped is what the user leaves out of their own character for now (avail "skipped" in the hand
+# check). Only a character list ("character": true in the spec table) honours it: the search
+# never picks it (-gear-no-pick), but the list still ranks it with its real loss. The report's
+# lists give every spec all of the phase's gear (user, 2026-12-07), so they skip nothing.
+# not_picks is what a pick gives its place up for (picks below).
+skipped=""
+if [ "$(field "$spec" character)" = true ]; then
+	skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
+fi
 not_picks="$exclude${skipped:+,$skipped}"
 # pinned is what the user has settled on ("pin" in the hand check, Brain Hacker and Five Thunders
 # 7 since 2026-12-06): it stays on its slot (-gear-pin), every other item of that slot is ranked
