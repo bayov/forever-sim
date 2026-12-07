@@ -9300,12 +9300,367 @@
       "5f8c0ce3e",
       "f019dff6e"
      ]
+    },
+    {
+     "title": "Enhancement Shaman: Maelstrom Weapon's Lightning Bolt bonus multiplies Concussion instead of adding to it, and an item proc's critical hit no longer gives Flurry",
+     "kind": "sim",
+     "classes": [
+      "Shaman"
+     ],
+     "builds": [
+      "shaman__enhancement-level60",
+      "shaman__enhancement-imp-gw",
+      "shaman__enhancement-water-shield",
+      "shaman__enhancement-mana-tide"
+     ],
+     "commits": [
+      "ec95bcc0e210307dcd36b57101a8eb20201bb83d",
+      "ea207cd6e4f1667ff62f04ea165339f4f4d8d185",
+      "86e2e0f326d19cde2f71106a1b95c7e9a416d19a",
+      "aa1492735ec45d3072ed57a6710065dc0e14d9f9",
+      "c32b85984b43efa52da7c8cbd1c54ea770c3f039",
+      "12f3dfae74dfc6f4ac998a859620003bb44e32f6",
+      "d1c2861b91460884f943e4daa93c362975404a9d"
+     ]
+    },
+    {
+     "title": "Class tuning from the December 4 and 7 hotfixes taken in exactly: Rogue Dual Wield Specialization, Priest Improved Mind Flay, Paladin, Hunter, Shaman and Druid values",
+     "kind": "sim",
+     "classes": [
+      "Rogue",
+      "Priest",
+      "Paladin",
+      "Hunter",
+      "Shaman",
+      "Druid"
+     ],
+     "commits": [
+      "c2e84a42ada8553e7cf8663c80be114fa2904946",
+      "8db33fb8362c56329e0ae233c7ea35078f261fb3",
+      "158e2438639818f993a5aea138d5e55d3d75c6a7",
+      "8240672ceb291a4aeebad0fa516ea4f5a37ae87e",
+      "61e81e82d20986e59d426b4956acbc5012d3a10e",
+      "f6f5b6e2621c8ff3a3267387ef70fae46d3887e4"
+     ]
+    },
+    {
+     "title": "Level 60 gear lists re-picked for every class: The Watchers' signets are out of the Phase 0 pool, and weapons, rings, armor and trinkets are re-ranked on the new gear picker",
+     "kind": "sim",
+     "commits": [
+      "ab65fd29f29aef68d4fdbdb062e0b1ea785d45a8",
+      "54a5eb410d0ab195224ee2a961db520a0eb2535e",
+      "0990776bb94020708128529b36cba0431e539292",
+      "8158e1880012c93ac82ac939df37fb5d78deef04",
+      "2e9158975018e9334f900c53ae5d5b8cfce9aa4e",
+      "072a86888755919ab3770a8bbdd5433217bb5308",
+      "6ccf655471eea480d64f8f840d45e8ee50d5c668",
+      "569fb638cbb811c7fe0f43e9cb2b021329b12796",
+      "a988fe6f7b84db31bd4df2c3f1b135289efccdfd",
+      "59c8c23bd89d6a2f929a1bc28da912e7d9c630be",
+      "3a54f1cbaa714cb7785a56431589dd580ae125b8",
+      "59475d6635d3f7a2fb155a0b14a319601d08bfb4",
+      "21f6386aefbc2501aa53744d44acb11dd2046b4d",
+      "d075f0ed765f4bd58159fbe6615164d68bb9d2ec",
+      "ce43bdec2551a9bc9630f1f84c57e9fe7acb87d6",
+      "93aeb94c16528f6ed4dbbaa4d3533a2a41eb6849",
+      "e4ec0904cc34dbe4396ed98ed1aea915ceed4bfa",
+      "9e952b677bd5f0327b22eeb4551e595789f7de68",
+      "0c2218fc70330a4c58ea0362536563037c3cd1a5",
+      "9f5d7e929a836126c8f4aa90969b3a9496dcd959",
+      "021e38ca5a59413d9dd69c290b52e6c8351d75ee",
+      "91b21ead8da3236ba186bae4a9bdc3cd68bff73f",
+      "8b99af933ffa8c3a4f52abb84b673715a776155e",
+      "746b5b129f1244e1f92014d96c57bf1cf18c8bb4",
+      "a416547a498759666149a2cedaf8063f59743f41",
+      "49ae034b016645f4acb6ab4de64f7520e5c64ac9",
+      "97875a0c29547ea2d50ba92475b21329f4ff21d3",
+      "86a696da3568b432f9564feaa5e0c0e5036ab7c5",
+      "9b61cd15104ceac1714d301dd6e0f18e17370582",
+      "c9da66ae0082d42feec2cda8f05a526495dd7844",
+      "d3f25134a414aec1f08328570a98bac685ddd62a",
+      "989fa352a10126c32c8f3c5d71c594dae7f459a0",
+      "7748bcf8ed26f98c00aa0eabc4cca77c54672a29",
+      "b75a34ea490312f554c581ff6dcfaecf1121395b",
+      "9a5e4a24ae9b2a544c1f7fb630628904dedaa033",
+      "ad3a41de9cb10bf6380c41c838afffc20ff0bae6",
+      "5512ee99ba24bda743b447cef1564da22eeed167",
+      "6a4eab990167304340e9fc05be23cec8a37103b5",
+      "b7484699fe0cc2c6624ae337c118c9a765671ef8",
+      "aba25b3c61804e3dc53fcee9d116c69a50944f62",
+      "7682bf9f6764184902f95aeed8a8a8a0c1b31c4b",
+      "6590b13a9b9ec5ad35dfd83e16257d740b01dce3",
+      "e569ac5f17960c6e91a23d145e9db21441f025d2",
+      "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378",
+      "4504363b0c0ee3edb2c19b1ef054c9be61c76be9",
+      "555f7f1d12ece2dfae7dfe1754e316ea29135e4d",
+      "e4c6d27dc6db2741d6e4131eed84b3aa81edc32d",
+      "77b601fa189b850243e8b7f631d4351555562923",
+      "fd538b600bf53b2a068b34b68ebfb67cd391b864",
+      "c6a0b68d01273ca89de71d0c9c4ba2bbde05cf21",
+      "0c0965d7ac665239e03ced564a9df8df92d3b26d",
+      "38657f1cd2f97db926336f6a1b8c2ad2f3a8e9c5",
+      "e325f31dae27eca9d91484d757984c4043c5db6e",
+      "aa8a7993fc642c3278d68ed0b4222b96fee13958",
+      "0aa2f7bd6c89ac1e3b25dfdb2677125954b64e48",
+      "fddbd4ac05942bf8b7434ca47013833721fe3883",
+      "55630d5c945e1bb410f51794ed8222a5f53e632e",
+      "2f41a4da520ea4bfe8f6731dd3f105b30db4114f",
+      "6f4eb1351fc03911e3173f194e37e6a5da3761b1",
+      "190612a0889441d9f89c718664000035cef0c531",
+      "d9f2c178c731dbd0af46ce9ed1e8e6b8ff9207d1",
+      "fd1bf2a79cfae199cf53ae8bbccd4ba762854148",
+      "c49e098220db074bdfb3d6ebf6e1cdefd0ee7250",
+      "e06574adeb56d8e20cda6c50027e0adf5a2bedb0",
+      "30269a37809f089c7980239c5ccb6d863576c17d",
+      "42cdc307fbd42ccb87a39279be9156ade1f9a82a",
+      "9a180960ff485d358032e8e88d2a93ae3a7ad0b8",
+      "d511219cc3edfb3fa4c3c11bd9ea8f73fe67629f",
+      "cd6e2ab2e95e46e76956b35bdb56cb52dd7bfcfb",
+      "020d384cf603183fb1306140884277a79bb9818b",
+      "ffc8070950ae0614892df7130be17e5078059bb4",
+      "9b83eb0be27ffd0adc4f6391df99835911de9859",
+      "1ffccad7ab62df0843818dc97044d3d6502970b0",
+      "b5707b1e04fc24833da9fa2b7a3bf30b4d55cd92",
+      "c3df3c5e2f69edc18238a91d32a9bb5ead0fe28b",
+      "ddda4b4e6147963165ec271f296305b4bbeb1b19",
+      "b14c2fb07184da065912070b4b5ae95889e6a4e6",
+      "397be29146722b10d9ee00f5c7b264309adc0659",
+      "3efdb4df9f640f25746f5621fe3d04047d525157",
+      "f0106300dd1ab7220b43e514d0b84d4ea612b28b",
+      "cec2e2d470289bbed3705753aa2d94aa566235a8",
+      "c2988e4fddedf9ee49c2f2de6ca25d2fdaab7d6c",
+      "759a346e224142e60e816f21c32e1efd1482b571",
+      "337dbdc38122138f533a7924ec7215b81720417f",
+      "d379e09a4df32233c916483cef934d51f5ae1201",
+      "1f8c78af5b9ca1f8bef5ed8f95a8b59eb4099e40",
+      "1aa6502a887b0a3204f15c421507972e0f2dabfa",
+      "b53e08b70f1f360fb58c33a242b2000f3f0ef1a3",
+      "dc90a47d2aa2fab89edf4f4d6f6aeb8a338e44a4",
+      "6df98de01f590eb59af823c7087b0b4014f484d6",
+      "3289048dfcf27526f031cda8dbf4f4f02b698238",
+      "5b615e81b3594c5183da404c3bb492ebb38bc7f1",
+      "7b1165f5ba780f02a56dd2a545c9f2b156393efa",
+      "68e86a24089ad0d85115c50725bc866febfc6dd1",
+      "f682b188480b583ed596325edb81472d193de253"
+     ]
     }
    ],
    "internal": [
     {
      "commit": "b02ddefd1",
      "why": "gear-list tooling: set bonus values for the effects files; no preset moves (probe)"
+    },
+    {
+     "commit": "ceca6a3dea47a3152d7295d48db9a23515051668",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "1ad6cb3d7394b6283f2f64fb46fbf10593204b22",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "1478d1f80a5c50d71661e7387fa5d87c1cdd2d7c",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "3fd14b2d0976054fab1dd1b4ef1943eb3ebfaa21",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "7a7bfaf166a2d8d65fd13c91e382fb7edc951946",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "a4f31bca163cc196d1e339d45f84c8f4d5cf27e4",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "25124d3ceb4401455feefadec5dba665a00a3163",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "1bd0f4c2cd5d4a82839a4c213f483981310cd858",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "b27b63e3143b286f2419986a34c82992b0edeab4",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "3d9be5f2b28d69a459b9e52206512801bb362224",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "1cf47a6b58dcb601a4001d2309ffaf29c8c6b67e",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "93e769639ebc9087e03780632c2fc027cb27d000",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "6f01fa301d4246e0a1a90fe775ae6ee41a643d37",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "a1a5da4f77010ca501fccef07a005d0978e3164f",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "6df6879e41b192c44c0ac747e63b06ddea698055",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "3e4faa6fbece5aa651e3f6b54f5e18a1c95d2945",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "879e3d749d1846112fc90d20decd2cc48657eeef",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "71ce76273930fadac3ab5fbef07f77d934d28360",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "ec4d8b783b75b1f38033ff329b0d0dfb6f6c7755",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "090949cb4c4dd6fd22a7e3d083d9225d317fbb1f",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "bc5c14ccf0a4e87cab6c2485039a835ff9df12c6",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "07e3f62753d6d110c505005d71127c62b09f0af5",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "27822f78b19b9a12a19d844df71eda44b06b5a17",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "3fe065f17c71be02dd6efe695d00bb5cb9f33720",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "b76b413205868e428d48313187c2ce03ee35d57f",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "687b6072632262dc8955dd82e794894eefa5a6f6",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "bbac49e218886a9b966e159c1099a2c6e5d6ffd6",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "32f000b27131facb0f49223c4db0e5112b7f4ff3",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "228b559e4699627336c9c8a43f5676d410bdd48c",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "a14cfea59af247634461684610f5236b1f1fb61c",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "e61e0074ebc15e87b84af9af0e20b3bd7abd7825",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "081a4bf0b1de78f550e6f3216413a7dd6c3dfd07",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "48bafabdb14502dca5c9a6f396c85cc0da46b644",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "5f6da1610b7567865b16d3f3eafe503467a54273",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "1b13073bba6fd7eddd569b7ecc5d8b32c3931d12",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "3b01d3787762bd5c29859e17a68c3f0629013bef",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "bded7595d513c2185e741da2fed5a66e7d813498",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "bba1e1ca379d9677dcb99fa220c4cee709d233c8",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "dde84491474a6e0c094876d99618a30fe4c8bd46",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "0c34ab657b889ae35db688dc1dc9818e77f20b5d",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "9f0a6c980e215a08aaf96c80bccc6f976c70d7d8",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "049b0dcd1713b5bb8188650a40daa47b8a3333a2",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "be49fd90c084d4e9a3611666decaa81d1248ef96",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "c65241202477ca61bdf32a3131875631c0c5dfe3",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "4921e50c538ae1f8f81d67b9b749938a07c52cf5",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "4d59cc93931b736b6187a2cf15e77fa3b6ac4245",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "e147b7bfbf25b652e971b4ecd2f717c737f66dc6",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "8bc8a137dd6ac438b45704c7520485a89a39d14e",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "0b8b4d640a5639869fc9a36260bb521a364a4609",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "e7e43abb21fa0456d805f615603e4f81f40df2a9",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "f98e582a436d769525f66a3c730dab4d1fc84f91",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "6d78627399caf0014ab3f0451c0585f591b58fc3",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "714874092bf3028b1d309dfb25a56365c5ea3f2c",
+     "why": "Gear-picking tools and data lists; no player-visible change by themselves"
     }
    ]
   }
