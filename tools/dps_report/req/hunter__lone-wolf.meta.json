@@ -15,17 +15,17 @@
   "gearSet": "level60_phase0_hunter_lw",
   "apl": "lw",
   "published": {
-    "dps": 1031.5,
-    "source": "verify.py on this request after the Lone Wolf Phase 0 re-rank of 2026-12-06 (new list picks: head, back, wrist, hands, waist, legs, feet, rings, ranged), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 1017.5,
+    "source": "verify.py on this request after the Lone Wolf Phase 0 re-rank on the new pick rules (2026-12-07; new list picks: main hand, head and legs), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1031.5,
+    "dps": 1017.5,
     "stderr": 0.25,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the Phase 0 re-rank; the list's 1044.66 counts Chained Essence of Eranikus's use on a 90 s fight (use_dur 90), which a 180 s sim with the use at the pull doesn't, and the old list's effects measure sat the same 13 DPS above its request (1007.9 against 994.7)"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 1017.3"
   },
-  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about 14 DPS behind Marksmanship with a cat.",
+  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about level with Marksmanship with a cat (within 1 DPS).",
   "keyTalents": [
     "Lone Wolf",
     "Deadly Aspects",

@@ -83,8 +83,9 @@ shortlist. The misses all have a reason. None is a pool bug, and none looks like
 
 - **Phase later than 0:** Core Marksman Rifle 18282, and the Beastmaster set 22011, 22013, 22060 and 22061.
 - **The guide's id is a later-phase copy:** the Phase 0 item of the same name is in the pool and was ranked. These are
-  Forest Stalker's Bracers 19590 (19587 is a pick), Defiler's Chain Girdle 20153 (20151), Edgemaster's Handguards
-  14551 (later phase) and Outrider's Chain Leggings 237824 (22673 was ranked).
+  Forest Stalker's Bracers 19590 (19587 is a pick), Defiler's Chain Girdle 20153 (20151) and Outrider's Chain Leggings
+  237824 (22673 was ranked). Edgemaster's Handguards 14551 is listed in the hand check (below the pool's ilvl floor) and
+  was ranked; the Survival Alliance copy picks it.
 - **Faction:**
   - On the Horde lists: Highlander's Chain Girdle 20043, Highborne Research Tablet 260205, Theramore Gloves 271948,
     Theramore Epaulets 271956 and Sentinel's Medallion 19538.
@@ -191,11 +192,50 @@ Warblade of Caer Darrow alone measures about 901, and Teebu's with the Dagger 97
 
 ## Faction copies
 
-FACTION_COPIES_TBD
+`RANK_ONLY=1 RACE=<race> SLOTS=<slots> FROM=<list>` with `OUT` the copy list in `phase0_step4_hunter/`, then
+`GEAR_ONLY=1 GEAR_OUT=<copy gear set>`. Each copy re-ranks the slots whose list pick the other faction can't wear and
+inherits the rest, so no copy wears Black Dragonscale Helm or Outrider's Chain Leggings.
+
+| Spec | Copy race | Slots re-ranked | Copy picks that differ from the list | Copy list | Copy 180 s |
+|---|---|---|---|---|---|
+| Marksmanship | Human | shoulder | Theramore Epaulets | 1027.75 | 1013.7 |
+| Beast Mastery | Human | shoulder | Theramore Epaulets | 1032.95 | 1020.9 |
+| Survival | Human | shoulder, hands, legs | Theramore Epaulets, Edgemaster's Handguards, Sentinel's Chain Leggings | 976.93 | 975.9 |
+| Lone Wolf | Orc | shoulder, hands, legs | Darkspear Epaulets, Raider Gloves, Plaguehound Leggings | 1014.63 | 998.6 |
+
+The Survival copy sits above its list: the Human copy wears Teebu's, a sword, and Edgemaster's Handguards add sword
+skill (3.23 below Raider Gloves on the Orc list). The asymmetry of the Sentinel's ruling shows here: the Alliance
+Survival copy wears Sentinel's Chain Leggings, while the Lone Wolf Horde copy can't wear Outrider's Chain Leggings and
+takes Plaguehound Leggings.
 
 ## Requests
 
-REQUESTS_TBD
+Verify is 20000 iterations, seed 1, 180 s. The pet variants differ from their base only in petType. `mksettings` needed
+no notes edits. Before is the request at the start of this round.
+
+| Request | Before | After |
+|---|---|---|
+| hunter__marksmanship | 1012.1 | 1018.08 ± 0.22 |
+| hunter__marksmanship-wolf | 985.4 | 990.24 ± 0.21 |
+| hunter__marksmanship-tallstrider | 978.4 | 983.20 ± 0.21 |
+| hunter__lone-wolf | 994.7 | 1017.47 ± 0.25 |
+| hunter__beast-mastery | 1025.2 | 1027.84 ± 0.19 |
+| hunter__beast-mastery-wolf | 979.1 | 982.12 ± 0.19 |
+| hunter__beast-mastery-tallstrider | 965.9 | 969.03 ± 0.19 |
+| hunter__survival | 946.2 | 971.51 ± 0.26 |
+| hunter__survival-wolf | 922.7 | 947.84 ± 0.26 |
+| hunter__survival-tallstrider | 913.3 | 938.31 ± 0.26 |
+
+Each matches its list's 180 s measure within noise. The befores are on the old hunter sim and the afters on 61e81e82d,
+so the change mixes gear and sim. The Lone Wolf summary now says it is level with Marksmanship (within 1 DPS).
+
+**Race rows (`race_gear.py --write`, all ten requests):**
+- The other faction's races wear the faction copy, by rule.
+- Dwarf re-spends excess hit on Marksmanship (+6.29 ± 0.02, 1001.0 -> 1007.3), Beast Mastery (+5.58 ± 0.03, 1007.8 ->
+  1013.4) and Lone Wolf (+7.31 ± 0.02, 1000.6 -> 1008.0). All three are kept.
+- Survival's Dwarf trade is +0.18 ± 0.14, so it is dropped.
+- `phase0_check.py` has no hunter flag but the Marksmanship neck below: no "equipment is not", nothing skipped or
+  excluded on a list, copy, request or race row.
 
 ## Open
 

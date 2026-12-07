@@ -3,7 +3,7 @@
  "equipment": {
   "items": [
    {
-    "id": 252605,
+    "id": 279253,
     "enchant": 2543
    },
    {
@@ -26,7 +26,7 @@
     "enchant": 1248599
    },
    {
-    "id": 271948,
+    "id": 14551,
     "enchant": 931
    },
    {
@@ -66,5 +66,5 @@
   ]
  },
  "note": "Alliance: wears level60_phase0_hunter_sv_alliance, the set without the Horde rewards",
- "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_hunter_sv. It wears level60_phase0_hunter_sv_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 9.9% against the 8% yellow cap: trading the 1% excess for bonus stats lost or tied at 2 SE (-0.19 \u00b1 0.15), so the set is worn as it is."
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_hunter_sv. It wears level60_phase0_hunter_sv_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 9.9% against the 8% yellow cap: trading the 1% excess for bonus stats lost or tied at 2 SE (+0.18 \u00b1 0.14), so the set is worn as it is."
 }
