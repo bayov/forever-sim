@@ -4,21 +4,29 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### gear-20261207-3: Horde melee lists predate today's Windfury Totem and item-proc sim changes; the report now sits 2 to 4.4% above them
+- severity: medium (estimate; picks not re-measured. Fury DW 1003.9 list vs 1048.1 report, +4.4%)
+- affects: Fury DW, Fury 2H, Arms, Combat Swords, Seal Fate Swords (and Hunter SV, gear-20261207-1)
+- found: 2026-12-07, 15b2f29f (work tree publish run 20261207-15b2f29)
+- evidence: list `dps` vs ui/dps_report/data/builds.json: fury_dw 1003.9 (sim 687b60726) vs 1048.1; fury 1017.0 (c47466044) vs 1038.5; arms 991.8 (5f96c4bb5) vs 1013.3; combat swords 1012.0 (e569ac5f1) vs 1037.1; SF swords 1042.2 vs 1061.9. Casters sit 0.5-1.6% under their lists (the usual fight difference), so the sign flip is the sim: 10554587 (Windfury Totem strike is a special, never glances) and 65cedfe2 (item strikes roll no chili) are after every one of these lists' sim commits. Pass doc step 7: stale.
+- proposed fix: RANK_ONLY re-rank of the weapon, hit and trinket slots of these lists on current master; regenerate requests if a pick moves.
+- needs: orchestrator fix
+
+### gear-20261207-2: enh_report waist stops 1.47 DPS short: Girdle of The Five Thunders over the picked Cord
+- severity: low (1.47 DPS, 0.14%; same Five Thunders piece count, so no set bonus is lost)
+- affects: enh_report (level60_phase0_report) and the four Enhancement report requests
+- found: 2026-12-07, 15b2f29f
+- evidence: `python3 tools/audit/gear/phase0_check.py`: "! enh_report waist: open Girdle of The Five Thunders (227018) sits 1.47 above the pick"; list waist pick 227008 (the character's pin), 227018 at 1064.89 vs 1063.42. The list is a RANK_ONLY from the earlier rank-only set (round notes gear_rerank_shaman_1206.md "Five Thunders pins for Enhancement only"), which kept the character's Cord; not explained in the notes.
+- proposed fix: swap waist 227008 -> 227018 in the report set, confirm at 20000 iterations, regenerate the four requests.
+- needs: orchestrator fix
+
 ### gear-20261207-1: Hunter Survival list (989.5, sim 8158e1880+) sits 2.9% under its report request (1018.1)
 - severity: medium (about 29 DPS; the other three hunter lists are 1.2-1.4% over their requests on sim f8bae4308)
 - affects: Hunter SV (Orc Horde list, three requests)
 - found: 2026-12-07, master 86100bc47
 - evidence: `jq .dps,.sim ui/hunter/bis/level60_phase0_hunter_sv.bis.json` = 989.51, 8158e1880012+; shared run `runs/master/summary.tsv` hunter__survival 1018.12 (hunter__survival-wolf 994.3). BM/MM/LW lists were made on f8bae4308 and sit 11-14 DPS over their requests. The SV list's sim commit is older and carries a dirty-tree marker. Not measured further; the gap may be talents or the sim, not picks.
+- 2026-12-07 (15b2f29f publish): unchanged, 989.5 vs 1018.3. See gear-20261207-3 (same sim changes).
 - proposed fix: re-run the SV list on current master (bis_phase0.sh) or confirm the request's talents match the list's.
-- needs: orchestrator fix
-
-### gear-20261206-4: Enhancement imp-gw request wears the pre-Dec 6 gear set
-- severity: low (5 slots, 1043.9 vs 1058.5 for the main build; the talents differ so the gap is not all gear)
-- affects: shaman__enhancement-imp-gw
-- found: 2026-12-06, master 6069ef8be
-- evidence: `python3 tools/audit/gear/phase0_check.py` prints "its equipment is not level60_phase0". Request has neck 15411, hands 20133, waist 227008, legs 227005, ring 19325; the gear set (7b1165f5b, 68e86a240 re-rank, 1067.4) has 22403, 227006, 227018, 252486, 22433. The other three Enhancement requests match.
-- 2026-12-06 (pass 99): still open; the Enhancement list moved again (pins, 1050.8) and the imp-gw request still has the older set. Report 1029.2 vs main build 1044.0.
-- proposed fix: regenerate the request from the gear set (or note it deliberately differs).
 - needs: orchestrator fix
 
 ### gear-20261206-3: 40+ DPS lists are not yet re-ranked on the no-budget pool; 17 still pick the now-out Watchers signets
@@ -48,6 +56,17 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### gear-20261206-4: Enhancement imp-gw request wears the pre-Dec 6 gear set
+- severity: low (5 slots, 1043.9 vs 1058.5 for the main build; the talents differ so the gap is not all gear)
+- affects: shaman__enhancement-imp-gw
+- found: 2026-12-06, master 6069ef8be
+- evidence: `python3 tools/audit/gear/phase0_check.py` prints "its equipment is not level60_phase0". Request has neck 15411, hands 20133, waist 227008, legs 227005, ring 19325; the gear set (7b1165f5b, 68e86a240 re-rank, 1067.4) has 22403, 227006, 227018, 252486, 22433. The other three Enhancement requests match.
+- 2026-12-06 (pass 99): still open; the Enhancement list moved again (pins, 1050.8) and the imp-gw request still has the older set. Report 1029.2 vs main build 1044.0.
+- proposed fix: regenerate the request from the gear set (or note it deliberately differs).
+- needs: orchestrator fix
+- resolved: 2026-12-07, 15b2f29f. All four Enhancement requests wear level60_phase0_report (imp-gw 1051.2 in the publish); phase0_check.py has no equipment flag.
+
 
 ### gear-20261206-2: Subtlety's request is Undead (Horde) but wears its Night Elf (Alliance) list, with an Alliance-only pick
 - severity: medium (one slot; the list's dps 803.7 is also a different race's)
