@@ -107,6 +107,11 @@ gives a wrong result. A new class or rotation may need more of the same kind.
   (`STACKS`: one stack fewer needed, no refresh while casting). Ours' `spellInFlight` becomes
   `spellInFlight or spellIsCasting` for every class. A new class with a stacking or consumed buff
   in a condition needs the same.
+- **Reaction time on auras:** ours sees a proc's aura and stacks a reaction time (200 ms) after
+  they land in every `auraIsActive` and `auraNumStacks`; theirs only when the value sets
+  `includeReactionTime`. The converter sets it on both (since 2026-12-07; Enhancement 0.7 DPS,
+  the fifth Maelstrom Weapon stack). Theirs' random reaction and clip delays draw only with
+  `reactionTimeMaxMs` and `channelClipDelayMaxMs`, which the converter leaves unset.
 - **A channel and the wand:** their pass continues after a channel starts, so a wand line below it
   (Shoot has no GCD) fires and cancels the channel (Arcane 300, Shadow 330 DPS). Their wand line
   waits while Arcane Missiles, Evocation or any channel the rotation names is channeling.

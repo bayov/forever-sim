@@ -738,8 +738,9 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 			// Settled 2026-12-06 on the user's Brain Hacker logs (Dec 1 to 6, 4/5): a swing that also
 			// procced Brain Hacker gave 0 double stacks in 289 (about 72 expected if the proc hit
 			// rolled its own), and 176 stacks over 304 clean proc clusters against 183 expected
-			// without a roll and 336 with one. wowsims/forever does the same (their trigger needs
-			// ProcMaskMelee, and item procs have none). Before this these hits rolled a stack, and
+			// without a roll and 336 with one. wowsims/forever rolls it (at 97ea16a790 Brain Hacker's
+			// hit carries a main-hand special's proc mask there: 6.7 DPS on the Enhancement preset,
+			// 2026-12-07). Before this these hits rolled a stack, and
 			// that was 8.6 DPS of The Blackrock Slicer's 5.3 DPS lead over Brain Hacker.
 			if shaman.Env.IsForever() && spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
 				return
