@@ -2,6 +2,15 @@
 
 ## Open
 
+### tank_mechanics-20261207-1: No test pins Libram of Law's 4% on the Judgements, now that the Max threat Protection paladin wears it
+- severity: low (the mechanic matches the client and the Nov 25 hotfix; only the test is missing)
+- affects: Protection paladin (tools/tankbench/req/paladin_protection_max_threat.json, ranged 272435, Seal of Righteousness)
+- found: 2026-12-07, master aae89c250
+- evidence: tier 1, client 1.60.1.71309 item 272435 equip spell 1291086 (aura 108, +4); hotfix t/2403040/16 adds Judgement of Command. Sim: sim/paladin/sor.go:93, soc.go:93, seal_of_fury.go:123 multiply by 1.04 when Ranged().ID == LibramOfLaw. No *_test.go under sim/ references LibramOfLaw or 272435 (grep), so a broken ID check or a dropped multiplier would pass every test. Pass 35 found it on no tank preset; the paladin re-rank (21f6386ae) puts it on Max threat.
+- proposed fix: a test in sim/paladin/protection/ (or retribution/forever_items_test.go beside TestLibramOfInvocation) that casts Judgement of Righteousness, Fury and Command with and without 272435 on a fixed seed and wants a 1.04 ratio.
+- needs: worker fix
+
+
 ### tank_mechanics-20261206-1: TestForeverWardenTank fails on master: the re-ranked Balanced Warden gear gives 4.8% block and 4.8% parry, under the test's 5% floor
 - severity: low (no mechanic is wrong; a red test on master hides the next real Warden break)
 - affects: Warden shaman (sim/shaman/warden/forever_test.go:466-467, tools/tankbench/req/shaman_warden_balanced.json)

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T06:51:01Z",
- "pass": 30,
+ "last_pass_at": "2026-12-07T12:50:22Z",
+ "pass": 31,
  "result": "findings",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T07:13:44Z",
- "note": "Pass 30: bear re-ranked lists (2026-12-06 sims) clean: request==set, no Watchers rings, no faction mix; open findings 1,3,4 (paladin, Warden) and 2 (non-bear) unchanged."
+ "checked_at": "2026-12-07T13:07:08Z",
+ "note": "Pass 31: paladin re-ranked lists clean (request==set, no Watchers rings, no faction mix; Max survival Alliance copy ok). Resolved 1,2,3. Open 4, 20261126-4."
 }

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T07:06:12Z",
- "pass": 47,
+ "last_pass_at": "2026-12-07T13:06:52Z",
+ "pass": 48,
  "result": "findings",
- "baseline": "d20ea619b",
- "note": "Pass 47, master d20ea619b: findings; druid and shaman re-ranked Phase 0 lists (paladin, priests not yet) reorder tank 2-4 (druid 1.326, shaman 1.322, Holy priest 1.314), raid druid 1.591 shaman 1.587; -20261207-1 new, -20261206-1 still open; bench_d20ea61.tsv; healbench needs --tags=with_db.",
+ "baseline": "aae89c250",
+ "note": "Pass 48, master aae89c250: findings; Holy paladin re-ranked list: tank 1.299 -> 1.318 (5th -> 4th, Holy priest now last 1.314), raid 1.570 -> 1.583; -20261207-2 new (healer lists predate the 12-07 skip ruling, priests wear skipped 18405); Arcanum of Focus screen is noise; bench_aae89c2.tsv; healbench built in build_cli.sh tree with --tags=with_db.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-07T07:13:44Z"
+ "checked_at": "2026-12-07T13:07:08Z"
 }

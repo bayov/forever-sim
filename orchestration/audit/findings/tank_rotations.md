@@ -110,6 +110,7 @@
 - pass 45: still open (user ruling); d7ac19d25 moves only Balanced (to Seal of Fury, per 20261205-2's ruling), Bulwark line untouched at 10 s in all three; not re-tested.
 - pass 46: still open (user ruling); 6069ef8be keeps 10 s at all three presets, baseline bit-identical; not re-tested.
 - pass 48: still open (user ruling); d20ea619b touches no paladin file; not re-tested.
+- pass 49: still open (user ruling); aae89c250 re-ranks the paladin gear only (Max survival scoring mean +328, Max threat +100, Balanced +6), Bulwark line untouched at 10 s; not re-tested.
 
 ## Resolved
 

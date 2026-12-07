@@ -1,65 +1,50 @@
-# tank_rotations pass 48
+# tank_rotations pass 49
 
-Master d20ea619b (since 3d9be5f2b), 2026-12-07. Client not checked by this pass.
+Master aae89c250 (since d20ea619b), 2026-12-07. Client not checked by this pass.
 
-## What changed (gate: 19 watched files)
+## What changed (gate: 20 watched files)
 
 | Files | Commits | Change |
 |---|---|---|
-| tools/tankbench/req/druid_bear_*.json | b7c5bcd2d, 4ad2f939d (merged in c16717cec) | Phase 0 gear re-rank: equipment only (jq diff without `equipment` is empty); rotations unchanged |
-| ui/feral_tank_druid/bis, gear_sets | same | the re-ranked lists and gear sets |
+| tools/tankbench/req/paladin_protection_*.json | 1f8c78af5 .. ab65fd29f (Paladin Phase 0 gear re-rank, merged in c92afe98c) | equipment only (jq diff of `rotation` is empty); rotations unchanged |
+| ui/protection_paladin/bis, gear_sets | same | the re-ranked lists and gear sets |
+| sim/shaman/talents.go | ceca6a3de | comment only (Maelstrom Weapon note on wowsims/forever) |
 
-No tank APL, rotopt tank template, `sim/**` tank code, encounter, tankbench or tankscore change. Warrior,
-paladin and Warden requests untouched, so only the 21 bear rows were re-run.
+No tank APL, rotopt tank template, `sim/**` tank code, encounter, tankbench or tankscore change. Warrior, bear and
+Warden requests untouched, so only the 21 paladin rows were re-run.
 
-## Baseline (21 bear runs, 1,000 iterations, default seed) vs pass 47
+## Baseline (21 paladin runs, 1,000 iterations, default seed) vs pass 48
 
-Scoring means (score at the preset's weight); every other row of `ref/tank_bench/summary.tsv` is kept from pass 47.
+Scoring means (score at the preset's weight); every other row of `ref/tank_bench/summary.tsv` is kept.
 
-| Request | score old | new | SafeDPS | healing needed | Cause |
-|---|---|---|---|---|---|
-| druid_bear_balanced | 3834.7 | 4048.8 | 2747.8 -> 2676.0 | 584.7 -> 477.3 | gear |
-| druid_bear_max_survival | 2082.2 | 2628.0 | 1752.8 -> 1949.3 | 184.7 -> 164.5 | gear |
-| druid_bear_max_threat | 5300.5 | 5290.2 | 3038.7 -> 3024.0 | 825.8 -> 815.0 | gear (flat: every boss within about 2 errors) |
+| Request | score old | new | SafeDPS | DTPS | healing needed | Cause |
+|---|---|---|---|---|---|---|
+| paladin_protection_balanced | 4409.8 | 4415.7 | 2649.7 -> 2629.8 | 407.3 -> 399.0 | 322.0 -> 305.0 | gear (flat: every boss within about 1.5 errors) |
+| paladin_protection_max_survival | 2716.2 | 3044.7 | 2105.0 -> 2219.0 | 364.5 -> 382.5 | 183.5 -> 171.2 | gear (re-ranked on the Protection hotfix) |
+| paladin_protection_max_threat | 5207.3 | 5307.7 | 2787.0 -> 2900.2 | 454.8 -> 518.2 | 387.3 -> 514.2 | gear (more threat, less armor) |
 
-Ragnaros: Balanced -495 -> -547 (± 114), Max survival -11034 -> -10482, Max threat 3627 -> 3579. All moves come with
-the equipment-only change; no finding for the baseline.
+Ragnaros: Balanced 95 -> -155 (± 99), Max survival -7183 -> -7063, Max threat 3145 -> 3204. All moves come with the
+equipment-only change; no finding for the baseline.
 
-## Rotation lines tried (paired, default seed, B minus preset, scoring mean at the preset's weight)
+## Rotation lines tried on the new gear (paired, default seed, 1,000 iterations, B minus preset, scoring mean at the preset's weight)
 
-1,000 iterations unless noted.
+`tools/audit/tank_rotations/mk_paladin.py A B <variant>`, `abtest -iters 1000 A B`.
 
-| Preset | Line | Change | Diff |
+| Variant | Max threat | Balanced | Max survival |
 |---|---|---|---|
-| Balanced | Maul >= 20 | 10 / 30 | -5.0 ± 4.7 / -7.8 ± 5.2 |
-| Balanced | Enrage < 40 | 30 / 60 | -27.3 ± 8.8 / -61.6 ± 15.8 |
-| Balanced | Frenzied Regeneration >= 100 | 80 | -156.8 ± 16.5 |
-| Max threat | Maul >= 20 | 10 / 30 | -0.4 ± 1.3 / -2.5 ± 1.9 |
-| Max threat | Enrage < 80 | 60 / 100 | -19.5 ± 3.4 / +0.8 ± 1.1 |
-| Max survival | Swipe >= 80 | 70 / 90 | -4.7 ± 28.2 / -9.0 ± 26.2 |
-| Max survival | Frenzied Regeneration >= 80 | 60 | -289.9 ± 44.5 |
-| Max survival | Maul >= 40 | 50 | -112.4 ± 29.6 |
-| Max survival | Maul >= 40 | 35 (3k, seed 1 / 2) | +56.0 ± 11.7 / +27.3 ± 11.3 |
-| Max survival | Maul >= 40 | 30 (3k) | +77.7 ± 13.6 / +80.0 ± 15.0 |
-| Max survival | Maul >= 40 | 25 (3k) | +112.5 ± 15.9 / +113.7 ± 17.1 |
-| Max survival | Maul >= 40 | 20 (3k) | +125.4 ± 15.6 / +132.6 ± 19.2 |
-| Max survival | Maul >= 40 | 15 (3k) | +131.1 ± 17.0 / +162.6 ± 17.4 |
-| Max survival | Maul >= 40 | **10 (3k)** | **+136.1 ± 16.8 / +161.2 ± 16.8** |
-| Max survival, old gear (3d9be5f2) | Maul >= 40 | 10 (3k, seed 1) | -218.5 ± 21.4 |
+| autocast_top (trinkets/cooldowns before the GCD lines) | -15.7 ± 9.4 | -56.3 ± 13.8 | -43.1 ± 28.2 |
+| hstrike_before_hshield | -20.7 ± 4.8 | -27.8 ± 9.0 | -56.6 ± 19.7 |
+| cons_before_hstrike | -109.5 ± 9.5 | -153.1 ± 13.4 | -111.3 ± 30.4 |
+| seal_refresh (reseal under 1.5 s; SoR presets only) | n/a (variant targets 20423) | -8.0 ± 10.1 | -10.2 ± 23.6 |
+| consmana 0 / 0.3 | n/a (no mana condition) | n/a | 0.0 (never binds) |
 
-Maul 10, seed 1, per boss: Broodlord +351, Chromaggus +35, Golemagg +116, Magmadar +91, Onyxia +114, Vaelastrasz +109,
-Ragnaros +42 ± 91. The gain is SafeDPS (+25 to +67 a boss) with healing needed flat or lower, so no boss pays for it.
-The gear re-rank turned a -218 into a +136 to +161: the 40 was right on the old set.
+Every one loses or ties: the paladin lines hold on the re-ranked gear. Bulwark at 13 s (20261104-3) not re-tested
+(user ruling pending).
 
-Variants: `tools/audit/tank_rotations/mk_bear.py <preset> B.json "c=pl[<i>]['action']['condition']; c['cmp']['rhs']['const']['val']='<v>'"`
-(Max survival: Maul is index 9, Swipe 8, Frenzied Regeneration 2), `abtest -iters 3000 -seed <s> A.json B.json`.
+## Open items not done
 
-## Open items
+- The Windfury main-hand timing item in `passes/tank_rotations.md` is still open; not attempted this pass.
 
-- Windfury main-hand timing (pass doc open item): not done this pass (bear-only change); still open.
+## Findings
 
-## New findings
-
-- tank_rotations-20261207-1 (high): bear Max survival's Maul 40 -> 10 to 20, +136 to +161 (+5%) on the new gear.
-
-Still open: 20261206-1 (warrior Balanced HS 40 -> 30), 20261104-11 and 20261104-3 (user calls); not re-tested.
+None new. 20261104-3 noted (still open, user ruling).

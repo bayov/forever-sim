@@ -9,3 +9,7 @@ No sim, proto, mksettings or database change since 3d9be5f2b: only gear re-rank 
 - Stale verify.dps: Priest, Paladins (Shock Ret -31), Balance.
 - Every move has a commit; none unexplained. Tracked under results-20261206-1.
 - Not done: drift check and unread fields (no mksettings binary in the shared cache).
+
+## Pass 132 (master aae89c250)
+- Shared run (68 requests, 20k, seed 1): 59 move more than 0.5 against published; 46 differ from verify.dps by over 0.5. All moves trace to commits (gear re-ranks for Ret, Balance, Affliction; rogue, priest, warlock sim changes earlier). Sim code since d20ea619b: a comment in sim/shaman/talents.go only.
+- Balance 869.9 matches verify 869.0. Ret 971.2 (commit quotes 977.1), Affliction 949.3 (commit 960.3). Metas still lag; see results-20261206-1. Drift, unread fields not rerun.

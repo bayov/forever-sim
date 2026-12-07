@@ -1,13 +1,13 @@
-# healer_gear report, pass 28, master d20ea619
+# healer_gear pass 29 (master aae89c250)
 
-Changed: druid and shaman Resto lists, their four requests, shaman Alliance set, phase0_specs.json (re-rank 1478d1f80, 9b910ab67).
+Changed since d20ea619: standards.md (7, 11, 42, 43 edits), phase0_specs.json (enh_report row, DPS), paladin_holy gear set and both requests.
 
-| spec | list score | faction | requests wear set | synthetic | excluded/out picks |
-|---|---|---|---|---|---|
-| druid_restoration | 146.81 (sim f4ee23635cbf, 12-07) | Horde | yes (tank, raid) | no | none (22659, 275977 gone) |
-| shaman_restoration | 145.74 (sim 77b601fa189b, 12-07) | Horde | yes (tank, raid) | no | none; legs Ironfeather 252486 user-skipped, not picked |
+| check | result |
+|---|---|
+| phase0_check, healer rows | only the bench-score flag: paladin_holy 145.37 vs bench 148.94 (-2.4%), bench tgz predates the list; noted under -20261126-1 |
+| paladin_holy requests wear the set | yes, both (17 items, ids/enchants/suffix identical to gear set) |
+| other-faction set | none exists for paladin_holy (Human Alliance list) |
+| new picks | 271957, 272405, 250600, 22326, 13178, 279262 etc: phase0_check raises no pool, source or faction flag |
+| open findings | -20261126-1 only; no new findings |
 
-- Alliance shaman set differs from Horde in one slot only (index 6: 272097 -> 20717).
-- phase0_check: druid -3.7% and shaman -3.1% off the Healing bench (bench dated 12-05, stale vs the new lists); paladin_holy -2.1% (existing finding -20261126-1, evidence added).
-- Resolved: -20261206-1 (Watcher signet), -20271127-2 (Medallion of the Dawn).
-- Not hand-checked: per-piece sources and relic effects for the new lists (not sim'd; no sims this pass).
+Not checked by hand: per-item effect modelling of the new paladin picks beyond phase0_check (no sims this pass).

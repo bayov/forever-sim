@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T06:57:46Z",
- "pass": 48,
- "result": "findings",
+ "last_pass_at": "2026-12-07T12:53:09Z",
+ "pass": 49,
+ "result": "quiet",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Only the bear requests changed (equipment-only Phase 0 re-rank); 21 bear rows re-run on d20ea619b at 1000 iters, other rows kept from ba4bd132d. New: 20261207-1 (bear Max survival Maul 40 -> 10..20, +136..+161 at w=3, 3k both seeds).",
- "checked_at": "2026-12-07T07:13:44Z"
+ "note": "Only the paladin requests changed (equipment-only Phase 0 re-rank); 21 paladin rows re-run on aae89c250 at 1000 iters, others kept. Five one-line paladin variants all lose on the new gear. No new findings.",
+ "checked_at": "2026-12-07T13:07:08Z"
 }
