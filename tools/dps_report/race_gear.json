@@ -619,31 +619,31 @@
   "excess": 1.0,
   "bonusStats": {
    "MeleeHit": -1.0,
-   "MeleeCrit": 0.14,
-   "Strength": 3.377,
-   "AttackPower": 0.932,
-   "RangedAttackPower": 0.932,
-   "Intellect": 1.49,
-   "SpellPower": 1.863,
-   "Agility": 0.885,
-   "MP5": 0.093
+   "MeleeCrit": 0.173,
+   "Strength": 2.567,
+   "AttackPower": 0.863,
+   "RangedAttackPower": 0.863,
+   "Intellect": 1.726,
+   "SpellPower": 2.632,
+   "Agility": 0.388,
+   "MP5": 0.086
   },
   "shares": {
-   "Strength": 33.8,
-   "CritRating": 19.6,
-   "SpellPower": 16.0,
-   "Intellect": 14.9,
-   "Agility": 8.8,
-   "AttackPowerBoth": 4.7,
-   "MP5": 2.2
+   "Strength": 25.7,
+   "CritRating": 24.2,
+   "SpellPower": 22.6,
+   "Intellect": 17.3,
+   "AttackPowerBoth": 4.3,
+   "Agility": 3.9,
+   "MP5": 2.1
   },
-  "dpsPreset": 944.91,
-  "dpsSwap": 947.86,
-  "gain": 2.95,
-  "se": 0.02,
+  "dpsPreset": 958.84,
+  "dpsSwap": 961.53,
+  "gain": 2.69,
+  "se": 0.03,
   "seUnpaired": 0.54,
   "keep": true,
-  "note": "1% hit over the cap re-spent as 3.4 Strength, 0.14% crit, 1.9 spell power and 1.5 Intellect"
+  "note": "1% hit over the cap re-spent as 2.6 spell power, 2.6 Strength, 0.17% crit and 1.7 Intellect"
  },
  "paladin__level_60_shock_ret.Human": {
   "build": "paladin__level_60_shock_ret",
