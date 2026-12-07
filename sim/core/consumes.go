@@ -1185,7 +1185,11 @@ func applyMiscConsumes(character *Character, miscConsumes *proto.MiscConsumes) {
 		character.AddStat(stats.FrostResistance, 15)
 	}
 
-	if miscConsumes.JujuFlurry && character.AutoAttacks.enabled {
+	// Juju Flurry needs a character that swings in melee.
+	//
+	// We check AutoSwingMelee and not AutoAttacks.enabled, because auto attacks only turn on when
+	// the fight starts. Here enabled is always false.
+	if miscConsumes.JujuFlurry && character.AutoAttacks.AutoSwingMelee {
 		actionID := ActionID{SpellID: 16322}
 		// In Vanilla Juju Flurry was bugged to act like Seal of the Crusader where it gave attack speed but also reduced damage done.
 		jujuFlurryAura := character.RegisterAura(Aura{
