@@ -1,7 +1,7 @@
 {
  "spec": "shaman_warden_max_survival",
- "made": "2026-12-06",
- "cacheKey": "a66fbbdc7b8a77594387",
+ "made": "2026-12-07",
+ "cacheKey": "7e0eb182f2fa17bfec1f",
  "n": 20,
  "regimes": [
   "current",
@@ -151,7 +151,7 @@
    "Spirit -0.0372"
   ]
  },
- "seconds": 580.580944227,
+ "seconds": 237.429431335,
  "slots": {
   "back": [
    {
@@ -2009,7 +2009,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "feet",
@@ -3066,7 +3067,7 @@
    {
     "slot": "finger1",
     "id": 12017,
-    "suffix": 1772,
+    "suffix": 1773,
     "name": "Prismatic Band of Eluding",
     "stats": [
      109.29875162612909,
@@ -3149,7 +3150,7 @@
    {
     "slot": "finger1",
     "id": 12016,
-    "suffix": 1771,
+    "suffix": 1770,
     "name": "Jungle Ring of Eluding",
     "stats": [
      105.57467174055306,
@@ -3801,7 +3802,7 @@
      28.997293010722306,
      28.698684882435813
     ],
-    "rank": 98,
+    "rank": 99,
     "needN": 96,
     "reasons": [
      "unvalued"
@@ -3829,8 +3830,8 @@
      0,
      0
     ],
-    "rank": 126,
-    "needN": 129,
+    "rank": 127,
+    "needN": 130,
     "reasons": [
      "unvalued"
     ],
@@ -4805,7 +4806,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -7316,8 +7318,8 @@
      117.33108374670837,
      117.33108374670837
     ],
-    "rank": 70,
-    "needN": 64,
+    "rank": 71,
+    "needN": 65,
     "reasons": [
      "guide"
     ]
@@ -7343,8 +7345,8 @@
      109.82353005293078,
      109.82353005293078
     ],
-    "rank": 77,
-    "needN": 71,
+    "rank": 78,
+    "needN": 72,
     "reasons": [
      "unvalued"
     ],
@@ -7371,8 +7373,8 @@
      103.46741954056392,
      103.46741954056392
     ],
-    "rank": 83,
-    "needN": 79,
+    "rank": 84,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -7399,8 +7401,8 @@
      94.5024086825922,
      94.38095611263067
     ],
-    "rank": 93,
-    "needN": 88,
+    "rank": 94,
+    "needN": 89,
     "reasons": [
      "unvalued"
     ],
@@ -7427,8 +7429,8 @@
      96.31250524237521,
      96.31250524237521
     ],
-    "rank": 94,
-    "needN": 87,
+    "rank": 95,
+    "needN": 88,
     "reasons": [
      "unvalued"
     ],
@@ -7455,8 +7457,8 @@
      94.06115170549842,
      93.50590657975859
     ],
-    "rank": 95,
-    "needN": 94,
+    "rank": 96,
+    "needN": 95,
     "reasons": [
      "unvalued"
     ],
@@ -7483,8 +7485,8 @@
      29.73060901544693,
      29.73060901544693
     ],
-    "rank": 142,
-    "needN": 142,
+    "rank": 143,
+    "needN": 143,
     "reasons": [
      "guide"
     ]
@@ -7510,8 +7512,8 @@
      10.314519968435889,
      10.314519968435889
     ],
-    "rank": 151,
-    "needN": 148,
+    "rank": 152,
+    "needN": 149,
     "reasons": [
      "unvalued"
     ],
@@ -7538,8 +7540,8 @@
      3.3433066928075217,
      3.4551287245555677
     ],
-    "rank": 157,
-    "needN": 155,
+    "rank": 158,
+    "needN": 156,
     "reasons": [
      "unvalued"
     ],
@@ -7628,7 +7630,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "neck",
@@ -9236,7 +9239,7 @@
      121.84671347471408,
      111.67110328355292
     ],
-    "rank": 87,
+    "rank": 89,
     "needN": 1,
     "reasons": [
      "top held"
@@ -9264,7 +9267,7 @@
      121.84671347471408,
      111.67110328355292
     ],
-    "rank": 88,
+    "rank": 90,
     "needN": 1,
     "reasons": [
      "top held"
@@ -9292,7 +9295,7 @@
      121.84671347471408,
      111.67110328355292
     ],
-    "rank": 89,
+    "rank": 91,
     "needN": 1,
     "reasons": [
      "top held"
@@ -9319,7 +9322,7 @@
      112.1586904648125,
      114.62130960440791
     ],
-    "rank": 90,
+    "rank": 92,
     "needN": 1,
     "reasons": [
      "top held"
@@ -9347,7 +9350,7 @@
      110.76973952246735,
      101.51918480322993
     ],
-    "rank": 91,
+    "rank": 93,
     "needN": 14,
     "reasons": [
      "top held"
@@ -9375,7 +9378,7 @@
      110.76973952246735,
      101.51918480322993
     ],
-    "rank": 92,
+    "rank": 94,
     "needN": 12,
     "reasons": [
      "top held"
@@ -9403,7 +9406,7 @@
      110.76973952246735,
      101.51918480322993
     ],
-    "rank": 93,
+    "rank": 95,
     "needN": 1,
     "reasons": [
      "top held"
@@ -9431,7 +9434,7 @@
      110.76973952246735,
      101.51918480322993
     ],
-    "rank": 94,
+    "rank": 96,
     "needN": 16,
     "reasons": [
      "top held"
@@ -9458,7 +9461,7 @@
      104.07485164719543,
      96.99723388770305
     ],
-    "rank": 95,
+    "rank": 97,
     "needN": 18,
     "reasons": [
      "top held"
@@ -9486,7 +9489,7 @@
      99.69276557022062,
      91.36726632290694
     ],
-    "rank": 96,
+    "rank": 98,
     "needN": 20,
     "reasons": [
      "top held"
@@ -9513,7 +9516,7 @@
      92.74738469980049,
      94.73954075135768
     ],
-    "rank": 102,
+    "rank": 104,
     "needN": 20,
     "reasons": [
      "top held"
@@ -9540,7 +9543,7 @@
      59.50052076574111,
      60.90886388828274
     ],
-    "rank": 115,
+    "rank": 117,
     "needN": 56,
     "reasons": [
      "unvalued"
@@ -9568,7 +9571,7 @@
      57.5813575145371,
      59.0018745017062
     ],
-    "rank": 117,
+    "rank": 119,
     "needN": 58,
     "reasons": [
      "unvalued"
@@ -9596,7 +9599,7 @@
      -75.88881003036992,
      -59.68899622174358
     ],
-    "rank": 152,
+    "rank": 154,
     "needN": 132,
     "reasons": [
      "unvalued"
@@ -9655,7 +9658,7 @@
      0
     ],
     "rank": 2,
-    "needN": 5,
+    "needN": 6,
     "reasons": [
      "top"
     ]
@@ -9689,6 +9692,33 @@
    },
    {
     "slot": "ranged",
+    "id": 228176,
+    "name": "Totem of Thunder",
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rank": 4,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
     "id": 272431,
     "name": "Tidal Totem",
     "stats": [
@@ -9708,7 +9738,7 @@
      0,
      0
     ],
-    "rank": 4,
+    "rank": 5,
     "needN": 3,
     "reasons": [
      "top"
@@ -9735,8 +9765,8 @@
      0,
      0
     ],
-    "rank": 5,
-    "needN": 7,
+    "rank": 6,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -9762,7 +9792,7 @@
      0,
      0
     ],
-    "rank": 6,
+    "rank": 7,
     "needN": 2,
     "reasons": [
      "top"
@@ -9789,8 +9819,8 @@
      0,
      0
     ],
-    "rank": 7,
-    "needN": 6,
+    "rank": 8,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -9823,7 +9853,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "shoulder",
@@ -11426,8 +11457,8 @@
      15.329975480302892,
      14.571776170750155
     ],
-    "rank": 37,
-    "needN": 36,
+    "rank": 38,
+    "needN": 37,
     "reasons": [
      "unvalued"
     ],
@@ -11454,8 +11485,8 @@
      10.059123654920176,
      10.335350383490232
     ],
-    "rank": 50,
-    "needN": 50,
+    "rank": 52,
+    "needN": 52,
     "reasons": [
      "guide"
     ]
@@ -11481,8 +11512,8 @@
      0,
      0.3920745849609375
     ],
-    "rank": 58,
-    "needN": 58,
+    "rank": 60,
+    "needN": 60,
     "reasons": [
      "unvalued"
     ],
@@ -11509,8 +11540,8 @@
      0,
      0
     ],
-    "rank": 60,
-    "needN": 76,
+    "rank": 62,
+    "needN": 79,
     "reasons": [
      "unvalued"
     ],
@@ -11537,8 +11568,8 @@
      0,
      0
     ],
-    "rank": 61,
-    "needN": 82,
+    "rank": 63,
+    "needN": 85,
     "reasons": [
      "unvalued"
     ],
@@ -11565,8 +11596,8 @@
      0,
      0
     ],
-    "rank": 62,
-    "needN": 81,
+    "rank": 64,
+    "needN": 84,
     "reasons": [
      "unvalued"
     ],
@@ -11593,8 +11624,8 @@
      0,
      0
     ],
-    "rank": 63,
-    "needN": 94,
+    "rank": 65,
+    "needN": 97,
     "reasons": [
      "unvalued"
     ],
@@ -11621,8 +11652,8 @@
      0,
      0
     ],
-    "rank": 65,
-    "needN": 72,
+    "rank": 67,
+    "needN": 75,
     "reasons": [
      "unvalued"
     ],
@@ -11649,8 +11680,8 @@
      0,
      0
     ],
-    "rank": 67,
-    "needN": 84,
+    "rank": 69,
+    "needN": 87,
     "reasons": [
      "unvalued"
     ],
@@ -11677,8 +11708,8 @@
      0,
      0
     ],
-    "rank": 68,
-    "needN": 87,
+    "rank": 70,
+    "needN": 90,
     "reasons": [
      "unvalued"
     ],
@@ -11705,8 +11736,8 @@
      0,
      0
     ],
-    "rank": 70,
-    "needN": 85,
+    "rank": 72,
+    "needN": 88,
     "reasons": [
      "unvalued"
     ],
@@ -11733,8 +11764,8 @@
      0,
      0
     ],
-    "rank": 71,
-    "needN": 86,
+    "rank": 73,
+    "needN": 89,
     "reasons": [
      "unvalued"
     ],
@@ -11761,8 +11792,8 @@
      0,
      0
     ],
-    "rank": 72,
-    "needN": 57,
+    "rank": 74,
+    "needN": 59,
     "reasons": [
      "unvalued"
     ],
@@ -11789,8 +11820,8 @@
      0,
      0
     ],
-    "rank": 73,
-    "needN": 67,
+    "rank": 75,
+    "needN": 69,
     "reasons": [
      "unvalued"
     ],
@@ -11817,8 +11848,8 @@
      0,
      0
     ],
-    "rank": 74,
-    "needN": 79,
+    "rank": 76,
+    "needN": 82,
     "reasons": [
      "unvalued"
     ],
@@ -11845,8 +11876,8 @@
      0,
      0
     ],
-    "rank": 75,
-    "needN": 68,
+    "rank": 77,
+    "needN": 70,
     "reasons": [
      "unvalued"
     ],
@@ -11873,8 +11904,8 @@
      0,
      0
     ],
-    "rank": 76,
-    "needN": 70,
+    "rank": 78,
+    "needN": 72,
     "reasons": [
      "unvalued"
     ],
@@ -11901,8 +11932,8 @@
      0,
      0
     ],
-    "rank": 77,
-    "needN": 78,
+    "rank": 79,
+    "needN": 81,
     "reasons": [
      "unvalued"
     ],
@@ -11929,8 +11960,8 @@
      0,
      0
     ],
-    "rank": 78,
-    "needN": 97,
+    "rank": 80,
+    "needN": 100,
     "reasons": [
      "unvalued"
     ],
@@ -11957,8 +11988,8 @@
      0,
      0
     ],
-    "rank": 79,
-    "needN": 62,
+    "rank": 81,
+    "needN": 64,
     "reasons": [
      "unvalued"
     ],
@@ -11985,8 +12016,8 @@
      0,
      0
     ],
-    "rank": 80,
-    "needN": 98,
+    "rank": 82,
+    "needN": 101,
     "reasons": [
      "unvalued"
     ],
@@ -12013,8 +12044,8 @@
      0,
      0
     ],
-    "rank": 81,
-    "needN": 77,
+    "rank": 83,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -12041,8 +12072,8 @@
      0,
      0
     ],
-    "rank": 84,
-    "needN": 73,
+    "rank": 86,
+    "needN": 76,
     "reasons": [
      "unvalued"
     ],
@@ -12069,8 +12100,8 @@
      0,
      0
     ],
-    "rank": 85,
-    "needN": 74,
+    "rank": 87,
+    "needN": 77,
     "reasons": [
      "unvalued"
     ],
@@ -12097,8 +12128,8 @@
      0,
      0
     ],
-    "rank": 86,
-    "needN": 65,
+    "rank": 88,
+    "needN": 67,
     "reasons": [
      "unvalued"
     ],
@@ -12125,8 +12156,8 @@
      0,
      0
     ],
-    "rank": 87,
-    "needN": 61,
+    "rank": 89,
+    "needN": 63,
     "reasons": [
      "unvalued"
     ],
@@ -12153,12 +12184,40 @@
      0,
      0
     ],
-    "rank": 93,
-    "needN": 60,
+    "rank": 95,
+    "needN": 62,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "trinket1",
+    "id": 1713,
+    "name": "Ankh of Life",
+    "stats": [
+     -0.44590159910279914,
+     -0.45102399118106856,
+     -0.44566615072432114,
+     -0.5539407819584449,
+     -0.4567757669342245
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     -0.44590159910279914,
+     -0.45102399118106856,
+     -0.44566615072432114,
+     -0.5539407819584449,
+     -0.4567757669342245
+    ],
+    "rank": 103,
+    "needN": 103,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
    }
   ],
   "waist": [
@@ -12188,7 +12247,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "waist",

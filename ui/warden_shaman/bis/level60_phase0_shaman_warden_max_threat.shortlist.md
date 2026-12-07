@@ -1,6 +1,6 @@
 # Shortlist: shaman_warden_max_threat
 
-Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `bec3c763a8db4d8286d5`, in 8m19s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `345a64b5980a164cf91b`, in 4m45s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -24,7 +24,7 @@ Weights per point (the six largest):
 | 2 | Scarlet Executioner's Guise (284086) | 60.6 |  |  |  | 60.6 | 124.4 | 63.1 | 60.9 | 60.8 | top |  |
 | 3 | Blue Dragonscale Helm (252604) | 81.2 |  |  |  | 81.2 | 121.4 | 81.9 | 76.8 | 76.5 | top |  |
 | 4 | Defias Enforcer's Mask (287019) | 112.8 |  |  |  | 112.8 | 120.5 | 113.7 | 110.8 | 109.8 | top, unvalued: set not in the sim |  |
-| 5 | Black Dragonscale Helm (252605) | 114.1 |  |  |  | 114.1 | 100.5 | 111.9 | 103.5 | 115.8 | top, current |  |
+| 5 | Black Dragonscale Helm (252605) | 114.1 |  |  |  | 114.1 | 100.5 | 111.9 | 103.5 | 115.8 | top, current | yes |
 | 6 | Coif of The Five Thunders (227002) | 107.0 |  |  | 7.2 | 114.2 | 106.4 | 112.5 | 108.3 | 107.9 | top |  |
 | 7 | Face of The Five Thunders (227021) | 105.2 |  |  | 7.2 | 112.4 | 104.5 | 111.3 | 106.7 | 106.2 | top |  |
 | 8 | Carrion Scorpid Helm (18479) | 63.8 |  |  |  | 63.8 | 105.1 | 65.0 | 59.0 | 58.4 | top |  |
@@ -67,7 +67,7 @@ Weights per point (the six largest):
 | 5 | Everstaring Abomination Eye (284097) | 29.4 |  |  |  | 29.4 | 72.5 | 31.1 | 28.2 | 27.5 | top |  |
 | 6 | Pendant of Celerity (22340) | 31.8 |  |  |  | 31.8 | 72.0 | 33.1 | 29.7 | 35.7 | top |  |
 | 7 | Sentimental Locket (276740) | 23.6 |  |  |  | 23.6 | 66.7 | 25.3 | 24.5 | 24.7 | top |  |
-| 8 | Amulet of the Darkmoon (19491) | 52.1 |  |  |  | 52.1 | 44.8 | 51.2 | 46.4 | 57.3 | top, current |  |
+| 8 | Amulet of the Darkmoon (19491) | 52.1 |  |  |  | 52.1 | 44.8 | 51.2 | 46.4 | 57.3 | top, current | yes |
 | 9 | Talisman of Evasion (13177) | 33.1 |  |  |  | 33.1 | 28.9 | 32.1 | 23.3 | 46.2 | top, guide |  |
 | 10 | Evil Eye Pendant (18381) | 32.7 |  |  |  | 32.7 | 27.2 | 31.5 | 25.1 | 44.7 | top, guide |  |
 | 11 | Lady Maye's Pendant (14558) | 43.6 |  |  |  | 43.6 | 41.4 | 43.0 | 41.5 | 40.5 | top |  |
@@ -93,7 +93,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Spaulders of The Five Thunders (227019) | 130.1 |  |  | 7.2 | 137.3 | 144.1 | 137.7 | 133.7 | 132.8 | top, current |  |
+| 1 | Spaulders of The Five Thunders (227019) | 130.1 |  |  | 7.2 | 137.3 | 144.1 | 137.7 | 133.7 | 132.8 | top, current | yes |
 | 2 | Pauldrons of The Five Thunders (227003) | 77.2 |  |  | 7.2 | 84.5 | 125.1 | 85.4 | 79.3 | 78.6 | top |  |
 | 3 | Truestrike Shoulders (12927) | 53.7 |  |  |  | 53.7 | 118.0 | 56.3 | 52.3 | 52.1 | top |  |
 | 4 | Spaulders of Containment (287022) | 109.9 |  |  |  | 109.9 | 117.9 | 110.8 | 107.0 | 106.2 | top |  |
@@ -131,7 +131,7 @@ Weights per point (the six largest):
 | 80 | Defias Enforcer's Shoulderpads (276741) | 43.0 |  |  |  | 43.0 | 39.6 | 42.7 | 40.7 | 40.6 | unvalued: set not in the sim |  |
 | 155 | Twilight Cultist Mantle (20406) | 3.4 |  |  |  | 3.4 | 3.4 | 3.4 | 2.7 | 2.7 | unvalued: set not in the sim |  |
 
-## back (34 of 1447 options)
+## back (35 of 1448 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -147,28 +147,29 @@ Weights per point (the six largest):
 | 10 | Shadow Prowler's Cloak (22269) | 37.6 |  |  |  | 37.6 | 31.9 | 36.8 | 31.7 | 40.7 | top |  |
 | 11 | Stoneskin Gargoyle Cape (13397) | 40.6 |  |  |  | 40.6 | 36.9 | 40.1 | 35.9 | 40.1 | top, guide |  |
 | 12 | Deathguard's Cloak (20068) | 39.9 |  |  |  | 39.9 | 36.9 | 39.6 | 37.4 | 40.1 | top |  |
-| 13 | Predator's Shroud (287044) | 37.0 |  |  |  | 37.0 | 33.2 | 36.5 | 32.6 | 37.3 | top |  |
-| 14 | Hide of the Wild (18510) | 37.0 |  |  |  | 37.0 | 35.0 | 36.4 | 34.8 | 34.1 | top |  |
-| 15 | Blackveil Cape (11626) | 32.0 |  |  |  | 32.0 | 26.9 | 31.3 | 28.2 | 36.4 | top |  |
-| 16 | Fel Cape (279269) | 36.0 |  |  |  | 36.0 | 31.3 | 35.6 | 33.6 | 33.4 | top |  |
-| 17 | Cloak of Earth and Sky (279270) | 35.9 |  |  |  | 35.9 | 34.1 | 35.5 | 32.9 | 31.5 | top |  |
-| 18 | Shroud of Arcane Mastery (22330) | 35.8 |  |  |  | 35.8 | 35.1 | 35.3 | 34.3 | 33.8 | top |  |
-| 19 | Regal Direhorn Drape (280045) | 35.5 |  |  |  | 35.5 | 33.6 | 35.2 | 33.8 | 33.3 | top |  |
-| 20 | Shroud of the Exile (15421) | 34.4 |  |  |  | 34.4 | 32.6 | 33.9 | 32.4 | 31.5 | top |  |
-| 21 | Chromatic Cloak (18509) | 34.2 |  |  |  | 34.2 | 29.7 | 33.9 | 33.3 | 32.2 | top |  |
-| 22 | Blisterbane Wrap (12552) | 29.6 |  |  |  | 29.6 | 24.4 | 28.9 | 24.8 | 33.5 | top |  |
-| 23 | Master's Cloak of the Tiger (10249, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
-| 24 | Adventurer's Cape of the Tiger (10258, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
-| 25 | Masterwork Cape of the Tiger (10267, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
-| 26 | Supreme Cape of the Tiger (15437, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
-| 27 | Cloak of the Cosmos (18389) | 33.2 |  |  |  | 33.2 | 31.6 | 32.8 | 31.2 | 30.5 | top |  |
-| 28 | Cloak of the Fleshborer (280062) | 32.7 |  |  |  | 32.7 | 29.7 | 32.3 | 29.9 | 32.9 | top |  |
-| 29 | The Emperor's New Cape (11930) | 31.7 |  |  |  | 31.7 | 28.4 | 31.3 | 27.0 | 31.0 | top, guide |  |
-| 30 | Phantasmal Cloak (18689) | 31.4 |  |  |  | 31.4 | 30.3 | 31.4 | 29.3 | 29.0 | top |  |
-| 31 | Royal Tribunal Cloak (13376) | 31.4 |  |  |  | 31.4 | 29.9 | 30.9 | 29.6 | 29.0 | top |  |
-| 36 | Heliotrope Cloak (18496) | 31.1 |  |  |  | 31.1 | 26.4 | 30.5 | 30.4 | 30.8 | top |  |
-| 38 | Redoubt Cloak (18495) | 26.3 |  |  |  | 26.3 | 25.4 | 25.8 | 20.1 | 30.2 | guide |  |
-| 55 | Horseman's Unyielding Shroud (284100) | 29.8 |  |  |  | 29.8 | 28.6 | 29.8 | 28.3 | 27.9 | unvalued: set not in the sim |  |
+| 13 | Tattered Kirin Tor Cloak (286994) | 18.7 |  |  |  | 18.7 | 40.0 | 19.4 | 18.3 | 18.2 | top |  |
+| 14 | Predator's Shroud (287044) | 37.0 |  |  |  | 37.0 | 33.2 | 36.5 | 32.6 | 37.3 | top |  |
+| 15 | Hide of the Wild (18510) | 37.0 |  |  |  | 37.0 | 35.0 | 36.4 | 34.8 | 34.1 | top |  |
+| 16 | Blackveil Cape (11626) | 32.0 |  |  |  | 32.0 | 26.9 | 31.3 | 28.2 | 36.4 | top |  |
+| 17 | Fel Cape (279269) | 36.0 |  |  |  | 36.0 | 31.3 | 35.6 | 33.6 | 33.4 | top |  |
+| 18 | Cloak of Earth and Sky (279270) | 35.9 |  |  |  | 35.9 | 34.1 | 35.5 | 32.9 | 31.5 | top |  |
+| 19 | Shroud of Arcane Mastery (22330) | 35.8 |  |  |  | 35.8 | 35.1 | 35.3 | 34.3 | 33.8 | top |  |
+| 20 | Regal Direhorn Drape (280045) | 35.5 |  |  |  | 35.5 | 33.6 | 35.2 | 33.8 | 33.3 | top |  |
+| 21 | Shroud of the Exile (15421) | 34.4 |  |  |  | 34.4 | 32.6 | 33.9 | 32.4 | 31.5 | top |  |
+| 22 | Chromatic Cloak (18509) | 34.2 |  |  |  | 34.2 | 29.7 | 33.9 | 33.3 | 32.2 | top |  |
+| 23 | Blisterbane Wrap (12552) | 29.6 |  |  |  | 29.6 | 24.4 | 28.9 | 24.8 | 33.5 | top |  |
+| 24 | Master's Cloak of the Tiger (10249, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
+| 25 | Adventurer's Cape of the Tiger (10258, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
+| 26 | Masterwork Cape of the Tiger (10267, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
+| 27 | Supreme Cape of the Tiger (15437, suffix 696) | 29.8 |  |  |  | 29.8 | 25.8 | 29.3 | 27.2 | 33.3 | top |  |
+| 28 | Cloak of the Cosmos (18389) | 33.2 |  |  |  | 33.2 | 31.6 | 32.8 | 31.2 | 30.5 | top |  |
+| 29 | Cloak of the Fleshborer (280062) | 32.7 |  |  |  | 32.7 | 29.7 | 32.3 | 29.9 | 32.9 | top |  |
+| 30 | The Emperor's New Cape (11930) | 31.7 |  |  |  | 31.7 | 28.4 | 31.3 | 27.0 | 31.0 | top, guide |  |
+| 31 | Phantasmal Cloak (18689) | 31.4 |  |  |  | 31.4 | 30.3 | 31.4 | 29.3 | 29.0 | top |  |
+| 32 | Royal Tribunal Cloak (13376) | 31.4 |  |  |  | 31.4 | 29.9 | 30.9 | 29.6 | 29.0 | top |  |
+| 37 | Heliotrope Cloak (18496) | 31.1 |  |  |  | 31.1 | 26.4 | 30.5 | 30.4 | 30.8 | top |  |
+| 39 | Redoubt Cloak (18495) | 26.3 |  |  |  | 26.3 | 25.4 | 25.8 | 20.1 | 30.2 | guide |  |
+| 56 | Horseman's Unyielding Shroud (284100) | 29.8 |  |  |  | 29.8 | 28.6 | 29.8 | 28.3 | 27.9 | unvalued: set not in the sim |  |
 
 ## chest (35 of 2500 options)
 
@@ -244,7 +245,7 @@ Weights per point (the six largest):
 | 34 | Magister's Bindings (16683) | 29.6 |  |  | 7.2 | 36.9 | 36.0 | 36.4 | 35.5 | 34.8 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 65 | Devout Bracers (16697) | 23.6 |  |  | 7.2 | 30.8 | 29.8 | 30.5 | 29.1 | 28.2 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## hands (37 of 1737 options)
+## hands (36 of 1739 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -252,45 +253,44 @@ Weights per point (the six largest):
 | 2 | Voone's Vice Grips (13963) | 66.3 |  |  |  | 66.3 | 127.9 | 68.4 | 60.0 | 64.9 | top, guide |  |
 | 3 | Gauntlets of The Five Thunders (227006) | 70.5 |  |  | 7.2 | 77.8 | 119.0 | 78.9 | 73.3 | 72.2 | top |  |
 | 4 | Skyfury Gauntlets (20133) | 73.8 |  |  |  | 73.8 | 111.4 | 74.7 | 69.7 | 69.8 | top |  |
-| 5 | Gauntlets of Elements (16672) | 50.4 |  |  | 7.4 | 57.8 | 95.6 | 59.1 | 54.6 | 53.7 | top, unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 6 | Dreadmist Wraps (16705) | 43.7 |  |  | 7.2 | 51.0 | 93.6 | 52.5 | 48.8 | 47.6 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 7 | Gauntlets of Accuracy (18349) | 54.5 |  |  |  | 54.5 | 92.7 | 55.4 | 48.2 | 56.7 | top |  |
-| 8 | Compound Gloves (287018) | 44.9 |  |  |  | 44.9 | 87.0 | 46.4 | 42.7 | 42.1 | top |  |
-| 9 | Raider Gloves (272099) | 78.5 |  |  |  | 78.5 | 68.1 | 77.2 | 68.6 | 84.0 | top |  |
-| 10 | Mourning Handguards (279257) | 83.9 |  |  |  | 83.9 | 75.2 | 82.6 | 72.4 | 83.8 | top, guide |  |
-| 11 | Grimm's Packing Gloves (276395) | 39.0 |  |  |  | 39.0 | 81.8 | 40.7 | 36.3 | 35.5 | top |  |
-| 12 | Stormshroud Gloves (21278) | 39.0 |  |  | 3.5 | 42.4 | 81.8 | 43.8 | 41.8 | 42.5 | top, unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 13 | Fists of The Five Thunders (227022) | 71.3 |  |  | 7.2 | 78.5 | 72.0 | 77.6 | 74.7 | 74.8 | top |  |
-| 14 | Raider Handguards (272101) | 77.4 |  |  |  | 77.4 | 74.1 | 76.6 | 70.1 | 69.0 | top |  |
-| 15 | Darkspinner Claws (13532) | 37.6 |  |  |  | 37.6 | 76.2 | 39.1 | 34.0 | 33.7 | top |  |
-| 16 | Bloodmail Gauntlets (14615) | 64.4 |  |  | 9.8 | 74.2 | 68.4 | 73.6 | 70.6 | 70.8 | top |  |
-| 17 | Raider Gloves (272100) | 67.0 |  |  |  | 67.0 | 58.1 | 65.9 | 58.6 | 71.8 | top |  |
-| 18 | Quickdraw Gloves (18377) | 62.9 |  |  |  | 62.9 | 57.9 | 61.7 | 52.2 | 71.7 | top |  |
-| 19 | Gauntlets of Deftness (22410) | 66.7 |  |  |  | 66.7 | 58.9 | 65.5 | 56.3 | 67.7 | top, guide |  |
-| 20 | Desertstalkers's Gauntlets (20713) | 66.4 |  |  |  | 66.4 | 59.7 | 65.4 | 57.1 | 65.7 | top |  |
-| 21 | Timbermaw Brawlers (19049) | 61.8 |  |  |  | 61.8 | 55.4 | 61.1 | 56.8 | 65.0 | top |  |
-| 22 | Beaststalker's Gloves (16676) | 58.3 |  |  | 6.6 | 64.9 | 59.0 | 64.0 | 56.9 | 64.1 | top, unvalued: Beaststalker Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 23 | Wastewalker's Gauntlets (20712) | 63.9 |  |  |  | 63.9 | 58.8 | 63.2 | 57.3 | 62.4 | top |  |
-| 24 | Stonerender Gauntlets (17007) | 63.5 |  |  |  | 63.5 | 60.7 | 63.1 | 60.3 | 59.9 | top |  |
-| 25 | Raider Handguards (272102) | 63.3 |  |  |  | 63.3 | 60.6 | 62.6 | 57.2 | 56.3 | top |  |
-| 26 | Gordok's Gauntlets (18367) | 63.0 |  |  |  | 63.0 | 56.9 | 62.1 | 58.7 | 58.6 | top |  |
-| 27 | Devilsaur Gauntlets (15063) | 46.6 |  |  | 15.7 | 62.3 | 57.1 | 61.9 | 60.8 | 61.2 | top |  |
-| 28 | Savage Gladiator Grips (11730) | 60.9 |  |  |  | 60.9 | 56.2 | 60.1 | 54.0 | 58.6 | unvalued: set not in the sim |  |
-| 29 | Gordok's Gloves (18368) | 59.5 |  |  |  | 59.5 | 51.4 | 58.5 | 54.4 | 59.6 | top |  |
-| 30 | Spitfire Gauntlets (20480) | 59.3 |  |  |  | 59.3 | 53.5 | 58.2 | 52.7 | 59.1 | top |  |
-| 31 | Raider Handwraps (272097) | 58.7 |  |  |  | 58.7 | 56.0 | 57.9 | 54.9 | 53.6 | top |  |
-| 32 | Shadowcraft Gloves (16712) | 50.2 |  |  | 6.3 | 56.4 | 50.7 | 55.7 | 50.6 | 58.2 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 38 | Grasp of The Five Thunders (227014) | 46.1 |  |  | 7.2 | 53.3 | 51.5 | 52.9 | 48.7 | 47.4 | set partner |  |
-| 47 | Scalegut Clenchers (275616) | 49.8 |  |  |  | 49.8 | 45.2 | 49.2 | 41.8 | 47.4 | guide |  |
-| 76 | Magister's Gloves (16684) | 36.0 |  |  | 7.2 | 43.3 | 41.6 | 42.8 | 41.0 | 39.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 107 | Devout Gloves (16692) | 29.6 |  |  | 7.2 | 36.8 | 35.6 | 36.5 | 34.7 | 33.4 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 113 | Wildheart Gloves (16717) | 22.8 |  |  | 12.4 | 35.3 | 34.3 | 35.0 | 33.5 | 32.5 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 5 | Edgemaster's Handguards (14551) | 81.5 |  | 17.5 |  | 99.0 | 108.1 | 99.9 | 97.8 | 97.6 | top |  |
+| 6 | Gauntlets of Elements (16672) | 50.4 |  |  | 7.4 | 57.8 | 95.6 | 59.1 | 54.6 | 53.7 | top, unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 7 | Dreadmist Wraps (16705) | 43.7 |  |  | 7.2 | 51.0 | 93.6 | 52.5 | 48.8 | 47.6 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 8 | Gauntlets of Accuracy (18349) | 54.5 |  |  |  | 54.5 | 92.7 | 55.4 | 48.2 | 56.7 | top |  |
+| 9 | Compound Gloves (287018) | 44.9 |  |  |  | 44.9 | 87.0 | 46.4 | 42.7 | 42.1 | top |  |
+| 10 | Raider Gloves (272099) | 78.5 |  |  |  | 78.5 | 68.1 | 77.2 | 68.6 | 84.0 | top |  |
+| 11 | Mourning Handguards (279257) | 83.9 |  |  |  | 83.9 | 75.2 | 82.6 | 72.4 | 83.8 | top, guide |  |
+| 12 | Grimm's Packing Gloves (276395) | 39.0 |  |  |  | 39.0 | 81.8 | 40.7 | 36.3 | 35.5 | top |  |
+| 13 | Stormshroud Gloves (21278) | 39.0 |  |  | 3.5 | 42.4 | 81.8 | 43.8 | 41.8 | 42.5 | top, unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 14 | Fists of The Five Thunders (227022) | 71.3 |  |  | 7.2 | 78.5 | 72.0 | 77.6 | 74.7 | 74.8 | top |  |
+| 15 | Raider Handguards (272101) | 77.4 |  |  |  | 77.4 | 74.1 | 76.6 | 70.1 | 69.0 | top |  |
+| 16 | Darkspinner Claws (13532) | 37.6 |  |  |  | 37.6 | 76.2 | 39.1 | 34.0 | 33.7 | top |  |
+| 17 | Bloodmail Gauntlets (14615) | 64.4 |  |  | 9.8 | 74.2 | 68.4 | 73.6 | 70.6 | 70.8 | top |  |
+| 18 | Raider Gloves (272100) | 67.0 |  |  |  | 67.0 | 58.1 | 65.9 | 58.6 | 71.8 | top |  |
+| 19 | Quickdraw Gloves (18377) | 62.9 |  |  |  | 62.9 | 57.9 | 61.7 | 52.2 | 71.7 | top |  |
+| 20 | Gauntlets of Deftness (22410) | 66.7 |  |  |  | 66.7 | 58.9 | 65.5 | 56.3 | 67.7 | top, guide |  |
+| 21 | Desertstalkers's Gauntlets (20713) | 66.4 |  |  |  | 66.4 | 59.7 | 65.4 | 57.1 | 65.7 | top |  |
+| 22 | Timbermaw Brawlers (19049) | 61.8 |  |  |  | 61.8 | 55.4 | 61.1 | 56.8 | 65.0 | top |  |
+| 23 | Beaststalker's Gloves (16676) | 58.3 |  |  | 6.6 | 64.9 | 59.0 | 64.0 | 56.9 | 64.1 | top, unvalued: Beaststalker Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 24 | Wastewalker's Gauntlets (20712) | 63.9 |  |  |  | 63.9 | 58.8 | 63.2 | 57.3 | 62.4 | top |  |
+| 25 | Stonerender Gauntlets (17007) | 63.5 |  |  |  | 63.5 | 60.7 | 63.1 | 60.3 | 59.9 | top |  |
+| 26 | Raider Handguards (272102) | 63.3 |  |  |  | 63.3 | 60.6 | 62.6 | 57.2 | 56.3 | top |  |
+| 27 | Gordok's Gauntlets (18367) | 63.0 |  |  |  | 63.0 | 56.9 | 62.1 | 58.7 | 58.6 | top |  |
+| 28 | Devilsaur Gauntlets (15063) | 46.6 |  |  | 15.7 | 62.3 | 57.1 | 61.9 | 60.8 | 61.2 | top |  |
+| 29 | Savage Gladiator Grips (11730) | 60.9 |  |  |  | 60.9 | 56.2 | 60.1 | 54.0 | 58.6 | unvalued: set not in the sim |  |
+| 30 | Gordok's Gloves (18368) | 59.5 |  |  |  | 59.5 | 51.4 | 58.5 | 54.4 | 59.6 | top |  |
+| 33 | Shadowcraft Gloves (16712) | 50.2 |  |  | 6.3 | 56.4 | 50.7 | 55.7 | 50.6 | 58.2 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 39 | Grasp of The Five Thunders (227014) | 46.1 |  |  | 7.2 | 53.3 | 51.5 | 52.9 | 48.7 | 47.4 | set partner |  |
+| 48 | Scalegut Clenchers (275616) | 49.8 |  |  |  | 49.8 | 45.2 | 49.2 | 41.8 | 47.4 | guide |  |
+| 77 | Magister's Gloves (16684) | 36.0 |  |  | 7.2 | 43.3 | 41.6 | 42.8 | 41.0 | 39.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 108 | Devout Gloves (16692) | 29.6 |  |  | 7.2 | 36.8 | 35.6 | 36.5 | 34.7 | 33.4 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 114 | Wildheart Gloves (16717) | 22.8 |  |  | 12.4 | 35.3 | 34.3 | 35.0 | 33.5 | 32.5 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
 ## waist (32 of 1593 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Girdle of The Five Thunders (227018) | 71.8 |  |  | 7.2 | 79.1 | 120.2 | 80.3 | 75.6 | 75.1 | top, current |  |
+| 1 | Girdle of The Five Thunders (227018) | 71.8 |  |  | 7.2 | 79.1 | 120.2 | 80.3 | 75.6 | 75.1 | top, current | yes |
 | 2 | Marksman's Girdle (22232) | 61.8 |  |  |  | 61.8 | 98.0 | 62.5 | 54.3 | 66.7 | top |  |
 | 3 | Ban'thok Sash (11662) | 52.3 |  |  |  | 52.3 | 94.0 | 53.6 | 50.5 | 49.8 | top |  |
 | 4 | Clutch of Andros (13956) | 50.9 |  |  |  | 50.9 | 93.1 | 52.2 | 48.9 | 48.1 | top |  |
@@ -367,7 +367,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Bloodmail Boots (14616) | 75.2 |  |  | 9.8 | 85.0 | 124.2 | 86.1 | 79.2 | 83.6 | top, current |  |
+| 1 | Bloodmail Boots (14616) | 75.2 |  |  | 9.8 | 85.0 | 124.2 | 86.1 | 79.2 | 83.6 | top, current | yes |
 | 2 | Windreaver Greaves (13967) | 67.3 |  |  |  | 67.3 | 103.6 | 67.9 | 59.3 | 71.3 | top |  |
 | 3 | Greaves of Withering Despair (22240) | 61.7 |  |  |  | 61.7 | 103.2 | 62.9 | 57.7 | 57.1 | top |  |
 | 4 | Kayser's Boots of Precision (22231) | 55.5 |  |  |  | 55.5 | 97.3 | 56.8 | 53.2 | 52.4 | top |  |
@@ -404,7 +404,7 @@ Weights per point (the six largest):
 | 119 | Defias Enforcer's Prowlers (287021) | 37.0 |  |  |  | 37.0 | 35.6 | 36.9 | 34.4 | 33.9 | unvalued: set not in the sim |  |
 | 124 | Stormcloth Boots (10039) | 34.8 |  |  |  | 34.8 | 32.7 | 34.3 | 32.5 | 31.9 | unvalued: set not in the sim |  |
 
-## finger (33 of 962 options)
+## finger (33 of 963 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -429,7 +429,7 @@ Weights per point (the six largest):
 | 18 | Innervating Band (18701) | 33.4 |  |  |  | 33.4 | 28.0 | 32.6 | 28.2 | 36.7 | top |  |
 | 19 | Eagle's Head Signet (260217) | 32.6 |  |  |  | 32.6 | 27.5 | 31.8 | 28.7 | 36.5 | top |  |
 | 20 | Ezra's Seal of Authenticity (276396) | 32.4 |  |  |  | 32.4 | 30.8 | 32.1 | 27.5 | 36.2 | top |  |
-| 21 | Prismatic Band of Eluding (12017, suffix 1772) | 27.5 |  |  |  | 27.5 | 23.3 | 26.8 | 20.5 | 34.8 | top |  |
+| 21 | Prismatic Band of Eluding (12017, suffix 1773) | 27.5 |  |  |  | 27.5 | 23.3 | 26.8 | 20.5 | 34.8 | top |  |
 | 22 | Opal Ring of the Tiger (11980, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top |  |
 | 23 | Legionnaire's Band (19511) | 31.9 |  |  |  | 31.9 | 28.1 | 31.5 | 29.3 | 34.5 | top |  |
 | 24 | Blood of the Martyr (17045) | 34.1 |  |  |  | 34.1 | 32.3 | 33.6 | 32.3 | 31.5 | top |  |
@@ -440,9 +440,9 @@ Weights per point (the six largest):
 | 30 | Painweaver Band (13098) | 32.2 |  |  |  | 32.2 | 27.5 | 31.8 | 31.6 | 31.8 | top |  |
 | 37 | Cyclopean Band (11824) | 30.4 |  |  |  | 30.4 | 28.8 | 30.1 | 29.2 | 28.5 | top |  |
 | 39 | The Postmaster's Seal (13392) | 24.1 |  |  | 6.1 | 30.2 | 28.7 | 29.8 | 29.0 | 28.1 | top |  |
-| 126 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 127 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (57 of 103 options)
+## trinket (59 of 107 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -473,38 +473,40 @@ Weights per point (the six largest):
 | 25 | Briarwood Reed (12930) | 15.4 |  |  |  | 15.4 | 14.1 | 15.0 | 15.1 | 15.0 | top |  |
 | 26 | Lucky Shovelnose Tuft (280060) | 13.5 |  |  |  | 13.5 | 12.8 | 13.5 | 14.1 | 13.8 | top |  |
 | 29 | Darkmoon Card: Heroism (19287) | 0.0 | 12.8 |  |  | 12.8 | 12.8 | 12.8 | 12.8 | 12.8 | top |  |
-| 30 | Thaelemaches' Talisman (276337) | 11.6 |  |  |  | 11.6 | 11.1 | 11.6 | 12.4 | 11.9 | top |  |
-| 31 | Defiler's Talisman (20072) | 12.1 |  |  |  | 12.1 | 11.8 | 12.1 | 10.6 | 10.0 | unvalued: unmodelled use |  |
-| 32 | Vigilance Charm (18370) | 11.3 |  |  |  | 11.3 | 10.7 | 11.3 | 11.9 | 12.0 | top, guide |  |
-| 37 | Defiler's Talisman (21115) | 10.1 |  |  |  | 10.1 | 9.8 | 10.1 | 8.8 | 8.4 | unvalued: unmodelled use |  |
-| 42 | Hyper-Radiant Flame Reflector (18638) | 6.6 |  |  |  | 6.6 | 6.6 | 6.6 | 7.6 | 5.9 | unvalued: unmodelled use |  |
-| 51 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | 0.1 | 0.0 | 0.1 | 0.0 | unvalued: unmodelled use |  |
-| 53 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 54 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 55 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 56 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 58 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 60 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 61 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 63 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 64 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 65 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 66 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 67 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 68 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 69 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 70 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 71 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 72 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 73 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 74 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 77 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 78 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 79 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 80 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 86 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 30 | Mark of the Chosen (17774) | 0.0 | 12.5 |  |  | 12.5 | 12.5 | 12.5 | 12.5 | 12.5 | top |  |
+| 31 | Thaelemaches' Talisman (276337) | 11.6 |  |  |  | 11.6 | 11.1 | 11.6 | 12.4 | 11.9 | top |  |
+| 32 | Defiler's Talisman (20072) | 12.1 |  |  |  | 12.1 | 11.8 | 12.1 | 10.6 | 10.0 | unvalued: unmodelled use |  |
+| 33 | Vigilance Charm (18370) | 11.3 |  |  |  | 11.3 | 10.7 | 11.3 | 11.9 | 12.0 | guide |  |
+| 38 | Defiler's Talisman (21115) | 10.1 |  |  |  | 10.1 | 9.8 | 10.1 | 8.8 | 8.4 | unvalued: unmodelled use |  |
+| 43 | Hyper-Radiant Flame Reflector (18638) | 6.6 |  |  |  | 6.6 | 6.6 | 6.6 | 7.6 | 5.9 | unvalued: unmodelled use |  |
+| 48 | Ankh of Life (1713) | 1.1 |  |  |  | 1.1 | 1.1 | 1.2 | 1.1 | 0.6 | unvalued: unmodelled use |  |
+| 54 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | 0.1 | 0.0 | 0.1 | 0.0 | unvalued: unmodelled use |  |
+| 56 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 57 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 58 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 59 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 61 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 63 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 64 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 66 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 67 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 68 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 69 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 70 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 71 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 72 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 73 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 74 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 75 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 76 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 77 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 80 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 81 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 82 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 83 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 89 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## mainhand (33 of 582 options)
+## mainhand (34 of 583 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -522,83 +524,84 @@ Weights per point (the six largest):
 | 12 | Bloody Claws of Attack (280068) | 12.6 |  | 180.2 |  | 192.8 | 190.5 | 192.6 | 193.1 | 193.5 | top |  |
 | 13 | Tooth of Eranikus (10837) | 22.4 |  | 125.3 |  | 147.7 | 190.9 | 149.5 | 148.6 | 148.7 | top |  |
 | 14 | Bonechill Hammer (14487) | 0.0 | 33.8 | 152.4 |  | 186.2 | 186.2 | 186.2 | 186.2 | 186.2 | top |  |
-| 15 | Cold Forged Hammer (20648) | 15.9 |  | 170.1 |  | 186.0 | 185.4 | 185.8 | 185.1 | 184.4 | top |  |
-| 16 | Cinderedge Crescent (280029) | 25.8 |  | 158.2 |  | 184.1 | 181.3 | 183.9 | 183.3 | 183.2 | top |  |
-| 17 | Willey's Back Scratcher (22404) | 20.5 |  | 162.3 |  | 182.8 | 182.0 | 182.8 | 181.7 | 181.2 | top |  |
-| 18 | Warlord's Axe of the Sorcerer (15238, suffix 990629) | 68.8 |  | 109.7 |  | 178.5 | 173.5 | 177.0 | 176.6 | 175.7 | top |  |
-| 19 | Mastersmith's Hammer (18048) | 95.6 |  | 44.9 |  | 140.5 | 178.0 | 140.5 | 138.5 | 137.7 | top |  |
-| 20 | Felstone Reaver of the Sorcerer (15239, suffix 990629) | 68.8 |  | 109.2 |  | 178.0 | 173.0 | 176.5 | 176.0 | 175.2 | top |  |
-| 21 | Crystal-Infused Cleaver (279908) | 16.1 |  | 161.3 |  | 177.4 | 175.0 | 177.2 | 177.8 | 177.8 | top |  |
-| 22 | Hammer of the Vesper (18683) | 21.2 |  | 155.9 |  | 177.1 | 176.2 | 177.1 | 176.0 | 175.5 | top |  |
-| 25 | Hand of Edward the Odd (2243) | 108.5 | 1.0 | 64.2 |  | 173.8 | 165.6 | 171.3 | 171.8 | 170.4 | guide |  |
-| 30 | Demonfork (12621) | 0.0 |  | 170.8 |  | 170.8 | 170.8 | 170.8 | 170.8 | 170.8 | unvalued: unmodelled chance on hit |  |
-| 52 | Masterwork Stormhammer (12794) | 0.0 | 11.7 | 134.5 |  | 146.2 | 146.2 | 146.2 | 146.2 | 146.2 | guide |  |
-| 60 | Serenity (12781) | 0.0 |  | 136.9 |  | 136.9 | 136.9 | 136.9 | 136.9 | 136.9 | unvalued: unmodelled chance on hit |  |
-| 71 | Hurd Smasher (13198) | 0.0 |  | 123.9 |  | 123.9 | 123.9 | 123.9 | 123.9 | 123.9 | unvalued: unmodelled chance on hit |  |
-| 87 | Fist of Stone (17733) | 11.6 |  | 97.3 |  | 108.9 | 108.6 | 109.0 | 107.5 | 106.8 | unvalued: unmodelled chance on hit |  |
-| 88 | Fist of the Damned (10804) | 2.4 |  | 101.7 |  | 104.1 | 104.0 | 104.0 | 103.0 | 106.1 | unvalued: unmodelled chance on hit |  |
-| 94 | Fist of Stone (17943) | 2.4 |  | 96.2 |  | 98.6 | 98.6 | 98.6 | 98.1 | 98.1 | unvalued: unmodelled chance on hit |  |
-| 126 | Keris of Zul'Serak (12582) | 0.0 | 8.1 | 27.2 |  | 35.4 | 35.4 | 35.4 | 35.4 | 35.4 | guide |  |
-| 141 | Julie's Dagger (6660) | 0.0 |  | 12.9 |  | 12.9 | 12.9 | 12.9 | 12.9 | 12.9 | unvalued: unmodelled chance on hit |  |
-| 145 | Enchanted Azsharite Felbane Dagger (10697) | 9.4 |  | 1.1 |  | 10.5 | 10.0 | 10.4 | 10.9 | 11.0 | unvalued: unmodelled use |  |
+| 15 | Flurry Axe (871) | 0.0 | 89.4 | 96.8 |  | 186.2 | 186.2 | 186.2 | 186.2 | 186.2 | top |  |
+| 16 | Cold Forged Hammer (20648) | 15.9 |  | 170.1 |  | 186.0 | 185.4 | 185.8 | 185.1 | 184.4 | top |  |
+| 17 | Cinderedge Crescent (280029) | 25.8 |  | 158.2 |  | 184.1 | 181.3 | 183.9 | 183.3 | 183.2 | top |  |
+| 18 | Willey's Back Scratcher (22404) | 20.5 |  | 162.3 |  | 182.8 | 182.0 | 182.8 | 181.7 | 181.2 | top |  |
+| 19 | Warlord's Axe of the Sorcerer (15238, suffix 990629) | 68.8 |  | 109.7 |  | 178.5 | 173.5 | 177.0 | 176.6 | 175.7 | top |  |
+| 20 | Mastersmith's Hammer (18048) | 95.6 |  | 44.9 |  | 140.5 | 178.0 | 140.5 | 138.5 | 137.7 | top |  |
+| 21 | Felstone Reaver of the Sorcerer (15239, suffix 990629) | 68.8 |  | 109.2 |  | 178.0 | 173.0 | 176.5 | 176.0 | 175.2 | top |  |
+| 22 | Crystal-Infused Cleaver (279908) | 16.1 |  | 161.3 |  | 177.4 | 175.0 | 177.2 | 177.8 | 177.8 | top |  |
+| 23 | Hammer of the Vesper (18683) | 21.2 |  | 155.9 |  | 177.1 | 176.2 | 177.1 | 176.0 | 175.5 | top |  |
+| 26 | Hand of Edward the Odd (2243) | 108.5 | 1.0 | 64.2 |  | 173.8 | 165.6 | 171.3 | 171.8 | 170.4 | guide |  |
+| 31 | Demonfork (12621) | 0.0 |  | 170.8 |  | 170.8 | 170.8 | 170.8 | 170.8 | 170.8 | unvalued: unmodelled chance on hit |  |
+| 53 | Masterwork Stormhammer (12794) | 0.0 | 11.7 | 134.5 |  | 146.2 | 146.2 | 146.2 | 146.2 | 146.2 | guide |  |
+| 61 | Serenity (12781) | 0.0 |  | 136.9 |  | 136.9 | 136.9 | 136.9 | 136.9 | 136.9 | unvalued: unmodelled chance on hit |  |
+| 72 | Hurd Smasher (13198) | 0.0 |  | 123.9 |  | 123.9 | 123.9 | 123.9 | 123.9 | 123.9 | unvalued: unmodelled chance on hit |  |
+| 88 | Fist of Stone (17733) | 11.6 |  | 97.3 |  | 108.9 | 108.6 | 109.0 | 107.5 | 106.8 | unvalued: unmodelled chance on hit |  |
+| 89 | Fist of the Damned (10804) | 2.4 |  | 101.7 |  | 104.1 | 104.0 | 104.0 | 103.0 | 106.1 | unvalued: unmodelled chance on hit |  |
+| 95 | Fist of Stone (17943) | 2.4 |  | 96.2 |  | 98.6 | 98.6 | 98.6 | 98.1 | 98.1 | unvalued: unmodelled chance on hit |  |
+| 127 | Keris of Zul'Serak (12582) | 0.0 | 8.1 | 27.2 |  | 35.4 | 35.4 | 35.4 | 35.4 | 35.4 | guide |  |
+| 142 | Julie's Dagger (6660) | 0.0 |  | 12.9 |  | 12.9 | 12.9 | 12.9 | 12.9 | 12.9 | unvalued: unmodelled chance on hit |  |
+| 146 | Enchanted Azsharite Felbane Dagger (10697) | 9.4 |  | 1.1 |  | 10.5 | 10.0 | 10.4 | 10.9 | 11.0 | unvalued: unmodelled use |  |
 
-## offhand (43 of 2043 options)
+## offhand (42 of 2045 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Observer's Shield (18485) | 164.9 |  |  |  | 164.9 | 204.6 | 165.7 | 139.0 | 140.5 | top, top shield |  |
-| 2 | Evergreen Shield (279262) | 189.8 |  |  |  | 189.8 | 181.1 | 188.5 | 158.3 | 160.4 | top, top shield, current |  |
-| 3 | Draconian Aegis of the Legion (22336) | 155.3 |  |  |  | 155.3 | 150.5 | 154.2 | 128.3 | 129.9 | top, top shield |  |
-| 4 | Rhombeard Protector (13205) | 155.1 |  |  |  | 155.1 | 150.5 | 154.0 | 129.4 | 130.7 | top, top shield |  |
-| 5 | Sacred Protector (16998) | 154.6 |  |  |  | 154.6 | 150.6 | 153.8 | 126.9 | 128.1 | top, top shield |  |
-| 6 | Crest of Supremacy (10835) | 154.0 |  |  |  | 154.0 | 148.0 | 152.6 | 125.9 | 138.6 | top, top shield |  |
-| 7 | Rattlecage Buckler (14528) | 154.0 |  |  |  | 154.0 | 149.7 | 153.0 | 127.2 | 128.6 | top, top shield |  |
-| 8 | Skullflame Shield (1168) | 139.5 | 14.2 |  |  | 153.7 | 150.5 | 153.0 | 127.2 | 128.4 | top, top shield, guide |  |
-| 9 | The Immovable Object (19321) | 153.5 |  |  |  | 153.5 | 149.5 | 152.8 | 124.8 | 126.9 | top, top shield |  |
-| 10 | Dreadguard's Protector (18756) | 153.1 |  |  |  | 153.1 | 149.0 | 152.5 | 128.1 | 130.2 | top, top shield |  |
-| 11 | Raptorscale Bulwark (280014) | 153.1 |  |  |  | 153.1 | 148.8 | 152.3 | 125.5 | 133.4 | top, top shield |  |
-| 12 | Draconian Deflector (12602) | 151.8 |  |  |  | 151.8 | 148.0 | 150.5 | 120.3 | 136.7 | top, top shield |  |
-| 13 | Masterwork Shield of the Falcon (10271, suffix 446) | 149.7 |  |  |  | 149.7 | 142.6 | 148.3 | 122.8 | 131.0 | top, top shield |  |
-| 14 | Hyperion Shield of the Falcon (10367, suffix 446) | 149.7 |  |  |  | 149.7 | 142.6 | 148.3 | 122.8 | 131.0 | top, top shield |  |
-| 15 | Exalted Shield of the Falcon (14982, suffix 446) | 149.7 |  |  |  | 149.7 | 142.6 | 148.3 | 122.8 | 131.0 | top, top shield |  |
-| 16 | Triumphant Shield of the Sorcerer (15687, suffix 990403) | 146.3 |  |  |  | 146.3 | 142.2 | 145.3 | 121.3 | 122.6 | top |  |
-| 16 | Triumphant Shield of the Tiger (15687, suffix 699) | 149.3 |  |  |  | 149.3 | 142.1 | 148.1 | 123.4 | 132.0 | top, top shield |  |
-| 17 | Mercurial Guard of the Falcon (10158, suffix 446) | 147.9 |  |  |  | 147.9 | 140.8 | 146.6 | 121.4 | 129.5 | top |  |
-| 18 | Plague Defiled Buckler (276456) | 145.4 |  |  |  | 145.4 | 141.2 | 144.4 | 119.5 | 121.0 | top |  |
-| 19 | Wall of the Dead (1979) | 144.2 |  |  |  | 144.2 | 140.4 | 143.6 | 119.6 | 120.9 | top |  |
-| 20 | Darrowshire Strongguard (14002) | 143.9 |  |  |  | 143.9 | 140.3 | 142.9 | 114.5 | 123.8 | top |  |
-| 21 | Demon Guard of the Tiger (10366, suffix 696) | 143.0 |  |  |  | 143.0 | 136.3 | 141.9 | 118.0 | 125.9 | top |  |
-| 23 | Antique Bulwark (281637) | 142.9 |  |  |  | 142.9 | 139.2 | 141.7 | 113.1 | 126.7 | top |  |
-| 26 | Heroic Guard of the Tiger (15887, suffix 696) | 141.4 |  |  |  | 141.4 | 134.7 | 140.3 | 116.7 | 124.6 | top |  |
-| 87 | Skull of Burning Shadows (13524) | 19.4 |  |  |  | 19.4 | 62.9 | 21.1 | 20.4 | 19.5 | top held |  |
-| 88 | Cloud Stone (17737) | 21.9 |  |  |  | 21.9 | 56.3 | 23.1 | 22.0 | 21.9 | top held |  |
-| 89 | Scepter of Interminable Focus (22329) | 34.8 |  |  |  | 34.8 | 52.0 | 35.2 | 35.0 | 35.1 | top held |  |
-| 90 | Tome of Knowledge (13385) | 39.4 |  |  |  | 39.4 | 35.6 | 38.9 | 36.4 | 40.8 | top held |  |
-| 91 | Tome of the Lost (22253) | 34.8 |  |  |  | 34.8 | 32.6 | 34.2 | 33.2 | 32.5 | top held |  |
-| 92 | High Councillor's Scepter of the Tiger (15941, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top held |  |
-| 93 | Master's Rod of the Tiger (15942, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top held |  |
-| 94 | Eternal Rod of the Sorcerer (15989, suffix 990403) | 27.3 |  |  |  | 27.3 | 25.9 | 26.9 | 25.9 | 25.2 | top held |  |
-| 94 | Eternal Rod of the Tiger (15989, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top held |  |
-| 95 | Obsidian Bauble (18316) | 34.3 |  |  |  | 34.3 | 30.6 | 33.6 | 33.9 | 33.9 | top held |  |
-| 96 | Tome of the Darkspear Prophecy (272087) | 33.6 |  |  |  | 33.6 | 32.0 | 33.3 | 31.0 | 30.0 | top held |  |
-| 97 | Elegant Scepter of the Tiger (15940, suffix 696) | 27.5 |  |  |  | 27.5 | 23.5 | 27.0 | 25.4 | 31.4 | top held |  |
-| 98 | Bonecaster's Star of the Tiger (15986, suffix 696) | 27.5 |  |  |  | 27.5 | 23.5 | 27.0 | 25.4 | 31.4 | top held |  |
-| 99 | Astral Orb of the Tiger (15987, suffix 696) | 27.5 |  |  |  | 27.5 | 23.5 | 27.0 | 25.4 | 31.4 | top held |  |
-| 101 | Spellbound Tome (18695) | 30.5 |  |  |  | 30.5 | 29.6 | 30.0 | 29.5 | 29.0 | top held |  |
-| 102 | Therazane's Touch (19315) | 29.8 |  |  |  | 29.8 | 27.3 | 29.0 | 29.3 | 29.1 | top held |  |
-| 110 | Book of the Dead (13353) | 26.6 |  |  |  | 26.6 | 25.5 | 26.3 | 25.0 | 23.9 | unvalued: unmodelled use |  |
-| 137 | Furbolg Medicine Pouch (16768) | 10.1 |  |  |  | 10.1 | 9.8 | 10.1 | 8.8 | 8.4 | unvalued: unmodelled use |  |
-| 152 | Lapidis Tankard of Tidesippe (4696) | -16.9 |  |  |  | -16.9 | -12.1 | -16.2 | -13.1 | -22.7 | unvalued: unmodelled use |  |
+| 2 | Blackskull Shield (1169) | 188.5 |  |  |  | 188.5 | 195.1 | 188.9 | 166.4 | 167.5 | top, top shield |  |
+| 3 | Evergreen Shield (279262) | 189.8 |  |  |  | 189.8 | 181.1 | 188.5 | 158.3 | 160.4 | top, top shield, current |  |
+| 4 | Draconian Aegis of the Legion (22336) | 155.3 |  |  |  | 155.3 | 150.5 | 154.2 | 128.3 | 129.9 | top, top shield |  |
+| 5 | Rhombeard Protector (13205) | 155.1 |  |  |  | 155.1 | 150.5 | 154.0 | 129.4 | 130.7 | top, top shield |  |
+| 6 | Sacred Protector (16998) | 154.6 |  |  |  | 154.6 | 150.6 | 153.8 | 126.9 | 128.1 | top, top shield |  |
+| 7 | Crest of Supremacy (10835) | 154.0 |  |  |  | 154.0 | 148.0 | 152.6 | 125.9 | 138.6 | top, top shield |  |
+| 8 | Rattlecage Buckler (14528) | 154.0 |  |  |  | 154.0 | 149.7 | 153.0 | 127.2 | 128.6 | top, top shield |  |
+| 9 | Skullflame Shield (1168) | 139.5 | 14.2 |  |  | 153.7 | 150.5 | 153.0 | 127.2 | 128.4 | top, top shield, guide |  |
+| 10 | The Immovable Object (19321) | 153.5 |  |  |  | 153.5 | 149.5 | 152.8 | 124.8 | 126.9 | top, top shield |  |
+| 11 | Dreadguard's Protector (18756) | 153.1 |  |  |  | 153.1 | 149.0 | 152.5 | 128.1 | 130.2 | top, top shield |  |
+| 12 | Raptorscale Bulwark (280014) | 153.1 |  |  |  | 153.1 | 148.8 | 152.3 | 125.5 | 133.4 | top, top shield |  |
+| 13 | Draconian Deflector (12602) | 151.8 |  |  |  | 151.8 | 148.0 | 150.5 | 120.3 | 136.7 | top, top shield |  |
+| 14 | Masterwork Shield of the Falcon (10271, suffix 446) | 149.7 |  |  |  | 149.7 | 142.6 | 148.3 | 122.8 | 131.0 | top, top shield |  |
+| 15 | Hyperion Shield of the Falcon (10367, suffix 446) | 149.7 |  |  |  | 149.7 | 142.6 | 148.3 | 122.8 | 131.0 | top, top shield |  |
+| 16 | Exalted Shield of the Falcon (14982, suffix 446) | 149.7 |  |  |  | 149.7 | 142.6 | 148.3 | 122.8 | 131.0 | top, top shield |  |
+| 17 | Triumphant Shield of the Sorcerer (15687, suffix 990403) | 146.3 |  |  |  | 146.3 | 142.2 | 145.3 | 121.3 | 122.6 | top |  |
+| 17 | Triumphant Shield of the Tiger (15687, suffix 699) | 149.3 |  |  |  | 149.3 | 142.1 | 148.1 | 123.4 | 132.0 | top, top shield |  |
+| 18 | Mercurial Guard of the Falcon (10158, suffix 446) | 147.9 |  |  |  | 147.9 | 140.8 | 146.6 | 121.4 | 129.5 | top |  |
+| 19 | Plague Defiled Buckler (276456) | 145.4 |  |  |  | 145.4 | 141.2 | 144.4 | 119.5 | 121.0 | top |  |
+| 20 | Wall of the Dead (1979) | 144.2 |  |  |  | 144.2 | 140.4 | 143.6 | 119.6 | 120.9 | top |  |
+| 22 | Demon Guard of the Tiger (10366, suffix 696) | 143.0 |  |  |  | 143.0 | 136.3 | 141.9 | 118.0 | 125.9 | top |  |
+| 24 | Antique Bulwark (281637) | 142.9 |  |  |  | 142.9 | 139.2 | 141.7 | 113.1 | 126.7 | top |  |
+| 88 | Skull of Burning Shadows (13524) | 19.4 |  |  |  | 19.4 | 62.9 | 21.1 | 20.4 | 19.5 | top held |  |
+| 89 | Cloud Stone (17737) | 21.9 |  |  |  | 21.9 | 56.3 | 23.1 | 22.0 | 21.9 | top held |  |
+| 91 | Scepter of Interminable Focus (22329) | 34.8 |  |  |  | 34.8 | 52.0 | 35.2 | 35.0 | 35.1 | top held |  |
+| 92 | Tome of Knowledge (13385) | 39.4 |  |  |  | 39.4 | 35.6 | 38.9 | 36.4 | 40.8 | top held |  |
+| 93 | Tome of the Lost (22253) | 34.8 |  |  |  | 34.8 | 32.6 | 34.2 | 33.2 | 32.5 | top held |  |
+| 94 | High Councillor's Scepter of the Tiger (15941, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top held |  |
+| 95 | Master's Rod of the Tiger (15942, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top held |  |
+| 96 | Eternal Rod of the Sorcerer (15989, suffix 990403) | 27.3 |  |  |  | 27.3 | 25.9 | 26.9 | 25.9 | 25.2 | top held |  |
+| 96 | Eternal Rod of the Tiger (15989, suffix 699) | 30.2 |  |  |  | 30.2 | 25.8 | 29.7 | 27.9 | 34.6 | top held |  |
+| 97 | Obsidian Bauble (18316) | 34.3 |  |  |  | 34.3 | 30.6 | 33.6 | 33.9 | 33.9 | top held |  |
+| 98 | Tome of the Darkspear Prophecy (272087) | 33.6 |  |  |  | 33.6 | 32.0 | 33.3 | 31.0 | 30.0 | top held |  |
+| 99 | Elegant Scepter of the Tiger (15940, suffix 696) | 27.5 |  |  |  | 27.5 | 23.5 | 27.0 | 25.4 | 31.4 | top held |  |
+| 100 | Bonecaster's Star of the Tiger (15986, suffix 696) | 27.5 |  |  |  | 27.5 | 23.5 | 27.0 | 25.4 | 31.4 | top held |  |
+| 101 | Astral Orb of the Tiger (15987, suffix 696) | 27.5 |  |  |  | 27.5 | 23.5 | 27.0 | 25.4 | 31.4 | top held |  |
+| 103 | Spellbound Tome (18695) | 30.5 |  |  |  | 30.5 | 29.6 | 30.0 | 29.5 | 29.0 | top held |  |
+| 104 | Therazane's Touch (19315) | 29.8 |  |  |  | 29.8 | 27.3 | 29.0 | 29.3 | 29.1 | top held |  |
+| 112 | Book of the Dead (13353) | 26.6 |  |  |  | 26.6 | 25.5 | 26.3 | 25.0 | 23.9 | unvalued: unmodelled use |  |
+| 139 | Furbolg Medicine Pouch (16768) | 10.1 |  |  |  | 10.1 | 9.8 | 10.1 | 8.8 | 8.4 | unvalued: unmodelled use |  |
+| 154 | Lapidis Tankard of Tidesippe (4696) | -16.9 |  |  |  | -16.9 | -12.1 | -16.2 | -13.1 | -22.7 | unvalued: unmodelled use |  |
 
-## ranged (7 of 7 options)
+## ranged (8 of 8 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Totem of Rage (22395) | 0.0 | 19.9 |  |  | 19.9 | 19.9 | 19.9 | 19.9 | 19.9 | top, current |  |
 | 2 | Totem of Tides (22345) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
 | 3 | Totem of Sustaining (23200) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
-| 4 | Tidal Totem (272431) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
-| 5 | Totem of the Maelstrom (272432) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
-| 6 | Burning Totem (272433) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
-| 7 | Totem of Urgency (279249) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
+| 4 | Totem of Thunder (228176) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
+| 5 | Tidal Totem (272431) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
+| 6 | Totem of the Maelstrom (272432) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
+| 7 | Burning Totem (272433) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
+| 8 | Totem of Urgency (279249) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
 
