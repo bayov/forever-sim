@@ -370,7 +370,13 @@ not_picks="$exclude${skipped:+,$skipped}"
 # pinned is what the user has settled on ("pin" in the hand check, Brain Hacker and Five Thunders
 # 7 since 2026-12-06): it stays on its slot (-gear-pin), every other item of that slot is ranked
 # but never picked, and the run ranks the other slots around it.
+# A pin with "pinFor" (spec keys) holds only for those specs: the user picked Brain Hacker for
+# Enhancement, not for every spec that can wield it. pinned_for gives one spec's pins.
 pinned="$(jq -r '[.items[] | select(.pin) | .id] | join(",")' "$pool")"
+pinned_for() {
+	jq -r --arg s "$1" --arg ids "$pinned" --slurpfile c "$content" '
+		[$ids | split(",")[] | select(. != "") | select(($c[0][.].pinFor // [$s]) | index($s))] | join(",")' <<<null
+}
 pool_flags="-gear-pool $pool -gear-pool-phase $phase"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
 if [ -n "$DRY_RUN" ]; then
@@ -592,7 +598,7 @@ fi
 # shellcheck disable=SC2046,SC2086
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
 	-gear-search $pool_flags \
-	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-pin "$pinned" -gear-content "$content" \
+	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-pin "$(pinned_for "$spec")" -gear-content "$content" \
 	-gear-rank-name "Phase 0" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \

@@ -9,7 +9,7 @@
   "944": {"name": "Elemental Mage Staff", "note": "Random world drop"},
   "1168": {"name": "Skullflame Shield", "note": "Random world drop · epic BoE, AH price not checked"},
   "1169": {"name": "Blackskull Shield", "include": true, "note": "below the pool's ilvl 50 floor · Protection Warrior guide item"},
-  "1263": {"name": "Brain Hacker", "pin": true, "note": "Pick: user (2026-12-06) · On AH ~215g"},
+  "1263": {"name": "Brain Hacker", "pin": true, "pinFor": ["enh"], "note": "Pick: user (2026-12-06) · On AH ~215g"},
   "1315": {"avail": "doubtful", "name": "Lei of Lilies", "note": "No known source"},
   "1443": {"name": "Jeweled Amulet of Cainwyn", "note": "On AH ~125g"},
   "1490": {"avail": "doubtful", "name": "Guardian Talisman", "note": "Quest reward, Sunken Temple · quest not identified"},
