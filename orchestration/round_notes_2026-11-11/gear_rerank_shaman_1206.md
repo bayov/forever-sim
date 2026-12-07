@@ -348,6 +348,15 @@ with other Shaman runs (same three unlisted items).
 - Sim fix: `sim/common/item_sets/forever_dungeon_sets.go` `foreverOnCast` skips re-registering a cast trigger (it crashed with "Aura The Furious
   Storm (Spell) already registered" in Restoration's set-bonus stage). item_sets tests pass; report hashes not re-run.
 
+## Five Thunders pins for Enhancement only (2026-12-07)
+
+The parent ruled that the report gives every spec all Phase 0 gear, so the seven Five Thunders pins carry `"pinFor": ["enh"]` (5db4926) and the lists they had touched were re-ranked:
+
+- **Enhancement report (`enh_report`)**: the full run scored 1044.95, under the character list, so the list is a RANK_ONLY over every slot from an earlier rank-only set: 1063.42 (character list 1050.82 on the older sim). Against the character list it changes legs to Ironfeather Leggings (252486) and main hand to The Unstoppable Force (19323). The four Enhancement report requests wear it (level60 1054.46, was 1040.5; imp-gw 1042.34; mana-tide 951.24; water-shield 999.34); Dwarf rows remain only for mana-tide and water-shield.
+- **Elemental**: shoulder re-ranked, Pauldrons of The Five Thunders stays (901.97 / Alliance 895.90).
+- **Warden** (head, neck, shoulder, feet, waist, finger): Balanced 2300.11 -> 2310.50, feet Drudge Boots -> Defiler's Chain Greaves (20154); Max threat 3400.33 and Max survival -157.75 unchanged; the other flags were not confirmed.
+- **Restoration** (the six Five Thunders slots): Horde 145.74 unchanged; Alliance 144.35 -> 144.81, chest Chain -> Tunic of The Five Thunders (227016).
+
 ## Open problems
 
 1. Restoration was re-ranked slot group by slot group from the shipped list, not searched from scratch; a full search needs an uncapped run.
