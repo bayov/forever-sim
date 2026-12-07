@@ -15,17 +15,17 @@
   "gearSet": "level60_phase0_hunter_lw",
   "apl": "lw",
   "published": {
-    "dps": 1024.8,
-    "source": "verify.py on this request after the Lone Wolf head and legs re-rank with the report's skips lifted (Black Dragonscale Helm, Outrider's Chain Leggings; 2026-12-07), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 1028.2,
+    "source": "verify.py on this request after the Lone Wolf re-rank over every slot at 7% hit (2026-12-07), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1024.8,
-    "stderr": 0.26,
+    "dps": 1028.2,
+    "stderr": 0.25,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the head and legs re-rank; the re-rank's own 180 s measure of the list set was 1025.2"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the re-rank; the re-rank's own 180 s measure of the list set was 1028.2"
   },
-  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about 13 DPS behind Marksmanship with a cat.",
+  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about 19 DPS behind Marksmanship with a cat.",
   "keyTalents": [
     "Lone Wolf",
     "Deadly Aspects",

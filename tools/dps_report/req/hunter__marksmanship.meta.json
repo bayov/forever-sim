@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_mm",
   "apl": "mm",
   "published": {
-    "dps": 1037.3,
-    "source": "verify.py on this request after the Marksmanship head and legs re-rank with the report's skips lifted (Black Dragonscale Helm, Outrider's Chain Leggings; 2026-12-07), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 1047.0,
+    "source": "verify.py on this request after the Marksmanship re-rank over every slot at 7% hit (2026-12-07), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1037.3,
+    "dps": 1047.0,
     "stderr": 0.23,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the head and legs re-rank; the re-rank's own 180 s measure of the list set was 1037.7"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the re-rank; the re-rank's own 180 s measure of the list set was 1047.4"
   },
   "summary": "Marksmanship with a cat instead of Lone Wolf. The pet does about 13% of the damage.",
   "keyTalents": [
