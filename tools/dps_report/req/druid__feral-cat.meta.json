@@ -19,11 +19,11 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 1040.4,
+    "dps": 1053.39,
     "stderr": 0.24,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the Phase 0 gear re-rank (gear set and request re-made)"
   },
   "summary": "Cat with Shred, Rake and Rip, plus Shifting Power and Shadowmeld into Ravage. Predatory Discipline lets Ferocious Bite keep its extra Energy. In Forever, Cat Form swings every 1.0s with the weapon's DPS. Stones, potions, Thistle Tea and Windfury Totem all work in Cat Form.",
   "keyTalents": [
