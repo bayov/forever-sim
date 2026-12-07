@@ -9526,6 +9526,81 @@
      "commits": [
       "808b16247"
      ]
+    },
+    {
+     "title": "Melee builds take Juju Power in the Strength slot instead of Elixir of Ferocity, and Goblin Land Mines (Juju Power and Sapper for hunters)",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Hunter",
+      "Paladin"
+     ],
+     "builds": [
+      "warrior__arms",
+      "warrior__arms-duty-battle-shout",
+      "warrior__arms-duty-sunder",
+      "warrior__arms_dragonkin",
+      "warrior__fury",
+      "warrior__fury-duty-battle-shout",
+      "warrior__fury-duty-sunder",
+      "warrior__fury_2h",
+      "warrior__fury_2h-duty-battle-shout",
+      "warrior__fury_2h-duty-sunder",
+      "rogue__combat-daggers",
+      "rogue__combat-swords",
+      "rogue__mutilate",
+      "rogue__seal-fate-daggers",
+      "rogue__seal-fate-swords",
+      "rogue__subtlety",
+      "hunter__beast-mastery",
+      "hunter__beast-mastery-tallstrider",
+      "hunter__beast-mastery-wolf",
+      "hunter__lone-wolf",
+      "hunter__marksmanship",
+      "hunter__marksmanship-tallstrider",
+      "hunter__marksmanship-wolf",
+      "hunter__survival",
+      "hunter__survival-tallstrider",
+      "hunter__survival-wolf"
+     ],
+     "commits": [
+      "c7101eb0385b527eb15aa04808af9824e5386d6c",
+      "a1df9b77a44aacfcc256a6d6d43e2ca3e6f7c26f"
+     ],
+     "note": "Melee builds gain roughly +0.5% to +1.3%."
+    },
+    {
+     "title": "Enhancement Shaman gear re-ranked on the proc fixes",
+     "kind": "sim",
+     "classes": [
+      "Shaman"
+     ],
+     "builds": [
+      "shaman__enhancement-level60",
+      "shaman__enhancement-imp-gw",
+      "shaman__enhancement-water-shield",
+      "shaman__enhancement-mana-tide"
+     ],
+     "commits": [
+      "a22f39833623693eda7d556117b2632bf83bbc1a"
+     ],
+     "note": "Enhancement's Phase 0 best-in-slot set was re-picked after the item proc strike and Holy Strength changes."
+    },
+    {
+     "title": "Bear and Holy Paladin faction copies of the Phase 0 sets (Horde and Alliance equivalents)",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin"
+     ],
+     "builds": [],
+     "commits": [
+      "7e078aed4ea75b0d741b3623542573f88c60459c",
+      "89113f79343a20785f260162bb9bbfb54200bb91",
+      "46034d83d1d9fb97ae460379cb4f4f655074d605"
+     ],
+     "note": "Each faction's Tanking and Healing preset now uses its own equivalent items; the stats are the same."
     }
    ],
    "internal": [
