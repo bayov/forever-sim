@@ -1,16 +1,15 @@
-# Gear pass 100 (master 3d9be5f2b)
+# Gear pass 101 (master d20ea619b)
 
-Trigger: six rogue lists re-ranked, their requests and gear sets regenerated, one content entry (20060 Highlander's Lizardhide Shoulders, Alliance, doubtful).
+Check: `phase0_check.py` 80 flags (146 at pass 100), about 40 are DPS; rest tank/healer or user-skipped picks.
 
-| list (Undead Horde) | list dps | report 180s | gap |
-|---|---|---|---|
-| Assassination (Mutilate) | 962.3 | 954.4 | -7.9 |
-| Combat Daggers | 956.0 | 950.4 | -5.6 |
-| Combat Swords | 1012.0 | 1011.7 | -0.3 |
-| Seal Fate Daggers | 1002.1 | 994.5 | -7.6 |
-| Seal Fate Swords | 1042.2 | 1036.2 | -6.0 |
-| Subtlety | 1028.0 | 1020.1 | -7.9 |
+| list | list dps | report 180s | gap | note |
+|---|---|---|---|---|
+| Hunter BM | 1040.6 | 1027.5 | -13 | no sim/hunter or core commit since list sim |
+| Hunter MM | 1032.4 | 1018.2 | -14 | Mark of Fordring +1.26 open |
+| Hunter SV | 971.3 | 971.6 | 0 | |
+| Hunter LW | 1030.1 | 1017.6 | -12 | |
+| Balance | 875.7 | 856.8 | -19 | no sim/druid commit since list sim; 2.2%, above the usual 1% fight difference, noted |
+| Feral | 1064.6 | 1053.7 | -11 | |
 
-No sim/rogue or sim/core commit since the lists' sims, so the gaps are search-vs-report noise/iteration differences; noted, not flagged.
-phase0_check.py: 146 flags overall (was 184); rogue only Subtlety ranged Deep Jungle Rifle +1.21. No faction, gear-set or request flags for rogues. No new standards rulings.
-Gear-20261206-2 resolved; -1 and -3 updated.
+Hunter faction copies, Balance and Feral Horde/Alliance lists present with gear sets. No new gear ruling since pass 100.
+Open: Shadow, Smite, Retribution not re-ranked (gear-20261206-3); Enhancement imp-gw request stale (gear-20261206-4).

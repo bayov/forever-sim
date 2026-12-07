@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T19:01:39Z",
- "pass": 42,
+ "last_pass_at": "2026-12-07T07:13:15Z",
+ "pass": 43,
  "result": "quiet",
- "note": "Pass 42, master ba4bd132d: Dec 7 hotfix tuning (Holy Shock heal base points 137/187/276/384, Oath of Light per-level table, Improved Mind Flay, shaman MW proc filter) moved only the 7 paladin_holy tank rows, all within 0.005 carry; 56 rows byte-identical. Ref re-based.",
+ "note": "Pass 43, master d20ea619b: Resto druid and shaman Phase 0 gear re-rank (9b910ab67, 1478d1f80) moved only those 28 rows; no sim, APL, encounter or healbench change. Druid raid A/B old vs new gear at 4000 it: mean +0.002 carry (Magmadar -0.035, Golemagg +0.031). Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-07T00:57:11Z"
+ "checked_at": "2026-12-07T07:13:44Z"
 }

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T19:01:40Z",
- "pass": 46,
- "result": "quiet",
- "baseline": "ba4bd132d",
- "note": "Pass 46, master ba4bd132d: quiet; Dec 7 hotfix rows (Holy Shock heal exact base points, Oath of Light exact per-level) move only the tank paladin's 6 cells by -0.003..+0.005 (mean 1.298 -> 1.299, now tied with the shaman 1.300); the other 57 cells identical; -20261206-1 still open (page raid row stale); bench_ba4bd13.tsv.",
+ "last_pass_at": "2026-12-07T07:06:12Z",
+ "pass": 47,
+ "result": "findings",
+ "baseline": "d20ea619b",
+ "note": "Pass 47, master d20ea619b: findings; druid and shaman re-ranked Phase 0 lists (paladin, priests not yet) reorder tank 2-4 (druid 1.326, shaman 1.322, Holy priest 1.314), raid druid 1.591 shaman 1.587; -20261207-1 new, -20261206-1 still open; bench_d20ea61.tsv; healbench needs --tags=with_db.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-07T00:57:11Z"
+ "checked_at": "2026-12-07T07:13:44Z"
 }

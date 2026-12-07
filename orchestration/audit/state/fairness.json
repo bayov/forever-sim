@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-07T00:56:58Z",
- "pass": 81,
- "result": "quiet",
- "baseline": "3d9be5f2b28d69a459b9e52206512801bb362224",
+ "last_pass_at": "2026-12-07T07:05:26Z",
+ "pass": 82,
+ "result": "findings",
+ "baseline": "d20ea619ba7bf878b871ffd937a9919075efd01b",
  "client_build": "1.60.1.71309",
- "baseline_note": "3d9be5f2b: full 5k race sweep of every base request on the shared 3d9be5f2b CLI",
- "note": "Master 3d9be5f2b: rogue Phase 0 re-rank round only; six rogue builds moved +11.7 to +25.5, all attributed, every other sweep line identical (no leak). Rogue lists clean (no skipped pick, Undead best). No new finding; fairness-20261125-2 and -20261206-2 updated. Report stale (results-20261206-1).",
- "checked_at": "2026-12-07T00:57:11Z"
+ "baseline_note": "d20ea619b: 5k race sweep of the 15 changed hunter/druid/Elemental base requests on the shared d20ea619b CLI; other 28 lines carried from 3d9be5f2b (no sim/request change)",
+ "note": "Master d20ea619b: hunter/druid/Elemental gear re-rank round only; moves all attributed (MM -27.7 from the skips, LW +24.8, SV +24.0, Feral +19.2, Balance +19.1). New fairness-20261207-1 (LW High Order +2.9). Updated -20261206-2, -20261125-1, -20261118-1.",
+ "checked_at": "2026-12-07T07:13:44Z"
 }

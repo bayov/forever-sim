@@ -1,15 +1,15 @@
-# tank_gear pass 29 (master ba4bd132d)
+# tank_gear pass 30 (master d20ea619b)
 
-Changed: warrior (3) and Warden (3) requests, warrior sets (3 + 3 Alliance), Warden sets (3 + Max survival Alliance).
+Changed since 3d9be5f2: the bear (feral tank druid) lists, sets, requests and the Horde Balanced copy; one phase0_specs.json row (balance, not a tank row).
 
-| preset | list score | request == set | other-faction set |
-|---|---|---|---|
-| warrior Balanced | 3822.62 | yes | Alliance: spaulders, gauntlets absent, legs, ring swapped; clean |
-| warrior Max threat | 4873.41 | yes | Alliance: gauntlets swapped; clean |
-| warrior Max survival | 2475.31 | yes | Alliance: spaulders swapped; clean |
-| Warden Balanced | 2300.11 | yes | none, but wears Horde-only 20158, 22673 (finding -4) |
-| Warden Max threat | 3400.33 | yes | none, wears 22673 (finding -4) |
-| Warden Max survival | -157.75 | yes | Alliance: 5 swaps, clean |
+| preset | faction | list score | request == set | other-faction set |
+|---|---|---|---|---|
+| bear Balanced | Alliance | 4048.84 | yes | Horde copy: shoulders 20059 -> 20194, 271948 -> 272099, 22749 -> 22740; clean |
+| bear Max threat | Alliance | 5290.14 | yes | none; no Horde-tagged pick needs swapping |
+| bear Max survival | Horde | 2628.11 | yes | none; no Alliance-only pick |
 
-No synthetic (99xxxx) items. phase0_check: warrior rows clean apart from Watchers rings (finding -2); Warden picks of skipped items (finding -3); paladin Balanced still open (-1); noise flags (-4 old) still open.
-Scores not re-benched this pass.
+- phase0_check.py: no flags on the bear rows (the list scores sit within noise of the bench).
+- Watchers rings (275975, 275980) are gone from all four bear sets and requests (finding -2 narrowed to the other classes).
+- No synthetic items (ids 99xxxx) in the bear requests.
+- Doubtful picks (settled, in per standards 42): Drudge Boots 21532 (all four), Highlander's / Defiler's shoulders 20059 / 20194 (Arathi Basin unconfirmed; Balanced and its Horde copy), Idol of the Ursine Twins 279251 (Max threat; formula has no known source).
+- Not checked this pass: paladin, Warden, warrior (unchanged since pass 29); findings -1, -3, -4 and -20261126-4 stay open.

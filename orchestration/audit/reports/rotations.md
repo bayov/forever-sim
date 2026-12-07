@@ -1,37 +1,25 @@
-# Rotations and resources: pass 100
+# Rotations and resources: pass 101
 
-- Master: 3d9be5f2b (last audited ba4bd132d). Client 1.60.1.71309. Result: quiet (no new finding).
-- Gate: tools/rotopt/phase0_content.json (one line: Highlander's Lizardhide Shoulders, Alliance, doubtful).
+- Master: d20ea619b (last audited 3d9be5f2b). Client 1.60.1.71309. Result: quiet (no new finding).
+- Gate: tools/rotopt/* (bis.go, bis_phase0.sh, gear.go, item_pool.json, phase0_content.json, phase0_specs.json): BiS search tooling and data, not rotations.
 
-## What changed (ba4bd132d..3d9be5f2b, 19 commits)
+## What changed (3d9be5f2b..d20ea619b)
 
-| Change | Commits | Rotation effect |
-|---|---|---|
-| Rogue Phase 0 re-ranks (all six builds), Alliance race copies | cec2e2d47..d3f25134a | Equipment only: rotations byte-identical in every base req; new race reqs carry their base build's rotation. |
-| phase0_content.json: one new item row | 989fa352a | None. |
-| Speedy Racer Goggles | 3d9be5f2b | Gear data only. |
+| Change | Rotation effect |
+|---|---|
+| Druid (Balance, Feral, Resto) and Hunter Phase 0 re-ranks, faction/race copies, requests | Equipment only: embedded rotation unchanged in all 18 changed base reqs (jq compare of `.raid.parties[0].players[0].rotation`). Race reqs are deltas without a rotation. |
+| tools/rotopt search code and pools | None (tooling). |
 
-- `apl_logic_diff.py ba4bd132d origin/master`: 0 APL files. No non-test sim `.go` changed. Standards and ledger unchanged.
+- `apl_logic_diff.py 3d9be5f2b d20ea619b`: 0 APL files. No non-test sim `.go` changed. No open finding landed.
 
-## Trinket check (Phase 0 trinkets open item, rogue)
+## Trinket check (Phase 0 trinkets open item, druid and hunter)
 
-New trinkets: Heart of Wyrmthalak (22321, proc) in all six; Chained Essence of Eranikus (10455, on-use, 10 min) in Mutilate and Subtlety.
-
-| Build | Worn | APL trinket lines | Shared run (20k) |
+| Build | Worn (old -> new) | APL item lines | Verdict |
 |---|---|---|---|
-| mutilate, subtlety | 22321, 10455 | 21180, 13965 (neither worn) | 10455 fires once per fight by autocast (20000 casts / 20000 it) |
-| combat-daggers | 13965, 22321 | 21180, 10455 | 13965 fires once per fight |
-| combat-swords | 22321, 19289 | 21180, 10455 | no on-use worn; lines inert |
-| seal-fate-daggers/swords | 22321, 13965 | 21180, 13965 | 13965 fires |
+| balance (4 reqs) | 13968, 10455 (unchanged) | 250937 | unchanged since last check |
+| feral-cat, -duty-ff | 13965, 19289 -> 10455, 22321 | 4395, 10455 | new on-use 10455 has its line |
+| BM, LW, MM (7 reqs) | 10455, 13965 (slot order only) | 10455 | ok |
+| survival (3 reqs) | 19289, 13965 -> 22321, 19289 | none | no on-use worn; ok |
+| elemental (2 reqs) | 13968, 10455 (unchanged) | none | autocast, unchanged |
 
-The on-use trinket fires at the pull in every build, explicit or autocast, so no DPS is lost. The lines naming
-unworn items are inert (each carries the "without the trinket ignore the warning" note). Rogue APLs hold no cooldown
-for the trinket, so nothing needs re-timing.
-
-## Optional
-
-- Cosmetic: Mutilate and Subtlety could name 10455 in their on-use line instead of 13965. Same timing (pull), so 0 DPS; not measured.
-
-## Open items
-
-Unchanged from pass 99 (see passes/rotations.md). The Phase 0 trinket item is done for rogue on these gear sets.
+Nothing needs re-timing: no rotation in these builds holds a cooldown on a trinket that changed.

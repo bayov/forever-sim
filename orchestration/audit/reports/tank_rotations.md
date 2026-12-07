@@ -1,58 +1,65 @@
-# tank_rotations pass 47
+# tank_rotations pass 48
 
-Master ba4bd132d (since 6069ef8be), 2026-12-06. Client not checked by this pass.
+Master d20ea619b (since 3d9be5f2b), 2026-12-07. Client not checked by this pass.
 
-## What changed (gate: 43 watched files)
+## What changed (gate: 19 watched files)
 
 | Files | Commits | Change |
 |---|---|---|
-| tools/tankbench/req/warrior_protection_*.json, ui/tank_warrior gear sets and BiS | 7bf01f007, c6a0b68d0, 0c0965d7a, ec4d8b783, 55630d5c9 | Phase 0 gear re-rank, equipment only; rotations unchanged |
-| tools/tankbench/req/shaman_warden_*.json, ui/warden_shaman gear sets and BiS | fddbd4ac0, cd6e2ab2e, a14cfea59 | Phase 0 gear re-rank, equipment only |
-| sim/paladin/seal_of_fury.go, holy_shield.go | 158e24386 | Dec 7 hotfix rows (push 114696) in place of the x0.82 multiplier: Seal of Fury 29 + 8.2%, Judgement of Fury 125 + 3.03/lvl + 35.2%, Holy Shield 181 + 6.5% |
-| sim/paladin/holy_talents.go, holy_shock.go | 158e24386 | Oath of Light and Holy Shock heal rows; healer only |
-| sim/core/debuffs.go | 61e81e82d | Hunter's Mark lower ranks 15/35/60 (rank 4 unchanged) |
-| sim/shaman/talents.go | d1c2861b9 | item procs give no Maelstrom stack; A/B on all three Warden requests: bit-identical |
+| tools/tankbench/req/druid_bear_*.json | b7c5bcd2d, 4ad2f939d (merged in c16717cec) | Phase 0 gear re-rank: equipment only (jq diff without `equipment` is empty); rotations unchanged |
+| ui/feral_tank_druid/bis, gear_sets | same | the re-ranked lists and gear sets |
 
-No tank APL, rotopt tank template, encounter, tankbench or tankscore change.
+No tank APL, rotopt tank template, `sim/**` tank code, encounter, tankbench or tankscore change. Warrior,
+paladin and Warden requests untouched, so only the 21 bear rows were re-run.
 
-## Baseline (91 runs, 1,000 iterations, default seed) vs pass 46
+## Baseline (21 bear runs, 1,000 iterations, default seed) vs pass 47
 
-32 of 104 rows identical (bear rows, legacy paladin rows). Scoring means (score at the preset's weight):
+Scoring means (score at the preset's weight); every other row of `ref/tank_bench/summary.tsv` is kept from pass 47.
 
-| Request | old | new | Cause |
+| Request | score old | new | SafeDPS | healing needed | Cause |
+|---|---|---|---|---|---|
+| druid_bear_balanced | 3834.7 | 4048.8 | 2747.8 -> 2676.0 | 584.7 -> 477.3 | gear |
+| druid_bear_max_survival | 2082.2 | 2628.0 | 1752.8 -> 1949.3 | 184.7 -> 164.5 | gear |
+| druid_bear_max_threat | 5300.5 | 5290.2 | 3038.7 -> 3024.0 | 825.8 -> 815.0 | gear (flat: every boss within about 2 errors) |
+
+Ragnaros: Balanced -495 -> -547 (± 114), Max survival -11034 -> -10482, Max threat 3627 -> 3579. All moves come with
+the equipment-only change; no finding for the baseline.
+
+## Rotation lines tried (paired, default seed, B minus preset, scoring mean at the preset's weight)
+
+1,000 iterations unless noted.
+
+| Preset | Line | Change | Diff |
 |---|---|---|---|
-| warrior_protection_balanced | 3668.0 | 3822.5 | gear (round notes: 3822.6) |
-| warrior_protection_max_survival | 1889.8 | 2475.3 | gear (2475.3) |
-| warrior_protection_max_threat | 4820.3 | 4873.5 | gear (4873.4) |
-| shaman_warden_balanced | 2167.3 | 2300.0 | gear (2300.1) |
-| shaman_warden_max_survival | -277.8 | -157.8 | gear (-157.75) |
-| shaman_warden_max_threat | 3403.0 | 3400.3 | gear (3400.3) |
-| paladin_protection_balanced | 4475.0 | 4409.8 | Dec 7 Fury rows |
-| paladin_protection_max_survival | 2786.5 | 2716.2 | Dec 7 Fury rows |
-| paladin_protection_max_threat | 5223.8 | 5207.3 | Dec 7 Fury rows |
+| Balanced | Maul >= 20 | 10 / 30 | -5.0 ± 4.7 / -7.8 ± 5.2 |
+| Balanced | Enrage < 40 | 30 / 60 | -27.3 ± 8.8 / -61.6 ± 15.8 |
+| Balanced | Frenzied Regeneration >= 100 | 80 | -156.8 ± 16.5 |
+| Max threat | Maul >= 20 | 10 / 30 | -0.4 ± 1.3 / -2.5 ± 1.9 |
+| Max threat | Enrage < 80 | 60 / 100 | -19.5 ± 3.4 / +0.8 ± 1.1 |
+| Max survival | Swipe >= 80 | 70 / 90 | -4.7 ± 28.2 / -9.0 ± 26.2 |
+| Max survival | Frenzied Regeneration >= 80 | 60 | -289.9 ± 44.5 |
+| Max survival | Maul >= 40 | 50 | -112.4 ± 29.6 |
+| Max survival | Maul >= 40 | 35 (3k, seed 1 / 2) | +56.0 ± 11.7 / +27.3 ± 11.3 |
+| Max survival | Maul >= 40 | 30 (3k) | +77.7 ± 13.6 / +80.0 ± 15.0 |
+| Max survival | Maul >= 40 | 25 (3k) | +112.5 ± 15.9 / +113.7 ± 17.1 |
+| Max survival | Maul >= 40 | 20 (3k) | +125.4 ± 15.6 / +132.6 ± 19.2 |
+| Max survival | Maul >= 40 | 15 (3k) | +131.1 ± 17.0 / +162.6 ± 17.4 |
+| Max survival | Maul >= 40 | **10 (3k)** | **+136.1 ± 16.8 / +161.2 ± 16.8** |
+| Max survival, old gear (3d9be5f2) | Maul >= 40 | 10 (3k, seed 1) | -218.5 ± 21.4 |
 
-Paladin, explained: the old x0.82 sat in DamageMultiplier, but the target's flat Holy damage taken
-(`GetSchoolBonusDamageTaken x BonusCoefficient`, sim/core/spell_result.go:833) is added after the attacker
-multiplier, so it still scaled at the old 10% / 42.9% / 8%. The new rows' coefficients cut it too: Onyxia Balanced
-Seal of Fury 111.6 -> 108.9 DPS, Judgement 100.0 -> 97.2 (-actions), SafeDPS 2780 -> 2749. Bisected: seal_of_fury.go
--51, holy_shield.go -18 of the -69 Balanced score. The new behaviour matches the client rows; not a finding.
+Maul 10, seed 1, per boss: Broodlord +351, Chromaggus +35, Golemagg +116, Magmadar +91, Onyxia +114, Vaelastrasz +109,
+Ragnaros +42 ± 91. The gain is SafeDPS (+25 to +67 a boss) with healing needed flat or lower, so no boss pays for it.
+The gear re-rank turned a -218 into a +136 to +161: the 40 was right on the old set.
 
-Every move is a gear or mechanic change, none a rotation regression. Written to `ref/tank_bench/summary.tsv`.
+Variants: `tools/audit/tank_rotations/mk_bear.py <preset> B.json "c=pl[<i>]['action']['condition']; c['cmp']['rhs']['const']['val']='<v>'"`
+(Max survival: Maul is index 9, Swipe 8, Frenzied Regeneration 2), `abtest -iters 3000 -seed <s> A.json B.json`.
 
-## Rotation lines tried (warrior Balanced, new gear)
+## Open items
 
-Paired, default seed, Balanced score, scoring mean delta vs base:
+- Windfury main-hand timing (pass doc open item): not done this pass (bear-only change); still open.
 
-| Change | iters | mean | note |
-|---|---|---|---|
-| Heroic Strike Rage 40 -> 30 | 3000 | +18.5 | all six bosses gain; Ragnaros +45 -> finding 20261206-1 |
-| Heroic Strike 40 -> 20 | 3000 | +10.2 | Golemagg loses |
-| Heroic Strike 40 -> 50 / 60 | 1000 | -27.5 / -44.0 | |
-| Shield Wall last 17 s -> 13 s | 1000 | -17.2 | |
+## New findings
 
-Not re-tried this pass: Warrior Max threat / Max survival and Warden thresholds on their new gear (worth a rotopt
-knob search on each; see the finding).
+- tank_rotations-20261207-1 (high): bear Max survival's Maul 40 -> 10 to 20, +136 to +161 (+5%) on the new gear.
 
-## Conclusion
-
-Findings: tank_rotations-20261206-1 (low). Open findings 20261104-11 and 20261104-3 still wait on user rulings.
+Still open: 20261206-1 (warrior Balanced HS 40 -> 30), 20261104-11 and 20261104-3 (user calls); not re-tested.

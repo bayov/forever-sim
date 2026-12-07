@@ -2,6 +2,22 @@
 
 ## Open
 
+### tank_rotations-20261207-1: Bear Max survival's Maul at 40 Rage now loses about 140 to Maul at 10 to 20 on the re-ranked Phase 0 gear
+- severity: high (+5% of the preset's scoring mean)
+- affects: druid_bear_max_survival (tools/tankbench/req and ui/feral_tank_druid's Max survival APL)
+- found: 2026-12-07, master d20ea619b
+- evidence: the last priorityList line, Maul (9881) when `currentRage >= 40` (rotopt knob maulRage, tools/rotopt/druid_tank.go:56).
+  Paired, 3,000 iterations, w = 3, B minus preset on the scoring mean, seed 1 / seed 2: Maul 10 +136.1 ± 16.8 / +161.2 ± 16.8,
+  15 +131.1 / +162.6, 20 +125.4 / +132.6, 25 +112.5 / +113.7, 30 +77.7 / +80.0, 35 +56.0 / +27.3 (1,000 iterations: 50 -112.4).
+  Maul 10, seed 1: every boss gains (Broodlord +351, Onyxia +114, Golemagg +116, Vaelastrasz +109, Magmadar +91, Chromaggus +35,
+  Ragnaros +42 ± 91), from SafeDPS (+25 to +67) with healing needed flat or lower. On the pre-re-rank gear (3d9be5f2's request)
+  Maul 10 was -218.5 ± 21.4, so the equipment-only re-rank (b7c5bcd2d, 4ad2f939d) moved the optimum. Balanced and Max threat
+  (Maul 20) gain nothing from 10 or 30 (-5.0 ± 4.7, -7.8 ± 5.2; -0.4, -2.5).
+  Repro: `tools/audit/tank_rotations/mk_bear.py max_survival B.json "c=pl[9]['action']['condition']; c['cmp']['rhs']['const']['val']='10'"`, then `abtest -iters 3000 -seed 1 A.json B.json`.
+- proposed fix: re-search Max survival's knobs on the new gear (maulRage 10 to 20 with Swipe's 80 and Frenzied Regeneration's 80
+  free), or set Maul's floor 40 -> 15 in the request and APL (10 and 15 tie within error).
+- needs: worker fix
+
 ### tank_rotations-20261206-1: Warrior Balanced's Heroic Strike at 40 Rage now loses to 30 on the re-ranked Phase 0 gear
 - severity: low
 - affects: warrior_protection_balanced (tools/tankbench/req and ui/tank_warrior's Balanced APL)
@@ -15,6 +31,7 @@
 - proposed fix: Heroic Strike's Rage floor 40 -> 30 in the Balanced APL and request (or a short rotopt hsRage search
   on the new set, 25 to 35).
 - needs: worker fix
+- pass 48: still open; d20ea619b keeps Heroic Strike at 40 and touches no warrior request; not re-tested.
 
 ### tank_rotations-20261104-11: Warrior Max survival's armor trinket held for the last 35 s wins only on Broodlord
 - severity: medium
@@ -53,6 +70,7 @@
 - pass 44: still open (user call); 001cdfc3c touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
 - pass 45: still open (user call); d7ac19d25 touches no warrior request, APL or code, warrior baseline bit-identical; not re-tested.
 - pass 46: still open (user call); 6069ef8be touches no tank request or APL (Warden BiS notes, Bloodmail set rows worn by no tank request), baseline bit-identical; not re-tested.
+- pass 48: still open (user call); d20ea619b touches only the bear requests' equipment; not re-tested.
 
 ### tank_rotations-20261104-3: Paladin's Templar's Bulwark timer was searched on a 10 s grid and misses an optimum at 13 s, which mostly fits Broodlord's script
 - severity: high (by the numbers; see the caveat)
@@ -91,6 +109,7 @@
 - pass 44: still open (user ruling); 001cdfc3c moves Max threat and Balanced to Seal of Righteousness and Max survival to Improved Seals, Bulwark line untouched at 10 s in all three; not re-tested.
 - pass 45: still open (user ruling); d7ac19d25 moves only Balanced (to Seal of Fury, per 20261205-2's ruling), Bulwark line untouched at 10 s in all three; not re-tested.
 - pass 46: still open (user ruling); 6069ef8be keeps 10 s at all three presets, baseline bit-identical; not re-tested.
+- pass 48: still open (user ruling); d20ea619b touches no paladin file; not re-tested.
 
 ## Resolved
 
