@@ -1,40 +1,25 @@
-# tank_mechanics pass 47 (2026-12-06, master d7ac19d25)
+# tank_mechanics pass 49
 
-Why due: master, 4 watched files changed since pass 46 (001cdfc3c). Result: quiet.
+- master d20ea619b (last pass 3d9be5f2b), client 1.60.1.71309 (no newer build), result: quiet.
+- Watched files changed: tools/tankbench/req/druid_bear_{balanced,max_survival,max_threat}.json only (b7c5bcd2d, 4ad2f939d: Feral tank gear re-rank and re-ranked rings). No ability, talent or engine file changed.
+- Blizzard: hotfixes thread t/2403040 still at its Dec 5 post (no new hotfix); Nov 4 dev notes unchanged. Dec 4 class tuning thread (t/2438971) has new posts since the last pass; its blue posts were not re-scanned this pass (last check 2026-12-07T00:57Z, blue posts 1 and 537).
 
-## Get current
+## Feral tank: effects the new gear brings
 
-| Source | Result |
-|---|---|
-| Client build | 1.60.1.71309 (unchanged) |
-| Hotfixes thread t/2403040 | 17 posts, last 2026-12-05T02:13Z: nothing new since pass 46 |
-| Class tuning t/2438971 | post 1 still edited 2026-12-04T21:11Z; blue posts still only 1 and 537 (1437 posts) |
-| update_ledger.md | unchanged since pass 46 |
+| Item / enchant | Client (tier 1) | Sim | Test | Verdict |
+|---|---|---|---|---|
+| Enraged Idol 272428 (Balanced) | 1291060: +10 tenths on Enrage effect 0 | sim/druid/items.go:115 | bear_rules_test.go:566 | right |
+| Idol of Brutality 23198 (Max survival) | 28855: -2 Rage Maul and Swipe | sim/druid/bear.go:240 | bear_rules_test.go:353, 380 | right |
+| Enchant Recovery 8721 (all three, on 19323) | heal on own attack dodged or parried | sim/common/leveling_enchants.go (already on warrior and Warden requests) | existing | right |
+| The Unstoppable Force 19323 | proc stuns only | not modelled (item_effects.go:4118) | n/a | right, inert on a boss |
+| Other new pieces (13404, 19491, 20059, 271948, 22749, 19325, 272408, 279253, 272105, 226804, 12966, 22740, 2246, 252484, 19587, 19514) | stats only | no item effect | n/a | no mechanic |
 
-## What changed for tanks (001cdfc3c..d7ac19d25)
-
-No tank engine or tank ability code changed.
-
-| Commit | Change | Mechanic it leans on | Verdict |
-|---|---|---|---|
-| f370c4102 | Paladin Balanced: Seal of Righteousness (20293) for Seal of Fury (20423), primarySeal Fury, request and APL agree | Seal of Fury hit 20418, Judgement of Fury 20414, RF and Improved Seals (verified pass 4, re-checked pass 45 against the Dec 7 notes) | right (tier 1); tankbench run below shows both scoring |
-| 9ae8506d7 | Bear Max threat: the Lacerate keep-up line goes (same spell and gate as the filler) | none, rotation only (tank_rotations-20261205-3) | no mechanic |
-| d3a6d1874 | Shadowmeld no longer counts as stealth for Ravage (prowl.go Stealthed, ravage.go) | Blizzard hotfix 2026-11-10 "Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce" (tier 1 notes) | right; cat only, no bear or tank reach (Ravage needs the back and stealth; no tank preset casts it) |
-
-## Checks run
-
-- `go test -tags=with_db ./sim/paladin/... ./sim/druid/...`: all pass.
-- `tankbench -actions tools/tankbench/req/paladin_protection_balanced.json` (3,000 iterations): runs clean.
-  Seal of Fury hit 20418 338.7 TPS (130 procs), Judgement of Fury 20414 293.9 TPS (25.8 casts), seal 20423 recast
-  6.5 a fight; TPS 1968, Balanced score 3402 ± 5, 0.0% deaths.
-- `tools/tankbench/req/druid_bear_max_threat.json` still parses; the line removed is the Lacerate keep-up only.
+## Tests
+- `go test -tags=with_db ./sim/druid/tank/ ./tools/tankscore/`: pass.
+- `./sim/shaman/warden/`: TestForeverWardenTank still fails (block 0.048, parry 0.048); open finding tank_mechanics-20261206-1, unchanged.
 
 ## Engine
+- No change to the attack table, threat, Rage, tank sheet or tank score files this pass.
 
-Untouched this window (attack.go, target, tank_sheet, tank_score, rage, threat, armor, raid_damage, health: no diff).
-Pass 46's engine verdicts stand.
-
-## Open findings
-
-Unchanged; 20261205-2 (Righteous Fury multiply vs add) remains open. It now also reaches Balanced's Seal of Fury
-threat, as it did Max survival's.
+## Open items
+- Re-scan the Dec 4 tuning thread's blue posts next pass.

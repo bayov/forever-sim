@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T12:49:55Z",
- "pass": 127,
+ "last_pass_at": "2026-12-07T07:05:00Z",
+ "pass": 131,
  "result": "findings",
- "note": "pass 127: master 6069ef8be. Shared 20k run: 68 ran. Mage re-rank (arcane +20, frostfire +13, fire +11, frost +6) matches the new mage metas but builds.json is stale for them; Enhancement x3 +2 to +3 vs builds.json (gear re-rank), 7 old metas still lag. Drift not rerun.",
+ "note": "pass 131: master d20ea619b. Shared 20k run; no sim/proto/mksettings change since 3d9be5f2b (gear re-rank requests only). Hunters now match published/verify; metas lag elsewhere (existing finding). Drift not rerun (no mksettings binary).",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T06:54:27Z",
+ "checked_at": "2026-12-07T07:13:44Z",
  "baseline": "a80418a23c"
 }

@@ -1,11 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T12:52:00Z",
- "pass": 48,
- "result": "findings",
+ "last_pass_at": "2026-12-07T06:57:54Z",
+ "pass": 50,
+ "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 48, master 6069ef8be. No sims (no tank request/gear/sim change). Standards 43 drops the gold line and infeasible: every tank list holds back picks, Max survival 5-15% (finding -20261206-1). -20261126-2 retired. Baseline unchanged from pass 47. tankbench needs -tags with_db."
+ "note": "Pass 50, master d20ea619b. 3000 iters seeds 1,2. Bear re-ranked (equipment only): -20/+183/+504, MT loss = Watchers signet ruling (paired 10k, -26). Bear now 2nd at MS, 5% over warrior at Bal. Only paladin left to re-search (-20261206-1). Baseline refreshed. Build: make sim/core/proto/api.pb.go, then go build -tags with_db ./tools/tankbench.",
+ "checked_at": "2026-12-07T07:13:44Z"
 }

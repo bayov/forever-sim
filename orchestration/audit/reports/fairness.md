@@ -1,38 +1,28 @@
-# Fairness pass 79 (2026-12-06, master 6069ef8be)
+# Fairness pass 82 (2026-12-07, master d20ea619b)
 
-Previous: pass 78 at fec6eefac (baseline sweep fec6eefac). Client 1.60.1.71309. Due: watched files changed (standards 42/43, sim/common item sets, mage and Enhancement requests, mage race rows).
+Previous: pass 81 at 3d9be5f2b (baseline sweep 3d9be5f2b). Client 1.60.1.71309. Due: 134 watched files changed (67 commits): the hunter, druid and Elemental gear re-rank round 1206 and its merges.
 
-## What changed (fec6eefac..6069ef8be, gated paths)
-- e7e43abb2 (standards 43, 42): one phased item pool, no acquisition budget (user ruling 2026-12-06); gold line, Exalted no-pick and owned exception retired. 7b1165f5b: the Watchers / Warden's / Tracker's signets are out of Phase 0 (user ruling).
-- 3289048df, 6df98de01: all four mages re-ranked on the new pool; requests, metas and race rows (Arcane and new Frost Horde copies). Fire and Frostfire have no faction pick, so no copy.
-- 68e86a240, 7b1165f5b: Enhancement set-combo search and ring re-rank (three of four requests; Imp GW not, gear-20261206-4).
-- 8bc8a137d: Bloodmail Regalia on Forever's set rows (AP at 2, bleed at 3, +5 resists at 4, 1.5% crit at 5). Only the four Enhancement requests wear a piece (the boots, one piece), so no report build moves. The hunter lists have not been searched with the new 5-piece; their re-rank under gear-20261206-3 covers it (the whole-set search).
+## What changed (3d9be5f2b..d20ea619b, gated paths)
+- Hunter: BM, MM, SV, LW lists re-ranked without the user's skipped items; faction copies, requests and race rows (a988fe6f7, 5512ee99b, 6590b13a9, aa8a7993f and the merges).
+- Druid: Balance legs re-ranked without Ironfeather Leggings (59c8c23bd); Balance and Feral Horde copies and race rows (b53e08b70, d511219cc).
+- Elemental: ranged Totem of Thunder 228176 (77b601fa1); belt and legs untouched.
+- No sim, proto, database, standards, preset or APL change.
 
 ## What I checked
-Full 5k race sweep (sweep.py, seed 1, every race) of all base requests on the shared 6069ef8be CLI; table.py against the fec6eefac baseline; phase0_check.py; paired 20k race checks for the four mages.
+5k race sweep (sweep.py) of the 15 changed base requests (hunter, druid, Elemental) on the shared d20ea619b CLI; the other 28 baseline lines carried over (no code or request change for them). table.py against the 3d9be5f2b baseline; phase0_check.py (80 flags); paired 20k race check for Lone Wolf; the druid round notes for the list-vs-request offset.
 
-- **Movement against the baseline, attributed:** Enhancement Level 60 +4.6, Mana Tide +1.9, Water Shield +2.5 (gear commits); Arcane +17.4, Fire +18.1, Frostfire +13.0, Frost +7.9 at best race (3289048df). Nothing else moved, Imp GW included (its request is unchanged). No leak.
-- **Published against current:** the gaps (Arcane +20.6, Enhancement +18.5, Frostfire +13.1, Fire +11.0, Frost +6.6, Feral -10.3, Subtlety -3.6) are stale `published.dps` / builds.json. results-20261206-1 and its 6069ef8be update cover them. Confirmed independently here.
-- **Best race against the report race (paired 20k, seeds 1 / 1000003):**
+- **Movement, attributed:** all to the re-rank round. LW +24.8, SV +24.0 (variants +24.8 / +26.6), Feral +19.2, Balance +19.1 (Wrath +20.4), BM +4.7, Elemental +2.2 (Mana Tide +3.7), MM -27.7 (variants about -27.5; the skipped helm and legs came off, as fairness-20261206-2 estimated). No leak.
+- **Published against current:** hunter metas current (within 0.3). Balance +19.8, Feral +8.9, Elemental +23.6 still on old published numbers, plus the rest of results-20261206-1. Confirmed independently, not duplicated.
+- **Best race against report race:** new: Lone Wolf High Order over Night Elf, 5k +3.4, paired 20k seeds 1 / 1000003 +3.0 / +2.9 (fairness-20261207-1). MM base: Orc best again (variants High Order +2.4 / +1.4). Balance base: Night Elf best; Wrath High Order +9.0. The rest unchanged (fairness-20261203-3, -20261205-1).
+- **Gear (standards 43):** hunter, Balance and Feral lists on the current sim, no skipped or excluded pick in any list, copy, request or race row. List dps over the request (5k sweep at the report race): Balance +19.1, MM +14.5, LW +12.8, BM +12.6, Elemental +11.4, Feral +10.7, SV +0.1. This is the documented standing offset from counting uses on 90 s (druid round notes, lines 157 and 215; standards 43), applied the same way to every list, so not a finding. Still wearing skipped items: Elemental (18405, 252486), Ret (252486), Destruction (22747).
+- **Buffs, debuffs, consumables, explosives:** no shared change; fairness-20261125-2 unchanged (no melee request in range).
 
-| Build | Report race | Best | Gap |
-|---|---|---|---|
-| Fire | Human 924.4 | Undead 934.7 (same set) | +10.35 (was +2.2) |
-| Frost | High Order 730.5 | Undead 734.0 (Horde row) | +3.5 |
-| Frostfire | Human 866.5 | Gnome 868.8 | +2.35 |
-| Arcane | Gnome 850.9 | Undead 852.8 (Horde row) | +1.9 |
-
-  These go under fairness-20261203-3 (Fire's part is now 1.1%, high), -20261205-1 and -20261124-2. Other specs unchanged: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arms +2.3, MM +1.1, LW +1.3.
-- **Gear (standards 43):** phase0_check.py has 259 flags. Only Enhancement and the mages are on the no-budget pool. The other DPS lists still have previously "infeasible" or over-gold items 5 to 15 above their picks, and 17 still pick the now-out signets. gear-20261206-3 has this (high); not duplicated. Ranking effect of the partial re-rank: Frostfire passes Elemental (868.7 vs 867.7, noise) and Arcane passes Balance (853.3 vs 837.5), while Elemental (Mindfang +13.4 open) and Balance (Hand of Edward the Odd +10.9) haven't had their re-rank. The places settle once every list is re-ranked.
-- **List dps against the report:** the re-ranked lists sit 8 to 15 above their report builds (Arcane 865.8 / 851.0, Fire 939.0 / 924.4, Frostfire 878.5 / 865.5, Frost 738.8 / 730.6, Enhancement 1067.4 / 1058.5). That is the ruled search scoring (180 s uses-off plus 90 s use value; passes/gear.md "The search's fight"), not a finding.
-- **Buffs, debuffs, consumables:** no shared change. The mage requests changed gear only.
-
-## Ranking (5k sweep, 6069ef8be, best race)
-Enhancement 1059.0, Feral 1034.7, BM 1025.6, Subtlety 1022.7, MM 1013.9 ... Fire 933.6 (17th), Frostfire 868.7 (22nd), Arcane 853.3 (24th), Frost 734.4 (27th), Smite 682.3. Top over bottom 1.55x. Full table: ref/fairness/table_baseline.md and orchestration/fairness_report.md §1.
+## Ranking (5k sweep, d20ea619b, best race)
+Feral 1053.9, Enhancement 1043.4, SF Swords 1035.5, BM 1028.0, Lone Wolf 1020.7, Subtlety 1020.0, MM 1017.9, Fury 2H 1012.3, Combat Swords 1011.8, Fury DW 1005.4, SF Daggers 994.9, Arms 994.0, Survival 971.2, Ret 960.6 ... Balance 856.6, Arcane 853.3, Frost 734.4, Smite 682.3. Top over bottom 1.54x. Full table: orchestration/fairness_report.md §1 and ref/fairness/table_baseline.md.
 
 ## Findings
-- New: none.
-- Updated: fairness-20261203-3 (Fire +10.35, Frost +3.5, Arcane +1.9, paired), -20261205-1 (Frostfire Gnome +2.35), -20261124-2 (Fire), -20261205-2 (Elemental / Shadow still waiting).
-- Confirmed for other auditors: results-20261206-1 (stale metas / builds.json), gear-20261206-3 (uneven no-budget re-rank, with its ranking effect above).
+- New: fairness-20261207-1 (low): Lone Wolf's best race is High Order, +2.9 over Night Elf.
+- Updated: fairness-20261206-2 (MM and Balance now honour the skips; Elemental, Ret, Destruction left), fairness-20261125-1 (base MM settled, variants near noise), fairness-20261118-1 (base Balance settled, Wrath +9.0).
+- Confirmed for other auditors: results-20261206-1 (stale published), gear-20261206-3 (hunter and druid part done).
 
-Baseline refreshed: sweep_baseline.log and table_baseline.md at 6069ef8be.
+Baseline refreshed: sweep_baseline.log (15 lines re-simmed, 28 carried) and table_baseline.md at d20ea619b.

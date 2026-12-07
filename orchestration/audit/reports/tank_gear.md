@@ -1,12 +1,15 @@
-# tank_gear pass 28 (master 6069ef8be)
+# tank_gear pass 30 (master d20ea619b)
 
-Changed since fec6eefac: orchestration/standards.md (43: item pool, no acquisition budget, picking; 42: 300g line gone); Warden bis.json notes (doubtful tags dropped, Five Thunders head/chest); no tank row in phase0_specs.json, no tankbench request and no tank gear set changed.
+Changed since 3d9be5f2: the bear (feral tank druid) lists, sets, requests and the Horde Balanced copy; one phase0_specs.json row (balance, not a tank row).
 
-| check | result |
-|---|---|
-| phase0_check.py tank rows | 27-ish noise flags (known, finding -4); paladin Balanced set differs from list (known, -1) |
-| Watchers rings 275975 / 275980 | worn by every tank set; pool excludes them since 2026-12-06 (new -2) |
-| requests wear sets | unchanged since last pass |
-| standards 43 vs pass doc | consistent: no gold line, any item fair |
+| preset | faction | list score | request == set | other-faction set |
+|---|---|---|---|---|
+| bear Balanced | Alliance | 4048.84 | yes | Horde copy: shoulders 20059 -> 20194, 271948 -> 272099, 22749 -> 22740; clean |
+| bear Max threat | Alliance | 5290.14 | yes | none; no Horde-tagged pick needs swapping |
+| bear Max survival | Horde | 2628.11 | yes | none; no Alliance-only pick |
 
-Not re-simmed: no list changed. Note: a stray /tg.txt was written by an early command (empty AUDIT_WORK); I could not delete it.
+- phase0_check.py: no flags on the bear rows (the list scores sit within noise of the bench).
+- Watchers rings (275975, 275980) are gone from all four bear sets and requests (finding -2 narrowed to the other classes).
+- No synthetic items (ids 99xxxx) in the bear requests.
+- Doubtful picks (settled, in per standards 42): Drudge Boots 21532 (all four), Highlander's / Defiler's shoulders 20059 / 20194 (Arathi Basin unconfirmed; Balanced and its Horde copy), Idol of the Ursine Twins 279251 (Max threat; formula has no known source).
+- Not checked this pass: paladin, Warden, warrior (unchanged since pass 29); findings -1, -3, -4 and -20261126-4 stay open.

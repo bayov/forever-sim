@@ -1,48 +1,49 @@
-# healer_rotations: pass 41, master 6069ef8be (2026-12-06)
+# healer_rotations pass 43 (master d20ea619b, 2026-12-07)
 
-Result: findings (new evidence on healer_rotations-20261124-1, no new finding). Due on the two
-Restoration shaman Phase 0 bis.json files.
+Result: **quiet**. Last audited 3d9be5f2b.
 
-## What changed since fec6eefac (watched and healer-reaching paths)
+## What changed
 
-- `ui/restoration_shaman/bis/level60_phase0_shaman_restoration{,_alliance}.bis.json` (dc90a47d2): the Five
-  Thunders head and chest lose `avail: doubtful` and a note clause (user ruling of 2026-11-20). Gear list text
-  only; no healbench request, APL or sim path reads it.
-- `tools/dps_report/req/mage__frost.json` (3289048df, Mage Phase 0 re-rank): 10 item slots swapped. This is
-  healbench's raid filler, so every raid-role row moved (healer_rotations-20261124-1, fifth time).
-- `sim/common/item_sets/item_sets_pve.go` (8bc8a137d): Bloodmail Regalia set rows; no healer wears it.
-- No healer APL, healbench request, `tools/healbench/main.go`, boss file or heal/mana engine change.
+Watched files: the Restoration druid and shaman Phase 0 gear re-rank (1478d1f80, 9b910ab67 and the
+`ui/restoration_{druid,shaman}` bis/shortlist/gear_sets files). The four resto healbench requests
+(`druid_restoration{,_raid}`, `shaman_restoration{,_raid}`) changed only their `equipment` (items and
+enchants: druid Arcanum of Focus head, Staff of Metanoia + Spellblasting, Thick Armor Kit for Mystic Rugged
+on chest; shaman five slots plus Enchant Cloak - Resistance). No APL line, `sim/**`, encounter file,
+`tools/healbench/main.go` or the raid filler changed.
 
-## Baseline (63 rows, 1,000 iterations, default seed, `-carry`, each boss at its own length)
+## Baseline
 
-35 tank-role rows byte-identical to the old ref. All 28 raid rows fell, mean -0.124 carry (range -0.058
-paladin Magmadar to -0.225 druid Golemagg). Confirmed by `-filler` = the fec6eefac mage__frost.json, which
-reproduces the old ref exactly on three sampled rows. `ref/healer_bench/summary.tsv` re-based on 6069ef8be.
+`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`. 35 of 63 rows byte-identical
+(all paladin and priest rows); the 28 resto druid and shaman rows moved, as the gear change explains.
 
-| Request | role | mean carry (was) |
-|---|---|---|
-| druid_restoration | tank | 1.311 (1.311) |
-| druid_restoration_raid | raid | 1.605 (1.739) |
-| paladin_holy | tank | 1.298 (1.298) |
-| paladin_holy_raid | raid | 1.570 (1.681) |
-| priest_discipline | tank | 1.341 (1.341) |
-| priest_holy | tank | 1.314 (1.314) |
-| priest_holy_raid | raid | 1.703 (1.824) |
-| shaman_restoration | tank | 1.300 (1.300) |
-| shaman_restoration_raid | raid | 1.586 (1.708) |
+| request | mean carry delta | largest | mana left at the end |
+|---|---|---|---|
+| druid_restoration (tank) | +0.014 | magmadar +0.034, chromaggus +0.021 | about -750 (less Intellect) |
+| druid_restoration_raid | -0.014 | magmadar -0.075, ragnaros -0.051, onyxia +0.036 | about -800 |
+| shaman_restoration (tank) | +0.023 | chromaggus +0.088 (mana 723 -> 1479, tank deaths 5.4% -> 0.6%) | about +850 |
+| shaman_restoration_raid | +0.001 | vaelastrasz +0.039, broodlord -0.028 | about +850 |
 
-Largest raid moves: druid Golemagg 3.053 -> 2.828, priest Golemagg 3.188 -> 2.982, druid Magmadar
-2.292 -> 2.104, shaman Magmadar 2.216 -> 2.035, paladin Golemagg 3.097 -> 2.918. Raid other deaths rose on
-Broodlord (shaman 2.4% -> 4.3%, paladin 2.6% -> 4.0%, druid 0.9% -> 3.6%) but stay under the 5% floor.
-Mana left barely moved (within 60 on every row).
+The druid raid drop looked large, so I A/B'd the old and new equipment (request at 3d9be5f2b vs master), 4,000 it,
+raid role, same seed:
+
+| boss | old | new | delta |
+|---|---|---|---|
+| onyxia | 1.125 | 1.145 | +0.020 |
+| broodlord | 1.049 | 1.044 | -0.005 |
+| chromaggus | 1.326 | 1.333 | +0.007 |
+| golemagg | 2.854 | 2.885 | +0.031 |
+| magmadar | 2.096 | 2.061 | -0.035 |
+| ragnaros | 1.483 | 1.474 | -0.009 |
+| vaelastrasz | 1.278 | 1.283 | +0.005 |
+
+Mean +0.002: the new list is even for the raid druid, and the 1,000-it Magmadar/Ragnaros drops were mostly noise.
+Gear picks (e.g. Thick Armor Kit over Mystic Rugged on a healer's chest) are `healer_gear`'s to judge.
+
+No healer runs out of mana before its fight ends at the boss files' lengths. Druid tank Vaelastrasz OOM moved from
+95 to 88 s, but the fight is 17 s.
 
 ## Rotation lines
 
-No rotation changed, so no line-by-line A/B was re-run; the line reviews and tried changes of passes 38-39
-stand. Open findings otherwise unchanged.
+No APL changed since pass 42, so I tried no new one-line changes. The open findings stand as filed.
 
-## Notes
-
-- A fresh checkout needs `protoc -I=./proto --go_out=./sim/core ./proto/*.proto` (protoc-gen-go in
-  `$(go env GOPATH)/bin`; setup.sh's install may not have landed, run `go install` by hand) before
-  `go build -tags=with_db ./tools/healbench`. The full baseline takes about 10.5 minutes.
+`ref/healer_bench/summary.tsv` was re-based on this run.

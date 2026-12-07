@@ -1,220 +1,220 @@
 {
-  "raid":  {
-    "parties":  [
+  "raid": {
+    "parties": [
       {
-        "players":  [
+        "players": [
           {
-            "race":  "RaceOrc",
-            "class":  "ClassHunter",
-            "equipment":  {
-              "items":  [
+            "race": "RaceOrc",
+            "class": "ClassHunter",
+            "equipment": {
+              "items": [
                 {
-                  "id":  226887,
-                  "enchant":  2543
+                  "id": 226887,
+                  "enchant": 1508
                 },
                 {
-                  "id":  15411,
-                  "enchant":  1249059
+                  "id": 22340,
+                  "enchant": 1249059
                 },
                 {
-                  "id":  272106
+                  "id": 272106
                 },
                 {
-                  "id":  18496,
-                  "enchant":  1219587
+                  "id": 13340,
+                  "enchant": 1219587
                 },
                 {
-                  "id":  252483,
-                  "enchant":  1891
+                  "id": 252483,
+                  "enchant": 1891
                 },
                 {
-                  "id":  226885,
-                  "enchant":  1248599
+                  "id": 226885,
+                  "enchant": 1248599
                 },
                 {
-                  "id":  15063,
-                  "enchant":  931
+                  "id": 18349,
+                  "enchant": 931
                 },
                 {
-                  "id":  272397
+                  "id": 272397
                 },
                 {
-                  "id":  15062,
-                  "enchant":  2543
+                  "id": 18736,
+                  "enchant": 2543
                 },
                 {
-                  "id":  13967,
-                  "enchant":  911
+                  "id": 13967,
+                  "enchant": 911
                 },
                 {
-                  "id":  272408
+                  "id": 19325
                 },
                 {
-                  "id":  260217
+                  "id": 272408
                 },
                 {
-                  "id":  10455
+                  "id": 13965
                 },
                 {
-                  "id":  13965
+                  "id": 10455
                 },
                 {
-                  "id":  279910,
-                  "enchant":  2646
+                  "id": 18538,
+                  "enchant": 2646
                 },
                 {},
                 {
-                  "id":  2099,
-                  "enchant":  664
+                  "id": 19107,
+                  "enchant": 664
                 }
               ]
             },
-            "consumes":  {
-              "flask":  "FlaskOfNaturalAggression",
-              "food":  "FoodFlankAuPoivre",
-              "agilityElixir":  "ElixirOfTheMongoose",
-              "manaRegenElixir":  "GreaterMagebloodElixir",
-              "strengthBuff":  "ElixirOfFerocity",
-              "attackPowerBuff":  "JujuMight",
-              "fillerExplosive":  "ExplosiveDenseDynamite",
-              "defaultPotion":  "MajorManaPotion",
-              "defaultConjured":  "ConjuredDemonicRune",
-              "zanzaBuff":  "GroundScorpokAssay",
-              "intellectElixir":  "ElixirOfGreaterIntellect"
+            "consumes": {
+              "flask": "FlaskOfNaturalAggression",
+              "food": "FoodFlankAuPoivre",
+              "agilityElixir": "ElixirOfTheMongoose",
+              "manaRegenElixir": "GreaterMagebloodElixir",
+              "strengthBuff": "ElixirOfFerocity",
+              "attackPowerBuff": "JujuMight",
+              "fillerExplosive": "ExplosiveDenseDynamite",
+              "defaultPotion": "MajorManaPotion",
+              "defaultConjured": "ConjuredDemonicRune",
+              "zanzaBuff": "GroundScorpokAssay",
+              "intellectElixir": "ElixirOfGreaterIntellect"
             },
-            "buffs":  {
-              "blessingOfKings":  true,
-              "blessingOfWisdom":  "TristateEffectImproved",
-              "blessingOfMight":  "TristateEffectImproved"
+            "buffs": {
+              "blessingOfKings": true,
+              "blessingOfWisdom": "TristateEffectImproved",
+              "blessingOfMight": "TristateEffectImproved"
             },
-            "talentsString":  "5021201505101251-00520503005",
-            "level":  60,
-            "profession1":  "Engineering",
-            "profession2":  "Alchemy",
-            "rotation":  {
-              "type":  "TypeAPL",
-              "prepullActions":  [
+            "talentsString": "5021201505101251-00520503005",
+            "level": 60,
+            "profession1": "Engineering",
+            "profession2": "Alchemy",
+            "rotation": {
+              "type": "TypeAPL",
+              "prepullActions": [
                 {
-                  "action":  {
-                    "move":  {
-                      "rangeFromTarget":  {
-                        "const":  {
-                          "val":  "12"
+                  "action": {
+                    "move": {
+                      "rangeFromTarget": {
+                        "const": {
+                          "val": "12"
                         }
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-6s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-6s"
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14322
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14322
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-3s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-3s"
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14325
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14325
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-1.5s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-1.5s"
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  3045
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 3045
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-0.1s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-0.1s"
                     }
                   }
                 }
               ],
-              "priorityList":  [
+              "priorityList": [
                 {
-                  "notes":  "Weave: Raptor Strike queued on the swing.",
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14266,
-                        "tag":  3
+                  "notes": "Weave: Raptor Strike queued on the swing.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14266,
+                        "tag": 3
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Weave: Mongoose Bite when a dodge opens it.",
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14271
+                  "notes": "Weave: Mongoose Bite when a dodge opens it.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14271
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Weave: Strider Kick, with the talent, for its run speed out.",
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1317257
+                  "notes": "Weave: Strider Kick, with the talent, for its run speed out.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1317257
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Weave: in melee, wait for the swing.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Weave: in melee, wait for the swing.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "inMeleeRange":  {}
+                            "inMeleeRange": {}
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpGt",
-                              "lhs":  {
-                                "math":  {
-                                  "op":  "OpSub",
-                                  "lhs":  {
-                                    "autoSwingTime":  {
-                                      "autoType":  "MainHand"
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "math": {
+                                  "op": "OpSub",
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "MainHand"
                                     }
                                   },
-                                  "rhs":  {
-                                    "autoTimeToNext":  {
-                                      "autoType":  "MainHand"
+                                  "rhs": {
+                                    "autoTimeToNext": {
+                                      "autoType": "MainHand"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0.5s"
+                              "rhs": {
+                                "const": {
+                                  "val": "0.5s"
                                 }
                               }
                             }
@@ -222,18 +222,18 @@
                         ]
                       }
                     },
-                    "wait":  {
-                      "duration":  {
-                        "math":  {
-                          "op":  "OpAdd",
-                          "lhs":  {
-                            "autoTimeToNext":  {
-                              "autoType":  "MainHand"
+                    "wait": {
+                      "duration": {
+                        "math": {
+                          "op": "OpAdd",
+                          "lhs": {
+                            "autoTimeToNext": {
+                              "autoType": "MainHand"
                             }
                           },
-                          "rhs":  {
-                            "const":  {
-                              "val":  "0.001s"
+                          "rhs": {
+                            "const": {
+                              "val": "0.001s"
                             }
                           }
                         }
@@ -242,35 +242,35 @@
                   }
                 },
                 {
-                  "notes":  "Weave: a moment after the swing.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Weave: a moment after the swing.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "inMeleeRange":  {}
+                            "inMeleeRange": {}
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpLt",
-                              "lhs":  {
-                                "math":  {
-                                  "op":  "OpSub",
-                                  "lhs":  {
-                                    "autoSwingTime":  {
-                                      "autoType":  "MainHand"
+                            "cmp": {
+                              "op": "OpLt",
+                              "lhs": {
+                                "math": {
+                                  "op": "OpSub",
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "MainHand"
                                     }
                                   },
-                                  "rhs":  {
-                                    "autoTimeToNext":  {
-                                      "autoType":  "MainHand"
+                                  "rhs": {
+                                    "autoTimeToNext": {
+                                      "autoType": "MainHand"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0.2s"
+                              "rhs": {
+                                "const": {
+                                  "val": "0.2s"
                                 }
                               }
                             }
@@ -278,26 +278,26 @@
                         ]
                       }
                     },
-                    "wait":  {
-                      "duration":  {
-                        "math":  {
-                          "op":  "OpSub",
-                          "lhs":  {
-                            "const":  {
-                              "val":  "0.2s"
+                    "wait": {
+                      "duration": {
+                        "math": {
+                          "op": "OpSub",
+                          "lhs": {
+                            "const": {
+                              "val": "0.2s"
                             }
                           },
-                          "rhs":  {
-                            "math":  {
-                              "op":  "OpSub",
-                              "lhs":  {
-                                "autoSwingTime":  {
-                                  "autoType":  "MainHand"
+                          "rhs": {
+                            "math": {
+                              "op": "OpSub",
+                              "lhs": {
+                                "autoSwingTime": {
+                                  "autoType": "MainHand"
                                 }
                               },
-                              "rhs":  {
-                                "autoTimeToNext":  {
-                                  "autoType":  "MainHand"
+                              "rhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
                                 }
                               }
                             }
@@ -308,101 +308,101 @@
                   }
                 },
                 {
-                  "notes":  "Weave: back out past the deadzone.",
-                  "action":  {
-                    "condition":  {
-                      "inMeleeRange":  {}
+                  "notes": "Weave: back out past the deadzone.",
+                  "action": {
+                    "condition": {
+                      "inMeleeRange": {}
                     },
-                    "move":  {
-                      "rangeFromTarget":  {
-                        "const":  {
-                          "val":  "12"
+                    "move": {
+                      "rangeFromTarget": {
+                        "const": {
+                          "val": "12"
                         }
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Aspect of the Hawk if it ever drops.",
-                  "action":  {
-                    "condition":  {
-                      "not":  {
-                        "val":  {
-                          "auraIsActive":  {
-                            "auraId":  {
-                              "spellId":  14322
+                  "notes": "Aspect of the Hawk if it ever drops.",
+                  "action": {
+                    "condition": {
+                      "not": {
+                        "val": {
+                          "auraIsActive": {
+                            "auraId": {
+                              "spellId": 14322
                             }
                           }
                         }
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14322
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14322
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Elune's Light with the on-use trinket, unless waiting would cost a use.",
-                  "action":  {
-                    "condition":  {
-                      "or":  {
-                        "vals":  [
+                  "notes": "Elune's Light with the on-use trinket, unless waiting would cost a use.",
+                  "action": {
+                    "condition": {
+                      "or": {
+                        "vals": [
                           {
-                            "auraIsActive":  {
-                              "auraId":  {
-                                "itemId":  10455
+                            "auraIsActive": {
+                              "auraId": {
+                                "itemId": 10455
                               }
                             }
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpEq",
-                              "lhs":  {
-                                "spellUsesRemaining":  {
-                                  "spellId":  {
-                                    "itemId":  10455
+                            "cmp": {
+                              "op": "OpEq",
+                              "lhs": {
+                                "spellUsesRemaining": {
+                                  "spellId": {
+                                    "itemId": 10455
                                   },
-                                  "minTimeLeft":  {
-                                    "const":  {
-                                      "val":  "15s"
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0"
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
                                 }
                               }
                             }
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpGt",
-                              "lhs":  {
-                                "spellUsesLostByDelay":  {
-                                  "spellId":  {
-                                    "spellId":  1259799
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "spellId": {
+                                    "spellId": 1259799
                                   },
-                                  "delay":  {
-                                    "spellTimeToReady":  {
-                                      "spellId":  {
-                                        "itemId":  10455
+                                  "delay": {
+                                    "spellTimeToReady": {
+                                      "spellId": {
+                                        "itemId": 10455
                                       }
                                     }
                                   },
-                                  "minTimeLeft":  {
-                                    "const":  {
-                                      "val":  "15s"
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0"
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
                                 }
                               }
                             }
@@ -410,73 +410,73 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1259799
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1259799
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Rapid Fire, Bestial Wrath, racials, trinkets and potions on cooldown.",
-                  "action":  {
-                    "autocastOtherCooldowns":  {}
+                  "notes": "Rapid Fire, Bestial Wrath, racials, trinkets and potions on cooldown.",
+                  "action": {
+                    "autocastOtherCooldowns": {}
                   }
                 },
                 {
-                  "notes":  "Hunter's Mark at the pull and again before it drops (every hunter keeps up its own; the raid's is off).",
-                  "action":  {
-                    "condition":  {
-                      "cmp":  {
-                        "op":  "OpLt",
-                        "lhs":  {
-                          "auraRemainingTime":  {
-                            "sourceUnit":  {
-                              "type":  "CurrentTarget"
+                  "notes": "Hunter's Mark at the pull and again before it drops (every hunter keeps up its own; the raid's is off).",
+                  "action": {
+                    "condition": {
+                      "cmp": {
+                        "op": "OpLt",
+                        "lhs": {
+                          "auraRemainingTime": {
+                            "sourceUnit": {
+                              "type": "CurrentTarget"
                             },
-                            "auraId":  {
-                              "spellId":  14325
+                            "auraId": {
+                              "spellId": 14325
                             }
                           }
                         },
-                        "rhs":  {
-                          "const":  {
-                            "val":  "3s"
+                        "rhs": {
+                          "const": {
+                            "val": "3s"
                           }
                         }
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14325
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14325
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Summon Hawk while fewer than 2 hawks are out, with the talent.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Summon Hawk while fewer than 2 hawks are out, with the talent.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "not":  {
-                              "val":  {
-                                "and":  {
-                                  "vals":  [
+                            "not": {
+                              "val": {
+                                "and": {
+                                  "vals": [
                                     {
-                                      "dotIsActive":  {
-                                        "spellId":  {
-                                          "spellId":  1293527,
-                                          "tag":  1
+                                      "dotIsActive": {
+                                        "spellId": {
+                                          "spellId": 1293527,
+                                          "tag": 1
                                         }
                                       }
                                     },
                                     {
-                                      "dotIsActive":  {
-                                        "spellId":  {
-                                          "spellId":  1293527,
-                                          "tag":  2
+                                      "dotIsActive": {
+                                        "spellId": {
+                                          "spellId": 1293527,
+                                          "tag": 2
                                         }
                                       }
                                     }
@@ -488,77 +488,77 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1293527
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1293527
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Arcane Shot on its cooldown.",
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  14287
+                  "notes": "Arcane Shot on its cooldown.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14287
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Aimed Shot on the cooldown it shares with Multi-Shot.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Aimed Shot on the cooldown it shares with Multi-Shot.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "or":  {
-                              "vals":  [
+                            "or": {
+                              "vals": [
                                 {
-                                  "not":  {
-                                    "val":  {
-                                      "and":  {
-                                        "vals":  [
+                                  "not": {
+                                    "val": {
+                                      "and": {
+                                        "vals": [
                                           {
-                                            "cmp":  {
-                                              "op":  "OpGe",
-                                              "lhs":  {
-                                                "math":  {
-                                                  "op":  "OpAdd",
-                                                  "lhs":  {
-                                                    "autoTimeToNext":  {
-                                                      "autoType":  "Ranged"
+                                            "cmp": {
+                                              "op": "OpGe",
+                                              "lhs": {
+                                                "math": {
+                                                  "op": "OpAdd",
+                                                  "lhs": {
+                                                    "autoTimeToNext": {
+                                                      "autoType": "Ranged"
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "1.2s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "1.2s"
                                                     }
                                                   }
                                                 }
                                               },
-                                              "rhs":  {
-                                                "math":  {
-                                                  "op":  "OpAdd",
-                                                  "lhs":  {
-                                                    "math":  {
-                                                      "op":  "OpAdd",
-                                                      "lhs":  {
-                                                        "math":  {
-                                                          "op":  "OpAdd",
-                                                          "lhs":  {
-                                                            "max":  {
-                                                              "vals":  [
+                                              "rhs": {
+                                                "math": {
+                                                  "op": "OpAdd",
+                                                  "lhs": {
+                                                    "math": {
+                                                      "op": "OpAdd",
+                                                      "lhs": {
+                                                        "math": {
+                                                          "op": "OpAdd",
+                                                          "lhs": {
+                                                            "max": {
+                                                              "vals": [
                                                                 {
-                                                                  "autoTimeToNext":  {
-                                                                    "autoType":  "MainHand"
+                                                                  "autoTimeToNext": {
+                                                                    "autoType": "MainHand"
                                                                   }
                                                                 },
                                                                 {
-                                                                  "moveTime":  {
-                                                                    "rangeFromTarget":  {
-                                                                      "const":  {
-                                                                        "val":  "4.99"
+                                                                  "moveTime": {
+                                                                    "rangeFromTarget": {
+                                                                      "const": {
+                                                                        "val": "4.99"
                                                                       }
                                                                     }
                                                                   }
@@ -566,27 +566,27 @@
                                                               ]
                                                             }
                                                           },
-                                                          "rhs":  {
-                                                            "const":  {
-                                                              "val":  "0.2s"
+                                                          "rhs": {
+                                                            "const": {
+                                                              "val": "0.2s"
                                                             }
                                                           }
                                                         }
                                                       },
-                                                      "rhs":  {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                      "rhs": {
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "0.7s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "0.7s"
                                                     }
                                                   }
                                                 }
@@ -594,37 +594,37 @@
                                             }
                                           },
                                           {
-                                            "cmp":  {
-                                              "op":  "OpGe",
-                                              "lhs":  {
-                                                "spellTimeToReady":  {
-                                                  "spellId":  {
-                                                    "spellId":  14287
+                                            "cmp": {
+                                              "op": "OpGe",
+                                              "lhs": {
+                                                "spellTimeToReady": {
+                                                  "spellId": {
+                                                    "spellId": 14287
                                                   }
                                                 }
                                               },
-                                              "rhs":  {
-                                                "math":  {
-                                                  "op":  "OpSub",
-                                                  "lhs":  {
-                                                    "math":  {
-                                                      "op":  "OpAdd",
-                                                      "lhs":  {
-                                                        "math":  {
-                                                          "op":  "OpAdd",
-                                                          "lhs":  {
-                                                            "max":  {
-                                                              "vals":  [
+                                              "rhs": {
+                                                "math": {
+                                                  "op": "OpSub",
+                                                  "lhs": {
+                                                    "math": {
+                                                      "op": "OpAdd",
+                                                      "lhs": {
+                                                        "math": {
+                                                          "op": "OpAdd",
+                                                          "lhs": {
+                                                            "max": {
+                                                              "vals": [
                                                                 {
-                                                                  "autoTimeToNext":  {
-                                                                    "autoType":  "MainHand"
+                                                                  "autoTimeToNext": {
+                                                                    "autoType": "MainHand"
                                                                   }
                                                                 },
                                                                 {
-                                                                  "moveTime":  {
-                                                                    "rangeFromTarget":  {
-                                                                      "const":  {
-                                                                        "val":  "4.99"
+                                                                  "moveTime": {
+                                                                    "rangeFromTarget": {
+                                                                      "const": {
+                                                                        "val": "4.99"
                                                                       }
                                                                     }
                                                                   }
@@ -632,27 +632,27 @@
                                                               ]
                                                             }
                                                           },
-                                                          "rhs":  {
-                                                            "const":  {
-                                                              "val":  "0.2s"
+                                                          "rhs": {
+                                                            "const": {
+                                                              "val": "0.2s"
                                                             }
                                                           }
                                                         }
                                                       },
-                                                      "rhs":  {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                      "rhs": {
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "0.5s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -660,37 +660,37 @@
                                             }
                                           },
                                           {
-                                            "cmp":  {
-                                              "op":  "OpGe",
-                                              "lhs":  {
-                                                "spellTimeToReady":  {
-                                                  "spellId":  {
-                                                    "spellId":  2643
+                                            "cmp": {
+                                              "op": "OpGe",
+                                              "lhs": {
+                                                "spellTimeToReady": {
+                                                  "spellId": {
+                                                    "spellId": 2643
                                                   }
                                                 }
                                               },
-                                              "rhs":  {
-                                                "math":  {
-                                                  "op":  "OpSub",
-                                                  "lhs":  {
-                                                    "math":  {
-                                                      "op":  "OpAdd",
-                                                      "lhs":  {
-                                                        "math":  {
-                                                          "op":  "OpAdd",
-                                                          "lhs":  {
-                                                            "max":  {
-                                                              "vals":  [
+                                              "rhs": {
+                                                "math": {
+                                                  "op": "OpSub",
+                                                  "lhs": {
+                                                    "math": {
+                                                      "op": "OpAdd",
+                                                      "lhs": {
+                                                        "math": {
+                                                          "op": "OpAdd",
+                                                          "lhs": {
+                                                            "max": {
+                                                              "vals": [
                                                                 {
-                                                                  "autoTimeToNext":  {
-                                                                    "autoType":  "MainHand"
+                                                                  "autoTimeToNext": {
+                                                                    "autoType": "MainHand"
                                                                   }
                                                                 },
                                                                 {
-                                                                  "moveTime":  {
-                                                                    "rangeFromTarget":  {
-                                                                      "const":  {
-                                                                        "val":  "4.99"
+                                                                  "moveTime": {
+                                                                    "rangeFromTarget": {
+                                                                      "const": {
+                                                                        "val": "4.99"
                                                                       }
                                                                     }
                                                                   }
@@ -698,27 +698,27 @@
                                                               ]
                                                             }
                                                           },
-                                                          "rhs":  {
-                                                            "const":  {
-                                                              "val":  "0.2s"
+                                                          "rhs": {
+                                                            "const": {
+                                                              "val": "0.2s"
                                                             }
                                                           }
                                                         }
                                                       },
-                                                      "rhs":  {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                      "rhs": {
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "0.5s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -731,32 +731,32 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpLe",
-                                    "lhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "spellCastTime":  {
-                                            "spellId":  {
-                                              "spellId":  20904
+                                  "cmp": {
+                                    "op": "OpLe",
+                                    "lhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "spellCastTime": {
+                                            "spellId": {
+                                              "spellId": 20904
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "moveTime":  {
-                                            "rangeFromTarget":  {
-                                              "const":  {
-                                                "val":  "4.99"
+                                        "rhs": {
+                                          "moveTime": {
+                                            "rangeFromTarget": {
+                                              "const": {
+                                                "val": "4.99"
                                               }
                                             }
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "autoTimeToNext":  {
-                                        "autoType":  "MainHand"
+                                    "rhs": {
+                                      "autoTimeToNext": {
+                                        "autoType": "MainHand"
                                       }
                                     }
                                   }
@@ -767,77 +767,77 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  20904
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20904
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Multi-Shot when Aimed Shot is not taken.",
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  2643
+                  "notes": "Multi-Shot when Aimed Shot is not taken.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2643
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Sniper Shot on cooldown, with the talent, while the mana lasts the fight.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Sniper Shot on cooldown, with the talent, while the mana lasts the fight.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "or":  {
-                              "vals":  [
+                            "or": {
+                              "vals": [
                                 {
-                                  "not":  {
-                                    "val":  {
-                                      "and":  {
-                                        "vals":  [
+                                  "not": {
+                                    "val": {
+                                      "and": {
+                                        "vals": [
                                           {
-                                            "cmp":  {
-                                              "op":  "OpGe",
-                                              "lhs":  {
-                                                "math":  {
-                                                  "op":  "OpAdd",
-                                                  "lhs":  {
-                                                    "autoTimeToNext":  {
-                                                      "autoType":  "Ranged"
+                                            "cmp": {
+                                              "op": "OpGe",
+                                              "lhs": {
+                                                "math": {
+                                                  "op": "OpAdd",
+                                                  "lhs": {
+                                                    "autoTimeToNext": {
+                                                      "autoType": "Ranged"
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "1.2s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "1.2s"
                                                     }
                                                   }
                                                 }
                                               },
-                                              "rhs":  {
-                                                "math":  {
-                                                  "op":  "OpAdd",
-                                                  "lhs":  {
-                                                    "math":  {
-                                                      "op":  "OpAdd",
-                                                      "lhs":  {
-                                                        "math":  {
-                                                          "op":  "OpAdd",
-                                                          "lhs":  {
-                                                            "max":  {
-                                                              "vals":  [
+                                              "rhs": {
+                                                "math": {
+                                                  "op": "OpAdd",
+                                                  "lhs": {
+                                                    "math": {
+                                                      "op": "OpAdd",
+                                                      "lhs": {
+                                                        "math": {
+                                                          "op": "OpAdd",
+                                                          "lhs": {
+                                                            "max": {
+                                                              "vals": [
                                                                 {
-                                                                  "autoTimeToNext":  {
-                                                                    "autoType":  "MainHand"
+                                                                  "autoTimeToNext": {
+                                                                    "autoType": "MainHand"
                                                                   }
                                                                 },
                                                                 {
-                                                                  "moveTime":  {
-                                                                    "rangeFromTarget":  {
-                                                                      "const":  {
-                                                                        "val":  "4.99"
+                                                                  "moveTime": {
+                                                                    "rangeFromTarget": {
+                                                                      "const": {
+                                                                        "val": "4.99"
                                                                       }
                                                                     }
                                                                   }
@@ -845,27 +845,27 @@
                                                               ]
                                                             }
                                                           },
-                                                          "rhs":  {
-                                                            "const":  {
-                                                              "val":  "0.2s"
+                                                          "rhs": {
+                                                            "const": {
+                                                              "val": "0.2s"
                                                             }
                                                           }
                                                         }
                                                       },
-                                                      "rhs":  {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                      "rhs": {
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "0.7s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "0.7s"
                                                     }
                                                   }
                                                 }
@@ -873,37 +873,37 @@
                                             }
                                           },
                                           {
-                                            "cmp":  {
-                                              "op":  "OpGe",
-                                              "lhs":  {
-                                                "spellTimeToReady":  {
-                                                  "spellId":  {
-                                                    "spellId":  14287
+                                            "cmp": {
+                                              "op": "OpGe",
+                                              "lhs": {
+                                                "spellTimeToReady": {
+                                                  "spellId": {
+                                                    "spellId": 14287
                                                   }
                                                 }
                                               },
-                                              "rhs":  {
-                                                "math":  {
-                                                  "op":  "OpSub",
-                                                  "lhs":  {
-                                                    "math":  {
-                                                      "op":  "OpAdd",
-                                                      "lhs":  {
-                                                        "math":  {
-                                                          "op":  "OpAdd",
-                                                          "lhs":  {
-                                                            "max":  {
-                                                              "vals":  [
+                                              "rhs": {
+                                                "math": {
+                                                  "op": "OpSub",
+                                                  "lhs": {
+                                                    "math": {
+                                                      "op": "OpAdd",
+                                                      "lhs": {
+                                                        "math": {
+                                                          "op": "OpAdd",
+                                                          "lhs": {
+                                                            "max": {
+                                                              "vals": [
                                                                 {
-                                                                  "autoTimeToNext":  {
-                                                                    "autoType":  "MainHand"
+                                                                  "autoTimeToNext": {
+                                                                    "autoType": "MainHand"
                                                                   }
                                                                 },
                                                                 {
-                                                                  "moveTime":  {
-                                                                    "rangeFromTarget":  {
-                                                                      "const":  {
-                                                                        "val":  "4.99"
+                                                                  "moveTime": {
+                                                                    "rangeFromTarget": {
+                                                                      "const": {
+                                                                        "val": "4.99"
                                                                       }
                                                                     }
                                                                   }
@@ -911,27 +911,27 @@
                                                               ]
                                                             }
                                                           },
-                                                          "rhs":  {
-                                                            "const":  {
-                                                              "val":  "0.2s"
+                                                          "rhs": {
+                                                            "const": {
+                                                              "val": "0.2s"
                                                             }
                                                           }
                                                         }
                                                       },
-                                                      "rhs":  {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                      "rhs": {
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "0.5s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -939,37 +939,37 @@
                                             }
                                           },
                                           {
-                                            "cmp":  {
-                                              "op":  "OpGe",
-                                              "lhs":  {
-                                                "spellTimeToReady":  {
-                                                  "spellId":  {
-                                                    "spellId":  2643
+                                            "cmp": {
+                                              "op": "OpGe",
+                                              "lhs": {
+                                                "spellTimeToReady": {
+                                                  "spellId": {
+                                                    "spellId": 2643
                                                   }
                                                 }
                                               },
-                                              "rhs":  {
-                                                "math":  {
-                                                  "op":  "OpSub",
-                                                  "lhs":  {
-                                                    "math":  {
-                                                      "op":  "OpAdd",
-                                                      "lhs":  {
-                                                        "math":  {
-                                                          "op":  "OpAdd",
-                                                          "lhs":  {
-                                                            "max":  {
-                                                              "vals":  [
+                                              "rhs": {
+                                                "math": {
+                                                  "op": "OpSub",
+                                                  "lhs": {
+                                                    "math": {
+                                                      "op": "OpAdd",
+                                                      "lhs": {
+                                                        "math": {
+                                                          "op": "OpAdd",
+                                                          "lhs": {
+                                                            "max": {
+                                                              "vals": [
                                                                 {
-                                                                  "autoTimeToNext":  {
-                                                                    "autoType":  "MainHand"
+                                                                  "autoTimeToNext": {
+                                                                    "autoType": "MainHand"
                                                                   }
                                                                 },
                                                                 {
-                                                                  "moveTime":  {
-                                                                    "rangeFromTarget":  {
-                                                                      "const":  {
-                                                                        "val":  "4.99"
+                                                                  "moveTime": {
+                                                                    "rangeFromTarget": {
+                                                                      "const": {
+                                                                        "val": "4.99"
                                                                       }
                                                                     }
                                                                   }
@@ -977,27 +977,27 @@
                                                               ]
                                                             }
                                                           },
-                                                          "rhs":  {
-                                                            "const":  {
-                                                              "val":  "0.2s"
+                                                          "rhs": {
+                                                            "const": {
+                                                              "val": "0.2s"
                                                             }
                                                           }
                                                         }
                                                       },
-                                                      "rhs":  {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                      "rhs": {
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
                                                   },
-                                                  "rhs":  {
-                                                    "const":  {
-                                                      "val":  "0.5s"
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "0.5s"
                                                     }
                                                   }
                                                 }
@@ -1010,32 +1010,32 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpLe",
-                                    "lhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "spellCastTime":  {
-                                            "spellId":  {
-                                              "spellId":  1310786
+                                  "cmp": {
+                                    "op": "OpLe",
+                                    "lhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "spellCastTime": {
+                                            "spellId": {
+                                              "spellId": 1310786
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "moveTime":  {
-                                            "rangeFromTarget":  {
-                                              "const":  {
-                                                "val":  "4.99"
+                                        "rhs": {
+                                          "moveTime": {
+                                            "rangeFromTarget": {
+                                              "const": {
+                                                "val": "4.99"
                                               }
                                             }
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "autoTimeToNext":  {
-                                        "autoType":  "MainHand"
+                                    "rhs": {
+                                      "autoTimeToNext": {
+                                        "autoType": "MainHand"
                                       }
                                     }
                                   }
@@ -1046,25 +1046,25 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1310786
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1310786
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Serpent Sting when it is down.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Serpent Sting when it is down.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "not":  {
-                              "val":  {
-                                "dotIsActive":  {
-                                  "spellId":  {
-                                    "spellId":  13555
+                            "not": {
+                              "val": {
+                                "dotIsActive": {
+                                  "spellId": {
+                                    "spellId": 13555
                                   }
                                 }
                               }
@@ -1073,32 +1073,32 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  13555
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 13555
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Weave: a reaction after the Auto Shot.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Weave: a reaction after the Auto Shot.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLe",
-                              "lhs":  {
-                                "autoTimeToNext":  {
-                                  "autoType":  "MainHand"
+                            "cmp": {
+                              "op": "OpLe",
+                              "lhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
                                 }
                               },
-                              "rhs":  {
-                                "moveTime":  {
-                                  "rangeFromTarget":  {
-                                    "const":  {
-                                      "val":  "4.99"
+                              "rhs": {
+                                "moveTime": {
+                                  "rangeFromTarget": {
+                                    "const": {
+                                      "val": "4.99"
                                     }
                                   }
                                 }
@@ -1106,48 +1106,48 @@
                             }
                           },
                           {
-                            "and":  {
-                              "vals":  [
+                            "and": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "autoTimeToNext":  {
-                                            "autoType":  "Ranged"
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "autoTimeToNext": {
+                                            "autoType": "Ranged"
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "1.2s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "1.2s"
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1155,27 +1155,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.7s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.7s"
                                           }
                                         }
                                       }
@@ -1183,37 +1183,37 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "spellTimeToReady":  {
-                                        "spellId":  {
-                                          "spellId":  14287
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 14287
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1221,27 +1221,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1249,37 +1249,37 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "spellTimeToReady":  {
-                                        "spellId":  {
-                                          "spellId":  2643
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 2643
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1287,27 +1287,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1318,26 +1318,26 @@
                             }
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpLt",
-                              "lhs":  {
-                                "math":  {
-                                  "op":  "OpSub",
-                                  "lhs":  {
-                                    "autoSwingTime":  {
-                                      "autoType":  "Ranged"
+                            "cmp": {
+                              "op": "OpLt",
+                              "lhs": {
+                                "math": {
+                                  "op": "OpSub",
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "Ranged"
                                     }
                                   },
-                                  "rhs":  {
-                                    "autoTimeToNext":  {
-                                      "autoType":  "Ranged"
+                                  "rhs": {
+                                    "autoTimeToNext": {
+                                      "autoType": "Ranged"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0.2s"
+                              "rhs": {
+                                "const": {
+                                  "val": "0.2s"
                                 }
                               }
                             }
@@ -1345,26 +1345,26 @@
                         ]
                       }
                     },
-                    "wait":  {
-                      "duration":  {
-                        "math":  {
-                          "op":  "OpSub",
-                          "lhs":  {
-                            "const":  {
-                              "val":  "0.2s"
+                    "wait": {
+                      "duration": {
+                        "math": {
+                          "op": "OpSub",
+                          "lhs": {
+                            "const": {
+                              "val": "0.2s"
                             }
                           },
-                          "rhs":  {
-                            "math":  {
-                              "op":  "OpSub",
-                              "lhs":  {
-                                "autoSwingTime":  {
-                                  "autoType":  "Ranged"
+                          "rhs": {
+                            "math": {
+                              "op": "OpSub",
+                              "lhs": {
+                                "autoSwingTime": {
+                                  "autoType": "Ranged"
                                 }
                               },
-                              "rhs":  {
-                                "autoTimeToNext":  {
-                                  "autoType":  "Ranged"
+                              "rhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "Ranged"
                                 }
                               }
                             }
@@ -1375,24 +1375,24 @@
                   }
                 },
                 {
-                  "notes":  "Weave: walk in for the swing.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Weave: walk in for the swing.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLe",
-                              "lhs":  {
-                                "autoTimeToNext":  {
-                                  "autoType":  "MainHand"
+                            "cmp": {
+                              "op": "OpLe",
+                              "lhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
                                 }
                               },
-                              "rhs":  {
-                                "moveTime":  {
-                                  "rangeFromTarget":  {
-                                    "const":  {
-                                      "val":  "4.99"
+                              "rhs": {
+                                "moveTime": {
+                                  "rangeFromTarget": {
+                                    "const": {
+                                      "val": "4.99"
                                     }
                                   }
                                 }
@@ -1400,48 +1400,48 @@
                             }
                           },
                           {
-                            "and":  {
-                              "vals":  [
+                            "and": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "autoTimeToNext":  {
-                                            "autoType":  "Ranged"
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "autoTimeToNext": {
+                                            "autoType": "Ranged"
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "1.2s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "1.2s"
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1449,27 +1449,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.7s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.7s"
                                           }
                                         }
                                       }
@@ -1477,37 +1477,37 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "spellTimeToReady":  {
-                                        "spellId":  {
-                                          "spellId":  14287
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 14287
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1515,27 +1515,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1543,37 +1543,37 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "spellTimeToReady":  {
-                                        "spellId":  {
-                                          "spellId":  2643
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 2643
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1581,27 +1581,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1614,36 +1614,36 @@
                         ]
                       }
                     },
-                    "move":  {
-                      "rangeFromTarget":  {
-                        "const":  {
-                          "val":  "4.99"
+                    "move": {
+                      "rangeFromTarget": {
+                        "const": {
+                          "val": "4.99"
                         }
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Weave: wait for the walk in.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Weave: wait for the walk in.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "not":  {
-                              "val":  {
-                                "cmp":  {
-                                  "op":  "OpLe",
-                                  "lhs":  {
-                                    "autoTimeToNext":  {
-                                      "autoType":  "MainHand"
+                            "not": {
+                              "val": {
+                                "cmp": {
+                                  "op": "OpLe",
+                                  "lhs": {
+                                    "autoTimeToNext": {
+                                      "autoType": "MainHand"
                                     }
                                   },
-                                  "rhs":  {
-                                    "moveTime":  {
-                                      "rangeFromTarget":  {
-                                        "const":  {
-                                          "val":  "4.99"
+                                  "rhs": {
+                                    "moveTime": {
+                                      "rangeFromTarget": {
+                                        "const": {
+                                          "val": "4.99"
                                         }
                                       }
                                     }
@@ -1653,48 +1653,48 @@
                             }
                           },
                           {
-                            "and":  {
-                              "vals":  [
+                            "and": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "autoTimeToNext":  {
-                                            "autoType":  "Ranged"
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "autoTimeToNext": {
+                                            "autoType": "Ranged"
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "1.2s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "1.2s"
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpAdd",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpAdd",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1702,27 +1702,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.7s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.7s"
                                           }
                                         }
                                       }
@@ -1730,37 +1730,37 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "spellTimeToReady":  {
-                                        "spellId":  {
-                                          "spellId":  14287
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 14287
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1768,27 +1768,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1796,37 +1796,37 @@
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "spellTimeToReady":  {
-                                        "spellId":  {
-                                          "spellId":  2643
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 2643
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "math":  {
-                                            "op":  "OpAdd",
-                                            "lhs":  {
-                                              "math":  {
-                                                "op":  "OpAdd",
-                                                "lhs":  {
-                                                  "max":  {
-                                                    "vals":  [
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "math": {
+                                            "op": "OpAdd",
+                                            "lhs": {
+                                              "math": {
+                                                "op": "OpAdd",
+                                                "lhs": {
+                                                  "max": {
+                                                    "vals": [
                                                       {
-                                                        "autoTimeToNext":  {
-                                                          "autoType":  "MainHand"
+                                                        "autoTimeToNext": {
+                                                          "autoType": "MainHand"
                                                         }
                                                       },
                                                       {
-                                                        "moveTime":  {
-                                                          "rangeFromTarget":  {
-                                                            "const":  {
-                                                              "val":  "4.99"
+                                                        "moveTime": {
+                                                          "rangeFromTarget": {
+                                                            "const": {
+                                                              "val": "4.99"
                                                             }
                                                           }
                                                         }
@@ -1834,27 +1834,27 @@
                                                     ]
                                                   }
                                                 },
-                                                "rhs":  {
-                                                  "const":  {
-                                                    "val":  "0.2s"
+                                                "rhs": {
+                                                  "const": {
+                                                    "val": "0.2s"
                                                   }
                                                 }
                                               }
                                             },
-                                            "rhs":  {
-                                              "moveTime":  {
-                                                "rangeFromTarget":  {
-                                                  "const":  {
-                                                    "val":  "4.99"
+                                            "rhs": {
+                                              "moveTime": {
+                                                "rangeFromTarget": {
+                                                  "const": {
+                                                    "val": "4.99"
                                                   }
                                                 }
                                               }
                                             }
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -1867,23 +1867,23 @@
                         ]
                       }
                     },
-                    "wait":  {
-                      "duration":  {
-                        "min":  {
-                          "vals":  [
+                    "wait": {
+                      "duration": {
+                        "min": {
+                          "vals": [
                             {
-                              "math":  {
-                                "op":  "OpSub",
-                                "lhs":  {
-                                  "autoTimeToNext":  {
-                                    "autoType":  "MainHand"
+                              "math": {
+                                "op": "OpSub",
+                                "lhs": {
+                                  "autoTimeToNext": {
+                                    "autoType": "MainHand"
                                   }
                                 },
-                                "rhs":  {
-                                  "moveTime":  {
-                                    "rangeFromTarget":  {
-                                      "const":  {
-                                        "val":  "4.99"
+                                "rhs": {
+                                  "moveTime": {
+                                    "rangeFromTarget": {
+                                      "const": {
+                                        "val": "4.99"
                                       }
                                     }
                                   }
@@ -1891,14 +1891,14 @@
                               }
                             },
                             {
-                              "max":  {
-                                "vals":  [
+                              "max": {
+                                "vals": [
                                   {
-                                    "gcdTimeToReady":  {}
+                                    "gcdTimeToReady": {}
                                   },
                                   {
-                                    "const":  {
-                                      "val":  "0.05s"
+                                    "const": {
+                                      "val": "0.05s"
                                     }
                                   }
                                 ]
@@ -1912,73 +1912,73 @@
                 }
               ]
             },
-            "reactionTimeMs":  200,
-            "channelClipDelayMs":  50,
-            "distanceFromTarget":  12,
-            "hunter":  {
-              "options":  {
-                "ammo":  "SwiftfeatherArrow",
-                "quiverBonus":  "Speed15",
-                "petType":  "Cat",
-                "petUptime":  1,
-                "cobraReflexes":  true
+            "reactionTimeMs": 200,
+            "channelClipDelayMs": 50,
+            "distanceFromTarget": 12,
+            "hunter": {
+              "options": {
+                "ammo": "SwiftfeatherArrow",
+                "quiverBonus": "Speed15",
+                "petType": "Cat",
+                "petUptime": 1,
+                "cobraReflexes": true
               }
             }
           }
         ],
-        "buffs":  {}
+        "buffs": {}
       }
     ],
-    "buffs":  {
-      "giftOfTheWild":  "TristateEffectImproved",
-      "powerWordFortitude":  "TristateEffectImproved",
-      "bloodPact":  "TristateEffectImproved",
-      "graceOfAirTotem":  "TristateEffectRegular",
-      "arcaneBrilliance":  true,
-      "divineSpirit":  true,
-      "battleShout":  "TristateEffectImproved",
-      "trueshotAura":  true,
-      "leaderOfThePack":  true,
-      "moonkinAura":  true,
-      "manaSpringTotem":  "TristateEffectRegular",
-      "shadowProtection":  true,
-      "frostResistanceAura":  true,
-      "fireResistanceAura":  true,
-      "thorns":  "TristateEffectImproved",
-      "devotionAura":  "TristateEffectImproved",
-      "retributionAura":  "TristateEffectImproved"
+    "buffs": {
+      "giftOfTheWild": "TristateEffectImproved",
+      "powerWordFortitude": "TristateEffectImproved",
+      "bloodPact": "TristateEffectImproved",
+      "graceOfAirTotem": "TristateEffectRegular",
+      "arcaneBrilliance": true,
+      "divineSpirit": true,
+      "battleShout": "TristateEffectImproved",
+      "trueshotAura": true,
+      "leaderOfThePack": true,
+      "moonkinAura": true,
+      "manaSpringTotem": "TristateEffectRegular",
+      "shadowProtection": true,
+      "frostResistanceAura": true,
+      "fireResistanceAura": true,
+      "thorns": "TristateEffectImproved",
+      "devotionAura": "TristateEffectImproved",
+      "retributionAura": "TristateEffectImproved"
     },
-    "debuffs":  {
-      "judgementOfWisdom":  true,
-      "judgementOfLight":  true,
-      "judgementOfTheCrusader":  "TristateEffectImproved",
-      "faerieFire":  true,
-      "curseOfElements":  true,
-      "sunderRamp":  {
-        "pullSunders":  1,
-        "tank":  true
+    "debuffs": {
+      "judgementOfWisdom": true,
+      "judgementOfLight": true,
+      "judgementOfTheCrusader": "TristateEffectImproved",
+      "faerieFire": true,
+      "curseOfElements": true,
+      "sunderRamp": {
+        "pullSunders": 1,
+        "tank": true
       },
-      "curseOfWeakness":  "TristateEffectImproved",
-      "curseOfRecklessness":  true,
-      "demoralizingRoar":  "TristateEffectImproved",
-      "demoralizingShout":  "TristateEffectImproved",
-      "thunderClap":  "TristateEffectImproved",
-      "insectSwarm":  true,
-      "scorpidSting":  true
+      "curseOfWeakness": "TristateEffectImproved",
+      "curseOfRecklessness": true,
+      "demoralizingRoar": "TristateEffectImproved",
+      "demoralizingShout": "TristateEffectImproved",
+      "thunderClap": "TristateEffectImproved",
+      "insectSwarm": true,
+      "scorpidSting": true
     }
   },
-  "encounter":  {
-    "duration":  180,
-    "durationVariation":  20,
-    "executeProportion20":  0.2,
-    "executeProportion25":  0.25,
-    "executeProportion35":  0.35,
-    "targets":  [
+  "encounter": {
+    "duration": 180,
+    "durationVariation": 20,
+    "executeProportion20": 0.2,
+    "executeProportion25": 0.25,
+    "executeProportion35": 0.35,
+    "targets": [
       {
-        "id":  213336,
-        "name":  "Level 60",
-        "level":  63,
-        "stats":  [
+        "id": 213336,
+        "name": "Level 60",
+        "level": 63,
+        "stats": [
           0,
           0,
           0,
@@ -2024,18 +2024,18 @@
           0,
           0
         ],
-        "minBaseDamage":  3000,
-        "damageSpread":  0.3333,
-        "swingSpeed":  2,
-        "parryHaste":  true
+        "minBaseDamage": 3000,
+        "damageSpread": 0.3333,
+        "swingSpeed": 2,
+        "parryHaste": true
       }
     ],
-    "raidDamageHitsPerMinute":  2,
-    "raidDamagePerHit":  1500,
-    "naturalFlaskZone":  true
+    "raidDamageHitsPerMinute": 2,
+    "raidDamagePerHit": 1500,
+    "naturalFlaskZone": true
   },
-  "simOptions":  {
-    "iterations":  1000,
-    "randomSeed":  "1"
+  "simOptions": {
+    "iterations": 1000,
+    "randomSeed": "1"
   }
 }

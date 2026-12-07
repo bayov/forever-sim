@@ -77,7 +77,7 @@ The request sits 8 to 15 under its list, as before (the list counts uses on 90 s
   updated, `published` left for the parent's re-sim. All four have Engineering and Tailoring, so the Rugged Mantle
   of the Timbermaw is wearable.
 - Arcane Horde copy: `RACE=RaceTroll RANK_ONLY=1 SLOTS=finger,mainhand,offhand` takes Ironbark Staff 20220 (Defilers
-  Exalted, the Horde twin) and Eye of Orgrimmar for Songstone of Ironforge, list 877.29 at Troll.
+  Exalted, the Horde twin) and Eye of Orgrimmar for Songstone of Ironforge, list 856.32 at Troll (877.29 before 3fd14b2, which counted Therazane's Touch next to the staff; same picks, same gear set).
   `level60_phase0_mage_arcane_horde.gear.json` rewritten.
 - Frost Horde copy (new): `RACE=RaceTroll RANK_ONLY=1 SLOTS=mainhand,offhand` takes Mindfang 20214 (Defilers Exalted)
   + Therazane's Touch for Sageclaw, list 733.2 at Troll. `level60_phase0_mage_frost_horde.gear.json`, and race rows

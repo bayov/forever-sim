@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T12:53:15Z",
- "pass": 98,
+ "last_pass_at": "2026-12-07T01:20:00Z",
+ "pass": 101,
  "result": "findings",
- "note": "Pass 98: master 6069ef8b. New gear-20261206-3 (lists not re-ranked on no-budget pool; Watchers signets out), -4 (imp-gw request old set).",
- "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T06:54:27Z"
+ "note": "Pass 101: master d20ea619b. Hunter x4, Balance x2, Feral x2 re-ranked; flags 146->80.",
+ "client_build": "1.60.1.71309",
+ "checked_at": "2026-12-07T07:13:44Z"
 }

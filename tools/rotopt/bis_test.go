@@ -163,6 +163,28 @@ func TestDisjointChanges(t *testing.T) {
 	}
 }
 
+// A two hander that replaces a one hander with an empty off hand changes the off hand too, so
+// an off hand challenger can't go in next to it (the hunter lists of 2026-12-07 got a two
+// hander and an off hand together, and scored the off hand's stats).
+func TestDisjointChangesTwoHander(t *testing.T) {
+	mh, oh := int(proto.ItemSlot_ItemSlotMainHand), int(proto.ItemSlot_ItemSlotOffHand)
+	const oneHander, twoHander, offHand = 900001, 900002, 900003
+	twoHandItems[twoHander] = true
+	defer delete(twoHandItems, twoHander)
+	best := make([]*proto.ItemSpec, len(gearSlotNames))
+	best[mh] = &proto.ItemSpec{Id: oneHander}
+	withOff := slices.Clone(best)
+	withOff[oh] = &proto.ItemSpec{Id: offHand}
+	withTwo := slices.Clone(best)
+	withTwo[mh] = &proto.ItemSpec{Id: twoHander}
+	if got := gearChanges(best, withTwo); !slices.Equal(got, []int{mh, oh}) {
+		t.Errorf("gearChanges of the two hander = %v, want [%d %d]", got, mh, oh)
+	}
+	if got := disjointChanges(best, [][]*proto.ItemSpec{withOff, withTwo}); !slices.Equal(got, []int{0}) {
+		t.Errorf("disjointChanges = %v, want [0]", got)
+	}
+}
+
 // A conditional rank is the item's place among the list's other entries by its loss with the
 // condition met. It doesn't say BiS: a -gear-no-pick item can sit above the picks.
 func TestBisRank(t *testing.T) {
@@ -473,5 +495,29 @@ func TestNoPick(t *testing.T) {
 	}
 	if top := firstPickable(ranked[:1]); top != nil {
 		t.Errorf("firstPickable with only a no pick item = %v, want nil", top.option.name)
+	}
+}
+
+// A -gear-pin item stays on its slot. The other items of that slot are ranked but never picked,
+// the starting set wears the pin in place of what the slot held (with its enchant), and a slot
+// without a pin is left alone.
+func TestPinGear(t *testing.T) {
+	pool := [][]gearOption{
+		{{spec: &proto.ItemSpec{Id: 19595}, name: "Dryad's Wrist Bindings"}, {spec: &proto.ItemSpec{Id: 227017}, name: "Bands of The Five Thunders"}},
+		{{spec: &proto.ItemSpec{Id: 20133}, name: "Skyfury Gauntlets"}, {spec: &proto.ItemSpec{Id: 227006}, name: "Fists of The Five Thunders"}},
+	}
+	equipment := &proto.EquipmentSpec{Items: []*proto.ItemSpec{{Id: 19595, Enchant: 1220624}, {Id: 20133}}}
+	pinGear(pool, equipment, []int32{227017})
+	if got := namesOf(pickable(pool[0])); !slices.Equal(got, []string{"Bands of The Five Thunders"}) {
+		t.Errorf("pinned slot pickable = %v, want [Bands of The Five Thunders]", got)
+	}
+	if len(pickable(pool[1])) != 2 {
+		t.Errorf("a slot without a pin lost options: %v", namesOf(pickable(pool[1])))
+	}
+	if w := equipment.Items[0]; w.Id != 227017 || w.Enchant != 1220624 {
+		t.Errorf("starting wrist = %d enchant %d, want 227017 enchant 1220624", w.Id, w.Enchant)
+	}
+	if equipment.Items[1].Id != 20133 {
+		t.Errorf("starting hands = %d, want 20133", equipment.Items[1].Id)
 	}
 }

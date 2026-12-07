@@ -14,7 +14,7 @@
     },
     "ele": {"req": "shaman__elemental-level60", "weapons": "any", "dir": "elemental_shaman", "gearOut": "ui/elemental_shaman/gear_sets/level60_phase0_ele.gear.json"},
     "ret": {"req": "paladin__level_60", "weapons": "two-hand", "dir": "retribution_paladin", "gearOut": "ui/retribution_paladin/gear_sets/level60_phase0_ret.gear.json"},
-    "balance": {"req": "druid__balance", "weapons": "any", "dir": "balance_druid", "gearOut": "ui/balance_druid/gear_sets/level60_phase0_balance.gear.json"},
+    "balance": {"req": "druid__balance", "shortlistN": 25, "weapons": "any", "dir": "balance_druid", "gearOut": "ui/balance_druid/gear_sets/level60_phase0_balance.gear.json"},
     "feral": {"req": "druid__feral-cat", "weapons": "any", "dir": "feral_druid", "gearOut": "ui/feral_druid/gear_sets/level60_phase0_feral.gear.json"},
     "hunter_bm": {"req": "hunter__beast-mastery", "start": [252605, 12103, 272106, 13340, 252483, 18375, 15063, 272397, 15062, 13967, 272408, 260217, 10455, 13965, 279910, null, 21135], "startEnchants": true, "weapons": "any", "dir": "hunter", "gearOut": "ui/hunter/gear_sets/level60_phase0_hunter_bm.gear.json"},
     "hunter_mm": {"req": "hunter__marksmanship", "start": [252605, 12103, 272106, 13340, 252483, 18375, 15063, 272397, 15062, 13967, 272408, 260217, 10455, 13965, 279910, null, 21135], "startEnchants": true, "weapons": "any", "dir": "hunter", "gearOut": "ui/hunter/gear_sets/level60_phase0_hunter_mm.gear.json"},

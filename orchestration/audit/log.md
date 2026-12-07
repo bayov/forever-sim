@@ -861,3 +861,34 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-06 07:00 | tank_rotations | pass 46 | master 6069ef8be | quiet | baseline unchanged
 2026-12-06 07:00 | tank_gear | pass 28 | master 6069ef8be | 1 new finding | tank_gear-20261206-2 (medium): tank lists wear Watchers rings now out of pool
 2026-12-06 07:00 | tank_fairness | pass 48 | master 6069ef8be | 1 new finding | tank_fairness-20261206-1 (high): no tank list re-searched under no-gold-line ruling
+2026-12-06 19:24 | consumables | pass 132 | master ba4bd132d | quiet | Trueshot/Hunter's Mark rank hotfix only; stale ranks in assumptions_def.py noted on -2
+2026-12-06 19:24 | mechanics | pass 128 | master ba4bd132d | quiet | Dual Wield Spec finding resolved; no new mechanics
+2026-12-06 19:24 | healer_mechanics | pass 46 | master ba4bd132d | quiet | Holy Shock/Oath of Light hotfix values match ledger
+2026-12-06 19:24 | healer_rotations | pass 42 | master ba4bd132d | quiet | baseline moved <=0.005 carry, paladin tank healer only
+2026-12-06 19:24 | healer_fairness | pass 46 | master ba4bd132d | quiet | rankings unchanged; -20261206-1 still open
+2026-12-06 19:24 | tank_mechanics | pass 48 | master ba4bd132d | 1 new finding | tank_mechanics-20261206-1 (low): TestForeverWardenTank floor 0.05 vs 0.048 after gear re-rank
+2026-12-06 19:24 | tank_rotations | pass 47 | master ba4bd132d | 1 new finding | tank_rotations-20261206-1 (low): warrior Balanced Heroic Strike 30 rage beats 40 (+18.5)
+2026-12-06 19:24 | tank_gear | pass 29 | master ba4bd132d | 2 new findings | tank_gear-20261206-3/-4 (medium): skipped Outrider legs/helm worn; Warden presets lack alliance sets
+2026-12-06 19:24 | tank_fairness | pass 49 | master ba4bd132d | 1 new finding | tank_fairness-20261206-2 (high): paladin Balanced should use Seal of Righteousness (+70)
+2026-12-06 19:24 | results | pass 129 | master ba4bd132d | no new findings | published report stale (44 builds >1.2 off); evidence added to results-20261206-1
+2026-12-06 19:24 | rotations | pass 99 | master ba4bd132d | quiet | rogue finisher variants all lose; new baseline ba4bd13
+2026-12-06 19:24 | gear | pass 99 | master ba4bd132d | no new findings | phase0 flags 259->184; three open findings updated
+2026-12-06 19:24 | fairness | pass 80 | master ba4bd132d | 1 new finding | fairness-20261206-2 (high, needs user ruling): skipped items dropped from Enhancement only, 26 requests still wear them
+2026-12-07 00:57 | results | pass 130 | master 3d9be5f2b | no new findings | rogue gear re-rank verified within 0.8; published rogue numbers stale, evidence added to results-20261206-1
+2026-12-07 00:57 | rotations | pass 100 | master 3d9be5f2b | quiet | rogue rotations unchanged; trinket naming optional
+2026-12-07 00:57 | gear | pass 100 | master 3d9be5f2b | no new findings | rogue lists match gear sets; gear-20261206-2 resolved
+2026-12-07 00:57 | consumables | pass 133 | master 3d9be5f2b | quiet | only rogue gear sets changed; enchants valid
+2026-12-07 00:57 | fairness | pass 81 | master 3d9be5f2b | no new findings | only six rogue builds moved; no leaks; two findings updated
+2026-12-07 07:13 | results | pass 131 | master d20ea619b | no new findings | metas still lag the re-rank; evidence added to results-20261206-1
+2026-12-07 07:13 | rotations | pass 101 | master d20ea619b | quiet | only rotopt tools changed; no APL change
+2026-12-07 07:13 | gear | pass 101 | master d20ea619b | no new findings | phase0_check flags 146 -> 80; Shadow, Smite, Ret still unranked (gear-20261206-3)
+2026-12-07 07:13 | consumables | pass 134 | master d20ea619b | quiet | enchants valid; known caster Revelation lines only
+2026-12-07 07:13 | fairness | pass 82 | master d20ea619b | 1 new findings | LW best race now Skyborne High Order, +2.9 (fairness-20261207-1, low)
+2026-12-07 07:13 | healer_mechanics | pass 47 | master d20ea619b | quiet | only resto gear requests changed
+2026-12-07 07:13 | healer_rotations | pass 43 | master d20ea619b | quiet | resto gear swap only; no mana problems
+2026-12-07 07:13 | healer_gear | pass 28 | master d20ea619b | quiet | Watcher's Signet and Medallion findings resolved
+2026-12-07 07:13 | healer_fairness | pass 47 | master d20ea619b | 1 new findings | paladin and priests not re-ranked; tank places 2-4 within 0.012 (healer_fairness-20261207-1, high)
+2026-12-07 07:13 | tank_mechanics | pass 49 | master d20ea619b | quiet | only bear gear changed
+2026-12-07 07:13 | tank_rotations | pass 48 | master d20ea619b | 1 new findings | bear Max survival Maul threshold 40 -> 15 gains ~+5% (tank_rotations-20261207-1, high)
+2026-12-07 07:13 | tank_gear | pass 30 | master d20ea619b | no new findings | bear sets clean; Watchers rings finding narrowed to non-bear
+2026-12-07 07:13 | tank_fairness | pass 50 | master d20ea619b | quiet | bear re-rank moves places; paladin Balanced still open

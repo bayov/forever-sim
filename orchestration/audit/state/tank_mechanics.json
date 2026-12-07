@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T00:50:00Z",
- "pass": 47,
+ "last_pass_at": "2026-12-07T06:55:00Z",
+ "pass": 49,
  "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T06:54:27Z",
+ "checked_at": "2026-12-07T07:13:44Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -32,5 +32,5 @@
    ]
   }
  },
- "note": "Pass 47: quiet. Balanced paladin now Seal of Fury (rows verified pass 4/45), bear Max threat drops the dead Lacerate keep-up line (rotation only), Shadowmeld no longer stealth (cat Ravage, Nov 10 hotfix tier 1; no tank reach). No new client or blue posts."
+ "note": "Pass 49: only the three Feral tank requests changed (gear re-rank: Enraged Idol, Idol of Brutality, The Unstoppable Force with Recovery 8721); every effect they bring is implemented and tested or settled as boss-inert; druid tank and tankscore tests pass; Warden test still red (20261206-1)."
 }

@@ -4,6 +4,24 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261207-1: Lone Wolf's report race (Night Elf) is no longer its best after the hunter re-rank; Skyborne High Order sims 2.9 higher
+- severity: low (0.3% on hunter__lone-wolf; LW stays 5th, 0.7 under High Order would not change its place)
+- affects: hunter__lone-wolf (report race Night Elf, Alliance list level60_phase0_hunter_lw)
+- found: 2026-12-07, master d20ea619b
+- evidence: 5k sweep (tools/audit/fairness/sweep.py, CLI /tmp/audit-cache/cli/d20ea619ba7b): High Order 1020.7, Windshaper 1018.1, Night Elf 1017.3 (+3.4; was +1.3 at 3d9be5f2b before the re-rank a988fe6f7 / aa8a7993f). Paired 20k, report request with only the race changed, seeds 1 / 1000003: Night Elf 1017.63 / 1017.48, High Order 1020.64 / 1020.33 (+2.9). Same faction, so the same set; the list was ranked at Night Elf.
+- proposed fix: re-pick LW's race (standards 16, 29) with a High Order race rotation check and move the request, meta and preset if it holds; or record why Night Elf stays.
+- needs: orchestrator fix
+
+### fairness-20261206-2: The user's "skipped for now" items (3b01d3787, 12-06) left only Enhancement's list; 26 requests in five specs still wear them, Marksmanship by about 29 DPS and Balance and Elemental by about 12
+- severity: high (Marksmanship about 2.8%, Balance and Elemental about 1.4%, Ret 0.5%; Enhancement alone paid its share, 1062.2 -> 1050.8 across 38657f1cd, 555f7f1d1, 4504363b0)
+- affects: hunter__marksmanship (+wolf, +tallstrider: Black Dragonscale Helm 252605, Outrider's Chain Leggings 22673), druid__balance and its 3 variants (Ironfeather Leggings 252486), shaman__elemental-level60 (+mana-tide: Belt of the Archmage 18405, 252486), all 10 paladin Ret requests (252486), the 6 warlock destruction / destruction_fire requests (Outrider's Silk Leggings 22747); shaman__enhancement-imp-gw (Blackrock Slicer 13285, already gear-20261206-4)
+- found: 2026-12-06, master ba4bd132d
+- evidence: tools/rotopt/phase0_content.json marks 11 items `avail: "skipped"` ("Skipped for now (user, 2026-12-06)"); 3b01d3787 makes the search never pick them, and phase0_check.py reads them as gone for every spec. The Enhancement session added the helm, leggings and belt skips after the MM (30269a378), Elemental (b14c2fb07) and warlock (759a346e2) re-ranks; Balance and Ret lists date from 12-03/04. A scan of the base requests' equipment against the skipped ids gives the 26 above. Cost of each skipped pick, from the lists' own loss column (one swap to the best unskipped item, the search's scoring; not additive, not re-simmed): MM head 15.5 + legs 14.0, Balance legs 12.0, Elemental legs 9.7 + waist 2.4, Ret legs 5.0, Destruction legs 0.3. At about -29, MM (1045.6, 1st) would fall behind Enhancement, Feral and BM to about 4th (about 1016.6, just over SF Swords 1013.3).
+- 2026-12-07 (pass 81, 3d9be5f2b): the six rogue lists re-ranked after the skips (d3f25134a) pick no skipped item (phase0_check.py: no rogue skip flag), so the skips now bind Enhancement and the rogues; MM, Balance, Elemental, Ret and Destruction requests unchanged and still wear them. Still open.
+- 2026-12-07 (pass 82, d20ea619b): Marksmanship and Balance re-ranked without the skips (hunter round a988fe6f7 etc., 59c8c23bd); no hunter or druid list, request or race row wears a skipped item (phase0_check.py). 5k sweep: MM 1045.6 -> 1017.9 (-27.7, about the estimated 29), its variants -27.2 / -27.6; Balance 837.5 -> 856.6 (+19.1 net of the lost Ironfeather, other slots gained). Still wearing skipped items: both Elemental requests and their Dwarf rows (Belt of the Archmage 18405, Ironfeather Leggings 252486; 77b601fa1 re-ranked only the ranged slot), the ten Ret / Shock Ret / Sub Holy requests (252486) and the six Destruction / Destruction Fire requests (Outrider's Silk Leggings 22747). The re-ranks so far treat the skips as global, which answers (a) in practice; the three specs left are the open part.
+- proposed fix: user ruling on scope. (a) The skips are global: re-rank MM, Balance, Elemental, Ret and Destruction without them (bis_phase0.sh) and regenerate their requests; or (b) they were Enhancement-only: record that in standards 43 and give the skip a per-spec scope, so phase0_check.py stops reading them as gone for the others; Enhancement's list then gets them back (about +11).
+- needs: user ruling
+
 ### fairness-20261205-2: Enhancement's Phase 0 list was not re-ranked after Maelstrom Weapon's spell hit (about +20 left), and its list row still fights as the pre-tuning Imp GW build; Elemental and Shadow lists not re-checked either
 - severity: high (estimated +20, 1.9%, on shaman__enhancement-level60 and imp-gw: 1038.0 + 20 passes Feral 1045.0 for first)
 - affects: shaman__enhancement-level60, shaman__enhancement-imp-gw, -water-shield, -mana-tide (all wear level60_phase0); shaman__elemental-level60 and priest__shadow lists (unmeasured)
@@ -24,6 +42,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-05 (pass 75, dcd34ff): the Manaflare 5P redesign (0b5449ddb) moves no mage build (no Phase 0 set wears 5 pieces); 5k sweep Gnome 855.7 vs Human 853.1, unchanged. Still open.
 - 2026-12-05 (pass 76, 001cdfc3c): no mage change; the published race table (report re-sim) has Gnome 854.8 vs Human 852.4 (+2.4). Still open.
 - 2026-12-06 (pass 79, 6069ef8be): after the Frostfire re-rank (3289048df, searched at Human), paired 20k seeds 1 / 1000003: Human 865.5 / 867.4, Gnome 868.7 / 868.9 (+2.35). Still open.
+- 2026-12-06 (pass 80, ba4bd132d, 5k sweep): after Don Julio's Band replaced the Warden's signet (ddda4b4e6) Gnome 867.6 vs Human 864.8 (+2.8). Still open.
 - proposed fix: re-pick Frostfire's race (standards 16, 29) with a Gnome race rotation check and move the request if Gnome holds; or record why Human stays.
 - needs: orchestrator fix
 
@@ -49,6 +68,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-06 (pass 77, d7ac19d25, 5k sweep): Subtlety is back on the list: with Shadowmeld no longer opening Ambush (d3a6d1874), Undead 1022.7 leads Night Elf 1013.5 (+9.2; +9.9 at 20k seed 7); tracked with the re-sim in fairness-20261206-1. The other seven as at pass 75: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Arms +2.3, Fire +2.2, Frost +2.3. Still open.
 - 2026-12-06 (pass 78, fec6eefac): Subtlety is off the list for good: e34528f99 moved it to Undead (sweep Undead 1022.7, best). The other seven unchanged (no sim or request change): Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arcane +4.3, Arms +2.3, Fire +2.2, Frost +2.3. Still open for those seven.
 - 2026-12-06 (pass 79, 6069ef8be): after the mage re-rank on the no-budget pool (3289048df, 6df98de01) Fire's gap grew to 1.1%, so Fire's part is now high severity (no place changes: Undead 934.7 stays under Affliction 935.8). Paired 20k, seeds 1 / 1000003, CLI 6069ef8be, request with only the race changed (Fire has no faction pick, so Undead wears the same set): Fire Human 924.4 / 924.3, Undead 934.6 / 934.8 (+10.35), Gnome 927.1 / 927.2. Arcane on its Horde race row (req/races/mage__arcane.Undead.json): Gnome 851.0 / 850.8, Undead 852.5 / 853.1 (+1.9). Frost on its new Horde row: High Order 730.6 / 730.4, Undead 733.9 / 734.1 (+3.5). The mage worker wrote race rows but kept the report races. 5k sweep for the others unchanged: Demonology +7.3, Fury DW +4.7, Destruction +4.5, Arms +2.3. Script: $AUDIT_WORK/fairness/paired/race2.py (scratch). Still open for those seven.
+- 2026-12-06 (pass 80, ba4bd132d, 5k sweep): after the warlock and warrior re-ranks (759a346e2, d9f2c178c) Undead over the report race: Fury DW +6.7 (Undead 1005.4 vs Orc 998.7, was +4.7), Demonology +5.4, Destruction +4.6, Arms +1.5; Fire +9.5, Frost +3.6, Arcane +1.7 unchanged; new: warlock__affliction_shadow_bolt is still Orc (834.9) while Affliction moved to Undead, which sims 840.2 (+5.3). Still open.
 - proposed fix: re-run the race pick (standards 16, 29) for the eight specs on the current sim with their Horde Phase 0 set, move the ones where Undead holds, and re-sim with the pending report re-sim (results-20261202-1); or record why each stays.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated and deployed, master 6107065cd1): the published race tables now show Undead first for all eight (Fury 982.1 vs Orc 976.8, Arms 939.1 vs 935.1, Demonology 897.8 vs 891.5, Destruction 872.2 vs 867.5, Arcane 835.6 vs Gnome 831.0, Fire 920.8 vs Human 917.0, Frost 725.1 vs High Order 724.2, Subtlety 798.2 vs Night Elf 794.9). The preset races are unchanged: the race pick (standards 16, 29) with each spec's Horde set is class work. Still open.
@@ -66,6 +86,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-05 (pass 74, fb177b9): Fury, Fury 2H, Mutilate, Combat Swords, Combat Daggers, Seal Fate Swords, Ret, Shock Ret and Sub Holy still carry no fillerExplosive; the report was regenerated without them. Not re-measured. Still open.
 - 2026-12-05 (pass 75, dcd34ff): still no fillerExplosive on the same nine requests. The rogue tuning (Eviscerate, poisons +11 to +35%) does not change the mine's damage, so the gain should be about the same in DPS; not re-measured. Still open.
 - 2026-12-05 (pass 76, 001cdfc3c): re-measured after the rogue re-tune, paired 10k, seeds 1 / 1000003 (explosives.py with a consumes fix, scratch copy): Goblin Land Mine over none: Mutilate +6.5, Combat Swords +6.3, Combat Daggers +6.6, Seal Fate Swords +6.7, Fury DW +3.2, Fury 2H +2.3, Ret +6.9, Shock Ret +7.7, Sub Holy +7.6. With the mine Seal Fate Swords (995.9) passes Lone Wolf (994.7) and Fury 2H (993.0). Still none on those nine requests. Still open. (tools/audit/fairness/explosives.py reads `consumables` first and fails on requests where it is null beside `consumes`; fix: `if p.get(k) is not None`.)
+- 2026-12-07 (pass 81, 3d9be5f2b): the rogue Phase 0 re-rank (b75a34ea4, d3f25134a) replaced equipment only; Mutilate, Combat Swords, Combat Daggers and Seal Fate Swords still carry no fillerExplosive while Seal Fate Daggers and Subtlety do. Fury, Fury 2H, Ret, Shock Ret and Sub Holy unchanged. Not re-measured (no sim change). Still open.
 - proposed fix: set fillerExplosive Goblin Land Mine in the listed requests, their presets.ts and mksettings (Fury, rogues, Ret, Enhancement, Survival), confirm the duty variants with explosives.py, and re-sim; Arms and the casters stay on none.
 - needs: orchestrator fix
 
@@ -99,6 +120,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-05 (pass 74, fb177b9): no hunter change; 5k sweep unchanged (Night Elf +1.6, tallstrider +3.8, wolf +3.2). Still open.
 - 2026-12-05 (pass 75, dcd34ff, 5k sweep after the hunter class tuning 88182851e): Night Elf 1013.9 vs Orc 1012.8 (+1.1); tallstrider +3.2, wolf +2.7. Still open.
 - 2026-12-05 (pass 76, 001cdfc3c): published race table Night Elf 1013.8 vs Orc 1012.1 (+1.7); Lone Wolf High Order +0.8 (noise). Still open.
+- 2026-12-07 (pass 82, d20ea619b, 5k sweep after the hunter re-rank without the skipped helm and legs): base MM Orc 1017.9 is best again (High Order 1017.7, Night Elf 1017.2); variants High Order over Orc: tallstrider 984.8 vs 982.4 (+2.4), wolf 991.5 vs 990.1 (+1.4). The base part is settled; the variants are near noise. Lone Wolf now has its own race gap (fairness-20261207-1).
 - proposed fix: move the three Marksmanship requests, metas and preset to Skyborne High Order on level60_phase0_hunter_mm_alliance (or check a High Order race rotation first, standards 29) and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -133,6 +155,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-11-26 (pass 61, bfbee78fc): Balance re-ranked (a60eb2ca1, 6a6ea270c), still Night Elf. 5k sweep (base rotation): Balance Night Elf 802.4 best; Wrath High Order 718.3 vs Night Elf 714.2 (+4.1). Race rotations not re-checked this pass. Still open.
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): base rotation: Balance Night Elf 837.5 best (Windshaper 832.1); Wrath High Order 786.9 vs Night Elf 779.8 (+7.1) after the Balance rework (8d1932fb5). Race rotations not re-checked. Still open.
 - 2026-12-05 (pass 76, 001cdfc3c): published race table Balance High Order 840.8 vs Night Elf 836.8 (+4.0), Wrath +6.4. Still open.
+- 2026-12-07 (pass 82, d20ea619b, 5k sweep, base rotation, after the Balance re-rank 59c8c23bd): Balance Night Elf 856.6 best (High Order 853.9); Wrath High Order 807.3 vs Night Elf 798.3 (+9.0, was +7.1). The base build is fine; the Wrath variant (and its FF duty) is the open part.
 - proposed fix: set the four Balance requests' and presets' race to Skyborne High Order (Balance and Balance FF duty with the race-tuned rotation the race table already uses) and re-sim them; or record in standards why Night Elf stays.
 - needs: orchestrator fix
 

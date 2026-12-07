@@ -1,29 +1,32 @@
-# Healer mechanics, pass 45
+# Healer mechanics, pass 47
 
-- Master: d7ac19d259 (from 001cdfc3c). Run: 2026-12-06. Result: quiet (no new findings).
-- Client: 1.60.1.71309 (`wago.py latest`, unchanged since pass 42).
-- Blizzard: no Forever blue post newer than the December 4 hotfix post (t/2403040, 2026-12-05 02:13 UTC); searched
-  Kaivax, Aggrend, Gnedi, Linxy, Brenoch after 2026-12-04. "Class Tuning Incoming - December 4, 7" (t/2438971) has no
-  new staff post since 2026-12-04 21:13 and post 1 unedited since 21:11. The December 7 round isn't out yet.
-- update_ledger.md: unchanged since pass 44.
+- Master: d20ea619b (from 3d9be5f2b). Run: 2026-12-07. Result: quiet (no new findings).
+- Client: 1.60.1.71309 (unchanged; gate `client_build`). Blizzard: nothing newer than t/2438971 (checked
+  2026-12-07T00:57Z). `orchestration/update_ledger.md`: no content change in 3d9be5f2b..d20ea619b.
 
-## What changed (watched files, 001cdfc3c..d7ac19d259)
+## What changed (watched files, 3d9be5f2b..d20ea619b)
 
-| File | Change | Healer effect |
+Only the four healbench requests, from the Restoration gear re-rank (b27b63e31, 9b910ab67, merged in c16717cec).
+No heal, talent, rotation or engine file moved.
+
+| File | Change | Mechanic reached |
 |---|---|---|
-| `sim/druid/prowl.go` | `Stealthed()` is Prowl only; Shadowmeld no longer counts (hotfix 2026-11-10) | none: only Ravage reads it |
-| `sim/druid/ravage.go` | comment only | none |
-| `sim/druid/feral/shadowmeld_forever_test.go`, `TestP1Feral.results` | Feral test and results | none |
+| `tools/healbench/req/druid_restoration{,_raid}.json` | Feralheart Vest/Wraps -> Embrace/Bindings (same set 1667, still 6 pieces); Staff of Metanoia + 2H Spellblasting (1219580, +65 SP, tested in `sim/core/forever_enchants_test.go`); Drape of Recovery, Elderwild Waistcord, Blessed Band of Light, Rune Band of Wizardry, Orb of the Darkmoon; head Arcanum of Focus (2544); cloak Minor Resistance (2), chest Thick Armor Kit (18) | none: all plain stat items, set count unchanged, enchants are stat-only |
+| `tools/healbench/req/shaman_restoration{,_raid}.json` | Pauldrons -> Mantle of The Five Thunders (same set 1679, still 6 pieces); Jeweled Amulet of Cainwyn, Hide of the Wild (cloak Resistance 903), Fordring's Seal, Band of Mending, Gift of the Elven Magi | none: plain stat items, set count unchanged |
 
-One commit (d3a6d1874). `Stealthed()` is read only by `prowl.go` and `ravage.go`; no Restoration druid heal, talent or
-form path reads stealth or Shadowmeld. No file under `sim/core`, `sim/paladin`, `sim/priest`, `sim/shaman` or
-`tools/healbench` changed, so every verdict in `ref/healer_mechanics/verdicts.md` stands as of this master.
+None of the new items carries an on-use, proc or item-specific code in `sim/` (grep of every new id).
+The cloak and chest enchant choices (resistance, armor kit on a healer) are a gear-ranking question for the gear
+auditors, not a mechanic; noted here only.
+
+## Spec tables
+
+No spell, talent or set bonus changed for any healer; verdicts in `ref/healer_mechanics/verdicts.md` stand as of
+pass 46.
+
+## Engine
+
+No engine file changed; pass 46's engine checks stand.
 
 ## Tests
 
-`go test -tags=with_db ./sim/druid/...`: ok (druid, balance, feral, tank; restoration has no test files, already
-part of healer_mechanics-20261104-10).
-
-## Findings
-
-None new. Open: healer_mechanics-20261104-10 (untested heal paths), unchanged.
+No new heal or talent, so no new untested mechanic.

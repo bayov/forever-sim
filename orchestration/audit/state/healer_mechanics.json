@@ -1,16 +1,16 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T00:47:49Z",
- "pass": 45,
+ "last_pass_at": "2026-12-07T06:50:59Z",
+ "pass": 47,
  "result": "quiet",
- "note": "Pass 45, master d7ac19d259: only change is d3a6d1874 (Feral: Stealthed() is Prowl only, Shadowmeld no longer counts); read only by Ravage, no heal path. Druid tests pass. Client 71309 unchanged; no Forever blue post after the Dec 4 hotfix post.",
+ "note": "Pass 47, master d20ea619b: only the Resto druid and shaman healbench requests changed (gear re-rank: plain stat items, same 6-piece sets, stat-only enchants). No heal, talent or engine change.",
  "client_build": "1.60.1.71309",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-05T02:13:00Z",
   "prev": "https://us.forums.blizzard.com/en/wow/t/2403040/19"
  },
- "checked_at": "2026-12-06T06:54:27Z"
+ "checked_at": "2026-12-07T07:13:44Z"
 }

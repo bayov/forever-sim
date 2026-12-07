@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "bded7595d513c2185e741da2fed5a66e7d813498"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T12:50:18Z",
- "pass": 127,
+ "last_pass_at": "2026-12-06T19:20:00Z",
+ "pass": 128,
  "result": "quiet",
- "note": "Gate (item_sets_pve.go): 8bc8a137d Bloodmail Regalia Forever rows verified on 71309 ItemSetSpell set 123 (9140 AP 10 at 2, 1299740 bleed at 3, 18676 +5 resists at 4, 1299738 aura 189 misc 1792 bp 21 = 1.5% melee/ranged/spell crit at 5); Enhancement requests wear one piece only (14616), no report effect. No newer build (probe 300), no new Blizzard post; Dec 7 wave still pending for -4.",
+ "note": "Gate: Dec 7 tuning commits (hotfix pushes 114597/114623/114696). Core: Trueshot Aura 15/30/45/65/90 and Hunter's Mark 15/35/60/90 (buffs.go, debuffs.go) as push 114597 per the dec7-verify session's row check; my own wago.tools re-fetch of 114597 returned 0 SpellEffect rows (search format), so not independently re-read. forever_dungeon_sets.go foreverOnCast registers once per label (no formula change). Shaman d1c2861b9 item-proc MW stack removal settled on user logs (class). mechanics-20261206-1 resolved by c2e84a42a. No newer build, no new Blizzard post.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T12:50:18Z",
+ "checked_at": "2026-12-07T07:13:44Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -25,9 +25,9 @@
    "70959",
    "71037"
   ],
-  "newest_push": 114510,
+  "newest_push": 114696,
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
-  "note": "114450-114510 via the daily update (TASKS.md c4c24b024): Wrack flag, Muculent Rot, Band of Don, cosmetic items; no shared sim mechanic"
+  "note": "114597/114623/114696 (Dec 4/7 class tuning) checked by the dec7-verify session (findings 20261206-1..4); no shared-mechanic row beyond Trueshot Aura and Hunter's Mark"
  },
  "blue_tracker_seen": "2026-12-05T02:13:31Z",
  "hotfix_post_seen": {
