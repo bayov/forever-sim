@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
  "last_pass_at": "2026-12-06T18:45:54Z",
  "pass": 29,
  "result": "findings",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T19:24:56Z",
+ "checked_at": "2026-12-07T00:57:11Z",
  "note": "Pass 29: warrior and Warden re-ranked sets wear their requests, warrior Alliance copies clean; Warden wears skipped items (finding -3), Warden Balanced/Max threat lack Alliance copies (finding -4)."
 }

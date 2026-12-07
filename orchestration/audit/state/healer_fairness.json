@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
  "last_pass_at": "2026-12-06T19:01:40Z",
  "pass": 46,
@@ -8,5 +8,5 @@
  "baseline": "ba4bd132d",
  "note": "Pass 46, master ba4bd132d: quiet; Dec 7 hotfix rows (Holy Shock heal exact base points, Oath of Light exact per-level) move only the tank paladin's 6 cells by -0.003..+0.005 (mean 1.298 -> 1.299, now tied with the shaman 1.300); the other 57 cells identical; -20261206-1 still open (page raid row stale); bench_ba4bd13.tsv.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-06T19:24:56Z"
+ "checked_at": "2026-12-07T00:57:11Z"
 }

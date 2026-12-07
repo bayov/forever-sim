@@ -1,8 +1,16 @@
-# Gear pass 99 (master ba4bd132d)
+# Gear pass 100 (master 3d9be5f2b)
 
-phase0_check.py: 184 flags (pass 98: 259). 89 open-above-pick, 59 excluded Watchers/Tracker signets and others, 28 user-skipped picks, 8 misc.
+Trigger: six rogue lists re-ranked, their requests and gear sets regenerated, one content entry (20060 Highlander's Lizardhide Shoulders, Alliance, doubtful).
 
-Re-ranked since pass 98 and clean of excluded items: Affliction 958.8, Demonology 931.2, Destruction 904.7, Arms 991.8, Fury 1017.0, Fury DW 1003.9, Elemental 899.3, Enhancement 1050.8, Marksmanship 1061.9, Mage Arcane 865.8, Fire 939, Frost 738.8, Frostfire 874.8.
-Report (shared run) is 7-18 DPS under these lists (about 1%) with no sim change between; MM is stale on hunter 61e81e82d.
+| list (Undead Horde) | list dps | report 180s | gap |
+|---|---|---|---|
+| Assassination (Mutilate) | 962.3 | 954.4 | -7.9 |
+| Combat Daggers | 956.0 | 950.4 | -5.6 |
+| Combat Swords | 1012.0 | 1011.7 | -0.3 |
+| Seal Fate Daggers | 1002.1 | 994.5 | -7.6 |
+| Seal Fate Swords | 1042.2 | 1036.2 | -6.0 |
+| Subtlety | 1028.0 | 1020.1 | -7.9 |
 
-Not yet re-ranked: Shadow, Smite, Retribution, Hunter BM/SV/LW, five rogue lists, Balance, Feral (gear-20261206-3, -1). imp-gw request old set (gear-20261206-4). Tank/healer lists belong to their passes.
+No sim/rogue or sim/core commit since the lists' sims, so the gaps are search-vs-report noise/iteration differences; noted, not flagged.
+phase0_check.py: 146 flags overall (was 184); rogue only Subtlety ranged Deep Jungle Rifle +1.21. No faction, gear-set or request flags for rogues. No new standards rulings.
+Gear-20261206-2 resolved; -1 and -3 updated.

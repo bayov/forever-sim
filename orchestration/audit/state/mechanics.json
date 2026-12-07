@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
  "last_pass_at": "2026-12-06T19:20:00Z",
  "pass": 128,
  "result": "quiet",
  "note": "Gate: Dec 7 tuning commits (hotfix pushes 114597/114623/114696). Core: Trueshot Aura 15/30/45/65/90 and Hunter's Mark 15/35/60/90 (buffs.go, debuffs.go) as push 114597 per the dec7-verify session's row check; my own wago.tools re-fetch of 114597 returned 0 SpellEffect rows (search format), so not independently re-read. forever_dungeon_sets.go foreverOnCast registers once per label (no formula change). Shaman d1c2861b9 item-proc MW stack removal settled on user logs (class). mechanics-20261206-1 resolved by c2e84a42a. No newer build, no new Blizzard post.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T19:24:56Z",
+ "checked_at": "2026-12-07T00:57:11Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

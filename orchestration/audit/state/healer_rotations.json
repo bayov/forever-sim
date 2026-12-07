@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
  "last_pass_at": "2026-12-06T19:01:39Z",
  "pass": 42,
@@ -8,5 +8,5 @@
  "note": "Pass 42, master ba4bd132d: Dec 7 hotfix tuning (Holy Shock heal base points 137/187/276/384, Oath of Light per-level table, Improved Mind Flay, shaman MW proc filter) moved only the 7 paladin_holy tank rows, all within 0.005 carry; 56 rows byte-identical. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T19:24:56Z"
+ "checked_at": "2026-12-07T00:57:11Z"
 }

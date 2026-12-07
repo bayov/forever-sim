@@ -156,19 +156,38 @@ Open: the list's owner decides on the 7 DPS request gap above.
 
 ## Restoration (shaman_restoration)
 
-INCOMPLETE: no list, gear set, effects or requests were written; the shipped Restoration files are unchanged.
+Finished on 2026-12-07 by a chained slot-group re-rank, since no full search fits the 2 h background cap (shortlist ~40 min,
+one search round 25-56 min, then enchant rounds and confirms). History: the 9f0a6c9 run crashed in the set-bonus stage (fixed in
+foreverOnCast); the 9999639 run was killed by the cap in round 2; a lighter full run (SHORTLIST_N=10, -iters 500) swapped nothing in
+round 1 and was stopped before the cap.
 
-- First run (9f0a6c9) crashed after 6995 s in the shortlist set-bonus stage: "Aura The Furious Storm (Spell) already registered"
-  (`foreverOnCast` registering the aura twice when the search forces a set bonus on top of a worn one). Fixed on this branch.
-- Rerun `SPEC=shaman_restoration tools/rotopt/bis_phase0.sh` on 9999639: the shortlist built in 47m57s (crash fix holds), start
-  score 140.4 (mana 5501). Round 1 took 55m53s and picked ranged Totem of Urgency (+0.4, 140.8); round 2 had picked head Crown of
-  The Five Thunders (+0.5, 141.3) when the 2 h background cap killed it. At least 3 more rounds, the 20000-iteration confirms and
-  the enchant ranking remained.
-- The shortlist is cached for 9999639's code, so a rerun skips the 48 min, but it still needs well over 2 h; it needs a session
-  without the 2 h cap (or a smaller SHORTLIST_N / fewer search iterations).
-- Maelstrom Weapon ruling (d1c2861) does not apply: the talents put 3 points in Enhancement. Skipped items, requests, Alliance
-  copy, dc90a47 marks and phase0_check: not done (no list).
-- Recall check and guide items: in the recall section above; ALLOW_UNLISTED did not appear in either log.
+Commands, each FROM the previous output (logs in the Shaman scratchpad, rank1..5.txt):
+`RANK_ONLY=1 SLOTS=<group> FROM=<prev> OUT=rN.bis.json EFFECTS_OUT=none SPEC=shaman_restoration tools/rotopt/bis_phase0.sh`, from the
+shipped list. Groups and run times: finger,ranged,head 52 min; trinket,mainhand,offhand 95 min; neck,shoulder,back 100 min;
+chest,wrist 55 min; hands,waist,legs,feet 50 min. Confirms at 5000 iterations (the bench default).
+
+Score: shipped 151.1 (older sim) / 144.90 for the shipped picks on this sim → 145.74 (+0.84).
+
+| Slot | Before | After | Gain |
+|---|---|---|---|
+| neck | Orb of the Darkmoon | Jeweled Amulet of Cainwyn | +0.2 |
+| shoulder | Pauldrons of The Five Thunders | Mantle of The Five Thunders | +0.2 |
+| back | Battle Healer's Cloak (Fire Resistance) | Hide of the Wild (Resistance) | +0.5 |
+| finger | Watcher's Signet of Brilliance (out of Phase 0) | Band of Mending | +0.6 over the next ring |
+| mainhand | Masterwork Crimson Hammer | Gift of the Elven Magi | +0.4 |
+
+Head stays Crown of The Five Thunders, ranged Totem of Urgency. Unconfirmed near-misses: head Living Crown +0.3, trinket Weakness
+Analyzer +0.4 (se 0.4), chest Tunic of The Five Thunders +0.3.
+
+- Requests `tools/healbench/req/shaman_restoration.json` and `_raid.json` wear the new set: healbench mean 145.71 (7 tank-role + 7
+  raid-role bosses, 3000 iterations) against the list's 145.74.
+- Alliance (Dwarf): hands and finger ranked again (the faction slots): hands Desert Bloom Gloves, finger Fordring's Seal and Band
+  of Mending; the rest follows the Horde picks. 144.35. Gear set written.
+- Rulings: d1c2861 n/a (3 Enhancement points, no Maelstrom Weapon); 7b1165f signet gone; 3b01d37 no skipped pick; dc90a47 Five
+  Thunders pieces kept as picks. phase0_check: no excluded or skipped Restoration pick (its -3.1% against the report's Healing bench
+  150.39 is the stale bench until the report is re-simmed). Healer specs have no effects file.
+- Unlisted entries (not picks) need hand-check rows: 12462 Embrace of the Wind Serpent, 15049 Blue Dragonscale Shoulders,
+  19121 Deep Woodlands Cloak (top 5 in back).
 
 ## Warden Balanced (`shaman_warden_balanced`, tank)
 
@@ -331,9 +350,9 @@ with other Shaman runs (same three unlisted items).
 
 ## Open problems
 
-1. Restoration re-rank not finished (2 h cap); rerun in an uncapped session from the cached shortlist.
-1. Hand-check rows for Warden Balanced's unlisted 13091, 19088, 281637 (not picks).
-2. Pool gaps with no row: 1981, 249398 (ilvl floor by the parent's call, yet guide items); Totem of Thunder 228176 dropped by the Enchanting-craft filter.
+1. Restoration was re-ranked slot group by slot group from the shipped list, not searched from scratch; a full search needs an uncapped run.
+1. Hand-check rows for 12462, 15049, 19121 (Restoration entries) and 13091 (Medallion of Grand Marshal Morris, source unknown).
+2. Pool gaps with no row: 1981, 249398 (ilvl floor by the parent's call, yet guide items); Totem of Thunder 228176 was dropped by the Enchanting-craft filter: fixed in 71ce762 (craft gates only craft-only items); Elemental now picks it for ranged (901.97).
 3. Enhancement Level 60 request 7 DPS under its list, cause unknown; shipped APLs' Blackhand's Breadth id 10455 stale against 13965.
 4. Ele request metas (`published` / `verify`) stale until the report re-sim (race_gear.json Dwarf rows are already written).
 5. Tank flags inside noise (Max survival gap 25, about 2 sigma; Balanced six above-pick lines; Max threat Belt of the Archmage; Steadfast Hero 22331).

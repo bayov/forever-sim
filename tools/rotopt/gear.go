@@ -829,14 +829,19 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 }
 
 // craftedProfession is the profession that makes the item, or ProfessionUnknown when no
-// profession does.
+// profession does or the item has another source as well (a drop, vendor or quest), since then
+// a build without the profession still gets it: Totem of Thunder is an Enchanting craft and a
+// Stranglethorn drop (2026-12-06).
 func craftedProfession(item *proto.UIItem) proto.Profession {
+	p := proto.Profession_ProfessionUnknown
 	for _, source := range item.Sources {
-		if crafted := source.GetCrafted(); crafted != nil {
-			return crafted.Profession
+		crafted := source.GetCrafted()
+		if crafted == nil {
+			return proto.Profession_ProfessionUnknown
 		}
+		p = crafted.Profession
 	}
-	return proto.Profession_ProfessionUnknown
+	return p
 }
 
 // The weapon setups -gear-weapons can hold the search to, from tools/rotopt/phase0_specs.json:
