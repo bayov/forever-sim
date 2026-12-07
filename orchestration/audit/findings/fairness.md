@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261207-4: Every melee DPS build takes Elixir of Ferocity (18 Strength beside Mongoose / Cunning) in the Strength slot while the tanks take Juju Power (30); Juju Power gains 3.3 to 8.2 DPS on every melee spec
+- severity: medium (0.3% to 0.8%; uneven: Fury +8.2, Feral +7.9, Arms +7.1, Ret +5.7, Enhancement +5.3, Combat Swords +4.7, Mutilate +3.8, Survival +3.3)
+- affects: every warrior, rogue, Feral, Survival, Ret and Enhancement request (strengthBuff ElixirOfFerocity), their presets.ts and mksettings; tankbench requests already take JujuPower
+- found: 2026-12-07, HEAD f2b608d0e (gear_pick_rework publish, uncommitted run 20261207-15b2f29)
+- evidence: ruling 2026-12-07 (standards 11: the best of each slot for each spec, no gold / grind / rarity limit). Since the 2026-12-01 one-elixir-per-stat rule (sim/core/consumes.go applyPhysicalBuffConsumes; consumables-20261202-1, still open) Ferocity's Agility adds nothing beside Mongoose or Cunning. Paired 10k, seeds 1 / 1000003, request with only strengthBuff changed (CLI built from the work tree, `/tmp/claude-0/s/865777788230/scratchpad/audit-fair/run.sh`): Fury DW 1048.0 -> 1056.1, Feral 1058.7 -> 1066.6, Arms 1013.5 -> 1020.6, Ret 980.0 -> 985.7, Enhancement 1063.4 -> 1068.7, Combat Swords 1037.6 -> 1042.3, Mutilate 969.0 -> 972.8, Survival 1018.5 -> 1021.8. The comments that justify Ferocity (ui/warrior/presets.ts:342, ui/retribution_paladin/presets.ts:383, ui/enhancement_shaman/presets.ts:647) predate the rule.
+- proposed fix: strengthBuff JujuPower in those requests, presets.ts and mksettings (re-check Elixir of Giants and a Grizzly pick per spec), then re-sim; closes consumables-20261202-1 too.
+- needs: orchestrator fix
+
 ### fairness-20261207-3: The published report (builds.json, 14bf7f2b3 / 441fdec61) predates the Windfury Totem special-strike fix (105545876), so every raid-WF melee build sits 8 to 49 DPS under master while casters are current; Seal Fate Swords is 1st, not 5th, and Fury DW 5th, not 10th
 - severity: high (Fury DW +4.9%, Fury 2H +2.7%, SV +3.0%, rogues +1.6 to +2.6%, Arms +2.3%, Ret +1.0%; casters within 1 DPS)
 - affects: every warrior and rogue build, hunter__survival (+ wolf / tallstrider), the paladin Ret / Shock / Sub Holy builds, Feral; also the Shadow / Smite (priest re-rank 2ea7e092a, +17) and BM / MM / LW (every-slot re-rank dc5da2403, +4 to +10) builds re-ranked after the regen
@@ -97,6 +105,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-05 (pass 75, dcd34ff): still no fillerExplosive on the same nine requests. The rogue tuning (Eviscerate, poisons +11 to +35%) does not change the mine's damage, so the gain should be about the same in DPS; not re-measured. Still open.
 - 2026-12-05 (pass 76, 001cdfc3c): re-measured after the rogue re-tune, paired 10k, seeds 1 / 1000003 (explosives.py with a consumes fix, scratch copy): Goblin Land Mine over none: Mutilate +6.5, Combat Swords +6.3, Combat Daggers +6.6, Seal Fate Swords +6.7, Fury DW +3.2, Fury 2H +2.3, Ret +6.9, Shock Ret +7.7, Sub Holy +7.6. With the mine Seal Fate Swords (995.9) passes Lone Wolf (994.7) and Fury 2H (993.0). Still none on those nine requests. Still open. (tools/audit/fairness/explosives.py reads `consumables` first and fails on requests where it is null beside `consumes`; fix: `if p.get(k) is not None`.)
 - 2026-12-07 (pass 81, 3d9be5f2b): the rogue Phase 0 re-rank (b75a34ea4, d3f25134a) replaced equipment only; Mutilate, Combat Swords, Combat Daggers and Seal Fate Swords still carry no fillerExplosive while Seal Fate Daggers and Subtlety do. Fury, Fury 2H, Ret, Shock Ret and Sub Holy unchanged. Not re-measured (no sim change). Still open.
+- 2026-12-07 (gear_pick_rework audit, HEAD f2b608d0e): unchanged; the fair-comparison ruling (standards 11, "explosives only when they gain") makes it a direct breach. Re-measured paired 10k, seeds 1 / 1000003: Combat Swords +6.7 with the mine (1037.6 -> 1044.3). Also BM gains +0.8 from a Goblin Sapper Charge (1058.5 -> 1059.3; BM / MM / LW carry Dense Dynamite but no sapper while Survival has both); casters' APLs never fire an explosive (Fire with a sapper: identical result), consistent with "none".
 - proposed fix: set fillerExplosive Goblin Land Mine in the listed requests, their presets.ts and mksettings (Fury, rogues, Ret, Enhancement, Survival), confirm the duty variants with explosives.py, and re-sim; Arms and the casters stay on none.
 - needs: orchestrator fix
 
