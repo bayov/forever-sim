@@ -1,0 +1,32 @@
+{
+ "mode": "dps",
+ "commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+ "splits": 4,
+ "ids": [
+  "hunter__beast-mastery",
+  "hunter__lone-wolf",
+  "rogue__seal-fate-daggers",
+  "shaman__enhancement-level60",
+  "mage__frost",
+  "druid__feral-cat",
+  "hunter__beast-mastery-tallstrider",
+  "hunter__beast-mastery-wolf",
+  "paladin__level_60_shock_ret",
+  "druid__feral-cat-duty-ff",
+  "paladin__level_60_shock_ret-duty-crusader",
+  "paladin__level_60_shock_ret-duty-wisdom"
+ ],
+ "shard": [
+  1,
+  5
+ ],
+ "seconds": 643,
+ "stamp": {
+  "inputHash": "ea9f800cf673b1c7c16b726f7fff208832c88b7848ffb54416f218fcb9a5633a",
+  "go": "go version go1.27.2 linux/amd64",
+  "binaries": {
+   "dashstats": "a5767ab1c9057818451a6d8d8c4a1a264781ee2667a8fb9c10275018ceabdb14",
+   "wowsimcli": "00cff85bd54d61b92cc23c94b10142afe46aff5576daf7eee08c5ffd57e1d1e6"
+  }
+ }
+}
