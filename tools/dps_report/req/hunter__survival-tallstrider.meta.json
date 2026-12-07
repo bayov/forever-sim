@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_sv",
   "apl": "sv",
   "published": {
-    "dps": 938.3,
-    "source": "verify.py on this request after the Survival Phase 0 re-rank on the new pick rules (2026-12-07; new list picks: head, legs, main hand and off hand), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 955.6,
+    "source": "verify.py on this request after the Survival head and legs re-rank with the report's skips lifted (Black Dragonscale Helm, Outrider's Chain Leggings; 2026-12-07), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 938.3,
+    "dps": 955.6,
     "stderr": 0.26,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 971.3"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the head and legs re-rank; the re-rank's own 180 s measure of the list set was 988.9"
   },
   "summary": "Melee Survival with a Tallstrider, built around Expose Prey into Mongoose Bite. The Tallstrider's Dust Cloud fills the minor armor slot when no druid or warlock does.",
   "keyTalents": [
