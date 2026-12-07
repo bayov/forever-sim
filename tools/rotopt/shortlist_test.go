@@ -26,6 +26,11 @@ func TestParseCaps(t *testing.T) {
 	if c := caps[2]; c.stat != proto.Stat_StatDefense || c.cap != 140 || c.label != "440 Defense" {
 		t.Errorf("defense:440 is %+v", c)
 	}
+	// Uncrushable is the sheet's total; its regimes move block chance.
+	if caps, err := parseCaps("uncrushable:102.4", 60); err != nil || len(caps) != 1 || !caps[0].uncrush ||
+		caps[0].stat != proto.Stat_StatBlock || caps[0].cap != 102.4 || caps[0].label != "uncrushable" {
+		t.Errorf("uncrushable:102.4 is %+v (%v)", caps, err)
+	}
 	if caps, err := parseCaps("", 60); err != nil || len(caps) != 0 {
 		t.Errorf("no caps: %v %v", caps, err)
 	}
@@ -38,7 +43,7 @@ func TestParseCaps(t *testing.T) {
 
 // The anchors keep a whole weight step on their side of the cap.
 func TestCapAnchors(t *testing.T) {
-	caps, _ := parseCaps("melee:8,defense:440", 60)
+	caps, _ := parseCaps("melee:8,defense:440,uncrushable:102.4", 60)
 	for _, c := range caps {
 		below, above := c.anchor(-1), c.anchor(1)
 		if below+c.delta >= c.cap || below >= c.cap {
@@ -199,9 +204,9 @@ func TestRecall(t *testing.T) {
 }
 
 func TestCapLine(t *testing.T) {
-	caps, _ := parseCaps("melee:8,defense:440", 60)
-	got := capLine(caps, []float64{7, 141}, 60)
-	want := []string{"hit 7.0% (below 8% hit)", "Defense 441.0 (above 440 Defense)"}
+	caps, _ := parseCaps("melee:8,defense:440,uncrushable:102.4", 60)
+	got := capLine(caps, []float64{7, 141, 98.3}, 60)
+	want := []string{"hit 7.0% (below 8% hit)", "Defense 441.0 (above 440 Defense)", "miss+dodge+parry+block 98.3% (below uncrushable)"}
 	if !slices.Equal(got, want) {
 		t.Errorf("got %q, want %q", got, want)
 	}
