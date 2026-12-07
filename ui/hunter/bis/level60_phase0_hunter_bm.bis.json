@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 1040.63,
   "made": "2026-12-07",
-  "sim": "a4f31bca163c+",
+  "sim": "9f5d7e929a83+",
   "slots": {
     "head": [
       {
@@ -2347,7 +2347,15 @@
         "dps": 1040.63,
         "loss": 0,
         "bis": true,
-        "enchant": 2646
+        "enchant": 2646,
+        "conditional": [
+          {
+            "label": "vs Plants",
+            "rank": 1,
+            "loss": 0,
+            "bis": true
+          }
+        ]
       },
       {
         "id": 18520,
@@ -2518,7 +2526,219 @@
         "loss": 26.04
       }
     ],
-    "offhand": [],
+    "offhand": [
+      {
+        "id": 12939,
+        "name": "Dal'Rend's Tribal Guardian",
+        "dps": 1022.39,
+        "loss": 18.24,
+        "with": 12940,
+        "note": "Warchief Rend Blackhand · Blackrock Spire"
+      },
+      {
+        "id": 12783,
+        "name": "Heartseeker",
+        "dps": 1021.81,
+        "loss": 18.83,
+        "with": 12940,
+        "note": "Blacksmithing craft, plans from Cannon Master Willey · needs 6 Azerothian Diamond and 6 Large Opal, over 300g"
+      },
+      {
+        "id": 286613,
+        "name": "King Mosh's Tooth",
+        "dps": 1021.35,
+        "loss": 19.28,
+        "with": 12940,
+        "note": "King Mosh · Un'Goro Crater"
+      },
+      {
+        "id": 280021,
+        "name": "Tooth of the Matriarch",
+        "dps": 1021.35,
+        "loss": 19.29,
+        "with": 12940,
+        "note": "Direhorn Matriarch"
+      },
+      {
+        "id": 250618,
+        "name": "Bagh Nakh",
+        "dps": 1019.31,
+        "loss": 21.32,
+        "with": 12940,
+        "note": "Blacksmithing · plans from Meilosh (Timbermaw Exalted, 10.5g)"
+      },
+      {
+        "id": 18737,
+        "name": "Bone Slicing Hatchet",
+        "dps": 1019.31,
+        "loss": 21.32,
+        "with": 12940,
+        "note": "Maleki the Pallid · Stratholme"
+      },
+      {
+        "id": 19542,
+        "name": "Scout's Blade",
+        "dps": 1019.31,
+        "loss": 21.32,
+        "with": 12940,
+        "note": "Warsong Outriders Revered · Kelm Hargunth, Ashenvale"
+      },
+      {
+        "id": 15247,
+        "suffix": 437,
+        "name": "Bloodstrike Dagger of the Falcon",
+        "dps": 1019.22,
+        "loss": 21.41,
+        "with": 12940,
+        "note": "Random world drop"
+      },
+      {
+        "id": 15240,
+        "suffix": 437,
+        "name": "Demon's Claw of the Falcon",
+        "dps": 1019.22,
+        "loss": 21.41,
+        "with": 12940,
+        "note": "World drop (of the Sorcerer), no NPC in our data · revealed in game Oct 21"
+      },
+      {
+        "id": 15221,
+        "suffix": 437,
+        "name": "Holy War Sword of the Falcon",
+        "dps": 1019.22,
+        "loss": 21.41,
+        "unsourced": true,
+        "with": 12940,
+        "note": "Random world drop · green BoE, of the Hierophant and of the Physician rolls · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 22317,
+        "name": "Lefty's Brass Knuckle",
+        "dps": 1018.94,
+        "loss": 21.7,
+        "with": 12940,
+        "note": "Theldren · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 280085,
+        "name": "Tunnelweb Pincer",
+        "dps": 1018.77,
+        "loss": 21.86,
+        "with": 12940,
+        "note": "Tunnelweb Matriarch · Forever rare, zone not in our data"
+      },
+      {
+        "id": 13036,
+        "name": "Assassination Blade",
+        "dps": 1018.76,
+        "loss": 21.88,
+        "with": 12940,
+        "note": "Random world drop · rare BoE, AH price not checked"
+      },
+      {
+        "id": 15246,
+        "suffix": 173,
+        "name": "Demon Blade of Agility",
+        "dps": 1018.63,
+        "loss": 22,
+        "with": 12940
+      },
+      {
+        "id": 15239,
+        "suffix": 173,
+        "name": "Felstone Reaver of Agility",
+        "dps": 1018.63,
+        "loss": 22,
+        "with": 12940
+      },
+      {
+        "id": 274383,
+        "name": "Kanai's Knife",
+        "dps": 1018.62,
+        "loss": 22.01,
+        "with": 12940,
+        "avail": "doubtful",
+        "note": "Quest: Soldier's Solace"
+      },
+      {
+        "id": 12774,
+        "name": "Dawn's Edge",
+        "dps": 1018.62,
+        "loss": 22.01,
+        "with": 12940,
+        "note": "Blacksmithing 250 · plans (12821) from quest 5306, Snakestone of the Shadow Huntress (Blackrock Spire) · no raid material · quest chain not checked in game"
+      },
+      {
+        "id": 250616,
+        "name": "Bold Dirk",
+        "dps": 1018.15,
+        "loss": 22.48,
+        "with": 12940
+      },
+      {
+        "id": 18310,
+        "name": "Fiendish Machete",
+        "dps": 1018.01,
+        "loss": 22.62,
+        "with": 12940,
+        "conditional": [
+          {
+            "label": "vs Elementals",
+            "rank": 2,
+            "loss": 18.52
+          }
+        ]
+      },
+      {
+        "id": 287034,
+        "name": "Grove Subjugator's Blade",
+        "dps": 1017.86,
+        "loss": 22.77,
+        "with": 12940,
+        "avail": "doubtful",
+        "note": "No known source"
+      },
+      {
+        "id": 280029,
+        "name": "Cinderedge Crescent",
+        "dps": 1017.79,
+        "loss": 22.85,
+        "with": 12940,
+        "avail": "doubtful",
+        "note": "Cinder · Shaper's Terrace · only reported"
+      },
+      {
+        "id": 2163,
+        "name": "Shadowblade",
+        "dps": 1014.61,
+        "loss": 26.02,
+        "with": 12940,
+        "note": "Random world drop"
+      },
+      {
+        "id": 10697,
+        "name": "Enchanted Azsharite Felbane Dagger",
+        "dps": 1014.19,
+        "loss": 26.44,
+        "with": 12940
+      },
+      {
+        "id": 279259,
+        "name": "Ironwood Blade",
+        "dps": 1011.12,
+        "loss": 29.51,
+        "with": 12940,
+        "avail": "doubtful",
+        "note": "Blacksmithing craft, plans have no known source"
+      },
+      {
+        "id": 13198,
+        "name": "Hurd Smasher",
+        "dps": 1009.58,
+        "loss": 31.06,
+        "with": 12940
+      }
+    ],
     "ranged": [
       {
         "id": 19107,
@@ -2689,7 +2909,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true
       },
@@ -2699,7 +2919,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 1038.3,
+        "dps": 1038.21,
         "loss": 1.85
       },
       {
@@ -2708,7 +2928,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 1036.96,
+        "dps": 1036.87,
         "loss": 3.19,
         "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
       },
@@ -2718,7 +2938,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 1036.06,
+        "dps": 1035.97,
         "loss": 4.09
       },
       {
@@ -2727,7 +2947,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 1035.61,
+        "dps": 1035.52,
         "loss": 4.54
       },
       {
@@ -2736,7 +2956,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 1035.21,
+        "dps": 1035.12,
         "loss": 4.94
       }
     ],
@@ -2747,7 +2967,7 @@
         "spell": 1249059,
         "name": "Enchant Necklace - Agility",
         "effect": "+5 Agility",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -2758,7 +2978,7 @@
         "spell": 1249019,
         "name": "Enchant Necklace - Strength",
         "effect": "+5 Strength",
-        "dps": 1037.02,
+        "dps": 1036.93,
         "loss": 3.13,
         "note": "120 Merchant's Favor"
       }
@@ -2770,7 +2990,7 @@
         "spell": 1219587,
         "name": "Enchant Cloak - Agility",
         "effect": "+5 Agility",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -2780,7 +3000,7 @@
         "spell": 13882,
         "name": "Enchant Cloak - Lesser Agility",
         "effect": "+3 Agility",
-        "dps": 1038.86,
+        "dps": 1038.77,
         "loss": 1.29,
         "note": "Formula on AH ~0.4g"
       },
@@ -2790,7 +3010,7 @@
         "spell": 13419,
         "name": "Enchant Cloak - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1038.86,
+        "dps": 1038.77,
         "loss": 1.29
       }
     ],
@@ -2800,7 +3020,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "Formula on AH ~351g"
@@ -2810,7 +3030,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 1038.92,
+        "dps": 1038.83,
         "loss": 1.23
       },
       {
@@ -2818,7 +3038,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 1037.58,
+        "dps": 1037.49,
         "loss": 2.57
       },
       {
@@ -2827,7 +3047,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1037.24,
+        "dps": 1037.15,
         "loss": 2.91
       },
       {
@@ -2836,7 +3056,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1036.72,
+        "dps": 1036.63,
         "loss": 3.43,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -2846,7 +3066,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1036.2,
+        "dps": 1036.11,
         "loss": 3.95
       },
       {
@@ -2854,7 +3074,7 @@
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 1035.9,
+        "dps": 1035.81,
         "loss": 4.25
       },
       {
@@ -2863,7 +3083,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1035.68,
+        "dps": 1035.59,
         "loss": 4.47
       },
       {
@@ -2871,7 +3091,7 @@
         "spell": 20028,
         "name": "Enchant Chest - Major Mana",
         "effect": "+100 mana",
-        "dps": 1035.59,
+        "dps": 1035.5,
         "loss": 4.56,
         "note": "1.1% formula drop (Major Intellect +10)"
       },
@@ -2880,7 +3100,7 @@
         "spell": 13917,
         "name": "Enchant Chest - Superior Mana",
         "effect": "+65 mana",
-        "dps": 1035.32,
+        "dps": 1035.23,
         "loss": 4.83
       }
     ],
@@ -2891,7 +3111,7 @@
         "spell": 1248599,
         "name": "Enchant Bracer - Superior Agility",
         "effect": "+9 Agility",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "Formula 249524 drops from Thuzadin Acolyte (Stratholme), 8.41%"
@@ -2902,7 +3122,7 @@
         "spell": 1248661,
         "name": "Enchant Bracer - Superior Intellect",
         "effect": "+9 Intellect",
-        "dps": 1038.01,
+        "dps": 1037.92,
         "loss": 2.14,
         "note": "Merchant's Favor Honored"
       },
@@ -2912,7 +3132,7 @@
         "spell": 1248497,
         "name": "Enchant Bracer - Agility",
         "effect": "+5 Agility",
-        "dps": 1037.51,
+        "dps": 1037.42,
         "loss": 2.64,
         "avail": "doubtful",
         "note": "No known source"
@@ -2922,7 +3142,7 @@
         "spell": 20008,
         "name": "Enchant Bracer - Greater Intellect",
         "effect": "+7 Intellect",
-        "dps": 1036.9,
+        "dps": 1036.81,
         "loss": 3.25,
         "note": "Formula on AH ~9g"
       },
@@ -2932,7 +3152,7 @@
         "spell": 1248460,
         "name": "Enchant Bracer - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 1036.84,
+        "dps": 1036.75,
         "loss": 3.31,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -2943,7 +3163,7 @@
         "spell": 7779,
         "name": "Enchant Bracer - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1036.19,
+        "dps": 1036.1,
         "loss": 3.96
       },
       {
@@ -2951,7 +3171,7 @@
         "spell": 13822,
         "name": "Enchant Bracer - Intellect",
         "effect": "+5 Intellect",
-        "dps": 1036.11,
+        "dps": 1036.02,
         "loss": 4.04
       },
       {
@@ -2959,7 +3179,7 @@
         "spell": 23801,
         "name": "Enchant Bracer - Mana Regeneration",
         "effect": "+4 mp5",
-        "dps": 1035.41,
+        "dps": 1035.32,
         "loss": 4.74,
         "note": "Argent Dawn rep, tier unknown"
       },
@@ -2969,7 +3189,7 @@
         "spell": 13622,
         "name": "Enchant Bracer - Lesser Intellect",
         "effect": "+3 Intellect",
-        "dps": 1035.4,
+        "dps": 1035.31,
         "loss": 4.75
       },
       {
@@ -2978,7 +3198,7 @@
         "spell": 1248458,
         "name": "Enchant Bracer - Minor Intellect",
         "effect": "+3 Intellect",
-        "dps": 1035.4,
+        "dps": 1035.31,
         "loss": 4.75,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -2990,7 +3210,7 @@
         "spell": 13948,
         "name": "Enchant Gloves - Minor Haste",
         "effect": "+1% attack speed",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true
       },
@@ -3000,7 +3220,7 @@
         "spell": 20012,
         "name": "Enchant Gloves - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 1039.18,
+        "dps": 1039.09,
         "loss": 0.97,
         "note": "Formula on AH ~6g"
       },
@@ -3010,7 +3230,7 @@
         "spell": 13815,
         "name": "Enchant Gloves - Agility",
         "effect": "+7 Agility",
-        "dps": 1039.18,
+        "dps": 1039.09,
         "loss": 0.97
       },
       {
@@ -3019,7 +3239,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1036.55,
+        "dps": 1036.46,
         "loss": 3.6
       },
       {
@@ -3028,7 +3248,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1036.03,
+        "dps": 1035.94,
         "loss": 4.12,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3038,7 +3258,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1035.52,
+        "dps": 1035.43,
         "loss": 4.63
       },
       {
@@ -3047,7 +3267,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1035,
+        "dps": 1034.91,
         "loss": 5.15
       },
       {
@@ -3056,7 +3276,7 @@
         "spell": 1248640,
         "name": "Enchant Gloves - Superior Strength",
         "effect": "+15 Strength",
-        "dps": 1034.57,
+        "dps": 1034.48,
         "loss": 5.58,
         "note": "Merchant's Favor Honored"
       },
@@ -3066,7 +3286,7 @@
         "spell": 20013,
         "name": "Enchant Gloves - Greater Strength",
         "effect": "+7 Strength",
-        "dps": 1034.27,
+        "dps": 1034.18,
         "loss": 5.88,
         "note": "7% formula drop"
       },
@@ -3076,7 +3296,7 @@
         "spell": 13887,
         "name": "Enchant Gloves - Strength",
         "effect": "+7 Strength",
-        "dps": 1034.27,
+        "dps": 1034.18,
         "loss": 5.88
       }
     ],
@@ -3087,7 +3307,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
@@ -3098,7 +3318,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 1039.83,
+        "dps": 1039.74,
         "loss": 0.32
       },
       {
@@ -3107,7 +3327,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 1037.51,
+        "dps": 1037.42,
         "loss": 2.64
       },
       {
@@ -3116,7 +3336,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1036.55,
+        "dps": 1036.46,
         "loss": 3.6
       },
       {
@@ -3125,7 +3345,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1036.03,
+        "dps": 1035.94,
         "loss": 4.12,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3135,7 +3355,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1035.52,
+        "dps": 1035.43,
         "loss": 4.63
       },
       {
@@ -3144,7 +3364,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 1035.2,
+        "dps": 1035.11,
         "loss": 4.95
       },
       {
@@ -3153,7 +3373,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1035,
+        "dps": 1034.91,
         "loss": 5.15
       },
       {
@@ -3162,7 +3382,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 1034.76,
+        "dps": 1034.67,
         "loss": 5.39
       },
       {
@@ -3171,7 +3391,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 1034.3,
+        "dps": 1034.21,
         "loss": 5.85
       }
     ],
@@ -3180,7 +3400,7 @@
         "id": 911,
         "spell": 13890,
         "name": "Enchant Boots - Minor Speed",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true
       },
@@ -3189,7 +3409,7 @@
         "spell": 20023,
         "name": "Enchant Boots - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 1033.24,
+        "dps": 1033.15,
         "loss": 6.91,
         "note": "Formula on AH ~8g"
       },
@@ -3198,7 +3418,7 @@
         "spell": 13935,
         "name": "Enchant Boots - Agility",
         "effect": "+5 Agility",
-        "dps": 1031.94,
+        "dps": 1031.85,
         "loss": 8.21
       },
       {
@@ -3207,7 +3427,7 @@
         "spell": 13637,
         "name": "Enchant Boots - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 1031.29,
+        "dps": 1031.2,
         "loss": 8.86
       },
       {
@@ -3216,7 +3436,7 @@
         "spell": 7867,
         "name": "Enchant Boots - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1030.63,
+        "dps": 1030.54,
         "loss": 9.52
       },
       {
@@ -3225,7 +3445,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1030.59,
+        "dps": 1030.5,
         "loss": 9.56
       },
       {
@@ -3234,7 +3454,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1030.08,
+        "dps": 1029.99,
         "loss": 10.07,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3244,7 +3464,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1029.57,
+        "dps": 1029.48,
         "loss": 10.58
       },
       {
@@ -3253,7 +3473,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1029.06,
+        "dps": 1028.97,
         "loss": 11.09
       },
       {
@@ -3261,7 +3481,7 @@
         "spell": 20024,
         "name": "Enchant Boots - Spirit",
         "effect": "+5 Spirit",
-        "dps": 1028.48,
+        "dps": 1028.39,
         "loss": 11.67,
         "note": "Formula on AH ~0.9g"
       }
@@ -3272,7 +3492,7 @@
         "spell": 27837,
         "name": "Enchant 2H Weapon - Agility",
         "effect": "+25 Agility",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "Timbermaw rep, tier unknown"
@@ -3282,7 +3502,7 @@
         "spell": 23800,
         "name": "Enchant Weapon - Agility",
         "effect": "+15 Agility",
-        "dps": 1032.87,
+        "dps": 1032.77,
         "loss": 7.29,
         "note": "Timbermaw rep, tier unknown"
       },
@@ -3291,7 +3511,7 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": 1031,
+        "dps": 1030.91,
         "loss": 9.15,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3302,7 +3522,7 @@
         "spell": 1248510,
         "name": "Enchant 2H Weapon - Lesser Agility",
         "effect": "+9 Agility",
-        "dps": 1028.92,
+        "dps": 1028.83,
         "loss": 11.23,
         "avail": "doubtful",
         "note": "No known source"
@@ -3312,7 +3532,7 @@
         "spell": 7218,
         "name": "Iron Counterweight",
         "effect": "+3% attack speed",
-        "dps": 1027.04,
+        "dps": 1026.95,
         "loss": 13.11,
         "note": "Iron Counterweight on AH ~0.2g"
       },
@@ -3321,7 +3541,7 @@
         "spell": 20036,
         "name": "Enchant 2H Weapon - Major Intellect",
         "effect": "+9 Intellect",
-        "dps": 1026.26,
+        "dps": 1026.17,
         "loss": 13.89,
         "note": "Formula on AH ~69g"
       },
@@ -3329,7 +3549,7 @@
         "id": 803,
         "spell": 13898,
         "name": "Enchant Weapon - Fiery Weapon",
-        "dps": 1025.55,
+        "dps": 1025.45,
         "loss": 14.61,
         "note": "41% formula drop"
       },
@@ -3337,7 +3557,7 @@
         "id": 1898,
         "spell": 20032,
         "name": "Enchant Weapon - Lifestealing",
-        "dps": 1025.36,
+        "dps": 1025.26,
         "loss": 14.8,
         "note": "Formula on AH ~149g"
       },
@@ -3347,7 +3567,7 @@
         "spell": 7793,
         "name": "Enchant 2H Weapon - Lesser Intellect",
         "effect": "+5 Intellect",
-        "dps": 1024.45,
+        "dps": 1024.36,
         "loss": 15.7,
         "note": "Formula 6349 vendor 5s, reagents 3 Greater Magic Essence"
       },
@@ -3355,7 +3575,7 @@
         "id": 1896,
         "spell": 20030,
         "name": "Enchant 2H Weapon - Superior Impact",
-        "dps": 1024.04,
+        "dps": 1023.95,
         "loss": 16.11,
         "note": "Formula on AH ~25g"
       }
@@ -3366,7 +3586,7 @@
         "spell": 12460,
         "item": 10548,
         "name": "Sniper Scope",
-        "dps": 1040.15,
+        "dps": 1040.06,
         "loss": 0,
         "bis": true,
         "note": "Engineering craft, scope needs Engineering to make"
@@ -3376,7 +3596,7 @@
         "spell": 12459,
         "item": 10546,
         "name": "Deadly Scope",
-        "dps": 1039.01,
+        "dps": 1038.92,
         "loss": 1.14,
         "note": "Engineering craft, scope needs Engineering to make"
       },
@@ -3385,7 +3605,7 @@
         "spell": 3976,
         "item": 4407,
         "name": "Accurate Scope",
-        "dps": 1037.87,
+        "dps": 1037.78,
         "loss": 2.28,
         "note": "Engineering craft, scope needs Engineering to make"
       },
@@ -3394,7 +3614,7 @@
         "spell": 3975,
         "item": 4406,
         "name": "Standard Scope",
-        "dps": 1037.29,
+        "dps": 1037.2,
         "loss": 2.86,
         "note": "Engineering craft, scope needs Engineering to make"
       }
