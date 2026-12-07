@@ -1,22 +1,22 @@
 {
  "bonusStats": {
   "MeleeHit": -1.0,
-  "MeleeCrit": 0.14,
-  "Strength": 3.377,
-  "AttackPower": 0.932,
-  "RangedAttackPower": 0.932,
-  "Intellect": 1.49,
-  "SpellPower": 1.863,
-  "Agility": 0.885,
-  "MP5": 0.093
+  "MeleeCrit": 0.173,
+  "Strength": 2.567,
+  "AttackPower": 0.863,
+  "RangedAttackPower": 0.863,
+  "Intellect": 1.726,
+  "SpellPower": 2.632,
+  "Agility": 0.388,
+  "MP5": 0.086
  },
- "note": "1% hit over the cap re-spent as 3.4 Strength, 0.14% crit, 1.9 spell power and 1.5 Intellect",
+ "note": "1% hit over the cap re-spent as 2.6 spell power, 2.6 Strength, 0.17% crit and 1.7 Intellect",
  "gain": {
-  "dps": 2.95,
-  "se": 0.02,
+  "dps": 2.69,
+  "se": 0.03,
   "iterations": 20000,
   "seed": 1,
   "duration": 180
  },
- "how": "race_gear.py: Dwarf hit 9% against the 8% yellow cap, the set's own hit 5%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Strength 33.8%, CritRating 19.6%, SpellPower 16.0%, Intellect 14.9%, Agility 8.8%, AttackPowerBoth 4.7%, MP5 2.2%). Hit and crit are one pool for the gear, so each is written once. Dwarf 944.9 with the preset's gear, 947.9 with the swap; gain.se is the paired error (the same seeded fights), 0.54 unpaired."
+ "how": "race_gear.py: Dwarf hit 9% against the 8% yellow cap, the set's own hit 5%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Strength 25.7%, CritRating 24.2%, SpellPower 22.6%, Intellect 17.3%, AttackPowerBoth 4.3%, Agility 3.9%, MP5 2.1%). Hit and crit are one pool for the gear, so each is written once. Dwarf 958.8 with the preset's gear, 961.5 with the swap; gain.se is the paired error (the same seeded fights), 0.54 unpaired."
 }

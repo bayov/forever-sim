@@ -1,7 +1,7 @@
 {
  "spec": "affliction",
- "made": "2026-12-06",
- "cacheKey": "6f4334236ff2886d3170",
+ "made": "2026-12-07",
+ "cacheKey": "1e7bcc412e44821d2198",
  "n": 20,
  "regimes": [
   "current",
@@ -46,7 +46,7 @@
    "MP5 0.0008"
   ]
  },
- "seconds": 16.961652411,
+ "seconds": 22.333623097,
  "slots": {
   "back": [
    {
@@ -756,8 +756,8 @@
      0.5068301413798554,
      0.5178353318811514
     ],
-    "rank": 84,
-    "needN": 80,
+    "rank": 85,
+    "needN": 81,
     "reasons": [
      "unvalued"
     ],
@@ -2339,8 +2339,9 @@
     "needN": 1,
     "reasons": [
      "top",
-     "current"
-    ]
+     "guide"
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2389,8 +2390,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -2809,8 +2809,8 @@
      4.10379010619472,
      1.4403817836460804
     ],
-    "rank": 51,
-    "needN": 48,
+    "rank": 52,
+    "needN": 49,
     "reasons": [
      "guide"
     ]
@@ -2833,8 +2833,8 @@
      2.270615656977607,
      2.3046108538337284
     ],
-    "rank": 61,
-    "needN": 55,
+    "rank": 62,
+    "needN": 56,
     "reasons": [
      "guide"
     ]
@@ -2856,8 +2856,8 @@
      1.3423276602918577,
      0
     ],
-    "rank": 69,
-    "needN": 68,
+    "rank": 70,
+    "needN": 69,
     "reasons": [
      "unvalued"
     ],
@@ -2880,8 +2880,8 @@
      0,
      0
     ],
-    "rank": 123,
-    "needN": 123,
+    "rank": 124,
+    "needN": 124,
     "reasons": [
      "unvalued"
     ],
@@ -5680,7 +5680,7 @@
      0
     ],
     "rank": 120,
-    "needN": 144,
+    "needN": 146,
     "reasons": [
      "unvalued"
     ],
@@ -5704,11 +5704,35 @@
      0
     ],
     "rank": 124,
-    "needN": 152,
+    "needN": 153,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "unmodelled use, chance on hit"
+   },
+   {
+    "slot": "mainhand",
+    "id": 9418,
+    "name": "Stoneslayer",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 125,
+    "needN": 136,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled chance on hit"
    },
    {
     "slot": "mainhand",
@@ -5727,7 +5751,7 @@
      0,
      0
     ],
-    "rank": 127,
+    "rank": 128,
     "needN": 138,
     "reasons": [
      "unvalued"
@@ -5751,7 +5775,7 @@
      0,
      0
     ],
-    "rank": 128,
+    "rank": 129,
     "needN": 126,
     "reasons": [
      "unvalued"
@@ -5775,8 +5799,8 @@
      0,
      0
     ],
-    "rank": 132,
-    "needN": 153,
+    "rank": 133,
+    "needN": 152,
     "reasons": [
      "unvalued"
     ],
@@ -5799,7 +5823,7 @@
      0,
      0
     ],
-    "rank": 156,
+    "rank": 157,
     "needN": 171,
     "reasons": [
      "unvalued"
@@ -5823,7 +5847,7 @@
      0,
      0
     ],
-    "rank": 174,
+    "rank": 175,
     "needN": 134,
     "reasons": [
      "unvalued"
@@ -8780,7 +8804,31 @@
      0
     ],
     "rank": 36,
-    "needN": 69,
+    "needN": 71,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 1713,
+    "name": "Ankh of Life",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 37,
+    "needN": 30,
     "reasons": [
      "unvalued"
     ],
@@ -8803,8 +8851,8 @@
      0,
      0
     ],
-    "rank": 37,
-    "needN": 78,
+    "rank": 38,
+    "needN": 81,
     "reasons": [
      "unvalued"
     ],
@@ -8827,8 +8875,8 @@
      0,
      0
     ],
-    "rank": 38,
-    "needN": 77,
+    "rank": 39,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -8851,8 +8899,8 @@
      0,
      0
     ],
-    "rank": 40,
-    "needN": 93,
+    "rank": 41,
+    "needN": 96,
     "reasons": [
      "unvalued"
     ],
@@ -8875,8 +8923,8 @@
      0,
      0
     ],
-    "rank": 45,
-    "needN": 63,
+    "rank": 47,
+    "needN": 65,
     "reasons": [
      "unvalued"
     ],
@@ -8899,8 +8947,8 @@
      0,
      0
     ],
-    "rank": 47,
-    "needN": 80,
+    "rank": 49,
+    "needN": 83,
     "reasons": [
      "unvalued"
     ],
@@ -8923,8 +8971,8 @@
      0,
      0
     ],
-    "rank": 49,
-    "needN": 84,
+    "rank": 51,
+    "needN": 87,
     "reasons": [
      "unvalued"
     ],
@@ -8947,8 +8995,8 @@
      0,
      0
     ],
-    "rank": 53,
-    "needN": 82,
+    "rank": 55,
+    "needN": 85,
     "reasons": [
      "unvalued"
     ],
@@ -8971,8 +9019,8 @@
      0,
      0
     ],
-    "rank": 54,
-    "needN": 83,
+    "rank": 56,
+    "needN": 86,
     "reasons": [
      "unvalued"
     ],
@@ -8995,8 +9043,8 @@
      0,
      0
     ],
-    "rank": 55,
-    "needN": 30,
+    "rank": 57,
+    "needN": 31,
     "reasons": [
      "unvalued"
     ],
@@ -9019,8 +9067,8 @@
      0,
      0
     ],
-    "rank": 56,
-    "needN": 52,
+    "rank": 58,
+    "needN": 53,
     "reasons": [
      "unvalued"
     ],
@@ -9043,8 +9091,8 @@
      0,
      0
     ],
-    "rank": 57,
-    "needN": 61,
+    "rank": 59,
+    "needN": 62,
     "reasons": [
      "unvalued"
     ],
@@ -9067,8 +9115,8 @@
      0,
      0
     ],
-    "rank": 58,
-    "needN": 73,
+    "rank": 60,
+    "needN": 75,
     "reasons": [
      "unvalued"
     ],
@@ -9091,8 +9139,8 @@
      0,
      0
     ],
-    "rank": 59,
-    "needN": 53,
+    "rank": 62,
+    "needN": 54,
     "reasons": [
      "unvalued"
     ],
@@ -9115,8 +9163,8 @@
      0,
      0
     ],
-    "rank": 60,
-    "needN": 54,
+    "rank": 63,
+    "needN": 55,
     "reasons": [
      "unvalued"
     ],
@@ -9139,8 +9187,8 @@
      0,
      0
     ],
-    "rank": 61,
-    "needN": 55,
+    "rank": 64,
+    "needN": 56,
     "reasons": [
      "unvalued"
     ],
@@ -9163,8 +9211,8 @@
      0,
      0
     ],
-    "rank": 62,
-    "needN": 56,
+    "rank": 65,
+    "needN": 57,
     "reasons": [
      "unvalued"
     ],
@@ -9187,8 +9235,8 @@
      0,
      0
     ],
-    "rank": 63,
-    "needN": 57,
+    "rank": 66,
+    "needN": 58,
     "reasons": [
      "unvalued"
     ],
@@ -9211,8 +9259,8 @@
      0,
      0
     ],
-    "rank": 66,
-    "needN": 59,
+    "rank": 69,
+    "needN": 60,
     "reasons": [
      "unvalued"
     ],
@@ -9235,8 +9283,8 @@
      0,
      0
     ],
-    "rank": 67,
-    "needN": 72,
+    "rank": 70,
+    "needN": 74,
     "reasons": [
      "unvalued"
     ],
@@ -9259,8 +9307,8 @@
      0,
      0
     ],
-    "rank": 68,
-    "needN": 67,
+    "rank": 71,
+    "needN": 69,
     "reasons": [
      "unvalued"
     ],
@@ -9283,8 +9331,8 @@
      0,
      0
     ],
-    "rank": 69,
-    "needN": 101,
+    "rank": 72,
+    "needN": 105,
     "reasons": [
      "unvalued"
     ],
@@ -9307,8 +9355,8 @@
      0,
      0
     ],
-    "rank": 70,
-    "needN": 45,
+    "rank": 73,
+    "needN": 46,
     "reasons": [
      "unvalued"
     ],
@@ -9331,8 +9379,8 @@
      0,
      0
     ],
-    "rank": 71,
-    "needN": 102,
+    "rank": 74,
+    "needN": 106,
     "reasons": [
      "unvalued"
     ],
@@ -9355,8 +9403,8 @@
      0,
      0
     ],
-    "rank": 72,
-    "needN": 31,
+    "rank": 75,
+    "needN": 32,
     "reasons": [
      "unvalued"
     ],
@@ -9379,8 +9427,8 @@
      0,
      0
     ],
-    "rank": 73,
-    "needN": 71,
+    "rank": 76,
+    "needN": 73,
     "reasons": [
      "unvalued"
     ],
@@ -9403,8 +9451,8 @@
      0,
      0
     ],
-    "rank": 79,
-    "needN": 64,
+    "rank": 82,
+    "needN": 66,
     "reasons": [
      "unvalued"
     ],
@@ -9427,8 +9475,8 @@
      0,
      0
     ],
-    "rank": 80,
-    "needN": 65,
+    "rank": 83,
+    "needN": 67,
     "reasons": [
      "unvalued"
     ],
@@ -9451,8 +9499,8 @@
      0,
      0
     ],
-    "rank": 81,
-    "needN": 48,
+    "rank": 84,
+    "needN": 49,
     "reasons": [
      "unvalued"
     ],
@@ -9475,8 +9523,8 @@
      0,
      0
     ],
-    "rank": 82,
-    "needN": 42,
+    "rank": 85,
+    "needN": 43,
     "reasons": [
      "unvalued"
     ],
@@ -9499,12 +9547,35 @@
      0,
      0
     ],
-    "rank": 90,
-    "needN": 41,
+    "rank": 93,
+    "needN": 42,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "trinket1",
+    "id": 274615,
+    "name": "Heart of the Primeval",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 97,
+    "needN": 64,
+    "reasons": [
+     "guide"
+    ]
    }
   ],
   "waist": [
