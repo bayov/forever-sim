@@ -457,6 +457,14 @@ func (shaman *Shaman) applyFlurry() {
 			aura.Activate(sim)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+			// An item's chance on hit strike (Brain Hacker's hit, The Blackrock Slicer's Wound) gives
+			// no Flurry under Forever when it crits, as it gives no Maelstrom Weapon stack. Settled
+			// 2026-12-07 on the user's Brain Hacker logs (Nov 26 to 30, 5/5): 0 of 65 Brain Hacker
+			// crits with no other melee crit within 150 ms gave Flurry, against 1,429 of 1,431 for
+			// white swing and Stormstrike crits alike. wowsims/forever gives none either.
+			if shaman.Env.IsForever() && spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
+				return
+			}
 			if spell.ProcMask.Matches(core.ProcMaskMelee) && result.Outcome.Matches(core.OutcomeCrit) {
 				talentAura.Activate(sim)
 				if talentAura.IsActive() {
