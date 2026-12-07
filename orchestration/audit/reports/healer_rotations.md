@@ -1,53 +1,49 @@
-# healer_rotations pass 42 (master ba4bd132d, 2026-12-06)
+# healer_rotations pass 43 (master d20ea619b, 2026-12-07)
 
-Result: **quiet**. Last audited 6069ef8be.
+Result: **quiet**. Last audited 3d9be5f2b.
 
 ## What changed
 
-Watched files: `sim/paladin/{holy_shield,holy_shock,holy_talents,seal_of_fury}.go`, `sim/priest/talents.go`,
-`sim/shaman/talents.go` (Dec 7 hotfix push 114623 tuning: c32b85984, 158e24386, 8db33fb83, d1c2861b9).
-
-| change | reaches healbench? |
-|---|---|
-| Holy Shock heal base points now the hotfix rows' rounded values (137/187/276/384) instead of base x1.2 | yes, Holy paladin; a rounding-size change |
-| Oath of Light per level from the rows' table (10 / 2.917 / 5.75) instead of x1.5 | yes, Holy paladin; second effect +1.4% over x1.5, others equal |
-| Holy Shield, Seal of Fury | no (Protection / Retribution) |
-| Improved Mind Flay 25% -> 35% at rank 2 | no (Shadow) |
-| Shaman: equip-proc-suppressed hits skip a talent proc (Maelstrom Weapon) | no healer row moved |
-
-No healer APL, healbench request, encounter file, `tools/healbench/main.go` or the raid filler
-(`tools/dps_report/req/mage__frost.json`) changed.
+Watched files: the Restoration druid and shaman Phase 0 gear re-rank (1478d1f80, 9b910ab67 and the
+`ui/restoration_{druid,shaman}` bis/shortlist/gear_sets files). The four resto healbench requests
+(`druid_restoration{,_raid}`, `shaman_restoration{,_raid}`) changed only their `equipment` (items and
+enchants: druid Arcanum of Focus head, Staff of Metanoia + Spellblasting, Thick Armor Kit for Mystic Rugged
+on chest; shaman five slots plus Enchant Cloak - Resistance). No APL line, `sim/**`, encounter file,
+`tools/healbench/main.go` or the raid filler changed.
 
 ## Baseline
 
-`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`, each request in its role on
-all 7 boss files. 56 of 63 rows byte-identical to the ref; the 7 that moved are all `paladin_holy` (tank):
+`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`. 35 of 63 rows byte-identical
+(all paladin and priest rows); the 28 resto druid and shaman rows moved, as the gear change explains.
 
-| boss | carry ref -> now | mana left | other deaths | tank deaths |
-|---|---|---|---|---|
-| onyxia | 1.461 -> 1.462 | 5033 -> 5036 | 0.0% | 0.0% |
-| broodlord | 1.042 -> 1.043 | 4714 -> 4704 | 0.4% | 0.4% |
-| chromaggus | 0.944 -> 0.941 | 1055 -> 1058 | 7.8% -> 7.1% | 10.5% -> 9.9% |
-| golemagg | 1.984 -> 1.984 | 5009 -> 5021 | 0.0% | 0.0% |
-| magmadar | 2.097 -> 2.102 | 5042 -> 5038 | 0.0% | 0.0% |
-| ragnaros | 0.633 -> 0.634 | 2871 -> 2873 | 76.4% -> 76.5% | 83.0% -> 83.1% |
-| vaelastrasz | 0.922 -> 0.924 | 4793 -> 4793 | 0.8% | 7.5% -> 7.3% |
+| request | mean carry delta | largest | mana left at the end |
+|---|---|---|---|
+| druid_restoration (tank) | +0.014 | magmadar +0.034, chromaggus +0.021 | about -750 (less Intellect) |
+| druid_restoration_raid | -0.014 | magmadar -0.075, ragnaros -0.051, onyxia +0.036 | about -800 |
+| shaman_restoration (tank) | +0.023 | chromaggus +0.088 (mana 723 -> 1479, tank deaths 5.4% -> 0.6%) | about +850 |
+| shaman_restoration_raid | +0.001 | vaelastrasz +0.039, broodlord -0.028 | about +850 |
 
-Largest move 0.005 carry, well under the 0.02 bar; mixed sign, consistent with a slightly different
-Holy Shock heal reshuffling the stream. `paladin_holy_raid` is byte-identical. Ref re-based
-(`ref/healer_bench/summary.tsv`).
+The druid raid drop looked large, so I A/B'd the old and new equipment (request at 3d9be5f2b vs master), 4,000 it,
+raid role, same seed:
+
+| boss | old | new | delta |
+|---|---|---|---|
+| onyxia | 1.125 | 1.145 | +0.020 |
+| broodlord | 1.049 | 1.044 | -0.005 |
+| chromaggus | 1.326 | 1.333 | +0.007 |
+| golemagg | 2.854 | 2.885 | +0.031 |
+| magmadar | 2.096 | 2.061 | -0.035 |
+| ragnaros | 1.483 | 1.474 | -0.009 |
+| vaelastrasz | 1.278 | 1.283 | +0.005 |
+
+Mean +0.002: the new list is even for the raid druid, and the 1,000-it Magmadar/Ragnaros drops were mostly noise.
+Gear picks (e.g. Thick Armor Kit over Mystic Rugged on a healer's chest) are `healer_gear`'s to judge.
+
+No healer runs out of mana before its fight ends at the boss files' lengths. Druid tank Vaelastrasz OOM moved from
+95 to 88 s, but the fight is 17 s.
 
 ## Rotation lines
 
-No healer rotation changed and no row moved past noise, so the open findings' one-line tests
-were not re-run this pass. Open findings stand as filed (Holy/Disc priest mana on Chromaggus,
-Wild Growth gate, raid filler pin, etc.).
+No APL changed since pass 42, so I tried no new one-line changes. The open findings stand as filed.
 
-## New findings
-
-None.
-
-## Notes for the next pass
-
-- A fresh checkout needs `make sim/core/proto/api.pb.go` before `go build ./tools/healbench`
-  (the setup script installs protoc but doesn't generate the Go protos).
+`ref/healer_bench/summary.tsv` was re-based on this run.

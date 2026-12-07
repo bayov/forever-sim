@@ -2,13 +2,20 @@
 
 ## Open
 
-### healer_gear-20261206-1: The Restoration druid and Restoration shaman lists wear Watcher's Signet of Brilliance (275977), which the pool now excludes
-- severity: medium (finger slot of two lists, four requests and the shaman Alliance copy; carry effect unmeasured)
-- affects: druid_restoration, shaman_restoration (gear sets, tools/healbench/req/{druid,shaman}_restoration{,_raid}.json, shaman alliance set)
-- found: 2026-12-06, master 6069ef8bead9
-- evidence: python3 tools/audit/gear/phase0_check.py: "275977 is excluded from the pool: Not in Phase 0 (user, 2026-12-06): no Watchers rings yet". grep -l 275977 hits both gear sets, the shaman alliance set and the four requests. Priest, paladin and Disc lists do not wear it.
-- proposed fix: re-rank the finger slot without 275977 for both specs (with the 22659 neck fix for the druid), copy the sets into the requests, refresh scores.
+
+
+### healer_gear-20261126-1: The Holy priest and Holy paladin lists score about 1.4% above what their requests sim on the bench
+- severity: low (1.9 and 1.7 points of carry; picks may be ranked on a biased estimate)
+- affects: priest_holy (ui/healing_priest/bis/level60_phase0_priest_holy.bis.json), paladin_holy (ui/holy_paladin/bis/level60_phase0_paladin_holy.bis.json)
+- found: 2026-11-26, phase0-tankheal 3e9748641
+- evidence: tools/audit/healer_rotations/baseline.sh, 1,000 iterations, healbench's seed, 7 bosses per role, score = 100 x mean carry with the roles weighed alike: priest_holy (1.194 + 1.440) / 2 = 131.7 against the list's 133.59 (the spec notes' own step 9 also has 131.7); paladin_holy (1.100 + 1.343) / 2 = 122.2 against 123.91 (notes 123.4). shaman_restoration 127.5 against 127.63 and priest_discipline 122.8 against 122.23 match. Standards 43: the request sims to its list's score within noise (about 0.3 points here).
+- new evidence (2026-12-06, master d7ac19d259): 86a5026eb retuned the paladin_holy requests for the Dec 7 tuning (equipment unchanged, requests still equal the gear set); phase0_check now flags paladin_holy list score 145.88 as -2.1% off the Healing bench's 148.94, so the list's score is stale after the retune. Other four healer rows within tolerance.
+- new evidence (2026-12-07, master d20ea619): phase0_check also flags druid_restoration list 146.81 (-3.7% off the Healing bench 152.51) and shaman_restoration 145.74 (-3.1% off 150.39); the bench tgz (a1409d3ca, 12-05) predates the new lists (made 12-07), so it is likely just stale, not yet a list error. Recheck after the next bench refresh.
+- proposed fix: score the final set with the full carry at -heal-seed 101 and at healbench's seed; if healscore's linear estimate (docs/healing_sim.md, The rotopt objective) is what's off, re-rank the picks that won by less than the gap with the full carry.
 - needs: worker fix
+
+
+## Resolved
 
 ### healer_gear-20271127-2: The Restoration druid list wears Medallion of the Dawn (22659), an Armaments of Battle reward ruled out of Forever
 - severity: medium (neck slot of the only landed druid list and both druid requests; carry effect unmeasured)
@@ -18,18 +25,16 @@
 - new evidence (2026-12-06, master fec6eefac0): still open after the 12-04 re-rank (list score now 151.7); 22659 is in the gear set and both requests (grep -c 22659).
 - proposed fix: re-rank the neck without 22659 (as done for paladin and shaman), copy the set into the two requests, refresh the score.
 - needs: worker fix
+- resolved: 2026-12-07, 1478d1f80 (master d20ea619; 22659 absent from the druid set and both requests)
 
-### healer_gear-20261126-1: The Holy priest and Holy paladin lists score about 1.4% above what their requests sim on the bench
-- severity: low (1.9 and 1.7 points of carry; picks may be ranked on a biased estimate)
-- affects: priest_holy (ui/healing_priest/bis/level60_phase0_priest_holy.bis.json), paladin_holy (ui/holy_paladin/bis/level60_phase0_paladin_holy.bis.json)
-- found: 2026-11-26, phase0-tankheal 3e9748641
-- evidence: tools/audit/healer_rotations/baseline.sh, 1,000 iterations, healbench's seed, 7 bosses per role, score = 100 x mean carry with the roles weighed alike: priest_holy (1.194 + 1.440) / 2 = 131.7 against the list's 133.59 (the spec notes' own step 9 also has 131.7); paladin_holy (1.100 + 1.343) / 2 = 122.2 against 123.91 (notes 123.4). shaman_restoration 127.5 against 127.63 and priest_discipline 122.8 against 122.23 match. Standards 43: the request sims to its list's score within noise (about 0.3 points here).
-- new evidence (2026-12-06, master d7ac19d259): 86a5026eb retuned the paladin_holy requests for the Dec 7 tuning (equipment unchanged, requests still equal the gear set); phase0_check now flags paladin_holy list score 145.88 as -2.1% off the Healing bench's 148.94, so the list's score is stale after the retune. Other four healer rows within tolerance.
-- proposed fix: score the final set with the full carry at -heal-seed 101 and at healbench's seed; if healscore's linear estimate (docs/healing_sim.md, The rotopt objective) is what's off, re-rank the picks that won by less than the gap with the full carry.
+### healer_gear-20261206-1: The Restoration druid and Restoration shaman lists wear Watcher's Signet of Brilliance (275977), which the pool now excludes
+- severity: medium (finger slot of two lists, four requests and the shaman Alliance copy; carry effect unmeasured)
+- affects: druid_restoration, shaman_restoration (gear sets, tools/healbench/req/{druid,shaman}_restoration{,_raid}.json, shaman alliance set)
+- found: 2026-12-06, master 6069ef8bead9
+- evidence: python3 tools/audit/gear/phase0_check.py: "275977 is excluded from the pool: Not in Phase 0 (user, 2026-12-06): no Watchers rings yet". grep -l 275977 hits both gear sets, the shaman alliance set and the four requests. Priest, paladin and Disc lists do not wear it.
+- proposed fix: re-rank the finger slot without 275977 for both specs (with the 22659 neck fix for the druid), copy the sets into the requests, refresh scores.
 - needs: worker fix
-
-
-## Resolved
+- resolved: 2026-12-07, 1478d1f80 and 9b910ab67 (master d20ea619; 275977 absent from both gear sets, the shaman Alliance set and the four requests)
 
 ### healer_gear-20271127-1: The Holy paladin and Restoration shaman requests still wear Armaments of Battle rewards that 6bd2d60a2 took out of the lists
 - severity: medium (the requests the healbench and the race sims run are not the lists the report names; paladin_holy list score fell 123.91 to 122.89 in the re-rank)

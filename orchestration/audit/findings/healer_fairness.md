@@ -2,6 +2,23 @@
 
 ## Open
 
+### healer_fairness-20261207-1: the Restoration druid and shaman wear the 1206 re-rank (item pool and shortlist) while the Holy paladin and both priests keep their 12-05 lists, and that alone reorders tank healers 2-4
+- severity: high (moves specs' places: tank Holy priest 2nd -> 4th, druid 3rd -> 2nd, shaman 4th -> 3rd; margins 0.004-0.012)
+- affects: tank and raid roles, all five healer specs; `tools/healbench/req/*.json`, `ui/dps_report/data/heal_builds.json`
+- found: 2026-12-07, master d20ea619b
+- evidence: 1478d1f80 / 8b99af933 / 9b910ab67 re-ranked the Restoration druid and shaman Phase 0 lists on the item pool and
+  shortlist and put them in their healbench requests (each request equals its gear set); `ui/holy_paladin/bis` and
+  `ui/healing_priest/bis` were last touched at 0c9658322 (12-05), so those three specs are not re-ranked under the same
+  method (standards 43: same pool and rules). No sim code, boss file, filler or tank request changed in 3d9be5f2b..d20ea619b.
+  Bench (seed 101, 1,000 it, `ref/healer_fairness/bench_d20ea61.tsv`; the 35 cells of unchanged requests re-ran identical):
+  tank druid 1.311 -> 1.326, tank shaman 1.300 -> 1.322 (Chromaggus +0.088), raid druid 1.605 -> 1.591, raid shaman
+  1.586 -> 1.587. Tank row now Disc 1.341, druid 1.326, shaman 1.322, Holy priest 1.314, paladin 1.299. Whether the
+  paladin and priests would gain as much from the same re-rank is not measured (it is a gear search, not a pass job).
+- proposed fix: run the same re-rank (item pool and shortlist, report score) for the Holy paladin, Holy priest and
+  Discipline priest, put the lists in their healbench requests, then regenerate the healer rows of `heal_builds.json`.
+  Until then the page should not present tank places 2-4 as settled.
+- needs: orchestrator fix
+
 ### healer_fairness-20261206-1: the page's raid healer carry predates the Frost mage filler's Phase 0 re-rank, which cut every raid healer 0.11-0.13
 - severity: medium (the page's raid carries are 6-7% high; the raid order is unchanged)
 - affects: `ui/dps_report/data/heal_builds.json`, raid role (Holy priest, druid, shaman, paladin); the tank row is unchanged
@@ -17,6 +34,9 @@
 - needs: orchestrator fix
 - 2026-12-06, master ba4bd132d (pass 46): still open; `heal_builds.json` unchanged (raid 1.8244 / 1.739 / 1.708 / 1.6811),
   bench raid row unchanged (1.703 / 1.605 / 1.586 / 1.570, `bench_ba4bd13.tsv`). The tank paladin is now 1.299 (page 1.2976).
+- 2026-12-07, master d20ea619b (pass 47): still open and wider; `heal_builds.json` unchanged since a1409d3ca, while the
+  druid and shaman re-gear (-20261207-1) moved their bench rows too: tank druid 1.326 (page 1.3111), tank shaman 1.322
+  (page 1.2997), raid 1.703 / 1.591 / 1.587 / 1.570 (page 1.8244 / 1.739 / 1.708 / 1.6811). `bench_d20ea61.tsv`.
 
 ### healer_fairness-20261124-1: the raid role's filler is the DPS report's Frost mage, so its move to Phase 0 gear cut every raid healer's carry 1-3%, unevenly, and put the shaman last
 - severity: high (raid shaman 1.390 -> 1.344, second-to-last to last; raid druid 1.385 -> 1.372, last to third)

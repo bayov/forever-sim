@@ -1,16 +1,16 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T19:10:17Z",
- "pass": 46,
+ "last_pass_at": "2026-12-07T06:50:59Z",
+ "pass": 47,
  "result": "quiet",
- "note": "Pass 46, master ba4bd132d: Holy Shock heal base and Oath of Light per level now push 114623's rows (137/187/276/384; 10/2.91667/5.75, FoL 175): match. Prot, Shadow and Enhancement changes reach no heal. Paladin and priest tests pass.",
+ "note": "Pass 47, master d20ea619b: only the Resto druid and shaman healbench requests changed (gear re-rank: plain stat items, same 6-piece sets, stat-only enchants). No heal, talent or engine change.",
  "client_build": "1.60.1.71309",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-05T02:13:00Z",
   "prev": "https://us.forums.blizzard.com/en/wow/t/2403040/19"
  },
- "checked_at": "2026-12-07T00:57:11Z"
+ "checked_at": "2026-12-07T07:13:44Z"
 }

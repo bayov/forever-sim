@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-07T00:49:14Z",
- "pass": 130,
+ "last_pass_at": "2026-12-07T07:05:00Z",
+ "pass": 131,
  "result": "findings",
- "note": "pass 130: master 3d9be5f2b. Shared 20k run; no sim change since ba4bd132d. Rogue re-rank requests match their verify.dps within 0.8; published.dps and builds.json still old for rogues (+50 to +67). Drift not rerun.",
+ "note": "pass 131: master d20ea619b. Shared 20k run; no sim/proto/mksettings change since 3d9be5f2b (gear re-rank requests only). Hunters now match published/verify; metas lag elsewhere (existing finding). Drift not rerun (no mksettings binary).",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T00:57:11Z",
+ "checked_at": "2026-12-07T07:13:44Z",
  "baseline": "a80418a23c"
 }

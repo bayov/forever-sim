@@ -1,45 +1,56 @@
-# Healer fairness pass 46 (2026-12-06, master ba4bd132d)
+# Healer fairness pass 47 (2026-12-07, master d20ea619b)
 
-Result: quiet. The Dec 7 hotfix rows' exact values for Holy Shock's heal and Oath of Light move only the tank paladin,
-1.298 -> 1.299 (now tied with the shaman's 1.300); the other 57 cells are identical to pass 45. Still open: -20261206-1
-(the page's raid row is stale), -20261124-1, -20261115-1, -20261104-4.
+Result: findings. The Restoration druid and shaman healbench requests took the 1206 Phase 0 re-rank (item pool and
+shortlist); the Holy paladin and both priests did not, and that gear gap alone reorders tank healers 2-4
+(healer_fairness-20261207-1, high). Still open: -20261206-1 (page stale, now for the tank druid and shaman too),
+-20261124-1, -20261115-1, -20261104-4.
 
-## What changed (6069ef8be..ba4bd132d)
+## What changed (3d9be5f2b..d20ea619b)
 
 | File | Change | Reaches a healer? |
 |---|---|---|
-| `sim/paladin/holy_shock.go` | heal base points from hotfix push 114623 (137 / 187 / 276 / 384) instead of x1.2 | yes, both paladins (rounding only: 114 -> 137 is x1.2018, 156 -> 187 x1.1987) |
-| `sim/paladin/holy_talents.go` | Oath of Light per-level from the rows (10 / 2.9167 / 5.75) instead of x1.5 | the tank paladin only (no Oath line in the raid preset); effect 1 is 2.875 -> 2.917 |
-| `sim/paladin/holy_shield.go`, `seal_of_fury.go` | Protection / Retribution tuning | no healer request |
-| `sim/priest/talents.go` | Improved Mind Flay rank 2 25% -> 35% | no: Shadow talent, no healer request takes it |
-| `sim/shaman/talents.go` | item proc hits give no Maelstrom Weapon stack | no: Enhancement talent |
-| `sim/core/buffs.go`, `debuffs.go` | Trueshot Aura / Hunter's Mark lower ranks; set proc aura dedup | no healer request or filler wears these |
+| `tools/healbench/req/druid_restoration{,_raid}.json` | 10 items / enchants from the re-ranked list (1478d1f80, 9b910ab67) | yes, both druids |
+| `tools/healbench/req/shaman_restoration{,_raid}.json` | 6 items / enchants from the re-ranked list (b27b63e31, 8b99af933) | yes, both shamans |
+| `ui/restoration_{druid,shaman}/bis`, `gear_sets` | the re-ranked lists, shortlists, Alliance shaman copy | via the requests above |
+| `tools/tankbench/req/druid_bear_*.json` | bear gear | no (the bench tank is the warrior) |
 
-No healbench request, `tools/healbench/main.go`, boss file or the raid filler (`mage__frost.json`) changed.
+No sim code, `tools/healbench/main.go`, healscore, boss file, the raid filler (`mage__frost.json`) or the bench tank changed.
+Each of the nine requests equals its spec's `level60_phase0_*.gear.json` (checked with jq); tank and raid requests of a
+spec wear the same gear.
 
 ## Same terms
 
-Unchanged since pass 45: level, gear sets, consumables, buffs, race rule, heal assignments, reaction time, cancelling,
-the shared raid filler.
+Unchanged but gear: level, consumables, buffs, race rule, heal assignments, reaction time, cancelling, the shared filler.
+Gear is now uneven in method: druid and shaman on the 1206 re-rank, paladin and priests on their 12-05 lists
+(`ui/holy_paladin/bis`, `ui/healing_priest/bis` last at 0c9658322). Standards 43 asks for the same pool and rules for
+all; this is a re-rank round in progress (the tank pass notes the same state for paladin and bear), but until it ends
+the ranking compares two gear methods.
 
-## Comparison (seed 101, 1,000 it, all 63 cells, `ref/healer_fairness/bench_ba4bd13.tsv`)
+## Comparison (seed 101, 1,000 it, all 63 cells, `ref/healer_fairness/bench_d20ea61.tsv`)
 
-Mean carry of 7 boss files.
+Mean carry of 7 boss files. Built with `go build --tags=with_db` (without the tag every request panics on the tank's
+Helm of Valor, a hidden item). The 35 cells of unchanged requests re-ran identical to pass 46 (priest_holy's 14 cells
+were copied from `bench_ba4bd13.tsv` after 3 of them re-ran identical).
 
 | Role | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Tank | Disc 1.341 | Holy priest 1.314 | Druid 1.311 | Shaman 1.300 | Paladin 1.299 |
-| Raid | Holy priest 1.703 | Druid 1.605 | Shaman 1.586 | Paladin 1.570 | |
+| Tank | Disc 1.341 | Druid 1.326 | Shaman 1.322 | Holy priest 1.314 | Paladin 1.299 |
+| Raid | Holy priest 1.703 | Druid 1.591 | Shaman 1.587 | Paladin 1.570 | |
 
-Changed cells (tank paladin, carry pass 45 -> 46): Onyxia 1.461 -> 1.462, Brood 1.042 -> 1.043, Chromaggus 0.944 -> 0.941,
-Magmadar 2.097 -> 2.102, Ragnaros 0.633 -> 0.634, Vaelastrasz 0.922 -> 0.924; Golemagg identical. The raid paladin's 7 cells
-are identical (the Holy Shock rounding doesn't move them at 1,000 it). Spread: tank 3.2%, raid 8.5%; both orders unchanged
-(tank shaman and paladin a tie inside noise).
+| Request | pass 46 | pass 47 | largest cell move |
+|---|---|---|---|
+| druid tank | 1.311 | 1.326 | Magmadar +0.034, Chromaggus +0.021, Ragnaros EHPS 537 -> 577 |
+| druid raid | 1.605 | 1.591 | Magmadar -0.075, Ragnaros -0.051, Onyxia +0.036 |
+| shaman tank | 1.300 | 1.322 | Chromaggus +0.088 |
+| shaman raid | 1.586 | 1.587 | Vaelastrasz +0.039, Brood -0.028 |
+
+Spread: tank 3.2% (1.299-1.341), raid 8.5% (1.570-1.703). Tank places 2-4 lie within 0.012; the raid druid and shaman tie
+(0.004). The re-rank lifts both tank presets and leaves the raid ones flat or lower, as one list serves both roles.
 
 ## Against the logs
 
 Unchanged: no healing by class in the boss files (-20261104-4); composition (priest 5.1, shaman 3.0, paladin 1.7, druid 1.2
-of 11) puts priests first, as the sim does.
+of 11) puts priests first, as the sim does in the raid role.
 
 ## Roles
 
@@ -47,6 +58,6 @@ Unchanged: tank presets in the tank role, raid presets in the raid role, each fi
 
 ## Findings
 
-- No new finding.
-- -20261206-1: still open; `heal_builds.json` still shows the raid row 1.8244 / 1.739 / 1.708 / 1.6811 (bench 1.703 / 1.605 /
-  1.586 / 1.570). The tank paladin's +0.001 is inside the page's rounding, not worth a finding of its own.
+- New: healer_fairness-20261207-1 (high): re-rank asymmetry, druid and shaman vs paladin and priests.
+- -20261206-1: still open; `heal_builds.json` unchanged since a1409d3ca, now stale for the tank druid (1.3111 vs 1.326)
+  and shaman (1.2997 vs 1.322) as well as the raid row.

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T19:10:00Z",
- "pass": 48,
- "result": "findings",
+ "last_pass_at": "2026-12-07T06:55:00Z",
+ "pass": 49,
+ "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T00:57:11Z",
+ "checked_at": "2026-12-07T07:13:44Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -32,5 +32,5 @@
    ]
   }
  },
- "note": "Pass 48: Dec 7 Fury/Holy Shield exact rows (push 114696) verified tier 1; Maelstrom Weapon item-proc exclusion has no Warden reach; new low finding: TestForeverWardenTank fails after the Warden Balanced re-rank gear (block/parry 4.8% < test's 5%)."
+ "note": "Pass 49: only the three Feral tank requests changed (gear re-rank: Enraged Idol, Idol of Brutality, The Unstoppable Force with Recovery 8721); every effect they bring is implemented and tested or settled as boss-inert; druid tank and tankscore tests pass; Warden test still red (20261206-1)."
 }

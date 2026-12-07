@@ -1,27 +1,28 @@
-# Fairness pass 81 (2026-12-07, master 3d9be5f2b)
+# Fairness pass 82 (2026-12-07, master d20ea619b)
 
-Previous: pass 80 at ba4bd132d (baseline sweep ba4bd132d). Client 1.60.1.71309. Due: 68 watched files changed (19 commits, all the rogue gear re-rank round 1206, plus 3d9be5f2b Speedy Racer Goggles seen in game).
+Previous: pass 81 at 3d9be5f2b (baseline sweep 3d9be5f2b). Client 1.60.1.71309. Due: 134 watched files changed (67 commits): the hunter, druid and Elemental gear re-rank round 1206 and its merges.
 
-## What changed (ba4bd132d..3d9be5f2b, gated paths)
-- Rogue: all six Phase 0 lists re-ranked on the new pick process and the Dec 7 hotfixes (cec2e2d47, fd1bf2a79, 0aa2f7bd6, fd538b600, e4c6d27dc, e569ac5f1, aa1492735, 7682bf9f6, 9a5e4a24a); requests wear them (b75a34ea4); Alliance copies for Assassination, SF Daggers, Combat Swords, SF Swords (989fa352a); race rows and verify at 20k (d3f25134a, round file orchestration/round_notes_2026-11-11/gear_rerank_rogue_1206.md).
-- No sim, proto, standards, preset or APL change. 3d9be5f2b touches only metadata (hidden_items.json fetch date; 9653 is a cloth Agi / Int head no DPS build wants).
+## What changed (3d9be5f2b..d20ea619b, gated paths)
+- Hunter: BM, MM, SV, LW lists re-ranked without the user's skipped items; faction copies, requests and race rows (a988fe6f7, 5512ee99b, 6590b13a9, aa8a7993f and the merges).
+- Druid: Balance legs re-ranked without Ironfeather Leggings (59c8c23bd); Balance and Feral Horde copies and race rows (b53e08b70, d511219cc).
+- Elemental: ranged Totem of Thunder 228176 (77b601fa1); belt and legs untouched.
+- No sim, proto, database, standards, preset or APL change.
 
 ## What I checked
-Full 5k race sweep (sweep.py, every race, every base request) on the shared 3d9be5f2b CLI; table.py against the ba4bd132d baseline; phase0_check.py (146 flags); the round file; fillerExplosive on the melee requests.
+5k race sweep (sweep.py) of the 15 changed base requests (hunter, druid, Elemental) on the shared d20ea619b CLI; the other 28 baseline lines carried over (no code or request change for them). table.py against the 3d9be5f2b baseline; phase0_check.py (80 flags); paired 20k race check for Lone Wolf; the druid round notes for the list-vs-request offset.
 
-- **Movement, attributed:** only the six rogue lines changed; every other line of the sweep is byte-identical, so no leak. Combat Swords 986.3 -> 1011.8, SF Daggers 972.2 -> 994.9, SF Swords 1013.3 -> 1035.5, Subtlety 1002.8 -> 1020.0, Mutilate 939.6 -> 954.3, Combat Daggers 938.8 -> 950.5, each within 1 of the round file's verify.py (20k) number.
-- **Published against current:** shared vs_published.txt: 51 of 68 builds off by more than 0.5; rogues now +49.6 to +66.7 for Combat / SF, Subtlety -6.3, Mutilate -2.7. Owned by results-20261206-1; confirmed independently, not duplicated.
-- **Best race against report race:** all six rogues are Undead, the report race, best by 4.5 to 8.8. Others unchanged from pass 80 (fairness-20261203-3, -20261205-1).
-- **Gear (standards 43):** rogue lists on the current sim, ranked at Undead, no skipped or excluded pick, Watchers signets out (Don Julio's Band instead), Horde-only picks given Alliance copies. One flag: Subtlety ranged Deep Jungle Rifle 1.21 over the pick in the screen, +0.4 at the 20k confirm (noise). Hit: Subtlety 7.8% against the 8% cap (search traded the last 0.2% for crit / agility), the rest 9.2 to 12.3%. List dps against the sweep: Combat Swords +0.3, the other five +5.6 to +8.0 (the search scores uses on 90 s; same convention as the other re-ranked lists, e.g. Fire +14.6, Frostfire +10.3). Other specs' lists unchanged (gear-20261206-3 tracks the partial round).
-- **Explosives:** the re-rank swapped equipment only; Mutilate, Combat Swords, Combat Daggers, SF Swords still have no Goblin Land Mine (SF Daggers, Subtlety do); about +6.5 each (pass 76). Noted under fairness-20261125-2.
-- **Buffs, debuffs, consumables:** no shared change.
+- **Movement, attributed:** all to the re-rank round. LW +24.8, SV +24.0 (variants +24.8 / +26.6), Feral +19.2, Balance +19.1 (Wrath +20.4), BM +4.7, Elemental +2.2 (Mana Tide +3.7), MM -27.7 (variants about -27.5; the skipped helm and legs came off, as fairness-20261206-2 estimated). No leak.
+- **Published against current:** hunter metas current (within 0.3). Balance +19.8, Feral +8.9, Elemental +23.6 still on old published numbers, plus the rest of results-20261206-1. Confirmed independently, not duplicated.
+- **Best race against report race:** new: Lone Wolf High Order over Night Elf, 5k +3.4, paired 20k seeds 1 / 1000003 +3.0 / +2.9 (fairness-20261207-1). MM base: Orc best again (variants High Order +2.4 / +1.4). Balance base: Night Elf best; Wrath High Order +9.0. The rest unchanged (fairness-20261203-3, -20261205-1).
+- **Gear (standards 43):** hunter, Balance and Feral lists on the current sim, no skipped or excluded pick in any list, copy, request or race row. List dps over the request (5k sweep at the report race): Balance +19.1, MM +14.5, LW +12.8, BM +12.6, Elemental +11.4, Feral +10.7, SV +0.1. This is the documented standing offset from counting uses on 90 s (druid round notes, lines 157 and 215; standards 43), applied the same way to every list, so not a finding. Still wearing skipped items: Elemental (18405, 252486), Ret (252486), Destruction (22747).
+- **Buffs, debuffs, consumables, explosives:** no shared change; fairness-20261125-2 unchanged (no melee request in range).
 
-## Ranking (5k sweep, 3d9be5f2b, best race)
-Marksmanship 1045.6, Enhancement 1043.4, SF Swords 1035.5, Feral 1034.7, BM 1023.3, Subtlety 1020.0, Fury 2H 1012.3, Combat Swords 1011.8, Fury DW 1005.4, LW 995.9, SF Daggers 994.9, Arms 994.0, Ret 960.6, Mutilate 954.3, Combat Daggers 950.5 ... Frost 734.4, Smite 682.3. Top over bottom 1.53x. Full table: ref/fairness/table_baseline.md and orchestration/fairness_report.md §1.
+## Ranking (5k sweep, d20ea619b, best race)
+Feral 1053.9, Enhancement 1043.4, SF Swords 1035.5, BM 1028.0, Lone Wolf 1020.7, Subtlety 1020.0, MM 1017.9, Fury 2H 1012.3, Combat Swords 1011.8, Fury DW 1005.4, SF Daggers 994.9, Arms 994.0, Survival 971.2, Ret 960.6 ... Balance 856.6, Arcane 853.3, Frost 734.4, Smite 682.3. Top over bottom 1.54x. Full table: orchestration/fairness_report.md §1 and ref/fairness/table_baseline.md.
 
 ## Findings
-- New: none.
-- Updated: fairness-20261125-2 (four rogues still without the mine after the re-rank), fairness-20261206-2 (rogue lists honour the skips; the five other specs unchanged).
-- Confirmed for other auditors: results-20261206-1 (stale published), gear-20261206-3 (partial re-rank, rogue part now done).
+- New: fairness-20261207-1 (low): Lone Wolf's best race is High Order, +2.9 over Night Elf.
+- Updated: fairness-20261206-2 (MM and Balance now honour the skips; Elemental, Ret, Destruction left), fairness-20261125-1 (base MM settled, variants near noise), fairness-20261118-1 (base Balance settled, Wrath +9.0).
+- Confirmed for other auditors: results-20261206-1 (stale published), gear-20261206-3 (hunter and druid part done).
 
-Baseline refreshed: sweep_baseline.log and table_baseline.md at 3d9be5f2b.
+Baseline refreshed: sweep_baseline.log (15 lines re-simmed, 28 carried) and table_baseline.md at d20ea619b.

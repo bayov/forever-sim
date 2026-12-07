@@ -879,3 +879,16 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-07 00:57 | gear | pass 100 | master 3d9be5f2b | no new findings | rogue lists match gear sets; gear-20261206-2 resolved
 2026-12-07 00:57 | consumables | pass 133 | master 3d9be5f2b | quiet | only rogue gear sets changed; enchants valid
 2026-12-07 00:57 | fairness | pass 81 | master 3d9be5f2b | no new findings | only six rogue builds moved; no leaks; two findings updated
+2026-12-07 07:13 | results | pass 131 | master d20ea619b | no new findings | metas still lag the re-rank; evidence added to results-20261206-1
+2026-12-07 07:13 | rotations | pass 101 | master d20ea619b | quiet | only rotopt tools changed; no APL change
+2026-12-07 07:13 | gear | pass 101 | master d20ea619b | no new findings | phase0_check flags 146 -> 80; Shadow, Smite, Ret still unranked (gear-20261206-3)
+2026-12-07 07:13 | consumables | pass 134 | master d20ea619b | quiet | enchants valid; known caster Revelation lines only
+2026-12-07 07:13 | fairness | pass 82 | master d20ea619b | 1 new findings | LW best race now Skyborne High Order, +2.9 (fairness-20261207-1, low)
+2026-12-07 07:13 | healer_mechanics | pass 47 | master d20ea619b | quiet | only resto gear requests changed
+2026-12-07 07:13 | healer_rotations | pass 43 | master d20ea619b | quiet | resto gear swap only; no mana problems
+2026-12-07 07:13 | healer_gear | pass 28 | master d20ea619b | quiet | Watcher's Signet and Medallion findings resolved
+2026-12-07 07:13 | healer_fairness | pass 47 | master d20ea619b | 1 new findings | paladin and priests not re-ranked; tank places 2-4 within 0.012 (healer_fairness-20261207-1, high)
+2026-12-07 07:13 | tank_mechanics | pass 49 | master d20ea619b | quiet | only bear gear changed
+2026-12-07 07:13 | tank_rotations | pass 48 | master d20ea619b | 1 new findings | bear Max survival Maul threshold 40 -> 15 gains ~+5% (tank_rotations-20261207-1, high)
+2026-12-07 07:13 | tank_gear | pass 30 | master d20ea619b | no new findings | bear sets clean; Watchers rings finding narrowed to non-bear
+2026-12-07 07:13 | tank_fairness | pass 50 | master d20ea619b | quiet | bear re-rank moves places; paladin Balanced still open

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
+  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
  },
- "last_pass_at": "2026-12-06T18:55:00Z",
- "pass": 47,
+ "last_pass_at": "2026-12-07T06:57:46Z",
+ "pass": 48,
  "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Baseline re-run on ba4bd132d (91 runs, 1000 iters). Warrior and Warden rows moved with the Phase 0 gear re-rank (means match the round notes); paladin rows -0.3 to -2.5% from the Dec 7 Fury/Holy Shield rows (target Holy damage taken now scales at the new coefficients). New: 20261206-1 (warrior Balanced HS 40 -> 30, +18.5).",
- "checked_at": "2026-12-07T00:57:11Z"
+ "note": "Only the bear requests changed (equipment-only Phase 0 re-rank); 21 bear rows re-run on d20ea619b at 1000 iters, other rows kept from ba4bd132d. New: 20261207-1 (bear Max survival Maul 40 -> 10..20, +136..+161 at w=3, 3k both seeds).",
+ "checked_at": "2026-12-07T07:13:44Z"
 }
