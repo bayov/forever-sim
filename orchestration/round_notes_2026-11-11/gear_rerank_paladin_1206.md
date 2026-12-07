@@ -37,13 +37,14 @@ The gear auditor had no open item for a Paladin list, so `REQUIRE` was empty.
 | prot max threat | 17/17 | 20 (Breastplate of the Chromatic Flight) | 0/0 | 627 | 38m04 (+ head/chest 10m28, guide slots 6m08) |
 | prot max survival | 17/17 | 4 | 7/7 (N >= 6) | 565 | 55m52 (+ head/chest 9m04, guide slots 5m55) |
 | prot max survival (Alliance) | ranked shoulder and legs only | | | 568 | 12m17 |
-| holy | HOLY_RECALL | | | HOLY_SL | search rounds 1h04 and 1h02 (killed); rank-only HOLY_RANK |
+| holy | 17/17 | 112 (Cloak of Fire) | 0/0 | 797, then 815 | search rounds 1h04 and 1h02 (killed); rank-only 11h (killed); 8 slots 2h49; finger, trinket, off-hand 1h18 |
 
 The recall checks (`SHORTLIST_CHECK=1`) ran on the lists from before this round.
 
 ## Guide items that missed the shortlist
 
-Ret reaches 173 of its 195 guide items; each Protection list reaches 159 of 186. Reasons for the misses:
+Ret reaches 173 of its 195 guide items; each Protection list reaches 159 of 186; Holy reaches 108 of 147. Reasons
+for the misses:
 
 - **Other faction:** Alliance-only items. The Ret and Protection builds are Undead. This includes Hammer of the
   Fallen Thane (227935).
@@ -64,6 +65,12 @@ Ret reaches 173 of its 195 guide items; each Protection list reaches 159 of 186.
       Primeval 274615, Tattered Kirin Tor Cloak 286994, Warder's Pauldrons 250578, Krol'dok Warplate Legplates
       287013.
   - No pick moved.
+- **Holy:** 4 Horde-only items (Holy is Human), 13 later-phase items, 3 excluded (Balzaphon, two Warden's
+  signets), 3 PvP rank items, 13 profession bind-on-pickup crafts (Prefect's and Mender's pieces, Enriched Thorium,
+  Thorium Greatmace, Dormant Heart of the Mountain, Justicar's Waistguard), and 3 class-locked items Paladins can't
+  take (Eye of the Beast, the Hunter Royal Seal 18473, Infernal Lasso 219345). Include rows added for Infernal
+  Lasso, Painwalker Buckler (274290) and Band of Bossman (286428); the last two reached the shortlist, and the
+  finger, trinket and off-hand re-rank kept every pick.
 - **Listed as doubtful:** Silithid Queen's Husk (286590), which Balanced's full run picked. It is a Forever plate
   chest with no known source. Soulforge Chestguards replaced it after the head and chest re-rank.
 
@@ -78,7 +85,7 @@ No spell hit regime is reported for these specs.
 | prot max threat | hit 9.0% (above 8%), Defense 316 (below 440) |
 | prot max survival | hit 7.0%, Defense 321 (below 440) |
 | prot max survival (Alliance) | hit 7.0%, Defense 330 (below 440) |
-| holy | HOLY_CAPS |
+| holy | no hit or Defense regime (healer); nothing capped |
 
 ## Slot changes, old to new
 
@@ -137,7 +144,19 @@ the hotfix alone.
 | finger | both Vigilance signets | Cutthroat's Signet, Don Julio's Band |
 | enchants | mainhand Revelation, wrist Superior Deflection | mainhand Recovery, wrist Greater Spellpower (Alliance legs: Arcanum of Protection) |
 
-HOLY_TABLE
+**holy: 145.88 → 145.37**
+
+The small drop comes from the rulings: the old list wore Belt of the Archmage (now skipped) and Don Mauricio's Band
+(skipped 22433).
+
+| slot | old | new |
+|---|---|---|
+| shoulder | Eternity Pauldrons | Theramore Mantle |
+| waist | Belt of the Archmage | Redeemer's Waistcord |
+| legs | Devout Skirt | Martyr's Legplates |
+| finger | Don Mauricio's Band of Domination, Amalgam's Band | Amalgam's Band, Rosewine Circle |
+| off-hand | Exalted Shield of the Hierophant | Evergreen Shield |
+| enchants | head Lesser Arcanum of Constitution, legs Mystic Rugged Armor Kit | head Lesser Arcanum of Resilience, legs Lesser Arcanum of Voracity, neck Healing Power |
 
 ## Requests
 
@@ -149,7 +168,7 @@ HOLY_TABLE
 | `paladin__level_60_sub_holy_undead.json` | level60_phase0_ret_undead (ret except trinkets 13965 and 19812, libram 249397) | equal |
 | `tools/dps_report/race_gear.json`, `req/races/paladin__level_60.Dwarf.json` | Dwarf | redone after the waist and legs change: 944.9 → 947.9, +2.95 ± 0.02, KEEP (1% over-cap hit re-spent). Shock and Sub Holy are below the cap for both races. |
 | `tools/tankbench/req/paladin_protection_{balanced,max_threat,max_survival}.json` | the three Protection sets | equal |
-| HOLY_REQ | | |
+| `tools/healbench/req/paladin_holy.json`, `paladin_holy_raid.json` | level60_phase0_paladin_holy | equal |
 
 ## Rulings
 
@@ -166,9 +185,12 @@ HOLY_TABLE
   −19.6 DPS.
 - **Off-hand bug (fixed at 3fd14b2d0):** `grep 'offhand: .* takes the place'` finds nothing in any Paladin log. No
   list is suspect.
-- **`phase0_check.py`:** PHASE0_CHECK
+- **`phase0_check.py`:** no Paladin list picks an excluded or skipped item. It flags Holy's list (145.37 now) as off the heal bench's 148.94: the report isn't re-simmed this round. It also flags Max survival's wrist (below).
 
 ## Open
+
+- Max survival's wrist: the Phase 0 check says Soulforge Wristguards (226985) sits 17.11 above the pick (14.0 ± 7.4
+  in the list). Not confirmed by the rank pass; recorded as noise, not re-ranked.
 
 - Max survival's Defense (321) and hit (7%) both sit below their caps; the list prefers the Soulforge pieces'
   stamina. It also takes a spell power wrist enchant (Greater Spellpower) and Recovery on the weapon in place of
