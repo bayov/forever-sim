@@ -439,6 +439,9 @@ func registerShadowOil(character *Character, isMh bool, icd Cooldown) {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
+		// 0.56 is the coefficient in the game files (wowsims/forever EV-0257, also wowsims/sod).
+		// The user's own logs agree: 1679 normal Shadow Oil hits from 11/11 to 11/21 against the
+		// Shadow spell damage on the BayovCore sheet give a slope of 0.53 to 0.57.
 		BonusCoefficient: 0.56,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
@@ -745,6 +748,12 @@ func DragonBreathChiliAura(character *Character) *Aura {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
+		// We take wowsims/sod's full coefficient, but it isn't measured.
+		//
+		// The logs we have (2026-12-08) hold no chili hits from a character with known spell
+		// power. A warrior's hits stay inside 61-69. Another player's hits run 66-75, which fits
+		// some spell power or a Fire damage debuff on the target. wowsims/forever reads the
+		// coefficient from the client, and its test expects the chili to gain spell power.
 		BonusCoefficient: 1,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
