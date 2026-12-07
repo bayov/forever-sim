@@ -9500,6 +9500,71 @@
       "dc5da2403",
       "ee7eb8e54"
      ]
+    },
+    {
+     "title": "Forever has no 1% spell miss floor: a spell's hit chance can reach 100% at the hit cap (settled on logs)",
+     "kind": "sim",
+     "classes": [
+      "Mage",
+      "Warlock",
+      "Priest",
+      "Shaman"
+     ],
+     "builds": [
+      "mage__fire",
+      "mage__frostfire",
+      "mage__arcane",
+      "priest__smite",
+      "warlock__demonology",
+      "warlock__demonology-duty-curse",
+      "warlock__demonology-duty-recklessness",
+      "warlock__destruction",
+      "warlock__destruction-duty-curse",
+      "warlock__destruction-duty-recklessness",
+      "warlock__destruction_fire",
+      "warlock__destruction_fire-duty-curse",
+      "warlock__destruction_fire-duty-recklessness",
+      "shaman__elemental-level60",
+      "shaman__elemental-level60-mana-tide"
+     ],
+     "commits": [
+      "6b12ca689bdd95c7e860aba001839938c6560a5a"
+     ],
+     "note": "Spells at the hit cap no longer miss 1% of the time. Small gains, +0.1% to +0.8% on the casters at the cap."
+    },
+    {
+     "title": "Weapon proc strikes such as Brain Hacker's give no Judgement of Wisdom mana and, assumed, no Dragonbreath Chili",
+     "kind": "sim",
+     "classes": [
+      "Shaman",
+      "Paladin",
+      "Rogue",
+      "Warrior",
+      "Hunter"
+     ],
+     "builds": [],
+     "commits": [
+      "65cedfe2ce4961a957ba87192085cf8f076c98a2"
+     ],
+     "note": "An item's or enchant's chance on hit strike (Brain Hacker, Blackrock Slicer's Wound and the like) returns no mana from Judgement of Wisdom and, assumed, rolls no Dragonbreath Chili."
+    },
+    {
+     "title": "Crusader's Holy Strength now lands just after Windfury Weapon's strikes",
+     "kind": "sim",
+     "classes": [
+      "Shaman",
+      "Paladin"
+     ],
+     "builds": [
+      "shaman__enhancement-level60",
+      "shaman__enhancement-imp-gw",
+      "shaman__enhancement-water-shield",
+      "shaman__enhancement-mana-tide"
+     ],
+     "commits": [
+      "808b162474da7c832a337108b26a6a8d3073844d"
+     ],
+     "note": "Holy Strength arrives 10 ms after the hit that triggered it, so the Windfury Weapon strikes of that swing no longer benefit from it."
     }
    ],
    "internal": [
@@ -9758,6 +9823,10 @@
     {
      "commit": "1895bde5d",
      "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "1566de8a5592360949a2b9ca7d372a9ba0457462",
+     "why": "Test goldens and hashes only"
     }
    ]
   }
