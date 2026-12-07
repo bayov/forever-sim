@@ -12,7 +12,7 @@
   "hit 8.0% (at 8% hit)"
  ],
  "finalSet": [
-  "hit 8.0% (at 8% hit)"
+  "hit 7.0% (below 8% hit)"
  ],
  "weights": {
   "above 8% hit": [
@@ -65,7 +65,7 @@
    "Spirit 0.0130"
   ]
  },
- "seconds": 0.222162464,
+ "seconds": 0.304486702,
  "slots": {
   "back": [
    {
@@ -88,7 +88,8 @@
     "rank": 1,
     "needN": 1,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
@@ -461,8 +462,7 @@
     "rank": 17,
     "needN": 12,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -765,7 +765,8 @@
     "rank": 3,
     "needN": 1,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
@@ -999,7 +1000,7 @@
     "needN": 10,
     "reasons": [
      "top",
-     "current"
+     "unvalued"
     ],
     "unvalued": "The Elements: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
@@ -1614,8 +1615,7 @@
     "needN": 1,
     "reasons": [
      "top"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "feet",
@@ -1637,8 +1637,10 @@
     "rank": 6,
     "needN": 2,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "feet",
@@ -2087,7 +2089,7 @@
     "rank": 33,
     "needN": 29,
     "reasons": [
-     "current"
+     "unvalued"
     ],
     "unvalued": "The Elements: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
@@ -2396,8 +2398,10 @@
     "rank": 1,
     "needN": 1,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2419,8 +2423,10 @@
     "rank": 2,
     "needN": 2,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2652,8 +2658,7 @@
     "needN": 2,
     "reasons": [
      "top"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -2699,8 +2704,7 @@
     "needN": 4,
     "reasons": [
      "top"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -3055,29 +3059,6 @@
    },
    {
     "slot": "finger1",
-    "id": 18402,
-    "name": "Glowing Crystal Ring",
-    "stats": [
-     5.677435630505352,
-     5.485397324304031,
-     5.677435630505352
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     5.677435630505352,
-     5.485397324304031,
-     5.677435630505352
-    ],
-    "rank": 67,
-    "needN": 61,
-    "reasons": [
-     "current"
-    ]
-   },
-   {
-    "slot": "finger1",
     "id": 13143,
     "name": "Mark of the Dragon Lord",
     "stats": [
@@ -3145,8 +3126,10 @@
     "rank": 2,
     "needN": 2,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "hands",
@@ -3542,10 +3525,8 @@
     "rank": 19,
     "needN": 9,
     "reasons": [
-     "top",
-     "current"
-    ],
-    "picked": true
+     "top"
+    ]
    },
    {
     "slot": "hands",
@@ -4013,8 +3994,7 @@
     "rank": 3,
     "needN": 2,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -4083,7 +4063,8 @@
     "rank": 6,
     "needN": 3,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
@@ -4768,7 +4749,8 @@
     "rank": 2,
     "needN": 2,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ]
    },
    {
@@ -4792,7 +4774,8 @@
     "needN": 1,
     "reasons": [
      "top"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "legs",
@@ -5259,10 +5242,8 @@
     "rank": 23,
     "needN": 16,
     "reasons": [
-     "top",
-     "current"
-    ],
-    "picked": true
+     "top"
+    ]
    },
    {
     "slot": "legs",
@@ -5598,7 +5579,8 @@
     "needN": 1,
     "reasons": [
      "top",
-     "top two-hand"
+     "top two-hand",
+     "current"
     ]
    },
    {
@@ -5622,8 +5604,7 @@
     "needN": 1,
     "reasons": [
      "top",
-     "top two-hand",
-     "current"
+     "top two-hand"
     ]
    },
    {
@@ -6736,7 +6717,8 @@
     "rank": 2,
     "needN": 2,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
@@ -6783,8 +6765,7 @@
     "rank": 4,
     "needN": 4,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -8240,8 +8221,7 @@
     "needN": 1,
     "reasons": [
      "top"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "shoulder",
@@ -8286,8 +8266,10 @@
     "rank": 3,
     "needN": 1,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "shoulder",
@@ -8449,8 +8431,7 @@
     "rank": 10,
     "needN": 3,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -9131,7 +9112,8 @@
     "rank": 1,
     "needN": 1,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
@@ -9201,7 +9183,8 @@
     "rank": 4,
     "needN": 3,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
@@ -9271,8 +9254,7 @@
     "rank": 7,
     "needN": 6,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -10484,8 +10466,7 @@
     "needN": 1,
     "reasons": [
      "top"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "waist",
@@ -10576,8 +10557,10 @@
     "rank": 5,
     "needN": 2,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "waist",
@@ -10783,8 +10766,7 @@
     "rank": 14,
     "needN": 10,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -11210,7 +11192,7 @@
     "needN": 1,
     "reasons": [
      "top",
-     "current"
+     "unvalued"
     ],
     "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
    },
@@ -11234,7 +11216,8 @@
     "rank": 5,
     "needN": 2,
     "reasons": [
-     "top"
+     "top",
+     "current"
     ],
     "picked": true
    },
