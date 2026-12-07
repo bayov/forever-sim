@@ -298,8 +298,7 @@ func (spell *Spell) SpellHitChance(target *Unit) float64 {
 	return hitRating / (SpellHitRatingPerHitChance * 100)
 }
 func (spell *Spell) SpellChanceToMiss(attackTable *AttackTable) float64 {
-	missChance := 0.01
-
+	var missChance float64
 	if spell.Flags.Matches(SpellFlagBinary) {
 		baseHitChance := (1 - attackTable.BaseSpellMissChance) * attackTable.GetBinaryHitChance(spell)
 		missChance = 1 - baseHitChance - spell.SpellHitChance(attackTable.Defender)
@@ -307,7 +306,12 @@ func (spell *Spell) SpellChanceToMiss(attackTable *AttackTable) float64 {
 		missChance = attackTable.BaseSpellMissChance - spell.SpellHitChance(attackTable.Defender)
 	}
 
-	// Always a 1% chance to miss in classic
+	// Always a 1% chance to miss in Classic. Forever has no such floor: the user's level 60
+	// shaman, at 8.5 to 9.3% spell hit, missed 2 of 17,559 spells on mobs at or below level 62
+	// (Nov 13 to 30, settled 2026-12-07), where a floor gives about 176. wowsims/forever has none.
+	if spell.Unit.Env.IsForever() {
+		return max(0, missChance)
+	}
 	return max(0.01, missChance)
 }
 func (spell *Spell) MagicHitCheck(sim *Simulation, attackTable *AttackTable) bool {
