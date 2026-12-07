@@ -483,11 +483,11 @@
 			}
 		},
 		"shaman__enhancement-level60": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.027Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.418Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -511,17 +511,17 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/shaman": "8bd27d26b8328435d8d8425ea958838b83171ce2a29993f1bb874fcb2892ddf8",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/shaman__enhancement-level60.json": "79ee7b6741dd48005e4c3472e835c3e427b2950ff7f35e0cc0c5e819bfdb3d9a",
+				"tools/dps_report/req/shaman__enhancement-level60.json": "01af20e9d3d5c09c7358cd8ccfa0d71b1133ecd14878469a39333668a25bd778",
 				"tools/dps_report/req/shaman__enhancement-level60.meta.json (sim fields)": "bf3f265354aecd2e99287d1eea82e4e21259467b42f167626856dd2066811afb",
-				"assets/database (the entries it wears)": "d42849bb3203c89fa9bfb9a9d4d654fa8ac5cc995e9308441eb5504bb02f74ef"
+				"assets/database (the entries it wears)": "cbd022bf640fd252a67c56f1a6c0f7689b6d58b759cd0243e3808cf500de8cf7"
 			}
 		},
 		"shaman__enhancement-imp-gw": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.009Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.408Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -545,17 +545,17 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/shaman": "8bd27d26b8328435d8d8425ea958838b83171ce2a29993f1bb874fcb2892ddf8",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/shaman__enhancement-imp-gw.json": "6c1e0519800b076d5a427c9e66b2bf64fe61fab475a69b7ca9f5f20b090292da",
+				"tools/dps_report/req/shaman__enhancement-imp-gw.json": "7ba88f78373722d743a742c24e7f9ca461d7bd1c9c0e94a0fbbb9f4ff3158170",
 				"tools/dps_report/req/shaman__enhancement-imp-gw.meta.json (sim fields)": "bf3f265354aecd2e99287d1eea82e4e21259467b42f167626856dd2066811afb",
-				"assets/database (the entries it wears)": "d42849bb3203c89fa9bfb9a9d4d654fa8ac5cc995e9308441eb5504bb02f74ef"
+				"assets/database (the entries it wears)": "cbd022bf640fd252a67c56f1a6c0f7689b6d58b759cd0243e3808cf500de8cf7"
 			}
 		},
 		"shaman__enhancement-water-shield": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.053Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.435Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -579,18 +579,18 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/shaman": "8bd27d26b8328435d8d8425ea958838b83171ce2a29993f1bb874fcb2892ddf8",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/shaman__enhancement-water-shield.json": "ff7e922872cc4614750acf0418f45a357cb9a7a11b0e744dc398863edddd3431",
+				"tools/dps_report/req/shaman__enhancement-water-shield.json": "9f505599ba61f0ccc3b654e13d551568b34357666e2ecadbb497d9c9bb2a6ef5",
 				"tools/dps_report/req/shaman__enhancement-water-shield.meta.json (sim fields)": "bf3f265354aecd2e99287d1eea82e4e21259467b42f167626856dd2066811afb",
 				"tools/dps_report/req/races/shaman__enhancement-water-shield.Dwarf.json": "ee432c02b332456dba10e796720a923d5e3ffdbe",
-				"assets/database (the entries it wears)": "d42849bb3203c89fa9bfb9a9d4d654fa8ac5cc995e9308441eb5504bb02f74ef"
+				"assets/database (the entries it wears)": "cbd022bf640fd252a67c56f1a6c0f7689b6d58b759cd0243e3808cf500de8cf7"
 			}
 		},
 		"shaman__enhancement-mana-tide": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.038Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.425Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -614,10 +614,10 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/shaman": "8bd27d26b8328435d8d8425ea958838b83171ce2a29993f1bb874fcb2892ddf8",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/shaman__enhancement-mana-tide.json": "131a1a723252defde9b086b67d75cf0b0b341d93f0f9980f9b99ae82f134dcfc",
+				"tools/dps_report/req/shaman__enhancement-mana-tide.json": "621e545d186dd757b03cc6da0c1b0d927b0848fd6b95c9787497c27934a71573",
 				"tools/dps_report/req/shaman__enhancement-mana-tide.meta.json (sim fields)": "bf3f265354aecd2e99287d1eea82e4e21259467b42f167626856dd2066811afb",
 				"tools/dps_report/req/races/shaman__enhancement-mana-tide.Dwarf.json": "113214b55e35ebcfa1e196858f1a28d7e41c3c33",
-				"assets/database (the entries it wears)": "d42849bb3203c89fa9bfb9a9d4d654fa8ac5cc995e9308441eb5504bb02f74ef"
+				"assets/database (the entries it wears)": "cbd022bf640fd252a67c56f1a6c0f7689b6d58b759cd0243e3808cf500de8cf7"
 			}
 		},
 		"shaman__elemental-level60": {
@@ -1206,11 +1206,11 @@
 			}
 		},
 		"warrior__fury": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.131Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.265Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -1234,14 +1234,14 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/warrior": "ac51a7ada1585b6ce4587304cd0787b6201142895e7fce63a918e012ad3a0dda",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/warrior__fury.json": "8637f0d62cf7b1438c670b8fda1124bf26949f01140b8aa9b7052668aaea4cca",
+				"tools/dps_report/req/warrior__fury.json": "d1f0f853fde9b8291b13ada8e3d76c390a3332b4bd3563cc8d23257aebd1cee4",
 				"tools/dps_report/req/warrior__fury.meta.json (sim fields)": "4aefb83dc18b0505bfe6400a8e1431e69dff0048b7b1b8a363dbe0412c533f51",
 				"tools/dps_report/req/races/warrior__fury.Dwarf.json": "f53bed5739da7db8076eb3b821b5c00531eb162c",
 				"tools/dps_report/req/races/warrior__fury.Gnome.json": "1e7d6d934130100cf57f01cb5780e95f033847ea",
 				"tools/dps_report/req/races/warrior__fury.Human.json": "00dc63715765bc5fef604f6ed4b7c5849e2b2cef",
 				"tools/dps_report/req/races/warrior__fury.NightElf.json": "a88bd22d8a7845ffea64e5785a7e94115b02b221",
 				"tools/dps_report/req/races/warrior__fury.SkyborneHighOrder.json": "cb70559fb06393b07fe0c295e4355259f0825fc8",
-				"assets/database (the entries it wears)": "a72d75617ad5cdfc522e35bdc01273b57fd6ef5cd2abb24d277c36fa4cba924f"
+				"assets/database (the entries it wears)": "f1737a7fae11d70bdcf5526ac59c6ad2aac6d58273f4e5b5bfc94631ae86615a"
 			}
 		},
 		"warrior__fury_2h": {
@@ -1363,11 +1363,11 @@
 			}
 		},
 		"warrior__fury-duty-battle-shout": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.159Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.445Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -1391,15 +1391,10 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/warrior": "ac51a7ada1585b6ce4587304cd0787b6201142895e7fce63a918e012ad3a0dda",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/warrior__fury-duty-battle-shout.json": "6b7f1228ad8765fc902def9e86e862f5aa53df8e18bf96f1f460a53a34681ddb",
-				"tools/dps_report/req/warrior__fury-duty-battle-shout.meta.json (sim fields)": "5380f48c996582933d5c7c56ffc2bc6178d029eefae3efcc979b9a435f07d72d",
-				"tools/dps_report/req/warrior__fury.json": "8637f0d62cf7b1438c670b8fda1124bf26949f01140b8aa9b7052668aaea4cca",
-				"tools/dps_report/req/races/warrior__fury.Dwarf.json": "f53bed5739da7db8076eb3b821b5c00531eb162c",
-				"tools/dps_report/req/races/warrior__fury.Gnome.json": "1e7d6d934130100cf57f01cb5780e95f033847ea",
-				"tools/dps_report/req/races/warrior__fury.Human.json": "00dc63715765bc5fef604f6ed4b7c5849e2b2cef",
-				"tools/dps_report/req/races/warrior__fury.NightElf.json": "a88bd22d8a7845ffea64e5785a7e94115b02b221",
-				"tools/dps_report/req/races/warrior__fury.SkyborneHighOrder.json": "cb70559fb06393b07fe0c295e4355259f0825fc8",
-				"assets/database (the entries it wears)": "a72d75617ad5cdfc522e35bdc01273b57fd6ef5cd2abb24d277c36fa4cba924f"
+				"tools/dps_report/req/warrior__fury-duty-battle-shout.json": "6fb17f8f14d451c575a0e89a86e7603b8786ea16e0618bc3c1d9f5a1a8419526",
+				"tools/dps_report/req/warrior__fury-duty-battle-shout.meta.json (sim fields)": "8d2bf63e924857080ab4693a88db3fdd70634dc88bfc03ea29d8591c5efb1d87",
+				"tools/dps_report/req/warrior__fury 2026-12-07 (Phase 0 re-rank after the Windfury Totem strike and the item-proc changes, level60_phase0_fury_dw): off hand Ironwood Blade (279259) is now Flurry Axe (871); equipment edited by hand to the gear set, nothing else changed, so the request needs a re-sim..json": null,
+				"assets/database (the entries it wears)": "01b7f241579bf1a8f1b77f62212c20ca411b0f899e7dd67ddaedbb81da3ef08e"
 			}
 		},
 		"warrior__arms-duty-battle-shout": {
@@ -2034,11 +2029,11 @@
 			}
 		},
 		"warrior__fury-duty-sunder": {
-			"commit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
-			"recordedAt": "2026-12-07T21:20:04.171Z",
+			"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+			"recordedAt": "2026-12-07T23:51:49.454Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "a561bad0db87cb259b7b95d40ba62cf6ba8d71d6",
+			"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 			"format": 3,
 			"inputs": {
 				"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -2062,15 +2057,10 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/warrior": "ac51a7ada1585b6ce4587304cd0787b6201142895e7fce63a918e012ad3a0dda",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/warrior__fury-duty-sunder.json": "0e04a8b78ee8206974039d16eba8f90684dce6ac0572775ec1ba47d8633f5f7e",
-				"tools/dps_report/req/warrior__fury-duty-sunder.meta.json (sim fields)": "cbe48137d3e0a2690b27ee7dbbbb8d4183e11d04485e5c8c16eb3783be54ea3b",
-				"tools/dps_report/req/warrior__fury.json": "8637f0d62cf7b1438c670b8fda1124bf26949f01140b8aa9b7052668aaea4cca",
-				"tools/dps_report/req/races/warrior__fury.Dwarf.json": "f53bed5739da7db8076eb3b821b5c00531eb162c",
-				"tools/dps_report/req/races/warrior__fury.Gnome.json": "1e7d6d934130100cf57f01cb5780e95f033847ea",
-				"tools/dps_report/req/races/warrior__fury.Human.json": "00dc63715765bc5fef604f6ed4b7c5849e2b2cef",
-				"tools/dps_report/req/races/warrior__fury.NightElf.json": "a88bd22d8a7845ffea64e5785a7e94115b02b221",
-				"tools/dps_report/req/races/warrior__fury.SkyborneHighOrder.json": "cb70559fb06393b07fe0c295e4355259f0825fc8",
-				"assets/database (the entries it wears)": "a72d75617ad5cdfc522e35bdc01273b57fd6ef5cd2abb24d277c36fa4cba924f"
+				"tools/dps_report/req/warrior__fury-duty-sunder.json": "7817e5ef51a5847fd79662cd6ceed4363cbb1a35452e77daa9a9ad69dc4943e9",
+				"tools/dps_report/req/warrior__fury-duty-sunder.meta.json (sim fields)": "a5ffed0e36af520cc9aba8a24a0105a0cbf1a6ebec8738e475a33bbcdbe03d24",
+				"tools/dps_report/req/warrior__fury 2026-12-07 (Phase 0 re-rank after the Windfury Totem strike and the item-proc changes, level60_phase0_fury_dw): off hand Ironwood Blade (279259) is now Flurry Axe (871); equipment edited by hand to the gear set, nothing else changed, so the request needs a re-sim..json": null,
+				"assets/database (the entries it wears)": "01b7f241579bf1a8f1b77f62212c20ca411b0f899e7dd67ddaedbb81da3ef08e"
 			}
 		},
 		"warrior__fury_2h-duty-sunder": {
@@ -2573,11 +2563,11 @@
 					}
 				},
 				"druid_bear_max_survival": {
-					"commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
-					"recordedAt": "2026-12-07T19:59:47.670Z",
+					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"recordedAt": "2026-12-07T23:51:49.599Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 					"format": 3,
 					"inputs": {
 						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -2605,15 +2595,16 @@
 						"tools/encounters/ragnaros.json": "894681d6f4936269c19dc8bbd9bf7b5e7236090d027516cbe786f8b87c7c8b0c",
 						"tools/tankbench (the bench, its requests left out)": "e02fbe8c188d24f9628197b72048ab3d38f30b97819681f4fdc2dc2756be75d0",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-						"assets/database (the entries it wears)": "d9149a0256976b477e75d6efec5c00ff556bd94a861e0b1717c11bd594313742"
+						"ui/feral_tank_druid/gear_sets/level60_phase0_druid_bear_max_survival_alliance.gear.json": "bede55192c945d604a16ebd95529d604fe86f31b4c279548c89b128292fab2fc",
+						"assets/database (the entries it wears)": "a1c02eacd8cde45ba6602ac1edd9ff970b41878037341bad7b20f8c46f05aeba"
 					}
 				},
 				"druid_bear_max_threat": {
-					"commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
-					"recordedAt": "2026-12-07T19:59:47.682Z",
+					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"recordedAt": "2026-12-07T23:51:49.727Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 					"format": 3,
 					"inputs": {
 						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -2641,7 +2632,8 @@
 						"tools/encounters/ragnaros.json": "894681d6f4936269c19dc8bbd9bf7b5e7236090d027516cbe786f8b87c7c8b0c",
 						"tools/tankbench (the bench, its requests left out)": "e02fbe8c188d24f9628197b72048ab3d38f30b97819681f4fdc2dc2756be75d0",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-						"assets/database (the entries it wears)": "cbc308e03b30b83e2021c2fb88b411ee7d72c261729981c380fd8392a4d26ec6"
+						"ui/feral_tank_druid/gear_sets/level60_phase0_druid_bear_max_threat_horde.gear.json": "9b843d89066bc6725f621702b9ba0bca51e9613e47c1bd4ed51f4d1f93209abc",
+						"assets/database (the entries it wears)": "833017a862946a354405ba0475886c1ad6df8fb9e896e158be1472880a0dc3de"
 					}
 				},
 				"paladin_protection_balanced": {
@@ -3056,11 +3048,11 @@
 					}
 				},
 				"paladin_holy": {
-					"commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
-					"recordedAt": "2026-12-07T19:59:47.855Z",
+					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"recordedAt": "2026-12-07T23:51:49.741Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 					"format": 3,
 					"inputs": {
 						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -3092,15 +3084,16 @@
 						"tools/encounters/ragnaros.json": "894681d6f4936269c19dc8bbd9bf7b5e7236090d027516cbe786f8b87c7c8b0c",
 						"tools/healbench (the bench, its requests left out)": "95d6d7dae714d5b8ee4edc2f898ef807e0d9495626acff8970324e147e183816",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-						"assets/database (the entries it wears)": "abe76bf812b8088ce227617e830c2ab358dea392ae2fd38de87b46268e4ac1a7"
+						"ui/holy_paladin/gear_sets/level60_phase0_paladin_holy_horde.gear.json": "64e538c3c89badc6a9f133201cc393adeb5cad5379e28fb7f5b202fae1ed5199",
+						"assets/database (the entries it wears)": "d22d7b95b31ba7e78a1dfad52c2d0062bb1ca4ead319b05f25f40814f7a3b8b3"
 					}
 				},
 				"paladin_holy_raid": {
-					"commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
-					"recordedAt": "2026-12-07T19:59:47.865Z",
+					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"recordedAt": "2026-12-07T23:51:49.772Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 					"format": 3,
 					"inputs": {
 						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -3130,7 +3123,8 @@
 						"tools/encounters/ragnaros.json": "894681d6f4936269c19dc8bbd9bf7b5e7236090d027516cbe786f8b87c7c8b0c",
 						"tools/healbench (the bench, its requests left out)": "95d6d7dae714d5b8ee4edc2f898ef807e0d9495626acff8970324e147e183816",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-						"assets/database (the entries it wears)": "3cd71cc0cafaf23260262c896f0b2bce3b12aedab4d746f0d50c42e11b3c0a96"
+						"ui/holy_paladin/gear_sets/level60_phase0_paladin_holy_horde.gear.json": "64e538c3c89badc6a9f133201cc393adeb5cad5379e28fb7f5b202fae1ed5199",
+						"assets/database (the entries it wears)": "dcdc89f6f3ceef9d5b2c218133bbc97a498fbe0b7ac9761f16f0d95889f0007a"
 					}
 				},
 				"priest_discipline": {
@@ -3252,11 +3246,11 @@
 					}
 				},
 				"shaman_restoration": {
-					"commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
-					"recordedAt": "2026-12-07T19:59:47.902Z",
+					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"recordedAt": "2026-12-07T23:51:49.777Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 					"format": 3,
 					"inputs": {
 						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -3273,7 +3267,7 @@
 						"tools/dps_report/adaptive.py": "053512f624e4a672f1ae1bb7a27037a07beae31ea77e25180929c72434ca3c58",
 						"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 						"tools/dps_report/run_build.py": "7c330d6114e0057e0f50f39ad220b8d08c4cfb1cab704dd314f379cd44ea0211",
-						"tools/healbench/req/shaman_restoration.json": "1c685f378e380c18543eff921f1eb5a090f1281ee3973adfbf5a2eca13c7feed",
+						"tools/healbench/req/shaman_restoration.json": "8bbfad1138f731f6d305516bae57abe0f8da4c08455794b390e8f4a9454c084e",
 						"tools/tankbench/req/warrior_protection.json": "19fb53f38809d226448bef94c9c8c9b94556cb9194c7cd13b3accefb18acf28c",
 						"tools/dps_report/req/mage__frost.json": "abc157bc179773e6c76a37d14dc391850e43f671684620953014aff6b1f9cb82",
 						"sim/shaman": "8bd27d26b8328435d8d8425ea958838b83171ce2a29993f1bb874fcb2892ddf8",
@@ -3289,15 +3283,15 @@
 						"tools/healbench (the bench, its requests left out)": "95d6d7dae714d5b8ee4edc2f898ef807e0d9495626acff8970324e147e183816",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
 						"ui/restoration_shaman/gear_sets/level60_phase0_shaman_restoration_alliance.gear.json": "be6f323efe74863d763075d32fe7fcc4d2ada59044afababbae7b0a898b51271",
-						"assets/database (the entries it wears)": "a1e63744edf46adccdabf655cddbf6a630394e2143aa394d4f7f691d9cb48750"
+						"assets/database (the entries it wears)": "0e2228feaa517bcd3b747a534811dcfc0fb5e1948221e75d8df0f96e5ceeefd8"
 					}
 				},
 				"shaman_restoration_raid": {
-					"commit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
-					"recordedAt": "2026-12-07T19:59:47.917Z",
+					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"recordedAt": "2026-12-07T23:51:49.791Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "15b2f29ff9e9c42273f125c8f423b5868cc1f92c",
+					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
 					"format": 3,
 					"inputs": {
 						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
@@ -3314,7 +3308,7 @@
 						"tools/dps_report/adaptive.py": "053512f624e4a672f1ae1bb7a27037a07beae31ea77e25180929c72434ca3c58",
 						"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 						"tools/dps_report/run_build.py": "7c330d6114e0057e0f50f39ad220b8d08c4cfb1cab704dd314f379cd44ea0211",
-						"tools/healbench/req/shaman_restoration_raid.json": "bbbae6708bc68e604dbda46a0de739c9ed3043e7df538860ce7cc385ce464e7a",
+						"tools/healbench/req/shaman_restoration_raid.json": "b988b392375095f0e91ed536c8943351983f5e6ced92933b10a6650dbd036b87",
 						"tools/dps_report/req/mage__frost.json": "abc157bc179773e6c76a37d14dc391850e43f671684620953014aff6b1f9cb82",
 						"sim/shaman": "8bd27d26b8328435d8d8425ea958838b83171ce2a29993f1bb874fcb2892ddf8",
 						"sim/mage": "b8733a0a1843d24ac6c7f97c50264c78a15e7cc772c1f000aae19eb80c6bfde0",
@@ -3328,7 +3322,7 @@
 						"tools/healbench (the bench, its requests left out)": "95d6d7dae714d5b8ee4edc2f898ef807e0d9495626acff8970324e147e183816",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
 						"ui/restoration_shaman/gear_sets/level60_phase0_shaman_restoration_alliance.gear.json": "be6f323efe74863d763075d32fe7fcc4d2ada59044afababbae7b0a898b51271",
-						"assets/database (the entries it wears)": "e93a4c18b750247fdc1c33d046d3faca2c8197717f7812f36507223875c93c49"
+						"assets/database (the entries it wears)": "cec71654e1c8b4f999540399be4410f048f882217aa29378d6d94838eaf0666d"
 					}
 				}
 			}

@@ -9464,7 +9464,10 @@
       "432aad6d2",
       "e371e6c9a",
       "69abf5b5e",
-      "15b2f29ff"
+      "15b2f29ff",
+      "370ebf49f",
+      "b047ebe95",
+      "b91b0ccb7"
      ],
      "note": "Every DPS, tank and healer list was searched again slot by slot against the full Phase 0 item pool. Items that were left out only for one player's own character are now open to every build; the Enhancement Shaman character list keeps its own picks, and the report's Enhancement builds use the open list."
     },
@@ -9863,6 +9866,14 @@
     {
      "commit": "1566de8a5",
      "why": "Golden files and report hashes for the proc fixes, which have their own lines"
+    },
+    {
+     "commit": "ad9ed7611",
+     "why": "Priest lists re-checked against the new hit cap; no pick moved"
+    },
+    {
+     "commit": "f45d7cc65",
+     "why": "The Enhancement character list only; the report's Enhancement builds wear the report list"
     }
    ]
   }
