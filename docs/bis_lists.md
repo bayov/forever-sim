@@ -133,8 +133,10 @@ There is no acquisition budget (user ruling 2026-12-06): any item obtainable in 
 and the search may pick it, whatever it costs in gold or grind. The gold line (`MAX_GOLD_PER_DPS`,
 `MAX_GOLD_PER_PCT` and `phase0_prices.py`), the Exalted no-pick (`infeasible`) and the
 already-owned exception (`owned_items.py`) are gone. `-gear-no-pick` takes item IDs the
-search ranks but never picks. The Phase 0 lists pass the hand check's "skipped" items, which the
-user leaves out for now.
+search ranks but never picks. Only a character list (`"character": true` in phase0_specs.json, the
+Enhancement list `level60_phase0.bis.json`) passes the hand check's "skipped" items, which the user
+leaves out of their own character for now. The report's lists pick them like any other item (user,
+2026-12-07; the report's Enhancement list is `enh_report`, `level60_phase0_report.bis.json`).
 
 The hand check's "pin" items are the user's own picks (Brain Hacker and Five Thunders 7, user
 2026-12-06). bis_phase0.sh passes them as `-gear-pin`. A pinned item stays on its slot, and every
