@@ -113,3 +113,22 @@ func TestOrcShamanJujuFlurry(t *testing.T) {
 	runSim(sim)
 }
 
+// TestOrcShamanMightyRagePotion checks that a shaman with Mighty Rage Potion picked sims
+// without error and gets nothing from it, because a shaman has no rage bar.
+func TestOrcShamanMightyRagePotion(t *testing.T) {
+	player := newOrcShaman(60, "", &proto.EnhancementShaman_Options{})
+	player.Consumes = &proto.Consumes{DefaultPotion: proto.Potions_MightyRagePotion}
+	result := core.RunRaidSim(&proto.RaidSimRequest{
+		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+		Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1, Iterations: 20},
+	})
+	if result.Error != nil {
+		t.Fatalf("Mighty Rage Potion: sim failed: %s", result.Error.Message)
+	}
+
+	_, enh := newShamanSim(player, &proto.Debuffs{}, 30)
+	if enh.GetMajorCooldown(core.ActionID{ItemID: 13442}) != nil {
+		t.Error("Mighty Rage Potion: registered for a shaman")
+	}
+}

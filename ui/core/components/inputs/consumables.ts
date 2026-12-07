@@ -175,12 +175,17 @@ export const ConjuredDemonicRune: ConsumableInputConfig<Conjured> = {
 };
 // Forever lets druids drink Rage potions and Thistle Tea (Blizzard's World of Warcraft: Forever
 // class deep dive, Druid: "Rage potions and Thistletea are also now usable by Druids").
+//
+// The sim gives only the Feral specs a rage bar and only Feral (cat) an energy bar, so the
+// other druid specs don't get these.
 const foreverDruid = (player: Player<any>) => player.getClass() == Class.ClassDruid && player.sim.getRuleset() === Ruleset.RulesetForever;
+const foreverRageDruid = (player: Player<any>) => foreverDruid(player) && [Spec.SpecFeralDruid, Spec.SpecFeralTankDruid].includes(player.spec);
+const foreverEnergyDruid = (player: Player<any>) => foreverDruid(player) && player.spec === Spec.SpecFeralDruid;
 
 export const ConjuredRogueThistleTea: ConsumableInputConfig<Conjured> = {
 	actionId: () => ActionId.fromItemId(7676),
 	value: Conjured.ConjuredRogueThistleTea,
-	showWhen: player => player.getClass() == Class.ClassRogue || foreverDruid(player),
+	showWhen: player => player.getClass() == Class.ClassRogue || foreverEnergyDruid(player),
 };
 
 export const CONJURED_CONFIG: ConsumableStatOption<Conjured>[] = [
@@ -870,17 +875,17 @@ export const MajorManaPotion: ConsumableInputConfig<Potions> = {
 export const MightRagePotion: ConsumableInputConfig<Potions> = {
 	actionId: () => ActionId.fromItemId(13442),
 	value: Potions.MightyRagePotion,
-	showWhen: player => player.getClass() == Class.ClassWarrior || foreverDruid(player),
+	showWhen: player => player.getClass() == Class.ClassWarrior || foreverRageDruid(player),
 };
 export const GreatRagePotion: ConsumableInputConfig<Potions> = {
 	actionId: () => ActionId.fromItemId(5633),
 	value: Potions.GreatRagePotion,
-	showWhen: player => player.getClass() == Class.ClassWarrior || foreverDruid(player),
+	showWhen: player => player.getClass() == Class.ClassWarrior || foreverRageDruid(player),
 };
 export const RagePotion: ConsumableInputConfig<Potions> = {
 	actionId: () => ActionId.fromItemId(5631),
 	value: Potions.RagePotion,
-	showWhen: player => player.getClass() == Class.ClassWarrior || foreverDruid(player),
+	showWhen: player => player.getClass() == Class.ClassWarrior || foreverRageDruid(player),
 };
 
 export const FrenzyPotion: ConsumableInputConfig<Potions> = {

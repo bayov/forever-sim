@@ -1765,7 +1765,15 @@ func makeMagicResistancePotionMCD(character *Character, cdTimer *Timer) MajorCoo
 	}
 }
 
+// makeRageConsumableMCD is a Rage Potion, Great Rage Potion or Mighty Rage Potion.
+//
+// A class without a rage bar can't use them (a shaman, or a Balance druid), so for those we
+// register nothing.
 func makeRageConsumableMCD(itemId int32, character *Character, cdTimer *Timer) MajorCooldown {
+	if !character.HasRageBar() {
+		return MajorCooldown{}
+	}
+
 	minRoll := map[int32]float64{
 		5631:  20.0,
 		5633:  30.0,
