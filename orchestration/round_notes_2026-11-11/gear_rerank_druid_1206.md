@@ -56,7 +56,7 @@ List value is the list's own score (DPS for Balance and Feral, the tank score fo
 
 | spec | list before -> after |
 |---|---|
-| Balance | 855.38 -> 888.48 |
+| Balance | 855.38 -> 875.67 (888.48 before the Ironfeather ruling) |
 | Feral | 1053.06 -> 1064.60 |
 | Bear Balanced | 4058.83 -> 4048.84 |
 | Bear Max survival | 2038.66 -> 2628.11 |
@@ -72,6 +72,7 @@ Max threat 5292.5 (2.4) -> 5263.5 (2.6) (both with the old rings on; Max threat 
 | slot | old | new |
 |---|---|---|
 | wrist | Feralheart Wraps (226775) | Dryad's Wrist Bindings (19595) |
+| legs | Ironfeather Leggings (252486) | Adventurer's Legguards of Magic (10262) |
 | waist | Adventurer's Belt of Magic (10259) | Feralheart Sash (226772) |
 | finger | Channeler's Ring (272406), Songstone of Ironforge (12543) | Rune Band of Wizardry (22339), Channeler's Ring (272406) |
 | mainhand | Grove Subjugator's Blade (287034) | Sageclaw (20070) |
@@ -153,7 +154,7 @@ ui/restoration_druid/bis/level60_phase0_druid_restoration.bis.json: list 151.7 -
 
 | request | list | request | note |
 |---|---|---|---|
-| `druid__balance` (verify 20000, seed 1) | 888.5 | 869.00 ± 0.29 | standing offset (was 18.6 before) |
+| `druid__balance` (verify 20000, seed 1) | 875.7 | 855.98 ± 0.29 | standing offset (was 18.6 before) |
 | `druid__feral-cat` | 1064.6 | 1053.39 ± 0.24 | standing offset (was 12.7 before) |
 | `tankbench druid_bear_balanced` | 4048.84 | matches the list at 1000 iterations | |
 | `tankbench druid_bear_max_survival` | 2628.11 | matches | |
@@ -164,7 +165,7 @@ Only `equipment` was replaced in the requests (Feral's rotation is hand-edited).
 Balance and Feral wear the same sets.
 
 Faction copies (`RACE=Horde`):
-- Balance Horde 878.81: Mindfang 20214 for Sageclaw. Requests `races/druid__{balance,balance-wrath}.{Tauren,SkyborneWindshaper}.json`.
+- Balance Horde 866.80 (878.81 before the Ironfeather ruling): Mindfang 20214 for Sageclaw. Requests `races/druid__{balance,balance-wrath}.{Tauren,SkyborneWindshaper}.json`.
 - Feral Horde 1049.53: shoulder 272105, hands 272099, ring 19510. `races/druid__feral-cat.Tauren.json`.
 - Bear Balanced Horde 3882.81: Darkspear Pauldrons 272105, Raider Gloves 272099, Outrider's Leather Pants 22740.
 - Resto is Horde already (SkyborneWindshaper); no Alliance copy exists or was asked for.
@@ -182,6 +183,10 @@ not re-checked with rotopt.
   888.5). Bear Balanced's idol was re-ranked after: Enraged Idol stays (30000 iterations: 4009.7 (3.8) against
   Idol of Brutality 4006.0 (4.0); the auditor's 17.7 was noise). Resto wore Watcher's Signet of Brilliance: its full run came after the ruling and picks Blessed Band of Light and Rune Band of Wizardry.
 - Skipped avail (The Blackrock Slicer 13285, Don Mauricio's Band 22433): only Resto wore one (22433). Resto's full run (after the ruling, `-gear-no-pick 13285,22433`) dropped it.
+- Ironfeather Leggings 252486 skipped (user, 2026-12-06, on master when I merged it last): Balance and its Horde
+  copy wore them. Legs re-ranked (`RANK_ONLY=1 SLOTS=legs`, Horde with `RACE=RaceTauren FROM/OUT` the Horde list):
+  Adventurer's Legguards of Magic 10262 in both, Balance 888.48 -> 875.67, Horde 878.81 -> 866.80. Requests, Horde
+  gear set (`GEAR_ONLY`) and race copies (`race_gear.py --write`) redone. Resto had dropped them in its full run.
 - class_of (bbac49e21): see recall above; weapon slots re-ranked, nothing changed.
 - Off-hand search bug (master 3fd14b2d0): `grep 'offhand: .* takes the place'` over every druid log hits twice, neither
   suspect. Balance: Sageclaw (one-hander) for Ironbark Staff with Therazane's Touch into the empty off hand, both in
@@ -189,7 +194,7 @@ not re-checked with rotopt.
   no off-hand challenger in that round; the gear set has no off hand. No re-rank needed.
 - Per-spec pins (1bd0f4c2, a4f31bca1): no druid run started on those commits and no druid list or log has Brain
   Hacker; nothing to redo.
-- `phase0_check.py` at the end: no druid pick is excluded or skipped and every druid request wears its set. Two flags remain: Bear Balanced shoulder 20059 not in `phase0_content.json` (open, below), and Resto's list 146.81 is 3.7% under the Healing bench pack's 152.51, a stale pack made on the old gear (re-sim not in this round's brief).
+- `phase0_check.py` at the end: no druid pick is excluded or skipped and every druid request wears its set. One flag remains: Resto's list 146.81 is 3.7% under the Healing bench pack's 152.51, a stale pack made on the old gear (re-sim not in this round's brief).
 
 ## Guide items that missed
 
@@ -207,11 +212,11 @@ Classified with a scratch script over `bis_guides.json` and the shortlists:
 
 ## Open
 
-- Request offsets: Balance request 869.0 against list 888.5, Feral 1053.4 against 1064.6, both beyond noise. The
+- Request offsets: Balance request 856.0 against list 875.7, Feral 1053.4 against 1064.6, both beyond noise. The
   offset was there before (18.6 and 12.7); it comes from the request's setup (uses counted on 90 s in the list).
 - Arathi Basin rewards are new picks and AB in Forever is unconfirmed (doubtful): Sageclaw 20070, Therazane's Touch
   19315, Dryad's Wrist Bindings 19595, The Unstoppable Force 19323, Don Julio's Band 19325, Forest Stalker's Bracers
-  19587, Highlander's Leather Shoulders 20059 (the last one is also not in `phase0_content.json`).
+  19587, Highlander's Leather Shoulders 20059 (now listed doubtful on master).
 - Enchant Weapon - Recovery (1248760) is new on all three bear main hands.
 - The Healing bench pack (`tools/dps_report/raw/bench/heal.tgz`) still holds Resto on its old gear (152.51); it needs a re-sim of the preset, outside this brief.
 - Resto's full run took 10 hours on four cores; a container reclaim killed the first one, so long healer runs need a live waiter.
