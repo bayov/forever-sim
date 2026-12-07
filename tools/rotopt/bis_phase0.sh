@@ -377,7 +377,8 @@ not_picks="$exclude${skipped:+,$skipped}"
 # 7 since 2026-12-06): it stays on its slot (-gear-pin), every other item of that slot is ranked
 # but never picked, and the run ranks the other slots around it.
 # A pin with "pinFor" (spec keys) holds only for those specs: the user picked Brain Hacker for
-# Enhancement, not for every spec that can wield it. pinned_for gives one spec's pins.
+# Enhancement, not for every spec that can wield it, and the Five Thunders 7 are the user's character
+# only too (user, 2026-12-07: the report's lists don't take the character's choices). pinned_for gives one spec's pins.
 pinned="$(jq -r '[.items[] | select(.pin) | .id] | join(",")' "$pool")"
 pinned_for() {
 	jq -nr --arg s "$1" --arg ids "$pinned" --slurpfile c "$content" '
