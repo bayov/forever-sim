@@ -439,6 +439,9 @@ func registerShadowOil(character *Character, isMh bool, icd Cooldown) {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
+		// 0.56 is the coefficient in the game files (wowsims/forever EV-0257, also wowsims/sod).
+		// The user's own logs agree: 1679 normal Shadow Oil hits from 11/11 to 11/21 against the
+		// Shadow spell damage on the BayovCore sheet give a slope of 0.53 to 0.57.
 		BonusCoefficient: 0.56,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
@@ -745,6 +748,12 @@ func DragonBreathChiliAura(character *Character) *Aura {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
+		// We take wowsims/sod's full coefficient, but it isn't measured.
+		//
+		// The logs we have (2026-12-08) hold no chili hits from a character with known spell
+		// power. A warrior's hits stay inside 61-69. Another player's hits run 66-75, which fits
+		// some spell power or a Fire damage debuff on the target. wowsims/forever reads the
+		// coefficient from the client, and its test expects the chili to gain spell power.
 		BonusCoefficient: 1,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
@@ -1185,7 +1194,11 @@ func applyMiscConsumes(character *Character, miscConsumes *proto.MiscConsumes) {
 		character.AddStat(stats.FrostResistance, 15)
 	}
 
-	if miscConsumes.JujuFlurry && character.AutoAttacks.enabled {
+	// Juju Flurry needs a character that swings in melee.
+	//
+	// We check AutoSwingMelee and not AutoAttacks.enabled, because auto attacks only turn on when
+	// the fight starts. Here enabled is always false.
+	if miscConsumes.JujuFlurry && character.AutoAttacks.AutoSwingMelee {
 		actionID := ActionID{SpellID: 16322}
 		// In Vanilla Juju Flurry was bugged to act like Seal of the Crusader where it gave attack speed but also reduced damage done.
 		jujuFlurryAura := character.RegisterAura(Aura{
@@ -1761,7 +1774,15 @@ func makeMagicResistancePotionMCD(character *Character, cdTimer *Timer) MajorCoo
 	}
 }
 
+// makeRageConsumableMCD is a Rage Potion, Great Rage Potion or Mighty Rage Potion.
+//
+// A class without a rage bar can't use them (a shaman, or a Balance druid), so for those we
+// register nothing.
 func makeRageConsumableMCD(itemId int32, character *Character, cdTimer *Timer) MajorCooldown {
+	if !character.HasRageBar() {
+		return MajorCooldown{}
+	}
+
 	minRoll := map[int32]float64{
 		5631:  20.0,
 		5633:  30.0,

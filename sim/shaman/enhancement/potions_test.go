@@ -1,6 +1,7 @@
 package enhancement
 
 import (
+	"math"
 	"testing"
 	"time"
 
@@ -81,5 +82,53 @@ func TestOrcShamanManaConsumables(t *testing.T) {
 			}
 		})
 		runSim(sim)
+	}
+}
+
+// TestOrcShamanJujuFlurry checks that Juju Flurry is there to use for a melee character and
+// that it gives 3% attack speed for 20 sec.
+func TestOrcShamanJujuFlurry(t *testing.T) {
+	player := newOrcShaman(60, "", &proto.EnhancementShaman_Options{})
+	player.Consumes = &proto.Consumes{MiscConsumes: &proto.MiscConsumes{JujuFlurry: true}}
+	sim, enh := newShamanSim(player, &proto.Debuffs{}, 30)
+
+	mcd := enh.GetMajorCooldown(core.ActionID{SpellID: 16322})
+	if mcd == nil {
+		t.Fatal("Juju Flurry: no cooldown registered")
+	}
+	aura := enh.GetAura("Juju Flurry")
+	at(sim, 1, func(sim *core.Simulation) {
+		before := enh.PseudoStats.MeleeSpeedMultiplier
+		castNow(t, sim, enh, mcd.Spell)
+		if !aura.IsActive() {
+			t.Fatal("Juju Flurry: no aura after use")
+		}
+		if got := enh.PseudoStats.MeleeSpeedMultiplier / before; math.Abs(got-1.03) > 1e-9 {
+			t.Errorf("Juju Flurry: melee speed went up %.4fx, want 1.03x", got)
+		}
+		if got := aura.Duration; got != 20*time.Second {
+			t.Errorf("Juju Flurry: lasts %s, want 20s", got)
+		}
+	})
+	runSim(sim)
+}
+
+// TestOrcShamanMightyRagePotion checks that a shaman with Mighty Rage Potion picked sims
+// without error and gets nothing from it, because a shaman has no rage bar.
+func TestOrcShamanMightyRagePotion(t *testing.T) {
+	player := newOrcShaman(60, "", &proto.EnhancementShaman_Options{})
+	player.Consumes = &proto.Consumes{DefaultPotion: proto.Potions_MightyRagePotion}
+	result := core.RunRaidSim(&proto.RaidSimRequest{
+		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+		Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1, Iterations: 20},
+	})
+	if result.Error != nil {
+		t.Fatalf("Mighty Rage Potion: sim failed: %s", result.Error.Message)
+	}
+
+	_, enh := newShamanSim(player, &proto.Debuffs{}, 30)
+	if enh.GetMajorCooldown(core.ActionID{ItemID: 13442}) != nil {
+		t.Error("Mighty Rage Potion: registered for a shaman")
 	}
 }

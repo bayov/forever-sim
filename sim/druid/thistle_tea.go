@@ -13,7 +13,8 @@ import (
 // shared cooldown. Drunk in Cat Form at 25 Energy or less: 4.2 ahead of the rogue's 10 at
 // 180 sec and 2.9 at 300, and 3.8 and 1.7 ahead of 40.
 func (druid *Druid) registerThistleTeaCD() {
-	if !druid.Env.IsForever() || druid.Consumes.DefaultConjured != proto.Conjured_ConjuredRogueThistleTea {
+	// A druid without Cat Form's energy bar (Balance, Restoration, a bear tank) can't drink it.
+	if !druid.Env.IsForever() || druid.Consumes.DefaultConjured != proto.Conjured_ConjuredRogueThistleTea || !druid.HasEnergyBar() {
 		return
 	}
 
