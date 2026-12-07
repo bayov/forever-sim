@@ -6,13 +6,10 @@ func init() {
 	specs["rogue_assassination"] = &specSetup{
 		uiDir: "ui/rogue",
 		raid:  rogueLevel60Raid,
-		// Mutilate leaves the Goblin Land Mine out: a tie (-0.3 to +0.3 at 120 / 180 / 300 sec),
-		// and explosives go in only when they gain (ui/rogue/presets.ts P1SapperOnlyConsumes,
-		// standards 11).
+		// Mutilate takes the Goblin Land Mine since 2026-12-07 (+6.5 on the report request, paired
+		// 10k, fairness-20261125-2).
 		consumes: func() *proto.Consumes {
-			consumes := rogueLevel60Consumes()
-			consumes.FillerExplosive = proto.Explosive_ExplosiveUnknown
-			return consumes
+			return rogueLevel60Consumes()
 		},
 		professions: [2]proto.Profession{proto.Profession_Engineering, proto.Profession_Leatherworking},
 		withSpec:    rogueWithSpec,

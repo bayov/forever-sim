@@ -17,6 +17,7 @@ import {
 	Profession,
 	Race,
 	RaidBuffs,
+	Explosive,
 	SapperExplosive,
 	ShadowPowerBuff,
 	SpellPowerBuff,
@@ -413,6 +414,9 @@ export const DefaultConsumes = Consumes.create({
 	mainHandImbue: WeaponImbue.ShadowOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
+	// Goblin Land Mine since 2026-12-07: a throw keeps the swing since EV-0088, +7.6 Ret, +7.2 Shock,
+	// +6.7 Sub Holy on the report requests (paired 10k, fairness-20261125-2).
+	fillerExplosive: Explosive.ExplosiveGoblinLandMine,
 	shadowPowerBuff: ShadowPowerBuff.ElixirOfShadowPower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	spiritElixir: SpiritElixir.ElixirOfGreaterSpirit,

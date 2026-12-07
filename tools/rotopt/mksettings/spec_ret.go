@@ -42,11 +42,14 @@ func retSpec() *specSetup {
 				MainHandImbue:     proto.WeaponImbue_ShadowOil,
 				ManaRegenElixir:   proto.ManaRegenElixir_GreaterMagebloodElixir,
 				SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
-				ShadowPowerBuff:   proto.ShadowPowerBuff_ElixirOfShadowPower,
-				SpellPowerBuff:    proto.SpellPowerBuff_GreaterArcaneElixir,
-				SpiritElixir:      proto.SpiritElixir_ElixirOfGreaterSpirit,
-				StrengthBuff:      proto.StrengthBuff_JujuPower,
-				ZanzaBuff:         proto.ZanzaBuff_ROIDS,
+				// Goblin Land Mine since 2026-12-07 (fairness-20261125-2, paired 10k): Ret +7.6, Shock
+				// +7.2, Sub Holy +6.7.
+				FillerExplosive: proto.Explosive_ExplosiveGoblinLandMine,
+				ShadowPowerBuff: proto.ShadowPowerBuff_ElixirOfShadowPower,
+				SpellPowerBuff:  proto.SpellPowerBuff_GreaterArcaneElixir,
+				SpiritElixir:    proto.SpiritElixir_ElixirOfGreaterSpirit,
+				StrengthBuff:    proto.StrengthBuff_JujuPower,
+				ZanzaBuff:       proto.ZanzaBuff_ROIDS,
 			}
 			return consumes
 		},

@@ -393,16 +393,11 @@ export const DefaultConsumes = {
 	[Phase.Phase1]: P1Consumes,
 };
 
-// Explosives are taken only when they gain (standards 11, the user's ruling 2026-10-23). The Goblin
-// Sapper Charge gains for every build (+3.7 to +4.1 at 180 sec with the Land Mine out). The Land Mine's
-// 1 sec cast resets the swing, and it loses for Combat Swords (1.3 to 2.9 at 120 / 180 / 300 sec on both
-// seed sets), Combat Daggers (0.3 to 1.8) and Seal Fate Swords (-0.1 to 1.3); for Mutilate it is a tie
-// (-0.3 to +0.3), so it stays out. Seal Fate Daggers (+0.1 to +0.7 at 120 and 180 sec, 0.3 to 0.4 behind
-// at 300) and Subtlety (+0.6 to +1.1) keep it, with P1Consumes.
-export const P1SapperOnlyConsumes = Consumes.create({
-	...P1Consumes,
-	fillerExplosive: Explosive.ExplosiveUnknown,
-});
+// Explosives are taken only when they gain (standards 11). The Goblin Sapper Charge gains for every
+// build. The Land Mine's 1 sec cast reset the swing until EV-0088 (2026-11-25), so Combat Swords, Combat
+// Daggers, Seal Fate Swords and Mutilate went without it; since 2026-12-07 every build takes it (paired
+// 10k on the report requests, fairness-20261125-2: Mutilate +6.5, Combat Swords +6.7, Combat Daggers
+// +6.3, Seal Fate Swords +7.0).
 
 // Combat Daggers drinks the Flask of Natural Accuracy: its 5% hit does more for the white hits (the
 // dual wield cap is 27%) than Precision's expertise, on the 9% set too (+0.1 to +0.6 at 120 / 180 / 300
@@ -410,13 +405,13 @@ export const P1SapperOnlyConsumes = Consumes.create({
 // The Combat builds hold a mace in the off hand, which takes a Dense Weightstone: a sharpening stone
 // goes on an edged weapon only (the stones' SpellEquippedItems), and the weightstone adds the same 8.
 export const P1CombatDaggersConsumes = Consumes.create({
-	...P1SapperOnlyConsumes,
+	...P1Consumes,
 	flask: Flask.FlaskOfNaturalAccuracy,
 	offHandImbue: WeaponImbue.DenseWeightstone,
 });
 
 export const P1CombatSwordsConsumes = Consumes.create({
-	...P1SapperOnlyConsumes,
+	...P1Consumes,
 	offHandImbue: WeaponImbue.DenseWeightstone,
 });
 
@@ -536,7 +531,6 @@ const level60Encounter = (name: string, mobType: MobType, consumes = P1Consumes)
 		},
 	);
 export const EncounterLevel60 = level60Encounter('Generic boss', MobType.MobTypeUnknown);
-export const EncounterLevel60SapperOnly = level60Encounter('Mutilate', MobType.MobTypeUnknown, P1SapperOnlyConsumes);
 export const EncounterLevel60CombatSwords = level60Encounter('Combat Swords', MobType.MobTypeUnknown, P1CombatSwordsConsumes);
 export const EncounterLevel60CombatDaggers = level60Encounter('Combat Daggers', MobType.MobTypeUnknown, P1CombatDaggersConsumes);
 
@@ -618,8 +612,7 @@ export const EncounterLevel60CombatDaggers = level60Encounter('Combat Daggers', 
 // 743.8, Subtlety 741.4.
 // Hit over the 8% yellow cap still helps the white hits (the dual wield cap is 27%), and dual wielders
 // take the hit that sims best (standards 4, 2026-10-23): tools/database/forever_synthetic_items_rogue.go
-// has the 8% / 9% / 10% sims. The Land Mine is out of Combat Swords, Combat Daggers, Seal Fate Swords and
-// Mutilate, where it doesn't gain (P1SapperOnlyConsumes).
+// has the 8% / 9% / 10% sims. Every build takes the Land Mine since 2026-12-07.
 // Venom (25 Energy) loses DPS at every point count as modelled, about 30 at every length, so there is
 // no Venom build. Grimstitch Armor's 4 and 5 piece bonuses would add about 8 and 6 to Combat Daggers.
 // The trinkets are synthetic (Forever's real Phase 1 trinkets are removed or not simulated), and the
@@ -683,7 +676,6 @@ export const PresetBuildLevel60SealFateSwords = level60Build(
 	GearLevel60SyntheticSealFateSwordsHitPlus3,
 	TalentsLevel60SealFateSwords,
 	ROTATION_PRESET_LEVEL60_SEAL_FATE_SWORDS,
-	EncounterLevel60SapperOnly,
 	Race.RaceUndead,
 	InstantMainHandOptions,
 );
@@ -693,7 +685,6 @@ export const PresetBuildLevel60Mutilate = level60Build(
 	GearLevel60SyntheticMutilateHitPlus3,
 	TalentsLevel60Mutilate,
 	ROTATION_PRESET_LEVEL60_MUTILATE,
-	EncounterLevel60SapperOnly,
 	Race.RaceUndead,
 );
 export const PresetBuildLevel60Subtlety = level60Build(

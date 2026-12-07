@@ -20,13 +20,16 @@ func init() {
 				AttackPowerBuff:   proto.AttackPowerBuff_JujuMight,
 				DefaultPotion:     proto.Potions_MightyRagePotion,
 				DragonBreathChili: true,
-				Flask:             proto.Flask_FlaskOfNaturalPrecision,
-				Food:              proto.Food_FoodSmokedDesertDumpling,
-				MainHandImbue:     proto.WeaponImbue_DenseSharpeningStone,
-				OffHandImbue:      proto.WeaponImbue_DenseSharpeningStone,
-				SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
-				StrengthBuff:      proto.StrengthBuff_JujuPower,
-				ZanzaBuff:         proto.ZanzaBuff_ROIDS,
+				// Goblin Land Mine since 2026-12-07 (fairness-20261125-2, paired 10k): Fury +2.2, Fury 2H
+				// +2.1, Arms +1.6 / +1.1 dragonkin (Dense Dynamite +0.8 / +0.3).
+				FillerExplosive: proto.Explosive_ExplosiveGoblinLandMine,
+				Flask:           proto.Flask_FlaskOfNaturalPrecision,
+				Food:            proto.Food_FoodSmokedDesertDumpling,
+				MainHandImbue:   proto.WeaponImbue_DenseSharpeningStone,
+				OffHandImbue:    proto.WeaponImbue_DenseSharpeningStone,
+				SapperExplosive: proto.SapperExplosive_SapperGoblinSapper,
+				StrengthBuff:    proto.StrengthBuff_JujuPower,
+				ZanzaBuff:       proto.ZanzaBuff_ROIDS,
 			}
 			if twoHand {
 				consumes.OffHandImbue = proto.WeaponImbue_WeaponImbueUnknown

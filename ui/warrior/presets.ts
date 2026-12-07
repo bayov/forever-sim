@@ -14,6 +14,7 @@ import {
 	Profession,
 	Race,
 	RaidBuffs,
+	Explosive,
 	SapperExplosive,
 	Stat,
 	StrengthBuff,
@@ -376,6 +377,10 @@ export const DefaultConsumes = Consumes.create({
 	mainHandImbue: WeaponImbue.DenseSharpeningStone,
 	offHandImbue: WeaponImbue.DenseSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
+	// Goblin Land Mine since 2026-12-07: a throw keeps the swing since EV-0088 (2026-11-25), and on the
+	// report requests it gains +2.2 Fury, +2.1 Fury 2H, +1.6 Arms (+1.1 dragonkin), paired 10k
+	// (fairness-20261125-2).
+	fillerExplosive: Explosive.ExplosiveGoblinLandMine,
 	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.ROIDS,
 });

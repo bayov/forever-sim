@@ -297,7 +297,9 @@ export const TallstriderOptions = HunterOptions.create({
 // at 180 sec, last after the shared consumables merge (the list and the numbers are in
 // tools/rotopt/mksettings/spec_hunter.go). Every build keeps Elixir of the Mongoose as its one +2%
 // crit elixir, Ground Scorpok Assay, Juju Might and an explosive (Survival the Goblin Sapper, the
-// ranged specs the EZ-Thro Dark Bomb, see below and SurvivalConsumes), and takes Elixir of Ferocity (+11 to +13 for the ranged specs),
+// ranged specs the EZ-Thro Dark Bomb, see below and SurvivalConsumes), and takes Juju Power (since 2026-12-07: under the one-elixir-per-stat rule Elixir of Ferocity's
+// Agility adds nothing beside the Mongoose; Juju Power is +3.3 Survival, +0.5 Beast Mastery, level on
+// Marksmanship and Lone Wolf, fairness-20261207-4),
 // Flank au Poivre and Elixir of Greater Intellect.
 // The ranged specs take Major Mana Potion (Major Frenzy Potion falls behind once the mana runs
 // out), Demonic Rune, Greater Mageblood Elixir (Mageblood Potion's recipe only comes from
@@ -317,8 +319,11 @@ export const DefaultConsumes = Consumes.create({
 	// Dark Bomb and +2.6 to +8.4 over none at 180 sec, level with the Holy Hand Grenade (the same 400
 	// average) and 3.5 to 4.3 ahead of Solid Dynamite. They take no Sapper (consumables-20261101-1):
 	// it goes off only when a melee weave has the hunter within its 10 yd at its cooldown, worth 0.4
-	// Beast Mastery, 0.1 Marksmanship and 0.0 Lone Wolf at 180 sec.
+	// Beast Mastery, 0.1 Marksmanship and 0.0 Lone Wolf at 180 sec. Since 2026-12-07 they take it
+	// (fair-comparison ruling, standards 11): +0.8 Beast Mastery, 0.0 Marksmanship and Lone Wolf on the
+	// report requests (paired 10k, fairness-20261125-2).
 	fillerExplosive: Explosive.ExplosiveDenseDynamite,
+	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	// The natural flask (standards 11, 2026-10-23, rechecked on the gear for the 8% hit cap):
 	// Aggression, on Beast Mastery / Lone Wolf at 180 sec 14.4 / 6.6 ahead of Swiftness, 37.1 / 39.6 of
 	// Accuracy (the hit is capped) and 36.0 / 20.9 of the Flask of Distilled Wisdom. Major Mana Potion is
@@ -328,7 +333,7 @@ export const DefaultConsumes = Consumes.create({
 	food: Food.FoodFlankAuPoivre,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
-	strengthBuff: StrengthBuff.ElixirOfFerocity,
+	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 
@@ -357,7 +362,7 @@ export const SurvivalConsumes = Consumes.create({
 	offHandImbue: WeaponImbue.DenseSharpeningStone,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
-	strengthBuff: StrengthBuff.ElixirOfFerocity,
+	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 

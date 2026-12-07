@@ -81,9 +81,9 @@ func hunterSpec(distance float64, melee bool, raid func(*proto.RaidBuffs, *proto
 // one +2% crit elixir; +27 over none), Ground Scorpok Assay (+14), Juju Might (+8) and an
 // explosive (Survival the Goblin Sapper, +4.7, and since 2026-11-25 the Goblin Land Mine; the ranged
 // specs Dense Dynamite, see below),
-// and take Forever's Elixir of
-// Ferocity (18 Strength and Agility, no crit: +11 Beast Mastery, +13 Lone Wolf, +4.8 Survival over
-// Juju Power), Flank au Poivre (20 Agility: +4 to +6 over Grilled Squid; Mightfish Steak +0.2 to
+// and take Juju Power (since 2026-12-07, fairness-20261207-4: under the one-elixir-per-stat rule
+// Elixir of Ferocity's Agility adds nothing beside the Mongoose; Juju Power is +3.3 Survival, +0.5
+// Beast Mastery and level on Marksmanship and Lone Wolf, paired 10k), Flank au Poivre (20 Agility: +4 to +6 over Grilled Squid; Mightfish Steak +0.2 to
 // +1.6) and Elixir of Greater Intellect (+4 to +5 over Elixir of Wisdom). The ranged specs need
 // Major Mana Potion and Demonic Rune (+28): Major Frenzy Potion is +5 at 120 and 180 sec for Beast
 // Mastery but 19 behind at 300 sec once the mana runs out, and behind for Lone Wolf at every
@@ -102,7 +102,7 @@ func hunterConsumes(melee bool) *proto.Consumes {
 		AttackPowerBuff: proto.AttackPowerBuff_JujuMight,
 		Food:            proto.Food_FoodFlankAuPoivre,
 		IntellectElixir: proto.IntellectElixir_ElixirOfGreaterIntellect,
-		StrengthBuff:    proto.StrengthBuff_ElixirOfFerocity,
+		StrengthBuff:    proto.StrengthBuff_JujuPower,
 		ZanzaBuff:       proto.ZanzaBuff_GroundScorpokAssay,
 	}
 	if melee {
@@ -131,8 +131,12 @@ func hunterConsumes(melee bool) *proto.Consumes {
 		// to 1.7 (its 1 sec cast costs Auto Shots). They take no Sapper (consumables-20261101-1): it
 		// goes off only when a melee weave has the hunter within its 10 yd at its cooldown (in about
 		// a third of Beast Mastery's fights), worth 0.4 Beast Mastery, 0.1 Marksmanship and 0.0 Lone
-		// Wolf at 180 sec (0.7 to 0.9 at 120 sec, 20000 iterations, seed 1).
+		// Wolf at 180 sec (0.7 to 0.9 at 120 sec, 20000 iterations, seed 1). Since 2026-12-07 they take
+		// it (standards 11, the fair-comparison ruling: no cost limit, explosives when they gain): +0.8
+		// Beast Mastery, 0.0 Marksmanship and Lone Wolf on the report requests (paired 10k,
+		// fairness-20261125-2), so it never loses.
 		consumes.FillerExplosive = proto.Explosive_ExplosiveDenseDynamite
+		consumes.SapperExplosive = proto.SapperExplosive_SapperGoblinSapper
 	}
 	return consumes
 }
