@@ -2,14 +2,6 @@
 
 ## Open
 
-### tank_gear-20261206-3: Warden Balanced, Max threat and Max survival wear Outrider's Chain Leggings (skipped for now by the user), Max threat also Black Dragonscale Helm
-- severity: medium (three Warden lists carry picks the user skipped; swap effect not measured, estimate only)
-- affects: Warden Balanced, Max threat, Max survival (legs 22673), Warden Max threat (head 252605); gear sets and requests
-- found: 2026-12-06, master ba4bd132d
-- evidence: `python3 tools/audit/gear/phase0_check.py | grep shaman_warden` prints "Outrider's Chain Leggings (22673) is skipped for now by the user (ranked, never picked)" for all three and the same for 252605 on Max threat; tools/rotopt/phase0_content.json:1111 and :1325 carry avail "skipped" (user, 2026-12-06). The sets (ui/warden_shaman/gear_sets/level60_phase0_shaman_warden_*.gear.json) and the requests wear them (checked by script).
-- proposed fix: re-rank legs (and Max threat's head) with the skipped items out, then regenerate lists, sets, requests and Alliance copies.
-- needs: worker fix
-
 ### tank_gear-20261206-4: Warden Balanced and Max threat wear Horde-only items but have no Alliance set, so Alliance races sim in them
 - severity: medium (the Warden race table for Alliance races; effect not measured)
 - affects: Warden Balanced (Defiler's Chain Pauldrons 20158 Horde, Outrider's Chain Leggings 22673) and Max threat (22673); ui/warden_shaman/gear_sets has `_alliance` only for Max survival
@@ -17,24 +9,7 @@
 - evidence: tools/dps_report/bench_races.py docstring: without the `_alliance` file the race wears the request's own gear. Max survival's Alliance copy swaps 20158 -> 20055, 22673 -> 22748 (Sentinel's), 20154 -> 20050, 17909 -> 17904, 19587 -> 11765, so the same swaps apply to the other two. 22673 has no faction tag in phase0_content.json (Warsong Outriders is Horde; Max survival's copy treats it so); 19587 (Forest Stalker's, Max survival's Alliance copy replaces it) likewise untagged, unsure of its faction.
 - proposed fix: add `_alliance` sets for Balanced and Max threat (once the skipped-item finding is fixed); tag 22673/22676 Horde in phase0_content.json.
 - needs: worker fix
-
-### tank_gear-20261206-2: Every tank list and set wears the Watchers' Tracker's and Watcher's Signets, which the pool now excludes (user, 2026-12-06: no Watchers rings yet)
-- severity: medium (two ring slots on all 13 tank lists; swap effect not measured, estimate only)
-- affects: tank presets except bear (bear fixed at d20ea619b, pass 30): paladin (4 incl. Alliance copy), Warden (4 incl. Alliance copy), warrior (3 + Alliance copy), their gear sets and tankbench requests
-- found: 2026-12-06, master 6069ef8be
-- evidence: `grep` of ids 275975 and 275980 in ui/*/gear_sets/level60_phase0_{druid_bear,paladin_protection,shaman_warden,warrior_protection}_*.gear.json hits every set; `phase0_check.py` prints "excluded from the pool: Not in Phase 0 (user, 2026-12-06): no Watchers rings yet" for them on each tank row. Check output: /tmp/audit-work/tank_gear/c.txt. Same cause as the healer_gear finding.
-- 2026-12-07 (pass 30, d20ea619b): the four bear sets and the three bear requests no longer wear 275975 or 275980; paladin, Warden and warrior still do or are unchecked this pass.
-- proposed fix: re-run the tank Phase 0 searches (bis_phase0.sh) with the rings out, then regenerate lists, sets, requests and the other-faction copies.
-- needs: worker fix
-
-### tank_gear-20261206-1: Paladin Balanced wears Max threat's gear since 1756f280c, but its published Phase 0 list (and score 3295.98) is the old one
-- severity: medium (the Balanced list, its score and the public bis.json describe gear the preset no longer wears; the worn set is +82 on the bench)
-- affects: Protection paladin Balanced (ui/protection_paladin/bis/level60_phase0_paladin_protection_balanced.bis.json, phase0_specs.json row, gear set and request)
-- found: 2026-12-06, master d7ac19d259
-- evidence: `python3 tools/audit/gear/phase0_check.py`: gear set differs from the list picks (only in set 12632, 22403, 279263, 280045; only in list 19426, 226990, 226991, 272415) and lacks the list enchants 1503, 1508, 1887, 1891. The set now equals Max threat's set exactly and the request equals the set (checked by script). docs/tank_paladin.md:270 says "The Balanced gear list was searched under the old score; a Phase 0 re-search at w = 1 may find better." Gear set was copied by hand, not by bis_phase0.sh.
-- proposed fix: re-run the Balanced Phase 0 search at w = 1 on the new request (Righteous Fury 80% threat, Seal of Righteousness) and regenerate its list, set and request; or record Max threat's list as Balanced's.
-- 2026-12-06: Balanced now holds Seal of Fury on every boss (f370c4102, user ruling; published caf43ea5: Balanced score 4,475.0 +-10.5 against Max threat's 4,490.5 +-12.0 on the same gear, within noise). A re-search should run at Seal of Fury. phase0_check.py still flags the set against the old list.
-- needs: worker fix
+- 2026-12-07 (pass 31): still open; item pool now tags 22673 Horde; Balanced also wears 20158, Max survival has its copy, Balanced and Max threat have none.
 
 ### tank_gear-20261126-4: phase0_check.py flags tank rows on noise: its --noise is 1.0 in DPS, the tank score's bench error is 5 to 20
 - severity: low (audit tool; 21 of the 26 flags this pass are tank rows, every one re-tested as noise in the spec notes)
@@ -47,6 +22,35 @@
 - update 2026-11-26, f9fa79917: 14e44660e made the bench noise 0.5% of scoreRef (tank); 27 tank-row flags remain, e.g. paladin Max survival waist Brigam Girdle +48.4, Warden Max survival wrist Pyremail +44.7, all bench-tested in the spec notes. Noise still too tight for max survival (stderr 14 to 20).
 
 ## Resolved
+
+### tank_gear-20261206-3: Warden Balanced, Max threat and Max survival wear Outrider's Chain Leggings (skipped for now by the user), Max threat also Black Dragonscale Helm
+- severity: medium (three Warden lists carry picks the user skipped; swap effect not measured, estimate only)
+- affects: Warden Balanced, Max threat, Max survival (legs 22673), Warden Max threat (head 252605); gear sets and requests
+- found: 2026-12-06, master ba4bd132d
+- evidence: `python3 tools/audit/gear/phase0_check.py | grep shaman_warden` prints "Outrider's Chain Leggings (22673) is skipped for now by the user (ranked, never picked)" for all three and the same for 252605 on Max threat; tools/rotopt/phase0_content.json:1111 and :1325 carry avail "skipped" (user, 2026-12-06). The sets (ui/warden_shaman/gear_sets/level60_phase0_shaman_warden_*.gear.json) and the requests wear them (checked by script).
+- proposed fix: re-rank legs (and Max threat's head) with the skipped items out, then regenerate lists, sets, requests and Alliance copies.
+- needs: worker fix
+- resolved: 2026-12-07, aae89c250: standards 43 (2026-12-07) honours no user skip, ruling retired
+
+### tank_gear-20261206-2: Every tank list and set wears the Watchers' Tracker's and Watcher's Signets, which the pool now excludes (user, 2026-12-06: no Watchers rings yet)
+- severity: medium (two ring slots on all 13 tank lists; swap effect not measured, estimate only)
+- affects: tank presets except bear (bear fixed at d20ea619b, pass 30): paladin (4 incl. Alliance copy), Warden (4 incl. Alliance copy), warrior (3 + Alliance copy), their gear sets and tankbench requests
+- found: 2026-12-06, master 6069ef8be
+- evidence: `grep` of ids 275975 and 275980 in ui/*/gear_sets/level60_phase0_{druid_bear,paladin_protection,shaman_warden,warrior_protection}_*.gear.json hits every set; `phase0_check.py` prints "excluded from the pool: Not in Phase 0 (user, 2026-12-06): no Watchers rings yet" for them on each tank row. Check output: /tmp/audit-work/tank_gear/c.txt. Same cause as the healer_gear finding.
+- 2026-12-07 (pass 30, d20ea619b): the four bear sets and the three bear requests no longer wear 275975 or 275980; paladin, Warden and warrior still do or are unchecked this pass.
+- proposed fix: re-run the tank Phase 0 searches (bis_phase0.sh) with the rings out, then regenerate lists, sets, requests and the other-faction copies.
+- needs: worker fix
+- resolved: 2026-12-07, aae89c250: no tank set or request wears 275975 or 275980 any more
+
+### tank_gear-20261206-1: Paladin Balanced wears Max threat's gear since 1756f280c, but its published Phase 0 list (and score 3295.98) is the old one
+- severity: medium (the Balanced list, its score and the public bis.json describe gear the preset no longer wears; the worn set is +82 on the bench)
+- affects: Protection paladin Balanced (ui/protection_paladin/bis/level60_phase0_paladin_protection_balanced.bis.json, phase0_specs.json row, gear set and request)
+- found: 2026-12-06, master d7ac19d259
+- evidence: `python3 tools/audit/gear/phase0_check.py`: gear set differs from the list picks (only in set 12632, 22403, 279263, 280045; only in list 19426, 226990, 226991, 272415) and lacks the list enchants 1503, 1508, 1887, 1891. The set now equals Max threat's set exactly and the request equals the set (checked by script). docs/tank_paladin.md:270 says "The Balanced gear list was searched under the old score; a Phase 0 re-search at w = 1 may find better." Gear set was copied by hand, not by bis_phase0.sh.
+- proposed fix: re-run the Balanced Phase 0 search at w = 1 on the new request (Righteous Fury 80% threat, Seal of Righteousness) and regenerate its list, set and request; or record Max threat's list as Balanced's.
+- 2026-12-06: Balanced now holds Seal of Fury on every boss (f370c4102, user ruling; published caf43ea5: Balanced score 4,475.0 +-10.5 against Max threat's 4,490.5 +-12.0 on the same gear, within noise). A re-search should run at Seal of Fury. phase0_check.py still flags the set against the old list.
+- needs: worker fix
+- resolved: 2026-12-07, aae89c250: Balanced re-searched, set no longer equals Max threat and phase0_check shows no set/list flag
 
 ### tank_gear-20261204-1: Blackhand's Breadth vs Chained Essence of Eranikus on the tank sets (hotfix follow-up step 6)
 - severity: low (no change: every tank set that wears either already wears Chained Essence, and it wins everywhere)

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T01:20:00Z",
- "pass": 101,
+ "last_pass_at": "2026-12-07T08:00:00Z",
+ "pass": 102,
  "result": "findings",
- "note": "Pass 101: master d20ea619b. Hunter x4, Balance x2, Feral x2 re-ranked; flags 146->80.",
+ "note": "Pass 102: master aae89c250. Ret, Affliction, Balance re-ranked clean; Shadow and Smite remain. flags 80->53.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T07:13:44Z"
+ "checked_at": "2026-12-07T13:07:08Z"
 }

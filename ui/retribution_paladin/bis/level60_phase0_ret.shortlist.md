@@ -1,6 +1,6 @@
 # Shortlist: ret
 
-Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cdfa62b95d02569b19c9`, in 2m59s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cdfa62b95d02569b19c9`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -322,9 +322,9 @@ Weights per point (the six largest):
 | 3 | Marksman's Girdle (22232) | 9.5 |  |  |  | 9.5 | 21.6 | 9.6 | top, guide |  |
 | 4 | Lightforge Belt (16723) | 13.3 |  |  | 2.5 | 15.8 | 21.5 | 15.8 | top, guide: Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 5 | Brigam Girdle (13142) | 8.9 |  |  |  | 8.9 | 21.0 | 9.0 | top, guide |  |
-| 6 | Belt of the Archmage (18405) | 20.8 |  |  |  | 20.8 | 19.9 | 20.8 | top, current |  |
+| 6 | Belt of the Archmage (18405) | 20.8 |  |  |  | 20.8 | 19.9 | 20.8 | top, guide | yes |
 | 7 | Clutch of Andros (13956) | 7.8 |  |  |  | 7.8 | 20.0 | 7.9 | top |  |
-| 8 | Vindicator's Belt (272404) | 18.2 |  |  |  | 18.2 | 17.4 | 18.3 | top, current | yes |
+| 8 | Vindicator's Belt (272404) | 18.2 |  |  |  | 18.2 | 17.4 | 18.3 | top, current |  |
 | 9 | Defiler's Plate Girdle (20204) | 15.7 |  |  | 2.2 | 17.9 | 17.2 | 17.9 | top |  |
 | 10 | Defiler's Lamellar Girdle (20177) | 17.7 |  |  |  | 17.7 | 16.9 | 17.7 | top |  |
 | 11 | Defiler's Chain Girdle (20150) | 14.3 |  |  | 2.2 | 16.6 | 15.9 | 16.6 | top |  |
@@ -363,12 +363,12 @@ Weights per point (the six largest):
 | 1 | Titanic Leggings (22385) | 24.7 |  |  |  | 24.7 | 48.6 | 24.8 | top, guide |  |
 | 2 | Outrider's Plate Legguards (22651) | 23.1 |  |  |  | 23.1 | 34.6 | 23.2 | top, guide |  |
 | 3 | Outrider's Chain Leggings (22673) | 22.6 |  |  |  | 22.6 | 34.1 | 22.7 | top |  |
-| 4 | Pristine Scorpid Leggings (252606) | 31.3 |  |  |  | 31.3 | 29.9 | 31.4 | top, current |  |
+| 4 | Pristine Scorpid Leggings (252606) | 31.3 |  |  |  | 31.3 | 29.9 | 31.4 | top, guide | yes |
 | 5 | Ironfeather Leggings (252486) | 28.4 |  |  |  | 28.4 | 27.2 | 28.4 | top, guide |  |
 | 6 | Outrider's Lizardhide Pants (22741) | 26.2 |  |  |  | 26.2 | 25.0 | 26.2 | top |  |
 | 7 | Blademaster Leggings (12963) | 13.6 |  |  |  | 13.6 | 25.6 | 13.7 | top, guide |  |
 | 8 | Plaguehound Leggings (18736) | 13.2 |  |  |  | 13.2 | 25.1 | 13.3 | top, guide |  |
-| 9 | Cloudkeeper Legplates (14554) | 17.7 | 7.0 |  |  | 24.6 | 23.8 | 24.7 | top, current | yes |
+| 9 | Cloudkeeper Legplates (14554) | 17.7 | 7.0 |  |  | 24.6 | 23.8 | 24.7 | top, current |  |
 | 10 | Magister's Leggings (16687) | 9.4 |  |  | 2.5 | 11.8 | 22.7 | 11.9 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 11 | Handcrafted Mastersmith Leggings (13498) | 22.4 |  |  |  | 22.4 | 22.4 | 22.4 | top, guide |  |
 | 12 | Outrider's Mail Leggings (22676) | 21.5 |  |  |  | 21.5 | 20.6 | 21.5 | top |  |
@@ -451,12 +451,12 @@ Weights per point (the six largest):
 | 159 | Defias Enforcer's Prowlers (287021) | 6.1 |  |  |  | 6.1 | 5.8 | 6.1 | unvalued: set not in the sim |  |
 | 186 | Stormcloth Boots (10039) | 3.6 |  |  |  | 3.6 | 3.5 | 3.7 | unvalued: set not in the sim |  |
 
-## finger (29 of 962 options)
+## finger (29 of 963 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Don Julio's Band (19325) | 12.0 |  |  |  | 12.0 | 24.1 | 12.1 | top, current |  |
-| 2 | Channeler's Ring (272406) | 9.6 |  |  |  | 9.6 | 21.7 | 9.7 | top, current |  |
+| 1 | Don Julio's Band (19325) | 12.0 |  |  |  | 12.0 | 24.1 | 12.1 | top, current | yes |
+| 2 | Channeler's Ring (272406) | 9.6 |  |  |  | 9.6 | 21.7 | 9.7 | top, current | yes |
 | 3 | Rune Band of Wizardry (22339) | 7.2 |  |  |  | 7.2 | 19.4 | 7.3 | top, guide |  |
 | 4 | Cutthroat's Signet (272408) | 7.2 |  |  |  | 7.2 | 19.4 | 7.2 | top, guide |  |
 | 5 | Blackstone Ring (17713) | 5.8 |  |  |  | 5.8 | 18.0 | 5.8 | top, guide |  |
@@ -483,7 +483,7 @@ Weights per point (the six largest):
 | 26 | Jungle Ring of the Tiger (12016, suffix 696) | 8.5 |  |  |  | 8.5 | 8.0 | 8.5 | top |  |
 | 27 | Myrmidon's Signet (2246) | 8.4 |  |  |  | 8.4 | 8.0 | 8.4 | top |  |
 | 28 | Queen Guard's Royal Seal (284282) | 8.4 |  |  |  | 8.4 | 8.0 | 8.4 | top |  |
-| 124 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 125 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
 ## trinket (59 of 106 options)
 
@@ -614,7 +614,7 @@ Weights per point (the six largest):
 | 268 | Jang'thraze the Protector (9380) | 0.0 |  | -164.5 |  | -164.5 | -164.5 | -164.5 | unvalued: unmodelled use, chance on hit |  |
 | 269 | Jang'thraze the Protector (11086) | 0.0 |  | -164.5 |  | -164.5 | -164.5 | -164.5 | unvalued: unmodelled use, chance on hit |  |
 
-## offhand (27 of 2044 options)
+## offhand (27 of 2045 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -643,8 +643,8 @@ Weights per point (the six largest):
 | 27 | Bonecaster's Star of the Tiger (15986, suffix 696) | 8.5 |  |  |  | 8.5 | 8.0 | 8.5 | top |  |
 | 28 | Astral Orb of the Tiger (15987, suffix 696) | 8.5 |  |  |  | 8.5 | 8.0 | 8.5 | top, top held |  |
 | 76 | Book of the Dead (13353) | 5.5 |  |  |  | 5.5 | 5.3 | 5.6 | unvalued: unmodelled use |  |
-| 132 | Furbolg Medicine Pouch (16768) | 0.4 |  |  |  | 0.4 | 0.4 | 0.4 | unvalued: unmodelled use |  |
-| 152 | Lapidis Tankard of Tidesippe (4696) | -4.1 |  |  |  | -4.1 | -3.9 | -4.1 | unvalued: unmodelled use |  |
+| 133 | Furbolg Medicine Pouch (16768) | 0.4 |  |  |  | 0.4 | 0.4 | 0.4 | unvalued: unmodelled use |  |
+| 153 | Lapidis Tankard of Tidesippe (4696) | -4.1 |  |  |  | -4.1 | -3.9 | -4.1 | unvalued: unmodelled use |  |
 
 ## ranged (10 of 10 options)
 

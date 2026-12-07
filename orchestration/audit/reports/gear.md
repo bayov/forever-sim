@@ -1,15 +1,14 @@
-# Gear pass 101 (master d20ea619b)
+# Gear pass 102 (master aae89c250)
 
-Check: `phase0_check.py` 80 flags (146 at pass 100), about 40 are DPS; rest tank/healer or user-skipped picks.
+Changed since d20ea619b: Retribution (ret, shock, undead sets), Affliction (Horde/Alliance), Balance (both), Holy/Prot paladin (healer/tank passes), standards 7/11/42/43 (skips bind only the user's character list).
 
-| list | list dps | report 180s | gap | note |
-|---|---|---|---|---|
-| Hunter BM | 1040.6 | 1027.5 | -13 | no sim/hunter or core commit since list sim |
-| Hunter MM | 1032.4 | 1018.2 | -14 | Mark of Fordring +1.26 open |
-| Hunter SV | 971.3 | 971.6 | 0 | |
-| Hunter LW | 1030.1 | 1017.6 | -12 | |
-| Balance | 875.7 | 856.8 | -19 | no sim/druid commit since list sim; 2.2%, above the usual 1% fight difference, noted |
-| Feral | 1064.6 | 1053.7 | -11 | |
+| list | list dps | report 180s | flags |
+|---|---|---|---|
+| Retribution | 983.9 | 971.2 | none |
+| Affliction | 960.3 | 949.3 | none |
+| Balance | 888.5 | 869.9 | none |
+| Balance Horde | 878.8 | n/a | none |
 
-Hunter faction copies, Balance and Feral Horde/Alliance lists present with gear sets. No new gear ruling since pass 100.
-Open: Shadow, Smite, Retribution not re-ranked (gear-20261206-3); Enhancement imp-gw request stale (gear-20261206-4).
+- phase0_check.py: 53 findings total, all remaining DPS ones are Shadow and Smite (not re-ranked: Mindfang, Tome of Shadow Force, Hand of Edward, excluded signet 275977). Others are tank/healer/shaman_warden.
+- No sim change since the lists' sim (8158e1880) for these classes; 1-2% gaps are the standing fight difference.
+- Findings updated: gear-20261206-3.

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T06:51:32Z",
- "pass": 101,
+ "last_pass_at": "2026-12-07T12:50:39Z",
+ "pass": 102,
  "result": "quiet",
- "note": "3d9be5f2b..d20ea619b: tools/rotopt tooling, druid and hunter Phase 0 re-ranks (equipment only, rotations unchanged). No APL or sim .go change. Druid/hunter trinket lines checked: feral now wears 10455 and has its line.",
+ "note": "d20ea619b..aae89c250: sim/shaman/talents.go comment-only (Maelstrom/Brain Hacker note), report_hashes, rotopt gear re-ranks (paladin, warlock, druid; equipment only). apl_logic_diff: 0 APL files. No req rotation or trinket slot changed.",
  "client_build": "1.60.1.71309",
  "baseline": "baseline_ba4bd13_3000it_seed424242.tsv",
- "checked_at": "2026-12-07T07:13:44Z"
+ "checked_at": "2026-12-07T13:07:08Z"
 }
