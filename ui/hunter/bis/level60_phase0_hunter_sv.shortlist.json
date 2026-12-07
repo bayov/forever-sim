@@ -1,6 +1,6 @@
 {
  "spec": "hunter_sv",
- "made": "2026-12-06",
+ "made": "2026-12-07",
  "cacheKey": "49ae2eb264b4cf9841c2",
  "n": 20,
  "regimes": [
@@ -59,7 +59,7 @@
    "RangedAttackPower 0.0218"
   ]
  },
- "seconds": 275.028474929,
+ "seconds": 0.216001788,
  "slots": {
   "back": [
    {
@@ -131,7 +131,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "back",
@@ -632,7 +633,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "chest",
@@ -1398,7 +1400,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "feet",
@@ -2133,7 +2136,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2157,7 +2161,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2945,7 +2950,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "hands",
@@ -3449,7 +3455,7 @@
     "needN": 1,
     "reasons": [
      "top",
-     "current"
+     "guide"
     ]
    },
    {
@@ -4239,8 +4245,7 @@
     "rank": 1,
     "needN": 1,
     "reasons": [
-     "top",
-     "current"
+     "top"
     ]
    },
    {
@@ -5699,7 +5704,8 @@
     "reasons": [
      "top two-hand",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -6362,7 +6368,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "neck",
@@ -7523,7 +7530,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",
@@ -8045,7 +8053,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "shoulder",
@@ -8781,7 +8790,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -8805,7 +8815,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -10142,7 +10153,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "waist",
@@ -10756,7 +10768,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "wrist",

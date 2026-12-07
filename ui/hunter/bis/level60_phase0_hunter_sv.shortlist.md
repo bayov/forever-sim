@@ -1,6 +1,6 @@
 # Shortlist: hunter_sv
 
-Made 2026-12-06 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `49ae2eb264b4cf9841c2`, in 4m35s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `49ae2eb264b4cf9841c2`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -19,7 +19,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Mask of the Unforgiven (13404) | 20.6 |  |  |  | 20.6 | 33.0 | 20.6 | top, guide |  |
-| 2 | Black Dragonscale Helm (252605) | 32.6 |  |  |  | 32.6 | 31.7 | 32.6 | top, current |  |
+| 2 | Black Dragonscale Helm (252605) | 32.6 |  |  |  | 32.6 | 31.7 | 32.6 | top, guide |  |
 | 3 | Beastmaster's Cap (226887) | 23.0 |  |  | 1.8 | 24.8 | 30.5 | 24.8 | top, guide |  |
 | 4 | Outlaw's Collar (279253) | 25.9 |  |  |  | 25.9 | 25.3 | 25.8 | top, current | yes |
 | 5 | Scarlet Executioner's Guise (284086) | 14.8 |  |  |  | 14.8 | 23.9 | 14.9 | top |  |
@@ -60,7 +60,7 @@ Weights per point (the six largest):
 | 1 | Beads of Ogre Might (22150) | 12.0 |  |  |  | 12.0 | 18.0 | 12.1 | top, guide |  |
 | 2 | Star of Mystaria (12103) | 9.5 |  |  |  | 9.5 | 17.6 | 9.6 | top, guide |  |
 | 3 | Pendant of Celerity (22340) | 11.4 |  |  |  | 11.4 | 17.5 | 11.4 | top, guide |  |
-| 4 | Mark of Fordring (15411) | 16.1 |  |  |  | 16.1 | 15.7 | 16.1 | top, current |  |
+| 4 | Mark of Fordring (15411) | 16.1 |  |  |  | 16.1 | 15.7 | 16.1 | top, current | yes |
 | 5 | Horn of Ve'han (275736) | 7.4 |  |  |  | 7.4 | 15.5 | 7.5 | top |  |
 | 6 | Nacreous Shell Necklace (22403) | 8.6 |  |  |  | 8.6 | 14.8 | 8.7 | top, guide |  |
 | 7 | Sentimental Locket (276740) | 7.5 |  |  |  | 7.5 | 13.7 | 7.6 | top |  |
@@ -87,7 +87,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Darkspear Pauldrons (272105) | 24.7 |  |  |  | 24.7 | 24.1 | 24.6 | top |  |
-| 2 | Darkspear Epaulets (272106) | 24.7 |  |  |  | 24.7 | 24.1 | 24.6 | top, current |  |
+| 2 | Darkspear Epaulets (272106) | 24.7 |  |  |  | 24.7 | 24.1 | 24.6 | top, current | yes |
 | 3 | Truestrike Shoulders (12927) | 14.9 |  |  |  | 14.9 | 24.0 | 15.0 | top, guide |  |
 | 4 | Hermit's Pauldron (275737) | 14.2 |  |  |  | 14.2 | 22.1 | 14.4 | top |  |
 | 5 | Defiler's Leather Shoulders (20194) | 18.2 |  |  | 2.8 | 21.1 | 20.4 | 21.1 | top |  |
@@ -125,7 +125,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Howler's Furs (272414) | 13.1 |  |  |  | 13.1 | 19.1 | 13.2 | top, guide |  |
 | 2 | Arcanoweave Cloak (272411) | 9.0 |  |  |  | 9.0 | 15.2 | 9.1 | top |  |
-| 3 | Cape of the Black Baron (13340) | 13.9 |  |  |  | 13.9 | 13.4 | 13.9 | top, current |  |
+| 3 | Cape of the Black Baron (13340) | 13.9 |  |  |  | 13.9 | 13.4 | 13.9 | top, current | yes |
 | 4 | Heliotrope Cloak (18496) | 12.2 |  |  |  | 12.2 | 12.0 | 12.2 | top, guide |  |
 | 5 | Cloak of Flames (3475) | 5.7 |  |  |  | 5.7 | 11.9 | 5.7 | top |  |
 | 6 | Stalwart Cloak (272415) | 5.7 |  |  |  | 5.7 | 11.9 | 5.7 | top |  |
@@ -151,7 +151,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Dawn Armor (252483) | 36.1 |  |  |  | 36.1 | 41.6 | 36.0 | top, current |  |
+| 1 | Dawn Armor (252483) | 36.1 |  |  |  | 36.1 | 41.6 | 36.0 | top, current | yes |
 | 2 | Beastmaster's Tunic (226886) | 27.4 |  |  | 1.8 | 29.2 | 28.5 | 29.1 | top, guide |  |
 | 3 | Furbolg Rib Protector (280084) | 20.0 |  |  |  | 20.0 | 29.0 | 20.0 | top, guide |  |
 | 4 | Timbermaw Tunic (252484) | 28.2 |  |  |  | 28.2 | 27.4 | 28.1 | top, guide |  |
@@ -188,7 +188,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Slashclaw Bracers (13211) | 9.7 |  |  |  | 9.7 | 15.8 | 9.7 | top, guide |  |
-| 2 | Forest Stalker's Bracers (19587) | 13.8 |  |  |  | 13.8 | 13.3 | 13.8 | top, current |  |
+| 2 | Forest Stalker's Bracers (19587) | 13.8 |  |  |  | 13.8 | 13.3 | 13.8 | top, current | yes |
 | 3 | Blackmist Armguards (12966) | 7.0 |  |  |  | 7.0 | 13.2 | 7.0 | top, guide |  |
 | 4 | Beastmaster's Bindings (226885) | 11.3 |  |  | 1.8 | 13.0 | 12.7 | 13.0 | top, guide |  |
 | 5 | Windtalker's Wristguards (19582) | 12.4 |  |  |  | 12.4 | 12.0 | 12.5 | top |  |
@@ -225,7 +225,7 @@ Weights per point (the six largest):
 | 5 | Storm Gauntlets (12632) | 6.8 | 7.5 |  |  | 14.3 | 20.5 | 14.4 | top, guide |  |
 | 6 | Gauntlets of Accuracy (18349) | 14.3 |  |  |  | 14.3 | 20.3 | 14.3 | top, guide |  |
 | 7 | Bloodmail Gauntlets (14615) | 15.1 |  |  | 4.5 | 19.6 | 19.3 | 19.6 | top |  |
-| 8 | Raider Gloves (272099) | 18.3 |  |  |  | 18.3 | 17.7 | 18.3 | top, current |  |
+| 8 | Raider Gloves (272099) | 18.3 |  |  |  | 18.3 | 17.7 | 18.3 | top, current | yes |
 | 9 | Gordok's Gloves (18368) | 17.4 |  |  |  | 17.4 | 17.0 | 17.3 | top, guide |  |
 | 10 | Mourning Handguards (279257) | 16.2 |  |  |  | 16.2 | 15.7 | 16.2 | top |  |
 | 11 | Raider Gloves (272100) | 15.8 |  |  |  | 15.8 | 15.3 | 15.8 | top, guide |  |
@@ -253,7 +253,7 @@ Weights per point (the six largest):
 | 1 | Marksman's Girdle (22232) | 17.7 |  |  |  | 17.7 | 23.6 | 17.7 | top, guide |  |
 | 2 | Defiler's Chain Girdle (20150) | 18.2 |  |  | 2.8 | 21.0 | 20.6 | 21.0 | top, guide |  |
 | 3 | Defiler's Leather Girdle (20190) | 18.2 |  |  | 2.8 | 21.0 | 20.6 | 21.0 | top |  |
-| 4 | Warpwood Binding (18393) | 18.5 |  |  |  | 18.5 | 18.0 | 18.4 | top, current |  |
+| 4 | Warpwood Binding (18393) | 18.5 |  |  |  | 18.5 | 18.0 | 18.4 | top, current | yes |
 | 5 | Ranger's Belt (272397) | 17.9 |  |  |  | 17.9 | 17.4 | 17.9 | top, guide |  |
 | 6 | Clutch of Andros (13956) | 11.3 |  |  |  | 11.3 | 17.4 | 11.4 | top |  |
 | 7 | Bloodmail Belt (14614) | 12.7 |  |  | 4.5 | 17.2 | 16.8 | 17.2 | top |  |
@@ -283,7 +283,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Outrider's Chain Leggings (22673) | 35.0 |  |  |  | 35.0 | 40.5 | 34.9 | top, current |  |
+| 1 | Outrider's Chain Leggings (22673) | 35.0 |  |  |  | 35.0 | 40.5 | 34.9 | top |  |
 | 2 | Plaguehound Leggings (18736) | 22.9 |  |  |  | 22.9 | 28.6 | 22.9 | top, guide |  |
 | 3 | Blademaster Leggings (12963) | 21.2 |  |  |  | 21.2 | 27.1 | 21.3 | top, guide |  |
 | 4 | Devilsaur Leggings (15062) | 21.4 |  |  | 5.7 | 27.0 | 26.5 | 27.1 | top, guide |  |
@@ -318,7 +318,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Bloodmail Boots (14616) | 15.6 |  |  | 4.5 | 20.1 | 26.1 | 20.2 | top, guide |  |
-| 2 | Windreaver Greaves (13967) | 18.3 |  |  |  | 18.3 | 24.2 | 18.4 | top, current |  |
+| 2 | Windreaver Greaves (13967) | 18.3 |  |  |  | 18.3 | 24.2 | 18.4 | top, current | yes |
 | 3 | Shadowcraft Boots (16711) | 13.7 |  |  | 2.6 | 16.4 | 17.9 | 16.4 | top, guide: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 4 | Beastmaster's Treads (226881) | 15.8 |  |  | 1.8 | 17.6 | 17.1 | 17.6 | top, guide |  |
 | 5 | Kayser's Boots of Precision (22231) | 11.3 |  |  |  | 11.3 | 17.4 | 11.4 | top |  |
@@ -354,8 +354,8 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Don Julio's Band (19325) | 18.6 |  |  |  | 18.6 | 24.6 | 18.6 | top, current |  |
-| 2 | Cutthroat's Signet (272408) | 13.7 |  |  |  | 13.7 | 19.7 | 13.7 | top, current |  |
+| 1 | Don Julio's Band (19325) | 18.6 |  |  |  | 18.6 | 24.6 | 18.6 | top, current | yes |
+| 2 | Cutthroat's Signet (272408) | 13.7 |  |  |  | 13.7 | 19.7 | 13.7 | top, current | yes |
 | 3 | Tarnished Elven Ring (18500) | 11.4 |  |  |  | 11.4 | 17.5 | 11.4 | top, guide |  |
 | 4 | Blackstone Ring (17713) | 11.0 |  |  |  | 11.0 | 17.0 | 11.0 | top, guide |  |
 | 5 | Channeler's Ring (272406) | 10.4 |  |  |  | 10.4 | 16.5 | 10.5 | top, guide |  |
@@ -386,8 +386,8 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Heart of Wyrmthalak (22321) | 0.0 | 22.8 |  |  | 22.8 | 22.8 | 22.8 | top, current |  |
-| 2 | Darkmoon Card: Maelstrom (19289) | 0.0 | 20.5 |  |  | 20.5 | 20.5 | 20.5 | top, current |  |
+| 1 | Heart of Wyrmthalak (22321) | 0.0 | 22.8 |  |  | 22.8 | 22.8 | 22.8 | top, current | yes |
+| 2 | Darkmoon Card: Maelstrom (19289) | 0.0 | 20.5 |  |  | 20.5 | 20.5 | 20.5 | top, current | yes |
 | 3 | Blackhand's Breadth (13965) | 9.2 | 10.6 |  |  | 19.8 | 19.7 | 19.8 | top, guide |  |
 | 4 | Chained Essence of Eranikus (10455) | 0.0 | 17.1 |  |  | 17.1 | 17.1 | 17.1 | top |  |
 | 5 | Hand of Justice (11815) | 3.2 | 8.8 |  |  | 12.0 | 11.9 | 12.0 | top, guide |  |
@@ -477,7 +477,7 @@ Weights per point (the six largest):
 | 114 | King Mosh's Tooth (286613) | 9.7 |  | -96.4 |  | -86.6 | -87.0 | -86.6 | guide |  |
 | 122 | Bonescraper (13368) | 7.9 |  | -98.6 |  | -90.7 | -90.9 | -90.6 | guide |  |
 | 129 | Frightalon (14024) | 5.3 |  | -99.8 |  | -94.5 | -94.7 | -94.5 | guide |  |
-| 145 | Brain Hacker (1263) | 9.2 | 32.2 | -144.0 |  | -102.6 | -102.7 | -102.7 | top two-hand, current |  |
+| 145 | Brain Hacker (1263) | 9.2 | 32.2 | -144.0 |  | -102.6 | -102.7 | -102.7 | top two-hand, current | yes |
 | 146 | Blackhand Doomsaw (12583) | 0.0 | 46.7 | -149.4 |  | -102.6 | -102.6 | -102.6 | top two-hand |  |
 | 147 | Blackblade of Shahram (12592) | 0.0 | 31.0 | -133.9 |  | -103.0 | -103.0 | -103.0 | top two-hand |  |
 | 149 | Enchanted Azsharite Felbane Dagger (10697) | 4.7 |  | -108.5 |  | -103.8 | -103.9 | -103.7 | unvalued: unmodelled use |  |
@@ -540,7 +540,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Satyr's Bow (18323) | 6.7 |  | 0.8 |  | 7.6 | 13.8 | 7.6 | top, guide |  |
-| 2 | Blackcrow (12651) | 6.8 |  |  |  | 6.8 | 12.4 | 6.9 | top, current |  |
+| 2 | Blackcrow (12651) | 6.8 |  |  |  | 6.8 | 12.4 | 6.9 | top, current | yes |
 | 3 | Deep Jungle Rifle (280020) | 6.5 |  | -2.9 |  | 3.7 | 6.7 | 3.7 | top, guide |  |
 | 4 | Precisely Calibrated Boomstick (2100) | 8.6 |  | -5.1 |  | 3.5 | 3.3 | 3.4 | top |  |
 | 5 | Truesight Rifle (280083) | 6.7 |  | -5.1 |  | 1.6 | 1.5 | 1.6 | top, guide |  |
