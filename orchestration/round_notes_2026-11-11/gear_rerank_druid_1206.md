@@ -158,7 +158,7 @@ ui/restoration_druid/bis/level60_phase0_druid_restoration.bis.json: list 151.7 -
 | `tankbench druid_bear_balanced` | 4048.84 | matches the list at 1000 iterations | |
 | `tankbench druid_bear_max_survival` | 2628.11 | matches | |
 | `tankbench druid_bear_max_threat` | 5290.14 | matches | |
-RESTO_REQ
+| `healbench druid_restoration` and `_raid` | 146.81 | 145.8 (0.5) at 1000 iterations, tank and raid roles, 7 bosses | within noise (1.5% of 132 is 2.0); `phase0_check.py` finds both wear the gear set |
 
 Only `equipment` was replaced in the requests (Feral's rotation is hand-edited). The duty-ff and wrath variants of
 Balance and Feral wear the same sets.
@@ -189,7 +189,7 @@ not re-checked with rotopt.
   no off-hand challenger in that round; the gear set has no off hand. No re-rank needed.
 - Per-spec pins (1bd0f4c2, a4f31bca1): no druid run started on those commits and no druid list or log has Brain
   Hacker; nothing to redo.
-- `phase0_check.py` at the end: PHASE0_CHECK
+- `phase0_check.py` at the end: no druid pick is excluded or skipped and every druid request wears its set. Two flags remain: Bear Balanced shoulder 20059 not in `phase0_content.json` (open, below), and Resto's list 146.81 is 3.7% under the Healing bench pack's 152.51, a stale pack made on the old gear (re-sim not in this round's brief).
 
 ## Guide items that missed
 
@@ -213,4 +213,5 @@ Classified with a scratch script over `bis_guides.json` and the shortlists:
   19315, Dryad's Wrist Bindings 19595, The Unstoppable Force 19323, Don Julio's Band 19325, Forest Stalker's Bracers
   19587, Highlander's Leather Shoulders 20059 (the last one is also not in `phase0_content.json`).
 - Enchant Weapon - Recovery (1248760) is new on all three bear main hands.
-RESTO_OPEN
+- The Healing bench pack (`tools/dps_report/raw/bench/heal.tgz`) still holds Resto on its old gear (152.51); it needs a re-sim of the preset, outside this brief.
+- Resto's full run took 10 hours on four cores; a container reclaim killed the first one, so long healer runs need a live waiter.
