@@ -139,7 +139,8 @@ user leaves out for now.
 The hand check's "pin" items are the user's own picks (Brain Hacker and Five Thunders 7, user
 2026-12-06). bis_phase0.sh passes them as `-gear-pin`. A pinned item stays on its slot, and every
 other item of that slot is ranked with its real loss but never picked. So a rerun ranks only the
-other slots around the pins.
+other slots around the pins. A pin with `"pinFor"` (spec keys) holds only for those specs: Brain
+Hacker is pinned for `enh` alone, so other specs that can wield it rank it like any item.
 
 ## Conditional ranks
 
