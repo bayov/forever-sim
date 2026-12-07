@@ -9344,8 +9344,8 @@
      ]
     },
     {
-     "title": "Level 60 gear lists re-picked for every class: The Watchers' signets are out of the Phase 0 pool, and weapons, rings, armor and trinkets are re-ranked on the new gear picker",
-     "kind": "sim",
+     "title": "Every gear list re-picked on a new gear picker: each class and spec picks from all Phase 0 gear, enchants and consumables, with no cost or grind limit, and The Watchers' signets are out of the Phase 0 pool",
+     "kind": "gear",
      "commits": [
       "ab65fd29f29aef68d4fdbdb062e0b1ea785d45a8",
       "54a5eb410d0ab195224ee2a961db520a0eb2535e",
@@ -9445,30 +9445,7 @@
       "3504e95d74f504eb6f485f8ee07aa6f3c6d10ba6",
       "55914250e966b86241d27f46a4dcfb8d3d23a256",
       "a264519bc5bcfc803d485a8c7b9467922d6c6741",
-      "3ef1476a7dfbb56619888d214a91b3605eaa352f"
-     ]
-    },
-    {
-     "title": "Windfury Totem's extra strike is now a special attack: it never glances and takes no dual wield miss penalty",
-     "kind": "sim",
-     "classes": [
-      "Warrior",
-      "Rogue",
-      "Hunter",
-      "Paladin",
-      "Shaman",
-      "Druid"
-     ],
-     "note": "Settled on combat logs from November 14 to December 1: the strike took no glancing blows (the same players' white swings glanced about 39% of the time on level 63 targets). Its procs and Rage stay a white swing's. Dual wielders and every melee build with Windfury Totem gain a few percent.",
-     "commits": [
-      "105545876"
-     ]
-    },
-    {
-     "title": "Every gear list re-ranked on a new pick process: each class and spec now picks from all Phase 0 gear, enchants and consumables, with no cost or grind limit",
-     "kind": "gear",
-     "note": "Every DPS, tank and healer list was searched again slot by slot against the full Phase 0 item pool. Items that were left out only for one player's own character are now open to every build; the Enhancement Shaman character list keeps its own picks, and the report's Enhancement builds use the open list.",
-     "commits": [
+      "3ef1476a7dfbb56619888d214a91b3605eaa352f",
       "1235c99bb",
       "c4553db8e",
       "8bc980342",
@@ -9488,10 +9465,27 @@
       "e371e6c9a",
       "69abf5b5e",
       "15b2f29ff"
+     ],
+     "note": "Every DPS, tank and healer list was searched again slot by slot against the full Phase 0 item pool. Items that were left out only for one player's own character are now open to every build; the Enhancement Shaman character list keeps its own picks, and the report's Enhancement builds use the open list."
+    },
+    {
+     "title": "Windfury Totem's extra strike is now a special attack: it never glances and takes no dual wield miss penalty",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Druid"
+     ],
+     "note": "Settled on combat logs from November 14 to December 1: the strike took no glancing blows (the same players' white swings glanced about 39% of the time on level 63 targets). Its procs and Rage stay a white swing's. Dual wielders and every melee build with Windfury Totem gain a few percent.",
+     "commits": [
+      "105545876"
      ]
     },
     {
-     "title": "Spells have no 1% miss floor: enough spell hit removes spell misses on targets up to level 62",
+     "title": "Spells have no 1% miss floor: with enough spell hit (17% against a level 63 boss) spells never miss",
      "kind": "sim",
      "classes": [
       "Mage",

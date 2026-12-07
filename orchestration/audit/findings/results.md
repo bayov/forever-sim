@@ -4,6 +4,30 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### results-20261207-3: spell hit cap against the level 63 boss moved from 16% to 17% (6b12ca68), but the Enhancement and Priest lists were ranked before it
+- severity: medium (estimate about 5 DPS for Enhancement Level 60 and Imp GW, under 1%; not measured)
+- affects: shaman__enhancement-level60, -imp-gw (level60_phase0_report ranked in e371e6c9, 14:00 UTC); priest lists (2ea7e092); any list ranked before 6b12ca68 (18:20 UTC) that stops at 16% spell hit
+- found: 2026-12-07, report run 20261207-15b2f29 (f2b608d0)
+- evidence: sim/core/spell_result.go SpellChanceToMiss: Forever now returns max(0, miss), so 17% base miss against level 63 needs 17% hit, not 16%. stats.json: Enhancement Level 60 and Imp GW spell hit 16% (was 17% on the old set), so they keep a 1% spell miss (abilities.json: Lightning Bolt 0.1 of 13.1, Earth Shock 0.2 of 21.1). Spell damage (LB, Earth Shock, Flame Shock, Magma, Fire Nova, Shadow Oil) is about 540 of 1063 DPS, so 1% hit is about 5 DPS. Smite shows the effect directly: misses 0.7 -> 0.0 of 69 Smites, 699.0 -> 704.5.
+- proposed fix: re-check the hit slots of lists ranked before 6b12ca68 (at least enh_report and the caster lists near 16%) against a 17% cap.
+- needs: worker fix
+
+### results-20261207-2: the miss floor Changes line says "targets up to level 62"; the report's boss is level 63 and the change moves it there
+- severity: low
+- affects: Changes, live update 2026-12-06-tuning-followup
+- found: 2026-12-07, f2b608d0
+- evidence: tools/dps_report/changes/updates.json line "Spells have no 1% miss floor: enough spell hit removes spell misses on targets up to level 62". The code drops the floor at every level; Smite +5.5 (0.8%) at level 63. Readers will take it as not touching the report.
+- proposed fix: "Spells have no 1% miss floor: with enough spell hit (17% against a level 63 boss) spells never miss", keeping the log note.
+- needs: orchestrator fix
+
+### results-20261207-1: two Changes lines in the live update both say every gear list was re-ranked
+- severity: low
+- affects: Changes, live update 2026-12-06-tuning-followup
+- found: 2026-12-07, f2b608d0
+- evidence: updates.json live update lines 4 ("Level 60 gear lists re-picked for every class ... re-ranked on the new gear picker", kind sim, 99 commits) and 6 ("Every gear list re-ranked on a new pick process ...", kind gear, 19 commits). changes.py check: 0 commits uncovered, so merging loses nothing.
+- proposed fix: merge into one kind "gear" line (the Watchers' signets out, plus the open Phase 0 pool) with both commit lists.
+- needs: orchestrator fix
+
 ### results-20261206-1: seven metas' published.dps still hold the 12-05 numbers; builds.json (caf43ea5b) is current
 - severity: low (builds.json matches my 20k seed-1 run within 1.1 on all 68; only the metas lag, so runreq.sh and verify.py flag them OFF)
 - affects: tools/dps_report/req/{shaman__enhancement-imp-gw,-level60,-mana-tide,-water-shield,druid__feral-cat,druid__feral-cat-duty-ff,rogue__subtlety}.meta.json
@@ -15,6 +39,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-12-07, master d20ea619b: no sim/proto/mksettings change since 3d9be5f2b. Hunter re-rank landed with metas current (BM 1027.5 vs 1027.8, MM 1018.2 vs 1018.1; Survival +0.7 only). Druid Balance requests changed again (59c8c23bd legs): mine 856.8 vs verify.dps 869.0 (-12.2, verify predates the legs change; published 836.8). Still stale in metas: warlocks (+30), Shadow Priest (+31; verify 803-845 is older still), Elemental (+24), Ret/Shock/Sub Holy verify (-6 to -31 under mine), rogues' published.dps. 46 of 68 metas differ from mine by over 0.5 vs verify.dps. Same fix.
 - update 2026-12-07, master aae89c250: only a comment in sim/shaman/talents.go changed in sim code (no behaviour change); paladin, Balance (0990776bb Ironfeather legs) and Affliction (54a5eb410 Don Mauricio's Band) requests changed. Shared 20k seed-1 run: Balance now 869.9 vs verify 869.0 (current). Paladins and Affliction are above their verify/commit numbers: Ret Level 60 971.2 vs 953.0 verify (commit 2f41a4da5 quotes 977.1, -5.9 from mine), Shock 927.8 vs 887.6, Sub Holy 939.1 vs 922.3, Affliction 949.3 vs 930.1 verify (commit says 960.3, -11.0 from mine; same search-vs-20k-seed-1 gap seen on Enhancement). Metas for paladin/Affliction/warlock/Balance still lag; 46 of 68 differ from verify.dps by over 0.5. Same fix.
 - update 2026-12-07, master 86100bc47: sim changes since aae89c250: 105545876 (Windfury Totem's strike is a special: never glances, no DW miss penalty), 86e2e0f32 (Maelstrom Weapon x Concussion as own factor), ec95bcc0e (no Flurry from item-proc crits). Paired 20k seed 1, same request, aae89c250 vs 86100bc47 binaries: Fury 999.1 -> 1048.0 (+48.8), Arms 992.3 -> 1014.2 (+21.9), Combat Swords 1011.7 -> 1037.6 (+25.8), Enhancement Level 60 1044.0 -> 1050.9 (+6.9). Hunter, priest and paladin requests were re-ranked again (hunter Survival +30, Shadow Priest 949.0 vs verify 845.2, Shock Ret 936.1 vs 887.6). 57 of 68 metas differ from verify.dps by over 0.5. All moves have commits. Same fix.
+- update 2026-12-07, report run 20261207-15b2f29 (f2b608d0): the republish brought builds.json current, but the metas were not refreshed: 61 of 68 published.dps differ from builds.json by over 0.3 (Combat Swords 945.1 vs 1037.1, Fury 977.7 vs 1048.1, Shadow 900.5 vs 949.9). Same fix, metas only.
 - proposed fix: republish the report (one pass of pipeline.sh over all 68), then set the metas from the new run; refresh ref/results/req_summary.txt.
 - needs: orchestrator fix
 
