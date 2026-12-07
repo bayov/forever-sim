@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T07:13:15Z",
- "pass": 43,
+ "last_pass_at": "2026-12-07T13:01:45Z",
+ "pass": 44,
  "result": "quiet",
- "note": "Pass 43, master d20ea619b: Resto druid and shaman Phase 0 gear re-rank (9b910ab67, 1478d1f80) moved only those 28 rows; no sim, APL, encounter or healbench change. Druid raid A/B old vs new gear at 4000 it: mean +0.002 carry (Magmadar -0.035, Golemagg +0.031). Ref re-based.",
+ "note": "Pass 44, master aae89c250: Holy paladin Phase 0 gear re-rank (072a86888, 2e9158975) moved only the 14 paladin rows (tank mean +0.019, raid +0.013 carry); old requests reproduce the old ref exactly. Shaman talents.go change is a comment. No APL, sim, encounter or healbench change. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-07T07:13:44Z"
+ "checked_at": "2026-12-07T13:07:08Z"
 }

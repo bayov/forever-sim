@@ -1,25 +1,23 @@
-# Rotations and resources: pass 101
+# Rotations and resources: pass 102
 
-- Master: d20ea619b (last audited 3d9be5f2b). Client 1.60.1.71309. Result: quiet (no new finding).
-- Gate: tools/rotopt/* (bis.go, bis_phase0.sh, gear.go, item_pool.json, phase0_content.json, phase0_specs.json): BiS search tooling and data, not rotations.
+- Master: aae89c250 (last audited d20ea619b). Client 1.60.1.71309. Result: quiet (no new finding).
+- Gate: sim/shaman/talents.go, sim/testdata/report_hashes.txt, tools/rotopt/{bis_phase0.sh, item_pool.json, phase0_content.json, phase0_specs.json}.
 
-## What changed (3d9be5f2b..d20ea619b)
+## What I checked
 
-| Change | Rotation effect |
+| Check | Result |
 |---|---|
-| Druid (Balance, Feral, Resto) and Hunter Phase 0 re-ranks, faction/race copies, requests | Equipment only: embedded rotation unchanged in all 18 changed base reqs (jq compare of `.raid.parties[0].players[0].rotation`). Race reqs are deltas without a rotation. |
-| tools/rotopt search code and pools | None (tooling). |
+| `apl_logic_diff.py d20ea619b aae89c250` | 0 APL files touched |
+| sim `.go` changes | `sim/shaman/talents.go`: comment only (Maelstrom Weapon / Brain Hacker note, wowsims/forever comparison) |
+| req changes (paladin, warlock, druid gear re-ranks) | Equipment only; no embedded rotation changed, no trinket slot (items 12, 13) changed |
+| report_hashes.txt | Moved with the gear re-ranks, not with rotations |
 
-- `apl_logic_diff.py 3d9be5f2b d20ea619b`: 0 APL files. No non-test sim `.go` changed. No open finding landed.
+No sim change the presets reach, so no regress or A/B run was needed.
 
-## Trinket check (Phase 0 trinkets open item, druid and hunter)
+## Open findings (unchanged)
 
-| Build | Worn (old -> new) | APL item lines | Verdict |
-|---|---|---|---|
-| balance (4 reqs) | 13968, 10455 (unchanged) | 250937 | unchanged since last check |
-| feral-cat, -duty-ff | 13965, 19289 -> 10455, 22321 | 4395, 10455 | new on-use 10455 has its line |
-| BM, LW, MM (7 reqs) | 10455, 13965 (slot order only) | 10455 | ok |
-| survival (3 reqs) | 19289, 13965 -> 22321, 19289 | none | no on-use worn; ok |
-| elemental (2 reqs) | 13968, 10455 (unchanged) | none | autocast, unchanged |
+- rotations-20261206-1, rotations-20261205-1, rotations-20261204-1: still open; nothing in this range touched them.
 
-Nothing needs re-timing: no rotation in these builds holds a cooldown on a trinket that changed.
+## Optional
+
+None this pass.

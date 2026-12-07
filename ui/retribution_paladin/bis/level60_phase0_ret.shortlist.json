@@ -64,7 +64,7 @@
    "FirePower 0.0357"
   ]
  },
- "seconds": 179.300908824,
+ "seconds": 0.368195187,
  "slots": {
   "back": [
    {
@@ -2864,7 +2864,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2888,7 +2889,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -3522,8 +3524,8 @@
      0,
      0
     ],
-    "rank": 124,
-    "needN": 127,
+    "rank": 125,
+    "needN": 128,
     "reasons": [
      "unvalued"
     ],
@@ -5638,8 +5640,9 @@
     "needN": 1,
     "reasons": [
      "top",
-     "current"
-    ]
+     "guide"
+    ],
+    "picked": true
    },
    {
     "slot": "legs",
@@ -5758,8 +5761,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "legs",
@@ -9195,7 +9197,7 @@
      0.3607241963769866,
      0.38028882930570945
     ],
-    "rank": 132,
+    "rank": 133,
     "needN": 112,
     "reasons": [
      "unvalued"
@@ -9219,7 +9221,7 @@
      -3.875989132199561,
      -4.085212409587234
     ],
-    "rank": 152,
+    "rank": 153,
     "needN": 130,
     "reasons": [
      "unvalued"
@@ -12027,8 +12029,9 @@
     "needN": 1,
     "reasons": [
      "top",
-     "current"
-    ]
+     "guide"
+    ],
+    "picked": true
    },
    {
     "slot": "waist",
@@ -12075,8 +12078,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "waist",

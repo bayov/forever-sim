@@ -4,7 +4,70 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master d20ea619b: hunter, Balance / Feral and Elemental gear re-rank round 1206 on the user's skips (hunter faction copies and race rows a988fe6f7 .. aa8a7993f, Balance legs without Ironfeather 59c8c23bd, Elemental ranged Totem of Thunder 77b601fa1); no sim code change; report not re-simmed; client 1.60.1.71309; pass 82, 2026-12-07)
+## 1. Cross-spec table (master aae89c250: user ruling 2026-12-07 that skipped items bind only the user's character list (8158e1880, fe05dc5b9, standards 7 / 11 / 42 / 43); Balance gets Ironfeather Leggings back (0990776bb), Affliction Don Mauricio's Band (54a5eb410), Ret / Shock / Sub Holy waist, legs and rings re-ranked (1f8c78af5 .. ab65fd29f); sim change is a comment only (sim/shaman/talents.go); report not re-simmed; client 1.60.1.71309; pass 83, 2026-12-07)
+
+Full pass on the changed builds: 5k race sweep (seed 1, every race, report requests with only the race changed) of the 7 changed Balance, paladin and Affliction base requests on the aae89c250 CLI; the other 36 lines carried from d20ea619b (no code or request change for them).
+
+| # | Spec | Best race | DPS | Best Horde / Alliance | Report race (DPS here) | Report's published | Gap | Before (d20ea619b) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Feral | Night Elf | 1053.9 | Windshaper 1048.4 / Night Elf | Night Elf (1053.9) | 1045.0 | +8.9 | 1053.9 (+0.0%) |
+| 2 | Enhancement | Orc | 1043.4 | Orc / Dwarf 1032.5 | Orc (1043.4) | 1040.5 | +2.9 | 1043.4 (+0.0%) |
+| 3 | Rogue Seal Fate Swords | Undead | 1035.5 | Undead / Night Elf 1030.7 | Undead (1035.5) | 983.4 | +52.1 | 1035.5 (+0.0%) |
+| 4 | Beast Mastery | Orc | 1028.0 | Orc / Night Elf 1021.7 | Orc (1028.0) | 1027.8 | +0.2 | 1028.0 (+0.0%) |
+| 5 | Lone Wolf (hunter) | High Order | 1020.7 | Windshaper 1018.1 / High Order | Night Elf (1017.3) | 1017.5 | -0.2 | 1020.7 (+0.0%) |
+| 6 | Rogue Subtlety | Undead | 1020.0 | Undead / Night Elf 1011.2 | Undead (1020.0) | 1026.3 | -6.3 | 1020.0 (+0.0%) |
+| 7 | Marksmanship | Orc | 1017.9 | Orc / High Order 1017.7 | Orc (1017.9) | 1018.1 | -0.2 | 1017.9 (+0.0%) |
+| 8 | Fury (two-hand) | Orc | 1012.3 | Orc / Night Elf 1006.0 | Orc (1012.3) | 993.0 | +19.3 | 1012.3 (+0.0%) |
+| 9 | Rogue Combat Swords | Undead | 1011.8 | Undead / Night Elf 1003.1 | Undead (1011.8) | 945.1 | +66.7 | 1011.8 (+0.0%) |
+| 10 | Fury (dual wield) | Undead | 1005.4 | Undead / High Order 999.1 | Orc (998.7) | 977.7 | +21.0 | 1005.4 (+0.0%) |
+| 11 | Rogue Seal Fate Daggers | Undead | 994.9 | Undead / Gnome 990.4 | Undead (994.9) | 945.3 | +49.6 | 994.9 (+0.0%) |
+| 12 | Arms | Undead | 994.0 | Undead / High Order 990.7 | Orc (992.5) | 973.2 | +19.3 | 994.0 (+0.0%) |
+| 13 | Retribution | Undead | 971.4 | Undead / Human 965.7 | Undead (971.4) | 959.8 | +11.6 | 960.6 (+1.1%) |
+| 14 | Survival | Orc | 971.2 | Orc / High Order 970.7 | Orc (971.2) | 971.5 | -0.3 | 971.2 (+0.0%) |
+| 15 | Rogue Mutilate | Undead | 954.3 | Undead / Gnome 946.9 | Undead (954.3) | 957.0 | -2.7 | 954.3 (+0.0%) |
+| 16 | Rogue Combat Daggers | Undead | 950.5 | Undead / Gnome 943.6 | Undead (950.5) | 899.6 | +50.9 | 950.5 (+0.0%) |
+| 17 | Affliction | Undead | 949.5 | Undead / Human 945.2 | Undead (949.5) | 935.4 | +14.1 | 947.9 (+0.2%) |
+| 18 | Fire | Undead | 933.6 | Undead / Gnome 926.6 | Human (924.1) | 913.1 | +11.0 | 933.6 (+0.0%) |
+| 19 | Shadow | Undead | 932.2 | Undead / Human 925.8 | Undead (932.2) | 900.5 | +31.7 | 932.2 (+0.0%) |
+| 20 | Demonology | Undead | 928.8 | Undead / Human 920.9 | Orc (923.4) | 891.5 | +31.9 | 928.8 (+0.0%) |
+| 21 | Destruction | Undead | 903.3 | Undead / Human 897.7 | Orc (898.7) | 867.5 | +31.2 | 903.3 (+0.0%) |
+| 22 | Elemental | Windshaper | 890.6 | Windshaper / Dwarf 881.1 | Windshaper (890.6) | 867.0 | +23.6 | 890.6 (+0.0%) |
+| 23 | Balance | Night Elf | 870.1 | Windshaper 866.0 / Night Elf | Night Elf (870.1) | 836.8 | +33.3 | 856.6 (+1.6%) |
+| 24 | Frostfire | Gnome | 867.6 | Undead 861.5 / Gnome | Human (864.8) | 852.4 | +12.4 | 867.6 (+0.0%) |
+| 25 | Destruction Fire | Undead | 857.4 | Undead / Human 844.9 | Undead (857.4) | 827.2 | +30.2 | 857.4 (+0.0%) |
+| 26 | Arcane | Undead | 853.3 | Undead / Gnome 851.6 | Gnome (851.6) | 831.0 | +20.6 | 853.3 (+0.0%) |
+| 27 | Frost | Undead | 734.4 | Undead / High Order 730.8 | High Order (730.8) | 724.2 | +6.6 | 734.4 (+0.0%) |
+| 28 | Smite | Undead | 682.3 | Undead / Human 663.4 | Undead (682.3) | 682.0 | +0.3 | 682.3 (+0.0%) |
+
+| Variant | Best race | DPS | Report's published (at its race) | Before |
+|---|---|---|---|---|
+| druid__balance-wrath | High Order | 819.6 | 780.0 (at Night Elf 811.0) | 807.3 |
+| hunter__beast-mastery-tallstrider | Orc | 968.7 | 969.0 (at Orc 968.7) | 968.7 |
+| hunter__beast-mastery-wolf | Orc | 982.4 | 982.1 (at Orc 982.4) | 982.4 |
+| hunter__marksmanship-tallstrider | High Order | 984.8 | 983.2 (at Orc 982.4) | 984.8 |
+| hunter__marksmanship-wolf | High Order | 991.5 | 990.2 (at Orc 990.1) | 991.5 |
+| hunter__survival-tallstrider | Orc | 939.2 | 938.3 (at Orc 939.2) | 939.2 |
+| hunter__survival-wolf | Orc | 949.5 | 947.8 (at Orc 949.5) | 949.5 |
+| paladin__level_60_shock_ret | Undead | 928.7 | 918.6 (at Undead 928.7) | 919.2 |
+| paladin__level_60_sub_holy | Dwarf | 940.9 | 928.9 (at Undead 939.5) | 930.0 |
+| priest__shadow-holy | Undead | 886.2 | 856.1 (at Undead 886.2) | 886.2 |
+| shaman__elemental-level60-mana-tide | Windshaper | 877.1 | 851.4 (at Windshaper 877.1) | 877.1 |
+| shaman__enhancement-imp-gw | Orc | 1029.1 | 1028.5 (at Orc 1029.1) | 1029.1 |
+| shaman__enhancement-mana-tide | Orc | 931.5 | 933.5 (at Orc 931.5) | 931.5 |
+| shaman__enhancement-water-shield | Orc | 978.1 | 977.3 (at Orc 978.1) | 978.1 |
+| warlock__affliction_shadow_bolt | Undead | 840.8 | 814.8 (at Orc 835.0) | 840.2 |
+
+Top over bottom: 1.54x
+
+- What moved since d20ea619b, all from the skip ruling's re-ranks: Balance +13.5 (Wrath +12.3), Ret +10.8, Shock Ret +9.5, Sub Holy +10.9, Affliction +1.6, Affliction Shadow Bolt +0.6. Nothing else moved.
+- Ranking: Ret 14th -> 13th (over Survival by 0.2); Balance 25th -> 23rd (over Frostfire and Destruction Fire). Top over bottom unchanged.
+- Uneven: the ruling's re-pick reached Balance, Affliction and the paladins only. The four hunter lists still leave out Black Dragonscale Helm and Outrider's Chain Leggings (one swap, 5k seed 1: BM +21.2, MM +19.6, SV +17.8, LW +8.0 helm only) and enh_report has no list, so Enhancement wears its character set (Black Dragonscale Helm +4.4; The Blackrock Slicer now loses 3.8). With them BM (1049.2) would rank 2nd past Enhancement and Seal Fate Swords, and MM (1037.6) 4th past Subtlety, Lone Wolf and SF Swords: new fairness-20261207-2.
+- Published against current: Balance +33.3, Ret +11.6, Affliction +14.1 now join the stale metas of results-20261206-1 (rogues +50 to +67, warlocks +30); confirmed, not duplicated.
+- Races: Sub Holy Dwarf 940.9 over Undead 939.5 (+1.4, 5k, near noise); Balance base Night Elf best, Wrath High Order +8.6 (fairness-20261118-1); Affliction Shadow Bolt Undead +5.8 over Orc (fairness-20261203-3).
+
+<details><summary>Previous §1 (d20ea619b, 2026-12-07)</summary>
+
+### 1 (superseded 2026-12-07, aae89c250) Cross-spec table (master d20ea619b: hunter, Balance / Feral and Elemental gear re-rank round 1206 on the user's skips (hunter faction copies and race rows a988fe6f7 .. aa8a7993f, Balance legs without Ironfeather 59c8c23bd, Elemental ranged Totem of Thunder 77b601fa1); no sim code change; report not re-simmed; client 1.60.1.71309; pass 82, 2026-12-07)
 
 Full pass on the changed builds: 5k race sweep (seed 1, every race, report requests with only the race changed) of the 15 hunter, druid and Elemental base requests on the d20ea619b CLI; the other 28 lines carried from the 3d9be5f2b sweep (no sim, proto, database or other request change in range). "Report's published" is the metas' `published.dps`; "Before" is the 3d9be5f2b sweep at best race.
 
@@ -64,6 +127,8 @@ Top over bottom: 1.54x
 - Published against current: the re-ranked hunter metas carry their new numbers (within 0.3); Balance +19.8, Feral +8.9 and Elemental +23.6 still hold old published numbers; the rest as before (results-20261206-1).
 - Gear: hunter, Balance and Feral lists on the current sim, no skipped or excluded pick; list dps sits 11 to 19 above the requests (the standing 90 s use counting), Survival 0. Elemental, Ret and Destruction still wear skipped items (fairness-20261206-2).
 - Races: new fairness-20261207-1 (Lone Wolf High Order +2.9 at paired 20k); MM base is Orc-best again (fairness-20261125-1 down to its variants); Balance Wrath High Order +9.0 (fairness-20261118-1).
+
+</details>
 
 <details><summary>Previous §1 (3d9be5f2b, 2026-12-07)</summary>
 

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T06:57:54Z",
- "pass": 50,
+ "last_pass_at": "2026-12-07T12:53:07Z",
+ "pass": 51,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 50, master d20ea619b. 3000 iters seeds 1,2. Bear re-ranked (equipment only): -20/+183/+504, MT loss = Watchers signet ruling (paired 10k, -26). Bear now 2nd at MS, 5% over warrior at Bal. Only paladin left to re-search (-20261206-1). Baseline refreshed. Build: make sim/core/proto/api.pb.go, then go build -tags with_db ./tools/tankbench.",
- "checked_at": "2026-12-07T07:13:44Z"
+ "note": "Pass 51, master aae89c250. 3000 iters seeds 1,2, paladin only (others unchanged since pass 50). Paladin re-ranked: +98/-15/+292, first at all weights; -20261206-1 resolved. Seal variant: Balanced gear + MT rotation/protectionPaladin via jq. Build: PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench (export AUDIT_WORK in the same shell).",
+ "checked_at": "2026-12-07T13:07:08Z"
 }

@@ -2,6 +2,23 @@
 
 ## Open
 
+### healer_fairness-20261207-2: every healer list predates the 12-07 availability rulings: the druid, shaman and paladin were ranked with the "skipped" items held out, while both priests still wear one (Belt of the Archmage)
+- severity: medium (an unequal item pool between specs; its DPS-equivalent effect on carry is not measured)
+- affects: all five healer specs, tank and raid; `ui/{restoration_druid,restoration_shaman,holy_paladin,healing_priest}/bis`, `tools/healbench/req/*.json`
+- found: 2026-12-07, master aae89c250
+- evidence: standards 7, 11, 42 and 43, UPDATED 2026-12-07 (fe05dc5b9, 8158e1880), say that a user skip binds only the user's
+  character list, and that every spec draws on all Phase 0 gear, enchants and consumables, with the full Arcanums open. The druid
+  list was ranked "with no excluded or skipped picks" (1478d1f80, 05:44 UTC), the shaman list on 12-06, and the Holy paladin
+  list at 072a86888 / 2e9158975 (09:42-11:01 UTC). All three came before the ruling (11:26 UTC). Their shortlists hold skipped
+  items: druid 4 (18405, 22433, 22741, 252486), paladin 6, shaman 9. Both priest requests (12-05 lists) wear 18405, which
+  the other three lists could not pick. Ret, Balance and Affliction have already been re-picked under the ruling ("... back"
+  commits); no healer list has. Arcanum of Focus (now open) is worn only by the druid. Swapping it onto the head and leg
+  Lesser Arcanums of the other seven requests moves their means by -0.003..+0.004 (seed 101, 1,000 it,
+  `ref/healer_fairness/arcanum_focus_aae89c2.tsv`), which is noise, so the enchant alone changes no place.
+- proposed fix: in the re-rank round of -20261207-1, re-rank all five healer lists under the 12-07 rules (no skips, full
+  Phase 0 pool), sync the healbench requests, then regenerate `heal_builds.json`.
+- needs: orchestrator fix
+
 ### healer_fairness-20261207-1: the Restoration druid and shaman wear the 1206 re-rank (item pool and shortlist) while the Holy paladin and both priests keep their 12-05 lists, and that alone reorders tank healers 2-4
 - severity: high (moves specs' places: tank Holy priest 2nd -> 4th, druid 3rd -> 2nd, shaman 4th -> 3rd; margins 0.004-0.012)
 - affects: tank and raid roles, all five healer specs; `tools/healbench/req/*.json`, `ui/dps_report/data/heal_builds.json`
@@ -18,6 +35,11 @@
   Discipline priest, put the lists in their healbench requests, then regenerate the healer rows of `heal_builds.json`.
   Until then the page should not present tank places 2-4 as settled.
 - needs: orchestrator fix
+- 2026-12-07, master aae89c250 (pass 48): partly done. The Holy paladin now wears its re-ranked list (072a86888, 2e9158975;
+  each request equals its gear set). Tank 1.299 -> 1.318 (every cell +0.010..+0.030), raid 1.570 -> 1.583. The tank row is
+  now Disc 1.341, druid 1.326, shaman 1.322, paladin 1.318, Holy priest 1.314, so places 2-5 lie within 0.012. Both priests
+  are still on their 12-05 lists. The three re-ranked lists also predate the 12-07 skip ruling (-20261207-2).
+  `bench_aae89c2.tsv`.
 
 ### healer_fairness-20261206-1: the page's raid healer carry predates the Frost mage filler's Phase 0 re-rank, which cut every raid healer 0.11-0.13
 - severity: medium (the page's raid carries are 6-7% high; the raid order is unchanged)
@@ -37,6 +59,8 @@
 - 2026-12-07, master d20ea619b (pass 47): still open and wider; `heal_builds.json` unchanged since a1409d3ca, while the
   druid and shaman re-gear (-20261207-1) moved their bench rows too: tank druid 1.326 (page 1.3111), tank shaman 1.322
   (page 1.2997), raid 1.703 / 1.591 / 1.587 / 1.570 (page 1.8244 / 1.739 / 1.708 / 1.6811). `bench_d20ea61.tsv`.
+- 2026-12-07, master aae89c250 (pass 48): still open. `heal_builds.json` is unchanged since a1409d3ca. The paladin re-gear
+  adds to the gap: tank 1.318 (page 1.2976), raid 1.583 (page 1.6811). `bench_aae89c2.tsv`.
 
 ### healer_fairness-20261124-1: the raid role's filler is the DPS report's Frost mage, so its move to Phase 0 gear cut every raid healer's carry 1-3%, unevenly, and put the shaman last
 - severity: high (raid shaman 1.390 -> 1.344, second-to-last to last; raid druid 1.385 -> 1.372, last to third)

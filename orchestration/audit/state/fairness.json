@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T07:05:26Z",
- "pass": 82,
+ "last_pass_at": "2026-12-07T12:55:05Z",
+ "pass": 83,
  "result": "findings",
- "baseline": "d20ea619ba7bf878b871ffd937a9919075efd01b",
+ "baseline": "aae89c250afd167b9fb6444c9d2bcb392183655d",
  "client_build": "1.60.1.71309",
- "baseline_note": "d20ea619b: 5k race sweep of the 15 changed hunter/druid/Elemental base requests on the shared d20ea619b CLI; other 28 lines carried from 3d9be5f2b (no sim/request change)",
- "note": "Master d20ea619b: hunter/druid/Elemental gear re-rank round only; moves all attributed (MM -27.7 from the skips, LW +24.8, SV +24.0, Feral +19.2, Balance +19.1). New fairness-20261207-1 (LW High Order +2.9). Updated -20261206-2, -20261125-1, -20261118-1.",
- "checked_at": "2026-12-07T07:13:44Z"
+ "baseline_note": "aae89c250: 5k race sweep of the 7 changed Balance/paladin/Affliction base requests on the shared aae89c250 CLI; other 36 lines carried from d20ea619b (no sim/request change)",
+ "note": "Master aae89c250: skip ruling (skips bind only the character list) and Balance/Affliction/paladin re-ranks; moves attributed (Balance +13.5, Ret +10.8, Sub Holy +10.9). New fairness-20261207-2 (hunters/enh_report not re-picked, +8 to +21). Resolved -20261206-2.",
+ "checked_at": "2026-12-07T13:07:08Z"
 }

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
  },
- "last_pass_at": "2026-12-07T07:05:00Z",
- "pass": 131,
+ "last_pass_at": "2026-12-07T13:05:00Z",
+ "pass": 132,
  "result": "findings",
- "note": "pass 131: master d20ea619b. Shared 20k run; no sim/proto/mksettings change since 3d9be5f2b (gear re-rank requests only). Hunters now match published/verify; metas lag elsewhere (existing finding). Drift not rerun (no mksettings binary).",
+ "note": "pass 132: master aae89c250. Shared 20k run; sim change is a comment only; paladin/Balance/Affliction requests re-ranked. Metas lag (existing finding, updated). Drift not rerun.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T07:13:44Z",
+ "checked_at": "2026-12-07T13:07:08Z",
  "baseline": "a80418a23c"
 }

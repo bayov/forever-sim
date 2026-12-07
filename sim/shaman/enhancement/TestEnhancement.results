@@ -197,16 +197,12 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestEnhancement-Phase1-StatWeights-Default"
  value: {
-  weights: 0.528
-  weights: 0.27675
+  weights: 0.527
+  weights: 0.30036
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.31315
-  weights: 0
-  weights: 0
-  weights: 0
-  weights: 0
+  weights: 0.31669
   weights: 0
   weights: 0
   weights: 0
@@ -214,9 +210,13 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.24
-  weights: 9.12105
-  weights: 7.8706
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0.23955
+  weights: 8.86489
+  weights: 8.4336
   weights: 0
   weights: 0
   weights: 0
@@ -246,16 +246,12 @@ stat_weights_results: {
 stat_weights_results: {
  key: "TestEnhancement-Phase2-StatWeights-Default"
  value: {
-  weights: 0.53861
-  weights: 0.40412
+  weights: 0.53749
+  weights: 0.28655
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.31911
-  weights: 0
-  weights: 0
-  weights: 0
-  weights: 0
+  weights: 0.32377
   weights: 0
   weights: 0
   weights: 0
@@ -263,9 +259,13 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.24482
   weights: 0
-  weights: 9.96181
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0.24431
+  weights: 0
+  weights: 8.16146
   weights: 0
   weights: 0
   weights: 0
@@ -295,16 +295,12 @@ stat_weights_results: {
 stat_weights_results: {
  key: "TestEnhancement-Phase3-StatWeights-Default"
  value: {
-  weights: 0.51696
-  weights: 0.41115
+  weights: 0.517
+  weights: 0.44084
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.30959
-  weights: 0
-  weights: 0
-  weights: 0
-  weights: 0
+  weights: 0.3123
   weights: 0
   weights: 0
   weights: 0
@@ -312,9 +308,13 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.23498
-  weights: 16.75569
-  weights: 11.02556
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0.235
+  weights: 14.55351
+  weights: 9.95728
   weights: 0
   weights: 0
   weights: 0
@@ -344,16 +344,12 @@ stat_weights_results: {
 stat_weights_results: {
  key: "TestEnhancement-Phase5-StatWeights-Default"
  value: {
-  weights: 0.52462
-  weights: 0.45501
+  weights: 0.52417
+  weights: 0.42779
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.30349
-  weights: 0
-  weights: 0
-  weights: 0
-  weights: 0
+  weights: 0.30676
   weights: 0
   weights: 0
   weights: 0
@@ -361,9 +357,13 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.23846
-  weights: 17.65078
-  weights: 10.29629
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 0.23826
+  weights: 15.86171
+  weights: 9.73112
   weights: 0
   weights: 0
   weights: 0
@@ -393,1848 +393,1848 @@ stat_weights_results: {
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 921.36917
-  tps: 716.96153
+  dps: 923.8555
+  tps: 717.13078
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sStormcaller"
  value: {
-  dps: 974.17417
-  tps: 757.57626
+  dps: 973.37167
+  tps: 754.27064
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sThunderfist"
  value: {
-  dps: 918.0505
-  tps: 718.20063
+  dps: 914.46933
+  tps: 710.68632
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sWartide"
  value: {
-  dps: 892.20633
-  tps: 697.00372
+  dps: 890.87833
+  tps: 693.21764
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1012.64217
-  tps: 784.78464
+  dps: 1018.96667
+  tps: 786.53171
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1024.41367
-  tps: 792.58101
+  dps: 1019.62433
+  tps: 784.5586
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1025.91583
-  tps: 794.08514
+  dps: 1026.20917
+  tps: 791.39485
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1032.3165
-  tps: 797.08657
+  dps: 1027.48983
+  tps: 789.08618
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1024.41367
-  tps: 792.58101
+  dps: 1019.62433
+  tps: 784.5586
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 955.68083
-  tps: 743.13404
+  dps: 949.4395
+  tps: 734.18548
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 952.28783
-  tps: 744.46593
+  dps: 955.49467
+  tps: 743.32878
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 922.746
-  tps: 720.49001
+  dps: 930.67917
+  tps: 724.4761
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 798.08033
-  tps: 639.12993
+  dps: 797.85517
+  tps: 635.49701
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 921.36917
-  tps: 716.96153
+  dps: 923.8555
+  tps: 717.13078
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 918.0505
-  tps: 718.20063
+  dps: 914.46933
+  tps: 710.68632
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 892.20633
-  tps: 697.00372
+  dps: 890.87833
+  tps: 693.21764
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 989.588
-  tps: 767.59399
+  dps: 985.97483
+  tps: 760.4223
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1029.5325
-  tps: 798.33711
+  dps: 1032.19867
+  tps: 796.46549
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheEarthfury"
  value: {
-  dps: 911.625
-  tps: 712.19587
+  dps: 910.51317
+  tps: 706.85472
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheEarthshatterer"
  value: {
-  dps: 891.02717
-  tps: 695.18658
+  dps: 889.27133
+  tps: 688.60975
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheFiveThunders"
  value: {
-  dps: 953.41883
-  tps: 744.84147
+  dps: 942.9915
+  tps: 729.50896
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 948.7075
-  tps: 738.39502
+  dps: 953.68083
+  tps: 738.13126
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheTenStorms"
  value: {
-  dps: 956.086
-  tps: 747.41555
+  dps: 958.19017
+  tps: 745.29425
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1021.85533
-  tps: 788.97108
+  dps: 1019.24567
+  tps: 784.23381
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1015.47533
-  tps: 785.29554
+  dps: 1010.50083
+  tps: 777.192
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 955.68083
-  tps: 743.13404
+  dps: 949.4395
+  tps: 734.18548
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 952.28783
-  tps: 744.46593
+  dps: 955.49467
+  tps: 743.32878
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Warlord'sWartide"
  value: {
-  dps: 922.746
-  tps: 720.49001
+  dps: 930.67917
+  tps: 724.4761
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Average-Default"
  value: {
-  dps: 1032.88106
-  tps: 797.29658
+  dps: 1033.35419
+  tps: 794.45338
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-grace_of_air-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 411.55867
-  tps: 396.60492
+  dps: 412.01983
+  tps: 396.92823
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-grace_of_air-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 364.78867
-  tps: 363.53047
+  dps: 365.23983
+  tps: 363.84675
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-grace_of_air-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 398.945
-  tps: 395.71254
+  dps: 399.38417
+  tps: 396.02033
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-grace_of_air-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 269.51033
-  tps: 252.97988
+  dps: 269.86767
+  tps: 253.23043
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-grace_of_air-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 234.23817
-  tps: 229.1273
+  dps: 234.59917
+  tps: 229.3803
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-grace_of_air-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 317.36
-  tps: 330.43153
+  dps: 317.75083
+  tps: 330.70368
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1344.94967
-  tps: 469.58885
+  dps: 1362.33033
+  tps: 462.26405
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 394.13333
-  tps: 347.97313
+  dps: 393.172
+  tps: 343.75662
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 490.37083
-  tps: 432.47202
+  dps: 482.72583
+  tps: 420.77873
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 806.997
-  tps: 278.10549
+  dps: 815.9615
+  tps: 278.51137
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 230.60183
-  tps: 196.63209
+  dps: 232.56967
+  tps: 197.43937
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 336.27583
-  tps: 295.20174
+  dps: 336.81083
+  tps: 293.3579
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-windfury-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 411.29583
-  tps: 396.54619
+  dps: 411.7505
+  tps: 396.86491
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-windfury-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 364.57217
-  tps: 363.45758
+  dps: 365.01883
+  tps: 363.77074
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-windfury-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 398.945
-  tps: 395.71254
+  dps: 399.38417
+  tps: 396.02033
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-windfury-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 266.73717
-  tps: 251.03892
+  dps: 267.0945
+  tps: 251.28947
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-windfury-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 231.37267
-  tps: 227.12164
+  dps: 231.73367
+  tps: 227.37464
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Auto-windfury-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 312.3675
-  tps: 326.93744
+  dps: 312.75833
+  tps: 327.2096
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-grace_of_air-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 411.55867
-  tps: 396.60492
+  dps: 412.01983
+  tps: 396.92823
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-grace_of_air-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 364.78867
-  tps: 363.53047
+  dps: 365.23983
+  tps: 363.84675
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-grace_of_air-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 398.945
-  tps: 395.71254
+  dps: 399.38417
+  tps: 396.02033
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-grace_of_air-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 269.51033
-  tps: 252.97988
+  dps: 269.86767
+  tps: 253.23043
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-grace_of_air-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 234.23817
-  tps: 229.1273
+  dps: 234.59917
+  tps: 229.3803
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-grace_of_air-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 317.36
-  tps: 330.43153
+  dps: 317.75083
+  tps: 330.70368
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1344.94967
-  tps: 469.58885
+  dps: 1362.33033
+  tps: 462.26405
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 394.13333
-  tps: 347.97313
+  dps: 393.172
+  tps: 343.75662
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 490.37083
-  tps: 432.47202
+  dps: 482.72583
+  tps: 420.77873
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 806.997
-  tps: 278.10549
+  dps: 815.9615
+  tps: 278.51137
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 230.60183
-  tps: 196.63209
+  dps: 232.56967
+  tps: 197.43937
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 336.27583
-  tps: 295.20174
+  dps: 336.81083
+  tps: 293.3579
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-windfury-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 411.29583
-  tps: 396.54619
+  dps: 411.7505
+  tps: 396.86491
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-windfury-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 364.57217
-  tps: 363.45758
+  dps: 365.01883
+  tps: 363.77074
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-windfury-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 398.945
-  tps: 395.71254
+  dps: 399.38417
+  tps: 396.02033
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-windfury-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 266.73717
-  tps: 251.03892
+  dps: 267.0945
+  tps: 251.28947
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-windfury-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 231.37267
-  tps: 227.12164
+  dps: 231.73367
+  tps: 227.37464
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Orc-phase_1-Sync Delay OH-windfury-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 312.3675
-  tps: 326.93744
+  dps: 312.75833
+  tps: 327.2096
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-grace_of_air-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 406.85183
-  tps: 392.93113
+  dps: 407.29867
+  tps: 393.24386
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-grace_of_air-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 361.637
-  tps: 361.45579
+  dps: 362.0735
+  tps: 361.7615
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-grace_of_air-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 392.81417
-  tps: 390.95157
+  dps: 393.25333
+  tps: 391.25923
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-grace_of_air-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 266.41917
-  tps: 251.25024
+  dps: 266.77633
+  tps: 251.50014
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-grace_of_air-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 230.95683
-  tps: 226.27553
+  dps: 231.3165
+  tps: 226.52735
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-grace_of_air-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 312.99083
-  tps: 326.99357
+  dps: 313.37667
+  tps: 327.26561
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1343.00633
-  tps: 463.90801
+  dps: 1353.668
+  tps: 459.43859
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 390.15933
-  tps: 344.139
+  dps: 389.0075
+  tps: 341.12633
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 480.9125
-  tps: 425.59507
+  dps: 473.92667
+  tps: 413.91477
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 801.03567
-  tps: 274.36091
+  dps: 806.16133
+  tps: 275.32243
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 228.8665
-  tps: 195.24978
+  dps: 230.00483
+  tps: 195.55676
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 327.8675
-  tps: 289.68722
+  dps: 328.3175
+  tps: 287.41932
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-windfury-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 406.51567
-  tps: 392.77282
+  dps: 406.958
+  tps: 393.08244
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-windfury-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 361.24
-  tps: 361.20656
+  dps: 361.672
+  tps: 361.50912
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-windfury-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 392.81417
-  tps: 390.95157
+  dps: 393.25333
+  tps: 391.25923
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-windfury-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 263.99767
-  tps: 249.55533
+  dps: 264.35483
+  tps: 249.80524
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-windfury-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 228.69817
-  tps: 224.69468
+  dps: 229.05783
+  tps: 224.9465
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Auto-windfury-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 309.14917
-  tps: 324.30501
+  dps: 309.535
+  tps: 324.57706
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-grace_of_air-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 406.85183
-  tps: 392.93113
+  dps: 407.29867
+  tps: 393.24386
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-grace_of_air-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 361.637
-  tps: 361.45579
+  dps: 362.0735
+  tps: 361.7615
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-grace_of_air-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 392.81417
-  tps: 390.95157
+  dps: 393.25333
+  tps: 391.25923
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-grace_of_air-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 266.41917
-  tps: 251.25024
+  dps: 266.77633
+  tps: 251.50014
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-grace_of_air-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 230.95683
-  tps: 226.27553
+  dps: 231.3165
+  tps: 226.52735
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-grace_of_air-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 312.99083
-  tps: 326.99357
+  dps: 313.37667
+  tps: 327.26561
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1343.00633
-  tps: 463.90801
+  dps: 1353.668
+  tps: 459.43859
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 390.15933
-  tps: 344.139
+  dps: 389.0075
+  tps: 341.12633
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 480.9125
-  tps: 425.59507
+  dps: 473.92667
+  tps: 413.91477
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 801.03567
-  tps: 274.36091
+  dps: 806.16133
+  tps: 275.32243
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 228.8665
-  tps: 195.24978
+  dps: 230.00483
+  tps: 195.55676
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 327.8675
-  tps: 289.68722
+  dps: 328.3175
+  tps: 287.41932
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-windfury-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 406.51567
-  tps: 392.77282
+  dps: 406.958
+  tps: 393.08244
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-windfury-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 361.24
-  tps: 361.20656
+  dps: 361.672
+  tps: 361.50912
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-windfury-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 392.81417
-  tps: 390.95157
+  dps: 393.25333
+  tps: 391.25923
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-windfury-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 263.99767
-  tps: 249.55533
+  dps: 264.35483
+  tps: 249.80524
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-windfury-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 228.69817
-  tps: 224.69468
+  dps: 229.05783
+  tps: 224.9465
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Settings-Troll-phase_1-Sync Delay OH-windfury-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 309.14917
-  tps: 324.30501
+  dps: 309.535
+  tps: 324.57706
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 852.6295
-  tps: 668.68451
+  dps: 853.30883
+  tps: 667.69846
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 960.15317
-  tps: 747.44145
+  dps: 960.35117
+  tps: 745.0211
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1011.4565
-  tps: 787.40877
+  dps: 1011.66933
+  tps: 784.59951
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sThunderfist"
  value: {
-  dps: 958.02033
-  tps: 749.65272
+  dps: 954.13117
+  tps: 742.68526
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sWartide"
  value: {
-  dps: 934.91467
-  tps: 731.37921
+  dps: 940.29183
+  tps: 733.4544
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1019.72883
-  tps: 790.07519
+  dps: 1022.41733
+  tps: 790.13552
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1045.68333
-  tps: 807.09641
+  dps: 1046.83983
+  tps: 805.66114
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1035.61733
-  tps: 803.06614
+  dps: 1034.50933
+  tps: 798.46833
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1053.7725
-  tps: 811.76913
+  dps: 1055.177
+  tps: 810.53215
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1045.68333
-  tps: 807.09641
+  dps: 1046.83983
+  tps: 805.66114
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 994.75533
-  tps: 772.19883
+  dps: 992.71833
+  tps: 769.18379
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 990.87233
-  tps: 773.49507
+  dps: 990.03083
+  tps: 770.72315
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 963.69183
-  tps: 752.68687
+  dps: 961.13783
+  tps: 748.2995
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 818.1515
-  tps: 656.72181
+  dps: 823.3195
+  tps: 657.27016
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 960.15317
-  tps: 747.44145
+  dps: 960.35117
+  tps: 745.0211
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 958.02033
-  tps: 749.65272
+  dps: 954.13117
+  tps: 742.68526
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 934.91467
-  tps: 731.37921
+  dps: 940.29183
+  tps: 733.4544
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1008.6865
-  tps: 781.72641
+  dps: 1006.12283
+  tps: 778.0289
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1070.76967
-  tps: 830.56064
+  dps: 1081.33983
+  tps: 833.15967
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheEarthfury"
  value: {
-  dps: 935.943
-  tps: 730.19558
+  dps: 929.33267
+  tps: 721.06928
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheEarthshatterer"
  value: {
-  dps: 904.67267
-  tps: 704.01962
+  dps: 903.68617
+  tps: 699.38458
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheFiveThunders"
  value: {
-  dps: 972.42317
-  tps: 758.46216
+  dps: 977.02567
+  tps: 757.24332
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 973.76283
-  tps: 756.8612
+  dps: 972.6665
+  tps: 753.68145
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheTenStorms"
  value: {
-  dps: 985.038
-  tps: 769.18169
+  dps: 983.66017
+  tps: 763.74744
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1038.43
-  tps: 803.09354
+  dps: 1039.30183
+  tps: 799.76414
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1036.734
-  tps: 799.8424
+  dps: 1037.749
+  tps: 798.33247
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 994.75533
-  tps: 772.19883
+  dps: 992.71833
+  tps: 769.18379
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 990.87233
-  tps: 773.49507
+  dps: 990.03083
+  tps: 770.72315
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Warlord'sWartide"
  value: {
-  dps: 963.69183
-  tps: 752.68687
+  dps: 961.13783
+  tps: 748.2995
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Average-Default"
  value: {
-  dps: 1061.28406
-  tps: 818.9819
+  dps: 1061.98822
+  tps: 816.07475
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1483.66517
-  tps: 516.25119
+  dps: 1491.79283
+  tps: 518.53063
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 413.82833
-  tps: 363.69323
+  dps: 411.82683
+  tps: 359.47746
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 502.08333
-  tps: 442.28287
+  dps: 494.41167
+  tps: 430.9268
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 903.56317
-  tps: 300.24184
+  dps: 908.551
+  tps: 301.05638
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 248.603
-  tps: 211.7106
+  dps: 248.81933
+  tps: 211.82116
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 376.12333
-  tps: 327.39785
+  dps: 374.31833
+  tps: 323.26783
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1483.66517
-  tps: 516.25119
+  dps: 1491.79283
+  tps: 518.53063
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 413.82833
-  tps: 363.69323
+  dps: 411.82683
+  tps: 359.47746
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 502.08333
-  tps: 442.28287
+  dps: 494.41167
+  tps: 430.9268
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 903.56317
-  tps: 300.24184
+  dps: 908.551
+  tps: 301.05638
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 248.603
-  tps: 211.7106
+  dps: 248.81933
+  tps: 211.82116
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Orc-phase_2-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 376.12333
-  tps: 327.39785
+  dps: 374.31833
+  tps: 323.26783
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1481.53983
-  tps: 514.69681
+  dps: 1478.85917
+  tps: 514.58763
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 410.658
-  tps: 362.56601
+  dps: 409.44933
+  tps: 358.49478
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 491.66833
-  tps: 434.67618
+  dps: 484.32083
+  tps: 422.83411
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 893.93933
-  tps: 299.65997
+  dps: 897.01317
+  tps: 297.14456
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 244.891
-  tps: 209.08723
+  dps: 246.01833
+  tps: 209.60606
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 367.4875
-  tps: 322.39718
+  dps: 366.34
+  tps: 318.60635
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1481.53983
-  tps: 514.69681
+  dps: 1478.85917
+  tps: 514.58763
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 410.658
-  tps: 362.56601
+  dps: 409.44933
+  tps: 358.49478
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 491.66833
-  tps: 434.67618
+  dps: 484.32083
+  tps: 422.83411
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 893.93933
-  tps: 299.65997
+  dps: 897.01317
+  tps: 297.14456
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 244.891
-  tps: 209.08723
+  dps: 246.01833
+  tps: 209.60606
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Settings-Troll-phase_2-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 367.4875
-  tps: 322.39718
+  dps: 366.34
+  tps: 318.60635
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 876.38217
-  tps: 687.19168
+  dps: 877.103
+  tps: 686.13158
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 952.23533
-  tps: 740.22659
+  dps: 954.7665
+  tps: 737.12905
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1016.93467
-  tps: 788.88714
+  dps: 1017.87317
+  tps: 786.95807
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sThunderfist"
  value: {
-  dps: 949.3745
-  tps: 739.57461
+  dps: 951.25967
+  tps: 739.75085
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sWartide"
  value: {
-  dps: 924.3715
-  tps: 720.49771
+  dps: 926.45983
+  tps: 718.76936
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1073.1285
-  tps: 829.44028
+  dps: 1083.23583
+  tps: 834.09347
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1079.2735
-  tps: 832.37716
+  dps: 1079.88633
+  tps: 829.47428
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1086.4225
-  tps: 837.4206
+  dps: 1082.75183
+  tps: 830.76384
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1087.344
-  tps: 836.96927
+  dps: 1087.47967
+  tps: 833.72886
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1079.2735
-  tps: 832.37716
+  dps: 1079.88633
+  tps: 829.47428
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 983.40567
-  tps: 761.82966
+  dps: 987.202
+  tps: 764.19387
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 988.821
-  tps: 770.24614
+  dps: 992.62367
+  tps: 769.60551
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 961.60367
-  tps: 749.79448
+  dps: 956.108
+  tps: 742.09187
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 847.361
-  tps: 676.07995
+  dps: 843.5405
+  tps: 668.16424
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 952.23533
-  tps: 740.22659
+  dps: 954.7665
+  tps: 737.12905
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 949.3745
-  tps: 739.57461
+  dps: 951.25967
+  tps: 739.75085
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 924.3715
-  tps: 720.49771
+  dps: 926.45983
+  tps: 718.76936
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1031.743
-  tps: 796.55719
+  dps: 1032.57117
+  tps: 793.84559
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1076.48967
-  tps: 831.83472
+  dps: 1075.07883
+  tps: 826.33992
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheEarthfury"
  value: {
-  dps: 943.79267
-  tps: 735.44503
+  dps: 947.12717
+  tps: 732.3849
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheEarthshatterer"
  value: {
-  dps: 927.71717
-  tps: 720.55688
+  dps: 928.15533
+  tps: 717.8044
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheFiveThunders"
  value: {
-  dps: 977.14133
-  tps: 760.87418
+  dps: 984.38467
+  tps: 759.428
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 987.98467
-  tps: 767.73643
+  dps: 983.74467
+  tps: 759.23152
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheTenStorms"
  value: {
-  dps: 992.22667
-  tps: 772.34215
+  dps: 995.4815
+  tps: 770.80161
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1096.804
-  tps: 844.67683
+  dps: 1096.054
+  tps: 840.32483
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1070.177
-  tps: 824.95275
+  dps: 1070.68333
+  tps: 821.97097
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 983.40567
-  tps: 761.82966
+  dps: 987.202
+  tps: 764.19387
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 988.821
-  tps: 770.24614
+  dps: 992.62367
+  tps: 769.60551
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Warlord'sWartide"
  value: {
-  dps: 961.60367
-  tps: 749.79448
+  dps: 956.108
+  tps: 742.09187
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Average-Default"
  value: {
-  dps: 1093.06223
-  tps: 840.39092
+  dps: 1094.14654
+  tps: 837.9725
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1500.237
-  tps: 532.05196
+  dps: 1497.87317
+  tps: 527.79982
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 415.12783
-  tps: 365.50413
+  dps: 415.32433
+  tps: 364.24532
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 500.91667
-  tps: 440.50709
+  dps: 494.14
+  tps: 429.76933
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 897.664
-  tps: 302.79053
+  dps: 896.91383
+  tps: 301.94118
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 247.759
-  tps: 211.50648
+  dps: 249.74717
+  tps: 212.86261
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 374.78417
-  tps: 325.26548
+  dps: 373.87
+  tps: 323.33162
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1500.237
-  tps: 532.05196
+  dps: 1497.87317
+  tps: 527.79982
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 415.12783
-  tps: 365.50413
+  dps: 415.32433
+  tps: 364.24532
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 500.91667
-  tps: 440.50709
+  dps: 494.14
+  tps: 429.76933
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 897.664
-  tps: 302.79053
+  dps: 896.91383
+  tps: 301.94118
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 247.759
-  tps: 211.50648
+  dps: 249.74717
+  tps: 212.86261
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Orc-phase_3-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 374.78417
-  tps: 325.26548
+  dps: 373.87
+  tps: 323.33162
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1485.5475
-  tps: 520.34235
+  dps: 1485.516
+  tps: 519.48995
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 411.217
-  tps: 361.9977
+  dps: 409.51233
+  tps: 358.84245
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 490.83167
-  tps: 433.35737
+  dps: 484.67333
+  tps: 422.63221
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 884.886
-  tps: 299.64885
+  dps: 893.75517
+  tps: 298.83209
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 246.29783
-  tps: 210.74401
+  dps: 246.54117
+  tps: 210.32469
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 367.78583
-  tps: 320.55413
+  dps: 367.07667
+  tps: 318.37953
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1485.5475
-  tps: 520.34235
+  dps: 1485.516
+  tps: 519.48995
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 411.217
-  tps: 361.9977
+  dps: 409.51233
+  tps: 358.84245
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 490.83167
-  tps: 433.35737
+  dps: 484.67333
+  tps: 422.63221
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 884.886
-  tps: 299.64885
+  dps: 893.75517
+  tps: 298.83209
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 246.29783
-  tps: 210.74401
+  dps: 246.54117
+  tps: 210.32469
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Settings-Troll-phase_3-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 367.78583
-  tps: 320.55413
+  dps: 367.07667
+  tps: 318.37953
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 890.806
-  tps: 695.9143
+  dps: 894.0565
+  tps: 694.01543
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 988.33717
-  tps: 766.63735
+  dps: 983.8215
+  tps: 760.77242
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1041.23817
-  tps: 805.4987
+  dps: 1044.51283
+  tps: 806.18323
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sThunderfist"
  value: {
-  dps: 983.74283
-  tps: 768.07609
+  dps: 986.20567
+  tps: 765.29416
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sWartide"
  value: {
-  dps: 964.06583
-  tps: 749.94484
+  dps: 964.70667
+  tps: 748.54027
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1114.04917
-  tps: 857.76663
+  dps: 1111.35633
+  tps: 851.31785
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1090.79783
-  tps: 839.32227
+  dps: 1094.674
+  tps: 838.39729
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1111.61183
-  tps: 856.02986
+  dps: 1114.53517
+  tps: 854.54807
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1098.74317
-  tps: 843.84915
+  dps: 1102.76667
+  tps: 843.13992
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1090.79783
-  tps: 839.32227
+  dps: 1094.674
+  tps: 838.39729
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 1024.68933
-  tps: 793.61893
+  dps: 1022.86267
+  tps: 789.76041
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 1021.30183
-  tps: 792.84983
+  dps: 1019.738
+  tps: 789.18375
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 995.2595
-  tps: 773.53264
+  dps: 993.35883
+  tps: 770.38542
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 841.67567
-  tps: 670.07036
+  dps: 843.48083
+  tps: 669.24861
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 988.33717
-  tps: 766.63735
+  dps: 983.8215
+  tps: 760.77242
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 983.74283
-  tps: 768.07609
+  dps: 986.20567
+  tps: 765.29416
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 964.06583
-  tps: 749.94484
+  dps: 964.70667
+  tps: 748.54027
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1049.40517
-  tps: 808.83377
+  dps: 1052.27683
+  tps: 807.32552
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1102.693
-  tps: 852.45137
+  dps: 1113.95033
+  tps: 856.98511
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheEarthfury"
  value: {
-  dps: 969.81167
-  tps: 753.80394
+  dps: 962.21233
+  tps: 744.92952
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheEarthshatterer"
  value: {
-  dps: 938.43833
-  tps: 729.66388
+  dps: 944.45833
+  tps: 733.30457
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheFiveThunders"
  value: {
-  dps: 1004.31417
-  tps: 782.39647
+  dps: 998.353
+  tps: 772.85414
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 1000.59367
-  tps: 777.0324
+  dps: 1003.42933
+  tps: 773.90417
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheTenStorms"
  value: {
-  dps: 1013.43367
-  tps: 788.63877
+  dps: 1012.77283
+  tps: 786.01867
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1094.62417
-  tps: 840.84533
+  dps: 1102.232
+  tps: 843.51084
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1082.04
-  tps: 832.15864
+  dps: 1086.12283
+  tps: 831.48964
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 1024.68933
-  tps: 793.61893
+  dps: 1022.86267
+  tps: 789.76041
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 1021.30183
-  tps: 792.84983
+  dps: 1019.738
+  tps: 789.18375
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Warlord'sWartide"
  value: {
-  dps: 995.2595
-  tps: 773.53264
+  dps: 993.35883
+  tps: 770.38542
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Average-Default"
  value: {
-  dps: 1107.38756
-  tps: 849.8492
+  dps: 1107.88812
+  tps: 847.06042
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1374.74117
-  tps: 473.61391
+  dps: 1381.32167
+  tps: 473.35505
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 400.89017
-  tps: 352.76938
+  dps: 404.936
+  tps: 356.93835
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 491.84417
-  tps: 431.01143
+  dps: 485.68333
+  tps: 422.21791
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 830.60083
-  tps: 280.8016
+  dps: 851.2
+  tps: 282.09981
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 237.22567
-  tps: 203.40018
+  dps: 236.15083
+  tps: 200.12526
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 346.53
-  tps: 300.33013
+  dps: 342.39167
+  tps: 291.99627
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1374.74117
-  tps: 473.61391
+  dps: 1381.32167
+  tps: 473.35505
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 400.89017
-  tps: 352.76938
+  dps: 404.936
+  tps: 356.93835
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 491.84417
-  tps: 431.01143
+  dps: 485.68333
+  tps: 422.21791
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 830.60083
-  tps: 280.8016
+  dps: 851.2
+  tps: 282.09981
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 237.22567
-  tps: 203.40018
+  dps: 236.15083
+  tps: 200.12526
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Orc-phase_5-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 346.53
-  tps: 300.33013
+  dps: 342.39167
+  tps: 291.99627
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Auto-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1357.08633
-  tps: 473.90597
+  dps: 1370.56317
+  tps: 468.36007
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Auto-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 397.75417
-  tps: 351.82498
+  dps: 397.35783
+  tps: 349.52856
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Auto-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 481.84917
-  tps: 423.73659
+  dps: 476.415
+  tps: 415.11583
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Auto-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 831.39967
-  tps: 279.36004
+  dps: 839.11283
+  tps: 276.72613
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Auto-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 232.7285
-  tps: 198.62136
+  dps: 233.01817
+  tps: 197.91634
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Auto-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 341.58917
-  tps: 298.27408
+  dps: 336.85917
+  tps: 289.15394
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1357.08633
-  tps: 473.90597
+  dps: 1370.56317
+  tps: 468.36007
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Delay OH-optimized-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 397.75417
-  tps: 351.82498
+  dps: 397.35783
+  tps: 349.52856
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Delay OH-optimized-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 481.84917
-  tps: 423.73659
+  dps: 476.415
+  tps: 415.11583
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 831.39967
-  tps: 279.36004
+  dps: 839.11283
+  tps: 276.72613
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Delay OH-optimized-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 232.7285
-  tps: 198.62136
+  dps: 233.01817
+  tps: 197.91634
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Settings-Troll-phase_5-Sync Delay OH-optimized-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 341.58917
-  tps: 298.27408
+  dps: 336.85917
+  tps: 289.15394
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 887.6425
-  tps: 693.10785
+  dps: 882.611
+  tps: 686.02922
  }
 }

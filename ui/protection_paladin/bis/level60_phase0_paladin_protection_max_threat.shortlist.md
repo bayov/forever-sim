@@ -1,12 +1,12 @@
 # Shortlist: paladin_protection_max_threat
 
-Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `df6441aff8d9f5610cee`, in 6m2s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `df6441aff8d9f5610cee`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Current set: hit 9.0% (above 8% hit), Defense 316.0 (below 440 Defense).
 
-Final set: hit 9.0% (above 8% hit), Defense 316.0 (below 440 Defense).
+Final set: hit 8.0% (at 8% hit), Defense 316.0 (below 440 Defense).
 
 Weights per point (the six largest):
 
@@ -393,11 +393,11 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Titanic Leggings (22385) | 126.5 |  |  |  | 126.5 | 211.6 | 126.5 | 124.2 | 120.1 | top |  |
 | 2 | Outrider's Chain Leggings (22673) | 156.2 |  |  |  | 156.2 | 196.0 | 156.2 | 137.1 | 130.2 | top |  |
-| 3 | Pristine Scorpid Leggings (252606) | 194.1 |  |  |  | 194.1 | 187.5 | 194.1 | 193.3 | 191.4 | top, current |  |
+| 3 | Pristine Scorpid Leggings (252606) | 194.1 |  |  |  | 194.1 | 187.5 | 194.1 | 193.3 | 191.4 | top | yes |
 | 4 | Outrider's Plate Legguards (22651) | 144.9 |  |  |  | 144.9 | 184.4 | 144.9 | 140.4 | 135.4 | top |  |
 | 5 | Ironfeather Leggings (252486) | 164.0 |  |  |  | 164.0 | 159.3 | 164.0 | 163.4 | 162.8 | top |  |
 | 6 | Soulforge Legguards (226988) | 134.5 |  |  | 19.9 | 154.4 | 150.0 | 154.4 | 142.6 | 134.0 | top, guide |  |
-| 7 | Handcrafted Mastersmith Leggings (13498) | 137.4 |  |  |  | 137.4 | 142.5 | 137.4 | 140.4 | 133.7 | top, current | yes |
+| 7 | Handcrafted Mastersmith Leggings (13498) | 137.4 |  |  |  | 137.4 | 142.5 | 137.4 | 140.4 | 133.7 | top, current |  |
 | 8 | Legplates of Vigilance (22328) | 96.0 |  |  |  | 96.0 | 137.3 | 96.0 | 77.5 | 68.2 | top, guide |  |
 | 9 | Outrider's Leather Pants (22740) | 135.6 |  |  |  | 135.6 | 131.4 | 135.6 | 119.5 | 114.2 | top |  |
 | 10 | Plaguehound Leggings (18736) | 94.0 |  |  |  | 94.0 | 135.3 | 94.0 | 78.6 | 73.4 | top |  |
@@ -493,15 +493,15 @@ Weights per point (the six largest):
 | 177 | Stormcloth Boots (10039) | 38.5 |  |  |  | 38.5 | 37.0 | 38.5 | 37.8 | 37.2 | unvalued: set not in the sim |  |
 | 178 | Defias Enforcer's Prowlers (287021) | 37.7 |  |  |  | 37.7 | 36.1 | 37.7 | 36.2 | 35.0 | unvalued: set not in the sim |  |
 
-## finger (34 of 962 options)
+## finger (34 of 963 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Don Julio's Band (19325) | 62.9 |  |  |  | 62.9 | 105.9 | 62.9 | 62.0 | 62.2 | top, current |  |
+| 1 | Don Julio's Band (19325) | 62.9 |  |  |  | 62.9 | 105.9 | 62.9 | 62.0 | 62.2 | top, current | yes |
 | 2 | Rune Band of Wizardry (22339) | 59.8 |  |  |  | 59.8 | 102.1 | 59.8 | 59.5 | 59.2 | top, current |  |
 | 3 | Cutthroat's Signet (272408) | 50.2 |  |  |  | 50.2 | 93.0 | 50.2 | 43.0 | 40.9 | top, guide |  |
 | 4 | Channeler's Ring (272406) | 41.5 |  |  |  | 41.5 | 85.0 | 41.5 | 41.4 | 41.1 | top |  |
-| 5 | Don Mauricio's Band of Domination (22433) | 78.9 |  |  |  | 78.9 | 76.6 | 78.9 | 78.1 | 78.5 | top, guide |  |
+| 5 | Don Mauricio's Band of Domination (22433) | 78.9 |  |  |  | 78.9 | 76.6 | 78.9 | 78.1 | 78.5 | top, guide | yes |
 | 6 | Tarnished Elven Ring (18500) | 32.8 |  |  |  | 32.8 | 76.3 | 32.8 | 28.1 | 26.7 | top |  |
 | 7 | Venomvessel Ring (280015) | 24.5 |  |  |  | 24.5 | 72.6 | 24.5 | 23.7 | 23.3 | top, guide |  |
 | 8 | Blackstone Ring (17713) | 28.2 |  |  |  | 28.2 | 71.7 | 28.2 | 27.8 | 27.5 | top, guide |  |
@@ -529,8 +529,8 @@ Weights per point (the six largest):
 | 43 | Band of the Steadfast Hero (22331) | 35.6 |  |  |  | 35.6 | 34.4 | 35.6 | 27.9 | 25.6 | guide |  |
 | 44 | Ezra's Seal of Authenticity (276396) | 34.8 |  |  |  | 34.8 | 33.5 | 34.8 | 28.2 | 25.1 | guide |  |
 | 51 | Band of Flesh (13373) | 33.6 |  |  |  | 33.6 | 32.2 | 33.6 | 30.9 | 29.8 | guide |  |
-| 68 | Ouroboros Ring (260216) | 28.2 |  |  |  | 28.2 | 26.9 | 28.2 | 27.0 | 25.9 | guide |  |
-| 126 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 69 | Ouroboros Ring (260216) | 28.2 |  |  |  | 28.2 | 26.9 | 28.2 | 27.0 | 25.9 | guide |  |
+| 127 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
 ## trinket (67 of 106 options)
 
@@ -644,7 +644,7 @@ Weights per point (the six largest):
 | 124 | Serenity (12781) | 0.0 |  | -81.4 |  | -81.4 | -81.4 | -81.4 | -81.4 | -81.4 | unvalued: unmodelled chance on hit |  |
 | 133 | Demonfork (12621) | 0.0 |  | -97.7 |  | -97.7 | -97.7 | -97.7 | -97.7 | -97.7 | unvalued: unmodelled chance on hit |  |
 
-## offhand (50 of 2044 options)
+## offhand (50 of 2045 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -684,20 +684,20 @@ Weights per point (the six largest):
 | 59 | Argent Defender (13243) | 143.2 |  |  |  | 143.2 | 137.5 | 143.2 | 137.2 | 119.1 | guide |  |
 | 61 | Garrett Family Crest (13083) | 142.4 |  |  |  | 142.4 | 137.1 | 142.4 | 134.8 | 116.3 | guide |  |
 | 88 | Therazane's Touch (19315) | 91.0 |  |  |  | 91.0 | 87.6 | 91.0 | 91.5 | 91.5 | top held |  |
-| 89 | Spirit of Aquementas (11904) | 65.9 |  |  |  | 65.9 | 63.4 | 65.9 | 66.2 | 66.2 | top held |  |
-| 90 | Tome of the Lost (22253) | 66.2 |  |  |  | 66.2 | 63.9 | 66.2 | 65.8 | 65.5 | top held |  |
-| 91 | Obsidian Bauble (18316) | 65.0 |  |  |  | 65.0 | 63.3 | 65.0 | 65.0 | 65.2 | top held |  |
-| 92 | Scepter of Interminable Focus (22329) | 40.1 |  |  |  | 40.1 | 62.0 | 40.1 | 39.8 | 40.3 | top held |  |
-| 93 | High Councillor's Scepter of Magic (15941, suffix 990400) | 59.7 |  |  |  | 59.7 | 57.4 | 59.7 | 59.9 | 59.9 | top held |  |
-| 94 | Master's Rod of Magic (15942, suffix 990400) | 59.7 |  |  |  | 59.7 | 57.4 | 59.7 | 59.9 | 59.9 | top held |  |
-| 95 | Eternal Rod of Magic (15989, suffix 990400) | 59.7 |  |  |  | 59.7 | 57.4 | 59.7 | 59.9 | 59.9 | top held |  |
-| 96 | Skull of Burning Shadows (13524) | 15.1 |  |  |  | 15.1 | 59.1 | 15.1 | 14.2 | 14.3 | top held |  |
-| 97 | Elegant Scepter of Magic (15940, suffix 990410) | 56.5 |  |  |  | 56.5 | 54.4 | 56.5 | 56.8 | 56.8 | top held |  |
-| 98 | Bonecaster's Star of Magic (15986, suffix 990410) | 56.5 |  |  |  | 56.5 | 54.4 | 56.5 | 56.8 | 56.8 | top held |  |
-| 99 | Astral Orb of Magic (15987, suffix 990410) | 56.5 |  |  |  | 56.5 | 54.4 | 56.5 | 56.8 | 56.8 | top held |  |
-| 132 | Furbolg Medicine Pouch (16768) | 11.0 |  |  |  | 11.0 | 10.5 | 11.0 | 10.2 | 10.0 | unvalued: unmodelled use |  |
-| 133 | Book of the Dead (13353) | 10.8 |  |  |  | 10.8 | 10.8 | 10.8 | 9.9 | 9.7 | unvalued: unmodelled use |  |
-| 153 | Lapidis Tankard of Tidesippe (4696) | -31.6 |  |  |  | -31.6 | -30.4 | -31.6 | -24.6 | -22.8 | unvalued: unmodelled use |  |
+| 90 | Spirit of Aquementas (11904) | 65.9 |  |  |  | 65.9 | 63.4 | 65.9 | 66.2 | 66.2 | top held |  |
+| 91 | Tome of the Lost (22253) | 66.2 |  |  |  | 66.2 | 63.9 | 66.2 | 65.8 | 65.5 | top held |  |
+| 92 | Obsidian Bauble (18316) | 65.0 |  |  |  | 65.0 | 63.3 | 65.0 | 65.0 | 65.2 | top held |  |
+| 93 | Scepter of Interminable Focus (22329) | 40.1 |  |  |  | 40.1 | 62.0 | 40.1 | 39.8 | 40.3 | top held |  |
+| 94 | High Councillor's Scepter of Magic (15941, suffix 990400) | 59.7 |  |  |  | 59.7 | 57.4 | 59.7 | 59.9 | 59.9 | top held |  |
+| 95 | Master's Rod of Magic (15942, suffix 990400) | 59.7 |  |  |  | 59.7 | 57.4 | 59.7 | 59.9 | 59.9 | top held |  |
+| 96 | Eternal Rod of Magic (15989, suffix 990400) | 59.7 |  |  |  | 59.7 | 57.4 | 59.7 | 59.9 | 59.9 | top held |  |
+| 97 | Skull of Burning Shadows (13524) | 15.1 |  |  |  | 15.1 | 59.1 | 15.1 | 14.2 | 14.3 | top held |  |
+| 98 | Elegant Scepter of Magic (15940, suffix 990410) | 56.5 |  |  |  | 56.5 | 54.4 | 56.5 | 56.8 | 56.8 | top held |  |
+| 99 | Bonecaster's Star of Magic (15986, suffix 990410) | 56.5 |  |  |  | 56.5 | 54.4 | 56.5 | 56.8 | 56.8 | top held |  |
+| 100 | Astral Orb of Magic (15987, suffix 990410) | 56.5 |  |  |  | 56.5 | 54.4 | 56.5 | 56.8 | 56.8 | top held |  |
+| 133 | Furbolg Medicine Pouch (16768) | 11.0 |  |  |  | 11.0 | 10.5 | 11.0 | 10.2 | 10.0 | unvalued: unmodelled use |  |
+| 134 | Book of the Dead (13353) | 10.8 |  |  |  | 10.8 | 10.8 | 10.8 | 9.9 | 9.7 | unvalued: unmodelled use |  |
+| 154 | Lapidis Tankard of Tidesippe (4696) | -31.6 |  |  |  | -31.6 | -30.4 | -31.6 | -24.6 | -22.8 | unvalued: unmodelled use |  |
 
 ## ranged (10 of 10 options)
 

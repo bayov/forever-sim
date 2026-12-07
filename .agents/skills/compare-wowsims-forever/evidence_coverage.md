@@ -13,8 +13,12 @@ after the 2026-12-01 sweep are in the last section.
 After `setup.sh` updates their checkout, list the files newer than that commit
 (`git -C $WSF diff --name-only 4222b2f9ff HEAD -- docs/evidence docs/rulings`), check each the
 same way, add its row here and move the commit above. When a gap below is fixed, mark it. Not yet
-checked at their f0f0bb09d0 (2026-12-03): the new EV-0242 to EV-0249, and EV-0050, 0098, 0116, 0136,
-0146, 0154, 0177, 0183, 0194, 0220, 0229 and R-0013, changed again since 4222b2f9ff.
+checked at their f0f0bb09d0 (2026-12-03): the new EV-0242 to EV-0249, and EV-0050, 0098, 0116,
+0146, 0154, 0177, 0183, 0194, 0220, 0229 and R-0013, changed again since 4222b2f9ff. The
+2026-12-07 sweep (their 97ea16a790, section at the end) checked every file added since f0f0bb09d0
+and the changed ones that touch a shaman or core timing rule; 265 changed files were skipped as
+wording (their reflow) or another class's, so a sweep for another class reads its own rows'
+diffs since f0f0bb09d0.
 
 
 Format: id | verdict | scope | basis (log/reasoning) | ours file:line vs theirs | size
@@ -406,3 +410,45 @@ missing items (EV-0217, 0219, 0221 Judge's Gavel, 0234 Blight and Bludgeon, 0239
 damage procs). The 2026-11-25 list above stays open too: sets EV-0160, 0166, 0169, 0170, 0173; EV-0115,
 0124, 0131, 0150, 0157, 0163; EV-0176/R-0052; EV-0047; Pounce Bleed and Rend and Tear (EV-0033);
 Siphon Life partials (EV-0142); variance spread EV-0106/R-0034 (a choice).
+
+## Added 2026-12-07 (their 97ea16a790, shaman scope)
+
+Every file added since f0f0bb09d0 (EV-0250 to EV-0274, R-0062, R-0063) and the changed rows that touch
+a shaman or core timing rule, read against ours at 4c3d24eaf. Theirs' core timing since f0f0bb09d0:
+the rotation never looks past a running GCD's end, the 400 ms queue window stands (`apl.go:605-628`,
+`constants.go:16`), and reaction, input and clip delays draw only when the request sets their max
+fields (`reactionTimeMaxMs`, `channelClipDelayMaxMs`, `proto/api.proto:89-94`), which `convert.py`
+leaves unset, so a comparison run keeps fixed delays.
+
+EV-0250 | missing | item (weapon enchant Icy Chill 1894, Chilled 20005) | log (29 runs) | no Icy Chill or Chilled in ours (sim/ grep); theirs sim/common/forever/enchants.go, 1 PPM on weapon base speed | tiny (frost proc, only if an Enhancement build wears it)
+EV-0251 | n/a | leech heals | [2026-12-07] reasoning | no shaman leech in the Enhancement/Elemental fights | none
+EV-0252 | n/a | druid Clearcasting under Poised | [2026-12-07] druid only | - | -
+EV-0253 | match | core (Spirit mana regen) | [2026-12-07] Profile API, 12 characters | ours core/mana.go:220-222 ForeverSpiritManaRegenPerSecond = 0.25*min(S,50)+0.125*max(S-50,0), same split as theirs (regenFromSpirit, core/mana.go:178); shaman uses the player default under Forever (mana.go:226-230) | none (only below 50 Spirit differs from a flat 6.25)
+EV-0254 | n/a | druid Last Stand and form health | [2026-12-07] druid/warrior only | - | -
+EV-0255 | differs | core (reaction, input delay, clip delay) | [2026-12-07] WCL, 5,512 player runs: non-queued input delay median 335 ms, clip delay after a channel 154 ms; they draw 150-350 and 100-250 ms | ours has no per-look draw: rotation passes run at GCD ready and poll every 50 ms (core/apl.go:266-363), reactionTime only delays seen auras (apl_values_aura.go:46), ChannelClipDelay is only an APL value (apl_values_properties.go:23); theirs core/character.go:113-116, gcd.go:137-142, dot.go:395-396, test_generators.go:134-148 | Enhancement/Elemental: small, no channels; a drawn 150-350 ms delay applies only to non-queued casts (theirs queues inside 400 ms, so about 0 on a busy GCD); expect ours slightly high when a rotation idles
+EV-0256 | match (FF/CoR); Expose Armor vs Sunder not checked | core (armor debuffs) | [2026-12-07] WCL armor debuff events | ours core/debuffs.go:292 and :1126 (Faerie Fire and Curse of Recklessness share the minor armor effect); Expose Armor removing Sunder Armor not traced | tiny, raid debuffs only
+EV-0257 | n/a | Frost Oil and Shadow Oil per-level points | [2026-12-07] consumable no shaman build uses | - | -
+EV-0258 | n/a | six Season of Discovery item ids worn in Forever | [2026-12-07] item availability, none shaman-specific | - | -
+EV-0260 | n/a | Cenarion Hold quest rewards | [2026-12-07] item availability | - | -
+EV-0261 | n/a | rogue Dual Wield Specialization | [2026-12-07] rogue only | - | -
+EV-0262 | n/a | paladin Seal of Fury, Holy Shield | [2026-12-07] paladin only | - | -
+EV-0263 | n/a | rogue Boot Knife | [2026-12-07] rogue only | - | -
+EV-0264 | match | class (Enhancement, Lightning Bolt) | [2026-12-07] WCL 22,237 bolts, 15% per stack at rank 5, set at the cast, kept when the stacks go | ours sim/shaman/talents.go:646-666,707 (0.03 per rank per stack, additive on LB ranks, not on overloads) and lightning_bolt.go:101-109 (damage calculated at cast, dealt after travel, so the bonus survives the stack loss); theirs sim/shaman/talents_enhancement.go:255-305. Maelstrom Ready! comes off at LB/CL/HW/LHW in ours (talents.go:679-690) vs only Chain Lightning in theirs (talents_enhancement.go:272-278): not new, EV-0180 | none; overload bonus unmeasured in theirs
+EV-0265 | n/a | hunter Volley | [2026-12-07] hunter only | - | -
+EV-0266 | n/a | paladin Champion of the Light | [2026-12-07] paladin only | - | -
+EV-0268 | n/a | druid feral specials | [2026-12-07] druid only | - | -
+EV-0269 | n/a | rogue Preparation and Shank | [2026-12-07] rogue only | - | -
+EV-0270 | missing | item (Arcanite Dragonling, Flame Buffet +80 fire damage taken per stack) | log | ours leaves it unmodelled (sim/common/item_effects.go:4119-4123, "client has neither creature's spells"); theirs models guardian, Flame Buffet debuff | wearer only; Elemental fire spells/Searing gain from the debuff, so ours low
+EV-0271 | n/a | Treant's Bane 1.8 PPM | [2026-12-07] weapon not on shaman builds | - | -
+EV-0272 | n/a | warrior Execute cast attack | [2026-12-07] warrior only (its totem recount: no shaman effect) | - | -
+EV-0273 | n/a | paladin Holy Strike under Seal of the Crusader | [2026-12-07] paladin only | - | -
+EV-0274 | n/a | Restoration druid heals | [2026-12-07] druid only | - | -
+R-0062 | n/a | warrior Sunder/Expose Armor | [2026-12-07] warrior APL | - | -
+R-0063 | n/a | creature aura damage never pushes back a cast | [2026-12-07] user ruling 2026-12-06 in theirs; no creature aura damage in either sim | ours core/cast.go:120-190 pushback; boss damage is not modelled as pushing | none
+EV-0002 | match | core (Windfury Totem strike procs) | [2026-12-07] recounts (warrior Execute cast attack, damage landed or not; druid) | no change to shaman rule; prior row stands (core/buffs.go:2305-2311) | none
+EV-0008 | match (shaman) | core (Windfury Totem rolls) | [2026-12-07] new count of 13,359 reports: melee casts that land with no damage (Sunder, Disarm, Rend, Kidney Shot, Expose Armor, Rupture, Garrote, Cheap Shot) roll the totem; unit drop at 75-110 ms | shaman melee all deal damage, Stormstrike rolls it as before (core/buffs.go:2227-2311); no-damage warrior and rogue abilities not traced here | none for shaman
+EV-0115 | n/a | Arcane Missiles channel start rolls cast-time procs | [2026-12-07] mage item procs | - | -
+EV-0136 | differs | item (Lord Sakrasis' Scepter 5028, Scented Runewood Brooch 269741) | [2026-12-07] scepter rolls 2 PPM per landed harmful spell priced on cast time (1.5 s min), brooch 1.6 PPM | ours item_effects.go:2194-2220 fires Holy Smite 56 on every harmful spell cast (about 100% instead of 2 PPM); brooch absent | Elemental wearing the scepter: ours high by about 20 DPS (56 per cast against about 2 a minute)
+EV-0158 | match | leveling only | [2026-12-07] Troll Regeneration 0.2 of out-of-combat tick in combat; leech heals are heals | prior differs (leveling) stands, no DPS | none
+EV-0192 | n/a | rogue Death Mark | [2026-12-07] rogue only | - | -
+EV-0246 | ours-wins | class (shaman damage spells low ranks) | [2026-12-07] WCL 1,953 reports: Earth Shock, LB, Flame Shock, Frost Shock keep their coefficient at level 60 (0.93-1.08) | ours core/downrank.go:31-32 ForeverDownrankScope = heals only (user ruling 2026-11-08), tested sim/shaman/enhancement/downrank_test.go | none; no level 60 build downranks

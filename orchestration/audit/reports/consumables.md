@@ -1,12 +1,10 @@
-# Consumables pass 134 (master d20ea619b)
+# Consumables pass 135 (master aae89c250)
 
-Due: 21 Phase 0 gear sets changed since 3d9be5f2b (balance, ele, feral, hunter, plus bear/resto sets out of scope). No presets.ts, mksettings or sim file moved; no new wago build (client 1.60.1.71309).
+Result: quiet. No new findings; open findings unchanged.
 
-## Findings
-None new.
-
-## Checked
-- scan.sh on master: banned list shows only the known Phase 0 Revelation 1248805 / Arcanum of Focus 2544 lines on casters (open as consumables-20261205-1). Counts as pass 133 (minor-armor effects 3: Curse of Recklessness, Faerie Fire, Tallstrider Dust Cloud; the pet cloud shares the slot by design).
-- Enchant ids per DPS set, old vs new: balance, ele, feral unchanged. Hunter BM/BM alliance swapped 2543 for 1508, LW/LW horde swapped 2543 for 1508; MM, SV unchanged. 1508 and 2543 are Era ids already used by other Phase 0 sets; no Revelation, no raid-only enchant on hunter or feral.
-- Open items consumables-20261206-1, -20261205-1, -20261205-2 and -20261202-1 still stand; the changed files do not touch them.
-- Not done: no sims (none needed).
+Checked, moved since d20ea619b:
+- standards.md: rule 7, 11, 42 and 43 text edits only; nothing changes a consumable or buff rule.
+- Gear sets (balance, ret, ret_shock, ret_undead, affliction, affliction_alliance): item swaps only; no enchant changes in the DPS sets. Holy and protection paladin sets are out of scope.
+- scan.sh on master: banned hits are the Phase 0 gear sets' 2544 / 1248805 enchants, which the gear pass owns (unchanged from earlier passes). Counts as expected (minor-armor effects 3 lines listed, MobTypeUnknown default, melee air/weapon totems as ruled).
+- Client build 1.60.1.71309 unchanged.
+- No sim code, mksettings or presets.ts moved.

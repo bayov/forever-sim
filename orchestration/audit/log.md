@@ -892,3 +892,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-07 07:13 | tank_rotations | pass 48 | master d20ea619b | 1 new findings | bear Max survival Maul threshold 40 -> 15 gains ~+5% (tank_rotations-20261207-1, high)
 2026-12-07 07:13 | tank_gear | pass 30 | master d20ea619b | no new findings | bear sets clean; Watchers rings finding narrowed to non-bear
 2026-12-07 07:13 | tank_fairness | pass 50 | master d20ea619b | quiet | bear re-rank moves places; paladin Balanced still open
+2026-12-07 13:07 | results | pass 132 | master aae89c250 | quiet | no new findings; results-20261206-1 updated (published numbers stale, Ret/Affliction run below commit-quoted numbers)
+2026-12-07 13:07 | rotations | pass 102 | master aae89c250 | quiet | no APL changes; gear re-ranks only
+2026-12-07 13:07 | gear | pass 102 | master aae89c250 | no new findings | gear-20261206-3 updated; Shadow and Smite lists still not re-ranked
+2026-12-07 13:07 | consumables | pass 135 | master aae89c250 | quiet | no new findings
+2026-12-07 13:07 | mechanics | pass 129 | master aae89c250 | quiet | only a comment changed in shaman/talents.go; no newer client build
+2026-12-07 13:07 | fairness | pass 83 | master aae89c250 | 1 new findings | hunter lists still skip Black Dragonscale Helm / Outrider's Leggings, BM +21 (fairness-20261207-2, high)
+2026-12-07 13:07 | healer_mechanics | pass 48 | master aae89c250 | quiet | no new findings
+2026-12-07 13:07 | healer_rotations | pass 44 | master aae89c250 | quiet | only paladin gear moved
+2026-12-07 13:07 | healer_gear | pass 29 | master aae89c250 | quiet | no new findings
+2026-12-07 13:07 | healer_fairness | pass 48 | master aae89c250 | 1 new findings | priests still wear skipped 18405 Belt of the Archmage; healer lists need re-rank under 12-07 rules (healer_fairness-20261207-2, medium)
+2026-12-07 13:07 | tank_mechanics | pass 50 | master aae89c250 | 1 new findings | no test for Libram of Law 4% on Judgements (tank_mechanics-20261207-1, low)
+2026-12-07 13:07 | tank_rotations | pass 49 | master aae89c250 | quiet | paladin rotation changes all lose or tie
+2026-12-07 13:07 | tank_gear | pass 31 | master aae89c250 | no new findings | 3 resolved; Warden Horde-only items still open
+2026-12-07 13:07 | tank_fairness | pass 51 | master aae89c250 | quiet | paladin now first at all three weights; 1 resolved
