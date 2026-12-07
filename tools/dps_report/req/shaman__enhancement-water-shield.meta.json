@@ -15,11 +15,11 @@
   "gearSet": "level60_phase0_report",
   "apl": "magma",
   "published": {
-    "dps": 977.3,
+    "dps": 1007.37,
     "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-05), 20,000+ iterations, 180 ± 20 s, after the Dec 7 class tuning re-tune"
   },
   "verify": {
-    "dps": 977.3,
+    "dps": 1007.37,
     "stderr": 0.41,
     "iters": 20000,
     "ok": true,

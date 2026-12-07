@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_report",
   "apl": "optimized",
   "published": {
-    "dps": 1040.5,
-    "source": "the DPS Report's request, 180 s, 20,000 iterations, seed 1 (verify.py), 2026-12-06, after the Spirit Weapons pin re-search"
+    "dps": 1072.71,
+    "source": "the DPS Report's request, 180 s, 20,000 iterations, seed 1 (verify.py), 2026-12-07, after enh_report waist Girdle of The Five Thunders (227018)"
   },
   "verify": {
-    "dps": 1040.5,
+    "dps": 1072.71,
     "stderr": 0.42,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 180 s, 20,000 iterations, seed 1, 2026-12-06, after the Spirit Weapons pin re-search"
+    "note": "verify.py on this request, 180 s, 20,000 iterations, seed 1, 2026-12-07, after enh_report waist Girdle of The Five Thunders (227018)"
   },
   "summary": "Two-hand axe Enhancement built on Stormstrike and Maelstrom Weapon. It drops Windfury Totem for its group, plus Magma Totem.",
   "keyTalents": [
