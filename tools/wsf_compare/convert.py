@@ -517,6 +517,18 @@ else:
     apl = walk(copy.deepcopy(p['rotation']))
 if not APL.startswith('theirs:'):
     apl['priorityList'] = extra_lines + apl['priorityList']
+    # Ours sees a proc's aura and stacks only a reaction time after they land (Aura.SeenActive, SeenStacks), in every
+    # auraIsActive and auraNumStacks. Theirs does only when the value asks (includeReactionTime), so it saw the fifth
+    # Maelstrom Weapon stack 200 ms before ours (Enhancement, 2026-12-07: 0.7 DPS).
+    def react(n):
+        if isinstance(n, dict):
+            for k, v in n.items():
+                if k in ('auraIsActive', 'auraNumStacks') and isinstance(v, dict):
+                    v['includeReactionTime'] = True
+                react(v)
+        elif isinstance(n, list):
+            for v in n: react(v)
+    react(apl)
     # Theirs' pass goes on after a channel starts, so a castable action with no GCD further down (the wand) goes off
     # at once and cancels the channel. Ours waits for the channel. Theirs' wand line waits for it too.
     # Theirs picks the spell after a hardcast at the cast's end, before the cast's own completion has run, so a

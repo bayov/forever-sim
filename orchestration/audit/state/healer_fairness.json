@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T07:06:12Z",
- "pass": 47,
- "result": "findings",
- "baseline": "d20ea619b",
- "note": "Pass 47, master d20ea619b: findings; druid and shaman re-ranked Phase 0 lists (paladin, priests not yet) reorder tank 2-4 (druid 1.326, shaman 1.322, Holy priest 1.314), raid druid 1.591 shaman 1.587; -20261207-1 new, -20261206-1 still open; bench_d20ea61.tsv; healbench needs --tags=with_db.",
+ "last_pass_at": "2026-12-07T19:10:05Z",
+ "pass": 49,
+ "result": "quiet",
+ "baseline": "86100bc47",
+ "note": "Pass 49, master 86100bc47: quiet; priests re-ranked on shortlist process (same picks), tank Holy 1.314 -> 1.316, raid Holy 1.703 -> 1.701, 42 other cells identical; -20261207-1 resolved; -20261207-2 now only druid/shaman/paladin; bench_86100bc.tsv; healbench built from ./tools/healbench in build_cli.sh tree --tags=with_db (~16 min).",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-07T07:13:44Z"
+ "checked_at": "2026-12-07T19:18:47Z"
 }

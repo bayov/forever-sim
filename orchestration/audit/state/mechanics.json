@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-06T19:20:00Z",
- "pass": 128,
- "result": "quiet",
- "note": "Gate: Dec 7 tuning commits (hotfix pushes 114597/114623/114696). Core: Trueshot Aura 15/30/45/65/90 and Hunter's Mark 15/35/60/90 (buffs.go, debuffs.go) as push 114597 per the dec7-verify session's row check; my own wago.tools re-fetch of 114597 returned 0 SpellEffect rows (search format), so not independently re-read. forever_dungeon_sets.go foreverOnCast registers once per label (no formula change). Shaman d1c2861b9 item-proc MW stack removal settled on user logs (class). mechanics-20261206-1 resolved by c2e84a42a. No newer build, no new Blizzard post.",
+ "last_pass_at": "2026-12-07T18:53:34Z",
+ "pass": 130,
+ "result": "findings",
+ "note": "Gate: 105545876 (Windfury Totem strike special table under Forever, log-sourced; block/crit order low finding 20261207-2, stale notes.md To Verify 20261207-1), ec95bcc0e and 86e2e0f32 (shaman, log-sourced / standing multiply rule; 408505 has no damage row in 71309). No newer build than 71309 (probe 300); t/2403040 17 posts (last 2026-12-05T02:13Z), t/2360696 unchanged; no forever-update merge.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T07:13:44Z",
+ "checked_at": "2026-12-07T19:18:47Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -29,7 +29,7 @@
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114597/114623/114696 (Dec 4/7 class tuning) checked by the dec7-verify session (findings 20261206-1..4); no shared-mechanic row beyond Trueshot Aura and Hunter's Mark"
  },
- "blue_tracker_seen": "2026-12-05T02:13:31Z",
+ "blue_tracker_seen": "2026-12-05T02:24:43Z",
  "hotfix_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040/19",
   "date": "2026-12-05T02:13:31Z",

@@ -22,6 +22,8 @@ Later slot re-ranks (`RANK_ONLY=1 SLOTS=...`):
   and legs. No pick moved.
 - Waist and legs, after master skipped Belt of the Archmage (18405) and Pristine Scorpid Leggings (252606): ret
   waist and legs (5m24), Max threat legs (9m02).
+- Then the user ruled (2026-12-07, master 8158e18) that skips bind only the Enhancement character list, so the
+  report's lists may pick them again: ret waist, legs and finger (3m34), Max threat legs and finger (4m56).
 
 The Alliance copy of Max survival ranks shoulder and legs for RaceDwarf, then `GEAR_ONLY` writes
 `level60_phase0_paladin_protection_max_survival_alliance.gear.json`.
@@ -82,7 +84,7 @@ No spell hit regime is reported for these specs.
 |---|---|
 | ret | hit 8.0% (at the cap) |
 | prot balanced | hit 8.0%, Defense 328 (below 440) |
-| prot max threat | hit 9.0% (above 8%), Defense 316 (below 440) |
+| prot max threat | hit 8.0% (at the cap) after the last finger re-rank, Defense 316 (below 440) |
 | prot max survival | hit 7.0%, Defense 321 (below 440) |
 | prot max survival (Alliance) | hit 7.0%, Defense 330 (below 440) |
 | holy | no hit or Defense regime (healer); nothing capped |
@@ -94,13 +96,13 @@ come from the scorer before the Protection hotfix and are in other units. For be
 scale, the parent's tankbench gives balanced 3403 → 3352, max survival 1246 → 1193, max threat 4148 → 4136 for
 the hotfix alone.
 
-**ret: 969.42 → 976.31** (983.86 before the 18405/252606 skip)
+**ret: 969.42 → 983.86**
 
 | slot | old | new |
 |---|---|---|
 | chest | Dawn Armor | Timbermaw Tunic |
-| waist | Vindicator's Belt | Vindicator's Belt (Belt of the Archmage until the skip) |
-| legs | Ironfeather Leggings | Cloudkeeper Legplates (Pristine Scorpid Leggings until the skip) |
+| waist | Vindicator's Belt | Belt of the Archmage |
+| legs | Ironfeather Leggings | Pristine Scorpid Leggings |
 | finger | Watcher's Signet of Brilliance | Don Julio's Band (Channeler's Ring kept) |
 
 **prot balanced: 3295.98 → 4415.80**
@@ -117,7 +119,7 @@ the hotfix alone.
 | finger | Tracker's and Watcher's Signet of Vigilance | Cutthroat's Signet, Don Julio's Band |
 | enchants | chest Greater Stats, feet Greater Agility, head Lesser Arcanum of Constitution, legs Lesser Arcanum of Voracity | chest and feet Mystic Rugged Armor Kit, head and legs Arcanum of Focus |
 
-**prot max threat: 4053.48 → 5244.60** (5289.26 before the 252606 skip)
+**prot max threat: 4053.48 → 5307.62**
 
 | slot | old | new |
 |---|---|---|
@@ -126,9 +128,9 @@ the hotfix alone.
 | chest | Breastplate of the Chromatic Flight | Soulforge Chestguards |
 | wrist | Soulforge Bracers | Dryad's Wrist Bindings |
 | waist | Soulforge Belt | Soulforge Waistguard |
-| legs | Soulforge Legguards | Handcrafted Mastersmith Leggings (Pristine Scorpid Leggings until the skip) |
+| legs | Soulforge Legguards | Pristine Scorpid Leggings |
 | feet | Depleted Thorium Sabatons | Soulforge Warboots |
-| finger | both Vigilance signets | Rune Band of Wizardry, Don Julio's Band |
+| finger | both Vigilance signets | Don Mauricio's Band of Domination, Don Julio's Band |
 | ranged | Steadfast Libram | Libram of Law |
 
 **prot max survival: 1660.41 → 3044.84** (Alliance copy 1321.93 → 2734.78)
@@ -146,7 +148,10 @@ the hotfix alone.
 
 **holy: 145.88 → 145.37**
 
-The small drop comes from the rulings: the old list wore Belt of the Archmage (now skipped) and Don Mauricio's Band
+Checked for a trapped search (as the Priest healers were): the old picks score 143.0 ± 0.2 on the sim at
+8158e18 (rank-only from the old list), below the new list's 145.37, so the search was not re-run from them.
+
+The small drop from the old list's own score comes from the rulings: the old list wore Belt of the Archmage (now skipped) and Don Mauricio's Band
 (skipped 22433).
 
 | slot | old | new |
@@ -166,7 +171,7 @@ The small drop comes from the rulings: the old list wore Belt of the Archmage (n
 | `paladin__level_60_shock_ret{,-duty-crusader,-duty-wisdom}.json` | level60_phase0_ret_shock (a copy of ret) | equal |
 | `paladin__level_60_sub_holy{,-duty-crusader,-duty-wisdom}.json` | level60_phase0_ret | equal |
 | `paladin__level_60_sub_holy_undead.json` | level60_phase0_ret_undead (ret except trinkets 13965 and 19812, libram 249397) | equal |
-| `tools/dps_report/race_gear.json`, `req/races/paladin__level_60.Dwarf.json` | Dwarf | redone after the waist and legs change: 944.9 → 947.9, +2.95 ± 0.02, KEEP (1% over-cap hit re-spent). Shock and Sub Holy are below the cap for both races. |
+| `tools/dps_report/race_gear.json`, `req/races/paladin__level_60.Dwarf.json` | Dwarf | redone after each waist and legs change, now 958.8 → 961.5, +2.69 ± 0.03, KEEP (1% over-cap hit re-spent). Shock and Sub Holy are below the cap for both races. |
 | `tools/tankbench/req/paladin_protection_{balanced,max_threat,max_survival}.json` | the three Protection sets | equal |
 | `tools/healbench/req/paladin_holy.json`, `paladin_holy_raid.json` | level60_phase0_paladin_holy | equal |
 
@@ -174,10 +179,11 @@ The small drop comes from the rulings: the old list wore Belt of the Archmage (n
 
 - **Enchant fix c474660:** every list was ranked after it.
 - **The Watchers signets out of Phase 0:** ret, Balanced and Max threat had picked them. No list picks one now.
-- **Skipped 18405 and 252606 (master, during this round):** ret's waist and legs and Max threat's legs had picked
-  them, Holy's old list wore 18405. All were ranked again; no list picks either.
-- **Skipped 13285 and 22433:** ret's first ring re-rank picked Don Mauricio's Band before this ruling merged, so it
-  was ranked again. An interim Balanced set wore 22433; the current set doesn't. No list picks either item.
+- **Skips bind only the Enhancement character (user, 2026-12-07, 8158e18):** 18405, 252606, 22433 and the
+  other skipped items are available again for these lists. The interim skip had moved ret's waist and legs and Max
+  threat's legs; the re-ranks put Belt of the Archmage and Pristine Scorpid Leggings back, and Max threat now wears
+  Don Mauricio's Band. Holy's flags were within 0.2 (noise), so it was not ranked again.
+- **Skipped 13285 and 22433 (superseded by the ruling above):** honoured while it stood; Max threat now wears 22433.
 - **Protection hotfix cbe2aa310:** all three Protection lists were re-run in full on it. Holy was ranked after it.
 - **Pool fixes 9f0a6c9 and 84334a4:** guide items checked above. Six include rows were added and their slots
   re-ranked.

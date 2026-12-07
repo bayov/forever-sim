@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T06:51:32Z",
- "pass": 101,
+ "last_pass_at": "2026-12-07T19:08:45Z",
+ "pass": 103,
  "result": "quiet",
- "note": "3d9be5f2b..d20ea619b: tools/rotopt tooling, druid and hunter Phase 0 re-ranks (equipment only, rotations unchanged). No APL or sim .go change. Druid/hunter trinket lines checked: feral now wears 10455 and has its line.",
+ "note": "aae89c250..86100bc47: apl_logic_diff 0 APL files; sim: Windfury Totem strike as special (core/spell_outcome.go), Maelstrom Weapon x Concussion and no Flurry from item-proc crits (shaman/talents.go). Hunter/priest gear re-ranks: no req rotation changed; priest trinket slots only swapped order; hunter__lone-wolf.Dwarf race req removed. Fury HS 60 re-checked: 50 and 70 both lose. Baseline refreshed.",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_ba4bd13_3000it_seed424242.tsv",
- "checked_at": "2026-12-07T07:13:44Z"
+ "baseline": "baseline_86100bc_3000it_seed424242.tsv",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

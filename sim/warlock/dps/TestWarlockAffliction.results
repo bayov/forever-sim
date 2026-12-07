@@ -63,7 +63,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0
+  weights: 0.2563
   weights: 8.38661
   weights: 0
   weights: 0
@@ -204,8 +204,8 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 1023.828
-  tps: 834.29211
+  dps: 1023.1505
+  tps: 833.74889
  }
 }
 dps_results: {

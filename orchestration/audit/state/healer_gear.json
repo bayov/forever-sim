@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T01:30:00Z",
- "pass": 28,
+ "last_pass_at": "2026-12-07T18:52:29Z",
+ "pass": 30,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "note": "pass 28: -20261206-1 and -20271127-2 resolved; bench-score gaps noted under -20261126-1",
- "checked_at": "2026-12-07T07:13:44Z"
+ "note": "pass 30: priest_holy re-ranked (150.64, f68f1d4f9cd5; wand 22408, back enchant 884) and priest_disc chest enchant 1891; requests equal sets; no synthetic items; bench-score gaps only (finding -20261126-1)",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

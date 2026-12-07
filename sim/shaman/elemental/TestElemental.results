@@ -455,7 +455,7 @@ stat_weights_results: {
   weights: 0.51018
   weights: 0
   weights: 0
-  weights: 0
+  weights: 7.33426
   weights: 7.00851
   weights: 0
   weights: 0
@@ -1499,8 +1499,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase4-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 796.43
-  tps: 606.36542
+  dps: 800.54983
+  tps: 607.77681
  }
 }
 dps_results: {
@@ -1513,8 +1513,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase4-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 798.566
-  tps: 606.97657
+  dps: 807.27317
+  tps: 611.02567
  }
 }
 dps_results: {
@@ -1632,8 +1632,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase4-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 772.05333
-  tps: 585.80282
+  dps: 772.8155
+  tps: 585.98878
  }
 }
 dps_results: {
@@ -1793,8 +1793,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase5-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 871.18817
-  tps: 662.06263
+  dps: 877.25067
+  tps: 666.07418
  }
 }
 dps_results: {
@@ -1807,8 +1807,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase5-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 876.84033
-  tps: 665.63844
+  dps: 884.9655
+  tps: 669.6763
  }
 }
 dps_results: {
@@ -1926,8 +1926,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase5-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 848.96317
-  tps: 643.99079
+  dps: 848.26433
+  tps: 642.99926
  }
 }
 dps_results: {
@@ -2087,8 +2087,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase6-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 925.7965
-  tps: 703.24204
+  dps: 929.4485
+  tps: 704.58701
  }
 }
 dps_results: {

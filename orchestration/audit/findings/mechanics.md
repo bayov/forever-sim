@@ -4,6 +4,22 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### mechanics-20261207-2: Windfury Totem's strike takes the special table where block lets a crit through; the weapon special table (block stops the crit) fits a weapon-damage strike better
+- severity: low (estimate, not measured: only attacks from the front see a block, so only tank builds; at most a few blocked crits a fight that keep the crit multiplier minus block value)
+- affects: shared engine; tank builds that get Windfury Totem (warrior, paladin, druid tanks from the front)
+- found: 2026-12-07, master 86100bc47
+- evidence: 105545876, sim/core/spell_outcome.go:288 routes the totem strike to outcomeMeleeSpecialHitAndCrit (spell_outcome.go:406, in front: crit roll first, then block on the same strike, BlockedCrits). The engine's own comment at :439 says weapon-damage attacks use outcomeMeleeWeaponSpecialHitAndCrit, where a block prevents the crit, and client 70959 made the totem's proc a weapon-damage strike (notes.md, scope check). From behind (every DPS preset) the two functions are identical, so no DPS report number moves. The log ruling (notes.md:67) settles no glance and no dual wield penalty, not the block/crit order.
+- proposed fix: in spell_outcome.go:288 call spell.outcomeMeleeWeaponSpecialHitAndCrit(sim, result, attackTable, countHits) instead of outcomeMeleeSpecialHitAndCrit; or confirm the current choice in the comment.
+- needs: orchestrator fix
+
+### mechanics-20261207-1: notes.md still lists "can Windfury Totem's attack glance?" as To Verify and says the sim lets it glance, after 105545876 settled it
+- severity: low (stale doc, no number moves)
+- affects: docs (notes.md)
+- found: 2026-12-07, master 86100bc47
+- evidence: notes.md:186 "To Verify in-game (user ruling 2026-11-15, kept 2026-11-22): can Windfury Totem's attack glance? The sim swings it as a white main-hand extra swing, so it can glance on a boss like any white swing", while notes.md:67 ("Settled 2026-12-07 ... never glances") and sim/core/spell_outcome.go:284-291 now give it the special table under Forever.
+- proposed fix: delete the To Verify item at notes.md:186 or mark it superseded by the 2026-12-07 settled entry.
+- needs: orchestrator fix
+
 ### mechanics-20261206-2: Improved Mind Flay uses the client's 35% at rank 2 where the post says 25%, compounding
 - severity: medium (estimate, not measured: a three-tick Mind Flay at 2/2 sums 4.17 plain ticks at 35% compounding, 4.05 at 35% added, 3.81 at the post's 25% compounding, so Mind Flay damage is 9% above the post's value)
 - affects: priest (Shadow builds with Improved Mind Flay 2/2)

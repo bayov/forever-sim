@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.13709
+  weights: 0.12956
   weights: 0
-  weights: 0.68289
+  weights: 0.68307
   weights: 0
-  weights: 0.0769
-  weights: 0
-  weights: 0
-  weights: 0.606
+  weights: 0.07695
   weights: 0
   weights: 0
+  weights: 0.60612
   weights: 0
-  weights: 6.98203
+  weights: 0
+  weights: 8.44724
+  weights: 6.92572
   weights: 0
   weights: 0
   weights: 0
@@ -99,225 +99,225 @@ stat_weights_results: {
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 774.16583
-  tps: 675.04278
+  dps: 768.05383
+  tps: 666.20696
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sStormcaller"
  value: {
-  dps: 821.00917
-  tps: 714.87458
+  dps: 814.22533
+  tps: 705.2991
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sThunderfist"
  value: {
-  dps: 826.365
-  tps: 720.41788
+  dps: 819.55917
+  tps: 710.65663
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sWartide"
  value: {
-  dps: 793.34667
-  tps: 691.66473
+  dps: 786.887
+  tps: 682.51407
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 940.51133
-  tps: 815.44124
+  dps: 940.59367
+  tps: 814.372
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 931.39233
-  tps: 810.34585
+  dps: 929.1365
+  tps: 808.55871
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 933.80283
-  tps: 809.53982
+  dps: 933.8095
+  tps: 808.41199
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 956.60633
-  tps: 829.45491
+  dps: 956.677
+  tps: 828.36126
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 794.5765
-  tps: 692.52943
+  dps: 788.2465
+  tps: 683.42486
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 854.54383
-  tps: 744.2662
+  dps: 847.843
+  tps: 734.87386
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 815.59333
-  tps: 710.29857
+  dps: 808.81683
+  tps: 700.75511
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 884.54967
-  tps: 770.5059
+  dps: 882.4695
+  tps: 767.85369
   dtps: 1.5705
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 774.16583
-  tps: 675.04278
+  dps: 768.05383
+  tps: 666.20696
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 826.365
-  tps: 720.41788
+  dps: 819.55917
+  tps: 710.65663
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 793.34667
-  tps: 691.66473
+  dps: 786.887
+  tps: 682.51407
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 893.6065
-  tps: 774.84104
+  dps: 893.65883
+  tps: 773.83739
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 928.45033
-  tps: 805.41368
+  dps: 928.0195
+  tps: 805.01851
   dtps: 1.55883
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheEarthfury"
  value: {
-  dps: 729.62967
-  tps: 630.41654
+  dps: 729.0765
+  tps: 630.04212
   dtps: 1.4275
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheEarthshatterer"
  value: {
-  dps: 696.47683
-  tps: 601.30501
+  dps: 695.94967
+  tps: 600.75026
   dtps: 1.50467
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheFiveThunders"
  value: {
-  dps: 789.09833
-  tps: 683.67635
+  dps: 788.349
+  tps: 682.88677
   dtps: 1.471
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 787.05933
-  tps: 681.19149
+  dps: 786.02217
+  tps: 679.95825
   dtps: 1.471
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheTenStorms"
  value: {
-  dps: 796.56367
-  tps: 688.92887
+  dps: 794.61683
+  tps: 686.74951
   dtps: 1.42017
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 891.02333
-  tps: 776.14854
+  dps: 890.469
+  tps: 775.55459
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 933.80283
-  tps: 809.53982
+  dps: 933.8095
+  tps: 808.41199
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 794.5765
-  tps: 692.52943
+  dps: 788.2465
+  tps: 683.42486
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 854.54383
-  tps: 744.2662
+  dps: 847.843
+  tps: 734.87386
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Warlord'sWartide"
  value: {
-  dps: 815.59333
-  tps: 710.29857
+  dps: 808.81683
+  tps: 700.75511
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Average-Default"
  value: {
-  dps: 967.07975
-  tps: 840.33065
-  dtps: 2.31446
+  dps: 966.50448
+  tps: 839.75143
+  dtps: 2.34493
  }
 }
 dps_results: {
@@ -407,8 +407,8 @@ dps_results: {
 dps_results: {
  key: "TestElementalLevel60-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 956.60633
-  tps: 829.45491
+  dps: 956.677
+  tps: 828.36126
   dtps: 1.54217
  }
 }

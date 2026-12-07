@@ -1,22 +1,19 @@
-# Healer mechanics, pass 47
+# Healer mechanics, pass 49
 
-- Master: d20ea619b (from 3d9be5f2b). Run: 2026-12-07. Result: quiet (no new findings).
-- Client: 1.60.1.71309 (unchanged; gate `client_build`). Blizzard: nothing newer than t/2438971 (checked
-  2026-12-07T00:57Z). `orchestration/update_ledger.md`: no content change in 3d9be5f2b..d20ea619b.
+- Master: 86100bc47 (from aae89c250). Run: 2026-12-07. Result: quiet (no new findings).
+- Client: 1.60.1.71309 (unchanged; `wago.py latest` and gate `client_build`). Blizzard: nothing newer than t/2438971
+  (pass 48 checked 2026-12-07 13:07Z; not re-fetched). No new client build, so no verdict reopens.
 
-## What changed (watched files, 3d9be5f2b..d20ea619b)
-
-Only the four healbench requests, from the Restoration gear re-rank (b27b63e31, 9b910ab67, merged in c16717cec).
-No heal, talent, rotation or engine file moved.
+## What changed (watched files, aae89c250..86100bc47)
 
 | File | Change | Mechanic reached |
 |---|---|---|
-| `tools/healbench/req/druid_restoration{,_raid}.json` | Feralheart Vest/Wraps -> Embrace/Bindings (same set 1667, still 6 pieces); Staff of Metanoia + 2H Spellblasting (1219580, +65 SP, tested in `sim/core/forever_enchants_test.go`); Drape of Recovery, Elderwild Waistcord, Blessed Band of Light, Rune Band of Wizardry, Orb of the Darkmoon; head Arcanum of Focus (2544); cloak Minor Resistance (2), chest Thick Armor Kit (18) | none: all plain stat items, set count unchanged, enchants are stat-only |
-| `tools/healbench/req/shaman_restoration{,_raid}.json` | Pauldrons -> Mantle of The Five Thunders (same set 1679, still 6 pieces); Jeweled Amulet of Cainwyn, Hide of the Wild (cloak Resistance 903), Fordring's Seal, Band of Mending, Gift of the Elven Magi | none: plain stat items, set count unchanged |
+| `sim/shaman/talents.go` (ec95bcc0e) | Flurry: under Forever an item's chance-on-hit strike (`SpellFlagSuppressEquipProcs`) gives no Flurry when it crits | none: melee haste (Enhancement DPS), not a heal |
+| `sim/shaman/talents.go` (86e2e0f32) | Maelstrom Weapon's damage per stack now a separate multiplier on Lightning Bolt (`DamageMultiplier`), not additive with Concussion | none: Lightning Bolt damage only; the loop at talents.go:710 touches `shaman.LightningBolt` only. Healing Wave / Lesser Healing Wave still only consume Maelstrom Ready! (unchanged) |
+| `tools/healbench/req/priest_discipline.json` (11148d47d) | Devout Robe (16690) chest enchant 1254966 -> 1891 (Greater Stats) | none: stat-only enchant; Devout pieces unchanged, so the set count is the same |
+| `tools/healbench/req/priest_holy{,_raid}.json` (1235c99bb) | Cloak 18510 enchant 1888 (Greater Resistance) -> 884 (Greater Defense); wand 15283 (random suffix) -> 22408 | none: stat-only enchant and a plain stat wand |
 
-None of the new items carries an on-use, proc or item-specific code in `sim/` (grep of every new id).
-The cloak and chest enchant choices (resistance, armor kit on a healer) are a gear-ranking question for the gear
-auditors, not a mechanic; noted here only.
+None of the new item or enchant ids (22408, 884, 1891) has item-specific code in `sim/` (grep of non-test Go).
 
 ## Spec tables
 
@@ -29,4 +26,4 @@ No engine file changed; pass 46's engine checks stand.
 
 ## Tests
 
-No new heal or talent, so no new untested mechanic.
+Finding -10 (untested mechanics) stays open, unchanged this pass.

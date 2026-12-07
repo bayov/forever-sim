@@ -86,7 +86,7 @@ func newForeverWeaponProc(itemID int32, name string, p foreverProc) {
 		if p.DefenseType == core.DefenseTypeMelee {
 			// Like the other phantom strikes, it can't proc equip effects.
 			config.ProcMask = core.ProcMaskMeleeSpecial
-			config.Flags = core.SpellFlagSuppressEquipProcs
+			config.Flags = core.SpellFlagSuppressEquipProcs | core.SpellFlagItemProcHit
 		}
 		if p.Ticks > 0 {
 			config.Dot = core.DotConfig{
@@ -160,7 +160,7 @@ func registerForeverOnHitDamage(character *core.Character, name string, spellID 
 	if mask == core.ProcMaskUnknown {
 		return
 	}
-	flags := core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagSuppressEquipProcs | core.SpellFlagSuppressWeaponProcs
+	flags := core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagSuppressEquipProcs | core.SpellFlagSuppressWeaponProcs | core.SpellFlagItemProcHit
 	// A spell whose client row states Suppress Caster Procs gets SpellFlagNoProcs in RegisterSpell
 	// (core/client_spell_attributes.go): Warblade of Caer Darrow's 1298499, none of whose 3,045 lone
 	// crits refreshed the wearer's Vengeance where 36 to 53% of the other crits did (EV-0165), Iceblade

@@ -97,7 +97,7 @@ func createWeaponProcDamage(itemId int32, itemName string, school core.SpellScho
 			// Can proc itself (Only for CoH proc), can't proc equip effects (in SoD at least - Tested), Weapon Enchants (confirmed - procs fiery), can proc imbues (oils),
 			// WildStrikes/Windfury (Wound/ Phantom Strike can't proc WF/WS in SoD, Tested for both, Appear to behave like equip affects in SoD)
 			sc.ProcMask = core.ProcMaskMeleeSpecial
-			sc.Flags = core.SpellFlagSuppressEquipProcs
+			sc.Flags = core.SpellFlagSuppressEquipProcs | core.SpellFlagItemProcHit
 
 			sc.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				dmg := rollDamage(sim)

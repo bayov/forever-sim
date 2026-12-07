@@ -762,6 +762,12 @@ func DragonBreathChiliAura(character *Character) *Aura {
 			if !result.Landed() || !spell.ProcMask.Matches(ProcMaskMelee) {
 				return
 			}
+			// Under Forever an item's chance on hit strike doesn't roll it. Assumed from the
+			// pattern of Maelstrom Weapon, Flurry and Judgement of Wisdom, which such hits don't
+			// set off either (user ruling 2026-12-07; notes.md To Verify).
+			if sim.IsForever() && spell.Flags.Matches(SpellFlagItemProcHit) {
+				return
+			}
 			if icd.IsReady(sim) && sim.RandomFloat("Dragonbreath Chili") < procChance {
 				icd.Use(sim)
 				procSpell.Cast(sim, result.Target)

@@ -457,6 +457,14 @@ func (shaman *Shaman) applyFlurry() {
 			aura.Activate(sim)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+			// An item's chance on hit strike (Brain Hacker's hit, The Blackrock Slicer's Wound) gives
+			// no Flurry under Forever when it crits, as it gives no Maelstrom Weapon stack. Settled
+			// 2026-12-07 on the user's Brain Hacker logs (Nov 26 to 30, 5/5): 0 of 65 Brain Hacker
+			// crits with no other melee crit within 150 ms gave Flurry, against 1,429 of 1,431 for
+			// white swing and Stormstrike crits alike. wowsims/forever gives none either.
+			if shaman.Env.IsForever() && spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
+				return
+			}
 			if spell.ProcMask.Matches(core.ProcMaskMelee) && result.Outcome.Matches(core.OutcomeCrit) {
 				talentAura.Activate(sim)
 				if talentAura.IsActive() {
@@ -652,7 +660,10 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 	// effect, the stack cap, gets curve 129215: 5 at every rank. The PPM (curve 128299) and the 20%
 	// a stack are unchanged, and the in-game tooltip (Dec 6) reads 7% / 53% / 20% / 12% at 4/5 and
 	// 9% / 58% / 20% / 15% at 5/5 (3.5 speed). The spell hit needs no stack. The damage goes on the
-	// Lightning Bolt casts, not their overloads, as an additive percent modifier like Concussion.
+	// Lightning Bolt casts, not their overloads, as its own factor: 1.75 times Concussion's 1.05 at
+	// five stacks, not 1.80. The client multiplies two percent damage modifiers (aura 108) on one
+	// spell under Forever (the beta's Fire Nova, shaman_audit.md 5.6; notes.md, the mage's, settled
+	// 2026-10-23), and wowsims/forever does the same (user's go, 2026-12-07; notes.md To Verify).
 	points := float64(shaman.Talents.MaelstromWeapon)
 	ppm := 2 * points
 	castTimeReductionPerStack := .04 * points
@@ -704,7 +715,7 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 
 				spell.CastTimeMultiplier -= castTimeReductionPerStack * float64(stacks)
 				spell.Cost.Multiplier -= costReductionPerStack * stacks
-				spell.DamageMultiplierAdditive += damagePerStack * float64(stacks)
+				spell.DamageMultiplier *= (1 + damagePerStack*float64(newStacks)) / (1 + damagePerStack*float64(oldStacks))
 			}
 			if shaman.MaelstromReadyAura != nil && newStacks == aura.MaxStacks && oldStacks < newStacks {
 				shaman.MaelstromReadyAura.Activate(sim)
@@ -738,8 +749,9 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 			// Settled 2026-12-06 on the user's Brain Hacker logs (Dec 1 to 6, 4/5): a swing that also
 			// procced Brain Hacker gave 0 double stacks in 289 (about 72 expected if the proc hit
 			// rolled its own), and 176 stacks over 304 clean proc clusters against 183 expected
-			// without a roll and 336 with one. wowsims/forever does the same (their trigger needs
-			// ProcMaskMelee, and item procs have none). Before this these hits rolled a stack, and
+			// without a roll and 336 with one. wowsims/forever rolls it (at 97ea16a790 Brain Hacker's
+			// hit carries a main-hand special's proc mask there: 6.7 DPS on the Enhancement preset,
+			// 2026-12-07). Before this these hits rolled a stack, and
 			// that was 8.6 DPS of The Blackrock Slicer's 5.3 DPS lead over Brain Hacker.
 			if shaman.Env.IsForever() && spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
 				return

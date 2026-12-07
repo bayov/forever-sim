@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T06:57:54Z",
- "pass": 50,
+ "last_pass_at": "2026-12-07T18:54:23Z",
+ "pass": 52,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 50, master d20ea619b. 3000 iters seeds 1,2. Bear re-ranked (equipment only): -20/+183/+504, MT loss = Watchers signet ruling (paired 10k, -26). Bear now 2nd at MS, 5% over warrior at Bal. Only paladin left to re-search (-20261206-1). Baseline refreshed. Build: make sim/core/proto/api.pb.go, then go build -tags with_db ./tools/tankbench.",
- "checked_at": "2026-12-07T07:13:44Z"
+ "note": "Pass 52, master 86100bc47. Shaman Flurry/Maelstrom change only; Warden 3 presets 3000 iters seed 1: +12/+2/+2, noise, ranking unchanged. Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

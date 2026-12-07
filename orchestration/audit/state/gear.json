@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T01:20:00Z",
- "pass": 101,
+ "last_pass_at": "2026-12-07T14:00:00Z",
+ "pass": 103,
  "result": "findings",
- "note": "Pass 101: master d20ea619b. Hunter x4, Balance x2, Feral x2 re-ranked; flags 146->80.",
+ "note": "Pass 103: master 86100bc47. Hunter re-ranked; flags 53->20; SV list stale vs report.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T07:13:44Z"
+ "checked_at": "2026-12-07T19:18:47Z"
 }

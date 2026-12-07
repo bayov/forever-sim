@@ -113,7 +113,8 @@ func newTargetLevelSim(level, targetLevel, weapon int32, skill float64, talents 
 //
 // It's 4% against our level, 1% less for every level below us and never under 1%. Above us
 // it's 5% and 6% at 1 and 2 levels, 17% at 3 levels and 11% more for every level past that.
-// Our spell hit comes off it, down to the 1% floor. Under Forever the hit on our gear counts
+// Our spell hit comes off it, down to 0: Forever has no 1% floor (the user's logs, settled
+// 2026-12-07: 2 misses in 17,559 spells at 8.5 to 9.3% hit on mobs up to level 62). Under Forever the hit on our gear counts
 // for spells too, so Tarnished Elven Ring's 1% melee hit helps Lightning Bolt. Tidal Focus
 // gives 1% spell hit a point.
 func TestOrcShamanSpellMissChance(t *testing.T) {
@@ -140,8 +141,8 @@ func TestOrcShamanSpellMissChance(t *testing.T) {
 		{"level 60 against a level 63 boss", 60, 63, "", 0, 0, 0.17},
 		{"Tidal Focus 5/5 against the boss", 60, 63, tidalFocus, 0, 0, 0.12},
 		{"a ring's 1% melee hit against the boss", 60, 63, "", tarnishedElvenRing, 0, 0.16},
-		{"Tidal Focus 5/5 at the same level", 30, 30, tidalFocus, 0, 0, 0.01},
-		{"20% hit against the boss", 60, 63, "", 0, 20, 0.01},
+		{"Tidal Focus 5/5 at the same level", 30, 30, tidalFocus, 0, 0, 0},
+		{"20% hit against the boss", 60, 63, "", 0, 20, 0},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

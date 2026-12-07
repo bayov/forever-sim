@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "d20ea619ba7bf878b871ffd937a9919075efd01b"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T06:57:46Z",
- "pass": 48,
- "result": "findings",
+ "last_pass_at": "2026-12-07T18:54:10Z",
+ "pass": 50,
+ "result": "quiet",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Only the bear requests changed (equipment-only Phase 0 re-rank); 21 bear rows re-run on d20ea619b at 1000 iters, other rows kept from ba4bd132d. New: 20261207-1 (bear Max survival Maul 40 -> 10..20, +136..+161 at w=3, 3k both seeds).",
- "checked_at": "2026-12-07T07:13:44Z"
+ "note": "Only sim/shaman/talents.go changed (Flurry off item chance-on-hit crits, Maelstrom multiplier); 21 Warden rows re-run on 86100bc47 at 1000 iters, all within error. No new findings.",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

@@ -101,7 +101,7 @@ dps_results: {
  value: {
   dps: 1145.24217
   tps: 1173.34347
-  dtps: 1.846
+  dtps: 1.94833
  }
 }
 dps_results: {
@@ -109,7 +109,7 @@ dps_results: {
  value: {
   dps: 1145.97817
   tps: 1174.62683
-  dtps: 1.84617
+  dtps: 1.9485
  }
 }
 dps_results: {
@@ -117,7 +117,7 @@ dps_results: {
  value: {
   dps: 1241.79367
   tps: 1268.05417
-  dtps: 1.89233
+  dtps: 1.99467
  }
 }
 dps_results: {
@@ -125,7 +125,7 @@ dps_results: {
  value: {
   dps: 1237.6005
   tps: 1263.95505
-  dtps: 1.65517
+  dtps: 1.7575
  }
 }
 dps_results: {
@@ -141,7 +141,7 @@ dps_results: {
  value: {
   dps: 1107.76083
   tps: 1133.60834
-  dtps: 1.461
+  dtps: 1.56333
  }
 }
 dps_results: {
@@ -149,7 +149,7 @@ dps_results: {
  value: {
   dps: 1351.29083
   tps: 1382.73573
-  dtps: 1.92283
+  dtps: 2.025
  }
 }
 dps_results: {
@@ -157,7 +157,7 @@ dps_results: {
  value: {
   dps: 1262.6495
   tps: 1289.15986
-  dtps: 1.6855
+  dtps: 1.78783
  }
 }
 dps_results: {
@@ -165,7 +165,7 @@ dps_results: {
  value: {
   dps: 1253.12783
   tps: 1279.64145
-  dtps: 1.6855
+  dtps: 1.78783
  }
 }
 dps_results: {
@@ -173,7 +173,7 @@ dps_results: {
  value: {
   dps: 1269.7965
   tps: 1295.90596
-  dtps: 1.77083
+  dtps: 1.86183
  }
 }
 dps_results: {
@@ -181,7 +181,7 @@ dps_results: {
  value: {
   dps: 1159.7255
   tps: 1185.63746
-  dtps: 1.65367
+  dtps: 1.756
  }
 }
 dps_results: {
@@ -189,7 +189,7 @@ dps_results: {
  value: {
   dps: 1249.41967
   tps: 1275.78756
-  dtps: 1.57217
+  dtps: 1.6745
  }
 }
 dps_results: {
@@ -197,7 +197,7 @@ dps_results: {
  value: {
   dps: 1196.15683
   tps: 1222.26944
-  dtps: 1.77817
+  dtps: 1.869
  }
 }
 dps_results: {
@@ -205,7 +205,7 @@ dps_results: {
  value: {
   dps: 1260.26833
   tps: 1286.7828
-  dtps: 1.60217
+  dtps: 1.7045
  }
 }
 dps_results: {
@@ -213,7 +213,7 @@ dps_results: {
  value: {
   dps: 1230.72367
   tps: 1257.16823
-  dtps: 1.40867
+  dtps: 1.511
  }
 }
 dps_results: {
@@ -221,7 +221,7 @@ dps_results: {
  value: {
   dps: 1241.79367
   tps: 1268.05417
-  dtps: 1.89233
+  dtps: 1.99467
  }
 }
 dps_results: {
@@ -229,7 +229,7 @@ dps_results: {
  value: {
   dps: 1237.6005
   tps: 1263.95505
-  dtps: 1.65517
+  dtps: 1.7575
  }
 }
 dps_results: {
@@ -245,7 +245,7 @@ dps_results: {
  value: {
   dps: 1107.76083
   tps: 1133.60834
-  dtps: 1.461
+  dtps: 1.56333
  }
 }
 dps_results: {
@@ -253,7 +253,7 @@ dps_results: {
  value: {
   dps: 1249.41967
   tps: 1275.78756
-  dtps: 1.57217
+  dtps: 1.6745
  }
 }
 dps_results: {
@@ -261,7 +261,7 @@ dps_results: {
  value: {
   dps: 1213.976
   tps: 1239.95012
-  dtps: 1.89233
+  dtps: 1.99467
  }
 }
 dps_results: {
@@ -269,7 +269,7 @@ dps_results: {
  value: {
   dps: 1246.94067
   tps: 1273.4407
-  dtps: 1.6855
+  dtps: 1.78783
  }
 }
 dps_results: {
@@ -277,7 +277,7 @@ dps_results: {
  value: {
   dps: 1315.254
   tps: 1341.90887
-  dtps: 1.923
+  dtps: 2.02533
  }
 }
 dps_results: {
@@ -285,7 +285,7 @@ dps_results: {
  value: {
   dps: 1271.03433
   tps: 1297.54467
-  dtps: 1.6855
+  dtps: 1.78783
  }
 }
 dps_results: {
@@ -293,23 +293,23 @@ dps_results: {
  value: {
   dps: 1159.7255
   tps: 1185.63746
-  dtps: 1.65367
+  dtps: 1.756
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Average-Default"
  value: {
-  dps: 1268.16611
-  tps: 1294.52775
-  dtps: 1.69566
+  dps: 1268.1932
+  tps: 1294.55484
+  dtps: 1.70967
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-lw-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1315.6355
-  tps: 1342.1585
-  dtps: 1.58183
+  dps: 1315.84167
+  tps: 1342.36454
+  dtps: 1.71217
  }
 }
 dps_results: {
@@ -317,7 +317,7 @@ dps_results: {
  value: {
   dps: 1284.092
   tps: 1310.61756
-  dtps: 1.68567
+  dtps: 1.788
  }
 }
 dps_results: {
@@ -325,15 +325,15 @@ dps_results: {
  value: {
   dps: 1379.86
   tps: 1407.31986
-  dtps: 9.18667
+  dtps: 9.6975
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-lw-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 757.17733
-  tps: 771.9727
-  dtps: 1.43417
+  dps: 757.28283
+  tps: 772.07795
+  dtps: 1.57917
  }
 }
 dps_results: {
@@ -349,15 +349,15 @@ dps_results: {
  value: {
   dps: 1010.69917
   tps: 1035.84847
-  dtps: 10.1275
+  dtps: 10.69583
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-lw-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1306.608
-  tps: 1333.11674
-  dtps: 1.58183
+  dps: 1306.81417
+  tps: 1333.32278
+  dtps: 1.71217
  }
 }
 dps_results: {
@@ -365,7 +365,7 @@ dps_results: {
  value: {
   dps: 1276.863
   tps: 1303.3724
-  dtps: 1.6855
+  dtps: 1.78783
  }
 }
 dps_results: {
@@ -373,15 +373,15 @@ dps_results: {
  value: {
   dps: 1366.6825
   tps: 1394.14051
-  dtps: 9.18667
+  dtps: 9.6975
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-lw-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 753.9055
-  tps: 768.69973
-  dtps: 1.37133
+  dps: 754.09317
+  tps: 768.88705
+  dtps: 1.60317
  }
 }
 dps_results: {
@@ -389,7 +389,7 @@ dps_results: {
  value: {
   dps: 731.206
   tps: 745.99798
-  dtps: 1.69617
+  dtps: 1.80983
  }
 }
 dps_results: {
@@ -397,7 +397,7 @@ dps_results: {
  value: {
   dps: 1000.24583
   tps: 1025.38038
-  dtps: 10.1275
+  dtps: 10.69583
  }
 }
 dps_results: {
@@ -405,6 +405,6 @@ dps_results: {
  value: {
   dps: 1275.55883
   tps: 1302.04322
-  dtps: 1.6855
+  dtps: 1.78783
  }
 }

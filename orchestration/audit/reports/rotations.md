@@ -1,25 +1,51 @@
-# Rotations and resources: pass 101
+# Rotations and resources: pass 103
 
-- Master: d20ea619b (last audited 3d9be5f2b). Client 1.60.1.71309. Result: quiet (no new finding).
-- Gate: tools/rotopt/* (bis.go, bis_phase0.sh, gear.go, item_pool.json, phase0_content.json, phase0_specs.json): BiS search tooling and data, not rotations.
+- Master: 86100bc47 (last audited aae89c250). Client 1.60.1.71309. Result: quiet (no new finding).
+- Gate: 9 watched files: `sim/core/spell_outcome.go`, `sim/shaman/talents.go`, hunter and priest reqs (gear re-ranks).
 
-## What changed (3d9be5f2b..d20ea619b)
+## What I checked
 
-| Change | Rotation effect |
+| Check | Result |
 |---|---|
-| Druid (Balance, Feral, Resto) and Hunter Phase 0 re-ranks, faction/race copies, requests | Equipment only: embedded rotation unchanged in all 18 changed base reqs (jq compare of `.raid.parties[0].players[0].rotation`). Race reqs are deltas without a rotation. |
-| tools/rotopt search code and pools | None (tooling). |
+| `apl_logic_diff.py aae89c250 86100bc47` | 0 APL files touched |
+| req rotations (`.raid.parties[0].players[0].rotation`) | None changed; `races/hunter__lone-wolf.Dwarf.json` removed |
+| req trinkets (items 12, 13) | Priest Shadow and Shadow-holy only swapped slot order (13968, 10455); no line to change |
+| sim `.go` | 105545876: Windfury Totem's strike is a special (no glance, no DW miss); 86e2e0f32: Maelstrom Weapon damage multiplies Concussion; ec95bcc0e: no Flurry from item proc crits |
 
-- `apl_logic_diff.py 3d9be5f2b d20ea619b`: 0 APL files. No non-test sim `.go` changed. No open finding landed.
+## Sim moves (same 86100bc47 reqs, old aae89c250 CLI vs new, 3000 it, seed 424242)
 
-## Trinket check (Phase 0 trinkets open item, druid and hunter)
+| Builds | DPS move |
+|---|---|
+| warrior fury (DW, 3) | +47.7 to +50.4 (+4.8 to +5.2%) |
+| warrior fury_2h, arms (7) | +20.2 to +30.2 |
+| rogue (6) | +14.6 to +27.0 |
+| hunter survival (3) | +28.9 to +29.5 |
+| paladin ret (10) | +6.7 to +9.2 |
+| shaman enhancement (4) | +5.8 to +8.9 |
+| druid feral-cat, -duty-ff | +3.9, +6.9 |
+| everything else | within 0.3 |
 
-| Build | Worn (old -> new) | APL item lines | Verdict |
+All from the Windfury Totem change (plus the two shaman fixes for Enhancement), not from rotations.
+New baseline: `ref/rotations/baseline_86100bc_3000it_seed424242.tsv` (replaces ba4bd13).
+
+## Rotation re-check after the Windfury Totem change
+
+Fury (DW) moved most and lives on rage, so I re-tested its Heroic Strike rage threshold (60) at 50 and 70
+(paired 20k, 8 blocks, `ab.py`, B-A at 120/180/300 s):
+
+| Variant | s0=1e6 | s0=2e8 | Pooled 180 s |
 |---|---|---|---|
-| balance (4 reqs) | 13968, 10455 (unchanged) | 250937 | unchanged since last check |
-| feral-cat, -duty-ff | 13965, 19289 -> 10455, 22321 | 4395, 10455 | new on-use 10455 has its line |
-| BM, LW, MM (7 reqs) | 10455, 13965 (slot order only) | 10455 | ok |
-| survival (3 reqs) | 19289, 13965 -> 22321, 19289 | none | no on-use worn; ok |
-| elemental (2 reqs) | 13968, 10455 (unchanged) | none | autocast, unchanged |
+| HS at 50 | -2.74 / -2.41 / -1.39 | -1.76 / -1.83 / -1.43 | -2.1 |
+| HS at 70 | -1.14 / -0.73 / -0.95 | -0.41 / -0.64 / +0.03 | -0.7 |
 
-Nothing needs re-timing: no rotation in these builds holds a cooldown on a trinket that changed.
+60 holds (baseline 180 s: 1048.2). The open item on main-hand ability timing for Windfury stays open; the strike
+being a special doesn't change which hits roll it.
+
+## Open findings (unchanged)
+
+- rotations-20261206-1, rotations-20261205-1, rotations-20261204-1: still open; nothing in this range touched
+  their APLs or reqs.
+
+## Optional
+
+None this pass.

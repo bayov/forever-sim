@@ -63,7 +63,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 4.84296
+  weights: 8.88347
   weights: 9.13094
   weights: 0
   weights: 0
@@ -219,9 +219,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 975.43267
-  tps: 785.13489
-  hps: 1.90483
+  dps: 985.34433
+  tps: 793.00734
+  hps: 2.0345
  }
 }
 dps_results: {

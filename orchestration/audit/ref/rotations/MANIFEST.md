@@ -1,8 +1,9 @@
 # Rotation audit: reference files
 
-- `baseline_ba4bd13_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
-  ba4bd132d (pass 99), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/ba4bd132d8c8/wowsimcli`). Moves since
-  6069ef8be: Dec 7 hotfix values (rogue, priest, hunter, paladin), Warrior and Enhancement gear re-ranks; see reports/rotations.md.
+- `baseline_86100bc_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
+  86100bc47 (pass 103), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/86100bc47acd/wowsimcli`). Moves since
+  aae89c250 (same reqs, old vs new CLI): Windfury Totem's strike as a special (105545876), +0.4% to +5% on every melee
+  build with the totem; Enhancement also Maelstrom Weapon x Concussion and no Flurry from item proc crits; see reports/rotations.md.
 
 ## Not committed (kept locally, re-create as needed)
 

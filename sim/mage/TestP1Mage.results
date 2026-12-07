@@ -63,7 +63,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0
+  weights: 10.97099
   weights: 9.66983
   weights: 0
   weights: 0
@@ -127,8 +127,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-EnigmaVestments"
  value: {
-  dps: 938.8775
-  tps: 814.05657
+  dps: 920.91317
+  tps: 798.04689
  }
 }
 dps_results: {
@@ -176,8 +176,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-MageSynthetic(Phase1)"
  value: {
-  dps: 887.96
-  tps: 768.55448
+  dps: 899.50417
+  tps: 778.2203
  }
 }
 dps_results: {

@@ -281,6 +281,14 @@ func (spell *Spell) outcomeMeleeWhite(sim *Simulation, result *SpellResult, atta
 		spell.outcomeMeleeWhiteHitTakesAllAvoidance(sim, result, attackTable, countHits)
 		return
 	}
+	// Under Forever, Windfury Totem's strike (since the Nov 13-14 hotfixes, push 114060) is a
+	// main-hand special: it never glances and takes no dual wield miss penalty. Settled 2026-12-07
+	// on the user's logs, Nov 14 to Dec 1 (notes.md, All classes), as wowsims/forever has it. Its
+	// procs, Rage and the rest stay a white swing's.
+	if sim.IsForever() && spell.ProcMask == ProcMaskMeleeMHAuto && unit.AutoAttacks.IsWindfuryTotemAttack() {
+		spell.outcomeMeleeSpecialHitAndCrit(sim, result, attackTable, countHits)
+		return
+	}
 	roll := sim.RandomFloat("White Hit Table")
 	glanceRoll := sim.RandomFloat("White Hit Glancing Penalty")
 	chance := 0.0

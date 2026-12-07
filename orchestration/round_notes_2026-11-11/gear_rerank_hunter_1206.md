@@ -100,23 +100,26 @@ shortlist. The misses all have a reason. None is a pool bug, and none looks like
 - **Watchers signets:** Lone Wolf and Survival had Watcher's Signet of Ferocity 275976. Every list now wears Don Julio's
   Band with Cutthroat's Signet, and the faction copies and race rows no longer wear a Watchers signet.
 - **Skipped items:** pass 1 picked Black Dragonscale Helm 252605 on all four lists and Outrider's Chain Leggings 22673
-  on the Horde lists. Both are now skipped, so pass 2 re-ranked head and legs (Beastmaster's Cap or Outlaw's Collar,
-  Plaguehound Leggings or Outrider's Leather Pants). No hunter list, copy or race row picks a skipped item: The Blackrock
-  Slicer and Don Mauricio's Band never came up.
-- **Sentinel's Chain Leggings 22748 stays.** So the lists are asymmetric: the Horde lists lost Outrider's Chain
-  Leggings, while Lone Wolf and the Alliance copies keep their Alliance twin, Sentinel's.
+  on the Horde lists. Pass 2 re-ranked head and legs with both skipped.
+- **Skips lifted for the report (2026-12-07):** the Enhancement skips were for the user's own character only, so only a
+  spec with `"character": true` honours them (master 8158e188). Pass 6 re-ranked head and legs on all four lists: every
+  list wears Black Dragonscale Helm again, and the three Horde lists wear Outrider's Chain Leggings again. Lone Wolf
+  keeps Sentinel's Chain Leggings, and the Alliance copies take Sentinel's in place of Outrider's.
 - **Brain Hacker** is the user's pick for Enhancement only (`pinFor`), so no hunter list wears it.
 
 ## Capped stats of the final sets
 
 The scorer's 8% ranged hit cap. No spell hit or Defense applies.
 
-| Spec | Hit | Weights below the cap, new sim (Marksmanship also above it) |
-|---|---|---|
-| Beast Mastery | 8.0% (at) | Hit 10.07, Crit 9.29 |
-| Marksmanship | 8.0% (at) | Crit 9.57, Hit 9.26 / Crit 9.77 |
-| Lone Wolf | 8.0% (at) | Hit 9.61, Crit 9.40 |
-| Survival | 7.9% (below) | Hit 11.95, Crit 9.10 |
+| Spec | Hit (pass 6) |
+|---|---|
+| Beast Mastery | 7.6% (below, after pass 7) |
+| Marksmanship | 7.6% (below, after pass 7) |
+| Lone Wolf | 7.0% (below) |
+| Survival | 8.9% (above) |
+
+Pass 6 re-ranked only head and legs, so pass 7 re-ranked every slot on Marksmanship, Beast Mastery and Lone Wolf to let hit gear win back. Before pass 6 the
+sets sat at 8.0% (Survival 7.9%), with hit weighted about 10 against crit about 9.3 below the cap.
 
 ## Slot changes
 
@@ -190,58 +193,79 @@ back to Chained Essence of Eranikus with Blackhand's Breadth on the new sim.
 Head stays Outlaw's Collar. The 1076 lists of passes 2 and 3 were never right: they carried the phantom off hand.
 Warblade of Caer Darrow alone measures about 901, and Teebu's with the Dagger 971.3.
 
+### Pass 6: head and legs with the skips lifted (`RANK_ONLY=1 SLOTS=head,legs`)
+
+| Spec | Head | Legs | List | 180 s |
+|---|---|---|---|---|
+| Marksmanship | Beastmaster's Cap -> Black Dragonscale Helm | Plaguehound Leggings -> Outrider's Chain Leggings | 1032.37 -> 1053.32 | 1018.0 -> 1037.7 |
+| Beast Mastery | -> Black Dragonscale Helm | -> Outrider's Chain Leggings | 1040.63 -> 1062.21 | 1027.5 -> 1048.9 |
+| Survival | Outlaw's Collar -> Black Dragonscale Helm | Outrider's Leather Pants -> Outrider's Chain Leggings | 971.28 -> 989.51 | 971.3 -> 988.9 |
+| Lone Wolf | -> Black Dragonscale Helm | Sentinel's Chain Leggings (unchanged) | 1030.12 -> 1037.43 | 1017.3 -> 1025.2 |
+
+No set-bonus slot moved. Survival's set is its pass 1 set again, with the same numbers. The slot tables above are the
+pass 5 values.
+
+### Pass 7: every slot at 7% hit (`RANK_ONLY=1`, Marksmanship, Beast Mastery, Lone Wolf)
+
+| Spec | Picks that moved | Hit | List | 180 s |
+|---|---|---|---|---|
+| Marksmanship | neck Mark of Fordring, wrist Forest Stalker's Bracers, hands Raider Gloves, main hand Beastslayer's Trident | 7.0% -> 7.6% | 1053.32 -> 1061.87 | 1037.7 -> 1047.4 |
+| Beast Mastery | hands Mourning Handguards, main hand Beastslayer's Trident | 7.0% -> 7.6% | 1062.21 -> 1070.68 | 1048.9 -> 1057.9 |
+| Lone Wolf | wrist Marksman Bands, hands Mourning Handguards | 7.0% | 1037.43 -> 1041.12 | 1025.2 -> 1028.2 |
+
+Copies (pass 7): Marksmanship Human re-ranks hands too (Raider Gloves is Horde-only) and takes Theramore Gloves, 1057.26 /
+1043.3; Beast Mastery Human 1061.59 / 1048.9; Lone Wolf Orc (Darkspear Epaulets, Outrider's Chain Leggings) 1038.76 /
+1023.0. Requests: Marksmanship 1046.97 (wolf 1018.76, tallstrider 1011.49), Beast Mastery 1058.11 (wolf 1012.43,
+tallstrider 999.30), Lone Wolf 1028.20 (about 19 DPS behind Marksmanship with a cat). Dwarf trades are back on
+Marksmanship (+4.07 ± 0.02) and Beast Mastery (+3.20 ± 0.02); Lone Wolf Dwarf is at 8.00 hit, no row. `phase0_check.py`
+has no hunter flag. The pass 6 tables below are superseded for these three specs.
+
 ## Faction copies
 
 `RANK_ONLY=1 RACE=<race> SLOTS=<slots> FROM=<list>` with `OUT` the copy list in `phase0_step4_hunter/`, then
 `GEAR_ONLY=1 GEAR_OUT=<copy gear set>`. Each copy re-ranks the slots whose list pick the other faction can't wear and
-inherits the rest, so no copy wears Black Dragonscale Helm or Outrider's Chain Leggings.
+inherits the rest. Pass 6 values (pass 5 in brackets). All copies wear Black Dragonscale Helm.
 
 | Spec | Copy race | Slots re-ranked | Copy picks that differ from the list | Copy list | Copy 180 s |
 |---|---|---|---|---|---|
-| Marksmanship | Human | shoulder | Theramore Epaulets | 1027.75 | 1013.7 |
-| Beast Mastery | Human | shoulder | Theramore Epaulets | 1032.95 | 1020.9 |
-| Survival | Human | shoulder, hands, legs | Theramore Epaulets, Edgemaster's Handguards, Sentinel's Chain Leggings | 976.93 | 975.9 |
-| Lone Wolf | Orc | shoulder, hands, legs | Darkspear Epaulets, Raider Gloves, Plaguehound Leggings | 1014.63 | 998.6 |
-
-The Survival copy sits above its list: the Human copy wears Teebu's, a sword, and Edgemaster's Handguards add sword
-skill (3.23 below Raider Gloves on the Orc list). The asymmetry of the Sentinel's ruling shows here: the Alliance
-Survival copy wears Sentinel's Chain Leggings, while the Lone Wolf Horde copy can't wear Outrider's Chain Leggings and
-takes Plaguehound Leggings.
+| Marksmanship | Human | shoulder, legs | Theramore Epaulets, Sentinel's Chain Leggings | 1049.11 (1027.75) | 1033.8 (1013.7) |
+| Beast Mastery | Human | shoulder, legs | Theramore Epaulets, Sentinel's Chain Leggings | 1052.90 (1032.95) | 1040.7 (1020.9) |
+| Survival | Human | shoulder, hands, legs | Theramore Epaulets, Edgemaster's Handguards, Sentinel's Chain Leggings | 984.15 (976.93) | 983.2 (975.9) |
+| Lone Wolf | Orc | shoulder, hands, legs | Darkspear Epaulets, Mourning Handguards, Outrider's Chain Leggings | 1035.67 (1014.63) | 1020.3 (998.6) |
 
 ## Requests
 
 Verify is 20000 iterations, seed 1, 180 s. The pet variants differ from their base only in petType. `mksettings` needed
 no notes edits. Before is the request at the start of this round.
 
-| Request | Before | After |
-|---|---|---|
-| hunter__marksmanship | 1012.1 | 1018.08 ± 0.22 |
-| hunter__marksmanship-wolf | 985.4 | 990.24 ± 0.21 |
-| hunter__marksmanship-tallstrider | 978.4 | 983.20 ± 0.21 |
-| hunter__lone-wolf | 994.7 | 1017.47 ± 0.25 |
-| hunter__beast-mastery | 1025.2 | 1027.84 ± 0.19 |
-| hunter__beast-mastery-wolf | 979.1 | 982.12 ± 0.19 |
-| hunter__beast-mastery-tallstrider | 965.9 | 969.03 ± 0.19 |
-| hunter__survival | 946.2 | 971.51 ± 0.26 |
-| hunter__survival-wolf | 922.7 | 947.84 ± 0.26 |
-| hunter__survival-tallstrider | 913.3 | 938.31 ± 0.26 |
+| Request | Start of round | Pass 5 | Pass 6 |
+|---|---|---|---|
+| hunter__marksmanship | 1012.1 | 1018.08 | 1037.31 ± 0.23 |
+| hunter__marksmanship-wolf | 985.4 | 990.24 | 1009.53 ± 0.22 |
+| hunter__marksmanship-tallstrider | 978.4 | 983.20 | 1002.28 ± 0.22 |
+| hunter__lone-wolf | 994.7 | 1017.47 | 1024.82 ± 0.26 |
+| hunter__beast-mastery | 1025.2 | 1027.84 | 1048.91 ± 0.20 |
+| hunter__beast-mastery-wolf | 979.1 | 982.12 | 1003.00 ± 0.19 |
+| hunter__beast-mastery-tallstrider | 965.9 | 969.03 | 989.72 ± 0.19 |
+| hunter__survival | 946.2 | 971.51 | 988.40 ± 0.26 |
+| hunter__survival-wolf | 922.7 | 947.84 | 964.99 ± 0.26 |
+| hunter__survival-tallstrider | 913.3 | 938.31 | 955.58 ± 0.26 |
 
 Each matches its list's 180 s measure within noise. The befores are on the old hunter sim and the afters on 61e81e82d,
-so the change mixes gear and sim. The Lone Wolf summary now says it is level with Marksmanship (within 1 DPS).
+so the change mixes gear and sim. The Lone Wolf summary now says it is about 13 DPS behind Marksmanship with a cat.
 
 **Race rows (`race_gear.py --write`, all ten requests):**
 - The other faction's races wear the faction copy, by rule.
-- Dwarf re-spends excess hit on Marksmanship (+6.29 ± 0.02, 1001.0 -> 1007.3), Beast Mastery (+5.58 ± 0.03, 1007.8 ->
-  1013.4) and Lone Wolf (+7.31 ± 0.02, 1000.6 -> 1008.0). All three are kept.
-- Survival's Dwarf trade is +0.18 ± 0.14, so it is dropped.
+- Pass 6: Marksmanship, Beast Mastery and Lone Wolf Dwarf sit at exactly 8.00 hit, so there is no excess to trade
+  and no Dwarf bonus-stats row (Lone Wolf's was removed). Survival's Dwarf trade is -0.33 ± 0.14, so it is dropped.
+- Pass 5 had kept Dwarf trades of +6.29 (Marksmanship), +5.58 (Beast Mastery) and +7.31 (Lone Wolf).
 - `phase0_check.py` has no hunter flag but the Marksmanship neck below: no "equipment is not", nothing skipped or
   excluded on a list, copy, request or race row.
 
 ## Open
 
-- Marksmanship neck: `phase0_check.py` puts Mark of Fordring 1.26 above Pendant of Celerity in the 1000-iteration rank,
-  over the 1.0 noise. The neck re-rank's 20000-iteration test has it +0.4 (0.2), not confirmed, so Pendant stays.
+- Marksmanship neck: resolved in pass 7, which picks Mark of Fordring.
 - The wolf and tallstrider metas' pet-cost caveats still give the figures from before the tuning ("57.4 … 1074.3
   against 1131.8"), and so do Marksmanship's and Survival's ("995.7 against 1028.9"). Updating them needs a run without
   the pet.
-- `go test ./tools/rotopt` fails `TestEffectsFilesMatchGearSets` for fury_dw (the warrior's file, not changed here).
+- `go test ./tools/rotopt` fails `TestEffectsFilesMatchGearSets` for the ret paladin and balance druid files (other classes' files, not changed here); no hunter file fails.
