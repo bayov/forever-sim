@@ -38,7 +38,7 @@ swaps, 20000-iteration confirms, set search and enchants. Branch `claude/gear-re
 | Bear Balanced | 16/16 (5) | 1/1 | 542 | 28m48 | hit 7.0%, Defense 306 |
 | Bear Max survival | 16/16 (9) | 3/3 | 540 | 19m13 | hit 2.0%, Defense 321 |
 | Bear Max threat | 16/16 (3) | 0/0 | 499 | 23m52 | hit 8.5% (above 8%), Defense 306 |
-| Resto | RESTO_RECALL | | RESTO_SIZE | RESTO_TIME | RESTO_CAPS |
+| Resto | 15/15 (39) | 0/0 | 758 (N 45, built 42 s) | 9h58m (restarted once: the container was reclaimed mid-run) | no cap (healer) |
 
 Ring re-ranks took 22 to 160 s each, weapon re-ranks 108 to 128 s per bear and 268 s for Feral.
 Recall check times: Balance 32 s, Feral 96 s, bears about 100 s each, Resto 932 s. Resto's first check: 15/15 plus
@@ -61,7 +61,7 @@ List value is the list's own score (DPS for Balance and Feral, the tank score fo
 | Bear Balanced | 4058.83 -> 4048.84 |
 | Bear Max survival | 2038.66 -> 2628.11 |
 | Bear Max threat | 5658.79 -> 5290.14 |
-| Resto | RESTO_LIST |
+| Resto | 151.70 -> 146.81 (old list wore Medallion of the Dawn, a Watchers signet and Don Mauricio's Band, all now out) |
 
 The bear lists before were scored on an older sim and wore The Watchers' signets. On the current sim at 30000
 iterations, old set -> new set: Balanced 3817.8 (3.8) -> 4009.7 (3.8), Max survival 2052.5 (6.4) -> 2575.4 (6.6),
@@ -131,6 +131,24 @@ Max threat 5292.5 (2.4) -> 5263.5 (2.6) (both with the old rings on; Max threat 
 | mainhand | Hammer of Thundering Hooves (280018) | The Unstoppable Force (19323) |
 | mainhand enchant | Enchant 2H Weapon - Strength | Enchant Weapon - Recovery |
 
+### Resto
+
+ui/restoration_druid/bis/level60_phase0_druid_restoration.bis.json: list 151.7 -> 146.81
+
+| slot | old | new |
+|---|---|---|
+| neck | Medallion of the Dawn (22659) | Orb of the Darkmoon (19426) |
+| back | Cloak of the Cosmos (18389) | Drape of Recovery (272413) |
+| chest | Feralheart Vest (226776) | Feralheart Embrace (226783) |
+| wrist | Feralheart Wraps (226775) | Feralheart Bindings (226782) |
+| waist | Belt of the Archmage (18405) | Elderwild Waistcord (279252) |
+| finger | Watcher's Signet of Brilliance (275977), Don Mauricio's Band of Domination (22433) | Blessed Band of Light (272407), Rune Band of Wizardry (22339) |
+| mainhand | Hammer of Divine Might (22333) | Staff of Metanoia (22394) |
+| head enchant | Lesser Arcanum of Voracity | Arcanum of Focus |
+| back enchant | Enchant Cloak - Fire Resistance | Enchant Cloak - Minor Resistance |
+| chest enchant | Mystic Rugged Armor Kit | Thick Armor Kit |
+| mainhand enchant | Enchant Weapon - Mighty Spirit | Enchant 2H Weapon - Spellblasting |
+
 ## Requests and faction copies
 
 | request | list | request | note |
@@ -149,7 +167,7 @@ Faction copies (`RACE=Horde`):
 - Balance Horde 878.81: Mindfang 20214 for Sageclaw. Requests `races/druid__{balance,balance-wrath}.{Tauren,SkyborneWindshaper}.json`.
 - Feral Horde 1049.53: shoulder 272105, hands 272099, ring 19510. `races/druid__feral-cat.Tauren.json`.
 - Bear Balanced Horde 3882.81: Darkspear Pauldrons 272105, Raider Gloves 272099, Outrider's Leather Pants 22740.
-RESTO_COPY
+- Resto is Horde already (SkyborneWindshaper); no Alliance copy exists or was asked for.
 
 `race_gear.py --write` warned that `druid__balance.SkyborneWindshaper.json`'s rotation was simmed on the preset gear;
 not re-checked with rotopt.
@@ -162,9 +180,15 @@ not re-checked with rotopt.
   (Bear Balanced Don Julio's Band + Cutthroat's Signet, Max survival Myrmidon's Signet + Cutthroat's Signet, Max
   threat Don Julio's Band + Protector's Band, Balance Rune Band of Wizardry + Channeler's Ring; Balance 890.4 ->
   888.5). Bear Balanced's idol was re-ranked after: Enraged Idol stays (30000 iterations: 4009.7 (3.8) against
-  Idol of Brutality 4006.0 (4.0); the auditor's 17.7 was noise). RESTO_WATCHERS
-- Skipped avail (The Blackrock Slicer 13285, Don Mauricio's Band 22433): only Resto wore one (22433). RESTO_SKIP
+  Idol of Brutality 4006.0 (4.0); the auditor's 17.7 was noise). Resto wore Watcher's Signet of Brilliance: its full run came after the ruling and picks Blessed Band of Light and Rune Band of Wizardry.
+- Skipped avail (The Blackrock Slicer 13285, Don Mauricio's Band 22433): only Resto wore one (22433). Resto's full run (after the ruling, `-gear-no-pick 13285,22433`) dropped it.
 - class_of (bbac49e21): see recall above; weapon slots re-ranked, nothing changed.
+- Off-hand search bug (master 3fd14b2d0): `grep 'offhand: .* takes the place'` over every druid log hits twice, neither
+  suspect. Balance: Sageclaw (one-hander) for Ironbark Staff with Therazane's Touch into the empty off hand, both in
+  the written gear set. Resto: Staff of Metanoia for Hand of Edward the Odd empties the off hand (Obsidian Bauble out),
+  no off-hand challenger in that round; the gear set has no off hand. No re-rank needed.
+- Per-spec pins (1bd0f4c2, a4f31bca1): no druid run started on those commits and no druid list or log has Brain
+  Hacker; nothing to redo.
 - `phase0_check.py` at the end: PHASE0_CHECK
 
 ## Guide items that missed
@@ -179,7 +203,7 @@ Classified with a scratch script over `bis_guides.json` and the shortlists:
 - 237818, 237820, 237822 (ilvl 78 pants) are not in Forever's client data: guide error.
 - Grovekeeper 273884, 273892, 273893 are phase 1.
 - Added items reach the shortlists: Heart of the Primeval, Talons of Wrath (Balance), Mark of the Chosen, Feralheart
-  Armor (bears; Feralheart Armor is Max survival's chest). RESTO_GUIDE
+  Armor (bears; Feralheart Armor is Max survival's chest). Resto: Ankh of Life and Heart of the Primeval reach the shortlist; Thunderbrew's Boot Flask is Alliance only (Resto is Horde); Mystic Mushroom is an Enchanting craft that binds on pickup.
 
 ## Open
 
