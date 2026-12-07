@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_mm",
   "apl": "mm",
   "published": {
-    "dps": 1018.6,
-    "source": "verify.py on this request after the Marksmanship Phase 0 re-rank of 2026-12-06 (new list picks: head, neck, shoulder, back, hands, legs, feet, rings), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 990.2,
+    "source": "verify.py on this request after the Marksmanship Phase 0 re-rank on the new pick rules (2026-12-07; new list picks: head, legs, main hand, ranged and waist), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1018.6,
-    "stderr": 0.24,
+    "dps": 990.2,
+    "stderr": 0.21,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 1045.6 (0.3)"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 1018.0"
   },
   "summary": "Marksmanship with a wolf instead of Lone Wolf. The wolf's Furious Howl stands in for Battle Shout when no warrior shouts.",
   "keyTalents": [

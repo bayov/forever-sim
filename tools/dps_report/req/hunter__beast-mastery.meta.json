@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_bm",
   "apl": "bm",
   "published": {
-    "dps": 1025.2,
-    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 1027.8,
+    "source": "verify.py on this request after the Beast Mastery Phase 0 re-rank on the new pick rules (2026-12-07; new list picks: main hand, hands and trinkets), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 1025.2,
+    "dps": 1027.8,
     "stderr": 0.19,
     "iters": 20000,
     "ok": true,
-    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 1027.5"
   },
   "summary": "Beast Mastery with a cat, using Bestial Wrath, Frenzy, Unleashed Fury and Summon Hawk. Melee weaves between Auto Shots. The cat and the hawks do about a third of the damage.",
   "keyTalents": [
@@ -71,7 +71,7 @@
     "Intimidation is talented but not cast.",
     "Major Frenzy Potion is 17.0 DPS behind Major Mana Potion at 180s.",
     "Crit per Agility is Classic's level 60 rate (0.0189% per point), from Forever's game files.",
-    "Ranged slot is the Phase 0 list's pick, Hyper Deluxe Sniper Rifle Mk XVII (a 2.5s gun). Forever's Auto Shot and hunter shots need a bow, gun or crossbow, so the list has no thrown weapons. The old 2.5s bow against 2.6s gun comparison was for the synthetic gear.",
+    "Ranged slot is the Phase 0 list's pick, Bloodseeker (a 3.3s crossbow). Forever's Auto Shot and hunter shots need a bow, gun or crossbow, so the list has no thrown weapons. The old 2.5s bow against 2.6s gun comparison was for the synthetic gear.",
     "Pet hits scale with attack speed, as seen on a level 17 pet. A 1.0s raptor would add about 2.5 DPS (Savage Rend), but none that fast is known.",
     "Assumed: each hunter keeps up its own Hunter's Mark, and the raid's mark is off. That costs 0 to 2.9 DPS at 180s (0.0 here).",
     "No Scorpid Sting. Balance druids already keep up Insect Swarm, which gives the same 2% hit reduction. Scorpid Sting would replace Serpent Sting and cost about 85 to 100 DPS for nothing."

@@ -1,32 +1,37 @@
-# Rotations and resources: pass 98
+# Rotations and resources: pass 100
 
-- Master: 6069ef8be (last audited fec6eefac). Client 1.60.1.71309. Result: quiet (no new finding; one open finding updated).
-- Gate: tools/rotopt/* (gear-pick rework, shortlist, item pool) and sim/common/item_sets/item_sets_pve.go changed.
+- Master: 3d9be5f2b (last audited ba4bd132d). Client 1.60.1.71309. Result: quiet (no new finding).
+- Gate: tools/rotopt/phase0_content.json (one line: Highlander's Lizardhide Shoulders, Alliance, doubtful).
 
-## What changed (fec6eefac..6069ef8be)
+## What changed (ba4bd132d..3d9be5f2b, 19 commits)
 
-| Change | Commit | Rotation effect |
+| Change | Commits | Rotation effect |
 |---|---|---|
-| Bloodmail Regalia: Forever set rows (2: +10 AP, 3: bleed, 4: +5 resists, 5: 1.5% crit) | 8bc8a137d | No preset reaches it: the four Enhancement reqs wear one piece (Bloodmail Boots), no other req wears any (14611/14612/14614/14615/14616). |
-| Mage Phase 0 re-rank (gear only), new Frost Horde race reqs (Orc/Troll/Undead) | 5b615e81b, 3289048df, 6df98de01 | Embedded rotations byte-identical to fec6eefac. Shared run vs published: Arcane +20.0, Frostfire +13.1, Fire +11.3, Frost +6.4. Trinkets: Frost now 10455 + Weakness Analyzer (272438), both on autocast; Frostfire 13968 + 272438 with a stale 10455 line (added to rotations-20261205-1). Fire, Frost, Frostfire still wear Robe of the Archmage. |
-| Enhancement Phase 0 BiS (set combo, rings) | 68e86a240, 7b1165f5b | Gear only, rotations identical. vs published +15.1 to +18.0. |
-| rotopt tooling, item pool, standards 42/pool rulings, briefs | many | None for rotations. |
+| Rogue Phase 0 re-ranks (all six builds), Alliance race copies | cec2e2d47..d3f25134a | Equipment only: rotations byte-identical in every base req; new race reqs carry their base build's rotation. |
+| phase0_content.json: one new item row | 989fa352a | None. |
+| Speedy Racer Goggles | 3d9be5f2b | Gear data only. |
 
-- `apl_logic_diff.py fec6eefac 6069ef8be`: 0 APL files touched. The only non-test sim `.go` change is the
-  Bloodmail set, which the presets don't reach. Baseline kept (baseline_d7ac19d_3000it_seed424242.tsv).
-- No A/B runs needed: no rotation or reachable mechanic changed.
+- `apl_logic_diff.py ba4bd132d origin/master`: 0 APL files. No non-test sim `.go` changed. Standards and ledger unchanged.
 
-## Open findings
+## Trinket check (Phase 0 trinkets open item, rogue)
 
-- rotations-20261206-1 (Shadowmeld lines in six reqs): those reqs untouched; open.
-- rotations-20261205-1 (stale 10455 lines): open; mage__frostfire added.
-- rotations-20261204-1 (Robe of the Archmage press rule): mages still wear 14152; open.
+New trinkets: Heart of Wyrmthalak (22321, proc) in all six; Chained Essence of Eranikus (10455, on-use, 10 min) in Mutilate and Subtlety.
 
-## Open items for the next pass
+| Build | Worn | APL trinket lines | Shared run (20k) |
+|---|---|---|---|
+| mutilate, subtlety | 22321, 10455 | 21180, 13965 (neither worn) | 10455 fires once per fight by autocast (20000 casts / 20000 it) |
+| combat-daggers | 13965, 22321 | 21180, 10455 | 13965 fires once per fight |
+| combat-swords | 22321, 19289 | 21180, 10455 | no on-use worn; lines inert |
+| seal-fate-daggers/swords | 22321, 13965 | 21180, 13965 | 13965 fires |
 
-- `tools/audit/rotations/req_apl_drift.py`, named in pass 97's report, is not in the repo (never committed).
-  This pass checked drift by hand for the seven changed reqs only (rotations unchanged). Recreate the helper.
+The on-use trinket fires at the pull in every build, explicit or autocast, so no DPS is lost. The lines naming
+unworn items are inert (each carries the "without the trinket ignore the warning" note). Rogue APLs hold no cooldown
+for the trinket, so nothing needs re-timing.
 
 ## Optional
 
-None this pass.
+- Cosmetic: Mutilate and Subtlety could name 10455 in their on-use line instead of 13965. Same timing (pull), so 0 DPS; not measured.
+
+## Open items
+
+Unchanged from pass 99 (see passes/rotations.md). The Phase 0 trinket item is done for rogue on these gear sets.

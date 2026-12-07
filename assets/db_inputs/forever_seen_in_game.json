@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71139", "fetched": "2026-12-01T22:56Z", "source": "BayovCore in game (forever)", "tool": "bayovui/build/seen_items.py"},
+"meta": {"build": "1.60.1.71309", "fetched": "2026-12-06T21:05Z", "source": "BayovCore in game (forever)", "tool": "bayovui/build/seen_items.py"},
 "items": {
 "154": {"name": "Primitive Mantle", "ilvl": 1, "quality": 1, "stats": {}, "inventoryType": 4, "classID": 4, "subclassID": 0, "seen": "2026-10-18", "by": "Bayov"},
 "647": {"name": "Destiny", "ilvl": 57, "requiredLevel": 52, "quality": 4, "stats": {"Strength": 10}, "weaponDamageMin": 155, "weaponDamageMax": 233, "weaponSpeed": 3.6, "inventoryType": 17, "classID": 2, "subclassID": 8, "seen": "2026-11-24", "by": "Bayov"},
@@ -90,6 +90,7 @@
 "9627": {"name": "Explorer's League Lodestar", "ilvl": 42, "quality": 2, "stats": {"Stamina": 7, "SpellPower": 5, "HealingPower": 9}, "inventoryType": 23, "classID": 4, "subclassID": 0, "seen": "2026-11-24", "by": "Bayov"},
 "9641": {"name": "Lifeblood Amulet", "ilvl": 50, "requiredLevel": 45, "quality": 3, "stats": {"Stamina": 14}, "inventoryType": 2, "classID": 4, "subclassID": 0, "seen": "2026-11-24", "by": "Bayov"},
 "9646": {"name": "Gnomish Water Sinking Device", "ilvl": 49, "quality": 2, "stats": {"Agility": -5, "Stamina": 16, "Armor": 324}, "inventoryType": 8, "classID": 4, "subclassID": 4, "seen": "2026-11-24", "by": "Bayov"},
+"9653": {"name": "Speedy Racer Goggles", "ilvl": 50, "quality": 2, "stats": {"Agility": 14, "Intellect": 14, "Armor": 53}, "inventoryType": 1, "classID": 4, "subclassID": 1, "seen": "2026-12-06", "by": "Bayov Oom"},
 "9770": {"name": "Greenweave Cloak", "ilvl": 20, "requiredLevel": 15, "quality": 2, "stats": {"Armor": 17}, "inventoryType": 16, "classID": 4, "subclassID": 1, "seen": "2026-11-24", "by": "Bayov"},
 "9801": {"name": "Superior Belt", "ilvl": 25, "requiredLevel": 20, "quality": 2, "stats": {"Armor": 48}, "inventoryType": 6, "classID": 4, "subclassID": 2, "seen": "2026-11-24", "by": "Bayov"},
 "9806": {"name": "Superior Gloves", "ilvl": 27, "requiredLevel": 22, "quality": 2, "stats": {"Armor": 55}, "inventoryType": 10, "classID": 4, "subclassID": 2, "seen": "2026-11-24", "by": "Bayov"},

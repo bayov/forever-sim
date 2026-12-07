@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T13:04:00Z",
- "pass": 45,
- "result": "findings",
- "baseline": "6069ef8be",
- "note": "Pass 45, master 6069ef8be: findings; the Frost mage filler's Phase 0 re-rank (3289048df) cuts every raid healer 0.11-0.13 (Holy 1.703, druid 1.605, shaman 1.586, paladin 1.570, order unchanged), tank row identical; page stale (healer_fairness-20261206-1); bench_6069ef8.tsv.",
+ "last_pass_at": "2026-12-06T19:01:40Z",
+ "pass": 46,
+ "result": "quiet",
+ "baseline": "ba4bd132d",
+ "note": "Pass 46, master ba4bd132d: quiet; Dec 7 hotfix rows (Holy Shock heal exact base points, Oath of Light exact per-level) move only the tank paladin's 6 cells by -0.003..+0.005 (mean 1.298 -> 1.299, now tied with the shaman 1.300); the other 57 cells identical; -20261206-1 still open (page raid row stale); bench_ba4bd13.tsv.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-06T06:54:27Z"
+ "checked_at": "2026-12-07T00:57:11Z"
 }

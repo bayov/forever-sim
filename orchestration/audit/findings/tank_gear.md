@@ -2,6 +2,22 @@
 
 ## Open
 
+### tank_gear-20261206-3: Warden Balanced, Max threat and Max survival wear Outrider's Chain Leggings (skipped for now by the user), Max threat also Black Dragonscale Helm
+- severity: medium (three Warden lists carry picks the user skipped; swap effect not measured, estimate only)
+- affects: Warden Balanced, Max threat, Max survival (legs 22673), Warden Max threat (head 252605); gear sets and requests
+- found: 2026-12-06, master ba4bd132d
+- evidence: `python3 tools/audit/gear/phase0_check.py | grep shaman_warden` prints "Outrider's Chain Leggings (22673) is skipped for now by the user (ranked, never picked)" for all three and the same for 252605 on Max threat; tools/rotopt/phase0_content.json:1111 and :1325 carry avail "skipped" (user, 2026-12-06). The sets (ui/warden_shaman/gear_sets/level60_phase0_shaman_warden_*.gear.json) and the requests wear them (checked by script).
+- proposed fix: re-rank legs (and Max threat's head) with the skipped items out, then regenerate lists, sets, requests and Alliance copies.
+- needs: worker fix
+
+### tank_gear-20261206-4: Warden Balanced and Max threat wear Horde-only items but have no Alliance set, so Alliance races sim in them
+- severity: medium (the Warden race table for Alliance races; effect not measured)
+- affects: Warden Balanced (Defiler's Chain Pauldrons 20158 Horde, Outrider's Chain Leggings 22673) and Max threat (22673); ui/warden_shaman/gear_sets has `_alliance` only for Max survival
+- found: 2026-12-06, master ba4bd132d
+- evidence: tools/dps_report/bench_races.py docstring: without the `_alliance` file the race wears the request's own gear. Max survival's Alliance copy swaps 20158 -> 20055, 22673 -> 22748 (Sentinel's), 20154 -> 20050, 17909 -> 17904, 19587 -> 11765, so the same swaps apply to the other two. 22673 has no faction tag in phase0_content.json (Warsong Outriders is Horde; Max survival's copy treats it so); 19587 (Forest Stalker's, Max survival's Alliance copy replaces it) likewise untagged, unsure of its faction.
+- proposed fix: add `_alliance` sets for Balanced and Max threat (once the skipped-item finding is fixed); tag 22673/22676 Horde in phase0_content.json.
+- needs: worker fix
+
 ### tank_gear-20261206-2: Every tank list and set wears the Watchers' Tracker's and Watcher's Signets, which the pool now excludes (user, 2026-12-06: no Watchers rings yet)
 - severity: medium (two ring slots on all 13 tank lists; swap effect not measured, estimate only)
 - affects: all tank presets: bear (balanced, balanced_horde, max threat, max survival), paladin (4 incl. Alliance copy), Warden (4 incl. Alliance copy), warrior (3 + Alliance copy), their gear sets and tankbench requests

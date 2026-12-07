@@ -15,15 +15,15 @@
   "gearSet": "level60_phase0_hunter_sv",
   "apl": "sv",
   "published": {
-    "dps": 946.2,
-    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 971.5,
+    "source": "verify.py on this request after the Survival Phase 0 re-rank on the new pick rules (2026-12-07; new list picks: head, legs, main hand and off hand), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 946.2,
-    "stderr": 0.25,
+    "dps": 971.5,
+    "stderr": 0.26,
     "iters": 20000,
     "ok": true,
-    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-07, after the Phase 0 re-rank; the re-rank's own 180 s measure of the list set was 971.3"
   },
   "summary": "Melee Survival with a cat, built around Expose Prey into Mongoose Bite. The pet does about 17% of the damage.",
   "keyTalents": [

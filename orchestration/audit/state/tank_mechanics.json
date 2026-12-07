@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "fec6eefac00493f09ba3414514b00f452a1ba564"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T00:50:00Z",
- "pass": 47,
- "result": "quiet",
+ "last_pass_at": "2026-12-06T19:10:00Z",
+ "pass": 48,
+ "result": "findings",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T06:54:27Z",
+ "checked_at": "2026-12-07T00:57:11Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -32,5 +32,5 @@
    ]
   }
  },
- "note": "Pass 47: quiet. Balanced paladin now Seal of Fury (rows verified pass 4/45), bear Max threat drops the dead Lacerate keep-up line (rotation only), Shadowmeld no longer stealth (cat Ravage, Nov 10 hotfix tier 1; no tank reach). No new client or blue posts."
+ "note": "Pass 48: Dec 7 Fury/Holy Shield exact rows (push 114696) verified tier 1; Maelstrom Weapon item-proc exclusion has no Warden reach; new low finding: TestForeverWardenTank fails after the Warden Balanced re-rank gear (block/parry 4.8% < test's 5%)."
 }

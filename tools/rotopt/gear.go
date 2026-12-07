@@ -66,6 +66,35 @@ func markNoPick(pool [][]gearOption, ids []int32) {
 	}
 }
 
+// pinGear keeps each pinned item on the slot it fits. We mark every other option of that slot
+// noPick, so the list still ranks them with their real loss, and we put the pinned item on the
+// starting set in place of what the slot held, with its enchant.
+//
+// The user pins a pick when they settle on it (Brain Hacker, Five Thunders 7 on 2026-12-06), so a
+// rerun ranks the other slots around it.
+func pinGear(pool [][]gearOption, equipment *proto.EquipmentSpec, pins []int32) {
+	if len(pins) == 0 {
+		return
+	}
+	for slot, options := range pool {
+		i := slices.IndexFunc(options, func(o gearOption) bool { return slices.Contains(pins, o.spec.Id) })
+		if i < 0 {
+			continue
+		}
+		for j := range options {
+			if !slices.Contains(pins, options[j].spec.Id) {
+				options[j].noPick = true
+			}
+		}
+		if equipment == nil || slot >= len(equipment.Items) {
+			continue
+		}
+		if worn := equipment.Items[slot]; worn != nil && !slices.Contains(pins, worn.Id) {
+			worn.Id, worn.RandomSuffix = options[i].spec.Id, options[i].spec.RandomSuffix
+		}
+	}
+}
+
 // pickable is the options the search may pick: all but the noPick ones.
 func pickable(options []gearOption) []gearOption {
 	return slices.DeleteFunc(slices.Clone(options), func(o gearOption) bool { return o.noPick })
@@ -800,14 +829,19 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 }
 
 // craftedProfession is the profession that makes the item, or ProfessionUnknown when no
-// profession does.
+// profession does or the item has another source as well (a drop, vendor or quest), since then
+// a build without the profession still gets it: Totem of Thunder is an Enchanting craft and a
+// Stranglethorn drop (2026-12-06).
 func craftedProfession(item *proto.UIItem) proto.Profession {
+	p := proto.Profession_ProfessionUnknown
 	for _, source := range item.Sources {
-		if crafted := source.GetCrafted(); crafted != nil {
-			return crafted.Profession
+		crafted := source.GetCrafted()
+		if crafted == nil {
+			return proto.Profession_ProfessionUnknown
 		}
+		p = crafted.Profession
 	}
-	return proto.Profession_ProfessionUnknown
+	return p
 }
 
 // The weapon setups -gear-weapons can hold the search to, from tools/rotopt/phase0_specs.json:
