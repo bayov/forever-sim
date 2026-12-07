@@ -63,7 +63,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 4.81467
+  weights: 10.31859
   weights: 9.76741
   weights: 0
   weights: 0
@@ -219,9 +219,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 1024.455
-  tps: 824.5844
-  hps: 1.819
+  dps: 1021.68417
+  tps: 822.08726
+  hps: 1.68483
  }
 }
 dps_results: {
