@@ -9489,6 +9489,17 @@
       "6605c2765",
       "f7eeb0b05"
      ]
+    },
+    {
+     "title": "Hunter gear lists re-ranked: Marksmanship, Beast Mastery and Lone Wolf",
+     "kind": "gear",
+     "classes": [
+      "Hunter"
+     ],
+     "commits": [
+      "dc5da2403",
+      "ee7eb8e54"
+     ]
     }
    ],
    "internal": [
@@ -9719,6 +9730,34 @@
     {
      "commit": "5cfe68e0b",
      "why": "Report note text only"
+    },
+    {
+     "commit": "865d537d4",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "d171a1cca",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "2f7f905f8",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "86100bc47",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "b2b45951d",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "5b8a8fdcd",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "1895bde5d",
+     "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
     }
    ]
   }

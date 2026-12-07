@@ -227,11 +227,11 @@
 			}
 		},
 		"hunter__lone-wolf": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:14.568Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.240Z",
 			"iterations": 20000,
-			"by": "probe",
-			"simCommit": "ca028abe50ef02fdf6a4bb96280dfe6cb6173011",
+			"by": "sim",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -255,21 +255,21 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__lone-wolf.json": "1de450672681ac99f9375ff21173516ee2a7a0cd71f7b45c3b0b3c6f33781096",
+				"tools/dps_report/req/hunter__lone-wolf.json": "7a03280037500a851f6ebae8139d6c568e758a06976b16874203a82998cfcbab",
 				"tools/dps_report/req/hunter__lone-wolf.meta.json (sim fields)": "f9bd498a5c2d5a1d265481683ce9d31176f4fd68cf1a86810ccc136429b1f510",
-				"tools/dps_report/req/races/hunter__lone-wolf.Orc.json": "ce6da1477b579e82355ebdb59c21956d3f748f7d",
-				"tools/dps_report/req/races/hunter__lone-wolf.SkyborneWindshaper.json": "cb1419c26e970664997ceeeed8094c5226e89a15",
-				"tools/dps_report/req/races/hunter__lone-wolf.Tauren.json": "a11e7afe0709b8debfa533496cdebe3069b257e9",
-				"tools/dps_report/req/races/hunter__lone-wolf.Troll.json": "7f64c10f59a9854de0b3e6b069ff8e9df2939ec1",
-				"assets/database (the entries it wears)": "0a2b91a5b444b3f1e33e1383e4422ea3f2d87a449352ba7ad6745bb476e78af6"
+				"tools/dps_report/req/races/hunter__lone-wolf.Orc.json": "c0dbd91b5e8c0df84de0c159bf753912fbc8f795",
+				"tools/dps_report/req/races/hunter__lone-wolf.SkyborneWindshaper.json": "057c3834628362e9acbd89048742fda7ee1366b7",
+				"tools/dps_report/req/races/hunter__lone-wolf.Tauren.json": "8829c4352d9c539239d482fb8f1ef29fe7952dca",
+				"tools/dps_report/req/races/hunter__lone-wolf.Troll.json": "684f6509b48d4aa7712682161987256d8e82b8fc",
+				"assets/database (the entries it wears)": "43269308c2329be5ba494cff9dd189448bc6dc253e56a4676de393750d3801f4"
 			}
 		},
 		"hunter__marksmanship": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:14.593Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.272Z",
 			"iterations": 20000,
-			"by": "probe",
-			"simCommit": "ca028abe50ef02fdf6a4bb96280dfe6cb6173011",
+			"by": "sim",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -293,21 +293,21 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__marksmanship.json": "57753096a0c325714f46ef0891c494bb38025477537be1338bdf4051fa97d6b2",
+				"tools/dps_report/req/hunter__marksmanship.json": "e0a4de52ea02891b68084e98cd3aefbc1669af48b73b8c8591b96f1456821fa3",
 				"tools/dps_report/req/hunter__marksmanship.meta.json (sim fields)": "83ee757a2a87330563eddefe92ebbb41f552f3b2e3a060bc81d555155da3806f",
-				"tools/dps_report/req/races/hunter__marksmanship.Dwarf.json": "b6fdad04a73d44d335c552ac61ba01d49001dd03",
-				"tools/dps_report/req/races/hunter__marksmanship.Human.json": "075b3bc2b5cb59dcb22db17ff4a52d9f5f2b8207",
-				"tools/dps_report/req/races/hunter__marksmanship.NightElf.json": "7242bb4965ae1487da682bf2df731500947c30ef",
-				"tools/dps_report/req/races/hunter__marksmanship.SkyborneHighOrder.json": "978373b690b88b0e6b6cc1f8644eb47070c186fe",
-				"assets/database (the entries it wears)": "3a64b30353521a734b8bc9aa8cfa97fc254d5074731b4b77dec8ce06a99d139d"
+				"tools/dps_report/req/races/hunter__marksmanship.Dwarf.json": "89d6ea523c8d7844c0d8804bec7e602cc0efa4c2",
+				"tools/dps_report/req/races/hunter__marksmanship.Human.json": "f3740ce4dfe0b2a6ac4b273599975b1a2b7e9289",
+				"tools/dps_report/req/races/hunter__marksmanship.NightElf.json": "532f9fdf03bfda717908dc6a11a7c496d16bd8ef",
+				"tools/dps_report/req/races/hunter__marksmanship.SkyborneHighOrder.json": "d765596e9d5773c27700cbc5b4893c69689b1179",
+				"assets/database (the entries it wears)": "925800f1185b53a6f01cb15bd9804076a644ffa42dea231e0fd20821071e07cc"
 			}
 		},
 		"hunter__beast-mastery": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:14.527Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.004Z",
 			"iterations": 20000,
-			"by": "probe",
-			"simCommit": "ca028abe50ef02fdf6a4bb96280dfe6cb6173011",
+			"by": "sim",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -331,13 +331,13 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__beast-mastery.json": "330a7fda5a0745d9d5abd922d6d96b77d9890c1a88d3be6cdfd555f4ad9ee158",
+				"tools/dps_report/req/hunter__beast-mastery.json": "df14498b09fc3aa0500797490080cd74de59170cbf963fc70801784fdd118784",
 				"tools/dps_report/req/hunter__beast-mastery.meta.json (sim fields)": "5a0700fe1c49faa670c30a959b4d08cd3259cc5c0ffebc2ad18d01e1a69b3c59",
-				"tools/dps_report/req/races/hunter__beast-mastery.Dwarf.json": "473c53887d13ee1aaab2a03f0e5e8c2ab658580e",
-				"tools/dps_report/req/races/hunter__beast-mastery.Human.json": "5bf0014fd0d10fc2d7c8b42f0d24d70c02b301b3",
-				"tools/dps_report/req/races/hunter__beast-mastery.NightElf.json": "5330fecd9d9aa24da62dcb609d976387110513e8",
-				"tools/dps_report/req/races/hunter__beast-mastery.SkyborneHighOrder.json": "347af442cebfd7fc1ab99198206dd7d1eb410e5e",
-				"assets/database (the entries it wears)": "c54fc658b06dd20e562fa64c9623665a4942510b622133f4406a2d766bbd5e8a"
+				"tools/dps_report/req/races/hunter__beast-mastery.Dwarf.json": "5589588a45914055b35048a764ebcff3207ef976",
+				"tools/dps_report/req/races/hunter__beast-mastery.Human.json": "b63da2414f5ed61cb46ab1f0391e7355b348f2b9",
+				"tools/dps_report/req/races/hunter__beast-mastery.NightElf.json": "f7dc50f104f2481efa5fdd66b6077628e3e6d208",
+				"tools/dps_report/req/races/hunter__beast-mastery.SkyborneHighOrder.json": "3732d0ed179ad44601241fbe6cb8b8335de0e6ff",
+				"assets/database (the entries it wears)": "42d417d8ad58f7eaf03cfba276da8eee0cb1c56dcbf44c2b9dba82ee13652ac4"
 			}
 		},
 		"hunter__survival": {
@@ -2261,11 +2261,11 @@
 			}
 		},
 		"hunter__beast-mastery-tallstrider": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:13.605Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.301Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -2289,22 +2289,22 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__beast-mastery-tallstrider.json": "243b7b99d102a98244a88bcc559a3d405b21dd7d9c478e39173b2ceb2745394c",
+				"tools/dps_report/req/hunter__beast-mastery-tallstrider.json": "ab9ac36aed8e5e6970f62433ff18b41fc5d503d375f06502213e709ae05fba58",
 				"tools/dps_report/req/hunter__beast-mastery-tallstrider.meta.json (sim fields)": "4963176e4242564f217198f2fe6b6c763e26467732ed7e52b23345a19110f1c1",
-				"tools/dps_report/req/hunter__beast-mastery.json": "330a7fda5a0745d9d5abd922d6d96b77d9890c1a88d3be6cdfd555f4ad9ee158",
-				"tools/dps_report/req/races/hunter__beast-mastery.Dwarf.json": "473c53887d13ee1aaab2a03f0e5e8c2ab658580e",
-				"tools/dps_report/req/races/hunter__beast-mastery.Human.json": "5bf0014fd0d10fc2d7c8b42f0d24d70c02b301b3",
-				"tools/dps_report/req/races/hunter__beast-mastery.NightElf.json": "5330fecd9d9aa24da62dcb609d976387110513e8",
-				"tools/dps_report/req/races/hunter__beast-mastery.SkyborneHighOrder.json": "347af442cebfd7fc1ab99198206dd7d1eb410e5e",
-				"assets/database (the entries it wears)": "c54fc658b06dd20e562fa64c9623665a4942510b622133f4406a2d766bbd5e8a"
+				"tools/dps_report/req/hunter__beast-mastery.json": "df14498b09fc3aa0500797490080cd74de59170cbf963fc70801784fdd118784",
+				"tools/dps_report/req/races/hunter__beast-mastery.Dwarf.json": "5589588a45914055b35048a764ebcff3207ef976",
+				"tools/dps_report/req/races/hunter__beast-mastery.Human.json": "b63da2414f5ed61cb46ab1f0391e7355b348f2b9",
+				"tools/dps_report/req/races/hunter__beast-mastery.NightElf.json": "f7dc50f104f2481efa5fdd66b6077628e3e6d208",
+				"tools/dps_report/req/races/hunter__beast-mastery.SkyborneHighOrder.json": "3732d0ed179ad44601241fbe6cb8b8335de0e6ff",
+				"assets/database (the entries it wears)": "42d417d8ad58f7eaf03cfba276da8eee0cb1c56dcbf44c2b9dba82ee13652ac4"
 			}
 		},
 		"hunter__beast-mastery-wolf": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:14.556Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.316Z",
 			"iterations": 20000,
-			"by": "probe",
-			"simCommit": "ca028abe50ef02fdf6a4bb96280dfe6cb6173011",
+			"by": "sim",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -2328,22 +2328,22 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__beast-mastery-wolf.json": "6722e1089c3a04dc70b6b1aa45b877bdc926af92f074a6045fbcca8f192c9639",
+				"tools/dps_report/req/hunter__beast-mastery-wolf.json": "b240a73031e7625c6e15fc8ae8d65f322364f524c6be9a4a3197921e439167c5",
 				"tools/dps_report/req/hunter__beast-mastery-wolf.meta.json (sim fields)": "3eb09f553b0bae399eeeabe0f05b6725e56bf0fa25e9272ae38acdc7d1c45fc3",
-				"tools/dps_report/req/hunter__beast-mastery.json": "330a7fda5a0745d9d5abd922d6d96b77d9890c1a88d3be6cdfd555f4ad9ee158",
-				"tools/dps_report/req/races/hunter__beast-mastery.Dwarf.json": "473c53887d13ee1aaab2a03f0e5e8c2ab658580e",
-				"tools/dps_report/req/races/hunter__beast-mastery.Human.json": "5bf0014fd0d10fc2d7c8b42f0d24d70c02b301b3",
-				"tools/dps_report/req/races/hunter__beast-mastery.NightElf.json": "5330fecd9d9aa24da62dcb609d976387110513e8",
-				"tools/dps_report/req/races/hunter__beast-mastery.SkyborneHighOrder.json": "347af442cebfd7fc1ab99198206dd7d1eb410e5e",
-				"assets/database (the entries it wears)": "c54fc658b06dd20e562fa64c9623665a4942510b622133f4406a2d766bbd5e8a"
+				"tools/dps_report/req/hunter__beast-mastery.json": "df14498b09fc3aa0500797490080cd74de59170cbf963fc70801784fdd118784",
+				"tools/dps_report/req/races/hunter__beast-mastery.Dwarf.json": "5589588a45914055b35048a764ebcff3207ef976",
+				"tools/dps_report/req/races/hunter__beast-mastery.Human.json": "b63da2414f5ed61cb46ab1f0391e7355b348f2b9",
+				"tools/dps_report/req/races/hunter__beast-mastery.NightElf.json": "f7dc50f104f2481efa5fdd66b6077628e3e6d208",
+				"tools/dps_report/req/races/hunter__beast-mastery.SkyborneHighOrder.json": "3732d0ed179ad44601241fbe6cb8b8335de0e6ff",
+				"assets/database (the entries it wears)": "42d417d8ad58f7eaf03cfba276da8eee0cb1c56dcbf44c2b9dba82ee13652ac4"
 			}
 		},
 		"hunter__marksmanship-tallstrider": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:14.617Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.329Z",
 			"iterations": 20000,
-			"by": "probe",
-			"simCommit": "ca028abe50ef02fdf6a4bb96280dfe6cb6173011",
+			"by": "sim",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -2367,22 +2367,22 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__marksmanship-tallstrider.json": "4803c73c5d5f00f957439bf346747068968c9a98cc56388b64a2ad26731139f3",
+				"tools/dps_report/req/hunter__marksmanship-tallstrider.json": "38e699cdc716bdc39c780292ea6208e0a2a556532182834f39cf2a97860de8d5",
 				"tools/dps_report/req/hunter__marksmanship-tallstrider.meta.json (sim fields)": "e7bada9d62fadc0bb854642513c19056c609ca14aa3703b4d40625040a3e158c",
-				"tools/dps_report/req/hunter__marksmanship.json": "57753096a0c325714f46ef0891c494bb38025477537be1338bdf4051fa97d6b2",
-				"tools/dps_report/req/races/hunter__marksmanship.Dwarf.json": "b6fdad04a73d44d335c552ac61ba01d49001dd03",
-				"tools/dps_report/req/races/hunter__marksmanship.Human.json": "075b3bc2b5cb59dcb22db17ff4a52d9f5f2b8207",
-				"tools/dps_report/req/races/hunter__marksmanship.NightElf.json": "7242bb4965ae1487da682bf2df731500947c30ef",
-				"tools/dps_report/req/races/hunter__marksmanship.SkyborneHighOrder.json": "978373b690b88b0e6b6cc1f8644eb47070c186fe",
-				"assets/database (the entries it wears)": "3a64b30353521a734b8bc9aa8cfa97fc254d5074731b4b77dec8ce06a99d139d"
+				"tools/dps_report/req/hunter__marksmanship.json": "e0a4de52ea02891b68084e98cd3aefbc1669af48b73b8c8591b96f1456821fa3",
+				"tools/dps_report/req/races/hunter__marksmanship.Dwarf.json": "89d6ea523c8d7844c0d8804bec7e602cc0efa4c2",
+				"tools/dps_report/req/races/hunter__marksmanship.Human.json": "f3740ce4dfe0b2a6ac4b273599975b1a2b7e9289",
+				"tools/dps_report/req/races/hunter__marksmanship.NightElf.json": "532f9fdf03bfda717908dc6a11a7c496d16bd8ef",
+				"tools/dps_report/req/races/hunter__marksmanship.SkyborneHighOrder.json": "d765596e9d5773c27700cbc5b4893c69689b1179",
+				"assets/database (the entries it wears)": "925800f1185b53a6f01cb15bd9804076a644ffa42dea231e0fd20821071e07cc"
 			}
 		},
 		"hunter__marksmanship-wolf": {
-			"commit": "d52021b17d61145d82b9c7e2f805a362ebec140f",
-			"recordedAt": "2026-12-07T18:45:14.628Z",
+			"commit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
+			"recordedAt": "2026-12-07T18:59:05.342Z",
 			"iterations": 20000,
-			"by": "probe",
-			"simCommit": "ca028abe50ef02fdf6a4bb96280dfe6cb6173011",
+			"by": "sim",
+			"simCommit": "043711ba83f6ec6403c192d6a052a03e66f2f2b5",
 			"format": 3,
 			"inputs": {
 				"sim/core": "7ce2dce52577b49a46b5be71444d8d4dc20ee74019f6a55435ceb4a8a25f7c7d",
@@ -2406,14 +2406,14 @@
 				"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 				"sim/hunter": "9161287d6b72f6ab04f556effb9c0e27ccfbe081c623fa21388765edd691696b",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__marksmanship-wolf.json": "db10ade4dd2acd4b53fccf71d1f520dc2ac6c643329bee5247952e8d9eb4f0d3",
+				"tools/dps_report/req/hunter__marksmanship-wolf.json": "207b13c48498566b24950e7f426f6743a38a3b7f8dc119bd9eb8d9cd3b47705b",
 				"tools/dps_report/req/hunter__marksmanship-wolf.meta.json (sim fields)": "703064d3b28af71d0532cec5ad797f3df26e9008c085e26f85609e004e708217",
-				"tools/dps_report/req/hunter__marksmanship.json": "57753096a0c325714f46ef0891c494bb38025477537be1338bdf4051fa97d6b2",
-				"tools/dps_report/req/races/hunter__marksmanship.Dwarf.json": "b6fdad04a73d44d335c552ac61ba01d49001dd03",
-				"tools/dps_report/req/races/hunter__marksmanship.Human.json": "075b3bc2b5cb59dcb22db17ff4a52d9f5f2b8207",
-				"tools/dps_report/req/races/hunter__marksmanship.NightElf.json": "7242bb4965ae1487da682bf2df731500947c30ef",
-				"tools/dps_report/req/races/hunter__marksmanship.SkyborneHighOrder.json": "978373b690b88b0e6b6cc1f8644eb47070c186fe",
-				"assets/database (the entries it wears)": "3a64b30353521a734b8bc9aa8cfa97fc254d5074731b4b77dec8ce06a99d139d"
+				"tools/dps_report/req/hunter__marksmanship.json": "e0a4de52ea02891b68084e98cd3aefbc1669af48b73b8c8591b96f1456821fa3",
+				"tools/dps_report/req/races/hunter__marksmanship.Dwarf.json": "89d6ea523c8d7844c0d8804bec7e602cc0efa4c2",
+				"tools/dps_report/req/races/hunter__marksmanship.Human.json": "f3740ce4dfe0b2a6ac4b273599975b1a2b7e9289",
+				"tools/dps_report/req/races/hunter__marksmanship.NightElf.json": "532f9fdf03bfda717908dc6a11a7c496d16bd8ef",
+				"tools/dps_report/req/races/hunter__marksmanship.SkyborneHighOrder.json": "d765596e9d5773c27700cbc5b4893c69689b1179",
+				"assets/database (the entries it wears)": "925800f1185b53a6f01cb15bd9804076a644ffa42dea231e0fd20821071e07cc"
 			}
 		},
 		"hunter__survival-tallstrider": {
