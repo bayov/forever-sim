@@ -271,3 +271,30 @@ func TestForeverWindfuryTotemSwingAsWhite(t *testing.T) {
 		t.Errorf("Unbridled Wrath came on %.3f of Windfury Totem swings, want %.2f", got, chance)
 	}
 }
+
+// TestForeverWindfuryTotemSwingNeverGlances checks the user's logs (Nov 14 to Dec 1, settled
+// 2026-12-07): Windfury Totem's strike is a main-hand special and never glances, where the same
+// players' white swings glanced 39% of the time on level 63 mobs.
+func TestForeverWindfuryTotemSwingNeverGlances(t *testing.T) {
+	totem := core.ActionID{SpellID: core.WindfuryBuffSpellId[3]}
+	sim, war := newForeverWarriorArmed(t, "", 991014, 991015)
+	war.AutoAttacks.CancelAutoSwing(sim)
+	auto := war.AutoAttacks.MHAuto()
+	glances := func() int {
+		n := 0
+		for i := 0; i < 2000; i++ {
+			if auto.CalcDamage(sim, war.CurrentTarget, 100, auto.OutcomeMeleeWhite).Outcome.Matches(core.OutcomeGlance) {
+				n++
+			}
+		}
+		return n
+	}
+	if white := glances(); white < 600 {
+		t.Fatalf("white swings glanced %d of 2000 times, want about 40%%", white)
+	}
+	restore := war.AutoAttacks.SetExtraAttackSourceForTest(totem)
+	defer restore()
+	if got := glances(); got != 0 {
+		t.Errorf("Windfury Totem's strike glanced %d of 2000 times, want none", got)
+	}
+}
