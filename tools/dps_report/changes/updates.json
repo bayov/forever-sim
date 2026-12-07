@@ -9465,16 +9465,9 @@
      ]
     },
     {
-     "title": "Priest gear lists re-ranked: Discipline, Holy, Shadow and Smite",
+     "title": "Every gear list re-ranked on a new pick process: each class and spec now picks from all Phase 0 gear, enchants and consumables, with no cost or grind limit",
      "kind": "gear",
-     "classes": [
-      "Priest"
-     ],
-     "builds": [
-      "priest__shadow",
-      "priest__shadow-holy",
-      "priest__smite"
-     ],
+     "note": "Every DPS, tank and healer list was searched again slot by slot against the full Phase 0 item pool. Items that were left out only for one player's own character are now open to every build; the Enhancement Shaman character list keeps its own picks, and the report's Enhancement builds use the open list.",
      "commits": [
       "1235c99bb",
       "c4553db8e",
@@ -9487,18 +9480,57 @@
       "66a96e441",
       "f67f8b0c9",
       "6605c2765",
-      "f7eeb0b05"
+      "f7eeb0b05",
+      "dc5da2403",
+      "ee7eb8e54",
+      "5db49264f",
+      "432aad6d2",
+      "e371e6c9a",
+      "69abf5b5e",
+      "15b2f29ff"
      ]
     },
     {
-     "title": "Hunter gear lists re-ranked: Marksmanship, Beast Mastery and Lone Wolf",
-     "kind": "gear",
+     "title": "Spells have no 1% miss floor: enough spell hit removes spell misses on targets up to level 62",
+     "kind": "sim",
      "classes": [
+      "Mage",
+      "Warlock",
+      "Priest",
+      "Druid",
+      "Shaman",
+      "Paladin",
       "Hunter"
      ],
+     "note": "Settled on combat logs: 2 misses in 17,559 spells at 8.5 to 9.3% spell hit, where a floor would give about 176.",
      "commits": [
-      "dc5da2403",
-      "ee7eb8e54"
+      "6b12ca689"
+     ]
+    },
+    {
+     "title": "An item's or enchant's extra strike (Brain Hacker, The Blackrock Slicer and the like) returns no Judgement of Wisdom mana and cannot trigger Dragonbreath Chili",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Druid"
+     ],
+     "commits": [
+      "65cedfe2c"
+     ]
+    },
+    {
+     "title": "Holy Strength's bonus lands just after the hit, so Windfury Weapon's strikes from the same swing miss it",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Shaman"
+     ],
+     "commits": [
+      "808b16247"
      ]
     }
    ],
@@ -9758,6 +9790,10 @@
     {
      "commit": "1895bde5d",
      "why": "Merge or gear-tool/notes commit; no player-visible change by itself"
+    },
+    {
+     "commit": "1566de8a5",
+     "why": "Golden files and report hashes for the proc fixes, which have their own lines"
     }
    ]
   }
