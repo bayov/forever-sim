@@ -9447,6 +9447,48 @@
       "a264519bc5bcfc803d485a8c7b9467922d6c6741",
       "3ef1476a7dfbb56619888d214a91b3605eaa352f"
      ]
+    },
+    {
+     "title": "Windfury Totem's extra strike is now a special attack: it never glances and takes no dual wield miss penalty",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Druid"
+     ],
+     "note": "Settled on combat logs from November 14 to December 1: the strike took no glancing blows (the same players' white swings glanced about 39% of the time on level 63 targets). Its procs and Rage stay a white swing's. Dual wielders and every melee build with Windfury Totem gain a few percent.",
+     "commits": [
+      "105545876"
+     ]
+    },
+    {
+     "title": "Priest gear lists re-ranked: Discipline, Holy, Shadow and Smite",
+     "kind": "gear",
+     "classes": [
+      "Priest"
+     ],
+     "builds": [
+      "priest__shadow",
+      "priest__shadow-holy",
+      "priest__smite"
+     ],
+     "commits": [
+      "1235c99bb",
+      "c4553db8e",
+      "8bc980342",
+      "11148d47d",
+      "198686709",
+      "e6ce6f1f0",
+      "2ea7e092a",
+      "083899f76",
+      "66a96e441",
+      "f67f8b0c9",
+      "6605c2765",
+      "f7eeb0b05"
+     ]
     }
    ],
    "internal": [
@@ -9665,6 +9707,18 @@
     {
      "commit": "714874092bf3028b1d309dfb25a56365c5ea3f2c",
      "why": "Gear-picking tools and data lists; no player-visible change by themselves"
+    },
+    {
+     "commit": "5acdf317d",
+     "why": "Test goldens and hashes only"
+    },
+    {
+     "commit": "d52021b17",
+     "why": "Test hashes only"
+    },
+    {
+     "commit": "5cfe68e0b",
+     "why": "Report note text only"
     }
    ]
   }

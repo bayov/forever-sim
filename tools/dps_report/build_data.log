@@ -1,18 +1,18 @@
 builds: 68 rows, 102 KB
-races: 247 rows, 80 KB
+races: 247 rows, 82 KB
 lengths: 340 rows, 28 KB
-abilities: 753 rows, 209 KB
-auras: 1283 rows, 183 KB
-hist: 2629 rows, 140 KB
-stats: 703 rows, 58 KB
-gear: 644 rows, 110 KB
+abilities: 754 rows, 210 KB
+auras: 1276 rows, 182 KB
+hist: 2650 rows, 141 KB
+stats: 701 rows, 58 KB
+gear: 645 rows, 110 KB
 setup: 1841 rows, 460 KB
 notes: 1544 rows, 191 KB
 WARNING notes: 1 texts name the project's process, e.g. "Round 70753: the November 2 notes' rogue rework isn't in client 70753, so Shank, the new talents and the re-ranked ones take the notes' values. Shank'"
-race_variants: 954 rows, 338 KB
+race_variants: 954 rows, 346 KB
 race_breakdown: 1180 rows, 177 KB
 race_summary: 328 rows, 100 KB
-race_notes: 49 rows, 12 KB
+race_notes: 49 rows, 11 KB
 weights: 266 rows, 53 KB
 mana: 5044 rows, 391 KB
 mana_summary: 52 rows, 16 KB
@@ -24,25 +24,25 @@ race_rotation: 215 rows, 77 KB
 WARNING race_rotation: 7 changed lines with no why in race_text.json, e.g. priest__smite Dwarf priority:s10934
 WARNING rotation: 17 rotation_text.json notes entries no line uses, e.g. Ambush from stealth after Vanish, or when Cutthroat lets it go out after a Backstab.
 WARNING rotation: 2 conditions read like code, with no wording in rotation_text.json, e.g. (((5+ combo points and (Slice and Dice is up or 79+ Energy or in the last 6s of the fight)) or (any combo points and in the last 3s of the fight)) and (next main-hand swing in under 0.25s or 90+ Energy or in the last 6s of the fight)) or (any combo points and in the last 3s of the fight)
-WARNING rotation: 22 rotation_text.json entries no line uses, e.g. ((Mana Tide Totem is ready and mana under fight time left times 20 minus 1160) or (Mana Tide Totem is not ready and under 20 mana per second of fight left)) and Clearcasting is not up
+WARNING rotation: 21 rotation_text.json entries no line uses, e.g. ((Mana Tide Totem is ready and mana under fight time left times 20 minus 1160) or (Mana Tide Totem is not ready and under 20 mana per second of fight left)) and Clearcasting is not up
 WARNING rotation: 11 rotation_text.json why entries no line uses, e.g. {'builds': ['paladin__level_60'], 'key': 's20293', 'when': 'or 3 when the mana', 'why': "Why swap at 2 echoes instead of 3? Windfury's extra swing can waste an echo. When short on mana, waiting for 3 is worth it."}
 rotation conditions shown in compact form: []
-tooltips: 999 rows, 385 KB
-tooltips without text: ['i10455 Chained Essence of Eranikus', "i13965 Blackhand's Breadth", 'i13968 Eye of the Beast', "i18471 Royal Seal of Eldre'Thalas", 'i18641 Dense Dynamite', 'i19289 Darkmoon Card: Maelstrom', 'i19812 Rune of the Dawn', 'i22321 Heart of Wyrmthalak', 'i272438 Weakness Analyzer', 'o11 Raid damage hit', 's13897 Fiery Weapon', 's408501 Maelstrom Ready!', 'enchant Enchant Weapon - Fiery Weapon', 'enchant Enchant Boots - Minor Speed', "setup Sunder Ramp ({'pullSunders': 1, 'tank': True})", "setup Sunder Ramp ({'tank': True, 'pullSunders': 1})", "setup Sunder Ramp ({'tank': True})"]
+tooltips: 1001 rows, 386 KB
+tooltips without text: ['i10455 Chained Essence of Eranikus', 'i11815 Hand of Justice', "i13965 Blackhand's Breadth", 'i13968 Eye of the Beast', 'i18641 Dense Dynamite', 'i19289 Darkmoon Card: Maelstrom', 'i19812 Rune of the Dawn', 'i22321 Heart of Wyrmthalak', 'i272438 Weakness Analyzer', 'o11 Raid damage hit', 's13897 Fiery Weapon', 's408501 Maelstrom Ready!', 'enchant Enchant Weapon - Fiery Weapon', 'enchant Enchant Boots - Minor Speed', "setup Sunder Ramp ({'pullSunders': 1, 'tank': True})", "setup Sunder Ramp ({'tank': True, 'pullSunders': 1})", "setup Sunder Ramp ({'tank': True})"]
 talenttrees: 467 rows, 180 KB
-wowhead coverage: {'item:forever': 69, 'spell:none': 4, 'spell:sim': 8, 'spell:forever': 264, 'spell:wiki': 11, 'spell:client': 14, 'item:db': 151, 'enchant:db': 135, 'enchant:forever': 221, 'enchant:none': 2, 'setup:sim': 5, 'setup:forever': 34, 'item:classic': 1, 'setup:none': 3} {'forever': 318, 'none': 3, 'other': 173} {'forever': 1340, 'none': 31}
+wowhead coverage: {'item:forever': 69, 'spell:none': 4, 'spell:sim': 8, 'spell:forever': 264, 'spell:wiki': 11, 'spell:client': 14, 'item:db': 152, 'enchant:db': 131, 'enchant:forever': 226, 'enchant:none': 2, 'setup:sim': 5, 'setup:forever': 34, 'item:classic': 1, 'setup:none': 3} {'forever': 319, 'none': 3, 'other': 174} {'forever': 1345, 'none': 26}
 icons: 81 rows, 163 KB
-icons_more: 630 rows, 957 KB
+icons_more: 635 rows, 964 KB
 names: 319 rows, 31 KB
-names without an icon: ['Analyzing Weaknesses', 'Bloodthrill', 'Caustic Smog Potion', 'Cloud of Chained Essence', 'Consecration Mark', "Crusader's Wrath (Melee)", 'Curse of Elements', 'Dark Inspiration', 'Darkmantle Armor - 4pc', 'Death Mark', 'Death Mark', 'Death Mark', 'Decimation', 'Decimation - Execute', 'Demonic Knowledge', 'Dragonfire Potion', 'Echo of Command', 'Echo of Righteousness', 'Eclipse', 'Fiery Weapon', 'Frigid Power', 'Heating Up', 'Improved Stormstrike', 'Lacerating Strikes', 'Maelstrom Ready!', 'Maelstrom Weapon', 'Major Frenzy Potion', 'Major Spellblasting Potion', 'Mana gain', 'Missile Barrage', 'Movement', 'Potion', 'Quick Strikes', 'Rage gain', 'Raid damage hit', 'Reckless Swings', 'Revelation', 'Shadow Word Death', 'Shadow and Flame (Shadow)', 'Tenets of the Silver Hand', 'The Furious Storm (Melee)', 'Unsealed Wrath']
+names without an icon: ['Analyzing Weaknesses', 'Bloodthrill', 'Caustic Smog Potion', 'Cloud of Chained Essence', 'Consecration Mark', "Crusader's Wrath (Melee)", 'Curse of Elements', 'Dark Inspiration', 'Darkmantle Armor - 4pc', 'Death Mark', 'Death Mark', 'Death Mark', 'Decimation', 'Decimation - Execute', 'Demonic Knowledge', 'Dragonfire Potion', 'Echo of Command', 'Echo of Righteousness', 'Eclipse', 'Fiery Weapon', 'Frigid Power', 'Heating Up', 'Improved Stormstrike', 'Lacerating Strikes', 'Maelstrom Ready!', 'Maelstrom Weapon', 'Major Frenzy Potion', 'Major Spellblasting Potion', 'Mana gain', 'Missile Barrage', 'Movement', 'Potion', 'Quick Strikes', 'Rage gain', 'Raid damage hit', 'Reckless Swings', 'Revelation', 'Shadow Word Death', 'Shadow and Flame (Shadow)', 'Spell 1300753', 'Spell 1302354', 'Tenets of the Silver Hand', 'The Furious Storm (Melee)', 'Unsealed Wrath']
 treeart: 27 rows, 1063 KB
 missing icons: []
 timeline_warrior: 12 rows, 49 KB
-timeline_rogue: 18 rows, 54 KB
-timeline_hunter: 12 rows, 43 KB
-timeline_paladin: 12 rows, 45 KB
-timeline_shaman: 18 rows, 67 KB
-timeline_druid: 9 rows, 28 KB
+timeline_rogue: 18 rows, 53 KB
+timeline_hunter: 12 rows, 42 KB
+timeline_paladin: 12 rows, 44 KB
+timeline_shaman: 18 rows, 63 KB
+timeline_druid: 9 rows, 26 KB
 timeline_mage: 12 rows, 40 KB
 timeline_warlock: 15 rows, 28 KB
 timeline_priest: 9 rows, 25 KB
