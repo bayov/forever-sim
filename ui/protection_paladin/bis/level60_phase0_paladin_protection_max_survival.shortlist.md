@@ -1,6 +1,6 @@
 # Shortlist: paladin_protection_max_survival
 
-Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `472c387da0941db4305b`, in 5m9s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `472c387da0941db4305b`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -21,7 +21,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Stalwart Helm (250599) | 342.3 |  |  |  | 342.3 | 343.5 | 289.7 | 300.4 | 257.5 | top, guide |  |
-| 2 | Soulforge Faceguard (226989) | 310.4 |  |  | 20.8 | 331.2 | 341.8 | 326.4 | 291.1 | 224.9 | top, current | yes |
+| 2 | Soulforge Faceguard (226989) | 310.4 |  |  | 20.8 | 331.2 | 341.8 | 326.4 | 291.1 | 224.9 | top, current |  |
 | 3 | Soulforge Greathelm (226976) | 295.6 |  |  | 20.8 | 316.4 | 318.9 | 309.0 | 274.0 | 222.3 | top |  |
 | 4 | Enriched Thorium Helm (250597) | 309.6 |  |  |  | 309.6 | 318.3 | 310.3 | 281.3 | 219.5 | top, guide |  |
 | 5 | Lionheart Helm (12640) | 302.1 |  |  |  | 302.1 | 299.2 | 249.2 | 253.7 | 215.2 | top, guide |  |
@@ -102,11 +102,11 @@ Weights per point (the six largest):
 | 67 | Lei of Lilies (1315) | 34.5 |  |  |  | 34.5 | 37.0 | 34.1 | 29.6 | 23.0 | unvalued: unmodelled use |  |
 | 74 | Lady Alizabeth's Pendant (13002) | 27.6 |  |  |  | 27.6 | 29.6 | 27.3 | 23.7 | 18.4 | guide |  |
 
-## shoulder (38 of 2170 options)
+## shoulder (38 of 2171 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Defiler's Plate Spaulders (20212) | 289.2 |  |  | 13.6 | 302.7 | 323.8 | 307.0 | 273.3 | 199.4 | top, current |  |
+| 1 | Defiler's Plate Spaulders (20212) | 289.2 |  |  | 13.6 | 302.7 | 323.8 | 307.0 | 273.3 | 199.4 | top, current | yes |
 | 2 | Darkspear Mantle (272107) | 287.4 |  |  |  | 287.4 | 293.7 | 280.1 | 244.6 | 189.2 | top |  |
 | 3 | Defiler's Lamellar Spaulders (20184) | 274.3 |  |  |  | 274.3 | 293.2 | 278.3 | 245.8 | 175.3 | top |  |
 | 4 | Soulforge Pauldrons (226987) | 259.6 |  |  | 20.8 | 280.4 | 290.5 | 274.2 | 256.2 | 195.0 | top, guide |  |
@@ -127,25 +127,25 @@ Weights per point (the six largest):
 | 18 | Exalted Epaulets of the Monkey (14981, suffix 621) | 202.9 |  |  |  | 202.9 | 219.5 | 206.2 | 180.9 | 124.0 | top |  |
 | 19 | Defiler's Mail Pauldrons (20203) | 192.8 |  |  | 13.6 | 206.4 | 218.6 | 207.9 | 184.0 | 137.4 | top |  |
 | 20 | Commander's Pauldrons of the Monkey (10383, suffix 621) | 201.2 |  |  |  | 201.2 | 217.7 | 204.6 | 179.6 | 123.1 | top |  |
-| 21 | Bile-etched Spaulders (18384) | 208.5 |  |  |  | 208.5 | 214.5 | 209.1 | 188.6 | 140.2 | top, guide |  |
-| 22 | Bulky Iron Spaulders (18493) | 207.0 |  |  |  | 207.0 | 214.3 | 208.1 | 188.1 | 139.4 | top |  |
-| 23 | Soulforge Epaulets (226979) | 187.5 |  |  | 20.8 | 208.3 | 213.7 | 201.3 | 178.1 | 133.9 | top |  |
-| 29 | Blessed Plate Pauldrons (250586) | 166.7 |  |  | 30.7 | 197.4 | 201.1 | 193.1 | 176.1 | 143.6 | top |  |
-| 31 | Crystalline Pauldrons (279904) | 195.3 |  |  |  | 195.3 | 199.5 | 191.5 | 169.3 | 136.2 | top |  |
-| 43 | Beaststalker's Mantle (16679) | 165.2 |  |  | 8.4 | 173.6 | 187.0 | 176.6 | 155.5 | 111.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 45 | Imperial Plate Shoulders (12428) | 144.8 |  |  | 35.8 | 180.6 | 186.4 | 176.2 | 159.2 | 124.8 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 50 | Shadowcraft Spaulders (16708) | 151.4 |  |  | 8.4 | 159.8 | 178.3 | 167.4 | 153.6 | 111.5 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 57 | Savage Gladiator Shoulders (277117) | 166.9 |  |  |  | 166.9 | 172.7 | 140.3 | 142.2 | 113.8 | unvalued: set not in the sim |  |
-| 79 | Stormshroud Shoulders (15058) | 134.1 |  |  | 8.1 | 142.2 | 147.7 | 151.8 | 138.4 | 110.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 81 | Pauldrons of Elements (16669) | 124.9 |  |  | 22.8 | 147.7 | 150.5 | 142.9 | 127.7 | 97.1 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 106 | Dreadmist Mantle (16701) | 101.5 |  |  | 22.0 | 123.5 | 125.2 | 121.5 | 110.1 | 95.3 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 114 | Wildheart Spaulders (16718) | 87.5 |  |  | 27.1 | 114.7 | 115.7 | 112.0 | 101.2 | 85.7 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 128 | Defias Enforcer's Shoulderpads (276741) | 104.1 |  |  |  | 104.1 | 106.3 | 102.4 | 90.0 | 73.6 | unvalued: set not in the sim |  |
-| 148 | Magister's Mantle (16689) | 66.2 |  |  | 22.0 | 88.2 | 87.5 | 86.2 | 78.1 | 69.0 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 169 | Devout Mantle (16695) | 46.6 |  |  | 22.0 | 68.6 | 67.8 | 66.7 | 60.2 | 52.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 200 | Twilight Cultist Mantle (20406) | 13.9 |  |  |  | 13.9 | 14.3 | 13.2 | 11.4 | 7.3 | unvalued: set not in the sim |  |
+| 21 | Warder's Pauldrons (250578) | 209.9 |  |  |  | 209.9 | 216.5 | 214.4 | 196.2 | 150.2 | top, guide |  |
+| 22 | Bile-etched Spaulders (18384) | 208.5 |  |  |  | 208.5 | 214.5 | 209.1 | 188.6 | 140.2 | top, guide |  |
+| 23 | Bulky Iron Spaulders (18493) | 207.0 |  |  |  | 207.0 | 214.3 | 208.1 | 188.1 | 139.4 | top |  |
+| 24 | Soulforge Epaulets (226979) | 187.5 |  |  | 20.8 | 208.3 | 213.7 | 201.3 | 178.1 | 133.9 | top |  |
+| 30 | Blessed Plate Pauldrons (250586) | 166.7 |  |  | 30.7 | 197.4 | 201.1 | 193.1 | 176.1 | 143.6 | top |  |
+| 44 | Beaststalker's Mantle (16679) | 165.2 |  |  | 8.4 | 173.6 | 187.0 | 176.6 | 155.5 | 111.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 46 | Imperial Plate Shoulders (12428) | 144.8 |  |  | 35.8 | 180.6 | 186.4 | 176.2 | 159.2 | 124.8 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 51 | Shadowcraft Spaulders (16708) | 151.4 |  |  | 8.4 | 159.8 | 178.3 | 167.4 | 153.6 | 111.5 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 58 | Savage Gladiator Shoulders (277117) | 166.9 |  |  |  | 166.9 | 172.7 | 140.3 | 142.2 | 113.8 | unvalued: set not in the sim |  |
+| 80 | Stormshroud Shoulders (15058) | 134.1 |  |  | 8.1 | 142.2 | 147.7 | 151.8 | 138.4 | 110.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 82 | Pauldrons of Elements (16669) | 124.9 |  |  | 22.8 | 147.7 | 150.5 | 142.9 | 127.7 | 97.1 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 107 | Dreadmist Mantle (16701) | 101.5 |  |  | 22.0 | 123.5 | 125.2 | 121.5 | 110.1 | 95.3 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 115 | Wildheart Spaulders (16718) | 87.5 |  |  | 27.1 | 114.7 | 115.7 | 112.0 | 101.2 | 85.7 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 129 | Defias Enforcer's Shoulderpads (276741) | 104.1 |  |  |  | 104.1 | 106.3 | 102.4 | 90.0 | 73.6 | unvalued: set not in the sim |  |
+| 149 | Magister's Mantle (16689) | 66.2 |  |  | 22.0 | 88.2 | 87.5 | 86.2 | 78.1 | 69.0 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 170 | Devout Mantle (16695) | 46.6 |  |  | 22.0 | 68.6 | 67.8 | 66.7 | 60.2 | 52.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 201 | Twilight Cultist Mantle (20406) | 13.9 |  |  |  | 13.9 | 14.3 | 13.2 | 11.4 | 7.3 | unvalued: set not in the sim |  |
 
-## back (28 of 1446 options)
+## back (28 of 1447 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -182,7 +182,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Soulforge Chestguards (226992) | 413.8 |  |  | 20.8 | 434.6 | 396.6 | 403.8 | 360.7 | 310.5 | top, current | yes |
+| 1 | Soulforge Chestguards (226992) | 413.8 |  |  | 20.8 | 434.6 | 396.6 | 403.8 | 360.7 | 310.5 | top, current |  |
 | 2 | Breastplate of the Chromatic Flight (12895) | 387.7 |  |  |  | 387.7 | 405.0 | 400.7 | 348.2 | 252.7 | top, guide |  |
 | 3 | Soulforge Breastplate (226973) | 338.8 |  |  | 20.8 | 359.6 | 362.8 | 350.8 | 311.2 | 250.1 | top |  |
 | 4 | Ornate Adamantium Breastplate (15413) | 325.7 |  |  |  | 325.7 | 338.9 | 325.3 | 290.9 | 210.1 | top, guide |  |
@@ -350,14 +350,14 @@ Weights per point (the six largest):
 | 161 | Magister's Belt (16685) | 59.9 |  |  | 22.0 | 82.0 | 80.6 | 79.9 | 73.1 | 64.0 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 174 | Devout Belt (16696) | 42.1 |  |  | 22.0 | 64.1 | 63.2 | 62.4 | 56.6 | 50.4 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## legs (40 of 2597 options)
+## legs (41 of 2598 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Soulforge Legguards (226988) | 368.5 |  |  | 20.8 | 389.3 | 395.5 | 386.4 | 346.4 | 269.3 | top, guide |  |
 | 2 | Azerothium Legplates (279265) | 347.3 |  |  |  | 347.3 | 371.6 | 351.1 | 310.8 | 224.2 | top, guide |  |
 | 3 | Outrider's Chain Leggings (22673) | 341.8 |  |  |  | 341.8 | 369.1 | 336.0 | 314.4 | 236.4 | top |  |
-| 4 | Outrider's Plate Legguards (22651) | 356.4 |  |  |  | 356.4 | 364.5 | 325.3 | 303.7 | 240.3 | top, current |  |
+| 4 | Outrider's Plate Legguards (22651) | 356.4 |  |  |  | 356.4 | 364.5 | 325.3 | 303.7 | 240.3 | top, current | yes |
 | 5 | Legplates of Valor (16732) | 312.6 |  |  | 10.0 | 322.6 | 334.7 | 320.1 | 282.0 | 208.2 | top, guide: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 6 | Legplates of Vigilance (22328) | 320.7 |  |  |  | 320.7 | 332.1 | 303.7 | 294.2 | 224.4 | top, guide |  |
 | 7 | Enriched Thorium Leggings (250596) | 313.3 |  |  |  | 313.3 | 324.4 | 314.2 | 283.2 | 215.1 | top, guide |  |
@@ -385,15 +385,16 @@ Weights per point (the six largest):
 | 39 | Savage Gladiator Leggings (11728) | 220.0 |  |  |  | 220.0 | 239.5 | 227.8 | 202.2 | 145.9 | unvalued: set not in the sim |  |
 | 43 | Beaststalker's Pants (16678) | 204.2 |  |  | 8.4 | 212.6 | 233.6 | 225.1 | 200.5 | 141.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 44 | Bloodmail Legguards (14612) | 199.3 |  |  | 18.2 | 217.5 | 230.8 | 220.7 | 196.7 | 148.6 | set partner |  |
-| 61 | Shadowcraft Pants (16709) | 178.2 |  |  | 8.4 | 186.6 | 208.6 | 200.3 | 178.8 | 127.9 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 96 | Kilt of Elements (16668) | 149.4 |  |  | 22.8 | 172.2 | 172.6 | 167.1 | 151.6 | 121.0 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 97 | Defias Enforcer's Legguards (276746) | 167.3 |  |  |  | 167.3 | 172.6 | 165.3 | 150.6 | 112.5 | unvalued: set not in the sim |  |
-| 115 | Wildheart Kilt (16719) | 128.5 |  |  | 27.1 | 155.6 | 158.2 | 153.1 | 139.2 | 118.2 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 134 | Stormshroud Pants (15057) | 130.7 |  |  | 8.1 | 138.8 | 137.9 | 148.7 | 134.3 | 113.9 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 147 | Magister's Leggings (16687) | 117.7 |  |  | 22.0 | 139.7 | 141.2 | 116.6 | 121.8 | 108.3 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 158 | Dreadmist Leggings (16699) | 110.7 |  |  | 22.0 | 132.7 | 134.8 | 130.6 | 118.3 | 101.9 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 171 | The Postmaster's Trousers (13389) | 104.9 |  |  | 15.6 | 120.4 | 121.1 | 118.2 | 106.5 | 92.0 | set partner |  |
-| 179 | Devout Skirt (16694) | 88.1 |  |  | 22.0 | 110.1 | 111.7 | 108.1 | 97.7 | 83.6 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 49 | Krol'dok Warplate Legplates (287013) | 216.6 |  |  |  | 216.6 | 225.6 | 218.6 | 197.1 | 145.9 | guide: set not in the sim |  |
+| 62 | Shadowcraft Pants (16709) | 178.2 |  |  | 8.4 | 186.6 | 208.6 | 200.3 | 178.8 | 127.9 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 97 | Kilt of Elements (16668) | 149.4 |  |  | 22.8 | 172.2 | 172.6 | 167.1 | 151.6 | 121.0 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 98 | Defias Enforcer's Legguards (276746) | 167.3 |  |  |  | 167.3 | 172.6 | 165.3 | 150.6 | 112.5 | unvalued: set not in the sim |  |
+| 116 | Wildheart Kilt (16719) | 128.5 |  |  | 27.1 | 155.6 | 158.2 | 153.1 | 139.2 | 118.2 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 135 | Stormshroud Pants (15057) | 130.7 |  |  | 8.1 | 138.8 | 137.9 | 148.7 | 134.3 | 113.9 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 148 | Magister's Leggings (16687) | 117.7 |  |  | 22.0 | 139.7 | 141.2 | 116.6 | 121.8 | 108.3 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 159 | Dreadmist Leggings (16699) | 110.7 |  |  | 22.0 | 132.7 | 134.8 | 130.6 | 118.3 | 101.9 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 172 | The Postmaster's Trousers (13389) | 104.9 |  |  | 15.6 | 120.4 | 121.1 | 118.2 | 106.5 | 92.0 | set partner |  |
+| 180 | Devout Skirt (16694) | 88.1 |  |  | 22.0 | 110.1 | 111.7 | 108.1 | 97.7 | 83.6 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
 ## feet (43 of 2169 options)
 
@@ -484,7 +485,7 @@ Weights per point (the six largest):
 | 99 | Signet of the Soulless Rider (284102) | 37.0 |  |  |  | 37.0 | 36.6 | 25.7 | 33.8 | 33.5 | unvalued: set not in the sim |  |
 | 126 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (61 of 102 options)
+## trinket (62 of 103 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -549,13 +550,14 @@ Weights per point (the six largest):
 | 84 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 | 85 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 | 91 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 94 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
 
 ## mainhand (36 of 648 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Blade of Necromancy (22332) | 224.5 |  | 65.4 |  | 290.0 | 284.4 | 290.7 | 279.4 | 272.3 | top, guide |  |
-| 2 | Hand of Edward the Odd (2243) | 283.8 |  |  |  | 283.8 | 275.6 | 284.0 | 268.6 | 259.8 | top, current |  |
+| 2 | Hand of Edward the Odd (2243) | 283.8 |  |  |  | 283.8 | 275.6 | 284.0 | 268.6 | 259.8 | top, current | yes |
 | 3 | Flurry Axe (871) | 0.0 | 138.0 | 109.8 |  | 247.7 | 247.7 | 247.7 | 247.7 | 247.7 | top, guide |  |
 | 4 | Dimensional Blade of the Channeler (15219, suffix 990622) | 189.7 |  | 49.7 |  | 239.4 | 237.5 | 239.6 | 227.9 | 217.5 | top, guide |  |
 | 5 | Rune Sword of the Channeler (15216, suffix 990606) | 158.2 |  | 20.6 |  | 178.9 | 177.3 | 179.0 | 169.2 | 160.3 | top |  |

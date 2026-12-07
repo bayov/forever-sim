@@ -150,7 +150,7 @@
    "Spirit -0.0016"
   ]
  },
- "seconds": 356.996876452,
+ "seconds": 0.34707549,
  "slots": {
   "back": [
    {
@@ -975,7 +975,7 @@
      25.795138975773718,
      20.483811615016965
     ],
-    "rank": 76,
+    "rank": 77,
     "needN": 74,
     "reasons": [
      "guide"
@@ -1009,8 +1009,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "chest",
@@ -5926,8 +5925,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "head",
@@ -7286,7 +7284,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "legs",
@@ -8476,6 +8475,34 @@
    },
    {
     "slot": "legs",
+    "id": 287013,
+    "name": "Krol'dok Warplate Legplates",
+    "stats": [
+     73.83849951449221,
+     72.5843667119958,
+     73.83849951449221,
+     65.24960939659,
+     54.02814462617079
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     73.83849951449221,
+     72.5843667119958,
+     73.83849951449221,
+     65.24960939659,
+     54.02814462617079
+    ],
+    "rank": 135,
+    "needN": 133,
+    "reasons": [
+     "guide"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "legs",
     "id": 13389,
     "name": "The Postmaster's Trousers",
     "stats": [
@@ -8495,7 +8522,7 @@
      72.90277244869776,
      71.61260236351421
     ],
-    "rank": 137,
+    "rank": 138,
     "needN": 120,
     "reasons": [
      "set partner"
@@ -8522,7 +8549,7 @@
      65.10042613195641,
      63.54246870613065
     ],
-    "rank": 156,
+    "rank": 157,
     "needN": 135,
     "reasons": [
      "unvalued"
@@ -8557,7 +8584,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -9355,7 +9383,7 @@
      -35.36887693414121
     ],
     "rank": 80,
-    "needN": 78,
+    "needN": 79,
     "reasons": [
      "unvalued"
     ],
@@ -9383,7 +9411,7 @@
      -35.36887693414121
     ],
     "rank": 81,
-    "needN": 79,
+    "needN": 78,
     "reasons": [
      "unvalued"
     ],
@@ -12192,7 +12220,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "shoulder",
@@ -13022,6 +13051,33 @@
    },
    {
     "slot": "shoulder",
+    "id": 250578,
+    "name": "Warder's Pauldrons",
+    "stats": [
+     85.8252271850165,
+     83.10828032098547,
+     85.8252271850165,
+     76.14989356772583,
+     64.63089244079862
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     85.8252271850165,
+     83.10828032098547,
+     85.8252271850165,
+     76.14989356772583,
+     64.63089244079862
+    ],
+    "rank": 42,
+    "needN": 35,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "shoulder",
     "id": 12557,
     "name": "Ebonsteel Spaulders",
     "stats": [
@@ -13041,8 +13097,8 @@
      76.86628545427206,
      68.67245604172895
     ],
-    "rank": 49,
-    "needN": 42,
+    "rank": 50,
+    "needN": 43,
     "reasons": [
      "guide"
     ]
@@ -13068,8 +13124,8 @@
      69.20253937788532,
      60.49166877281364
     ],
-    "rank": 64,
-    "needN": 58,
+    "rank": 65,
+    "needN": 59,
     "reasons": [
      "guide"
     ]
@@ -13095,8 +13151,8 @@
      76.14189040614332,
      74.31063027813713
     ],
-    "rank": 65,
-    "needN": 53,
+    "rank": 66,
+    "needN": 54,
     "reasons": [
      "unvalued"
     ],
@@ -13123,8 +13179,8 @@
      74.02473666095062,
      71.08090790902293
     ],
-    "rank": 69,
-    "needN": 61,
+    "rank": 70,
+    "needN": 62,
     "reasons": [
      "set partner"
     ]
@@ -13150,8 +13206,8 @@
      68.33847083558359,
      59.696146904262136
     ],
-    "rank": 81,
-    "needN": 74,
+    "rank": 82,
+    "needN": 75,
     "reasons": [
      "unvalued"
     ],
@@ -13178,8 +13234,8 @@
      64.28644724177121,
      56.86983500341488
     ],
-    "rank": 91,
-    "needN": 84,
+    "rank": 92,
+    "needN": 85,
     "reasons": [
      "unvalued"
     ],
@@ -13206,7 +13262,7 @@
      66.75302042078941,
      65.61020129567923
     ],
-    "rank": 100,
+    "rank": 101,
     "needN": 76,
     "reasons": [
      "unvalued"
@@ -13234,8 +13290,8 @@
      62.1541722571536,
      58.57269776991053
     ],
-    "rank": 112,
-    "needN": 102,
+    "rank": 113,
+    "needN": 103,
     "reasons": [
      "unvalued"
     ],
@@ -13262,8 +13318,8 @@
      61.76053948290211,
      58.62808943136248
     ],
-    "rank": 116,
-    "needN": 101,
+    "rank": 117,
+    "needN": 102,
     "reasons": [
      "unvalued"
     ],
@@ -13290,8 +13346,8 @@
      58.50703246081085,
      58.377221426023
     ],
-    "rank": 124,
-    "needN": 103,
+    "rank": 125,
+    "needN": 104,
     "reasons": [
      "unvalued"
     ],
@@ -13318,8 +13374,8 @@
      53.08791822983116,
      50.48129391356248
     ],
-    "rank": 132,
-    "needN": 122,
+    "rank": 133,
+    "needN": 123,
     "reasons": [
      "unvalued"
     ],
@@ -13346,8 +13402,8 @@
      43.52379999726119,
      43.67173441725521
     ],
-    "rank": 155,
-    "needN": 133,
+    "rank": 156,
+    "needN": 134,
     "reasons": [
      "unvalued"
     ],
@@ -13374,8 +13430,8 @@
      3.146458360036522,
      2.869465786768036
     ],
-    "rank": 200,
-    "needN": 200,
+    "rank": 201,
+    "needN": 201,
     "reasons": [
      "unvalued"
     ],
@@ -14504,7 +14560,7 @@
      0
     ],
     "rank": 59,
-    "needN": 69,
+    "needN": 70,
     "reasons": [
      "unvalued"
     ],
@@ -14532,7 +14588,7 @@
      0
     ],
     "rank": 60,
-    "needN": 75,
+    "needN": 76,
     "reasons": [
      "unvalued"
     ],
@@ -14560,7 +14616,7 @@
      0
     ],
     "rank": 61,
-    "needN": 74,
+    "needN": 75,
     "reasons": [
      "unvalued"
     ],
@@ -14588,7 +14644,7 @@
      0
     ],
     "rank": 62,
-    "needN": 86,
+    "needN": 87,
     "reasons": [
      "unvalued"
     ],
@@ -14616,7 +14672,7 @@
      0
     ],
     "rank": 64,
-    "needN": 66,
+    "needN": 67,
     "reasons": [
      "unvalued"
     ],
@@ -14644,7 +14700,7 @@
      0
     ],
     "rank": 66,
-    "needN": 77,
+    "needN": 78,
     "reasons": [
      "unvalued"
     ],
@@ -14672,7 +14728,7 @@
      0
     ],
     "rank": 67,
-    "needN": 80,
+    "needN": 81,
     "reasons": [
      "unvalued"
     ],
@@ -14700,7 +14756,7 @@
      0
     ],
     "rank": 69,
-    "needN": 78,
+    "needN": 79,
     "reasons": [
      "unvalued"
     ],
@@ -14728,7 +14784,7 @@
      0
     ],
     "rank": 70,
-    "needN": 79,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -14812,7 +14868,7 @@
      0
     ],
     "rank": 73,
-    "needN": 72,
+    "needN": 73,
     "reasons": [
      "unvalued"
     ],
@@ -14896,7 +14952,7 @@
      0
     ],
     "rank": 76,
-    "needN": 71,
+    "needN": 72,
     "reasons": [
      "unvalued"
     ],
@@ -14924,7 +14980,7 @@
      0
     ],
     "rank": 77,
-    "needN": 89,
+    "needN": 90,
     "reasons": [
      "unvalued"
     ],
@@ -14980,7 +15036,7 @@
      0
     ],
     "rank": 79,
-    "needN": 90,
+    "needN": 91,
     "reasons": [
      "unvalued"
     ],
@@ -15008,7 +15064,7 @@
      0
     ],
     "rank": 80,
-    "needN": 70,
+    "needN": 71,
     "reasons": [
      "unvalued"
     ],
@@ -15036,7 +15092,7 @@
      0
     ],
     "rank": 83,
-    "needN": 67,
+    "needN": 68,
     "reasons": [
      "unvalued"
     ],
@@ -15064,7 +15120,7 @@
      0
     ],
     "rank": 84,
-    "needN": 68,
+    "needN": 69,
     "reasons": [
      "unvalued"
     ],
@@ -15153,6 +15209,33 @@
      "unvalued"
     ],
     "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "trinket1",
+    "id": 274615,
+    "name": "Heart of the Primeval",
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rank": 95,
+    "needN": 66,
+    "reasons": [
+     "guide"
+    ]
    }
   ],
   "waist": [

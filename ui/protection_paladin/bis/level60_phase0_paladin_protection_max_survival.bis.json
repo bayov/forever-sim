@@ -16,7 +16,7 @@
   ],
   "dps": 3044.84,
   "made": "2026-12-07",
-  "sim": "ce43bdec2551+",
+  "sim": "21f6386aefbc+",
   "slots": {
     "head": [
       {
@@ -192,7 +192,7 @@
         "id": 10379,
         "suffix": 635,
         "name": "Commander's Helm of the Monkey",
-        "dps": 2880.47,
+        "dps": 2880.48,
         "loss": 164.36,
         "note": "Random world drop"
       },
@@ -450,7 +450,7 @@
       {
         "id": 272106,
         "name": "Darkspear Epaulets",
-        "dps": 2990.96,
+        "dps": 2990.95,
         "loss": 53.88,
         "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
       },
@@ -515,11 +515,26 @@
         "note": "Quest · Lightforge Spaulders, Legplates, Boots (Dungeon Set 1) · Anthion chain (Strat, Dire Maul), step gold unknown · or gold at the vendor after · Retribution piece · Forever Soulforge Armor (set 1673)"
       },
       {
+        "id": 250578,
+        "name": "Warder's Pauldrons",
+        "dps": 2954.3,
+        "loss": 90.54,
+        "note": "Blacksmithing craft · ilvl 47 (below the pool's ilvl 50 floor) · Protection Paladin guide item"
+      },
+      {
         "id": 272105,
         "name": "Darkspear Pauldrons",
         "dps": 2945.78,
         "loss": 99.06,
         "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 10390,
+        "suffix": 621,
+        "name": "Hyperion Pauldrons of the Monkey",
+        "dps": 2944.92,
+        "loss": 99.92,
+        "note": "Random world drop"
       },
       {
         "id": 14981,
@@ -529,18 +544,18 @@
         "loss": 101.68
       },
       {
+        "id": 10383,
+        "suffix": 621,
+        "name": "Commander's Pauldrons of the Monkey",
+        "dps": 2941.5,
+        "loss": 103.34
+      },
+      {
         "id": 226979,
         "name": "Soulforge Epaulets",
         "dps": 2939.5,
         "loss": 105.34,
         "note": "Quest · Lightforge Spaulders, Legplates, Boots (Dungeon Set 1) · Anthion chain (Strat, Dire Maul), step gold unknown · or gold at the vendor after · Holy piece · Forever Soulforge Armor (set 1673)"
-      },
-      {
-        "id": 250577,
-        "name": "Sentinel's Pauldrons",
-        "dps": 2936.68,
-        "loss": 108.16,
-        "note": "below the pool's ilvl 50 floor · Protection Warrior guide item"
       },
       {
         "id": 20194,
@@ -557,19 +572,6 @@
         "loss": 125.28,
         "avail": "doubtful",
         "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
-      },
-      {
-        "id": 250586,
-        "name": "Blessed Plate Pauldrons",
-        "dps": 2898.21,
-        "loss": 146.63
-      },
-      {
-        "id": 16679,
-        "name": "Beaststalker's Mantle",
-        "dps": 2897.33,
-        "loss": 147.51,
-        "note": "Overlord Wyrmthalak · Lower Blackrock Spire · Beaststalker's set"
       }
     ],
     "back": [
@@ -780,7 +782,7 @@
       {
         "id": 226973,
         "name": "Soulforge Breastplate",
-        "dps": 2948.97,
+        "dps": 2948.98,
         "loss": 95.86,
         "note": "Quest at Mokvar · Lightforge Breastplate (Drakkisath, UBRS) · end of the Soulforge chain, like the Five Thunders head and chest · Retribution piece · Forever Soulforge Armor (set 1673) · added 2026-12-06: the hand check had missed the set's heads and chests"
       },
@@ -1592,7 +1594,7 @@
         "id": 10389,
         "suffix": 990598,
         "name": "Hyperion Legplates of the Defender",
-        "dps": 2925.99,
+        "dps": 2925.98,
         "loss": 118.85,
         "note": "Random world drop"
       },
@@ -1601,6 +1603,14 @@
         "name": "Legplates of Reinforced Crystal",
         "dps": 2920.58,
         "loss": 124.26
+      },
+      {
+        "id": 10389,
+        "suffix": 638,
+        "name": "Hyperion Legplates of the Monkey",
+        "dps": 2915.14,
+        "loss": 129.7,
+        "note": "Random world drop"
       },
       {
         "id": 226972,
@@ -1628,23 +1638,18 @@
         "loss": 162.15
       },
       {
-        "id": 226980,
-        "name": "Soulforge Leggings",
-        "dps": 2876.09,
-        "loss": 168.75,
-        "note": "Quest · Lightforge Spaulders, Legplates, Boots (Dungeon Set 1) · Anthion chain (Strat, Dire Maul), step gold unknown · or gold at the vendor after · Holy piece · Forever Soulforge Armor (set 1673)"
+        "id": 287013,
+        "name": "Krol'dok Warplate Legplates",
+        "dps": 2877.96,
+        "loss": 166.88,
+        "note": "World drop (Forever zone) · ilvl 46 (below the pool's ilvl 50 floor) · Protection Paladin guide item"
       },
       {
-        "id": 16728,
-        "name": "Lightforge Legplates",
-        "dps": 2868.74,
-        "loss": 176.1
-      },
-      {
-        "id": 11728,
-        "name": "Savage Gladiator Leggings",
-        "dps": 2858.01,
-        "loss": 186.83
+        "id": 13498,
+        "name": "Handcrafted Mastersmith Leggings",
+        "dps": 2876.65,
+        "loss": 168.19,
+        "note": "Seen in game 2026-11-10 · source not in our data yet"
       }
     ],
     "feet": [
@@ -2280,6 +2285,13 @@
         "note": "Blacksmithing · Hammersmith (spell 16993) · plans source not checked"
       },
       {
+        "id": 11964,
+        "name": "Swiftstrike Cudgel",
+        "dps": 2837.95,
+        "loss": 206.89,
+        "with": 279262
+      },
+      {
         "id": 15221,
         "suffix": 990630,
         "name": "Holy War Sword of the Channeler",
@@ -2390,14 +2402,6 @@
         "loss": 307.06,
         "with": 279262,
         "note": "Goraluk Anvilcrack · Blackrock Spire"
-      },
-      {
-        "id": 15229,
-        "suffix": 990614,
-        "name": "Blesswind Hammer of the Channeler",
-        "dps": 2729.61,
-        "loss": 315.23,
-        "with": 279262
       },
       {
         "id": 17733,
@@ -2705,7 +2709,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 3026.17,
+        "dps": 3026.18,
         "loss": 5.29,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
       },
@@ -2724,7 +2728,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 3011.81,
+        "dps": 3011.82,
         "loss": 19.65
       },
       {
@@ -2885,7 +2889,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 3018.38,
+        "dps": 3018.39,
         "loss": 13.08
       },
       {
@@ -2904,7 +2908,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 3015.05,
+        "dps": 3015.06,
         "loss": 16.41,
         "note": "Leatherworking craft"
       },
@@ -2944,7 +2948,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 3007.68,
+        "dps": 3007.69,
         "loss": 23.78
       },
       {
@@ -2963,7 +2967,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 3004.29,
+        "dps": 3004.3,
         "loss": 27.17
       }
     ],
@@ -3234,7 +3238,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 3029.73,
+        "dps": 3029.72,
         "loss": 1.74,
         "note": "Leatherworking craft"
       },
@@ -3244,7 +3248,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 3026.18,
+        "dps": 3026.17,
         "loss": 5.29,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
       },
@@ -3263,7 +3267,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 3025.85,
+        "dps": 3025.84,
         "loss": 5.62
       }
     ],
@@ -3379,7 +3383,7 @@
         "game": 8217,
         "spell": 1248805,
         "name": "Enchant Weapon - Revelation",
-        "dps": 2641.72,
+        "dps": 2641.71,
         "loss": 389.75,
         "note": "45 Merchant's Favor"
       },
@@ -3421,7 +3425,7 @@
         "spell": 23799,
         "name": "Enchant Weapon - Strength",
         "effect": "+15 Strength",
-        "dps": 2573.89,
+        "dps": 2573.88,
         "loss": 457.58,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3430,7 +3434,7 @@
         "id": 1897,
         "spell": 20031,
         "name": "Enchant Weapon - Superior Striking",
-        "dps": 2570.96,
+        "dps": 2570.95,
         "loss": 460.51,
         "note": "Formula on AH ~50g"
       },
