@@ -113,12 +113,12 @@ The scorer's 8% ranged hit cap. No spell hit or Defense applies.
 
 | Spec | Hit (pass 6) |
 |---|---|
-| Beast Mastery | 7.0% (below) |
-| Marksmanship | 7.0% (below) |
+| Beast Mastery | 7.6% (below, after pass 7) |
+| Marksmanship | 7.6% (below, after pass 7) |
 | Lone Wolf | 7.0% (below) |
 | Survival | 8.9% (above) |
 
-Pass 6 re-ranked only head and legs, as asked, so the other slots weren't re-ranked for the lost hit. Before pass 6 the
+Pass 6 re-ranked only head and legs, so pass 7 re-ranked every slot on Marksmanship, Beast Mastery and Lone Wolf to let hit gear win back. Before pass 6 the
 sets sat at 8.0% (Survival 7.9%), with hit weighted about 10 against crit about 9.3 below the cap.
 
 ## Slot changes
@@ -205,6 +205,21 @@ Warblade of Caer Darrow alone measures about 901, and Teebu's with the Dagger 97
 No set-bonus slot moved. Survival's set is its pass 1 set again, with the same numbers. The slot tables above are the
 pass 5 values.
 
+### Pass 7: every slot at 7% hit (`RANK_ONLY=1`, Marksmanship, Beast Mastery, Lone Wolf)
+
+| Spec | Picks that moved | Hit | List | 180 s |
+|---|---|---|---|---|
+| Marksmanship | neck Mark of Fordring, wrist Forest Stalker's Bracers, hands Raider Gloves, main hand Beastslayer's Trident | 7.0% -> 7.6% | 1053.32 -> 1061.87 | 1037.7 -> 1047.4 |
+| Beast Mastery | hands Mourning Handguards, main hand Beastslayer's Trident | 7.0% -> 7.6% | 1062.21 -> 1070.68 | 1048.9 -> 1057.9 |
+| Lone Wolf | wrist Marksman Bands, hands Mourning Handguards | 7.0% | 1037.43 -> 1041.12 | 1025.2 -> 1028.2 |
+
+Copies (pass 7): Marksmanship Human re-ranks hands too (Raider Gloves is Horde-only) and takes Theramore Gloves, 1057.26 /
+1043.3; Beast Mastery Human 1061.59 / 1048.9; Lone Wolf Orc (Darkspear Epaulets, Outrider's Chain Leggings) 1038.76 /
+1023.0. Requests: Marksmanship 1046.97 (wolf 1018.76, tallstrider 1011.49), Beast Mastery 1058.11 (wolf 1012.43,
+tallstrider 999.30), Lone Wolf 1028.20 (about 19 DPS behind Marksmanship with a cat). Dwarf trades are back on
+Marksmanship (+4.07 ± 0.02) and Beast Mastery (+3.20 ± 0.02); Lone Wolf Dwarf is at 8.00 hit, no row. `phase0_check.py`
+has no hunter flag. The pass 6 tables below are superseded for these three specs.
+
 ## Faction copies
 
 `RANK_ONLY=1 RACE=<race> SLOTS=<slots> FROM=<list>` with `OUT` the copy list in `phase0_step4_hunter/`, then
@@ -249,8 +264,7 @@ so the change mixes gear and sim. The Lone Wolf summary now says it is about 13 
 
 ## Open
 
-- Marksmanship neck: `phase0_check.py` puts Mark of Fordring 1.26 above Pendant of Celerity in the 1000-iteration rank,
-  over the 1.0 noise. The neck re-rank's 20000-iteration test has it +0.4 (0.2), not confirmed, so Pendant stays.
+- Marksmanship neck: resolved in pass 7, which picks Mark of Fordring.
 - The wolf and tallstrider metas' pet-cost caveats still give the figures from before the tuning ("57.4 … 1074.3
   against 1131.8"), and so do Marksmanship's and Survival's ("995.7 against 1028.9"). Updating them needs a run without
   the pet.

@@ -148,7 +148,10 @@ the hotfix alone.
 
 **holy: 145.88 → 145.37**
 
-The small drop comes from the rulings: the old list wore Belt of the Archmage (now skipped) and Don Mauricio's Band
+Checked for a trapped search (as the Priest healers were): the old picks score 143.0 ± 0.2 on the sim at
+8158e18 (rank-only from the old list), below the new list's 145.37, so the search was not re-run from them.
+
+The small drop from the old list's own score comes from the rulings: the old list wore Belt of the Archmage (now skipped) and Don Mauricio's Band
 (skipped 22433).
 
 | slot | old | new |

@@ -90,7 +90,7 @@ present are reused.
 | dual-wield white hit | 27% (8% + 19% dual-wield penalty), soft | `sim/core/attack.go` dual wield miss | Fury DW, rogues | not a regime (no gear set reaches it); the "above 8% hit" weights carry what hit past 8% still gives white swings |
 | weapon skill | 305: the miss slope halves (0.2% to 0.1% a point past a 10 point gap); skill over 300 doesn't lower glancing or parry in Forever (`cappedSkill`) | `sim/core/target.go` | weapon users | valued per item as part of its weapon value on the current set, not a regime |
 | Defense for crit immunity | 440 (140 over 300; 0.04% a point, 5.6% base crit of a level 63 boss) | `sim/core/tank_sheet.go` DefenseCritImmune | tanks | regimes below/above, cap set search |
-| uncrushable | miss + dodge + parry + block >= 102.4% (15% crush) | `tank_sheet.go` CrushGap | shield tanks | not a regime: a sum of four stats and talents. The tank score sims it; open issue |
+| uncrushable | miss + dodge + parry + block >= 102.4% on the character sheet (15% crush) | `tank_sheet.go` CrushGap | shield tanks: Protection Warrior and Paladin, Warden (`uncrushable:102.4`) | regimes below/above, cap set search (see below) |
 | Forever item hit and crit | an item's hit and crit count for melee and spells (sum of both) | `sim/core/ruleset.go` unifyEquipHitAndCrit | all | weights add hit and crit to the melee index only (see the fix below) |
 | mana by fight length | Int, Spirit, MP5 are worth what the 180 s fight (DUR) needs; the uses count on 90 s (USE_DUR) | bis_phase0.sh | mana users | not a regime; weights are measured at the list's own fight lengths, so a different DUR is a different cache key |
 
@@ -156,6 +156,31 @@ Enhancement shaman, so `above` and `current` are the same vector. The top pick o
 
 The list's 16 picks are all on the union shortlist (by score at N >= 3), and its 3 entries above a pick too.
 
+## Uncrushable (2026-12-06)
+
+`uncrushable:102.4` (`spec_caps`: every tank except the druids) is a cap like the others, with these differences:
+
+- **Total** (`uncrushTotal`): a one-iteration sim of the set reads the tank sheet (`sim/core/tank_sheet.go`), and
+  the total is 100 x (coverage + crit) + 2.4. The sim's coverage is against the boss (each of the four already
+  loses 0.6% to its 15 skill), so this is the character sheet's sum. Crit sits before crush on the table, so the
+  total reaches 102.4 exactly where CrushGap reaches 0, and it is the sheet's plain sum once Defense has crits at 0.
+  No tank sheet (the boss doesn't attack the player) drops the cap with a message.
+- **Regimes**: bonus block chance (the last of the four on the table, so it moves the total point for point) puts the
+  set at 99.4 (below) or 103.4 (above), and every weight is measured there.
+- **Cap set search**: the crossing candidate steers by each item's dodge + parry + block chance + 0.12 x Defense
+  (0.04% a point on each of the four, less the 0.04% it takes off crit).
+- The table has a `total below uncrushable` and a `total above uncrushable` column, and its header shows the current
+  and final sets' miss+dodge+parry+block.
+
+| spec | picks | by score at N >= | above a pick | uncrushable total (current set) | build (cold, 7 regimes) |
+|---|---|---|---|---|---|
+| warrior_protection_balanced | 17/17 | 5 | 0/0 | 50.6% (Defense 352) | 211 s |
+| paladin_protection_balanced | 17/17 | 5 | 1/1 | 43.1% (Defense 346) | 207 s |
+
+Weights of the warrior below and above: Parry 21.0 and 16.8, Dodge 17.4 and 14.9, Block 3.4 and about 0 (Block
+Value takes its place). Avoidance loses about a fifth of its worth once crushes are off the table. The paladin's
+Block weight is 10.8 on the current set and about 0 at either anchor.
+
 ## Timings
 
 mage_fire, gear search alone (`-gear-rank-out ""`, `EFFECTS_OUT=none`), 4 cores shared with another worker's sims:
@@ -173,8 +198,12 @@ against 330 to 980 in the pool.
 
 - Healers: the scores sit near the noise at 1000 (bench 500) iterations, so N is 45 and the current-pick rule does
   real work. More iterations for the healer's effect runs, or a healer weight run per role, would sharpen it.
-- Uncrushable isn't a regime (a sum of four stats and talents); the tank score sims it, the shortlist doesn't aim
-  at it.
+- Uncrushable uses the passive sheet, without Shield Block or Holy Shield, so the current tanks sit 50 to 60 points
+  under it and the "above" weights are an extrapolation (about 53 points of bonus block). The crossing search can't
+  reach it in 6 swaps, so only the "best by" sets run for it. Neither part of it has been tried in a full search yet,
+  only in the check.
+- On the paladin the uncrushable anchors take Block's weight down to about 0 (the bonus block already covers the
+  table), so block items rank only under the other regimes.
 - An off hand next to a current two hander has no weapon value (0); the one-hand class keeps its own top 5+.
 - Items with an effect the scorer can't value (mostly trinkets with tooltip-only procs) all go on the shortlist,
   which inflates the trinket slot.
