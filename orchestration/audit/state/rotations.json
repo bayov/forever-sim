@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T12:55:00Z",
- "pass": 98,
+ "last_pass_at": "2026-12-07T00:50:24Z",
+ "pass": 100,
  "result": "quiet",
- "note": "fec6eefac..6069ef8be: mage and Enhancement Phase 0 gear re-rank (rotations unchanged), Bloodmail Regalia Forever set rows (no preset wears 2+ pieces), rotopt tooling. No APL change. Updated rotations-20261205-1 (mage__frostfire now has a stale 10455 line). req_apl_drift.py missing from repo.",
+ "note": "ba4bd132d..3d9be5f2b: rogue Phase 0 re-ranks and Alliance race copies (equipment only, rotations unchanged), one phase0_content row. No APL or sim .go change. Rogue trinket lines checked: on-use trinkets fire at pull (autocast for Chained Essence in Mutilate/Subtlety).",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_d7ac19d_3000it_seed424242.tsv",
- "checked_at": "2026-12-06T12:55:00Z"
+ "baseline": "baseline_ba4bd13_3000it_seed424242.tsv",
+ "checked_at": "2026-12-07T00:57:11Z"
 }

@@ -11,7 +11,7 @@
     "enchant": 1249019
    },
    {
-    "id": 275737
+    "id": 271956
    },
    {
     "id": 272414,
@@ -22,11 +22,11 @@
     "enchant": 1891
    },
    {
-    "id": 280010,
+    "id": 19587,
     "enchant": 1885
    },
    {
-    "id": 226861,
+    "id": 21278,
     "enchant": 1248640
    },
    {
@@ -37,20 +37,20 @@
     "enchant": 1506
    },
    {
-    "id": 287033,
+    "id": 226857,
     "enchant": 1887
+   },
+   {
+    "id": 19325
    },
    {
     "id": 260219
    },
    {
-    "id": 275976
+    "id": 11815
    },
    {
-    "id": 13965
-   },
-   {
-    "id": 19289
+    "id": 22321
    },
    {
     "id": 647,
@@ -64,19 +64,19 @@
  },
  "bonusStats": {
   "MeleeHit": -1.0,
-  "MeleeCrit": 0.177,
-  "Strength": 4.429,
-  "AttackPower": 3.533,
-  "RangedAttackPower": 3.533,
-  "Agility": 1.332
+  "MeleeCrit": 0.209,
+  "Strength": 3.892,
+  "AttackPower": 1.675,
+  "RangedAttackPower": 1.675,
+  "Agility": 2.34
  },
- "note": "Alliance: wears level60_phase0_arms_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 4.4 Strength, 3.5 attack power, 0.18% crit and 1.3 Agility",
+ "note": "Alliance: wears level60_phase0_arms_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 3.9 Strength, 0.21% crit, 2.3 Agility and 1.7 attack power",
  "gain": {
-  "dps": 5.49,
-  "se": 0.06,
+  "dps": 5.33,
+  "se": 0.07,
   "iterations": 20000,
   "seed": 1,
   "duration": 180
  },
- "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_arms. It wears level60_phase0_arms_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 9.1% against the 8% yellow cap, the set's own hit 8.1%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Strength 44.3%, CritRating 24.7%, AttackPowerBoth 17.7%, Agility 13.3%). Hit and crit are one pool for the gear, so each is written once. Dwarf 957.7 with the set, 963.2 with the swap; gain.se is the paired error (the same seeded fights), 0.64 unpaired."
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_arms. It wears level60_phase0_arms_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 9% against the 8% yellow cap, the set's own hit 8%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Strength 38.9%, CritRating 29.3%, Agility 23.4%, AttackPowerBoth 8.4%). Hit and crit are one pool for the gear, so each is written once. Dwarf 977.9 with the set, 983.2 with the swap; gain.se is the paired error (the same seeded fights), 0.66 unpaired."
 }

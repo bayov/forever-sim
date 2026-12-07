@@ -14,6 +14,9 @@ var HolyShieldValues = []struct {
 	procID   int32
 	manaCost float64
 	damage   float64
+	// foreverDamage is the block damage under Forever since Dec 7 (Blizzard 2026-12-04 class
+	// tuning, t/2438971: "reduced by approximately 18%"; hotfix push 114696, 1.60.1.71309+hf).
+	foreverDamage float64
 }{
 	// Forever: the block bonus is 30% (the 69876 beta client had 20%, build 70245 is back at
 	// Classic's 30%). The launch realms' October 30 hotfix (1.60.1.70707+hf) moved every rank down:
@@ -24,11 +27,15 @@ var HolyShieldValues = []struct {
 	// (1239570: 240 mana, 221 a block, 8% of spell power, 30% block, 4 charges, 10 sec on the
 	// same 10 sec category cooldown; client 70753 has the row). Its block damage has no spell of
 	// its own (effect 1 is aura 43, the aura deals it), so the sim tags the aura's ID for it.
-	{level: 30, spellID: 20925, procID: 20955, manaCost: 100, damage: 75},
-	{level: 40, spellID: 20927, procID: 20956, manaCost: 150, damage: 110},
-	{level: 50, spellID: 20928, procID: 20957, manaCost: 195, damage: 153},
-	{level: 60, spellID: 1239570, procID: 0, manaCost: 240, damage: 221},
+	{level: 30, spellID: 20925, procID: 20955, manaCost: 100, damage: 75, foreverDamage: 62},
+	{level: 40, spellID: 20927, procID: 20956, manaCost: 150, damage: 110, foreverDamage: 90},
+	{level: 50, spellID: 20928, procID: 20957, manaCost: 195, damage: 153, foreverDamage: 125},
+	{level: 60, spellID: 1239570, procID: 0, manaCost: 240, damage: 221, foreverDamage: 181},
 }
+
+// HolyShieldForeverCoefficient is the block damage's share of spell power under Forever since Dec 7
+// (0.08 -> 0.065, hotfix push 114696).
+const HolyShieldForeverCoefficient = 0.065
 
 var HolyShieldLevel = [...]int{0, 30, 40, 50, 60}
 var HolyShieldSpellId = [...]int32{0, 20925, 20927, 20928, 1239570}
@@ -53,6 +60,9 @@ func (paladin *Paladin) registerHolyShield() {
 		procID := values.procID
 		manaCost := values.manaCost
 		damage := values.damage
+		if paladin.Env.IsForever() {
+			damage = values.foreverDamage
+		}
 
 		if paladin.Level < level {
 			break
@@ -72,13 +82,11 @@ func (paladin *Paladin) registerHolyShield() {
 			RequiredLevel: int(level),
 			Rank:          rank,
 
-			// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: about 18% less damage
-			// under Forever (ForeverFuryDamageCut, x0.82).
-			DamageMultiplier: core.TernaryFloat64(paladin.Env.IsForever(), ForeverFuryDamageCut, 1),
+			DamageMultiplier: 1,
 			ThreatMultiplier: 1.2,
-			// Forever's rows give the damage 8% of spell power (client 20925, 20927 and 20928,
-			// effect 1; Classic's 5%).
-			BonusCoefficient: core.TernaryFloat64(paladin.Env.IsForever(), 0.08, 0.05),
+			// Forever's rows give the damage 6.5% of spell power since Dec 7 (hotfix push 114696,
+			// 20925, 20927, 20928 and 1239570 effect 1; 8% before, Classic's 5%).
+			BonusCoefficient: core.TernaryFloat64(paladin.Env.IsForever(), HolyShieldForeverCoefficient, 0.05),
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				// Spell damage from Holy Shield can crit, but does not miss.

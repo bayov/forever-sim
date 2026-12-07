@@ -705,6 +705,13 @@ func gearChanges(best, gear []*proto.ItemSpec) []int {
 			out = append(out, slot)
 		}
 	}
+	// A two hander that comes in empties the off hand, so it changes that slot too, even when
+	// the off hand is empty already: an off hand challenger then can't go in next to it.
+	mh, oh := int(proto.ItemSlot_ItemSlotMainHand), int(proto.ItemSlot_ItemSlotOffHand)
+	if oh < len(best) && slices.Contains(out, mh) && isTwoHand(nil, gear[mh]) && !slices.Contains(out, oh) {
+		out = append(out, oh)
+		slices.Sort(out)
+	}
 	return out
 }
 

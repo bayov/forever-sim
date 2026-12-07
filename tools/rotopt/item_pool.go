@@ -125,6 +125,9 @@ type poolRow struct {
 	// "skipped" when the user leaves it out for now: bis_phase0.sh never picks it, but the list
 	// still ranks it.
 	Avail string `json:"avail,omitempty"`
+	// Pin is the hand check's "pin": the user's pick, which bis_phase0.sh keeps on its slot
+	// (-gear-pin).
+	Pin bool `json:"pin,omitempty"`
 	// Doubt says what is unsure about the phase tag.
 	Doubt string `json:"doubt,omitempty"`
 	Note  string `json:"note,omitempty"`
@@ -148,6 +151,7 @@ type itemPoolFile struct {
 // The hand check's entry for an item (tools/rotopt/phase0_content.json).
 type contentEntry struct {
 	Avail   string `json:"avail"`
+	Pin     bool   `json:"pin"`
 	Phase   *int   `json:"phase"`
 	Include bool   `json:"include"`
 	Note    string `json:"note"`
@@ -396,6 +400,7 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 			Phase: phase, Why: why, Sources: []poolSource{}, Unique: item.Unique, UniqueCategory: item.UniqueCategory,
 			Set: item.SetName, Doubt: doubt, Note: entry.Note}
 		row.Avail = poolAvail(entry, why)
+		row.Pin = entry.Pin
 		for _, src := range item.Sources {
 			if s := names.describe(src); !slices.Contains(row.Sources, s) {
 				row.Sources = append(row.Sources, s)

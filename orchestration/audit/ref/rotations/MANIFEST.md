@@ -1,8 +1,8 @@
 # Rotation audit: reference files
 
-- `baseline_d7ac19d_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
-  d7ac19d25 (pass 96), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/d7ac19d259a3/wowsimcli`). Moves since
-  001cdfc3c: feral -10 (Shadowmeld no longer opens Ravage, d3a6d1874); see reports/rotations.md.
+- `baseline_ba4bd13_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
+  ba4bd132d (pass 99), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/ba4bd132d8c8/wowsimcli`). Moves since
+  6069ef8be: Dec 7 hotfix values (rogue, priest, hunter, paladin), Warrior and Enhancement gear re-ranks; see reports/rotations.md.
 
 ## Not committed (kept locally, re-create as needed)
 

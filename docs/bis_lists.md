@@ -132,8 +132,15 @@ a search without a pool.
 There is no acquisition budget (user ruling 2026-12-06): any item obtainable in the phase is fair
 and the search may pick it, whatever it costs in gold or grind. The gold line (`MAX_GOLD_PER_DPS`,
 `MAX_GOLD_PER_PCT` and `phase0_prices.py`), the Exalted no-pick (`infeasible`) and the
-already-owned exception (`owned_items.py`) are gone. `-gear-no-pick` still takes item IDs the
-search ranks but never picks, for other uses; the Phase 0 lists pass none.
+already-owned exception (`owned_items.py`) are gone. `-gear-no-pick` takes item IDs the
+search ranks but never picks. The Phase 0 lists pass the hand check's "skipped" items, which the
+user leaves out for now.
+
+The hand check's "pin" items are the user's own picks (Brain Hacker and Five Thunders 7, user
+2026-12-06). bis_phase0.sh passes them as `-gear-pin`. A pinned item stays on its slot, and every
+other item of that slot is ranked with its real loss but never picked. So a rerun ranks only the
+other slots around the pins. A pin with `"pinFor"` (spec keys) holds only for those specs: Brain
+Hacker is pinned for `enh` alone, so other specs that can wield it rank it like any item.
 
 ## Conditional ranks
 

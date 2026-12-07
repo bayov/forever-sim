@@ -31,7 +31,7 @@ func itemSwitchRun(t *testing.T, iterations int32, edit func(*proto.Player)) *pr
 	// One iteration is a debug run, long enough that Hand of Justice surely procs.
 	rsr.Encounter.Duration = 60
 	if iterations == 1 {
-		rsr.Encounter.Duration = 600
+		rsr.Encounter.Duration = 1200
 	}
 	rsr.SimOptions.Iterations = iterations
 	rsr.SimOptions.Debug = iterations == 1

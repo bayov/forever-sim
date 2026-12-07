@@ -15,17 +15,17 @@
   "gearSet": "level60_phase0_hunter_lw",
   "apl": "lw",
   "published": {
-    "dps": 994.7,
-    "source": "the hunter re-tune after Blizzard's 2026-12-04 class tuning (run_build.py on this request, 2026-12-05), 20,000 iterations, 180 ± 20 s, seed 1"
+    "dps": 1031.5,
+    "source": "verify.py on this request after the Lone Wolf Phase 0 re-rank of 2026-12-06 (new list picks: head, back, wrist, hands, waist, legs, feet, rings, ranged), 20,000 iterations, 180 ± 20 s, seed 1"
   },
   "verify": {
-    "dps": 994.7,
-    "stderr": 0.24,
+    "dps": 1031.5,
+    "stderr": 0.25,
     "iters": 20000,
     "ok": true,
-    "note": "run_build.py main run on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-05, after the 2026-12-04 class tuning (Hunter's Mark 90, Trueshot Aura 90, Arcane Shot x0.7, Lone Wolf 15%, Summon Hawk x0.75)"
+    "note": "verify.py on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the Phase 0 re-rank; the list's 1044.66 counts Chained Essence of Eranikus's use on a 90 s fight (use_dur 90), which a 180 s sim with the use at the pull doesn't, and the old list's effects measure sat the same 13 DPS above its request (1007.9 against 994.7)"
   },
-  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about 17 DPS behind Marksmanship with a cat.",
+  "summary": "Marksmanship with Lone Wolf (+15% damage with no pet out, 20% before Dec 4). Since the Dec 4 cut it's about 14 DPS behind Marksmanship with a cat.",
   "keyTalents": [
     "Lone Wolf",
     "Deadly Aspects",
@@ -68,7 +68,7 @@
     "Wildstalker Armor 4-piece and 5-piece bonuses aren't counted. They would add 17 DPS.",
     "Rapid Killing never triggers on a single boss.",
     "Crit per Agility is Classic's level 60 rate (0.0189% per point), from Forever's game files.",
-    "Ranged slot is the Phase 0 list's pick, Hawkeye Bow of Agility (a 1.7s bow, Eaglehorn Long Bow is over the gold line). Forever's Auto Shot and hunter shots need a bow, gun or crossbow, so the list has no thrown weapons. The old 2.5s bow against 2.6s gun comparison was for the synthetic gear.",
+    "Ranged slot is the Phase 0 list's pick, Eaglehorn Long Bow (a 1.8s bow). Forever's Auto Shot and hunter shots need a bow, gun or crossbow, so the list has no thrown weapons. The old 2.5s bow against 2.6s gun comparison was for the synthetic gear.",
     "Assumed: each hunter keeps up its own Hunter's Mark, and the raid's mark is off. That costs 0 to 2.9 DPS at 180s (2.7 here).",
     "No Scorpid Sting. Balance druids already keep up Insect Swarm, which gives the same 2% hit reduction. Scorpid Sting would replace Serpent Sting and cost about 85 to 100 DPS for nothing.",
     "Improved Tracking 5/5 counts against the generic boss, unlike creature-type talents such as Beast Slaying: a hunter can track every raid boss type except Mechanical. It is worth 62.6 DPS (4.8%) here, which this build loses against a Mechanical boss."
