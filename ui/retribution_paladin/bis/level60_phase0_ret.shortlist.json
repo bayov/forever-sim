@@ -1,7 +1,7 @@
 {
  "spec": "ret",
- "made": "2026-12-06",
- "cacheKey": "a112e0106ceb24a08292",
+ "made": "2026-12-07",
+ "cacheKey": "ce45a7c15ec70815a2bf",
  "n": 20,
  "regimes": [
   "current",
@@ -12,7 +12,7 @@
   "hit 9.0% (above 8% hit)"
  ],
  "finalSet": [
-  "hit 9.0% (above 8% hit)"
+  "hit 8.0% (at 8% hit)"
  ],
  "weights": {
   "above 8% hit": [
@@ -64,7 +64,7 @@
    "FirePower 0.0365"
   ]
  },
- "seconds": 193.148542675,
+ "seconds": 186.449805812,
  "slots": {
   "back": [
    {
@@ -758,6 +758,30 @@
    },
    {
     "slot": "chest",
+    "id": 226973,
+    "name": "Soulforge Breastplate",
+    "stats": [
+     28.418916460368376,
+     27.399583305487514,
+     28.418916460368376
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.5051046908492745,
+    "total": [
+     30.92402115121765,
+     29.90468799633679,
+     30.92402115121765
+    ],
+    "rank": 3,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "chest",
     "id": 252484,
     "name": "Timbermaw Tunic",
     "stats": [
@@ -773,12 +797,13 @@
      28.31790183050863,
      29.204296617895952
     ],
-    "rank": 3,
-    "needN": 1,
+    "rank": 4,
+    "needN": 2,
     "reasons": [
      "top",
      "guide"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "chest",
@@ -797,11 +822,34 @@
      28.541743690463875,
      10.309140533416212
     ],
-    "rank": 4,
-    "needN": 3,
+    "rank": 5,
+    "needN": 4,
     "reasons": [
      "top",
      "guide"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 226992,
+    "name": "Soulforge Chestguards",
+    "stats": [
+     25.202040951636327,
+     24.814441796441685,
+     25.202040951636327
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.5051046908492745,
+    "total": [
+     27.707145642485603,
+     27.31954648729096,
+     27.707145642485603
+    ],
+    "rank": 6,
+    "needN": 3,
+    "reasons": [
+     "top"
     ]
    },
    {
@@ -821,8 +869,8 @@
      23.983268230014325,
      24.665594249718858
     ],
-    "rank": 5,
-    "needN": 2,
+    "rank": 7,
+    "needN": 4,
     "reasons": [
      "top"
     ]
@@ -844,8 +892,8 @@
      23.40303342507977,
      23.914916128067674
     ],
-    "rank": 6,
-    "needN": 3,
+    "rank": 8,
+    "needN": 5,
     "reasons": [
      "top",
      "guide"
@@ -869,8 +917,8 @@
      22.71097874407754,
      13.074837577505381
     ],
-    "rank": 7,
-    "needN": 7,
+    "rank": 9,
+    "needN": 9,
     "reasons": [
      "top",
      "unvalued"
@@ -894,8 +942,8 @@
      21.919838253992545,
      10.085617683486626
     ],
-    "rank": 8,
-    "needN": 8,
+    "rank": 10,
+    "needN": 10,
     "reasons": [
      "top",
      "guide"
@@ -918,8 +966,8 @@
      20.80043852321017,
      21.184096872915916
     ],
-    "rank": 9,
-    "needN": 5,
+    "rank": 11,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -941,8 +989,8 @@
      20.59498324452555,
      21.04640842023868
     ],
-    "rank": 10,
-    "needN": 6,
+    "rank": 12,
+    "needN": 8,
     "reasons": [
      "top",
      "guide"
@@ -965,8 +1013,8 @@
      20.856683281591188,
      8.966634050341462
     ],
-    "rank": 11,
-    "needN": 9,
+    "rank": 13,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -988,8 +1036,8 @@
      20.04594837636837,
      20.3899264269792
     ],
-    "rank": 12,
-    "needN": 7,
+    "rank": 14,
+    "needN": 9,
     "reasons": [
      "top",
      "guide"
@@ -1012,8 +1060,8 @@
      18.701404822430458,
      19.46548873541351
     ],
-    "rank": 13,
-    "needN": 8,
+    "rank": 15,
+    "needN": 10,
     "reasons": [
      "top",
      "guide"
@@ -1036,8 +1084,8 @@
      18.685769771316973,
      19.45868546522287
     ],
-    "rank": 14,
-    "needN": 9,
+    "rank": 16,
+    "needN": 11,
     "reasons": [
      "top",
      "unvalued"
@@ -1061,8 +1109,8 @@
      18.403002622557985,
      19.136502207400692
     ],
-    "rank": 15,
-    "needN": 10,
+    "rank": 17,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -1084,8 +1132,8 @@
      18.59471276080373,
      6.570750028914875
     ],
-    "rank": 16,
-    "needN": 15,
+    "rank": 18,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -1107,8 +1155,8 @@
      17.50759761063351,
      18.3662878731819
     ],
-    "rank": 17,
-    "needN": 11,
+    "rank": 19,
+    "needN": 13,
     "reasons": [
      "top",
      "guide"
@@ -1131,13 +1179,13 @@
      17.688270759954474,
      18.279364510037233
     ],
-    "rank": 18,
-    "needN": 12,
+    "rank": 20,
+    "needN": 14,
     "reasons": [
      "top",
      "guide"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "chest",
@@ -1156,8 +1204,8 @@
      17.528536587334376,
      18.04534089469851
     ],
-    "rank": 19,
-    "needN": 13,
+    "rank": 21,
+    "needN": 15,
     "reasons": [
      "top",
      "unvalued"
@@ -1181,8 +1229,8 @@
      17.26499390486951,
      17.771936964543105
     ],
-    "rank": 20,
-    "needN": 14,
+    "rank": 22,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -1204,8 +1252,8 @@
      16.752367459646088,
      17.566508341175567
     ],
-    "rank": 21,
-    "needN": 15,
+    "rank": 23,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -1227,8 +1275,8 @@
      16.338978836702687,
      17.145139033864048
     ],
-    "rank": 22,
-    "needN": 16,
+    "rank": 24,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -1250,8 +1298,8 @@
      16.450251139986094,
      17.049774372921696
     ],
-    "rank": 23,
-    "needN": 17,
+    "rank": 25,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -1273,36 +1321,13 @@
      16.270563193927558,
      16.92522213310474
     ],
-    "rank": 24,
-    "needN": 18,
+    "rank": 26,
+    "needN": 20,
     "reasons": [
      "top",
      "unvalued"
     ],
     "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled"
-   },
-   {
-    "slot": "chest",
-    "id": 11633,
-    "name": "Spiderfang Carapace",
-    "stats": [
-     16.879128438663898,
-     16.084942448831626,
-     16.879128438663898
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     16.879128438663898,
-     16.084942448831626,
-     16.879128438663898
-    ],
-    "rank": 25,
-    "needN": 19,
-    "reasons": [
-     "top"
-    ]
    },
    {
     "slot": "chest",
@@ -1321,10 +1346,10 @@
      16.218605874639156,
      16.792482922343407
     ],
-    "rank": 26,
-    "needN": 20,
+    "rank": 28,
+    "needN": 22,
     "reasons": [
-     "top"
+     "set partner"
     ]
    },
    {
@@ -1344,8 +1369,8 @@
      15.732949650788374,
      16.29348107916541
     ],
-    "rank": 29,
-    "needN": 23,
+    "rank": 31,
+    "needN": 25,
     "reasons": [
      "set partner"
     ]
@@ -1367,8 +1392,8 @@
      15.453382134313898,
      16.11329749816219
     ],
-    "rank": 30,
-    "needN": 24,
+    "rank": 32,
+    "needN": 26,
     "reasons": [
      "set partner"
     ]
@@ -1390,8 +1415,8 @@
      15.145970039928073,
      15.183416213406048
     ],
-    "rank": 45,
-    "needN": 39,
+    "rank": 47,
+    "needN": 41,
     "reasons": [
      "unvalued"
     ],
@@ -1414,8 +1439,8 @@
      14.39848462687416,
      14.861696958183307
     ],
-    "rank": 54,
-    "needN": 48,
+    "rank": 56,
+    "needN": 50,
     "reasons": [
      "unvalued"
     ],
@@ -1438,8 +1463,8 @@
      13.579988415700171,
      14.032078126319101
     ],
-    "rank": 69,
-    "needN": 62,
+    "rank": 71,
+    "needN": 64,
     "reasons": [
      "guide"
     ],
@@ -1462,8 +1487,8 @@
      13.372276098435542,
      13.880248170554363
     ],
-    "rank": 70,
-    "needN": 63,
+    "rank": 72,
+    "needN": 65,
     "reasons": [
      "set partner"
     ]
@@ -1485,12 +1510,35 @@
      13.19569073172605,
      13.70511136449709
     ],
-    "rank": 75,
-    "needN": 68,
+    "rank": 77,
+    "needN": 70,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 226984,
+    "name": "Soulforge Embrace",
+    "stats": [
+     11.089132870707697,
+     10.581327433536412,
+     11.089132870707697
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.5051046908492745,
+    "total": [
+     13.594237561556971,
+     13.086432124385686,
+     13.594237561556971
+    ],
+    "rank": 79,
+    "needN": 72,
+    "reasons": [
+     "set partner"
+    ]
    },
    {
     "slot": "chest",
@@ -1509,8 +1557,8 @@
      12.766422213479599,
      13.270797587557649
     ],
-    "rank": 89,
-    "needN": 82,
+    "rank": 92,
+    "needN": 85,
     "reasons": [
      "set partner"
     ]
@@ -1532,8 +1580,8 @@
      12.760074139623931,
      13.154155107674004
     ],
-    "rank": 90,
-    "needN": 83,
+    "rank": 93,
+    "needN": 86,
     "reasons": [
      "unvalued"
     ],
@@ -1556,8 +1604,8 @@
      11.897750255584565,
      12.355528646140922
     ],
-    "rank": 114,
-    "needN": 109,
+    "rank": 117,
+    "needN": 112,
     "reasons": [
      "unvalued"
     ],
@@ -1580,8 +1628,8 @@
      10.153789852567586,
      10.527737111561375
     ],
-    "rank": 144,
-    "needN": 139,
+    "rank": 147,
+    "needN": 142,
     "reasons": [
      "unvalued"
     ],
@@ -1604,8 +1652,8 @@
      6.43470492711318,
      6.769508756247061
     ],
-    "rank": 192,
-    "needN": 190,
+    "rank": 195,
+    "needN": 193,
     "reasons": [
      "guide"
     ]
@@ -1627,8 +1675,8 @@
      0.37416811928405874,
      0.3943623707133611
     ],
-    "rank": 257,
-    "needN": 258,
+    "rank": 260,
+    "needN": 261,
     "reasons": [
      "unvalued"
     ],
@@ -1651,8 +1699,8 @@
      0,
      0
     ],
-    "rank": 266,
-    "needN": 267,
+    "rank": 269,
+    "needN": 270,
     "reasons": [
      "unvalued"
     ],
@@ -2694,7 +2742,7 @@
     "reasons": [
      "unvalued"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "feet",
@@ -2815,8 +2863,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -2840,8 +2887,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -3033,7 +3079,7 @@
     "needN": 2,
     "reasons": [
      "top",
-     "current"
+     "guide"
     ]
    },
    {
@@ -4325,7 +4371,7 @@
     "reasons": [
      "unvalued"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "hands",
@@ -4532,8 +4578,8 @@
      8.867358708108657,
      9.074655483127625
     ],
-    "rank": 114,
-    "needN": 106,
+    "rank": 115,
+    "needN": 107,
     "reasons": [
      "unvalued"
     ],
@@ -4556,8 +4602,8 @@
      7.878965218306114,
      8.135999353430877
     ],
-    "rank": 135,
-    "needN": 127,
+    "rank": 136,
+    "needN": 128,
     "reasons": [
      "unvalued"
     ],
@@ -4587,7 +4633,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -4687,6 +4734,30 @@
    },
    {
     "slot": "head",
+    "id": 226976,
+    "name": "Soulforge Greathelm",
+    "stats": [
+     26.754254735615874,
+     25.810874265248792,
+     26.754254735615874
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.5051046908492745,
+    "total": [
+     29.25935942646515,
+     28.315978956098068,
+     29.25935942646515
+    ],
+    "rank": 6,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "head",
     "id": 22411,
     "name": "Helm of the Executioner",
     "stats": [
@@ -4702,7 +4773,7 @@
      28.745939706329438,
      10.780865343864361
     ],
-    "rank": 6,
+    "rank": 7,
     "needN": 6,
     "reasons": [
      "top",
@@ -4726,8 +4797,8 @@
      27.145528422474676,
      15.529208329696944
     ],
-    "rank": 7,
-    "needN": 7,
+    "rank": 8,
+    "needN": 8,
     "reasons": [
      "top",
      "guide"
@@ -4750,8 +4821,8 @@
      26.103343712804307,
      26.783205816856498
     ],
-    "rank": 8,
-    "needN": 1,
+    "rank": 9,
+    "needN": 2,
     "reasons": [
      "top",
      "guide"
@@ -4774,8 +4845,8 @@
      25.084069106443444,
      19.37789256324566
     ],
-    "rank": 9,
-    "needN": 4,
+    "rank": 10,
+    "needN": 6,
     "reasons": [
      "top",
      "guide"
@@ -4798,8 +4869,8 @@
      21.844767417489635,
      9.972282836916383
     ],
-    "rank": 10,
-    "needN": 10,
+    "rank": 11,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -4821,8 +4892,8 @@
      21.71170488857715,
      9.838834180873775
     ],
-    "rank": 11,
-    "needN": 11,
+    "rank": 12,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -4844,8 +4915,31 @@
      20.41902994823088,
      8.478073090607335
     ],
-    "rank": 12,
-    "needN": 12,
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 226981,
+    "name": "Soulforge Crown",
+    "stats": [
+     17.807433415123736,
+     17.29943525050851,
+     17.807433415123736
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.5051046908492745,
+    "total": [
+     20.31253810597301,
+     19.804539941357785,
+     20.31253810597301
+    ],
+    "rank": 14,
+    "needN": 5,
     "reasons": [
      "top"
     ]
@@ -4867,8 +4961,8 @@
      19.0298271952892,
      19.22708908445314
     ],
-    "rank": 13,
-    "needN": 5,
+    "rank": 15,
+    "needN": 7,
     "reasons": [
      "top",
      "guide"
@@ -4891,8 +4985,8 @@
      18.240957548495416,
      18.950595337916365
     ],
-    "rank": 14,
-    "needN": 6,
+    "rank": 16,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -4914,8 +5008,8 @@
      18.161624651126225,
      18.9160666373659
     ],
-    "rank": 15,
-    "needN": 7,
+    "rank": 17,
+    "needN": 9,
     "reasons": [
      "top",
      "unvalued"
@@ -4939,8 +5033,8 @@
      18.435335764105343,
      6.293641690578692
     ],
-    "rank": 16,
-    "needN": 14,
+    "rank": 18,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -4962,8 +5056,8 @@
      17.2269410754785,
      17.514279639456003
     ],
-    "rank": 17,
-    "needN": 9,
+    "rank": 19,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -4985,8 +5079,8 @@
      17.240180844024245,
      17.438970656640368
     ],
-    "rank": 18,
-    "needN": 10,
+    "rank": 20,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -5008,8 +5102,8 @@
      16.530129450604647,
      17.197007219464137
     ],
-    "rank": 19,
-    "needN": 11,
+    "rank": 21,
+    "needN": 13,
     "reasons": [
      "top",
      "unvalued"
@@ -5033,8 +5127,8 @@
      16.317948655497496,
      17.125460138741865
     ],
-    "rank": 20,
-    "needN": 12,
+    "rank": 22,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -5056,8 +5150,8 @@
      16.934427067101204,
      17.10153786653284
     ],
-    "rank": 21,
-    "needN": 13,
+    "rank": 23,
+    "needN": 15,
     "reasons": [
      "top",
      "unvalued"
@@ -5081,13 +5175,13 @@
      16.06611547593785,
      16.661096818499466
     ],
-    "rank": 22,
-    "needN": 14,
+    "rank": 24,
+    "needN": 16,
     "reasons": [
      "top",
      "unvalued"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "head",
@@ -5106,8 +5200,8 @@
      15.741101823596443,
      16.37288471671855
     ],
-    "rank": 23,
-    "needN": 15,
+    "rank": 25,
+    "needN": 17,
     "reasons": [
      "top",
      "unvalued"
@@ -5131,8 +5225,8 @@
      15.697916680370549,
      16.367778194574264
     ],
-    "rank": 24,
-    "needN": 16,
+    "rank": 26,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -5154,8 +5248,8 @@
      15.775934872385708,
      16.32409512384428
     ],
-    "rank": 25,
-    "needN": 17,
+    "rank": 27,
+    "needN": 19,
     "reasons": [
      "top",
      "unvalued"
@@ -5179,56 +5273,33 @@
      15.50337184476729,
      16.240764303988776
     ],
-    "rank": 26,
-    "needN": 18,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "head",
-    "id": 13359,
-    "name": "Crown of Tyranny",
-    "stats": [
-     16.049868682181227,
-     15.590044959483906,
-     16.049868682181227
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     16.049868682181227,
-     15.590044959483906,
-     16.049868682181227
-    ],
-    "rank": 27,
-    "needN": 19,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "head",
-    "id": 18727,
-    "name": "Crimson Felt Hat",
-    "stats": [
-     16.043024234595357,
-     15.311285821259487,
-     16.043024234595357
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     16.043024234595357,
-     15.311285821259487,
-     16.043024234595357
-    ],
     "rank": 28,
     "needN": 20,
     "reasons": [
      "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 226989,
+    "name": "Soulforge Faceguard",
+    "stats": [
+     12.548174953085368,
+     11.971999517688515,
+     12.548174953085368
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.5051046908492745,
+    "total": [
+     15.053279643934642,
+     14.477104208537789,
+     15.053279643934642
+    ],
+    "rank": 38,
+    "needN": 30,
+    "reasons": [
+     "set partner"
     ]
    },
    {
@@ -5248,8 +5319,8 @@
      13.69083496119258,
      14.022442781724989
     ],
-    "rank": 55,
-    "needN": 48,
+    "rank": 58,
+    "needN": 51,
     "reasons": [
      "unvalued"
     ],
@@ -5272,8 +5343,8 @@
      13.34611518894639,
      13.799188171202463
     ],
-    "rank": 57,
-    "needN": 50,
+    "rank": 60,
+    "needN": 53,
     "reasons": [
      "unvalued"
     ],
@@ -5296,8 +5367,8 @@
      13.19569073172605,
      13.70511136449709
     ],
-    "rank": 60,
-    "needN": 53,
+    "rank": 63,
+    "needN": 56,
     "reasons": [
      "unvalued"
     ],
@@ -5320,8 +5391,8 @@
      12.396145288425533,
      12.67918325482596
     ],
-    "rank": 81,
-    "needN": 74,
+    "rank": 84,
+    "needN": 77,
     "reasons": [
      "unvalued"
     ],
@@ -5344,8 +5415,8 @@
      11.897750255584565,
      12.355528646140922
     ],
-    "rank": 89,
-    "needN": 82,
+    "rank": 92,
+    "needN": 85,
     "reasons": [
      "unvalued"
     ],
@@ -5368,8 +5439,8 @@
      8.767566271922952,
      9.069170554750716
     ],
-    "rank": 125,
-    "needN": 123,
+    "rank": 128,
+    "needN": 126,
     "reasons": [
      "unvalued"
     ],
@@ -5392,8 +5463,8 @@
      6.397288115184774,
      6.7300725191757245
     ],
-    "rank": 146,
-    "needN": 145,
+    "rank": 149,
+    "needN": 148,
     "reasons": [
      "guide"
     ]
@@ -5415,8 +5486,8 @@
      0,
      0
     ],
-    "rank": 194,
-    "needN": 194,
+    "rank": 197,
+    "needN": 197,
     "reasons": [
      "unvalued"
     ],
@@ -5439,8 +5510,8 @@
      0,
      0
     ],
-    "rank": 195,
-    "needN": 196,
+    "rank": 198,
+    "needN": 199,
     "reasons": [
      "unvalued"
     ],
@@ -5852,7 +5923,7 @@
      "top",
      "unvalued"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "legs",
@@ -7536,8 +7607,8 @@
      -119.23131608896153,
      -118.94214507061406
     ],
-    "rank": 144,
-    "needN": 36,
+    "rank": 145,
+    "needN": 38,
     "reasons": [
      "unvalued"
     ],
@@ -7560,8 +7631,8 @@
      -126.00973820788909,
      -126.00973820788909
     ],
-    "rank": 159,
-    "needN": 66,
+    "rank": 160,
+    "needN": 68,
     "reasons": [
      "unvalued"
     ],
@@ -7584,8 +7655,8 @@
      -137.57270819068776,
      -137.57270819068776
     ],
-    "rank": 201,
-    "needN": 148,
+    "rank": 202,
+    "needN": 150,
     "reasons": [
      "unvalued"
     ],
@@ -7608,8 +7679,8 @@
      -145.42689886448397,
      -145.42689886448397
     ],
-    "rank": 233,
-    "needN": 212,
+    "rank": 234,
+    "needN": 214,
     "reasons": [
      "unvalued"
     ],
@@ -7632,8 +7703,8 @@
      -154.62533348886598,
      -154.62533348886598
     ],
-    "rank": 259,
-    "needN": 258,
+    "rank": 260,
+    "needN": 259,
     "reasons": [
      "unvalued"
     ],
@@ -7656,8 +7727,8 @@
      -157.56527724229812,
      -157.5430635657259
     ],
-    "rank": 263,
-    "needN": 261,
+    "rank": 264,
+    "needN": 262,
     "reasons": [
      "unvalued"
     ],
@@ -7680,8 +7751,8 @@
      -158.05179604782052,
      -158.05179604782052
     ],
-    "rank": 264,
-    "needN": 264,
+    "rank": 265,
+    "needN": 265,
     "reasons": [
      "unvalued"
     ],
@@ -7704,7 +7775,7 @@
      -159.3462403476458,
      -159.3462403476458
     ],
-    "rank": 265,
+    "rank": 266,
     "needN": 266,
     "reasons": [
      "unvalued"
@@ -7728,8 +7799,8 @@
      -159.3462403476458,
      -159.3462403476458
     ],
-    "rank": 266,
-    "needN": 265,
+    "rank": 267,
+    "needN": 267,
     "reasons": [
      "unvalued"
     ],
@@ -8593,6 +8664,30 @@
    },
    {
     "slot": "offhand",
+    "id": 1169,
+    "name": "Blackskull Shield",
+    "stats": [
+     10.526719115063496,
+     10.682860948314623,
+     10.526719115063496
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.526719115063496,
+     10.682860948314623,
+     10.526719115063496
+    ],
+    "rank": 8,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "top shield"
+    ]
+   },
+   {
+    "slot": "offhand",
     "id": 22253,
     "name": "Tome of the Lost",
     "stats": [
@@ -8608,7 +8703,7 @@
      9.616168643330772,
      10.07626763962358
     ],
-    "rank": 8,
+    "rank": 9,
     "needN": 1,
     "reasons": [
      "top",
@@ -8632,7 +8727,7 @@
      9.186875826289105,
      9.548580744048813
     ],
-    "rank": 9,
+    "rank": 10,
     "needN": 1,
     "reasons": [
      "top",
@@ -8656,7 +8751,7 @@
      9.101414054374713,
      9.533585137590784
     ],
-    "rank": 10,
+    "rank": 11,
     "needN": 1,
     "reasons": [
      "top",
@@ -8681,7 +8776,7 @@
      8.814072453489057,
      9.128671372663412
     ],
-    "rank": 11,
+    "rank": 12,
     "needN": 1,
     "reasons": [
      "top",
@@ -8706,8 +8801,8 @@
      8.814072453489057,
      9.128671372663412
     ],
-    "rank": 12,
-    "needN": 9,
+    "rank": 13,
+    "needN": 10,
     "reasons": [
      "top",
      "top held"
@@ -8731,8 +8826,8 @@
      8.814072453489057,
      9.128671372663412
     ],
-    "rank": 13,
-    "needN": 10,
+    "rank": 14,
+    "needN": 11,
     "reasons": [
      "top",
      "top held"
@@ -8756,8 +8851,8 @@
      8.814072453489057,
      9.128671372663412
     ],
-    "rank": 14,
-    "needN": 8,
+    "rank": 15,
+    "needN": 9,
     "reasons": [
      "top",
      "top held"
@@ -8780,7 +8875,7 @@
      8.37988578510397,
      8.813431073945162
     ],
-    "rank": 15,
+    "rank": 16,
     "needN": 1,
     "reasons": [
      "top",
@@ -8805,8 +8900,8 @@
      8.467948790950059,
      8.777472706332764
     ],
-    "rank": 16,
-    "needN": 16,
+    "rank": 17,
+    "needN": 17,
     "reasons": [
      "top",
      "top shield"
@@ -8830,8 +8925,8 @@
      8.467948790950059,
      8.777472706332764
     ],
-    "rank": 17,
-    "needN": 14,
+    "rank": 18,
+    "needN": 16,
     "reasons": [
      "top",
      "top shield"
@@ -8855,8 +8950,8 @@
      8.467948790950059,
      8.777472706332764
     ],
-    "rank": 18,
-    "needN": 12,
+    "rank": 19,
+    "needN": 14,
     "reasons": [
      "top",
      "top shield"
@@ -8880,8 +8975,8 @@
      8.467948790950059,
      8.777472706332764
     ],
-    "rank": 19,
-    "needN": 1,
+    "rank": 20,
+    "needN": 12,
     "reasons": [
      "top",
      "top shield"
@@ -8904,8 +8999,8 @@
      8.340722461253295,
      8.739474054950625
     ],
-    "rank": 20,
-    "needN": 17,
+    "rank": 21,
+    "needN": 18,
     "reasons": [
      "top",
      "top held"
@@ -8929,32 +9024,7 @@
      8.012793139535505,
      8.298792156966737
     ],
-    "rank": 21,
-    "needN": 18,
-    "reasons": [
-     "top",
-     "top shield"
-    ]
-   },
-   {
-    "slot": "offhand",
-    "id": 15887,
-    "suffix": 696,
-    "name": "Heroic Guard of the Tiger",
-    "stats": [
-     8.298792156966737,
-     8.012793139535505,
-     8.298792156966737
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     8.298792156966737,
-     8.012793139535505,
-     8.298792156966737
-    ],
-    "rank": 24,
+    "rank": 22,
     "needN": 20,
     "reasons": [
      "top shield"
@@ -8978,8 +9048,8 @@
      8.012793139535505,
      8.298792156966737
     ],
-    "rank": 26,
-    "needN": 19,
+    "rank": 27,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -9002,8 +9072,8 @@
      8.012793139535505,
      8.298792156966737
     ],
-    "rank": 27,
-    "needN": 18,
+    "rank": 28,
+    "needN": 19,
     "reasons": [
      "top",
      "top held"
@@ -9026,7 +9096,7 @@
      5.541234308885709,
      5.815984632911791
     ],
-    "rank": 73,
+    "rank": 74,
     "needN": 60,
     "reasons": [
      "unvalued"
@@ -9050,7 +9120,7 @@
      0.37416811928405874,
      0.3943623707133611
     ],
-    "rank": 131,
+    "rank": 132,
     "needN": 112,
     "reasons": [
      "unvalued"
@@ -9074,7 +9144,7 @@
      -3.6435381760640664,
      -3.6466942937692464
     ],
-    "rank": 151,
+    "rank": 152,
     "needN": 130,
     "reasons": [
      "unvalued"
@@ -9388,7 +9458,7 @@
      "top",
      "guide"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "shoulder",
@@ -10347,8 +10417,8 @@
      0,
      0
     ],
-    "rank": 199,
-    "needN": 199,
+    "rank": 200,
+    "needN": 200,
     "reasons": [
      "unvalued"
     ],
@@ -11787,7 +11857,7 @@
      "top",
      "guide"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "waist",
@@ -12995,7 +13065,7 @@
      "top",
      "guide"
     ],
-    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus clashes, 8 piece bonus not modelled"
+    "unvalued": "Lightforge Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "wrist",
