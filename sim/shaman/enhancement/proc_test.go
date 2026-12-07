@@ -22,7 +22,7 @@ func TestOrcShamanMeleeProcs(t *testing.T) {
 		rolls    = 40000
 		chance   = 3.6 / 60
 	)
-	sim, enh := weaponSim{level: 30, weapon: &proto.ItemSpec{Id: whirlwind, Enchant: crusader}, imbue: proto.WeaponImbue_WindfuryWeapon, seconds: 60}.start()
+	sim, enh := weaponSim{level: 30, weapon: &proto.ItemSpec{Id: whirlwind, Enchant: crusader}, imbue: proto.WeaponImbue_WindfuryWeapon, seconds: 1500}.start()
 	holyStrength := enh.GetAura("Crusader Enchant MH")
 	if holyStrength == nil || enh.Stormstrike == nil || enh.WindfuryWeaponMH == nil {
 		t.Fatalf("missing Crusader, Stormstrike or Windfury Weapon")
@@ -52,6 +52,18 @@ func TestOrcShamanMeleeProcs(t *testing.T) {
 		landed, procs := 0, 0
 		for range rolls {
 			result := attack.spell.CalcAndDealDamage(sim, enh.CurrentTarget, 100, attack.outcome)
+			// Under Forever Holy Strength lands 10 ms after the hit, so the Windfury Weapon
+			// strikes the hit sets off miss it (the user's logs, settled 2026-12-07).
+			if holyStrength.IsActive() {
+				t.Fatalf("Holy Strength landed with the hit, want it 10 ms later")
+			}
+			until := sim.CurrentTime + core.SpellBatchWindow
+			sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+			for sim.CurrentTime < until {
+				if sim.Step() {
+					t.Fatalf("the sim ended after %d rolls", landed)
+				}
+			}
 			procced := holyStrength.IsActive()
 			holyStrength.Deactivate(sim)
 			switch {

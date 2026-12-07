@@ -227,6 +227,7 @@ const (
 	SpellFlagRollsWindfuryTotem                            // Under Forever its landed hit rolls Windfury Totem though it strikes with the off hand (a rogue's Shank, EV-0155); see windfuryTotemRollsOnForever
 	SpellFlagOverload                                      // A free copy of a spell its caster cast (Lightning Overload): a proc to most listeners, but its hits roll Revelation like the spell's own (EV-0149)
 	SpellFlagAbility                                       // Under Forever its client row marks it an ability (SpellMisc Attributes[0] 0x10), set by RegisterSpell (client_spell_attributes.go): a cast of it rolls no Crusader's Wrath or The Furious Storm though it costs mana (Templar's Bulwark, EV-0144: 0 of 1,031)
+	SpellFlagItemProcHit                                   // An item's or enchant's chance on hit strike (Brain Hacker's 17148, The Blackrock Slicer's Wound 17407). Under Forever, as for wowsims/forever's SpellFlagProc hits, it sets off nothing that a proc can't: no Judgement of Wisdom mana (the user's logs, settled 2026-12-07) and no Dragonbreath Chili (assumed, notes.md To Verify)
 
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1

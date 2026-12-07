@@ -603,6 +603,14 @@ func newJudgementOfWisdomAura(target *Unit, jowMana *float64) *Aura {
 				return
 			}
 
+			// Under Forever an item's chance on hit strike pays nothing: with Judgement of Wisdom
+			// on the target, 185 Brain Hacker hits added about 0.07 mana returns each where a 50%
+			// roll adds 0.5 (the user's logs, Nov 26 to 30, settled 2026-12-07). wowsims/forever's
+			// proc hits reach no listener without Can Proc From Procs.
+			if target.Env.IsForever() && spell.Flags.Matches(SpellFlagItemProcHit) {
+				return
+			}
+
 			// EV-0116: an area channel's waves (Rain of Fire's) pay nothing under Forever; its
 			// cast pays (AreaChannelCastHits).
 			if target.Env.IsForever() && spell.Flags.Matches(SpellFlagChanneled) && spell.AOEDot() != nil && spell.ProcMask.Matches(ProcMaskSpellDamage) && !result.areaCastHit {
