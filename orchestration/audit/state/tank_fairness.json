@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T12:53:07Z",
- "pass": 51,
+ "last_pass_at": "2026-12-07T18:54:23Z",
+ "pass": 52,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 51, master aae89c250. 3000 iters seeds 1,2, paladin only (others unchanged since pass 50). Paladin re-ranked: +98/-15/+292, first at all weights; -20261206-1 resolved. Seal variant: Balanced gear + MT rotation/protectionPaladin via jq. Build: PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench (export AUDIT_WORK in the same shell).",
- "checked_at": "2026-12-07T13:07:08Z"
+ "note": "Pass 52, master 86100bc47. Shaman Flurry/Maelstrom change only; Warden 3 presets 3000 iters seed 1: +12/+2/+2, noise, ranking unchanged. Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

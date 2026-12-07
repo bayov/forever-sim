@@ -1,7 +1,7 @@
-# tank_gear pass 31 (master aae89c250)
+# tank_gear pass 32 (master 86100bc47)
 
-- Changed: paladin Balanced, Max threat, Max survival (+Alliance) lists, sets, requests; phase0_specs.json; standards 43 (no user skips, 2026-12-07).
-- Paladin: request equipment == gear set for all three; Balanced differs from Max threat; no Watchers rings; no synthetic ids; Horde picks only on Max survival (20212, 22651), whose Alliance copy swaps both (20057, 226988). Balanced and Max threat hold no faction-tagged items.
-- phase0_check: one paladin flag (Max survival wrist Soulforge Wristguards +17.1, noise level, see 20261126-4).
-- Warden: still wears Horde-only 20158/22673 on Balanced and Max threat with no Alliance set (open 20261206-4).
-- Resolved: 20261206-1, -2 (no tank set or request wears 275975/275980), -3 (skip ruling retired).
+- Changed watched file since aae89c250: tools/rotopt/phase0_specs.json, only priest_holy and priest_discipline (heal rows). No tank row changed.
+- phase0_check.py tank rows: all lists present, no Watchers rings (275975/275980), no set/list or request flags. Remaining flags are bench-noise "sits N above" (open finding 20261126-4).
+- No tank gear sets, requests or bis files changed in the diff.
+- Warden Alliance copy still only for Max survival (open finding 20261206-4).
+- Result: quiet, no new findings.

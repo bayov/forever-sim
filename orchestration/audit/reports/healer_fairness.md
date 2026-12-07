@@ -1,59 +1,42 @@
-# Healer fairness pass 48 (2026-12-07, master aae89c250)
+# Healer fairness pass 49 (2026-12-07, master 86100bc47)
 
-Result: findings. The Holy paladin now wears its re-ranked Phase 0 list and moves from last to fourth among tank healers. Both
-priests are still on their 12-05 lists (-20261207-1, updated). One new finding: all three re-ranked healer lists (druid, shaman,
-paladin) were ranked before the 12-07 availability rulings, with the user's skipped items held out. Both priests wear one of those
-items, Belt of the Archmage (healer_fairness-20261207-2, medium). Still open: -20261206-1 (the page is stale), -20261124-1,
--20261115-1 and -20261104-4.
+Result: quiet (no new finding). Both priests now wear Phase 0 lists re-ranked on the shortlist process, so all five healer specs
+share one gear method and healer_fairness-20261207-1 is resolved. The re-rank kept the priests' picks and changed only enchants and
+the Holy wand, so they move within noise and both rankings keep their order. Still open: -20261207-2 (now only the druid, shaman and
+paladin lists, which hold the skipped items out), -20261206-1 (the page is stale), -20261124-1, -20261115-1 and -20261104-4.
 
-## What changed (d20ea619b..aae89c250, 8 watched files)
+## What changed (aae89c250..86100bc47, 12 watched files)
 
 | File | Change | Reaches a healer? |
 |---|---|---|
-| `tools/healbench/req/paladin_holy{,_raid}.json` | the re-ranked Holy list (072a86888, 2e9158975); both equal `level60_phase0_paladin_holy.gear.json` | yes, both paladins |
-| `ui/holy_paladin/bis`, `gear_sets` | the re-ranked list, a new shortlist | via the requests above |
-| `orchestration/standards.md` | 7, 11, 42, 43: unlimited access to Phase 0 gear, enchants and consumables; a skip binds only the user's character list; the full Arcanums are open | rule; see -20261207-2 |
-| `sim/shaman/talents.go` | comment only (Maelstrom Weapon, wowsims/forever note) | no |
+| `ui/healing_priest/bis`, `gear_sets` (Disc, Holy) | shortlist re-rank (e6ce6f1f0, 11148d47d, 1235c99bb): same picks, Greater Stats on the Disc chest, Greater Defense on the Holy back, the Holy wand | via the requests |
+| `tools/healbench/req/priest_{discipline,holy,holy_raid}.json` | the re-ranked lists; each equals its gear set (17 items, checked) | yes, the three priests |
+| `sim/shaman/talents.go` | no Flurry from an item's on-hit strike crit; Maelstrom Weapon multiplies Concussion | no (Enhancement only; the shaman cells re-ran identical) |
 
 ## Same terms
 
-These are unchanged and equal for all nine requests: level 60, Engineering/Alchemy, the consumable tier (Supreme Power,
-Greater Cleric's, Greater Intellect, Sages, Mageblood, Cerebral Cortex, Major Mana Potion, Demonic Rune), the buffs, the race
-rule, the heal assignments, the reaction time and cancelling. The food and the oil differ by spec choice, as in earlier passes.
+Level, professions, consumable tier, buffs, race rule, heal assignments, reaction time and cancelling are unchanged and equal for
+all nine requests (as pass 48). Gear method: all five specs now wear shortlist re-ranks. The priests' round merged the 12-07
+"skipped items count" ruling first (f68f1d4f9, 11:27 UTC), so they rank on the full pool and keep Belt of the Archmage (18405)
+legitimately. The druid, shaman and paladin lists predate that ruling and held the skipped items out. That gap is the rest of
+-20261207-2.
 
-The gear method is uneven in two ways:
-1. Druid, shaman and paladin are on re-ranked lists. Both priests are still on their 12-05 lists (-20261207-1).
-2. None of the healer lists follows the 12-07 rulings. The three re-ranked lists held the skipped items out, but the priests wear
-   18405 (-20261207-2). The druid alone wears Arcanum of Focus. As a screen, Focus went in place of the head and leg Lesser
-   Arcanums on the seven other requests (seed 101, 1,000 it, 49 cells, `ref/healer_fairness/arcanum_focus_aae89c2.tsv`):
-
-| Request | carry | with Focus |
-|---|---|---|
-| paladin tank / raid | 1.318 / 1.583 | 1.319 / 1.581 |
-| Disc priest tank | 1.341 | 1.338 |
-| Holy priest tank / raid | 1.314 / 1.703 | 1.318 / 1.706 |
-| shaman tank / raid | 1.322 / 1.587 | 1.324 / 1.589 |
-
-All of these moves are within noise (per-cell moves -0.026..+0.025), so the enchant does not decide any place.
-
-## Comparison (seed 101, 1,000 it, all 63 cells, `ref/healer_fairness/bench_aae89c2.tsv`)
-
-Built with `go build --tags=with_db` in the `tools/audit/build_cli.sh` tree, which has the protos generated. The 49 cells
-from requests that did not change re-ran identical to pass 47. Only the paladin's 14 cells moved.
+## Comparison (seed 101, 1,000 it, all 63 cells, `ref/healer_fairness/bench_86100bc.tsv`)
 
 | Role | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Tank | Disc 1.341 | Druid 1.326 | Shaman 1.322 | Paladin 1.318 | Holy priest 1.314 |
-| Raid | Holy priest 1.703 | Druid 1.591 | Shaman 1.587 | Paladin 1.583 | |
+| Tank | Disc 1.341 | Druid 1.326 | Shaman 1.322 | Paladin 1.318 | Holy priest 1.316 |
+| Raid | Holy priest 1.701 | Druid 1.591 | Shaman 1.587 | Paladin 1.583 | |
 
-| Request | pass 47 | pass 48 | cells |
+| Request | pass 48 | pass 49 | cells |
 |---|---|---|---|
-| paladin tank | 1.299 | 1.318 | all 7 up, +0.010 (Brood) .. +0.030 (Chromaggus, Magmadar) |
-| paladin raid | 1.570 | 1.583 | Ragnaros +0.036, Brood +0.029, Magmadar +0.028; Onyxia -0.011, Chromaggus -0.005 |
+| Disc tank | 1.341 | 1.341 | 6 of 7 moved, -0.011 (Magmadar) .. +0.011 (Chromaggus) |
+| Holy tank | 1.314 | 1.316 | 6 of 7 moved, -0.002 .. +0.007 |
+| Holy raid | 1.703 | 1.701 | 7 of 7 moved, -0.008 .. +0.005 |
+| the other six requests | | identical | 42 cells |
 
-Spread: tank 2.1% (1.314-1.341), with places 2-5 inside 0.012. Raid 7.6% (1.583-1.703), with places 2-4 inside 0.008, a three-way
-tie. No healer is 15% ahead or behind. The raid Holy priest's lead (0.11) is the one wide gap. Its inputs have not changed, and it
-matches the logs' priest share.
+Spread: tank 1.9% (1.316-1.341), places 2-5 within 0.010. Raid 7.5% (1.583-1.701), places 2-4 within 0.008. No healer is 15% ahead
+or behind. The raid Holy priest's 0.11 lead is the one wide gap, and it matches the logs' priest share.
 
 ## Against the logs
 
@@ -66,7 +49,11 @@ No change. Tank presets run in the tank role and raid presets in the raid role, 
 
 ## Findings
 
-- New: healer_fairness-20261207-2 (medium). All healer lists predate the 12-07 skip/availability rulings, and the priests wear the
-  skipped 18405 that the re-ranked three could not pick.
-- -20261207-1: the paladin part is done (tank 1.318, raid 1.583); the priests are still open.
-- -20261206-1: still open. `heal_builds.json` still shows paladin 1.2976 / 1.6811.
+- Resolved: -20261207-1 (the priests are re-ranked; all five share the method).
+- -20261207-2: half done; open for the druid, shaman and paladin lists.
+- -20261206-1: still open; `heal_builds.json` unchanged.
+
+## Notes for the next pass
+
+healbench is `./tools/healbench`, built with `go build --tags=with_db` inside the `tools/audit/build_cli.sh` tree. The full
+63-cell bench takes about 16 minutes.

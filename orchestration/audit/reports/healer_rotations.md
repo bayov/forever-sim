@@ -1,35 +1,33 @@
-# healer_rotations pass 44 (master aae89c250, 2026-12-07)
+# healer_rotations pass 45 (master 86100bc47, 2026-12-07)
 
-Result: **quiet**. Last audited d20ea619b.
+Result: **quiet**. Last audited aae89c250.
 
 ## What changed
 
-Watched files: the Holy paladin Phase 0 gear re-rank (072a86888, 2e9158975: `ui/holy_paladin` bis, shortlist and
-gear_sets) and `sim/shaman/talents.go` (ceca6a3de, a comment about wowsims/forever on Maelstrom Weapon only, no code).
-The two paladin healbench requests (`paladin_holy{,_raid}`) changed only their `equipment` items and enchants
-(checked with `jq 'del(..|.items?)'`: identical otherwise). No APL line, other `sim/**` code, encounter file,
-`tools/healbench/main.go` or the raid filler (`tools/dps_report/req/mage__frost.json`) changed.
+Watched files: the Priest Phase 0 gear re-ranks (e6ce6f1f0, 11148d47d, 1235c99bb: `ui/healing_priest` bis, shortlist
+and gear_sets, and the healbench requests `priest_discipline` (one chest enchant, 1254966 -> 1891) and
+`priest_holy{,_raid}` (back enchant 1888 -> 884, wand 15283 suffix 990228 -> 22408)). Engine: `sim/core/spell_outcome.go`
+(Windfury Totem's strike is a special under Forever, 105545876) and `sim/shaman/talents.go` (Flurry from item procs,
+Maelstrom Weapon multiplicative damage; ec95bcc0e, 86e2e0f32), all melee/Enhancement paths no healer, the bench tank
+or the Frost mage filler reaches. No APL line, encounter file, `tools/healbench/main.go` or filler request changed.
 
 ## Baseline
 
-`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`. 49 of 63 rows byte-identical
-(every druid, priest and shaman row); the 14 Holy paladin rows moved, as the gear change explains. The old paladin
-requests (from d20ea619b) re-simmed on this master reproduce the old ref rows exactly, so the gear is the whole move.
+`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`. 42 of 63 rows byte-identical (every
+druid, paladin and shaman row); the 21 priest rows moved, as the gear change explains, none by 0.02 carry.
 
-| request | mean carry delta | largest | mana left at the end |
-|---|---|---|---|
-| paladin_holy (tank) | +0.019 | chromaggus +0.030, magmadar +0.030 | about -150 (chromaggus +147) |
-| paladin_holy_raid | +0.013 | ragnaros +0.036, broodlord +0.029, onyxia -0.011 | about -140 |
+| request | carry delta range | notes |
+|---|---|---|
+| priest_discipline (tank) | -0.011 to +0.011 | mana left +70 to +140 a row; Chromaggus 0.902 -> 0.913, OOM 103 -> 104 s |
+| priest_holy (tank) | -0.002 to +0.007 | mana within 70; Chromaggus 0.938, OOM 109 s of 115 (unchanged) |
+| priest_holy_raid | -0.008 to +0.005 | mana within 15 |
 
-No row moved by 0.02 carry in the wrong direction; the new list is a small gain for both paladin presets. Gear picks
-are `healer_gear`'s to judge.
-
-No healer runs out of mana before its fight ends at the boss files' lengths (paladin tank Chromaggus OOM 149 s
-against 115 s, unchanged in kind). Paladin tank Ragnaros deaths (81% tank) are the encounter's known
-unhealable state, as before.
+No floor verdict flipped. The known mana failures stand: Holy priest tank Chromaggus (-20261125-1) and Discipline
+tank Chromaggus (-20261104-2) still run dry before 115 s; the new lists change neither. Ragnaros tank rows (84-91%
+deaths) are the encounter's known unhealable state.
 
 ## Rotation lines
 
-No APL changed since pass 43, so I tried no new one-line changes. The open findings stand as filed.
+No APL changed since pass 44, so I tried no new one-line changes. The open findings stand as filed.
 
 `ref/healer_bench/summary.tsv` was re-based on this run.

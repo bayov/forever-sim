@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T12:50:39Z",
- "pass": 102,
+ "last_pass_at": "2026-12-07T19:08:45Z",
+ "pass": 103,
  "result": "quiet",
- "note": "d20ea619b..aae89c250: sim/shaman/talents.go comment-only (Maelstrom/Brain Hacker note), report_hashes, rotopt gear re-ranks (paladin, warlock, druid; equipment only). apl_logic_diff: 0 APL files. No req rotation or trinket slot changed.",
+ "note": "aae89c250..86100bc47: apl_logic_diff 0 APL files; sim: Windfury Totem strike as special (core/spell_outcome.go), Maelstrom Weapon x Concussion and no Flurry from item-proc crits (shaman/talents.go). Hunter/priest gear re-ranks: no req rotation changed; priest trinket slots only swapped order; hunter__lone-wolf.Dwarf race req removed. Fury HS 60 re-checked: 50 and 70 both lose. Baseline refreshed.",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_ba4bd13_3000it_seed424242.tsv",
- "checked_at": "2026-12-07T13:07:08Z"
+ "baseline": "baseline_86100bc_3000it_seed424242.tsv",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

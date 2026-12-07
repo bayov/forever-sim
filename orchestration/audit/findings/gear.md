@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### gear-20261207-1: Hunter Survival list (989.5, sim 8158e1880+) sits 2.9% under its report request (1018.1)
+- severity: medium (about 29 DPS; the other three hunter lists are 1.2-1.4% over their requests on sim f8bae4308)
+- affects: Hunter SV (Orc Horde list, three requests)
+- found: 2026-12-07, master 86100bc47
+- evidence: `jq .dps,.sim ui/hunter/bis/level60_phase0_hunter_sv.bis.json` = 989.51, 8158e1880012+; shared run `runs/master/summary.tsv` hunter__survival 1018.12 (hunter__survival-wolf 994.3). BM/MM/LW lists were made on f8bae4308 and sit 11-14 DPS over their requests. The SV list's sim commit is older and carries a dirty-tree marker. Not measured further; the gap may be talents or the sim, not picks.
+- proposed fix: re-run the SV list on current master (bis_phase0.sh) or confirm the request's talents match the list's.
+- needs: orchestrator fix
+
 ### gear-20261206-4: Enhancement imp-gw request wears the pre-Dec 6 gear set
 - severity: low (5 slots, 1043.9 vs 1058.5 for the main build; the talents differ so the gap is not all gear)
 - affects: shaman__enhancement-imp-gw
@@ -22,6 +30,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-07 (pass 100): flags 184 -> 146 (67 open-above-pick, rest excluded or skipped). Rogue lists clean but Subtlety ranged Deep Jungle Rifle 1.21 over the pick (noise level). Ret still names the excluded Watcher's signet (275977).
 - 2026-12-07 (pass 101, master d20ea619b): flags 146 -> 80 (about 40 are DPS). Re-ranked and clean: Hunter BM/MM/SV/LW (faction copies too), Balance (both), Feral (both). Still not re-ranked: Shadow (Mindfang +6.2, Tome of Shadow Force +4.2, Watcher's signet 275977 picked), Smite (Hand of Edward +10.5, signet picked), Retribution (signet 275977; Heart of Wyrmthalak +2.8). Small leftovers: MM Mark of Fordring +1.26.
 - 2026-12-07 (pass 102, master aae89c250): flags 80 -> 53 (98 lines incl. tank/healer). Retribution (3 sets), Affliction (both factions), Balance/Balance Horde re-ranked, clean of flags, no excluded signet. Still not re-ranked: Shadow (Mindfang +6.2, Tome of Shadow Force +4.2, signet 275977) and Smite (Hand of Edward +10.5, Mindfang +9.3, signet 275977). Lists vs shared run (180s): Ret 983.9 vs 971.2, Affliction 960.3 vs 949.3, Balance 888.5 vs 869.9; no sim change since the lists' sim 8158e1880 (1-2%, the standing fight difference; noted).
+- 2026-12-07 (pass 103, master 86100bc47): flags 53 -> 20 (about 7 DPS: Arms Darkmoon Maelstrom +2.0, Demonology Stylus +1.4, Enhancement Unstoppable Force +3.9 and Dryad's +1.4, Subtlety rifle +1.2; the rest tank/healer). Hunter BM/MM/SV/LW re-ranked on every slot (7% hit), requests and race rows regenerated; Shadow and Smite lists (12-06) no longer flagged, but still dated 12-06 (Shadow 963.5 vs report 949.0, Smite 708.4 vs 699.2, 1-1.5%, noted).
 - proposed fix: re-rank each class on the item pool (bis_phase0.sh), then regenerate its requests; start with those already named in gear-20261206-1 (rogues, Marksmanship, Lone Wolf) since they are stale on the sim too. Re-run Mage Frostfire without the Warden signet.
 - needs: orchestrator fix
 

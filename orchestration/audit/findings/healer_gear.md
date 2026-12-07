@@ -12,6 +12,7 @@
 - new evidence (2026-12-06, master d7ac19d259): 86a5026eb retuned the paladin_holy requests for the Dec 7 tuning (equipment unchanged, requests still equal the gear set); phase0_check now flags paladin_holy list score 145.88 as -2.1% off the Healing bench's 148.94, so the list's score is stale after the retune. Other four healer rows within tolerance.
 - new evidence (2026-12-07, master d20ea619): phase0_check also flags druid_restoration list 146.81 (-3.7% off the Healing bench 152.51) and shaman_restoration 145.74 (-3.1% off 150.39); the bench tgz (a1409d3ca, 12-05) predates the new lists (made 12-07), so it is likely just stale, not yet a list error. Recheck after the next bench refresh.
 - new evidence (2026-12-07, master aae89c250): paladin_holy re-ranked (list 145.37, sim 6ccf655471ee); phase0_check still -2.4% off the bench 148.94, same stale-tgz pattern; recheck after the bench refresh.
+- new evidence (2026-12-07, master 86100bc47): priest_holy re-ranked (list 150.64, sim f68f1d4f9cd5) and phase0_check now flags it -4.0% off the bench 156.90; druid -3.7%, shaman -3.1%, paladin -2.4%; all against the same pre-list bench tgz, recheck after its refresh. Priest requests equal the sets.
 - proposed fix: score the final set with the full carry at -heal-seed 101 and at healbench's seed; if healscore's linear estimate (docs/healing_sim.md, The rotopt objective) is what's off, re-rank the picks that won by less than the gap with the full carry.
 - needs: worker fix
 

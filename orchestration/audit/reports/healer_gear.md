@@ -1,13 +1,12 @@
-# healer_gear pass 29 (master aae89c250)
+# healer_gear pass 30, master 86100bc47
 
-Changed since d20ea619: standards.md (7, 11, 42, 43 edits), phase0_specs.json (enh_report row, DPS), paladin_holy gear set and both requests.
+Changed since aae89c250: priest_holy and priest_discipline gear sets, their requests, phase0_specs.json (priest rows).
 
-| check | result |
-|---|---|
-| phase0_check, healer rows | only the bench-score flag: paladin_holy 145.37 vs bench 148.94 (-2.4%), bench tgz predates the list; noted under -20261126-1 |
-| paladin_holy requests wear the set | yes, both (17 items, ids/enchants/suffix identical to gear set) |
-| other-faction set | none exists for paladin_holy (Human Alliance list) |
-| new picks | 271957, 272405, 250600, 22326, 13178, 279262 etc: phase0_check raises no pool, source or faction flag |
-| open findings | -20261126-1 only; no new findings |
+| spec | list score | changes | requests wear set | other-faction sets |
+|---|---|---|---|---|
+| priest_holy | 150.64 (f68f1d4f9cd5) | wand Lunar Wand of the Channeler (15283, suffix) to Ritssyn's Wand of Bad Mojo (22408); back enchant 1888 to 884 | yes (tank and raid) | none (Alliance-only Human list) |
+| priest_discipline | 134.24 | chest enchant 1254966 to 1891 | yes (tank; no raid role) | none |
 
-Not checked by hand: per-item effect modelling of the new paladin picks beyond phase0_check (no sims this pass).
+phase0_check: no item exclusions or synthetic items for any healer row. Score flags (list vs Healing bench tgz): priest_holy -4.0%, druid -3.7%, shaman -3.1%, paladin -2.4%. The bench tgz predates the lists, so likely stale; tracked under healer_gear-20261126-1 (evidence added).
+Effects: no new unmodelled effect (22408 is a plain wand, also worn by mage lists). Not simmed (sims: false).
+Result: quiet.

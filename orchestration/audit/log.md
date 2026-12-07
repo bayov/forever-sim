@@ -906,3 +906,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-07 13:07 | tank_rotations | pass 49 | master aae89c250 | quiet | paladin rotation changes all lose or tie
 2026-12-07 13:07 | tank_gear | pass 31 | master aae89c250 | no new findings | 3 resolved; Warden Horde-only items still open
 2026-12-07 13:07 | tank_fairness | pass 51 | master aae89c250 | quiet | paladin now first at all three weights; 1 resolved
+2026-12-07 19:18 | results | pass 133 | master 86100bc47 | quiet | update to open results-20261206-1; Windfury/shaman moves traced to commits
+2026-12-07 19:18 | rotations | pass 103 | master 86100bc47 | quiet | no APL change; new 3000it baseline; HS threshold 60 holds
+2026-12-07 19:18 | gear | pass 103 | master 86100bc47 | 1 new finding | gear-20261207-1 (medium): Hunter SV list 2.9% under its report request
+2026-12-07 19:18 | consumables | pass 136 | master 86100bc47 | quiet | only known Phase 0 hits
+2026-12-07 19:18 | mechanics | pass 130 | master 86100bc47 | 2 new findings | both low: Windfury strike block-crit outcome table; stale notes.md To Verify
+2026-12-07 19:18 | fairness | pass 84 | master 86100bc47 | 1 new finding | fairness-20261207-3 (high): published report predates Windfury Totem special fix; melee builds 8-49 DPS under
+2026-12-07 19:18 | healer_mechanics | pass 49 | master 86100bc47 | quiet | shaman changes don't touch healing
+2026-12-07 19:18 | healer_rotations | pass 45 | master 86100bc47 | quiet | only priest rows moved, within threshold
+2026-12-07 19:18 | healer_gear | pass 30 | master 86100bc47 | quiet | priest re-rank; evidence added to healer_gear-20261126-1
+2026-12-07 19:18 | healer_fairness | pass 49 | master 86100bc47 | quiet | ranking unchanged; 1 resolved
+2026-12-07 19:18 | tank_mechanics | pass 51 | master 86100bc47 | quiet | Windfury special affects all tanks, behaviour correct
+2026-12-07 19:18 | tank_rotations | pass 50 | master 86100bc47 | quiet | Warden rows within noise
+2026-12-07 19:18 | tank_gear | pass 32 | master 86100bc47 | quiet | no tank row changed
+2026-12-07 19:18 | tank_fairness | pass 52 | master 86100bc47 | quiet | ranking unchanged

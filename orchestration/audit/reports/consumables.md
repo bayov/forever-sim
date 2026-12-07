@@ -1,10 +1,10 @@
-# Consumables pass 135 (master aae89c250)
+# Consumables pass 136, master 86100bc47
 
-Result: quiet. No new findings; open findings unchanged.
+Result: quiet. Last audited master aae89c250; wago latest build 1.60.1.71309 (unchanged).
 
-Checked, moved since d20ea619b:
-- standards.md: rule 7, 11, 42 and 43 text edits only; nothing changes a consumable or buff rule.
-- Gear sets (balance, ret, ret_shock, ret_undead, affliction, affliction_alliance): item swaps only; no enchant changes in the DPS sets. Holy and protection paladin sets are out of scope.
-- scan.sh on master: banned hits are the Phase 0 gear sets' 2544 / 1248805 enchants, which the gear pass owns (unchanged from earlier passes). Counts as expected (minor-armor effects 3 lines listed, MobTypeUnknown default, melee air/weapon totems as ruled).
-- Client build 1.60.1.71309 unchanged.
-- No sim code, mksettings or presets.ts moved.
+Moved: 14 gear sets only (hunter bm/lw/mm/sv incl. alliance/horde, shadow and smite priest, healing priest discipline/holy). No presets.ts, mksettings, sim/core or enchant code changed.
+- Hunter and priest DPS sets: item swaps only; no enchant fields changed.
+- Healing priest sets changed enchants (1254966 to 1891, 1888 to 884); out of scope (healer).
+- scan.sh banned list: only the known Phase 0 2544 / 1248805 hits (see open findings 20261205-1).
+
+No open items beyond the existing findings.

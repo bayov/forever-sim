@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T12:50:22Z",
- "pass": 31,
- "result": "findings",
+ "last_pass_at": "2026-12-07T18:52:10Z",
+ "pass": 32,
+ "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T13:07:08Z",
- "note": "Pass 31: paladin re-ranked lists clean (request==set, no Watchers rings, no faction mix; Max survival Alliance copy ok). Resolved 1,2,3. Open 4, 20261126-4."
+ "checked_at": "2026-12-07T19:18:47Z",
+ "note": "Pass 32: only change was priest (healer) rows of phase0_specs.json; no tank row, set or request changed. Open 4, 20261126-4 unchanged."
 }

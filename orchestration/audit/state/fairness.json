@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T12:55:05Z",
- "pass": 83,
+ "last_pass_at": "2026-12-07T19:18:30Z",
+ "pass": 84,
  "result": "findings",
- "baseline": "aae89c250afd167b9fb6444c9d2bcb392183655d",
+ "baseline": "86100bc47acddb48050b01f05bfafcd79183f574",
  "client_build": "1.60.1.71309",
- "baseline_note": "aae89c250: 5k race sweep of the 7 changed Balance/paladin/Affliction base requests on the shared aae89c250 CLI; other 36 lines carried from d20ea619b (no sim/request change)",
- "note": "Master aae89c250: skip ruling (skips bind only the character list) and Balance/Affliction/paladin re-ranks; moves attributed (Balance +13.5, Ret +10.8, Sub Holy +10.9). New fairness-20261207-2 (hunters/enh_report not re-picked, +8 to +21). Resolved -20261206-2.",
- "checked_at": "2026-12-07T13:07:08Z"
+ "baseline_note": "86100bc47: full 5k race sweep of all 43 base requests on the shared 86100bc47 CLI",
+ "note": "Master 86100bc47: Windfury Totem strike special (105545876), shaman fixes, hunter and priest re-ranks; all moves attributed. New fairness-20261207-3 (published report predates the WF fix, melee 8-49 low). -20261207-2 hunter part done, Enhancement open.",
+ "checked_at": "2026-12-07T19:18:47Z"
 }

@@ -1,16 +1,16 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T12:50:22Z",
- "pass": 48,
+ "last_pass_at": "2026-12-07T18:55:00Z",
+ "pass": 49,
  "result": "quiet",
- "note": "Pass 48, master aae89c250: sim/shaman/talents.go changed a Maelstrom Weapon comment only (ceca6a3de); the Holy paladin healbench requests re-ranked to plain stat items and stat enchants (072a86888), dropping a lone Devout Skirt (no set bonus either side). No heal, talent or engine change.",
+ "note": "Pass 49, master 86100bc47: sim/shaman/talents.go changed Flurry (no Flurry from item proc-hit crits, ec95bcc0e) and Maelstrom Weapon's Lightning Bolt damage to a separate multiplier (86e2e0f32), both DPS-only; priest healbench requests swapped stat-only enchants (1891, 884) and the Holy wand (22408). No heal, talent or engine change.",
  "client_build": "1.60.1.71309",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-05T02:13:00Z",
   "prev": "https://us.forums.blizzard.com/en/wow/t/2403040/19"
  },
- "checked_at": "2026-12-07T13:07:08Z"
+ "checked_at": "2026-12-07T19:18:47Z"
 }

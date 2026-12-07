@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T13:05:00Z",
- "pass": 129,
- "result": "quiet",
- "note": "Gate: sim/shaman/talents.go (ceca6a3de, comment only: Maelstrom Weapon item-proc note now cites wowsims/forever 97ea16a790 rolling the stack; code unchanged) and report_hashes.txt. No newer build than 71309, no Forever hotfix push past 114696 on wago.tools, hotfix thread t/2403040 unchanged (17 posts, last 2026-12-05T02:13Z), dev notes unchanged, blue tracker has only a Midnight post since; no daily-update ledger commits.",
+ "last_pass_at": "2026-12-07T18:53:34Z",
+ "pass": 130,
+ "result": "findings",
+ "note": "Gate: 105545876 (Windfury Totem strike special table under Forever, log-sourced; block/crit order low finding 20261207-2, stale notes.md To Verify 20261207-1), ec95bcc0e and 86e2e0f32 (shaman, log-sourced / standing multiply rule; 408505 has no damage row in 71309). No newer build than 71309 (probe 300); t/2403040 17 posts (last 2026-12-05T02:13Z), t/2360696 unchanged; no forever-update merge.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T13:07:08Z",
+ "checked_at": "2026-12-07T19:18:47Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

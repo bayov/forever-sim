@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "aae89c250afd167b9fb6444c9d2bcb392183655d"
+  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
  },
- "last_pass_at": "2026-12-07T13:01:45Z",
- "pass": 44,
+ "last_pass_at": "2026-12-07T19:10:01Z",
+ "pass": 45,
  "result": "quiet",
- "note": "Pass 44, master aae89c250: Holy paladin Phase 0 gear re-rank (072a86888, 2e9158975) moved only the 14 paladin rows (tank mean +0.019, raid +0.013 carry); old requests reproduce the old ref exactly. Shaman talents.go change is a comment. No APL, sim, encounter or healbench change. Ref re-based.",
+ "note": "Pass 45, master 86100bc47: Priest Phase 0 gear re-ranks (e6ce6f1f0, 11148d47d, 1235c99bb) moved only the 21 priest rows, all within 0.011 carry; Disc/Holy tank Chromaggus OOM unchanged (104 / 109 s). Windfury/Flurry/Maelstrom engine changes do not reach healbench. No APL, encounter or healbench change. Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-07T13:07:08Z"
+ "checked_at": "2026-12-07T19:18:47Z"
 }
