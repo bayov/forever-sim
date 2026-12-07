@@ -39,7 +39,8 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   3,000) for theirs; Flurry from proc hits' crits 1.9 for ours; -8.0 left, the 12-01 rows (the totem's
   strike for theirs, Blood Fury's weapon damage, Stormstrike's speed, Crusader for ours). Imp-gw wields
   The Blackrock Slicer: its Wound giving a stack in theirs 17.5, Flurry 2.7 for ours, -16.2 left, the
-  same rows plus Judgement of Wisdom on avoided swings (499 mana, about 4.5 of Fire Nova) and the chili
+  same rows plus 499 mana a fight from Judgement of Wisdom (about 4.5 of Fire Nova; not the avoided
+  swings rule, which matches, likely Wound's hit rolling it in ours, not traced) and the chili
   from Wound. Elemental not rerun; on 12-03 -0.2 (Mana Tide +1.0), its rank 9 Lightning Bolts (3.7 casts
   to 2.4, mana) not traced.
 - **Druid:** Feral -34.8 (duty -34.9): Shadowmeld into Ravage 19.3, Darkmoon Card: Maelstrom 6.7, and
@@ -69,7 +70,7 @@ assumption key), **Evidence** (ours on evidence), **Choice** (engine or fight, n
 | Windfury Totem's +246 attack power | A buff with 2 charges, so the next swing or ability after the extra attack takes it too (`sim/core/buffs.go:2112-2117`) | On the extra strike only (`sim/core/buffs/drivers.go:253-320`) | Ruling (2026-11-15, kept 2026-12-01), Open for a log. For ours (2026-12-01): Fury 3.8, Fury 2H 2.8, Arms 2.9, Dragonkin 2.7, rogues 1.6 to 2.6, Survival 3.0. With Blood Fury's weapon damage it is the "physical hits bigger in ours" of the 2026-11-22 gaps: flipped, Subtlety's white hits went from 0.66% bigger to 0.02%, Fury's and Arms' from 1.2% to 0.2% |
 | Raid damage taken | 2 hits a minute of 1,500 (standards 24) | None | Choice. `--no-raid-damage`. Rage (2026-12-01): Fury 19.3, Fury 2H 23.0, Arms 16.5, Dragonkin 18.3. Casters and hunters in their tables |
 | Off-GCD items (Thistle Tea, Cold Blood, Bloodrage) | Fire when the rotation says | Only at the next GCD check; Thistle Tea at energy <= 0 never fires | Choice. For ours (2026-12-01): Thistle Tea Feral 18.7, Seal Fate Daggers 15.9, Combat Swords 12.8, about 1 elsewhere; Bloodrage on Arms about 6 (2.7 casts to 2.1). Cold Blood's 1.0 a fight to 0.35 was the converter (fixed 2026-11-15, now 1.0 both) |
-| Judgement of Wisdom on avoided white swings | Missed and dodged swings roll it too (`sim/core/debuffs.go:~578`, a Classic comment; `sim/shaman/enhancement/mana_returns_test.go:13-41` asserts it, 9eef440fb) | Landed swings only (their 9f254e8d87, 2026-11-09, a level 41 log with the miss counts in their DB row; `sim/core/judgement_of_wisdom_test.go`) | Open, likely ours: ask the user, don't fix unasked. Survival 3.8 for ours (2026-11-22, mana); Enhancement imp-gw 499 mana a fight, about 4.5 of Fire Nova (2026-12-07) |
+| Judgement of Wisdom on avoided white swings | Landed swings only under Forever since bd7029410 (2026-11-22, `sim/core/debuffs.go` newJudgementOfWisdomAura) | Landed swings only (their 9f254e8d87, a level 41 log) | Matched, settled 2026-12-07 by the user's logs (0 of 501 avoided swings paid, 1,277 of 2,604 landed; notes.md Paladin). This row said ours still rolled them; it was stale. The 499 mana a fight ours had over theirs on Enhancement imp-gw (2026-12-07, about 4.5 of Fire Nova) comes from something else, not traced: likely The Blackrock Slicer's Wound hit rolling it in ours (only imp-gw wields it). Survival 3.8 for ours on 2026-11-22 was before the fix |
 | Blood Fury's weapon damage | +10% of weapon average damage beside +10% AP (beta sheets, logs) | AP only | Evidence (their bug, not reported). For ours: 2026-12-01 Fury 3.7, Fury 2H 4.4, Arms 4.0, Dragonkin 4.2, Survival 1.7; 2026-11-24 Combat Swords 4.5, Enhancement 3.7, Beast Mastery 1.8 |
 
 ## Hunter
