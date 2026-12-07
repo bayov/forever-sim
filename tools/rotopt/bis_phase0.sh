@@ -374,8 +374,8 @@ not_picks="$exclude${skipped:+,$skipped}"
 # Enhancement, not for every spec that can wield it. pinned_for gives one spec's pins.
 pinned="$(jq -r '[.items[] | select(.pin) | .id] | join(",")' "$pool")"
 pinned_for() {
-	jq -r --arg s "$1" --arg ids "$pinned" --slurpfile c "$content" '
-		[$ids | split(",")[] | select(. != "") | select(($c[0][.].pinFor // [$s]) | index($s))] | join(",")' <<<null
+	jq -nr --arg s "$1" --arg ids "$pinned" --slurpfile c "$content" '
+		[$ids | split(",")[] | select(. != "") | select(($c[0][.].pinFor // [$s]) | index($s))] | join(",")'
 }
 pool_flags="-gear-pool $pool -gear-pool-phase $phase"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
