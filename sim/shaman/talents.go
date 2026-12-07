@@ -652,7 +652,10 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 	// effect, the stack cap, gets curve 129215: 5 at every rank. The PPM (curve 128299) and the 20%
 	// a stack are unchanged, and the in-game tooltip (Dec 6) reads 7% / 53% / 20% / 12% at 4/5 and
 	// 9% / 58% / 20% / 15% at 5/5 (3.5 speed). The spell hit needs no stack. The damage goes on the
-	// Lightning Bolt casts, not their overloads, as an additive percent modifier like Concussion.
+	// Lightning Bolt casts, not their overloads, as its own factor: 1.75 times Concussion's 1.05 at
+	// five stacks, not 1.80. The client multiplies two percent damage modifiers (aura 108) on one
+	// spell under Forever (the beta's Fire Nova, shaman_audit.md 5.6; notes.md, the mage's, settled
+	// 2026-10-23), and wowsims/forever does the same (user's go, 2026-12-07; notes.md To Verify).
 	points := float64(shaman.Talents.MaelstromWeapon)
 	ppm := 2 * points
 	castTimeReductionPerStack := .04 * points
@@ -704,7 +707,7 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 
 				spell.CastTimeMultiplier -= castTimeReductionPerStack * float64(stacks)
 				spell.Cost.Multiplier -= costReductionPerStack * stacks
-				spell.DamageMultiplierAdditive += damagePerStack * float64(stacks)
+				spell.DamageMultiplier *= (1 + damagePerStack*float64(newStacks)) / (1 + damagePerStack*float64(oldStacks))
 			}
 			if shaman.MaelstromReadyAura != nil && newStacks == aura.MaxStacks && oldStacks < newStacks {
 				shaman.MaelstromReadyAura.Activate(sim)

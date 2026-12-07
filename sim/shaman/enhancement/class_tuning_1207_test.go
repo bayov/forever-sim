@@ -66,7 +66,8 @@ func TestOrcShamanLightningMasteryTwoMinutes(t *testing.T) {
 // TestOrcShamanMaelstromWeaponSpellHitAndBoltDamage checks "Maelstrom Weapon now also increases
 // Spell Hit chance by 1/3/5/7/9% and increases damage done by Lightning Bolt per stack of Maelstrom
 // by 3/6/9/12/15%", read as both by talent rank: a flat 1/3/5/7/9% spell hit, and 3% a stack per
-// rank on the Lightning Bolt the stacks go into, gone once the bolt has used them.
+// rank on the Lightning Bolt the stacks go into, gone once the bolt has used them. The bonus is a
+// factor of its own, multiplying the others (Concussion), not added to them.
 func TestOrcShamanMaelstromWeaponSpellHitAndBoltDamage(t *testing.T) {
 	_, base := newShamanSim(newOrcShaman(60, "", &proto.EnhancementShaman_Options{}), &proto.Debuffs{}, 2)
 	baseHit := base.GetStat(stats.SpellHit)
@@ -80,20 +81,23 @@ func TestOrcShamanMaelstromWeaponSpellHitAndBoltDamage(t *testing.T) {
 
 		lb := topRank(t, "Lightning Bolt", enh.LightningBolt)
 		mw := enh.MaelstromWeaponAura
-		lbBase := lb.DamageMultiplierAdditive
+		lbBase, lbAdditive := lb.DamageMultiplier, lb.DamageMultiplierAdditive
 		at(sim, 0.5, func(sim *core.Simulation) {
 			enh.AutoAttacks.CancelAutoSwing(sim)
 			for stacks := 1; stacks <= 5; stacks++ {
 				mw.Activate(sim)
 				mw.SetStacks(sim, int32(stacks))
-				want := .03 * float64(points*stacks)
-				if got := lb.DamageMultiplierAdditive - lbBase; math.Abs(got-want) > 1e-9 {
-					t.Errorf("Maelstrom Weapon %d with %d stacks: Lightning Bolt deals +%.2f, want +%.2f", points, stacks, got, want)
+				want := 1 + .03*float64(points*stacks)
+				if got := lb.DamageMultiplier / lbBase; math.Abs(got-want) > 1e-9 {
+					t.Errorf("Maelstrom Weapon %d with %d stacks: Lightning Bolt deals x%.2f, want x%.2f", points, stacks, got, want)
+				}
+				if lb.DamageMultiplierAdditive != lbAdditive {
+					t.Errorf("Maelstrom Weapon %d with %d stacks: Lightning Bolt's additive bonus moved to %.2f, want it a factor of its own", points, stacks, lb.DamageMultiplierAdditive)
 				}
 			}
 			castNow(t, sim, enh, lb)
-			if mw.IsActive() || math.Abs(lb.DamageMultiplierAdditive-lbBase) > 1e-9 {
-				t.Errorf("Maelstrom Weapon %d: after the bolt, stacks up %v and its bonus +%.2f, want gone", points, mw.IsActive(), lb.DamageMultiplierAdditive-lbBase)
+			if mw.IsActive() || math.Abs(lb.DamageMultiplier/lbBase-1) > 1e-9 {
+				t.Errorf("Maelstrom Weapon %d: after the bolt, stacks up %v and its bonus x%.2f, want gone", points, mw.IsActive(), lb.DamageMultiplier/lbBase)
 			}
 		})
 		runSim(sim)
