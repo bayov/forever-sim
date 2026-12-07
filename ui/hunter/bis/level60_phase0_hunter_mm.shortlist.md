@@ -1,6 +1,6 @@
 # Shortlist: hunter_mm
 
-Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `624b56ad8ddc4d2909ed`, in 3m24s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `66fa0822196a4bb561f9`, in 3m30s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -54,7 +54,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Pendant of Celerity (22340) | 7.6 |  |  |  | 7.6 | 16.7 | 7.6 | top, current | yes |
+| 1 | Pendant of Celerity (22340) | 7.6 |  |  |  | 7.6 | 16.7 | 7.6 | top, current |  |
 | 2 | Mark of Fordring (15411) | 16.5 |  |  |  | 16.5 | 16.1 | 16.5 | top, guide |  |
 | 3 | Beads of Ogre Might (22150) | 6.2 |  |  |  | 6.2 | 15.3 | 6.2 | top, guide |  |
 | 4 | Amulet of the Darkmoon (19491) | 14.4 |  |  |  | 14.4 | 14.1 | 14.4 | top, guide |  |
@@ -456,7 +456,7 @@ Weights per point (the six largest):
 | 1 | Beastslayer's Trident (279910) | 19.6 |  | -0.1 |  | 19.6 | 34.1 | 19.6 | top, top two-hand, guide |  |
 | 2 | Warmonger (13052) | 0.0 |  | 0.1 |  | 0.1 | 27.9 | 0.1 | top, top two-hand |  |
 | 3 | Flameslash Crescent (280056) | 12.0 |  | -0.2 |  | 11.8 | 25.5 | 11.8 | top, top two-hand |  |
-| 4 | Bear Poking Stick (274419) | 25.1 |  |  |  | 25.1 | 24.7 | 25.1 | top, top two-hand, current |  |
+| 4 | Bear Poking Stick (274419) | 25.1 |  |  |  | 25.1 | 24.7 | 25.1 | top, top two-hand, current | yes |
 | 5 | Peacemaker (18725) | 24.2 |  | -0.2 |  | 24.0 | 23.4 | 24.0 | top, top two-hand, guide |  |
 | 6 | Ironbark Staff (20220) | 23.8 |  | -0.5 |  | 23.3 | 22.9 | 23.3 | top, top two-hand |  |
 | 7 | Huntsman's Harpoon (22314) | 22.7 |  | 0.4 |  | 23.1 | 22.8 | 23.1 | top, top two-hand, guide |  |

@@ -1,7 +1,7 @@
 {
  "spec": "hunter_mm",
  "made": "2026-12-07",
- "cacheKey": "624b56ad8ddc4d2909ed",
+ "cacheKey": "66fa0822196a4bb561f9",
  "n": 20,
  "regimes": [
   "current",
@@ -47,7 +47,7 @@
    "Spirit -0.0000"
   ]
  },
- "seconds": 204.299802485,
+ "seconds": 209.988998454,
  "slots": {
   "back": [
    {
@@ -5041,7 +5041,8 @@
      "top",
      "top two-hand",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -6216,8 +6217,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "neck",

@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 1032.37,
   "made": "2026-12-07",
-  "sim": "e4ec0904cc34",
+  "sim": "93aeb94c1652+",
   "slots": {
     "head": [
       {
@@ -223,7 +223,7 @@
       {
         "id": 22150,
         "name": "Beads of Ogre Might",
-        "dps": 1030.82,
+        "dps": 1030.83,
         "loss": 1.54,
         "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
       },
@@ -231,7 +231,7 @@
         "id": 12048,
         "suffix": 358,
         "name": "Prismatic Pendant of Agility",
-        "dps": 1029.56,
+        "dps": 1029.57,
         "loss": 2.8,
         "note": "Random world drop"
       },
@@ -289,7 +289,7 @@
         "id": 12035,
         "suffix": 212,
         "name": "Obsidian Pendant of Agility",
-        "dps": 1027.47,
+        "dps": 1027.48,
         "loss": 4.89,
         "note": "On AH ~3.5g"
       },
@@ -297,7 +297,7 @@
         "id": 12026,
         "suffix": 212,
         "name": "Quicksilver Pendant of Agility",
-        "dps": 1027.47,
+        "dps": 1027.48,
         "loss": 4.89,
         "note": "Random world drop"
       },
@@ -305,7 +305,7 @@
         "id": 12045,
         "suffix": 212,
         "name": "Swamp Pendant of Agility",
-        "dps": 1027.47,
+        "dps": 1027.48,
         "loss": 4.89,
         "note": "Random world drop"
       },
@@ -319,7 +319,7 @@
       {
         "id": 12929,
         "name": "Emberfury Talisman",
-        "dps": 1026.89,
+        "dps": 1026.9,
         "loss": 5.47,
         "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire"
       },
@@ -357,19 +357,19 @@
         "id": 12044,
         "suffix": 173,
         "name": "Arctic Pendant of Agility",
-        "dps": 1026.06,
+        "dps": 1026.07,
         "loss": 6.3
       },
       {
         "id": 19618,
         "name": "Maelstrom's Tendril",
-        "dps": 1026.06,
+        "dps": 1026.07,
         "loss": 6.3
       },
       {
         "id": 19535,
         "name": "Scout's Medallion",
-        "dps": 1026.06,
+        "dps": 1026.07,
         "loss": 6.3
       },
       {
@@ -2325,262 +2325,247 @@
         "note": "Dala Fairmaw (npc 256629), zone 616, likely Mount Hyjal"
       },
       {
+        "id": 18725,
+        "name": "Peacemaker",
+        "dps": 1031.42,
+        "loss": 0.95,
+        "note": "Magistrate Barthilas (Strat)"
+      },
+      {
         "id": 280021,
         "name": "Tooth of the Matriarch",
-        "dps": 1019.45,
-        "loss": 12.92,
-        "with": 12783,
+        "dps": 1031.3,
+        "loss": 1.07,
+        "with": 280021,
         "note": "Direhorn Matriarch"
+      },
+      {
+        "id": 12783,
+        "name": "Heartseeker",
+        "dps": 1031.02,
+        "loss": 1.35,
+        "with": 280021,
+        "note": "Blacksmithing craft, plans from Cannon Master Willey · needs 6 Azerothian Diamond and 6 Large Opal, over 300g"
+      },
+      {
+        "id": 20220,
+        "name": "Ironbark Staff",
+        "dps": 1030.96,
+        "loss": 1.41,
+        "avail": "doubtful",
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 286613,
         "name": "King Mosh's Tooth",
-        "dps": 1019.4,
-        "loss": 12.97,
-        "with": 12783,
+        "dps": 1030.58,
+        "loss": 1.79,
+        "with": 280021,
         "note": "King Mosh · Un'Goro Crater"
+      },
+      {
+        "id": 22314,
+        "name": "Huntsman's Harpoon",
+        "dps": 1030.27,
+        "loss": 2.1,
+        "note": "Isalien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 18520,
+        "name": "Barbarous Blade",
+        "dps": 1029.86,
+        "loss": 2.51,
+        "note": "dungeon: Dire Maul, King Gordok (from item_pool.json, 2026-12-06)"
       },
       {
         "id": 12527,
         "suffix": 172,
         "name": "Ribsplitter of Agility",
-        "dps": 1018.61,
-        "loss": 13.76,
-        "with": 12783,
+        "dps": 1029.8,
+        "loss": 2.57,
+        "with": 280021,
         "note": "dungeon: Blackrock Depths · dungeon: Blackrock Depths, Trash (from item_pool.json, 2026-12-06)"
-      },
-      {
-        "id": 250618,
-        "name": "Bagh Nakh",
-        "dps": 1017.38,
-        "loss": 14.99,
-        "with": 12783,
-        "note": "Blacksmithing · plans from Meilosh (Timbermaw Exalted, 10.5g)"
-      },
-      {
-        "id": 18737,
-        "name": "Bone Slicing Hatchet",
-        "dps": 1017.38,
-        "loss": 14.99,
-        "with": 12783,
-        "note": "Maleki the Pallid · Stratholme"
-      },
-      {
-        "id": 19542,
-        "name": "Scout's Blade",
-        "dps": 1017.38,
-        "loss": 14.99,
-        "with": 12783,
-        "note": "Warsong Outriders Revered · Kelm Hargunth, Ashenvale"
-      },
-      {
-        "id": 13036,
-        "name": "Assassination Blade",
-        "dps": 1016.52,
-        "loss": 15.85,
-        "with": 12783,
-        "note": "Random world drop · rare BoE, AH price not checked"
-      },
-      {
-        "id": 12940,
-        "name": "Dal'Rend's Sacred Charge",
-        "dps": 1016.52,
-        "loss": 15.85,
-        "with": 12783,
-        "note": "Warchief Rend Blackhand · Blackrock Spire"
-      },
-      {
-        "id": 12774,
-        "name": "Dawn's Edge",
-        "dps": 1016.52,
-        "loss": 15.85,
-        "with": 12783,
-        "note": "Blacksmithing 250 · plans (12821) from quest 5306, Snakestone of the Shadow Huntress (Blackrock Spire) · no raid material · quest chain not checked in game"
-      },
-      {
-        "id": 10697,
-        "name": "Enchanted Azsharite Felbane Dagger",
-        "dps": 1011.64,
-        "loss": 20.73,
-        "with": 12783
-      },
-      {
-        "id": 2163,
-        "name": "Shadowblade",
-        "dps": 1011.14,
-        "loss": 21.23,
-        "with": 12783,
-        "note": "Random world drop"
-      },
-      {
-        "id": 284101,
-        "name": "Blade of Senseless Slaughter",
-        "dps": 1010.47,
-        "loss": 21.9,
-        "with": 12783,
-        "note": "Duke Ragereaver · Eastern Plaguelands"
-      },
-      {
-        "id": 18725,
-        "name": "Peacemaker",
-        "dps": 1008.48,
-        "loss": 23.89,
-        "note": "Magistrate Barthilas (Strat)"
-      },
-      {
-        "id": 20220,
-        "name": "Ironbark Staff",
-        "dps": 1008.01,
-        "loss": 24.36,
-        "avail": "doubtful",
-        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
-      },
-      {
-        "id": 22314,
-        "name": "Huntsman's Harpoon",
-        "dps": 1007.32,
-        "loss": 25.05,
-        "note": "Isalien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
-      },
-      {
-        "id": 12621,
-        "name": "Demonfork",
-        "dps": 1006.95,
-        "loss": 25.42,
-        "with": 12783
-      },
-      {
-        "id": 13198,
-        "name": "Hurd Smasher",
-        "dps": 1006.95,
-        "loss": 25.42,
-        "with": 12783
-      },
-      {
-        "id": 11086,
-        "name": "Jang'thraze the Protector",
-        "dps": 1006.95,
-        "loss": 25.42,
-        "with": 12783
-      },
-      {
-        "id": 9380,
-        "name": "Jang'thraze the Protector",
-        "dps": 1006.95,
-        "loss": 25.42,
-        "unsourced": true,
-        "with": 12783,
-        "note": "Forever item with no source on wowhead yet"
-      },
-      {
-        "id": 6660,
-        "name": "Julie's Dagger",
-        "dps": 1006.95,
-        "loss": 25.42,
-        "with": 12783,
-        "note": "Random world drop"
-      },
-      {
-        "id": 13953,
-        "name": "Silent Fang",
-        "dps": 1006.95,
-        "loss": 25.42,
-        "with": 12783
-      },
-      {
-        "id": 18520,
-        "name": "Barbarous Blade",
-        "dps": 1006.92,
-        "loss": 25.45,
-        "note": "dungeon: Dire Maul, King Gordok (from item_pool.json, 2026-12-06)"
       },
       {
         "id": 15258,
         "suffix": 371,
         "name": "Divine Warblade of Agility",
-        "dps": 1005.92,
-        "loss": 26.45,
+        "dps": 1028.86,
+        "loss": 3.5,
         "note": "Random world drop · uncommon BoE with a random suffix (of Agility), AH price not checked"
+      },
+      {
+        "id": 250618,
+        "name": "Bagh Nakh",
+        "dps": 1028.62,
+        "loss": 3.75,
+        "with": 280021,
+        "note": "Blacksmithing · plans from Meilosh (Timbermaw Exalted, 10.5g)"
+      },
+      {
+        "id": 18737,
+        "name": "Bone Slicing Hatchet",
+        "dps": 1028.62,
+        "loss": 3.75,
+        "with": 280021,
+        "note": "Maleki the Pallid · Stratholme"
+      },
+      {
+        "id": 19542,
+        "name": "Scout's Blade",
+        "dps": 1028.62,
+        "loss": 3.75,
+        "with": 280021,
+        "note": "Warsong Outriders Revered · Kelm Hargunth, Ashenvale"
       },
       {
         "id": 15273,
         "suffix": 370,
         "name": "Death Striker of Agility",
-        "dps": 1005.23,
-        "loss": 27.14
+        "dps": 1028.18,
+        "loss": 4.19
+      },
+      {
+        "id": 15257,
+        "suffix": 370,
+        "name": "Shin Blade of Agility",
+        "dps": 1028.18,
+        "loss": 4.19
+      },
+      {
+        "id": 13036,
+        "name": "Assassination Blade",
+        "dps": 1028.17,
+        "loss": 4.19,
+        "with": 280021,
+        "note": "Random world drop · rare BoE, AH price not checked"
+      },
+      {
+        "id": 12940,
+        "name": "Dal'Rend's Sacred Charge",
+        "dps": 1028.17,
+        "loss": 4.19,
+        "with": 280021,
+        "note": "Warchief Rend Blackhand · Blackrock Spire"
+      },
+      {
+        "id": 12774,
+        "name": "Dawn's Edge",
+        "dps": 1028.17,
+        "loss": 4.19,
+        "with": 280021,
+        "note": "Blacksmithing 250 · plans (12821) from quest 5306, Snakestone of the Shadow Huntress (Blackrock Spire) · no raid material · quest chain not checked in game"
+      },
+      {
+        "id": 11931,
+        "name": "Dreadforge Retaliator",
+        "dps": 1027.78,
+        "loss": 4.59
+      },
+      {
+        "id": 279910,
+        "name": "Beastslayer's Trident",
+        "dps": 1026.76,
+        "loss": 5.61,
+        "note": "Quest reward (Wowhead source quest, no quest id known) · on timesaver.gg's Forever hunter BiS"
+      },
+      {
+        "id": 15256,
+        "suffix": 368,
+        "name": "Massacre Sword of Agility",
+        "dps": 1026.76,
+        "loss": 5.61,
+        "note": "Random world drop"
+      },
+      {
+        "id": 15272,
+        "suffix": 368,
+        "name": "Razor Axe of Agility",
+        "dps": 1026.76,
+        "loss": 5.61
+      },
+      {
+        "id": 15278,
+        "suffix": 368,
+        "name": "Solstice Staff of Agility",
+        "dps": 1026.76,
+        "loss": 5.61
+      },
+      {
+        "id": 18538,
+        "name": "Treant's Bane",
+        "dps": 1026.71,
+        "loss": 5.66,
+        "conditional": [
+          {
+            "label": "vs Plants",
+            "rank": 24,
+            "loss": 5.9
+          }
+        ]
+      },
+      {
+        "id": 15271,
+        "suffix": 367,
+        "name": "Colossal Great Axe of Agility",
+        "dps": 1026.05,
+        "loss": 6.31
       }
     ],
     "offhand": [
       {
-        "id": 12783,
-        "name": "Heartseeker",
-        "dps": 1019.45,
-        "loss": 12.92,
-        "with": 280021,
-        "note": "Blacksmithing craft, plans from Cannon Master Willey · needs 6 Azerothian Diamond and 6 Large Opal, over 300g"
-      },
-      {
         "id": 280021,
         "name": "Tooth of the Matriarch",
-        "dps": 1019.42,
-        "loss": 12.95,
+        "dps": 1031.3,
+        "loss": 1.07,
         "with": 280021,
         "note": "Direhorn Matriarch"
       },
       {
+        "id": 12783,
+        "name": "Heartseeker",
+        "dps": 1031.02,
+        "loss": 1.35,
+        "with": 280021,
+        "note": "Blacksmithing craft, plans from Cannon Master Willey · needs 6 Azerothian Diamond and 6 Large Opal, over 300g"
+      },
+      {
         "id": 286613,
         "name": "King Mosh's Tooth",
-        "dps": 1018.88,
-        "loss": 13.49,
+        "dps": 1030.58,
+        "loss": 1.79,
         "with": 280021,
         "note": "King Mosh · Un'Goro Crater"
       },
       {
         "id": 250618,
         "name": "Bagh Nakh",
-        "dps": 1016.9,
-        "loss": 15.47,
+        "dps": 1028.62,
+        "loss": 3.75,
         "with": 280021,
         "note": "Blacksmithing · plans from Meilosh (Timbermaw Exalted, 10.5g)"
       },
       {
         "id": 18737,
         "name": "Bone Slicing Hatchet",
-        "dps": 1016.9,
-        "loss": 15.47,
+        "dps": 1028.62,
+        "loss": 3.75,
         "with": 280021,
         "note": "Maleki the Pallid · Stratholme"
       },
       {
         "id": 19542,
         "name": "Scout's Blade",
-        "dps": 1016.9,
-        "loss": 15.47,
+        "dps": 1028.62,
+        "loss": 3.75,
         "with": 280021,
         "note": "Warsong Outriders Revered · Kelm Hargunth, Ashenvale"
       },
       {
-        "id": 280085,
-        "name": "Tunnelweb Pincer",
-        "dps": 1016.71,
-        "loss": 15.66,
-        "with": 280021,
-        "note": "Tunnelweb Matriarch · Forever rare, zone not in our data"
-      },
-      {
-        "id": 274383,
-        "name": "Kanai's Knife",
-        "dps": 1016.66,
-        "loss": 15.71,
-        "with": 280021,
-        "avail": "doubtful",
-        "note": "Quest: Soldier's Solace"
-      },
-      {
         "id": 287034,
         "name": "Grove Subjugator's Blade",
-        "dps": 1016.64,
-        "loss": 15.73,
+        "dps": 1028.23,
+        "loss": 4.14,
         "with": 280021,
         "avail": "doubtful",
         "note": "No known source"
@@ -2588,16 +2573,16 @@
       {
         "id": 13036,
         "name": "Assassination Blade",
-        "dps": 1016.61,
-        "loss": 15.76,
+        "dps": 1028.17,
+        "loss": 4.19,
         "with": 280021,
         "note": "Random world drop · rare BoE, AH price not checked"
       },
       {
         "id": 12774,
         "name": "Dawn's Edge",
-        "dps": 1016.61,
-        "loss": 15.76,
+        "dps": 1028.17,
+        "loss": 4.19,
         "with": 280021,
         "note": "Blacksmithing 250 · plans (12821) from quest 5306, Snakestone of the Shadow Huntress (Blackrock Spire) · no raid material · quest chain not checked in game"
       },
@@ -2605,8 +2590,8 @@
         "id": 15247,
         "suffix": 173,
         "name": "Bloodstrike Dagger of Agility",
-        "dps": 1016.19,
-        "loss": 16.18,
+        "dps": 1027.91,
+        "loss": 4.46,
         "with": 280021,
         "note": "Random world drop"
       },
@@ -2614,16 +2599,16 @@
         "id": 15246,
         "suffix": 173,
         "name": "Demon Blade of Agility",
-        "dps": 1016.19,
-        "loss": 16.18,
+        "dps": 1027.91,
+        "loss": 4.46,
         "with": 280021
       },
       {
         "id": 15240,
         "suffix": 173,
         "name": "Demon's Claw of Agility",
-        "dps": 1016.19,
-        "loss": 16.18,
+        "dps": 1027.91,
+        "loss": 4.46,
         "with": 280021,
         "note": "World drop (of the Sorcerer), no NPC in our data · revealed in game Oct 21"
       },
@@ -2631,16 +2616,16 @@
         "id": 15239,
         "suffix": 173,
         "name": "Felstone Reaver of Agility",
-        "dps": 1016.19,
-        "loss": 16.18,
+        "dps": 1027.91,
+        "loss": 4.46,
         "with": 280021
       },
       {
         "id": 15221,
         "suffix": 173,
         "name": "Holy War Sword of Agility",
-        "dps": 1016.19,
-        "loss": 16.18,
+        "dps": 1027.91,
+        "loss": 4.46,
         "unsourced": true,
         "with": 280021,
         "note": "Random world drop · green BoE, of the Hierophant and of the Physician rolls · Forever item with no source on wowhead yet"
@@ -2648,62 +2633,86 @@
       {
         "id": 22317,
         "name": "Lefty's Brass Knuckle",
-        "dps": 1016.19,
-        "loss": 16.18,
+        "dps": 1027.91,
+        "loss": 4.46,
         "with": 280021,
         "note": "Theldren · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
-        "id": 15219,
-        "suffix": 172,
-        "name": "Dimensional Blade of Agility",
-        "dps": 1015.49,
-        "loss": 16.88,
+        "id": 280085,
+        "name": "Tunnelweb Pincer",
+        "dps": 1027.82,
+        "loss": 4.55,
         "with": 280021,
-        "note": "Random world drop · green BoE, random suffix (of the Channeler, of the Sorcerer)"
+        "note": "Tunnelweb Matriarch · Forever rare, zone not in our data"
       },
       {
-        "id": 19543,
-        "name": "Scout's Blade",
-        "dps": 1015.49,
-        "loss": 16.88,
+        "id": 274383,
+        "name": "Kanai's Knife",
+        "dps": 1027.68,
+        "loss": 4.69,
+        "with": 280021,
+        "avail": "doubtful",
+        "note": "Quest: Soldier's Solace"
+      },
+      {
+        "id": 280029,
+        "name": "Cinderedge Crescent",
+        "dps": 1027.22,
+        "loss": 5.14,
+        "with": 280021,
+        "avail": "doubtful",
+        "note": "Cinder · Shaper's Terrace · only reported"
+      },
+      {
+        "id": 250616,
+        "name": "Bold Dirk",
+        "dps": 1027.14,
+        "loss": 5.23,
         "with": 280021
       },
       {
-        "id": 15238,
-        "suffix": 172,
-        "name": "Warlord's Axe of Agility",
-        "dps": 1015.49,
-        "loss": 16.88,
-        "with": 280021
+        "id": 18310,
+        "name": "Fiendish Machete",
+        "dps": 1026.97,
+        "loss": 5.39,
+        "with": 280021,
+        "conditional": [
+          {
+            "label": "vs Elementals",
+            "rank": 1,
+            "loss": -0.09,
+            "bis": true
+          }
+        ]
       },
       {
         "id": 10697,
         "name": "Enchanted Azsharite Felbane Dagger",
-        "dps": 1011.75,
-        "loss": 20.62,
+        "dps": 1023.48,
+        "loss": 8.89,
         "with": 280021
       },
       {
         "id": 2163,
         "name": "Shadowblade",
-        "dps": 1011.2,
-        "loss": 21.17,
+        "dps": 1022.3,
+        "loss": 10.06,
         "with": 280021,
         "note": "Random world drop"
       },
       {
         "id": 13198,
         "name": "Hurd Smasher",
-        "dps": 1007.07,
-        "loss": 25.3,
+        "dps": 1018.81,
+        "loss": 13.55,
         "with": 280021
       },
       {
         "id": 279259,
         "name": "Ironwood Blade",
-        "dps": 1007.07,
-        "loss": 25.3,
+        "dps": 1018.81,
+        "loss": 13.55,
         "with": 280021,
         "avail": "doubtful",
         "note": "Blacksmithing craft, plans have no known source"
@@ -2711,8 +2720,8 @@
       {
         "id": 9380,
         "name": "Jang'thraze the Protector",
-        "dps": 1007.07,
-        "loss": 25.3,
+        "dps": 1018.81,
+        "loss": 13.55,
         "unsourced": true,
         "with": 280021,
         "note": "Forever item with no source on wowhead yet"
@@ -3384,8 +3393,8 @@
         "spell": 23800,
         "name": "Enchant Weapon - Agility",
         "effect": "+15 Agility",
-        "dps": 1024.01,
-        "loss": 7.76,
+        "dps": 1024.06,
+        "loss": 7.71,
         "note": "Timbermaw rep, tier unknown"
       },
       {
@@ -3394,8 +3403,8 @@
         "spell": 1248510,
         "name": "Enchant 2H Weapon - Lesser Agility",
         "effect": "+9 Agility",
-        "dps": 1019.79,
-        "loss": 11.98,
+        "dps": 1019.14,
+        "loss": 12.63,
         "avail": "doubtful",
         "note": "No known source"
       },
@@ -3404,8 +3413,8 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": 1019.13,
-        "loss": 12.64,
+        "dps": 1018.5,
+        "loss": 13.27,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
       },
@@ -3414,8 +3423,8 @@
         "spell": 7218,
         "name": "Iron Counterweight",
         "effect": "+3% attack speed",
-        "dps": 1015.7,
-        "loss": 16.07,
+        "dps": 1015.32,
+        "loss": 16.45,
         "note": "Iron Counterweight on AH ~0.2g"
       },
       {
@@ -3423,8 +3432,8 @@
         "spell": 20036,
         "name": "Enchant 2H Weapon - Major Intellect",
         "effect": "+9 Intellect",
-        "dps": 1015.43,
-        "loss": 16.34,
+        "dps": 1014.86,
+        "loss": 16.91,
         "note": "Formula on AH ~69g"
       },
       {
@@ -3433,48 +3442,9 @@
         "spell": 7793,
         "name": "Enchant 2H Weapon - Lesser Intellect",
         "effect": "+5 Intellect",
-        "dps": 1014.1,
-        "loss": 17.67,
+        "dps": 1013.52,
+        "loss": 18.24,
         "note": "Formula 6349 vendor 5s, reagents 3 Greater Magic Essence"
-      },
-      {
-        "id": 1248805,
-        "game": 8217,
-        "spell": 1248805,
-        "name": "Enchant Weapon - Revelation",
-        "dps": 1013.01,
-        "loss": 18.76,
-        "note": "45 Merchant's Favor"
-      }
-    ],
-    "offhand": [
-      {
-        "id": 2564,
-        "spell": 23800,
-        "name": "Enchant Weapon - Agility",
-        "effect": "+15 Agility",
-        "dps": 1031.77,
-        "loss": 0,
-        "note": "Timbermaw rep, tier unknown"
-      },
-      {
-        "id": 2568,
-        "spell": 23804,
-        "name": "Enchant Weapon - Mighty Intellect",
-        "effect": "+22 Intellect",
-        "dps": 1026.89,
-        "loss": 4.88,
-        "avail": "doubtful",
-        "note": "Thorium Brotherhood rep, tier unknown"
-      },
-      {
-        "id": 1248805,
-        "game": 8217,
-        "spell": 1248805,
-        "name": "Enchant Weapon - Revelation",
-        "dps": 1020.75,
-        "loss": 11.02,
-        "note": "45 Merchant's Favor"
       }
     ],
     "ranged": [
