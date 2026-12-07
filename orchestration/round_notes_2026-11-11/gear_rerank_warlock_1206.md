@@ -127,6 +127,14 @@ The four Affliction requests take the new rings (the Shadow Bolt build keeps Rev
 its Human and Gnome rows again, set back by hand). warlock__affliction 949.04 -> 947.46 (0.17) against the list's plain
 947.7 (0.2); Shadow Bolt 835.52 -> 835.25 (0.38). `phase0_check.py`: no Warlock line.
 
+## Follow-up: skips are for the user's character only (2026-12-07)
+
+The user ruled that "skipped" items count as available in the report (master 8158e18: only the character spec honours
+skips). Affliction's finger slot ranked again (`RANK_ONLY=1 SLOTS=finger`, 320 s): Don Mauricio's Band of Domination is back
+for Maiden's Circle, list 958.81 -> 960.32 (plain 180 s 949.2); Alliance copy 955.04 -> 956.29. The four Affliction requests
+and their Human and Gnome rows follow (Shadow Bolt keeps Revelation, set by hand again). warlock__affliction 947.46 ->
+949.04 (0.17), Shadow Bolt 835.25 -> 835.52 (0.38). `phase0_check.py`: no Warlock line.
+
 ## Open
 
 - Picks now lean on doubtful sources: Mindfang and Sageclaw (Arathi Basin in Forever unconfirmed), Tome of Shadow Force and
