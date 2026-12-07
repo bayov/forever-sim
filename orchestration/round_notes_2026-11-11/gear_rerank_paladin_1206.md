@@ -8,7 +8,10 @@ paladin_protection_max_threat, paladin_protection_max_survival. Phase 0, N = 20,
   2026-12-06 19:37. Finding tank_gear-20261206-1 holds: Balanced ranks on its own list with Seal of Fury (its
   request already had Seal "Fury").
 - Holy: a first full run was killed by a container restart in its ranking stage, after two search rounds (139.5 →
-  141.4). It was then re-ranked with `RANK_ONLY=1 SPEC=paladin_holy` from the committed list, not searched again.
+  141.4). A second rank-only pass from the committed list was killed by another restart about 11 hours in. Its
+  log had confirmed three swaps (legs Martyr's Legplates, shoulder Theramore Mantle, off-hand Evergreen Shield), so
+  those went into the start list and `RANK_ONLY=1 SLOTS=head,neck,shoulder,hands,waist,legs,finger,offhand`
+  ranked the rest (2h49). Finger, trinket and off-hand were ranked again after three include rows (see below).
 
 Later slot re-ranks (`RANK_ONLY=1 SLOTS=...`):
 
@@ -17,6 +20,8 @@ Later slot re-ranks (`RANK_ONLY=1 SLOTS=...`):
   four minutes before those rows were committed.
 - Guide-item slots, after the include rows below: ret main hand, trinket and back; Protection main hand, shoulder
   and legs. No pick moved.
+- Waist and legs, after master skipped Belt of the Archmage (18405) and Pristine Scorpid Leggings (252606): ret
+  waist and legs (5m24), Max threat legs (9m02).
 
 The Alliance copy of Max survival ranks shoulder and legs for RaceDwarf, then `GEAR_ONLY` writes
 `level60_phase0_paladin_protection_max_survival_alliance.gear.json`.
@@ -82,13 +87,13 @@ come from the scorer before the Protection hotfix and are in other units. For be
 scale, the parent's tankbench gives balanced 3403 → 3352, max survival 1246 → 1193, max threat 4148 → 4136 for
 the hotfix alone.
 
-**ret: 969.42 → 983.86**
+**ret: 969.42 → 976.31** (983.86 before the 18405/252606 skip)
 
 | slot | old | new |
 |---|---|---|
 | chest | Dawn Armor | Timbermaw Tunic |
-| waist | Vindicator's Belt | Belt of the Archmage |
-| legs | Ironfeather Leggings | Pristine Scorpid Leggings |
+| waist | Vindicator's Belt | Vindicator's Belt (Belt of the Archmage until the skip) |
+| legs | Ironfeather Leggings | Cloudkeeper Legplates (Pristine Scorpid Leggings until the skip) |
 | finger | Watcher's Signet of Brilliance | Don Julio's Band (Channeler's Ring kept) |
 
 **prot balanced: 3295.98 → 4415.80**
@@ -105,7 +110,7 @@ the hotfix alone.
 | finger | Tracker's and Watcher's Signet of Vigilance | Cutthroat's Signet, Don Julio's Band |
 | enchants | chest Greater Stats, feet Greater Agility, head Lesser Arcanum of Constitution, legs Lesser Arcanum of Voracity | chest and feet Mystic Rugged Armor Kit, head and legs Arcanum of Focus |
 
-**prot max threat: 4053.48 → 5289.26**
+**prot max threat: 4053.48 → 5244.60** (5289.26 before the 252606 skip)
 
 | slot | old | new |
 |---|---|---|
@@ -114,7 +119,7 @@ the hotfix alone.
 | chest | Breastplate of the Chromatic Flight | Soulforge Chestguards |
 | wrist | Soulforge Bracers | Dryad's Wrist Bindings |
 | waist | Soulforge Belt | Soulforge Waistguard |
-| legs | Soulforge Legguards | Pristine Scorpid Leggings |
+| legs | Soulforge Legguards | Handcrafted Mastersmith Leggings (Pristine Scorpid Leggings until the skip) |
 | feet | Depleted Thorium Sabatons | Soulforge Warboots |
 | finger | both Vigilance signets | Rune Band of Wizardry, Don Julio's Band |
 | ranged | Steadfast Libram | Libram of Law |
@@ -142,7 +147,7 @@ HOLY_TABLE
 | `paladin__level_60_shock_ret{,-duty-crusader,-duty-wisdom}.json` | level60_phase0_ret_shock (a copy of ret) | equal |
 | `paladin__level_60_sub_holy{,-duty-crusader,-duty-wisdom}.json` | level60_phase0_ret | equal |
 | `paladin__level_60_sub_holy_undead.json` | level60_phase0_ret_undead (ret except trinkets 13965 and 19812, libram 249397) | equal |
-| `tools/dps_report/race_gear.json`, `req/races/paladin__level_60.Dwarf.json` | Dwarf | 958.8 → 961.5, +2.69 ± 0.03, KEEP (1% over-cap hit re-spent). Shock and Sub Holy are below the cap for both races. |
+| `tools/dps_report/race_gear.json`, `req/races/paladin__level_60.Dwarf.json` | Dwarf | redone after the waist and legs change: 944.9 → 947.9, +2.95 ± 0.02, KEEP (1% over-cap hit re-spent). Shock and Sub Holy are below the cap for both races. |
 | `tools/tankbench/req/paladin_protection_{balanced,max_threat,max_survival}.json` | the three Protection sets | equal |
 | HOLY_REQ | | |
 
@@ -150,6 +155,8 @@ HOLY_TABLE
 
 - **Enchant fix c474660:** every list was ranked after it.
 - **The Watchers signets out of Phase 0:** ret, Balanced and Max threat had picked them. No list picks one now.
+- **Skipped 18405 and 252606 (master, during this round):** ret's waist and legs and Max threat's legs had picked
+  them, Holy's old list wore 18405. All were ranked again; no list picks either.
 - **Skipped 13285 and 22433:** ret's first ring re-rank picked Don Mauricio's Band before this ruling merged, so it
   was ranked again. An interim Balanced set wore 22433; the current set doesn't. No list picks either item.
 - **Protection hotfix cbe2aa310:** all three Protection lists were re-run in full on it. Holy was ranked after it.
