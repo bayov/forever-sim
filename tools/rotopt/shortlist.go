@@ -62,7 +62,7 @@ var (
 	gearShortlistN        = flag.Int("gear-shortlist-n", 20, "with -gear-shortlist: how many items each slot keeps by score under each regime")
 	gearShortlistSettings = flag.String("gear-shortlist-settings", "", "with -gear-shortlist: a settings or request file whose first player's gear is the current set the values are measured on (the -settings start set by default)")
 	gearShortlistIters    = flag.Int("gear-shortlist-iters", 1000, "with -gear-shortlist: the iterations of each measuring run (paired seeds)")
-	gearShortlistCaps     = flag.String("gear-shortlist-caps", "", "with -gear-shortlist: the stat caps whose sides get their own weights, comma separated: melee:8, ranged:8, spell:16, defense:440")
+	gearShortlistCaps     = flag.String("gear-shortlist-caps", "", "with -gear-shortlist: the stat caps whose sides get their own weights, comma separated: melee:8, ranged:8, spell:16, defense:440, uncrushable:102.4 (a shield tank's miss + dodge + parry + block on the character sheet)")
 	gearShortlistWeapons  = flag.String("gear-shortlist-weapon-slots", "mainhand,offhand", "with -gear-shortlist: the slots whose weapons get a measured weapon value (damage, speed, skill); empty for a spec whose weapon damage does nothing")
 	gearShortlistGuides   = flag.String("gear-shortlist-guides", "", "with -gear-shortlist: a JSON file {\"<spec>\": [item ids]} of the BiS guides' items, all of which join the shortlist")
 	gearShortlistSpec     = flag.String("gear-shortlist-spec", "", "with -gear-shortlist: the spec's key in the guides file and cache")
@@ -76,10 +76,15 @@ var (
 )
 
 // statCap is a threshold that changes a stat's worth: hit's 8% (melee and ranged) or 16%
-// (spells) against a level 63 boss, or 440 Defense for crit immunity against one.
+// (spells) against a level 63 boss, 440 Defense for crit immunity against one, or a shield
+// tank's uncrushable total.
 type statCap struct {
 	label string
-	stat  proto.Stat
+	// stat is the stat the regimes' bonus stats move (block chance for uncrushable).
+	stat proto.Stat
+	// uncrush marks the uncrushable cap: its total is the tank sheet's, not a final stat
+	// (uncrushTotal).
+	uncrush bool
 	// cap is in the stat's own units as the sim's final stats have them: hit in percent,
 	// Defense in points over the level's 300.
 	cap float64
@@ -97,7 +102,7 @@ func parseCaps(list string, level int32) ([]statCap, error) {
 		kind, val, ok := strings.Cut(part, ":")
 		v, err := strconv.ParseFloat(val, 64)
 		if !ok || err != nil {
-			return nil, fmt.Errorf("cap %q: want melee:8, ranged:8, spell:16 or defense:440", part)
+			return nil, fmt.Errorf("cap %q: want melee:8, ranged:8, spell:16, defense:440 or uncrushable:102.4", part)
 		}
 		switch kind {
 		case "melee", "ranged":
@@ -106,8 +111,12 @@ func parseCaps(list string, level int32) ([]statCap, error) {
 			out = append(out, statCap{label: fmt.Sprintf("%g%% spell hit", v), stat: proto.Stat_StatSpellHit, cap: v, delta: 2})
 		case "defense":
 			out = append(out, statCap{label: fmt.Sprintf("%g Defense", v), stat: proto.Stat_StatDefense, cap: v - float64(5*level), delta: 15})
+		case "uncrushable":
+			// The regimes move the set with block chance, the last of the four on the table, so
+			// it moves the total point for point.
+			out = append(out, statCap{label: "uncrushable", stat: proto.Stat_StatBlock, uncrush: true, cap: v, delta: 2})
 		default:
-			return nil, fmt.Errorf("cap %q: want melee, ranged, spell or defense", part)
+			return nil, fmt.Errorf("cap %q: want melee, ranged, spell, defense or uncrushable", part)
 		}
 	}
 	return out, nil
@@ -485,11 +494,34 @@ func (s *searcher) capTotals(caps []statCap, gear []*proto.ItemSpec, bonus *prot
 	final := stats.RaidStats.Parties[0].Players[0].FinalStats.Stats
 	out := make([]float64, len(caps))
 	for i, c := range caps {
-		if int(c.stat) < len(final) {
+		if c.uncrush {
+			out[i] = uncrushTotal(request)
+		} else if int(c.stat) < len(final) {
 			out[i] = final[c.stat]
 		}
 	}
 	return out
+}
+
+// uncrushTotal is a request's uncrushable total from the tank sheet of one iteration
+// (sim/core/tank_sheet.go), in the character sheet's terms: miss + dodge + parry + block as the
+// sheet shows them, which pushes crushing blows off a level 63 boss's table at 102.4% (each of
+// the four loses 0.6% to the boss's 15 skill). The sim's coverage is against the boss already,
+// so the total is 100 x (coverage + crit) + 2.4: crit sits before crush on the table, so it is
+// 102.4 exactly where CrushGap reaches 0, and the sheet's own sum once Defense has crits at 0.
+// NaN when the boss doesn't attack the player.
+func uncrushTotal(request *proto.RaidSimRequest) float64 {
+	request = goproto.Clone(request).(*proto.RaidSimRequest)
+	request.SimOptions.Iterations = 1
+	res := core.RunRaidSim(request)
+	if res.Error != nil {
+		return math.NaN()
+	}
+	sheet := res.RaidMetrics.Parties[0].Players[0].TankSheet
+	if sheet == nil {
+		return math.NaN()
+	}
+	return 100*(sheet.Coverage+sheet.Crit) + 2.4
 }
 
 // capLine is the caps' totals for the table and the log: "hit 7.0% (below 8% hit)".
@@ -506,10 +538,12 @@ func capLine(caps []statCap, totals []float64, level int32) []string {
 		v := totals[i]
 		unit := "%"
 		name := "hit"
-		switch c.stat {
-		case proto.Stat_StatSpellHit:
+		switch {
+		case c.uncrush:
+			name = "miss+dodge+parry+block"
+		case c.stat == proto.Stat_StatSpellHit:
 			name = "spell hit"
-		case proto.Stat_StatDefense:
+		case c.stat == proto.Stat_StatDefense:
 			v += float64(5 * level)
 			unit, name = "", "Defense"
 		}
@@ -583,6 +617,13 @@ func (s *searcher) buildShortlist(pool [][]gearOption, knobs Knobs) ([][]gearOpt
 
 	// The regimes: the set as it is, and each side of each cap.
 	totals := s.capTotals(caps, ref, startBonus)
+	for i := len(caps) - 1; i >= 0; i-- {
+		if math.IsNaN(totals[i]) {
+			fmt.Printf("shortlist: no %s regimes: the boss doesn't attack the player, so it has no tank sheet\n", caps[i].label)
+			caps = slices.Delete(caps, i, i+1)
+			totals = slices.Delete(totals, i, i+1)
+		}
+	}
 	regimes := []slRegime{{Name: "current"}}
 	for i := range caps {
 		c := &caps[i]
