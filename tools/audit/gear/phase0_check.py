@@ -113,6 +113,8 @@ def main():
     pool_rows = {r['id']: r for r in pool['items']}
     excluded = {r['id']: r for r in pool['excluded']}
 
+    cur = {'character': False}  # the spec being checked
+
     def gone(iid):
         """Why the phase doesn't have the item, or None when it does."""
         if iid in excluded:
@@ -122,9 +124,11 @@ def main():
             return 'not in the item pool'
         if r['phase'] > a.phase:
             return f"phase {r['phase']} ({r['phaseWhy']}), the lists are phase {a.phase}"
-        # The user skips some items for now (avail "skipped"): ranked, never picked.
-        if (content.get(str(iid)) or {}).get('avail') == 'skipped':
-            return 'skipped for now by the user (ranked, never picked)'
+        # The user skips some items for their own character (avail "skipped"): its list
+        # ("character": true in phase0_specs.json) ranks them but never picks them. The report's
+        # lists count them as available (user, 2026-12-07).
+        if cur['character'] and (content.get(str(iid)) or {}).get('avail') == 'skipped':
+            return "skipped for the user's character (ranked, never picked)"
         return None
     enchants = load('tools/rotopt/phase0_enchants.json')
     bad = 0
@@ -166,6 +170,7 @@ def main():
             flag(f'{spec}: no list at {lp}')
             continue
         lst = load(lp)
+        cur['character'] = bool(row.get('character'))
         fac = lst.get('faction')
         picks, ench = {}, {}
         for slot, rows in lst['slots'].items():
