@@ -874,3 +874,8 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-06 19:24 | rotations | pass 99 | master ba4bd132d | quiet | rogue finisher variants all lose; new baseline ba4bd13
 2026-12-06 19:24 | gear | pass 99 | master ba4bd132d | no new findings | phase0 flags 259->184; three open findings updated
 2026-12-06 19:24 | fairness | pass 80 | master ba4bd132d | 1 new finding | fairness-20261206-2 (high, needs user ruling): skipped items dropped from Enhancement only, 26 requests still wear them
+2026-12-07 00:57 | results | pass 130 | master 3d9be5f2b | no new findings | rogue gear re-rank verified within 0.8; published rogue numbers stale, evidence added to results-20261206-1
+2026-12-07 00:57 | rotations | pass 100 | master 3d9be5f2b | quiet | rogue rotations unchanged; trinket naming optional
+2026-12-07 00:57 | gear | pass 100 | master 3d9be5f2b | no new findings | rogue lists match gear sets; gear-20261206-2 resolved
+2026-12-07 00:57 | consumables | pass 133 | master 3d9be5f2b | quiet | only rogue gear sets changed; enchants valid
+2026-12-07 00:57 | fairness | pass 81 | master 3d9be5f2b | no new findings | only six rogue builds moved; no leaks; two findings updated

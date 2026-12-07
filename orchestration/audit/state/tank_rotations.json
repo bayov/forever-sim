@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
  "last_pass_at": "2026-12-06T18:55:00Z",
  "pass": 47,
@@ -8,5 +8,5 @@
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
  "note": "Baseline re-run on ba4bd132d (91 runs, 1000 iters). Warrior and Warden rows moved with the Phase 0 gear re-rank (means match the round notes); paladin rows -0.3 to -2.5% from the Dec 7 Fury/Holy Shield rows (target Holy damage taken now scales at the new coefficients). New: 20261206-1 (warrior Balanced HS 40 -> 30, +18.5).",
- "checked_at": "2026-12-06T19:24:56Z"
+ "checked_at": "2026-12-07T00:57:11Z"
 }

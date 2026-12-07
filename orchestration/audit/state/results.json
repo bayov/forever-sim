@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "ba4bd132d8c8caa09ea35c27077bed1ebd7bc378"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T19:02:15Z",
- "pass": 129,
+ "last_pass_at": "2026-12-07T00:49:14Z",
+ "pass": 130,
  "result": "findings",
- "note": "pass 129: master ba4bd132d. Shared 20k run: 68 ran, 58 differ from metas, 44 from builds.json by over 1.2 (max +41.7). Paired runs against caf43ea5b attribute rogue/priest moves to Dec 7 tuning commits, the rest to gear re-ranks. Drift not rerun.",
+ "note": "pass 130: master 3d9be5f2b. Shared 20k run; no sim change since ba4bd132d. Rogue re-rank requests match their verify.dps within 0.8; published.dps and builds.json still old for rogues (+50 to +67). Drift not rerun.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-06T19:24:56Z",
+ "checked_at": "2026-12-07T00:57:11Z",
  "baseline": "a80418a23c"
 }
