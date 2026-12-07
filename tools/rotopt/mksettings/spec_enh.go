@@ -38,7 +38,7 @@ func init() {
 				ShadowPowerBuff:   proto.ShadowPowerBuff_ElixirOfShadowPower,
 				SpellPowerBuff:    proto.SpellPowerBuff_GreaterArcaneElixir,
 				SpiritElixir:      proto.SpiritElixir_ElixirOfSages,
-				StrengthBuff:      proto.StrengthBuff_ElixirOfFerocity,
+				StrengthBuff:      proto.StrengthBuff_JujuPower,
 				ZanzaBuff:         proto.ZanzaBuff_ROIDS,
 			}
 		},

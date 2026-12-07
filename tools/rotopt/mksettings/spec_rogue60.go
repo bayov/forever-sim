@@ -20,8 +20,9 @@ func rogueLevel60Raid(raidBuffs *proto.RaidBuffs, _ *proto.IndividualBuffs, debu
 // rogueLevel60Consumes are the level 60 consumes, each kept because it helps (Sinister
 // Strike on the synthetic swords, 180 sec, 10000 iterations, against the set without it):
 // Dragonbreath Chili +10.5, Thistle Tea +10.6, Goblin Land Mine +5.2 on top of the Goblin
-// Sapper +3.8. Among Forever's consumables (2026-10-12) Elixir of Ferocity is 5.4 ahead of
-// Juju Power (3.3 for Backstab), Major Frenzy Potion 4.7 ahead of the Frenzy Potion (which
+// Sapper +3.8. Juju Power takes the Strength slot since 2026-12-07 (fairness-20261207-4: under
+// the one-elixir-per-stat rule Ferocity's Agility adds nothing beside the Mongoose); before that
+// rule (2026-10-12) Elixir of Ferocity was 5.4 ahead of Juju Power (3.3 for Backstab), Major Frenzy Potion 4.7 ahead of the Frenzy Potion (which
 // is 2.4 over none), and Flank au Poivre 3.5 ahead of Grilled Squid and 0.3 ahead of
 // Mightfish Steak. Elixir of Cunning loses 12 to the Elixir of the Mongoose. Ground Scorpok
 // Assay is 4.9 ahead of R.O.I.D.S. The caster elixirs are left out, as for the warrior and
@@ -43,7 +44,7 @@ func rogueLevel60Consumes() *proto.Consumes {
 		MainHandImbue:     proto.WeaponImbue_DenseSharpeningStone,
 		OffHandImbue:      proto.WeaponImbue_DenseSharpeningStone,
 		SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
-		StrengthBuff:      proto.StrengthBuff_ElixirOfFerocity,
+		StrengthBuff:      proto.StrengthBuff_JujuPower,
 		ZanzaBuff:         proto.ZanzaBuff_GroundScorpokAssay,
 	}
 }
