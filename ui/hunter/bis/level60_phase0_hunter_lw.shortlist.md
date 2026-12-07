@@ -1,12 +1,12 @@
 # Shortlist: hunter_lw
 
-Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `2f3214c7c5c0c7460f10`, in 2m22s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-07 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `3bdfc8c16e546f3598df`, in 1m50s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Current set: hit 8.0% (at 8% hit).
 
-Final set: hit 8.0% (at 8% hit).
+Final set: hit 7.0% (below 8% hit).
 
 Weights per point (the six largest):
 
@@ -18,7 +18,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Black Dragonscale Helm (252605) | 40.8 |  |  |  | 40.8 | 40.7 | 40.8 | top, guide |  |
+| 1 | Black Dragonscale Helm (252605) | 40.8 |  |  |  | 40.8 | 40.7 | 40.8 | top, guide | yes |
 | 2 | Beastmaster's Cap (226887) | 24.3 |  |  | 2.2 | 26.6 | 35.2 | 26.6 | top, current |  |
 | 3 | Outlaw's Collar (279253) | 32.5 |  |  |  | 32.5 | 31.4 | 32.5 | top |  |
 | 4 | Backwood Helm (18421) | 29.4 |  |  |  | 29.4 | 28.7 | 29.4 | top |  |
@@ -122,7 +122,7 @@ Weights per point (the six largest):
 | 98 | Dreadmist Mantle (16701) | 5.2 |  |  | 0.1 | 5.4 | 5.7 | 5.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 147 | Twilight Cultist Mantle (20406) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## back (24 of 1099 options)
+## back (24 of 1100 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -292,7 +292,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Sentinel's Chain Leggings (22748) | 39.4 |  |  |  | 39.4 | 47.1 | 39.4 | top, current |  |
+| 1 | Sentinel's Chain Leggings (22748) | 39.4 |  |  |  | 39.4 | 47.1 | 39.4 | top, current | yes |
 | 2 | Plaguehound Leggings (18736) | 25.4 |  |  |  | 25.4 | 33.6 | 25.4 | top, guide |  |
 | 3 | Sentinel's Leather Pants (22749) | 33.5 |  |  |  | 33.5 | 32.4 | 33.5 | top |  |
 | 4 | Beastmaster's Pants (226882) | 27.5 |  |  | 2.2 | 29.8 | 29.2 | 29.8 | top, guide |  |
@@ -360,7 +360,7 @@ Weights per point (the six largest):
 | 126 | Dreadmist Sandals (16704) | 2.5 |  |  | 0.1 | 2.6 | 2.8 | 2.6 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 150 | Stormcloth Boots (10039) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## finger (27 of 795 options)
+## finger (27 of 796 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -390,9 +390,9 @@ Weights per point (the six largest):
 | 28 | Arctic Ring of Agility (12014, suffix 211) | 11.0 |  |  |  | 11.0 | 10.6 | 11.0 | top |  |
 | 35 | Venomvessel Ring (280015) | 0.0 |  |  |  | 0.0 | 9.9 | 0.0 | guide |  |
 | 53 | Signet of the Soulless Rider (284102) | 0.0 |  |  |  | 0.0 | 4.5 | 0.0 | unvalued: set not in the sim |  |
-| 101 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 102 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (56 of 105 options)
+## trinket (59 of 110 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -418,48 +418,51 @@ Weights per point (the six largest):
 | 20 | Burst of Knowledge (11832) | 0.7 |  |  |  | 0.7 | 1.2 | 0.7 | top |  |
 | 21 | Golden Banana (270226) | 0.0 | 1.0 |  |  | 1.0 | 1.0 | 1.0 | top |  |
 | 25 | Smokey's Lighter (13171) | 0.0 | 0.7 |  |  | 0.7 | 0.7 | 0.7 | top |  |
-| 29 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 31 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 32 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 34 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 43 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 45 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 46 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 50 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 51 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 52 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 53 | Stormpike Insignia Rank 1 (17691) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 54 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 55 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 56 | Stormpike Insignia Rank 2 (17900) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 57 | Stormpike Insignia Rank 3 (17901) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 58 | Stormpike Insignia Rank 4 (17902) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 59 | Stormpike Insignia Rank 5 (17903) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 60 | Stormpike Insignia Rank 6 (17904) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 62 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 63 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 64 | Hyper-Radiant Flame Reflector (18638) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 65 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 66 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 67 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 68 | Arena Grand Master (19024) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 69 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 75 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 76 | Talisman of Arathor (20071) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 77 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 78 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 79 | Talisman of Arathor (21117) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 80 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 89 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
-| 103 | Weakness Analyzer (272438) | 0.0 | -1.9 |  |  | -1.9 | -1.9 | -1.9 | guide |  |
+| 27 | Ankh of Life (1713) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 29 | Thunderbrew's Boot Flask (744) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 31 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 33 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 34 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 36 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 45 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 47 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 48 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 52 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 53 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 54 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 55 | Stormpike Insignia Rank 1 (17691) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 56 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 57 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 59 | Stormpike Insignia Rank 2 (17900) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 60 | Stormpike Insignia Rank 3 (17901) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 61 | Stormpike Insignia Rank 4 (17902) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 62 | Stormpike Insignia Rank 5 (17903) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 63 | Stormpike Insignia Rank 6 (17904) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 65 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 66 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 67 | Hyper-Radiant Flame Reflector (18638) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 68 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 69 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 70 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 71 | Arena Grand Master (19024) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 72 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 78 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 79 | Talisman of Arathor (20071) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 80 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 81 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 82 | Talisman of Arathor (21117) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 83 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 86 | Infernal Lasso (219345) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 93 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 108 | Weakness Analyzer (272438) | 0.0 | -1.9 |  |  | -1.9 | -1.9 | -1.9 | guide |  |
 
-## mainhand (51 of 1258 options)
+## mainhand (52 of 1259 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Beastslayer's Trident (279910) | 22.0 |  | -0.2 |  | 21.8 | 35.5 | 21.8 | top, top two-hand, guide |  |
 | 2 | Warmonger (13052) | 0.0 |  | 1.2 |  | 1.2 | 28.2 | 1.2 | top, top two-hand |  |
-| 3 | Bear Poking Stick (274419) | 28.0 |  |  |  | 28.0 | 27.1 | 28.0 | top, top two-hand, current | yes |
+| 3 | Bear Poking Stick (274419) | 28.0 |  |  |  | 28.0 | 27.1 | 28.0 | top, top two-hand, current |  |
 | 4 | Flameslash Crescent (280056) | 12.6 |  | 1.0 |  | 13.6 | 27.0 | 13.6 | top, top two-hand |  |
 | 5 | Peacemaker (18725) | 25.7 |  | 0.8 |  | 26.5 | 25.7 | 26.5 | top, top two-hand |  |
 | 6 | Huntsman's Harpoon (22314) | 25.4 |  | 0.2 |  | 25.6 | 24.8 | 25.6 | top, top two-hand |  |
@@ -469,17 +472,17 @@ Weights per point (the six largest):
 | 10 | Death Striker of Agility (15273, suffix 370) | 23.7 |  | 0.4 |  | 24.1 | 23.3 | 24.1 | top, top two-hand |  |
 | 11 | Shin Blade of Agility (15257, suffix 370) | 23.7 |  | -0.3 |  | 23.4 | 22.6 | 23.4 | top, top two-hand |  |
 | 12 | Dreadforge Retaliator (11931) | 21.7 |  | 0.8 |  | 22.5 | 21.8 | 22.5 | top, top two-hand |  |
-| 13 | Massacre Sword of Agility (15256, suffix 368) | 22.0 |  | -0.1 |  | 21.9 | 21.1 | 21.9 | top, top two-hand |  |
-| 14 | Razor Axe of Agility (15272, suffix 368) | 22.0 |  | -0.1 |  | 21.9 | 21.1 | 21.9 | top |  |
+| 13 | Razor Axe of Agility (15272, suffix 368) | 22.0 |  | -0.1 |  | 21.9 | 21.1 | 21.9 | top, top two-hand |  |
+| 14 | Massacre Sword of Agility (15256, suffix 368) | 22.0 |  | -0.2 |  | 21.8 | 21.1 | 21.8 | top |  |
 | 15 | Solstice Staff of Agility (15278, suffix 368) | 22.0 |  | -0.2 |  | 21.8 | 21.1 | 21.8 | top |  |
 | 16 | Copper Plated Pipe (275701) | 21.1 |  | 0.6 |  | 21.7 | 21.4 | 21.7 | top |  |
-| 17 | Colossal Great Axe of Agility (15271, suffix 367) | 21.2 |  | -0.0 |  | 21.2 | 20.5 | 21.2 | top |  |
-| 18 | Gallant Flamberge of Agility (15255, suffix 367) | 21.2 |  | -0.1 |  | 21.0 | 20.3 | 21.0 | top |  |
+| 17 | Gallant Flamberge of Agility (15255, suffix 367) | 21.2 |  | -0.0 |  | 21.2 | 20.5 | 21.2 | top |  |
+| 18 | Colossal Great Axe of Agility (15271, suffix 367) | 21.2 |  | -0.0 |  | 21.2 | 20.5 | 21.2 | top |  |
 | 19 | Magus Long Staff of Agility (15276, suffix 367) | 21.2 |  | -0.1 |  | 21.0 | 20.3 | 21.0 | top |  |
 | 20 | Thorium Poleaxe (250615) | 21.2 |  | -0.1 |  | 21.0 | 20.3 | 21.0 | top |  |
 | 21 | Staff of Sorrow (280082) | 5.3 |  | 1.2 |  | 6.6 | 20.4 | 6.6 | top |  |
 | 22 | Treant's Bane (18538) | 19.6 |  | 0.6 |  | 20.1 | 19.5 | 20.1 | top |  |
-| 23 | Beheading Blade of Agility (15253, suffix 365) | 19.5 |  | 0.3 |  | 19.7 | 19.1 | 19.7 | top |  |
+| 23 | Beheading Blade of Agility (15253, suffix 365) | 19.5 |  | 0.1 |  | 19.6 | 18.9 | 19.6 | top |  |
 | 33 | Dal'Rend's Sacred Charge (12940) | 9.8 |  | 0.8 | 7.1 | 17.6 | 17.3 | 17.6 | top one-hand |  |
 | 39 | Tooth of the Matriarch (280021) | 13.4 |  | 0.6 |  | 13.9 | 13.5 | 13.9 | top one-hand, guide |  |
 | 40 | Shadowblade (2163) | 4.2 |  | 0.6 |  | 4.9 | 13.7 | 4.9 | top one-hand |  |
@@ -491,7 +494,7 @@ Weights per point (the six largest):
 | 51 | Sentinel's Blade (19546) | 11.0 |  | 0.5 |  | 11.5 | 11.1 | 11.5 | top one-hand |  |
 | 52 | Bagh Nakh (250618) | 11.0 |  | 0.5 |  | 11.5 | 11.1 | 11.5 | top one-hand |  |
 | 53 | Kanai's Knife (274383) | 10.5 |  | 0.9 |  | 11.4 | 11.1 | 11.4 | top one-hand |  |
-| 62 | Bloodstrike Dagger of Agility (15247, suffix 173) | 10.2 |  | 0.6 |  | 10.8 | 10.4 | 10.8 | top one-hand |  |
+| 57 | Demon Blade of Agility (15246, suffix 173) | 10.2 |  | 0.7 |  | 10.9 | 10.6 | 10.9 | top one-hand |  |
 | 113 | Spire of the Stoneshaper (12532) | 5.9 |  | 1.5 |  | 7.5 | 7.8 | 7.5 | unvalued: unmodelled use |  |
 | 128 | Enchanted Azsharite Felbane Dagger (10697) | 5.1 |  | 1.1 |  | 6.3 | 6.1 | 6.3 | unvalued: unmodelled use |  |
 | 162 | Blade of Senseless Slaughter (284101) | 3.4 |  | 0.7 |  | 4.1 | 4.0 | 4.1 | unvalued: set not in the sim |  |
@@ -499,15 +502,16 @@ Weights per point (the six largest):
 | 185 | Blight (7959) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
 | 186 | Truesilver Champion (7960) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
 | 190 | Jang'thraze the Protector (9380) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled use, chance on hit |  |
-| 199 | Jang'thraze the Protector (11086) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled use, chance on hit |  |
-| 201 | Dark Iron Sunderer (11607) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 213 | Smoldering Claw (12243) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 220 | Demonfork (12621) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 222 | Bleakwood Hew (12769) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 229 | Darkspear (12802) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 235 | Hurd Smasher (13198) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 245 | Silent Fang (13953) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
-| 262 | Sprinter's Sword (18410) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 191 | Stoneslayer (9418) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 200 | Jang'thraze the Protector (11086) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled use, chance on hit |  |
+| 202 | Dark Iron Sunderer (11607) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 214 | Smoldering Claw (12243) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 221 | Demonfork (12621) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 223 | Bleakwood Hew (12769) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 230 | Darkspear (12802) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 236 | Hurd Smasher (13198) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 246 | Silent Fang (13953) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
+| 263 | Sprinter's Sword (18410) | 0.0 |  | 1.2 |  | 1.2 | 1.2 | 1.2 | unvalued: unmodelled chance on hit |  |
 
 ## offhand (26 of 511 options)
 

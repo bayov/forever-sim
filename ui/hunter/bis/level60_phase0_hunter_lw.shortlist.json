@@ -1,7 +1,7 @@
 {
  "spec": "hunter_lw",
  "made": "2026-12-07",
- "cacheKey": "2f3214c7c5c0c7460f10",
+ "cacheKey": "3bdfc8c16e546f3598df",
  "n": 20,
  "regimes": [
   "current",
@@ -12,7 +12,7 @@
   "hit 8.0% (at 8% hit)"
  ],
  "finalSet": [
-  "hit 8.0% (at 8% hit)"
+  "hit 7.0% (below 8% hit)"
  ],
  "weights": {
   "above 8% hit": [
@@ -44,7 +44,7 @@
    "Spirit 0.0040"
   ]
  },
- "seconds": 141.693109342,
+ "seconds": 110.166969965,
  "slots": {
   "back": [
    {
@@ -2755,8 +2755,8 @@
      0,
      0
     ],
-    "rank": 101,
-    "needN": 111,
+    "rank": 102,
+    "needN": 112,
     "reasons": [
      "unvalued"
     ],
@@ -3503,7 +3503,8 @@
     "reasons": [
      "top",
      "guide"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -4246,7 +4247,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "legs",
@@ -5038,8 +5040,7 @@
      "top",
      "top two-hand",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "mainhand",
@@ -5263,9 +5264,9 @@
    },
    {
     "slot": "mainhand",
-    "id": 15256,
+    "id": 15272,
     "suffix": 368,
-    "name": "Massacre Sword of Agility",
+    "name": "Razor Axe of Agility",
     "stats": [
      22.01063687148462,
      21.274083058677235,
@@ -5288,24 +5289,24 @@
    },
    {
     "slot": "mainhand",
-    "id": 15272,
+    "id": 15256,
     "suffix": 368,
-    "name": "Razor Axe of Agility",
+    "name": "Massacre Sword of Agility",
     "stats": [
      22.01063687148462,
      21.274083058677235,
      22.01063687148462
     ],
     "effects": 0,
-    "weapon": -0.12701098988032733,
+    "weapon": -0.2224024705094596,
     "set": 0,
     "total": [
-     21.883625881604296,
-     21.14707206879691,
-     21.883625881604296
+     21.788234400975163,
+     21.051680588167777,
+     21.788234400975163
     ],
     "rank": 14,
-    "needN": 11,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -5359,6 +5360,30 @@
    },
    {
     "slot": "mainhand",
+    "id": 15255,
+    "suffix": 367,
+    "name": "Gallant Flamberge of Agility",
+    "stats": [
+     21.16407391488906,
+     20.455849094881955,
+     21.16407391488906
+    ],
+    "effects": 0,
+    "weapon": -0.0003557883707205889,
+    "set": 0,
+    "total": [
+     21.16371812651834,
+     20.455493306511237,
+     21.16371812651834
+    ],
+    "rank": 17,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
     "id": 15271,
     "suffix": 367,
     "name": "Colossal Great Axe of Agility",
@@ -5375,32 +5400,8 @@
      20.455493306511237,
      21.16371812651834
     ],
-    "rank": 17,
-    "needN": 15,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "mainhand",
-    "id": 15255,
-    "suffix": 367,
-    "name": "Gallant Flamberge of Agility",
-    "stats": [
-     21.16407391488906,
-     20.455849094881955,
-     21.16407391488906
-    ],
-    "effects": 0,
-    "weapon": -0.12701098988032733,
-    "set": 0,
-    "total": [
-     21.037062925008733,
-     20.32883810500163,
-     21.037062925008733
-    ],
     "rank": 18,
-    "needN": 16,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -5470,7 +5471,7 @@
      6.5500250995220215
     ],
     "rank": 21,
-    "needN": 18,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -5509,12 +5510,12 @@
      19.470948001697934
     ],
     "effects": 0,
-    "weapon": 0.254559849425382,
+    "weapon": 0.11081255727514439,
     "set": 0,
     "total": [
-     19.725507851123318,
-     19.07394101671678,
-     19.725507851123318
+     19.58176055897308,
+     18.930193724566543,
+     19.58176055897308
     ],
     "rank": 23,
     "needN": 20,
@@ -5781,23 +5782,23 @@
    },
    {
     "slot": "mainhand",
-    "id": 15247,
+    "id": 15246,
     "suffix": 173,
-    "name": "Bloodstrike Dagger of Agility",
+    "name": "Demon Blade of Agility",
     "stats": [
      10.158755479146748,
      9.818807565543338,
      10.158755479146748
     ],
     "effects": 0,
-    "weapon": 0.6179298975354115,
+    "weapon": 0.7430623089356843,
     "set": 0,
     "total": [
-     10.77668537668216,
-     10.43673746307875,
-     10.77668537668216
+     10.901817788082433,
+     10.561869874479022,
+     10.901817788082433
     ],
-    "rank": 62,
+    "rank": 57,
     "needN": 20,
     "reasons": [
      "top one-hand"
@@ -5941,7 +5942,7 @@
      1.1711164789847928
     ],
     "rank": 186,
-    "needN": 232,
+    "needN": 234,
     "reasons": [
      "unvalued"
     ],
@@ -5965,11 +5966,35 @@
      1.1711164789847928
     ],
     "rank": 190,
-    "needN": 230,
+    "needN": 231,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "unmodelled use, chance on hit"
+   },
+   {
+    "slot": "mainhand",
+    "id": 9418,
+    "name": "Stoneslayer",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 1.1711164789847928,
+    "set": 0,
+    "total": [
+     1.1711164789847928,
+     1.1711164789847928,
+     1.1711164789847928
+    ],
+    "rank": 191,
+    "needN": 218,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled chance on hit"
    },
    {
     "slot": "mainhand",
@@ -5988,8 +6013,8 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 199,
-    "needN": 231,
+    "rank": 200,
+    "needN": 230,
     "reasons": [
      "unvalued"
     ],
@@ -6012,7 +6037,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 201,
+    "rank": 202,
     "needN": 170,
     "reasons": [
      "unvalued"
@@ -6036,7 +6061,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 213,
+    "rank": 214,
     "needN": 212,
     "reasons": [
      "unvalued"
@@ -6060,7 +6085,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 220,
+    "rank": 221,
     "needN": 201,
     "reasons": [
      "unvalued"
@@ -6084,7 +6109,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 222,
+    "rank": 223,
     "needN": 162,
     "reasons": [
      "unvalued"
@@ -6108,7 +6133,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 229,
+    "rank": 230,
     "needN": 172,
     "reasons": [
      "unvalued"
@@ -6132,7 +6157,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 235,
+    "rank": 236,
     "needN": 224,
     "reasons": [
      "unvalued"
@@ -6156,7 +6181,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 245,
+    "rank": 246,
     "needN": 254,
     "reasons": [
      "unvalued"
@@ -6180,7 +6205,7 @@
      1.1711164789847928,
      1.1711164789847928
     ],
-    "rank": 262,
+    "rank": 263,
     "needN": 214,
     "reasons": [
      "unvalued"
@@ -9351,6 +9376,54 @@
    },
    {
     "slot": "trinket1",
+    "id": 1713,
+    "name": "Ankh of Life",
+    "stats": [
+     0.04846176242823276,
+     0.046906345513034464,
+     0.04846176242823276
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.04846176242823276,
+     0.046906345513034464,
+     0.04846176242823276
+    ],
+    "rank": 27,
+    "needN": 25,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 744,
+    "name": "Thunderbrew's Boot Flask",
+    "stats": [
+     0.03230784161882184,
+     0.031270897008689645,
+     0.03230784161882184
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.03230784161882184,
+     0.031270897008689645,
+     0.03230784161882184
+    ],
+    "rank": 29,
+    "needN": 27,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
     "id": 833,
     "name": "Lifestone",
     "stats": [
@@ -9366,8 +9439,8 @@
      0,
      0
     ],
-    "rank": 29,
-    "needN": 59,
+    "rank": 31,
+    "needN": 63,
     "reasons": [
      "unvalued"
     ],
@@ -9390,8 +9463,8 @@
      0,
      0
     ],
-    "rank": 31,
-    "needN": 66,
+    "rank": 33,
+    "needN": 71,
     "reasons": [
      "unvalued"
     ],
@@ -9414,8 +9487,8 @@
      0,
      0
     ],
-    "rank": 32,
-    "needN": 65,
+    "rank": 34,
+    "needN": 70,
     "reasons": [
      "unvalued"
     ],
@@ -9438,8 +9511,8 @@
      0,
      0
     ],
-    "rank": 34,
-    "needN": 80,
+    "rank": 36,
+    "needN": 85,
     "reasons": [
      "unvalued"
     ],
@@ -9462,8 +9535,8 @@
      0,
      0
     ],
-    "rank": 43,
-    "needN": 52,
+    "rank": 45,
+    "needN": 55,
     "reasons": [
      "unvalued"
     ],
@@ -9486,8 +9559,8 @@
      0,
      0
     ],
-    "rank": 45,
-    "needN": 68,
+    "rank": 47,
+    "needN": 73,
     "reasons": [
      "unvalued"
     ],
@@ -9510,8 +9583,8 @@
      0,
      0
     ],
-    "rank": 46,
-    "needN": 71,
+    "rank": 48,
+    "needN": 76,
     "reasons": [
      "unvalued"
     ],
@@ -9534,8 +9607,8 @@
      0,
      0
     ],
-    "rank": 50,
-    "needN": 69,
+    "rank": 52,
+    "needN": 74,
     "reasons": [
      "unvalued"
     ],
@@ -9558,8 +9631,8 @@
      0,
      0
     ],
-    "rank": 51,
-    "needN": 70,
+    "rank": 53,
+    "needN": 75,
     "reasons": [
      "unvalued"
     ],
@@ -9582,8 +9655,8 @@
      0,
      0
     ],
-    "rank": 52,
-    "needN": 27,
+    "rank": 54,
+    "needN": 29,
     "reasons": [
      "unvalued"
     ],
@@ -9606,8 +9679,8 @@
      0,
      0
     ],
-    "rank": 53,
-    "needN": 86,
+    "rank": 55,
+    "needN": 91,
     "reasons": [
      "unvalued"
     ],
@@ -9630,8 +9703,8 @@
      0,
      0
     ],
-    "rank": 54,
-    "needN": 51,
+    "rank": 56,
+    "needN": 53,
     "reasons": [
      "unvalued"
     ],
@@ -9654,8 +9727,8 @@
      0,
      0
     ],
-    "rank": 55,
-    "needN": 62,
+    "rank": 57,
+    "needN": 66,
     "reasons": [
      "unvalued"
     ],
@@ -9678,8 +9751,8 @@
      0,
      0
     ],
-    "rank": 56,
-    "needN": 87,
+    "rank": 59,
+    "needN": 92,
     "reasons": [
      "unvalued"
     ],
@@ -9702,8 +9775,8 @@
      0,
      0
     ],
-    "rank": 57,
-    "needN": 88,
+    "rank": 60,
+    "needN": 93,
     "reasons": [
      "unvalued"
     ],
@@ -9726,8 +9799,8 @@
      0,
      0
     ],
-    "rank": 58,
-    "needN": 89,
+    "rank": 61,
+    "needN": 94,
     "reasons": [
      "unvalued"
     ],
@@ -9750,8 +9823,8 @@
      0,
      0
     ],
-    "rank": 59,
-    "needN": 90,
+    "rank": 62,
+    "needN": 95,
     "reasons": [
      "unvalued"
     ],
@@ -9774,8 +9847,8 @@
      0,
      0
     ],
-    "rank": 60,
-    "needN": 91,
+    "rank": 63,
+    "needN": 96,
     "reasons": [
      "unvalued"
     ],
@@ -9798,8 +9871,8 @@
      0,
      0
     ],
-    "rank": 62,
-    "needN": 50,
+    "rank": 65,
+    "needN": 52,
     "reasons": [
      "unvalued"
     ],
@@ -9822,8 +9895,8 @@
      0,
      0
     ],
-    "rank": 63,
-    "needN": 61,
+    "rank": 66,
+    "needN": 65,
     "reasons": [
      "unvalued"
     ],
@@ -9846,8 +9919,8 @@
      0,
      0
     ],
-    "rank": 64,
-    "needN": 57,
+    "rank": 67,
+    "needN": 60,
     "reasons": [
      "unvalued"
     ],
@@ -9870,8 +9943,8 @@
      0,
      0
     ],
-    "rank": 65,
-    "needN": 96,
+    "rank": 68,
+    "needN": 101,
     "reasons": [
      "unvalued"
     ],
@@ -9894,8 +9967,8 @@
      0,
      0
     ],
-    "rank": 66,
-    "needN": 40,
+    "rank": 69,
+    "needN": 42,
     "reasons": [
      "unvalued"
     ],
@@ -9918,8 +9991,8 @@
      0,
      0
     ],
-    "rank": 67,
-    "needN": 97,
+    "rank": 70,
+    "needN": 102,
     "reasons": [
      "unvalued"
     ],
@@ -9942,8 +10015,8 @@
      0,
      0
     ],
-    "rank": 68,
-    "needN": 28,
+    "rank": 71,
+    "needN": 30,
     "reasons": [
      "unvalued"
     ],
@@ -9966,8 +10039,8 @@
      0,
      0
     ],
-    "rank": 69,
-    "needN": 60,
+    "rank": 72,
+    "needN": 64,
     "reasons": [
      "unvalued"
     ],
@@ -9990,8 +10063,8 @@
      0,
      0
     ],
-    "rank": 75,
-    "needN": 54,
+    "rank": 78,
+    "needN": 57,
     "reasons": [
      "unvalued"
     ],
@@ -10014,8 +10087,8 @@
      0,
      0
     ],
-    "rank": 76,
-    "needN": 93,
+    "rank": 79,
+    "needN": 98,
     "reasons": [
      "unvalued"
     ],
@@ -10038,8 +10111,8 @@
      0,
      0
     ],
-    "rank": 77,
-    "needN": 55,
+    "rank": 80,
+    "needN": 58,
     "reasons": [
      "unvalued"
     ],
@@ -10062,8 +10135,8 @@
      0,
      0
     ],
-    "rank": 78,
-    "needN": 44,
+    "rank": 81,
+    "needN": 46,
     "reasons": [
      "unvalued"
     ],
@@ -10086,8 +10159,8 @@
      0,
      0
     ],
-    "rank": 79,
-    "needN": 92,
+    "rank": 82,
+    "needN": 97,
     "reasons": [
      "unvalued"
     ],
@@ -10110,8 +10183,32 @@
      0,
      0
     ],
-    "rank": 80,
-    "needN": 37,
+    "rank": 83,
+    "needN": 39,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 219345,
+    "name": "Infernal Lasso",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 86,
+    "needN": 61,
     "reasons": [
      "unvalued"
     ],
@@ -10134,8 +10231,8 @@
      0,
      0
     ],
-    "rank": 89,
-    "needN": 36,
+    "rank": 93,
+    "needN": 38,
     "reasons": [
      "unvalued"
     ],
@@ -10158,8 +10255,8 @@
      -1.9368630024266622,
      -1.9368630024266622
     ],
-    "rank": 103,
-    "needN": 103,
+    "rank": 108,
+    "needN": 108,
     "reasons": [
      "guide"
     ]
