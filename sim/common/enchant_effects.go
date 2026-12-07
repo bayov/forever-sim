@@ -556,10 +556,19 @@ func init() {
 				}
 				for i := core.WeaponProcRolls(spell); i > 0; i-- {
 					if ppmm.Proc(sim, spell.ProcMask, "Crusader") {
-						if spell.IsMH() {
-							mhAura.Activate(sim)
+						procAura := core.Ternary(spell.IsMH(), mhAura, ohAura)
+						// Under Forever Holy Strength lands one batch window (10 ms) after the hit, so
+						// the two Windfury Weapon strikes that hit set off miss it, as wowsims/forever
+						// has it. The user's logs (Nov 26 to 30, settled 2026-12-07, the user's go):
+						// with the aura logged about 21 ms after the swing, as in about two thirds of
+						// cases, the strikes showed 0.38 of its bonus; at the swing's own ms, all of it.
+						if sim.IsForever() {
+							core.StartDelayedAction(sim, core.DelayedActionOptions{
+								DoAt:     sim.CurrentTime + core.SpellBatchWindow,
+								OnAction: procAura.Activate,
+							})
 						} else {
-							ohAura.Activate(sim)
+							procAura.Activate(sim)
 						}
 					}
 				}

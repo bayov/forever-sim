@@ -97,9 +97,33 @@ func TestOrcShamanOtherProcs(t *testing.T) {
 	seen := map[string]bool{}
 	done := 0
 	var roll func(n int) func(sim *core.Simulation)
+	// Under Forever Holy Strength lands 10 ms after the hit, so a roll's Crusader shows at the
+	// next roll, 2 sec later.
+	checkCrusader := func() {
+		for _, aura := range crusader {
+			if aura.IsActive() {
+				seen[crusaderProc] = true
+				aura.Deactivate(sim)
+			}
+		}
+	}
+	verify := func(a attack) {
+		for _, name := range all {
+			if want := slices.Contains(a.procs, name); seen[name] != want {
+				t.Errorf("%s triggered %s: %t, want %t", a.name, name, seen[name], want)
+			}
+		}
+		seen = map[string]bool{}
+	}
 	roll = func(n int) func(sim *core.Simulation) {
 		return func(sim *core.Simulation) {
 			a := list[n/rolls]
+			if n > 0 {
+				checkCrusader()
+				if n%rolls == 0 {
+					verify(list[n/rolls-1])
+				}
+			}
 			done++
 			// Judgement of Wisdom's mana must have room to show.
 			if enh.CurrentMana() > enh.MaxMana()-100 {
@@ -110,31 +134,21 @@ func TestOrcShamanOtherProcs(t *testing.T) {
 			if enh.CurrentMana() > mana {
 				seen[judgementOfWisdom] = true
 			}
-			for _, aura := range crusader {
-				if aura.IsActive() {
-					seen[crusaderProc] = true
-					aura.Deactivate(sim)
-				}
-			}
 			// A Hand of Justice proc moves the next swing to right now.
 			if enh.AutoAttacks.MainhandSwingAt() == sim.CurrentTime {
 				seen[handOfJustice] = true
 			}
 
-			if n%rolls == rolls-1 {
-				for _, name := range all {
-					if want := slices.Contains(a.procs, name); seen[name] != want {
-						t.Errorf("%s triggered %s: %t, want %t", a.name, name, seen[name], want)
-					}
-				}
-				seen = map[string]bool{}
-			}
 			if n+1 < len(list)*rolls {
 				at(sim, every*float64(n+2), roll(n+1))
 			}
 		}
 	}
 	at(sim, every, roll(0))
+	at(sim, every*float64(len(list)*rolls)+1, func(sim *core.Simulation) {
+		checkCrusader()
+		verify(list[len(list)-1])
+	})
 	runSim(sim)
 	if done != len(list)*rolls {
 		t.Fatalf("rolled %d times, want %d", done, len(list)*rolls)
