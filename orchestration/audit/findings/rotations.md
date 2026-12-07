@@ -9,6 +9,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - affects: druid__feral-cat, druid__feral-cat-duty-ff (Night Elf, 1 line each); rogue__combat-daggers, rogue__mutilate, rogue__seal-fate-daggers (1 line), rogue__subtlety (2 lines) (all Undead now)
 - found: 2026-12-06, master fec6eefac
 - evidence: d3a6d1874 dropped the `{"spellIsReady":{"spellId":{"spellId":20580}}}, {"not":{"frontOfTarget"}} ... castSpell 20580 then Ravage/Ambush/Garrote` sequences from ui/feral_druid/apls/level60(_ff).apl.json and ui/rogue/apls/level60_{combat_daggers,mutilate,seal_fate_daggers,subtlety}.apl.json, but the reqs' embedded `raid.parties[0].players[0].rotation.priorityList` still carry them; every other req matches its APL (`tools/audit/rotations/req_apl_drift.py fec6eefac`). So the report's numbers and race tables (Night Elf rows of the rogues) still sim a Shadowmeld that opens nothing. Paired 20k, 8 blocks, A = req, B = req with the APL file's rotation, druid__feral-cat: S0 1e6 +0.06 / +0.40 / +0.65 at 120 / 180 / 300 s; S0 2e8 +0.05 / +0.59 / +0.81; pooled +0.06 / +0.50 / +0.73 (A at 180: 1035.0).
+- update 2026-12-06, master ba4bd132d: unchanged, the same six reqs still drift from their APLs.
 - proposed fix: regenerate the six reqs' rotations from their APL files (and re-sim feral-cat, feral-cat-duty-ff and the rogue race tables).
 - needs: orchestrator fix
 
@@ -21,6 +22,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-12-06, master d7ac19d25: unchanged. Reqs still naming 10455: druid__feral-cat and -duty-ff (3x each), rogue__combat-daggers and -swords (1x), paladin__level_60_sub_holy_undead (2x), ui/enhancement_shaman/apls optimized/magma/mana_tide (1x each). Still open.
 - update 2026-12-06, master fec6eefac: unchanged (feral 3x, combat daggers/swords 1x, Sub Holy Undead 2x, Enhancement optimized/magma/mana_tide 3x each). Enhancement's re-rank (5f8c0ce3e) swapped 19289 for Heart of Wyrmthalak (22321, proc) and keeps 13965, so the fix below still applies.
 - update 2026-12-06, master 6069ef8be: one more build. The mage re-rank (3289048df) moved mage__frostfire from 13968 + 10455 to 13968 + Weakness Analyzer (272438, on-use, 6 min), but its rotation (ui/mage/apls/level60_frostfire.apl.json, priorityList[0]) still casts `{"itemId":10455}` behind the Fire Vulnerability 5-stack gate; inert, and Weakness Analyzer fires from autocastOtherCooldowns (priorityList[1]). Fix: drop that line or point it at 272438 (holding a 5% crit buff that ends on the first crit gains nothing measurable, so dropping it is enough). mage__fire and mage__frost still wear 10455.
+- update 2026-12-06, master ba4bd132d: unchanged; the named builds' trinkets and 10455 lines are as above.
 - proposed fix (revised 2026-12-05): in the remaining APLs replace itemId 10455 with 13965 (Combat rogues' cast line, Sub Holy Undead's priorityList[0], feral's Elune's Light and Enhancement's Rage of the Farseer gates), so the gates line up with the trinket the builds wear; regenerate the reqs.
 - needs: orchestrator fix
 
@@ -30,6 +32,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - found: 2026-12-04, master 39e4bce88 + the category fix (9855e5fac)
 - evidence: mechanics-20261123-1's fix puts the robe, the gems, Demonic Rune and the Healthstones on one 60 s spell category timer (client 71037). The robe's MajorCooldown presses it whenever the mage is 625 mana short (sim/common/forever_armor_uses.go), which can hold a gem or rune for 60 s. 20k, seed 1: frostfire 862.2 -> 852.5, fire 917.3 -> 912.9.
 - update 2026-12-05, master fb177b9cb: the category fix (9855e5fac) is on master; the press rule in sim/common/forever_armor_uses.go is unchanged. Baseline (3000 it, seed 424242) frostfire 863.0 -> 853.5, fire 918.4 -> 914.9; shared run vs published frostfire -8.7, fire -4.1. Still open.
+- update 2026-12-06, master ba4bd132d: sim/common/forever_armor_uses.go unchanged. Still open.
 - proposed fix: try pressing the robe only when the gem and rune are both on their own cooldown or spent (or after the first gem), paired 20k on two seeds on the three mage requests; keep the press rule that wins.
 - needs: worker fix
 

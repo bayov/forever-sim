@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T12:53:15Z",
- "pass": 98,
+ "last_pass_at": "2026-12-07T00:50:58Z",
+ "pass": 100,
  "result": "findings",
- "note": "Pass 98: master 6069ef8b. New gear-20261206-3 (lists not re-ranked on no-budget pool; Watchers signets out), -4 (imp-gw request old set).",
- "client_build": "1.60.1.71139",
- "checked_at": "2026-12-06T06:54:27Z"
+ "note": "Pass 100: master 3d9be5f2b. Rogue lists re-ranked (Undead Horde); gear-2 resolved; flags 184->146.",
+ "client_build": "1.60.1.71309",
+ "checked_at": "2026-12-07T00:57:11Z"
 }

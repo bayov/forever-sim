@@ -19,11 +19,11 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 956.3,
-    "stderr": 0.47,
+    "dps": 976.33,
+    "stderr": 0.49,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-03, after the mechanics sweep; the DPS report's main run splits the seeds and lands within 2 DPS"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the gear re-rank on the scored shortlist"
   },
   "summary": "Keeps 5 Sunder Armor stacks on the boss for a raid with no warrior tank. The raid's Sunder Armor is off.",
   "keyTalents": [
@@ -74,7 +74,7 @@
     "Saving Death Wish for the last 36s adds 17.4 DPS at 180s and 28.4 at 120s.",
     "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate."
   ],
-  "notes": "Request from mksettings with the same arguments as warrior__fury_2h except -apl level60_fury_2h_sunder, then the raid's sunderArmor removed (the duty warrior's Sunder is the only one, as for a raid with no warrior tank). Made as a hand edit of the base request, which is the same. A raid sim variant (docs/raid_sim.md, M1b), in the DPS report since 2026-10-30. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1074.4 at 180s).",
+  "notes": "Request from mksettings with the same arguments as warrior__fury_2h except -apl level60_fury_2h_sunder, then the raid's sunderArmor removed (the duty warrior's Sunder is the only one, as for a raid with no warrior tank). Made as a hand edit of the base request, which is the same. A raid sim variant (docs/raid_sim.md, M1b), in the DPS report since 2026-10-30. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1074.4 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury): equipment rewritten from mksettings with the same arguments, nothing else changed, 956.3 to 976.33 at 180s.",
   "duty": "Sunder Armor",
   "baseBuild": "warrior__fury_2h"
 }

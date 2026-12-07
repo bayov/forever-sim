@@ -67,6 +67,7 @@ func main() {
 	gearWeapons := flag.String("gear-weapons", "any", "gear search: the weapon setup, two-hand, dual-wield, one-hand (and a shield or off hand item) or any (applyWeaponRules in gear.go)")
 	gearMainHandTypes := flag.String("gear-mh-types", "", "gear search: the weapon types the main hand may hold, comma separated (Dagger for Mutilate), empty for all")
 	gearOffHandTypes := flag.String("gear-oh-types", "", "gear search: the weapon types the off hand may hold, comma separated, empty for all")
+	gearPin := flag.String("gear-pin", "", "item IDs the gear search keeps on their slots, comma separated: every other item of the slot is -gear-no-pick, and the pinned item goes on the starting set (bis_phase0.sh passes the hand check's \"pin\" items, the user's picks)")
 	gearNoPick := flag.String("gear-no-pick", "", "item IDs the gear search never picks, comma separated, but the -gear-rank-out list still ranks with their real loss (the Phase 0 list's Exalted reputation items)")
 	minHealth := flag.Float64("min-health", 0, "gear search: the least health the set must have without buffs or consumes, for a PvP set")
 	minArmor := flag.Float64("min-armor", 0, "gear search: the least armor the set must have without buffs or consumes")
@@ -436,6 +437,7 @@ func main() {
 			}
 		}
 		markNoPick(pool, noPick)
+		pinGear(pool, setup.player().Equipment, ids(*gearPin))
 		mhTypes, err := parseWeaponTypes(*gearMainHandTypes)
 		if err == nil {
 			var ohTypes []proto.WeaponType

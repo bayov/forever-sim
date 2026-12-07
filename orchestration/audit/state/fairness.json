@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T13:06:11Z",
- "pass": 79,
+ "last_pass_at": "2026-12-07T00:56:58Z",
+ "pass": 81,
  "result": "quiet",
- "baseline": "6069ef8bead9723597cda60f3a43cf8547a7a5c0",
+ "baseline": "3d9be5f2b28d69a459b9e52206512801bb362224",
  "client_build": "1.60.1.71309",
- "baseline_note": "6069ef8be: full 5k race sweep of every base request on the shared 6069ef8be CLI",
- "note": "Master 6069ef8be: no new findings. Only Enhancement (+1.9 to +4.6) and the mages (+7.9 to +18.1) moved, from the no-budget re-rank; Frostfire passes Elemental, Arcane passes Balance (gear-20261206-3 tracks the uneven re-rank). Fire Undead now +10.4 over Human (paired 20k), under fairness-20261203-3. Bloodmail set rows move no report build.",
- "checked_at": "2026-12-06T13:06:11Z"
+ "baseline_note": "3d9be5f2b: full 5k race sweep of every base request on the shared 3d9be5f2b CLI",
+ "note": "Master 3d9be5f2b: rogue Phase 0 re-rank round only; six rogue builds moved +11.7 to +25.5, all attributed, every other sweep line identical (no leak). Rogue lists clean (no skipped pick, Undead best). No new finding; fairness-20261125-2 and -20261206-2 updated. Report stale (results-20261206-1).",
+ "checked_at": "2026-12-07T00:57:11Z"
 }

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "6069ef8bead9723597cda60f3a43cf8547a7a5c0"
+  "master": "3d9be5f2b28d69a459b9e52206512801bb362224"
  },
- "last_pass_at": "2026-12-06T12:50:57Z",
- "pass": 46,
- "result": "quiet",
+ "last_pass_at": "2026-12-06T18:55:00Z",
+ "pass": 47,
+ "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Baseline re-run on 6069ef8be (91 runs, 1000 iters): bit-identical to pass 45. Changes since fec6eefac reach no tank request: Warden BiS list notes/avail only; Bloodmail Regalia set rows (8bc8a137d) worn by no tank request.",
- "checked_at": "2026-12-06T06:54:27Z"
+ "note": "Baseline re-run on ba4bd132d (91 runs, 1000 iters). Warrior and Warden rows moved with the Phase 0 gear re-rank (means match the round notes); paladin rows -0.3 to -2.5% from the Dec 7 Fury/Holy Shield rows (target Holy damage taken now scales at the new coefficients). New: 20261206-1 (warrior Balanced HS 40 -> 30, +18.5).",
+ "checked_at": "2026-12-07T00:57:11Z"
 }
