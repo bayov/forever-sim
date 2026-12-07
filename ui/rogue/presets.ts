@@ -362,7 +362,9 @@ export const InstantMainHandOptions = RogueOptions.create({
 ///////////////////////////////////////////////////////////////////////////
 
 // The level 60 consumes the Level 60 builds were searched with (tools/rotopt/mksettings/spec_rogue60.go
-// has the measurements): Elixir of the Mongoose (the one +2% crit elixir) and Elixir of Ferocity, Juju
+// has the measurements): Elixir of the Mongoose (the one +2% crit elixir) and Juju Power (in place of Elixir of
+// Ferocity since 2026-12-07: its Agility adds nothing beside the Mongoose under the one-elixir-per-stat
+// rule, fairness-20261207-4), Juju
 // Might, Ground Scorpok Assay, Flank au Poivre, Dragonbreath Chili, Major Frenzy Potion, Thistle Tea,
 // the Goblin Sapper Charge and Goblin Land Mine (Engineering), Deadly Poison on the main hand and
 // Instant Poison on the off hand (the Seal Fate builds and Subtlety swap the hands since Dec 7, InstantMainHandOptions). The caster
@@ -383,7 +385,7 @@ export const P1Consumes = Consumes.create({
 	mainHandImbue: WeaponImbue.DenseSharpeningStone,
 	offHandImbue: WeaponImbue.DenseSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
-	strengthBuff: StrengthBuff.ElixirOfFerocity,
+	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 

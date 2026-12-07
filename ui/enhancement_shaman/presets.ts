@@ -645,7 +645,9 @@ const PresetBuildOptions = { shamanImbue: WeaponImbue.WindfuryWeapon };
 // On 2026-10-13 the consumables auditor's per-slot pass moved two slots (paired, 20000 iterations):
 // Elixir of Cunning (25 Agility, 25 Intellect, no crit) in place of Greater Agility, +10.2 at 180
 // sec, and Elixir of Ferocity (18 Strength, 18 Agility) in place of Juju Power, +1.2 more. Both gain at
-// 120, 180 and 300 sec on all four Level 60 builds.
+// 120, 180 and 300 sec on all four Level 60 builds. Since the one-elixir-per-stat rule (2026-12-01)
+// Ferocity's Agility adds nothing beside Cunning, so Juju Power is back in the Strength slot since
+// 2026-12-07 (+5.3, paired 10k, fairness-20261207-4).
 export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfCunning,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
@@ -675,7 +677,7 @@ export const DefaultConsumes = Consumes.create({
 	shadowPowerBuff: ShadowPowerBuff.ElixirOfShadowPower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	spiritElixir: SpiritElixir.ElixirOfSages,
-	strengthBuff: StrengthBuff.ElixirOfFerocity,
+	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.ROIDS,
 });
 

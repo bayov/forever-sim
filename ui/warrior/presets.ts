@@ -338,7 +338,9 @@ const PresetBuildOptionsArms = { ...PresetBuildOptionsFury, stance: WarriorStanc
 // The level 60 consumables. On 2026-10-12 we tried every consumable the sim applies in each slot on
 // the Level 60 Fury build (Undead) at 180 sec. A character takes at most one of Forever's five +2%
 // crit elixirs (Mongoose, Grizzly, Owl, Sages, Whale; the client lists them as one elixir in role
-// variants). Mongoose with Forever's Elixir of Ferocity (18 Strength and 18 Agility) is the best pair
+// variants). Since the one-elixir-per-stat rule (2026-12-01) Ferocity's Agility adds nothing beside the
+// Mongoose or Cunning, so Juju Power (30 Strength) took the Strength slot on 2026-12-07: +3 to +8
+// DPS on every melee spec (paired 10k, fairness-20261207-4). Before that rule, Mongoose with Forever's Elixir of Ferocity (18 Strength and 18 Agility) was the best pair
 // on all three builds: Fury 992.7, against 991.5 with Juju Power, 987.3 for Grizzly with Greater
 // Agility and 987.2 with Elixir of Giants (on the earlier gear). Taking Grizzly as well would add
 // 15.1 on Fury, 12.0 on Fury two-hand and 10.9 on Arms on the final gear (both crit elixirs together
@@ -374,7 +376,7 @@ export const DefaultConsumes = Consumes.create({
 	mainHandImbue: WeaponImbue.DenseSharpeningStone,
 	offHandImbue: WeaponImbue.DenseSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
-	strengthBuff: StrengthBuff.ElixirOfFerocity,
+	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.ROIDS,
 });
 

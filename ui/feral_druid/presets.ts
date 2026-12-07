@@ -200,8 +200,10 @@ export const DefaultOptions = FeralDruidOptions.create({
 // The level 60 consumables, Forever launch Phase 1 only (nothing from Molten Core, Zul'Gurub,
 // Blackwing Lair, Ahn'Qiraj or Naxxramas). The five +2% crit elixirs (Mongoose, Grizzly, Owl,
 // Sages, Whale) are one elixir in the client, so the cat takes one: Elixir of the Mongoose,
-// with Forever's Elixir of Ferocity (18 Strength and 18 Agility, no crit) in the Strength slot,
-// 2.6 ahead of Juju Power and 4.7 ahead of the Grizzly with Greater Agility at 180 sec. If two
+// with Juju Power (30 Strength) in the Strength slot since 2026-12-07 (+7.9 over Elixir of Ferocity,
+// paired 10k, fairness-20261207-4: under the one-elixir-per-stat rule of 2026-12-01 Ferocity's Agility
+// adds nothing beside the Mongoose). Before that rule Ferocity was 2.6 ahead of Juju Power and 4.7
+// ahead of the Grizzly with Greater Agility at 180 sec. If two
 // crit elixirs stacked, the Grizzly in place of Ferocity would add 4.9. Other elixirs in
 // different slots stack in the sim (notes.md). We tried every consumable the sim applies in
 // each slot, first on an early Level 60 build at 180 sec (608 DPS): taking each one out costs
@@ -237,7 +239,7 @@ export const DefaultConsumes = Consumes.create({
 	food: Food.FoodFlankAuPoivre,
 	mainHandImbue: WeaponImbue.DenseWeightstone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
-	strengthBuff: StrengthBuff.ElixirOfFerocity,
+	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 

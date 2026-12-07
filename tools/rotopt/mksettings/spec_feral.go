@@ -34,7 +34,7 @@ func init() {
 				Food:              proto.Food_FoodFlankAuPoivre,
 				MainHandImbue:     proto.WeaponImbue_DenseWeightstone,
 				SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
-				StrengthBuff:      proto.StrengthBuff_ElixirOfFerocity,
+				StrengthBuff:      proto.StrengthBuff_JujuPower,
 				ZanzaBuff:         proto.ZanzaBuff_GroundScorpokAssay,
 			}
 		},

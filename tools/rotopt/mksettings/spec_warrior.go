@@ -25,7 +25,7 @@ func init() {
 				MainHandImbue:     proto.WeaponImbue_DenseSharpeningStone,
 				OffHandImbue:      proto.WeaponImbue_DenseSharpeningStone,
 				SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
-				StrengthBuff:      proto.StrengthBuff_ElixirOfFerocity,
+				StrengthBuff:      proto.StrengthBuff_JujuPower,
 				ZanzaBuff:         proto.ZanzaBuff_ROIDS,
 			}
 			if twoHand {

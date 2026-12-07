@@ -45,7 +45,7 @@ func retSpec() *specSetup {
 				ShadowPowerBuff:   proto.ShadowPowerBuff_ElixirOfShadowPower,
 				SpellPowerBuff:    proto.SpellPowerBuff_GreaterArcaneElixir,
 				SpiritElixir:      proto.SpiritElixir_ElixirOfGreaterSpirit,
-				StrengthBuff:      proto.StrengthBuff_ElixirOfFerocity,
+				StrengthBuff:      proto.StrengthBuff_JujuPower,
 				ZanzaBuff:         proto.ZanzaBuff_ROIDS,
 			}
 			return consumes
