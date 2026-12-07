@@ -21,6 +21,12 @@
 - 2026-12-07, master 86100bc47 (pass 49): half done. The priests were re-ranked after the ruling merged into their branch
   (f68f1d4f9, "skipped items count", 11:27 UTC) and still wear 18405, now as the rules allow. The druid, shaman and paladin
   lists are unchanged since pass 48, so they alone are still ranked with the skipped items held out. Open for those three.
+- 2026-12-07, work tree on 15b2f29f: still only partly done. The druid list (1478d1f80, 05:44 UTC, `-gear-no-pick 13285,22433`)
+  and the Holy paladin list (2e9158975, 11:01 UTC; gear_rerank_paladin_1206.md:185 "Holy's flags were within 0.2, so it was not
+  ranked again") were not re-ranked after the skip ruling; the shaman Horde list was re-ranked only on its Five Thunders slots.
+  But phase0_check flags no open item above any healer pick (healer noise 1.5% of scoreRef), and the shortlists put the
+  skipped items 0.2-0.9 points up, so what's left is within noise. Proposed: close at the next healer re-rank, or now as
+  within noise.
 
 ### healer_fairness-20261206-1: the page's raid healer carry predates the Frost mage filler's Phase 0 re-rank, which cut every raid healer 0.11-0.13
 - severity: medium (the page's raid carries are 6-7% high; the raid order is unchanged)
@@ -44,6 +50,10 @@
   adds to the gap: tank 1.318 (page 1.2976), raid 1.583 (page 1.6811). `bench_aae89c2.tsv`.
 - 2026-12-07, master 86100bc47 (pass 49): still open; `heal_builds.json` unchanged. Bench now tank Disc 1.341, druid 1.326,
   shaman 1.322, paladin 1.318, Holy 1.316; raid Holy 1.701, druid 1.591, shaman 1.587, paladin 1.583.
+- 2026-12-07, work tree on 15b2f29f (uncommitted publish run 20261207-15b2f29): fixed in the publish. `heal_builds.json` now
+  reads tank Disc 1.3406, druid 1.3256, shaman 1.3224, paladin 1.3176, Holy 1.3159; raid Holy 1.7011, druid 1.5906, shaman
+  1.5867, paladin 1.5831, pass 49's bench row to the third decimal, and every build's page gear equals its request. Move to
+  Resolved when the publish lands on master.
 
 ### healer_fairness-20261124-1: the raid role's filler is the DPS report's Frost mage, so its move to Phase 0 gear cut every raid healer's carry 1-3%, unevenly, and put the shaman last
 - severity: high (raid shaman 1.390 -> 1.344, second-to-last to last; raid druid 1.385 -> 1.372, last to third)

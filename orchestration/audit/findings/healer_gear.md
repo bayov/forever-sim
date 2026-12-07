@@ -2,6 +2,31 @@
 
 ## Open
 
+### healer_gear-20261207-3: two healer lists wear an armor kit that Rugged Armor Kit strictly beats
+- severity: low (1-2 Stamina and 8-16 armor a slot; carry effect below noise, not measured)
+- affects: paladin_holy hands (Gordok's Handwraps, Heavy Armor Kit 17), druid_restoration chest (Feralheart Embrace, Thick Armor Kit 18)
+- found: 2026-12-07, work tree on 15b2f29f (publish run 20261207-15b2f29)
+- evidence: assets/database/db.json: Heavy Armor Kit 3 Sta + 24 armor, Thick 4 Sta + 32 armor, Rugged (1843) 5 Sta + 40 armor, all open, Rugged needs item level 35 (both items are 60). So the search kept a dominated enchant, i.e. it didn't resolve these slots past noise. (The shaman's plain Rugged kit on hands, 5 Sta against Mystic Rugged's 6 spell power, is a real trade, not flagged.)
+- proposed fix: drop dominated enchants from the enchant candidates (or re-rank the enchant on those two slots) and copy into the requests.
+- needs: worker fix
+
+### healer_gear-20261207-2: the Holy paladin list wears Theramore Mantle (Alliance only) and has no Horde copy, so the Undead race rows wear it
+- severity: low (Darkspear Mantle 272107, the Horde twin, has the same stats, so no number moves; the race rows name an item Undead can't get)
+- affects: paladin_holy race rows Undead (tank and raid), `ui/holy_paladin/gear_sets/`
+- found: 2026-12-07, work tree on 15b2f29f
+- evidence: item_pool 271957 `faction: Alliance` (Theramore rep), in the set since 072a8688; no `level60_phase0_paladin_holy_horde.gear.json`, so tools/dps_report/heal/races.jsonl's Undead paladin rows have no factionSet. round notes phase0_tankheal_paladin_holy.md:97 ("no pick is a faction reward") predates the pick. db.json: 271957 and 272107 both 24 Sta, 12 SP, 25 healing, 553 armor.
+- proposed fix: write the `_horde` copy with Darkspear Mantle in the shoulder (GEAR_ONLY, no re-rank needed).
+- needs: worker fix
+
+### healer_gear-20261207-1: the Restoration shaman (Horde) list keeps the Enhancement chest while its Alliance copy picked the Restoration one
+- severity: low (about +0.3 points of 145.7, estimated from the round notes; may move the tank shaman level with the druid, 1.3224 vs 1.3256)
+- affects: shaman_restoration (gear set, both requests), and step 5: the Alliance copy differs in a slot that holds no faction reward
+- found: 2026-12-07, work tree on 15b2f29f
+- evidence: set chest Chain of The Five Thunders 227024 (16 Str, 17 Sta, 17 Int, 18 SP; was pinned for Enhancement until 5db4926 `pinFor: ["enh"]`); `_alliance` chest Tunic of The Five Thunders 227016 (16 Sta, 16 Int, 15 Spi, 12 SP, 25 healing) since 69abf5b5 (+0.46, 144.35 -> 144.81). Horde shortlist ranks Tunic first (0.8) above Chain (0.6); round notes gear_rerank_shaman_1206.md:180 list Tunic +0.3 as an unconfirmed near-miss for Horde. Not measured here (no healbench binary; a build would compete with the running report build).
+- proposed fix: RANK_ONLY chest for the Horde list (or take Tunic), copy into both requests, refresh the score.
+- needs: worker fix
+
+
 
 
 ### healer_gear-20261126-1: The Holy priest and Holy paladin lists score about 1.4% above what their requests sim on the bench
@@ -13,6 +38,7 @@
 - new evidence (2026-12-07, master d20ea619): phase0_check also flags druid_restoration list 146.81 (-3.7% off the Healing bench 152.51) and shaman_restoration 145.74 (-3.1% off 150.39); the bench tgz (a1409d3ca, 12-05) predates the new lists (made 12-07), so it is likely just stale, not yet a list error. Recheck after the next bench refresh.
 - new evidence (2026-12-07, master aae89c250): paladin_holy re-ranked (list 145.37, sim 6ccf655471ee); phase0_check still -2.4% off the bench 148.94, same stale-tgz pattern; recheck after the bench refresh.
 - new evidence (2026-12-07, master 86100bc47): priest_holy re-ranked (list 150.64, sim f68f1d4f9cd5) and phase0_check now flags it -4.0% off the bench 156.90; druid -3.7%, shaman -3.1%, paladin -2.4%; all against the same pre-list bench tgz, recheck after its refresh. Priest requests equal the sets.
+- new evidence (2026-12-07, work tree on 15b2f29f, uncommitted publish run 20261207-15b2f29): with the refreshed heal.tgz every healer list sits within 1% of the bench and phase0_check flags none: priest_holy 150.64 vs 150.85, priest_discipline 134.24 vs 134.06, paladin_holy 145.37 vs 145.04, druid_restoration 146.81 vs 145.81 (-0.7%), shaman_restoration 145.74 vs 145.46. Resolves when that publish lands on master.
 - proposed fix: score the final set with the full carry at -heal-seed 101 and at healbench's seed; if healscore's linear estimate (docs/healing_sim.md, The rotopt objective) is what's off, re-rank the picks that won by less than the gap with the full carry.
 - needs: worker fix
 
