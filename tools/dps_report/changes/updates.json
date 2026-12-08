@@ -9604,6 +9604,18 @@
       "46034d83d1d9fb97ae460379cb4f4f655074d605"
      ],
      "note": "Each faction's Tanking and Healing preset now uses its own equivalent items; the stats are the same."
+    },
+    {
+     "title": "Bear Max survival is a Night Elf on the Alliance Phase 0 set (was a Tauren on the Horde set)",
+     "kind": "sim",
+     "classes": [
+      "Druid"
+     ],
+     "builds": [],
+     "commits": [
+      "fed0a3a8cdbf1116682107e2d793755dd6f27b92"
+     ],
+     "note": "On legal faction gear the Night Elf scores 39 above the Tauren at Max survival."
     }
    ],
    "internal": [

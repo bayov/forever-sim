@@ -2563,14 +2563,14 @@
 					}
 				},
 				"druid_bear_max_survival": {
-					"commit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
-					"recordedAt": "2026-12-07T23:51:49.599Z",
+					"commit": "fed0a3a8cdbf1116682107e2d793755dd6f27b92",
+					"recordedAt": "2026-12-08T02:03:38.522Z",
 					"iterations": 1000,
 					"by": "sim",
-					"simCommit": "b91b0ccb744b103199ee55c67d23105c3a4dfbc1",
+					"simCommit": "fed0a3a8cdbf1116682107e2d793755dd6f27b92",
 					"format": 3,
 					"inputs": {
-						"sim/core": "180b23cc6fe355cc12912c05378dc5fdc803e88877b8a28403bb85e7743ab309",
+						"sim/core": "311e97342295a19baac3b83bae3bfd9f9c2750cf7d042a02aa39c28b7708284d",
 						"sim/common": "bf075d74a62fa806e7c487dd2c7b8b9ce1ab90acfcc65523fea8449d99db1bb2",
 						"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 						"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
@@ -2584,8 +2584,8 @@
 						"tools/dps_report/adaptive.py": "053512f624e4a672f1ae1bb7a27037a07beae31ea77e25180929c72434ca3c58",
 						"tools/dps_report/dashpaths.py": "d6a508623cfeaca1025e00b8d719472be791d63764c2d5c4cc285978f0a037cd",
 						"tools/dps_report/run_build.py": "7c330d6114e0057e0f50f39ad220b8d08c4cfb1cab704dd314f379cd44ea0211",
-						"tools/tankbench/req/druid_bear_max_survival.json": "7d160fee18cd667106cb872792958906d3a4d068f2981c818012485308a0d993",
-						"sim/druid": "8f0b05ee7e23b4f831019e5bb75b3996fe0f5e0c0ff3128d7a7a7154249ce803",
+						"tools/tankbench/req/druid_bear_max_survival.json": "e6c88d51d6e8a6258fd1b0aff16ef8f1bd03acb76a6c7b8dd52c231b8f701ea0",
+						"sim/druid": "6b8a4702a9a3216c6f690a73d53424f971583bf9662196b7452d270800ee84f3",
 						"tools/encounters/magmadar.json": "fee5650a8eef228368139a0ff0ab434b73f73e116a9312847c8fc4b8d810798f",
 						"tools/encounters/golemagg.json": "fbe51f7398f51f59812a0a351afb537125a8303093901f30644b3ff930293848",
 						"tools/encounters/onyxia.json": "e75735888f1342610e2a31e3173b45542b2add6763dcaf8d2250f720163b63d5",
@@ -2595,7 +2595,7 @@
 						"tools/encounters/ragnaros.json": "894681d6f4936269c19dc8bbd9bf7b5e7236090d027516cbe786f8b87c7c8b0c",
 						"tools/tankbench (the bench, its requests left out)": "e02fbe8c188d24f9628197b72048ab3d38f30b97819681f4fdc2dc2756be75d0",
 						"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-						"ui/feral_tank_druid/gear_sets/level60_phase0_druid_bear_max_survival_alliance.gear.json": "bede55192c945d604a16ebd95529d604fe86f31b4c279548c89b128292fab2fc",
+						"ui/feral_tank_druid/gear_sets/level60_phase0_druid_bear_max_survival_horde.gear.json": "8dae518f3b7a9cc781d2c1f01fbf6339bfc1da62e7c023f98589cab2755fe942",
 						"assets/database (the entries it wears)": "a1c02eacd8cde45ba6602ac1edd9ff970b41878037341bad7b20f8c46f05aeba"
 					}
 				},
