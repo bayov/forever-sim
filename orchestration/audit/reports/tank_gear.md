@@ -1,12 +1,13 @@
-# tank_gear pass 33 (master a557c7f2ec)
+# tank_gear pass 34 (master 636fe9e6d5)
 
-Changed since 27934e88: bear Max threat Horde and Max survival Alliance sets (new), Warden Balanced feet 21532 -> 20154
-(Defiler's Chain Greaves, Horde; req and set agree), healer/DPS rows elsewhere. No tank row of phase0_specs.json changed.
+Changed since a557c7f2ec: bear Max survival request, gear set and other-faction set (2026-12-08 ruling: Max survival is a
+Night Elf on the Alliance Phase 0 set; the Tauren set became `_horde`). No row of phase0_specs.json changed.
 
-| set | differs from list | note |
-|---|---|---|
-| bear Max threat _horde | ring 19514 -> 2246 | Protector's Band Alliance-only replaced; ok |
-| bear Max survival _alliance | shoulder 272105 -> 20059, legs 22740 -> 226799 | 20059 avail doubtful (AB unconfirmed) |
+| check | result |
+|---|---|
+| request equipment == gear set (bear Max survival) | equal (script) |
+| main set | Alliance set: shoulders 20059 (Alliance; avail doubtful, AB unconfirmed), legs 226799 + enchant 1505 |
+| `_horde` set | 272105 Darkspear Pauldrons (Horde), 22740 + enchant 1508; no Alliance-only pick |
+| phase0_check.py bear rows | race NightElf Alliance, list score 2671.02 (made on sim 46034d83d1d9); no new flags |
 
-phase0_check.py: tank rows' flags are the known noise (tank_gear-20261126-4). List scores unchanged.
-Findings: 20261207-1 resolved; 20261207-2, 20261206-4 (Warden Balanced still has no Alliance set), 20261126-4 still open.
+Open items unchanged: 20261207-2, 20261206-4 (Warden Balanced no Alliance set), 20261126-4. 20059 availability doubt is already noted at the pool.

@@ -33,6 +33,10 @@
   Maul 10 was -218.5 ± 21.4, so the equipment-only re-rank (b7c5bcd2d, 4ad2f939d) moved the optimum. Balanced and Max threat
   (Maul 20) gain nothing from 10 or 30 (-5.0 ± 4.7, -7.8 ± 5.2; -0.4, -2.5).
   Repro: `tools/audit/tank_rotations/mk_bear.py max_survival B.json "c=pl[9]['action']['condition']; c['cmp']['rhs']['const']['val']='10'"`, then `abtest -iters 3000 -seed 1 A.json B.json`.
+- evidence (2026-12-08, master 636fe9e6d, pass 52): still holds after the switch to a Night Elf on the Alliance Phase 0 set
+  (fed0a3a8c). Paired, B minus preset, scoring mean, seed 1 / seed 2 at 3,000: Maul 15 +129.4 ± 18.5 / +93.5 ± 18.4,
+  Maul 20 +127.7 ± 17.6 / +97.1 ± 17.7; at 1,000 seed 1: Maul 10 +107.6 ± 31.2, Maul 30 +33.7 ± 29.0. Every scoring boss but
+  Magmadar (-23 to +14) gains; Ragnaros +44 to +164. Maul 20 now edges 15 (same within error).
 - proposed fix: re-search Max survival's knobs on the new gear (maulRage 10 to 20 with Swipe's 80 and Frenzied Regeneration's 80
   free), or set Maul's floor 40 -> 15 in the request and APL (10 and 15 tie within error).
 - needs: worker fix

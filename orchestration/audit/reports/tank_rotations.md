@@ -1,62 +1,48 @@
-# tank_rotations pass 51
+# tank_rotations pass 52
 
-Master a557c7f2e (since 27934e88d), 2026-12-08. Client not checked by this pass.
+Master 636fe9e6d (since a557c7f2e), 2026-12-08. Client not checked by this pass.
 
-## What changed (gate: 21 watched files)
+## What changed (gate: 11 watched files)
 
 | Change | Tank effect |
 |---|---|
-| 6b12ca689 Forever: no 1% spell miss floor | none measurable on the Warden (bisect) |
-| 65cedfe2c item proc hits: no Judgement of Wisdom mana, no Dragonbreath Chili | Warden loses mana: Max threat Chromaggus -324 (see finding) |
-| 808b16247 Holy Strength 10 ms after the hit; 91bf59051 Juju Flurry; e77f3b718 Rage potions | none on the Warden (bisect bit-identical) |
-| shaman_warden_balanced request: 21532 -> 20154 (re-rank) | gear only |
-| bear Alliance / Horde gear copies, bis lists | no tankbench request wears them |
-| sim/druid/thistle_tea.go: bears can't drink it | no bear request drinks it |
+| fed0a3a8c bear Max survival: Night Elf on the Alliance Phase 0 set (was Tauren; Tauren set kept as the Horde copy) | request race and three items (20059, 226799 + enchant 1505); rotation unchanged |
+| 299a5e389, 636fe9e6d report re-sim and docs | none |
+| ui/feral_tank_druid presets.ts, gear_sets, bis lists | race and gear only, matching the request |
 
-No tank APL, rotopt tank template, encounter, tankbench or tankscore change.
+No tank APL, rotopt tank template, sim, encounter, tankbench or tankscore change.
 
-## Baseline (all 91 rows re-run, 1,000 iterations, default seed) vs the last summary
+## Baseline (all 91 rows re-run, 1,000 iterations, default seed)
 
-Scoring means at the preset's weight; full table in `ref/tank_bench/summary.tsv`.
+Every row other than druid_bear_max_survival is bit-identical to the last summary. Bear Max survival (w = 3):
 
-| Request | old | new | SafeDPS |
-|---|---|---|---|
-| druid_bear_balanced | 4048.8 | 4055.8 | 2676 -> 2680 |
-| druid_bear_max_survival | 2628.0 | 2624.8 | 1949 -> 1955 |
-| druid_bear_max_threat | 5290.2 | 5275.3 | 3024 -> 3023 |
-| paladin_protection_balanced | 4415.7 | 4408.7 | 2630 -> 2628 |
-| paladin_protection_max_survival | 3044.7 | 3075.5 | 2219 -> 2231 |
-| paladin_protection_max_threat | 5307.7 | 5321.3 | 2900 -> 2903 |
-| shaman_warden_balanced | 2312.2 | 2226.3 | 1828 -> 1776 |
-| shaman_warden_max_survival | -112.3 | -173.8 | 1605 -> 1594 |
-| shaman_warden_max_threat | 3409.0 | 3308.8 | 2036 -> 1992 |
-| warrior_protection_balanced | 3822.5 | 3834.5 | 2406 -> 2409 |
-| warrior_protection_max_survival | 2475.3 | 2492.7 | 1853 -> 1868 |
-| warrior_protection_max_threat | 4873.5 | 4871.7 | 2764 -> 2765 |
-
-Non-Warden rows move by single-boss amounts around two errors (random-stream shifts from the proc and miss-floor
-changes; means within +-31). The Warden rows move for real: Max threat Chromaggus 2624 -> 2291 (± 10), Golemagg -77,
-Broodlord -94, Ragnaros -117; Balanced Chromaggus -320, Golemagg -115, Magmadar -99. Bisected (6 builds, Max threat,
-3,000 iterations): all of it lands at 65cedfe2c, and turning Judgement of Wisdom off in the request removes the
-difference (chili off doesn't), so it is the settled JoW rule cutting the Warden's mana. Not a finding in itself
-(a ruling from the user's logs); its rotation consequence is.
-
-## Rotation lines tried (Warden, paired, B minus preset, scoring mean)
-
-| Change | Preset | 1k | 3k seed 1 | 3k seed 2 |
+| Boss | old (Tauren) | new (Night Elf) | SafeDPS | healing needed |
 |---|---|---|---|---|
-| Lightning Shield only at mana >= 50% | Balanced | | +30.4 ± 5.4 | +31.3 ± 5.6 |
-| same | Max threat | | +27.2 ± 2.2 | +25.7 ± 2.2 |
-| same | Max survival | | +5.1 ± 9.1 | -0.2 ± 8.7 |
-| Lightning Shield at >= 30% / 70% | Balanced | | +22.8 / +27.6 | +22.2 / +27.6 |
-| drop Lightning Shield | Balanced | +48.6 ± 15.8 | +29.7 ± 9.0 | +18.0 ± 8.2 |
-| drop Lightning Shield | Max threat | +0.1 ± 7.2 | | |
-| Fire Nova floor 0.4 -> 0.6 | Max threat | +9.1 ± 4.3 | +5.6 ± 2.5 | +5.4 ± 2.6 |
-| Fire Nova floor 0.4 -> 0.6 / 0.2 | Balanced | -6.3 / -18.5 | | |
-| fire totem window -20 s / +20 s | both | within 1.3 to 4 | | |
+| broodlord | 2570 ± 103 | 2466 ± 129 | 1960 -> 2017 | 150 -> 174 |
+| chromaggus | -1061 ± 36 | -1050 ± 50 | 1896 -> 1936 | 545 -> 552 |
+| golemagg | 3326 ± 66 | 3223 ± 62 | 1907 -> 1957 | 47 -> 66 |
+| magmadar | 3826 ± 15 | 3934 ± 24 | 1913 -> 1967 | 0 -> 0 |
+| onyxia | 3948 ± 19 | 4065 ± 19 | 1974 -> 2033 | 0 -> 0 |
+| vaelastrasz | 3140 ± 61 | 3389 ± 74 | 2082 -> 2194 | 271 -> 265 |
+| ragnaros | -10378 ± 169 | -9999 ± 168 | 1894 -> 1947 | 1495 -> 1467 |
+| scoring mean | 2624.8 | 2671.2 | 1955 -> 2017 | 169 -> 176 |
+
+The +46.4 matches the report re-sim in 299a5e389 (2624.8 -> 2671.2); it comes from the ruled race and gear switch,
+not a rotation, so it is no finding. New `ref/tank_bench/summary.tsv` written.
+
+## Rotation lines tried (bear Max survival, paired, B minus preset, scoring mean)
+
+| Change | 1k seed 1 | 3k seed 1 | 3k seed 2 |
+|---|---|---|---|
+| Maul floor 40 -> 10 | +107.6 ± 31.2 | | |
+| Maul floor 40 -> 15 | | +129.4 ± 18.5 | +93.5 ± 18.4 |
+| Maul floor 40 -> 20 | | +127.7 ± 17.6 | +97.1 ± 17.7 |
+| Maul floor 40 -> 30 | +33.7 ± 29.0 | | |
+
+All scoring bosses gain except Magmadar (-23 to +14); Ragnaros +44 to +164. The open finding tank_rotations-20261207-1
+holds on the Night Elf set (smaller than its Tauren +136 / +161); evidence added under it.
 
 ## Findings
 
-New: tank_rotations-20261208-1 (high): the Warden's Lightning Shield line wants a 50% mana floor, Balanced +1.4%,
-Max threat +0.8%. Open findings not re-tested (no warrior, paladin or bear request or APL changed). The Windfury
-timing open item (pass doc) is still not done.
+No new findings. tank_rotations-20261207-1 re-confirmed. Other open findings not re-tested (no warrior, paladin or
+Warden request or APL changed). The Windfury timing open item (pass doc) is still not done.

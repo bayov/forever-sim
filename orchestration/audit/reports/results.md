@@ -1,8 +1,10 @@
-# Results pass, master a557c7f2e (2026-12-08)
+# Results pass 135 (master 636fe9e6d)
 
-Shared 20k seed-1 run (68 requests) on a557c7f2e. Sim changes since 86100bc47: no 1% spell miss floor (17% cap), item proc strikes, Juju Power/Flurry, Rage potions, Goblin Land Mine for melee and rogues, Sapper/Juju for hunters, Enhancement and Phase 0 re-ranks.
+Quiet. Changes since a557c7f2e in watched paths: bear Max survival gear sets (two json) and ui/feral_tank_druid/presets.ts
+(Max survival race Tauren to Night Elf, 2026-12-08 ruling). No change in sim/, proto/, mksettings, database or
+tools/dps_report/req, so none of the 68 DPS requests can move.
 
-- Against builds.json (report re-sim d4e003ab1, de5ff48e7): 67 of 68 within 1.2; Destruction 899.8 vs 898.6 (+1.2). The dashboard is current.
-- Against metas' published.dps: 65 of 68 differ by over 0.5 (rogue Combat Swords +104, Seal Fate Swords +90, Fury +83, Shadow Priest +49); only the metas lag (results-20261206-1).
-- Drift vs reference: Enhancement now 0 (reference had 2 gear diffs, fixed); new: Seal Fate/Subtlety poison order (results-20261208-1), APL spell-id diffs on Feral and rogues (no DPS effect measured: Combat Daggers 977.1 vs 977.1, Mutilate 979.9 vs 979.9, Feral 1067.5 vs 1066.9), Affliction Shadow Bolt enchant 1248805 vs 2568 (not measured).
-- Unread fields: script printed nothing (not verified against the expected "notes" line).
+- Shared run (/tmp/audit-work/runs/master, 20k, seed 1) vs ui/dps_report/data/builds.json: all 68 within 1.24 (largest warlock__destruction 899.84 vs 898.6). No unexplained move.
+- vs_published.txt (metas) still shows the known meta lag (results-20261206-1), unchanged.
+- Bear tank numbers are out of this pass's scope (tank auditors own them).
+- Open findings (results-20261208-1, 20261207-1..3, 20261206-1) unchanged; no new ones.

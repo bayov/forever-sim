@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
+  "master": "636fe9e6d58f784c727eee7b79bc503dbd721825"
  },
- "last_pass_at": "2026-12-08T00:52:04Z",
- "pass": 52,
+ "last_pass_at": "2026-12-08T06:55:00Z",
+ "pass": 53,
  "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-08T01:09:15Z",
+ "checked_at": "2026-12-08T06:50:44Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -32,5 +32,5 @@
    ]
   }
  },
- "note": "Pass 52: no spell miss floor, item-proc JoW/chili, Holy Strength 10 ms, rage potion/Thistle Tea resource-bar gates: none moves a tank (bear still drinks 2 Mighty Rage Potions). Warden test still red after 21532->20154 (20261206-1)."
+ "note": "Pass 53: bear Max survival Tauren -> Night Elf (fed0a3a8c): Quickness once, Elune's Light autocast 1.5/fight, dodge +1.6% vs Tauren copy. Quiet."
 }

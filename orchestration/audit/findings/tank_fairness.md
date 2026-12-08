@@ -2,16 +2,6 @@
 
 ## Open
 
-### tank_fairness-20261207-1: Bear Max survival plays Tauren, but Night Elf scores 28 higher at its weight in the published race sims (while wearing Horde shoulders)
-- severity: medium (the preset's race; Night Elf's lead may be an artifact of tank_gear-20261207-1)
-- affects: Feral bear Max survival
-- found: 2026-12-07, master f2b608d0 (run 20261207-15b2f29)
-- evidence: tools/dps_report/tank/races.jsonl, 40,000 iterations paired: Night Elf 2623.5 against Tauren 2595.6 at weight 3, pse 3.1 (+28, about 9 SE); tank_races.json shows Night Elf 2652.8 above the preset row 2624.8. Night Elf wears the request's set, including Darkspear Pauldrons 272105 (Horde only), since the bear has no Max survival `_alliance` set. Reverses tank_fairness-20261112-3's switch to Tauren.
-- proposed fix: after the bear's `_alliance` set exists, re-run its race sims; switch Max survival to Night Elf (with that set) if the lead holds.
-- needs: worker fix
-- fixed: 2026-12-08, fed0a3a8 (request, UI preset, Alliance set; Tauren set kept as `_horde`) and 299a5e38 (re-sim). Audited on branch claude/bear-nelf-max-survival-1208: races.jsonl (tank.tgz) Night Elf 2634.9 against Tauren on the Horde copy 2595.6, paired +39.3, pse 2.45 (16 SE), 40,000 fights; Night Elf is the best of the four races (High Order 2486.5, Windshaper 2478.8). Main row 2671.2 ± 28.6 at 1,000 is 36.3 (1.3 SE) above the race row, the same direction as the old Tauren pair (2624.8 vs 2595.6); tank_races.json anchors the other rows to it, keeping +39.3. `git diff a557c7f2..HEAD -- ui/feral_tank_druid tools/tankbench/req`: only race, shoulders (272105 -> 20059) and wrist (22740/1508 -> 226799/1505); talents, APL and consumables unchanged. No Tauren or Endurance text left in presets.ts tooltips, tank.md, tank_notes.json or the bear's tank_builds row.
-- leftover (docs only): docs/tank_druid.md:613-615 (call 9) still says "Default: Tauren at Max survival", and its Max survival section (:438-448) still presents the Tauren as the pick; they should cite the 2026-12-08 ruling and the +39.3 pair, as presets.ts:304-307 does.
-
 ### tank_fairness-20261206-2: Paladin Balanced keeps Seal of Fury, but after the Dec 7 exact values Righteousness wins 5 of 6 bosses at w 1
 - severity: high (Balanced +70, 1.6%; no place moves, the paladin leads Balanced by 15%)
 - affects: Protection paladin Balanced preset (tools/tankbench/req/paladin_protection_balanced.json, its APL and UI preset, the DPS Report Tanking row)
@@ -22,6 +12,7 @@
 - pass 50 (2026-12-07, master d20ea619b): not fixed; paladin requests unchanged, rows identical to pass 49.
 - pass 51 (2026-12-07, master aae89c250): not fixed. The paladin's re-ranked sets (21f6386ae) give Balanced and Max threat different gear, so the seal test is now the Balanced request with Max threat's `rotation` and `protectionPaladin` swapped in (same gear and talents), 3,000 iterations seed 1 / seed 2, Balanced column: Broodlord +19 / +22, Chromaggus +33 / +46, Golemagg +16 / +24, Magmadar +60 / +56, Onyxia -24 / -8, Vaelastrasz +305 / +297; mean 4468.8 against 4400.7 (+68 / +73). Righteousness still wins 5 of 6 on both seeds. Variant: `jq` swap of those two fields into tools/tankbench/req/paladin_protection_balanced.json, then `bench.sh`.
 - pass 53 (2026-12-08, master a557c7f2e): not fixed; paladin requests unchanged.
+- pass 54 (2026-12-08, master 636fe9e6d): not fixed; paladin requests unchanged.
 
 ### tank_fairness-20261124-1: Only the warrior APLs cast Stoneform; Dwarf paladin and Dwarf Warden race rows go without it
 - severity: low (a race-table row, not a preset or the spec order; estimated about +10 Balanced and +40 Max survival on each Dwarf row, 0.5% and 3%)
@@ -36,6 +27,7 @@
 - pass 34 (2026-11-26, phase0-tankheal 3e9748641): not fixed; only warrior_protection_balanced and _max_survival cast 20594.
 - pass 51 (2026-12-07, master aae89c250): not fixed; no paladin or Warden request casts 20594.
 - pass 53 (2026-12-08, master a557c7f2e): not fixed; no paladin or Warden request casts 20594.
+- pass 54 (2026-12-08, master 636fe9e6d): not fixed; no paladin or Warden request casts 20594.
 
 ### tank_fairness-20261105-1: The paladin never drinks its potion; Greater Stoneshield with a potion action gains 58 / 172 / 309
 - severity: high (Max survival +16%, which puts the paladin back ahead of the warrior at w=3; Balanced +6%)
@@ -64,6 +56,7 @@
 - pass 46 (2026-12-05, master 001cdfc3c): not fixed; the re-tuned paladin requests (1756f280c) still have no potion action. Decides no place. Not re-measured.
 - pass 51 (2026-12-07, master aae89c250): not fixed; the re-ranked paladin requests still take the Major Mana Potion with no potion action. Decides no place. Not re-measured.
 - pass 53 (2026-12-08, master a557c7f2e): not fixed; paladin requests unchanged. Decides no place.
+- pass 54 (2026-12-08, master 636fe9e6d): not fixed; paladin requests unchanged. Decides no place.
 
 ### tank_fairness-20261104-2: Paladin takes about half the warrior's damage at the same armor, avoidance and block share
 - severity: medium (sure of the numbers, not of the cause; the paladin leads Max survival on Onyxia and Ragnaros)
@@ -129,6 +122,18 @@
 - pass 33 (2026-11-25, master 85691655a): unchanged; the file is still present (-398 at Balanced on the bench).
 
 ## Resolved
+
+### tank_fairness-20261207-1: Bear Max survival plays Tauren, but Night Elf scores 28 higher at its weight in the published race sims (while wearing Horde shoulders)
+- severity: medium (the preset's race; Night Elf's lead may be an artifact of tank_gear-20261207-1)
+- affects: Feral bear Max survival
+- found: 2026-12-07, master f2b608d0 (run 20261207-15b2f29)
+- evidence: tools/dps_report/tank/races.jsonl, 40,000 iterations paired: Night Elf 2623.5 against Tauren 2595.6 at weight 3, pse 3.1 (+28, about 9 SE); tank_races.json shows Night Elf 2652.8 above the preset row 2624.8. Night Elf wears the request's set, including Darkspear Pauldrons 272105 (Horde only), since the bear has no Max survival `_alliance` set. Reverses tank_fairness-20261112-3's switch to Tauren.
+- proposed fix: after the bear's `_alliance` set exists, re-run its race sims; switch Max survival to Night Elf (with that set) if the lead holds.
+- needs: worker fix
+- fixed: 2026-12-08, fed0a3a8 (request, UI preset, Alliance set; Tauren set kept as `_horde`) and 299a5e38 (re-sim). Audited on branch claude/bear-nelf-max-survival-1208: races.jsonl (tank.tgz) Night Elf 2634.9 against Tauren on the Horde copy 2595.6, paired +39.3, pse 2.45 (16 SE), 40,000 fights; Night Elf is the best of the four races (High Order 2486.5, Windshaper 2478.8). Main row 2671.2 ± 28.6 at 1,000 is 36.3 (1.3 SE) above the race row, the same direction as the old Tauren pair (2624.8 vs 2595.6); tank_races.json anchors the other rows to it, keeping +39.3. `git diff a557c7f2..HEAD -- ui/feral_tank_druid tools/tankbench/req`: only race, shoulders (272105 -> 20059) and wrist (22740/1508 -> 226799/1505); talents, APL and consumables unchanged. No Tauren or Endurance text left in presets.ts tooltips, tank.md, tank_notes.json or the bear's tank_builds row.
+- leftover (docs only): docs/tank_druid.md:613-615 (call 9) still says "Default: Tauren at Max survival", and its Max survival section (:438-448) still presents the Tauren as the pick; they should cite the 2026-12-08 ruling and the +39.3 pair, as presets.ts:304-307 does.
+- pass 54 (2026-12-08, master 636fe9e6d): merged to master (fed0a3a8c, 299a5e389); the docs leftover is done in 636fe9e6d (docs/tank_druid.md call 9 now "Night Elf at all three" citing the ruling and the +39.3 pair; the Max survival section carries a "Superseded 2026-12-08" line). tankbench 3,000 iterations seed 1, six-boss mean: 2613.5 (Tauren) -> 2640.5 ± 17.3 (Night Elf), DTPS 589.5 -> 581.0; places unchanged (paladin 3031, bear 2641, warrior 2489).
+- resolved: 2026-12-08, fed0a3a8c
 
 ### tank_fairness-20261206-1: Tank lists still hold back items the gold line or "infeasible" kept out; standards 43 now makes them picks
 - severity: high (Max survival lists leave 5 to 15% of the Balanced score unpicked; uneven by class, so the Max survival ranking can move)

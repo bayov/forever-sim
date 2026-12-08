@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
+  "master": "636fe9e6d58f784c727eee7b79bc503dbd721825"
  },
- "last_pass_at": "2026-12-08T00:57:31Z",
- "pass": 53,
+ "last_pass_at": "2026-12-08T06:50:30Z",
+ "pass": 54,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 53, master a557c7f2e. 65cedfe2c (no JoW mana off item proc strikes) costs the Warden -97/-90/0 (bisected); others noise; ranking unchanged. All 12 presets 3000 iters seed 1 in baseline. Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
- "checked_at": "2026-12-08T01:09:15Z"
+ "note": "Pass 54, master 636fe9e6d. Bear Max survival now Night Elf (fed0a3a8c): 2613.5 -> 2640.5 seed 1; -20261207-1 resolved; ranking unchanged. Baseline: bear MS rows replaced, other 11 presets as pass 53 (bear Bal/MT re-ran identical). Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
+ "checked_at": "2026-12-08T06:50:44Z"
 }

@@ -1,11 +1,11 @@
-# Consumables pass 137, master a557c7f2e
+# Consumables pass 138, master 636fe9e6d
 
-Result: quiet. Last audited master 27934e88d; wago latest build 1.60.1.71309 (unchanged). 42 commits, 19 watched files moved.
+Result: quiet. Last audited master a557c7f2e; wago latest build 1.60.1.71309 (unchanged). 3 watched files moved, all tank druid (out of scope for this pass).
 
 Checked:
-- Strength slot: Elixir of Ferocity replaced by Juju Power (one-elixir-per-stat rule, fairness-20261207-4) in presets.ts and mksettings for warrior, Ret, hunter (3 consumes), rogue, enhancement and feral. Both sides match; Juju Power sits beside Mongoose/Cunning, no second +2% crit elixir.
-- Goblin Land Mine added (warrior, Ret, every rogue build incl. Mutilate and Combat Swords; P1SapperOnlyConsumes removed with no leftover references); ranged hunters take the Goblin Sapper. presets.ts and mksettings agree.
-- sim/core/consumes.go: Shadow Oil and Dragonbreath Chili coefficient comments, chili and Judgement of Wisdom skip item-proc hits under Forever (SpellFlagItemProcHit), Juju Flurry gate, rage potions need a rage bar. enchant_effects.go: Crusader aura delayed one batch window. No buff, debuff or enchant value changed; nothing to check against the client.
-- scan.sh: banned list only the known Phase 0 2544 / 1248805 hits (finding 20261205-1); no Revelation outside shamans in non-Phase-0 sets, no non-synthetic trinkets, no double crit elixir. Counts: Sunder on, default MobTypeUnknown, raid totems as ruled. The minor-armor exclusive-effect count prints 3 (Curse of Recklessness plus two Faerie Fire registrations), debuffs.go diff did not touch them.
+- ui/feral_tank_druid/presets.ts: Max survival race Tauren -> Night Elf (user ruling 2026-12-08); comment only otherwise. No consumes, buffs or debuffs touched.
+- level60_phase0_druid_bear_max_survival.gear.json: item swaps (272105 -> 20059, 22740 -> 226799) and enchant 1508 -> 1505 on the swapped slot. New _horde copy carries 1508 on slot 1 and 22740. Gear legality belongs to the gear pass; enchants are the known Era-style Phase 0 ids and no raid-only enchant (2504, 2544) or Revelation was added.
+- No sim code, mksettings, buffs, debuffs or enchant values moved, so nothing to check against the client.
+- scan.sh: banned list only the known Phase 0 2544 / 1248805 hits (finding 20261205-1).
 
-Open findings unchanged: 20261206-1 (rogue poison order in mksettings), 20261205-2, 20261205-1.
+Open findings unchanged: 20261206-1, 20261205-2, 20261205-1, 20261202-1.

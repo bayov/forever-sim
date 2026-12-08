@@ -934,3 +934,11 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-08 01:15 | tank_rotations | pass 51 | master a557c7f2ec | 1 new finding | Warden Lightning Shield mana gate (+0.8 to +1.4%)
 2026-12-08 01:15 | tank_gear | pass 33 | master a557c7f2ec | quiet | 1 finding resolved
 2026-12-08 01:15 | tank_fairness | pass 53 | master a557c7f2ec | quiet | Warden -90..-97 from JoW rule
+2026-12-08 06:50 | results | pass 135 | master 636fe9e6d5 | quiet | shared run within 1.24 of builds.json
+2026-12-08 06:50 | gear | pass 105 | master 636fe9e6d5 | quiet | only tank files changed
+2026-12-08 06:50 | consumables | pass 138 | master 636fe9e6d5 | quiet | no consume changes
+2026-12-08 06:50 | fairness | pass 86 | master 636fe9e6d5 | quiet | no DPS input moved
+2026-12-08 06:50 | tank_mechanics | pass 53 | master 636fe9e6d5 | quiet | bear Max survival now Night Elf, racials ok
+2026-12-08 06:50 | tank_rotations | pass 52 | master 636fe9e6d5 | quiet | open Maul finding reconfirmed on Night Elf set
+2026-12-08 06:50 | tank_gear | pass 34 | master 636fe9e6d5 | quiet | request matches gear set
+2026-12-08 06:50 | tank_fairness | pass 54 | master 636fe9e6d5 | quiet | 1 finding resolved (bear race)

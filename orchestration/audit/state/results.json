@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
+  "master": "636fe9e6d58f784c727eee7b79bc503dbd721825"
  },
- "last_pass_at": "2026-12-08T00:52:28Z",
- "pass": 134,
- "result": "findings",
- "note": "pass 134: master a557c7f2e. builds.json current (within 1.2); metas lag; drift rerun, Seal Fate/Subtlety poison order.",
+ "last_pass_at": "2026-12-08T06:49:19Z",
+ "pass": 135,
+ "result": "quiet",
+ "note": "pass 135: master 636fe9e6d. Only bear Max survival (Night Elf) changed; no sim/req change. 68 shared-run builds within 1.24 of builds.json. Open findings unchanged.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-08T01:09:15Z",
+ "checked_at": "2026-12-08T06:50:44Z",
  "baseline": "a80418a23c"
 }

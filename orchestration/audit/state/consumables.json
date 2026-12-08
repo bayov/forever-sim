@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
+  "master": "636fe9e6d58f784c727eee7b79bc503dbd721825"
  },
- "last_pass_at": "2026-12-08T00:50:04Z",
- "pass": 137,
+ "last_pass_at": "2026-12-08T06:49:25Z",
+ "pass": 138,
  "result": "quiet",
- "note": "Juju Power replaces Elixir of Ferocity and Goblin Land Mine added across presets.ts and mksettings (consistent); Forever item-proc flags (JoW, chili, Crusader delay) are sim-only. Scan hits are the known Phase 0 2544/1248805 ones.",
+ "note": "Only tank druid max survival gear/race moved (out of scope); no consumes, buff or enchant values changed.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-08T01:09:15Z"
+ "checked_at": "2026-12-08T06:50:44Z"
 }
