@@ -302,9 +302,9 @@ export const EncounterLevel60TankMaxSurvival = PresetUtils.makePresetEncounter('
 });
 
 // The three presets (the user's ruling: threat against survival as weights, Balanced the default), each a
-// Night Elf at Max threat and Balanced (Elune's Light), Tauren at Max survival (Endurance's 5% health: +25.5 / +0.1 /
-// +17.8 / +42.0 over Night Elf on seeds 1 to 4 at 10,000 iterations, a mean of +21; tank_fairness-20261112-3), on the
-// synthetic set (Max threat and Max survival with their own enchants).
+// Night Elf (Elune's Light), on the synthetic set (Max threat and Max survival with their own enchants). Max survival
+// was a Tauren (Endurance's 5% health) until the user's ruling of 2026-12-08: on its legal Alliance Phase 0 set the
+// Night Elf leads the Tauren (on the Horde copy) by 39.3 (2.5), paired over the same 40,000 fights.
 export const PresetBuildMaxThreat = PresetUtils.makePresetBuild('Max threat', {
 	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Strength enchants on the head, legs, wrist and weapon; Enrage under 70 Rage; R.O.I.D.S. for Spirit of Zanza.',
 	gear: GearLevel60Phase1SyntheticMaxThreat,
@@ -327,5 +327,5 @@ export const PresetBuildMaxSurvival = PresetUtils.makePresetBuild('Max survival'
 	talents: TalentsBearMaxSurvival,
 	rotation: APLMaxSurvival,
 	encounter: EncounterLevel60TankMaxSurvival,
-	race: Race.RaceTauren,
+	race: Race.RaceNightElf,
 });
