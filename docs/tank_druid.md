@@ -446,6 +446,7 @@ Tauren lost 150 and 114 in the audit's pass 11). Together +39.8 / +23.8, 184 →
 slot (3,000, seeds 1 and 2: the best is Constitution on the head, -2.8 / +7.8), the Frenzied Regeneration threshold (70,
 90: -102, -412), Enrage (30, 50: ±1.5), Swipe (70, 90) and Maul (30, 50) thresholds hold; the talents were not re-searched,
 since Endurance (+5% health) changes no rotation choice.
+Superseded 2026-12-08: on the legal Phase 0 sets the Night Elf leads (item 9 below), and Max survival is a Night Elf.
 
 ## Presets (round 3, 2026-11-04: unmultiplied mana-gain threat, disjoint seeds)
 
@@ -612,7 +613,8 @@ Each with the default the sim uses now.
    pull). Its armor cut lands mid-fight under a Rage threshold. Default: as the search found.
 9. **Max survival's race**: the Tauren ties the Night Elf (round 3: -19.8 +- 11.3 at 10,000 on a disjoint seed;
    round 2: -1.8 +- 11.8). Since the 2026-11-12 re-tune the Tauren wins it (+21 over four seeds at 10,000,
-   tank_fairness-20261112-3). Default: Tauren at Max survival, Night Elf at the other two.
+   tank_fairness-20261112-3). On the legal Phase 0 sets (each faction its own, 2026-12-08) the Night Elf leads the
+   Tauren by 39.3 (2.5), paired over 40,000 fights. Default (the user's ruling of 2026-12-08): Night Elf at all three.
 10. *(Removed 2026-11-04.)* It left the Blasted Lands buffs and the rum out of every tank request. The standards
    item 11 ruling of 2026-11-04 gives the tanks the full raid treatment (natural flasks included), so the bear takes
    them (Gear, Consumables, round 5).
