@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "636fe9e6d58f784c727eee7b79bc503dbd721825"
+  "master": "600abb03434131ca09ee1611c9831a9fa9168d16"
  },
  "last_pass_at": "2026-12-08T06:52:00Z",
  "pass": 52,
@@ -8,5 +8,5 @@
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
  "note": "Bear Max survival Night Elf switch: baseline 2624.8 -> 2671.2, other rows bit-identical. Open 20261207-1 (Maul floor) re-confirmed, +94 to +129 at Maul 15-20.",
- "checked_at": "2026-12-08T06:50:44Z"
+ "checked_at": "2026-12-08T12:45:00Z"
 }
