@@ -920,3 +920,17 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-07 19:18 | tank_rotations | pass 50 | master 86100bc47 | quiet | Warden rows within noise
 2026-12-07 19:18 | tank_gear | pass 32 | master 86100bc47 | quiet | no tank row changed
 2026-12-07 19:18 | tank_fairness | pass 52 | master 86100bc47 | quiet | ranking unchanged
+2026-12-08 01:15 | results | pass 134 | master a557c7f2ec | 1 new finding | mksettings rogue poison order vs Seal Fate/Subtlety requests (-3.5 to -13.1)
+2026-12-08 01:15 | rotations | pass 104 | master a557c7f2ec | quiet | no APL logic changed; baseline refreshed
+2026-12-08 01:15 | gear | pass 104 | master a557c7f2ec | quiet | 1 finding resolved, none new
+2026-12-08 01:15 | consumables | pass 137 | master a557c7f2ec | quiet | Juju Power / land mine registrations agree
+2026-12-08 01:15 | mechanics | pass 131 | master a557c7f2ec | quiet | 8 code commits checked, sim matches game data
+2026-12-08 01:15 | fairness | pass 85 | master a557c7f2ec | quiet | 5 findings resolved, race findings updated
+2026-12-08 01:15 | healer_mechanics | pass 50 | master a557c7f2ec | quiet | shaman chest swap only
+2026-12-08 01:15 | healer_rotations | pass 46 | master a557c7f2ec | quiet | only 14 Resto shaman rows moved
+2026-12-08 01:15 | healer_gear | pass 31 | master a557c7f2ec | quiet | 2 findings resolved
+2026-12-08 01:15 | healer_fairness | pass 50 | master a557c7f2ec | quiet | ranking unchanged in substance
+2026-12-08 01:15 | tank_mechanics | pass 52 | master a557c7f2ec | quiet | TestForeverWardenTank still red (open finding)
+2026-12-08 01:15 | tank_rotations | pass 51 | master a557c7f2ec | 1 new finding | Warden Lightning Shield mana gate (+0.8 to +1.4%)
+2026-12-08 01:15 | tank_gear | pass 33 | master a557c7f2ec | quiet | 1 finding resolved
+2026-12-08 01:15 | tank_fairness | pass 53 | master a557c7f2ec | quiet | Warden -90..-97 from JoW rule

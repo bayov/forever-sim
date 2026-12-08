@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T18:53:34Z",
- "pass": 130,
- "result": "findings",
- "note": "Gate: 105545876 (Windfury Totem strike special table under Forever, log-sourced; block/crit order low finding 20261207-2, stale notes.md To Verify 20261207-1), ec95bcc0e and 86e2e0f32 (shaman, log-sourced / standing multiply rule; 408505 has no damage row in 71309). No newer build than 71309 (probe 300); t/2403040 17 posts (last 2026-12-05T02:13Z), t/2360696 unchanged; no forever-update merge.",
+ "last_pass_at": "2026-12-08T00:51:20Z",
+ "pass": 131,
+ "result": "quiet",
+ "note": "Gate: 17 watched files. 6b12ca689 / 65cedfe2c / 808b16247 user rulings from logs; Juju Flurry, Juju Power, Land Mine, Sapper, chili verified on 71309 (all match). No newer build (probe 300); hotfix pushes 114780/114802/114804 cosmetic; no new Forever blue or dev-notes post; no forever-update merge.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T19:18:47Z",
+ "checked_at": "2026-12-08T01:09:15Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -25,11 +25,11 @@
    "70959",
    "71037"
   ],
-  "newest_push": 114696,
+  "newest_push": 114804,
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114597/114623/114696 (Dec 4/7 class tuning) checked by the dec7-verify session (findings 20261206-1..4); no shared-mechanic row beyond Trueshot Aura and Hunter's Mark"
  },
- "blue_tracker_seen": "2026-12-05T02:24:43Z",
+ "blue_tracker_seen": "2026-12-07T19:16:00Z",
  "hotfix_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2403040/19",
   "date": "2026-12-05T02:13:31Z",

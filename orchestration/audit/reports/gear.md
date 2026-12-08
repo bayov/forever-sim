@@ -1,16 +1,19 @@
-# Gear pass 103 (master 86100bc47)
+# Gear pass 104 (master a557c7f2e)
 
-Changes since aae89c250: Hunter BM/MM/SV/LW lists, gear sets, requests and race rows re-ranked on every slot at 7% hit; Shadow/Smite requests; phase0_content.json (+20 hand checks, all phase 0 or doubtful with notes). No new standards rulings.
+Mechanical check (phase0_check.py): 8 DPS flags, all under open findings (gear-20261206-3).
 
-phase0_check.py: 20 flags, 7 DPS-relevant: Arms Darkmoon Maelstrom +2.0, Demonology Bonecreeper Stylus +1.4, Enhancement Unstoppable Force +3.9 and Dryad's Wrist Bindings +1.4, Subtlety Deep Jungle Rifle +1.2 (noise), Enhancement imp-gw request on older set (gear-20261206-4). Rest are tank/healer passes' (shaman warden, paladin prot, healer bench).
+| list | list dps | shared run | note |
+|---|---|---|---|
+| Fury / Fury DW | 1054.4 / 1066.6 | 1049.8 / 1060.9 | in line (re-ranked 12-07) |
+| Arms | 1025.0 | 1021.6 | in line |
+| Combat Swords / SF Swords | 1048.3 / 1078.4 | 1049.2 / 1073.5 | in line |
+| Combat Daggers | 956.0 | 977.1 | 2.1% under |
+| Assassination | 962.3 | 979.9 | 1.8% under |
+| SF Daggers | 1002.1 | 1016.4 | 1.4% under |
+| Subtlety | 1028.0 | 1048.0 | 1.9% under |
+| Hunter SV | 989.5 | 1022.3 | 3.3% under (gear-20261207-1) |
+| Hunter BM/MM/LW, Enhancement, casters, Ret | within about 1.5% over | | usual fight difference |
 
-| list | dps | sim | report 180s | gap |
-|---|---|---|---|---|
-| Hunter BM | 1070.7 | f8bae4308 | 1058.1 | +1.2% |
-| Hunter MM | 1061.9 | f8bae4308 | 1047.5 | +1.4% |
-| Hunter LW | 1041.1 | f8bae4308 | 1028.4 | +1.2% |
-| Hunter SV | 989.5 | 8158e1880+ | 1018.1 | -2.9% (gear-20261207-1) |
-| Shadow | 963.5 | 79c14b673 | 949.0 | +1.5% |
-| Smite | 708.4 | 339ef237d | 699.2 | +1.3% |
-
-Not checked by hand: each new hunter pick's source and effects (relied on the check script and class notes). Shadow and Smite still dated 12-06; no excluded signets flagged.
+Enhancement report list now has Girdle of The Five Thunders (gear-20261207-2 resolved).
+New flag: Fury trinket Hand of Justice +2.14. Enhancement base list Unstoppable Force +6.50.
+Hand checks of new picks' sources and hit re-checks were not repeated this pass.

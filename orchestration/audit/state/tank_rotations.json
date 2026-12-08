@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T18:54:10Z",
- "pass": 50,
- "result": "quiet",
+ "last_pass_at": "2026-12-08T01:10:00Z",
+ "pass": 51,
+ "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Only sim/shaman/talents.go changed (Flurry off item chance-on-hit crits, Maelstrom multiplier); 21 Warden rows re-run on 86100bc47 at 1000 iters, all within error. No new findings.",
- "checked_at": "2026-12-07T19:18:47Z"
+ "note": "Full baseline re-run; Warden rows fall from 65cedfe2c (no JoW mana from item proc hits). New finding 20261208-1: Lightning Shield mana floor 50%, Balanced +31, Max threat +26.",
+ "checked_at": "2026-12-08T01:09:15Z"
 }

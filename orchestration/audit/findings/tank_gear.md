@@ -2,14 +2,6 @@
 
 ## Open
 
-### tank_gear-20261207-1: Bear Max threat and Max survival wear one-faction items with no other-faction set, so the race table sims the other faction in them
-- severity: medium (bear race table; at Max survival it decides the race, see tank_fairness-20261207-1)
-- affects: Feral bear Max threat (Protector's Band 19514, Alliance), Max survival (Darkspear Pauldrons 272105, Horde)
-- found: 2026-12-07, master f2b608d0 (publish run 20261207-15b2f29)
-- evidence: tags from tools/rotopt/phase0_content.json against the gear sets; ui/feral_tank_druid/gear_sets has only `level60_phase0_druid_bear_balanced_horde.gear.json`. bench_races.py: no other-faction file means the race wears the request's gear, so Tauren/Windshaper sim Max threat with an Alliance ring and Night Elf/High Order sim Max survival with Horde shoulders.
-- proposed fix: add `level60_phase0_druid_bear_max_threat_horde.gear.json` and `..._max_survival_alliance.gear.json` (best legal swap per slot), re-run the bear race sims.
-- needs: worker fix
-
 ### tank_gear-20261207-2: Warden lists were ranked before the Dec 7 proc fixes; the bench now scores Max threat and Balanced about 3% under their list scores
 - severity: medium (picks not re-checked; Warden's place unaffected)
 - affects: Warden Max threat, Balanced (Max survival within noise)
@@ -39,6 +31,15 @@
 - update 2026-11-26, f9fa79917: 14e44660e made the bench noise 0.5% of scoreRef (tank); 27 tank-row flags remain, e.g. paladin Max survival waist Brigam Girdle +48.4, Warden Max survival wrist Pyremail +44.7, all bench-tested in the spec notes. Noise still too tight for max survival (stderr 14 to 20).
 
 ## Resolved
+
+### tank_gear-20261207-1: Bear Max threat and Max survival wear one-faction items with no other-faction set, so the race table sims the other faction in them
+- severity: medium (bear race table; at Max survival it decides the race, see tank_fairness-20261207-1)
+- affects: Feral bear Max threat (Protector's Band 19514, Alliance), Max survival (Darkspear Pauldrons 272105, Horde)
+- found: 2026-12-07, master f2b608d0 (publish run 20261207-15b2f29)
+- evidence: tags from tools/rotopt/phase0_content.json against the gear sets; ui/feral_tank_druid/gear_sets has only `level60_phase0_druid_bear_balanced_horde.gear.json`. bench_races.py: no other-faction file means the race wears the request's gear, so Tauren/Windshaper sim Max threat with an Alliance ring and Night Elf/High Order sim Max survival with Horde shoulders.
+- proposed fix: add `level60_phase0_druid_bear_max_threat_horde.gear.json` and `..._max_survival_alliance.gear.json` (best legal swap per slot), re-run the bear race sims.
+- needs: worker fix
+- resolved: 2026-12-08, a557c7f2ec (other-faction sets added; Max survival's Alliance copy puts Highlander's Leather Shoulders 20059, availability 'doubtful' in the pool, on the shoulders)
 
 ### tank_gear-20261206-3: Warden Balanced, Max threat and Max survival wear Outrider's Chain Leggings (skipped for now by the user), Max threat also Black Dragonscale Helm
 - severity: medium (three Warden lists carry picks the user skipped; swap effect not measured, estimate only)

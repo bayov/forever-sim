@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T14:00:00Z",
- "pass": 136,
+ "last_pass_at": "2026-12-08T00:50:04Z",
+ "pass": 137,
  "result": "quiet",
- "note": "Only Phase 0 gear set item swaps (hunter, shadow/smite, healing priest); no new enchants on DPS sets; scan hits are the known 2544/1248805 Phase 0 ones.",
+ "note": "Juju Power replaces Elixir of Ferocity and Goblin Land Mine added across presets.ts and mksettings (consistent); Forever item-proc flags (JoW, chili, Crusader delay) are sim-only. Scan hits are the known Phase 0 2544/1248805 ones.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T19:18:47Z"
+ "checked_at": "2026-12-08T01:09:15Z"
 }

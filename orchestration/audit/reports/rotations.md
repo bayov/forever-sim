@@ -1,51 +1,39 @@
-# Rotations and resources: pass 103
+# Rotations and resources: pass 104
 
-- Master: 86100bc47 (last audited aae89c250). Client 1.60.1.71309. Result: quiet (no new finding).
-- Gate: 9 watched files: `sim/core/spell_outcome.go`, `sim/shaman/talents.go`, hunter and priest reqs (gear re-ranks).
+- Master: a557c7f2e (last audited 27934e88d). Client 1.60.1.71309. Result: quiet (no new finding).
+- Gate: 19 watched files: gear pick rework reqs (melee, Enhancement, hunters, bear, healers) and the Forever proc fixes in sim.
 
 ## What I checked
 
 | Check | Result |
 |---|---|
-| `apl_logic_diff.py aae89c250 86100bc47` | 0 APL files touched |
-| req rotations (`.raid.parties[0].players[0].rotation`) | None changed; `races/hunter__lone-wolf.Dwarf.json` removed |
-| req trinkets (items 12, 13) | Priest Shadow and Shadow-holy only swapped slot order (13968, 10455); no line to change |
-| sim `.go` | 105545876: Windfury Totem's strike is a special (no glance, no DW miss); 86e2e0f32: Maelstrom Weapon damage multiplies Concussion; ec95bcc0e: no Flurry from item proc crits |
+| `apl_logic_diff.py 27934e88d a557c7f2e` | 0 APL files touched |
+| req rotations | None changed; `races/shaman__enhancement-water-shield.Dwarf.json` is new (copy of the base rotation) |
+| req consumes | Goblin Land Mine (`fillerExplosive`) added to Fury, Arms, six rogues, Ret/Shock Ret/Sub Holy; Juju Power for melee and hunters; Sapper for BM |
+| sim `.go` | no 1% spell miss floor under Forever; item chance-on-hit strikes (SpellFlagItemProcHit) set off no Judgement of Wisdom or chili; Holy Strength lands one batch window late; Juju Flurry / rage potions / Thistle Tea registration fixes. None changes APL behaviour. |
+| open findings 20261206-1, 20261205-1, 20261204-1 | Not landed: Shadowmeld and 10455 lines still in the reqs (feral, rogues, Enhancement, Sub Holy Undead) |
 
-## Sim moves (same 86100bc47 reqs, old aae89c250 CLI vs new, 3000 it, seed 424242)
+## Land Mine timing (rogues)
 
-| Builds | DPS move |
-|---|---|
-| warrior fury (DW, 3) | +47.7 to +50.4 (+4.8 to +5.2%) |
-| warrior fury_2h, arms (7) | +20.2 to +30.2 |
-| rogue (6) | +14.6 to +27.0 |
-| hunter survival (3) | +28.9 to +29.5 |
-| paladin ret (10) | +6.7 to +9.2 |
-| shaman enhancement (4) | +5.8 to +8.9 |
-| druid feral-cat, -duty-ff | +3.9, +6.9 |
-| everything else | within 0.3 |
+The rogue APLs cast Land Mine (4395) only right after a main-hand swing (`autoTimeToNext >= swing - 0.4s`), a gate
+from when the throw restarted the swing timer. Since EV-0088 (2026-11-25) it doesn't, and the reqs now carry the mine.
+Variant: drop the swing gate, keep Slice and Dice active. rogue__combat-swords, paired 20k, 8 blocks:
 
-All from the Windfury Totem change (plus the two shaman fixes for Enhancement), not from rotations.
-New baseline: `ref/rotations/baseline_86100bc_3000it_seed424242.tsv` (replaces ba4bd13).
-
-## Rotation re-check after the Windfury Totem change
-
-Fury (DW) moved most and lives on rage, so I re-tested its Heroic Strike rage threshold (60) at 50 and 70
-(paired 20k, 8 blocks, `ab.py`, B-A at 120/180/300 s):
-
-| Variant | s0=1e6 | s0=2e8 | Pooled 180 s |
+| s0 | 120 s | 180 s | 300 s |
 |---|---|---|---|
-| HS at 50 | -2.74 / -2.41 / -1.39 | -1.76 / -1.83 / -1.43 | -2.1 |
-| HS at 70 | -1.14 / -0.73 / -0.95 | -0.41 / -0.64 / +0.03 | -0.7 |
+| 1e6 | -0.22 ±0.26 | -0.11 ±0.27 | +0.30 ±0.16 |
+| 2e8 | +0.00 ±0.27 | +0.17 ±0.26 | +0.32 ±0.18 |
+| pooled | -0.11 | +0.03 | +0.31 |
 
-60 holds (baseline 180 s: 1048.2). The open item on main-hand ability timing for Windfury stays open; the strike
-being a special doesn't change which hits roll it.
+No gain at 180 s: the gate is harmless (it costs at most one swing's wait). Not a finding. Warriors and paladins
+autocast the mine (no APL line), as before.
 
-## Open findings (unchanged)
+## Baseline
 
-- rotations-20261206-1, rotations-20261205-1, rotations-20261204-1: still open; nothing in this range touched
-  their APLs or reqs.
+New `ref/rotations/baseline_a557c7f_3000it_seed424242.tsv` (68 rows). Against 86100bc: Enhancement +2.6 to +3.2%
+(re-picked trinkets and waist, proc fixes), Ret/Shock Ret/Sub Holy and duties +1.5% (Land Mine), casters and hunters
+within 0.02%. All moves trace to gear/consumable commits or sim fixes, none to a rotation.
 
 ## Optional
 
-None this pass.
+- None new. Older optional items stand in `passes/rotations.md`.

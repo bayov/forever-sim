@@ -18,6 +18,7 @@
 - evidence: `go test -tags=with_db ./sim/shaman/warden/` -> "forever_test.go:467: block 0.048, parry 0.048 and block value 56, want a shield's block and Spirit Weapons' parry". fddbd4ac0 (Warden Balanced Phase 0 re-rank) swapped ten items in the request the test reads and drops its Defense: 5% base block/parry less 0.04% a missing Defense point against a level 63 boss gives 4.8% with about 305 Defense, so the shield (block value 56) and Spirit Weapons are there and the outcome table is right. The same run also shows TestEnhancement's TPS/DPS baselines drifting (336.276 -> 336.559 DPS), likely d1c2861b9's Maelstrom Weapon item-proc change (not tank scope).
 - proposed fix: lower the floor to `sheet.Block < 0.04 || sheet.Parry < 0.04` (a Warden with no shield has 0 block, so the block check still catches that; the parry floor's margin against a missing Spirit Weapons is not measured), or pin the test to its own fixed gear instead of the bench request; regenerate the enhancement baselines.
 - needs: worker fix
+- pass 52 (2026-12-08, master a557c7f2e): 432aad6d2 swaps item 21532 for 20154 in the Balanced Warden request; the test still fails (block 0.048, parry 0.048, block value 55).
 
 ### tank_mechanics-20261205-2: Righteous Fury's two threat rows multiply (Holy x3.42) with no source for that; at 80% all threat, adding them instead (x2.7) takes 17% off the paladin's TPS and drops it below the warrior and bear
 - severity: high (moves Protection paladin's place in the tank ranking; the reading itself may well be right)

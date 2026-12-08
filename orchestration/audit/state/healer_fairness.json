@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T19:10:05Z",
- "pass": 49,
+ "last_pass_at": "2026-12-08T01:04:36Z",
+ "pass": 50,
  "result": "quiet",
- "baseline": "86100bc47",
- "note": "Pass 49, master 86100bc47: quiet; priests re-ranked on shortlist process (same picks), tank Holy 1.314 -> 1.316, raid Holy 1.703 -> 1.701, 42 other cells identical; -20261207-1 resolved; -20261207-2 now only druid/shaman/paladin; bench_86100bc.tsv; healbench built from ./tools/healbench in build_cli.sh tree --tags=with_db (~16 min).",
+ "baseline": "a557c7f2e",
+ "note": "Pass 50, master a557c7f2e: quiet; Horde shaman chest (Tunic of The Five Thunders) moves only the shaman, tank 1.322->1.328, raid 1.587->1.592 (2nd in both, ties with the druid); spell miss floor/JoW/Chili/Juju/rage changes reach no healer, 49 other cells identical; heal_builds.json equals the bench, -20261206-1 resolved; bench_a557c7f.tsv; healbench built from ./tools/healbench in build_cli.sh tree --tags=with_db.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-07T19:18:47Z"
+ "checked_at": "2026-12-08T01:09:15Z"
 }

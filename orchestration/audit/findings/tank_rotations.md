@@ -2,6 +2,25 @@
 
 ## Open
 
+### tank_rotations-20261208-1: Warden's Lightning Shield refresh needs a mana floor now that item proc hits return no Judgement of Wisdom mana
+- severity: high (Balanced +1.4%, Max threat +0.8% of the scoring mean)
+- affects: shaman_warden_balanced, shaman_warden_max_threat (tools/tankbench/req and ui/warden_shaman's APLs); not Max survival
+- found: 2026-12-08, master a557c7f2e
+- evidence: 65cedfe2c (item proc hits pay no Judgement of Wisdom mana, settled from the user's logs) cut the Warden's mana:
+  bisected on Chromaggus, Max threat 2620 -> 2296, SafeDPS 1746 -> 1584; with JoW off in the request the commit changes
+  nothing (1927 vs 1932), with the chili off it still drops 329, so it is all JoW mana. Line 0 (Lightning Shield 10432
+  whenever its orbs are gone, "their threat beats the 370 mana") now starves Earth Shock. Adding `currentManaPercent >= 0.5`
+  to its condition, paired, 3,000 iterations, B minus preset on the scoring mean, seed 1 / seed 2: Balanced +30.4 ± 5.4 /
+  +31.3 ± 5.6 (Chromaggus +93, Golemagg +36, Magmadar +38, no boss loses past its error; Ragnaros -7 ± 55); Max threat
+  +27.2 ± 2.2 / +25.7 ± 2.2 (Chromaggus +109, Ragnaros +50 ± 30); Max survival +5.1 ± 9.1 / -0.2 ± 8.7 (no change).
+  Balanced floors 0.3: +22.8 / +22.2, 0.7: +27.6 / +27.6; dropping the line: +29.7 ± 9.0 / +18.0 ± 8.2.
+  Repro: `python3 tools/audit/tank_rotations/mk_warden.py balanced lsm5 "pl[0]['action']['condition']['and']['vals'].append({'cmp':{'lhs':{'currentManaPercent':{}},'op':'OpGe','rhs':{'const':{'val':'0.5'}}}})"`,
+  then `abtest -iters 3000 -seed 1 A_balanced.json <out> tools/encounters/*.json`.
+- proposed fix: add the 50% mana floor to Lightning Shield's line in the Balanced and Max threat APLs and requests, or
+  re-run rotopt's Warden search with a Lightning Shield mana knob (0.4 to 0.6) on current master. Also seen at Max threat,
+  smaller: Fire Nova's floor 0.4 -> 0.6, +5.6 ± 2.5 / +5.4 ± 2.6 (test it after the shield floor).
+- needs: worker fix
+
 ### tank_rotations-20261207-1: Bear Max survival's Maul at 40 Rage now loses about 140 to Maul at 10 to 20 on the re-ranked Phase 0 gear
 - severity: high (+5% of the preset's scoring mean)
 - affects: druid_bear_max_survival (tools/tankbench/req and ui/feral_tank_druid's Max survival APL)

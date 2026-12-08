@@ -1,33 +1,40 @@
-# healer_rotations pass 45 (master 86100bc47, 2026-12-07)
+# healer_rotations pass 46 (master a557c7f2e, 2026-12-08)
 
-Result: **quiet**. Last audited aae89c250.
+Result: **quiet**. Last audited 27934e88d.
 
 ## What changed
 
-Watched files: the Priest Phase 0 gear re-ranks (e6ce6f1f0, 11148d47d, 1235c99bb: `ui/healing_priest` bis, shortlist
-and gear_sets, and the healbench requests `priest_discipline` (one chest enchant, 1254966 -> 1891) and
-`priest_holy{,_raid}` (back enchant 1888 -> 884, wand 15283 suffix 990228 -> 22408)). Engine: `sim/core/spell_outcome.go`
-(Windfury Totem's strike is a special under Forever, 105545876) and `sim/shaman/talents.go` (Flurry from item procs,
-Maelstrom Weapon multiplicative damage; ec95bcc0e, 86e2e0f32), all melee/Enhancement paths no healer, the bench tank
-or the Frost mage filler reaches. No APL line, encounter file, `tools/healbench/main.go` or filler request changed.
+Watched files: `tools/healbench/req/shaman_restoration{,_raid}.json` (b91b0ccb7, Horde Restoration shaman chest
+227024 -> 227016, Tunic of The Five Thunders, same enchant) and the shaman Phase 0 bis/shortlist/gear sets.
+Engine: `sim/core/spell_result.go` (6b12ca689, no 1% spell miss floor under Forever), `sim/core/debuffs.go` and
+`consumes.go` (65cedfe2c, item chance-on-hit strikes return no Judgement of Wisdom mana and roll no Dragonbreath
+Chili; Juju Flurry and rage potions registration; coefficient comments), `sim/druid/thistle_tea.go` (no tea without
+an energy bar). None of the engine changes reaches a healer, the bench tank or the Frost mage filler (the raid rows
+of druid, paladin and priest are byte-identical, so the miss-floor change does not move the filler). No APL line,
+encounter file or `tools/healbench/main.go` changed.
 
 ## Baseline
 
-`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`. 42 of 63 rows byte-identical (every
-druid, paladin and shaman row); the 21 priest rows moved, as the gear change explains, none by 0.02 carry.
+`tools/audit/healer_rotations/baseline.sh`, 1,000 it, default seed, `-carry`. 49 of 63 rows byte-identical; the 14
+shaman rows moved, as the chest swap in their requests explains.
 
 | request | carry delta range | notes |
 |---|---|---|
-| priest_discipline (tank) | -0.011 to +0.011 | mana left +70 to +140 a row; Chromaggus 0.902 -> 0.913, OOM 103 -> 104 s |
-| priest_holy (tank) | -0.002 to +0.007 | mana within 70; Chromaggus 0.938, OOM 109 s of 115 (unchanged) |
-| priest_holy_raid | -0.008 to +0.005 | mana within 15 |
+| shaman_restoration (tank) | -0.001 to +0.017 | Golemagg 1.957 -> 1.974; Chromaggus 1.043 -> 1.051, mana left 1,479 -> 1,597 |
+| shaman_restoration_raid | -0.014 to +0.027 | Golemagg 2.881 -> 2.908, Magmadar 2.045 -> 2.071; Broodlord other deaths 4.2% -> 4.6% |
 
-No floor verdict flipped. The known mana failures stand: Holy priest tank Chromaggus (-20261125-1) and Discipline
-tank Chromaggus (-20261104-2) still run dry before 115 s; the new lists change neither. Ragnaros tank rows (84-91%
-deaths) are the encounter's known unhealable state.
+The two rows over 0.02 come from the request change itself (gear), not a code change, so no finding. No floor
+verdict flipped (shaman raid Broodlord 4.6% is the closest to the 5% floor). The known mana failures stand
+unchanged: Discipline tank Chromaggus 0.913, OOM 104 s of 115 (-20261104-2); Holy tank Chromaggus 0.938, OOM
+109 s (-20261125-1). Ragnaros tank rows (about 92-94% deaths) are the encounter's known unhealable state.
 
 ## Rotation lines
 
-No APL changed since pass 44, so I tried no new one-line changes. The open findings stand as filed.
+No rotation changed, so no new one-line A/B was run this pass; the open findings' measurements (Wild Growth gate
+x0.75, -20261115-1; the priest mana patterns) still apply.
 
-`ref/healer_bench/summary.tsv` was re-based on this run.
+## Notes
+
+- A fresh cloud session needs `make sim/core/proto/api.pb.go` before `go build ./tools/healbench`
+  (setup.sh installs protoc but does not generate the Go protos).
+- Ref `ref/healer_bench/summary.tsv` re-based on a557c7f2e.

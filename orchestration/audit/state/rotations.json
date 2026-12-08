@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T19:08:45Z",
- "pass": 103,
+ "last_pass_at": "2026-12-08T00:58:51Z",
+ "pass": 104,
  "result": "quiet",
- "note": "aae89c250..86100bc47: apl_logic_diff 0 APL files; sim: Windfury Totem strike as special (core/spell_outcome.go), Maelstrom Weapon x Concussion and no Flurry from item-proc crits (shaman/talents.go). Hunter/priest gear re-ranks: no req rotation changed; priest trinket slots only swapped order; hunter__lone-wolf.Dwarf race req removed. Fury HS 60 re-checked: 50 and 70 both lose. Baseline refreshed.",
+ "note": "27934e88d..a557c7f2e: apl_logic_diff 0 APL files; no req rotation changed. Sim: Forever proc fixes (no spell miss floor, item proc strikes, Holy Strength delay), consumable registration. Land Mine added to melee reqs; rogue swing gate on the mine tested (pooled +0.03 at 180s, not a finding). Baseline refreshed.",
  "client_build": "1.60.1.71309",
- "baseline": "baseline_86100bc_3000it_seed424242.tsv",
- "checked_at": "2026-12-07T19:18:47Z"
+ "baseline": "baseline_a557c7f_3000it_seed424242.tsv",
+ "checked_at": "2026-12-08T01:09:15Z"
 }

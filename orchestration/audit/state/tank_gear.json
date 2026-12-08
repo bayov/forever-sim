@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T18:52:10Z",
- "pass": 32,
+ "last_pass_at": "2026-12-08T00:49:35Z",
+ "pass": 33,
  "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-07T19:18:47Z",
- "note": "Pass 32: only change was priest (healer) rows of phase0_specs.json; no tank row, set or request changed. Open 4, 20261126-4 unchanged."
+ "checked_at": "2026-12-08T01:09:15Z",
+ "note": "Pass 33: bear other-faction sets added (Max threat Horde, Max survival Alliance); Warden Balanced feet 21532->20154. No new findings."
 }

@@ -1,34 +1,28 @@
-# tank_mechanics pass 51
+# Report: tank_mechanics, pass 52
 
-- master 86100bc47 (last pass aae89c250), client 1.60.1.71309 (no newer build), result: quiet.
-- Watched file changed: sim/shaman/talents.go (ec95bcc0e Flurry, 86e2e0f32 Maelstrom Weapon). Also read
-  sim/core/spell_outcome.go (105545876), not watched but it reaches every tank preset through the raid Windfury Totem.
-- Blizzard: not re-scanned this pass (no client change); the Dec 4 tuning thread's blue posts are still owed.
+- master a557c7f2e (from 27934e88d), 2026-12-08. Result: quiet.
+- Client: wago latest 1.60.1.71309, unchanged. Blizzard: hotfixes thread t/2403040 still 17 posts, last 2026-12-05;
+  Dec 4 class tuning post 1 last edited 2026-12-04T21:11:10Z, unchanged. update_ledger.md untouched.
 
-## Changes read
+## What changed on the watched paths
 
-| Commit | Change | Tank presets reached | Verdict | Tier |
-|---|---|---|---|---|
-| 105545876 | Windfury Totem's strike under Forever uses outcomeMeleeSpecialHitAndCrit: no glance, no DW miss penalty; in front: miss, dodge, parry, separate crit roll, block | all 10 tankbench requests carry raid Windfury Totem (warrior, paladin, bear, Warden) | right; Rage and procs stay a white swing's | user's logs Nov 14 - Dec 1 (tier 1 logs), matches wowsims/forever |
-| ec95bcc0e | Flurry ignores crits from spells with SpellFlagSuppressEquipProcs (item proc strikes) | none: no tank preset takes Flurry (pass 26); Warden's Iceblade Hacker Frost 1298414 is already SpellFlagNoProcs | no tank effect | user's logs (tier 1 logs) |
-| 86e2e0f32 | Maelstrom Weapon's Lightning Bolt bonus multiplies Concussion instead of adding | none (Enhancement Lightning Bolt) | no tank effect | client aura 108 behaviour |
+| Commit | Change | Tank effect | Verdict |
+|---|---|---|---|
+| 6b12ca689 | Forever: no 1% spell miss floor (sim/core/spell_result.go:309-315) | Only binds at 16%+ spell hit against a level 63 boss; no tank preset gets near it | none (log-backed, not tank scope) |
+| 65cedfe2c | Item chance-on-hit strikes return no Judgement of Wisdom mana (sim/core/debuffs.go:606-612) and roll no Dragonbreath Chili | No tank relies on JoW mana from an item strike | none |
+| 808b16247 | Holy Strength lands 10 ms after the hit | Strength timing only; no threat row | none |
+| e77f3b718 | Rage potions register nothing without a rage bar; Thistle Tea nothing without an energy bar | Bear enables its rage bar in its constructor (sim/druid/tank/tank.go:42): tankbench druid_bear_balanced, 300 iters, item 13442 cast 2.0 a fight, as before. No bear request uses Thistle Tea | right |
+| 91bf59051 | Juju Flurry registered for every melee character | Not on any tank request | none |
+| 432aad6d2 | Warden Balanced request: item 21532 -> 20154 | TestForeverWardenTank still red (20261206-1 updated) | open |
+| goldens | Enhancement, Elemental, DPS warrior, Balance results | not tank | - |
 
 ## Tests
 
-- `go test -tags=with_db ./sim/core/ -run 'Windfury|Glanc'`: pass.
-- `./sim/warrior/... ./sim/paladin/protection/ ./sim/druid/... ./tools/tankscore/`: pass (dps_warrior/windfury_totem_test.go pins the no-glance strike).
-- `./sim/shaman/warden/`: TestForeverWardenTank still fails (block 0.048, parry 0.048, block value 56); open finding 20261206-1, unchanged.
-- No test checks the totem strike's in-front table (block, parry) for a tank; the shared special outcome is covered elsewhere, so not a finding.
+`go test -tags=with_db` on sim/shaman/warden, sim/warrior/tank_warrior, sim/druid/tank, sim/paladin/protection, sim/core:
+all pass except TestForeverWardenTank (forever_test.go:467, block 0.048, parry 0.048, block value 55): already open as
+tank_mechanics-20261206-1.
 
-## Engine
+## Findings
 
-- Attack table: the totem strike's only change; boss attack table, threat, Rage, tank sheet and tank score files untouched.
-
-## New findings
-
-- None.
-
-## Open items
-
-- Re-scan the Dec 4 tuning thread (t/2438971) blue posts; went live 2026-12-07.
-- Open findings unchanged: 20261207-1 (Libram of Law untested), 20261206-1 (Warden test red).
+No new findings. Open: 20261207-1, 20261206-1 (updated), 20261205-2 (user ruling), 20261202-1, 20261124-4,
+20261124-3, 20261117-1 (user ruling), 20261108-1, 20261107-1.

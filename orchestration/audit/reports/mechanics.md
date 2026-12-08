@@ -1,31 +1,28 @@
-# Mechanics pass 130 (2026-12-07, master 86100bc47, client 1.60.1.71309)
+# Mechanics pass 131 (2026-12-08, master a557c7f2e, client 1.60.1.71309)
 
-Why due: gate, 3 watched files changed since aae89c250 (sim/core/spell_outcome.go, sim/shaman/talents.go,
-sim/testdata/report_hashes.txt). Findings: two new, both low.
+Result: quiet. No new findings; 12 open findings unchanged (none fixed on master).
 
 ## Get current
 
-| Source | Newest | New? |
+| Source | Read | New |
 |---|---|---|
-| Client (probe 300) | 1.60.1.71309 | no |
-| Dev notes t/2360696 | 8 posts in the JSON stream, last 2026-11-04 19:35Z | no |
-| Hotfixes t/2403040 | 17 posts, last 2026-12-05 02:13Z | no |
-| Daily update / ledger | only 86e2e0f32 touched update_ledger.md (the Maelstrom line); no forever-update merge | read |
+| Client build | `wago.py latest --probe 300` | none past 71309 |
+| Hotfix pushes (wago.tools, wowf) | newest 114804 (was 114696) | 114780: cosmetic portal aura 1335423 and a teleport effect; 114802 / 114804: creature and game object rows. No shared-mechanic row |
+| t/2403040 (hotfixes) | 17 posts, last 2026-12-05T02:13Z | none |
+| t/2360696 (dev notes) | 8 posts, last 2026-11-04 | none |
+| Blue tracker | to 2026-12-07T19:16Z | Forever short story video only |
+| Daily update | TASKS.md / update_ledger.md, forever-update merges | none since 27934e88d |
 
-Blue tracker and wago.tools hotfix pushes were last read by pass 129 (about four hours earlier); not re-read.
+## Commits since 27934e88d (sim Go, mksettings)
 
-## Commits triaged (`aae89c250..86100bc47`, sim Go and mksettings)
-
-| Commit | Change | Verdict |
+| Commit | Change | Check |
 |---|---|---|
-| 105545876 | sim/core: under Forever, Windfury Totem's strike (MH auto, IsWindfuryTotemAttack) takes outcomeMeleeSpecialHitAndCrit: no glance, no DW miss penalty, separate crit roll | Shared engine. Log-sourced (notes.md:67, settled 2026-12-07, user logs). From behind, which is every DPS preset, it's correct. From the front it uses the table where a block can land on a crit, though the engine's weapon-damage table stops the crit (mechanics-20261207-2, low). The old To Verify item at notes.md:186 is still there (mechanics-20261207-1, low). The only caller of OutcomeMeleeWhite is attack.go:601/636, so no other path skips the check. |
-| ec95bcc0e | shaman: an item's chance-on-hit strike (SpellFlagSuppressEquipProcs) gives no Flurry under Forever | Class, log-sourced (user's Brain Hacker logs, 0/65). Matches the Maelstrom Weapon rule of 2026-12-06. No finding. |
-| 86e2e0f32 | shaman: Maelstrom Weapon's Lightning Bolt damage is its own factor (1.05 x 1.75), not added to Concussion | Class. Client 71309: 408505 has only cost and cast-time aura 108 rows, so the damage bonus is server side. Concussion 16035 is aura 108 misc 0. Multiplying percent modifiers is the standing Forever rule. The OnStacksChange ratio update undoes itself cleanly when the stacks are spent. The per-stack value is still open as mechanics-20261205-4. |
+| 6b12ca689 | No 1% spell miss floor under Forever | User ruling from logs (2 misses in 17,559); settled, not re-litigated. Knock-on: binary and non-binary paths both clamp at 0 |
+| 65cedfe2c | SpellFlagItemProcHit: no JoW mana, no chili roll from item strikes | JoW from logs; chili by user ruling (notes.md To Verify). Settled |
+| 808b16247 | Holy Strength lands 10 ms after the hit | User's go, logs. Settled |
+| a1df9b77a / c7101eb03 | Juju Power, Goblin Land Mine, Sapper on report requests | Juju Power 16323 +30 Str (aura 29) matches; Detonation 4043 450 Var 0.2489 = 394-506 matches; Sapper 13241 600/500 Var 0.5 = 450-750 / 375-625 matches; item category 24 60 s, Sapper 5 min match |
+| 91bf59051 | Juju Flurry registered for every melee swinger | 16322 aura 9 +3%, 20 s, item cd 60 s, category recovery 10 s; the sim's speed-up with the auto damage cut matches aura 9 |
+| e77f3b718 | Rage potions / Thistle Tea need the matching bar | No mechanic change |
+| 33e12d2e1 | Comments on chili and Shadow Oil coefficients | Chili 15851 EffectBonusCoefficient 1 in 71309 (65, Var 0.123 = 61-69): the sim's 1.0 is the client value (tier 1), though the comment calls it unmeasured |
 
-## Knock-on
-
-IsWindfuryTotemAttack is also read by the Flurry, Maelstrom, Unsealed Wrath, weapon-proc and dungeon-set code. None of them depends on the outcome function, and the Rage from a hit still follows the outcome, which now never glances.
-
-## Open items
-
-None new beyond the two findings.
+verdicts.md: pass 131 baseline line added with these values.

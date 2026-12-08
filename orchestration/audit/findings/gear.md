@@ -9,15 +9,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - affects: Fury DW, Fury 2H, Arms, Combat Swords, Seal Fate Swords (and Hunter SV, gear-20261207-1)
 - found: 2026-12-07, 15b2f29f (work tree publish run 20261207-15b2f29)
 - evidence: list `dps` vs ui/dps_report/data/builds.json: fury_dw 1003.9 (sim 687b60726) vs 1048.1; fury 1017.0 (c47466044) vs 1038.5; arms 991.8 (5f96c4bb5) vs 1013.3; combat swords 1012.0 (e569ac5f1) vs 1037.1; SF swords 1042.2 vs 1061.9. Casters sit 0.5-1.6% under their lists (the usual fight difference), so the sign flip is the sim: 10554587 (Windfury Totem strike is a special, never glances) and 65cedfe2 (item strikes roll no chili) are after every one of these lists' sim commits. Pass doc step 7: stale.
+- 2026-12-08 (pass 104, master a557c7f2e): Fury 1054.4 (report 1060.9), Fury 2H/Arms 1025.0 (1021.6), Combat Swords 1048.3 (1049.2), SF Swords 1078.4 (1073.5) re-ranked and now within noise of the shared run. Still under: Combat Daggers 956.0 vs 977.1, Assassination 962.3 vs 979.9, SF Daggers 1002.1 vs 1016.4, Subtlety 1028.0 vs 1048.0 (1.4 to 2.1%), Hunter SV 989.5 vs 1022.3 (gear-20261207-1).
 - proposed fix: RANK_ONLY re-rank of the weapon, hit and trinket slots of these lists on current master; regenerate requests if a pick moves.
-- needs: orchestrator fix
-
-### gear-20261207-2: enh_report waist stops 1.47 DPS short: Girdle of The Five Thunders over the picked Cord
-- severity: low (1.47 DPS, 0.14%; same Five Thunders piece count, so no set bonus is lost)
-- affects: enh_report (level60_phase0_report) and the four Enhancement report requests
-- found: 2026-12-07, 15b2f29f
-- evidence: `python3 tools/audit/gear/phase0_check.py`: "! enh_report waist: open Girdle of The Five Thunders (227018) sits 1.47 above the pick"; list waist pick 227008 (the character's pin), 227018 at 1064.89 vs 1063.42. The list is a RANK_ONLY from the earlier rank-only set (round notes gear_rerank_shaman_1206.md "Five Thunders pins for Enhancement only"), which kept the character's Cord; not explained in the notes.
-- proposed fix: swap waist 227008 -> 227018 in the report set, confirm at 20000 iterations, regenerate the four requests.
 - needs: orchestrator fix
 
 ### gear-20261207-1: Hunter Survival list (989.5, sim 8158e1880+) sits 2.9% under its report request (1018.1)
@@ -39,6 +32,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-07 (pass 101, master d20ea619b): flags 146 -> 80 (about 40 are DPS). Re-ranked and clean: Hunter BM/MM/SV/LW (faction copies too), Balance (both), Feral (both). Still not re-ranked: Shadow (Mindfang +6.2, Tome of Shadow Force +4.2, Watcher's signet 275977 picked), Smite (Hand of Edward +10.5, signet picked), Retribution (signet 275977; Heart of Wyrmthalak +2.8). Small leftovers: MM Mark of Fordring +1.26.
 - 2026-12-07 (pass 102, master aae89c250): flags 80 -> 53 (98 lines incl. tank/healer). Retribution (3 sets), Affliction (both factions), Balance/Balance Horde re-ranked, clean of flags, no excluded signet. Still not re-ranked: Shadow (Mindfang +6.2, Tome of Shadow Force +4.2, signet 275977) and Smite (Hand of Edward +10.5, Mindfang +9.3, signet 275977). Lists vs shared run (180s): Ret 983.9 vs 971.2, Affliction 960.3 vs 949.3, Balance 888.5 vs 869.9; no sim change since the lists' sim 8158e1880 (1-2%, the standing fight difference; noted).
 - 2026-12-07 (pass 103, master 86100bc47): flags 53 -> 20 (about 7 DPS: Arms Darkmoon Maelstrom +2.0, Demonology Stylus +1.4, Enhancement Unstoppable Force +3.9 and Dryad's +1.4, Subtlety rifle +1.2; the rest tank/healer). Hunter BM/MM/SV/LW re-ranked on every slot (7% hit), requests and race rows regenerated; Shadow and Smite lists (12-06) no longer flagged, but still dated 12-06 (Shadow 963.5 vs report 949.0, Smite 708.4 vs 699.2, 1-1.5%, noted).
+- 2026-12-08 (pass 104, master a557c7f2e): DPS flags 8 (tank/healer lines belong to their passes): Enhancement base list main hand Unstoppable Force 19323 +6.50 (was +3.9; level60_phase0_report is clean), Fury trinket Hand of Justice 11815 +2.14 (new, list re-made 12-07), Demonology ranged Bonecreeper Stylus +1.42, Subtlety ranged Deep Jungle Rifle +1.21 (noise).
 - proposed fix: re-rank each class on the item pool (bis_phase0.sh), then regenerate its requests; start with those already named in gear-20261206-1 (rogues, Marksmanship, Lone Wolf) since they are stale on the sim too. Re-run Mage Frostfire without the Warden signet.
 - needs: orchestrator fix
 
@@ -56,6 +50,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### gear-20261207-2: enh_report waist stops 1.47 DPS short: Girdle of The Five Thunders over the picked Cord
+- severity: low (1.47 DPS, 0.14%; same Five Thunders piece count, so no set bonus is lost)
+- affects: enh_report (level60_phase0_report) and the four Enhancement report requests
+- found: 2026-12-07, 15b2f29f
+- evidence: `python3 tools/audit/gear/phase0_check.py`: "! enh_report waist: open Girdle of The Five Thunders (227018) sits 1.47 above the pick"; list waist pick 227008 (the character's pin), 227018 at 1064.89 vs 1063.42. The list is a RANK_ONLY from the earlier rank-only set (round notes gear_rerank_shaman_1206.md "Five Thunders pins for Enhancement only"), which kept the character's Cord; not explained in the notes.
+- proposed fix: swap waist 227008 -> 227018 in the report set, confirm at 20000 iterations, regenerate the four requests.
+- needs: orchestrator fix
+- resolved: 2026-12-08, b047ebe95 (report list waist is Girdle of The Five Thunders; no flag)
 
 ### gear-20261206-4: Enhancement imp-gw request wears the pre-Dec 6 gear set
 - severity: low (5 slots, 1043.9 vs 1058.5 for the main build; the talents differ so the gap is not all gear)

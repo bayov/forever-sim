@@ -4,7 +4,71 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master 86100bc47: Windfury Totem's strike is a special and never glances (105545876, log-settled); Enhancement Maelstrom Weapon x Concussion and item-proc Flurry (86e2e0f32, ec95bcc0e); hunter head / legs with the skips lifted and MM / BM / LW every-slot re-rank (3ef1476a7, dc5da2403, ee7eb8e54); priest Shadow / Smite re-rank (083899f76, 2ea7e092a); report regenerated before the Windfury fix (14bf7f2b3, 441fdec61); client 1.60.1.71309; pass 84, 2026-12-07)
+## 1. Cross-spec table (master a557c7f2e: no 1% spell miss floor, 17% spell hit cap at level 63 (6b12ca689); item chance-on-hit strikes roll no chili / JoW (65cedfe2c); Holy Strength timing (808b16247); Juju Power and Goblin Land Mine for every melee build (a1df9b77a, c7101eb03); melee lists re-ranked (370ebf49f); Enhancement report list enh_report (15b2f29ff, b047ebe95); report re-simmed (848702739, d4e003ab1, de5ff48e7); client 1.60.1.71309; pass 85, 2026-12-08)
+
+Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) of all 43 base requests on the a557c7f2e CLI. "Report's published" is now ui/dps_report/data/builds.json (the metas' published.dps lag, results-20261206-1).
+
+| # | Spec | Best race | DPS | Best Horde / Alliance | Report race (DPS here) | Report's published | Gap | Before (86100bc47) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Enhancement | Orc | 1077.8 | Orc / Dwarf 1065.5 | Orc (1077.8) | 1078.0 | -0.2 | 1050.2 (+2.6%) |
+| 2 | Rogue Seal Fate Swords | Undead | 1073.3 | Undead / Night Elf 1067.3 | Undead (1073.3) | 1072.8 | +0.5 | 1062.0 (+1.1%) |
+| 3 | Feral | Night Elf | 1066.9 | Windshaper 1062.5 / Night Elf | Night Elf (1066.9) | 1067.1 | -0.2 | 1058.8 (+0.8%) |
+| 4 | Fury (dual wield) | Undead | 1065.6 | Undead / High Order 1060.0 | Orc (1059.7) | 1060.7 | -1.0 | 1051.7 (+1.3%) |
+| 5 | Beast Mastery | Orc | 1060.2 | Orc / High Order 1055.8 | Orc (1060.2) | 1059.8 | +0.4 | 1057.4 (+0.3%) |
+| 6 | Fury (two-hand) | Orc | 1049.9 | Orc / Night Elf 1042.3 | Orc (1049.9) | 1049.3 | +0.6 | 1037.9 (+1.2%) |
+| 7 | Rogue Combat Swords | Undead | 1049.8 | Undead / High Order 1040.8 | Undead (1049.8) | 1048.4 | +1.4 | 1037.6 (+1.2%) |
+| 8 | Rogue Subtlety | Undead | 1048.1 | Undead / Night Elf 1038.6 | Undead (1048.1) | 1047.3 | +0.8 | 1042.8 (+0.5%) |
+| 9 | Marksmanship | High Order | 1047.6 | Orc 1047.3 / High Order | Orc (1047.3) | 1047.1 | +0.2 | 1047.6 (+0.0%) |
+| 10 | Lone Wolf (hunter) | High Order | 1031.8 | Windshaper 1028.7 / High Order | Night Elf (1028.6) | 1028.3 | +0.3 | 1031.4 (+0.0%) |
+| 11 | Arms | Undead | 1025.6 | Undead / High Order 1020.7 | Orc (1023.1) | 1022.1 | +1.0 | 1015.8 (+1.0%) |
+| 12 | Survival | Orc | 1023.0 | Orc / High Order 1019.9 | Orc (1023.0) | 1021.5 | +1.5 | 1018.2 (+0.5%) |
+| 13 | Rogue Seal Fate Daggers | Undead | 1016.8 | Undead / Gnome 1013.5 | Undead (1016.8) | 1016.2 | +0.6 | 1012.4 (+0.4%) |
+| 14 | Retribution | Undead | 992.1 | Undead / Human 987.5 | Undead (992.1) | 992.9 | -0.8 | 979.5 (+1.3%) |
+| 15 | Rogue Mutilate | Undead | 980.1 | Undead / Gnome 973.1 | Undead (980.1) | 979.4 | +0.7 | 969.2 (+1.1%) |
+| 16 | Rogue Combat Daggers | Undead | 977.1 | Undead / Gnome 971.2 | Undead (977.1) | 976.9 | +0.2 | 966.4 (+1.1%) |
+| 17 | Shadow | Undead | 950.3 | Undead / Human 942.4 | Undead (950.3) | 949.9 | +0.4 | 949.6 (+0.1%) |
+| 18 | Affliction | Undead | 949.5 | Undead / Human 945.2 | Undead (949.5) | 949.0 | +0.5 | 949.5 (+0.0%) |
+| 19 | Fire | Undead | 937.2 | Undead / Gnome 927.0 | Human (924.7) | 925.9 | -1.2 | 933.6 (+0.4%) |
+| 20 | Demonology | Undead | 928.9 | Undead / Human 921.2 | Orc (924.3) | 923.6 | +0.7 | 928.8 (+0.0%) |
+| 21 | Destruction | Undead | 904.7 | Undead / Human 898.3 | Orc (900.7) | 898.6 | +2.1 | 903.3 (+0.2%) |
+| 22 | Elemental | Windshaper | 893.1 | Windshaper / Dwarf 882.7 | Windshaper (893.1) | 892.3 | +0.8 | 890.6 (+0.3%) |
+| 23 | Balance | Night Elf | 870.1 | Windshaper 866.0 / Night Elf | Night Elf (870.1) | 869.0 | +1.1 | 870.1 (+0.0%) |
+| 24 | Frostfire | Gnome | 868.9 | Undead 863.4 / Gnome | Human (866.1) | 866.6 | -0.5 | 867.6 (+0.1%) |
+| 25 | Destruction Fire | Undead | 858.7 | Undead / Human 845.8 | Undead (858.7) | 858.2 | +0.5 | 857.4 (+0.2%) |
+| 26 | Arcane | Undead | 853.7 | Undead / Gnome 852.0 | Gnome (852.0) | 851.7 | +0.3 | 853.3 (+0.0%) |
+| 27 | Frost | Undead | 734.4 | Undead / High Order 730.8 | High Order (730.8) | 730.5 | +0.3 | 734.4 (+0.0%) |
+| 28 | Smite | Undead | 704.9 | Undead / Human 686.7 | Undead (704.9) | 704.5 | +0.4 | 699.5 (+0.8%) |
+
+| Variant | Best race | DPS | Report's published (at its race) | Before |
+|---|---|---|---|---|
+| druid__balance-wrath | High Order | 819.6 | 811.6 (at Night Elf 811.0) | 819.6 |
+| hunter__beast-mastery-tallstrider | Orc | 1001.4 | 1000.9 (at Orc 1001.4) | 998.9 |
+| hunter__beast-mastery-wolf | Orc | 1014.8 | 1014.1 (at Orc 1014.8) | 1012.9 |
+| hunter__marksmanship-tallstrider | High Order | 1014.2 | 1011.6 (at Orc 1012.6) | 1013.5 |
+| hunter__marksmanship-wolf | High Order | 1020.5 | 1018.9 (at Orc 1018.6) | 1020.1 |
+| hunter__survival-tallstrider | Orc | 988.6 | 988.3 (at Orc 988.6) | 984.4 |
+| hunter__survival-wolf | Orc | 1000.0 | 997.8 (at Orc 1000.0) | 994.8 |
+| paladin__level_60_shock_ret | Undead | 948.1 | 948.4 (at Undead 948.1) | 936.2 |
+| paladin__level_60_sub_holy | Dwarf | 960.6 | 960.5 (at Undead 960.5) | 949.0 |
+| priest__shadow-holy | Undead | 905.9 | 905.5 (at Undead 905.9) | 904.5 |
+| shaman__elemental-level60-mana-tide | Windshaper | 877.2 | 877.1 (at Windshaper 877.2) | 877.1 |
+| shaman__enhancement-imp-gw | Orc | 1066.0 | 1065.7 (at Orc 1066.0) | 1035.2 |
+| shaman__enhancement-mana-tide | Orc | 963.7 | 963.3 (at Orc 963.7) | 937.4 |
+| shaman__enhancement-water-shield | Orc | 1012.8 | 1012.5 (at Orc 1012.8) | 985.6 |
+| warlock__affliction_shadow_bolt | Undead | 840.8 | 835.5 (at Orc 835.0) | 840.8 |
+
+Top over bottom: 1.53x
+
+- What moved since 86100bc47: Enhancement +27.6 (enh_report list, Juju Power); melee +4 to +14 from Juju Power, the land mine and the melee re-rank (Fury DW +13.9, Ret +12.6, Combat Swords +12.2, Fury 2H +12.0, SF Swords +11.3, Mutilate +10.9, Combat Daggers +10.7, Arms +9.8, Feral +8.1, Subtlety +5.3, Survival +4.8, SF Daggers +4.4, BM +2.8); casters at the hit cap gain from the miss-floor removal (Smite +5.4, Fire +3.6, Elemental +2.5, Destruction +1.4). All attributed.
+- Ranking: Enhancement 5th -> 1st, SF Swords 1st -> 2nd, Feral 2nd -> 3rd, BM 3rd -> 5th, Fury 2H 8th -> 6th, Combat Swords 9th -> 7th, MM 6th -> 9th.
+- Published against current: every build within 1.2 at 20k (fairness-20261207-3 resolved).
+- Resolved this pass: fairness-20261207-4 (Juju Power), -20261207-3, -20261207-2 (enh_report), -20261205-2, -20261125-2 (land mines).
+- Races: Fire Undead +12.5, Fury DW Undead +5.9, Demonology +4.6, Destruction +4.0, Frost +3.6, Arms +2.5, Arcane +1.7 (fairness-20261203-3); Lone Wolf High Order +3.2 (-20261207-1); Frostfire Gnome +2.8 (-20261205-1); MM variants High Order +1.6 / +1.9 (-20261125-1).
+- Caster lists ranked before the 17% cap: results-20261207-3 (confirmed; only Priest re-checked).
+
+<details><summary>Previous §1 (86100bc47, 2026-12-07)</summary>
+
+### 1 (superseded 2026-12-08, a557c7f2e) Cross-spec table (master 86100bc47: Windfury Totem's strike is a special and never glances (105545876, log-settled); Enhancement Maelstrom Weapon x Concussion and item-proc Flurry (86e2e0f32, ec95bcc0e); hunter head / legs with the skips lifted and MM / BM / LW every-slot re-rank (3ef1476a7, dc5da2403, ee7eb8e54); priest Shadow / Smite re-rank (083899f76, 2ea7e092a); report regenerated before the Windfury fix (14bf7f2b3, 441fdec61); client 1.60.1.71309; pass 84, 2026-12-07)
 
 Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) of all 43 base requests on the 86100bc47 CLI.
 
@@ -64,6 +128,8 @@ Top over bottom: 1.52x
 - Published against current (fairness-20261207-3, high): builds.json predates the Windfury fix, so WF melee are 8 to 49 under master while casters are current; SF Swords 5th -> 1st and Fury DW 10th -> 5th once re-simmed.
 - fairness-20261207-2: the hunter part is done; Enhancement's report list (enh_report) is still missing.
 - Races: Lone Wolf High Order +3.2 (fairness-20261207-1); Fury DW Undead +3.2, Arms +1.7, Fury 2H +1.1 and the casters as before (fairness-20261203-3); Frostfire Gnome +2.8 (fairness-20261205-1).
+
+</details>
 
 <details><summary>Previous §1 (aae89c250, 2026-12-07)</summary>
 

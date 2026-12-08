@@ -1,12 +1,12 @@
-# healer_gear pass 30, master 86100bc47
+# healer_gear pass 31 (master a557c7f2ec)
 
-Changed since aae89c250: priest_holy and priest_discipline gear sets, their requests, phase0_specs.json (priest rows).
+Changed since 27934e88: shaman_restoration requests (chest 227024 -> 227016), gear sets via merge.
 
-| spec | list score | changes | requests wear set | other-faction sets |
-|---|---|---|---|---|
-| priest_holy | 150.64 (f68f1d4f9cd5) | wand Lunar Wand of the Channeler (15283, suffix) to Ritssyn's Wand of Bad Mojo (22408); back enchant 1888 to 884 | yes (tank and raid) | none (Alliance-only Human list) |
-| priest_discipline | 134.24 | chest enchant 1254966 to 1891 | yes (tank; no raid role) | none |
+| spec | list score | check |
+|---|---|---|
+| shaman_restoration | 146.05 | set, alliance copy and both requests wear Tunic 227016 (resolved -1) |
+| paladin_holy | 145.37 | _horde copy has Darkspear Mantle 272107 (resolved -2) |
+| druid_restoration | 146.81 | chest still Thick Armor Kit 18 (open -3) |
+| priest_holy / priest_discipline | 150.64 / 134.24 | unchanged |
 
-phase0_check: no item exclusions or synthetic items for any healer row. Score flags (list vs Healing bench tgz): priest_holy -4.0%, druid -3.7%, shaman -3.1%, paladin -2.4%. The bench tgz predates the lists, so likely stale; tracked under healer_gear-20261126-1 (evidence added).
-Effects: no new unmodelled effect (22408 is a plain wand, also worn by mage lists). Not simmed (sims: false).
-Result: quiet.
+phase0_check: no healer-row flags (other `!` lines are tank/DPS rows). Bench-score gap finding (20261126-1) unchanged; not re-measured.

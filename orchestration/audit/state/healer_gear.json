@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T18:52:29Z",
- "pass": 30,
+ "last_pass_at": "2026-12-08T00:00:00Z",
+ "pass": 31,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "note": "pass 30: priest_holy re-ranked (150.64, f68f1d4f9cd5; wand 22408, back enchant 884) and priest_disc chest enchant 1891; requests equal sets; no synthetic items; bench-score gaps only (finding -20261126-1)",
- "checked_at": "2026-12-07T19:18:47Z"
+ "note": "pass 31: shaman_restoration chest now Tunic 227016 in set, alliance copy and both requests; paladin_holy_horde copy exists; findings 20261207-1 and -2 resolved; -3 (dominated armor kits) still open",
+ "checked_at": "2026-12-08T01:09:15Z"
 }

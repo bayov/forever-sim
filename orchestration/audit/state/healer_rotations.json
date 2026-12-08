@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T19:10:01Z",
- "pass": 45,
+ "last_pass_at": "2026-12-08T01:04:06Z",
+ "pass": 46,
  "result": "quiet",
- "note": "Pass 45, master 86100bc47: Priest Phase 0 gear re-ranks (e6ce6f1f0, 11148d47d, 1235c99bb) moved only the 21 priest rows, all within 0.011 carry; Disc/Holy tank Chromaggus OOM unchanged (104 / 109 s). Windfury/Flurry/Maelstrom engine changes do not reach healbench. No APL, encounter or healbench change. Ref re-based.",
+ "note": "Pass 46, master a557c7f2e: only the 14 shaman rows moved (b91b0ccb7 chest 227024 -> 227016 in both shaman requests), max +0.027 carry (raid Golemagg); 49 rows byte-identical. Forever spell-miss floor removal, JoW/Chili item-proc rule, Juju/rage/thistle-tea registration changes do not reach healbench. Priest Chromaggus OOM unchanged (104 / 109 s). Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-07T19:18:47Z"
+ "checked_at": "2026-12-08T01:09:15Z"
 }

@@ -1,16 +1,16 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
- "last_pass_at": "2026-12-07T18:55:00Z",
- "pass": 49,
+ "last_pass_at": "2026-12-08T00:50:04Z",
+ "pass": 50,
  "result": "quiet",
- "note": "Pass 49, master 86100bc47: sim/shaman/talents.go changed Flurry (no Flurry from item proc-hit crits, ec95bcc0e) and Maelstrom Weapon's Lightning Bolt damage to a separate multiplier (86e2e0f32), both DPS-only; priest healbench requests swapped stat-only enchants (1891, 884) and the Holy wand (22408). No heal, talent or engine change.",
+ "note": "Pass 50, master a557c7f2ec: Forever drops the 1% spell miss floor (6b12ca689, heals and raid damage roll no hit), Thistle Tea needs an energy bar, Enhancement tests/goldens; resto shaman chest swapped within set 1679. No heal, talent or engine change; Blizzard: only the Forever short story since 2026-12-05.",
  "client_build": "1.60.1.71309",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
   "date": "2026-12-05T02:13:00Z",
   "prev": "https://us.forums.blizzard.com/en/wow/t/2403040/19"
  },
- "checked_at": "2026-12-07T19:18:47Z"
+ "checked_at": "2026-12-08T01:09:15Z"
 }

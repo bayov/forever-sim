@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "27934e88d1a3b0fd2a80b795aab5892500bddec1"
+  "master": "a557c7f2ec4485f526c6c54f0b59bb2e4b9a9d57"
  },
  "last_pass_at": "2026-12-05T06:55:00Z",
  "client_build": "1.60.1.71309",
  "result": "quiet",
  "note": "71309: Balance rework, Dec 1/Dec 3 fixes and Blackhand's Breadth baked in (landed); unannounced Tier 1 3P/5P redesign (mechanics-20261205-3); Dec 4 hunter nerfs server side, missing (mechanics-20261205-1). 20261126-1 resolved.",
  "pass": 19,
- "checked_at": "2026-12-07T19:18:47Z"
+ "checked_at": "2026-12-08T01:09:15Z"
 }
