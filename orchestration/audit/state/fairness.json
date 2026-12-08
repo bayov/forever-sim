@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "600abb03434131ca09ee1611c9831a9fa9168d16"
+  "master": "17ba81324a727311ed8638d9625e7f189c7f5c78"
  },
  "last_pass_at": "2026-12-08T06:50:33Z",
  "pass": 86,
@@ -9,5 +9,5 @@
  "client_build": "1.60.1.71309",
  "baseline_note": "a557c7f2e: full 5k race sweep of all 43 base requests on the shared a557c7f2ec44 CLI",
  "note": "Master 636fe9e6d: only the bear Max survival tank preset (Night Elf, Alliance set) changed; shared 20k run 0 of 68 moved vs a557c7f2e, all within 1.2 of builds.json. No sweep; baseline a557c7f2e stands.",
- "checked_at": "2026-12-08T12:45:00Z"
+ "checked_at": "2026-12-08T18:44:46Z"
 }

@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "600abb03434131ca09ee1611c9831a9fa9168d16"
+  "master": "17ba81324a727311ed8638d9625e7f189c7f5c78"
  },
  "last_pass_at": "2026-12-08T00:51:20Z",
  "pass": 131,
  "result": "quiet",
  "note": "Gate: 17 watched files. 6b12ca689 / 65cedfe2c / 808b16247 user rulings from logs; Juju Flurry, Juju Power, Land Mine, Sapper, chili verified on 71309 (all match). No newer build (probe 300); hotfix pushes 114780/114802/114804 cosmetic; no new Forever blue or dev-notes post; no forever-update merge.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-08T12:45:00Z",
+ "checked_at": "2026-12-08T18:44:46Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
