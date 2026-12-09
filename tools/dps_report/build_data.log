@@ -3,7 +3,7 @@ races: 247 rows, 82 KB
 lengths: 340 rows, 28 KB
 abilities: 762 rows, 212 KB
 auras: 1275 rows, 182 KB
-hist: 2654 rows, 141 KB
+hist: 2658 rows, 141 KB
 stats: 686 rows, 57 KB
 gear: 645 rows, 110 KB
 setup: 1856 rows, 463 KB
@@ -16,8 +16,8 @@ race_notes: 49 rows, 11 KB
 weights: 266 rows, 53 KB
 mana: 5044 rows, 391 KB
 mana_summary: 52 rows, 16 KB
-assumptions: 44 rows, 46 KB
-WARNING assumptions: 8 texts name the project's process, e.g. "Blizzard's post says a shaman can benefit from both at once, with a chance to activate both, but not whether one proc blocks the other. The sim rolls "
+assumptions: 39 rows, 40 KB
+WARNING assumptions: 7 texts name the project's process, e.g. "Blizzard's post says a shaman can benefit from both at once, with a chance to activate both, but not whether one proc blocks the other. The sim rolls "
 assumption_dps: 108 rows, 16 KB
 rotation: 637 rows, 206 KB
 race_rotation: 215 rows, 77 KB
@@ -37,12 +37,12 @@ names: 317 rows, 30 KB
 names without an icon: ['Analyzing Weaknesses', 'Bloodthrill', 'Caustic Smog Potion', 'Cloud of Chained Essence', 'Consecration Mark', "Crusader's Wrath (Melee)", 'Curse of Elements', 'Dark Inspiration', 'Darkmantle Armor - 4pc', 'Death Mark', 'Death Mark', 'Death Mark', 'Decimation', 'Decimation - Execute', 'Demonic Knowledge', 'Dragonfire Potion', 'Echo of Command', 'Echo of Righteousness', 'Eclipse', 'Fiery Weapon', 'Frigid Power', 'Heating Up', 'Improved Stormstrike', 'Lacerating Strikes', 'Maelstrom Ready!', 'Maelstrom Weapon', 'Major Frenzy Potion', 'Major Spellblasting Potion', 'Mana gain', 'Missile Barrage', 'Movement', 'Potion', 'Quick Strikes', 'Rage gain', 'Raid damage hit', 'Reckless Swings', 'Revelation', 'Shadow Word Death', 'Shadow and Flame (Shadow)', 'Spell 1300753', 'Tenets of the Silver Hand', 'The Furious Storm (Melee)', 'Unsealed Wrath']
 treeart: 27 rows, 1063 KB
 missing icons: []
-timeline_warrior: 12 rows, 49 KB
+timeline_warrior: 12 rows, 50 KB
 timeline_rogue: 18 rows, 52 KB
 timeline_hunter: 12 rows, 42 KB
 timeline_paladin: 12 rows, 45 KB
 timeline_shaman: 18 rows, 60 KB
 timeline_druid: 9 rows, 25 KB
 timeline_mage: 12 rows, 40 KB
-timeline_warlock: 15 rows, 27 KB
+timeline_warlock: 15 rows, 28 KB
 timeline_priest: 9 rows, 24 KB
