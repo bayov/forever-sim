@@ -255,7 +255,7 @@
   "title": "Game tooltip text",
   "description": "Tooltip text for the spells, items, enchants, consumes, races and stat weights on the page: wowhead's WoW Forever database first (with a link to its page), the Forever client's talent text and the Forever wiki where it has nothing, Classic's text only as a marked last resort, the sim's own numbers where they differ, the item database for the synthetic gear, and the Forever racials.",
   "updated": {
-   "at": "2026-12-08T02:03:38.311Z",
+   "at": "2026-12-09T07:51:04.317Z",
    "by": "Claude (forever-sim)"
   },
   "mode": "common"
@@ -281,7 +281,7 @@
   "title": "Assumptions",
   "description": "Every value Forever hasn't confirmed that the presets depend on, by class, in plain words: a question-style label, one short line for the panel, a description and its source for Method, the presets it touches, its Low / Expected / High settings (each with a label that says what it means, its numbers and a short rationale), which one the presets use, and each setting's effect on each preset at 180 s.",
   "updated": {
-   "at": "2026-12-07T23:18:20.089Z",
+   "at": "2026-12-09T07:51:04.317Z",
    "by": "Claude (forever-sim)"
   }
  },
@@ -313,7 +313,7 @@
   "title": "Updates",
   "description": "The report's updates, newest first: game updates (a new client build or development notes) and sim/preset updates (our own changes to the sim, rotations, gear, talents, consumes or races), each with its date, source and public change list. Each line may name the classes, presets, races and racial parts it touches.",
   "updated": {
-   "at": "2026-12-08T02:03:50.590Z",
+   "at": "2026-12-09T07:51:04.541Z",
    "by": "Claude (forever-sim)"
   }
  },

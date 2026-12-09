@@ -9616,6 +9616,21 @@
       "fed0a3a8cdbf1116682107e2d793755dd6f27b92"
      ],
      "note": "On legal faction gear the Night Elf scores 39 above the Tauren at Max survival."
+    },
+    {
+     "title": "Five assumptions settled by newer combat logs leave the Assumptions tab",
+     "kind": "method",
+     "moves": false,
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Paladin",
+      "Shaman"
+     ],
+     "note": "Large samples of combat logs confirm what the presets already use, so these are no longer listed as assumptions. Hits that deal no damage, like Sunder Armor or Rend's application, can proc Windfury Totem. Seal of Command hits roll Windfury Totem at about a white swing's chance. Execute rolls Windfury Totem twice. Maelstrom Weapon procs 10 times a minute at 5/5. Rend adds 2% of attack power a tick. No number changes.",
+     "commits": [
+      "1e02bc9c7575b33a2ea1076262a2ba6ee1233ce9"
+     ]
     }
    ],
    "internal": [
