@@ -1,48 +1,53 @@
-# tank_rotations pass 52
+# tank_rotations pass 53
 
-Master 636fe9e6d (since a557c7f2e), 2026-12-08. Client not checked by this pass.
+Master bdc5bc098 (since 55c54a4ed), 2026-12-09. Client not checked by this pass.
 
-## What changed (gate: 11 watched files)
+## What changed (gate: 4 watched files)
 
 | Change | Tank effect |
 |---|---|
-| fed0a3a8c bear Max survival: Night Elf on the Alliance Phase 0 set (was Tauren; Tauren set kept as the Horde copy) | request race and three items (20059, 226799 + enchant 1505); rotation unchanged |
-| 299a5e389, 636fe9e6d report re-sim and docs | none |
-| ui/feral_tank_druid presets.ts, gear_sets, bis lists | race and gear only, matching the request |
+| 5d35304c4 six rules from the user's logs: Rage from hits taken counts every damage taken modifier of ours (was the stance only); Unbridled Wrath only on white swings, totem swings, Heroic Strike and Cleave; Flurry one charge a swing; Reckless Swings misses spend none; mana-using attackers give 0.57 of the Rage (no bench boss sets uses_mana) | warrior SafeDPS -1 to -4%; bear slightly lower |
+| 5a3775314, bdc5bc098 TASKS.md | none |
 
-No tank APL, rotopt tank template, sim, encounter, tankbench or tankscore change.
+No tank APL, request, rotopt template, encounter, tankbench or tankscore change.
 
-## Baseline (all 91 rows re-run, 1,000 iterations, default seed)
+## Baseline (91 rows, 1,000 iterations, default seed)
 
-Every row other than druid_bear_max_survival is bit-identical to the last summary. Bear Max survival (w = 3):
+67 of 104 summary rows are bit-identical (paladin, Warden, legacy warrior_protection, bear Max threat). Moved, scoring mean:
 
-| Boss | old (Tauren) | new (Night Elf) | SafeDPS | healing needed |
+| Request | old | new | SafeDPS | healing needed |
 |---|---|---|---|---|
-| broodlord | 2570 ± 103 | 2466 ± 129 | 1960 -> 2017 | 150 -> 174 |
-| chromaggus | -1061 ± 36 | -1050 ± 50 | 1896 -> 1936 | 545 -> 552 |
-| golemagg | 3326 ± 66 | 3223 ± 62 | 1907 -> 1957 | 47 -> 66 |
-| magmadar | 3826 ± 15 | 3934 ± 24 | 1913 -> 1967 | 0 -> 0 |
-| onyxia | 3948 ± 19 | 4065 ± 19 | 1974 -> 2033 | 0 -> 0 |
-| vaelastrasz | 3140 ± 61 | 3389 ± 74 | 2082 -> 2194 | 271 -> 265 |
-| ragnaros | -10378 ± 169 | -9999 ± 168 | 1894 -> 1947 | 1495 -> 1467 |
-| scoring mean | 2624.8 | 2671.2 | 1955 -> 2017 | 169 -> 176 |
+| warrior_protection_max_threat | 4871.7 | 4813.5 | 2764.8 -> 2735.7 | 651.7 -> 651.7 |
+| warrior_protection_balanced | 3834.5 | 3749.7 | 2409.2 -> 2369.2 | 336.7 -> 338.0 |
+| warrior_protection_max_survival | 2492.7 | 2454.7 | 1867.8 -> 1848.5 | 150.7 -> 151.2 |
+| druid_bear_balanced | 4055.8 | 4033.3 | 2680.0 -> 2678.3 | 470.2 -> 475.7 |
+| druid_bear_max_survival | 2671.2 | 2645.5 | 2017.3 -> 2013.0 | 176.2 -> 177.8 |
 
-The +46.4 matches the report re-sim in 299a5e389 (2624.8 -> 2671.2); it comes from the ruled race and gear switch,
-not a rotation, so it is no finding. New `ref/tank_bench/summary.tsv` written.
+Largest per-boss moves: warrior Balanced Vaelastrasz 4920 -> 4725 (± 28), Onyxia 3915 -> 3819; Max survival
+Vaelastrasz 3392 -> 3231. These come from the settled log rules in 5d35304c4 (most likely the Rage rule: every damage taken
+modifier of ours, Shield Wall and the like, now cuts Rage from hits; not split by rule this pass), not a rotation, so
+they are no finding by themselves. New `ref/tank_bench/summary.tsv` written.
 
-## Rotation lines tried (bear Max survival, paired, B minus preset, scoring mean)
+## Rotation lines tried (warrior, paired, B minus preset, scoring mean)
 
-| Change | 1k seed 1 | 3k seed 1 | 3k seed 2 |
-|---|---|---|---|
-| Maul floor 40 -> 10 | +107.6 ± 31.2 | | |
-| Maul floor 40 -> 15 | | +129.4 ± 18.5 | +93.5 ± 18.4 |
-| Maul floor 40 -> 20 | | +127.7 ± 17.6 | +97.1 ± 17.7 |
-| Maul floor 40 -> 30 | +33.7 ± 29.0 | | |
+| Preset | Change | 1k seed 1 | 3k seed 1 | 3k seed 2 |
+|---|---|---|---|---|
+| Max threat | no Shield Wall (line 9) | +23.4 ± 6.5 | **+30.3 ± 3.9** | **+15.7 ± 3.4** |
+| Max threat | Shield Wall at 8 s / 5 s | | -5.0 ± 3.6 / 0.0 ± 3.7 | |
+| Max threat | Heroic Strike 30 -> 20 / 40 | -4.0 ± 6.5 / -21.1 ± 5.7 | | |
+| Max threat | Bloodrage below 40 | -0.1 ± 0.9 | | |
+| Balanced | Heroic Strike 40 -> 30 | +21.8 ± 12.0 | +9.6 ± 6.3 | +8.7 ± 6.4 |
+| Balanced | Heroic Strike 40 -> 50 | -9.0 ± 10.9 | | |
+| Balanced | no Shield Wall | -200.8 ± 12.0 | | |
+| Balanced | Bloodrage below 40; Sunder filler 25 -> 15 | +0.7 ± 2.2; -0.5 ± 6.9 | | |
+| Max survival | Heroic Strike 40 -> 30 / 50 | +10.8 ± 28.5 / -55.2 ± 26.3 | | |
+| Max survival | no Shield Wall | -825.5 ± 21.8 | | |
 
-All scoring bosses gain except Magmadar (-23 to +14); Ragnaros +44 to +164. The open finding tank_rotations-20261207-1
-holds on the Night Elf set (smaller than its Tauren +136 / +161); evidence added under it.
+Balanced Heroic Strike 30 is under twice its error on both seeds: not filed; worth a rotopt re-search with the next
+warrior pass. Bear Max survival Maul 20 (open 20261207-1): +71.8 ± 27.2 at 1k seed 1, still holds.
 
 ## Findings
 
-No new findings. tank_rotations-20261207-1 re-confirmed. Other open findings not re-tested (no warrior, paladin or
-Warden request or APL changed). The Windfury timing open item (pass doc) is still not done.
+- New: tank_rotations-20261209-1 (medium) Max threat's Shield Wall now loses to none.
+- Open, unchanged: 20261208-1 (Warden Lightning Shield mana floor), 20261207-1 (bear Maul floor, re-confirmed).
+- Open item (Windfury main-hand timing) not done this pass.

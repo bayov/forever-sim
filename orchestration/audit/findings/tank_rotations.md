@@ -2,6 +2,23 @@
 
 ## Open
 
+### tank_rotations-20261209-1: Warrior Max threat's Shield Wall in the last 13 s now loses about 16 to 30 to no Shield Wall
+- severity: medium (+0.3% to +0.6% of the preset's scoring mean)
+- affects: warrior_protection_max_threat (tools/tankbench/req and ui/tank_warrior/apls/level60_max_threat.apl.json, line 9)
+- found: 2026-12-09, master bdc5bc098
+- evidence: 5d35304c4 makes Rage from hits taken count every damage taken modifier of ours (ForeverDamageTakenRageModsAll,
+  sim/core/rage.go), so Shield Wall's 12 s now cuts the Rage the tank gets. Deleting the line, paired, 3,000 iterations,
+  w = 1/3, B minus preset, seed 1 / seed 2: scoring mean +30.3 ± 3.9 / +15.7 ± 3.4. Per boss seed 1 / 2: Golemagg +34 / +33,
+  Magmadar +37 / +28, Broodlord +28 / +23, Vaelastrasz +89 / +45 (SafeDPS +204 / +185, healing needed +757 / +773),
+  Chromaggus 0 / +2, Onyxia -7 / -37 (SafeDPS +79 / +72); Ragnaros -29 ± 18 / -9 ± 14. Later timing does not help:
+  wallAt 8 s -5.0 ± 3.6, 5 s 0.0 ± 3.7 (seed 1). Not checked on the previous master (its abtest needs generated protos), so
+  that the rule change caused it is inferred from SafeDPS rising on every boss when the wall goes.
+  Repro: `python3 tools/audit/tank_rotations/mk_warrior.py A_max_threat.json B.json del 9`, then
+  `abtest -iters 3000 -seed 1 A_max_threat.json B.json tools/encounters/*.json`.
+- proposed fix: Shield Wall "never" at Max threat (rotopt warrior_tank.go knob 0), or re-search wallAt/never on current
+  master. Balanced (-200.8 ± 12.0 without it) and Max survival (-825.5 ± 21.8) keep theirs.
+- needs: worker fix
+
 ### tank_rotations-20261208-1: Warden's Lightning Shield refresh needs a mana floor now that item proc hits return no Judgement of Wisdom mana
 - severity: high (Balanced +1.4%, Max threat +0.8% of the scoring mean)
 - affects: shaman_warden_balanced, shaman_warden_max_threat (tools/tankbench/req and ui/warden_shaman's APLs); not Max survival
@@ -37,6 +54,8 @@
   (fed0a3a8c). Paired, B minus preset, scoring mean, seed 1 / seed 2 at 3,000: Maul 15 +129.4 ± 18.5 / +93.5 ± 18.4,
   Maul 20 +127.7 ± 17.6 / +97.1 ± 17.7; at 1,000 seed 1: Maul 10 +107.6 ± 31.2, Maul 30 +33.7 ± 29.0. Every scoring boss but
   Magmadar (-23 to +14) gains; Ragnaros +44 to +164. Maul 20 now edges 15 (same within error).
+- pass 53 (2026-12-09, master bdc5bc098): still holds after 5d35304c4's Rage rules: Maul 20, 1,000 iterations seed 1,
+  +71.8 ± 27.2.
 - proposed fix: re-search Max survival's knobs on the new gear (maulRage 10 to 20 with Swipe's 80 and Frenzied Regeneration's 80
   free), or set Maul's floor 40 -> 15 in the request and APL (10 and 15 tie within error).
 - needs: worker fix

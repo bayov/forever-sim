@@ -13,6 +13,7 @@
 - pass 51 (2026-12-07, master aae89c250): not fixed. The paladin's re-ranked sets (21f6386ae) give Balanced and Max threat different gear, so the seal test is now the Balanced request with Max threat's `rotation` and `protectionPaladin` swapped in (same gear and talents), 3,000 iterations seed 1 / seed 2, Balanced column: Broodlord +19 / +22, Chromaggus +33 / +46, Golemagg +16 / +24, Magmadar +60 / +56, Onyxia -24 / -8, Vaelastrasz +305 / +297; mean 4468.8 against 4400.7 (+68 / +73). Righteousness still wins 5 of 6 on both seeds. Variant: `jq` swap of those two fields into tools/tankbench/req/paladin_protection_balanced.json, then `bench.sh`.
 - pass 53 (2026-12-08, master a557c7f2e): not fixed; paladin requests unchanged.
 - pass 54 (2026-12-08, master 636fe9e6d): not fixed; paladin requests unchanged.
+- pass 56 (2026-12-09, master bdc5bc098): not fixed; paladin requests and rows unchanged.
 
 ### tank_fairness-20261124-1: Only the warrior APLs cast Stoneform; Dwarf paladin and Dwarf Warden race rows go without it
 - severity: low (a race-table row, not a preset or the spec order; estimated about +10 Balanced and +40 Max survival on each Dwarf row, 0.5% and 3%)
@@ -28,6 +29,7 @@
 - pass 51 (2026-12-07, master aae89c250): not fixed; no paladin or Warden request casts 20594.
 - pass 53 (2026-12-08, master a557c7f2e): not fixed; no paladin or Warden request casts 20594.
 - pass 54 (2026-12-08, master 636fe9e6d): not fixed; no paladin or Warden request casts 20594.
+- pass 56 (2026-12-09, master bdc5bc098): not fixed; no paladin or Warden request casts 20594.
 
 ### tank_fairness-20261105-1: The paladin never drinks its potion; Greater Stoneshield with a potion action gains 58 / 172 / 309
 - severity: high (Max survival +16%, which puts the paladin back ahead of the warrior at w=3; Balanced +6%)
@@ -57,6 +59,7 @@
 - pass 51 (2026-12-07, master aae89c250): not fixed; the re-ranked paladin requests still take the Major Mana Potion with no potion action. Decides no place. Not re-measured.
 - pass 53 (2026-12-08, master a557c7f2e): not fixed; paladin requests unchanged. Decides no place.
 - pass 54 (2026-12-08, master 636fe9e6d): not fixed; paladin requests unchanged. Decides no place.
+- pass 56 (2026-12-09, master bdc5bc098): not fixed; paladin requests unchanged. Decides no place.
 
 ### tank_fairness-20261104-2: Paladin takes about half the warrior's damage at the same armor, avoidance and block share
 - severity: medium (sure of the numbers, not of the cause; the paladin leads Max survival on Onyxia and Ragnaros)

@@ -1,20 +1,21 @@
-# Healer fairness pass 51 (2026-12-09, master 53e763eba)
+# Healer fairness pass 52 (2026-12-09, master bdc5bc098)
 
-Result: quiet (no new finding, no re-sim). The one watched change, `orchestration/standards.md`, only records that the
-user's logs settled five assumptions (Rage k and off-hand factor, the spell GCD under haste, live DoT/channel ticks, the
-Ferocious Bite miss refund); none is a healer rule change and none moves sim code. Still open: -20261207-2, -20261124-1,
--20261115-1 and -20261104-4.
+Result: quiet (no new finding, no re-sim). The one watched change, `orchestration/standards.md` 23, reworks warrior and
+bear Rage from damage taken (D after all our damage taken multipliers; 0.57 from attackers that use mana). Its code
+(`sim/core/rage.go`, `UsesMana` on targets in `target.go`/`unit.go`/`common.proto`) only feeds Rage. Still open:
+-20261207-2, -20261124-1, -20261115-1 and -20261104-4.
 
-## What changed (cf33db416..53e763eba, 49 files)
+## What changed (55c54a4ed..bdc5bc098)
 
 | File | Change | Reaches a healer? |
 |---|---|---|
-| `orchestration/standards.md` 23, 27, 28 | wording: assumptions settled by logs 2026-12-09, leave the report | no: the rules the sim runs are the same |
-| `sim/hunter`, `sim/warrior` tests; `ui/hunter`, `ui/warrior` presets | test expectations, DPS presets | no |
-| `tools/dps_report`, `ui/dps_report/data`, spec_assumptions.md, notes, wiki | the report's assumption rows | no healer page data |
+| `orchestration/standards.md` 23 | Rage from damage taken: all our modifiers, mana-user factor 0.57 | no: Rage only |
+| `sim/core/rage.go`, `target.go`, `unit.go`, `proto/common.proto` | that rule, `uses_mana` target flag | no: no healer uses Rage |
+| `sim/warrior`, `sim/warlock/pet.go`, tests | DPS class code | no: the raid filler is the Frost mage |
+| `tools/dps_report`, `ui/dps_report/data` | report re-sims | no healer page data |
 
-No change under `tools/healbench/`, the healer presets or gear sets, `heal_builds.json`, or non-test sim code, so every
-healbench cell equals pass 50's (`ref/healer_fairness/bench_a557c7f.tsv`).
+No change under `tools/healbench/`, the healer presets or gear sets, `heal_builds.json`, or the raid filler
+(`tools/dps_report/req/mage__frost.json`), so every healbench cell equals pass 50's (`ref/healer_fairness/bench_a557c7f.tsv`).
 
 ## Same terms
 

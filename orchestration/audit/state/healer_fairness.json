@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T12:45:15Z",
- "pass": 51,
+ "last_pass_at": "2026-12-09T18:48:23Z",
+ "pass": 52,
  "result": "quiet",
  "baseline": "a557c7f2e",
- "note": "Pass 51, master 53e763eba: quiet; standards.md 23/27/28 only record assumptions settled by logs 2026-12-09 (Rage k/OH, spell GCD, live DoT ticks, Bite refund), no healer rule or non-test sim code changed, no healbench/preset/gear change, so no re-sim; bench_a557c7f.tsv stands.",
+ "note": "Pass 52, master bdc5bc098: quiet; standards.md 23 only reworks warrior/bear Rage from damage taken (all our damage taken multipliers, 0.57 from mana users; sim/core/rage.go, UsesMana on targets), plus warlock pet code; no healer rule, healbench request, healer preset or raid filler (mage__frost.json) changed, so no re-sim; bench_a557c7f.tsv stands.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-09T12:51:26Z"
+ "checked_at": "2026-12-09T19:02:49Z"
 }

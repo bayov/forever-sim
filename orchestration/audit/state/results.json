@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T12:48:43Z",
- "pass": 136,
+ "last_pass_at": "2026-12-09T13:30:00Z",
+ "pass": 137,
  "result": "quiet",
- "note": "pass 136: master 53e763eba. ui/hunter and ui/warrior presets.ts changed comments only (settled-assumption wording); no sim code, request or builds.json change. 68 shared-run builds within 1.24 of builds.json (max warlock__destruction). Open findings unchanged.",
+ "note": "pass 137: master bdc5bc098. 5d35304c4 (six log rules) and 9380ad279 (re-sim) moved 17 builds vs the previous shared run: Fury -15.7, Fury 2H -4.9, Arms -4.2, Demonology +6.9, Destruction +6.1, Affliction SB +6.2, matching the commit's numbers. 68 builds within 1.3 of builds.json (max warlock__destruction). Meta published.dps lag unchanged (results-20261206-1). Open findings unchanged.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-09T12:51:26Z",
+ "checked_at": "2026-12-09T19:02:49Z",
  "baseline": "a80418a23c"
 }

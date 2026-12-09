@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T12:49:11Z",
- "pass": 106,
+ "last_pass_at": "2026-12-09T18:56:40Z",
+ "pass": 107,
  "result": "quiet",
- "note": "Pass 106: master 53e763eba. Quiet: only standards.md changed (items 23, 27, 28, none a gear rule); no gear list, set, pool or request changed. Open findings unchanged.",
+ "note": "Pass 107: quiet. Only standards.md changed (warrior rage taken from damage, mana attackers; no gear rule); no gear list, set, pool or request changed.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-09T12:51:26Z"
+ "checked_at": "2026-12-09T19:02:49Z"
 }

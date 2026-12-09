@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T07:00:00Z",
- "pass": 132,
- "result": "quiet",
- "note": "Client 71309 -> 71346: ~185 spell rows, bakes of the Dec 4/7 pushes; Hunter's Mark, Trueshot Aura, Shadow Weaving and every class bake match the sim. Removed TraitNodes 104982/105003/105865 are duplicates or unmodelled (Improved Serpent Sting). No sim Go change, no daily-update change since bbf7b6741. Forum not read (Discourse rate limit); hotfix rows on 71346 not finished. Re-read both next pass.",
+ "last_pass_at": "2026-12-09T17:30:00Z",
+ "pass": 133,
+ "result": "findings",
+ "note": "5d35304c4 (six log rules: damage-taken Rage all multipliers + mana attackers 0.57, Unbridled Wrath white mask only, Reckless Swings landed HS/Cleave, warrior Flurry per swing, demon melee crit = warlock spell crit) checked, all log-sourced; 1 low finding (notes.md:313 stale). Dec 8 hotfix post read; its shared rows are client_update-20261209-1..4. Blue tracker not read.",
  "client_build": "1.60.1.71346",
- "checked_at": "2026-12-09T07:01:00Z",
+ "checked_at": "2026-12-09T19:02:49Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -31,10 +31,10 @@
  },
  "blue_tracker_seen": "2026-12-07T19:16:00Z",
  "hotfix_post_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/19",
-  "date": "2026-12-05T02:13:31Z",
-  "edited": "2026-12-05T02:13:31Z",
-  "note": "notes dated December 4 (hunter tuning wave)"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/21",
+  "date": "2026-12-09T01:09:16Z",
+  "edited": "2026-12-09T01:09:16Z",
+  "note": "notes dated December 8 (pet hit, pet auto attack -20%, Touch of the Grave 4%, +25% heals/absorbs, weapon-proc fix)"
  },
  "blue_post_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2438971",

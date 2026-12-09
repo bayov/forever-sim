@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T12:45:10Z",
- "pass": 55,
+ "last_pass_at": "2026-12-09T18:50:26Z",
+ "pass": 56,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 55, master 53e763eba. Docs only since cf33db416: standards 23/27/28 wording (seven report assumptions settled by logs, 72b7f204b), test and preset comments; no sim, tankbench request or encounter change, so baseline and ranking stand (pass 54 numbers). Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
- "checked_at": "2026-12-09T12:51:26Z"
+ "note": "Pass 56, master bdc5bc098. 5d35304c4: Rage from hits taken counts all our damage taken modifiers, Reckless Swings spends nothing on a fully missed HS/Cleave, 0.57 from mana attackers (no bench boss). Re-simmed all 12 presets seed 1 (baseline refreshed) and warrior/bear seed 2: warrior -58/-85/-32, bear 0/-17/-18, paladin/Warden identical; ranking unchanged. Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench; then ls tools/tankbench/req/*_{balanced,max_threat,max_survival}.json | xargs -P4 -I{} tools/audit/tank_fairness/bench.sh <dir> 3000 1 {} (30 s).",
+ "checked_at": "2026-12-09T19:02:49Z"
 }

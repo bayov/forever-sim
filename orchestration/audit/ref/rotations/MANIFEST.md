@@ -1,9 +1,9 @@
 # Rotation audit: reference files
 
-- `baseline_a557c7f_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
-  a557c7f2e (pass 104), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/a557c7f2ec44/wowsimcli`). Moves
-  against the 86100bc baseline (new reqs and new CLI together): Enhancement +2.6 to +3.2% (trinket and waist re-pick,
-  Forever proc fixes), Ret/Shock Ret/Sub Holy about +1.5% (Goblin Land Mine, Holy Strength timing); casters flat.
+- `baseline_bdc5bc0_3000it_seed424242.tsv`: DPS of every `tools/dps_report/req/*.json` preset on master
+  bdc5bc098 (pass 105), all 68 rows, 3000 it, seed 424242 (CLI `/tmp/audit-cache/cli/bdc5bc098fb5/wowsimcli`). Moves
+  against the a557c7f baseline (same reqs, new sim only, the six log rules of 5d35304c4): Fury -1.4 to -1.6%,
+  Arms and Fury two-hand -0.2 to -0.6%, warlocks with a Succubus +0.7%; every other row within 0.5 DPS.
 
 ## Not committed (kept locally, re-create as needed)
 

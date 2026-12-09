@@ -1,38 +1,46 @@
-# Rotations and resources: pass 104
+# Rotations and resources: pass 105
 
-- Master: a557c7f2e (last audited 27934e88d). Client 1.60.1.71309. Result: quiet (no new finding).
-- Gate: 19 watched files: gear pick rework reqs (melee, Enhancement, hunters, bear, healers) and the Forever proc fixes in sim.
+- Master: bdc5bc098 (last audited 55c54a4ed). Client 1.60.1.71309. Result: quiet (no new finding).
+- Gate: 6 watched sim files: `5d35304c4` "Sim: six rules settled by the user's Forever logs".
 
 ## What I checked
 
 | Check | Result |
 |---|---|
-| `apl_logic_diff.py 27934e88d a557c7f2e` | 0 APL files touched |
-| req rotations | None changed; `races/shaman__enhancement-water-shield.Dwarf.json` is new (copy of the base rotation) |
-| req consumes | Goblin Land Mine (`fillerExplosive`) added to Fury, Arms, six rogues, Ret/Shock Ret/Sub Holy; Juju Power for melee and hunters; Sapper for BM |
-| sim `.go` | no 1% spell miss floor under Forever; item chance-on-hit strikes (SpellFlagItemProcHit) set off no Judgement of Wisdom or chili; Holy Strength lands one batch window late; Juju Flurry / rage potions / Thistle Tea registration fixes. None changes APL behaviour. |
-| open findings 20261206-1, 20261205-1, 20261204-1 | Not landed: Shadowmeld and 10455 lines still in the reqs (feral, rogues, Enhancement, Sub Holy Undead) |
+| `apl_logic_diff.py 55c54a4ed bdc5bc098` | 0 APL files touched |
+| req rotations | None changed (no `tools/dps_report/req` diff in the range) |
+| sim `.go` | Unbridled Wrath procs only on white swings / HS / Cleave again (no other ability); warrior Flurry spends a charge on every white swing (no 0.5 s window); Reckless Swings spends no charge on an HS/Cleave that misses every target; damage-taken Rage counts every modifier of ours; mana-using attackers give 0.57 Rage (DPS report boss has none); demon melee crit = warlock spell crit |
+| open findings 20261206-1, 20261205-1, 20261204-1 | Not landed: reqs and APLs unchanged in the range, `forever_armor_uses.go` unchanged |
 
-## Land Mine timing (rogues)
+## Warrior rotations under the new proc rules
 
-The rogue APLs cast Land Mine (4395) only right after a main-hand swing (`autoTimeToNext >= swing - 0.4s`), a gate
-from when the throw restarted the swing timer. Since EV-0088 (2026-11-25) it doesn't, and the reqs now carry the mine.
-Variant: drop the swing gate, keep Slice and Dice active. rogue__combat-swords, paired 20k, 8 blocks:
+Abilities other than HS/Cleave no longer proc Unbridled Wrath, so the "For the procs." Hamstring filler and the
+Heroic Strike threshold were the lines most likely to move. Paired 20k, 8 blocks, B-A at 120 / 180 / 300 s:
 
-| s0 | 120 s | 180 s | 300 s |
+| Preset, variant | S0 1e6 | S0 2e8 | pooled 180 s |
 |---|---|---|---|
-| 1e6 | -0.22 ±0.26 | -0.11 ±0.27 | +0.30 ±0.16 |
-| 2e8 | +0.00 ±0.27 | +0.17 ±0.26 | +0.32 ±0.18 |
-| pooled | -0.11 | +0.03 | +0.31 |
+| warrior__fury, drop Hamstring (A at 180: 1045.2) | -33.4 / -36.5 / -38.9 | -32.9 / -37.8 / -38.7 | -37.1 |
+| warrior__arms, drop Hamstring (A at 180: 1017.2) | -79.2 / -86.1 / -87.7 | -79.9 / -85.6 / -87.9 | -85.9 |
+| warrior__fury, HS at 45 Rage (now 60) | -3.2 / -3.2 / -2.6 | -3.7 / -4.2 / -2.0 | -3.7 |
+| warrior__fury, HS at 75 Rage | -3.8 / -2.5 / -4.6 | -4.5 / -3.0 / -3.7 | -2.7 |
 
-No gain at 180 s: the gate is harmless (it costs at most one swing's wait). Not a finding. Warriors and paladins
-autocast the mine (no APL line), as before.
+Hamstring still pays by a wide margin (its own damage, Windfury Totem rolls, weapon procs, Flurry from its crits), and
+Fury's 60 Rage HS threshold stays the optimum. The pending "re-search warrior HS/Cleave thresholds" item in
+`passes/rotations.md` stays open for the next warrior rotation search (Fury two-hand and Arms thresholds not re-searched here).
 
 ## Baseline
 
-New `ref/rotations/baseline_a557c7f_3000it_seed424242.tsv` (68 rows). Against 86100bc: Enhancement +2.6 to +3.2%
-(re-picked trinkets and waist, proc fixes), Ret/Shock Ret/Sub Holy and duties +1.5% (Land Mine), casters and hunters
-within 0.02%. All moves trace to gear/consumable commits or sim fixes, none to a rotation.
+New `ref/rotations/baseline_bdc5bc0_3000it_seed424242.tsv` (68 rows). Against a557c7f (same reqs, new sim):
+
+| Group | Move |
+|---|---|
+| warrior__fury and duties | -14.2 to -16.9 (-1.4 to -1.6%) |
+| warrior__fury_2h and duties | -4.0 to -6.3 |
+| warrior__arms and duties | -4.7 to -6.0; arms_dragonkin -1.8 |
+| warlocks with a Succubus (Demonology, Destruction, Affliction SB, duties) | +6.1 to +7.0 |
+| all other rows | within 0.5 DPS |
+
+All moves trace to 5d35304c4 and match the DPS Report re-sim (9380ad279: Fury -15.5, Demonology +6.9).
 
 ## Optional
 

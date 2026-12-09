@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T12:00:00Z",
- "pass": 35,
+ "last_pass_at": "2026-12-09T18:48:16Z",
+ "pass": 36,
  "result": "quiet",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-09T12:51:26Z",
- "note": "Pass 35: only orchestration/standards.md changed (rage and settled-assumption text); no tank list, set, request or bench_races change; phase0_check tank flags unchanged. Open findings stand."
+ "checked_at": "2026-12-09T19:02:49Z",
+ "note": "Pass 36: only orchestration/standards.md changed (warrior rage-taken text, 2026-12-09); no tank list, set, request or bench_races change; phase0_check 8 findings (tank rows noise-only). Open findings stand."
 }

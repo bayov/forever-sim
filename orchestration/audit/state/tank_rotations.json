@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-08T06:52:00Z",
- "pass": 52,
- "result": "quiet",
+ "last_pass_at": "2026-12-09T18:51:00Z",
+ "pass": 53,
+ "result": "findings",
  "baseline": "ref/tank_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "note": "Bear Max survival Night Elf switch: baseline 2624.8 -> 2671.2, other rows bit-identical. Open 20261207-1 (Maul floor) re-confirmed, +94 to +129 at Maul 15-20.",
- "checked_at": "2026-12-09T12:51:26Z"
+ "note": "5d35304c4 Rage rules: warrior scoring means -38 to -85, bear -22/-26, rest bit-identical. New 20261209-1 (Max threat Shield Wall: none wins +30.3/+15.7). 20261207-1 re-confirmed (Maul 20 +71.8).",
+ "checked_at": "2026-12-09T19:02:49Z"
 }

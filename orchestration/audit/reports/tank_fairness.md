@@ -1,25 +1,43 @@
-# tank_fairness pass 55
+# tank_fairness pass 56
 
-Master 53e763eba (last: cf33db416, pass 54 audited 636fe9e6d). Due: 1 watched file, `orchestration/standards.md`.
+Master bdc5bc098 (last: 55c54a4ed). Due: 5 watched files: `orchestration/standards.md`, `sim/core/rage.go`,
+`sim/core/target.go`, `sim/warrior/reckless_swings.go`, `sim/warrior/talents.go`.
 
-## What changed (`git diff cf33db416..53e763eba`)
+## What changed (5d35304c4, "Sim: six rules settled by the user's Forever logs")
 
 | change | reaches a tank? |
 |---|---|
-| standards 23: `warr_rage_k` (flat) and `warr_rage_oh` (0.5) recorded as settled by the user's logs, no longer report rows | no; same values the sim already uses (bear shares the Rage rule, unchanged) |
-| standards 27: haste spell GCD settled by logs; 1s floor still untested | no; text only, rule unchanged since 2026-11-18 |
-| standards 28: `dot_live_ticks` settled (Bane of Agony keeps cast SP); `druid_bite_miss` now worded as the 80% refund the sim has had since 2026-11-15 | no; text only, no tank casts Ferocious Bite or a spell DoT that changed |
-| comments in sim/warrior/dps_warrior tests, ui/warrior and ui/hunter presets; DPS Report data; notes, wiki, logcheck findings | no |
+| Rage from hits taken counts every damage taken modifier of ours (was the stance only), before armor and block | yes: warrior and bear |
+| Mana-using attackers give 0.57 of that Rage (`Target.uses_mana`) | no: no bench boss sets it (standards 23) |
+| Reckless Swings: a Heroic Strike / Cleave that misses every target spends no charge | warrior, if it takes the talent |
+| Unbridled Wrath only on white, totem, Heroic Strike, Cleave (comment; already the sim's rule) | no change seen |
+| Warrior Flurry: one charge a swing (DPS rule); demon melee crit | no tank |
 
-No change to `sim/` code, `tools/tankbench/`, any tank request, encounter or boss file. No sims run: the inputs
-are byte-identical to pass 54, so the baseline `ref/tank_fairness/summary.tsv` and the ranking stand
-(seed 1: MT 5327 / 5269 / 4881 / 3309, Bal 4406 / 4052 / 3834 / 2227, MS 3031 / 2641 / 2489 / -183).
+## Numbers (tankbench 3,000 iterations, six-boss mean, own weight; all 12 presets seed 1, warrior and bear seed 2)
+
+| preset | pass 55 | seed 1 | seed 2 | delta (s1) | TPS delta | DTPS delta |
+|---|---|---|---|---|---|---|
+| warrior max threat | 4880.7 | 4822.8 | 4831.0 | -57.9 | -46.3 | -0.2 |
+| warrior balanced | 3834.3 | 3749.5 | 3749.7 | -84.8 | -53.5 | +0.3 |
+| warrior max survival | 2488.5 | 2456.2 | 2416.0 | -32.3 | -39.8 | 0.0 |
+| bear max threat | 5268.5 | 5268.5 | 5276.0 | 0.0 | 0.0 | 0.0 |
+| bear balanced | 4052.0 | 4034.7 | 4007.7 | -17.3 | -4.3 | +0.1 |
+| bear max survival | 2640.5 | 2622.7 | 2598.5 | -17.8 | -5.4 | 0.0 |
+| paladin, Warden (all) | | identical | | 0 | 0 | 0 |
+
+Ranking unchanged (seed 1): Max threat paladin 5327 / bear 5269 / warrior 4823 / Warden 3309; Balanced 4406 / 4035 /
+3750 / 2227; Max survival 3031 / 2623 / 2456 / -183. The warrior now trails the leader by 9.5% at Max threat and 15%
+at Balanced (was 8.4% / 13%): its damage reductions (Defensive Stance plus talents) now also cut its Rage, which is the
+logged rule, so an equal term, not a finding. Baseline `ref/tank_fairness/summary.tsv` refreshed (seed 1).
 
 ## Same terms (step 1), presets (step 3)
 
-Unchanged from pass 54: every preset on the same level, synthetic set rule, consumable tier, buffs, Salvation
-off and reaction time; races by objective or ruling. Each preset wins its own weight except paladin Balanced
-(open -20261206-2).
+No tank request, encounter or boss file changed. Every preset on the same terms as pass 55. Each warrior and bear
+preset still wins its own weight (warrior w 1/3 4823 vs 4406 / 3507; w 1 3750 vs 3507 / 3283; w 3 2456 vs 1779 / -441;
+bear likewise). Paladin Balanced still loses w 1 to its Max threat seal (open -20261206-2).
+
+Open question (in fairness_tanks.md): the 0.57 mana-attacker factor is off on all six bench bosses by standards 23;
+no log check of whether any of them has a mana bar in Forever. If one does, only the rage tanks would lose there.
 
 ## Findings
 

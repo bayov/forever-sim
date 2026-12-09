@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T06:47:00Z",
- "pass": 54,
+ "last_pass_at": "2026-12-09T18:50:18Z",
+ "pass": 55,
  "result": "quiet",
  "client_build": "1.60.1.71346",
- "checked_at": "2026-12-09T12:51:26Z",
+ "checked_at": "2026-12-09T19:02:49Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",
@@ -32,5 +32,5 @@
    ]
   }
  },
- "note": "Pass 54: client 71346 folds the Dec 7 tuning into its tables (RF all 80, IRF 4%, Holy Shield / Seal / Judgement of Fury x0.82, Seal absorb 100, Lacerate 20, Natural Reaction 2%, Thick Hide 1/2/3); sim already matched. Forum rate-limited, not re-read. Quiet."
+ "note": "Pass 55: 5d35304c4 (user log rulings): Rage from hits taken counts all our damage taken modifiers; mana attackers 0.57 (no bench boss set, open item); UW white/HS/Cleave only (20261117-1 resolved); Reckless Swings and Flurry charge rules. Tests pass bar known Warden 20261206-1. Quiet."
 }

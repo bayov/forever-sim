@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "53e763eba161ccffdb42e4642448be607474475f"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T13:00:00Z",
- "pass": 140,
+ "last_pass_at": "2026-12-09T18:48:40Z",
+ "pass": 141,
  "result": "quiet",
- "note": "Four watched files moved (standards 23/27/28 wording, hunter and warrior presets.ts comments, assumptions_def.py removed seven settled rows, none buff-related). No consumes, buffs, enchants or gear changed. Wago latest still 71346.",
+ "note": "Two watched files moved (standards.md rage-from-damage wording, assumptions_def.py removed nine settled rows, none buff-related). No consumes, buffs, enchants, presets or gear changed. Wago latest still 71346.",
  "client_build": "1.60.1.71346",
- "checked_at": "2026-12-09T07:01:00Z"
+ "checked_at": "2026-12-09T19:02:49Z"
 }

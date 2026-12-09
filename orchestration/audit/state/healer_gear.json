@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
- "last_pass_at": "2026-12-09T08:00:00Z",
- "pass": 32,
+ "last_pass_at": "2026-12-09T18:48:17Z",
+ "pass": 33,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "note": "pass 32: only standards.md changed (rows 23, 27, 28 settled-assumption wording), no healer list, request or bench file changed; phase0_check flags no healer row; -3 and 20261126-1 stay open",
- "checked_at": "2026-12-09T12:51:26Z"
+ "note": "pass 33: only standards.md changed (row 24 warrior Rage-taken wording); no healer list, request or bench file changed; phase0_check flags no healer row; -3 and 20261126-1 stay open",
+ "checked_at": "2026-12-09T19:02:49Z"
 }

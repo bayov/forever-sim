@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
+  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
  },
  "last_pass_at": "2026-12-09T07:00:40Z",
  "client_build": "1.60.1.71346",
  "result": "findings",
  "note": "71346: client copy of the Dec 7 tuning pushes (all landed) plus Dec 7 talent-node removals (none in the sim). Dec 8 hotfix (server): pet auto -20% (20261209-1, high, BM -5.3%), pet hit (-2), Summon Hawk partial revert (-3), Touch of the Grave 4% (-4).",
  "pass": 20,
- "checked_at": "2026-12-09T12:51:26Z"
+ "checked_at": "2026-12-09T19:02:49Z"
 }

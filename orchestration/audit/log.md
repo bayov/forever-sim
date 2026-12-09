@@ -955,3 +955,15 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-09 12:51 | healer_fairness | pass 51 | master 53e763eba | quiet | no healer rule changed
 2026-12-09 12:51 | tank_gear | pass 35 | master 53e763eba | quiet | standards wording only
 2026-12-09 12:51 | tank_fairness | pass 55 | master 53e763eba | quiet | wording only, no sim change
+2026-12-09 19:02 | results | pass 137 | master bdc5bc098 | quiet | within 1.3 DPS of builds.json; 17 moves all from 5d35304c4
+2026-12-09 19:02 | rotations | pass 105 | master bdc5bc098 | quiet | no APL change; baseline refreshed
+2026-12-09 19:02 | gear | pass 107 | master bdc5bc098 | quiet | standards wording only
+2026-12-09 19:02 | consumables | pass 141 | master bdc5bc098 | quiet | no consumable change
+2026-12-09 19:02 | mechanics | pass 133 | master bdc5bc098 | 1 new finding | notes.md Succubus crit still listed unverified (low)
+2026-12-09 19:02 | fairness | pass 88 | master bdc5bc098 | quiet | warrior down, Succubus warlocks up; ranking shifts only
+2026-12-09 19:02 | healer_gear | pass 33 | master bdc5bc098 | quiet | standards wording only
+2026-12-09 19:02 | healer_fairness | pass 52 | master bdc5bc098 | quiet | Rage rule does not touch healers
+2026-12-09 19:02 | tank_mechanics | pass 55 | master bdc5bc098 | quiet | six rules checked; one finding resolved
+2026-12-09 19:02 | tank_rotations | pass 53 | master bdc5bc098 | 1 new finding | warrior Max threat scores higher without final Shield Wall (medium)
+2026-12-09 19:02 | tank_gear | pass 36 | master bdc5bc098 | quiet | standards wording only
+2026-12-09 19:02 | tank_fairness | pass 56 | master bdc5bc098 | quiet | warrior/bear lose score; ranking unchanged

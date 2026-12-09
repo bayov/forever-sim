@@ -4,6 +4,14 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### mechanics-20261209-1: notes.md still lists the Succubus crit after the Dec 1 hotfix as Need to Verify, citing EV-0081, after 5d35304c4 settled it from the user's logs
+- severity: low (stale doc, no number moves)
+- affects: docs (notes.md); warlock
+- found: 2026-12-09, master bdc5bc098
+- evidence: notes.md:313 "Succubus and Incubus spell crit after the December 1, 2026 hotfix (sim: the demon's spell crit is the warlock's, none of its own, EV-0081 ...) ... A Lash of Pain crit count against the warlock's sheet spell crit after the hotfix settles it." sim/warlock/pet.go:116 and :266-276 (5d35304c4) now settle both melee and spell crit as the warlock's spell crit from the user's logs (Succubus 297 of 2,888 swings, 10.28%; Lash of Pain 7.9% beside the owners'), and no longer use EV-0081's 0.7%.
+- proposed fix: replace the Need to Verify item at notes.md:313 with a "Settled 2026-12-09" line pointing at pet.go makeStatInheritance, as notes.md:187-213 do for the other five rules of the same commit.
+- needs: orchestrator fix
+
 ### mechanics-20261207-2: Windfury Totem's strike takes the special table where block lets a crit through; the weapon special table (block stops the crit) fits a weapon-damage strike better
 - severity: low (estimate, not measured: only attacks from the front see a block, so only tank builds; at most a few blocked crits a fight that keep the crit multiplier minus block value)
 - affects: shared engine; tank builds that get Windfury Totem (warrior, paladin, druid tanks from the front)

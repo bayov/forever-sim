@@ -1,18 +1,12 @@
-# Consumables pass 140 (master 53e763eba)
+# Consumables pass 141 (master bdc5bc098)
 
-Findings: none new.
+Findings: none new. Open findings unchanged.
 
 ## Verified
 | Moved file | Change | Result |
 |---|---|---|
-| ui/hunter/presets.ts | comment only (pet speed assumption now "settled by logs") | nothing to check |
-| ui/warrior/presets.ts | comment only (Rend AP) | nothing to check |
-| orchestration/standards.md | rules 23, 27, 28 wording (settled by logs 2026-12-09) | no buff, consumable or enchant text |
-| tools/dps_report/assumptions_def.py | seven settled rows removed (dot_live_ticks, haste_gcd, warr_*, pal_soc_*, hunter_pet_speed, sham_mw_ppm, druid_bite_miss, wf_totem_nodamage) | none buff-related; hunter_tsa_hm_rank kept |
+| orchestration/standards.md | one line, rage from damage taken wording | no buff, consumable or enchant text |
+| tools/dps_report/assumptions_def.py | nine settled rows removed (flurry_batch, orc_bf_weapon, lock_pet_crit, warr_uw_queued, warr_rs_landed, warr_dt_rage_mods, druid_ooc_rate and others) | none buff-related; hunter_tsa_hm_rank still present (oil_proc_damage was already gone before this pass) |
 
-- changes.sh: no other watched path moved on master. Class branches listed as ahead are stale copies (gotcha 1), not audited.
-- scan.sh on master: banned list shows only Phase 0 sets wearing 2544 / 1248805, already open as consumables-20261205-1. Counts differ from the 2026-10-17 baseline file (minor-armor 3, no Salvation line in main.go, Enhancement raid has no Flametongue); debuffs.go and mksettings did not move since the last pass, so these are old, not new.
-- wago latest: 1.60.1.71346, same as last pass.
-
-## Open items
-The four open findings in findings/consumables.md stand (rogue poison order, TSA/HM text, standards 7, Ferocity stacking). The assumptions_def.py text for hunter_tsa_hm_rank is still unfixed.
+No change to sim/core consumes, buffs, debuffs, totems, sim/common, presets.ts, level60 gear, mksettings or forever_enchants.go since the last pass.
+Wago latest probe: 1.60.1.71346 (no new build). scan.sh banned list shows only the Phase 0 gear sets (gear pass owns legality), same as before.
