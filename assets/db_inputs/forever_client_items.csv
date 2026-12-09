@@ -5112,6 +5112,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 7991,Plans: Mithril Plate Shoulders,47,24580,0,0,0,-1
 7992,Plans: Blue Glittering Axe,44,24580,0,0,0,-1
 7993,Plans: Dazzling Mithril Rapier,48,24580,0,0,0,-1
+7994,Plans: Orcish War Leggings,46,24580,0,0,0,-1
 7995,Plans: Mithril Plate Bracers,43,24580,0,0,0,-1
 7996,Worn Fishing Hat,20,24580,0,0,0,-1
 7997,Red Defias Mask,15,24580,0,0,0,31240
@@ -6674,6 +6675,8 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 11418,Hollow Wing Bone,1,24580,0,0,0,-1
 11419,Mysterious Unhatched Egg,1,24580,0,0,0,-1
 11420,Elegant Writing Tool,1,24580,0,0,0,-1
+11422,Goblin Engineer's Renewal Gift,1,24576,0,0,0,-1
+11423,Gnome Engineer's Renewal Gift,1,24576,0,0,0,-1
 11424,"Monster - Staff, Wooden Handle Spiral Head",1,24580,0,0,0,-1
 11442,Stormwind Deputy Kit,1,24580,0,0,0,-1
 11443,Deprecated Grim Guzzler Boar,1,24580,0,0,0,-1
@@ -10335,10 +10338,10 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 19283,Seven of Portals,1,24580,0,0,0,-1
 19284,Eight of Portals,1,24580,0,0,0,-1
 19286,Fast Test Ammo,45,24580,0,0,0,-1
-19287,Darkmoon Card: Heroism,66,24580,0,0,0,-1
-19288,Darkmoon Card: Blue Dragon,66,24580,0,0,0,-1
-19289,Darkmoon Card: Maelstrom,66,24580,0,0,0,-1
-19290,Darkmoon Card: Twisting Nether,66,24580,0,0,0,-1
+19287,Darkmoon Card: Heroism,65,24580,0,0,0,-1
+19288,Darkmoon Card: Blue Dragon,65,24580,0,0,0,-1
+19289,Darkmoon Card: Maelstrom,65,24580,0,0,0,-1
+19290,Darkmoon Card: Twisting Nether,65,24580,0,0,0,-1
 19291,Darkmoon Storage Box,45,24576,0,0,0,-1
 19292,Last Month's Mutton,34,6316032,0,0,0,-1
 19293,Last Year's Mutton,55,6316032,0,0,0,-1
@@ -11895,7 +11898,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 21560,Small Purple Rocket,1,24576,0,0,0,32767
 21561,Small White Rocket,1,24576,0,0,0,32767
 21562,Small Yellow Rocket,1,24576,0,0,0,32767
-21563,Don Rodrigo's Band,60,24580,0,0,0,-1136
+21563,Don Rodrigo's Band,60,24580,0,0,0,-1
 21564,"Monster - Gun, Kaldorei PVP Alliance",1,24580,0,0,0,32767
 21565,Rune of Perfection,45,24580,0,0,0,-1
 21566,Rune of Perfection,25,24580,0,0,0,-1
@@ -13730,6 +13733,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 217719,Blood Magic Essence,1,24580,0,0,0,-1
 217720,Offering of Flesh,1,24580,0,0,0,-1
 217721,Offering of Bone,1,24580,0,0,0,-1
+217727,Ward of the Dead,1,24580,0,0,0,-1
 217736,Rune of the Coterie,50,8192,0,0,0,8
 217737,Modified Talisman,45,8192,0,0,0,-1
 219147,Rune of Grace,50,8192,0,0,0,2
@@ -14692,79 +14696,79 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 226769,,,,,1682,,
 226770,,,,,1682,,
 226771,,,,,1682,,
-226815,,,,,1667,,
-226816,,,,,1667,,
-226817,,,,,1667,,
-226818,,,,,1667,,
-226819,,,,,1667,,
-226820,,,,,1667,,
-226821,,,,,1667,,
-226822,,,,,1667,,
-226845,,,,,1676,,
-226846,,,,,1676,,
-226847,,,,,1676,,
-226848,,,,,1676,,
-226849,,,,,1676,,
-226850,,,,,1676,,
-226851,,,,,1676,,
-226852,,,,,1676,,
+226815,Feralheart Wrists,65,24580,0,1667,0,1024
+226816,Feralheart Waist,65,24580,0,1667,0,1024
+226817,Feralheart Shoulders,65,24580,0,1667,0,1024
+226818,Feralheart Legs,66,24580,0,1667,0,1024
+226819,Feralheart Helm,60,24580,0,1667,0,1024
+226820,Feralheart Gloves,55,24580,0,1667,0,1024
+226821,Feralheart Boots,60,24580,0,1667,0,1024
+226822,Feralheart Chest,60,24580,0,1667,0,1024
+226845,Darkmantle Wrists,65,24580,0,1676,0,8
+226846,Darkmantle Waist,65,24580,0,1676,0,8
+226847,Darkmantle Shoulders,65,24580,0,1676,0,8
+226848,Darkmantle Legs,66,24580,0,1676,0,8
+226849,Darkmantle Helm,60,24580,0,1676,0,8
+226850,Darkmantle Gloves,55,24580,0,1676,0,8
+226851,Darkmantle Boots,60,24580,0,1676,0,8
+226852,Darkmantle Chest,60,24580,0,1676,0,8
 226856,Guided Buoyancy Accelerant,53,28676,0,0,0,-1
-226873,,,,,1778,,
-226874,,,,,1778,,
-226875,,,,,1778,,
-226876,,,,,1778,,
-226877,,,,,1778,,
-226878,,,,,1778,,
-226879,,,,,1778,,
-226880,,,,,1778,,
-226897,,,,,1669,,
-226898,,,,,1669,,
-226899,,,,,1669,,
-226900,,,,,1669,,
-226901,,,,,1669,,
-226902,,,,,1669,,
-226903,,,,,1669,,
-226904,,,,,1669,,
-226921,,,,,1681,,
-226922,,,,,1681,,
-226923,,,,,1681,,
-226924,,,,,1681,,
-226925,,,,,1681,,
-226926,,,,,1681,,
-226927,,,,,1681,,
-226928,,,,,1681,,
-226937,,,,,1671,,
-226938,,,,,1671,,
-226939,,,,,1671,,
-226940,,,,,1671,,
-226941,,,,,1671,,
-226942,,,,,1671,,
-226943,,,,,1671,,
-226944,,,,,1671,,
-226961,,,,,1675,,
-226962,,,,,1675,,
-226963,,,,,1675,,
-226964,,,,,1675,,
-226965,,,,,1675,,
-226966,,,,,1675,,
-226967,,,,,1675,,
-226968,,,,,1675,,
-226993,,,,,1673,,
-226994,,,,,1673,,
-226995,,,,,1673,,
-226996,,,,,1673,,
-226997,,,,,1673,,
-226998,,,,,1673,,
-226999,,,,,1673,,
-227000,,,,,1673,,
-227033,,,,,1679,,
-227034,,,,,1679,,
-227035,,,,,1679,,
-227036,,,,,1679,,
-227037,,,,,1679,,
-227038,,,,,1679,,
-227039,,,,,1679,,
-227040,,,,,1679,,
+226873,Wrists of Heroism,65,24580,0,1778,0,1
+226874,Waist of Heroism,65,24580,0,1778,0,1
+226875,Shoulders of Heroism,65,24580,0,1778,0,1
+226876,Legs of Heroism,66,24580,0,1778,0,1
+226877,Helm of Heroism,60,24580,0,1778,0,1
+226878,Gloves of Heroism,55,24580,0,1778,0,1
+226879,Boots of Heroism,60,24580,0,1778,0,1
+226880,Chest of Heroism,60,24580,0,1778,0,1
+226897,Beastmaster's Wrists,65,24580,0,1669,0,4
+226898,Beastmaster's Waist,65,24580,0,1669,0,4
+226899,Beastmaster's Shoulders,65,24580,0,1669,0,4
+226900,Beastmaster's Legs,66,24580,0,1669,0,4
+226901,Beastmaster's Helm,60,24580,0,1669,0,4
+226902,Beastmaster's Gloves,55,24580,0,1669,0,4
+226903,Beastmaster's Boots,60,24580,0,1669,0,4
+226904,Beastmaster's Chest,60,24580,0,1669,0,4
+226921,Deathmist Wrists,65,24580,0,1681,0,256
+226922,Deathmist Waist,65,24580,0,1681,0,256
+226923,Deathmist Shoulders,65,24580,0,1681,0,256
+226924,Deathmist Legs,66,24580,0,1681,0,256
+226925,Deathmist Helm,60,24580,0,1681,0,256
+226926,Deathmist Gloves,55,24580,0,1681,0,256
+226927,Deathmist Boots,60,24580,0,1681,0,256
+226928,Deathmist Chest,60,24580,0,1681,0,256
+226937,Sorcerer's Wrists,65,24580,0,1671,0,128
+226938,Sorcerer's Waist,65,24580,0,1671,0,128
+226939,Sorcerer's Shoulders,65,24580,0,1671,0,128
+226940,Sorcerer's Legs,66,24580,0,1671,0,128
+226941,Sorcerer's Helm,60,24580,0,1671,0,128
+226942,Sorcerer's Gloves,55,24580,0,1671,0,128
+226943,Sorcerer's Boots,60,24580,0,1671,0,128
+226944,Sorcerer's Chest,60,24580,0,1671,0,128
+226961,Virtuous Wrists,65,24580,0,1675,0,16
+226962,Virtuous Waist,65,24580,0,1675,0,16
+226963,Virtuous Shoulders,65,24580,0,1675,0,16
+226964,Virtuous Legs,66,24580,0,1675,0,16
+226965,Virtuous Helm,60,24580,0,1675,0,16
+226966,Virtuous Gloves,55,24580,0,1675,0,16
+226967,Virtuous Boots,60,24580,0,1675,0,16
+226968,Virtuous Chest,60,24580,0,1675,0,16
+226993,Soulforge Wrists,65,24580,0,1673,0,2
+226994,Soulforge Waist,65,24580,0,1673,0,2
+226995,Soulforge Shoulders,65,24580,0,1673,0,2
+226996,Soulforge Legs,66,24580,0,1673,0,2
+226997,Soulforge Helm,60,24580,0,1673,0,2
+226998,Soulforge Gloves,55,24580,0,1673,0,2
+226999,Soulforge Boots,60,24580,0,1673,0,2
+227000,Soulforge Chest,60,24580,0,1673,0,2
+227033,Wrists of The Five Thunders,65,24580,0,1679,0,64
+227034,Waist of The Five Thunders,65,24580,0,1679,0,64
+227035,Shoulders of The Five Thunders,65,24580,0,1679,0,64
+227036,Legs of The Five Thunders,66,24580,0,1679,0,64
+227037,Helm of The Five Thunders,60,24580,0,1679,0,64
+227038,Gloves of The Five Thunders,55,24580,0,1679,0,64
+227039,Boots of The Five Thunders,60,24580,0,1679,0,64
+227040,Chest of The Five Thunders,60,24580,0,1679,0,64
 227041,Scourge Shadow Scalpel,1,24580,0,0,0,-1
 227042,,,,,1761,,
 227043,,,,,1761,,
@@ -17182,7 +17186,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 252022,Galestrider Jerky,5,24580,0,0,0,-1
 252023,Zaalanarr Sharp,5,24580,0,0,0,-1
 252026,Gustberry Pie,15,24580,0,0,0,32767
-252027,Gustberry Juice,15,8196,0,0,0,-1
+252027,Gustberry Juice,15,24580,0,0,0,-1
 252028,Fresh Gustberry Bread,5,24580,0,0,0,-1
 252029,Hippogryph Flank,15,24580,0,0,0,32767
 252030,Pungent Skycheddar,15,24580,0,0,0,-1
@@ -18170,7 +18174,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 263434,Winged Beast Staff,10,8196,0,0,0,-1
 263435,Mark of Urs'endris,10,8192,0,0,0,1024
 263436,Firestorm Totem,10,8192,0,0,0,64
-263439,Deadwood Tribal Beads,1,24580,0,0,0,32767
+263439,Deadwood Tribal Beads,1,28676,0,0,0,32767
 263491,Shadowsong Family Signet,1,24580,0,0,0,-1
 263493,Hippogryph Down,1,24580,0,0,0,-1
 263509,Skywall Souffle,15,24580,0,0,0,-1
@@ -18990,7 +18994,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 272429,Idol of Synthesis,65,8192,0,0,0,32767
 272430,Swarming Idol,65,8192,0,0,0,32767
 272431,Tidal Totem,65,24576,0,0,0,32767
-272432,Totem of the Storm,65,24576,0,0,0,32767
+272432,Totem of the Maelstrom,65,24576,0,0,0,32767
 272433,Burning Totem,65,24576,0,0,0,32767
 272434,Sentinel's Libram,65,8192,0,0,0,32767
 272435,Libram of Law,65,24576,0,0,0,32767
@@ -20300,10 +20304,10 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 276474,Level 60 Hunter Supplies,1,24580,0,0,0,-1
 276502,Darkspear Battle Tabard,20,24580,0,0,0,-1
 276504,Theramore Battle Tabard,20,24580,0,0,0,-1
-276538,Spiritcaller Kilt,61,1073750016,0,2111,0,64
-276539,Spiritcaller Gloves,61,1073750016,0,2111,0,64
-276540,Spiritcaller Mantle,61,1073750016,0,2111,0,64
-276541,Spiritcaller Boots,61,1073750016,0,2111,0,64
+276538,Spiritcaller Kilt,60,1073750016,0,2111,0,64
+276539,Spiritcaller Gloves,60,1073750016,0,2111,0,64
+276540,Spiritcaller Mantle,60,1073750016,0,2111,0,64
+276541,Spiritcaller Boots,60,1073750016,0,2111,0,64
 276542,Pattern: Spiritcaller Kilt,1,8192,0,0,0,-1
 276543,Pattern: Spiritcaller Gloves,1,8192,0,0,0,-1
 276544,Pattern: Spiritcaller Mantle,1,8192,0,0,0,-1
@@ -21641,3 +21645,5 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass
 289559,Enchant Boots - Speed,1,8192,0,0,0,-1
 289560,Formula: Enchant Boots - Speed,50,24576,0,0,0,-1
 290333,Berdun's Trusty Rifle,48,8196,0,0,0,-1
+291005,Camper's Lure,20,12288,0,0,0,-1
+291874,Ruined Herb Seeds,1,24580,0,0,0,-1
