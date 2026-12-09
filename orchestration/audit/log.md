@@ -942,3 +942,8 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-08 06:50 | tank_rotations | pass 52 | master 636fe9e6d5 | quiet | open Maul finding reconfirmed on Night Elf set
 2026-12-08 06:50 | tank_gear | pass 34 | master 636fe9e6d5 | quiet | request matches gear set
 2026-12-08 06:50 | tank_fairness | pass 54 | master 636fe9e6d5 | quiet | 1 finding resolved (bear race)
+2026-12-09 07:01 | consumables | pass 139 | master cf33db4164 | quiet | 16 consumable spell changes in 71346, sim already matches
+2026-12-09 07:01 | mechanics | pass 132 | master cf33db4164 | quiet | 71346 carries Dec 4/7 hotfix values the sim already uses; evidence added to 2 open findings
+2026-12-09 07:01 | client_update | pass 20 | master cf33db4164 | 4 new findings | build 71346; Dec 8 hotfix: pet auto attack -20% (high), pet hit, Summon Hawk, Touch of the Grave
+2026-12-09 07:01 | healer_mechanics | pass 51 | master cf33db4164 | quiet | Holy Shock and Oath of Light values match client 71346
+2026-12-09 07:01 | tank_mechanics | pass 54 | master cf33db4164 | quiet | Dec 7 tank tuning in client 71346, sim already matched

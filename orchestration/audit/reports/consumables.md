@@ -1,11 +1,15 @@
-# Consumables pass 138, master 636fe9e6d
+# Consumables pass 139 (master cf33db4164, client 1.60.1.71346)
 
-Result: quiet. Last audited master a557c7f2e; wago latest build 1.60.1.71309 (unchanged). 3 watched files moved, all tank druid (out of scope for this pass).
+Result: quiet. No new findings; the open ones (20261206-1, 20261205-1, 20261205-2) stand.
 
-Checked:
-- ui/feral_tank_druid/presets.ts: Max survival race Tauren -> Night Elf (user ruling 2026-12-08); comment only otherwise. No consumes, buffs or debuffs touched.
-- level60_phase0_druid_bear_max_survival.gear.json: item swaps (272105 -> 20059, 22740 -> 226799) and enchant 1508 -> 1505 on the swapped slot. New _horde copy carries 1508 on slot 1 and 22740. Gear legality belongs to the gear pass; enchants are the known Era-style Phase 0 ids and no raid-only enchant (2504, 2544) or Revelation was added.
-- No sim code, mksettings, buffs, debuffs or enchant values moved, so nothing to check against the client.
-- scan.sh: banned list only the known Phase 0 2544 / 1248805 hits (finding 20261205-1).
+## Checked
+- Watched files (ui presets/gear sets, mksettings, sim/core consumes/buffs/debuffs, sim/common, forever_enchants.go, assumptions_def.py) have no diff between bbf7b67419 and master.
+- Client 71309 -> 71346 (builddiff.py): 16 consumable spell changes, 0 of 62 Forever enchants changed.
+  - Instant Poison I-VI hits (18/28/40/61/85/106) and Deadly Poison I-V ticks (8/12/19/24/31) rose; sim/rogue/class_tuning_1207.go already holds the same values (Deadly V has no Forever rank).
+  - Potion of Demon Slaying and Potion of Beast Slaying gained a second effect (aura 131); no preset uses them.
+  - Maelstrom Weapon, Lone Wolf (20 -> 15) and Feral 3P bonus are class talent or set spells, not this pass's.
+- scan.sh: only the known Phase 0 Revelation / Arcanum of Focus hits (see 20261205-1); counts unchanged.
+- Class branches report huge "ahead" counts from stale diverged history; none has new commits in audited spec files.
 
-Open findings unchanged: 20261206-1, 20261205-2, 20261205-1, 20261202-1.
+## Open items
+None new.

@@ -1,37 +1,45 @@
-# client_update pass 19 (2026-12-05, master b15ab7057c)
+# client_update pass 20 (2026-12-09, master cf33db4164)
 
-Build: **1.60.1.71309** (wago.tools `latest --probe 300`), baseline 71139. Note for `.agents/skills/dps-report/state.json` `foreverClientBuild`: 1.60.1.71309.
+Build: **1.60.1.71346** (wago.tools `latest --probe 300`), baseline 71309. Note for `.agents/skills/dps-report/state.json` `foreverClientBuild`: 1.60.1.71346.
 
 ## What was checked
 
-- `table_summary.py 71139 71309`: SpellEffect +31/-2/~125, SpellMisc +16/~52, SpellAuraOptions +5/-41/~3, SpellClassOptions ~3, TraitDefinition ~1, TraitDefinitionEffectPoints +4, TraitNodeEntry ~1, ItemSparse ~12 (no stat change). SpellPower, SpellCooldowns, SpellCastTimes, ItemEffect, SpellItemEnchantment, ChrRaces identical.
-- `db2diff.py 71139 71309` (853 lines, 210 spells), `items_diff.py` (no request item, no stat), `enchant_diff.py` (nothing).
-- Sources: Blizzard hotfix thread t/2403040 posts 17-19 (Dec 1, 3, 4; JSON read fine); development notes thread unchanged since post 10; foreverchanges.pro lists 71309 (2026-12-05) and the Dec 1/3/4 hotfixes.
-- Each DPS-relevant line grepped in `sim/` and its value read; open findings in `findings/mechanics.md` checked so nothing is filed twice.
+- `table_summary.py 71309 71346`: Spell +18/~7, SpellEffect +30/-14/~158, SpellCooldowns ~5, SpellCategories +7/~7, SpellMisc +18/~17, TraitDefinitionEffectPoints +4, TraitNode -3, ItemSparse ~12 (no stat). SpellPower, SpellCastTimes, ItemEffect, SpellItemEnchantment, ChrRaces identical.
+- `db2diff.py 71309 71346` (736 lines, 192 spells), `items_diff.py` (Bonding / Flags only), `enchant_diff.py` (nothing).
+- Sources: Blizzard forum JSON was rate-limited for the thread; post 21 (Dec 8 hotfixes) read through `/posts/31244767.json`. foreverchanges.pro lists the Dec 7 and Dec 8 posts, not 71346 yet. wago hotfix-row walk for 71309 stopped (too slow); not needed, since the 2026-12-06 ledger section already holds pushes 114597/114623/114696.
 
-## What 71309 is
+## What 71346 is
 
-The client copy of the November 25 Balance rework and pushes 114344/114399, the December 1 consumable/profession/item lines, the November 24 Blackhand's Breadth fix and the December 3 fixes, plus an unannounced redesign of the Tier 1 3P/5P bonuses. Blizzard's December 4 hunter nerfs are not in the client (server side).
+The client copy of the Dec 7 class tuning (hotfix pushes 114597, 114623, 114696): Hunter (Arcane Shot, Hunter's Mark, Lone Wolf, Strider Kick, Summon Hawk, Trueshot Aura, Volley), Rogue (poisons, Eviscerate, Garrote, Rupture, Mutilate, Hemorrhage, Boot Knife), Shaman (Call of Thunder, Lightning Mastery, Maelstrom Weapon), Paladin (Holy Shield, Seal / Judgement of Fury, Righteous Fury, Holy Shock, Oath of Light), Lacerate, Shadow Weaving. Every value equals the push rows, all landed and checked on 2026-12-06 (ledger rows HUN-HF-13..17, SHR-HF-23/24, ROG-HF-10..19, SHA-HF-13..15, DRU-HF-09, PRI-HF-03, PAL-DEC7-*). The rest is NPC spells, slaying potions (+180 AP vs. type, not simulated), SoD expertise spells on no Forever item, and the Dec 7 talent removal: hunter Lightning Reflexes / Improved Serpent Sting parked nodes and a duplicate priest Holy Specialization, none in the sim's trees (answers the TASKS.md 2026-12-08 item on which talents went).
 
-## DPS-relevant rows (ledger section "Build 1.60.1.71309", 17 rows)
+## Blizzard's Dec 8 hotfix (server, not in 71346): ledger rows SHR-HF-25..29, HUN-HF-18..20, WL-HF-10
 
 | Row | Change | Status |
 |---|---|---|
-| DRU-71309-01 | Balance rework in the client (Starlight Wrath, Improved Starfire 2 pts, Eclipse crit, Moonkin +10%) | landed |
-| DRU-71309-02 | Genesis also raises Hurricane / Tranquility | minor, not checked |
-| PAL-71309-01 | Judgement of Command dummies suppress weapon procs | landed |
-| PAL-71309-02 | Libram of Law covers Judgement of Command | landed |
-| ROG-71309-01 | Relentless Strikes 5/5 bug (Dec 3) | landed (never had the bug) |
-| SHR-71309-01 | Revelation priest/warlock buffs spent by a channel tick | landed |
-| SHR-71309-02 | Blackhand's Breadth physical, unresistable | landed (PR #140) |
-| SHR-71309-03 | Tier 1 3P/5P redesign (warrior, mage, elemental, hunter) | wrong, minor; already mechanics-20261205-3 |
-| PAL-HF-12 | Sanctified Judgements mana (Dec 3) | wrong; already mechanics-20261204-1 |
-| ROG-HF-09 | Preparation resets Shank (Dec 3) | landed |
-| SHR-HF-23/24 | Hunter's Mark 90, Trueshot Aura 90 RAP (Dec 4) | missing; already mechanics-20261205-1 (high) |
-| HUN-HF-13..17 | Arcane Shot -30%, Lone Wolf 15%, Volley 30 s, Strider Kick shared cd, Summon Hawk -25% (Dec 4) | missing; mechanics-20261205-1 |
+| SHR-HF-25 | Pet auto attack damage -20% (hunter, warlock) | missing, client_update-20261209-1 (high) |
+| HUN-HF-18 | Pet hit from the hunter's ranged hit chance | wrong (probably), -20261209-2 |
+| HUN-HF-19 | Summon Hawk Dec 7 cut was too large (no number) | wrong, -20261209-3 |
+| SHR-HF-26 | Touch of the Grave 5% -> 4% max health | wrong, -20261209-4 |
+| SHR-HF-27 | Iceblade / Warblade / Dreadfrost / Defias Enforcer proc fixes | minor, no request wears them |
+| others | pet health, Mend Pet, Health Funnel, consumables +25%, Revelation | n/a |
+
+Pet -20% sizing (scratch CLI: every pet's main-hand auto x0.8; 180 s, 20k iterations):
+
+| Request | Seed | Before | After | Delta |
+|---|---|---|---|---|
+| hunter__beast-mastery | 1 | 1059.80 | 1003.50 | -56.30 (-5.31%) |
+| hunter__beast-mastery | 1000003 | 1060.23 | 1003.89 | -56.34 (-5.31%) |
+| hunter__marksmanship | 1 | 1047.06 | 1026.66 | -20.40 (-1.95%) |
+| hunter__marksmanship | 1000003 | 1047.38 | 1026.98 | -20.40 (-1.95%) |
+| hunter__survival | 1 | 1021.54 | 995.27 | -26.27 (-2.57%) |
+| hunter__survival | 1000003 | 1022.34 | 996.05 | -26.29 (-2.57%) |
+| hunter__lone-wolf | 1 / 1000003 | 1028.31 / 1028.78 | same | 0 |
+| warlock__demonology | 1 | 923.56 | 913.27 | -10.29 (-1.11%) |
+| warlock__demonology | 1000003 | 923.51 | 913.22 | -10.29 (-1.11%) |
+| warlock__destruction | 1 | 898.56 | 889.60 | -8.96 (-1.00%) |
+| warlock__destruction | 1000003 | 899.45 | 890.48 | -8.97 (-1.00%) |
 
 ## Findings
 
-- No new finding: every wrong or missing row is already filed by the mechanics auditor.
-- Resolved: client_update-20261126-1 (hawk crit), fixed by 0ad046879 (2026-12-01).
-- Still open, no new evidence this build: 20261126-2 (demon crit), 20261120-1 (Execute), 20261117-1 (Windfury Totem strike) and the older ones.
+- New: 20261209-1 (high), -2 (medium), -3 (medium), -4 (low).
+- Still open, no new evidence: 20261126-2, 20261120-1, 20261117-1/2/4, 20261110-2 and older.

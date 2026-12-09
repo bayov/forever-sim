@@ -1,16 +1,16 @@
 {
  "last": {
-  "master": "bbf7b67419c152dd806e8ccd0d5cfe833b8bfabc"
+  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
  },
- "last_pass_at": "2026-12-08T00:50:04Z",
- "pass": 50,
+ "last_pass_at": "2026-12-09T06:47:43Z",
+ "pass": 51,
  "result": "quiet",
- "note": "Pass 50, master a557c7f2ec: Forever drops the 1% spell miss floor (6b12ca689, heals and raid damage roll no hit), Thistle Tea needs an energy bar, Enhancement tests/goldens; resto shaman chest swapped within set 1679. No heal, talent or engine change; Blizzard: only the Forever short story since 2026-12-05.",
- "client_build": "1.60.1.71309",
+ "note": "Pass 51, master cf33db4164: client 71346 writes the Dec 7 tuning (Holy Shock heal 137/187/276/384, Oath of Light 10/2.91667/5.75) into the client, equal to the sim's Forever tables; priest tree loses a duplicate Holy Specialization node (sim uses the kept one). Blizzard Dec 8 (#21): consumable heal +25%, Revelation on Holy Shock; no healer preset reached.",
+ "client_build": "1.60.1.71346",
  "dev_notes_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
-  "date": "2026-12-05T02:13:00Z",
-  "prev": "https://us.forums.blizzard.com/en/wow/t/2403040/19"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/21",
+  "date": "2026-12-09T01:09:00Z",
+  "prev": "https://us.forums.blizzard.com/en/wow/t/2438971"
  },
- "checked_at": "2026-12-09T00:44:32Z"
+ "checked_at": "2026-12-09T07:01:00Z"
 }

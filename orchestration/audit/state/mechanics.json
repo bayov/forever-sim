@@ -1,13 +1,13 @@
 {
  "last": {
-  "master": "bbf7b67419c152dd806e8ccd0d5cfe833b8bfabc"
+  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
  },
- "last_pass_at": "2026-12-08T00:51:20Z",
- "pass": 131,
+ "last_pass_at": "2026-12-09T07:00:00Z",
+ "pass": 132,
  "result": "quiet",
- "note": "Gate: 17 watched files. 6b12ca689 / 65cedfe2c / 808b16247 user rulings from logs; Juju Flurry, Juju Power, Land Mine, Sapper, chili verified on 71309 (all match). No newer build (probe 300); hotfix pushes 114780/114802/114804 cosmetic; no new Forever blue or dev-notes post; no forever-update merge.",
- "client_build": "1.60.1.71309",
- "checked_at": "2026-12-09T00:44:32Z",
+ "note": "Client 71309 -> 71346: ~185 spell rows, bakes of the Dec 4/7 pushes; Hunter's Mark, Trueshot Aura, Shadow Weaving and every class bake match the sim. Removed TraitNodes 104982/105003/105865 are duplicates or unmodelled (Improved Serpent Sting). No sim Go change, no daily-update change since bbf7b6741. Forum not read (Discourse rate limit); hotfix rows on 71346 not finished. Re-read both next pass.",
+ "client_build": "1.60.1.71346",
+ "checked_at": "2026-12-09T07:01:00Z",
  "dev_notes_seen": {
   "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
   "date": "2026-11-04T19:35:16Z",

@@ -43,15 +43,15 @@ Every change announced for the WoW Forever beta, from build 1.60.1.70009 (the fi
 |---|---|---|---|---|---|---|---|---|---|---|
 | Warrior | 90 | 54 | 0 | 2 | 0 | 3 | 0 | 6 | 25 | 0 |
 | Paladin | 77 | 46 | 5 | 2 | 0 | 4 | 1 | 3 | 14 | 2 superseded |
-| Hunter | 105 | 55 | 2 | 13 | 1 | 4 | 3 | 3 | 23 | 1 info |
+| Hunter | 108 | 55 | 2 | 13 | 1 | 6 | 3 | 3 | 24 | 1 info |
 | Rogue | 74 | 43 | 0 | 1 | 2 | 2 | 1 | 3 | 22 | 0 |
 | Priest | 57 | 21 | 15 | 2 | 0 | 2 | 1 | 1 | 15 | 0 |
 | Shaman | 115 | 67 | 12 | 4 | 0 | 3 | 2 | 2 | 24 | 1 not checked |
 | Mage | 69 | 19 | 9 | 9 | 0 | 2 | 5 | 7 | 18 | 0 |
-| Warlock | 98 | 50 | 5 | 0 | 0 | 4 | 3 | 2 | 33 | 1 covered by another row |
+| Warlock | 99 | 50 | 5 | 0 | 0 | 4 | 3 | 2 | 34 | 1 covered by another row |
 | Druid | 82 | 34 | 1 | 5 | 3 | 2 | 2 | 0 | 34 | 1 not checked |
-| Shared (races, mechanics, items) | 94 | 38 | 2 | 7 | 3 | 6 | 4 | 9 | 25 | 0 |
-| **Total** | **861** | **427** | **51** | **45** | **9** | **32** | **22** | **36** | **233** | **6** |
+| Shared (races, mechanics, items) | 99 | 38 | 2 | 8 | 3 | 7 | 4 | 9 | 27 | 1 not checked |
+| **Total** | **870** | **427** | **51** | **46** | **9** | **35** | **22** | **36** | **237** | **7** |
 
 The counts are as audited, before this audit's own PRs. A row that touches two scopes, such as Eureka!, Touch of the Grave or Grace of Air, appears under each class it affects.
 
@@ -571,6 +571,38 @@ The Hunter, Rogue, Shaman, Druid and Priest rows of the 71309 section above (HUN
 | PAL-DEC7-06 | Blizzard 12-04 (t/2438971), live 12-07; push 114696 | Seal of Fury absorb 100% of its damage (was 50%) | tank (Prot) | 20163/20419/20421/20422/20423/1311649/1311656 effect 1 EffectBasePointsF 50 -> 100 | landed (confirmed) | `sim/paladin/seal_of_fury.go:82` |
 | PAL-DEC7-07 | Blizzard 12-04 (t/2438971), live 12-07; push 114623 | Holy Shock base healing +20% | healer (Holy) | 1311605/25914/25913/25903 effect 0 base 114/156/230/320 -> 137/187/276/384 (coefficient 0.429 and variance unchanged; damage spells unchanged) | landed (fixed 2026-12-06: x1.2 -> the rows' rounded points, ranks 1-2 move 0.2) | `sim/paladin/holy_shock.go:108` |
 | PAL-DEC7-08 | Blizzard 12-04 (t/2438971), live 12-07; push 114623 | Oath of Light benefits "approximately 50%" more | healer (Holy) | 1328548 EffectRealPointsPerLevel idx 0/1/2 6.66667/1.91667/3.83333 -> 10/2.91667/5.75 (600/175/345 at 60) | landed (fixed 2026-12-06: Flash of Light 172.5 -> 175; Holy Light and Holy Shock were already right) | `sim/paladin/holy_talents.go:186` |
+
+## Build 1.60.1.71346 (first seen 2026-12-09), with the hotfixes of December 7 and 8
+
+71346 (wago.tools `latest --probe 300`; foreverchanges.pro does not list it yet) bakes into the client the December 7
+class tuning that reached 71309 as hotfix pushes 114597, 114623 and 114696 (section above): every Hunter, Rogue,
+Shaman, Paladin, Druid (Lacerate) and Priest (Shadow Weaving) value in `db2diff.py 71309 71346` equals the push rows,
+and each was checked landed on 2026-12-06, so no row is repeated here. `table_summary.py 71309 71346`: Spell +18/~7,
+SpellEffect +30/-14/~158, SpellCooldowns ~5, SpellCategories +7/~7, SpellMisc +18/~17, SpellClassOptions +1,
+SpellInterrupts +4/~1, TraitDefinitionEffectPoints +4, TraitNode -3, ItemSparse ~12 (Bonding and one Flags change, no
+stat); SpellPower, SpellCastTimes, ItemEffect, SpellItemEnchantment and ChrRaces identical. Diff: `db2diff.py 71309
+71346` (736 lines, 192 spells). Not DPS-relevant: new and retuned NPC spells (Smash, Knock Away, Frost Breath, Rend
+Flesh, Vicious Bite, Wing Buffet, ...); Potion of Beast / Demon Slaying gain a +180 attack power vs. creature type
+effect (aura 131; not simulated, no request uses them); Improved Rebirth class mask; the SoD "Increased Expertise"
+and S03 tank set spells move from aura 593 (-X% dodge/parry) to aura 240 (+X expertise), but no Forever item carries
+them (no ItemEffect row). The December 7 hotfix (t/2403040 post 20, talents "from the early development of Forever")
+is the three removed TraitNodes: hunter tree 1091 loses the parked Lightning Reflexes (19168) and Improved Serpent
+Sting (19464) nodes, priest tree 1114 a duplicate Holy Specialization (14889); none is in the sim's trees
+(`sim/hunter/hunter.go:12-15`), so no preset or search is affected.
+
+The December 8 hotfix (t/2403040 post 21, Kaivax 2026-12-09 01:09 UTC, tier 1) is server side and not in 71346:
+
+| ID | Source | Change | L60 DPS? | Client check | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| SHR-HF-25 | Blizzard 12-08 (post 21) | Hunter and warlock pets' auto attack damage -20% ("a bug that caused pets to unintentionally receive an increase") | yes | server (not in 71346) | missing | `sim/hunter/pet.go:188-190,266-267` (swing fit to pre-fix logs), `sim/warlock/pet.go:48-57`; client_update-20261209-1 |
+| HUN-HF-18 | Blizzard 12-08 (post 21) | Hunter pets gained too much hit; they now take the hunter's ranged hit chance | yes | server (not in 71346) | wrong (probably) | `sim/hunter/pet.go:398-417` takes MeleeHit (no ranged-only hit) and 17/8 of it as spell hit; client_update-20261209-2 |
+| HUN-HF-19 | Blizzard 12-08 (post 21) | Summon Hawk's damage "was previously reduced by too much" (partly undoes HUN-HF-17) | yes | server; 71346 still has the Dec 7 values (24/35/64/81, share 4) | wrong, new value unknown | `sim/hunter/summon_hawk.go`, `forever_tuning_1204_test.go:96-105`; client_update-20261209-3 |
+| HUN-HF-20 | Blizzard 12-08 (post 21) | Pet base health and health scaling +25%, Mend Pet +25% | n/a | server | n/a | survival only |
+| WL-HF-10 | Blizzard 12-08 (post 21) | Pet base health and health scaling +25%, Health Funnel +25% | n/a | server | n/a | |
+| SHR-HF-26 | Blizzard 12-08 (post 21) | Touch of the Grave drains 4% of max health (was 5%), heal +25% | yes (Undead) | server | wrong (sim 5%) | `sim/core/racials_forever.go:630` (`MaxHealth() * 0.05`); client_update-20261209-4 |
+| SHR-HF-27 | Blizzard 12-08 (post 21) | Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and Defias Enforcer's Garb no longer proc on non-damaging attacks or twice on Execute | minor | server | not checked (no request wears them) | `sim/common/forever_item_procs.go:264,369` |
+| SHR-HF-28 | Blizzard 12-08 (post 21) | Revelation no longer spent by Holy Shock / Light's Vigil's first cast | n/a (healer) | server | n/a | healer_mechanics pass 51 |
+| SHR-HF-29 | Blizzard 12-08 (post 21) | Healthstone, food, absorb trinkets and potions +25% (stamina follow-up); Lesser Arcanum of Constitution +50% health | n/a | server | n/a | |
 
 
 ## Per-class ledgers
