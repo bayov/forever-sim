@@ -646,8 +646,9 @@ wording instead.
   - Pet hit "now from the Hunter's Ranged Hit Chance": `sim/hunter/pet.go:398-417` gives pets the hunter's MeleeHit (ranged-only hit left out) and 17/8 of it as spell hit. A post-Dec 8 pet log (pet melee and Lightning Breath miss rates) settles it. Audit finding client_update-20261209-2.
   - Summon Hawk "was previously reduced by too much": no number; region-91 rows for 1293241 still read 24 / share 4 (push 114597). Watch wago.tools hotfixes (product wowf) for SpellEffect 1313789/1314233/1314236/1314239/1314335-8. Audit finding client_update-20261209-3.
   - Source: https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040 (post 21)
-- [ ] 2026-12-09 — Check the Dec 8 weapon-proc fix in the sim: Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and Defias Enforcer's Garb no longer proc on non-damaging attacks or twice on Execute [source: blizzard]
+- [x] 2026-12-09 — Check the Dec 8 weapon-proc fix in the sim: Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and Defias Enforcer's Garb no longer proc on non-damaging attacks or twice on Execute [source: blizzard]
   - `sim/common/forever_item_procs.go:264,369`. No request wears them today, so it's low priority. Same post as above.
+  - Done 2026-12-09: Iceblade Hacker's and Warblade's on-hit equips now need an attack that deals damage (foreverDamagingOnlyOnHit, TestForeverOnHitNeedsDamage). Our Execute is already one hit and one roll. Dreadfrost Saber and the Defias Enforcer's Garb bonus aren't modeled.
 - [ ] 2026-12-09 — Record the Dec 8–9 server pushes the ledger doesn't have yet in orchestration/update_ledger.md (that file belongs to other sessions) [source: foreverchanges]
   - 114860 (2026-12-08 21:22 UTC): Grovekeeper Eclipse 5P 1301242 (SpellEffect 1326279) Insect Swarm +3000 → +4000 ms; Wildstalker Armor 5P 1301252 (SpellEffect 1326293) mask [135168,0,0,0] → [135168,0,2097152,0], adds Strider Kick. Both in PR forever-update/2026-12-09-71346.
   - 114815 (2026-12-09 01:47 UTC): Enchant Bracer - Lesser Deflection (925, spell 13930, SpellEffect 691136) Defense +2 → +5 (in the PR). "Enchant Necklace - Deflection" was named in the same batch but not traced; check it.
@@ -656,3 +657,9 @@ wording instead.
 - [ ] 2026-12-09 — Fix the tests that fail on master 5a37753 (found by the daily update while testing PR #146) [source: foreverchanges]
   - `sim`: every TestRaidForever* fails with `proto: duplicate field "fillerExplosive"`; TestRaidForeverSunderRamp and TestDruidNaturesGraceOnHeals also fail.
   - `sim/compsearch`: TestPoolGifts on race RaceSkyborneHighOrder. `sim/shaman/warden`: TestForeverWardenTank. `sim/web`: setup needs binary_dist (environment only).
+- [ ] 2026-12-09 — Dec 8 healing and survival hotfixes the sim doesn't model (none moves a DPS, tank or healer preset today) [source: blizzard]
+  - Touch of the Grave heals 25% more. Pet base health, health scaling, Mend Pet and Health Funnel +25%.
+  - Revelation is no longer spent by the first cast of Holy Shock and Light's Vigil and makes both crit. The sim's Revelation never reaches heals, and no healer preset wears it.
+  - The +25% heal and absorb items other than Healthstones (Whipper Root Tuber, Manna Biscuits, Recombobulators' heal, Talismans of Arathor, Night Dragon's Breath and the rest of the list): the sim reads none of their heals.
+  - Done: Healthstones +25% (sim/core/consumes.go) and Lesser Arcanum of Constitution 100 to 150 health (tools/database/enchant_overrides.go). No preset uses either.
+  - Source: https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040 (post 21)

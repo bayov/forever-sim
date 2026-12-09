@@ -1584,10 +1584,11 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 		13446: 1750,
 	}[itemId]
 
-	// Forever's healthstones restore 20% more.
+	// Forever's healthstones restore 20% more, and a quarter more on top since Blizzard's hotfixes of
+	// 2026-12-08 (t/2403040 post 21): "All ranks of Healthstone healing increased by 25%."
 	if character.Env.IsForever() {
 		if forever, ok := map[int32]float64{5509: 600, 5510: 960, 9421: 1440}[itemId]; ok {
-			minRoll, maxRoll = forever, forever
+			minRoll, maxRoll = forever*1.25, forever*1.25
 		}
 		// The healing potions restore a quarter more: Blizzard's "WoW Forever Hotfixes - December 1,
 		// 2026" (t/2403040), "Health granted by bandages, food, and healing potions (including

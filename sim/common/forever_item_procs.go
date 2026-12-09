@@ -141,6 +141,12 @@ func foreverProcOutcome(spell *core.Spell, defenseType core.DefenseType, canCrit
 	}
 }
 
+// foreverDamagingOnlyOnHit are the on-hit equips that need an attack that deals damage.
+var foreverDamagingOnlyOnHit = map[int32]bool{
+	1298414: true, // Iceblade Hacker
+	1298499: true, // Warblade of Caer Darrow
+}
+
 // newForeverOnHitDamage is a Forever equip that deals DmgMin to DmgMin + DmgRange with every
 // landed attack in procMask (a weapon's own mask for "attacks with this weapon").
 func newForeverOnHitDamage(itemID int32, name string, spellID int32, school core.SpellSchool, defenseType core.DefenseType,
@@ -161,6 +167,10 @@ func registerForeverOnHitDamage(character *core.Character, name string, spellID 
 		return
 	}
 	flags := core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagSuppressEquipProcs | core.SpellFlagSuppressWeaponProcs | core.SpellFlagItemProcHit
+	// Blizzard's hotfixes of 2026-12-08: Iceblade Hacker's and Warblade of Caer Darrow's equips no
+	// longer go off on non-damaging attacks (Sunder Armor) or twice on Execute. Our Execute is one
+	// hit, so only the no-damage case needs a rule.
+	damagingOnly := foreverDamagingOnlyOnHit[spellID]
 	// A spell whose client row states Suppress Caster Procs gets SpellFlagNoProcs in RegisterSpell
 	// (core/client_spell_attributes.go): Warblade of Caer Darrow's 1298499, none of whose 3,045 lone
 	// crits refreshed the wearer's Vengeance where 36 to 53% of the other crits did (EV-0165), Iceblade
@@ -195,6 +205,9 @@ func registerForeverOnHitDamage(character *core.Character, name string, spellID 
 		ProcMask:          mask,
 		SpellFlagsExclude: core.SpellFlagSuppressEquipProcs,
 		Handler: func(sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
+			if damagingOnly && result.Damage <= 0 {
+				return
+			}
 			spell.Cast(sim, result.Target)
 		},
 	})
