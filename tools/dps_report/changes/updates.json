@@ -9260,7 +9260,7 @@
    "title": "Tuning follow-up: Shadowmeld, Protection Paladin seal, Enhancement build",
    "date": "2026-12-06",
    "baselineData": "defc9b47b9595f19e54ab228ea1b5064b8f3adef",
-   "endData": null,
+   "endData": "9380ad279f228bf04da92f37768e646d8ed3ea76",
    "lines": [
     {
      "title": "Shadowmeld no longer opens Ambush or Ravage; Protection Paladin Balanced on Seal of Fury; Enhancement build and gear re-picked",
@@ -9986,6 +9986,101 @@
      "why": "Brief for the gear pick rework; no sim input"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-hotfixes",
+   "type": "game",
+   "title": "Hotfixes of December 8 and client 71346",
+   "date": "2026-12-09",
+   "baselineData": "9380ad279f228bf04da92f37768e646d8ed3ea76",
+   "endData": null,
+   "lines": [
+    {
+     "title": "Touch of the Grave drains 4% of your maximum health, down from 5%",
+     "kind": "race",
+     "races": [
+      "Undead"
+     ],
+     "parts": [
+      "touch"
+     ],
+     "commits": [
+      "2ceb89b472dcf14d3ae67a37f78e5c7a6e63eb96"
+     ],
+     "note": "Its damage falls by a fifth. Its heal grows by a quarter, which the report doesn't count since it only scores damage."
+    },
+    {
+     "title": "Hunter pets and warlock demons deal 20% less with their auto attacks",
+     "kind": "game",
+     "classes": [
+      "Hunter",
+      "Warlock"
+     ],
+     "commits": [
+      "2ceb89b472dcf14d3ae67a37f78e5c7a6e63eb96"
+     ],
+     "note": "Blizzard fixed a bug that gave pets more auto attack damage than intended. Only the pet's white swings change, not its abilities or spells. The Hawk keeps its damage."
+    },
+    {
+     "title": "Grovekeeper five-piece adds 4 sec to Insect Swarm, and Wildstalker five-piece also cuts Strider Kick's cooldown",
+     "kind": "game",
+     "moves": false,
+     "classes": [
+      "Druid",
+      "Hunter"
+     ],
+     "commits": [
+      "2ceb89b472dcf14d3ae67a37f78e5c7a6e63eb96"
+     ],
+     "note": "No preset wears either five-piece set."
+    },
+    {
+     "title": "Enchant Bracer - Lesser Deflection gives 5 Defense, Lesser Arcanum of Constitution 150 health, and Healthstones heal 25% more",
+     "kind": "game",
+     "moves": false,
+     "commits": [
+      "2ceb89b472dcf14d3ae67a37f78e5c7a6e63eb96",
+      "384d8711023734201a5177413b232d8c40b0a544"
+     ],
+     "note": "No preset uses any of them."
+    },
+    {
+     "title": "Iceblade Hacker and Warblade of Caer Darrow no longer go off on attacks that deal no damage",
+     "kind": "game",
+     "moves": false,
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Paladin",
+      "Shaman",
+      "Hunter"
+     ],
+     "commits": [
+      "384d8711023734201a5177413b232d8c40b0a544"
+     ],
+     "note": "Sunder Armor no longer sets off their frost damage. No preset wears either weapon."
+    },
+    {
+     "title": "Cap of the Scarlet Savant, Leggings of Arcana and Breastplate of Bloodthirst show their Forever stats",
+     "kind": "gear",
+     "moves": false,
+     "commits": [
+      "2ceb89b472dcf14d3ae67a37f78e5c7a6e63eb96",
+      "6168719d7cfaf77fe6b9ac5ce23c682ab10589e8"
+     ],
+     "note": "Seen in game. No preset wears them."
+    }
+   ],
+   "internal": [
+    {
+     "commit": "15437725",
+     "why": "Client 71346 item, enchant and racial tables: no value the sim reads changed"
+    }
+   ],
+   "source": {
+    "label": "WoW: Forever Hotfixes, December 8",
+    "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040/21"
+   }
   }
  ]
 }
