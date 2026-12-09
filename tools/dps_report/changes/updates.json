@@ -9956,6 +9956,34 @@
     {
      "commit": "f45d7cc65",
      "why": "The Enhancement character list only; the report's Enhancement builds wear the report list"
+    },
+    {
+     "commit": "de5ff48e7",
+     "why": "Report data publish; its re-sims carry the lines above"
+    },
+    {
+     "commit": "33e12d2e1",
+     "why": "Code comments only"
+    },
+    {
+     "commit": "e77f3b718",
+     "why": "Fixes a crash on rage potions without a rage bar; no preset uses them"
+    },
+    {
+     "commit": "91bf59051",
+     "why": "Juju Flurry fix; no preset uses Juju Flurry"
+    },
+    {
+     "commit": "554ef2d38",
+     "why": "Spell tooltip cache only"
+    },
+    {
+     "commit": "f68f1d4f9",
+     "why": "Branch merge; its changes are covered by their own commits"
+    },
+    {
+     "commit": "3910c4c9d",
+     "why": "Brief for the gear pick rework; no sim input"
     }
    ]
   }
