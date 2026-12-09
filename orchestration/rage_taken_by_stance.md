@@ -1,5 +1,7 @@
 # Rage from hits taken, by stance
 
+**Superseded 2026-12-09:** the user's logs settled that every damage taken multiplier of ours counts (not the stance only) and that mana users give 0.57 of it, see notes.md and orchestration/spec_assumptions.md ("Settled, not a scenario"). The text below is the 2026-11-25 state.
+
 **Implemented 2026-11-25 in b4cab8498:** the sim's Rage from a hit taken is the formula on the unmitigated hit times the stance's damage taken modifier only (`ForeverDamageTakenRageModsStance`, report assumption `warr_dt_rage_mods`), on every hit that gives Rage, spells and ticks included. The thin points below are To Verify lines in notes.md.
 
 Checked 2026-11-25. Question for whoever takes this: should the raid sim's Rage from damage taken
