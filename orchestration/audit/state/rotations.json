@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "17ba81324a727311ed8638d9625e7f189c7f5c78"
+  "master": "bbf7b67419c152dd806e8ccd0d5cfe833b8bfabc"
  },
  "last_pass_at": "2026-12-08T00:58:51Z",
  "pass": 104,
@@ -8,5 +8,5 @@
  "note": "27934e88d..a557c7f2e: apl_logic_diff 0 APL files; no req rotation changed. Sim: Forever proc fixes (no spell miss floor, item proc strikes, Holy Strength delay), consumable registration. Land Mine added to melee reqs; rogue swing gate on the mine tested (pooled +0.03 at 180s, not a finding). Baseline refreshed.",
  "client_build": "1.60.1.71309",
  "baseline": "baseline_a557c7f_3000it_seed424242.tsv",
- "checked_at": "2026-12-08T18:44:46Z"
+ "checked_at": "2026-12-09T00:44:32Z"
 }

@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "17ba81324a727311ed8638d9625e7f189c7f5c78"
+  "master": "bbf7b67419c152dd806e8ccd0d5cfe833b8bfabc"
  },
  "last_pass_at": "2026-12-08T01:04:36Z",
  "pass": 50,
@@ -8,5 +8,5 @@
  "baseline": "a557c7f2e",
  "note": "Pass 50, master a557c7f2e: quiet; Horde shaman chest (Tunic of The Five Thunders) moves only the shaman, tank 1.322->1.328, raid 1.587->1.592 (2nd in both, ties with the druid); spell miss floor/JoW/Chili/Juju/rage changes reach no healer, 49 other cells identical; heal_builds.json equals the bench, -20261206-1 resolved; bench_a557c7f.tsv; healbench built from ./tools/healbench in build_cli.sh tree --tags=with_db.",
  "client_build": "1.60.1.70938",
- "checked_at": "2026-12-08T18:44:46Z"
+ "checked_at": "2026-12-09T00:44:32Z"
 }
