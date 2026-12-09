@@ -16,11 +16,11 @@ func (warlock *Warlock) getIncinerateConfig(rank int) core.SpellConfig {
 	bonusOnBaseOnly := ok && v == 0
 
 	return core.SpellConfig{
-		SpellCode:     SpellCode_WarlockIncinerate,
-		ActionID:      core.ActionID{SpellID: data.SpellID},
-		SpellSchool:   core.SpellSchoolFire,
-		DefenseType:   core.DefenseTypeMagic,
-		ProcMask:      core.ProcMaskSpellDamage,
+		SpellCode:   SpellCode_WarlockIncinerate,
+		ActionID:    core.ActionID{SpellID: data.SpellID},
+		SpellSchool: core.SpellSchoolFire,
+		DefenseType: core.DefenseTypeMagic,
+		ProcMask:    core.ProcMaskSpellDamage,
 		// EV-0142: binary on the live realms (an E_DUMMY beside the damage), none of 386 landed hits
 		// on resistant mobs partly resisted.
 		Flags:         core.SpellFlagAPL | core.SpellFlagResetAttackSwing | WarlockFlagDestruction | core.BinaryUnderForever(warlock.Env),

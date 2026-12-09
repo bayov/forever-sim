@@ -237,10 +237,11 @@ var grovekeeperEclipseBonuses = map[int32]core.ApplyEffect{
 	4: func(agent core.Agent) {
 		mobTypeBonus(agent.GetCharacter(), "Spell Damage against Demons", proto.MobType_MobTypeDemon, 0, 21)
 	},
-	// Increases the duration of your Insect Swarm spell by 3 sec.
+	// Increases the duration of your Insect Swarm spell by 4 sec. 3 sec until server hotfix push 114860
+	// (build 71346, wago.tools: spell 1301242, SpellEffect 1326279 base 3000 to 4000 ms).
 	5: func(agent core.Agent) {
 		druid := agent.(DruidAgent).GetDruid()
-		druid.InsectSwarmBonusDuration += time.Second * 3
+		druid.InsectSwarmBonusDuration += time.Second * 4
 	},
 }
 

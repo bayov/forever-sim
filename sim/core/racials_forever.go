@@ -556,7 +556,7 @@ func applyEureka(spell *Spell, scope uint8, sign float64) {
 }
 
 // Touch of the Grave: spells and attacks have a 20% chance (30% for Mages, Priests and
-// Warlocks) to drain health from the target, up to 5% of the caster's maximum health, at
+// Warlocks) to drain health from the target, up to 4% of the caster's maximum health, at
 // most once every 15 sec. Client 70425 raised the chances from 5% and 10% and the
 // ProcCategoryRecovery from 1000 to 25000 ms on both procs (1260189 and 1260201); the
 // drain itself (1260198) is unchanged. The development notes of 2026-10-27 (post 8) cut the
@@ -565,7 +565,11 @@ func applyEureka(spell *Spell, scope uint8, sign float64) {
 //
 // The racial's description says "up to" 5%, but the drain's own tooltip says "Steals life from
 // target enemy equal to $1260189s1% of your maximum Health" (client 70170), with 5 base points and
-// no coefficient, so the drain is 5% of maximum health (docs/tank_warrior.md, Racials 2026-11-24).
+// no coefficient, so the drain was 5% of maximum health (docs/tank_warrior.md, Racials 2026-11-24).
+// The server hotfixes of build 71346 (push 114672, wago.tools; Blizzard's hotfixes of 2026-12-08)
+// take SpellEffect 1269533/1269548/1269551 of 1260189/1260198/1260201 from 5 to 4 base points:
+// 4% of maximum health. The same post raised its healing by 25%, which only matters for survival
+// and is not modeled.
 // It is Shadow damage that cannot crit, cannot proc anything and heals the caster for what it
 // deals.
 //
@@ -627,7 +631,7 @@ func (character *Character) registerTouchOfTheGrave() {
 		ThreatMultiplier: 1,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
-			amount := character.MaxHealth() * 0.05
+			amount := character.MaxHealth() * 0.04 // 5% before the 2026-12-08 hotfixes
 			result := spell.CalcAndDealDamage(sim, target, amount, spell.OutcomeMagicHit)
 			if result.Landed() {
 				character.GainHealth(sim, result.Damage, healthMetrics)

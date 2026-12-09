@@ -188,9 +188,20 @@ func (wp *WarlockPet) GetPet() *core.Pet {
 	return &wp.Pet
 }
 
+// ForeverDemonAutoAttackMultiplier: Blizzard's hotfixes of 2026-12-08, "Pet auto attack damage reduced
+// by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase". Server
+// hotfix push 114854 (build 71346, wago.tools) gives Warlock Pet Scaling (416189) a new aura 344 effect
+// (SpellEffect 1377933) of -20, mod auto attack damage percent: the demon's melee swing only, not its
+// spells or abilities.
+const ForeverDemonAutoAttackMultiplier = 0.8
+
 func (wp *WarlockPet) Initialize() {
 	// Here rather than at construction, which doesn't know the ruleset yet.
 	core.ApplyPetConsumeEffects(&wp.Character, wp.Owner.Consumes)
+
+	if wp.Env.IsForever() && wp.AutoAttacks.AutoSwingMelee {
+		wp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverDemonAutoAttackMultiplier
+	}
 }
 
 func (wp *WarlockPet) Reset(_ *core.Simulation) {

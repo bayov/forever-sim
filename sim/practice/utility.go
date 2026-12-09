@@ -37,19 +37,19 @@ const ghostWolfID = 2645
 
 var shamanUtility = []utilitySpell{
 	{id: ghostWolfID, level: 20, flatCost: 100, cast: 3 * time.Second, totem: -1, ghostWolf: true},
-	{id: 8012, level: 32, baseCost: 0.10, harmful: true, maxRange: 30, totem: -1}, // Purge rank 2 is 8012
-	{id: 526, level: 16, baseCost: 0.09, maxRange: 30, totem: -1},                 // Cure Poison
-	{id: 2870, level: 22, baseCost: 0.09, maxRange: 30, totem: -1},                // Cure Disease
-	{id: 546, level: 28, flatCost: 95, maxRange: 30, totem: -1},                   // Water Walking
-	{id: 131, level: 22, flatCost: 50, maxRange: 30, totem: -1},                   // Water Breathing
-	{id: 6196, level: 26, flatCost: 80, cast: 2 * time.Second, totem: -1},         // Far Sight
-	{id: 556, level: 30, flatCost: 150, cast: 10 * time.Second, cd: 15 * time.Minute, totem: -1}, // Astral Recall
-	{id: 2484, level: 6, baseCost: 0.06, cd: 15 * time.Second, totem: shaman.EarthTotem, totemDuration: 45 * time.Second},     // Earthbind
-	{id: 10428, level: 58, flatCost: 140, cd: 30 * time.Second, totem: shaman.EarthTotem, totemDuration: 15 * time.Second},    // Stoneclaw rank 6
+	{id: 8012, level: 32, baseCost: 0.10, harmful: true, maxRange: 30, totem: -1},                                          // Purge rank 2 is 8012
+	{id: 526, level: 16, baseCost: 0.09, maxRange: 30, totem: -1},                                                          // Cure Poison
+	{id: 2870, level: 22, baseCost: 0.09, maxRange: 30, totem: -1},                                                         // Cure Disease
+	{id: 546, level: 28, flatCost: 95, maxRange: 30, totem: -1},                                                            // Water Walking
+	{id: 131, level: 22, flatCost: 50, maxRange: 30, totem: -1},                                                            // Water Breathing
+	{id: 6196, level: 26, flatCost: 80, cast: 2 * time.Second, totem: -1},                                                  // Far Sight
+	{id: 556, level: 30, flatCost: 150, cast: 10 * time.Second, cd: 15 * time.Minute, totem: -1},                           // Astral Recall
+	{id: 2484, level: 6, baseCost: 0.06, cd: 15 * time.Second, totem: shaman.EarthTotem, totemDuration: 45 * time.Second},  // Earthbind
+	{id: 10428, level: 58, flatCost: 140, cd: 30 * time.Second, totem: shaman.EarthTotem, totemDuration: 15 * time.Second}, // Stoneclaw rank 6
 	{id: 10479, level: 54, flatCost: 180, totem: shaman.FireTotem, totemDuration: 2 * time.Minute},                         // Frost Resistance
 	{id: 10538, level: 58, flatCost: 180, totem: shaman.WaterTotem, totemDuration: 2 * time.Minute},                        // Fire Resistance
 	{id: 10601, level: 60, flatCost: 180, totem: shaman.AirTotem, totemDuration: 2 * time.Minute},                          // Nature Resistance
-	{id: 8177, level: 30, baseCost: 0.06, cd: 15 * time.Second, totem: shaman.AirTotem, totemDuration: 45 * time.Second},     // Grounding
+	{id: 8177, level: 30, baseCost: 0.06, cd: 15 * time.Second, totem: shaman.AirTotem, totemDuration: 45 * time.Second},   // Grounding
 	{id: 8166, level: 22, baseCost: 0.10, totem: shaman.WaterTotem, totemDuration: 2 * time.Minute},                        // Poison Cleansing
 	{id: 8170, level: 38, baseCost: 0.10, totem: shaman.WaterTotem, totemDuration: 2 * time.Minute},                        // Disease Cleansing
 	{id: 25908, level: 50, baseCost: 0.08, totem: shaman.AirTotem, totemDuration: 2 * time.Minute},                         // Tranquil Air

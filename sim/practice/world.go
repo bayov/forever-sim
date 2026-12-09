@@ -19,8 +19,8 @@ const (
 	worldTick = 50 * time.Millisecond
 
 	// Every player race's combat reach, and a training dummy's.
-	playerReach = 1.5
-	dummyReach  = 1.5
+	playerReach  = 1.5
+	dummyReach   = 1.5
 	playerHeight = 2.0
 	dummyHeight  = 2.3
 
@@ -33,14 +33,14 @@ const (
 
 type vec2 [2]float64
 
-func (v vec2) add(o vec2) vec2         { return vec2{v[0] + o[0], v[1] + o[1]} }
-func (v vec2) sub(o vec2) vec2         { return vec2{v[0] - o[0], v[1] - o[1]} }
-func (v vec2) scale(f float64) vec2    { return vec2{v[0] * f, v[1] * f} }
-func (v vec2) length() float64         { return math.Hypot(v[0], v[1]) }
-func (v vec2) isZero() bool            { return v[0] == 0 && v[1] == 0 }
-func fromAngle(angle float64) vec2     { return vec2{math.Cos(angle), math.Sin(angle)} }
-func (v vec2) dot(o vec2) float64      { return v[0]*o[0] + v[1]*o[1] }
-func (v vec2) dist(o vec2) float64     { return v.sub(o).length() }
+func (v vec2) add(o vec2) vec2                { return vec2{v[0] + o[0], v[1] + o[1]} }
+func (v vec2) sub(o vec2) vec2                { return vec2{v[0] - o[0], v[1] - o[1]} }
+func (v vec2) scale(f float64) vec2           { return vec2{v[0] * f, v[1] * f} }
+func (v vec2) length() float64                { return math.Hypot(v[0], v[1]) }
+func (v vec2) isZero() bool                   { return v[0] == 0 && v[1] == 0 }
+func fromAngle(angle float64) vec2            { return vec2{math.Cos(angle), math.Sin(angle)} }
+func (v vec2) dot(o vec2) float64             { return v[0]*o[0] + v[1]*o[1] }
+func (v vec2) dist(o vec2) float64            { return v.sub(o).length() }
 func durationSeconds(d time.Duration) float64 { return d.Seconds() }
 
 // body is one unit in the world. Its position and facing are known at time `at`, and it moves

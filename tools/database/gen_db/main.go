@@ -183,7 +183,8 @@ func main() {
 	db.MergeItems(database.ForeverItems)
 	db.MergeItems(database.ForeverSyntheticItems)
 	MergeForeverWowheadItems(db, foreverWowheadDB)
-	db.MergeItems(database.ReadForeverSeenInGame(fmt.Sprintf("%s/forever_seen_in_game.json", inputsDir), db.Items))
+	seenInGame := database.ReadForeverSeenInGame(fmt.Sprintf("%s/forever_seen_in_game.json", inputsDir), db.Items)
+	db.MergeItems(seenInGame)
 	AttachForeverChangesSources(db, foreverChangesLoot)
 	db.AttachForeverChangesSuffixes(foreverChangesSuffixes)
 	db.MergeFactions(database.ForeverFactions)
@@ -197,7 +198,7 @@ func main() {
 	ApplyForeverClassLimitHotfixes(db)
 	AttachWandSchools(db, wagoItems)
 	AttachUniqueCategories(db, wagoItems)
-	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir))
+	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir), seenInGame)
 
 	leftovers := db.Clone()
 	ApplyNonSimmableFilters(leftovers)

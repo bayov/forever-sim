@@ -60,17 +60,17 @@ type run struct {
 	// pullAt is set when a harmful result against an enemy came before 0.
 	pullAt *time.Duration
 
-	gcdStart     time.Duration
-	busyUntil    time.Duration
-	idleGCD      time.Duration
-	outOfRange   time.Duration
-	lastWorldAt  time.Duration
-	damage       float64
-	hits         map[hitKey]*SpellSummary
-	casts        map[hitKey]int32
-	imbueCastAt  time.Duration
-	totemPos     [4]vec2
-	totemPosSet  [4]bool
+	gcdStart    time.Duration
+	busyUntil   time.Duration
+	idleGCD     time.Duration
+	outOfRange  time.Duration
+	lastWorldAt time.Duration
+	damage      float64
+	hits        map[hitKey]*SpellSummary
+	casts       map[hitKey]int32
+	imbueCastAt time.Duration
+	totemPos    [4]vec2
+	totemPosSet [4]bool
 }
 
 type hitKey struct {

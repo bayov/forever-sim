@@ -168,6 +168,10 @@ func (hp *HunterPet) Initialize() {
 // behaviour, where every pet hits like a 2.0 sec pet.
 const ForeverPetHitScalesWithSpeed = true
 
+// ForeverPetAutoAttackMultiplier: Hunter Pet Scaling's -20% to the pet's auto attack damage since the
+// server hotfixes of 2026-12-08 (applyForeverRules).
+const ForeverPetAutoAttackMultiplier = 0.8
+
 // The creature auto attack dps for level 60 in the client's ExpectedStat table (ExpansionID -2).
 const creatureAutoAttackDps60 = 60.4529
 
@@ -240,6 +244,13 @@ func (hp *HunterPet) applyForeverRules() {
 	// speed shortens the swing without shrinking the hit, which is set from the swing above. User
 	// ruling 2026-11-12.
 	hp.FollowsOwnerMeleeSpeed = true
+
+	// Blizzard's hotfixes of 2026-12-08: "Pet auto attack damage reduced by 20%. This is a fix to a bug
+	// that caused pets to unintentionally receive an increase". Server hotfix push 114672 (build 71346,
+	// wago.tools) gives Hunter Pet Scaling (415429) a new aura 344 effect (SpellEffect 1377932) of -20,
+	// mod auto attack damage percent: the white swing only, not the pet's abilities. The hawk scales
+	// from its own row (summon_hawk.go) and its swing is fitted to logs, so it keeps its damage.
+	hp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverPetAutoAttackMultiplier
 
 	// Every pet swings every 2.0 sec, and a passive the beast brings (Faster Attack I to VII, Slower
 	// Attack II and III) moves that to the beast's Classic speed. On the beta its hits stay the size

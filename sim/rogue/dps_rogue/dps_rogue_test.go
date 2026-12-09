@@ -14,8 +14,8 @@ func init() {
 func TestCombatSinisterStrike(t *testing.T) {
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator([]core.CharacterSuiteConfig{
 		{
-			Class:      proto.Class_ClassRogue,
-			Race:       proto.Race_RaceHuman,
+			Class: proto.Class_ClassRogue,
+			Race:  proto.Race_RaceHuman,
 			// Every rogue race, so each Forever racial gets exercised.
 			OtherRaces: []proto.Race{
 				proto.Race_RaceDwarf, proto.Race_RaceGnome, proto.Race_RaceNightElf, proto.Race_RaceOrc,
