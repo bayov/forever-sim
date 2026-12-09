@@ -19,8 +19,18 @@ import (
 // didn't list as in the sim has no simStats, so we work its kind out the same way:
 // Classic's stats below Forever's own IDs, part of them above.
 //
+// An item in forever_seen_in_game.json (seenInGame) has the stats someone saw in game, so it
+// isn't marked even when the last run still listed it as hidden: hidden.py counts a reveal
+// BayovCore saw as revealed too, but an item typed in from foreverchanges.pro's in-game
+// tooltips only reaches it once our client cache has its row.
+//
 // A missing file marks nothing, as on a fresh checkout.
-func MarkHiddenStats(db *WowDatabase, path string) {
+func MarkHiddenStats(db *WowDatabase, path string, seenInGame []*proto.UIItem) {
+	seen := map[int32]bool{}
+	for _, item := range seenInGame {
+		seen[item.Id] = true
+	}
+
 	data, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
 		return
@@ -52,7 +62,7 @@ func MarkHiddenStats(db *WowDatabase, path string) {
 			log.Fatalf("%s: item key %q isn't a number", path, key)
 		}
 		item, ok := db.Items[int32(id)]
-		if !ok {
+		if !ok || seen[int32(id)] {
 			continue
 		}
 		kind, ok := kinds[e.SimStats]

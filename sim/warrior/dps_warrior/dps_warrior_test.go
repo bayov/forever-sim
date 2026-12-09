@@ -15,9 +15,9 @@ func init() {
 func TestP1DPSWarrior(t *testing.T) {
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator([]core.CharacterSuiteConfig{
 		{
-			Class:      proto.Class_ClassWarrior,
-			Phase:      1,
-			Race:       proto.Race_RaceOrc,
+			Class: proto.Class_ClassWarrior,
+			Phase: 1,
+			Race:  proto.Race_RaceOrc,
 			// Every warrior race, so each Forever racial gets exercised.
 			OtherRaces: []proto.Race{
 				proto.Race_RaceHuman, proto.Race_RaceDwarf, proto.Race_RaceGnome, proto.Race_RaceNightElf,

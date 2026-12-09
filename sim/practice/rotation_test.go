@@ -15,8 +15,8 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
-	goproto "google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/encoding/protojson"
+	goproto "google.golang.org/protobuf/proto"
 )
 
 var castLine = regexp.MustCompile(`^\[.*?\] Casting \{(SpellID|ItemID): (\d+)(?:, Tag: (-?\d+))?\}`)

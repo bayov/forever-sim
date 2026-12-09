@@ -39,10 +39,10 @@ func (warlock *Warlock) getBaneOfAgonyBaseConfig(rank int) core.SpellConfig {
 	snapshotBaseDmgNoBonus := 0.0
 
 	return core.SpellConfig{
-		SpellCode:     SpellCode_WarlockBaneOfAgony,
-		ActionID:      core.ActionID{SpellID: data.SpellID},
-		SpellSchool:   core.SpellSchoolShadow,
-		DefenseType:   core.DefenseTypeMagic,
+		SpellCode:   SpellCode_WarlockBaneOfAgony,
+		ActionID:    core.ActionID{SpellID: data.SpellID},
+		SpellSchool: core.SpellSchoolShadow,
+		DefenseType: core.DefenseTypeMagic,
 		// EV-0142: binary on the live realms (its row's aura beside the damage), 0 of 439 ticks partly
 		// resisted against 149 expected, and no Spell Piercing bonus on its ticks.
 		Flags:         core.SpellFlagAPL | core.SpellFlagResetAttackSwing | core.SpellFlagPureDot | WarlockFlagAffliction | core.BinaryUnderForever(warlock.Env),

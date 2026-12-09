@@ -29,7 +29,7 @@ func (druid *Druid) registerInsectSwarmSpell() {
 		level := InsectSwarmLevel[rank]
 		if int32(level) <= druid.Level {
 			// 12 sec in 2 sec ticks. Nature's Splendor makes it 2 sec longer and the
-			// Grovekeeper Eclipse 5 piece 3 sec, and a part of a tick left over does nothing.
+			// Grovekeeper Eclipse 5 piece 4 sec, and a part of a tick left over does nothing.
 			duration := time.Second*12 + druid.InsectSwarmBonusDuration
 			if druid.Talents.NaturesSplendor {
 				duration += time.Second * 2
