@@ -84,7 +84,7 @@ func TestForeverPetTakesNoConsumables(t *testing.T) {
 	}
 }
 
-// Report assumption hunter_pet_speed (user ruling 2026-10-15): under Forever a pet's white hit
+// A pet's hit and its speed (user ruling 2026-10-15, settled by logs 2026-12-09): under Forever a pet's white hit
 // scales with its attack speed as in Classic, so a 1.0 sec pet hits half as hard as a 2.0 sec pet.
 // A 2.0 sec pet's hit is the creature dps for level 60 less the pet's own attack power's share (0.7 of
 // it) over 2 sec, 20% either side (wowsims/forever 71d4f46012). The swing is 2.0 sec sped up by the beast's passive's row: Faster Attack VII 100%,

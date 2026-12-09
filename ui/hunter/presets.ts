@@ -252,7 +252,7 @@ export const DefaultTalents = TalentsLoneWolf;
 // the creature data (the beasts' Faster Attack passives aren't in it) nor in any source we have, so
 // the preset keeps the cat. Slower Attack III (2.7 sec) costs 16.4, 8.7 and 9.4. The
 // numbers below are from before the family abilities. A pet's hit scales with its attack speed, as in
-// Classic (report assumption hunter_pet_speed, user ruling 2026-10-15: the beta's "every pet hits
+// Classic (user ruling 2026-10-15, settled by logs 2026-12-09: the beta's "every pet hits
 // like a 2.0 sec pet" is treated as a bug), so its white damage a second is the same at any speed.
 // Every pet family at 1.0, 1.2, 1.5 and 2.0 sec was simmed on Beast Mastery, Marksmanship and
 // Survival (180 sec, 10000 iterations, 2026-10-15): the cat is still best (the raptor ties it, with
