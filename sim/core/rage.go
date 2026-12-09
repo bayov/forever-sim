@@ -139,12 +139,13 @@ func (unit *Unit) foreverWhiteHitRage(spell *Spell, result *SpellResult) float64
 // "increased damage taken from combat multipliers, in particular from taking critical strikes or
 // crushing blows" and ignore absorbs "as if the Warrior/Druid had no absorb active". The Warrior
 // deep dive (news.blizzard.com/en-us/article/24301514) says "wearing Armor will no longer reduce
-// the Rage you gain". Neither names stances, Shield Wall, talents or blocks. Our own Forever logs
-// (orchestration/rage_taken_by_stance.md: 2,306 melee hits from 157 warriors in 38 logs) give
-// 0.878, 1.109 and 1.017 of this formula in Defensive, Berserker and Battle Stance, about 1 once
-// the stance's 0.9, 1.1 and 1.0 of the damage is taken out, with blocks and armor cutting none.
-// So D is also times the stance's damage taken modifier, and no other of ours (report assumption
-// warr_dt_rage_mods, ForeverDamageTakenRageModsStance).
+// the Rage you gain". Neither names stances, Shield Wall, talents or blocks. The user's Forever logs
+// (build 1.60.1) settle it: D is the hit after every damage taken modifier of ours, before armor and
+// the block (ForeverDamageTakenRageModsAll). Shield Wall's hits read 0.411 of the same mob's rate in
+// Defensive Stance (58 hits, 27 mobs, 21 warriors) against a damage share of 0.401, Death Wish counts
+// (21 hits, 8 warriors), and 289 blocked hits read 1.000. orchestration/rage_taken_by_stance.md had
+// the stances alone: 0.878, 1.109 and 1.017 of the stance-free rule in Defensive, Berserker and
+// Battle Stance on 2,306 melee hits from 157 warriors.
 //
 // That is a melee auto attack's Rage. Every other hit gives twice as much (wowsims/forever, logs of
 // warriors taking hits from Rage-using mobs, Defensive Stance divided out; their
@@ -159,10 +160,14 @@ func (unit *Unit) foreverWhiteHitRage(spell *Spell, result *SpellResult) float64
 //     damage before armor read 2.30 and fell as armor rose). Our modifiers other than the stance's
 //     are divided out of that damage, as D leaves them out.
 //
-// Only the stance is measured on these too: the logs of both were all in Defensive Stance, and
-// the stance's share is in the reading (To Verify, notes.md). Attackers that use mana or energy
-// gave about half of each in their logs (EV-0048, EV-0052); a target has no power type, so the sim
-// gives every attacker the full amount, as theirs does.
+// Their logs were all in Defensive Stance, and the stance's share is in the reading.
+//
+// An attacker that uses mana gives 0.57 of all that, melee and spells alike (the user's Forever
+// logs, build 1.60.1: melee 0.556 on 363 hits, spells 0.573 on 217, ticks 0.569 on 68, 62 of 66
+// same-warrior same-window comparisons below 0.8, flat over mob levels 10 to 60; wowsims/forever
+// saw about half, EV-0048, EV-0052), except its Physical specials, such as Shoot, which read 0.965
+// and give the full amount. A Rage user or an attacker with no power gives the full amount. Energy
+// users were not seen and give the full amount too.
 func ForeverDamageTakenRage(spell *Spell, result *SpellResult, periodic bool) float64 {
 	if !result.Landed() {
 		return 0
@@ -174,9 +179,22 @@ func ForeverDamageTakenRage(spell *Spell, result *SpellResult, periodic bool) fl
 	if periodic || !spell.SpellSchool.Matches(SpellSchoolPhysical) || !spell.ProcMask.Matches(ProcMaskMeleeWhiteHit) {
 		damage *= ForeverSpellDamageTakenRageMultiplier
 	}
+	if spell.Unit.UsesMana && !isForeverPhysicalSpecial(spell, periodic) {
+		damage *= ForeverManaAttackerRageFactor
+	}
 	attackerLevel := spell.Unit.Level
 	// reportSwitches.damageTakenRageFactor is ForeverDamageTakenRageFactor unless DASH_ASSUME warr_dt_rage_k sets it
 	return reportSwitches.damageTakenRageFactor * (1 - foreverDamageTakenRageArmor(attackerLevel)) * damage / foreverRageConversion(attackerLevel)
+}
+
+// ForeverManaAttackerRageFactor is the share of the Rage a hit taken gives when the attacker uses
+// mana (ForeverDamageTakenRage).
+const ForeverManaAttackerRageFactor = 0.57
+
+// isForeverPhysicalSpecial says whether a hit taken is a Physical direct hit other than a melee
+// auto attack: a mob's special, Shoot or Throw.
+func isForeverPhysicalSpecial(spell *Spell, periodic bool) bool {
+	return !periodic && spell.SpellSchool.Matches(SpellSchoolPhysical) && !spell.ProcMask.Matches(ProcMaskMeleeWhiteHit)
 }
 
 // ForeverSpellDamageTakenRageMultiplier is what a hit taken that isn't a Physical melee auto attack
@@ -241,7 +259,7 @@ func foreverRageDamage(spell *Spell, result *SpellResult, periodic bool) float64
 		return result.Damage / result.ResistanceMultiplier
 	}
 	attackTable := spell.Unit.AttackTables[result.Target.UnitIndex][spell.CastType]
-	if !periodic && spell.SpellSchool.Matches(SpellSchoolPhysical) && !spell.ProcMask.Matches(ProcMaskMeleeWhiteHit) {
+	if isForeverPhysicalSpecial(spell, periodic) {
 		// A Physical special: the damage that landed, before absorbs, with our modifiers that
 		// don't count taken out again.
 		targetMultiplier := spell.TargetDamageMultiplier(attackTable, false)
@@ -277,23 +295,21 @@ func foreverRageModifier(spell *Spell, result *SpellResult, attackTable *AttackT
 }
 
 // Which of our damage taken modifiers (stances, Shield Wall, Recklessness, talents) change the
-// Rage a hit gives (report assumption warr_dt_rage_mods).
+// Rage a hit gives. All is the settled rule (ForeverDamageTakenRage); the others stay for tests.
 const (
 	// None: a defensive choice costs no Rage, and Recklessness or Berserker Stance add none (the
 	// rule from 2026-10-23 to 2026-11-25).
 	ForeverDamageTakenRageModsNone = 0
-	// All: the damage after our modifiers, before armor, as master had before 2026-10-16.
+	// All: the damage after our modifiers, before armor and the block (the user's logs, build 1.60.1).
 	ForeverDamageTakenRageModsAll = 1
 	// Increases only: Recklessness and the like add Rage, reductions take none away.
 	ForeverDamageTakenRageModsIncreases = 2
-	// Stance only: Defensive Stance's 0.9 and Berserker Stance's 1.1, measured in our Forever logs
-	// (orchestration/rage_taken_by_stance.md). Shield Wall, Death Wish, Recklessness, talents and
-	// debuffs on us aren't measured and don't count; neither do blocks and armor, which the logs
-	// show cut none of it. Melee hits only were measured; spell hits follow the same rule here.
+	// Stance only: Defensive Stance's 0.9 and Berserker Stance's 1.1 (the rule from 2026-11-25 to
+	// 2026-12-09).
 	ForeverDamageTakenRageModsStance = 3
 )
 
-var ForeverDamageTakenRageMods = ForeverDamageTakenRageModsStance
+var ForeverDamageTakenRageMods = ForeverDamageTakenRageModsAll
 
 func GetRageConversion(attacker_level int32) float64 {
 	if attacker_level == 25 {

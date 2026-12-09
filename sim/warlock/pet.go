@@ -111,10 +111,9 @@ func (warlock *Warlock) registerPets() {
 }
 
 func (warlock *Warlock) makePet(cfg PetConfig, enabledOnStart bool) *WarlockPet {
-	// EV-0081: a demon's melee crit is its own, about 0.7%, plus the warlock's "+X% critical strike"
-	// gear and none of the warlock's other crit; its spell crit is the warlock's (makeStatInheritance),
-	// with none of its own.
-	cfg.Stats[stats.MeleeCrit] = demonMeleeCritPercent*core.CritRatingPerCritChance + warlock.Equipment.Stats()[stats.MeleeCrit]
+	// A demon's melee and spell crit are the warlock's spell crit (makeStatInheritance), with none of
+	// its own.
+	cfg.Stats[stats.MeleeCrit] = 0
 	cfg.Stats[stats.SpellCrit] = 0
 
 	wp := &WarlockPet{
@@ -255,10 +254,6 @@ func (wp *WarlockPet) ExecuteCustomRotation(sim *core.Simulation) {
 	}
 }
 
-// demonMeleeCritPercent is a demon's own melee crit (EV-0081: a level 30 Succubus's 0.70% on 1,718
-// swings at its level; the other demons and other levels are not measured and take the same).
-const demonMeleeCritPercent = 0.7
-
 // makeStatInheritance is the Warlock Pet Scaling aura (client 70338, spell 416189, which names health,
 // attack power, damage done, resistances, armor, hit, crit, haste and mana regen; Blizzard's warlock deep
 // dive of 2026-10-07: "pets now scale from their summoner's stats"). Every base point is 0 in the client,
@@ -274,18 +269,11 @@ const demonMeleeCritPercent = 0.7
 //     of the warlock's, Demon Armor included (7097a63bc9, a level 30 Imp's sheet).
 //   - MP5: a share of the warlock's Intellect, 0.30 for the Imp and 0.10 for the others (f5b2f7ef33, level
 //     30 pet panes; the Felhunter's not read).
-//   - Crit: the warlock's spell crit as the demon's spell crit, none of the demon's own; the melee crit
-//     is the demon's own 0.7% plus the warlock's "+X% critical strike" gear (makePet), none of the
-//     warlock's other crit. wowsims/forever EV-0081 (fc9e608630): in three level 30 Succubus logs its
-//     melee crit 12 of 1,718 swings (0.70%) whether the warlock's sheet melee crit read 0% or 4.58%, and
-//     Lash of Pain crit 13 of 205 (6.3%) beside the warlock's 4.58% spell crit. From 2026-10-16 to
-//     2026-11-25 the demon's melee crit was the warlock's spell crit too, on the user's ruling to model
-//     Blizzard's intent (AidanZMoon on forever-bugs #331: demons "should be getting their master's
-//     spell crit as their own melee AND spell crit chance"), which is not live; the user's ruling of
-//     2026-11-25 replaced it with EV-0081's log. Blizzard's December 1, 2026 hotfix ("succubus and
-//     incubus were not getting the correct spell critical strike chance") gives no number, so the
-//     demon keeps the warlock's spell crit (user ruling 2026-12-03, standards 45; notes.md Need to
-//     Verify).
+//   - Crit: the warlock's spell crit as the demon's melee and spell crit, none of the demon's own. The
+//     user's logs (build 1.60.1): after the 2026-11-24 hotfix a Succubus crit 297 of 2,888 swings
+//     (10.28%, 1.00% before), a Voidwalker 7.82% and a Felhunter 7.60%, beside the same owners' Lash
+//     of Pain at 7.9%. wowsims/forever models it the same (pets.go). Before the hotfix wowsims/forever's
+//     EV-0081 read a level 30 Succubus's own 0.70% (fc9e608630), which the sim used from 2026-11-25.
 //
 // notes.md lists what is still unmeasured.
 func (warlock *Warlock) makeStatInheritance(mp5PerOwnerIntellect float64) core.PetStatInheritance {
@@ -310,6 +298,7 @@ func (warlock *Warlock) makeStatInheritance(mp5PerOwnerIntellect float64) core.P
 			stats.SpellHit:    ownerHitChance * core.SpellHitRatingPerHitChance,
 			stats.MeleeHit:    ownerHitChance * 8 / 17 * core.MeleeHitRatingPerHitChance,
 			stats.SpellCrit:   ownerCritChance * core.SpellCritRatingPerCritChance,
+			stats.MeleeCrit:   ownerCritChance * core.CritRatingPerCritChance,
 		}
 	}
 }

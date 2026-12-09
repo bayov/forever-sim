@@ -1102,6 +1102,10 @@ message Target {
 	// Forever's (0.2% a level above them, from the leveling logs). For a raid boss until Forever's
 	// boss crit is measured (docs/tank_sim.md, Forever's boss crit).
 	bool classic_crit = 15;
+
+	// The mob uses mana. Under Forever its hits on a warrior or bear give 0.57 of the Rage, its
+	// Physical specials excepted (ForeverDamageTakenRage). Off for Rage users and mobs with no power.
+	bool uses_mana = 18;
 }
 
 message Encounter {

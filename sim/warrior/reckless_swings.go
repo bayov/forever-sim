@@ -22,11 +22,12 @@ import (
 //
 // Server hotfix push 114097 (2026-11-17) sets the buff's ProcTypeMask from 4 to 20, melee auto
 // attacks and melee abilities (SpellAuraOptions 249144). Of the abilities only Heroic Strike and Cleave,
-// which take the swing's place, use a charge, once a cast, landed or not, however many targets a
-// Cleave hits, and each charge gives its 5 Rage. wowsims/forever's EV-0138 (2026-11-16, build 70938
+// which take the swing's place, use a charge, once a cast, however many targets a
+// Cleave hits, but only if it lands on at least one (none if it misses every target), and each
+// charge gives its 5 Rage. wowsims/forever's EV-0138 (2026-11-16, build 70938
 // with hotfixes to push 114115, a level 60 Fury warrior): Cleave 19 casts and Heroic Strike 3 at 1
 // a cast, on 1 or 2 targets; Whirlwind (12 casts), Bloodthirst (11) and Hamstring (6) none. A white
-// swing uses one only when it lands (report assumption warr_rs_landed, measured in the same log:
+// swing uses one only when it lands (measured in the same log:
 // 106 of 106 landed swings, 0 of 22 missed), Windfury Totem's swing among them (14 charges).
 func (warrior *Warrior) registerRecklessSwingsCD() {
 	if !warrior.Talents.RecklessSwings {
@@ -51,14 +52,18 @@ func (warrior *Warrior) registerRecklessSwingsCD() {
 			if !spell.ProcMask.Matches(core.ProcMaskMeleeWhiteHit) {
 				return
 			}
+			if !result.Landed() {
+				return
+			}
 			if warrior.isQueuedSwing(spell) {
-				// A Cleave's hits all land at its cast.
+				// A Heroic Strike or Cleave spends one charge a cast if it lands on at least one
+				// target, none if it misses every target (the user's logs from Nov 19, build 1.60.1:
+				// landed Heroic Strike 71 of 71, Cleave 149 of 149, partial Cleave 27 of 27, all
+				// missed 0 of 19). A Cleave's hits all land at its cast.
 				if queuedSpentAt == sim.CurrentTime {
 					return
 				}
 				queuedSpentAt = sim.CurrentTime
-			} else if !result.Landed() {
-				return
 			}
 			warrior.AddRage(sim, 5, rageMetrics)
 			aura.RemoveStack(sim)

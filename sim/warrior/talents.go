@@ -239,8 +239,11 @@ func (warrior *Warrior) applyBloodthrill() {
 // 12% a point for 1 Rage on white hits, whatever the weapon. The 1 October build took away the
 // 2 Rage two-handers got (client 70338: curve 12 to 60, spell 12964 gives 1 Rage, proc type
 // melee auto attack). Server hotfix push 114097 (2026-11-17) sets its ProcTypeMask (SpellAuraOptions
-// 124699) from 4 to 20, melee auto attacks and melee abilities, so under Forever a landed damaging
-// melee ability procs it too.
+// 124699) from 4 to 20, but in play it still procs only on landed white swings, Windfury Totem
+// swings, Heroic Strike and each target a Cleave lands on, all of which carry the white hit mask
+// here. The user's logs from Nov 17 (build 1.60.1): white 0.590 a roll on 15,025, Heroic Strike
+// 0.607 on 968, Bloodthirst 0 of 1,012, Execute 0 of 573, Hamstring 0 of 134, Overpower 0 of 72,
+// Mortal Strike 0 of 71, Slam 0 of 28. wowsims/forever's EV-0148 agrees.
 func (warrior *Warrior) applyUnbridledWrath() {
 	if warrior.Talents.UnbridledWrath == 0 {
 		return
@@ -252,36 +255,6 @@ func (warrior *Warrior) applyUnbridledWrath() {
 	rageMetrics := warrior.NewRageMetrics(core.ActionID{SpellID: 12964})
 	// EV-0174 (the user's own log, levels 42 to 47, Defiance 3): 5 threat a Rage, no stance or Defiance.
 	rageMetrics.UnscaledThreat = true
-	forever := warrior.Env.IsForever()
-
-	// Push 114097's melee abilities: the ones that deal damage (Heroic Strike and Cleave, whose
-	// white mask bit already counted, and the rest), but not Whirlwind, Shield Slam, Revenge or
-	// Shield Bash. The row gives them no exception and no client flag sets them apart (Whirlwind's
-	// attributes match Bloodthirst's); the exceptions are wowsims/forever's logs:
-	//   - EV-0148 (2026-11-17 to 18, build 70938, push 114122; a level 60 Protection warrior with
-	//     Unbridled Wrath 5/5): isolated landed white swings 58.8%, Heroic Strikes 61.7%, totem
-	//     hits 59.3%, each target a Cleave lands on 0.60; Shield Slam 0 of 977, Revenge 0 of 601,
-	//     Thunder Clap 0 of 2,238, Retaliation 0 of 49, Victory Rush 0 of 24, Shield Bash 0 of 44.
-	//   - EV-0138 (2026-11-16, build 70938, push 114115; a level 60 Fury warrior): Heroic Strike 70%,
-	//     Cleave 67%, Windfury Totem hits 59%, Whirlwind 2 of 425 (0.5%).
-	// Thunder Clap is a spell in the sim and procs nothing. Bloodthirst, Mortal Strike, Execute, Slam, Overpower and Hamstring have no count in
-	// either log, so they keep the row's reading and proc it as a white hit does (To Verify, notes.md).
-	procsOnAbility := func(spell *core.Spell, result *core.SpellResult) bool {
-		if !spell.ProcMask.Matches(core.ProcMaskMeleeSpecial) || result.Damage <= 0 {
-			return false
-		}
-		switch {
-		case spell.ActionID.SpellID == 1680, // Whirlwind, both strikes
-			spell.SpellCode == SpellCode_WarriorShieldSlam,
-			spell.SpellCode == SpellCode_WarriorRevenge,
-			spell.ActionID.SpellID == victoryRushID,
-			spell.ActionID.SpellID == retaliationStrikeID,
-			isShieldBash(spell.ActionID.SpellID):
-			return false
-		}
-		return true
-	}
-
 	warrior.RegisterAura(core.Aura{
 		Label:    "Unbridled Wrath",
 		Duration: core.NeverExpires,
@@ -293,7 +266,7 @@ func (warrior *Warrior) applyUnbridledWrath() {
 				return
 			}
 
-			if !spell.ProcMask.Matches(core.ProcMaskMeleeWhiteHit) && !(forever && procsOnAbility(spell, result)) {
+			if !spell.ProcMask.Matches(core.ProcMaskMeleeWhiteHit) {
 				return
 			}
 			if sim.RandomFloat("Unbrided Wrath") < procChance {
@@ -458,13 +431,15 @@ func (warrior *Warrior) makeFlurryConsumptionTrigger(flurryAura *core.Aura) *cor
 			queuedSpentAt = -1
 		},
 		OnSpellHitDealt: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			// Remove a stack: a white swing, landed or not, two within 0.5 sec spending one (report
-			// assumption flurry_batch). Server hotfix push 114097 (2026-11-17) sets the buff's
-			// ProcTypeMask (SpellAuraOptions 126501) from 4 to 20, melee auto attacks and melee
-			// abilities.
+			// Remove a stack: a white swing, landed or not. Under Forever each white swing spends
+			// its own charge, two close together spending two (the user's logs, build 1.60.1: 345 of
+			// 353 pairs within 0.5 sec spent 2, gaps under 0.01 sec 22 of 22, as wowsims/forever
+			// models it). Elsewhere two within 0.5 sec spend one. Server hotfix push 114097
+			// (2026-11-17) sets the buff's ProcTypeMask (SpellAuraOptions 126501) from 4 to 20, melee
+			// auto attacks and melee abilities.
 			//
 			// Under Forever a Heroic Strike or Cleave spends one charge a cast, landed or not, on one
-			// target or two, apart from the white swings' 0.5 sec window: wowsims/forever's EV-0138
+			// target or two: wowsims/forever's EV-0138
 			// (2026-11-16, build 70938 with hotfixes to push 114115, a level 60 Fury warrior in Upper
 			// Blackrock Spire): 36 clean casts with Flurry up each spent 1 (Cleave on 2 targets 22, on
 			// 1 of 2 landed 3, on 1 target 2, Heroic Strike 8 landed and 1 dodged), and a Cleave 26 ms
@@ -492,10 +467,16 @@ func (warrior *Warrior) makeFlurryConsumptionTrigger(flurryAura *core.Aura) *cor
 			if forever && warrior.AutoAttacks.IsWindfuryTotemAttack() {
 				return
 			}
-			if flurryAura.IsActive() && spell.ProcMask.Matches(core.ProcMaskMeleeWhiteHit) && icd.IsReady(sim) {
-				icd.Use(sim)
-				flurryAura.RemoveStack(sim)
+			if !flurryAura.IsActive() || !spell.ProcMask.Matches(core.ProcMaskMeleeWhiteHit) {
+				return
 			}
+			if !forever {
+				if !icd.IsReady(sim) {
+					return
+				}
+				icd.Use(sim)
+			}
+			flurryAura.RemoveStack(sim)
 		},
 	}))
 }

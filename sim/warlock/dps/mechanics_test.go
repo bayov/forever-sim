@@ -186,9 +186,9 @@ func TestWarlockPushbackProtection(t *testing.T) {
 	}
 }
 
-// TestWarlockDemonCrit checks EV-0081: a demon's spell crit is its master's spell crit and nothing of
-// its own, also after the warlock gains crit, and its melee crit is its own 0.7%, none of the
-// warlock's.
+// TestWarlockDemonCrit checks that a demon's melee and spell crit are its master's spell crit and
+// nothing of its own, also after the warlock gains crit (the user's logs after the 2026-11-24
+// hotfix: a Succubus's melee crit 10.28%, beside the same owners' Lash of Pain at 7.9%).
 func TestWarlockDemonCrit(t *testing.T) {
 	for _, summon := range []proto.WarlockOptions_Summon{proto.WarlockOptions_Succubus, proto.WarlockOptions_Imp, proto.WarlockOptions_Felhunter} {
 		sim, lock := newWarlockSim(t, "", &proto.WarlockOptions{Summon: summon})
@@ -196,8 +196,8 @@ func TestWarlockDemonCrit(t *testing.T) {
 			if got, want := lock.ActivePet.GetStat(stats.SpellCrit), lock.GetStat(stats.SpellCrit); got != want {
 				t.Errorf("%s %s: spell crit %.3f, want the warlock's %.3f", summon, when, got, want)
 			}
-			if got, want := lock.ActivePet.GetStat(stats.MeleeCrit), 0.7*core.CritRatingPerCritChance; math.Abs(got-want) > 1e-9 {
-				t.Errorf("%s %s: melee crit %.3f, want its own 0.7%% (%.3f)", summon, when, got, want)
+			if got, want := lock.ActivePet.GetStat(stats.MeleeCrit), lock.GetStat(stats.SpellCrit)/core.SpellCritRatingPerCritChance*core.CritRatingPerCritChance; math.Abs(got-want) > 1e-9 {
+				t.Errorf("%s %s: melee crit %.3f, want the warlock's spell crit (%.3f)", summon, when, got, want)
 			}
 		}
 		if lock.GetStat(stats.SpellCrit) <= 0 {

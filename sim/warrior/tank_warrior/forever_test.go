@@ -89,10 +89,10 @@ func TestForeverShieldWallAndBlock(t *testing.T) {
 	}
 }
 
-// TestForeverShieldWallKeepsRage checks that Shield Wall takes no Rage from the boss's white hit,
-// while Defensive Stance takes 10% (report assumption warr_dt_rage_mods, the stance rule:
-// orchestration/rage_taken_by_stance.md measured the stances only).
-func TestForeverShieldWallKeepsRage(t *testing.T) {
+// TestForeverShieldWallCutsRage checks that the Rage from the boss's white hit counts every damage
+// taken modifier of ours: Defensive Stance takes 10% and Shield Wall its share (the user's Forever
+// logs, build 1.60.1: Shield Wall 0.411 of the same mob's rate against a damage share of 0.401).
+func TestForeverShieldWallCutsRage(t *testing.T) {
 	sim, war := newForeverTankOf(t, P1Talents, true)
 	war.DefensiveStanceAura.Activate(sim)
 	hitRage := func() float64 {
@@ -107,11 +107,16 @@ func TestForeverShieldWallKeepsRage(t *testing.T) {
 		return war.CurrentRage()
 	}
 	formula := 1000 * 2.5 * (1 - 0.40) / core.GetRageConversion(63)
+	stanceOnly := war.PseudoStats.DamageTakenMultiplier
 	if got, want := hitRage(), 0.9*formula; math.Abs(got-want) > 1e-6 {
 		t.Errorf("a 1000 hit in Defensive Stance gave %.3f Rage, want %.3f", got, want)
 	}
 	war.GetAura("Shield Wall").Activate(sim)
-	if got, want := hitRage(), 0.9*formula; math.Abs(got-want) > 1e-6 {
+	share := war.PseudoStats.DamageTakenMultiplier / stanceOnly
+	if share >= 1 {
+		t.Fatalf("Shield Wall leaves %.2f of the damage, want less than 1", share)
+	}
+	if got, want := hitRage(), 0.9*share*formula; math.Abs(got-want) > 1e-6 {
 		t.Errorf("a 1000 hit under Shield Wall gave %.3f Rage, want %.3f", got, want)
 	}
 }

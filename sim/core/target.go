@@ -203,6 +203,7 @@ func NewTarget(options *proto.Target, targetIndex int32) *Target {
 	target.PseudoStats.DamageSpread = options.DamageSpread
 	target.tankSwapEvery = DurationFromSeconds(max(options.TankSwapSeconds, 0))
 	target.PseudoStats.ClassicCrit = options.ClassicCrit
+	target.UsesMana = options.UsesMana
 
 	preset := GetPresetTargetWithID(options.Id)
 	if preset != nil && preset.AI != nil {

@@ -71,6 +71,9 @@ type Unit struct {
 	// The target's race or creature family (Orc, Ogre, Troll, Dinosaur), for the item effects
 	// that only count against some of them, like Blackhand's Breadth's doubled mark on Orcs.
 	MobFamily proto.MobFamily
+	// UsesMana: the unit has a mana bar, so under Forever its hits on a Rage user give less Rage
+	// (ForeverManaAttackerRageFactor). Set for a mob from its target config.
+	UsesMana bool
 
 	// CritChanceAgainst holds our extra chance to crit each unit, by its UnitIndex, from a mark
 	// we put on it (Blackhand's Breadth). It counts for our melee, ranged and spell hits. It

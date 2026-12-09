@@ -165,17 +165,19 @@ func TestForeverWarriorNormalizedRageLevels(t *testing.T) {
 // TestForeverWarriorDamageTakenRage checks Forever's Rage from taking damage (standards 21). A
 // boss's white melee hit gives 2.5 × (1 − A) × damage / the Rage conversion at the attacker's
 // level, with A the armor assumed for a level 63 attacker (40%), so 6.2 Rage for 1000 damage
-// (wowsims/forever ee2d69b16a, 73b317c7cf, de550b7df9). The damage is the attacker's, times our
-// stance's damage taken modifier and nothing else of ours: Defensive Stance gives 0.9 of Battle
-// Stance's Rage and Berserker Stance 1.1, as our Forever logs show
-// (orchestration/rage_taken_by_stance.md: 0.878, 1.109 and 1.017 of the formula). Shield Wall, a
-// block and an absorb take no Rage away (report assumption warr_dt_rage_mods, the stance rule). A
-// crushing blow counts at 1.5, and Berserker Rage doubles it.
+// (wowsims/forever ee2d69b16a, 73b317c7cf, de550b7df9). The damage is the attacker's, times every
+// damage taken modifier of ours, before armor and the block, as the user's Forever logs show
+// (build 1.60.1: Shield Wall 0.411 of the same mob's rate against a damage share of 0.401, blocked
+// hits 1.000): Defensive Stance gives 0.9 of Battle Stance's Rage, Berserker Stance 1.1, Shield
+// Wall its share. A block and an absorb take no Rage away. A crushing blow counts at 1.5, and
+// Berserker Rage doubles it.
+//
+// An attacker that uses mana gives 0.57 of it, but the full amount for a Physical special (the
+// user's Forever logs, build 1.60.1).
 //
 // Every other hit gives twice that (wowsims/forever EV-0052, EV-0118): a Fire hit and every tick,
 // Physical ones too, on the same damage, and a Physical special (a melee ability of the raid damage
-// model) on the damage that landed, after armor, the stance and the block, before absorbs, with our
-// modifiers other than the stance's (Shield Wall) taken out again.
+// model) on the damage that landed, after armor, our modifiers and the block, before absorbs.
 func TestForeverWarriorDamageTakenRage(t *testing.T) {
 	perPoint := 2.5 * (1 - 0.40) / core.GetRageConversion(63)
 	const (
@@ -204,8 +206,8 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		{"a hit in Battle Stance", white, battle, core.OutcomeHit, 600, 1, false, false, 1000 * perPoint},
 		{"a hit in Defensive Stance", white, defensive, core.OutcomeHit, 540, 1, false, false, 0.9 * 1000 * perPoint},
 		{"a hit in Berserker Stance", white, berserker, core.OutcomeHit, 660, 1, false, false, 1.1 * 1000 * perPoint},
-		{"a hit under Shield Wall", white, battle, core.OutcomeHit, 240, 0.4, false, false, 1000 * perPoint},
-		{"a hit under Shield Wall in Defensive Stance", white, defensive, core.OutcomeHit, 216, 0.4, false, false, 0.9 * 1000 * perPoint},
+		{"a hit under Shield Wall", white, battle, core.OutcomeHit, 240, 0.4, false, false, 0.4 * 1000 * perPoint},
+		{"a hit under Shield Wall in Defensive Stance", white, defensive, core.OutcomeHit, 216, 0.4, false, false, 0.4 * 0.9 * 1000 * perPoint},
 		{"a hit fully absorbed", white, battle, core.OutcomeHit, 600, 1, true, false, 1000 * perPoint},
 		{"a blocked hit", white, battle, core.OutcomeBlock, 300, 1, false, false, 1000 * perPoint},
 		{"a blocked hit in Defensive Stance", white, defensive, core.OutcomeBlock, 240, 1, false, false, 0.9 * 1000 * perPoint},
@@ -214,12 +216,12 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		{"a hit under Berserker Rage", white, battle, core.OutcomeHit, 600, 1, false, true, 2 * 1000 * perPoint},
 		{"a Fire hit in Battle Stance", fire, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint},
 		{"a Fire hit in Berserker Stance", fire, berserker, core.OutcomeHit, 1100, 1, false, false, 2 * 1.1 * 1000 * perPoint},
-		{"a Fire hit under Shield Wall in Defensive Stance", fire, defensive, core.OutcomeHit, 360, 0.4, false, false, 2 * 0.9 * 1000 * perPoint},
+		{"a Fire hit under Shield Wall in Defensive Stance", fire, defensive, core.OutcomeHit, 360, 0.4, false, false, 2 * 0.4 * 0.9 * 1000 * perPoint},
 		{"a Fire tick", fireTick, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint},
 		{"a Physical tick in Defensive Stance", physicalTick, defensive, core.OutcomeHit, 900, 1, false, false, 2 * 0.9 * 1000 * perPoint},
 		{"a special in Battle Stance", special, battle, core.OutcomeHit, 600, 1, false, false, 2 * 600 * perPoint},
 		{"a special in Defensive Stance", special, defensive, core.OutcomeHit, 540, 1, false, false, 2 * 540 * perPoint},
-		{"a special under Shield Wall in Defensive Stance", special, defensive, core.OutcomeHit, 216, 0.4, false, false, 2 * 540 * perPoint},
+		{"a special under Shield Wall in Defensive Stance", special, defensive, core.OutcomeHit, 216, 0.4, false, false, 2 * 216 * perPoint},
 		{"a special partly blocked", special, battle, core.OutcomeBlock, 400, 1, false, false, 2 * 400 * perPoint},
 		{"a special blocked in full", special, battle, core.OutcomeBlock, 0, 1, false, false, 0},
 		{"a special fully absorbed", special, battle, core.OutcomeHit, 600, 1, true, false, 2 * 600 * perPoint},
@@ -231,40 +233,47 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 1000, Who: proto.RaidDamageEvent_BossTarget, FirstAt: 1000, Ticks: 3, TickSeconds: 1},
 		{School: proto.SpellSchool_SpellSchoolPhysical, MinDamage: 1000, Who: proto.RaidDamageEvent_BossTarget, FirstAt: 1000, Ticks: 3, TickSeconds: 1},
 	}
-	for _, c := range cases {
-		sim, war := newForeverWarriorRaidDamage(t, "", 991014, 991015, 1, raidDamage)
-		boss := war.CurrentTarget
-		eventSpell := func(i int) *core.Spell {
-			return boss.GetSpell(core.ActionID{OtherID: proto.OtherAction_OtherActionDamageTaken, Tag: int32(i + 1)})
-		}
-		attack := map[int]*core.Spell{
-			white: boss.AutoAttacks.MHAuto(), fire: eventSpell(0), special: eventSpell(1),
-			fireTick: eventSpell(2), physicalTick: eventSpell(3),
-		}[c.kind]
-		if attack == nil {
-			t.Fatalf("%s: no spell", c.name)
-		}
-		[]*core.Aura{war.BattleStanceAura, war.DefensiveStanceAura, war.BerserkerStanceAura}[c.stance].Activate(sim)
-		if c.berserker {
-			war.BerserkerRageAura.Activate(sim)
-		}
-		war.SpendRage(sim, war.CurrentRage(), war.RageRefundMetrics)
-		war.PseudoStats.DamageTakenMultiplier *= c.takenMulti
-		result := attack.NewResult(&war.Unit)
-		result.Outcome = c.outcome
-		result.AttackerDamage = 1000
-		result.PreAbsorbDamage = c.landed
-		result.Damage = c.landed
-		if c.absorbed {
-			result.Damage = 0
-		}
-		if c.kind == fireTick || c.kind == physicalTick {
-			attack.DealPeriodicDamage(sim, result)
-		} else {
-			attack.DealDamage(sim, result)
-		}
-		if got := war.CurrentRage(); math.Abs(got-c.want) > 1e-6 {
-			t.Errorf("%s gave %.3f Rage, want %.3f", c.name, got, c.want)
+	for _, mana := range []bool{false, true} {
+		for _, c := range cases {
+			sim, war := newForeverWarriorRaidDamage(t, "", 991014, 991015, 1, raidDamage)
+			boss := war.CurrentTarget
+			boss.UsesMana = mana
+			if mana && c.kind != special {
+				c.want *= core.ForeverManaAttackerRageFactor
+				c.name += " from a mana user"
+			}
+			eventSpell := func(i int) *core.Spell {
+				return boss.GetSpell(core.ActionID{OtherID: proto.OtherAction_OtherActionDamageTaken, Tag: int32(i + 1)})
+			}
+			attack := map[int]*core.Spell{
+				white: boss.AutoAttacks.MHAuto(), fire: eventSpell(0), special: eventSpell(1),
+				fireTick: eventSpell(2), physicalTick: eventSpell(3),
+			}[c.kind]
+			if attack == nil {
+				t.Fatalf("%s: no spell", c.name)
+			}
+			[]*core.Aura{war.BattleStanceAura, war.DefensiveStanceAura, war.BerserkerStanceAura}[c.stance].Activate(sim)
+			if c.berserker {
+				war.BerserkerRageAura.Activate(sim)
+			}
+			war.SpendRage(sim, war.CurrentRage(), war.RageRefundMetrics)
+			war.PseudoStats.DamageTakenMultiplier *= c.takenMulti
+			result := attack.NewResult(&war.Unit)
+			result.Outcome = c.outcome
+			result.AttackerDamage = 1000
+			result.PreAbsorbDamage = c.landed
+			result.Damage = c.landed
+			if c.absorbed {
+				result.Damage = 0
+			}
+			if c.kind == fireTick || c.kind == physicalTick {
+				attack.DealPeriodicDamage(sim, result)
+			} else {
+				attack.DealDamage(sim, result)
+			}
+			if got := war.CurrentRage(); math.Abs(got-c.want) > 1e-6 {
+				t.Errorf("%s gave %.3f Rage, want %.3f", c.name, got, c.want)
+			}
 		}
 	}
 }
@@ -817,12 +826,11 @@ func abilityRage(sim *core.Simulation, war *warrior.Warrior, spell *core.Spell, 
 	return total / float64(n)
 }
 
-// TestForeverUnbridledWrathOnAbilities checks server hotfix push 114097 (SpellAuraOptions 124699,
-// ProcTypeMask 4 to 20): under Forever a landed damaging melee ability procs Unbridled Wrath's 1 Rage
-// at its 12% a rank, as a white hit does, an ability that deals no damage doesn't, and neither do
-// the abilities wowsims/forever's logs show none on: Whirlwind (EV-0138, 2026-11-16: 2 of 425) and
-// Shield Slam and Revenge (EV-0148, 2026-11-17 to 18: 0 of 977 and 0 of 601, where Heroic Strike
-// read 61.7%).
+// TestForeverUnbridledWrathOnAbilities checks that under Forever Unbridled Wrath's 1 Rage at its 12%
+// a rank procs on Heroic Strike (a queued swing, as a white hit) and on no other ability, whatever
+// push 114097's mask 20 says. The user's logs from Nov 17 (build 1.60.1): Heroic Strike 0.607 a roll
+// on 968, Bloodthirst 0 of 1,012, Execute 0 of 573, Hamstring 0 of 134, Overpower 0 of 72, Mortal
+// Strike 0 of 71, Slam 0 of 28, and wowsims/forever's EV-0148 Shield Slam 0 of 977 and Revenge 0 of 601.
 func TestForeverUnbridledWrathOnAbilities(t *testing.T) {
 	sim, war := newForeverWarriorArmed(t, P1Talents, 991014, 991015)
 	if war.Talents.UnbridledWrath == 0 || war.Bloodthirst == nil {
@@ -837,8 +845,7 @@ func TestForeverUnbridledWrathOnAbilities(t *testing.T) {
 		want   float64
 	}
 	cases := []abilityCase{
-		{"Bloodthirst", war.Bloodthirst.Spell, 500, chance},
-		{"a Bloodthirst that deals nothing", war.Bloodthirst.Spell, 0, 0},
+		{"Bloodthirst", war.Bloodthirst.Spell, 500, 0},
 		{"Heroic Strike", war.HeroicStrike.Spell, 500, chance},
 		{"Whirlwind", war.Whirlwind.Spell, 500, 0},
 		{"Whirlwind's off-hand strike", whirlwindOH, 500, 0},
@@ -846,6 +853,14 @@ func TestForeverUnbridledWrathOnAbilities(t *testing.T) {
 	}
 	if war.ShieldSlam != nil {
 		cases = append(cases, abilityCase{"Shield Slam", war.ShieldSlam.Spell, 500, 0})
+	}
+	for _, a := range []struct {
+		name  string
+		spell *warrior.WarriorSpell
+	}{{"Execute", war.Execute}, {"Hamstring", war.Hamstring}, {"Overpower", war.Overpower}, {"Mortal Strike", war.MortalStrike}, {"Slam", war.Slam}} {
+		if a.spell != nil {
+			cases = append(cases, abilityCase{a.name, a.spell.Spell, 500, 0})
+		}
 	}
 	for _, c := range cases {
 		if got := abilityRage(sim, war, c.spell, c.damage, 4000); math.Abs(got-c.want) > 0.03 {
@@ -856,7 +871,7 @@ func TestForeverUnbridledWrathOnAbilities(t *testing.T) {
 
 // TestForeverRecklessSwingsCleaveOnce checks that a Cleave uses one Reckless Swings charge for its
 // 5 Rage however many targets it hits (wowsims/forever's EV-0138 log, after push 114097's mask 20),
-// and the next Cleave another.
+// and the next Cleave another, but none when it misses every target.
 func TestForeverRecklessSwingsCleaveOnce(t *testing.T) {
 	sim, war := newForeverWarriorTargets(t, "-0000000001", 991014, 991015, 2) // Reckless Swings alone
 	if war.RecklessSwingsAura == nil {
@@ -884,12 +899,36 @@ func TestForeverRecklessSwingsCleaveOnce(t *testing.T) {
 			t.Errorf("Cleave %d on 2 targets gave %.1f Rage, want 5", i+1, got)
 		}
 	}
+	// A Cleave that misses every target uses none (the user's logs from Nov 19: 0 of 19), one that
+	// lands on one of two uses one (27 of 27).
+	for i, c := range []struct {
+		outcomes   []core.HitOutcome
+		wantStacks int32
+	}{
+		{[]core.HitOutcome{core.OutcomeDodge, core.OutcomeMiss}, 2},
+		{[]core.HitOutcome{core.OutcomeParry, core.OutcomeHit}, 1},
+	} {
+		for sim.CurrentTime < time.Duration(i+3)*time.Second && !sim.Step() {
+		}
+		for j, target := range sim.Encounter.ActiveTargetUnits {
+			result := cleave.NewResult(target)
+			result.Outcome = c.outcomes[j]
+			if c.outcomes[j].Matches(core.OutcomeLanded) {
+				result.Damage = 500
+				result.PreOutcomeDamage = 500
+			}
+			cleave.DealDamage(sim, result)
+		}
+		if got := war.RecklessSwingsAura.GetStacks(); got != c.wantStacks {
+			t.Errorf("Cleave %v left %d charges, want %d", c.outcomes, got, c.wantStacks)
+		}
+	}
 }
 
 // TestForeverFlurrySpentByHeroicStrikeAndCleave checks wowsims/forever's EV-0138 log (2026-11-16,
 // build 70938 with hotfixes to push 114115): under Forever a Heroic Strike or Cleave spends one
-// Flurry charge a cast, landed or not, on one target or two, apart from the white swings' 0.5 sec
-// window, and a crit then sets Flurry to 3. Bloodthirst spends none.
+// Flurry charge a cast, landed or not, on one target or two, and a crit then sets Flurry to 3.
+// Bloodthirst spends none, and each white swing spends its own.
 func TestForeverFlurrySpentByHeroicStrikeAndCleave(t *testing.T) {
 	sim, war := newForeverWarriorTargets(t, P1Talents, 991014, 991015, 2)
 	flurry := war.GetAura("Flurry Proc (12972)")
@@ -944,12 +983,21 @@ func TestForeverFlurrySpentByHeroicStrikeAndCleave(t *testing.T) {
 	if got := flurry.GetStacks(); got != 3 {
 		t.Errorf("Bloodthirst left Flurry at %d charges, want 3", got)
 	}
+	// Two white swings at once spend a charge each (the user's logs, build 1.60.1: 345 of 353 pairs
+	// within 0.5 sec spent 2).
+	step()
+	hit(war.AutoAttacks.MHAuto(), targets[0], core.OutcomeHit)
+	hit(war.AutoAttacks.MHAuto(), targets[0], core.OutcomeHit)
+	if got := flurry.GetStacks(); got != 1 {
+		t.Errorf("two white swings at once left Flurry at %d charges, want 1", got)
+	}
 }
 
-// TestForeverRecklessSwingsHeroicStrikeAvoided checks wowsims/forever's EV-0138 log (2026-11-16,
-// build 70938 with hotfixes to push 114115): a Heroic Strike uses a Reckless Swings charge and gives
-// its 5 Rage whether it lands or not, while a white swing uses one only when it lands (106 of 106
-// landed, 0 of 22 missed), and Bloodthirst, Whirlwind and Hamstring use none.
+// TestForeverRecklessSwingsHeroicStrikeAvoided checks that a Heroic Strike uses a Reckless Swings
+// charge and gives its 5 Rage only when it lands, as a white swing does (the user's logs from Nov 19,
+// build 1.60.1: landed Heroic Strike 71 of 71, a queued swing that missed every target 0 of 19;
+// wowsims/forever's EV-0138: landed white swings 106 of 106, missed 0 of 22), and Bloodthirst,
+// Whirlwind and Hamstring use none.
 func TestForeverRecklessSwingsHeroicStrikeAvoided(t *testing.T) {
 	sim, war := newForeverWarriorArmed(t, "30313013-250530055121100031", 991014, 991015) // P1Talents with Reckless Swings
 	if war.RecklessSwingsAura == nil {
@@ -961,7 +1009,8 @@ func TestForeverRecklessSwingsHeroicStrikeAvoided(t *testing.T) {
 		outcome core.HitOutcome
 		want    int32
 	}{
-		{"a dodged Heroic Strike", war.HeroicStrike.Spell, core.OutcomeDodge, 3},
+		{"a dodged Heroic Strike", war.HeroicStrike.Spell, core.OutcomeDodge, 4},
+		{"a landed Heroic Strike", war.HeroicStrike.Spell, core.OutcomeHit, 3},
 		{"a missed white swing", war.AutoAttacks.MHAuto(), core.OutcomeMiss, 4},
 		{"a landed white swing", war.AutoAttacks.MHAuto(), core.OutcomeHit, 3},
 		{"Bloodthirst", war.Bloodthirst.Spell, core.OutcomeHit, 4},
