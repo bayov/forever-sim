@@ -15,7 +15,8 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   (Warrior table) and the elixir rule moved it. On 12-01, every row flipped: Fury -3.6 (Ironfoe's extra
   attacks), Fury 2H +4.3 (Destiny, fixed since), Arms -8.1 (about 6 of it Bloodrage off the GCD),
   Dragonkin -2.3. The 2026-11-22 Fury Heroic Strike gap was raid damage, Unbridled Wrath on abilities
-  and Flurry batching.
+  and Flurry batching. Those two rows, the demon's melee crit and Rage from hits taken closed on
+  2026-12-09 (9380ad279, Settled), so the warrior and warlock gaps above want a rerun.
 - **Hunter:** Survival -47.2 (wolf -47.7, Tallstrider -48.0), -10.8 against a Giant: Improved Tracking
   36.4, Lacerate 25.7, Quick Strikes about 12, Raptor Strike rank 8 5.2, the +246 second charge about 3
   and Blood Fury's weapon damage 1.7 for ours, the totem's strike 25.7 for theirs; about 11 for theirs is
@@ -112,13 +113,10 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
-| Flurry charges | Two white swings within 500 ms spend one | Every white swing, and a missed Heroic Strike or Cleave | Assumption `flurry_batch`. Fury 11.7 (2026-12-01), Fury 2H 1.0. Their shaman Flurry (b30e3fb1d5, two logs) keeps 0.5 s for Windfury Weapon strikes. Push 114097 (2026-11-17) gave Flurry (SpellAuraOptions 126501) proc type 20, melee abilities too; both sims spend it on Heroic Strike and Cleave only of the abilities (their EV-0138). Windfury Totem's attack spends none in either since 2026-11-22 (Settled) |
-| Unbridled Wrath on abilities | Every landed damaging melee ability but Whirlwind, since push 114097 (`applyUnbridledWrath`, `sim/warrior/talents.go:~213-262`, 2026-11-17; SpellAuraOptions 124699, proc type 4 to 20) | White swings, the totem's strike, Heroic Strike and Cleave only (their 91c37d72cf, 2026-11-18, EV-0148: Shield Slam 0 of 977, Revenge 0 of 601, Thunder Clap 0 of 2238, Whirlwind 2 of 425; no Bloodthirst or Arms ability log) | Open. For ours (2026-12-01): Fury 8.7, Fury 2H 7.1, Arms 4.1, Dragonkin 4.4 |
 | Suppress Caster Procs hits and talent procs (Warblade of Caer Darrow's 1298499, Iceblade Hacker's 1298414) | Since 4ded70d27 (2026-12-01) a hit flagged `SpellFlagNoProcs` reaches none of the caster's raw `OnSpellHitDealt` or `OnPeriodicDamageDealt` listeners (`sim/core/aura.go`), so neither Weaponmaster nor Unbridled Wrath triggers off it (before, the flag stopped ProcTriggers only). Since b35c343b5 (user ruling 2026-12-01) the flag comes from the client rows' Suppress Caster Procs bit (Attributes[3] 0x10000) on every spell we model | The same rule, read from the client row (`resolve_spell.go:361`); EV-0165 (Warblade's crits never refresh Vengeance, 0 of 3,045) | Settled for Unbridled Wrath, supported for Weaponmaster. 4ded70d27 is 67.4 of Arms' report request (1,010.4 to 943.1; Dragonkin 65.0) and the elixir rule 6.8 more (8.0): the 7.3% Arms drop between b23e0fa55 and 4f9d0c887, no other commit moved it. 12-01 flip: Weaponmaster 57.9, Unbridled Wrath 7.3. Log check (2026-12-03, the user's logs of 2026-11-13 to 11-30, four warriors wearing Warblade or Iceblade): Unbridled Wrath (12964) energized after 0 of 1,013 lone weapon hits (no other melee of the wearer within 50 ms), against 1,380 of 2,301 lone white swings (60%). Weaponmaster's extra attack (SPELL_EXTRA_ATTACKS 1257049, the mapping not confirmed) after 0 of 573 lone weapon hits, against about 13.5% after swings: a small sample |
 | A queued Heroic Strike and the totem's extra attack | The extra attack takes the queued Heroic Strike (`sim/core/attack.go:~397`, replaceSwing) | Not | Engine. Nets about 0 on Fury and Arms, moves DPS between rows (2026-11-22); Heroic Strike hits 1.4% bigger in ours (2026-12-01) |
 | Anger Management | 1 rage every 3 s (tooltip) | 1.5 every 5 s (aura amount) | Open: a log of its rage ticks. Noise (2026-12-01); Arms 1.6 (2026-11-22) |
 | Ironfoe's extra attacks | 9.3 a fight | 11.8 at the same chance (100 ms ICD, EV-0119) | Not traced. About 5 for theirs on Fury (2026-12-01) |
-| Rage from hits taken: our damage taken modifiers | The stance's only: the attacker's hit times Defensive 0.9, Berserker 1.1, Battle 1; Shield Wall, Recklessness, Death Wish, talents and debuffs on us don't count, on a special's landed damage either (they're divided back out) (`ForeverDamageTakenRageModsStance`, `sim/core/rage.go`; since 2026-11-25, our logs: 0.878, 1.109 and 1.017 of the formula over 2,306 melee hits, `orchestration/rage_taken_by_stance.md`) | All of them: `PreArmorDamage` carries every damage taken multiplier, and a special's `PostOutcomeDamage` too (`sim/core/rage.go:105-131`) | Evidence: only the stance is measured, so ours stays stance-only. Same in Battle, Defensive and Berserker Stance with no other modifier up; differs under Shield Wall, Recklessness, Death Wish and debuffs on us |
 | Rage from hits taken: the kind of hit | Twice a melee swing's for a non-Physical hit and any tick on the same damage, and for any other Physical direct hit on the landed damage before absorbs (`ForeverSpellDamageTakenRageMultiplier`, since 2026-11-25) | The same (`SpellDamageTakenRageMultiplier`, EV-0052, EV-0118) | Matched 2026-11-25. Raid hits (theirs has none): Fury +5.0, Fury 2H +5.1, Arms +2.9 at 3,000 iterations |
 | Rage from a melee swing blocked in full | Its full Rage: a block cuts none (our logs: 373 blocked hits, all partial) | None (`BlockedInFull`, `sim/core/rage.go:113`), from a review fix, no log | Open, needs a log of full blocks. Tanks only |
 | Rage from hits taken: the armor assumed by the attacker's level | 20% to 42, 30% at 44, 36% at 46, 38% at 50, 40% at 63 (`foreverDamageTakenRageArmorRows`) | 21.8% to 38, 23.9% at 42, 31% at 44, 36% at 46, 37.7% at 47, 38% at 50 to 59, 40% at 63 (EV-0048, EV-0034, EV-0035, EV-0050) | Open: theirs has more log rows. At a level 60 attacker ours 39.5%, theirs 38.5% (1.6% less Rage in ours); equal at 63, the raid boss |
@@ -228,11 +226,10 @@ checkout is read-only to us).
 | Difference | Ours | Theirs | DPS |
 |---|---|---|---|
 | Lacerate | Registered and cast by Survival | Never registered (`spell_data_auto_gen.go:363`) | Survival 25.7 for ours (2026-12-03, 8.7 casts) |
-| The demon's melee crit | EV-0081: the demon's own 0.7% plus the warlock's "+X% crit" gear (22d2cf952, the user's 2026-11-25 ruling adopting their log) | The warlock's spell crit, a change their own EV-0081 says is not live (`sim/warlock/pets.go:164-167`, TODO) | Pet, for theirs (2026-12-01): Demonology 6.8, Destruction 5.6, Affliction Shadow Bolt about 5.4 |
 | Grove Subjugator's Blade's Spirit (287034) | -10 Spirit: our client cache's statShares [6, -6666] (`assets/db_inputs/forever_client_cache.json`) and the in-game tooltip (`forever_seen_in_game.json`, 2026-11-24) | No Spirit (their db.json, as Wowhead's record) | About 1 for theirs on the Balance and Destruction builds that wield it; `align.py` closes it with Spirit -10 (2026-12-03) |
 
-Unbridled Wrath on Whirlwind left this table on 2026-11-22: theirs no longer procs it (91c37d72cf),
-and the difference is now ours procing it on every other ability (Warrior table).
+Unbridled Wrath on Whirlwind left this table on 2026-11-22: theirs no longer procs it (91c37d72cf).
+The demon's melee crit left it on 2026-12-09: our logs show theirs is live since 2026-11-24 (Settled).
 
 ## Settled: both sims agree
 
@@ -391,6 +388,25 @@ A gap on one of these is a regression.
 - Reckless Swings: of the abilities only Heroic Strike and Cleave spend a charge, once a cast however
   many targets Cleave hits (push 114097, 249144). Ours since 2026-11-17 (their EV-0138; the push's CooldownSetLinkedSpell rows 23196 and 23197 only put Reckless Swings in the warrior's
   Cooldown Manager, UI with nothing to sim).
+  Since 2026-12-09 (9380ad279) ours spends one only when the cast lands on at least one target: our
+  logs from 2026-11-19 show 0 of 19 clean full misses spending one. Their code spends once a cast and
+  their EV-0138 has no missed Heroic Strike or Cleave, so a gap on a full miss isn't a regression.
+- Flurry: a warrior's white swings each spend a charge, with no 500 ms window. The shaman's Flurry
+  keeps it (16257). Ours since 2026-12-09 (9380ad279; our logs: 345 of 353 warrior swing pairs inside
+  500 ms spent two). Before, ours batched the warrior too: Fury 11.7, Fury 2H 1.0 (2026-12-01).
+- Unbridled Wrath rolls on white swings, the totem's strike, Heroic Strike and each target Cleave
+  lands on, nothing else. Ours since 2026-12-09 (9380ad279; our logs: Bloodthirst 0 of 1,698, Execute
+  0 of 939, their EV-0148). Before, ours procced it on every landed ability: Fury 8.7, Fury 2H 7.1, Arms
+  4.1, Dragonkin 4.4 for ours (2026-12-01).
+- Rage from hits taken counts every damage taken multiplier on us (Shield Wall, Death Wish,
+  Recklessness, stance), not armor or block. Ours since 2026-12-09 (9380ad279, the All mode; our logs:
+  Shield Wall 0.411 of the same mob's rate on 58 hits, blocks 1.000 on 289). Neither sim gives a mana
+  user's hits the 0.57 our logs show: ours does since 9380ad279 (`Target.uses_mana`), theirs doesn't,
+  but no report boss uses mana.
+- The demon's melee crit is the warlock's spell crit. Ours since 2026-12-09 (9380ad279; our logs:
+  about 1% before the 2026-11-24 hotfix, Succubus 10.3% of 2,888 after). Their `sim/warlock/pets.go`
+  TODO calling it not live is stale. Before, ours used 0.7% plus gear: Demonology 6.8, Destruction
+  5.6, Affliction Shadow Bolt about 5.4 for theirs (2026-12-01).
 - The hunter pet's white swing takes none of the hunter's crit; its abilities take it. Ours since
   2026-11-17 (their 7e0e0c2e46, EV-0134).
 - Predator's Edge counts twice, compounded, on Raptor Strike (x2.69 at 5/5), once on Mongoose Bite
