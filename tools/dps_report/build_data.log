@@ -16,9 +16,9 @@ race_notes: 49 rows, 11 KB
 weights: 266 rows, 53 KB
 mana: 5044 rows, 391 KB
 mana_summary: 52 rows, 16 KB
-assumptions: 53 rows, 55 KB
+assumptions: 46 rows, 48 KB
 WARNING assumptions: 8 texts name the project's process, e.g. "Blizzard's post says a shaman can benefit from both at once, with a chance to activate both, but not whether one proc blocks the other. The sim rolls "
-assumption_dps: 132 rows, 20 KB
+assumption_dps: 108 rows, 16 KB
 rotation: 637 rows, 206 KB
 race_rotation: 215 rows, 77 KB
 WARNING race_rotation: 7 changed lines with no why in race_text.json, e.g. priest__smite Dwarf priority:s10934

@@ -9631,6 +9631,25 @@
      "commits": [
       "1e02bc9c7575b33a2ea1076262a2ba6ee1233ce9"
      ]
+    },
+    {
+     "title": "Seven assumptions settled by our own combat logs leave the Assumptions tab",
+     "kind": "method",
+     "moves": false,
+     "classes": [
+      "Warrior",
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Druid",
+      "Mage",
+      "Warlock",
+      "Priest"
+     ],
+     "note": "72 of our own Forever logs (Oct 21 to Dec 8) confirm what the presets already use, so these are no longer listed as assumptions. Haste shortens a spell's global cooldown but not a physical ability's. DoT ticks use your spell power when they land, except Bane of Agony, which keeps its cast's. Rage from a white hit is 3.46 times the weapon speed at every level, half that for the off hand. A faster pet hits for less. A missed, dodged or parried Ferocious Bite gives back 80% of its 35 Energy and keeps the combo points. Seal of Command procs about 7 times a minute, so its 5 and 9 settings are gone. No number changes.",
+     "commits": [
+      "72b7f204b9f3db58066e5d836a223d7a168a9787"
+     ]
     }
    ],
    "internal": [
