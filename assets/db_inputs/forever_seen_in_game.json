@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71309", "fetched": "2026-12-06T21:05Z", "source": "BayovCore in game (forever)", "tool": "bayovui/build/seen_items.py"},
+"meta": {"build": "1.60.1.71346", "fetched": "2026-12-09T22:16Z", "source": "BayovCore in game (forever)", "tool": "bayovui/build/seen_items.py"},
 "items": {
 "154": {"name": "Primitive Mantle", "ilvl": 1, "quality": 1, "stats": {}, "inventoryType": 4, "classID": 4, "subclassID": 0, "seen": "2026-10-18", "by": "Bayov"},
 "647": {"name": "Destiny", "ilvl": 57, "requiredLevel": 52, "quality": 4, "stats": {"Strength": 10}, "weaponDamageMin": 155, "weaponDamageMax": 233, "weaponSpeed": 3.6, "inventoryType": 17, "classID": 2, "subclassID": 8, "seen": "2026-11-24", "by": "Bayov"},
@@ -247,6 +247,9 @@
 "12637": {"name": "Backusarian Gauntlets", "ilvl": 60, "requiredLevel": 55, "quality": 3, "stats": {"Strength": 9, "Stamina": 15, "Intellect": 9, "Defense": 7, "Armor": 392}, "inventoryType": 10, "classID": 4, "subclassID": 4, "seen": "2026-11-24", "by": "Bayov"},
 "12639": {"name": "Stronghold Gauntlets", "ilvl": 62, "requiredLevel": 57, "quality": 4, "stats": {"Stamina": 18, "Parry": 1.0, "Armor": 441}, "critRating": 14, "inventoryType": 10, "classID": 4, "subclassID": 4, "seen": "2026-11-24", "by": "Bayov"},
 "12709": {"name": "Pip's Skinner", "ilvl": 63, "requiredLevel": 58, "quality": 3, "stats": {"AttackPower": 20, "RangedAttackPower": 20}, "weaponDamageMin": 37, "weaponDamageMax": 70, "weaponSpeed": 1.3, "inventoryType": 21, "classID": 2, "subclassID": 15, "seen": "2026-11-24", "by": "Bayov"},
+"12752": {"name": "Cap of the Scarlet Savant", "ilvl": 62, "quality": 4, "stats": {"Stamina": 21, "Intellect": 20, "Armor": 78}, "critRating": 28, "inventoryType": 1, "classID": 4, "subclassID": 1, "seen": "2026-12-09", "by": "Bayov Oom"},
+"12756": {"name": "Leggings of Arcana", "ilvl": 62, "quality": 4, "stats": {"Intellect": 20, "Spirit": 26, "SpellPower": 27, "Armor": 166}, "inventoryType": 7, "classID": 4, "subclassID": 2, "seen": "2026-12-09", "by": "Bayov Oom"},
+"12757": {"name": "Breastplate of Bloodthirst", "ilvl": 62, "quality": 4, "stats": {"Strength": 17, "Agility": 29, "Stamina": 20, "Armor": 190}, "hitRating": 10, "inventoryType": 5, "classID": 4, "subclassID": 2, "seen": "2026-12-09", "by": "Bayov Oom"},
 "12776": {"name": "Enchanted Battlehammer", "ilvl": 56, "requiredLevel": 51, "quality": 3, "stats": {"Parry": 1.4, "ArcaneResistance": 4}, "weaponDamageMin": 135, "weaponDamageMax": 203, "weaponSpeed": 3.5, "hitRating": 20, "inventoryType": 17, "classID": 2, "subclassID": 5, "seen": "2026-11-24", "by": "Bayov"},
 "12793": {"name": "Mixologist's Tunic", "ilvl": 55, "requiredLevel": 50, "quality": 3, "stats": {"Strength": 18, "Agility": 10, "Stamina": 18, "Armor": 158}, "inventoryType": 5, "classID": 4, "subclassID": 2, "seen": "2026-11-24", "by": "Bayov"},
 "12927": {"name": "Truestrike Shoulders", "ilvl": 61, "requiredLevel": 56, "quality": 3, "stats": {"Stamina": 10, "AttackPower": 24, "Armor": 129, "RangedAttackPower": 24}, "hitRating": 15, "inventoryType": 3, "classID": 4, "subclassID": 2, "seen": "2026-11-24", "by": "Bayov"},

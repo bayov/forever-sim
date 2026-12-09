@@ -1,6 +1,6 @@
 {
-"meta": {"build": "1.60.1.70938", "fetched": "2026-12-06T21:18Z", "source": "client beta 1.60.1.70938 Item and ItemSparse tables, and our client cache of 2026-11-15T21:36Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
-"counts": {"hidden": 7249, "hiddenGear": 2153, "inSimWithClassicStats": 1423, "inSimPartly": 98, "inSimFromWowhead": 101, "foreverNotInSim": 529, "revealedNotInSim": 14, "revealedGear": 5332},
+"meta": {"build": "1.60.1.70938", "fetched": "2026-12-09T22:28Z", "source": "client beta 1.60.1.70938 Item and ItemSparse tables, and our client cache of 2026-11-15T21:36Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
+"counts": {"hidden": 7246, "hiddenGear": 2150, "inSimWithClassicStats": 1420, "inSimPartly": 98, "inSimFromWowhead": 101, "foreverNotInSim": 529, "revealedNotInSim": 14, "revealedGear": 5335},
 "items": {
 "913": {"name": "Huge Ogre Sword", "simStats": "classic", "slot": "two-hand", "sources": [], "state": "hidden"},
 "1216": {"name": "Frost Bracers", "simStats": "classic", "slot": "wrist", "sources": [], "state": "hidden"},
@@ -30,9 +30,6 @@
 "11743": {"name": "Rockfist", "simStats": "classic", "slot": "one-hand", "sources": ["AtlasLoot: Phalanx"], "state": "hidden"},
 "11768": {"name": "Incendic Bracers", "simStats": "classic", "slot": "wrist", "sources": ["AtlasLoot: Lord Incendius"], "state": "hidden"},
 "12588": {"name": "Bonespike Shoulder", "simStats": "classic", "slot": "shoulder", "sources": ["AtlasLoot: Warchief Rend Blackhand"], "state": "hidden"},
-"12752": {"name": "Cap of the Scarlet Savant", "simStats": "classic", "slot": "head", "sources": [], "state": "hidden"},
-"12756": {"name": "Leggings of Arcana", "simStats": "classic", "slot": "legs", "sources": [], "state": "hidden"},
-"12757": {"name": "Breastplate of Bloodthirst", "simStats": "classic", "slot": "chest", "sources": [], "state": "hidden"},
 "12779": {"name": "Rune Edge", "simStats": "classic", "slot": "one-hand", "sources": ["AtlasLoot"], "state": "hidden"},
 "12805": {"ilvl": 46, "name": "Orb of Fire", "quality": 2, "slot": "trinket", "sources": [], "state": "revealed"},
 "12947": {"ilvl": 60, "name": "Alex's Ring of Audacity", "quality": 6, "slot": "finger", "sources": [], "state": "revealed"},
@@ -7502,5 +7499,8 @@
 {"id": 227003, "name": "Pauldrons of The Five Thunders", "slot": "shoulder", "inventoryType": 3, "ilvl": 65, "quality": 3, "push": null, "date": "2026-11-22"},
 {"id": 227005, "name": "Kilt of The Five Thunders", "slot": "legs", "inventoryType": 7, "ilvl": 66, "quality": 3, "push": null, "date": "2026-11-22"},
 {"id": 227019, "name": "Spaulders of The Five Thunders", "slot": "shoulder", "inventoryType": 3, "ilvl": 65, "quality": 3, "push": null, "date": "2026-11-22"},
-{"id": 227023, "name": "Treads of The Five Thunders", "slot": "feet", "inventoryType": 8, "ilvl": 60, "quality": 4, "push": null, "date": "2026-11-22"}
+{"id": 227023, "name": "Treads of The Five Thunders", "slot": "feet", "inventoryType": 8, "ilvl": 60, "quality": 4, "push": null, "date": "2026-11-22"},
+{"id": 12752, "name": "Cap of the Scarlet Savant", "slot": "head", "inventoryType": 1, "ilvl": 62, "quality": 4, "push": null, "date": "2026-12-09 19:01"},
+{"id": 12756, "name": "Leggings of Arcana", "slot": "legs", "inventoryType": 7, "ilvl": 62, "quality": 4, "push": null, "date": "2026-12-09 19:01"},
+{"id": 12757, "name": "Breastplate of Bloodthirst", "slot": "chest", "inventoryType": 5, "ilvl": 62, "quality": 4, "push": null, "date": "2026-12-09 19:01"}
 ]}
