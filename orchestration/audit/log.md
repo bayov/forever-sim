@@ -947,3 +947,11 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-09 07:01 | client_update | pass 20 | master cf33db4164 | 4 new findings | build 71346; Dec 8 hotfix: pet auto attack -20% (high), pet hit, Summon Hawk, Touch of the Grave
 2026-12-09 07:01 | healer_mechanics | pass 51 | master cf33db4164 | quiet | Holy Shock and Oath of Light values match client 71346
 2026-12-09 07:01 | tank_mechanics | pass 54 | master cf33db4164 | quiet | Dec 7 tank tuning in client 71346, sim already matched
+2026-12-09 12:51 | results | pass 136 | master 53e763eba | quiet | presets.ts comment-only; no build moved beyond known 1.24
+2026-12-09 12:51 | gear | pass 106 | master 53e763eba | quiet | only standards.md wording changed, no gear rule
+2026-12-09 12:51 | consumables | pass 140 | master 53e763eba | quiet | comment/doc-only changes; known Phase 0 hits already open
+2026-12-09 12:51 | fairness | pass 87 | master 53e763eba | quiet | wording-only changes; 68 builds unmoved
+2026-12-09 12:51 | healer_gear | pass 32 | master 53e763eba | quiet | standards wording only
+2026-12-09 12:51 | healer_fairness | pass 51 | master 53e763eba | quiet | no healer rule changed
+2026-12-09 12:51 | tank_gear | pass 35 | master 53e763eba | quiet | standards wording only
+2026-12-09 12:51 | tank_fairness | pass 55 | master 53e763eba | quiet | wording only, no sim change

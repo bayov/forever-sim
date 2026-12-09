@@ -1,6 +1,6 @@
 {
  "last": {
-  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
+  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
  },
  "last_pass_at": "2026-12-08T01:04:06Z",
  "pass": 46,
@@ -8,5 +8,5 @@
  "note": "Pass 46, master a557c7f2e: only the 14 shaman rows moved (b91b0ccb7 chest 227024 -> 227016 in both shaman requests), max +0.027 carry (raid Golemagg); 49 rows byte-identical. Forever spell-miss floor removal, JoW/Chili item-proc rule, Juju/rage/thistle-tea registration changes do not reach healbench. Priest Chromaggus OOM unchanged (104 / 109 s). Ref re-based.",
  "baseline": "ref/healer_bench/summary.tsv",
  "client_build": "1.60.1.71139",
- "checked_at": "2026-12-09T07:01:00Z"
+ "checked_at": "2026-12-09T12:51:26Z"
 }

@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
+  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
  },
- "last_pass_at": "2026-12-08T06:49:19Z",
- "pass": 135,
+ "last_pass_at": "2026-12-09T12:48:43Z",
+ "pass": 136,
  "result": "quiet",
- "note": "pass 135: master 636fe9e6d. Only bear Max survival (Night Elf) changed; no sim/req change. 68 shared-run builds within 1.24 of builds.json. Open findings unchanged.",
+ "note": "pass 136: master 53e763eba. ui/hunter and ui/warrior presets.ts changed comments only (settled-assumption wording); no sim code, request or builds.json change. 68 shared-run builds within 1.24 of builds.json (max warlock__destruction). Open findings unchanged.",
  "client_build": "1.60.1.71309",
- "checked_at": "2026-12-09T07:01:00Z",
+ "checked_at": "2026-12-09T12:51:26Z",
  "baseline": "a80418a23c"
 }

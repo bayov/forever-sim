@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
+  "master": "53e763eba161ccffdb42e4642448be607474475f"
  },
- "last_pass_at": "2026-12-09T12:00:00Z",
- "pass": 139,
+ "last_pass_at": "2026-12-09T13:00:00Z",
+ "pass": 140,
  "result": "quiet",
- "note": "Build 71346 diff: poison hit/tick values already match sim (class_tuning_1207.go); no preset consumable or forever_enchants.go enchant changed. No watched file moved on master.",
+ "note": "Four watched files moved (standards 23/27/28 wording, hunter and warrior presets.ts comments, assumptions_def.py removed seven settled rows, none buff-related). No consumes, buffs, enchants or gear changed. Wago latest still 71346.",
  "client_build": "1.60.1.71346",
  "checked_at": "2026-12-09T07:01:00Z"
 }

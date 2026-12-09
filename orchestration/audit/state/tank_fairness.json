@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
+  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
  },
- "last_pass_at": "2026-12-08T06:50:30Z",
- "pass": 54,
+ "last_pass_at": "2026-12-09T12:45:10Z",
+ "pass": 55,
  "result": "quiet",
  "client_build": "1.60.1.71139",
  "baseline": "ref/tank_fairness/summary.tsv",
- "note": "Pass 54, master 636fe9e6d. Bear Max survival now Night Elf (fed0a3a8c): 2613.5 -> 2640.5 seed 1; -20261207-1 resolved; ranking unchanged. Baseline: bear MS rows replaced, other 11 presets as pass 53 (bear Bal/MT re-ran identical). Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
- "checked_at": "2026-12-09T07:01:00Z"
+ "note": "Pass 55, master 53e763eba. Docs only since cf33db416: standards 23/27/28 wording (seven report assumptions settled by logs, 72b7f204b), test and preset comments; no sim, tankbench request or encounter change, so baseline and ranking stand (pass 54 numbers). Build: mkdir -p $AUDIT_WORK/tank_fairness; PATH+=$(go env GOPATH)/bin; make sim/core/proto/api.pb.go; go build -tags with_db -o /tmp/audit-work/tank_fairness/tankbench ./tools/tankbench.",
+ "checked_at": "2026-12-09T12:51:26Z"
 }

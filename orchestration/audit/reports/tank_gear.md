@@ -1,13 +1,11 @@
-# tank_gear pass 34 (master 636fe9e6d5)
+# tank_gear report, pass 35 (master 53e763eba161ccffdb42e4642448be607474475f)
 
-Changed since a557c7f2ec: bear Max survival request, gear set and other-faction set (2026-12-08 ruling: Max survival is a
-Night Elf on the Alliance Phase 0 set; the Tauren set became `_horde`). No row of phase0_specs.json changed.
+Why due: standards.md changed (Rage text for items 23, 27, 28: settled assumptions, no tank gear rule).
 
-| check | result |
+| Check | Result |
 |---|---|
-| request equipment == gear set (bear Max survival) | equal (script) |
-| main set | Alliance set: shoulders 20059 (Alliance; avail doubtful, AB unconfirmed), legs 226799 + enchant 1505 |
-| `_horde` set | 272105 Darkspear Pauldrons (Horde), 22740 + enchant 1508; no Alliance-only pick |
-| phase0_check.py bear rows | race NightElf Alliance, list score 2671.02 (made on sim 46034d83d1d9); no new flags |
+| Watched gear paths since cf33db41 (phase0_specs/content, gear_sets, tankbench req, bench_races.py) | no change |
+| phase0_check.py tank rows | 13 rows with lists; flags unchanged (paladin MS wrist +17.1, Warden Balanced neck +7.2, Warden MS shoulder +13.5 / finger +6.5; all within the known bench-noise finding 20261126-4) |
+| Requests wear lists, other-faction sets | unchanged since pass 34, not re-run |
 
-Open items unchanged: 20261207-2, 20261206-4 (Warden Balanced no Alliance set), 20261126-4. 20059 availability doubt is already noted at the pool.
+No new findings. Open: 20261207-2 (Warden scores), 20261206-4 (Warden Alliance sets), 20261126-4 (noise).

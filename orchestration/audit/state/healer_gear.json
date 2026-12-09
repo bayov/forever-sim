@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "cf33db4164280de3f8d17aeccb18947021ca4227"
+  "master": "55c54a4ed3a118463419fbfb6f742f8b7b07e438"
  },
- "last_pass_at": "2026-12-08T00:00:00Z",
- "pass": 31,
+ "last_pass_at": "2026-12-09T08:00:00Z",
+ "pass": 32,
  "result": "quiet",
  "client_build": "1.60.1.71139",
- "note": "pass 31: shaman_restoration chest now Tunic 227016 in set, alliance copy and both requests; paladin_holy_horde copy exists; findings 20261207-1 and -2 resolved; -3 (dominated armor kits) still open",
- "checked_at": "2026-12-09T07:01:00Z"
+ "note": "pass 32: only standards.md changed (rows 23, 27, 28 settled-assumption wording), no healer list, request or bench file changed; phase0_check flags no healer row; -3 and 20261126-1 stay open",
+ "checked_at": "2026-12-09T12:51:26Z"
 }
