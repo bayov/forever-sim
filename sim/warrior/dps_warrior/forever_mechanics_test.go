@@ -467,8 +467,8 @@ func TestForeverWarriorDeepWoundsKeepsTimer(t *testing.T) {
 	}
 }
 
-// TestForeverWarriorRendAttackPower checks report assumption warr_rend_ap (user ruling
-// 2026-10-15): under Forever each Rend tick adds 2% of attack power to rank 7's 21, read when the
+// TestForeverWarriorRendAttackPower checks Rend's attack power share (user ruling 2026-10-15,
+// settled by logs 2026-12-09): under Forever each Rend tick adds 2% of attack power to rank 7's 21, read when the
 // tick lands with the damage modifiers of that moment (wowsims/forever 1172f1c745, 36cfc58328).
 // Its ticks crit, with Impale (872e6def91).
 func TestForeverWarriorRendAttackPower(t *testing.T) {

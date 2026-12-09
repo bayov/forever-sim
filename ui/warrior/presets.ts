@@ -592,8 +592,8 @@ export const EncounterLevel60ArmsSunderDuty = PresetUtils.makePresetEncounter('A
 // On 2026-10-15 at 20,000 iterations, 120 / 180 / 300 sec: Level 60 Fury (Undead) 1091.9 / 1057.9 /
 // 1035.9, Level 60 Fury (Two-Hand) (Orc) 962.5 / 925.7 / 895.4 and Level 60 Arms (Orc) 963.5 /
 // 951.0 / 925.4, with Forever's normalized Rage at s = 0.5 (standards 21). Arms keeps Rend up, which
-// adds 2% of attack power a tick under Forever (report assumption warr_rend_ap, user ruling
-// 2026-10-15): +19.5 at 180 sec over Rend with no attack power (933.1); the Fury builds don't cast it. The weapons have the type
+// adds 2% of attack power a tick under Forever (user ruling 2026-10-15, settled
+// by logs 2026-12-09): +19.5 at 180 sec over Rend with no attack power (933.1); the Fury builds don't cast it. The weapons have the type
 // and speed each build sims best with among Era Phase 1 BiS speeds (standards 22): a 2.8 sec sword
 // and a 1.7 sec axe for Fury (a 2.9 sec axe since 2026-10-16, below), a 3.7 sec axe for the two-hand builds. On the Era BiS swords the
 // builds did 1038.1, 901.6 and 915.1 at 180 sec (Undead). The numbers below were measured on those swords. How k grows

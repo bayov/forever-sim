@@ -162,7 +162,7 @@ func TestForeverFlurryNotSpentByWindfuryTotemSwing(t *testing.T) {
 // on its own, whatever its damage does, and the landed damage rolls it again (wowsims/forever
 // EV-0155, after hotfix push 114313: 1.68 and 2.09 times one roll's procs, where two rolls give
 // about 1.81). Within the 100 ms cooldown that is 1 - 0.8 x (1 - 0.2 x landed), about a third of
-// casts. DPS Report assumption warr_exec_wf2=0 rolls once, on the landed damage.
+// casts. The DASH_ASSUME switch warr_exec_wf2=0 rolls once, on the landed damage.
 func TestForeverExecuteRollsWindfuryTotemTwice(t *testing.T) {
 	const n = 4000
 	rate := func(env string) float64 {
