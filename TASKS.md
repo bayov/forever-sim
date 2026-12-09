@@ -653,3 +653,6 @@ wording instead.
   - 114815 (2026-12-09 01:47 UTC): Enchant Bracer - Lesser Deflection (925, spell 13930, SpellEffect 691136) Defense +2 → +5 (in the PR). "Enchant Necklace - Deflection" was named in the same batch but not traced; check it.
   - 114672 / 114854: the Dec 8 pet aura-344 −20 rows (1377932 Hunter Pet Scaling 415429, 1377933 Warlock Pet Scaling 416189) and Touch of the Grave 1260189/1260198/1260201 base 5 → 4.
   - https://wago.tools/hotfixes?product=wowf and https://foreverchanges.pro/patch-notes
+- [ ] 2026-12-09 — Fix the tests that fail on master 5a37753 (found by the daily update while testing PR #146) [source: foreverchanges]
+  - `sim`: every TestRaidForever* fails with `proto: duplicate field "fillerExplosive"`; TestRaidForeverSunderRamp and TestDruidNaturesGraceOnHeals also fail.
+  - `sim/compsearch`: TestPoolGifts on race RaceSkyborneHighOrder. `sim/shaman/warden`: TestForeverWardenTank. `sim/web`: setup needs binary_dist (environment only).
