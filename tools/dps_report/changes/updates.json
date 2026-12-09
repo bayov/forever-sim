@@ -9650,6 +9650,27 @@
      "commits": [
       "72b7f204b9f3db58066e5d836a223d7a168a9787"
      ]
+    },
+    {
+     "title": "Omen of Clarity's rate and Blood Fury's weapon damage, settled by our own combat logs, leave the Assumptions tab",
+     "kind": "method",
+     "moves": false,
+     "classes": [
+      "Druid",
+      "Warrior",
+      "Hunter",
+      "Shaman"
+     ],
+     "races": [
+      "Orc"
+     ],
+     "parts": [
+      "bloodfury"
+     ],
+     "note": "72 of our own Forever logs (Oct 21 to Dec 8) confirm what the presets already use, so these are no longer listed as assumptions. Omen of Clarity procs 2 times a minute at the form's attack speed: a cat's landed hit gives Clearcasting 3.2% of the time against the 3.3% the presets use, and a bear's 8.0 to 8.4% against 8.3%. Blood Fury adds 10% of the weapon's average damage as well as 10% attack power: white hits inside it come out 1.10 times bigger, where attack power alone would give about 1.055. No number changes.",
+     "commits": [
+      "25c99ba90d1f10ece61d250dd6e7d80f2f5616a5"
+     ]
     }
    ],
    "internal": [
