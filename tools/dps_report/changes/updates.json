@@ -9671,6 +9671,21 @@
      "commits": [
       "25c99ba90d1f10ece61d250dd6e7d80f2f5616a5"
      ]
+    },
+    {
+     "title": "Warrior and warlock rules settled by our own combat logs",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Warlock",
+      "Druid"
+     ],
+     "builds": [],
+     "commits": [
+      "5d35304c4e73f3a8e9b1e1860d6f85da89d4e160",
+      "354d46bce1709e575b8fbbe34338997fca29cc8d"
+     ],
+     "note": "72 of our own Forever logs (Oct 21 to Dec 8) settle six rules. Unbridled Wrath procs only on white swings, Windfury Totem's swing, Heroic Strike and Cleave, not on Bloodthirst, Execute or other abilities. A Heroic Strike or Cleave that misses every target spends no Reckless Swings charge. Each white swing spends its own Flurry charge, with no half second window for warriors (Enhancement shamans keep theirs). Rage from hits taken counts Shield Wall, Death Wish, Recklessness and every other change to the damage you take, though not armor or blocks. A mob that uses mana gives 0.57 of the Rage, except from physical attacks like Shoot (none of the report's bosses use mana). A demon's melee crit is now your spell crit, as its spell crit already was. Five of these leave the Assumptions tab."
     }
    ],
    "internal": [
