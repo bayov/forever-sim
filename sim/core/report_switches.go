@@ -157,9 +157,9 @@ func AssumeForTest(env string) {
 	ReloadReportSwitches()
 }
 
-// AssumeBloodFuryWeapon is the report assumption orc_bf_weapon: 0 leaves out Blood Fury's 10%
-// weapon damage, keeping the attack and spell power the tooltip gives. The logs show the
-// weapon part. The user takes it for a game bug.
+// AssumeBloodFuryWeapon is the switch orc_bf_weapon: 0 leaves out Blood Fury's 10% weapon
+// damage, keeping the attack and spell power the tooltip gives. The user's logs settled the
+// weapon part on 2026-12-09 and the report row is gone. The switch stays in case a fix takes it away.
 func AssumeBloodFuryWeapon() bool {
 	return Assume("orc_bf_weapon", 1) != 0
 }

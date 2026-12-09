@@ -278,7 +278,7 @@ func (character *Character) registerForeverBloodFury() {
 	weapons := func() [3]*Weapon {
 		return [3]*Weapon{character.AutoAttacks.MH(), character.AutoAttacks.OH(), character.AutoAttacks.Ranged()}
 	}
-	weaponPart := AssumeBloodFuryWeapon() // report assumption orc_bf_weapon = 0: no weapon damage
+	weaponPart := AssumeBloodFuryWeapon() // switch orc_bf_weapon = 0: no weapon damage (settled on, 2026-12-09)
 	aura := character.RegisterAura(Aura{
 		Label:    "Blood Fury",
 		ActionID: actionID,
