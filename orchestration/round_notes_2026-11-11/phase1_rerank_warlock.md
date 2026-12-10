@@ -1,5 +1,33 @@
 # Phase 1 re-rank: Warlock (2026-12-10)
 
+## Third pass: Shadow Bolt Affliction and Fire Destruction rows (2026-12-10, finished 21:10 Israel time)
+
+The coordinator gave both builds spec rows of their own (standards 43, +29 and +13.6 in the set trap below):
+`affliction_shadow_bolt` and `destruction_fire` in `tools/rotopt/phase0_specs.json`, guide lists copied from their parent
+specs in `bis_guides.json`. `bis_phase0.sh`'s `spec_caps` now gives `affliction_*` and `destruction_*` the 16% spell hit
+cap (the first Fire run fell through to melee 8%; its picks didn't move on the rerun). No Phase 0 list for either: the
+Phase 1 searches started from the parent's Phase 1 list (`FROM`). Both ran on master with 3bdd628 (21 raid epics) and
+56665c9 (Phase 1 item effects), as did the King's Covenant re-ranks of the three specs (on a6f84b1).
+
+| Build | On the parent set | Own list | Alliance copy | Verify (20000, 180 ± 20 s) |
+|---|---|---|---|---|
+| Shadow Bolt Affliction | 875.1 | **928.03** | 925.72 (Songstone of Ironforge for Eye of Orgrimmar) | 917.07 (0.35) |
+| Fire Destruction | 884.7 | **920.25** | 909.71 (Warden's Signet for Eye of Orgrimmar, Astralthorn Dagger for Dream's Divide) | 910.65 (0.19) |
+
+- Shadow Bolt Affliction, against the Affliction list: Demonheart 4P (Skullcap, Spaulders, Robes, Gloves), Astral Veil,
+  Eye of Orgrimmar, Eye of the Beast and Chained Essence of Eranikus, Therazane's Touch. Spell hit 15.2%. The list's own
+  enchant ranking puts Revelation (1248805) on Eventide Blade, so `phase_gear.py` and `race_gear.py` keep it now: the
+  hand fix of the earlier passes is gone.
+- Fire Destruction, against the Destruction list: Demonheart 5P (Leggings in, Shriekstep kept on feet; was Leggings of
+  Overwhelming Power), Black Court Bindings, Master's Boots of Magic. Spell hit 17.2%. The search's set start found the
+  5P from the Destruction list in round 1 (Leggings +15.9, then wrist and feet).
+- Requests: the meta `gearSet` of both builds (and Fire's duty variants) set to the new sets, then `phase_gear.py`,
+  `race_gear.py --write`. Each request sims to its list's final 180 s measure (917.0, 910.8).
+- Talent and knob search on both new sets: nothing above +0.3. Baselines 120 / 180 / 300 s: Shadow Bolt 927.1 / 917.5 /
+  897.8, Fire 922.2 / 910.8 / 891.3.
+- Goldens unchanged and passing. `phase0_check.py --phase 1`: both rows listed, no Warlock problem line.
+- Open: the DPS report's spec pages and docs/bis_lists.md don't know the two new rows yet (coordinator).
+
 ## Second pass: end-of-phase BiS, all six Tier 1 slots (2026-12-10, finished 19:35 Israel time)
 
 Standards 43, update of 2026-12-10: the Phase 1 lists are end-of-phase BiS, so Demonheart Robes, Gloves and Leggings
