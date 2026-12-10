@@ -216,6 +216,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestWardenShaman-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 242.81917
+  tps: 474.03289
+ }
+}
+dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Stormcaller'sGarb"
  value: {
   dps: 268.64217
@@ -253,15 +260,15 @@ dps_results: {
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 223.84083
-  tps: 443.52125
+  dps: 264.3995
+  tps: 506.37441
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 222.61167
-  tps: 440.79253
+  dps: 258.03333
+  tps: 507.14349
  }
 }
 dps_results: {
