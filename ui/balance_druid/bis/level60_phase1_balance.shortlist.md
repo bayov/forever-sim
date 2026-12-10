@@ -1,6 +1,6 @@
 # Shortlist: balance
 
-Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `2b636509c0470687c0f5`, in 17s. Each slot keeps the top 25 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `2b636509c0470687c0f5`, in 0s. Each slot keeps the top 25 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -20,8 +20,8 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Spellweaver's Turban (22267) | 34.9 |  |  |  | 34.9 | 35.9 | 27.9 | top, guide |  |
 | 2 | Feralheart Cowl (226773) | 29.5 |  |  | 3.0 | 32.6 | 34.0 | 34.9 | top, current | yes |
-| 3 | Crown of the Hollow Queen (278615) | 29.4 |  |  |  | 29.4 | 30.7 | 31.8 | top |  |
-| 4 | Grovekeeper Cowl (280998) | 25.7 |  |  | 4.5 | 30.2 | 30.9 | 22.5 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 3 | Grovekeeper Cowl (280998) | 25.7 |  |  | 8.2 | 33.9 | 34.7 | 26.2 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 4 | Crown of the Hollow Queen (278615) | 29.4 |  |  |  | 29.4 | 30.7 | 31.8 | top |  |
 | 5 | Master's Hat of Magic (10250, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top, guide |  |
 | 6 | Adventurer's Bandana of Magic (10261, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
 | 7 | Eternal Crown of Magic (14332, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
@@ -53,9 +53,9 @@ Weights per point (the six largest):
 | 45 | The Postmaster's Band (13390) | 15.0 |  |  | 2.4 | 17.4 | 18.0 | 18.5 | set partner |  |
 | 46 | Magister's Crown (16686) | 12.5 |  |  | 4.7 | 17.2 | 17.8 | 18.2 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 61 | Devout Crown (16693) | 8.6 |  |  | 4.7 | 13.3 | 13.7 | 14.0 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 66 | Feralheart Cap (226792) | 8.6 |  |  | 3.0 | 11.6 | 12.3 | 12.4 | set partner |  |
-| 69 | Wildheart Cowl (16720) | 6.5 |  |  | 4.7 | 11.2 | 11.5 | 11.7 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 70 | Grovekeeper Cover (280977) | 10.8 |  |  | 0.0 | 10.8 | 11.3 | 11.7 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 64 | Grovekeeper Cover (280977) | 10.8 |  |  | 1.8 | 12.6 | 13.1 | 13.5 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 67 | Feralheart Cap (226792) | 8.6 |  |  | 3.0 | 11.6 | 12.3 | 12.4 | set partner |  |
+| 70 | Wildheart Cowl (16720) | 6.5 |  |  | 4.7 | 11.2 | 11.5 | 11.7 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 86 | Stormrage Cover (16900) | 4.0 |  |  |  | 4.0 | 4.3 | 4.4 | unvalued: Stormrage Raiment: 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 88 | Feralheart Faceguard (226801) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
 | 91 | Grovekeeper Antlers (280992) | 2.5 |  |  |  | 2.5 | 2.6 | 2.7 | unvalued: Grovekeeper Ferocity: 3 piece bonus not modelled |  |
@@ -109,9 +109,9 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Auroral Epaulets (278607) | 32.1 |  |  |  | 32.1 | 33.1 | 24.9 | top |  |
-| 2 | Feralheart Spaulders (226778) | 25.5 |  |  | 3.0 | 28.5 | 29.2 | 20.8 | top, current | yes |
-| 3 | Dreamless Sky Epaulets (278441) | 27.0 |  |  |  | 27.0 | 27.8 | 19.4 | top |  |
-| 4 | Grovekeeper Shoulderpads (280999) | 20.4 |  |  | 4.5 | 24.9 | 25.9 | 26.6 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 2 | Grovekeeper Shoulderpads (280999) | 20.4 |  |  | 8.2 | 28.6 | 29.6 | 30.3 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 3 | Feralheart Spaulders (226778) | 25.5 |  |  | 3.0 | 28.5 | 29.2 | 20.8 | top, current | yes |
+| 4 | Dreamless Sky Epaulets (278441) | 27.0 |  |  |  | 27.0 | 27.8 | 19.4 | top |  |
 | 5 | Mantle of the Timbermaw (19050) | 21.8 |  |  |  | 21.8 | 23.0 | 23.6 | top, guide |  |
 | 6 | Ironfeather Shoulders (15067) | 14.4 |  |  | 7.8 | 22.2 | 22.8 | 23.3 | top, guide |  |
 | 7 | Master's Mantle of Magic (10253, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top |  |
@@ -140,9 +140,9 @@ Weights per point (the six largest):
 | 43 | Theramore Shoulders (271954) | 12.9 |  |  |  | 12.9 | 13.5 | 13.9 | guide |  |
 | 47 | Truestrike Shoulders (12927) | 13.5 |  |  |  | 13.5 | 13.5 | 0.0 | guide |  |
 | 52 | Wildheart Spaulders (16718) | 7.8 |  |  | 4.7 | 12.5 | 12.9 | 13.2 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 57 | Devout Mantle (16695) | 5.9 |  |  | 4.7 | 10.6 | 10.9 | 11.0 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 59 | Feralheart Mantle (226785) | 7.2 |  |  | 3.0 | 10.2 | 10.5 | 10.8 | set partner |  |
-| 63 | Grovekeeper Pauldrons (280976) | 8.7 |  |  | 0.0 | 8.7 | 9.1 | 9.4 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 57 | Grovekeeper Pauldrons (280976) | 8.7 |  |  | 1.8 | 10.5 | 10.9 | 11.2 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 58 | Devout Mantle (16695) | 5.9 |  |  | 4.7 | 10.6 | 10.9 | 11.0 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 60 | Feralheart Mantle (226785) | 7.2 |  |  | 3.0 | 10.2 | 10.5 | 10.8 | set partner |  |
 | 71 | Feralheart Epaulets (226790) | 4.8 |  |  | 3.0 | 7.8 | 8.2 | 8.3 | set partner |  |
 | 74 | Stormshroud Shoulders (15058) | 6.8 |  |  |  | 6.8 | 7.3 | 7.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
 | 80 | Defias Enforcer's Shoulderpads (276741) | 3.4 |  |  |  | 3.4 | 3.7 | 3.7 | unvalued: set not in the sim |  |
@@ -189,53 +189,56 @@ Weights per point (the six largest):
 | 50 | Cloak of the Cosmos (18389) | 7.3 |  |  |  | 7.3 | 7.6 | 7.9 | guide |  |
 | 137 | Horseman's Unyielding Shroud (284100) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## chest (43 of 1831 options)
+## chest (46 of 1835 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Feralheart Vest (226776) | 31.4 |  |  | 3.0 | 34.4 | 35.8 | 37.0 | top, current | yes |
-| 2 | Robes of Dark Summons (280057) | 32.7 |  |  |  | 32.7 | 33.3 | 17.7 | top, guide |  |
-| 3 | Alanna's Embrace (13314) | 27.9 |  |  |  | 27.9 | 29.1 | 30.1 | top, guide |  |
-| 4 | Master's Vest of Magic (10246, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top, guide |  |
-| 5 | Master's Robe of Magic (10254, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
-| 6 | Adventurer's Tunic of Magic (10264, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
-| 7 | Eternal Chestguard of Magic (14328, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
-| 8 | Eternal Wraps of Magic (14336, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
-| 9 | Supreme Breastplate of Magic (15442, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
-| 10 | High Councillor's Tunic of Magic (10135, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 11 | High Councillor's Robe of Magic (10143, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 12 | Mighty Tunic of Magic (10151, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 13 | Nightshade Tunic of Magic (10220, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 14 | Resplendent Tunic of Magic (14318, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 15 | Resplendent Robes of Magic (14326, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 16 | Robe of Withered Boughs (278236) | 25.7 |  |  |  | 25.7 | 26.8 | 27.7 | top |  |
-| 17 | Ironfeather Breastplate (15066) | 18.0 |  |  | 7.8 | 25.9 | 26.6 | 27.3 | top, guide |  |
-| 18 | Scarletfang Vest (278935) | 26.7 |  |  |  | 26.7 | 27.2 | 9.5 | top |  |
-| 19 | Elegant Robes of Magic (10215, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 20 | Elegant Tunic of Magic (10218, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 21 | Celestial Tunic of Magic (14308, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 22 | Celestial Silk Robes of Magic (14317, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 23 | Grand Breastplate of Magic (15195, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 24 | Peerless Armor of Magic (15433, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 25 | Starshaper Vestments (278307) | 24.9 |  |  |  | 24.9 | 26.3 | 27.0 | top |  |
-| 26 | Vest of Unshackled Beasts (278541) | 24.6 |  |  |  | 24.6 | 25.7 | 26.6 | top |  |
-| 30 | Bonecaster's Shroud of Magic (14303, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
-| 32 | Robe of Everlasting Night (18385) | 22.9 |  |  |  | 22.9 | 23.8 | 24.6 | guide |  |
-| 45 | Fernpulse Jerkin (15786) | 21.4 |  |  |  | 21.4 | 22.3 | 23.1 | guide |  |
-| 49 | Chestplate of Tranquility (18373) | 20.6 |  |  |  | 20.6 | 21.5 | 22.3 | guide |  |
-| 56 | Tunic of the Crescent Moon (22409) | 20.1 |  |  |  | 20.1 | 21.2 | 21.8 | guide |  |
-| 60 | The Postmaster's Tunic (13388) | 16.7 |  |  | 2.4 | 19.1 | 19.8 | 20.4 | set partner |  |
-| 63 | Magister's Robes (16688) | 13.0 |  |  | 4.7 | 17.7 | 18.4 | 18.8 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 76 | Feralheart Embrace (226783) | 11.5 |  |  | 3.0 | 14.5 | 15.0 | 15.4 | set partner |  |
-| 79 | Stormshroud Armor (15056) | 13.6 |  |  |  | 13.6 | 14.7 | 14.8 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 80 | Devout Robe (16690) | 8.6 |  |  | 4.7 | 13.3 | 13.7 | 14.0 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 85 | Dreadmist Robe (16700) | 7.1 |  |  | 4.7 | 11.8 | 12.2 | 12.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 87 | Feralheart Tunic (226795) | 8.4 |  |  | 3.0 | 11.4 | 12.0 | 12.1 | set partner |  |
-| 93 | Wildheart Vest (16706) | 5.7 |  |  | 4.7 | 10.4 | 10.7 | 10.9 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 108 | Shadowcraft Tunic (16721) | 7.2 |  |  |  | 7.2 | 7.2 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 113 | Feralheart Armor (226804) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
-| 160 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
-| 167 | Defias Enforcer's Chest (287020) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 2 | Grovekeeper Vest (281000) | 27.2 |  |  | 8.2 | 35.4 | 36.0 | 25.8 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 3 | Robes of Dark Summons (280057) | 32.7 |  |  |  | 32.7 | 33.3 | 17.7 | top, guide |  |
+| 4 | Alanna's Embrace (13314) | 27.9 |  |  |  | 27.9 | 29.1 | 30.1 | top, guide |  |
+| 5 | Master's Vest of Magic (10246, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top, guide |  |
+| 6 | Master's Robe of Magic (10254, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
+| 7 | Adventurer's Tunic of Magic (10264, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
+| 8 | Eternal Chestguard of Magic (14328, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
+| 9 | Eternal Wraps of Magic (14336, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
+| 10 | Supreme Breastplate of Magic (15442, suffix 990589) | 26.7 |  |  |  | 26.7 | 27.7 | 28.7 | top |  |
+| 11 | High Councillor's Tunic of Magic (10135, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 12 | High Councillor's Robe of Magic (10143, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 13 | Mighty Tunic of Magic (10151, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 14 | Nightshade Tunic of Magic (10220, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 15 | Resplendent Tunic of Magic (14318, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 16 | Resplendent Robes of Magic (14326, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 17 | Robe of Withered Boughs (278236) | 25.7 |  |  |  | 25.7 | 26.8 | 27.7 | top |  |
+| 18 | Ironfeather Breastplate (15066) | 18.0 |  |  | 7.8 | 25.9 | 26.6 | 27.3 | top, guide |  |
+| 19 | Scarletfang Vest (278935) | 26.7 |  |  |  | 26.7 | 27.2 | 9.5 | top |  |
+| 20 | Elegant Robes of Magic (10215, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 21 | Elegant Tunic of Magic (10218, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 22 | Celestial Tunic of Magic (14308, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 23 | Celestial Silk Robes of Magic (14317, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 24 | Grand Breastplate of Magic (15195, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 25 | Peerless Armor of Magic (15433, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 26 | Starshaper Vestments (278307) | 24.9 |  |  |  | 24.9 | 26.3 | 27.0 | top |  |
+| 27 | Vest of Unshackled Beasts (278541) | 24.6 |  |  |  | 24.6 | 25.7 | 26.6 | top |  |
+| 33 | Robe of Everlasting Night (18385) | 22.9 |  |  |  | 22.9 | 23.8 | 24.6 | guide |  |
+| 46 | Fernpulse Jerkin (15786) | 21.4 |  |  |  | 21.4 | 22.3 | 23.1 | guide |  |
+| 50 | Chestplate of Tranquility (18373) | 20.6 |  |  |  | 20.6 | 21.5 | 22.3 | guide |  |
+| 57 | Tunic of the Crescent Moon (22409) | 20.1 |  |  |  | 20.1 | 21.2 | 21.8 | guide |  |
+| 61 | The Postmaster's Tunic (13388) | 16.7 |  |  | 2.4 | 19.1 | 19.8 | 20.4 | set partner |  |
+| 64 | Magister's Robes (16688) | 13.0 |  |  | 4.7 | 17.7 | 18.4 | 18.8 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 77 | Feralheart Embrace (226783) | 11.5 |  |  | 3.0 | 14.5 | 15.0 | 15.4 | set partner |  |
+| 80 | Stormshroud Armor (15056) | 13.6 |  |  |  | 13.6 | 14.7 | 14.8 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 81 | Grovekeeper Chestguard (280974) | 12.0 |  |  | 1.8 | 13.8 | 14.3 | 14.7 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 82 | Devout Robe (16690) | 8.6 |  |  | 4.7 | 13.3 | 13.7 | 14.0 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 87 | Dreadmist Robe (16700) | 7.1 |  |  | 4.7 | 11.8 | 12.2 | 12.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 89 | Feralheart Tunic (226795) | 8.4 |  |  | 3.0 | 11.4 | 12.0 | 12.1 | set partner |  |
+| 95 | Wildheart Vest (16706) | 5.7 |  |  | 4.7 | 10.4 | 10.7 | 10.9 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 110 | Shadowcraft Tunic (16721) | 7.2 |  |  |  | 7.2 | 7.2 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 115 | Feralheart Armor (226804) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
+| 122 | Grovekeeper Leathers (280994) | 1.8 |  |  |  | 1.8 | 1.9 | 2.0 | unvalued: Grovekeeper Ferocity: 3 piece bonus not modelled |  |
+| 163 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 168 | Grovekeeper Armor (280988) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Grovekeeper Rage: 3 piece bonus not modelled |  |
+| 171 | Defias Enforcer's Chest (287020) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
 ## wrist (43 of 952 options)
 
@@ -285,48 +288,50 @@ Weights per point (the six largest):
 | 83 | Shadowcraft Bracers (16710) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 85 | Malefic Bracers (18700) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | guide |  |
 
-## hands (38 of 1161 options)
+## hands (40 of 1164 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Sandworm Skin Gloves (20716) | 21.8 |  |  |  | 21.8 | 22.7 | 23.5 | top |  |
-| 2 | Master's Gloves of Magic (10251, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top, guide |  |
-| 3 | Adventurer's Gloves of Magic (10260, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top |  |
-| 4 | Eternal Gloves of Magic (14333, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top |  |
-| 5 | Supreme Gloves of Magic (15438, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top, guide |  |
-| 6 | Feralheart Hands (226777) | 16.6 |  |  | 3.0 | 19.6 | 20.3 | 20.9 | top, current | yes |
-| 7 | Hands of Power (13253) | 19.2 |  |  |  | 19.2 | 20.0 | 20.7 | top, guide |  |
-| 8 | High Councillor's Gloves of Magic (10140, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
-| 9 | Mighty Gauntlets of Magic (10149, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
-| 10 | Resplendent Gauntlets of Magic (14323, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
-| 11 | Grand Gauntlets of Magic (15192, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
-| 12 | Grovekeeper Grips (273885) | 17.5 |  |  |  | 17.5 | 18.2 | 18.9 | top, guide |  |
-| 13 | Elegant Gloves of Magic (10214, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
-| 14 | Nightshade Gloves of Magic (10225, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
-| 15 | Celestial Handwraps of Magic (14314, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
-| 16 | Peerless Gloves of Magic (15429, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
-| 17 | Earth Warder's Gloves (21318) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
-| 18 | Compound Gloves (287018) | 17.7 |  |  |  | 17.7 | 18.0 | 9.3 | top, guide |  |
-| 19 | Councillor's Gloves of Magic (10099, suffix 990428) | 16.5 |  |  |  | 16.5 | 17.1 | 17.7 | top |  |
-| 20 | Wanderer's Gloves of Magic (10110, suffix 990428) | 16.5 |  |  |  | 16.5 | 17.1 | 17.7 | top |  |
-| 21 | Bonecaster's Gloves of Magic (14302, suffix 990428) | 16.5 |  |  |  | 16.5 | 17.1 | 17.7 | top |  |
-| 22 | Gloves of Unbound Thought (279485) | 16.2 |  |  |  | 16.2 | 17.0 | 17.5 | top |  |
-| 23 | Hands of the Ancestors (278947) | 16.2 |  |  |  | 16.2 | 16.9 | 17.5 | top |  |
-| 24 | Slaghide Gauntlets of Arcane Wrath (13258, suffix 1820) | 15.6 |  |  |  | 15.6 | 16.5 | 17.3 | top, guide |  |
-| 25 | Mystical Gloves of Magic (10176, suffix 990433) | 15.7 |  |  |  | 15.7 | 16.3 | 16.9 | top |  |
-| 28 | Jadefire Gloves of Magic (15393, suffix 990433) | 15.7 |  |  |  | 15.7 | 16.3 | 16.9 | top |  |
-| 29 | Devilsaur Gauntlets (15063) | 6.8 |  |  | 9.0 | 15.8 | 16.4 | 16.4 | top |  |
-| 30 | Stormshroud Gloves (21278) | 15.8 |  |  |  | 15.8 | 16.4 | 7.4 | top, unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 36 | Withering Grips (280064) | 14.1 |  |  |  | 14.1 | 14.7 | 15.2 | guide |  |
-| 39 | Dreadmist Wraps (16705) | 10.2 |  |  | 4.7 | 14.9 | 15.0 | 6.0 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 44 | Magister's Gloves (16684) | 7.3 |  |  | 4.7 | 12.0 | 12.3 | 12.6 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 45 | Ogreseer Fists (11665) | 11.5 |  |  |  | 11.5 | 12.0 | 12.4 | guide |  |
-| 51 | Feralheart Gauntlets (226784) | 7.7 |  |  | 3.0 | 10.7 | 11.0 | 11.3 | set partner |  |
-| 55 | Devout Gloves (16692) | 5.2 |  |  | 4.7 | 9.9 | 10.2 | 10.3 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 59 | Wildheart Gloves (16717) | 4.3 |  |  | 4.7 | 9.0 | 9.2 | 9.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 77 | Feralheart Fists (226793) | 1.3 |  |  | 3.0 | 4.3 | 4.4 | 4.4 | set partner |  |
-| 80 | Feralheart Grips (226802) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
-| 107 | Shadowcraft Gloves (16712) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 1 | Grovekeeper Grips (281003) | 19.3 |  |  | 8.2 | 27.5 | 28.3 | 29.1 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 2 | Sandworm Skin Gloves (20716) | 21.8 |  |  |  | 21.8 | 22.7 | 23.5 | top |  |
+| 3 | Master's Gloves of Magic (10251, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top, guide |  |
+| 4 | Adventurer's Gloves of Magic (10260, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top |  |
+| 5 | Eternal Gloves of Magic (14333, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top |  |
+| 6 | Supreme Gloves of Magic (15438, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top, guide |  |
+| 7 | Feralheart Hands (226777) | 16.6 |  |  | 3.0 | 19.6 | 20.3 | 20.9 | top, current | yes |
+| 8 | Hands of Power (13253) | 19.2 |  |  |  | 19.2 | 20.0 | 20.7 | top, guide |  |
+| 9 | High Councillor's Gloves of Magic (10140, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
+| 10 | Mighty Gauntlets of Magic (10149, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
+| 11 | Resplendent Gauntlets of Magic (14323, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
+| 12 | Grand Gauntlets of Magic (15192, suffix 990454) | 18.1 |  |  |  | 18.1 | 18.7 | 19.4 | top |  |
+| 13 | Grovekeeper Grips (273885) | 17.5 |  |  |  | 17.5 | 18.2 | 18.9 | top, guide |  |
+| 14 | Elegant Gloves of Magic (10214, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
+| 15 | Nightshade Gloves of Magic (10225, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
+| 16 | Celestial Handwraps of Magic (14314, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
+| 17 | Peerless Gloves of Magic (15429, suffix 990392) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
+| 18 | Earth Warder's Gloves (21318) | 17.3 |  |  |  | 17.3 | 17.9 | 18.6 | top |  |
+| 19 | Compound Gloves (287018) | 17.7 |  |  |  | 17.7 | 18.0 | 9.3 | top, guide |  |
+| 20 | Councillor's Gloves of Magic (10099, suffix 990428) | 16.5 |  |  |  | 16.5 | 17.1 | 17.7 | top |  |
+| 21 | Wanderer's Gloves of Magic (10110, suffix 990428) | 16.5 |  |  |  | 16.5 | 17.1 | 17.7 | top |  |
+| 22 | Bonecaster's Gloves of Magic (14302, suffix 990428) | 16.5 |  |  |  | 16.5 | 17.1 | 17.7 | top |  |
+| 23 | Gloves of Unbound Thought (279485) | 16.2 |  |  |  | 16.2 | 17.0 | 17.5 | top |  |
+| 24 | Hands of the Ancestors (278947) | 16.2 |  |  |  | 16.2 | 16.9 | 17.5 | top |  |
+| 25 | Slaghide Gauntlets of Arcane Wrath (13258, suffix 1820) | 15.6 |  |  |  | 15.6 | 16.5 | 17.3 | top, guide |  |
+| 29 | Jadefire Gloves of Magic (15393, suffix 990433) | 15.7 |  |  |  | 15.7 | 16.3 | 16.9 | top |  |
+| 30 | Devilsaur Gauntlets (15063) | 6.8 |  |  | 9.0 | 15.8 | 16.4 | 16.4 | top |  |
+| 31 | Stormshroud Gloves (21278) | 15.8 |  |  |  | 15.8 | 16.4 | 7.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 37 | Grovekeeper Handguards (280965) | 12.8 |  |  | 1.8 | 14.6 | 15.4 | 15.6 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 38 | Withering Grips (280064) | 14.1 |  |  |  | 14.1 | 14.7 | 15.2 | guide |  |
+| 41 | Dreadmist Wraps (16705) | 10.2 |  |  | 4.7 | 14.9 | 15.0 | 6.0 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 46 | Magister's Gloves (16684) | 7.3 |  |  | 4.7 | 12.0 | 12.3 | 12.6 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 47 | Ogreseer Fists (11665) | 11.5 |  |  |  | 11.5 | 12.0 | 12.4 | guide |  |
+| 53 | Feralheart Gauntlets (226784) | 7.7 |  |  | 3.0 | 10.7 | 11.0 | 11.3 | set partner |  |
+| 57 | Devout Gloves (16692) | 5.2 |  |  | 4.7 | 9.9 | 10.2 | 10.3 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 61 | Wildheart Gloves (16717) | 4.3 |  |  | 4.7 | 9.0 | 9.2 | 9.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 79 | Feralheart Fists (226793) | 1.3 |  |  | 3.0 | 4.3 | 4.4 | 4.4 | set partner |  |
+| 82 | Feralheart Grips (226802) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
+| 109 | Shadowcraft Gloves (16712) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 131 | Grovekeeper Gauntlets (280991) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Grovekeeper Rage: 3 piece bonus not modelled |  |
 
 ## waist (38 of 965 options)
 
@@ -371,57 +376,59 @@ Weights per point (the six largest):
 | 76 | Feralheart Waistguard (226797) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
 | 94 | Shadowcraft Belt (16713) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## legs (41 of 1311 options)
+## legs (43 of 1315 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Ironfeather Leggings (252486) | 39.0 |  |  |  | 39.0 | 40.8 | 42.1 | top, current | yes |
 | 2 | Miststalker Leggings (278414) | 38.4 |  |  |  | 38.4 | 40.3 | 41.5 | top |  |
 | 3 | Wildweave Pants (278389) | 32.4 |  |  |  | 32.4 | 33.4 | 25.2 | top |  |
-| 4 | High Councillor's Pants of Magic (10141, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 5 | Mighty Leggings of Magic (10152, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top, guide |  |
-| 6 | Master's Leggings of Magic (10252, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top, guide |  |
-| 7 | Adventurer's Legguards of Magic (10262, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 8 | Eternal Sarong of Magic (14334, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 9 | Supreme Leggings of Magic (15440, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
-| 10 | Elegant Leggings of Magic (10217, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top, guide |  |
-| 11 | Nightshade Leggings of Magic (10227, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 12 | Grand Legguards of Magic (15194, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
-| 13 | Skyshroud Leggings (13170) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top, guide |  |
-| 14 | Feralheart Kilt (226779) | 21.7 |  |  | 3.0 | 24.7 | 25.6 | 26.4 | top, guide |  |
-| 15 | Sentinel's Silk Leggings (22752) | 24.4 |  |  |  | 24.4 | 25.4 | 26.3 | top |  |
-| 16 | Moonscribe Trousers (278520) | 24.4 |  |  |  | 24.4 | 25.5 | 26.3 | top |  |
-| 17 | Leggings of Arcana (12756) | 23.8 |  |  |  | 23.8 | 24.7 | 25.6 | top |  |
-| 18 | Celestial Kilt of Magic (14315, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
-| 19 | Resplendent Sarong of Magic (14324, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
-| 20 | Peerless Leggings of Magic (15431, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
-| 21 | Dreadspun Legwraps (278934) | 23.3 |  |  |  | 23.3 | 24.4 | 25.2 | top |  |
-| 22 | Councillor's Pants of Magic (10101, suffix 990527) | 22.8 |  |  |  | 22.8 | 23.6 | 24.5 | top |  |
-| 23 | Wanderer's Leggings of Magic (10112, suffix 990527) | 22.8 |  |  |  | 22.8 | 23.6 | 24.5 | top |  |
-| 24 | Bonecaster's Sarong of Magic (14305, suffix 990527) | 22.8 |  |  |  | 22.8 | 23.6 | 24.5 | top |  |
-| 27 | Arachnidian Legguards of Magic (14295, suffix 990298) | 22.0 |  |  |  | 22.0 | 22.8 | 23.7 | top |  |
-| 29 | Cabochon-Stitched Leggings (278663) | 21.7 |  |  |  | 21.7 | 22.9 | 23.5 | top |  |
-| 37 | Luminary Kilt (11823) | 19.9 |  |  |  | 19.9 | 20.7 | 21.4 | guide |  |
-| 42 | Magister's Leggings (16687) | 15.6 |  |  | 4.7 | 20.3 | 20.6 | 12.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 44 | Grovekeeper Trousers (273884) | 18.9 |  |  |  | 18.9 | 19.7 | 20.4 | guide |  |
-| 54 | Dreadmist Leggings (16699) | 11.2 |  |  | 4.7 | 15.9 | 16.4 | 16.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 55 | Devilsaur Leggings (15062) | 6.8 |  |  | 9.0 | 15.8 | 16.4 | 16.4 | set partner |  |
-| 57 | The Postmaster's Trousers (13389) | 12.8 |  |  | 2.4 | 15.1 | 15.7 | 16.2 | set partner |  |
-| 64 | Ghostloom Leggings (14545) | 14.1 |  |  |  | 14.1 | 14.7 | 15.2 | guide |  |
-| 65 | Stormshroud Pants (15057) | 13.6 |  |  |  | 13.6 | 14.7 | 14.8 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 68 | Feralheart Pants (226787) | 9.9 |  |  | 3.0 | 12.9 | 13.4 | 13.7 | set partner |  |
-| 71 | Devout Skirt (16694) | 8.2 |  |  | 4.7 | 12.9 | 13.3 | 13.6 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 73 | Wildheart Kilt (16719) | 8.1 |  |  | 4.7 | 12.8 | 13.2 | 13.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 91 | Defias Enforcer's Legguards (276746) | 9.0 |  |  |  | 9.0 | 9.0 | 0.0 | unvalued: set not in the sim |  |
-| 103 | Feralheart Trousers (226791) | 1.6 |  |  | 3.0 | 4.6 | 4.7 | 4.7 | set partner |  |
-| 104 | Feralheart Legguards (226799) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
-| 122 | Shadowcraft Pants (16709) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 4 | Grovekeeper Trousers (281001) | 19.9 |  |  | 8.2 | 28.1 | 28.9 | 29.6 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 5 | High Councillor's Pants of Magic (10141, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 6 | Mighty Leggings of Magic (10152, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top, guide |  |
+| 7 | Master's Leggings of Magic (10252, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top, guide |  |
+| 8 | Adventurer's Legguards of Magic (10262, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 9 | Eternal Sarong of Magic (14334, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 10 | Supreme Leggings of Magic (15440, suffix 990558) | 25.9 |  |  |  | 25.9 | 26.9 | 27.9 | top |  |
+| 11 | Elegant Leggings of Magic (10217, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top, guide |  |
+| 12 | Nightshade Leggings of Magic (10227, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 13 | Grand Legguards of Magic (15194, suffix 990568) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top |  |
+| 14 | Skyshroud Leggings (13170) | 25.1 |  |  |  | 25.1 | 26.1 | 27.0 | top, guide |  |
+| 15 | Feralheart Kilt (226779) | 21.7 |  |  | 3.0 | 24.7 | 25.6 | 26.4 | top, guide |  |
+| 16 | Sentinel's Silk Leggings (22752) | 24.4 |  |  |  | 24.4 | 25.4 | 26.3 | top |  |
+| 17 | Moonscribe Trousers (278520) | 24.4 |  |  |  | 24.4 | 25.5 | 26.3 | top |  |
+| 18 | Leggings of Arcana (12756) | 23.8 |  |  |  | 23.8 | 24.7 | 25.6 | top |  |
+| 19 | Celestial Kilt of Magic (14315, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
+| 20 | Resplendent Sarong of Magic (14324, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
+| 21 | Peerless Leggings of Magic (15431, suffix 990537) | 23.5 |  |  |  | 23.5 | 24.4 | 25.4 | top |  |
+| 22 | Dreadspun Legwraps (278934) | 23.3 |  |  |  | 23.3 | 24.4 | 25.2 | top |  |
+| 23 | Councillor's Pants of Magic (10101, suffix 990527) | 22.8 |  |  |  | 22.8 | 23.6 | 24.5 | top |  |
+| 24 | Wanderer's Leggings of Magic (10112, suffix 990527) | 22.8 |  |  |  | 22.8 | 23.6 | 24.5 | top |  |
+| 25 | Bonecaster's Sarong of Magic (14305, suffix 990527) | 22.8 |  |  |  | 22.8 | 23.6 | 24.5 | top |  |
+| 38 | Luminary Kilt (11823) | 19.9 |  |  |  | 19.9 | 20.7 | 21.4 | guide |  |
+| 43 | Magister's Leggings (16687) | 15.6 |  |  | 4.7 | 20.3 | 20.6 | 12.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 45 | Grovekeeper Trousers (273884) | 18.9 |  |  |  | 18.9 | 19.7 | 20.4 | guide |  |
+| 55 | Dreadmist Leggings (16699) | 11.2 |  |  | 4.7 | 15.9 | 16.4 | 16.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 56 | Devilsaur Leggings (15062) | 6.8 |  |  | 9.0 | 15.8 | 16.4 | 16.4 | set partner |  |
+| 58 | The Postmaster's Trousers (13389) | 12.8 |  |  | 2.4 | 15.1 | 15.7 | 16.2 | set partner |  |
+| 65 | Ghostloom Leggings (14545) | 14.1 |  |  |  | 14.1 | 14.7 | 15.2 | guide |  |
+| 66 | Stormshroud Pants (15057) | 13.6 |  |  |  | 13.6 | 14.7 | 14.8 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 67 | Grovekeeper Legguards (280971) | 12.0 |  |  | 1.8 | 13.8 | 14.3 | 14.7 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 70 | Feralheart Pants (226787) | 9.9 |  |  | 3.0 | 12.9 | 13.4 | 13.7 | set partner |  |
+| 73 | Devout Skirt (16694) | 8.2 |  |  | 4.7 | 12.9 | 13.3 | 13.6 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 75 | Wildheart Kilt (16719) | 8.1 |  |  | 4.7 | 12.8 | 13.2 | 13.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 93 | Defias Enforcer's Legguards (276746) | 9.0 |  |  |  | 9.0 | 9.0 | 0.0 | unvalued: set not in the sim |  |
+| 105 | Feralheart Trousers (226791) | 1.6 |  |  | 3.0 | 4.6 | 4.7 | 4.7 | set partner |  |
+| 106 | Feralheart Legguards (226799) | 0.0 |  |  | 3.0 | 3.0 | 3.0 | 3.0 | set partner |  |
+| 110 | Grovekeeper Kilt (280995) | 2.2 |  |  |  | 2.2 | 2.3 | 2.4 | unvalued: Grovekeeper Ferocity: 3 piece bonus not modelled |  |
+| 125 | Shadowcraft Pants (16709) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 151 | Grovekeeper Leggings (280989) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: Grovekeeper Rage: 3 piece bonus not modelled |  |
 
 ## feet (43 of 1105 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Grovekeeper Stompers (281002) | 21.7 |  |  | 4.5 | 26.2 | 26.7 | 18.2 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
+| 1 | Grovekeeper Stompers (281002) | 21.7 |  |  | 8.2 | 29.9 | 30.4 | 21.9 | top, unvalued: Grovekeeper Eclipse: 3 piece bonus not modelled |  |
 | 2 | Feralheart Galoshes (226774) | 19.3 |  |  | 3.0 | 22.3 | 23.1 | 23.9 | top, current | yes |
 | 3 | Master's Boots of Magic (10247, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top |  |
 | 4 | Supreme Shoes of Magic (15435, suffix 990447) | 19.6 |  |  |  | 19.6 | 20.4 | 21.1 | top, guide |  |
@@ -452,9 +459,9 @@ Weights per point (the six largest):
 | 38 | Magister's Boots (16682) | 8.9 |  |  | 4.7 | 13.6 | 14.0 | 14.3 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 39 | Highlander's Cloth Boots (20054) | 10.5 |  |  | 2.3 | 12.8 | 13.2 | 13.6 | set partner |  |
 | 43 | Dreadmist Sandals (16704) | 8.0 |  |  | 4.7 | 12.7 | 13.0 | 13.3 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 45 | The Postmaster's Treads (13391) | 9.0 |  |  | 2.4 | 11.4 | 11.8 | 12.1 | set partner |  |
-| 48 | Stormcloth Boots (10039) | 10.8 |  |  |  | 10.8 | 11.1 | 11.4 | unvalued: set not in the sim |  |
-| 49 | Grovekeeper Boots (280967) | 10.0 |  |  | 0.0 | 10.0 | 10.5 | 10.8 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 44 | Grovekeeper Boots (280967) | 10.0 |  |  | 1.8 | 11.8 | 12.3 | 12.6 | unvalued: Grovekeeper (Restoration): 3 piece bonus not modelled |  |
+| 46 | The Postmaster's Treads (13391) | 9.0 |  |  | 2.4 | 11.4 | 11.8 | 12.1 | set partner |  |
+| 49 | Stormcloth Boots (10039) | 10.8 |  |  |  | 10.8 | 11.1 | 11.4 | unvalued: set not in the sim |  |
 | 51 | Feralheart Sandals (226781) | 7.2 |  |  | 3.0 | 10.2 | 10.5 | 10.8 | set partner |  |
 | 54 | Devout Sandals (16691) | 4.4 |  |  | 4.7 | 9.1 | 9.3 | 9.5 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 56 | Wildheart Boots (16715) | 4.3 |  |  | 4.7 | 9.0 | 9.2 | 9.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |

@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 903.25,
   "made": "2026-12-10",
-  "sim": "40439729bbcc+",
+  "sim": "3ea148999cda",
   "slots": {
     "head": [
       {
@@ -861,6 +861,13 @@
         "note": "Forever item with no source on wowhead yet"
       },
       {
+        "id": 281000,
+        "name": "Grovekeeper Vest",
+        "dps": 878.27,
+        "loss": 24.98,
+        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
         "id": 10143,
         "suffix": 990558,
         "name": "High Councillor's Robe of Magic",
@@ -968,13 +975,6 @@
         "dps": 877.18,
         "loss": 26.07,
         "note": "Random world drop · BoE"
-      },
-      {
-        "id": 278307,
-        "name": "Starshaper Vestments",
-        "dps": 876.57,
-        "loss": 26.68,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
     "wrist": [
@@ -1241,6 +1241,13 @@
         "note": "Random world drop · BoE"
       },
       {
+        "id": 281003,
+        "name": "Grovekeeper Grips",
+        "dps": 887.28,
+        "loss": 15.97,
+        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
         "id": 15192,
         "suffix": 990454,
         "name": "Grand Gauntlets of Magic",
@@ -1351,13 +1358,6 @@
         "dps": 884.63,
         "loss": 18.62,
         "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10110,
-        "suffix": 990428,
-        "name": "Wanderer's Gloves of Magic",
-        "dps": 884.63,
-        "loss": 18.62
       }
     ],
     "waist": [
@@ -1734,19 +1734,18 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 278663,
-        "name": "Cabochon-Stitched Leggings",
-        "dps": 886.07,
-        "loss": 17.18,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "id": 226779,
+        "name": "Feralheart Kilt",
+        "dps": 885.5,
+        "loss": 17.75,
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
-        "id": 14295,
-        "suffix": 990298,
-        "name": "Arachnidian Legguards of Magic",
-        "dps": 885.7,
-        "loss": 17.55,
-        "note": "Random world drop · BoE"
+        "id": 281001,
+        "name": "Grovekeeper Trousers",
+        "dps": 884.02,
+        "loss": 19.23,
+        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       }
     ],
     "feet": [

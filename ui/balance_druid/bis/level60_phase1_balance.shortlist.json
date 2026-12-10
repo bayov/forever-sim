@@ -47,7 +47,7 @@
    "Spirit 0.0002"
   ]
  },
- "seconds": 17.194807038,
+ "seconds": 0.233036056,
  "slots": {
   "back": [
    {
@@ -844,6 +844,31 @@
    },
    {
     "slot": "chest",
+    "id": 281000,
+    "name": "Grovekeeper Vest",
+    "stats": [
+     27.15017532336812,
+     27.835664849189826,
+     17.605270541414868
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 8.21292863139588,
+    "total": [
+     35.363103954764,
+     36.04859348058571,
+     25.818199172810747
+    ],
+    "rank": 2,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
     "id": 280057,
     "name": "Robes of Dark Summons",
     "stats": [
@@ -859,8 +884,8 @@
      33.34310089202427,
      17.74971610557968
     ],
-    "rank": 2,
-    "needN": 2,
+    "rank": 3,
+    "needN": 3,
     "reasons": [
      "top",
      "guide"
@@ -883,7 +908,7 @@
      29.096545475533475,
      30.135499253526863
     ],
-    "rank": 3,
+    "rank": 4,
     "needN": 2,
     "reasons": [
      "top",
@@ -908,7 +933,7 @@
      27.685336386975848,
      28.737635599509957
     ],
-    "rank": 4,
+    "rank": 5,
     "needN": 7,
     "reasons": [
      "top",
@@ -933,7 +958,7 @@
      27.685336386975848,
      28.737635599509957
     ],
-    "rank": 5,
+    "rank": 6,
     "needN": 6,
     "reasons": [
      "top"
@@ -957,7 +982,7 @@
      27.685336386975848,
      28.737635599509957
     ],
-    "rank": 6,
+    "rank": 7,
     "needN": 3,
     "reasons": [
      "top"
@@ -981,7 +1006,7 @@
      27.685336386975848,
      28.737635599509957
     ],
-    "rank": 7,
+    "rank": 8,
     "needN": 4,
     "reasons": [
      "top"
@@ -1005,7 +1030,7 @@
      27.685336386975848,
      28.737635599509957
     ],
-    "rank": 8,
+    "rank": 9,
     "needN": 5,
     "reasons": [
      "top"
@@ -1029,7 +1054,7 @@
      27.685336386975848,
      28.737635599509957
     ],
-    "rank": 9,
+    "rank": 10,
     "needN": 8,
     "reasons": [
      "top"
@@ -1053,7 +1078,7 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 10,
+    "rank": 11,
     "needN": 10,
     "reasons": [
      "top"
@@ -1077,7 +1102,7 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 11,
+    "rank": 12,
     "needN": 9,
     "reasons": [
      "top"
@@ -1101,7 +1126,7 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 12,
+    "rank": 13,
     "needN": 11,
     "reasons": [
      "top"
@@ -1125,7 +1150,7 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 13,
+    "rank": 14,
     "needN": 12,
     "reasons": [
      "top"
@@ -1149,7 +1174,7 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 14,
+    "rank": 15,
     "needN": 14,
     "reasons": [
      "top"
@@ -1173,7 +1198,7 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 15,
+    "rank": 16,
     "needN": 13,
     "reasons": [
      "top"
@@ -1196,7 +1221,7 @@
      26.778070511214004,
      27.74796545888897
     ],
-    "rank": 16,
+    "rank": 17,
     "needN": 15,
     "reasons": [
      "top"
@@ -1219,7 +1244,7 @@
      26.606577741188637,
      27.285747708340512
     ],
-    "rank": 17,
+    "rank": 18,
     "needN": 16,
     "reasons": [
      "top",
@@ -1243,8 +1268,8 @@
      27.172614223220467,
      9.458549266695378
     ],
-    "rank": 18,
-    "needN": 4,
+    "rank": 19,
+    "needN": 5,
     "reasons": [
      "top"
     ]
@@ -1267,7 +1292,7 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 19,
+    "rank": 20,
     "needN": 19,
     "reasons": [
      "top"
@@ -1291,7 +1316,7 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 20,
+    "rank": 21,
     "needN": 20,
     "reasons": [
      "top"
@@ -1315,7 +1340,7 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 21,
+    "rank": 22,
     "needN": 18,
     "reasons": [
      "top"
@@ -1339,7 +1364,7 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 22,
+    "rank": 23,
     "needN": 17,
     "reasons": [
      "top"
@@ -1363,7 +1388,7 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 23,
+    "rank": 24,
     "needN": 21,
     "reasons": [
      "top"
@@ -1387,7 +1412,7 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 24,
+    "rank": 25,
     "needN": 22,
     "reasons": [
      "top"
@@ -1410,8 +1435,8 @@
      26.287555631274063,
      26.976056647093543
     ],
-    "rank": 25,
-    "needN": 19,
+    "rank": 26,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -1433,32 +1458,8 @@
      25.71629969000935,
      26.61267877277649
     ],
-    "rank": 26,
+    "rank": 27,
     "needN": 24,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "chest",
-    "id": 14303,
-    "suffix": 990537,
-    "name": "Bonecaster's Shroud of Magic",
-    "stats": [
-     23.54572996134081,
-     24.4282379885081,
-     25.356737293685256
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     23.54572996134081,
-     24.4282379885081,
-     25.356737293685256
-    ],
-    "rank": 30,
-    "needN": 25,
     "reasons": [
      "top"
     ]
@@ -1480,8 +1481,8 @@
      23.782344942314744,
      24.649649808296044
     ],
-    "rank": 32,
-    "needN": 30,
+    "rank": 33,
+    "needN": 31,
     "reasons": [
      "guide"
     ]
@@ -1503,8 +1504,8 @@
      22.276943130137248,
      23.101122830309365
     ],
-    "rank": 45,
-    "needN": 43,
+    "rank": 46,
+    "needN": 44,
     "reasons": [
      "guide"
     ]
@@ -1526,8 +1527,8 @@
      21.49282464143178,
      22.25337486461405
     ],
-    "rank": 49,
-    "needN": 47,
+    "rank": 50,
+    "needN": 48,
     "reasons": [
      "guide"
     ]
@@ -1549,8 +1550,8 @@
      21.21844842469313,
      21.7678337919091
     ],
-    "rank": 56,
-    "needN": 50,
+    "rank": 57,
+    "needN": 51,
     "reasons": [
      "guide"
     ]
@@ -1572,8 +1573,8 @@
      19.775873236587614,
      20.38167357557369
     ],
-    "rank": 60,
-    "needN": 58,
+    "rank": 61,
+    "needN": 59,
     "reasons": [
      "set partner"
     ]
@@ -1595,8 +1596,8 @@
      18.350512208164393,
      18.79009298846695
     ],
-    "rank": 63,
-    "needN": 61,
+    "rank": 64,
+    "needN": 62,
     "reasons": [
      "unvalued"
     ],
@@ -1619,8 +1620,8 @@
      14.998191339393893,
      15.408551666168579
     ],
-    "rank": 76,
-    "needN": 74,
+    "rank": 77,
+    "needN": 75,
     "reasons": [
      "set partner"
     ]
@@ -1642,12 +1643,36 @@
      14.69124824058747,
      14.803078762786527
     ],
-    "rank": 79,
-    "needN": 76,
+    "rank": 80,
+    "needN": 77,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "Stormshroud Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 280974,
+    "name": "Grovekeeper Chestguard",
+    "stats": [
+     12.00391591602924,
+     12.535804045645477,
+     12.955904523596121
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.7672506795785239,
+    "total": [
+     13.771166595607763,
+     14.303054725224001,
+     14.723155203174645
+    ],
+    "rank": 81,
+    "needN": 79,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
    },
    {
     "slot": "chest",
@@ -1666,8 +1691,8 @@
      13.726237440031262,
      14.001328184961668
     ],
-    "rank": 80,
-    "needN": 78,
+    "rank": 82,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -1690,8 +1715,8 @@
      12.173871415637386,
      12.39204934219783
     ],
-    "rank": 85,
-    "needN": 83,
+    "rank": 87,
+    "needN": 85,
     "reasons": [
      "unvalued"
     ],
@@ -1714,8 +1739,8 @@
      12.019618494235939,
      12.104754208863335
     ],
-    "rank": 87,
-    "needN": 85,
+    "rank": 89,
+    "needN": 87,
     "reasons": [
      "set partner"
     ]
@@ -1737,8 +1762,8 @@
      10.730511871132006,
      10.90301253436874
     ],
-    "rank": 93,
-    "needN": 91,
+    "rank": 95,
+    "needN": 93,
     "reasons": [
      "unvalued"
     ],
@@ -1761,8 +1786,8 @@
      7.219259688919374,
      0
     ],
-    "rank": 108,
-    "needN": 103,
+    "rank": 110,
+    "needN": 105,
     "reasons": [
      "unvalued"
     ],
@@ -1785,11 +1810,35 @@
      3.0152890637968617,
      3.0152890637968617
     ],
-    "rank": 113,
-    "needN": 109,
+    "rank": 115,
+    "needN": 111,
     "reasons": [
      "set partner"
     ]
+   },
+   {
+    "slot": "chest",
+    "id": 280994,
+    "name": "Grovekeeper Leathers",
+    "stats": [
+     1.8075119231978078,
+     1.9351561951695655,
+     1.9692467242854126
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     1.8075119231978078,
+     1.9351561951695655,
+     1.9692467242854126
+    ],
+    "rank": 122,
+    "needN": 118,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Ferocity: 3 piece bonus not modelled"
    },
    {
     "slot": "chest",
@@ -1808,12 +1857,36 @@
      0,
      0
     ],
-    "rank": 160,
-    "needN": 163,
+    "rank": 163,
+    "needN": 167,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "chest",
+    "id": 280988,
+    "name": "Grovekeeper Armor",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 168,
+    "needN": 148,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled"
    },
    {
     "slot": "chest",
@@ -1832,8 +1905,8 @@
      0,
      0
     ],
-    "rank": 167,
-    "needN": 135,
+    "rank": 171,
+    "needN": 138,
     "reasons": [
      "unvalued"
     ],
@@ -1852,11 +1925,11 @@
     ],
     "effects": 0,
     "weapon": 0,
-    "set": 4.497680534824383,
+    "set": 8.21292863139588,
     "total": [
-     26.187071289146616,
-     26.718530293268167,
-     18.159410849190145
+     29.902319385718112,
+     30.433778389839663,
+     21.874658945761645
     ],
     "rank": 1,
     "needN": 1,
@@ -1910,7 +1983,7 @@
      21.13061441140438
     ],
     "rank": 3,
-    "needN": 2,
+    "needN": 3,
     "reasons": [
      "top"
     ]
@@ -1934,7 +2007,7 @@
      21.13061441140438
     ],
     "rank": 4,
-    "needN": 3,
+    "needN": 4,
     "reasons": [
      "top",
      "guide"
@@ -1982,7 +2055,7 @@
      19.720224524484664
     ],
     "rank": 6,
-    "needN": 4,
+    "needN": 5,
     "reasons": [
      "top",
      "guide"
@@ -2007,7 +2080,7 @@
      19.44016525849203
     ],
     "rank": 7,
-    "needN": 8,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -2031,7 +2104,7 @@
      19.44016525849203
     ],
     "rank": 8,
-    "needN": 9,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -2055,7 +2128,7 @@
      19.44016525849203
     ],
     "rank": 9,
-    "needN": 5,
+    "needN": 6,
     "reasons": [
      "top"
     ]
@@ -2079,7 +2152,7 @@
      19.44016525849203
     ],
     "rank": 10,
-    "needN": 6,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -2103,7 +2176,7 @@
      19.44016525849203
     ],
     "rank": 11,
-    "needN": 7,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -2127,7 +2200,7 @@
      18.594940682035855
     ],
     "rank": 12,
-    "needN": 12,
+    "needN": 13,
     "reasons": [
      "top"
     ]
@@ -2151,7 +2224,7 @@
      18.594940682035855
     ],
     "rank": 13,
-    "needN": 13,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -2175,7 +2248,7 @@
      18.594940682035855
     ],
     "rank": 14,
-    "needN": 11,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -2199,7 +2272,7 @@
      18.594940682035855
     ],
     "rank": 15,
-    "needN": 15,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -2223,7 +2296,7 @@
      18.594940682035855
     ],
     "rank": 16,
-    "needN": 14,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -2269,7 +2342,7 @@
      18.594940682035855
     ],
     "rank": 18,
-    "needN": 10,
+    "needN": 11,
     "reasons": [
      "top",
      "guide"
@@ -2585,6 +2658,30 @@
    },
    {
     "slot": "feet",
+    "id": 280967,
+    "name": "Grovekeeper Boots",
+    "stats": [
+     10.033202862227213,
+     10.507656574331003,
+     10.842212235145897
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.7672506795785239,
+    "total": [
+     11.800453541805737,
+     12.274907253909527,
+     12.609462914724421
+    ],
+    "rank": 44,
+    "needN": 42,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
     "id": 13391,
     "name": "The Postmaster's Treads",
     "stats": [
@@ -2600,8 +2697,8 @@
      11.756274627474625,
      12.071349985937607
     ],
-    "rank": 45,
-    "needN": 43,
+    "rank": 46,
+    "needN": 44,
     "reasons": [
      "set partner"
     ]
@@ -2623,36 +2720,12 @@
      11.051166364337632,
      11.353882111708822
     ],
-    "rank": 48,
-    "needN": 46,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "set not in the sim"
-   },
-   {
-    "slot": "feet",
-    "id": 280967,
-    "name": "Grovekeeper Boots",
-    "stats": [
-     10.033202862227213,
-     10.507656574331003,
-     10.842212235145897
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0.0025470891252439287,
-    "total": [
-     10.035749951352457,
-     10.510203663456247,
-     10.844759324271141
-    ],
     "rank": 49,
     "needN": 47,
     "reasons": [
      "unvalued"
     ],
-    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
+    "unvalued": "set not in the sim"
    },
    {
     "slot": "feet",
@@ -3627,6 +3700,31 @@
   "hands": [
    {
     "slot": "hands",
+    "id": 281003,
+    "name": "Grovekeeper Grips",
+    "stats": [
+     19.33259655054266,
+     20.125648271766398,
+     20.84550836693347
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 8.21292863139588,
+    "total": [
+     27.54552518193854,
+     28.338576903162277,
+     29.05843699832935
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
     "id": 20716,
     "name": "Sandworm Skin Gloves",
     "stats": [
@@ -3642,8 +3740,8 @@
      22.67654140221785,
      23.524365965847235
     ],
-    "rank": 1,
-    "needN": 1,
+    "rank": 2,
+    "needN": 2,
     "reasons": [
      "top"
     ]
@@ -3666,8 +3764,8 @@
      20.356864990423418,
      21.13061441140438
     ],
-    "rank": 2,
-    "needN": 4,
+    "rank": 3,
+    "needN": 5,
     "reasons": [
      "top",
      "guide"
@@ -3691,8 +3789,8 @@
      20.356864990423418,
      21.13061441140438
     ],
-    "rank": 3,
-    "needN": 2,
+    "rank": 4,
+    "needN": 3,
     "reasons": [
      "top"
     ]
@@ -3715,8 +3813,8 @@
      20.356864990423418,
      21.13061441140438
     ],
-    "rank": 4,
-    "needN": 3,
+    "rank": 5,
+    "needN": 4,
     "reasons": [
      "top"
     ]
@@ -3739,8 +3837,8 @@
      20.356864990423418,
      21.13061441140438
     ],
-    "rank": 5,
-    "needN": 5,
+    "rank": 6,
+    "needN": 6,
     "reasons": [
      "top",
      "guide"
@@ -3763,8 +3861,8 @@
      20.28343720917611,
      20.903142260443502
     ],
-    "rank": 6,
-    "needN": 6,
+    "rank": 7,
+    "needN": 7,
     "reasons": [
      "top",
      "current"
@@ -3788,8 +3886,8 @@
      19.97234477379855,
      20.70610958124694
     ],
-    "rank": 7,
-    "needN": 7,
+    "rank": 8,
+    "needN": 8,
     "reasons": [
      "top",
      "guide"
@@ -3813,8 +3911,8 @@
      18.728315791189544,
      19.44016525849203
     ],
-    "rank": 8,
-    "needN": 9,
+    "rank": 9,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -3837,8 +3935,8 @@
      18.728315791189544,
      19.44016525849203
     ],
-    "rank": 9,
-    "needN": 10,
+    "rank": 10,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -3861,8 +3959,8 @@
      18.728315791189544,
      19.44016525849203
     ],
-    "rank": 10,
-    "needN": 11,
+    "rank": 11,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -3885,8 +3983,8 @@
      18.728315791189544,
      19.44016525849203
     ],
-    "rank": 11,
-    "needN": 8,
+    "rank": 12,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -3908,8 +4006,8 @@
      18.2206481875083,
      18.873738253408916
     ],
-    "rank": 12,
-    "needN": 12,
+    "rank": 13,
+    "needN": 13,
     "reasons": [
      "top",
      "guide"
@@ -3933,8 +4031,8 @@
      17.914041191572608,
      18.594940682035855
     ],
-    "rank": 13,
-    "needN": 15,
+    "rank": 14,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -3957,8 +4055,8 @@
      17.914041191572608,
      18.594940682035855
     ],
-    "rank": 14,
-    "needN": 16,
+    "rank": 15,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -3981,8 +4079,8 @@
      17.914041191572608,
      18.594940682035855
     ],
-    "rank": 15,
-    "needN": 13,
+    "rank": 16,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -4005,8 +4103,8 @@
      17.914041191572608,
      18.594940682035855
     ],
-    "rank": 16,
-    "needN": 17,
+    "rank": 17,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -4028,8 +4126,8 @@
      17.914041191572608,
      18.594940682035855
     ],
-    "rank": 17,
-    "needN": 14,
+    "rank": 18,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -4051,8 +4149,8 @@
      17.98109520693552,
      9.297470341017927
     ],
-    "rank": 18,
-    "needN": 12,
+    "rank": 19,
+    "needN": 13,
     "reasons": [
      "top",
      "guide"
@@ -4076,8 +4174,8 @@
      17.09976659195567,
      17.74971610557968
     ],
-    "rank": 19,
-    "needN": 19,
+    "rank": 20,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -4100,8 +4198,8 @@
      17.09976659195567,
      17.74971610557968
     ],
-    "rank": 20,
-    "needN": 20,
+    "rank": 21,
+    "needN": 21,
     "reasons": [
      "top"
     ]
@@ -4124,8 +4222,8 @@
      17.09976659195567,
      17.74971610557968
     ],
-    "rank": 21,
-    "needN": 18,
+    "rank": 22,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -4147,8 +4245,8 @@
      17.037968760865017,
      17.50063709612936
     ],
-    "rank": 22,
-    "needN": 21,
+    "rank": 23,
+    "needN": 22,
     "reasons": [
      "top"
     ]
@@ -4170,8 +4268,8 @@
      16.86854987329865,
      17.46461006110877
     ],
-    "rank": 23,
-    "needN": 22,
+    "rank": 24,
+    "needN": 23,
     "reasons": [
      "top"
     ]
@@ -4194,35 +4292,11 @@
      16.452134051283483,
      17.304796213776303
     ],
-    "rank": 24,
-    "needN": 23,
+    "rank": 25,
+    "needN": 24,
     "reasons": [
      "top",
      "guide"
-    ]
-   },
-   {
-    "slot": "hands",
-    "id": 10176,
-    "suffix": 990433,
-    "name": "Mystical Gloves of Magic",
-    "stats": [
-     15.69715330756054,
-     16.285491992338734,
-     16.904491529123504
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     15.69715330756054,
-     16.285491992338734,
-     16.904491529123504
-    ],
-    "rank": 25,
-    "needN": 25,
-    "reasons": [
-     "top"
     ]
    },
    {
@@ -4243,8 +4317,8 @@
      16.285491992338734,
      16.904491529123504
     ],
-    "rank": 28,
-    "needN": 24,
+    "rank": 29,
+    "needN": 25,
     "reasons": [
      "top"
     ]
@@ -4266,8 +4340,8 @@
      16.366158425079675,
      16.422073686179203
     ],
-    "rank": 29,
-    "needN": 24,
+    "rank": 30,
+    "needN": 25,
     "reasons": [
      "top"
     ]
@@ -4289,13 +4363,36 @@
      16.369698731442952,
      7.401539381393263
     ],
-    "rank": 30,
-    "needN": 25,
+    "rank": 31,
+    "needN": 26,
     "reasons": [
-     "top",
      "unvalued"
     ],
     "unvalued": "Stormshroud Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 280965,
+    "name": "Grovekeeper Handguards",
+    "stats": [
+     12.797786517146196,
+     13.628604198572209,
+     13.878229948571754
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.7672506795785239,
+    "total": [
+     14.56503719672472,
+     15.395854878150733,
+     15.645480628150278
+    ],
+    "rank": 37,
+    "needN": 35,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
    },
    {
     "slot": "hands",
@@ -4314,8 +4411,8 @@
      14.68709890401633,
      15.211518986972013
     ],
-    "rank": 36,
-    "needN": 34,
+    "rank": 38,
+    "needN": 36,
     "reasons": [
      "guide"
     ]
@@ -4337,8 +4434,8 @@
      14.977008216180245,
      5.974848945176929
     ],
-    "rank": 39,
-    "needN": 36,
+    "rank": 41,
+    "needN": 37,
     "reasons": [
      "unvalued"
     ],
@@ -4361,8 +4458,8 @@
      12.343983014910144,
      12.59472338190066
     ],
-    "rank": 44,
-    "needN": 41,
+    "rank": 46,
+    "needN": 43,
     "reasons": [
      "unvalued"
     ],
@@ -4385,8 +4482,8 @@
      11.967824220141296,
      12.394524296991287
     ],
-    "rank": 45,
-    "needN": 42,
+    "rank": 47,
+    "needN": 44,
     "reasons": [
      "guide"
     ]
@@ -4408,8 +4505,8 @@
      11.049965728365587,
      11.324350958813374
     ],
-    "rank": 51,
-    "needN": 48,
+    "rank": 53,
+    "needN": 50,
     "reasons": [
      "set partner"
     ]
@@ -4431,8 +4528,8 @@
      10.162532045627824,
      10.341632307763906
     ],
-    "rank": 55,
-    "needN": 52,
+    "rank": 57,
+    "needN": 54,
     "reasons": [
      "unvalued"
     ],
@@ -4455,8 +4552,8 @@
      9.210032003498775,
      9.355747251001631
     ],
-    "rank": 59,
-    "needN": 56,
+    "rank": 61,
+    "needN": 58,
     "reasons": [
      "unvalued"
     ],
@@ -4479,8 +4576,8 @@
      4.3975434889179805,
      4.421893866857871
     ],
-    "rank": 77,
-    "needN": 75,
+    "rank": 79,
+    "needN": 77,
     "reasons": [
      "set partner"
     ]
@@ -4502,8 +4599,8 @@
      3.0152890637968617,
      3.0152890637968617
     ],
-    "rank": 80,
-    "needN": 78,
+    "rank": 82,
+    "needN": 80,
     "reasons": [
      "set partner"
     ]
@@ -4525,12 +4622,36 @@
      0,
      0
     ],
-    "rank": 107,
-    "needN": 109,
+    "rank": 109,
+    "needN": 111,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 280991,
+    "name": "Grovekeeper Gauntlets",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 131,
+    "needN": 117,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled"
    }
   ],
   "head": [
@@ -4585,6 +4706,31 @@
    },
    {
     "slot": "head",
+    "id": 280998,
+    "name": "Grovekeeper Cowl",
+    "stats": [
+     25.732781144563262,
+     26.445526254496315,
+     18.027251982333173
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 8.21292863139588,
+    "total": [
+     33.945709775959145,
+     34.6584548858922,
+     26.240180613729052
+    ],
+    "rank": 3,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
     "id": 278615,
     "name": "Crown of the Hollow Queen",
     "stats": [
@@ -4600,36 +4746,11 @@
      30.66425385457019,
      31.772675996086587
     ],
-    "rank": 3,
+    "rank": 4,
     "needN": 2,
     "reasons": [
      "top"
     ]
-   },
-   {
-    "slot": "head",
-    "id": 280998,
-    "name": "Grovekeeper Cowl",
-    "stats": [
-     25.732781144563262,
-     26.445526254496315,
-     18.027251982333173
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 4.497680534824383,
-    "total": [
-     30.230461679387645,
-     30.943206789320698,
-     22.524932517157556
-    ],
-    "rank": 4,
-    "needN": 3,
-    "reasons": [
-     "top",
-     "unvalued"
-    ],
-    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
    },
    {
     "slot": "head",
@@ -4939,7 +5060,7 @@
      25.356737293685256
     ],
     "rank": 17,
-    "needN": 16,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -4963,7 +5084,7 @@
      25.356737293685256
     ],
     "rank": 18,
-    "needN": 15,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -4987,7 +5108,7 @@
      25.356737293685256
     ],
     "rank": 19,
-    "needN": 17,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -5011,7 +5132,7 @@
      24.51151271722908
     ],
     "rank": 20,
-    "needN": 18,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -5035,7 +5156,7 @@
      24.51151271722908
     ],
     "rank": 21,
-    "needN": 20,
+    "needN": 21,
     "reasons": [
      "top"
     ]
@@ -5059,7 +5180,7 @@
      24.51151271722908
     ],
     "rank": 22,
-    "needN": 19,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -5083,7 +5204,7 @@
      23.666288140772906
     ],
     "rank": 23,
-    "needN": 23,
+    "needN": 24,
     "reasons": [
      "top"
     ]
@@ -5107,7 +5228,7 @@
      23.666288140772906
     ],
     "rank": 24,
-    "needN": 24,
+    "needN": 25,
     "reasons": [
      "top"
     ]
@@ -5131,7 +5252,7 @@
      23.666288140772906
     ],
     "rank": 25,
-    "needN": 21,
+    "needN": 22,
     "reasons": [
      "top"
     ]
@@ -5155,7 +5276,7 @@
      23.666288140772906
     ],
     "rank": 26,
-    "needN": 22,
+    "needN": 23,
     "reasons": [
      "top"
     ]
@@ -5373,6 +5494,30 @@
    },
    {
     "slot": "head",
+    "id": 280977,
+    "name": "Grovekeeper Cover",
+    "stats": [
+     10.835011428378287,
+     11.306853118492205,
+     11.688698506221643
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.7672506795785239,
+    "total": [
+     12.602262107956811,
+     13.074103798070729,
+     13.455949185800167
+    ],
+    "rank": 64,
+    "needN": 61,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
     "id": 226792,
     "name": "Feralheart Cap",
     "stats": [
@@ -5388,8 +5533,8 @@
      12.296069379260162,
      12.386075169475538
     ],
-    "rank": 66,
-    "needN": 63,
+    "rank": 67,
+    "needN": 64,
     "reasons": [
      "set partner"
     ]
@@ -5411,36 +5556,12 @@
      11.544786470748942,
      11.748237110824915
     ],
-    "rank": 69,
-    "needN": 65,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
-   },
-   {
-    "slot": "head",
-    "id": 280977,
-    "name": "Grovekeeper Cover",
-    "stats": [
-     10.835011428378287,
-     11.306853118492205,
-     11.688698506221643
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0.0025470891252439287,
-    "total": [
-     10.837558517503531,
-     11.309400207617449,
-     11.691245595346887
-    ],
     "rank": 70,
     "needN": 66,
     "reasons": [
      "unvalued"
     ],
-    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
    },
    {
     "slot": "head",
@@ -5708,6 +5829,31 @@
    },
    {
     "slot": "legs",
+    "id": 281001,
+    "name": "Grovekeeper Trousers",
+    "stats": [
+     19.85188126841945,
+     20.678550041814844,
+     21.408150288157874
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 8.21292863139588,
+    "total": [
+     28.06480989981533,
+     28.891478673210724,
+     29.621078919553753
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
     "id": 10141,
     "suffix": 990558,
     "name": "High Councillor's Pants of Magic",
@@ -5724,8 +5870,8 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 4,
-    "needN": 5,
+    "rank": 5,
+    "needN": 6,
     "reasons": [
      "top"
     ]
@@ -5748,8 +5894,8 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 5,
-    "needN": 7,
+    "rank": 6,
+    "needN": 8,
     "reasons": [
      "top",
      "guide"
@@ -5773,8 +5919,8 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 6,
-    "needN": 6,
+    "rank": 7,
+    "needN": 7,
     "reasons": [
      "top",
      "guide"
@@ -5798,8 +5944,8 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 7,
-    "needN": 3,
+    "rank": 8,
+    "needN": 4,
     "reasons": [
      "top"
     ]
@@ -5822,8 +5968,8 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 8,
-    "needN": 4,
+    "rank": 9,
+    "needN": 5,
     "reasons": [
      "top"
     ]
@@ -5846,8 +5992,8 @@
      26.87106178735891,
      27.892411023053782
     ],
-    "rank": 9,
-    "needN": 8,
+    "rank": 10,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -5870,8 +6016,8 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 10,
-    "needN": 9,
+    "rank": 11,
+    "needN": 10,
     "reasons": [
      "top",
      "guide"
@@ -5895,8 +6041,8 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 11,
-    "needN": 11,
+    "rank": 12,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -5919,8 +6065,8 @@
      26.056787187741975,
      27.047186446597607
     ],
-    "rank": 12,
-    "needN": 10,
+    "rank": 13,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -5942,8 +6088,8 @@
      26.086943298653445,
      27.044663057358466
     ],
-    "rank": 13,
-    "needN": 10,
+    "rank": 14,
+    "needN": 11,
     "reasons": [
      "top",
      "guide"
@@ -5966,8 +6112,8 @@
      25.58376113441407,
      26.396471160098855
     ],
-    "rank": 14,
-    "needN": 13,
+    "rank": 15,
+    "needN": 14,
     "reasons": [
      "top",
      "guide"
@@ -5990,8 +6136,8 @@
      25.425972197004352,
      26.338837266588822
     ],
-    "rank": 15,
-    "needN": 14,
+    "rank": 16,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -6013,8 +6159,8 @@
      25.456128307915822,
      26.33631387734968
     ],
-    "rank": 16,
-    "needN": 15,
+    "rank": 17,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -6036,8 +6182,8 @@
      24.749923039899528,
      25.63427317043875
     ],
-    "rank": 17,
-    "needN": 16,
+    "rank": 18,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -6060,8 +6206,8 @@
      24.4282379885081,
      25.356737293685256
     ],
-    "rank": 18,
-    "needN": 17,
+    "rank": 19,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -6084,8 +6230,8 @@
      24.4282379885081,
      25.356737293685256
     ],
-    "rank": 19,
-    "needN": 19,
+    "rank": 20,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -6108,8 +6254,8 @@
      24.4282379885081,
      25.356737293685256
     ],
-    "rank": 20,
-    "needN": 18,
+    "rank": 21,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -6131,8 +6277,8 @@
      24.445390712249406,
      25.151255486972943
     ],
-    "rank": 21,
-    "needN": 18,
+    "rank": 22,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -6155,8 +6301,8 @@
      23.613963388891165,
      24.51151271722908
     ],
-    "rank": 22,
-    "needN": 23,
+    "rank": 23,
+    "needN": 24,
     "reasons": [
      "top"
     ]
@@ -6179,8 +6325,8 @@
      23.613963388891165,
      24.51151271722908
     ],
-    "rank": 23,
-    "needN": 24,
+    "rank": 24,
+    "needN": 25,
     "reasons": [
      "top"
     ]
@@ -6203,55 +6349,8 @@
      23.613963388891165,
      24.51151271722908
     ],
-    "rank": 24,
-    "needN": 22,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "legs",
-    "id": 14295,
-    "suffix": 990298,
-    "name": "Arachnidian Legguards of Magic",
-    "stats": [
-     21.976014630584757,
-     22.799688789274228,
-     23.666288140772906
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     21.976014630584757,
-     22.799688789274228,
-     23.666288140772906
-    ],
-    "rank": 27,
-    "needN": 25,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "legs",
-    "id": 278663,
-    "name": "Cabochon-Stitched Leggings",
-    "stats": [
-     21.677596989999344,
-     22.87715373483847,
-     23.45575955558231
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     21.677596989999344,
-     22.87715373483847,
-     23.45575955558231
-    ],
-    "rank": 29,
-    "needN": 25,
+    "rank": 25,
+    "needN": 23,
     "reasons": [
      "top"
     ]
@@ -6273,8 +6372,8 @@
      20.678550041814844,
      21.408150288157874
     ],
-    "rank": 37,
-    "needN": 37,
+    "rank": 38,
+    "needN": 38,
     "reasons": [
      "guide"
     ]
@@ -6296,8 +6395,8 @@
      20.60387560745655,
      12.73538386220676
     ],
-    "rank": 42,
-    "needN": 37,
+    "rank": 43,
+    "needN": 38,
     "reasons": [
      "unvalued"
     ],
@@ -6320,8 +6419,8 @@
      19.726049999685795,
      20.422265231395595
     ],
-    "rank": 44,
-    "needN": 44,
+    "rank": 45,
+    "needN": 45,
     "reasons": [
      "guide"
     ]
@@ -6343,8 +6442,8 @@
      16.415356012994827,
      16.820846264181537
     ],
-    "rank": 54,
-    "needN": 53,
+    "rank": 55,
+    "needN": 54,
     "reasons": [
      "unvalued"
     ],
@@ -6367,8 +6466,8 @@
      16.366158425079675,
      16.422073686179203
     ],
-    "rank": 55,
-    "needN": 54,
+    "rank": 56,
+    "needN": 55,
     "reasons": [
      "set partner"
     ]
@@ -6390,8 +6489,8 @@
      15.70450023850293,
      16.155550693292813
     ],
-    "rank": 57,
-    "needN": 55,
+    "rank": 58,
+    "needN": 56,
     "reasons": [
      "set partner"
     ]
@@ -6413,8 +6512,8 @@
      14.702176959472064,
      15.210257292352445
     ],
-    "rank": 64,
-    "needN": 61,
+    "rank": 65,
+    "needN": 62,
     "reasons": [
      "guide"
     ]
@@ -6436,12 +6535,36 @@
      14.69124824058747,
      14.803078762786527
     ],
-    "rank": 65,
-    "needN": 62,
+    "rank": 66,
+    "needN": 63,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "Stormshroud Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 280971,
+    "name": "Grovekeeper Legguards",
+    "stats": [
+     12.00391591602924,
+     12.535804045645477,
+     12.955904523596121
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.7672506795785239,
+    "total": [
+     13.771166595607763,
+     14.303054725224001,
+     14.723155203174645
+    ],
+    "rank": 67,
+    "needN": 64,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
    },
    {
     "slot": "legs",
@@ -6460,8 +6583,8 @@
      13.36964214016002,
      13.718102513256229
     ],
-    "rank": 68,
-    "needN": 65,
+    "rank": 70,
+    "needN": 67,
     "reasons": [
      "set partner"
     ]
@@ -6483,8 +6606,8 @@
      13.296483057039193,
      13.580608438662935
     ],
-    "rank": 71,
-    "needN": 68,
+    "rank": 73,
+    "needN": 70,
     "reasons": [
      "unvalued"
     ],
@@ -6507,8 +6630,8 @@
      13.15825761452708,
      13.439947958356836
     ],
-    "rank": 73,
-    "needN": 70,
+    "rank": 75,
+    "needN": 72,
     "reasons": [
      "unvalued"
     ],
@@ -6531,8 +6654,8 @@
      9.024074611149217,
      0
     ],
-    "rank": 91,
-    "needN": 88,
+    "rank": 93,
+    "needN": 90,
     "reasons": [
      "unvalued"
     ],
@@ -6555,8 +6678,8 @@
      4.673994373942204,
      4.703214827470072
     ],
-    "rank": 103,
-    "needN": 101,
+    "rank": 105,
+    "needN": 103,
     "reasons": [
      "set partner"
     ]
@@ -6578,11 +6701,35 @@
      3.0152890637968617,
      3.0152890637968617
     ],
-    "rank": 104,
-    "needN": 102,
+    "rank": 106,
+    "needN": 104,
     "reasons": [
      "set partner"
     ]
+   },
+   {
+    "slot": "legs",
+    "id": 280995,
+    "name": "Grovekeeper Kilt",
+    "stats": [
+     2.1948359067401952,
+     2.349832522705901,
+     2.3912281652037155
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     2.1948359067401952,
+     2.349832522705901,
+     2.3912281652037155
+    ],
+    "rank": 110,
+    "needN": 108,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Ferocity: 3 piece bonus not modelled"
    },
    {
     "slot": "legs",
@@ -6601,12 +6748,36 @@
      0,
      0
     ],
-    "rank": 122,
-    "needN": 122,
+    "rank": 125,
+    "needN": 125,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 280989,
+    "name": "Grovekeeper Leggings",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 151,
+    "needN": 135,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled"
    }
   ],
   "mainhand": [
@@ -9456,6 +9627,31 @@
    },
    {
     "slot": "shoulder",
+    "id": 280999,
+    "name": "Grovekeeper Shoulderpads",
+    "stats": [
+     20.41854482989632,
+     21.35339775144471,
+     22.10649662450298
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 8.21292863139588,
+    "total": [
+     28.6314734612922,
+     29.56632638284059,
+     30.31942525589886
+    ],
+    "rank": 2,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 226778,
     "name": "Feralheart Spaulders",
     "stats": [
@@ -9471,8 +9667,8 @@
      29.16928637781322,
      20.7624817801374
     ],
-    "rank": 2,
-    "needN": 2,
+    "rank": 3,
+    "needN": 3,
     "reasons": [
      "top",
      "current"
@@ -9496,36 +9692,11 @@
      27.797624568705963,
      19.43638017463332
     ],
-    "rank": 3,
-    "needN": 3,
+    "rank": 4,
+    "needN": 4,
     "reasons": [
      "top"
     ]
-   },
-   {
-    "slot": "shoulder",
-    "id": 280999,
-    "name": "Grovekeeper Shoulderpads",
-    "stats": [
-     20.41854482989632,
-     21.35339775144471,
-     22.10649662450298
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 4.497680534824383,
-    "total": [
-     24.916225364720702,
-     25.851078286269093,
-     26.604177159327364
-    ],
-    "rank": 4,
-    "needN": 1,
-    "reasons": [
-     "top",
-     "unvalued"
-    ],
-    "unvalued": "Grovekeeper Eclipse: 3 piece bonus not modelled"
    },
    {
     "slot": "shoulder",
@@ -10197,6 +10368,30 @@
    },
    {
     "slot": "shoulder",
+    "id": 280976,
+    "name": "Grovekeeper Pauldrons",
+    "stats": [
+     8.747352865365743,
+     9.125402149209885,
+     9.435607432084888
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.7672506795785239,
+    "total": [
+     10.514603544944267,
+     10.892652828788409,
+     11.202858111663412
+    ],
+    "rank": 57,
+    "needN": 54,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 16695,
     "name": "Devout Mantle",
     "stats": [
@@ -10212,8 +10407,8 @@
      10.868737313644116,
      11.043673014674841
     ],
-    "rank": 57,
-    "needN": 54,
+    "rank": 58,
+    "needN": 55,
     "reasons": [
      "unvalued"
     ],
@@ -10236,35 +10431,11 @@
      10.512142013772873,
      10.7604473429694
     ],
-    "rank": 59,
-    "needN": 56,
+    "rank": 60,
+    "needN": 57,
     "reasons": [
      "set partner"
     ]
-   },
-   {
-    "slot": "shoulder",
-    "id": 280976,
-    "name": "Grovekeeper Pauldrons",
-    "stats": [
-     8.747352865365743,
-     9.125402149209885,
-     9.435607432084888
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0.0025470891252439287,
-    "total": [
-     8.749899954490987,
-     9.127949238335129,
-     9.438154521210132
-    ],
-    "rank": 63,
-    "needN": 60,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "Grovekeeper (Restoration): 3 piece bonus not modelled"
    },
    {
     "slot": "shoulder",
