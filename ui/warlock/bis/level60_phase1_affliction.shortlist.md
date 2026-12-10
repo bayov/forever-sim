@@ -1,12 +1,12 @@
 # Shortlist: affliction
 
-Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `d14af85b0679b1cd531a`, in 29s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `7440667f6f4a75e2c627`, in 23s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Current set: spell hit 8.2% (below 16% spell hit).
 
-Final set: spell hit 8.2% (below 16% spell hit).
+Final set: spell hit 8.8% (below 16% spell hit).
 
 Weights per point (the six largest):
 
@@ -55,33 +55,34 @@ Weights per point (the six largest):
 | 66 | Bloodsail Admiral's Hat (12185) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 | 67 | Twilight Cultist Cowl (20408) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## neck (23 of 384 options)
+## neck (24 of 385 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Orb of the Darkmoon (19426) | 17.7 |  |  |  | 17.7 | 18.0 | 18.2 | top, current | yes |
-| 2 | Dark Advisor's Pendant (18691) | 17.3 |  |  |  | 17.3 | 17.6 | 17.7 | top, guide |  |
-| 3 | Whisperchain Amulet (278453) | 13.8 |  |  |  | 13.8 | 14.0 | 14.2 | top |  |
-| 4 | Emberfury Talisman (12929) | 13.0 |  |  |  | 13.0 | 13.1 | 13.3 | top, guide |  |
-| 5 | Beads of Ogre Mojo (22149) | 12.3 |  |  |  | 12.3 | 12.5 | 12.6 | top, guide |  |
-| 6 | Lady Maye's Pendant (14558) | 11.9 |  |  |  | 11.9 | 12.0 | 12.1 | top |  |
-| 7 | Conqueror's Pendant (270126) | 11.6 |  |  |  | 11.6 | 11.7 | 11.8 | top |  |
-| 8 | Nacreous Shell Necklace (22403) | 11.8 |  |  |  | 11.8 | 11.4 | 8.7 | top, guide |  |
-| 9 | Archlight Talisman (15856) | 11.2 |  |  |  | 11.2 | 11.4 | 11.5 | top, guide |  |
-| 10 | Onyxia Tooth Pendant (18404) | 11.5 |  |  |  | 11.5 | 11.1 | 8.4 | top |  |
-| 11 | Illegible Dogtags (274384) | 11.0 |  |  |  | 11.0 | 11.2 | 11.3 | top, guide |  |
-| 12 | Demon Worshipper's Necklace (287035) | 10.7 |  |  |  | 10.7 | 10.8 | 10.9 | top, guide |  |
-| 13 | Museum Keeper's Chain (281636) | 10.5 |  |  |  | 10.5 | 10.7 | 10.8 | top, guide |  |
-| 14 | Tempest Talisman (18317) | 10.5 |  |  |  | 10.5 | 10.6 | 10.7 | top, guide |  |
-| 15 | Shockseed Amulet (278546) | 10.0 |  |  |  | 10.0 | 10.1 | 10.2 | top |  |
-| 16 | Frost's Whisper Pendant (281281) | 9.5 |  |  |  | 9.5 | 9.6 | 9.7 | top |  |
-| 17 | Anastari Heirloom (18728) | 9.2 |  |  |  | 9.2 | 9.4 | 9.5 | top, guide |  |
-| 18 | Animated Chain Necklace (18723) | 8.9 |  |  |  | 8.9 | 9.1 | 9.2 | top |  |
-| 19 | Eskhandar's Collar (18205) | 8.4 |  |  |  | 8.4 | 8.5 | 8.6 | top |  |
-| 20 | Riptide Pendant (278933) | 8.3 |  |  |  | 8.3 | 8.4 | 8.5 | top |  |
-| 42 | Star of Mystaria (12103) | 5.5 |  |  |  | 5.5 | 4.8 | 1.3 | guide |  |
-| 77 | Lei of Lilies (1315) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | unvalued: unmodelled use |  |
-| 87 | Lady Alizabeth's Pendant (13002) | 0.2 |  |  |  | 0.2 | 0.2 | 0.3 | guide |  |
+| 1 | King's Covenant (278495) | 23.3 |  |  |  | 23.3 | 23.2 | 21.8 | top, guide | yes |
+| 2 | Orb of the Darkmoon (19426) | 17.7 |  |  |  | 17.7 | 18.0 | 18.2 | top, current |  |
+| 3 | Dark Advisor's Pendant (18691) | 17.3 |  |  |  | 17.3 | 17.6 | 17.7 | top, guide |  |
+| 4 | Whisperchain Amulet (278453) | 13.8 |  |  |  | 13.8 | 14.0 | 14.2 | top |  |
+| 5 | Emberfury Talisman (12929) | 13.0 |  |  |  | 13.0 | 13.1 | 13.3 | top, guide |  |
+| 6 | Beads of Ogre Mojo (22149) | 12.3 |  |  |  | 12.3 | 12.5 | 12.6 | top, guide |  |
+| 7 | Lady Maye's Pendant (14558) | 11.9 |  |  |  | 11.9 | 12.0 | 12.1 | top |  |
+| 8 | Conqueror's Pendant (270126) | 11.6 |  |  |  | 11.6 | 11.7 | 11.8 | top |  |
+| 9 | Nacreous Shell Necklace (22403) | 11.8 |  |  |  | 11.8 | 11.4 | 8.7 | top, guide |  |
+| 10 | Archlight Talisman (15856) | 11.2 |  |  |  | 11.2 | 11.4 | 11.5 | top, guide |  |
+| 11 | Onyxia Tooth Pendant (18404) | 11.5 |  |  |  | 11.5 | 11.1 | 8.4 | top |  |
+| 12 | Illegible Dogtags (274384) | 11.0 |  |  |  | 11.0 | 11.2 | 11.3 | top, guide |  |
+| 13 | Demon Worshipper's Necklace (287035) | 10.7 |  |  |  | 10.7 | 10.8 | 10.9 | top, guide |  |
+| 14 | Museum Keeper's Chain (281636) | 10.5 |  |  |  | 10.5 | 10.7 | 10.8 | top, guide |  |
+| 15 | Tempest Talisman (18317) | 10.5 |  |  |  | 10.5 | 10.6 | 10.7 | top, guide |  |
+| 16 | Shockseed Amulet (278546) | 10.0 |  |  |  | 10.0 | 10.1 | 10.2 | top |  |
+| 17 | Frost's Whisper Pendant (281281) | 9.5 |  |  |  | 9.5 | 9.6 | 9.7 | top |  |
+| 18 | Anastari Heirloom (18728) | 9.2 |  |  |  | 9.2 | 9.4 | 9.5 | top, guide |  |
+| 19 | Animated Chain Necklace (18723) | 8.9 |  |  |  | 8.9 | 9.1 | 9.2 | top |  |
+| 20 | Eskhandar's Collar (18205) | 8.4 |  |  |  | 8.4 | 8.5 | 8.6 | top |  |
+| 21 | Riptide Pendant (278933) | 8.3 |  |  |  | 8.3 | 8.4 | 8.5 | top |  |
+| 43 | Star of Mystaria (12103) | 5.5 |  |  |  | 5.5 | 4.8 | 1.3 | guide |  |
+| 78 | Lei of Lilies (1315) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | unvalued: unmodelled use |  |
+| 88 | Lady Alizabeth's Pendant (13002) | 0.2 |  |  |  | 0.2 | 0.2 | 0.3 | guide |  |
 
 ## shoulder (32 of 350 options)
 
@@ -120,7 +121,7 @@ Weights per point (the six largest):
 | 40 | Ironweave Mantle (22305) | 9.3 |  |  |  | 9.3 | 9.4 | 9.5 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
 | 58 | Twilight Cultist Mantle (20406) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## back (30 of 944 options)
+## back (30 of 945 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -153,7 +154,7 @@ Weights per point (the six largest):
 | 40 | Deep Woodlands Cloak (19121) | 11.0 |  |  |  | 11.0 | 11.2 | 11.3 | guide |  |
 | 45 | Runecloth Cloak (13860) | 8.3 |  |  |  | 8.3 | 8.4 | 8.5 | guide |  |
 | 49 | Cloak of the Cosmos (18389) | 7.9 |  |  |  | 7.9 | 8.0 | 8.0 | guide |  |
-| 95 | Horseman's Unyielding Shroud (284100) | 0.4 |  |  |  | 0.4 | 0.4 | 0.4 | unvalued: set not in the sim |  |
+| 96 | Horseman's Unyielding Shroud (284100) | 0.4 |  |  |  | 0.4 | 0.4 | 0.4 | unvalued: set not in the sim |  |
 
 ## chest (35 of 836 options)
 
@@ -195,7 +196,7 @@ Weights per point (the six largest):
 | 74 | Ironweave Robe (22301) | 3.1 |  |  |  | 3.1 | 3.1 | 3.2 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
 | 99 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## wrist (29 of 316 options)
+## wrist (30 of 317 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -216,20 +217,21 @@ Weights per point (the six largest):
 | 15 | Duskwoven Bracers of Shadow Wrath (10059, suffix 1848) | 13.5 |  |  |  | 13.5 | 13.7 | 13.8 | top |  |
 | 16 | Arachnidian Bracelets of Shadow Wrath (14291, suffix 1848) | 13.5 |  |  |  | 13.5 | 13.7 | 13.8 | top |  |
 | 17 | Netherpearl Cuffs (254067) | 11.6 |  |  |  | 11.6 | 11.7 | 11.8 | top, guide |  |
-| 18 | Sublime Wristguards (18497) | 11.2 |  |  |  | 11.2 | 11.3 | 11.5 | top, guide |  |
-| 19 | Necropile Cuffs (14629) | 6.8 |  |  | 4.1 | 10.8 | 10.9 | 11.0 | top, guide |  |
-| 20 | Deathmist Bracers (226907) | 7.8 |  |  | 3.0 | 10.8 | 10.9 | 11.0 | top, guide |  |
-| 21 | Dreadmist Bracers (16703) | 5.9 |  |  | 4.7 | 10.7 | 10.7 | 10.8 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 22 | Runecloth Cuffs (254123) | 10.2 |  |  |  | 10.2 | 10.3 | 10.5 | guide |  |
-| 23 | Cultist's Cuffs (284104) | 9.5 |  |  |  | 9.5 | 9.6 | 9.7 | guide |  |
-| 24 | Devout Bracers (16697) | 4.6 |  |  | 4.7 | 9.3 | 9.4 | 9.4 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 27 | Manacle Cuffs (11962) | 7.8 |  |  |  | 7.8 | 7.9 | 8.0 | guide |  |
-| 31 | Magister's Bindings (16683) | 2.2 |  |  | 4.7 | 7.0 | 7.0 | 7.0 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 32 | Funeral Cuffs (12626) | 6.9 |  |  |  | 6.9 | 6.9 | 7.0 | guide |  |
-| 40 | Ironweave Bracers (22313) | 3.3 |  |  |  | 3.3 | 3.0 | 1.7 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
-| 41 | Magiskull Cuffs (13107) | 2.8 |  |  |  | 2.8 | 2.8 | 2.8 | guide |  |
+| 18 | Shackles of Lost Sisters (278505) | 11.5 |  |  |  | 11.5 | 11.7 | 11.8 | top |  |
+| 19 | Sublime Wristguards (18497) | 11.2 |  |  |  | 11.2 | 11.3 | 11.5 | top, guide |  |
+| 20 | Necropile Cuffs (14629) | 6.8 |  |  | 4.1 | 10.8 | 10.9 | 11.0 | top, guide |  |
+| 21 | Deathmist Bracers (226907) | 7.8 |  |  | 3.0 | 10.8 | 10.9 | 11.0 | guide |  |
+| 22 | Dreadmist Bracers (16703) | 5.9 |  |  | 4.7 | 10.7 | 10.7 | 10.8 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 23 | Runecloth Cuffs (254123) | 10.2 |  |  |  | 10.2 | 10.3 | 10.5 | guide |  |
+| 24 | Cultist's Cuffs (284104) | 9.5 |  |  |  | 9.5 | 9.6 | 9.7 | guide |  |
+| 25 | Devout Bracers (16697) | 4.6 |  |  | 4.7 | 9.3 | 9.4 | 9.4 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 28 | Manacle Cuffs (11962) | 7.8 |  |  |  | 7.8 | 7.9 | 8.0 | guide |  |
+| 32 | Magister's Bindings (16683) | 2.2 |  |  | 4.7 | 7.0 | 7.0 | 7.0 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 33 | Funeral Cuffs (12626) | 6.9 |  |  |  | 6.9 | 6.9 | 7.0 | guide |  |
+| 41 | Ironweave Bracers (22313) | 3.3 |  |  |  | 3.3 | 3.0 | 1.7 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
+| 42 | Magiskull Cuffs (13107) | 2.8 |  |  |  | 2.8 | 2.8 | 2.8 | guide |  |
 
-## hands (28 of 370 options)
+## hands (29 of 371 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -252,15 +254,16 @@ Weights per point (the six largest):
 | 17 | Duskwoven Gloves of Shadow Wrath (10062, suffix 1852) | 18.2 |  |  |  | 18.2 | 18.5 | 18.7 | top |  |
 | 18 | Opulent Gloves of Shadow Wrath (14282, suffix 1852) | 18.2 |  |  |  | 18.2 | 18.5 | 18.7 | top |  |
 | 19 | Arachnidian Gloves of Shadow Wrath (14294, suffix 1852) | 18.2 |  |  |  | 18.2 | 18.5 | 18.7 | top |  |
-| 20 | Earth Warder's Gloves (21318) | 17.4 |  |  |  | 17.4 | 17.7 | 17.8 | top, guide |  |
-| 21 | Black Gloves (254101) | 16.8 |  |  |  | 16.8 | 17.1 | 17.2 | top, guide |  |
-| 22 | Gloves of Shadowy Mist (18306) | 15.5 |  |  |  | 15.5 | 15.8 | 15.9 | guide |  |
-| 23 | Mana Shaping Handwraps (22256) | 14.6 |  |  |  | 14.6 | 14.8 | 14.9 | guide |  |
-| 26 | Magister's Gloves (16684) | 7.9 |  |  | 4.7 | 12.6 | 12.7 | 12.8 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 33 | Raider Handwraps (272097) | 10.9 |  |  |  | 10.9 | 11.0 | 11.1 | guide |  |
-| 35 | Devout Gloves (16692) | 5.7 |  |  | 4.7 | 10.5 | 10.5 | 10.6 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 39 | Dreadmist Wraps (16705) | 5.0 |  |  | 4.7 | 9.8 | 9.3 | 6.5 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 54 | Ironweave Gloves (22304) | 2.3 |  |  |  | 2.3 | 2.3 | 2.4 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
+| 20 | Gloves of Flourishing Grace (278407) | 17.7 |  |  |  | 17.7 | 18.0 | 18.2 | top |  |
+| 21 | Earth Warder's Gloves (21318) | 17.4 |  |  |  | 17.4 | 17.7 | 17.8 | top, guide |  |
+| 22 | Black Gloves (254101) | 16.8 |  |  |  | 16.8 | 17.1 | 17.2 | guide |  |
+| 23 | Gloves of Shadowy Mist (18306) | 15.5 |  |  |  | 15.5 | 15.8 | 15.9 | guide |  |
+| 24 | Mana Shaping Handwraps (22256) | 14.6 |  |  |  | 14.6 | 14.8 | 14.9 | guide |  |
+| 27 | Magister's Gloves (16684) | 7.9 |  |  | 4.7 | 12.6 | 12.7 | 12.8 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 34 | Raider Handwraps (272097) | 10.9 |  |  |  | 10.9 | 11.0 | 11.1 | guide |  |
+| 36 | Devout Gloves (16692) | 5.7 |  |  | 4.7 | 10.5 | 10.5 | 10.6 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 40 | Dreadmist Wraps (16705) | 5.0 |  |  | 4.7 | 9.8 | 9.3 | 6.5 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 55 | Ironweave Gloves (22304) | 2.3 |  |  |  | 2.3 | 2.3 | 2.4 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
 
 ## waist (31 of 322 options)
 
@@ -375,7 +378,7 @@ Weights per point (the six largest):
 | 58 | Fiery Sandals (254111) | 1.8 |  |  |  | 1.8 | 1.8 | 1.8 | guide |  |
 | 71 | Fire Striders (13369) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | guide |  |
 
-## finger (29 of 629 options)
+## finger (30 of 631 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -399,17 +402,18 @@ Weights per point (the six largest):
 | 18 | Blood of the Martyr (17045) | 11.3 |  |  |  | 11.3 | 11.5 | 11.6 | top, guide |  |
 | 19 | Deep Rooted Ring (19109) | 11.3 |  |  |  | 11.3 | 11.5 | 11.6 | top |  |
 | 20 | Don Julio's Band (19325) | 11.5 |  |  |  | 11.5 | 11.1 | 8.5 | top, guide |  |
-| 21 | Fordring's Seal (16058) | 10.6 |  |  |  | 10.6 | 10.7 | 10.8 | top |  |
-| 22 | Votive Ring (278519) | 10.5 |  |  |  | 10.5 | 10.7 | 10.8 | top |  |
-| 31 | Don Rodrigo's Band (21563) | 8.3 |  |  |  | 8.3 | 8.4 | 8.6 | guide |  |
-| 63 | Gloomrunner's Ring (278426) | 5.3 |  |  |  | 5.3 | 4.5 | 0.4 | guide |  |
-| 69 | Ring of Demonic Guile (18314) | 4.8 |  |  |  | 4.8 | 4.3 | 1.5 | guide |  |
-| 83 | Emperor's Seal of Intellect (11934, suffix 384) | 2.4 |  |  |  | 2.4 | 2.4 | 2.4 | guide |  |
-| 92 | Signet of the Soulless Rider (284102) | 1.6 |  |  |  | 1.6 | 1.4 | 0.0 | unvalued: set not in the sim |  |
-| 134 | Band of the Better Half (284716) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | unvalued: set not in the sim |  |
-| 154 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 21 | Darkened Apotheosis Signet (280213) | 11.0 |  |  |  | 11.0 | 11.1 | 11.2 | top |  |
+| 22 | Astraea's Promise (278498) | 10.6 |  |  |  | 10.6 | 10.8 | 10.9 | top |  |
+| 23 | Fordring's Seal (16058) | 10.6 |  |  |  | 10.6 | 10.7 | 10.8 | top |  |
+| 33 | Don Rodrigo's Band (21563) | 8.3 |  |  |  | 8.3 | 8.4 | 8.6 | guide |  |
+| 65 | Gloomrunner's Ring (278426) | 5.3 |  |  |  | 5.3 | 4.5 | 0.4 | guide |  |
+| 71 | Ring of Demonic Guile (18314) | 4.8 |  |  |  | 4.8 | 4.3 | 1.5 | guide |  |
+| 85 | Emperor's Seal of Intellect (11934, suffix 384) | 2.4 |  |  |  | 2.4 | 2.4 | 2.4 | guide |  |
+| 94 | Signet of the Soulless Rider (284102) | 1.6 |  |  |  | 1.6 | 1.4 | 0.0 | unvalued: set not in the sim |  |
+| 136 | Band of the Better Half (284716) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | unvalued: set not in the sim |  |
+| 156 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (60 of 115 options)
+## trinket (60 of 117 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -422,59 +426,59 @@ Weights per point (the six largest):
 | 7 | Jewel of the Guard Captain (270225) | 10.3 |  |  |  | 10.3 | 10.5 | 10.6 | top |  |
 | 8 | Zarla's Snack Pouch (276744) | 8.7 |  |  |  | 8.7 | 8.8 | 8.9 | top |  |
 | 9 | Barov Peasant Caller (14022) | 0.0 | 7.7 |  |  | 7.7 | 7.7 | 7.7 | top |  |
-| 10 | Bolt's Charged Eyeball (280032) | 0.0 | 6.3 |  |  | 6.3 | 6.3 | 6.3 | top |  |
-| 11 | Serenity Field (272439) | 5.5 | 0.0 |  |  | 5.5 | 5.6 | 5.7 | top |  |
-| 12 | Uther's Strength (11302) | 4.7 |  |  |  | 4.7 | 4.8 | 4.9 | top |  |
-| 13 | Draconic Infused Emblem (22268) | 0.0 | 4.7 |  |  | 4.7 | 4.7 | 4.7 | top, guide |  |
-| 14 | Smokey's Lighter (13171) | 0.0 | 4.4 |  |  | 4.4 | 4.4 | 4.4 | top |  |
-| 15 | Second Wind (11819) | 4.0 |  |  |  | 4.0 | 4.0 | 4.1 | top, guide |  |
-| 16 | Prism of Duality (278304) | 3.9 |  |  |  | 3.9 | 3.3 | 0.0 | top, guide |  |
-| 17 | Everlook Pathcarver (274759) | 0.0 | 3.8 |  |  | 3.8 | 3.8 | 3.8 | top |  |
-| 18 | Smolderweb's Eye (13213) | 3.3 |  |  |  | 3.3 | 2.7 | 0.0 | top, guide |  |
-| 19 | Everlook Delivery Bot (274760) | 0.0 | 2.7 |  |  | 2.7 | 2.7 | 2.7 | top, guide |  |
-| 20 | Rune of the Guard Captain (19120) | 2.3 |  |  |  | 2.3 | 1.9 | 0.0 | top, guide |  |
-| 21 | Cannonball Runner (13382) | 1.6 |  |  |  | 1.6 | 1.4 | 0.0 | unvalued: unmodelled use |  |
-| 22 | Linken's Boomerang (11905) | 0.0 | 1.1 |  |  | 1.1 | 1.1 | 1.1 | top |  |
-| 23 | Scalding Flamehoof (280074) | 0.7 |  |  |  | 0.7 | 0.7 | 0.7 | top |  |
-| 24 | Golden Banana (270226) | 0.0 | 0.4 |  |  | 0.4 | 0.4 | 0.4 | top |  |
-| 25 | Defiler's Talisman (20072) | 0.4 |  |  |  | 0.4 | 0.4 | 0.4 | unvalued: unmodelled use |  |
-| 26 | Defiler's Talisman (21115) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | unvalued: unmodelled use |  |
-| 29 | Seed of Eternity (278208) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | guide |  |
-| 34 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 35 | Ankh of Life (1713) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 36 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 37 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 39 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 47 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 49 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 51 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 55 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 56 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 57 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 59 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 60 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 61 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 63 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 64 | Frostwolf Insignia Rank 3 (17906) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 65 | Frostwolf Insignia Rank 4 (17907) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 66 | Frostwolf Insignia Rank 5 (17908) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 67 | Frostwolf Insignia Rank 6 (17909) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 73 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 74 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 75 | Hyper-Radiant Flame Reflector (18638) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 76 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 77 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 78 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 79 | Arena Grand Master (19024) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 80 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 86 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 87 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 88 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 89 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 97 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
-| 101 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | guide |  |
+| 10 | Infernal Lasso (219345) | 6.3 |  |  |  | 6.3 | 6.4 | 6.5 | top, unvalued: unmodelled use |  |
+| 11 | Bolt's Charged Eyeball (280032) | 0.0 | 6.3 |  |  | 6.3 | 6.3 | 6.3 | top |  |
+| 12 | Serenity Field (272439) | 5.5 | 0.0 |  |  | 5.5 | 5.6 | 5.7 | top |  |
+| 13 | Uther's Strength (11302) | 4.7 |  |  |  | 4.7 | 4.8 | 4.9 | top |  |
+| 14 | Draconic Infused Emblem (22268) | 0.0 | 4.7 |  |  | 4.7 | 4.7 | 4.7 | top, guide |  |
+| 15 | Smokey's Lighter (13171) | 0.0 | 4.4 |  |  | 4.4 | 4.4 | 4.4 | top |  |
+| 16 | Second Wind (11819) | 4.0 |  |  |  | 4.0 | 4.0 | 4.1 | top, guide |  |
+| 17 | Prism of Duality (278304) | 3.9 |  |  |  | 3.9 | 3.3 | 0.0 | top, guide |  |
+| 18 | Everlook Pathcarver (274759) | 0.0 | 3.8 |  |  | 3.8 | 3.8 | 3.8 | top |  |
+| 19 | Smolderweb's Eye (13213) | 3.3 |  |  |  | 3.3 | 2.7 | 0.0 | top, guide |  |
+| 20 | Everlook Delivery Bot (274760) | 0.0 | 2.7 |  |  | 2.7 | 2.7 | 2.7 | top, guide |  |
+| 21 | Rune of the Guard Captain (19120) | 2.3 |  |  |  | 2.3 | 1.9 | 0.0 | guide |  |
+| 22 | Cannonball Runner (13382) | 1.6 |  |  |  | 1.6 | 1.4 | 0.0 | unvalued: unmodelled use |  |
+| 23 | Linken's Boomerang (11905) | 0.0 | 1.1 |  |  | 1.1 | 1.1 | 1.1 | top |  |
+| 24 | Scalding Flamehoof (280074) | 0.7 |  |  |  | 0.7 | 0.7 | 0.7 | top |  |
+| 26 | Defiler's Talisman (20072) | 0.4 |  |  |  | 0.4 | 0.4 | 0.4 | unvalued: unmodelled use |  |
+| 27 | Defiler's Talisman (21115) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | unvalued: unmodelled use |  |
+| 30 | Seed of Eternity (278208) | 0.3 |  |  |  | 0.3 | 0.3 | 0.3 | guide |  |
+| 35 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 36 | Ankh of Life (1713) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 37 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 38 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 40 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 48 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 50 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 52 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 56 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 57 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 58 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 60 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 61 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 62 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 64 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 65 | Frostwolf Insignia Rank 3 (17906) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 66 | Frostwolf Insignia Rank 4 (17907) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 67 | Frostwolf Insignia Rank 5 (17908) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 68 | Frostwolf Insignia Rank 6 (17909) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 74 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 75 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 76 | Hyper-Radiant Flame Reflector (18638) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 77 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 78 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 79 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 80 | Arena Grand Master (19024) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 81 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 87 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 88 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 89 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 90 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 98 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 102 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | guide |  |
 
-## mainhand (38 of 607 options)
+## mainhand (38 of 612 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -484,38 +488,38 @@ Weights per point (the six largest):
 | 4 | Soulrip Staff (278229) | 77.3 |  |  |  | 77.3 | 78.4 | 79.2 | top, top two-hand |  |
 | 5 | Dream's Divide (279513) | 76.7 |  |  |  | 76.7 | 77.2 | 75.2 | top, top one-hand |  |
 | 6 | Headmaster's Charge (13937) | 72.1 | 2.8 |  |  | 74.9 | 76.0 | 76.7 | top, top two-hand, guide |  |
-| 7 | Blade of the New Moon (18372) | 70.1 |  |  |  | 70.1 | 71.1 | 71.8 | top, top one-hand, guide |  |
-| 8 | Rod of the Ogre Magi (18534) | 68.4 |  |  |  | 68.4 | 69.3 | 70.1 | top, top two-hand, guide |  |
-| 9 | Stoneflower Staff (18353) | 67.0 |  |  |  | 67.0 | 67.9 | 68.6 | top, top two-hand, guide |  |
-| 10 | Whiteout Staff (19101) | 63.1 |  |  |  | 63.1 | 64.0 | 64.6 | top, top two-hand, guide |  |
-| 11 | Lord Valthalak's Staff of Command (22335) | 64.1 |  |  |  | 64.1 | 64.4 | 62.3 | top, top two-hand, guide |  |
-| 12 | Grove Subjugator's Blade (287034) | 62.0 |  |  |  | 62.0 | 62.9 | 63.5 | top, top one-hand, guide |  |
-| 13 | Nanaya's Control Spire (280023) | 60.1 |  |  |  | 60.1 | 60.9 | 61.5 | top, top two-hand |  |
-| 14 | Trindlehaven Staff (13161) | 59.5 |  |  |  | 59.5 | 60.4 | 61.0 | top, top two-hand, guide |  |
-| 15 | Darkspear Insurgent's Spellblade (272083) | 58.9 |  |  |  | 58.9 | 59.7 | 60.3 | top, top one-hand, guide |  |
-| 16 | Witchblade (13964) | 58.3 |  |  |  | 58.3 | 59.2 | 59.8 | top, top one-hand, guide |  |
-| 17 | Staff of Sorrow (280082) | 59.4 |  |  |  | 59.4 | 59.4 | 55.8 | top, top two-hand, guide |  |
-| 18 | Kindling Stave (11750) | 57.6 |  |  |  | 57.6 | 58.4 | 59.0 | top, top two-hand |  |
-| 19 | Mind Carver (18396) | 57.0 |  |  |  | 57.0 | 57.8 | 58.4 | top, top one-hand, guide |  |
-| 20 | Blade of Necromancy (22332) | 57.0 |  |  |  | 57.0 | 57.8 | 58.4 | top, top one-hand |  |
-| 21 | Wisepaw Totem (274420) | 56.3 |  |  |  | 56.3 | 57.1 | 57.7 | top |  |
-| 23 | Inventor's Focal Sword (17719) | 55.4 |  |  |  | 55.4 | 56.2 | 56.8 | top one-hand, guide |  |
-| 24 | Spire of the Stoneshaper (12532) | 53.8 |  |  |  | 53.8 | 54.6 | 55.1 | unvalued: unmodelled use |  |
-| 28 | Blade of Eternal Darkness (17780) | 49.1 | 1.2 |  |  | 50.3 | 51.0 | 51.5 | guide |  |
-| 29 | Arbiter's Blade (11784) | 50.8 |  |  |  | 50.8 | 51.1 | 49.7 | guide |  |
-| 34 | Holy War Sword of Magic (15221, suffix 990634) | 46.9 |  |  |  | 46.9 | 47.6 | 48.1 | guide |  |
-| 39 | Solstice Staff of Magic (15278, suffix 990713) | 45.1 |  |  |  | 45.1 | 45.7 | 46.1 | guide |  |
-| 87 | Ironwood Blade (279259) | 3.6 |  |  |  | 3.6 | 3.1 | 0.4 | guide |  |
-| 119 | Blade of Senseless Slaughter (284101) | 0.2 |  |  |  | 0.2 | 0.2 | 0.2 | unvalued: set not in the sim |  |
-| 126 | Julie's Dagger (6660) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
-| 128 | Truesilver Champion (7960) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
-| 132 | Jang'thraze the Protector (9380) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use, chance on hit |  |
-| 133 | Stoneslayer (9418) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
-| 136 | Enchanted Azsharite Felbane Dagger (10697) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 137 | Enchanted Azsharite Felbane Staff (10698) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 141 | Jang'thraze the Protector (11086) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use, chance on hit |  |
-| 165 | Silent Fang (13953) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
-| 184 | Sprinter's Sword (18410) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 7 | Astralthorn Dagger (278454) | 74.8 |  |  |  | 74.8 | 75.9 | 76.6 | top, top one-hand |  |
+| 8 | Blade of the New Moon (18372) | 70.1 |  |  |  | 70.1 | 71.1 | 71.8 | top, top one-hand, guide |  |
+| 9 | Rod of the Ogre Magi (18534) | 68.4 |  |  |  | 68.4 | 69.3 | 70.1 | top, top two-hand, guide |  |
+| 10 | Stoneflower Staff (18353) | 67.0 |  |  |  | 67.0 | 67.9 | 68.6 | top, top two-hand, guide |  |
+| 11 | Whiteout Staff (19101) | 63.1 |  |  |  | 63.1 | 64.0 | 64.6 | top, top two-hand, guide |  |
+| 12 | Lord Valthalak's Staff of Command (22335) | 64.1 |  |  |  | 64.1 | 64.4 | 62.3 | top, top two-hand, guide |  |
+| 13 | Grove Subjugator's Blade (287034) | 62.0 |  |  |  | 62.0 | 62.9 | 63.5 | top, top one-hand, guide |  |
+| 14 | Nanaya's Control Spire (280023) | 60.1 |  |  |  | 60.1 | 60.9 | 61.5 | top, top two-hand |  |
+| 15 | Trindlehaven Staff (13161) | 59.5 |  |  |  | 59.5 | 60.4 | 61.0 | top, top two-hand, guide |  |
+| 16 | Darkspear Insurgent's Spellblade (272083) | 58.9 |  |  |  | 58.9 | 59.7 | 60.3 | top, top one-hand, guide |  |
+| 17 | Witchblade (13964) | 58.3 |  |  |  | 58.3 | 59.2 | 59.8 | top, top one-hand, guide |  |
+| 18 | Staff of Sorrow (280082) | 59.4 |  |  |  | 59.4 | 59.4 | 55.8 | top, top two-hand, guide |  |
+| 19 | Kindling Stave (11750) | 57.6 |  |  |  | 57.6 | 58.4 | 59.0 | top, top two-hand |  |
+| 20 | Mind Carver (18396) | 57.0 |  |  |  | 57.0 | 57.8 | 58.4 | top one-hand, top, guide |  |
+| 21 | Blade of Necromancy (22332) | 57.0 |  |  |  | 57.0 | 57.8 | 58.4 | top, top one-hand |  |
+| 24 | Inventor's Focal Sword (17719) | 55.4 |  |  |  | 55.4 | 56.2 | 56.8 | guide |  |
+| 25 | Spire of the Stoneshaper (12532) | 53.8 |  |  |  | 53.8 | 54.6 | 55.1 | unvalued: unmodelled use |  |
+| 29 | Blade of Eternal Darkness (17780) | 49.1 | 1.2 |  |  | 50.3 | 51.0 | 51.5 | guide |  |
+| 30 | Arbiter's Blade (11784) | 50.8 |  |  |  | 50.8 | 51.1 | 49.7 | guide |  |
+| 35 | Holy War Sword of Magic (15221, suffix 990634) | 46.9 |  |  |  | 46.9 | 47.6 | 48.1 | guide |  |
+| 40 | Solstice Staff of Magic (15278, suffix 990713) | 45.1 |  |  |  | 45.1 | 45.7 | 46.1 | guide |  |
+| 88 | Ironwood Blade (279259) | 3.6 |  |  |  | 3.6 | 3.1 | 0.4 | guide |  |
+| 123 | Blade of Senseless Slaughter (284101) | 0.2 |  |  |  | 0.2 | 0.2 | 0.2 | unvalued: set not in the sim |  |
+| 130 | Julie's Dagger (6660) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 132 | Truesilver Champion (7960) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 136 | Jang'thraze the Protector (9380) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use, chance on hit |  |
+| 137 | Stoneslayer (9418) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 140 | Enchanted Azsharite Felbane Dagger (10697) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 141 | Enchanted Azsharite Felbane Staff (10698) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 145 | Jang'thraze the Protector (11086) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use, chance on hit |  |
+| 169 | Silent Fang (13953) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
+| 188 | Sprinter's Sword (18410) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled chance on hit |  |
 
 ## offhand (26 of 541 options)
 
