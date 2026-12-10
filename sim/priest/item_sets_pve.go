@@ -182,13 +182,15 @@ var raimentsOfConvictionBonuses = map[int32]core.ApplyEffect{
 			},
 		}))
 	},
-	// Reduces the cooldown of your Devouring Plague spell by 60 sec, which is all of its
-	// 24 sec cooldown under Forever (client 70425; 1 min before).
+	// Reduces the cooldown of your Shadow Word: Death spell by 3 sec. Server hotfix push 114863
+	// (2026-12-09, build 71346, wago.tools: SpellEffect 1326932 of spell 1301706 from -60000 ms on
+	// Devouring Plague's class mask, [0,0,0,16], to -3000 ms on Shadow Word: Death's, [0,2,0,0]).
+	// Until then it took 60 sec off Devouring Plague, all of its 24 sec cooldown under Forever.
 	5: func(agent core.Agent) {
 		priest := agent.(PriestAgent).GetPriest()
 		priest.OnSpellRegistered(func(spell *core.Spell) {
-			if spell.SpellCode == SpellCode_PriestDevouringPlague {
-				spell.CD.Duration = max(0, spell.CD.Duration-time.Minute)
+			if spell.SpellCode == SpellCode_PriestShadowWordDeath {
+				spell.CD.Duration = max(0, spell.CD.Duration-3*time.Second)
 			}
 		})
 	},
