@@ -394,27 +394,29 @@ var ItemSetElementalSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 // (Molten Core; bonus spells 1300960, 1301059, 1301093 and 1301713 in the client) on two pieces of the
 // synthetic Phase 1 Restoration set (tools/database/forever_synthetic_items_shaman_restoration.go), so
 // only the 2 piece is live (standards 6; healer_mechanics-20261104-6).
-var ItemSetRestorationSyntheticPhase1 = core.NewItemSet(core.ItemSet{
-	Name: "Restoration Synthetic (Phase 1)",
-	Bonuses: map[int32]core.ApplyEffect{
-		// +10 Spirit (1300960).
-		2: func(agent core.Agent) {
-			agent.GetCharacter().AddStat(stats.Spirit, 10)
-		},
-		// The radius of your totems that affect friendly targets is larger (1301059).
-		3: func(agent core.Agent) {
-			// Nothing to do
-		},
-		// Increases healing done by up to 26 and damage done by up to 9 for all magical spells and
-		// effects (1301093). Spell power heals too, so 9 spell power and 17 healing.
-		4: func(agent core.Agent) {
-			agent.GetCharacter().AddStats(stats.Stats{stats.HealingPower: 17, stats.SpellPower: 9})
-		},
-		// Riptide's cooldown 1 sec shorter (1301713, aura 107 on Riptide's cooldown, mask word 2 0x10).
-		5: func(agent core.Agent) {
-			agent.(ShamanAgent).GetShaman().riptideCooldownCut += time.Second
-		},
+var spiritcallerRestorationBonuses = map[int32]core.ApplyEffect{
+	// +10 Spirit (1300960).
+	2: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Spirit, 10)
 	},
+	// The radius of your totems that affect friendly targets is larger (1301059).
+	3: func(agent core.Agent) {
+		// Nothing to do
+	},
+	// Increases healing done by up to 26 and damage done by up to 9 for all magical spells and
+	// effects (1301093). Spell power heals too, so 9 spell power and 17 healing.
+	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStats(stats.Stats{stats.HealingPower: 17, stats.SpellPower: 9})
+	},
+	// Riptide's cooldown 1 sec shorter (1301713, aura 107 on Riptide's cooldown, mask word 2 0x10).
+	5: func(agent core.Agent) {
+		agent.(ShamanAgent).GetShaman().riptideCooldownCut += time.Second
+	},
+}
+
+var ItemSetRestorationSyntheticPhase1 = core.NewItemSet(core.ItemSet{
+	Name:    "Restoration Synthetic (Phase 1)",
+	Bonuses: spiritcallerRestorationBonuses,
 })
 
 // The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
@@ -431,4 +433,13 @@ var ItemSetSpiritcallersStorm = core.NewItemSet(core.ItemSet{
 	ID:      2111,
 	Name:    "The Spiritcaller's Storm",
 	Bonuses: core.RulesetSetBonuses(nil, spiritcallersStormBonuses),
+})
+
+// Item set 2109 is the Restoration Tier 1 set (Spiritcaller Helmet, Epaulets, Breastplate, Gauntlets,
+// Pants and Greaves, 280944 to 280951, in the 1.60.1.71346 client). Its bonus spells are the ones above
+// (1300960, 1301059, 1301093, 1301713). Push 114864 gave it no second 4 piece bonus (core.ForeverTier1SpellPower).
+var ItemSetSpiritcallerRestoration = core.NewItemSet(core.ItemSet{
+	ID:      2109,
+	Name:    "Spiritcaller Restoration (Tier 1)",
+	Bonuses: core.RulesetSetBonuses(nil, spiritcallerRestorationBonuses),
 })
