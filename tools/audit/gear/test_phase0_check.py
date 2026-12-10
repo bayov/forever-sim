@@ -54,8 +54,8 @@ class Run(unittest.TestCase):
                 rows = [{'id': iid, 'name': f'Item {iid}', 'loss': 0, 'bis': True}]
                 if above:
                     rows.insert(0, {'id': above, 'name': f'Item {above}', 'loss': -5})
-                write(f'{d}/ui/{dr}/bis/level60_phase0_{spec}.bis.json', {'slots': {'head': rows}})
-                write(f'{d}/ui/{dr}/gear_sets/level60_phase0_{spec}.gear.json', {'items': [{'id': iid}]})
+                write(f'{d}/ui/{dr}/bis/level60_phase{phase or 0}_{spec}.bis.json', {'slots': {'head': rows}})
+                write(f'{d}/ui/{dr}/gear_sets/level60_phase{phase or 0}_{spec}.gear.json', {'items': [{'id': iid}]})
             write(f'{d}/req/tank_a.json', {'raid': {'parties': [{'players': [{'equipment': {'items': [{'id': picks['tank_a']}]}}]}]}})
             cwd, argv = os.getcwd(), sys.argv
             out = io.StringIO()
