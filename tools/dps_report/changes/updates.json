@@ -9993,7 +9993,7 @@
    "title": "Hotfixes of December 8 and client 71346",
    "date": "2026-12-09",
    "baselineData": "9380ad279f228bf04da92f37768e646d8ed3ea76",
-   "endData": null,
+   "endData": "c8b8bf2bdb922acb1ad26110553001e94050b154",
    "lines": [
     {
      "title": "Touch of the Grave drains 4% of your maximum health, down from 5%",
@@ -10080,6 +10080,20 @@
    "source": {
     "label": "WoW: Forever Hotfixes, December 8",
     "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040/21"
+   }
+  },
+  {
+   "id": "2026-12-10-phase1",
+   "type": "game",
+   "title": "Phase 1 and the December 10 hotfixes",
+   "date": "2026-12-10",
+   "baselineData": "c8b8bf2bdb922acb1ad26110553001e94050b154",
+   "endData": null,
+   "lines": [],
+   "internal": [],
+   "source": {
+    "label": "wago.tools hotfixes",
+    "url": "https://wago.tools/hotfixes?product=wowf"
    }
   }
  ]
