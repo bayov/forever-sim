@@ -184,7 +184,20 @@ iterations.
   | without the Battlegear bonus | 2914.7 |
   | without the Battleplate bonus | 2965.8 |
 
-Eskhandar's set and Scale of the Gods don't reach any shortlist's top ranks. The Battleplate 3P (Challenging Shout) and
+Spirit of Eskhandar (2P Humanoid Slaying, 3P crit, 4P Call of Eskhandar, all simmed) loses at every point. Eskhandar's
+Pelt is second on back in every shortlist, but it doesn't win alone or in the set:
+
+| build | set | Eskhandar case |
+|---|---|---|
+| Fury DW | 1104.89 | 2P pelt and collar 1088.99, 2P pelt and left claw 1087.91, 3P 1087.52, 2P claws 1022.41, 4P 1018.75 |
+| Arms | 1054.46 | 2P pelt and collar 1040.94 |
+| Fury 2H | 1108.68 | 2P pelt and collar 1083.81 |
+| Prot balanced | 4204.9 | 2P 4149.8 |
+| Prot max threat | 5261.1 | 2P 5182.3 |
+| Prot max survival | 3007.0 | 2P 2938.6 |
+
+Scale of the Gods gives resistance and spell damage vs Dragonkin, and neither of its trinkets is on a warrior shortlist.
+The Battleplate 3P (Challenging Shout) and
 4P (1.2% less dodged or parried) are not simmed, and only max survival wears Battleplate, at 2P. Battleplate of Glory
 (2103) wasn't registered as a set at all. It is now (`sim/warrior/item_sets_pve.go`, test
 `TestForeverBattleplateOfGloryRegistered`).
