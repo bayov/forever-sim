@@ -10089,8 +10089,79 @@
    "date": "2026-12-10",
    "baselineData": "c8b8bf2bdb922acb1ad26110553001e94050b154",
    "endData": null,
-   "lines": [],
-   "internal": [],
+   "lines": [
+    {
+     "title": "Hunter pets and warlock demons deal 17% less with their auto attacks, not 20%",
+     "kind": "game",
+     "classes": [
+      "Hunter",
+      "Warlock"
+     ],
+     "commits": [
+      "809305028eeb2cfbf12395f95ff9f55b62f469a9",
+      "7b199fe8c580d312ce3bcfc1f5c7019dd1369c0b"
+     ],
+     "note": "The December 10 hotfix softened the pet auto attack cut of December 8. Only the pet's white swings change."
+    },
+    {
+     "title": "Tier 1 four-piece bonuses add 24 attack power or 14 spell damage and healing",
+     "kind": "game",
+     "moves": false,
+     "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+     ],
+     "commits": [
+      "b47ec90c7ed3f7379af4bee6932b485b5a238b6d"
+     ],
+     "note": "Eleven Tier 1 sets gained the bonus on top of their other four-piece effect. No preset wears Tier 1 yet."
+    },
+    {
+     "title": "Shadow priest Tier 1 five-piece cuts Shadow Word: Death's cooldown by 3 sec instead of Devouring Plague's",
+     "kind": "game",
+     "moves": false,
+     "classes": [
+      "Priest"
+     ],
+     "commits": [
+      "d07424a9b12ed05496cca7f4637d3c4285b7baaf"
+     ],
+     "note": "No preset wears the five-piece set."
+    },
+    {
+     "title": "Spirit of Eskhandar and Scale of the Gods get their Forever set bonuses",
+     "kind": "game",
+     "moves": false,
+     "commits": [
+      "348fe3c94f25b44b5773634be39dc802b2611c52"
+     ],
+     "note": "Eskhandar: 30 attack power against Humanoids at two pieces, 1% critical strike at three (doubled at night, which the sim leaves out), and Call of Eskhandar from any melee hit at four. Scale of the Gods: 10 to all resistances and 53 spell damage against Dragonkin. No preset wears either set."
+    },
+    {
+     "title": "Tier 1 and other Phase 1 items get their stats, including a new Wildstalker's Spaulders",
+     "kind": "game",
+     "moves": false,
+     "commits": [],
+     "note": "The item database picks these up on its next refresh. No preset wears them."
+    }
+   ],
+   "internal": [
+    {
+     "commit": "6789972f84502397a8914b7d1ab4cf7e3de3cb1a",
+     "why": "Data tooling for hotfix item rows, no sim input changes"
+    },
+    {
+     "commit": "61ec82eac65ebf364e2c113fe0f92c76a175aa0f",
+     "why": "Ledger only"
+    }
+   ],
    "source": {
     "label": "wago.tools hotfixes",
     "url": "https://wago.tools/hotfixes?product=wowf"
