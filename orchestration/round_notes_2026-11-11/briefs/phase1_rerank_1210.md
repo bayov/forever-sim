@@ -25,7 +25,9 @@ paths), `orchestration/phase1_items.md` (the Phase 1 items, sources, hidden and 
    for priests). Check the class's T1 set (and Eskhandar, Scale of the Gods, any Phase 1 set it can wear) from a start
    at the full set and at each bonus point. Keep what wins.
 5. Gear sets and requests: `GEAR_ONLY=1 PHASE=1`, the faction copies, the DPS requests and metas, the race rows
-   (`tools/dps_report/race_gear.py`), the tank and healer requests, as the PHASE paths section of bis_phase0.sh says.
+   (`tools/dps_report/race_gear.py <ids> --write`), the tank and healer requests: `PHASE=1 python3
+   tools/dps_report/phase_gear.py <class>` points the metas' gearSet and the DPS, tank and healer requests at the Phase 1
+   sets (bis_phase0.sh header, PHASE paths).
    Check each request sims to its list within noise.
 6. Rotation and talents: where Phase 1 gear changes the stat mix a lot (hit, haste, crit, mana), re-run the knob
    search for that build and keep what wins at 120, 180 and 300s.
