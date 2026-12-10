@@ -12,18 +12,18 @@
     "Fire",
     "Frost"
   ],
-  "gearSet": "level60_phase0_mage_arcane",
+  "gearSet": "level60_phase1_mage_arcane",
   "apl": "level60_arcane",
   "published": {
     "dps": 831.0,
     "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 850.66,
-    "stderr": 0.29,
+    "dps": 869.03,
+    "stderr": 0.27,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the gear re-rank on the scored shortlist"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, Phase 1 set (level60_phase1), Phase 1 rotation knobs"
   },
   "summary": "Arcane Power build that keeps 4 Arcane Blast stacks up, for 48% of Intellect as spell damage, and casts Arcane Wrath on cooldown with Accelerant. Fireball is the filler (with Ignite), with extra Arcane Blasts on Clearcasting and while there is mana to spare. It wears the Arcane gear with Gloves - Arcane Power.",
   "keyTalents": [
