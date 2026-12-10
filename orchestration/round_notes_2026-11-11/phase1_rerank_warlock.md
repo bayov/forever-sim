@@ -1,6 +1,6 @@
 # Phase 1 re-rank: Warlock (2026-12-10)
 
-## Second pass: end-of-phase BiS, all six Tier 1 slots (2026-12-10, finished 18:30 Israel time)
+## Second pass: end-of-phase BiS, all six Tier 1 slots (2026-12-10, finished 19:35 Israel time)
 
 Standards 43, update of 2026-12-10: the Phase 1 lists are end-of-phase BiS, so Demonheart Robes, Gloves and Leggings
 are at phase 1 again and the 4P (+14 spell power) and 5P (Life Tap +20% mana) are in reach. The first pass below
@@ -17,6 +17,16 @@ stands except where this section says otherwise. Branch `claude/phase1-rerank-wa
 The search's set start (gear_sets.go) tried every bonus count of Demonheart Raiment in each round. Demonology and
 Destruction now carry 16.6% spell hit (the 2P's 1% on top), 0.6 over the cap. Every other slot and every enchant is the
 first pass's. Recall was not run again: the pool only gained the three Tier 1 pieces.
+
+**New raid items (master 4e1461f, Wowhead stats of 2026-12-10).** The merge after the full runs revealed 12 items a
+warlock can wear, King's Covenant (278495, neck, in both timesaver.gg tables) among them. `PHASE=1 RANK_ONLY=1` (all
+slots) for each spec: King's Covenant takes the neck everywhere, Affliction for Orb of the Darkmoon (+5.4), Demonology
+and Destruction for Nacreous Shell Necklace (+9.3, +9.4). Nothing else moved. Next best of the new items (Affliction):
+Darkened Apotheosis Signet -6.0, Astraea's Promise -6.4, Shackles of Lost Sisters -7.3, Astralthorn Dagger -8.0, Gloves
+of Flourishing Grace -9.0. Final lists: **Affliction 997.22, Demonology 996.40, Destruction 967.38.** Alliance copies
+(`RACE=RaceHuman RANK_ONLY=1 SLOTS=neck`, then `GEAR_ONLY`): Affliction 993.75, Demonology 993.10, Destruction 966.46.
+King's Covenant has no known boss yet ("no source"), flagged. The set trap and knob results below were measured before
+it and are not run again: a neck with no set link does not move the set counts.
 
 **Set trap by hand** (every subset of the six raid slots, best at each count, slot enchants kept, 10000 iterations,
 180 ± 20 s, seed 1; the non-set item in a slot is the Affliction list's):
@@ -46,16 +56,16 @@ requests (with duty variants) to the new sets. It also set Shadow Bolt Afflictio
 race_gear needs `DASH_TREE=$PWD DASH_BIN=<build_bins.py output>` in a cloud container. Gnome rotations still paired on
 the preset's gear (its warning). Verify (wowsimcli, 20000 iterations, seed 1, 180 ± 20 s; plain 180 s after):
 
-| Request | Second pass | Plain 180 s |
-|---|---|---|
-| warlock__affliction | 980.21 (0.16) | 983.65 |
-| warlock__affliction_shadow_bolt | 881.46 (0.39) | 877.64 |
-| warlock__demonology | 975.01 (0.32) | 969.80 |
-| warlock__destruction | 947.69 (0.34) | 941.94 |
-| warlock__destruction_fire | 864.59 (0.19) | 859.12 |
+| Request | 4P, before King's Covenant | Final | Plain 180 s (before) |
+|---|---|---|---|
+| warlock__affliction | 980.21 (0.16) | 985.72 (0.16) | 983.65 |
+| warlock__affliction_shadow_bolt | 881.46 (0.39) | 890.99 (0.39) | 877.64 |
+| warlock__demonology | 975.01 (0.32) | 984.63 (0.32) | 969.80 |
+| warlock__destruction | 947.69 (0.34) | 957.30 (0.35) | 941.94 |
+| warlock__destruction_fire | 864.59 (0.19) | 874.14 (0.19) | 859.12 |
 
-Demonology +10.2 and Destruction +13.0 over the first pass verify, Fire +9.9. Each request is within noise of its
-list's set trap cell.
+Final against the first pass verify: Affliction +5.5, Shadow Bolt +9.5, Demonology +19.8, Destruction +22.6, Fire +19.5.
+Each final request is within noise of its list's final 180 s measure (986.1, 985.1, 957.8).
 
 **Rotation and talents:** talent search (2000 iterations, 180 s, Demonology `-require suppression`) and knob search
 (3000 iterations) on Demonology, Destruction and Fire: nothing above +0.3, no change. Plain baselines 120 / 180 / 300 s:
@@ -65,7 +75,7 @@ Affliction 984.8 / 983.6 / 974.1, Shadow Bolt 875.2 / 877.6 / 864.4, Demonology 
 **Goldens:** `go test --tags=with_db ./sim/warlock/...` passes unchanged (the tests wear the synthetic sets).
 **`phase0_check.py --phase 1`:** no Warlock problem line.
 
-**Flagged:** Demonheart Robes and Gloves (raid drop unconfirmed, `t1Unsourced`, in by the 43 ruling). The rest as
+**Flagged:** Demonheart Robes and Gloves (raid drop unconfirmed, `t1Unsourced`, in by the 43 ruling). King's Covenant (boss unknown). The rest as
 below.
 
 ## First pass
@@ -107,8 +117,8 @@ timesaver.gg is the only Forever Phase 1 source for warlocks: "Phase 1 BiS (prev
 and Destruction, with ids) went into `tools/rotopt/bis_guides.json`: 13 shared items plus 4 per spec. The Demonology page
 has no epics table. wowforeverbislist.com/raidp1/warlock is an empty placeholder (2026-12-09). No Wowhead page was used.
 
-- King's Covenant (278495, neck, both guide tables) is not in the item database: the client cache has it as invalid. Not
-  in the pool until Forever reveals it.
+- King's Covenant (278495, neck, both guide tables) was not in the item database at the first pass. Revealed since, and
+  every list takes it (second pass).
 - Guide picks taken: Shawl of the Seventh Vision, Leggings of Overwhelming Power, Shriekstep Slippers, Band of the Bound
   Wyrm, Eventide Blade, Wand of Forgotten Wails, Astral Veil, Demonheart Skullcap. Demonheart Robes and Gloves (raid) are
   out since 263c78908 (phase 2). Not taken, on the shortlists but losing in the full sims: Dreamless Sky Epaulets,
