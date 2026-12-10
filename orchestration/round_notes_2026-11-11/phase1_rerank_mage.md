@@ -19,6 +19,8 @@ Astralthorn Dagger is second in every main hand list (-1.6 to -7.4). Darkened Ap
 Worldspine Maul and Vaelorian's Clutches take no mage pick, nor does any vs-type item at its main rank.
 Gear sets (`GEAR_ONLY`), requests (`PHASE=1 phase_gear.py mage`, 4 builds moved) and race rows follow. No faction copy:
 King's Covenant has no faction.
+`race_gear.py ... --write`: no hit-trade step for any race. Goldens (`go test --tags=with_db ./sim/mage/...`) pass
+unchanged. `phase0_check.py --phase 1`: no mage finding.
 
 **Flagged:** King's Covenant (boss not known yet, "no source"). Earlier flags hold.
 
