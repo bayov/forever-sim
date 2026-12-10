@@ -10098,8 +10098,8 @@
       "Warlock"
      ],
      "commits": [
-      "809305028eeb2cfbf12395f95ff9f55b62f469a9",
-      "7b199fe8c580d312ce3bcfc1f5c7019dd1369c0b"
+      "d96b9eeee3ffe1c6a22850d89d79cb862b50d34b",
+      "2a878bcb9e9f84b466d0ffc708fb241dddf62c93"
      ],
      "note": "The December 10 hotfix softened the pet auto attack cut of December 8. Only the pet's white swings change."
     },
@@ -10119,7 +10119,7 @@
       "Warrior"
      ],
      "commits": [
-      "b47ec90c7ed3f7379af4bee6932b485b5a238b6d"
+      "8fd4218afefaff1824fc3c87f2a89504fd149c63"
      ],
      "note": "Eleven Tier 1 sets gained the bonus on top of their other four-piece effect. No preset wears Tier 1 yet."
     },
@@ -10131,7 +10131,7 @@
       "Priest"
      ],
      "commits": [
-      "d07424a9b12ed05496cca7f4637d3c4285b7baaf"
+      "48955680aa844d3b666bc6cb8998210aaac9d75c"
      ],
      "note": "No preset wears the five-piece set."
     },
@@ -10140,7 +10140,7 @@
      "kind": "game",
      "moves": false,
      "commits": [
-      "348fe3c94f25b44b5773634be39dc802b2611c52"
+      "b3e6fd1607fb58cf558c7dd59ba23b7c9826fc52"
      ],
      "note": "Eskhandar: 30 attack power against Humanoids at two pieces, 1% critical strike at three (doubled at night, which the sim leaves out), and Call of Eskhandar from any melee hit at four. Scale of the Gods: 10 to all resistances and 53 spell damage against Dragonkin. No preset wears either set."
     },
@@ -10154,11 +10154,11 @@
    ],
    "internal": [
     {
-     "commit": "6789972f84502397a8914b7d1ab4cf7e3de3cb1a",
+     "commit": "8130db613d85ba57ee81b2ab8f5e4dbf1d6e2023",
      "why": "Data tooling for hotfix item rows, no sim input changes"
     },
     {
-     "commit": "61ec82eac65ebf364e2c113fe0f92c76a175aa0f",
+     "commit": "2e5bc0db2d52e8224c0243d015fba67dbde0bcdd",
      "why": "Ledger only"
     }
    ],
