@@ -298,6 +298,17 @@ var ItemSetFeralTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Bonuses: grovekeeperFerocityBonuses,
 })
 
-// Grovekeeper Eclipse (2114) and Grovekeeper Ferocity (2115) are not registered by their client set ID
-// yet: the item database has none of their pieces (280992 to 281003), and NewItemSet panics on a set
-// without items. Register them like the other Tier 1 sets once it does.
+// Grovekeeper Eclipse (2114) and Grovekeeper Ferocity (2115) by their client set ID, Forever only,
+// like the other Tier 1 sets. The Phase 1 item database has their pieces (280992 to 281003, Feral's
+// gloves 280997 still missing on 2026-12-10).
+var ItemSetGrovekeeperEclipse = core.NewItemSet(core.ItemSet{
+	ID:      2114,
+	Name:    "Grovekeeper Eclipse",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperEclipseBonuses),
+})
+
+var ItemSetGrovekeeperFerocity = core.NewItemSet(core.ItemSet{
+	ID:      2115,
+	Name:    "Grovekeeper Ferocity",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperFerocityBonuses),
+})
