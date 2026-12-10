@@ -64,6 +64,7 @@ import MagmaAPLJSON from './apls/magma.apl.json';
 import ManaTideAPLJSON from './apls/mana_tide.apl.json';
 import OptimizedAPLJSON from './apls/optimized.apl.json';
 import Level60Phase0GearJSON from './gear_sets/level60_phase0.gear.json';
+import Level60Phase1GearJSON from './gear_sets/level60_phase1.gear.json';
 import Level60Phase1SyntheticGearJSON from './gear_sets/level60_phase1_synthetic.gear.json';
 import Level60Phase1SyntheticBurningTotemGearJSON from './gear_sets/level60_phase1_synthetic_burning_totem.gear.json';
 import Level60Phase1SyntheticBurningTotemHitMinus4GearJSON from './gear_sets/level60_phase1_synthetic_burning_totem_hit-4.gear.json';
@@ -182,7 +183,15 @@ export const GearLevel60Phase0 = PresetUtils.makePresetGear('Phase 0', Level60Ph
 	group: 'Phase 0',
 });
 
+// The Phase 1 BiS list's picks with their enchants (ui/enhancement_shaman/bis/level60_phase1.bis.json):
+// the raid-era final list. Phase 0 stays above for reference.
+export const GearLevel60Phase1 = PresetUtils.makePresetGear('Phase 1', Level60Phase1GearJSON, {
+	tooltip: 'The Phase 1 BiS picks, raids included.',
+	group: 'Phase 1',
+});
+
 export const GearPresets = [
+	GearLevel60Phase1,
 	GearLevel60Phase0,
 	GearLevel60Phase1Synthetic,
 	GearLevel60Phase1SyntheticHitMinus1,
@@ -584,7 +593,13 @@ export const TalentsLevel60Phase0 = PresetUtils.makePresetTalents('Phase 0', Sav
 	group: 'Phase 0',
 });
 
-export const TalentPresets = [TalentsLevel60Phase0, TalentsLevel60, TalentsLevel60ImpGW, TalentsLevel60WaterShield, TalentsLevel60ManaTide, TalentsLevel30Leveling];
+// The talents the Phase 1 BiS list was ranked on (its talents field).
+export const TalentsLevel60Phase1 = PresetUtils.makePresetTalents('Phase 1', SavedTalents.create({ talentsString: '053303102-055030110051012251-02' }), {
+	tooltip: 'The talents the Phase 1 BiS list was ranked on.',
+	group: 'Phase 1',
+});
+
+export const TalentPresets = [TalentsLevel60Phase1, TalentsLevel60Phase0, TalentsLevel60, TalentsLevel60ImpGW, TalentsLevel60WaterShield, TalentsLevel60ManaTide, TalentsLevel30Leveling];
 
 export const DefaultTalents = TalentsLevel60;
 
@@ -899,6 +914,20 @@ export const PresetBuildLevel60Phase0 = PresetUtils.makePresetBuild('Phase 0', {
 	tooltip: 'Level 60 Orc on the Phase 0 BiS gear and talents, in a 3 minute fight.',
 	gear: GearLevel60Phase0,
 	talents: TalentsLevel60Phase0,
+	rotation: APLOptimized,
+	encounter: EncounterLevel60,
+	race: Race.RaceOrc,
+	level: 60,
+	bonusTalentPoints: 0,
+	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
+	options: PresetBuildOptions,
+});
+// The Phase 1 BiS list's fight: same race, professions, rotation and encounter as the Phase 0 build.
+export const PresetBuildLevel60Phase1 = PresetUtils.makePresetBuild('Phase 1', {
+	group: 'Phase 1',
+	tooltip: 'Level 60 Orc on the Phase 1 BiS gear and talents, in a 3 minute fight.',
+	gear: GearLevel60Phase1,
+	talents: TalentsLevel60Phase1,
 	rotation: APLOptimized,
 	encounter: EncounterLevel60,
 	race: Race.RaceOrc,

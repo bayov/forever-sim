@@ -60,7 +60,9 @@ gen mage_arcane level60_arcane "blastFiller=75,blastClearcast=1,blastBuff=4,blas
 # end (its cast plus 1.25 sec, the Fireball's flight from Fire's 30 yd; 1.04 from 25 yd before
 # 2026-11-02, +0.6 / +0.4 / +0.3 at 120 / 180 / 300 sec), Fire Blast and Scorch instead.
 # Phase 1 gear (2026-12-10): Evocation below 30% mana, not 20%: +0.0 / +0.1 / +2.0 at 120 / 180 / 300 sec.
-gen mage_fire level60_fire "scorchRefresh=9,pyroStacks=3,fireBlastMana=10,fireBlastHeating=0,missileBarrage=1,filler=1,evocationMana=30,evocationMinTime=90,cooldownsAfterScorch=1,trinketAfterScorch=1,racialAfterScorch=1,gems=0,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.25,wand=1"
+# With the Manaflare 4P and 5P (2026-12-10, second pass): Evocation while more than 60 sec are left, not 90:
+# +0.0 / +5.6 / +0.3 at 120 / 180 / 300 sec (20,000 iterations).
+gen mage_fire level60_fire "scorchRefresh=9,pyroStacks=3,fireBlastMana=10,fireBlastHeating=0,missileBarrage=1,filler=1,evocationMana=30,evocationMinTime=60,cooldownsAfterScorch=1,trinketAfterScorch=1,racialAfterScorch=1,gems=0,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.25,wand=1"
 # Frostbolt to Ice Barrier (the launch realms' 2026-10-30 hotfix: Frigid Power 15% Frost damage for
 # a minute from each Ice Barrier, 5% more while the shield holds, Ice Lance 4 times the damage on a
 # Frozen target). Ice Barrier goes up before the pull and again when Frigid Power has under 2 sec
