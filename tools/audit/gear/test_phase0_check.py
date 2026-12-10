@@ -97,6 +97,53 @@ class Run(unittest.TestCase):
         self.assertEqual(found, ['! tank_a: no list at ui/tank/bis/level60_phase0_tank_a.bis.json'])
 
 
+
+class UniqueLimits(unittest.TestCase):
+    """Artisan's Tier (708) allows ARTISAN_TIER_CAP items, every other category 1."""
+
+    def test_over_unique(self):
+        cats = {1: 708, 2: 708, 3: 708, 4: 722, 5: 722}
+        self.assertEqual(phase0_check.over_unique([1, 2], cats, 2), [])
+        self.assertEqual(phase0_check.over_unique([1, 2, 3], cats, 2), [(708, 3, 2)])
+        self.assertEqual(phase0_check.over_unique([1, 2], cats, 1), [(708, 2, 1)])
+        self.assertEqual(phase0_check.over_unique([4, 5, 6], cats, 2), [(722, 2, 1)])
+
+    def run_check(self, ids, cap=None):
+        with tempfile.TemporaryDirectory() as d:
+            write(f'{d}/tools/rotopt/phase0_specs.json', {'specs': {'enh': {'dir': 'enh'}}})
+            write(f'{d}/tools/rotopt/phase0_content.json', {str(i): {'name': f'Item {i}'} for i in ids})
+            pool = pool_file({i: 0 for i in ids})
+            for r in pool['items']:
+                r['uniqueCategory'] = 708
+            write(f'{d}/tools/rotopt/item_pool.json', pool)
+            write(f'{d}/tools/rotopt/phase0_enchants.json', {})
+            slots = {slot: [{'id': i, 'name': f'Item {i}', 'loss': 0, 'bis': True}] for slot, i in zip(['legs', 'hands', 'feet'], ids)}
+            write(f'{d}/ui/enh/bis/level60_phase0_enh.bis.json', {'slots': slots})
+            write(f'{d}/ui/enh/gear_sets/level60_phase0_enh.gear.json', {'items': [{'id': i} for i in ids]})
+            cwd, argv = os.getcwd(), sys.argv
+            out = io.StringIO()
+            try:
+                os.chdir(d)
+                sys.argv = ['phase0_check.py'] + (['--artisan-cap', str(cap)] if cap is not None else [])
+                with contextlib.redirect_stdout(out):
+                    phase0_check.main()
+            finally:
+                os.chdir(cwd)
+                sys.argv = argv
+            return [l for l in out.getvalue().splitlines() if l.startswith('!')]
+
+    def test_two_pieces_pass(self):
+        self.assertEqual(self.run_check([1, 2]), [])
+
+    def test_three_pieces(self):
+        self.assertEqual(self.run_check([1, 2, 3]), [
+            '! enh list: 3 items of unique-equip category 708, the limit is 2',
+            '! enh gear set ui/enh/gear_sets/level60_phase0_enh.gear.json: 3 items of unique-equip category 708, the limit is 2'])
+
+    def test_cap_one(self):
+        self.assertEqual(len(self.run_check([1, 2], cap=1)), 2)
+
+
 HEADER = '| Healer | HPS | Carry | Death floor |\n|---|---|---|---|\n'
 
 
