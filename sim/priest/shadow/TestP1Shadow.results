@@ -185,6 +185,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestP1Shadow-Phase1-AllItems-RaimentsofConviction"
+ value: {
+  dps: 839.84767
+  tps: 607.6699
+  dtps: 1.63017
+ }
+}
+dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-ShadowSynthetic(Phase1)"
  value: {
   dps: 1032.82767
@@ -198,6 +206,14 @@ dps_results: {
   dps: 1022.82283
   tps: 733.22465
   dtps: 1.76067
+ }
+}
+dps_results: {
+ key: "TestP1Shadow-Phase1-AllItems-VestmentsofConviction"
+ value: {
+  dps: 838.177
+  tps: 606.54198
+  dtps: 2.5435
  }
 }
 dps_results: {

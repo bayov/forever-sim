@@ -181,6 +181,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestP1Mage-Phase1-AllItems-ManaflareRegalia"
+ value: {
+  dps: 654.798
+  tps: 565.72593
+ }
+}
+dps_results: {
  key: "TestP1Mage-Phase1-AllItems-NetherwindRegalia"
  value: {
   dps: 822.26117

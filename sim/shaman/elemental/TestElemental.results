@@ -741,6 +741,20 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase1-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 566.04917
+  tps: 431.97534
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase1-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 578.50417
+  tps: 444.2703
+ }
+}
+dps_results: {
  key: "TestElemental-Phase1-AllItems-TheTenStorms"
  value: {
   dps: 623.55083
@@ -1032,6 +1046,20 @@ dps_results: {
  value: {
   dps: 626.314
   tps: 478.17975
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase2-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 571.91667
+  tps: 436.30506
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase2-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 591.31417
+  tps: 455.72295
  }
 }
 dps_results: {
@@ -1329,6 +1357,20 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase3-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 619.113
+  tps: 472.80538
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase3-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 629.62267
+  tps: 482.44925
+ }
+}
+dps_results: {
  key: "TestElemental-Phase3-AllItems-TheTenStorms"
  value: {
   dps: 673.03283
@@ -1620,6 +1662,20 @@ dps_results: {
  value: {
   dps: 671.295
   tps: 509.48222
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase4-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 632.21383
+  tps: 481.77623
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase4-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 638.65033
+  tps: 487.877
  }
 }
 dps_results: {
@@ -1917,6 +1973,20 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase5-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 695.75267
+  tps: 530.35006
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase5-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 703.29967
+  tps: 536.76065
+ }
+}
+dps_results: {
  key: "TestElemental-Phase5-AllItems-TheTenStorms"
  value: {
   dps: 738.21883
@@ -2208,6 +2278,20 @@ dps_results: {
  value: {
   dps: 753.16767
   tps: 570.75492
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase6-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 719.0105
+  tps: 547.3961
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase6-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 727.52717
+  tps: 554.88165
  }
 }
 dps_results: {

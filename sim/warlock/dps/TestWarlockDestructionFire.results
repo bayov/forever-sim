@@ -129,6 +129,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestWarlockDestructionFire-Phase1-AllItems-DemonheartRaiment"
+ value: {
+  dps: 757.04333
+  tps: 663.29682
+  hps: 1.0365
+ }
+}
+dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Demoniac'sThreads"
  value: {
   dps: 870.81217

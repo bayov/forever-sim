@@ -136,6 +136,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestHoly-Phase1-AllItems-RaimentsofConviction"
+ value: {
+  tps: 61.84579
+  dtps: 118.17333
+  hps: 205.22408
+ }
+}
+dps_results: {
  key: "TestHoly-Phase1-AllItems-ShadowSynthetic(Phase1)"
  value: {
   tps: 61.75463
@@ -149,6 +157,14 @@ dps_results: {
   tps: 61.75463
   dtps: 118.17333
   hps: 189.90516
+ }
+}
+dps_results: {
+ key: "TestHoly-Phase1-AllItems-VestmentsofConviction"
+ value: {
+  tps: 65.56904
+  dtps: 118.17333
+  hps: 241.05285
  }
 }
 dps_results: {
