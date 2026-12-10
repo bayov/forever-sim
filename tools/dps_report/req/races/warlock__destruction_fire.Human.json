@@ -1,5 +1,5 @@
 {
- "gearSet": "level60_phase1_destruction_alliance",
+ "gearSet": "level60_phase1_destruction_fire_alliance",
  "equipment": {
   "items": [
    {
@@ -21,7 +21,7 @@
     "enchant": 1254966
    },
    {
-    "id": 19595,
+    "id": 279047,
     "enchant": 1220624
    },
    {
@@ -32,11 +32,12 @@
     "id": 228190
    },
    {
-    "id": 279495,
+    "id": 280886,
     "enchant": 2544
    },
    {
-    "id": 278463,
+    "id": 10247,
+    "randomSuffix": 990447,
     "enchant": 1254966
    },
    {
@@ -52,7 +53,7 @@
     "id": 272438
    },
    {
-    "id": 279513,
+    "id": 278454,
     "enchant": 1248805
    },
    {
@@ -64,6 +65,6 @@
    }
   ]
  },
- "note": "Alliance: wears level60_phase1_destruction_alliance, the set without the Horde rewards",
- "how": "race_gear.py: Human is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_destruction. It wears level60_phase1_destruction_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "note": "Alliance: wears level60_phase1_destruction_fire_alliance, the set without the Horde rewards",
+ "how": "race_gear.py: Human is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_destruction_fire. It wears level60_phase1_destruction_fire_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }
