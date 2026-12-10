@@ -454,10 +454,12 @@ fi
 # with the slot empty: on 2026-11-26 the Armaments of Battle rewards went out (the Argent Dawn quests aren't in
 # Forever), and Talisman of Ascendance was a pick on six lists.
 #
+# The filter is in parentheses: the callers add "as $items | ..." after it, and that body must see
+# the settings, not the reduce's state (2026-12-10, every PHASE 1 search wrote {out, n} into them).
+#
 # The picks keep the unique-equip limits too (ARTISAN_TIER_CAP above): a pick past its category's
 # limit, a third Artisan's Tier piece of a list made before the cap, gives its place to the best
-# entry of its list that keeps them, the earlier slots first. It is in parentheses so that a
-# caller's "as $items | ..." runs on its own input, not on the reduce state.
+# entry of its list that keeps them, the earlier slots first.
 picks='($list[0].slots as $s
 	| ($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| def start($k): [$s[$k][]? | select(.bis)] as $p
