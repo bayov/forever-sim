@@ -44,7 +44,9 @@ gen() {
 # Round 70753 phase 5 (2026-11-04, hit trade): the Gnome wears the Arcane set's hit-1 step and Flame
 # Throwing 1 moved to Master of Elements 1 (050205203100311531-5550000000001-003), same knobs: +7.4 /
 # +7.6 / +7.6 (orchestration/round_70753/hit_trade/mage.md).
-gen mage_arcane level60_arcane "blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=0,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1"
+# Phase 1 gear (2026-12-10): Evocation below 10% mana once 60 sec of the fight are gone, where it had none.
+# +0.0 / +0.0 / +21.1 at 120 / 180 / 300 sec (20,000 iterations). At 30 sec it was -1.3 at 180 sec.
+gen mage_arcane level60_arcane "blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=10,evocationMinTime=60,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1"
 # Scorch to 5 Fire Vulnerability stacks and again with under 9 sec left on them (5 sec until the
 # 2026-11-03 knob search, round 70753: +1.4 / +0.6 / +1.5 at 120 / 180 / 300 sec on two seed sets),
 # Pyroblast at 3 Heating Up
@@ -57,7 +59,8 @@ gen mage_arcane level60_arcane "blastFiller=75,blastClearcast=1,blastBuff=4,blas
 # Demonic Rune's 2 min cooldown, and the rune gives more. When a Fireball would not land before the
 # end (its cast plus 1.25 sec, the Fireball's flight from Fire's 30 yd; 1.04 from 25 yd before
 # 2026-11-02, +0.6 / +0.4 / +0.3 at 120 / 180 / 300 sec), Fire Blast and Scorch instead.
-gen mage_fire level60_fire "scorchRefresh=9,pyroStacks=3,fireBlastMana=10,fireBlastHeating=0,missileBarrage=1,filler=1,evocationMana=20,evocationMinTime=90,cooldownsAfterScorch=1,trinketAfterScorch=1,racialAfterScorch=1,gems=0,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.25,wand=1"
+# Phase 1 gear (2026-12-10): Evocation below 30% mana, not 20%: +0.0 / +0.1 / +2.0 at 120 / 180 / 300 sec.
+gen mage_fire level60_fire "scorchRefresh=9,pyroStacks=3,fireBlastMana=10,fireBlastHeating=0,missileBarrage=1,filler=1,evocationMana=30,evocationMinTime=90,cooldownsAfterScorch=1,trinketAfterScorch=1,racialAfterScorch=1,gems=0,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.25,wand=1"
 # Frostbolt to Ice Barrier (the launch realms' 2026-10-30 hotfix: Frigid Power 15% Frost damage for
 # a minute from each Ice Barrier, 5% more while the shield holds, Ice Lance 4 times the damage on a
 # Frozen target). Ice Barrier goes up before the pull and again when Frigid Power has under 2 sec
@@ -108,4 +111,6 @@ gen mage_frost level60_frost "iceLance=4,missileBarrage=1,fireBlastMana=0,evocat
 # Lance for 12 Arcane points (Improved Channeling, Arcane Subtlety, Arcane Concentration or
 # Missile Barrage) is still 83 to 133 behind. The 40% threshold loses about 14 at 480 sec, where
 # the mana runs short; kept (2026-11-23), since the report is tuned at 120 / 180 / 300 sec.
-gen mage_frostfire level60_frostfire "scorchRefresh=7,pyroStacks=3,pyroMana=0,iceLance=2,missileBarrage=1,fireBlastMana=40,evocationMana=10,evocationMinTime=75,gems=0,lowManaRank=30,fireBlastSurplus=70,trinketAfterScorch=1,iceLanceFirst=1,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.5,wand=1"
+# Phase 1 gear (2026-12-10): Evocation below 30% mana, not 10%: +0.0 / +4.8 / +1.0 at 120 / 180 / 300 sec
+# (40% was +8.4 at 180 sec but -3.9 at 300 sec).
+gen mage_frostfire level60_frostfire "scorchRefresh=7,pyroStacks=3,pyroMana=0,iceLance=2,missileBarrage=1,fireBlastMana=40,evocationMana=30,evocationMinTime=75,gems=0,lowManaRank=30,fireBlastSurplus=70,trinketAfterScorch=1,iceLanceFirst=1,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.5,wand=1"
