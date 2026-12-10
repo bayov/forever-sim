@@ -690,6 +690,15 @@ export function startReport(dash, events) {
     { id: 'tank', label: 'Tanking', title: 'Tanking Report', tabs: [['ranking', 'Ranking', 'tank_builds'], ['spec', 'Specs', 'tank_builds'], ['races', 'Races', 'tank_races'], ['method', 'Method', 'tank_method']] },
     { id: 'heal', label: 'Healing', title: 'Healing Report', tabs: [['ranking', 'Ranking', 'heal_builds'], ['spec', 'Specs', 'heal_builds'], ['races', 'Races', 'heal_races'], ['method', 'Method', 'heal_method']] },
   ];
+  // Earlier phases' reports, frozen as they were built (tools/dps_report/archive). The site serves each in its own
+  // folder, and the sim UI page and the single file link to the site's. Nothing of theirs loads until a link is clicked.
+  const PHASES = [{ path: 'phase0/', label: 'Phase 0 report (archived)' }];
+  {
+    const base = window.fvSite ? '' : 'https://forever-dps.pages.dev/';
+    const foot = $('#fv-phases');
+    foot.replaceChildren(el('span', { class: 'fv-label', text: 'Earlier phases' }), ...PHASES.map((p) => el('a', { href: base + p.path, text: p.label })));
+    foot.hidden = !PHASES.length;
+  }
   const dsMode = (id) => dash.manifest[id]?.mode || 'dps';
   const modeTabs = (m) => m.tabs.filter(([, , need]) => !need || need in dash.manifest);
   const modes = MODES.filter((m) => Object.keys(dash.manifest).some((id) => dsMode(id) === m.id) && modeTabs(m).length);

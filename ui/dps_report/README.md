@@ -69,3 +69,22 @@ Files:
 - The raw sim outputs these datasets were built from are in `tools/dps_report/raw/<id>.tgz`, one pack per build, committed with them (`tools/dps_report/README.md`, "Partial regenerations").
 
 To regenerate the data, use the `regenerate-dps-report` skill (`.agents/skills/regenerate-dps-report/`).
+
+## Archived phases
+
+An earlier phase's report stays on the site as it was built, in its own folder: https://forever-dps.pages.dev/phase0/
+is the Phase 0 report, built at c8b8bf2b (data of the December 8, 2026 hotfixes). It is one pack,
+`tools/dps_report/archive/phase0.tar.gz` (6.5 MB, 14.3 MB unpacked: the page, its data files and sample fights), which
+`make dps-report-artifact` unpacks into `dist/dps_report_site/phase0/`, so `make dps-report-deploy` uploads and checks it
+with the rest. Its fetches are relative, so they stay inside `/phase0/`. The current page only links to it, from the
+footer's list (`PHASES` in `report.js`), and loads nothing of it.
+
+To archive the next phase, at the last commit of that phase:
+
+1. `make dps-report-artifact`, then copy `dist/dps_report_site/index.html` and `data/` (not the archives) to a new folder.
+2. In the copy's `index.html`: put the phase in the `<title>` and in place of "Level 60 presets", rename its saved
+   state `"fv-state"` to `"fv-state-phase<N>"` (the archive shares the site's storage), and add a module script at the
+   end of the body that puts an `.fv-upd` link to `../` before `#fv`, naming the phase and its data date. The phase 0
+   pack has all three: unpack it to see them.
+3. Pack it with fixed dates and owners (`tar --sort=name --mtime=<date> --owner=0 --group=0 -cf - . | gzip -n -9`) as
+   `tools/dps_report/archive/phase<N>.tar.gz`, and add its entry to `PHASES`.

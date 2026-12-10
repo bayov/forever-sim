@@ -4242,6 +4242,29 @@ dialog.fv-about-modal {
 	}
 }
 
+/* ---------- earlier phases ---------- */
+// The footer's links to archived phases' reports.
+.fv-phases {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.75rem;
+	padding: var(--cds-gap-sm) 0;
+	font-size: var(--cds-font-size-caption);
+
+	&[hidden] {
+		display: none;
+	}
+
+	a {
+		color: var(--color-fg-muted);
+
+		&:hover {
+			color: var(--fv-gold);
+		}
+	}
+}
+
 // Six tabs fit the header of a phone, down to 320px: below 480px the logo keeps little room around it, and the tabs are
 // smaller, so Method isn't cut off at the right edge.
 @media (max-width: 480px) {

@@ -7,7 +7,8 @@
 //     (https://forever-dps.pages.dev). index.html is the same page without the data; the data is one file per report
 //     mode (data/<mode>.<hash>.json: dps, tank, heal and common) and one per preset's sample fights
 //     (data/events/<build>.<hash>.json.gz), which the page fetches when it first needs them (data_source.site.ts). So a
-//     Tanking link loads only the Tanking and common data.
+//     Tanking link loads only the Tanking and common data. Archived phases' reports go under it as they were built
+//     (phase0/ from tools/dps_report/archive/phase0.tar.gz).
 //
 // Each runs vite with vite.dps_report.config.mts (the site with --mode site), then puts the script, the stylesheet and
 // every image and font they use into the page (d3 comes from cdnjs, the fonts from Google Fonts). Cloudflare Pages
@@ -15,6 +16,7 @@
 // the sim UI's events view on the Specs page draws its buttons with. We download it once into dist/fontawesome/.
 //
 // Usage: node tools/dps_report/build_artifact.mjs [out.html]   (default: dist/dps_report.html; also `make dps-report-artifact`)
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -132,6 +134,14 @@ fs.rmSync(siteOut, { recursive: true, force: true });
 fs.mkdirSync(siteOut, { recursive: true });
 fs.cpSync(path.join(siteBuildDir, 'data'), path.join(siteOut, 'data'), { recursive: true });
 fs.writeFileSync(path.join(siteOut, 'index.html'), sitePage);
+// Earlier phases' reports, frozen as built: tools/dps_report/archive/<phase>.tar.gz becomes <phase>/ on the site. The
+// current page never loads them, and their data has its own paths, so the two never mix.
+const archiveDir = path.join(root, 'tools/dps_report/archive');
+for (const pack of fs.existsSync(archiveDir) ? fs.readdirSync(archiveDir).filter(f => f.endsWith('.tar.gz')) : []) {
+	const dir = path.join(siteOut, pack.slice(0, -'.tar.gz'.length));
+	fs.mkdirSync(dir, { recursive: true });
+	execFileSync('tar', ['-xzf', path.join(archiveDir, pack), '-C', dir]);
+}
 const siteFiles = fs.readdirSync(siteOut, { recursive: true }).filter(f => fs.statSync(path.join(siteOut, f)).isFile());
 const siteBytes = siteFiles.reduce((n, f) => n + fs.statSync(path.join(siteOut, f)).size, 0);
 const biggest = Math.max(...siteFiles.map(f => fs.statSync(path.join(siteOut, f)).size));

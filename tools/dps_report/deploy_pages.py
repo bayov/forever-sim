@@ -5,8 +5,9 @@
 
 The default is dist/dps_report_site (build_artifact.mjs): the page, index.html, and its data files, one per
 report mode (data/<mode>.<hash>.json) and one per preset's sample fights, which the page fetches when it needs
-them. Every file is uploaded, and after the deploy each one is fetched from the live site and compared. A single
-file (dist/dps_report.html, the self-contained page) still deploys as before, as /index.html.
+them, and each archived phase's report in its own folder (/phase0/). Every file is uploaded, and after the
+deploy each one is fetched from the live site and compared. A single file (dist/dps_report.html, the
+self-contained page) still deploys as before, as /index.html.
 
 Needs CLOUDFLARE_ACCOUNT_ID, and a token with Account > Cloudflare Pages > Edit: either
 CLOUDFLARE_API_TOKEN in the environment, or the cloud environment's network secret for
@@ -203,7 +204,8 @@ def main():
     bad = []
     for rel in sorted(files, key=lambda r: r == "/index.html"):
         want = strip_beacon(files[rel]) if rel.endswith(".html") else files[rel]
-        url = live + ("/" if rel == "/index.html" else rel)
+        # Pages serves a folder's index.html (/index.html, an archived phase's /phase0/index.html) at the folder.
+        url = live + (rel[: -len("index.html")] if rel.endswith("/index.html") else rel)
         for _ in range(12):
             # A deployment's own preview URL can stall partway through a file, so each fetch has a time limit.
             got = subprocess.run(["curl", "-sS", "--max-time", "120", url], capture_output=True).stdout
