@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 714.62,
   "made": "2026-12-10",
-  "sim": "55a0af1dcfa3",
+  "sim": "3432f43ba706+",
   "slots": {
     "head": [
       {
@@ -143,6 +143,14 @@
         "note": "Random world drop · BoE"
       },
       {
+        "id": 10097,
+        "suffix": 990527,
+        "name": "Councillor's Circlet of Magic",
+        "dps": 703.33,
+        "loss": 11.28,
+        "note": "Random world drop · BoE"
+      },
+      {
         "id": 14293,
         "suffix": 990298,
         "name": "Arachnidian Circlet of Magic",
@@ -172,6 +180,14 @@
         "loss": 12.37
       },
       {
+        "id": 280072,
+        "name": "Cowl of Dark Ambition",
+        "dps": 702.08,
+        "loss": 12.54,
+        "avail": "doubtful",
+        "note": "Unbound Spirit · Blackmaw Hold · not in guides yet"
+      },
+      {
         "id": 13390,
         "name": "The Postmaster's Band",
         "dps": 701.38,
@@ -192,19 +208,6 @@
         "loss": 14.18,
         "unsourced": true,
         "note": "Hyjal Summit tier set (item level 65, set 2104) · token: Onyxia's Lair, Onyxia (Corrupted Helm token)"
-      },
-      {
-        "id": 16686,
-        "name": "Magister's Crown",
-        "dps": 698.69,
-        "loss": 15.93
-      },
-      {
-        "id": 16693,
-        "name": "Devout Crown",
-        "dps": 697.78,
-        "loss": 16.84,
-        "note": "Drop: Darkmaster Gandling, Scholomance · Vestments of the Devout"
       }
     ],
     "neck": [
@@ -350,6 +353,14 @@
         "note": "Random world drop · other suffixes on AH ~5.8g"
       },
       {
+        "id": 12046,
+        "suffix": 990406,
+        "name": "Jungle Necklace of the Elder",
+        "dps": 707.65,
+        "loss": 6.97,
+        "note": "Random world drop"
+      },
+      {
         "id": 12048,
         "suffix": 990397,
         "name": "Prismatic Pendant of the Elder",
@@ -482,30 +493,6 @@
       },
       {
         "id": 14298,
-        "suffix": 1930,
-        "name": "Bonecaster's Spaulders of Holy Wrath",
-        "dps": 706.62,
-        "loss": 8,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10100,
-        "suffix": 1930,
-        "name": "Councillor's Shoulders of Holy Wrath",
-        "dps": 706.62,
-        "loss": 8,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10172,
-        "suffix": 1930,
-        "name": "Mystical Mantle of Holy Wrath",
-        "dps": 706.62,
-        "loss": 8,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 14298,
         "suffix": 990428,
         "name": "Bonecaster's Spaulders of Magic",
         "dps": 706.56,
@@ -535,6 +522,13 @@
         "loss": 8.13
       },
       {
+        "id": 272103,
+        "name": "Darkspear Shoulderpads",
+        "dps": 706.3,
+        "loss": 8.32,
+        "note": "Darkspear Raiders Revered · Revered per the item data · Creeg Bothunk (Barrens)"
+      },
+      {
         "id": 280917,
         "name": "Pauldrons of Conviction",
         "dps": 705.89,
@@ -562,6 +556,19 @@
         "dps": 703.38,
         "loss": 11.24,
         "note": "Scholomance bosses (Necropile set)"
+      },
+      {
+        "id": 16689,
+        "name": "Magister's Mantle",
+        "dps": 703.12,
+        "loss": 11.5
+      },
+      {
+        "id": 226951,
+        "name": "Virtuous Mantle",
+        "dps": 702.82,
+        "loss": 11.8,
+        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       }
     ],
     "back": [
@@ -769,6 +776,14 @@
         "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)"
       },
       {
+        "id": 280919,
+        "name": "Garb of Conviction",
+        "dps": 713.68,
+        "loss": 0.94,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2105) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
         "id": 10143,
         "suffix": 990558,
         "name": "High Councillor's Robe of Magic",
@@ -863,13 +878,6 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 10104,
-        "suffix": 1938,
-        "name": "Councillor's Tunic of Holy Wrath",
-        "dps": 711.74,
-        "loss": 2.88
-      },
-      {
         "id": 14303,
         "suffix": 990537,
         "name": "Bonecaster's Shroud of Magic",
@@ -913,11 +921,12 @@
         "note": "Postmaster Malown (Stratholme)"
       },
       {
-        "id": 16688,
-        "name": "Magister's Robes",
-        "dps": 707.77,
-        "loss": 6.85,
-        "note": "General Drakkisath (Upper Blackrock Spire)"
+        "id": 280912,
+        "name": "Robes of Conviction",
+        "dps": 709.17,
+        "loss": 5.44,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2104) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       }
     ],
     "wrist": [
@@ -1030,6 +1039,14 @@
         "unsourced": true,
         "avail": "doubtful",
         "note": "No known source · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 14291,
+        "suffix": 990205,
+        "name": "Arachnidian Bracelets of Magic",
+        "dps": 708.58,
+        "loss": 6.03,
+        "note": "Random world drop · BoE"
       },
       {
         "id": 226953,
@@ -1238,11 +1255,20 @@
         "loss": 8.78
       },
       {
-        "id": 14294,
-        "suffix": 990400,
-        "name": "Arachnidian Gloves of Magic",
-        "dps": 705.29,
-        "loss": 9.33
+        "id": 280920,
+        "name": "Gloves of Conviction",
+        "dps": 705.21,
+        "loss": 9.4,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2105) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 280913,
+        "name": "Handguards of Conviction",
+        "dps": 704.15,
+        "loss": 10.47,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2104) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       },
       {
         "id": 16684,
@@ -1261,13 +1287,6 @@
         "name": "Dreadmist Wraps",
         "dps": 700.38,
         "loss": 14.24
-      },
-      {
-        "id": 22304,
-        "name": "Ironweave Gloves",
-        "dps": 697.3,
-        "loss": 17.32,
-        "note": "Isalien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       }
     ],
     "waist": [
@@ -1571,6 +1590,14 @@
         "note": "Random world drop · BoE"
       },
       {
+        "id": 280922,
+        "name": "Pants of Conviction",
+        "dps": 707.94,
+        "loss": 6.67,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2105) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
         "id": 226946,
         "name": "Virtuous Skirt",
         "dps": 707.68,
@@ -1591,6 +1618,22 @@
         "name": "Councillor's Pants of Holy Wrath",
         "dps": 707.65,
         "loss": 6.97,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 14305,
+        "suffix": 990527,
+        "name": "Bonecaster's Sarong of Magic",
+        "dps": 707.44,
+        "loss": 7.18,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 10101,
+        "suffix": 990527,
+        "name": "Councillor's Pants of Magic",
+        "dps": 707.44,
+        "loss": 7.18,
         "note": "Random world drop · BoE"
       },
       {
@@ -1621,27 +1664,6 @@
         "dps": 706.84,
         "loss": 7.77,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
-      },
-      {
-        "id": 13389,
-        "name": "The Postmaster's Trousers",
-        "dps": 703.87,
-        "loss": 10.74,
-        "note": "Postmaster Malown (Stratholme)"
-      },
-      {
-        "id": 16699,
-        "name": "Dreadmist Leggings",
-        "dps": 703.73,
-        "loss": 10.89,
-        "note": "Baron Rivendare (Stratholme)"
-      },
-      {
-        "id": 16687,
-        "name": "Magister's Leggings",
-        "dps": 702.28,
-        "loss": 12.34,
-        "note": "Baron Rivendare (Stratholme)"
       }
     ],
     "feet": [
@@ -2869,7 +2891,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
@@ -2880,7 +2902,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 711.97,
+        "dps": 711.99,
         "loss": 3.22
       },
       {
@@ -2889,7 +2911,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 711.83,
+        "dps": 711.85,
         "loss": 3.37
       },
       {
@@ -2898,7 +2920,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 711.67,
+        "dps": 711.7,
         "loss": 3.52
       },
       {
@@ -2907,7 +2929,7 @@
         "item": 11642,
         "name": "Lesser Arcanum of Constitution",
         "effect": "+150 health",
-        "dps": 711.08,
+        "dps": 711.1,
         "loss": 4.11
       },
       {
@@ -2916,7 +2938,7 @@
         "item": 11646,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Stamina",
-        "dps": 711.05,
+        "dps": 711.08,
         "loss": 4.14
       }
     ],
@@ -2927,7 +2949,7 @@
         "spell": 1249057,
         "name": "Enchant Necklace - Spell Power",
         "effect": "+6 spell power",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -2938,7 +2960,7 @@
         "spell": 1249058,
         "name": "Enchant Necklace - Healing Power",
         "effect": "+11 healing, +4 spell damage",
-        "dps": 714.1,
+        "dps": 714.12,
         "loss": 1.1,
         "note": "120 Merchant's Favor"
       }
@@ -2950,7 +2972,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -2961,7 +2983,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 714.65,
+        "dps": 714.67,
         "loss": 0.55
       },
       {
@@ -2970,7 +2992,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 714.1,
+        "dps": 714.12,
         "loss": 1.1
       },
       {
@@ -2978,7 +3000,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 713.28,
+        "dps": 713.3,
         "loss": 1.91,
         "note": "Formula on AH ~351g"
       },
@@ -2988,7 +3010,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 713,
+        "dps": 713.02,
         "loss": 2.19
       },
       {
@@ -2996,7 +3018,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 712.98,
+        "dps": 713,
         "loss": 2.22
       },
       {
@@ -3004,7 +3026,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 712.57,
+        "dps": 712.59,
         "loss": 2.62
       },
       {
@@ -3012,7 +3034,7 @@
         "spell": 20028,
         "name": "Enchant Chest - Major Mana",
         "effect": "+100 mana",
-        "dps": 712.46,
+        "dps": 712.49,
         "loss": 2.73,
         "note": "1.1% formula drop (Major Intellect +10)"
       },
@@ -3021,7 +3043,7 @@
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 712.26,
+        "dps": 712.28,
         "loss": 2.93
       },
       {
@@ -3029,7 +3051,7 @@
         "spell": 13917,
         "name": "Enchant Chest - Superior Mana",
         "effect": "+65 mana",
-        "dps": 712.24,
+        "dps": 712.26,
         "loss": 2.95
       }
     ],
@@ -3040,7 +3062,7 @@
         "spell": 1220624,
         "name": "Enchant Bracer - Greater Spellpower",
         "effect": "+16 spell power",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3051,7 +3073,7 @@
         "spell": 1248498,
         "name": "Enchant Bracer - Lesser Healing Power",
         "effect": "+16 healing, +6 spell damage",
-        "dps": 709.71,
+        "dps": 709.74,
         "loss": 5.48
       },
       {
@@ -3060,7 +3082,7 @@
         "spell": 1248459,
         "name": "Enchant Bracer - Minor Healing Power",
         "effect": "+8 healing, +3 spell damage",
-        "dps": 708.07,
+        "dps": 708.09,
         "loss": 7.12,
         "avail": "doubtful",
         "note": "One drop sample only"
@@ -3071,7 +3093,7 @@
         "spell": 1248661,
         "name": "Enchant Bracer - Superior Intellect",
         "effect": "+9 Intellect",
-        "dps": 707.76,
+        "dps": 707.78,
         "loss": 7.43,
         "note": "Merchant's Favor Honored"
       },
@@ -3080,7 +3102,7 @@
         "spell": 20009,
         "name": "Enchant Bracer - Superior Spirit",
         "effect": "+9 Spirit",
-        "dps": 707.52,
+        "dps": 707.54,
         "loss": 7.68,
         "note": "Formula on AH ~0.6g"
       },
@@ -3089,7 +3111,7 @@
         "spell": 20008,
         "name": "Enchant Bracer - Greater Intellect",
         "effect": "+7 Intellect",
-        "dps": 707.46,
+        "dps": 707.48,
         "loss": 7.74,
         "note": "Formula on AH ~9g"
       },
@@ -3098,7 +3120,7 @@
         "spell": 13822,
         "name": "Enchant Bracer - Intellect",
         "effect": "+5 Intellect",
-        "dps": 707.35,
+        "dps": 707.37,
         "loss": 7.84
       },
       {
@@ -3106,7 +3128,7 @@
         "spell": 13846,
         "name": "Enchant Bracer - Greater Spirit",
         "effect": "+7 Spirit",
-        "dps": 707.35,
+        "dps": 707.37,
         "loss": 7.85,
         "note": "Formula on AH ~0.4g"
       },
@@ -3115,7 +3137,7 @@
         "spell": 13642,
         "name": "Enchant Bracer - Spirit",
         "effect": "+5 Spirit",
-        "dps": 707.24,
+        "dps": 707.26,
         "loss": 7.96
       },
       {
@@ -3123,7 +3145,7 @@
         "spell": 23801,
         "name": "Enchant Bracer - Mana Regeneration",
         "effect": "+4 mp5",
-        "dps": 707.18,
+        "dps": 707.2,
         "loss": 8.02,
         "note": "Argent Dawn rep, tier unknown"
       }
@@ -3135,7 +3157,7 @@
         "spell": 1213622,
         "name": "Enchant Gloves - Holy Power",
         "effect": "+20 HolyPower",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3146,7 +3168,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 709.59,
+        "dps": 709.62,
         "loss": 5.6,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3156,7 +3178,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 709.05,
+        "dps": 709.07,
         "loss": 6.15
       },
       {
@@ -3165,7 +3187,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 708.5,
+        "dps": 708.52,
         "loss": 6.7
       },
       {
@@ -3174,7 +3196,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 707.4,
+        "dps": 707.42,
         "loss": 7.79
       },
       {
@@ -3183,7 +3205,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 706.61,
+        "dps": 706.63,
         "loss": 8.59,
         "avail": "doubtful",
         "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
@@ -3195,7 +3217,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 706.47,
+        "dps": 706.49,
         "loss": 8.72,
         "note": "Leatherworking craft"
       },
@@ -3206,7 +3228,7 @@
         "item": 8173,
         "name": "Thick Armor Kit",
         "effect": "+4 Stamina, +32 armor",
-        "dps": 706.44,
+        "dps": 706.46,
         "loss": 8.75,
         "note": "Leatherworking craft"
       },
@@ -3217,7 +3239,7 @@
         "item": 4265,
         "name": "Heavy Armor Kit",
         "effect": "+3 Stamina, +24 armor",
-        "dps": 706.42,
+        "dps": 706.44,
         "loss": 8.78,
         "note": "Leatherworking craft"
       },
@@ -3228,7 +3250,7 @@
         "item": 2313,
         "name": "Medium Armor Kit",
         "effect": "+2 Stamina, +16 armor",
-        "dps": 706.36,
+        "dps": 706.38,
         "loss": 8.83,
         "note": "Leatherworking craft"
       }
@@ -3240,7 +3262,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
@@ -3251,7 +3273,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 714.1,
+        "dps": 714.12,
         "loss": 1.1,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3261,7 +3283,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 713.55,
+        "dps": 713.57,
         "loss": 1.64
       },
       {
@@ -3270,7 +3292,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 713,
+        "dps": 713.02,
         "loss": 2.19
       },
       {
@@ -3279,7 +3301,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 711.97,
+        "dps": 711.99,
         "loss": 3.22
       },
       {
@@ -3288,7 +3310,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 711.91,
+        "dps": 711.93,
         "loss": 3.29
       },
       {
@@ -3297,7 +3319,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 711.83,
+        "dps": 711.85,
         "loss": 3.37
       },
       {
@@ -3306,7 +3328,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 711.67,
+        "dps": 711.7,
         "loss": 3.52
       },
       {
@@ -3315,7 +3337,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 711.11,
+        "dps": 711.13,
         "loss": 4.09,
         "avail": "doubtful",
         "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
@@ -3326,7 +3348,7 @@
         "item": 11642,
         "name": "Lesser Arcanum of Constitution",
         "effect": "+150 health",
-        "dps": 711.08,
+        "dps": 711.1,
         "loss": 4.11
       }
     ],
@@ -3337,7 +3359,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -3348,7 +3370,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 714.65,
+        "dps": 714.67,
         "loss": 0.55
       },
       {
@@ -3357,7 +3379,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 714.1,
+        "dps": 714.12,
         "loss": 1.1
       },
       {
@@ -3366,7 +3388,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 713,
+        "dps": 713.02,
         "loss": 2.19
       },
       {
@@ -3374,7 +3396,7 @@
         "spell": 20024,
         "name": "Enchant Boots - Spirit",
         "effect": "+5 Spirit",
-        "dps": 712.72,
+        "dps": 712.74,
         "loss": 2.48,
         "note": "Formula on AH ~0.9g"
       },
@@ -3384,7 +3406,7 @@
         "spell": 13687,
         "name": "Enchant Boots - Lesser Spirit",
         "effect": "+4 Spirit",
-        "dps": 712.65,
+        "dps": 712.68,
         "loss": 2.54,
         "note": "Formula on AH ~0.1g"
       },
@@ -3394,7 +3416,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 712.2,
+        "dps": 712.23,
         "loss": 2.99,
         "avail": "doubtful",
         "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
@@ -3404,7 +3426,7 @@
         "spell": 20020,
         "name": "Enchant Boots - Greater Stamina",
         "effect": "+7 Stamina",
-        "dps": 712.12,
+        "dps": 712.14,
         "loss": 3.07
       },
       {
@@ -3412,7 +3434,7 @@
         "spell": 13836,
         "name": "Enchant Boots - Stamina",
         "effect": "+5 Stamina",
-        "dps": 712.07,
+        "dps": 712.09,
         "loss": 3.13
       },
       {
@@ -3422,7 +3444,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 712.07,
+        "dps": 712.09,
         "loss": 3.13,
         "note": "Leatherworking craft"
       }
@@ -3433,7 +3455,7 @@
         "game": 8217,
         "spell": 1248805,
         "name": "Enchant Weapon - Revelation",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "45 Merchant's Favor"
@@ -3443,7 +3465,7 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": 706.76,
+        "dps": 706.78,
         "loss": 8.44,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3453,7 +3475,7 @@
         "spell": 23803,
         "name": "Enchant Weapon - Mighty Spirit",
         "effect": "+20 Spirit",
-        "dps": 705.74,
+        "dps": 705.76,
         "loss": 9.45,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3466,7 +3488,7 @@
         "spell": 1219579,
         "name": "Enchant Off-Hand - Wisdom",
         "effect": "+6 Intellect, +5 Spirit",
-        "dps": 715.19,
+        "dps": 715.22,
         "loss": 0,
         "bis": true,
         "note": "Forever only, formula 274393 vendor for 240 of currency 3402"
