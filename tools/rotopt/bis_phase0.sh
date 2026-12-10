@@ -456,8 +456,9 @@ fi
 #
 # The picks keep the unique-equip limits too (ARTISAN_TIER_CAP above): a pick past its category's
 # limit, a third Artisan's Tier piece of a list made before the cap, gives its place to the best
-# entry of its list that keeps them, the earlier slots first.
-picks='$list[0].slots as $s
+# entry of its list that keeps them, the earlier slots first. It is in parentheses so that a
+# caller's "as $items | ..." runs on its own input, not on the reduce state.
+picks='($list[0].slots as $s
 	| ($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| def start($k): [$s[$k][]? | select(.bis)] as $p
 		| reduce ($p[] | select(.id as $i | $np | index($i))) as $gone ([$p[] | select(.id as $i | $np | index($i) | not)];
@@ -482,7 +483,7 @@ picks='$list[0].slots as $s
 					+ (if .enchant then {enchant: .enchant} elif $p.enchant then {enchant: $p.enchant} else {} end)), {})
 			end) as $q
 		| .out += [$q] | .n = (if $q.id == null then .n else worn(.n; $q.id) end))
-	| .out'
+	| .out)'
 # The gear set of a list's picks, without a search or a ranking: GEAR_ONLY=1 (see above).
 if [ -n "$GEAR_ONLY" ]; then
 	for s in $(echo "$spec" | tr , ' '); do
