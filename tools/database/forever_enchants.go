@@ -62,6 +62,11 @@ var ForeverEnchants = []*proto.UIEnchant{
 	foreverKit(1254965, 0, 1254965, 50, "Forceful Rugged Armor Kit"),
 	foreverKit(1254966, 0, 1254966, 50, "Mystic Rugged Armor Kit"),
 
+	// Wild Leather Armor Kit, new in the raid phase of 2026-12-09: Defense +4 and Stamina +10
+	// on an item of level 45 or above, from an Epic BoP Leatherworking 300 pattern (279307)
+	// whose source we don't have yet. The kit is item 279258, which has no tooltip for the icon yet.
+	foreverKit(1306532, 0, 1306532, 60, "Wild Leather Armor Kit"),
+
 	// Necklace, new in Forever (Enchanting 210, formulas for Merchant's Favor).
 	foreverEnchant(1249059, "Enchant Necklace - Agility", proto.ItemType_ItemTypeNeck),
 	foreverEnchant(1249019, "Enchant Necklace - Strength", proto.ItemType_ItemTypeNeck),

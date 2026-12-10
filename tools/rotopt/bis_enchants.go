@@ -89,6 +89,9 @@ type enchantCheck struct {
 	Avail   string `json:"avail"`
 	Note    string `json:"note"`
 	Faction string `json:"faction"`
+	// Phase is the pool phase that opens the enchant (1 for the raids of 2026-12-09). A gear
+	// pool search of an earlier phase leaves it out.
+	Phase int `json:"phase"`
 }
 
 // otherFactionEnchant says whether only the other faction can get the enchant.
@@ -187,7 +190,7 @@ func enchantFitsItem(e *proto.UIEnchant, item *proto.UIItem, player *proto.Playe
 func (s *searcher) bisEnchantOptions(item *proto.UIItem, checks map[int32]enchantCheck) []*proto.UIEnchant {
 	var out []*proto.UIEnchant
 	for _, e := range allEnchants {
-		if checks[e.SpellId].Avail == "out" || otherFactionEnchant(checks[e.SpellId], s.setup.player().Race) || !enchantFitsItem(e, item, s.setup.player(), s.level) {
+		if checks[e.SpellId].Avail == "out" || searchPool != nil && checks[e.SpellId].Phase > *gearPoolPhase || otherFactionEnchant(checks[e.SpellId], s.setup.player().Race) || !enchantFitsItem(e, item, s.setup.player(), s.level) {
 			continue
 		}
 		if slices.ContainsFunc(out, func(o *proto.UIEnchant) bool { return o.EffectId == e.EffectId }) {

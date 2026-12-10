@@ -14495,7 +14495,8 @@
 {"effectId":1255095,"spellId":1255095,"name":"Forceful Heavy Armor Kit","type":5,"extraTypes":[9,7,10],"enchantType":3,"stats":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0],"quality":1,"requiredLevel":30},
 {"effectId":1255096,"spellId":1255096,"name":"Mystic Heavy Armor Kit","type":5,"extraTypes":[9,7,10],"enchantType":3,"stats":[0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0],"quality":1,"requiredLevel":30},
 {"effectId":1255123,"spellId":1255123,"name":"Forceful Medium Armor Kit","type":5,"extraTypes":[9,7,10],"enchantType":3,"stats":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0],"quality":1,"requiredLevel":15},
-{"effectId":1255124,"spellId":1255124,"name":"Mystic Medium Armor Kit","type":5,"extraTypes":[9,7,10],"enchantType":3,"stats":[0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0],"quality":1,"requiredLevel":15}
+{"effectId":1255124,"spellId":1255124,"name":"Mystic Medium Armor Kit","type":5,"extraTypes":[9,7,10],"enchantType":3,"stats":[0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0],"quality":1,"requiredLevel":15},
+{"effectId":1306532,"spellId":1306532,"name":"Wild Leather Armor Kit","type":5,"extraTypes":[9,7,10],"enchantType":3,"stats":[0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"quality":1,"requiredLevel":60}
 ],
 "zones":[
 {"id":11,"name":"Wetlands","expansion":1},
