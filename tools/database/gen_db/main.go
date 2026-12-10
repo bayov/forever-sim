@@ -448,6 +448,20 @@ var uniqueCategoryOverrides = map[int32]int32{
 	21563: 100001, // Don Rodrigo's Band
 }
 
+// ItemLimitCategory 708, Artisan's Tier (quantity 1, raised to 2 by Rousing Seed Pod, see
+// tools/rotopt/gear.go artisanTierCap).
+const artisansTierCategory = 708
+
+func init() {
+	// The 72 crafted Tier 1 pieces of Phase 1 (recipes 1292920 to 1292988 and 1299914 to
+	// 1299917, Malleable Essence of Nature) are 273884 to 273951 and 276538 to 276541. Build
+	// 71346's ItemSparse has LimitCategory 708 on the five rows it makes public (273902,
+	// 276538 to 276541) and keeps the other 67 as not public rows, so they get it here.
+	for id := int32(273884); id <= 273951; id++ {
+		uniqueCategoryOverrides[id] = artisansTierCategory
+	}
+}
+
 // AttachUniqueCategories gives each item its unique-equip category: ItemSparse's
 // LimitCategory (the Forever client's for an item its file has, Classic 1.15.3's otherwise), or
 // the hand override above.
