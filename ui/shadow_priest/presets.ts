@@ -30,7 +30,7 @@ import { SavedTalents } from '../core/proto/ui.js';
 import { Stats } from '../core/proto_utils/stats.js';
 import Level60APL from './apls/level60.apl.json';
 import Level60SmiteAPL from './apls/level60_smite.apl.json';
-import Level60Phase1SmiteGear from './gear_sets/level60_phase1_smite.gear.json';
+import Level60Phase1SmiteGear from './gear_sets/level60_phase1_synthetic_smite.gear.json';
 import Level60Phase1SyntheticGear from './gear_sets/level60_phase1_synthetic.gear.json';
 
 // Preset options for this spec.
