@@ -282,7 +282,7 @@ def plan(bid, race, to_cap=False):
 
 
 LABEL = {'SpellPower': 'spell power', 'AttackPower': 'attack power', 'RangedAttackPower': 'ranged attack power', 'Strength': 'Strength',
-         'Agility': 'Agility', 'Intellect': 'Intellect', 'MP5': 'MP5', 'MeleeCrit': '% crit', 'SpellCrit': '% crit'}
+         'Agility': 'Agility', 'Intellect': 'Intellect', 'MP5': 'MP5', 'MeleeCrit': '% crit', 'SpellCrit': '% crit', 'HolyPower': 'Holy power'}
 
 
 def describe(p):
