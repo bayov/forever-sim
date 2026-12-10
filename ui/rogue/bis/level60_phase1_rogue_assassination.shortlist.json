@@ -1,0 +1,9882 @@
+{
+ "spec": "rogue_assassination",
+ "made": "2026-12-10",
+ "cacheKey": "a5646d83fedcf62a4197",
+ "n": 20,
+ "regimes": [
+  "current",
+  "below 8% hit",
+  "above 8% hit"
+ ],
+ "currentSet": [
+  "hit 11.3% (above 8% hit)"
+ ],
+ "finalSet": [
+  "hit 13.7% (above 8% hit)"
+ ],
+ "weights": {
+  "above 8% hit": [
+   "Crit 6.7863",
+   "Expertise 6.4420",
+   "Hit 5.8919",
+   "Agility 0.5416",
+   "Strength 0.3225",
+   "AttackPower 0.2881",
+   "SpellPenetration 0.2547",
+   "SpellPower 0.0578",
+   "FirePower 0.0578",
+   "SpellDamage 0.0578",
+   "Stamina 0.0376"
+  ],
+  "below 8% hit": [
+   "Hit 6.9335",
+   "Crit 6.6578",
+   "Expertise 5.2579",
+   "Agility 0.5253",
+   "Strength 0.3137",
+   "AttackPower 0.2802",
+   "SpellPenetration 0.2382",
+   "SpellPower 0.0546",
+   "FirePower 0.0546",
+   "SpellDamage 0.0546",
+   "Stamina 0.0357"
+  ],
+  "current": [
+   "Crit 6.8287",
+   "Expertise 6.1624",
+   "Hit 5.4584",
+   "Agility 0.5378",
+   "Strength 0.3270",
+   "AttackPower 0.2919",
+   "SpellPenetration 0.2646",
+   "SpellPower 0.0600",
+   "FirePower 0.0600",
+   "SpellDamage 0.0600",
+   "Stamina 0.0387"
+  ]
+ },
+ "seconds": 0.247070806,
+ "slots": {
+  "back": [
+   {
+    "slot": "back",
+    "id": 278412,
+    "name": "Cloak of the Unerring",
+    "stats": [
+     14.591224347005205,
+     15.744484131742704,
+     14.972313365453132
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.591224347005205,
+     15.744484131742704,
+     14.972313365453132
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "back",
+    "id": 272414,
+    "name": "Howler's Furs",
+    "stats": [
+     13.940702928333035,
+     15.064797624157,
+     14.258242068955964
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.940702928333035,
+     15.064797624157,
+     14.258242068955964
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 278259,
+    "name": "Phantom Commander Cloak",
+    "stats": [
+     14.750343640593425,
+     14.357898648297423,
+     14.79684140060553
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.750343640593425,
+     14.357898648297423,
+     14.79684140060553
+    ],
+    "rank": 3,
+    "needN": 1,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 18204,
+    "name": "Eskhandar's Pelt",
+    "stats": [
+     12.866994551801838,
+     14.12688746968198,
+     13.241546450130375
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.866994551801838,
+     14.12688746968198,
+     13.241546450130375
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 13340,
+    "name": "Cape of the Black Baron",
+    "stats": [
+     13.904738544243038,
+     13.483035069419067,
+     13.886003776054938
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.904738544243038,
+     13.483035069419067,
+     13.886003776054938
+    ],
+    "rank": 5,
+    "needN": 4,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 278962,
+    "name": "Omenfur Pelt",
+    "stats": [
+     13.027968893479754,
+     13.49289064506328,
+     13.296455029458377
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.027968893479754,
+     13.49289064506328,
+     13.296455029458377
+    ],
+    "rank": 6,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 20068,
+    "name": "Deathguard's Cloak",
+    "stats": [
+     13.038557704984228,
+     12.545953180134745,
+     12.91562530727318
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.038557704984228,
+     12.545953180134745,
+     12.91562530727318
+    ],
+    "rank": 7,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 278215,
+    "name": "Drape of the Black Thorn",
+    "stats": [
+     11.61104005282673,
+     11.223312760360677,
+     11.495246051396554
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.61104005282673,
+     11.223312760360677,
+     11.495246051396554
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 278514,
+    "name": "Shroud of Bygone Thrones",
+    "stats": [
+     9.976124669377805,
+     9.657214201081588,
+     9.956789224537724
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.976124669377805,
+     9.657214201081588,
+     9.956789224537724
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 11626,
+    "name": "Blackveil Cape",
+    "stats": [
+     9.490827046867963,
+     9.235991966871879,
+     9.51830350324426
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.490827046867963,
+     9.235991966871879,
+     9.51830350324426
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 18511,
+    "name": "Shifting Cloak",
+    "stats": [
+     9.451706935342209,
+     9.215208928373295,
+     9.508402883514446
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.451706935342209,
+     9.215208928373295,
+     9.508402883514446
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 22269,
+    "name": "Shadow Prowler's Cloak",
+    "stats": [
+     8.952572378020351,
+     8.725648597526016,
+     9.0043154179671
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.952572378020351,
+     8.725648597526016,
+     9.0043154179671
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 278539,
+    "name": "Astral Veil",
+    "stats": [
+     7.470857390301433,
+     8.96726234739087,
+     7.897600833031231
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.470857390301433,
+     8.96726234739087,
+     7.897600833031231
+    ],
+    "rank": 13,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 278270,
+    "name": "Decayer's Drape",
+    "stats": [
+     7.619542204508695,
+     8.886451963890307,
+     7.97502457188015
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.619542204508695,
+     8.886451963890307,
+     7.97502457188015
+    ],
+    "rank": 14,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 10249,
+    "suffix": 1561,
+    "name": "Master's Cloak of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 15,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 10258,
+    "suffix": 1561,
+    "name": "Adventurer's Cape of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 16,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 10267,
+    "suffix": 1561,
+    "name": "Masterwork Cape of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 17,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 15437,
+    "suffix": 1561,
+    "name": "Supreme Cape of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 18,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 284866,
+    "name": "Windserpent Scaled Cloak",
+    "stats": [
+     8.107129752469099,
+     8.719432026474289,
+     8.362395974638423
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.107129752469099,
+     8.719432026474289,
+     8.362395974638423
+    ],
+    "rank": 19,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 287044,
+    "name": "Predator's Shroud",
+    "stats": [
+     8.592144599238726,
+     8.30952268565797,
+     8.569328097824375
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.592144599238726,
+     8.30952268565797,
+     8.569328097824375
+    ],
+    "rank": 20,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 284100,
+    "name": "Horseman's Unyielding Shroud",
+    "stats": [
+     8.383660605307986,
+     8.029622485907153,
+     8.26604828926965
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.383660605307986,
+     8.029622485907153,
+     8.26604828926965
+    ],
+    "rank": 21,
+    "needN": 18,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "back",
+    "id": 12552,
+    "name": "Blisterbane Wrap",
+    "stats": [
+     8.18284037165472,
+     7.986136941567266,
+     8.237331481041073
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.18284037165472,
+     7.986136941567266,
+     8.237331481041073
+    ],
+    "rank": 22,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "back",
+    "id": 10212,
+    "suffix": 1560,
+    "name": "Elegant Cloak of Power",
+    "stats": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "rank": 26,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   }
+  ],
+  "chest": [
+   {
+    "slot": "chest",
+    "id": 280879,
+    "name": "Grimstitch Chestpiece",
+    "stats": [
+     30.30986090430867,
+     31.954406428053222,
+     30.999675391978094
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.088059157222074,
+    "total": [
+     36.39792006153075,
+     38.042465585275295,
+     37.08773454920017
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grimstitch Armor: 3 piece bonus not modelled",
+    "picked": true
+   },
+   {
+    "slot": "chest",
+    "id": 252483,
+    "name": "Dawn Armor",
+    "stats": [
+     32.18542229827675,
+     33.02618101852453,
+     32.719028728286574
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     32.18542229827675,
+     33.02618101852453,
+     32.719028728286574
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 278935,
+    "name": "Scarletfang Vest",
+    "stats": [
+     30.251284105772953,
+     32.62995376239133,
+     31.186070824432857
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     30.251284105772953,
+     32.62995376239133,
+     31.186070824432857
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 15056,
+    "name": "Stormshroud Armor",
+    "stats": [
+     13.657420170949877,
+     13.315533388945823,
+     13.5725740112847
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 15.60438546271545,
+    "total": [
+     29.261805633665325,
+     28.919918851661272,
+     29.17695947400015
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 12757,
+    "name": "Breastplate of Bloodthirst",
+    "stats": [
+     27.38580407655563,
+     28.213446270075313,
+     27.83403211815424
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     27.38580407655563,
+     28.213446270075313,
+     27.83403211815424
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 252484,
+    "name": "Timbermaw Tunic",
+    "stats": [
+     27.298570033604427,
+     26.464930394910624,
+     27.179954118857808
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     27.298570033604427,
+     26.464930394910624,
+     27.179954118857808
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 16721,
+    "name": "Shadowcraft Tunic",
+    "stats": [
+     18.851859081170105,
+     19.667963190483633,
+     19.28451090656774
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     25.362439365506187,
+     26.178543474819715,
+     25.795091190903822
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 278509,
+    "name": "Vest of the Lightless Sky",
+    "stats": [
+     24.918095360481395,
+     24.149124559917563,
+     24.818280072490513
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     24.918095360481395,
+     24.149124559917563,
+     24.818280072490513
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 278449,
+    "name": "Tunic of the Restless",
+    "stats": [
+     22.442621988071163,
+     23.477101990502383,
+     22.967479045338553
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     22.442621988071163,
+     23.477101990502383,
+     22.967479045338553
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 14637,
+    "name": "Cadaverous Armor",
+    "stats": [
+     17.900173308026616,
+     17.169133694572245,
+     17.659593021640873
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.2050464968965118,
+    "total": [
+     20.105219804923127,
+     19.374180191468756,
+     19.864639518537384
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 12603,
+    "name": "Nightbrace Tunic",
+    "stats": [
+     18.20798706862032,
+     17.51872961044454,
+     18.028786541875736
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     18.20798706862032,
+     17.51872961044454,
+     18.028786541875736
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 13944,
+    "name": "Tombstone Breastplate",
+    "stats": [
+     18.044798204716567,
+     17.508510744425237,
+     17.893825762153423
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     18.044798204716567,
+     17.508510744425237,
+     17.893825762153423
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 280994,
+    "name": "Grovekeeper Leathers",
+    "stats": [
+     17.779822158800574,
+     17.2156487372812,
+     17.749977302726812
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.779822158800574,
+     17.2156487372812,
+     17.749977302726812
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "chest",
+    "id": 10151,
+    "suffix": 1575,
+    "name": "Mighty Tunic of Power",
+    "stats": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "rank": 14,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 10264,
+    "suffix": 1575,
+    "name": "Adventurer's Tunic of Power",
+    "stats": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "rank": 15,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 15442,
+    "suffix": 1575,
+    "name": "Supreme Breastplate of Power",
+    "stats": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "rank": 16,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 287020,
+    "name": "Defias Enforcer's Chest",
+    "stats": [
+     16.834046757403694,
+     16.34057350438299,
+     16.844960754654384
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.834046757403694,
+     16.34057350438299,
+     16.844960754654384
+    ],
+    "rank": 17,
+    "needN": 14,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "chest",
+    "id": 10220,
+    "suffix": 723,
+    "name": "Nightshade Tunic of the Tiger",
+    "stats": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 15195,
+    "suffix": 1574,
+    "name": "Grand Breastplate of Power",
+    "stats": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "rank": 19,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 15433,
+    "suffix": 1574,
+    "name": "Peerless Armor of Power",
+    "stats": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "chest",
+    "id": 280988,
+    "name": "Grovekeeper Armor",
+    "stats": [
+     12.517724692174571,
+     12.075068868250328,
+     12.455424848887532
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.517724692174571,
+     12.075068868250328,
+     12.455424848887532
+    ],
+    "rank": 38,
+    "needN": 36,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "chest",
+    "id": 281000,
+    "name": "Grovekeeper Vest",
+    "stats": [
+     8.40326845363013,
+     10.017686748261417,
+     8.862358207011289
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.40326845363013,
+     10.017686748261417,
+     8.862358207011289
+    ],
+    "rank": 44,
+    "needN": 43,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "chest",
+    "id": 16706,
+    "name": "Wildheart Vest",
+    "stats": [
+     0.7425411279123182,
+     0.6827124633292624,
+     0.7195548808976218
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     8.582774799211894,
+     8.522946134628837,
+     8.559788552197196
+    ],
+    "rank": 48,
+    "needN": 46,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 16700,
+    "name": "Dreadmist Robe",
+    "stats": [
+     1.5667877917931605,
+     1.4286962919439306,
+     1.5151306034122909
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.9268559943146215,
+     1.7887644944653915,
+     1.8751988059337519
+    ],
+    "rank": 70,
+    "needN": 70,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 16688,
+    "name": "Magister's Robes",
+    "stats": [
+     1.0679200306922212,
+     0.9769174252243464,
+     1.031965479641376
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.4279882332136822,
+     1.3369856277458074,
+     1.392033682162837
+    ],
+    "rank": 85,
+    "needN": 84,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 16690,
+    "name": "Devout Robe",
+    "stats": [
+     0.9225433841070185,
+     0.846600322278091,
+     0.8930438135791041
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.2826115866284795,
+     1.206668524799552,
+     1.253112016100565
+    ],
+    "rank": 100,
+    "needN": 99,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
+    "id": 20407,
+    "name": "Twilight Cultist Robe",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 167,
+    "needN": 169,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   }
+  ],
+  "feet": [
+   {
+    "slot": "feet",
+    "id": 280878,
+    "name": "Grimstitch Boots",
+    "stats": [
+     19.537828525126343,
+     20.972686515072734,
+     20.12901245511061
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.088059157222074,
+    "total": [
+     25.625887682348417,
+     27.060745672294807,
+     26.217071612332685
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Grimstitch Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 226831,
+    "name": "Darkmantle Footpads",
+    "stats": [
+     17.307746687545933,
+     17.99549144950634,
+     17.68714498917682
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.22164411888869,
+    "total": [
+     23.529390806434623,
+     24.21713556839503,
+     23.90878910806551
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "unvalued": "Darkmantle Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 278930,
+    "name": "Stillwater Striders",
+    "stats": [
+     20.354210598592523,
+     19.835507921158886,
+     20.386651729513957
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     20.354210598592523,
+     19.835507921158886,
+     20.386651729513957
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "feet",
+    "id": 16711,
+    "name": "Shadowcraft Boots",
+    "stats": [
+     13.279058893745127,
+     13.432040150404527,
+     13.480108898434425
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     19.78963917808121,
+     19.94262043474061,
+     19.99068918277051
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 273931,
+    "name": "Grimstitch Boots",
+    "stats": [
+     17.839089017762877,
+     19.157385445460314,
+     18.381419982646165
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.839089017762877,
+     19.157385445460314,
+     18.381419982646165
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 278480,
+    "name": "Foreststalker Treads",
+    "stats": [
+     17.282089697791726,
+     16.826731271757644,
+     17.28701365869312
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.282089697791726,
+     16.826731271757644,
+     17.28701365869312
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 278211,
+    "name": "Grovewalker Treads",
+    "stats": [
+     15.66019758081966,
+     15.210964972088778,
+     15.671097193374724
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.66019758081966,
+     15.210964972088778,
+     15.671097193374724
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 280996,
+    "name": "Grovekeeper Sandals",
+    "stats": [
+     15.29783186263965,
+     14.84115994423577,
+     15.304360392256822
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.29783186263965,
+     14.84115994423577,
+     15.304360392256822
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "feet",
+    "id": 21532,
+    "name": "Drudge Boots",
+    "stats": [
+     14.1660430268213,
+     13.721893731317216,
+     14.15220230818718
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.1660430268213,
+     13.721893731317216,
+     14.15220230818718
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 20186,
+    "name": "Defiler's Leather Boots",
+    "stats": [
+     11.742299290351621,
+     11.357745370075754,
+     11.709709241138079
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.8733594770482114,
+    "total": [
+     13.615658767399832,
+     13.231104847123966,
+     13.58306871818629
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 20715,
+    "name": "Dunestalker's Boots",
+    "stats": [
+     13.547225683136823,
+     13.16052594588351,
+     13.569733433918762
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.547225683136823,
+     13.16052594588351,
+     13.569733433918762
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 12553,
+    "name": "Swiftwalker Boots",
+    "stats": [
+     13.237662566930942,
+     12.884816817720056,
+     13.287717669797413
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.237662566930942,
+     12.884816817720056,
+     13.287717669797413
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 278274,
+    "name": "Summitrider Footpads",
+    "stats": [
+     10.675628147214297,
+     13.265880734582417,
+     11.431683806236528
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.675628147214297,
+     13.265880734582417,
+     11.431683806236528
+    ],
+    "rank": 13,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 280078,
+    "name": "Apprentice's Protective Treads",
+    "stats": [
+     13.208296120016346,
+     12.864198973444964,
+     13.195051818335958
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.208296120016346,
+     12.864198973444964,
+     13.195051818335958
+    ],
+    "rank": 14,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 18506,
+    "name": "Mongoose Boots",
+    "stats": [
+     12.717111728317134,
+     12.402522238568446,
+     12.795824148177196
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.717111728317134,
+     12.402522238568446,
+     12.795824148177196
+    ],
+    "rank": 15,
+    "needN": 14,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 10146,
+    "suffix": 1567,
+    "name": "Mighty Boots of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 16,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 10257,
+    "suffix": 1567,
+    "name": "Adventurer's Boots of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 17,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 15435,
+    "suffix": 1567,
+    "name": "Supreme Shoes of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 18,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 13210,
+    "name": "Pads of the Dread Wolf",
+    "stats": [
+     12.216931913873124,
+     11.707942898879228,
+     12.04847736539539
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.216931913873124,
+     11.707942898879228,
+     12.04847736539539
+    ],
+    "rank": 19,
+    "needN": 18,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 278503,
+    "name": "Boots of Hidden Tracks",
+    "stats": [
+     11.760902954439098,
+     11.433743896249544,
+     11.809354694292523
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.760902954439098,
+     11.433743896249544,
+     11.809354694292523
+    ],
+    "rank": 20,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 15189,
+    "suffix": 1566,
+    "name": "Grand Boots of Power",
+    "stats": [
+     11.67573701578558,
+     11.208040248656289,
+     11.52268442263803
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.67573701578558,
+     11.208040248656289,
+     11.52268442263803
+    ],
+    "rank": 22,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 280990,
+    "name": "Grovekeeper Treads",
+    "stats": [
+     10.371210723938512,
+     11.280274436869558,
+     10.625423446601655
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.371210723938512,
+     11.280274436869558,
+     10.625423446601655
+    ],
+    "rank": 24,
+    "needN": 21,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "feet",
+    "id": 20167,
+    "name": "Defiler's Lizardhide Boots",
+    "stats": [
+     9.591133947324888,
+     9.256674718051508,
+     9.543132823875165
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.41665807487864487,
+    "total": [
+     10.007792022203533,
+     9.673332792930154,
+     9.95979089875381
+    ],
+    "rank": 32,
+    "needN": 32,
+    "reasons": [
+     "set partner"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 14641,
+    "name": "Cadaverous Walkers",
+    "stats": [
+     7.778577778167838,
+     7.4389707923694,
+     7.664743428950478
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.2050464968965118,
+    "total": [
+     9.98362427506435,
+     9.64401728926591,
+     9.869789925846991
+    ],
+    "rank": 33,
+    "needN": 33,
+    "reasons": [
+     "set partner"
+    ]
+   },
+   {
+    "slot": "feet",
+    "id": 287021,
+    "name": "Defias Enforcer's Prowlers",
+    "stats": [
+     8.791524366007097,
+     8.416945488599904,
+     8.666785316140748
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.791524366007097,
+     8.416945488599904,
+     8.666785316140748
+    ],
+    "rank": 45,
+    "needN": 45,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "feet",
+    "id": 16715,
+    "name": "Wildheart Boots",
+    "stats": [
+     0.6265707926078449,
+     0.5755904668529184,
+     0.6068849645924729
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     8.466804463907419,
+     8.415824138152493,
+     8.447118635892048
+    ],
+    "rank": 46,
+    "needN": 46,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 281002,
+    "name": "Grovekeeper Stompers",
+    "stats": [
+     6.916951773670325,
+     8.269638115795717,
+     7.302431102436658
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.916951773670325,
+     8.269638115795717,
+     7.302431102436658
+    ],
+    "rank": 49,
+    "needN": 48,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "feet",
+    "id": 16704,
+    "name": "Dreadmist Sandals",
+    "stats": [
+     1.1971720019761163,
+     1.0986882235457687,
+     1.1589296571069576
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.5572402044975773,
+     1.4587564260672297,
+     1.5189978596284186
+    ],
+    "rank": 89,
+    "needN": 89,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 16682,
+    "name": "Magister's Boots",
+    "stats": [
+     0.810604217627872,
+     0.7416149019579552,
+     0.7833632694231278
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.170672420149333,
+     1.1016831044794162,
+     1.1434314719445888
+    ],
+    "rank": 103,
+    "needN": 102,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 16691,
+    "name": "Devout Sandals",
+    "stats": [
+     0.5879140141730204,
+     0.539883134694137,
+     0.5693283258240899
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     0.9479822166944813,
+     0.899951337215598,
+     0.9293965283455509
+    ],
+    "rank": 109,
+    "needN": 108,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
+    "id": 10039,
+    "name": "Stormcloth Boots",
+    "stats": [
+     0.8665738008674453,
+     0.794107612118023,
+     0.838203541501116
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.8665738008674453,
+     0.794107612118023,
+     0.838203541501116
+    ],
+    "rank": 111,
+    "needN": 112,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   }
+  ],
+  "finger": [
+   {
+    "slot": "finger1",
+    "id": 19325,
+    "name": "Don Julio's Band",
+    "stats": [
+     16.76021861515267,
+     17.871164895917776,
+     17.086702804211768
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.76021861515267,
+     17.871164895917776,
+     17.086702804211768
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "finger1",
+    "id": 278426,
+    "name": "Gloomrunner's Ring",
+    "stats": [
+     15.681474669196398,
+     17.692941126383978,
+     16.367474454536865
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.681474669196398,
+     17.692941126383978,
+     16.367474454536865
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 278433,
+    "name": "Loop of Lingering Echoes",
+    "stats": [
+     17.336873399681963,
+     16.745002918263573,
+     17.156702986016576
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.336873399681963,
+     16.745002918263573,
+     17.156702986016576
+    ],
+    "rank": 3,
+    "needN": 1,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "finger1",
+    "id": 275981,
+    "name": "Warden's Signet of Ferocity",
+    "stats": [
+     15.92400415130982,
+     16.960247654408132,
+     16.211984564961966
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.92400415130982,
+     16.960247654408132,
+     16.211984564961966
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 275976,
+    "name": "Watcher's Signet of Ferocity",
+    "stats": [
+     14.717773671296436,
+     15.803736297383724,
+     15.02215948392978
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.717773671296436,
+     15.803736297383724,
+     15.02215948392978
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 272408,
+    "name": "Cutthroat's Signet",
+    "stats": [
+     13.296765717876692,
+     14.57291673218246,
+     13.77538043352954
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.296765717876692,
+     14.57291673218246,
+     13.77538043352954
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 275972,
+    "name": "Tracker's Signet of Ferocity",
+    "stats": [
+     12.889099562058952,
+     14.051115595767715,
+     13.21864354299731
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.889099562058952,
+     14.051115595767715,
+     13.21864354299731
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 284716,
+    "name": "Band of the Better Half",
+    "stats": [
+     13.666678768598441,
+     12.313238298152829,
+     13.91181160426311
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.666678768598441,
+     12.313238298152829,
+     13.91181160426311
+    ],
+    "rank": 8,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "finger1",
+    "id": 275968,
+    "name": "Initiate's Signet of Ferocity",
+    "stats": [
+     11.682869082045567,
+     12.894604238743307,
+     12.028818461965123
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.682869082045567,
+     12.894604238743307,
+     12.028818461965123
+    ],
+    "rank": 9,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 17713,
+    "name": "Blackstone Ring",
+    "stats": [
+     11.52824196830627,
+     12.751774910108182,
+     11.878591906891593
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.52824196830627,
+     12.751774910108182,
+     11.878591906891593
+    ],
+    "rank": 10,
+    "needN": 9,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 278921,
+    "name": "Ring of Violet Diamonds",
+    "stats": [
+     12.533731500487331,
+     11.31513470127793,
+     12.701515261269467
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.533731500487331,
+     11.31513470127793,
+     12.701515261269467
+    ],
+    "rank": 11,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 18500,
+    "name": "Tarnished Elven Ring",
+    "stats": [
+     10.836346147371366,
+     12.186187422887963,
+     11.308350906119562
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.836346147371366,
+     12.186187422887963,
+     11.308350906119562
+    ],
+    "rank": 12,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 278311,
+    "name": "Ring of Last Light",
+    "stats": [
+     12.11964873550918,
+     11.720451728028275,
+     12.00006850038634
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.11964873550918,
+     11.720451728028275,
+     12.00006850038634
+    ],
+    "rank": 13,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 13098,
+    "name": "Painweaver Band",
+    "stats": [
+     10.679342196124033,
+     10.34154475849883,
+     10.581102081349206
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.679342196124033,
+     10.34154475849883,
+     10.581102081349206
+    ],
+    "rank": 14,
+    "needN": 14,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 19510,
+    "name": "Legionnaire's Band",
+    "stats": [
+     10.148455613350906,
+     9.828092319910965,
+     10.129110343268202
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.148455613350906,
+     9.828092319910965,
+     10.129110343268202
+    ],
+    "rank": 15,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 278395,
+    "name": "Band of the Bound Wyrm",
+    "stats": [
+     7.969981553196407,
+     9.620632942202406,
+     8.44325643626073
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.969981553196407,
+     9.620632942202406,
+     8.44325643626073
+    ],
+    "rank": 16,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 11980,
+    "suffix": 699,
+    "name": "Opal Ring of the Tiger",
+    "stats": [
+     9.512243328159911,
+     9.228726215176213,
+     9.506109559317128
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.512243328159911,
+     9.228726215176213,
+     9.506109559317128
+    ],
+    "rank": 17,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 12017,
+    "suffix": 1562,
+    "name": "Prismatic Band of Power",
+    "stats": [
+     9.340589612628465,
+     8.96643219892503,
+     9.218147538110424
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.340589612628465,
+     8.96643219892503,
+     9.218147538110424
+    ],
+    "rank": 18,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 278547,
+    "name": "Nighthunt Signet",
+    "stats": [
+     9.058418320023838,
+     8.711991466232755,
+     9.00960214148753
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.058418320023838,
+     8.711991466232755,
+     9.00960214148753
+    ],
+    "rank": 19,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 22255,
+    "name": "Magma Forged Band",
+    "stats": [
+     9.012799882110768,
+     8.74911541343573,
+     9.020459439795495
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.012799882110768,
+     8.74911541343573,
+     9.020459439795495
+    ],
+    "rank": 20,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 12005,
+    "suffix": 1561,
+    "name": "Granite Ring of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 23,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 280015,
+    "name": "Venomvessel Ring",
+    "stats": [
+     6.429500631568056,
+     8.01964252585668,
+     6.89422387571072
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.429500631568056,
+     8.01964252585668,
+     6.89422387571072
+    ],
+    "rank": 36,
+    "needN": 29,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 22339,
+    "name": "Rune Band of Wizardry",
+    "stats": [
+     6.509040015692006,
+     7.893642840050409,
+     6.90659170929405
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.509040015692006,
+     7.893642840050409,
+     6.90659170929405
+    ],
+    "rank": 40,
+    "needN": 31,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 22433,
+    "name": "Don Mauricio's Band of Domination",
+    "stats": [
+     7.8752861425370835,
+     7.615762165539763,
+     7.797979479824948
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.8752861425370835,
+     7.615762165539763,
+     7.797979479824948
+    ],
+    "rank": 41,
+    "needN": 39,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 284102,
+    "name": "Signet of the Soulless Rider",
+    "stats": [
+     7.306629202875864,
+     7.858659660916721,
+     7.461622364737289
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.306629202875864,
+     7.858659660916721,
+     7.461622364737289
+    ],
+    "rank": 42,
+    "needN": 33,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "finger1",
+    "id": 18314,
+    "name": "Ring of Demonic Guile",
+    "stats": [
+     5.458432789804533,
+     6.933510792827349,
+     5.8919098629622795
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.458432789804533,
+     6.933510792827349,
+     5.8919098629622795
+    ],
+    "rank": 62,
+    "needN": 54,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "finger1",
+    "id": 13143,
+    "name": "Mark of the Dragon Lord",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 152,
+    "needN": 156,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   }
+  ],
+  "hands": [
+   {
+    "slot": "hands",
+    "id": 21278,
+    "name": "Stormshroud Gloves",
+    "stats": [
+     12.287142875279471,
+     13.59127748730026,
+     12.67819686860463
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 15.60438546271545,
+    "total": [
+     27.89152833799492,
+     29.19566295001571,
+     28.28258233132008
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 280875,
+    "name": "Grimstitch Gloves",
+    "stats": [
+     19.648418547375456,
+     19.08414853921993,
+     19.60152330683225
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.088059157222074,
+    "total": [
+     25.73647770459753,
+     25.172207696442005,
+     25.68958246405432
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Grimstitch Armor: 3 piece bonus not modelled",
+    "picked": true
+   },
+   {
+    "slot": "hands",
+    "id": 226828,
+    "name": "Darkmantle Grips",
+    "stats": [
+     15.121942911972049,
+     14.700621602742913,
+     15.157109108097565
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.22164411888869,
+    "total": [
+     21.34358703086074,
+     20.922265721631604,
+     21.378753226986255
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "unvalued": "Darkmantle Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 15063,
+    "name": "Devilsaur Gauntlets",
+    "stats": [
+     15.349637002438266,
+     14.824760857961346,
+     15.190175850404417
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 5.458432789804533,
+    "total": [
+     20.808069792242797,
+     20.283193647765877,
+     20.64860864020895
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 272099,
+    "name": "Raider Gloves",
+    "stats": [
+     18.69675637678921,
+     18.168618805654916,
+     18.735764809894526
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     18.69675637678921,
+     18.168618805654916,
+     18.735764809894526
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 273929,
+    "name": "Grimstitch Gloves",
+    "stats": [
+     17.669429703958183,
+     17.158930770578465,
+     17.61648668131267
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.669429703958183,
+     17.158930770578465,
+     17.61648668131267
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 16712,
+    "name": "Shadowcraft Gloves",
+    "stats": [
+     10.858269004353406,
+     10.534187630853204,
+     10.861512912340121
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     17.36884928868949,
+     17.044767915189286,
+     17.372093196676204
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 272100,
+    "name": "Raider Gloves",
+    "stats": [
+     16.102662640745603,
+     15.646718709689821,
+     16.13397080252245
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.102662640745603,
+     15.646718709689821,
+     16.13397080252245
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 14640,
+    "name": "Cadaverous Gloves",
+    "stats": [
+     13.19122172327756,
+     12.65021026295095,
+     13.01296261381728
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.2050464968965118,
+    "total": [
+     15.396268220174072,
+     14.85525675984746,
+     15.21800911071379
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 19049,
+    "name": "Timbermaw Brawlers",
+    "stats": [
+     14.74310891846738,
+     14.262969668268461,
+     14.694528359219866
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.74310891846738,
+     14.262969668268461,
+     14.694528359219866
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 278390,
+    "name": "Godhunter Grips",
+    "stats": [
+     13.783187693531199,
+     13.329505867839481,
+     13.742347412919269
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.783187693531199,
+     13.329505867839481,
+     13.742347412919269
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 278464,
+    "name": "Gloves of Bitter Service",
+    "stats": [
+     11.88487272671527,
+     13.080147497411346,
+     12.223560934191832
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.88487272671527,
+     13.080147497411346,
+     12.223560934191832
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 13395,
+    "name": "Skul's Fingerbone Claws",
+    "stats": [
+     12.646091650923104,
+     12.125515582676917,
+     12.47438503145376
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.646091650923104,
+     12.125515582676917,
+     12.47438503145376
+    ],
+    "rank": 13,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 13258,
+    "suffix": 709,
+    "name": "Slaghide Gauntlets of the Tiger",
+    "stats": [
+     12.644282844323843,
+     12.270919209593968,
+     12.640328997992071
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.644282844323843,
+     12.270919209593968,
+     12.640328997992071
+    ],
+    "rank": 14,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 227809,
+    "name": "Studded Timbermaw Brawlers",
+    "stats": [
+     12.458269409902371,
+     12.026728229573619,
+     12.393187461994856
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.458269409902371,
+     12.026728229573619,
+     12.393187461994856
+    ],
+    "rank": 15,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 280991,
+    "name": "Grovekeeper Gauntlets",
+    "stats": [
+     12.16685277995072,
+     10.991324904444308,
+     12.353884796321072
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.16685277995072,
+     10.991324904444308,
+     12.353884796321072
+    ],
+    "rank": 16,
+    "needN": 15,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "hands",
+    "id": 10260,
+    "suffix": 1567,
+    "name": "Adventurer's Gloves of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 17,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 15438,
+    "suffix": 1567,
+    "name": "Supreme Gloves of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 18,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 18368,
+    "name": "Gordok's Gloves",
+    "stats": [
+     12.055399891633332,
+     11.742248983115278,
+     12.036650332167735
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.055399891633332,
+     11.742248983115278,
+     12.036650332167735
+    ],
+    "rank": 19,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 10149,
+    "suffix": 706,
+    "name": "Mighty Gauntlets of the Tiger",
+    "stats": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "rank": 20,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 260211,
+    "name": "Panic Hands",
+    "stats": [
+     11.744280234750795,
+     11.370871754181499,
+     11.722729419545585
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.744280234750795,
+     11.370871754181499,
+     11.722729419545585
+    ],
+    "rank": 21,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "hands",
+    "id": 16717,
+    "name": "Wildheart Gloves",
+    "stats": [
+     0.2400030082596004,
+     0.21851714526510477,
+     0.23131857690864308
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     8.080236679559174,
+     8.058750816564679,
+     8.071552248208217
+    ],
+    "rank": 41,
+    "needN": 41,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 16705,
+    "name": "Dreadmist Wraps",
+    "stats": [
+     5.9609709094572505,
+     7.397706110891506,
+     6.380146166951258
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     6.3210391119787115,
+     7.757774313412967,
+     6.740214369472719
+    ],
+    "rank": 48,
+    "needN": 46,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 281003,
+    "name": "Grovekeeper Grips",
+    "stats": [
+     1.9385250003849932,
+     1.773161613498578,
+     1.8731583932916647
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     1.9385250003849932,
+     1.773161613498578,
+     1.8731583932916647
+    ],
+    "rank": 72,
+    "needN": 72,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "hands",
+    "id": 16684,
+    "name": "Magister's Gloves",
+    "stats": [
+     0.7292594919328963,
+     0.6680636614841842,
+     0.7052606197371892
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.0893276944543573,
+     1.0281318640056452,
+     1.06532882225865
+    ],
+    "rank": 84,
+    "needN": 83,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
+    "id": 16692,
+    "name": "Devout Gloves",
+    "stats": [
+     0.609257987803096,
+     0.5588050888516318,
+     0.5896013312828676
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     0.969326190324557,
+     0.9188732913730928,
+     0.9496695338043286
+    ],
+    "rank": 89,
+    "needN": 89,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   }
+  ],
+  "head": [
+   {
+    "slot": "head",
+    "id": 280877,
+    "name": "Grimstitch Mask",
+    "stats": [
+     25.859398507063027,
+     27.68185111087595,
+     26.531937735858442
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.088059157222074,
+    "total": [
+     31.9474576642851,
+     33.76991026809802,
+     32.61999689308052
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Grimstitch Armor: 3 piece bonus not modelled",
+    "picked": true
+   },
+   {
+    "slot": "head",
+    "id": 16908,
+    "name": "Bloodfang Hood",
+    "stats": [
+     28.52769870831159,
+     27.69311840143167,
+     28.47799959365279
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     28.52769870831159,
+     27.69311840143167,
+     28.47799959365279
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Bloodfang Armor: 5 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
+    "id": 278237,
+    "name": "Mask of Festering Madness",
+    "stats": [
+     21.920934538762022,
+     23.288001160049667,
+     22.520928704983824
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     21.920934538762022,
+     23.288001160049667,
+     22.520928704983824
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 279253,
+    "name": "Outlaw's Collar",
+    "stats": [
+     22.735043310582313,
+     22.124198261758877,
+     22.718212500913694
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     22.735043310582313,
+     22.124198261758877,
+     22.718212500913694
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 13404,
+    "name": "Mask of the Unforgiven",
+    "stats": [
+     18.248113784736724,
+     20.988983598191766,
+     19.058343035555886
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     18.248113784736724,
+     20.988983598191766,
+     19.058343035555886
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 16707,
+    "name": "Shadowcraft Cap",
+    "stats": [
+     13.490710630104552,
+     13.101744588083877,
+     13.51930090450629
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     20.001290914440634,
+     19.61232487241996,
+     20.029881188842374
+    ],
+    "rank": 6,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
+    "id": 12587,
+    "name": "Eye of Rend",
+    "stats": [
+     18.533817622192686,
+     18.766041796789874,
+     18.602063406067334
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     18.533817622192686,
+     18.766041796789874,
+     18.602063406067334
+    ],
+    "rank": 7,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 284086,
+    "name": "Scarlet Executioner's Guise",
+    "stats": [
+     16.034642569804394,
+     17.929244928389103,
+     16.579008965739675
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.034642569804394,
+     17.929244928389103,
+     16.579008965739675
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 15439,
+    "suffix": 723,
+    "name": "Supreme Crown of the Tiger",
+    "stats": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "rank": 9,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 10261,
+    "suffix": 1574,
+    "name": "Adventurer's Bandana of Power",
+    "stats": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "rank": 10,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 11735,
+    "name": "Ragefury Eyepatch",
+    "stats": [
+     16.00573630157252,
+     15.554851395320657,
+     15.883426441792594
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.00573630157252,
+     15.554851395320657,
+     15.883426441792594
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 287019,
+    "name": "Defias Enforcer's Mask",
+    "stats": [
+     15.692326618391508,
+     14.378035931504474,
+     15.835135332435424
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.692326618391508,
+     14.378035931504474,
+     15.835135332435424
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "head",
+    "id": 10150,
+    "suffix": 1573,
+    "name": "Mighty Helmet of Power",
+    "stats": [
+     15.762244971310535,
+     15.130854335685989,
+     15.55562397056134
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.762244971310535,
+     15.130854335685989,
+     15.55562397056134
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 10226,
+    "suffix": 1573,
+    "name": "Nightshade Helmet of Power",
+    "stats": [
+     15.762244971310535,
+     15.130854335685989,
+     15.55562397056134
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.762244971310535,
+     15.130854335685989,
+     15.55562397056134
+    ],
+    "rank": 14,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 15193,
+    "suffix": 1573,
+    "name": "Grand Crown of Power",
+    "stats": [
+     15.762244971310535,
+     15.130854335685989,
+     15.55562397056134
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.762244971310535,
+     15.130854335685989,
+     15.55562397056134
+    ],
+    "rank": 15,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 282049,
+    "name": "Deathmaw's Guise",
+    "stats": [
+     15.665312128190815,
+     15.276293295522583,
+     15.6779325073043
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.665312128190815,
+     15.276293295522583,
+     15.6779325073043
+    ],
+    "rank": 16,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 8348,
+    "name": "Helm of Fire",
+    "stats": [
+     9.529020492211858,
+     9.286623592690859,
+     9.583516161051211
+    ],
+    "effects": 5.946083206278672,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.47510369849053,
+     15.23270679896953,
+     15.529599367329883
+    ],
+    "rank": 17,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 15430,
+    "suffix": 1572,
+    "name": "Peerless Headband of Power",
+    "stats": [
+     15.178458120521256,
+     14.570452323253175,
+     14.979489749429439
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.178458120521256,
+     14.570452323253175,
+     14.979489749429439
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 280992,
+    "name": "Grovekeeper Antlers",
+    "stats": [
+     15.168333481250448,
+     14.655750322015056,
+     15.10765138567208
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.168333481250448,
+     14.655750322015056,
+     15.10765138567208
+    ],
+    "rank": 19,
+    "needN": 17,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "head",
+    "id": 278936,
+    "name": "Mask of the Dreadmother",
+    "stats": [
+     14.78501481486942,
+     14.27828675219752,
+     14.725452509442738
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.78501481486942,
+     14.27828675219752,
+     14.725452509442738
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "head",
+    "id": 16720,
+    "name": "Wildheart Cowl",
+    "stats": [
+     2.6483198909471435,
+     2.5124644379562144,
+     2.6000006516436973
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     10.488553562246718,
+     10.352698109255789,
+     10.440234322943272
+    ],
+    "rank": 38,
+    "needN": 38,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
+    "id": 280998,
+    "name": "Grovekeeper Cowl",
+    "stats": [
+     7.427552230973697,
+     8.738106586172291,
+     7.796646150723982
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.427552230973697,
+     8.738106586172291,
+     7.796646150723982
+    ],
+    "rank": 49,
+    "needN": 49,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "head",
+    "id": 280986,
+    "name": "Grovekeeper Headdress",
+    "stats": [
+     6.813007721258982,
+     6.503710026171811,
+     6.707217458913382
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.813007721258982,
+     6.503710026171811,
+     6.707217458913382
+    ],
+    "rank": 67,
+    "needN": 65,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "head",
+    "id": 16698,
+    "name": "Dreadmist Mask",
+    "stats": [
+     1.419862205430968,
+     1.300419990809587,
+     1.3729646007059955
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.779930407952429,
+     1.660488193331048,
+     1.7330328032274565
+    ],
+    "rank": 75,
+    "needN": 75,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
+    "id": 16686,
+    "name": "Magister's Crown",
+    "stats": [
+     1.0465760570621456,
+     0.9579954710668517,
+     1.0116924741825981
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.4066442595836066,
+     1.3180636735883127,
+     1.371760676704059
+    ],
+    "rank": 85,
+    "needN": 85,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
+    "id": 16693,
+    "name": "Devout Crown",
+    "stats": [
+     0.9225433841070185,
+     0.846600322278091,
+     0.8930438135791041
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.2826115866284795,
+     1.206668524799552,
+     1.253112016100565
+    ],
+    "rank": 86,
+    "needN": 86,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
+    "id": 12185,
+    "name": "Bloodsail Admiral's Hat",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 122,
+    "needN": 120,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "head",
+    "id": 20408,
+    "name": "Twilight Cultist Cowl",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 125,
+    "needN": 126,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   }
+  ],
+  "legs": [
+   {
+    "slot": "legs",
+    "id": 280872,
+    "name": "Grimstitch Pants",
+    "stats": [
+     25.859398507063027,
+     27.68185111087595,
+     26.531937735858442
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.088059157222074,
+    "total": [
+     31.9474576642851,
+     33.76991026809802,
+     32.61999689308052
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Grimstitch Armor: 3 piece bonus not modelled",
+    "picked": true
+   },
+   {
+    "slot": "legs",
+    "id": 15057,
+    "name": "Stormshroud Pants",
+    "stats": [
+     13.657420170949877,
+     13.315533388945823,
+     13.5725740112847
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 15.60438546271545,
+    "total": [
+     29.261805633665325,
+     28.919918851661272,
+     29.17695947400015
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 15062,
+    "name": "Devilsaur Leggings",
+    "stats": [
+     20.71968899484625,
+     19.97550096633302,
+     20.488053756896683
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 5.458432789804533,
+    "total": [
+     26.178121784650784,
+     25.433933756137552,
+     25.946486546701216
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 273928,
+    "name": "Grimstitch Pants",
+    "stats": [
+     24.37149227774384,
+     26.07811025680509,
+     25.003441693905703
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     24.37149227774384,
+     26.07811025680509,
+     25.003441693905703
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 226827,
+    "name": "Darkmantle Pants",
+    "stats": [
+     17.25298602266357,
+     17.62361728479421,
+     17.554494586447436
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.22164411888869,
+    "total": [
+     23.47463014155226,
+     23.8452614036829,
+     23.776138705336127
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Darkmantle Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 18736,
+    "name": "Plaguehound Leggings",
+    "stats": [
+     21.940083868418448,
+     23.012906672438223,
+     22.479242741349573
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     21.940083868418448,
+     23.012906672438223,
+     22.479242741349573
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 22740,
+    "name": "Outrider's Leather Pants",
+    "stats": [
+     22.930600504402324,
+     22.32935922692973,
+     22.966351173229082
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     22.930600504402324,
+     22.32935922692973,
+     22.966351173229082
+    ],
+    "rank": 7,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 278294,
+    "name": "Dusksong Dungarees",
+    "stats": [
+     21.58442038384519,
+     21.028872575806137,
+     21.620166493218946
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     21.58442038384519,
+     21.028872575806137,
+     21.620166493218946
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 278958,
+    "name": "Greatbear Legguards",
+    "stats": [
+     20.947403102725254,
+     19.53614585403415,
+     21.16744174953198
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     20.947403102725254,
+     19.53614585403415,
+     21.16744174953198
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 16709,
+    "name": "Shadowcraft Pants",
+    "stats": [
+     13.98597829200462,
+     13.631594225374474,
+     14.06689555065057
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     20.496558576340703,
+     20.142174509710557,
+     20.577475834986654
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 12963,
+    "name": "Blademaster Leggings",
+    "stats": [
+     19.29258508475082,
+     20.316101636494032,
+     19.591807522187448
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     19.29258508475082,
+     20.316101636494032,
+     19.591807522187448
+    ],
+    "rank": 11,
+    "needN": 9,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 15065,
+    "name": "Warbear Woolies",
+    "stats": [
+     19.298951000785383,
+     18.667114449020573,
+     19.231608409416
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     19.298951000785383,
+     18.667114449020573,
+     19.231608409416
+    ],
+    "rank": 12,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 14638,
+    "name": "Cadaverous Leggings",
+    "stats": [
+     15.874280132348096,
+     15.21318430211124,
+     15.655509247260332
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.2050464968965118,
+    "total": [
+     18.07932662924461,
+     17.418230799007752,
+     17.860555744156844
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 276746,
+    "name": "Defias Enforcer's Legguards",
+    "stats": [
+     16.214259504938198,
+     17.438864052948578,
+     16.724791949276845
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.214259504938198,
+     17.438864052948578,
+     16.724791949276845
+    ],
+    "rank": 14,
+    "needN": 13,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "legs",
+    "id": 10262,
+    "suffix": 1575,
+    "name": "Adventurer's Legguards of Power",
+    "stats": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.92981867288909,
+     16.251658360551616,
+     16.707892412825142
+    ],
+    "rank": 15,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 10152,
+    "suffix": 723,
+    "name": "Mighty Leggings of the Tiger",
+    "stats": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "rank": 16,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 15440,
+    "suffix": 723,
+    "name": "Supreme Leggings of the Tiger",
+    "stats": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.430238475912574,
+     15.94052709894073,
+     16.41964378427504
+    ],
+    "rank": 17,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 10227,
+    "suffix": 1574,
+    "name": "Nightshade Leggings of Power",
+    "stats": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 15194,
+    "suffix": 1574,
+    "name": "Grand Legguards of Power",
+    "stats": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.346031822099814,
+     15.691256348118802,
+     16.13175819169324
+    ],
+    "rank": 19,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "legs",
+    "id": 280989,
+    "name": "Grovekeeper Leggings",
+    "stats": [
+     16.07158520879071,
+     15.535407529197801,
+     16.018618475573057
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.07158520879071,
+     15.535407529197801,
+     16.018618475573057
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "legs",
+    "id": 280995,
+    "name": "Grovekeeper Kilt",
+    "stats": [
+     15.456480316164381,
+     14.938725201874178,
+     15.40186109372056
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.456480316164381,
+     14.938725201874178,
+     15.40186109372056
+    ],
+    "rank": 21,
+    "needN": 21,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "legs",
+    "id": 16719,
+    "name": "Wildheart Kilt",
+    "stats": [
+     4.94469760715554,
+     4.701426310327188,
+     4.859002182222775
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     12.784931278455115,
+     12.541659981626761,
+     12.69923585352235
+    ],
+    "rank": 39,
+    "needN": 36,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 16687,
+    "name": "Magister's Leggings",
+    "stats": [
+     5.796476116496273,
+     7.051052703663924,
+     6.158206051476773
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     6.156544319017734,
+     7.411120906185385,
+     6.518274253998234
+    ],
+    "rank": 73,
+    "needN": 72,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 281001,
+    "name": "Grovekeeper Trousers",
+    "stats": [
+     2.1318088925591154,
+     1.9516982742924847,
+     2.0609415871335797
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     2.1318088925591154,
+     1.9516982742924847,
+     2.0609415871335797
+    ],
+    "rank": 83,
+    "needN": 83,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "legs",
+    "id": 16699,
+    "name": "Dreadmist Leggings",
+    "stats": [
+     1.2998607013011678,
+     1.1911614181770347,
+     1.257305312251674
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.6599289038226288,
+     1.5512296206984957,
+     1.617373514773135
+    ],
+    "rank": 91,
+    "needN": 90,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
+    "id": 16694,
+    "name": "Devout Skirt",
+    "stats": [
+     0.9438873577370941,
+     0.8655222764355859,
+     0.913316819037882
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.303955560258555,
+     1.2255904789570469,
+     1.273385021559343
+    ],
+    "rank": 105,
+    "needN": 105,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   }
+  ],
+  "mainhand": [
+   {
+    "slot": "mainhand",
+    "id": 12590,
+    "name": "Felstriker",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 16.354227405946517,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.354227405946517,
+     16.354227405946517,
+     16.354227405946517
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "mainhand",
+    "id": 278461,
+    "name": "Secare'alas, Edge of Shattering Skies",
+    "stats": [
+     5.767687017283128,
+     7.219169450097599,
+     6.1923629731093435
+    ],
+    "effects": 0,
+    "weapon": -0.13756986373127766,
+    "set": 0,
+    "total": [
+     5.630117153551851,
+     7.0815995863663215,
+     6.054793109378066
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 12783,
+    "name": "Heartseeker",
+    "stats": [
+     8.979875428501671,
+     8.758837346497158,
+     8.952863422905263
+    ],
+    "effects": 0,
+    "weapon": -2.3980788852429242,
+    "set": 0,
+    "total": [
+     6.581796543258747,
+     6.360758461254234,
+     6.554784537662339
+    ],
+    "rank": 3,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 19099,
+    "name": "Glacial Blade",
+    "stats": [
+     5.377913357566832,
+     5.2526766300606145,
+     5.416441043157283
+    ],
+    "effects": 2.192754119246956,
+    "weapon": -3.317340532615595,
+    "set": 0,
+    "total": [
+     4.253326944198193,
+     4.128090216691976,
+     4.291854629788644
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 2163,
+    "name": "Shadowblade",
+    "stats": [
+     8.14738946858795,
+     9.559849107857655,
+     8.600130384540922
+    ],
+    "effects": 4.804395803196712,
+    "weapon": -10.956770979604176,
+    "set": 0,
+    "total": [
+     1.9950142921804854,
+     3.407473931450191,
+     2.447755208133458
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 19324,
+    "name": "The Lobotomizer",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 4.90852110392575,
+    "weapon": -1.591716205772741,
+    "set": 0,
+    "total": [
+     3.316804898153009,
+     3.316804898153009,
+     3.316804898153009
+    ],
+    "rank": 6,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 18758,
+    "name": "Specter's Blade",
+    "stats": [
+     7.005442209471349,
+     6.724824149193773,
+     6.913610653582818
+    ],
+    "effects": 0,
+    "weapon": -7.438748216440482,
+    "set": 0,
+    "total": [
+     -0.4333060069691328,
+     -0.7139240672467091,
+     -0.5251375628576636
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 280021,
+    "name": "Tooth of the Matriarch",
+    "stats": [
+     8.792268400304302,
+     8.58155997729707,
+     8.809584545978458
+    ],
+    "effects": 0,
+    "weapon": -9.419667685976329,
+    "set": 0,
+    "total": [
+     -0.627399285672027,
+     -0.8381077086792583,
+     -0.6100831399978706
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 19542,
+    "name": "Scout's Blade",
+    "stats": [
+     7.184571257011003,
+     7.007016279872706,
+     7.229156549946382
+    ],
+    "effects": 0,
+    "weapon": -9.546226134072144,
+    "set": 0,
+    "total": [
+     -2.3616548770611416,
+     -2.539209854199439,
+     -2.317069584125762
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 286613,
+    "name": "King Mosh's Tooth",
+    "stats": [
+     9.71031922345383,
+     9.42055737387997,
+     9.70295758483037
+    ],
+    "effects": 0,
+    "weapon": -14.413371554727227,
+    "set": 0,
+    "total": [
+     -4.703052331273398,
+     -4.992814180847258,
+     -4.710413969896857
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 12791,
+    "name": "Barman Shanker",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 4.390348214136111,
+    "weapon": -10.673570274734743,
+    "set": 0,
+    "total": [
+     -6.283222060598632,
+     -6.283222060598632,
+     -6.283222060598632
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 14555,
+    "name": "Alcor's Sunrazor",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 6.687188976332777,
+    "weapon": -12.98921630146458,
+    "set": 0,
+    "total": [
+     -6.302027325131803,
+     -6.302027325131803,
+     -6.302027325131803
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 12582,
+    "name": "Keris of Zul'Serak",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 1.8053854447929325,
+    "weapon": -10.509196396116522,
+    "set": 0,
+    "total": [
+     -8.70381095132359,
+     -8.70381095132359,
+     -8.70381095132359
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 15246,
+    "suffix": 1558,
+    "name": "Demon Blade of Power",
+    "stats": [
+     7.005442209471349,
+     6.724824149193773,
+     6.913610653582818
+    ],
+    "effects": 0,
+    "weapon": -15.929975138451068,
+    "set": 0,
+    "total": [
+     -8.924532928979719,
+     -9.205150989257294,
+     -9.01636448486825
+    ],
+    "rank": 14,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 13984,
+    "name": "Darrowspike",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.964533255151196,
+    "weapon": -14.907808493805305,
+    "set": 0,
+    "total": [
+     -8.94327523865411,
+     -8.94327523865411,
+     -8.94327523865411
+    ],
+    "rank": 15,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 5267,
+    "name": "Scarlet Kris",
+    "stats": [
+     5.764481141915076,
+     5.609749951648428,
+     5.792007430841113
+    ],
+    "effects": 0,
+    "weapon": -14.883695531412492,
+    "set": 0,
+    "total": [
+     -9.119214389497415,
+     -9.273945579764064,
+     -9.091688100571378
+    ],
+    "rank": 16,
+    "needN": 16,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 24222,
+    "name": "The Shadowfoot Stabber",
+    "stats": [
+     5.563335884582107,
+     5.329276769165581,
+     5.485661100334178
+    ],
+    "effects": 0,
+    "weapon": -15.055986606692048,
+    "set": 0,
+    "total": [
+     -9.492650722109943,
+     -9.726709837526467,
+     -9.570325506357872
+    ],
+    "rank": 17,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 15247,
+    "suffix": 1558,
+    "name": "Bloodstrike Dagger of Power",
+    "stats": [
+     7.005442209471349,
+     6.724824149193773,
+     6.913610653582818
+    ],
+    "effects": 0,
+    "weapon": -16.8741668987132,
+    "set": 0,
+    "total": [
+     -9.86872468924185,
+     -10.149342749519427,
+     -9.96055624513038
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 13368,
+    "name": "Bonescraper",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": -19.743667703252004,
+    "set": 0,
+    "total": [
+     -10.986864941412819,
+     -11.337637516759788,
+     -11.101654386273482
+    ],
+    "rank": 19,
+    "needN": 19,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 280085,
+    "name": "Tunnelweb Pincer",
+    "stats": [
+     7.000383614407493,
+     6.815860881658214,
+     7.000370557061027
+    ],
+    "effects": 0,
+    "weapon": -20.622412980747068,
+    "set": 0,
+    "total": [
+     -13.622029366339575,
+     -13.806552099088854,
+     -13.622042423686041
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 14024,
+    "name": "Frightalon",
+    "stats": [
+     5.83786850789279,
+     5.6040201243281444,
+     5.761342211319015
+    ],
+    "effects": 0,
+    "weapon": -21.150406876347187,
+    "set": 0,
+    "total": [
+     -15.312538368454398,
+     -15.546386752019043,
+     -15.389064665028172
+    ],
+    "rank": 23,
+    "needN": 22,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 12709,
+    "name": "Pip's Skinner",
+    "stats": [
+     5.83786850789279,
+     5.6040201243281444,
+     5.761342211319015
+    ],
+    "effects": 0,
+    "weapon": -21.65837844489074,
+    "set": 0,
+    "total": [
+     -15.82050993699795,
+     -16.054358320562596,
+     -15.897036233571725
+    ],
+    "rank": 24,
+    "needN": 24,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "mainhand",
+    "id": 10697,
+    "name": "Enchanted Azsharite Felbane Dagger",
+    "stats": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "effects": 0,
+    "weapon": -27.068983259916905,
+    "set": 0,
+    "total": [
+     -21.814901602813393,
+     -22.025365148021574,
+     -21.883775269729792
+    ],
+    "rank": 36,
+    "needN": 36,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "mainhand",
+    "id": 6660,
+    "name": "Julie's Dagger",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": -30.79347224221101,
+    "set": 0,
+    "total": [
+     -30.79347224221101,
+     -30.79347224221101,
+     -30.79347224221101
+    ],
+    "rank": 46,
+    "needN": 46,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled chance on hit"
+   }
+  ],
+  "neck": [
+   {
+    "slot": "neck",
+    "id": 18404,
+    "name": "Onyxia Tooth Pendant",
+    "stats": [
+     16.360936453054848,
+     17.55380978561294,
+     16.77015870896179
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.360936453054848,
+     17.55380978561294,
+     16.77015870896179
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 278271,
+    "name": "Seed of Unreason",
+    "stats": [
+     17.336873399681963,
+     16.745002918263573,
+     17.156702986016576
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.336873399681963,
+     16.745002918263573,
+     17.156702986016576
+    ],
+    "rank": 2,
+    "needN": 1,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "neck",
+    "id": 15411,
+    "name": "Mark of Fordring",
+    "stats": [
+     14.417939145735566,
+     13.9429928560995,
+     14.27603188035707
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.417939145735566,
+     13.9429928560995,
+     14.27603188035707
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 278298,
+    "name": "Skywarden Pendant",
+    "stats": [
+     12.836287938989658,
+     14.119063733493961,
+     13.308849606750577
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.836287938989658,
+     14.119063733493961,
+     13.308849606750577
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 22150,
+    "name": "Beads of Ogre Might",
+    "stats": [
+     12.734472448319654,
+     13.908286267132592,
+     13.06841698792378
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.734472448319654,
+     13.908286267132592,
+     13.06841698792378
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "stats": [
+     13.874183740849222,
+     13.474233393348014,
+     13.892281107722772
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.874183740849222,
+     13.474233393348014,
+     13.892281107722772
+    ],
+    "rank": 6,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 22340,
+    "name": "Pendant of Celerity",
+    "stats": [
+     10.836346147371366,
+     12.186187422887963,
+     11.308350906119562
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.836346147371366,
+     12.186187422887963,
+     11.308350906119562
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 278475,
+    "name": "Gorget of Remorse",
+    "stats": [
+     11.544277581881296,
+     11.5791994248282,
+     11.81594863637891
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.544277581881296,
+     11.5791994248282,
+     11.81594863637891
+    ],
+    "rank": 8,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 278933,
+    "name": "Riptide Pendant",
+    "stats": [
+     11.46573262008438,
+     11.09303683309927,
+     11.354973152778317
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.46573262008438,
+     11.09303683309927,
+     11.354973152778317
+    ],
+    "rank": 9,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 278323,
+    "name": "Great Bear's Mark",
+    "stats": [
+     10.665736656926997,
+     9.55795845379239,
+     10.875910907263115
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.665736656926997,
+     9.55795845379239,
+     10.875910907263115
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 11933,
+    "name": "Imperial Jewel",
+    "stats": [
+     9.64984384010706,
+     9.25209085619528,
+     9.518600648257488
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.64984384010706,
+     9.25209085619528,
+     9.518600648257488
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 275736,
+    "name": "Horn of Ve'han",
+    "stats": [
+     7.482530411094138,
+     9.370637352263367,
+     8.035049209534794
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.482530411094138,
+     9.370637352263367,
+     8.035049209534794
+    ],
+    "rank": 12,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12048,
+    "suffix": 1562,
+    "name": "Prismatic Pendant of Power",
+    "stats": [
+     9.340589612628465,
+     8.96643219892503,
+     9.218147538110424
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.340589612628465,
+     8.96643219892503,
+     9.218147538110424
+    ],
+    "rank": 13,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12103,
+    "name": "Star of Mystaria",
+    "stats": [
+     7.366560075789665,
+     9.263515355787023,
+     7.922379293229644
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.366560075789665,
+     9.263515355787023,
+     7.922379293229644
+    ],
+    "rank": 14,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 17044,
+    "name": "Will of the Martyr",
+    "stats": [
+     9.14337054618743,
+     8.76310350808003,
+     9.017579704662351
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.14337054618743,
+     8.76310350808003,
+     9.017579704662351
+    ],
+    "rank": 15,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 276740,
+    "name": "Sentimental Locket",
+    "stats": [
+     7.747139193791332,
+     9.129462925078872,
+     8.149743579590353
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.747139193791332,
+     9.129462925078872,
+     8.149743579590353
+    ],
+    "rank": 16,
+    "needN": 14,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12027,
+    "suffix": 1561,
+    "name": "Vermilion Necklace of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 17,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12036,
+    "suffix": 1561,
+    "name": "Granite Necklace of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 18,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12046,
+    "suffix": 1561,
+    "name": "Jungle Necklace of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 19,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 19534,
+    "name": "Scout's Medallion",
+    "stats": [
+     8.453437820698491,
+     8.236088266678735,
+     8.500227952419753
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.453437820698491,
+     8.236088266678735,
+     8.500227952419753
+    ],
+    "rank": 20,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12026,
+    "suffix": 1560,
+    "name": "Quicksilver Pendant of Power",
+    "stats": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "rank": 21,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12035,
+    "suffix": 1560,
+    "name": "Obsidian Pendant of Power",
+    "stats": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "rank": 22,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 12045,
+    "suffix": 1560,
+    "name": "Swamp Pendant of Power",
+    "stats": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "rank": 23,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 18381,
+    "name": "Evil Eye Pendant",
+    "stats": [
+     8.066870036350247,
+     7.879014945090922,
+     8.124661564735923
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.066870036350247,
+     7.879014945090922,
+     8.124661564735923
+    ],
+    "rank": 25,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 1315,
+    "name": "Lei of Lilies",
+    "stats": [
+     0.38656778434824446,
+     0.3570733215878136,
+     0.37556638768382977
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.38656778434824446,
+     0.3570733215878136,
+     0.37556638768382977
+    ],
+    "rank": 80,
+    "needN": 82,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "neck",
+    "id": 16309,
+    "name": "Drakefire Amulet",
+    "stats": [
+     0.38656778434824446,
+     0.3570733215878136,
+     0.37556638768382977
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.38656778434824446,
+     0.3570733215878136,
+     0.37556638768382977
+    ],
+    "rank": 81,
+    "needN": 80,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "neck",
+    "id": 13002,
+    "name": "Lady Alizabeth's Pendant",
+    "stats": [
+     0.30925422747859554,
+     0.28565865727025086,
+     0.30045311014706383
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.30925422747859554,
+     0.28565865727025086,
+     0.30045311014706383
+    ],
+    "rank": 89,
+    "needN": 88,
+    "reasons": [
+     "guide"
+    ]
+   }
+  ],
+  "offhand": [
+   {
+    "slot": "offhand",
+    "id": 18392,
+    "name": "Distracting Dagger",
+    "stats": [
+     4.694568151197966,
+     4.204732539936499,
+     4.845926932991806
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     4.694568151197966,
+     4.204732539936499,
+     4.845926932991806
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "offhand",
+    "id": 14555,
+    "name": "Alcor's Sunrazor",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.3066037583647585,
+    "weapon": -1.1881842335989923,
+    "set": 0,
+    "total": [
+     4.118419524765766,
+     4.118419524765766,
+     4.118419524765766
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 12590,
+    "name": "Felstriker",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 29.358113239582053,
+    "weapon": -27.79047287243596,
+    "set": 0,
+    "total": [
+     1.567640367146094,
+     1.567640367146094,
+     1.567640367146094
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 13368,
+    "name": "Bonescraper",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": -8.862746413222233,
+    "set": 0,
+    "total": [
+     -0.10594365138304696,
+     -0.4567162267300162,
+     -0.22073309624371085
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 278461,
+    "name": "Secare'alas, Edge of Shattering Skies",
+    "stats": [
+     5.767687017283128,
+     7.219169450097599,
+     6.1923629731093435
+    ],
+    "effects": 0,
+    "weapon": -9.076718425440557,
+    "set": 0,
+    "total": [
+     -3.309031408157429,
+     -1.857548975342958,
+     -2.8843554523312136
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 14024,
+    "name": "Frightalon",
+    "stats": [
+     5.83786850789279,
+     5.6040201243281444,
+     5.761342211319015
+    ],
+    "effects": 0,
+    "weapon": -9.471064135550053,
+    "set": 0,
+    "total": [
+     -3.633195627657263,
+     -3.8670440112219087,
+     -3.7097219242310384
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 2163,
+    "name": "Shadowblade",
+    "stats": [
+     8.14738946858795,
+     9.559849107857655,
+     8.600130384540922
+    ],
+    "effects": 3.9881585261589407,
+    "weapon": -18.633451498931557,
+    "set": 0,
+    "total": [
+     -6.4979035041846664,
+     -5.085443864914961,
+     -6.045162588231694
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 5267,
+    "name": "Scarlet Kris",
+    "stats": [
+     5.764481141915076,
+     5.609749951648428,
+     5.792007430841113
+    ],
+    "effects": 0,
+    "weapon": -10.941379857999376,
+    "set": 0,
+    "total": [
+     -5.1768987160843,
+     -5.331629906350948,
+     -5.149372427158263
+    ],
+    "rank": 8,
+    "needN": 7,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 286613,
+    "name": "King Mosh's Tooth",
+    "stats": [
+     9.71031922345383,
+     9.42055737387997,
+     9.70295758483037
+    ],
+    "effects": 0,
+    "weapon": -14.926542025207038,
+    "set": 0,
+    "total": [
+     -5.216222801753208,
+     -5.5059846513270685,
+     -5.223584440376667
+    ],
+    "rank": 9,
+    "needN": 8,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 13984,
+    "name": "Darrowspike",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.0014681678901525,
+    "weapon": -10.879844918215401,
+    "set": 0,
+    "total": [
+     -5.878376750325248,
+     -5.878376750325248,
+     -5.878376750325248
+    ],
+    "rank": 10,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 280021,
+    "name": "Tooth of the Matriarch",
+    "stats": [
+     8.792268400304302,
+     8.58155997729707,
+     8.809584545978458
+    ],
+    "effects": 0,
+    "weapon": -14.72115470765166,
+    "set": 0,
+    "total": [
+     -5.9288863073473586,
+     -6.13959473035459,
+     -5.911570161673202
+    ],
+    "rank": 11,
+    "needN": 10,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 11635,
+    "name": "Hookfang Shanker",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.542855348438707,
+    "weapon": -13.290503423257253,
+    "set": 0,
+    "total": [
+     -7.747648074818546,
+     -7.747648074818546,
+     -7.747648074818546
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 19542,
+    "name": "Scout's Blade",
+    "stats": [
+     7.184571257011003,
+     7.007016279872706,
+     7.229156549946382
+    ],
+    "effects": 0,
+    "weapon": -15.243895464971992,
+    "set": 0,
+    "total": [
+     -8.059324207960989,
+     -8.236879185099287,
+     -8.01473891502561
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 19099,
+    "name": "Glacial Blade",
+    "stats": [
+     5.377913357566832,
+     5.2526766300606145,
+     5.416441043157283
+    ],
+    "effects": 1.738428579754327,
+    "weapon": -15.413033926041688,
+    "set": 0,
+    "total": [
+     -8.296691988720529,
+     -8.421928716226747,
+     -8.258164303130078
+    ],
+    "rank": 14,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 12783,
+    "name": "Heartseeker",
+    "stats": [
+     8.979875428501671,
+     8.758837346497158,
+     8.952863422905263
+    ],
+    "effects": 0,
+    "weapon": -17.848402172994643,
+    "set": 0,
+    "total": [
+     -8.868526744492971,
+     -9.089564826497485,
+     -8.89553875008938
+    ],
+    "rank": 15,
+    "needN": 15,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 6660,
+    "name": "Julie's Dagger",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": -9.013952447928393,
+    "set": 0,
+    "total": [
+     -9.013952447928393,
+     -9.013952447928393,
+     -9.013952447928393
+    ],
+    "rank": 16,
+    "needN": 15,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "unmodelled chance on hit"
+   },
+   {
+    "slot": "offhand",
+    "id": 18758,
+    "name": "Specter's Blade",
+    "stats": [
+     7.005442209471349,
+     6.724824149193773,
+     6.913610653582818
+    ],
+    "effects": 0,
+    "weapon": -17.068439009598706,
+    "set": 0,
+    "total": [
+     -10.062996800127356,
+     -10.343614860404934,
+     -10.154828356015887
+    ],
+    "rank": 17,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 19324,
+    "name": "The Lobotomizer",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 3.891274848723242,
+    "weapon": -14.40730574272148,
+    "set": 0,
+    "total": [
+     -10.516030893998238,
+     -10.516030893998238,
+     -10.516030893998238
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 280085,
+    "name": "Tunnelweb Pincer",
+    "stats": [
+     7.000383614407493,
+     6.815860881658214,
+     7.000370557061027
+    ],
+    "effects": 0,
+    "weapon": -17.990546047412707,
+    "set": 0,
+    "total": [
+     -10.990162433005214,
+     -11.174685165754493,
+     -10.99017549035168
+    ],
+    "rank": 19,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "offhand",
+    "id": 10697,
+    "name": "Enchanted Azsharite Felbane Dagger",
+    "stats": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "effects": 0,
+    "weapon": -16.263074907407248,
+    "set": 0,
+    "total": [
+     -11.008993250303735,
+     -11.219456795511917,
+     -11.077866917220135
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   }
+  ],
+  "ranged": [
+   {
+    "slot": "ranged",
+    "id": 278666,
+    "name": "Crystalstring Hornbow",
+    "stats": [
+     9.776881415938433,
+     11.070568872809737,
+     10.150189243495888
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.776881415938433,
+     11.070568872809737,
+     10.150189243495888
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "ranged",
+    "id": 18323,
+    "name": "Satyr's Bow",
+    "stats": [
+     6.626006491383091,
+     8.054314817692978,
+     7.044178305226082
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.626006491383091,
+     8.054314817692978,
+     7.044178305226082
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 12651,
+    "name": "Blackcrow",
+    "stats": [
+     6.5259635180941284,
+     7.815962702562798,
+     6.927651189613236
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.5259635180941284,
+     7.815962702562798,
+     6.927651189613236
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 280020,
+    "name": "Deep Jungle Rifle",
+    "stats": [
+     7.009008242601342,
+     7.568106144237282,
+     7.166677673246364
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.009008242601342,
+     7.568106144237282,
+     7.166677673246364
+    ],
+    "rank": 4,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 2100,
+    "name": "Precisely Calibrated Boomstick",
+    "stats": [
+     7.178894393034251,
+     7.005756988278886,
+     7.184652233031273
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.178894393034251,
+     7.005756988278886,
+     7.184652233031273
+    ],
+    "rank": 5,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 12653,
+    "name": "Riphook",
+    "stats": [
+     6.421655358682069,
+     6.164422136760958,
+     6.3374764324509165
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.421655358682069,
+     6.164422136760958,
+     6.3374764324509165
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 19107,
+    "name": "Bloodseeker",
+    "stats": [
+     6.38020381199598,
+     6.186533220758456,
+     6.371890120642183
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.38020381199598,
+     6.186533220758456,
+     6.371890120642183
+    ],
+    "rank": 7,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 20722,
+    "name": "Crystal Slugthrower",
+    "stats": [
+     5.992495621632088,
+     5.74684945296327,
+     5.911568766392547
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.992495621632088,
+     5.74684945296327,
+     5.911568766392547
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 18680,
+    "name": "Ancient Bone Bow",
+    "stats": [
+     5.915704693323515,
+     5.777944293066676,
+     5.958085147473011
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.915704693323515,
+     5.777944293066676,
+     5.958085147473011
+    ],
+    "rank": 9,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 21135,
+    "name": "Assassin's Throwing Axe",
+    "stats": [
+     5.915704693323515,
+     5.777944293066676,
+     5.958085147473011
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.915704693323515,
+     5.777944293066676,
+     5.958085147473011
+    ],
+    "rank": 10,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 287026,
+    "name": "Escape Plan",
+    "stats": [
+     5.915704693323515,
+     5.777944293066676,
+     5.958085147473011
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.915704693323515,
+     5.777944293066676,
+     5.958085147473011
+    ],
+    "rank": 11,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 280083,
+    "name": "Truesight Rifle",
+    "stats": [
+     5.904129559633883,
+     5.713320725602839,
+     5.847906942422313
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.904129559633883,
+     5.713320725602839,
+     5.847906942422313
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 13023,
+    "name": "Eaglehorn Long Bow",
+    "stats": [
+     5.532540471306129,
+     5.39550595869574,
+     5.566667598230815
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.532540471306129,
+     5.39550595869574,
+     5.566667598230815
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 13139,
+    "name": "Guttbuster",
+    "stats": [
+     5.283204859190665,
+     5.143263646442001,
+     5.300795855937858
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.283204859190665,
+     5.143263646442001,
+     5.300795855937858
+    ],
+    "rank": 14,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 15289,
+    "suffix": 1555,
+    "name": "Archstrike Bow of Power",
+    "stats": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "rank": 15,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 15296,
+    "suffix": 1555,
+    "name": "Hawkeye Bow of Power",
+    "stats": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "rank": 16,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 11629,
+    "name": "Houndmaster's Rifle",
+    "stats": [
+     5.116095112005723,
+     4.93821506361507,
+     5.081737639738594
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.116095112005723,
+     4.93821506361507,
+     5.081737639738594
+    ],
+    "rank": 17,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 13040,
+    "name": "Heartseeking Crossbow",
+    "stats": [
+     4.994749135549446,
+     4.870238295689678,
+     5.025023493915087
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     4.994749135549446,
+     4.870238295689678,
+     5.025023493915087
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 15288,
+    "suffix": 1554,
+    "name": "Blasthorn Bow of Power",
+    "stats": [
+     4.670294806314232,
+     4.483216099462515,
+     4.609073769055212
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     4.670294806314232,
+     4.483216099462515,
+     4.609073769055212
+    ],
+    "rank": 19,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "ranged",
+    "id": 15324,
+    "suffix": 1554,
+    "name": "Burnside Rifle of Power",
+    "stats": [
+     4.670294806314232,
+     4.483216099462515,
+     4.609073769055212
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     4.670294806314232,
+     4.483216099462515,
+     4.609073769055212
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   }
+  ],
+  "shoulder": [
+   {
+    "slot": "shoulder",
+    "id": 280876,
+    "name": "Grimstitch Spaulders",
+    "stats": [
+     20.435699939611247,
+     19.856683749926333,
+     20.399820480428076
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.088059157222074,
+    "total": [
+     26.52375909683332,
+     25.944742907148406,
+     26.48787963765015
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Grimstitch Armor: 3 piece bonus not modelled",
+    "picked": true
+   },
+   {
+    "slot": "shoulder",
+    "id": 15058,
+    "name": "Stormshroud Shoulders",
+    "stats": [
+     7.292591426692832,
+     7.086254680378288,
+     7.236966670862946
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 15.60438546271545,
+    "total": [
+     22.896976889408283,
+     22.690640143093738,
+     22.841352133578397
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 226826,
+    "name": "Darkmantle Spaulders",
+    "stats": [
+     16.03082818063468,
+     16.598336046423636,
+     16.368526704722946
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.22164411888869,
+    "total": [
+     22.25247229952337,
+     22.819980165312327,
+     22.590170823611636
+    ],
+    "rank": 3,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "unvalued": "Darkmantle Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
+    "id": 272105,
+    "name": "Darkspear Pauldrons",
+    "stats": [
+     21.812957492123275,
+     21.26848158154195,
+     21.861357487387608
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     21.812957492123275,
+     21.26848158154195,
+     21.861357487387608
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 20194,
+    "name": "Defiler's Leather Shoulders",
+    "stats": [
+     19.0942120388515,
+     18.467872767300605,
+     19.030070053724142
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.8733594770482114,
+    "total": [
+     20.96757151589971,
+     20.341232244348816,
+     20.903429530772353
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 16708,
+    "name": "Shadowcraft Spaulders",
+    "stats": [
+     13.271006950521357,
+     13.263956734127854,
+     13.432562016453925
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     19.78158723485744,
+     19.77453701846394,
+     19.943142300790008
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
+    "id": 273930,
+    "name": "Grimstitch Spaulders",
+    "stats": [
+     18.994502431950657,
+     18.456733644290924,
+     18.95642795922423
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     18.994502431950657,
+     18.456733644290924,
+     18.95642795922423
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 12927,
+    "name": "Truestrike Shoulders",
+    "stats": [
+     15.579659178526393,
+     17.48216366002261,
+     16.127041835710067
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.579659178526393,
+     17.48216366002261,
+     16.127041835710067
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 278421,
+    "name": "Spaulders of Lost Paths",
+    "stats": [
+     15.75718528838202,
+     16.959646041476955,
+     16.24240996093952
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.75718528838202,
+     16.959646041476955,
+     16.24240996093952
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 278660,
+    "name": "Twin Fang Mantle",
+    "stats": [
+     16.185446030721067,
+     16.482553816788652,
+     16.3657546705964
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.185446030721067,
+     16.482553816788652,
+     16.3657546705964
+    ],
+    "rank": 10,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 20175,
+    "name": "Defiler's Lizardhide Shoulders",
+    "stats": [
+     15.8674640243114,
+     15.316266789264237,
+     15.780205427829772
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.41665807487864487,
+    "total": [
+     16.284122099190043,
+     15.732924864142882,
+     16.196863502708418
+    ],
+    "rank": 11,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 12082,
+    "name": "Wyrmhide Spaulders",
+    "stats": [
+     11.690370289442473,
+     13.762678263837909,
+     12.294670121234828
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.690370289442473,
+     13.762678263837909,
+     12.294670121234828
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 22241,
+    "name": "Dark Warder's Pauldrons",
+    "stats": [
+     13.009588791743782,
+     12.63028351832405,
+     13.018870656590181
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.009588791743782,
+     12.63028351832405,
+     13.018870656590181
+    ],
+    "rank": 13,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 14503,
+    "name": "Death's Clutch",
+    "stats": [
+     12.309121392921792,
+     12.90693090198987,
+     12.552630086658585
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.309121392921792,
+     12.90693090198987,
+     12.552630086658585
+    ],
+    "rank": 14,
+    "needN": 13,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 13358,
+    "name": "Wyrmtongue Shoulders",
+    "stats": [
+     12.755768506751958,
+     12.438229570727227,
+     12.833380786945579
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.755768506751958,
+     12.438229570727227,
+     12.833380786945579
+    ],
+    "rank": 15,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 10263,
+    "suffix": 1567,
+    "name": "Adventurer's Shoulders of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 16,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 15441,
+    "suffix": 1567,
+    "name": "Supreme Shoulders of Power",
+    "stats": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.25952386657486,
+     11.768442261089103,
+     12.098818643769931
+    ],
+    "rank": 17,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 13116,
+    "name": "Spaulders of the Unseen",
+    "stats": [
+     12.102006835690801,
+     11.80583991124482,
+     12.179066766324704
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.102006835690801,
+     11.80583991124482,
+     12.179066766324704
+    ],
+    "rank": 18,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 276741,
+    "name": "Defias Enforcer's Shoulderpads",
+    "stats": [
+     12.089909073440094,
+     11.638706839360015,
+     11.947258902656774
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.089909073440094,
+     11.638706839360015,
+     11.947258902656774
+    ],
+    "rank": 19,
+    "needN": 18,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "shoulder",
+    "id": 10153,
+    "suffix": 1566,
+    "name": "Mighty Spaulders of Power",
+    "stats": [
+     11.67573701578558,
+     11.208040248656289,
+     11.52268442263803
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.67573701578558,
+     11.208040248656289,
+     11.52268442263803
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "shoulder",
+    "id": 280993,
+    "name": "Grovekeeper Mantle",
+    "stats": [
+     10.844586513905034,
+     10.460874769662233,
+     10.786692495073384
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.844586513905034,
+     10.460874769662233,
+     10.786692495073384
+    ],
+    "rank": 25,
+    "needN": 25,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "shoulder",
+    "id": 280987,
+    "name": "Grovekeeper Spaulders",
+    "stats": [
+     10.345297512219533,
+     9.976289203368351,
+     10.291823702538895
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.345297512219533,
+     9.976289203368351,
+     10.291823702538895
+    ],
+    "rank": 30,
+    "needN": 30,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "shoulder",
+    "id": 16718,
+    "name": "Wildheart Spaulders",
+    "stats": [
+     0.7679162703677207,
+     0.7037709936429656,
+     0.7428172585055722
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     8.608149941667296,
+     8.54400466494254,
+     8.583050929805147
+    ],
+    "rank": 39,
+    "needN": 38,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
+    "id": 280999,
+    "name": "Grovekeeper Shoulderpads",
+    "stats": [
+     2.781272689026912,
+     2.527043404248874,
+     2.6838509528820973
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     2.781272689026912,
+     2.527043404248874,
+     2.6838509528820973
+    ],
+    "rank": 71,
+    "needN": 71,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "shoulder",
+    "id": 16701,
+    "name": "Dreadmist Mantle",
+    "stats": [
+     1.2012031708014432,
+     1.100824799701977,
+     1.16191902925613
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.5612713733229042,
+     1.460893002223438,
+     1.521987231777591
+    ],
+    "rank": 76,
+    "needN": 76,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
+    "id": 16689,
+    "name": "Magister's Mantle",
+    "stats": [
+     0.7119466871281475,
+     0.6512782834828976,
+     0.687976986427584
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.0720148896496084,
+     1.0113464860043586,
+     1.048045188949045
+    ],
+    "rank": 91,
+    "needN": 91,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
+    "id": 16695,
+    "name": "Devout Mantle",
+    "stats": [
+     0.39463012199889813,
+     0.3613464739002302,
+     0.381545131982175
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     0.7546983245203591,
+     0.7214146764216912,
+     0.741613334503636
+    ],
+    "rank": 100,
+    "needN": 99,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
+    "id": 20406,
+    "name": "Twilight Cultist Mantle",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 120,
+    "needN": 120,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   }
+  ],
+  "trinket": [
+   {
+    "slot": "trinket1",
+    "id": 22321,
+    "name": "Heart of Wyrmthalak",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 17.015269533058586,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.015269533058586,
+     17.015269533058586,
+     17.015269533058586
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "trinket1",
+    "id": 13965,
+    "name": "Blackhand's Breadth",
+    "stats": [
+     6.828710085474938,
+     6.657766694472912,
+     6.78628700564235
+    ],
+    "effects": 9.350991888558156,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     16.179701974033094,
+     16.008758583031067,
+     16.137278894200506
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "trinket1",
+    "id": 10455,
+    "name": "Chained Essence of Eranikus",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 15.910239889942432,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.910239889942432,
+     15.910239889942432,
+     15.910239889942432
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "current"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 19289,
+    "name": "Darkmoon Card: Maelstrom",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 15.367602318435843,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     15.367602318435843,
+     15.367602318435843,
+     15.367602318435843
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 11815,
+    "name": "Hand of Justice",
+    "stats": [
+     3.5027211047356746,
+     3.3624120745968864,
+     3.456805326791409
+    ],
+    "effects": 6.61604466520896,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     10.118765769944634,
+     9.978456739805846,
+     10.07284999200037
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 280065,
+    "name": "Behemoth Bones",
+    "stats": [
+     9.924376463417744,
+     9.526834211357844,
+     9.794281759242326
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.924376463417744,
+     9.526834211357844,
+     9.794281759242326
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 19120,
+    "name": "Rune of the Guard Captain",
+    "stats": [
+     7.907410908388126,
+     8.776271642008844,
+     8.157276451996905
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.907410908388126,
+     8.776271642008844,
+     8.157276451996905
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 18537,
+    "name": "Counterattack Lodestone",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 8,
+    "needN": 7,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 278939,
+    "name": "The Hanging Thread",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 9,
+    "needN": 8,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 278304,
+    "name": "Prism of Duality",
+    "stats": [
+     6.550119347765439,
+     8.320212951392818,
+     7.070291835554735
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.550119347765439,
+     8.320212951392818,
+     7.070291835554735
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 14022,
+    "name": "Barov Peasant Caller",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 8.027027502426222,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.027027502426222,
+     8.027027502426222,
+     8.027027502426222
+    ],
+    "rank": 11,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 272437,
+    "name": "Adaptive Combat Assistant",
+    "stats": [
+     6.778627116641418,
+     5.783645012020293,
+     7.086188164098167
+    ],
+    "effects": 0.5613451058954979,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.3399722225369155,
+     6.344990117915791,
+     7.647533269993665
+    ],
+    "rank": 12,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 13213,
+    "name": "Smolderweb's Eye",
+    "stats": [
+     5.458432789804533,
+     6.933510792827349,
+     5.8919098629622795
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.458432789804533,
+     6.933510792827349,
+     5.8919098629622795
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 18465,
+    "name": "Royal Seal of Eldre'Thalas",
+    "stats": [
+     5.458432789804533,
+     6.933510792827349,
+     5.8919098629622795
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.458432789804533,
+     6.933510792827349,
+     5.8919098629622795
+    ],
+    "rank": 14,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 280071,
+    "name": "Flamebreak Talisman",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 6.529803221025759,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.529803221025759,
+     6.529803221025759,
+     6.529803221025759
+    ],
+    "rank": 15,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 280032,
+    "name": "Bolt's Charged Eyeball",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 6.519408305146385,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     6.519408305146385,
+     6.519408305146385,
+     6.519408305146385
+    ],
+    "rank": 16,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 274760,
+    "name": "Everlook Delivery Bot",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.489210877210439,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.489210877210439,
+     5.489210877210439,
+     5.489210877210439
+    ],
+    "rank": 17,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 276337,
+    "name": "Thaelemaches' Talisman",
+    "stats": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.254081657103511,
+     5.04361811189533,
+     5.185207990187114
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 274759,
+    "name": "Everlook Pathcarver",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.244218208511711,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.244218208511711,
+     5.244218208511711,
+     5.244218208511711
+    ],
+    "rank": 19,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 286556,
+    "name": "Winds of Tanaris",
+    "stats": [
+     4.670294806314232,
+     4.483216099462515,
+     4.609073769055212
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     4.670294806314232,
+     4.483216099462515,
+     4.609073769055212
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 13382,
+    "name": "Cannonball Runner",
+    "stats": [
+     2.7292163949022665,
+     3.4667553964136744,
+     2.9459549314811397
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     2.7292163949022665,
+     3.4667553964136744,
+     2.9459549314811397
+    ],
+    "rank": 25,
+    "needN": 24,
+    "reasons": [
+     "guide"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 20072,
+    "name": "Defiler's Talisman",
+    "stats": [
+     0.4638813412178933,
+     0.4284879859053763,
+     0.45067966522059577
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.4638813412178933,
+     0.4284879859053763,
+     0.45067966522059577
+    ],
+    "rank": 32,
+    "needN": 32,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 21115,
+    "name": "Defiler's Talisman",
+    "stats": [
+     0.38656778434824446,
+     0.3570733215878136,
+     0.37556638768382977
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.38656778434824446,
+     0.3570733215878136,
+     0.37556638768382977
+    ],
+    "rank": 33,
+    "needN": 34,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 833,
+    "name": "Lifestone",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 43,
+    "needN": 80,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 1713,
+    "name": "Ankh of Life",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 44,
+    "needN": 44,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 1973,
+    "name": "Orb of Deception",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 45,
+    "needN": 91,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 2820,
+    "name": "Nifty Stopwatch",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 46,
+    "needN": 88,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 7734,
+    "name": "Six Demon Bag",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 48,
+    "needN": 105,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 13164,
+    "name": "Heart of the Scale",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 55,
+    "needN": 74,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 13379,
+    "name": "Piccolo of the Flaming Fire",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 57,
+    "needN": 93,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 13515,
+    "name": "Ramstein's Lightning Bolts",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 59,
+    "needN": 96,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 15867,
+    "name": "Prismcharm",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 63,
+    "needN": 94,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 15873,
+    "name": "Ragged John's Neverending Cup",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 64,
+    "needN": 95,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 16022,
+    "name": "Arcanite Dragonling",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 65,
+    "needN": 45,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17690,
+    "name": "Frostwolf Insignia Rank 1",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 67,
+    "needN": 64,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17744,
+    "name": "Heart of Noxxion",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 68,
+    "needN": 72,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17759,
+    "name": "Mark of Resolution",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 69,
+    "needN": 83,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17905,
+    "name": "Frostwolf Insignia Rank 2",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 71,
+    "needN": 65,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17906,
+    "name": "Frostwolf Insignia Rank 3",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 72,
+    "needN": 66,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17907,
+    "name": "Frostwolf Insignia Rank 4",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 73,
+    "needN": 67,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17908,
+    "name": "Frostwolf Insignia Rank 5",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 74,
+    "needN": 68,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 17909,
+    "name": "Frostwolf Insignia Rank 6",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 75,
+    "needN": 69,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 18634,
+    "name": "Gyrofreeze Ice Reflector",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 78,
+    "needN": 71,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 18637,
+    "name": "Major Recombobulator",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 79,
+    "needN": 82,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 18638,
+    "name": "Hyper-Radiant Flame Reflector",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 80,
+    "needN": 78,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 18639,
+    "name": "Ultra-Flash Shadow Reflector",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 81,
+    "needN": 112,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 18984,
+    "name": "Dimensional Ripper - Everlook",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 82,
+    "needN": 56,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 18986,
+    "name": "Ultrasafe Transporter: Gadgetzan",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 83,
+    "needN": 113,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 19024,
+    "name": "Arena Grand Master",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 84,
+    "needN": 46,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 19141,
+    "name": "Luffa",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 85,
+    "needN": 81,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 19979,
+    "name": "Hook of the Master Angler",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 89,
+    "needN": 75,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 20084,
+    "name": "Hunting Net",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 90,
+    "needN": 76,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 20525,
+    "name": "Earthen Sigil",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 91,
+    "needN": 60,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 21326,
+    "name": "Defender of the Timbermaw",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 92,
+    "needN": 53,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 268873,
+    "name": "Defender of the Barkskin",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 100,
+    "needN": 52,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "set not in the sim"
+   }
+  ],
+  "waist": [
+   {
+    "slot": "waist",
+    "id": 272395,
+    "name": "Assassin's Waistguard",
+    "stats": [
+     22.635708193282483,
+     25.290423162528583,
+     23.57146894300707
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     22.635708193282483,
+     25.290423162528583,
+     23.57146894300707
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "waist",
+    "id": 278308,
+    "name": "Moonsplitter Cord",
+    "stats": [
+     21.323006589828676,
+     20.69328990415499,
+     21.313741165309093
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     21.323006589828676,
+     20.69328990415499,
+     21.313741165309093
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 226832,
+    "name": "Darkmantle Belt",
+    "stats": [
+     12.914571404640329,
+     12.530820063812236,
+     12.921662815396466
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.22164411888869,
+    "total": [
+     19.136215523529017,
+     18.752464182700926,
+     19.143306934285157
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Darkmantle Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "waist",
+    "id": 20190,
+    "name": "Defiler's Leather Girdle",
+    "stats": [
+     17.023683997936452,
+     16.434552230942224,
+     16.843465236263356
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 1.8733594770482114,
+    "total": [
+     18.897043474984663,
+     18.307911707990435,
+     18.716824713311567
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 227805,
+    "name": "Ferocity of the Timbermaw",
+    "stats": [
+     17.99127321429943,
+     17.407309894609163,
+     17.932199041187104
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.99127321429943,
+     17.407309894609163,
+     17.932199041187104
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 278616,
+    "name": "Winterhide Cinch",
+    "stats": [
+     17.65604452996827,
+     16.452359725457754,
+     17.880624048198296
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     17.65604452996827,
+     16.452359725457754,
+     17.880624048198296
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 16713,
+    "name": "Shadowcraft Belt",
+    "stats": [
+     10.858269004353406,
+     10.534187630853204,
+     10.861512912340121
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     17.36884928868949,
+     17.044767915189286,
+     17.372093196676204
+    ],
+    "rank": 7,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "waist",
+    "id": 19044,
+    "name": "Might of the Timbermaw",
+    "stats": [
+     14.74310891846738,
+     14.262969668268461,
+     14.694528359219866
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.74310891846738,
+     14.262969668268461,
+     14.694528359219866
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 14636,
+    "name": "Cadaverous Belt",
+    "stats": [
+     12.139618357003474,
+     11.636528234561665,
+     11.973364087858625
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.2050464968965118,
+    "total": [
+     14.344664853899985,
+     13.841574731458177,
+     14.178410584755138
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 20193,
+    "name": "Defiler's Leather Girdle",
+    "stats": [
+     12.898519263976675,
+     12.476030811753745,
+     12.772969049571664
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.898519263976675,
+     12.476030811753745,
+     12.772969049571664
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 22325,
+    "name": "Belt of the Trickster",
+    "stats": [
+     12.17932039256045,
+     11.877254575562384,
+     12.254180043861469
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.17932039256045,
+     11.877254575562384,
+     12.254180043861469
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 252474,
+    "name": "Skulker's Leather Waistguard",
+    "stats": [
+     11.839143177490605,
+     11.475309973246713,
+     11.829155933752153
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.839143177490605,
+     11.475309973246713,
+     11.829155933752153
+    ],
+    "rank": 12,
+    "needN": 12,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 10259,
+    "suffix": 706,
+    "name": "Adventurer's Belt of the Tiger",
+    "stats": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "rank": 13,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 13252,
+    "name": "Cloudrunner Girdle",
+    "stats": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "rank": 14,
+    "needN": 14,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 15434,
+    "suffix": 706,
+    "name": "Supreme Sash of the Tiger",
+    "stats": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.77953345085476,
+     11.431944099123402,
+     11.776137219872334
+    ],
+    "rank": 15,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 11686,
+    "name": "Girdle of Beastial Fury",
+    "stats": [
+     11.759035007886629,
+     11.272763087796056,
+     11.597961095094437
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.759035007886629,
+     11.272763087796056,
+     11.597961095094437
+    ],
+    "rank": 16,
+    "needN": 16,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 260196,
+    "name": "Belt of Shadows",
+    "stats": [
+     11.45257539314236,
+     11.118236651658899,
+     11.453589546068324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.45257539314236,
+     11.118236651658899,
+     11.453589546068324
+    ],
+    "rank": 17,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 252473,
+    "name": "Prowler's Leather Waistguard",
+    "stats": [
+     11.417476621402038,
+     11.052189542163598,
+     11.390963072728717
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.417476621402038,
+     11.052189542163598,
+     11.390963072728717
+    ],
+    "rank": 18,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 278497,
+    "name": "Cord of Ancient Burden",
+    "stats": [
+     11.360652679642481,
+     11.00335771347076,
+     11.358967889341955
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.360652679642481,
+     11.00335771347076,
+     11.358967889341955
+    ],
+    "rank": 19,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 10145,
+    "suffix": 705,
+    "name": "Mighty Girdle of the Tiger",
+    "stats": [
+     11.241742115098077,
+     10.90667643611734,
+     11.234493115556607
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     11.241742115098077,
+     10.90667643611734,
+     11.234493115556607
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 278204,
+    "name": "Wildkeeper's Cord",
+    "stats": [
+     8.88347119653364,
+     11.042998168099087,
+     9.513884292274312
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.88347119653364,
+     11.042998168099087,
+     9.513884292274312
+    ],
+    "rank": 23,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 16716,
+    "name": "Wildheart Belt",
+    "stats": [
+     0.5879140141730204,
+     0.539883134694137,
+     0.5693283258240899
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     8.428147685472595,
+     8.380116805993712,
+     8.409561997123664
+    ],
+    "rank": 33,
+    "needN": 33,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "waist",
+    "id": 20171,
+    "name": "Defiler's Lizardhide Girdle",
+    "stats": [
+     7.09930753451871,
+     6.907718019584381,
+     7.049183477021031
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.41665807487864487,
+    "total": [
+     7.515965609397354,
+     7.324376094463026,
+     7.4658415518996755
+    ],
+    "rank": 46,
+    "needN": 41,
+    "reasons": [
+     "set partner"
+    ]
+   },
+   {
+    "slot": "waist",
+    "id": 16702,
+    "name": "Dreadmist Belt",
+    "stats": [
+     1.1911252939645691,
+     1.0869201146904004,
+     1.1506991284098205
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.55119349648603,
+     1.4469883172118614,
+     1.5107673309312815
+    ],
+    "rank": 71,
+    "needN": 71,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "waist",
+    "id": 16685,
+    "name": "Magister's Belt",
+    "stats": [
+     0.9164966760954713,
+     0.8348322134227226,
+     0.8848132848819672
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.2765648786169321,
+     1.1949004159441836,
+     1.2448814874034282
+    ],
+    "rank": 78,
+    "needN": 78,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "waist",
+    "id": 16696,
+    "name": "Devout Belt",
+    "stats": [
+     0.39463012199889813,
+     0.3613464739002302,
+     0.381545131982175
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     0.7546983245203591,
+     0.7214146764216912,
+     0.741613334503636
+    ],
+    "rank": 95,
+    "needN": 94,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   }
+  ],
+  "wrist": [
+   {
+    "slot": "wrist",
+    "id": 16710,
+    "name": "Shadowcraft Bracers",
+    "stats": [
+     8.337467485394018,
+     8.12896627020239,
+     8.387558036114605
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.510580284336084,
+    "total": [
+     14.848047769730101,
+     14.639546554538473,
+     14.898138320450688
+    ],
+    "rank": 1,
+    "needN": 1,
+    "reasons": [
+     "top",
+     "guide"
+    ],
+    "unvalued": "Shadowcraft Armor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "wrist",
+    "id": 226830,
+    "name": "Darkmantle Bracers",
+    "stats": [
+     8.453437820698491,
+     8.236088266678735,
+     8.500227952419753
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 6.22164411888869,
+    "total": [
+     14.675081939587182,
+     14.457732385567425,
+     14.721872071308443
+    ],
+    "rank": 2,
+    "needN": 2,
+    "reasons": [
+     "top",
+     "current"
+    ],
+    "unvalued": "Darkmantle Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "wrist",
+    "id": 19587,
+    "name": "Forest Stalker's Bracers",
+    "stats": [
+     14.123828241691973,
+     13.716526176494954,
+     14.139715503990018
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     14.123828241691973,
+     13.716526176494954,
+     14.139715503990018
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "wrist",
+    "id": 278435,
+    "name": "Bands of the Abyss",
+    "stats": [
+     13.77749429807388,
+     13.351694025623656,
+     13.763615742095844
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     13.77749429807388,
+     13.351694025623656,
+     13.763615742095844
+    ],
+    "rank": 4,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 18375,
+    "name": "Bracers of the Eclipse",
+    "stats": [
+     12.7312665729516,
+     12.29886676868342,
+     12.668061445655548
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.7312665729516,
+     12.29886676868342,
+     12.668061445655548
+    ],
+    "rank": 5,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 19589,
+    "name": "Forest Stalker's Bracers",
+    "stats": [
+     12.355672676318983,
+     12.002868623395043,
+     12.37377530898216
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.355672676318983,
+     12.002868623395043,
+     12.37377530898216
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 278300,
+    "name": "Astral Bindings",
+    "stats": [
+     12.079839978789881,
+     10.978825294839176,
+     12.235152025230228
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     12.079839978789881,
+     10.978825294839176,
+     12.235152025230228
+    ],
+    "rank": 7,
+    "needN": 7,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 16714,
+    "name": "Wildheart Bracers",
+    "stats": [
+     1.8147925447566993,
+     1.732425096271345,
+     1.7862273017015353
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 7.840233671299575,
+    "total": [
+     9.655026216056275,
+     9.57265876757092,
+     9.62646097300111
+    ],
+    "rank": 8,
+    "needN": 8,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "wrist",
+    "id": 13120,
+    "name": "Deepfury Bracers",
+    "stats": [
+     9.529329380939144,
+     9.27667406358406,
+     9.565078815025498
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     9.529329380939144,
+     9.27667406358406,
+     9.565078815025498
+    ],
+    "rank": 9,
+    "needN": 9,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 279047,
+    "name": "Black Court Bindings",
+    "stats": [
+     7.825025392294481,
+     9.093350562852276,
+     8.175854510142415
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.825025392294481,
+     9.093350562852276,
+     8.175854510142415
+    ],
+    "rank": 10,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 12966,
+    "name": "Blackmist Armguards",
+    "stats": [
+     7.59576119801925,
+     8.966243348214023,
+     7.992884535971311
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     7.59576119801925,
+     8.966243348214023,
+     7.992884535971311
+    ],
+    "rank": 11,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 10147,
+    "suffix": 1561,
+    "name": "Mighty Armsplints of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 12,
+    "needN": 13,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 10223,
+    "suffix": 1561,
+    "name": "Nightshade Armguards of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 13,
+    "needN": 14,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 10256,
+    "suffix": 1561,
+    "name": "Adventurer's Bracers of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 14,
+    "needN": 10,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 10800,
+    "suffix": 1561,
+    "name": "Darkwater Bracers of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 15,
+    "needN": 12,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 11764,
+    "suffix": 1561,
+    "name": "Cinderhide Armsplints of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 16,
+    "needN": 11,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 15436,
+    "suffix": 1561,
+    "name": "Supreme Bracers of Power",
+    "stats": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.756802761839186,
+     8.406030186492217,
+     8.642013316978522
+    ],
+    "rank": 17,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 22204,
+    "name": "Wristguards of Renown",
+    "stats": [
+     8.707103661326673,
+     8.433116978828957,
+     8.694936495077208
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.707103661326673,
+     8.433116978828957,
+     8.694936495077208
+    ],
+    "rank": 18,
+    "needN": 10,
+    "reasons": [
+     "top",
+     "guide"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 270124,
+    "name": "Warpwood Bracers",
+    "stats": [
+     8.647493934690829,
+     8.389751104705647,
+     8.641917781197389
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.647493934690829,
+     8.389751104705647,
+     8.641917781197389
+    ],
+    "rank": 19,
+    "needN": 17,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 15188,
+    "suffix": 1560,
+    "name": "Grand Armguards of Power",
+    "stats": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "rank": 20,
+    "needN": 18,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 15425,
+    "suffix": 1560,
+    "name": "Peerless Bracers of Power",
+    "stats": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.173015911049907,
+     7.845628174059401,
+     8.06587909584662
+    ],
+    "rank": 21,
+    "needN": 19,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "wrist",
+    "id": 16683,
+    "name": "Magister's Bindings",
+    "stats": [
+     0.7610421526733944,
+     0.6906104254648904,
+     0.7346717179733855
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.1211103551948554,
+     1.0506786279863514,
+     1.0947399204948465
+    ],
+    "rank": 48,
+    "needN": 48,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "wrist",
+    "id": 16703,
+    "name": "Dreadmist Bracers",
+    "stats": [
+     0.686571544672745,
+     0.6302197531691945,
+     0.6647146088196336
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     1.046639747194206,
+     0.9902879556906555,
+     1.0247828113410946
+    ],
+    "rank": 49,
+    "needN": 49,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
+   },
+   {
+    "slot": "wrist",
+    "id": 16697,
+    "name": "Devout Bracers",
+    "stats": [
+     0.5106004573033714,
+     0.46846847037657424,
+     0.4942150482873239
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.360068202521461,
+    "total": [
+     0.8706686598248324,
+     0.8285366728980352,
+     0.8542832508087849
+    ],
+    "rank": 57,
+    "needN": 57,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+   }
+  ]
+ }
+}
