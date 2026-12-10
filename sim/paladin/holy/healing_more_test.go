@@ -617,7 +617,12 @@ func TestJusticeArmor(t *testing.T) {
 		if pieces == 1 {
 			base = g
 		}
+		// The pieces' own stats, revealed with Phase 1 (2026-12-10), past the first one.
 		want := got{base.spirit, base.healing}
+		for _, p := range justiceArmor[1:pieces] {
+			want.spirit += core.ItemsByID[p.id].Stats[stats.Spirit]
+			want.healing += core.ItemsByID[p.id].Stats[stats.HealingPower]
+		}
 		if pieces >= 2 {
 			want.spirit += 10
 		}

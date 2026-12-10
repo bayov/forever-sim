@@ -93,8 +93,24 @@ func TestJusticeSets(t *testing.T) {
 	_, armor := retSimGear(t, shock, withWeapon(justiceArmorPieces), 1, proto.MobType_MobTypeUnknown)
 	_, plate := retSimGear(t, shock, withWeapon(justiceBattleplatePieces), 1, proto.MobType_MobTypeUnknown)
 
+	// The pieces' own stats, revealed with Phase 1 (2026-12-10), come off so only the bonuses count.
+	own := func(pieces map[proto.ItemSlot]int32, stat stats.Stat) float64 {
+		var sum float64
+		for _, id := range pieces {
+			sum += core.ItemsByID[id].Stats[stat]
+		}
+		return sum
+	}
 	diff := func(ret *RetributionPaladin, stat stats.Stat) float64 {
-		return ret.GetStat(stat) - base.GetStat(stat)
+		pieces := justiceArmorPieces
+		if ret == plate {
+			pieces = justiceBattleplatePieces
+		}
+		d := ret.GetStat(stat) - base.GetStat(stat)
+		if stat == stats.Spirit {
+			return d - 1.1*own(pieces, stat) // The Human Spirit, 10%
+		}
+		return d - own(pieces, stat)
 	}
 	if got := diff(armor, stats.Spirit); got < 9.9 || got > 11.1 { // Divine Intellect and Human Spirit raise it a little
 		t.Errorf("Justice Armor Spirit +%.2f, want 10", got)
