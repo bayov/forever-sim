@@ -1,12 +1,12 @@
 # Shortlist: destruction
 
-Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `eea259e467e5c7e30d91`, in 27s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `66c37a211b86130137f1`, in 1m54s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Current set: spell hit 15.6% (below 16% spell hit).
 
-Final set: spell hit 15.6% (below 16% spell hit).
+Final set: spell hit 16.6% (above 16% spell hit).
 
 Weights per point (the six largest):
 
@@ -18,7 +18,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Demonheart Skullcap (280887) | 35.0 |  |  | 3.5 | 38.5 | 39.0 | 29.4 | top, current: Demonheart Raiment: 3 piece bonus not modelled |  |
+| 1 | Demonheart Skullcap (280887) | 35.0 |  |  | 5.6 | 40.6 | 41.1 | 31.5 | top, current: Demonheart Raiment: 3 piece bonus not modelled | yes |
 | 2 | Spellweaver's Turban (22267) | 34.9 |  |  |  | 34.9 | 35.7 | 27.7 | top, guide |  |
 | 3 | Shawl of the Seventh Vision (279484) | 33.5 |  |  |  | 33.5 | 34.2 | 26.2 | top |  |
 | 4 | Deathmist Mask (226909) | 28.9 |  |  | 3.6 | 32.5 | 32.8 | 23.5 | top, guide |  |
@@ -59,7 +59,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Orb of the Darkmoon (19426) | 18.2 |  |  |  | 18.2 | 17.5 | 18.4 | top, guide |  |
-| 2 | Nacreous Shell Necklace (22403) | 17.0 |  |  |  | 17.0 | 18.3 | 9.0 | top, current |  |
+| 2 | Nacreous Shell Necklace (22403) | 17.0 |  |  |  | 17.0 | 18.3 | 9.0 | top, current | yes |
 | 3 | Onyxia Tooth Pendant (18404) | 16.6 |  |  |  | 16.6 | 18.0 | 9.3 | top |  |
 | 4 | Shockseed Amulet (278546) | 15.9 |  |  |  | 15.9 | 14.8 | 15.4 | top |  |
 | 5 | Dark Advisor's Pendant (18691) | 15.6 |  |  |  | 15.6 | 14.9 | 15.3 | top, guide |  |
@@ -90,7 +90,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Demonheart Spaulders (280882) | 31.5 |  |  | 3.5 | 35.0 | 35.5 | 26.9 | top, current: Demonheart Raiment: 3 piece bonus not modelled | yes |
+| 1 | Demonheart Spaulders (280882) | 31.5 |  |  | 5.6 | 37.1 | 37.6 | 29.0 | top, current: Demonheart Raiment: 3 piece bonus not modelled | yes |
 | 2 | Rugged Mantle of the Timbermaw (227808) | 34.9 |  |  |  | 34.9 | 33.2 | 34.4 | top |  |
 | 3 | Demonheart Spaulders (273942) | 29.4 |  |  |  | 29.4 | 29.8 | 22.2 | top |  |
 | 4 | Dreamless Sky Epaulets (278441) | 28.7 |  |  |  | 28.7 | 29.2 | 20.1 | top, guide |  |
@@ -131,7 +131,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Astral Veil (278539) | 25.5 |  |  |  | 25.5 | 26.7 | 16.7 | top, current |  |
+| 1 | Astral Veil (278539) | 25.5 |  |  |  | 25.5 | 26.7 | 16.7 | top, current | yes |
 | 2 | Arcanoweave Cloak (272411) | 22.6 |  |  |  | 22.6 | 23.7 | 14.7 | top, guide |  |
 | 3 | Sapphiron Drape (17078) | 20.5 |  |  |  | 20.5 | 19.4 | 20.0 | top |  |
 | 4 | Fel Cape (279269) | 19.0 |  |  |  | 19.0 | 18.4 | 19.4 | top, guide |  |
@@ -163,49 +163,49 @@ Weights per point (the six largest):
 | 82 | Mageflame Cloak (13007) | 2.7 |  |  |  | 2.7 | 2.7 | 2.8 | guide |  |
 | 137 | Horseman's Unyielding Shroud (284100) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## chest (33 of 835 options)
+## chest (33 of 836 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Robe of the Void (14153) | 39.1 |  |  |  | 39.1 | 37.8 | 39.1 | top, current: unmodelled use |  |
-| 2 | Robes of Dark Summons (280057) | 30.1 |  |  |  | 30.1 | 33.1 | 16.9 | top, guide |  |
-| 3 | Alanna's Embrace (13314) | 30.5 |  |  |  | 30.5 | 28.8 | 29.5 | top, guide |  |
-| 4 | Robe of Winter Night (14136) | 30.1 |  |  |  | 30.1 | 28.7 | 29.7 | top, guide |  |
-| 5 | Robe of Withered Boughs (278236) | 28.8 |  |  |  | 28.8 | 27.4 | 28.0 | top |  |
-| 6 | Vest of Unshackled Beasts (278541) | 28.0 |  |  |  | 28.0 | 26.1 | 26.6 | top |  |
-| 7 | High Councillor's Tunic of Shadow Wrath (10135, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
-| 8 | High Councillor's Robe of Shadow Wrath (10143, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
-| 9 | Master's Vest of Shadow Wrath (10246, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top, guide |  |
-| 10 | Master's Robe of Shadow Wrath (10254, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
-| 11 | Eternal Chestguard of Shadow Wrath (14328, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
-| 12 | Eternal Wraps of Shadow Wrath (14336, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
-| 13 | Elegant Robes of Shadow Wrath (10215, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 14 | Elegant Tunic of Shadow Wrath (10218, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 15 | Celestial Tunic of Shadow Wrath (14308, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 16 | Celestial Silk Robes of Shadow Wrath (14317, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 17 | Resplendent Tunic of Shadow Wrath (14318, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 18 | Resplendent Robes of Shadow Wrath (14326, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 19 | Robe of Everlasting Night (18385) | 25.8 |  |  |  | 25.8 | 24.4 | 25.1 | top, guide |  |
-| 20 | Deathmist Robe (226906) | 21.7 |  |  | 3.6 | 25.3 | 23.3 | 23.7 | top |  |
-| 25 | Bonecaster's Shroud of Shadow Wrath (14303, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
-| 26 | Bonecaster's Vest of Shadow Wrath (14306, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
-| 29 | Felcloth Robe (14106) | 23.8 |  |  |  | 23.8 | 23.2 | 24.3 | guide |  |
-| 34 | The Postmaster's Tunic (13388) | 21.2 |  |  | 2.8 | 24.0 | 22.2 | 22.6 | guide |  |
-| 35 | Magister's Robes (16688) | 18.6 |  |  | 4.8 | 23.4 | 21.4 | 21.4 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 40 | Robes of the Royal Crown (11924) | 21.4 |  |  |  | 21.4 | 19.9 | 20.6 | guide |  |
-| 41 | Necropile Robe (14626) | 16.7 |  |  | 4.7 | 21.4 | 20.0 | 20.5 | guide |  |
-| 47 | Devout Robe (16690) | 14.2 |  |  | 4.8 | 18.9 | 17.0 | 17.0 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 48 | Luxurious Smoking Jacket (276394) | 18.8 |  |  |  | 18.8 | 17.5 | 17.7 | guide |  |
-| 55 | Dreadmist Robe (16700) | 11.1 |  |  | 4.8 | 15.8 | 14.2 | 14.2 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 70 | Robes of Fiery Devastation (279266) | 10.5 |  |  |  | 10.5 | 9.2 | 8.8 | guide |  |
-| 74 | Ironweave Robe (22301) | 8.3 |  |  |  | 8.3 | 7.3 | 7.2 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
-| 98 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 1 | Demonheart Robes (280883) | 35.6 |  |  | 5.6 | 41.2 | 43.7 | 25.3 | top, guide: Demonheart Raiment: 3 piece bonus not modelled | yes |
+| 2 | Robe of the Void (14153) | 39.1 |  |  |  | 39.1 | 37.8 | 39.1 | top, current: unmodelled use |  |
+| 3 | Robes of Dark Summons (280057) | 30.1 |  |  |  | 30.1 | 33.1 | 16.9 | top, guide |  |
+| 4 | Alanna's Embrace (13314) | 30.5 |  |  |  | 30.5 | 28.8 | 29.5 | top, guide |  |
+| 5 | Robe of Winter Night (14136) | 30.1 |  |  |  | 30.1 | 28.7 | 29.7 | top, guide |  |
+| 6 | Robe of Withered Boughs (278236) | 28.8 |  |  |  | 28.8 | 27.4 | 28.0 | top |  |
+| 7 | Vest of Unshackled Beasts (278541) | 28.0 |  |  |  | 28.0 | 26.1 | 26.6 | top |  |
+| 8 | High Councillor's Tunic of Shadow Wrath (10135, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
+| 9 | High Councillor's Robe of Shadow Wrath (10143, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
+| 10 | Master's Vest of Shadow Wrath (10246, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top, guide |  |
+| 11 | Master's Robe of Shadow Wrath (10254, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
+| 12 | Eternal Chestguard of Shadow Wrath (14328, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
+| 13 | Eternal Wraps of Shadow Wrath (14336, suffix 1865) | 27.1 |  |  |  | 27.1 | 26.5 | 27.7 | top |  |
+| 14 | Elegant Robes of Shadow Wrath (10215, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 15 | Elegant Tunic of Shadow Wrath (10218, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 16 | Celestial Tunic of Shadow Wrath (14308, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 17 | Celestial Silk Robes of Shadow Wrath (14317, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 18 | Resplendent Tunic of Shadow Wrath (14318, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 19 | Resplendent Robes of Shadow Wrath (14326, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 20 | Robe of Everlasting Night (18385) | 25.8 |  |  |  | 25.8 | 24.4 | 25.1 | top, guide |  |
+| 21 | Deathmist Robe (226906) | 21.7 |  |  | 3.6 | 25.3 | 23.3 | 23.7 | set partner |  |
+| 26 | Bonecaster's Shroud of Shadow Wrath (14303, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
+| 30 | Felcloth Robe (14106) | 23.8 |  |  |  | 23.8 | 23.2 | 24.3 | guide |  |
+| 35 | The Postmaster's Tunic (13388) | 21.2 |  |  | 2.8 | 24.0 | 22.2 | 22.6 | guide |  |
+| 36 | Magister's Robes (16688) | 18.6 |  |  | 4.8 | 23.4 | 21.4 | 21.4 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 41 | Robes of the Royal Crown (11924) | 21.4 |  |  |  | 21.4 | 19.9 | 20.6 | guide |  |
+| 42 | Necropile Robe (14626) | 16.7 |  |  | 4.7 | 21.4 | 20.0 | 20.5 | guide |  |
+| 48 | Devout Robe (16690) | 14.2 |  |  | 4.8 | 18.9 | 17.0 | 17.0 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 49 | Luxurious Smoking Jacket (276394) | 18.8 |  |  |  | 18.8 | 17.5 | 17.7 | guide |  |
+| 56 | Dreadmist Robe (16700) | 11.1 |  |  | 4.8 | 15.8 | 14.2 | 14.2 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 71 | Robes of Fiery Devastation (279266) | 10.5 |  |  |  | 10.5 | 9.2 | 8.8 | guide |  |
+| 75 | Ironweave Robe (22301) | 8.3 |  |  |  | 8.3 | 7.3 | 7.2 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
+| 99 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
 ## wrist (35 of 316 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Dryad's Wrist Bindings (19595) | 20.5 |  |  |  | 20.5 | 19.4 | 20.1 | top, current |  |
+| 1 | Dryad's Wrist Bindings (19595) | 20.5 |  |  |  | 20.5 | 19.4 | 20.1 | top, current | yes |
 | 2 | Dryad's Wrist Bindings (19596) | 18.2 |  |  |  | 18.2 | 17.3 | 18.0 | top |  |
 | 3 | Moonwake Bands (278210) | 16.1 |  |  |  | 16.1 | 14.8 | 15.3 | top |  |
 | 4 | High Councillor's Bracers of Magic (10136, suffix 990410) | 14.3 |  |  |  | 14.3 | 13.9 | 14.5 | top, guide |  |
@@ -241,45 +241,44 @@ Weights per point (the six largest):
 | 40 | Magiskull Cuffs (13107) | 5.1 |  |  |  | 5.1 | 4.2 | 3.8 | guide |  |
 | 41 | Netherflame Cuffs (254065) | 4.3 |  |  |  | 4.3 | 3.7 | 3.7 | guide |  |
 
-## hands (29 of 369 options)
+## hands (28 of 370 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Deathmist Wraps (226911) | 21.7 |  |  | 3.6 | 25.3 | 26.2 | 17.0 | top, current | yes |
-| 2 | Demonheart Gloves (273941) | 23.3 |  |  |  | 23.3 | 21.9 | 22.6 | top |  |
-| 3 | Sandworm Skin Gloves (20716) | 22.9 |  |  |  | 22.9 | 22.1 | 22.9 | top |  |
-| 4 | Felcloth Gloves (18407) | 21.9 |  |  |  | 21.9 | 21.3 | 22.3 | top, guide |  |
-| 5 | Mirewoven Mitts (278413) | 22.0 |  |  |  | 22.0 | 20.5 | 21.2 | top |  |
-| 6 | Hands of Power (13253) | 21.7 |  |  |  | 21.7 | 20.5 | 21.2 | top, guide |  |
-| 7 | Master's Gloves of Shadow Wrath (10251, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top, guide |  |
-| 8 | Eternal Gloves of Shadow Wrath (14333, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top |  |
-| 9 | High Councillor's Gloves of Shadow Wrath (10140, suffix 1856) | 19.2 |  |  |  | 19.2 | 18.7 | 19.6 | top |  |
-| 10 | Resplendent Gauntlets of Shadow Wrath (14323, suffix 1856) | 19.2 |  |  |  | 19.2 | 18.7 | 19.6 | top |  |
-| 11 | Elegant Gloves of Shadow Wrath (10214, suffix 1855) | 17.9 |  |  |  | 17.9 | 17.4 | 18.2 | top |  |
-| 12 | Celestial Handwraps of Shadow Wrath (14314, suffix 1855) | 17.9 |  |  |  | 17.9 | 17.4 | 18.2 | top |  |
-| 13 | Compound Gloves (287018) | 16.2 |  |  |  | 16.2 | 17.9 | 8.9 | top |  |
-| 14 | Earth Warder's Gloves (21318) | 17.4 |  |  |  | 17.4 | 17.0 | 17.7 | top, guide |  |
-| 15 | Councillor's Gloves of Shadow Wrath (10099, suffix 1854) | 17.2 |  |  |  | 17.2 | 16.8 | 17.5 | top |  |
-| 16 | Bonecaster's Gloves of Shadow Wrath (14302, suffix 1854) | 17.2 |  |  |  | 17.2 | 16.8 | 17.5 | top |  |
-| 17 | Dreadmist Wraps (16705) | 11.6 |  |  | 4.8 | 16.3 | 17.3 | 7.9 | top, guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 18 | Mana Shaping Handwraps (22256) | 16.7 |  |  |  | 16.7 | 15.5 | 15.9 | top, guide |  |
-| 19 | Black Gloves (254101) | 16.4 |  |  |  | 16.4 | 15.2 | 15.7 | top, guide |  |
-| 20 | Mystical Gloves of Shadow Wrath (10176, suffix 1853) | 15.9 |  |  |  | 15.9 | 15.5 | 16.2 | top |  |
-| 21 | Last Seer's Handwraps (278508) | 16.0 |  |  |  | 16.0 | 14.3 | 14.4 | top |  |
-| 22 | Magister's Gloves (16684) | 11.1 |  |  | 4.8 | 15.9 | 14.5 | 14.7 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 23 | Gordok's Handwraps (18369) | 15.6 |  |  |  | 15.6 | 14.7 | 15.7 | top |  |
-| 26 | Arachnidian Gloves of Shadow Wrath (14294, suffix 1852) | 15.2 |  |  |  | 15.2 | 14.8 | 15.5 | top |  |
-| 28 | Raider Handwraps (272097) | 14.4 |  |  |  | 14.4 | 12.8 | 12.5 | guide |  |
-| 31 | Gloves of Shadowy Mist (18306) | 13.8 |  |  |  | 13.8 | 13.3 | 13.5 | guide |  |
-| 33 | Devout Gloves (16692) | 8.6 |  |  | 4.8 | 13.4 | 12.2 | 12.4 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 49 | Ironweave Gloves (22304) | 7.1 |  |  |  | 7.1 | 6.3 | 6.3 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
-| 50 | Inferno Gloves (18408) | 7.0 |  |  |  | 7.0 | 6.4 | 6.3 | guide |  |
+| 1 | Demonheart Gloves (280888) | 24.6 |  |  | 5.6 | 30.2 | 28.7 | 29.5 | top, guide: Demonheart Raiment: 3 piece bonus not modelled | yes |
+| 2 | Deathmist Wraps (226911) | 21.7 |  |  | 3.6 | 25.3 | 26.2 | 17.0 | top, current |  |
+| 3 | Demonheart Gloves (273941) | 23.3 |  |  |  | 23.3 | 21.9 | 22.6 | top |  |
+| 4 | Sandworm Skin Gloves (20716) | 22.9 |  |  |  | 22.9 | 22.1 | 22.9 | top |  |
+| 5 | Felcloth Gloves (18407) | 21.9 |  |  |  | 21.9 | 21.3 | 22.3 | top, guide |  |
+| 6 | Mirewoven Mitts (278413) | 22.0 |  |  |  | 22.0 | 20.5 | 21.2 | top |  |
+| 7 | Hands of Power (13253) | 21.7 |  |  |  | 21.7 | 20.5 | 21.2 | top, guide |  |
+| 8 | Master's Gloves of Shadow Wrath (10251, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top, guide |  |
+| 9 | Eternal Gloves of Shadow Wrath (14333, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top |  |
+| 10 | High Councillor's Gloves of Shadow Wrath (10140, suffix 1856) | 19.2 |  |  |  | 19.2 | 18.7 | 19.6 | top |  |
+| 11 | Resplendent Gauntlets of Shadow Wrath (14323, suffix 1856) | 19.2 |  |  |  | 19.2 | 18.7 | 19.6 | top |  |
+| 12 | Elegant Gloves of Shadow Wrath (10214, suffix 1855) | 17.9 |  |  |  | 17.9 | 17.4 | 18.2 | top |  |
+| 13 | Celestial Handwraps of Shadow Wrath (14314, suffix 1855) | 17.9 |  |  |  | 17.9 | 17.4 | 18.2 | top |  |
+| 14 | Compound Gloves (287018) | 16.2 |  |  |  | 16.2 | 17.9 | 8.9 | top |  |
+| 15 | Earth Warder's Gloves (21318) | 17.4 |  |  |  | 17.4 | 17.0 | 17.7 | top, guide |  |
+| 16 | Councillor's Gloves of Shadow Wrath (10099, suffix 1854) | 17.2 |  |  |  | 17.2 | 16.8 | 17.5 | top |  |
+| 17 | Bonecaster's Gloves of Shadow Wrath (14302, suffix 1854) | 17.2 |  |  |  | 17.2 | 16.8 | 17.5 | top |  |
+| 18 | Dreadmist Wraps (16705) | 11.6 |  |  | 4.8 | 16.3 | 17.3 | 7.9 | top, guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 19 | Mana Shaping Handwraps (22256) | 16.7 |  |  |  | 16.7 | 15.5 | 15.9 | top, guide |  |
+| 20 | Black Gloves (254101) | 16.4 |  |  |  | 16.4 | 15.2 | 15.7 | top, guide |  |
+| 21 | Mystical Gloves of Shadow Wrath (10176, suffix 1853) | 15.9 |  |  |  | 15.9 | 15.5 | 16.2 | top |  |
+| 23 | Magister's Gloves (16684) | 11.1 |  |  | 4.8 | 15.9 | 14.5 | 14.7 | guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 24 | Gordok's Handwraps (18369) | 15.6 |  |  |  | 15.6 | 14.7 | 15.7 | top |  |
+| 29 | Raider Handwraps (272097) | 14.4 |  |  |  | 14.4 | 12.8 | 12.5 | guide |  |
+| 32 | Gloves of Shadowy Mist (18306) | 13.8 |  |  |  | 13.8 | 13.3 | 13.5 | guide |  |
+| 34 | Devout Gloves (16692) | 8.6 |  |  | 4.8 | 13.4 | 12.2 | 12.4 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 50 | Ironweave Gloves (22304) | 7.1 |  |  |  | 7.1 | 6.3 | 6.3 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
+| 51 | Inferno Gloves (18408) | 7.0 |  |  |  | 7.0 | 6.4 | 6.3 | guide |  |
 
 ## waist (31 of 322 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Knowledge of the Timbermaw (228190) | 33.9 |  |  |  | 33.9 | 34.1 | 25.1 | top, current |  |
+| 1 | Knowledge of the Timbermaw (228190) | 33.9 |  |  |  | 33.9 | 34.1 | 25.1 | top, current | yes |
 | 2 | Belt of the Archmage (18405) | 29.7 |  |  |  | 29.7 | 28.1 | 28.9 | top, guide |  |
 | 3 | Defiler's Cloth Girdle (20163) | 22.0 |  |  | 3.0 | 25.0 | 24.0 | 24.9 | top, guide |  |
 | 4 | Magician's Cord (272393) | 22.2 |  |  |  | 22.2 | 20.6 | 20.7 | top, guide |  |
@@ -311,49 +310,49 @@ Weights per point (the six largest):
 | 35 | Oddly Magical Belt (18475) | 12.7 |  |  |  | 12.7 | 12.4 | 12.9 | guide |  |
 | 47 | Ironweave Belt (22306) | 7.1 |  |  |  | 7.1 | 6.3 | 6.3 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
 
-## legs (32 of 405 options)
+## legs (32 of 406 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Leggings of Overwhelming Power (279495) | 41.1 |  |  |  | 41.1 | 39.3 | 40.5 | top, current | yes |
-| 2 | Wildweave Pants (278389) | 35.0 |  |  |  | 35.0 | 35.1 | 26.1 | top, guide |  |
-| 3 | Demonheart Leggings (273940) | 30.8 |  |  |  | 30.8 | 31.1 | 21.2 | top |  |
-| 4 | Moonscribe Trousers (278520) | 30.8 |  |  |  | 30.8 | 28.3 | 28.7 | top |  |
-| 5 | Deathmist Leggings (226910) | 24.7 |  |  | 3.6 | 28.4 | 29.0 | 19.7 | top, guide |  |
-| 6 | Outrider's Silk Leggings (22747) | 28.8 |  |  |  | 28.8 | 27.0 | 27.6 | top, guide |  |
-| 7 | Dreadspun Legwraps (278934) | 27.7 |  |  |  | 27.7 | 26.2 | 27.8 | top |  |
-| 8 | Skyshroud Leggings (13170) | 27.4 |  |  |  | 27.4 | 26.1 | 26.9 | top, guide |  |
-| 9 | Leggings of Torment (22342) | 27.3 |  |  |  | 27.3 | 25.9 | 26.5 | top, guide |  |
-| 10 | High Councillor's Pants of Shadow Wrath (10141, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top, guide |  |
-| 11 | Master's Leggings of Shadow Wrath (10252, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 12 | Eternal Sarong of Shadow Wrath (14334, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
-| 13 | Elegant Leggings of Shadow Wrath (10217, suffix 1863) | 25.8 |  |  |  | 25.8 | 25.2 | 26.3 | top |  |
-| 14 | Celestial Kilt of Shadow Wrath (14315, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
-| 15 | Resplendent Sarong of Shadow Wrath (14324, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
-| 16 | Councillor's Pants of Shadow Wrath (10101, suffix 1861) | 23.8 |  |  |  | 23.8 | 23.2 | 24.3 | top |  |
-| 17 | Bonecaster's Sarong of Shadow Wrath (14305, suffix 1861) | 23.8 |  |  |  | 23.8 | 23.2 | 24.3 | top |  |
-| 18 | Magister's Leggings (16687) | 18.9 |  |  | 4.8 | 23.6 | 23.7 | 15.5 | top, guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 19 | Mystical Leggings of Shadow Wrath (10177, suffix 1860) | 22.5 |  |  |  | 22.5 | 21.9 | 22.9 | top |  |
-| 20 | Arachnidian Legguards of Shadow Wrath (14295, suffix 1860) | 22.5 |  |  |  | 22.5 | 21.9 | 22.9 | top |  |
-| 21 | Ghostweave Pants (14144) | 22.6 |  |  |  | 22.6 | 21.4 | 22.6 | top, guide |  |
-| 22 | Duskwoven Pants of Shadow Wrath (10064, suffix 1859) | 21.9 |  |  |  | 21.9 | 21.3 | 22.3 | top |  |
-| 23 | Opulent Leggings of Shadow Wrath (14283, suffix 1859) | 21.9 |  |  |  | 21.9 | 21.3 | 22.3 | top |  |
-| 24 | Spiritshroud Leggings (12965) | 21.4 |  |  |  | 21.4 | 19.7 | 20.2 | guide |  |
-| 25 | Spellshock Leggings (9484) | 21.2 |  |  |  | 21.2 | 20.2 | 20.8 | guide |  |
-| 27 | Felcloth Pants (14107) | 20.8 |  |  |  | 20.8 | 19.7 | 20.2 | guide |  |
-| 28 | Dreadmist Leggings (16699) | 15.8 |  |  | 4.8 | 20.5 | 18.8 | 19.3 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 29 | The Postmaster's Trousers (13389) | 17.8 |  |  | 2.8 | 20.5 | 18.7 | 19.0 | guide |  |
-| 32 | Threadbare Trousers (18346) | 18.2 |  |  |  | 18.2 | 17.8 | 18.5 | guide |  |
-| 35 | Devout Skirt (16694) | 13.1 |  |  | 4.8 | 17.8 | 16.1 | 16.5 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 36 | Necropile Leggings (14632) | 12.9 |  |  | 4.7 | 17.6 | 16.1 | 16.2 | guide |  |
-| 48 | Ironweave Pants (22303) | 12.0 |  |  |  | 12.0 | 13.0 | 3.4 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
+| 2 | Demonheart Leggings (280886) | 32.7 |  |  | 5.6 | 38.3 | 38.7 | 27.9 | top, guide: Demonheart Raiment: 3 piece bonus not modelled |  |
+| 3 | Wildweave Pants (278389) | 35.0 |  |  |  | 35.0 | 35.1 | 26.1 | top, guide |  |
+| 4 | Demonheart Leggings (273940) | 30.8 |  |  |  | 30.8 | 31.1 | 21.2 | top |  |
+| 5 | Moonscribe Trousers (278520) | 30.8 |  |  |  | 30.8 | 28.3 | 28.7 | top |  |
+| 6 | Deathmist Leggings (226910) | 24.7 |  |  | 3.6 | 28.4 | 29.0 | 19.7 | top, guide |  |
+| 7 | Outrider's Silk Leggings (22747) | 28.8 |  |  |  | 28.8 | 27.0 | 27.6 | top, guide |  |
+| 8 | Dreadspun Legwraps (278934) | 27.7 |  |  |  | 27.7 | 26.2 | 27.8 | top |  |
+| 9 | Skyshroud Leggings (13170) | 27.4 |  |  |  | 27.4 | 26.1 | 26.9 | top, guide |  |
+| 10 | Leggings of Torment (22342) | 27.3 |  |  |  | 27.3 | 25.9 | 26.5 | top, guide |  |
+| 11 | High Councillor's Pants of Shadow Wrath (10141, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top, guide |  |
+| 12 | Master's Leggings of Shadow Wrath (10252, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 13 | Eternal Sarong of Shadow Wrath (14334, suffix 1864) | 26.5 |  |  |  | 26.5 | 25.8 | 27.0 | top |  |
+| 14 | Elegant Leggings of Shadow Wrath (10217, suffix 1863) | 25.8 |  |  |  | 25.8 | 25.2 | 26.3 | top |  |
+| 15 | Celestial Kilt of Shadow Wrath (14315, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
+| 16 | Resplendent Sarong of Shadow Wrath (14324, suffix 1862) | 24.5 |  |  |  | 24.5 | 23.9 | 25.0 | top |  |
+| 17 | Councillor's Pants of Shadow Wrath (10101, suffix 1861) | 23.8 |  |  |  | 23.8 | 23.2 | 24.3 | top |  |
+| 18 | Bonecaster's Sarong of Shadow Wrath (14305, suffix 1861) | 23.8 |  |  |  | 23.8 | 23.2 | 24.3 | top |  |
+| 19 | Magister's Leggings (16687) | 18.9 |  |  | 4.8 | 23.6 | 23.7 | 15.5 | top, guide: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 20 | Mystical Leggings of Shadow Wrath (10177, suffix 1860) | 22.5 |  |  |  | 22.5 | 21.9 | 22.9 | top |  |
+| 21 | Arachnidian Legguards of Shadow Wrath (14295, suffix 1860) | 22.5 |  |  |  | 22.5 | 21.9 | 22.9 | top |  |
+| 22 | Ghostweave Pants (14144) | 22.6 |  |  |  | 22.6 | 21.4 | 22.6 | top, guide |  |
+| 23 | Duskwoven Pants of Shadow Wrath (10064, suffix 1859) | 21.9 |  |  |  | 21.9 | 21.3 | 22.3 | top |  |
+| 25 | Spiritshroud Leggings (12965) | 21.4 |  |  |  | 21.4 | 19.7 | 20.2 | guide |  |
+| 26 | Spellshock Leggings (9484) | 21.2 |  |  |  | 21.2 | 20.2 | 20.8 | guide |  |
+| 28 | Felcloth Pants (14107) | 20.8 |  |  |  | 20.8 | 19.7 | 20.2 | guide |  |
+| 29 | Dreadmist Leggings (16699) | 15.8 |  |  | 4.8 | 20.5 | 18.8 | 19.3 | guide: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 30 | The Postmaster's Trousers (13389) | 17.8 |  |  | 2.8 | 20.5 | 18.7 | 19.0 | guide |  |
+| 33 | Threadbare Trousers (18346) | 18.2 |  |  |  | 18.2 | 17.8 | 18.5 | guide |  |
+| 36 | Devout Skirt (16694) | 13.1 |  |  | 4.8 | 17.8 | 16.1 | 16.5 | guide: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 37 | Necropile Leggings (14632) | 12.9 |  |  | 4.7 | 17.6 | 16.1 | 16.2 | guide |  |
+| 49 | Ironweave Pants (22303) | 12.0 |  |  |  | 12.0 | 13.0 | 3.4 | guide: Ironweave Battlesuit: 4 piece bonus not modelled |  |
 
 ## feet (33 of 366 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Shriekstep Slippers (278463) | 33.3 |  |  |  | 33.3 | 34.4 | 24.4 | top, current | yes |
-| 2 | Demonheart Boots (280889) | 19.0 |  |  | 3.5 | 22.5 | 21.3 | 21.5 | top, guide: Demonheart Raiment: 3 piece bonus not modelled |  |
+| 2 | Demonheart Boots (280889) | 19.0 |  |  | 5.6 | 24.6 | 23.4 | 23.7 | top, guide: Demonheart Raiment: 3 piece bonus not modelled |  |
 | 3 | High Councillor's Boots of Shadow Wrath (10137, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top |  |
 | 4 | Master's Boots of Shadow Wrath (10247, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top, guide |  |
 | 5 | Eternal Boots of Shadow Wrath (14329, suffix 1857) | 19.9 |  |  |  | 19.9 | 19.4 | 20.2 | top |  |
@@ -391,11 +390,11 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Warden's Signet of Brilliance (275982) | 22.5 |  |  |  | 22.5 | 21.8 | 22.9 | top, current |  |
-| 2 | Band of the Bound Wyrm (278395) | 20.1 |  |  |  | 20.1 | 22.1 | 11.3 | top, current |  |
+| 2 | Band of the Bound Wyrm (278395) | 20.1 |  |  |  | 20.1 | 22.1 | 11.3 | top, current | yes |
 | 3 | Watcher's Signet of Brilliance (275977) | 21.0 |  |  |  | 21.0 | 20.3 | 21.3 | top, guide |  |
 | 4 | Channeler's Ring (272406) | 18.8 |  |  |  | 18.8 | 19.8 | 10.4 | top, guide |  |
 | 5 | Rune Band of Wizardry (22339) | 17.8 |  |  |  | 17.8 | 19.4 | 10.5 | top, guide |  |
-| 6 | Eye of Orgrimmar (12545) | 18.9 |  |  |  | 18.9 | 18.1 | 18.7 | top, guide |  |
+| 6 | Eye of Orgrimmar (12545) | 18.9 |  |  |  | 18.9 | 18.1 | 18.7 | top, guide | yes |
 | 7 | Don Mauricio's Band of Domination (22433) | 17.8 |  |  |  | 17.8 | 17.2 | 18.1 | top, guide |  |
 | 8 | Don Julio's Band (19325) | 16.6 |  |  |  | 16.6 | 18.0 | 9.3 | top, guide |  |
 | 9 | Dragonslayer's Signet (18403) | 17.9 |  |  |  | 17.9 | 16.8 | 17.4 | top |  |
@@ -427,8 +426,8 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Blackhand's Breadth (13965) | 9.1 | 9.0 |  |  | 18.1 | 17.7 | 18.2 | top |  |
-| 2 | Weakness Analyzer (272438) | 14.3 | 2.8 |  |  | 17.0 | 16.7 | 17.3 | top, current |  |
-| 3 | Chained Essence of Eranikus (10455) | 0.0 | 17.1 |  |  | 17.1 | 17.1 | 17.1 | top, current |  |
+| 2 | Weakness Analyzer (272438) | 14.3 | 2.8 |  |  | 17.0 | 16.7 | 17.3 | top, current | yes |
+| 3 | Chained Essence of Eranikus (10455) | 0.0 | 17.1 |  |  | 17.1 | 17.1 | 17.1 | top, current | yes |
 | 4 | Eye of the Beast (13968) | 9.1 | 6.4 |  |  | 15.5 | 15.1 | 15.7 | top, guide |  |
 | 5 | Royal Seal of Eldre'Thalas (18467) | 14.3 |  |  |  | 14.3 | 13.9 | 14.5 | top, guide |  |
 | 6 | Briarwood Reed (12930) | 11.9 |  |  |  | 11.9 | 11.6 | 12.1 | top, guide |  |
@@ -494,7 +493,7 @@ Weights per point (the six largest):
 | 1 | Ironbark Staff (20220) | 92.4 |  |  |  | 92.4 | 89.1 | 92.8 | top, top two-hand, guide |  |
 | 2 | Eventide Blade (278221) | 83.6 |  |  |  | 83.6 | 81.3 | 85.0 | top, top one-hand, guide |  |
 | 3 | Soulrip Staff (278229) | 82.0 |  |  |  | 82.0 | 78.4 | 81.7 | top, top two-hand |  |
-| 4 | Dream's Divide (279513) | 81.7 |  |  |  | 81.7 | 81.4 | 74.9 | top, top one-hand, current |  |
+| 4 | Dream's Divide (279513) | 81.7 |  |  |  | 81.7 | 81.4 | 74.9 | top, top one-hand, current | yes |
 | 5 | Mindfang (20214) | 78.8 |  |  |  | 78.8 | 76.7 | 80.2 | top, top one-hand, guide |  |
 | 6 | Headmaster's Charge (13937) | 73.3 | 3.0 |  |  | 76.3 | 73.9 | 77.1 | top, top two-hand, guide |  |
 | 7 | Rod of the Ogre Magi (18534) | 73.2 |  |  |  | 73.2 | 70.0 | 72.7 | top, top two-hand, guide |  |
@@ -536,7 +535,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Therazane's Touch (19315) | 23.0 |  |  |  | 23.0 | 22.4 | 23.4 | top, current |  |
+| 1 | Therazane's Touch (19315) | 23.0 |  |  |  | 23.0 | 22.4 | 23.4 | top, current | yes |
 | 2 | Tome of Shadow Force (19309) | 20.5 |  |  |  | 20.5 | 20.0 | 20.9 | top, guide |  |
 | 3 | Ancient Cornerstone Grimoire (17067) | 20.7 |  |  |  | 20.7 | 19.3 | 19.8 | top, unvalued: unmodelled use |  |
 | 4 | Obsidian Bauble (18316) | 19.1 |  |  |  | 19.1 | 18.1 | 18.7 | top, guide |  |
@@ -569,7 +568,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 16% spell hit | total above 16% spell hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Wand of Forgotten Wails (278226) | 12.4 |  |  |  | 12.4 | 11.8 | 12.0 | top, current |  |
+| 1 | Wand of Forgotten Wails (278226) | 12.4 |  |  |  | 12.4 | 11.8 | 12.0 | top, current | yes |
 | 2 | Sorrow's Reflection (278667) | 10.1 |  |  |  | 10.1 | 9.7 | 10.3 | top |  |
 | 3 | Bonecreeper Stylus (13938) | 10.2 |  |  |  | 10.2 | 9.7 | 10.0 | top, guide |  |
 | 4 | Skul's Ghastly Touch (13396) | 9.3 |  |  |  | 9.3 | 9.0 | 9.4 | top, guide |  |
