@@ -1,5 +1,75 @@
 # Phase 1 re-rank: Warlock (2026-12-10)
 
+## Second pass: end-of-phase BiS, all six Tier 1 slots (2026-12-10, finished 18:30 Israel time)
+
+Standards 43, update of 2026-12-10: the Phase 1 lists are end-of-phase BiS, so Demonheart Robes, Gloves and Leggings
+are at phase 1 again and the 4P (+14 spell power) and 5P (Life Tap +20% mana) are in reach. The first pass below
+stands except where this section says otherwise. Branch `claude/phase1-rerank-warlock-1210`, master c37381a merged.
+
+**Full runs** (`PHASE=1 SPEC=<spec>`, started from the first pass lists, run a few minutes apart):
+
+| Spec | List dps first pass | Second pass | Change |
+|---|---|---|---|
+| Affliction | 991.56 | 991.56 | none, no set count won (round 1 found nothing) |
+| Demonology | 974.31 | 986.47 | round 1 took the 4P: Demonheart Robes (280883) for Robe of the Void, Demonheart Gloves (280888) for Felcloth Gloves (+12.6) |
+| Destruction | 946.29 | 957.36 | round 1 took the 4P: Demonheart Robes for Robe of the Void, Demonheart Gloves for Deathmist Wraps (+9.8) |
+
+The search's set start (gear_sets.go) tried every bonus count of Demonheart Raiment in each round. Demonology and
+Destruction now carry 16.6% spell hit (the 2P's 1% on top), 0.6 over the cap. Every other slot and every enchant is the
+first pass's. Recall was not run again: the pool only gained the three Tier 1 pieces.
+
+**Set trap by hand** (every subset of the six raid slots, best at each count, slot enchants kept, 10000 iterations,
+180 ± 20 s, seed 1; the non-set item in a slot is the Affliction list's):
+
+| Build (list count) | 0P | 2P | 3P | 4P | 5P | 6P |
+|---|---|---|---|---|---|---|
+| Affliction (0P) | **980.1** | 971.3 | 960.7 | 958.2 | 944.4 | 921.2 |
+| Demonology (4P) | 955.5 | 967.0 | 965.8 | **975.3** | 964.6 | 950.7 |
+| Destruction (4P) | 921.7 | 937.2 | 937.9 | **948.1** | 942.4 | 932.4 |
+| Shadow Bolt Affliction (0P) | **881.5** list | 891.5 | 889.8 | 895.1 | 892.9 | 875.5 |
+| Fire Destruction (4P, 864.7) | 818.6 | 862.5 | 875.8 | 886.6 | **893.7** | 891.8 |
+
+The three spec lists win at their count. Two builds that wear another spec's set do not:
+
+- **Fire Destruction** gains +29.0 on the 5P Skullcap, Spaulders, Gloves, Leggings, Boots (no Robes), and +21.9 on a 4P
+  with Leggings and Boots for Robes and Spaulders. Fire values the 5P's Life Tap mana and less hit. Not applied: it
+  wears the Destruction set, and its own set would be a new spec row in `phase0_specs.json` (coordinator's call).
+- **Shadow Bolt Affliction** gains +13.6 on the 4P Skullcap, Spaulders, Robes, Gloves (+10.0 on Robes and Gloves). Same
+  reason, not applied.
+
+**Alliance copies** (`PHASE=1 RACE=RaceHuman RANK_ONLY=1`, all slots, then `GEAR_ONLY`): Demonology 984.88 and
+Destruction 956.05, both with the 4P and Warden's Signet of Brilliance for Eye of Orgrimmar. Affliction's copy stands.
+
+**Requests:** `PHASE=1 python3 tools/dps_report/phase_gear.py warlock` moved the Demonology, Destruction and Fire
+requests (with duty variants) to the new sets. It also set Shadow Bolt Affliction's Eventide Blade back to 2568, and
+`race_gear.py --write` did the same to its Human and Gnome rows: all three put back to Revelation (1248805) by hand.
+race_gear needs `DASH_TREE=$PWD DASH_BIN=<build_bins.py output>` in a cloud container. Gnome rotations still paired on
+the preset's gear (its warning). Verify (wowsimcli, 20000 iterations, seed 1, 180 ± 20 s; plain 180 s after):
+
+| Request | Second pass | Plain 180 s |
+|---|---|---|
+| warlock__affliction | 980.21 (0.16) | 983.65 |
+| warlock__affliction_shadow_bolt | 881.46 (0.39) | 877.64 |
+| warlock__demonology | 975.01 (0.32) | 969.80 |
+| warlock__destruction | 947.69 (0.34) | 941.94 |
+| warlock__destruction_fire | 864.59 (0.19) | 859.12 |
+
+Demonology +10.2 and Destruction +13.0 over the first pass verify, Fire +9.9. Each request is within noise of its
+list's set trap cell.
+
+**Rotation and talents:** talent search (2000 iterations, 180 s, Demonology `-require suppression`) and knob search
+(3000 iterations) on Demonology, Destruction and Fire: nothing above +0.3, no change. Plain baselines 120 / 180 / 300 s:
+Affliction 984.8 / 983.6 / 974.1, Shadow Bolt 875.2 / 877.6 / 864.4, Demonology 978.2 / 969.8 / 945.4, Destruction
+939.8 / 941.9 / 925.0, Fire 865.3 / 859.1 / 840.9.
+
+**Goldens:** `go test --tags=with_db ./sim/warlock/...` passes unchanged (the tests wear the synthetic sets).
+**`phase0_check.py --phase 1`:** no Warlock problem line.
+
+**Flagged:** Demonheart Robes and Gloves (raid drop unconfirmed, `t1Unsourced`, in by the 43 ruling). The rest as
+below.
+
+## First pass
+
 Brief: `briefs/phase1_rerank_1210.md`. Specs `affliction`, `demonology`, `destruction`. Branch
 `claude/phase1-rerank-warlock-1210`, finished 2026-12-10 15:40 Israel time.
 
