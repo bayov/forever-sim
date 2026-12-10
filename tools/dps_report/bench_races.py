@@ -31,7 +31,8 @@ The scores and their paired errors:
          error is the same bootstrap. HPS and useful HPS are at the encounter's own damage (scale 1).
 
 A race of the other faction from the request's own race wears the spec's other-faction Phase 0 set when it exists
-(faction_set: `<gearOut>_<horde|alliance>.gear.json` beside the spec's gearOut in tools/rotopt/phase0_specs.json), as
+(faction_set: `<gearOut>_<horde|alliance>.gear.json` beside the spec's gearOut in tools/rotopt/phase0_specs.json, at the
+phase whose set the request wears, phase_gear.py), as
 race_gear.py's faction_set does for the DPS builds: the preset's list holds its faction's rewards, which that race can't
 wear. Without the file the race wears the request's own gear, as before. The race's rows name the set (factionSet).
 
@@ -39,7 +40,7 @@ Results append to $DASH_DIR/<mode>/races.jsonl, one line a (preset, race, varian
 the vectors stay in $DASH_DIR/vec/bench_<mode>/ (keyed by the request as simmed, its equipment included, the switches
 and the bench binary's hash).
 """
-import functools, hashlib, json, math, os, subprocess, sys, tempfile, threading
+import functools, glob, hashlib, json, math, os, re, subprocess, sys, tempfile, threading
 
 import numpy as np
 
@@ -91,9 +92,10 @@ def real_exe(exe):
 
 # ---------------------------------------------------------------- the other faction's gear
 
-def gear_out(tree, req_file):
-    """The Phase 0 gear set a bench request wears (phase0_specs.json gearOut of the spec whose reqFile or raidReqFile
-    it is, relative to the tree), or None."""
+def gear_out(tree, req_file, req=None):
+    """The gear set a bench request wears (phase0_specs.json gearOut of the spec whose reqFile or raidReqFile it is,
+    relative to the tree), or None. With req, the gearOut of a later phase (level60_phase<N>, phase_gear.py) whose
+    items the request wears, if one does."""
     try:
         specs = json.load(open(os.path.join(tree, SPECS)))['specs']
     except (OSError, ValueError, KeyError):
@@ -101,8 +103,26 @@ def gear_out(tree, req_file):
     rel = os.path.relpath(os.path.abspath(req_file), os.path.abspath(tree))
     for sp in specs.values():
         if isinstance(sp, dict) and sp.get('bench') and rel in (sp.get('reqFile'), sp.get('raidReqFile')):
-            return sp.get('gearOut')
+            return phase_set(tree, sp.get('gearOut'), req)
     return None
+
+
+def phase_set(tree, out, req):
+    """out at the phase whose set the request wears (out itself when none does or there is no request)."""
+    if not out or req is None or 'level60_phase' not in out:
+        return out
+    eq = [(i or {}).get('id') for i in req['raid']['parties'][0]['players'][0].get('equipment', {}).get('items', [])]
+    for f in sorted(glob.glob(os.path.join(tree, re.sub(r'level60_phase\d+', 'level60_phase*', out, count=1)))):
+        rel = os.path.relpath(f, tree)
+        if re.sub(r'level60_phase\d+', 'level60_phase0', rel, count=1) != re.sub(r'level60_phase\d+', 'level60_phase0', out, count=1):
+            continue
+        try:
+            items = json.load(open(f)).get('items', [])
+        except (OSError, ValueError):
+            continue
+        if [(i or {}).get('id') for i in items] == eq:
+            return rel
+    return out
 
 
 def faction_set(tree, req_file, req, race):
@@ -110,7 +130,7 @@ def faction_set(tree, req_file, req, race):
     faction from the request's own race; None when the race is the request's faction or the file doesn't exist."""
     mine = FACTION.get(req['raid']['parties'][0]['players'][0]['race'][4:])
     theirs = FACTION.get(race)
-    out = gear_out(tree, req_file)
+    out = gear_out(tree, req_file, req)
     if not mine or not theirs or mine == theirs or not out or not out.endswith('.gear.json'):
         return None
     f = os.path.join(tree, out[:-len('.gear.json')] + f'_{theirs.lower()}.gear.json')

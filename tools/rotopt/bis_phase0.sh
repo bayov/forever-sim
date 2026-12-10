@@ -123,6 +123,12 @@
 #
 #   PHASE=1 SPEC=fury DRY_RUN=1 tools/rotopt/bis_phase0.sh
 #
+# PHASE N above 0 writes its own files: every list, effects, shortlist, gear set and faction copy path
+# takes level60_phase<N> for level60_phase0 (out and gearOut too), and Phase 0's files stay. FROM is
+# the phase N list, or the Phase 0 list while there is none, and a full search starts from its picks.
+# SHORTLIST_CHECK at PHASE N checks FROM's picks and the guide items. tools/dps_report/phase_gear.py
+# points the report's requests at the phase N sets (its header).
+#
 # The phases: 0 is Forever now (dungeons, quests, crafting, reputation at every standing, Exalted
 # too, PvP reputation, world drops, vendors and the auction house), 1 the raids opening 2026-12-09
 # (Barrow Deeps, Hyjal Summit, Onyxia's Lair, their quest rewards and the crafts of their
@@ -334,14 +340,37 @@ settings() {
 
 req="$(req_file "$spec")"
 dir="$(field "$spec" dir)"
-# Where a spec's list goes: the table's out, or ui/<dir>/bis/level60_phase0_<spec>.bis.json.
-list_path() {
+phase="${PHASE:-0}"
+# A path at PHASE: level60_phase<PHASE> for level60_phase0 (see The item pool and PHASE above).
+at_phase() {
+	echo "$1" | sed "s/level60_phase0/level60_phase$phase/"
+}
+# Where a spec's Phase 0 list goes: the table's out, or ui/<dir>/bis/level60_phase0_<spec>.bis.json.
+list_path0() {
 	o="$(field "$1" out)"
 	echo "${o:-ui/$(field "$1" dir)/bis/level60_phase0_$1.bis.json}"
 }
+# And its list at PHASE.
+list_path() {
+	at_phase "$(list_path0 "$1")"
+}
+# The list a spec's run starts from: FROM, or its list at PHASE, or the Phase 0 list while a later
+# phase has none yet.
+from_path() {
+	f="${FROM:-$(list_path "$1")}"
+	if [ -z "$FROM" ] && [ ! -f "$f" ]; then
+		f="$(list_path0 "$1")"
+	fi
+	echo "$f"
+}
+# The spec's gear set at PHASE (GEAR_OUT wins), none when it has no gearOut.
+gear_path() {
+	g="${GEAR_OUT:-$(at_phase "$(field "$1" gearOut)")}"
+	echo "${g:-none}"
+}
 def_out="$(list_path "$spec")"
 def_effects="$(field "$spec" effectsOut)"
-def_effects="${def_effects:-ui/$dir/bis/level60_phase0_$spec.effects.json}"
+def_effects="$(at_phase "${def_effects:-ui/$dir/bis/level60_phase0_$spec.effects.json}")"
 effects_out="${EFFECTS_OUT:-$def_effects}"
 # The effects file values items in DPS for BayovCore's stat score, which has no tank or healer side.
 if [ -n "$bench" ] && [ -z "$EFFECTS_OUT" ]; then
@@ -354,13 +383,12 @@ fi
 content=tools/rotopt/phase0_content.json
 enchants=tools/rotopt/phase0_enchants.json
 out="${OUT:-$def_out}"
-from="${FROM:-$def_out}"
+from="$(from_path "$spec")"
 # The item pool (see above). Every run writes it again first, so it follows db.json and the hand
 # check. exclude is what the phase doesn't have: the later phases' items and the excluded ones.
 # rotopt leaves them out of the search and takes them off the starting set (-gear-pool), and the
 # list's picks give their place up (picks below).
 pool=tools/rotopt/item_pool.json
-phase="${PHASE:-0}"
 go run --tags=with_db ./tools/rotopt -item-pool-write "$pool" -gear-content "$content"
 exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), .excluded[].id] | join(",")' "$pool")"
 # skipped is what the user leaves out of their own character for now (avail "skipped" in the hand
@@ -387,7 +415,7 @@ pinned_for() {
 pool_flags="-gear-pool $pool -gear-pool-phase $phase"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
 if [ -n "$DRY_RUN" ]; then
-	dry_dir="${DRY_RUN_DIR:-orchestration/round_notes_2026-11-11/phase0_pool}"
+	dry_dir="${DRY_RUN_DIR:-orchestration/round_notes_2026-11-11/phase${phase}_pool}"
 	mkdir -p "$dry_dir"
 	go build --tags=with_db -o "$tmp/rotopt" ./tools/rotopt
 	for s in $(echo "$spec" | tr , ' '); do
@@ -398,6 +426,7 @@ if [ -n "$DRY_RUN" ]; then
 			-gear-search $pool_flags \
 			$(weapon_flags "$s") $(bench_flags "$s") -gear-pool-spec "$s" \
 			-gear-content "$content" -gear-pool-report "$dry_dir/$s.json" "$@" >/dev/null
+		echo "$s at phase $phase: list $(list_path "$s"), from $(from_path "$s"), gear set $(gear_path "$s")"
 		jq -r --arg phase "$phase" '"\(.spec): \(.items) items at phase \($phase), \(.unmodelled | length) unmodelled, \(.hiddenStats | length) hidden stats, \(.unlisted) unlisted, \(.factionDropped | length) left out as \(if .faction == "Horde" then "Alliance" else "Horde" end) only"' "$dry_dir/$s.json"
 	done
 	exit 0
@@ -428,12 +457,17 @@ picks='$list[0].slots as $s
 # The gear set of a list's picks, without a search or a ranking: GEAR_ONLY=1 (see above).
 if [ -n "$GEAR_ONLY" ]; then
 	for s in $(echo "$spec" | tr , ' '); do
-		g="${GEAR_OUT:-$(field "$s" gearOut)}"
-		if [ -z "$g" ] || [ "$g" = none ]; then
+		g="$(gear_path "$s")"
+		if [ "$g" = none ]; then
 			echo "SPEC $s has no gearOut in $specs" >&2
 			exit 1
 		fi
+		# A set at PHASE comes from that phase's list, never from the Phase 0 fallback.
 		f="${FROM:-$(list_path "$s")}"
+		if [ ! -f "$f" ]; then
+			echo "SPEC $s has no list at $f" >&2
+			exit 1
+		fi
 		mkdir -p "$(dirname "$g")"
 		jq -n --slurpfile list "$f" --arg gone "$not_picks" "$picks"' | {items: .}' >"$g"
 		echo "wrote $g from $f"
@@ -476,6 +510,11 @@ if [ -n "$RANK_ONLY" ]; then
 elif [ -n "$SLOTS" ]; then
 	echo "SLOTS needs RANK_ONLY=1" >&2
 	exit 1
+elif [ "$phase" != 0 ] && [ -f "$from" ]; then
+	# A later phase's search starts from FROM's picks (the Phase 0 list at first), a sound set.
+	jq --slurpfile list "$from" --arg gone "$not_picks" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+		"$tmp/enh.json" >"$tmp/picks.json"
+	mv "$tmp/picks.json" "$tmp/enh.json"
 fi
 
 # What we write: the list (not with EFFECTS_ONLY) and the effects file (not with EFFECTS_OUT=none).
@@ -600,7 +639,13 @@ if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
 		-gear-shortlist-guides tools/rotopt/bis_guides.json -gear-shortlist-spec $spec -gear-shortlist-current $from
 		-gear-shortlist-out $sl_out"
 	if [ -n "$SHORTLIST_CHECK" ]; then
-		shortlist="$shortlist -gear-shortlist-check -gear-shortlist-require ${REQUIRE:-none} -gear-shortlist-noise $sl_noise"
+		# At a later phase the spec's guide items are required too, so one the pool lacks shows.
+		require="$REQUIRE"
+		if [ "$phase" != 0 ]; then
+			guides="$(jq -r --arg s "$spec" '(.[$s] // []) | join(",")' tools/rotopt/bis_guides.json)"
+			require="$(echo "$require,$guides" | sed 's/^,//; s/,$//')"
+		fi
+		shortlist="$shortlist -gear-shortlist-check -gear-shortlist-require ${require:-none} -gear-shortlist-noise $sl_noise"
 	fi
 fi
 # The conditional and cooldown ranks need the uses valued on their own (USE_DUR), and a boss file
@@ -613,7 +658,7 @@ fi
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
 	-gear-search $pool_flags \
 	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-pin "$(pinned_for "$spec")" -gear-content "$content" \
-	-gear-rank-name "Phase 0" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
+	-gear-rank-name "Phase $phase" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
 	$rank_extra -gear-effects-iters 10000 \
@@ -671,7 +716,7 @@ unlisted="$(jq -r --slurpfile content "$content" --slurpfile enchants "$enchants
 		| "enchant \(.spell) \(.name) (\($slot)\(if .bis then ", pick" else "" end))"]
 	| unique[]' "$out")"
 if [ -n "$unlisted" ]; then
-	echo "Not in $content or $enchants, so not checked for Phase 0:" >&2
+	echo "Not in $content or $enchants, so not checked for Phase $phase:" >&2
 	echo "$unlisted" >&2
 	if [ -z "$ALLOW_UNLISTED" ]; then
 		echo "Check them and add them, or set ALLOW_UNLISTED=1. $out is written." >&2
@@ -682,8 +727,7 @@ fi
 # The picks as the spec's Phase 0 gear set (gearOut), when we wrote the real list: the sim UI's
 # "Phase 0" gear preset (ui/enhancement_shaman/presets.ts) and the DPS Report's gear for the
 # spec. GEAR_OUT=none skips it.
-gear_out="${GEAR_OUT:-$(field "$spec" gearOut)}"
-gear_out="${gear_out:-none}"
+gear_out="$(gear_path "$spec")"
 if [ -z "$OUT" ] && [ "$gear_out" != none ]; then
 	jq -n --slurpfile list "$out" --arg gone "$not_picks" "$picks"' | {items: .}' >"$gear_out"
 fi

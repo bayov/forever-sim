@@ -105,7 +105,7 @@ def main():
                     'points of score, and its 1000-iteration rank is noisier: --noise * 0.5%% of scoreRef on a tank '
                     '(17 points on the 3454 warrior), --noise * 1.5%% on a healer (about 2 points at 130)')
     ap.add_argument('--phase', type=int, default=int(os.environ.get('PHASE', 0)),
-                    help="the phase the lists are for, as bis_phase0.sh's PHASE (default 0)")
+                    help="the phase the lists are for, as bis_phase0.sh's PHASE (default 0): its lists, sets and request gearSets are level60_phase<N>")
     a = ap.parse_args()
     specs = load('tools/rotopt/phase0_specs.json')['specs']
     content = load('tools/rotopt/phase0_content.json')
@@ -161,11 +161,12 @@ def main():
 
     tables = heal_tables(HEAL_PACK) if os.path.exists(HEAL_PACK) else {}
     sets = {}  # gear set name -> its items
-    for p in glob.glob('ui/*/gear_sets/level60_phase0*.gear.json'):
+    pre = f'level60_phase{a.phase}'  # a later phase's files (bis_phase0.sh PHASE): level60_phase<N> for level60_phase0
+    for p in glob.glob(f'ui/*/gear_sets/{pre}*.gear.json'):
         sets[os.path.basename(p)[:-len('.gear.json')]] = load(p)['items']
     for spec, row in sorted(specs.items()):
-        lp = row.get('out') or f"ui/{row['dir']}/bis/level60_phase0_{spec}.bis.json"
-        gp = row.get('gearOut') or f"ui/{row['dir']}/gear_sets/level60_phase0_{spec}.gear.json"
+        lp = (row.get('out') or f"ui/{row['dir']}/bis/level60_phase0_{spec}.bis.json").replace('level60_phase0', pre, 1)
+        gp = (row.get('gearOut') or f"ui/{row['dir']}/gear_sets/level60_phase0_{spec}.gear.json").replace('level60_phase0', pre, 1)
         if not os.path.exists(lp):
             flag(f'{spec}: no list at {lp}')
             continue
@@ -221,8 +222,8 @@ def main():
         bid = os.path.basename(mp)[:-len('.meta.json')]
         meta = load(mp)
         gs = meta.get('gearSet') or ''
-        if not gs.startswith('level60_phase0') or '_hit' in gs:
-            flag(f'{bid}: gearSet {gs} is not a Phase 0 set')
+        if not gs.startswith(pre + '_') or '_hit' in gs:
+            flag(f'{bid}: gearSet {gs} is not a Phase {a.phase} set')
             continue
         rq = load(mp.replace('.meta.json', '.json'))
         eq = rq['raid']['parties'][0]['players'][0].get('equipment', {}).get('items') or []
