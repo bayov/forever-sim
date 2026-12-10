@@ -353,42 +353,139 @@ var ItemSetDalRendsArms = core.NewItemSet(core.ItemSet{
 	},
 })
 
+// Shard of the Gods is Classic's set 241 (Shard of the Scale and Shard of the Flame). Forever's client
+// names set 241 Scale of the Gods, with Shard of the Scale (17064) and the new trinket Bark of the Scale
+// (278476), so under Forever ItemSetScaleOfTheGods below carries it by ID.
 var ItemSetShardOfTheGods = core.NewItemSet(core.ItemSet{
 	Name: "Shard of the Gods",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// +10 All Resistances.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddResistances(15)
 		},
-	},
+	}, nil),
 })
 
+// ItemSetScaleOfTheGods is Forever's set 241 (client 1.60.1.71346 ItemSet and ItemSetSpell): two
+// 2-piece bonuses, Increased All Resist 10 (18681) and Increase Spell Dam Dragonkin 53 (1308237, aura
+// 180 at 53 on creature type mask 2: Dragonkin). Bark of the Scale's own equip only heals on a Dragonkin
+// kill. The item database still puts Classic's Shard of the Flame (17082) in set 241, which Forever's
+// ItemSet table doesn't list.
+var ItemSetScaleOfTheGods = core.NewItemSet(core.ItemSet{
+	ID:   241,
+	Name: "Scale of the Gods",
+	Bonuses: core.RulesetSetBonuses(nil, map[int32]core.ApplyEffect{
+		2: func(agent core.Agent) {
+			character := agent.GetCharacter()
+			character.AddResistances(10)
+			mobTypeSpellDamage(character, "Scale of the Gods", proto.MobType_MobTypeDragonkin, 53)
+		},
+	}),
+})
+
+// callOfEskhandar calls forth Eskhandar for 2 min on a proc of the 4-piece bonus.
+func callOfEskhandar(character *core.Character, trigger core.ProcTrigger) {
+	trigger.Name = "Call of Eskhandar Trigger"
+	trigger.Callback = core.CallbackOnSpellHitDealt
+	trigger.Outcome = core.OutcomeLanded
+	trigger.Handler = func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+		for _, petAgent := range character.PetAgents {
+			if eskhandar, ok := petAgent.(*guardians.Eskhandar); ok {
+				eskhandar.EnableWithTimeout(sim, eskhandar, time.Minute*2)
+				break
+			}
+		}
+	}
+	core.MakeProcTriggerAura(&character.Unit, trigger)
+}
+
+// Spirit of Eskhandar, set 261. Forever's client 1.60.1.71346 gives it a 2-piece (Humanoid Slaying 30,
+// 1298478: aura 102 and 131 at 30 on creature mask 64, melee and ranged attack power against Humanoids)
+// and a 3-piece (Spirit of Eskhandar, 1314828: aura 290 at 1, "Improves your chance to get a critical
+// strike by 1%. This effect is doubled at Night."), and its 4-piece (Call of Eskhandar, 22648) reads
+// "on a melee hit" with SpellAuraOptions 133395: 1% chance, 120 sec proc cooldown, proc type 4 (melee
+// auto attacks).
 var ItemSetSpiritOfEskhandar = core.NewItemSet(core.ItemSet{
 	Name: "Spirit of Eskhandar",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// 1% chance on a melee hit to call forth the spirit of Eskhandar to protect you in battle for 2 min.
 		4: func(agent core.Agent) {
-			character := agent.GetCharacter()
-			core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
-				Name:       "Call of Eskhandar Trigger",
-				Callback:   core.CallbackOnSpellHitDealt,
-				Outcome:    core.OutcomeLanded,
+			callOfEskhandar(agent.GetCharacter(), core.ProcTrigger{
 				ProcMask:   core.ProcMaskMelee,
 				ProcChance: 1,
 				ICD:        time.Minute * 1,
-				Handler: func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-					for _, petAgent := range character.PetAgents {
-						if eskhandar, ok := petAgent.(*guardians.Eskhandar); ok {
-							eskhandar.EnableWithTimeout(sim, eskhandar, time.Minute*2)
-							break
-						}
-					}
-				},
 			})
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		2: func(agent core.Agent) {
+			character := agent.GetCharacter()
+			mobTypeAttackPower(character, "Spirit of Eskhandar", proto.MobType_MobTypeHumanoid, 30)
+		},
+		// The sim has no time of day, so it takes the day value (open question in the update ledger).
+		3: func(agent core.Agent) {
+			agent.GetCharacter().AddStats(stats.Stats{
+				stats.MeleeCrit: 1 * core.CritRatingPerCritChance,
+				stats.SpellCrit: 1 * core.CritRatingPerCritChance,
+			})
+		},
+		4: func(agent core.Agent) {
+			callOfEskhandar(agent.GetCharacter(), core.ProcTrigger{
+				ProcMask:   core.ProcMaskMeleeWhiteHit,
+				ProcChance: 0.01,
+				ICD:        time.Minute * 2,
+			})
+		},
+	}),
 })
+
+// mobTypeAttackPower gives melee and ranged attack power against one creature type, for the whole fight.
+func mobTypeAttackPower(character *core.Character, label string, mobType proto.MobType, bonus float64) {
+	targets := core.FilterSlice(character.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
+		return unit.MobType == mobType
+	})
+	core.MakePermanent(character.RegisterAura(core.Aura{
+		Label: label + " Attack Power",
+		OnGain: func(aura *core.Aura, sim *core.Simulation) {
+			for _, target := range targets {
+				for _, at := range character.AttackTables[target.UnitIndex] {
+					at.BonusAttackPowerTaken += bonus
+				}
+			}
+		},
+		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+			for _, target := range targets {
+				for _, at := range character.AttackTables[target.UnitIndex] {
+					at.BonusAttackPowerTaken -= bonus
+				}
+			}
+		},
+	}))
+}
+
+// mobTypeSpellDamage gives spell damage against one creature type, for the whole fight.
+func mobTypeSpellDamage(character *core.Character, label string, mobType proto.MobType, bonus float64) {
+	targets := core.FilterSlice(character.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
+		return unit.MobType == mobType
+	})
+	core.MakePermanent(character.RegisterAura(core.Aura{
+		Label: label + " Spell Damage",
+		OnGain: func(aura *core.Aura, sim *core.Simulation) {
+			for _, target := range targets {
+				for _, at := range character.AttackTables[target.UnitIndex] {
+					at.BonusSpellDamageTaken += bonus
+				}
+			}
+		},
+		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+			for _, target := range targets {
+				for _, at := range character.AttackTables[target.UnitIndex] {
+					at.BonusSpellDamageTaken -= bonus
+				}
+			}
+		},
+	}))
+}
 
 var ItemSetMajorMojoInfusion = core.NewItemSet(core.ItemSet{
 	Name: "Major Mojo Infusion",
