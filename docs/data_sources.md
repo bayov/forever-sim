@@ -329,7 +329,10 @@ report what the client says, so they rank with it when they show client data. Th
 - **What:** item sources (boss drops, crafts, PvP and faction rewards), zones, NPCs and
   factions, from the AtlasLoot Forever addon (CurseForge 1422985) installed in the beta
   client. Its loot tables already list Forever's new dungeons. Its Forever bosses have
-  names but no NPC IDs yet, so their drops carry the boss's name only.
+  names but no NPC IDs yet, so their drops carry the boss's name only. Its Forever raids
+  (1.6.5, 2026-12-10: part of Hyjal Summit's and Barrow Deeps' loot, Onyxia's new loot) have
+  no MapID either, so `atlasloot.go` (`atlasLootForeverRaids`) gives their drops the raid's
+  area ID: Hyjal Summit 16597, Barrow Deeps 16871, Onyxia's Lair 2159.
 - **Read from:** the client's `Interface/AddOns`: `AtlasLootClassic_Data/source.lua`,
   `AtlasLootClassic_DungeonsAndRaids/data.lua`, `AtlasLootClassic_PvP/data.lua` and
   `AtlasLootClassic_Factions/data.lua`. Zone names come from

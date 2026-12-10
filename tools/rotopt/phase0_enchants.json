@@ -162,5 +162,7 @@
   "22725": {"name": "Core Armor Kit", "avail": "out", "note": "Core Leather is a Molten Core material", "source": "Leatherworking recipe needing Core Leather (Molten Core)"},
   "2831": {"name": "Light Armor Kit", "source": "Leatherworking craft, 1 Light Leather · or 28% drop from Olaf (Uldaman)", "note": "Leatherworking craft"},
   "7454": {"name": "Enchant Cloak - Minor Resistance", "source": "Enchanting trainers, skill 45, 1s"},
-  "20016": {"name": "Enchant Shield - Superior Spirit", "source": "Formula 16222: 1.5% from Scarlet Warder (Eastern Plaguelands), rare in lockboxes · 2 Greater Eternal Essence, 4 Illusion Dust", "note": "Formula on the AH, price not checked"}
+  "20016": {"name": "Enchant Shield - Superior Spirit", "source": "Formula 16222: 1.5% from Scarlet Warder (Eastern Plaguelands), rare in lockboxes · 2 Greater Eternal Essence, 4 Illusion Dust", "note": "Formula on the AH, price not checked"},
+  "1306532": {"name": "Wild Leather Armor Kit", "source": "Pattern: Wild Leather Armor Kit (279307), Epic BoP, Leatherworking 300, no drop source in our data yet (likely Hyjal Summit or Barrow Deeps)", "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+", "avail": "doubtful", "phase": 1},
+  "1306546": {"name": "SAF-T Ultra Precision Scope", "source": "Schematic: SAF-T Ultra Precision Scope (279321), Epic BoP, Engineering 300, no drop source in our data yet", "note": "Phase 1 (raids of 2026-12-09), +2% crit on the ranged weapon: not in the sim's enchants yet", "avail": "out", "phase": 1}
 }

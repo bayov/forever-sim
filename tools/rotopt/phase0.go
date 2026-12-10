@@ -19,8 +19,8 @@ import "github.com/wowsims/classic/sim/core/proto"
 // probably raid loot: the pool tags it phase 1, with a doubt.
 
 // raidZones are the Classic raids: Molten Core, Onyxia's Lair, Blackwing Lair, Zul'Gurub,
-// Ruins of Ahn'Qiraj, Ahn'Qiraj and Naxxramas.
-var raidZones = []int32{2717, 2159, 2677, 1977, 3429, 3428, 3456}
+// Ruins of Ahn'Qiraj, Ahn'Qiraj and Naxxramas, and Forever's Hyjal Summit and Barrow Deeps.
+var raidZones = []int32{2717, 2159, 2677, 1977, 3429, 3428, 3456, 16597, 16871}
 
 // worldBosses are the outdoor raid bosses: Azuregos, Lord Kazzak and the four Emerald dragons.
 var worldBosses = []int32{6109, 12397, 14887, 14888, 14889, 14890}

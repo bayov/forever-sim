@@ -88,6 +88,9 @@ var (
 // (bis_enchants.go) offers them.
 var ruggedKits = []int32{1843, 1254965, 1254966}
 
+// Wild Leather Armor Kit (Defense +4, Stamina +10) needs an item of level 45 or above.
+var wildKits = []int32{1306532}
+
 // The next kit down in the same line, for an item or a character too low for a kit.
 var smallerKit = map[int32]int32{
 	1255073: 1255095, 1255095: 1255123,
@@ -140,6 +143,8 @@ func kitFits(item *proto.UIItem, enchant int32, level int32) bool {
 	case slices.Contains(thickKits, enchant) && item.Ilvl < 25:
 		return false
 	case slices.Contains(ruggedKits, enchant) && item.Ilvl < 35:
+		return false
+	case slices.Contains(wildKits, enchant) && item.Ilvl < 45:
 		return false
 	}
 	return enchantLevels[enchant] <= level

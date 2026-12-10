@@ -36,8 +36,15 @@ import (
 // tools/rotopt/phase0_content.json, which keeps only what the data can't say: a note per item,
 // "doubtful" when we don't know a way to get it yet, "include" for an item our data puts in
 // a later Classic phase but Forever has now, a "faction" our data lacks, a "phase" for raid
-// loot and later content our data doesn't place, "out" for what Forever doesn't have, and
-// "skipped" for an item the user leaves out for now (the list still ranks it, but never picks it).
+// loot and later content our data doesn't place, a "raid" source (raid and boss) our data lacks,
+// "out" for what Forever doesn't have, and "skipped" for an item the user leaves out for now (the
+// list still ranks it, but never picks it).
+//
+// A Forever raid item whose stats the server still hides (db.json's hidden_stats "partial": its
+// type and armor but none of its stats) is in "excluded" until players loot it and its stats
+// reach us (2026-12-10: hidden raid loot isn't available yet, the pool fills in as it appears).
+// An item on Classic's stats stays in at its phase, and a pick of it is flagged (standards 43,
+// Effects).
 //
 // Phases:
 //   - 0: Forever now (it opened 2026-11-04 with no raid): dungeons, quests, crafting,
@@ -75,7 +82,9 @@ var poolPhaseNames = map[int]string{
 // The zones whose drops are raid loot, by phase, and the zones that are dungeons or
 // battlegrounds (db.json's zones).
 var (
-	raidZonePhase = map[int32]int{2159: phaseFirstRaids, 2717: phaseMoltenCore, 2677: phaseLater, 1977: phaseLater, 3429: phaseLater, 3428: phaseLater, 3456: phaseLater}
+	// Hyjal Summit (16597) and Barrow Deeps (16871) are Forever's area IDs, which
+	// tools/database/atlasloot.go gives their drops.
+	raidZonePhase = map[int32]int{2159: phaseFirstRaids, 16597: phaseFirstRaids, 16871: phaseFirstRaids, 2717: phaseMoltenCore, 2677: phaseLater, 1977: phaseLater, 3429: phaseLater, 3428: phaseLater, 3456: phaseLater}
 	dungeonZones  = []int32{209, 491, 717, 718, 719, 721, 722, 796, 1176, 1337, 1477, 1581, 1583, 1584, 2017, 2057, 2100, 2437, 2557, 16919}
 	pvpZones      = []int32{2597, 3277, 3358, 16611}
 	// The PvP reputations: the League of Arathor, the Defilers, the Frostwolf Clan, the
@@ -155,6 +164,9 @@ type contentEntry struct {
 	Phase   *int   `json:"phase"`
 	Include bool   `json:"include"`
 	Note    string `json:"note"`
+	// Raid is a raid source our data lacks, "<raid>, <boss>" (from AllTheThings, the item's raid
+	// icon on foreverchanges.pro, or the tier token a raid drops for it).
+	Raid string `json:"raid"`
 }
 
 func readContent(path string) (map[int32]contentEntry, error) {
@@ -391,6 +403,10 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 		}
 		unsourced := len(item.Sources) == 0 && unsourcedItems[item.Id]
 		phase, why, doubt, excluded := names.itemPhase(item, entry, listed, unsourced)
+		if excluded == "" && phase >= phaseFirstRaids && item.Id >= foreverFirstItemID &&
+			item.HiddenStats == proto.UIItem_HIDDEN_STATS_PARTIAL {
+			excluded = "raid loot whose stats Forever still hides: in once players loot it and its stats reach us"
+		}
 		if excluded != "" {
 			pool.Excluded = append(pool.Excluded, poolExcluded{item.Id, item.Name, slot, item.Ilvl, excluded})
 			continue
@@ -403,6 +419,11 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 		row.Pin = entry.Pin
 		for _, src := range item.Sources {
 			if s := names.describe(src); !slices.Contains(row.Sources, s) {
+				row.Sources = append(row.Sources, s)
+			}
+		}
+		if entry.Raid != "" {
+			if s := (poolSource{"raid", entry.Raid}); !slices.Contains(row.Sources, s) {
 				row.Sources = append(row.Sources, s)
 			}
 		}
