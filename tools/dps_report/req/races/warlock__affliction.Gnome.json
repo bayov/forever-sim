@@ -1,10 +1,9 @@
 {
- "gearSet": "level60_phase0_affliction_alliance",
+ "gearSet": "level60_phase1_affliction_alliance",
  "equipment": {
   "items": [
    {
-    "id": 14332,
-    "randomSuffix": 1865,
+    "id": 279484,
     "enchant": 2544
    },
    {
@@ -33,17 +32,15 @@
     "id": 228190
    },
    {
-    "id": 14334,
-    "randomSuffix": 1864,
+    "id": 279495,
     "enchant": 2544
    },
    {
-    "id": 14329,
-    "randomSuffix": 1857,
+    "id": 278463,
     "enchant": 1254966
    },
    {
-    "id": 12543
+    "id": 275982
    },
    {
     "id": 22433
@@ -55,7 +52,7 @@
     "id": 10455
    },
    {
-    "id": 20070,
+    "id": 278221,
     "enchant": 2568
    },
    {
@@ -63,10 +60,10 @@
     "enchant": 1219579
    },
    {
-    "id": 13396
+    "id": 278226
    }
   ]
  },
- "note": "Alliance: wears level60_phase0_affliction_alliance, the set without the Horde rewards",
- "how": "race_gear.py: Gnome is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_affliction. It wears level60_phase0_affliction_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "note": "Alliance: wears level60_phase1_affliction_alliance, the set without the Horde rewards",
+ "how": "race_gear.py: Gnome is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_affliction. It wears level60_phase1_affliction_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }
