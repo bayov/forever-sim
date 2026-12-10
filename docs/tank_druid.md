@@ -428,6 +428,59 @@ round against the re-tuned presets on the Dec 7 rules:
 Lacerate's and Primal Bite's threat cuts take 150 to 190 SafeDPS off every preset; the dodge and armor cut the
 healing needed by 41 to 51 at Balanced and Max survival, which is why Max survival gains.
 
+## Stat weights (2026-12-06)
+
+Weights of the tank score itself, not of DPS: `rotopt -weights` with `-tank` (`tools/rotopt/tankweights.go`).
+Each preset runs its shipped APL and tankbench gear (`tools/tankbench/req/druid_bear_<preset>.json`, the
+must-take talents `-5023033212310212551-055`) on the six scoring bosses. Each stat moves a step either side of
+the build (10 for an attribute, 20 for attack power and armor, 5 for Defense, 1 for a percent, 3 weapon DPS),
+both sides on the build's seed; the weight is the paired difference per point (`tankscore.PairedDiff`), the
+mean over the bosses. A percent stat's point is 1%, so hit and expertise read the mean of 1% either side.
+
+```
+rotopt -template druid_tank -apl ui/feral_tank_druid/apls/<preset>.apl.json \
+  -settings tools/tankbench/req/druid_bear_<preset>.json -tank <preset> \
+  -tank-encounter tools/encounters/{magmadar,golemagg,onyxia,broodlord,vaelastrasz,chromaggus}.json \
+  -weights -confirm-iters <n>
+```
+
+(the encounters comma separated, no spaces). Iterations for every error under 1 attack power: 10,000 at Max
+threat (41 sec on 32 threads), 45,000 at Balanced (57 sec), 360,000 at Max survival (7.5 min, 3 GB).
+
+In attack power equivalents (± the paired error):
+
+| Stat (per point) | Max threat (w=1/3) | Balanced (w=1) | Max survival (w=3) |
+|---|---|---|---|
+| Expertise (1%) | **78.1** ± 0.9 | **75.4** ± 0.8 | **92.6** ± 0.9 |
+| Hit (1%) | 35.0 ± 0.7 | 26.4 ± 0.7 | 49.1 ± 0.8 |
+| Crit (1%) | 25.1 ± 0.2 | 24.6 ± 0.3 | 26.1 ± 0.4 |
+| Dodge (1%) | 4.2 ± 0.5 | 13.1 ± 0.6 | 36.9 ± 0.7 |
+| Main-hand weapon DPS | 14.0 | 14.0 | 13.9 |
+| Defense | 1.03 ± 0.07 | 2.41 ± 0.08 | 5.36 ± 0.11 |
+| Stamina | 0.45 ± 0.01 | 1.38 ± 0.02 | 4.04 ± 0.01 |
+| Agility | 1.63 ± 0.04 | 2.25 ± 0.05 | 3.78 ± 0.06 |
+| Strength | 2.20 | 2.20 | 2.20 |
+| Attack power | 1.00 | 1.00 | 1.00 |
+| Armor (item) | 0.17 | 0.46 ± 0.01 | 0.80 ± 0.01 |
+| Bonus armor | 0.03 | 0.10 | 0.18 |
+| Score per attack power | 1.78 | 1.61 | 1.05 |
+| Tank score | 5,295.8 ± 3.2 | 3,820.9 ± 2.5 | 2,061.7 ± 1.5 |
+
+- **Expertise is the bear's best stat at every weight**: a point takes 1% off the boss's dodge and its parry
+  (the bear fights from the front), so it is worth 2 to 3 times a point of hit. Parry haste plays no part:
+  the scoring encounters turn it off (`docs/tank_sim.md`, parry haste).
+- **Expertise and hit are worth more at Max survival only against attack power.** Per point of score they fall
+  (expertise 139 → 97), but attack power falls further (1.78 → 1.05): the Max survival build Mauls less (40
+  Rage, its Rage goes to Frenzied Regeneration), so fewer of its hits scale with attack power, while landing an
+  attack still gains all of its threat. Crit, which scales with the hit, stays at 25 to 26 at every weight. The
+  Frenzied Regeneration explanation is not measured: a run without it would test it.
+- **The survival stats climb with the weight**: dodge 4 → 37, Stamina 0.45 → 4.0, Defense 1.0 → 5.4. Stamina
+  and armor count only through the healing needed. Item armor is worth about 4.5 times bonus armor, since Dire
+  Bear Form multiplies only the first.
+- The tool also prints each weight's two parts (SafeDPS and healing needed per point). They are unpaired means
+  without an error, and at these iterations their small values still change sign between runs (Balanced
+  expertise's healing part −0.35 at 10,000, +0.82 at 45,000), so the table keeps to the paired totals.
+
 ## Flask after the Natural flask cut (2026-11-12)
 
 Client 70862 halved the Natural flasks (30 Stamina, a 2% zone bonus), so each preset's flask was re-picked by its own objective (tank_fairness-20261111-1): the request against copies with each other flask, 3,000 iterations at seed 1, the winners at 10,000 on seeds 1 and 2 (`abtest`, paired, six-boss mean at the preset's weight). Max survival takes the Flask of the Titans: +115.9 ± 7.8 / +111.6 ± 7.6, -594.3 → **-478.3** (seed 1).

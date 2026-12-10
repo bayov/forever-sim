@@ -46,7 +46,7 @@ func main() {
 	bonusTalents := flag.Int("bonus-talents", -1, "override the player's extra talent points beyond what the level grants, e.g. 5 for the Forever beta's 16 points at level 20")
 	bonus := flag.String("bonus", "", "extra stats on top of the gear, to see how the answers move with better itemization, e.g. AttackPower=400,Stamina=100 (weapon DPS too, like MainHandDps=2)")
 	printStats := flag.Bool("print-stats", false, "print the player's final stats and exit")
-	weights := flag.Bool("weights", false, "print stat weights for the starting knobs at the first fight length and exit")
+	weights := flag.Bool("weights", false, "print stat weights for the starting knobs at the first fight length and exit; with -tank, the tank score's weights over every -tank-encounter")
 	talents := flag.String("talents", "", "override the player's talent string")
 	talentSearch := flag.Bool("talent-search", false, "search the talent tree with the starting knobs instead of the knobs (prints the best talent string)")
 	talentsFile := flag.String("talents-file", "", "score every talent string in this file (one per line) with the starting knobs, best first")
@@ -339,6 +339,16 @@ func main() {
 		if note := setup.hitStepNote(); note != "" {
 			fmt.Println(note)
 		}
+		return
+	}
+
+	if *weights && (tankObjective != nil || tankSlots != nil) {
+		// The tank score's weights, over every encounter (or the first fight length), at -confirm-iters.
+		ds := durations
+		if tankSlots == nil {
+			ds = durations[:1]
+		}
+		fmt.Print(setup.tankWeights(template.Build(start), ds, int32(*confirmIterations)))
 		return
 	}
 
