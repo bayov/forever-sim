@@ -499,3 +499,5 @@ Against the first list of 251: this pool counts every Phase 1 row, so it is larg
 ## Tier 1 chest, gloves and legs (2026-12-10)
 
 Held at phase 2 until a source is seen: the 55 pieces of sets 2098 to 2115 and the tokens 279024-26, 279034-39 carry `"t1Unsourced": true` in `tools/rotopt/phase0_content.json`. Only the shoulder (Kathris the Haunted), boots (Tracker Stillwind) and helm (Onyxia) tokens have a confirmed source, so the Tier 1 4P and 5P are out of reach for now. To flip: set `"phase": 1` on every `t1Unsourced` entry, rewrite the pool, re-rank.
+
+UPDATED 2026-12-10 (user ruling, standards 43): the report is end-of-phase BiS, so the `t1Unsourced` entries are back at phase 1. The flag stays to mark the unconfirmed source.
