@@ -168,9 +168,9 @@ func (hp *HunterPet) Initialize() {
 // behaviour, where every pet hits like a 2.0 sec pet.
 const ForeverPetHitScalesWithSpeed = true
 
-// ForeverPetAutoAttackMultiplier: Hunter Pet Scaling's -20% to the pet's auto attack damage since the
-// server hotfixes of 2026-12-08 (applyForeverRules).
-const ForeverPetAutoAttackMultiplier = 0.8
+// ForeverPetAutoAttackMultiplier: Hunter Pet Scaling's -17% to the pet's auto attack damage since server
+// hotfix push 114915 (2026-12-09, -20% since the hotfixes of 2026-12-08; applyForeverRules).
+const ForeverPetAutoAttackMultiplier = 0.83
 
 // The creature auto attack dps for level 60 in the client's ExpectedStat table (ExpansionID -2).
 const creatureAutoAttackDps60 = 60.4529
@@ -248,7 +248,8 @@ func (hp *HunterPet) applyForeverRules() {
 	// Blizzard's hotfixes of 2026-12-08: "Pet auto attack damage reduced by 20%. This is a fix to a bug
 	// that caused pets to unintentionally receive an increase". Server hotfix push 114672 (build 71346,
 	// wago.tools) gives Hunter Pet Scaling (415429) a new aura 344 effect (SpellEffect 1377932) of -20,
-	// mod auto attack damage percent: the white swing only, not the pet's abilities. The hawk scales
+	// mod auto attack damage percent: the white swing only, not the pet's abilities. Push 114915
+	// (2026-12-09 22:09 UTC, no Blizzard note) sends the same row at -17. The hawk scales
 	// from its own row (summon_hawk.go) and its swing is fitted to logs, so it keeps its damage.
 	hp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverPetAutoAttackMultiplier
 

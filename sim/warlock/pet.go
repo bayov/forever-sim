@@ -192,8 +192,8 @@ func (wp *WarlockPet) GetPet() *core.Pet {
 // by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase". Server
 // hotfix push 114854 (build 71346, wago.tools) gives Warlock Pet Scaling (416189) a new aura 344 effect
 // (SpellEffect 1377933) of -20, mod auto attack damage percent: the demon's melee swing only, not its
-// spells or abilities.
-const ForeverDemonAutoAttackMultiplier = 0.8
+// spells or abilities. Push 114915 (2026-12-09 22:09 UTC, no Blizzard note) sends the same row at -17.
+const ForeverDemonAutoAttackMultiplier = 0.83
 
 func (wp *WarlockPet) Initialize() {
 	// Here rather than at construction, which doesn't know the ruleset yet.
