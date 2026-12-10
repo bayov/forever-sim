@@ -1,6 +1,6 @@
 {
-"meta": {"build": "1.60.1.70938", "fetched": "2026-12-10T14:47Z", "source": "client beta 1.60.1.70938 Item and ItemSparse tables, and our client cache of 2026-11-15T21:36Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
-"counts": {"hidden": 7246, "hiddenGear": 2153, "inSimWithClassicStats": 1423, "inSimPartly": 21, "inSimFromWowhead": 467, "foreverNotInSim": 240, "revealedNotInSim": 14, "revealedGear": 5335},
+"meta": {"build": "1.60.1.70938", "fetched": "2026-12-10T20:03Z", "source": "client beta 1.60.1.70938 Item and ItemSparse tables, and our client cache of 2026-11-15T21:36Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
+"counts": {"hidden": 7246, "hiddenGear": 2153, "inSimWithClassicStats": 1423, "inSimPartly": 22, "inSimFromWowhead": 467, "foreverNotInSim": 239, "revealedNotInSim": 14, "revealedGear": 5335},
 "items": {
 "913": {"name": "Huge Ogre Sword", "simStats": "classic", "slot": "two-hand", "sources": [], "state": "hidden"},
 "1216": {"name": "Frost Bracers", "simStats": "classic", "slot": "wrist", "sources": [], "state": "hidden"},
@@ -1699,7 +1699,7 @@
 "278456": {"name": "Rootbinder's Boots", "simStats": "wowhead", "slot": "feet", "sources": ["Wowhead"], "state": "hidden"},
 "278457": {"name": "Starsong Circlet", "simStats": "wowhead", "slot": "head", "sources": ["Wowhead"], "state": "hidden"},
 "278458": {"name": "Bracers of Natural Order", "simStats": "wowhead", "slot": "wrist", "sources": ["Wowhead"], "state": "hidden"},
-"278459": {"slot": "feet", "sources": [], "state": "hidden"},
+"278459": {"name": "Direclaw Greaves", "simStats": "partial", "slot": "feet", "sources": [], "state": "hidden"},
 "278460": {"name": "Idol of the Wild Court", "simStats": "partial", "slot": "relic", "sources": ["Wowhead"], "state": "hidden"},
 "278461": {"name": "Secare'alas, Edge of Shattering Skies", "simStats": "wowhead", "slot": "one-hand", "sources": ["Wowhead"], "state": "hidden"},
 "278463": {"name": "Shriekstep Slippers", "simStats": "wowhead", "slot": "feet", "sources": ["Wowhead"], "state": "hidden"},

@@ -622,7 +622,7 @@ spec_caps() {
 	heal) ;;
 	*)
 		case "$1" in
-		ele | balance | mage_* | shadow | smite | affliction | demonology | destruction) echo spell:16 ;;
+		ele | balance | mage_* | shadow | smite | affliction | affliction_* | demonology | destruction | destruction_*) echo spell:16 ;;
 		*) echo melee:8 ;;
 		esac
 		;;
