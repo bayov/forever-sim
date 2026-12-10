@@ -10,15 +10,15 @@
     180
   ],
   "use_dur": 90,
-  "dps": 786.51,
+  "dps": 795.98,
   "made": "2026-12-10",
-  "sim": "c37381a40803",
+  "sim": "2e5821629db6",
   "slots": {
     "head": [
       {
         "id": 22267,
         "name": "Spellweaver's Turban",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "enchant": 2544,
@@ -27,14 +27,14 @@
       {
         "id": 278615,
         "name": "Crown of the Hollow Queen",
-        "dps": 780.45,
+        "dps": 789.92,
         "loss": 6.06,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 226935,
         "name": "Sorcerer's Crown",
-        "dps": 779.98,
+        "dps": 789.45,
         "loss": 6.53,
         "avail": "doubtful",
         "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Crown + Robes (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or bought at Mokvar after"
@@ -42,7 +42,7 @@
       {
         "id": 280455,
         "name": "Manaflare Crown",
-        "dps": 779.02,
+        "dps": 788.5,
         "loss": 7.48,
         "unsourced": true,
         "note": "Hyjal Summit tier set (item level 65, set 2098) · token: Onyxia's Lair, Onyxia (Corrupted Helm token)"
@@ -50,7 +50,7 @@
       {
         "id": 19105,
         "name": "Frost Runed Headdress",
-        "dps": 778.78,
+        "dps": 788.25,
         "loss": 7.73,
         "avail": "doubtful",
         "note": "No known source"
@@ -58,7 +58,7 @@
       {
         "id": 16914,
         "name": "Netherwind Crown",
-        "dps": 778.77,
+        "dps": 788.24,
         "loss": 7.74,
         "avail": "doubtful",
         "note": "Tier 2 helm on Classic stats: Forever still hides its stats (foreverchanges.pro, 2026-12-10) · AllTheThings has Onyxia drop Corrupted Helm tokens for the Tier 1 helms instead, so it may not drop in Forever"
@@ -67,7 +67,7 @@
         "id": 14332,
         "suffix": 1979,
         "name": "Eternal Crown of Frozen Wrath",
-        "dps": 778.12,
+        "dps": 787.59,
         "loss": 8.39,
         "note": "Random world drop · BoE · also Ghansurok (Hyjal)"
       },
@@ -75,7 +75,7 @@
         "id": 14312,
         "suffix": 1978,
         "name": "Celestial Crown of Frozen Wrath",
-        "dps": 777.63,
+        "dps": 787.1,
         "loss": 8.88,
         "note": "Random world drop · BoE"
       },
@@ -83,7 +83,7 @@
         "id": 10139,
         "suffix": 1978,
         "name": "High Councillor's Circlet of Frozen Wrath",
-        "dps": 777.63,
+        "dps": 787.1,
         "loss": 8.88,
         "note": "Random world drop · BoE"
       },
@@ -91,7 +91,7 @@
         "id": 10250,
         "suffix": 1978,
         "name": "Master's Hat of Frozen Wrath",
-        "dps": 777.63,
+        "dps": 787.1,
         "loss": 8.88,
         "note": "Random world drop · BoE"
       },
@@ -99,14 +99,14 @@
         "id": 14322,
         "suffix": 1978,
         "name": "Resplendent Circlet of Frozen Wrath",
-        "dps": 777.63,
+        "dps": 787.1,
         "loss": 8.88,
         "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 18727,
         "name": "Crimson Felt Hat",
-        "dps": 776.18,
+        "dps": 785.65,
         "loss": 10.33,
         "note": "Magistrate Barthilas (Stratholme)"
       },
@@ -114,7 +114,7 @@
         "id": 14307,
         "suffix": 1976,
         "name": "Bonecaster's Crown of Frozen Wrath",
-        "dps": 776.16,
+        "dps": 785.63,
         "loss": 10.35,
         "note": "Random world drop · BoE"
       },
@@ -122,7 +122,7 @@
         "id": 10219,
         "suffix": 1976,
         "name": "Elegant Circlet of Frozen Wrath",
-        "dps": 776.16,
+        "dps": 785.63,
         "loss": 10.35,
         "note": "Random world drop · BoE"
       },
@@ -130,7 +130,7 @@
         "id": 14293,
         "suffix": 1975,
         "name": "Arachnidian Circlet of Frozen Wrath",
-        "dps": 775.67,
+        "dps": 785.14,
         "loss": 10.84,
         "note": "Random world drop · BoE"
       },
@@ -138,7 +138,7 @@
         "id": 10097,
         "suffix": 1975,
         "name": "Councillor's Circlet of Frozen Wrath",
-        "dps": 775.67,
+        "dps": 785.14,
         "loss": 10.84,
         "note": "Random world drop · BoE"
       },
@@ -146,7 +146,7 @@
         "id": 10175,
         "suffix": 1975,
         "name": "Mystical Headwrap of Frozen Wrath",
-        "dps": 775.67,
+        "dps": 785.14,
         "loss": 10.84,
         "note": "Random world drop · BoE"
       },
@@ -154,26 +154,26 @@
         "id": 14281,
         "suffix": 1973,
         "name": "Opulent Crown of Frozen Wrath",
-        "dps": 774.2,
+        "dps": 783.67,
         "loss": 12.31
       },
       {
         "id": 15999,
         "name": "Spellpower Goggles Xtreme Plus",
-        "dps": 773.92,
+        "dps": 783.39,
         "loss": 12.59
       },
       {
         "id": 10061,
         "suffix": 990496,
         "name": "Duskwoven Turban of Magic",
-        "dps": 773.34,
+        "dps": 782.81,
         "loss": 13.17
       },
       {
         "id": 280072,
         "name": "Cowl of Dark Ambition",
-        "dps": 771.63,
+        "dps": 781.1,
         "loss": 14.88,
         "avail": "doubtful",
         "note": "Unbound Spirit · Blackmaw Hold · not in guides yet"
@@ -181,28 +181,28 @@
       {
         "id": 278280,
         "name": "Tempestwing Circlet",
-        "dps": 771.57,
+        "dps": 781.04,
         "loss": 14.94,
-        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 13390,
         "name": "The Postmaster's Band",
-        "dps": 768.81,
+        "dps": 778.28,
         "loss": 17.7,
         "note": "Postmaster Malown (Stratholme)"
       },
       {
         "id": 16698,
         "name": "Dreadmist Mask",
-        "dps": 768.03,
+        "dps": 777.5,
         "loss": 18.48,
         "note": "Darkmaster Gandling (Scholomance)"
       },
       {
         "id": 14140,
         "name": "Mooncloth Circlet",
-        "dps": 767.84,
+        "dps": 777.31,
         "loss": 18.67,
         "avail": "doubtful",
         "note": "Tailoring 280 · pattern drops mainly from world bosses and raids, 0.5% from Gordok Mage-Lord (Dire Maul) and 0.15% from Eternium Lockbox · BoE · Mooncloth"
@@ -210,190 +210,188 @@
     ],
     "neck": [
       {
-        "id": 22403,
-        "name": "Nacreous Shell Necklace",
-        "dps": 786.51,
+        "id": 278495,
+        "name": "King's Covenant",
+        "dps": 795.98,
         "loss": 0,
+        "unsourced": true,
         "bis": true,
         "enchant": 1249057,
-        "note": "price restored 2026-11-24 (warlock step 4): the Enhancement price pass of 5e556ff1e dropped it, not being on that list"
-      },
-      {
-        "id": 12103,
-        "name": "Star of Mystaria",
-        "dps": 784.35,
-        "loss": 2.16
-      },
-      {
-        "id": 18404,
-        "name": "Onyxia Tooth Pendant",
-        "dps": 784.35,
-        "loss": 2.16,
-        "note": "Quest: For All To See"
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
       },
       {
         "id": 19426,
         "name": "Orb of the Darkmoon",
-        "dps": 783.82,
-        "loss": 2.69,
+        "dps": 787.38,
+        "loss": 8.6,
         "note": "Quest: 1200 Tickets - Orb of the Darkmoon · Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11"
       },
       {
-        "id": 275736,
-        "name": "Horn of Ve'han",
-        "dps": 783.61,
-        "loss": 2.9,
-        "avail": "doubtful",
-        "note": "Quest: Work Well Done"
-      },
-      {
-        "id": 284097,
-        "name": "Everstaring Abomination Eye",
-        "dps": 780.2,
-        "loss": 6.31,
-        "unsourced": true,
-        "note": "Forever item with no source on wowhead yet"
-      },
-      {
-        "id": 22150,
-        "name": "Beads of Ogre Might",
-        "dps": 780.2,
-        "loss": 6.31,
-        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
-      },
-      {
-        "id": 22340,
-        "name": "Pendant of Celerity",
-        "dps": 780.2,
-        "loss": 6.31,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
-      },
-      {
-        "id": 276740,
-        "name": "Sentimental Locket",
-        "dps": 780.2,
-        "loss": 6.31
-      },
-      {
-        "id": 278298,
-        "name": "Skywarden Pendant",
-        "dps": 780.2,
-        "loss": 6.31,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "id": 22403,
+        "name": "Nacreous Shell Necklace",
+        "dps": 786.05,
+        "loss": 9.92,
+        "note": "price restored 2026-11-24 (warlock step 4): the Enhancement price pass of 5e556ff1e dropped it, not being on that list"
       },
       {
         "id": 278546,
         "name": "Shockseed Amulet",
-        "dps": 779.84,
-        "loss": 6.67,
-        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "dps": 784.3,
+        "loss": 11.68,
+        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
-        "id": 22149,
-        "name": "Beads of Ogre Mojo",
-        "dps": 779.84,
-        "loss": 6.67,
-        "note": "Quest: Falrin's Vendetta · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "id": 18404,
+        "name": "Onyxia Tooth Pendant",
+        "dps": 783.84,
+        "loss": 12.13,
+        "note": "Quest: For All To See"
       },
       {
         "id": 278453,
         "name": "Whisperchain Amulet",
-        "dps": 779.45,
-        "loss": 7.06,
+        "dps": 783.57,
+        "loss": 12.41,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
-      },
-      {
-        "id": 15856,
-        "name": "Archlight Talisman",
-        "dps": 779.24,
-        "loss": 7.27,
-        "note": "Quest: Hidden Treasures, Eastern Plaguelands"
-      },
-      {
-        "id": 14558,
-        "name": "Lady Maye's Pendant",
-        "dps": 779.12,
-        "loss": 7.39,
-        "unsourced": true,
-        "avail": "doubtful",
-        "note": "Classic world drop · Forever source unknown · Forever item with no source on wowhead yet"
-      },
-      {
-        "id": 274384,
-        "name": "Illegible Dogtags",
-        "dps": 778.87,
-        "loss": 7.64,
-        "avail": "doubtful",
-        "note": "Quest: Soldier's Solace"
       },
       {
         "id": 12929,
         "name": "Emberfury Talisman",
-        "dps": 778.86,
-        "loss": 7.65,
+        "dps": 782.97,
+        "loss": 13,
         "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire"
+      },
+      {
+        "id": 22149,
+        "name": "Beads of Ogre Mojo",
+        "dps": 782.86,
+        "loss": 13.12,
+        "note": "Quest: Falrin's Vendetta · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 14558,
+        "name": "Lady Maye's Pendant",
+        "dps": 782.65,
+        "loss": 13.33,
+        "avail": "doubtful",
+        "note": "Classic world drop · Forever source unknown"
+      },
+      {
+        "id": 274384,
+        "name": "Illegible Dogtags",
+        "dps": 782.23,
+        "loss": 13.75,
+        "avail": "doubtful",
+        "note": "Quest: Soldier's Solace"
+      },
+      {
+        "id": 15856,
+        "name": "Archlight Talisman",
+        "dps": 782.19,
+        "loss": 13.79,
+        "note": "Quest: Hidden Treasures, Eastern Plaguelands"
       },
       {
         "id": 287035,
         "name": "Demon Worshipper's Necklace",
-        "dps": 778.86,
-        "loss": 7.65,
+        "dps": 781.78,
+        "loss": 14.2,
         "note": "On AH ~20g"
       },
       {
         "id": 281636,
         "name": "Museum Keeper's Chain",
-        "dps": 778.65,
-        "loss": 7.86,
+        "dps": 781.6,
+        "loss": 14.38,
         "note": "Quest: Greater Friend of the Library (Forever quest, giver not in our data)"
       },
       {
         "id": 281281,
         "name": "Frost's Whisper Pendant",
-        "dps": 777.96,
-        "loss": 8.55,
+        "dps": 781.5,
+        "loss": 14.48,
         "avail": "doubtful",
         "note": "Quest: Halt the Hail"
       },
       {
+        "id": 18317,
+        "name": "Tempest Talisman",
+        "dps": 781.07,
+        "loss": 14.9
+      },
+      {
         "id": 18723,
         "name": "Animated Chain Necklace",
-        "dps": 777.39,
-        "loss": 9.12,
+        "dps": 780.89,
+        "loss": 15.09,
         "note": "Drop: Ramstein the Gorger, Stratholme"
+      },
+      {
+        "id": 12103,
+        "name": "Star of Mystaria",
+        "dps": 780.48,
+        "loss": 15.5
       },
       {
         "id": 282019,
         "name": "Braided Seer Stones",
-        "dps": 776.81,
-        "loss": 9.7,
+        "dps": 780.33,
+        "loss": 15.65
+      },
+      {
+        "id": 22150,
+        "name": "Beads of Ogre Might",
+        "dps": 780.14,
+        "loss": 15.84,
+        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
+      },
+      {
+        "id": 275736,
+        "name": "Horn of Ve'han",
+        "dps": 780.14,
+        "loss": 15.84,
+        "avail": "doubtful",
+        "note": "Quest: Work Well Done"
+      },
+      {
+        "id": 22340,
+        "name": "Pendant of Celerity",
+        "dps": 780.14,
+        "loss": 15.84,
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 276740,
+        "name": "Sentimental Locket",
+        "dps": 780.14,
+        "loss": 15.84
+      },
+      {
+        "id": 278298,
+        "name": "Skywarden Pendant",
+        "dps": 780.14,
+        "loss": 15.84,
         "unsourced": true,
-        "note": "Forever item with no source on wowhead yet"
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
-        "id": 18317,
-        "name": "Tempest Talisman",
-        "dps": 776.67,
-        "loss": 9.84
+        "id": 284097,
+        "name": "Everstaring Abomination Eye",
+        "dps": 780.1,
+        "loss": 15.88
       },
       {
-        "id": 19598,
-        "name": "Pebble of Kajaro",
-        "dps": 776.3,
-        "loss": 10.21
-      },
-      {
-        "id": 19599,
-        "name": "Pebble of Kajaro",
-        "dps": 776.3,
-        "loss": 10.21
+        "id": 259892,
+        "name": "Feardred's Cleansed Amulet",
+        "dps": 779.7,
+        "loss": 16.28
       }
     ],
     "shoulder": [
       {
         "id": 280454,
         "name": "Manaflare Mantle",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "unsourced": true,
         "bis": true,
@@ -402,21 +400,21 @@
       {
         "id": 278441,
         "name": "Dreamless Sky Epaulets",
-        "dps": 767.61,
+        "dps": 777.08,
         "loss": 18.9,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 273906,
         "name": "Manaflare Mantle",
-        "dps": 767.12,
+        "dps": 776.59,
         "loss": 19.39,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
       },
       {
         "id": 227808,
         "name": "Rugged Mantle of the Timbermaw",
-        "dps": 765.37,
+        "dps": 774.84,
         "loss": 21.14,
         "avail": "doubtful",
         "note": "Needs Tailoring to wear, the search checks it · Meilosh · Mantle of the Timbermaw (Loom blueprint unseen) + Mooncloth + 25 Winterfall Spirit Beads · the Loom blueprint is unsure, used by standards 42"
@@ -425,7 +423,7 @@
         "id": 14335,
         "suffix": 990447,
         "name": "Eternal Spaulders of Magic",
-        "dps": 759.63,
+        "dps": 769.1,
         "loss": 26.88,
         "note": "Random world drop · BoE"
       },
@@ -433,14 +431,14 @@
         "id": 10253,
         "suffix": 990447,
         "name": "Master's Mantle of Magic",
-        "dps": 759.63,
+        "dps": 769.1,
         "loss": 26.88,
         "note": "Random world drop · BoE"
       },
       {
         "id": 19059,
         "name": "Argent Shoulders",
-        "dps": 759.57,
+        "dps": 769.04,
         "loss": 26.94,
         "note": "Tailoring 290 · pattern ~40g from Argent Dawn quartermasters, Revered · 5 Mooncloth"
       },
@@ -448,7 +446,7 @@
         "id": 10142,
         "suffix": 1971,
         "name": "High Councillor's Mantle of Frozen Wrath",
-        "dps": 759.55,
+        "dps": 769.02,
         "loss": 26.96,
         "note": "Random world drop · BoE"
       },
@@ -456,14 +454,14 @@
         "id": 14325,
         "suffix": 1971,
         "name": "Resplendent Epaulets of Frozen Wrath",
-        "dps": 759.55,
+        "dps": 769.02,
         "loss": 26.96,
         "note": "Random world drop · BoE"
       },
       {
         "id": 19050,
         "name": "Mantle of the Timbermaw",
-        "dps": 759.5,
+        "dps": 768.98,
         "loss": 27,
         "avail": "doubtful",
         "note": "BoE · Loom + Timbermaw Revered · station blueprint not seen dropping yet · not on our AH yet"
@@ -472,7 +470,7 @@
         "id": 14316,
         "suffix": 1970,
         "name": "Celestial Pauldrons of Frozen Wrath",
-        "dps": 759.08,
+        "dps": 768.55,
         "loss": 27.43,
         "note": "Random world drop · BoE"
       },
@@ -480,35 +478,35 @@
         "id": 10210,
         "suffix": 1970,
         "name": "Elegant Mantle of Frozen Wrath",
-        "dps": 759.08,
+        "dps": 768.55,
         "loss": 27.43,
         "note": "Random world drop · BoE"
       },
       {
         "id": 278312,
         "name": "Frozen Shoulderpads",
-        "dps": 758.53,
+        "dps": 768,
         "loss": 27.98,
-        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, The Restoration of Ala'ro (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 11782,
         "name": "Boreal Mantle",
-        "dps": 758.49,
+        "dps": 767.96,
         "loss": 28.02,
         "note": "Warder Stilgiss (Blackrock Depths)"
       },
       {
         "id": 18681,
         "name": "Burial Shawl",
-        "dps": 757.88,
+        "dps": 767.35,
         "loss": 28.63
       },
       {
         "id": 14298,
         "suffix": 1968,
         "name": "Bonecaster's Spaulders of Frozen Wrath",
-        "dps": 757.65,
+        "dps": 767.12,
         "loss": 28.86,
         "note": "Random world drop · BoE"
       },
@@ -516,7 +514,7 @@
         "id": 10100,
         "suffix": 1968,
         "name": "Councillor's Shoulders of Frozen Wrath",
-        "dps": 757.65,
+        "dps": 767.12,
         "loss": 28.86,
         "note": "Random world drop · BoE"
       },
@@ -524,7 +522,7 @@
         "id": 10172,
         "suffix": 1968,
         "name": "Mystical Mantle of Frozen Wrath",
-        "dps": 757.65,
+        "dps": 767.12,
         "loss": 28.86,
         "note": "Random world drop · BoE"
       },
@@ -532,46 +530,46 @@
         "id": 14296,
         "suffix": 990433,
         "name": "Arachnidian Pauldrons of Magic",
-        "dps": 756.76,
+        "dps": 766.23,
         "loss": 29.75
       },
       {
         "id": 13374,
         "name": "Soulstealer Mantle",
-        "dps": 756.47,
+        "dps": 765.94,
         "loss": 30.04
       },
       {
         "id": 22412,
         "name": "Thuzadin Mantle",
-        "dps": 754.98,
+        "dps": 764.45,
         "loss": 31.53
       },
       {
         "id": 13185,
         "name": "Sunderseer Mantle",
-        "dps": 754.87,
+        "dps": 764.34,
         "loss": 31.64,
         "note": "Crystal Fang (Lower Blackrock Spire)"
       },
       {
         "id": 18720,
         "name": "Shroud of the Nathrezim",
-        "dps": 754.08,
+        "dps": 763.55,
         "loss": 32.43,
         "note": "Hel'nurath (Dire Maul East, summoned)"
       },
       {
         "id": 226936,
         "name": "Sorcerer's Mantle",
-        "dps": 754.06,
+        "dps": 763.53,
         "loss": 32.45,
         "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Mantle, Leggings (Rivendare, Strat), Boots (Forresten, Strat) · Anthion chain (Strat, Dire Maul), step gold unknown · or bought at Mokvar after"
       },
       {
         "id": 17732,
         "name": "Rotgrip Mantle",
-        "dps": 753.84,
+        "dps": 763.31,
         "loss": 32.67
       }
     ],
@@ -579,7 +577,7 @@
       {
         "id": 278539,
         "name": "Astral Veil",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
@@ -587,28 +585,28 @@
       {
         "id": 272411,
         "name": "Arcanoweave Cloak",
-        "dps": 784.2,
+        "dps": 793.67,
         "loss": 2.31,
         "note": "Pix Xizzix · 75 Reals"
       },
       {
         "id": 278270,
         "name": "Decayer's Drape",
-        "dps": 782.8,
+        "dps": 792.27,
         "loss": 3.71,
         "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 17078,
         "name": "Sapphiron Drape",
-        "dps": 777.49,
+        "dps": 786.96,
         "loss": 9.02,
         "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
       },
       {
         "id": 18204,
         "name": "Eskhandar's Pelt",
-        "dps": 777.31,
+        "dps": 786.78,
         "loss": 9.2,
         "note": "Barrow Deeps, Chillhowl (AllTheThings)"
       },
@@ -616,7 +614,7 @@
         "id": 10258,
         "suffix": 990410,
         "name": "Adventurer's Cape of Magic",
-        "dps": 775.27,
+        "dps": 784.74,
         "loss": 11.24,
         "note": "Random world drop · other suffixes on AH ~2.6g"
       },
@@ -624,7 +622,7 @@
         "id": 10249,
         "suffix": 990410,
         "name": "Master's Cloak of Magic",
-        "dps": 775.27,
+        "dps": 784.74,
         "loss": 11.24,
         "note": "Random world drop"
       },
@@ -632,7 +630,7 @@
         "id": 10267,
         "suffix": 990410,
         "name": "Masterwork Cape of Magic",
-        "dps": 775.27,
+        "dps": 784.74,
         "loss": 11.24,
         "note": "Random world drop"
       },
@@ -640,7 +638,7 @@
         "id": 15437,
         "suffix": 990410,
         "name": "Supreme Cape of Magic",
-        "dps": 775.27,
+        "dps": 784.74,
         "loss": 11.24,
         "note": "Random world drop"
       },
@@ -648,7 +646,7 @@
         "id": 13386,
         "suffix": 1965,
         "name": "Archivist Cape of Frozen Wrath",
-        "dps": 774.98,
+        "dps": 784.45,
         "loss": 11.53,
         "note": "Drop: Archivist Galford, Stratholme"
       },
@@ -656,7 +654,7 @@
         "id": 14331,
         "suffix": 1965,
         "name": "Eternal Cloak of Frozen Wrath",
-        "dps": 774.97,
+        "dps": 784.44,
         "loss": 11.54,
         "note": "Random world drop"
       },
@@ -664,7 +662,7 @@
         "id": 10138,
         "suffix": 1965,
         "name": "High Councillor's Cloak of Frozen Wrath",
-        "dps": 774.97,
+        "dps": 784.44,
         "loss": 11.54,
         "note": "Random world drop"
       },
@@ -672,7 +670,7 @@
         "id": 10212,
         "suffix": 1964,
         "name": "Elegant Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03,
         "note": "Random world drop"
       },
@@ -680,7 +678,7 @@
         "id": 15671,
         "suffix": 1964,
         "name": "Magnificent Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03,
         "note": "Random world drop"
       },
@@ -688,7 +686,7 @@
         "id": 10159,
         "suffix": 1964,
         "name": "Mercurial Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03,
         "note": "Random world drop"
       },
@@ -696,7 +694,7 @@
         "id": 10148,
         "suffix": 1964,
         "name": "Mighty Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03,
         "note": "Random world drop"
       },
@@ -704,7 +702,7 @@
         "id": 10224,
         "suffix": 1964,
         "name": "Nightshade Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03,
         "note": "Random world drop"
       },
@@ -712,35 +710,35 @@
         "id": 14321,
         "suffix": 1964,
         "name": "Resplendent Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03
       },
       {
         "id": 15681,
         "suffix": 1964,
         "name": "Triumphant Cloak of Frozen Wrath",
-        "dps": 774.48,
+        "dps": 783.95,
         "loss": 12.03,
         "note": "Random world drop"
       },
       {
         "id": 18510,
         "name": "Hide of the Wild",
-        "dps": 774.18,
+        "dps": 783.65,
         "loss": 12.33
       },
       {
         "id": 14300,
         "suffix": 1963,
         "name": "Bonecaster's Cape of Frozen Wrath",
-        "dps": 773.99,
+        "dps": 783.46,
         "loss": 12.52
       },
       {
         "id": 14313,
         "suffix": 1963,
         "name": "Celestial Cape of Frozen Wrath",
-        "dps": 773.99,
+        "dps": 783.46,
         "loss": 12.52,
         "note": "Random world drop"
       },
@@ -748,21 +746,21 @@
         "id": 10098,
         "suffix": 1963,
         "name": "Councillor's Cloak of Frozen Wrath",
-        "dps": 773.99,
+        "dps": 783.46,
         "loss": 12.52,
         "note": "Random world drop"
       },
       {
         "id": 18350,
         "name": "Amplifying Cloak",
-        "dps": 773.53,
+        "dps": 783,
         "loss": 12.98,
         "note": "Drop: Magister Kalendris, Dire Maul"
       },
       {
         "id": 11623,
         "name": "Spritecaster Cape",
-        "dps": 773.41,
+        "dps": 782.88,
         "loss": 13.1,
         "note": "Houndmaster Grebmar (Blackrock Depths)"
       }
@@ -771,7 +769,7 @@
       {
         "id": 280450,
         "name": "Manaflare Robes",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "unsourced": true,
         "bis": true,
@@ -781,82 +779,49 @@
       {
         "id": 14152,
         "name": "Robe of the Archmage",
-        "dps": 769.59,
-        "loss": 16.91,
+        "dps": 778.9,
+        "loss": 17.08,
         "cooldown": {
           "rank": 2,
-          "loss": 16.9
+          "loss": 17.06
         },
         "note": "Tailoring 295 · pattern from Firebrand Pyromancer (Blackrock Spire) 19% drop · BoP · mage only · 40 elemental essences"
       },
       {
+        "id": 13314,
+        "name": "Alanna's Embrace",
+        "dps": 771.64,
+        "loss": 24.34
+      },
+      {
         "id": 280057,
         "name": "Robes of Dark Summons",
-        "dps": 766.95,
-        "loss": 19.56,
+        "dps": 771.06,
+        "loss": 24.92,
         "avail": "doubtful",
         "note": "Impaan the Imprisoner · Blackmaw Hold · not in guides yet"
       },
       {
-        "id": 13314,
-        "name": "Alanna's Embrace",
-        "dps": 763.01,
-        "loss": 23.5
-      },
-      {
         "id": 21527,
         "name": "Darkwater Robes",
-        "dps": 762.02,
-        "loss": 24.48,
+        "dps": 770.32,
+        "loss": 25.65,
         "avail": "doubtful",
         "note": "Quest: The Wrath of Neptulon · Brood of Nozdormu chain · likely AQ gate"
       },
       {
         "id": 14136,
         "name": "Robe of Winter Night",
-        "dps": 761.92,
-        "loss": 24.59,
+        "dps": 769.88,
+        "loss": 26.1,
         "note": "Tailoring 245 · pattern from Cobalt Mageweaver (Winterspring) 0.8% drop · BoP · 12 Felcloth, 10 Runecloth bolts and elemental essences"
-      },
-      {
-        "id": 14328,
-        "suffix": 990589,
-        "name": "Eternal Chestguard of Magic",
-        "dps": 761.11,
-        "loss": 25.4,
-        "unsourced": true,
-        "note": "Random world drop · BoE · Forever item with no source on wowhead yet"
-      },
-      {
-        "id": 14336,
-        "suffix": 990589,
-        "name": "Eternal Wraps of Magic",
-        "dps": 761.11,
-        "loss": 25.4,
-        "note": "Random world drop · BoE · also Azuregos"
-      },
-      {
-        "id": 10254,
-        "suffix": 990589,
-        "name": "Master's Robe of Magic",
-        "dps": 761.11,
-        "loss": 25.4,
-        "note": "Random world drop · BoE · also Eternium Lockbox"
-      },
-      {
-        "id": 10246,
-        "suffix": 990589,
-        "name": "Master's Vest of Magic",
-        "dps": 761.11,
-        "loss": 25.4,
-        "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)"
       },
       {
         "id": 14328,
         "suffix": 1979,
         "name": "Eternal Chestguard of Frozen Wrath",
-        "dps": 761.09,
-        "loss": 25.42,
+        "dps": 769.19,
+        "loss": 26.78,
         "unsourced": true,
         "note": "Random world drop · BoE · Forever item with no source on wowhead yet"
       },
@@ -864,118 +829,151 @@
         "id": 14336,
         "suffix": 1979,
         "name": "Eternal Wraps of Frozen Wrath",
-        "dps": 761.09,
-        "loss": 25.42,
+        "dps": 769.19,
+        "loss": 26.78,
         "note": "Random world drop · BoE · also Azuregos"
       },
       {
         "id": 10143,
         "suffix": 1979,
         "name": "High Councillor's Robe of Frozen Wrath",
-        "dps": 761.09,
-        "loss": 25.42,
+        "dps": 769.19,
+        "loss": 26.78,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10135,
         "suffix": 1979,
         "name": "High Councillor's Tunic of Frozen Wrath",
-        "dps": 761.09,
-        "loss": 25.42,
+        "dps": 769.19,
+        "loss": 26.78,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10254,
         "suffix": 1979,
         "name": "Master's Robe of Frozen Wrath",
-        "dps": 761.09,
-        "loss": 25.42,
+        "dps": 769.19,
+        "loss": 26.78,
         "note": "Random world drop · BoE · also Eternium Lockbox"
       },
       {
         "id": 10246,
         "suffix": 1979,
         "name": "Master's Vest of Frozen Wrath",
-        "dps": 761.09,
-        "loss": 25.42,
+        "dps": 769.19,
+        "loss": 26.78,
         "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)"
+      },
+      {
+        "id": 278541,
+        "name": "Vest of Unshackled Beasts",
+        "dps": 768.99,
+        "loss": 26.99,
+        "conditional": [
+          {
+            "label": "vs Humanoids",
+            "rank": 3,
+            "loss": 21.24
+          }
+        ],
+        "note": "Hyjal Summit, The Restoration of Ala'ro (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 278236,
         "name": "Robe of Withered Boughs",
-        "dps": 760.69,
-        "loss": 25.82,
+        "dps": 768.99,
+        "loss": 26.99,
         "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 14317,
         "suffix": 1978,
         "name": "Celestial Silk Robes of Frozen Wrath",
-        "dps": 760.62,
-        "loss": 25.89,
+        "dps": 768.72,
+        "loss": 27.26,
         "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 14308,
         "suffix": 1978,
         "name": "Celestial Tunic of Frozen Wrath",
-        "dps": 760.62,
-        "loss": 25.89,
+        "dps": 768.72,
+        "loss": 27.26,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10215,
         "suffix": 1978,
         "name": "Elegant Robes of Frozen Wrath",
-        "dps": 760.62,
-        "loss": 25.89
+        "dps": 768.72,
+        "loss": 27.26
       },
       {
         "id": 10218,
         "suffix": 1978,
         "name": "Elegant Tunic of Frozen Wrath",
-        "dps": 760.62,
-        "loss": 25.89,
+        "dps": 768.72,
+        "loss": 27.26,
         "note": "Random world drop · BoE"
       },
       {
         "id": 14326,
         "suffix": 1978,
         "name": "Resplendent Robes of Frozen Wrath",
-        "dps": 760.62,
-        "loss": 25.89,
+        "dps": 768.72,
+        "loss": 27.26,
         "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 14318,
         "suffix": 1978,
         "name": "Resplendent Tunic of Frozen Wrath",
-        "dps": 760.62,
-        "loss": 25.89,
-        "unsourced": true,
-        "note": "Random world drop · BoE · Forever item with no source on wowhead yet"
-      },
-      {
-        "id": 278541,
-        "name": "Vest of Unshackled Beasts",
-        "dps": 760.34,
-        "loss": 26.16,
-        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "dps": 768.72,
+        "loss": 27.26,
+        "note": "Random world drop · BoE"
       },
       {
         "id": 226932,
         "name": "Sorcerer's Robes",
-        "dps": 759.18,
-        "loss": 27.33,
+        "dps": 767.7,
+        "loss": 28.27,
         "avail": "doubtful",
         "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Crown + Robes (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or bought at Mokvar after"
+      },
+      {
+        "id": 18385,
+        "name": "Robe of Everlasting Night",
+        "dps": 766.34,
+        "loss": 29.64,
+        "note": "Immol'thar (Dire Maul West)"
+      },
+      {
+        "id": 14340,
+        "name": "Freezing Lich Robes",
+        "dps": 763.98,
+        "loss": 32
+      },
+      {
+        "id": 11924,
+        "name": "Robes of the Royal Crown",
+        "dps": 763.72,
+        "loss": 32.26,
+        "note": "Emperor Dagran Thaurissan · Blackrock Depths"
+      },
+      {
+        "id": 13388,
+        "name": "The Postmaster's Tunic",
+        "dps": 762.24,
+        "loss": 33.74,
+        "note": "Postmaster Malown (Stratholme)"
       }
     ],
     "wrist": [
       {
         "id": 19595,
         "name": "Dryad's Wrist Bindings",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "enchant": 1220624,
@@ -984,7 +982,7 @@
       {
         "id": 19596,
         "name": "Dryad's Wrist Bindings",
-        "dps": 785.1,
+        "dps": 794.57,
         "loss": 1.41,
         "note": "Warsong Gulch Exalted"
       },
@@ -992,7 +990,7 @@
         "id": 14330,
         "suffix": 990410,
         "name": "Eternal Bindings of Magic",
-        "dps": 783.19,
+        "dps": 792.66,
         "loss": 3.32,
         "note": "Random world drop · BoE"
       },
@@ -1000,7 +998,7 @@
         "id": 10136,
         "suffix": 990410,
         "name": "High Councillor's Bracers of Magic",
-        "dps": 783.19,
+        "dps": 792.66,
         "loss": 3.32,
         "note": "Random world drop · BoE"
       },
@@ -1008,14 +1006,14 @@
         "id": 10248,
         "suffix": 990410,
         "name": "Master's Bracers of Magic",
-        "dps": 783.19,
+        "dps": 792.66,
         "loss": 3.32,
         "note": "Random world drop · BoE"
       },
       {
         "id": 226929,
         "name": "Sorcerer's Bindings",
-        "dps": 782.91,
+        "dps": 792.38,
         "loss": 3.6,
         "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Bindings (Blackrock Spire trash) + 15 Silithus Venom Samples + gold · bracer quest · or bought at Mokvar after"
       },
@@ -1023,7 +1021,7 @@
         "id": 10213,
         "suffix": 1965,
         "name": "Elegant Bracers of Frozen Wrath",
-        "dps": 782.89,
+        "dps": 792.36,
         "loss": 3.62,
         "note": "Random world drop · BoE"
       },
@@ -1031,7 +1029,7 @@
         "id": 11766,
         "suffix": 1965,
         "name": "Flameweave Cuffs of Frozen Wrath",
-        "dps": 782.89,
+        "dps": 792.36,
         "loss": 3.62,
         "note": "Lord Incendius (Blackrock Depths)"
       },
@@ -1039,14 +1037,14 @@
         "id": 13409,
         "suffix": 1965,
         "name": "Tearfall Bracers of Frozen Wrath",
-        "dps": 782.89,
+        "dps": 792.36,
         "loss": 3.62,
         "note": "The Unforgiven (Stratholme)"
       },
       {
         "id": 278210,
         "name": "Moonwake Bands",
-        "dps": 782.42,
+        "dps": 791.89,
         "loss": 4.09,
         "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -1054,7 +1052,7 @@
         "id": 14311,
         "suffix": 1964,
         "name": "Celestial Bindings of Frozen Wrath",
-        "dps": 782.4,
+        "dps": 791.87,
         "loss": 4.11,
         "note": "Random world drop · BoE"
       },
@@ -1062,7 +1060,7 @@
         "id": 14320,
         "suffix": 1964,
         "name": "Resplendent Bracelets of Frozen Wrath",
-        "dps": 782.4,
+        "dps": 791.87,
         "loss": 4.11,
         "note": "Random world drop · BoE"
       },
@@ -1070,7 +1068,7 @@
         "id": 14301,
         "suffix": 1963,
         "name": "Bonecaster's Bindings of Frozen Wrath",
-        "dps": 781.9,
+        "dps": 791.37,
         "loss": 4.61,
         "note": "Random world drop · BoE"
       },
@@ -1078,7 +1076,7 @@
         "id": 10096,
         "suffix": 1963,
         "name": "Councillor's Cuffs of Frozen Wrath",
-        "dps": 781.9,
+        "dps": 791.37,
         "loss": 4.61,
         "note": "Random world drop · BoE"
       },
@@ -1086,13 +1084,13 @@
         "id": 10173,
         "suffix": 1963,
         "name": "Mystical Bracers of Frozen Wrath",
-        "dps": 781.9,
+        "dps": 791.37,
         "loss": 4.61
       },
       {
         "id": 278928,
         "name": "Manaflow Bracers",
-        "dps": 781.89,
+        "dps": 791.36,
         "loss": 4.62,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -1100,7 +1098,7 @@
         "id": 14291,
         "suffix": 1962,
         "name": "Arachnidian Bracelets of Frozen Wrath",
-        "dps": 780.91,
+        "dps": 790.38,
         "loss": 5.6,
         "note": "Random world drop · BoE"
       },
@@ -1108,21 +1106,21 @@
         "id": 10059,
         "suffix": 1962,
         "name": "Duskwoven Bracers of Frozen Wrath",
-        "dps": 780.91,
+        "dps": 790.38,
         "loss": 5.6,
         "note": "Random world drop · BoE"
       },
       {
         "id": 18497,
         "name": "Sublime Wristguards",
-        "dps": 780.62,
+        "dps": 790.09,
         "loss": 5.89,
         "note": "Guard Mol'dar and Guard Slip'kik (Dire Maul North)"
       },
       {
         "id": 254123,
         "name": "Runecloth Cuffs",
-        "dps": 780.03,
+        "dps": 789.5,
         "loss": 6.48,
         "avail": "doubtful",
         "note": "Tailoring 250 · pattern from Pexmit (10g) · Quest: Threading a Solution (Hyjal)"
@@ -1130,14 +1128,14 @@
       {
         "id": 254063,
         "name": "Netherfroth Cuffs",
-        "dps": 779.81,
+        "dps": 789.28,
         "loss": 6.7,
         "note": "Tailoring 205 · pattern from Jim'bek for 60 Merchant's Favor (Friendly) · BoP"
       },
       {
         "id": 275390,
         "name": "Shallow Bindings",
-        "dps": 779.03,
+        "dps": 788.5,
         "loss": 7.48,
         "avail": "doubtful",
         "note": "Quest: Water of Hyjal"
@@ -1145,19 +1143,19 @@
       {
         "id": 11962,
         "name": "Manacle Cuffs",
-        "dps": 778.33,
+        "dps": 787.8,
         "loss": 8.18
       },
       {
         "id": 22313,
         "name": "Ironweave Bracers",
-        "dps": 778.22,
+        "dps": 787.7,
         "loss": 8.28
       },
       {
         "id": 14629,
         "name": "Necropile Cuffs",
-        "dps": 777.16,
+        "dps": 786.63,
         "loss": 9.35,
         "note": "Scholomance bosses (Necropile set)"
       }
@@ -1166,7 +1164,7 @@
       {
         "id": 280451,
         "name": "Manaflare Gloves",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "unsourced": true,
         "bis": true,
@@ -1174,185 +1172,190 @@
         "note": "Hyjal Summit tier set (item level 65, set 2098) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       },
       {
-        "id": 226930,
-        "name": "Sorcerer's Gauntlets",
-        "dps": 767.69,
-        "loss": 18.82,
-        "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Gloves + Magister's Belt · after the bracer quest · or bought at Mokvar after"
-      },
-      {
-        "id": 273905,
-        "name": "Manaflare Gloves",
-        "dps": 766.95,
-        "loss": 19.56,
-        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
-      },
-      {
         "id": 20716,
         "name": "Sandworm Skin Gloves",
-        "dps": 766.2,
-        "loss": 20.31,
+        "dps": 775.57,
+        "loss": 20.4,
         "avail": "doubtful",
         "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges"
       },
       {
-        "id": 287018,
-        "name": "Compound Gloves",
-        "dps": 765.62,
-        "loss": 20.89,
-        "note": "On AH ~26g"
+        "id": 273905,
+        "name": "Manaflare Gloves",
+        "dps": 774.57,
+        "loss": 21.41,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 226930,
+        "name": "Sorcerer's Gauntlets",
+        "dps": 774.43,
+        "loss": 21.55,
+        "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Gloves + Magister's Belt · after the bracer quest · or bought at Mokvar after"
       },
       {
         "id": 14333,
         "suffix": 990447,
         "name": "Eternal Gloves of Magic",
-        "dps": 764.45,
-        "loss": 22.06,
+        "dps": 773.75,
+        "loss": 22.23,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10251,
         "suffix": 990447,
         "name": "Master's Gloves of Magic",
-        "dps": 764.45,
-        "loss": 22.06,
+        "dps": 773.75,
+        "loss": 22.23,
         "note": "Random world drop · BoE"
+      },
+      {
+        "id": 14333,
+        "suffix": 1971,
+        "name": "Eternal Gloves of Frozen Wrath",
+        "dps": 773.67,
+        "loss": 22.31,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 10251,
+        "suffix": 1971,
+        "name": "Master's Gloves of Frozen Wrath",
+        "dps": 773.67,
+        "loss": 22.31,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 13253,
+        "name": "Hands of Power",
+        "dps": 773.32,
+        "loss": 22.66,
+        "note": "Quartermaster Zigris (Lower Blackrock Spire)"
       },
       {
         "id": 10140,
         "suffix": 1970,
         "name": "High Councillor's Gloves of Frozen Wrath",
-        "dps": 763.9,
-        "loss": 22.61,
+        "dps": 773.19,
+        "loss": 22.79,
         "note": "Random world drop · BoE"
       },
       {
         "id": 14323,
         "suffix": 1970,
         "name": "Resplendent Gauntlets of Frozen Wrath",
-        "dps": 763.9,
-        "loss": 22.61,
+        "dps": 773.19,
+        "loss": 22.79,
         "note": "Random world drop · BoE"
       },
       {
-        "id": 13253,
-        "name": "Hands of Power",
-        "dps": 763.76,
-        "loss": 22.75,
-        "note": "Quartermaster Zigris (Lower Blackrock Spire)"
+        "id": 287018,
+        "name": "Compound Gloves",
+        "dps": 773.04,
+        "loss": 22.93,
+        "note": "On AH ~26g"
       },
       {
         "id": 14314,
         "suffix": 1969,
         "name": "Celestial Handwraps of Frozen Wrath",
-        "dps": 762.94,
-        "loss": 23.57,
+        "dps": 772.23,
+        "loss": 23.75,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10214,
         "suffix": 1969,
         "name": "Elegant Gloves of Frozen Wrath",
-        "dps": 762.94,
-        "loss": 23.57,
+        "dps": 772.23,
+        "loss": 23.75,
         "note": "Random world drop · BoE"
       },
       {
         "id": 21318,
         "name": "Earth Warder's Gloves",
-        "dps": 762.72,
-        "loss": 23.79,
+        "dps": 772.02,
+        "loss": 23.96,
         "note": "Quest: Winterfall Activity (Timbermaw Hold)"
       },
       {
         "id": 14302,
         "suffix": 1968,
         "name": "Bonecaster's Gloves of Frozen Wrath",
-        "dps": 762.46,
-        "loss": 24.04
+        "dps": 771.75,
+        "loss": 24.23
       },
       {
         "id": 10099,
         "suffix": 1968,
         "name": "Councillor's Gloves of Frozen Wrath",
-        "dps": 762.46,
-        "loss": 24.04,
+        "dps": 771.75,
+        "loss": 24.23,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10176,
         "suffix": 990433,
         "name": "Mystical Gloves of Magic",
-        "dps": 761.57,
-        "loss": 24.94
+        "dps": 770.86,
+        "loss": 25.12
+      },
+      {
+        "id": 10176,
+        "suffix": 1967,
+        "name": "Mystical Gloves of Frozen Wrath",
+        "dps": 770.8,
+        "loss": 25.18
       },
       {
         "id": 14294,
         "suffix": 1966,
         "name": "Arachnidian Gloves of Frozen Wrath",
-        "dps": 761.03,
-        "loss": 25.48
+        "dps": 770.32,
+        "loss": 25.66
       },
       {
         "id": 10062,
         "suffix": 1966,
         "name": "Duskwoven Gloves of Frozen Wrath",
-        "dps": 761.03,
-        "loss": 25.48
+        "dps": 770.32,
+        "loss": 25.66
       },
       {
         "id": 14282,
         "suffix": 1966,
         "name": "Opulent Gloves of Frozen Wrath",
-        "dps": 761.03,
-        "loss": 25.48
+        "dps": 770.32,
+        "loss": 25.66
       },
       {
         "id": 13870,
         "name": "Frostweave Gloves",
-        "dps": 760.64,
-        "loss": 25.87
+        "dps": 770.17,
+        "loss": 25.81
+      },
+      {
+        "id": 278407,
+        "name": "Gloves of Flourishing Grace",
+        "dps": 770.14,
+        "loss": 25.83,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
       },
       {
         "id": 20717,
         "name": "Desert Bloom Gloves",
-        "dps": 760.44,
-        "loss": 26.07,
+        "dps": 769.85,
+        "loss": 26.13,
         "avail": "doubtful",
         "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges"
-      },
-      {
-        "id": 16705,
-        "name": "Dreadmist Wraps",
-        "dps": 760.32,
-        "loss": 26.19
-      },
-      {
-        "id": 22256,
-        "name": "Mana Shaping Handwraps",
-        "dps": 759.95,
-        "loss": 26.56,
-        "note": "Watchman Doomgrip and the Secret Safe (Blackrock Depths)"
-      },
-      {
-        "id": 254097,
-        "name": "Frothing Gloves",
-        "dps": 759.75,
-        "loss": 26.76,
-        "note": "Tailoring 235 · pattern ~1% drop from dungeon bosses (Hukku, Morphaz, Gerstahn) · BoP"
-      },
-      {
-        "id": 18693,
-        "name": "Shivery Handwraps",
-        "dps": 758.91,
-        "loss": 27.6
       }
     ],
     "waist": [
       {
         "id": 228190,
         "name": "Knowledge of the Timbermaw",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "note": "Needs Tailoring to wear, the search checks it · Meilosh · Wisdom of the Timbermaw + Mooncloth + 20 Winterfall Spirit Beads"
@@ -1360,21 +1363,20 @@
       {
         "id": 18405,
         "name": "Belt of the Archmage",
-        "dps": 777.49,
+        "dps": 786.96,
         "loss": 9.02,
-        "avail": "skipped",
         "note": "Skipped for now (user, 2026-12-06) · Tailoring 295 · pattern on AH ~131g · Loom on AH ~10g"
       },
       {
         "id": 11662,
         "name": "Ban'thok Sash",
-        "dps": 777.47,
+        "dps": 786.94,
         "loss": 9.04
       },
       {
         "id": 278659,
         "name": "Webwoven Sash",
-        "dps": 777.1,
+        "dps": 786.57,
         "loss": 9.41,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -1382,7 +1384,7 @@
         "id": 14337,
         "suffix": 1970,
         "name": "Eternal Cord of Frozen Wrath",
-        "dps": 774.3,
+        "dps": 783.77,
         "loss": 12.21,
         "note": "Random world drop · BoE"
       },
@@ -1390,7 +1392,7 @@
         "id": 10144,
         "suffix": 1970,
         "name": "High Councillor's Sash of Frozen Wrath",
-        "dps": 774.3,
+        "dps": 783.77,
         "loss": 12.21,
         "note": "Random world drop · BoE"
       },
@@ -1398,21 +1400,21 @@
         "id": 10255,
         "suffix": 1970,
         "name": "Master's Belt of Frozen Wrath",
-        "dps": 774.3,
+        "dps": 783.77,
         "loss": 12.21,
         "note": "Random world drop · BoE"
       },
       {
         "id": 272393,
         "name": "Magician's Cord",
-        "dps": 773.95,
+        "dps": 783.42,
         "loss": 12.56,
         "note": "Pix Xizzix · 100 Reals · mage, priest and warlock (Dec 1 hotfix)"
       },
       {
         "id": 20047,
         "name": "Highlander's Cloth Girdle",
-        "dps": 773.75,
+        "dps": 783.23,
         "loss": 12.75,
         "avail": "doubtful",
         "note": "League of Arathor Honored · Samuel Hawke · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
@@ -1421,7 +1423,7 @@
         "id": 10216,
         "suffix": 1969,
         "name": "Elegant Belt of Frozen Wrath",
-        "dps": 773.32,
+        "dps": 782.79,
         "loss": 13.19,
         "note": "Random world drop · BoE"
       },
@@ -1429,7 +1431,7 @@
         "id": 14327,
         "suffix": 1969,
         "name": "Resplendent Belt of Frozen Wrath",
-        "dps": 773.32,
+        "dps": 782.79,
         "loss": 13.19,
         "note": "Random world drop · BoE"
       },
@@ -1437,7 +1439,7 @@
         "id": 14304,
         "suffix": 1968,
         "name": "Bonecaster's Belt of Frozen Wrath",
-        "dps": 772.83,
+        "dps": 782.3,
         "loss": 13.68,
         "note": "Random world drop · BoE"
       },
@@ -1445,28 +1447,28 @@
         "id": 14309,
         "suffix": 1968,
         "name": "Celestial Belt of Frozen Wrath",
-        "dps": 772.83,
+        "dps": 782.3,
         "loss": 13.68,
         "note": "Random world drop · BoE"
       },
       {
         "id": 278272,
         "name": "Belt of Restorative Gales",
-        "dps": 772.69,
+        "dps": 782.16,
         "loss": 13.82,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 278428,
         "name": "Cincture of Possession",
-        "dps": 772.08,
+        "dps": 781.55,
         "loss": 14.43,
         "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 226934,
         "name": "Sorcerer's Belt",
-        "dps": 771.9,
+        "dps": 781.37,
         "loss": 14.61,
         "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Gloves + Magister's Belt · after the bracer quest · or bought at Mokvar after"
       },
@@ -1474,7 +1476,7 @@
         "id": 10103,
         "suffix": 990433,
         "name": "Councillor's Sash of Magic",
-        "dps": 771.88,
+        "dps": 781.35,
         "loss": 14.63,
         "note": "Random world drop · BoE"
       },
@@ -1482,13 +1484,13 @@
         "id": 10180,
         "suffix": 990433,
         "name": "Mystical Belt of Magic",
-        "dps": 771.88,
+        "dps": 781.35,
         "loss": 14.63
       },
       {
         "id": 19094,
         "name": "Stormpike Cloth Girdle",
-        "dps": 771.77,
+        "dps": 781.24,
         "loss": 14.74,
         "note": "Stormpike Honored · Alliance only"
       },
@@ -1496,40 +1498,40 @@
         "id": 14289,
         "suffix": 1966,
         "name": "Arachnidian Girdle of Frozen Wrath",
-        "dps": 771.37,
+        "dps": 780.84,
         "loss": 15.14
       },
       {
         "id": 14286,
         "suffix": 1966,
         "name": "Opulent Belt of Frozen Wrath",
-        "dps": 771.37,
+        "dps": 780.84,
         "loss": 15.14
       },
       {
         "id": 254083,
         "name": "Frothing Waistcord",
-        "dps": 770.45,
+        "dps": 779.92,
         "loss": 16.06,
         "note": "Tailoring 215 · pattern from Jim'bek for 60 Merchant's Favor (Friendly) · BoP"
       },
       {
         "id": 18475,
         "name": "Oddly Magical Belt",
-        "dps": 769.53,
+        "dps": 779.01,
         "loss": 16.97
       },
       {
         "id": 18740,
         "name": "Thuzadin Sash",
-        "dps": 768.4,
+        "dps": 777.87,
         "loss": 18.11,
         "note": "Nerub'enkan (Stratholme)"
       },
       {
         "id": 16702,
         "name": "Dreadmist Belt",
-        "dps": 768.15,
+        "dps": 777.62,
         "loss": 18.36,
         "note": "Trash (Scholomance, Stratholme)"
       }
@@ -1538,7 +1540,7 @@
       {
         "id": 280453,
         "name": "Manaflare Pants",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "unsourced": true,
         "bis": true,
@@ -1548,14 +1550,14 @@
       {
         "id": 273904,
         "name": "Manaflare Pants",
-        "dps": 768.48,
+        "dps": 777.95,
         "loss": 18.03,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
       },
       {
         "id": 278389,
         "name": "Wildweave Pants",
-        "dps": 767.98,
+        "dps": 777.45,
         "loss": 18.53,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -1563,7 +1565,7 @@
         "id": 14334,
         "suffix": 1978,
         "name": "Eternal Sarong of Frozen Wrath",
-        "dps": 767.33,
+        "dps": 776.8,
         "loss": 19.18,
         "note": "Prince Tortheldrin (Dire Maul West) · also random world drop · BoE"
       },
@@ -1571,7 +1573,7 @@
         "id": 10141,
         "suffix": 1978,
         "name": "High Councillor's Pants of Frozen Wrath",
-        "dps": 767.33,
+        "dps": 776.8,
         "loss": 19.18,
         "note": "Random world drop · BoE"
       },
@@ -1579,14 +1581,14 @@
         "id": 10252,
         "suffix": 1978,
         "name": "Master's Leggings of Frozen Wrath",
-        "dps": 767.33,
+        "dps": 776.8,
         "loss": 19.18,
         "note": "Random world drop · BoE"
       },
       {
         "id": 13170,
         "name": "Skyshroud Leggings",
-        "dps": 767.16,
+        "dps": 776.63,
         "loss": 19.35,
         "note": "Highlord Omokk (Lower Blackrock Spire)"
       },
@@ -1594,29 +1596,29 @@
         "id": 10217,
         "suffix": 1977,
         "name": "Elegant Leggings of Frozen Wrath",
-        "dps": 766.85,
+        "dps": 776.32,
         "loss": 19.66,
         "note": "Random world drop · BoE"
       },
       {
         "id": 22752,
         "name": "Sentinel's Silk Leggings",
-        "dps": 766.42,
+        "dps": 775.89,
         "loss": 20.09,
         "note": "Alliance only · Silverwing Sentinels Exalted · Illiyana Moonblaze"
       },
       {
         "id": 278520,
         "name": "Moonscribe Trousers",
-        "dps": 766.11,
+        "dps": 775.58,
         "loss": 20.4,
-        "note": "Hyjal Summit, Time-Lost Battalion Controller (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Time-Lost Battalion (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 14315,
         "suffix": 1976,
         "name": "Celestial Kilt of Frozen Wrath",
-        "dps": 765.89,
+        "dps": 775.36,
         "loss": 20.62,
         "note": "Random world drop · BoE"
       },
@@ -1624,7 +1626,7 @@
         "id": 14324,
         "suffix": 1976,
         "name": "Resplendent Sarong of Frozen Wrath",
-        "dps": 765.89,
+        "dps": 775.36,
         "loss": 20.62,
         "note": "Random world drop · BoE"
       },
@@ -1632,7 +1634,7 @@
         "id": 14305,
         "suffix": 1975,
         "name": "Bonecaster's Sarong of Frozen Wrath",
-        "dps": 765.41,
+        "dps": 774.89,
         "loss": 21.09,
         "note": "Random world drop · BoE"
       },
@@ -1640,14 +1642,14 @@
         "id": 10101,
         "suffix": 1975,
         "name": "Councillor's Pants of Frozen Wrath",
-        "dps": 765.41,
+        "dps": 774.89,
         "loss": 21.09,
         "note": "Random world drop · BoE"
       },
       {
         "id": 278934,
         "name": "Dreadspun Legwraps",
-        "dps": 764.57,
+        "dps": 774.04,
         "loss": 21.94,
         "note": "Barrow Deeps, Khalith the Dreadspinner (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -1655,7 +1657,7 @@
         "id": 14295,
         "suffix": 1974,
         "name": "Arachnidian Legguards of Frozen Wrath",
-        "dps": 764.46,
+        "dps": 773.93,
         "loss": 22.05,
         "note": "Random world drop · BoE"
       },
@@ -1663,14 +1665,14 @@
         "id": 10177,
         "suffix": 1974,
         "name": "Mystical Leggings of Frozen Wrath",
-        "dps": 764.46,
+        "dps": 773.93,
         "loss": 22.05
       },
       {
         "id": 10064,
         "suffix": 1973,
         "name": "Duskwoven Pants of Frozen Wrath",
-        "dps": 763.98,
+        "dps": 773.45,
         "loss": 22.53,
         "note": "Random world drop · BoE"
       },
@@ -1678,13 +1680,13 @@
         "id": 14283,
         "suffix": 1973,
         "name": "Opulent Leggings of Frozen Wrath",
-        "dps": 763.98,
+        "dps": 773.45,
         "loss": 22.53
       },
       {
         "id": 226933,
         "name": "Sorcerer's Leggings",
-        "dps": 763.41,
+        "dps": 772.88,
         "loss": 23.1,
         "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Mantle, Leggings (Rivendare, Strat), Boots (Forresten, Strat) · Anthion chain (Strat, Dire Maul), step gold unknown · or bought at Mokvar after"
       },
@@ -1692,33 +1694,33 @@
         "id": 14274,
         "suffix": 990496,
         "name": "Gaea's Leggings of Magic",
-        "dps": 763.19,
+        "dps": 772.67,
         "loss": 23.31
       },
       {
         "id": 12965,
         "name": "Spiritshroud Leggings",
-        "dps": 760.76,
+        "dps": 770.24,
         "loss": 25.74,
         "note": "The Beast (Upper Blackrock Spire)"
       },
       {
         "id": 280025,
         "name": "Leggings of Curation",
-        "dps": 760.76,
+        "dps": 770.23,
         "loss": 25.75
       },
       {
         "id": 13389,
         "name": "The Postmaster's Trousers",
-        "dps": 757.88,
+        "dps": 767.35,
         "loss": 28.63,
         "note": "Postmaster Malown (Stratholme)"
       },
       {
         "id": 270127,
         "name": "Incanter's Pantaloons",
-        "dps": 757.81,
+        "dps": 767.28,
         "loss": 28.7
       }
     ],
@@ -1726,7 +1728,7 @@
       {
         "id": 280452,
         "name": "Manaflare Boots",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "unsourced": true,
         "bis": true,
@@ -1736,193 +1738,203 @@
       {
         "id": 273907,
         "name": "Manaflare Boots",
-        "dps": 767.87,
-        "loss": 18.64,
+        "dps": 774.51,
+        "loss": 21.46,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
       },
       {
         "id": 10247,
         "suffix": 990447,
         "name": "Master's Boots of Magic",
-        "dps": 766.52,
-        "loss": 19.99,
+        "dps": 774.05,
+        "loss": 21.92,
         "note": "Random world drop · BoE"
       },
       {
         "id": 14329,
         "suffix": 1971,
         "name": "Eternal Boots of Frozen Wrath",
-        "dps": 766.45,
-        "loss": 20.06,
+        "dps": 773.98,
+        "loss": 21.99,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10137,
         "suffix": 1971,
         "name": "High Councillor's Boots of Frozen Wrath",
-        "dps": 766.45,
-        "loss": 20.06,
+        "dps": 773.98,
+        "loss": 21.99,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 10247,
+        "suffix": 1971,
+        "name": "Master's Boots of Frozen Wrath",
+        "dps": 773.98,
+        "loss": 21.99,
         "note": "Random world drop · BoE"
       },
       {
         "id": 14310,
         "suffix": 1970,
         "name": "Celestial Slippers of Frozen Wrath",
-        "dps": 765.96,
-        "loss": 20.55,
+        "dps": 773.5,
+        "loss": 22.48,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10211,
         "suffix": 1970,
         "name": "Elegant Boots of Frozen Wrath",
-        "dps": 765.96,
-        "loss": 20.55,
+        "dps": 773.5,
+        "loss": 22.48,
         "note": "Random world drop · BoE"
       },
       {
         "id": 14319,
         "suffix": 1970,
         "name": "Resplendent Boots of Frozen Wrath",
-        "dps": 765.96,
-        "loss": 20.55,
+        "dps": 773.5,
+        "loss": 22.48,
         "note": "Random world drop · BoE"
-      },
-      {
-        "id": 226931,
-        "name": "Sorcerer's Sandals",
-        "dps": 765.85,
-        "loss": 20.66,
-        "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Mantle, Leggings (Rivendare, Strat), Boots (Forresten, Strat) · Anthion chain (Strat, Dire Maul), step gold unknown · or bought at Mokvar after"
-      },
-      {
-        "id": 11822,
-        "name": "Omnicast Boots",
-        "dps": 765.06,
-        "loss": 21.45
       },
       {
         "id": 275606,
         "name": "Venomspew Footpads",
-        "dps": 764.72,
-        "loss": 21.79,
+        "dps": 772.32,
+        "loss": 23.66,
         "note": "Tailoring 295 · pattern from Mishta (Silithus) 7.5g"
       },
       {
-        "id": 18307,
-        "name": "Riptide Shoes",
-        "dps": 764.58,
-        "loss": 21.93,
-        "note": "Hydrospawn (Dire Maul East)"
+        "id": 226931,
+        "name": "Sorcerer's Sandals",
+        "dps": 772.31,
+        "loss": 23.67,
+        "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Mantle, Leggings (Rivendare, Strat), Boots (Forresten, Strat) · Anthion chain (Strat, Dire Maul), step gold unknown · or bought at Mokvar after"
       },
       {
         "id": 10095,
         "suffix": 1968,
         "name": "Councillor's Boots of Frozen Wrath",
-        "dps": 764.51,
-        "loss": 22,
+        "dps": 772.05,
+        "loss": 23.93,
         "note": "Random world drop · BoE"
       },
       {
-        "id": 18102,
-        "name": "Dragonrider Boots",
-        "dps": 764.06,
-        "loss": 22.45
+        "id": 11822,
+        "name": "Omnicast Boots",
+        "dps": 771.69,
+        "loss": 24.29
+      },
+      {
+        "id": 18307,
+        "name": "Riptide Shoes",
+        "dps": 771.26,
+        "loss": 24.72,
+        "note": "Hydrospawn (Dire Maul East)"
       },
       {
         "id": 14299,
         "suffix": 990433,
         "name": "Bonecaster's Boots of Magic",
-        "dps": 763.61,
-        "loss": 22.9,
+        "dps": 771.14,
+        "loss": 24.84,
         "note": "Random world drop · BoE"
       },
       {
         "id": 10179,
         "suffix": 990433,
         "name": "Mystical Boots of Magic",
-        "dps": 763.61,
-        "loss": 22.9
+        "dps": 771.14,
+        "loss": 24.84
+      },
+      {
+        "id": 14299,
+        "suffix": 1967,
+        "name": "Bonecaster's Boots of Frozen Wrath",
+        "dps": 771.08,
+        "loss": 24.9,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 10179,
+        "suffix": 1967,
+        "name": "Mystical Boots of Frozen Wrath",
+        "dps": 771.08,
+        "loss": 24.9
       },
       {
         "id": 14290,
         "suffix": 1966,
         "name": "Arachnidian Footpads of Frozen Wrath",
-        "dps": 763.06,
-        "loss": 23.45
+        "dps": 770.6,
+        "loss": 25.38
       },
       {
         "id": 10058,
         "suffix": 1966,
         "name": "Duskwoven Sandals of Frozen Wrath",
-        "dps": 763.06,
-        "loss": 23.45,
+        "dps": 770.6,
+        "loss": 25.38,
         "note": "Random world drop · BoE"
       },
       {
         "id": 14285,
         "suffix": 1966,
         "name": "Opulent Boots of Frozen Wrath",
-        "dps": 763.06,
-        "loss": 23.45
+        "dps": 770.6,
+        "loss": 25.38
+      },
+      {
+        "id": 18102,
+        "name": "Dragonrider Boots",
+        "dps": 770.51,
+        "loss": 25.47
       },
       {
         "id": 254109,
         "name": "Frothing Sandals",
-        "dps": 762.65,
-        "loss": 23.86,
+        "dps": 769.32,
+        "loss": 26.66,
         "note": "Tailoring 235 · pattern from Jim'bek for 90 Merchant's Favor (Honored) · BoP"
       },
       {
         "id": 279268,
         "name": "Rime-encrusted Boots",
-        "dps": 761.55,
-        "loss": 24.96,
+        "dps": 769.23,
+        "loss": 26.75,
         "avail": "doubtful",
         "note": "Tailoring 300 · needs Malleable Essence of Nature, disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · pattern has no known source · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279317 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
       },
       {
         "id": 254129,
         "name": "Ghostweave Boots",
-        "dps": 761.24,
-        "loss": 25.27
-      },
-      {
-        "id": 14631,
-        "name": "Necropile Boots",
-        "dps": 760.65,
-        "loss": 25.86,
-        "note": "Scholomance bosses (Necropile set)"
-      },
-      {
-        "id": 20054,
-        "name": "Highlander's Cloth Boots",
-        "dps": 759.86,
-        "loss": 26.65,
-        "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed"
-      },
-      {
-        "id": 13391,
-        "name": "The Postmaster's Treads",
-        "dps": 758.87,
-        "loss": 27.64,
-        "note": "Drop: Postmaster Malown, Stratholme"
+        "dps": 768.86,
+        "loss": 27.12
       }
     ],
     "finger": [
       {
         "id": 278395,
         "name": "Band of the Bound Wyrm",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
+        "unsourced": true,
         "bis": true,
+        "conditional": [
+          {
+            "label": "vs Demons",
+            "rank": 1,
+            "loss": 0,
+            "bis": true
+          }
+        ],
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 22339,
         "name": "Rune Band of Wizardry",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
@@ -1930,459 +1942,435 @@
       {
         "id": 272406,
         "name": "Channeler's Ring",
-        "dps": 785.41,
-        "loss": 1.1,
+        "dps": 794.56,
+        "loss": 1.42,
         "note": "Pix Xizzix · 75 Reals"
-      },
-      {
-        "id": 278426,
-        "name": "Gloomrunner's Ring",
-        "dps": 783.58,
-        "loss": 2.93,
-        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
-      },
-      {
-        "id": 12543,
-        "name": "Songstone of Ironforge",
-        "dps": 783.29,
-        "loss": 3.22,
-        "note": "Alliance only · Horde gets Eye of Orgrimmar from the same chain"
       },
       {
         "id": 275982,
         "name": "Warden's Signet of Brilliance",
-        "dps": 783.19,
-        "loss": 3.32,
+        "dps": 793.83,
+        "loss": 2.15,
         "unsourced": true,
         "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
-      },
-      {
-        "id": 19325,
-        "name": "Don Julio's Band",
-        "dps": 782.66,
-        "loss": 3.85,
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
       },
       {
         "id": 275977,
         "name": "Watcher's Signet of Brilliance",
-        "dps": 782.01,
-        "loss": 4.5,
+        "dps": 792.64,
+        "loss": 3.33,
         "unsourced": true,
         "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
       },
       {
+        "id": 12543,
+        "name": "Songstone of Ironforge",
+        "dps": 792.57,
+        "loss": 3.4,
+        "note": "Alliance only · Horde gets Eye of Orgrimmar from the same chain"
+      },
+      {
+        "id": 19325,
+        "name": "Don Julio's Band",
+        "dps": 791.75,
+        "loss": 4.23,
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
+      },
+      {
+        "id": 21563,
+        "name": "Don Rodrigo's Band",
+        "dps": 790.34,
+        "loss": 5.64,
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
+      },
+      {
+        "id": 22433,
+        "name": "Don Mauricio's Band of Domination",
+        "dps": 790.27,
+        "loss": 5.7,
+        "note": "Skipped for now (user, 2026-12-06) · Drop: Darkmaster Gandling, Scholomance"
+      },
+      {
         "id": 278921,
         "name": "Ring of Violet Diamonds",
-        "dps": 780.77,
-        "loss": 5.74,
+        "dps": 790.13,
+        "loss": 5.85,
         "note": "Barrow Deeps, Amethrax (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 13001,
         "name": "Maiden's Circle",
-        "dps": 780.67,
-        "loss": 5.84,
+        "dps": 789.95,
+        "loss": 6.03,
         "note": "On AH ~80g"
       },
       {
-        "id": 280015,
-        "name": "Venomvessel Ring",
-        "dps": 780.04,
-        "loss": 6.47
-      },
-      {
-        "id": 21563,
-        "name": "Don Rodrigo's Band",
-        "dps": 779.68,
-        "loss": 6.83,
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
+        "id": 275973,
+        "name": "Tracker's Signet of Brilliance",
+        "dps": 789.68,
+        "loss": 6.3,
+        "unsourced": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
       },
       {
         "id": 18314,
         "name": "Ring of Demonic Guile",
-        "dps": 779.66,
-        "loss": 6.85,
+        "dps": 789.19,
+        "loss": 6.78,
         "note": "Drop: Alzzin the Wildshaper, Dire Maul East"
-      },
-      {
-        "id": 22433,
-        "name": "Don Mauricio's Band of Domination",
-        "dps": 779.65,
-        "loss": 6.86,
-        "avail": "skipped",
-        "note": "Skipped for now (user, 2026-12-06) · Drop: Darkmaster Gandling, Scholomance"
       },
       {
         "id": 276073,
         "name": "Band of the Damned",
-        "dps": 779.11,
-        "loss": 7.4,
+        "dps": 788.89,
+        "loss": 7.09,
         "note": "Drop: Vectus, Scholomance"
       },
       {
         "id": 275738,
         "name": "Jereman's Bauble",
-        "dps": 779.11,
-        "loss": 7.4,
+        "dps": 788.89,
+        "loss": 7.09,
         "avail": "doubtful",
         "note": "Quest: Return to Jereman"
       },
       {
-        "id": 275973,
-        "name": "Tracker's Signet of Brilliance",
-        "dps": 779.05,
-        "loss": 7.45,
-        "unsourced": true,
-        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
-      },
-      {
         "id": 18403,
         "name": "Dragonslayer's Signet",
-        "dps": 778.61,
-        "loss": 7.9,
+        "dps": 788.84,
+        "loss": 7.14,
         "note": "Quest: For All To See"
-      },
-      {
-        "id": 279512,
-        "name": "Ring of Feral Hunger",
-        "dps": 777.92,
-        "loss": 8.59,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 275969,
         "name": "Initiate's Signet of Brilliance",
-        "dps": 777.87,
-        "loss": 8.63,
-        "unsourced": true,
+        "dps": 788.5,
+        "loss": 7.48,
         "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 278426,
+        "name": "Gloomrunner's Ring",
+        "dps": 788.24,
+        "loss": 7.74,
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280015,
+        "name": "Venomvessel Ring",
+        "dps": 788.22,
+        "loss": 7.76
+      },
+      {
+        "id": 279512,
+        "name": "Ring of Feral Hunger",
+        "dps": 787.74,
+        "loss": 8.24,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 19522,
         "name": "Lorekeeper's Ring",
-        "dps": 777.85,
-        "loss": 8.66,
+        "dps": 787.19,
+        "loss": 8.79,
         "note": "Silverwing Sentinels Honored, Alliance only"
-      },
-      {
-        "id": 13392,
-        "name": "The Postmaster's Seal",
-        "dps": 777.49,
-        "loss": 9.02,
-        "note": "Drop: Postmaster Malown, Stratholme"
-      },
-      {
-        "id": 284253,
-        "name": "Eternally Frozen Band",
-        "dps": 777.43,
-        "loss": 9.08,
-        "note": "Drop: Kashoch the Reaver, Winterspring"
       },
       {
         "id": 17045,
         "name": "Blood of the Martyr",
-        "dps": 777.33,
-        "loss": 9.18,
+        "dps": 787.15,
+        "loss": 8.83,
         "note": "Quest: Aurius' Reckoning, Stratholme"
       },
       {
         "id": 19109,
         "name": "Deep Rooted Ring",
-        "dps": 777.33,
-        "loss": 9.18,
+        "dps": 787.15,
+        "loss": 8.83,
         "unsourced": true,
         "avail": "doubtful",
         "note": "No known source · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 284253,
+        "name": "Eternally Frozen Band",
+        "dps": 786.79,
+        "loss": 9.19,
+        "note": "Drop: Kashoch the Reaver, Winterspring"
+      },
+      {
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet",
+        "dps": 786.74,
+        "loss": 9.24,
+        "note": "Hyjal Summit, The Wild King (Wowhead, 2026-12-10) · stats from Wowhead's Forever listing (2026-12-10)"
       }
     ],
     "trinket": [
       {
         "id": 10455,
         "name": "Chained Essence of Eranikus",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "conditional": [
           {
             "label": "vs Trolls",
             "rank": 1,
-            "loss": -15.8,
+            "loss": 0,
             "bis": true
           },
           {
             "label": "vs 4 mobs",
             "rank": 1,
-            "loss": -47.5,
+            "loss": 0,
             "bis": true
           }
         ],
         "cooldown": {
-          "loss": 15.44
+          "loss": 15.48
         },
         "note": "Quest: The Essence of Eranikus, Sunken Temple"
       },
       {
         "id": 272438,
         "name": "Weakness Analyzer",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "cooldown": {
           "rank": 2,
-          "loss": 0.97
+          "loss": 1
         },
         "note": "Pix Xizzix · 125 Reals · unique with ACA"
       },
       {
         "id": 12930,
         "name": "Briarwood Reed",
-        "dps": 784.17,
-        "loss": 2.34,
+        "dps": 793.56,
+        "loss": 2.42,
         "conditional": [
           {
             "label": "in marsh or swamp",
             "rank": 1,
-            "loss": -6.57,
+            "loss": -6.52,
             "bis": true
           }
         ],
         "note": "Drop: Jed Runewatcher, Lower Blackrock Spire"
       },
       {
-        "id": 22268,
-        "name": "Draconic Infused Emblem",
-        "dps": 783.92,
-        "loss": 2.59,
-        "conditional": [
-          {
-            "label": "vs Dragonkin",
-            "rank": 1,
-            "loss": -3.89,
-            "bis": true
-          }
-        ],
-        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
-      },
-      {
         "id": 274759,
         "name": "Everlook Pathcarver",
-        "dps": 783.16,
-        "loss": 3.35,
+        "dps": 792.53,
+        "loss": 3.45,
         "cooldown": {
-          "loss": 10.05
+          "loss": 10.3
         },
         "note": "Zippie Fizzbolt, Everlook"
       },
       {
         "id": 14023,
         "name": "Barov Peasant Caller",
-        "dps": 782.91,
-        "loss": 3.6,
+        "dps": 792.28,
+        "loss": 3.69,
         "cooldown": {
-          "loss": 11.25
+          "loss": 11.34
         },
         "note": "Quest: The Last Barov · Alliance only"
       },
       {
+        "id": 22268,
+        "name": "Draconic Infused Emblem",
+        "dps": 791.59,
+        "loss": 4.39,
+        "conditional": [
+          {
+            "label": "vs Dragonkin",
+            "rank": 1,
+            "loss": -4.2,
+            "bis": true
+          }
+        ],
+        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
+      },
+      {
         "id": 274760,
         "name": "Everlook Delivery Bot",
-        "dps": 781.88,
-        "loss": 4.63,
+        "dps": 791.52,
+        "loss": 4.45,
         "cooldown": {
-          "loss": 11.28
+          "loss": 11.41
         },
         "note": "Zippie Fizzbolt, Everlook"
       },
       {
-        "id": 270276,
-        "name": "Cleansed Vilebranch Icon",
-        "dps": 781.82,
-        "loss": 4.69,
-        "note": "Quest: Saving Sharpbeak · Alliance only"
-      },
-      {
         "id": 276744,
         "name": "Zarla's Snack Pouch",
-        "dps": 781.79,
-        "loss": 4.72,
+        "dps": 791.18,
+        "loss": 4.8,
         "note": "Drop: Blazeroar (Forever rare, zone not in our data)"
       },
       {
-        "id": 13968,
-        "name": "Eye of the Beast",
-        "dps": 780.08,
-        "loss": 6.42,
-        "cooldown": {
-          "rank": 17,
-          "loss": 7.47
-        },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
+        "id": 270276,
+        "name": "Cleansed Vilebranch Icon",
+        "dps": 791.1,
+        "loss": 4.87,
+        "note": "Quest: Saving Sharpbeak · Alliance only"
       },
       {
-        "id": 13382,
-        "name": "Cannonball Runner",
-        "dps": 780.03,
-        "loss": 6.48,
-        "note": "Drop: Cannon Master Willey, Stratholme"
+        "id": 219345,
+        "name": "Infernal Lasso",
+        "dps": 789.39,
+        "loss": 6.58,
+        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item"
       },
       {
         "id": 13965,
         "name": "Blackhand's Breadth",
-        "dps": 779.67,
-        "loss": 6.84,
+        "dps": 789.22,
+        "loss": 6.75,
         "conditional": [
           {
             "label": "vs Orcs or Ogres",
             "rank": 3,
-            "loss": 1.97
+            "loss": 1.79
           }
         ],
         "cooldown": {
-          "loss": 11.57
+          "loss": 11.59
         },
         "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
-        "id": 280032,
-        "name": "Bolt's Charged Eyeball",
-        "dps": 779.66,
-        "loss": 6.85,
-        "conditional": [
-          {
-            "label": "vs Dinosaurs",
-            "rank": 6,
-            "loss": 3.52
-          }
-        ],
-        "avail": "doubtful",
-        "note": "Drop: Bolt · zone unknown"
-      },
-      {
-        "id": 270275,
-        "name": "Cleansed Vilebranch Medallion",
-        "dps": 779.61,
-        "loss": 6.9,
-        "note": "Quest: Saving Sharpbeak · Alliance only"
-      },
-      {
-        "id": 278304,
-        "name": "Prism of Duality",
-        "dps": 779.61,
-        "loss": 6.9,
-        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
-      },
-      {
-        "id": 13213,
-        "name": "Smolderweb's Eye",
-        "dps": 779.61,
-        "loss": 6.9,
-        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire"
-      },
-      {
         "id": 272439,
         "name": "Serenity Field",
-        "dps": 779.41,
-        "loss": 7.1,
+        "dps": 788.8,
+        "loss": 7.18,
         "cooldown": {
-          "rank": 17,
-          "loss": 7.1
+          "rank": 12,
+          "loss": 7.18
         },
         "note": "Pix Xizzix · 125 Reals"
       },
       {
         "id": 11302,
         "name": "Uther's Strength",
-        "dps": 778.82,
-        "loss": 7.69,
+        "dps": 788.2,
+        "loss": 7.78,
         "avail": "doubtful",
         "note": "No known source"
       },
       {
+        "id": 13968,
+        "name": "Eye of the Beast",
+        "dps": 788.13,
+        "loss": 7.85,
+        "cooldown": {
+          "rank": 14,
+          "loss": 7.85
+        },
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
+      },
+      {
+        "id": 280032,
+        "name": "Bolt's Charged Eyeball",
+        "dps": 787.72,
+        "loss": 8.26,
+        "conditional": [
+          {
+            "label": "vs Dinosaurs",
+            "rank": 4,
+            "loss": 3.15
+          }
+        ],
+        "avail": "doubtful",
+        "note": "Drop: Bolt · zone unknown"
+      },
+      {
         "id": 11819,
         "name": "Second Wind",
-        "dps": 778.22,
-        "loss": 8.29,
+        "dps": 787.61,
+        "loss": 8.37,
         "conditional": [
           {
             "label": "in mountains",
-            "rank": 19,
-            "loss": 8.28
+            "rank": 16,
+            "loss": 8.36
           }
         ],
         "cooldown": {
-          "rank": 19,
-          "loss": 8.29
+          "rank": 16,
+          "loss": 8.37
         },
         "note": "Drop: Golem Lord Argelmach, Blackrock Depths"
       },
       {
         "id": 18468,
         "name": "Royal Seal of Eldre'Thalas",
-        "dps": 777.35,
-        "loss": 9.16,
+        "dps": 786.76,
+        "loss": 9.22,
         "note": "Quest: The Arcanist's Cookbook (Mage), Dire Maul"
-      },
-      {
-        "id": 11905,
-        "name": "Linken's Boomerang",
-        "dps": 777,
-        "loss": 9.51,
-        "cooldown": {
-          "loss": 10.94
-        },
-        "note": "Quest: It's Dangerous to Go Alone, Un'Goro Crater"
       },
       {
         "id": 13171,
         "name": "Smokey's Lighter",
-        "dps": 776.97,
-        "loss": 9.54,
+        "dps": 786.38,
+        "loss": 9.6,
         "conditional": [
           {
             "label": "vs Plants",
-            "rank": 17,
-            "loss": 7.06
+            "rank": 12,
+            "loss": 6.88
           },
           {
             "label": "vs 4 mobs",
-            "rank": 10,
-            "loss": 4.75
+            "rank": 8,
+            "loss": 4.63
           }
         ],
         "cooldown": {
-          "loss": 12.83
+          "loss": 13.04
         },
         "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick"
       },
       {
+        "id": 11905,
+        "name": "Linken's Boomerang",
+        "dps": 786.37,
+        "loss": 9.6,
+        "cooldown": {
+          "loss": 11.03
+        },
+        "note": "Quest: It's Dangerous to Go Alone, Un'Goro Crater"
+      },
+      {
         "id": 272437,
         "name": "Adaptive Combat Assistant",
-        "dps": 775.81,
-        "loss": 10.7,
+        "dps": 784.9,
+        "loss": 11.08,
+        "conditional": [
+          {
+            "label": "vs 4 mobs",
+            "rank": 17,
+            "loss": 9.13
+          }
+        ],
         "cooldown": {
-          "loss": 12.27
+          "loss": 12.53
         },
         "note": "Pix Xizzix · 125 Reals"
       },
       {
-        "id": 280074,
-        "name": "Scalding Flamehoof",
-        "dps": 775.52,
-        "loss": 10.99,
-        "avail": "doubtful",
-        "note": "Drop: Varrox Bleakhoof, Blackmaw Hold · not in guides yet"
-      },
-      {
         "id": 19812,
         "name": "Rune of the Dawn",
-        "dps": 775.25,
-        "loss": 11.26,
+        "dps": 784.63,
+        "loss": 11.35,
         "conditional": [
           {
             "label": "vs Undead",
             "rank": 1,
-            "loss": -16.08,
+            "loss": -16.04,
             "bis": true
           }
         ],
@@ -2392,28 +2380,37 @@
     ],
     "mainhand": [
       {
-        "id": 278221,
-        "name": "Eventide Blade",
-        "dps": 786.51,
+        "id": 279513,
+        "name": "Dream's Divide",
+        "dps": 795.98,
         "loss": 0,
         "with": 19315,
         "bis": true,
         "enchant": 1248805,
-        "note": "Hyjal Summit, Anara Chillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
-        "id": 279513,
-        "name": "Dream's Divide",
-        "dps": 785.99,
-        "loss": 0.52,
+        "id": 278454,
+        "name": "Astralthorn Dagger",
+        "dps": 794.41,
+        "loss": 1.56,
+        "unsourced": true,
         "with": 19315,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 278221,
+        "name": "Eventide Blade",
+        "dps": 792.55,
+        "loss": 3.43,
+        "with": 19315,
+        "note": "Hyjal Summit, Priestess of the Eclipse (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 20070,
         "name": "Sageclaw",
-        "dps": 782.94,
-        "loss": 3.57,
+        "dps": 789,
+        "loss": 6.98,
         "with": 19315,
         "avail": "doubtful",
         "note": "League of Arathor Exalted · Samuel Hawke · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
@@ -2421,23 +2418,23 @@
       {
         "id": 20069,
         "name": "Ironbark Staff",
-        "dps": 780.54,
-        "loss": 5.96,
+        "dps": 786.41,
+        "loss": 9.57,
         "avail": "doubtful",
         "note": "League of Arathor Exalted · Samuel Hawke · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 944,
         "name": "Elemental Mage Staff",
-        "dps": 779.84,
-        "loss": 6.67,
+        "dps": 786.12,
+        "loss": 9.85,
         "note": "Random world drop"
       },
       {
         "id": 276632,
         "name": "Wit's Edge",
-        "dps": 776.49,
-        "loss": 10.02,
+        "dps": 782.81,
+        "loss": 13.16,
         "unsourced": true,
         "with": 19315,
         "avail": "doubtful",
@@ -2446,41 +2443,48 @@
       {
         "id": 278229,
         "name": "Soulrip Staff",
-        "dps": 774.87,
-        "loss": 11.64,
+        "dps": 781.24,
+        "loss": 14.74,
         "note": "Hyjal Summit, Kathris the Haunted (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 13964,
         "name": "Witchblade",
-        "dps": 774.23,
-        "loss": 12.28,
+        "dps": 780.59,
+        "loss": 15.39,
         "with": 19315,
         "note": "Darkmaster Gandling · Scholomance"
       },
       {
         "id": 13937,
         "name": "Headmaster's Charge",
-        "dps": 772.71,
-        "loss": 13.8,
+        "dps": 779.25,
+        "loss": 16.73,
         "conditional": [
           {
             "label": "use ready",
-            "rank": 9,
-            "loss": 13.12
+            "rank": 10,
+            "loss": 15.97
           }
         ],
         "cooldown": {
-          "rank": 9,
-          "loss": 15.32
+          "rank": 11,
+          "loss": 18.29
         },
         "note": "Darkmaster Gandling · Scholomance"
       },
       {
+        "id": 22335,
+        "name": "Lord Valthalak's Staff of Command",
+        "dps": 777.9,
+        "loss": 18.08,
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
         "id": 287034,
         "name": "Grove Subjugator's Blade",
-        "dps": 771.08,
-        "loss": 15.43,
+        "dps": 777.07,
+        "loss": 18.9,
         "with": 19315,
         "avail": "doubtful",
         "note": "No known source"
@@ -2488,23 +2492,23 @@
       {
         "id": 280023,
         "name": "Nanaya's Control Spire",
-        "dps": 769.76,
-        "loss": 16.75,
+        "dps": 776.22,
+        "loss": 19.76,
         "note": "Nanaya"
       },
       {
         "id": 271928,
         "name": "Clever Expeditionary's Spellblade",
-        "dps": 769.16,
-        "loss": 17.35,
+        "dps": 775.59,
+        "loss": 20.39,
         "with": 19315,
         "note": "Vendor Bryanna Embreeze · The Barrens"
       },
       {
         "id": 22332,
         "name": "Blade of Necromancy",
-        "dps": 768.49,
-        "loss": 18.02,
+        "dps": 774.83,
+        "loss": 21.15,
         "with": 19315,
         "avail": "doubtful",
         "note": "Kormok · Scholomance, summoned boss, summon not confirmed open"
@@ -2512,77 +2516,62 @@
       {
         "id": 18396,
         "name": "Mind Carver",
-        "dps": 768.49,
-        "loss": 18.02,
+        "dps": 774.83,
+        "loss": 21.15,
         "with": 19315
-      },
-      {
-        "id": 22335,
-        "name": "Lord Valthalak's Staff of Command",
-        "dps": 768.12,
-        "loss": 18.39,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
-      },
-      {
-        "id": 17780,
-        "name": "Blade of Eternal Darkness",
-        "dps": 767.51,
-        "loss": 19,
-        "with": 19315,
-        "note": "Princess Theradras · Maraudon"
-      },
-      {
-        "id": 18534,
-        "name": "Rod of the Ogre Magi",
-        "dps": 767.34,
-        "loss": 19.17,
-        "note": "Tribute run, King Gordok · Dire Maul"
       },
       {
         "id": 11784,
         "name": "Arbiter's Blade",
-        "dps": 767.27,
-        "loss": 19.24,
+        "dps": 774.72,
+        "loss": 21.26,
         "with": 19315
-      },
-      {
-        "id": 18353,
-        "name": "Stoneflower Staff",
-        "dps": 766.39,
-        "loss": 20.12,
-        "note": "Tendris Warpwood · Dire Maul"
       },
       {
         "id": 280082,
         "name": "Staff of Sorrow",
-        "dps": 764.23,
-        "loss": 22.28,
+        "dps": 773.87,
+        "loss": 22.1,
         "note": "Mopes · Blackmaw Hold"
+      },
+      {
+        "id": 18534,
+        "name": "Rod of the Ogre Magi",
+        "dps": 773.48,
+        "loss": 22.5,
+        "note": "Tribute run, King Gordok · Dire Maul"
+      },
+      {
+        "id": 18353,
+        "name": "Stoneflower Staff",
+        "dps": 772.51,
+        "loss": 23.46,
+        "note": "Tendris Warpwood · Dire Maul"
       },
       {
         "id": 19102,
         "name": "Crackling Staff",
-        "dps": 764.14,
-        "loss": 22.37,
+        "dps": 770.29,
+        "loss": 25.69,
         "note": "Stormpike Guard Revered · Alliance only"
       },
       {
         "id": 13161,
         "name": "Trindlehaven Staff",
-        "dps": 761.8,
-        "loss": 24.71
+        "dps": 768.09,
+        "loss": 27.89
       },
       {
         "id": 12532,
         "name": "Spire of the Stoneshaper",
-        "dps": 757.15,
-        "loss": 29.36
+        "dps": 763.51,
+        "loss": 32.47
       },
       {
         "id": 279259,
         "name": "Ironwood Blade",
-        "dps": 731.35,
-        "loss": 55.16,
+        "dps": 741.08,
+        "loss": 54.9,
         "with": 19315,
         "avail": "doubtful",
         "note": "Blacksmithing craft, plans have no known source · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279308 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
@@ -2590,8 +2579,8 @@
       {
         "id": 284101,
         "name": "Blade of Senseless Slaughter",
-        "dps": 725.96,
-        "loss": 60.55,
+        "dps": 732.48,
+        "loss": 63.5,
         "with": 19315,
         "note": "Duke Ragereaver · Eastern Plaguelands"
       }
@@ -2600,9 +2589,9 @@
       {
         "id": 19315,
         "name": "Therazane's Touch",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
-        "with": 278221,
+        "with": 279513,
         "bis": true,
         "enchant": 1219579,
         "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
@@ -2610,205 +2599,204 @@
       {
         "id": 19310,
         "name": "Tome of the Ice Lord",
-        "dps": 785.45,
-        "loss": 1.06,
-        "with": 278221,
+        "dps": 794.66,
+        "loss": 1.31,
+        "with": 279513,
         "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
       },
       {
         "id": 17067,
         "name": "Ancient Cornerstone Grimoire",
-        "dps": 782.43,
-        "loss": 4.08,
-        "with": 278221,
+        "dps": 791.55,
+        "loss": 4.42,
+        "with": 279513,
         "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
       },
       {
         "id": 11904,
         "name": "Spirit of Aquementas",
-        "dps": 781.75,
+        "dps": 791.21,
         "loss": 4.76,
-        "with": 278221,
+        "with": 279513,
         "note": "Quest: It's Dangerous to Go Alone"
-      },
-      {
-        "id": 22253,
-        "name": "Tome of the Lost",
-        "dps": 780.73,
-        "loss": 5.78,
-        "with": 278221,
-        "note": "General Drakkisath · Blackrock Spire"
-      },
-      {
-        "id": 18316,
-        "name": "Obsidian Bauble",
-        "dps": 780.69,
-        "loss": 5.81,
-        "with": 278221,
-        "note": "Pusillin · Dire Maul"
       },
       {
         "id": 15989,
         "suffix": 1966,
         "name": "Eternal Rod of Frozen Wrath",
-        "dps": 780.66,
-        "loss": 5.85,
+        "dps": 790.12,
+        "loss": 5.86,
         "unsourced": true,
-        "with": 278221,
+        "with": 279513,
         "note": "Random world drop · Forever item with no source on wowhead yet"
       },
       {
         "id": 15941,
         "suffix": 1966,
         "name": "High Councillor's Scepter of Frozen Wrath",
-        "dps": 780.66,
-        "loss": 5.85,
-        "with": 278221,
+        "dps": 790.12,
+        "loss": 5.86,
+        "with": 279513,
         "note": "Gyth · Blackrock Spire"
       },
       {
         "id": 15942,
         "suffix": 1966,
         "name": "Master's Rod of Frozen Wrath",
-        "dps": 780.66,
-        "loss": 5.85,
-        "unsourced": true,
-        "with": 278221,
-        "note": "Random world drop · Forever item with no source on wowhead yet"
+        "dps": 790.12,
+        "loss": 5.86,
+        "with": 279513,
+        "note": "Random world drop"
+      },
+      {
+        "id": 22253,
+        "name": "Tome of the Lost",
+        "dps": 789.99,
+        "loss": 5.99,
+        "with": 279513,
+        "note": "General Drakkisath · Blackrock Spire"
+      },
+      {
+        "id": 18316,
+        "name": "Obsidian Bauble",
+        "dps": 789.59,
+        "loss": 6.39,
+        "with": 279513,
+        "note": "Pusillin · Dire Maul"
       },
       {
         "id": 15987,
         "suffix": 990410,
         "name": "Astral Orb of Magic",
-        "dps": 779.97,
-        "loss": 6.54,
-        "with": 278221,
+        "dps": 789.43,
+        "loss": 6.55,
+        "with": 279513,
         "note": "Tar Lurker"
       },
       {
         "id": 15986,
         "suffix": 990410,
         "name": "Bonecaster's Star of Magic",
-        "dps": 779.97,
-        "loss": 6.54,
-        "with": 278221,
+        "dps": 789.43,
+        "loss": 6.55,
+        "with": 279513,
         "note": "Random world drop"
       },
       {
         "id": 15940,
         "suffix": 990410,
         "name": "Elegant Scepter of Magic",
-        "dps": 779.97,
-        "loss": 6.54,
-        "with": 278221,
+        "dps": 789.43,
+        "loss": 6.55,
+        "with": 279513,
         "note": "Random world drop"
       },
       {
         "id": 15988,
         "suffix": 990410,
         "name": "Resplendent Orb of Magic",
-        "dps": 779.97,
-        "loss": 6.54,
-        "with": 278221,
+        "dps": 789.43,
+        "loss": 6.55,
+        "with": 279513,
         "note": "Gordok Warlock · Dire Maul"
       },
       {
         "id": 15939,
         "suffix": 1965,
         "name": "Councillor's Scepter of Frozen Wrath",
-        "dps": 779.67,
-        "loss": 6.84,
-        "with": 278221,
+        "dps": 789.13,
+        "loss": 6.85,
+        "with": 279513,
         "note": "Random world drop"
       },
       {
         "id": 10796,
         "suffix": 1965,
         "name": "Drakestone of Frozen Wrath",
-        "dps": 779.67,
-        "loss": 6.84,
-        "with": 278221,
+        "dps": 789.13,
+        "loss": 6.85,
+        "with": 279513,
         "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple"
       },
       {
         "id": 15938,
         "suffix": 1965,
         "name": "Mystical Orb of Frozen Wrath",
-        "dps": 779.67,
-        "loss": 6.84,
-        "with": 278221
+        "dps": 789.13,
+        "loss": 6.85,
+        "with": 279513
       },
       {
         "id": 15985,
         "suffix": 1964,
         "name": "Arachnidian Branch of Frozen Wrath",
-        "dps": 779.17,
-        "loss": 7.34,
-        "with": 278221,
+        "dps": 788.63,
+        "loss": 7.35,
+        "with": 279513,
         "note": "Random world drop"
       },
       {
         "id": 15936,
         "suffix": 1964,
         "name": "Duskwoven Branch of Frozen Wrath",
-        "dps": 779.17,
-        "loss": 7.34,
-        "with": 278221
+        "dps": 788.63,
+        "loss": 7.35,
+        "with": 279513
       },
       {
         "id": 15984,
         "suffix": 1964,
         "name": "Opulent Scepter of Frozen Wrath",
-        "dps": 779.17,
-        "loss": 7.34,
-        "with": 278221
+        "dps": 788.63,
+        "loss": 7.35,
+        "with": 279513
       },
       {
         "id": 9944,
         "suffix": 1963,
         "name": "Abjurer's Crystal of Frozen Wrath",
-        "dps": 778.68,
-        "loss": 7.83,
-        "with": 278221,
+        "dps": 788.13,
+        "loss": 7.84,
+        "with": 279513,
         "note": "Random world drop"
-      },
-      {
-        "id": 22329,
-        "name": "Scepter of Interminable Focus",
-        "dps": 778.16,
-        "loss": 8.35,
-        "with": 278221,
-        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 15805,
         "name": "Penelope's Rose",
-        "dps": 774.29,
-        "loss": 12.22,
-        "with": 278221,
+        "dps": 784.06,
+        "loss": 11.92,
+        "with": 279513,
         "note": "Quest: Kirtonos the Herald"
+      },
+      {
+        "id": 22329,
+        "name": "Scepter of Interminable Focus",
+        "dps": 782.77,
+        "loss": 13.21,
+        "with": 279513,
+        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 13353,
         "name": "Book of the Dead",
-        "dps": 770.62,
-        "loss": 15.89,
-        "with": 278221,
+        "dps": 779.74,
+        "loss": 16.24,
+        "with": 279513,
         "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme"
       },
       {
         "id": 4696,
         "name": "Lapidis Tankard of Tidesippe",
-        "dps": 769.74,
-        "loss": 16.77,
-        "with": 278221
+        "dps": 779.13,
+        "loss": 16.85,
+        "with": 279513
       },
       {
         "id": 16768,
         "name": "Furbolg Medicine Pouch",
-        "dps": 769.27,
-        "loss": 17.24,
-        "with": 278221,
+        "dps": 778.71,
+        "loss": 17.27,
+        "with": 279513,
         "note": "Timbermaw Hold Honored · Gorn One Eye, Felwood"
       }
     ],
@@ -2816,7 +2804,7 @@
       {
         "id": 22408,
         "name": "Ritssyn's Wand of Bad Mojo",
-        "dps": 786.51,
+        "dps": 795.98,
         "loss": 0,
         "bis": true,
         "note": "Baron Rivendare · Stratholme"
@@ -2825,14 +2813,14 @@
         "id": 15282,
         "suffix": 1958,
         "name": "Dragon Finger of Frozen Wrath",
-        "dps": 785.14,
+        "dps": 794.61,
         "loss": 1.37,
         "note": "Random world drop"
       },
       {
         "id": 278226,
         "name": "Wand of Forgotten Wails",
-        "dps": 784.08,
+        "dps": 793.55,
         "loss": 2.43,
         "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -2840,28 +2828,28 @@
         "id": 15279,
         "suffix": 1957,
         "name": "Ivory Wand of Frozen Wrath",
-        "dps": 783.83,
+        "dps": 793.3,
         "loss": 2.68,
         "note": "Random world drop"
       },
       {
         "id": 19108,
         "name": "Wand of Biting Cold",
-        "dps": 783.38,
+        "dps": 792.85,
         "loss": 3.13,
         "note": "Quest reward, Alterac Valley"
       },
       {
         "id": 12605,
         "name": "Serpentine Skuller",
-        "dps": 782.78,
+        "dps": 792.25,
         "loss": 3.73,
         "note": "Jed Runewatcher · Blackrock Spire"
       },
       {
         "id": 13938,
         "name": "Bonecreeper Stylus",
-        "dps": 782.74,
+        "dps": 792.21,
         "loss": 3.77,
         "note": "Darkmaster Gandling · Scholomance"
       },
@@ -2869,14 +2857,14 @@
         "id": 15283,
         "suffix": 990144,
         "name": "Lunar Wand of Magic",
-        "dps": 781.97,
+        "dps": 791.44,
         "loss": 4.54,
         "note": "Random world drop"
       },
       {
         "id": 18761,
         "name": "Oblivion's Touch",
-        "dps": 781.69,
+        "dps": 791.16,
         "loss": 4.82,
         "avail": "doubtful",
         "note": "Death Knight Darkreaver · Scholomance, summoned boss, summon not confirmed open"
@@ -2884,14 +2872,14 @@
       {
         "id": 278667,
         "name": "Sorrow's Reflection",
-        "dps": 781.65,
+        "dps": 791.12,
         "loss": 4.86,
         "note": "Barrow Deeps (Barrow raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 275837,
         "name": "Felflick's Fire Flicker",
-        "dps": 781.55,
+        "dps": 791.02,
         "loss": 4.96,
         "avail": "doubtful",
         "note": "Quest: A Revenge Now Bitter · Hyjal, zone not confirmed open"
@@ -2900,21 +2888,21 @@
         "id": 15281,
         "suffix": 1958,
         "name": "Glowstar Rod of Frozen Wrath",
-        "dps": 780.82,
+        "dps": 790.3,
         "loss": 5.68,
         "note": "Random world drop"
       },
       {
         "id": 18301,
         "name": "Lethtendris's Wand",
-        "dps": 780.78,
+        "dps": 790.25,
         "loss": 5.73,
         "note": "Lethtendris · Dire Maul"
       },
       {
         "id": 249237,
         "name": "Greater Eternal Wand",
-        "dps": 780.75,
+        "dps": 790.22,
         "loss": 5.76,
         "avail": "doubtful",
         "note": "Enchanting craft, formula Greater Eternal Wand has no known source"
@@ -2923,14 +2911,14 @@
         "id": 15280,
         "suffix": 1957,
         "name": "Wizard's Hand of Frozen Wrath",
-        "dps": 780.35,
+        "dps": 789.82,
         "loss": 6.16,
         "note": "Random world drop"
       },
       {
         "id": 249232,
         "name": "Lesser Eternal Wand",
-        "dps": 780.18,
+        "dps": 789.65,
         "loss": 6.33,
         "avail": "doubtful",
         "note": "Enchanting 245 craft · formula from Muculent Ooze (Un'Goro) 0.8% drop, one drop sample only"
@@ -2938,20 +2926,20 @@
       {
         "id": 278305,
         "name": "Wand of Pale Light",
-        "dps": 779.6,
+        "dps": 789.07,
         "loss": 6.91,
-        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Priestess of the Eclipse (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 287036,
         "name": "Satyr's Touch",
-        "dps": 779.56,
+        "dps": 789.03,
         "loss": 6.95
       },
       {
         "id": 279246,
         "name": "Torch of Light",
-        "dps": 778.96,
+        "dps": 788.43,
         "loss": 7.55,
         "avail": "doubtful",
         "note": "Enchanting 300 craft, epic · Formula: Torch of Light has no known source · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279295 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
@@ -2959,20 +2947,20 @@
       {
         "id": 17745,
         "name": "Noxious Shooter",
-        "dps": 778.37,
+        "dps": 787.84,
         "loss": 8.14
       },
       {
         "id": 280031,
         "name": "Sparklance Wand",
-        "dps": 778.18,
+        "dps": 787.65,
         "loss": 8.33,
         "note": "Drop: Bolt or Vitrix (AtlasLoot) · Forever rares, zone not in our data · seen in game Nov 21"
       },
       {
         "id": 276735,
         "name": "Tidesong Wand",
-        "dps": 777.69,
+        "dps": 787.16,
         "loss": 8.82,
         "note": "Random world drop · item_pool.json phase 0"
       }
@@ -2986,7 +2974,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
@@ -2997,7 +2985,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 782.32,
+        "dps": 791.11,
         "loss": 4.14
       }
     ],
@@ -3008,7 +2996,7 @@
         "spell": 1249057,
         "name": "Enchant Necklace - Spell Power",
         "effect": "+6 spell power",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -3019,7 +3007,7 @@
         "spell": 1249058,
         "name": "Enchant Necklace - Healing Power",
         "effect": "+11 healing, +4 spell damage",
-        "dps": 785.27,
+        "dps": 794.06,
         "loss": 1.19,
         "note": "120 Merchant's Favor"
       }
@@ -3031,7 +3019,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -3042,8 +3030,8 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 785.87,
-        "loss": 0.59
+        "dps": 794.65,
+        "loss": 0.6
       },
       {
         "id": 1255096,
@@ -3051,7 +3039,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 785.27,
+        "dps": 794.06,
         "loss": 1.19
       },
       {
@@ -3060,7 +3048,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 784.08,
+        "dps": 792.87,
         "loss": 2.38
       },
       {
@@ -3068,8 +3056,8 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 783.23,
-        "loss": 3.23,
+        "dps": 791.99,
+        "loss": 3.26,
         "note": "Formula on AH ~351g"
       },
       {
@@ -3077,24 +3065,24 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 783.16,
-        "loss": 3.3
+        "dps": 791.89,
+        "loss": 3.36
       },
       {
         "id": 866,
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 783.03,
-        "loss": 3.43
+        "dps": 791.78,
+        "loss": 3.47
       },
       {
         "id": 847,
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 782.95,
-        "loss": 3.51
+        "dps": 791.73,
+        "loss": 3.52
       }
     ],
     "wrist": [
@@ -3104,7 +3092,7 @@
         "spell": 1220624,
         "name": "Enchant Bracer - Greater Spellpower",
         "effect": "+16 spell power",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3115,7 +3103,7 @@
         "spell": 1248498,
         "name": "Enchant Bracer - Lesser Healing Power",
         "effect": "+16 healing, +6 spell damage",
-        "dps": 780.52,
+        "dps": 789.31,
         "loss": 5.94
       },
       {
@@ -3124,7 +3112,7 @@
         "spell": 1248459,
         "name": "Enchant Bracer - Minor Healing Power",
         "effect": "+8 healing, +3 spell damage",
-        "dps": 778.73,
+        "dps": 787.52,
         "loss": 7.73,
         "avail": "doubtful",
         "note": "One drop sample only"
@@ -3135,7 +3123,7 @@
         "spell": 1248661,
         "name": "Enchant Bracer - Superior Intellect",
         "effect": "+9 Intellect",
-        "dps": 777.62,
+        "dps": 786.41,
         "loss": 8.84,
         "note": "Merchant's Favor Honored"
       },
@@ -3144,7 +3132,7 @@
         "spell": 20008,
         "name": "Enchant Bracer - Greater Intellect",
         "effect": "+7 Intellect",
-        "dps": 777.44,
+        "dps": 786.23,
         "loss": 9.02,
         "note": "Formula on AH ~9g"
       },
@@ -3153,7 +3141,7 @@
         "spell": 13822,
         "name": "Enchant Bracer - Intellect",
         "effect": "+5 Intellect",
-        "dps": 777.42,
+        "dps": 786.21,
         "loss": 9.04
       },
       {
@@ -3162,7 +3150,7 @@
         "spell": 13622,
         "name": "Enchant Bracer - Lesser Intellect",
         "effect": "+3 Intellect",
-        "dps": 777.21,
+        "dps": 786,
         "loss": 9.25
       },
       {
@@ -3171,7 +3159,7 @@
         "spell": 1248458,
         "name": "Enchant Bracer - Minor Intellect",
         "effect": "+3 Intellect",
-        "dps": 777.21,
+        "dps": 786,
         "loss": 9.25,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -3181,7 +3169,7 @@
         "spell": 23801,
         "name": "Enchant Bracer - Mana Regeneration",
         "effect": "+4 mp5",
-        "dps": 776.96,
+        "dps": 785.75,
         "loss": 9.5,
         "note": "Argent Dawn rep, tier unknown"
       },
@@ -3190,7 +3178,7 @@
         "spell": 20009,
         "name": "Enchant Bracer - Superior Spirit",
         "effect": "+9 Spirit",
-        "dps": 776.95,
+        "dps": 785.74,
         "loss": 9.51,
         "note": "Formula on AH ~0.6g"
       }
@@ -3202,7 +3190,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -3213,8 +3201,8 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 785.87,
-        "loss": 0.59
+        "dps": 794.65,
+        "loss": 0.6
       },
       {
         "id": 1255096,
@@ -3222,7 +3210,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 785.27,
+        "dps": 794.06,
         "loss": 1.19
       },
       {
@@ -3231,8 +3219,8 @@
         "spell": 1213626,
         "name": "Enchant Gloves - Arcane Power",
         "effect": "+20 ArcanePower",
-        "dps": 784.88,
-        "loss": 1.58,
+        "dps": 793.66,
+        "loss": 1.59,
         "note": "Merchant's Favor Honored"
       },
       {
@@ -3241,7 +3229,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 784.08,
+        "dps": 792.87,
         "loss": 2.38
       }
     ],
@@ -3252,7 +3240,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
@@ -3263,7 +3251,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 785.27,
+        "dps": 794.06,
         "loss": 1.19,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3273,7 +3261,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 784.68,
+        "dps": 793.47,
         "loss": 1.78
       },
       {
@@ -3282,7 +3270,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 784.08,
+        "dps": 792.87,
         "loss": 2.38
       },
       {
@@ -3291,7 +3279,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 782.89,
+        "dps": 791.68,
         "loss": 3.57
       },
       {
@@ -3300,7 +3288,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 782.32,
+        "dps": 791.11,
         "loss": 4.14
       }
     ],
@@ -3311,7 +3299,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -3322,8 +3310,8 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 785.87,
-        "loss": 0.59
+        "dps": 794.65,
+        "loss": 0.6
       },
       {
         "id": 1255096,
@@ -3331,7 +3319,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 785.27,
+        "dps": 794.06,
         "loss": 1.19
       },
       {
@@ -3340,7 +3328,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 784.08,
+        "dps": 792.87,
         "loss": 2.38
       }
     ],
@@ -3350,7 +3338,7 @@
         "game": 8217,
         "spell": 1248805,
         "name": "Enchant Weapon - Revelation",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "45 Merchant's Favor"
@@ -3361,8 +3349,8 @@
         "spell": 21931,
         "name": "Enchant Weapon - Winter's Might",
         "effect": "+15 FrostPower",
-        "dps": 764.56,
-        "loss": 21.9,
+        "dps": 773.08,
+        "loss": 22.17,
         "avail": "doubtful",
         "note": "Formula 17725 has no known source in Forever"
       },
@@ -3371,18 +3359,8 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": 759.57,
-        "loss": 26.88,
-        "avail": "doubtful",
-        "note": "Thorium Brotherhood rep, tier unknown"
-      },
-      {
-        "id": 2567,
-        "spell": 23803,
-        "name": "Enchant Weapon - Mighty Spirit",
-        "effect": "+20 Spirit",
-        "dps": 757.45,
-        "loss": 29.01,
+        "dps": 768.17,
+        "loss": 27.08,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
       }
@@ -3394,7 +3372,7 @@
         "spell": 1219579,
         "name": "Enchant Off-Hand - Wisdom",
         "effect": "+6 Intellect, +5 Spirit",
-        "dps": 786.46,
+        "dps": 795.25,
         "loss": 0,
         "bis": true,
         "note": "Forever only, formula 274393 vendor for 240 of currency 3402"
