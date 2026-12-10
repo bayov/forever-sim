@@ -150,8 +150,13 @@ func readAtlasLootDungeonData(db *WowDatabase, expansion proto.Expansion, path s
 
 		zoneID := 0
 		mapIDMatch := mapIdRegexp.FindStringSubmatch(dungeonMatch[2])
-		// A Map ID may be missing for non-instanced bosses like World Bosses
-		if len(mapIDMatch) > 0 {
+		if raid, ok := atlasLootForeverRaids[dungeonMatch[1]]; ok {
+			// Forever's raids have no MapID in the addon yet, so their drops would carry a boss
+			// name and no zone, and read as world drops.
+			zoneID = int(raid.id)
+			db.MergeZone(&proto.UIZone{Id: raid.id, Expansion: expansion, Name: raid.name})
+		} else if len(mapIDMatch) > 0 {
+			// A Map ID may be missing for non-instanced bosses like World Bosses
 			zoneID, _ = strconv.Atoi(mapIDMatch[1])
 			if zoneID != 0 {
 				db.MergeZone(&proto.UIZone{
@@ -374,10 +379,25 @@ func readAtlasLootFactionData(db *WowDatabase, expansion proto.Expansion, path s
 	}
 }
 
+// atlasLootForeverRaids are the zones of Forever's raids, by the addon's table name. The addon
+// (1.6.5, 2026-12-10) gives them no MapID. The IDs are the raids' area IDs (AllTheThings'
+// zoneTextAreaID), and Classic Wowhead has no tooltip for them, so they carry their names.
+// Onyxia's Lair is Classic's zone, whose new table holds Forever's own Onyxia loot.
+var atlasLootForeverRaids = map[string]struct {
+	id   int32
+	name string
+}{
+	"MountHyjal":      {16597, "Hyjal Summit"},
+	"BarrowDeepsRaid": {16871, "Barrow Deeps"},
+	"OnyxiasLairNew":  {2159, "Onyxia's Lair"},
+}
+
 func readZoneData(db *WowDatabase) {
 	zoneIDs := make([]int32, 0, len(db.Zones))
-	for zoneID := range db.Zones {
-		zoneIDs = append(zoneIDs, zoneID)
+	for zoneID, zone := range db.Zones {
+		if zone.Name == "" {
+			zoneIDs = append(zoneIDs, zoneID)
+		}
 	}
 	zoneIDStrs := core.MapSlice(zoneIDs, func(zoneID int32) string { return strconv.Itoa(int(zoneID)) })
 
