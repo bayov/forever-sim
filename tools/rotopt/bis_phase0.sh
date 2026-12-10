@@ -129,6 +129,14 @@
 # SHORTLIST_CHECK at PHASE N checks FROM's picks and the guide items. tools/dps_report/phase_gear.py
 # points the report's requests at the phase N sets (its header).
 #
+# ARTISAN_TIER_CAP (2 by default) is how many Artisan's Tier pieces a set may wear: Phase 1's 72
+# crafted Tier 1 pieces (legs, hands, shoulders and feet of 18 class sets, Malleable Essence of
+# Nature) are Unique-Equipped: Artisan's Tier (client ItemLimitCategory 708, quantity 1), and
+# Rousing Seed Pod (Rhylin Stonethorn, Guardians of Hyjal Revered) raises it to 2. Every spec gets
+# the Seed Pod (fair access), so 2. The search keeps every unique-equip limit on each swap and
+# set start (rotopt -artisan-tier-cap, gear.go uniqueLimit), the picks keep them (picks below),
+# and tools/audit/gear/phase0_check.py checks them.
+#
 # The phases: 0 is Forever now (dungeons, quests, crafting, reputation at every standing, Exalted
 # too, PvP reputation, world drops, vendors and the auction house), 1 the raids opening 2026-12-09
 # (Barrow Deeps, Hyjal Summit, Onyxia's Lair, their quest rewards and the crafts of their
@@ -341,6 +349,8 @@ settings() {
 req="$(req_file "$spec")"
 dir="$(field "$spec" dir)"
 phase="${PHASE:-0}"
+# How many Artisan's Tier pieces a set may wear (see The item pool and PHASE above).
+artisan_cap="${ARTISAN_TIER_CAP:-2}"
 # A path at PHASE: level60_phase<PHASE> for level60_phase0 (see The item pool and PHASE above).
 at_phase() {
 	echo "$1" | sed "s/level60_phase0/level60_phase$phase/"
@@ -401,6 +411,8 @@ if [ "$(field "$spec" character)" = true ]; then
 	skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
 fi
 not_picks="$exclude${skipped:+,$skipped}"
+# The pool's unique-equip categories by item, for the picks' limits (ARTISAN_TIER_CAP above).
+cats="$(jq -c '[.items[] | select(.uniqueCategory) | {key: (.id | tostring), value: .uniqueCategory}] | from_entries' "$pool")"
 # pinned is what the user has settled on ("pin" in the hand check, Brain Hacker and Five Thunders
 # 7 since 2026-12-06): it stays on its slot (-gear-pin), every other item of that slot is ranked
 # but never picked, and the run ranks the other slots around it.
@@ -412,7 +424,7 @@ pinned_for() {
 	jq -nr --arg s "$1" --arg ids "$pinned" --slurpfile c "$content" '
 		[$ids | split(",")[] | select(. != "") | select(($c[0][.].pinFor // [$s]) | index($s))] | join(",")'
 }
-pool_flags="-gear-pool $pool -gear-pool-phase $phase"
+pool_flags="-gear-pool $pool -gear-pool-phase $phase -artisan-tier-cap $artisan_cap"
 # The gear search's pool, without the search: DRY_RUN=1 (see above).
 if [ -n "$DRY_RUN" ]; then
 	dry_dir="${DRY_RUN_DIR:-orchestration/round_notes_2026-11-11/phase${phase}_pool}"
@@ -441,6 +453,10 @@ fi
 # own. rotopt takes such an item off the starting set, so without this a RANK_ONLY run started
 # with the slot empty: on 2026-11-26 the Armaments of Battle rewards went out (the Argent Dawn quests aren't in
 # Forever), and Talisman of Ascendance was a pick on six lists.
+#
+# The picks keep the unique-equip limits too (ARTISAN_TIER_CAP above): a pick past its category's
+# limit, a third Artisan's Tier piece of a list made before the cap, gives its place to the best
+# entry of its list that keeps them, the earlier slots first.
 picks='$list[0].slots as $s
 	| ($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| def start($k): [$s[$k][]? | select(.bis)] as $p
@@ -451,9 +467,22 @@ picks='$list[0].slots as $s
 	def pick($k; $i): (start($k)[$i]) as $p
 		| if $p == null then {} else {id: $p.id} + (if $p.suffix then {randomSuffix: $p.suffix} else {} end)
 			+ (if $p.enchant then {enchant: $p.enchant} else {} end) end;
-	[pick("head"; 0), pick("neck"; 0), pick("shoulder"; 0), pick("back"; 0),
-		pick("chest"; 0), pick("wrist"; 0), pick("hands"; 0), pick("waist"; 0), pick("legs"; 0), pick("feet"; 0),
-		pick("finger"; 0), pick("finger"; 1), pick("trinket"; 0), pick("trinket"; 1), pick("mainhand"; 0), pick("offhand"; 0), pick("ranged"; 0)]'
+	def lim($c): if $c == 708 then $artisan else 1 end;
+	def room($n; $id): $cats[$id | tostring] as $c | $c == null or (($n[$c | tostring] // 0) < lim($c));
+	def worn($n; $id): $cats[$id | tostring] as $c
+		| if $c == null then $n else $n + {($c | tostring): (($n[$c | tostring] // 0) + 1)} end;
+	reduce ([["head", 0], ["neck", 0], ["shoulder", 0], ["back", 0], ["chest", 0], ["wrist", 0], ["hands", 0],
+		["waist", 0], ["legs", 0], ["feet", 0], ["finger", 0], ["finger", 1], ["trinket", 0], ["trinket", 1],
+		["mainhand", 0], ["offhand", 0], ["ranged", 0]][]) as $o ({out: [], n: {}};
+		pick($o[0]; $o[1]) as $p
+		| (if $p.id == null or room(.n; $p.id) then $p
+			else [.out[].id] as $have | .n as $n
+				| first(($s[$o[0]][]? | select(.id as $i | ($np | index($i) | not) and ($have | index($i) | not) and room($n; $i))
+					| {id} + (if .suffix then {randomSuffix: .suffix} else {} end)
+					+ (if .enchant then {enchant: .enchant} elif $p.enchant then {enchant: $p.enchant} else {} end)), {})
+			end) as $q
+		| .out += [$q] | .n = (if $q.id == null then .n else worn(.n; $q.id) end))
+	| .out'
 # The gear set of a list's picks, without a search or a ranking: GEAR_ONLY=1 (see above).
 if [ -n "$GEAR_ONLY" ]; then
 	for s in $(echo "$spec" | tr , ' '); do
@@ -469,7 +498,7 @@ if [ -n "$GEAR_ONLY" ]; then
 			exit 1
 		fi
 		mkdir -p "$(dirname "$g")"
-		jq -n --slurpfile list "$f" --arg gone "$not_picks" "$picks"' | {items: .}' >"$g"
+		jq -n --slurpfile list "$f" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' | {items: .}' >"$g"
 		echo "wrote $g from $f"
 	done
 	exit 0
@@ -500,7 +529,7 @@ if [ -n "$RANK_ONLY" ]; then
 		echo "Rebuild it in full, or set MIX_DURS=1 to rerun on it anyway." >&2
 		exit 1
 	fi
-	jq --slurpfile list "$from" --arg gone "$not_picks" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+	jq --slurpfile list "$from" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 		"$tmp/enh.json" >"$tmp/picks.json"
 	mv "$tmp/picks.json" "$tmp/enh.json"
 	rank_only=-gear-rank-only
@@ -512,7 +541,7 @@ elif [ -n "$SLOTS" ]; then
 	exit 1
 elif [ "$phase" != 0 ] && [ -f "$from" ]; then
 	# A later phase's search starts from FROM's picks (the Phase 0 list at first), a sound set.
-	jq --slurpfile list "$from" --arg gone "$not_picks" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+	jq --slurpfile list "$from" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 		"$tmp/enh.json" >"$tmp/picks.json"
 	mv "$tmp/picks.json" "$tmp/enh.json"
 fi
@@ -608,7 +637,7 @@ if [ -z "$OLD_SCREEN" ] && [ -z "$EFFECTS_ONLY" ]; then
 	# request when there's no list yet.
 	ref="$req"
 	if [ -f "$from" ]; then
-		jq --slurpfile list "$from" --arg gone "$not_picks" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+		jq --slurpfile list "$from" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
 			"$tmp/enh.json" >"$tmp/ref.json"
 		ref="$tmp/ref.json"
 	fi
@@ -729,5 +758,5 @@ fi
 # spec. GEAR_OUT=none skips it.
 gear_out="$(gear_path "$spec")"
 if [ -z "$OUT" ] && [ "$gear_out" != none ]; then
-	jq -n --slurpfile list "$out" --arg gone "$not_picks" "$picks"' | {items: .}' >"$gear_out"
+	jq -n --slurpfile list "$out" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' | {items: .}' >"$gear_out"
 fi

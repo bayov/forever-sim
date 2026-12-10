@@ -77,20 +77,50 @@ func (s *searcher) searchSets(pool [][]gearOption, best []*proto.ItemSpec, names
 			tried = append(tried, p)
 			pending = append(pending, s.prepare(knobs))
 		}
-		bestOfSlot := map[int]piece{}
+		// Each slot's pieces, best first, so a slot whose best piece would break a unique-equip
+		// limit (Artisan's Tier) can put on its next one.
+		ofSlot := map[int][]int{}
+		pieceDPS := make([]float64, len(tried))
 		slotDPS := map[int]float64{}
 		for i, score := range s.scoreAll(pending) {
 			p := tried[i]
+			ofSlot[p.slot] = append(ofSlot[p.slot], i)
+			pieceDPS[i] = s.objective(score)
 			if dps, ok := slotDPS[p.slot]; !ok || s.objective(score) > dps {
-				bestOfSlot[p.slot], slotDPS[p.slot] = p, s.objective(score)
+				slotDPS[p.slot] = s.objective(score)
 			}
 		}
 		s.iterations = full
 		var open []int
-		for slot := range bestOfSlot {
+		for slot, pieces := range ofSlot {
+			sort.SliceStable(pieces, func(i, j int) bool { return pieceDPS[pieces[i]] > pieceDPS[pieces[j]] })
 			open = append(open, slot)
 		}
 		sort.Slice(open, func(i, j int) bool { return slotDPS[open[i]] > slotDPS[open[j]] })
+		// The gear with n pieces worn, adding the open slots' best pieces in order and skipping a
+		// piece past a unique-equip limit, and the pieces it put on; nil when it can't reach n.
+		withPieces := func(n int) ([]*proto.ItemSpec, map[int]piece) {
+			candidate := append([]*proto.ItemSpec(nil), best...)
+			put := map[int]piece{}
+			for _, slot := range open {
+				if len(put) == n-worn {
+					break
+				}
+				for _, i := range ofSlot[slot] {
+					p := tried[i]
+					candidate[slot] = s.withEnchantOf(slot, p.option.spec, best[slot])
+					if overUniqueLimit(candidate) == 0 {
+						put[slot] = p
+						break
+					}
+					candidate[slot] = best[slot]
+				}
+			}
+			if len(put) < n-worn {
+				return nil, nil
+			}
+			return candidate, put
+		}
 
 		// Every bonus's piece count the open slots can reach.
 		var counts []int
@@ -104,14 +134,18 @@ func (s *searcher) searchSets(pool [][]gearOption, best []*proto.ItemSpec, names
 			continue
 		}
 		var candidates [][]*proto.ItemSpec
+		var puts []map[int]piece
+		var reached []int
 		pending = nil
 		for _, n := range counts {
-			candidate := append([]*proto.ItemSpec(nil), best...)
-			for _, slot := range open[:n-worn] {
-				candidate[slot] = s.withEnchantOf(slot, bestOfSlot[slot].option.spec, best[slot])
+			candidate, put := withPieces(n)
+			if candidate == nil {
+				continue
 			}
 			s.setGear(candidate)
 			candidates = append(candidates, candidate)
+			puts = append(puts, put)
+			reached = append(reached, n)
 			pending = append(pending, s.prepare(knobs))
 		}
 		bestIndex, bestGain := -1, 0.0
@@ -125,11 +159,15 @@ func (s *searcher) searchSets(pool [][]gearOption, best []*proto.ItemSpec, names
 			s.setGear(best)
 			continue
 		}
-		n := counts[bestIndex]
+		n := reached[bestIndex]
 		var put []string
-		for _, slot := range open[:n-worn] {
+		for _, slot := range open {
+			p, ok := puts[bestIndex][slot]
+			if !ok {
+				continue
+			}
 			best[slot] = candidates[bestIndex][slot]
-			names[slot], unsourced[slot] = bestOfSlot[slot].option.name, bestOfSlot[slot].option.unsourced
+			names[slot], unsourced[slot] = p.option.name, p.option.unsourced
 			put = append(put, fmt.Sprintf("%s = %s", gearSlotNames[slot], names[slot]))
 		}
 		s.setGear(best)
