@@ -13,14 +13,14 @@ List DPS (the list's own sim). Request DPS from `tools/dps_report/verify.py` at 
 
 | build | Phase 0 list | Phase 1 list | Phase 1 request (180 s) | hit |
 |---|---|---|---|---|
-| Combat Swords | 1048.30 | 1084.66 | 1082.57 | 13.3% |
+| Combat Swords | 1048.30 | 1084.66 | 1084.55 | 13.3% |
 | Seal Fate Swords | 1078.44 | 1120.12 | 1110.85 | 12.3% |
-| Assassination (Mutilate) | 962.31 | 1019.15 | 1014.13 | 13.7% |
-| Combat Daggers | 955.99 | 1019.04 | 1013.67 | 15.3% |
+| Assassination (Mutilate) | 962.31 | 1019.15 | 1014.72 | 13.7% |
+| Combat Daggers | 955.99 | 1019.04 | 1013.94 | 15.3% |
 | Seal Fate Daggers | 1002.14 | 1066.82 | 1059.74 | 12.3% |
 | Subtlety | 1027.95 | 1092.19 | 1084.09 | 12.3% |
 
-Each request matches the rank run's own 180 s measure within 1 DPS (1083.3, 1110.5, 1014.2, 1013.6, 1060.6, 1084.4).
+Request DPS is with the step 6 knobs. Before them each request matched the rank run's own 180 s measure within 1 DPS (1083.3, 1110.5, 1014.2, 1013.6, 1060.6, 1084.4).
 
 ## Slot changes (Phase 0 to Phase 1)
 
@@ -96,7 +96,29 @@ Gnome rotation overrides of Mutilate and Seal Fate Swords are kept.
 
 ## Rotation knobs
 
-KNOBS_PLACEHOLDER
+Phase 1 moved hit to 12.3 to 15.3% and added the Grimstitch 5P (Eviscerate 5 energy cheaper), so all six were
+searched: rotopt on each build's request, `-combined -durs 120,180,300 -iters 2000`, race knobs frozen, then each
+candidate at 20000 iterations on seeds 1 and 1000003 at every length (kept when it wins the mean by 2 standard errors
+and loses at no length). Deltas 120 / 180 / 300 s, seed 1 then seed 1000003:
+
+| build | change | seed 1 | seed 1000003 | kept |
+|---|---|---|---|---|
+| Combat Swords | arSnd 1 to 6 | +2.8 / +1.6 / +1.0 | +2.4 / +1.4 / +0.8 | yes |
+| Combat Daggers | shankEnergy 75 to 65 | +0.9 / +0.5 / +0.3 | +0.8 / +0.5 / +0.4 | yes |
+| Mutilate | shankEnergy 75 to 85 | +1.3 / +0.7 / +0.3 | +0.8 / +0.3 / +0.1 | yes (just) |
+| Combat Daggers | mhGap 0.1 | +0.2 / +0.1 / +0.0 | +0.7 / +0.7 / +0.3 | no |
+| Mutilate | mhGap 0.1 | +1.0 / +0.7 / +0.7 | +0.6 / +0.4 / -0.1 | no |
+| Seal Fate Swords | shankEnergy 100 | -0.6 / -0.2 / +0.3 | -0.8 / -0.4 / -0.2 | no |
+| Seal Fate Daggers | shankEnergy 90 | -0.2 / -0.4 / -0.1 | -0.8 / -0.7 / -0.6 | no |
+| Subtlety | mhGap 0.1 | +0.3 / +0.3 / +0.2 | +0.1 / 0.0 / -0.2 | no |
+| Subtlety | sndRefresh 3 | +0.6 / +0.3 / -0.7 | +0.6 / +0.2 / -0.5 | no |
+
+Talents not searched again. `rogue_presets.sh` carries the new knobs and its three gen60 lines regenerated
+`ui/rogue/apls/level60_{combat_swords,combat_daggers,mutilate}.apl.json`. The synthetic gear now puts a placeholder
+trinket (994202) in the on-use line, so the old trinket ids were kept by hand: only the knob values changed. The same
+values went into the requests' rotations (and the Gnome Mutilate override). Requests after the change, 20000
+iterations, seed 1: Combat Swords 1084.55 (+2.0), Combat Daggers 1013.94 (+0.3), Mutilate 1014.72 (+0.6), Gnome
+Mutilate 1014.25. Rogue goldens unchanged by it.
 
 ## Code and goldens
 

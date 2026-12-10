@@ -748,13 +748,13 @@
        "op": "OpLe",
        "rhs": {
         "const": {
-         "val": "75"
+         "val": "85"
         }
        }
       }
      }
     },
-    "notes": "Shank on cooldown at 75 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up."
+    "notes": "Shank on cooldown at 85 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up."
    },
    {
     "action": {

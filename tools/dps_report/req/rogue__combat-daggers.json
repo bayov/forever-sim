@@ -1078,7 +1078,7 @@
                   }
                 },
                 {
-                  "notes": "Shank on cooldown at 75 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up.",
+                  "notes": "Shank on cooldown at 65 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up.",
                   "action": {
                     "condition": {
                       "cmp": {
@@ -1088,7 +1088,7 @@
                         },
                         "rhs": {
                           "const": {
-                            "val": "75"
+                            "val": "65"
                           }
                         }
                       }
