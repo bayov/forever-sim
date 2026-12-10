@@ -312,3 +312,36 @@ var ItemSetGrovekeeperFerocity = core.NewItemSet(core.ItemSet{
 	Name:    "Grovekeeper Ferocity",
 	Bonuses: core.RulesetSetBonuses(nil, grovekeeperFerocityBonuses),
 })
+
+// Grovekeeper Rage (2113, Hyjal Summit), the Guardian Tier 1 set, Forever only. Bonus spells from
+// ItemSetSpell and SpellEffect in build 1.60.1.71346 (wago.tools): 1300942, 1301005, 1301076, 1301249.
+// It is not one of the sets push 114864 gave a second 4-piece.
+var ItemSetGrovekeeperRage = core.NewItemSet(core.ItemSet{
+	ID:      2113,
+	Name:    "Grovekeeper Rage",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperRageBonuses),
+})
+
+var grovekeeperRageBonuses = map[int32]core.ApplyEffect{
+	// Increases Defense by 7 (aura 30 on skill 95).
+	2: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Defense, 7)
+	},
+	// Reduces the cooldown of Challenging Roar by 300 sec.
+	3: func(agent core.Agent) {
+		// Nothing to do
+	},
+	// Reduces the chance for your melee attacks to be dodged or parried by 1.2% (aura 189, 12).
+	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Expertise, 1.2*core.ExpertiseRatingPerExpertiseChance)
+	},
+	// Reduces the cooldown of Barkskin by 20 sec.
+	5: func(agent core.Agent) {
+		druid := agent.(DruidAgent).GetDruid()
+		druid.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 22812 {
+				spell.CD.Duration -= 20 * time.Second
+			}
+		})
+	},
+}

@@ -195,6 +195,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestP1Balance-Phase1-AllItems-Grovekeeper(Restoration)"
+ value: {
+  dps: 778.1095
+  tps: 558.97122
+ }
+}
+dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Haruspex'sGarb"
  value: {
   dps: 800.30267

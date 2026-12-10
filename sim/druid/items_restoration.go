@@ -31,23 +31,32 @@ func init() {
 // 1300943, 1301006, 1301077 and 1301250), which the synthetic Phase 1 Restoration druid set carries on
 // two pieces (tools/database/forever_synthetic_items_druid_restoration.go).
 var ItemSetRestorationDruidSyntheticPhase1 = core.NewItemSet(core.ItemSet{
-	Name: "Restoration Druid Synthetic (Phase 1)",
-	Bonuses: map[int32]core.ApplyEffect{
-		// +10 Spirit.
-		2: func(agent core.Agent) {
-			agent.GetCharacter().AddStat(stats.Spirit, 10)
-		},
-		// Reduces the cooldown of your Barkskin spell by 10 sec.
-		3: func(agent core.Agent) {
-			// Nothing to do
-		},
-		// Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects.
-		4: func(agent core.Agent) {
-			agent.GetCharacter().AddStats(stats.Stats{stats.HealingPower: 17, stats.SpellPower: 9})
-		},
-		// Reduces the cooldown of your Swiftmend spell by 3 sec.
-		5: func(agent core.Agent) {
-			agent.(DruidAgent).GetDruid().swiftmendCooldownCut += 3 * time.Second
-		},
-	},
+	Name:    "Restoration Druid Synthetic (Phase 1)",
+	Bonuses: restorationTier1Bonuses,
 })
+
+// The real Tier 1 Restoration set by its client set ID (2112, Hyjal Summit), Forever only.
+var ItemSetGrovekeeperRestoration = core.NewItemSet(core.ItemSet{
+	ID:      2112,
+	Name:    "Grovekeeper (Restoration)",
+	Bonuses: core.RulesetSetBonuses(nil, restorationTier1Bonuses),
+})
+
+var restorationTier1Bonuses = map[int32]core.ApplyEffect{
+	// +10 Spirit.
+	2: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Spirit, 10)
+	},
+	// Rebirth's range 15 yards longer and its mana cost 50% lower (1301006).
+	3: func(agent core.Agent) {
+		// Nothing to do
+	},
+	// Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects.
+	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStats(stats.Stats{stats.HealingPower: 17, stats.SpellPower: 9})
+	},
+	// Reduces the cooldown of your Swiftmend spell by 3 sec.
+	5: func(agent core.Agent) {
+		agent.(DruidAgent).GetDruid().swiftmendCooldownCut += 3 * time.Second
+	},
+}
