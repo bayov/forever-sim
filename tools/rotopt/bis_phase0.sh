@@ -406,8 +406,14 @@ exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), 
 # never picks it (-gear-no-pick), but the list still ranks it with its real loss. The report's
 # lists give every spec all of the phase's gear (user, 2026-12-07), so they skip nothing.
 # not_picks is what a pick gives its place up for (picks below).
+#
+# The character's choices (skipped above, pinned below) are the user's for now, in Phase 0. A later
+# phase's character list is the final list of that phase, with every unlock done (all reputations,
+# recipes and raids, user 2026-12-10), so it honours neither: CHOICES=1 brings them back, and
+# CHOICES=0 drops them at Phase 0 too.
+choices="${CHOICES:-$([ "$phase" = 0 ] && echo 1 || echo 0)}"
 skipped=""
-if [ "$(field "$spec" character)" = true ]; then
+if [ "$(field "$spec" character)" = true ] && [ "$choices" = 1 ]; then
 	skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
 fi
 not_picks="$exclude${skipped:+,$skipped}"
@@ -419,7 +425,10 @@ cats="$(jq -c '[.items[] | select(.uniqueCategory) | {key: (.id | tostring), val
 # A pin with "pinFor" (spec keys) holds only for those specs: the user picked Brain Hacker for
 # Enhancement, not for every spec that can wield it, and the Five Thunders 7 are the user's character
 # only too (user, 2026-12-07: the report's lists don't take the character's choices). pinned_for gives one spec's pins.
-pinned="$(jq -r '[.items[] | select(.pin) | .id] | join(",")' "$pool")"
+pinned=""
+if [ "$choices" = 1 ]; then
+	pinned="$(jq -r '[.items[] | select(.pin) | .id] | join(",")' "$pool")"
+fi
 pinned_for() {
 	jq -nr --arg s "$1" --arg ids "$pinned" --slurpfile c "$content" '
 		[$ids | split(",")[] | select(. != "") | select(($c[0][.].pinFor // [$s]) | index($s))] | join(",")'
@@ -729,11 +738,12 @@ if [ -n "$out_picks" ]; then
 	echo "Picks phase $phase doesn't have now, so rank their slots again (SLOTS):" >&2
 	echo "$out_picks" >&2
 fi
-jq --slurpfile pool "$pool" '([$pool[0].items[] | {key: (.id | tostring), value: .}] | from_entries) as $rows
+# A list that honours no character choices (CHOICES above) drops the "skipped" tag too.
+jq --slurpfile pool "$pool" --arg choices "$choices" '([$pool[0].items[] | {key: (.id | tostring), value: .}] | from_entries) as $rows
 	| .slots |= map_values(map(
 	. as $e | ($rows[$e.id | tostring] // {}) as $r
 	| ([$r.note // empty, $r.doubt // empty] | join(" · ")) as $note
-	| del($e.avail, $e.note) + (if $r.avail then {avail: $r.avail} else {} end)
+	| del($e.avail, $e.note) + (if $r.avail and ($r.avail != "skipped" or $choices == "1") then {avail: $r.avail} else {} end)
 		+ (if $note != "" then {note: $note} else {} end)))' \
 	"$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
