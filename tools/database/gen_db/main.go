@@ -449,7 +449,7 @@ var uniqueCategoryOverrides = map[int32]int32{
 }
 
 // AttachUniqueCategories gives each item its unique-equip category: ItemSparse's
-// LimitCategory (Classic 1.15.3's, since the Forever client file has no such column), or
+// LimitCategory (the Forever client's for an item its file has, Classic 1.15.3's otherwise), or
 // the hand override above.
 func AttachUniqueCategories(db *database.WowDatabase, wagoItems map[int32]database.WagoDbItem) {
 	for _, item := range db.Items {

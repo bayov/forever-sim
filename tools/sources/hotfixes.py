@@ -57,8 +57,12 @@ Requests go one at a time, a second and a half apart.
 Which rows count. Only the build's own rows (the build column) of one region,
 91 by default: the Forever launch realms. Other regions run other pushes (region
 3 includes retail's), and rows logged for other builds are other clients' data.
-Only enUS rows, since our tables are enUS. For each (table, record id) the
-highest push id wins, as in the client. Status 1 is a row with data, which
+For each (table, record id) the highest push id wins, as in the client. Within
+a push the enUS row wins, unless it has no data and another locale's row has:
+the realms send enUS clients status 3 or 4 for rows they keep from them (push
+114864's Tier 1 item stats reached wago.tools only as esES and koKR rows), and
+only the text fields differ between locales (_rank). Searches made with a
+table family ("71346 itemsparse") find every locale already. Status 1 is a row with data, which
 replaces or adds the record; status 2 has no data and removes the record (the
 client's "record removed"), which is how a hotfix takes a talent node, edge or
 effect out of a tree. Statuses 3 (invalid) and 4 (not public yet) keep the
@@ -276,13 +280,25 @@ def latest(build, region=REGION, product=PRODUCT):
     number = int(wago.version(build).split('+', 1)[0].rsplit('.', 1)[-1])
     best = collections.defaultdict(dict)
     for r in cached_rows(product):
-        if int(r['build']) != number or int(r['region_id']) != region or r.get('locale', 'enUS') != 'enUS':
+        if int(r['build']) != number or int(r['region_id']) != region:
             continue
         rec = str(r['record_id'])
         have = best[r['table_name']].get(rec)
-        if have is None or (int(r['push_id']), int(r['id'])) > (int(have['push_id']), int(have['id'])):
+        if have is None or _rank(r) > _rank(have):
             best[r['table_name']][rec] = r
     return best
+
+
+def _rank(r):
+    """Which of a record's rows wins: the newest push, then within one push a row with data, then enUS.
+
+    A push sends the same record to every locale, but an enUS client the realm keeps an item or
+    spell from gets status 3 or 4 with no data where another locale's client gets the row: push
+    114864's Tier 1 item stats reached wago.tools only in esES and koKR rows. Only the text
+    fields differ between locales, so such a row stands in for the enUS one, text and all.
+    """
+    return (int(r['push_id']), r['data'] is not None and int(r['status']) == STATUS_DATA,
+            r.get('locale', 'enUS') == 'enUS', int(r['id']))
 
 
 def flatten(data):

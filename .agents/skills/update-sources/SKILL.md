@@ -83,7 +83,8 @@ These follow a new client build (step 2). `stale.py` names the ones behind.
 ```bash
 python3 tools/sources/dbcache.py "<release client>" --write    # our clients' hotfix caches,
 python3 tools/sources/dbcache.py "<beta client>" --write       # each run adds to the last
-python3 tools/sources/itemsparse.py <new>                      # item sets, factions, PvP ranks
+python3 tools/sources/hotfixes.py fetch <new> ItemSparse ItemSet --refresh   # the realms' item rows
+python3 tools/sources/itemsparse.py <new>+hf                   # item sets, factions, PvP ranks, unique-equip
 python3 tools/sources/enchants.py <new>                        # enchant values
 python3 tools/sources/racials.py <new> --write                 # racial text for the UI
 python3 tools/sources/abilities.py <new>                       # ability text for the DPS report

@@ -18,10 +18,17 @@ faction and set from here, and every other item keeps Classic's.
 
 The columns:
 
-    ID, Name, ItemLevel, Flags_1, RequiredPVPRank, ItemSet, DamageType, AllowableClass
+    ID, Name, ItemLevel, Flags_1, RequiredPVPRank, ItemSet, DamageType, AllowableClass, LimitCategory
 
-Name, ItemLevel, Flags_1, RequiredPVPRank, DamageType and AllowableClass are
-blank for an item that is only in the ItemSet table. DamageType is a weapon's
+Name, ItemLevel, Flags_1, RequiredPVPRank, DamageType, AllowableClass and
+LimitCategory are blank for an item that is only in the ItemSet table.
+LimitCategory is the item's unique-equip category (ItemLimitCategory), which
+gen_db takes over Classic's, so a Forever item made Unique-Equipped reaches the
+gear picker (Draconic Infused Emblem, server hotfix push 114864).
+
+Server hotfix rows reach this file when it reads the `+hf` version of a build
+(`hotfixes.py fetch <build> ItemSparse ItemSet` first, then
+`itemsparse.py <build>+hf`): the realms change item rows between client builds. DamageType is a weapon's
 damage school in the game files' order (0 physical, 1 holy, 2 fire, 3 nature,
 4 frost, 5 shadow, 6 arcane), which gen_db gives wands. AllowableClass is the
 mask of classes that can wear the item (-1 for all), which gen_db gives an
@@ -42,7 +49,8 @@ import wago  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_client_items.csv')
 META = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_client_items.meta.json')
-COLUMNS = ['ID', 'Name', 'ItemLevel', 'Flags_1', 'RequiredPVPRank', 'ItemSet', 'DamageType', 'AllowableClass']
+COLUMNS = ['ID', 'Name', 'ItemLevel', 'Flags_1', 'RequiredPVPRank', 'ItemSet', 'DamageType', 'AllowableClass',
+           'LimitCategory']
 
 
 def read(build):
@@ -51,7 +59,7 @@ def read(build):
         items[int(r['ID'])] = {'ID': r['ID'], 'Name': r['Display_lang'], 'ItemLevel': r['ItemLevel'],
                                'Flags_1': r['Flags_1'], 'RequiredPVPRank': r['RequiredPVPRank'],
                                'ItemSet': r['ItemSet'], 'DamageType': r['DamageType'],
-                               'AllowableClass': r['AllowableClass']}
+                               'AllowableClass': r['AllowableClass'], 'LimitCategory': r['LimitCategory']}
     for s in wago.rows('ItemSet', build):
         for k, v in s.items():
             if k.startswith('ItemID_') and v not in ('', '0'):

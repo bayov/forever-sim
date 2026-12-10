@@ -126,6 +126,10 @@ report what the client says, so they rank with it when they show client data. Th
   "70707 spell"). `fetch` splits a search of more than 4 pages by the record id's last digits
   ("3 70707 spell", "13 70707 spell") and keeps a part only when it has as many distinct rows as
   the site counts; it prints and exits 1 when a search still comes up short.
+- **Locales:** a push sends every locale the same rows, but an enUS client the realm keeps an item
+  or spell from gets status 3 or 4 and no data, while other clients get the row. Push 114864's Tier
+  1 item stats reached wago.tools only as esES and koKR rows. So within a push a row with data
+  beats an enUS row without (`_rank`), text fields in its own language.
 
 ### Item facts: the Forever client's ItemSparse over Classic 1.15.3.55646's
 
@@ -135,11 +139,19 @@ report what the client says, so they rank with it when they show client data. Th
   6,662 of db.json's 11,356 items aren't among them (most Classic items). So the Classic file
   stays, pinned, and the Forever one is laid over it: an item the Forever file has takes its
   set, faction and class mask from there.
-- **Forever:** `python3 tools/sources/itemsparse.py <build>` writes
+- **Forever:** `python3 tools/sources/itemsparse.py <build>+hf` writes
   `assets/db_inputs/forever_client_items.csv` (ID, name, item level, Flags_1, PvP rank,
-  set, damage type and class mask, from the build's ItemSparse and ItemSet tables through
-  `wago.py`) and `forever_client_items.meta.json` with the build. Set IDs come from the ItemSet table's
-  member lists first, because it also lists Classic items ItemSparse lacks.
+  set, damage type, class mask and unique-equip category, from the build's ItemSparse and ItemSet
+  tables with the realms' hotfix rows laid over them, through `wago.py`; `hotfixes.py fetch <build>
+  ItemSparse ItemSet` first) and `forever_client_items.meta.json` with the build. Set IDs come from
+  the ItemSet table's member lists first, because it also lists Classic items ItemSparse lacks.
+  Item stats don't come from here: ItemSparse gives them as shares of a budget, so they come from
+  Wowhead's Forever tooltips, which read the same hotfix rows.
+- **Gap:** a set Forever rebuilt keeps Classic members its own ItemSet table no longer lists
+  (Shard of the Flame, 17082, in set 241, which Forever's client calls Scale of the Gods with Shard of
+  the Scale and Bark of the Scale), because the overlay only sets the set of items the Forever file
+  has. Clearing them for every Forever set would also clear 148 Season of Discovery pieces and Champion's Chain Headguard in
+  db.json, so it waits for a ruling.
 - **Classic:** `assets/db_inputs/wago_db2_items.csv` (2024), the whole ItemSparse of
   `https://wago.tools/db2/ItemSparse/csv?build=1.15.3.55646`. Pinned, no fetcher.
 - **Generator:** `go run ./tools/database/gen_db -outDir=assets -gen=db`
