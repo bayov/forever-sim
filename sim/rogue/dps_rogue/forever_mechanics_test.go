@@ -332,7 +332,7 @@ func TestForeverShadowmeldIsNotStealth(t *testing.T) {
 }
 
 // The client's Grimstitch Armor pieces carry set ID 2099 and no set name, so they count toward
-// the set registered with that ID: two pieces give 1% hit.
+// the set registered with that ID: two pieces give 1% hit, on top of the pieces' own hit.
 func TestForeverGrimstitchArmorBySetID(t *testing.T) {
 	_, rogue := newForeverRogueSimItems(t, "", map[proto.ItemSlot]int32{
 		proto.ItemSlot_ItemSlotHead:     280877, // Grimstitch Mask
@@ -351,8 +351,13 @@ func TestForeverGrimstitchArmorBySetID(t *testing.T) {
 	if len(pieces) != 4 {
 		t.Errorf("six Grimstitch pieces give the bonuses at %v pieces, want 2, 3, 4 and 5", pieces)
 	}
-	if got := rogue.GetStat(stats.MeleeHit); got != float64(core.MeleeHitRatingPerHitChance) {
-		t.Errorf("six Grimstitch pieces give %.2f melee hit rating, want %.2f", got, float64(core.MeleeHitRatingPerHitChance))
+	// The pieces' own hit (revealed 2026-12-10) comes on top of the 2-piece's 1%.
+	want := float64(core.MeleeHitRatingPerHitChance)
+	for _, id := range []int32{280877, 280876, 280879, 280875, 280872, 280878} {
+		want += core.ItemsByID[id].HitRating / core.HitRatingPerPercent * core.MeleeHitRatingPerHitChance
+	}
+	if got := rogue.GetStat(stats.MeleeHit); math.Abs(got-want) > 1e-9 {
+		t.Errorf("six Grimstitch pieces give %.2f melee hit rating, want %.2f", got, want)
 	}
 }
 
