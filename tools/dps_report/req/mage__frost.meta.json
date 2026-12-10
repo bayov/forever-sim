@@ -19,11 +19,11 @@
     "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
   },
   "verify": {
-    "dps": 755.97,
-    "stderr": 0.26,
+    "dps": 777.78,
+    "stderr": 0.27,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, Phase 1 set (level60_phase1), Phase 1 rotation knobs"
+    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, Phase 1 set with Tier 1 chest, gloves and legs (level60_phase1), Phase 1 rotation knobs"
   },
   "summary": "Frostbolt build to Ice Barrier: Frigid Power's 15% Frost damage stays up all fight, with Fingers of Frost, Shatter and Ice Lance on Frozen. Its 15 Arcane points take Arcane Concentration and Missile Barrage, and Incineration 5 adds Ice Lance crit.",
   "keyTalents": [
