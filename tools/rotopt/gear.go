@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/csv"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -643,6 +644,62 @@ func sameUnique(a, b int32) bool {
 	return itemA != nil && itemB != nil && itemA.UniqueCategory != 0 && itemA.UniqueCategory == itemB.UniqueCategory
 }
 
+// The client's ItemLimitCategory 708, Artisan's Tier: Phase 1's 72 crafted Tier 1 pieces (legs,
+// hands, shoulders and feet of 18 class sets, Malleable Essence of Nature). Its quantity is 1, and
+// ItemLimitCategoryCondition 121 adds 1 for a character who used Rousing Seed Pod (274379, Rhylin
+// Stonethorn, Guardians of Hyjal Revered). Every spec gets the Seed Pod (fair access), so 2.
+const artisansTierCategory = 708
+
+var artisanTierCap = flag.Int("artisan-tier-cap", 2, "gear search: how many Artisan's Tier items (unique-equip category 708, the crafted Tier 1 pieces) a set may wear, 2 with Rousing Seed Pod (bis_phase0.sh ARTISAN_TIER_CAP)")
+
+// uniqueLimit is how many items of unique-equip category c a character may wear at once. Every
+// equipped category of the client allows 1, but Artisan's Tier.
+func uniqueLimit(c int32) int {
+	if c == artisansTierCategory {
+		return *artisanTierCap
+	}
+	return 1
+}
+
+// overUniqueLimit is the first unique-equip category gear wears more items of than its limit,
+// 0 when it keeps every limit.
+func overUniqueLimit(gear []*proto.ItemSpec) int32 {
+	counts := map[int32]int{}
+	for _, spec := range gear {
+		if spec == nil || spec.Id == 0 {
+			continue
+		}
+		if item := itemsByID[spec.Id]; item != nil && item.UniqueCategory != 0 {
+			counts[item.UniqueCategory]++
+			if counts[item.UniqueCategory] > uniqueLimit(item.UniqueCategory) {
+				return item.UniqueCategory
+			}
+		}
+	}
+	return 0
+}
+
+// keepUniqueLimits takes off the items past each unique-equip category's limit, the later slots
+// first, and returns the slots it emptied. A starting set from an older list may wear more
+// Artisan's Tier pieces than the cap, and the search fills the slots again.
+func keepUniqueLimits(gear []*proto.ItemSpec) []int {
+	var emptied []int
+	counts := map[int32]int{}
+	for slot, spec := range gear {
+		if spec == nil || spec.Id == 0 {
+			continue
+		}
+		if item := itemsByID[spec.Id]; item != nil && item.UniqueCategory != 0 {
+			counts[item.UniqueCategory]++
+			if counts[item.UniqueCategory] > uniqueLimit(item.UniqueCategory) {
+				gear[slot] = nil
+				emptied = append(emptied, slot)
+			}
+		}
+	}
+	return emptied
+}
+
 // The other weapon slot, for the items a character can only hold one of.
 func weaponPair(slot int) int {
 	switch proto.ItemSlot(slot) {
@@ -665,6 +722,9 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 				item.Enchant = e
 			}
 		}
+	}
+	for _, slot := range keepUniqueLimits(best) {
+		fmt.Printf("%s: off the starting set, past its unique-equip limit\n", gearSlotNames[slot])
 	}
 	names := make([]string, len(best))
 	unsourced := make([]bool, len(best))
@@ -726,6 +786,10 @@ func (s *searcher) searchGear(pool [][]gearOption, knobs Knobs) ([]*proto.ItemSp
 					candidate[proto.ItemSlot_ItemSlotOffHand] = nil
 				} else if proto.ItemSlot(slot) == proto.ItemSlot_ItemSlotMainHand && candidate[proto.ItemSlot_ItemSlotOffHand] == nil {
 					candidate[proto.ItemSlot_ItemSlotOffHand] = heldOffHand
+				}
+				// At most uniqueLimit items of a unique-equip category across all slots (Artisan's Tier).
+				if overUniqueLimit(candidate) != 0 {
+					return nil
 				}
 				return candidate
 			}
