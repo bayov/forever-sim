@@ -9,7 +9,7 @@ import (
 )
 
 // The four Grovekeeper sets are registered by their client set ID once the Phase 1 item database has
-// their pieces: six pieces each, Feral's five (2115, the gloves 280997 missing).
+// their pieces: six pieces each.
 func TestGrovekeeperSetsRegisteredByID(t *testing.T) {
 	for _, c := range []struct {
 		id     int32
@@ -17,7 +17,7 @@ func TestGrovekeeperSetsRegisteredByID(t *testing.T) {
 		pieces int
 	}{
 		{2114, ItemSetGrovekeeperEclipse, 6},
-		{2115, ItemSetGrovekeeperFerocity, 5},
+		{2115, ItemSetGrovekeeperFerocity, 6},
 		{2112, ItemSetGrovekeeperRestoration, 6},
 		{2113, ItemSetGrovekeeperRage, 6},
 	} {
