@@ -1,0 +1,166 @@
+# Phase 1 re-rank: Warlock (2026-12-10)
+
+Brief: `briefs/phase1_rerank_1210.md`. Specs `affliction`, `demonology`, `destruction`. Branch
+`claude/phase1-rerank-warlock-1210`, finished 2026-12-10 15:40 Israel time.
+
+## Runs
+
+| Spec | Recall check | Full run (`PHASE=1 SPEC=<spec>`) | Shortlist | Four-slot re-rank | Alliance (Human, all slots) |
+|---|---|---|---|---|---|
+| Affliction | 27 s | 2105 s, 5586 sims | 485 | 71 s | 1031 s |
+| Demonology | 27 s | 2266 s, 6547 sims | 515 | 76 s | 1581 s |
+| Destruction | 27 s | 2570 s, 8395 sims | 508 | 80 s | 1311 s |
+
+- Affliction ran on the pool before master 263c78908 (Tier 1 chest, gloves and legs held at phase 2). It picked none of
+  them, so it stands. Demonology and Destruction were stopped and run again on 263c78908.
+- Master 5246b2458 (Artisan's Tier cap, 25 Malleable Essence crafts at phase 1) came in after the full runs. All three
+  ranked shoulder, hands, legs and feet again on it (`RANK_ONLY=1 SLOTS=shoulder,hands,legs,feet`, master 11f00f6e4's
+  script fix merged). No pick moved. The crafted Demonheart pieces rank: Affliction shoulder 7th (8.1 behind), hands 12th
+  (6.0), feet 19th (14.5); Demonology shoulder 4th (12.8), hands 4th (2.1), legs 3rd (14.6), feet 15th (20.4); Destruction
+  shoulder 4th (14.7), hands 3rd (2.8), legs 3rd (10.4), feet 14th (20.6). No list holds a crafted tier piece.
+- Parallel runs race on `tools/rotopt/item_pool.json` (each run writes it first): two recall checks started together
+  failed on a half-written pool (`jq: parse error`). Start runs a minute or two apart.
+
+**Recall** (`PHASE=1 SHORTLIST_CHECK=1`, n = 20): Phase 0 picks 17 of 17 for every spec. Guide items in the pool: 246 of
+246 Affliction, 264 of 264 Demonology, 271 of 271 Destruction, all kept. Demonology's one item above a pick: 1 of 1. No
+miss, no fix. Items not in the pool: the same leveling items, Alliance or Hunter only items, Armaments of Battle and
+Scourge Invasion rewards and later phase items as in `gear_rerank_warlock_1206.md`, plus King's Covenant (278495, below).
+
+**Capped stats of the final sets:** spell hit 8.2% Affliction, 14.6% Demonology, 15.6% Destruction (was 6, 11 and 12%), all
+below the 16% cap.
+
+## Guides
+
+timesaver.gg is the only Forever Phase 1 source for warlocks: "Phase 1 BiS (preview)" pages for all three specs, updated
+2026-12-09 (data checked 2026-12-07), at https://timesaver.gg/tools/wow-forever/bis/warlock/affliction, `/demonology` and
+`/destruction`. Their main lists are pre-raid sets already in the guides. Their "new level 60 epics" tables (Affliction
+and Destruction, with ids) went into `tools/rotopt/bis_guides.json`: 13 shared items plus 4 per spec. The Demonology page
+has no epics table. wowforeverbislist.com/raidp1/warlock is an empty placeholder (2026-12-09). No Wowhead page was used.
+
+- King's Covenant (278495, neck, both guide tables) is not in the item database: the client cache has it as invalid. Not
+  in the pool until Forever reveals it.
+- Guide picks taken: Shawl of the Seventh Vision, Leggings of Overwhelming Power, Shriekstep Slippers, Band of the Bound
+  Wyrm, Eventide Blade, Wand of Forgotten Wails, Astral Veil, Demonheart Skullcap. Demonheart Robes and Gloves (raid) are
+  out since 263c78908 (phase 2). Not taken, on the shortlists but losing in the full sims: Dreamless Sky Epaulets,
+  Webwoven Sash, Gloomrunner's Ring, Prism of Duality, Seed of Eternity, Despair's End, Moonwake Bands, Mirewoven Mitts,
+  Black Court Bindings, Wildweave Pants.
+
+## Gear changes
+
+List DPS is the list's own measure (uses on a 90 s fight). Enchants are unchanged in every slot.
+
+### Affliction: list 960.32 -> 991.56
+
+| Slot | Phase 0 | Phase 1 |
+|---|---|---|
+| head | Eternal Crown of Shadow Wrath (14332) | Shawl of the Seventh Vision (279484) |
+| legs | Eternal Sarong of Shadow Wrath (14334) | Leggings of Overwhelming Power (279495) |
+| feet | Eternal Boots of Shadow Wrath (14329) | Shriekstep Slippers (278463) |
+| finger | Eye of Orgrimmar (12545) | Warden's Signet of Brilliance (275982), beside Don Mauricio's Band of Domination |
+| main hand | Mindfang (20214) | Eventide Blade (278221) |
+| ranged | Skul's Ghastly Touch (13396) | Wand of Forgotten Wails (278226) |
+
+### Demonology: list 931.19 -> 974.31
+
+| Slot | Phase 0 | Phase 1 |
+|---|---|---|
+| head | Spellweaver's Turban (22267) | Demonheart Skullcap (280887) |
+| shoulder | Rugged Mantle of the Timbermaw (227808) | Demonheart Spaulders (280882) |
+| back | Arcanoweave Cloak (272411) | Astral Veil (278539) |
+| legs | Leggings of Torment (22342) | Leggings of Overwhelming Power (279495) |
+| feet | Eternal Boots of Shadow Wrath (14329) | Shriekstep Slippers (278463) |
+| fingers | Channeler's Ring, Rune Band of Wizardry | Band of the Bound Wyrm (278395), Eye of Orgrimmar (12545) |
+| trinkets | Eye of the Beast, Weakness Analyzer | Chained Essence of Eranikus (10455), Weakness Analyzer |
+| main hand | Mindfang (20214) | Dream's Divide (279513) |
+| ranged | Skul's Ghastly Touch (13396) | Wand of Forgotten Wails (278226) |
+
+### Destruction: list 904.72 -> 946.29
+
+| Slot | Phase 0 | Phase 1 |
+|---|---|---|
+| head | Spellweaver's Turban (22267) | Demonheart Skullcap (280887) |
+| shoulder | Rugged Mantle of the Timbermaw (227808) | Demonheart Spaulders (280882) |
+| back | Arcanoweave Cloak (272411) | Astral Veil (278539) |
+| legs | Outrider's Silk Leggings (22747) | Leggings of Overwhelming Power (279495) |
+| feet | Master's Boots of Magic (10247) | Shriekstep Slippers (278463) |
+| fingers | Channeler's Ring, Rune Band of Wizardry | Band of the Bound Wyrm (278395), Warden's Signet of Brilliance (275982) |
+| trinkets | Eye of the Beast, Weakness Analyzer | Chained Essence of Eranikus (10455), Weakness Analyzer |
+| main hand | Mindfang (20214) | Dream's Divide (279513) |
+| ranged | Bonecreeper Stylus (13938) | Wand of Forgotten Wails (278226) |
+
+**Alliance copies** (`PHASE=1 RACE=RaceHuman RANK_ONLY=1`, all slots, then `GEAR_ONLY` to
+`level60_phase1_<spec>_alliance.gear.json`): Demonology takes Songstone of Ironforge for Eye of Orgrimmar (973.47).
+Affliction (988.08) and Destruction (943.78) are the Horde sets, written anyway so the race rows find their copy.
+
+## Set trap
+
+Demonheart Raiment (set 2100: 2P 1% hit, 3P Banish only, 4P +14 spell power, 5P Life Tap +20% mana). In Phase 1 only
+the raid Skullcap, Spaulders and Boots are in reach (chest, gloves and legs held at phase 2 since 263c78908). The
+crafted Demonheart legs, gloves, shoulders and boots (273940 to 273943) carry no set ID in db.json, so they don't count
+toward the set. Each Demonheart piece swapped into the final set with the slot's enchant kept, then 2, 3, and (as if the
+held pieces were open) 4, 5 and 6 pieces by least loss. 10000 iterations at 180 s on the request:
+
+| Spec | List set | Phase 1 best | 2P | 3P | 4P (held) | 5P (held) | 6P (held) |
+|---|---|---|---|---|---|---|---|
+| Affliction (no pieces) | 980.1 | list | 966.2 | 952.4 | 958.1 | 944.4 | 921.2 |
+| Demonology (2P worn) | 965.2 | list | 965.2 | 944.0 | **975.3** | 964.6 | 950.7 |
+| Destruction (2P worn) | 934.8 | list | 934.8 | 917.9 | **947.1** | 942.2 | 931.4 |
+
+The lists stand. **If the raid Tier 1 chest and gloves open in Phase 1** (the user may flip `t1Unsourced`), Demonology
+and Destruction would take the 4P: Demonheart Robes for Robe of the Void and Demonheart Gloves for Felcloth Gloves or
+Deathmist Wraps, +10.1 and +12.4 at 180 s. Re-rank both then. Affliction keeps its list either way. Eskhandar and Scale of
+the Gods have no cloth pieces.
+
+## Requests
+
+`PHASE=1 python3 tools/dps_report/phase_gear.py warlock` moved all 13 requests and metas to the Phase 1 sets.
+Shadow Bolt Affliction wears the Affliction set with Revelation (1248805) on Eventide Blade: 881.46 against 854.54 with
+the set's 2568 and 876.7 on Mindfang with Revelation (20000 iterations, 180 s). Set by hand in the request and in its Human
+and Gnome race rows, which `race_gear.py --write` gave 2568 again (880.12 Human, 879.01 Gnome). race_gear warns again
+that the Gnome rotations were paired on the preset's gear.
+
+wowsimcli, 20000 iterations, seed 1, 180 ± 20 s (`verify.py`):
+
+| Request | Phase 0 verify | Phase 1 | List plain 180 s |
+|---|---|---|---|
+| warlock__affliction | 949.04 | 980.21 (0.16) | 980.7 (0.2) |
+| warlock__affliction_shadow_bolt | 835.52 | 881.46 (0.39) | none |
+| warlock__demonology | 922.06 | 964.84 (0.34) | 964.6 (0.5) |
+| warlock__destruction | 897.56 | 934.68 (0.34) | 934.6 (0.5) |
+| warlock__destruction_fire | 857.10 | 854.68 (0.19) | none |
+
+Fire Destruction wears the Destruction set, picked for Shadow Bolt Destruction, and is 2.4 below its Phase 0 verify. Its
+gear is not searched on its own: a Fire list would be a new spec row. `tools/audit/gear/phase0_check.py --phase 1`: no
+Warlock line.
+
+## Rotation and talents
+
+Talent search (2000 iterations, 180 s, Demonology with `-require suppression`) and knob search (3000 iterations) on each
+build's Phase 1 set: nothing moved for any of the five builds. The one knob step, Shadow Bolt Affliction without
+Immolate, gave +1.5 / +0.2 / 0.0 at 120 / 180 / 300 s (20000 iterations), not a win at all three. Baselines on Phase 1
+gear at 120 / 180 / 300 s: Affliction 986.7 / 981.0 / 975.2, Shadow Bolt 882.2 / 876.7 / 861.4 (Mindfang), Demonology
+979.5 / 964.3 / 937.9, Destruction 943.1 / 935.5 / 915.9, Fire 867.4 / 855.5 / 835.1.
+
+## Goldens
+
+`go test --tags=with_db ./sim/warlock/...`: all five moved, on the `level60_phase1_synthetic` sets the tests wear
+(the Phase 1 item DB). Affliction 846.70 -> 973.65, Shadow Bolt 767.98 -> 914.30, Demonology 815.04 -> 987.16,
+Destruction 805.46 -> 967.13, Fire 757.04 -> 905.11. Refreshed.
+
+## Flagged picks
+
+- Robe of the Void (all three chests): its use is unmodelled, as in Phase 0.
+- Knowledge of the Timbermaw (all three waists) and Rugged Mantle of the Timbermaw (Affliction shoulders): Classic stats.
+  The Mantle is also doubtful (Loom blueprint unseen).
+- Fel Cape (Affliction back): doubtful, its Tailoring pattern has no known source and it needs Malleable Essence of
+  Nature. It is not an Artisan's Tier item (no category 708).
+- Tome of Shadow Force and Therazane's Touch (off hands): AV reputation, open to both factions.
+- Don Mauricio's Band of Domination (Affliction ring): "skipped" for the user's character only (42), so the report takes it.
+- The crafted Demonheart pieces have no set ID in db.json. If they count toward Demonheart Raiment in game, raid helm,
+  shoulders and boots plus crafted legs and gloves would be a 5P in Phase 1. Worth checking in the client's ItemSet data.
+
+## Open
+
+- Re-rank Demonology and Destruction for the 4P if the Tier 1 chest and gloves become Phase 1.
+- The Gnome race rotations were tuned on the preset's gear (race_gear's warning).
+- The meta `published` and `verify` fields are unchanged. The coordinator re-sims.
