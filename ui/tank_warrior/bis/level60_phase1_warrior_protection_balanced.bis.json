@@ -1,0 +1,3738 @@
+{
+  "name": "Phase 1",
+  "spec": "warrior_protection_balanced",
+  "class": "WARRIOR",
+  "race": "Undead",
+  "faction": "Horde",
+  "level": 60,
+  "talents": "05-05050005-250530020310001351",
+  "durations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "dps": 4220.07,
+  "made": "2026-12-10",
+  "sim": "f89fa1b248fc+",
+  "slots": {
+    "head": [
+      {
+        "id": 278315,
+        "name": "Helm of the Unbreakable",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "enchant": 1508,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "dps": 4219.7,
+        "loss": 0.37,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2103) · token: Onyxia's Lair, Onyxia (Corrupted Helm token)"
+      },
+      {
+        "id": 16963,
+        "name": "Helm of Wrath",
+        "dps": 4199.51,
+        "loss": 20.56,
+        "avail": "doubtful",
+        "note": "Tier 2 helm on Classic stats: Forever still hides its stats (foreverchanges.pro, 2026-12-10) · AllTheThings has Onyxia drop Corrupted Helm tokens for the Tier 1 helms instead, so it may not drop in Forever"
+      },
+      {
+        "id": 278960,
+        "name": "Crown of the Blackmaw",
+        "dps": 4197.6,
+        "loss": 22.47,
+        "note": "Barrow Deeps, Elder Tangleclaw (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280904,
+        "name": "Helm of Glory",
+        "dps": 4192.25,
+        "loss": 27.82,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2102) · token: Onyxia's Lair, Onyxia (Corrupted Helm token)"
+      },
+      {
+        "id": 226860,
+        "name": "Crown of Heroism",
+        "dps": 4182.08,
+        "loss": 37.99,
+        "avail": "doubtful",
+        "note": "Quest (NPC not in our data yet) · Helm of Valor (Gandling, Scholo) + Breastplate of Valor (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or 95g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 278432,
+        "name": "Helm of the Empty Vessel",
+        "dps": 4179.15,
+        "loss": 40.92,
+        "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278524,
+        "name": "Moon Guard Warhelm",
+        "dps": 4168.8,
+        "loss": 51.27,
+        "note": "Hyjal Summit, Anara Chillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 226869,
+        "name": "Faceguard of Heroism",
+        "dps": 4166.8,
+        "loss": 53.27,
+        "avail": "doubtful",
+        "note": "Quest (NPC not in our data yet) · Helm of Valor (Gandling, Scholo) + Breastplate of Valor (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or 95g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 278258,
+        "name": "Greathelm of the Colossus",
+        "dps": 4164.67,
+        "loss": 55.4,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "dps": 4161.79,
+        "loss": 58.28,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 12640,
+        "name": "Lionheart Helm",
+        "dps": 4159.28,
+        "loss": 60.79,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · Armorsmith · plans (12717) rare drop: UBRS Smolderthorn Headhunter 0.2%, Strat Plague Ghoul 0.05% · 80 Thorium Bars"
+      },
+      {
+        "id": 16731,
+        "name": "Helm of Valor",
+        "dps": 4148.23,
+        "loss": 71.84,
+        "note": "Darkmaster Gandling · Scholomance · Dungeon Set 1"
+      },
+      {
+        "id": 279253,
+        "name": "Outlaw's Collar",
+        "dps": 4147.9,
+        "loss": 72.17,
+        "avail": "doubtful",
+        "note": "Leatherworking 300 craft · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279302 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 278936,
+        "name": "Mask of the Dreadmother",
+        "dps": 4144.17,
+        "loss": 75.9,
+        "unsourced": true,
+        "note": "Barrow Deeps, Khalith the Dreadspinner (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 2245,
+        "name": "Helm of Narv",
+        "dps": 4143.05,
+        "loss": 77.02,
+        "note": "Random world drop"
+      },
+      {
+        "id": 13359,
+        "name": "Crown of Tyranny",
+        "dps": 4137.35,
+        "loss": 82.72,
+        "note": "Trash · Stratholme · looted Nov 13"
+      },
+      {
+        "id": 252485,
+        "name": "Warbear Helm",
+        "dps": 4136.29,
+        "loss": 83.78,
+        "note": "Leatherworking 300 · pattern 9.4% Eldreth Seether (Dire Maul) · 20 Warbear Leather, 20 Fel Leather, 10 Pristine Scale (cost unchecked)"
+      },
+      {
+        "id": 16727,
+        "name": "Lightforge Helm",
+        "dps": 4131.88,
+        "loss": 88.19
+      },
+      {
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "dps": 4131.47,
+        "loss": 88.59,
+        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 22411,
+        "name": "Helm of the Executioner",
+        "dps": 4131.42,
+        "loss": 88.65,
+        "note": "Baron Rivendare · Stratholme · looted Nov 9"
+      },
+      {
+        "id": 12620,
+        "name": "Enchanted Thorium Helm",
+        "dps": 4130.83,
+        "loss": 89.24,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · plans from quest Enchanted Thorium Platemail: Volume III · 6 Arcanite Bar + 16 Enchanted Thorium Bar + Azerothian Diamond · Forever availability unconfirmed"
+      },
+      {
+        "id": 280019,
+        "name": "Dinofrill Casque",
+        "dps": 4127.88,
+        "loss": 92.19,
+        "note": "Thunderhoof · Forever rare, zone not in our data · looted Nov 16"
+      },
+      {
+        "id": 12427,
+        "name": "Imperial Plate Helm",
+        "dps": 4108.37,
+        "loss": 111.7
+      },
+      {
+        "id": 11729,
+        "name": "Savage Gladiator Helm",
+        "dps": 4103.46,
+        "loss": 116.61
+      }
+    ],
+    "neck": [
+      {
+        "id": 278323,
+        "name": "Great Bear's Mark",
+        "dps": 4220.43,
+        "loss": -0.36,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278475,
+        "name": "Gorget of Remorse",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "enchant": 1249019,
+        "note": "Hyjal Summit, Nythus the Dreambound (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18404,
+        "name": "Onyxia Tooth Pendant",
+        "dps": 4204.42,
+        "loss": 15.65,
+        "note": "Quest: For All To See"
+      },
+      {
+        "id": 278933,
+        "name": "Riptide Pendant",
+        "dps": 4196.29,
+        "loss": 23.78,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 19491,
+        "name": "Amulet of the Darkmoon",
+        "dps": 4195.83,
+        "loss": 24.24,
+        "note": "Quest: 1200 Tickets - Amulet of the Darkmoon · Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11"
+      },
+      {
+        "id": 277202,
+        "name": "Artifact Seeker's Pendant",
+        "dps": 4185.27,
+        "loss": 34.8,
+        "avail": "doubtful",
+        "note": "Quest: Greater Friend of the Library · giver and place unknown"
+      },
+      {
+        "id": 278538,
+        "name": "Oath of Elune",
+        "dps": 4184.15,
+        "loss": 35.92,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278298,
+        "name": "Skywarden Pendant",
+        "dps": 4183.76,
+        "loss": 36.31,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "dps": 4179.75,
+        "loss": 40.32,
+        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 22150,
+        "name": "Beads of Ogre Might",
+        "dps": 4175.29,
+        "loss": 44.78,
+        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
+      },
+      {
+        "id": 18205,
+        "name": "Eskhandar's Collar",
+        "dps": 4173.22,
+        "loss": 46.85,
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
+      },
+      {
+        "id": 19159,
+        "name": "Woven Ivy Necklace",
+        "dps": 4172.44,
+        "loss": 47.63
+      },
+      {
+        "id": 12059,
+        "name": "Conqueror's Medallion",
+        "dps": 4171.58,
+        "loss": 48.49,
+        "avail": "doubtful",
+        "note": "Quest: Operation: Death to Angerforge"
+      },
+      {
+        "id": 15411,
+        "name": "Mark of Fordring",
+        "dps": 4168.3,
+        "loss": 51.77,
+        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands"
+      },
+      {
+        "id": 275736,
+        "name": "Horn of Ve'han",
+        "dps": 4167.53,
+        "loss": 52.54,
+        "avail": "doubtful",
+        "note": "Quest: Work Well Done"
+      },
+      {
+        "id": 12048,
+        "suffix": 990309,
+        "name": "Prismatic Pendant of the Beast",
+        "dps": 4167,
+        "loss": 53.07,
+        "note": "Random world drop"
+      },
+      {
+        "id": 17044,
+        "name": "Will of the Martyr",
+        "dps": 4166.42,
+        "loss": 53.65,
+        "note": "Quest: Aurius' Reckoning, Stratholme"
+      },
+      {
+        "id": 20695,
+        "name": "Abyssal War Beads",
+        "dps": 4165.58,
+        "loss": 54.49
+      },
+      {
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "dps": 4165.34,
+        "loss": 54.73,
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 12036,
+        "suffix": 696,
+        "name": "Granite Necklace of the Tiger",
+        "dps": 4163.69,
+        "loss": 56.38,
+        "note": "Random world drop · other suffixes on AH ~5.8g"
+      },
+      {
+        "id": 12027,
+        "suffix": 696,
+        "name": "Vermilion Necklace of the Tiger",
+        "dps": 4163.69,
+        "loss": 56.38,
+        "note": "Random world drop"
+      },
+      {
+        "id": 12046,
+        "suffix": 990420,
+        "name": "Jungle Necklace of the Beast",
+        "dps": 4161.91,
+        "loss": 58.16,
+        "note": "Random world drop"
+      },
+      {
+        "id": 19534,
+        "name": "Scout's Medallion",
+        "dps": 4161.37,
+        "loss": 58.7,
+        "note": "Warsong Outriders Honored, Kelm Hargunth, Barrens"
+      },
+      {
+        "id": 284097,
+        "name": "Everstaring Abomination Eye",
+        "dps": 4160.89,
+        "loss": 59.18
+      },
+      {
+        "id": 12929,
+        "name": "Emberfury Talisman",
+        "dps": 4160.77,
+        "loss": 59.3,
+        "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire"
+      }
+    ],
+    "shoulder": [
+      {
+        "id": 280903,
+        "name": "Shoulders of Glory",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2102) · token: Hyjal Summit, Kathris the Haunted (Corrupted Pauldrons token)"
+      },
+      {
+        "id": 278297,
+        "name": "Thundercrest Pauldrons",
+        "dps": 4192.18,
+        "loss": 27.89,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 273946,
+        "name": "Shoulders of Glory",
+        "dps": 4185.74,
+        "loss": 34.33,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 20212,
+        "name": "Defiler's Plate Spaulders",
+        "dps": 4182.94,
+        "loss": 37.13,
+        "avail": "doubtful",
+        "note": "Defilers, Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 278394,
+        "name": "Drake Root Pauldrons",
+        "dps": 4182.63,
+        "loss": 37.44,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280909,
+        "name": "Pauldrons of Glory",
+        "dps": 4180.88,
+        "loss": 39.19,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2103) · token: Hyjal Summit, Kathris the Haunted (Corrupted Pauldrons token)"
+      },
+      {
+        "id": 20184,
+        "name": "Defiler's Lamellar Spaulders",
+        "dps": 4172.14,
+        "loss": 47.93,
+        "unsourced": true,
+        "avail": "doubtful",
+        "note": "Defilers Exalted (by the Highlander's Lamellar pattern) · no source in Forever data · Arathi Basin in Forever unconfirmed · unsure, used by standards 42"
+      },
+      {
+        "id": 273950,
+        "name": "Pauldrons of Glory",
+        "dps": 4169.08,
+        "loss": 50.99,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 272108,
+        "name": "Darkspear Spaulders",
+        "dps": 4165.1,
+        "loss": 54.97,
+        "note": "Darkspear Raiders rep · Creeg Bothunk"
+      },
+      {
+        "id": 226867,
+        "name": "Pauldrons of Heroism",
+        "dps": 4150.36,
+        "loss": 69.71,
+        "note": "Quest (NPC not in our data yet) · Spaulders of Valor (Rend, UBRS), Legplates of Valor (Rivendare, Strat), Boots of Valor (Kirtonos, Scholo) · Anthion chain (Strat, Dire Maul), step gold unknown · or 23.5g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 226858,
+        "name": "Spaulders of Heroism",
+        "dps": 4145.33,
+        "loss": 74.74,
+        "note": "Quest (NPC not in our data yet) · Spaulders of Valor (Rend, UBRS), Legplates of Valor (Rivendare, Strat), Boots of Valor (Kirtonos, Scholo) · Anthion chain (Strat, Dire Maul), step gold unknown · or 23.5g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 272106,
+        "name": "Darkspear Epaulets",
+        "dps": 4143.03,
+        "loss": 77.04,
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 278526,
+        "name": "Pauldrons of Zin-Azshari",
+        "dps": 4134.87,
+        "loss": 85.2,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 16733,
+        "name": "Spaulders of Valor",
+        "dps": 4131.09,
+        "loss": 88.98,
+        "note": "Warchief Rend Blackhand · Blackrock Spire · Dungeon Set 1"
+      },
+      {
+        "id": 20194,
+        "name": "Defiler's Leather Shoulders",
+        "dps": 4130.34,
+        "loss": 89.73,
+        "avail": "doubtful",
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 272107,
+        "name": "Darkspear Mantle",
+        "dps": 4129.85,
+        "loss": 90.22,
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 272105,
+        "name": "Darkspear Pauldrons",
+        "dps": 4125.94,
+        "loss": 94.13,
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 12557,
+        "name": "Ebonsteel Spaulders",
+        "dps": 4122.93,
+        "loss": 97.14
+      },
+      {
+        "id": 278660,
+        "name": "Twin Fang Mantle",
+        "dps": 4119.23,
+        "loss": 100.84,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 16729,
+        "name": "Lightforge Spaulders",
+        "dps": 4114.18,
+        "loss": 105.89,
+        "note": "The Beast · Upper Blackrock Spire · Lightforge set"
+      },
+      {
+        "id": 20175,
+        "name": "Defiler's Lizardhide Shoulders",
+        "dps": 4113.7,
+        "loss": 106.37,
+        "avail": "doubtful",
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 20158,
+        "name": "Defiler's Chain Pauldrons",
+        "dps": 4111.13,
+        "loss": 108.94,
+        "avail": "doubtful",
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 20203,
+        "name": "Defiler's Mail Pauldrons",
+        "dps": 4109.7,
+        "loss": 110.37,
+        "avail": "doubtful",
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 287022,
+        "name": "Spaulders of Containment",
+        "dps": 4104.2,
+        "loss": 115.87,
+        "avail": "doubtful",
+        "note": "No source in our data · revealed Nov 8"
+      },
+      {
+        "id": 278410,
+        "name": "Spaulders of the King's Hunt",
+        "dps": 4100.64,
+        "loss": 119.43,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      }
+    ],
+    "back": [
+      {
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "enchant": 1219587,
+        "note": "Hyjal Summit, Tracker Stillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "dps": 4198.94,
+        "loss": 21.13,
+        "note": "Barrow Deeps, Chillhowl (AllTheThings)"
+      },
+      {
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "dps": 4193.33,
+        "loss": 26.74,
+        "note": "Barrow Deeps, Elder Tangleclaw (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "dps": 4188.1,
+        "loss": 31.97,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 272414,
+        "name": "Howler's Furs",
+        "dps": 4183.76,
+        "loss": 36.31,
+        "note": "Pix Xizzix · 75 Reals"
+      },
+      {
+        "id": 272415,
+        "name": "Stalwart Cloak",
+        "dps": 4175.08,
+        "loss": 44.99,
+        "note": "Pix Xizzix · 75 Reals"
+      },
+      {
+        "id": 278514,
+        "name": "Shroud of Bygone Thrones",
+        "dps": 4165.89,
+        "loss": 54.18,
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278215,
+        "name": "Drape of the Black Thorn",
+        "dps": 4163.82,
+        "loss": 56.25,
+        "note": "Hyjal Summit, Bandalar (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278270,
+        "name": "Decayer's Drape",
+        "dps": 4161.26,
+        "loss": 58.81,
+        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278539,
+        "name": "Astral Veil",
+        "dps": 4159.7,
+        "loss": 60.37,
+        "unsourced": true,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 13397,
+        "name": "Stoneskin Gargoyle Cape",
+        "dps": 4155.41,
+        "loss": 64.66,
+        "note": "Drop: Stonespine, Stratholme"
+      },
+      {
+        "id": 287044,
+        "name": "Predator's Shroud",
+        "dps": 4148.75,
+        "loss": 71.32,
+        "avail": "doubtful",
+        "note": "No known source · revealed in game Nov 12"
+      },
+      {
+        "id": 20068,
+        "name": "Deathguard's Cloak",
+        "dps": 4148.33,
+        "loss": 71.74,
+        "avail": "doubtful",
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 18734,
+        "name": "Pale Moon Cloak",
+        "dps": 4148.25,
+        "loss": 71.82,
+        "note": "Stratholme, Maleki the Pallid"
+      },
+      {
+        "id": 276737,
+        "name": "Cloak of the Tidemistress",
+        "dps": 4147.07,
+        "loss": 73,
+        "note": "Tidemistress Ca'zass (Alcaz Prison) · Forever custom"
+      },
+      {
+        "id": 18511,
+        "name": "Shifting Cloak",
+        "dps": 4146.43,
+        "loss": 73.64,
+        "note": "Leatherworking 300, pattern from Knot Thimblejack's Cache, Dire Maul"
+      },
+      {
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "dps": 4145.5,
+        "loss": 74.57,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 279269,
+        "name": "Fel Cape",
+        "dps": 4144.48,
+        "loss": 75.59,
+        "avail": "doubtful",
+        "note": "Tailoring 300 · pattern (279318) has no known source · its sibling crafts (Robes of Fiery Devastation, Rime-encrusted Boots) need raid essence · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279318 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 22269,
+        "name": "Shadow Prowler's Cloak",
+        "dps": 4142.69,
+        "loss": 77.38,
+        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
+      },
+      {
+        "id": 13340,
+        "name": "Cape of the Black Baron",
+        "dps": 4142.22,
+        "loss": 77.85,
+        "note": "Drop: Baron Rivendare, Stratholme"
+      },
+      {
+        "id": 18689,
+        "name": "Phantasmal Cloak",
+        "dps": 4141.86,
+        "loss": 78.21,
+        "note": "Jandice Barov · Scholomance"
+      },
+      {
+        "id": 278550,
+        "name": "Regent's Veil",
+        "dps": 4141.2,
+        "loss": 78.87,
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 22337,
+        "name": "Shroud of Domination",
+        "dps": 4141.1,
+        "loss": 78.97,
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 3475,
+        "name": "Cloak of Flames",
+        "dps": 4140.55,
+        "loss": 79.52,
+        "unsourced": true,
+        "avail": "doubtful",
+        "note": "No known source · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 18509,
+        "name": "Chromatic Cloak",
+        "dps": 4139.97,
+        "loss": 80.1,
+        "note": "Leatherworking 300 · pattern 5.3% from object 179501 (location not checked) · 12 Brilliant Chromatic Scale + 30 Black/30 Red Dragonscale · no raid material"
+      }
+    ],
+    "chest": [
+      {
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "enchant": 1891,
+        "note": "Hyjal Summit tier set (item level 65, set 2102) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 280908,
+        "name": "Chestguard of Glory",
+        "dps": 4150.9,
+        "loss": 69.17,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2103) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 226862,
+        "name": "Breastplate of Heroism",
+        "dps": 4145.46,
+        "loss": 74.61,
+        "avail": "doubtful",
+        "note": "Quest (NPC not in our data yet) · Helm of Valor (Gandling, Scholo) + Breastplate of Valor (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or 95g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 279486,
+        "name": "Dynastic Breastplate",
+        "dps": 4119.49,
+        "loss": 100.58,
+        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278500,
+        "name": "Convergence Plate",
+        "dps": 4114.6,
+        "loss": 105.47,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 12895,
+        "name": "Breastplate of the Chromatic Flight",
+        "dps": 4108.69,
+        "loss": 111.38,
+        "note": "Quest: Breastplate of the Chromatic Flight (started by the Catalogue of the Wayward, Andorhal) · Chromatic Carapace (Gyth, UBRS, rare), 10 Brilliant Chromatic Scale (skinned from UBRS dragonkin), 10 Blood of Heroes, 10 Frayed Abomination Stitchings · no raid material in Classic, Forever's version of the quest not checked"
+      },
+      {
+        "id": 226872,
+        "name": "Chestguard of Heroism",
+        "dps": 4105.37,
+        "loss": 114.7,
+        "avail": "doubtful",
+        "note": "Quest (NPC not in our data yet) · Helm of Valor (Gandling, Scholo) + Breastplate of Valor (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or 95g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "dps": 4098.28,
+        "loss": 121.79,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 12757,
+        "name": "Breastplate of Bloodthirst",
+        "dps": 4086.76,
+        "loss": 133.31,
+        "avail": "doubtful",
+        "note": "Quest: Breastplate of Bloodthirst"
+      },
+      {
+        "id": 278207,
+        "name": "Ironoak Breastplate",
+        "dps": 4083.12,
+        "loss": 136.95,
+        "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 15141,
+        "name": "Onyxia Scale Breastplate",
+        "dps": 4075.64,
+        "loss": 144.43,
+        "avail": "doubtful",
+        "note": "BoE · LW craft · Forever source unknown · Classic recipe takes a Scale of Onyxia (raid)"
+      },
+      {
+        "id": 280073,
+        "name": "Burnished Pridescales",
+        "dps": 4072.74,
+        "loss": 147.32,
+        "note": "Unbound Spirit · Blackmaw Hold · looted Nov 16"
+      },
+      {
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "dps": 4069.22,
+        "loss": 150.85,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 11726,
+        "name": "Savage Gladiator Chain",
+        "dps": 4065.88,
+        "loss": 154.19
+      },
+      {
+        "id": 16730,
+        "name": "Breastplate of Valor",
+        "dps": 4063.56,
+        "loss": 156.51,
+        "note": "General Drakkisath (Upper Blackrock Spire) · Dungeon Set 1"
+      },
+      {
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "dps": 4062.81,
+        "loss": 157.26,
+        "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278544,
+        "name": "Wildfang Chainmail",
+        "dps": 4061.89,
+        "loss": 158.18,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280084,
+        "name": "Furbolg Rib Protector",
+        "dps": 4061.65,
+        "loss": 158.42,
+        "note": "Sabella No-Eyes · Forever rare, zone not in our data · looted Nov 16"
+      },
+      {
+        "id": 278449,
+        "name": "Tunic of the Restless",
+        "dps": 4053.26,
+        "loss": 166.81,
+        "note": "Hyjal Summit, Kathris the Haunted (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280210,
+        "name": "Ritualforged Breastplate",
+        "dps": 4051.12,
+        "loss": 168.95,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 286590,
+        "name": "Silithid Queen's Husk",
+        "dps": 4050.94,
+        "loss": 169.13,
+        "avail": "doubtful",
+        "note": "No known source · Forever plate chest, revealed in game 2026-11-14, not on Wowhead yet · added 2026-12-06: Prot Paladin Balanced picked it"
+      },
+      {
+        "id": 252483,
+        "name": "Dawn Armor",
+        "dps": 4050.39,
+        "loss": 169.68,
+        "note": "On AH ~350g · or Leatherworking craft"
+      },
+      {
+        "id": 18503,
+        "name": "Kromcrush's Chestplate",
+        "dps": 4048.08,
+        "loss": 171.99,
+        "note": "Captain Kromcrush (Dire Maul North)"
+      },
+      {
+        "id": 278275,
+        "name": "Cuirass of the Broken Oath",
+        "dps": 4047.96,
+        "loss": 172.11,
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 15413,
+        "name": "Ornate Adamantium Breastplate",
+        "dps": 4045.8,
+        "loss": 174.27,
+        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands"
+      }
+    ],
+    "wrist": [
+      {
+        "id": 19578,
+        "name": "Berserker Bracers",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "enchant": 1885,
+        "note": "Warsong Gulch Exalted"
+      },
+      {
+        "id": 278322,
+        "name": "Bearclaw Bracers",
+        "dps": 4218.61,
+        "loss": 1.46,
+        "unsourced": true,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278549,
+        "name": "Bracers of Royal Authority",
+        "dps": 4203.01,
+        "loss": 17.06,
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278445,
+        "name": "Vambraces of Bound Spirit",
+        "dps": 4199.93,
+        "loss": 20.14,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 19580,
+        "name": "Berserker Bracers",
+        "dps": 4198.36,
+        "loss": 21.71,
+        "note": "Warsong Gulch Exalted"
+      },
+      {
+        "id": 278458,
+        "name": "Bracers of Natural Order",
+        "dps": 4197.71,
+        "loss": 22.36,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278300,
+        "name": "Astral Bindings",
+        "dps": 4191.78,
+        "loss": 28.29,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 19587,
+        "name": "Forest Stalker's Bracers",
+        "dps": 4191.64,
+        "loss": 28.43,
+        "note": "Warsong Gulch Exalted"
+      },
+      {
+        "id": 226863,
+        "name": "Bracers of Heroism",
+        "dps": 4190.51,
+        "loss": 29.56,
+        "note": "Quest (NPC not in our data yet) · Bracers of Valor (BoE) + 15 Silithus Venom Samples + 20g · or ~9g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "dps": 4189.04,
+        "loss": 31.03,
+        "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 13400,
+        "name": "Vambraces of the Sadist",
+        "dps": 4187.54,
+        "loss": 32.53,
+        "note": "Timmy the Cruel · Stratholme · looted Nov 13"
+      },
+      {
+        "id": 278507,
+        "name": "Dream Prison Shackles",
+        "dps": 4186.05,
+        "loss": 34.02,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 19589,
+        "name": "Forest Stalker's Bracers",
+        "dps": 4182.63,
+        "loss": 37.44,
+        "note": "Warsong Gulch Exalted"
+      },
+      {
+        "id": 278499,
+        "name": "Kindred Bands",
+        "dps": 4182.42,
+        "loss": 37.65,
+        "unsourced": true,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 226865,
+        "name": "Wristguards of Heroism",
+        "dps": 4182.38,
+        "loss": 37.69,
+        "note": "Quest (NPC not in our data yet) · Bracers of Valor (BoE) + 15 Silithus Venom Samples + 20g · or ~9g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 18754,
+        "name": "Fel Hardened Bracers",
+        "dps": 4181.93,
+        "loss": 38.14,
+        "avail": "doubtful",
+        "note": "Lord Hel'nurath · Dire Maul, summoned boss · summon not confirmed open"
+      },
+      {
+        "id": 279256,
+        "name": "Tranquil Wristguards",
+        "dps": 4180.93,
+        "loss": 39.13,
+        "avail": "doubtful",
+        "note": "Needs raid essence (Dec 9) · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279305 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 18533,
+        "name": "Gordok Bracers of Power",
+        "dps": 4180.57,
+        "loss": 39.5,
+        "note": "Dire Maul Tribute chest (King Gordok's tribute run), Dire Maul North"
+      },
+      {
+        "id": 22205,
+        "name": "Black Steel Bindings",
+        "dps": 4180.19,
+        "loss": 39.88
+      },
+      {
+        "id": 11767,
+        "suffix": 696,
+        "name": "Emberplate Armguards of the Tiger",
+        "dps": 4175.79,
+        "loss": 44.28,
+        "note": "Lord Incendius · Blackrock Depths"
+      },
+      {
+        "id": 16735,
+        "name": "Bracers of Valor",
+        "dps": 4174.83,
+        "loss": 45.24,
+        "note": "dungeon: Blackrock Spire; dungeon: Blackrock Spire, Trash"
+      },
+      {
+        "id": 13951,
+        "name": "Vigorsteel Vambraces",
+        "dps": 4173.59,
+        "loss": 46.48,
+        "note": "Darkmaster Gandling · Scholomance"
+      },
+      {
+        "id": 280010,
+        "name": "Gargantuan Wristguards",
+        "dps": 4172.37,
+        "loss": 47.7,
+        "note": "Titanosaur · Forever rare · looted Nov 8"
+      },
+      {
+        "id": 16722,
+        "name": "Lightforge Bracers",
+        "dps": 4170.63,
+        "loss": 49.44
+      },
+      {
+        "id": 278473,
+        "name": "Sky-Shorn Bracers",
+        "dps": 4170.56,
+        "loss": 49.51,
+        "note": "Hyjal Summit, Nythus the Dreambound (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      }
+    ],
+    "hands": [
+      {
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "enchant": 1248640,
+        "note": "Hyjal Summit tier set (item level 65, set 2102) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 273945,
+        "name": "Gauntlets of Glory",
+        "dps": 4184.71,
+        "loss": 35.36,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 272095,
+        "name": "Raider Gauntlets",
+        "dps": 4171.62,
+        "loss": 48.45,
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 280905,
+        "name": "Handguards of Glory",
+        "dps": 4163.95,
+        "loss": 56.12,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2103) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 278277,
+        "name": "Huntmaster's Gauntlets",
+        "dps": 4159.11,
+        "loss": 60.96,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278496,
+        "name": "Starbreaker Gauntlets",
+        "dps": 4157.04,
+        "loss": 63.03,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 273949,
+        "name": "Handguards of Glory",
+        "dps": 4152.72,
+        "loss": 67.35,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 278418,
+        "name": "Suffocating Gauntlets",
+        "dps": 4151.56,
+        "loss": 68.51,
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 279493,
+        "name": "Chillhowl's Dominion",
+        "dps": 4151.37,
+        "loss": 68.7,
+        "note": "Barrow Deeps, Chillhowl (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 279264,
+        "name": "Heavy Thorium Gauntlets",
+        "dps": 4150.09,
+        "loss": 69.98,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · plans (279313) have no source in Forever data · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279313 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "dps": 4148.41,
+        "loss": 71.66,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "dps": 4145.18,
+        "loss": 74.88,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 272096,
+        "name": "Raider Gauntlets",
+        "dps": 4144.42,
+        "loss": 75.65,
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 226861,
+        "name": "Gauntlets of Heroism",
+        "dps": 4141.24,
+        "loss": 78.83,
+        "note": "Quest (NPC not in our data yet) · Gauntlets of Valor (Ramstein, Strat) + Belt of Valor (BoE) · after the 20g bracer quest · or 47g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 272099,
+        "name": "Raider Gloves",
+        "dps": 4135.96,
+        "loss": 84.1,
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens)"
+      },
+      {
+        "id": 278918,
+        "name": "Gemcutter's Grips",
+        "dps": 4135.64,
+        "loss": 84.43,
+        "note": "Barrow Deeps, Amethrax (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278390,
+        "name": "Godhunter Grips",
+        "dps": 4128.35,
+        "loss": 91.72,
+        "note": "Hyjal Summit, Tracker Stillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 12639,
+        "name": "Stronghold Gauntlets",
+        "dps": 4126.23,
+        "loss": 93.84,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · Armorsmith · plans (12720) rare drop: Strat Rockwing Screecher 0.66%, UBRS Blackhand Summoner 0.23% · 15 Arcanite Bar, 20 Enchanted Thorium Bar, 4 Blue Sapphire, 4 Large Opal"
+      },
+      {
+        "id": 13162,
+        "name": "Reiver Claws",
+        "dps": 4126.2,
+        "loss": 93.87,
+        "note": "Overlord Wyrmthalak · Blackrock Spire"
+      },
+      {
+        "id": 226870,
+        "name": "Handguards of Heroism",
+        "dps": 4125.34,
+        "loss": 94.73,
+        "note": "Quest (NPC not in our data yet) · Gauntlets of Valor (Ramstein, Strat) + Belt of Valor (BoE) · after the 20g bracer quest · or 47g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "dps": 4120.03,
+        "loss": 100.04,
+        "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 16737,
+        "name": "Gauntlets of Valor",
+        "dps": 4107.39,
+        "loss": 112.68
+      },
+      {
+        "id": 278464,
+        "name": "Gloves of Bitter Service",
+        "dps": 4102.94,
+        "loss": 117.13,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 14615,
+        "name": "Bloodmail Gauntlets",
+        "dps": 4098.01,
+        "loss": 122.06
+      },
+      {
+        "id": 16712,
+        "name": "Shadowcraft Gloves",
+        "dps": 4090.38,
+        "loss": 129.69
+      }
+    ],
+    "waist": [
+      {
+        "id": 278303,
+        "name": "Shattering Star Girdle",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 279497,
+        "name": "Warbelt of the Wildlord",
+        "dps": 4198.61,
+        "loss": 21.46,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278513,
+        "name": "Belt of Fallen Kingdoms",
+        "dps": 4182.96,
+        "loss": 37.11,
+        "note": "Hyjal Summit, Bandalar (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 272403,
+        "name": "Valiant's Waistguard",
+        "dps": 4181.62,
+        "loss": 38.45,
+        "note": "Pix Xizzix · 100 Reals · Warrior only · AllTheThings also lists it from Ancient of Decay (Hyjal Summit), the vendor keeps it in Phase 0"
+      },
+      {
+        "id": 278424,
+        "name": "Girdle of the Drowned",
+        "dps": 4180.12,
+        "loss": 39.95,
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 13142,
+        "name": "Brigam Girdle",
+        "dps": 4172.88,
+        "loss": 47.19,
+        "note": "General Drakkisath · Upper Blackrock Spire"
+      },
+      {
+        "id": 278497,
+        "name": "Cord of Ancient Burden",
+        "dps": 4170.81,
+        "loss": 49.26,
+        "unsourced": true,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278616,
+        "name": "Winterhide Cinch",
+        "dps": 4170.64,
+        "loss": 49.43,
+        "note": "Barrow Deeps, Chillhowl (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 226864,
+        "name": "Belt of Heroism",
+        "dps": 4168.76,
+        "loss": 51.31,
+        "note": "Quest (NPC not in our data yet) · Gauntlets of Valor (Ramstein, Strat) + Belt of Valor (BoE) · after the 20g bracer quest · or 23.5g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 13502,
+        "name": "Handcrafted Mastersmith Girdle",
+        "dps": 4167,
+        "loss": 53.07,
+        "note": "Goraluk Anvilcrack · Upper Blackrock Spire"
+      },
+      {
+        "id": 20204,
+        "name": "Defiler's Plate Girdle",
+        "dps": 4164.39,
+        "loss": 55.68,
+        "avail": "doubtful",
+        "note": "Defilers, Honored · Rutherford Twing · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 226866,
+        "name": "Waistguard of Heroism",
+        "dps": 4162.04,
+        "loss": 58.03,
+        "note": "Quest (NPC not in our data yet) · Gauntlets of Valor (Ramstein, Strat) + Belt of Valor (BoE) · after the 20g bracer quest · or 23.5g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 279517,
+        "name": "Frost Giant Belt",
+        "dps": 4161.12,
+        "loss": 58.95,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278416,
+        "name": "Belt of Faded Steps",
+        "dps": 4159.22,
+        "loss": 60.85,
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278240,
+        "name": "Rootbound Girdle",
+        "dps": 4159.1,
+        "loss": 60.97,
+        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 250571,
+        "name": "Officer's Waistguard",
+        "dps": 4157.84,
+        "loss": 62.23
+      },
+      {
+        "id": 13959,
+        "name": "Omokk's Girth Restrainer",
+        "dps": 4156.69,
+        "loss": 63.38,
+        "note": "Highlord Omokk (Classic) · Lower Blackrock Spire · Wowhead lists it as a quest source · looted Nov 13"
+      },
+      {
+        "id": 19087,
+        "name": "Frostwolf Plate Belt",
+        "dps": 4153.58,
+        "loss": 66.49,
+        "note": "Frostwolf Honored · vendor not in our data · unsure, used by standards 42"
+      },
+      {
+        "id": 20177,
+        "name": "Defiler's Lamellar Girdle",
+        "dps": 4153.08,
+        "loss": 66.99,
+        "unsourced": true,
+        "avail": "doubtful",
+        "note": "Defilers Honored (by the Highlander's Lamellar pattern) · no source in Forever data · Arathi Basin in Forever unconfirmed · unsure, used by standards 42"
+      },
+      {
+        "id": 16736,
+        "name": "Belt of Valor",
+        "dps": 4149.94,
+        "loss": 70.13,
+        "note": "Trash drop · Blackrock Spire and Stratholme · Dungeon Set 1"
+      },
+      {
+        "id": 19044,
+        "name": "Might of the Timbermaw",
+        "dps": 4147.71,
+        "loss": 72.36,
+        "note": "Leatherworking 300 · pattern from Meilosh (Timbermaw Hold Friendly)"
+      },
+      {
+        "id": 278256,
+        "name": "Belt of Endless Marches",
+        "dps": 4143.7,
+        "loss": 76.37,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 20150,
+        "name": "Defiler's Chain Girdle",
+        "dps": 4142.82,
+        "loss": 77.25,
+        "avail": "doubtful",
+        "note": "Defilers Honored · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 250572,
+        "name": "Sentinel's Waistguard",
+        "dps": 4141.89,
+        "loss": 78.18,
+        "note": "Blacksmithing 250 · Forever craft · plans (251424) from a Merchant's Favor vendor (90, Honored), like Warder's Waistguard · reagents not in data"
+      },
+      {
+        "id": 14614,
+        "name": "Bloodmail Belt",
+        "dps": 4137.9,
+        "loss": 82.17
+      }
+    ],
+    "legs": [
+      {
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "enchant": 1508,
+        "note": "Hyjal Summit tier set (item level 65, set 2102) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 22651,
+        "name": "Outrider's Plate Legguards",
+        "dps": 4210.41,
+        "loss": 9.66,
+        "note": "Warsong Gulch Exalted · Kelm Hargunth (Warsong Outriders)"
+      },
+      {
+        "id": 273944,
+        "name": "Legplates of Glory",
+        "dps": 4180.96,
+        "loss": 39.11,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "dps": 4172.03,
+        "loss": 48.04,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 22385,
+        "name": "Titanic Leggings",
+        "dps": 4168.1,
+        "loss": 51.97,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · Armorsmith · plans (22388) have no source in Forever data · 2 Flask of the Titans"
+      },
+      {
+        "id": 279265,
+        "name": "Azerothium Legplates",
+        "dps": 4163.88,
+        "loss": 56.19,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · plans (279314) have no source in Forever data · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279314 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 22673,
+        "name": "Outrider's Chain Leggings",
+        "dps": 4158.38,
+        "loss": 61.69,
+        "note": "Skipped for now (user, 2026-12-06) · Warsong Gulch Exalted"
+      },
+      {
+        "id": 16732,
+        "name": "Legplates of Valor",
+        "dps": 4151.91,
+        "loss": 68.16,
+        "note": "Baron Rivendare · Stratholme · Dungeon Set 1"
+      },
+      {
+        "id": 226868,
+        "name": "Legguards of Heroism",
+        "dps": 4149.41,
+        "loss": 70.66,
+        "note": "Quest (NPC not in our data yet) · Spaulders of Valor (Rend, UBRS), Legplates of Valor (Rivendare, Strat), Boots of Valor (Kirtonos, Scholo) · Anthion chain (Strat, Dire Maul), step gold unknown · or 47g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "dps": 4145.7,
+        "loss": 74.37,
+        "unsourced": true,
+        "note": "Barrow Deeps, Amethrax (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 14554,
+        "name": "Cloudkeeper Legplates",
+        "dps": 4139.16,
+        "loss": 80.91,
+        "avail": "doubtful",
+        "note": "No known source · revealed in game, no drop or quest in our data"
+      },
+      {
+        "id": 280907,
+        "name": "Legguards of Glory",
+        "dps": 4126.61,
+        "loss": 93.46,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2103) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "dps": 4126.04,
+        "loss": 94.03,
+        "note": "Barrow Deeps, Elder Tangleclaw (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 226859,
+        "name": "Legplates of Heroism",
+        "dps": 4121.12,
+        "loss": 98.95,
+        "note": "Quest (NPC not in our data yet) · Spaulders of Valor (Rend, UBRS), Legplates of Valor (Rivendare, Strat), Boots of Valor (Kirtonos, Scholo) · Anthion chain (Strat, Dire Maul), step gold unknown · or 47g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 278932,
+        "name": "Undertow Legplates",
+        "dps": 4116.71,
+        "loss": 103.36,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 13498,
+        "name": "Handcrafted Mastersmith Leggings",
+        "dps": 4114.17,
+        "loss": 105.9,
+        "note": "Seen in game 2026-11-10 · source not in our data yet"
+      },
+      {
+        "id": 273948,
+        "name": "Legguards of Glory",
+        "dps": 4112.91,
+        "loss": 107.16,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 279488,
+        "name": "Nightsaber Leggings",
+        "dps": 4108.08,
+        "loss": 111.98,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 280024,
+        "name": "Legplates of Reinforced Crystal",
+        "dps": 4106.61,
+        "loss": 113.46
+      },
+      {
+        "id": 22740,
+        "name": "Outrider's Leather Pants",
+        "dps": 4106.39,
+        "loss": 113.68,
+        "note": "Warsong Gulch Exalted"
+      },
+      {
+        "id": 22328,
+        "name": "Legplates of Vigilance",
+        "dps": 4101.9,
+        "loss": 118.17,
+        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 12903,
+        "name": "Legguards of the Chromatic Defier",
+        "dps": 4100.95,
+        "loss": 119.12,
+        "note": "Quest: Legplates of the Chromatic Defier (5167, a choice with Legplates 12945; the reward is this item per forever_wowhead_items.json) · materials not in our data · Forever's quest not checked"
+      },
+      {
+        "id": 278511,
+        "name": "Kaldorei Resistance Leggings",
+        "dps": 4100.93,
+        "loss": 119.14,
+        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18380,
+        "name": "Eldritch Reinforced Legplates",
+        "dps": 4095.35,
+        "loss": 124.72
+      },
+      {
+        "id": 16728,
+        "name": "Lightforge Legplates",
+        "dps": 4083.99,
+        "loss": 136.08
+      }
+    ],
+    "feet": [
+      {
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "enchant": 1306532,
+        "note": "Hyjal Summit tier set (item level 65, set 2102) · token: Hyjal Summit, Tracker Stillwind (Corrupted Boots token)"
+      },
+      {
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "dps": 4203.79,
+        "loss": 16.28,
+        "unsourced": true,
+        "note": "Hyjal Summit tier set (item level 65, set 2103) · token: Hyjal Summit, Tracker Stillwind (Corrupted Boots token)"
+      },
+      {
+        "id": 278961,
+        "name": "Earthshaker Sabatons",
+        "dps": 4201.81,
+        "loss": 18.26,
+        "note": "Barrow Deeps, Elder Tangleclaw (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 273951,
+        "name": "Sabatons of Glory",
+        "dps": 4192.46,
+        "loss": 27.61,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 278214,
+        "name": "Rootbreaker Boots",
+        "dps": 4187.58,
+        "loss": 32.49,
+        "note": "Hyjal Summit, Bandalar (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 273947,
+        "name": "Greaves of Glory",
+        "dps": 4186.05,
+        "loss": 34.02,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 278439,
+        "name": "Monolith Sabatons",
+        "dps": 4179.5,
+        "loss": 40.57,
+        "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 226871,
+        "name": "Sabatons of Heroism",
+        "dps": 4173.99,
+        "loss": 46.08,
+        "note": "Quest (NPC not in our data yet) · Spaulders of Valor (Rend, UBRS), Legplates of Valor (Rivendare, Strat), Boots of Valor (Kirtonos, Scholo) · Anthion chain (Strat, Dire Maul), step gold unknown · or 47g at the vendor after · Forever Battlegear of Heroism, defense variant"
+      },
+      {
+        "id": 226857,
+        "name": "Battleboots of Heroism",
+        "dps": 4172.59,
+        "loss": 47.48,
+        "note": "Quest (NPC not in our data yet) · Spaulders of Valor (Rend, UBRS), Legplates of Valor (Rivendare, Strat), Boots of Valor (Kirtonos, Scholo) · Anthion chain (Strat, Dire Maul), step gold unknown · or 47g at the vendor after · Forever Battlegear of Heroism, DPS variant"
+      },
+      {
+        "id": 278919,
+        "name": "Pulsewalker Boots",
+        "dps": 4168.81,
+        "loss": 51.26,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 13259,
+        "name": "Ribsteel Footguards",
+        "dps": 4163.3,
+        "loss": 56.77,
+        "note": "Urok Doomhowl · Lower Blackrock Spire (summoned with Oglethorpe's Fungus)"
+      },
+      {
+        "id": 20208,
+        "name": "Defiler's Plate Greaves",
+        "dps": 4162.25,
+        "loss": 57.82,
+        "avail": "doubtful",
+        "note": "Defilers, Revered · Rutherford Twing · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 18521,
+        "name": "Grimy Metal Boots",
+        "dps": 4160.72,
+        "loss": 59.35,
+        "note": "King Gordok · Dire Maul"
+      },
+      {
+        "id": 279263,
+        "name": "Depleted Thorium Sabatons",
+        "dps": 4158.49,
+        "loss": 61.58,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · plans (279312) have no source in Forever data · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279312 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 13070,
+        "name": "Sapphiron's Scale Boots",
+        "dps": 4158.03,
+        "loss": 62.04,
+        "note": "Random world drop"
+      },
+      {
+        "id": 20181,
+        "name": "Defiler's Lamellar Greaves",
+        "dps": 4155.17,
+        "loss": 64.9,
+        "unsourced": true,
+        "avail": "doubtful",
+        "note": "Defilers Revered (by the Highlander's Lamellar pattern) · no source in Forever data · Arathi Basin in Forever unconfirmed · unsure, used by standards 42"
+      },
+      {
+        "id": 278480,
+        "name": "Foreststalker Treads",
+        "dps": 4149.76,
+        "loss": 70.31,
+        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 16734,
+        "name": "Boots of Valor",
+        "dps": 4149.68,
+        "loss": 70.39,
+        "note": "Dungeon set (Battlegear of Valor) · Baron Rivendare, Stratholme"
+      },
+      {
+        "id": 21532,
+        "name": "Drudge Boots",
+        "dps": 4149.65,
+        "loss": 70.42,
+        "avail": "doubtful",
+        "note": "Quest: The Nightmare Manifests"
+      },
+      {
+        "id": 287033,
+        "name": "Furbolg Berserker's Boots",
+        "dps": 4148.42,
+        "loss": 71.65,
+        "avail": "doubtful",
+        "note": "Seen in game Nov 21 · drop source unknown (Furbolg rares like Sabella No-Eyes?) · unsure, used by standards 42"
+      },
+      {
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "dps": 4148.37,
+        "loss": 71.7,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278444,
+        "name": "Boots of Emerald Lightning",
+        "dps": 4141.99,
+        "loss": 78.08,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278409,
+        "name": "Ashleaf Treads",
+        "dps": 4141.1,
+        "loss": 78.97,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
+        "id": 16725,
+        "name": "Lightforge Boots",
+        "dps": 4131.34,
+        "loss": 88.73
+      },
+      {
+        "id": 11731,
+        "name": "Savage Gladiator Greaves",
+        "dps": 4127.25,
+        "loss": 92.82,
+        "note": "Anub'shiah · Blackrock Depths"
+      }
+    ],
+    "finger": [
+      {
+        "id": 278426,
+        "name": "Gloomrunner's Ring",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 275981,
+        "name": "Warden's Signet of Ferocity",
+        "dps": 4220.07,
+        "loss": 0,
+        "unsourced": true,
+        "bis": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 19325,
+        "name": "Don Julio's Band",
+        "dps": 4219.79,
+        "loss": 0.28,
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
+      },
+      {
+        "id": 275976,
+        "name": "Watcher's Signet of Ferocity",
+        "dps": 4211.93,
+        "loss": 8.14,
+        "unsourced": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 284716,
+        "name": "Band of the Better Half",
+        "dps": 4208.71,
+        "loss": 11.36,
+        "unsourced": true,
+        "avail": "doubtful",
+        "note": "no source in our data (item level 70, Binds when picked up) · its set Partners in Crime (2131, with First Mate Band 284715, item level 22) isn't in the sim: 2P +22 Strength and a Strength proc"
+      },
+      {
+        "id": 275972,
+        "name": "Tracker's Signet of Ferocity",
+        "dps": 4201.7,
+        "loss": 18.37,
+        "unsourced": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 272408,
+        "name": "Cutthroat's Signet",
+        "dps": 4200.66,
+        "loss": 19.41,
+        "note": "Pix Xizzix · 75 Reals"
+      },
+      {
+        "id": 275968,
+        "name": "Initiate's Signet of Ferocity",
+        "dps": 4195.39,
+        "loss": 24.68,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 17713,
+        "name": "Blackstone Ring",
+        "dps": 4188.16,
+        "loss": 31.91
+      },
+      {
+        "id": 278395,
+        "name": "Band of the Bound Wyrm",
+        "dps": 4187.55,
+        "loss": 32.52,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278311,
+        "name": "Ring of Last Light",
+        "dps": 4186.79,
+        "loss": 33.28,
+        "note": "Hyjal Summit, Anara Chillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278921,
+        "name": "Ring of Violet Diamonds",
+        "dps": 4184.83,
+        "loss": 35.24,
+        "note": "Barrow Deeps, Amethrax (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 275984,
+        "name": "Warden's Signet of Vigilance",
+        "dps": 4179.62,
+        "loss": 40.44,
+        "unsourced": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 18500,
+        "name": "Tarnished Elven Ring",
+        "dps": 4179.03,
+        "loss": 41.04
+      },
+      {
+        "id": 2246,
+        "name": "Myrmidon's Signet",
+        "dps": 4178.34,
+        "loss": 41.73,
+        "note": "Random world drop"
+      },
+      {
+        "id": 19510,
+        "name": "Legionnaire's Band",
+        "dps": 4176.47,
+        "loss": 43.6,
+        "note": "Warsong Outriders Honored, Kelm Hargunth, Barrens"
+      },
+      {
+        "id": 275980,
+        "name": "Watcher's Signet of Vigilance",
+        "dps": 4176.34,
+        "loss": 43.73,
+        "unsourced": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 278506,
+        "name": "Ring of Root and Star",
+        "dps": 4175.08,
+        "loss": 44.99,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280015,
+        "name": "Venomvessel Ring",
+        "dps": 4174.66,
+        "loss": 45.41
+      },
+      {
+        "id": 279518,
+        "name": "Nordrassil's Ward",
+        "dps": 4174.27,
+        "loss": 45.8,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 275975,
+        "name": "Tracker's Signet of Vigilance",
+        "dps": 4171.67,
+        "loss": 48.4,
+        "unsourced": true,
+        "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
+      },
+      {
+        "id": 22339,
+        "name": "Rune Band of Wizardry",
+        "dps": 4169.79,
+        "loss": 50.28,
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 284102,
+        "name": "Signet of the Soulless Rider",
+        "dps": 4167.7,
+        "loss": 52.37,
+        "avail": "doubtful",
+        "note": "No known source"
+      },
+      {
+        "id": 278547,
+        "name": "Nighthunt Signet",
+        "dps": 4167.49,
+        "loss": 52.58,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278433,
+        "name": "Loop of Lingering Echoes",
+        "dps": 4167.34,
+        "loss": 52.73,
+        "unsourced": true,
+        "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      }
+    ],
+    "trinket": [
+      {
+        "id": 10455,
+        "name": "Chained Essence of Eranikus",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "note": "Quest: The Essence of Eranikus, Sunken Temple"
+      },
+      {
+        "id": 272437,
+        "name": "Adaptive Combat Assistant",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "note": "Pix Xizzix · 125 Reals"
+      },
+      {
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas",
+        "dps": 4219.84,
+        "loss": 0.23,
+        "note": "Quest: Codex of Defense (Warrior), Dire Maul"
+      },
+      {
+        "id": 22321,
+        "name": "Heart of Wyrmthalak",
+        "dps": 4180.27,
+        "loss": 39.8,
+        "note": "Drop: Overlord Wyrmthalak, Lower Blackrock Spire"
+      },
+      {
+        "id": 18406,
+        "name": "Onyxia Blood Talisman",
+        "dps": 4173.82,
+        "loss": 46.25
+      },
+      {
+        "id": 280065,
+        "name": "Behemoth Bones",
+        "dps": 4167.75,
+        "loss": 52.32,
+        "avail": "doubtful",
+        "note": "Blackmaw Hold? · no source in db"
+      },
+      {
+        "id": 278208,
+        "name": "Seed of Eternity",
+        "dps": 4166.24,
+        "loss": 53.83,
+        "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18537,
+        "name": "Counterattack Lodestone",
+        "dps": 4163.22,
+        "loss": 56.85,
+        "note": "Drop: Gordok Tribute, Dire Maul"
+      },
+      {
+        "id": 278939,
+        "name": "The Hanging Thread",
+        "dps": 4163.22,
+        "loss": 56.85,
+        "note": "Barrow Deeps, Khalith the Dreadspinner (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 13965,
+        "name": "Blackhand's Breadth",
+        "dps": 4163.13,
+        "loss": 56.94,
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
+      },
+      {
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom",
+        "dps": 4158.95,
+        "loss": 61.12,
+        "avail": "doubtful",
+        "note": "Darkmoon Faire deck · Forever card drops unconfirmed"
+      },
+      {
+        "id": 280074,
+        "name": "Scalding Flamehoof",
+        "dps": 4158.24,
+        "loss": 61.82,
+        "avail": "doubtful",
+        "note": "Drop: Varrox Bleakhoof, Blackmaw Hold · not in guides yet"
+      },
+      {
+        "id": 280060,
+        "name": "Lucky Shovelnose Tuft",
+        "dps": 4158.23,
+        "loss": 61.84,
+        "avail": "doubtful",
+        "note": "Bonesnout the Unbroken · Blackmaw Hold · not in guides yet"
+      },
+      {
+        "id": 11815,
+        "name": "Hand of Justice",
+        "dps": 4157.54,
+        "loss": 62.53,
+        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths"
+      },
+      {
+        "id": 19287,
+        "name": "Darkmoon Card: Heroism",
+        "dps": 4156.92,
+        "loss": 63.15,
+        "avail": "doubtful",
+        "note": "Darkmoon Faire deck · Forever card drops unconfirmed"
+      },
+      {
+        "id": 18370,
+        "name": "Vigilance Charm",
+        "dps": 4155.83,
+        "loss": 64.24,
+        "note": "Drop: Immol'thar, Dire Maul"
+      },
+      {
+        "id": 17774,
+        "name": "Mark of the Chosen",
+        "dps": 4155.54,
+        "loss": 64.53,
+        "note": "under the ilvl 50 floor, in for its proc: the bear guide's first trinket (method.gg, 2026-12-06)"
+      },
+      {
+        "id": 17909,
+        "name": "Frostwolf Insignia Rank 6",
+        "dps": 4152.73,
+        "loss": 67.33,
+        "note": "Quest: The Eye of Command (Horde) · Frostwolf Exalted"
+      },
+      {
+        "id": 272060,
+        "name": "Relentless Raider's Seal",
+        "dps": 4151.76,
+        "loss": 68.31,
+        "note": "Creeg Bothunk, Barrens · Darkspear Raiders rep"
+      },
+      {
+        "id": 20072,
+        "name": "Defiler's Talisman",
+        "dps": 4151.51,
+        "loss": 68.56,
+        "avail": "doubtful",
+        "note": "Defilers Friendly · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 19120,
+        "name": "Rune of the Guard Captain",
+        "dps": 4150.22,
+        "loss": 69.85,
+        "note": "Quest: Job Opening: Guard Captain of Revantusk Village, Hinterlands"
+      },
+      {
+        "id": 277559,
+        "name": "Shen'dralar Relic",
+        "dps": 4148.54,
+        "loss": 71.53,
+        "avail": "doubtful",
+        "note": "Quest: Maul or Nothing!, Dire Maul"
+      },
+      {
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind",
+        "dps": 4148.46,
+        "loss": 71.61,
+        "avail": "doubtful",
+        "note": "No known source"
+      },
+      {
+        "id": 21115,
+        "name": "Defiler's Talisman",
+        "dps": 4147.96,
+        "loss": 72.11,
+        "avail": "doubtful",
+        "note": "Defilers Friendly · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 19024,
+        "name": "Arena Grand Master",
+        "dps": 4143.97,
+        "loss": 76.1,
+        "avail": "doubtful",
+        "note": "Quest: Arena Grandmaster"
+      }
+    ],
+    "mainhand": [
+      {
+        "id": 14555,
+        "name": "Alcor's Sunrazor",
+        "dps": 4220.07,
+        "loss": 0,
+        "with": 19321,
+        "bis": true,
+        "enchant": 8721,
+        "avail": "doubtful",
+        "note": "Random world drop · epic BoE, about 300g on Classic AH"
+      },
+      {
+        "id": 12590,
+        "name": "Felstriker",
+        "dps": 4181.52,
+        "loss": 38.55,
+        "with": 19321,
+        "note": "Warchief Rend Blackhand · Blackrock Spire"
+      },
+      {
+        "id": 12709,
+        "name": "Pip's Skinner",
+        "dps": 4170.43,
+        "loss": 49.64,
+        "with": 19321,
+        "note": "The Beast · Blackrock Spire"
+      },
+      {
+        "id": 18203,
+        "name": "Eskhandar's Right Claw",
+        "dps": 4168.39,
+        "loss": 51.68,
+        "with": 19321,
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings)"
+      },
+      {
+        "id": 871,
+        "name": "Flurry Axe",
+        "dps": 4168.27,
+        "loss": 51.8,
+        "with": 19321,
+        "note": "Random world drop · epic BoE, ilvl 47 (below the pool's ilvl 50 floor) · Fury guide item"
+      },
+      {
+        "id": 13952,
+        "name": "Iceblade Hacker",
+        "dps": 4167.95,
+        "loss": 52.12,
+        "with": 19321,
+        "note": "Ras Frostwhisper (Scholo)"
+      },
+      {
+        "id": 13368,
+        "name": "Bonescraper",
+        "dps": 4160.68,
+        "loss": 59.39,
+        "with": 19321,
+        "note": "Baron Rivendare · Stratholme"
+      },
+      {
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "dps": 4153.23,
+        "loss": 66.84,
+        "unsourced": true,
+        "with": 19321,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 20720,
+        "name": "Dark Whisper Blade",
+        "dps": 4147.48,
+        "loss": 72.59,
+        "with": 19321,
+        "avail": "doubtful",
+        "note": "No known source · the server calls the item invalid"
+      },
+      {
+        "id": 5267,
+        "name": "Scarlet Kris",
+        "dps": 4146.27,
+        "loss": 73.8,
+        "with": 19321,
+        "note": "Random world drop"
+      },
+      {
+        "id": 14024,
+        "name": "Frightalon",
+        "dps": 4144.82,
+        "loss": 75.25,
+        "with": 19321,
+        "note": "Kirtonos the Herald · Scholomance"
+      },
+      {
+        "id": 11684,
+        "name": "Ironfoe",
+        "dps": 4143.26,
+        "loss": 76.81,
+        "with": 19321,
+        "note": "Emperor Dagran Thaurissan · Blackrock Depths"
+      },
+      {
+        "id": 286613,
+        "name": "King Mosh's Tooth",
+        "dps": 4136.35,
+        "loss": 83.72,
+        "with": 19321,
+        "note": "King Mosh · Un'Goro Crater"
+      },
+      {
+        "id": 19542,
+        "name": "Scout's Blade",
+        "dps": 4134.34,
+        "loss": 85.73,
+        "with": 19321,
+        "note": "Warsong Outriders Revered · Kelm Hargunth, Ashenvale"
+      },
+      {
+        "id": 280021,
+        "name": "Tooth of the Matriarch",
+        "dps": 4133.65,
+        "loss": 86.42,
+        "with": 19321,
+        "note": "Direhorn Matriarch"
+      },
+      {
+        "id": 18737,
+        "name": "Bone Slicing Hatchet",
+        "dps": 4128.81,
+        "loss": 91.26,
+        "with": 19321,
+        "note": "Maleki the Pallid · Stratholme"
+      },
+      {
+        "id": 13984,
+        "name": "Darrowspike",
+        "dps": 4126.57,
+        "loss": 93.5,
+        "with": 19321,
+        "note": "Quest: The Lich, Ras Frostwhisper"
+      },
+      {
+        "id": 10828,
+        "suffix": 1199,
+        "name": "Dire Nail of the Bear",
+        "dps": 4122.34,
+        "loss": 97.73,
+        "with": 19321
+      },
+      {
+        "id": 6660,
+        "name": "Julie's Dagger",
+        "dps": 4119.55,
+        "loss": 100.52,
+        "with": 19321,
+        "note": "Random world drop"
+      },
+      {
+        "id": 18348,
+        "name": "Quel'Serrar",
+        "dps": 4118.35,
+        "loss": 101.72,
+        "with": 19321,
+        "note": "Quest The Forging of Quel'Serrar · needs the Onyxia head reward"
+      },
+      {
+        "id": 10828,
+        "suffix": 689,
+        "name": "Dire Nail of the Tiger",
+        "dps": 4118.22,
+        "loss": 101.85,
+        "with": 19321
+      },
+      {
+        "id": 280085,
+        "name": "Tunnelweb Pincer",
+        "dps": 4117.15,
+        "loss": 102.92,
+        "with": 19321,
+        "note": "Tunnelweb Matriarch · Forever rare, zone not in our data"
+      },
+      {
+        "id": 11635,
+        "name": "Hookfang Shanker",
+        "dps": 4115.84,
+        "loss": 104.23,
+        "with": 19321
+      },
+      {
+        "id": 22317,
+        "name": "Lefty's Brass Knuckle",
+        "dps": 4110.47,
+        "loss": 109.6,
+        "with": 19321,
+        "note": "Theldren · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 280012,
+        "name": "Talon of Tor'Rel",
+        "dps": 4107.59,
+        "loss": 112.48,
+        "with": 19321,
+        "note": "Tor'Rel and Izha'Rel"
+      }
+    ],
+    "offhand": [
+      {
+        "id": 19321,
+        "name": "The Immovable Object",
+        "dps": 4220.07,
+        "loss": 0,
+        "with": 14555,
+        "bis": true,
+        "enchant": 1704,
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
+      },
+      {
+        "id": 279262,
+        "name": "Evergreen Shield",
+        "dps": 4214.62,
+        "loss": 5.45,
+        "with": 14555,
+        "avail": "doubtful",
+        "note": "Blacksmithing 300 · plans (279311) have no source in Forever data · reagents not in data, may need raid essence like Forest Defender's Axe · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279311 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
+      },
+      {
+        "id": 278992,
+        "name": "Barrow Bastion",
+        "dps": 4197.11,
+        "loss": 22.96,
+        "with": 14555,
+        "note": "Barrow Deeps, Trash (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "dps": 4187.82,
+        "loss": 32.25,
+        "with": 14555,
+        "note": "Barrow Deeps (Barrow raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18696,
+        "name": "Intricately Runed Shield",
+        "dps": 4181.57,
+        "loss": 38.5,
+        "with": 14555,
+        "note": "Ras Frostwhisper · Scholomance"
+      },
+      {
+        "id": 18499,
+        "name": "Barrier Shield",
+        "dps": 4166.88,
+        "loss": 53.19,
+        "with": 14555,
+        "note": "Dire Maul Tribute chest · needs King Gordok's tribute"
+      },
+      {
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "dps": 4162.96,
+        "loss": 57.11,
+        "unsourced": true,
+        "with": 14555,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18352,
+        "name": "Petrified Bark Shield",
+        "dps": 4161.02,
+        "loss": 59.05,
+        "with": 14555,
+        "note": "Tendris Warpwood · Dire Maul"
+      },
+      {
+        "id": 18756,
+        "name": "Dreadguard's Protector",
+        "dps": 4154.93,
+        "loss": 65.14,
+        "with": 14555,
+        "avail": "doubtful",
+        "note": "Lord Hel'nurath · Dire Maul"
+      },
+      {
+        "id": 18673,
+        "name": "Avalanchion's Stony Hide",
+        "dps": 4151.91,
+        "loss": 68.16,
+        "with": 14555,
+        "note": "Avalanchion · Azshara world rare"
+      },
+      {
+        "id": 280063,
+        "name": "Bloodfur Bulwark",
+        "dps": 4150.46,
+        "loss": 69.61,
+        "with": 14555,
+        "avail": "doubtful",
+        "note": "Withermaw · Blackmaw Hold · not in guides yet"
+      },
+      {
+        "id": 280014,
+        "name": "Raptorscale Bulwark",
+        "dps": 4138.92,
+        "loss": 81.15,
+        "with": 14555,
+        "avail": "doubtful",
+        "note": "Tor'Rel and Izha'Rel · Shaper's Terrace · only reported"
+      },
+      {
+        "id": 279831,
+        "name": "Fatebound Buckler",
+        "dps": 4134.91,
+        "loss": 85.16,
+        "with": 14555
+      },
+      {
+        "id": 12602,
+        "name": "Draconian Deflector",
+        "dps": 4134.84,
+        "loss": 85.23,
+        "with": 14555,
+        "note": "General Drakkisath · Upper Blackrock Spire"
+      },
+      {
+        "id": 16998,
+        "name": "Sacred Protector",
+        "dps": 4125.09,
+        "loss": 94.98,
+        "with": 14555,
+        "avail": "doubtful",
+        "note": "Quest reward, Eastern Plaguelands · quest not identified in our data"
+      },
+      {
+        "id": 13375,
+        "name": "Crest of Retribution",
+        "dps": 4124.7,
+        "loss": 95.36,
+        "with": 14555
+      },
+      {
+        "id": 15687,
+        "suffix": 699,
+        "name": "Triumphant Shield of the Tiger",
+        "dps": 4123.93,
+        "loss": 96.14,
+        "with": 14555,
+        "note": "World drop (of the Monkey), no source in our data · revealed in game Nov 7"
+      },
+      {
+        "id": 15687,
+        "suffix": 1209,
+        "name": "Triumphant Shield of the Bear",
+        "dps": 4123.56,
+        "loss": 96.51,
+        "with": 14555,
+        "note": "World drop (of the Monkey), no source in our data · revealed in game Nov 7"
+      },
+      {
+        "id": 14982,
+        "suffix": 1208,
+        "name": "Exalted Shield of the Bear",
+        "dps": 4121.64,
+        "loss": 98.43,
+        "unsourced": true,
+        "with": 14555,
+        "note": "Random world drop · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 10367,
+        "suffix": 1208,
+        "name": "Hyperion Shield of the Bear",
+        "dps": 4121.64,
+        "loss": 98.43,
+        "with": 14555,
+        "note": "Random world drop"
+      },
+      {
+        "id": 14982,
+        "suffix": 697,
+        "name": "Exalted Shield of the Tiger",
+        "dps": 4121.53,
+        "loss": 98.54,
+        "unsourced": true,
+        "with": 14555,
+        "note": "Random world drop · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 10367,
+        "suffix": 697,
+        "name": "Hyperion Shield of the Tiger",
+        "dps": 4121.53,
+        "loss": 98.54,
+        "with": 14555,
+        "note": "Random world drop"
+      },
+      {
+        "id": 10271,
+        "suffix": 697,
+        "name": "Masterwork Shield of the Tiger",
+        "dps": 4121.53,
+        "loss": 98.54,
+        "with": 14555,
+        "note": "Random world drop"
+      },
+      {
+        "id": 10158,
+        "suffix": 697,
+        "name": "Mercurial Guard of the Tiger",
+        "dps": 4114.68,
+        "loss": 105.39,
+        "with": 14555,
+        "note": "Random world drop"
+      },
+      {
+        "id": 1168,
+        "name": "Skullflame Shield",
+        "dps": 4108.29,
+        "loss": 111.78,
+        "with": 14555,
+        "note": "Random world drop · epic BoE, AH price not checked"
+      }
+    ],
+    "ranged": [
+      {
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "dps": 4220.07,
+        "loss": 0,
+        "bis": true,
+        "note": "Barrow Deeps, Chillhowl (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 278260,
+        "name": "Wraithfang Knives",
+        "dps": 4217.21,
+        "loss": 2.86,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 12651,
+        "name": "Blackcrow",
+        "dps": 4198.04,
+        "loss": 22.03,
+        "note": "Shadow Hunter Vosh'gajin · Blackrock Spire"
+      },
+      {
+        "id": 18323,
+        "name": "Satyr's Bow",
+        "dps": 4196.47,
+        "loss": 23.6,
+        "note": "Zevrim Thornhoof · Dire Maul"
+      },
+      {
+        "id": 280020,
+        "name": "Deep Jungle Rifle",
+        "dps": 4194.86,
+        "loss": 25.21,
+        "note": "Thunderhoof"
+      },
+      {
+        "id": 19107,
+        "name": "Bloodseeker",
+        "dps": 4175.19,
+        "loss": 44.88,
+        "note": "Alterac Valley quest"
+      },
+      {
+        "id": 13023,
+        "name": "Eaglehorn Long Bow",
+        "dps": 4171.96,
+        "loss": 48.11,
+        "note": "Random world drop"
+      },
+      {
+        "id": 16996,
+        "name": "Gorewood Bow",
+        "dps": 4171.1,
+        "loss": 48.97,
+        "note": "Quest reward, Eastern Plaguelands · quest and faction not in our data"
+      },
+      {
+        "id": 278540,
+        "name": "Starlight Throwing Knives",
+        "dps": 4170.28,
+        "loss": 49.79,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 15289,
+        "suffix": 990031,
+        "name": "Archstrike Bow of the Beast",
+        "dps": 4170.04,
+        "loss": 50.03,
+        "note": "Random world drop"
+      },
+      {
+        "id": 15296,
+        "suffix": 990031,
+        "name": "Hawkeye Bow of the Beast",
+        "dps": 4170.04,
+        "loss": 50.03,
+        "note": "Random world drop"
+      },
+      {
+        "id": 15288,
+        "suffix": 990192,
+        "name": "Blasthorn Bow of the Bandit",
+        "dps": 4168.73,
+        "loss": 51.34
+      },
+      {
+        "id": 15324,
+        "suffix": 990192,
+        "name": "Burnside Rifle of the Bandit",
+        "dps": 4168.73,
+        "loss": 51.34
+      },
+      {
+        "id": 15325,
+        "suffix": 990192,
+        "name": "Sharpshooter Harquebus of the Bandit",
+        "dps": 4168.73,
+        "loss": 51.34
+      },
+      {
+        "id": 13040,
+        "name": "Heartseeking Crossbow",
+        "dps": 4168.02,
+        "loss": 52.05,
+        "note": "Random world drop"
+      },
+      {
+        "id": 284587,
+        "name": "Ankle Slicers",
+        "dps": 4167.64,
+        "loss": 52.43,
+        "avail": "doubtful",
+        "note": "No known source"
+      },
+      {
+        "id": 19558,
+        "name": "Outrider's Bow",
+        "dps": 4167.54,
+        "loss": 52.53,
+        "note": "vendor: Kelm Hargunth, The Barrens; pvp reputation: Warsong Outriders, Revered"
+      },
+      {
+        "id": 18680,
+        "name": "Ancient Bone Bow",
+        "dps": 4167.52,
+        "loss": 52.55,
+        "note": "Scholomance bosses"
+      },
+      {
+        "id": 21135,
+        "name": "Assassin's Throwing Axe",
+        "dps": 4167.52,
+        "loss": 52.55,
+        "unsourced": true,
+        "note": "Random world drop · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 287026,
+        "name": "Escape Plan",
+        "dps": 4167.52,
+        "loss": 52.55,
+        "note": "Zone drop"
+      },
+      {
+        "id": 2100,
+        "name": "Precisely Calibrated Boomstick",
+        "dps": 4166.96,
+        "loss": 53.11,
+        "note": "Random world drop · epic BoE, ilvl 48 (below the pool's ilvl 50 floor) · Arms guide item"
+      },
+      {
+        "id": 20722,
+        "name": "Crystal Slugthrower",
+        "dps": 4166.87,
+        "loss": 53.2,
+        "avail": "doubtful",
+        "note": "Random world drop · hidden stats, no Forever data"
+      },
+      {
+        "id": 280083,
+        "name": "Truesight Rifle",
+        "dps": 4166.59,
+        "loss": 53.48,
+        "note": "Sabella No-Eyes"
+      },
+      {
+        "id": 18738,
+        "name": "Carapace Spine Crossbow",
+        "dps": 4165.63,
+        "loss": 54.44,
+        "note": "Nerub'enkan · Stratholme"
+      },
+      {
+        "id": 13380,
+        "name": "Willey's Portable Howitzer",
+        "dps": 4165.36,
+        "loss": 54.71,
+        "note": "Stratholme, Cannon Master Willey"
+      }
+    ]
+  },
+  "enchants": {
+    "head": [
+      {
+        "id": 1508,
+        "spell": 15402,
+        "item": 11647,
+        "name": "Lesser Arcanum of Voracity",
+        "effect": "+8 Agility",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true
+      },
+      {
+        "id": 1506,
+        "spell": 15397,
+        "item": 11645,
+        "name": "Lesser Arcanum of Voracity",
+        "effect": "+8 Strength",
+        "dps": 4209.37,
+        "loss": 3.74
+      },
+      {
+        "id": 2543,
+        "spell": 22840,
+        "item": 18329,
+        "name": "Arcanum of Rapidity",
+        "effect": "+1% attack speed",
+        "dps": 4208.81,
+        "loss": 4.3,
+        "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
+      },
+      {
+        "id": 1503,
+        "spell": 15389,
+        "item": 11642,
+        "name": "Lesser Arcanum of Constitution",
+        "effect": "+150 health",
+        "dps": 4204.98,
+        "loss": 8.13
+      },
+      {
+        "id": 1504,
+        "spell": 15391,
+        "item": 11643,
+        "name": "Lesser Arcanum of Tenacity",
+        "effect": "+125 armor",
+        "dps": 4202.41,
+        "loss": 10.7
+      },
+      {
+        "id": 2545,
+        "spell": 22846,
+        "item": 18331,
+        "name": "Arcanum of Protection",
+        "effect": "+1 Dodge",
+        "dps": 4202.01,
+        "loss": 11.1,
+        "note": "Libram + Pristine Black Diamond ~75g on AH"
+      },
+      {
+        "id": 1507,
+        "spell": 15400,
+        "item": 11646,
+        "name": "Lesser Arcanum of Voracity",
+        "effect": "+8 Stamina",
+        "dps": 4201.56,
+        "loss": 11.55
+      },
+      {
+        "id": 1505,
+        "spell": 15394,
+        "item": 11644,
+        "name": "Lesser Arcanum of Resilience",
+        "effect": "+20 FireResistance",
+        "dps": 4200.19,
+        "loss": 12.92
+      },
+      {
+        "id": 2544,
+        "spell": 22844,
+        "item": 18330,
+        "name": "Arcanum of Focus",
+        "effect": "+8 spell power",
+        "dps": 4189.19,
+        "loss": 23.92,
+        "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
+      }
+    ],
+    "neck": [
+      {
+        "id": 1249019,
+        "game": 856,
+        "spell": 1249019,
+        "name": "Enchant Necklace - Strength",
+        "effect": "+5 Strength",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "120 Merchant's Favor"
+      },
+      {
+        "id": 1249059,
+        "game": 904,
+        "spell": 1249059,
+        "name": "Enchant Necklace - Agility",
+        "effect": "+5 Agility",
+        "dps": 4210.23,
+        "loss": 2.88,
+        "note": "120 Merchant's Favor"
+      },
+      {
+        "id": 1249057,
+        "game": 8218,
+        "spell": 1249057,
+        "name": "Enchant Necklace - Spell Power",
+        "effect": "+6 spell power",
+        "dps": 4202.19,
+        "loss": 10.91,
+        "note": "120 Merchant's Favor"
+      },
+      {
+        "id": 1249058,
+        "game": 8219,
+        "spell": 1249058,
+        "name": "Enchant Necklace - Healing Power",
+        "effect": "+11 healing, +4 spell damage",
+        "dps": 4201.75,
+        "loss": 11.36,
+        "note": "120 Merchant's Favor"
+      }
+    ],
+    "back": [
+      {
+        "id": 1219587,
+        "game": 7667,
+        "spell": 1219587,
+        "name": "Enchant Cloak - Agility",
+        "effect": "+5 Agility",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "Merchant's Favor Honored"
+      },
+      {
+        "id": 1889,
+        "spell": 20015,
+        "name": "Enchant Cloak - Superior Defense",
+        "effect": "+70 armor",
+        "dps": 4203.37,
+        "loss": 9.74,
+        "note": "Formula 16224 vendor 2g"
+      },
+      {
+        "id": 849,
+        "spell": 13882,
+        "name": "Enchant Cloak - Lesser Agility",
+        "effect": "+3 Agility",
+        "dps": 4202.84,
+        "loss": 10.27,
+        "note": "Formula on AH ~0.4g"
+      },
+      {
+        "id": 13419,
+        "game": 247,
+        "spell": 13419,
+        "name": "Enchant Cloak - Minor Agility",
+        "effect": "+3 Agility",
+        "dps": 4202.84,
+        "loss": 10.27
+      },
+      {
+        "id": 884,
+        "spell": 13746,
+        "name": "Enchant Cloak - Greater Defense",
+        "effect": "+50 armor",
+        "dps": 4201.14,
+        "loss": 11.96
+      },
+      {
+        "id": 2463,
+        "spell": 13657,
+        "name": "Enchant Cloak - Fire Resistance",
+        "effect": "+7 FireResistance",
+        "dps": 4198.6,
+        "loss": 14.51
+      },
+      {
+        "id": 848,
+        "spell": 13635,
+        "name": "Enchant Cloak - Defense",
+        "effect": "+30 armor",
+        "dps": 4198.47,
+        "loss": 14.64
+      },
+      {
+        "id": 1888,
+        "spell": 20014,
+        "name": "Enchant Cloak - Greater Resistance",
+        "effect": "+5 ArcaneResistance, +5 FireResistance, +5 FrostResistance, +5 NatureResistance, +5 ShadowResistance",
+        "dps": 4198.01,
+        "loss": 15.1,
+        "note": "Needs Heart of Fire, Core of Earth, Globe of Water, Breath of Wind, Ichor of Undeath and 2 Lesser Eternal Essence"
+      },
+      {
+        "id": 256,
+        "spell": 7861,
+        "name": "Enchant Cloak - Lesser Fire Resistance",
+        "effect": "+5 FireResistance",
+        "dps": 4198,
+        "loss": 15.11
+      },
+      {
+        "id": 744,
+        "spell": 13421,
+        "name": "Enchant Cloak - Lesser Protection",
+        "effect": "+20 armor",
+        "dps": 4197.79,
+        "loss": 15.32
+      }
+    ],
+    "chest": [
+      {
+        "id": 1891,
+        "spell": 20025,
+        "name": "Enchant Chest - Greater Stats",
+        "effect": "+4 all stats",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "Formula on AH ~351g"
+      },
+      {
+        "id": 1306532,
+        "game": 8719,
+        "spell": 1306532,
+        "name": "Wild Leather Armor Kit",
+        "effect": "+10 Stamina, +4 Defense",
+        "dps": 4205.33,
+        "loss": 7.78,
+        "avail": "doubtful",
+        "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
+      },
+      {
+        "id": 928,
+        "spell": 13941,
+        "name": "Enchant Chest - Stats",
+        "effect": "+3 all stats",
+        "dps": 4198.64,
+        "loss": 14.46
+      },
+      {
+        "id": 1254965,
+        "game": 8491,
+        "spell": 1254965,
+        "name": "Forceful Rugged Armor Kit",
+        "effect": "+10 AP, +40 armor",
+        "dps": 4196.69,
+        "loss": 16.41
+      },
+      {
+        "id": 1843,
+        "game": 8490,
+        "spell": 19057,
+        "item": 15564,
+        "name": "Rugged Armor Kit",
+        "effect": "+5 Stamina, +40 armor",
+        "dps": 4194.91,
+        "loss": 18.2,
+        "note": "Leatherworking craft"
+      },
+      {
+        "id": 13858,
+        "game": 908,
+        "spell": 13858,
+        "name": "Enchant Chest - Superior Stamina",
+        "effect": "+8 Stamina",
+        "dps": 4194.5,
+        "loss": 18.61
+      },
+      {
+        "id": 866,
+        "spell": 13700,
+        "name": "Enchant Chest - Lesser Stats",
+        "effect": "+2 all stats",
+        "dps": 4193.27,
+        "loss": 19.83
+      },
+      {
+        "id": 1255073,
+        "game": 8488,
+        "spell": 1255073,
+        "name": "Forceful Thick Armor Kit",
+        "effect": "+8 AP, +32 armor",
+        "dps": 4192.44,
+        "loss": 20.67,
+        "note": "60 Merchant's Favor, Friendly"
+      },
+      {
+        "id": 18,
+        "game": 8487,
+        "spell": 10344,
+        "item": 8173,
+        "name": "Thick Armor Kit",
+        "effect": "+4 Stamina, +32 armor",
+        "dps": 4191.33,
+        "loss": 21.78,
+        "note": "Leatherworking craft"
+      },
+      {
+        "id": 1892,
+        "spell": 20026,
+        "name": "Enchant Chest - Major Health",
+        "effect": "+100 health",
+        "dps": 4190.85,
+        "loss": 22.26,
+        "note": "Forever +10 Stamina"
+      }
+    ],
+    "wrist": [
+      {
+        "id": 1885,
+        "spell": 20010,
+        "name": "Enchant Bracer - Superior Strength",
+        "effect": "+9 Strength",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "Formula on AH ~145g"
+      },
+      {
+        "id": 927,
+        "spell": 13939,
+        "name": "Enchant Bracer - Greater Strength",
+        "effect": "+7 Strength",
+        "dps": 4208.27,
+        "loss": 4.83
+      },
+      {
+        "id": 1248599,
+        "game": 7656,
+        "spell": 1248599,
+        "name": "Enchant Bracer - Superior Agility",
+        "effect": "+9 Agility",
+        "dps": 4207.37,
+        "loss": 5.74,
+        "note": "Formula 249524 drops from Thuzadin Acolyte (Stratholme), 8.41%"
+      },
+      {
+        "id": 1886,
+        "spell": 20011,
+        "name": "Enchant Bracer - Superior Stamina",
+        "effect": "+9 Stamina",
+        "dps": 4204.64,
+        "loss": 8.47,
+        "note": "Formula drop, rare"
+      },
+      {
+        "id": 13661,
+        "game": 856,
+        "spell": 13661,
+        "name": "Enchant Bracer - Strength",
+        "effect": "+5 Strength",
+        "dps": 4203.31,
+        "loss": 9.8
+      },
+      {
+        "id": 929,
+        "spell": 13945,
+        "name": "Enchant Bracer - Greater Stamina",
+        "effect": "+7 Stamina",
+        "dps": 4201.16,
+        "loss": 11.95,
+        "note": "Formula drop, rare"
+      },
+      {
+        "id": 13536,
+        "game": 823,
+        "spell": 13536,
+        "name": "Enchant Bracer - Lesser Strength",
+        "effect": "+4 Strength",
+        "dps": 4200.86,
+        "loss": 12.25
+      },
+      {
+        "id": 1248497,
+        "game": 904,
+        "spell": 1248497,
+        "name": "Enchant Bracer - Agility",
+        "effect": "+5 Agility",
+        "dps": 4197.87,
+        "loss": 15.24,
+        "avail": "doubtful",
+        "note": "No known source"
+      },
+      {
+        "id": 923,
+        "spell": 13931,
+        "name": "Enchant Bracer - Deflection",
+        "effect": "+7 Defense",
+        "dps": 4197.64,
+        "loss": 15.47,
+        "note": "Formula 11223 vendor 58s"
+      },
+      {
+        "id": 852,
+        "spell": 13648,
+        "name": "Enchant Bracer - Stamina",
+        "effect": "+5 Stamina",
+        "dps": 4197.08,
+        "loss": 16.03
+      }
+    ],
+    "hands": [
+      {
+        "id": 1248640,
+        "game": 2563,
+        "spell": 1248640,
+        "name": "Enchant Gloves - Superior Strength",
+        "effect": "+15 Strength",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "Merchant's Favor Honored"
+      },
+      {
+        "id": 1306532,
+        "game": 8719,
+        "spell": 1306532,
+        "name": "Wild Leather Armor Kit",
+        "effect": "+10 Stamina, +4 Defense",
+        "dps": 4195.78,
+        "loss": 17.33,
+        "avail": "doubtful",
+        "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
+      },
+      {
+        "id": 931,
+        "spell": 13948,
+        "name": "Enchant Gloves - Minor Haste",
+        "effect": "+1% attack speed",
+        "dps": 4191.39,
+        "loss": 21.72
+      },
+      {
+        "id": 927,
+        "game": 8207,
+        "spell": 20013,
+        "name": "Enchant Gloves - Greater Strength",
+        "effect": "+7 Strength",
+        "dps": 4191.14,
+        "loss": 21.97,
+        "note": "7% formula drop"
+      },
+      {
+        "id": 13887,
+        "game": 927,
+        "spell": 13887,
+        "name": "Enchant Gloves - Strength",
+        "effect": "+7 Strength",
+        "dps": 4191.14,
+        "loss": 21.97
+      },
+      {
+        "id": 1254965,
+        "game": 8491,
+        "spell": 1254965,
+        "name": "Forceful Rugged Armor Kit",
+        "effect": "+10 AP, +40 armor",
+        "dps": 4189.59,
+        "loss": 23.52
+      },
+      {
+        "id": 1843,
+        "game": 8490,
+        "spell": 19057,
+        "item": 15564,
+        "name": "Rugged Armor Kit",
+        "effect": "+5 Stamina, +40 armor",
+        "dps": 4187.13,
+        "loss": 25.98,
+        "note": "Leatherworking craft"
+      },
+      {
+        "id": 1255073,
+        "game": 8488,
+        "spell": 1255073,
+        "name": "Forceful Thick Armor Kit",
+        "effect": "+8 AP, +32 armor",
+        "dps": 4186.7,
+        "loss": 26.4,
+        "note": "60 Merchant's Favor, Friendly"
+      },
+      {
+        "id": 1887,
+        "game": 8206,
+        "spell": 20012,
+        "name": "Enchant Gloves - Greater Agility",
+        "effect": "+7 Agility",
+        "dps": 4186.67,
+        "loss": 26.44,
+        "note": "Formula on AH ~6g"
+      },
+      {
+        "id": 13815,
+        "game": 1887,
+        "spell": 13815,
+        "name": "Enchant Gloves - Agility",
+        "effect": "+7 Agility",
+        "dps": 4186.67,
+        "loss": 26.44
+      }
+    ],
+    "legs": [
+      {
+        "id": 1306532,
+        "game": 8719,
+        "spell": 1306532,
+        "name": "Wild Leather Armor Kit",
+        "effect": "+10 Stamina, +4 Defense",
+        "dps": 4214.35,
+        "loss": -1.24,
+        "avail": "doubtful",
+        "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
+      },
+      {
+        "id": 1508,
+        "spell": 15402,
+        "item": 11647,
+        "name": "Lesser Arcanum of Voracity",
+        "effect": "+8 Agility",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true
+      },
+      {
+        "id": 1506,
+        "spell": 15397,
+        "item": 11645,
+        "name": "Lesser Arcanum of Voracity",
+        "effect": "+8 Strength",
+        "dps": 4209.37,
+        "loss": 3.74
+      },
+      {
+        "id": 2543,
+        "spell": 22840,
+        "item": 18329,
+        "name": "Arcanum of Rapidity",
+        "effect": "+1% attack speed",
+        "dps": 4208.81,
+        "loss": 4.3,
+        "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
+      },
+      {
+        "id": 1503,
+        "spell": 15389,
+        "item": 11642,
+        "name": "Lesser Arcanum of Constitution",
+        "effect": "+150 health",
+        "dps": 4204.98,
+        "loss": 8.13
+      },
+      {
+        "id": 1254965,
+        "game": 8491,
+        "spell": 1254965,
+        "name": "Forceful Rugged Armor Kit",
+        "effect": "+10 AP, +40 armor",
+        "dps": 4203.34,
+        "loss": 9.77
+      },
+      {
+        "id": 1504,
+        "spell": 15391,
+        "item": 11643,
+        "name": "Lesser Arcanum of Tenacity",
+        "effect": "+125 armor",
+        "dps": 4202.41,
+        "loss": 10.7
+      },
+      {
+        "id": 2545,
+        "spell": 22846,
+        "item": 18331,
+        "name": "Arcanum of Protection",
+        "effect": "+1 Dodge",
+        "dps": 4202.01,
+        "loss": 11.1,
+        "note": "Libram + Pristine Black Diamond ~75g on AH"
+      },
+      {
+        "id": 1255073,
+        "game": 8488,
+        "spell": 1255073,
+        "name": "Forceful Thick Armor Kit",
+        "effect": "+8 AP, +32 armor",
+        "dps": 4201.63,
+        "loss": 11.47,
+        "note": "60 Merchant's Favor, Friendly"
+      },
+      {
+        "id": 1507,
+        "spell": 15400,
+        "item": 11646,
+        "name": "Lesser Arcanum of Voracity",
+        "effect": "+8 Stamina",
+        "dps": 4201.56,
+        "loss": 11.55
+      }
+    ],
+    "feet": [
+      {
+        "id": 1306532,
+        "game": 8719,
+        "spell": 1306532,
+        "name": "Wild Leather Armor Kit",
+        "effect": "+10 Stamina, +4 Defense",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "avail": "doubtful",
+        "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
+      },
+      {
+        "id": 1887,
+        "spell": 20023,
+        "name": "Enchant Boots - Greater Agility",
+        "effect": "+7 Agility",
+        "dps": 4203.2,
+        "loss": 9.91,
+        "note": "Formula on AH ~8g"
+      },
+      {
+        "id": 1254965,
+        "game": 8491,
+        "spell": 1254965,
+        "name": "Forceful Rugged Armor Kit",
+        "effect": "+10 AP, +40 armor",
+        "dps": 4202.81,
+        "loss": 10.3
+      },
+      {
+        "id": 1843,
+        "game": 8490,
+        "spell": 19057,
+        "item": 15564,
+        "name": "Rugged Armor Kit",
+        "effect": "+5 Stamina, +40 armor",
+        "dps": 4199.78,
+        "loss": 13.33,
+        "note": "Leatherworking craft"
+      },
+      {
+        "id": 1255073,
+        "game": 8488,
+        "spell": 1255073,
+        "name": "Forceful Thick Armor Kit",
+        "effect": "+8 AP, +32 armor",
+        "dps": 4199.55,
+        "loss": 13.56,
+        "note": "60 Merchant's Favor, Friendly"
+      },
+      {
+        "id": 929,
+        "spell": 20020,
+        "name": "Enchant Boots - Greater Stamina",
+        "effect": "+7 Stamina",
+        "dps": 4198.92,
+        "loss": 14.19
+      },
+      {
+        "id": 18,
+        "game": 8487,
+        "spell": 10344,
+        "item": 8173,
+        "name": "Thick Armor Kit",
+        "effect": "+4 Stamina, +32 armor",
+        "dps": 4197.15,
+        "loss": 15.96,
+        "note": "Leatherworking craft"
+      },
+      {
+        "id": 1255095,
+        "game": 8486,
+        "spell": 1255095,
+        "name": "Forceful Heavy Armor Kit",
+        "effect": "+6 AP, +24 armor",
+        "dps": 4196.38,
+        "loss": 16.72
+      },
+      {
+        "id": 904,
+        "spell": 13935,
+        "name": "Enchant Boots - Agility",
+        "effect": "+5 Agility",
+        "dps": 4196.17,
+        "loss": 16.94
+      },
+      {
+        "id": 852,
+        "spell": 13836,
+        "name": "Enchant Boots - Stamina",
+        "effect": "+5 Stamina",
+        "dps": 4195.63,
+        "loss": 17.48
+      }
+    ],
+    "mainhand": [
+      {
+        "id": 8721,
+        "spell": 1248760,
+        "name": "Enchant Weapon - Recovery",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "45 Merchant's Favor"
+      },
+      {
+        "id": 1900,
+        "spell": 20034,
+        "name": "Enchant Weapon - Crusader",
+        "dps": 4110.98,
+        "loss": 102.13,
+        "note": "Formula on AH ~400g"
+      },
+      {
+        "id": 2563,
+        "spell": 23799,
+        "name": "Enchant Weapon - Strength",
+        "effect": "+15 Strength",
+        "dps": 4090.72,
+        "loss": 122.39,
+        "avail": "doubtful",
+        "note": "Thorium Brotherhood rep, tier unknown"
+      },
+      {
+        "id": 2564,
+        "spell": 23800,
+        "name": "Enchant Weapon - Agility",
+        "effect": "+15 Agility",
+        "dps": 4086,
+        "loss": 127.11,
+        "note": "Timbermaw rep, tier unknown"
+      },
+      {
+        "id": 803,
+        "spell": 13898,
+        "name": "Enchant Weapon - Fiery Weapon",
+        "dps": 4081.77,
+        "loss": 131.34,
+        "note": "41% formula drop"
+      },
+      {
+        "id": 1898,
+        "spell": 20032,
+        "name": "Enchant Weapon - Lifestealing",
+        "dps": 4072.8,
+        "loss": 140.31,
+        "note": "Formula on AH ~149g"
+      },
+      {
+        "id": 1897,
+        "spell": 20031,
+        "name": "Enchant Weapon - Superior Striking",
+        "dps": 4072.47,
+        "loss": 140.64,
+        "note": "Formula on AH ~50g"
+      },
+      {
+        "id": 805,
+        "spell": 13943,
+        "name": "Enchant Weapon - Greater Striking",
+        "dps": 4067.8,
+        "loss": 145.3
+      },
+      {
+        "id": 943,
+        "spell": 13693,
+        "name": "Enchant Weapon - Striking",
+        "dps": 4063.14,
+        "loss": 149.97
+      },
+      {
+        "id": 241,
+        "spell": 13503,
+        "name": "Enchant Weapon - Lesser Striking",
+        "dps": 4058.47,
+        "loss": 154.64
+      }
+    ],
+    "offhand": [
+      {
+        "id": 1704,
+        "spell": 16623,
+        "item": 12645,
+        "name": "Thorium Shield Spike",
+        "dps": 4213.11,
+        "loss": 0,
+        "bis": true,
+        "note": "Blacksmithing craft"
+      },
+      {
+        "id": 463,
+        "spell": 9781,
+        "item": 7967,
+        "name": "Mithril Shield Spike",
+        "dps": 4199.11,
+        "loss": 14,
+        "note": "Blacksmithing craft"
+      },
+      {
+        "id": 43,
+        "spell": 7216,
+        "item": 6042,
+        "name": "Iron Shield Spike",
+        "dps": 4183.11,
+        "loss": 30,
+        "note": "Blacksmithing craft"
+      },
+      {
+        "id": 1886,
+        "spell": 20017,
+        "item": 16217,
+        "name": "Enchant Shield - Greater Stamina",
+        "effect": "+9 Stamina",
+        "dps": 4181.43,
+        "loss": 31.68
+      },
+      {
+        "id": 852,
+        "game": 929,
+        "spell": 13817,
+        "item": 11202,
+        "name": "Enchant Shield - Stamina",
+        "effect": "+5 Stamina",
+        "dps": 4174.81,
+        "loss": 38.3,
+        "note": "Formula on AH, price not checked"
+      },
+      {
+        "id": 7603,
+        "spell": 463871,
+        "item": 228982,
+        "name": "Enchant Shield - Law of Nature",
+        "effect": "+55 healing, +30 spell damage",
+        "dps": 4172.42,
+        "loss": 40.69,
+        "note": "Timbermaw Hold Honored · Wowhead delisted the formula on 2026-11-04, the game may still have it"
+      },
+      {
+        "id": 848,
+        "spell": 13464,
+        "item": 11081,
+        "name": "Enchant Shield - Lesser Protection",
+        "effect": "+30 Armor",
+        "dps": 4169.19,
+        "loss": 43.92,
+        "note": "Formula on AH, price not checked"
+      },
+      {
+        "id": 863,
+        "spell": 13689,
+        "item": 11168,
+        "name": "Enchant Shield - Lesser Block",
+        "effect": "+2 Block",
+        "dps": 4166.87,
+        "loss": 46.24,
+        "avail": "doubtful",
+        "note": "Formula drops at 0.06% or less"
+      }
+    ]
+  }
+}
