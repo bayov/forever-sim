@@ -510,6 +510,11 @@ func (s *searcher) rankBisPass(pool [][]gearOption, best []*proto.ItemSpec, name
 	swapped := func(slot int, spec *proto.ItemSpec) []*proto.ItemSpec {
 		candidate := append([]*proto.ItemSpec(nil), best...)
 		candidate[slot] = s.withEnchantOf(slot, spec, best[slot])
+		// An item the set can't wear next to its picks (a third Artisan's Tier piece) isn't ranked
+		// there, so it never challenges the pick.
+		if overUniqueLimit(candidate) != 0 {
+			return nil
+		}
 		return candidate
 	}
 	others := func(slot int, picks ...*proto.ItemSpec) []gearOption {
