@@ -16,7 +16,7 @@
   ],
   "dps": 4220.07,
   "made": "2026-12-10",
-  "sim": "f89fa1b248fc+",
+  "sim": "f2ba8f41f389+",
   "slots": {
     "head": [
       {
@@ -186,23 +186,27 @@
         "note": "Blacksmithing 300 · plans from quest Enchanted Thorium Platemail: Volume III · 6 Arcanite Bar + 16 Enchanted Thorium Bar + Azerothian Diamond · Forever availability unconfirmed"
       },
       {
+        "id": 14979,
+        "suffix": 723,
+        "name": "Exalted Helmet of the Tiger",
+        "dps": 4130.62,
+        "loss": 89.45,
+        "note": "Random world drop"
+      },
+      {
+        "id": 284270,
+        "name": "Ancient Giant's Gaze",
+        "dps": 4128.04,
+        "loss": 92.03,
+        "unsourced": true,
+        "note": "Forever item with no source on wowhead yet"
+      },
+      {
         "id": 280019,
         "name": "Dinofrill Casque",
         "dps": 4127.88,
         "loss": 92.19,
         "note": "Thunderhoof · Forever rare, zone not in our data · looted Nov 16"
-      },
-      {
-        "id": 12427,
-        "name": "Imperial Plate Helm",
-        "dps": 4108.37,
-        "loss": 111.7
-      },
-      {
-        "id": 11729,
-        "name": "Savage Gladiator Helm",
-        "dps": 4103.46,
-        "loss": 116.61
       }
     ],
     "neck": [
@@ -311,6 +315,14 @@
         "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands"
       },
       {
+        "id": 12048,
+        "suffix": 698,
+        "name": "Prismatic Pendant of the Tiger",
+        "dps": 4167.97,
+        "loss": 52.1,
+        "note": "Random world drop"
+      },
+      {
         "id": 275736,
         "name": "Horn of Ve'han",
         "dps": 4167.53,
@@ -347,6 +359,13 @@
         "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
+        "id": 11933,
+        "name": "Imperial Jewel",
+        "dps": 4165.1,
+        "loss": 54.97,
+        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths"
+      },
+      {
         "id": 12036,
         "suffix": 696,
         "name": "Granite Necklace of the Tiger",
@@ -363,14 +382,6 @@
         "note": "Random world drop"
       },
       {
-        "id": 12046,
-        "suffix": 990420,
-        "name": "Jungle Necklace of the Beast",
-        "dps": 4161.91,
-        "loss": 58.16,
-        "note": "Random world drop"
-      },
-      {
         "id": 19534,
         "name": "Scout's Medallion",
         "dps": 4161.37,
@@ -382,13 +393,6 @@
         "name": "Everstaring Abomination Eye",
         "dps": 4160.89,
         "loss": 59.18
-      },
-      {
-        "id": 12929,
-        "name": "Emberfury Talisman",
-        "dps": 4160.77,
-        "loss": 59.3,
-        "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire"
       }
     ],
     "shoulder": [
@@ -1112,6 +1116,12 @@
         "note": "dungeon: Blackrock Spire; dungeon: Blackrock Spire, Trash"
       },
       {
+        "id": 250581,
+        "name": "Officer's Wristguards",
+        "dps": 4173.82,
+        "loss": 46.25
+      },
+      {
         "id": 13951,
         "name": "Vigorsteel Vambraces",
         "dps": 4173.59,
@@ -1130,13 +1140,6 @@
         "name": "Lightforge Bracers",
         "dps": 4170.63,
         "loss": 49.44
-      },
-      {
-        "id": 278473,
-        "name": "Sky-Shorn Bracers",
-        "dps": 4170.56,
-        "loss": 49.51,
-        "note": "Hyjal Summit, Nythus the Dreambound (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
     "hands": [
@@ -1297,6 +1300,13 @@
         "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "dps": 4116.65,
+        "loss": 103.42,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
         "id": 16737,
         "name": "Gauntlets of Valor",
         "dps": 4107.39,
@@ -1310,16 +1320,11 @@
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
-        "id": 14615,
-        "name": "Bloodmail Gauntlets",
-        "dps": 4098.01,
-        "loss": 122.06
-      },
-      {
-        "id": 16712,
-        "name": "Shadowcraft Gloves",
-        "dps": 4090.38,
-        "loss": 129.69
+        "id": 18722,
+        "name": "Death Grips",
+        "dps": 4101.35,
+        "loss": 118.72,
+        "note": "Magistrate Barthilas · Stratholme"
       }
     ],
     "waist": [
@@ -1676,16 +1681,17 @@
         "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
+        "id": 278611,
+        "name": "Legguards of Bitter Cold",
+        "dps": 4099.8,
+        "loss": 120.27,
+        "note": "Barrow Deeps, Chillhowl (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
         "id": 18380,
         "name": "Eldritch Reinforced Legplates",
         "dps": 4095.35,
         "loss": 124.72
-      },
-      {
-        "id": 16728,
-        "name": "Lightforge Legplates",
-        "dps": 4083.99,
-        "loss": 136.08
       }
     ],
     "feet": [
@@ -1832,6 +1838,12 @@
         "note": "Quest: The Nightmare Manifests"
       },
       {
+        "id": 12555,
+        "name": "Battlechaser's Greaves",
+        "dps": 4148.5,
+        "loss": 71.57
+      },
+      {
         "id": 287033,
         "name": "Furbolg Berserker's Boots",
         "dps": 4148.42,
@@ -1868,13 +1880,6 @@
         "name": "Lightforge Boots",
         "dps": 4131.34,
         "loss": 88.73
-      },
-      {
-        "id": 11731,
-        "name": "Savage Gladiator Greaves",
-        "dps": 4127.25,
-        "loss": 92.82,
-        "note": "Anub'shiah · Blackrock Depths"
       }
     ],
     "finger": [
@@ -2101,7 +2106,8 @@
         "id": 18406,
         "name": "Onyxia Blood Talisman",
         "dps": 4173.82,
-        "loss": 46.25
+        "loss": 46.25,
+        "note": "Quest: For All To See (Onyxia's head)"
       },
       {
         "id": 280065,
@@ -2193,18 +2199,19 @@
         "note": "under the ilvl 50 floor, in for its proc: the bear guide's first trinket (method.gg, 2026-12-06)"
       },
       {
+        "id": 276337,
+        "name": "Thaelemaches' Talisman",
+        "dps": 4153.43,
+        "loss": 66.64,
+        "avail": "doubtful",
+        "note": "Quest: Blind Vengeance"
+      },
+      {
         "id": 17909,
         "name": "Frostwolf Insignia Rank 6",
         "dps": 4152.73,
         "loss": 67.33,
         "note": "Quest: The Eye of Command (Horde) · Frostwolf Exalted"
-      },
-      {
-        "id": 272060,
-        "name": "Relentless Raider's Seal",
-        "dps": 4151.76,
-        "loss": 68.31,
-        "note": "Creeg Bothunk, Barrens · Darkspear Raiders rep"
       },
       {
         "id": 20072,
@@ -2397,14 +2404,6 @@
         "note": "Quest: The Lich, Ras Frostwhisper"
       },
       {
-        "id": 10828,
-        "suffix": 1199,
-        "name": "Dire Nail of the Bear",
-        "dps": 4122.34,
-        "loss": 97.73,
-        "with": 19321
-      },
-      {
         "id": 6660,
         "name": "Julie's Dagger",
         "dps": 4119.55,
@@ -2429,14 +2428,6 @@
         "with": 19321
       },
       {
-        "id": 280085,
-        "name": "Tunnelweb Pincer",
-        "dps": 4117.15,
-        "loss": 102.92,
-        "with": 19321,
-        "note": "Tunnelweb Matriarch · Forever rare, zone not in our data"
-      },
-      {
         "id": 11635,
         "name": "Hookfang Shanker",
         "dps": 4115.84,
@@ -2458,6 +2449,21 @@
         "loss": 112.48,
         "with": 19321,
         "note": "Tor'Rel and Izha'Rel"
+      },
+      {
+        "id": 10697,
+        "name": "Enchanted Azsharite Felbane Dagger",
+        "dps": 4102.61,
+        "loss": 117.46,
+        "with": 19321
+      },
+      {
+        "id": 15806,
+        "name": "Mirah's Song",
+        "dps": 4102.45,
+        "loss": 117.62,
+        "with": 19321,
+        "note": "Quest: Kirtonos the Herald"
       }
     ],
     "offhand": [
@@ -2580,15 +2586,6 @@
         "note": "General Drakkisath · Upper Blackrock Spire"
       },
       {
-        "id": 16998,
-        "name": "Sacred Protector",
-        "dps": 4125.09,
-        "loss": 94.98,
-        "with": 14555,
-        "avail": "doubtful",
-        "note": "Quest reward, Eastern Plaguelands · quest not identified in our data"
-      },
-      {
         "id": 13375,
         "name": "Crest of Retribution",
         "dps": 4124.7,
@@ -2605,32 +2602,12 @@
         "note": "World drop (of the Monkey), no source in our data · revealed in game Nov 7"
       },
       {
-        "id": 15687,
-        "suffix": 1209,
-        "name": "Triumphant Shield of the Bear",
-        "dps": 4123.56,
-        "loss": 96.51,
+        "id": 14002,
+        "name": "Darrowshire Strongguard",
+        "dps": 4121.97,
+        "loss": 98.1,
         "with": 14555,
-        "note": "World drop (of the Monkey), no source in our data · revealed in game Nov 7"
-      },
-      {
-        "id": 14982,
-        "suffix": 1208,
-        "name": "Exalted Shield of the Bear",
-        "dps": 4121.64,
-        "loss": 98.43,
-        "unsourced": true,
-        "with": 14555,
-        "note": "Random world drop · Forever item with no source on wowhead yet"
-      },
-      {
-        "id": 10367,
-        "suffix": 1208,
-        "name": "Hyperion Shield of the Bear",
-        "dps": 4121.64,
-        "loss": 98.43,
-        "with": 14555,
-        "note": "Random world drop"
+        "note": "Quest: The Lich, Ras Frostwhisper (Scholomance) · Classic quest, no side flag in our data · seen in game Nov 24"
       },
       {
         "id": 14982,
@@ -2676,6 +2653,33 @@
         "loss": 111.78,
         "with": 14555,
         "note": "Random world drop · epic BoE, AH price not checked"
+      },
+      {
+        "id": 18485,
+        "name": "Observer's Shield",
+        "dps": 4106.46,
+        "loss": 113.61,
+        "with": 14555,
+        "note": "Drop: Gordok Tribute, Dire Maul"
+      },
+      {
+        "id": 14982,
+        "suffix": 1678,
+        "name": "Exalted Shield of Blocking",
+        "dps": 4105.42,
+        "loss": 114.65,
+        "unsourced": true,
+        "with": 14555,
+        "note": "Random world drop · Forever item with no source on wowhead yet"
+      },
+      {
+        "id": 10367,
+        "suffix": 1678,
+        "name": "Hyperion Shield of Blocking",
+        "dps": 4105.42,
+        "loss": 114.65,
+        "with": 14555,
+        "note": "Random world drop"
       }
     ],
     "ranged": [
@@ -2762,24 +2766,17 @@
       },
       {
         "id": 15288,
-        "suffix": 990192,
-        "name": "Blasthorn Bow of the Bandit",
-        "dps": 4168.73,
-        "loss": 51.34
+        "suffix": 990159,
+        "name": "Blasthorn Bow of the Beast",
+        "dps": 4168.15,
+        "loss": 51.92
       },
       {
         "id": 15324,
-        "suffix": 990192,
-        "name": "Burnside Rifle of the Bandit",
-        "dps": 4168.73,
-        "loss": 51.34
-      },
-      {
-        "id": 15325,
-        "suffix": 990192,
-        "name": "Sharpshooter Harquebus of the Bandit",
-        "dps": 4168.73,
-        "loss": 51.34
+        "suffix": 990159,
+        "name": "Burnside Rifle of the Beast",
+        "dps": 4168.15,
+        "loss": 51.92
       },
       {
         "id": 13040,
@@ -2839,6 +2836,14 @@
         "loss": 53.2,
         "avail": "doubtful",
         "note": "Random world drop · hidden stats, no Forever data"
+      },
+      {
+        "id": 15289,
+        "suffix": 684,
+        "name": "Archstrike Bow of the Tiger",
+        "dps": 4166.65,
+        "loss": 53.42,
+        "note": "Random world drop"
       },
       {
         "id": 280083,
