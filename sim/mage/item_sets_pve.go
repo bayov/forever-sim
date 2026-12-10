@@ -456,7 +456,8 @@ var ItemSetFrostfireRegalia = core.NewItemSet(core.ItemSet{
 // (Manaflare Crown, Mantle, Robes, Gloves, Pants and Boots, 280450 to 280455, item level 65, from
 // the 1.60.1.70338 client and wowhead's Forever tooltips).
 //
-// The client pieces carry no stats yet, so no real set is registered for them. We give the same
+// The client pieces got stats in push 114864 and the reveals.
+// The set is registered by its ID at the end of the file. We give the same
 // bonuses to the synthetic Phase 1 mage set below, because it is the only mage set Forever has at
 // level 60.
 var manaflareRegaliaBonuses = map[int32]core.ApplyEffect{
@@ -470,9 +471,11 @@ var manaflareRegaliaBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// Increases damage done by your spells and effects by up to 21 when fighting Elementals.
+	// Increases damage done by your spells and effects by up to 21 when fighting Elementals, and
+	// damage and healing by up to 14 since push 114864 (core.ForeverTier1SpellPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1SpellPower)
 		elementals := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeElemental
 		})
@@ -516,4 +519,14 @@ var manaflareRegaliaBonuses = map[int32]core.ApplyEffect{
 var ItemSetMageSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Name:    "Mage Synthetic (Phase 1)",
 	Bonuses: manaflareRegaliaBonuses,
+})
+
+// The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
+// build 71346) and the reveals since carry their stats, so the sets are registered by the client's
+// set ID, Forever only, and count the real pieces once the item database has them.
+
+var ItemSetManaflareRegalia = core.NewItemSet(core.ItemSet{
+	ID:      2098,
+	Name:    "Manaflare Regalia",
+	Bonuses: core.RulesetSetBonuses(nil, manaflareRegaliaBonuses),
 })

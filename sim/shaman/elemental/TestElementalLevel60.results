@@ -265,6 +265,22 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElementalLevel60-Phase1-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 753.14867
+  tps: 654.49712
+  dtps: 1.54217
+ }
+}
+dps_results: {
+ key: "TestElementalLevel60-Phase1-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 766.96983
+  tps: 665.25905
+  dtps: 1.54217
+ }
+}
+dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheTenStorms"
  value: {
   dps: 794.61683

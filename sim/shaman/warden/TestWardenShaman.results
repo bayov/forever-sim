@@ -251,6 +251,20 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestWardenShaman-Phase1-AllItems-TheSpiritcaller'sRage"
+ value: {
+  dps: 223.84083
+  tps: 443.52125
+ }
+}
+dps_results: {
+ key: "TestWardenShaman-Phase1-AllItems-TheSpiritcaller'sStorm"
+ value: {
+  dps: 222.61167
+  tps: 440.79253
+ }
+}
+dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheTenStorms"
  value: {
   dps: 256.73483

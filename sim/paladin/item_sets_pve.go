@@ -180,9 +180,11 @@ var justiceBattlegearBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// +36 Attack Power against Undead.
+	// +36 Attack Power against Undead, and +24 Attack Power since push 114864
+	// (core.ForeverTier1AttackPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1AttackPower)
 		undead := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeUndead
 		})

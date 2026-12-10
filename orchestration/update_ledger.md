@@ -604,6 +604,38 @@ The December 8 hotfix (t/2403040 post 21, Kaivax 2026-12-09 01:09 UTC, tier 1) i
 | SHR-HF-28 | Blizzard 12-08 (post 21) | Revelation no longer spent by Holy Shock / Light's Vigil's first cast | n/a (healer) | server | n/a | healer_mechanics pass 51 |
 | SHR-HF-29 | Blizzard 12-08 (post 21) | Healthstone, food, absorb trinkets and potions +25% (stamina follow-up); Lesser Arcanum of Constitution +50% health | n/a | server | n/a | |
 
+## Phase 1 and the December 10 hotfixes (server pushes 114861 to 114916, still build 1.60.1.71346)
+
+Phase 1 opened on 2026-12-09/10. The December 10 hotfixes have no Blizzard notes. They are the wago.tools hotfix
+pushes 114861 to 114916 (product wowf, region 91, region 93 mirrors it) and foreverchanges.pro "Hotfix, December 10".
+Each row was compared with the 71346 client value. enUS clients get status 3 or 4 with no data for rows the realm
+holds back, while the esES, esMX or koKR row of the same push carries the data, so `hotfixes.py latest()` now takes
+any locale (commit 6789972f8). Checked 2026-12-10.
+
+| ID | Push | Table | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| SHR-HF-30 | 114915 | SpellEffect 1377932, 1377933 | Hunter and Warlock Pet Scaling aura 344 sent at -17 (SHR-HF-25 was -20) | yes | landed | `sim/hunter/pet.go`, `sim/warlock/pet.go` (0.83) |
+| SHR-HF-31 | 114864 | ItemSetSpell 8479-8490, Spell/SpellName/SpellMisc/SpellEffect 1335843, 1335846 | Eleven T1 sets gain a 4P: +24 melee and ranged AP (2099, 2101, 2102, 2106, 2110, 2115) or +14 spell damage and healing (2098, 2100, 2105, 2111, 2114). 8061 re-added as 8489 unchanged, 8472-8478 removed | yes | landed | `core.ForeverTier1AttackPower/SpellPower` in `sim/core/item_sets.go`, each class's T1 4P. Real sets registered by ID except druid 2114/2115 (no DB pieces yet) |
+| PRI-HF-05 | 114863 | SpellEffect 1326932 (spell 1301706) | Shadow T1 5P: -60000 ms on Devouring Plague became -3000 ms on Shadow Word: Death | yes | landed | `sim/priest/item_sets_pve.go` 5P |
+| HUN-HF-21 | 114863 | Spell/SpellName (hunter T1 5P) | Text and name only (Strider Kick, landed with 114860) | no | n/a | |
+| SHR-HF-32 | 114864 | ItemSparse 273902 | Wildstalker's Spaulders: new full row, ilvl 60, LimitCategory 708, bonus stats Agi, Sta, crit, nature resistance, Int | yes (gear) | DB regen | item worker |
+| SHR-HF-33 | 114864 | ItemSparse (other locales) | Stats for 17078 Sapphiron Drape, 278258 Greathelm of the Colossus, 278304 Prism of Duality, 278548, 279517, 280879 Grimstitch Chestpiece, 280904 Helm of Glory, 280924 Crown of Conviction | yes (gear) | DB regen | stats reach the DB through Wowhead Forever tooltips |
+| SHR-HF-34 | 114864 | ItemSparse, Item, ModifiedCraftingItem, TradeSkillItem, TransmogHoliday | Status 3 in every locale: 278268, 278272, 278295, 278317, 278392, 278487, 278539, 278916, 278917, 278939, 278975, 280205, 280450, 280883, 280887, 280896, 280897, 280963, 291869 (19, foreverchanges counts 25 removed) | gear | DB regen | held back or removed |
+| SHR-HF-35 | client 71346 (foreverchanges 12-10) | ItemSet 261, spells 1298478, 1314828, 22648 | Spirit of Eskhandar: 2P +30 AP vs Humanoids, 3P +1% crit (doubled at night), 4P Call of Eskhandar on any melee hit (1%, 2 min) | yes | landed (night doubling not modelled) | `sim/common/item_sets/item_sets_pve.go` |
+| SHR-HF-36 | client 71346 (foreverchanges 12-10) | ItemSet 241, spells 18681, 1308237 | Scale of the Gods (was Shard of the Gods, with Bark of the Scale): 2P +10 all resistances, +53 spell damage vs Dragonkin | yes (Dragonkin) | landed | `sim/common/item_sets/item_sets_pve.go`. Bark of the Scale's equip (1307792) heals on a Dragonkin kill, n/a |
+| SHR-HF-37 | foreverchanges 12-10 | none found | Draconic Infused Emblem (22268) Unique-Equipped | no | n/a | no hotfix row, the DB already has `unique: true` |
+| SHR-HF-38 | 114864 | SpellAuraOptions 247204 | Prism of Duality (1308128): same as 71346 in every locale | no | n/a | item not in the DB or sim |
+| SHR-HF-39 | 114896 | Spell, SpellName | Spell 1287976 renamed Serrated Barb (was Serpent Sting) with Physical text. NPC spell (2226-2460, 0.5 s cast), no SpellMisc school change. Also text of NPC spells (Rotting Spit, Rupture, Tranquility, Poison Spear, Burning Blade, Fiery Armaments) | no | n/a | the player Serpent Sting is unchanged |
+| PAL-HF-19 | 114913 | SpellEffect 1353125, SpellMisc 865041 | Aura of Zeal 1319260 (10% haste): party aura (35) became friendly area aura (128), Attributes_3 players only | no | n/a | no SkillLineAbility or talent, looks like an NPC aura |
+| SHR-HF-40 | 114905 | SpellInterrupts 243170 | Caught Sheep (quest spell 1296072) aura interrupt flags | no | n/a | |
+| SHR-HF-41 | 114864 | SpellEffect 1338227 | "!deepS" base points 140 to 200 | no | n/a | unknown NPC or test spell |
+| SHR-HF-42 | 114862, 114865, 114867, 114870s, 114879, 114882, 114884, 114888, 114897, 114902, 114910, 114914, 114916 | Criteria, quest, creature, world state, visual, BroadcastText | Achievements, quests, NPCs and text | no | n/a | |
+| SHR-HF-43 | 114871, 114885, 114877, 114887, 114896 | SpellMisc (8 rows), SpellScript, DungeonEncounter | Status 3 or 4 in enUS, other locales not fetched yet | unknown | open | |
+| SHR-HF-44 | foreverchanges 12-10 | none found | Onyxia enrages at 12 minutes | no (boss timer) | n/a | ledger note only |
+
+Open: the Eskhandar night doubling, Aura of Zeal's owner, Shard of the Flame (17082) still in set 241 in the DB, the
+contents of the removed ItemSetSpell rows 8472-8478, and registering druid sets 2114/2115 once the DB has their pieces.
+
 
 ## Per-class ledgers
 

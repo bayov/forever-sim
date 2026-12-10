@@ -18,8 +18,8 @@ const (
 	damageTypeHeader = "DamageType"
 	// The classes that can wear the item, as a class mask (-1 for all).
 	allowableClassHeader = "AllowableClass"
-	// The item's ItemLimitCategory: a character wears at most one item of a category. Only
-	// Classic's file has the column; the Forever client file does not.
+	// The item's ItemLimitCategory: a character wears at most one item of a category.
+	// Classic's file has it, and the Forever client file since 2026-12-10 (itemsparse.py).
 	limitCategoryHeader = "LimitCategory"
 
 	flag1AllianceOnly = 0x6002
@@ -230,6 +230,15 @@ func OverlayForeverClientItems(wagoItems map[int32]WagoDbItem, contents string) 
 		item.ItemSetID = int32(itemSet)
 		parseDamageType(&item, row[col[damageTypeHeader]], row)
 		parseClassMask(&item, row[col[allowableClassHeader]], row)
+		// The Forever client's unique-equip category, when the file has the column (itemsparse.py
+		// since 2026-12-10) and the item's ItemSparse row.
+		if i, ok := col[limitCategoryHeader]; ok && row[i] != "" {
+			category, err := strconv.Atoi(row[i])
+			if err != nil {
+				log.Fatalf("Cannot parse LimitCategory from row %v: %v", row, err)
+			}
+			item.LimitCategory = int32(category)
+		}
 		wagoItems[int32(itemID)] = item
 	}
 }

@@ -97,6 +97,13 @@ stat_weights_results: {
  }
 }
 dps_results: {
+ key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofGlory"
+ value: {
+  dps: 768.37817
+  tps: 679.20821
+ }
+}
+dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism"
  value: {
   dps: 850.4485

@@ -297,6 +297,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestLoneWolf-Phase1-AllItems-WildstalkerArmor"
+ value: {
+  dps: 997.896
+  tps: 1023.86644
+  dtps: 0.88267
+ }
+}
+dps_results: {
  key: "TestLoneWolf-Phase1-Average-Default"
  value: {
   dps: 1268.1932

@@ -7,14 +7,15 @@ import (
 
 // Blizzard's hotfixes of 2026-12-08 and the server hotfix rows of build 71346 (wago.tools).
 
-// Hunter Pet Scaling (415429), SpellEffect 1377932: aura 344 at -20, the pet's auto attacks only.
+// Hunter Pet Scaling (415429), SpellEffect 1377932: aura 344 at -20, the pet's auto attacks only, -17 since
+// push 114915.
 func TestForeverHotfix20261208PetAutoAttack(t *testing.T) {
 	_, hunter := newHunterSim(t, "", nil)
 	if hunter.pet == nil {
 		t.Fatal("no pet")
 	}
-	if got := hunter.pet.AutoAttacks.MHAuto().DamageMultiplier; got != 0.8 {
-		t.Errorf("pet auto attack damage multiplier %v, want 0.8", got)
+	if got := hunter.pet.AutoAttacks.MHAuto().DamageMultiplier; got != 0.83 {
+		t.Errorf("pet auto attack damage multiplier %v, want 0.83", got)
 	}
 	for _, spell := range hunter.pet.Spellbook {
 		if spell != hunter.pet.AutoAttacks.MHAuto() && spell.DamageMultiplier != 1 && spell.DamageMultiplier != 0 {

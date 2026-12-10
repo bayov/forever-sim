@@ -218,7 +218,8 @@ func mobTypeBonus(c *core.Character, label string, mobType proto.MobType, attack
 // Balance set (item set 2114, leather head, shoulders, chest, hands, legs and feet 280998 to 281003,
 // in the 1.60.1.70338 client).
 //
-// The client pieces carry no stats yet, so no real set is registered for them. We give the same bonuses to
+// The client pieces got stats in push 114864 and the reveals.
+// See the end of the file for the set ID. We give the same bonuses to
 // the synthetic Phase 1 Balance set below, the way the enhancement shaman's carries The Spiritcaller's Rage.
 var grovekeeperEclipseBonuses = map[int32]core.ApplyEffect{
 	// Improves your chance to hit by 1%.
@@ -233,8 +234,10 @@ var grovekeeperEclipseBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// Increases damage done by your spells and effects by up to 21 when fighting Demons.
+	// Increases damage done by your spells and effects by up to 21 when fighting Demons, and damage
+	// and healing by up to 14 since push 114864 (core.ForeverTier1SpellPower).
 	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStats(core.ForeverTier1SpellPower)
 		mobTypeBonus(agent.GetCharacter(), "Spell Damage against Demons", proto.MobType_MobTypeDemon, 0, 21)
 	},
 	// Increases the duration of your Insect Swarm spell by 4 sec. 3 sec until server hotfix push 114860
@@ -260,8 +263,10 @@ var grovekeeperFerocityBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// +36 Attack Power against Demons.
+	// +36 Attack Power against Demons, and +24 Attack Power since push 114864
+	// (core.ForeverTier1AttackPower).
 	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStats(core.ForeverTier1AttackPower)
 		mobTypeBonus(agent.GetCharacter(), "Attack Power against Demons", proto.MobType_MobTypeDemon, 36, 0)
 	},
 	// Reduces the cooldown of your Shifting Power ability by 1 sec.
@@ -292,3 +297,7 @@ var ItemSetFeralTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Name:    "Feral Tank Synthetic (Phase 1)",
 	Bonuses: grovekeeperFerocityBonuses,
 })
+
+// Grovekeeper Eclipse (2114) and Grovekeeper Ferocity (2115) are not registered by their client set ID
+// yet: the item database has none of their pieces (280992 to 281003), and NewItemSet panics on a set
+// without items. Register them like the other Tier 1 sets once it does.
