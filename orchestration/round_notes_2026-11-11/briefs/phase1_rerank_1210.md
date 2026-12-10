@@ -36,7 +36,8 @@ Flag in your notes every pick with an unmodelled effect, hidden or Classic stats
 `pipeline.sh publish`, commit under `ui/dps_report/data`, deploy, or run the full report sims: the coordinator
 re-sims every build after all classes merge. Shared files (`phase0_content.json`, `phase0_enchants.json`,
 `race_gear.json`, `docs/bis_lists.md`, `bis_guides.json`): merge origin/master often, keep both sides. Sim code
-fixes for your class are fine with a test. Shared `sim/core` changes: ask the coordinator first.
+fixes for your class are fine with a test. Your class's goldens (`go test --tags=with_db ./sim/<class>/...`) are stale on
+master since the Phase 1 item DB: regenerate them on your branch and say which moved. Shared `sim/core` changes: ask the coordinator first.
 
 ## When done
 
