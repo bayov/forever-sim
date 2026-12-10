@@ -1,554 +1,596 @@
 {
- "rotation": {
-  "type": "TypeAPL",
-  "prepullActions": [
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 1239700
-      }
-     }
-    },
-    "doAtValue": {
-     "const": {
-      "val": "-1.47s"
-     }
-    }
-   }
-  ],
-  "priorityList": [
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 1326082
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "auraIsKnown": {
-          "auraId": {
-           "spellId": 12043
-          }
-         }
-        },
-        {
-         "auraIsActive": {
-          "auraId": {
-           "spellId": 12043
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Arcane Wrath while Presence of Mind is up. Without the talents ignore the warning on this line."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 12043
-      }
-     },
-     "condition": {
-      "spellIsReady": {
-       "spellId": {
-        "spellId": 1326082
-       }
-      }
-     }
-    },
-    "notes": "Presence of Mind for an instant Arcane Wrath. Without the talents ignore the warning on this line."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 12042
-      }
-     },
-     "condition": {
-      "or": {
-       "vals": [
-        {
-         "auraIsActive": {
-          "auraId": {
-           "itemId": 10455
-          }
-         }
-        },
-        {
-         "cmp": {
-          "lhs": {
-           "spellTimeToReady": {
+  "rotation": {
+    "type": "TypeAPL",
+    "prepullActions": [
+      {
+        "action": {
+          "castSpell": {
             "spellId": {
-             "itemId": 10455
+              "spellId": 1239700
             }
-           }
-          },
-          "op": "OpGt",
-          "rhs": {
-           "math": {
-            "lhs": {
-             "remainingTime": {}
-            },
-            "op": "OpSub",
-            "rhs": {
-             "const": {
-              "val": "15s"
-             }
-            }
-           }
           }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Arcane Power with the on-use trinket, unless the trinket won't be back in time. Without the talent ignore the warning on this line."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 12043
-      }
-     },
-     "condition": {
-      "or": {
-       "vals": [
-        {
-         "auraIsActive": {
-          "auraId": {
-           "itemId": 10455
-          }
-         }
         },
-        {
-         "cmp": {
-          "lhs": {
-           "spellTimeToReady": {
+        "doAtValue": {
+          "const": {
+            "val": "-1.47s"
+          }
+        }
+      }
+    ],
+    "priorityList": [
+      {
+        "action": {
+          "castSpell": {
             "spellId": {
-             "itemId": 10455
+              "spellId": 1326082
             }
-           }
           },
-          "op": "OpGt",
-          "rhs": {
-           "math": {
-            "lhs": {
-             "remainingTime": {}
-            },
-            "op": "OpSub",
-            "rhs": {
-             "const": {
-              "val": "15s"
-             }
+          "condition": {
+            "and": {
+              "vals": [
+                {
+                  "auraIsKnown": {
+                    "auraId": {
+                      "spellId": 12043
+                    }
+                  }
+                },
+                {
+                  "auraIsActive": {
+                    "auraId": {
+                      "spellId": 12043
+                    }
+                  }
+                }
+              ]
             }
-           }
           }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Presence of Mind with Arcane Power and the trinket. Without the talent ignore the warning on this line."
-   },
-   {
-    "action": {
-     "autocastOtherCooldowns": {}
-    },
-    "notes": "Arcane Power, Presence of Mind, Combustion, trinkets, racials and the mana gems on a free GCD."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "itemId": 5514
-      }
-     },
-     "condition": {
-      "cmp": {
-       "lhs": {
-        "const": {
-         "val": "0"
-        }
-       },
-       "op": "OpGt",
-       "rhs": {
-        "const": {
-         "val": "1"
-        }
-       }
-      }
-     }
-    },
-    "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "itemId": 5513
-      }
-     },
-     "condition": {
-      "cmp": {
-       "lhs": {
-        "const": {
-         "val": "0"
-        }
-       },
-       "op": "OpGt",
-       "rhs": {
-        "const": {
-         "val": "1"
-        }
-       }
-      }
-     }
-    },
-    "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "itemId": 8007
-      }
-     },
-     "condition": {
-      "cmp": {
-       "lhs": {
-        "const": {
-         "val": "0"
-        }
-       },
-       "op": "OpGt",
-       "rhs": {
-        "const": {
-         "val": "1"
-        }
-       }
-      }
-     }
-    },
-    "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "itemId": 8008
-      }
-     },
-     "condition": {
-      "cmp": {
-       "lhs": {
-        "const": {
-         "val": "0"
-        }
-       },
-       "op": "OpGt",
-       "rhs": {
-        "const": {
-         "val": "1"
-        }
-       }
-      }
-     }
-    },
-    "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 10199
-      }
-     },
-     "condition": {
-      "cmp": {
-       "lhs": {
-        "remainingTime": {}
-       },
-       "op": "OpLt",
-       "rhs": {
-        "math": {
-         "lhs": {
-          "spellCastTime": {
-           "spellId": {
-            "spellId": 10151
-           }
-          }
-         },
-         "op": "OpAdd",
-         "rhs": {
-          "const": {
-           "val": "0.85s"
-          }
-         }
-        }
-       }
-      }
-     }
-    },
-    "notes": "An instant when the filler would not land before the end of the fight."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 10212
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "auraIsKnown": {
-          "auraId": {
-           "spellId": 400589
-          }
-         }
         },
-        {
-         "auraIsActive": {
-          "auraId": {
-           "spellId": 400589
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Arcane Missiles on a Missile Barrage proc, free and twice as fast."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 1239700
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "auraIsKnown": {
-          "auraId": {
-           "spellId": 400573
-          }
-         }
-        },
-        {
-         "cmp": {
-          "lhs": {
-           "auraNumStacks": {
-            "auraId": {
-             "spellId": 400573
+        "notes": "Arcane Wrath while Presence of Mind is up. Without the talents ignore the warning on this line."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 12043
             }
-           }
           },
-          "op": "OpLt",
-          "rhs": {
-           "const": {
-            "val": "4"
-           }
-          }
-         }
-        },
-        {
-         "cmp": {
-          "lhs": {
-           "remainingTime": {}
-          },
-          "op": "OpGt",
-          "rhs": {
-           "const": {
-            "val": "4s"
-           }
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Arcane Blast up to the stack target: each stack is 12% of Intellect as spell damage for 18 sec from the first."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 1239700
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "auraIsKnown": {
-          "auraId": {
-           "spellId": 400573
-          }
-         }
-        },
-        {
-         "and": {
-          "vals": [
-           {
-            "auraIsKnown": {
-             "auraId": {
-              "spellId": 12536
-             }
+          "condition": {
+            "spellIsReady": {
+              "spellId": {
+                "spellId": 1326082
+              }
             }
-           },
-           {
-            "auraIsActive": {
-             "auraId": {
-              "spellId": 12536
-             }
-            }
-           }
-          ]
-         }
+          }
         },
-        {
-         "cmp": {
-          "lhs": {
-           "remainingTime": {}
-          },
-          "op": "OpGt",
-          "rhs": {
-           "const": {
-            "val": "2s"
-           }
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Arcane Blast on Clearcasting: the free cast goes where the stacks make the cost highest."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 1326082
-      }
-     },
-     "condition": {
-      "cmp": {
-       "lhs": {
-        "remainingTime": {}
-       },
-       "op": "OpGt",
-       "rhs": {
-        "math": {
-         "lhs": {
-          "spellCastTime": {
-           "spellId": {
-            "spellId": 1326082
-           }
-          }
-         },
-         "op": "OpAdd",
-         "rhs": {
-          "const": {
-           "val": "0.5s"
-          }
-         }
-        }
-       }
-      }
-     }
-    },
-    "notes": "Arcane Wrath on cooldown. Without the talent ignore the warning on this line."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 1239700
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "auraIsKnown": {
-          "auraId": {
-           "spellId": 400573
-          }
-         }
-        },
-        {
-         "cmp": {
-          "lhs": {
-           "currentMana": {}
-          },
-          "op": "OpGt",
-          "rhs": {
-           "math": {
-            "lhs": {
-             "remainingTime": {}
-            },
-            "op": "OpMul",
-            "rhs": {
-             "const": {
-              "val": "75"
-             }
+        "notes": "Presence of Mind for an instant Arcane Wrath. Without the talents ignore the warning on this line."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 12042
             }
-           }
+          },
+          "condition": {
+            "or": {
+              "vals": [
+                {
+                  "auraIsActive": {
+                    "auraId": {
+                      "itemId": 10455
+                    }
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "spellTimeToReady": {
+                        "spellId": {
+                          "itemId": 10455
+                        }
+                      }
+                    },
+                    "op": "OpGt",
+                    "rhs": {
+                      "math": {
+                        "lhs": {
+                          "remainingTime": {}
+                        },
+                        "op": "OpSub",
+                        "rhs": {
+                          "const": {
+                            "val": "15s"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
           }
-         }
-        }
-       ]
+        },
+        "notes": "Arcane Power with the on-use trinket, unless the trinket won't be back in time. Without the talent ignore the warning on this line."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 12043
+            }
+          },
+          "condition": {
+            "or": {
+              "vals": [
+                {
+                  "auraIsActive": {
+                    "auraId": {
+                      "itemId": 10455
+                    }
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "spellTimeToReady": {
+                        "spellId": {
+                          "itemId": 10455
+                        }
+                      }
+                    },
+                    "op": "OpGt",
+                    "rhs": {
+                      "math": {
+                        "lhs": {
+                          "remainingTime": {}
+                        },
+                        "op": "OpSub",
+                        "rhs": {
+                          "const": {
+                            "val": "15s"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "notes": "Presence of Mind with Arcane Power and the trinket. Without the talent ignore the warning on this line."
+      },
+      {
+        "action": {
+          "autocastOtherCooldowns": {}
+        },
+        "notes": "Arcane Power, Presence of Mind, Combustion, trinkets, racials and the mana gems on a free GCD."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 12051
+            }
+          },
+          "condition": {
+            "and": {
+              "vals": [
+                {
+                  "cmp": {
+                    "lhs": {
+                      "currentManaPercent": {}
+                    },
+                    "op": "OpLt",
+                    "rhs": {
+                      "const": {
+                        "val": "0.1"
+                      }
+                    }
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "remainingTime": {}
+                    },
+                    "op": "OpGt",
+                    "rhs": {
+                      "const": {
+                        "val": "60s"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "notes": "Evocation once the mana runs low, with enough of the fight left to spend it."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "itemId": 5514
+            }
+          },
+          "condition": {
+            "cmp": {
+              "lhs": {
+                "const": {
+                  "val": "0"
+                }
+              },
+              "op": "OpGt",
+              "rhs": {
+                "const": {
+                  "val": "1"
+                }
+              }
+            }
+          }
+        },
+        "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "itemId": 5513
+            }
+          },
+          "condition": {
+            "cmp": {
+              "lhs": {
+                "const": {
+                  "val": "0"
+                }
+              },
+              "op": "OpGt",
+              "rhs": {
+                "const": {
+                  "val": "1"
+                }
+              }
+            }
+          }
+        },
+        "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "itemId": 8007
+            }
+          },
+          "condition": {
+            "cmp": {
+              "lhs": {
+                "const": {
+                  "val": "0"
+                }
+              },
+              "op": "OpGt",
+              "rhs": {
+                "const": {
+                  "val": "1"
+                }
+              }
+            }
+          }
+        },
+        "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "itemId": 8008
+            }
+          },
+          "condition": {
+            "cmp": {
+              "lhs": {
+                "const": {
+                  "val": "0"
+                }
+              },
+              "op": "OpGt",
+              "rhs": {
+                "const": {
+                  "val": "1"
+                }
+              }
+            }
+          }
+        },
+        "notes": "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 10199
+            }
+          },
+          "condition": {
+            "cmp": {
+              "lhs": {
+                "remainingTime": {}
+              },
+              "op": "OpLt",
+              "rhs": {
+                "math": {
+                  "lhs": {
+                    "spellCastTime": {
+                      "spellId": {
+                        "spellId": 10151
+                      }
+                    }
+                  },
+                  "op": "OpAdd",
+                  "rhs": {
+                    "const": {
+                      "val": "0.85s"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "notes": "An instant when the filler would not land before the end of the fight."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 10212
+            }
+          },
+          "condition": {
+            "and": {
+              "vals": [
+                {
+                  "auraIsKnown": {
+                    "auraId": {
+                      "spellId": 400589
+                    }
+                  }
+                },
+                {
+                  "auraIsActive": {
+                    "auraId": {
+                      "spellId": 400589
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "notes": "Arcane Missiles on a Missile Barrage proc, free and twice as fast."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 1239700
+            }
+          },
+          "condition": {
+            "and": {
+              "vals": [
+                {
+                  "auraIsKnown": {
+                    "auraId": {
+                      "spellId": 400573
+                    }
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "auraNumStacks": {
+                        "auraId": {
+                          "spellId": 400573
+                        }
+                      }
+                    },
+                    "op": "OpLt",
+                    "rhs": {
+                      "const": {
+                        "val": "4"
+                      }
+                    }
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "remainingTime": {}
+                    },
+                    "op": "OpGt",
+                    "rhs": {
+                      "const": {
+                        "val": "4s"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "notes": "Arcane Blast up to the stack target: each stack is 12% of Intellect as spell damage for 18 sec from the first."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 1239700
+            }
+          },
+          "condition": {
+            "and": {
+              "vals": [
+                {
+                  "auraIsKnown": {
+                    "auraId": {
+                      "spellId": 400573
+                    }
+                  }
+                },
+                {
+                  "and": {
+                    "vals": [
+                      {
+                        "auraIsKnown": {
+                          "auraId": {
+                            "spellId": 12536
+                          }
+                        }
+                      },
+                      {
+                        "auraIsActive": {
+                          "auraId": {
+                            "spellId": 12536
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "remainingTime": {}
+                    },
+                    "op": "OpGt",
+                    "rhs": {
+                      "const": {
+                        "val": "2s"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "notes": "Arcane Blast on Clearcasting: the free cast goes where the stacks make the cost highest."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 1326082
+            }
+          },
+          "condition": {
+            "cmp": {
+              "lhs": {
+                "remainingTime": {}
+              },
+              "op": "OpGt",
+              "rhs": {
+                "math": {
+                  "lhs": {
+                    "spellCastTime": {
+                      "spellId": {
+                        "spellId": 1326082
+                      }
+                    }
+                  },
+                  "op": "OpAdd",
+                  "rhs": {
+                    "const": {
+                      "val": "0.5s"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "notes": "Arcane Wrath on cooldown. Without the talent ignore the warning on this line."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 1239700
+            }
+          },
+          "condition": {
+            "and": {
+              "vals": [
+                {
+                  "auraIsKnown": {
+                    "auraId": {
+                      "spellId": 400573
+                    }
+                  }
+                },
+                {
+                  "cmp": {
+                    "lhs": {
+                      "currentMana": {}
+                    },
+                    "op": "OpGt",
+                    "rhs": {
+                      "math": {
+                        "lhs": {
+                          "remainingTime": {}
+                        },
+                        "op": "OpMul",
+                        "rhs": {
+                          "const": {
+                            "val": "75"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "notes": "Arcane Blast ahead of the filler with mana the fight can't otherwise spend."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 10151
+            }
+          }
+        },
+        "notes": "The filler."
+      },
+      {
+        "action": {
+          "castSpell": {
+            "spellId": {
+              "spellId": 5019
+            }
+          }
+        },
+        "notes": "Shoot the wand when nothing else can be cast (out of mana)."
       }
-     }
-    },
-    "notes": "Arcane Blast ahead of the filler with mana the fight can't otherwise spend."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 10151
-      }
-     }
-    },
-    "notes": "The filler."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
-       "spellId": 5019
-      }
-     }
-    },
-    "notes": "Shoot the wand when nothing else can be cast (out of mana)."
-   }
-  ]
- },
- "note": "Rotation tuned for 2% haste: the opening Arcane Blast starts 1.47 sec before the pull, so it lands at the pull and not 30 ms before it",
- "gain": {
-  "dps": 8.13,
-  "se": 0.09,
-  "iterations": 20000,
-  "seed": 1,
-  "duration": 180
- },
- "how": "Regenerated 2026-11-03 when the preset took Fireball as the filler and Arcane Blast on Clearcasting (talents 050205203100311531-5551-003). rotopt -template mage_arcane -race SkyborneHighOrder -durs 180 -eval, the preset's knobs (blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=0,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1) plus prepullAt=1.47 (tools/rotopt/mage_arcane.go). The preset starts the opener at -1.5 sec; Arcane Blast hits as its cast ends and has no flight time, so with 2% haste it would land 30 ms before the pull. Gain over the preset's rotation at High Order: +4.91 (seed 1) and +5.21 (seed 1000003), 20,000 iterations, 180 sec. Re-simmed on the Phase 0 set 2026-11-24 (+8.13 +- 0.09, 20,000 iterations, seed 1, 180 sec)."
+    ]
+  },
+  "note": "Rotation tuned for 2% haste: the opening Arcane Blast starts 1.47 sec before the pull, so it lands at the pull and not 30 ms before it",
+  "gain": {
+    "dps": 4.82,
+    "se": 0.09,
+    "iterations": 20000,
+    "seed": 1,
+    "duration": 180
+  },
+  "how": "Regenerated 2026-11-03 when the preset took Fireball as the filler and Arcane Blast on Clearcasting (talents 050205203100311531-5551-003). rotopt -template mage_arcane -race SkyborneHighOrder -durs 180 -eval, the preset's knobs (blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=0,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1) plus prepullAt=1.47 (tools/rotopt/mage_arcane.go). The preset starts the opener at -1.5 sec; Arcane Blast hits as its cast ends and has no flight time, so with 2% haste it would land 30 ms before the pull. Gain over the preset's rotation at High Order: +4.91 (seed 1) and +5.21 (seed 1000003), 20,000 iterations, 180 sec. Re-simmed on the Phase 0 set 2026-11-24 (+8.13 +- 0.09, 20,000 iterations, seed 1, 180 sec). Regenerated 2026-12-10 on the Phase 1 set with the preset's Phase 1 knobs (evocationMana=10,evocationMinTime=60): +4.82 against the preset's rotation at High Order (20,000 iterations, seed 1, 180 sec)."
 }
