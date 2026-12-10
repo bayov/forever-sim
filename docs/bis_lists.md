@@ -144,6 +144,11 @@ other item of that slot is ranked with its real loss but never picked. So a reru
 other slots around the pins. A pin with `"pinFor"` (spec keys) holds only for those specs: Brain
 Hacker is pinned for `enh` alone, so other specs that can wield it rank it like any item.
 
+Skipped items and pins are the character's choices for Phase 0 only. A later phase's character list
+(`PHASE=1`, `level60_phase1.bis.json`) is that phase's final list, with every unlock done: all
+reputations, recipes and raids (user, 2026-12-10). So it honours neither, and its entries don't carry
+the "skipped" tag. `CHOICES=1` brings both back at any phase, and `CHOICES=0` drops them at Phase 0.
+
 ## Conditional ranks
 
 Some items do more in some fights. Blackhand's Breadth's mark doubles on Orcs and Ogres, Seal of

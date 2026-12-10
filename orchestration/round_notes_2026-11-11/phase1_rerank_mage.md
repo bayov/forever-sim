@@ -1,5 +1,118 @@
 # Phase 1 re-rank: Mage (2026-12-10)
 
+## Third pass (2026-12-10): rescraped raid epics and Phase 1 item effects
+
+Master gained 3bdd6288 (21 raid epics, King's Covenant, Astralthorn Dagger and Darkened Apotheosis Signet among those a
+mage can use) and 56665c9b (Phase 1 item effects, spell damage vs creature type on The Tangleclaw, Vest of Unshackled
+Beasts, Footwraps of the Fallen Watch, Bandalar's Grasp, Old Gloomlurker Eye, Band of the Bound Wyrm). Ranked again with
+`PHASE=1 RANK_ONLY=1 SLOTS=neck,finger,chest,hands,feet,mainhand,offhand,trinket SPEC=<spec> tools/rotopt/bis_phase0.sh`,
+the four runs 75 s apart. The set slots were in, so the Manaflare set trap holds: every set piece kept its place.
+
+| spec | list before / after | pick changes |
+|---|---|---|
+| Arcane | 891.89 / 897.42 | neck: King's Covenant for Nacreous Shell Necklace |
+| Fire | 982.59 / 993.68 | neck: King's Covenant for Nacreous Shell Necklace |
+| Frost | 786.51 / 795.98 | neck: King's Covenant for Nacreous Shell Necklace, main hand: Dream's Divide for Eventide Blade (they were 0.5 apart) |
+| Frostfire | 943.23 / 949.66 | neck: King's Covenant for Onyxia Tooth Pendant |
+
+Astralthorn Dagger is second in every main hand list (-1.6 to -7.4). Darkened Apotheosis Signet, Wild God's Favor,
+Worldspine Maul and Vaelorian's Clutches take no mage pick, nor does any vs-type item at its main rank.
+Gear sets (`GEAR_ONLY`), requests (`PHASE=1 phase_gear.py mage`, 4 builds moved) and race rows follow. No faction copy:
+King's Covenant has no faction.
+`race_gear.py ... --write`: no hit-trade step for any race. Goldens (`go test --tags=with_db ./sim/mage/...`) pass
+unchanged. `phase0_check.py --phase 1`: no mage finding.
+
+**Flagged:** King's Covenant (boss not known yet, "no source"). Earlier flags hold.
+
+## Second pass (2026-12-10): Tier 1 chest, gloves and legs at phase 1
+
+User ruling (standards 43, last update): the Phase 1 report is end-of-phase BiS, so all six Manaflare pieces are in the
+pool and the 4P (+14 spell power) and 5P (Arcane Power -60 s, a 4th Combustion charge, Fingers of Frost +5%) count.
+Lists from `PHASE=1 SPEC=<spec> tools/rotopt/bis_phase0.sh` on c37381a, the four runs started 90 s apart. The first pass
+below stays as the record of the 3-piece pool.
+
+| spec | list P0 / P1 first pass / P1 now | request P0 / P1 now (stderr) | Manaflare pieces | spell hit |
+|---|---|---|---|---|
+| Fire | 939.00 / 967.36 / 982.59 | 924.83 / 973.90 (0.38) | 5 (crown, mantle, gloves, pants, boots) | 16.3% |
+| Arcane | 865.77 / 882.92 / 891.89 | 850.66 / 876.90 (0.27) | 4 (crown, mantle, gloves, boots) | 16.3% |
+| Frost | 738.82 / 766.30 / 786.51 | 730.46 / 777.78 (0.27) | 5 (mantle, robes, gloves, pants, boots) | 16.4% |
+| Frostfire | 874.82 / 896.90 / 943.23 | 864.80 / 931.27 (0.45) | 5 (crown, mantle, robes, gloves, boots) | 16.4% |
+
+Request dps is `verify.py` at 180 ± 20 s, 20000 iterations, seed 1. Each sims to its list's final 180 s measure within
+noise (Arcane 877.2, Fire 973.3 with the new knob, Frost 777.8, Frostfire 932.3).
+
+### Set trap
+
+The search's set step (`gear_sets.go`, every round, each bonus point from the best pieces) took the set in round 1 in
+every spec: Frost 5 pieces (+20.4), Fire 4 (+5.8, the crown joined in round 2 for the 5th), Frostfire 5 (+34.1),
+Arcane 4 (gloves on their own, then the crown, +3.9). Arcane's 5P measures +0.0 on its set: Arcane Power waits for the
+on-use trinket (`powerWithTrinket`), so the shorter cooldown buys no second use in 180 s, and the robes or pants cost
+more than they bring. Set bonus values on the final sets (effects file): 4P +8.1 to +10.3, 5P Fire +7.7, Frost +19.5,
+Frostfire +25.5.
+
+### Slot changes since the first pass
+
+| spec | slot | first pass | now |
+|---|---|---|---|
+| Fire | head | Sorcerer's Crown | Manaflare Crown |
+| Fire | shoulder | Rugged Mantle of the Timbermaw | Manaflare Mantle |
+| Fire | hands | Sorcerer's Gauntlets | Manaflare Gloves |
+| Fire | legs | Sorcerer's Leggings | Manaflare Pants |
+| Fire | feet | Sorcerer's Sandals | Manaflare Boots |
+| Fire | trinket | Prism of Duality | Weakness Analyzer (Chained Essence kept) |
+| Arcane | head | Sorcerer's Crown | Manaflare Crown |
+| Arcane | hands | Sorcerer's Gauntlets | Manaflare Gloves |
+| Frost | chest | Robe of the Archmage | Manaflare Robes |
+| Frost | hands | Sorcerer's Gauntlets | Manaflare Gloves |
+| Frost | legs | Wildweave Pants | Manaflare Pants |
+| Frostfire | head | Sorcerer's Crown | Manaflare Crown |
+| Frostfire | neck | Nacreous Shell Necklace | Onyxia Tooth Pendant |
+| Frostfire | shoulder | Rugged Mantle of the Timbermaw | Manaflare Mantle |
+| Frostfire | chest | Robe of the Archmage | Manaflare Robes |
+| Frostfire | hands | Sorcerer's Gauntlets | Manaflare Gloves |
+| Frostfire | legs | Sorcerer's Leggings | Wildweave Pants |
+| Frostfire | feet | Sorcerer's Sandals | Manaflare Boots |
+| Frostfire | finger | Channeler's Ring | Warden's Signet of Brilliance (Bound Wyrm kept) |
+| Frostfire | trinket | Eye of the Beast | Chained Essence of Eranikus (Weakness Analyzer kept) |
+
+Gear sets written by the runs. `PHASE=1 phase_gear.py mage` (4 builds, all already on the Phase 1 sets) and
+`race_gear.py ... --write`: no faction picks, no hit-trade step for any race. `phase0_check.py --phase 1`: no mage
+finding.
+
+### Recall
+
+Not rerun: the pool only gained the three Tier 1 rows since the first pass's check (16/16 picks, every guide item in
+pool). Every new pick is in its run's shortlist. Guides: none new (no WoW Forever Phase 1 mage list yet).
+
+### Rotation
+
+Knob search (rotopt on each new request at 120, 180 and 300 s), candidates checked at all three, 20000 iterations:
+
+| spec | change | 120 / 180 / 300 s | kept |
+|---|---|---|---|
+| Fire | Evocation while more than 60 s are left (90) | +0.0 / +5.6 / +0.3 | yes |
+| Arcane | Arcane Blast buff at 3 stacks (4) | +0.9 / -4.9 / +2.1 | no |
+| Frostfire | Fire Blast above 80% mana (40) | +0.7 / -11.3 / +8.3 | no |
+| Frost | none | | |
+
+`mage_presets.sh`, `ui/mage/apls/level60_fire.apl.json`, the Fire request and its High Order row follow. High Order
+gains on the new sets: Arcane +4.91 (was +4.82), Fire +0.04.
+
+### Goldens
+
+`go test --tags=with_db ./sim/mage/...`: every Frostfire-rotation test moved (TestP1Mage, 31 rows, for example
+Phase1-Average-Default 891.63 to 868.25, the AllItems set rows by -7 to -33). The cause is the first pass's Frostfire
+Evocation knob (799c95e), which landed after that pass regenerated the goldens. No sim code changed. Regenerated.
+
+### Flagged picks (new)
+
+- Manaflare Robes, Gloves and Pants: `t1Unsourced`, no confirmed Phase 1 source (token for the slot not known yet).
+- Warden's Signet of Brilliance (Frostfire): `unsourced`, The Watchers reputation from Barrow Deeps.
+- The 3P (Counterspell) is not modelled, worth 0 in a boss fight.
+- Earlier flags below still hold for the picks that stayed.
+
+## First pass (3-piece pool, superseded above)
+
 Brief: `briefs/phase1_rerank_1210.md`. Specs: mage_arcane, mage_fire, mage_frost, mage_frostfire. Branch
 `claude/phase1-rerank-mage-1210`. Lists from `PHASE=1 SPEC=<spec> tools/rotopt/bis_phase0.sh` on f24b04e (master
 11f00f6e4 merged: Tier 1 chest, gloves and legs held at phase 2, Artisan's Tier cap 2, the jq fix). Two earlier rounds
