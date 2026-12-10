@@ -774,7 +774,8 @@ var ItemSetBattlegearOfUnyieldingStrength = core.NewItemSet(core.ItemSet{
 // Arms and Fury (set 2102, Gauntlets, Greaves, Legplates, Breastplate, Shoulders and Helm of Glory, items
 // 280899 to 280904, client 1.60.1.70338, spells 1300968, 1301069, 1301095 and 1301721).
 //
-// The client pieces carry no stats yet, so no real set is registered for them. We give the same bonuses to
+// The client pieces got stats in push 114864 and the reveals.
+// The set is registered by its ID at the end of the file. We give the same bonuses to
 // the synthetic Phase 1 warrior set below.
 var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 	// Increases your attack speed and casting speed by 1%.
@@ -788,9 +789,11 @@ var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// +36 Attack Power against Humanoids.
+	// +36 Attack Power against Humanoids, and +24 Attack Power since push 114864
+	// (core.ForeverTier1AttackPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1AttackPower)
 		humanoids := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeHumanoid
 		})
@@ -861,4 +864,14 @@ var ItemSetWarriorTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 var ItemSetWarriorSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Name:    "Warrior Synthetic (Phase 1)",
 	Bonuses: battlegearOfGloryBonuses,
+})
+
+// The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
+// build 71346) and the reveals since carry their stats, so the sets are registered by the client's
+// set ID, Forever only, and count the real pieces once the item database has them.
+
+var ItemSetBattlegearOfGlory = core.NewItemSet(core.ItemSet{
+	ID:      2102,
+	Name:    "Battlegear of Glory",
+	Bonuses: core.RulesetSetBonuses(nil, battlegearOfGloryBonuses),
 })

@@ -418,3 +418,13 @@ func SetBonusStats(bonus stats.Stats) ApplyEffect {
 		agent.GetCharacter().AddStats(bonus)
 	}
 }
+
+// The second 4-piece bonus server hotfix push 114864 (2026-12-09, build 71346, wago.tools) gave
+// eleven of Forever's Tier 1 sets, as new ItemSetSpell rows at threshold 4. The physical sets
+// (2099, 2101, 2102, 2106, 2110, 2115) get Attack Power 24 (1335843: aura 99 and aura 124 at 24,
+// melee and ranged), the caster sets (2098, 2100, 2105, 2111, 2114) Increase Spell Dam 14
+// (1335846: aura 13 at 14 on school mask 126 and aura 135 at 14, damage and healing).
+var (
+	ForeverTier1AttackPower = stats.Stats{stats.AttackPower: 24, stats.RangedAttackPower: 24}
+	ForeverTier1SpellPower  = stats.Stats{stats.SpellDamage: 14, stats.HealingPower: 14}
+)

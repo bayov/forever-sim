@@ -398,9 +398,11 @@ var grimstitchBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do, the sim has no Kidney Shot.
 	},
-	// +36 Attack Power against Humanoids.
+	// +36 Attack Power against Humanoids, and +24 Attack Power since push 114864
+	// (core.ForeverTier1AttackPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1AttackPower)
 		humanoids := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeHumanoid
 		})

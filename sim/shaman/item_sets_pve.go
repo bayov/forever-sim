@@ -258,7 +258,8 @@ var ItemSetTheEarthshatterer = core.NewItemSet(core.ItemSet{
 // 1.60.1.70205 client). The 1.60.1.70338 client names its bonus spells "Tier 1" (item set 2110), with
 // the same values.
 //
-// The client pieces carry no stats yet, so no real set is registered for them. We give the same bonuses to
+// The client pieces got stats in push 114864 and the reveals.
+// The set is registered by its ID at the end of the file. We give the same bonuses to
 // the synthetic Phase 1 enhancement set below, because it is the only enhancement set Forever has at level 60.
 var spiritcallersRageBonuses = map[int32]core.ApplyEffect{
 	// Increases your attack speed and casting speed by 1%.
@@ -272,9 +273,11 @@ var spiritcallersRageBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// +36 Attack Power against Elementals.
+	// +36 Attack Power against Elementals, and +24 Attack Power since push 114864
+	// (core.ForeverTier1AttackPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1AttackPower)
 		elementals := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeElemental
 		})
@@ -326,7 +329,8 @@ var ItemSetWardenSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 // set (item set 2111 in the 1.60.1.70338 client, wago.tools ItemSetSpell and SpellEffect). The client
 // links the crafted Spiritcaller Kilt, Gloves, Mantle and Boots (276538 to 276541) to it as well.
 //
-// The client pieces carry no stats yet, so no real set is registered for them. We give the same bonuses to
+// The client pieces got stats in push 114864 and the reveals.
+// The set is registered by its ID at the end of the file. We give the same bonuses to
 // the synthetic Phase 1 elemental set below, the way the enhancement set carries The Spiritcaller's Rage.
 var spiritcallersStormBonuses = map[int32]core.ApplyEffect{
 	// Improves your chance to hit by 1%. Spell 1300959 has a melee hit and a spell hit aura of 1 each.
@@ -339,9 +343,11 @@ var spiritcallersStormBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// Increases damage done by your spells and effects by up to 21 when fighting Elementals.
+	// Increases damage done by your spells and effects by up to 21 when fighting Elementals, and
+	// damage and healing by up to 14 since push 114864 (core.ForeverTier1SpellPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1SpellPower)
 		elementals := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeElemental
 		})
@@ -409,4 +415,20 @@ var ItemSetRestorationSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 			agent.(ShamanAgent).GetShaman().riptideCooldownCut += time.Second
 		},
 	},
+})
+
+// The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
+// build 71346) and the reveals since carry their stats, so the sets are registered by the client's
+// set ID, Forever only, and count the real pieces once the item database has them.
+
+var ItemSetSpiritcallersRage = core.NewItemSet(core.ItemSet{
+	ID:      2110,
+	Name:    "The Spiritcaller's Rage",
+	Bonuses: core.RulesetSetBonuses(nil, spiritcallersRageBonuses),
+})
+
+var ItemSetSpiritcallersStorm = core.NewItemSet(core.ItemSet{
+	ID:      2111,
+	Name:    "The Spiritcaller's Storm",
+	Bonuses: core.RulesetSetBonuses(nil, spiritcallersStormBonuses),
 })

@@ -142,7 +142,8 @@ var ItemSetVestmentsOfFaith = core.NewItemSet(core.ItemSet{
 // Tier 1 shadow priest set (ItemSet 2105 and ItemSetSpell in the 1.60.1.70338 client,
 // "1.60.0 - Item - Tier 1 - Priest - Shadow" spells 1300955, 1301045, 1301087, 1301706).
 //
-// The client pieces carry no stats yet, so no real set is registered for them. We give the
+// The client pieces got stats in push 114864 and the reveals.
+// The set is registered by its ID at the end of the file. We give the
 // same bonuses to the synthetic Phase 1 shadow set below, like the enhancement set carries
 // The Spiritcaller's Rage.
 var raimentsOfConvictionBonuses = map[int32]core.ApplyEffect{
@@ -158,9 +159,11 @@ var raimentsOfConvictionBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// Increases damage done by your spells and effects by up to 21 when fighting Undead.
+	// Increases damage done by your spells and effects by up to 21 when fighting Undead, and damage
+	// and healing by up to 14 since push 114864 (core.ForeverTier1SpellPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1SpellPower)
 		undead := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeUndead
 		})
@@ -264,4 +267,20 @@ var ItemSetVestmentsOfTheVirtuous = core.NewItemSet(core.ItemSet{
 			agent.GetCharacter().AddStat(stats.Armor, 200)
 		},
 	}),
+})
+
+// The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
+// build 71346) and the reveals since carry their stats, so the sets are registered by the client's
+// set ID, Forever only, and count the real pieces once the item database has them.
+
+var ItemSetRaimentsOfConviction = core.NewItemSet(core.ItemSet{
+	ID:      2105,
+	Name:    "Raiments of Conviction",
+	Bonuses: core.RulesetSetBonuses(nil, raimentsOfConvictionBonuses),
+})
+
+var ItemSetVestmentsOfConviction = core.NewItemSet(core.ItemSet{
+	ID:      2104,
+	Name:    "Vestments of Conviction",
+	Bonuses: core.RulesetSetBonuses(nil, vestmentsOfConvictionBonuses),
 })

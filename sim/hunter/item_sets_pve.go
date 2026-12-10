@@ -294,7 +294,8 @@ var ItemSetCryptstalkerArmor = core.NewItemSet(core.ItemSet{
 
 // wildstalkerArmorBonuses are the bonuses of Wildstalker Armor, Forever's Molten Core tier set for the
 // hunter (set 2101, items 280893 to 280898, client 1.60.1.70338 ItemSetSpell, spells 1300945, 1301012,
-// 1301078 and 1301252). Its client pieces carry no stats yet, so no real set is registered for them.
+// 1301078 and 1301252). Its client pieces got stats in push 114864 and the reveals.
+// The set is registered by its ID at the end of the file.
 // The synthetic Phase 1 hunter sets below get the same bonuses.
 var wildstalkerArmorBonuses = map[int32]core.ApplyEffect{
 	// 1% attack and casting speed (auras 342 and 65).
@@ -317,9 +318,11 @@ var wildstalkerArmorBonuses = map[int32]core.ApplyEffect{
 			}
 		})
 	},
-	// 36 melee attack power against Beasts (aura 102, melee only).
+	// 36 melee attack power against Beasts (aura 102, melee only), and +24 Attack Power since push
+	// 114864 (core.ForeverTier1AttackPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1AttackPower)
 		beasts := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeBeast
 		})
@@ -366,4 +369,14 @@ var ItemSetHunterSyntheticRanged = core.NewItemSet(core.ItemSet{
 var ItemSetHunterSyntheticSurvival = core.NewItemSet(core.ItemSet{
 	Name:    "Hunter Synthetic Survival (Phase 1)",
 	Bonuses: wildstalkerArmorBonuses,
+})
+
+// The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
+// build 71346) and the reveals since carry their stats, so the sets are registered by the client's
+// set ID, Forever only, and count the real pieces once the item database has them.
+
+var ItemSetWildstalkerArmor = core.NewItemSet(core.ItemSet{
+	ID:      2101,
+	Name:    "Wildstalker Armor",
+	Bonuses: core.RulesetSetBonuses(nil, wildstalkerArmorBonuses),
 })

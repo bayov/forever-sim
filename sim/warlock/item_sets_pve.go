@@ -190,7 +190,8 @@ var ItemSetPlagueheartRaiment = core.NewItemSet(core.ItemSet{
 
 // demonheartRaimentBonuses are the set bonuses of Demonheart Raiment, Forever's warlock Tier 1 set (item
 // set 2100 in the 1.60.1.70338 client, wago.tools ItemSetSpell and SpellEffect). The client pieces carry
-// no stats yet, so no real set is registered for them. We give the same bonuses to the synthetic Phase 1
+// stats since push 114864 and the reveals.
+// The set is registered by its ID at the end of the file. We give the same bonuses to the synthetic Phase 1
 // warlock set below, the way the enhancement set carries The Spiritcaller's Rage.
 var demonheartRaimentBonuses = map[int32]core.ApplyEffect{
 	// Improves your chance to hit by 1%. Spell 1300966 has a melee hit and a spell hit aura of 1 each.
@@ -203,9 +204,11 @@ var demonheartRaimentBonuses = map[int32]core.ApplyEffect{
 	3: func(agent core.Agent) {
 		// Nothing to do
 	},
-	// Increases damage done by your spells and effects by up to 21 when fighting Demons.
+	// Increases damage done by your spells and effects by up to 21 when fighting Demons, and damage
+	// and healing by up to 14 since push 114864 (core.ForeverTier1SpellPower).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
+		c.AddStats(core.ForeverTier1SpellPower)
 		demons := core.FilterSlice(c.Env.Encounter.TargetUnits, func(unit *core.Unit) bool {
 			return unit.MobType == proto.MobType_MobTypeDemon
 		})
@@ -238,4 +241,14 @@ var demonheartRaimentBonuses = map[int32]core.ApplyEffect{
 var ItemSetWarlockSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Name:    "Warlock Synthetic (Phase 1)",
 	Bonuses: demonheartRaimentBonuses,
+})
+
+// The Tier 1 pieces in the client so far carry the set ID and armor only. Push 114864 (2026-12-09,
+// build 71346) and the reveals since carry their stats, so the sets are registered by the client's
+// set ID, Forever only, and count the real pieces once the item database has them.
+
+var ItemSetDemonheartRaiment = core.NewItemSet(core.ItemSet{
+	ID:      2100,
+	Name:    "Demonheart Raiment",
+	Bonuses: core.RulesetSetBonuses(nil, demonheartRaimentBonuses),
 })
