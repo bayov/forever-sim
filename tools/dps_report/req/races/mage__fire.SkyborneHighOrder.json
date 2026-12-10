@@ -300,7 +300,7 @@
                     "op": "OpGt",
                     "rhs": {
                       "const": {
-                        "val": "90s"
+                        "val": "60s"
                       }
                     }
                   }
