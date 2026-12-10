@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 1099.04,
   "made": "2026-12-10",
-  "sim": "4e35f88092aa",
+  "sim": "fb853b55b6ed",
   "slots": {
     "head": [
       {
@@ -22,7 +22,6 @@
         "loss": 0,
         "bis": true,
         "enchant": 1508,
-        "avail": "skipped",
         "note": "Skipped for now (user, 2026-12-06) · On AH ~296g · or Leatherworking 300 · pattern on AH ~91g"
       },
       {
@@ -54,6 +53,13 @@
         "name": "Moon Guard Warhelm",
         "dps": 1089.87,
         "loss": 9.18,
+        "conditional": [
+          {
+            "label": "vs Demons",
+            "rank": 3,
+            "loss": 4.6
+          }
+        ],
         "note": "Hyjal Summit, Anara Chillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -146,9 +152,7 @@
         "suffix": 370,
         "name": "Triumphant Skullcap of Agility",
         "dps": 1080.94,
-        "loss": 18.11,
-        "unsourced": true,
-        "note": "Forever item with no source on wowhead yet"
+        "loss": 18.11
       },
       {
         "id": 16677,
@@ -163,13 +167,6 @@
         "dps": 1079.59,
         "loss": 19.45,
         "note": "Trash · Stratholme · looted Nov 13"
-      },
-      {
-        "id": 280992,
-        "name": "Grovekeeper Antlers",
-        "dps": 1079.15,
-        "loss": 19.89,
-        "note": "Onyxia's Lair, Onyxia (Corrupted Helm token) (tier token) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 16707,
@@ -196,6 +193,12 @@
         "dps": 1070.56,
         "loss": 28.49,
         "note": "Trash, likely Alcaz Prison like its set (zone 16620, no NPC known)"
+      },
+      {
+        "id": 11729,
+        "name": "Savage Gladiator Helm",
+        "dps": 1070.02,
+        "loss": 29.03
       }
     ],
     "neck": [
@@ -220,6 +223,7 @@
         "name": "Skywarden Pendant",
         "dps": 1093.46,
         "loss": 5.58,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -368,18 +372,19 @@
         "note": "Random world drop"
       },
       {
-        "id": 12929,
-        "name": "Emberfury Talisman",
-        "dps": 1084.34,
-        "loss": 14.7,
-        "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire"
-      },
-      {
         "id": 18205,
         "name": "Eskhandar's Collar",
         "dps": 1084.34,
         "loss": 14.7,
         "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
+      },
+      {
+        "id": 11946,
+        "suffix": 211,
+        "name": "Fire Opal Necklace of Agility",
+        "dps": 1084.01,
+        "loss": 15.04,
+        "note": "Drop: Relic Coffer, Blackrock Depths"
       }
     ],
     "shoulder": [
@@ -477,6 +482,7 @@
         "name": "Spaulders of the King's Hunt",
         "dps": 1085.25,
         "loss": 13.8,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -556,17 +562,17 @@
         "note": "The Questioner (Alcaz Prison)"
       },
       {
-        "id": 280993,
-        "name": "Grovekeeper Mantle",
-        "dps": 1081.08,
-        "loss": 17.96,
-        "note": "Hyjal Summit, Kathris the Haunted (Corrupted Pauldrons token) (tier token) · revealed by 2026-12-10, stats from foreverchanges.pro"
-      },
-      {
         "id": 15051,
         "name": "Black Dragonscale Shoulders",
         "dps": 1080.13,
         "loss": 18.92
+      },
+      {
+        "id": 16679,
+        "name": "Beaststalker's Mantle",
+        "dps": 1079.56,
+        "loss": 19.49,
+        "note": "Overlord Wyrmthalak · Lower Blackrock Spire · Beaststalker's set"
       }
     ],
     "back": [
@@ -744,15 +750,14 @@
         "id": 284100,
         "name": "Horseman's Unyielding Shroud",
         "dps": 1086.77,
-        "loss": 12.28,
-        "unsourced": true,
-        "note": "Forever item with no source on wowhead yet"
+        "loss": 12.28
       },
       {
         "id": 278539,
         "name": "Astral Veil",
         "dps": 1083.92,
         "loss": 15.13,
+        "unsourced": true,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
@@ -793,6 +798,14 @@
         "name": "Wildfang Chainmail",
         "dps": 1085.76,
         "loss": 13.29,
+        "unsourced": true,
+        "conditional": [
+          {
+            "label": "vs Beasts",
+            "rank": 2,
+            "loss": 8.66
+          }
+        ],
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -816,6 +829,13 @@
         "name": "Tunic of the Restless",
         "dps": 1084.09,
         "loss": 14.96,
+        "conditional": [
+          {
+            "label": "vs Undead",
+            "rank": 2,
+            "loss": 10.2
+          }
+        ],
         "note": "Hyjal Summit, Kathris the Haunted (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -896,11 +916,11 @@
         "loss": 24.99
       },
       {
-        "id": 280994,
-        "name": "Grovekeeper Leathers",
-        "dps": 1072.89,
-        "loss": 26.16,
-        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+        "id": 10151,
+        "suffix": 371,
+        "name": "Mighty Tunic of Agility",
+        "dps": 1074.06,
+        "loss": 24.99
       },
       {
         "id": 16674,
@@ -924,17 +944,17 @@
         "note": "On AH ~43g"
       },
       {
-        "id": 281000,
-        "name": "Grovekeeper Vest",
-        "dps": 1068.41,
-        "loss": 30.64,
-        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
-      },
-      {
         "id": 15050,
         "name": "Black Dragonscale Breastplate",
         "dps": 1065.98,
         "loss": 33.06
+      },
+      {
+        "id": 16688,
+        "name": "Magister's Robes",
+        "dps": 1061.3,
+        "loss": 37.74,
+        "note": "General Drakkisath (Upper Blackrock Spire)"
       }
     ],
     "wrist": [
@@ -943,6 +963,7 @@
         "name": "Kindred Bands",
         "dps": 1099.04,
         "loss": 0,
+        "unsourced": true,
         "bis": true,
         "enchant": 1248599,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
@@ -952,6 +973,14 @@
         "name": "Bands of the Abyss",
         "dps": 1095.47,
         "loss": 3.57,
+        "conditional": [
+          {
+            "label": "vs Undead",
+            "rank": 1,
+            "loss": -1.78,
+            "bis": true
+          }
+        ],
         "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -966,6 +995,13 @@
         "name": "Sky-Shorn Bracers",
         "dps": 1093.74,
         "loss": 5.3,
+        "conditional": [
+          {
+            "label": "vs Dragonkin",
+            "rank": 2,
+            "loss": 1.92
+          }
+        ],
         "note": "Hyjal Summit, Nythus the Dreambound (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -987,6 +1023,7 @@
         "name": "Vambraces of Echoing Stone",
         "dps": 1093.11,
         "loss": 5.94,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1069,6 +1106,13 @@
         "loss": 8.57
       },
       {
+        "id": 10156,
+        "suffix": 267,
+        "name": "Mercurial Bracers of Agility",
+        "dps": 1090.48,
+        "loss": 8.57
+      },
+      {
         "id": 16710,
         "name": "Shadowcraft Bracers",
         "dps": 1090.48,
@@ -1108,13 +1152,6 @@
         "dps": 1084.26,
         "loss": 14.79,
         "note": "Trash (Blackrock Spire)"
-      },
-      {
-        "id": 16703,
-        "name": "Dreadmist Bracers",
-        "dps": 1083.49,
-        "loss": 15.55,
-        "note": "Trash (Blackrock Spire)"
       }
     ],
     "hands": [
@@ -1126,6 +1163,14 @@
         "bis": true,
         "enchant": 931,
         "note": "Hyjal Summit, Bandalar (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "dps": 1090.6,
+        "loss": 8.44,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
       },
       {
         "id": 280893,
@@ -1231,13 +1276,6 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 15672,
-        "suffix": 362,
-        "name": "Magnificent Gauntlets of Agility",
-        "dps": 1079.97,
-        "loss": 19.08
-      },
-      {
         "id": 20713,
         "name": "Desertstalkers's Gauntlets",
         "dps": 1079.85,
@@ -1302,6 +1340,7 @@
         "name": "Moonsplitter Cord",
         "dps": 1099.04,
         "loss": 0,
+        "unsourced": true,
         "bis": true,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -1359,6 +1398,7 @@
         "name": "Girdle of Soothing Winds",
         "dps": 1086.95,
         "loss": 12.1,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1380,6 +1420,7 @@
         "name": "Grovemender's Cinch",
         "dps": 1085.05,
         "loss": 13.99,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1415,6 +1456,14 @@
         "note": "Archivist Galford · Stratholme"
       },
       {
+        "id": 10269,
+        "suffix": 362,
+        "name": "Masterwork Girdle of Agility",
+        "dps": 1084.89,
+        "loss": 14.16,
+        "note": "Random world drop"
+      },
+      {
         "id": 20171,
         "name": "Defiler's Lizardhide Girdle",
         "dps": 1084.78,
@@ -1429,13 +1478,6 @@
         "loss": 14.26,
         "avail": "doubtful",
         "note": "Defilers Honored · Rutherford Twing · Arathi Basin in Forever unconfirmed"
-      },
-      {
-        "id": 22207,
-        "name": "Sash of the Grand Hunt",
-        "dps": 1084.06,
-        "loss": 14.99,
-        "note": "Emperor Dagran Thaurissan · Blackrock Depths"
       },
       {
         "id": 14614,
@@ -1485,7 +1527,6 @@
         "loss": 0,
         "bis": true,
         "enchant": 1508,
-        "avail": "skipped",
         "note": "Skipped for now (user, 2026-12-06) · Warsong Gulch Exalted"
       },
       {
@@ -1523,6 +1564,14 @@
         "dps": 1084.07,
         "loss": 14.97,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 279488,
+        "name": "Nightsaber Leggings",
+        "dps": 1083.43,
+        "loss": 15.61,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
       },
       {
         "id": 278294,
@@ -1570,6 +1619,13 @@
         "name": "Prestor's Stride",
         "dps": 1077.62,
         "loss": 21.43,
+        "conditional": [
+          {
+            "label": "vs Humanoids",
+            "rank": 7,
+            "loss": 15.14
+          }
+        ],
         "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1616,14 +1672,6 @@
         "note": "Random world drop"
       },
       {
-        "id": 10162,
-        "suffix": 370,
-        "name": "Mercurial Legguards of Agility",
-        "dps": 1074.73,
-        "loss": 24.31,
-        "note": "Random world drop"
-      },
-      {
         "id": 16709,
         "name": "Shadowcraft Pants",
         "dps": 1073.17,
@@ -1636,13 +1684,6 @@
         "loss": 26.11
       },
       {
-        "id": 280995,
-        "name": "Grovekeeper Kilt",
-        "dps": 1071.82,
-        "loss": 27.22,
-        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
-      },
-      {
         "id": 14612,
         "name": "Bloodmail Legguards",
         "dps": 1068.46,
@@ -1653,6 +1694,13 @@
         "name": "Black Dragonscale Leggings",
         "dps": 1068.41,
         "loss": 30.63
+      },
+      {
+        "id": 16687,
+        "name": "Magister's Leggings",
+        "dps": 1068.08,
+        "loss": 30.96,
+        "note": "Baron Rivendare (Stratholme)"
       }
     ],
     "feet": [
@@ -1661,6 +1709,7 @@
         "name": "Boots of Emerald Lightning",
         "dps": 1099.04,
         "loss": 0,
+        "unsourced": true,
         "bis": true,
         "enchant": 911,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
@@ -1670,6 +1719,14 @@
         "name": "Pulsewalker Boots",
         "dps": 1096.36,
         "loss": 2.69,
+        "conditional": [
+          {
+            "label": "vs Elementals",
+            "rank": 1,
+            "loss": -0.98,
+            "bis": true
+          }
+        ],
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1677,6 +1734,7 @@
         "name": "Stillwater Striders",
         "dps": 1096.36,
         "loss": 2.69,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1734,13 +1792,6 @@
         "loss": 12.17
       },
       {
-        "id": 280996,
-        "name": "Grovekeeper Sandals",
-        "dps": 1086.83,
-        "loss": 12.22,
-        "note": "Hyjal Summit, Tracker Stillwind (Corrupted Boots token) (tier token) · revealed by 2026-12-10, stats from foreverchanges.pro"
-      },
-      {
         "id": 18506,
         "name": "Mongoose Boots",
         "dps": 1086.24,
@@ -1790,10 +1841,19 @@
         "note": "Spirestone Battle Lord · Lower Blackrock Spire · looted Nov 12"
       },
       {
+        "id": 10257,
+        "suffix": 363,
+        "name": "Adventurer's Boots of Agility",
+        "dps": 1084.91,
+        "loss": 14.13,
+        "note": "Random world drop · other suffixes on AH ~5.5g"
+      },
+      {
         "id": 278274,
         "name": "Summitrider Footpads",
         "dps": 1083.83,
         "loss": 15.22,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1821,19 +1881,19 @@
         "note": "Defilers Revered · Rutherford Twing · Arathi Basin in Forever unconfirmed"
       },
       {
-        "id": 281002,
-        "name": "Grovekeeper Stompers",
-        "dps": 1081.88,
-        "loss": 17.16,
-        "note": "Hyjal Summit, Tracker Stillwind (Corrupted Boots token) (tier token) · revealed by 2026-12-10, stats from foreverchanges.pro"
-      },
-      {
         "id": 20167,
         "name": "Defiler's Lizardhide Boots",
         "dps": 1081.85,
         "loss": 17.19,
         "avail": "doubtful",
         "note": "Defilers Revered · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+      },
+      {
+        "id": 11731,
+        "name": "Savage Gladiator Greaves",
+        "dps": 1080.7,
+        "loss": 18.34,
+        "note": "Anub'shiah · Blackrock Depths"
       }
     ],
     "finger": [
@@ -1858,6 +1918,7 @@
         "name": "Loop of Lingering Echoes",
         "dps": 1098.2,
         "loss": 0.84,
+        "unsourced": true,
         "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
@@ -1908,7 +1969,6 @@
         "name": "Initiate's Signet of Ferocity",
         "dps": 1091.05,
         "loss": 7.99,
-        "unsourced": true,
         "note": "The Watchers rings: reputation from Barrow Deeps (AllTheThings lists the faction under the raid), so open in Phase 1 · was out of Phase 0 (user, 2026-12-06)"
       },
       {
@@ -2021,6 +2081,7 @@
         "name": "Nighthunt Signet",
         "dps": 1087.05,
         "loss": 11.99,
+        "unsourced": true,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
@@ -2283,23 +2344,6 @@
         "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick"
       },
       {
-        "id": 270226,
-        "name": "Golden Banana",
-        "dps": 1084.63,
-        "loss": 14.42,
-        "conditional": [
-          {
-            "label": "in forest or grassland",
-            "rank": 4,
-            "loss": 6.3
-          }
-        ],
-        "cooldown": {
-          "loss": 16.9
-        },
-        "note": "Quest: Message in a Bottle, Stranglethorn Vale"
-      },
-      {
         "id": 278304,
         "name": "Prism of Duality",
         "dps": 1084.39,
@@ -2346,6 +2390,13 @@
         "note": "Quest reward (Wowhead source quest, no quest id known) · on timesaver.gg's Forever hunter BiS"
       },
       {
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "dps": 1076.8,
+        "loss": 22.25,
+        "note": "Hyjal Summit, The Wild King (Wowhead, 2026-12-10) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
         "id": 18520,
         "name": "Barbarous Blade",
         "dps": 1072.98,
@@ -2361,6 +2412,14 @@
         "note": "Impaan the Imprisoner · Blackmaw Hold, not confirmed open"
       },
       {
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "dps": 1072.11,
+        "loss": 26.94,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · stats from Wowhead's Forever listing (2026-12-10)"
+      },
+      {
         "id": 18538,
         "name": "Treant's Bane",
         "dps": 1071.98,
@@ -2368,7 +2427,7 @@
         "conditional": [
           {
             "label": "vs Plants",
-            "rank": 4,
+            "rank": 5,
             "loss": 23.75
           }
         ]
@@ -2455,20 +2514,6 @@
         "dps": 1064.28,
         "loss": 34.77,
         "note": "Random world drop"
-      },
-      {
-        "id": 280059,
-        "name": "Tuskblade Halberd",
-        "dps": 1064.26,
-        "loss": 34.79
-      },
-      {
-        "id": 20220,
-        "name": "Ironbark Staff",
-        "dps": 1062.21,
-        "loss": 36.84,
-        "avail": "doubtful",
-        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 287046,
@@ -2585,6 +2630,7 @@
         "name": "Secare'alas, Edge of Shattering Skies",
         "dps": 1051.01,
         "loss": 48.03,
+        "unsourced": true,
         "with": 12940,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
@@ -2645,9 +2691,8 @@
         "name": "Holy War Sword of Agility",
         "dps": 1050.52,
         "loss": 48.53,
-        "unsourced": true,
         "with": 12940,
-        "note": "Random world drop · green BoE, of the Hierophant and of the Physician rolls · Forever item with no source on wowhead yet"
+        "note": "Random world drop · green BoE, of the Hierophant and of the Physician rolls"
       },
       {
         "id": 13036,
@@ -2847,10 +2892,10 @@
         "note": "Random world drop · epic BoE, ilvl 48 (below the pool's ilvl 50 floor) · Arms guide item"
       },
       {
-        "id": 18755,
-        "name": "Xorothian Firestick",
-        "dps": 1069.8,
-        "loss": 29.24
+        "id": 17753,
+        "name": "Verdant Keeper's Aim",
+        "dps": 1070.66,
+        "loss": 28.39
       },
       {
         "id": 13023,
@@ -2891,7 +2936,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true
       },
@@ -2901,7 +2946,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 1097.73,
+        "dps": 1097.85,
         "loss": 0.98,
         "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
       },
@@ -2911,7 +2956,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 1095.12,
+        "dps": 1095.24,
         "loss": 3.6
       },
       {
@@ -2920,7 +2965,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 1093.01,
+        "dps": 1093.12,
         "loss": 5.71
       },
       {
@@ -2929,7 +2974,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 1092.69,
+        "dps": 1092.81,
         "loss": 6.02
       }
     ],
@@ -2940,7 +2985,7 @@
         "spell": 1249059,
         "name": "Enchant Necklace - Agility",
         "effect": "+5 Agility",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -2951,7 +2996,7 @@
         "spell": 1249019,
         "name": "Enchant Necklace - Strength",
         "effect": "+5 Strength",
-        "dps": 1094.9,
+        "dps": 1095.01,
         "loss": 3.82,
         "note": "120 Merchant's Favor"
       }
@@ -2963,7 +3008,7 @@
         "spell": 1219587,
         "name": "Enchant Cloak - Agility",
         "effect": "+5 Agility",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -2973,7 +3018,7 @@
         "spell": 13882,
         "name": "Enchant Cloak - Lesser Agility",
         "effect": "+3 Agility",
-        "dps": 1096.66,
+        "dps": 1096.77,
         "loss": 2.06,
         "note": "Formula on AH ~0.4g"
       },
@@ -2983,7 +3028,7 @@
         "spell": 13419,
         "name": "Enchant Cloak - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1096.66,
+        "dps": 1096.77,
         "loss": 2.06
       }
     ],
@@ -2993,7 +3038,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true,
         "note": "Formula on AH ~351g"
@@ -3003,7 +3048,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 1097.04,
+        "dps": 1097.16,
         "loss": 1.67
       },
       {
@@ -3012,7 +3057,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1096.69,
+        "dps": 1096.81,
         "loss": 2.03
       },
       {
@@ -3021,7 +3066,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1096.15,
+        "dps": 1096.27,
         "loss": 2.56,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3030,7 +3075,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 1096,
+        "dps": 1096.12,
         "loss": 2.72
       },
       {
@@ -3039,7 +3084,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1095.61,
+        "dps": 1095.73,
         "loss": 3.1
       },
       {
@@ -3048,7 +3093,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1095.07,
+        "dps": 1095.19,
         "loss": 3.64
       },
       {
@@ -3056,7 +3101,7 @@
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 1095.02,
+        "dps": 1095.14,
         "loss": 3.69
       },
       {
@@ -3064,7 +3109,7 @@
         "spell": 20028,
         "name": "Enchant Chest - Major Mana",
         "effect": "+100 mana",
-        "dps": 1094.15,
+        "dps": 1094.27,
         "loss": 4.56,
         "note": "1.1% formula drop (Major Intellect +10)"
       },
@@ -3073,7 +3118,7 @@
         "spell": 13917,
         "name": "Enchant Chest - Superior Mana",
         "effect": "+65 mana",
-        "dps": 1094.13,
+        "dps": 1094.25,
         "loss": 4.59
       }
     ],
@@ -3084,7 +3129,7 @@
         "spell": 1248599,
         "name": "Enchant Bracer - Superior Agility",
         "effect": "+9 Agility",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true,
         "note": "Formula 249524 drops from Thuzadin Acolyte (Stratholme), 8.41%"
@@ -3095,7 +3140,7 @@
         "spell": 1248497,
         "name": "Enchant Bracer - Agility",
         "effect": "+5 Agility",
-        "dps": 1095.32,
+        "dps": 1095.44,
         "loss": 3.4,
         "avail": "doubtful",
         "note": "No known source"
@@ -3106,7 +3151,7 @@
         "spell": 1248661,
         "name": "Enchant Bracer - Superior Intellect",
         "effect": "+9 Intellect",
-        "dps": 1094.73,
+        "dps": 1094.85,
         "loss": 3.98,
         "note": "Merchant's Favor Honored"
       },
@@ -3116,7 +3161,7 @@
         "spell": 1248460,
         "name": "Enchant Bracer - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 1094.64,
+        "dps": 1094.76,
         "loss": 4.07,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -3126,7 +3171,7 @@
         "spell": 20008,
         "name": "Enchant Bracer - Greater Intellect",
         "effect": "+7 Intellect",
-        "dps": 1094.2,
+        "dps": 1094.31,
         "loss": 4.52,
         "note": "Formula on AH ~9g"
       },
@@ -3136,7 +3181,7 @@
         "spell": 7779,
         "name": "Enchant Bracer - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1093.97,
+        "dps": 1094.08,
         "loss": 4.75
       },
       {
@@ -3144,7 +3189,7 @@
         "spell": 13822,
         "name": "Enchant Bracer - Intellect",
         "effect": "+5 Intellect",
-        "dps": 1093.64,
+        "dps": 1093.76,
         "loss": 5.07
       },
       {
@@ -3153,7 +3198,7 @@
         "spell": 13622,
         "name": "Enchant Bracer - Lesser Intellect",
         "effect": "+3 Intellect",
-        "dps": 1093.1,
+        "dps": 1093.21,
         "loss": 5.62
       },
       {
@@ -3162,7 +3207,7 @@
         "spell": 1248458,
         "name": "Enchant Bracer - Minor Intellect",
         "effect": "+3 Intellect",
-        "dps": 1093.1,
+        "dps": 1093.21,
         "loss": 5.62,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -3172,7 +3217,7 @@
         "spell": 20010,
         "name": "Enchant Bracer - Superior Strength",
         "effect": "+9 Strength",
-        "dps": 1092.39,
+        "dps": 1092.51,
         "loss": 6.32,
         "note": "Formula on AH ~145g"
       }
@@ -3183,7 +3228,7 @@
         "spell": 13948,
         "name": "Enchant Gloves - Minor Haste",
         "effect": "+1% attack speed",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true
       },
@@ -3193,7 +3238,7 @@
         "spell": 20012,
         "name": "Enchant Gloves - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 1097.01,
+        "dps": 1097.13,
         "loss": 1.7,
         "note": "Formula on AH ~6g"
       },
@@ -3203,7 +3248,7 @@
         "spell": 13815,
         "name": "Enchant Gloves - Agility",
         "effect": "+7 Agility",
-        "dps": 1097.01,
+        "dps": 1097.13,
         "loss": 1.7
       },
       {
@@ -3212,7 +3257,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1095,
+        "dps": 1095.12,
         "loss": 3.71
       },
       {
@@ -3221,7 +3266,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1094.47,
+        "dps": 1094.58,
         "loss": 4.25,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3231,7 +3276,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1093.93,
+        "dps": 1094.05,
         "loss": 4.78
       },
       {
@@ -3240,7 +3285,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1093.4,
+        "dps": 1093.51,
         "loss": 5.32
       },
       {
@@ -3249,7 +3294,7 @@
         "spell": 1248640,
         "name": "Enchant Gloves - Superior Strength",
         "effect": "+15 Strength",
-        "dps": 1093.04,
+        "dps": 1093.16,
         "loss": 5.67,
         "note": "Merchant's Favor Honored"
       },
@@ -3259,7 +3304,7 @@
         "spell": 20013,
         "name": "Enchant Gloves - Greater Strength",
         "effect": "+7 Strength",
-        "dps": 1092.66,
+        "dps": 1092.78,
         "loss": 6.05,
         "note": "7% formula drop"
       },
@@ -3269,7 +3314,7 @@
         "spell": 13887,
         "name": "Enchant Gloves - Strength",
         "effect": "+7 Strength",
-        "dps": 1092.66,
+        "dps": 1092.78,
         "loss": 6.05
       }
     ],
@@ -3280,7 +3325,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true
       },
@@ -3290,7 +3335,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 1097.73,
+        "dps": 1097.85,
         "loss": 0.98,
         "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
       },
@@ -3300,7 +3345,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1095.31,
+        "dps": 1095.43,
         "loss": 3.4
       },
       {
@@ -3309,7 +3354,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 1095.12,
+        "dps": 1095.24,
         "loss": 3.6
       },
       {
@@ -3318,7 +3363,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1094.78,
+        "dps": 1094.89,
         "loss": 3.94,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3328,7 +3373,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1094.24,
+        "dps": 1094.36,
         "loss": 4.48
       },
       {
@@ -3337,7 +3382,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1093.7,
+        "dps": 1093.82,
         "loss": 5.01
       },
       {
@@ -3346,7 +3391,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 1093.01,
+        "dps": 1093.12,
         "loss": 5.71
       },
       {
@@ -3355,7 +3400,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 1092.69,
+        "dps": 1092.81,
         "loss": 6.02
       }
     ],
@@ -3364,7 +3409,7 @@
         "id": 911,
         "spell": 13890,
         "name": "Enchant Boots - Minor Speed",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true
       },
@@ -3373,7 +3418,7 @@
         "spell": 20023,
         "name": "Enchant Boots - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 1091.49,
+        "dps": 1091.61,
         "loss": 7.23,
         "note": "Formula on AH ~8g"
       },
@@ -3382,7 +3427,7 @@
         "spell": 13935,
         "name": "Enchant Boots - Agility",
         "effect": "+5 Agility",
-        "dps": 1090.17,
+        "dps": 1090.29,
         "loss": 8.54
       },
       {
@@ -3391,7 +3436,7 @@
         "spell": 13637,
         "name": "Enchant Boots - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 1089.49,
+        "dps": 1089.61,
         "loss": 9.22
       },
       {
@@ -3400,7 +3445,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1089.46,
+        "dps": 1089.58,
         "loss": 9.25
       },
       {
@@ -3409,7 +3454,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1088.93,
+        "dps": 1089.05,
         "loss": 9.78,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3419,7 +3464,7 @@
         "spell": 7867,
         "name": "Enchant Boots - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1088.82,
+        "dps": 1088.94,
         "loss": 9.89
       },
       {
@@ -3428,7 +3473,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1088.4,
+        "dps": 1088.52,
         "loss": 10.31
       },
       {
@@ -3437,7 +3482,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1087.87,
+        "dps": 1087.99,
         "loss": 10.84
       },
       {
@@ -3445,7 +3490,7 @@
         "spell": 20024,
         "name": "Enchant Boots - Spirit",
         "effect": "+5 Spirit",
-        "dps": 1086.85,
+        "dps": 1086.97,
         "loss": 11.86,
         "note": "Formula on AH ~0.9g"
       }
@@ -3456,7 +3501,7 @@
         "spell": 27837,
         "name": "Enchant 2H Weapon - Agility",
         "effect": "+25 Agility",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true,
         "note": "Timbermaw rep, tier unknown"
@@ -3466,7 +3511,7 @@
         "spell": 23800,
         "name": "Enchant Weapon - Agility",
         "effect": "+15 Agility",
-        "dps": 1091.31,
+        "dps": 1091.43,
         "loss": 7.4,
         "note": "Timbermaw rep, tier unknown"
       },
@@ -3475,7 +3520,7 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": 1086.77,
+        "dps": 1086.89,
         "loss": 11.94,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3486,7 +3531,7 @@
         "spell": 1248510,
         "name": "Enchant 2H Weapon - Lesser Agility",
         "effect": "+9 Agility",
-        "dps": 1086.64,
+        "dps": 1086.76,
         "loss": 12.07,
         "avail": "doubtful",
         "note": "No known source"
@@ -3496,7 +3541,7 @@
         "spell": 7218,
         "name": "Iron Counterweight",
         "effect": "+3% attack speed",
-        "dps": 1085.32,
+        "dps": 1085.44,
         "loss": 13.39,
         "note": "Iron Counterweight on AH ~0.2g"
       },
@@ -3504,7 +3549,7 @@
         "id": 803,
         "spell": 13898,
         "name": "Enchant Weapon - Fiery Weapon",
-        "dps": 1082.69,
+        "dps": 1082.81,
         "loss": 16.02,
         "note": "41% formula drop"
       },
@@ -3513,7 +3558,7 @@
         "spell": 20036,
         "name": "Enchant 2H Weapon - Major Intellect",
         "effect": "+9 Intellect",
-        "dps": 1082.63,
+        "dps": 1082.75,
         "loss": 16.08,
         "note": "Formula on AH ~69g"
       },
@@ -3521,7 +3566,7 @@
         "id": 1898,
         "spell": 20032,
         "name": "Enchant Weapon - Lifestealing",
-        "dps": 1082.07,
+        "dps": 1082.18,
         "loss": 16.65,
         "note": "Formula on AH ~149g"
       },
@@ -3531,7 +3576,7 @@
         "spell": 7793,
         "name": "Enchant 2H Weapon - Lesser Intellect",
         "effect": "+5 Intellect",
-        "dps": 1081.54,
+        "dps": 1081.66,
         "loss": 17.17,
         "note": "Formula 6349 vendor 5s, reagents 3 Greater Magic Essence"
       },
@@ -3539,7 +3584,7 @@
         "id": 1896,
         "spell": 20030,
         "name": "Enchant 2H Weapon - Superior Impact",
-        "dps": 1081.54,
+        "dps": 1081.66,
         "loss": 17.17,
         "note": "Formula on AH ~25g"
       }
@@ -3550,7 +3595,7 @@
         "spell": 12460,
         "item": 10548,
         "name": "Sniper Scope",
-        "dps": 1098.71,
+        "dps": 1098.83,
         "loss": 0,
         "bis": true,
         "note": "Engineering craft, scope needs Engineering to make"
@@ -3560,7 +3605,7 @@
         "spell": 12459,
         "item": 10546,
         "name": "Deadly Scope",
-        "dps": 1097.54,
+        "dps": 1097.66,
         "loss": 1.17,
         "note": "Engineering craft, scope needs Engineering to make"
       },
@@ -3569,7 +3614,7 @@
         "spell": 3976,
         "item": 4407,
         "name": "Accurate Scope",
-        "dps": 1096.37,
+        "dps": 1096.49,
         "loss": 2.34,
         "note": "Engineering craft, scope needs Engineering to make"
       },
@@ -3578,7 +3623,7 @@
         "spell": 3975,
         "item": 4406,
         "name": "Standard Scope",
-        "dps": 1095.79,
+        "dps": 1095.91,
         "loss": 2.92,
         "note": "Engineering craft, scope needs Engineering to make"
       }
