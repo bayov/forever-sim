@@ -17,7 +17,10 @@ starting with '!' is a finding to read:
   - an item of the phase more than --noise DPS above the slot's pick: the search stopped short there. There is no
     acquisition budget (user ruling 2026-12-06), so no item the phase has may sit above the pick, Exalted rewards and
     costly items included. An item the phase lacks today may, on a list made before it went.
-  - a request whose gearSet isn't a Phase 0 set, has a hit-trade step (_hit), or whose equipment isn't that set's.
+  - a request whose gearSet isn't a Phase 0 set, has a hit-trade step (_hit), or whose equipment isn't that set's;
+  - a list, gear set or race override wearing more items of a unique-equip category (the pool's uniqueCategory) than
+    its limit: 1, or --artisan-cap (ARTISAN_TIER_CAP, 2 by default with Rousing Seed Pod) for Artisan's Tier (708),
+    the crafted Tier 1 pieces of Phase 1 (bis_phase0.sh).
 
 A tank or healer row (bench in phase0_specs.json, 2026-11-25) is scored in its report's score, not DPS. Its request
 (the row's reqFile) must wear its gear set, like a DPS request.
@@ -39,6 +42,22 @@ import tarfile
 
 ALLIANCE = {'Human', 'Dwarf', 'Gnome', 'NightElf', 'SkyborneHighOrder'}
 HORDE = {'Orc', 'Troll', 'Tauren', 'Undead', 'SkyborneWindshaper'}
+ARTISANS_TIER = 708  # the client's ItemLimitCategory for Phase 1's crafted Tier 1 pieces
+
+
+def over_unique(ids, categories, artisan_cap):
+    """The unique-equip categories ids wear more items of than their limit, as [(category, count, limit)]."""
+    counts = {}
+    for i in ids:
+        c = categories.get(i)
+        if c:
+            counts[c] = counts.get(c, 0) + 1
+    out = []
+    for c, n in sorted(counts.items()):
+        limit = artisan_cap if c == ARTISANS_TIER else 1
+        if n > limit:
+            out.append((c, n, limit))
+    return out
 
 
 def faction_of(race):
@@ -106,12 +125,15 @@ def main():
                     '(17 points on the 3454 warrior), --noise * 1.5%% on a healer (about 2 points at 130)')
     ap.add_argument('--phase', type=int, default=int(os.environ.get('PHASE', 0)),
                     help="the phase the lists are for, as bis_phase0.sh's PHASE (default 0): its lists, sets and request gearSets are level60_phase<N>")
+    ap.add_argument('--artisan-cap', type=int, default=int(os.environ.get('ARTISAN_TIER_CAP') or 2),
+                    help="how many Artisan's Tier items a set may wear, as bis_phase0.sh's ARTISAN_TIER_CAP (default 2)")
     a = ap.parse_args()
     specs = load('tools/rotopt/phase0_specs.json')['specs']
     content = load('tools/rotopt/phase0_content.json')
     pool = load('tools/rotopt/item_pool.json')
     pool_rows = {r['id']: r for r in pool['items']}
     excluded = {r['id']: r for r in pool['excluded']}
+    categories = {r['id']: r['uniqueCategory'] for r in pool['items'] if r.get('uniqueCategory')}
 
     cur = {'character': False}  # the spec being checked
 
@@ -159,6 +181,10 @@ def main():
         if faction and t.get('faction') and t['faction'] != faction:
             flag(f"{where}: enchant {e.get('name')} is {t['faction']} only, the build is {faction}")
 
+    def unique_ok(where, ids):
+        for c, n, limit in over_unique(ids, categories, a.artisan_cap):
+            flag(f'{where}: {n} items of unique-equip category {c}, the limit is {limit}')
+
     tables = heal_tables(HEAL_PACK) if os.path.exists(HEAL_PACK) else {}
     sets = {}  # gear set name -> its items
     pre = f'level60_phase{a.phase}'  # a later phase's files (bis_phase0.sh PHASE): level60_phase<N> for level60_phase0
@@ -196,6 +222,8 @@ def main():
         items = load(gp)['items']
         have = sorted(it['id'] for it in items if it and it.get('id'))
         want = sorted(i for v in picks.values() for i in v)
+        unique_ok(f'{spec} list', want)
+        unique_ok(f'{spec} gear set {gp}', have)
         if have != want:
             flag(f'{spec}: gear set {gp} differs from the list picks: only in set {sorted(set(have) - set(want))}, only in list {sorted(set(want) - set(have))}')
         set_ench = {it.get('enchant') for it in items if it and it.get('enchant')}
@@ -238,6 +266,7 @@ def main():
         for it in ov['equipment'].get('items') or []:
             if it and it.get('id'):
                 item_ok(f'{bid} as {race}', it['id'], fac)
+        unique_ok(f'{bid} as {race}', [it['id'] for it in ov['equipment'].get('items') or [] if it and it.get('id')])
     print(f'{bad} finding(s)')
 
 
