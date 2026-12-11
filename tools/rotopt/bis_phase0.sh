@@ -102,6 +102,15 @@
 # line, and its effect value with it, only when its use is worth more than 1 DPS more against the
 # mobs. AOE_TARGETS=0 leaves it out.
 #
+# USE_BOSS_DUR adds a "vs boss" conditional rank (user, 2026-12-11, -use-boss-dur in bis_aoe.go).
+# A use counts on USE_DUR for short pulls and swaps, but on a boss we wear the item from the pull
+# and the fight is long. So with USE_BOSS_DUR=240 each use is also valued on a 240s fight against
+# the one boss, while the DUR part stays as it is. An item gets the line, and its effect value with
+# it, only when its use is worth more than 1 DPS more on that fight. A long cooldown use can be
+# worth less there (Manual Crowd Pummeler's 30s haste is a third of 90s but a quarter of 240s), so
+# it gets no line. It is 0 (off) by default, so the other lists don't change, and tanks and healers
+# never get it.
+#
 # The talents are the ones the user plays (2026-11-14), not the report's: TALENTS sets them, and
 # the default is 053303102-055030110051012251-02. Next to the report's build it takes Improved
 # Ghost Wolf 2 for Spirit Weapons and one Maelstrom Weapon point (4). Since 2026-12-06 it is the Level 60 row's Spirit Weapons string. The user's string had
@@ -274,9 +283,12 @@ if [ -n "$bench" ]; then
 	dur="${DUR:-0}"
 	use_dur="${USE_DUR:-0}"
 	AOE_TARGETS="${AOE_TARGETS:-0}"
+	USE_BOSS_DUR=0
 fi
 # How many mobs the uses are also valued against, for the "vs 4 mobs" lines (see above).
 aoe_targets="${AOE_TARGETS:-4}"
+# The boss fight the uses are also valued on, for the "vs boss" lines (see above), 0 for none.
+use_boss_dur="${USE_BOSS_DUR:-0}"
 # The weapon flags of a spec (see above).
 weapon_flags() {
 	weapons="$(field "$1" weapons)"
@@ -703,7 +715,7 @@ go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/en
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
 	$rank_extra -gear-effects-iters 10000 \
-	-use-dur "$use_dur" -use-iters 20000 -use-aoe-targets "$aoe_targets" $outputs $rank_only $shortlist "$@"
+	-use-dur "$use_dur" -use-iters 20000 -use-aoe-targets "$aoe_targets" -use-boss-dur "$use_boss_dur" $outputs $rank_only $shortlist "$@"
 if [ -n "$SHORTLIST_CHECK" ]; then
 	exit 0
 fi

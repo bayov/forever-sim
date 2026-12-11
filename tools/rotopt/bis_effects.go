@@ -29,7 +29,8 @@ import (
 // add while the use is on cooldown: the same without the use value. So BayovCore can swap the
 // item's dps for it then. An item with a condition (core.RegisterItemConditions) gets its dps
 // with the condition met too. With -use-aoe-targets, an item whose use gains on several mobs gets
-// its dps with the use valued against them, "vs 4 mobs" (bis_aoe.go).
+// its dps with the use valued against them, "vs 4 mobs", and with -use-boss-dur one whose use
+// gains on a longer boss fight gets its dps with the use valued there, "vs boss" (bis_aoe.go).
 //
 // The items are every one of the gear pool (the search's own filters) that has an item effect
 // in the sim, and the set's picks. The list's other items come from the same pool.
@@ -114,8 +115,9 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 		normal     result
 		off        result
 		cond       []result // normal and all off for each condition, in pairs
-		// aoe is its score with the use runs against several mobs, for an item with a use.
-		aoe  *result
+		// uses[i] is its score with the use runs under useConditions()[i], for an item with a
+		// use.
+		uses []*result
 		pick bool
 	}
 	isPick := func(id int32) int {
@@ -238,19 +240,22 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 		len(candidates), len(tiers), s.durations[0], len(pending), iterations, len(s.useRuns), *useDur)
 	score()
 
-	// The use values against several mobs (bis_aoe.go), of the items with a use. We only know
-	// which items have one now that they ran. The part at -durs stays on the boss, so all we
-	// read from these runs is the use value.
-	aoe, aoeOn := aoeCondition()
-	if aoeOn {
-		s.useTargets = aoe.useTargets
+	// The use values against several mobs and on a boss (bis_aoe.go), of the items with a use.
+	// We only know which items have one now that they ran. The part at -durs stays as it was, so
+	// all we read from these runs is the use value.
+	useConds := useConditions()
+	for i, use := range useConds {
+		s.meet(use, encounter)
 		for _, c := range candidates {
 			if core.ItemHasUse(c.id) {
-				run(c.gear, nil, nil, encounter, func(r result) { c.aoe = &r })
+				if c.uses == nil {
+					c.uses = make([]*result, len(useConds))
+				}
+				run(c.gear, nil, nil, encounter, func(r result) { c.uses[i] = &r })
 			}
 		}
-		s.useTargets = 0
-		fmt.Printf("effects: the uses %s, %d use runs\n", aoe.label(), len(s.useRuns))
+		s.meet(bisCondition{}, encounter)
+		fmt.Printf("effects: the uses %s, %d use runs\n", use.label(), len(s.useRuns))
 		score()
 	}
 
@@ -276,11 +281,11 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 			item.Conditional = append(item.Conditional, effectsConditional{Label: condition.Label, DPS: round1(v)})
 			line += fmt.Sprintf("  %s %+.1f ± %.1f", condition.Label, v, gainNoise(off, on))
 		}
-		if c.aoe != nil {
-			v := c.aoe.uses[c.id]
-			line += fmt.Sprintf("  %s use %+.1f ± %.1f", aoe.label(), v, c.aoe.useErrs[c.id])
-			if aoeGains(use, v) {
-				item.Conditional = append(item.Conditional, effectsConditional{Label: aoe.label(), DPS: round1(equip + v)})
+		for i, r := range c.uses {
+			v := r.uses[c.id]
+			line += fmt.Sprintf("  %s use %+.1f ± %.1f", useConds[i].label(), v, r.useErrs[c.id])
+			if useGains(use, v) {
+				item.Conditional = append(item.Conditional, effectsConditional{Label: useConds[i].label(), DPS: round1(equip + v)})
 			}
 		}
 		fmt.Println(line)

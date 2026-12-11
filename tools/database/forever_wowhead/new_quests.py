@@ -17,13 +17,26 @@
 # didn't draw it), we take its spawns from its own page too. A quest an item
 # starts has no position: the item drops somewhere, and that isn't a giver on the map.
 #
+# Wowhead's Forever quest list (the pages bayovui's build/wikiclass.py reads too) names
+# quests whose own page we couldn't read. A quest it lists gets its name, levels and side
+# from there, with no starters and `fromList` set, rather than going to `missing`.
+#
 #   uv run tools/database/forever_wowhead/new_quests.py quest_ids.txt
-#   uv run tools/database/forever_wowhead/new_quests.py     # refresh the quests in the file
+#   uv run tools/database/forever_wowhead/new_quests.py --list  # add what the list has new
+#   uv run tools/database/forever_wowhead/new_quests.py --list quest_ids.txt  # and these
+#   uv run tools/database/forever_wowhead/new_quests.py         # refresh the quests in the file
 #
 # The ID file has one quest ID per line. Without one we refresh the quests the current
 # output already lists, found or missing. It's one page a quest and one a giver the map
 # misses, so about 1,500 quests take five hours or more at wowhead.py's pace. Every page is
 # cached, so a run that stops picks up where it left off.
+#
+# `--list` is the quick one for a new phase. It asks only for the quests on the list that
+# the output has no page for: the ones Wowhead hasn't compared with Season of Discovery yet
+# (no envChange, like phase 1's The Eyes of the Spire), and the ones it found missing
+# before. It keeps the rest of the output as it is. With an ID file it asks about those
+# quests too (Unsullied Owl Statuette, 97267, which Wowhead marks new like Season of
+# Discovery's own).
 import datetime, html as htmllib, json, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +51,35 @@ MAX_SPOTS = 20
 SIDES = {1: 'alliance', 2: 'horde'}
 # The mapper's object types, the way wowhead numbers them.
 TYPES = {1: 'npc', 2: 'object', 3: 'item'}
+# Wowhead's Forever quest list pages, by the levels a quest needs. A page lists at most
+# 1000, so the bands are narrow enough that none is cut short. bayovui's
+# build/wikiclass.py has the same bands, so we share its cached pages.
+LIST_BANDS = ((0, 3), (4, 7), (8, 15), (16, 23), (24, 30), (31, 38), (39, 45), (46, 53), (54, 57), (58, 60))
+# Quest IDs under this are Classic's, never new in Forever (bayovui's newquests.py).
+CLASSIC_BELOW = 10000
+
+
+def read_list(wh):
+    """Every quest on Wowhead's Forever quest list: {quest ID: row}."""
+    out = {}
+    for lo, hi in LIST_BANDS:
+        page = wh.page(f'forever/quests/min-req-level:{lo}/max-req-level:{hi}')
+        out.update((r['id'], r) for r in listview(page or '', 'quests') if isinstance(r.get('id'), int))
+    return out
+
+
+def from_list(row):
+    """A quest's entry from its row on the list, which names no starters."""
+    return {'name': row.get('name'), 'level': row.get('level'), 'reqLevel': row.get('reqlevel'),
+            'side': SIDES.get(row.get('side'), 'both'), 'start': [], 'fromList': True}
+
+
+def list_ids(listed, old):
+    """The quests on the list that `--list` asks about (the header says which)."""
+    found = {int(i) for i, q in old['quests'].items() if not q.get('fromList')}
+    missing = set(old.get('missing', []))
+    return sorted(i for i, r in listed.items() if i >= CLASSIC_BELOW and i not in found
+                  and (i in missing or not r.get('envChange')))
 
 
 def infobox(page):
@@ -118,23 +160,36 @@ def spread(spots):
 
 
 def main():
-    if len(sys.argv) > 1:
-        with open(sys.argv[1]) as f:
+    args = [a for a in sys.argv[1:] if a != '--list']
+    wh = Wowhead()
+    listed = read_list(wh)
+    quests, missing = {}, []
+    ids = []
+    if args:
+        with open(args[0]) as f:
             ids = sorted({int(l) for l in f.read().split() if l.strip().isdigit()})
-    else:
+    if '--list' in sys.argv:
+        with open(OUT) as f:
+            old = json.load(f)
+        ids = sorted(set(list_ids(listed, old)) | set(ids))
+        quests = {k: q for k, q in old['quests'].items() if int(k) not in ids}
+        missing = sorted(set(old.get('missing', [])) - set(ids))
+        print(f'{len(ids)} quests to ask about', file=sys.stderr)
+    elif not args:
         with open(OUT) as f:
             old = json.load(f)
         ids = sorted({int(i) for i in old['quests']} | set(old.get('missing', [])))
 
-    wh = Wowhead()
-    quests, missing = {}, []
     # Each giver's own page's spawns and react, so a giver of many quests is opened once.
     giver_page = {}
     for n, qid in enumerate(ids, 1):
         page = wh.page(f'forever/quest={qid}')
         m = page and re.search(r'g_quests\[%d\], ' % qid, page)
         if not m:
-            missing.append(qid)
+            if qid in listed:
+                quests[str(qid)] = from_list(listed[qid])
+            else:
+                missing.append(qid)
             continue
         info = _js_value(page, m.end())
         box = infobox(page)
@@ -182,7 +237,7 @@ def main():
     out = {'meta': meta('www.wowhead.com/forever', 'tools/database/forever_wowhead/new_quests.py', dataEnv=16),
            'source': 'wowhead forever',
            'scraped': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-           'missing': missing}
+           'missing': sorted(missing)}
     # One quest per line, so a rescrape diffs quest by quest.
     with open(OUT, 'w') as f:
         head = json.dumps(out, sort_keys=True)[:-1]
@@ -194,12 +249,16 @@ def main():
     givers_ = [q for q in quests.values() if any(s['type'] != 'item' for s in q['start'])]
     placed = [q for q in quests.values() if any(s.get('spots') for s in q['start'])]
     items = [q for q in quests.values() if q['start'] and all(s['type'] == 'item' for s in q['start'])]
-    nogiver = [k for k, q in quests.items() if not q['start']]
+    nogiver = [k for k, q in quests.items() if not q['start'] and not q.get('fromList')]
+    only_list = [k for k, q in quests.items() if q.get('fromList')]
     unplaced = [k for k, q in quests.items() if any(s['type'] != 'item' for s in q['start'])
                 and not any(s.get('spots') for s in q['start'])]
     print(f'{len(quests)} quests found, {len(givers_)} with an NPC or object giver, {len(placed)} with positions, '
           f'{len(items)} item-started, {len(missing)} missing ({wh.fetched} pages fetched, {wh.cached} from the cache)',
           file=sys.stderr)
+    if only_list:
+        print(f'{len(only_list)} only from Wowhead\'s list, with no starters: {" ".join(only_list[:40])}',
+              file=sys.stderr)
     if nogiver:
         print(f'{len(nogiver)} with no starter: {" ".join(nogiver[:40])}', file=sys.stderr)
     if unplaced:

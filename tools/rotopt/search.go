@@ -77,6 +77,9 @@ type searcher struct {
 	// useTargets, when it isn't 0, is how many mobs the use runs fight, for the "vs 4 mobs"
 	// conditional (bis_aoe.go). The runs at the fight lengths keep the encounter's own targets.
 	useTargets int
+	// useRunDur, when it isn't 0, is the length of the use runs' fight in place of -use-dur, for
+	// the "vs boss" conditional (bis_aoe.go).
+	useRunDur float64
 
 	cache map[string]result
 	evals int

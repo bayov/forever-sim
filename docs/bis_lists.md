@@ -305,6 +305,24 @@ the same damage among them, so it gains nothing. Eye of the Beast then goes ahea
 4 mobs, and Smokey's Lighter goes from 22nd to rank 4. The pass adds about a minute to the ranking
 of the trinkets and to the effects pass.
 
+## Uses on a boss
+
+A use counts on the `-use-dur` fight (90s), for the short pulls and the 30s equip cooldown a
+swapped in usable item gets. On a boss we wear the item from the pull, and the fight is as long as
+the list's (240s, user, 2026-12-11). So with `-use-boss-dur 240` (`tools/rotopt/bis_aoe.go`) an
+item with a use gets one more conditional rank, `vs boss`, with the rank rule of the other
+conditionals.
+
+Only the use counts on the boss fight. Its use value is measured on a 240s fight against the same
+one boss, and the rest of the score stays at `-durs`. A use on a short cooldown gets pressed more
+often there, and a mana use has more fight to help. A long cooldown use can be worth less: Manual
+Crowd Pummeler's 30s haste on a 3 min cooldown is a third of a 90s fight but only 60s of a 240s one
+(+81.1 at 90s and +59.3 at 240s on a test set). So, as for the mobs, an item gets the line only
+when its use is worth more than 1 DPS more on the boss fight. Both values come from the same
+placement (in place of the same pick), for this line and the mobs' one, since a burst trinket's use
+is worth less next to another burst trinket it shares a cooldown with. The effects file gets the
+same line in its `conditional`, and the list records the length as `use_boss_dur`.
+
 ## Effect values
 
 BayovCore scores an item by stat weights, so it can't score an item's effects (a proc, a use, a
@@ -319,7 +337,8 @@ score.
 - `cooldown`, for an item with a use, is what its effects add while the use is on cooldown: `dps`
   without the use value. It is 0 for an item whose only effect is its use.
 - `conditional` is `dps` with each of the item's conditions met. For `vs 4 mobs` (see Uses against
-  several mobs) that is the part at `dur` as in `dps`, plus the use value against the 4 mobs.
+  several mobs) that is the part at `dur` as in `dps`, plus the use value against the 4 mobs, and
+  for `vs boss` (see Uses on a boss) the use value on the boss fight.
 
 `sets` holds what each set bonus without plain stats adds (2026-12-05), by the client's set ID
 and then the bonus's piece count: `"1679": {"4": 6.2}` on the Elemental list is Forever's Five
@@ -462,7 +481,8 @@ can be filled in.
 - `name` is the list's label and `spec` the spec's name in mksettings (`enh`, `ele`, ...).
   `class`, `race`, `faction`, `level`, `talents` and `durations` are the fight it was simmed
   on, and `dps` is the set's DPS there. `use_dur`, when there is one, is the fight length the
-  uses count on (see How uses count), and `dps` is then the set's score.
+  uses count on (see How uses count), and `dps` is then the set's score. `use_boss_dur`, when
+  there is one, is the fight length of the `vs boss` lines (see Uses on a boss).
 - `made` is the date and `sim` the forever-sim commit it ran on, with a `+` when the working
   copy had changes on top.
 - `slots` has `head`, `neck`, `shoulder`, `back`, `chest`, `wrist`, `hands`, `waist`, `legs`,
@@ -481,7 +501,8 @@ can be filled in.
   `{"label":"vs Orcs or Ogres","rank":2,"loss":-0.42,"bis":true}`. `label` is what the player
   reads, `rank` is its place on the list, `loss` is what it loses against the set with the
   condition met, and `bis` says it would be the pick then. See Conditional ranks. `vs 4 mobs` is the same
-  for an item whose use gains on several mobs, see Uses against several mobs.
+  for an item whose use gains on several mobs, see Uses against several mobs, and `vs boss` for
+  one whose use gains on a long boss fight, see Uses on a boss.
 - `cooldown` (only with `-gear-rank-cooldowns`, and only on an item with a use) says where the
   item would go on this list without its use value, as while its use is on cooldown:
   `{"rank":9,"loss":13.7}`, with the same rule as `conditional` (`bis` when it would still be
@@ -548,6 +569,10 @@ effect values.
 `AOE_TARGETS` is how many mobs the uses are also valued against (4 by default, 0 leaves it out),
 for the `vs 4 mobs` lines (see Uses against several mobs). The user's dungeon pulls are often
 several mobs, and 4 is a typical pack.
+
+`USE_BOSS_DUR` is the boss fight the uses are also valued on, for the `vs boss` lines (see Uses on
+a boss). It is 0 (off) by default, so lists ranked without it don't change, and tanks and healers
+never get it. The user ruled 240 for the Enhancement Phase 1 list (2026-12-11).
 
 `RANK_ONLY=1 tools/rotopt/bis_phase0.sh` skips the gear search (`-gear-rank-only`) and ranks the
 list's own picks again, enchants included. It is for a rerun after

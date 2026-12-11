@@ -229,12 +229,16 @@ report what the client says, so they rank with it when they show client data. Th
   `new_quests.py` takes the quests new in Forever that QuestieDB doesn't know (bayovui's list):
   each one's level, side and starters, with every starter's spawns (zone as an area ID, x and y
   in 0-100) and, for an NPC, how it reacts to each faction (null when Wowhead doesn't say).
+  A quest whose own page says nothing takes its name, levels and side from Wowhead's Forever
+  quest list (`fromList`, no starters). `--list` asks only for what that list has new: the
+  quests Wowhead hasn't compared with Season of Discovery (a new phase's) and the ones missing
+  before, plus an ID file's quests when given one, and keeps the rest.
 - **URLs:** `https://www.wowhead.com/forever/items/slot:<s>/min-req-level:<lo>/max-req-level:<hi>`,
   `/forever/quests/...`, `/forever/items/recipes/<prof>`, `/forever/spells/professions/<prof>` (`secondary-skills/` for cooking and first aid), `/forever/item=<id>`, `/forever/npc=<id>`, `/forever/spells/abilities/<class>`.
 - **Fetchers:** `uv run tools/database/forever_wowhead/scrape.py [max required level]` and
   `uv run tools/database/forever_wowhead/recipes.py` and
   `uv run tools/database/forever_wowhead/class_spells.py` (nine pages) and
-  `uv run tools/database/forever_wowhead/new_quests.py [file of quest IDs]` and
+  `uv run tools/database/forever_wowhead/new_quests.py [--list] [file of quest IDs]` and
   `uv run tools/database/forever_wowhead/fishing.py` (each zone's fishing catches) and
   `uv run tools/database/forever_wowhead/mailboxes.py` (where each mailbox stands), through
   `tools/database/forever_wowhead/wowhead.py`, which earns the bot check's token in headless

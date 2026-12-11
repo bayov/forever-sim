@@ -22,37 +22,66 @@ import (
 // the chili's fire hits all 4 mobs.
 //
 // Most uses gain little or nothing on 4 mobs. A line for them would only repeat the normal rank,
-// so an item gets the line only when its use is worth more than aoeMinGain more against the 4
+// so an item gets the line only when its use is worth more than useMinGain more against the 4
 // mobs than against the boss.
+//
+// Uses on a boss. The user's fights are DUR long (240s since 2026-12-11), but a use counts for
+// what it adds on the -use-dur fight (90s), for the short pulls and the 30s equip cooldown a
+// swapped in usable item gets. On a boss we have the item on from the pull and the fight is long,
+// so with -use-boss-dur 240 an item with a use gets the conditional rank "vs boss" too. Its use
+// counts on a fight of that length, against the same one boss, and the rest of the score stays at
+// -durs. A long cooldown use can be worth less on the longer fight (one press in 90s, but only two
+// in 240s), so the item gets the line only when its use is worth more than useMinGain more there,
+// as for the mobs.
 
-// aoeMinGain is how much more a use must be worth against the mobs than against the boss before
-// its item gets the "vs N mobs" line. Use values are about 0.1 to 0.3 DPS apart from one run to
-// the next at -use-iters (2026-11-20), so a gain over 1 DPS is real.
-const aoeMinGain = 1.0
+// useMinGain is how much more a use must be worth under a use condition ("vs N mobs", "vs boss")
+// than on its normal fight before its item gets the line. Use values are about 0.1 to 0.3 DPS
+// apart from one run to the next at -use-iters (2026-11-20), so a gain over 1 DPS is real.
+const useMinGain = 1.0
 
 // bisCondition is a condition the BiS list ranks an item under: one of the sim's item conditions
-// (vs Undead, in snow), or its use against several mobs.
+// (vs Undead, in snow), its use against several mobs, or its use on a boss.
 type bisCondition struct {
 	item core.ItemCondition
-	// useTargets is how many mobs the use runs fight, for the "vs N mobs" condition. 0 for an
-	// item condition.
+	// useTargets is how many mobs the use runs fight, for the "vs N mobs" condition. 0 for the
+	// others.
 	useTargets int
+	// useDur is the length of the use runs' fight, for the "vs boss" condition. 0 for the
+	// others, whose use runs are at -use-dur.
+	useDur float64
 }
 
 func (c bisCondition) label() string {
 	if c.useTargets > 0 {
 		return fmt.Sprintf("vs %d mobs", c.useTargets)
 	}
+	if c.useDur > 0 {
+		return "vs boss"
+	}
 	return c.item.Label
 }
 
-// aoeCondition is the "vs N mobs" condition of -use-aoe-targets, and whether it is on.
-func aoeCondition() (bisCondition, bool) {
-	return bisCondition{useTargets: *useAoeTargets}, *useAoeTargets > 0
+// onUse says the condition changes only how the use is valued ("vs N mobs", "vs boss"), so only
+// an item with a use is ranked under it, and only gets the line when its use gains (useGains).
+func (c bisCondition) onUse() bool {
+	return c.useTargets > 0 || c.useDur > 0
+}
+
+// useConditions is the use conditions that are on: "vs N mobs" with -use-aoe-targets, and "vs
+// boss" with -use-boss-dur.
+func useConditions() []bisCondition {
+	var out []bisCondition
+	if *useAoeTargets > 0 {
+		out = append(out, bisCondition{useTargets: *useAoeTargets})
+	}
+	if *useBossDur > 0 {
+		out = append(out, bisCondition{useDur: *useBossDur})
+	}
+	return out
 }
 
 // itemBisConditions is the conditions the item is ranked under, but not the ones the fight
-// already meets: its item conditions, and the "vs N mobs" one when it has a use. The item must
+// already meets: its item conditions, and the use conditions when it has a use. The item must
 // have been in a sim run before, so core.ItemHasUse knows it.
 func itemBisConditions(id int32, encounter *proto.Encounter) []bisCondition {
 	var out []bisCondition
@@ -61,8 +90,8 @@ func itemBisConditions(id int32, encounter *proto.Encounter) []bisCondition {
 			out = append(out, bisCondition{item: c})
 		}
 	}
-	if aoe, ok := aoeCondition(); ok && core.ItemHasUse(id) {
-		out = append(out, aoe)
+	if core.ItemHasUse(id) {
+		out = append(out, useConditions()...)
 	}
 	return out
 }
@@ -75,10 +104,11 @@ func (s *searcher) meet(c bisCondition, encounter *proto.Encounter) {
 		s.setup.request.Encounter = c.item.Apply(encounter)
 	}
 	s.useTargets = c.useTargets
+	s.useRunDur = c.useDur
 }
 
-// aoeGains says whether a use worth single against the boss gains enough against the mobs,
-// where it is worth aoe, to get its "vs N mobs" line.
-func aoeGains(single, aoe float64) bool {
-	return aoe-single > aoeMinGain
+// useGains says whether a use worth normal on its normal fight gains enough under a use
+// condition, where it is worth met, to get the condition's line.
+func useGains(normal, met float64) bool {
+	return met-normal > useMinGain
 }
