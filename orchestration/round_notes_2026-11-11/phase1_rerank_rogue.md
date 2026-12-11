@@ -126,3 +126,40 @@ Mutilate 1014.25. Rogue goldens unchanged by it.
 - Goldens regenerated (`go test --tags=with_db ./sim/rogue/...`): only the three "Phase5-AllItems-GrimstitchArmor"
   keys moved (Mutilate 575.44 to 690.61, Combat Daggers 469.997 to 583.529, Sinister Strike 550.47 to 687.17).
 - `bis_phase0.sh`: the picks jq parenthesized, the same fix as master 11f00f6e4 (master's copy kept).
+
+## Crafted tier rerun (2026-12-11)
+
+Branch `claude/phase1-crafted-rogue-1211`, on master 0ea564d (after 70b76222 and the DB rebuild 9253c474, so the
+crafted Grimstitch pieces 273928 to 273931 carry set 2099). `item_pool.json` already had 278487 and 278460.
+`PHASE=1 RANK_ONLY=1 SPEC=<spec> tools/rotopt/bis_phase0.sh` per spec. No list changed a pick: `GEAR_ONLY=1` from each
+new list wrote a gear set byte-identical to the committed one. So the lists, gear sets, requests, metas, race rows,
+faction copies and goldens are untouched. The new rank files only moved the list dps by noise and were not kept.
+
+| build | old list dps | new list dps |
+|---|---|---|
+| Combat Swords | 1084.66 | 1085.07 |
+| Seal Fate Swords | 1120.12 | 1120.12 |
+| Assassination (Mutilate) | 1019.15 | 1020.35 |
+| Combat Daggers | 1019.04 | 1019.24 |
+| Seal Fate Daggers | 1066.82 | 1066.82 |
+| Subtlety | 1092.19 | 1092.19 |
+
+Subtlety and Seal Fate Daggers hit the 2 hour background limit in their effects pass, after the ranked list was
+written, so their effects and shortlist files were not rewritten (the picks and list dps above are from the written list).
+
+Set trap for the crafted pieces. The crafted Grimstitch Pants, Gloves, Spaulders and Boots are item level 60 copies of the
+raid pieces (item level 65, one to three less of each stat, same set). On each request (10000 iterations, seed 1) every
+swap of one or two raid pieces for crafted ones loses only that stat gap, so the 4P and 5P still count:
+
+| build | 1 crafted | 2 crafted |
+|---|---|---|
+| Combat Swords | -1.7 to -2.3 | -3.5 to -4.4 |
+| Seal Fate Swords | -1.7 to -2.5 | -3.4 to -4.4 |
+| Assassination | -1.4 to -2.5 | -3.4 to -3.9 |
+| Combat Daggers | -2.0 to -2.6 | -3.7 to -4.5 |
+| Seal Fate Daggers | -1.3 to -2.1 | -3.1 to -4.6 |
+| Subtlety | -2.2 to -2.8 | -3.9 to -4.7 |
+
+Assassination's 6th piece as crafted Boots (for Stillwater Striders): -3.4. Nothing kept.
+
+Flags: Worldspine Maul, Vaelorian's Clutches, Wild God's Favor and Band of the Better Half are in no rogue list.
