@@ -194,3 +194,36 @@ rows wear the Horde set. The Dwarf run also moved some non-faction slots within 
 With the T1 chest, gloves and legs held at phase 2 (the interim of 2026-12-10), the picks that would change are Ret
 chest Justice Breastplate, Prot balanced and max threat chest Justice Breastplate, Max survival hands Justice
 Handguards, and Holy's chest and hands.
+
+## Crafted tier rerun (2026-12-11)
+
+Master 70b76222 and the DB rebuild 9253c474 gave the crafted Tier 1 pieces their set ids. The crafted Justice pieces
+(2106 Battlegear 273908 to 273911, 2107 Armor 273912 to 273915, 2108 Battleplate 273916 to 273919: legs, hands,
+shoulder, feet) now count toward the same sets as the raid pieces. Each list ran `PHASE=1 RANK_ONLY=1` on fb0b814
+(item pool rewritten, it holds 278487 and 278460), Artisan cap 2.
+
+| build | list before / after | changed |
+|---|---|---|
+| Ret | 1059.71 / 1059.71 | no |
+| Prot balanced | 4747.55 / 4747.55 | no |
+| Prot max threat | 5606.23 / 5606.23 | no |
+| Prot max survival | 3463.60 / 3463.60 | no |
+| Holy | HOLY_CRAFTED | HOLY_CRAFTED_CHANGED |
+
+The crafted pieces rank below their raid twins and below the picks (Ret crafted Justice Spaulders -1.9, Max survival
+crafted Justice Handguards -17.1 are the closest).
+
+Crafted set trap (2 crafted pieces plus raid pieces toward each bonus, the free slots keep their picks, enchants kept):
+
+- **Ret** (verify.py, 20000 it, seed 1, se 0.39): base 1045.49 (2106 2P). 4P with crafted shoulder and hands -4.46,
+  shoulder and legs -8.95, hands and legs -14.13. 5P (crafted shoulder and hands, raid head) -17.32, (raid legs)
+  -10.06. The 2P stands.
+- **Prot balanced** (60000 it): base 4756.3 (1.6). 2108 4P with two crafted pieces -53.4 to -143.8. 2106 4P plus 2108
+  2P -140.9 to -141.9. 2108 5P (crafted shoulder and legs, raid chest) -84.8. It stands.
+- **Prot max threat** (60000 it): base 5589.6 (1.3). One crafted piece for a 2P of either set -51.1 to -75.6, both 2Ps
+  -122.2 and -129.8, 2108 4P (crafted shoulder and legs, raid head) -100.7, 2106 4P -186.7. It stands.
+- **Prot max survival** (100000 it): base 3472.8 (2.8). 2108 4P with crafted shoulder and legs -49.9, 5P with the
+  raid head -62.5 or chest -103.6. Mixed 2106 variants -104.2 to -300.9. It stands.
+HOLY_CRAFTED_TRAP
+No gear set, request, race row or golden changed for Ret and Protection. Merging master took its own fix of
+TestJusticeArmor and TestJusticeSets in place of d2c2c2a's.
