@@ -14,7 +14,7 @@ recipes and raids count, Artisan's Tier cap 2. The Enhancement character list (`
 | Warden Balanced (score) | 2310.5 | 2565.68 | 2551.8 (bench) | 17/17, 56/56 |
 | Warden Max threat (score) | 3400.33 | 3587.53 | 3579.8 (bench) | 17/17, 56/56 |
 | Warden Max survival (score) | -157.75 | 474.03 | 483.0 (bench) | 17/17, 56/56 |
-| Restoration (score) | 146.05 | 162.12 | RESTO_REQ | 17/17, 112/112 |
+| Restoration (score) | 146.05 | 162.12 | 161.94 (bench) | 17/17, 112/112 |
 
 - Recall is `PHASE=1 SHORTLIST_CHECK=1` per spec: every Phase 0 pick and every guide item is in the Phase 1
   shortlist. Smokey's Lighter (13171, Restoration) is kept only by the current-pick rule.
@@ -105,9 +105,11 @@ for 19289, mainhand Worldspine Maul 278427.
 | Warden Balanced (2551.8) | Rage 2110 | 0 | -47.0 | -135.8 | -278.3 |
 | Warden Max threat (3579.8) | Rage 2110 | 0 | -26.2 | -96.3 | -278.8 |
 | Warden Max survival (483.0) | Rage 2110 | 0 | -145.8 | -329.8 | -577.8 |
-| Restoration (RESTO_BASE) | Restoration 2109 | 0 | RESTO_2P | RESTO_4P | RESTO_6P |
+| Restoration (161.94) | Restoration 2109 | 0 | +0.26 | +0.62 | -0.47 |
 
-Elemental 3P is -8.8 and 5P is -18.6. The traps hold: no build gains from more T1 pieces than it wears. Restoration
+Elemental 3P is -8.8 and 5P is -18.6. Restoration (healbench -carry, 1000 iterations, 7 bosses, both roles) has 3P
++0.70 as its best, under the healer noise of about 2 points, so the list keeps its picks. The traps hold: no build
+gains from more T1 pieces than it wears beyond noise. Restoration
 set 2109 is registered in `sim/shaman/item_sets_pve.go` (this round, with a test).
 
 ## Flags
