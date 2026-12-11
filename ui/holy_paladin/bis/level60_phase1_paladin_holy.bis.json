@@ -1140,7 +1140,7 @@
         "id": 280931,
         "name": "Justice Gloves",
         "bis": true,
-        "enchant": 17
+        "enchant": 1306532
       },
       {
         "id": 20717,
@@ -1696,7 +1696,7 @@
         "dps": 145.37,
         "loss": 0,
         "bis": true,
-        "enchant": 1254966,
+        "enchant": 1306532,
         "note": "Drop: Captain Kromcrush, Dire Maul"
       },
       {
@@ -2226,6 +2226,12 @@
     ],
     "mainhand": [
       {
+        "id": 278551,
+        "name": "Matron's Call",
+        "bis": true,
+        "enchant": 2568
+      },
+      {
         "id": 15240,
         "suffix": 990635,
         "name": "Demon's Claw of the Physician",
@@ -2270,8 +2276,6 @@
         "dps": 145.37,
         "loss": 0,
         "with": 14982,
-        "bis": true,
-        "enchant": 2568,
         "note": "World drop (of the Sorcerer), no NPC in our data · revealed in game Oct 21"
       },
       {
@@ -2651,20 +2655,16 @@
     ],
     "ranged": [
       {
+        "id": 279248,
+        "name": "Libram of Infusion",
+        "bis": true
+      },
+      {
         "id": 272436,
         "name": "Libram of Economy",
         "dps": 145.37,
         "loss": 0,
-        "bis": true,
         "note": "Vendor Pix Xizzix · Stranglethorn Vale · price not in data"
-      },
-      {
-        "id": 279248,
-        "name": "Libram of Infusion",
-        "dps": 144.96,
-        "loss": 0.41,
-        "avail": "doubtful",
-        "note": "Enchanting 300 · formula has no known source in Forever data, like Steadfast Libram"
       }
     ]
   },
