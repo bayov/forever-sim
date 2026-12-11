@@ -3,22 +3,25 @@
 
     python3 tools/sources/hidden.py [<build>]
 
-It writes assets/database/hidden_items.json. Run it after dbcache.py and
-gen_db (the update-sources skill's last step), and stale.py reads it.
+It writes assets/database/hidden_items.json. Run it after revealed.py and
+gen_db (the daily routine runs it right after revealed.py), and stale.py and
+bayovui's reveals.py, bis.py and seen_items.py read it. The build is
+forever_revealed.json's unless one is given.
 
 Blizzard took the stats of thousands of Forever items out of the client's
 files, so players find them in game rather than from dataminers. The client
 still ships an Item row for every one (its class, subclass and slot), but no
 ItemSparse row (its name, item level and stats). When the server first sends
-an item to a player, it's revealed: the row arrives as a hotfix, and our
-client keeps it in its cache (tools/sources/dbcache.py). So an item is hidden
-when the client build has an Item row for it, no shipped ItemSparse row, and
-no row in our client's cache. At 70450 that gives 7,841 hidden items, where
-https://foreverchanges.pro/hidden-items counted 7,843 (12,618 less the 4,775
-revealed), so the two agree. An item BayovCore saw revealed in game
-(assets/db_inputs/forever_revealed_in_game.json, which bayovui writes) isn't
-hidden either, even before our cache snapshot has its row. That file is
-optional, and a missing one lists nothing.
+an item to a player, it's revealed: the row arrives as a hotfix. revealed.py
+gathers every row any source has seen (Raidbots' pool of players' caches,
+our client's cache, wago.tools' hotfix log, BayovCore's sweeps) into
+assets/db_inputs/forever_revealed.json. So an item is hidden when the client
+build has an Item row for it, no shipped ItemSparse row, and no entry in that
+file. At 71346 that gives 6,826 hidden items, 5,243 of them Season of
+Discovery's (IDs 200000 to 249999), which Forever may never have. An item
+BayovCore saw revealed in game (assets/db_inputs/forever_revealed_in_game.json,
+which bayovui writes) isn't hidden either, even before revealed.py has its
+row. That file is optional, and a missing one lists nothing.
 
 We list hidden weapons and armor that matter to the sim:
 
@@ -36,7 +39,7 @@ We list hidden weapons and armor that matter to the sim:
 - Forever's own hidden items the sim doesn't have at all.
 - Hidden Classic items another source names, like an AtlasLoot drop.
 
-and, apart from those, revealed gear the sim doesn't have yet (our client has
+and, apart from those, revealed gear the sim doesn't have yet (revealed.py has
 its row, but no source with stats has caught up): `revealed`.
 
 Each item says which sources know it (`sources`): AtlasLoot (a drop), the
@@ -45,17 +48,15 @@ counts at the top are what stale.py compares, so a run that finds fewer
 hidden items means something was revealed.
 
 `reveals` is a separate list, for BayovCore's Reveals page: every weapon and
-armor piece Forever hid and has revealed, one line each, the newest last. The
-game can't tell an addon when an item was revealed, so the order has to come
-from here. We'd like to order them by the hotfix push their row came in, but
-a reveal doesn't come in a real push (see dbcache.py), so at 70450 not one
-reveal has its own. Only 6 have a push at all, because the server sent their
-rows again later (Aegis of Stormwind in push 112864), and that says when it
-sent them again, not when they were revealed. So the order is the push when
-there is one, then the date BayovCore saw the reveal (or else first saw the
-item while playing) for the rest, and the ones with neither go first, by ID. Until
-BayovCore has dates for them, that's most of the list. Shirts, tabards, bags,
-ammo and items without a slot are left out.
+armor piece Forever hid and has revealed, one line each, the newest last
+(5,672 at 71346, every gear piece in forever_revealed.json). The game can't
+tell an addon when an item was revealed, so the order has to come from here.
+A hotfix push doesn't say it either (a reveal doesn't come in a real push, see
+dbcache.py). So the order is the day BayovCore saw the reveal (or else first
+saw the item while playing), or else the first day revealed.py's sources saw
+it (wago.tools' log time), and the ones with no day go first, by ID. About
+2,300 have no day. Shirts, tabards, bags, ammo and items without a slot are
+left out.
 """
 import argparse
 import collections
@@ -106,16 +107,39 @@ def in_game():
     return {int(k): v for k, v in load(path)['items'].items()}
 
 
+def revealed_items():
+    """{item: entry} of every revealed item revealed.py knows, and the file's meta.
+
+    Each entry has the name, item level, quality, slot and required level its
+    row knows, and the first day a source saw it revealed. ItemSparse leaves
+    out zeros, so a whole row without RequiredLevel has none. A partial row
+    (Raidbots' gear list) knows only some columns, so a missing one is unknown
+    there.
+    """
+    data = load('forever_revealed.json')
+    out = {}
+    for k, v in data['items'].items():
+        row, partial = v.get('row', {}), v.get('partial', False)
+
+        def number(column):
+            if column in row:
+                return int(row[column])
+            return None if partial else 0
+        out[int(k)] = {'name': row.get('Display_lang'), 'ilvl': number('ItemLevel') or None,
+                       'quality': number('OverallQualityID'), 'inventoryType': number('InventoryType'),
+                       'requiredLevel': number('RequiredLevel'), 'first': v.get('first')}
+    return out, data['meta']
+
+
 def reveals(item, shipped, revealed, seen, sim):
     """Every weapon and armor piece Forever hid and has revealed, the newest last.
 
-    The item level and quality are from the client's cache, or from the sim for an
-    item the cache hasn't caught up with (138 of them on 2026-11-23). Blizzard's own
-    test gear is left out.
+    The item level and quality are from revealed.py's row, or from the sim for
+    an item whose partial row lacks them. Blizzard's own test gear is left out.
 
-    The order is the push, then the date BayovCore saw it, and the ones with
-    neither go first, by ID, since we can't tell when they came (the module
-    docstring says why so few have a push).
+    The order is the day BayovCore saw the reveal (or first saw the item),
+    else the first day another source saw it revealed, and the ones with no
+    day go first, by ID (the module docstring says why).
     """
     out = []
     for i in sorted(set(revealed) | set(seen)):
@@ -125,36 +149,27 @@ def reveals(item, shipped, revealed, seen, sim):
         r, g = revealed.get(i, {}), seen.get(i, {})
         if not (r.get('name') or g) or TEST_NAME.search(r.get('name') or g.get('name') or ''):
             continue
-        # dbcache.py and gen_db both leave out zeros, and quality 0 is a poor item.
-        known = r if r.get('name') else sim.get(i)
-        quality = known.get('quality', 0) if known else None
+        known = sim.get(i, {})
+        quality = r.get('quality')
+        if quality is None:
+            quality = known.get('quality', 0) if known else None
         slot = r.get('inventoryType') or int(row['InventoryType'])
         if not slot or slot in NOT_REVEALS:
             continue
         entry = collections.OrderedDict([
             ('id', i), ('name', r.get('name') or g.get('name')), ('slot', SLOTS.get(slot, slot)),
-            ('inventoryType', slot), ('ilvl', r.get('ilvl') or sim.get(i, {}).get('ilvl')), ('quality', quality)])
-        if r.get('name'):
-            # dbcache.py leaves out zeros, so a row with data and no required level has none.
-            entry['requiredLevel'] = r.get('requiredLevel', 0)
-        entry['push'] = r.get('push')
-        entry['date'] = g.get('revealed') or g.get('seen')
+            ('inventoryType', slot), ('ilvl', r.get('ilvl') or known.get('ilvl')), ('quality', quality)])
+        if r.get('requiredLevel') is not None:
+            entry['requiredLevel'] = r['requiredLevel']
+        entry['date'] = g.get('revealed') or g.get('seen') or r.get('first')
         out.append(entry)
-
-    def order(e):
-        if e['push'] is not None:
-            return (1, e['push'], '', e['id'])
-        if e['date']:
-            return (2, 0, e['date'], e['id'])
-        return (0, 0, '', e['id'])
-    return sorted(out, key=order)
+    return sorted(out, key=lambda e: (1, e['date'], e['id']) if e['date'] else (0, '', e['id']))
 
 
 def read(build):
     item = wago.by_id('Item', build)
     shipped = wago.by_id('ItemSparse', build)
-    cache = load('forever_client_cache.json')
-    revealed = {int(k): v for k, v in cache['items'].items() if v['state'] == 'valid'}
+    revealed, revealed_meta = revealed_items()
     seen = in_game()
     sim = {x['id']: x for x in load('db.json', DATABASE)['items']}
     sim.update({x['id']: x for x in load('leftover_db.json', DATABASE)['items'] if x['id'] not in sim})
@@ -195,7 +210,8 @@ def read(build):
         entry['sources'] = sources
         out[i] = entry
     for i, r in sorted(revealed.items()):
-        if r.get('classID') in (2, 4) and i not in sim and r.get('quality', 0) >= 2:
+        row = item.get(str(i))
+        if row and row['ClassID'] in (WEAPON, ARMOR) and i not in sim and (r.get('quality') or 0) >= 2:
             out[i] = {'state': 'revealed', 'slot': SLOTS.get(r.get('inventoryType'), r.get('inventoryType')),
                       'name': r.get('name'), 'ilvl': r.get('ilvl'), 'quality': r.get('quality'), 'sources': []}
 
@@ -212,21 +228,21 @@ def read(build):
         ('revealedNotInSim', sum(1 for e in out.values() if e['state'] == 'revealed')),
         ('revealedGear', len(shown)),
     ])
-    return counts, out, shown, cache['meta'], bool(seen)
+    return counts, out, shown, revealed_meta, bool(seen)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('build', nargs='?', help='the client build (default: the client cache\'s)')
+    ap.add_argument('build', nargs='?', help='the client build (default: forever_revealed.json\'s)')
     a = ap.parse_args()
-    build = wago.version(a.build or load('forever_client_cache.json')['meta']['build'])
-    counts, items, shown, cache_meta, seen = read(build)
+    build = wago.version(a.build or load('forever_revealed.json')['meta']['build'])
+    counts, items, shown, revealed_meta, seen = read(build)
     previous = None
     if os.path.exists(OUT):
         with open(OUT, encoding='utf-8') as f:
             previous = json.load(f)
-    m = meta.meta('client beta %s Item and ItemSparse tables, and our client cache of %s%s' % (
-        build, cache_meta.get('fetched'), ', and the reveals BayovCore saw in game' if seen else ''),
+    m = meta.meta('client %s Item and ItemSparse tables, and forever_revealed.json of %s%s' % (
+        build, revealed_meta.get('fetched'), ', and the reveals BayovCore saw in game' if seen else ''),
         'tools/sources/hidden.py', build=build)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('{\n' + meta.line(m) + '"counts": %s,\n"items": {\n' % json.dumps(counts))
