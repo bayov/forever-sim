@@ -344,6 +344,9 @@ func (s *searcher) rankBis(path string, pool [][]gearOption, best []*proto.ItemS
 	if *useAoeTargets > 0 && !s.useScores {
 		return fmt.Errorf("-use-aoe-targets needs -use-dur")
 	}
+	if *useBossDur > 0 && !s.useScores {
+		return fmt.Errorf("-use-boss-dur needs -use-dur")
+	}
 	for pass := 1; ; pass++ {
 		enchants, base, slots, sources, challengers, err := s.rankBisPass(pool, best, names, unsourced, knobs)
 		if err != nil {
@@ -933,6 +936,15 @@ func useDurOf(s *searcher) any {
 	return *useDur
 }
 
+// useBossDurOf is the list's use_boss_dur, the fight length its "vs boss" lines value the uses on
+// (-use-boss-dur), or nil when the list has no such lines.
+func useBossDurOf(s *searcher) any {
+	if !s.useScores || *useBossDur <= 0 || !*gearRankConditions {
+		return nil
+	}
+	return *useBossDur
+}
+
 // enchantBase is the set's DPS the enchant lists are ranked against: the enchant ranking's own
 // measure, at its iterations, as a pick's dps and loss give it, or the set's when no enchant
 // list was ranked.
@@ -976,6 +988,7 @@ func (s *searcher) writeBis(path string, base result, slots []bisSlot, enchants 
 		{"talents", talents},
 		{"durations", s.durations},
 		{"use_dur", useDurOf(s)},
+		{"use_boss_dur", useBossDurOf(s)},
 		{"dps", listDPS(base, from)},
 		{"made", time.Now().Format("2006-01-02")},
 		{"sim", *gearRankSim},
