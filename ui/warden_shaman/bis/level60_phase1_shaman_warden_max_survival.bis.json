@@ -15,8 +15,8 @@
     5
   ],
   "dps": 474.03,
-  "made": "2026-12-10",
-  "sim": "3ac9e42015af",
+  "made": "2026-12-11",
+  "sim": "8d77acebf861",
   "slots": {
     "head": [
       {
@@ -523,7 +523,7 @@
       {
         "id": 18320,
         "name": "Demondash Spaulders",
-        "dps": 397.53,
+        "dps": 397.52,
         "loss": 76.51,
         "avail": "doubtful",
         "note": "Revealed in game Nov 9 · source unknown"
@@ -710,7 +710,7 @@
       {
         "id": 279270,
         "name": "Cloak of Earth and Sky",
-        "dps": 372.37,
+        "dps": 372.36,
         "loss": 101.67,
         "avail": "doubtful",
         "note": "Tailoring 300, pattern has no known source · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279319 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
@@ -1283,7 +1283,7 @@
       {
         "id": 13963,
         "name": "Voone's Vice Grips",
-        "dps": 385.28,
+        "dps": 385.27,
         "loss": 88.76
       },
       {
@@ -1567,7 +1567,7 @@
       {
         "id": 280954,
         "name": "Spiritcaller Leggings",
-        "dps": 393.75,
+        "dps": 393.74,
         "loss": 80.29,
         "unsourced": true,
         "note": "Hyjal Summit tier set (item level 65, set 2110) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
@@ -1662,7 +1662,7 @@
       {
         "id": 22676,
         "name": "Outrider's Mail Leggings",
-        "dps": 316.07,
+        "dps": 316.06,
         "loss": 157.97,
         "note": "Skipped for now (user, 2026-12-06) · Warsong Gulch Exalted"
       },
@@ -2110,18 +2110,11 @@
         "note": "Darkmoon Faire deck · Forever card drops unconfirmed"
       },
       {
-        "id": 11810,
-        "name": "Force of Will",
-        "dps": 431.84,
-        "loss": 42.19,
-        "note": "Drop: General Angerforge, Blackrock Depths"
-      },
-      {
-        "id": 270226,
-        "name": "Golden Banana",
-        "dps": 393.57,
-        "loss": 80.46,
-        "note": "Quest: Message in a Bottle, Stranglethorn Vale"
+        "id": 22321,
+        "name": "Heart of Wyrmthalak",
+        "dps": 380.23,
+        "loss": 93.8,
+        "note": "Drop: Overlord Wyrmthalak, Lower Blackrock Spire"
       },
       {
         "id": 14557,
@@ -2177,19 +2170,27 @@
         "note": "Quest reward, Stranglethorn Vale · quest not identified"
       },
       {
-        "id": 13968,
-        "name": "Eye of the Beast",
-        "dps": 364.19,
-        "loss": 109.84,
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
-      },
-      {
         "id": 276743,
         "name": "Fingerbreaker Stamp",
         "dps": 355.62,
         "loss": 118.41,
         "avail": "doubtful",
         "note": "Drop: The Questioner · zone unknown"
+      },
+      {
+        "id": 280074,
+        "name": "Scalding Flamehoof",
+        "dps": 345.07,
+        "loss": 128.96,
+        "avail": "doubtful",
+        "note": "Drop: Varrox Bleakhoof, Blackmaw Hold · not in guides yet"
+      },
+      {
+        "id": 272061,
+        "name": "Darkspear Voodoo Seal",
+        "dps": 340.57,
+        "loss": 133.46,
+        "note": "Creeg Bothunk, Barrens · Darkspear Raiders rep"
       },
       {
         "id": 20072,
@@ -2230,11 +2231,11 @@
         "note": "Defilers Friendly · Rutherford Twing · Arathi Basin in Forever unconfirmed"
       },
       {
-        "id": 278304,
-        "name": "Prism of Duality",
-        "dps": 286.98,
-        "loss": 187.05,
-        "note": "Hyjal Summit, Priestess of the Eclipse (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "id": 18370,
+        "name": "Vigilance Charm",
+        "dps": 271.93,
+        "loss": 202.1,
+        "note": "Drop: Immol'thar, Dire Maul"
       }
     ],
     "mainhand": [
@@ -2676,7 +2677,7 @@
         "item": 11642,
         "name": "Lesser Arcanum of Constitution",
         "effect": "+150 health",
-        "dps": 466.87,
+        "dps": 480.09,
         "loss": -6.06
       },
       {
@@ -2685,7 +2686,7 @@
         "item": 11646,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Stamina",
-        "dps": 466.87,
+        "dps": 480.09,
         "loss": -6.06
       },
       {
@@ -2694,7 +2695,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 462.16,
+        "dps": 475.39,
         "loss": -1.36
       },
       {
@@ -2703,7 +2704,7 @@
         "item": 11643,
         "name": "Lesser Arcanum of Tenacity",
         "effect": "+125 armor",
-        "dps": 461.74,
+        "dps": 474.97,
         "loss": -0.94
       },
       {
@@ -2712,7 +2713,7 @@
         "item": 11644,
         "name": "Lesser Arcanum of Resilience",
         "effect": "+20 FireResistance",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true
       },
@@ -2722,7 +2723,7 @@
         "item": 18331,
         "name": "Arcanum of Protection",
         "effect": "+1 Dodge",
-        "dps": 455.51,
+        "dps": 468.73,
         "loss": 5.3,
         "note": "Libram + Pristine Black Diamond ~75g on AH"
       },
@@ -2732,7 +2733,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 429.74,
+        "dps": 442.96,
         "loss": 31.07,
         "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
       },
@@ -2742,7 +2743,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 424.07,
+        "dps": 437.29,
         "loss": 36.74,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
       },
@@ -2752,7 +2753,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 423.97,
+        "dps": 437.2,
         "loss": 36.83
       },
       {
@@ -2761,7 +2762,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 423.8,
+        "dps": 437.03,
         "loss": 37
       }
     ],
@@ -2772,7 +2773,7 @@
         "spell": 1249059,
         "name": "Enchant Necklace - Agility",
         "effect": "+5 Agility",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -2783,7 +2784,7 @@
         "spell": 1249057,
         "name": "Enchant Necklace - Spell Power",
         "effect": "+6 spell power",
-        "dps": 449.66,
+        "dps": 462.89,
         "loss": 11.14,
         "note": "120 Merchant's Favor"
       },
@@ -2793,7 +2794,7 @@
         "spell": 1249019,
         "name": "Enchant Necklace - Strength",
         "effect": "+5 Strength",
-        "dps": 448.83,
+        "dps": 462.05,
         "loss": 11.98,
         "note": "120 Merchant's Favor"
       },
@@ -2803,7 +2804,7 @@
         "spell": 1249058,
         "name": "Enchant Necklace - Healing Power",
         "effect": "+11 healing, +4 spell damage",
-        "dps": 448.56,
+        "dps": 461.78,
         "loss": 12.25,
         "note": "120 Merchant's Favor"
       }
@@ -2815,7 +2816,7 @@
         "spell": 1219587,
         "name": "Enchant Cloak - Agility",
         "effect": "+5 Agility",
-        "dps": 464.26,
+        "dps": 477.48,
         "loss": -3.45,
         "note": "Merchant's Favor Honored"
       },
@@ -2824,7 +2825,7 @@
         "spell": 20015,
         "name": "Enchant Cloak - Superior Defense",
         "effect": "+70 armor",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "note": "Formula 16224 vendor 2g"
@@ -2834,7 +2835,7 @@
         "spell": 13746,
         "name": "Enchant Cloak - Greater Defense",
         "effect": "+50 armor",
-        "dps": 454.12,
+        "dps": 467.35,
         "loss": 6.68
       },
       {
@@ -2842,7 +2843,7 @@
         "spell": 13657,
         "name": "Enchant Cloak - Fire Resistance",
         "effect": "+7 FireResistance",
-        "dps": 452.25,
+        "dps": 465.47,
         "loss": 8.56
       },
       {
@@ -2850,7 +2851,7 @@
         "spell": 13882,
         "name": "Enchant Cloak - Lesser Agility",
         "effect": "+3 Agility",
-        "dps": 449.76,
+        "dps": 462.99,
         "loss": 11.04,
         "note": "Formula on AH ~0.4g"
       },
@@ -2860,7 +2861,7 @@
         "spell": 13419,
         "name": "Enchant Cloak - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 449.76,
+        "dps": 462.99,
         "loss": 11.04
       },
       {
@@ -2868,7 +2869,7 @@
         "spell": 20014,
         "name": "Enchant Cloak - Greater Resistance",
         "effect": "+5 ArcaneResistance, +5 FireResistance, +5 FrostResistance, +5 NatureResistance, +5 ShadowResistance",
-        "dps": 448.1,
+        "dps": 461.32,
         "loss": 12.71,
         "note": "Needs Heart of Fire, Core of Earth, Globe of Water, Breath of Wind, Ichor of Undeath and 2 Lesser Eternal Essence"
       },
@@ -2877,7 +2878,7 @@
         "spell": 7861,
         "name": "Enchant Cloak - Lesser Fire Resistance",
         "effect": "+5 FireResistance",
-        "dps": 447.87,
+        "dps": 461.1,
         "loss": 12.93
       },
       {
@@ -2885,7 +2886,7 @@
         "spell": 13635,
         "name": "Enchant Cloak - Defense",
         "effect": "+30 armor",
-        "dps": 447.21,
+        "dps": 460.44,
         "loss": 13.59
       },
       {
@@ -2893,7 +2894,7 @@
         "spell": 13421,
         "name": "Enchant Cloak - Lesser Protection",
         "effect": "+20 armor",
-        "dps": 443.97,
+        "dps": 457.19,
         "loss": 16.84
       }
     ],
@@ -2904,7 +2905,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "avail": "doubtful",
@@ -2915,7 +2916,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 427.4,
+        "dps": 440.63,
         "loss": 33.4,
         "note": "Formula on AH ~351g"
       },
@@ -2925,7 +2926,7 @@
         "spell": 13858,
         "name": "Enchant Chest - Superior Stamina",
         "effect": "+8 Stamina",
-        "dps": 421.58,
+        "dps": 434.8,
         "loss": 39.23
       },
       {
@@ -2935,7 +2936,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 415.82,
+        "dps": 429.04,
         "loss": 44.99,
         "note": "Leatherworking craft"
       },
@@ -2944,7 +2945,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 415.45,
+        "dps": 428.67,
         "loss": 45.36
       },
       {
@@ -2954,7 +2955,7 @@
         "item": 8173,
         "name": "Thick Armor Kit",
         "effect": "+4 Stamina, +32 armor",
-        "dps": 408.23,
+        "dps": 421.45,
         "loss": 52.58,
         "note": "Leatherworking craft"
       },
@@ -2963,7 +2964,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 406.24,
+        "dps": 419.47,
         "loss": 54.56
       },
       {
@@ -2971,7 +2972,7 @@
         "spell": 20026,
         "name": "Enchant Chest - Major Health",
         "effect": "+100 health",
-        "dps": 405.45,
+        "dps": 418.68,
         "loss": 55.35,
         "note": "Forever +10 Stamina"
       },
@@ -2982,7 +2983,7 @@
         "item": 4265,
         "name": "Heavy Armor Kit",
         "effect": "+3 Stamina, +24 armor",
-        "dps": 400.62,
+        "dps": 413.85,
         "loss": 60.18,
         "note": "Leatherworking craft"
       },
@@ -2991,7 +2992,7 @@
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 392.35,
+        "dps": 405.58,
         "loss": 68.45
       }
     ],
@@ -3002,7 +3003,7 @@
         "spell": 1248665,
         "name": "Enchant Bracer - Superior Deflection",
         "effect": "+9 Defense",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3012,7 +3013,7 @@
         "spell": 13931,
         "name": "Enchant Bracer - Deflection",
         "effect": "+7 Defense",
-        "dps": 446.06,
+        "dps": 459.28,
         "loss": 14.75,
         "note": "Formula 11223 vendor 58s"
       },
@@ -3022,7 +3023,7 @@
         "spell": 1248599,
         "name": "Enchant Bracer - Superior Agility",
         "effect": "+9 Agility",
-        "dps": 444.8,
+        "dps": 458.02,
         "loss": 16.01,
         "note": "Formula 249524 drops from Thuzadin Acolyte (Stratholme), 8.41%"
       },
@@ -3031,7 +3032,7 @@
         "spell": 13646,
         "name": "Enchant Bracer - Lesser Deflection",
         "effect": "+5 Defense",
-        "dps": 431.28,
+        "dps": 444.5,
         "loss": 29.53,
         "note": "Enchanting craft, skill 170"
       },
@@ -3040,7 +3041,7 @@
         "spell": 20011,
         "name": "Enchant Bracer - Superior Stamina",
         "effect": "+9 Stamina",
-        "dps": 420.6,
+        "dps": 433.82,
         "loss": 40.21,
         "note": "Formula drop, rare"
       },
@@ -3049,7 +3050,7 @@
         "spell": 13945,
         "name": "Enchant Bracer - Greater Stamina",
         "effect": "+7 Stamina",
-        "dps": 411.45,
+        "dps": 424.68,
         "loss": 49.35,
         "note": "Formula drop, rare"
       },
@@ -3059,7 +3060,7 @@
         "spell": 1248497,
         "name": "Enchant Bracer - Agility",
         "effect": "+5 Agility",
-        "dps": 410.26,
+        "dps": 423.48,
         "loss": 50.55,
         "avail": "doubtful",
         "note": "No known source"
@@ -3070,7 +3071,7 @@
         "spell": 1248460,
         "name": "Enchant Bracer - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 405.87,
+        "dps": 419.09,
         "loss": 54.94,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -3080,7 +3081,7 @@
         "spell": 13648,
         "name": "Enchant Bracer - Stamina",
         "effect": "+5 Stamina",
-        "dps": 397.95,
+        "dps": 411.17,
         "loss": 62.86
       },
       {
@@ -3089,7 +3090,7 @@
         "spell": 7779,
         "name": "Enchant Bracer - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 391.96,
+        "dps": 405.19,
         "loss": 68.84
       }
     ],
@@ -3100,7 +3101,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "avail": "doubtful",
@@ -3113,7 +3114,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 415.82,
+        "dps": 429.04,
         "loss": 44.99,
         "note": "Leatherworking craft"
       },
@@ -3123,7 +3124,7 @@
         "spell": 20012,
         "name": "Enchant Gloves - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 410.42,
+        "dps": 423.64,
         "loss": 50.39,
         "note": "Formula on AH ~6g"
       },
@@ -3133,7 +3134,7 @@
         "spell": 13815,
         "name": "Enchant Gloves - Agility",
         "effect": "+7 Agility",
-        "dps": 410.42,
+        "dps": 423.64,
         "loss": 50.39
       },
       {
@@ -3143,7 +3144,7 @@
         "item": 8173,
         "name": "Thick Armor Kit",
         "effect": "+4 Stamina, +32 armor",
-        "dps": 408.23,
+        "dps": 421.45,
         "loss": 52.58,
         "note": "Leatherworking craft"
       },
@@ -3154,7 +3155,7 @@
         "item": 4265,
         "name": "Heavy Armor Kit",
         "effect": "+3 Stamina, +24 armor",
-        "dps": 400.62,
+        "dps": 413.85,
         "loss": 60.18,
         "note": "Leatherworking craft"
       },
@@ -3165,7 +3166,7 @@
         "item": 2313,
         "name": "Medium Armor Kit",
         "effect": "+2 Stamina, +16 armor",
-        "dps": 392.22,
+        "dps": 405.44,
         "loss": 68.59,
         "note": "Leatherworking craft"
       },
@@ -3175,7 +3176,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 391.89,
+        "dps": 405.12,
         "loss": 68.91,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3185,7 +3186,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 390.1,
+        "dps": 403.32,
         "loss": 70.71
       },
       {
@@ -3194,7 +3195,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 388.1,
+        "dps": 401.32,
         "loss": 72.71
       }
     ],
@@ -3205,7 +3206,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 483.52,
+        "dps": 496.75,
         "loss": -22.72,
         "avail": "doubtful",
         "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
@@ -3216,7 +3217,7 @@
         "item": 18331,
         "name": "Arcanum of Protection",
         "effect": "+1 Dodge",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "note": "Libram + Pristine Black Diamond ~75g on AH"
@@ -3227,7 +3228,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 444.68,
+        "dps": 457.9,
         "loss": 16.13
       },
       {
@@ -3236,7 +3237,7 @@
         "item": 11644,
         "name": "Lesser Arcanum of Resilience",
         "effect": "+20 FireResistance",
-        "dps": 428.95,
+        "dps": 442.18,
         "loss": 31.85
       },
       {
@@ -3245,7 +3246,7 @@
         "item": 11642,
         "name": "Lesser Arcanum of Constitution",
         "effect": "+150 health",
-        "dps": 427.23,
+        "dps": 440.46,
         "loss": 33.57
       },
       {
@@ -3254,7 +3255,7 @@
         "item": 11646,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Stamina",
-        "dps": 427.23,
+        "dps": 440.46,
         "loss": 33.57
       },
       {
@@ -3263,7 +3264,7 @@
         "item": 11643,
         "name": "Lesser Arcanum of Tenacity",
         "effect": "+125 armor",
-        "dps": 424.64,
+        "dps": 437.86,
         "loss": 36.17
       },
       {
@@ -3273,7 +3274,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 423.2,
+        "dps": 436.42,
         "loss": 37.61,
         "note": "Leatherworking craft"
       },
@@ -3284,7 +3285,7 @@
         "item": 8173,
         "name": "Thick Armor Kit",
         "effect": "+4 Stamina, +32 armor",
-        "dps": 415.73,
+        "dps": 428.95,
         "loss": 45.08,
         "note": "Leatherworking craft"
       },
@@ -3295,7 +3296,7 @@
         "item": 4265,
         "name": "Heavy Armor Kit",
         "effect": "+3 Stamina, +24 armor",
-        "dps": 408.5,
+        "dps": 421.72,
         "loss": 52.31,
         "note": "Leatherworking craft"
       }
@@ -3307,7 +3308,7 @@
         "spell": 1306532,
         "name": "Wild Leather Armor Kit",
         "effect": "+10 Stamina, +4 Defense",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "avail": "doubtful",
@@ -3318,7 +3319,7 @@
         "spell": 20020,
         "name": "Enchant Boots - Greater Stamina",
         "effect": "+7 Stamina",
-        "dps": 416.69,
+        "dps": 429.92,
         "loss": 44.11
       },
       {
@@ -3328,7 +3329,7 @@
         "item": 15564,
         "name": "Rugged Armor Kit",
         "effect": "+5 Stamina, +40 armor",
-        "dps": 415.82,
+        "dps": 429.04,
         "loss": 44.99,
         "note": "Leatherworking craft"
       },
@@ -3337,7 +3338,7 @@
         "spell": 20023,
         "name": "Enchant Boots - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 410.42,
+        "dps": 423.64,
         "loss": 50.39,
         "note": "Formula on AH ~8g"
       },
@@ -3348,7 +3349,7 @@
         "item": 8173,
         "name": "Thick Armor Kit",
         "effect": "+4 Stamina, +32 armor",
-        "dps": 408.23,
+        "dps": 421.45,
         "loss": 52.58,
         "note": "Leatherworking craft"
       },
@@ -3357,7 +3358,7 @@
         "spell": 13836,
         "name": "Enchant Boots - Stamina",
         "effect": "+5 Stamina",
-        "dps": 402.07,
+        "dps": 415.3,
         "loss": 58.73
       },
       {
@@ -3367,7 +3368,7 @@
         "item": 4265,
         "name": "Heavy Armor Kit",
         "effect": "+3 Stamina, +24 armor",
-        "dps": 400.62,
+        "dps": 413.85,
         "loss": 60.18,
         "note": "Leatherworking craft"
       },
@@ -3376,7 +3377,7 @@
         "spell": 13935,
         "name": "Enchant Boots - Agility",
         "effect": "+5 Agility",
-        "dps": 398.5,
+        "dps": 411.72,
         "loss": 62.31
       },
       {
@@ -3385,7 +3386,7 @@
         "spell": 13637,
         "name": "Enchant Boots - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 393.13,
+        "dps": 406.35,
         "loss": 67.68
       },
       {
@@ -3395,7 +3396,7 @@
         "item": 2313,
         "name": "Medium Armor Kit",
         "effect": "+2 Stamina, +16 armor",
-        "dps": 392.22,
+        "dps": 405.44,
         "loss": 68.59,
         "note": "Leatherworking craft"
       }
@@ -3405,7 +3406,7 @@
         "id": 8721,
         "spell": 1248760,
         "name": "Enchant Weapon - Recovery",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true,
         "note": "45 Merchant's Favor"
@@ -3415,7 +3416,7 @@
         "spell": 23800,
         "name": "Enchant Weapon - Agility",
         "effect": "+15 Agility",
-        "dps": -99.02,
+        "dps": -85.79,
         "loss": 559.82,
         "note": "Timbermaw rep, tier unknown"
       },
@@ -3423,7 +3424,7 @@
         "id": 803,
         "spell": 13898,
         "name": "Enchant Weapon - Fiery Weapon",
-        "dps": -130.54,
+        "dps": -117.31,
         "loss": 591.34,
         "note": "41% formula drop"
       },
@@ -3431,7 +3432,7 @@
         "id": 1900,
         "spell": 20034,
         "name": "Enchant Weapon - Crusader",
-        "dps": -145.07,
+        "dps": -131.84,
         "loss": 605.87,
         "note": "Formula on AH ~400g"
       },
@@ -3439,7 +3440,7 @@
         "id": 1898,
         "spell": 20032,
         "name": "Enchant Weapon - Lifestealing",
-        "dps": -148.45,
+        "dps": -135.22,
         "loss": 609.25,
         "note": "Formula on AH ~149g"
       },
@@ -3448,7 +3449,7 @@
         "game": 8217,
         "spell": 1248805,
         "name": "Enchant Weapon - Revelation",
-        "dps": -158.04,
+        "dps": -144.82,
         "loss": 618.85,
         "note": "45 Merchant's Favor"
       },
@@ -3457,7 +3458,7 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": -161.09,
+        "dps": -147.87,
         "loss": 621.9,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3467,7 +3468,7 @@
         "spell": 23799,
         "name": "Enchant Weapon - Strength",
         "effect": "+15 Strength",
-        "dps": -167.66,
+        "dps": -154.44,
         "loss": 628.47,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3476,7 +3477,7 @@
         "id": 1897,
         "spell": 20031,
         "name": "Enchant Weapon - Superior Striking",
-        "dps": -169.19,
+        "dps": -155.96,
         "loss": 629.99,
         "note": "Formula on AH ~50g"
       },
@@ -3484,7 +3485,7 @@
         "id": 805,
         "spell": 13943,
         "name": "Enchant Weapon - Greater Striking",
-        "dps": -171.89,
+        "dps": -158.66,
         "loss": 632.69
       }
     ],
@@ -3495,7 +3496,7 @@
         "item": 16217,
         "name": "Enchant Shield - Greater Stamina",
         "effect": "+9 Stamina",
-        "dps": 460.81,
+        "dps": 474.03,
         "loss": 0,
         "bis": true
       },
@@ -3505,7 +3506,7 @@
         "item": 228982,
         "name": "Enchant Shield - Law of Nature",
         "effect": "+55 healing, +30 spell damage",
-        "dps": 442.23,
+        "dps": 455.46,
         "loss": 18.57,
         "note": "Timbermaw Hold Honored · Wowhead delisted the formula on 2026-11-04, the game may still have it"
       },
@@ -3516,7 +3517,7 @@
         "item": 11202,
         "name": "Enchant Shield - Stamina",
         "effect": "+5 Stamina",
-        "dps": 437.97,
+        "dps": 451.19,
         "loss": 22.84,
         "note": "Formula on AH, price not checked"
       },
@@ -3526,7 +3527,7 @@
         "item": 11081,
         "name": "Enchant Shield - Lesser Protection",
         "effect": "+30 Armor",
-        "dps": 419.46,
+        "dps": 432.69,
         "loss": 41.34,
         "note": "Formula on AH, price not checked"
       },
@@ -3536,7 +3537,7 @@
         "item": 11168,
         "name": "Enchant Shield - Lesser Block",
         "effect": "+2 Block",
-        "dps": 413.73,
+        "dps": 426.95,
         "loss": 47.08,
         "avail": "doubtful",
         "note": "Formula drops at 0.06% or less"
