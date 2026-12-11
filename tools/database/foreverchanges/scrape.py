@@ -6,13 +6,10 @@
 # drop, so the gear search used to leave out every new dungeon drop as unconfirmed
 # (First Mate Band, Lookie's Spyglass, the whole Ruins of Lordaeron). ForeverChanges
 # lists every boss of each dungeon with its loot, from the beta client and from what
-# players loot in the beta, so gen_db takes the drop sources from here. We scrape the
-# dungeons up to the level 37 to 46 ones, because a level 30 character wears their low
-# level drops. The new Forever dungeons of that range (Excavation Site, City of Dalaran,
-# The Drowned City) have no loot tables on the site yet.
+# players loot in the beta, so gen_db takes the drop sources from here.
 #
-# We scrape every raid too (Barrow Deeps, Hyjal Summit and Onyxia's Lair on
-# 2026-12-11), taking their slugs from the /raids page, so a new raid comes in on its
+# We scrape every dungeon and raid the site has, taking their slugs from its /dungeons
+# and /raids pages (35 dungeons and 3 raids on 2026-12-11), so a new one comes in on its
 # own. gen_db then needs its zone in foreverChangesDungeonZones, or it stops and says
 # so. The raid pages hold the same boss objects as the dungeon pages, and the bosses
 # go by the game's names (Anara Chillwind, Sylvestris Dusksong, Elder Minderel).
@@ -31,27 +28,21 @@ from foreverchanges import fetch, payload
 from meta import line, meta
 
 OUT = os.path.join(os.path.dirname(__file__), '../../../assets/db_inputs/foreverchanges_loot.json')
-DUNGEONS = ['ragefire-chasm', 'the-deadmines', 'wailing-caverns', 'hall-of-thanes', 'ruins-of-lordaeron', 'shadowfang-keep',
-            'blackfathom-deeps', 'the-stockade', 'gnomeregan', 'razorfen-kraul',
-            'scarlet-monastery-graveyard', 'scarlet-monastery-library', 'scarlet-monastery-armory',
-            'scarlet-monastery-cathedral', 'razorfen-downs']
 BOSS = re.compile(r'\{"name":"[^"]*","kind":"[^"]*"')
-# A raid's link on the /raids page. The art-... pages are the pictures.
-RAID_LINK = re.compile(r'/raids/((?!art-)[a-z0-9-]+)')
 
 
-def raids():
-    """The raid slugs the /raids page links to, in its order."""
-    slugs = list(dict.fromkeys(RAID_LINK.findall(fetch('/raids'))))
+def listed(folder):
+    """The slugs the /dungeons or /raids page links to, in its order. The art-... pages are the pictures."""
+    slugs = list(dict.fromkeys(re.findall(r'/%s/((?!art-)[a-z0-9-]+)' % folder, fetch('/' + folder))))
     if not slugs:
-        sys.exit('found no raids on https://foreverchanges.pro/raids, did the page change?')
+        sys.exit('found no %s on https://foreverchanges.pro/%s, did the page change?' % (folder, folder))
     return slugs
 
 
 def main():
     rows = []
     dec = json.JSONDecoder()
-    pages = [('/dungeons/', slug) for slug in DUNGEONS] + [('/raids/', slug) for slug in raids()]
+    pages = [('/%s/' % folder, slug) for folder in ('dungeons', 'raids') for slug in listed(folder)]
     for folder, slug in pages:
         text = payload(fetch(folder + slug))
         n = 0

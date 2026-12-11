@@ -62,6 +62,29 @@ var foreverChangesDungeonZones = map[string]int32{
 	"gnomeregan":         721,
 	"razorfen-kraul":     491,
 	"razorfen-downs":     722,
+	"uldaman":            1337,
+	"zulfarrak":          1176,
+	"maraudon":           2100,
+	"sunken-temple":      1477,
+	"blackrock-depths":   1584,
+	"scholomance":        2057,
+	// Dire Maul's wings share one zone, and so do Stratholme's two gates and
+	// Lower and Upper Blackrock Spire.
+	"dire-maul-east":          2557,
+	"dire-maul-north":         2557,
+	"dire-maul-west":          2557,
+	"stratholme-main-gate":    2017,
+	"stratholme-service-gate": 2017,
+	"lower-blackrock-spire":   1583,
+	"upper-blackrock-spire":   1583,
+	// Forever's own dungeons, by their instance zone in the client's AreaTable.
+	"excavation-site":    16732,
+	"city-of-dalaran":    16544,
+	"the-drowned-city":   16550,
+	"kroldok-stronghold": 16842,
+	"alcaz-prison":       16620,
+	"blackmaw-hold":      16554,
+	"shapers-terrace":    16667,
 	// The four Scarlet Monastery wings share one zone.
 	"scarlet-monastery-graveyard": 796,
 	"scarlet-monastery-library":   796,
@@ -73,11 +96,18 @@ var foreverChangesDungeonZones = map[string]int32{
 	"onyxias-lair": 2159,
 }
 
-// ForeverZones are zones the Classic inputs do not carry: the two Forever dungeons, and
+// ForeverZones are zones the Classic inputs do not carry: the Forever dungeons, and
 // the zones of the Forever rares whose drops we enter by hand.
 var ForeverZones = []*proto.UIZone{
 	{Id: 16611, Name: "Ruins of Lordaeron", Expansion: proto.Expansion_ExpansionVanilla},
 	{Id: 16919, Name: "The Hall of Thanes", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16732, Name: "Excavation Site: Wetlands", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16544, Name: "City of Dalaran", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16550, Name: "The Drowned City", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16842, Name: "Krol'dok Stronghold", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16620, Name: "Alcaz Prison", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16554, Name: "Blackmaw Hold", Expansion: proto.Expansion_ExpansionVanilla},
+	{Id: 16667, Name: "The Shaper's Terrace", Expansion: proto.Expansion_ExpansionVanilla},
 	{Id: 17, Name: "The Barrens", Expansion: proto.Expansion_ExpansionVanilla},
 	{Id: 11, Name: "Wetlands", Expansion: proto.Expansion_ExpansionVanilla},
 }
