@@ -1,6 +1,6 @@
 # Shortlist: hunter_sv
 
-Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `7db837f35bd19dea9fea`, in 14m57s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-11 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `1b409711f97d7ab7c89e`, in 15m26s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -247,13 +247,13 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Longwatch Handguards (278205) | 29.8 |  |  |  | 29.8 | 29.3 | 30.0 | top, current | yes |
 | 2 | Wildstalker's Gauntlets (280893) | 23.2 |  |  | 4.5 | 27.7 | 27.3 | 27.9 | top |  |
-| 3 | Gloves of Stolen Divinity (280209) | 25.2 |  |  |  | 25.2 | 24.8 | 25.4 | top |  |
-| 4 | Voone's Vice Grips (13963) | 12.4 |  |  |  | 12.4 | 24.2 | 12.8 | top, guide |  |
-| 5 | Stormshroud Gloves (21278) | 14.2 |  |  | 1.5 | 15.7 | 23.7 | 16.0 | top, guide: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 6 | Devilsaur Gauntlets (15063) | 17.3 |  |  | 4.7 | 22.0 | 21.7 | 22.1 | top, guide |  |
-| 7 | Storm Gauntlets (12632) | 5.8 | 7.8 |  |  | 13.6 | 21.5 | 13.8 | top, guide |  |
-| 8 | Gauntlets of Accuracy (18349) | 13.7 |  |  |  | 13.7 | 21.4 | 14.0 | top, guide |  |
-| 9 | Wildstalker's Gauntlets (273901) | 21.1 |  |  |  | 21.1 | 20.8 | 21.2 | top |  |
+| 3 | Wildstalker's Gauntlets (273901) | 21.1 |  |  | 4.5 | 25.6 | 25.3 | 25.7 | top |  |
+| 4 | Gloves of Stolen Divinity (280209) | 25.2 |  |  |  | 25.2 | 24.8 | 25.4 | top |  |
+| 5 | Voone's Vice Grips (13963) | 12.4 |  |  |  | 12.4 | 24.2 | 12.8 | top, guide |  |
+| 6 | Stormshroud Gloves (21278) | 14.2 |  |  | 1.5 | 15.7 | 23.7 | 16.0 | top, guide: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 7 | Devilsaur Gauntlets (15063) | 17.3 |  |  | 4.7 | 22.0 | 21.7 | 22.1 | top, guide |  |
+| 8 | Storm Gauntlets (12632) | 5.8 | 7.8 |  |  | 13.6 | 21.5 | 13.8 | top, guide |  |
+| 9 | Gauntlets of Accuracy (18349) | 13.7 |  |  |  | 13.7 | 21.4 | 14.0 | top, guide |  |
 | 10 | Edgemaster's Handguards (14551) | 10.8 |  | 9.3 |  | 20.1 | 21.1 | 21.1 | top, guide |  |
 | 11 | Bloodmail Gauntlets (14615) | 15.7 |  |  | 4.8 | 20.6 | 20.3 | 20.7 | top |  |
 | 12 | Raider Gloves (272099) | 19.3 |  |  |  | 19.3 | 18.8 | 19.4 | top, guide |  |
@@ -328,10 +328,10 @@ Weights per point (the six largest):
 | 1 | Outrider's Chain Leggings (22673) | 35.2 |  |  |  | 35.2 | 42.7 | 35.6 | top, current | yes |
 | 2 | Leggings of Borrowed Flesh (278436) | 34.7 |  |  |  | 34.7 | 34.0 | 34.9 | top |  |
 | 3 | Wildstalker's Legguards (280895) | 28.4 |  |  | 4.5 | 32.9 | 32.4 | 33.1 | top |  |
-| 4 | Plaguehound Leggings (18736) | 22.7 |  |  |  | 22.7 | 30.2 | 23.0 | top, guide |  |
-| 5 | Blademaster Leggings (12963) | 20.9 |  |  |  | 20.9 | 28.6 | 21.2 | top, guide |  |
-| 6 | Nightsaber Leggings (279488) | 20.9 |  |  |  | 20.9 | 28.5 | 21.2 | top |  |
-| 7 | Wildstalker's Legguards (273900) | 27.2 |  |  |  | 27.2 | 26.7 | 27.4 | top, guide |  |
+| 4 | Wildstalker's Legguards (273900) | 27.2 |  |  | 4.5 | 31.7 | 31.2 | 31.9 | top, guide |  |
+| 5 | Plaguehound Leggings (18736) | 22.7 |  |  |  | 22.7 | 30.2 | 23.0 | top, guide |  |
+| 6 | Blademaster Leggings (12963) | 20.9 |  |  |  | 20.9 | 28.6 | 21.2 | top, guide |  |
+| 7 | Nightsaber Leggings (279488) | 20.9 |  |  |  | 20.9 | 28.5 | 21.2 | top |  |
 | 8 | Devilsaur Leggings (15062) | 22.3 |  |  | 4.7 | 27.0 | 26.5 | 27.1 | top, guide |  |
 | 9 | Outrider's Leather Pants (22740) | 26.3 |  |  |  | 26.3 | 25.9 | 26.5 | top |  |
 | 10 | Greatbear Legguards (278958) | 24.5 |  |  |  | 24.5 | 25.0 | 25.5 | top |  |
@@ -365,12 +365,12 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Wildstalker's Greaves (280894) | 17.7 |  |  | 4.5 | 22.2 | 29.8 | 22.6 | top, current | yes |
 | 2 | Boots of Emerald Lightning (278444) | 22.0 |  |  |  | 22.0 | 29.5 | 22.3 | top |  |
-| 3 | Bloodmail Boots (14616) | 15.1 |  |  | 4.8 | 20.0 | 27.6 | 20.3 | top, guide |  |
-| 4 | Summitrider Footpads (278274) | 12.8 |  |  |  | 12.8 | 27.0 | 13.3 | top |  |
-| 5 | Windreaver Greaves (13967) | 17.9 |  |  |  | 17.9 | 25.6 | 18.3 | top, guide |  |
-| 6 | Pulsewalker Boots (278919) | 23.9 |  |  |  | 23.9 | 23.6 | 24.1 | top |  |
-| 7 | Stillwater Striders (278930) | 23.9 |  |  |  | 23.9 | 23.6 | 24.1 | top |  |
-| 8 | Wildstalker's Greaves (273903) | 16.4 |  |  |  | 16.4 | 23.2 | 16.6 | top |  |
+| 3 | Wildstalker's Greaves (273903) | 16.4 |  |  | 4.5 | 20.9 | 27.7 | 21.1 | top |  |
+| 4 | Bloodmail Boots (14616) | 15.1 |  |  | 4.8 | 20.0 | 27.6 | 20.3 | top, guide |  |
+| 5 | Summitrider Footpads (278274) | 12.8 |  |  |  | 12.8 | 27.0 | 13.3 | top |  |
+| 6 | Windreaver Greaves (13967) | 17.9 |  |  |  | 17.9 | 25.6 | 18.3 | top, guide |  |
+| 7 | Pulsewalker Boots (278919) | 23.9 |  |  |  | 23.9 | 23.6 | 24.1 | top |  |
+| 8 | Stillwater Striders (278930) | 23.9 |  |  |  | 23.9 | 23.6 | 24.1 | top |  |
 | 9 | Foreststalker Treads (278480) | 20.3 |  |  |  | 20.3 | 20.1 | 20.5 | top |  |
 | 10 | Shadowcraft Boots (16711) | 14.0 |  |  | 2.8 | 16.8 | 18.9 | 16.9 | top, guide: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 11 | Beastmaster's Treads (226881) | 16.6 |  |  | 1.9 | 18.5 | 18.0 | 18.6 | top, guide |  |
@@ -437,7 +437,7 @@ Weights per point (the six largest):
 | 47 | Innervating Band (18701) | 9.0 |  |  |  | 9.0 | 8.8 | 9.1 | guide |  |
 | 141 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (57 of 115 options)
+## trinket (57 of 116 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|

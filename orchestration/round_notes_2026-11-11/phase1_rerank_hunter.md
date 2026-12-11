@@ -118,6 +118,12 @@ No start beats its list:
 - `phase_gear.py hunter` moved the 10 requests and metas to the Phase 1 sets.
 - `race_gear.py <10 ids> --write` wrote the race rows. It needs `DASH_TREE` and `DASH_BIN` with a built `dashstats`.
 
+- A test-merge of master 70b7622 put the crafted Artisan's legs, gloves and greaves (273900, 273901, 273903) in set
+  2101. So I re-ranked all four lists (RANK_ONLY) on that merged master on 2026-12-11. No pick changed in any build, and
+  the list dps is the same (1099.04, 1098.36, 1111.48, 1041.22). Only the alternates were re-scored. The gear sets, the
+  faction copies and the race rows still hold. `phase0_check.py --phase 1` has no hunter findings, so the Artisan's cap
+  of 2 holds.
+
 ## Rotation and talents (step 6)
 
 I skipped the knob search because the stat mix moved little:

@@ -1,6 +1,6 @@
 # Shortlist: hunter_bm
 
-Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `9b8854c1ccdd55b33550`, in 18m35s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-11 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `b53750e8372f2c7edccd`, in 14m5s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -231,8 +231,8 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Longwatch Handguards (278205) | 33.3 |  |  |  | 33.3 | 32.5 | 33.3 | top, current | yes |
 | 2 | Wildstalker's Gauntlets (280893) | 25.3 |  |  | 5.3 | 30.5 | 30.0 | 30.5 | top |  |
-| 3 | Gloves of Stolen Divinity (280209) | 25.4 |  |  |  | 25.4 | 24.7 | 25.4 | top |  |
-| 4 | Wildstalker's Gauntlets (273901) | 22.8 |  |  |  | 22.8 | 22.3 | 22.8 | top |  |
+| 3 | Wildstalker's Gauntlets (273901) | 22.8 |  |  | 5.3 | 28.0 | 27.5 | 28.0 | top |  |
+| 4 | Gloves of Stolen Divinity (280209) | 25.4 |  |  |  | 25.4 | 24.7 | 25.4 | top |  |
 | 5 | Voone's Vice Grips (13963) | 8.7 |  |  |  | 8.7 | 20.6 | 7.9 | top, guide |  |
 | 6 | Raider Gloves (272099) | 20.3 |  |  |  | 20.3 | 19.8 | 20.3 | top, guide |  |
 | 7 | Gauntlets of Accuracy (18349) | 12.4 |  |  |  | 12.4 | 20.3 | 11.9 | top, guide |  |
@@ -301,9 +301,9 @@ Weights per point (the six largest):
 | 1 | Outrider's Chain Leggings (22673) | 36.5 |  |  |  | 36.5 | 43.7 | 36.1 | top, current | yes |
 | 2 | Leggings of Borrowed Flesh (278436) | 38.7 |  |  |  | 38.7 | 38.0 | 38.7 | top |  |
 | 3 | Wildstalker's Legguards (280895) | 31.0 |  |  | 5.3 | 36.3 | 35.7 | 36.3 | top |  |
-| 4 | Plaguehound Leggings (18736) | 23.3 |  |  |  | 23.3 | 30.9 | 22.9 | top, guide |  |
-| 5 | Outrider's Leather Pants (22740) | 30.0 |  |  |  | 30.0 | 29.3 | 30.0 | top |  |
-| 6 | Wildstalker's Legguards (273900) | 29.7 |  |  |  | 29.7 | 29.1 | 29.7 | top, guide |  |
+| 4 | Wildstalker's Legguards (273900) | 29.7 |  |  | 5.3 | 34.9 | 34.3 | 35.0 | top, guide |  |
+| 5 | Plaguehound Leggings (18736) | 23.3 |  |  |  | 23.3 | 30.9 | 22.9 | top, guide |  |
+| 6 | Outrider's Leather Pants (22740) | 30.0 |  |  |  | 30.0 | 29.3 | 30.0 | top |  |
 | 7 | Nightsaber Leggings (279488) | 21.1 |  |  |  | 21.1 | 28.8 | 20.7 | top |  |
 | 8 | Dusksong Dungarees (278294) | 28.5 |  |  |  | 28.5 | 27.8 | 28.6 | top |  |
 | 9 | Beastmaster's Pants (226882) | 23.9 |  |  | 1.8 | 25.7 | 25.3 | 25.7 | top, guide |  |
@@ -329,17 +329,17 @@ Weights per point (the six largest):
 | 139 | Devout Skirt (16694) | 4.7 |  |  | 0.0 | 4.8 | 4.9 | 4.7 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 142 | Dreadmist Leggings (16699) | 4.4 |  |  | 0.0 | 4.4 | 4.5 | 4.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## feet (32 of 1310 options)
+## feet (31 of 1310 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Wildstalker's Greaves (280894) | 16.5 |  |  | 5.3 | 21.8 | 29.7 | 21.3 | top |  |
 | 2 | Boots of Emerald Lightning (278444) | 21.4 |  |  |  | 21.4 | 29.1 | 20.9 | top, current | yes |
-| 3 | Pulsewalker Boots (278919) | 27.1 |  |  |  | 27.1 | 26.4 | 27.1 | top |  |
-| 4 | Stillwater Striders (278930) | 27.1 |  |  |  | 27.1 | 26.4 | 27.1 | top |  |
-| 5 | Windreaver Greaves (13967) | 17.2 |  |  |  | 17.2 | 25.0 | 16.8 | top, guide |  |
-| 6 | Foreststalker Treads (278480) | 22.7 |  |  |  | 22.7 | 22.1 | 22.7 | top |  |
-| 7 | Wildstalker's Greaves (273903) | 15.4 |  |  |  | 15.4 | 22.4 | 14.9 | top |  |
+| 3 | Wildstalker's Greaves (273903) | 15.4 |  |  | 5.3 | 20.6 | 27.7 | 20.2 | top |  |
+| 4 | Pulsewalker Boots (278919) | 27.1 |  |  |  | 27.1 | 26.4 | 27.1 | top |  |
+| 5 | Stillwater Striders (278930) | 27.1 |  |  |  | 27.1 | 26.4 | 27.1 | top |  |
+| 6 | Windreaver Greaves (13967) | 17.2 |  |  |  | 17.2 | 25.0 | 16.8 | top, guide |  |
+| 7 | Foreststalker Treads (278480) | 22.7 |  |  |  | 22.7 | 22.1 | 22.7 | top |  |
 | 8 | Bloodmail Boots (14616) | 10.7 |  |  | 3.6 | 14.3 | 22.2 | 13.8 | top |  |
 | 9 | Beastmaster's Treads (226881) | 19.7 |  |  | 1.8 | 21.6 | 21.2 | 21.6 | top, guide |  |
 | 10 | Summitrider Footpads (278274) | 6.8 |  |  |  | 6.8 | 21.4 | 5.9 | top |  |
@@ -355,7 +355,6 @@ Weights per point (the six largest):
 | 20 | Fleetfoot Greaves (11627) | 15.8 |  |  |  | 15.8 | 15.4 | 15.8 | top |  |
 | 21 | Swiftwalker Boots (12553) | 15.6 |  |  |  | 15.6 | 15.3 | 15.6 | top |  |
 | 22 | Swiftdart Battleboots (13284) | 15.5 |  |  |  | 15.5 | 15.2 | 15.5 | top |  |
-| 25 | Adventurer's Boots of Agility (10257, suffix 363) | 15.4 |  |  |  | 15.4 | 15.0 | 15.4 | top |  |
 | 54 | Defiler's Lizardhide Boots (20167) | 12.6 |  |  | 0.0 | 12.6 | 12.4 | 12.7 | set partner |  |
 | 73 | Savage Gladiator Greaves (11731) | 11.4 |  |  |  | 11.4 | 11.1 | 11.4 | unvalued: set not in the sim |  |
 | 98 | Defias Enforcer's Prowlers (287021) | 7.5 |  |  |  | 7.5 | 7.3 | 7.6 | unvalued: set not in the sim |  |
@@ -404,7 +403,7 @@ Weights per point (the six largest):
 | 64 | Signet of the Soulless Rider (284102) | 1.4 |  |  |  | 1.4 | 5.5 | 1.1 | unvalued: set not in the sim |  |
 | 141 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (58 of 115 options)
+## trinket (58 of 116 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
