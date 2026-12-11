@@ -1,5 +1,33 @@
 # Phase 1 re-rank: Mage (2026-12-10)
 
+## Crafted tier rerun (2026-12-11)
+
+Brief: `briefs/phase1_craftedset_rerun_1211.md`. On master 0ea564d (the crafted Tier 1 set ids from 70b76222 and the
+DB rebuild 9253c474), `item_pool.json` already had 278487 and 278460. `PHASE=1 RANK_ONLY=1 SPEC=<spec>
+tools/rotopt/bis_phase0.sh`, the four runs 90 s apart, 08:48 to 09:42 Israel time.
+
+| spec | list dps old / new | pick changes |
+|---|---|---|
+| Arcane | 897.42 / 897.42 | none |
+| Fire | 993.68 / 993.68 | none |
+| Frost | 795.98 / 795.98 | none |
+| Frostfire | 949.66 / 949.66 | none |
+
+Every slot's pick and every enchant pick held. Only the runners-up moved, mostly the crafted pieces taking second place
+behind their raid twins. Nothing else written: gear sets, requests, metas, race rows and goldens unchanged.
+
+Why nothing moves: the four crafted Manaflare pieces (273904 to 273907, item level 60) are mantle, gloves, pants and
+boots. Each has the same set id 2098 as its item level 65 raid twin (280451 to 280454) and no stat above it. All six raid
+pieces were in the Phase 1 pool already, so a crafted piece never adds a set piece the raid twin couldn't.
+
+Set trap (from the rank's own swaps, 180 s): a crafted piece in place of its worn raid twin loses -1.5 to -2.9 (mantle,
+gloves, boots, every spec) and -0.9 to -1.2 (pants, Fire and Frost). The crafted pants would be Arcane's 5th piece
+(-6.7, rank 5) and Frostfire's 6th (-10.4, rank 6), both below the raid pants (-5.6, -10.0). Two crafted pieces with raid
+pieces at a bonus point keep the same count as the raid set the search already took, on lower stats, so none wins.
+
+Flags: no mage list picks Worldspine Maul, Vaelorian's Clutches, Wild God's Favor or Band of the Better Half. Earlier
+flags hold.
+
 ## Third pass (2026-12-10): rescraped raid epics and Phase 1 item effects
 
 Master gained 3bdd6288 (21 raid epics, King's Covenant, Astralthorn Dagger and Darkened Apotheosis Signet among those a

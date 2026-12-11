@@ -1,5 +1,43 @@
 # Phase 1 re-rank: Warlock (2026-12-10)
 
+## Crafted tier rerun (2026-12-11, finished 10:05 Israel time)
+
+Master 0ea564d (after 70b76222, the crafted Tier 1 set IDs, and the DB rebuild 9253c474). `item_pool.json` already had
+Wild God's Favor 278487 and Idol of the Wild Court 278460. Warlock has five Phase 1 rows, not seven: affliction,
+affliction_shadow_bolt, demonology, destruction, destruction_fire.
+
+The crafted Demonheart pieces (273940 Leggings, 273941 Gloves, 273942 Spaulders, 273943 Boots, item level 60, set 2100
+now) are below the item level 65 raid pieces of the same slot in every stat, and the set has no 6P. So a crafted piece
+can only stand in for the raid piece of its slot at the same set count, and loses.
+
+**Rank** (`PHASE=1 RANK_ONLY=1 SPEC=<spec>`, all slots): every pick and every enchant the same, list dps the same.
+
+| Spec | Old list dps | New list dps | Best crafted piece in the rank |
+|---|---|---|---|
+| Affliction | 997.22 | 997.22 | Gloves, rank 13, -6.1 |
+| Demonology | 996.40 | 996.40 | Gloves, rank 2, -1.4 |
+| Destruction | 967.38 | 967.38 | Gloves, rank 2, -1.5 |
+| Shadow Bolt Affliction | 928.03 | 928.03 | Spaulders, rank 2, -2.7 |
+| Fire Destruction | 920.25 | 920.25 | Leggings, rank 2, -1.3 |
+
+The rerun only moved source notes (bosses now known for Whisperchain Amulet, Riptide Pendant, Webwoven Sash and
+others), so the list files were left as they were.
+
+**Set trap** (wowsimcli on each request, 10000 iterations, 180 ± 20 s, seed 1, slot enchants kept, 2 crafted pieces each):
+
+| Spec | Request | List set, 2 raid pieces made crafted | 4P: raid Skullcap, Robes + crafted Spaulders, Gloves | 5P: + raid Spaulders, crafted Gloves, Leggings | 6 pieces: 4 raid + crafted Leggings, Boots |
+|---|---|---|---|---|---|
+| Affliction (0P) | **986.1** | n/a | 960.8 | 937.4 | 924.1 |
+| Demonology (4P) | **985.1** | 981.8 | 981.8 | 974.8 | 956.3 |
+| Destruction (4P) | **957.8** | 953.5 | 953.5 | 953.9 | 940.0 |
+| Shadow Bolt Affliction (4P) | **917.0** | 913.7 | 913.7 | 911.8 | 895.1 |
+| Fire Destruction (5P) | **910.8** | 907.9 | 907.9 | 908.0 | 906.8 |
+
+Every list wins. Nothing changed: no gear sets, requests, metas, race rows, faction copies or goldens touched.
+Worldspine Maul, Vaelorian's Clutches, Wild God's Favor and Band of the Better Half: none picked by any warlock list.
+Trap pitfall: swapping an item by ID in a request keeps the old item's `randomSuffix` (Fire's Master's Boots of Magic
+put "of Magic" on Demonheart Boots, a false +18). Drop the field when swapping.
+
 ## Third pass: Shadow Bolt Affliction and Fire Destruction rows (2026-12-10, finished 21:10 Israel time)
 
 The coordinator gave both builds spec rows of their own (standards 43, +29 and +13.6 in the set trap below):
