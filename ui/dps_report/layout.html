@@ -12,7 +12,7 @@
               <div class="sim-title-current d-flex flex-column">
                 <span class="sim-link-label text-white">WoWSims - Forever</span>
                 <span class="sim-link-title" id="fv-title">DPS Report</span>
-                <span class="launch-status-label text-brand">Level 60 presets</span>
+                <span class="launch-status-label text-brand">Level 60 Phase 1 presets</span>
               </div>
               <div class="sim-title-back d-flex flex-column" id="home-back">
                 <span class="sim-title-back-title"><i class="fas fa-arrow-left sim-title-back-arrow"></i>Overview</span>
@@ -39,6 +39,7 @@
 
   <!-- RANKING -->
   <section class="tab-pane fv-page active" id="ranking" data-page="ranking">
+    <p class="fv-note fv-premise">Phase 1 BiS: full raid clears, all recipes and reputation unlocks, 2 Artisan's Tier pieces</p>
     <a class="fv-upd" id="rank-upd" href="#changes" hidden></a>
     <div class="fv-tiles">
       <div class="fv-tile"><span class="k">Top preset</span><span class="v" data-source="overview" data-field="topDps" data-row="0">—</span><span class="s" data-source="overview" data-field="topLabel" data-row="0">—</span></div>
@@ -279,22 +280,24 @@
 
     <div class="content-block fv-card" id="sp-gear-card" data-jump="Gear">
       <div class="content-block-header"><h6 class="content-block-title">Gear</h6><button type="button" class="btn btn-link fv-linkbtn fv-about-btn" data-about="about-gear">How was gear made?</button></div>
-      <p class="fv-note">Phase 0 gear: the best the spec can get before the first raids open.</p>
+      <p class="fv-note">Phase 1 gear: the best the spec can get by the end of Phase 1.</p>
+      <p class="fv-note fv-gear-doubt" hidden></p>
       <div class="fv-about-body" id="about-gear" data-title="How gear was made" hidden>
-        <p><b>How.</b> Forever's first raids open on 2026-12-09. Until then players gear from dungeons, quests, crafting, reputation, PvP reputation, world drops and the auction house. We call that Phase 0. Each DPS spec has its own list. A gear search tries every item the spec can wear in each slot on the spec's preset, keeps whatever adds the most DPS and goes round again until no item beats the one it has. Then it tries every enchant the same way. Presets of the same spec wear its list, unless their talents need their own.</p>
+        <p><b>How.</b> Phase 1 is Forever's first raids, Hyjal Summit, Barrow Deeps and Onyxia's Lair, opened on 2026-12-09, on top of everything open before them. The lists are for the end of the phase: every raid boss cleared, every recipe and reputation reward unlocked, and 2 Artisan's Tier pieces. Each DPS spec has its own list. A gear search tries every item the spec can wear in each slot on the spec's preset, keeps whatever adds the most DPS and goes round again until no item beats the one it has. Then it tries every enchant the same way. Presets of the same spec wear its list, unless their talents need their own.</p>
         <p><b>What counts.</b></p>
         <ul>
-          <li>In: dungeon drops and quest rewards, crafted gear, world drops, vendors, the auction house, and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get now is fair, however long the grind or high the price.</li>
-          <li>Out: raid and world boss loot and gear made from raid materials, which come with later phases, and what only the other faction can get. The faction comes from the preset's race.</li>
-          <li>An item we aren't sure is open yet, like one whose quest or vendor we haven't found, is used. Its note in the list says what is unsure.</li>
+          <li>In: loot from the Phase 1 raids and gear made from their materials, dungeon drops and quest rewards, crafted gear, world drops, vendors, the auction house, and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get in the phase is fair, however long the grind or high the price.</li>
+          <li>The Tier 1 chest, gloves and legs are in, though their source in game is unconfirmed.</li>
+          <li>Out: Molten Core and later raids, world bosses, raid loot whose stats Forever still hides, and what only the other faction can get. The faction comes from the preset's race.</li>
+          <li>An item we aren't sure is open yet, like one whose boss, quest or vendor we haven't found, is used. The gear card names it and says what is unsure.</li>
         </ul>
         <p>Set bonuses count at however many pieces the list wears. Hit is whatever the search found best, not forced to the cap. Trinkets are real, their on-use effects included where the sim models them.</p>
-        <p><b>Why trust it.</b> Every pick's source and availability was checked by hand, and each list was compared with a public pre-raid list for the spec where one exists. Where they differ, the sim says why. Sets whose bonus needs several pieces at once were also tried as a whole, since a search that swaps one slot at a time can stop short of them.</p>
+        <p><b>Why trust it.</b> Every pick's source and availability was checked by hand, and each list was compared with a public list for the spec where one exists. Where they differ, the sim says why. Sets whose bonus needs several pieces at once were also tried as a whole, since a search that swaps one slot at a time can stop short of them.</p>
         <p><b>Limits.</b></p>
         <ul>
           <li>Some items have a use or proc the sim doesn't model. They count for their stats alone, so they rank lower than they should.</li>
-          <li>Forever still hides some items' stats. Those use their Classic stats, or the part Forever shows.</li>
-          <li>Some picks may turn out not to be open before the raids.</li>
+          <li>Forever still hides some items' stats. Raid loot among them is left out until its stats are known. Older items use their Classic stats.</li>
+          <li>Some picks have no confirmed source yet. The gear card names them.</li>
           <li>The search scores an on-use item on a 90s fight, for the short fights of dungeons. The report sims 180s.</li>
         </ul>
       </div>
@@ -415,7 +418,7 @@
     <div class="content-block fv-card" id="method-card">
       <div class="content-block-header"><h6 class="content-block-title">Sim setup</h6></div>
       <div class="fv-prose" id="method-prose">
-        <p>Each preset has its own talents, rotation, race, consumes and Phase 0 gear, the best its spec can get before the first raids. All get the same raid buffs.</p>
+        <p>Each preset has its own talents, rotation, race, consumes and Phase 1 gear, the best its spec can get by the end of Phase 1. All get the same raid buffs.</p>
         <ul class="fv-list">
           <li><b>Main number:</b> mean of <b data-source="builds" data-field="iters" data-row="0">—</b> fights, with the same random rolls for every preset.</li>
           <li><b>Fight:</b> <span data-source="builds" data-field="fightSecs" data-row="0">—</span>s (± <span data-source="builds" data-field="fightVar" data-row="0">—</span>s) vs a level <span data-source="builds" data-field="targetLevel" data-row="0">—</span> boss with no creature type and <span data-source="builds" data-field="targetArmor" data-row="0">—</span> armor before debuffs.</li>
@@ -439,6 +442,7 @@
 
   <!-- TANKING AND HEALING: one set of pages, drawn by report.js for the open mode (renderRole) -->
   <section class="tab-pane fv-page" id="r-ranking" data-page="r-ranking" hidden>
+    <p class="fv-note fv-premise">Phase 1 BiS: full raid clears, all recipes and reputation unlocks, 2 Artisan's Tier pieces</p>
     <div class="fv-tiles" id="r-tiles"></div>
     <div class="content-block fv-card" id="r-asm-card" hidden>
       <div class="content-block-header fv-asm-head"><h6 class="content-block-title">Assumptions</h6></div>
@@ -518,30 +522,32 @@
 
     <div class="content-block fv-card" id="rs-gear-card">
       <div class="content-block-header"><h6 class="content-block-title">Gear</h6><button type="button" class="btn btn-link fv-linkbtn fv-about-btn" data-about="about-rs-gear">How was gear made?</button></div>
-      <p class="fv-note" data-gear="phase0">Phase 0 gear: the best the preset can get before the first raids open.</p>
-      <p class="fv-note" data-gear="synth" hidden>Made-up gear at Phase 1 item levels, until this preset's Phase 0 list lands.</p>
+      <p class="fv-note" data-gear="list">Phase 1 gear: the best the preset can get by the end of Phase 1.</p>
+      <p class="fv-note fv-gear-doubt" hidden></p>
+      <p class="fv-note" data-gear="synth" hidden>Made-up gear at Phase 1 item levels, until this preset's real list lands.</p>
       <div class="fv-about-body" id="about-rs-gear" data-title="How gear was made" hidden>
-        <div data-gear="phase0">
-          <p><b>How.</b> Forever's first raids open on 2026-12-09. Until then players gear from dungeons, quests, crafting, reputation, PvP reputation, world drops and the auction house. We call that Phase 0. A gear search tries every item the spec can wear in each slot, keeps whatever raises the report's own score most and goes round again until no item beats the one it has. Then it tries every enchant the same way.</p>
+        <div data-gear="list">
+          <p><b>How.</b> Phase 1 is Forever's first raids, Hyjal Summit, Barrow Deeps and Onyxia's Lair, opened on 2026-12-09, on top of everything open before them. The lists are for the end of the phase: every raid boss cleared, every recipe and reputation reward unlocked, and 2 Artisan's Tier pieces. A gear search tries every item the spec can wear in each slot, keeps whatever raises the report's own score most and goes round again until no item beats the one it has. Then it tries every enchant the same way.</p>
           <ul>
             <li>Tanks: the score is the tank score, the mean over the six scored bosses. Each preset (Max threat, Balanced, Max survival) has its own list, since each weighs survival differently.</li>
             <li>Healers: the score is the damage carried, the mean over the seven bosses as tank healer and as raid healer, the two weighed alike. Each spec has one list.</li>
           </ul>
           <p><b>What counts.</b></p>
           <ul>
-            <li>In: dungeon drops and quest rewards, crafted gear, world drops, vendors, the auction house, and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get now is fair, however long the grind or high the price.</li>
-            <li>Out: raid and world boss loot and gear made from raid materials, which come with later phases, and what only the other faction can get. The faction comes from the preset's race. A race of the other faction wears that faction's copy of the list.</li>
+            <li>In: loot from the Phase 1 raids and gear made from their materials, dungeon drops and quest rewards, crafted gear, world drops, vendors, the auction house, and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get in the phase is fair, however long the grind or high the price.</li>
+          <li>The Tier 1 chest, gloves and legs are in, though their source in game is unconfirmed.</li>
+            <li>Out: Molten Core and later raids, world bosses, raid loot whose stats Forever still hides, and what only the other faction can get. The faction comes from the preset's race. A race of the other faction wears that faction's copy of the list.</li>
           </ul>
           <p>Set bonuses count at however many pieces the list wears. Trinkets are real, their on-use effects included where the sim models them.</p>
           <p><b>Limits.</b></p>
           <ul>
             <li>Some items have a use or proc the sim doesn't model. They count for their stats alone, so they rank lower than they should.</li>
-            <li>Forever still hides some items' stats. Those use their Classic stats, or the part Forever shows.</li>
-            <li>Some picks may turn out not to be open before the raids.</li>
+            <li>Forever still hides some items' stats. Raid loot among them is left out until its stats are known. Older items use their Classic stats.</li>
+            <li>Some picks have no confirmed source yet. The gear card names them.</li>
           </ul>
         </div>
         <div data-gear="synth" hidden>
-          <p><b>How.</b> This preset's Phase 0 list isn't in yet, so every piece here is made up. Each piece's stats fit Forever's stat budget for its slot and item level. The item levels match Era's Phase 1 best in slot: 66 for head, shoulders, chest, hands, legs and feet, 71 for neck, back, wrists, waist, rings, one-handers and ranged, and 76 for two-handers.</p>
+          <p><b>How.</b> This preset's real list isn't in yet, so every piece here is made up. Each piece's stats fit Forever's stat budget for its slot and item level. The item levels match Era's Phase 1 best in slot: 66 for head, shoulders, chest, hands, legs and feet, 71 for neck, back, wrists, waist, rings, one-handers and ranged, and 76 for two-handers.</p>
           <p>The stat mix follows real level 60 best in slot lists, Season of Discovery's for tanks and Wowhead's for healers. Mana users get about 10% Spirit. Tanks get hit up to the cap where it helps them, healers none. Weapons keep the DPS of the Era Phase 1 weapon they replace, at the type and speed the spec does best with. Two pieces are from the class's Forever tier set, for its 2-piece bonus. Both trinkets are made up too.</p>
           <p><b>Why trust it.</b> The budget is fitted to Era's level 60 epics. Forever's beta gear matches Era's budget within about 3%. Over 300 level 60 epics Forever has shown (crafted, reputation and PvP, item level 60 and 65) match these pieces within about 2%. Caster weapons get the double budget Forever's real caster weapons have. Every piece was checked against the budget, and the sets against each other.</p>
           <p><b>Limits.</b></p>

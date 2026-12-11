@@ -7,6 +7,7 @@ from itertools import groupby
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dashpaths import D, TREE  # base dir and merged tree (env DASH_DIR / DASH_TREE)
 from race_override import tuned_kind, note as race_note  # noqa: E402
+import gear_doubt  # noqa: E402
 OUT = os.path.join(D, 'data')
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
@@ -336,10 +337,10 @@ for _o in outs:  # the request's meta file is the source of truth for text (it c
 outs.sort(key=lambda o: (CLASS_ORDER.index(o['meta']['class']), -o['main']['dps']))
 
 builds, races, lengths, abilities, auras, hist, stats, gear, setup, notes = [], [], [], [], [], [], [], [], [], []
-# The gear rules of the Phase 0 lists (orchestration/standards.md 1b, 8a, 35, 36, 42 and 43, tools/rotopt/bis_phase0.sh),
-# shown on the Method tab. Tanks and healers wear Phase 0 lists too, searched by their report's score (standards 35, 36,
-# since 2026-11-25). A tank or healer request still wearing the synthetic set (an item named "... Synthetic ...") is named
-# in the last rule, so the rules read right before every list lands.
+# The gear rules of the Phase 1 lists (orchestration/standards.md 1b, 8a, 35, 36, 42 and 43, tools/rotopt/bis_phase0.sh
+# with PHASE=1), shown on the Method tab. Tanks and healers wear real lists too, searched by their report's score
+# (standards 35, 36, since 2026-11-25). A tank or healer request still wearing the synthetic set (an item named
+# "... Synthetic ...") is named in the last rule, so the rules read right before every list lands.
 
 
 def synthetic_benches():
@@ -359,11 +360,13 @@ def synthetic_benches():
 
 
 GEAR_RULES = [
-    "Each spec wears its Phase 0 list: the best gear it can get before the first raids open on 2026-12-09, found by a gear search on the spec's preset.",
-    "In: dungeon drops, quest rewards, crafted gear, world drops, vendors, the auction house and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get now is fair, however long the grind or high the price.",
-    "Out: raid and world boss loot and gear made from raid materials, which come with later phases, and what only the other faction can get, by the preset's race.",
-    "An item we aren't sure is open yet is used, with a note saying what is unsure.",
-    "Every slot gets the best enchant that is open before the raids. Set bonuses count at however many pieces the list wears. Hit is whatever sims best, not forced to the cap.",
+    "Each spec wears its Phase 1 list: the best gear it can get by the end of Phase 1, found by a gear search on the spec's preset. Phase 1 BiS: full raid clears, all recipes and reputation unlocks, 2 Artisan's Tier pieces.",
+    "In: loot from Hyjal Summit, Barrow Deeps and Onyxia's Lair and gear made from their materials, dungeon drops, quest rewards, crafted gear, world drops, vendors, the auction house and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get in the phase is fair, however long the grind or high the price.",
+    "The Tier 1 chest, gloves and legs are in, though their source in game is unconfirmed.",
+    "Out: Molten Core and later raids, world bosses, and what only the other faction can get, by the preset's race.",
+    f"Out until revealed: {gear_doubt.hidden_gear(TREE):,} Forever weapons and armor pieces whose stats the game still hides.",
+    "An item we aren't sure is open yet is used. The Specs page names it under the preset's gear.",
+    "Every slot gets the best enchant open in the phase. Set bonuses count at however many pieces the list wears. Hit is whatever sims best, not forced to the cap.",
     "Trinkets are real. A use or proc counts where the sim models it. An item whose effect isn't modelled counts for its stats alone.",
     "Tanks and healers are searched by their report's own score, not DPS. A tank's is its tank score, the mean over the six scored bosses, with one list per preset. A healer's is the damage it carries, with one list per spec.",
 ]
