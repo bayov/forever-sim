@@ -1,7 +1,7 @@
 {
  "spec": "ret",
- "made": "2026-12-10",
- "cacheKey": "770f30fa3e07fbb34908",
+ "made": "2026-12-11",
+ "cacheKey": "e8d96752e89d9cf054cc",
  "n": 20,
  "regimes": [
   "current",
@@ -64,7 +64,7 @@
    "Stamina 0.0316"
   ]
  },
- "seconds": 436.686062048,
+ "seconds": 257.010291598,
  "slots": {
   "back": [
    {
@@ -89,7 +89,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "back",
@@ -869,7 +870,8 @@
      "top",
      "current"
     ],
-    "unvalued": "Justice Battlegear: 3 piece bonus not modelled"
+    "unvalued": "Justice Battlegear: 3 piece bonus not modelled",
+    "picked": true
    },
    {
     "slot": "chest",
@@ -2079,6 +2081,31 @@
    },
    {
     "slot": "feet",
+    "id": 273911,
+    "name": "Justice Greaves",
+    "stats": [
+     22.955530890147934,
+     22.182546238677748,
+     22.973584656287233
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.5060419455336613,
+    "total": [
+     26.461572835681594,
+     25.688588184211408,
+     26.479626601820893
+    ],
+    "rank": 6,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battlegear: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
     "id": 278409,
     "name": "Ashleaf Treads",
     "stats": [
@@ -2094,8 +2121,8 @@
      24.835467576409076,
      10.50775467339888
     ],
-    "rank": 6,
-    "needN": 6,
+    "rank": 7,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -2117,8 +2144,8 @@
      22.33256435360774,
      24.29193827396976
     ],
-    "rank": 7,
-    "needN": 3,
+    "rank": 8,
+    "needN": 4,
     "reasons": [
      "top",
      "unvalued"
@@ -2142,8 +2169,8 @@
      24.10007903813605,
      10.76391462037801
     ],
-    "rank": 8,
-    "needN": 7,
+    "rank": 9,
+    "needN": 8,
     "reasons": [
      "top",
      "guide"
@@ -2166,34 +2193,11 @@
      22.975606911923695,
      9.97050234485971
     ],
-    "rank": 9,
-    "needN": 8,
+    "rank": 10,
+    "needN": 9,
     "reasons": [
      "top",
      "guide"
-    ]
-   },
-   {
-    "slot": "feet",
-    "id": 273911,
-    "name": "Justice Greaves",
-    "stats": [
-     22.955530890147934,
-     22.182546238677748,
-     22.973584656287233
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     22.955530890147934,
-     22.182546238677748,
-     22.973584656287233
-    ],
-    "rank": 10,
-    "needN": 4,
-    "reasons": [
-     "top"
     ]
    },
    {
@@ -2237,11 +2241,36 @@
      9.59600682280243
     ],
     "rank": 12,
-    "needN": 9,
+    "needN": 10,
     "reasons": [
      "top",
      "guide"
     ]
+   },
+   {
+    "slot": "feet",
+    "id": 273919,
+    "name": "Justice Sabatons",
+    "stats": [
+     18.49409497421954,
+     16.777499091766998,
+     18.5182223878027
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.7740834863932378,
+    "total": [
+     22.268178460612777,
+     20.551582578160236,
+     22.29230587419594
+    ],
+    "rank": 13,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battleplate: 3 piece bonus not modelled"
    },
    {
     "slot": "feet",
@@ -2260,7 +2289,7 @@
      19.974709694881007,
      22.26385629489301
     ],
-    "rank": 13,
+    "rank": 14,
     "needN": 6,
     "reasons": [
      "top",
@@ -2284,8 +2313,8 @@
      19.47360994402979,
      3.5003053635928607
     ],
-    "rank": 14,
-    "needN": 14,
+    "rank": 15,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -2307,34 +2336,11 @@
      17.909594784643595,
      18.656784299425006
     ],
-    "rank": 15,
-    "needN": 7,
-    "reasons": [
-     "top",
-     "guide"
-    ]
-   },
-   {
-    "slot": "feet",
-    "id": 273919,
-    "name": "Justice Sabatons",
-    "stats": [
-     18.49409497421954,
-     16.777499091766998,
-     18.5182223878027
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     18.49409497421954,
-     16.777499091766998,
-     18.5182223878027
-    ],
     "rank": 16,
     "needN": 8,
     "reasons": [
-     "top"
+     "top",
+     "guide"
     ]
    },
    {
@@ -2503,6 +2509,31 @@
    },
    {
     "slot": "feet",
+    "id": 273915,
+    "name": "Justice Treads",
+    "stats": [
+     14.30700407560479,
+     13.930711115071439,
+     14.319752160905027
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9547989681724971,
+    "total": [
+     15.261803043777286,
+     14.885510083243936,
+     15.274551129077524
+    ],
+    "rank": 24,
+    "needN": 17,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
     "id": 16711,
     "name": "Shadowcraft Boots",
     "stats": [
@@ -2518,7 +2549,7 @@
      15.098250904354659,
      11.087051297017233
     ],
-    "rank": 24,
+    "rank": 25,
     "needN": 24,
     "reasons": [
      "unvalued"
@@ -2542,8 +2573,8 @@
      14.358189151554352,
      14.80850000784906
     ],
-    "rank": 25,
-    "needN": 18,
+    "rank": 26,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -2565,8 +2596,8 @@
      14.263138216605547,
      14.728786036368582
     ],
-    "rank": 26,
-    "needN": 19,
+    "rank": 27,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -2588,10 +2619,10 @@
      14.352598655046974,
      14.703779954949736
     ],
-    "rank": 27,
-    "needN": 20,
+    "rank": 28,
+    "needN": 21,
     "reasons": [
-     "top"
+     "set partner"
     ]
    },
    {
@@ -3182,7 +3213,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -3229,7 +3261,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -4020,17 +4053,19 @@
     ],
     "effects": 0,
     "weapon": 0,
-    "set": 0,
+    "set": 3.5060419455336613,
     "total": [
-     17.241653228325127,
-     28.63886717195031,
-     17.322799678933322
+     20.747695173858787,
+     32.14490911748397,
+     20.828841624466982
     ],
     "rank": 2,
     "needN": 2,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battlegear: 3 piece bonus not modelled"
    },
    {
     "slot": "hands",
@@ -4148,7 +4183,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "hands",
@@ -4382,7 +4418,7 @@
      20.54091308201243
     ],
     "rank": 17,
-    "needN": 7,
+    "needN": 8,
     "reasons": [
      "top",
      "guide"
@@ -4406,7 +4442,7 @@
      20.35258144508787
     ],
     "rank": 18,
-    "needN": 8,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -4452,7 +4488,7 @@
      19.155221844196504
     ],
     "rank": 20,
-    "needN": 9,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -4475,7 +4511,7 @@
      18.73781497402937
     ],
     "rank": 21,
-    "needN": 10,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -4498,7 +4534,7 @@
      18.53623799956069
     ],
     "rank": 22,
-    "needN": 11,
+    "needN": 12,
     "reasons": [
      "top",
      "guide"
@@ -4545,7 +4581,7 @@
      17.825631487554467
     ],
     "rank": 24,
-    "needN": 12,
+    "needN": 13,
     "reasons": [
      "top"
     ]
@@ -4568,7 +4604,7 @@
      17.39873624183945
     ],
     "rank": 25,
-    "needN": 13,
+    "needN": 14,
     "reasons": [
      "top",
      "unvalued"
@@ -4593,7 +4629,7 @@
      17.37719124376253
     ],
     "rank": 26,
-    "needN": 13,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -4692,6 +4728,31 @@
    },
    {
     "slot": "hands",
+    "id": 273917,
+    "name": "Justice Handguards",
+    "stats": [
+     12.381450239433946,
+     11.84031564724452,
+     12.41959445829212
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.7740834863932378,
+    "total": [
+     16.155533725827183,
+     15.614399133637757,
+     16.19367794468536
+    ],
+    "rank": 31,
+    "needN": 20,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battleplate: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
     "id": 272096,
     "name": "Raider Gauntlets",
     "stats": [
@@ -4707,7 +4768,7 @@
      15.611153494698103,
      16.180234385646344
     ],
-    "rank": 31,
+    "rank": 32,
     "needN": 20,
     "reasons": [
      "top"
@@ -4730,8 +4791,8 @@
      15.562519456970438,
      16.030891521844865
     ],
-    "rank": 32,
-    "needN": 21,
+    "rank": 33,
+    "needN": 22,
     "reasons": [
      "guide"
     ]
@@ -4753,8 +4814,8 @@
      15.465538747008468,
      15.846163862088616
     ],
-    "rank": 33,
-    "needN": 22,
+    "rank": 34,
+    "needN": 23,
     "reasons": [
      "guide"
     ]
@@ -4776,8 +4837,8 @@
      12.978519808189937,
      13.31981138911965
     ],
-    "rank": 44,
-    "needN": 31,
+    "rank": 45,
+    "needN": 32,
     "reasons": [
      "guide"
     ]
@@ -4799,8 +4860,8 @@
      12.469532166099494,
      12.89359525579585
     ],
-    "rank": 50,
-    "needN": 39,
+    "rank": 51,
+    "needN": 40,
     "reasons": [
      "unvalued"
     ],
@@ -4823,8 +4884,8 @@
      12.147296563881678,
      12.696111548970531
     ],
-    "rank": 54,
-    "needN": 43,
+    "rank": 55,
+    "needN": 44,
     "reasons": [
      "unvalued"
     ],
@@ -4847,8 +4908,8 @@
      12.332772079605016,
      12.559520564994331
     ],
-    "rank": 60,
-    "needN": 47,
+    "rank": 61,
+    "needN": 48,
     "reasons": [
      "unvalued"
     ],
@@ -4926,6 +4987,30 @@
    },
    {
     "slot": "hands",
+    "id": 273913,
+    "name": "Justice Gloves",
+    "stats": [
+     10.581373772429151,
+     10.112484345581807,
+     10.60835306244472
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9547989681724971,
+    "total": [
+     11.536172740601648,
+     11.067283313754304,
+     11.563152030617218
+    ],
+    "rank": 84,
+    "needN": 73,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Justice Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
     "id": 279264,
     "name": "Heavy Thorium Gauntlets",
     "stats": [
@@ -4941,8 +5026,8 @@
      10.815648678241041,
      11.343442066027945
     ],
-    "rank": 88,
-    "needN": 78,
+    "rank": 89,
+    "needN": 79,
     "reasons": [
      "guide"
     ]
@@ -4964,8 +5049,8 @@
      10.663629841833085,
      11.183853268192696
     ],
-    "rank": 90,
-    "needN": 80,
+    "rank": 91,
+    "needN": 81,
     "reasons": [
      "guide"
     ]
@@ -4987,8 +5072,8 @@
      10.946288436586105,
      11.106576820746417
     ],
-    "rank": 93,
-    "needN": 82,
+    "rank": 94,
+    "needN": 83,
     "reasons": [
      "unvalued"
     ],
@@ -5184,7 +5269,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -6278,7 +6364,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "legs",
@@ -6354,6 +6441,31 @@
    },
    {
     "slot": "legs",
+    "id": 273916,
+    "name": "Justice Legguards",
+    "stats": [
+     14.170727097767887,
+     29.77185531622238,
+     14.274438695923124
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.7740834863932378,
+    "total": [
+     17.944810584161125,
+     33.545938802615616,
+     18.04852218231636
+    ],
+    "rank": 6,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battleplate: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
     "id": 252606,
     "name": "Pristine Scorpid Leggings",
     "stats": [
@@ -6369,7 +6481,7 @@
      32.05796765411677,
      33.32903996776864
     ],
-    "rank": 6,
+    "rank": 7,
     "needN": 2,
     "reasons": [
      "top",
@@ -6393,8 +6505,8 @@
      33.29409079461092,
      20.793762131526464
     ],
-    "rank": 7,
-    "needN": 6,
+    "rank": 8,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -6416,8 +6528,8 @@
      33.26917041056386,
      20.76758274034613
     ],
-    "rank": 8,
-    "needN": 7,
+    "rank": 9,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -6439,7 +6551,7 @@
      30.72094344371333,
      31.75881802399973
     ],
-    "rank": 9,
+    "rank": 10,
     "needN": 3,
     "reasons": [
      "top",
@@ -6464,11 +6576,36 @@
      30.31296069520256,
      31.501929350339005
     ],
-    "rank": 10,
+    "rank": 11,
     "needN": 4,
     "reasons": [
      "top"
     ]
+   },
+   {
+    "slot": "legs",
+    "id": 273908,
+    "name": "Justice Leggings",
+    "stats": [
+     26.61223782633785,
+     25.670530304081566,
+     26.632848918151748
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.5060419455336613,
+    "total": [
+     30.11827977187151,
+     29.176572249615226,
+     30.138890863685408
+    ],
+    "rank": 12,
+    "needN": 5,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battlegear: 3 piece bonus not modelled"
    },
    {
     "slot": "legs",
@@ -6487,34 +6624,11 @@
      28.671726016428558,
      29.779747505371887
     ],
-    "rank": 11,
-    "needN": 5,
+    "rank": 13,
+    "needN": 6,
     "reasons": [
      "top",
      "guide"
-    ]
-   },
-   {
-    "slot": "legs",
-    "id": 273916,
-    "name": "Justice Legguards",
-    "stats": [
-     14.170727097767887,
-     29.77185531622238,
-     14.274438695923124
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     14.170727097767887,
-     29.77185531622238,
-     14.274438695923124
-    ],
-    "rank": 12,
-    "needN": 11,
-    "reasons": [
-     "top"
     ]
    },
    {
@@ -6534,8 +6648,8 @@
      26.70387762265813,
      29.052521054706347
     ],
-    "rank": 13,
-    "needN": 6,
+    "rank": 14,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -6557,8 +6671,8 @@
      27.814161322419686,
      14.752300854711011
     ],
-    "rank": 14,
-    "needN": 13,
+    "rank": 15,
+    "needN": 14,
     "reasons": [
      "top",
      "guide"
@@ -6581,8 +6695,8 @@
      26.631692327467803,
      27.740890571200136
     ],
-    "rank": 15,
-    "needN": 7,
+    "rank": 16,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -6604,8 +6718,8 @@
      26.350769315508202,
      27.346262168262854
     ],
-    "rank": 16,
-    "needN": 8,
+    "rank": 17,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -6627,8 +6741,8 @@
      27.013953168885173,
      13.627221544375988
     ],
-    "rank": 17,
-    "needN": 14,
+    "rank": 18,
+    "needN": 15,
     "reasons": [
      "top",
      "guide"
@@ -6651,8 +6765,8 @@
      26.239102718838883,
      26.957940895954167
     ],
-    "rank": 18,
-    "needN": 9,
+    "rank": 19,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -6674,8 +6788,8 @@
      25.94932978060444,
      26.779068296489168
     ],
-    "rank": 19,
-    "needN": 11,
+    "rank": 20,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -6697,34 +6811,11 @@
      26.25649394014272,
      26.7613838057282
     ],
-    "rank": 20,
-    "needN": 11,
+    "rank": 21,
+    "needN": 12,
     "reasons": [
      "top",
      "guide"
-    ]
-   },
-   {
-    "slot": "legs",
-    "id": 273908,
-    "name": "Justice Leggings",
-    "stats": [
-     26.61223782633785,
-     25.670530304081566,
-     26.632848918151748
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     26.61223782633785,
-     25.670530304081566,
-     26.632848918151748
-    ],
-    "rank": 21,
-    "needN": 13,
-    "reasons": [
-     "top"
     ]
    },
    {
@@ -6768,7 +6859,7 @@
      13.074801865441023
     ],
     "rank": 23,
-    "needN": 17,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -7104,6 +7195,30 @@
    },
    {
     "slot": "legs",
+    "id": 273912,
+    "name": "Justice Legplates",
+    "stats": [
+     17.799708460515298,
+     17.27004505354216,
+     17.822647254332797
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9547989681724971,
+    "total": [
+     18.754507428687795,
+     18.224844021714656,
+     18.777446222505294
+    ],
+    "rank": 45,
+    "needN": 39,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Justice Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
     "id": 16678,
     "name": "Beaststalker's Pants",
     "stats": [
@@ -7119,8 +7234,8 @@
      18.43339034919239,
      18.727646634482227
     ],
-    "rank": 46,
-    "needN": 39,
+    "rank": 47,
+    "needN": 40,
     "reasons": [
      "unvalued"
     ],
@@ -7144,7 +7259,7 @@
      16.750416434994804
     ],
     "rank": 63,
-    "needN": 56,
+    "needN": 57,
     "reasons": [
      "unvalued"
     ],
@@ -7168,7 +7283,7 @@
      15.34522186008256
     ],
     "rank": 83,
-    "needN": 75,
+    "needN": 76,
     "reasons": [
      "set partner"
     ]
@@ -7412,7 +7527,8 @@
      "top",
      "top two-hand",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -9076,7 +9192,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "neck",
@@ -10394,7 +10511,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",
@@ -10540,6 +10658,31 @@
    },
    {
     "slot": "shoulder",
+    "id": 273910,
+    "name": "Justice Spaulders",
+    "stats": [
+     17.430563857880006,
+     28.814146912121117,
+     17.506545528861484
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.5060419455336613,
+    "total": [
+     20.936605803413666,
+     32.32018885765478,
+     21.012587474395144
+    ],
+    "rank": 3,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Justice Battlegear: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 278607,
     "name": "Auroral Epaulets",
     "stats": [
@@ -10555,12 +10698,13 @@
      32.133548631891884,
      19.575837485418642
     ],
-    "rank": 3,
-    "needN": 3,
+    "rank": 4,
+    "needN": 4,
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "shoulder",
@@ -10579,8 +10723,8 @@
      31.367482752880846,
      18.578181426626006
     ],
-    "rank": 4,
-    "needN": 4,
+    "rank": 5,
+    "needN": 5,
     "reasons": [
      "top"
     ]
@@ -10601,29 +10745,6 @@
      16.370699124360385,
      29.173297895594207,
      16.471346747029166
-    ],
-    "rank": 5,
-    "needN": 5,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "shoulder",
-    "id": 273910,
-    "name": "Justice Spaulders",
-    "stats": [
-     17.430563857880006,
-     28.814146912121117,
-     17.506545528861484
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     17.430563857880006,
-     28.814146912121117,
-     17.506545528861484
     ],
     "rank": 6,
     "needN": 6,
@@ -10793,7 +10914,7 @@
      18.699108603677562
     ],
     "rank": 13,
-    "needN": 8,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -10935,7 +11056,7 @@
      19.602585451199282
     ],
     "rank": 19,
-    "needN": 4,
+    "needN": 5,
     "reasons": [
      "top",
      "guide"
@@ -10959,7 +11080,7 @@
      19.23113553893549
     ],
     "rank": 20,
-    "needN": 6,
+    "needN": 7,
     "reasons": [
      "top",
      "guide"
@@ -10983,7 +11104,7 @@
      18.966092155446567
     ],
     "rank": 21,
-    "needN": 7,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -11006,7 +11127,7 @@
      18.624506889353377
     ],
     "rank": 22,
-    "needN": 10,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -11029,7 +11150,7 @@
      18.624506889353377
     ],
     "rank": 23,
-    "needN": 9,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -11052,7 +11173,7 @@
      18.591539476174283
     ],
     "rank": 24,
-    "needN": 11,
+    "needN": 12,
     "reasons": [
      "top",
      "guide"
@@ -11076,7 +11197,7 @@
      18.035001178786437
     ],
     "rank": 25,
-    "needN": 13,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -11099,7 +11220,7 @@
      17.832244864426222
     ],
     "rank": 26,
-    "needN": 14,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -11222,6 +11343,30 @@
    },
    {
     "slot": "shoulder",
+    "id": 273914,
+    "name": "Justice Epaulets",
+    "stats": [
+     14.01749158630945,
+     13.654477706527832,
+     14.029967433521614
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9547989681724971,
+    "total": [
+     14.972290554481948,
+     14.609276674700329,
+     14.984766401694111
+    ],
+    "rank": 36,
+    "needN": 26,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Justice Armor: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 16708,
     "name": "Shadowcraft Spaulders",
     "stats": [
@@ -11238,7 +11383,7 @@
      11.29819794046853
     ],
     "rank": 41,
-    "needN": 37,
+    "needN": 38,
     "reasons": [
      "unvalued"
     ],
@@ -11294,6 +11439,30 @@
    },
    {
     "slot": "shoulder",
+    "id": 273918,
+    "name": "Justice Pauldrons",
+    "stats": [
+     9.443173717350003,
+     9.029199867129552,
+     9.471479040631143
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 3.7740834863932378,
+    "total": [
+     13.217257203743241,
+     12.80328335352279,
+     13.245562527024381
+    ],
+    "rank": 48,
+    "needN": 40,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Justice Battleplate: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 16689,
     "name": "Magister's Mantle",
     "stats": [
@@ -11309,8 +11478,8 @@
      12.722078760976105,
      13.220900850680612
     ],
-    "rank": 48,
-    "needN": 40,
+    "rank": 49,
+    "needN": 41,
     "reasons": [
      "unvalued"
     ],
@@ -11333,8 +11502,8 @@
      12.737853625025322,
      13.165884943469655
     ],
-    "rank": 49,
-    "needN": 41,
+    "rank": 50,
+    "needN": 42,
     "reasons": [
      "set partner"
     ]
@@ -11356,8 +11525,8 @@
      12.036642760193823,
      12.501482594518647
     ],
-    "rank": 57,
-    "needN": 48,
+    "rank": 58,
+    "needN": 49,
     "reasons": [
      "unvalued"
     ],
@@ -11380,8 +11549,8 @@
      12.03386162666606,
      12.32142138501467
     ],
-    "rank": 61,
-    "needN": 51,
+    "rank": 62,
+    "needN": 52,
     "reasons": [
      "guide"
     ],
@@ -11404,8 +11573,8 @@
      10.942593155101628,
      11.463407242223306
     ],
-    "rank": 80,
-    "needN": 71,
+    "rank": 81,
+    "needN": 72,
     "reasons": [
      "set partner"
     ]
@@ -11427,8 +11596,8 @@
      10.730908594932547,
      11.132486743322891
     ],
-    "rank": 83,
-    "needN": 75,
+    "rank": 84,
+    "needN": 76,
     "reasons": [
      "unvalued"
     ],
@@ -11451,8 +11620,8 @@
      10.50740448249904,
      10.88850289135591
     ],
-    "rank": 89,
-    "needN": 80,
+    "rank": 90,
+    "needN": 81,
     "reasons": [
      "unvalued"
     ],
@@ -11475,8 +11644,8 @@
      10.500747630368508,
      10.886872177650384
     ],
-    "rank": 90,
-    "needN": 81,
+    "rank": 91,
+    "needN": 82,
     "reasons": [
      "set partner"
     ]
@@ -11498,8 +11667,8 @@
      10.030582611478383,
      10.374806318041488
     ],
-    "rank": 105,
-    "needN": 97,
+    "rank": 106,
+    "needN": 98,
     "reasons": [
      "unvalued"
     ],
@@ -11522,8 +11691,8 @@
      9.813099474676571,
      10.165630056561968
     ],
-    "rank": 108,
-    "needN": 100,
+    "rank": 109,
+    "needN": 101,
     "reasons": [
      "set partner"
     ]
@@ -11545,8 +11714,8 @@
      9.607530282848952,
      9.913668481297846
     ],
-    "rank": 120,
-    "needN": 111,
+    "rank": 121,
+    "needN": 112,
     "reasons": [
      "unvalued"
     ],
@@ -11671,7 +11840,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -11719,7 +11889,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -13150,7 +13321,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "waist",
@@ -14275,7 +14447,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "wrist",

@@ -3,8 +3,8 @@
   "use_dur": 90,
   "dps": 1056.88,
   "iters": 10000,
-  "made": "2026-12-10",
-  "sim": "5eb22a30ca39",
+  "made": "2026-12-11",
+  "sim": "92bac1e26f11",
   "set": [12640,278323,278607,278539,280928,279494,278239,278616,278932,280926,19325,278921,10455,13965,647,272435],
   "items": {
     "647": {"name":"Destiny","dps":51.7},
@@ -134,6 +134,7 @@
     "278435": {"name":"Bands of the Abyss","dps":0,"conditional":[{"label":"vs Undead","dps":5.2}]},
     "278449": {"name":"Tunic of the Restless","dps":0,"conditional":[{"label":"vs Undead","dps":4.4}]},
     "278473": {"name":"Sky-Shorn Bracers","dps":0,"conditional":[{"label":"vs Dragonkin","dps":3.2}]},
+    "278487": {"name":"Wild God's Favor","dps":0,"conditional":[{"label":"vs Beasts","dps":17.6}]},
     "278504": {"name":"Gharalis' Nightmare","dps":0,"conditional":[{"label":"vs Undead","dps":19.5}]},
     "278511": {"name":"Kaldorei Resistance Leggings","dps":0,"conditional":[{"label":"vs Demons","dps":6.4}]},
     "278524": {"name":"Moon Guard Warhelm","dps":0,"conditional":[{"label":"vs Demons","dps":4.4}]},

@@ -1,6 +1,6 @@
 # Shortlist: paladin_protection_balanced
 
-Made 2026-12-10 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `0f9ea04537bf5cb9524a`, in 13m59s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-11 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `bf6f7f10c59046fdb9ef`, in 12m29s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -24,7 +24,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Stalwart Helm (250599) | 216.9 |  |  |  | 216.9 | 303.2 | 218.3 | 211.1 | 211.0 | 219.2 | 222.0 | top, guide |  |
 | 2 | Lionheart Helm (12640) | 173.0 |  |  |  | 173.0 | 259.8 | 174.3 | 166.9 | 171.3 | 175.9 | 180.0 | top, guide |  |
-| 3 | Justice Greathelm (280937) | 206.5 |  |  | 12.7 | 219.2 | 226.5 | 219.6 | 221.6 | 244.5 | 195.0 | 197.6 | top, current: Justice Battleplate: 3 piece bonus not modelled |  |
+| 3 | Justice Greathelm (280937) | 206.5 |  |  | 12.7 | 219.2 | 226.5 | 219.6 | 221.6 | 244.5 | 195.0 | 197.6 | top, current: Justice Battleplate: 3 piece bonus not modelled | yes |
 | 4 | Judgement Crown (16955) | 232.0 |  |  |  | 232.0 | 237.4 | 232.2 | 224.4 | 223.1 | 233.6 | 237.9 | top, unvalued: Judgement Armor: 3 piece bonus not modelled |  |
 | 5 | Vanguard Greathelm (279490) | 215.2 |  |  |  | 215.2 | 224.9 | 215.4 | 218.3 | 221.4 | 213.7 | 218.2 | top |  |
 | 6 | Soulforge Greathelm (226976) | 189.3 |  |  | 20.7 | 209.9 | 214.2 | 210.0 | 203.8 | 204.5 | 212.4 | 216.7 | top |  |
@@ -82,7 +82,7 @@ Weights per point (the six largest):
 | 5 | Nacreous Shell Necklace (22403) | 50.2 |  |  |  | 50.2 | 92.7 | 50.9 | 50.6 | 49.8 | 51.9 | 52.6 | top, guide |  |
 | 6 | Orb of the Darkmoon (19426) | 85.2 |  |  |  | 85.2 | 85.1 | 85.3 | 86.1 | 84.6 | 88.5 | 89.7 | top, guide |  |
 | 7 | Gorget of Remorse (278475) | 65.8 |  |  |  | 65.8 | 88.9 | 66.2 | 66.3 | 62.4 | 65.4 | 68.0 | top |  |
-| 8 | Great Bear's Mark (278323) | 82.5 |  |  |  | 82.5 | 85.1 | 82.9 | 88.1 | 85.7 | 76.2 | 80.0 | top, current |  |
+| 8 | Great Bear's Mark (278323) | 82.5 |  |  |  | 82.5 | 85.1 | 82.9 | 88.1 | 85.7 | 76.2 | 80.0 | top, current | yes |
 | 9 | Star of Mystaria (12103) | 25.5 |  |  |  | 25.5 | 81.8 | 26.3 | 26.1 | 25.3 | 26.3 | 27.0 | top |  |
 | 10 | Amulet of the Darkmoon (19491) | 71.5 |  |  |  | 71.5 | 68.7 | 71.8 | 74.9 | 80.6 | 68.9 | 68.8 | top |  |
 | 11 | Beads of Ogre Might (22150) | 34.7 |  |  |  | 34.7 | 78.3 | 35.4 | 35.6 | 34.8 | 36.2 | 36.8 | top |  |
@@ -111,14 +111,14 @@ Weights per point (the six largest):
 | 86 | Lei of Lilies (1315) | 16.1 |  |  |  | 16.1 | 18.2 | 16.1 | 16.8 | 15.8 | 17.0 | 17.8 | unvalued: unmodelled use |  |
 | 91 | Lady Alizabeth's Pendant (13002) | 12.9 |  |  |  | 12.9 | 14.6 | 12.9 | 13.5 | 12.7 | 13.6 | 14.2 | guide |  |
 
-## shoulder (44 of 2195 options)
+## shoulder (43 of 2195 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Thundercrest Pauldrons (278297) | 162.4 |  |  |  | 162.4 | 210.9 | 163.3 | 167.2 | 175.4 | 157.2 | 159.7 | top, current |  |
+| 1 | Thundercrest Pauldrons (278297) | 162.4 |  |  |  | 162.4 | 210.9 | 163.3 | 167.2 | 175.4 | 157.2 | 159.7 | top, current | yes |
 | 2 | Justice Spaulders (280929) | 149.2 |  |  | 10.4 | 159.6 | 207.8 | 160.3 | 154.0 | 153.2 | 159.8 | 162.9 | top, guide: Justice Battlegear: 3 piece bonus not modelled |  |
-| 3 | Pauldrons of the Hollow God (278431) | 114.2 |  |  |  | 114.2 | 181.8 | 115.2 | 111.1 | 109.9 | 114.7 | 117.2 | top |  |
-| 4 | Justice Spaulders (273910) | 137.5 |  |  |  | 137.5 | 181.0 | 138.1 | 132.3 | 131.5 | 137.7 | 140.5 | top |  |
+| 3 | Justice Spaulders (273910) | 137.5 |  |  | 10.4 | 147.9 | 191.4 | 148.5 | 142.7 | 141.9 | 148.1 | 150.9 | top, unvalued: Justice Battlegear: 3 piece bonus not modelled |  |
+| 4 | Pauldrons of the Hollow God (278431) | 114.2 |  |  |  | 114.2 | 181.8 | 115.2 | 111.1 | 109.9 | 114.7 | 117.2 | top |  |
 | 5 | Darkspear Mantle (272107) | 169.5 |  |  |  | 169.5 | 177.5 | 169.6 | 164.8 | 164.9 | 171.6 | 176.5 | top |  |
 | 6 | Lightforge Spaulders (16729) | 110.8 |  |  | 21.8 | 132.6 | 176.8 | 133.2 | 128.8 | 129.7 | 130.7 | 133.3 | top, guide: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 7 | Soulforge Spaulders (226969) | 149.5 |  |  | 20.7 | 170.1 | 175.7 | 170.5 | 163.1 | 157.8 | 163.2 | 168.7 | top, guide |  |
@@ -132,17 +132,16 @@ Weights per point (the six largest):
 | 15 | Justice Epaulets (280935) | 142.9 |  |  | 6.9 | 149.8 | 156.0 | 149.9 | 144.0 | 145.0 | 150.3 | 154.4 | top, guide: Justice Armor: 3 piece bonus not modelled |  |
 | 16 | Defiler's Lamellar Spaulders (20184) | 149.7 |  |  |  | 149.7 | 153.3 | 149.9 | 146.3 | 151.6 | 145.0 | 147.3 | top |  |
 | 17 | Spaulders of the King's Hunt (278410) | 106.7 |  |  |  | 106.7 | 152.2 | 107.5 | 105.9 | 109.6 | 103.0 | 104.8 | top |  |
-| 18 | Stockade Pauldrons (14552) | 135.2 |  |  |  | 135.2 | 143.4 | 135.4 | 142.8 | 149.6 | 130.4 | 133.3 | top, guide |  |
-| 19 | Auroral Epaulets (278607) | 109.6 |  |  |  | 109.6 | 149.4 | 110.3 | 107.1 | 107.0 | 111.1 | 112.0 | top |  |
-| 20 | Dreamless Sky Epaulets (278441) | 103.4 |  |  |  | 103.4 | 146.2 | 104.2 | 103.0 | 101.6 | 106.1 | 107.7 | top |  |
-| 22 | Darkspear Pauldrons (272105) | 127.1 |  |  |  | 127.1 | 123.2 | 127.4 | 129.7 | 140.3 | 123.0 | 124.0 | top |  |
-| 23 | Justice Pauldrons (273918) | 130.3 |  |  |  | 130.3 | 138.0 | 130.5 | 131.1 | 133.8 | 127.2 | 130.2 | top |  |
-| 24 | Justice Epaulets (273914) | 132.0 |  |  |  | 132.0 | 137.5 | 132.1 | 126.6 | 127.7 | 132.5 | 136.3 | top |  |
+| 18 | Justice Pauldrons (273918) | 130.3 |  |  | 12.7 | 143.0 | 150.7 | 143.2 | 143.8 | 146.5 | 139.9 | 143.0 | top, unvalued: Justice Battleplate: 3 piece bonus not modelled |  |
+| 19 | Stockade Pauldrons (14552) | 135.2 |  |  |  | 135.2 | 143.4 | 135.4 | 142.8 | 149.6 | 130.4 | 133.3 | top, guide |  |
+| 20 | Auroral Epaulets (278607) | 109.6 |  |  |  | 109.6 | 149.4 | 110.3 | 107.1 | 107.0 | 111.1 | 112.0 | top |  |
+| 21 | Dreamless Sky Epaulets (278441) | 103.4 |  |  |  | 103.4 | 146.2 | 104.2 | 103.0 | 101.6 | 106.1 | 107.7 | top |  |
+| 22 | Justice Epaulets (273914) | 132.0 |  |  | 6.9 | 138.9 | 144.4 | 139.0 | 133.5 | 134.6 | 139.4 | 143.2 | top, unvalued: Justice Armor: 3 piece bonus not modelled |  |
+| 24 | Darkspear Pauldrons (272105) | 127.1 |  |  |  | 127.1 | 123.2 | 127.4 | 129.7 | 140.3 | 123.0 | 124.0 | top |  |
 | 25 | Spaulders of Valor (16733) | 120.3 |  |  | 9.0 | 129.3 | 135.4 | 129.5 | 131.0 | 136.4 | 124.9 | 127.2 | top, guide: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 26 | Slamshot Shoulders (13166) | 102.6 |  |  |  | 102.6 | 132.9 | 102.9 | 98.8 | 97.3 | 102.2 | 105.4 | guide |  |
 | 27 | Skyhowl Spaulder (278959) | 128.7 |  |  |  | 128.7 | 124.6 | 128.9 | 123.5 | 123.9 | 129.6 | 132.0 | top |  |
 | 28 | Blessed Plate Pauldrons (250586) | 106.0 |  |  | 21.8 | 127.7 | 131.3 | 127.8 | 124.0 | 123.5 | 128.2 | 130.2 | top |  |
-| 31 | Defiler's Leather Shoulders (20194) | 111.3 |  |  | 10.6 | 121.9 | 123.5 | 122.1 | 122.7 | 127.8 | 118.4 | 119.6 | top |  |
 | 32 | Savage Gladiator Shoulders (277117) | 79.7 |  |  |  | 79.7 | 127.7 | 80.3 | 78.3 | 76.9 | 80.9 | 83.1 | unvalued: set not in the sim |  |
 | 36 | Soulforge Epaulets (226979) | 99.4 |  |  | 20.7 | 120.1 | 126.4 | 120.1 | 114.4 | 114.0 | 118.4 | 121.1 | set partner |  |
 | 40 | Ebonsteel Spaulders (12557) | 117.7 |  |  |  | 117.7 | 124.5 | 117.8 | 113.8 | 116.2 | 114.5 | 117.2 | guide |  |
@@ -164,7 +163,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Astral Veil (278539) | 89.5 |  |  |  | 89.5 | 136.4 | 90.3 | 89.6 | 88.4 | 92.1 | 93.4 | top, current |  |
+| 1 | Astral Veil (278539) | 89.5 |  |  |  | 89.5 | 136.4 | 90.3 | 89.6 | 88.4 | 92.1 | 93.4 | top, current | yes |
 | 2 | Eskhandar's Pelt (18204) | 72.1 |  |  |  | 72.1 | 116.6 | 72.7 | 72.8 | 73.2 | 75.5 | 77.9 | top |  |
 | 3 | Cloak of the Unerring (278412) | 71.3 |  |  |  | 71.3 | 114.5 | 72.0 | 73.0 | 74.1 | 72.1 | 73.0 | top |  |
 | 4 | Arcanoweave Cloak (272411) | 65.6 |  |  |  | 65.6 | 106.3 | 66.3 | 65.0 | 64.8 | 67.1 | 67.6 | top, guide |  |
@@ -202,7 +201,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Convergence Plate (278500) | 264.6 |  |  |  | 264.6 | 271.0 | 264.8 | 257.6 | 260.2 | 263.0 | 267.5 | top |  |
-| 2 | Justice Breastplate (280928) | 236.2 |  |  | 10.4 | 246.6 | 255.2 | 247.2 | 236.8 | 228.2 | 237.1 | 245.6 | top, current: Justice Battlegear: 3 piece bonus not modelled |  |
+| 2 | Justice Breastplate (280928) | 236.2 |  |  | 10.4 | 246.6 | 255.2 | 247.2 | 236.8 | 228.2 | 237.1 | 245.6 | top, current: Justice Battlegear: 3 piece bonus not modelled | yes |
 | 3 | Soulforge Chestguards (226992) | 217.4 |  |  | 20.7 | 238.1 | 248.9 | 238.6 | 235.4 | 231.7 | 227.5 | 235.3 | top, guide |  |
 | 4 | Soulforge Breastplate (226973) | 216.0 |  |  | 20.7 | 236.7 | 242.0 | 236.8 | 229.2 | 230.1 | 238.9 | 243.8 | top |  |
 | 5 | Justice Chestguard (280941) | 206.6 |  |  | 12.7 | 219.3 | 228.7 | 219.6 | 220.1 | 243.3 | 193.7 | 196.7 | top, unvalued: Justice Battleplate: 3 piece bonus not modelled |  |
@@ -255,7 +254,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Dream Prison Shackles (278507) | 146.0 |  |  |  | 146.0 | 189.8 | 146.7 | 149.0 | 151.6 | 145.2 | 147.9 | top, current |  |
+| 1 | Dream Prison Shackles (278507) | 146.0 |  |  |  | 146.0 | 189.8 | 146.7 | 149.0 | 151.6 | 145.2 | 147.9 | top, current | yes |
 | 2 | Vambraces of Echoing Stone (279494) | 124.0 |  |  |  | 124.0 | 124.3 | 124.1 | 121.7 | 122.7 | 127.1 | 129.8 | top |  |
 | 3 | Battleborn Armbraces (12936) | 74.5 |  |  |  | 74.5 | 118.4 | 75.1 | 71.3 | 73.6 | 75.1 | 77.1 | top |  |
 | 4 | Bearclaw Bracers (278322) | 108.9 |  |  |  | 108.9 | 113.0 | 109.0 | 106.2 | 107.1 | 111.5 | 114.6 | top |  |
@@ -300,25 +299,25 @@ Weights per point (the six largest):
 | 140 | Devout Bracers (16697) | 28.6 |  |  | 20.4 | 49.0 | 49.9 | 49.1 | 48.8 | 48.1 | 49.7 | 50.3 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 171 | Magister's Bindings (16683) | 17.7 |  |  | 20.4 | 38.1 | 37.6 | 38.2 | 37.2 | 36.9 | 38.2 | 39.1 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## hands (44 of 2327 options)
+## hands (45 of 2327 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Storm Gauntlets (12632) | 101.1 | 132.7 |  |  | 233.7 | 278.1 | 234.4 | 232.0 | 231.3 | 235.3 | 236.9 | top, current |  |
+| 1 | Storm Gauntlets (12632) | 101.1 | 132.7 |  |  | 233.7 | 278.1 | 234.4 | 232.0 | 231.3 | 235.3 | 236.9 | top, current | yes |
 | 2 | Force Imbued Gauntlets (18383) | 84.7 | 126.9 |  |  | 211.6 | 219.9 | 211.7 | 215.3 | 220.4 | 206.6 | 208.9 | top, guide |  |
 | 3 | Justice Gauntlets (280925) | 150.3 |  |  | 10.4 | 160.8 | 208.7 | 161.5 | 156.5 | 155.1 | 162.0 | 165.1 | top, guide: Justice Battlegear: 3 piece bonus not modelled |  |
 | 4 | Fiery Plate Gauntlets (12631) | 50.9 | 137.0 |  |  | 187.9 | 192.1 | 187.9 | 180.8 | 182.5 | 184.9 | 186.9 | top |  |
-| 5 | Justice Gauntlets (273909) | 137.7 |  |  |  | 137.7 | 180.8 | 138.3 | 133.7 | 132.5 | 138.7 | 141.6 | top |  |
+| 5 | Justice Gauntlets (273909) | 137.7 |  |  | 10.4 | 148.1 | 191.2 | 148.7 | 144.1 | 142.9 | 149.2 | 152.0 | top, unvalued: Justice Battlegear: 3 piece bonus not modelled |  |
 | 6 | Thunderwake Handguards (278510) | 131.6 |  |  |  | 131.6 | 177.6 | 132.3 | 129.6 | 127.9 | 133.7 | 136.3 | top |  |
 | 7 | Great-Horn Gauntlets (278537) | 124.8 |  |  |  | 124.8 | 175.6 | 125.4 | 121.5 | 119.8 | 126.1 | 129.5 | top |  |
 | 8 | Suffocating Gauntlets (278418) | 144.2 |  |  |  | 144.2 | 152.0 | 144.4 | 149.0 | 172.1 | 120.6 | 122.3 | top |  |
 | 9 | Justice Handguards (280938) | 152.2 |  |  | 12.7 | 165.0 | 171.0 | 165.2 | 166.3 | 168.8 | 163.1 | 166.1 | top, guide: Justice Battleplate: 3 piece bonus not modelled |  |
 | 10 | Huntmaster's Gauntlets (278277) | 166.6 |  |  |  | 166.6 | 169.2 | 166.8 | 163.4 | 165.8 | 165.8 | 168.2 | top |  |
 | 11 | Soulforge Gauntlets (226975) | 133.8 |  |  | 20.7 | 154.5 | 157.0 | 154.6 | 150.2 | 151.5 | 156.5 | 159.7 | top, guide |  |
-| 12 | Soulforge Handguards (226990) | 121.7 |  |  | 20.7 | 142.4 | 148.7 | 142.7 | 146.3 | 157.0 | 137.3 | 139.7 | top, guide |  |
-| 13 | Voone's Vice Grips (13963) | 83.8 |  |  |  | 83.8 | 151.1 | 84.9 | 84.0 | 85.9 | 82.2 | 83.8 | top |  |
-| 14 | Venomclasp Gauntlets (278938) | 143.4 |  |  |  | 143.4 | 149.3 | 143.5 | 139.3 | 139.9 | 145.4 | 149.4 | top |  |
-| 15 | Justice Handguards (273917) | 140.6 |  |  |  | 140.6 | 146.3 | 140.7 | 142.2 | 144.9 | 138.6 | 141.4 | top |  |
+| 12 | Justice Handguards (273917) | 140.6 |  |  | 12.7 | 153.3 | 159.0 | 153.5 | 155.0 | 157.6 | 151.3 | 154.1 | top, unvalued: Justice Battleplate: 3 piece bonus not modelled |  |
+| 13 | Soulforge Handguards (226990) | 121.7 |  |  | 20.7 | 142.4 | 148.7 | 142.7 | 146.3 | 157.0 | 137.3 | 139.7 | top, guide |  |
+| 14 | Voone's Vice Grips (13963) | 83.8 |  |  |  | 83.8 | 151.1 | 84.9 | 84.0 | 85.9 | 82.2 | 83.8 | top |  |
+| 15 | Venomclasp Gauntlets (278938) | 143.4 |  |  |  | 143.4 | 149.3 | 143.5 | 139.3 | 139.9 | 145.4 | 149.4 | top |  |
 | 16 | Raider Gauntlets (272095) | 137.4 |  |  |  | 137.4 | 141.5 | 137.5 | 134.9 | 137.7 | 135.8 | 138.1 | top |  |
 | 17 | Heavy Thorium Gauntlets (279264) | 119.4 |  |  |  | 119.4 | 126.5 | 119.6 | 129.2 | 138.2 | 113.8 | 115.9 | top, guide |  |
 | 18 | Starbreaker Gauntlets (278496) | 128.1 |  |  |  | 128.1 | 132.4 | 128.1 | 126.2 | 126.4 | 132.1 | 135.7 | top |  |
@@ -334,12 +333,13 @@ Weights per point (the six largest):
 | 39 | Blessed Plate Gauntlet (250588) | 88.4 |  |  | 21.8 | 110.2 | 115.3 | 110.2 | 107.5 | 106.5 | 110.8 | 113.0 | set partner |  |
 | 46 | Soulforge Fists (226982) | 86.2 |  |  | 20.7 | 106.9 | 111.6 | 106.9 | 102.5 | 102.0 | 105.9 | 108.1 | set partner |  |
 | 47 | Sentinel's Gloves (250552) | 93.4 |  |  |  | 93.4 | 100.5 | 93.5 | 103.2 | 111.2 | 88.0 | 89.9 | guide |  |
-| 51 | Gauntlets of Valor (16737) | 94.9 |  |  | 9.0 | 103.8 | 108.6 | 103.9 | 105.3 | 109.1 | 101.3 | 103.1 | unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 52 | Bloodmail Gauntlets (14615) | 90.2 |  |  | 13.9 | 104.1 | 105.7 | 104.1 | 101.7 | 103.0 | 106.3 | 108.8 | set partner |  |
-| 54 | Stonegrip Gauntlets (13072) | 92.3 |  |  |  | 92.3 | 99.3 | 92.4 | 100.5 | 107.8 | 87.0 | 89.0 | guide |  |
-| 60 | Lightforge Gauntlets (16724) | 77.9 |  |  | 21.8 | 99.7 | 104.7 | 99.7 | 95.7 | 95.3 | 99.3 | 101.3 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 61 | Stormshroud Gloves (21278) | 54.6 |  |  | 7.7 | 62.3 | 104.3 | 62.9 | 61.2 | 63.2 | 64.0 | 65.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 63 | Dreadmist Wraps (16705) | 38.2 |  |  | 20.4 | 58.7 | 103.9 | 59.3 | 58.9 | 57.7 | 59.6 | 60.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 50 | Justice Gloves (273913) | 97.9 |  |  | 6.9 | 104.8 | 110.2 | 104.9 | 100.0 | 99.1 | 103.7 | 106.2 | unvalued: Justice Armor: 3 piece bonus not modelled |  |
+| 52 | Gauntlets of Valor (16737) | 94.9 |  |  | 9.0 | 103.8 | 108.6 | 103.9 | 105.3 | 109.1 | 101.3 | 103.1 | unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 53 | Bloodmail Gauntlets (14615) | 90.2 |  |  | 13.9 | 104.1 | 105.7 | 104.1 | 101.7 | 103.0 | 106.3 | 108.8 | set partner |  |
+| 55 | Stonegrip Gauntlets (13072) | 92.3 |  |  |  | 92.3 | 99.3 | 92.4 | 100.5 | 107.8 | 87.0 | 89.0 | guide |  |
+| 61 | Lightforge Gauntlets (16724) | 77.9 |  |  | 21.8 | 99.7 | 104.7 | 99.7 | 95.7 | 95.3 | 99.3 | 101.3 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 62 | Stormshroud Gloves (21278) | 54.6 |  |  | 7.7 | 62.3 | 104.3 | 62.9 | 61.2 | 63.2 | 64.0 | 65.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 64 | Dreadmist Wraps (16705) | 38.2 |  |  | 20.4 | 58.7 | 103.9 | 59.3 | 58.9 | 57.7 | 59.6 | 60.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 71 | Deathbone Gauntlets (14622) | 82.0 |  |  | 5.2 | 87.2 | 94.0 | 87.4 | 94.7 | 102.2 | 80.7 | 82.6 | guide |  |
 | 90 | Imperial Plate Gauntlets (250589) | 73.9 |  |  | 12.9 | 86.9 | 92.4 | 86.9 | 84.0 | 83.1 | 87.0 | 89.1 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
 | 111 | Beaststalker's Gloves (16676) | 72.5 |  |  | 7.6 | 80.1 | 80.7 | 80.3 | 79.7 | 84.1 | 76.1 | 76.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
@@ -349,11 +349,11 @@ Weights per point (the six largest):
 | 186 | Devout Gloves (16692) | 35.5 |  |  | 20.4 | 55.9 | 57.0 | 56.0 | 55.4 | 54.7 | 56.6 | 57.4 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 198 | Wildheart Gloves (16717) | 25.3 |  |  | 26.0 | 51.3 | 51.4 | 51.3 | 49.6 | 49.8 | 50.8 | 51.2 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## waist (44 of 2161 options)
+## waist (43 of 2161 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Rootbound Girdle (278240) | 162.8 |  |  |  | 162.8 | 212.2 | 163.7 | 166.9 | 169.9 | 161.8 | 165.0 | top, current |  |
+| 1 | Rootbound Girdle (278240) | 162.8 |  |  |  | 162.8 | 212.2 | 163.7 | 166.9 | 169.9 | 161.8 | 165.0 | top, current | yes |
 | 2 | Girdle of the Drowned (278424) | 146.3 |  |  |  | 146.3 | 193.0 | 147.0 | 142.3 | 141.2 | 147.8 | 150.7 | top |  |
 | 3 | Primeval Beast Girdle (278393) | 181.2 |  |  |  | 181.2 | 185.5 | 181.3 | 185.3 | 189.4 | 179.8 | 182.7 | top |  |
 | 4 | Soulforge Belt (226971) | 110.5 |  |  | 20.7 | 131.1 | 177.9 | 131.8 | 127.4 | 126.6 | 131.5 | 133.9 | top, guide |  |
@@ -386,7 +386,6 @@ Weights per point (the six largest):
 | 48 | Officer's Waistguard (250571) | 98.5 |  |  |  | 98.5 | 101.7 | 98.7 | 97.2 | 99.8 | 96.7 | 98.3 | guide |  |
 | 49 | Bloodmail Belt (14614) | 84.5 |  |  | 13.9 | 98.4 | 98.9 | 98.6 | 98.2 | 101.6 | 96.2 | 97.2 | set partner |  |
 | 56 | Deathbone Girdle (14620) | 77.8 |  |  | 5.2 | 83.0 | 89.5 | 83.1 | 89.8 | 96.4 | 77.3 | 79.2 | guide |  |
-| 61 | Defiler's Leather Girdle (20190) | 79.6 |  |  | 10.6 | 90.2 | 91.0 | 90.2 | 88.8 | 90.3 | 92.6 | 94.6 | set partner |  |
 | 71 | Goregasher Support (275623) | 85.0 |  |  |  | 85.0 | 91.6 | 85.0 | 82.6 | 81.1 | 85.8 | 88.3 | guide |  |
 | 78 | Clutchlord's Support (275626) | 81.7 |  |  |  | 81.7 | 89.5 | 81.7 | 79.5 | 77.7 | 82.2 | 84.9 | guide |  |
 | 91 | Imperial Plate Belt (12424) | 66.3 |  |  | 12.9 | 79.2 | 84.0 | 79.2 | 76.9 | 76.0 | 79.6 | 81.4 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
@@ -405,10 +404,10 @@ Weights per point (the six largest):
 | 1 | Justice Legguards (280940) | 175.2 |  |  | 12.7 | 187.9 | 252.9 | 188.9 | 189.8 | 193.8 | 183.7 | 187.7 | top, guide: Justice Battleplate: 3 piece bonus not modelled |  |
 | 2 | Titanic Leggings (22385) | 161.3 |  |  |  | 161.3 | 249.4 | 162.5 | 155.0 | 157.4 | 162.9 | 166.3 | top |  |
 | 3 | Outrider's Plate Legguards (22651) | 197.1 |  |  |  | 197.1 | 249.1 | 197.7 | 192.0 | 191.8 | 200.5 | 205.9 | top |  |
-| 4 | Undertow Legplates (278932) | 233.7 |  |  |  | 233.7 | 233.4 | 233.8 | 225.7 | 229.0 | 237.5 | 241.7 | top, current |  |
-| 5 | Outrider's Chain Leggings (22673) | 183.8 |  |  |  | 183.8 | 223.5 | 184.8 | 185.4 | 198.8 | 177.1 | 178.8 | top |  |
-| 6 | Overgrowth Leggings (279516) | 175.4 |  |  |  | 175.4 | 222.6 | 176.2 | 172.3 | 170.0 | 177.9 | 181.4 | top |  |
-| 7 | Justice Legguards (273916) | 162.3 |  |  |  | 162.3 | 222.3 | 163.3 | 164.7 | 168.8 | 158.2 | 161.8 | top |  |
+| 4 | Undertow Legplates (278932) | 233.7 |  |  |  | 233.7 | 233.4 | 233.8 | 225.7 | 229.0 | 237.5 | 241.7 | top, current | yes |
+| 5 | Justice Legguards (273916) | 162.3 |  |  | 12.7 | 175.1 | 235.0 | 176.0 | 177.4 | 181.5 | 170.9 | 174.5 | top, unvalued: Justice Battleplate: 3 piece bonus not modelled |  |
+| 6 | Outrider's Chain Leggings (22673) | 183.8 |  |  |  | 183.8 | 223.5 | 184.8 | 185.4 | 198.8 | 177.1 | 178.8 | top |  |
+| 7 | Overgrowth Leggings (279516) | 175.4 |  |  |  | 175.4 | 222.6 | 176.2 | 172.3 | 170.0 | 177.9 | 181.4 | top |  |
 | 8 | Pristine Scorpid Leggings (252606) | 212.3 |  |  |  | 212.3 | 209.2 | 212.5 | 208.4 | 210.0 | 217.9 | 220.8 | top |  |
 | 9 | Soulforge Legguards (226988) | 189.0 |  |  | 20.7 | 209.7 | 219.0 | 209.9 | 212.9 | 220.1 | 213.9 | 217.7 | top, guide |  |
 | 10 | Mortal King Legguards (278486) | 208.5 |  |  |  | 208.5 | 214.2 | 208.7 | 204.8 | 210.0 | 207.8 | 212.2 | top |  |
@@ -416,8 +415,8 @@ Weights per point (the six largest):
 | 12 | Justice Leggings (280927) | 193.5 |  |  | 10.4 | 203.9 | 210.2 | 204.0 | 197.2 | 197.7 | 205.9 | 210.7 | top, guide: Justice Battlegear: 3 piece bonus not modelled |  |
 | 13 | Leggings of Ancient Council (278443) | 200.2 |  |  |  | 200.2 | 203.2 | 200.3 | 196.9 | 197.7 | 205.2 | 210.0 | top |  |
 | 14 | Talusguard Legplates (278920) | 182.0 |  |  |  | 182.0 | 193.7 | 182.2 | 186.4 | 201.6 | 167.5 | 170.9 | top |  |
-| 15 | Azerothium Legplates (279265) | 188.5 |  |  |  | 188.5 | 195.7 | 188.7 | 185.6 | 190.0 | 185.0 | 188.5 | top, guide |  |
-| 16 | Justice Leggings (273908) | 181.8 |  |  |  | 181.8 | 187.6 | 181.9 | 175.6 | 176.2 | 183.8 | 188.4 | top |  |
+| 15 | Justice Leggings (273908) | 181.8 |  |  | 10.4 | 192.2 | 198.0 | 192.3 | 186.0 | 186.6 | 194.2 | 198.8 | top, unvalued: Justice Battlegear: 3 piece bonus not modelled |  |
+| 16 | Azerothium Legplates (279265) | 188.5 |  |  |  | 188.5 | 195.7 | 188.7 | 185.6 | 190.0 | 185.0 | 188.5 | top, guide |  |
 | 17 | Justice Legplates (280933) | 172.9 |  |  | 6.9 | 179.8 | 187.0 | 179.9 | 173.0 | 173.6 | 180.3 | 185.1 | top, guide: Justice Armor: 3 piece bonus not modelled |  |
 | 18 | Legplates of Valor (16732) | 166.5 |  |  | 9.0 | 175.5 | 181.3 | 175.6 | 170.3 | 175.0 | 183.8 | 186.7 | top, guide: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 19 | Greatbear Legguards (278958) | 168.2 |  |  |  | 168.2 | 171.7 | 168.8 | 180.4 | 186.2 | 156.8 | 161.2 | top |  |
@@ -425,11 +424,11 @@ Weights per point (the six largest):
 | 21 | Wildweave Pants (278389) | 140.5 |  |  |  | 140.5 | 183.6 | 141.3 | 137.4 | 136.6 | 143.3 | 146.1 | top |  |
 | 22 | Soulforge Legplates (226972) | 154.8 |  |  | 20.7 | 175.4 | 182.1 | 175.5 | 169.0 | 168.0 | 175.4 | 179.0 | top |  |
 | 24 | Ironfeather Leggings (252486) | 169.7 |  |  |  | 169.7 | 164.4 | 169.9 | 166.9 | 168.6 | 174.2 | 176.3 | top |  |
-| 25 | Outrider's Leather Pants (22740) | 162.4 |  |  |  | 162.4 | 162.4 | 162.8 | 165.4 | 174.9 | 159.0 | 161.4 | top |  |
-| 26 | Magically Fortified Legguards (284261) | 162.9 |  |  |  | 162.9 | 173.0 | 163.0 | 165.4 | 168.2 | 160.7 | 164.6 | guide |  |
-| 27 | Enriched Thorium Leggings (250596) | 161.1 |  |  |  | 161.1 | 171.5 | 161.3 | 166.9 | 172.3 | 157.1 | 160.8 | top, guide |  |
-| 28 | Miststalker Leggings (278414) | 165.7 |  |  |  | 165.7 | 160.2 | 165.9 | 162.4 | 164.2 | 169.7 | 171.8 | top |  |
-| 29 | Justice Legplates (273912) | 162.7 |  |  |  | 162.7 | 169.3 | 162.8 | 156.4 | 157.1 | 163.4 | 167.9 | top |  |
+| 25 | Justice Legplates (273912) | 162.7 |  |  | 6.9 | 169.6 | 176.2 | 169.7 | 163.3 | 164.0 | 170.3 | 174.8 | top, unvalued: Justice Armor: 3 piece bonus not modelled |  |
+| 26 | Outrider's Leather Pants (22740) | 162.4 |  |  |  | 162.4 | 162.4 | 162.8 | 165.4 | 174.9 | 159.0 | 161.4 | top |  |
+| 27 | Magically Fortified Legguards (284261) | 162.9 |  |  |  | 162.9 | 173.0 | 163.0 | 165.4 | 168.2 | 160.7 | 164.6 | guide |  |
+| 28 | Enriched Thorium Leggings (250596) | 161.1 |  |  |  | 161.1 | 171.5 | 161.3 | 166.9 | 172.3 | 157.1 | 160.8 | top, guide |  |
+| 29 | Miststalker Leggings (278414) | 165.7 |  |  |  | 165.7 | 160.2 | 165.9 | 162.4 | 164.2 | 169.7 | 171.8 | top |  |
 | 30 | Blessed Plate Leggings (250591) | 136.7 |  |  | 21.8 | 158.5 | 166.2 | 158.6 | 154.4 | 152.8 | 159.4 | 162.8 | set partner |  |
 | 34 | Lightforge Legplates (16728) | 133.9 |  |  | 21.8 | 155.6 | 160.5 | 155.8 | 150.7 | 153.2 | 152.6 | 155.2 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 35 | Legplates of the Eternal Guardian (11927) | 117.4 |  |  |  | 117.4 | 123.5 | 117.8 | 127.0 | 159.8 | 85.0 | 85.1 | guide |  |
@@ -453,7 +452,7 @@ Weights per point (the six largest):
 | 184 | The Postmaster's Trousers (13389) | 70.6 |  |  | 12.4 | 83.0 | 83.7 | 83.1 | 82.1 | 81.0 | 84.4 | 85.7 | set partner |  |
 | 198 | Devout Skirt (16694) | 54.5 |  |  | 20.4 | 75.0 | 76.5 | 75.0 | 74.3 | 73.2 | 76.0 | 77.2 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## feet (50 of 2203 options)
+## feet (48 of 2203 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -461,11 +460,11 @@ Weights per point (the six largest):
 | 2 | Direclaw Greaves (278459) | 180.3 |  |  |  | 180.3 | 180.3 | 180.4 | 174.1 | 176.3 | 183.1 | 186.3 | top |  |
 | 3 | Justice Sabatons (280939) | 161.1 |  |  | 12.7 | 173.9 | 181.7 | 174.3 | 173.5 | 172.2 | 165.9 | 171.3 | top, current: Justice Battleplate: 3 piece bonus not modelled | yes |
 | 4 | Depleted Thorium Sabatons (279263) | 174.4 |  |  |  | 174.4 | 181.3 | 174.5 | 170.3 | 168.4 | 176.8 | 180.5 | top, guide |  |
-| 5 | Broodweaver's Sabatons (279496) | 158.7 |  |  |  | 158.7 | 164.7 | 158.8 | 152.4 | 151.5 | 158.4 | 161.8 | top |  |
-| 6 | Earthshaker Sabatons (278961) | 154.2 |  |  |  | 154.2 | 162.8 | 154.5 | 146.3 | 140.9 | 147.6 | 154.2 | top |  |
-| 7 | Justice Greaves (273911) | 155.4 |  |  |  | 155.4 | 158.3 | 155.5 | 150.3 | 151.6 | 157.6 | 161.2 | top |  |
-| 8 | Boots of Emerald Lightning (278444) | 114.4 |  |  |  | 114.4 | 157.3 | 115.3 | 114.5 | 121.0 | 109.0 | 110.1 | top |  |
-| 9 | Justice Sabatons (273919) | 150.0 |  |  |  | 150.0 | 157.1 | 150.3 | 150.2 | 149.5 | 142.7 | 147.6 | top |  |
+| 5 | Justice Greaves (273911) | 155.4 |  |  | 10.4 | 165.8 | 168.7 | 165.9 | 160.7 | 162.1 | 168.0 | 171.6 | top, unvalued: Justice Battlegear: 3 piece bonus not modelled |  |
+| 6 | Justice Sabatons (273919) | 150.0 |  |  | 12.7 | 162.7 | 169.8 | 163.1 | 162.9 | 162.2 | 155.5 | 160.4 | top, unvalued: Justice Battleplate: 3 piece bonus not modelled |  |
+| 7 | Broodweaver's Sabatons (279496) | 158.7 |  |  |  | 158.7 | 164.7 | 158.8 | 152.4 | 151.5 | 158.4 | 161.8 | top |  |
+| 8 | Earthshaker Sabatons (278961) | 154.2 |  |  |  | 154.2 | 162.8 | 154.5 | 146.3 | 140.9 | 147.6 | 154.2 | top |  |
+| 9 | Boots of Emerald Lightning (278444) | 114.4 |  |  |  | 114.4 | 157.3 | 115.3 | 114.5 | 121.0 | 109.0 | 110.1 | top |  |
 | 10 | Soulforge Warboots (226974) | 131.5 |  |  | 20.7 | 152.2 | 156.9 | 152.2 | 146.8 | 145.9 | 152.3 | 155.1 | top, guide |  |
 | 11 | Soulforge Sabatons (226991) | 124.7 |  |  | 20.7 | 145.4 | 154.3 | 145.5 | 144.8 | 145.3 | 143.9 | 147.4 | top, guide |  |
 | 12 | Summitrider Footpads (278274) | 71.0 |  |  |  | 71.0 | 152.7 | 72.1 | 70.9 | 68.9 | 72.3 | 74.5 | top |  |
@@ -476,12 +475,11 @@ Weights per point (the six largest):
 | 17 | Monolith Sabatons (278439) | 123.5 |  |  |  | 123.5 | 131.3 | 123.6 | 130.5 | 137.8 | 118.7 | 121.1 | top |  |
 | 18 | Stillwater Striders (278930) | 125.6 |  |  |  | 125.6 | 123.2 | 125.9 | 128.3 | 137.4 | 122.7 | 124.1 | top |  |
 | 19 | Rootbreaker Boots (278214) | 132.8 |  |  |  | 132.8 | 137.3 | 133.0 | 130.0 | 133.6 | 129.5 | 131.8 | top |  |
-| 20 | Warder's Sabatons (250563) | 118.0 |  |  |  | 118.0 | 123.5 | 118.2 | 125.0 | 131.5 | 113.9 | 115.9 | top, guide |  |
-| 21 | Froststride Sabatons (278316) | 123.4 |  |  |  | 123.4 | 131.2 | 123.4 | 118.3 | 116.9 | 122.8 | 126.2 | top |  |
-| 22 | Greaves of Withering Despair (22240) | 85.9 |  |  |  | 85.9 | 131.0 | 86.6 | 83.9 | 83.0 | 86.6 | 88.4 | top |  |
-| 23 | Defiler's Plate Greaves (20208) | 115.6 |  |  | 10.6 | 126.2 | 130.1 | 126.4 | 123.6 | 127.2 | 123.0 | 125.0 | top |  |
-| 24 | Fallen Grove Sabatons (278253) | 121.2 |  |  |  | 121.2 | 130.0 | 121.2 | 116.9 | 115.3 | 121.1 | 124.6 | top |  |
-| 25 | Justice Treads (273915) | 125.3 |  |  |  | 125.3 | 129.8 | 125.4 | 119.8 | 120.9 | 125.5 | 129.1 | top |  |
+| 20 | Justice Treads (273915) | 125.3 |  |  | 6.9 | 132.2 | 136.7 | 132.3 | 126.7 | 127.8 | 132.4 | 136.0 | top, unvalued: Justice Armor: 3 piece bonus not modelled |  |
+| 21 | Warder's Sabatons (250563) | 118.0 |  |  |  | 118.0 | 123.5 | 118.2 | 125.0 | 131.5 | 113.9 | 115.9 | top, guide |  |
+| 22 | Froststride Sabatons (278316) | 123.4 |  |  |  | 123.4 | 131.2 | 123.4 | 118.3 | 116.9 | 122.8 | 126.2 | top |  |
+| 24 | Defiler's Plate Greaves (20208) | 115.6 |  |  | 10.6 | 126.2 | 130.1 | 126.4 | 123.6 | 127.2 | 123.0 | 125.0 | top |  |
+| 25 | Fallen Grove Sabatons (278253) | 121.2 |  |  |  | 121.2 | 130.0 | 121.2 | 116.9 | 115.3 | 121.1 | 124.6 | top |  |
 | 26 | Phasewalkers (278301) | 126.0 |  |  |  | 126.0 | 121.5 | 126.1 | 121.0 | 121.4 | 126.9 | 129.2 | top |  |
 | 27 | Snowrunners (278656) | 124.0 |  |  |  | 124.0 | 127.4 | 124.1 | 121.3 | 119.9 | 125.6 | 128.1 | top |  |
 | 28 | Foreststalker Treads (278480) | 118.9 |  |  |  | 118.9 | 118.7 | 119.2 | 121.1 | 127.6 | 117.8 | 119.8 | top |  |
@@ -499,7 +497,6 @@ Weights per point (the six largest):
 | 67 | Imperial Plate Boots (12426) | 80.6 |  |  | 12.9 | 93.5 | 99.5 | 93.5 | 90.1 | 89.3 | 93.5 | 95.7 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
 | 74 | Savage Gladiator Greaves (11731) | 92.3 |  |  |  | 92.3 | 93.6 | 92.5 | 92.7 | 97.0 | 89.4 | 90.5 | unvalued: set not in the sim |  |
 | 82 | Shadowcraft Boots (16711) | 76.3 |  |  | 7.6 | 83.9 | 94.9 | 84.3 | 86.1 | 92.8 | 79.2 | 79.3 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 83 | Defiler's Leather Boots (20186) | 80.6 |  |  | 10.6 | 91.2 | 93.4 | 91.4 | 92.0 | 94.9 | 89.2 | 90.4 | set partner |  |
 | 106 | Dreadmist Sandals (16704) | 62.4 |  |  | 20.4 | 82.9 | 85.7 | 82.9 | 83.2 | 81.5 | 84.9 | 86.5 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 154 | The Postmaster's Treads (13391) | 59.0 |  |  | 12.4 | 71.5 | 73.1 | 71.5 | 71.1 | 69.8 | 72.9 | 74.2 | set partner |  |
 | 170 | Wildheart Boots (16715) | 42.5 |  |  | 26.0 | 68.5 | 70.8 | 68.5 | 67.5 | 66.7 | 68.9 | 70.0 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
@@ -514,7 +511,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Band of the Bound Wyrm (278395) | 79.3 |  |  |  | 79.3 | 132.0 | 80.1 | 80.8 | 79.0 | 82.6 | 84.0 | top |  |
 | 2 | Gloomrunner's Ring (278426) | 64.6 |  |  |  | 64.6 | 128.2 | 65.7 | 67.7 | 71.0 | 63.2 | 63.7 | top |  |
-| 3 | Ring of Violet Diamonds (278921) | 115.5 |  |  |  | 115.5 | 112.5 | 115.9 | 114.3 | 108.9 | 112.8 | 116.0 | top, current |  |
+| 3 | Ring of Violet Diamonds (278921) | 115.5 |  |  |  | 115.5 | 112.5 | 115.9 | 114.3 | 108.9 | 112.8 | 116.0 | top, current | yes |
 | 4 | Warden's Signet of Brilliance (275982) | 103.6 |  |  |  | 103.6 | 102.6 | 103.7 | 104.4 | 104.9 | 108.6 | 110.7 | top, guide |  |
 | 5 | Don Julio's Band (19325) | 66.2 |  |  |  | 66.2 | 108.9 | 66.8 | 67.1 | 68.0 | 69.7 | 71.5 | top, guide |  |
 | 6 | Rune Band of Wizardry (22339) | 61.3 |  |  |  | 61.3 | 103.9 | 62.0 | 62.2 | 61.2 | 63.7 | 64.5 | top, guide |  |
@@ -525,7 +522,7 @@ Weights per point (the six largest):
 | 11 | Watcher's Signet of Ferocity (275976) | 47.7 |  |  |  | 47.7 | 92.4 | 48.3 | 49.0 | 47.6 | 49.8 | 50.9 | top |  |
 | 12 | Don Mauricio's Band of Domination (22433) | 82.0 |  |  |  | 82.0 | 81.2 | 82.1 | 82.7 | 83.4 | 86.1 | 88.0 | top, guide |  |
 | 13 | Tracker's Signet of Ferocity (275972) | 41.2 |  |  |  | 41.2 | 85.6 | 41.8 | 42.3 | 41.1 | 43.0 | 43.9 | top |  |
-| 14 | Band of the Better Half (284716) | 83.1 |  |  |  | 83.1 | 84.2 | 83.5 | 82.3 | 75.3 | 78.2 | 82.4 | top, current: set not in the sim |  |
+| 14 | Band of the Better Half (284716) | 83.1 |  |  |  | 83.1 | 84.2 | 83.5 | 82.3 | 75.3 | 78.2 | 82.4 | top, current: set not in the sim | yes |
 | 15 | Warden's Signet of Vigilance (275984) | 74.6 |  |  |  | 74.6 | 78.6 | 75.0 | 83.8 | 83.7 | 66.1 | 69.8 | top, guide |  |
 | 16 | Dragonslayer's Signet (18403) | 78.0 |  |  |  | 78.0 | 77.2 | 78.1 | 76.6 | 78.1 | 81.0 | 83.3 | top |  |
 | 17 | Ring of Feral Hunger (279512) | 78.7 |  |  |  | 78.7 | 78.5 | 78.8 | 79.3 | 77.8 | 82.1 | 83.2 | top |  |
@@ -554,13 +551,13 @@ Weights per point (the six largest):
 | 88 | Naglering (11669) | 29.0 | 4.1 |  |  | 33.1 | 36.0 | 33.2 | 39.0 | 42.3 | 31.2 | 31.9 | guide |  |
 | 160 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (68 of 115 options)
+## trinket (68 of 116 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Chained Essence of Eranikus (10455) | 0.0 | 192.9 |  |  | 192.9 | 192.9 | 192.9 | 192.9 | 192.9 | 192.9 | 192.9 | top, current |  |
+| 1 | Chained Essence of Eranikus (10455) | 0.0 | 192.9 |  |  | 192.9 | 192.9 | 192.9 | 192.9 | 192.9 | 192.9 | 192.9 | top, current | yes |
 | 2 | Blackhand's Breadth (13965) | 32.2 | 122.2 |  |  | 154.4 | 152.6 | 154.4 | 154.2 | 156.2 | 156.4 | 157.3 | top |  |
-| 3 | Adaptive Combat Assistant (272437) | 38.5 | 46.0 |  |  | 84.5 | 84.4 | 84.8 | 82.9 | 77.5 | 77.6 | 80.7 | top, current |  |
+| 3 | Adaptive Combat Assistant (272437) | 38.5 | 46.0 |  |  | 84.5 | 84.4 | 84.8 | 82.9 | 77.5 | 77.6 | 80.7 | top, current | yes |
 | 4 | Everlook Delivery Bot (274760) | 0.0 | 84.3 |  |  | 84.3 | 84.3 | 84.3 | 84.3 | 84.3 | 84.3 | 84.3 | top |  |
 | 5 | Onyxia Blood Talisman (18406) | 42.5 |  |  |  | 42.5 | 44.2 | 42.8 | 47.7 | 66.7 | 33.5 | 34.9 | top |  |
 | 6 | Everlook Pathcarver (274759) | 0.1 | 65.1 |  |  | 65.2 | 65.3 | 65.2 | 65.5 | 65.1 | 65.1 | 65.1 | top |  |
@@ -599,39 +596,39 @@ Weights per point (the six largest):
 | 52 | Hyper-Radiant Flame Reflector (18638) | 15.2 |  |  |  | 15.2 | 15.5 | 15.2 | 10.4 | 12.5 | 13.9 | 15.2 | unvalued: unmodelled use |  |
 | 58 | Glimmering Mithril Insignia (10418) | 10.4 |  |  |  | 10.4 | 11.4 | 10.4 | 9.3 | 9.5 | 9.9 | 10.2 | unvalued: unmodelled use |  |
 | 60 | Smoking Heart of the Mountain (11811) | 6.0 |  |  |  | 6.0 | 6.1 | 6.0 | 4.2 | 4.9 | 5.4 | 5.9 | guide |  |
-| 66 | Heart of Noxxion (17744) | 0.1 |  |  |  | 0.1 | 0.1 | 0.1 | 0.2 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 70 | Ankh of Life (1713) | -0.0 |  |  |  | -0.0 | 0.0 | -0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 72 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 73 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 74 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 75 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 77 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 79 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 80 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 82 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 83 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 84 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 85 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 86 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 87 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 88 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 89 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 90 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 91 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 92 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 93 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 96 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 97 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 98 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 99 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 105 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
-| 108 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
+| 67 | Heart of Noxxion (17744) | 0.1 |  |  |  | 0.1 | 0.1 | 0.1 | 0.2 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 71 | Ankh of Life (1713) | -0.0 |  |  |  | -0.0 | 0.0 | -0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 73 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 74 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 75 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 76 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 78 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 80 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 81 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 83 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 84 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 85 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 86 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 87 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 88 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 89 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 90 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 91 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 92 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 93 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 94 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 97 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 98 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 99 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 100 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 106 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 109 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
 
 ## mainhand (36 of 661 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Hand of Edward the Odd (2243) | 277.9 |  |  |  | 277.9 | 267.3 | 278.3 | 277.5 | 276.1 | 287.1 | 288.6 | top, current |  |
+| 1 | Hand of Edward the Odd (2243) | 277.9 |  |  |  | 277.9 | 267.3 | 278.3 | 277.5 | 276.1 | 287.1 | 288.6 | top, current | yes |
 | 2 | Flurry Axe (871) | 0.0 | 193.0 | 78.8 |  | 271.9 | 271.9 | 271.9 | 271.9 | 271.9 | 271.9 | 271.9 | top, guide |  |
 | 3 | Blade of Necromancy (22332) | 220.9 |  | 29.7 |  | 250.5 | 242.7 | 250.8 | 250.7 | 249.5 | 258.2 | 259.5 | top, guide |  |
 | 4 | Dimensional Blade of the Channeler (15219, suffix 990622) | 172.4 |  | 28.2 |  | 200.6 | 196.6 | 200.8 | 201.3 | 199.6 | 206.9 | 208.4 | top, guide |  |
@@ -672,7 +669,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Crystalline Rampart (278658) | 422.7 |  |  |  | 422.7 | 471.7 | 423.2 | 390.5 | 396.9 | 438.8 | 449.1 | top, top shield, current |  |
+| 1 | Crystalline Rampart (278658) | 422.7 |  |  |  | 422.7 | 471.7 | 423.2 | 390.5 | 396.9 | 438.8 | 449.1 | top, top shield, current | yes |
 | 2 | Evergreen Shield (279262) | 420.8 |  |  |  | 420.8 | 449.0 | 420.8 | 389.0 | 397.2 | 438.1 | 449.4 | top, top shield, guide |  |
 | 3 | Skullflame Shield (1168) | 317.4 | 71.6 |  |  | 389.0 | 414.2 | 389.0 | 356.2 | 364.7 | 400.0 | 408.9 | top, top shield, guide |  |
 | 4 | The Immovable Object (19321) | 372.1 |  |  |  | 372.1 | 401.1 | 372.1 | 340.2 | 348.8 | 401.5 | 411.2 | top, top shield, guide |  |
@@ -728,7 +725,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Steadfast Libram (279247) | 42.3 |  |  |  | 42.3 | 43.0 | 42.3 | 39.5 | 42.6 | 61.4 | 61.8 | top, current |  |
+| 1 | Steadfast Libram (279247) | 42.3 |  |  |  | 42.3 | 43.0 | 42.3 | 39.5 | 42.6 | 61.4 | 61.8 | top, current | yes |
 | 2 | Libram of Truth (22400) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
 | 3 | Libram of Hope (22401) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
 | 4 | Libram of Divinity (23201) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | top |  |
