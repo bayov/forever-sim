@@ -7,10 +7,10 @@ slots at phase 1, Artisan's Tier cap 2, every recipe and raid counts.
 
 | Build | Phase 0 list | Phase 1 list | Request 180 s (se) | Recall (picks, guide items) |
 |---|---|---|---|---|
-| Beast Mastery | 1070.68 | 1099.04 | 1086.02 (0.20) | RECALL_BM |
-| Marksmanship | 1061.87 | 1098.36 | 1085.51 (0.25) | RECALL_MM |
-| Lone Wolf | 1041.12 | 1111.48 | 1103.97 (0.29) | RECALL_LW |
-| Survival | 989.51 | 1041.22 | 1041.58 (0.28) | RECALL_SV |
+| Beast Mastery | 1070.68 | 1099.04 | 1086.02 (0.20) | 16/16, 109/109 (11 not in pool) |
+| Marksmanship | 1061.87 | 1098.36 | 1085.51 (0.25) | 16/16, 107/107 (10 not in pool) |
+| Lone Wolf | 1041.12 | 1111.48 | 1103.97 (0.29) | 16/16, 60/60 (8 not in pool) |
+| Survival | 989.51 | 1041.22 | 1041.58 (0.28) | 17/17, 161/161 (14 not in pool) |
 
 - Request dps is wowsimcli on the report request, 180 s, seed 1, 20000 iterations. The pet variants:
   - Beast Mastery: wolf 1039.54, tallstrider 1028.38.
@@ -25,6 +25,10 @@ slots at phase 1, Artisan's Tier cap 2, every recipe and raid counts.
 - The lists were made in full on c37381a (all six T1 slots), then all slots were re-ranked with `RANK_ONLY=1` on
   fb853b5, which carries the 21 raid epics (3bdd6288) and the Phase 1 item effects (56665c9b). Only Lone Wolf
   changed there: Chained Essence of Eranikus to Heart of Wyrmthalak (1108.9 to 1111.48).
+- Recall is `SHORTLIST_CHECK=1` on the final lists. Listed items are all kept except 7 of 347 for Lone Wolf. The
+  items not in the pool are faction, profession BoP or later-phase items (Core Marksman Rifle), as last round.
+- Running the four checks at once broke Marksmanship's on a jq parse error, likely because each run rewrites
+  `item_pool.json` at start. Run alone, it passed.
 - `phase0_check.py --phase 1` is clean for hunter. No list wears more than 2 Artisan's Tier items: Wildstalker's
   Spaulders 280897 and Wildstalker's Greaves 280894 are the raid pieces, not the crafted 273902.
 
