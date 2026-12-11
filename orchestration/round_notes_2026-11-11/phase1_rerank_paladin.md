@@ -34,7 +34,7 @@ tank objective over the six bosses. Holy's is the healbench carry. The Phase 0 n
 | Prot balanced | 4415.80 / 4747.55 | 4755.3 (2.0) |
 | Prot max threat | 5307.62 / 5606.23 | 5589.3 (1.5) |
 | Prot max survival | 3044.84 / 3463.60 | 3473.2 (1.9) at 200000 it, final sim line 3471.6 (8.7) |
-| Holy | 145.37 / HOLY_P1 | HOLY_REQ |
+| Holy | 145.37 / 163.27 | 4P set (before the legs move): `healbench -carry` 1000 it, tank 135.3 and raid 190.1, mean 162.67 against the list's 162.47. 5P set: rotopt eval 163.2 (0.1) at 20000 it, the list's final line 163.2 (0.1) |
 
 Each request sims to its list within the list's own noise (the tank lists' final lines carry se 3 to 9.5). Shock Ret
 (984.19, se 0.74) and Sub Holy Undead (1123.71, se 0.77) run cleanly.
@@ -120,7 +120,29 @@ Steadfast Libram. The full rank picked Justice Gauntlets (Battlegear) for hands.
 better (Battleplate 2P with the feet), so hands was set to them and ranked again: Justice Gauntlets came back -19.5
 (11.5) at 5000 iterations, not confirmed.
 
-HOLY_SLOTS
+### Holy
+
+| slot | Phase 0 | Phase 1 |
+|---|---|---|
+| head | Mooncloth Circlet | Justice Headpiece |
+| neck | Tempest Talisman | Whisperchain Amulet |
+| shoulder | Theramore Mantle | Justice Epaulets |
+| back | Cloak of Fire | Hide of the Wild |
+| chest | Crownroar Chestplate | Justice Tunic |
+| wrist | Bracers of Prosperity | Shackles of Lost Sisters |
+| hands | Gordok's Handwraps | Justice Gloves |
+| waist | Redeemer's Waistcord | Sash of Mercy |
+| legs | Martyr's Legplates | Justice Legplates |
+| feet | Boots of the Full Moon | Broodweaver's Sabatons |
+| finger | Amalgam's Band, Rosewine Circle | Darkened Apotheosis Signet, Rosewine Circle |
+| trinket | Burst of Knowledge, Weakness Analyzer | Second Wind, Weakness Analyzer |
+| main hand | Demon's Claw of Healing | Matron's Call |
+| libram | Libram of Economy | Libram of Infusion |
+
+Same: off hand Evergreen Shield. Holy's full rank was lost twice to container restarts, so its list was seeded from
+the first run's log, then ranked again with `RANK_ONLY=1` on the crafted tier tree (below). The set trap then moved
+legs to Justice Legplates (5P), and the set slots were ranked again from there: no other change (Tempestwing
+Circlet, Final Bloom Spaulders, Hands of the Ancestors, Martyr's Legplates all within 0.0 (0.2)).
 
 ## Set trap
 
@@ -140,7 +162,10 @@ picks). Deltas are against the current set.
   (1.9). 0 pieces +2.6, Battleplate 2P (hands Justice Handguards) +25.9, 3P -43.3, 4P +17.0, 5P +2.5, Battlegear 2P
   -4.4. Head Justice Greathelm alone +13.3, with the handguards +16.1. It did not stand, so the list now wears the
   handguards (above).
-HOLY_TRAP
+- **Holy** (Justice Armor 2107, rotopt eval over the 7 healbench bosses in tank and raid roles, 20000 it, se 0.1):
+  base 162.5 (4P: head, shoulder, chest, hands). 5P with raid legs 163.2 (+0.7), 5P with raid feet -0.1, 6P +0.1.
+  0 pieces +0.2, 3P -0.2 to +0.4, 2P +0.1 to +0.6. The 4P bonus is worth little, and the pieces carry it on their own
+  stats. It did not stand, so legs moved to Justice Legplates (163.27 after the set slots ranked again).
 
 ## Gear sets and requests
 
@@ -152,7 +177,7 @@ HOLY_TRAP
 | `paladin__level_60_sub_holy_undead.json` | level60_phase1_ret_undead (ret except trinket Chained Essence of Eranikus to Rune of the Dawn 19812 next to Blackhand's Breadth, libram 249397, as in Phase 0) | equal |
 | `tools/dps_report/race_gear.json`, `req/races/paladin__level_60.Dwarf.json` | Dwarf | 1% over the hit cap re-spent, 1035.7 to 1039.5, +3.77 (0.03), KEEP. Shock and Sub Holy are under the cap for both races. |
 | `tools/tankbench/req/paladin_protection_{balanced,max_threat,max_survival}.json` | the three Phase 1 Protection sets | equal |
-| HOLY_REQ_ROW |
+| `tools/healbench/req/paladin_holy{,_raid}.json` | level60_phase1_paladin_holy | equal to the set |
 
 `phase_gear.py` moved all of them. `race_gear.py` crashed on `KeyError: 'HolyPower'` (its `LABEL` had no Holy power),
 fixed in cd90721.
@@ -170,6 +195,14 @@ rows wear the Horde set. The Dwarf run also moved some non-faction slots within 
 - **The Justice pieces** (sets 2106, 2107, 2108): no source Wowhead knows. They are on every list as the ruling's T1.
 - **Lionheart Helm** (Ret head) and **Soulforge** pieces: crafted, Artisan's Tier cap respected
   (`phase0_check.py --phase 1` finds no list over 2).
+- **Shackles of Lost Sisters (278505)**, Holy's wrist pick (+0.55 over Deepwell Armguards): no source in our data,
+  item ID among the Hyjal, Barrow and Onyxia loot. It stopped the run as unlisted, so it got a content row in master's
+  wording for such items.
+- **Prot max survival, `phase0_check.py` flags after the last merge**: Onyxia Tooth Pendant (neck), Omenfur Pelt and
+  Cloak of the Verdant Conclave (back), Outrider's Plate Legguards (legs), Warden's and Watcher's Signets of Vigilance
+  and other rings (finger) sit above their picks in the list's rank stage. Each slot's top item was tested at 5000 it
+  in the rerun and none confirmed (neck +0.7 (9.2), back +0.0 (10.7), legs -6.0 (10.7), finger Warden's +16.4 (10.0)).
+  A neck-only rerun gave the same. WARDEN_RESULT
 - **Leggings of Ancient Council (278443)**: a ranked entry on Max threat legs (not a pick). It had no content row and
   stopped the run, so it got one (Hyjal Summit, Elder Sendariel, from Wowhead).
 - **Worldspine Maul, Vaelorian's Clutches, Wild God's Favor**: no Paladin list picks one.
@@ -209,7 +242,7 @@ shoulder, feet) now count toward the same sets as the raid pieces. Each list ran
 | Prot balanced | 4747.55 / 4747.55 | no |
 | Prot max threat | 5606.23 / 5606.23 | no |
 | Prot max survival | 3463.60 / 3463.60 | no |
-| Holy | HOLY_CRAFTED | HOLY_CRAFTED_CHANGED |
+| Holy | seeded list / 162.47, then 163.27 after its set trap | yes: neck, wrist, waist, feet, a ring, a trinket, then legs |
 
 The crafted pieces rank below their raid twins and below the picks (Ret crafted Justice Spaulders -1.9, Max survival
 crafted Justice Handguards -17.1 are the closest).
@@ -225,5 +258,7 @@ Crafted set trap (2 crafted pieces plus raid pieces toward each bonus, the free 
   -122.2 and -129.8, 2108 4P (crafted shoulder and legs, raid head) -100.7, 2106 4P -186.7. It stands.
 - **Prot max survival** (100000 it): base 3472.8 (2.8). 2108 4P with crafted shoulder and legs -49.9, 5P with the
   raid head -62.5 or chest -103.6. Mixed 2106 variants -104.2 to -300.9. It stands.
-HOLY_CRAFTED_TRAP
-No gear set, request, race row or golden changed for Ret and Protection.
+- **Holy** (20000 it, se 0.1): crafted shoulder or hands in place of the raid twins 162.5 to 162.8, with crafted legs
+  162.8, with crafted feet 162.4. 6P mixes with crafted pieces 162.3 to 162.4. None beats the raid 5P (163.2).
+No gear set, request, race row or golden changed for Ret and Protection. Holy got its first Phase 1 gear set and
+healbench requests.
