@@ -202,7 +202,8 @@ rows wear the Horde set. The Dwarf run also moved some non-faction slots within 
   Cloak of the Verdant Conclave (back), Outrider's Plate Legguards (legs), Warden's and Watcher's Signets of Vigilance
   and other rings (finger) sit above their picks in the list's rank stage. Each slot's top item was tested at 5000 it
   in the rerun and none confirmed (neck +0.7 (9.2), back +0.0 (10.7), legs -6.0 (10.7), finger Warden's +16.4 (10.0)).
-  A neck-only rerun gave the same. WARDEN_RESULT
+  A neck-only rerun gave the same. At 40000 it (se about 4), Warden's Signet of Vigilance came out +8.0 and Watcher's
+  -3.2 against base 3477.1 (4.1). Neither is a real gain, so the picks stand.
 - **Leggings of Ancient Council (278443)**: a ranked entry on Max threat legs (not a pick). It had no content row and
   stopped the run, so it got one (Hyjal Summit, Elder Sendariel, from Wowhead).
 - **Worldspine Maul, Vaelorian's Clutches, Wild God's Favor**: no Paladin list picks one.
