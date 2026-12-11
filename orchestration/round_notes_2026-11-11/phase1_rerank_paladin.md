@@ -183,11 +183,12 @@ rows wear the Horde set. The Dwarf run also moved some non-faction slots within 
 
 - `tools/rotopt/bis_phase0.sh`: the picks jq filter in parentheses (543be08), the same fix master made in 11f00f6e4.
 - `sim/paladin/retribution/forever_items_test.go` (TestJusticeSets) and `sim/paladin/holy/healing_more_test.go`
-  (TestJusticeArmor): the Justice pieces now have stats, so the tests take the pieces' own stats off before comparing
-  the bonus (d2c2c2a).
+  (TestJusticeArmor): the Justice pieces now have stats, which broke the bonus checks. My fix (d2c2c2a) was replaced
+  by master's own fix of the same tests in the merge.
 - Goldens regenerated (`go test --tags=with_db ./sim/paladin/...`). Six moved, all from the pieces' new stats:
   Protection Phase4-AllItems-JusticeArmor, -JusticeBattleplate, -JusticeBattlegear, Retribution
-  Phase5-AllItems-JusticeArmor, -JusticeBattleplate, -JusticeBattlegear.
+  Phase5-AllItems-JusticeArmor, -JusticeBattleplate, -JusticeBattlegear. Master still has the old values. The tests
+  pass on this branch after the last merge.
 
 ## If T1 were held
 
@@ -225,5 +226,4 @@ Crafted set trap (2 crafted pieces plus raid pieces toward each bonus, the free 
 - **Prot max survival** (100000 it): base 3472.8 (2.8). 2108 4P with crafted shoulder and legs -49.9, 5P with the
   raid head -62.5 or chest -103.6. Mixed 2106 variants -104.2 to -300.9. It stands.
 HOLY_CRAFTED_TRAP
-No gear set, request, race row or golden changed for Ret and Protection. Merging master took its own fix of
-TestJusticeArmor and TestJusticeSets in place of d2c2c2a's.
+No gear set, request, race row or golden changed for Ret and Protection.
