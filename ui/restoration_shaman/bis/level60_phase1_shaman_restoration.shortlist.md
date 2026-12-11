@@ -75,7 +75,7 @@ Weights per point (the six largest):
 | 2 | Whisperchain Amulet (278453) | 0.7 |  |  |  | 0.7 | top |  |
 | 3 | Drake Tooth Necklace (21531) | 0.7 |  |  |  | 0.7 | top |  |
 | 4 | King's Covenant (278495) | 0.5 |  |  |  | 0.5 | top |  |
-| 5 | Jeweled Amulet of Cainwyn (1443) | 0.5 |  |  |  | 0.5 | top, current |  |
+| 5 | Jeweled Amulet of Cainwyn (1443) | 0.5 |  |  |  | 0.5 | top, current | yes |
 | 6 | Heart of the Fiend (13960) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 7 | Orb of the Darkmoon (19426) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 8 | Tooth of Gnarr (13141) | 0.5 |  |  |  | 0.5 | top, guide |  |
@@ -183,7 +183,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Hide of the Wild (18510) | 1.0 |  |  |  | 1.0 | top, current |  |
+| 1 | Hide of the Wild (18510) | 1.0 |  |  |  | 1.0 | top, current | yes |
 | 2 | Shroud of Vitality (278317) | 0.8 |  |  |  | 0.8 | top |  |
 | 3 | Drape of Recovery (272413) | 0.7 |  |  |  | 0.7 | top, guide |  |
 | 4 | Battle Healer's Cloak (19526) | 0.6 |  |  |  | 0.6 | top |  |
@@ -471,7 +471,7 @@ Weights per point (the six largest):
 | 3 | Spiritcaller Pants (280947) | 1.1 |  |  | 0.0 | 1.1 | top, guide: Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 4 | Miststalker Leggings (278414) | 1.1 |  |  |  | 1.1 | top |  |
 | 5 | Ghoul Skin Leggings (18682) | 1.1 |  |  |  | 1.1 | top |  |
-| 6 | Ironfeather Leggings (252486) | 1.1 |  |  |  | 1.1 | top, current | yes |
+| 6 | Ironfeather Leggings (252486) | 1.1 |  |  |  | 1.1 | top, current |  |
 | 7 | Leggings of Ancient Council (278443) | 1.1 |  |  |  | 1.1 | top |  |
 | 8 | Elderwild Pants (279254) | 1.0 |  |  |  | 1.0 | top, guide |  |
 | 9 | Lucid Slumber Leggings (278448) | 1.0 |  |  |  | 1.0 | top |  |
@@ -541,7 +541,7 @@ Weights per point (the six largest):
 | 11 | Spiritcaller Boots (280959) | 0.7 |  |  | 0.0 | 0.7 | top, unvalued: The Spiritcaller's Storm: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 12 | Boots of the Full Moon (18507) | 0.7 |  |  |  | 0.7 | top, guide |  |
 | 13 | Greaves of The Five Thunders (227015) | 0.7 |  |  | 0.0 | 0.7 | top, guide |  |
-| 14 | Slippers of The Five Thunders (227007) | 0.6 |  |  | 0.0 | 0.7 | top, current | yes |
+| 14 | Slippers of The Five Thunders (227007) | 0.6 |  |  | 0.0 | 0.7 | top, current |  |
 | 15 | Faith Healer's Boots (22247) | 0.7 |  |  |  | 0.7 | top |  |
 | 16 | Spiritcaller Boots (276541) | 0.7 |  |  | 0.0 | 0.7 | top, unvalued: The Spiritcaller's Storm: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 17 | Phasewalkers (278301) | 0.7 |  |  |  | 0.7 | top |  |

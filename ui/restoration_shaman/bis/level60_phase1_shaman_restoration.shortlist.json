@@ -21,7 +21,7 @@
    "BonusArmor 0.0000"
   ]
  },
- "seconds": 43.646873268,
+ "seconds": 44.269802965,
  "slots": {
   "back": [
    {
@@ -42,7 +42,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "back",
@@ -2361,8 +2362,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "feet",
@@ -6333,8 +6333,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "legs",
@@ -8792,7 +8791,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "neck",
