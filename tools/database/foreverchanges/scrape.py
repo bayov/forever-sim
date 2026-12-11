@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Scrape the dungeon loot tables of https://foreverchanges.pro into
+# Scrape the dungeon and raid loot tables of https://foreverchanges.pro into
 # assets/db_inputs/foreverchanges_loot.json.
 #
 # wowhead's Forever database knows the items Forever added, but not where most of them
@@ -10,6 +10,13 @@
 # dungeons up to the level 37 to 46 ones, because a level 30 character wears their low
 # level drops. The new Forever dungeons of that range (Excavation Site, City of Dalaran,
 # The Drowned City) have no loot tables on the site yet.
+#
+# We scrape every raid too (Barrow Deeps, Hyjal Summit and Onyxia's Lair on
+# 2026-12-11), taking their slugs from the /raids page, so a new raid comes in on its
+# own. gen_db then needs its zone in foreverChangesDungeonZones, or it stops and says
+# so. The raid pages hold the same boss objects as the dungeon pages, and the bosses
+# go by the game's names (Anara Chillwind, Sylvestris Dusksong, Elder Minderel).
+# A raid row's "dungeon" is the raid's slug.
 #
 # The pages are Next.js server rendered, and the loot sits in the React payload
 # (`self.__next_f.push`) as one JSON object per boss:
@@ -29,13 +36,24 @@ DUNGEONS = ['ragefire-chasm', 'the-deadmines', 'wailing-caverns', 'hall-of-thane
             'scarlet-monastery-graveyard', 'scarlet-monastery-library', 'scarlet-monastery-armory',
             'scarlet-monastery-cathedral', 'razorfen-downs']
 BOSS = re.compile(r'\{"name":"[^"]*","kind":"[^"]*"')
+# A raid's link on the /raids page. The art-... pages are the pictures.
+RAID_LINK = re.compile(r'/raids/((?!art-)[a-z0-9-]+)')
+
+
+def raids():
+    """The raid slugs the /raids page links to, in its order."""
+    slugs = list(dict.fromkeys(RAID_LINK.findall(fetch('/raids'))))
+    if not slugs:
+        sys.exit('found no raids on https://foreverchanges.pro/raids, did the page change?')
+    return slugs
 
 
 def main():
     rows = []
     dec = json.JSONDecoder()
-    for slug in DUNGEONS:
-        text = payload(fetch('/dungeons/' + slug))
+    pages = [('/dungeons/', slug) for slug in DUNGEONS] + [('/raids/', slug) for slug in raids()]
+    for folder, slug in pages:
+        text = payload(fetch(folder + slug))
         n = 0
         for m in BOSS.finditer(text):
             try:
@@ -51,7 +69,7 @@ def main():
                 })
                 n += 1
         print(f'{slug}: {n} drops', file=sys.stderr)
-        time.sleep(1)
+        time.sleep(2)
     with open(OUT, 'w') as f:
         f.write('{' + line(meta('foreverchanges.pro', 'tools/database/foreverchanges/scrape.py')))
         f.write('"items": [\n')

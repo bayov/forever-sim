@@ -10,7 +10,7 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
-// The dungeon loot tables of https://foreverchanges.pro, scraped by
+// The dungeon and raid loot tables of https://foreverchanges.pro, scraped by
 // tools/database/foreverchanges/scrape.py.
 //
 // wowhead's Forever database has the stats of the items Forever added to the low level
@@ -24,7 +24,7 @@ type ForeverChangesLoot struct {
 }
 
 type ForeverChangesDrop struct {
-	// The dungeon's page slug, e.g. "ruins-of-lordaeron".
+	// The dungeon's or raid's page slug, e.g. "ruins-of-lordaeron" or "hyjal-summit".
 	Dungeon string `json:"dungeon"`
 	// The boss name, "Trash mobs" for trash drops.
 	Boss string `json:"boss"`
@@ -47,8 +47,9 @@ func ParseForeverChangesLoot(contents string) ForeverChangesLoot {
 	return loot
 }
 
-// The wowhead zone ID of each dungeon page. The two Forever dungeons use the IDs of
-// wowhead's Forever zone listing.
+// The wowhead zone ID of each dungeon and raid page. The Forever dungeons use
+// the IDs of wowhead's Forever zone listing, and the raids the area IDs
+// atlasLootForeverRaids gives them.
 var foreverChangesDungeonZones = map[string]int32{
 	"ragefire-chasm":     2437,
 	"the-deadmines":      1581,
@@ -66,6 +67,10 @@ var foreverChangesDungeonZones = map[string]int32{
 	"scarlet-monastery-library":   796,
 	"scarlet-monastery-armory":    796,
 	"scarlet-monastery-cathedral": 796,
+	// The raids, from the site's /raids page.
+	"barrow-deeps": 16871,
+	"hyjal-summit": 16597,
+	"onyxias-lair": 2159,
 }
 
 // ForeverZones are zones the Classic inputs do not carry: the two Forever dungeons, and
