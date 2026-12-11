@@ -196,6 +196,7 @@ func main() {
 	AttachItemSetIDs(db, wagoItems)
 	AttachClassLimits(db, wagoItems)
 	ApplyForeverClassLimitHotfixes(db)
+	AttachRaidTokenSources(db, foreverChangesLoot, database.ReadRevealedItems(tools.ReadFile(fmt.Sprintf("%s/forever_revealed.json", inputsDir))))
 	AttachWandSchools(db, wagoItems)
 	AttachUniqueCategories(db, wagoItems)
 	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir), seenInGame)
@@ -297,6 +298,18 @@ func AttachForeverChangesSources(db *database.WowDatabase, loot database.Forever
 		attached++
 	}
 	fmt.Printf("ForeverChanges drop sources attached to %d items\n", attached)
+}
+
+// AttachRaidTokenSources gives the raid set pieces we get for a token the token's boss as
+// their source (database.AttachRaidTokenSources says how we find them). It runs after the
+// set IDs and class limits are in, which it reads.
+func AttachRaidTokenSources(db *database.WowDatabase, loot database.ForeverChangesLoot, revealed map[int32]database.RevealedItem) {
+	byToken := database.AttachRaidTokenSources(db.Items, loot, revealed)
+	pieces := 0
+	for _, p := range byToken {
+		pieces += len(p)
+	}
+	fmt.Printf("Raid token sources attached to %d set pieces, from %d tokens\n", pieces, len(byToken))
 }
 
 // Filters out entities which shouldn't be included anywhere.

@@ -341,7 +341,8 @@ report what the client says, so they rank with it when they show client data. Th
 - **Inputs:** `assets/db_inputs/foreverchanges_loot.json`,
   `assets/db_inputs/foreverchanges_suffixes.json`, both with a `meta` block. The loot's
   block names the client build whose AreaTable gave the zones (`areaTable`).
-- **Generator:** `gen_db -gen=db` (`tools/database/foreverchanges.go`).
+- **Generator:** `gen_db -gen=db` (`tools/database/foreverchanges.go`, and
+  `tools/database/raid_tokens.go` for the raid set pieces we get for a token).
 - **Readers:** `assets/database/db.*`, `tools/sources/hidden.py` (an item's boss). Suffix IDs
   from 990000 stay the same from run to run, because `ui/*/bis/*.bis.json` and gear saved in
   the sim store them.
@@ -484,6 +485,7 @@ and checks it against foreverchanges.pro.
   no gaps, and our Classic count was 4,136 to the site's 4,137.
 - **Readers:** `tools/sources/hidden.py` (what is still hidden, and the reveals' days),
   `tools/database/foreverchanges/items.py` (which revealed gear needs stats),
+  `gen_db -gen=db` (the raid tokens no raid lists yet, `tools/database/raid_tokens.go`),
   `tools/sources/stale.py` and bayovui's `stale.py`.
 - **Stats:** a row's stats are shares of the item's budget (`StatPercentEditor`), which
   don't turn into the tooltip's numbers reliably for Forever's items (dbcache.py). So the
