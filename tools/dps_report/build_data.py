@@ -60,6 +60,7 @@ def race_name(r):
 # ---- name sources ----
 db = json.load(open(os.path.join(TREE, 'assets/database/db.json')))
 item_names = {i['id']: i for i in db['items']}
+doubts = gear_doubt.doubts(TREE)  # the hand check's doubtful items, named on the Specs page under the gear
 _ench_by_effect = defaultdict(list)
 for _e in db['enchants']:
     _ench_by_effect[_e['effectId']].append(_e)
@@ -572,7 +573,7 @@ for o in outs:
         info = item_names.get(it['id'], {})
         gear.append({'build': bid, 'slot': SLOTS[i], 'item': info.get('name', 'Item %d' % it['id']), 'ilvl': info.get('ilvl'),
                      'enchant': enchant_name(it.get('enchant'), i, it['id']), 'itemId': it['id'],
-                     'icon': info.get('icon'), 'quality': QUALITY.get(info.get('quality'), 'common')})
+                     'icon': info.get('icon'), 'quality': QUALITY.get(info.get('quality'), 'common'), **({'doubt': doubts[it['id']]} if it['id'] in doubts else {})})
 
     def words(k):
         s = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', k[0].upper() + k[1:])

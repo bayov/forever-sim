@@ -120,7 +120,10 @@ wowhead's Forever listing (unsourced items), the quest sides (faction.go) and th
 `doubtful`, `include` (an item our Classic data puts after Classic phase 2 that Forever has now),
 a `faction`, a hand `phase` (the Hyjal Summit tier sets, the quests that need Molten Core) and
 `out` (not in Forever, the note says why). `bis_phase0.sh` writes the pool again before every run,
-so it follows the data. Change the hand check, never the pool.
+so it follows the data. Change the hand check, never the pool. A doubtful item may also have a
+`doubt`, a short reason for players ("no known source, stats from Wowhead only"): the DPS Report
+names every doubtful pick under the gear of each preset that wears it, with that reason or "source
+not confirmed" (`tools/dps_report/gear_doubt.py`).
 
 The pool also takes each raid item's boss from wowtbc.gg's Forever loot tables
 (`assets/db_inputs/wowtbc_raid_loot.json`, `tools/rotopt/raid_loot.go`), since AtlasLoot 1.6.5 has

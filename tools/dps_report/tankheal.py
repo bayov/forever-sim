@@ -1080,7 +1080,7 @@ def gear_setup(H, bid, req):
         info = H['item_names'].get(it['id'], {})
         gear.append({'build': bid, 'slot': H['SLOTS'][i], 'item': info.get('name', 'Item %d' % it['id']), 'ilvl': info.get('ilvl'),
                      'enchant': H['enchant_name'](it.get('enchant'), i, it['id']), 'itemId': it['id'],
-                     'icon': info.get('icon'), 'quality': H['QUALITY'].get(info.get('quality'), 'common')})
+                     'icon': info.get('icon'), 'quality': H['QUALITY'].get(info.get('quality'), 'common'), **({'doubt': H['doubts'][it['id']]} if it['id'] in H['doubts'] else {})})
     for cat, obj in (('Consumes', pl.get('consumes', {})), ('Self buffs', pl.get('buffs', {})), ('Raid buffs', req['raid'].get('buffs', {})),
                      ('Party buffs', req['raid']['parties'][0].get('buffs', {})), ('Debuffs', req['raid'].get('debuffs', {}))):
         for k, v in (obj or {}).items():

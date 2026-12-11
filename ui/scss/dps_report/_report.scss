@@ -2896,6 +2896,12 @@ div.tt-embed:not(.fv-tt) {
 	color: var(--bs-success);
 }
 
+// A pick whose source or stats aren't confirmed, in the warning gold of the page's other warnings.
+.fv-gear-tags em.doubt {
+	background: var(--fv-gold-soft);
+	color: var(--fv-gold);
+}
+
 .fv-cstats .character-stats-label {
 	margin: 0;
 	font-family: var(--heading-font-family);

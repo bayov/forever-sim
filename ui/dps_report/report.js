@@ -2570,9 +2570,18 @@ export function startReport(dash, events) {
     const twoHand = (g) => /Two-Hand|Staff|Polearm/i.test(arr(ttRow('i' + g.itemId)?.lines).map((l) => l[1]).join(' '));
     const sets = d3.rollup(gear, (v) => v.length, (g) => ttRow('i' + g.itemId)?.set || null);
     // A tank or healer still on the synthetic set (its pieces are named "... Synthetic ... (Phase 1)") shows the card's
-    // synthetic note and about text; one on its Phase 0 list, the Phase 0 ones. The DPS card has neither.
+    // synthetic note and about text; one on its real list, the list ones. The DPS card has neither.
     const synthSet = gear.some((g) => /Synthetic/.test(g.item));
-    host.closest('.fv-card')?.querySelectorAll('[data-gear]').forEach((n) => { n.hidden = n.dataset.gear !== (synthSet ? 'synth' : 'phase0'); });
+    const card = host.closest('.fv-card');
+    card?.querySelectorAll('[data-gear]').forEach((n) => { n.hidden = n.dataset.gear !== (synthSet ? 'synth' : 'list'); });
+    // Picks whose source or stats aren't confirmed (the hand check's doubtful items, build_data.py's `doubt`): named
+    // under the card's note, and tagged in the paper doll.
+    const doubtNote = card?.querySelector('.fv-gear-doubt');
+    if (doubtNote) {
+      const doubts = gear.filter((g) => g.doubt);
+      doubtNote.hidden = !doubts.length;
+      doubtNote.replaceChildren(...(doubts.length ? [el('b', { text: 'Unconfirmed picks: ' }), doubts.map((g) => `${g.item} (${g.doubt})`).join(', ') + '. The DPS here counts on them.'] : []));
+    }
     const icons = iconMap();
     const iconUrl = (name) => (icons && name ? icons.get(name) || null : null);
     const slot = (name) => {
@@ -2591,8 +2600,9 @@ export function startReport(dash, events) {
       const set = r?.set ? r.set : null;
       const use = arr(r?.lines).some((l) => /^Use:/.test(String(l[1])));
       // On the synthetic set, the made-up trinkets ("... Synthetic ... (Phase 1)") get a tag for their kind, and the
-      // names lose the suffix. Phase 0 items (every DPS list, and the tank and healer lists) are real: no tag.
+      // names lose the suffix. List items (every DPS list, and the tank and healer lists) are real: no tag.
       const synth = synthSet && /Synthetic/.test(g.item) && /^Trinket/.test(name);
+      const doubt = g.doubt ? el('em', { class: 'doubt', text: 'Unconfirmed' }) : null;
       return tt(el('div', { class: 'item-picker-root', 'data-key': `${enc(b.id)},${enc(name)}` },
         el('div', { class: 'item-picker-icon-wrapper' },
           g.ilvl ? mark(el('span', { class: 'item-picker-ilvl', text: String(g.ilvl) }), D.gear, 'ilvl', W) : null,
@@ -2600,7 +2610,7 @@ export function startReport(dash, events) {
         el('div', { class: 'item-picker-labels-container' },
           mark(el('a', { class: `item-picker-name item-quality-${q}`, role: 'button', text: g.item.replace(/ \(Phase 1\)$/, '') }), D.gear, 'item', W),
           g.enchant ? mark(el('a', { class: 'item-picker-enchant', role: 'button', text: g.enchant }), D.gear, 'enchant', W) : null,
-          set || use || synth ? el('span', { class: 'fv-gear-tags' }, set ? el('em', { class: 'set', text: `Set ${sets.get(set)}/${r.setSize ?? sets.get(set)}` }) : null, synth ? el('em', { text: use ? 'On use' : 'Stat trinket' }) : use ? el('em', { text: 'On use' }) : null) : null)),
+          set || use || synth || doubt ? el('span', { class: 'fv-gear-tags' }, set ? el('em', { class: 'set', text: `Set ${sets.get(set)}/${r.setSize ?? sets.get(set)}` }) : null, synth ? el('em', { text: use ? 'On use' : 'Stat trinket' }) : use ? el('em', { text: 'On use' }) : null, doubt) : null)),
       'g:' + name);
     };
     host.replaceChildren(el('div', { class: 'gear-picker-left tab-panel-col' }, ...GEAR_LEFT.map(slot)), el('div', { class: 'gear-picker-right tab-panel-col' }, ...GEAR_RIGHT.map(slot)));
