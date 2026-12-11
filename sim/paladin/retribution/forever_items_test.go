@@ -93,38 +93,33 @@ func TestJusticeSets(t *testing.T) {
 	_, armor := retSimGear(t, shock, withWeapon(justiceArmorPieces), 1, proto.MobType_MobTypeUnknown)
 	_, plate := retSimGear(t, shock, withWeapon(justiceBattleplatePieces), 1, proto.MobType_MobTypeUnknown)
 
-	// The pieces' own stats, revealed with Phase 1 (2026-12-10), come off so only the bonuses count.
-	own := func(pieces map[proto.ItemSlot]int32, stat stats.Stat) float64 {
-		var sum float64
+	// The pieces have stats of their own since Forever revealed them, so we take those off
+	// and what is left is the set bonus.
+	own := func(pieces map[proto.ItemSlot]int32) stats.Stats {
+		var sum stats.Stats
 		for _, id := range pieces {
-			sum += core.ItemsByID[id].Stats[stat]
+			sum = sum.Add(core.ItemsByID[id].Stats)
 		}
 		return sum
 	}
+	armorOwn, plateOwn := own(justiceArmorPieces), own(justiceBattleplatePieces)
 	diff := func(ret *RetributionPaladin, stat stats.Stat) float64 {
-		pieces := justiceArmorPieces
-		if ret == plate {
-			pieces = justiceBattleplatePieces
-		}
-		d := ret.GetStat(stat) - base.GetStat(stat)
-		if stat == stats.Spirit {
-			return d - 1.1*own(pieces, stat) // The Human Spirit, 10%
-		}
-		return d - own(pieces, stat)
+		return ret.GetStat(stat) - base.GetStat(stat)
 	}
-	if got := diff(armor, stats.Spirit); got < 9.9 || got > 11.1 { // Divine Intellect and Human Spirit raise it a little
+	// Human Spirit raises the items' Spirit and the bonus by the same factor, a little over 1.
+	if got := diff(armor, stats.Spirit) / (armorOwn[stats.Spirit] + 10) * 10; got < 9.9 || got > 11.1 {
 		t.Errorf("Justice Armor Spirit +%.2f, want 10", got)
 	}
-	if got := diff(armor, stats.HealingPower); got != 26 {
+	if got := diff(armor, stats.HealingPower) - armorOwn[stats.HealingPower]; got != 26 {
 		t.Errorf("Justice Armor healing +%.1f, want 26", got)
 	}
-	if got := diff(armor, stats.SpellDamage); got != 9 {
+	if got := diff(armor, stats.SpellDamage) - armorOwn[stats.SpellDamage]; got != 9 {
 		t.Errorf("Justice Armor spell damage +%.1f, want 9", got)
 	}
 	if got := armor.GetSpell(core.ActionID{SpellID: 20930}).CD.Duration; got != 9*time.Second {
 		t.Errorf("Holy Shock cooldown %v with Justice Armor, want 9s", got)
 	}
-	if got := diff(plate, stats.Defense); got != 7 {
+	if got := diff(plate, stats.Defense) - plateOwn[stats.Defense]; got != 7 {
 		t.Errorf("Justice Battleplate Defense +%.1f, want 7", got)
 	}
 	if got := diff(plate, stats.Expertise); got < 1.19 || got > 1.21 {

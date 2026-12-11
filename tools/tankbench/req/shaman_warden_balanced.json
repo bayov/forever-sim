@@ -1,518 +1,518 @@
 {
- "raid": {
-  "parties": [
-   {
-    "players": [
-     {
-      "inFrontOfTarget": true,
-      "race": "RaceTroll",
-      "class": "ClassShaman",
-      "level": 60,
-      "talentsString": "05050003-050032203451012201-050002",
-      "equipment": {
-       "items": [
-        {
-         "id": 279253,
-         "enchant": 2545
-        },
-        {
-         "id": 19491,
-         "enchant": 1249059
-        },
-        {
-         "id": 20158
-        },
-        {
-         "id": 18511,
-         "enchant": 1219587
-        },
-        {
-         "id": 15141,
-         "enchant": 1891
-        },
-        {
-         "id": 19587,
-         "enchant": 1248665
-        },
-        {
-         "id": 279257,
-         "enchant": 1887
-        },
-        {
-         "id": 280067
-        },
-        {
-         "id": 22673,
-         "enchant": 2545
-        },
-        {
-         "id": 20154,
-         "enchant": 1887
-        },
-        {
-         "id": 272408
-        },
-        {
-         "id": 19325
-        },
-        {
-         "id": 10455
-        },
-        {
-         "id": 272437
-        },
-        {
-         "id": 13952,
-         "enchant": 8721
-        },
-        {
-         "id": 279262,
-         "enchant": 7603
-        },
-        {
-         "id": 22395
-        }
-       ]
-      },
-      "consumes": {
-       "flask": "FlaskOfTheTitans",
-       "food": "FoodDirgesKickChimaerokChops",
-       "agilityElixir": "ElixirOfTheMongoose",
-       "armorElixir": "ElixirOfThePhalanx",
-       "healthElixir": "ElixirOfGreaterFortitude",
-       "strengthBuff": "JujuPower",
-       "attackPowerBuff": "JujuMight",
-       "defaultPotion": "GreaterStoneshieldPotion",
-       "dragonBreathChili": true,
-       "sapperExplosive": "SapperGoblinSapper",
-       "alcohol": "AlcoholRumseyRumBlackLabel",
-       "spellPowerBuff": "GreaterArcaneElixir",
-       "naturePowerBuff": "ElixirOfNaturePower",
-       "intellectElixir": "ElixirOfGreaterIntellect",
-       "zanzaBuff": "SpiritOfZanza",
-       "defaultConjured": "ConjuredDemonicRune",
-       "manaRegenElixir": "GreaterMagebloodElixir"
-      },
-      "wardenShaman": {
-       "options": {
-        "shamanImbue": "RockbiterWeapon"
-       }
-      },
-      "reactionTimeMs": 200,
-      "distanceFromTarget": 5,
-      "buffs": {
-       "blessingOfKings": true,
-       "blessingOfMight": "TristateEffectImproved",
-       "blessingOfWisdom": "TristateEffectImproved"
-      },
-      "profession1": "Engineering",
-      "profession2": "Blacksmithing",
-      "rotation": {
-       "type": "TypeAPL",
-       "prepullActions": [
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10432
-           }
-          }
-         },
-         "doAtValue": {
-          "const": {
-           "val": "-6s"
-          }
-         }
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10408
-           }
-          }
-         },
-         "doAtValue": {
-          "const": {
-           "val": "-4.5s"
-          }
-         }
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10438
-           }
-          }
-         },
-         "doAtValue": {
-          "const": {
-           "val": "-3s"
-          }
-         }
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10463
-           }
-          }
-         },
-         "doAtValue": {
-          "const": {
-           "val": "-1.5s"
-          }
-         }
-        }
-       ],
-       "priorityList": [
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10432
-           }
-          },
-          "condition": {
-           "and": {
-            "vals": [
-             {
-              "not": {
-               "val": {
-                "auraIsActive": {
-                 "auraId": {
-                  "spellId": 10432
-                 }
+  "raid": {
+    "parties": [
+      {
+        "players": [
+          {
+            "inFrontOfTarget": true,
+            "race": "RaceTroll",
+            "class": "ClassShaman",
+            "level": 60,
+            "talentsString": "05050003-050032203451012201-050002",
+            "equipment": {
+              "items": [
+                {
+                  "id": 278302,
+                  "enchant": 2545
+                },
+                {
+                  "id": 278323,
+                  "enchant": 1249059
+                },
+                {
+                  "id": 20158
+                },
+                {
+                  "id": 278446,
+                  "enchant": 1219587
+                },
+                {
+                  "id": 278275,
+                  "enchant": 1891
+                },
+                {
+                  "id": 278499,
+                  "enchant": 1248665
+                },
+                {
+                  "id": 279257,
+                  "enchant": 1306532
+                },
+                {
+                  "id": 278497
+                },
+                {
+                  "id": 22673,
+                  "enchant": 2545
+                },
+                {
+                  "id": 278444,
+                  "enchant": 1306532
+                },
+                {
+                  "id": 275984
+                },
+                {
+                  "id": 278426
+                },
+                {
+                  "id": 10455
+                },
+                {
+                  "id": 272437
+                },
+                {
+                  "id": 13952,
+                  "enchant": 8721
+                },
+                {
+                  "id": 278992,
+                  "enchant": 7603
+                },
+                {
+                  "id": 22395
                 }
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         "notes": "Lightning Shield whenever its orbs are gone: their threat beats the 370 mana."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10408
-           }
-          },
-          "condition": {
-           "cmp": {
-            "lhs": {
-             "totemRemainingTime": {
-              "totemType": "Earth"
-             }
+              ]
             },
-            "op": "OpLe",
-            "rhs": {
-             "const": {
-              "val": "0s"
-             }
+            "consumes": {
+              "flask": "FlaskOfTheTitans",
+              "food": "FoodDirgesKickChimaerokChops",
+              "agilityElixir": "ElixirOfTheMongoose",
+              "armorElixir": "ElixirOfThePhalanx",
+              "healthElixir": "ElixirOfGreaterFortitude",
+              "strengthBuff": "JujuPower",
+              "attackPowerBuff": "JujuMight",
+              "defaultPotion": "GreaterStoneshieldPotion",
+              "dragonBreathChili": true,
+              "sapperExplosive": "SapperGoblinSapper",
+              "alcohol": "AlcoholRumseyRumBlackLabel",
+              "spellPowerBuff": "GreaterArcaneElixir",
+              "naturePowerBuff": "ElixirOfNaturePower",
+              "intellectElixir": "ElixirOfGreaterIntellect",
+              "zanzaBuff": "SpiritOfZanza",
+              "defaultConjured": "ConjuredDemonicRune",
+              "manaRegenElixir": "GreaterMagebloodElixir"
+            },
+            "wardenShaman": {
+              "options": {
+                "shamanImbue": "RockbiterWeapon"
+              }
+            },
+            "reactionTimeMs": 200,
+            "distanceFromTarget": 5,
+            "buffs": {
+              "blessingOfKings": true,
+              "blessingOfMight": "TristateEffectImproved",
+              "blessingOfWisdom": "TristateEffectImproved"
+            },
+            "profession1": "Engineering",
+            "profession2": "Blacksmithing",
+            "rotation": {
+              "type": "TypeAPL",
+              "prepullActions": [
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10432
+                      }
+                    }
+                  },
+                  "doAtValue": {
+                    "const": {
+                      "val": "-6s"
+                    }
+                  }
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10408
+                      }
+                    }
+                  },
+                  "doAtValue": {
+                    "const": {
+                      "val": "-4.5s"
+                    }
+                  }
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10438
+                      }
+                    }
+                  },
+                  "doAtValue": {
+                    "const": {
+                      "val": "-3s"
+                    }
+                  }
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10463
+                      }
+                    }
+                  },
+                  "doAtValue": {
+                    "const": {
+                      "val": "-1.5s"
+                    }
+                  }
+                }
+              ],
+              "priorityList": [
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10432
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 10432
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Lightning Shield whenever its orbs are gone: their threat beats the 370 mana."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10408
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "totemRemainingTime": {
+                            "totemType": "Earth"
+                          }
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                          "const": {
+                            "val": "0s"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "The earth totem whenever it's down."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "otherId": "OtherActionPotion"
+                      }
+                    }
+                  },
+                  "notes": "Greater Stoneshield Potion on cooldown."
+                },
+                {
+                  "action": {
+                    "autocastOtherCooldowns": {}
+                  },
+                  "notes": "Rage of the Farseer, racials, trinkets on cooldown."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10414
+                      }
+                    }
+                  },
+                  "notes": "Earth Shock: twice its damage in threat."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 17364
+                      }
+                    }
+                  },
+                  "notes": "Stormstrike on cooldown: our dodges and parries reset it with Improved Stormstrike."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10438
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "totemRemainingTime": {
+                                  "totemType": "Fire"
+                                }
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "0s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "10s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "60s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "The fire totem whenever it's down in the last 60 sec: earlier its mana is Earth Shock's."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 408345
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentManaPercent": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "0.4"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "60s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Fire Nova around the fire totem in the last 60 sec: our own threat, with mana we'd otherwise end on."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10463
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "totemRemainingTime": {
+                                  "totemType": "Water"
+                                }
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "0s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "10s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "The water totem whenever it's down."
+                }
+              ]
             }
-           }
           }
-         },
-         "notes": "The earth totem whenever it's down."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "otherId": "OtherActionPotion"
-           }
-          }
-         },
-         "notes": "Greater Stoneshield Potion on cooldown."
-        },
-        {
-         "action": {
-          "autocastOtherCooldowns": {}
-         },
-         "notes": "Rage of the Farseer, racials, trinkets on cooldown."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10414
-           }
-          }
-         },
-         "notes": "Earth Shock: twice its damage in threat."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 17364
-           }
-          }
-         },
-         "notes": "Stormstrike on cooldown: our dodges and parries reset it with Improved Stormstrike."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10438
-           }
-          },
-          "condition": {
-           "and": {
-            "vals": [
-             {
-              "cmp": {
-               "lhs": {
-                "totemRemainingTime": {
-                 "totemType": "Fire"
-                }
-               },
-               "op": "OpLe",
-               "rhs": {
-                "const": {
-                 "val": "0s"
-                }
-               }
-              }
-             },
-             {
-              "cmp": {
-               "lhs": {
-                "remainingTime": {}
-               },
-               "op": "OpGe",
-               "rhs": {
-                "const": {
-                 "val": "10s"
-                }
-               }
-              }
-             },
-             {
-              "cmp": {
-               "lhs": {
-                "remainingTime": {}
-               },
-               "op": "OpLe",
-               "rhs": {
-                "const": {
-                 "val": "60s"
-                }
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         "notes": "The fire totem whenever it's down in the last 60 sec: earlier its mana is Earth Shock's."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 408345
-           }
-          },
-          "condition": {
-           "and": {
-            "vals": [
-             {
-              "cmp": {
-               "lhs": {
-                "currentManaPercent": {}
-               },
-               "op": "OpGe",
-               "rhs": {
-                "const": {
-                 "val": "0.4"
-                }
-               }
-              }
-             },
-             {
-              "cmp": {
-               "lhs": {
-                "remainingTime": {}
-               },
-               "op": "OpLe",
-               "rhs": {
-                "const": {
-                 "val": "60s"
-                }
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         "notes": "Fire Nova around the fire totem in the last 60 sec: our own threat, with mana we'd otherwise end on."
-        },
-        {
-         "action": {
-          "castSpell": {
-           "spellId": {
-            "spellId": 10463
-           }
-          },
-          "condition": {
-           "and": {
-            "vals": [
-             {
-              "cmp": {
-               "lhs": {
-                "totemRemainingTime": {
-                 "totemType": "Water"
-                }
-               },
-               "op": "OpLe",
-               "rhs": {
-                "const": {
-                 "val": "0s"
-                }
-               }
-              }
-             },
-             {
-              "cmp": {
-               "lhs": {
-                "remainingTime": {}
-               },
-               "op": "OpGe",
-               "rhs": {
-                "const": {
-                 "val": "10s"
-                }
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         "notes": "The water totem whenever it's down."
-        }
-       ]
+        ],
+        "buffs": {}
       }
-     }
     ],
-    "buffs": {}
-   }
-  ],
-  "buffs": {
-   "giftOfTheWild": "TristateEffectImproved",
-   "powerWordFortitude": "TristateEffectImproved",
-   "bloodPact": "TristateEffectImproved",
-   "strengthOfEarthTotem": "TristateEffectRegular",
-   "graceOfAirTotem": "TristateEffectRegular",
-   "arcaneBrilliance": true,
-   "divineSpirit": true,
-   "battleShout": "TristateEffectImproved",
-   "trueshotAura": true,
-   "leaderOfThePack": true,
-   "moonkinAura": true,
-   "shadowProtection": true,
-   "frostResistanceAura": true,
-   "fireResistanceAura": true,
-   "thorns": "TristateEffectImproved",
-   "devotionAura": "TristateEffectImproved",
-   "retributionAura": "TristateEffectImproved",
-   "totemWeaponBuff": "TotemWeaponBuffWindfury"
+    "buffs": {
+      "giftOfTheWild": "TristateEffectImproved",
+      "powerWordFortitude": "TristateEffectImproved",
+      "bloodPact": "TristateEffectImproved",
+      "strengthOfEarthTotem": "TristateEffectRegular",
+      "graceOfAirTotem": "TristateEffectRegular",
+      "arcaneBrilliance": true,
+      "divineSpirit": true,
+      "battleShout": "TristateEffectImproved",
+      "trueshotAura": true,
+      "leaderOfThePack": true,
+      "moonkinAura": true,
+      "shadowProtection": true,
+      "frostResistanceAura": true,
+      "fireResistanceAura": true,
+      "thorns": "TristateEffectImproved",
+      "devotionAura": "TristateEffectImproved",
+      "retributionAura": "TristateEffectImproved",
+      "totemWeaponBuff": "TotemWeaponBuffWindfury"
+    },
+    "debuffs": {
+      "judgementOfWisdom": true,
+      "judgementOfLight": true,
+      "judgementOfTheCrusader": "TristateEffectImproved",
+      "faerieFire": true,
+      "curseOfElements": true,
+      "sunderRamp": {
+        "tank": true
+      },
+      "curseOfWeakness": "TristateEffectImproved",
+      "curseOfRecklessness": true,
+      "demoralizingRoar": "TristateEffectImproved",
+      "demoralizingShout": "TristateEffectImproved",
+      "thunderClap": "TristateEffectImproved",
+      "insectSwarm": true,
+      "scorpidSting": true
+    }
   },
-  "debuffs": {
-   "judgementOfWisdom": true,
-   "judgementOfLight": true,
-   "judgementOfTheCrusader": "TristateEffectImproved",
-   "faerieFire": true,
-   "curseOfElements": true,
-   "sunderRamp": {
-    "tank": true
-   },
-   "curseOfWeakness": "TristateEffectImproved",
-   "curseOfRecklessness": true,
-   "demoralizingRoar": "TristateEffectImproved",
-   "demoralizingShout": "TristateEffectImproved",
-   "thunderClap": "TristateEffectImproved",
-   "insectSwarm": true,
-   "scorpidSting": true
-  }
- },
- "encounter": {
-  "duration": 180,
-  "durationVariation": 20,
-  "executeProportion20": 0.2,
-  "executeProportion25": 0.25,
-  "executeProportion35": 0.35,
-  "targets": [
-   {
-    "id": 213336,
-    "name": "Level 60",
-    "level": 63,
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     805,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     3731,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     127393,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
+  "encounter": {
+    "duration": 180,
+    "durationVariation": 20,
+    "executeProportion20": 0.2,
+    "executeProportion25": 0.25,
+    "executeProportion35": 0.35,
+    "targets": [
+      {
+        "id": 213336,
+        "name": "Level 60",
+        "level": 63,
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          805,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3731,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127393,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "minBaseDamage": 3000,
+        "damageSpread": 0.3333,
+        "swingSpeed": 2,
+        "parryHaste": true
+      }
     ],
-    "minBaseDamage": 3000,
-    "damageSpread": 0.3333,
-    "swingSpeed": 2,
-    "parryHaste": true
-   }
-  ],
-  "raidDamageHitsPerMinute": 2,
-  "raidDamagePerHit": 1500,
-  "naturalFlaskZone": true
- },
- "simOptions": {
-  "iterations": 1000,
-  "randomSeed": "1"
- }
+    "raidDamageHitsPerMinute": 2,
+    "raidDamagePerHit": 1500,
+    "naturalFlaskZone": true
+  },
+  "simOptions": {
+    "iterations": 1000,
+    "randomSeed": "1"
+  }
 }

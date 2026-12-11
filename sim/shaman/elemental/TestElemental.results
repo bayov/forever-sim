@@ -706,6 +706,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 623.21167
+  tps: 475.47577
+ }
+}
+dps_results: {
  key: "TestElemental-Phase1-AllItems-Stormcaller'sGarb"
  value: {
   dps: 683.37917
@@ -743,15 +750,15 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase1-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 566.04917
-  tps: 431.97534
+  dps: 616.07267
+  tps: 469.35772
  }
 }
 dps_results: {
  key: "TestElemental-Phase1-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 578.50417
-  tps: 444.2703
+  dps: 673.6225
+  tps: 514.21033
  }
 }
 dps_results: {
@@ -1014,6 +1021,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase2-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 634.93533
+  tps: 485.42032
+ }
+}
+dps_results: {
  key: "TestElemental-Phase2-AllItems-Stormcaller'sGarb"
  value: {
   dps: 696.51733
@@ -1051,15 +1065,15 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase2-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 571.91667
-  tps: 436.30506
+  dps: 621.65833
+  tps: 473.5648
  }
 }
 dps_results: {
  key: "TestElemental-Phase2-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 591.31417
-  tps: 455.72295
+  dps: 685.52983
+  tps: 524.67291
  }
 }
 dps_results: {
@@ -1322,6 +1336,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase3-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 674.2425
+  tps: 512.13861
+ }
+}
+dps_results: {
  key: "TestElemental-Phase3-AllItems-Stormcaller'sGarb"
  value: {
   dps: 738.57017
@@ -1359,15 +1380,15 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase3-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 619.113
-  tps: 472.80538
+  dps: 671.3755
+  tps: 511.70092
  }
 }
 dps_results: {
  key: "TestElemental-Phase3-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 629.62267
-  tps: 482.44925
+  dps: 731.976
+  tps: 556.78098
  }
 }
 dps_results: {
@@ -1630,6 +1651,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase4-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 688.40983
+  tps: 522.78484
+ }
+}
+dps_results: {
  key: "TestElemental-Phase4-AllItems-Stormcaller'sGarb"
  value: {
   dps: 765.2115
@@ -1667,15 +1695,15 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase4-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 632.21383
-  tps: 481.77623
+  dps: 687.52367
+  tps: 523.34173
  }
 }
 dps_results: {
  key: "TestElemental-Phase4-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 638.65033
-  tps: 487.877
+  dps: 742.21583
+  tps: 565.21369
  }
 }
 dps_results: {
@@ -1938,6 +1966,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase5-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 757.5285
+  tps: 574.03239
+ }
+}
+dps_results: {
  key: "TestElemental-Phase5-AllItems-Stormcaller'sGarb"
  value: {
   dps: 845.5115
@@ -1975,15 +2010,15 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase5-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 695.75267
-  tps: 530.35006
+  dps: 753.3325
+  tps: 573.52318
  }
 }
 dps_results: {
  key: "TestElemental-Phase5-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 703.29967
-  tps: 536.76065
+  dps: 813.812
+  tps: 619.35763
  }
 }
 dps_results: {
@@ -2246,6 +2281,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase6-AllItems-SpiritcallerRestoration(Tier1)"
+ value: {
+  dps: 780.73983
+  tps: 592.62956
+ }
+}
+dps_results: {
  key: "TestElemental-Phase6-AllItems-Stormcaller'sGarb"
  value: {
   dps: 869.9335
@@ -2283,15 +2325,15 @@ dps_results: {
 dps_results: {
  key: "TestElemental-Phase6-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 719.0105
-  tps: 547.3961
+  dps: 775.44717
+  tps: 589.52028
  }
 }
 dps_results: {
  key: "TestElemental-Phase6-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 727.52717
-  tps: 554.88165
+  dps: 841.17083
+  tps: 639.15472
  }
 }
 dps_results: {
