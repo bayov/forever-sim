@@ -1,5 +1,5 @@
 {
- "gearSet": "level60_phase0_hunter_lw_horde",
+ "gearSet": "level60_phase1_hunter_lw_horde",
  "equipment": {
   "items": [
    {
@@ -7,14 +7,14 @@
     "enchant": 1508
    },
    {
-    "id": 22340,
+    "id": 18404,
     "enchant": 1249059
    },
    {
-    "id": 272106
+    "id": 280897
    },
    {
-    "id": 13340,
+    "id": 278259,
     "enchant": 1219587
    },
    {
@@ -22,47 +22,47 @@
     "enchant": 1891
    },
    {
-    "id": 18296,
+    "id": 278499,
     "enchant": 1248599
    },
    {
-    "id": 279257,
-    "enchant": 931
+    "id": 278205,
+    "enchant": 1887
    },
    {
-    "id": 22232
+    "id": 278308
    },
    {
     "id": 22673,
     "enchant": 1508
    },
    {
-    "id": 13967,
+    "id": 278444,
     "enchant": 1887
    },
    {
-    "id": 19325
+    "id": 278433
    },
    {
-    "id": 272408
+    "id": 278426
    },
    {
     "id": 13965
    },
    {
-    "id": 10455
+    "id": 22321
    },
    {
-    "id": 274419,
+    "id": 278669,
     "enchant": 2646
    },
    {},
    {
-    "id": 13023,
+    "id": 278666,
     "enchant": 664
    }
   ]
  },
- "note": "Horde: wears level60_phase0_hunter_lw_horde, the set without the Alliance rewards",
- "how": "race_gear.py: SkyborneWindshaper is Horde, so it can't wear the Alliance rewards of the preset's level60_phase0_hunter_lw. It wears level60_phase0_hunter_lw_horde, the same set with those slots re-ranked at a Horde race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "note": "Horde: wears level60_phase1_hunter_lw_horde, the set without the Alliance rewards",
+ "how": "race_gear.py: SkyborneWindshaper is Horde, so it can't wear the Alliance rewards of the preset's level60_phase1_hunter_lw. It wears level60_phase1_hunter_lw_horde, the same set with those slots re-ranked at a Horde race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }

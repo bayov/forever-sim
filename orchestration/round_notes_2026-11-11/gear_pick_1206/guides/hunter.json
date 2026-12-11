@@ -53,6 +53,36 @@
    "specs": [
     "hunter_bm"
    ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+   "title": "Beast Mastery Hunter Pre-Raid BiS - WoW Forever: Phase 1 BiS (preview)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-09",
+   "phase": "phase1",
+   "specs": [
+    "hunter_bm"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+   "title": "Marksmanship Hunter Pre-Raid BiS - WoW Forever: Phase 1 BiS (preview)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-09",
+   "phase": "phase1",
+   "specs": [
+    "hunter_mm"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+   "title": "Survival Hunter Pre-Raid BiS - WoW Forever: Phase 1 BiS (preview)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-09",
+   "phase": "phase1",
+   "specs": [
+    "hunter_sv"
+   ]
   }
  ],
  "specs": {
@@ -125,6 +155,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "neck": [
@@ -191,6 +229,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "shoulder": [
@@ -267,6 +313,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "back": [
@@ -309,6 +363,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 2,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "chest": [
@@ -387,6 +449,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "wrist": [
@@ -460,6 +530,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "hands": [
@@ -502,6 +580,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 2,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "waist": [
@@ -554,6 +640,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 2,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "legs": [
@@ -634,6 +728,16 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 273900,
+     "alt_ids": [
+      280895
+     ],
+     "name": "Wildstalker's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "feet": [
@@ -676,6 +780,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 2,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "finger": [
@@ -758,6 +870,22 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 4,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 2,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "trinket": [
@@ -865,6 +993,22 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 2,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "mainhand": [
@@ -931,6 +1075,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 2,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "ranged": [
@@ -1013,6 +1165,14 @@
      "guide": "https://coachcarry.com/blog/wow-forever-hunter-pre-raid-bis-guide",
      "rank": 3,
      "note": "coachcarry BM guide"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/beast-mastery",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ]
   },
@@ -1067,6 +1227,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "neck": [
@@ -1101,6 +1269,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "shoulder": [
@@ -1161,6 +1337,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "back": [
@@ -1195,6 +1379,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "chest": [
@@ -1239,6 +1431,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "wrist": [
@@ -1275,6 +1475,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "hands": [
@@ -1319,6 +1527,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "waist": [
@@ -1367,6 +1583,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "legs": [
@@ -1413,6 +1637,16 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 273900,
+     "alt_ids": [
+      280895
+     ],
+     "name": "Wildstalker's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "feet": [
@@ -1447,6 +1681,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "finger": [
@@ -1513,6 +1755,22 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 2,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 2,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "trinket": [
@@ -1579,6 +1837,22 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 2,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 2,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "mainhand": [
@@ -1621,6 +1895,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "offhand": [
@@ -1689,6 +1971,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/marksmanship",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ]
   },
@@ -2419,6 +2709,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13404,
+     "alt_ids": [],
+     "name": "Mask of the Unforgiven",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "neck": [
@@ -2461,6 +2759,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 22340,
+     "alt_ids": [],
+     "name": "Pendant of Celerity",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "shoulder": [
@@ -2505,6 +2811,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 12927,
+     "alt_ids": [],
+     "name": "Truestrike Shoulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "back": [
@@ -2539,6 +2853,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18511,
+     "alt_ids": [],
+     "name": "Shifting Cloak",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "chest": [
@@ -2575,6 +2897,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 252483,
+     "alt_ids": [],
+     "name": "Dawn Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "wrist": [
@@ -2630,6 +2960,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13211,
+     "alt_ids": [],
+     "name": "Slashclaw Bracers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "hands": [
@@ -2682,6 +3020,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13963,
+     "alt_ids": [],
+     "name": "Voone's Vice Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "waist": [
@@ -2726,6 +3072,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18393,
+     "alt_ids": [],
+     "name": "Warpwood Binding",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "legs": [
@@ -2788,6 +3142,16 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 273900,
+     "alt_ids": [
+      280895
+     ],
+     "name": "Wildstalker's Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "feet": [
@@ -2822,6 +3186,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13967,
+     "alt_ids": [],
+     "name": "Windreaver Greaves",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "finger": [
@@ -2888,6 +3260,22 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 2,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18314,
+     "alt_ids": [],
+     "name": "Ring of Demonic Guile",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
+    },
+    {
+     "id": 280015,
+     "alt_ids": [],
+     "name": "Venomvessel Ring",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 2,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "trinket": [
@@ -2995,6 +3383,22 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 2,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 13213,
+     "alt_ids": [],
+     "name": "Smolderweb's Eye",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
+    },
+    {
+     "id": 249469,
+     "alt_ids": [],
+     "name": "Frozen Heart of the Mountain",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 2,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "mainhand": [
@@ -3077,6 +3481,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 279910,
+     "alt_ids": [],
+     "name": "Beastslayer's Trident",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ],
    "offhand": [
@@ -3177,6 +3589,14 @@
      "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter",
      "rank": 1,
      "note": "timesaver top pick, same list for all hunter specs, Alliance"
+    },
+    {
+     "id": 18282,
+     "alt_ids": [],
+     "name": "Core Marksman Rifle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/hunter/survival",
+     "rank": 1,
+     "note": "Phase 1 (preview): tier slot (Wildstalker Armor) or keep until raid drops beat it"
     }
    ]
   }
