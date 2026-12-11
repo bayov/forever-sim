@@ -158,16 +158,16 @@ Against the first list of 251: this pool counts every Phase 1 row, so it is larg
 | 278497 | Cord of Ancient Burden | waist | Hyjal Summit | revealed (foreverchanges.pro, Dec 10) |
 | 278322 | Bearclaw Bracers | wrist | Hyjal Summit | revealed (foreverchanges.pro, Dec 10) |
 | 278499 | Kindred Bands | wrist | Hyjal Summit | revealed (foreverchanges.pro, Dec 10) |
-| 278299 | Robe of Veiled Stars | chest | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278306 | Moonstep Slippers | feet | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278311 | Ring of Last Light | finger | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278302 | Crown of the Crescent Hunt | head | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278524 | Moon Guard Warhelm | head | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278309 | Starfall Leggings | legs | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278221 | Eventide Blade | mainhand | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278305 | Wand of Pale Light | ranged | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278304 | Prism of Duality | trinket | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
-| 278303 | Shattering Star Girdle | waist | Hyjal Summit, Priestess of the Eclipse | revealed (foreverchanges.pro, Dec 10) |
+| 278299 | Robe of Veiled Stars | chest | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278306 | Moonstep Slippers | feet | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278311 | Ring of Last Light | finger | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278302 | Crown of the Crescent Hunt | head | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278524 | Moon Guard Warhelm | head | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278309 | Starfall Leggings | legs | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278221 | Eventide Blade | mainhand | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278305 | Wand of Pale Light | ranged | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278304 | Prism of Duality | trinket | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
+| 278303 | Shattering Star Girdle | waist | Hyjal Summit, Anara Chillwind | revealed (foreverchanges.pro, Dec 10) |
 | 278270 | Decayer's Drape | back | Hyjal Summit, Ancient of Decay | revealed (foreverchanges.pro, Dec 10) |
 | 278236 | Robe of Withered Boughs | chest | Hyjal Summit, Ancient of Decay | revealed (foreverchanges.pro, Dec 10) |
 | 278251 | Blightbark Hauberk | chest | Hyjal Summit, Ancient of Decay | revealed (foreverchanges.pro, Dec 10) |
@@ -199,12 +199,12 @@ Against the first list of 251: this pool counts every Phase 1 row, so it is larg
 | 278513 | Belt of Fallen Kingdoms | waist | Hyjal Summit, Bandalar | revealed (foreverchanges.pro, Dec 10) |
 | 278210 | Moonwake Bands | wrist | Hyjal Summit, Bandalar | revealed (foreverchanges.pro, Dec 10) |
 | 278213 | Stormroot Bindings | wrist | Hyjal Summit, Bandalar | revealed (foreverchanges.pro, Dec 10) |
-| 278317 | Shroud of Vitality | back | Hyjal Summit, The Restoration of Ala'ro | revealed (foreverchanges.pro, Dec 10) |
-| 278541 | Vest of Unshackled Beasts | chest | Hyjal Summit, The Restoration of Ala'ro | revealed (foreverchanges.pro, Dec 10) |
-| 278480 | Foreststalker Treads | feet | Hyjal Summit, The Restoration of Ala'ro | revealed (foreverchanges.pro, Dec 10) |
-| 278313 | Cowl of Winter's Grace | head | Hyjal Summit, The Restoration of Ala'ro | revealed (foreverchanges.pro, Dec 10) |
-| 278319 | Leggings of the White Summit | legs | Hyjal Summit, The Restoration of Ala'ro | revealed (foreverchanges.pro, Dec 10) |
-| 278312 | Frozen Shoulderpads | shoulder | Hyjal Summit, The Restoration of Ala'ro | revealed (foreverchanges.pro, Dec 10) |
+| 278317 | Shroud of Vitality | back | Hyjal Summit, Elder Minderel | revealed (foreverchanges.pro, Dec 10) |
+| 278541 | Vest of Unshackled Beasts | chest | Hyjal Summit, Elder Minderel | revealed (foreverchanges.pro, Dec 10) |
+| 278480 | Foreststalker Treads | feet | Hyjal Summit, Elder Minderel | revealed (foreverchanges.pro, Dec 10) |
+| 278313 | Cowl of Winter's Grace | head | Hyjal Summit, Elder Minderel | revealed (foreverchanges.pro, Dec 10) |
+| 278319 | Leggings of the White Summit | legs | Hyjal Summit, Elder Minderel | revealed (foreverchanges.pro, Dec 10) |
+| 278312 | Frozen Shoulderpads | shoulder | Hyjal Summit, Elder Minderel | revealed (foreverchanges.pro, Dec 10) |
 | 278439 | Monolith Sabatons | feet | Hyjal Summit, Gharalis the Abyssal | revealed (foreverchanges.pro, Dec 10) |
 | 278433 | Loop of Lingering Echoes | finger | Hyjal Summit, Gharalis the Abyssal | revealed (foreverchanges.pro, Dec 10) |
 | 278430 | Rothide Handguards | hands | Hyjal Summit, Gharalis the Abyssal | revealed (foreverchanges.pro, Dec 10) |
@@ -264,12 +264,12 @@ Against the first list of 251: this pool counts every Phase 1 row, so it is larg
 | 278419 | Old Gloomlurker Eye | trinket | Hyjal Summit, Old Gloomlurker | revealed (foreverchanges.pro, Dec 10) |
 | 278416 | Belt of Faded Steps | waist | Hyjal Summit, Old Gloomlurker | revealed (foreverchanges.pro, Dec 10) |
 | 278424 | Girdle of the Drowned | waist | Hyjal Summit, Old Gloomlurker | revealed (foreverchanges.pro, Dec 10) |
-| 278275 | Cuirass of the Broken Oath | chest | Hyjal Summit, Sylvestris and Stormwraith | revealed (foreverchanges.pro, Dec 10) |
-| 278280 | Tempestwing Circlet | head | Hyjal Summit, Sylvestris and Stormwraith | revealed (foreverchanges.pro, Dec 10) |
-| 18203 | Eskhandar's Right Claw | mainhand | Hyjal Summit, Sylvestris and Stormwraith | revealed (foreverchanges.pro, Dec 10) |
-| 278546 | Shockseed Amulet | neck | Hyjal Summit, Sylvestris and Stormwraith | revealed (foreverchanges.pro, Dec 10) |
-| 278220 | Stormwraith's Talon | onehand | Hyjal Summit, Sylvestris and Stormwraith | revealed (foreverchanges.pro, Dec 10) |
-| 278219 | Featherstorm Longbow | ranged | Hyjal Summit, Sylvestris and Stormwraith | revealed (foreverchanges.pro, Dec 10) |
+| 278275 | Cuirass of the Broken Oath | chest | Hyjal Summit, Sylvestris Dusksong | revealed (foreverchanges.pro, Dec 10) |
+| 278280 | Tempestwing Circlet | head | Hyjal Summit, Sylvestris Dusksong | revealed (foreverchanges.pro, Dec 10) |
+| 18203 | Eskhandar's Right Claw | mainhand | Hyjal Summit, Sylvestris Dusksong | revealed (foreverchanges.pro, Dec 10) |
+| 278546 | Shockseed Amulet | neck | Hyjal Summit, Sylvestris Dusksong | revealed (foreverchanges.pro, Dec 10) |
+| 278220 | Stormwraith's Talon | onehand | Hyjal Summit, Sylvestris Dusksong | revealed (foreverchanges.pro, Dec 10) |
+| 278219 | Featherstorm Longbow | ranged | Hyjal Summit, Sylvestris Dusksong | revealed (foreverchanges.pro, Dec 10) |
 | 278254 | Footwraps of the Fallen Watch | feet | Hyjal Summit, Time-Lost Battalion | revealed (foreverchanges.pro, Dec 10) |
 | 278266 | Legionstriders | feet | Hyjal Summit, Time-Lost Battalion | revealed (foreverchanges.pro, Dec 10) |
 | 278520 | Moonscribe Trousers | legs | Hyjal Summit, Time-Lost Battalion | revealed (foreverchanges.pro, Dec 10) |

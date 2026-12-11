@@ -122,6 +122,32 @@ a `faction`, a hand `phase` (the Hyjal Summit tier sets, the quests that need Mo
 `out` (not in Forever, the note says why). `bis_phase0.sh` writes the pool again before every run,
 so it follows the data. Change the hand check, never the pool.
 
+The pool also takes each raid item's boss from wowtbc.gg's Forever loot tables
+(`assets/db_inputs/wowtbc_raid_loot.json`, `tools/rotopt/raid_loot.go`), since AtlasLoot 1.6.5 has
+only part of Hyjal Summit's and the Barrow Deeps' loot. An item we place nowhere, or only in its
+raid with no boss, gets the boss as a raid source, and the "boss not known yet" part of its note
+becomes "Hyjal Summit, Bandalar (wowtbc.gg)". The note's other parts stay. When the hand check or
+AtlasLoot names another boss, or only another raid, the pool keeps ours and `-item-pool-write`
+prints the item, for us to check which is right.
+
+Bosses go by the game's names, which wowtbc.gg and foreverchanges.pro use too: Sylvestris
+Dusksong, Anara Chillwind and Elder Minderel, not AllTheThings' "Sylvestris and Stormwraith",
+"Priestess of the Eclipse" and "The Restoration of Ala'ro" (user ruling 2026-12-11,
+`otherBossNames` in raid_loot.go, and a test fails when the hand check uses one). When the
+sources disagree on a boss, we settle it by majority of AllTheThings, wowtbc.gg,
+foreverchanges.pro's raid pages (`/raids/hyjal-summit`, `/raids/barrow-deeps`,
+`/raids/onyxias-lair`, only drops players have seen) and Wowhead Forever's "Dropped by" tab, and
+write the answer in the hand check's `raid` and `note`. The Forever client has no Dungeon
+Journal to settle it. On 2026-12-11 that moved Scarletfang Vest to Khalith the Dreadspinner and
+Basaltus' Seal to Council of Thorns. An item no source places keeps "source not known yet" in
+its note, and we don't guess a boss for it. To refresh it (wowtbc.gg still fills in these
+raids, and `stale.py` says so after 14 days):
+
+    python3 tools/database/wowtbc/raidloot.py
+    go run --tags=with_db ./tools/rotopt -item-pool-write tools/rotopt/item_pool.json
+
+then rerun the lists' notes (Regenerating, `RANK_ONLY=1`).
+
 The search's candidates are the pool's rows at `-gear-pool-phase` or earlier (`-gear-pool`,
 `bis_phase0.sh` `PHASE`, 0 by default), then what the build can use: slot, armor and weapon
 type, class, its professions and its faction. So the next phase adds items by raising `PHASE`,

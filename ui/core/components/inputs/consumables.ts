@@ -603,9 +603,10 @@ export const makeAttackPowerConsumeInput = makeConsumeInputFactory({ consumesFie
 
 // Physical damage
 //
-// Forever's force elixirs add flat damage to every physical hit. The sim doesn't apply them yet.
+// Forever's force elixirs add flat damage to every physical hit. Minor Force doesn't stack with
+// Bogling Root (user, 2026-12-11).
 export const FORCE_ELIXIR_CONFIG: ConsumableStatOption<ForceElixir>[] = [
-	{ config: notSimulated('forceElixir', 247755, ForceElixir.ElixirOfMinorForce), stats: [Stat.StatAttackPower] },
+	{ config: consumable(247755, ForceElixir.ElixirOfMinorForce), stats: [Stat.StatAttackPower] },
 ];
 
 export const makeForceElixirInput = makeConsumeInputFactory({ consumesFieldName: 'forceElixir' });

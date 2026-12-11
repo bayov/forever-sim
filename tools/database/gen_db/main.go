@@ -196,6 +196,7 @@ func main() {
 	AttachItemSetIDs(db, wagoItems)
 	AttachClassLimits(db, wagoItems)
 	ApplyForeverClassLimitHotfixes(db)
+	AttachRaidTokenSources(db, foreverChangesLoot, database.ReadRevealedItems(tools.ReadFile(fmt.Sprintf("%s/forever_revealed.json", inputsDir))))
 	AttachWandSchools(db, wagoItems)
 	AttachUniqueCategories(db, wagoItems)
 	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir), seenInGame)
@@ -265,6 +266,14 @@ func main() {
 	atlasDBProto := atlaslootDB.ToUIProto()
 	db.MergeZones(atlasDBProto.Zones)
 	db.MergeZones(database.ForeverZones)
+	// The zones of the dungeons and raids Forever added. A zone we already have keeps
+	// its name, so the Classic dungeons and the raids AtlasLoot names stay as they were
+	// (AtlasLoot's "Barrow Deeps" where the site's page says "The Barrow Deeps").
+	for _, zone := range foreverChangesLoot.Zones() {
+		if _, ok := db.Zones[zone.Id]; !ok {
+			db.MergeZone(zone)
+		}
+	}
 	db.MergeNpcs(atlasDBProto.Npcs)
 	db.MergeFactions(atlasDBProto.Factions)
 
@@ -289,6 +298,18 @@ func AttachForeverChangesSources(db *database.WowDatabase, loot database.Forever
 		attached++
 	}
 	fmt.Printf("ForeverChanges drop sources attached to %d items\n", attached)
+}
+
+// AttachRaidTokenSources gives the raid set pieces we get for a token the token's boss as
+// their source (database.AttachRaidTokenSources says how we find them). It runs after the
+// set IDs and class limits are in, which it reads.
+func AttachRaidTokenSources(db *database.WowDatabase, loot database.ForeverChangesLoot, revealed map[int32]database.RevealedItem) {
+	byToken := database.AttachRaidTokenSources(db.Items, loot, revealed)
+	pieces := 0
+	for _, p := range byToken {
+		pieces += len(p)
+	}
+	fmt.Printf("Raid token sources attached to %d set pieces, from %d tokens\n", pieces, len(byToken))
 }
 
 // Filters out entities which shouldn't be included anywhere.
@@ -834,9 +855,15 @@ func GetPhaseData(item *proto.UIItem) int32 {
 			}
 
 			// Nef Head
-			// Darkmoon Decks and Necks
-			if slices.Contains([]int32{7782, 7784, 7927, 7929, 7907, 7928, 7981, 7940}, questSource.Id) {
+			if slices.Contains([]int32{7782, 7784}, questSource.Id) {
 				return 3
+			}
+
+			// The Darkmoon decks and necks are Classic phase 3, but in Forever they were open
+			// from Phase 0 (user ruling, 2026-12-11), so they keep the base phase. These are the
+			// Beast, Portals, Elementals and Warlords decks and the 1200 ticket Orb and Amulet.
+			if slices.Contains([]int32{7907, 7927, 7929, 7928, 7940, 7981}, questSource.Id) {
+				return 1
 			}
 
 			// ZG Belt Quest

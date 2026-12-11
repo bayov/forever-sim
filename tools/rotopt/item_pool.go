@@ -63,6 +63,7 @@ var (
 	itemPoolWrite = flag.String("item-pool-write", "", "write the item pool (tools/rotopt/item_pool.json) from -db and the hand check (-gear-content, tools/rotopt/phase0_content.json by default) to this file, then stop")
 	gearPoolPath  = flag.String("gear-pool", "", "gear search: take the candidates from this item pool (tools/rotopt/item_pool.json), the items of phase -gear-pool-phase and earlier, in place of -gear-phase, -gear-no-raids, -gear-min-ilvl and -gear-include")
 	gearPoolPhase = flag.Int("gear-pool-phase", 0, "gear search with -gear-pool: the latest phase whose items are candidates (0 Forever now, 1 the raids of 2026-12-09, 2 Molten Core, 3 later)")
+	raidLootPath  = flag.String("raid-loot", "assets/db_inputs/wowtbc_raid_loot.json", "with -item-pool-write: wowtbc.gg's Forever raid loot, the boss of each raid item our data doesn't place (raid_loot.go). Empty skips it")
 )
 
 const (
@@ -370,8 +371,10 @@ func (n poolNames) itemPhase(item *proto.UIItem, content contentEntry, listed, u
 }
 
 // buildItemPool makes the pool's rows from the database, what needs a PvP rank, Forever's
-// unsourced items, the hand check and the faction check (with no build faction).
-func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool, content map[int32]contentEntry, factions *factionCheck) *itemPoolFile {
+// unsourced items, the hand check, the faction check (with no build faction) and wowtbc.gg's raid
+// loot. A raid item where our sources and wowtbc.gg's disagree is a line in disagree.
+func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool, content map[int32]contentEntry, factions *factionCheck,
+	raidLoot map[int32]raidLootRow, disagree *[]string) *itemPoolFile {
 	names := newPoolNames(db)
 	pool := &itemPoolFile{
 		About: "One row per item a level 60 gear search may consider, with its earliest Forever phase. " +
@@ -425,6 +428,16 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 		if entry.Raid != "" {
 			if s := (poolSource{"raid", entry.Raid}); !slices.Contains(row.Sources, s) {
 				row.Sources = append(row.Sources, s)
+			}
+			// AtlasLoot's raid with no boss says less than the hand check's raid and boss.
+			raid, _, _ := strings.Cut(entry.Raid, ", ")
+			row.Sources = slices.DeleteFunc(row.Sources, func(s poolSource) bool {
+				return s.Kind == "raid" && s.Where == raid && raid != entry.Raid
+			})
+		}
+		if loot, ok := raidLoot[item.Id]; ok {
+			if line := placeRaidLoot(&row, loot); line != "" {
+				*disagree = append(*disagree, line)
 			}
 		}
 		// Two kinds our data doesn't record, from the hand check's note.
@@ -490,7 +503,18 @@ func writeItemPool(path, dbPath, levelsPath, foreverPath, contentPath string) er
 	if err != nil {
 		return err
 	}
-	pool := buildItemPool(db, pvpRank, unsourced, content, factions)
+	raidLoot, err := readRaidLoot(*raidLootPath)
+	if err != nil {
+		return err
+	}
+	var disagree []string
+	pool := buildItemPool(db, pvpRank, unsourced, content, factions, raidLoot, &disagree)
+	if len(disagree) > 0 {
+		fmt.Fprintf(os.Stderr, "Raid items where our sources and wowtbc.gg's (%s) disagree, kept as ours:\n", *raidLootPath)
+		for _, line := range disagree {
+			fmt.Fprintf(os.Stderr, "  %s\n", line)
+		}
+	}
 	var buf bytes.Buffer
 	head, _ := json.Marshal(pool.About)
 	phases, _ := json.Marshal(pool.Phases)

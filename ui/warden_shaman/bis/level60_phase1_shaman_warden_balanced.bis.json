@@ -15,8 +15,8 @@
     5
   ],
   "dps": 2565.68,
-  "made": "2026-12-10",
-  "sim": "34b4b2bdc9ca",
+  "made": "2026-12-11",
+  "sim": "0ea564de0f47",
   "slots": {
     "head": [
       {
@@ -26,7 +26,7 @@
         "loss": 0,
         "bis": true,
         "enchant": 2545,
-        "note": "Hyjal Summit, Priestess of the Eclipse (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 279515,
@@ -92,7 +92,7 @@
         "name": "Roostkeeper's Visage",
         "dps": 2522.62,
         "loss": 43.07,
-        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 16677,
@@ -304,7 +304,7 @@
         "name": "Shockseed Amulet",
         "dps": 2511.32,
         "loss": 54.36,
-        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 12048,
@@ -518,6 +518,13 @@
         "note": "Leatherworking 300 · pattern from Aisarra Nightmeadow (Mount Hyjal) · needs Malleable Essence of Nature, disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9)"
       },
       {
+        "id": 273934,
+        "name": "Spiritcaller Spaulders",
+        "dps": 2520.13,
+        "loss": 45.55,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
         "id": 278212,
         "name": "Mantle of the Greatstag",
         "dps": 2515.75,
@@ -565,14 +572,6 @@
         "name": "Pauldrons of Elements",
         "dps": 2505.91,
         "loss": 59.77
-      },
-      {
-        "id": 287022,
-        "name": "Spaulders of Containment",
-        "dps": 2505.35,
-        "loss": 60.33,
-        "avail": "doubtful",
-        "note": "No source in our data · revealed Nov 8"
       }
     ],
     "back": [
@@ -767,7 +766,7 @@
         "loss": 0,
         "bis": true,
         "enchant": 1891,
-        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 15141,
@@ -978,7 +977,7 @@
         "name": "Astral Bindings",
         "dps": 2538.97,
         "loss": 26.71,
-        "note": "Hyjal Summit, Priestess of the Eclipse (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Anara Chillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 278458,
@@ -1284,6 +1283,13 @@
         "note": "Hyjal Summit tier set (item level 65, set 2111) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       },
       {
+        "id": 273937,
+        "name": "Spiritcaller Gauntlets",
+        "dps": 2513.46,
+        "loss": 52.22,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
         "id": 227022,
         "name": "Fists of The Five Thunders",
         "dps": 2513.38,
@@ -1308,13 +1314,7 @@
         "name": "Skyfury Gauntlets",
         "dps": 2508.93,
         "loss": 56.75,
-        "note": "Seen equipped Nov 15 · quest reward unconfirmed"
-      },
-      {
-        "id": 14615,
-        "name": "Bloodmail Gauntlets",
-        "dps": 2508.21,
-        "loss": 57.47
+        "note": "Shaman quest reward, confirmed in game (owned)"
       }
     ],
     "waist": [
@@ -1391,7 +1391,7 @@
         "name": "Waistband of Ala'ro",
         "dps": 2508.77,
         "loss": 56.91,
-        "note": "Hyjal Summit, The Restoration of Ala'ro (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 13962,
@@ -1586,7 +1586,7 @@
         "name": "Dusksong Dungarees",
         "dps": 2502.38,
         "loss": 63.3,
-        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 273932,
@@ -1736,7 +1736,7 @@
         "name": "Foreststalker Treads",
         "dps": 2510.29,
         "loss": 55.39,
-        "note": "Hyjal Summit, The Restoration of Ala'ro (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 21532,
@@ -1814,6 +1814,13 @@
         "note": "Defilers Revered · Rutherford Twing · Arathi Basin in Forever unconfirmed"
       },
       {
+        "id": 273935,
+        "name": "Spiritcaller Treads",
+        "dps": 2496.46,
+        "loss": 69.22,
+        "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
         "id": 18716,
         "name": "Ash Covered Boots",
         "dps": 2494.68,
@@ -1856,13 +1863,6 @@
         "loss": 77.91,
         "avail": "doubtful",
         "note": "Defilers Revered · Rutherford Twing · Arathi Basin in Forever unconfirmed"
-      },
-      {
-        "id": 16711,
-        "name": "Shadowcraft Boots",
-        "dps": 2487.61,
-        "loss": 78.07,
-        "note": "Rattlegore (Scholomance) · Shadowcraft set"
       }
     ],
     "finger": [
@@ -2074,7 +2074,7 @@
         "name": "Onyxia Blood Talisman",
         "dps": 2529.03,
         "loss": 36.65,
-        "note": "Quest: For All To See"
+        "note": "Quest: For All To See (Onyxia's head)"
       },
       {
         "id": 13965,
@@ -2280,7 +2280,7 @@
         "dps": 2130.93,
         "loss": 434.76,
         "with": 278992,
-        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 278227,
@@ -2354,7 +2354,7 @@
         "dps": 2084.82,
         "loss": 480.86,
         "with": 278992,
-        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings)"
+        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings)"
       },
       {
         "id": 278209,

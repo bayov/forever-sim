@@ -472,8 +472,8 @@ enum HealthElixir {
 	ElixirOfGreaterFortitude = 4;
 }
 
-// Forever's force elixirs add flat physical damage. We don't know yet which elixirs they
-// stack with, so we let them stack with everything.
+// Forever's force elixirs add flat physical damage. Minor Force doesn't stack with Bogling
+// Root (user, 2026-12-11), and stacks with everything else.
 enum ForceElixir {
 	ForceElixirUnknown = 0;
 	ElixirOfMinorForce = 1;

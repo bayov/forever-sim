@@ -676,6 +676,7 @@ export const PresetBuildLevel60SealFateSwords = level60Build(
 	GearLevel60SyntheticSealFateSwordsHitPlus3,
 	TalentsLevel60SealFateSwords,
 	ROTATION_PRESET_LEVEL60_SEAL_FATE_SWORDS,
+	EncounterLevel60,
 	Race.RaceUndead,
 	InstantMainHandOptions,
 );
@@ -685,6 +686,7 @@ export const PresetBuildLevel60Mutilate = level60Build(
 	GearLevel60SyntheticMutilateHitPlus3,
 	TalentsLevel60Mutilate,
 	ROTATION_PRESET_LEVEL60_MUTILATE,
+	EncounterLevel60,
 	Race.RaceUndead,
 );
 export const PresetBuildLevel60Subtlety = level60Build(

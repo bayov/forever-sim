@@ -533,3 +533,24 @@ func TestForeverElixirUnderRaidBuffs(t *testing.T) {
 	applySpellBuffConsumes(character, consumes, raidBuffs)
 	expectStats(t, "Classic", character.GetStats(), stats.Stats{stats.Intellect: 25, stats.Spirit: 25})
 }
+
+// Elixir of Minor Force adds 1 physical damage, but not on top of Bogling Root (same aura).
+func TestForceElixirNotWithBoglingRoot(t *testing.T) {
+	for _, c := range []struct {
+		name     string
+		consumes *proto.Consumes
+		want     float64
+	}{
+		{"Minor Force", &proto.Consumes{ForceElixir: proto.ForceElixir_ElixirOfMinorForce}, 1},
+		{"Bogling Root", &proto.Consumes{MiscConsumes: &proto.MiscConsumes{BoglingRoot: true}}, 1},
+		{"both", &proto.Consumes{ForceElixir: proto.ForceElixir_ElixirOfMinorForce, MiscConsumes: &proto.MiscConsumes{BoglingRoot: true}}, 1},
+	} {
+		character := &Character{}
+		character.PseudoStats = stats.NewPseudoStats()
+		applyMiscConsumes(character, c.consumes.MiscConsumes)
+		applyForceElixir(character, c.consumes)
+		if got := character.PseudoStats.BonusPhysicalDamage; got != c.want {
+			t.Errorf("%s: BonusPhysicalDamage %v, want %v", c.name, got, c.want)
+		}
+	}
+}

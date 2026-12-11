@@ -52,8 +52,7 @@ report what the client says, so they rank with it when they show client data. Th
   `stale.py` reads a scrape's age from it rather than from the file's modification time.
   Today that's the scrapes we wrote ourselves: `forever_wowhead_items.json`,
   `forever_wowhead_recipes.json`, `forever_wowhead_class_spells.json`, `forever_wowhead_new_quests.json`,
-  `foreverchanges_loot.json` and
-  `foreverchanges_suffixes.json`. Their first blocks (2026-10-17) took the date of the commit
+  `foreverchanges_loot.json`, `foreverchanges_suffixes.json` and `wowtbc_raid_loot.json`. Their first blocks (2026-10-17) took the date of the commit
   that last changed each file.
 - **The 2024 Classic snapshots and the gametables carry nothing.** Their build is only in
   this file and in the fetching code. They stay for now: the Forever client's ItemSparse on
@@ -235,19 +234,25 @@ report what the client says, so they rank with it when they show client data. Th
 - **Fetchers:** `uv run tools/database/forever_wowhead/scrape.py [max required level]` and
   `uv run tools/database/forever_wowhead/recipes.py` and
   `uv run tools/database/forever_wowhead/class_spells.py` (nine pages) and
-  `uv run tools/database/forever_wowhead/new_quests.py [file of quest IDs]`, through
+  `uv run tools/database/forever_wowhead/new_quests.py [file of quest IDs]` and
+  `uv run tools/database/forever_wowhead/fishing.py` (each zone's fishing catches) and
+  `uv run tools/database/forever_wowhead/mailboxes.py` (where each mailbox stands), through
   `tools/database/forever_wowhead/wowhead.py`, which earns the bot check's token in headless
   Chrome and fetches with curl_cffi. `scrape.py` also asks the tooltips below whether a
   crafted item binds on pickup. The `scrape-wowhead` skill has the procedure and the rate limit.
 - **Cache:** `~/.cache/wow-data/wowhead/pages` (gzipped pages, `WOWHEAD_CACHE_DAYS`, default 7).
 - **Inputs:** `assets/db_inputs/forever_wowhead_items.json`,
   `assets/db_inputs/forever_wowhead_recipes.json`,
-  `assets/db_inputs/forever_wowhead_class_spells.json` and
-  `assets/db_inputs/forever_wowhead_new_quests.json`, all with a `meta` block (dataEnv 16).
+  `assets/db_inputs/forever_wowhead_class_spells.json`,
+  `assets/db_inputs/forever_wowhead_new_quests.json`,
+  `assets/db_inputs/forever_wowhead_fishing.json` and
+  `assets/db_inputs/forever_wowhead_mailboxes.json`, all with a `meta` block (dataEnv 16).
 - **Generator:** `gen_db -gen=db` (`tools/database/forever_wowhead.go`) for the items.
   Nothing here reads the recipes: bayovui's `recipesources.py` does. Nor the class spells:
   bayovui's `classspells.py` does, for BayovCore's Training prices. Nor the new quests:
-  bayovui's `newquests.py` does, for BayovCore's starred quest givers.
+  bayovui's `newquests.py` does, for BayovCore's starred quest givers. Nor the fishing catches
+  (bayovui's `fishing.py`, for the Level Fishing goal) or the mailboxes (bayovui's
+  `pathing.py`, for `/go mail`).
 - **Spell stats:** `splpwr` is damage and healing, `spldmg` is damage only and `splheal` is
   healing only, so an item heals with `splpwr + splheal`. gen_db puts what damage and healing
   share on SpellPower and the rest on SpellDamage or HealingPower (`spellStats`). Until
@@ -306,23 +311,57 @@ report what the client says, so they rank with it when they show client data. Th
 
 ## foreverchanges.pro
 
-- **What:** `scrape.py` takes each dungeon's boss loot (item, required level, new or changed,
-  tooltip lines). `suffixes.py` takes every random suffix an item can roll, with its stats,
-  for the items that roll suffixes. Hidden item reveals and patch notes are read by the daily
-  routine and the client_update audit pass.
-- **URLs:** `https://foreverchanges.pro/dungeons/<slug>`, `https://foreverchanges.pro/item/<id>`,
-  `/hidden-items`, `/patch-notes`.
+- **What:** `scrape.py` takes the boss loot of every dungeon the `/dungeons` page links to and
+  of every raid the `/raids` page links to (item, required level, new or changed, tooltip
+  lines). gen_db gives an item with no other source its boss as a drop source. The raid
+  bosses go by the game's names. Each row also carries its instance's zone (`zone`,
+  `zoneName`) and whether it's a raid (`raid`). scrape.py finds the zone by the page's name
+  (its `<title>`) in the AreaTable of the newest Forever build in the wago.tools cache, so a
+  new dungeon or raid needs no hand edit. It keeps the instance zone: no parent area and a
+  continent other than 0. A few pages whose zone the AreaTable doesn't give (Blackrock
+  Depths and Spire, Sunken Temple, the raids not in the client yet) are named in its
+  `ZONES`. When a page's name finds no zone, or more than one, it stops and prints the
+  candidates. gen_db adds the zones it doesn't have yet from the rows. `suffixes.py` takes every random suffix an item can roll, with its stats, for the
+  items that roll suffixes. `items.py` takes the tooltip of each revealed gear piece our
+  database lacks, or whose row names a stat our database lacks, into
+  `forever_seen_in_game.json` (below). `tools/sources/revealed.py` reads the A to Z item list
+  and the hidden items page's counts to check our revealed items (below). Patch notes are
+  read by the daily routine and the client_update audit pass.
+- **URLs:** `https://foreverchanges.pro/dungeons/<slug>`, `/raids` and `/raids/<slug>`,
+  `https://foreverchanges.pro/item/<id>`, `/items/list/<1 to 25>`, `/hidden-items`,
+  `/patch-notes`.
 - **Fetchers:** `python3 tools/database/foreverchanges/scrape.py`,
-  `python3 tools/database/foreverchanges/suffixes.py <max level> <cache dir>`. Both fetch
-  pages and read their Next.js payload through `tools/sources/foreverchanges.py`, and so does
-  the daily routine for the hidden items page.
-- **Cache:** suffixes keeps `<cache dir>/<id>.html` (404s too). scrape.py has none.
+  `python3 tools/database/foreverchanges/suffixes.py <max level> <cache dir>`,
+  `python3 tools/database/foreverchanges/items.py [--limit N] [--ids ...] [--dry-run]`. All
+  fetch pages and read their Next.js payload through `tools/sources/foreverchanges.py`, and so
+  does `revealed.py`.
+- **Cache:** suffixes keeps `<cache dir>/<id>.html` (404s too). items.py keeps
+  `~/.cache/wow-data/foreverchanges/item/<id>.html` and waits 2 seconds between fetches, so a
+  stopped run picks up where it left off. scrape.py has none.
 - **Inputs:** `assets/db_inputs/foreverchanges_loot.json`,
-  `assets/db_inputs/foreverchanges_suffixes.json`, both with a `meta` block.
-- **Generator:** `gen_db -gen=db` (`tools/database/foreverchanges.go`).
-- **Readers:** `assets/database/db.*`. Suffix IDs from 990000 stay the same from run to run,
-  because `ui/*/bis/*.bis.json` and gear saved in the sim store them.
+  `assets/db_inputs/foreverchanges_suffixes.json`, both with a `meta` block. The loot's
+  block names the client build whose AreaTable gave the zones (`areaTable`).
+- **Generator:** `gen_db -gen=db` (`tools/database/foreverchanges.go`, and
+  `tools/database/raid_tokens.go` for the raid set pieces we get for a token).
+- **Readers:** `assets/database/db.*`, `tools/sources/hidden.py` (an item's boss). Suffix IDs
+  from 990000 stay the same from run to run, because `ui/*/bis/*.bis.json` and gear saved in
+  the sim store them.
 - **Refresh:** after reveals. `stale.py` says when one is older than 14 days.
+
+## wowtbc.gg
+
+- **What:** Forever's raid loot tables: each boss of Hyjal Summit, the Barrow Deeps and Onyxia's
+  Lair with its items, and the trash loot. We keep only the item, its raid and its boss
+  (`"Trash"` for trash). BayovCore reads the same pages (`bayovui/build/raidloot.py` in the wow
+  repo).
+- **URLs:** `https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/<slug>/page-data.json`
+  (Gatsby's page data), for `hyjal-summit`, `barrow-deeps` and `onyxia-s-lair`.
+- **Fetcher:** `python3 tools/database/wowtbc/raidloot.py`. No cache.
+- **Input:** `assets/db_inputs/wowtbc_raid_loot.json`, with a `meta` block.
+- **Readers:** the item pool (`rotopt -item-pool-write`, `tools/rotopt/raid_loot.go`): the boss of
+  each raid item the hand check and AtlasLoot don't place, in its sources and its note
+  (docs/bis_lists.md, The item pool).
+- **Refresh:** when the raids' loot fills in. `stale.py` says when it is older than 14 days.
 
 ## AtlasLoot
 
@@ -381,22 +420,23 @@ arrives as a hotfix, and the client keeps it in `Cache/ADB/enUS/DBCache.bin`.
 - **The hidden items:** `python3 tools/sources/hidden.py` writes
   `assets/database/hidden_items.json`: every hidden weapon and armor piece that matters to
   the sim, which sources know it (AtlasLoot, foreverchanges.pro, Wowhead, the sim), and
-  counts. At 70450 it finds 7,841 hidden items where foreverchanges.pro counts 7,843.
-  1,605 hidden items are in the sim with Classic's stats and 106 with only part of theirs.
-  46 more are Forever items Wowhead lists with stats while our client still calls them
-  hidden, so we can't tell where Wowhead's numbers come from. bayovui's `bis.py` marks all
-  of those in the BiS tab. gen_db marks them too (`UIItem.hidden_stats`, from the
-  `hidden_items.json` of the last run, `tools/database/forever_hidden.go`), and the gear
-  picker shows an orange question mark on them whose tooltip says where the stats came from.
+  counts. An item is hidden when the client build has its Item row, no shipped ItemSparse
+  row, and `forever_revealed.json` (below) doesn't know it. At 71346 that's 6,826 hidden
+  items, 5,243 of them Season of Discovery's. 1,410 hidden items are in the sim with
+  Classic's stats and 8 with only part of theirs. 91 more are Forever items Wowhead lists
+  with stats while no source calls them revealed, so we can't tell where Wowhead's numbers
+  come from. bayovui's `bis.py` marks all of those in the BiS tab. gen_db marks them too
+  (`UIItem.hidden_stats`, from the `hidden_items.json` of the last run,
+  `tools/database/forever_hidden.go`), and the gear picker shows an orange question mark
+  on them whose tooltip says where the stats came from.
 - **The reveals:** `hidden_items.json` also has `reveals`, one line per weapon and armor
-  piece Forever hid and has revealed (no shipped ItemSparse row, and a cache row with data
-  or an entry in the file below), for BayovCore's Reveals page: id, name, slot,
-  inventoryType, ilvl, quality, requiredLevel, push and date, the newest last. Shirts,
-  tabards, bags, ammo and items without a slot are left out. The order is the push, then
-  the date BayovCore saw it, and entries with neither go first by ID. Since no reveal has a
-  real push (above), only the in-game dates really order them, and until BayovCore has
-  those the list is in ID order: at 70450 that's 4,698 reveals, 6 with a push (the
-  re-sent ones) and none with a date. `counts.revealedGear` is how many.
+  piece Forever hid and has revealed (no shipped ItemSparse row, and an entry in
+  `forever_revealed.json` or in the file below), for BayovCore's Reveals page: id, name,
+  slot, inventoryType, ilvl, quality, requiredLevel and date, the newest last. Shirts,
+  tabards, bags, ammo and items without a slot are left out. The date is the day BayovCore
+  saw the reveal, or else the first day a source of `revealed.py` saw it, and entries with
+  no date go first by ID: at 71346 that's 5,672 reveals, 2,334 of them without a date.
+  `counts.revealedGear` is how many.
 - **Reveals seen in game:** `assets/db_inputs/forever_revealed_in_game.json`, written by
   bayovui from what BayovCore saw: `{"meta": {...}, "items": {"<id>": {"name", "revealed"
   ("YYYY-MM-DD HH:MM", when it saw the reveal happen, optional), "seen" ("YYYY-MM-DD", when
@@ -411,6 +451,51 @@ arrives as a hotfix, and the client keeps it in `Cache/ADB/enUS/DBCache.bin`.
   `hidden_items.json` calls hidden that our client has since been sent, and compares the
   cache file's build with the client's. `crosscheck.py` lists Classic items whose cached
   stats differ from the sim's.
+
+## Revealed items: every source we have, and the coverage report
+
+An item is revealed for everyone once the server sent it to any player, but our own client
+and BayovCore's sweeps only know the items we met. `python3 tools/sources/revealed.py`
+gathers every revealed item any source knows into `assets/db_inputs/forever_revealed.json`,
+and checks it against foreverchanges.pro.
+
+- **Sources:**
+  - Raidbots' Forever data, https://www.raidbots.com/static/data/forever/ (`metadata.json`,
+    `item-names.json`, `equippable-items-full.json`, about 11 MB). It pools the hotfix caches
+    of many players' clients: every item's name, and the gear's quality, item level, slot,
+    set and stat shares. Read fresh on each run, and kept in
+    `~/.cache/wow-data/raidbots/forever/` for a look afterwards.
+  - Our client's hotfix cache (`--client <_forever_ folder>`): whole rows of what we met.
+    Local only.
+  - wago.tools' hotfix log (`tools/sources/hotfixes.py`, above): its cached searches, and a
+    search by item ID for each gap.
+  - `forever_client_cache.json` (dbcache.py's older reads) and
+    `forever_revealed_in_game.json` (BayovCore's sweeps).
+- **Input:** `assets/db_inputs/forever_revealed.json`, with a `meta` block naming the build
+  (the build of the newest client rows). It holds only items the build ships no ItemSparse
+  row of. Each entry has the row (ItemSparse columns, strings, whole or `partial`), the
+  sources that know it (`from`), the row's build, the first day a source saw it and the day
+  the file first had it. Each run adds to the file, so a row stays after its source forgets
+  it. On 2026-12-11 it held 5,782 items.
+- **Coverage report:** `assets/database/reveal_coverage.json`. foreverchanges.pro's A to Z
+  list (`/items/list/1` to `25`) names every item new to Forever or changed from Classic,
+  and an item there that Forever hid and no source of ours knows is a gap. The report lists
+  the gaps (after asking wago.tools about each) and the site's revealed counts per group
+  (Forever's new items, Classic's, Season of Discovery's) next to ours. On 2026-12-11 it had
+  no gaps, and our Classic count was 4,136 to the site's 4,137.
+- **Readers:** `tools/sources/hidden.py` (what is still hidden, and the reveals' days),
+  `tools/database/foreverchanges/items.py` (which revealed gear needs stats),
+  `gen_db -gen=db` (the raid tokens no raid lists yet, `tools/database/raid_tokens.go`),
+  `tools/sources/stale.py` and bayovui's `stale.py`.
+- **Stats:** a row's stats are shares of the item's budget (`StatPercentEditor`), which
+  don't turn into the tooltip's numbers reliably for Forever's items (dbcache.py). So the
+  sim takes the numbers from Wowhead's Forever listing, from what BayovCore saw in game, or
+  from foreverchanges.pro's item pages through `items.py`. A row's stat types still tell
+  `items.py` when our database lacks a stat.
+- **Refresh:** daily. The cloud routine runs `python3 tools/sources/revealed.py` (no
+  `--client`), then `hidden.py`. Locally, add `--client` to read our cache too.
+- **Behind when:** `stale.py` says when the snapshot or the report is older than 2 days, and
+  names the gaps when the report has any.
 
 ## Items seen in game
 
@@ -516,6 +601,8 @@ though nothing they do is an input.
 - `tools/dps_report/deploy_pages.py` publishes `dist/dps_report.html` to Cloudflare Pages
   (https://forever-dps.pages.dev), through the Cloudflare API, and then fetches the live
   site back to compare it with what it uploaded. `make dps-report-deploy` runs it.
+- `tools/dps_report/tankheal.py` borrows `build_data.py`'s icon fetch for the Tanking and
+  Healing modes. The icons go into the report, not into an input.
 
 ## gen_db's modes
 

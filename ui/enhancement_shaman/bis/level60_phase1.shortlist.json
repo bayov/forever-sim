@@ -1,7 +1,7 @@
 {
  "spec": "enh",
- "made": "2026-12-10",
- "cacheKey": "bdeb0d5f1d939e6337e1",
+ "made": "2026-12-11",
+ "cacheKey": "3b85ba8b05992a1a7598",
  "n": 20,
  "regimes": [
   "current",
@@ -65,7 +65,7 @@
    "Spirit 0.0103"
   ]
  },
- "seconds": 0.137496399,
+ "seconds": 0.130655787,
  "slots": {
   "back": [
    {
@@ -90,7 +90,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "back",
@@ -1693,6 +1694,30 @@
    },
    {
     "slot": "chest",
+    "id": 280950,
+    "name": "Spiritcaller Breastplate",
+    "stats": [
+     14.475003439664766,
+     13.753155519490354,
+     14.475003439664766
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     15.41204980038322,
+     14.690201880208809,
+     15.41204980038322
+    ],
+    "rank": 72,
+    "needN": 64,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "chest",
     "id": 16700,
     "name": "Dreadmist Robe",
     "stats": [
@@ -1708,36 +1733,12 @@
      14.458335455057588,
      15.104626257610136
     ],
-    "rank": 75,
-    "needN": 67,
+    "rank": 76,
+    "needN": 68,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled"
-   },
-   {
-    "slot": "chest",
-    "id": 280950,
-    "name": "Spiritcaller Breastplate",
-    "stats": [
-     14.475003439664766,
-     13.753155519490354,
-     14.475003439664766
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     14.475003439664766,
-     13.753155519490354,
-     14.475003439664766
-    ],
-    "rank": 87,
-    "needN": 79,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "set not in the sim"
    },
    {
     "slot": "chest",
@@ -2023,7 +2024,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "feet",
@@ -2052,6 +2054,31 @@
    },
    {
     "slot": "feet",
+    "id": 273935,
+    "name": "Spiritcaller Treads",
+    "stats": [
+     17.036102420473128,
+     16.212308436379267,
+     17.036102420473128
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 4.319316512851993,
+    "total": [
+     21.35541893332512,
+     20.531624949231258,
+     21.35541893332512
+    ],
+    "rank": 10,
+    "needN": 3,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
     "id": 278463,
     "name": "Shriekstep Slippers",
     "stats": [
@@ -2067,7 +2094,7 @@
      20.98800413233684,
      1.53794872336784
     ],
-    "rank": 10,
+    "rank": 11,
     "needN": 10,
     "reasons": [
      "top"
@@ -2090,8 +2117,8 @@
      18.275450784037112,
      19.05516598110404
     ],
-    "rank": 11,
-    "needN": 3,
+    "rank": 12,
+    "needN": 4,
     "reasons": [
      "top",
      "guide"
@@ -2114,8 +2141,8 @@
      18.124521237566313,
      18.919281982357816
     ],
-    "rank": 12,
-    "needN": 4,
+    "rank": 13,
+    "needN": 5,
     "reasons": [
      "top"
     ]
@@ -2137,36 +2164,13 @@
      17.165222693404857,
      17.980965689702206
     ],
-    "rank": 13,
-    "needN": 5,
+    "rank": 14,
+    "needN": 6,
     "reasons": [
      "top",
      "unvalued"
     ],
     "unvalued": "The Spiritcaller's Storm: 3 piece bonus not modelled"
-   },
-   {
-    "slot": "feet",
-    "id": 273935,
-    "name": "Spiritcaller Treads",
-    "stats": [
-     17.036102420473128,
-     16.212308436379267,
-     17.036102420473128
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     17.036102420473128,
-     16.212308436379267,
-     17.036102420473128
-    ],
-    "rank": 14,
-    "needN": 6,
-    "reasons": [
-     "top"
-    ]
    },
    {
     "slot": "feet",
@@ -2522,6 +2526,30 @@
    },
    {
     "slot": "feet",
+    "id": 280945,
+    "name": "Spiritcaller Greaves",
+    "stats": [
+     11.113085421872661,
+     10.56559467989814,
+     11.113085421872661
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     12.050131782591116,
+     11.502641040616595,
+     12.050131782591116
+    ],
+    "rank": 35,
+    "needN": 28,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "feet",
     "id": 227015,
     "name": "Greaves of The Five Thunders",
     "stats": [
@@ -2537,8 +2565,8 @@
      11.564375768887777,
      12.007617686774571
     ],
-    "rank": 35,
-    "needN": 28,
+    "rank": 36,
+    "needN": 29,
     "reasons": [
      "set partner"
     ]
@@ -2560,8 +2588,8 @@
      11.213771076542535,
      11.650072605549823
     ],
-    "rank": 43,
-    "needN": 36,
+    "rank": 44,
+    "needN": 37,
     "reasons": [
      "unvalued"
     ],
@@ -2569,55 +2597,32 @@
    },
    {
     "slot": "feet",
-    "id": 280945,
+    "id": 273939,
     "name": "Spiritcaller Greaves",
     "stats": [
-     11.113085421872661,
-     10.56559467989814,
-     11.113085421872661
+     10.226405790570794,
+     9.722408629936268,
+     10.226405790570794
     ],
     "effects": 0,
     "weapon": 0,
-    "set": 0,
+    "set": 0.9370463607184547,
     "total": [
-     11.113085421872661,
-     10.56559467989814,
-     11.113085421872661
+     11.163452151289249,
+     10.659454990654723,
+     11.163452151289249
     ],
-    "rank": 52,
-    "needN": 45,
+    "rank": 53,
+    "needN": 46,
     "reasons": [
      "unvalued"
     ],
-    "unvalued": "set not in the sim"
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
    },
    {
     "slot": "feet",
     "id": 20154,
     "name": "Defiler's Chain Greaves",
-    "stats": [
-     8.716584084772776,
-     8.198524586600596,
-     8.716584084772776
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 2.0229960387849437,
-    "total": [
-     10.73958012355772,
-     10.22152062538554,
-     10.73958012355772
-    ],
-    "rank": 61,
-    "needN": 54,
-    "reasons": [
-     "set partner"
-    ]
-   },
-   {
-    "slot": "feet",
-    "id": 20199,
-    "name": "Defiler's Mail Greaves",
     "stats": [
      8.716584084772776,
      8.198524586600596,
@@ -2639,6 +2644,29 @@
    },
    {
     "slot": "feet",
+    "id": 20199,
+    "name": "Defiler's Mail Greaves",
+    "stats": [
+     8.716584084772776,
+     8.198524586600596,
+     8.716584084772776
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 2.0229960387849437,
+    "total": [
+     10.73958012355772,
+     10.22152062538554,
+     10.73958012355772
+    ],
+    "rank": 63,
+    "needN": 56,
+    "reasons": [
+     "set partner"
+    ]
+   },
+   {
+    "slot": "feet",
     "id": 20167,
     "name": "Defiler's Lizardhide Boots",
     "stats": [
@@ -2654,8 +2682,8 @@
      10.19149242022318,
      10.707047174609137
     ],
-    "rank": 63,
-    "needN": 56,
+    "rank": 64,
+    "needN": 57,
     "reasons": [
      "set partner"
     ]
@@ -2677,8 +2705,8 @@
      10.198383208513143,
      10.488191687384074
     ],
-    "rank": 67,
-    "needN": 60,
+    "rank": 68,
+    "needN": 61,
     "reasons": [
      "unvalued"
     ],
@@ -2701,8 +2729,8 @@
      9.831959172599355,
      10.347586789704664
     ],
-    "rank": 74,
-    "needN": 67,
+    "rank": 75,
+    "needN": 68,
     "reasons": [
      "unvalued"
     ],
@@ -2725,8 +2753,8 @@
      9.808135379788663,
      10.316877630713272
     ],
-    "rank": 76,
-    "needN": 69,
+    "rank": 77,
+    "needN": 70,
     "reasons": [
      "guide"
     ]
@@ -2944,7 +2972,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -2968,7 +2997,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -4154,6 +4184,31 @@
    },
    {
     "slot": "hands",
+    "id": 273933,
+    "name": "Spiritcaller Grips",
+    "stats": [
+     17.10556430047984,
+     16.275051802549235,
+     17.10556430047984
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 4.319316512851993,
+    "total": [
+     21.424880813331832,
+     20.594368315401226,
+     21.424880813331832
+    ],
+    "rank": 17,
+    "needN": 6,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
     "id": 279485,
     "name": "Gloves of Unbound Thought",
     "stats": [
@@ -4169,8 +4224,8 @@
      20.301688139878443,
      21.423455660390125
     ],
-    "rank": 17,
-    "needN": 6,
+    "rank": 18,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -4192,7 +4247,7 @@
      21.021607263777405,
      5.06680895927536
     ],
-    "rank": 18,
+    "rank": 19,
     "needN": 16,
     "reasons": [
      "top"
@@ -4215,8 +4270,8 @@
      20.487116855597993,
      4.438147628679059
     ],
-    "rank": 19,
-    "needN": 18,
+    "rank": 20,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -4238,8 +4293,8 @@
      19.1688296581112,
      20.283050691410434
     ],
-    "rank": 20,
-    "needN": 7,
+    "rank": 21,
+    "needN": 8,
     "reasons": [
      "top"
     ]
@@ -4261,8 +4316,8 @@
      17.386974433100708,
      18.35062782336673
     ],
-    "rank": 21,
-    "needN": 8,
+    "rank": 22,
+    "needN": 9,
     "reasons": [
      "top"
     ]
@@ -4284,8 +4339,8 @@
      16.87557924235184,
      17.745119182377074
     ],
-    "rank": 22,
-    "needN": 9,
+    "rank": 23,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -4306,29 +4361,6 @@
      17.738774217103042,
      16.814125620405115,
      17.738774217103042
-    ],
-    "rank": 23,
-    "needN": 10,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "hands",
-    "id": 273933,
-    "name": "Spiritcaller Grips",
-    "stats": [
-     17.10556430047984,
-     16.275051802549235,
-     17.10556430047984
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     17.10556430047984,
-     16.275051802549235,
-     17.10556430047984
     ],
     "rank": 24,
     "needN": 11,
@@ -4477,6 +4509,31 @@
    },
    {
     "slot": "hands",
+    "id": 280949,
+    "name": "Spiritcaller Gauntlets",
+    "stats": [
+     14.508598159948004,
+     13.75089627585144,
+     14.508598159948004
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     15.445644520666459,
+     14.687942636569895,
+     15.445644520666459
+    ],
+    "rank": 32,
+    "needN": 18,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
     "id": 278947,
     "name": "Hands of the Ancestors",
     "stats": [
@@ -4492,36 +4549,11 @@
      14.260214227761361,
      14.993810033316965
     ],
-    "rank": 32,
-    "needN": 18,
+    "rank": 33,
+    "needN": 19,
     "reasons": [
      "top"
     ]
-   },
-   {
-    "slot": "hands",
-    "id": 280949,
-    "name": "Spiritcaller Gauntlets",
-    "stats": [
-     14.508598159948004,
-     13.75089627585144,
-     14.508598159948004
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     14.508598159948004,
-     13.75089627585144,
-     14.508598159948004
-    ],
-    "rank": 34,
-    "needN": 20,
-    "reasons": [
-     "top",
-     "unvalued"
-    ],
-    "unvalued": "set not in the sim"
    },
    {
     "slot": "hands",
@@ -4548,6 +4580,30 @@
    },
    {
     "slot": "hands",
+    "id": 273937,
+    "name": "Spiritcaller Gauntlets",
+    "stats": [
+     13.159270501203927,
+     12.471553400954427,
+     13.159270501203927
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     14.096316861922382,
+     13.408599761672882,
+     14.096316861922382
+    ],
+    "rank": 38,
+    "needN": 26,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "hands",
     "id": 19049,
     "name": "Timbermaw Brawlers",
     "stats": [
@@ -4563,8 +4619,8 @@
      13.07753302905093,
      13.778060016908348
     ],
-    "rank": 38,
-    "needN": 26,
+    "rank": 39,
+    "needN": 27,
     "reasons": [
      "guide"
     ]
@@ -4881,7 +4937,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -5306,6 +5363,31 @@
    },
    {
     "slot": "head",
+    "id": 280951,
+    "name": "Spiritcaller Helmet",
+    "stats": [
+     21.676610376482444,
+     20.64124570141119,
+     21.676610376482444
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     22.6136567372009,
+     21.578292062129645,
+     22.6136567372009
+    ],
+    "rank": 25,
+    "needN": 14,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "head",
     "id": 16667,
     "name": "Coif of Elements",
     "stats": [
@@ -5321,8 +5403,8 @@
      20.828018546844213,
      21.767157206068006
     ],
-    "rank": 25,
-    "needN": 14,
+    "rank": 26,
+    "needN": 15,
     "reasons": [
      "top",
      "unvalued"
@@ -5346,36 +5428,11 @@
      20.5812523617603,
      21.730598627125282
     ],
-    "rank": 26,
-    "needN": 15,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "head",
-    "id": 280951,
-    "name": "Spiritcaller Helmet",
-    "stats": [
-     21.676610376482444,
-     20.64124570141119,
-     21.676610376482444
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     21.676610376482444,
-     20.64124570141119,
-     21.676610376482444
-    ],
     "rank": 27,
     "needN": 16,
     "reasons": [
-     "top",
-     "unvalued"
-    ],
-    "unvalued": "set not in the sim"
+     "top"
+    ]
    },
    {
     "slot": "head",
@@ -5974,6 +6031,31 @@
    },
    {
     "slot": "legs",
+    "id": 273932,
+    "name": "Spiritcaller Leggings",
+    "stats": [
+     22.868931204961324,
+     21.70318900592268,
+     22.868931204961324
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 4.319316512851993,
+    "total": [
+     27.18824771781332,
+     26.022505518774672,
+     27.18824771781332
+    ],
+    "rank": 14,
+    "needN": 9,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "legs",
     "id": 16687,
     "name": "Magister's Leggings",
     "stats": [
@@ -5989,7 +6071,7 @@
      26.689518944211372,
      12.554908128573807
     ],
-    "rank": 14,
+    "rank": 15,
     "needN": 12,
     "reasons": [
      "top",
@@ -6014,8 +6096,8 @@
      24.61566960212714,
      25.973663929580926
     ],
-    "rank": 15,
-    "needN": 9,
+    "rank": 16,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -6037,8 +6119,8 @@
      25.495566887065976,
      9.866290629541346
     ],
-    "rank": 16,
-    "needN": 15,
+    "rank": 17,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -6060,8 +6142,8 @@
      23.992851332938216,
      25.281066651645293
     ],
-    "rank": 17,
-    "needN": 10,
+    "rank": 18,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -6083,8 +6165,8 @@
      23.980363614058714,
      25.253810544171
     ],
-    "rank": 18,
-    "needN": 11,
+    "rank": 19,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -6106,8 +6188,8 @@
      24.571641298314916,
      8.879661566587211
     ],
-    "rank": 19,
-    "needN": 17,
+    "rank": 20,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -6129,8 +6211,8 @@
      22.593351326497388,
      23.616694135582
     ],
-    "rank": 20,
-    "needN": 12,
+    "rank": 21,
+    "needN": 13,
     "reasons": [
      "top",
      "guide"
@@ -6153,8 +6235,8 @@
      21.449378806860423,
      23.23612131630679
     ],
-    "rank": 21,
-    "needN": 13,
+    "rank": 22,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -6175,29 +6257,6 @@
      23.20311440487943,
      22.007960855095025,
      23.20311440487943
-    ],
-    "rank": 22,
-    "needN": 14,
-    "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "legs",
-    "id": 273932,
-    "name": "Spiritcaller Leggings",
-    "stats": [
-     22.868931204961324,
-     21.70318900592268,
-     22.868931204961324
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     22.868931204961324,
-     21.70318900592268,
-     22.868931204961324
     ],
     "rank": 23,
     "needN": 15,
@@ -6248,11 +6307,36 @@
      6.577527086360897
     ],
     "rank": 25,
-    "needN": 21,
+    "needN": 22,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "set not in the sim"
+   },
+   {
+    "slot": "legs",
+    "id": 280947,
+    "name": "Spiritcaller Pants",
+    "stats": [
+     21.40161424418776,
+     20.290763857291893,
+     21.40161424418776
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     22.338660604906213,
+     21.227810218010347,
+     22.338660604906213
+    ],
+    "rank": 26,
+    "needN": 17,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
    },
    {
     "slot": "legs",
@@ -6271,36 +6355,36 @@
      20.454221663340405,
      21.56087923460558
     ],
-    "rank": 26,
-    "needN": 17,
+    "rank": 27,
+    "needN": 18,
     "reasons": [
      "top"
     ]
    },
    {
     "slot": "legs",
-    "id": 280947,
+    "id": 273936,
     "name": "Spiritcaller Pants",
     "stats": [
-     21.40161424418776,
-     20.290763857291893,
-     21.40161424418776
+     20.50465279407784,
+     19.436372551909503,
+     20.50465279407784
     ],
     "effects": 0,
     "weapon": 0,
-    "set": 0,
+    "set": 0.9370463607184547,
     "total": [
-     21.40161424418776,
-     20.290763857291893,
-     21.40161424418776
+     21.441699154796293,
+     20.373418912627958,
+     21.441699154796293
     ],
-    "rank": 27,
-    "needN": 18,
+    "rank": 28,
+    "needN": 19,
     "reasons": [
      "top",
      "unvalued"
     ],
-    "unvalued": "set not in the sim"
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
    },
    {
     "slot": "legs",
@@ -6319,10 +6403,9 @@
      20.296757255894477,
      21.291474613454046
     ],
-    "rank": 28,
-    "needN": 20,
+    "rank": 29,
+    "needN": 21,
     "reasons": [
-     "top",
      "unvalued"
     ],
     "unvalued": "The Spiritcaller's Storm: 3 piece bonus not modelled"
@@ -6344,8 +6427,8 @@
      20.334564070127744,
      21.26025929458032
     ],
-    "rank": 29,
-    "needN": 21,
+    "rank": 30,
+    "needN": 22,
     "reasons": [
      "guide"
     ]
@@ -6706,7 +6789,8 @@
      "top",
      "top two-hand",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -7921,7 +8005,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "neck",
@@ -9283,7 +9368,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",
@@ -9776,7 +9862,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "shoulder",
@@ -9974,6 +10061,31 @@
    },
    {
     "slot": "shoulder",
+    "id": 273934,
+    "name": "Spiritcaller Spaulders",
+    "stats": [
+     15.283306795485501,
+     14.548346847296557,
+     15.283306795485501
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 4.319316512851993,
+    "total": [
+     19.602623308337492,
+     18.867663360148548,
+     19.602623308337492
+    ],
+    "rank": 21,
+    "needN": 9,
+    "reasons": [
+     "top",
+     "unvalued"
+    ],
+    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 272958,
     "name": "Darkspear Shoulderguards",
     "stats": [
@@ -9989,8 +10101,8 @@
      18.232675596573944,
      19.224593308653912
     ],
-    "rank": 21,
-    "needN": 9,
+    "rank": 22,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -10012,8 +10124,8 @@
      18.049465289160448,
      19.04473598009484
     ],
-    "rank": 22,
-    "needN": 10,
+    "rank": 23,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -10035,8 +10147,8 @@
      17.449717799270672,
      18.420089703373442
     ],
-    "rank": 23,
-    "needN": 11,
+    "rank": 24,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -10058,8 +10170,8 @@
      17.431065887789604,
      18.283166895639564
     ],
-    "rank": 24,
-    "needN": 12,
+    "rank": 25,
+    "needN": 13,
     "reasons": [
      "top",
      "guide"
@@ -10082,8 +10194,8 @@
      16.694200739831167,
      17.610721443679708
     ],
-    "rank": 25,
-    "needN": 13,
+    "rank": 26,
+    "needN": 14,
     "reasons": [
      "top"
     ]
@@ -10105,8 +10217,8 @@
      16.694200739831167,
      17.610721443679708
     ],
-    "rank": 26,
-    "needN": 14,
+    "rank": 27,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -10128,8 +10240,8 @@
      16.425029259565434,
      17.450989692508564
     ],
-    "rank": 27,
-    "needN": 16,
+    "rank": 28,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -10151,8 +10263,8 @@
      16.425029259565434,
      17.450989692508564
     ],
-    "rank": 28,
-    "needN": 15,
+    "rank": 29,
+    "needN": 16,
     "reasons": [
      "top",
      "guide"
@@ -10175,8 +10287,8 @@
      15.91864871972623,
      16.74590711231302
     ],
-    "rank": 29,
-    "needN": 18,
+    "rank": 30,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -10198,8 +10310,8 @@
      15.787655329838257,
      16.64033051140031
     ],
-    "rank": 30,
-    "needN": 19,
+    "rank": 31,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -10221,8 +10333,8 @@
      15.339681957455987,
      16.052966823600087
     ],
-    "rank": 32,
-    "needN": 23,
+    "rank": 33,
+    "needN": 24,
     "reasons": [
      "unvalued"
     ],
@@ -10245,8 +10357,8 @@
      15.277650775486505,
      15.862427833094618
     ],
-    "rank": 33,
-    "needN": 24,
+    "rank": 34,
+    "needN": 25,
     "reasons": [
      "unvalued"
     ],
@@ -10372,6 +10484,30 @@
    },
    {
     "slot": "shoulder",
+    "id": 280944,
+    "name": "Spiritcaller Epaulets",
+    "stats": [
+     11.33175288070085,
+     10.765030033828557,
+     11.33175288070085
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0.9370463607184547,
+    "total": [
+     12.268799241419305,
+     11.702076394547012,
+     12.268799241419305
+    ],
+    "rank": 54,
+    "needN": 46,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
+   },
+   {
+    "slot": "shoulder",
     "id": 16708,
     "name": "Shadowcraft Spaulders",
     "stats": [
@@ -10387,7 +10523,7 @@
      12.049110327693798,
      9.257673605271922
     ],
-    "rank": 55,
+    "rank": 56,
     "needN": 54,
     "reasons": [
      "unvalued"
@@ -10411,8 +10547,8 @@
      11.408978253320129,
      11.862222735005368
     ],
-    "rank": 60,
-    "needN": 51,
+    "rank": 61,
+    "needN": 52,
     "reasons": [
      "set partner"
     ]
@@ -10434,35 +10570,35 @@
      11.026212240525204,
      11.468790004374348
     ],
-    "rank": 73,
-    "needN": 64,
+    "rank": 74,
+    "needN": 65,
     "reasons": [
      "set partner"
     ]
    },
    {
     "slot": "shoulder",
-    "id": 280944,
+    "id": 273938,
     "name": "Spiritcaller Epaulets",
     "stats": [
-     11.33175288070085,
-     10.765030033828557,
-     11.33175288070085
+     9.97214340314872,
+     9.474481903511023,
+     9.97214340314872
     ],
     "effects": 0,
     "weapon": 0,
-    "set": 0,
+    "set": 0.9370463607184547,
     "total": [
-     11.33175288070085,
-     10.765030033828557,
-     11.33175288070085
+     10.909189763867175,
+     10.411528264229478,
+     10.909189763867175
     ],
-    "rank": 74,
-    "needN": 65,
+    "rank": 80,
+    "needN": 72,
     "reasons": [
      "unvalued"
     ],
-    "unvalued": "set not in the sim"
+    "unvalued": "Spiritcaller Restoration (Tier 1): 3 piece bonus not modelled"
    },
    {
     "slot": "shoulder",
@@ -10584,7 +10720,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -10655,7 +10792,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -12180,7 +12318,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "waist",
@@ -13024,7 +13163,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "wrist",

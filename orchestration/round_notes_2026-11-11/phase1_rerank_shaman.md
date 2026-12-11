@@ -131,3 +131,46 @@ set 2109 is registered in `sim/shaman/item_sets_pve.go` (this round, with a test
 - Added to the content check: Onyxia Blood Talisman 18406, Leggings of Ancient Council 278443 (Hyjal, boss
   unknown), Firemoss Boots 22275 (Guzzler, Blackrock Depths), and the enchant Lesser Deflection 13646.
 - Wild God's Favor and Vaelorian's Clutches are picked by no shaman list.
+
+## Crafted tier rerun (2026-12-11)
+
+Brief `briefs/phase1_craftedset_rerun_1211.md`, branch `claude/phase1-crafted-shaman-1211`. The shaman branch only
+merged 70b7622 and 9253c47 at 7bb8c05 (08:10 Israel time), after every rank above, so every spec's rank was stale.
+
+| Spec | Old list | New list | Picks |
+|---|---|---|---|
+| Elemental (`ele`) | 953.46 | 953.46 | unchanged |
+| Enhancement report (`enh_report`) | 1104.48 | 1104.48 | unchanged |
+| Warden Balanced | 2565.68 | 2565.68 | unchanged |
+| Warden Max threat | 3587.53 | 3587.53 | unchanged |
+| Warden Max survival | 474.03 | 474.03 | unchanged |
+| Restoration | 162.12 | 162.12 | not re-ranked (see below) |
+
+- Elemental, Enhancement report and the three Wardens: `PHASE=1 RANK_ONLY=1` on the merged tree. No pick moved, so no
+  gear set, request, meta, race row or faction copy changes. The Max threat Alliance copy still holds.
+  `go test --tags=with_db ./sim/shaman/...` passes and no golden moved.
+- Max survival ranked Albinofur Grips 280026 (Snowtalon, Forever rare) as a hands alternate at -46.6. Tagged in
+  `phase0_content.json`.
+- What changed for the sim since these ranks: 71 crafted pieces got a set id, 20 items lost their `hiddenStats` UI flag
+  (stats unchanged), and the pool gained Wild God's Favor 278487 and Idol of the Wild Court 278460. No shaman sim code
+  changed.
+- Why every set trap holds: each crafted piece (ilvl 60) has a raid piece (ilvl 65) in the same slot and set with at
+  least as much of every stat: Rage 273932-273935 against 280954, 280952, 280956 and 280953; Restoration 273936-273939
+  against 280947, 280949, 280944 and 280945. So a crafted set at any bonus point is dominated by the raid set the
+  traps above already measured. The Storm crafted pieces (276538-276541) had set 2111 before the fix.
+- Enhancement report confirmation, `verify.py` at 10000 iterations, seed 1, base 1098.06 (se 0.6):
+
+| Set | dps | vs base |
+|---|---|---|
+| 2P crafted legs and hands (273932, 273933) | 1078.07 | -20.0 |
+| 2P raid legs and hands (280954, 280952) | 1081.61 | -16.5 |
+| 4P: crafted 2 + raid shoulder and feet | 1069.69 | -28.4 |
+| 4P: crafted 2 + raid head and chest | 1060.02 | -38.0 |
+| 6P: crafted 2 + raid head, chest, shoulder and feet | 1058.66 | -39.4 |
+
+- Restoration: the full `RANK_ONLY` run and then four parallel `SLOTS` groups each hit the 2 hour background limit in
+  healbench, before any slot finished. The list wasn't re-ranked, because nothing a healer reads changed: the crafted
+  2109 pieces are dominated (its old trap's best was 3P +0.70, under noise), and the only new pool items are a druid
+  idol and Wild God's Favor (+81 AP against beasts).
+- Flags: Worldspine Maul is still Enhancement report's mainhand. Band of the Better Half is still a Max threat ring,
+  in both the Horde list and the Alliance copy. No shaman list picks Vaelorian's Clutches or Wild God's Favor.

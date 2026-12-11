@@ -22,6 +22,11 @@ the registry of every source it checks.
   client has since been sent (its hotfix cache, read with
   tools/sources/dbcache.py). Those were revealed, so their stats are worth
   fetching.
+- The revealed items snapshot (assets/db_inputs/forever_revealed.json) and
+  its report against foreverchanges.pro (assets/database/reveal_coverage.json),
+  both from tools/sources/revealed.py: older than REVEALED_DAYS, or a report
+  with gaps (items the site has revealed that no source of ours knows), names
+  the gaps and says to run it again.
 - The talent trees' build per class: the newest build tools/forever_talents/
   client/<class>.json names. Only shown, since a build that changed no talent
   doesn't touch the file.
@@ -65,6 +70,7 @@ SCRAPES = [
     ('forever_wowhead_class_spells.json', 7, 'the scrape-wowhead skill (class spells)'),
     ('foreverchanges_loot.json', 14, 'python3 tools/database/foreverchanges/scrape.py'),
     ('foreverchanges_suffixes.json', 14, 'python3 tools/database/foreverchanges/suffixes.py <max level> <cache dir>'),
+    ('wowtbc_raid_loot.json', 14, 'python3 tools/database/wowtbc/raidloot.py, then rotopt -item-pool-write (docs/bis_lists.md, The item pool)'),
 ]
 
 # The inputs we read out of the client's tables, with the build in their meta
@@ -77,6 +83,11 @@ CLIENT_INPUTS = [
 ]
 
 HIDDEN = os.path.join(ROOT, 'assets', 'database', 'hidden_items.json')
+REVEALED = os.path.join(INPUTS, 'forever_revealed.json')
+COVERAGE = os.path.join(ROOT, 'assets', 'database', 'reveal_coverage.json')
+# Items are revealed every day, so the snapshot may be this many days old.
+REVEALED_DAYS = 2
+REVEALED_RUN = 'python3 tools/sources/revealed.py, then python3 tools/sources/hidden.py'
 CLIENT_CACHE = os.path.join(INPUTS, 'forever_client_cache.json')
 
 # The AtlasLoot files gen_db -gen=atlasloot reads, in the order it hashes them
@@ -222,6 +233,9 @@ def check(client_build, addons=None):
     hidden_lines, hidden_todo = check_hidden(addons)
     lines += hidden_lines
     todo += hidden_todo
+    revealed_lines, revealed_todo = check_revealed()
+    lines += revealed_lines
+    todo += revealed_todo
 
     talents = talent_builds()
     if talents:
@@ -263,6 +277,35 @@ def check(client_build, addons=None):
         say('  %s %s, fetched %s (%d days ago)' % ('ok   ' if ok else 'OLD  ', rel, m['fetched'], age))
         if not ok:
             todo.append(refresh)
+    return lines, todo
+
+
+def check_revealed():
+    """Lines and to-dos about the revealed items snapshot and its coverage report."""
+    lines, todo = [], []
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for path in (REVEALED, COVERAGE):
+        rel = os.path.relpath(path, ROOT)
+        m = read_meta(path) if os.path.exists(path) else None
+        if not m or 'fetched' not in m:
+            lines.append('  ?     %s is missing or has no fetch date' % rel)
+            todo.append(REVEALED_RUN)
+            continue
+        fetched = datetime.datetime.strptime(m['fetched'], '%Y-%m-%dT%H:%MZ').replace(
+            tzinfo=datetime.timezone.utc)
+        age = (now - fetched).days
+        ok = now - fetched <= datetime.timedelta(days=REVEALED_DAYS)
+        lines.append('  %s %s, fetched %s (%d days ago)' % ('ok   ' if ok else 'OLD  ', rel, m['fetched'], age))
+        if not ok:
+            todo.append(REVEALED_RUN)
+    if os.path.exists(COVERAGE):
+        with open(COVERAGE, encoding='utf-8') as f:
+            gaps = json.load(f).get('gaps') or []
+        if gaps:
+            names = ['%s (%s)' % (g.get('name') or '?', g.get('id')) for g in gaps]
+            lines.append('  GAPS  foreverchanges.pro has %d revealed items no source of ours knows: %s%s' % (
+                len(gaps), ', '.join(names[:12]), ' ...' if len(names) > 12 else ''))
+            todo.append(REVEALED_RUN + ' (revealed.py asks wago.tools about each gap again)')
     return lines, todo
 
 

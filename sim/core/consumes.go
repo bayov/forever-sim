@@ -31,6 +31,7 @@ func applyConsumeEffects(agent Agent, raidBuffs *proto.RaidBuffs) {
 	applyForeverElixirCrit(character, consumes)
 	applyHitConsumableConsumes(character, consumes)
 	applyMiscConsumes(character, consumes.MiscConsumes)
+	applyForceElixir(character, consumes)
 
 	registerPotionCD(agent, consumes)
 	registerConjuredCD(agent, consumes)
@@ -1169,6 +1170,19 @@ func applyHitConsumableConsumes(character *Character, consumes *proto.Consumes) 
 ///////////////////////////////////////////////////////////////////////////
 //                             Misc Consumes
 ///////////////////////////////////////////////////////////////////////////
+
+// Forever's Elixir of Minor Force (item 247755, spell 1245249) adds 1 to each physical hit for
+// 30 min, the same aura as Bogling Root's Fury of the Bogling (spell 5665, 10 min). They don't
+// stack (user, 2026-12-11, in game), so with Bogling Root on the elixir adds nothing.
+func applyForceElixir(character *Character, consumes *proto.Consumes) {
+	if consumes.ForceElixir != proto.ForceElixir_ElixirOfMinorForce {
+		return
+	}
+	if consumes.MiscConsumes != nil && consumes.MiscConsumes.BoglingRoot {
+		return
+	}
+	character.PseudoStats.BonusPhysicalDamage += 1
+}
 
 func applyMiscConsumes(character *Character, miscConsumes *proto.MiscConsumes) {
 	if miscConsumes == nil {

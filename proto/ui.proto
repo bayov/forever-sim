@@ -205,6 +205,10 @@ message DropSource {
 	int32 zone_id = 3;
 	string other_name = 4; // For drops in zones from things other than NPCs, e.g. "Trash"
 	string category = 5;   // For conditions/categories of drops, e.g. 'Hard Mode' or 'Titan Rune'
+	// A raid set piece we get for a token: the token the boss drops, which we hand in for
+	// the piece. A token we know no drop of yet has no zone and no boss.
+	int32 token_id = 6;
+	string token_name = 7;
 }
 message QuestSource {
 	int32 id = 1;

@@ -689,15 +689,26 @@ export default class ItemList<T extends ItemListType> {
 					</div>,
 				);
 			} else if (zone) {
+				// A raid set piece we get for a token names the token too, and opens its page.
 				return makeAnchor(
-					ActionId.makeItemUrl(item.id),
+					ActionId.makeItemUrl(src.tokenId || item.id),
 					<div className="d-flex">
 						{this.getDropSourceIcon()}
 						<span>
 							{zone.name}
 							<br />
 							{src.otherName ? src.otherName : 'Multiple Sources'}
+							{src.tokenName && ` - ${src.tokenName}`}
 						</span>
+					</div>,
+				);
+			} else if (src.tokenName) {
+				// A token no raid lists yet.
+				return makeAnchor(
+					ActionId.makeItemUrl(src.tokenId),
+					<div className="d-flex">
+						{this.getDropSourceIcon()}
+						<span>Token: {src.tokenName}</span>
 					</div>,
 				);
 			}
