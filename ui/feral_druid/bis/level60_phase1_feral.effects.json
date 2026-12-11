@@ -3,8 +3,8 @@
   "use_dur": 90,
   "dps": 1106.73,
   "iters": 10000,
-  "made": "2026-12-10",
-  "sim": "3d8226beb916+",
+  "made": "2026-12-11",
+  "sim": "0ad589680079+",
   "set": [226792,19491,271955,278412,252484,19587,280209,272396,15065,278930,284716,278426,10455,13965,278477,22397],
   "items": {
     "810": {"name":"Hammer of the Northern Wind","dps":7.7},
@@ -94,6 +94,7 @@
     "278419": {"name":"Old Gloomlurker Eye","dps":0,"conditional":[{"label":"vs Elementals","dps":2}]},
     "278435": {"name":"Bands of the Abyss","dps":0,"conditional":[{"label":"vs Undead","dps":6.8}]},
     "278449": {"name":"Tunic of the Restless","dps":0,"conditional":[{"label":"vs Undead","dps":6}]},
+    "278487": {"name":"Wild God's Favor","dps":0,"conditional":[{"label":"vs Beasts","dps":22.9}]},
     "278504": {"name":"Gharalis' Nightmare","dps":0,"conditional":[{"label":"vs Undead","dps":13.2}]},
     "278541": {"name":"Vest of Unshackled Beasts","dps":0,"conditional":[{"label":"vs Humanoids","dps":0.6}]},
     "278555": {"name":"Deepscar Knucklebreaker","dps":0,"conditional":[{"label":"vs Humanoids","dps":4.2}]},
