@@ -52,8 +52,7 @@ report what the client says, so they rank with it when they show client data. Th
   `stale.py` reads a scrape's age from it rather than from the file's modification time.
   Today that's the scrapes we wrote ourselves: `forever_wowhead_items.json`,
   `forever_wowhead_recipes.json`, `forever_wowhead_class_spells.json`, `forever_wowhead_new_quests.json`,
-  `foreverchanges_loot.json` and
-  `foreverchanges_suffixes.json`. Their first blocks (2026-10-17) took the date of the commit
+  `foreverchanges_loot.json`, `foreverchanges_suffixes.json` and `wowtbc_raid_loot.json`. Their first blocks (2026-10-17) took the date of the commit
   that last changed each file.
 - **The 2024 Classic snapshots and the gametables carry nothing.** Their build is only in
   this file and in the fetching code. They stay for now: the Forever client's ItemSparse on
@@ -323,6 +322,21 @@ report what the client says, so they rank with it when they show client data. Th
 - **Readers:** `assets/database/db.*`. Suffix IDs from 990000 stay the same from run to run,
   because `ui/*/bis/*.bis.json` and gear saved in the sim store them.
 - **Refresh:** after reveals. `stale.py` says when one is older than 14 days.
+
+## wowtbc.gg
+
+- **What:** Forever's raid loot tables: each boss of Hyjal Summit, the Barrow Deeps and Onyxia's
+  Lair with its items, and the trash loot. We keep only the item, its raid and its boss
+  (`"Trash"` for trash). BayovCore reads the same pages (`bayovui/build/raidloot.py` in the wow
+  repo).
+- **URLs:** `https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/<slug>/page-data.json`
+  (Gatsby's page data), for `hyjal-summit`, `barrow-deeps` and `onyxia-s-lair`.
+- **Fetcher:** `python3 tools/database/wowtbc/raidloot.py`. No cache.
+- **Input:** `assets/db_inputs/wowtbc_raid_loot.json`, with a `meta` block.
+- **Readers:** the item pool (`rotopt -item-pool-write`, `tools/rotopt/raid_loot.go`): the boss of
+  each raid item the hand check and AtlasLoot don't place, in its sources and its note
+  (docs/bis_lists.md, The item pool).
+- **Refresh:** when the raids' loot fills in. `stale.py` says when it is older than 14 days.
 
 ## AtlasLoot
 

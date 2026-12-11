@@ -272,3 +272,90 @@ Fury DW and the tanks were not ranked under the hold. Each wears a held piece an
   about 20 dps lower, from the Phase 1 item DB) and `TestP1TankWarrior.results` (2 AllItems rows). Both packages pass
   on the final merge.
 - `phase0_check.py --phase 1`: no warrior finding after `phase_gear.py`.
+
+## Crafted tier rerun (2026-12-11)
+
+Before 70b76222 and 9253c474 the four crafted Battlegear of Glory pieces (Legplates, Gauntlets, Shoulders and Greaves,
+273944 to 273947) and the four crafted Battleplate pieces (273948 to 273951) had no set ID. Every list was ranked
+again on master 0ea564de with `PHASE=1 RANK_ONLY=1`. Item pool already had 278487 and 278460.
+
+| build | list dps or score, old / new | list |
+|---|---|---|
+| Arms | 1053.72 / 1053.72 | same |
+| Fury 2H | 1114.96 / 1114.96 | same |
+| Fury DW | 1112.78 / 1112.78 | same |
+| Prot balanced | 4220.07 / 4220.07 | same |
+| Prot max threat | 5260.66 / 5291.09 | changed (from the set trap) |
+| Prot max survival | 3012.69 / 3012.69 | same |
+
+Ranked on its own, no crafted piece gets in. Each crafted piece fills a slot whose raid piece is in the same set and has
+better stats, so swapping it in leaves the bonus count the same. The crafted piece ranks second or close behind:
+
+| build | crafted shoulder / hands / legs / feet, loss |
+|---|---|
+| Arms | 1.59 / 1.59 / 14.06 / 1.07 |
+| Fury 2H | 4.09 / 4.09 / not top 4 / 2.98 |
+| Fury DW | 1.25 / 1.25 / 12.83 / 1.95 |
+| Prot balanced | 18.97 / 20.15 / 23.10 / 16.35 |
+| Prot max threat | 13.33 / 13.88 / 38.14 / 10.22 |
+| Prot max survival | 45.09 (Pauldrons) / 38.33 / 50.95 / 44.57 (Sabatons) |
+
+### Set trap with crafted pieces
+
+DPS: verify.py at 20000 iterations, seed 1, on the requests (se about 0.5). C means crafted.
+
+| case | dps |
+|---|---|
+| Arms set (4P) | 1054.46 |
+| Arms 5P, C legs | 1039.94 |
+| Arms 5P, C legs and C feet | 1038.89 |
+| Arms 6P, C legs and raid helm | 1006.42 |
+| Arms 6P, C legs, C feet and raid helm | 1005.40 |
+| Fury 2H set (2P) | 1108.68 |
+| Fury 2H 3P, C feet | 1102.66 |
+| Fury 2H 4P, C feet and C legs | 1086.07 |
+| Fury 2H 5P, plus raid chest | 1092.68 |
+| Fury 2H 6P, plus raid helm | 1060.22 |
+| Fury DW set (4P) | 1104.89 |
+| Fury DW 5P, C legs | 1094.89 |
+| Fury DW 5P, C legs and C feet | 1093.60 |
+| Fury DW 6P, C legs and raid helm | 1061.84 |
+
+Tanks: the forced set scored by `RANK_ONLY=1 SLOTS=ranged` from a list with those picks (rotopt's tank objective,
+same settings as the list).
+
+| case | score |
+|---|---|
+| Balanced set (5P) | 4220.07 |
+| Balanced 5P, C shoulders and C hands | 4185.89 |
+| Balanced 6P, C legs, C feet and raid helm | 4159.70 |
+| Max survival set | 3012.69 |
+| Max survival Battleplate 4P (C Legguards, C Handguards) | 2898.76 |
+| Max survival same bonuses, C Gauntlets and C Legplates | 2937.74 |
+| Max threat set (4P) | 5260.66 |
+| Max threat 5P, C legs and C feet, Bloodseeker | 5212.97 |
+| Max threat 5P, C legs and C feet, Crystalstring Hornbow | 5269.15 |
+| Max threat 6P, C legs, raid helm, Hornbow | 5177.64 |
+
+The max threat 5P case wins once ranged moves to Crystalstring Hornbow. On the list's own set the Hornbow ranks 5248.75
+(control run), and Bloodseeker 5260.66. This is a three slot move that the one-slot rank can't find. A full
+`RANK_ONLY` from that set then put the raid Legplates back in for the crafted ones and Evergreen Shield out:
+
+**Prot max threat, new list 5291.09 (+30.43):**
+- legs: Titanic Leggings to Legplates of Glory (raid, 280901), Battlegear 5P
+- feet: Greaves of Glory (raid) kept, crafted Greaves rank 10.1 under it
+- offhand: Evergreen Shield to The Immovable Object (Evergreen 1.41 under it, within noise)
+- ranged: Bloodseeker to Crystalstring Hornbow (Barrow Deeps, Chillhowl)
+
+The new list has no crafted piece. The crafted pieces only revealed a two-slot set and ranged step the old list
+missed. Wrist: Berserker Bracers rank 1.13 over the kept Bearclaw Bracers, within noise. No other pick has an item over
+it.
+
+Written: the list and shortlist, `level60_phase1_warrior_protection_max_threat.gear.json` (GEAR_ONLY), and
+`PHASE=1 phase_gear.py warrior` (the tankbench request changed in exactly those three items). There are no faction copies
+(no faction-only pick) and no race rows for the tanks. Goldens: `go test --tags=with_db ./sim/warrior/...` passes
+unchanged, because no golden wears that set. `phase0_check.py --phase 1`: no warrior finding.
+
+Flags: Band of the Better Half is still picked by Fury 2H and Prot max threat (doubtful, no source). No list picks
+Worldspine Maul, Vaelorian's Clutches or Wild God's Favor. The new max threat list drops the doubtful Evergreen Shield.
+Titanic Leggings (doubtful) are now only in Arms, Fury 2H and Fury DW.
