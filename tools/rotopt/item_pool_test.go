@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/wowsims/classic/sim/core/proto"
@@ -72,5 +73,64 @@ func TestPoolOpen(t *testing.T) {
 	searchPool = map[int32]int{1: 0, 2: 1}
 	if !poolOpen(1, 0) || poolOpen(2, 0) || !poolOpen(2, 1) || poolOpen(3, 3) {
 		t.Error("poolOpen: wrong phase gating")
+	}
+}
+
+func TestPlaceRaidLoot(t *testing.T) {
+	stale := "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+	cases := []struct {
+		name     string
+		row      poolRow
+		loot     raidLootRow
+		sources  []poolSource
+		note     string
+		disagree bool
+	}{
+		{name: "no source, boss not known",
+			row:     poolRow{ID: 1, Note: stale, Why: "hand check: " + stale, Sources: []poolSource{}},
+			loot:    raidLootRow{ID: 1, Raid: "Barrow Deeps", Boss: "Chillhowl"},
+			sources: []poolSource{{"raid", "Barrow Deeps, Chillhowl"}},
+			note:    "Barrow Deeps, Chillhowl (wowtbc.gg) · revealed by 2026-12-10, stats from foreverchanges.pro"},
+		{name: "AtlasLoot's raid with no boss",
+			row:     poolRow{ID: 2, Sources: []poolSource{{"raid", "Hyjal Summit"}}},
+			loot:    raidLootRow{ID: 2, Raid: "Hyjal Summit", Boss: "Bandalar"},
+			sources: []poolSource{{"raid", "Hyjal Summit, Bandalar"}}},
+		{name: "hand check's name for the boss",
+			row:     poolRow{ID: 3, Note: "Hyjal Summit raid drop, boss not known yet (item DB source)", Sources: []poolSource{{"raid", "Hyjal Summit"}}},
+			loot:    raidLootRow{ID: 3, Raid: "Hyjal Summit", Boss: "Elder Minderel"},
+			sources: []poolSource{{"raid", "Hyjal Summit, The Restoration of Ala'ro"}},
+			note:    "Hyjal Summit, The Restoration of Ala'ro (wowtbc.gg's Elder Minderel)"},
+		{name: "same boss already, other facts kept",
+			row:     poolRow{ID: 4, Note: "Hyjal Summit, Bandalar (AllTheThings)", Sources: []poolSource{{"world boss", "Azuregos"}, {"raid", "Hyjal Summit, Bandalar"}}},
+			loot:    raidLootRow{ID: 4, Raid: "Hyjal Summit", Boss: "Bandalar"},
+			sources: []poolSource{{"world boss", "Azuregos"}, {"raid", "Hyjal Summit, Bandalar"}},
+			note:    "Hyjal Summit, Bandalar (AllTheThings)"},
+		{name: "another boss of the raid",
+			row:      poolRow{ID: 5, Note: stale, Sources: []poolSource{{"raid", "Barrow Deeps, Well of Sorrow"}}},
+			loot:     raidLootRow{ID: 5, Raid: "Barrow Deeps", Boss: "Khalith the Dreadspinner"},
+			sources:  []poolSource{{"raid", "Barrow Deeps, Well of Sorrow"}},
+			note:     stale,
+			disagree: true},
+		{name: "only another raid",
+			row:      poolRow{ID: 6, Sources: []poolSource{{"raid", "Molten Core, Magmadar"}}},
+			loot:     raidLootRow{ID: 6, Raid: "Hyjal Summit", Boss: "Bandalar"},
+			sources:  []poolSource{{"raid", "Molten Core, Magmadar"}},
+			disagree: true},
+	}
+	for _, c := range cases {
+		row := c.row
+		line := placeRaidLoot(&row, c.loot)
+		if (line != "") != c.disagree {
+			t.Errorf("%s: disagreement %q, want %v", c.name, line, c.disagree)
+		}
+		if !slices.Equal(row.Sources, c.sources) {
+			t.Errorf("%s: sources %v, want %v", c.name, row.Sources, c.sources)
+		}
+		if c.row.Why != "" && row.Why != "hand check: "+c.note {
+			t.Errorf("%s: why %q, want the note", c.name, row.Why)
+		}
+		if row.Note != c.note {
+			t.Errorf("%s: note %q, want %q", c.name, row.Note, c.note)
+		}
 	}
 }

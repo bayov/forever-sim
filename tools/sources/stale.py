@@ -65,6 +65,7 @@ SCRAPES = [
     ('forever_wowhead_class_spells.json', 7, 'the scrape-wowhead skill (class spells)'),
     ('foreverchanges_loot.json', 14, 'python3 tools/database/foreverchanges/scrape.py'),
     ('foreverchanges_suffixes.json', 14, 'python3 tools/database/foreverchanges/suffixes.py <max level> <cache dir>'),
+    ('wowtbc_raid_loot.json', 14, 'python3 tools/database/wowtbc/raidloot.py, then rotopt -item-pool-write (docs/bis_lists.md, The item pool)'),
 ]
 
 # The inputs we read out of the client's tables, with the build in their meta
