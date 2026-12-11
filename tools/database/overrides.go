@@ -469,6 +469,7 @@ var DenyListNameRegexes = []*regexp.Regexp{
 	regexp.MustCompile(`PH`),
 	regexp.MustCompile(`QR XXXX`),
 	regexp.MustCompile(`TEST`),
-	regexp.MustCompile(`Test`),
+	// The word only, so Testament of Hope (revealed in Forever with its own stats) stays.
+	regexp.MustCompile(`\bTest(ing)?\b`),
 	regexp.MustCompile(`zOLD`),
 }
