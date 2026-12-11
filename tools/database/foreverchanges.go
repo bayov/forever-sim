@@ -26,6 +26,14 @@ type ForeverChangesLoot struct {
 type ForeverChangesDrop struct {
 	// The dungeon's or raid's page slug, e.g. "ruins-of-lordaeron" or "hyjal-summit".
 	Dungeon string `json:"dungeon"`
+	// Whether the page is one of the site's raids.
+	Raid bool `json:"raid"`
+	// The instance's zone, and its name in the client. scrape.py finds it in the
+	// client's AreaTable by the page's name, so a new dungeon or raid comes in with
+	// its zone. The Classic dungeons keep their Classic zones (Dire Maul 2557, Blackrock
+	// Spire 1583), which is what the Classic drop data uses.
+	Zone     int32  `json:"zone"`
+	ZoneName string `json:"zoneName"`
 	// The boss name, "Trash mobs" for trash drops.
 	Boss string `json:"boss"`
 	// boss, trash, rare or object.
@@ -47,67 +55,10 @@ func ParseForeverChangesLoot(contents string) ForeverChangesLoot {
 	return loot
 }
 
-// The wowhead zone ID of each dungeon and raid page. The Forever dungeons use
-// the IDs of wowhead's Forever zone listing, and the raids the area IDs
-// atlasLootForeverRaids gives them.
-var foreverChangesDungeonZones = map[string]int32{
-	"ragefire-chasm":     2437,
-	"the-deadmines":      1581,
-	"wailing-caverns":    718,
-	"hall-of-thanes":     16919,
-	"ruins-of-lordaeron": 16611,
-	"shadowfang-keep":    209,
-	"blackfathom-deeps":  719,
-	"the-stockade":       717,
-	"gnomeregan":         721,
-	"razorfen-kraul":     491,
-	"razorfen-downs":     722,
-	"uldaman":            1337,
-	"zulfarrak":          1176,
-	"maraudon":           2100,
-	"sunken-temple":      1477,
-	"blackrock-depths":   1584,
-	"scholomance":        2057,
-	// Dire Maul's wings share one zone, and so do Stratholme's two gates and
-	// Lower and Upper Blackrock Spire.
-	"dire-maul-east":          2557,
-	"dire-maul-north":         2557,
-	"dire-maul-west":          2557,
-	"stratholme-main-gate":    2017,
-	"stratholme-service-gate": 2017,
-	"lower-blackrock-spire":   1583,
-	"upper-blackrock-spire":   1583,
-	// Forever's own dungeons, by their instance zone in the client's AreaTable.
-	"excavation-site":    16732,
-	"city-of-dalaran":    16544,
-	"the-drowned-city":   16550,
-	"kroldok-stronghold": 16842,
-	"alcaz-prison":       16620,
-	"blackmaw-hold":      16554,
-	"shapers-terrace":    16667,
-	// The four Scarlet Monastery wings share one zone.
-	"scarlet-monastery-graveyard": 796,
-	"scarlet-monastery-library":   796,
-	"scarlet-monastery-armory":    796,
-	"scarlet-monastery-cathedral": 796,
-	// The raids, from the site's /raids page.
-	"barrow-deeps": 16871,
-	"hyjal-summit": 16597,
-	"onyxias-lair": 2159,
-}
-
-// ForeverZones are zones the Classic inputs do not carry: the Forever dungeons, and
-// the zones of the Forever rares whose drops we enter by hand.
+// ForeverZones are zones the Classic inputs do not carry, for the Forever rares whose
+// drops we enter by hand. The Forever dungeons and raids come from the ForeverChanges
+// rows (ForeverChangesLoot.Zones).
 var ForeverZones = []*proto.UIZone{
-	{Id: 16611, Name: "Ruins of Lordaeron", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16919, Name: "The Hall of Thanes", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16732, Name: "Excavation Site: Wetlands", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16544, Name: "City of Dalaran", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16550, Name: "The Drowned City", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16842, Name: "Krol'dok Stronghold", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16620, Name: "Alcaz Prison", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16554, Name: "Blackmaw Hold", Expansion: proto.Expansion_ExpansionVanilla},
-	{Id: 16667, Name: "The Shaper's Terrace", Expansion: proto.Expansion_ExpansionVanilla},
 	{Id: 17, Name: "The Barrens", Expansion: proto.Expansion_ExpansionVanilla},
 	{Id: 11, Name: "Wetlands", Expansion: proto.Expansion_ExpansionVanilla},
 }
@@ -115,11 +66,24 @@ var ForeverZones = []*proto.UIZone{
 // Source is the drop source for the item. We have no NPC IDs for the Forever bosses,
 // so the boss goes in by name next to the dungeon.
 func (d ForeverChangesDrop) Source() *proto.UIItemSource {
-	zone, ok := foreverChangesDungeonZones[d.Dungeon]
-	if !ok {
-		log.Fatalf("foreverchanges: no zone for dungeon %q", d.Dungeon)
+	if d.Zone == 0 {
+		log.Fatalf("foreverchanges: no zone for dungeon %q, rerun tools/database/foreverchanges/scrape.py", d.Dungeon)
 	}
-	return &proto.UIItemSource{Source: &proto.UIItemSource_Drop{Drop: &proto.DropSource{ZoneId: zone, OtherName: d.Boss}}}
+	return &proto.UIItemSource{Source: &proto.UIItemSource_Drop{Drop: &proto.DropSource{ZoneId: d.Zone, OtherName: d.Boss}}}
+}
+
+// Zones are the zones of the dungeons and raids in the rows, once each, named as the
+// client names them.
+func (loot ForeverChangesLoot) Zones() []*proto.UIZone {
+	var zones []*proto.UIZone
+	seen := map[int32]bool{}
+	for _, d := range loot.Items {
+		if !seen[d.Zone] {
+			seen[d.Zone] = true
+			zones = append(zones, &proto.UIZone{Id: d.Zone, Name: d.ZoneName, Expansion: proto.Expansion_ExpansionVanilla})
+		}
+	}
+	return zones
 }
 
 // The random suffixes the beta client gives each item that Classic wowhead never saw on

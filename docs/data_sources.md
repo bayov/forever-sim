@@ -311,10 +311,17 @@ report what the client says, so they rank with it when they show client data. Th
 
 ## foreverchanges.pro
 
-- **What:** `scrape.py` takes the boss loot of each dungeon in its list and of every raid the
-  `/raids` page links to (item, required level, new or changed, tooltip lines). gen_db gives
-  an item with no other source its boss as a drop source. The raid bosses go by the game's
-  names. `suffixes.py` takes every random suffix an item can roll, with its stats, for the
+- **What:** `scrape.py` takes the boss loot of every dungeon the `/dungeons` page links to and
+  of every raid the `/raids` page links to (item, required level, new or changed, tooltip
+  lines). gen_db gives an item with no other source its boss as a drop source. The raid
+  bosses go by the game's names. Each row also carries its instance's zone (`zone`,
+  `zoneName`) and whether it's a raid (`raid`). scrape.py finds the zone by the page's name
+  (its `<title>`) in the AreaTable of the newest Forever build in the wago.tools cache, so a
+  new dungeon or raid needs no hand edit. It keeps the instance zone: no parent area and a
+  continent other than 0. A few pages whose zone the AreaTable doesn't give (Blackrock
+  Depths and Spire, Sunken Temple, the raids not in the client yet) are named in its
+  `ZONES`. When a page's name finds no zone, or more than one, it stops and prints the
+  candidates. gen_db adds the zones it doesn't have yet from the rows. `suffixes.py` takes every random suffix an item can roll, with its stats, for the
   items that roll suffixes. `items.py` takes the tooltip of each revealed gear piece our
   database lacks, or whose row names a stat our database lacks, into
   `forever_seen_in_game.json` (below). `tools/sources/revealed.py` reads the A to Z item list
@@ -332,7 +339,8 @@ report what the client says, so they rank with it when they show client data. Th
   `~/.cache/wow-data/foreverchanges/item/<id>.html` and waits 2 seconds between fetches, so a
   stopped run picks up where it left off. scrape.py has none.
 - **Inputs:** `assets/db_inputs/foreverchanges_loot.json`,
-  `assets/db_inputs/foreverchanges_suffixes.json`, both with a `meta` block.
+  `assets/db_inputs/foreverchanges_suffixes.json`, both with a `meta` block. The loot's
+  block names the client build whose AreaTable gave the zones (`areaTable`).
 - **Generator:** `gen_db -gen=db` (`tools/database/foreverchanges.go`).
 - **Readers:** `assets/database/db.*`, `tools/sources/hidden.py` (an item's boss). Suffix IDs
   from 990000 stay the same from run to run, because `ui/*/bis/*.bis.json` and gear saved in

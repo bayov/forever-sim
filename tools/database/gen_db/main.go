@@ -265,6 +265,14 @@ func main() {
 	atlasDBProto := atlaslootDB.ToUIProto()
 	db.MergeZones(atlasDBProto.Zones)
 	db.MergeZones(database.ForeverZones)
+	// The zones of the dungeons and raids Forever added. A zone we already have keeps
+	// its name, so the Classic dungeons and the raids AtlasLoot names stay as they were
+	// (AtlasLoot's "Barrow Deeps" where the site's page says "The Barrow Deeps").
+	for _, zone := range foreverChangesLoot.Zones() {
+		if _, ok := db.Zones[zone.Id]; !ok {
+			db.MergeZone(zone)
+		}
+	}
 	db.MergeNpcs(atlasDBProto.Npcs)
 	db.MergeFactions(atlasDBProto.Factions)
 
