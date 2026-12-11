@@ -11,8 +11,8 @@
   ],
   "use_dur": 90,
   "dps": 913.26,
-  "made": "2026-12-10",
-  "sim": "eb0434e52000",
+  "made": "2026-12-11",
+  "sim": "0ad589680079",
   "slots": {
     "head": [
       {
@@ -261,14 +261,14 @@
         "name": "Shockseed Amulet",
         "dps": 897.43,
         "loss": 15.83,
-        "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Sylvestris and Stormwraith (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 278453,
         "name": "Whisperchain Amulet",
         "dps": 897.36,
         "loss": 15.9,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Kathris the Haunted (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 275736,
@@ -405,7 +405,7 @@
         "name": "Auroral Epaulets",
         "dps": 901.06,
         "loss": 12.2,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Barrow Deeps, Chillhowl (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 278441,
@@ -812,7 +812,7 @@
         "name": "Scarletfang Vest",
         "dps": 889.96,
         "loss": 23.3,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Barrow Deeps, Well of Sorrow (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 281000,
@@ -990,7 +990,7 @@
             "loss": 23.65
           }
         ],
-        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, The Restoration of Ala'ro (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
     "wrist": [
@@ -1001,7 +1001,7 @@
         "loss": 0,
         "bis": true,
         "enchant": 1220624,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, The Restoration of Ala'ro (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 19595,
@@ -1426,7 +1426,7 @@
         "name": "Webwoven Sash",
         "dps": 895.55,
         "loss": 17.71,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Barrow Deeps, Khalith the Dreadspinner (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 10259,
@@ -1562,12 +1562,11 @@
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
-        "id": 10103,
-        "suffix": 990433,
-        "name": "Councillor's Sash of Magic",
-        "dps": 892.1,
-        "loss": 21.16,
-        "note": "Random world drop · BoE"
+        "id": 19094,
+        "name": "Stormpike Cloth Girdle",
+        "dps": 892.19,
+        "loss": 21.07,
+        "note": "Stormpike Honored · Alliance only"
       }
     ],
     "legs": [
@@ -1592,7 +1591,7 @@
         "name": "Wildweave Pants",
         "dps": 905.43,
         "loss": 7.83,
-        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Tracker Stillwind (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 10262,
@@ -1646,7 +1645,7 @@
         "name": "Moonscribe Trousers",
         "dps": 898.06,
         "loss": 15.2,
-        "note": "Hyjal Summit, Time-Lost Battalion Controller (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Time-Lost Battalion (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 13170,
@@ -1742,12 +1741,12 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 10112,
-        "suffix": 990527,
-        "name": "Wanderer's Leggings of Magic",
-        "dps": 895.58,
-        "loss": 17.68,
-        "note": "Random world drop · BoE"
+        "id": 278663,
+        "name": "Cabochon-Stitched Leggings",
+        "dps": 895.1,
+        "loss": 18.16,
+        "unsourced": true,
+        "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 226779,
@@ -2124,6 +2123,12 @@
         "note": "Hyjal Summit, The Wild King (Wowhead, 2026-12-10) · stats from Wowhead's Forever listing (2026-12-10)"
       },
       {
+        "id": 280015,
+        "name": "Venomvessel Ring",
+        "dps": 902.57,
+        "loss": 10.69
+      },
+      {
         "id": 13392,
         "name": "The Postmaster's Seal",
         "dps": 902.57,
@@ -2136,13 +2141,6 @@
         "dps": 902.53,
         "loss": 10.73,
         "note": "Drop: Alzzin the Wildshaper, Dire Maul East"
-      },
-      {
-        "id": 16058,
-        "name": "Fordring's Seal",
-        "dps": 902.39,
-        "loss": 10.87,
-        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands"
       }
     ],
     "trinket": [
@@ -2214,7 +2212,7 @@
         "name": "Prism of Duality",
         "dps": 905.17,
         "loss": 8.09,
-        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
+        "note": "Hyjal Summit, Priestess of the Eclipse (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 276744,
@@ -2907,7 +2905,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
@@ -2918,7 +2916,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 905.96,
+        "dps": 905.77,
         "loss": 5.45
       },
       {
@@ -2927,7 +2925,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 905.19,
+        "dps": 905,
         "loss": 6.23
       }
     ],
@@ -2938,7 +2936,7 @@
         "spell": 1249057,
         "name": "Enchant Necklace - Spell Power",
         "effect": "+6 spell power",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -2949,7 +2947,7 @@
         "spell": 1249058,
         "name": "Enchant Necklace - Healing Power",
         "effect": "+11 healing, +4 spell damage",
-        "dps": 909.83,
+        "dps": 909.65,
         "loss": 1.58,
         "note": "120 Merchant's Favor"
       }
@@ -2961,7 +2959,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -2972,7 +2970,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 910.62,
+        "dps": 910.43,
         "loss": 0.79
       },
       {
@@ -2981,7 +2979,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 909.83,
+        "dps": 909.65,
         "loss": 1.58
       },
       {
@@ -2990,7 +2988,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 908.26,
+        "dps": 908.07,
         "loss": 3.16
       },
       {
@@ -2998,7 +2996,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 907.04,
+        "dps": 906.85,
         "loss": 4.38,
         "note": "Formula on AH ~351g"
       },
@@ -3007,7 +3005,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 906.98,
+        "dps": 906.79,
         "loss": 4.43
       },
       {
@@ -3015,7 +3013,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 906.86,
+        "dps": 906.67,
         "loss": 4.55
       },
       {
@@ -3023,7 +3021,7 @@
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 906.76,
+        "dps": 906.57,
         "loss": 4.65
       }
     ],
@@ -3034,7 +3032,7 @@
         "spell": 1220624,
         "name": "Enchant Bracer - Greater Spellpower",
         "effect": "+16 spell power",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3045,7 +3043,7 @@
         "spell": 1248498,
         "name": "Enchant Bracer - Lesser Healing Power",
         "effect": "+16 healing, +6 spell damage",
-        "dps": 903.52,
+        "dps": 903.33,
         "loss": 7.89
       },
       {
@@ -3054,7 +3052,7 @@
         "spell": 1248459,
         "name": "Enchant Bracer - Minor Healing Power",
         "effect": "+8 healing, +3 spell damage",
-        "dps": 901.15,
+        "dps": 900.96,
         "loss": 10.26,
         "avail": "doubtful",
         "note": "One drop sample only"
@@ -3065,7 +3063,7 @@
         "spell": 1248661,
         "name": "Enchant Bracer - Superior Intellect",
         "effect": "+9 Intellect",
-        "dps": 899.73,
+        "dps": 899.54,
         "loss": 11.68,
         "note": "Merchant's Favor Honored"
       },
@@ -3074,7 +3072,7 @@
         "spell": 20008,
         "name": "Enchant Bracer - Greater Intellect",
         "effect": "+7 Intellect",
-        "dps": 899.53,
+        "dps": 899.35,
         "loss": 11.88,
         "note": "Formula on AH ~9g"
       },
@@ -3083,7 +3081,7 @@
         "spell": 13822,
         "name": "Enchant Bracer - Intellect",
         "effect": "+5 Intellect",
-        "dps": 899.37,
+        "dps": 899.19,
         "loss": 12.04
       },
       {
@@ -3092,7 +3090,7 @@
         "spell": 13622,
         "name": "Enchant Bracer - Lesser Intellect",
         "effect": "+3 Intellect",
-        "dps": 899,
+        "dps": 898.81,
         "loss": 12.42
       },
       {
@@ -3101,7 +3099,7 @@
         "spell": 1248458,
         "name": "Enchant Bracer - Minor Intellect",
         "effect": "+3 Intellect",
-        "dps": 899,
+        "dps": 898.81,
         "loss": 12.42,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -3112,7 +3110,7 @@
         "spell": 7859,
         "name": "Enchant Bracer - Lesser Spirit",
         "effect": "+4 Spirit",
-        "dps": 898.86,
+        "dps": 898.67,
         "loss": 12.56
       },
       {
@@ -3120,7 +3118,7 @@
         "spell": 13846,
         "name": "Enchant Bracer - Greater Spirit",
         "effect": "+7 Spirit",
-        "dps": 898.82,
+        "dps": 898.63,
         "loss": 12.59,
         "note": "Formula on AH ~0.4g"
       }
@@ -3132,7 +3130,7 @@
         "spell": 1213626,
         "name": "Enchant Gloves - Arcane Power",
         "effect": "+20 ArcanePower",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3143,7 +3141,7 @@
         "spell": 1248645,
         "name": "Enchant Gloves - Natural Power",
         "effect": "+20 Nature damage",
-        "dps": 906.8,
+        "dps": 906.61,
         "loss": 4.62,
         "note": "Merchant's Favor Honored"
       },
@@ -3153,7 +3151,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 905.95,
+        "dps": 905.76,
         "loss": 5.46,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3163,7 +3161,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 905.16,
+        "dps": 904.97,
         "loss": 6.25
       },
       {
@@ -3172,7 +3170,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 904.37,
+        "dps": 904.18,
         "loss": 7.04
       },
       {
@@ -3181,7 +3179,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 902.79,
+        "dps": 902.6,
         "loss": 8.62
       }
     ],
@@ -3192,7 +3190,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
@@ -3203,7 +3201,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 909.83,
+        "dps": 909.65,
         "loss": 1.58,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3213,7 +3211,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 909.04,
+        "dps": 908.86,
         "loss": 2.37
       },
       {
@@ -3222,7 +3220,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 908.26,
+        "dps": 908.07,
         "loss": 3.16
       },
       {
@@ -3231,7 +3229,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 906.68,
+        "dps": 906.49,
         "loss": 4.74
       },
       {
@@ -3240,7 +3238,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 905.96,
+        "dps": 905.77,
         "loss": 5.45
       },
       {
@@ -3249,7 +3247,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 905.19,
+        "dps": 905,
         "loss": 6.23
       }
     ],
@@ -3260,7 +3258,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "90 Merchant's Favor, Honored"
@@ -3271,7 +3269,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 910.62,
+        "dps": 910.43,
         "loss": 0.79
       },
       {
@@ -3280,7 +3278,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 909.83,
+        "dps": 909.65,
         "loss": 1.58
       },
       {
@@ -3289,7 +3287,7 @@
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 908.26,
+        "dps": 908.07,
         "loss": 3.16
       },
       {
@@ -3298,7 +3296,7 @@
         "spell": 13687,
         "name": "Enchant Boots - Lesser Spirit",
         "effect": "+4 Spirit",
-        "dps": 906.75,
+        "dps": 906.56,
         "loss": 4.66,
         "note": "Formula on AH ~0.1g"
       },
@@ -3307,7 +3305,7 @@
         "spell": 20024,
         "name": "Enchant Boots - Spirit",
         "effect": "+5 Spirit",
-        "dps": 906.71,
+        "dps": 906.52,
         "loss": 4.71,
         "note": "Formula on AH ~0.9g"
       }
@@ -3318,7 +3316,7 @@
         "game": 8217,
         "spell": 1248805,
         "name": "Enchant Weapon - Revelation",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "45 Merchant's Favor"
@@ -3328,7 +3326,7 @@
         "spell": 23804,
         "name": "Enchant Weapon - Mighty Intellect",
         "effect": "+22 Intellect",
-        "dps": 887.89,
+        "dps": 887.7,
         "loss": 23.53,
         "avail": "doubtful",
         "note": "Thorium Brotherhood rep, tier unknown"
@@ -3341,7 +3339,7 @@
         "spell": 1219579,
         "name": "Enchant Off-Hand - Wisdom",
         "effect": "+6 Intellect, +5 Spirit",
-        "dps": 911.41,
+        "dps": 911.22,
         "loss": 0,
         "bis": true,
         "note": "Forever only, formula 274393 vendor for 240 of currency 3402"
