@@ -21,7 +21,7 @@
    "BonusArmor 0.0000"
   ]
  },
- "seconds": 44.269802965,
+ "seconds": 39.735464637,
  "slots": {
   "back": [
    {
@@ -42,8 +42,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "back",
@@ -7371,7 +7370,8 @@
     "reasons": [
      "top",
      "top one-hand"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -8791,8 +8791,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "neck",
@@ -9612,7 +9611,8 @@
      "top",
      "top shield",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "offhand",
@@ -10714,7 +10714,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",

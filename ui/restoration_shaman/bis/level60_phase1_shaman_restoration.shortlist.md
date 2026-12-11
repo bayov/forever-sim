@@ -1,6 +1,6 @@
 # Shortlist: shaman_restoration
 
-Made 2026-12-11 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `b6268111d0a4f8e05459`, in 44s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-11 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `b6268111d0a4f8e05459`, in 40s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -75,7 +75,7 @@ Weights per point (the six largest):
 | 2 | Whisperchain Amulet (278453) | 0.7 |  |  |  | 0.7 | top |  |
 | 3 | Drake Tooth Necklace (21531) | 0.7 |  |  |  | 0.7 | top |  |
 | 4 | King's Covenant (278495) | 0.5 |  |  |  | 0.5 | top |  |
-| 5 | Jeweled Amulet of Cainwyn (1443) | 0.5 |  |  |  | 0.5 | top, current | yes |
+| 5 | Jeweled Amulet of Cainwyn (1443) | 0.5 |  |  |  | 0.5 | top, current |  |
 | 6 | Heart of the Fiend (13960) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 7 | Orb of the Darkmoon (19426) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 8 | Tooth of Gnarr (13141) | 0.5 |  |  |  | 0.5 | top, guide |  |
@@ -183,7 +183,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Hide of the Wild (18510) | 1.0 |  |  |  | 1.0 | top, current | yes |
+| 1 | Hide of the Wild (18510) | 1.0 |  |  |  | 1.0 | top, current |  |
 | 2 | Shroud of Vitality (278317) | 0.8 |  |  |  | 0.8 | top |  |
 | 3 | Drape of Recovery (272413) | 0.7 |  |  |  | 0.7 | top, guide |  |
 | 4 | Battle Healer's Cloak (19526) | 0.6 |  |  |  | 0.6 | top |  |
@@ -724,7 +724,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
 | 1 | Gallowsbough (278664) | 3.9 |  |  |  | 3.9 | top, top two-hand |  |
-| 2 | Fang of the Forlorn (278223) | 3.6 |  |  |  | 3.6 | top, top one-hand |  |
+| 2 | Fang of the Forlorn (278223) | 3.6 |  |  |  | 3.6 | top, top one-hand | yes |
 | 3 | Matron's Call (278551) | 3.5 |  |  |  | 3.5 | top, top one-hand |  |
 | 4 | Glowing Brightwood Staff (812) | 3.3 |  |  |  | 3.3 | top, top two-hand, guide |  |
 | 5 | Hammer of Divine Might (22333) | 3.0 |  |  |  | 3.0 | top, top two-hand |  |
@@ -795,7 +795,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Evergreen Shield (279262) | 0.9 |  |  |  | 0.9 | top, top shield, current |  |
+| 1 | Evergreen Shield (279262) | 0.9 |  |  |  | 0.9 | top, top shield, current | yes |
 | 2 | Despair's End (278405) | 0.9 |  |  |  | 0.9 | top, top held |  |
 | 3 | Lei of the Lifegiver (19312) | 0.9 |  |  |  | 0.9 | top, top held, guide |  |
 | 4 | Brightly Glowing Stone (18523) | 0.7 |  |  |  | 0.7 | top, top held, guide |  |
@@ -854,7 +854,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Totem of Urgency (279249) | 0.0 | 0.9 |  |  | 0.9 | top, current |  |
+| 1 | Totem of Urgency (279249) | 0.0 | 0.9 |  |  | 0.9 | top, current | yes |
 | 2 | Tidal Totem (272431) | 0.0 | 0.1 |  |  | 0.1 | top, guide |  |
 | 3 | Totem of Tides (22345) | 0.0 |  |  |  | 0.0 | top, guide |  |
 | 4 | Totem of Rage (22395) | 0.0 |  |  |  | 0.0 | top |  |
