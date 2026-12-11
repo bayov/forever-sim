@@ -64,3 +64,11 @@ def test_missing_set_keeps(tmp_path):
     b, bs = phase_gear.bench(str(t), 1, [], False)
     assert not d and not b and len(ds) == 3 and bs == ['warrior_protection_balanced']
     assert get(t, 'tools/dps_report/req/warrior__fury_2h.meta.json')['gearSet'] == 'level60_phase0_fury'
+
+
+def test_synthetic_set_keeps(tmp_path):
+    t = tree_with(tmp_path)
+    put(t, 'ui/warrior/gear_sets/level60_phase1_fury.gear.json', {'items': [{'id': 995016}, {'id': 2}]})
+    d, ds = phase_gear.dps(str(t), 1, ['warrior'], False)
+    assert not d and sorted(ds) == ['warrior__fury_2h', 'warrior__fury_2h-duty-sunder']
+    assert get(t, 'tools/dps_report/req/warrior__fury_2h.meta.json')['gearSet'] == 'level60_phase0_fury'
