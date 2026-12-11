@@ -121,3 +121,34 @@ Not re-run for Balance and Feral: the request's sheet barely moves (Balance hit 
 - Goldens (`go test --tags=with_db ./sim/druid/...`): only new rows, no value moved. Balance and Feral gain
   Phase1-AllItems rows for Grovekeeper (Restoration), Eclipse, Ferocity and Rage.
 - `bis_phase0.sh` picks jq parentheses fix (same as master 11f00f6e4).
+
+## Crafted tier rerun (2026-12-11)
+
+Master 70b76222 and the DB rebuild 9253c474 gave the crafted Grovekeeper pieces (273884 to 273899, four per set:
+shoulder, hands, legs, feet) their set ids. Merged at 0ad5896, item pool regenerated (it holds Wild God's Favor and
+Idol of the Wild Court). Each spec re-ranked with `PHASE=1 RANK_ONLY=1`.
+
+| Build | Old list | New list | Picks |
+|---|---|---|---|
+| Balance | 913.26 | 913.26 | unchanged |
+| Feral | 1107.45 | 1107.45 | unchanged |
+| Bear Balanced | 4825.46 | 4825.46 | unchanged |
+| Bear Max Threat | 5994.42 | 5994.42 | unchanged |
+| Bear Max Survival | 3476.99 | 3476.99 | unchanged |
+RESTO_CRAFT_ROW
+
+Best crafted piece in each list, loss to its pick: Balance Grovekeeper Stompers 18.5, Feral Grovekeeper Sandals 5.9,
+Bear Balanced Gauntlets 19.3, Max Threat Treads 34.7, Max Survival Spaulders 21.4.
+
+Crafted set trap (2 crafted plus raid pieces toward each bonus, eval on the list's gear set). Every variant loses:
+
+| Build | Base | Variants |
+|---|---|---|
+| Balance (Eclipse) | 893.9 | 2P crafted legs, feet 862.5. 4P with raid head, chest 863.4. 6P 869.1. 4P crafted shoulder, hands 873.4 |
+| Feral (Ferocity) | 1093.8 | 2P 1082.3. 4P 1065.9. 6P 1058.3. 4P crafted shoulder, hands 1055.1 |
+| Bear Balanced (Rage, wears 2P) | 4814.9 | 4P crafted shoulder, legs 4743.2. 5P 4686.9. 6P 4590.0 |
+| Bear Max Threat (Rage) | 5987.2 | 2P crafted legs, feet 5785.1. 4P 5880.6. 5P 5804.7 |
+| Bear Max Survival (wears Rage 5P) | 3419.4 | 6P crafted legs 3326.0. 6P crafted legs, shoulder 3298.6 |
+RESTO_CRAFT_TRAP
+
+No list changed, so gear sets, requests, race rows and goldens are untouched for these five builds.
