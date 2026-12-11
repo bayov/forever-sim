@@ -504,6 +504,13 @@ func (wi ForeverWowheadItem) ToProto() (*proto.UIItem, int) {
 		Sources:       wi.sources(),
 		HitRating:     wi.num("hitrtng"),
 		CritRating:    wi.num("critstrkrtng"),
+		// The set the item counts toward. AttachItemSetIDs replaces it with the client's for
+		// an item the client tables have, so this one matters for the items Forever still
+		// hides there. Phase 1's crafted Tier 1 pieces are like that: Spiritcaller Leggings
+		// (273932) counts toward The Spiritcaller's Rage (2110) on Wowhead and in our
+		// client's hotfix cache, but ItemSparse has no public row for it and the ItemSet
+		// table lists only the raid pieces (280952 to 280957).
+		SetId: int32(wi.num("itemset")),
 	}
 	if name, ok := foreverRenamedItems[wi.ID]; ok {
 		item.Name = name

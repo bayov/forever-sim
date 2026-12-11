@@ -479,11 +479,11 @@
   "duration": 180
  },
  "how": "rotopt -template warlock -race Gnome -durs 180 -eval, the preset's knobs (bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=1,conflagrate=0,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15) plus eureka=1 (tools/rotopt/warlock.go). At the pull and on cooldown its 8 sec went on Bane of Doom, Corruption, Immolate and Life Tap, which it does not cover, and one Shadow Bolt landed inside it. Paired over 20000 iterations. Remade 2026-10-28 when the presets took berserking=1 (the Troll Berserking line, which does nothing for a Gnome): the same gain over the new preset.",
- "gearSet": "level60_phase1_affliction_alliance",
+ "gearSet": "level60_phase1_affliction_shadow_bolt_alliance",
  "equipment": {
   "items": [
    {
-    "id": 279484,
+    "id": 280887,
     "enchant": 2544
    },
    {
@@ -491,13 +491,13 @@
     "enchant": 1249057
    },
    {
-    "id": 227808
+    "id": 280882
    },
    {
-    "id": 279269
+    "id": 278539
    },
    {
-    "id": 14153,
+    "id": 280883,
     "enchant": 1254966
    },
    {
@@ -505,7 +505,7 @@
     "enchant": 1220624
    },
    {
-    "id": 18407,
+    "id": 280888,
     "enchant": 1254966
    },
    {
@@ -523,7 +523,7 @@
     "id": 275982
    },
    {
-    "id": 22433
+    "id": 12543
    },
    {
     "id": 272438
@@ -536,14 +536,13 @@
     "enchant": 1248805
    },
    {
-    "id": 19309,
-    "enchant": 1219579
+    "id": 19315
    },
    {
     "id": 278226
    }
   ]
  },
- "gearNote": "Alliance: wears level60_phase1_affliction_alliance, the set without the Horde rewards",
- "gearHow": "race_gear.py: Gnome is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_affliction. It wears level60_phase1_affliction_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "gearNote": "Alliance: wears level60_phase1_affliction_shadow_bolt_alliance, the set without the Horde rewards",
+ "gearHow": "race_gear.py: Gnome is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_affliction_shadow_bolt. It wears level60_phase1_affliction_shadow_bolt_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }

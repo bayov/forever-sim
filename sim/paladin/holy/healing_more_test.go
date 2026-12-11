@@ -604,6 +604,9 @@ var justiceArmor = []struct {
 
 // TestJusticeArmor: 2 pieces +10 Spirit, 4 +26 healing, 5 a 9 sec Holy Shock cooldown on every rank.
 // A Dwarf, so the Spirit isn't scaled by The Human Spirit.
+//
+// The pieces have Spirit and healing of their own since Forever revealed them, so we add what
+// each piece past the first carries to what we want, and the test still checks the bonus alone.
 func TestJusticeArmor(t *testing.T) {
 	type got struct{ spirit, healing float64 }
 	var base got
@@ -618,6 +621,11 @@ func TestJusticeArmor(t *testing.T) {
 			base = g
 		}
 		want := got{base.spirit, base.healing}
+		for _, p := range justiceArmor[1:pieces] {
+			own := core.ItemsByID[p.id].Stats
+			want.spirit += own[stats.Spirit]
+			want.healing += own[stats.HealingPower]
+		}
 		if pieces >= 2 {
 			want.spirit += 10
 		}

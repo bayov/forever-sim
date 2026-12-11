@@ -1,153 +1,152 @@
 {
-  "raid":  {
-    "parties":  [
+  "raid": {
+    "parties": [
       {
-        "players":  [
+        "players": [
           {
-            "race":  "RaceOrc",
-            "class":  "ClassWarrior",
-            "equipment":  {
-              "items":  [
+            "race": "RaceOrc",
+            "class": "ClassWarrior",
+            "equipment": {
+              "items": [
                 {
-                  "id":  12640,
-                  "enchant":  2543
+                  "id": 12640,
+                  "enchant": 2543
                 },
                 {
-                  "id":  22150,
-                  "enchant":  1249019
+                  "id": 18404,
+                  "enchant": 1249019
                 },
                 {
-                  "id":  272106
+                  "id": 280903
                 },
                 {
-                  "id":  272414,
-                  "enchant":  1219587
+                  "id": 278412,
+                  "enchant": 1219587
                 },
                 {
-                  "id":  252484,
-                  "enchant":  1891
+                  "id": 252484,
+                  "enchant": 1891
                 },
                 {
-                  "id":  19578,
-                  "enchant":  1885
+                  "id": 278322,
+                  "enchant": 1885
                 },
                 {
-                  "id":  272095,
-                  "enchant":  1248640
+                  "id": 280899,
+                  "enchant": 1248640
                 },
                 {
-                  "id":  272403
+                  "id": 278616
                 },
                 {
-                  "id":  22385,
-                  "enchant":  1506
+                  "id": 22385,
+                  "enchant": 1506
                 },
                 {
-                  "id":  226857,
-                  "enchant":  1887
+                  "id": 226857,
+                  "enchant": 1887
                 },
                 {
-                  "id":  19325
+                  "id": 19325
                 },
                 {
-                  "id":  260219
+                  "id": 284716
                 },
                 {
-                  "id":  13965
+                  "id": 13965
                 },
                 {
-                  "id":  22321
+                  "id": 22321
                 },
                 {
-                  "id":  647,
-                  "enchant":  1900
+                  "id": 647,
+                  "enchant": 1900
                 },
                 {},
                 {
-                  "id":  19107
+                  "id": 19107
                 }
               ]
             },
-            "consumes":  {
-              "flask":  "FlaskOfNaturalPrecision",
-              "food":  "FoodSmokedDesertDumpling",
-              "agilityElixir":  "ElixirOfTheMongoose",
-              "strengthBuff":  "JujuPower",
-              "fillerExplosive":  "ExplosiveGoblinLandMine",
-              "fillerExplosive":  "ExplosiveGoblinLandMine",
-              "attackPowerBuff":  "JujuMight",
-              "mainHandImbue":  "DenseSharpeningStone",
-              "defaultPotion":  "MightyRagePotion",
-              "dragonBreathChili":  true,
-              "zanzaBuff":  "ROIDS",
-              "sapperExplosive":  "SapperGoblinSapper"
+            "consumes": {
+              "flask": "FlaskOfNaturalPrecision",
+              "food": "FoodSmokedDesertDumpling",
+              "agilityElixir": "ElixirOfTheMongoose",
+              "strengthBuff": "JujuPower",
+              "fillerExplosive": "ExplosiveGoblinLandMine",
+              "attackPowerBuff": "JujuMight",
+              "mainHandImbue": "DenseSharpeningStone",
+              "defaultPotion": "MightyRagePotion",
+              "dragonBreathChili": true,
+              "zanzaBuff": "ROIDS",
+              "sapperExplosive": "SapperGoblinSapper"
             },
-            "buffs":  {
-              "blessingOfKings":  true,
-              "blessingOfMight":  "TristateEffectImproved"
+            "buffs": {
+              "blessingOfKings": true,
+              "blessingOfMight": "TristateEffectImproved"
             },
-            "talentsString":  "30313113032-350500150122100231",
-            "level":  60,
-            "profession1":  "Engineering",
-            "profession2":  "Alchemy",
-            "rotation":  {
-              "type":  "TypeAPL",
-              "prepullActions":  [
+            "talentsString": "30313113032-350500150122100231",
+            "level": 60,
+            "profession1": "Engineering",
+            "profession2": "Alchemy",
+            "rotation": {
+              "type": "TypeAPL",
+              "prepullActions": [
                 {
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  2457
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2457
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-2.5s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-2.5s"
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  11578,
-                        "rank":  3
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11578,
+                        "rank": 3
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-1.5s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-1.5s"
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  2458
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2458
                       }
                     }
                   },
-                  "doAtValue":  {
-                    "const":  {
-                      "val":  "-0.5s"
+                  "doAtValue": {
+                    "const": {
+                      "val": "-0.5s"
                     }
                   }
                 }
               ],
-              "priorityList":  [
+              "priorityList": [
                 {
-                  "notes":  "Sunder Armor once at the pull. The tanks keep it up after.",
-                  "action":  {
-                    "sequence":  {
-                      "name":  "sunder",
-                      "actions":  [
+                  "notes": "Sunder Armor once at the pull. The tanks keep it up after.",
+                  "action": {
+                    "sequence": {
+                      "name": "sunder",
+                      "actions": [
                         {
-                          "castSpell":  {
-                            "spellId":  {
-                              "spellId":  11597
+                          "castSpell": {
+                            "spellId": {
+                              "spellId": 11597
                             }
                           }
                         }
@@ -156,58 +155,58 @@
                   }
                 },
                 {
-                  "notes":  "Without the talent ignore the warning on this line.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Without the talent ignore the warning on this line.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "or":  {
-                              "vals":  [
+                            "or": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpLe",
-                                    "lhs":  {
-                                      "remainingTime":  {}
+                                  "cmp": {
+                                    "op": "OpLe",
+                                    "lhs": {
+                                      "remainingTime": {}
                                     },
-                                    "rhs":  {
-                                      "const":  {
-                                        "val":  "36s"
+                                    "rhs": {
+                                      "const": {
+                                        "val": "36s"
                                       }
                                     }
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGt",
-                                    "lhs":  {
-                                      "spellUsesLostByDelay":  {
-                                        "spellId":  {
-                                          "spellId":  12328
+                                  "cmp": {
+                                    "op": "OpGt",
+                                    "lhs": {
+                                      "spellUsesLostByDelay": {
+                                        "spellId": {
+                                          "spellId": 12328
                                         },
-                                        "delay":  {
-                                          "math":  {
-                                            "op":  "OpSub",
-                                            "lhs":  {
-                                              "remainingTime":  {}
+                                        "delay": {
+                                          "math": {
+                                            "op": "OpSub",
+                                            "lhs": {
+                                              "remainingTime": {}
                                             },
-                                            "rhs":  {
-                                              "const":  {
-                                                "val":  "36s"
+                                            "rhs": {
+                                              "const": {
+                                                "val": "36s"
                                               }
                                             }
                                           }
                                         },
-                                        "minTimeLeft":  {
-                                          "const":  {
-                                            "val":  "30s"
+                                        "minTimeLeft": {
+                                          "const": {
+                                            "val": "30s"
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "const":  {
-                                        "val":  "0"
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0"
                                       }
                                     }
                                   }
@@ -216,103 +215,103 @@
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  12328
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 12328
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLe",
-                              "lhs":  {
-                                "remainingTime":  {}
+                            "cmp": {
+                              "op": "OpLe",
+                              "lhs": {
+                                "remainingTime": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "30s"
+                              "rhs": {
+                                "const": {
+                                  "val": "30s"
                                 }
                               }
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1719
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1719
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Other races can ignore the warning on this line.",
-                  "action":  {
-                    "condition":  {
-                      "or":  {
-                        "vals":  [
+                  "notes": "Other races can ignore the warning on this line.",
+                  "action": {
+                    "condition": {
+                      "or": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLe",
-                              "lhs":  {
-                                "remainingTime":  {}
+                            "cmp": {
+                              "op": "OpLe",
+                              "lhs": {
+                                "remainingTime": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "30s"
+                              "rhs": {
+                                "const": {
+                                  "val": "30s"
                                 }
                               }
                             }
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpGt",
-                              "lhs":  {
-                                "spellUsesLostByDelay":  {
-                                  "spellId":  {
-                                    "spellId":  20572
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "spellId": {
+                                    "spellId": 20572
                                   },
-                                  "delay":  {
-                                    "math":  {
-                                      "op":  "OpSub",
-                                      "lhs":  {
-                                        "remainingTime":  {}
+                                  "delay": {
+                                    "math": {
+                                      "op": "OpSub",
+                                      "lhs": {
+                                        "remainingTime": {}
                                       },
-                                      "rhs":  {
-                                        "const":  {
-                                          "val":  "30s"
+                                      "rhs": {
+                                        "const": {
+                                          "val": "30s"
                                         }
                                       }
                                     }
                                   },
-                                  "minTimeLeft":  {
-                                    "const":  {
-                                      "val":  "15s"
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0"
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
                                 }
                               }
                             }
@@ -320,64 +319,64 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  20572
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20572
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Other races can ignore the warning on this line.",
-                  "action":  {
-                    "condition":  {
-                      "or":  {
-                        "vals":  [
+                  "notes": "Other races can ignore the warning on this line.",
+                  "action": {
+                    "condition": {
+                      "or": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLe",
-                              "lhs":  {
-                                "remainingTime":  {}
+                            "cmp": {
+                              "op": "OpLe",
+                              "lhs": {
+                                "remainingTime": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "30s"
+                              "rhs": {
+                                "const": {
+                                  "val": "30s"
                                 }
                               }
                             }
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpGt",
-                              "lhs":  {
-                                "spellUsesLostByDelay":  {
-                                  "spellId":  {
-                                    "spellId":  26297,
-                                    "tag":  2
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "spellId": {
+                                    "spellId": 26297,
+                                    "tag": 2
                                   },
-                                  "delay":  {
-                                    "math":  {
-                                      "op":  "OpSub",
-                                      "lhs":  {
-                                        "remainingTime":  {}
+                                  "delay": {
+                                    "math": {
+                                      "op": "OpSub",
+                                      "lhs": {
+                                        "remainingTime": {}
                                       },
-                                      "rhs":  {
-                                        "const":  {
-                                          "val":  "30s"
+                                      "rhs": {
+                                        "const": {
+                                          "val": "30s"
                                         }
                                       }
                                     }
                                   },
-                                  "minTimeLeft":  {
-                                    "const":  {
-                                      "val":  "15s"
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0"
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
                                 }
                               }
                             }
@@ -385,67 +384,67 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  26297,
-                        "tag":  2
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 26297,
+                        "tag": 2
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "not":  {
-                              "val":  {
-                                "auraIsActive":  {
-                                  "auraId":  {
-                                    "spellId":  1719
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 1719
                                   }
                                 }
                               }
                             }
                           },
                           {
-                            "or":  {
-                              "vals":  [
+                            "or": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpEq",
-                                    "lhs":  {
-                                      "spellUsesRemaining":  {
-                                        "spellId":  {
-                                          "spellId":  1719
+                                  "cmp": {
+                                    "op": "OpEq",
+                                    "lhs": {
+                                      "spellUsesRemaining": {
+                                        "spellId": {
+                                          "spellId": 1719
                                         },
-                                        "minTimeLeft":  {
-                                          "const":  {
-                                            "val":  "0s"
+                                        "minTimeLeft": {
+                                          "const": {
+                                            "val": "0s"
                                           }
                                         }
                                       }
                                     },
-                                    "rhs":  {
-                                      "const":  {
-                                        "val":  "0"
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0"
                                       }
                                     }
                                   }
                                 },
                                 {
-                                  "not":  {
-                                    "val":  {
-                                      "cmp":  {
-                                        "op":  "OpLe",
-                                        "lhs":  {
-                                          "remainingTime":  {}
+                                  "not": {
+                                    "val": {
+                                      "cmp": {
+                                        "op": "OpLe",
+                                        "lhs": {
+                                          "remainingTime": {}
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "45s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "45s"
                                           }
                                         }
                                       }
@@ -458,62 +457,62 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1259799
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1259799
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "or":  {
-                        "vals":  [
+                  "action": {
+                    "condition": {
+                      "or": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLe",
-                              "lhs":  {
-                                "remainingTime":  {}
+                            "cmp": {
+                              "op": "OpLe",
+                              "lhs": {
+                                "remainingTime": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "20s"
+                              "rhs": {
+                                "const": {
+                                  "val": "20s"
                                 }
                               }
                             }
                           },
                           {
-                            "cmp":  {
-                              "op":  "OpGt",
-                              "lhs":  {
-                                "spellUsesLostByDelay":  {
-                                  "spellId":  {
-                                    "otherId":  "OtherActionPotion"
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "spellId": {
+                                    "otherId": "OtherActionPotion"
                                   },
-                                  "delay":  {
-                                    "math":  {
-                                      "op":  "OpSub",
-                                      "lhs":  {
-                                        "remainingTime":  {}
+                                  "delay": {
+                                    "math": {
+                                      "op": "OpSub",
+                                      "lhs": {
+                                        "remainingTime": {}
                                       },
-                                      "rhs":  {
-                                        "const":  {
-                                          "val":  "20s"
+                                      "rhs": {
+                                        "const": {
+                                          "val": "20s"
                                         }
                                       }
                                     }
                                   },
-                                  "minTimeLeft":  {
-                                    "const":  {
-                                      "val":  "15s"
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
                                     }
                                   }
                                 }
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "0"
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
                                 }
                               }
                             }
@@ -521,146 +520,146 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "otherId":  "OtherActionPotion"
+                    "castSpell": {
+                      "spellId": {
+                        "otherId": "OtherActionPotion"
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "cmp":  {
-                        "op":  "OpLt",
-                        "lhs":  {
-                          "currentRage":  {}
+                  "action": {
+                    "condition": {
+                      "cmp": {
+                        "op": "OpLt",
+                        "lhs": {
+                          "currentRage": {}
                         },
-                        "rhs":  {
-                          "const":  {
-                            "val":  "20"
+                        "rhs": {
+                          "const": {
+                            "val": "20"
                           }
                         }
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  2687
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2687
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Berserker Rage for its Rage (Improved Berserker Rage). It needs Berserker Stance.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Berserker Rage for its Rage (Improved Berserker Rage). It needs Berserker Stance.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLt",
-                              "lhs":  {
-                                "currentRage":  {}
+                            "cmp": {
+                              "op": "OpLt",
+                              "lhs": {
+                                "currentRage": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "10"
+                              "rhs": {
+                                "const": {
+                                  "val": "10"
                                 }
                               }
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  18499
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 18499
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Sapper and trinkets.",
-                  "action":  {
-                    "autocastOtherCooldowns":  {}
+                  "notes": "Sapper and trinkets.",
+                  "action": {
+                    "autocastOtherCooldowns": {}
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  23894,
-                        "rank":  4
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 23894,
+                        "rank": 4
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Its cast then costs little swing time.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Its cast then costs little swing time.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "and":  {
-                              "vals":  [
+                            "and": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "currentRage":  {}
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "currentRage": {}
                                     },
-                                    "rhs":  {
-                                      "const":  {
-                                        "val":  "60"
+                                    "rhs": {
+                                      "const": {
+                                        "val": "60"
                                       }
                                     }
                                   }
                                 },
                                 {
-                                  "not":  {
-                                    "val":  {
-                                      "isExecutePhase":  {
-                                        "threshold":  "E20"
+                                  "not": {
+                                    "val": {
+                                      "isExecutePhase": {
+                                        "threshold": "E20"
                                       }
                                     }
                                   }
                                 },
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "autoTimeToNext":  {
-                                        "autoType":  "MainHand"
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "autoTimeToNext": {
+                                        "autoType": "MainHand"
                                       }
                                     },
-                                    "rhs":  {
-                                      "math":  {
-                                        "op":  "OpSub",
-                                        "lhs":  {
-                                          "autoSwingTime":  {
-                                            "autoType":  "MainHand"
+                                    "rhs": {
+                                      "math": {
+                                        "op": "OpSub",
+                                        "lhs": {
+                                          "autoSwingTime": {
+                                            "autoType": "MainHand"
                                           }
                                         },
-                                        "rhs":  {
-                                          "const":  {
-                                            "val":  "0.5s"
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.5s"
                                           }
                                         }
                                       }
@@ -671,132 +670,132 @@
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  11605,
-                        "rank":  5
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11605,
+                        "rank": 5
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpGe",
-                              "lhs":  {
-                                "currentRage":  {}
+                            "cmp": {
+                              "op": "OpGe",
+                              "lhs": {
+                                "currentRage": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "25"
+                              "rhs": {
+                                "const": {
+                                  "val": "25"
                                 }
                               }
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1680
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1680
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  20662,
-                        "rank":  5
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20662,
+                        "rank": 5
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpLt",
-                              "lhs":  {
-                                "currentRage":  {}
+                            "cmp": {
+                              "op": "OpLt",
+                              "lhs": {
+                                "currentRage": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "20"
+                              "rhs": {
+                                "const": {
+                                  "val": "20"
                                 }
                               }
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  1329555
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1329555
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "cmp":  {
-                              "op":  "OpGe",
-                              "lhs":  {
-                                "currentRage":  {}
+                            "cmp": {
+                              "op": "OpGe",
+                              "lhs": {
+                                "currentRage": {}
                               },
-                              "rhs":  {
-                                "const":  {
-                                  "val":  "90"
+                              "rhs": {
+                                "const": {
+                                  "val": "90"
                                 }
                               }
                             }
                           },
                           {
-                            "not":  {
-                              "val":  {
-                                "isExecutePhase":  {
-                                  "threshold":  "E20"
+                            "not": {
+                              "val": {
+                                "isExecutePhase": {
+                                  "threshold": "E20"
                                 }
                               }
                             }
@@ -804,42 +803,42 @@
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  11567,
-                        "tag":  1,
-                        "rank":  8
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11567,
+                        "tag": 1,
+                        "rank": 8
                       }
                     }
                   }
                 },
                 {
-                  "notes":  "For the procs.",
-                  "action":  {
-                    "condition":  {
-                      "and":  {
-                        "vals":  [
+                  "notes": "For the procs.",
+                  "action": {
+                    "condition": {
+                      "and": {
+                        "vals": [
                           {
-                            "and":  {
-                              "vals":  [
+                            "and": {
+                              "vals": [
                                 {
-                                  "cmp":  {
-                                    "op":  "OpGe",
-                                    "lhs":  {
-                                      "currentRage":  {}
+                                  "cmp": {
+                                    "op": "OpGe",
+                                    "lhs": {
+                                      "currentRage": {}
                                     },
-                                    "rhs":  {
-                                      "const":  {
-                                        "val":  "10"
+                                    "rhs": {
+                                      "const": {
+                                        "val": "10"
                                       }
                                     }
                                   }
                                 },
                                 {
-                                  "not":  {
-                                    "val":  {
-                                      "isExecutePhase":  {
-                                        "threshold":  "E20"
+                                  "not": {
+                                    "val": {
+                                      "isExecutePhase": {
+                                        "threshold": "E20"
                                       }
                                     }
                                   }
@@ -848,108 +847,108 @@
                             }
                           },
                           {
-                            "sequenceIsComplete":  {
-                              "sequenceName":  "sunder"
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
                             }
                           }
                         ]
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  7373,
-                        "rank":  3
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 7373,
+                        "rank": 3
                       }
                     }
                   }
                 },
                 {
-                  "action":  {
-                    "condition":  {
-                      "not":  {
-                        "val":  {
-                          "auraIsActive":  {
-                            "auraId":  {
-                              "spellId":  2458
+                  "action": {
+                    "condition": {
+                      "not": {
+                        "val": {
+                          "auraIsActive": {
+                            "auraId": {
+                              "spellId": 2458
                             }
                           }
                         }
                       }
                     },
-                    "castSpell":  {
-                      "spellId":  {
-                        "spellId":  2458
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2458
                       }
                     }
                   }
                 }
               ]
             },
-            "reactionTimeMs":  200,
-            "channelClipDelayMs":  50,
-            "distanceFromTarget":  5,
-            "warrior":  {
-              "options":  {
-                "queueDelay":  250,
-                "shout":  "WarriorShoutBattle",
-                "stance":  "WarriorStanceBerserker"
+            "reactionTimeMs": 200,
+            "channelClipDelayMs": 50,
+            "distanceFromTarget": 5,
+            "warrior": {
+              "options": {
+                "queueDelay": 250,
+                "shout": "WarriorShoutBattle",
+                "stance": "WarriorStanceBerserker"
               }
             }
           }
         ],
-        "buffs":  {}
+        "buffs": {}
       }
     ],
-    "buffs":  {
-      "giftOfTheWild":  "TristateEffectImproved",
-      "powerWordFortitude":  "TristateEffectImproved",
-      "bloodPact":  "TristateEffectImproved",
-      "strengthOfEarthTotem":  "TristateEffectRegular",
-      "graceOfAirTotem":  "TristateEffectRegular",
-      "arcaneBrilliance":  true,
-      "divineSpirit":  true,
-      "battleShout":  "TristateEffectImproved",
-      "trueshotAura":  true,
-      "leaderOfThePack":  true,
-      "moonkinAura":  true,
-      "shadowProtection":  true,
-      "frostResistanceAura":  true,
-      "fireResistanceAura":  true,
-      "thorns":  "TristateEffectImproved",
-      "devotionAura":  "TristateEffectImproved",
-      "retributionAura":  "TristateEffectImproved",
-      "totemWeaponBuff":  "TotemWeaponBuffWindfury"
+    "buffs": {
+      "giftOfTheWild": "TristateEffectImproved",
+      "powerWordFortitude": "TristateEffectImproved",
+      "bloodPact": "TristateEffectImproved",
+      "strengthOfEarthTotem": "TristateEffectRegular",
+      "graceOfAirTotem": "TristateEffectRegular",
+      "arcaneBrilliance": true,
+      "divineSpirit": true,
+      "battleShout": "TristateEffectImproved",
+      "trueshotAura": true,
+      "leaderOfThePack": true,
+      "moonkinAura": true,
+      "shadowProtection": true,
+      "frostResistanceAura": true,
+      "fireResistanceAura": true,
+      "thorns": "TristateEffectImproved",
+      "devotionAura": "TristateEffectImproved",
+      "retributionAura": "TristateEffectImproved",
+      "totemWeaponBuff": "TotemWeaponBuffWindfury"
     },
-    "debuffs":  {
-      "judgementOfWisdom":  true,
-      "judgementOfLight":  true,
-      "judgementOfTheCrusader":  "TristateEffectImproved",
-      "faerieFire":  true,
-      "curseOfElements":  true,
-      "sunderRamp":  {
-        "tank":  true
+    "debuffs": {
+      "judgementOfWisdom": true,
+      "judgementOfLight": true,
+      "judgementOfTheCrusader": "TristateEffectImproved",
+      "faerieFire": true,
+      "curseOfElements": true,
+      "sunderRamp": {
+        "tank": true
       },
-      "curseOfWeakness":  "TristateEffectImproved",
-      "curseOfRecklessness":  true,
-      "demoralizingRoar":  "TristateEffectImproved",
-      "demoralizingShout":  "TristateEffectImproved",
-      "thunderClap":  "TristateEffectImproved",
-      "insectSwarm":  true,
-      "scorpidSting":  true
+      "curseOfWeakness": "TristateEffectImproved",
+      "curseOfRecklessness": true,
+      "demoralizingRoar": "TristateEffectImproved",
+      "demoralizingShout": "TristateEffectImproved",
+      "thunderClap": "TristateEffectImproved",
+      "insectSwarm": true,
+      "scorpidSting": true
     }
   },
-  "encounter":  {
-    "duration":  180,
-    "durationVariation":  20,
-    "executeProportion20":  0.2,
-    "executeProportion25":  0.25,
-    "executeProportion35":  0.35,
-    "targets":  [
+  "encounter": {
+    "duration": 180,
+    "durationVariation": 20,
+    "executeProportion20": 0.2,
+    "executeProportion25": 0.25,
+    "executeProportion35": 0.35,
+    "targets": [
       {
-        "id":  213336,
-        "name":  "Level 60",
-        "level":  63,
-        "stats":  [
+        "id": 213336,
+        "name": "Level 60",
+        "level": 63,
+        "stats": [
           0,
           0,
           0,
@@ -995,18 +994,18 @@
           0,
           0
         ],
-        "minBaseDamage":  3000,
-        "damageSpread":  0.3333,
-        "swingSpeed":  2,
-        "parryHaste":  true
+        "minBaseDamage": 3000,
+        "damageSpread": 0.3333,
+        "swingSpeed": 2,
+        "parryHaste": true
       }
     ],
-    "raidDamageHitsPerMinute":  2,
-    "raidDamagePerHit":  1500,
-    "naturalFlaskZone":  true
+    "raidDamageHitsPerMinute": 2,
+    "raidDamagePerHit": 1500,
+    "naturalFlaskZone": true
   },
-  "simOptions":  {
-    "iterations":  1000,
-    "randomSeed":  "1"
+  "simOptions": {
+    "iterations": 1000,
+    "randomSeed": "1"
   }
 }

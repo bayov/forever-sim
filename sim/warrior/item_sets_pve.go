@@ -828,35 +828,39 @@ var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 	},
 }
 
-// ItemSetWarriorTankSyntheticPhase1 is the synthetic Phase 1 Protection set
-// (tools/database/forever_synthetic_items_warrior_tank.go), with the bonuses of Battleplate of Glory,
-// Forever's Tier 1 Protection set (set 2103, items 280905 to 280910, client 70753; the 3 and 5 piece as
-// client 71309 redesigned them, finding mechanics-20261205-3). Two pieces carry it, so only the 2-piece
-// is live (standards 6); the rest are for the record.
-var ItemSetWarriorTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
-	Name: "Protection Warrior Synthetic (Phase 1)",
-	Bonuses: map[int32]core.ApplyEffect{
-		// Increased Defense +7 (1300970).
-		2: func(agent core.Agent) {
-			agent.GetCharacter().AddStat(stats.Defense, 7)
-		},
-		// Reduces the cooldown of your Challenging Shout ability by 300 sec (1301071, client 71309; until
-		// 71139 Intervene -10 sec): not simmed, the sim has no Challenging Shout.
-		3: func(agent core.Agent) {},
-		// Reduces the chance for your melee attacks to be Dodged or Parried by 1.2% (1301096): not
-		// simmed (the core has no parry reduction; the presets wear two pieces).
-		4: func(agent core.Agent) {},
-		// Reduces the cooldown of your Last Stand ability by 60 sec (1301722, client 71309; until 71139
-		// Shield Wall -30 sec).
-		5: func(agent core.Agent) {
-			warrior := agent.(WarriorAgent).GetWarrior()
-			warrior.OnSpellRegistered(func(spell *core.Spell) {
-				if spell.ActionID.SpellID == 12975 {
-					spell.CD.Duration -= time.Second * 60
-				}
-			})
-		},
+// battleplateOfGloryBonuses are the set bonuses of Battleplate of Glory, Forever's Tier 1 Protection
+// set (set 2103, Handguards, Sabatons, Legguards, Chestguard, Pauldrons and Greathelm of Glory, items
+// 280905 to 280910, client 70753; the 3 and 5 piece as client 71309 redesigned them, finding
+// mechanics-20261205-3). Push 114864 gave the set no second 4-piece (core.ForeverTier1AttackPower).
+var battleplateOfGloryBonuses = map[int32]core.ApplyEffect{
+	// Increased Defense +7 (1300970).
+	2: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Defense, 7)
 	},
+	// Reduces the cooldown of your Challenging Shout ability by 300 sec (1301071, client 71309; until
+	// 71139 Intervene -10 sec): not simmed, the sim has no Challenging Shout.
+	3: func(agent core.Agent) {},
+	// Reduces the chance for your melee attacks to be Dodged or Parried by 1.2% (1301096): not
+	// simmed (the core has no parry reduction).
+	4: func(agent core.Agent) {},
+	// Reduces the cooldown of your Last Stand ability by 60 sec (1301722, client 71309; until 71139
+	// Shield Wall -30 sec).
+	5: func(agent core.Agent) {
+		warrior := agent.(WarriorAgent).GetWarrior()
+		warrior.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 12975 {
+				spell.CD.Duration -= time.Second * 60
+			}
+		})
+	},
+}
+
+// ItemSetWarriorTankSyntheticPhase1 is the synthetic Phase 1 Protection set
+// (tools/database/forever_synthetic_items_warrior_tank.go), with the bonuses of Battleplate of Glory.
+// Two pieces carry it, so only the 2-piece is live (standards 6).
+var ItemSetWarriorTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
+	Name:    "Protection Warrior Synthetic (Phase 1)",
+	Bonuses: battleplateOfGloryBonuses,
 })
 
 // ItemSetWarriorSyntheticPhase1 is the set of the synthetic Phase 1 warrior items
@@ -874,4 +878,12 @@ var ItemSetBattlegearOfGlory = core.NewItemSet(core.ItemSet{
 	ID:      2102,
 	Name:    "Battlegear of Glory",
 	Bonuses: core.RulesetSetBonuses(nil, battlegearOfGloryBonuses),
+})
+
+// Battleplate of Glory, registered by the client's set ID like Battlegear of Glory, so the real
+// pieces count (until 2026-12-10 only the synthetic set had the bonuses).
+var ItemSetBattleplateOfGlory = core.NewItemSet(core.ItemSet{
+	ID:      2103,
+	Name:    "Battleplate of Glory",
+	Bonuses: core.RulesetSetBonuses(nil, battleplateOfGloryBonuses),
 })

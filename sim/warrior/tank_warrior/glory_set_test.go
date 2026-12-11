@@ -1,6 +1,10 @@
 package tankwarrior
 
 import (
+	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/core/stats"
+	"slices"
 	"testing"
 	"time"
 
@@ -24,5 +28,40 @@ func TestForeverBattleplateOfGloryFive(t *testing.T) {
 	}
 	if wall.CD.Duration != wallBase {
 		t.Errorf("Shield Wall's cooldown moved to %v with 5 pieces, want %v", wall.CD.Duration, wallBase)
+	}
+}
+
+// TestForeverBattleplateOfGloryRegistered: the real Tier 1 Protection pieces (set 2103) carry the set,
+// so two of them give the 2 piece's Defense 7 (until 2026-12-10 only the synthetic set had it).
+func TestForeverBattleplateOfGloryRegistered(t *testing.T) {
+	defense := func(pieces ...int32) float64 {
+		items := make([]*proto.ItemSpec, 17)
+		for i := range items {
+			items[i] = &proto.ItemSpec{}
+		}
+		slots := []proto.ItemSlot{proto.ItemSlot_ItemSlotHands, proto.ItemSlot_ItemSlotFeet}
+		for i, id := range pieces {
+			items[slots[i]] = &proto.ItemSpec{Id: id}
+		}
+		player := &proto.Player{
+			Race: proto.Race_RaceOrc, Class: proto.Class_ClassWarrior, Level: 60,
+			Equipment: &proto.EquipmentSpec{Items: items}, TalentsString: P1Talents,
+			Rotation: &proto.APLRotation{}, Spec: defensiveOptions,
+		}
+		sim := core.NewSim(&proto.RaidSimRequest{
+			Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+			Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+		}, simsignals.CreateSignals())
+		char := sim.Raid.Parties[0].Players[0].GetCharacter()
+		if len(pieces) == 2 && !slices.Contains(char.GetActiveSetBonusNames(), "Battleplate of Glory (2pc)") {
+			t.Fatalf("Handguards and Sabatons of Glory don't carry Battleplate of Glory: %v", char.GetActiveSetBonusNames())
+		}
+		return char.GetStat(stats.Defense)
+	}
+	// Handguards (280905) and Sabatons (280906) have 9 Defense each.
+	one, two := defense(280905), defense(280905, 280906)
+	if got := two - one; got != 9+7 {
+		t.Errorf("the second piece adds %v Defense, want 16 (9 on the item, 7 from the 2 piece)", got)
 	}
 }

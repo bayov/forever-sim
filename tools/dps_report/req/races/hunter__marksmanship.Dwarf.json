@@ -1,20 +1,20 @@
 {
- "gearSet": "level60_phase0_hunter_mm_alliance",
+ "gearSet": "level60_phase1_hunter_mm_alliance",
  "equipment": {
   "items": [
    {
     "id": 252605,
-    "enchant": 1508
+    "enchant": 2543
    },
    {
-    "id": 15411,
+    "id": 278271,
     "enchant": 1249059
    },
    {
-    "id": 271956
+    "id": 280897
    },
    {
-    "id": 13340,
+    "id": 278259,
     "enchant": 1219587
    },
    {
@@ -22,29 +22,29 @@
     "enchant": 1891
    },
    {
-    "id": 19587,
+    "id": 278499,
     "enchant": 1248599
    },
    {
-    "id": 271948,
+    "id": 278205,
     "enchant": 931
    },
    {
-    "id": 22232
+    "id": 278308
    },
    {
     "id": 22748,
     "enchant": 1508
    },
    {
-    "id": 13967,
+    "id": 278444,
     "enchant": 1887
    },
    {
-    "id": 19325
+    "id": 278426
    },
    {
-    "id": 272408
+    "id": 19325
    },
    {
     "id": 13965
@@ -53,33 +53,31 @@
     "id": 10455
    },
    {
-    "id": 279910,
+    "id": 278669,
     "enchant": 2646
    },
    {},
    {
-    "id": 13023,
+    "id": 278666,
     "enchant": 664
    }
   ]
  },
  "bonusStats": {
-  "MeleeHit": -0.6,
-  "MeleeCrit": 0.079,
-  "Agility": 3.588,
-  "Intellect": 0.554,
-  "AttackPower": 0.792,
-  "RangedAttackPower": 0.792,
-  "Strength": 0.29,
-  "MP5": 0.026
+  "MeleeHit": -0.9,
+  "MeleeCrit": 0.137,
+  "Agility": 4.679,
+  "Intellect": 1.776,
+  "AttackPower": 1.264,
+  "RangedAttackPower": 1.264
  },
- "note": "Alliance: wears level60_phase0_hunter_mm_alliance, the set without the Horde rewards; 0.6% hit over the cap re-spent as 3.6 Agility, 0.08% crit, 0.8 attack power and 0.6 Intellect",
+ "note": "Alliance: wears level60_phase1_hunter_mm_alliance, the set without the Horde rewards; 0.9% hit over the cap re-spent as 4.7 Agility, 0.14% crit, 1.8 Intellect and 1.3 attack power",
  "gain": {
-  "dps": 4.07,
-  "se": 0.02,
+  "dps": 5.97,
+  "se": 0.06,
   "iterations": 20000,
   "seed": 1,
   "duration": 180
  },
- "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_hunter_mm. It wears level60_phase0_hunter_mm_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 8.6% against the 8% yellow cap, the set's own hit 7.6%: 0.6% (6 budget points) re-spent over the set's shares at the 1b prices (Agility 59.8%, CritRating 18.5%, Intellect 9.2%, AttackPowerBoth 6.6%, Strength 4.8%, MP5 1.1%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1033.3 with the set, 1037.3 with the swap; gain.se is the paired error (the same seeded fights), 0.32 unpaired."
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_hunter_mm. It wears level60_phase1_hunter_mm_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 8.9% against the 8% yellow cap, the set's own hit 7.9%: 0.9% (9 budget points) re-spent over the set's shares at the 1b prices (Agility 52.0%, CritRating 21.3%, Intellect 19.7%, AttackPowerBoth 7.0%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1068.5 with the set, 1074.5 with the swap; gain.se is the paired error (the same seeded fights), 0.35 unpaired."
 }
