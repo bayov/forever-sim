@@ -429,6 +429,11 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 			if s := (poolSource{"raid", entry.Raid}); !slices.Contains(row.Sources, s) {
 				row.Sources = append(row.Sources, s)
 			}
+			// AtlasLoot's raid with no boss says less than the hand check's raid and boss.
+			raid, _, _ := strings.Cut(entry.Raid, ", ")
+			row.Sources = slices.DeleteFunc(row.Sources, func(s poolSource) bool {
+				return s.Kind == "raid" && s.Where == raid && raid != entry.Raid
+			})
 		}
 		if loot, ok := raidLoot[item.Id]; ok {
 			if line := placeRaidLoot(&row, loot); line != "" {

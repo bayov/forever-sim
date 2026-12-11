@@ -1,7 +1,9 @@
 package main
 
 import (
+	"os"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/wowsims/classic/sim/core/proto"
@@ -95,11 +97,11 @@ func TestPlaceRaidLoot(t *testing.T) {
 			row:     poolRow{ID: 2, Sources: []poolSource{{"raid", "Hyjal Summit"}}},
 			loot:    raidLootRow{ID: 2, Raid: "Hyjal Summit", Boss: "Bandalar"},
 			sources: []poolSource{{"raid", "Hyjal Summit, Bandalar"}}},
-		{name: "hand check's name for the boss",
+		{name: "raid with no boss, from the item DB",
 			row:     poolRow{ID: 3, Note: "Hyjal Summit raid drop, boss not known yet (item DB source)", Sources: []poolSource{{"raid", "Hyjal Summit"}}},
 			loot:    raidLootRow{ID: 3, Raid: "Hyjal Summit", Boss: "Elder Minderel"},
-			sources: []poolSource{{"raid", "Hyjal Summit, The Restoration of Ala'ro"}},
-			note:    "Hyjal Summit, The Restoration of Ala'ro (wowtbc.gg's Elder Minderel)"},
+			sources: []poolSource{{"raid", "Hyjal Summit, Elder Minderel"}},
+			note:    "Hyjal Summit, Elder Minderel (wowtbc.gg)"},
 		{name: "same boss already, other facts kept",
 			row:     poolRow{ID: 4, Note: "Hyjal Summit, Bandalar (AllTheThings)", Sources: []poolSource{{"world boss", "Azuregos"}, {"raid", "Hyjal Summit, Bandalar"}}},
 			loot:    raidLootRow{ID: 4, Raid: "Hyjal Summit", Boss: "Bandalar"},
@@ -131,6 +133,19 @@ func TestPlaceRaidLoot(t *testing.T) {
 		}
 		if row.Note != c.note {
 			t.Errorf("%s: note %q, want %q", c.name, row.Note, c.note)
+		}
+	}
+}
+
+// The hand check writes each raid boss by the game's name, never by the name another site uses.
+func TestHandCheckBossNames(t *testing.T) {
+	data, err := os.ReadFile("phase0_content.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for other, game := range otherBossNames {
+		if strings.Contains(string(data), other) {
+			t.Errorf("phase0_content.json says %q: write the game's name, %q", other, game)
 		}
 	}
 }

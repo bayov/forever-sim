@@ -25,14 +25,15 @@ type raidLootRow struct {
 	Boss string `json:"boss"`
 }
 
-// raidBossNames are wowtbc.gg's names (the game's Dungeon Journal's) for the bosses the hand
-// check calls by AllTheThings' encounter name. Each pair drops the same loot, so they are the
-// same boss, and we write the hand check's name so a list names each boss one way. The note
-// says wowtbc.gg's name too, since that is the one the game shows.
-var raidBossNames = map[string]string{
-	"Anara Chillwind":     "Priestess of the Eclipse",
-	"Sylvestris Dusksong": "Sylvestris and Stormwraith",
-	"Elder Minderel":      "The Restoration of Ala'ro",
+// otherBossNames are the names other sites give some raid bosses, with the game's name for each
+// (the Dungeon Journal's, which wowtbc.gg uses too). AllTheThings names Sylvestris Dusksong's
+// encounter "Sylvestris and Stormwraith", for one. The pool writes only the game's names (user
+// ruling 2026-12-11), so the hand check must use them too, and TestHandCheckBossNames fails when
+// one of these names comes back into phase0_content.json.
+var otherBossNames = map[string]string{
+	"Priestess of the Eclipse":   "Anara Chillwind",
+	"Sylvestris and Stormwraith": "Sylvestris Dusksong",
+	"The Restoration of Ala'ro":  "Elder Minderel",
 }
 
 // bossNotKnown is the part of a hand check note that says we don't know the item's boss. The
@@ -64,11 +65,7 @@ func readRaidLoot(path string) (map[int32]raidLootRow, error) {
 // of AtlasLoot's raid with no boss, and the source in place of the "boss not known yet" part of
 // the note and the phase's why. When our sources disagree, it changes nothing and returns a line that says how.
 func placeRaidLoot(row *poolRow, loot raidLootRow) string {
-	boss, cite := loot.Boss, "(wowtbc.gg)"
-	if ours, ok := raidBossNames[boss]; ok {
-		boss, cite = ours, "(wowtbc.gg's "+loot.Boss+")"
-	}
-	where := loot.Raid + ", " + boss
+	where := loot.Raid + ", " + loot.Boss
 	placed := false
 	var others []string
 	sources := []poolSource{}
@@ -96,7 +93,7 @@ func placeRaidLoot(row *poolRow, loot raidLootRow) string {
 	parts := strings.Split(row.Note, " · ")
 	for i, part := range parts {
 		if strings.Contains(part, bossNotKnown) {
-			parts[i] = where + " " + cite
+			parts[i] = where + " (wowtbc.gg)"
 		}
 	}
 	// The phase's why quotes the hand check's note when the note set the phase.
