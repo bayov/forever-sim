@@ -834,9 +834,15 @@ func GetPhaseData(item *proto.UIItem) int32 {
 			}
 
 			// Nef Head
-			// Darkmoon Decks and Necks
-			if slices.Contains([]int32{7782, 7784, 7927, 7929, 7907, 7928, 7981, 7940}, questSource.Id) {
+			if slices.Contains([]int32{7782, 7784}, questSource.Id) {
 				return 3
+			}
+
+			// The Darkmoon decks and necks are Classic phase 3, but in Forever they were open
+			// from Phase 0 (user ruling, 2026-12-11), so they keep the base phase. These are the
+			// Beast, Portals, Elementals and Warlords decks and the 1200 ticket Orb and Amulet.
+			if slices.Contains([]int32{7907, 7927, 7929, 7928, 7940, 7981}, questSource.Id) {
+				return 1
 			}
 
 			// ZG Belt Quest
