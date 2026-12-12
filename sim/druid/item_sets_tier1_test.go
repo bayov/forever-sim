@@ -9,17 +9,17 @@ import (
 )
 
 // The four Grovekeeper sets are registered by their client set ID once the Phase 1 item database has
-// their pieces: six pieces each.
+// their pieces: six raid pieces and four crafted ones (shoulder, hands, legs, feet) each.
 func TestGrovekeeperSetsRegisteredByID(t *testing.T) {
 	for _, c := range []struct {
 		id     int32
 		set    *core.ItemSet
 		pieces int
 	}{
-		{2114, ItemSetGrovekeeperEclipse, 6},
-		{2115, ItemSetGrovekeeperFerocity, 6},
-		{2112, ItemSetGrovekeeperRestoration, 6},
-		{2113, ItemSetGrovekeeperRage, 6},
+		{2114, ItemSetGrovekeeperEclipse, 10},
+		{2115, ItemSetGrovekeeperFerocity, 10},
+		{2112, ItemSetGrovekeeperRestoration, 10},
+		{2113, ItemSetGrovekeeperRage, 10},
 	} {
 		if got := core.ItemSetByID(c.id); got != c.set {
 			t.Errorf("set %d resolves to %v, want %s", c.id, got, c.set.Name)
