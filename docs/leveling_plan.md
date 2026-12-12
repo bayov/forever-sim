@@ -434,6 +434,8 @@ short config file that stands for one. `tools/levelingplan/configs` has three un
 and rotations are only a place to start from. `undead_warrior_leveling_1_60.json` is our finished
 warrior plan, and the other `undead_warrior_leveling_*.json` are the builds we compared it with
 (docs/leveling_warrior.md, Leveling 1-60).
+`undead_priest_leveling_holy.json` is the Holy priest's plan and `undead_priest_leveling_solo.json`
+the solo build we compared it with (docs/leveling_priest.md).
 
     go run --tags=with_db ./tools/levelingplan -make tools/levelingplan/configs/undead_warrior_prot_shield.json -out request.json
 

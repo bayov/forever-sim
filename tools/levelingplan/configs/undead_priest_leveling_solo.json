@@ -1,0 +1,22 @@
+{
+	"player": {
+		"race": "RaceUndead",
+		"class": "ClassPriest",
+		"healingPriest": {
+			"options": {}
+		}
+	},
+	"leveling": {
+		"maxPackSize": 12,
+		"campMobs": -1,
+		"mobLevelOffset": -1,
+		"thrillOfAdventure": 1
+	},
+	"planFile": "../../../ui/healing_priest/apls/leveling_plan_solo.json",
+	"routeFile": "../../../ui/warrior/leveling_route.json",
+	"weights": {
+		"free": "../../../ui/healing_priest/leveling_weights.json"
+	},
+	"gearSeed": 1,
+	"seed": 1
+}

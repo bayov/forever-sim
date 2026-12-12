@@ -114,6 +114,7 @@ func (priest *Priest) registerPenanceRank(rank int, cdTimer *core.Timer) *core.S
 		SpellSchool: core.SpellSchoolHoly,
 		ProcMask:    core.ProcMaskSpellDamage,
 		Flags:       SpellFlagPriest | core.SpellFlagChanneled | core.SpellFlagAPL,
+		MaxRange:    PriestSpellRange,
 
 		RequiredLevel: PenanceLevel[rank],
 		Rank:          rank,

@@ -60,7 +60,9 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecHealingPriest, {
 		partyBuffs: PartyBuffs.create({}),
 		individualBuffs: Presets.DefaultIndividualBuffs,
 		debuffs: Presets.DefaultDebuffs,
+		levelingPlan: Presets.DefaultLevelingPlan,
 	},
+	levelingRoute: Presets.LevelingRouteUndeadPriest,
 	// IconInputs to include in the 'Player' section on the settings tab. Power Infusion and Inner Focus are
 	// cast by the rotation; Inner Fire isn't simulated.
 	playerIconInputs: [],
@@ -78,13 +80,21 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecHealingPriest, {
 	},
 
 	presets: {
-		builds: [Presets.PresetBuildHolyTankHealer, Presets.PresetBuildHolyRaidHealer, Presets.PresetBuildDisciplineTankHealer],
+		builds: [
+			Presets.PresetBuildHolyTankHealer,
+			Presets.PresetBuildHolyRaidHealer,
+			Presets.PresetBuildDisciplineTankHealer,
+			Presets.PresetBuildLevelingHoly,
+			Presets.PresetBuildLevelingSolo,
+		],
 		// Preset talents that the user can quickly select.
 		talents: Presets.TalentPresets,
 		// Preset rotations that the user can quickly select.
 		rotations: Presets.APLPresets,
 		// Preset gear configurations that the user can quickly select.
 		gear: Presets.GearPresets,
+		// The leveling gear plan's stat weights.
+		epWeights: Presets.EPLevelingGearPlan,
 	},
 
 	autoRotation: (player: Player<Spec.SpecHealingPriest>) => {

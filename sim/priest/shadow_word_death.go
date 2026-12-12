@@ -50,7 +50,8 @@ func (priest *Priest) getShadowWordDeathConfig(rank int, cdTimer *core.Timer) co
 		ProcMask:    core.ProcMaskSpellDamage,
 		// EV-0142: binary on the live realms (E_SCRIPT_EFFECT and E_DUMMY beside the damage), 0 of 145
 		// landed with a partial resist against 144.9 expected.
-		Flags: SpellFlagPriest | core.SpellFlagAPL | core.BinaryUnderForever(priest.Env),
+		Flags:    SpellFlagPriest | core.SpellFlagAPL | core.BinaryUnderForever(priest.Env),
+		MaxRange: PriestSpellRange,
 
 		RequiredLevel: ShadowWordDeathLevel[rank],
 		Rank:          rank,

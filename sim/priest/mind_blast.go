@@ -48,6 +48,7 @@ func (priest *Priest) getMindBlastBaseConfig(rank int, cdTimer *core.Timer) core
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskSpellDamage,
 		Flags:       SpellFlagPriest | core.SpellFlagAPL,
+		MaxRange:    PriestSpellRange,
 
 		RequiredLevel: level,
 		Rank:          rank,

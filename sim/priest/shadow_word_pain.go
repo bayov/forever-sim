@@ -47,6 +47,7 @@ func (priest *Priest) getShadowWordPainConfig(rank int) core.SpellConfig {
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskSpellDamage,
 		Flags:       SpellFlagPriest | core.SpellFlagAPL | core.SpellFlagPureDot,
+		MaxRange:    PriestSpellRange,
 
 		RequiredLevel: level,
 		Rank:          rank,

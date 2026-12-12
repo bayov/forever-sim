@@ -69,6 +69,7 @@ const (
 	shamanShieldWeights = "../../ui/enhancement_shaman/leveling_weights_shield.json"
 	shamanRoute         = "../../ui/enhancement_shaman/leveling_route.json"
 	warriorWeights      = "testdata/warrior_weights.json"
+	priestWeights       = "../../ui/healing_priest/leveling_weights.json"
 )
 
 // The Orc shaman's gear plan request, the way the UI makes it for its Leveling 1-60 and Leveling
@@ -143,6 +144,9 @@ func TestGearPlanMatchesTS(t *testing.T) {
 		} {
 			requests[fmt.Sprintf("warrior %s seed %d", name, seed)] = warriorGearRequest(t, seed, styles...)
 		}
+		// A priest wears cloth and takes a wand in the ranged slot.
+		requests[fmt.Sprintf("priest seed %d", seed)] = gearRequest(t, proto.Class_ClassPriest,
+			map[proto.LevelingWeaponStyle]string{free: priestWeights}, "../../ui/warrior/leveling_route.json", seed)
 	}
 	var names []string
 	var list []json.RawMessage

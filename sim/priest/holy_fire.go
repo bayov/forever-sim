@@ -54,6 +54,7 @@ func (priest *Priest) getHolyFireConfig(rank int) core.SpellConfig {
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskSpellDamage,
 		Flags:       SpellFlagPriest | core.SpellFlagAPL,
+		MaxRange:    PriestSpellRange,
 
 		RequiredLevel: level,
 		Rank:          rank,

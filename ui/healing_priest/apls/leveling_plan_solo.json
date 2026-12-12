@@ -1,0 +1,2543 @@
+{
+	"fromLevel": 1,
+	"toLevel": 60,
+	"firstTalentLevel": 5,
+	"rotationsNameTopRanks": true,
+	"builds": [
+		{
+			"level": 1,
+			"picks": [
+				{
+					"tree": 0,
+					"talent": 0
+				},
+				{
+					"tree": 0,
+					"talent": 0
+				},
+				{
+					"tree": 0,
+					"talent": 0
+				},
+				{
+					"tree": 0,
+					"talent": 0
+				},
+				{
+					"tree": 0,
+					"talent": 0
+				},
+				{
+					"tree": 0,
+					"talent": 1
+				},
+				{
+					"tree": 0,
+					"talent": 1
+				},
+				{
+					"tree": 0,
+					"talent": 2
+				},
+				{
+					"tree": 0,
+					"talent": 2
+				},
+				{
+					"tree": 0,
+					"talent": 2
+				},
+				{
+					"tree": 0,
+					"talent": 2
+				},
+				{
+					"tree": 0,
+					"talent": 2
+				},
+				{
+					"tree": 0,
+					"talent": 4
+				},
+				{
+					"tree": 0,
+					"talent": 10
+				},
+				{
+					"tree": 0,
+					"talent": 10
+				},
+				{
+					"tree": 0,
+					"talent": 10
+				},
+				{
+					"tree": 0,
+					"talent": 8
+				},
+				{
+					"tree": 0,
+					"talent": 9
+				},
+				{
+					"tree": 0,
+					"talent": 9
+				},
+				{
+					"tree": 0,
+					"talent": 9
+				},
+				{
+					"tree": 1,
+					"talent": 2
+				},
+				{
+					"tree": 1,
+					"talent": 2
+				},
+				{
+					"tree": 1,
+					"talent": 2
+				},
+				{
+					"tree": 1,
+					"talent": 2
+				},
+				{
+					"tree": 1,
+					"talent": 2
+				},
+				{
+					"tree": 0,
+					"talent": 14
+				},
+				{
+					"tree": 1,
+					"talent": 4
+				},
+				{
+					"tree": 1,
+					"talent": 4
+				},
+				{
+					"tree": 1,
+					"talent": 4
+				},
+				{
+					"tree": 1,
+					"talent": 4
+				},
+				{
+					"tree": 1,
+					"talent": 4
+				},
+				{
+					"tree": 1,
+					"talent": 0
+				},
+				{
+					"tree": 1,
+					"talent": 0
+				},
+				{
+					"tree": 1,
+					"talent": 0
+				},
+				{
+					"tree": 1,
+					"talent": 5
+				},
+				{
+					"tree": 1,
+					"talent": 6
+				},
+				{
+					"tree": 1,
+					"talent": 6
+				},
+				{
+					"tree": 1,
+					"talent": 6
+				},
+				{
+					"tree": 1,
+					"talent": 10
+				},
+				{
+					"tree": 1,
+					"talent": 10
+				},
+				{
+					"tree": 1,
+					"talent": 8
+				},
+				{
+					"tree": 1,
+					"talent": 14
+				},
+				{
+					"tree": 1,
+					"talent": 14
+				},
+				{
+					"tree": 1,
+					"talent": 14
+				},
+				{
+					"tree": 2,
+					"talent": 2
+				},
+				{
+					"tree": 2,
+					"talent": 2
+				},
+				{
+					"tree": 2,
+					"talent": 2
+				},
+				{
+					"tree": 2,
+					"talent": 2
+				},
+				{
+					"tree": 2,
+					"talent": 2
+				},
+				{
+					"tree": 2,
+					"talent": 4
+				},
+				{
+					"tree": 2,
+					"talent": 4
+				}
+			]
+		}
+	],
+	"rotations": [
+		{
+			"level": 1,
+			"name": "Solo 1"
+		},
+		{
+			"level": 20,
+			"name": "Solo 20"
+		}
+	],
+	"rotationLibrary": [
+		{
+			"name": "Solo 1",
+			"rotation": {
+				"type": "TypeAPL",
+				"priorityList": [
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10917
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Flash Heal between pulls when health is low and mana is not."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 6064
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Heal between pulls when health is low and mana is not."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 2053
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Lesser Heal between pulls when health is low and mana is not."
+					},
+					{
+						"action": {
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.6"
+																}
+															}
+														}
+													},
+													{
+														"cmp": {
+															"lhs": {
+																"currentManaPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.55"
+																}
+															}
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							},
+							"levelingRest": {
+								"eat": true,
+								"drink": true,
+								"healthUntil": {
+									"const": {
+										"val": "0.9"
+									}
+								},
+								"manaUntil": {
+									"const": {
+										"val": "0.9"
+									}
+								}
+							}
+						},
+						"notes": "Sit down to eat and drink when health or mana is low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10917
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.35"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"cmp": {
+																		"lhs": {
+																			"levelingMobsOnUs": {}
+																		},
+																		"op": "OpGe",
+																		"rhs": {
+																			"const": {
+																				"val": "2"
+																			}
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"lhs": {
+																			"currentHealthPercent": {}
+																		},
+																		"op": "OpLt",
+																		"rhs": {
+																			"const": {
+																				"val": "0.35"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Flash Heal in combat when health runs low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 6064
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.35"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"cmp": {
+																		"lhs": {
+																			"levelingMobsOnUs": {}
+																		},
+																		"op": "OpGe",
+																		"rhs": {
+																			"const": {
+																				"val": "2"
+																			}
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"lhs": {
+																			"currentHealthPercent": {}
+																		},
+																		"op": "OpLt",
+																		"rhs": {
+																			"const": {
+																				"val": "0.35"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Heal in combat when health runs low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 2053
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.35"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"cmp": {
+																		"lhs": {
+																			"levelingMobsOnUs": {}
+																		},
+																		"op": "OpGe",
+																		"rhs": {
+																			"const": {
+																				"val": "2"
+																			}
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"lhs": {
+																			"currentHealthPercent": {}
+																		},
+																		"op": "OpLt",
+																		"rhs": {
+																			"const": {
+																				"val": "0.35"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Lesser Heal in combat when health runs low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 25315
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.7"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 25315
+														}
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Renew in combat when health drops."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10901
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"levelingMobsOnUs": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Power Word: Shield once a mob is on us, so its hits don't push our casts back."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10934
+								},
+								"target": {
+									"type": "PullTarget"
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.45"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Pull the mob we found with Smite once it's in range."
+					},
+					{
+						"action": {
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.45"
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							"levelingWalkToPullTarget": {
+								"within": {
+									"const": {
+										"val": "30"
+									}
+								}
+							}
+						},
+						"notes": "Walk up to the mob we found, into Smite range or until it notices us."
+					},
+					{
+						"action": {
+							"condition": {
+								"cmp": {
+									"lhs": {
+										"math": {
+											"lhs": {
+												"levelingMobsOnUs": {}
+											},
+											"op": "OpAdd",
+											"rhs": {
+												"levelingMobsRunningIn": {}
+											}
+										}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "1"
+										}
+									}
+								}
+							},
+							"autocastOtherCooldowns": {}
+						},
+						"notes": "Racials and trinkets in combat."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10894
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"dotIsActive": {
+														"spellId": {
+															"spellId": 10894
+														}
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "CurrentTarget"
+														}
+													}
+												},
+												"op": "OpGt",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.2"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Shadow Word: Pain on the mob unless it's nearly dead."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 1316995
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Penance on cooldown (the talent, from 30)."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10947
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "CurrentTarget"
+														}
+													}
+												},
+												"op": "OpGt",
+												"rhs": {
+													"const": {
+														"val": "0.25"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Mind Blast with mana to spare."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10934
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "CurrentTarget"
+														}
+													}
+												},
+												"op": "OpGt",
+												"rhs": {
+													"const": {
+														"val": "0.25"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Smite with mana to spare."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 5019
+								}
+							},
+							"condition": {
+								"cmp": {
+									"lhs": {
+										"math": {
+											"lhs": {
+												"levelingMobsOnUs": {}
+											},
+											"op": "OpAdd",
+											"rhs": {
+												"levelingMobsRunningIn": {}
+											}
+										}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "1"
+										}
+									}
+								}
+							}
+						},
+						"notes": "Wand otherwise, which costs no mana."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10934
+								}
+							},
+							"condition": {
+								"cmp": {
+									"lhs": {
+										"math": {
+											"lhs": {
+												"levelingMobsOnUs": {}
+											},
+											"op": "OpAdd",
+											"rhs": {
+												"levelingMobsRunningIn": {}
+											}
+										}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "1"
+										}
+									}
+								}
+							}
+						},
+						"notes": "Smite when we have no wand yet."
+					}
+				]
+			}
+		},
+		{
+			"name": "Solo 20",
+			"rotation": {
+				"type": "TypeAPL",
+				"priorityList": [
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10917
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Flash Heal between pulls when health is low and mana is not."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 6064
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Heal between pulls when health is low and mana is not."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 2053
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Lesser Heal between pulls when health is low and mana is not."
+					},
+					{
+						"action": {
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.6"
+																}
+															}
+														}
+													},
+													{
+														"cmp": {
+															"lhs": {
+																"currentManaPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.55"
+																}
+															}
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							},
+							"levelingRest": {
+								"eat": true,
+								"drink": true,
+								"healthUntil": {
+									"const": {
+										"val": "0.9"
+									}
+								},
+								"manaUntil": {
+									"const": {
+										"val": "0.9"
+									}
+								}
+							}
+						},
+						"notes": "Sit down to eat and drink when health or mana is low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10917
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.35"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"cmp": {
+																		"lhs": {
+																			"levelingMobsOnUs": {}
+																		},
+																		"op": "OpGe",
+																		"rhs": {
+																			"const": {
+																				"val": "2"
+																			}
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"lhs": {
+																			"currentHealthPercent": {}
+																		},
+																		"op": "OpLt",
+																		"rhs": {
+																			"const": {
+																				"val": "0.35"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Flash Heal in combat when health runs low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 6064
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.35"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"cmp": {
+																		"lhs": {
+																			"levelingMobsOnUs": {}
+																		},
+																		"op": "OpGe",
+																		"rhs": {
+																			"const": {
+																				"val": "2"
+																			}
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"lhs": {
+																			"currentHealthPercent": {}
+																		},
+																		"op": "OpLt",
+																		"rhs": {
+																			"const": {
+																				"val": "0.35"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Heal in combat when health runs low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 2053
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"lhs": {
+																"currentHealthPercent": {}
+															},
+															"op": "OpLt",
+															"rhs": {
+																"const": {
+																	"val": "0.35"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"cmp": {
+																		"lhs": {
+																			"levelingMobsOnUs": {}
+																		},
+																		"op": "OpGe",
+																		"rhs": {
+																			"const": {
+																				"val": "2"
+																			}
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"lhs": {
+																			"currentHealthPercent": {}
+																		},
+																		"op": "OpLt",
+																		"rhs": {
+																			"const": {
+																				"val": "0.35"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Lesser Heal in combat when health runs low."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 25315
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpLt",
+												"rhs": {
+													"const": {
+														"val": "0.7"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 25315
+														}
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Renew in combat when health drops."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10901
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"levelingMobsOnUs": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Power Word: Shield once a mob is on us, so its hits don't push our casts back."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 15261
+								},
+								"target": {
+									"type": "PullTarget"
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.45"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Pull the mob we found with Holy Fire once it's in range."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10934
+								},
+								"target": {
+									"type": "PullTarget"
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.45"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Pull the mob we found with Smite once it's in range."
+					},
+					{
+						"action": {
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpEq",
+												"rhs": {
+													"const": {
+														"val": "0"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.6"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.45"
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							"levelingWalkToPullTarget": {
+								"within": {
+									"const": {
+										"val": "30"
+									}
+								}
+							}
+						},
+						"notes": "Walk up to the mob we found, into Smite range or until it notices us."
+					},
+					{
+						"action": {
+							"condition": {
+								"cmp": {
+									"lhs": {
+										"math": {
+											"lhs": {
+												"levelingMobsOnUs": {}
+											},
+											"op": "OpAdd",
+											"rhs": {
+												"levelingMobsRunningIn": {}
+											}
+										}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "1"
+										}
+									}
+								}
+							},
+							"autocastOtherCooldowns": {}
+						},
+						"notes": "Racials and trinkets in combat."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10894
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"dotIsActive": {
+														"spellId": {
+															"spellId": 10894
+														}
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "CurrentTarget"
+														}
+													}
+												},
+												"op": "OpGt",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.2"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Shadow Word: Pain on the mob unless it's nearly dead."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 1316995
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Penance on cooldown (the talent, from 30)."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10947
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "CurrentTarget"
+														}
+													}
+												},
+												"op": "OpGt",
+												"rhs": {
+													"const": {
+														"val": "0.25"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Mind Blast with mana to spare."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10934
+								}
+							},
+							"condition": {
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentManaPercent": {}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.3"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "CurrentTarget"
+														}
+													}
+												},
+												"op": "OpGt",
+												"rhs": {
+													"const": {
+														"val": "0.25"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"notes": "Smite with mana to spare."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 5019
+								}
+							},
+							"condition": {
+								"cmp": {
+									"lhs": {
+										"math": {
+											"lhs": {
+												"levelingMobsOnUs": {}
+											},
+											"op": "OpAdd",
+											"rhs": {
+												"levelingMobsRunningIn": {}
+											}
+										}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "1"
+										}
+									}
+								}
+							}
+						},
+						"notes": "Wand otherwise, which costs no mana."
+					},
+					{
+						"action": {
+							"castSpell": {
+								"spellId": {
+									"spellId": 10934
+								}
+							},
+							"condition": {
+								"cmp": {
+									"lhs": {
+										"math": {
+											"lhs": {
+												"levelingMobsOnUs": {}
+											},
+											"op": "OpAdd",
+											"rhs": {
+												"levelingMobsRunningIn": {}
+											}
+										}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "1"
+										}
+									}
+								}
+							}
+						},
+						"notes": "Smite when we have no wand yet."
+					}
+				]
+			}
+		}
+	]
+}

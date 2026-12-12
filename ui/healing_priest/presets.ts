@@ -3,28 +3,39 @@ import {
 	Conjured,
 	Consumes,
 	Debuffs,
+	Encounter,
 	Flask,
 	Food,
+	HealingModel,
 	HealingPowerBuff,
 	IndividualBuffs,
 	IntellectElixir,
+	LevelingOptions,
 	ManaRegenElixir,
+	MobType,
 	Potions,
 	Profession,
+	PseudoStat,
 	Race,
 	RaidBuffs,
 	SpiritElixir,
+	Stat,
 	SunderRamp,
 	TristateEffect,
 	WeaponImbue,
 	ZanzaBuff,
 } from '../core/proto/common.js';
 import { HealingPriest_Options as HealingPriestOptions } from '../core/proto/priest.js';
-import { SavedTalents } from '../core/proto/ui.js';
+import { LevelingPlanSettings, LevelingRoute, SavedTalents } from '../core/proto/ui.js';
+import { Stats } from '../core/proto_utils/stats.js';
 import DisciplineTankHealerAPLJson from './apls/discipline_tank_healer.apl.json';
 import HolyRaidHealerAPLJson from './apls/holy_raid_healer.apl.json';
 import HolyTankHealerAPLJson from './apls/holy_tank_healer.apl.json';
+import LevelingPlanHolyJSON from './apls/leveling_plan_holy.json';
+import LevelingPlanSoloJSON from './apls/leveling_plan_solo.json';
 import Level60Phase1SyntheticGearJSON from './gear_sets/level60_phase1_synthetic.gear.json';
+import LevelingWeightsJSON from './leveling_weights.json';
+import LevelingRouteJSON from '../warrior/leveling_route.json';
 
 // The Holy and Discipline priest of the healing sim (docs/healing_priest.md). Its numbers come from
 // tools/healbench, which scores a healer by the damage it carries in a role, as for the Restoration shaman.
@@ -231,3 +242,114 @@ export const PresetBuildDisciplineTankHealer = PresetUtils.makePresetBuild('Disc
 	rotation: APLDisciplineTankHealer,
 	encounter: DefaultConsumables,
 });
+
+///////////////////////////////////////////////////////////////////////////
+//                                 Leveling
+///////////////////////////////////////////////////////////////////////////
+
+// The Holy priest's leveling plans live here, since we level and stay Holy (docs/leveling_priest.md).
+
+// Stat weights for the leveling gear plan. Set by hand, not measured yet: spell power first, then
+// Spirit, Intellect and healing, and the wand's DPS (docs/leveling_priest.md, What's next).
+type LevelingWeightsFile = { levels: Array<{ level: number; weights: Record<string, number | undefined> }> };
+
+const levelingGearWeights = (file: LevelingWeightsFile) =>
+	file.levels.map(({ level, weights }) => {
+		const w = (name: string) => weights[name] ?? 0;
+		return PresetUtils.makePresetEpWeights(
+			`Level ${level} Leveling Gear`,
+			Stats.fromMap(
+				{
+					[Stat.StatStamina]: w('Stamina'),
+					[Stat.StatIntellect]: w('Intellect'),
+					[Stat.StatSpirit]: w('Spirit'),
+					[Stat.StatSpellPower]: w('SpellPower'),
+					[Stat.StatSpellDamage]: w('SpellPower'),
+					[Stat.StatHolyPower]: w('HolyPower'),
+					[Stat.StatHealingPower]: w('HealingPower'),
+					[Stat.StatSpellHit]: w('SpellHit'),
+					[Stat.StatSpellCrit]: w('SpellCrit'),
+					[Stat.StatMP5]: w('MP5'),
+				},
+				{
+					[PseudoStat.PseudoStatRangedDps]: w('RangedDps'),
+				},
+			),
+			{
+				tooltip: `Stat weights for a level ${level} Holy priest leveling. Set by hand, not measured. The Leveling Gear tab judges items by them.`,
+				group: 'Leveling Gear Plan',
+			},
+		);
+	});
+
+export const EPLevelingGearPlan = levelingGearWeights(LevelingWeightsJSON);
+
+// The leveling plan of the Leveling mode, 1 to 60, with Talented's first talent at 5. The healing
+// route: Holy's healing talents first (Holy Binding at 20 with Flash Heal), Meditation by 39, Prayer of
+// Mending at 50, and the Holy tank healer build above (18/33/0) at 55. We heal a warrior in a duo and in
+// dungeons, so the talents follow healing, not solo speed (docs/leveling_priest.md). Its rotations
+// ("Solo 1" and "Solo 20") are the solo kill rotations, for the times we play alone.
+// tools/levelingplan/configs/undead_priest_leveling_holy.json makes the same plan for the command line.
+export const DefaultLevelingPlan = LevelingPlanSettings.fromJson(LevelingPlanHolyJSON as any);
+
+// We're Undead, so we take the Undead warrior's RestedXP route (tools/leveling_route) for its quest
+// rewards and dungeons. It has a few warrior class quests a priest wouldn't do.
+export const LevelingRouteUndeadPriest = LevelingRoute.fromJson(LevelingRouteJSON);
+
+// The Leveling mode with the options the plans were measured with: mobs a level below ours, packs of
+// up to 12, a camp of mobs with their own places, and 1 point of Thrill of Adventure. The fight's
+// duration and target only count when we go back to the DPS mode.
+export const EncounterLevelingPlan = PresetUtils.makePresetEncounter(
+	'Leveling',
+	Encounter.create({
+		duration: 180,
+		durationVariation: 5,
+		executeProportion20: 0.2,
+		executeProportion25: 0.25,
+		executeProportion35: 0.35,
+		targets: [
+			{
+				id: 31146,
+				name: 'Target Dummy',
+				level: 60,
+				mobType: MobType.MobTypeMechanical,
+				stats: new Stats().withStat(Stat.StatArmor, 3731).withStat(Stat.StatHealth, 100000).asArray(),
+				minBaseDamage: 0,
+				swingSpeed: 2,
+				tankIndex: 0,
+			},
+		],
+		leveling: LevelingOptions.create({
+			plan: true,
+			mobLevelOffset: -1,
+			maxPackSize: 12,
+			campMobs: -1,
+			thrillOfAdventure: 1,
+		}),
+	}),
+	{ group: 'Leveling', healingModel: HealingModel.create({}) },
+);
+
+const makeLevelingBuild = (name: string, tooltip: string, levelingPlan: LevelingPlanSettings) =>
+	PresetUtils.makePresetBuild(name, {
+		group: 'Leveling',
+		tooltip,
+		encounter: EncounterLevelingPlan,
+		race: Race.RaceUndead,
+		options: DefaultOptions,
+		levelingPlan,
+	});
+
+// The hours are solo grinding, 1 to 60, 8 gear seeds and 400 sessions a level (docs/leveling_priest.md).
+// They compare builds, not real time, and say nothing of how well each heals.
+export const PresetBuildLevelingHoly = makeLevelingBuild(
+	'Leveling: Holy healer',
+	'Our 1 to 60 plan: healing talents first, ending in the Holy tank healer build (18/33/0). Solo sim: 201.2h, 18 deaths.',
+	DefaultLevelingPlan,
+);
+// wowforever.info's leveling build (21/23/7), for comparison: faster alone, weaker as a healer.
+export const PresetBuildLevelingSolo = makeLevelingBuild(
+	'Leveling: Solo 21/23/7',
+	"wowforever.info's leveling build, Discipline first with Penance at 30. Solo sim: 187.4h, 22 deaths.",
+	LevelingPlanSettings.fromJson(LevelingPlanSoloJSON as any),
+);

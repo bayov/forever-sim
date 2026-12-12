@@ -50,6 +50,17 @@ var classGears = map[proto.Class]classGear{
 		canDualWield:   true,
 		dualWieldLevel: 13,
 	},
+	// Cloth, a staff or a dagger or mace with an off-hand item, and a wand, as
+	// classToEligibleWeaponTypes in proto_utils/utils.ts has them.
+	proto.Class_ClassPriest: {
+		armor: proto.ArmorType_ArmorTypeCloth,
+		weapons: []proto.WeaponType{
+			proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeMace, proto.WeaponType_WeaponTypeOffHand,
+			proto.WeaponType_WeaponTypeStaff,
+		},
+		twoHanded: []proto.WeaponType{proto.WeaponType_WeaponTypeStaff},
+		ranged:    []proto.RangedWeaponType{proto.RangedWeaponType_RangedWeaponTypeWand},
+	},
 }
 
 // classRules are the class's rules as a request has them.

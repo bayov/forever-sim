@@ -378,8 +378,8 @@ anything leveling-specific exists.
      learned, casts the highest rank we know. Every point of each healing talent matches the
      client's curve (`healing_talents_test.go`, 2026-10-17).
    - Still to do, other classes:
-     - Priest: Lesser Heal, Heal, Flash Heal, Greater Heal and Renew (today commented out or
-       missing).
+     - Priest: done with the healing priest (docs/healing_priest.md). Its heals and Power Word:
+       Shield land on us when cast at a mob (docs/leveling_priest.md).
      - Paladin: Holy Light and Flash of Light.
      - Druid: Healing Touch, Rejuvenation and Regrowth.
    - Absorbs in the core, for Power Word: Shield, Mana Shield and Sacrifice.
