@@ -464,7 +464,7 @@ const makeLevelingBuild = (name: string, tooltip: string, levelingPlan: Leveling
 // 2026-11-26 (docs/leveling_warrior.md, Leveling 1-60). They compare builds, not real time.
 export const PresetBuildLevelingProt = makeLevelingBuild(
 	'Leveling: Prot',
-	'Our 1 to 60 plan: Protection 5/15/31, a two-hander until 16, then a shield. Sim: 96.4h, 26 deaths.',
+	'Our 1 to 60 plan: Protection 5/15/31, a two-hander until 16, then a shield. Sim: 96.1h, 21 deaths.',
 	DefaultLevelingPlan,
 );
 

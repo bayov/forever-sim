@@ -99,6 +99,12 @@ func (priest *Priest) GetCharacter() *core.Character {
 	return &priest.Character
 }
 
+// AddRaidBuffs gives the raid the priest's buffs. Each one goes by the rank of the receiver's
+// level (applyBuffEffects): Power Word: Fortitude from 1, and Divine Spirit and Shadow Protection
+// from 30, where they give nothing. On Forever Divine Spirit is a trainer spell at 30, not a
+// Discipline talent (wowhead's Forever spells list it with a trainer source, and the client's
+// talent trees list it among the removed talents). A leveling duo is always one level, so that's
+// the priest's level, and no talent changes these buffs.
 func (priest *Priest) AddRaidBuffs(raidBuffs *proto.RaidBuffs) {
 	raidBuffs.ShadowProtection = true
 	raidBuffs.DivineSpirit = true

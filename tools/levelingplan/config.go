@@ -58,6 +58,13 @@ type planConfig struct {
 	ConfirmSessions int32   `json:"confirmSessions"`
 	RespecLevels    []int32 `json:"respecLevels"`
 	RotationSearch  bool    `json:"rotationSearch"`
+
+	// A duo's partner: another config, whose player levels with ours in one session (duo.go).
+	// Only -hours and the requests read it.
+	Partner string `json:"partner"`
+	// With a partner who heals, how much of the lead's health a full healer's mana counts for in
+	// the lead's rest and pull lines (withHealer). 0.5 without.
+	HealerWorth *float64 `json:"healerWorth"`
 }
 
 type styleConfig struct {
@@ -430,7 +437,12 @@ func readPlanFile(path string) (*proto.LevelingPlanSettings, error) {
 func picksFromNames(order []string, shape *proto.LevelingTalentShape) ([]*proto.LevelingTalentPick, error) {
 	var picks []*proto.LevelingTalentPick
 	for _, entry := range order {
-		name, count, hasCount := strings.Cut(entry, ":")
+		// The count follows the last colon, since a name can have one ("Improved Power Word:
+		// Shield:1"). A name with a colon and no count needs its ":1".
+		name, count, hasCount := entry, "", false
+		if i := strings.LastIndex(entry, ":"); i >= 0 {
+			name, count, hasCount = entry[:i], entry[i+1:], true
+		}
 		points := 1
 		if hasCount {
 			n, err := strconv.Atoi(strings.TrimSpace(count))

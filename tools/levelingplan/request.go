@@ -58,6 +58,10 @@ type planner struct {
 	gear  *gearPlan
 	seed  int64
 	sims  atomic.Int32
+	// A duo's partner (duo.go), playing the same levels in our sessions, and how much its mana
+	// counts for in the lead's "With healer" rotation.
+	partner     *planner
+	healerWorth float64
 }
 
 func newPlanner(req *proto.LevelingPlanSearchRequest, db *proto.UIDatabase) (*planner, error) {
@@ -254,6 +258,9 @@ func (p *planner) request(job levelJob, iterations int32, seed int64) *proto.Rai
 	}
 	if leveling := request.Encounter.GetLeveling(); leveling != nil {
 		leveling.Plan = false
+	}
+	if p.partner != nil {
+		p.addPartner(request, level, iterations, seed)
 	}
 	return request
 }

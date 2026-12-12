@@ -11,7 +11,7 @@ no rested XP.
 We mostly level in a duo with our protection warrior (docs/leveling_warrior.md): the warrior tanks
 and kills, the priest heals it, out in the world and in dungeons. Solo questing is the exception.
 So the talents follow healing, not solo speed, and the solo hours below are a sanity check for the
-times we play alone. The session can't sim the duo yet (A duo sim, below).
+times we play alone. The duo is in "Leveling as a duo", below.
 
 ## Abilities
 
@@ -99,7 +99,8 @@ For dungeons from 15 to 20 it has Improved Renew, Holy Specialization, Divine Fu
 Inspiration on the tank, and Holy Binding with Flash Heal at 20. Meditation needs 10 points in
 Discipline first, so it comes at 37 to 39. The other order, Spiritual Guidance, Spiritual Healing
 and Prayer of Mending first (Prayer of Mending at 36, its spell at 40) and Meditation at 47, is the
-open choice here: only a duo or dungeon sim can tell which heals more.
+open choice here. As a duo, Meditation first is the faster order, by 15 minutes ("Leveling as
+a duo", below). Dungeons could still say otherwise.
 
 ### The solo route
 
@@ -120,33 +121,579 @@ Power Word: Shield 3, Holy Specialization 5 (25-29), Penance at 30 (its spell co
 
 The solo route is 13.8h (7%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
 Light). We still default to the healing route, because we heal far more than we kill alone. The
-warrior's plan takes 96.4h on the same terms, so a Holy priest grinding alone takes about twice as long.
+warrior's plan takes 96.1h on the same terms, so a Holy priest grinding alone takes about twice as long.
 
 The rotation's thresholds came from a few hand tries on 2 gear seeds (2026-12-12): Smite and Mind
 Blast down to 30% mana beat 50% by about 8h, and resting under 55% mana beat 45%. Power Word: Shield
 on every pull cost about 5h for a few deaths less. So it shields only above 60% mana. A Holy Fire
 again mid-fight made no difference. Renew under 70% health halved the deaths at no cost in hours.
 
-## A duo sim
+## Heal ranks
 
-The session has one player, the raid's first (`newLevelingSession`, `levelingPlayerLevel`). To sim
-the duo we play (the warrior's Prot plan tanking, the priest healing it), the full pass would need:
+Which rank of each heal to cast, every 4 levels from 10 to 60 (2026-12-12). "Efficient" is the
+rank with the most healing per mana, and "fast" the one with the most healing per second. The
+cells give the efficient rank, then the fast one when it's another rank.
 
-- Two players in one session: both walk the search together, the warrior pulls, and the mobs come to
-  it. The priest stands back out of melee.
-- Threat on two players: the mobs hold on the warrior by threat, and heals and shields on it give the
-  priest threat (half the healing, split over the mobs), so a mob can come for the priest.
-- The priest's rotation aims heals at the warrior (Tanks or Most Hurt, as the healing sim's APLs do),
-  and the warrior's options turn off its own heals and food when the priest has mana.
-- Rest for both: drink until the priest has mana, eat or be healed until the warrior has health, and
-  start the next pull when both are ready.
-- XP split: in Classic a two-player party splits a mob's XP by level (half each at the same level),
-  with no group bonus under three players. Each one's hours come from its own share.
-- Deaths of either one, and the corpse run of the one who died.
-- A score: each player's XP an hour, and the priest's mana left and overheal as the healing quality.
+| Level | +heal | LH | Heal | Flash | GH | Renew | PWS | PoH | PoM |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 | 0 | 3 | - | - | - | 1 | 1 | - | - |
+| 14 | 34 | 2 / 3 | - | - | - | 1 / 2 | 2 | - | - |
+| 18 | 45 | 2 / 3 | 1 | - | - | 1 / 2 | 3 | - | - |
+| 22 | 70 | 2 / 3 | 1 / 2 | 1 | - | 1 / 3 | 3 | - | - |
+| 26 | 99 | 3 | 1 / 2 | 1 / 2 | - | 1 / 4 | 4 | - | - |
+| 30 | 139 | 3 | 1 / 3 | 1 / 2 | - | 1 / 4 | 5 | 1 | - |
+| 34 | 177 | 3 | 1 / 4 | 1 / 3 | - | 1 / 5 | 5 | 1 | - |
+| 38 | 232 | 3 | 3 / 4 | 1 / 4 | - | 1 / 6 | 6 | 1 | - |
+| 42 | 232 | 3 | 3 / 4 | 2 / 4 | 1 | 3 / 6 | 7 | 1 / 2 | 1 |
+| 46 | 264 | 3 | 3 / 4 | 4 / 5 | 1 / 2 | 5 / 7 | 7 | 1 / 2 | 1 |
+| 50 | 322 | 3 | 4 | 5 / 6 | 1 / 2 | 5 / 8 | 8 | 2 / 3 | 2 |
+| 54 | 331 | 3 | 4 | 6 | 3 | 6 / 8 | 9 | 2 / 3 | 2 |
+| 58 | 409 | 3 | 4 | 6 / 7 | 3 / 4 | 7 / 9 | 9 | 2 / 3 | 2 |
+| 60 | 410 | 3 | 4 | 7 | 4 / 5 | 7 / 10 | 10 | 5 | 3 |
+| 60 | 0 | 3 | 4 | 7 | 5 | 10 | 10 | 5 | 3 |
+| 60 | 700 | 3 | 4 | 5 / 7 | 2 / 5 | 7 / 10 | 10 | 3 / 5 | 3 |
 
-That's a few days of work in `sim/core/leveling*.go`. The dungeon side is in the feasibility notes
-of the healing sim (docs/healing_sim.md): healbench is a level 60 raid model, with no 5-player packs.
+What it assumes:
+
+- Each rank's heal, mana and cast time are the sim's (`sim/priest/healing.go`, the Forever
+  client's), at the average of its roll, with the growth per level up to its max level.
+- Forever's downranking (`sim/core/downrank.go`): a rank keeps 5% less of its +healing
+  coefficient for each level we are past its learn level plus 17. The full table's "Coeff kept"
+  column shows what's left.
+- +healing is our leveling gear plan's healing and spell power at that level, averaged over gear
+  seeds 21 to 28 (the Holy plan judged by the hand-set healer weights). The last two rows show
+  level 60 with none and with 700.
+- Talents are left out, except Divine Fury's 0.5 sec off Heal and Greater Heal (5 points by 21 on
+  the healing route). The others (Spiritual Healing, Improved Healing, Holy Specialization) move
+  every rank of a heal alike, so they don't change which rank is best.
+- Instant spells count a 1.5 sec global cooldown as their time. Renew's number is all five ticks
+  (15 sec). Prayer of Healing heals each of us, so a duo gets twice the table's number. Prayer of
+  Mending is one heal, its first: in a duo its jumps wait on the priest, who isn't hit.
+  Power Word: Shield is what it absorbs.
+
+What it says:
+
+- Lesser Heal 3 heals the most per mana of the direct heals until about 40 (3.2 to 3.4 a mana,
+  Heal 2.6 to 2.9), but slowly (2.5 sec for 250). Lesser Heal 2 is a little cheaper
+  than rank 3 until about 24.
+- From about 42 Heal 3 and 4 and Greater Heal pass it, as Lesser Heal 3 loses its +healing. Heal
+  1 and 2 lose theirs from 33 and 39.
+- Greater Heal heals about the same per mana at every rank (2.9 to 3.3 with our gear), so the rank
+  that covers the warrior's missing health is the right one. Its top rank is the fastest.
+- Flash Heal is the least efficient direct heal at every level. Use its top rank when speed
+  matters, and don't downrank it.
+- Renew rank 1 heals the most per mana until about 38 (it costs 30), but only 45 to 150 over 15
+  sec. The top Renew is the fast one.
+- Power Word: Shield's top rank is both the most efficient and the fastest at every level.
+- Prayer of Healing is the worst per mana (0.5 to 0.7 for each of us), even counted twice.
+
+The Duo rotation (below) casts heals by deficit, biggest rank first, and so follows these ranks
+for Heal and Greater Heal. A cast count per rank from the duo session is phase 3's report.
+
+<details>
+<summary>Every rank, every 4 levels</summary>
+
+| Level | +heal | Rank | Mana | Cast | Heal | Heal/mana | Heal/sec | Coeff kept | Best |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 | 0 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 100% |  |
+| 10 | 0 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 100% |  |
+| 10 | 0 | Lesser Heal 3 | 75 | 2.5 | 163 | 2.17 | 65 | 100% | efficient fast |
+| 10 | 0 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 100% | efficient fast |
+| 10 | 0 | Power Word: Shield 1 | 45 | instant | 47 | 1.05 | 31 | 100% | efficient fast |
+| 14 | 34 | Lesser Heal 1 | 30 | 1.5 | 66 | 2.21 | 44 | 100% |  |
+| 14 | 34 | Lesser Heal 2 | 45 | 2.0 | 117 | 2.60 | 58 | 100% | efficient |
+| 14 | 34 | Lesser Heal 3 | 75 | 2.5 | 192 | 2.56 | 77 | 100% | fast |
+| 14 | 34 | Renew 1 | 30 | instant | 79 | 2.63 | 53 | 100% | efficient |
+| 14 | 34 | Renew 2 | 65 | instant | 109 | 1.68 | 73 | 100% | fast |
+| 14 | 34 | Power Word: Shield 1 | 45 | instant | 51 | 1.14 | 34 | 100% |  |
+| 14 | 34 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 100% | efficient fast |
+| 18 | 45 | Lesser Heal 1 | 30 | 1.5 | 71 | 2.36 | 47 | 100% |  |
+| 18 | 45 | Lesser Heal 2 | 45 | 2.0 | 123 | 2.74 | 62 | 100% | efficient |
+| 18 | 45 | Lesser Heal 3 | 75 | 2.5 | 201 | 2.68 | 80 | 100% | fast |
+| 18 | 45 | Heal 1 | 155 | 2.7 | 313 | 2.02 | 116 | 100% | efficient fast |
+| 18 | 45 | Renew 1 | 30 | instant | 90 | 3.00 | 60 | 100% | efficient |
+| 18 | 45 | Renew 2 | 65 | instant | 120 | 1.85 | 80 | 100% | fast |
+| 18 | 45 | Power Word: Shield 1 | 45 | instant | 53 | 1.17 | 35 | 100% |  |
+| 18 | 45 | Power Word: Shield 2 | 80 | instant | 97 | 1.21 | 64 | 100% |  |
+| 18 | 45 | Power Word: Shield 3 | 130 | instant | 159 | 1.22 | 106 | 100% | efficient fast |
+| 22 | 70 | Lesser Heal 1 | 30 | 1.5 | 76 | 2.52 | 50 | 80% |  |
+| 22 | 70 | Lesser Heal 2 | 45 | 2.0 | 135 | 3.01 | 68 | 95% | efficient |
+| 22 | 70 | Lesser Heal 3 | 75 | 2.5 | 219 | 2.92 | 88 | 100% | fast |
+| 22 | 70 | Heal 1 | 155 | 2.5 | 340 | 2.19 | 136 | 100% | efficient |
+| 22 | 70 | Heal 2 | 205 | 2.5 | 435 | 2.12 | 174 | 100% | fast |
+| 22 | 70 | Flash Heal 1 | 125 | 1.5 | 228 | 1.82 | 152 | 100% | efficient fast |
+| 22 | 70 | Renew 1 | 30 | instant | 115 | 3.83 | 77 | 100% | efficient |
+| 22 | 70 | Renew 2 | 65 | instant | 145 | 2.23 | 97 | 100% |  |
+| 22 | 70 | Renew 3 | 105 | instant | 195 | 1.86 | 130 | 100% | fast |
+| 22 | 70 | Power Word: Shield 1 | 45 | instant | 55 | 1.22 | 37 | 100% |  |
+| 22 | 70 | Power Word: Shield 2 | 80 | instant | 99 | 1.24 | 66 | 100% |  |
+| 22 | 70 | Power Word: Shield 3 | 130 | instant | 167 | 1.29 | 112 | 100% | efficient fast |
+| 26 | 99 | Lesser Heal 1 | 30 | 1.5 | 77 | 2.57 | 51 | 60% |  |
+| 26 | 99 | Lesser Heal 2 | 45 | 2.0 | 140 | 3.11 | 70 | 75% |  |
+| 26 | 99 | Lesser Heal 3 | 75 | 2.5 | 240 | 3.20 | 96 | 100% | efficient fast |
+| 26 | 99 | Heal 1 | 155 | 2.5 | 365 | 2.35 | 146 | 100% | efficient |
+| 26 | 99 | Heal 2 | 205 | 2.5 | 471 | 2.30 | 189 | 100% | fast |
+| 26 | 99 | Flash Heal 1 | 125 | 1.5 | 246 | 1.97 | 164 | 100% | efficient |
+| 26 | 99 | Flash Heal 2 | 155 | 1.5 | 291 | 1.88 | 194 | 100% | fast |
+| 26 | 99 | Renew 1 | 30 | instant | 139 | 4.64 | 93 | 95% | efficient |
+| 26 | 99 | Renew 2 | 65 | instant | 174 | 2.68 | 116 | 100% |  |
+| 26 | 99 | Renew 3 | 105 | instant | 224 | 2.13 | 149 | 100% |  |
+| 26 | 99 | Renew 4 | 140 | instant | 259 | 1.85 | 173 | 100% | fast |
+| 26 | 99 | Power Word: Shield 1 | 45 | instant | 56 | 1.25 | 38 | 85% |  |
+| 26 | 99 | Power Word: Shield 2 | 80 | instant | 102 | 1.27 | 68 | 100% |  |
+| 26 | 99 | Power Word: Shield 3 | 130 | instant | 172 | 1.32 | 115 | 100% |  |
+| 26 | 99 | Power Word: Shield 4 | 175 | instant | 240 | 1.37 | 160 | 100% | efficient fast |
+| 30 | 139 | Lesser Heal 1 | 30 | 1.5 | 75 | 2.52 | 50 | 40% |  |
+| 30 | 139 | Lesser Heal 2 | 45 | 2.0 | 141 | 3.14 | 71 | 55% |  |
+| 30 | 139 | Lesser Heal 3 | 75 | 2.5 | 253 | 3.38 | 101 | 85% | efficient fast |
+| 30 | 139 | Heal 1 | 155 | 2.5 | 399 | 2.57 | 160 | 100% | efficient |
+| 30 | 139 | Heal 2 | 205 | 2.5 | 509 | 2.48 | 203 | 100% |  |
+| 30 | 139 | Heal 3 | 255 | 2.5 | 650 | 2.55 | 260 | 100% | fast |
+| 30 | 139 | Flash Heal 1 | 125 | 1.5 | 263 | 2.11 | 175 | 100% | efficient |
+| 30 | 139 | Flash Heal 2 | 155 | 1.5 | 317 | 2.05 | 212 | 100% | fast |
+| 30 | 139 | Renew 1 | 30 | instant | 149 | 4.98 | 100 | 75% | efficient |
+| 30 | 139 | Renew 2 | 65 | instant | 214 | 3.29 | 143 | 100% |  |
+| 30 | 139 | Renew 3 | 105 | instant | 264 | 2.51 | 176 | 100% |  |
+| 30 | 139 | Renew 4 | 140 | instant | 299 | 2.14 | 199 | 100% | fast |
+| 30 | 139 | Power Word: Shield 1 | 45 | instant | 57 | 1.27 | 38 | 65% |  |
+| 30 | 139 | Power Word: Shield 2 | 80 | instant | 105 | 1.32 | 70 | 95% |  |
+| 30 | 139 | Power Word: Shield 3 | 130 | instant | 176 | 1.35 | 117 | 100% |  |
+| 30 | 139 | Power Word: Shield 4 | 175 | instant | 250 | 1.43 | 167 | 100% |  |
+| 30 | 139 | Power Word: Shield 5 | 210 | instant | 305 | 1.45 | 203 | 100% | efficient fast |
+| 30 | 139 | Prayer of Healing 1 | 410 | 3.0 | 218 | 0.53 | 73 | 100% | efficient fast |
+| 34 | 177 | Lesser Heal 1 | 30 | 1.5 | 67 | 2.23 | 45 | 20% |  |
+| 34 | 177 | Lesser Heal 2 | 45 | 2.0 | 133 | 2.95 | 66 | 35% |  |
+| 34 | 177 | Lesser Heal 3 | 75 | 2.5 | 251 | 3.35 | 100 | 65% | efficient fast |
+| 34 | 177 | Heal 1 | 155 | 2.5 | 424 | 2.74 | 170 | 95% | efficient |
+| 34 | 177 | Heal 2 | 205 | 2.5 | 541 | 2.64 | 216 | 100% |  |
+| 34 | 177 | Heal 3 | 255 | 2.5 | 695 | 2.72 | 278 | 100% |  |
+| 34 | 177 | Heal 4 | 305 | 2.5 | 803 | 2.63 | 321 | 100% | fast |
+| 34 | 177 | Flash Heal 1 | 125 | 1.5 | 279 | 2.24 | 186 | 100% | efficient |
+| 34 | 177 | Flash Heal 2 | 155 | 1.5 | 336 | 2.17 | 224 | 100% |  |
+| 34 | 177 | Flash Heal 3 | 185 | 1.5 | 393 | 2.12 | 262 | 100% | fast |
+| 34 | 177 | Renew 1 | 30 | instant | 142 | 4.75 | 95 | 55% | efficient |
+| 34 | 177 | Renew 2 | 65 | instant | 225 | 3.47 | 150 | 85% |  |
+| 34 | 177 | Renew 3 | 105 | instant | 302 | 2.88 | 201 | 100% |  |
+| 34 | 177 | Renew 4 | 140 | instant | 337 | 2.41 | 225 | 100% |  |
+| 34 | 177 | Renew 5 | 170 | instant | 382 | 2.25 | 255 | 100% | fast |
+| 34 | 177 | Power Word: Shield 1 | 45 | instant | 56 | 1.24 | 37 | 45% |  |
+| 34 | 177 | Power Word: Shield 2 | 80 | instant | 105 | 1.32 | 70 | 75% |  |
+| 34 | 177 | Power Word: Shield 3 | 130 | instant | 180 | 1.38 | 120 | 100% |  |
+| 34 | 177 | Power Word: Shield 4 | 175 | instant | 254 | 1.45 | 169 | 100% |  |
+| 34 | 177 | Power Word: Shield 5 | 210 | instant | 318 | 1.51 | 212 | 100% | efficient fast |
+| 34 | 177 | Prayer of Healing 1 | 410 | 3.0 | 232 | 0.57 | 77 | 100% | efficient fast |
+| 38 | 232 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 38 | 232 | Lesser Heal 2 | 45 | 2.0 | 117 | 2.61 | 59 | 15% |  |
+| 38 | 232 | Lesser Heal 3 | 75 | 2.5 | 244 | 3.25 | 97 | 45% | efficient fast |
+| 38 | 232 | Heal 1 | 155 | 2.5 | 429 | 2.77 | 172 | 75% |  |
+| 38 | 232 | Heal 2 | 205 | 2.5 | 588 | 2.87 | 235 | 100% |  |
+| 38 | 232 | Heal 3 | 255 | 2.5 | 742 | 2.91 | 297 | 100% | efficient |
+| 38 | 232 | Heal 4 | 305 | 2.5 | 868 | 2.85 | 347 | 100% | fast |
+| 38 | 232 | Flash Heal 1 | 125 | 1.5 | 298 | 2.38 | 199 | 95% | efficient |
+| 38 | 232 | Flash Heal 2 | 155 | 1.5 | 360 | 2.32 | 240 | 100% |  |
+| 38 | 232 | Flash Heal 3 | 185 | 1.5 | 424 | 2.29 | 283 | 100% |  |
+| 38 | 232 | Flash Heal 4 | 215 | 1.5 | 483 | 2.24 | 322 | 100% | fast |
+| 38 | 232 | Renew 1 | 30 | instant | 126 | 4.21 | 84 | 35% | efficient |
+| 38 | 232 | Renew 2 | 65 | instant | 226 | 3.47 | 151 | 65% |  |
+| 38 | 232 | Renew 3 | 105 | instant | 345 | 3.29 | 230 | 95% |  |
+| 38 | 232 | Renew 4 | 140 | instant | 392 | 2.80 | 261 | 100% |  |
+| 38 | 232 | Renew 5 | 170 | instant | 437 | 2.57 | 291 | 100% |  |
+| 38 | 232 | Renew 6 | 205 | instant | 502 | 2.45 | 335 | 100% | fast |
+| 38 | 232 | Power Word: Shield 1 | 45 | instant | 54 | 1.20 | 36 | 25% |  |
+| 38 | 232 | Power Word: Shield 2 | 80 | instant | 105 | 1.31 | 70 | 55% |  |
+| 38 | 232 | Power Word: Shield 3 | 130 | instant | 182 | 1.40 | 121 | 85% |  |
+| 38 | 232 | Power Word: Shield 4 | 175 | instant | 259 | 1.48 | 173 | 100% |  |
+| 38 | 232 | Power Word: Shield 5 | 210 | instant | 326 | 1.55 | 217 | 100% |  |
+| 38 | 232 | Power Word: Shield 6 | 250 | instant | 396 | 1.59 | 264 | 100% | efficient fast |
+| 38 | 232 | Prayer of Healing 1 | 410 | 3.0 | 251 | 0.61 | 84 | 100% | efficient fast |
+| 42 | 232 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 42 | 232 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 42 | 232 | Lesser Heal 3 | 75 | 2.5 | 210 | 2.81 | 84 | 25% | efficient fast |
+| 42 | 232 | Heal 1 | 155 | 2.5 | 389 | 2.51 | 156 | 55% |  |
+| 42 | 232 | Heal 2 | 205 | 2.5 | 559 | 2.72 | 223 | 85% |  |
+| 42 | 232 | Heal 3 | 255 | 2.5 | 742 | 2.91 | 297 | 100% | efficient |
+| 42 | 232 | Heal 4 | 305 | 2.5 | 872 | 2.86 | 349 | 100% | fast |
+| 42 | 232 | Flash Heal 1 | 125 | 1.5 | 278 | 2.23 | 185 | 75% |  |
+| 42 | 232 | Flash Heal 2 | 155 | 1.5 | 360 | 2.32 | 240 | 100% | efficient |
+| 42 | 232 | Flash Heal 3 | 185 | 1.5 | 424 | 2.29 | 283 | 100% |  |
+| 42 | 232 | Flash Heal 4 | 215 | 1.5 | 494 | 2.30 | 329 | 100% | fast |
+| 42 | 232 | Greater Heal 1 | 370 | 2.5 | 1053 | 2.85 | 421 | 100% | efficient fast |
+| 42 | 232 | Renew 1 | 30 | instant | 80 | 2.66 | 53 | 15% |  |
+| 42 | 232 | Renew 2 | 65 | instant | 179 | 2.76 | 120 | 45% |  |
+| 42 | 232 | Renew 3 | 105 | instant | 299 | 2.85 | 199 | 75% | efficient |
+| 42 | 232 | Renew 4 | 140 | instant | 392 | 2.80 | 261 | 100% |  |
+| 42 | 232 | Renew 5 | 170 | instant | 437 | 2.57 | 291 | 100% |  |
+| 42 | 232 | Renew 6 | 205 | instant | 502 | 2.45 | 335 | 100% | fast |
+| 42 | 232 | Power Word: Shield 1 | 45 | instant | 49 | 1.09 | 33 | 5% |  |
+| 42 | 232 | Power Word: Shield 2 | 80 | instant | 100 | 1.25 | 67 | 35% |  |
+| 42 | 232 | Power Word: Shield 3 | 130 | instant | 177 | 1.36 | 118 | 65% |  |
+| 42 | 232 | Power Word: Shield 4 | 175 | instant | 258 | 1.47 | 172 | 95% |  |
+| 42 | 232 | Power Word: Shield 5 | 210 | instant | 326 | 1.55 | 217 | 100% |  |
+| 42 | 232 | Power Word: Shield 6 | 250 | instant | 404 | 1.62 | 269 | 100% |  |
+| 42 | 232 | Power Word: Shield 7 | 300 | instant | 493 | 1.64 | 329 | 100% | efficient fast |
+| 42 | 232 | Prayer of Healing 1 | 410 | 3.0 | 252 | 0.61 | 84 | 100% | efficient |
+| 42 | 232 | Prayer of Healing 2 | 560 | 3.0 | 333 | 0.60 | 111 | 100% | fast |
+| 42 | 232 | Prayer of Mending 1 | 210 | instant | 272 | 1.29 | 181 | 100% | efficient fast |
+| 46 | 264 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 46 | 264 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 46 | 264 | Lesser Heal 3 | 75 | 2.5 | 178 | 2.38 | 71 | 5% | efficient fast |
+| 46 | 264 | Heal 1 | 155 | 2.5 | 359 | 2.32 | 144 | 35% |  |
+| 46 | 264 | Heal 2 | 205 | 2.5 | 537 | 2.62 | 215 | 65% |  |
+| 46 | 264 | Heal 3 | 255 | 2.5 | 758 | 2.97 | 303 | 95% | efficient |
+| 46 | 264 | Heal 4 | 305 | 2.5 | 900 | 2.95 | 360 | 100% | fast |
+| 46 | 264 | Flash Heal 1 | 125 | 1.5 | 266 | 2.13 | 177 | 55% |  |
+| 46 | 264 | Flash Heal 2 | 155 | 1.5 | 356 | 2.30 | 238 | 85% |  |
+| 46 | 264 | Flash Heal 3 | 185 | 1.5 | 438 | 2.37 | 292 | 100% |  |
+| 46 | 264 | Flash Heal 4 | 215 | 1.5 | 510 | 2.37 | 340 | 100% | efficient |
+| 46 | 264 | Flash Heal 5 | 265 | 1.5 | 627 | 2.37 | 418 | 100% | fast |
+| 46 | 264 | Greater Heal 1 | 370 | 2.5 | 1096 | 2.96 | 438 | 100% | efficient |
+| 46 | 264 | Greater Heal 2 | 455 | 2.5 | 1325 | 2.91 | 530 | 100% | fast |
+| 46 | 264 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 46 | 264 | Renew 2 | 65 | instant | 141 | 2.17 | 94 | 25% |  |
+| 46 | 264 | Renew 3 | 105 | instant | 270 | 2.57 | 180 | 55% |  |
+| 46 | 264 | Renew 4 | 140 | instant | 384 | 2.75 | 256 | 85% |  |
+| 46 | 264 | Renew 5 | 170 | instant | 469 | 2.76 | 313 | 100% | efficient |
+| 46 | 264 | Renew 6 | 205 | instant | 534 | 2.60 | 356 | 100% |  |
+| 46 | 264 | Renew 7 | 250 | instant | 634 | 2.54 | 423 | 100% | fast |
+| 46 | 264 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 46 | 264 | Power Word: Shield 2 | 80 | instant | 96 | 1.20 | 64 | 15% |  |
+| 46 | 264 | Power Word: Shield 3 | 130 | instant | 174 | 1.34 | 116 | 45% |  |
+| 46 | 264 | Power Word: Shield 4 | 175 | instant | 256 | 1.46 | 171 | 75% |  |
+| 46 | 264 | Power Word: Shield 5 | 210 | instant | 329 | 1.57 | 219 | 100% |  |
+| 46 | 264 | Power Word: Shield 6 | 250 | instant | 407 | 1.63 | 272 | 100% |  |
+| 46 | 264 | Power Word: Shield 7 | 300 | instant | 508 | 1.69 | 339 | 100% | efficient fast |
+| 46 | 264 | Prayer of Healing 1 | 410 | 3.0 | 261 | 0.64 | 87 | 100% | efficient |
+| 46 | 264 | Prayer of Healing 2 | 560 | 3.0 | 347 | 0.62 | 116 | 100% | fast |
+| 46 | 264 | Prayer of Mending 1 | 210 | instant | 285 | 1.36 | 190 | 100% | efficient fast |
+| 50 | 322 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 50 | 322 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 50 | 322 | Lesser Heal 3 | 75 | 2.5 | 169 | 2.25 | 68 | 0% | efficient fast |
+| 50 | 322 | Heal 1 | 155 | 2.5 | 321 | 2.07 | 129 | 15% |  |
+| 50 | 322 | Heal 2 | 205 | 2.5 | 514 | 2.51 | 205 | 45% |  |
+| 50 | 322 | Heal 3 | 255 | 2.5 | 750 | 2.94 | 300 | 75% |  |
+| 50 | 322 | Heal 4 | 305 | 2.5 | 949 | 3.11 | 380 | 100% | efficient fast |
+| 50 | 322 | Flash Heal 1 | 125 | 1.5 | 252 | 2.01 | 168 | 35% |  |
+| 50 | 322 | Flash Heal 2 | 155 | 1.5 | 350 | 2.26 | 233 | 65% |  |
+| 50 | 322 | Flash Heal 3 | 185 | 1.5 | 456 | 2.46 | 304 | 95% |  |
+| 50 | 322 | Flash Heal 4 | 215 | 1.5 | 535 | 2.49 | 357 | 100% |  |
+| 50 | 322 | Flash Heal 5 | 265 | 1.5 | 662 | 2.50 | 441 | 100% | efficient |
+| 50 | 322 | Flash Heal 6 | 315 | 1.5 | 782 | 2.48 | 521 | 100% | fast |
+| 50 | 322 | Greater Heal 1 | 370 | 2.5 | 1145 | 3.10 | 458 | 100% | efficient |
+| 50 | 322 | Greater Heal 2 | 455 | 2.5 | 1398 | 3.07 | 559 | 100% | fast |
+| 50 | 322 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 50 | 322 | Renew 2 | 65 | instant | 91 | 1.40 | 61 | 5% |  |
+| 50 | 322 | Renew 3 | 105 | instant | 238 | 2.26 | 158 | 35% |  |
+| 50 | 322 | Renew 4 | 140 | instant | 369 | 2.64 | 246 | 65% |  |
+| 50 | 322 | Renew 5 | 170 | instant | 511 | 3.01 | 341 | 95% | efficient |
+| 50 | 322 | Renew 6 | 205 | instant | 592 | 2.89 | 395 | 100% |  |
+| 50 | 322 | Renew 7 | 250 | instant | 692 | 2.77 | 461 | 100% |  |
+| 50 | 322 | Renew 8 | 305 | instant | 832 | 2.73 | 555 | 100% | fast |
+| 50 | 322 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 50 | 322 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 0% |  |
+| 50 | 322 | Power Word: Shield 3 | 130 | instant | 170 | 1.31 | 113 | 25% |  |
+| 50 | 322 | Power Word: Shield 4 | 175 | instant | 254 | 1.45 | 169 | 55% |  |
+| 50 | 322 | Power Word: Shield 5 | 210 | instant | 330 | 1.57 | 220 | 85% |  |
+| 50 | 322 | Power Word: Shield 6 | 250 | instant | 413 | 1.65 | 275 | 100% |  |
+| 50 | 322 | Power Word: Shield 7 | 300 | instant | 517 | 1.72 | 345 | 100% |  |
+| 50 | 322 | Power Word: Shield 8 | 355 | instant | 630 | 1.77 | 420 | 100% | efficient fast |
+| 50 | 322 | Prayer of Healing 1 | 410 | 3.0 | 263 | 0.64 | 88 | 85% |  |
+| 50 | 322 | Prayer of Healing 2 | 560 | 3.0 | 366 | 0.65 | 122 | 100% | efficient |
+| 50 | 322 | Prayer of Healing 3 | 770 | 3.0 | 493 | 0.64 | 164 | 100% | fast |
+| 50 | 322 | Prayer of Mending 2 | 305 | instant | 436 | 1.43 | 291 | 100% | efficient fast |
+| 54 | 331 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 54 | 331 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 54 | 331 | Lesser Heal 3 | 75 | 2.5 | 169 | 2.25 | 68 | 0% | efficient fast |
+| 54 | 331 | Heal 1 | 155 | 2.5 | 280 | 1.81 | 112 | 0% |  |
+| 54 | 331 | Heal 2 | 205 | 2.5 | 460 | 2.25 | 184 | 25% |  |
+| 54 | 331 | Heal 3 | 255 | 2.5 | 699 | 2.74 | 280 | 55% |  |
+| 54 | 331 | Heal 4 | 305 | 2.5 | 915 | 3.00 | 366 | 85% | efficient fast |
+| 54 | 331 | Flash Heal 1 | 125 | 1.5 | 225 | 1.80 | 150 | 15% |  |
+| 54 | 331 | Flash Heal 2 | 155 | 1.5 | 324 | 2.09 | 216 | 45% |  |
+| 54 | 331 | Flash Heal 3 | 185 | 1.5 | 431 | 2.33 | 287 | 75% |  |
+| 54 | 331 | Flash Heal 4 | 215 | 1.5 | 539 | 2.51 | 359 | 100% |  |
+| 54 | 331 | Flash Heal 5 | 265 | 1.5 | 665 | 2.51 | 444 | 100% |  |
+| 54 | 331 | Flash Heal 6 | 315 | 1.5 | 801 | 2.54 | 534 | 100% | efficient fast |
+| 54 | 331 | Greater Heal 1 | 370 | 2.5 | 1153 | 3.12 | 461 | 100% |  |
+| 54 | 331 | Greater Heal 2 | 455 | 2.5 | 1412 | 3.10 | 565 | 100% |  |
+| 54 | 331 | Greater Heal 3 | 545 | 2.5 | 1700 | 3.12 | 680 | 100% | efficient fast |
+| 54 | 331 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 54 | 331 | Renew 2 | 65 | instant | 75 | 1.15 | 50 | 0% |  |
+| 54 | 331 | Renew 3 | 105 | instant | 175 | 1.66 | 116 | 15% |  |
+| 54 | 331 | Renew 4 | 140 | instant | 309 | 2.21 | 206 | 45% |  |
+| 54 | 331 | Renew 5 | 170 | instant | 453 | 2.67 | 302 | 75% |  |
+| 54 | 331 | Renew 6 | 205 | instant | 601 | 2.93 | 401 | 100% | efficient |
+| 54 | 331 | Renew 7 | 250 | instant | 701 | 2.80 | 467 | 100% |  |
+| 54 | 331 | Renew 8 | 305 | instant | 841 | 2.76 | 561 | 100% | fast |
+| 54 | 331 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 54 | 331 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 0% |  |
+| 54 | 331 | Power Word: Shield 3 | 130 | instant | 164 | 1.26 | 109 | 5% |  |
+| 54 | 331 | Power Word: Shield 4 | 175 | instant | 248 | 1.41 | 165 | 35% |  |
+| 54 | 331 | Power Word: Shield 5 | 210 | instant | 324 | 1.54 | 216 | 65% |  |
+| 54 | 331 | Power Word: Shield 6 | 250 | instant | 412 | 1.65 | 275 | 95% |  |
+| 54 | 331 | Power Word: Shield 7 | 300 | instant | 518 | 1.73 | 345 | 100% |  |
+| 54 | 331 | Power Word: Shield 8 | 355 | instant | 641 | 1.81 | 427 | 100% |  |
+| 54 | 331 | Power Word: Shield 9 | 425 | instant | 782 | 1.84 | 521 | 100% | efficient fast |
+| 54 | 331 | Prayer of Healing 1 | 410 | 3.0 | 247 | 0.60 | 82 | 65% |  |
+| 54 | 331 | Prayer of Healing 2 | 560 | 3.0 | 369 | 0.66 | 123 | 100% | efficient |
+| 54 | 331 | Prayer of Healing 3 | 770 | 3.0 | 501 | 0.65 | 167 | 100% | fast |
+| 54 | 331 | Prayer of Mending 2 | 305 | instant | 440 | 1.44 | 293 | 100% | efficient fast |
+| 58 | 409 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 58 | 409 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 58 | 409 | Lesser Heal 3 | 75 | 2.5 | 169 | 2.25 | 68 | 0% | efficient fast |
+| 58 | 409 | Heal 1 | 155 | 2.5 | 280 | 1.81 | 112 | 0% |  |
+| 58 | 409 | Heal 2 | 205 | 2.5 | 407 | 1.99 | 163 | 5% |  |
+| 58 | 409 | Heal 3 | 255 | 2.5 | 666 | 2.61 | 266 | 35% |  |
+| 58 | 409 | Heal 4 | 305 | 2.5 | 901 | 2.96 | 361 | 65% | efficient fast |
+| 58 | 409 | Flash Heal 1 | 125 | 1.5 | 203 | 1.63 | 136 | 0% |  |
+| 58 | 409 | Flash Heal 2 | 155 | 1.5 | 304 | 1.96 | 203 | 25% |  |
+| 58 | 409 | Flash Heal 3 | 185 | 1.5 | 421 | 2.28 | 281 | 55% |  |
+| 58 | 409 | Flash Heal 4 | 215 | 1.5 | 546 | 2.54 | 364 | 85% |  |
+| 58 | 409 | Flash Heal 5 | 265 | 1.5 | 699 | 2.64 | 466 | 100% |  |
+| 58 | 409 | Flash Heal 6 | 315 | 1.5 | 838 | 2.66 | 559 | 100% | efficient |
+| 58 | 409 | Flash Heal 7 | 380 | 1.5 | 1009 | 2.65 | 673 | 100% | fast |
+| 58 | 409 | Greater Heal 1 | 370 | 2.5 | 1202 | 3.25 | 481 | 95% |  |
+| 58 | 409 | Greater Heal 2 | 455 | 2.5 | 1479 | 3.25 | 591 | 100% |  |
+| 58 | 409 | Greater Heal 3 | 545 | 2.5 | 1787 | 3.28 | 715 | 100% | efficient |
+| 58 | 409 | Greater Heal 4 | 655 | 2.5 | 2133 | 3.26 | 853 | 100% | fast |
+| 58 | 409 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 58 | 409 | Renew 2 | 65 | instant | 75 | 1.15 | 50 | 0% |  |
+| 58 | 409 | Renew 3 | 105 | instant | 125 | 1.19 | 83 | 0% |  |
+| 58 | 409 | Renew 4 | 140 | instant | 262 | 1.87 | 175 | 25% |  |
+| 58 | 409 | Renew 5 | 170 | instant | 430 | 2.53 | 287 | 55% |  |
+| 58 | 409 | Renew 6 | 205 | instant | 618 | 3.01 | 412 | 85% |  |
+| 58 | 409 | Renew 7 | 250 | instant | 779 | 3.12 | 519 | 100% | efficient |
+| 58 | 409 | Renew 8 | 305 | instant | 919 | 3.01 | 613 | 100% |  |
+| 58 | 409 | Renew 9 | 365 | instant | 1079 | 2.96 | 719 | 100% | fast |
+| 58 | 409 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 58 | 409 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 0% |  |
+| 58 | 409 | Power Word: Shield 3 | 130 | instant | 162 | 1.25 | 108 | 0% |  |
+| 58 | 409 | Power Word: Shield 4 | 175 | instant | 242 | 1.38 | 161 | 15% |  |
+| 58 | 409 | Power Word: Shield 5 | 210 | instant | 321 | 1.53 | 214 | 45% |  |
+| 58 | 409 | Power Word: Shield 6 | 250 | instant | 412 | 1.65 | 274 | 75% |  |
+| 58 | 409 | Power Word: Shield 7 | 300 | instant | 526 | 1.75 | 351 | 100% |  |
+| 58 | 409 | Power Word: Shield 8 | 355 | instant | 649 | 1.83 | 433 | 100% |  |
+| 58 | 409 | Power Word: Shield 9 | 425 | instant | 806 | 1.90 | 537 | 100% | efficient fast |
+| 58 | 409 | Prayer of Healing 1 | 410 | 3.0 | 238 | 0.58 | 79 | 45% |  |
+| 58 | 409 | Prayer of Healing 2 | 560 | 3.0 | 385 | 0.69 | 128 | 95% | efficient |
+| 58 | 409 | Prayer of Healing 3 | 770 | 3.0 | 528 | 0.69 | 176 | 100% | fast |
+| 58 | 409 | Prayer of Mending 2 | 305 | instant | 473 | 1.55 | 316 | 100% | efficient fast |
+| 60 | 410 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 60 | 410 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 60 | 410 | Lesser Heal 3 | 75 | 2.5 | 169 | 2.25 | 68 | 0% | efficient fast |
+| 60 | 410 | Heal 1 | 155 | 2.5 | 280 | 1.81 | 112 | 0% |  |
+| 60 | 410 | Heal 2 | 205 | 2.5 | 390 | 1.90 | 156 | 0% |  |
+| 60 | 410 | Heal 3 | 255 | 2.5 | 631 | 2.47 | 252 | 25% |  |
+| 60 | 410 | Heal 4 | 305 | 2.5 | 867 | 2.84 | 347 | 55% | efficient fast |
+| 60 | 410 | Flash Heal 1 | 125 | 1.5 | 203 | 1.63 | 136 | 0% |  |
+| 60 | 410 | Flash Heal 2 | 155 | 1.5 | 286 | 1.85 | 191 | 15% |  |
+| 60 | 410 | Flash Heal 3 | 185 | 1.5 | 404 | 2.18 | 269 | 45% |  |
+| 60 | 410 | Flash Heal 4 | 215 | 1.5 | 529 | 2.46 | 353 | 75% |  |
+| 60 | 410 | Flash Heal 5 | 265 | 1.5 | 699 | 2.64 | 466 | 100% |  |
+| 60 | 410 | Flash Heal 6 | 315 | 1.5 | 838 | 2.66 | 559 | 100% |  |
+| 60 | 410 | Flash Heal 7 | 380 | 1.5 | 1018 | 2.68 | 678 | 100% | efficient fast |
+| 60 | 410 | Greater Heal 1 | 370 | 2.5 | 1168 | 3.16 | 467 | 85% |  |
+| 60 | 410 | Greater Heal 2 | 455 | 2.5 | 1479 | 3.25 | 592 | 100% |  |
+| 60 | 410 | Greater Heal 3 | 545 | 2.5 | 1787 | 3.28 | 715 | 100% |  |
+| 60 | 410 | Greater Heal 4 | 655 | 2.5 | 2148 | 3.28 | 859 | 100% | efficient |
+| 60 | 410 | Greater Heal 5 | 710 | 2.5 | 2311 | 3.26 | 925 | 100% | fast |
+| 60 | 410 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 60 | 410 | Renew 2 | 65 | instant | 75 | 1.15 | 50 | 0% |  |
+| 60 | 410 | Renew 3 | 105 | instant | 125 | 1.19 | 83 | 0% |  |
+| 60 | 410 | Renew 4 | 140 | instant | 222 | 1.58 | 148 | 15% |  |
+| 60 | 410 | Renew 5 | 170 | instant | 390 | 2.29 | 260 | 45% |  |
+| 60 | 410 | Renew 6 | 205 | instant | 578 | 2.82 | 385 | 75% |  |
+| 60 | 410 | Renew 7 | 250 | instant | 780 | 3.12 | 520 | 100% | efficient |
+| 60 | 410 | Renew 8 | 305 | instant | 920 | 3.02 | 613 | 100% |  |
+| 60 | 410 | Renew 9 | 365 | instant | 1080 | 2.96 | 720 | 100% |  |
+| 60 | 410 | Renew 10 | 410 | instant | 1240 | 3.02 | 827 | 100% | fast |
+| 60 | 410 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 60 | 410 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 0% |  |
+| 60 | 410 | Power Word: Shield 3 | 130 | instant | 162 | 1.25 | 108 | 0% |  |
+| 60 | 410 | Power Word: Shield 4 | 175 | instant | 238 | 1.36 | 159 | 5% |  |
+| 60 | 410 | Power Word: Shield 5 | 210 | instant | 317 | 1.51 | 211 | 35% |  |
+| 60 | 410 | Power Word: Shield 6 | 250 | instant | 408 | 1.63 | 272 | 65% |  |
+| 60 | 410 | Power Word: Shield 7 | 300 | instant | 524 | 1.75 | 349 | 95% |  |
+| 60 | 410 | Power Word: Shield 8 | 355 | instant | 649 | 1.83 | 433 | 100% |  |
+| 60 | 410 | Power Word: Shield 9 | 425 | instant | 810 | 1.90 | 540 | 100% |  |
+| 60 | 410 | Power Word: Shield 10 | 500 | instant | 969 | 1.94 | 646 | 100% | efficient fast |
+| 60 | 410 | Prayer of Healing 1 | 410 | 3.0 | 226 | 0.55 | 75 | 35% |  |
+| 60 | 410 | Prayer of Healing 2 | 560 | 3.0 | 374 | 0.67 | 125 | 85% |  |
+| 60 | 410 | Prayer of Healing 3 | 770 | 3.0 | 530 | 0.69 | 177 | 100% |  |
+| 60 | 410 | Prayer of Healing 4 | 1030 | 3.0 | 700 | 0.68 | 233 | 100% |  |
+| 60 | 410 | Prayer of Healing 5 | 1070 | 3.0 | 766 | 0.72 | 255 | 100% | efficient fast |
+| 60 | 410 | Prayer of Mending 3 | 390 | instant | 589 | 1.51 | 393 | 100% | efficient fast |
+| 60 | 0 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 60 | 0 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 60 | 0 | Lesser Heal 3 | 75 | 2.5 | 169 | 2.25 | 68 | 0% | efficient fast |
+| 60 | 0 | Heal 1 | 155 | 2.5 | 280 | 1.81 | 112 | 0% |  |
+| 60 | 0 | Heal 2 | 205 | 2.5 | 390 | 1.90 | 156 | 0% |  |
+| 60 | 0 | Heal 3 | 255 | 2.5 | 543 | 2.13 | 217 | 25% |  |
+| 60 | 0 | Heal 4 | 305 | 2.5 | 674 | 2.21 | 269 | 55% | efficient fast |
+| 60 | 0 | Flash Heal 1 | 125 | 1.5 | 203 | 1.63 | 136 | 0% |  |
+| 60 | 0 | Flash Heal 2 | 155 | 1.5 | 260 | 1.68 | 173 | 15% |  |
+| 60 | 0 | Flash Heal 3 | 185 | 1.5 | 324 | 1.75 | 216 | 45% |  |
+| 60 | 0 | Flash Heal 4 | 215 | 1.5 | 397 | 1.85 | 265 | 75% |  |
+| 60 | 0 | Flash Heal 5 | 265 | 1.5 | 523 | 1.98 | 349 | 100% |  |
+| 60 | 0 | Flash Heal 6 | 315 | 1.5 | 663 | 2.10 | 442 | 100% |  |
+| 60 | 0 | Flash Heal 7 | 380 | 1.5 | 842 | 2.22 | 561 | 100% | efficient fast |
+| 60 | 0 | Greater Heal 1 | 370 | 2.5 | 869 | 2.35 | 348 | 85% |  |
+| 60 | 0 | Greater Heal 2 | 455 | 2.5 | 1128 | 2.48 | 451 | 100% |  |
+| 60 | 0 | Greater Heal 3 | 545 | 2.5 | 1436 | 2.63 | 574 | 100% |  |
+| 60 | 0 | Greater Heal 4 | 655 | 2.5 | 1797 | 2.74 | 719 | 100% |  |
+| 60 | 0 | Greater Heal 5 | 710 | 2.5 | 1960 | 2.76 | 784 | 100% | efficient fast |
+| 60 | 0 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 60 | 0 | Renew 2 | 65 | instant | 75 | 1.15 | 50 | 0% |  |
+| 60 | 0 | Renew 3 | 105 | instant | 125 | 1.19 | 83 | 0% |  |
+| 60 | 0 | Renew 4 | 140 | instant | 160 | 1.14 | 107 | 15% |  |
+| 60 | 0 | Renew 5 | 170 | instant | 205 | 1.21 | 137 | 45% |  |
+| 60 | 0 | Renew 6 | 205 | instant | 270 | 1.32 | 180 | 75% |  |
+| 60 | 0 | Renew 7 | 250 | instant | 370 | 1.48 | 247 | 100% |  |
+| 60 | 0 | Renew 8 | 305 | instant | 510 | 1.67 | 340 | 100% |  |
+| 60 | 0 | Renew 9 | 365 | instant | 670 | 1.84 | 447 | 100% |  |
+| 60 | 0 | Renew 10 | 410 | instant | 830 | 2.02 | 553 | 100% | efficient fast |
+| 60 | 0 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 60 | 0 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 0% |  |
+| 60 | 0 | Power Word: Shield 3 | 130 | instant | 162 | 1.25 | 108 | 0% |  |
+| 60 | 0 | Power Word: Shield 4 | 175 | instant | 236 | 1.35 | 157 | 5% |  |
+| 60 | 0 | Power Word: Shield 5 | 210 | instant | 302 | 1.44 | 202 | 35% |  |
+| 60 | 0 | Power Word: Shield 6 | 250 | instant | 381 | 1.52 | 254 | 65% |  |
+| 60 | 0 | Power Word: Shield 7 | 300 | instant | 485 | 1.62 | 323 | 95% |  |
+| 60 | 0 | Power Word: Shield 8 | 355 | instant | 608 | 1.71 | 405 | 100% |  |
+| 60 | 0 | Power Word: Shield 9 | 425 | instant | 769 | 1.81 | 512 | 100% |  |
+| 60 | 0 | Power Word: Shield 10 | 500 | instant | 928 | 1.86 | 619 | 100% | efficient fast |
+| 60 | 0 | Prayer of Healing 1 | 410 | 3.0 | 185 | 0.45 | 62 | 35% |  |
+| 60 | 0 | Prayer of Healing 2 | 560 | 3.0 | 274 | 0.49 | 91 | 85% |  |
+| 60 | 0 | Prayer of Healing 3 | 770 | 3.0 | 413 | 0.54 | 138 | 100% |  |
+| 60 | 0 | Prayer of Healing 4 | 1030 | 3.0 | 583 | 0.57 | 194 | 100% |  |
+| 60 | 0 | Prayer of Healing 5 | 1070 | 3.0 | 649 | 0.61 | 216 | 100% | efficient fast |
+| 60 | 0 | Prayer of Mending 3 | 390 | instant | 413 | 1.06 | 275 | 100% | efficient fast |
+| 60 | 700 | Lesser Heal 1 | 30 | 1.5 | 52 | 1.72 | 34 | 0% |  |
+| 60 | 700 | Lesser Heal 2 | 45 | 2.0 | 97 | 2.17 | 49 | 0% |  |
+| 60 | 700 | Lesser Heal 3 | 75 | 2.5 | 169 | 2.25 | 68 | 0% | efficient fast |
+| 60 | 700 | Heal 1 | 155 | 2.5 | 280 | 1.81 | 112 | 0% |  |
+| 60 | 700 | Heal 2 | 205 | 2.5 | 390 | 1.90 | 156 | 0% |  |
+| 60 | 700 | Heal 3 | 255 | 2.5 | 693 | 2.72 | 277 | 25% |  |
+| 60 | 700 | Heal 4 | 305 | 2.5 | 1003 | 3.29 | 401 | 55% | efficient fast |
+| 60 | 700 | Flash Heal 1 | 125 | 1.5 | 203 | 1.63 | 136 | 0% |  |
+| 60 | 700 | Flash Heal 2 | 155 | 1.5 | 305 | 1.97 | 203 | 15% |  |
+| 60 | 700 | Flash Heal 3 | 185 | 1.5 | 460 | 2.48 | 306 | 45% |  |
+| 60 | 700 | Flash Heal 4 | 215 | 1.5 | 622 | 2.89 | 415 | 75% |  |
+| 60 | 700 | Flash Heal 5 | 265 | 1.5 | 824 | 3.11 | 549 | 100% | efficient |
+| 60 | 700 | Flash Heal 6 | 315 | 1.5 | 963 | 3.06 | 642 | 100% |  |
+| 60 | 700 | Flash Heal 7 | 380 | 1.5 | 1142 | 3.01 | 761 | 100% | fast |
+| 60 | 700 | Greater Heal 1 | 370 | 2.5 | 1379 | 3.73 | 552 | 85% |  |
+| 60 | 700 | Greater Heal 2 | 455 | 2.5 | 1728 | 3.80 | 691 | 100% | efficient |
+| 60 | 700 | Greater Heal 3 | 545 | 2.5 | 2036 | 3.74 | 814 | 100% |  |
+| 60 | 700 | Greater Heal 4 | 655 | 2.5 | 2397 | 3.66 | 959 | 100% |  |
+| 60 | 700 | Greater Heal 5 | 710 | 2.5 | 2560 | 3.61 | 1024 | 100% | fast |
+| 60 | 700 | Renew 1 | 30 | instant | 45 | 1.50 | 30 | 0% |  |
+| 60 | 700 | Renew 2 | 65 | instant | 75 | 1.15 | 50 | 0% |  |
+| 60 | 700 | Renew 3 | 105 | instant | 125 | 1.19 | 83 | 0% |  |
+| 60 | 700 | Renew 4 | 140 | instant | 265 | 1.89 | 177 | 15% |  |
+| 60 | 700 | Renew 5 | 170 | instant | 520 | 3.06 | 347 | 45% |  |
+| 60 | 700 | Renew 6 | 205 | instant | 795 | 3.88 | 530 | 75% |  |
+| 60 | 700 | Renew 7 | 250 | instant | 1070 | 4.28 | 713 | 100% | efficient |
+| 60 | 700 | Renew 8 | 305 | instant | 1210 | 3.97 | 807 | 100% |  |
+| 60 | 700 | Renew 9 | 365 | instant | 1370 | 3.75 | 913 | 100% |  |
+| 60 | 700 | Renew 10 | 410 | instant | 1530 | 3.73 | 1020 | 100% | fast |
+| 60 | 700 | Power Word: Shield 1 | 45 | instant | 48 | 1.07 | 32 | 0% |  |
+| 60 | 700 | Power Word: Shield 2 | 80 | instant | 92 | 1.15 | 61 | 0% |  |
+| 60 | 700 | Power Word: Shield 3 | 130 | instant | 162 | 1.25 | 108 | 0% |  |
+| 60 | 700 | Power Word: Shield 4 | 175 | instant | 240 | 1.37 | 160 | 5% |  |
+| 60 | 700 | Power Word: Shield 5 | 210 | instant | 327 | 1.56 | 218 | 35% |  |
+| 60 | 700 | Power Word: Shield 6 | 250 | instant | 427 | 1.71 | 284 | 65% |  |
+| 60 | 700 | Power Word: Shield 7 | 300 | instant | 552 | 1.84 | 368 | 95% |  |
+| 60 | 700 | Power Word: Shield 8 | 355 | instant | 678 | 1.91 | 452 | 100% |  |
+| 60 | 700 | Power Word: Shield 9 | 425 | instant | 839 | 1.97 | 559 | 100% |  |
+| 60 | 700 | Power Word: Shield 10 | 500 | instant | 998 | 2.00 | 665 | 100% | efficient fast |
+| 60 | 700 | Prayer of Healing 1 | 410 | 3.0 | 255 | 0.62 | 85 | 35% |  |
+| 60 | 700 | Prayer of Healing 2 | 560 | 3.0 | 444 | 0.79 | 148 | 85% |  |
+| 60 | 700 | Prayer of Healing 3 | 770 | 3.0 | 613 | 0.80 | 204 | 100% | efficient |
+| 60 | 700 | Prayer of Healing 4 | 1030 | 3.0 | 783 | 0.76 | 261 | 100% |  |
+| 60 | 700 | Prayer of Healing 5 | 1070 | 3.0 | 849 | 0.79 | 283 | 100% | fast |
+| 60 | 700 | Prayer of Mending 3 | 390 | instant | 713 | 1.83 | 476 | 100% | efficient fast |
+
+</details>
+
+## Leveling as a duo
+
+The duo session (docs/duo_leveling_design.md, phases 1 and 2, 2026-12-12): our Prot warrior's plan
+(docs/leveling_warrior.md) leads and tanks, and the Holy priest follows and heals it, both at the
+same level with their own gear, talents and rotations. Each kill's XP is split in half. The configs
+are `tools/levelingplan/configs/undead_priest_leveling_duo.json` (the healing route) and
+`undead_priest_leveling_duo_pom.json` (Prayer of Mending first), which name the warrior's config as
+their `partner`:
+
+    go run --tags=with_db ./tools/levelingplan -hours -in undead_priest_leveling_duo.json -first-gear-seed 21 -sessions 400 -out duo.json
+
+The priest plays the "Duo" rotation (`ui/healing_priest/apls/leveling_duo.apl.json`, hand-set):
+
+- Drink between pulls under 30% mana, to 90%. The warrior waits (rest sync Wait, the default).
+- Flash Heal, else Heal, else Lesser Heal on the warrior under 35% in a fight.
+- Power Word: Shield on it with three mobs on it or under half health, with mana over 50%.
+- Prayer of Mending on it under 80%, with mana over 40%. Renew on it under 80%.
+- Heals by deficit, biggest rank first, once what the warrior is missing covers 80% of the rank's
+  heal: Greater Heal 5, 3, 2, 1, Heal 4, 3, 2, 1, Lesser Heal 3, 2, 1. In a fight under 75%, between
+  pulls under 70% with mana over 60%, and under 20% mana only when the warrior is under half.
+- When the warrior is over half health, help kill its target: Shadow Word: Pain with mana over
+  50%, Holy Fire over 50%, Smite over 35%, and the wand otherwise.
+
+Power Word: Fortitude, Divine Spirit (a trainer spell at 30 on Forever, not a talent) and Shadow
+Protection are on both of us all the time, at our level's rank, at no mana. Inner Fire isn't
+modelled: it only gives the priest armor, and the priest isn't hit until phase 5.
+
+The warrior plays its own plan's rotations "With healer": where its rest, bandage and pull lines
+read its health, they read its health plus half the priest's mana share (`healerWorth`). So with
+a fresh priest it eats only once the priest runs dry. It changes little, because the warrior
+alone already chain pulls and almost never rests.
+
+### Hours as a duo
+
+1 to 60, gear seeds 21 to 28, 400 sessions a level:
+
+| Who | Hours | Deaths | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
+|---|---|---|---|---|---|---|---|---|
+| The duo (each of us) | 142.5 ± 0.2 | 0 | 2.7 | 9.0 | 16.1 | 24.5 | 38.4 | 51.7 |
+| The warrior alone | 96.1 | 21 | 2.0 | 7.7 | 11.3 | 16.1 | 25.9 | 33.0 |
+| The priest alone | 201.2 | 17.6 | 2.9 | 10.8 | 20.8 | 35.1 | 55.4 | 76.2 |
+
+The duo kills about 1.35 times as fast as the warrior alone, but each kill gives each of us half.
+So the warrior levels at two thirds of its speed alone (46h more), and the priest 59h faster than
+alone. Neither dies. Quests aren't in the session, and they give each of us the full XP, so a duo
+that quests loses less than this.
+
+What the priest does (levels 30 to 49): it deals a quarter to a third of the duo's damage (36% at
+30, 25% from 40), 140k to 180k damage an hour against 17k to 65k healing an hour (about a fifth
+of it overheal). So most of its worth is the damage, and its mana sets how much: it Smites until
+35% and then wands, and it almost never drinks (under 1% of the time). The warrior takes little
+damage on mobs a level below it, so it hardly needs the heals. It's the warrior's damage plus the
+priest's that sets the pace, not the warrior's health.
+
+A quick try on levels 30 and 55 (2 gear seeds, 200 sessions): Pull While Drinking with the priest
+Smiting down to 20% was 1% faster than this. Spending more mana under Wait made it slower, since
+the warrior waits for the drinks.
+
+### Talent order: Meditation before or after Prayer of Mending
+
+The healing route takes Twin Disciplines, Mental Strength and Meditation at 27 to 39 and Spiritual
+Guidance, Spiritual Healing, Spirit of Redemption and Prayer of Mending at 41 to 50. The other
+order takes Spiritual Guidance to Prayer of Mending at 27 to 36 (Prayer of Mending castable at 40)
+and Twin Disciplines to Meditation at 37 to 49. They differ only at 27 to 50.
+
+Levels 27 to 50 as a duo, gear seeds 21 to 28, 400 sessions a level, paired:
+
+| Order | 27-29 | 30-39 | 40-49 | 50 | 27-50 |
+|---|---|---|---|---|---|
+| Meditation first (default) | 5.78 | 24.46 | 38.44 | 4.45 | 73.13 |
+| Prayer of Mending first | 5.77 | 24.43 | 38.73 | 4.45 | 73.38 |
+
+Meditation first is faster by 0.25h ± 0.02 (15 minutes), on all 8 gear seeds. Spiritual Guidance
+first wins 0.09h at 27 to 37 (more spell power for Smite), and loses 0.34h at 38 to 48, where it
+lacks Meditation's regen while casting. Prayer of Mending adds little in a duo: its jump goes to
+the priest, who isn't hit, so each cast heals once. The difference is real but small, 0.3% of
+those levels and well under what the hand-set rotations and the missing threat could move. So
+keep Meditation first. It's a weak answer for dungeons, where Prayer of Mending bounces between
+five players (phase 7).
 
 ## What's next
 
@@ -162,6 +709,7 @@ The full pass, like the shaman's and warrior's:
 4. A Holy priest quest route from `tools/leveling_route/route.py --race undead --class priest`.
    It reads the RestedXP guides from BayovCore's old RXPGuides folder, which has moved, so we take
    the Undead warrior's route for now.
-5. The duo sim above, and then the talent route judged on it.
+5. The duo's later phases (docs/duo_leveling_design.md): a report per level, measured healer
+   weights, threat and the priest's deaths, and a searched Duo rotation.
 6. Spirit Tap (a kill effect, like Thrill of Adventure's) if a Shadow dip is ever on the table, and
    Smite, Holy Fire and Shadow Word: Pain checked against our logs (`tools/logcheck`).

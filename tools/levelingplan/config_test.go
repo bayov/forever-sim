@@ -150,3 +150,18 @@ func TestConfigMistakes(t *testing.T) {
 		}
 	}
 }
+
+// TestTalentNameWithColon: a talent whose name has a colon takes its count after the last one.
+func TestTalentNameWithColon(t *testing.T) {
+	shape, err := classTreeShape(proto.Class_ClassPriest)
+	if err != nil {
+		t.Skip(err)
+	}
+	picks, err := picksFromNames([]string{"Improved Power Word: Shield:2", "Meditation"}, shape)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(picks) != 3 || picks[0].Talent != picks[1].Talent || picks[2].Talent == picks[0].Talent {
+		t.Errorf("picks %v", picks)
+	}
+}

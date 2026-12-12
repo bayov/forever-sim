@@ -2,11 +2,11 @@
 
 A design for leveling our Protection warrior and Holy priest together in one leveling session. The
 warrior tanks and kills. The priest follows it (two accounts, the priest on /follow) and heals it.
-Phase 1 is built (2026-12-12), the rest isn't. Later agents build it in the phases at the end, and
-each phase lands on its own.
+Phases 1 and 2 are built (2026-12-12), the rest isn't. Later agents build it in the phases at the
+end, and each phase lands on its own.
 
 Read first: docs/leveling_sim.md (the session), docs/leveling_warrior.md (the warrior's Prot plan,
-96.4h alone), docs/leveling_priest.md (the priest's MVP, 201.2h alone, and its "A duo sim" list),
+96.1h alone), docs/leveling_priest.md (the priest's MVP, 201.2h alone, the duo's hours and heal ranks),
 docs/healing_sim.md and docs/healing_priest.md (the healer AI we already have).
 
 ## What it must answer
@@ -297,38 +297,80 @@ is almost never out of combat, takes little damage, and the priest only keeps Re
 overheal, no drinks, 30 threat passes a session from Renew ticks on fresh mobs). So the duo needs
 phase 2's "With healer" warrior rotations (bigger pulls) before it can beat the warrior alone.
 
-For phase 2:
+For phase 2 (each handled there, see below):
 
 - The tank healer rotation is a level 60 raid one: at 30 the priest knows only Renew and Flash Heal
   (under 50%). The "Duo" rotations need Lesser Heal and Heal by deficit.
 - A priest in the party gives the warrior Power Word: Fortitude, Divine Spirit and Shadow
   Protection (`Priest.AddRaidBuffs`), whatever its level and talents. That's 390 health at 30, and
   nearly all of the duo's gain there: the warrior alone with those buffs kills as many. Divine
-  Spirit is a talent the Holy plan may not have.
+  Spirit is a talent the Holy plan may not have. (Phase 2 found this was already right: the buffs
+  go by the rank of the receiver's level, and Divine Spirit is a trainer spell at 30 on Forever.)
 - A second player's events make the lead's rotation look at other moments, so a duo with a quiet
   priest matches the solo warrior only statistically, not event for event.
 - `prepareLevelingRaid` puts Recovery on both players' main hands.
 
-### 2. Duo plans, rotations and hours (medium)
+### 2. Duo plans, rotations and hours (medium, built 2026-12-12)
 
-`tools/levelingplan`, `ui/healing_priest/apls`, `ui/tank_warrior/apls/leveling_plan_prot.json`
-(the Prot plan, `tools/levelingplan/configs/undead_warrior_leveling_prot.json` on the command line).
-Don't touch the training code.
+Built in `tools/levelingplan/duo.go`, with tests in `duo_test.go` and
+`sim/core/leveling_recovery_test.go`. Results in docs/leveling_priest.md, "Leveling as a duo".
 
-- A config field `partner` that names a second plan config. `planner.request` builds a party of
-  both for each level, with `Raid.tanks` set to the warrior. Only the request and `-hours` paths
-  learn about the partner. Search, training and weights stay single.
-- The priest's "Duo" rotations (1, 20, 40) and the warrior's "With healer" rotations, hand-set.
-- `-hours` with a partner reports the duo's hours, deaths of each, and the priest's drink time.
-- The question 1 run: the warrior's Prot plan with each priest route, levels 36 to 50 (the only
-  levels where they differ), gear seeds 21 to 28, 400 sessions a level. Then the whole 1 to 60 for
-  both, since it's cheap. Write the answer into docs/leveling_priest.md.
+- **`partner`.** A config field naming another config (docs/leveling_plan.md). `planner.request`
+  puts the partner's player at the level next to ours: the tank first as `Raid.tanks[0]`, the
+  other second, each with its own plan's gear (same gear seed), talents and rotation. The session
+  takes the tank's leveling options, and our config's `restSync`, `leadDeath` and
+  `followerStandUpHealth` when it sets them. Only the requests of `-hours` (and `simLevel`) know
+  the partner. Search, training and weights stay single.
+- **`-hours`** takes our hours from our share of the XP (the follower's when we follow), and each
+  row has a `duo` part: the follower's deaths, drinks and drink time, the lead's food, eating and
+  waiting, the follower's healing an hour with its overheal share, mana spent, damage an hour and
+  its share of the duo's damage, and threat passes an hour.
+- **The priest's "Duo" rotation** (`ui/healing_priest/apls/leveling_duo.apl.json`): one rotation
+  for 1 to 60, since a named rank we don't know yet casts the highest one we know. Heals on the
+  warrior by deficit with every rank of Greater Heal, Heal and Lesser Heal, Renew, Power Word:
+  Shield, Prayer of Mending under 80%, and Shadow Word: Pain, Holy Fire, Smite and the wand at the
+  warrior's target while it's over half health. The first version cast Prayer of Mending on every
+  cooldown and topped up any deficit with Lesser Heal 1: at 55 that was 90% overheal on Prayer of
+  Mending, two thirds of the priest's mana, and the priest dealt 10% of the damage. Gating them at
+  80% and 75% took the priest to 26% and the duo from 5.95h to 5.06h at 55.
+- **The warrior's "With healer" rotation** (`withHealer`): its own plan's rotation, with its rest,
+  bandage and pull lines reading its health plus `healerWorth` (0.5) times the priest's mana. It
+  moved the hours by under 1% at 8 and not at all at 30, 45 or 55, since the warrior alone already
+  chain pulls and almost never rests.
+- **Buffs.** `Priest.AddRaidBuffs` was already level-correct (see above). Inner Fire isn't
+  modelled, since the priest isn't hit until phase 5.
+- **Recovery.** `prepareLevelingRaid` enchants the lead only.
+- **A config fix.** A talent name with a colon ("Improved Power Word: Shield:1") takes its count
+  after the last colon.
+
+What it found (gear seeds 21 to 28, 400 sessions a level):
+
+- 1 to 60 as a duo takes 142.5h each, against the warrior's 96.1h alone and the priest's 201.2h.
+  The duo kills 1.35 times as fast as the warrior alone, so the warrior levels at two thirds of its
+  speed. Nobody dies (the warrior alone dies 21 times).
+- The priest deals 25% to 36% of the duo's damage and heals far less than it deals (17k to 65k
+  healing an hour against 140k to 180k damage at 30 to 49). The warrior is never out of combat
+  long (20 mobs a pull) and rarely needs heals, so the priest's mana regen sets the pace.
+- Question 1: Meditation first is 0.25h ± 0.02 faster over 27 to 50 (73.13h against 73.38h), on
+  every gear seed. Real, but only 15 minutes.
+
+For phase 3 and later:
+
+- The order differs from 27, not 36, since Spiritual Guidance needs 20 points in Holy and Prayer
+  of Mending at 40 leaves no room for Twin Disciplines and Mental Strength before it.
+- Under Wait the priest almost never drinks, so rest sync barely matters at these rotations. Pull
+  While Drinking with more Smite was 1% faster in a quick try. Phase 6 should search the Smite and
+  drink marks with the rest sync.
+- Threat passes are about 100 to 125 an hour, from Renew, Smite and Holy Fire on fresh mobs.
+  Phase 5's threat table may cut the priest's damage a lot.
+- The healer stat weights (phase 4) should measure damage too: Spirit and spell power feed Smite,
+  and mana regen sets how much it casts.
 
 ### 3. Duo report per level (small)
 
 - A table per level: hours, kills an hour, mobs a pull, the priest's mana spent and where it came
   from, seconds drinking, drinks, overheal, the warrior's food, deaths of each, the threat count.
-- Hours 1 to 60 as a duo next to the warrior alone (96.4h) and the priest alone (201.2h).
+- Hours 1 to 60 as a duo next to the warrior alone (96.1h) and the priest alone (201.2h).
 - Which rest sync wins at each level.
 - A "Duo" section in docs/leveling_priest.md and docs/leveling_warrior.md.
 

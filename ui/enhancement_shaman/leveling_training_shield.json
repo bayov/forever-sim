@@ -4,7 +4,7 @@
       "spellId":  324,
       "level":  8,
       "price":  90,
-      "minutes":  7,
+      "minutes":  7.1,
       "rank":  1,
       "spell":  "Lightning Shield"
     },
@@ -12,7 +12,7 @@
       "spellId":  325,
       "level":  16,
       "price":  1620,
-      "minutes":  10.3,
+      "minutes":  11.9,
       "rank":  2,
       "spell":  "Lightning Shield"
     },
@@ -20,7 +20,6 @@
       "spellId":  332,
       "level":  6,
       "price":  90,
-      "minutes":  -0.1,
       "rank":  2,
       "spell":  "Healing Wave"
     },
@@ -35,7 +34,7 @@
       "spellId":  547,
       "level":  12,
       "price":  720,
-      "minutes":  -0.2,
+      "minutes":  0.1,
       "rank":  3,
       "spell":  "Healing Wave"
     },
@@ -50,7 +49,7 @@
       "spellId":  905,
       "level":  24,
       "price":  3150,
-      "minutes":  7.5,
+      "minutes":  11.8,
       "rank":  3,
       "spell":  "Lightning Shield"
     },
@@ -58,7 +57,7 @@
       "spellId":  913,
       "level":  18,
       "price":  1800,
-      "minutes":  -1.1,
+      "minutes":  -0,
       "rank":  4,
       "spell":  "Healing Wave"
     },
@@ -87,7 +86,7 @@
       "spellId":  945,
       "level":  32,
       "price":  7200,
-      "minutes":  7.6,
+      "minutes":  16.1,
       "rank":  4,
       "spell":  "Lightning Shield"
     },
@@ -102,7 +101,7 @@
       "spellId":  5675,
       "level":  26,
       "price":  3600,
-      "minutes":  3.4,
+      "minutes":  2.7,
       "rank":  1,
       "spell":  "Mana Spring Totem"
     },
@@ -117,7 +116,7 @@
       "spellId":  6363,
       "level":  20,
       "price":  1980,
-      "minutes":  6.5,
+      "minutes":  8.3,
       "rank":  2,
       "spell":  "Searing Totem"
     },
@@ -125,7 +124,7 @@
       "spellId":  6364,
       "level":  30,
       "price":  6300,
-      "minutes":  -1.2,
+      "minutes":  3.9,
       "rank":  3,
       "spell":  "Searing Totem"
     },
@@ -133,7 +132,7 @@
       "spellId":  6365,
       "level":  40,
       "price":  10800,
-      "minutes":  1.6,
+      "minutes":  11.3,
       "rank":  4,
       "spell":  "Searing Totem"
     },
@@ -141,7 +140,7 @@
       "spellId":  6375,
       "level":  30,
       "price":  6300,
-      "minutes":  -1.4,
+      "minutes":  -0.9,
       "rank":  2,
       "spell":  "Healing Stream Totem"
     },
@@ -149,7 +148,7 @@
       "spellId":  6377,
       "level":  40,
       "price":  10800,
-      "minutes":  0.1,
+      "minutes":  0.7,
       "rank":  3,
       "spell":  "Healing Stream Totem"
     },
@@ -157,7 +156,7 @@
       "spellId":  8004,
       "level":  20,
       "price":  1980,
-      "minutes":  3.6,
+      "minutes":  0.2,
       "rank":  1,
       "spell":  "Lesser Healing Wave"
     },
@@ -172,7 +171,6 @@
       "spellId":  8008,
       "level":  28,
       "price":  5400,
-      "minutes":  -0.3,
       "rank":  2,
       "spell":  "Lesser Healing Wave"
     },
@@ -180,7 +178,7 @@
       "spellId":  8010,
       "level":  36,
       "price":  9000,
-      "minutes":  -0.1,
+      "minutes":  -0.2,
       "rank":  3,
       "spell":  "Lesser Healing Wave"
     },
@@ -188,7 +186,7 @@
       "spellId":  8018,
       "level":  8,
       "price":  90,
-      "minutes":  9.5,
+      "minutes":  7.5,
       "rank":  2,
       "spell":  "Rockbiter Weapon"
     },
@@ -196,7 +194,7 @@
       "spellId":  8019,
       "level":  16,
       "price":  1620,
-      "minutes":  10.5,
+      "minutes":  9.7,
       "rank":  3,
       "spell":  "Rockbiter Weapon"
     },
@@ -218,7 +216,7 @@
       "spellId":  8030,
       "level":  26,
       "price":  3600,
-      "minutes":  5.5,
+      "minutes":  10.2,
       "rank":  3,
       "spell":  "Flametongue Weapon"
     },
@@ -226,7 +224,7 @@
       "spellId":  8042,
       "level":  4,
       "price":  90,
-      "minutes":  23.6,
+      "minutes":  21.4,
       "rank":  1,
       "spell":  "Earth Shock"
     },
@@ -234,7 +232,7 @@
       "spellId":  8044,
       "level":  8,
       "price":  90,
-      "minutes":  5.4,
+      "minutes":  4.4,
       "rank":  2,
       "spell":  "Earth Shock"
     },
@@ -242,7 +240,7 @@
       "spellId":  8045,
       "level":  14,
       "price":  810,
-      "minutes":  5.7,
+      "minutes":  9.5,
       "rank":  3,
       "spell":  "Earth Shock"
     },
@@ -250,7 +248,7 @@
       "spellId":  8046,
       "level":  24,
       "price":  3150,
-      "minutes":  12.8,
+      "minutes":  24.8,
       "rank":  4,
       "spell":  "Earth Shock"
     },
@@ -258,7 +256,7 @@
       "spellId":  8050,
       "level":  10,
       "price":  360,
-      "minutes":  6,
+      "minutes":  14.2,
       "rank":  1,
       "spell":  "Flame Shock"
     },
@@ -266,7 +264,7 @@
       "spellId":  8052,
       "level":  18,
       "price":  1800,
-      "minutes":  11.1,
+      "minutes":  17,
       "rank":  2,
       "spell":  "Flame Shock"
     },
@@ -274,7 +272,7 @@
       "spellId":  8053,
       "level":  28,
       "price":  5400,
-      "minutes":  14,
+      "minutes":  27.8,
       "rank":  3,
       "spell":  "Flame Shock"
     },
@@ -290,7 +288,7 @@
       "spellId":  8134,
       "level":  40,
       "price":  10800,
-      "minutes":  19.3,
+      "minutes":  31.4,
       "rank":  5,
       "spell":  "Lightning Shield"
     },
@@ -298,7 +296,7 @@
       "spellId":  8154,
       "level":  14,
       "price":  810,
-      "minutes":  1.1,
+      "minutes":  -1.7,
       "rank":  2,
       "spell":  "Stoneskin Totem"
     },
@@ -306,7 +304,7 @@
       "spellId":  8155,
       "level":  24,
       "price":  3150,
-      "minutes":  -0.6,
+      "minutes":  -0.5,
       "rank":  3,
       "spell":  "Stoneskin Totem"
     },
@@ -314,7 +312,7 @@
       "spellId":  8160,
       "level":  24,
       "price":  3150,
-      "minutes":  -2.1,
+      "minutes":  -1.1,
       "rank":  2,
       "spell":  "Strength of Earth Totem"
     },
@@ -322,7 +320,7 @@
       "spellId":  8161,
       "level":  38,
       "price":  9900,
-      "minutes":  -0.6,
+      "minutes":  -0.4,
       "rank":  3,
       "spell":  "Strength of Earth Totem"
     },
@@ -330,7 +328,7 @@
       "spellId":  8512,
       "level":  32,
       "price":  7200,
-      "minutes":  37.1,
+      "minutes":  48.7,
       "rank":  1,
       "spell":  "Windfury Totem"
     },
@@ -345,7 +343,7 @@
       "spellId":  10392,
       "level":  44,
       "price":  16200,
-      "minutes":  5.3,
+      "minutes":  4.6,
       "rank":  8,
       "spell":  "Lightning Bolt"
     },
@@ -367,7 +365,7 @@
       "spellId":  10399,
       "level":  24,
       "price":  3150,
-      "minutes":  9.7,
+      "minutes":  9.8,
       "rank":  4,
       "spell":  "Rockbiter Weapon"
     },
@@ -375,7 +373,7 @@
       "spellId":  10406,
       "level":  34,
       "price":  8100,
-      "minutes":  -0.7,
+      "minutes":  -0.5,
       "rank":  4,
       "spell":  "Stoneskin Totem"
     },
@@ -383,7 +381,7 @@
       "spellId":  10407,
       "level":  44,
       "price":  16200,
-      "minutes":  -3.1,
+      "minutes":  14.1,
       "rank":  5,
       "spell":  "Stoneskin Totem"
     },
@@ -391,15 +389,15 @@
       "spellId":  10408,
       "level":  54,
       "price":  26100,
-      "minutes":  0.2,
+      "minutes":  13.6,
       "rank":  6,
       "spell":  "Stoneskin Totem"
     },
     {
       "spellId":  10412,
       "level":  36,
-      "price":  9000,
-      "minutes":  37.7,
+      "price":  8100,
+      "minutes":  70.5,
       "rank":  5,
       "spell":  "Earth Shock"
     },
@@ -407,7 +405,7 @@
       "spellId":  10413,
       "level":  48,
       "price":  19800,
-      "minutes":  34.7,
+      "minutes":  113.1,
       "rank":  6,
       "spell":  "Earth Shock"
     },
@@ -422,7 +420,7 @@
       "spellId":  10431,
       "level":  48,
       "price":  19800,
-      "minutes":  12.7,
+      "minutes":  43.1,
       "rank":  6,
       "spell":  "Lightning Shield"
     },
@@ -430,7 +428,7 @@
       "spellId":  10432,
       "level":  56,
       "price":  27000,
-      "minutes":  7.9,
+      "minutes":  21.8,
       "rank":  7,
       "spell":  "Lightning Shield"
     },
@@ -438,7 +436,7 @@
       "spellId":  10437,
       "level":  50,
       "price":  21600,
-      "minutes":  0.2,
+      "minutes":  17.8,
       "rank":  5,
       "spell":  "Searing Totem"
     },
@@ -460,7 +458,7 @@
       "spellId":  10447,
       "level":  40,
       "price":  10800,
-      "minutes":  19.4,
+      "minutes":  49.3,
       "rank":  4,
       "spell":  "Flame Shock"
     },
@@ -468,7 +466,7 @@
       "spellId":  10448,
       "level":  52,
       "price":  24300,
-      "minutes":  16.6,
+      "minutes":  52.4,
       "rank":  5,
       "spell":  "Flame Shock"
     },
@@ -490,7 +488,7 @@
       "spellId":  10466,
       "level":  44,
       "price":  16200,
-      "minutes":  -0.1,
+      "minutes":  1.7,
       "rank":  4,
       "spell":  "Lesser Healing Wave"
     },
@@ -498,7 +496,7 @@
       "spellId":  10467,
       "level":  52,
       "price":  24300,
-      "minutes":  -0.2,
+      "minutes":  4.4,
       "rank":  5,
       "spell":  "Lesser Healing Wave"
     },
@@ -512,7 +510,7 @@
     {
       "spellId":  10495,
       "level":  36,
-      "price":  9000,
+      "price":  8100,
       "minutes":  1.6,
       "rank":  2,
       "spell":  "Mana Spring Totem"
@@ -521,7 +519,7 @@
       "spellId":  10496,
       "level":  46,
       "price":  18000,
-      "minutes":  6.2,
+      "minutes":  1.2,
       "rank":  3,
       "spell":  "Mana Spring Totem"
     },
@@ -529,7 +527,7 @@
       "spellId":  10497,
       "level":  56,
       "price":  27000,
-      "minutes":  2.9,
+      "minutes":  0.5,
       "rank":  4,
       "spell":  "Mana Spring Totem"
     },
@@ -537,7 +535,7 @@
       "spellId":  10613,
       "level":  42,
       "price":  14400,
-      "minutes":  -7.5,
+      "minutes":  1,
       "rank":  2,
       "spell":  "Windfury Totem"
     },
@@ -545,7 +543,7 @@
       "spellId":  10614,
       "level":  52,
       "price":  24300,
-      "minutes":  -10.8,
+      "minutes":  1.2,
       "rank":  3,
       "spell":  "Windfury Totem"
     },
@@ -553,7 +551,7 @@
       "spellId":  15207,
       "level":  50,
       "price":  21600,
-      "minutes":  11.6,
+      "minutes":  11.4,
       "rank":  9,
       "spell":  "Lightning Bolt"
     },
@@ -561,7 +559,7 @@
       "spellId":  15208,
       "level":  56,
       "price":  27000,
-      "minutes":  7.6,
+      "minutes":  6.4,
       "rank":  10,
       "spell":  "Lightning Bolt"
     },
@@ -569,7 +567,7 @@
       "spellId":  16314,
       "level":  34,
       "price":  8100,
-      "minutes":  10.8,
+      "minutes":  11.4,
       "rank":  5,
       "spell":  "Rockbiter Weapon"
     },
@@ -577,7 +575,7 @@
       "spellId":  16315,
       "level":  44,
       "price":  16200,
-      "minutes":  40.2,
+      "minutes":  48,
       "rank":  6,
       "spell":  "Rockbiter Weapon"
     },
@@ -585,7 +583,7 @@
       "spellId":  16316,
       "level":  54,
       "price":  26100,
-      "minutes":  18.7,
+      "minutes":  22,
       "rank":  7,
       "spell":  "Rockbiter Weapon"
     },
@@ -593,7 +591,7 @@
       "spellId":  16339,
       "level":  36,
       "price":  9000,
-      "minutes":  57.3,
+      "minutes":  59,
       "rank":  4,
       "spell":  "Flametongue Weapon"
     },
@@ -601,7 +599,7 @@
       "spellId":  16341,
       "level":  46,
       "price":  18000,
-      "minutes":  1.6,
+      "minutes":  -2.1,
       "rank":  5,
       "spell":  "Flametongue Weapon"
     },
@@ -615,38 +613,38 @@
     {
       "spellId":  408341,
       "level":  12,
-      "price":  720,
-      "minutes":  2,
+      "price":  630,
+      "minutes":  2.1,
       "rank":  1,
       "spell":  "Fire Nova"
     },
     {
       "spellId":  408342,
       "level":  22,
-      "price":  2700,
-      "minutes":  -3.4,
+      "price":  3126,
+      "minutes":  -1.7,
       "rank":  2,
       "spell":  "Fire Nova"
     },
     {
       "spellId":  408343,
       "level":  32,
-      "price":  7200,
-      "minutes":  -5.4,
+      "price":  6631,
+      "minutes":  -3.4,
       "rank":  3,
       "spell":  "Fire Nova"
     },
     {
       "spellId":  408344,
       "level":  42,
-      "price":  14400,
+      "price":  16200,
       "rank":  4,
       "spell":  "Fire Nova"
     },
     {
       "spellId":  408345,
       "level":  52,
-      "price":  24300,
+      "price":  23400,
       "rank":  5,
       "spell":  "Fire Nova"
     }
@@ -1000,7 +998,7 @@
     {
       "spellId":  10585,
       "level":  36,
-      "price":  9000,
+      "price":  8100,
       "rank":  2,
       "spell":  "Magma Totem"
     },
@@ -1070,7 +1068,7 @@
     {
       "spellId":  15107,
       "level":  36,
-      "price":  9000,
+      "price":  8100,
       "rank":  1,
       "spell":  "Windwall Totem"
     },
@@ -1147,7 +1145,7 @@
     {
       "spellId":  20610,
       "level":  36,
-      "price":  9000,
+      "price":  8100,
       "rank":  3,
       "spell":  "Ancestral Spirit"
     },
@@ -1168,79 +1166,58 @@
     {
       "spellId":  36936,
       "level":  20,
-      "price":  6300,
+      "price":  2179,
       "rank":  1,
       "spell":  "Totemic Recall"
     },
     {
       "spellId":  66842,
       "level":  20,
-      "price":  6300,
+      "price":  2179,
       "rank":  1,
       "spell":  "Call of the Elements"
     },
     {
       "spellId":  66843,
       "level":  30,
-      "price":  6300,
+      "price":  5400,
       "rank":  1,
       "spell":  "Call of the Ancestors"
     },
     {
       "spellId":  66844,
       "level":  40,
-      "price":  6300,
+      "price":  10800,
       "rank":  1,
       "spell":  "Call of the Spirits"
     },
     {
       "spellId":  437009,
       "level":  22,
-      "price":  2700,
+      "price":  2970,
       "rank":  1,
       "spell":  "Totemic Call"
     },
     {
-      "spellId":  1238299,
-      "level":  40,
-      "price":  21600,
-      "rank":  2,
-      "spell":  "Lava Burst"
-    },
-    {
-      "spellId":  1238300,
-      "level":  50,
-      "price":  30600,
-      "rank":  3,
-      "spell":  "Lava Burst"
-    },
-    {
       "spellId":  1239242,
       "level":  50,
-      "price":  720,
+      "price":  22500,
       "rank":  2,
       "spell":  "Riptide"
     },
     {
       "spellId":  1239243,
       "level":  60,
-      "price":  1440,
+      "price":  29700,
       "rank":  3,
       "spell":  "Riptide"
     },
     {
       "spellId":  1325256,
       "level":  58,
-      "price":  1895,
+      "price":  28800,
       "rank":  4,
       "spell":  "Mana Tide Totem"
-    },
-    {
-      "spellId":  1326047,
-      "level":  60,
-      "price":  32210,
-      "rank":  4,
-      "spell":  "Lava Burst"
     }
   ]
 }

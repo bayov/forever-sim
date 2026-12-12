@@ -420,6 +420,13 @@ A config has (`tools/levelingplan/config.go`, and a field it doesn't know is an 
   Paths go from the config's folder.
 - `gearSeed`, `pins`, `seed`, and the search's `sessions`, `confirmSessions`, `respecLevels`,
   `rotationSearch` and `rotationTemplate`.
+- `partner`: another config, our duo partner (docs/duo_leveling_design.md). Each level of
+  `-hours` then plays both plans in one session, at the same level with their own gear, talents
+  and rotations. The tank leads, as the raid's tank, with its own `leveling` options (our
+  `restSync`, `leadDeath` and `followerStandUpHealth` replace its own when we set them). Our hours
+  come from our share of the XP. When the follower heals, the lead plays its "With healer"
+  rotation: its rest, bandage and pull lines read its health plus `healerWorth` (0.5 when unset)
+  times the healer's mana. Searches, `-training` and `-weights` ignore the partner.
 
 ### Comparing plans
 
@@ -541,6 +548,9 @@ unless they say otherwise, which is why they're higher than the ones above.
   level.
 - Where that leaves them (the numbers of the first bullet): the plan 88.49h (0.7 deaths), 1.59h
   faster than it was after the hotfix, and the shield plan 93.21h (0.4 deaths), 1.05h faster.
+- On 2026-12-12, with every rank trained at its level (no training gold budget) and the worths
+  measured again, the same numbers are the plan 86.98h (±0.13, 2.7 deaths) and the shield plan
+  91.40h (±0.35, 0.6 deaths): 1.51h and 1.81h faster than the line above.
 
 The configs `tools/levelingplan/configs/orc_shaman_leveling_1_60.json` and
 `orc_shaman_leveling_shield.json` make the same requests as the two presets.

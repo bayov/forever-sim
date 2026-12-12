@@ -1,0 +1,56 @@
+{
+	"player": {
+		"race": "RaceUndead",
+		"class": "ClassPriest",
+		"healingPriest": {
+			"options": {}
+		}
+	},
+	"leveling": {
+		"maxPackSize": 12,
+		"campMobs": -1,
+		"mobLevelOffset": -1,
+		"thrillOfAdventure": 1
+	},
+	"planFile": "../../../ui/healing_priest/apls/leveling_plan_holy.json",
+	"routeFile": "../../../ui/warrior/leveling_route.json",
+	"weights": {
+		"free": "../../../ui/healing_priest/leveling_weights.json"
+	},
+	"gearSeed": 1,
+	"seed": 1,
+	"rotations": [
+		{
+			"level": 1,
+			"file": "../../../ui/healing_priest/apls/leveling_duo.apl.json"
+		}
+	],
+	"partner": "undead_warrior_leveling_prot.json",
+	"talents": [
+		{
+			"level": 1,
+			"order": [
+				"Improved Renew:3",
+				"Holy Specialization:5",
+				"Divine Fury:2",
+				"Inspiration:3",
+				"Divine Fury:2",
+				"Holy Binding",
+				"Divine Fury",
+				"Improved Healing:3",
+				"Litany of Light:2",
+				"Spiritual Guidance:5",
+				"Spiritual Healing:3",
+				"Spirit of Redemption",
+				"Prayer of Mending",
+				"Twin Disciplines:5",
+				"Mental Strength:5",
+				"Meditation:3",
+				"Inner Focus",
+				"Improved Power Word: Shield:1",
+				"Mental Agility:3",
+				"Holy Nova"
+			]
+		}
+	]
+}

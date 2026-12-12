@@ -332,26 +332,49 @@ func prepareLevelingEncounter(raidProto *proto.Raid, encounterProto *proto.Encou
 // recoveryEnchant is Forever's Enchant Weapon - Recovery, by the game's own enchant ID.
 const recoveryEnchant = 8721
 
-// prepareLevelingRaid gives the player the enchant the session's options ask for. The gear a
+// prepareLevelingRaid gives the lead the enchant the session's options ask for. The gear a
 // leveling plan finds has no enchants.
+//
+// Only the lead gets it. Recovery heals on our own melee attacks that are dodged or parried, and
+// in a duo the follower is the priest, who never swings its weapon. The options are the lead's.
 func prepareLevelingRaid(raidProto *proto.Raid, encounterProto *proto.Encounter) *proto.Raid {
 	from := encounterProto.GetLeveling().GetRecoveryFromLevel()
 	if from <= 0 || levelingPlayerLevel(raidProto) < from {
 		return raidProto
 	}
 	raid := googleProto.Clone(raidProto).(*proto.Raid)
-	for _, party := range raid.Parties {
-		for _, player := range party.Players {
-			items := player.GetEquipment().GetItems()
-			if len(items) <= int(proto.ItemSlot_ItemSlotMainHand) {
+	lead := levelingLeadProto(raid)
+	if lead == nil {
+		return raid
+	}
+	items := lead.GetEquipment().GetItems()
+	if len(items) <= int(proto.ItemSlot_ItemSlotMainHand) {
+		return raid
+	}
+	if weapon := items[proto.ItemSlot_ItemSlotMainHand]; weapon.GetId() != 0 && weapon.Enchant == 0 {
+		weapon.Enchant = recoveryEnchant
+	}
+	return raid
+}
+
+// levelingLeadProto is the player levelingParty makes the lead: the raid's first tank when it is
+// a player, else the first player.
+func levelingLeadProto(raid *proto.Raid) *proto.Player {
+	var first *proto.Player
+	for p, party := range raid.Parties {
+		for i, player := range party.Players {
+			if player == nil || player.Class == proto.Class_ClassUnknown {
 				continue
 			}
-			if weapon := items[proto.ItemSlot_ItemSlotMainHand]; weapon.GetId() != 0 && weapon.Enchant == 0 {
-				weapon.Enchant = recoveryEnchant
+			if first == nil {
+				first = player
+			}
+			if len(raid.Tanks) > 0 && raid.Tanks[0].GetType() == proto.UnitReference_Player && raid.Tanks[0].Index == int32(p*5+i) {
+				return player
 			}
 		}
 	}
-	return raid
+	return first
 }
 
 // levelingMobLevels are the mob levels of the session: the spread around our level plus the

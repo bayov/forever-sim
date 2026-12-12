@@ -81,6 +81,8 @@ type hoursRow struct {
 	Food        float64 `json:"food"`
 	Drinks      float64 `json:"drinks"`
 	Bandages    float64 `json:"bandages"`
+	// A duo's (duo.go). Deaths above are the lead's.
+	Duo *duoRow `json:"duo,omitempty"`
 }
 
 type planHours struct {
@@ -100,11 +102,15 @@ type planHours struct {
 
 // One sim: a level with a gear seed, and what the level took.
 type hoursSim struct {
-	level   int32
-	hours   float64
+	level int32
+	hours float64
+	// The lead's metrics, which hold the session's kills and pulls.
 	metrics *proto.LevelingMetrics
 	// The seconds of a session.
 	session float64
+	// Our XP a session: the lead's, or in a duo where we follow, the follower's.
+	xp  float64
+	duo *duoSim
 }
 
 // hoursPlan plays a plan with every gear seed. The result has the sims by gear seed and then by
@@ -115,6 +121,9 @@ type hoursPlan struct {
 	levels []int32
 	opts   hoursOptions
 	sims   [][]hoursSim
+	// A duo's partner, with the same gear seeds (duo.go).
+	partner     *proto.LevelingPlanSearchRequest
+	healerWorth float64
 }
 
 // withGearSeed is the request with another gear history.
@@ -143,11 +152,22 @@ func (h *hoursPlan) run(ctx context.Context, db *proto.UIDatabase) error {
 	}
 	// Every planner first, since making one adds its plain items to the item database, which the
 	// sims read without a lock.
+	if h.partner != nil {
+		if err := routeProblem(h.partner.Plan, h.partner.TalentShape); err != nil {
+			return fmt.Errorf("partner: %w", err)
+		}
+	}
 	var planners []*planner
 	for _, seed := range h.seeds() {
 		p, err := newPlanner(withGearSeed(h.req, seed), db)
 		if err != nil {
 			return err
+		}
+		if h.partner != nil {
+			if p.partner, err = newPlanner(withGearSeed(h.partner, seed), db); err != nil {
+				return fmt.Errorf("partner: %w", err)
+			}
+			p.healerWorth = h.healerWorth
 		}
 		planners = append(planners, p)
 	}
@@ -188,7 +208,15 @@ func (p *planner) simLevel(level, sessions int32, seed int64) (hoursSim, error) 
 	if m == nil {
 		return hoursSim{}, fmt.Errorf("the request has no leveling session")
 	}
-	out := hoursSim{level: level, hours: hoursAtLevel(level, m.XpPerHour), metrics: m, session: m.Xp / m.XpPerHour * 3600}
+	out := hoursSim{level: level, metrics: m, session: m.Xp / m.XpPerHour * 3600, xp: m.Xp}
+	xpPerHour := m.XpPerHour
+	if p.partner != nil {
+		out.duo = duoSimOf(res)
+		if p.mainIsFollower() {
+			out.xp, xpPerHour = m.GetFollower().GetXp(), m.GetFollower().GetXpPerHour()
+		}
+	}
+	out.hours = hoursAtLevel(level, xpPerHour)
 	if math.IsInf(out.hours, 0) {
 		return out, fmt.Errorf("we killed nothing in %d sessions", sessions)
 	}
@@ -210,6 +238,7 @@ func (h *hoursPlan) row(levels []int32, planTotal float64) hoursRow {
 	var hours, deaths []float64
 	// The rest goes by the hours we spend, so a band's rest share is the share of its time.
 	var total, xp, mobs, pulls float64
+	duo := &duoTotals{}
 	for g := range h.sims {
 		seedHours, seedDeaths := 0.0, 0.0
 		for _, s := range h.sims[g] {
@@ -221,7 +250,10 @@ func (h *hoursPlan) row(levels []int32, planTotal float64) hoursRow {
 			seedHours += s.hours
 			seedDeaths += m.Deaths * sessions
 			total += s.hours
-			xp += m.Xp * sessions
+			xp += s.xp * sessions
+			if s.duo != nil {
+				duo.add(s, sessions, float64(len(h.sims)))
+			}
 			mobs += m.MobsKilled * sessions
 			pulls += m.MobsPerPull * s.hours
 			out.CombatShare += m.SecondsInCombat / s.session * s.hours
@@ -240,6 +272,7 @@ func (h *hoursPlan) row(levels []int32, planTotal float64) hoursRow {
 	for _, share := range []*float64{&out.CombatShare, &out.RestShare, &out.SearchShare, &out.DeadShare} {
 		*share /= total
 	}
+	out.Duo = duo.row(total)
 	return out
 }
 
@@ -284,11 +317,11 @@ func hoursFiles(db *proto.UIDatabase, files []string, out string, opts hoursOpti
 	defer cancel()
 	var results []*planHours
 	for _, file := range files {
-		req, err := readPlanRequest(file)
+		req, partner, worth, err := readPlanRequests(file)
 		if err != nil {
 			return err
 		}
-		h := &hoursPlan{name: strings.TrimSuffix(filepath.Base(file), ".json"), req: req, opts: opts}
+		h := &hoursPlan{name: strings.TrimSuffix(filepath.Base(file), ".json"), req: req, opts: opts, partner: partner, healerWorth: worth}
 		for _, level := range planLevels(req.Plan) {
 			if len(levels) == 0 || level >= levels[0] && level <= levels[1] {
 				h.levels = append(h.levels, level)
@@ -342,6 +375,10 @@ func (r *planHours) summary() string {
 		to := max(band.To, band.Level)
 		fmt.Fprintf(&b, "\n  %2d to %2d: %6.2fh ± %.2f, %.0f XP/h, %.2f mobs a pull, %.0f%% resting, %.1f deaths",
 			band.Level, to, band.Hours.Mean, band.Hours.Error, band.XpPerHour, band.MobsPerPull, band.RestShare*100, band.Deaths.Mean)
+		if d := band.Duo; d != nil {
+			fmt.Fprintf(&b, "\n           follower %.1f deaths, %.0f%% drinking, lead %.0f%% eating and %.0f%% waiting, healing %.0f%% overheal, follower %.0f%% of the damage",
+				d.FollowerDeaths, d.FollowerDrinkShare*100, d.LeadEatShare*100, d.LeadWaitShare*100, d.OverhealShare*100, d.FollowerDamageShare*100)
+		}
 	}
 	return b.String()
 }

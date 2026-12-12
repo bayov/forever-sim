@@ -156,18 +156,22 @@ The weights are `ui/tank_warrior/leveling_weights_*.json` (two-hand, dual wield 
 ### Hours
 
 1 to 60 with Recovery from 20, 8 gear seeds and 400 sessions a level, on the seeds of the table
-below: 96.4h (26 deaths).
+below: 96.1h (21 deaths).
 
 | Levels | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
 |---|---|---|---|---|---|---|
-| Hours, with Recovery | 2.1 | 7.9 | 11.4 | 16.1 | 25.9 | 33.0 |
+| Hours, with Recovery | 2.0 | 7.7 | 11.3 | 16.1 | 25.9 | 33.0 |
+
+As a duo with our Holy priest healing (docs/leveling_priest.md, "Leveling as a duo"), on the same
+seeds: 142.5h each, with no deaths. The duo kills 1.35 times as fast, but each kill gives each of
+us half its XP.
 
 Every build's preset, on the same 8 gear seeds (21 to 28) and 400 sessions a level, with Recovery
 from 20.
 
 | Preset | Build | Hours | Deaths |
 |---|---|---|---|
-| Leveling: Prot | Protection 5/15/31, two-hander until 16, then a shield | 96.4 | 26 |
+| Leveling: Prot | Protection 5/15/31, two-hander until 16, then a shield | 96.1 | 21 |
 | Leveling: Arms then DW | Arms with a two-hander, Gore Drinker dual wield from 44 | 99.5 | 21 |
 | Leveling: Arms, Prot, DW | Arms, Protection with a shield at 30, dual wield at 40 | 101.2 | 20 |
 | Leveling: Dual Wield | Gore Drinker dual wield all the way | 102.5 | 10 |
@@ -177,7 +181,7 @@ from 20.
 How Prot got there, on gear seeds 41 to 48: Prot with hand-tuned rotations 102.4h, with the
 search's rotations 99.5h, with its talents too 97.1h, and with the two-hander until 16 96.6h.
 Arms then DW took 99.2h on those seeds. On seeds 21 to 28, the search's order with Defiance 3
-required by 20 took 97.6h, and the order we play 96.4h.
+required by 20 took 97.6h, and the order we play 96.1h.
 
 ### The December 1 hotfix
 
