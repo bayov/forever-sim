@@ -61,6 +61,12 @@ at 5), the leveling gear plan judged by hand-set weights (`ui/healing_priest/lev
 the Undead warrior's quest route for quest rewards, food and water, no potions or outside buffs.
 The hours compare builds. They aren't a forecast.
 
+The leveling weights are hand-set healer guesses, not measured, until a duo or heal sim exists
+(2026-12-12), since we mostly heal our warrior. Next to healing power 1.0: spell power 1.0, Holy and
+damage-only power 0.3, MP5 2.0, Spirit 0.8, Intellect 0.7, crit 5 and hit 0.5 per 1%, Stamina 0.5,
+wand DPS 1.0. BayovCore's Upgrades uses the same numbers ("Priest leveling"). They judge the solo
+gear plan too, so its hours here came from the older, damage-first weights.
+
 ### The healing route (default)
 
 Holy's healing core first, Meditation next, then Holy's deep talents. It ends in the healing sim's

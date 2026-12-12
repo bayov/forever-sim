@@ -61,6 +61,16 @@ func weightsToProto(weights map[string]float64) (*proto.UnitStats, error) {
 			out.Stats[s] = value
 		}
 	}
+	// A stat named on its own wins over the same stat from a name that counts for more, like the
+	// priest's SpellDamage (damage alone) over its SpellPower (damage and healing).
+	for name, value := range weights {
+		if _, alias := weightNames[name]; alias {
+			continue
+		}
+		if s, known := proto.Stat_value["Stat"+name]; known {
+			out.Stats[s] = value
+		}
+	}
 	return out, nil
 }
 

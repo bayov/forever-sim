@@ -3,31 +3,33 @@
   {
    "level": 5,
    "weights": {
+    "HealingPower": 1.0,
     "SpellPower": 1.0,
-    "HolyPower": 1.0,
-    "HealingPower": 0.6,
-    "Intellect": 0.6,
-    "Spirit": 0.7,
-    "Stamina": 0.4,
-    "SpellCrit": 6.0,
-    "SpellHit": 6.0,
-    "MP5": 1.5,
-    "RangedDps": 2.5
+    "SpellDamage": 0.3,
+    "HolyPower": 0.3,
+    "MP5": 2.0,
+    "Spirit": 0.8,
+    "Intellect": 0.7,
+    "SpellCrit": 5.0,
+    "SpellHit": 0.5,
+    "Stamina": 0.5,
+    "RangedDps": 1.0
    }
   },
   {
    "level": 60,
    "weights": {
+    "HealingPower": 1.0,
     "SpellPower": 1.0,
-    "HolyPower": 1.0,
-    "HealingPower": 0.6,
-    "Intellect": 0.6,
-    "Spirit": 0.7,
-    "Stamina": 0.4,
-    "SpellCrit": 6.0,
-    "SpellHit": 6.0,
-    "MP5": 1.5,
-    "RangedDps": 2.5
+    "SpellDamage": 0.3,
+    "HolyPower": 0.3,
+    "MP5": 2.0,
+    "Spirit": 0.8,
+    "Intellect": 0.7,
+    "SpellCrit": 5.0,
+    "SpellHit": 0.5,
+    "Stamina": 0.5,
+    "RangedDps": 1.0
    }
   }
  ]

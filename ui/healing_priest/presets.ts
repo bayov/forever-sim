@@ -249,8 +249,9 @@ export const PresetBuildDisciplineTankHealer = PresetUtils.makePresetBuild('Disc
 
 // The Holy priest's leveling plans live here, since we level and stay Holy (docs/leveling_priest.md).
 
-// Stat weights for the leveling gear plan. Set by hand, not measured yet: spell power first, then
-// Spirit, Intellect and healing, and the wand's DPS (docs/leveling_priest.md, What's next).
+// Stat weights for the leveling gear plan. Hand-set healer guesses, not measured, until a duo or
+// heal sim exists: we mostly heal our warrior in a duo, so healing power and spell power are 1.0,
+// mana next, and damage-only power (SpellDamage, HolyPower) 0.3 (docs/leveling_priest.md).
 type LevelingWeightsFile = { levels: Array<{ level: number; weights: Record<string, number | undefined> }> };
 
 const levelingGearWeights = (file: LevelingWeightsFile) =>
@@ -264,7 +265,7 @@ const levelingGearWeights = (file: LevelingWeightsFile) =>
 					[Stat.StatIntellect]: w('Intellect'),
 					[Stat.StatSpirit]: w('Spirit'),
 					[Stat.StatSpellPower]: w('SpellPower'),
-					[Stat.StatSpellDamage]: w('SpellPower'),
+					[Stat.StatSpellDamage]: weights['SpellDamage'] ?? w('SpellPower'),
 					[Stat.StatHolyPower]: w('HolyPower'),
 					[Stat.StatHealingPower]: w('HealingPower'),
 					[Stat.StatSpellHit]: w('SpellHit'),

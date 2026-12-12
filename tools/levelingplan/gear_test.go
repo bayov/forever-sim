@@ -281,3 +281,17 @@ func TestNoWeaponStylesIsTheOldPlan(t *testing.T) {
 		t.Fatalf("level 1: %v and %v", mh, oh)
 	}
 }
+
+// The priest's SpellDamage (damage alone) wins over its SpellPower, which also counts for spell
+// damage, whatever order the map gives them in.
+func TestWeightsNamedStatWins(t *testing.T) {
+	for i := 0; i < 20; i++ {
+		w, err := weightsToProto(map[string]float64{"SpellPower": 1, "SpellDamage": 0.3, "HealingPower": 1})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if w.Stats[proto.Stat_StatSpellDamage] != 0.3 || w.Stats[proto.Stat_StatSpellPower] != 1 {
+			t.Fatalf("spell damage %v, spell power %v", w.Stats[proto.Stat_StatSpellDamage], w.Stats[proto.Stat_StatSpellPower])
+		}
+	}
+}
