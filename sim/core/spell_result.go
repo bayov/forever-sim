@@ -749,7 +749,11 @@ func (spell *Spell) dealHealingInternal(sim *Simulation, isPeriodic bool, result
 		spell.SpellMetrics()[result.Target.UnitIndex].TotalCritHealing += result.Damage
 	}
 	spell.SpellMetrics()[result.Target.UnitIndex].TotalHealing += result.Damage
-	spell.SpellMetrics()[result.Target.UnitIndex].TotalOverhealing += result.Damage - result.Target.effectiveHealing(result.Damage)
+	overhealing := result.Damage - result.Target.effectiveHealing(result.Damage)
+	spell.SpellMetrics()[result.Target.UnitIndex].TotalOverhealing += overhealing
+	if l := sim.Encounter.leveling; l != nil && l.isFollower(spell.Unit) {
+		l.follower.onHeal(spell, result.Damage, overhealing)
+	}
 	// Overhealing makes no threat, so we take the heal's threat before the health goes up.
 	result.Threat = spell.healingThreat(result)
 	spell.BookSplitThreat(sim, result.Threat)

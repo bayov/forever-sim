@@ -609,6 +609,32 @@ message LevelingMetrics {
 	// Each session's mobs killed, in iteration order, when SimOptions.save_all_values is on.
 	// Stat weights compare them session by session, the way they use the DPS's all_values.
 	repeated double all_kills = 14;
+
+	// Seconds a session with food and with water going (resting counts any sitting).
+	double seconds_eating = 17;
+	double seconds_drinking = 18;
+
+	// In a duo (LevelingOptions.rest_sync), the lead's metrics are these, and the follower's are
+	// in follower. The duo's kills, pulls and mobs on us are on the lead's, the follower's own XP,
+	// deaths, resting and drinks on its own.
+	LevelingMetrics follower = 19;
+	// The lead's: seconds a session it was ready to pull and waited on the follower.
+	double seconds_waited = 20;
+	// The follower's mana a session: spent, and where it came from. Regen while casting is inside
+	// the five-second rule (MP5 and Meditation's share of Spirit), regen not casting is outside it.
+	// The rest (mana_other) is anything else, like a potion.
+	double mana_spent = 21;
+	double mana_regen_casting = 22;
+	double mana_regen_not_casting = 23;
+	double mana_from_drinks = 24;
+	double mana_from_thrill = 25;
+	double mana_other = 26;
+	// The follower's healing a session, and how much of it overhealed.
+	double healing = 27;
+	double overhealing = 28;
+	// Times a session the follower's threat on a mob passed 130% of the lead's (Classic's rule at
+	// range), each mob counted once: how often it would have pulled a mob off the lead.
+	double threat_passes = 29;
 }
 
 enum ErrorOutcomeType {

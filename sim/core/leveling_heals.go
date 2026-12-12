@@ -25,10 +25,16 @@ const (
 // applyLevelingHeals turns on what the session's options ask for.
 func (character *Character) applyLevelingHeals() {
 	s := character.Env.Encounter.leveling
-	if s == nil || s.character != character {
+	if s == nil {
 		return
 	}
-	character.registerThrillOfAdventure(min(s.opts.thrillOfAdventure, thrillOfAdventureMaxPoints))
+	// A duo's follower has its own Thrill of Adventure, and none of the lead's gear.
+	if seat := s.seatOf(&character.Unit); seat != nil {
+		seat.thrillManaMetrics = character.registerThrillOfAdventure(min(s.opts.thrillOfAdventure, thrillOfAdventureMaxPoints))
+	}
+	if s.character != character {
+		return
+	}
 	from := s.opts.krolDokFromLevel
 	if character.krolDokPieces() >= krolDokPiecesNeeded || (from > 0 && s.level >= from) {
 		character.registerKrolDokResolve()
@@ -38,9 +44,10 @@ func (character *Character) applyLevelingHeals() {
 	}
 }
 
-func (character *Character) registerThrillOfAdventure(points int32) {
+// registerThrillOfAdventure gives us the perk, and its mana's metrics.
+func (character *Character) registerThrillOfAdventure(points int32) *ResourceMetrics {
 	if points <= 0 {
-		return
+		return nil
 	}
 	s := character.Env.Encounter.leveling
 	actionID := ActionID{SpellID: 1261483}
@@ -67,7 +74,7 @@ func (character *Character) registerThrillOfAdventure(points int32) {
 		}
 	}
 	character.RegisterKillEffect(func(sim *Simulation, _ *Unit, gaveXP bool) {
-		if !gaveXP || s.state == levelingDead {
+		if !gaveXP || s.deadFor(&character.Unit) {
 			return
 		}
 		stop(sim)
@@ -88,6 +95,7 @@ func (character *Character) registerThrillOfAdventure(points int32) {
 		stop(sim)
 		aura.Deactivate(sim)
 	})
+	return manaMetrics
 }
 
 // Krol'dok Battlegear's 4 piece bonus, Krol'dok Resolve (client 71091, set 2135, 1324298 and its heal

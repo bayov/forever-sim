@@ -2,8 +2,8 @@
 
 A design for leveling our Protection warrior and Holy priest together in one leveling session. The
 warrior tanks and kills. The priest follows it (two accounts, the priest on /follow) and heals it.
-Nothing here is built yet (2026-12-12). Later agents build it in the phases at the end, and each
-phase lands on its own.
+Phase 1 is built (2026-12-12), the rest isn't. Later agents build it in the phases at the end, and
+each phase lands on its own.
 
 Read first: docs/leveling_sim.md (the session), docs/leveling_warrior.md (the warrior's Prot plan,
 96.4h alone), docs/leveling_priest.md (the priest's MVP, 201.2h alone, and its "A duo sim" list),
@@ -236,21 +236,78 @@ question 1.
 | 6 | Search the duo's rotations | large | tuned Q1 to Q3 |
 | 7 | Dungeon packs (later, maybe) | large | dungeon healing |
 
-### 1. Follower healer in the session (large)
+### 1. Follower healer in the session (large, built 2026-12-12)
 
-`sim/core/leveling*.go`, `proto/common.proto`, `proto/api.proto`.
+Built in `sim/core/leveling_duo.go`, with the rest split per player in `leveling_rest.go`
+(`levelingSeat`). Tests: `sim/leveling_duo_test.go` (go test -tags with_db), on
+`sim/testdata/leveling_duo_30.json`: the Prot plan's and the Holy plan's level 30 requests put
+together, with the priest on `holy_tank_healer.apl.json`.
 
-- `newLevelingSession` takes the lead (`Raid.tanks[0]`, else the first player) and one follower.
-  More than two players, or two at different levels, is an error for now.
-- Per-player rest state: sitting, eating, drinking, food and drink left. `spell.go:594` checks the
-  caster's own sitting. A cast stands the caster up and ends its drink. `LevelingRest` and
-  `LevelingBandage` act for the player whose rotation calls them.
-- The follower's combat flag, and the three rest syncs as a `LevelingOptions` field.
-- The XP split in `onMobDeath`, and per-player XP and deaths.
-- The death option (wipe or resurrect).
-- The new metrics, the priest's on its own `LevelingMetrics`.
-- Tests: the sanity tests above, a hand-made two-player request with the healing priest's tank
-  healer rotation at level 30, drinking rules (no drink in combat, a heal ends a drink).
+- **The party.** `levelingParty` takes the lead (`Raid.tanks[0]`, else the first player) and one
+  follower. Three players, or two of different levels, is an error. The follower isn't in the 2D
+  world, no mob turns to it, and its health is never tracked (it can't die from mobs).
+- **Healing.** A duo turns on `Encounter.track_health`, so the priest heals as in a healing fight,
+  with its `reaction_time_ms` and heals in flight. The session still owns the warrior's death. The
+  follower's attacks go at the lead's target.
+- **Rest per player.** Each has its own food, water, drinks and sitting. While the follower sits it
+  casts nothing (`blocksCast`). `LevelingRest` and `LevelingBandage` act for the player whose
+  rotation calls them. A follower rotation with no rest line gets the default ones (drink below 40%
+  to full). Bandages are the lead's only for now (the follower takes no damage).
+- **The follower's combat flag.** Set when it heals in the lead's fight or attacks a mob, cleared
+  when the lead leaves combat or dies. It can only sit down out of combat, never while the lead
+  fights under `follower_stand_up_health`, and with Wait or Eat Too never during the lead's pull or
+  fight.
+- **`rest_sync`** (`LevelingOptions`): **Wait** (default), the lead doesn't pull while the follower
+  sits, and once ready it waits for the follower's rotation to look once and find nothing to do (at
+  most 10 sec when it keeps casting). **Pull While Drinking**, the lead goes at once, and a sitting
+  follower stands up when the lead, in a fight, drops under `follower_stand_up_health` (default
+  50%). **Eat Too**, as Wait, and the lead eats to full while the follower drinks.
+- **XP.** Each kill's XP is split by level among the living (half each), with no bonus under three.
+  `xp` is the lead's, `follower.xp` the follower's. Both get their own Thrill of Adventure.
+- **`lead_death`.** **Wipe** (default): the follower dies too, both make the corpse run and come back
+  together. **Resurrect**: the mobs leave, after 5 sec the priest drinks if it lacks the mana, then
+  casts Resurrection (10 sec, 75% of base mana, the rank of its level: 70 health at 10 up to 750 at
+  58), and the warrior comes back with that rank's health and mana. A follower that isn't a priest,
+  or is under level 10, wipes.
+- **Metrics.** The lead's `LevelingMetrics` keep the duo's kills, pulls and mobs on us, and add
+  `seconds_eating`, `seconds_drinking` and `seconds_waited` (ready, waiting on the follower). The
+  follower's own are in `follower`: XP, deaths, seconds dead, resting, drinks, eating and drinking,
+  mana spent and its sources (`mana_regen_casting` inside the five-second rule, which is MP5 and
+  Meditation's share; `mana_regen_not_casting`; drinks; Thrill; `mana_other`, like Litany's
+  refunds), healing, overhealing, and `threat_passes`: mobs a session on which its threat passed
+  130% of the lead's (counted once a mob, steering nothing).
+
+Defaults for the user's open questions (none is answered yet, so each is an option or a guess):
+
+- **When the duo starts:** both the same level, from 1. The session refuses two levels.
+- **Waiting for drinks:** Wait. The sim can compare all three syncs.
+- **How close the priest stands:** not modelled until phase 5. Every heal reaches, and Prayer of
+  Mending never jumps back to the warrior (the priest is never hit).
+- **When the warrior dies:** Wipe.
+- **Heal reaction:** the user drives the priest by switching windows, plus AHK keys on the
+  warrior's window that make the priest cast tank heals (Fast heal, Big heal, Renew, Shield, Prayer
+  of Mending, dispels on the warrior). So tank heals should get a raid healer's reaction time
+  (`reaction_time_ms`, the plan's 200 ms), and anything else a slower one. Phase 1 has the one
+  reaction time per player. Phase 2's rotations can keep other actions (wand, Smite, buffs) slower.
+
+What phase 1 shows at level 30 (300 sessions, the Prot plan's solo rotation, the stock tank healer
+rotation, camps on): the duo kills 63.3 mobs a session against 62.4 alone, so each gets 17.0k XP
+an hour against the warrior's 33.5k alone and the priest's 18.5k alone. The warrior chain pulls and
+is almost never out of combat, takes little damage, and the priest only keeps Renew up (57%
+overheal, no drinks, 30 threat passes a session from Renew ticks on fresh mobs). So the duo needs
+phase 2's "With healer" warrior rotations (bigger pulls) before it can beat the warrior alone.
+
+For phase 2:
+
+- The tank healer rotation is a level 60 raid one: at 30 the priest knows only Renew and Flash Heal
+  (under 50%). The "Duo" rotations need Lesser Heal and Heal by deficit.
+- A priest in the party gives the warrior Power Word: Fortitude, Divine Spirit and Shadow
+  Protection (`Priest.AddRaidBuffs`), whatever its level and talents. That's 390 health at 30, and
+  nearly all of the duo's gain there: the warrior alone with those buffs kills as many. Divine
+  Spirit is a talent the Holy plan may not have.
+- A second player's events make the lead's rotation look at other moments, so a duo with a quiet
+  priest matches the solo warrior only statistically, not event for event.
+- `prepareLevelingRaid` puts Recovery on both players' main hands.
 
 ### 2. Duo plans, rotations and hours (medium)
 

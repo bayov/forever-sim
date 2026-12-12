@@ -455,7 +455,15 @@ func (s *levelingSession) walkToFound(sim *Simulation, within float64) {
 // it lands (onHit), and until then the rotation shouldn't cast another. A spell that never
 // lands (no damage, no miss) pulls it once its travel time is over.
 func (s *levelingSession) onCast(sim *Simulation, mob *Unit, spell *Spell) {
-	s.areaTarget = mob
+	if s.isFollower(spell.Unit) {
+		// The follower attacks in the lead's fight. A mob found and not pulled it pulls, and it
+		// comes for the lead as any other.
+		if spell.attacksTarget() {
+			s.follower.joinCombat(sim)
+		}
+	} else {
+		s.areaTarget = mob
+	}
 	m := &s.mobs[mob.Index]
 	if m.state != mobFound || m.incoming || !spell.attacksTarget() {
 		return

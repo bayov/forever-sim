@@ -1341,6 +1341,38 @@ message LevelingOptions {
 	// most once in 10 sec) on the main hand weapon from this level on, when it has no enchant.
 	// Default 0: never.
 	int32 recovery_from_level = 35;
+
+	// A duo (docs/duo_leveling_design.md, phase 1): the raid's first tank (else its first player)
+	// is the lead, who pulls and tanks as alone, and the one other player follows it and heals it.
+	// Both must be the same level. Mobs only ever hit the lead, and each kill's XP is split
+	// between the two by level (half each). These options only matter with a follower.
+	//
+	// How the lead and the follower rest together. Default Wait.
+	LevelingRestSync rest_sync = 36;
+	// What happens when the lead dies. Default Wipe.
+	LevelingLeadDeath lead_death = 37;
+	// A follower sitting to drink stands up to heal once the lead, in a fight, drops under this
+	// share of its health. It also doesn't sit down while the lead is that low. Default 0.5.
+	double follower_stand_up_health = 38;
+}
+
+enum LevelingRestSync {
+	// After a fight both rest, and the lead doesn't pull until the follower stands up.
+	RestSyncWait = 0;
+	// The lead pulls while the follower drinks, and the follower drinks on until the lead drops
+	// under follower_stand_up_health.
+	RestSyncPullWhileDrinking = 1;
+	// As Wait, but while the follower drinks the lead eats to full health too.
+	RestSyncEatToo = 2;
+}
+
+enum LevelingLeadDeath {
+	// Both die and make the corpse run (death_penalty).
+	LeadDeathWipe = 0;
+	// The mobs leave, the follower drinks if it must and casts Resurrection, and the lead comes
+	// back with that rank's health and mana. Without Resurrection (not a priest, under level 10)
+	// it's a wipe.
+	LeadDeathResurrect = 1;
 }
 
 message PresetTarget {

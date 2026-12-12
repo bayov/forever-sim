@@ -440,7 +440,7 @@ func (spell *Spell) castableNotBefore(sim *Simulation, target *Unit) time.Durati
 		return NeverExpires
 	}
 	if l := spell.Unit.Env.Encounter.leveling; l != nil {
-		if spell.Unit == l.player && l.sitting() {
+		if l.blocksCast(spell, target) {
 			return NeverExpires
 		}
 		if spell.MaxRange > 0 && target != nil && target.Type == EnemyUnit {
@@ -1038,17 +1038,22 @@ func (action *APLActionLevelingRest) readyNotBefore(sim *Simulation) time.Durati
 }
 func (action *APLActionLevelingRest) mayBeReadyNow(sim *Simulation) bool {
 	s := sim.Encounter.leveling
+	if s != nil && s.isFollower(action.unit) {
+		// Its rest also waits on what the lead does, which only changes with an event.
+		f := s.follower
+		return !f.sitting && !f.dead && !f.inCombat && !f.player.IsCasting(sim)
+	}
 	return s != nil && s.outOfCombatState() && !s.player.IsCasting(sim)
 }
 
 // A bandage waits for Recently Bandaged to run out.
 func (action *APLActionLevelingBandage) readyNotBefore(sim *Simulation) time.Duration {
 	s := sim.Encounter.leveling
-	if s == nil || !s.outOfCombatState() || s.player.IsCasting(sim) || s.player.CurrentHealth() >= s.player.MaxHealth() {
+	if s == nil || action.unit != s.player || !s.outOfCombatState() || s.player.IsCasting(sim) || s.player.CurrentHealth() >= s.player.MaxHealth() {
 		return NeverExpires
 	}
 	return max(sim.CurrentTime, s.bandageReadyAt)
 }
 func (action *APLActionLevelingBandage) mayBeReadyNow(sim *Simulation) bool {
-	return sim.Encounter.LevelingBandageReady(sim)
+	return sim.Encounter.LevelingBandageReady(sim, action.unit)
 }

@@ -1,6 +1,7 @@
 package core
 
 import (
+	"fmt"
 	"math"
 	"time"
 
@@ -51,9 +52,11 @@ type levelingSession struct {
 	env  *Environment
 	opts levelingOptions
 
-	character *Character
-	player    *Unit
-	level     int32
+	// The player who grinds, the lead of a duo: its character, unit and rest (leveling_rest.go).
+	levelingSeat
+	level int32
+	// The one who follows the lead and heals it in a duo (leveling_duo.go), nil alone.
+	follower *levelingFollower
 
 	// The pool by level, and each target's state and position by Target.Index.
 	pool   map[int32][]*Unit
@@ -105,13 +108,11 @@ type levelingSession struct {
 	// How many searches and chain searches the session has made, for the random sources'
 	// reseed at each, and at the mob each finds (Simulation.reseedWithin).
 	searches, chainSearches int
-	// The current rest (leveling_rest.go), with the food, water and bandage left on it.
-	rest                             levelingRest
-	foodLeft, drinkLeft, bandageLeft time.Duration
-	food, drink, bandage             restorer
-	bandageReadyAt                   time.Duration
-	// Food, water and bandages used this session.
-	foods, drinks, bandages int
+	// In a duo (leveling_duo.go): whether the lead, ready, waits on the follower, since when and
+	// for how long this session, and the threat each has on each mob.
+	waiting           bool
+	waitSince, waited time.Duration
+	threat            []duoThreat
 	// A pending search, chain search or revive, cancelled when the state moves on.
 	next      *PendingAction
 	chainNext *PendingAction
@@ -122,12 +123,7 @@ type levelingSession struct {
 	// we took, for the iteration picks (lastIteration).
 	lastKills float64
 
-	healthMetrics, reviveHealthMetrics *ResourceMetrics
-	drinkMetrics, reviveManaMetrics    *ResourceMetrics
-	gearRegenMetrics                   *ResourceMetrics
-	// The food, water and bandage as spells of ours, with their auras (registerRestSpells).
-	foodSpell, drinkSpell, bandageSpell                    *Spell
-	foodAura, drinkAura, bandageAura, recentlyBandagedAura *Aura
+	gearRegenMetrics *ResourceMetrics
 
 	// Sums over iterations, for LevelingMetrics.
 	agg struct {
@@ -137,6 +133,7 @@ type levelingSession struct {
 		onUsSeconds, contact, peaks      float64
 		combat, resting, searching, dead float64
 		foods, drinks, bandages          float64
+		eating, drinking, waited         float64
 		// Each session's kills, kept only when the sim saves all values (stat weights).
 		allKills []float64
 	}
@@ -181,6 +178,11 @@ type levelingOptions struct {
 	// Heals (leveling_heals.go).
 	thrillOfAdventure, krolDokFromLevel int32
 	healthRegenPer5                     float64
+
+	// A duo (leveling_duo.go).
+	restSync              proto.LevelingRestSync
+	leadDeath             proto.LevelingLeadDeath
+	followerStandUpHealth float64
 }
 
 func resolveLevelingOptions(o *proto.LevelingOptions, level int32) levelingOptions {
@@ -221,6 +223,10 @@ func resolveLevelingOptions(o *proto.LevelingOptions, level int32) levelingOptio
 		thrillOfAdventure: o.ThrillOfAdventure,
 		krolDokFromLevel:  o.KrolDokSetFromLevel,
 		healthRegenPer5:   o.HealthRegenPer5,
+
+		restSync:              o.RestSync,
+		leadDeath:             o.LeadDeath,
+		followerStandUpHealth: or(o.FollowerStandUpHealth, 0.5),
 	}
 	if o.CampMobs < 0 {
 		camp := usualCampAt(level)
@@ -370,13 +376,8 @@ func newLevelingSession(env *Environment, encounterProto *proto.Encounter) *leve
 		env:  env,
 		pool: map[int32][]*Unit{},
 	}
-	for _, unit := range env.Raid.AllPlayerUnits {
-		if agent := env.Raid.GetPlayerFromUnit(unit); agent != nil {
-			session.character = agent.GetCharacter()
-			session.player = unit
-			break
-		}
-	}
+	lead, follower := levelingParty(env)
+	session.character, session.player = lead, &lead.Unit
 	// Every mob we attack is in front of us, and we're in front of it, whatever the 2D positions
 	// in leveling_world.go say. A player turns and steps a little so the mobs they fight are in
 	// front, and we don't sim those small moves. So our attacks can be parried and blocked, and
@@ -396,25 +397,45 @@ func newLevelingSession(env *Environment, encounterProto *proto.Encounter) *leve
 		target.CurrentTarget = session.player
 	}
 
-	session.food = bestRestorer(levelingFood, session.level)
-	session.drink = bestRestorer(levelingWater, session.level)
-	session.bandage = bestRestorer(levelingBandages, session.level)
-	if env.IsForever() {
-		session.food = foreverRestorer(session.food, 5*time.Second)
-		session.drink = foreverRestorer(session.drink, 5*time.Second)
-		session.bandage = foreverRestorer(session.bandage, time.Second)
-	}
-
-	c := session.character
-	session.healthMetrics = c.NewHealthMetrics(ActionID{SpellID: 20577, Tag: 1}) // Health regen out of combat.
-	session.reviveHealthMetrics = c.NewHealthMetrics(ActionID{SpellID: 8326})    // Ghost
-	if c.HasManaBar() {
-		session.drinkMetrics = c.NewManaMetrics(ActionID{ItemID: session.drink.itemID})
-		session.reviveManaMetrics = c.NewManaMetrics(ActionID{SpellID: 8326})
-	}
-	session.registerRestSpells()
+	session.initSeat(env, session.level)
 	session.registerDaze()
+	if follower != nil {
+		session.follower = newLevelingFollower(session, follower)
+	}
 	return session
+}
+
+// levelingParty is who grinds: the raid's first tank, or else its first player, and in a duo the
+// one other player, who follows it (leveling_duo.go). More than two, or two of different levels,
+// the session doesn't sim yet.
+func levelingParty(env *Environment) (lead, follower *Character) {
+	var players []*Character
+	for _, unit := range env.Raid.AllPlayerUnits {
+		if agent := env.Raid.GetPlayerFromUnit(unit); agent != nil {
+			players = append(players, agent.GetCharacter())
+		}
+	}
+	lead = players[0]
+	if len(env.RaidTanks) > 0 && env.RaidTanks[0] != nil {
+		for _, c := range players {
+			if &c.Unit == env.RaidTanks[0] {
+				lead = c
+			}
+		}
+	}
+	switch {
+	case len(players) > 2:
+		panic(fmt.Sprintf("a leveling session takes one player, or two for a duo, not %d", len(players)))
+	case len(players) == 2:
+		follower = players[0]
+		if follower == lead {
+			follower = players[1]
+		}
+		if follower.Level != lead.Level {
+			panic(fmt.Sprintf("a leveling duo must be one level, not %d and %d", lead.Level, follower.Level))
+		}
+	}
+	return lead, follower
 }
 
 // reset is the start of an iteration, after every unit's own reset: every mob back in the
@@ -439,9 +460,10 @@ func (s *levelingSession) reset(sim *Simulation) {
 	s.onUs = levelingOnUs{}
 	s.searches, s.chainSearches = 0, 0
 	s.kills, s.xp, s.deaths = 0, 0, 0
-	s.bandageReadyAt = 0
-	s.rest = levelingRest{}
-	s.foods, s.drinks, s.bandages = 0, 0, 0
+	s.resetSeat()
+	if s.follower != nil {
+		s.follower.reset(sim)
+	}
 	s.next, s.chainNext = nil, nil
 	s.areaTarget, s.hitBehind, s.runSpeed, s.runForward = nil, false, 0, false
 	s.resetCamp(sim)
@@ -467,6 +489,7 @@ var levelingStateNames = [levelingStateCount]string{
 }
 
 func (s *levelingSession) setState(sim *Simulation, state levelingState) {
+	s.endWait(sim)
 	s.seconds[s.state] += sim.CurrentTime - s.stateSince
 	if sim.Log != nil && (state != s.state || sim.CurrentTime == 0) {
 		s.player.Log(sim, "Leveling: now %s", levelingStateNames[state])
@@ -530,6 +553,9 @@ func (s *levelingSession) retarget(sim *Simulation, mob *Unit) {
 	for _, pet := range s.character.Pets {
 		pet.CurrentTarget = mob
 	}
+	if f := s.follower; f != nil {
+		f.player.CurrentTarget = mob
+	}
 	s.setPlayerDistance(sim, s.targetDistance(sim, mob))
 }
 
@@ -549,7 +575,14 @@ func (s *levelingSession) setPlayerDistance(sim *Simulation, distance float64) {
 // next living one, and when it was the last one we're out of combat.
 func (s *levelingSession) onMobDeath(sim *Simulation, mob *Unit) {
 	s.kills++
-	s.xp += mobKillXP(s.level, mob.Level)
+	xp := mobKillXP(s.level, mob.Level)
+	if f := s.follower; f != nil {
+		lead, follower := s.xpShares()
+		s.xp += xp * lead
+		f.xp += xp * follower
+	} else {
+		s.xp += xp
+	}
 	s.campKilled(sim, mob)
 	s.toPool(sim, mob)
 	active := s.env.Encounter.ActiveTargetUnits
@@ -602,6 +635,9 @@ func (s *levelingSession) toPool(sim *Simulation, mob *Unit) {
 		s.move(sim, goalNone, Vec2{}, 0, nil)
 	}
 	s.campReturned(mob)
+	if s.threat != nil {
+		s.threat[mob.Index] = duoThreat{}
+	}
 	if m.state == mobArrived {
 		s.countOnUs(sim, -1)
 	}
@@ -633,13 +669,6 @@ func (s *levelingSession) leaveCombat(sim *Simulation) {
 // outOfCombat: the pull is over, and the rotation decides what's next (ready).
 func (s *levelingSession) outOfCombat(sim *Simulation) {
 	s.ready(sim)
-}
-
-func (s *levelingSession) manaPercent() float64 {
-	if !s.player.HasManaBar() {
-		return 1
-	}
-	return s.player.CurrentManaPercent()
 }
 
 // busy keeps the rotation from acting while we sit, bandage or run back as a ghost.
@@ -681,6 +710,9 @@ func (s *levelingSession) tick(sim *Simulation, dt time.Duration) {
 		}
 	}
 	healed = s.gearRegen(sim, seconds) || healed
+	if f := s.follower; f != nil {
+		healed = f.tick(sim, dt) || healed
+	}
 
 	switch s.state {
 	case levelingBandaging, levelingResting:
@@ -736,6 +768,9 @@ func (s *levelingSession) onPlayerDeath(sim *Simulation) {
 	}
 	s.setPlayerDistance(sim, s.opts.farthestFound())
 	s.busy(sim, s.opts.deathPenalty)
+	if s.follower != nil && s.followerOnLeadDeath(sim) {
+		return
+	}
 	s.after(sim, &s.next, s.opts.deathPenalty, s.revive)
 }
 
@@ -761,6 +796,9 @@ func (s *levelingSession) revive(sim *Simulation) {
 		p.AddMana(sim, s.opts.reviveFraction*p.MaxMana()-p.CurrentMana(), s.reviveManaMetrics)
 	}
 	p.Metrics.Died = true
+	if s.follower != nil {
+		s.follower.revive(sim)
+	}
 	s.campRevive(sim)
 	s.ready(sim)
 }
@@ -772,13 +810,24 @@ func (s *levelingSession) doneIteration(sim *Simulation) {
 	s.stateSince = sim.CurrentTime
 	s.countOnUs(sim, 0)
 	s.endPeak()
+	s.endWait(sim)
 	kills, xp := s.kills, s.xp
+	followerXP := 0.0
+	leadShare, followerShare := s.xpShares()
 	for _, mob := range s.env.Encounter.ActiveTargetUnits {
 		share := 1 - mob.CurrentHealth()/mob.MaxHealth()
 		kills += share
-		xp += share * mobKillXP(s.level, mob.Level)
+		if s.follower != nil {
+			xp += share * mobKillXP(s.level, mob.Level) * leadShare
+			followerXP += share * mobKillXP(s.level, mob.Level) * followerShare
+		} else {
+			xp += share * mobKillXP(s.level, mob.Level)
+		}
 	}
 	s.lastKills = kills
+	if s.follower != nil {
+		s.follower.doneIteration(sim, followerXP)
+	}
 
 	a := &s.agg
 	a.n++
@@ -801,6 +850,9 @@ func (s *levelingSession) doneIteration(sim *Simulation) {
 	a.drinks += float64(s.drinks)
 	a.bandages += float64(s.bandages)
 	a.dead += s.seconds[levelingDead].Seconds()
+	a.eating += s.eating.Seconds()
+	a.drinking += s.drinking.Seconds()
+	a.waited += s.waited.Seconds()
 }
 
 func (s *levelingSession) metrics() *proto.LevelingMetrics {
@@ -823,7 +875,13 @@ func (s *levelingSession) metrics() *proto.LevelingMetrics {
 		Food:             a.foods / n,
 		Drinks:           a.drinks / n,
 		Bandages:         a.bandages / n,
+		SecondsEating:    a.eating / n,
+		SecondsDrinking:  a.drinking / n,
+		SecondsWaited:    a.waited / n,
 		AllKills:         a.allKills,
+	}
+	if s.follower != nil {
+		m.Follower = s.follower.metrics(n, s.opts.sessionLength.Seconds())
 	}
 	if a.pulls > 0 {
 		m.MobsPerPull = a.pulled / a.pulls

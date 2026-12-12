@@ -178,6 +178,11 @@ func (s *levelingSession) onKill(sim *Simulation, target *Unit) {
 	for _, effect := range s.character.levelingKillEffects {
 		effect(sim, target, gaveXP)
 	}
+	if f := s.follower; f != nil && !f.dead {
+		for _, effect := range f.character.levelingKillEffects {
+			effect(sim, target, gaveXP)
+		}
+	}
 }
 
 // Cannibalize: an Undead eats a Humanoid or Undead corpse within 5 yards for 7% of max health (and

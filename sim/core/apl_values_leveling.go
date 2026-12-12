@@ -141,12 +141,13 @@ func shareValue(sim *Simulation, value APLValue) float64 {
 
 type APLActionLevelingRest struct {
 	defaultAPLActionImpl
+	unit                   *Unit
 	eat, drink             bool
 	healthUntil, manaUntil APLValue
 }
 
 func (rot *APLRotation) newActionLevelingRest(config *proto.APLActionLevelingRest) APLActionImpl {
-	action := &APLActionLevelingRest{eat: config.Eat, drink: config.Drink}
+	action := &APLActionLevelingRest{unit: rot.unit, eat: config.Eat, drink: config.Drink}
 	if config.HealthUntil != nil {
 		action.healthUntil = rot.NewAPLFloatValue(config.HealthUntil)
 	}
@@ -156,10 +157,10 @@ func (rot *APLRotation) newActionLevelingRest(config *proto.APLActionLevelingRes
 	return action
 }
 func (action *APLActionLevelingRest) IsReady(sim *Simulation) bool {
-	return sim.Encounter.LevelingCanRest(sim, action.eat, action.drink, shareValue(sim, action.healthUntil), shareValue(sim, action.manaUntil))
+	return sim.Encounter.LevelingCanRest(sim, action.unit, action.eat, action.drink, shareValue(sim, action.healthUntil), shareValue(sim, action.manaUntil))
 }
 func (action *APLActionLevelingRest) Execute(sim *Simulation) {
-	sim.Encounter.LevelingRest(sim, action.eat, action.drink, shareValue(sim, action.healthUntil), shareValue(sim, action.manaUntil))
+	sim.Encounter.LevelingRest(sim, action.unit, action.eat, action.drink, shareValue(sim, action.healthUntil), shareValue(sim, action.manaUntil))
 }
 func (action *APLActionLevelingRest) String() string {
 	return fmt.Sprintf("Rest (Leveling)(eat: %v, drink: %v)", action.eat, action.drink)
@@ -167,16 +168,17 @@ func (action *APLActionLevelingRest) String() string {
 
 type APLActionLevelingBandage struct {
 	defaultAPLActionImpl
+	unit *Unit
 }
 
 func (rot *APLRotation) newActionLevelingBandage(_ *proto.APLActionLevelingBandage) APLActionImpl {
-	return &APLActionLevelingBandage{}
+	return &APLActionLevelingBandage{unit: rot.unit}
 }
 func (action *APLActionLevelingBandage) IsReady(sim *Simulation) bool {
-	return sim.Encounter.LevelingCanBandage(sim)
+	return sim.Encounter.LevelingCanBandage(sim, action.unit)
 }
 func (action *APLActionLevelingBandage) Execute(sim *Simulation) {
-	sim.Encounter.LevelingBandage(sim)
+	sim.Encounter.LevelingBandage(sim, action.unit)
 }
 func (action *APLActionLevelingBandage) String() string {
 	return "Bandage (Leveling)"
@@ -184,16 +186,17 @@ func (action *APLActionLevelingBandage) String() string {
 
 type APLValueLevelingBandageReady struct {
 	DefaultAPLValueImpl
+	unit *Unit
 }
 
 func (rot *APLRotation) newValueLevelingBandageReady(_ *proto.APLValueLevelingBandageReady) APLValue {
-	return &APLValueLevelingBandageReady{}
+	return &APLValueLevelingBandageReady{unit: rot.unit}
 }
 func (value *APLValueLevelingBandageReady) Type() proto.APLValueType {
 	return proto.APLValueType_ValueTypeBool
 }
 func (value *APLValueLevelingBandageReady) GetBool(sim *Simulation) bool {
-	return sim.Encounter.LevelingBandageReady(sim)
+	return sim.Encounter.LevelingBandageReady(sim, value.unit)
 }
 func (value *APLValueLevelingBandageReady) String() string {
 	return "Bandage Ready (Leveling)"

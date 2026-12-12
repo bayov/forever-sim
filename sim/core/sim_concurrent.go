@@ -704,6 +704,24 @@ func combineLevelingMetrics(base, add *proto.LevelingMetrics, isLast bool, weigh
 	base.Food += add.Food * weight
 	base.Drinks += add.Drinks * weight
 	base.Bandages += add.Bandages * weight
+	base.SecondsEating += add.SecondsEating * weight
+	base.SecondsDrinking += add.SecondsDrinking * weight
+	base.SecondsWaited += add.SecondsWaited * weight
+	base.ManaSpent += add.ManaSpent * weight
+	base.ManaRegenCasting += add.ManaRegenCasting * weight
+	base.ManaRegenNotCasting += add.ManaRegenNotCasting * weight
+	base.ManaFromDrinks += add.ManaFromDrinks * weight
+	base.ManaFromThrill += add.ManaFromThrill * weight
+	base.ManaOther += add.ManaOther * weight
+	base.Healing += add.Healing * weight
+	base.Overhealing += add.Overhealing * weight
+	base.ThreatPasses += add.ThreatPasses * weight
+	if add.Follower != nil {
+		if base.Follower == nil {
+			base.Follower = &proto.LevelingMetrics{}
+		}
+		combineLevelingMetrics(base.Follower, add.Follower, isLast, weight)
+	}
 	base.AllKills = append(base.AllKills, add.AllKills...)
 	if isLast {
 		base.MobsKilledStdev = math.Sqrt(max(base.MobsKilledStdev-base.MobsKilled*base.MobsKilled, 0))

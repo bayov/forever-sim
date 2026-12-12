@@ -591,7 +591,7 @@ func (spell *Spell) CanCast(sim *Simulation, target *Unit) bool {
 	}
 
 	// Sitting, bandaging or dead in a leveling session, we do nothing else (leveling_rest.go).
-	if leveling := spell.Unit.Env.Encounter.leveling; leveling != nil && spell.Unit == leveling.player && leveling.sitting() {
+	if leveling := spell.Unit.Env.Encounter.leveling; leveling != nil && leveling.blocksCast(spell, target) {
 		return false
 	}
 
