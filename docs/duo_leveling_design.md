@@ -1,0 +1,343 @@
+# Duo leveling sim (design)
+
+A design for leveling our Protection warrior and Holy priest together in one leveling session. The
+warrior tanks and kills. The priest follows it (two accounts, the priest on /follow) and heals it.
+Nothing here is built yet (2026-12-12). Later agents build it in the phases at the end, and each
+phase lands on its own.
+
+Read first: docs/leveling_sim.md (the session), docs/leveling_warrior.md (the warrior's Prot plan,
+96.4h alone), docs/leveling_priest.md (the priest's MVP, 201.2h alone, and its "A duo sim" list),
+docs/healing_sim.md and docs/healing_priest.md (the healer AI we already have).
+
+## What it must answer
+
+1. **The priest's talent order.** The default route takes Meditation at 37 to 39 and Prayer of
+   Mending at 50. The other route takes Spiritual Guidance, Spiritual Healing and Prayer of Mending
+   first (Prayer of Mending usable at 40) and Meditation at 47. Which one levels the duo faster?
+2. **The priest's real leveling stat weights** by level range. Today's are hand-set guesses
+   (`ui/healing_priest/leveling_weights.json`: healing power 1.0, MP5 2.0, Spirit 0.8, Intellect
+   0.7, crit 5 and hit 0.5 per 1%). We want them measured as duo speed or as the priest's mana
+   sustain.
+3. **What the duo costs per level:** time and mana, hours from 1 to 60 as a duo, deaths of each,
+   and how long the priest drinks.
+
+Later, maybe: dungeon packs (4 mobs one or two levels above us, like the warrior's pack checks in
+docs/leveling_warrior.md, "Tanking dungeons").
+
+## What the engine has today
+
+The leveling session is a full event sim on the core `Simulation`, built with the environment
+(`sim/core/environment.go:148`) and reset each iteration (`environment.go:359`). It holds exactly
+one player.
+
+- **One player.** `levelingSession` (`sim/core/leveling.go:50`) has one `character`, one `player`
+  and one `level`. `newLevelingSession` (`leveling.go:368`) takes the first player in
+  `Raid.AllPlayerUnits` and stops. `levelingPlayerLevel` (`:269`) and `prepareLevelingEncounter`
+  (`:292`) size the mob pool from that player's level.
+- **Mobs always hit that player.** Every pooled mob gets `CurrentTarget = session.player`
+  (`leveling.go:396`) and is made with `TankIndex = -1` (`:319`). There is no threat table that
+  steers a mob. `retarget` (`:528`), `aggro` (`leveling_world.go:486`) and the from-behind swings
+  (`leveling_facing.go`) all key on `leveling.player`. Positions are one point on a 2D plane
+  (`leveling_world.go`).
+- **One rest state.** `ready`, `startRest`, `refill` and `restTick` (`leveling_rest.go:35-140`)
+  sit, feed and water `s.player` only. Sitting blocks casts only for `leveling.player`
+  (`sim/core/spell.go:594`). The APL actions are `LevelingRest(eat, drink, healthUntil, manaUntil)`
+  and `LevelingBandage` (`leveling_rest.go:204-240`, `proto/apl.proto:76-80`). Food and water come
+  from `bestRestorer` (`leveling_tables.go:77`), with Forever's 25% (`:67`).
+- **Mana.** The core mana bar: Forever's Spirit regen (`sim/core/mana.go:205-262`), the five-second
+  rule and Meditation's casting regen (`sim/priest/talents.go:43`, 17/33/50%). Drinks add mana on
+  top.
+- **Deaths.** `trackChanceOfDeath` (`sim/core/health.go:213`) takes health from a tanking player.
+  `died()` calls `onPlayerDeath` (`leveling.go:716`), which despawns the mobs and costs a corpse
+  run, then `revive` (`:754`). A session turns off `TrackHealth` on purpose (`health.go:222`), the
+  healing sim's mode that tracks every player's health and kills them (`player_death.go:10`).
+- **XP.** `mobKillXP` (`leveling_tables.go:123`) is Classic's, booked in `onMobDeath`
+  (`leveling.go:550`). There is no party split and no group bonus anywhere.
+- **Metrics.** `LevelingMetrics` (`proto/api.proto:585`): kills, XP, XP an hour, deaths, seconds in
+  combat, resting, searching and dead, mobs a pull, mobs on us, food, drinks, bandages. One set for
+  the one player.
+- **The healer AI exists, but only in the raid sim.** Heal targets `MostHurt`, `LowestHealth` and
+  `Tank` are unit references (`proto/common.proto:1420-1440`, `sim/core/heal_targets.go:26-129`),
+  with reaction time and stop-casting on overheal (`heal_sight.go`, `heal_comm.go`). The Holy tank
+  healer rotation is `ui/healing_priest/apls/holy_tank_healer.apl.json`. healbench and healscore
+  (`tools/healscore/healscore.go:166-281`) run it against a real tank player on a level 60 boss with
+  `TrackHealth` on. APL values already read another player's mana or health through `source_unit`
+  (`proto/apl.proto:451-467`), so the warrior's rotation can read the priest's mana as it is.
+- **Heal threat is booked but steers nothing.** A heal books half its effective healing as threat,
+  split over the mobs in combat (`sim/core/spell_result.go:147-175`, `BookSplitThreat`). It only
+  feeds metrics and `watchThreat` (`threat_check.go:73`), a check against a fixed tank threat rate.
+  Power Word: Shield books no threat (`sim/core/shield.go:33`, a TODO). There is no Fade spell. The
+  only target switching in the sim is the raid's tank list (`player_death.go:82`).
+- **Prayer of Mending** (`sim/priest/healing.go:163-616`): 5 charges, 30 sec, 10 sec cooldown. A
+  charge jumps to a random living player without one (`healing.go:594-613`), with no range check. In
+  a party of two that is always the other player.
+- **The plan tool is single-player.** `tools/levelingplan` reads `Players[0]` in `request.go:212`,
+  `weights.go:139` and `:156`, `search.go:106`, `training.go`, `tree_rules.go:125` and `main.go:234`.
+  Hours come from XP an hour per level (`plan.go:37`, `hours.go:181`).
+- **Weights divide by attack power.** `weightsRow.fill` (`tools/levelingplan/weights.go:232`) fails
+  when attack power adds nothing, which is always true for a priest. The metric is mobs killed in a
+  20-minute session on paired seeds (`pairedGain`).
+- **Talent routes** are pick orders (`LevelingTalentBuild`, `proto/ui.proto:494`). A pick's level
+  falls out of its place in the order (`tools/levelingplan/plan.go:82`). The priest's routes are
+  `ui/healing_priest/apls/leveling_plan_holy.json` and `leveling_plan_solo.json`.
+
+So what we have is a solo session and a raid healer. The duo joins them.
+
+## The model
+
+### The party
+
+Two players in one party of the raid: the warrior first (the lead, `Raid.tanks[0]`), the priest
+second (the follower). Both are the same level. Each brings its own plan's gear, talents and
+rotation for that level. The lead keeps everything the solo session does today: it searches, pulls,
+chain-pulls and fights, and the world code keeps reading `s.player`. The follower rides along.
+
+In the first phases the follower isn't in the 2D world. It stands with the warrior, every heal
+reaches, and no mob ever targets it. That's close to how we play: the priest follows, stands back
+and only heals. Phase 5 puts the priest in the world with its own position and threat.
+
+### Who the mobs hit, and threat
+
+Early phases: mobs hit the warrior only, as today. We still book the priest's heal threat per mob,
+and count the moments when the priest's threat on a mob passes the warrior's (110% in melee, 130%
+at range, Classic's rule). That count tells us how often the priest would pull a mob off the
+warrior, without simulating it.
+
+Phase 5 adds a real threat table:
+
+- Each mob keeps threat per player from what is booked today (damage, the warrior's stance
+  multipliers, heal threat split over the mobs in combat).
+- A mob switches to the priest when the priest's threat passes the warrior's by 30% (the priest
+  stands at range). Taunt and Mocking Blow bring it back.
+- Power Word: Shield gets Classic's threat. We don't know the rule yet (see Open questions), so it's
+  a constant we check against BayovCore's threat readings.
+- Fade (level 8): a temporary threat drop with its own cooldown. The priest casts it when a mob is
+  coming for it.
+- A mob on the priest runs to it and hits it, so the priest can take damage and die.
+
+### The priest's heal AI
+
+A new "Duo" rotation per level band, built from the Holy tank healer rotation, aimed at the warrior
+(`Tank` or `MostHurt`):
+
+- **Renew** on the warrior once it's in a fight and under about 90%, kept up while it keeps taking
+  damage.
+- **Power Word: Shield** on the warrior at the pull when a pack comes in, and only while mana is
+  high (the solo MVP found a shield on every pull costs more than it saves).
+- **Direct heals by deficit.** Lesser Heal, Heal, Flash Heal and Greater Heal, named by rank so the
+  priest downranks. The rank that covers the warrior's missing health is cheaper than the top rank,
+  and downranking is how Classic healers keep their mana. Flash Heal only when the warrior is low and
+  more than one mob is on it.
+- **Prayer of Mending** on the warrior on cooldown while it takes damage. In a duo its jump goes to
+  the priest and waits there until the priest is hit (see Open questions).
+- **Mana thresholds.** Above a high mark, heal freely and wand or Smite the warrior's target. Below a
+  low mark, only heal to keep the warrior alive. Wanding costs no mana and doesn't stop Spirit regen,
+  so it's the priest's free damage.
+- **Reaction time.** The heal sight's reaction delay (`heal_sight.go`) is a knob. We play two
+  characters at once, so it's longer than a raid healer's.
+
+The thresholds start hand-set, like the solo MVP's, and Phase 6 searches them.
+
+### The warrior with a healer
+
+A "With healer" rotation per band, copied from the Prot plan's rotations:
+
+- **Less eating.** Between fights the priest heals the warrior to full while its mana is above a
+  mark. The warrior eats only when the priest is low.
+- **Bigger pulls.** The chain-pull rules read the priest's mana (`currentManaPercent` with
+  `source_unit` set to the priest) next to the warrior's own health. With a fresh priest it takes
+  more mobs, with a dry one single mobs.
+- **No Victory Rush or Gore Drinker pressure.** They stay in the rotation but the rules for them
+  don't have to keep the warrior alive any more.
+
+### Rest and drinking together
+
+Classic's rules: you can only start drinking out of combat, and any action stands you up and ends
+the drink. A heal on someone in combat puts the healer in combat. So the follower has its own
+combat flag: set when it heals the warrior or attacks during a fight, cleared when the warrior's
+fight ends.
+
+Each player gets its own rest state (sitting, eating, drinking, food and drink left). Three ways to
+sync them, as an option, so the sim can compare them and report which is faster per level:
+
+1. **Wait.** After a fight both rest. The warrior doesn't pull until the priest has its mana mark.
+2. **Pull while it drinks.** The priest drinks out of combat. The warrior pulls the next mob when
+   its own health is fine. The priest keeps drinking until the warrior drops under a mark, then
+   stands up and heals. This is how duos usually play.
+3. **Warrior eats too.** Both sit at once, the warrior eats while the priest drinks, so neither
+   waits on the other.
+
+### XP
+
+Classic's party split: each living member gets a mob's XP times its level over the party's level
+sum, with no bonus under three players. At the same level that's half each. Whether a mob is gray
+goes by the highest level in the party. A dead member gets nothing. Thrill of Adventure works for
+each of us on our own (both have 1 point). Each player's hours come from its own share. At the same
+level both ding together, so the duo has one hours table.
+
+This is the big catch for the warrior. The duo kills a mob for half the XP, so it levels the warrior
+faster than it does alone only when it kills more than twice as fast as the warrior alone. The
+priest gains in any case, since it takes 201h alone.
+
+### Deaths
+
+- **The warrior dies.** Until Phase 5 the mobs can't turn to the priest. A session option picks what
+  happens: "wipe" (both make the corpse run, the safe guess) or "resurrect" (the mobs are done, the
+  priest drinks and casts Resurrection, the warrior comes back at that rank's health and mana).
+- **The priest dies** only from Phase 5, once mobs can reach it. Then the warrior fights on alone,
+  and the priest's corpse run is the priest's time lost. The duo only pulls again when both are up.
+
+### Metrics
+
+Per player: XP, XP an hour, deaths, seconds dead. For the duo: kills, mobs a pull, mobs on the
+warrior. For the priest: mana spent, mana from Spirit (in and out of the five-second rule), from
+Meditation, from drinks and from Thrill, overheal share, seconds drinking, drinks, seconds the
+warrior waited on the priest, and the threat count above. For the warrior: seconds eating, food.
+
+## Validation
+
+What we can check, and against what:
+
+- **Sanity tests first.** A priest that never casts must give the warrior's solo numbers when the
+  warrior plays its solo rotation. The two players' XP must add up to the mobs' XP. The priest's
+  mana must balance: spent equals regen plus drinks plus Thrill less the change in the bar.
+- **Known numbers.** Classic's party split (half each, no bonus under three), Forever's drinks and
+  food (`leveling_tables.go`), Meditation's 17/33/50% and Prayer of Mending's charges and cooldown
+  (client data, docs/healing_priest.md).
+- **The warrior's damage taken.** The warrior's solo logs (Rageless in Tirisfal Glades and
+  Silverpine Forest, 2026-11-28 to 2026-12-10 in `~/wow-combat-logs/forever/`) show how much the
+  mobs hit it per level. The duo's heal needs follow from that, so `tools/logcheck` can compare the
+  sim's damage taken per mob against them before any priest exists.
+- **Other priests' heals.** Oom's dungeon logs (Scholomance, Blackrock Spire, Stratholme, mostly
+  level 60) have party priests' heals and Prayer of Mending jumps in a five-player group. That
+  checks heal sizes and how PoM bounces, not leveling.
+- **The duo itself, once we play it.** The priest isn't made yet. After the first duo evening, both
+  clients' logs give: kill to next pull (`logcheck -pacing`), the priest's drink time (its Drink
+  auras), its mana over time (advanced logging puts the caster's power on each cast), heals per
+  fight, overheal, and deaths. BayovCore's threat readings (`<log>.threat*.jsonl.xz`) show how close
+  the priest gets to pulling a mob, and that's where we pin Power Word: Shield's threat. BayovCore's
+  XP records (the Ledger's XP group) show the split per kill on each character.
+
+The talent and weight answers (questions 1 and 2) compare builds in the sim, so they only need the
+model to be fair to both routes. The hours (question 3) need the duo logs to be trusted.
+
+## Phases
+
+Each lands alone, with tests, and leaves the solo session as it was. The first two answer
+question 1.
+
+| # | Phase | Size | Unlocks |
+|---|---|---|---|
+| 1 | Follower healer in the session | large | nothing alone, the base for all |
+| 2 | Duo plans, rotations and hours | medium | Q1, a first Q3 |
+| 3 | Duo report per level | small | Q3 |
+| 4 | Healer stat weights | medium | Q2 |
+| 5 | Threat, the priest in the world, its deaths | large | firmer Q1 to Q3 |
+| 6 | Search the duo's rotations | large | tuned Q1 to Q3 |
+| 7 | Dungeon packs (later, maybe) | large | dungeon healing |
+
+### 1. Follower healer in the session (large)
+
+`sim/core/leveling*.go`, `proto/common.proto`, `proto/api.proto`.
+
+- `newLevelingSession` takes the lead (`Raid.tanks[0]`, else the first player) and one follower.
+  More than two players, or two at different levels, is an error for now.
+- Per-player rest state: sitting, eating, drinking, food and drink left. `spell.go:594` checks the
+  caster's own sitting. A cast stands the caster up and ends its drink. `LevelingRest` and
+  `LevelingBandage` act for the player whose rotation calls them.
+- The follower's combat flag, and the three rest syncs as a `LevelingOptions` field.
+- The XP split in `onMobDeath`, and per-player XP and deaths.
+- The death option (wipe or resurrect).
+- The new metrics, the priest's on its own `LevelingMetrics`.
+- Tests: the sanity tests above, a hand-made two-player request with the healing priest's tank
+  healer rotation at level 30, drinking rules (no drink in combat, a heal ends a drink).
+
+### 2. Duo plans, rotations and hours (medium)
+
+`tools/levelingplan`, `ui/healing_priest/apls`, `ui/tank_warrior/apls/leveling_plan_prot.json`
+(the Prot plan, `tools/levelingplan/configs/undead_warrior_leveling_prot.json` on the command line).
+Don't touch the training code.
+
+- A config field `partner` that names a second plan config. `planner.request` builds a party of
+  both for each level, with `Raid.tanks` set to the warrior. Only the request and `-hours` paths
+  learn about the partner. Search, training and weights stay single.
+- The priest's "Duo" rotations (1, 20, 40) and the warrior's "With healer" rotations, hand-set.
+- `-hours` with a partner reports the duo's hours, deaths of each, and the priest's drink time.
+- The question 1 run: the warrior's Prot plan with each priest route, levels 36 to 50 (the only
+  levels where they differ), gear seeds 21 to 28, 400 sessions a level. Then the whole 1 to 60 for
+  both, since it's cheap. Write the answer into docs/leveling_priest.md.
+
+### 3. Duo report per level (small)
+
+- A table per level: hours, kills an hour, mobs a pull, the priest's mana spent and where it came
+  from, seconds drinking, drinks, overheal, the warrior's food, deaths of each, the threat count.
+- Hours 1 to 60 as a duo next to the warrior alone (96.4h) and the priest alone (201.2h).
+- Which rest sync wins at each level.
+- A "Duo" section in docs/leveling_priest.md and docs/leveling_warrior.md.
+
+### 4. Healer stat weights (medium)
+
+`tools/levelingplan/weights.go`.
+
+- Probes go on the partner when one is set: healing power, spell power, MP5, Spirit, Intellect,
+  crit, Stamina, wand DPS. The unit is healing power instead of attack power.
+- The metric stays the duo's kills a session on paired seeds. When healing power adds nothing
+  above the noise (the priest never runs dry, so its stats can't speed the duo), we don't fail as
+  today. We fall back to the seconds the warrior waits on the priest and the priest's drink time per
+  session, which is where the priest's stats show up, and say so in the row.
+- Rows every 5 levels, as for the other classes. Write `ui/healing_priest/leveling_weights.json`,
+  then BayovCore's `update-leveling-weights` skill takes them in.
+- Because the priest's gear plan is judged with these weights, run the gear plan and the weights
+  once more after the first pass.
+
+### 5. Threat, the priest in the world, its deaths (large)
+
+- A threat table per mob, from what is booked today. Mobs switch target at 110% in melee and 130%
+  at range, and the warrior's taunts bring them back.
+- The priest has a position. It follows the warrior and stands 20 to 30 yards back from the fight.
+  Heals need range (40 yards), and Prayer of Mending's jump needs 20.
+- Power Word: Shield's threat, Fade, and the mob's run to the priest.
+- The priest takes damage and can die, with its own corpse run. `health.go:222` gets a duo case
+  that tracks both players' health.
+- Re-run the question 1 to 3 numbers and say what moved.
+
+### 6. Search the duo's rotations (large)
+
+- A rotopt template for the pair (`tools/rotopt`, like `warrior_tank.go` and `shaman_enh.go`): the
+  warrior's pull size against the priest's mana, the priest's heal marks, ranks and when to wand.
+- The audit loop (`orchestration/auditor_leveling.md`) on the duo.
+- Re-run the talent comparison and the weights on the searched rotations.
+
+### 7. Dungeon packs (later, maybe, large)
+
+Four mobs one or two levels above, as in the warrior's pack checks, with three damage stand-ins.
+Prayer of Mending bounces for real in a party of five, so this is where the talent order could flip.
+
+## Risks
+
+- **The duo may level the warrior slower than alone.** Half the XP per kill needs twice the kill
+  speed. The sim will show it. It doesn't mean the duo is wrong, since the priest gains a lot.
+- **Quest XP is left out.** Quests give each of us the full XP, and only mob kills split. The
+  session only grinds, so it understates what the duo gains while questing.
+- **Prayer of Mending is weak in a duo.** After its first heal it sits on the priest. That pushes
+  question 1 toward Meditation first, but it's a fact of the duo, not a flaw of the model. Dungeons
+  could say the opposite.
+- **We play two characters at once.** How fast the priest reacts, and whether it wands at all,
+  depends on how we drive it. A wrong guess shifts the hours, but both talent routes get the same
+  guess.
+- **No threat until Phase 5.** The early phases can't show the priest pulling mobs or dying.
+  The threat count is our warning.
+
+## Open questions for the user
+
+1. **When does the duo start?** The warrior is already leveling. The sim assumes both at the same
+   level from 1. If the priest starts later, the split and gray mobs change, and we'd sim from the
+   level you'll meet at.
+2. **How do you drive the priest?** Switching windows, key broadcasting, or macros on the
+   warrior's keys? This sets how fast the priest reacts and whether it wands or Smites in fights.
+3. **Do you wait for the priest to drink?** Or keep pulling single mobs while it drinks? The sim
+   can compare both, but it should default to what you'd do.
+4. **How close does the priest stand?** Within 20 yards, Prayer of Mending can jump back to the
+   warrior once the priest is hit. Further back, its jumps are mostly lost.
+5. **When the warrior dies, what usually happens?** Does the priest die too (wipe) or get away and
+   resurrect it? Until Phase 5 the sim needs one of the two.
