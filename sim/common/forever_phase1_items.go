@@ -130,13 +130,14 @@ func init() {
 	// Wyr'raendor, the Rotcleaver: +30 Attack Power against Elementals, and a chance on hit
 	// (spell 1306622) to deal 105 to 147 Nature damage to the target and its nearest ally, three
 	// times as much to Plants and Undead. Neither the client data we have nor wowsims/forever gives
-	// its rate, so it is the 1 PPM of a usual Classic weapon proc (Need to Verify). A boss fight
-	// has no nearest ally, so we deal the damage to the target only.
+	// its rate. On Forever's Warcraft Logs (2026-12-12) it was 2.94 procs a minute of the wearer's
+	// fight time, from 93 procs (3 players, 7 fights), so we use 2.9. A boss fight has no nearest
+	// ally, so we deal the damage to the target only.
 	registerIfKnown(WyrraendorTheRotcleaver, func() {
 		core.RegisterItemConditions(WyrraendorTheRotcleaver, core.MobTypeCondition(proto.MobType_MobTypeElemental),
 			core.MobTypeCondition(proto.MobType_MobTypeUndead), core.ConditionVsPlants)
 		plantOrUndead := isMobFamily(proto.MobFamily_MobFamilyPlant)
-		newForeverWeaponProc(WyrraendorTheRotcleaver, "Wyr'raendor, the Rotcleaver", foreverProc{PPM: 1, SpellID: 1306622,
+		newForeverWeaponProc(WyrraendorTheRotcleaver, "Wyr'raendor, the Rotcleaver", foreverProc{PPM: 2.9, SpellID: 1306622,
 			School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic, DmgMin: 105, DmgRange: 42,
 			VsMultiplier: 3, Vs: func(target *core.Unit) bool {
 				return target.MobType == proto.MobType_MobTypeUndead || plantOrUndead(target)
@@ -228,11 +229,20 @@ func init() {
 
 // The rates of the Phase 1 procs. Their client rows state 100% and no rate (client 1.60.1.71346
 // SpellAuraOptions), so the server sets them.
+//
+// We measured the ones we could on Forever's Warcraft Logs (2026-12-12, about 186 Onyxia, Hyjal
+// and Barrow Deeps reports). A rate is procs per minute of the wearer's fight time. That counts
+// downtime against it, but yellow hits for it, so for a two-hander mostly swinging white it is
+// close to the PPM the sim wants.
+//
+// Abysswalker Greathammer is 2.39 from 161 procs (6 players, 14 fights). Soulrip Staff is 0.61
+// per minute of casting from 39 procs (2 warlocks). Secare'alas and Prism of Duality had no
+// wearers, so they stay at the 1 PPM of a usual Classic proc (Need to Verify).
 const (
-	abysswalkerPPM    = 1.0
+	abysswalkerPPM    = 2.4
 	secarealasPPM     = 1.0
 	prismOfDualityPPM = 1.0
-	soulripStaffPPM   = 1.0
+	soulripStaffPPM   = 0.6
 )
 
 // foreverSpellcastProc is a Forever "chance on harmful spellcast" to deal DmgMin to DmgMin +

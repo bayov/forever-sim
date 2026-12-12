@@ -559,6 +559,11 @@ func init() {
 }
 
 // The rates of the procs above whose client rows state none, so the server sets them.
+//
+// Malown's Slam procs 1.33 times a minute on Forever's Warcraft Logs (2026-12-12), but its
+// Strength buff (17499) only went up 0.51 times a minute. The bosses there are immune to the
+// stun, and the buff seems to need it to land. We sim bosses, so we use the buff's rate. It
+// comes from only 18 buffs (2 players), so it's Need to Verify.
 const (
-	malownsSlamPPM = 1.0
+	malownsSlamPPM = 0.5
 )
