@@ -170,7 +170,8 @@ sections 2 and 6 have the format).
 - **What we think**: logcheck has no spec for warriors, so none of the warrior's play is checked.
 - **Next step**: change `export.go` to pick the spec from the history's talents, or make the audit skip warrior windows with one line instead of an error. Not changed in an unattended run.
 - **Dec 1 update**: the warrior played again in `120126_185614` (Dec 1, same character): `18:57:52 to 19:07:05` (183 attacks) and `19:08:58 to 19:18:03` (152, ends at level 7 to 8) fail the same way. `19:18:17` (32 attacks) is skipped as too small. 5 warrior windows now error on every run.
-- **Status**: open, first seen 2026-11-30, last updated 2026-12-01.
+- **Dec 13 update**: the warrior played on Dec 9, 12 and 13 (same character), 11 more windows error the same way and no Shaman window is new: `120926_213530` (`21:35:53` 618 attacks, `22:30:56` 115), `121226_163214` (`16:36:38` 119, `17:21:55` 409, `17:41:42` 152, `17:44:20` 524, `17:51:44` 201, `17:56:07` 143, `19:26:25` 89, `19:35:46` 442) and `121326_010909` (`01:09:10` 673). About 2,900 warrior attacks went unchecked. Build is still 71346 (build lens: nothing changed since the Dec 9 check under Watching).
+- **Status**: open, first seen 2026-11-30, last updated 2026-12-13.
 
 ### Lightning Bolt raw reads 11 to 29 percent high since Dec 9 because we only cast it at 5 stacks
 
