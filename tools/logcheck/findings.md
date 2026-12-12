@@ -27,7 +27,8 @@ sections 2 and 6 have the format).
 - **Dec 1 update**: `113026_185928` (Nov 30, 14 windows) and `120126_102450` (Dec 1), flagged hits only, summed log vs sim by mob level. Magma Totem 1.010 at 58 (321 hits), 1.003 at 59 (374), 1.007 at 60 (261), 1.020 at 61 (348), 1.058 at 62 (129), 1.095 at 63 (27). Flame Shock ticks 1.031 at 58, 1.023 at 60, 1.034 at 61 (245), 1.058 at 62 (215), 1.094 at 63 (46). Earth Shock 1.009 at 60 (29), 1.035 at 61 (60), 1.058 at 62 (11), 1.093 at 63 (6). Fire Nova 1.019 at 60 (70), 1.032 at 61 (38), 1.068 at 62 (12). Cloud of Chained Essence 1.025 at 61 (18). Same curve as before, and the biggest sample yet at 61 and 62.
 - **Dec 9 update, melee by mob level** (an audit of the user's white swings, Nov 5 to Dec 1, with the log's attack power field corrected, notes.md All classes; 20,597 clean two-hander swings, raw over the predicted raw): 0.999 at 60 (1099 hits), 1.025 ± 0.003 at 61 (466), 1.051 ± 0.004 at 62 (185), 1.085 ± 0.007 at 63 (66), with the player at 60. While leveling, mobs 1 to 3 levels above the player show nothing (1.000, 1108 hits), so it follows the mob's level above 60, not the gap. The same curve as the spells above. By the player's level (from the threat files' level, Nov 12 to 13): player 59 against a level 60 mob 1.001 ± 0.004 (95 hits) and against 61 1.026 ± 0.009 (42), the same as player 60 against 61 (1.026 ± 0.003, 386); players 50 to 58 against mobs up to 60 stay at 0.99 to 1.01. So it is the mob's own level above 60, whatever the player's. wowsims/forever has no such factor either (its attack table's damage multiplier is 1 at every level). Scripts: the session's scratchpad sbf_audit/audit/a_*.py (not kept).
 - **Decision (2026-12-09)**: the user waits for raid logs before the sim gets the factor: check whether it holds inside raids (level 63 bosses, raid trash at 61 to 62), melee and fixed-damage spells, then ask again.
-- **Status**: open, first seen 2026-11-16, last updated 2026-12-09 (melee by mob level).
+- **Dec 12 update, raid logs and the level 63 step shrinks**: `121126_131423` and `121126_221953` (Dec 11 to 12, 100+ windows run, spells and melee), flagged hits only. Inside the raid: Onyxia (level 63, 12 fights, `121126_131423` `20:31:27`) has Flame Shock ticks 0.999 (200 hits), Magma Totem 1.009 (172), Earth Shock 0.999 (50) log over sim, so no step at all on a raid boss. Dungeon level 63 mobs (Amethrax `23:10:52`, Broodweaver Arrax and Khalith `00:35:10`, Well of Sorrow `01:07:12`) give Magma Totem 1.013 to 1.032 (about 620 hits), Flame Shock ticks 1.035 to 1.089 (about 500), Earth Shock 1.035 to 1.051 (84). At 61 (Magma Totem 0.97 to 0.99, about 3400 hits) and 62 (1.01 to 1.05, 270) the same windows sit lower than the Nov curve (1.02 at 61, 1.06 at 62, 1.09 at 63). Melee on level 61 to 63 mobs is 0.94 to 0.95 log over sim (about 500 hits), not the 1.025 to 1.085 of Dec 9. The sim's own hit moved (Magma Totem 95.9 at 61, was 90.7 on Nov 26) with the user's new gear, so the baseline differs, and the build changed to 71346 on Dec 9. The step from 61 to 63 is now about 3 to 5 percent on spells instead of 7 to 8, and zero on Onyxia. So the factor may be a dungeon and battleground thing, or smaller since build 71346. The `15:2x` to `15:46` windows of Dec 11 (Blackrock Spire, level 60 to 62) read 1.12 to 1.22 on everything, the sheet gap (Nature power -97, Rallying Cry of the Dragonslayer and other buffs the sim lacks) explains that, not the level.
+- **Status**: open, first seen 2026-11-16, last updated 2026-12-12 (raid logs: Onyxia shows no level step, the dungeon step is smaller).
 
 ### Fiery Weapon rounding
 
@@ -103,6 +104,14 @@ sections 2 and 6 have the format).
 - **Nov 28 update**: `112726_110830` after 19:35 (the new windows, 444 casts): 50 came before 7.9 sec after the previous one (11%, gaps 1.6 to 5.6 at the low end), so it is not rarer than the 7.5% before. Same cause open.
 - **Status**: open, first seen 2026-11-27, last updated 2026-11-28.
 
+### Flame Lash hits 3 times harder on Blackhand, Bloodaxe and Firebrand mobs
+
+- **Flag**: `Flame Lash (27655): raw` (NEW), levels 54 to 63. Found by the audit (windows `121126_131423` `14:48` to `15:46`, `120926_212011` `23:34:25`).
+- **Windows**: our Flame Lash (Heart of Wyrmthalak) has 534 hits in `121126_131423` and `121126_221953`. 40 of them have a raw of 300 to 554 (non-crit 376 to 554, crits amount 1.5 times the raw), all on Blackhand, Bloodaxe and Firebrand mobs (Blackhand Elite 7 of 7 hits, Assassin 5 of 5, Bloodaxe Evoker 4 of 4, Iron Guard 4 of 4, Firebrand Grunt 3 of 3...). Every other target, about 490 hits, is 109 to 184 and averages 138 to 147 against the sim's 112 to 168 (140). Another player's Flame Lash on a Scarshield Legionnaire also showed raw 472 (`14:48:14.958`). The Dec 9 `23:34` window (level 61, 6 hits, 419 avg) is the same kind.
+- **What we think**: not the level scaling and not the sim's roll. Some Blackrock Spire mobs take about 3.3 times the fixed Fire damage (a vulnerability the server gives these mobs, or a debuff on them we didn't find in the aura list). It only moves the sim when it fights those mobs, and the sim's mob has no such trait.
+- **Next step**: read the SPELL_AURA_APPLIED list on a Blackhand Elite at the time of a big hit (`14:48` to `15:44` Dec 11) for a Fire vulnerability, and check whether Magma Totem or Fiery Weapon also hit 3 times harder on the same mobs (the Magma Totem raw reads 108 vs 95 in `15:37:55`, only 1.14).
+- **Status**: open, first seen 2026-12-12.
+
 ## logcheck issues
 
 ### Sheet Attack power far from the sim's on some exports
@@ -162,6 +171,28 @@ sections 2 and 6 have the format).
 - **Next step**: change `export.go` to pick the spec from the history's talents, or make the audit skip warrior windows with one line instead of an error. Not changed in an unattended run.
 - **Dec 1 update**: the warrior played again in `120126_185614` (Dec 1, same character): `18:57:52 to 19:07:05` (183 attacks) and `19:08:58 to 19:18:03` (152, ends at level 7 to 8) fail the same way. `19:18:17` (32 attacks) is skipped as too small. 5 warrior windows now error on every run.
 - **Status**: open, first seen 2026-11-30, last updated 2026-12-01.
+
+### Lightning Bolt raw reads 11 to 29 percent high since Dec 9 because we only cast it at 5 stacks
+
+- **Flag**: `Lightning Bolt (15208): raw` (17 windows flagged Dec 9 to 12, levels 54 to 63). Found by the audit.
+- **Windows**: per day the log over sim raw is 1.14 to 1.29 (Dec 9, 26 hits), 1.11 to 1.15 (Dec 10, 54 hits), 1.05 to 1.20 (Dec 11 to 12, 178 hits). Before Dec 9 it was 0.98 to 1.05 on every day back to Nov 12. `121126_221953` `00:35:10`: log 1241 to 1446 (avg 1334, 32 bolts), sim 603 to 1492 (avg 1115).
+- **What we think**: Maelstrom Weapon's new 15% Lightning Bolt damage at 5 stacks (live Dec 7, build 71309 and 71346). The user casts the bolt almost only at 5 stacks (668 of 724 bolts Dec 9 to 12, raw avg 1146 at 5 stacks against 702 at 0), while the sim's replay casts at 0 to 5 stacks. The log's range fits the sim's top end (1241 to 1446 against 1492), so the damage per stack looks right. It is the rotation, not the hit. The comparison should only use the sim's casts at the same stack count.
+- **Next step**: have logcheck compare Lightning Bolt raw by stack count (or only the sim's 5 stack bolts) so the row stops flagging.
+- **Status**: open, first seen 2026-12-12.
+
+### Our own engineering and trinket uses read as "the sim never did it"
+
+- **Flag**: `Solid Dynamite (12419): never` (3 windows), `Goblin Sapper Charge (13241): never` (2), `Sigmoid Revenge (1291099): never` and `procs` (Dec 10 `17:20:54`, 15.1 per 100 swings), `Dragonbreath Chili (15851): never` and `procs` (4 windows, 4.5 to 30.6 per 100 swings). Levels 56 to 63.
+- **What we think**: the user throws dynamite and sapper charges in Blackrock Spire and Maraudon, and Adaptive Combat Assistant's Sigmoid Revenge (the shield's nova, `sim/common/item_effects.go:3400`) fires when the shield is hit. The replay uses none of these, so they flag. Dragonbreath Chili is the open check in notes.md (the sim gives none from an item's strike since 2026-12-07). The two logs have 42 chili procs by us and 264 Brain Hacker hits, and only 1 of the 42 procs sits next to a Brain Hacker hit (clusters mix strikes, so it is a weak sign that item strikes don't proc it). The logs don't show our chili buff, so there is no uptime to compare.
+- **Next step**: add `known.json` entries for Solid Dynamite, Goblin Sapper Charge and Sigmoid Revenge (explosives and shield reaction logcheck doesn't replay). For the chili check, find the 15906 eat cast by us (it isn't in these two logs) and count Brain Hacker hits and white swings while it is up.
+- **Status**: open, first seen 2026-12-12.
+
+### Flame Lash partial resists on fire-resistant mobs
+
+- **Flag**: `Flame Lash (27655): partial` (NEW, 9 windows, 100% of landed hits at levels 56 to 59 in `20:31:27`, 5 of 7 at level 61 `15:37:55`).
+- **What we think**: the same cause as Magma Totem's partials (Fire-resistant dragonkin and Blackhand mobs in Blackrock Spire, Upper and Lower, Rage Talon Dragonspawn among them), and the sim's mob has no resistances (Done: "Partial resists on resistant mobs").
+- **Next step**: add `Flame Lash (27655): partial` to `known.json` with that reason.
+- **Status**: open, first seen 2026-12-12.
 
 ## Watching
 
@@ -240,6 +271,12 @@ sections 2 and 6 have the format).
 - **What we think**: chance in a small window. Over the whole logs the tick crit rate is 143 of 823 (17.4%) on Nov 30 and 118 of 657 (18.0%) on Dec 1, in line with the sim's 17 to 21%.
 - **Next step**: none unless it shows again.
 - **Status**: watching, first seen 2026-12-01.
+
+### Build 71346 (Dec 9) checked, one-off flags of Dec 9 to 12
+
+- **Build**: the client went from 71309 to 71346 on Dec 9 (`BUILD_VERSION` stayed 1.60.1). The Shaman rows that changed (Call of Thunder mana cost, Lightning Mastery cooldown 180 to 120, Maelstrom Weapon spell hit and Lightning Bolt damage, the Naxxramas Shaman Tank 2P) are already in `sim/shaman/talents.go` (notes.md "From Blizzard's 2026-12-04 class tuning"). The 6 item rows that changed (Huge Quartz Gem, Gold Nugget and 4 others) are not ours. Nothing to add.
+- **One-off flags**, none seen in any other window: `Cloud of Chained Essence (1300240) ticks: immune` 5 of 18 at level 59 (`121126_131423` `14:36:59`), `Fire Nova (408428): crit` 5 of 5 at level 58 (`14:54:27`), `Windfury Weapon (439440): block` 1 of 6 at level 60 (`15:25:40`), `Brain Hacker (17148)` 71.4 per 100 swings in 7 swings at level 62 (`121126_221953` `23:40:46`).
+- **Status**: watching, first seen 2026-12-12.
 
 ## Done
 
