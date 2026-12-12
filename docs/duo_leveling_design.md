@@ -2,11 +2,12 @@
 
 A design for leveling our Protection warrior and Holy priest together in one leveling session. The
 warrior tanks and kills. The priest follows it (two accounts, the priest on /follow) and heals it.
-Phases 1 and 2 are built (2026-12-12), the rest isn't. Later agents build it in the phases at the
+Phases 1 to 4 are built (2026-12-12), the rest isn't. Later agents build it in the phases at the
 end, and each phase lands on its own.
 
 Read first: docs/leveling_sim.md (the session), docs/leveling_warrior.md (the warrior's Prot plan,
-96.1h alone), docs/leveling_priest.md (the priest's MVP, 201.2h alone, the duo's hours and heal ranks),
+96.1h alone), docs/leveling_priest.md (the priest's MVP, 194.1h alone, the duo's hours, report, heal ranks and
+weights),
 docs/healing_sim.md and docs/healing_priest.md (the healer AI we already have).
 
 ## What it must answer
@@ -14,10 +15,9 @@ docs/healing_sim.md and docs/healing_priest.md (the healer AI we already have).
 1. **The priest's talent order.** The default route takes Meditation at 37 to 39 and Prayer of
    Mending at 50. The other route takes Spiritual Guidance, Spiritual Healing and Prayer of Mending
    first (Prayer of Mending usable at 40) and Meditation at 47. Which one levels the duo faster?
-2. **The priest's real leveling stat weights** by level range. Today's are hand-set guesses
-   (`ui/healing_priest/leveling_weights.json`: healing power 1.0, MP5 2.0, Spirit 0.8, Intellect
-   0.7, crit 5 and hit 0.5 per 1%). We want them measured as duo speed or as the priest's mana
-   sustain.
+2. **The priest's real leveling stat weights** by level range, measured as duo speed. They were
+   hand-set guesses (healing power 1.0, MP5 2.0, Spirit 0.8, Intellect 0.7, crit 5 and hit 0.5
+   per 1%) until phase 4.
 3. **What the duo costs per level:** time and mana, hours from 1 to 60 as a duo, deaths of each,
    and how long the priest drinks.
 
@@ -230,8 +230,8 @@ question 1.
 |---|---|---|---|
 | 1 | Follower healer in the session | large | nothing alone, the base for all |
 | 2 | Duo plans, rotations and hours | medium | Q1, a first Q3 |
-| 3 | Duo report per level | small | Q3 |
-| 4 | Healer stat weights | medium | Q2 |
+| 3 | Duo report per level (built) | small | Q3 |
+| 4 | Healer stat weights (built) | medium | Q2 |
 | 5 | Threat, the priest in the world, its deaths | large | firmer Q1 to Q3 |
 | 6 | Search the duo's rotations | large | tuned Q1 to Q3 |
 | 7 | Dungeon packs (later, maybe) | large | dungeon healing |
@@ -366,28 +366,64 @@ For phase 3 and later:
 - The healer stat weights (phase 4) should measure damage too: Spirit and spell power feed Smite,
   and mana regen sets how much it casts.
 
-### 3. Duo report per level (small)
+### 3. Duo report per level (small, built 2026-12-12)
 
-- A table per level: hours, kills an hour, mobs a pull, the priest's mana spent and where it came
-  from, seconds drinking, drinks, overheal, the warrior's food, deaths of each, the threat count.
-- Hours 1 to 60 as a duo next to the warrior alone (96.1h) and the priest alone (201.2h).
-- Which rest sync wins at each level.
-- A "Duo" section in docs/leveling_priest.md and docs/leveling_warrior.md.
+Built in `tools/levelingplan/duo_report.go` (tests in `duo_test.go`). Results in
+docs/leveling_priest.md, "Duo report".
 
-### 4. Healer stat weights (medium)
+- **Per spell and rank.** A duo's `-hours` rows now hold the follower's casts, mana, effective
+  healing and damage an hour by spell and rank (`spells`, like "Heal 3"), from the sim's action
+  and resource metrics. A rank's mana is what it spent, so the spells add up to `mana_spent`.
+  Prayer of Mending's heal takes its rank from the action's tag.
+- **Mana.** Where the follower's mana came from an hour (in and out of the five-second rule,
+  drinks, Thrill, the rest), the part spent on heals, and its effective healing's part of its
+  output.
+- **`-report duo.md`** writes markdown tables per band and level: hours next to the other plans in
+  `-in` (each of us alone), kills an hour, mobs a pull, deaths of each, the warrior's eating,
+  waiting and food, the priest's drinking and drinks, threat passes, the priest's mana, output, and
+  heal casts by rank.
 
-`tools/levelingplan/weights.go`.
+What it found (gear seeds 21 to 28, 400 sessions a level, with phase 4's weights):
 
-- Probes go on the partner when one is set: healing power, spell power, MP5, Spirit, Intellect,
-  crit, Stamina, wand DPS. The unit is healing power instead of attack power.
-- The metric stays the duo's kills a session on paired seeds. When healing power adds nothing
-  above the noise (the priest never runs dry, so its stats can't speed the duo), we don't fail as
-  today. We fall back to the seconds the warrior waits on the priest and the priest's drink time per
-  session, which is where the priest's stats show up, and say so in the row.
-- Rows every 5 levels, as for the other classes. Write `ui/healing_priest/leveling_weights.json`,
-  then BayovCore's `update-leveling-weights` skill takes them in.
-- Because the priest's gear plan is judged with these weights, run the gear plan and the weights
-  once more after the first pass.
+- 140.8h as a duo, against 96.1h for the warrior alone and 194.1h for the priest alone.
+- Nobody dies, the warrior never eats or waits, and the priest drinks only at 10 to 19 (2.4% of
+  the time). It spends 60% to 95% of its mana on damage.
+- The heal ranks: Renew and Power Word: Shield at the top rank, Lesser Heal 1 to 3 below 20, Heal
+  3 and 4 from 30, Greater Heal 1 and 2 in the 50s. Flash Heal never, Prayer of Mending almost
+  never.
+- Rest sync: Pull While Drinking is 0.13h ± 0.01 faster than Wait over 1 to 60 and wins every band
+  by a hair. Eat Too is 0.02h slower. It barely matters, since the priest hardly drinks.
+
+### 4. Healer stat weights (medium, built 2026-12-12)
+
+Built in `tools/levelingplan/weights.go` (tests in `hours_test.go`). Results in
+docs/leveling_priest.md, "Stat weights", and `ui/healing_priest/leveling_weights.json`.
+
+- **Probes.** A healer (a `healing...` spec) gets its own: healing power, spell power,
+  damage-only and Holy power, MP5, Spirit, Intellect, crit, hit, Stamina and wand DPS. Forever's
+  gear hit and crit count for spells and the wand alike, so one probe of each (MeleeHit and
+  MeleeCrit, which judge both kinds in the weights file).
+- **In the duo.** When the config names a partner, the probes go on our player in the duo's
+  session, and the metric is the duo's kills on paired seeds.
+- **The unit** is healing power when it adds more than its noise and at least half of what spell
+  power adds, else spell power. The row says which (`unit`, `mobsPerUnit`), and the rounds of a
+  level are put in one unit. The design's fallback to the warrior's waiting and the priest's
+  drinking wasn't needed: the priest's stats show up in the kills, through its damage.
+- `-levels` now works with `-weights` too.
+
+What it found (gear seeds 21 to 24, 400 sessions a probe, 2 rounds, about an hour):
+
+- Healing power barely matters: 0.24 to 0.27 of spell power at 10 to 15, 0 to 0.04 from 20. So the
+  file is in spell power units, and damage-only power is worth as much as spell power.
+- MP5 1 to 3, Spirit 0.4 to 0.9, Intellect 0.1 to 0.9, crit 1.5 to 3.7 and hit 4 to 10 per 1%
+  (from 25), wand DPS 6 to 12, Stamina about 0.3 (Touch of the Grave).
+- The new weights buy damage, so the duo went from 142.5h to 140.8h, and the priest alone from
+  201.2h to 194.1h.
+
+For later: dungeon and raid healing weights need a heal fight that healing power can speed up.
+healbench's level 60 raids are saturated (extra healing changes nothing), and its Holy raid
+rotation casts mostly Flash Heal and no Renew, far from what top Hyjal priests cast (Renew 43% of
+healing, Prayer of Mending 32%).
 
 ### 5. Threat, the priest in the world, its deaths (large)
 

@@ -57,15 +57,13 @@ for the command line. Both play the same rotations. Measured 2026-12-12.
 
 What every number assumes: solo grinding, mobs 1 level below us in a camp, single pulls (the
 rotation never looks for a second mob), 1 point of Thrill of Adventure, Talented (the first talent
-at 5), the leveling gear plan judged by hand-set weights (`ui/healing_priest/leveling_weights.json`),
+at 5), the leveling gear plan judged by the duo's weights (`ui/healing_priest/leveling_weights.json`),
 the Undead warrior's quest route for quest rewards, food and water, no potions or outside buffs.
 The hours compare builds. They aren't a forecast.
 
-The leveling weights are hand-set healer guesses, not measured, until a duo or heal sim exists
-(2026-12-12), since we mostly heal our warrior. Next to healing power 1.0: spell power 1.0, Holy and
-damage-only power 0.3, MP5 2.0, Spirit 0.8, Intellect 0.7, crit 5 and hit 0.5 per 1%, Stamina 0.5,
-wand DPS 1.0. BayovCore's Upgrades uses the same numbers ("Priest leveling"). They judge the solo
-gear plan too, so its hours here came from the older, damage-first weights.
+The leveling weights are measured in the duo (2026-12-12, "Stat weights" below): next to spell
+power, damage-only power is worth as much and healing power almost nothing. They judge the solo
+gear plan too.
 
 ### The healing route (default)
 
@@ -112,14 +110,17 @@ Power Word: Shield 3, Holy Specialization 5 (25-29), Penance at 30 (its spell co
 
 ### Hours
 
-1 to 60, gear seeds 21 to 28, 400 sessions a level:
+1 to 60, gear seeds 21 to 28, 400 sessions a level, the gear judged by the duo's measured weights
+(2026-12-12):
 
 | Plan | Hours | Deaths | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
 |---|---|---|---|---|---|---|---|---|
-| Leveling: Holy healer | 201.2 ± 1.0 | 17.6 | 2.9 | 10.8 | 20.8 | 35.1 | 55.4 | 76.2 |
-| Leveling: Solo 21/23/7 | 187.4 ± 0.7 | 22.1 | 2.8 | 10.5 | 19.2 | 32.3 | 52.6 | 69.9 |
+| Leveling: Holy healer | 194.1 ± 1.0 | 20.9 | 2.9 | 10.8 | 20.4 | 33.7 | 52.9 | 73.3 |
+| Leveling: Solo 21/23/7 | 181.8 ± 0.8 | 24.1 | 2.8 | 10.5 | 18.9 | 31.2 | 50.5 | 67.8 |
 
-The solo route is 13.8h (7%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
+With the hand-set healer weights they took 201.2h and 187.4h: the measured weights buy damage.
+
+The solo route is 12.3h ± 0.2 (6%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
 Light). We still default to the healing route, because we heal far more than we kill alone. The
 warrior's plan takes 96.1h on the same terms, so a Holy priest grinding alone takes about twice as long.
 
@@ -188,7 +189,7 @@ What it says:
 - Prayer of Healing is the worst per mana (0.5 to 0.7 for each of us), even counted twice.
 
 The Duo rotation (below) casts heals by deficit, biggest rank first, and so follows these ranks
-for Heal and Greater Heal. A cast count per rank from the duo session is phase 3's report.
+for Heal and Greater Heal. What it casts, rank by rank, is in "Duo report" below.
 
 <details>
 <summary>Every rank, every 4 levels</summary>
@@ -617,14 +618,17 @@ for Heal and Greater Heal. A cast count per rank from the duo session is phase 3
 
 ## Leveling as a duo
 
-The duo session (docs/duo_leveling_design.md, phases 1 and 2, 2026-12-12): our Prot warrior's plan
+The duo session (docs/duo_leveling_design.md, phases 1 to 4, 2026-12-12): our Prot warrior's plan
 (docs/leveling_warrior.md) leads and tanks, and the Holy priest follows and heals it, both at the
 same level with their own gear, talents and rotations. Each kill's XP is split in half. The configs
 are `tools/levelingplan/configs/undead_priest_leveling_duo.json` (the healing route) and
 `undead_priest_leveling_duo_pom.json` (Prayer of Mending first), which name the warrior's config as
 their `partner`:
 
-    go run --tags=with_db ./tools/levelingplan -hours -in undead_priest_leveling_duo.json -first-gear-seed 21 -sessions 400 -out duo.json
+    go run --tags=with_db ./tools/levelingplan -hours -in undead_priest_leveling_duo.json,undead_warrior_leveling_prot.json,undead_priest_leveling_holy.json -first-gear-seed 21 -sessions 400 -out duo.json -report duo.md
+
+`-report` writes the duo's report per band and level as markdown ("Duo report", below), with the
+other two plans' hours (each of us alone) as columns.
 
 The priest plays the "Duo" rotation (`ui/healing_priest/apls/leveling_duo.apl.json`, hand-set):
 
@@ -649,22 +653,24 @@ alone already chain pulls and almost never rests.
 
 ### Hours as a duo
 
-1 to 60, gear seeds 21 to 28, 400 sessions a level:
+1 to 60, gear seeds 21 to 28, 400 sessions a level, the priest's gear judged by the duo's
+measured weights ("Stat weights", below):
 
 | Who | Hours | Deaths | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
 |---|---|---|---|---|---|---|---|---|
-| The duo (each of us) | 142.5 ± 0.2 | 0 | 2.7 | 9.0 | 16.1 | 24.5 | 38.4 | 51.7 |
+| The duo (each of us) | 140.8 ± 0.2 | 0 | 2.7 | 8.9 | 15.8 | 24.3 | 38.0 | 51.0 |
 | The warrior alone | 96.1 | 21 | 2.0 | 7.7 | 11.3 | 16.1 | 25.9 | 33.0 |
-| The priest alone | 201.2 | 17.6 | 2.9 | 10.8 | 20.8 | 35.1 | 55.4 | 76.2 |
+| The priest alone | 194.1 ± 1.0 | 21 | 2.9 | 10.8 | 20.4 | 33.7 | 52.9 | 73.3 |
 
 The duo kills about 1.35 times as fast as the warrior alone, but each kill gives each of us half.
-So the warrior levels at two thirds of its speed alone (46h more), and the priest 59h faster than
-alone. Neither dies. Quests aren't in the session, and they give each of us the full XP, so a duo
+So the warrior levels at two thirds of its speed alone (45h more), and the priest 53h faster than
+alone. Neither dies. The measured weights took the duo from 142.5h (the hand-set weights) to
+140.8h, and the priest alone from 201.2h to 194.1h, since they buy damage, not healing. Quests aren't in the session, and they give each of us the full XP, so a duo
 that quests loses less than this.
 
-What the priest does (levels 30 to 49): it deals a quarter to a third of the duo's damage (36% at
-30, 25% from 40), 140k to 180k damage an hour against 17k to 65k healing an hour (about a fifth
-of it overheal). So most of its worth is the damage, and its mana sets how much: it Smites until
+What the priest does (levels 30 to 49, phase 2's numbers): it deals a quarter to a third of the
+duo's damage (36% at 30, 25% from 40), 140k to 180k damage an hour against 17k to 65k healing an
+hour (about a fifth of it overheal). So most of its worth is the damage, and its mana sets how much: it Smites until
 35% and then wands, and it almost never drinks (under 1% of the time). The warrior takes little
 damage on mobs a level below it, so it hardly needs the heals. It's the warrior's damage plus the
 priest's that sets the pace, not the warrior's health.
@@ -672,6 +678,110 @@ priest's that sets the pace, not the warrior's health.
 A quick try on levels 30 and 55 (2 gear seeds, 200 sessions): Pull While Drinking with the priest
 Smiting down to 20% was 1% faster than this. Spending more mana under Wait made it slower, since
 the warrior waits for the drinks.
+
+### Duo report
+
+From the run above (`-report`), per 10 levels. The full report has every level too.
+
+| Levels | Duo h | Warrior alone | Priest alone | Kills/h | Mobs a pull | Priest drinking | Drinks | Threat passes/h |
+|---|---|---|---|---|---|---|---|---|
+| 1-9 | 2.73 | 2.04 | 2.92 | 322 | 15.8 | 1.0% | 13.7 | 315 |
+| 10-19 | 8.93 | 7.68 | 10.83 | 296 | 12.3 | 2.4% | 85.2 | 221 |
+| 20-29 | 15.84 | 11.33 | 20.37 | 272 | 14.1 | 0.5% | 25.6 | 142 |
+| 30-39 | 24.28 | 16.11 | 33.74 | 269 | 18.2 | 0.2% | 11.8 | 128 |
+| 40-49 | 38.04 | 25.94 | 52.92 | 243 | 20.0 | 0.0% | 2.5 | 104 |
+| 50-59 | 51.00 | 32.96 | 73.34 | 234 | 20.3 | 0.0% | 1.3 | 83 |
+
+Nobody dies, and the warrior never eats or waits on the priest (under 1% of the time). The priest's
+mana an hour, where it went and where it came from, and its output:
+
+| Levels | Mana spent | On heals | Casting regen | Spirit regen | Drinks | Thrill | Damage/h | Healing/h | Healing part | Overheal | Its part of the damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1-9 | 14.6k | 40% | 0 | 12.6k | 0.7k | 0.8k | 9k | 10k | 54% | 5% | 23% |
+| 10-19 | 27.5k | 37% | 0 | 21.1k | 3.5k | 1.7k | 40k | 21k | 35% | 7% | 36% |
+| 20-29 | 37.4k | 5% | 0.6k | 30.8k | 0.8k | 3.0k | 93k | 3k | 3% | 15% | 38% |
+| 30-39 | 64.2k | 10% | 9.0k | 45.6k | 0.4k | 5.1k | 141k | 14k | 9% | 17% | 30% |
+| 40-49 | 96.0k | 21% | 31.4k | 50.9k | 0.1k | 7.0k | 188k | 51k | 21% | 19% | 27% |
+| 50-59 | 119.1k | 14% | 43.3k | 58.6k | 0.0k | 9.0k | 271k | 47k | 15% | 22% | 26% |
+
+"Casting regen" is inside the five-second rule (MP5 and Meditation's share of Spirit, so 0 until
+Meditation at 37 with no MP5 gear), "Spirit regen" outside it. Healing is effective healing with
+shields. The priest spends 60% to 95% of its mana on damage (Smite, Holy Fire, Shadow Word: Pain)
+and wands the rest of the time. It only drinks at 10 to 19, where Lesser Heal and Renew on a
+warrior who still fights single mobs cost the most.
+
+What it casts an hour, heals by rank (rank: casts):
+
+| Levels | Renew | Power Word: Shield | Prayer of Mending | Lesser Heal | Heal | Greater Heal | Smite | Holy Fire | Shadow Word: Pain | Wand shots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1-9 | 1: 55.6 | 1: 0.3 | - | 2: 33.5, 1: 88.0 | - | - | 318 | - | 21 | 39 |
+| 10-19 | 2: 64.1, 1: 41.9 | 3: 0.1, 2: 0.5, 1: 0.1 | - | 3: 33.4, 2: 43.2, 1: 1.3 | 1: 1.1 | - | 280 | - | 43 | 523 |
+| 20-29 | 4: 6.2, 3: 8.2 | 4: 0.3, 3: 0.2 | - | 3: 0.4 | 2: 0.3, 1: 0.3 | - | 332 | 34 | 24 | 525 |
+| 30-39 | 6: 5.6, 5: 20.8, 4: 2.7 | 6: 1.9, 5: 0.9 | - | - | 4: 0.8, 3: 1.7, 2: 1.5, 1: 0.1 | - | 324 | 32 | 23 | 535 |
+| 40-49 | 7: 41.8, 6: 19.7 | 8: 1.1, 7: 3.0, 6: 0.9 | - | - | 4: 12.2, 3: 3.6, 2: 0.1 | 1: 1.2 | 319 | 30 | 19 | 551 |
+| 50-59 | 9: 13.8, 8: 26.5 | 9: 4.2, 8: 1.9 | 2: 0.1 | - | 4: 2.2, 3: 0.1 | 3: 0.1, 2: 1.0, 1: 2.9 | 370 | 30 | 18 | 551 |
+
+Which heal ranks the Duo rotation casts:
+
+- Renew and Power Word: Shield are always the top rank we know (the rotation names the top rank).
+  Two ranks show in a band because the band crosses a new rank's level.
+- Lesser Heal 1 and 2 below 10, then Lesser Heal 2 and 3 to 19. From 20 the warrior's deficits
+  are small and it barely needs direct heals.
+- Heal 3 and 4 in the 30s and 40s, Heal 4 most from 40, as "Heal ranks" says.
+- Greater Heal 1 and 2 at 46 to 59, rarely rank 3: the deficit picks the rank that covers it, and
+  the warrior is seldom down by more than a Greater Heal 1.
+- Flash Heal never (the warrior is never under 35%), and Prayer of Mending almost never: it comes
+  at 50 and waits for the warrior to drop under 80%.
+
+Rest sync (gear seeds 21 to 24, 200 sessions a level, paired): Pull While Drinking is 0.13h ±
+0.01 faster over 1 to 60 than Wait, and faster in every band by 0.01 to 0.05h. Eat Too is 0.02h
+slower. It barely matters, since the priest hardly drinks.
+
+### Stat weights
+
+The priest's leveling weights (`ui/healing_priest/leveling_weights.json`) are measured in the duo
+(2026-12-12): `-weights` on `undead_priest_leveling_duo.json`, gear seeds 21 to 24, 400 sessions a
+probe, 2 rounds. Each probe goes on the priest, and the metric is the duo's kills in a 20 minute
+session. The unit is spell power (healing and damage), not healing power, because healing power
+adds almost nothing:
+
+| Level | Healing power | Spell damage | Holy damage | MP5 | Spirit | Intellect | Crit 1% | Hit 1% | Stamina | Wand DPS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 0.06 | 0.89 | 0.85 | 1.47 | 0.72 | 0.28 | 0.15 | 0.32 | 0.27 | 0 |
+| 10 | 0.27 | 0.53 | 0.50 | 1.35 | 0.46 | 0.24 | 0.27 | 0.49 | 0.19 | 2.1 |
+| 15 | 0.24 | 0.67 | 0.64 | 0.99 | 0.25 | 0.27 | 1.05 | 2.38 | 0.45 | 11.9 |
+| 20 | 0.03 | 0.98 | 0.94 | 0.91 | 0.43 | 0.26 | 1.09 | 2.49 | 0.34 | 7.6 |
+| 25 | 0.00 | 1.00 | 0.94 | 1.58 | 0.42 | 0.18 | 1.50 | 4.18 | 0.32 | 7.6 |
+| 30 | 0.00 | 1.00 | 0.93 | 2.76 | 0.84 | 0.93 | 1.71 | 4.65 | 0.29 | 8.7 |
+| 35 | 0.03 | 0.97 | 0.91 | 0.93 | 0.35 | 0.40 | 2.80 | 4.35 | 0.29 | 10.1 |
+| 40 | 0.03 | 0.97 | 0.94 | 1.30 | 0.49 | 0.28 | 2.49 | 5.11 | 0.26 | 7.2 |
+| 45 | 0.01 | 1.01 | 0.93 | 1.64 | 0.90 | 0.24 | 2.92 | 4.68 | 0.31 | 7.6 |
+| 50 | 0.01 | 0.94 | 0.86 | 0.63 | 0.44 | 0.12 | 3.40 | 8.48 | 0.28 | 7.7 |
+| 55 | 0.01 | 1.02 | 1.03 | 1.31 | 0.70 | 0.32 | 3.36 | 9.26 | 0.25 | 6.0 |
+| 59 | 0.04 | 0.99 | 0.94 | 2.00 | 0.89 | 0.25 | 3.68 | 10.05 | 0.32 | 5.9 |
+
+Errors (one standard error, in the file): about 0.02 to 0.05 on the powers, 0.1 to 0.2 on MP5
+and Spirit (0.9 at 35), 0.4 to 1 on crit and 1 to 1.5 on hit.
+
+What it says:
+
+- **Healing power barely matters in the duo.** Next to spell power it's 0.24 to 0.27 at 10 to 15,
+  where the warrior still fights single mobs and takes real damage, and 0 to 0.04 from 20. The
+  warrior rarely needs heals, and the priest's damage and mana set the pace. So damage-only power
+  (Smite and Holy Fire) is worth as much as spell power, and in healing power units every weight
+  would be huge and noisy (spell power 34 ± 9 at 20).
+- Mana: MP5 1 to 3, Spirit 0.4 to 0.9, Intellect 0.1 to 0.9 (Spirit and MP5 pay for more Smites
+  before the wand).
+- Crit and hit grow with level (crit 1.5 to 3.7, hit 4 to 10 per 1%): Forever's gear hit and crit
+  count for spells and the wand alike, so one weight judges both (MeleeHit and MeleeCrit in the
+  file).
+- Wand DPS is worth 6 to 12 spell power: the wand is half the priest's damage.
+- Stamina 0.25 to 0.45, from Touch of the Grave (the Undead racial drains 4% of maximum health).
+  The priest isn't hit until phase 5, so Stamina's survival worth isn't in it.
+
+These are for leveling in the duo. Healing in dungeons and raids wants healing power, which this
+session can't show. The first round's gear came from the hand-set weights, the second from the
+first round's, in healing power units at 5 to 20; the file has them all in spell power units.
 
 ### Talent order: Meditation before or after Prayer of Mending
 
@@ -704,12 +814,12 @@ The full pass, like the shaman's and warrior's:
    (`orchestration/auditor_leveling.md`).
 2. The talent search on both routes, with the healing talents required by their levels
    (`requiredTalents`), so the search can only move the points the healing doesn't need.
-3. Measured stat weights (`tools/levelingplan -weights`) with Holy spell power and healing power
-   probes. `weights.go` adds only Fire and Nature power probes today. Then `update-leveling-weights`.
+3. Measured stat weights are done for the duo ("Stat weights"). Dungeon and raid healing weights
+   need a heal fight that healing power can speed up (healbench's raids are saturated).
 4. A Holy priest quest route from `tools/leveling_route/route.py --race undead --class priest`.
    It reads the RestedXP guides from BayovCore's old RXPGuides folder, which has moved, so we take
    the Undead warrior's route for now.
-5. The duo's later phases (docs/duo_leveling_design.md): a report per level, measured healer
-   weights, threat and the priest's deaths, and a searched Duo rotation.
+5. The duo's later phases (docs/duo_leveling_design.md): threat and the priest's deaths, and a
+   searched Duo rotation.
 6. Spirit Tap (a kill effect, like Thrill of Adventure's) if a Shadow dip is ever on the table, and
    Smite, Holy Fire and Shadow Word: Pain checked against our logs (`tools/logcheck`).

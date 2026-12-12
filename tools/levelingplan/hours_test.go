@@ -107,6 +107,21 @@ func TestWeightsFill(t *testing.T) {
 	if _, ok := row.Weights["MeleeHit-"]; ok {
 		t.Error("the 1% less probe has a weight of its own")
 	}
+	// A healer's unit is healing power, and spell power when healing power is within its noise.
+	row = weightsRow{Level: 30}
+	gains = map[string]float64{"HealingPower": 0.002, "SpellPower": 0.05, "SpellHit": 0.1, "SpellHit-": 0.4}
+	if err := row.fill(gains, map[string]float64{"HealingPower": 0.002, "SpellPower": 0.01}, healerUnits...); err != nil {
+		t.Fatal(err)
+	}
+	if row.Unit != "SpellPower" || row.MobsPerUnit != 0.05 || row.Weights["SpellPower"] != 1 || row.Weights["HealingPower"] != 0.04 || row.Weights["SpellHit"] != 8 {
+		t.Errorf("healer row %+v", row)
+	}
+	// Rounds of one level in two units are all put in spell power.
+	hp := weightsRow{Level: 30, Unit: "HealingPower", Weights: map[string]float64{"HealingPower": 1, "SpellPower": 4, "Spirit": 2}, Errors: map[string]float64{}}
+	same := sameUnit([]*weightsFile{{Levels: []weightsRow{hp}}, {Levels: []weightsRow{row}}}, 0)
+	if same[0].Unit != "SpellPower" || same[0].Weights["Spirit"] != 0.5 || same[0].Weights["HealingPower"] != 0.25 || same[1].Weights["SpellPower"] != 1 {
+		t.Errorf("same unit %+v", same)
+	}
 	row = weightsRow{Level: 30}
 	if err := row.fill(map[string]float64{"AttackPower": 0.001}, map[string]float64{"AttackPower": 0.01}); err == nil || !strings.Contains(err.Error(), "too close to nothing") {
 		t.Errorf("attack power within its noise: %v", err)

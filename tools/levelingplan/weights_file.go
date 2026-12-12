@@ -20,8 +20,12 @@ type weightsRow struct {
 	Mobs   float64 `json:"mobs,omitempty"`
 	Deaths float64 `json:"deaths,omitempty"`
 	// The mobs a session one attack power adds, which every weight is next to.
-	MobsPerAP float64            `json:"mobsPerAP,omitempty"`
-	Weights   map[string]float64 `json:"weights"`
+	MobsPerAP float64 `json:"mobsPerAP,omitempty"`
+	// A healer's unit in place of attack power (weights.go, healerUnits), and the mobs a session
+	// one point of it adds.
+	Unit        string             `json:"unit,omitempty"`
+	MobsPerUnit float64            `json:"mobsPerUnit,omitempty"`
+	Weights     map[string]float64 `json:"weights"`
 	// How far off each weight can be (one standard error), from the sessions of the probes.
 	Errors map[string]float64 `json:"errors,omitempty"`
 }

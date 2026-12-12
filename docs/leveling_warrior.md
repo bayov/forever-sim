@@ -163,8 +163,16 @@ below: 96.1h (21 deaths).
 | Hours, with Recovery | 2.0 | 7.7 | 11.3 | 16.1 | 25.9 | 33.0 |
 
 As a duo with our Holy priest healing (docs/leveling_priest.md, "Leveling as a duo"), on the same
-seeds: 142.5h each, with no deaths. The duo kills 1.35 times as fast, but each kill gives each of
-us half its XP.
+seeds: 140.8h each, with no deaths (2026-12-12). The duo kills 1.35 times as fast, but each kill
+gives each of us half its XP, so the warrior levels at two thirds of its speed alone:
+
+| Levels | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
+|---|---|---|---|---|---|---|
+| Duo hours | 2.7 | 8.9 | 15.8 | 24.3 | 38.0 | 51.0 |
+| Alone | 2.0 | 7.7 | 11.3 | 16.1 | 25.9 | 33.0 |
+
+With the priest behind it the warrior never eats or waits on it, and the priest deals a quarter
+to a third of the damage. The full duo report is there ("Duo report").
 
 Every build's preset, on the same 8 gear seeds (21 to 28) and 400 sessions a level, with Recovery
 from 20.

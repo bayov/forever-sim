@@ -249,9 +249,12 @@ export const PresetBuildDisciplineTankHealer = PresetUtils.makePresetBuild('Disc
 
 // The Holy priest's leveling plans live here, since we level and stay Holy (docs/leveling_priest.md).
 
-// Stat weights for the leveling gear plan. Hand-set healer guesses, not measured, until a duo or
-// heal sim exists: we mostly heal our warrior in a duo, so healing power and spell power are 1.0,
-// mana next, and damage-only power (SpellDamage, HolyPower) 0.3 (docs/leveling_priest.md).
+// Stat weights for the leveling gear plan (2026-12-12), measured in the duo with our Prot warrior
+// (tools/levelingplan -weights on configs/undead_priest_leveling_duo.json): the duo's kills in a
+// 20 min session, every 5 levels, next to a point of spell power. Healing power adds almost nothing
+// there (0.0 to 0.04 of spell power from 20, 0.25 at 10 to 15), because the warrior rarely needs
+// heals and the priest's damage and mana set the pace. So the unit is spell power, and damage-only
+// power is worth as much (docs/leveling_priest.md, "Stat weights").
 type LevelingWeightsFile = { levels: Array<{ level: number; weights: Record<string, number | undefined> }> };
 
 const levelingGearWeights = (file: LevelingWeightsFile) =>
@@ -268,8 +271,12 @@ const levelingGearWeights = (file: LevelingWeightsFile) =>
 					[Stat.StatSpellDamage]: weights['SpellDamage'] ?? w('SpellPower'),
 					[Stat.StatHolyPower]: w('HolyPower'),
 					[Stat.StatHealingPower]: w('HealingPower'),
-					[Stat.StatSpellHit]: w('SpellHit'),
-					[Stat.StatSpellCrit]: w('SpellCrit'),
+					// Forever's gear hit and crit count for spells and the wand alike, so one weight
+					// judges both kinds (MeleeHit and MeleeCrit, as -weights names them).
+					[Stat.StatMeleeHit]: w('MeleeHit') || w('SpellHit'),
+					[Stat.StatSpellHit]: w('MeleeHit') || w('SpellHit'),
+					[Stat.StatMeleeCrit]: w('MeleeCrit') || w('SpellCrit'),
+					[Stat.StatSpellCrit]: w('MeleeCrit') || w('SpellCrit'),
 					[Stat.StatMP5]: w('MP5'),
 				},
 				{
@@ -277,7 +284,7 @@ const levelingGearWeights = (file: LevelingWeightsFile) =>
 				},
 			),
 			{
-				tooltip: `Stat weights for a level ${level} Holy priest leveling. Set by hand, not measured. The Leveling Gear tab judges items by them.`,
+				tooltip: `Stat weights for a level ${level} Holy priest leveling in a duo with a warrior, by the duo's kills. The Leveling Gear tab judges items by them.`,
 				group: 'Leveling Gear Plan',
 			},
 		);

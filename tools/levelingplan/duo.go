@@ -200,9 +200,11 @@ func rewriteValues(m protoreflect.Message, f func(*proto.APLValue) bool) {
 type duoSim struct {
 	follower                   *proto.LevelingMetrics
 	leadDamage, followerDamage float64
+	// What the follower did with each spell a session (duo_report.go).
+	spells map[string]*spellUse
 }
 
-func duoSimOf(res *proto.RaidSimResult) *duoSim {
+func duoSimOf(res *proto.RaidSimResult, sessions int32) *duoSim {
 	m := res.EncounterMetrics.GetLeveling()
 	out := &duoSim{follower: m.GetFollower()}
 	if out.follower == nil {
@@ -212,6 +214,7 @@ func duoSimOf(res *proto.RaidSimResult) *duoSim {
 	if players := res.GetRaidMetrics().GetParties()[0].GetPlayers(); len(players) >= 2 {
 		out.leadDamage = players[0].GetDps().GetAvg() * session
 		out.followerDamage = players[1].GetDps().GetAvg() * session
+		out.spells = spellUses(players[1], float64(sessions))
 	}
 	return out
 }
@@ -236,6 +239,25 @@ type duoRow struct {
 	FollowerDamageShare   float64 `json:"followerDamageShare"`
 	// Mobs an hour on which the follower's threat passed 130% of the lead's.
 	ThreatPassesPerHour float64 `json:"threatPassesPerHour"`
+	// Where the follower's mana came from, an hour, and the part of its mana spent on heals.
+	Mana          manaSources `json:"mana"`
+	HealManaShare float64     `json:"healManaShare"`
+	// The follower's effective healing an hour (less overhealing, shields included), and its part
+	// of the follower's output (that healing and its damage).
+	EffectiveHealingPerHour float64 `json:"effectiveHealingPerHour"`
+	HealingOutputShare      float64 `json:"healingOutputShare"`
+	// The follower's spells by name and rank, like "Heal 3".
+	Spells map[string]spellRow `json:"spells,omitempty"`
+}
+
+// manaSources is the follower's mana an hour: regen inside the five-second rule (MP5 and
+// Meditation's share of Spirit), regen outside it, drinks, Thrill of Adventure, and the rest.
+type manaSources struct {
+	RegenCasting    float64 `json:"regenCasting"`
+	RegenNotCasting float64 `json:"regenNotCasting"`
+	Drinks          float64 `json:"drinks"`
+	Thrill          float64 `json:"thrill"`
+	Other           float64 `json:"other"`
 }
 
 type duoTotals struct {
@@ -244,6 +266,8 @@ type duoTotals struct {
 	leadDamage, followerDmg   float64
 	drinking, eating, waiting float64
 	mana, passes              float64
+	sources                   manaSources
+	spells                    map[string]*spellUse
 	any                       bool
 }
 
@@ -263,6 +287,27 @@ func (t *duoTotals) add(s hoursSim, sessions, seeds float64) {
 	t.passes += f.ThreatPasses * sessions
 	t.leadDamage += s.duo.leadDamage * sessions
 	t.followerDmg += s.duo.followerDamage * sessions
+	t.sources.RegenCasting += f.ManaRegenCasting * sessions
+	t.sources.RegenNotCasting += f.ManaRegenNotCasting * sessions
+	t.sources.Drinks += f.ManaFromDrinks * sessions
+	t.sources.Thrill += f.ManaFromThrill * sessions
+	t.sources.Other += f.ManaOther * sessions
+	if t.spells == nil {
+		t.spells = map[string]*spellUse{}
+	}
+	for name, u := range s.duo.spells {
+		sum := t.spells[name]
+		if sum == nil {
+			sum = &spellUse{}
+			t.spells[name] = sum
+		}
+		sum.casts += u.casts * sessions
+		sum.healing += u.healing * sessions
+		sum.overhealing += u.overhealing * sessions
+		sum.shielding += u.shielding * sessions
+		sum.damage += u.damage * sessions
+		sum.mana += u.mana * sessions
+	}
 }
 
 // row is the band's, over total hours (all gear seeds).
@@ -280,6 +325,30 @@ func (t *duoTotals) row(total float64) *duoRow {
 	out.FollowerDamagePerHour = t.followerDmg / total
 	if t.leadDamage+t.followerDmg > 0 {
 		out.FollowerDamageShare = t.followerDmg / (t.leadDamage + t.followerDmg)
+	}
+	out.Mana = manaSources{t.sources.RegenCasting / total, t.sources.RegenNotCasting / total, t.sources.Drinks / total,
+		t.sources.Thrill / total, t.sources.Other / total}
+	out.Spells = map[string]spellRow{}
+	healMana, allMana, effective := 0.0, 0.0, 0.0
+	for name, u := range t.spells {
+		row := spellRow{CastsPerHour: u.casts / total, ManaPerHour: u.mana / total, DamagePerHour: u.damage / total,
+			HealingPerHour: (u.healing - u.overhealing + u.shielding) / total}
+		if row.CastsPerHour == 0 && row.DamagePerHour == 0 && row.HealingPerHour == 0 {
+			continue
+		}
+		out.Spells[name] = row
+		allMana += u.mana
+		if isHeal(name) {
+			healMana += u.mana
+			effective += u.healing - u.overhealing + u.shielding
+		}
+	}
+	if allMana > 0 {
+		out.HealManaShare = healMana / allMana
+	}
+	out.EffectiveHealingPerHour = effective / total
+	if effective+t.followerDmg > 0 {
+		out.HealingOutputShare = effective / (effective + t.followerDmg)
 	}
 	return &out
 }

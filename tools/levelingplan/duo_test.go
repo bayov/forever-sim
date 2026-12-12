@@ -8,6 +8,7 @@ import (
 	"github.com/wowsims/classic/sim"
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/sim/priest"
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
@@ -87,5 +88,39 @@ func TestDuoRequest(t *testing.T) {
 	m := res.EncounterMetrics.GetLeveling()
 	if m.GetFollower() == nil || m.Follower.Xp <= 0 || m.Xp <= 0 {
 		t.Fatalf("no follower XP: %v", m)
+	}
+}
+
+// TestSpellUses: the follower's casts, healing and mana by spell and rank, Prayer of Mending's heal
+// by the rank in its tag, and the report's columns put the ranks of a heal together.
+func TestSpellUses(t *testing.T) {
+	heal3 := priest.HealRanks[3].SpellID()
+	player := &proto.UnitMetrics{
+		Actions: []*proto.ActionMetrics{
+			{Id: &proto.ActionID{RawId: &proto.ActionID_SpellId{SpellId: heal3}}, Targets: []*proto.TargetedActionMetrics{{Casts: 20, Healing: 4000, Overhealing: 1000}}},
+			{Id: &proto.ActionID{RawId: &proto.ActionID_SpellId{SpellId: priest.PrayerOfMendingHealID}, Tag: 2}, Targets: []*proto.TargetedActionMetrics{{Healing: 600}}},
+			{Id: &proto.ActionID{RawId: &proto.ActionID_SpellId{SpellId: priest.SmiteSpellId[6]}}, Targets: []*proto.TargetedActionMetrics{{Casts: 40, Damage: 8000}}},
+		},
+		Resources: []*proto.ResourceMetrics{
+			{Id: &proto.ActionID{RawId: &proto.ActionID_SpellId{SpellId: heal3}}, Type: proto.ResourceType_ResourceTypeMana, Gain: -5100},
+			{Id: &proto.ActionID{RawId: &proto.ActionID_SpellId{SpellId: 1}}, Type: proto.ResourceType_ResourceTypeMana, Gain: 300},
+		},
+	}
+	uses := spellUses(player, 10)
+	if u := uses["Heal 3"]; u == nil || u.casts != 2 || u.healing != 400 || u.overhealing != 100 || u.mana != 510 {
+		t.Errorf("Heal 3: %+v", u)
+	}
+	if u := uses["Prayer of Mending 2"]; u == nil || u.healing != 60 {
+		t.Errorf("Prayer of Mending 2: %+v", u)
+	}
+	if u := uses["Smite 6"]; u == nil || u.casts != 4 || u.damage != 800 {
+		t.Errorf("Smite 6: %+v", u)
+	}
+	if !isHeal("Heal 3") || isHeal("Smite 6") || family("Power Word: Shield 10") != "Power Word: Shield" || family("Shoot") != "Shoot" {
+		t.Error("isHeal or family")
+	}
+	cell := rankCell(map[string]spellRow{"Heal 3": {CastsPerHour: 2}, "Heal 4": {CastsPerHour: 1}, "Greater Heal 1": {CastsPerHour: 5}}, "Heal", true)
+	if cell != "4: 1.0, 3: 2.0" {
+		t.Errorf("Heal's cell %q", cell)
 	}
 }

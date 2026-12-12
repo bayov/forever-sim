@@ -20,6 +20,13 @@ import (
 // little more of each stat, on the same random rolls. A stat is worth the mobs it adds in a
 // session next to what a point of attack power adds.
 //
+// A healer is weighed in its duo (docs/duo_leveling_design.md, phase 4) when its config names a
+// partner: the probes go on the healer, and the mobs are the duo's, so a stat is worth how much
+// faster the two of us level. Its unit is healing power. When healing power adds nothing we can
+// tell from the noise, or less than half of spell power (the warrior rarely needs heals, and the
+// priest's mana and damage set the pace), the row's unit is spell power instead, and the row says
+// so (weightsRow.Unit).
+//
 // The weights move with the gear, because Stamina and the rest decide how often we die and rest,
 // and the gear the plan picks by one set of weights changes the next. So we take rounds: the gear
 // of the first is by the weights the plan came with, and of each later one by the mean of the
@@ -60,6 +67,39 @@ const (
 	probeHit         = "MeleeHit"
 )
 
+// The units of a healer's weights: healing power, unless it adds less than half of what spell
+// power adds or nothing above its noise (weightsRow.fill).
+//
+// In the duo it adds next to nothing from level 20 (the priest's damage sets the pace), and from 5
+// to 20 a quarter of spell power at most. Weights next to so small a gain are huge and noisy (34 ±
+// 9 for spell power at 20), so there the unit is spell power.
+var healerUnits = []string{"HealingPower", "SpellPower"}
+
+// healerProbes are a healer's stats: its heals' and its attacks' power, its mana, crit, hit,
+// Stamina and the wand's damage. Forever makes the hit and crit of gear count for spells and
+// attacks alike (Character.unifyEquipHitAndCrit), so one probe of each covers the spells and the
+// wand, and the weights file names them MeleeHit and MeleeCrit, which judge both kinds.
+//
+// The amounts are larger than a fighter's, because a healer's stats move the duo's kills little.
+// SpellPower is the stat that adds to both healing and damage, SpellDamage and HolyPower to damage
+// alone (all of it, and Holy's), HealingPower to healing alone.
+func healerProbes() []probe {
+	return []probe{
+		statProbe("HealingPower", 40),
+		statProbe("SpellPower", 40),
+		statProbe("SpellDamage", 40),
+		statProbe("HolyPower", 40),
+		statProbe("MP5", 8),
+		statProbe("Spirit", 20),
+		statProbe("Intellect", 20),
+		statProbe("MeleeCrit", 3),
+		statProbe(probeHit, 1),
+		statProbe(probeHit, -1),
+		statProbe("Stamina", 20),
+		{name: "RangedDps", pseudo: true, weapon: proto.PseudoStat_PseudoStatRangedDps, amount: 2},
+	}
+}
+
 // probesFor are the stats we probe for a class and what it holds at a level.
 func probesFor(class proto.Class, gear map[proto.ItemSlot]gearPiece) []probe {
 	out := []probe{
@@ -99,8 +139,13 @@ var startWeights = map[string]float64{
 type weightsOptions struct {
 	hoursOptions
 	rounds int
+	// A duo's partner (duo.go): the probes go on our player in the duo's session.
+	partner     *proto.LevelingPlanSearchRequest
+	healerWorth float64
 	// The style to measure from level 1, or the plan's own styles.
 	style *proto.LevelingWeaponStyle
+	// Only the weight levels in this range (first and last), when set.
+	only []int32
 }
 
 // weightLevels are the levels we measure at: every 5th, and the plan's last.
@@ -123,6 +168,12 @@ func weightsRound(ctx context.Context, db *proto.UIDatabase, req *proto.Leveling
 		if err != nil {
 			return nil, err
 		}
+		if opts.partner != nil {
+			if p.partner, err = newPlanner(withGearSeed(opts.partner, opts.firstGearSeed+i), db); err != nil {
+				return nil, fmt.Errorf("partner: %w", err)
+			}
+			p.healerWorth = opts.healerWorth
+		}
 		planners = append(planners, p)
 	}
 	type job struct {
@@ -136,11 +187,19 @@ func weightsRound(ctx context.Context, db *proto.UIDatabase, req *proto.Leveling
 		err   error
 	}
 	var jobs []*job
-	class := req.Base.Raid.Parties[0].Players[0].Class
+	player := req.Base.Raid.Parties[0].Players[0]
+	units := []string{probeAttackPower}
+	if isHealer(player) {
+		units = healerUnits
+	}
 	for l, level := range levels {
 		for g, p := range planners {
 			jobs = append(jobs, &job{level: l, seed: g, probe: -1})
-			for i, add := range probesFor(class, p.gear.levels[level-1].gear) {
+			probes := healerProbes()
+			if !isHealer(player) {
+				probes = probesFor(player.Class, p.gear.levels[level-1].gear)
+			}
+			for i, add := range probes {
 				jobs = append(jobs, &job{level: l, seed: g, probe: i, add: add})
 			}
 		}
@@ -153,7 +212,12 @@ func weightsRound(ctx context.Context, db *proto.UIDatabase, req *proto.Leveling
 		// Rounded hits only make the gap between two runs noisier.
 		request.SimOptions.ExactDamage = true
 		if j.probe >= 0 {
-			j.add.addTo(request.Raid.Parties[0].Players[0])
+			// In a duo where we follow, our player is the second.
+			ours := request.Raid.Parties[0].Players[0]
+			if p.mainIsFollower() {
+				ours = request.Raid.Parties[0].Players[1]
+			}
+			j.add.addTo(ours)
 		}
 		res := core.RunRaidSim(request)
 		m := res.EncounterMetrics.GetLeveling()
@@ -216,7 +280,7 @@ func weightsRound(ctx context.Context, db *proto.UIDatabase, req *proto.Leveling
 			mean[key] = sum / n
 			errs[key] = math.Sqrt(variance[key]) / n
 		}
-		if err := row.fill(mean, errs); err != nil {
+		if err := row.fill(mean, errs, units...); err != nil {
 			return nil, err
 		}
 		file.Levels = append(file.Levels, row)
@@ -224,28 +288,49 @@ func weightsRound(ctx context.Context, db *proto.UIDatabase, req *proto.Leveling
 	return file, nil
 }
 
-// fill sets the row's weights from the mobs a point of each stat adds.
+// fill sets the row's weights from the mobs a point of each stat adds, next to the first of the
+// units (attack power when none) that adds more than twice its noise, and at least half of what
+// the next unit adds.
 //
 // Hit is the larger of 1% more and 1% less. At the hit cap more adds nothing, but an item that
 // takes 1% away still costs us. A weight below 0 is noise, and we write 0.
-func (row *weightsRow) fill(gains, errs map[string]float64) error {
-	ap := gains[probeAttackPower]
-	if ap <= 2*errs[probeAttackPower] {
-		return fmt.Errorf("level %d: attack power adds %.4f mobs a point (±%.4f), too close to nothing to compare with. Play more sessions, or the rotation doesn't fight", row.Level, ap, errs[probeAttackPower])
+func (row *weightsRow) fill(gains, errs map[string]float64, units ...string) error {
+	if len(units) == 0 {
+		units = []string{probeAttackPower}
 	}
-	if less, ok := gains[probeHit+"-"]; ok {
-		if less > gains[probeHit] {
-			gains[probeHit], errs[probeHit] = less, errs[probeHit+"-"]
+	unit := ""
+	for i, u := range units {
+		if gains[u] > 2*errs[u] && (i+1 == len(units) || gains[u] >= gains[units[i+1]]/2) {
+			unit = u
+			break
 		}
-		delete(gains, probeHit+"-")
-		delete(errs, probeHit+"-")
 	}
-	row.MobsPerAP = round(ap, 4)
+	if unit == "" {
+		u := units[len(units)-1]
+		return fmt.Errorf("level %d: %s adds %.4f mobs a point (±%.4f), too close to nothing to compare with. Play more sessions, or the rotation doesn't fight", row.Level, u, gains[u], errs[u])
+	}
+	for name := range gains {
+		less, ok := gains[name+"-"]
+		if !ok {
+			continue
+		}
+		if less > gains[name] {
+			gains[name], errs[name] = less, errs[name+"-"]
+		}
+		delete(gains, name+"-")
+		delete(errs, name+"-")
+	}
+	per := gains[unit]
+	if unit == probeAttackPower {
+		row.MobsPerAP = round(per, 4)
+	} else {
+		row.Unit, row.MobsPerUnit = unit, round(per, 4)
+	}
 	row.Mobs, row.Deaths = round(row.Mobs, 2), round(row.Deaths, 2)
 	row.Weights, row.Errors = map[string]float64{}, map[string]float64{}
 	for name, gain := range gains {
-		row.Weights[name] = round(max(0, gain/ap), 3)
-		row.Errors[name] = round(errs[name]/ap, 3)
+		row.Weights[name] = round(max(0, gain/per), 3)
+		row.Errors[name] = round(errs[name]/per, 3)
 	}
 	return nil
 }
@@ -272,28 +357,65 @@ func meanWeights(rounds []*weightsFile) *weightsFile {
 	n := float64(len(rounds))
 	for l := range rounds[0].Levels {
 		row := weightsRow{Level: rounds[0].Levels[l].Level, Weights: map[string]float64{}, Errors: map[string]float64{}}
+		levels := sameUnit(rounds, l)
+		row.Unit = levels[0].Unit
 		names := map[string]bool{}
-		for _, r := range rounds {
-			row.Mobs += r.Levels[l].Mobs / n
-			row.Deaths += r.Levels[l].Deaths / n
-			row.MobsPerAP += r.Levels[l].MobsPerAP / n
-			for name := range r.Levels[l].Weights {
+		for _, r := range levels {
+			row.Mobs += r.Mobs / n
+			row.Deaths += r.Deaths / n
+			row.MobsPerAP += r.MobsPerAP / n
+			row.MobsPerUnit += r.MobsPerUnit / n
+			for name := range r.Weights {
 				names[name] = true
 			}
 		}
-		row.Mobs, row.Deaths, row.MobsPerAP = round(row.Mobs, 2), round(row.Deaths, 2), round(row.MobsPerAP, 4)
+		row.Mobs, row.Deaths, row.MobsPerAP, row.MobsPerUnit = round(row.Mobs, 2), round(row.Deaths, 2), round(row.MobsPerAP, 4), round(row.MobsPerUnit, 4)
 		for name := range names {
 			var values []float64
 			squares := 0.0
-			for _, r := range rounds {
-				values = append(values, r.Levels[l].Weights[name])
-				squares += r.Levels[l].Errors[name] * r.Levels[l].Errors[name]
+			for _, r := range levels {
+				values = append(values, r.Weights[name])
+				squares += r.Errors[name] * r.Errors[name]
 			}
 			m := meanErrorOf(values)
 			row.Weights[name] = round(m.Mean, 3)
 			row.Errors[name] = round(max(m.Error, math.Sqrt(squares)/n), 3)
 		}
 		out.Levels = append(out.Levels, row)
+	}
+	return out
+}
+
+// sameUnit is the rounds' rows of the level, all next to one unit. A healer's round may have
+// found healing power within its noise and taken spell power as its unit, when the others took
+// healing power. Then we put them all in spell power: its weight in every round is over 0.
+func sameUnit(rounds []*weightsFile, l int) []weightsRow {
+	out := make([]weightsRow, len(rounds))
+	unit := rounds[0].Levels[l].Unit
+	for _, r := range rounds {
+		if r.Levels[l].Unit != unit && slices.Index(healerUnits, r.Levels[l].Unit) > slices.Index(healerUnits, unit) {
+			unit = r.Levels[l].Unit
+		}
+	}
+	for i, r := range rounds {
+		row := r.Levels[l]
+		if row.Unit != unit {
+			// The unit's weight in the row's own unit: a point of it is worth that many.
+			scale := row.Weights[unit]
+			if scale <= 0 {
+				// Never seen: spell power adds at least what healing power does.
+				out[i] = row
+				continue
+			}
+			weights, errs := map[string]float64{}, map[string]float64{}
+			for name, w := range row.Weights {
+				weights[name], errs[name] = round(w/scale, 3), round(row.Errors[name]/scale, 3)
+			}
+			row.Weights, row.Errors = weights, errs
+			row.MobsPerUnit *= scale
+			row.Unit = unit
+		}
+		out[i] = row
 	}
 	return out
 }
@@ -328,6 +450,9 @@ func measureWeights(ctx context.Context, db *proto.UIDatabase, req *proto.Leveli
 		}
 	}
 	levels := weightLevels(req.Plan)
+	if len(opts.only) == 2 {
+		levels = slices.DeleteFunc(levels, func(level int32) bool { return level < opts.only[0] || level > opts.only[1] })
+	}
 	if len(levels) == 0 {
 		return nil, fmt.Errorf("the plan has no levels")
 	}
@@ -361,10 +486,11 @@ func measureWeights(ctx context.Context, db *proto.UIDatabase, req *proto.Leveli
 func weightsOfFile(db *proto.UIDatabase, in, out string, opts weightsOptions) error {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()
-	req, err := readPlanRequest(in)
+	req, partner, worth, err := readPlanRequests(in)
 	if err != nil {
 		return err
 	}
+	opts.partner, opts.healerWorth = partner, worth
 	file, err := measureWeights(ctx, db, req, opts, func(round int, file *weightsFile) {
 		mobs, deaths := 0.0, 0.0
 		for _, row := range file.Levels {

@@ -56,7 +56,8 @@ func main() {
 	style := flag.String("style", "", "with -weights, measure this weapon style from level 1 (twoHand, dualWield, shield or free) in place of the plan's styles")
 	rounds := flag.Int("rounds", 3, "with -weights, rounds of gear and probes")
 	seed := flag.Int64("seed", 1, "with -hours and -weights, the sessions' random seed")
-	levels := flag.String("levels", "", "with -hours, only these levels, like 20-29")
+	levels := flag.String("levels", "", "with -hours and -weights, only these levels, like 20-29")
+	report := flag.String("report", "", "with -hours and a duo's config first (or anywhere in -in), write the duo's report per level and band as markdown here (duo_report.go): its hours next to the other plans' (each of us alone), the priest's mana, output and heal ranks")
 	flag.Parse()
 
 	if *makeConfig != "" {
@@ -90,7 +91,7 @@ func main() {
 	case *in != "" && *hours:
 		only, err := levelRange(*levels)
 		if err == nil {
-			opts := hoursOptions{firstGearSeed: int32(*firstGearSeed), gearSeeds: int32(*gearSeeds), sessions: int32(sessionsOr(500)), seed: *seed}
+			opts := hoursOptions{firstGearSeed: int32(*firstGearSeed), gearSeeds: int32(*gearSeeds), sessions: int32(sessionsOr(500)), seed: *seed, report: *report}
 			err = hoursFiles(db, strings.Split(*in, ","), *out, opts, only)
 		}
 		if err != nil {
@@ -102,7 +103,8 @@ func main() {
 			hoursOptions: hoursOptions{firstGearSeed: int32(*firstGearSeed), gearSeeds: int32(*gearSeeds), sessions: int32(sessionsOr(2000)), seed: *seed},
 			rounds:       *rounds,
 		}
-		var err error
+		only, err := levelRange(*levels)
+		opts.only = only
 		if *style != "" {
 			var s proto.LevelingWeaponStyle
 			s, err = styleNamed(*style)

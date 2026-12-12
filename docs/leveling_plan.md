@@ -426,7 +426,8 @@ A config has (`tools/levelingplan/config.go`, and a field it doesn't know is an 
   `restSync`, `leadDeath` and `followerStandUpHealth` replace its own when we set them). Our hours
   come from our share of the XP. When the follower heals, the lead plays its "With healer"
   rotation: its rest, bandage and pull lines read its health plus `healerWorth` (0.5 when unset)
-  times the healer's mana. Searches, `-training` and `-weights` ignore the partner.
+  times the healer's mana. `-weights` of a healer puts its probes on the healer in the duo (below).
+  Searches and `-training` ignore the partner.
 
 ### Comparing plans
 
@@ -438,6 +439,13 @@ the sessions' noise. Every plan plays the same gear seeds and session seeds, so 
 (the hours against the first plan) is paired by gear seed. The JSON has the hours with their
 standard error, deaths, mobs a pull, XP an hour and the shares of the time, for the plan, for each
 10 levels and for each level. `-levels 20-29` plays only those.
+
+A duo's rows also have a `duo` part (duo.go): the follower's deaths, drinks and drinking, the
+lead's food, eating and waiting, the follower's mana spent and where it came from, its healing and
+overheal, its damage and its share of the duo's, and its casts, mana, healing and damage by spell
+and rank (`spells`, like "Heal 3"). `-report duo.md` writes them as markdown tables per band and
+level (duo_report.go), with the hours of the other plans in `-in` as columns: put the duo first and
+each of us alone after it (docs/leveling_priest.md, "Duo report").
 
 ### Measuring stat weights
 
@@ -451,6 +459,15 @@ mean of the rounds before it. The result is the mean of them all. Strength is me
 Defense, Dodge and Parry, Block and Block Value with a shield, and off-hand DPS with two weapons.
 Each weight comes with its standard error, the larger of the sessions' noise and how far the
 rounds are apart. 8 gear seeds at 2000 sessions a probe are about 3 million sessions a round.
+`-levels 30-30` measures only the weight levels in that range.
+
+A healer (a `healing...` spec) takes its own probes: healing power, spell power (healing and
+damage), damage-only spell power and Holy power, MP5, Spirit, Intellect, crit, hit, Stamina and
+wand DPS. Forever's gear hit and crit count for spells and the wand alike, so one probe of each
+does, named MeleeHit and MeleeCrit. Its unit is healing power, or spell power at a level where
+healing power adds nothing above its noise; the row's `unit` and `mobsPerUnit` say which. When the
+config names a partner, the probes go on our player in the duo's session and the mobs are the
+duo's (docs/duo_leveling_design.md, phase 4).
 
 ## The run
 

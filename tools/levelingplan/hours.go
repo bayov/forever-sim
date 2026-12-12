@@ -35,6 +35,8 @@ type hoursOptions struct {
 	firstGearSeed, gearSeeds int32
 	sessions                 int32
 	seed                     int64
+	// Where -report writes the duo's tables (duo_report.go), or "".
+	report string
 }
 
 // The mean over the gear seeds and its standard error.
@@ -211,7 +213,7 @@ func (p *planner) simLevel(level, sessions int32, seed int64) (hoursSim, error) 
 	out := hoursSim{level: level, metrics: m, session: m.Xp / m.XpPerHour * 3600, xp: m.Xp}
 	xpPerHour := m.XpPerHour
 	if p.partner != nil {
-		out.duo = duoSimOf(res)
+		out.duo = duoSimOf(res, sessions)
 		if p.mainIsFollower() {
 			out.xp, xpPerHour = m.GetFollower().GetXp(), m.GetFollower().GetXpPerHour()
 		}
@@ -345,6 +347,11 @@ func hoursFiles(db *proto.UIDatabase, files []string, out string, opts hoursOpti
 		return err
 	}
 	data = roundNumbers(data)
+	if opts.report != "" {
+		if err := writeDuoReport(results, opts.report); err != nil {
+			return err
+		}
+	}
 	if out == "" {
 		_, err = os.Stdout.Write(append(data, '\n'))
 		return err
