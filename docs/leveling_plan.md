@@ -334,87 +334,49 @@ gave up when the rotation was built, before any mob was found.
 
 ## Training
 
-The plan says when we train each spell rank it casts (`LevelingTrainingSettings`). The sims of
-a level leave out the ranks we train later (`Player.untrained_spells`), so the rotation casts
-the rank below them, as it does with a rank named on purpose. A rank with no entry is trained
-at its level. The Training part of the tab shows the schedule, with each rank's price and the
-time it saves.
+We train every rank at its level (the user, 2026-12-12). Gold isn't short like it was at release,
+so there's no gold budget, no riding or flight money, no holds and no rank trained later or never.
+Until then the training search also made a schedule: 115g by 40 with riding at 43, Healing Wave 2
+and Earthbind held to 8 to copy BayovCore's route, ranks that saved nothing never trained, and
+ranks the plan didn't cast yet bought with the next one (Lightning Bolt 2 to 7 at 44). That code
+is gone, and `LevelingTrainingSettings` keeps its old field numbers reserved.
 
-The training search makes the schedule:
+The plan keeps what each rank is worth (`LevelingTrainingSettings`). The Training part of the tab
+shows each rank the plan casts with its price and the time it saves, and the gold all ranks cost
+by 40 and to 60. BayovCore's level rotation (`bayovui/build/levelrotation.py`) reads the same
+file. The search makes it:
 
     go run --tags=with_db ./tools/levelingplan -in request.json -training -out training.json
 
 It takes the request the tab's talent search sends (the server's `-keep` file). It sims each
-level with every rank, then again without our highest rank of each spell the level casts. The
-gap is what that rank saves at that level. A rank's worth is the sum over the levels where it's
-our highest. Both sims play the same sessions, and at 400 sessions a sim two seeds agree on
-every rank within about half a minute. 1000 sessions take 5 min for 10 to 60 on 16 cores.
+level with every rank, then again without our highest rank of each spell the level casts
+(`Player.untrained_spells`, so the rotation casts the rank below). The gap is what that rank
+saves at that level. A rank's worth is the sum over the levels where it's our highest. Both sims
+play the same sessions, and at 400 sessions a sim two seeds agree on every rank within about half
+a minute. 1000 sessions take 5 min for 10 to 60 on 16 cores.
 
-- **Ranks that save nothing.** For each spell we keep the ranks up to the last one that saves
-  time on its own. The ranks after it are never trained.
-  Most save nothing because the plan doesn't cast them there (Fire Nova after 22, Healing Wave
-  next to Lesser Healing Wave). Windfury Totem 2 and 3 cost 7 and 11 min, because the
-  rotation drops the totem every pull and the higher ranks' mana is worth more than their
-  attack power.
-- **Ranks bought later.** A rank the plan doesn't cast while it's our highest is bought with
-  the next rank it does cast (Lightning Bolt 2 to 7 come with Lightning Bolt 8 at 44, for
-  Maelstrom Weapon). A rank it casts waits until the level where the time it saved so far adds
-  up to the least, but never past the next rank, because we measured each rank only against the
-  one below it (Earth Shock 4 waited until 26 while Frost Shock had 22 to 24, its mana cost
-  more than its damage at 24 and 25).
-  It moves gold to later levels for the same hours.
-- **The check.** Each rank's worth is against the rank below it with every other rank trained,
-  so a change can cost more than it says: when it leaves us two ranks short (Earth Shock 4 in
-  place of 6 at 48, or Flame Shock 1 in place of 3), or next to the other spells' changes, since
-  they share our mana. So for each spell we sim the levels its changes touch with and without
-  them, on the same sessions, and keep them only when they cost no more than the noise of those
-  levels (one standard error, at least 15 s). When they cost more, we try keeping only its ranks
-  the plan doesn't cast while they're our highest, before we buy them all at their levels. On
-  2026-10-30 it bought Stoneskin Totem 5 at its level (its change cost 3.8 min) and kept Windfury
-  Totem 2 and 3 out (21 min saved).
-- **The gold budget.** The gold earned by a level is `gold_at_40` times (level / 40) to the
-  power 3.5, net of food, water and repairs. 115g by 40 is what's left from "50 to 100g at 40
-  to 45 before riding" (the user, 2026-10-30) plus about 50g of training. We keep Training's
-  flight money, and riding takes `riding_gold` (90g: 100g less 10% at Honored) at
-  `riding_level`. Prices are wowhead's trainer prices, also 10% off. Where we're short at a
-  level, we train later the highest ranks bought by then that free the gold for the least time
-  (a small knapsack over the spells), one level at a time. Then we measure the worth again
-  under that schedule and schedule again, until it stays the same, because two missing ranks
-  cost more than the two alone.
+Spells the plan doesn't cast are listed too (`others`), and the ones we train anyway are
+`always_spells`, ticked in the Other spells list. The enhancement shaman's are Ghost Wolf,
+Earthbind, Stoneclaw (to hold an add off while we kill a quest target), Tremor and Grounding
+Totem, Purge, the cures, Water Breathing and Walking, Astral Recall, Reincarnation, Ancestral
+Spirit and Totemic Recall (the user, 2026-10-30, not the Call spells). `-always` names them for a
+request without them.
 
-- **Spells the plan doesn't cast.** Some we train anyway (`always_spells`, ticked in the Other
-  spells list): every rank at its level, and their gold counts in the budget. The enhancement
-  shaman's are Ghost Wolf, Earthbind, Stoneclaw (to hold an add off while we kill a quest
-  target), Tremor and Grounding Totem, Purge, the cures, Water Breathing and Walking, Astral
-  Recall, Reincarnation, Ancestral Spirit and Totemic Recall (the user, 2026-10-30, not the Call
-  spells). Ticking another one shows at once whether the gold still holds, and the search sees
-  it the next time it runs (`-always` names them for a request without them).
-- **Holds.** Ranks we choose not to train before a level, whatever the sim says (`holds`). The
-  search keeps them and doesn't move them. They copy BayovCore Training's route profile by hand
-  (`ROUTES` in Modules/Training.lua): our route reaches Sen'jin Village at 6 with just enough
-  for the Walking Stick, so Healing Wave 2 and Earthbind wait for the trainer at 8. Change
-  both together. A hold past 60 is a rank we never need, which BayovCore shows as Optional:
-  Ancestral Spirit 2 to 5 (the user, 2026-10-31), since a higher rank only brings the player
-  back with more health and mana.
+Some ranks cost time at their level, and we now pay it. Windfury Totem 2 and 3 cost 7 and 11 min,
+because the rotation drops the totem every pull and the higher ranks' mana is worth more than
+their attack power. Searing Totem 3 costs time at 30. Others save nothing because the plan
+doesn't cast them there (Fire Nova after 22, Healing Wave next to Lesser Healing Wave). The old
+schedule left those out and saved 22 min on the 2026-11-01 plan (98.23h to 97.86h) and 23 min on
+the 2026-11-04 plan (80.32h with every rank, 79.94h with the schedule). When a rank costs a lot,
+the rotation can name the lower rank on purpose.
 
-The ranks the plan casts cost only about 21g by 40, so 115g never runs short, even with riding
-at 40. The budget only matters with less gold. With 100g and riding at 40 it trains 8 ranks of
-34 to 40 at 41, for 9 min. What the gold really buys is the spells the plan never casts (Ghost
-Wolf, Water Breathing, the resistance totems), which are ours to choose.
-
-The enhancement shaman's plan from level 1 (`ui/enhancement_shaman/leveling_training.json`,
-2026-11-01, 1000 sessions, with the route's holds, the route of 2026-11-01 and Earth Shock at
-22 to 24) never trains 16 of the 70 ranks it casts and buys 8 later than their level (Lightning
-Bolt 2 to 7 with rank 8 at 44, and the two holds), which saves 22 min (98.23h to 97.86h). With
-Healing Wave 2 held to 8, Healing Wave 3 and up save nothing, because Lesser Healing Wave takes
-over from 20. The ranks worth the most are Rockbiter Weapon 5 and 6 (66 and 71 min), Windfury
-Totem 1 (70 min), Lightning Shield 5 and 6 (30 and 27 min), Rockbiter Weapon 4 and 7 (27 min
-each) and Earth Shock 1 (24 min at 4 to 7). The plan no longer casts Frost Shock, so the
-schedule buys none of it. BayovCore's route trains rank 1 for utility (2026-11-01, the user).
-Before the Earth Shock change, Frost Shock 1 was worth 24 min and Earth Shock 3 to 5 waited.
-The schedule now comes from the 2026-11-04 plan (The enhancement shaman's plan), where every
-rank at its level takes 80.32h and the schedule 79.94h (1000 sessions), so the worths above are
-the old plan's.
+The enhancement shaman's worths (`ui/enhancement_shaman/leveling_training.json`) are from the
+2026-11-01 plan at 1000 sessions, measured with the holds of then. The ranks worth the most are
+Rockbiter Weapon 5 and 6 (66 and 71 min), Windfury Totem 1 (70 min), Lightning Shield 5 and 6
+(30 and 27 min), Rockbiter Weapon 4 and 7 (27 min each) and Earth Shock 1 (24 min at 4 to 7). The
+plan no longer casts Frost Shock, so the file has no worth for it. BayovCore's route trains rank
+1 for utility (2026-11-01, the user). The plan has changed since, so the worths are the old
+plan's, and the plan hours in this doc were measured with the old schedule.
 
 Imbues and fire totems, 1000 paired sessions a level against the plan's Rockbiter Weapon
 (2026-10-30, the plan's rotations, not tuned again): Flametongue Weapon is a little slower at
@@ -428,7 +390,7 @@ rank can look a bit worse than it is.
 
 ## A plan without the browser
 
-The search, the training schedule and the two commands below take a request the UI sent, or a
+The search, the training search and the two commands below take a request the UI sent, or a
 short config file that stands for one. `tools/levelingplan/configs` has three undead warriors
 (arms with a two-hander, fury with dual wield from 20, protection with a shield). Their talents
 and rotations are only a place to start from. `undead_warrior_leveling_1_60.json` is our finished
@@ -626,7 +588,7 @@ the regular plan through 47. After that it takes Rage of the Farseer at 48, Flur
 Convection at 50 to 54, Call of Flame at 55 to 57 and Elemental Devastation at 58. It has no
 Anticipation. The rotations are the regular plan's, except at 30 to 37 and 40 to 46, where the
 rotation search's Flametongue Weapon ones were about 35 minutes faster in total. From 47 they were
-slower, since that template never uses Maelstrom Weapon stacks. Training has its own schedule
+slower, since that template never uses Maelstrom Weapon stacks. Training has its own worths
 (`leveling_training_shield.json`), and Earth Shock still comes at its own levels.
 
 We didn't polish this one, because the gap is far bigger than what's left to gain. The stat weights

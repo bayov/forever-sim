@@ -8,36 +8,12 @@ import { TypedEvent } from '../../typed_event';
 import { ActionId } from '../../proto_utils/action_id';
 import { ContentBlock } from '../content_block';
 
-// A buy level past the plan's last level is a rank we never train (tools/levelingplan/training.go).
-const NEVER_LEVEL = 61;
-// The budget as training.go has it: the gold earned by a level grows with the level to this power,
-// and we keep Training's pocket money (BayovCore's RESERVE, training.go's pocketMoney) after
-// training.
-const GOLD_GROWTH = 3.5;
-const POCKET_MONEY: Array<[number, number]> = [
-	[55, 15000],
-	[50, 12500],
-	[45, 10000],
-	[40, 7500],
-	[36, 5000],
-	[32, 3500],
-	[28, 2500],
-	[24, 1800],
-	[20, 1200],
-	[16, 800],
-	[14, 500],
-	[11, 300],
-	[1, 0],
-];
-
-// The Training part of the Leveling Plan tab: when we train each spell rank the plan casts, what
-// it costs and the minutes it saves.
+// The Training part of the Leveling Plan tab: each spell rank the plan casts, what it costs and
+// the minutes it saves.
 //
-// The training search (tools/levelingplan -training) makes it. It measures each rank against
-// the rank below it at the levels it's our highest, and it skips the last ranks of a spell when
-// they save no time in all. Where the gold budget runs short, it trains the ranks that save the
-// least for their gold later. The sims of the plan take the schedule, so a rank we train later
-// isn't cast before then.
+// We train every rank at its level (the user, 2026-12-12: gold isn't short anymore). The training
+// search (tools/levelingplan -training) measures each rank against the rank below it at the
+// levels it's our highest.
 export class LevelingTrainingSection {
 	readonly rootElem: HTMLElement;
 	private readonly player: Player<Spec>;
@@ -53,7 +29,7 @@ export class LevelingTrainingSection {
 		const block = new ContentBlock(this.rootElem, 'leveling-plan-training-block', {
 			header: {
 				title: 'Training',
-				tooltip: 'When we train each rank the plan casts. Saves is the time it saves over the levels it is our best rank.',
+				tooltip: 'Every rank is trained at its level. Saves is the time it saves while it is our best rank.',
 			},
 		});
 		const status = ref<HTMLDivElement>();
@@ -69,7 +45,6 @@ export class LevelingTrainingSection {
 								<th>Rank</th>
 								<th>Price</th>
 								<th>Saves</th>
-								<th>Train</th>
 							</tr>
 						</thead>
 						<tbody ref={body} />
@@ -83,7 +58,7 @@ export class LevelingTrainingSection {
 		const othersBlock = new ContentBlock(this.rootElem, 'leveling-plan-training-others-block', {
 			header: {
 				title: 'Other spells',
-				tooltip: "Spells the plan never casts. A ticked one is trained at each rank's level, and its gold counts in the budget.",
+				tooltip: "Spells the plan never casts. A ticked one is trained at each rank's level.",
 			},
 		});
 		const others = ref<HTMLTableSectionElement>();
@@ -111,26 +86,20 @@ export class LevelingTrainingSection {
 	private render() {
 		const training = this.player.readLevelingPlan().training;
 		const worth = [...(training?.worth ?? [])].sort((a, b) => a.level - b.level || a.spellId - b.spellId);
-		const buys = new Map((training?.buys ?? []).map(buy => [buy.spellId, buy.level]));
 		this.bodyElem.replaceChildren();
 		if (!training || !worth.length) {
 			this.statusElem.textContent = 'Every rank at its level';
 			return;
 		}
 
-		const never = [...buys.values()].filter(level => level >= NEVER_LEVEL).length;
-		const later = buys.size - never;
-		const parts = [`${training.goldAt40}g by 40`];
-		if (training.ridingLevel) parts.push(`riding ${training.ridingGold}g at ${training.ridingLevel}`);
-		parts.push(`${never} skipped`, `${later} later`);
-		const short = shortest(training);
-		parts.push(short ? `${formatCopper(short.copper)} short at ${short.level}` : 'gold enough');
-		this.statusElem.textContent = parts.join(' · ');
-		this.statusElem.classList.toggle('leveling-plan-training-short', !!short);
+		const always = new Set(training.alwaysSpells);
+		const cost = (to: number) =>
+			[...worth, ...training.others.filter(w => always.has(w.spell))].filter(w => w.level <= to).reduce((total, w) => total + w.price, 0);
+		this.statusElem.textContent = ['Every rank at its level', `${formatCopper(cost(40))} by 40`, `${formatCopper(cost(60))} to 60`].join(' · ');
 		this.renderOthers(training);
 
 		worth.forEach(w => {
-			const row = this.row(w, buys.get(w.spellId));
+			const row = this.row(w);
 			this.bodyElem.appendChild(row.elem);
 			ActionId.fromSpellId(w.spellId)
 				.fill()
@@ -184,20 +153,11 @@ export class LevelingTrainingSection {
 		this.player.setLevelingPlan(TypedEvent.nextEventID(), plan);
 	}
 
-	private row(w: LevelingRankWorth, buy: number | undefined) {
+	private row(w: LevelingRankWorth) {
 		const icon = ref<HTMLSpanElement>();
 		const name = ref<HTMLSpanElement>();
-		let train = `${w.level}`;
-		let trainClass = '';
-		if (buy !== undefined && buy >= NEVER_LEVEL) {
-			train = 'Never';
-			trainClass = 'leveling-plan-training-never';
-		} else if (buy !== undefined) {
-			train = `${buy}`;
-			trainClass = 'leveling-plan-training-later';
-		}
 		const elem = (
-			<tr className={trainClass}>
+			<tr>
 				<td>{`${w.level}`}</td>
 				<td>
 					<span className="leveling-plan-spell" ref={icon} />
@@ -205,28 +165,10 @@ export class LevelingTrainingSection {
 				</td>
 				<td>{formatCopper(w.price)}</td>
 				<td className={w.minutes < 0 ? 'leveling-plan-training-costs' : ''}>{`${w.minutes > 0 ? '+' : ''}${w.minutes.toFixed(1)} min`}</td>
-				<td>{train}</td>
 			</tr>
 		) as HTMLElement;
 		return { elem, icon: icon.value!, name: name.value! };
 	}
-}
-
-// The first level where the gold runs short under the schedule, and by how much in copper, or
-// null when it never does. Like training.go's short: the ranks bought by a level, the spells we
-// always train, riding and the pocket money, against the gold earned.
-function shortest(training: LevelingTrainingSettings): { level: number; copper: number } | null {
-	const buys = new Map(training.buys.map(buy => [buy.spellId, buy.level]));
-	const always = new Set(training.alwaysSpells);
-	for (let level = 10; level <= 60; level++) {
-		let spent = POCKET_MONEY.find(([from]) => level >= from)?.[1] ?? 0;
-		for (const w of training.worth) if ((buys.get(w.spellId) ?? w.level) <= level) spent += w.price;
-		for (const w of training.others) if (always.has(w.spell) && (buys.get(w.spellId) ?? w.level) <= level) spent += w.price;
-		if (training.ridingLevel && level >= training.ridingLevel) spent += training.ridingGold * 10000;
-		const short = spent - training.goldAt40 * 10000 * Math.pow(level / 40, GOLD_GROWTH);
-		if (short > 0) return { level, copper: Math.round(short) };
-	}
-	return null;
 }
 
 // A price as the game says it, like 1.08g, 18s or 5c.

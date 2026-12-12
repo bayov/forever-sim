@@ -402,7 +402,7 @@ message LevelingPlanSettings {
 	// Talents we take whatever the sim says, like Improved Ghost Wolf for walking to quests
 	// and grind spots, which a grinding session doesn't sim. The talent search keeps them.
 	repeated LevelingTalentRequirement required_talents = 9;
-	// Which spell ranks we train when, under a gold budget (docs/leveling_plan.md, Training).
+	// What each spell rank is worth (docs/leveling_plan.md, Training).
 	LevelingTrainingSettings training = 10;
 	// We level in a one-hander and a shield from level 1. The gear plan takes no two-handers and
 	// no items held in the off hand, and it judges items by the spec's shield stat weights.
@@ -436,35 +436,19 @@ message LevelingWeaponStyleRange {
 	LevelingWeaponStyle style = 2;
 }
 
-// Training: the gold we have by level, riding, and when we buy each rank.
+// Training: what each rank is worth. We train every rank at its level (the user, 2026-12-12:
+// gold isn't short anymore), so there's no budget or schedule.
 message LevelingTrainingSettings {
-	// The gold earned by level 40, net of food, water and repairs, in gold. The gold earned by
-	// any level grows with the level to the power 3.5 from it. 0 means no budget, and we train
-	// every rank at its level.
-	double gold_at_40 = 1;
-	// The level we buy riding at, and what riding costs then, in gold. Level 0 is no riding.
-	int32 riding_level = 2;
-	double riding_gold = 3;
-	// When we train each rank, for the ranks we don't train at their own level. A rank with no
-	// entry is trained at its level.
-	repeated LevelingTrainingBuy buys = 4;
+	// The gold budget, riding and the schedule we trained by until 2026-12-12.
+	reserved 1, 2, 3, 4, 8;
+	reserved "gold_at_40", "riding_level", "riding_gold", "buys", "holds";
 	// What each rank is worth, from the training search. Only shown, the sim doesn't read it.
 	repeated LevelingRankWorth worth = 5;
 	// The spells the plan doesn't cast that we train anyway, every rank at its level, by name
-	// (Ghost Wolf, Astral Recall). Their gold counts in the budget.
+	// (Ghost Wolf, Astral Recall).
 	repeated string always_spells = 6;
 	// Every rank of the spells the plan doesn't cast, with its level and price (no minutes).
 	repeated LevelingRankWorth others = 7;
-	// Ranks we choose not to train before a level, whatever the sim says, like Healing Wave 2 and
-	// Earthbind at 6 while we save for the Walking Stick, or past 60 for ranks we don't need
-	// (Ancestral Spirit 2 to 5). The training search keeps them and writes them into buys too.
-	repeated LevelingTrainingBuy holds = 8;
-}
-
-message LevelingTrainingBuy {
-	int32 spell_id = 1;
-	// The level we train the rank at, past 60 for never.
-	int32 level = 2;
 }
 
 message LevelingRankWorth {

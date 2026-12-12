@@ -21,7 +21,6 @@ import {
 	talentsAt,
 	TalentShape,
 	talentsStringToCounts,
-	untrainedAt,
 	xpToNextLevel,
 } from '../../leveling_plan';
 import { Player } from '../../player';
@@ -367,7 +366,6 @@ export class LevelingPlanTab extends SimTab {
 		player.level = level;
 		player.bonusTalentPoints = bonusTalentPointsAt(level, plan);
 		player.talentsString = talentsAt(plan, level, this.talents.shape, options.buildIndex);
-		player.untrainedSpells = untrainedAt(plan, level);
 		player.equipment = gear.asSpec();
 		player.database = Database.mergeSimDatabases(gear.toDatabase(), this.player.getItemSwapGear().toDatabase());
 		if (!plan.useSettingsBuffs) {
@@ -528,7 +526,6 @@ export class LevelingPlanTab extends SimTab {
 			bonusTalentPointsAt(level, plan),
 			plan.useSettingsBuffs,
 			rangeAt(plan, level)?.imbue ?? 0,
-			untrainedAt(plan, level),
 			this.gear.gearAt(level)?.asSpec() ?? null,
 		]);
 	}

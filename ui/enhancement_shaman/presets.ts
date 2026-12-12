@@ -1241,8 +1241,8 @@ export const DefaultLevelingPlan = LevelingPlanSettings.create({
 		LevelingTalentRequirement.create({ tree: 1, talent: 12, points: 2, level: 27 }),
 		LevelingTalentRequirement.create({ tree: 1, talent: 13, points: 1, level: 31 }),
 	],
-	// When we train each rank, from tools/levelingplan -training: 115g earned by 40 and riding
-	// (90g after the Honored discount) at 43.
+	// What each rank is worth, from tools/levelingplan -training. We train every rank at its
+	// level (the user, 2026-12-12).
 	training: LevelingTrainingSettings.fromJson(LevelingTrainingJSON as any),
 });
 

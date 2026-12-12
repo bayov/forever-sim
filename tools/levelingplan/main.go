@@ -13,7 +13,7 @@
 //
 // -in also takes a short config in place of a request (config.go, configs/), so a plan doesn't need
 // the browser. Besides searching, it can measure a plan's hours over several gear histories
-// (-hours), its stat weights (-weights) and its training schedule (-training).
+// (-hours), its stat weights (-weights) and what each spell rank is worth (-training).
 package main
 
 import (
@@ -44,11 +44,8 @@ func main() {
 	out := flag.String("out", "", "with -in, where to write the LevelingPlanSearchResult JSON (stdout when empty)")
 	keep := flag.String("keep", "", "with -serve, a file to write each request to, to run it again with -in")
 	levelRequests := flag.String("level-requests", "", "with -in, write each level's sim request (the plan's gear, talents and rotation there) into this directory as level_NN.json and don't search, for rotopt -settings")
-	training := flag.Bool("training", false, "with -in, measure what each spell rank the plan casts is worth and make the training schedule under the gold budget (training.go), writing LevelingTrainingSettings to -out")
+	training := flag.Bool("training", false, "with -in, measure what each spell rank the plan casts is worth (training.go), writing LevelingTrainingSettings to -out")
 	trainingSessions := flag.Int("training-sessions", 400, "with -training, sessions per sim of a level")
-	goldAt40 := flag.Float64("gold-at-40", 115, "with -training, the gold earned by level 40")
-	ridingLevel := flag.Int("riding-level", 43, "with -training, the level we buy riding at, 0 for none")
-	ridingGold := flag.Float64("riding-gold", 90, "with -training, what riding costs us, in gold")
 	alwaysSpells := flag.String("always", "", "with -training, the spells the plan doesn't cast that we train anyway, comma separated, like \"Ghost Wolf,Astral Recall\" (the request's plan's when empty)")
 	makeConfig := flag.String("make", "", "a config JSON (config.go, configs/) to make the LevelingPlanSearchRequest of, written to -out")
 	hours := flag.Bool("hours", false, "with -in, play the plans and write their hours by level and band to -out as JSON (hours.go). -in takes several requests or configs, comma separated, which all play the same gear seeds and sessions")
@@ -123,7 +120,7 @@ func main() {
 		if *alwaysSpells != "" {
 			always = strings.Split(*alwaysSpells, ",")
 		}
-		if err := trainingFile(db, *in, *out, int32(*trainingSessions), *goldAt40, int32(*ridingLevel), *ridingGold, always); err != nil {
+		if err := trainingFile(db, *in, *out, int32(*trainingSessions), always); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}

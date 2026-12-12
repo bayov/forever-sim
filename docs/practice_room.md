@@ -356,7 +356,7 @@ spellbook shows all of it. Each spell falls in one of three kinds:
    uses (`shaman.go:276`), and no class code casts them on its own (its automatic casts are all procs). This kind is
    every non-passive spell in your unit's spellbook, at the sim's ranks. They're cast as described above.
    - The sim's rank rules win over the client's. It drops ranks Forever doesn't have (the Ahn'Qiraj book ranks,
-     `earth_totems.go:21`) and ranks the leveling training schedule marks untrained (`spell_ranks.go:159`). Such a
+     `earth_totems.go:21`) and ranks a request marks untrained (`Player.untrained_spells`, which only the leveling training search sets, `spell_ranks.go:159`). Such a
      rank shows greyed in the spellbook with the reason.
    - Imbues and Lava Burst exist in the sim only at the top rank (`HighestKnownRank`). Their lower ranks show greyed.
 2. **Spells the sim keeps as a setting.** Shaman imbues are the first case: the class code builds only the imbue the

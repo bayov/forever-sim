@@ -910,10 +910,6 @@
 	.leveling-plan-training-status {
 		color: var(--bs-gray-500);
 		margin-bottom: var(--block-spacer);
-
-		&.leveling-plan-training-short {
-			color: var(--bs-danger);
-		}
 	}
 
 	.leveling-plan-training-table {
@@ -927,10 +923,6 @@
 			height: 1.25rem;
 			margin-right: var(--spacer-2);
 			vertical-align: middle;
-		}
-
-		.leveling-plan-training-later td:last-child {
-			color: var(--gold);
 		}
 
 		.leveling-plan-training-never td {

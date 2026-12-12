@@ -44,9 +44,9 @@ type levelJob struct {
 	plan     *proto.LevelingPlanSettings
 	rotation *proto.APLRotation
 	imbue    proto.WeaponImbue
-	// The ranks we haven't trained, when they aren't the plan's (training.go).
-	untrained    []int32
-	ownUntrained bool
+	// The ranks we leave untrained, to measure what each is worth (training.go). The plan
+	// trains every rank at its level.
+	untrained []int32
 }
 
 // planner holds the plan and its gear plan, and makes and runs each level's request the way
@@ -213,10 +213,7 @@ func (p *planner) request(job levelJob, iterations int32, seed int64) *proto.Rai
 	player.Level = level
 	player.BonusTalentPoints = talentPointsOf(plan).bonusAt(level)
 	player.TalentsString = talents
-	player.UntrainedSpells = untrainedAt(plan, level)
-	if job.ownUntrained {
-		player.UntrainedSpells = job.untrained
-	}
+	player.UntrainedSpells = job.untrained
 
 	equipment := &proto.EquipmentSpec{Items: make([]*proto.ItemSpec, len(gearSlots))}
 	gear := p.gear.levels[min(int(level), len(p.gear.levels))-1].gear
