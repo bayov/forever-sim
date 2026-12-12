@@ -1061,7 +1061,13 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=17068/deathbringer
 	// Chance on hit: Sends a shadowy bolt at the enemy causing 110 to 140 Shadow damage.
-	itemhelpers.CreateWeaponCoHProcDamage(Deathbringer, "Deathbringer", 1.0, 18138, core.SpellSchoolShadow, 110, 30, 0, core.DefenseTypeMagic)
+	//
+	// Forever: its chance on hit is 1305398, 140 Shadow with variance 0.5, 105 to 175 (client
+	// 1.60.1.70790 SpellEffect, and the Forever tooltip).
+	itemhelpers.CreateWeaponCoHProcByRuleset(Deathbringer, "Deathbringer", core.SpellSchoolShadow,
+		itemhelpers.WeaponProc{PPM: 1, SpellID: 18138, DmgMin: 110, DmgRange: 30},
+		itemhelpers.WeaponProc{PPM: 1, SpellID: 1305398, DmgMin: 105, DmgRange: 70},
+		0, core.DefenseTypeMagic)
 
 	// https://www.wowhead.com/classic/item=647/destiny
 	// EV-0132: under Forever it procs 1.05 times a minute (wowsims/forever, Warcraft Logs).
@@ -1314,12 +1320,19 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=18203/eskhandars-right-claw
 	// Chance on hit: Increases your attack speed by 30% for 5 sec.
+	//
+	// Forever: "Increases your Attack Speed by 10% for 6 sec" (the Forever tooltip, and 22640's bp
+	// 10 in client 1.60.1.70790).
 	itemhelpers.CreateWeaponProcAura(EskhandarsRightClaw, "Eskhandar's Right Claw", 1.0, func(character *core.Character) *core.Aura {
+		haste, duration := 1.3, time.Second*5
+		if character.Env.IsForever() {
+			haste, duration = 1.1, time.Second*6
+		}
 		return character.GetOrRegisterAura(core.Aura{
 			Label:    "Eskhandar's Rage",
 			ActionID: core.ActionID{SpellID: 22640},
-			Duration: time.Second * 5,
-		}).AttachMultiplyAttackSpeed(&character.Unit, 1.3)
+			Duration: duration,
+		}).AttachMultiplyAttackSpeed(&character.Unit, haste)
 	})
 
 	// https://www.wowhead.com/classic/item=13218/fang-of-the-crystal-spider

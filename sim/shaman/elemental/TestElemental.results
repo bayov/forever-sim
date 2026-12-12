@@ -706,6 +706,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase1-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 680.828
+  tps: 519.85311
+ }
+}
+dps_results: {
  key: "TestElemental-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 623.21167
@@ -1018,6 +1025,13 @@ dps_results: {
  value: {
   dps: 657.34233
   tps: 503.18268
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase2-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 703.26633
+  tps: 538.32422
  }
 }
 dps_results: {
@@ -1336,6 +1350,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase3-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 741.02067
+  tps: 562.99941
+ }
+}
+dps_results: {
  key: "TestElemental-Phase3-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 674.2425
@@ -1648,6 +1669,13 @@ dps_results: {
  value: {
   dps: 738.8175
   tps: 562.16433
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase4-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 782.60017
+  tps: 595.54294
  }
 }
 dps_results: {
@@ -1966,6 +1994,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElemental-Phase5-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 870.69233
+  tps: 661.35942
+ }
+}
+dps_results: {
  key: "TestElemental-Phase5-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 757.5285
@@ -2278,6 +2313,13 @@ dps_results: {
  value: {
   dps: 876.34683
   tps: 664.77778
+ }
+}
+dps_results: {
+ key: "TestElemental-Phase6-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 916.531
+  tps: 695.67888
  }
 }
 dps_results: {

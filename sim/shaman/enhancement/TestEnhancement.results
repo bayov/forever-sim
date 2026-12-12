@@ -510,6 +510,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestEnhancement-Phase1-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 1038.57683
+  tps: 799.56902
+ }
+}
+dps_results: {
  key: "TestEnhancement-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 951.76067
@@ -1245,6 +1252,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestEnhancement-Phase2-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 1071.5565
+  tps: 824.30337
+ }
+}
+dps_results: {
  key: "TestEnhancement-Phase2-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 990.22267
@@ -1644,6 +1658,13 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestEnhancement-Phase3-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 1086.48367
+  tps: 835.25593
+ }
+}
+dps_results: {
  key: "TestEnhancement-Phase3-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 986.81867
@@ -2040,6 +2061,13 @@ dps_results: {
  value: {
   dps: 1056.38267
   tps: 809.35446
+ }
+}
+dps_results: {
+ key: "TestEnhancement-Phase5-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 1099.45133
+  tps: 841.69705
  }
 }
 dps_results: {

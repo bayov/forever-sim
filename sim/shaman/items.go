@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/wowsims/classic/sim/core"
+	"github.com/wowsims/classic/sim/core/proto"
 )
 
 const (
@@ -22,6 +23,8 @@ const (
 	TidalTotem               = 272431
 	TotemOfTheMaelstrom      = 272432
 	BurningTotem             = 272433
+	TotemOfTheUndergrove     = 278440
+	TotemOfElders            = 278963
 	TotemOfUrgency           = 279249
 	RageOfTheStorm           = 280604
 	LightningsGrasp          = 280607
@@ -101,6 +104,62 @@ func init() {
 							dot.RecomputeAuraDuration()
 						}
 					}
+				}
+			},
+		}))
+	})
+
+	// https://www.wowhead.com/forever/item=278963/totem-of-elders
+	// Equip: Fire Nova damage extends the duration of your Flame Shock on the target by 1 sec.
+	// Against Beasts, this duration is extended by an additional 2 sec.
+	//
+	// The client (1308939) has the two as dummy auras of 1000 and 2000 ms. Each Fire Nova hit on a
+	// target with our Flame Shock pushes the shock's end back. The ticks keep their 3 sec rhythm, so
+	// the extra time gives one more tick only once it reaches the next tick (on a Beast, 3 sec is
+	// one more tick from every hit).
+	core.RegisterItemConditions(TotemOfElders, core.MobTypeCondition(proto.MobType_MobTypeBeast))
+	core.NewItemEffect(TotemOfElders, func(agent core.Agent) {
+		shaman := agent.(ShamanAgent).GetShaman()
+		core.MakePermanent(shaman.RegisterAura(core.Aura{
+			Label: "Totem of Elders",
+			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if !result.Landed() || !slices.Contains(shaman.FireNovaHits, spell) {
+					return
+				}
+				extension := time.Second
+				if result.Target.MobType == proto.MobType_MobTypeBeast {
+					extension += 2 * time.Second
+				}
+				for _, flameShock := range shaman.FlameShock {
+					if flameShock == nil {
+						continue
+					}
+					if dot := flameShock.Dot(result.Target); dot != nil && dot.IsActive() {
+						dot.UpdateExpires(sim, dot.ExpiresAt()+extension)
+					}
+				}
+			},
+		}))
+	})
+
+	// https://www.wowhead.com/forever/item=278440/totem-of-the-undergrove
+	// Equip: Shock casts against Undead reduce the remaining cooldown on Stormstrike by 0.5 sec.
+	//
+	// The client (1307208) has it as a dummy aura of -500 ms on spell casts.
+	core.RegisterItemConditions(TotemOfTheUndergrove, core.MobTypeCondition(proto.MobType_MobTypeUndead))
+	core.NewItemEffect(TotemOfTheUndergrove, func(agent core.Agent) {
+		shaman := agent.(ShamanAgent).GetShaman()
+		shocks := []int32{SpellCode_ShamanEarthShock, SpellCode_ShamanFlameShock, SpellCode_ShamanFrostShock}
+		core.MakePermanent(shaman.RegisterAura(core.Aura{
+			Label: "Totem of The Undergrove",
+			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+				if !slices.Contains(shocks, spell.SpellCode) || shaman.Stormstrike == nil ||
+					shaman.CurrentTarget == nil || shaman.CurrentTarget.MobType != proto.MobType_MobTypeUndead {
+					return
+				}
+				cd := &shaman.Stormstrike.CD
+				if !cd.IsReady(sim) {
+					cd.Set(max(sim.CurrentTime, cd.ReadyAt()-time.Millisecond*500))
 				}
 			},
 		}))

@@ -46,6 +46,11 @@ const (
 	SerenityField               = 272439
 	LightcrestHammer            = 276419
 	FlamebreakTalisman          = 280071
+	MalownsSlam                 = 13393
+	MindtapTalisman             = 18371
+	Bonecrusher                 = 18420
+	RoyalSealOfEldreThalas      = 18471
+	InfernalLasso               = 219345
 )
 
 // foreverProc is a Forever chance on hit: DmgMin to DmgMin + DmgRange when the spell lands, then
@@ -448,4 +453,112 @@ func init() {
 			},
 		})
 	})
+
+	// Malown's Slam: "Knocks target silly for 2 sec and increases Strength by 53 for 20 sec" (17500,
+	// the Forever tooltip). Classic's 50 for 30 sec has no effect in the sim, so only Forever gets it.
+	// The row states no rate, so we take malownsSlamPPM.
+	itemhelpers.CreateWeaponProcAuraByRuleset(MalownsSlam, "Malown's Slam", 0, malownsSlamPPM, func(character *core.Character) *core.Aura {
+		return character.NewTemporaryStatsAura("Malown's Slam", core.ActionID{SpellID: 17500}, stats.Stats{stats.Strength: 53}, time.Second*20)
+	})
+
+	// Bonecrusher: "+30 Attack Power against Undead" under Forever. Classic's has none.
+	core.NewMobTypeAttackPowerEffectForever(Bonecrusher, []proto.MobType{proto.MobType_MobTypeUndead}, 0, 30)
+
+	// Royal Seal of Eldre'Thalas: "Grants an additional 18 spell damage against Demons" under Forever
+	// (1318476, aura 180 with creature type mask 4). The 18 spell damage for every target is in the
+	// item's stats.
+	core.NewMobTypeSpellPowerEffectForever(RoyalSealOfEldreThalas, []proto.MobType{proto.MobType_MobTypeDemon}, 0, 18)
+
+	// Mindtap Talisman: "Use: Tap your mind, restoring 1250 mana over 10 sec, but reducing Intellect
+	// by 60 for 2 min. (7 Min Cooldown)" (1302205: 125 mana every sec for 10 sec). We press it once
+	// we're 1250 mana short.
+	core.NewItemEffect(MindtapTalisman, func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() || !character.HasManaBar() {
+			return
+		}
+		actionID := core.ActionID{SpellID: 1302205}
+		manaMetrics := character.NewManaMetrics(actionID)
+		intellectLoss := character.NewTemporaryStatsAura("Mindtap", core.ActionID{SpellID: 1302206},
+			stats.Stats{stats.Intellect: -60}, time.Minute*2)
+		spell := character.RegisterSpell(core.SpellConfig{
+			ActionID: actionID,
+			ProcMask: core.ProcMaskEmpty,
+			Flags:    core.SpellFlagNoOnCastComplete | core.SpellFlagHelpful,
+			Cast: core.CastConfig{
+				CD: core.Cooldown{
+					Timer:    character.NewTimer(),
+					Duration: time.Minute * 7,
+				},
+			},
+			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {
+				intellectLoss.Activate(sim)
+				core.StartPeriodicAction(sim, core.PeriodicActionOptions{
+					Period:   time.Second,
+					NumTicks: 10,
+					OnAction: func(sim *core.Simulation) {
+						character.AddMana(sim, 125, manaMetrics)
+					},
+				})
+			},
+		})
+		character.AddMajorCooldown(core.MajorCooldown{
+			Type:  core.CooldownTypeMana,
+			Spell: spell,
+			ShouldActivate: func(sim *core.Simulation, character *core.Character) bool {
+				return character.MaxMana()-character.CurrentMana() >= 1250
+			},
+			ShouldActivateNeedsEvent: true,
+		})
+	})
+
+	// Infernal Lasso: "Use: Deals 504 Fire damage over 12 sec. Demons and Beasts are Rooted in place
+	// for 6 sec. (5 Min Cooldown)" (443265: 84 Fire every 2 sec, no spell power coefficient).
+	core.NewItemEffect(InfernalLasso, func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() {
+			return
+		}
+		lasso := character.RegisterSpell(core.SpellConfig{
+			ActionID:    core.ActionID{SpellID: 443265},
+			SpellSchool: core.SpellSchoolFire,
+			DefenseType: core.DefenseTypeMagic,
+			ProcMask:    core.ProcMaskEmpty,
+			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPureDot | core.SpellFlagOffensiveEquipment,
+			Cast: core.CastConfig{
+				CD: core.Cooldown{
+					Timer:    character.NewTimer(),
+					Duration: time.Minute * 5,
+				},
+			},
+			DamageMultiplier: 1,
+			ThreatMultiplier: 1,
+			Dot: core.DotConfig{
+				Aura:          core.Aura{Label: "Infernal Lasso"},
+				NumberOfTicks: 6,
+				TickLength:    time.Second * 2,
+				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
+					dot.Snapshot(target, 84, isRollover)
+				},
+				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
+					dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
+				},
+			},
+			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+				result := spell.CalcAndDealOutcome(sim, target, spell.OutcomeMagicHit)
+				if result.Landed() {
+					spell.Dot(target).Apply(sim)
+				}
+			},
+		})
+		character.AddMajorCooldown(core.MajorCooldown{
+			Type:  core.CooldownTypeDPS,
+			Spell: lasso,
+		})
+	})
 }
+
+// The rates of the procs above whose client rows state none, so the server sets them.
+const (
+	malownsSlamPPM = 1.0
+)

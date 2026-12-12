@@ -225,6 +225,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestElementalLevel60-Phase1-AllItems-RoyalSealofEldre'Thalas-18471"
+ value: {
+  dps: 957.99083
+  tps: 829.41274
+  dtps: 1.54217
+ }
+}
+dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
   dps: 820.0435

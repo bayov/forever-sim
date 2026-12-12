@@ -2,9 +2,11 @@ package common
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/sim/core/stats"
 )
 
 // Phase 1 raid items (Hyjal Summit, Barrow Deeps, Onyxia's Lair, opened 2026-12-09) whose equip
@@ -40,6 +42,15 @@ const (
 	Beastbreaker               = 278222
 	WildGodsFavor              = 278487
 	WyrraendorTheRotcleaver    = 278217
+	AbysswalkerGreathammer     = 280206
+	PrismOfDuality             = 278304
+	SoulripStaff               = 278229
+	SecarealasEdgeOfShattering = 278461
+	DemonWorshippersNecklace   = 287035
+	LegguardsOfBitterCold      = 278611
+	Snowrunners                = 278656
+	StillwaterStriders         = 278930
+	LoopOfLingeringEchoes      = 278433
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -100,6 +111,7 @@ func init() {
 		{BandalarsGrasp, demon, 18},
 		{OldGloomlurkerEye, elemental, 35},
 		{BandOfTheBoundWyrm, demon, 12},
+		{DemonWorshippersNecklace, demon, 11},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeSpellPowerEffect(e.id, e.types, e.sp) })
 	}
@@ -132,6 +144,161 @@ func init() {
 			OnEquip: func(character *core.Character) {
 				addMobTypeAttackPower(character, WyrraendorTheRotcleaver, elemental, 30)
 			}})
+	})
+
+	// Abysswalker Greathammer: +33 Attack Power against Undead, and a chance on hit (Light in the
+	// Dark, 1307940) to deal 151 to 185 Holy damage, three times as much to Undead and Demons. The
+	// client has 168 with variance 0.2 and no spell power coefficient (client 1.60.1.70790
+	// SpellEffect), and the Forever tooltip reads the same. Like Wyr'raendor's, its row states no
+	// rate, so we take abysswalkerPPM.
+	registerIfKnown(AbysswalkerGreathammer, func() {
+		core.RegisterItemConditions(AbysswalkerGreathammer, core.MobTypeCondition(proto.MobType_MobTypeUndead),
+			core.MobTypeCondition(proto.MobType_MobTypeDemon))
+		newForeverWeaponProc(AbysswalkerGreathammer, "Abysswalker Greathammer", foreverProc{PPM: abysswalkerPPM, SpellID: 1307940,
+			School: core.SpellSchoolHoly, DefenseType: core.DefenseTypeMagic, DmgMin: 168 * 0.9, DmgRange: 168 * 0.2,
+			VsMultiplier: 3, Vs: func(target *core.Unit) bool {
+				return target.MobType == proto.MobType_MobTypeUndead || target.MobType == proto.MobType_MobTypeDemon
+			},
+			OnEquip: func(character *core.Character) {
+				addMobTypeAttackPower(character, AbysswalkerGreathammer, undead, 33)
+			}})
+	})
+
+	// Secare'alas, Edge of Shattering Skies: a chance on hit (1307696) to deal 51 to 71 Nature
+	// damage (61 with variance 0.33), three times as much to Dragonkin and Winged enemies. The sim
+	// has no Winged family, so only Dragonkin get the triple.
+	registerIfKnown(SecarealasEdgeOfShattering, func() {
+		core.RegisterItemConditions(SecarealasEdgeOfShattering, core.MobTypeCondition(proto.MobType_MobTypeDragonkin))
+		newForeverWeaponProc(SecarealasEdgeOfShattering, "Secare'alas, Edge of Shattering Skies", foreverProc{PPM: secarealasPPM,
+			SpellID: 1307696, School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic,
+			DmgMin: 61 * (1 - 0.33/2), DmgRange: 61 * 0.33,
+			VsMultiplier: 3, Vs: isMobType(proto.MobType_MobTypeDragonkin)})
+	})
+
+	// Prism of Duality: "Chance on harmful spellcast to deal 123 to 185 Nature or Arcane damage.
+	// Deals 3 times as much damage to Elves. (100ms cooldown)" (1308128). We pick the school at
+	// random for each proc.
+	registerIfKnown(PrismOfDuality, func() {
+		core.RegisterItemConditions(PrismOfDuality, core.ConditionVsElves)
+		newForeverSpellcastProc(PrismOfDuality, foreverSpellcastProc{Name: "Prism of Duality", SpellID: 1308128,
+			Schools: []core.SpellSchool{core.SpellSchoolNature, core.SpellSchoolArcane},
+			DmgMin:  123, DmgRange: 62, PPM: prismOfDualityPPM, ICD: time.Millisecond * 100,
+			VsMultiplier: 3, Vs: isMobFamily(proto.MobFamily_MobFamilyElf)})
+	})
+
+	// Soulrip Staff: "Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and
+	// drain 98 Mana. Deals 3 times as much damage to Undead. (1s cooldown)" (1307315). A boss has
+	// no mana for us to take, so we leave the drain out.
+	registerIfKnown(SoulripStaff, func() {
+		core.RegisterItemConditions(SoulripStaff, core.MobTypeCondition(proto.MobType_MobTypeUndead))
+		newForeverSpellcastProc(SoulripStaff, foreverSpellcastProc{Name: "Soulrip Staff", SpellID: 1307288,
+			Schools: []core.SpellSchool{core.SpellSchoolShadow},
+			DmgMin:  82, DmgRange: 32, PPM: soulripStaffPPM, ICD: time.Second,
+			VsMultiplier: 3, Vs: isMobType(proto.MobType_MobTypeUndead)})
+	})
+
+	// The items whose equip is doubled (or grows) in one kind of area. The item's stats carry the
+	// base value, and we add the rest when the encounter's outdoor_terrain is that area.
+	//
+	// Legguards of Bitter Cold: 1% crit, "doubled in Snowy areas" (1308516).
+	// Snowrunners: 21 spell damage and healing, "doubled in Snowy areas" (1308351).
+	// Stillwater Striders: 1% crit, "doubled while in or on Water" (1308816).
+	// Loop of Lingering Echoes: 36 Attack Power, "In Haunted areas, gain an additional 12" (1318328).
+	crit := stats.Stats{stats.MeleeCrit: 1 * core.CritRatingPerCritChance, stats.SpellCrit: 1 * core.SpellCritRatingPerCritChance}
+	for _, e := range []struct {
+		id        int32
+		bonus     stats.Stats
+		terrain   proto.OutdoorTerrain
+		condition core.ItemCondition
+	}{
+		{LegguardsOfBitterCold, crit, proto.OutdoorTerrain_OutdoorTerrainSnow, core.ConditionInSnow},
+		{Snowrunners, stats.Stats{stats.SpellPower: 21}, proto.OutdoorTerrain_OutdoorTerrainSnow, core.ConditionInSnow},
+		{StillwaterStriders, crit, proto.OutdoorTerrain_OutdoorTerrainWater, core.ConditionInWater},
+		{LoopOfLingeringEchoes, stats.Stats{stats.AttackPower: 12, stats.RangedAttackPower: 12},
+			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
+	} {
+		registerIfKnown(e.id, func() {
+			core.RegisterItemConditions(e.id, e.condition)
+			core.NewItemEffect(e.id, func(agent core.Agent) {
+				addTerrainStats(agent.GetCharacter(), e.bonus, e.terrain)
+			})
+		})
+	}
+}
+
+// The rates of the Phase 1 procs. Their client rows state 100% and no rate (client 1.60.1.71346
+// SpellAuraOptions), so the server sets them.
+const (
+	abysswalkerPPM    = 1.0
+	secarealasPPM     = 1.0
+	prismOfDualityPPM = 1.0
+	soulripStaffPPM   = 1.0
+)
+
+// foreverSpellcastProc is a Forever "chance on harmful spellcast" to deal DmgMin to DmgMin +
+// DmgRange in one of Schools, picked at random, VsMultiplier times as much against a target Vs
+// matches. Like Blade of Eternal Darkness's (EV-0025), each harmful spell that lands rolls it at
+// PPM a minute, priced on its cast time and at least the global cooldown. Ticks and spells that a
+// proc fires don't roll.
+type foreverSpellcastProc struct {
+	Name    string
+	SpellID int32
+	Schools []core.SpellSchool
+
+	DmgMin, DmgRange float64
+	PPM              float64
+	ICD              time.Duration
+
+	VsMultiplier float64
+	Vs           func(target *core.Unit) bool
+}
+
+func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
+	core.NewItemEffect(itemID, func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() {
+			return
+		}
+		spells := make([]*core.Spell, len(p.Schools))
+		for i, school := range p.Schools {
+			spells[i] = character.RegisterSpell(core.SpellConfig{
+				ActionID:         core.ActionID{SpellID: p.SpellID, Tag: int32(i)},
+				SpellSchool:      school,
+				DefenseType:      core.DefenseTypeMagic,
+				ProcMask:         core.ProcMaskSpellDamageProc,
+				Flags:            core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell,
+				DamageMultiplier: 1,
+				ThreatMultiplier: 1,
+				ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+					damage := p.DmgMin + sim.RandomFloat(p.Name)*p.DmgRange
+					if p.Vs != nil && p.Vs(target) {
+						damage *= p.VsMultiplier
+					}
+					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHitAndCrit)
+				},
+			})
+		}
+		icd := core.Cooldown{Timer: character.NewTimer(), Duration: p.ICD}
+		core.MakePermanent(character.RegisterAura(core.Aura{
+			Label: p.Name + " Trigger",
+			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskSpellDamage) ||
+					spell.ProcMask.Matches(core.ProcMaskProc|core.ProcMaskSpellDamageProc) ||
+					spell.Flags.Matches(core.SpellFlagPassiveSpell) || !icd.IsReady(sim) {
+					return
+				}
+				chance := p.PPM * max(spell.CurCast.CastTime, core.GCDDefault).Seconds() / 60
+				if !sim.Proc(chance, p.Name) {
+					return
+				}
+				icd.Use(sim)
+				proc := spells[0]
+				if len(spells) > 1 {
+					proc = spells[int(sim.RandomFloat(p.Name+" School")*float64(len(spells)))%len(spells)]
+				}
+				proc.Cast(sim, result.Target)
+			},
+		}))
 	})
 }
 

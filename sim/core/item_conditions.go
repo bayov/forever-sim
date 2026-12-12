@@ -48,6 +48,9 @@ var (
 	ConditionVsDwarves           = ItemCondition{Label: "vs Dwarves", MobFamily: proto.MobFamily_MobFamilyDwarf}
 	ConditionInMarshOrSwamp      = ItemCondition{Label: "in marsh or swamp", Terrain: proto.OutdoorTerrain_OutdoorTerrainSwamp}
 	ConditionInMountains         = ItemCondition{Label: "in mountains", Terrain: proto.OutdoorTerrain_OutdoorTerrainMountains}
+	ConditionVsElves             = ItemCondition{Label: "vs Elves", MobFamily: proto.MobFamily_MobFamilyElf}
+	ConditionInWater             = ItemCondition{Label: "in water", Terrain: proto.OutdoorTerrain_OutdoorTerrainWater}
+	ConditionInHauntedAreas      = ItemCondition{Label: "in haunted areas", Terrain: proto.OutdoorTerrain_OutdoorTerrainHaunted}
 )
 
 var mobTypeLabels = map[proto.MobType]string{

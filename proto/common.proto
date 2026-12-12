@@ -1032,6 +1032,8 @@ enum MobFamily {
 	// Hand of Justice procs three times as often on Dwarves, like the Dark Iron Dwarves in
 	// Blackrock Depths.
 	MobFamilyDwarf = 6;
+	// Prism of Duality's proc deals three times as much to Elves, like the night elves of Hyjal.
+	MobFamilyElf = 7;
 }
 
 // The kind of outdoor area the fight is in, for the item effects that grow there, like Golden
@@ -1046,6 +1048,10 @@ enum OutdoorTerrain {
 	OutdoorTerrainSwamp = 4;
 	// Mountainous areas, for Second Wind.
 	OutdoorTerrainMountains = 5;
+	// In or on water, for Stillwater Striders.
+	OutdoorTerrainWater = 6;
+	// Haunted areas, for Loop of Lingering Echoes.
+	OutdoorTerrainHaunted = 7;
 }
 
 enum InputType {

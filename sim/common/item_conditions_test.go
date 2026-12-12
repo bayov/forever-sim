@@ -42,6 +42,19 @@ func TestItemConditions(t *testing.T) {
 		{common.Hedgecutter, "vs Plants"},
 		{common.LightcrestHammer, "vs Undead"},
 		{common.FlamebreakTalisman, "vs Elementals"},
+		// Phase 1 items.
+		{common.AbysswalkerGreathammer, "vs Undead"},
+		{common.AbysswalkerGreathammer, "vs Demons"},
+		{common.PrismOfDuality, "vs Elves"},
+		{common.SoulripStaff, "vs Undead"},
+		{common.SecarealasEdgeOfShattering, "vs Dragonkin"},
+		{common.Bonecrusher, "vs Undead"},
+		{common.RoyalSealOfEldreThalas, "vs Demons"},
+		{common.DemonWorshippersNecklace, "vs Demons"},
+		{common.LegguardsOfBitterCold, "in snow"},
+		{common.Snowrunners, "in snow"},
+		{common.StillwaterStriders, "in water"},
+		{common.LoopOfLingeringEchoes, "in haunted areas"},
 	}
 	for _, c := range cases {
 		labels := []string{}
@@ -57,7 +70,8 @@ func TestItemConditions(t *testing.T) {
 // A condition goes on every target of the encounter, and a met condition reads as met.
 func TestItemConditionApply(t *testing.T) {
 	encounter := &proto.Encounter{Targets: []*proto.Target{{}, {}}}
-	for _, c := range []core.ItemCondition{core.ConditionVsOrcs, core.ConditionVsOrcsOrOgres, core.ConditionInSnow, core.MobTypeCondition(proto.MobType_MobTypeUndead)} {
+	for _, c := range []core.ItemCondition{core.ConditionVsOrcs, core.ConditionVsOrcsOrOgres, core.ConditionInSnow, core.ConditionVsElves,
+		core.ConditionInWater, core.ConditionInHauntedAreas, core.MobTypeCondition(proto.MobType_MobTypeUndead)} {
 		if c.MetBy(encounter) {
 			t.Errorf("%s: met before Apply", c.Label)
 		}
