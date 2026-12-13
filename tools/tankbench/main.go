@@ -46,7 +46,7 @@ func main() {
 	duration := flag.Float64("dur", 0, "fight length in seconds, 0 keeps the request's")
 	bossLevel := flag.Int("boss-level", 0, "the boss's level, 0 keeps the request's")
 	swing := flag.Float64("boss-damage", 0, "the boss's smallest white hit before armor, 0 keeps the request's")
-	actions := flag.Bool("actions", false, "also print each build's threat and damage by ability")
+	actions := flag.Bool("actions", false, "also print each build's threat and damage by ability, and the boss's damage on it by ability")
 	classicCrit := flag.Bool("classic-crit", false, "the boss crits at Classic's 5.6% (less our Defense past 300) instead of Forever's 0.6% (docs/tank_sim.md, Forever's boss crit)")
 	bisect := flag.Bool("bisect", false, "also find healing needed and the death floor by bisection over whole sims (about 10 more sims a build), to check the replay's")
 	deathTarget := flag.Float64("death", 0.05, "the chance of death healing needed aims at (the user's ruling for tanks: 5%)")
@@ -252,6 +252,7 @@ func main() {
 		fmt.Println("| " + strings.Join(row, " | ") + " |")
 		if *actions {
 			breakdown = append(breakdown, actionLines(row[0], m, float64(*iterations), res.AvgIterationDuration)...)
+			breakdown = append(breakdown, tookLines(row[0], res.EncounterMetrics.Targets[0], m.UnitIndex, float64(*iterations), res.AvgIterationDuration)...)
 		}
 	}
 	for _, line := range breakdown {
@@ -360,6 +361,27 @@ func actionLines(name string, m *proto.UnitMetrics, n, seconds float64) []string
 	out := []string{"", name + ": threat and damage per second by ability (casts per fight)"}
 	for _, l := range lines {
 		out = append(out, fmt.Sprintf("  %-60s %7.1f TPS %7.1f DPS %6.1f casts", l.id, l.threat/n/seconds, l.damage/n/seconds, float64(l.casts)/n))
+	}
+	return out
+}
+
+// tookLines is the boss's damage on the tank by ability, to set against the logs' damage taken
+// by ability (tools/encounters/logs/*_tank.json).
+func tookLines(name string, boss *proto.UnitMetrics, tankIndex int32, n, seconds float64) []string {
+	out := []string{"", name + ": damage taken per second by the boss's ability (landed hits and ticks per fight)"}
+	for _, a := range boss.Actions {
+		var damage float64
+		var landed int32
+		for _, t := range a.Targets {
+			if t.UnitIndex != tankIndex {
+				continue
+			}
+			damage += t.Damage
+			landed += t.Hits + t.Crits + t.Crushes + t.Blocks + t.BlockedCrits + t.Glances + t.Ticks + t.CritTicks + t.ResistedHits + t.ResistedTicks
+		}
+		if damage > 0 {
+			out = append(out, fmt.Sprintf("  %-60s %7.1f DTPS %6.1f landed", a.Id.String(), damage/n/seconds, float64(landed)/n))
+		}
 	}
 	return out
 }
