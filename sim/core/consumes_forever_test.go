@@ -1,6 +1,7 @@
 package core
 
 import (
+	"math"
 	"testing"
 	"time"
 
@@ -441,7 +442,7 @@ func TestForeverExplosiveReach(t *testing.T) {
 
 // Oil of Immolation (8956) is used off the GCD on its own 3 sec cooldown. Its Fire Shield hits every
 // enemy within 5 yd for 50 Fire every 3 sec, 5 times in its 15 sec, and is used again only once it
-// ends.
+// ends. The hits roll our spell hit.
 func TestForeverOilOfImmolation(t *testing.T) {
 	oil := &proto.Consumes{MiscConsumes: &proto.MiscConsumes{OilOfImmolation: true}}
 	sim, character := newForeverConsumeSim(t, oil, &proto.Encounter{Duration: 600}, 2, proto.Profession_ProfessionUnknown)
@@ -456,8 +457,19 @@ func TestForeverOilOfImmolation(t *testing.T) {
 	}
 	hit := character.GetSpell(ActionID{SpellID: 11351})
 	hit.Flags |= SpellFlagIgnoreResists
+
+	// The hits roll our spell hit against the boss: 17% at level 63 with none, 12% with 5%.
+	table := character.AttackTables[sim.GetTargetUnit(0).UnitIndex][hit.CastType]
+	if got := hit.SpellChanceToMiss(table); math.Abs(got-0.17) > 1e-9 {
+		t.Errorf("misses %.1f%% on a level 63 boss at 0%% spell hit, want 17%%", 100*got)
+	}
+	character.AddStatsDynamic(sim, stats.Stats{stats.SpellHit: 5 * SpellHitRatingPerHitChance})
+	if got := hit.SpellChanceToMiss(table); math.Abs(got-0.12) > 1e-9 {
+		t.Errorf("misses %.1f%% on a level 63 boss at 5%% spell hit, want 12%%", 100*got)
+	}
+
 	// Every hit lands and none crits, so each is 50 (the target has no fire resistance).
-	character.AddStatsDynamic(sim, stats.Stats{stats.SpellCrit: -100 * SpellCritRatingPerCritChance})
+	character.AddStatsDynamic(sim, stats.Stats{stats.SpellHit: 95 * SpellHitRatingPerHitChance, stats.SpellCrit: -100 * SpellCritRatingPerCritChance})
 
 	runUntil := func(at time.Duration) {
 		for len(sim.pendingActions) > 0 && sim.pendingActions[len(sim.pendingActions)-1].NextActionAt <= at {

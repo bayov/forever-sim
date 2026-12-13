@@ -1555,7 +1555,16 @@ const oilOfImmolationRadius = 5
 // aura and its 3 sec tick timer over, so the tick that was due is lost.
 //
 // Like the explosives, its hits take the target's fire resistance and our fire damage modifiers,
-// can crit (11351 has no Can't Crit), and get the explosives' hit cap.
+// and can crit (11351 has no Can't Crit).
+//
+// Unlike the explosives in the sim, its hits roll our spell hit, so they miss 17% of the time on a
+// level 63 boss less our hit. We counted it on Warcraft Logs (2026-12-13): in 59 Forever raid reports
+// rogues, paladins and warriors landed 336 ticks on bosses and 25 missed (7.4%). Those players have
+// a lot of gear hit, which counts for spells under Forever. Their other spell hits on the same
+// bosses (Flame Lash, Dragonbreath Chili, poisons and other item procs) missed at rates that predict
+// 21.9 misses (standard deviation 4.5). Their yellow melee attacks never missed. So the oil rolls
+// the plain spell table, like any other spell. Bosses never resisted part of a tick, but adds did.
+// Crits were 19.6% of the landed ticks, at 1.5x.
 func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 	character := agent.GetCharacter()
 	if consumes.MiscConsumes == nil || !consumes.MiscConsumes.OilOfImmolation || character.Level < 31 {
@@ -1568,8 +1577,6 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 		DefenseType: DefenseTypeMagic,
 		ProcMask:    ProcMaskEmpty,
 		Flags:       SpellFlagPassiveSpell | SpellFlagNoOnCastComplete,
-
-		BonusHitRating: 100 * SpellHitRatingPerHitChance,
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
