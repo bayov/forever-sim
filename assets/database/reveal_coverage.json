@@ -3,11 +3,11 @@
   "build": "1.60.1.71346",
   "source": "foreverchanges.pro /items/list and /hidden-items, against forever_revealed.json",
   "tool": "tools/sources/revealed.py",
-  "fetched": "2026-12-11T11:07Z"
+  "fetched": "2026-12-13T09:41Z"
  },
  "ours": {
   "forever": [
-   1474,
+   1475,
    2500
   ],
   "classic": [
@@ -21,11 +21,11 @@
  },
  "theirs": {
   "all": [
-   6641,
-   12608
+   6642,
+   12612
   ],
   "forever": [
-   1702,
+   1704,
    null
   ],
   "classic": [
@@ -33,10 +33,10 @@
    5002
   ],
   "sod": [
-   802,
-   4977
+   801,
+   4976
   ]
  },
- "listed": 12239,
+ "listed": 12313,
  "gaps": []
 }
