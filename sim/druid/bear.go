@@ -144,16 +144,20 @@ func (druid *Druid) registerBearFormSpell() {
 			druid.PseudoStats.ThreatMultiplier *= threatMultiplier
 			druid.SetShapeshift(aura)
 
-			druid.ApplyDynamicEquipScaling(sim, stats.Armor, armorMultiplier)
-			druid.AddStatsDynamic(sim, statBonus)
-			druid.EnableDynamicStatDep(sim, feralApDep)
-			if hotwDep != nil {
-				druid.EnableDynamicStatDep(sim, hotwDep)
-			}
-			if thickHidePerDefense > 0 {
-				thickHideDefenseArmor = thickHidePerDefense * max(0, druid.GetStat(stats.Defense))
-				druid.AddStatDynamic(sim, stats.Armor, thickHideDefenseArmor)
-			}
+			// The form's health and Heart of the Wild's Stamina keep the health share (core.KeepHealthShare):
+			// a bear that takes its form at full health, as each iteration's Reset does, is at full.
+			druid.KeepHealthShare(sim, func() {
+				druid.ApplyDynamicEquipScaling(sim, stats.Armor, armorMultiplier)
+				druid.AddStatsDynamic(sim, statBonus)
+				druid.EnableDynamicStatDep(sim, feralApDep)
+				if hotwDep != nil {
+					druid.EnableDynamicStatDep(sim, hotwDep)
+				}
+				if thickHidePerDefense > 0 {
+					thickHideDefenseArmor = thickHidePerDefense * max(0, druid.GetStat(stats.Defense))
+					druid.AddStatDynamic(sim, stats.Armor, thickHideDefenseArmor)
+				}
+			})
 
 			if !druid.Env.MeasuringStats {
 				druid.AutoAttacks.SetReplaceMHSwing(druid.TryMaul)
@@ -169,16 +173,18 @@ func (druid *Druid) registerBearFormSpell() {
 			druid.PseudoStats.ThreatMultiplier /= threatMultiplier
 			druid.SetShapeshift(nil)
 
-			druid.RemoveDynamicEquipScaling(sim, stats.Armor, armorMultiplier)
-			druid.AddStatsDynamic(sim, statBonus.Invert())
-			druid.DisableDynamicStatDep(sim, feralApDep)
-			if hotwDep != nil {
-				druid.DisableDynamicStatDep(sim, hotwDep)
-			}
-			if thickHideDefenseArmor > 0 {
-				druid.AddStatDynamic(sim, stats.Armor, -thickHideDefenseArmor)
-				thickHideDefenseArmor = 0
-			}
+			druid.KeepHealthShare(sim, func() {
+				druid.RemoveDynamicEquipScaling(sim, stats.Armor, armorMultiplier)
+				druid.AddStatsDynamic(sim, statBonus.Invert())
+				druid.DisableDynamicStatDep(sim, feralApDep)
+				if hotwDep != nil {
+					druid.DisableDynamicStatDep(sim, hotwDep)
+				}
+				if thickHideDefenseArmor > 0 {
+					druid.AddStatDynamic(sim, stats.Armor, -thickHideDefenseArmor)
+					thickHideDefenseArmor = 0
+				}
+			})
 
 			if !druid.Env.MeasuringStats {
 				druid.AutoAttacks.SetReplaceMHSwing(nil)

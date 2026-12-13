@@ -176,14 +176,17 @@ func (druid *Druid) registerCatFormSpell() {
 			druid.AddStatDynamic(sim, stats.Dodge, 2*float64(druid.Talents.FeralSwiftness))
 			druid.SetShapeshift(aura)
 
-			predBonus = druid.GetDynamicPredStrikeStats()
-			druid.AddStatsDynamic(sim, predBonus)
-			druid.AddStatsDynamic(sim, statBonus)
-			druid.EnableDynamicStatDep(sim, agiApDep)
-			druid.EnableDynamicStatDep(sim, feralApDep)
-			if hotwDep != nil {
-				druid.EnableDynamicStatDep(sim, hotwDep)
-			}
+			// A shift keeps the health share (core.KeepHealthShare), as Bear Form's does (bear.go).
+			druid.KeepHealthShare(sim, func() {
+				predBonus = druid.GetDynamicPredStrikeStats()
+				druid.AddStatsDynamic(sim, predBonus)
+				druid.AddStatsDynamic(sim, statBonus)
+				druid.EnableDynamicStatDep(sim, agiApDep)
+				druid.EnableDynamicStatDep(sim, feralApDep)
+				if hotwDep != nil {
+					druid.EnableDynamicStatDep(sim, hotwDep)
+				}
+			})
 
 			if !druid.Env.MeasuringStats {
 				druid.AutoAttacks.SetReplaceMHSwing(nil)
@@ -208,13 +211,15 @@ func (druid *Druid) registerCatFormSpell() {
 			druid.AddStatDynamic(sim, stats.Dodge, -2*float64(druid.Talents.FeralSwiftness))
 			druid.SetShapeshift(nil)
 
-			druid.AddStatsDynamic(sim, predBonus.Invert())
-			druid.AddStatsDynamic(sim, statBonus.Invert())
-			druid.DisableDynamicStatDep(sim, agiApDep)
-			druid.DisableDynamicStatDep(sim, feralApDep)
-			if hotwDep != nil {
-				druid.DisableDynamicStatDep(sim, hotwDep)
-			}
+			druid.KeepHealthShare(sim, func() {
+				druid.AddStatsDynamic(sim, predBonus.Invert())
+				druid.AddStatsDynamic(sim, statBonus.Invert())
+				druid.DisableDynamicStatDep(sim, agiApDep)
+				druid.DisableDynamicStatDep(sim, feralApDep)
+				if hotwDep != nil {
+					druid.DisableDynamicStatDep(sim, hotwDep)
+				}
+			})
 
 			if !druid.Env.MeasuringStats {
 				druid.AutoAttacks.SetReplaceMHSwing(nil)

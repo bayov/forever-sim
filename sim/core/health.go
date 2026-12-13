@@ -93,6 +93,26 @@ func (hb *healthBar) healthAt(t time.Duration) float64 {
 	return hb.history[i].before
 }
 
+// KeepHealthShare runs change, which moves the unit's max health, and keeps the unit's health at
+// the share of the max it had before, as a druid's shapeshift does: a bear at full health is at full
+// health in the form, and one at half health keeps half of the bigger pool (the shift kept the share
+// in this sim's first bear form, sim/druid/forms.go, and the form isn't a heal: no metrics, and no
+// tank score heal). While the stats are only measured there is no health to keep.
+func (unit *Unit) KeepHealthShare(sim *Simulation, change func()) {
+	hb := &unit.healthBar
+	if hb.unit == nil || unit.Env == nil || unit.Env.MeasuringStats || hb.MaxHealth() <= 0 {
+		change()
+		return
+	}
+	share := hb.currentHealth / hb.MaxHealth()
+	change()
+	if health := share * hb.MaxHealth(); health != hb.currentHealth {
+		hb.record(sim, hb.currentHealth)
+		hb.currentHealth = health
+		sim.sightEpoch++
+	}
+}
+
 func (hb *healthBar) MaxHealth() float64 {
 	return hb.unit.stats[stats.Health]
 }

@@ -231,6 +231,8 @@ func (target *Target) Reset(sim *Simulation) {
 	if target.AI != nil {
 		target.AI.Reset(sim)
 	}
+	// Full health after the AI's Reset, which can raise max health (as Character.reset).
+	target.healthBar.reset(sim)
 }
 
 func (target *Target) NextTarget() *Target {

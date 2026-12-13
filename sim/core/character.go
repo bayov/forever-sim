@@ -689,6 +689,11 @@ func (character *Character) reset(sim *Simulation, agent Agent) {
 	for _, petAgent := range character.PetAgents {
 		petAgent.GetPet().reset(sim, petAgent)
 	}
+
+	// Every unit starts the iteration at full health. Unit.reset filled the bar before the agent's
+	// Reset, which can still raise max health (a bear's form, a stance or buff the class applies
+	// there), and that would start the fight short of full.
+	character.healthBar.reset(sim)
 }
 
 func (character *Character) HasProfession(prof proto.Profession) bool {
