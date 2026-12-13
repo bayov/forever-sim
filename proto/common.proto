@@ -1325,8 +1325,10 @@ message RaidDamageEvent {
 	double debuff_seconds = 16;
 
 	// The share of the group it hits, in place of count, so one file fits a raid of any size:
-	// share times the group's living players, the fraction a chance of one more, at least 1. It's
-	// how logs give an ability on part of the raid (Warcraft Logs, tools/warcraftlogs raid).
+	// share times the group's living players, the fraction a chance of one more. A share under one
+	// player hits one player that often and nobody otherwise (sim/core/raid_damage.go), so the event
+	// lands its share of the damage in any raid size. It's how logs give an ability on part of the
+	// raid (Warcraft Logs, tools/warcraftlogs raid).
 	double share = 17;
 
 	// A melee hit that leaves a DoT when it lands (Vicious Bite's bleed): with melee and ticks,

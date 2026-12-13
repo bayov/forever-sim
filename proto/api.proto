@@ -427,7 +427,7 @@ message UnitMetrics {
 	DistributionMetrics dtps = 11;
 	DistributionMetrics tmi = 17;
 	DistributionMetrics hps = 14; // Healing and shielding, overhealing included.
-	DistributionMetrics ehps = 21; // Effective healing per second: healing less overhealing, no shielding.
+	DistributionMetrics ehps = 21; // Effective healing per second: healing less overhealing. Absorbs (sim/core/absorb.go: Power Word: Shield, Divine Aegis) are in it as they absorb; only the old Shielding field (shield.go, which no healer uses) is left out.
 	DistributionMetrics tto = 15; // Time To OOM, in seconds.
 	DistributionMetrics mana_end = 18; // Mana left when the fight ends.
 
@@ -572,6 +572,15 @@ message HealingFightMetrics {
 	// a tank died, 2 when someone else did, 3 for both, 0 for none. Two runs with the same seed pair up
 	// fight by fight (tools/healbench -vectors).
 	repeated int32 fight_deaths = 7;
+	// Players who died, tanks and the others, added up over the fights: the healer score's failure is
+	// the deaths a fight against the logs' deaths a kill (docs/healing_sim.md, The score). A player
+	// dies at most once a fight.
+	int32 tank_deaths = 8;
+	int32 other_deaths = 9;
+	// Each fight's deaths of tanks and of the others, in seed order as fight_deaths, so two runs pair
+	// fight by fight on the deaths a fight.
+	repeated int32 fight_tank_deaths = 10;
+	repeated int32 fight_other_deaths = 11;
 }
 
 message EncounterMetrics {

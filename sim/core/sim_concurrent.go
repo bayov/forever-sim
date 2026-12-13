@@ -338,6 +338,10 @@ func (rsrc *raidSimResultCombiner) AddResult(result *proto.RaidSimResult, isLast
 		base.FirstDeathSecondsSum += add.FirstDeathSecondsSum
 		base.DeadPlayerSecondsSum += add.DeadPlayerSecondsSum
 		base.FightDeaths = append(base.FightDeaths, add.FightDeaths...)
+		base.TankDeaths += add.TankDeaths
+		base.OtherDeaths += add.OtherDeaths
+		base.FightTankDeaths = append(base.FightTankDeaths, add.FightTankDeaths...)
+		base.FightOtherDeaths = append(base.FightOtherDeaths, add.FightOtherDeaths...)
 	}
 
 	for partyIdx, party := range result.RaidMetrics.Parties {

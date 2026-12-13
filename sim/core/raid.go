@@ -406,6 +406,7 @@ func (raid *Raid) doneHealingFight(sim *Simulation) {
 	m := raid.healingFight
 	m.Fights++
 	var tankDied, otherDied bool
+	var tanks, others int32
 	first := time.Duration(-1)
 	for _, player := range raid.AllPlayerUnits {
 		if !player.Metrics.Died {
@@ -418,8 +419,10 @@ func (raid *Raid) doneHealingFight(sim *Simulation) {
 		m.DeadPlayerSecondsSum += (sim.CurrentTime - at).Seconds()
 		if slices.Contains(sim.Environment.RaidTanks, player) {
 			tankDied = true
+			tanks++
 		} else {
 			otherDied = true
+			others++
 		}
 	}
 	if first >= 0 {
@@ -440,6 +443,10 @@ func (raid *Raid) doneHealingFight(sim *Simulation) {
 		flags |= 2
 	}
 	m.FightDeaths = append(m.FightDeaths, flags)
+	m.TankDeaths += tanks
+	m.OtherDeaths += others
+	m.FightTankDeaths = append(m.FightTankDeaths, tanks)
+	m.FightOtherDeaths = append(m.FightOtherDeaths, others)
 }
 
 func (raid *Raid) GetMetrics() *proto.RaidMetrics {
