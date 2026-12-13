@@ -7,6 +7,7 @@ package sim
 
 import (
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -436,9 +437,22 @@ func TestHealingPriestShieldReplaceRank(t *testing.T) {
 // Prayer of Mending heals 5 times from one cast while the raid takes damage, each heal its base
 // plus 42.9% of healing power, jumping from player to player.
 func TestHealingPriestPrayerOfMending(t *testing.T) {
+	const iceBarrier = 13033 // rank 4
 	pulse := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 300, MaxDamage: 300, Who: proto.RaidDamageEvent_Everyone, EverySeconds: 2, FirstAt: 1}
 	rsr := priestRaid(t, priestTalents(map[string]int{"prayer_of_mending": 1}), 3, pulse)
 	rsr.SimOptions.Iterations = 10
+	// The mages go without Ice Barrier. A hit it takes in full isn't damage taken, so a Prayer of
+	// Mending that jumps onto a shielded mage waits there until the shield breaks. Our next cast
+	// 10 sec later then replaces it with charges left. Which mage it jumps to is random, and since
+	// the frost mage's Phase 1 gear of 2026-12-10 that left 51 casts with 202 heals in 10 fights.
+	for _, p := range rsr.Raid.Parties[0].Players[2:] {
+		p.Rotation.PrepullActions = slices.DeleteFunc(p.Rotation.PrepullActions, func(a *proto.APLPrepullAction) bool {
+			return a.GetAction().GetCastSpell().GetSpellId().GetSpellId() == iceBarrier
+		})
+		p.Rotation.PriorityList = slices.DeleteFunc(p.Rotation.PriorityList, func(a *proto.APLListItem) bool {
+			return a.GetAction().GetCastSpell().GetSpellId().GetSpellId() == iceBarrier
+		})
+	}
 	sim, hp := newPriestSim(t, rsr)
 	pom := top(hp.PrayerOfMending)
 	tankUnit := &sim.Raid.Parties[0].Players[0].GetCharacter().Unit

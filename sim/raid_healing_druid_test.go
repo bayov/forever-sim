@@ -618,12 +618,21 @@ func TestDruidNaturesGraceOnHeals(t *testing.T) {
 	hasted := func(talents map[string]int) (n int) {
 		graced := `{"auraIsActive":{"auraId":{"spellId":16886}}}`
 		hurt := `{"cmp":{"op":"OpGe","lhs":{"healthMissing":{"sourceUnit":{"type":"Tank"}}},"rhs":{"const":{"val":"2000"}}}}`
-		l := runDruidLog(t, druidRaid(t, talents, 0, castAt(rjTop, "Tank", graced), castAt(htTop, "Tank", hurt)))
-		// Rejuvenation is instant, so its effective time is its GCD. Nature's Grace cuts it 10%
-		// and hastes it 10% on top (cast.go hastedGCD): 1.35 / 1.1 sec.
-		for _, c := range l.casts[rjTop] {
-			if druidNear(c.effective, 1.35/1.1, 0.002) {
-				n++
+		rsr := druidRaid(t, talents, 0, castAt(rjTop, "Tank", graced), castAt(htTop, "Tank", hurt))
+		// We run eight seeds, since one fight has only some 10 Healing Touches, and only a crit that
+		// leaves the druid idle gives a Rejuvenation the buff. The buff lasts 3 sec and comes a spell
+		// batch after the crit. So when the tank is still hurt, the next Healing Touch (3.5 sec) has
+		// already started and outlasts it. Since the Resto bench gear of 2026-12-07, one seed alone
+		// had no such crit.
+		for seed := int64(1); seed <= 8; seed++ {
+			rsr.SimOptions.RandomSeed = seed
+			l := runDruidLog(t, rsr)
+			// Rejuvenation is instant, so its effective time is its GCD. Nature's Grace cuts it 10%
+			// and hastes it 10% on top (cast.go hastedGCD): 1.35 / 1.1 sec.
+			for _, c := range l.casts[rjTop] {
+				if druidNear(c.effective, 1.35/1.1, 0.002) {
+					n++
+				}
 			}
 		}
 		return n
