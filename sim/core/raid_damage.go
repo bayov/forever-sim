@@ -11,7 +11,8 @@ import (
 // docs/healing_sim.md): who each one hits, when, how hard, and whether it ticks on.
 //
 // Each event is a spell of its boss that always lands: physical hits go through the player's
-// armor, the others through its resistances, and both through its damage taken modifiers. Only
+// armor (its ticks too under Forever, SpellFlagArmoredTicks), the others through its resistances,
+// and both through its damage taken modifiers. Only
 // living players are picked, and a dead boss casts nothing more. Unlike raid_hits.go's hits, which
 // only feed procs in the DPS Report, these are meant to be healed, so they belong in a fight with
 // Encounter.track_health.
@@ -96,6 +97,10 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 		ThreatMultiplier: 1,
 	}
 	if event.Ticks > 0 && event.TickSeconds > 0 {
+		// Under Forever a boss's physical ticks go through armor, as its hits do.
+		if env.IsForever() {
+			config.Flags |= SpellFlagArmoredTicks
+		}
 		config.Dot = DotConfig{
 			Aura:          Aura{Label: "Raid Damage " + strconv.Itoa(index+1)},
 			NumberOfTicks: event.Ticks,

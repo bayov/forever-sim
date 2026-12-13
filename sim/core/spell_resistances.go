@@ -53,8 +53,9 @@ func (spell *Spell) ResistanceMultiplier(sim *Simulation, isPeriodic bool, attac
 
 	if spell.SpellSchool.Matches(SpellSchoolPhysical) {
 		if spell.SchoolIndex == stats.SchoolIndexPhysical || MultiSchoolShouldUseArmor(spell, attackTable.Defender) {
-			// All physical dots (Bleeds) ignore armor.
-			if isPeriodic {
+			// All physical dots (Bleeds) ignore armor, but for a boss's under Forever
+			// (SpellFlagArmoredTicks).
+			if isPeriodic && !spell.Flags.Matches(SpellFlagArmoredTicks) {
 				return 1, OutcomeEmpty
 			}
 

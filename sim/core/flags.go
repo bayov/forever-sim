@@ -228,6 +228,7 @@ const (
 	SpellFlagOverload                                      // A free copy of a spell its caster cast (Lightning Overload): a proc to most listeners, but its hits roll Revelation like the spell's own (EV-0149)
 	SpellFlagAbility                                       // Under Forever its client row marks it an ability (SpellMisc Attributes[0] 0x10), set by RegisterSpell (client_spell_attributes.go): a cast of it rolls no Crusader's Wrath or The Furious Storm though it costs mana (Templar's Bulwark, EV-0144: 0 of 1,031)
 	SpellFlagItemProcHit                                   // An item's or enchant's chance on hit strike (Brain Hacker's 17148, The Blackrock Slicer's Wound 17407). Under Forever, as for wowsims/forever's SpellFlagProc hits, it sets off nothing that a proc can't: no Judgement of Wisdom mana (the user's logs, settled 2026-12-07) and no Dragonbreath Chili (assumed, notes.md To Verify)
+	SpellFlagArmoredTicks                                  // Its physical ticks go through the target's armor, where other physical ticks (bleeds) ignore it. Under Forever a boss's physical damage over time does (Encounter.raid_damage, registerRaidDamage): the logs' Boiling Scream ticks on the raid kept 0.70 of their unmitigated amount, as its hits kept 0.69, and on armored tanks 0.30 (tools/encounters/logs/forever_hyjal_*.json, docs/tank_sim.md Hyjal Summit)
 
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1
