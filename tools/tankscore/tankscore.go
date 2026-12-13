@@ -58,8 +58,35 @@ type Encounter struct {
 	Notes   string          `json:"notes"`
 	Raw     json.RawMessage `json:"encounter"`
 	Healing *Healing        `json:"healing"`
+	// The logs' tank swaps, when the file has them.
+	TankSwaps *TankSwaps `json:"tankSwaps"`
 
 	Encounter *proto.Encounter `json:"-"`
+}
+
+// TankSwaps is an encounter file's tank swap figures from the logs (tools/encounters/README.md): the
+// kills' lengths, their 10th percentile, median and 90th percentile.
+type TankSwaps struct {
+	KillSeconds []float64 `json:"killSeconds"`
+}
+
+// SwapFight sets a fight whose boss trades tanks (a target's tank_swap_seconds) to the whole kill,
+// the logs' median kill with half their 10th to 90th percentile spread as its variation, so the
+// two tanks trade him on the swap timer over all of it (SwapTanks). A file's own duration is then
+// one stint or the main tank's time on him, which a single tank was scored on before (docs/tank_sim.md,
+// Tank swaps). Without swaps or the figures it changes nothing and returns false.
+func SwapFight(fight *proto.Encounter, swaps *TankSwaps) bool {
+	if swaps == nil || len(swaps.KillSeconds) != 3 || swaps.KillSeconds[1] <= 0 {
+		return false
+	}
+	for _, target := range fight.GetTargets() {
+		if target.TankSwapSeconds > 0 {
+			fight.Duration = swaps.KillSeconds[1]
+			fight.DurationVariation = max(0, swaps.KillSeconds[2]-swaps.KillSeconds[0]) / 2
+			return true
+		}
+	}
+	return false
 }
 
 // Healing is the healers a raid puts on its tank: how many, each one's healing per second on it,
@@ -109,6 +136,7 @@ func UseEncounter(request *proto.RaidSimRequest, enc *Encounter) {
 		}
 		fight.NaturalFlaskZone = fight.NaturalFlaskZone || old.NaturalFlaskZone
 	}
+	SwapFight(fight, enc.TankSwaps)
 	request.Encounter = fight
 }
 

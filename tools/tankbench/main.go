@@ -119,10 +119,15 @@ func main() {
 	fmt.Printf("Objective: %g x min(SafeDPS, %g) - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
 		*threatMembers, *threatNeed, *dpsSlot, 100**deathTarget, each, 100*tankscore.SafeShare)
 	if enc != nil {
-		for _, t := range enc.encounter.Targets {
+		fight := googleProto.Clone(enc.encounter).(*proto.Encounter)
+		tankscore.SwapFight(fight, enc.TankSwaps)
+		if *duration > 0 {
+			fight.Duration = *duration
+		}
+		for _, t := range fight.Targets {
 			if t.TankSwapSeconds > 0 {
-				fmt.Printf("Tank swaps: the boss turns between the tank and a copy of it every %g s over the %g s fight; the tank's healer keeps healing it off the boss, and SafeDPS follows the holder's threat (taunt rules).\n",
-					t.TankSwapSeconds, enc.encounter.Duration)
+				fmt.Printf("Tank swaps: the boss turns between the tank and a copy of it every %g s over the %g ± %g s fight; the tank's healer keeps healing it off the boss, and SafeDPS follows the holder's threat (taunt rules).\n",
+					t.TankSwapSeconds, fight.Duration, fight.DurationVariation)
 				break
 			}
 		}
@@ -171,6 +176,7 @@ func main() {
 				fight.ExecuteProportion_35 = rsr.Encounter.ExecuteProportion_35
 			}
 			fight.NaturalFlaskZone = fight.NaturalFlaskZone || rsr.Encounter.NaturalFlaskZone
+			tankscore.SwapFight(fight, enc.TankSwaps)
 			rsr.Encounter = fight
 		}
 		rsr.Raid.Tanks = []*proto.UnitReference{{Type: proto.UnitReference_Player, Index: 0}}
@@ -449,6 +455,8 @@ type tankEncounter struct {
 	// the raid (raid_damage), tank swaps.
 	Encounter json.RawMessage `json:"encounter"`
 	Healing   *tankHealing    `json:"healing"`
+	// The logs' tank swaps: a boss that trades tanks is fought for the whole kill (tankscore.SwapFight).
+	TankSwaps *tankscore.TankSwaps `json:"tankSwaps"`
 
 	encounter *proto.Encounter
 }

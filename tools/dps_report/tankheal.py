@@ -1494,9 +1494,12 @@ def build():
                 gaps[boss] = tank_gaps(txt)
                 h = e.get('healing') or {}
                 swap = next((t.get('tankSwapSeconds') for t in e['encounter'].get('targets', []) if t.get('tankSwapSeconds')), None)
-                encs.append({'boss': boss, 'name': e['name'], 'scored': boss in SCORED, 'order': bi, 'duration': e['encounter'].get('duration'),
+                ks = (e.get('tankSwaps') or {}).get('killSeconds') or []
+                # a boss that trades tanks is fought for the logs' median kill (tankscore.SwapFight)
+                dur, var = (ks[1], max(0, ks[2] - ks[0]) / 2) if swap and len(ks) == 3 and ks[1] > 0 else (e['encounter'].get('duration'), e['encounter'].get('durationVariation'))
+                encs.append({'boss': boss, 'name': e['name'], 'scored': boss in SCORED, 'order': bi, 'duration': dur,
                              'tankSwapSeconds': swap,
-                             'durationVariation': e['encounter'].get('durationVariation'), 'healers': h.get('healers'), 'healerHps': h.get('hpsEach'),
+                             'durationVariation': var, 'healers': h.get('healers'), 'healerHps': h.get('hpsEach'),
                              'healCast': h.get('castSeconds'), 'notes': T['Bosses'][boss]})
             else:
                 er = {'boss': boss, 'name': e['name'], 'scored': True, 'order': bi}

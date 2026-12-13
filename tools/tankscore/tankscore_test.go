@@ -475,3 +475,19 @@ func TestSwapTanks(t *testing.T) {
 		t.Error("no SafeDPS with swaps")
 	}
 }
+
+// A boss that trades tanks is fought for the logs' whole kill; without swaps the file's length stays.
+func TestSwapFight(t *testing.T) {
+	swaps := &TankSwaps{KillSeconds: []float64{198, 210, 289}}
+	fight := &proto.Encounter{Duration: 25, DurationVariation: 8, Targets: []*proto.Target{{TankSwapSeconds: 28}}}
+	if !SwapFight(fight, swaps) || fight.Duration != 210 || fight.DurationVariation != 45.5 {
+		t.Errorf("with swaps: %g ± %g s, want 210 ± 45.5", fight.Duration, fight.DurationVariation)
+	}
+	single := &proto.Encounter{Duration: 240, Targets: []*proto.Target{{}}}
+	if SwapFight(single, swaps) || single.Duration != 240 {
+		t.Errorf("without swaps the length moved to %g", single.Duration)
+	}
+	if SwapFight(fight, nil) {
+		t.Error("no figures, still set")
+	}
+}
