@@ -515,12 +515,12 @@ func TestForeverOilOfImmolation(t *testing.T) {
 		t.Errorf("Fire Shield still up after 15s, or the oil isn't wanted again")
 	}
 
-	// In a raid fight the hits land whatever DistanceFromTarget says (user ruling, 2026-12-14).
-	character.DistanceFromTarget = 30
+	// Out of reach the aura runs, but hits no one.
+	character.DistanceFromTarget = oilOfImmolationRadius + 1
 	spell.Cast(sim, sim.GetTargetUnit(0))
 	runUntil(sim.CurrentTime + time.Second*15)
-	if m := hit.SpellMetrics()[0]; m.Hits != 10 {
-		t.Errorf("hit %d times in 2 uses from %.0f yd, want 10", m.Hits, character.DistanceFromTarget)
+	if m := hit.SpellMetrics()[0]; m.Hits != 5 {
+		t.Errorf("hit %d times from %.0f yd, want no more than the 5 from before", m.Hits, character.DistanceFromTarget)
 	}
 
 }

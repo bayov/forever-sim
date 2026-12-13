@@ -1543,8 +1543,8 @@ func (character *Character) newGoblinLandMineSpell(sharedTimer *Timer) *Spell {
 
 var OilOfImmolationActionID = ActionID{ItemID: 8956}
 
-// oilOfImmolationRadius is how close a mob must be for Fire Shield's hits to reach it in a leveling
-// session (11351's effect radius, index 8). Raid fights don't check it.
+// oilOfImmolationRadius is how close to the target we must stand for Fire Shield's hits to reach
+// it (11351's effect radius, index 8).
 const oilOfImmolationRadius = 5
 
 // registerOilOfImmolationCD keeps Oil of Immolation (item 8956) up the whole fight.
@@ -1588,10 +1588,11 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 		ThreatMultiplier: 1,
 
 		ApplyEffects: func(sim *Simulation, _ *Unit, spell *Spell) {
-			// In a raid fight we take every use as landing on the boss and the adds, whatever
-			// DistanceFromTarget says (user ruling, 2026-12-14). Whether the 5 yd reach counts the
-			// boss's size is unknown, and we stand in melee range when we use it anyway. In a
+			// In a raid fight every enemy stands at the target, DistanceFromTarget from us. In a
 			// leveling session TargetsNear measures each mob's distance itself.
+			if sim.Encounter.leveling == nil && character.DistanceFromTarget > oilOfImmolationRadius {
+				return
+			}
 			for _, aoeTarget := range sim.Encounter.TargetsNear(sim, nil, oilOfImmolationRadius) {
 				spell.CalcAndDealDamage(sim, aoeTarget, 50*sim.Encounter.AOECapMultiplier(), spell.OutcomeMagicHitAndCrit)
 			}
