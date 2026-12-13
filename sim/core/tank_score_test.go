@@ -1,6 +1,7 @@
 package core
 
 import (
+	"math"
 	"testing"
 
 	"github.com/wowsims/classic/sim/core/stats"
@@ -52,5 +53,51 @@ func TestHealingThreatReadsNoHealthInReplay(t *testing.T) {
 	tank.tankScore = &tankScore{replay: true}
 	if got := spell.healingThreat(result); got != 150 {
 		t.Errorf("replay: heal threat %v, want 150 (the whole 300 heal)", got)
+	}
+}
+
+// A one-shot from full health kills at any HPS: a tank of 100 max health that a stand-in heal tops
+// off and then takes 150 needs +Inf, the death floor. The replay used to save a restart point after
+// the killing hit, so a higher HPS restarted past the death and lived (tank_impl audit, 2026-12-13).
+func TestTankScoreOneShotFromFullNeedsInf(t *testing.T) {
+	unit := &Unit{}
+	unit.healthBar.unit = unit
+	unit.stats[stats.Health] = 100
+	m := &ResourceMetrics{}
+
+	for _, c := range []struct {
+		name   string
+		events func(ts *tankScore)
+	}{
+		{"after a stand-in top-off", func(ts *tankScore) {
+			ts.damageTaken(unit, 30)
+			ts.healTaken(unit, 10*2, m)
+			ts.damageTaken(unit, 150)
+			ts.healTaken(unit, 10*2, m)
+			ts.damageTaken(unit, 10)
+		}},
+		{"the first hit", func(ts *tankScore) {
+			ts.damageTaken(unit, 150)
+			ts.healTaken(unit, 10*2, m)
+			ts.damageTaken(unit, 10)
+		}},
+		{"after a self-heal top-off", func(ts *tankScore) {
+			ts.damageTaken(unit, 40)
+			ts.healTaken(unit, 10*2, m)
+			ts.healTaken(unit, 60, &ResourceMetrics{})
+			ts.damageTaken(unit, 120)
+			ts.healTaken(unit, 10*2, m)
+			ts.damageTaken(unit, 30)
+		}},
+	} {
+		ts := &tankScore{replay: true, hps: 10, streamMetrics: m}
+		ts.startHealth = 100
+		c.events(ts)
+		if ts.lives(1e9) {
+			t.Errorf("%s: lived through a 150 hit on 100 max health at 1e9 HPS", c.name)
+		}
+		if got := ts.leastHps(); !math.IsInf(got, 1) {
+			t.Errorf("%s: leastHps = %v, want +Inf: a one-shot from full kills at any HPS", c.name, got)
+		}
 	}
 }

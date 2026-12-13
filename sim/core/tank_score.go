@@ -152,6 +152,8 @@ func (ts *tankScore) doneIteration(sim *Simulation) {
 // stays over 0, and the last point before any death where its health was set to the max health (the
 // event after it and the health then). Health at every event only grows with the HPS, so any higher
 // HPS is capped at that point too and its replay can start there with the same state, bit for bit.
+// A hit taken at full health is such a point only when the tank lives through it: a one-shot from
+// full kills at every HPS, so a restart after it would skip the death and let a higher HPS live.
 func (ts *tankScore) replayFrom(hps float64, from int, h0 float64) (bool, int, float64) {
 	health := h0
 	at, ah := from, h0
@@ -161,7 +163,9 @@ func (ts *tankScore) replayFrom(hps float64, from int, h0 float64) (bool, int, f
 		case e.damage > 0:
 			if health >= e.maxHealth {
 				health = e.maxHealth - e.damage
-				at, ah = i+1, health
+				if health > 0 {
+					at, ah = i+1, health
+				}
 			} else {
 				health -= e.damage
 			}
