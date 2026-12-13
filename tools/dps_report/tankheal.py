@@ -50,14 +50,14 @@
                                                  main rows and the audit preset's race rows as the pack had them; then the
                                                  cleared presets no run re-simmed, as <mode>:<stem,...> (--record-bench --by probe)
 
-Tanking: every preset request in tools/tankbench/req (warrior_protection.json is no preset) on the seven boss files
-of tools/encounters, `tankbench -iters 1000 -encounter <boss>`, the requests' own seed (simOptions.randomSeed).
+Tanking: every preset request in tools/tankbench/req (warrior_protection.json is no preset) on the four Hyjal Summit
+boss files of tools/encounters (BOSSES: WoW Forever's own logs, since 2026-12-13; the Classic set they replaced is
+tools/encounters/classic), `tankbench -iters 1000 -encounter <boss>`, the requests' own seed (simOptions.randomSeed).
 The score is docs/tank_sim.md's objective (2 x SafeDPS - w x 900 x healing needed / healer HPS, w = 1/3, 1, 3) and a
-preset's score is the mean of the six Anniversary bosses; Ragnaros is shown, not scored.
+preset's score is the mean over the four, all scored.
 Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid -iters 1000 -encounter <boss>`
 (files ending _raid are raid healers), at each file's own length, the bench's seed (101): the score is the damage
-carried (docs/healing_sim.md "What a healer scores" and "The score in the bench"), its mean over the seven boss files
-(docs/healing_sim.md, H3: "The shaman's raid mean over these 7 files").
+carried (docs/healing_sim.md "What a healer scores" and "The score in the bench"), its mean over the four boss files.
 Races (bench_races.py, into <mode>/races.jsonl): each preset at every race its class can be (run_build.CLASS_RACES),
 with every racial left out (off) and each racial part left out (off:<part>), per-fight values from seed 1 with labeled
 random streams so every side fights the same fights, sized by adaptive.py's BENCH_GOALS (paired pilots; tank up to
@@ -93,8 +93,10 @@ os.environ.setdefault('DASH_SPLITS', '4')  # the benches' sims split as pipeline
 SPLITS = int(os.environ['DASH_SPLITS'])
 RAW = os.path.join(HERE, 'raw', 'bench')  # not raw/*.tgz: rawstore.py prune drops packs with no DPS request
 MODES = ('tank', 'heal')
-BOSSES = ['magmadar', 'golemagg', 'onyxia', 'broodlord', 'vaelastrasz', 'chromaggus', 'ragnaros']
-SCORED = BOSSES[:6]  # the six Anniversary bosses; Ragnaros is shown, not scored (docs/tank_sim.md)
+# Hyjal Summit's bosses that do something special, picked from WoW Forever's logs (the user, 2026-12-13: "only include
+# an encounter if it's special. Use logs to choose"; docs/tank_sim.md, Encounters). Every one is scored, in both modes.
+BOSSES = ['gharalis', 'kathris', 'dusksong', 'anara']
+SCORED = list(BOSSES)
 ITERS = 1000
 HEAL_SEED = 101  # tools/healbench/main.go: SimOptions RandomSeed 101 (paired across the carry's bisection)
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
@@ -993,7 +995,7 @@ def tank_header(text):
         for k, pre in (('healingLine', 'Healing:'), ('notes', 'Encounter:'), ('standIn', 'Stand-in healer:'), ('objective', 'Objective:')):
             if ln.startswith(pre):
                 h[k] = ln[len(pre):].strip() if k != 'healingLine' else ln.strip()
-    if 'notes' in h:  # "Encounter: Magmadar. <notes>"
+    if 'notes' in h:  # "Encounter: Kathris the Haunted. <notes>"
         h['notes'] = re.sub(r'^[^.]+\.\s*', '', h['notes'], count=1)
     return h
 
@@ -1446,10 +1448,10 @@ def build():
                 sc = [rows[b] for b in SCORED if b in rows]
                 agg = {}
                 for k in ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded'):
-                    agg[k] = mean([r[k] for r in sc]) if len(sc) == 6 else None
-                    agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc]) if len(sc) == 6 else None
+                    agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
+                    agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc]) if len(sc) == len(SCORED) else None
                 for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi'):
-                    agg[k] = mean([r[k] for r in sc]) if len(sc) == 6 else None
+                    agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
                 agg['healingNone'] = sum(1 for r in sc if r['healingNone'])
                 seed = int(req.get('simOptions', {}).get('randomSeed', 0))
                 builds.append({'id': bid, 'class': cls, 'spec': spec, 'specKey': specKey, 'preset': preset, 'presetName': PRESET_NAME[preset],
@@ -1463,7 +1465,7 @@ def build():
                 spec = HEAL_SPEC[s[:-5] if role == 'raid' else s]
                 sc = [rows[b] for b in BOSSES if b in rows]
                 agg = {k: mean([r[k] for r in sc]) for k in ('carry', 'hps', 'ehps', 'overheal', 'ehPerMana', 'manaLeft', 'oomAt', 'tankDied', 'otherDied')}
-                agg['carry'] = round(sum(r['carry'] for r in sc) / len(sc), 4) if len(sc) == 7 else None
+                agg['carry'] = round(sum(r['carry'] for r in sc) / len(sc), 4) if len(sc) == len(BOSSES) else None
                 agg['oomInFight'] = sum(1 for r in sc if r['oomInFight'])
                 builds.append({'id': bid, 'class': cls, 'spec': spec, 'role': role, 'roleName': ROLE_NAME[role], 'label': f'{spec} {cls}',
                                **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg, 'bosses': len(sc), 'iterations': info['iterations'], 'seed': HEAL_SEED})

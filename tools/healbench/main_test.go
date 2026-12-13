@@ -63,8 +63,8 @@ func TestRaidFightsArePrefixStable(t *testing.T) {
 		healer, boss string
 		fights       int
 	}{
-		{"priest_holy_raid", "magmadar", 40},
-		{"shaman_restoration_raid", "onyxia", 20},
+		{"priest_holy_raid", "gharalis", 40},
+		{"shaman_restoration_raid", "anara", 20},
 	} {
 		b := raidBench(t, c.healer, c.boss)
 		const seed = 101
@@ -123,11 +123,12 @@ func unpace(v *proto.APLValue) int {
 	return n
 }
 
-// The priest tank healers run dry on Chromaggus, the one long single-tank stint (115 s): at the
-// report's damage both end with a few hundred mana (docs/healing_priest.md, Mana on Chromaggus). Their
-// Flash Heal first lines (more healing a second for less a mana) only fire while the mana keeps pace
-// with the fight, so the long fight spends less on them: more healing a mana than the same rotation
-// without the pace check (Holy 4.08 to 4.17, Discipline 4.24 to 4.30 at 200 fights).
+// The priest tank healers run low on Sylvestris Dusksong, the one long single-tank fight (240 s): at
+// the report's damage both end with a few hundred mana (on Chromaggus, the Classic set's long stint, too:
+// docs/healing_priest.md, Mana on Chromaggus). Their Flash Heal first lines (more healing a second for
+// less a mana) only fire while the mana keeps pace with the fight, so the long fight spends less on
+// them: more healing a mana than the same rotation without the pace check (Holy 3.95 to 3.98,
+// Discipline 4.02 to 4.05 at 200 fights, 2026-12-13; on Chromaggus 4.08 to 4.17 and 4.24 to 4.30).
 func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
 	for _, healer := range []string{"priest_holy", "priest_discipline"} {
 		paced := read("req/" + healer + ".json")
@@ -142,15 +143,15 @@ func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
 		}
 		var perMana, manaEnd [2]float64
 		for i, rsr := range []*proto.RaidSimRequest{unpaced, paced} {
-			r, err := tankBench(t, rsr, "chromaggus", 200).Run(1, false)
+			r, err := tankBench(t, rsr, "dusksong", 200).Run(1, false)
 			if err != nil {
 				t.Fatal(err)
 			}
 			perMana[i], manaEnd[i] = r.Ehps*r.Duration/r.ManaSpent, r.ManaEnd
 		}
-		t.Logf("%s on Chromaggus: %.3f -> %.3f healing a mana, %.0f -> %.0f mana left", healer, perMana[0], perMana[1], manaEnd[0], manaEnd[1])
+		t.Logf("%s on Dusksong: %.3f -> %.3f healing a mana, %.0f -> %.0f mana left", healer, perMana[0], perMana[1], manaEnd[0], manaEnd[1])
 		if perMana[1] <= perMana[0]+0.02 {
-			t.Errorf("%s on Chromaggus: paced %.3f healing a mana, not 0.02 above the unpaced %.3f", healer, perMana[1], perMana[0])
+			t.Errorf("%s on Dusksong: paced %.3f healing a mana, not 0.02 above the unpaced %.3f", healer, perMana[1], perMana[0])
 		}
 	}
 }

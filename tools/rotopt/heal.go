@@ -29,7 +29,7 @@ import (
 
 var (
 	healRoles        = flag.String("heal-roles", "", "score the player as a healer by the damage carried (docs/healing_sim.md): tank, raid or tank,raid, one slot per role and boss, the score 100 x their mean carry")
-	healEncounter    = flag.String("heal-encounter", "tools/encounters/magmadar.json,tools/encounters/golemagg.json,tools/encounters/onyxia.json,tools/encounters/broodlord.json,tools/encounters/vaelastrasz.json,tools/encounters/chromaggus.json,tools/encounters/ragnaros.json", "with -heal-roles: the boss files, comma separated")
+	healEncounter    = flag.String("heal-encounter", "tools/encounters/gharalis.json,tools/encounters/kathris.json,tools/encounters/dusksong.json,tools/encounters/anara.json", "with -heal-roles: the boss files, comma separated (default: the report's, tankheal.py BOSSES)")
 	healTank         = flag.String("heal-tank", healscore.DefaultTank, "with -heal-roles: the tank's request (healbench -tank)")
 	healFiller       = flag.String("heal-filler", healscore.DefaultFiller, "with -heal-roles: the request whose first player fills the raid (healbench -filler)")
 	healRaidSettings = flag.String("heal-raid-settings", "", "with -heal-roles raid: the raid preset's request (tools/healbench/req/*_raid.json), whose first player the raid slots sim with the search's gear on it")

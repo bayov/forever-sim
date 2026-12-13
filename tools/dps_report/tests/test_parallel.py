@@ -201,10 +201,10 @@ class MergeRefuses(Sandbox):
     def test_main_outputs_differ(self):
         main, a, b = self.split_run()
         info, files = tankheal.read_part(b)
-        files['raid_onyxia.txt'] = files['raid_onyxia.txt'].replace(b'| ', b'|  ', 1)
+        files['raid_kathris.txt'] = files['raid_kathris.txt'].replace(b'| ', b'|  ', 1)
         files['part.json'] = json.dumps(info).encode()
         open(b, 'wb').write(rawstore.tgz(files))
-        self.merge_fails([main, a, b], 'raid_onyxia.txt differs')
+        self.merge_fails([main, a, b], 'raid_kathris.txt differs')
 
     def test_preset_twice_differently(self):
         main, a, b = self.split_run()
@@ -279,7 +279,7 @@ class Planner(unittest.TestCase):
 
     def test_logged_times_win(self):
         with tempfile.NamedTemporaryFile('w', suffix='.log', delete=False) as f:
-            f.write('heal races paladin_holy: 8 rows, 4000 s\nheal tank_onyxia: 29.2 s\n')
+            f.write('heal races paladin_holy: 8 rows, 4000 s\nheal tank_kathris: 29.2 s\n')
         cost = parallel.costs('heal', ['paladin_holy', 'priest_holy'], [f.name])
         os.remove(f.name)
         self.assertEqual(cost['paladin_holy'], 4000)

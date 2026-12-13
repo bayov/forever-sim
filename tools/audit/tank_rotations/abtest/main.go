@@ -98,7 +98,7 @@ func main() {
 			need = fmt.Sprintf("%8s", "none")
 		}
 		fmt.Printf("%-13s %8.0f %8.0f %7.1f %6.1f %8.1f %s%s\n", boss, sa.Value, sb.Value, diff, se, sb.SafeDps-sa.SafeDps, need, note)
-		if boss != "ragnaros" {
+		if boss != "ragnaros" { // the Classic set's shown-only boss (tools/encounters/classic); the Hyjal set scores all
 			sum += diff
 			sumSq += se * se
 			n++

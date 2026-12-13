@@ -3592,7 +3592,7 @@ export function startReport(dash, events) {
       pickLabel: 'Setup', picks: TANK_W.map(([v, l]) => [v, l]), def: 'balanced', ownPick: (b) => b.preset,
       scoreKey: (pick) => (TANK_W.find((w) => w[0] === pick) || TANK_W[1])[2],
       metrics: [['score', 'Score'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken', 'low'], ['healingNeeded', 'Healing needed', 'low'], ['death', 'Died', 'low', '%']],
-      meanName: 'Average of six bosses', unit: '', what: 'tank',
+      meanName: 'Average of four bosses', unit: '', what: 'tank',
       note: 'The score combines threat per second and how much healing the tank needs to stay alive.',
       help: {
         safeDps: 'Safe DPS: how much DPS a player can do behind this tank without ever pulling aggro.',
@@ -3606,7 +3606,7 @@ export function startReport(dash, events) {
       pickLabel: 'Role', picks: [['tank', 'Tank healer'], ['raid', 'Raid healer']], def: 'tank', ownPick: (b) => b.role,
       scoreKey: () => 'carry',
       metrics: [['score', 'Score'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths', 'low', '%']],
-      meanName: 'Average of seven bosses', unit: '×', what: 'healer',
+      meanName: 'Average of four bosses', unit: '×', what: 'healer',
       note: 'How much more damage than real raids take the healer can keep up with: 1.20× is 20% more.',
       help: {
         hps: 'HPS: all the healing done per second, overhealing included. These figures are at the boss\'s normal damage.',
@@ -3998,7 +3998,7 @@ export function startReport(dash, events) {
     rolePicker($('#r-race-isel'), builds, b.id, (v) => { mst().build = v; persist(); render(); });
     const pick = R.ownPick(b), unit = R.unit;
     $('#r-race-title').textContent = `${b.label} · ${roleName(b)} by race`;
-    $('#r-race-note').textContent = st.mode === 'tank' ? `The score at ${roleName(b)}, averaged over six bosses, for each race the class can play. The race the setup uses is marked.` : `The score as ${roleName(b).toLowerCase()}, averaged over seven bosses, for each race the class can play. The race the setup uses is marked.`;
+    $('#r-race-note').textContent = st.mode === 'tank' ? `The score at ${roleName(b)}, averaged over four bosses, for each race the class can play. The race the setup uses is marked.` : `The score as ${roleName(b).toLowerCase()}, averaged over four bosses, for each race the class can play. The race the setup uses is marked.`;
     const rows = rowsOf(D.raceRows).filter((r) => r.build === b.id).map((r) => ({
       id: r.race, label: r.race, v: mval(r, 'score', pick), se: mse(r, 'score', pick), color: ccol(b.class), mine: !!r.isPreset,
       icon: tt(raceIco(r.raceIcon), `r:${r.race}:${b.class}`, false, b.id), name: [el('b', { text: r.race }), r.isPreset ? el('span', { class: 'fv-badge', text: 'preset' }) : null].filter(Boolean),

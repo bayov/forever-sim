@@ -213,11 +213,11 @@
 # Healing report's presets (its reqFile in tools/tankbench/req or tools/healbench/req), and its
 # sets are scored by the score that report publishes, not DPS:
 #   - tank: the preset's tank score (tools/tankscore, rotopt -tank with its tankPreset weight),
-#     the mean over the six scored bosses (magmadar to chromaggus in tools/encounters), each at
-#     its own length and healing. The synthetic tank sets differ by preset, so each preset has
+#     the mean over the report's bosses (tankheal.py BOSSES: the four Hyjal Summit files in
+#     tools/encounters since 2026-12-13, all scored), each at its own length and healing. The synthetic tank sets differ by preset, so each preset has
 #     its own list (Balanced, Max threat, Max survival).
 #   - heal: the damage carried in percent (tools/healscore, rotopt -heal-roles), the mean over
-#     the seven bosses in each of its roles (healRoles), the roles weighed alike. The raid role
+#     the same four bosses in each of its roles (healRoles), the roles weighed alike. The raid role
 #     sims the raid preset (raidReqFile) under the set. The synthetic healer sets are one a spec,
 #     so a healer has one list. docs/healing_sim.md has the search's quicker carry estimate.
 # The bosses' index takes the fight length's place (DUR 0), and the uses count inside the boss
@@ -322,11 +322,12 @@ class_of() {
 	jq -r '.raid.parties[0].players[0].class | ltrimstr("Class") | ascii_downcase' "$(req_file "$1")"
 }
 # The scoring flags of a tank or healer spec (see Tanks and healers above), none for a DPS spec.
-# A tank's score is the tank report's: its preset (tankPreset) on the six scored bosses, the mean.
-# A healer's is the healer report's damage carried, in its roles (healRoles), on the seven bosses,
+# A tank's score is the tank report's: its preset (tankPreset) on the report's bosses, the mean.
+# A healer's is the healer report's damage carried, in its roles (healRoles), on the same bosses,
 # the raid role simmed with the raid preset's request (raidReqFile) under the search's gear.
-tank_bosses="$(for b in magmadar golemagg onyxia broodlord vaelastrasz chromaggus; do printf 'tools/encounters/%s.json,' "$b"; done | sed 's/,$//')"
-heal_bosses="$tank_bosses,tools/encounters/ragnaros.json"
+# tankheal.py BOSSES, every one scored in both modes
+tank_bosses="$(for b in gharalis kathris dusksong anara; do printf 'tools/encounters/%s.json,' "$b"; done | sed 's/,$//')"
+heal_bosses="$tank_bosses"
 bench_flags() {
 	case "$(field "$1" bench)" in
 	tank) echo -tank "$(field "$1" tankPreset)" -tank-encounter "$tank_bosses" ;;

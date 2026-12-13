@@ -34,7 +34,8 @@ Seal of Righteousness's damage now beats Seal of Fury's absorb here.
 
 ## paladin__protection_balanced
 The same as Max threat: its talents, gear and rotation (Consecration whenever it's ready) also score best when survival
-counts once, but with Seal of Fury: its absorb wins four of the six bosses here, and one seal stays up on every boss.
+counts once, but with Seal of Fury: its absorb won on most of the bosses it was tuned on, and one seal stays up on every
+boss.
 
 ## paladin__protection_max_survival
 Seal of Fury and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike on
@@ -74,11 +75,11 @@ so we count the full 5%. We haven't seen it in a combat log yet: if it heals for
 races shrinks, and another race may be as good.
 
 ## Warrior: Fears
-Magmadar's Panic and Onyxia's Bellowing Roar aren't in the fights, so Will of the Forsaken, and Berserker Rage in
-Berserker Stance, aren't worth anything here. In the raid logs we have, every one of those fears met an immunity, as
-raids plan for: Fear Ward, Tremor Totem or your own Berserker Rage. Without them, a fear costs you seconds of threat
-and can let the boss loose, and Undead's Will of the Forsaken covers one fear every 2 minutes on top of Berserker
-Rage. We can't put a fair number on that, so the race tables leave it out.
+None of these bosses fears its tank, so Will of the Forsaken, and Berserker Rage in Berserker Stance, aren't worth
+anything here. Where a boss does fear, raids plan an immunity for it: Fear Ward, Tremor Totem or your own Berserker
+Rage. Without one, a fear costs you seconds of threat and can let the boss loose, and Undead's Will of the Forsaken
+covers one fear every 2 minutes on top of Berserker Rage. We can't put a fair number on that, so the race tables
+leave it out.
 
 ## Warrior: Racial buttons
 Blood Fury, Berserking, Elune's Light and Eureka! are used on cooldown from the pull. Waiting for the end of the fight
@@ -115,39 +116,29 @@ healing. Its threat comes early instead: Earth Shock with a full mana bar, Storm
 
 # Bosses
 
-## magmadar
-Fast swings, with his Frenzy counted as often as real raids let it through. Lava Breath is in. His fear, Magma Spit
-and Lava Bomb are left out.
+## gharalis
+Vicious Bite: a hit of about 12,000 before armor, then a bleed, with Boiling Scream's damage over time on the tanks
+too. Raids trade him between two or three tanks, so the fight is one tank's stretch on him, about 25 seconds. The
+hardest boss here to keep a tank alive on.
 
-## golemagg
-Golemagg only: his two Core Ragers are another tank's job. Magma Splash stacks Fire damage on you (a steady 4 stacks
-here); its armor loss is left out, and so are Earthquake and Pyroblast.
+## kathris
+Shrouding Bolt: a Shadow bolt of 6,000 to 7,000 about every 40 seconds while you hold him, so Shadow resistance helps.
+Each bolt makes the next one hit you harder, and raids swap tanks to shed it: the bolts here hit as hard as they did
+on real tanks who swapped. The fight is the main tank's time on him, about a minute.
 
-## onyxia
-The ground phases only: her air phase is left out. Knock Away's threat loss and Bellowing Roar's fear aren't in.
+## dusksong
+The longest fight: one tank holds her storm form for about 4 minutes. Slow swings, Rupture's hits and its bleed
+stacking twice, Lightning Aura's Nature pulses and Storm Leap.
 
-## broodlord
-The hardest boss to keep a tank alive on: big hits, and Mortal Strike halves your healing for 5 seconds. Blast Wave
-is in. Knock Away's threat loss isn't.
-
-## vaelastrasz
-One tank's stretch before Burning Adrenaline forces a swap, so a short fight. Flame Breath's burn stacks up to 5
-times, and fire resistance helps.
-
-## chromaggus
-Incinerate and Corrosive Acid as his breaths, and his Frenzy counted as often as raids let it through. Corrosive
-Acid's armor loss is left out.
-
-## ragnaros
-Shown, not scored. Elemental Fire burns you on most of his hits, and it's one tank's time between his knockbacks.
-Real raids tank him in fire resistance gear, which these setups don't wear, so every tank needs far more healing here
-than raids give.
+## anara
+Arcane and Shadow on the tank: Lunar Fire, Umbral Fire and the pulses of their burns, and Singularity's pull, so
+resistance to both helps. Her two halves are mixed together here, and the bursts when the burns end are left out.
 
 # Method
 
 ## How tanks are scored
-A tank has two jobs: hold aggro so your DPS can go all out, and stay alive. We sim each tank on six raid bosses and
-measure both:
+A tank has two jobs: hold aggro so your DPS can go all out, and stay alive. We sim each tank on four Hyjal Summit
+bosses and measure both:
 
 - **Safe DPS**: how much DPS a damage dealer can do behind this tank without pulling aggro.
 - **Healing needed**: how much healing per second the tank needs to stay alive.
@@ -176,18 +167,19 @@ Sometimes no amount of healing is enough, when the boss kills the tank between t
 needed shows **none** and the score drops far below the rest.
 
 ## The bosses
-Six bosses count toward the score, with the damage and healing real 40-player raids had on them (Warcraft Logs of
-the Anniversary realms). Forever's own raids have no logs yet, so these Classic bosses stand in. Each fight is the
-time the main tank spends on the boss.
+Four Hyjal Summit bosses count toward the score, with the damage and healing real 20-player raids had on them in
+their first kills (Warcraft Logs of Forever, December 12 and 13). We picked the ones that hit their tank in a way of
+their own and left out the plain ones. Each fight is the time the main tank spends on the boss, or one tank's
+stretch on Gharalis, whom raids trade between tanks.
 
 {bosses}
 
 ## What the sim leaves out
-- **Threat drops**, like Onyxia's and Broodlord's Knock Away.
+- **Threat drops**: none of these four has one, but some Hyjal bosses do, like Old Gloomlurker's Mournful Blow.
 - **Buttons for when you're low**: Last Stand, Shield Wall when you're low, health potions, Lay on Hands. Defensive
   cooldowns are used on cooldown or at a set time instead.
 - **Healers reacting to you**: the heals come at a steady pace whatever your health.
-- **Adds and tank swaps**: one tank on the boss.
+- **Adds and tank swaps**: one tank on the boss. Raids trade Gharalis and Kathris between tanks.
 
 ## The exact math
 On each boss:
@@ -196,11 +188,11 @@ On each boss:
 
 - **2 × Safe DPS**: the two DPS players closest to the tank's threat can both go that fast.
 - **Healing needed ÷ one healer's HPS**: how many healers the tank needs. One healer's HPS is what each healer on
-  the main tank healed in real kills of that boss, from about 170 to about 710.
+  the main tank healed in real kills of that boss, from about 170 to about 210.
 - **900**: the DPS a player would add in that healer's slot.
 - **Weight**: ⅓ for Max threat, 1 for Balanced, 3 for Max survival.
 
-The score is the average over the six bosses. The ± next to a number is how far it could move by luck: two setups
+The score is the average over the four bosses. The ± next to a number is how far it could move by luck: two setups
 closer than that are about even.
 
 # Rotation

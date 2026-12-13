@@ -19,7 +19,7 @@ func TestSeedsDisjoint(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	enc, err := tankscore.LoadEncounter("../encounters/onyxia.json")
+	enc, err := tankscore.LoadEncounter("../encounters/kathris.json")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -2,7 +2,7 @@
 // docs/healing_sim.md settles it: the damage they carry, in a role.
 //
 //	go run -tags=with_db ./tools/healbench -role tank -carry tools/healbench/req/shaman_restoration.json
-//	go run -tags=with_db ./tools/healbench -encounter tools/encounters/onyxia.json -role tank -carry ...
+//	go run -tags=with_db ./tools/healbench -encounter tools/encounters/kathris.json -role tank -carry ...
 //
 // Each request is a RaidSimRequest with the healer as the first player. The bench (tools/healscore)
 // builds a raid around it: the tanks from -tank (the tank bench's requests), -healers copies of the

@@ -89,31 +89,21 @@ Heal, Greater Heal and Prayer of Mending.
 
 # Bosses
 
-## magmadar
-Fast swings on the tank, with his Frenzy counted as often as real raids let it through, and Lava Breath. His fear,
-Magma Spit and Lava Bomb are left out.
+## gharalis
+Vicious Bite's big hit and bleed on the tank, and Boiling Scream on everyone: a hit, then damage over time. Raids
+trade him between tanks, so the tank's fight is one tank's stretch on him, about 25 seconds.
 
-## golemagg
-Golemagg on the tank, with Magma Splash stacking Fire damage on them. The Core Ragers, Earthquake and Pyroblast are
-left out.
+## kathris
+Shrouding Bolt's big Shadow hits on the tank. The raid takes little: Haunt on everyone now and then, and Tortured
+Mind on a third of the raid.
 
-## onyxia
-The ground phases only: the air phase is left out. The raid healer's fight is the whole kill.
+## dusksong
+The longest fight for the tank healer, so mana matters most: one tank on her for about 4 minutes, with Rupture's
+bleed. On the raid, big random hits: Charged Shot and Ruination hit for about 9,000 to 11,000 before armor.
 
-## broodlord
-Big hits on the tank, and Mortal Strike halves the tank's healing for 5 seconds. Blast Wave hits the melee too.
-
-## vaelastrasz
-The most damage of any boss here, in a short fight: Flame Breath stacking on the tank and fire on the whole raid.
-The tank's fight is one tank's stretch before Burning Adrenaline forces a swap.
-
-## chromaggus
-Incinerate and Corrosive Acid as his breaths and his Frenzy on the tank, and the Brood Afflictions on the raid. The
-longest fight here, so mana matters most.
-
-## ragnaros
-Elemental Fire burns the tank on most of his hits, and the tank's fight is one tank's time between his knockbacks.
-Real raids tank him in fire resistance gear, which this tank doesn't wear, so he's the hardest boss here.
+## anara
+Arcane and Shadow hits on the tank. On the raid, Lunar Cascade hits nearly everyone every few seconds, and Lunar
+Mark burns a few at a time.
 
 # Method
 
@@ -134,8 +124,9 @@ Healers do two different jobs, so they're ranked apart.
   when anyone dies in more than 1 fight out of 20. The fight is the length of a real kill.
 
 ## The bosses
-Seven bosses, all scored, with the damage real 40-player raids took on them (Warcraft Logs of the Anniversary realms).
-Forever's own raids have no logs yet, so these Classic bosses stand in.
+Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
+(Warcraft Logs of Forever, December 12 and 13). We picked the ones whose damage is of a kind of its own and left out
+the plain ones.
 
 {bosses}
 
@@ -151,7 +142,7 @@ On each boss, the score is the biggest multiple of the boss's damage at which:
 - **Tank healer**: the tank dies in no more than 2% of fights.
 - **Raid healer**: nobody dies in more than 5% of fights.
 
-A healer's score is the average over the seven bosses. The ± next to a number is how far it could move by luck: two
+A healer's score is the average over the four bosses. The ± next to a number is how far it could move by luck: two
 healers closer than that are about even.
 
 # Rotation

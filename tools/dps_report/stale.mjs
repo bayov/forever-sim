@@ -191,7 +191,7 @@ export const fingerprint = memo((r, id) => {
 export const BENCH_FORMAT = 3;
 const BENCH_SHARED = ['sim/core', 'sim/common', 'sim/encounters', 'sim/lib', 'proto', 'go.mod', 'go.sum', 'tools/tankscore', 'tools/healscore', 'tools/dps_report/tankheal.py',
 	'tools/dps_report/bench_races.py', 'tools/dps_report/adaptive.py', 'tools/dps_report/dashpaths.py', 'tools/dps_report/run_build.py'];
-const BOSSES = ['magmadar', 'golemagg', 'onyxia', 'broodlord', 'vaelastrasz', 'chromaggus', 'ragnaros'];
+const BOSSES = ['gharalis', 'kathris', 'dusksong', 'anara']; // tankheal.py BOSSES, the boss files the benches run
 const NOT_PRESETS = ['warrior_protection']; // the healing bench's tank (tankheal.py NOT_PRESETS)
 // healbench's default tank and filler requests (tools/healbench/main.go -tank, -filler)
 const HEAL_TANK = { cls: 'warrior', req: 'tools/tankbench/req/warrior_protection.json' };

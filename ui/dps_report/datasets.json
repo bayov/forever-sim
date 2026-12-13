@@ -327,7 +327,7 @@
  },
  "tank_builds": {
   "title": "Tanking presets and scores",
-  "description": "One row per tanking preset: class, spec, preset kind and its weight (max threat 1/3, balanced 1, max survival 3), race, talents, and the means over the six scored bosses (Magmadar, Golemagg, Onyxia, Broodlord, Vaelastrasz, Chromaggus; Ragnaros is shown but not scored) of the three scores, safe DPS, healing needed, death floor, death chance, TPS, DPS, DTPS and TMI, with standard errors and the rank among presets of the same kind. From tools/tankbench, 1,000 iterations a boss, each req's own seed.",
+  "description": "One row per tanking preset: class, spec, preset kind and its weight (max threat 1/3, balanced 1, max survival 3), race, talents, and the means over the four bosses, all scored (Gharalis the Abyssal, Kathris the Haunted, Sylvestris Dusksong and Anara Chillwind, Hyjal Summit) of the three scores, safe DPS, healing needed, death floor, death chance, TPS, DPS, DTPS and TMI, with standard errors and the rank among presets of the same kind. From tools/tankbench, 1,000 iterations a boss, each req's own seed.",
   "updated": {
    "at": "2026-12-09T16:54:33.650Z",
    "by": "Claude (forever-sim)"
@@ -336,7 +336,7 @@
  },
  "tank_bosses": {
   "title": "Tanking by boss",
-  "description": "Per tanking preset and boss (7 bosses): the three scores, safe DPS, healing needed (and as a multiple of DTPS), death floor, TPS, DPS, DTPS, TMI, death chance, health, effective health, biggest hit, armor, defense and the table (miss, dodge, parry, block, crit, crush). A score the bench reports as \"none\" (no healing saves the tank) is null with a flag.",
+  "description": "Per tanking preset and boss (4 bosses): the three scores, safe DPS, healing needed (and as a multiple of DTPS), death floor, TPS, DPS, DTPS, TMI, death chance, health, effective health, biggest hit, armor, defense and the table (miss, dodge, parry, block, crit, crush). A score the bench reports as \"none\" (no healing saves the tank) is null with a flag.",
   "updated": {
    "at": "2026-12-09T16:54:33.650Z",
    "by": "Claude (forever-sim)"
@@ -354,7 +354,7 @@
  },
  "tank_races": {
   "title": "Tanking by race",
-  "description": "Per tanking preset and every race the class can be: the six-boss mean scores, safe DPS, healing needed, DTPS and TPS, the preset's own race flagged, and the paired error of each race's gap to every other race (pse). The races share their fights, so their gaps are measured against each other; the preset's race carries the main run's numbers and the others are moved by the same amount.",
+  "description": "Per tanking preset and every race the class can be: the four-boss mean scores, safe DPS, healing needed, DTPS and TPS, the preset's own race flagged, and the paired error of each race's gap to every other race (pse). The races share their fights, so their gaps are measured against each other; the preset's race carries the main run's numbers and the others are moved by the same amount.",
   "updated": {
    "at": "2026-12-09T16:54:33.650Z",
    "by": "Claude (forever-sim)"
@@ -444,7 +444,7 @@
  },
  "heal_builds": {
   "title": "Healing presets and carry",
-  "description": "One row per healing preset: class, spec, role (tank healer or raid healer), race, talents, and the means over the 7 boss files (Onyxia, Broodlord, Chromaggus, Golemagg, Magmadar, Ragnaros, Vaelastrasz) of carry (damage carried, the score in docs/healing_sim.md), HPS, effective HPS, overheal, effective healing per mana, mana left, OOM time, and tank and other deaths, with the rank within its role. From tools/healbench, 1,000 iterations a file, each file at its own length, seed 101.",
+  "description": "One row per healing preset: class, spec, role (tank healer or raid healer), race, talents, and the means over the 4 boss files (Gharalis the Abyssal, Kathris the Haunted, Sylvestris Dusksong and Anara Chillwind, Hyjal Summit) of carry (damage carried, the score in docs/healing_sim.md), HPS, effective HPS, overheal, effective healing per mana, mana left, OOM time, and tank and other deaths, with the rank within its role. From tools/healbench, 1,000 iterations a file, each file at its own length, seed 101.",
   "updated": {
    "at": "2026-12-07T23:51:49.217Z",
    "by": "Claude (forever-sim)"
@@ -471,7 +471,7 @@
  },
  "heal_races": {
   "title": "Healing by race",
-  "description": "Per healing preset and every race the class can be: the seven-boss damage carried, HPS, useful HPS, overheal and mana left, the preset's own race flagged, and the paired error of each race's gap to every other race (pse). The races share their fights; the preset's race carries the main run's numbers and the others are moved by the same amount.",
+  "description": "Per healing preset and every race the class can be: the four-boss damage carried, HPS, useful HPS, overheal and mana left, the preset's own race flagged, and the paired error of each race's gap to every other race (pse). The races share their fights; the preset's race carries the main run's numbers and the others are moved by the same amount.",
   "updated": {
    "at": "2026-12-07T23:51:49.217Z",
    "by": "Claude (forever-sim)"

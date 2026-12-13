@@ -6,7 +6,7 @@
 # the row label is the file's basename. Run from the repo root.
 H=$1; ROLE=$2; OUT=$3; shift 3; REQS=(); while [ $# -gt 0 ] && [ "$1" != "--" ]; do REQS+=("$1"); shift; done; shift; EXTRA="$@"
 for q in "${REQS[@]}"; do r=$(basename $q .json)
-  for b in onyxia broodlord chromaggus golemagg magmadar ragnaros vaelastrasz; do
+  for b in gharalis kathris dusksong anara; do  # tankheal.py BOSSES (the Classic set: tools/encounters/classic)
     $H -role $ROLE -encounter tools/encounters/$b.json -carry -iters 1000 $EXTRA $q 2>/dev/null | grep "^| $r " |
       awk -F'|' -v r=$r -v role=$ROLE -v b=$b '{for(i=2;i<=NF;i++){gsub(/^ +| +$/,"",$i)}; printf "%s\t%s\t%s\t%s\t%s\t%s\n", r,role,b,$16,$4,$5}' >> $OUT
   done

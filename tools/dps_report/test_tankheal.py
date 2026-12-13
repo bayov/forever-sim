@@ -14,7 +14,7 @@ def heal_texts(rows, races=None):
     files = {}
     for role in ('tank', 'raid'):
         for b in tankheal.BOSSES:
-            files[f'{role}_{b}.txt'] = 'Onyxia, role ...\n' + HEAD + ''.join(f'| {s} | {c} |\n' for s, c in rows.items() if tankheal.heal_role(s) == role)
+            files[f'{role}_{b}.txt'] = 'Kathris the Haunted, role ...\n' + HEAD + ''.join(f'| {s} | {c} |\n' for s, c in rows.items() if tankheal.heal_role(s) == role)
     if races is not None:
         files['races.jsonl'] = ''.join(json.dumps({'build': s, 'race': r, 'variant': 'race'}) + '\n' for s, r in races)
     return files
@@ -40,7 +40,7 @@ class Reuse(unittest.TestCase):
         # one byte of one boss file's row differs: the preset's sims moved, so its race rows are simmed again
         old = heal_texts(self.rows, self.races)
         new = heal_texts(self.rows)
-        new['tank_onyxia.txt'] = new['tank_onyxia.txt'].replace('| 284 | 0.988 |', '| 284 | 0.989 |')
+        new['tank_kathris.txt'] = new['tank_kathris.txt'].replace('| 284 | 0.988 |', '| 284 | 0.989 |')
         keep = tankheal.reusable('heal', self.stems, set(), old, new)
         self.assertEqual(sorted(keep), ['paladin_holy', 'shaman_restoration_raid'])
 
@@ -58,14 +58,14 @@ class Reuse(unittest.TestCase):
         old = {b + '.txt': txt for b in tankheal.BOSSES}
         old['races.jsonl'] = json.dumps({'build': 'druid_bear_balanced'}) + '\n' + json.dumps({'build': 'druid_bear_max_threat'}) + '\n'
         new = dict(old)
-        new['onyxia.txt'] = txt.replace('3033', '3034')
+        new['kathris.txt'] = txt.replace('3033', '3034')
         self.assertEqual(sorted(tankheal.reusable('tank', ['druid_bear_balanced', 'druid_bear_max_threat'], set(), old, new)), ['druid_bear_balanced'])
 
     def test_real_packs_keep_everything_against_themselves(self):
         for mode in tankheal.MODES:
             old = tankheal.pack_files(mode)
-            if old is None:
-                continue
+            if old is None or not set(tankheal.main_names(mode, tankheal.presets(mode))) <= set(old):
+                continue  # no pack, or one simmed on another boss set (before the next run)
             stems = tankheal.presets(mode)
             self.assertEqual(sorted(tankheal.reusable(mode, stems, set(), old, old)), stems, mode)
 
@@ -150,7 +150,7 @@ class ProbeKey(unittest.TestCase):
 
     def test_each_input_moves_it(self):
         base = self.key()
-        for rel in ('bin/healbench', 'tree/tools/healbench/req/priest_holy.json', 'tree/tools/encounters/onyxia.json',
+        for rel in ('bin/healbench', 'tree/tools/healbench/req/priest_holy.json', 'tree/tools/encounters/kathris.json',
                     'tree/' + tankheal.HEAL_RAID[0], 'tree/' + tankheal.HEAL_RAID[1], 'scripts/bench_races.py', 'scripts/tankheal.py'):
             old = open(os.path.join(self.tmp, rel)).read()
             self.put(rel, old + ' changed')
@@ -193,7 +193,7 @@ class ProbeKey(unittest.TestCase):
 
 
 def probe_rec(main=None, races=None, values=None, **kw):
-    rec = {'settings': {'format': 1, 'scale': 10}, '_key': 'k', 'main': main or {'tank_onyxia': 'a', 'tank_ragnaros': 'b'},
+    rec = {'settings': {'format': 1, 'scale': 10}, '_key': 'k', 'main': main or {'tank_kathris': 'a', 'tank_anara': 'b'},
            'races': races or {'Human:race': 'r1', 'Human:off': 'r2'}, 'values': values or {'Human:race': 1.0, 'Human:off': 0.99}}
     rec.update(kw)
     return rec
@@ -228,8 +228,8 @@ class ProbeCompare(unittest.TestCase):
         self.assertIn('failed', tankheal.probe_compare(probe_rec(), probe_rec(failed=1))[0])
 
     def test_main_moved(self):
-        why = tankheal.probe_compare(probe_rec(), probe_rec(main={'tank_onyxia': 'x', 'tank_ragnaros': 'b'}))
-        self.assertEqual(why, ['main bench: tank_onyxia'])
+        why = tankheal.probe_compare(probe_rec(), probe_rec(main={'tank_kathris': 'x', 'tank_anara': 'b'}))
+        self.assertEqual(why, ['main bench: tank_kathris'])
 
     def test_races_moved(self):
         new = probe_rec(races={'Human:race': 'r1', 'Human:off': 'r3', 'Dwarf:race': 'r4'}, values={'Human:race': 1.0, 'Human:off': 0.9801})
@@ -303,7 +303,7 @@ class ProbeAudit(unittest.TestCase):
 
     def test_cleared_preset_main_rows_moved(self):
         new = dict(self.old)
-        new['tank_onyxia.txt'] = new['tank_onyxia.txt'].replace('| 177 | 1.018 |', '| 177 | 1.019 |')
+        new['tank_kathris.txt'] = new['tank_kathris.txt'].replace('| 177 | 1.018 |', '| 177 | 1.019 |')
         self.write_run(new, simmed=['priest_holy', 'paladin_holy'])
         with self.assertRaisesRegex(SystemExit, 'FAILED: paladin_holy'):
             self.audit()
