@@ -8,6 +8,7 @@ Sections (# level), each a list of ## entries:
   Notes     ## <Class or preset id, comma separated>: <title>, then Markdown; shown under "Good to know" on the
             Specs page of every preset it names (a class: all of its presets)
   Bosses    ## <boss file name>: a line or two on what the fight has and what it leaves out
+  Utility   ## <Class>: one line, what the class brings that the score leaves out (shown under each of its presets)
   Method    ## <card title>, then Markdown; a line {bosses} becomes the list of bosses from the Bosses section
   Rotation  from: <regex> / to: <replacement> pairs, applied in order to the rotation's notes (the requests' own)
 Every preset and boss needs its entry: the build stops when one is missing.
@@ -91,37 +92,60 @@ Heal, Greater Heal and Prayer of Mending.
 
 ## gharalis
 Vicious Bite's big hit and bleed on the tank, and Boiling Scream on everyone: a hit, then damage over time. Raids
-trade him between tanks, so the tank's fight is one tank's stretch on him, about 25 seconds.
+trade him between the tanks every 25 seconds or so, and so do ours.
 
 ## kathris
 Shrouding Bolt's big Shadow hits on the tank. The raid takes little: Haunt on everyone now and then, and Tortured
 Mind on a third of the raid.
 
 ## dusksong
-The longest fight for the tank healer, so mana matters most: one tank on her for about 4 minutes, with Rupture's
-bleed. On the raid, big random hits: Charged Shot and Ruination hit for about 9,000 to 11,000 before armor.
+The longest fight, so mana matters most: the main tank holds her for about 4 minutes of a 5 minute kill, with
+Rupture's bleed. On the raid, big random hits: Ricochet, Storm Leap and Shoot. Ruination (about 10,000 on one player,
+which no healer keeps anyone through) is left out.
 
 ## anara
 Arcane and Shadow hits on the tank. On the raid, Lunar Cascade hits nearly everyone every few seconds, and Lunar
 Mark burns a few at a time.
 
+# Utility
+
+## Paladin
+Blessings (every team here has the same ones), Cleanse (poisons, diseases and magic).
+
+## Druid
+Innervate on another healer (the score has it on the druid itself), Remove Curse and Abolish Poison, Mark of the Wild
+(every team here has it).
+
+## Shaman
+Totems for the other groups (Mana Tide and Mana Spring reach the healers' group, and are in the score), Cure Poison
+and Cure Disease.
+
+## Priest
+Power Infusion on someone else (the Discipline priest casts it on itself, and that is in the score), Fortitude (every
+team here has it), Dispel Magic and Abolish Disease.
+
 # Method
 
 ## How healers are scored
-We turn the boss's damage up until the healer can't keep everyone alive any more. The score is how far it got:
-**1.20** means the healer still kept up with 20% more damage than real raids took on that boss, and **0.80** means
-it fell behind at 80% of it.
+We turn the boss's damage up until the healers can't keep the raid alive as well as real raids did. The score is how
+far it got: **1.00** means the team loses as many players a fight as real raids did on that boss at its real damage,
+**1.20** means it still does at 20% more damage, and **0.80** that it already loses more at 80% of it.
 
 This counts everything that matters in a fight: how much you heal, how well your heals land where they're needed,
 and whether your mana lasts.
 
 ## Tank healer and raid healer
-Healers do two different jobs, so they're ranked apart.
+Healers do two different jobs, so they're ranked apart. Each healer is scored as one of a team, the size real raids had
+on the boss, with the same other healers for everyone: a Holy Priest, a Restoration Shaman, a Holy Paladin and, for a
+team of five, a Restoration Druid, all in the healers' group so the shaman's Mana Tide reaches them.
 
-- **Tank healer**: one healer alone on a Protection Warrior tank, for the time a main tank spends on the boss. It
-  fails when the tank dies in more than 1 fight out of 50.
-- **Raid healer**: two of the same healer on a group of seven mages, through the boss's damage to the raid. It fails
-  when anyone dies in more than 1 fight out of 20. The fight is the length of a real kill.
+- **Tank healer**: the team (four or five healers, as real raids put on the main tank) heals two Protection Warrior
+  tanks who trade the boss, for the whole length of a real kill. A score of 1.00 means the tanks die as often as real
+  raids' tanks did: about 0.18 tank deaths a fight, 4 in the 22 kills of the four bosses (too few for each boss's
+  own).
+- **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
+  length of a real kill. A score of 1.00 means as many players die a fight as in the real raids on that boss: from 1.5
+  a kill on Gharalis to 6.7 on Sylvestris Dusksong.
 
 ## The bosses
 Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
@@ -134,16 +158,29 @@ the plain ones.
 - Healers react to damage in about 0.3 seconds, a bit faster or slower each time, like a player.
 - A heal that would mostly overheal (more than half) is cancelled before it lands, as a good healer would.
 - A healer picks the biggest rank of a heal that fits the missing health, so it doesn't waste mana.
+- Shields count as healing as they soak damage, so a Discipline Priest's Power Word: Shield is in its healing a
+  second and healing per mana.
 - The tables per boss show HPS, overhealing and mana at the boss's normal damage, not at the turned-up damage.
 
+## What the score leaves out
+- **Dispels**: nobody dispels in the sim yet, so Cleanse, Dispel Magic, Abolish Poison and the like count for nothing.
+- **Help for other healers**: Innervate and Power Infusion on someone else, and totems for groups other than the
+  healers'. A shaman's Mana Tide and Mana Spring do count, for the healers' group.
+- **Buffs every team has**: Blessings, Fortitude, Mark of the Wild and Arcane Intellect are the same for every healer.
+- **Chain Heal's reach**: the sim has no positions, so Chain Heal jumps to the most hurt player anywhere in the raid
+  (in its own group when cast at someone of its own group). In the game it only jumps to players near the last one.
+
 ## The exact math
-On each boss, the score is the biggest multiple of the boss's damage at which:
+On each boss, the score is the biggest multiple of the boss's damage at which the team loses no more players a fight
+than real raids did there:
 
-- **Tank healer**: the tank dies in no more than 2% of fights.
-- **Raid healer**: nobody dies in more than 5% of fights.
+- **Tank healer**: the tanks' deaths a fight, against 0.18 (real raids' tank deaths a kill over all four bosses).
+- **Raid healer**: the deaths of everyone but the tanks a fight, against real raids' deaths a kill on that boss.
 
-A healer's score is the average over the four bosses. The ± next to a number is how far it could move by luck: two
-healers closer than that are about even.
+The average over the four bosses puts each boss's score over the middle healer's score there first, so a boss where
+every healer scores high doesn't count for more than the others; the Ranking lists each healer's worst boss next to
+it. Every healer fights the very same fights, so the ± next to a number is how far it could move by luck, and two
+healers whose gap is under twice the luck of that gap are about even (≈).
 
 # Rotation
 

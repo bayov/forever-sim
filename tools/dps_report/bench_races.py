@@ -2,7 +2,7 @@
 """bench_races.py: the Tanking and Healing modes' race and racial sims, paired fight by fight (tankheal.py run).
 
 For every tank and heal preset and every race its class can be (run_build.CLASS_RACES), on the bosses its score averages
-(tanks and healers: the four Hyjal Summit bosses, tankheal.py BOSSES), it sims
+(the four Hyjal Summit bosses, tankheal.py BOSSES, for both), it sims
   <race>         the preset with that race
   off            the race's base stats only: every racial left out (DASH_RACIALS_OFF=all)
   off:<part>     one racial part left out, for races with more than one part (PARTS, run_races.py's parts plus the
@@ -25,8 +25,10 @@ The scores and their paired errors:
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
-  heal   the damage carried: the scale of all the damage at which the deaths reach their line (2% of fights with a tank
-         death for tank healers, 5% with any death for raid healers), averaged over the four bosses. Each fight is
+  heal   the damage carried: the scale of all the damage at which the deaths reach their line (the logs' deaths a kill:
+         the tanks' a fight for tank healers, the others' for raid healers, docs/healing_sim.md The score), averaged over
+         the four bosses. healbench's vectors hold each fight's failure (its deaths over the line), so the line is a
+         mean failure of 1 whatever the role or line (-line fights gives the old 2% / 5% lines the same way). Each fight is
          simmed on a lattice of scales 1.03^j around the crossing, every race and racial on the same lattice, and the
          carry is read between the two lattice scales that bracket the line (healbench's interpolation). Its paired
          error is the same bootstrap. HPS and useful HPS are at the encounter's own damage (scale 1).
@@ -68,7 +70,7 @@ PET_ONLY = {'command'}
 GOALS = adaptive.BENCH_GOALS
 BOOT = 400  # bootstrap resamples: an error good to about 1 / sqrt(2 x 400), 4%
 STEP = 1.03  # the healing lattice: scales 1.03^j
-LINES = {'tank': (1, 0.02), 'raid': (3, 0.05)}  # heal role: (death flags that fail a fight, the line)
+LINE = 1.0  # heal: the mean of the fights' failures (healbench -vectors 'failure', deaths over the role's line) at the line
 DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -death)
 # tools/tankscore's objective, which these must match: one healer's HPS on the tank (HealerHPS), the SafeDPS past which
 # threat earns nothing (ThreatNeed), and the share of fights SafeDPS is the bad case of (SafeShare).
@@ -195,7 +197,7 @@ class Bench:
         with tempfile.TemporaryDirectory() as d:
             p, out = os.path.join(d, stem + '.json'), os.path.join(d, 'v.jsonl')
             json.dump(req, open(p, 'w'))
-            r = subprocess.run([self.exe, '-iters', str(count), '-first-seed' if self.mode == 'tank' else '-seed', str(seed), '-labeled', '-vectors', out] + args + [p],
+            r = subprocess.run([self.exe, '-iters', str(count), '-first-seed', str(seed), '-labeled', '-vectors', out] + args + [p],
                                cwd=self.tree, env=env, capture_output=True, text=True)
             if r.returncode or not os.path.exists(out):
                 raise RuntimeError(f'{self.exe} {stem} {race} {off}: {r.stderr[-1500:]}')
@@ -215,10 +217,11 @@ class Bench:
         return np.array(adaptive.values('bench_tank', k, e, n, sim, width=4)).reshape(-1, 4)
 
     def heal(self, stem, race, off, boss, role, scale, n):
-        """[(death flags, hps, useful hps, mana left)] for the first n fights at this damage scale."""
+        """[(failure, hps, useful hps, mana left)] for the first n fights at this damage scale: the failure is the fight's
+        deaths over the role's line (healbench -vectors), whose mean is 1 on the line."""
         def sim(seed, count):
             v = self._run(stem, race, off, ['-carry=false', '-role', role, '-encounter', self.enc(boss), '-scales', repr(scale)], seed, count)[0]
-            return fight_values(v, ('deaths', 'hps', 'ehps', 'manaEnd'), count, f'{stem} {race} {off} {boss} x{scale}')
+            return fight_values(v, ('failure', 'hps', 'ehps', 'manaEnd'), count, f'{stem} {race} {off} {boss} x{scale}')
         k, e = self.key(stem, race, off, boss, {'role': role, 'scale': scale})
         return np.array(adaptive.values('bench_heal', k, e, n, sim, width=4)).reshape(-1, 4)
 
@@ -307,15 +310,15 @@ class HealSide:
     the line, and at the encounter's own damage."""
 
     def __init__(self, role, per_boss, at_one):
-        self.role, self.b, self.one = role, per_boss, at_one  # b: {boss: {scale: flags}}, one: {boss: (n, 4) array}
-        self.mask, self.line = LINES[role]
+        self.role, self.b, self.one = role, per_boss, at_one  # b: {boss: {scale: failures}}, one: {boss: (n, 4) array}
+        self.line = LINE
 
     def n(self):
         return min(len(v) for pts in self.b.values() for v in pts.values())
 
     def _fails(self, boss, n):
         pts = sorted(self.b[boss].items())
-        return [k for k, _ in pts], [((v[:n].astype(np.int64) & self.mask) != 0) for _, v in pts]
+        return [k for k, _ in pts], [np.asarray(v[:n], dtype=float) for _, v in pts]
 
     def score(self, n=None):
         n = n or self.n()
@@ -400,7 +403,7 @@ def heal_side(bench, stem, race, off, role, bosses, start, n, one_n):
     """A healer's side at n fights: per boss, the lattice scales from start[boss] (j of the lower of the preset race's
     two scales) out to the two around this side's line, so most sides of a preset compare at the very same scales.
     HPS, useful HPS and mana left at the encounter's own damage are from one_n fights (the pilot's)."""
-    mask, line = LINES[role]
+    line = LINE
     per, one, js = {}, {}, {}
     for boss in bosses:
         j, pts = start[boss], {}
@@ -409,7 +412,7 @@ def heal_side(bench, stem, race, off, role, bosses, start, n, one_n):
             k = lattice(j)
             if k not in pts:
                 pts[k] = bench.heal(stem, race, off, boss, role, k, n)[:, 0]
-            return ((pts[k].astype(np.int64) & mask) != 0).mean()
+            return np.asarray(pts[k], dtype=float).mean()
         if F(j) >= line:
             while F(j - 1) >= line and j > -60:
                 j -= 1

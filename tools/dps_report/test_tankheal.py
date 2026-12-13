@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for tankheal.py's per-preset race reuse: python3 tools/dps_report/test_tankheal.py (no sims run)."""
-import contextlib, io, json, os, sys, tempfile, unittest
+import contextlib, io, json, math, os, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -166,8 +166,14 @@ class ProbeKey(unittest.TestCase):
 
     def test_another_preset_does_not_move_it(self):
         base = self.key()
-        self.put('tree/tools/healbench/req/paladin_holy.json', '{"a": 3}')
+        self.put('tree/tools/healbench/req/priest_discipline.json', '{"a": 3}')
         self.assertEqual(self.key(), base)
+
+    def test_a_stand_in_moves_it(self):
+        # every preset's team holds the stand-in healers (healscore.DefaultStandIns), so theirs are inputs too
+        base = self.key()
+        self.put('tree/tools/healbench/req/paladin_holy_raid.json', '{"a": 3}')
+        self.assertNotEqual(self.key(), base)
 
     def test_follows_a_timing_shim_to_the_real_binary(self):
         base = self.key()
@@ -466,6 +472,41 @@ class TankGaps(unittest.TestCase):
         self.assertEqual(g['c_balanced']['mean'][0], None)  # no healing saves it: no gap
         self.assertEqual(g['b_balanced']['kathris'][:2], (-10.0, 3.0))
         self.assertEqual(g['a_max_threat']['mean'][:2], (0.0, 0.0))  # alone in its setup
+
+
+class HealScore(unittest.TestCase):
+    """healbench's carry table, its paired errors below it, and the normalized mean over the bosses."""
+    TXT = ('Anara Chillwind, role raid ×1.00, 167 s, 400 iterations a sim. Healers react in 0.30 s ± 25% and cancel heals over 50% '
+           'overheal. Team: 5 healers (the healer and priest_holy_raid), 0 tanks, 13 idle fillers. Line: 4.670 deaths a fight.\nThe boss.\n\n'
+           '| Healer | HPS | Tank deaths | Other deaths | OOM at | Carry | Carry SE | Death floor |\n|---|---|---|---|---|---|---|---|\n'
+           '| a_raid | 500 | 0.000 | 1.970 | (489 s) | 1.200 | 0.0100 | 0.0% tank, 29.5% other |\n'
+           '| b_raid | 600 | 0.000 | 1.820 | (177 s) | 1.100 | 0.0200 | 0.0% tank, 30.5% other |\n\n'
+           'Paired SE of the carry gap (row less column), on the same fights:\n\n'
+           '| Healer | a_raid | b_raid |\n|---|---|---|\n| a_raid | - | 0.0065 |\n| b_raid | 0.0065 | - |\n')
+
+    def test_rows_and_pse(self):
+        rows = tankheal.table(self.TXT)
+        self.assertEqual([r['Healer'] for r in rows], ['a_raid', 'b_raid'])  # not the paired table's rows
+        pse = tankheal.heal_pse(self.TXT)
+        self.assertEqual(pse['a_raid'], {'b_raid': 0.0065})
+        self.assertEqual(tankheal.heal_header(self.TXT)['line'], 4.67)
+
+    def test_norm_and_agg(self):
+        bosses, tankheal.BOSSES = tankheal.BOSSES, ['x', 'y']
+        try:
+            per = {'a_raid': {'x': {'carry': 1.0, 'carrySe': 0.01, 'carryPse': {'b': 0.02}}, 'y': {'carry': 2.0, 'carrySe': 0.02, 'carryPse': {'b': 0.02}}},
+                   'b_raid': {'x': {'carry': 0.8, 'carrySe': 0.01, 'carryPse': {'a': 0.02}}, 'y': {'carry': 2.4, 'carrySe': 0.02, 'carryPse': {'a': 0.02}}},
+                   'c_raid': {'x': {'carry': 1.2, 'carrySe': 0.01, 'carryPse': {}}, 'y': {'carry': 1.6, 'carrySe': 0.02, 'carryPse': {}}}}
+            tankheal.heal_norm(per, list(per))
+            a = tankheal.heal_agg([per['a_raid']['x'], per['a_raid']['y']])
+            self.assertAlmostEqual(a['carry'], 1.5)
+            self.assertAlmostEqual(a['carryNorm'], 1.0)  # the median on both bosses
+            b = tankheal.heal_agg([per['b_raid']['x'], per['b_raid']['y']])
+            self.assertAlmostEqual(b['carryNorm'], (0.8 + 1.2) / 2)
+            self.assertEqual(b['worstBoss'], 'x')
+            self.assertAlmostEqual(b['carryNormPse']['a'], math.hypot(0.02 / 1.0, 0.02 / 2.0) / 2, places=5)
+        finally:
+            tankheal.BOSSES = bosses
 
 
 if __name__ == '__main__':
