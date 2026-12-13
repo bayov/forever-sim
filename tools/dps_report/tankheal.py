@@ -52,9 +52,12 @@
 
 Tanking: every preset request in tools/tankbench/req (warrior_protection.json is no preset) on the four Hyjal Summit
 boss files of tools/encounters (BOSSES: WoW Forever's own logs, since 2026-12-13; the Classic set they replaced is
-tools/encounters/classic), `tankbench -iters 1000 -encounter <boss>`, the requests' own seed (simOptions.randomSeed).
-The score is docs/tank_sim.md's objective (2 x SafeDPS - w x 900 x healing needed / healer HPS, w = 1/3, 1, 3) and a
-preset's score is the mean over the four, all scored.
+tools/encounters/classic), `tankbench -iters 1000 -labeled -gaps -encounter <boss>`, on tankbench's seed 1 (-seed's
+default, tankscore.Seed(1): it overrides the requests' simOptions.randomSeed), every preset on the same labeled random
+streams so they share their fights. The score is docs/tank_sim.md's objective (2 x min(SafeDPS, 1150) - w x 900 x
+healing needed / 600, w = 1/3, 1, 3; SafeDPS the 5th percentile of the fights') and a preset's score is the mean over
+the four, all scored. What the page shows is each preset's gap to the best of its setup, with the paired error of
+the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary.
 Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid -iters 1000 -encounter <boss>`
 (files ending _raid are raid healers), at each file's own length, the bench's seed (101): the score is the damage
 carried (docs/healing_sim.md "What a healer scores" and "The score in the bench"), its mean over the four boss files.
@@ -99,6 +102,15 @@ BOSSES = ['gharalis', 'kathris', 'dusksong', 'anara']
 SCORED = list(BOSSES)
 ITERS = 1000
 HEAL_SEED = 101  # tools/healbench/main.go: SimOptions RandomSeed 101 (paired across the carry's bisection)
+TANK_SEED = 1  # tankbench's -seed default, tankscore.Seed(1) = 1: it overrides the requests' simOptions.randomSeed
+# How much the four-boss mean's error is understated when each boss's error is added in as if independent (mean_se):
+# every boss runs on the same seed, so their fights' rolls line up and the bosses' scores move together. Measured over 6
+# seeds of the 12 presets at 1000 fights (docs/tank_sim.md, Noise): the spread of the four-boss mean over the seeds
+# against mean_se of the per-boss errors, 1.24 for scores and 1.38 for the gaps between presets (each boss's own errors
+# held: 0.94 and 1.04). tools/tankscore's SharedSeedSD and SharedSeedGapSD, which rotopt and abtest use.
+SHARED_SEED_SD = 1.25
+GAP_SEED_SD = 1.4
+DEATH_BADGE = 5.0  # % of fights: a preset that dies more often than this at the encounter's logged healing is marked
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -190,9 +202,8 @@ def race_sims(mode, stems, out):
         cls = player(req)['class'][5:]
         t = time.time()
         if mode == 'tank':
-            each = {b: (json.load(open(os.path.join(TREE, 'tools/encounters', b + '.json'))).get('healing') or {}).get('hpsEach') or 400 for b in SCORED}
             w = WEIGHT[next(k for k in WEIGHT if s.endswith(k))]
-            rows = bench_races.preset(mode, B, s, cls, race_of(req), cr[cls], SCORED, w=w, each=each)
+            rows = bench_races.preset(mode, B, s, cls, race_of(req), cr[cls], SCORED, w=w)
         else:
             start = {b: round(math.log(c) / math.log(bench_races.STEP)) for b, c in main_carries(out, s).items()}
             rows = bench_races.preset(mode, B, s, cls, race_of(req), cr[cls], BOSSES, role=heal_role(s), start=start)
@@ -295,7 +306,7 @@ def stale_presets():
 
 def run_info(mode, commit, secs, seconds, races):
     """run.json (and a part's part.json): the settings and what the run took."""
-    return {'iterations': ITERS, 'seed': 'the requests\' simOptions.randomSeed' if mode == 'tank' else HEAL_SEED,
+    return {'iterations': ITERS, 'seed': TANK_SEED if mode == 'tank' else HEAL_SEED,
             'raceGoals': {k: v for k, v in bench_races.GOALS[mode].items()}, 'racePilot': [adaptive.RACE_PILOT, adaptive.PILOT],
             'raceCeil': adaptive.CEIL if mode == 'tank' else adaptive.HEAL_CEIL,
             'splits': SPLITS, 'commit': commit, 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'seconds': seconds,
@@ -345,6 +356,8 @@ def run(modes, races=True, resume=False, only=None, part=None):
         groups = {'tank': stems} if mode == 'tank' else {r: [s for s in stems if heal_role(s) == r] for r in ('tank', 'raid')}
         for boss in BOSSES:
             enc = ['-encounter', f'tools/encounters/{boss}.json', '-iters', str(ITERS)]
+            if mode == 'tank':  # every preset on the same labeled streams, and their paired gaps (tank_gaps)
+                enc += ['-labeled', '-gaps']
             for g, st in groups.items():
                 files = [req_path(mode, s) for s in st]
                 name = boss if mode == 'tank' else f'{g}_{boss}'
@@ -943,9 +956,28 @@ def _num(s):
 
 
 def _pm(s):
-    """'4648 ± 15' -> (4648, 15); 'none' -> (None, None)."""
+    """'4648 ± 15' -> (4648, 15); 'none' -> (None, None). An error the bench couldn't bound ('± +Inf', before tankscore
+    kept it finite) is no error: (4648, None)."""
     m = re.match(r'^(-?[\d.]+) ± ([\d.]+)', s)
-    return (float(m.group(1)), float(m.group(2))) if m else (None, None)
+    if m:
+        return float(m.group(1)), float(m.group(2))
+    m = re.match(r'^(-?[\d.]+) ± [+-]?(?:Inf|NaN)', s)
+    return (float(m.group(1)), None) if m else (None, None)
+
+
+GAP_LINE = re.compile(r'^gap (\S+) (\S+) (\S+) (?:(-?[\d.]+) ± ([\d.]+) (paired|unpaired)|none)$')
+
+
+def tank_gaps(text):
+    """The bench's -gaps lines: {(preset, a, b): (b's score less a's, its error, paired)}, (None, None, False) when
+    either is rejected."""
+    out = {}
+    for ln in text.split('\n'):
+        m = GAP_LINE.match(ln.strip())
+        if m:
+            p, a, b, d, e, k = m.groups()
+            out[(p, a, b)] = (float(d), float(e), k == 'paired') if d is not None else (None, None, False)
+    return out
 
 
 def table(text):
@@ -968,13 +1000,14 @@ def tank_rows(text):
         sc = {k: _pm(r[n]) for k, n in (('scoreMaxThreat', 'Max threat'), ('scoreBalanced', 'Balanced'), ('scoreMaxSurvival', 'Max survival'))}
         safe = _pm(r['SafeDPS'])
         need = _pm(r['Healing needed'])
-        mx = re.search(r'\(([\d.]+)x DTPS\)', r['Healing needed'])
+        mx = re.search(r'\(([\d.]+)x DTPS', r['Healing needed'])
         bh = re.match(r'([\d.]+) \(([\d.]+) to kill\)', r['Biggest hit'])
         ar = re.match(r'([\d.]+) \(([\d.]+)%\)', r['Armor'])
         row = {}
         for k, (v, e) in sc.items():
             row[k], row[k + 'Se'] = v, e
-        row.update({'safeDps': safe[0], 'safeDpsSe': safe[1], 'healingNeeded': need[0], 'healingNeededSe': need[1],
+        row.update({'safeDps': safe[0], 'safeDpsSe': safe[1], 'safeDpsMean': _num(r['SafeDPS mean']) if 'SafeDPS mean' in r else None,
+                    'healingNeeded': need[0], 'healingNeededSe': need[1], 'nearFloor': 'near the death floor' in r['Healing needed'],
                     'healingNeededX': float(mx.group(1)) if mx else None,
                     'healingNone': need[0] is None or any(v is None for v, _ in sc.values()),
                     'deathFloor': _num(r['Death floor']), 'tps': _num(r['TPS']), 'dps': _num(r['DPS']), 'dtps': _num(r['DTPS']),
@@ -1265,8 +1298,48 @@ def mean(xs):
     return round(sum(xs) / len(xs), 2) if xs and all(x is not None for x in xs) else None
 
 
-def mean_se(xs):
-    return round(math.sqrt(sum(x * x for x in xs)) / len(xs), 2) if xs and all(x is not None for x in xs) else None
+def mean_se(xs, shared=1.0):
+    """The error of the mean of independent figures with errors xs, times `shared` for runs that share their seed."""
+    return round(shared * math.sqrt(sum(x * x for x in xs)) / len(xs), 2) if xs and all(x is not None for x in xs) else None
+
+
+def gap_rows(stems, per, gaps):
+    """Each preset's gap to the best preset of its setup (the presets sharing its weight), on each boss and over the
+    four: {stem: {boss or 'mean': (gap, error, about even)}}. The best is the one with the highest score there; the gap
+    is its score less the best's (0 for the best), with the bench's paired error (the -gaps lines; per boss), and over
+    the four bosses the mean of the per-boss gaps to the mean's best with their errors combined, times GAP_SEED_SD for
+    the seed the bosses share. About even: within 2 errors of the best. A preset or best no healing saves, or a pack
+    from before the -gaps lines, has no gap (None)."""
+    out = {s: {} for s in stems}
+    for pick, key in SCORE_KEY.items():
+        group = [s for s in stems if s.endswith(pick)]
+        for where in SCORED + ['mean']:
+            if where == 'mean':
+                sc = {s: mean([per.get(s, {}).get(b, {}).get(key) for b in SCORED]) for s in group}
+            else:
+                sc = {s: per.get(s, {}).get(where, {}).get(key) for s in group}
+            have = [s for s in group if sc[s] is not None]
+            if not have:
+                continue
+            best = max(have, key=lambda s: sc[s])
+            for s in group:
+                if s == best:
+                    out[s][where] = (0.0, 0.0, False, best)
+                    continue
+                if where == 'mean':
+                    g = [gaps.get(b, {}).get((pick, best, s)) for b in SCORED]
+                    if sc[s] is None or any(x is None or x[0] is None for x in g):
+                        out[s][where] = (None, None, False, best)
+                        continue
+                    gap, se = mean([x[0] for x in g]), mean_se([x[1] for x in g], GAP_SEED_SD)
+                else:
+                    x = gaps.get(where, {}).get((pick, best, s))
+                    if sc[s] is None or x is None or x[0] is None:
+                        out[s][where] = (None, None, False, best)
+                        continue
+                    gap, se = round(x[0], 2), round(x[1], 2)
+                out[s][where] = (gap, se, abs(gap) < 2 * se, best)
+    return out
 
 
 def dump(name, rows):
@@ -1410,6 +1483,7 @@ def build():
         outs_tt = []
         RS = race_results(src)
         per = {}  # stem -> boss -> row
+        gaps = {}  # boss -> the bench's -gaps lines (tank)
         for bi, boss in enumerate(BOSSES):
             e = json.load(open(os.path.join(TREE, 'tools/encounters', boss + '.json')))
             if mode == 'tank':
@@ -1417,8 +1491,11 @@ def build():
                 hd = tank_header(txt)
                 for k, v in tank_rows(txt).items():
                     per.setdefault(k, {})[boss] = v
+                gaps[boss] = tank_gaps(txt)
                 h = e.get('healing') or {}
+                swap = next((t.get('tankSwapSeconds') for t in e['encounter'].get('targets', []) if t.get('tankSwapSeconds')), None)
                 encs.append({'boss': boss, 'name': e['name'], 'scored': boss in SCORED, 'order': bi, 'duration': e['encounter'].get('duration'),
+                             'tankSwapSeconds': swap,
                              'durationVariation': e['encounter'].get('durationVariation'), 'healers': h.get('healers'), 'healerHps': h.get('hpsEach'),
                              'healCast': h.get('castSeconds'), 'notes': T['Bosses'][boss]})
             else:
@@ -1435,6 +1512,7 @@ def build():
                            'tankHealers': (e.get('healing') or {}).get('healers')})
                 encs.append(er)
 
+        gp = gap_rows(stems, per, gaps) if mode == 'tank' else {}
         for s in stems:
             req = reqs[s]
             bid = bid_of(s)
@@ -1449,17 +1527,30 @@ def build():
                 agg = {}
                 for k in ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded'):
                     agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
-                    agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc]) if len(sc) == len(SCORED) else None
-                for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi'):
-                    agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
+                    # the bosses share their seed: their errors don't add up as independent ones (SHARED_SEED_SD)
+                    agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc], SHARED_SEED_SD) if len(sc) == len(SCORED) else None
+                for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi', 'safeDpsMean'):
+                    agg[k] = mean([r.get(k) for r in sc]) if len(sc) == len(SCORED) else None
                 agg['healingNone'] = sum(1 for r in sc if r['healingNone'])
-                seed = int(req.get('simOptions', {}).get('randomSeed', 0))
+                agg['nearFloor'] = sum(1 for r in sc if r.get('nearFloor'))
+                # deaths at the raid's real healing (the encounter's logged healers): no floor in the score (the user's
+                # ruling, 2026-11-02), a mark over DEATH_BADGE on the boss it dies most on
+                worst = max(sc, key=lambda r: r['death'] if r['death'] is not None else -1, default=None)
+                wb = next((b for b in SCORED if rows.get(b) is worst), None)
+                agg['deathMax'] = worst['death'] if worst else None
+                agg['deathMaxBoss'] = wb
+                agg['diesAtRaidHealing'] = bool(worst and worst['death'] is not None and worst['death'] > DEATH_BADGE)
+                g = gp.get(s, {}).get('mean', (None, None, False, None))
+                agg.update({'gap': g[0], 'gapSe': g[1], 'even': g[2], 'gapBest': bid_of(g[3]) if g[3] else None})
                 builds.append({'id': bid, 'class': cls, 'spec': spec, 'specKey': specKey, 'preset': preset, 'presetName': PRESET_NAME[preset],
                                'weight': round(WEIGHT[preset], 4), 'label': label, **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg,
-                               'iterations': info['iterations'], 'seed': seed, 'bosses': len(sc)})
+                               'iterations': info['iterations'], 'seed': TANK_SEED, 'bosses': len(sc)})
                 for b in BOSSES:
                     if b in rows:
-                        bosses.append({'build': bid, 'boss': b, 'scored': b in SCORED, **rows[b]})
+                        g = gp.get(s, {}).get(b, (None, None, False, None))
+                        bosses.append({'build': bid, 'boss': b, 'scored': b in SCORED, **rows[b], 'gap': g[0], 'gapSe': g[1], 'even': g[2],
+                                       'gapBest': bid_of(g[3]) if g[3] else None,
+                                       'diesAtRaidHealing': rows[b]['death'] is not None and rows[b]['death'] > DEATH_BADGE})
             else:
                 role = heal_role(s)
                 spec = HEAL_SPEC[s[:-5] if role == 'raid' else s]

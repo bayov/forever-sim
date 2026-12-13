@@ -442,5 +442,31 @@ class FactionSet(unittest.TestCase):
         self.assertEqual(k1, {'items': [{'id': 2}]})
 
 
+class TankGaps(unittest.TestCase):
+    """Each tank preset's gap to the best of its setup, from the bench's -gaps lines (tank_gaps, gap_rows)."""
+
+    def test_pm_reads_an_unbounded_error_as_none(self):
+        self.assertEqual(tankheal._pm('4648 ± 15'), (4648.0, 15.0))
+        self.assertEqual(tankheal._pm('4648 ± +Inf'), (4648.0, None))
+        self.assertEqual(tankheal._pm('none'), (None, None))
+
+    def test_gaps(self):
+        stems = ['a_balanced', 'b_balanced', 'c_balanced', 'a_max_threat']
+        score = {'a_balanced': 100, 'b_balanced': 90, 'c_balanced': None, 'a_max_threat': 50}
+        per = {s: {b: {'scoreBalanced': score[s], 'scoreMaxThreat': score[s], 'scoreMaxSurvival': None} for b in tankheal.SCORED} for s in stems}
+        text = 'gap balanced a_balanced b_balanced -10.0 ± 3.0 paired\ngap balanced a_balanced c_balanced none\n'
+        gaps = {b: tankheal.tank_gaps(text) for b in tankheal.SCORED}
+        self.assertEqual(gaps['kathris'][('balanced', 'a_balanced', 'b_balanced')], (-10.0, 3.0, True))
+        g = tankheal.gap_rows(stems, per, gaps)
+        self.assertEqual(g['a_balanced']['mean'][:3], (0.0, 0.0, False))
+        gap, se, even, best = g['b_balanced']['mean']
+        self.assertEqual((gap, best), (-10.0, 'a_balanced'))
+        self.assertAlmostEqual(se, round(tankheal.GAP_SEED_SD * 3.0 * 2 / 4, 2))  # four bosses' 3.0 errors, combined
+        self.assertEqual(even, 10 < 2 * se)
+        self.assertEqual(g['c_balanced']['mean'][0], None)  # no healing saves it: no gap
+        self.assertEqual(g['b_balanced']['kathris'][:2], (-10.0, 3.0))
+        self.assertEqual(g['a_max_threat']['mean'][:2], (0.0, 0.0))  # alone in its setup
+
+
 if __name__ == '__main__':
     unittest.main()

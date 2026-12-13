@@ -2,7 +2,7 @@
 """bench_races.py: the Tanking and Healing modes' race and racial sims, paired fight by fight (tankheal.py run).
 
 For every tank and heal preset and every race its class can be (run_build.CLASS_RACES), on the bosses its score averages
-(tanks: the six scored bosses; healers: all seven), it sims
+(tanks and healers: the four Hyjal Summit bosses, tankheal.py BOSSES), it sims
   <race>         the preset with that race
   off            the race's base stats only: every racial left out (DASH_RACIALS_OFF=all)
   off:<part>     one racial part left out, for races with more than one part (PARTS, run_races.py's parts plus the
@@ -21,11 +21,12 @@ already stops an inert racial at its pilot (same() compares every fight), and ta
 way (Skyborne High Order and Windshaper, off:windblessed and off).
 
 The scores and their paired errors:
-  tank   a preset's score at its own weight w: 2 x SafeDPS - w x 900 x healing needed / one healer's HPS, averaged over
-         the six scored bosses (tools/tankscore). Healing needed is the 95th percentile of each fight's least healing it
-         lives through, so the paired error is a bootstrap: the same resampled fights for both sides, per boss.
+  tank   a preset's score at its own weight w: 2 x min(SafeDPS, THREAT_NEED) - w x 900 x healing needed / HEALER_HPS,
+         averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
+         healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
+         bootstrap: the same resampled fights for both sides, per boss.
   heal   the damage carried: the scale of all the damage at which the deaths reach their line (2% of fights with a tank
-         death for tank healers, 5% with any death for raid healers), averaged over the seven bosses. Each fight is
+         death for tank healers, 5% with any death for raid healers), averaged over the four bosses. Each fight is
          simmed on a lattice of scales 1.03^j around the crossing, every race and racial on the same lattice, and the
          carry is read between the two lattice scales that bracket the line (healbench's interpolation). Its paired
          error is the same bootstrap. HPS and useful HPS are at the encounter's own damage (scale 1).
@@ -69,6 +70,11 @@ BOOT = 400  # bootstrap resamples: an error good to about 1 / sqrt(2 x 400), 4%
 STEP = 1.03  # the healing lattice: scales 1.03^j
 LINES = {'tank': (1, 0.02), 'raid': (3, 0.05)}  # heal role: (death flags that fail a fight, the line)
 DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -death)
+# tools/tankscore's objective, which these must match: one healer's HPS on the tank (HealerHPS), the SafeDPS past which
+# threat earns nothing (ThreatNeed), and the share of fights SafeDPS is the bad case of (SafeShare).
+HEALER_HPS = 600
+THREAT_NEED = 1150
+SAFE_SHARE = 0.05
 
 
 def parts_for(cls, race):
@@ -229,6 +235,20 @@ def needed(surv, death=DEATH):
     return np.where(floor > death, np.nan, q)
 
 
+def low_safe(safe, share=SAFE_SHARE):
+    """tankscore's SafeDPS: the `share` quantile (the k-th smallest, k = ceil(share x n)) of the fights' SafeDPS, along
+    the last axis."""
+    n = safe.shape[-1]
+    i = max(0, min(n - 1, math.ceil(share * n) - 1))
+    return np.partition(safe, i, axis=-1)[..., i]
+
+
+def tank_score(safe, need, w):
+    """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): threat past
+    THREAT_NEED earns nothing."""
+    return 2 * np.minimum(safe, THREAT_NEED) - w * 900 / HEALER_HPS * need
+
+
 @functools.lru_cache(maxsize=4)
 def _boot_idx(bosses, n):
     rng = np.random.default_rng(n)
@@ -241,10 +261,10 @@ def boot_idx(bosses, n):
 
 
 class TankSide:
-    """A race or racial of a tank preset on the scored bosses: {boss: (fights, 4) array}, each boss's healer HPS."""
+    """A race or racial of a tank preset on the scored bosses: {boss: (fights, 4) array}."""
 
-    def __init__(self, per_boss, each, w):
-        self.b, self.each, self.w = per_boss, each, w
+    def __init__(self, per_boss, w):
+        self.b, self.w = per_boss, w
 
     def n(self):
         return min(len(a) for a in self.b.values())
@@ -253,9 +273,9 @@ class TankSide:
         """{score, safeDps, healingNeeded, dtps, tps}: means over the bosses of the first n fights (score None when no
         healing saves it on a boss)."""
         n, w = n or self.n(), self.w if w is None else w
-        safe = [self.b[b][:n, 0].mean() for b in self.b]
+        safe = [float(low_safe(self.b[b][:n, 0])) for b in self.b]
         need = [float(needed(self.b[b][:n, 1])) for b in self.b]
-        sc = [2 * s - w * 900 / self.each[b] * q for b, s, q in zip(self.b, safe, need)]
+        sc = [float(tank_score(s, q, w)) for s, q in zip(safe, need)]
         f = lambda xs: None if any(math.isnan(x) for x in xs) else float(np.mean(xs))  # noqa: E731
         return {'score': f(sc), 'safeDps': f(safe), 'healingNeeded': f(need), 'dtps': f([self.b[b][:n, 2].mean() for b in self.b]),
                 'tps': f([self.b[b][:n, 3].mean() for b in self.b]), 'none': sum(math.isnan(x) for x in need)}
@@ -268,8 +288,7 @@ class TankSide:
         out = 0
         for b, a in self.b.items():
             ii = idx[b]
-            safe = a[:n, 0][ii].mean(axis=1)
-            out = out + 2 * safe - self.w * 900 / self.each[b] * needed(a[:n, 1][ii])
+            out = out + tank_score(low_safe(a[:n, 0][ii]), needed(a[:n, 1][ii]), self.w)
         self._boot = (n, out / len(self.b))
         return self._boot[1]
 
@@ -284,7 +303,7 @@ def crossing(ks, fs, line):
 
 
 class HealSide:
-    """A race or racial of a healing preset on the seven bosses: per boss the fights at its two lattice scales around
+    """A race or racial of a healing preset on the four bosses: per boss the fights at its two lattice scales around
     the line, and at the encounter's own damage."""
 
     def __init__(self, role, per_boss, at_one):
@@ -406,7 +425,7 @@ def heal_side(bench, stem, race, off, role, bosses, start, n, one_n):
 
 # ---------------------------------------------------------------- a preset
 
-def preset(mode, bench, stem, cls, own, races, bosses, w=None, each=None, role=None, start=None, log=print):
+def preset(mode, bench, stem, cls, own, races, bosses, w=None, role=None, start=None, log=print):
     """Every race of a preset and its racials left out, at the fights the goals ask for: result rows."""
     g = GOALS[mode]
     ceil = adaptive.CEIL if mode == 'tank' else g['ceil']
@@ -414,7 +433,7 @@ def preset(mode, bench, stem, cls, own, races, bosses, w=None, each=None, role=N
 
     def side(race, off, n, at=None):
         if mode == 'tank':
-            return TankSide({b: bench.tank(stem, race, off, b, n) for b in bosses}, each, w), None
+            return TankSide({b: bench.tank(stem, race, off, b, n) for b in bosses}, w), None
         return heal_side(bench, stem, race, off, role, bosses, at or start, n, adaptive.PILOT)
 
     # the preset race first: on the healing lattice its crossing is where every other side starts

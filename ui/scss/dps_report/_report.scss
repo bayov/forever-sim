@@ -4848,6 +4848,12 @@ dialog.fv-about-modal {
 	font-size: 0.65rem;
 }
 
+// a tank that dies too often at the healing real raids gave their tank
+.fv-badge-warn {
+	border-color: var(--fv-rot-removed);
+	color: var(--fv-rot-removed);
+}
+
 #rs-bosstab {
 	.fv-se,
 	.fv-muted {

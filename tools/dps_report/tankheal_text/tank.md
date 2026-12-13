@@ -118,13 +118,13 @@ healing. Its threat comes early instead: Earth Shock with a full mana bar, Storm
 
 ## gharalis
 Vicious Bite: a hit of about 12,000 before armor, then a bleed, with Boiling Scream's damage over time on the tanks
-too. Raids trade him between two or three tanks, so the fight is one tank's stretch on him, about 25 seconds. The
-hardest boss here to keep a tank alive on.
+too. Raids trade him between tanks, and so does the sim: he turns between two tanks of the same setup, and the one off
+him keeps getting healed. The hardest boss here to keep a tank alive on.
 
 ## kathris
 Shrouding Bolt: a Shadow bolt of 6,000 to 7,000 about every 40 seconds while you hold him, so Shadow resistance helps.
 Each bolt makes the next one hit you harder, and raids swap tanks to shed it: the bolts here hit as hard as they did
-on real tanks who swapped. The fight is the main tank's time on him, about a minute.
+on real tanks who swapped. He turns between two tanks every 15 seconds, as real raids traded him.
 
 ## dusksong
 The longest fight: one tank holds her storm form for about 4 minutes. Slow swings, Rupture's hits and its bleed
@@ -143,18 +143,28 @@ bosses and measure both:
 - **Safe DPS**: how much DPS a damage dealer can do behind this tank without pulling aggro.
 - **Healing needed**: how much healing per second the tank needs to stay alive.
 
-The score turns both into one number, in raid DPS. More threat lets the raid do more damage. Needing more healing
-costs the raid: each extra healer on the tank takes a slot that could hold a DPS player.
+The score turns both into one number, in raid DPS. More threat lets the raid's top damage dealers go faster, up to
+what they can actually do. Needing more healing costs the raid: each extra healer on the tank takes a slot that could
+hold a DPS player.
+
+**Only the gaps count.** The score has no natural zero, so the Ranking shows each tank's gap to the best tank of its
+setup: how much raid DPS you'd lose taking it instead. The ± is how far that gap could move by luck, and tanks within
+twice that of the best are marked about even (≈): the sim can't tell them apart.
 
 The three setups weigh these differently. **Max threat** cares most about aggro, **Max survival** most about needing
-less healing, and **Balanced** weighs them evenly. A score can go below zero, mostly at Max
-survival, where healing counts three times as much.
+less healing, and **Balanced** weighs them evenly.
 
 ## Safe DPS
 Aggro trouble mostly comes in the first seconds of a pull, before the tank has built a lead. So Safe DPS isn't the
 tank's average threat: it's the steady DPS a player can do, starting 2 seconds after the pull, without ever going
-over the tank's threat, even at the worst moment of the fight. You pull aggro at 110% of the tank's threat, as in
-melee range. Forever has no Blessing of Salvation, so every point of your damage is a point of threat.
+over the tank's threat, even at the worst moment of the fight. And it's a bad fight's, not an average one's: the
+DPS you can keep up in all but 1 fight out of 20, the way healing needed is about the bad fights too. You pull aggro
+at 110% of the tank's threat, as in melee range. Forever has no Blessing of Salvation, so every point of your damage
+is a point of threat.
+
+**Threat past what the raid can use earns nothing.** The fastest damage dealers in the DPS Report make about 1,150
+threat per second over a fight's opening (a Fury warrior with its cooldowns up), so Safe DPS counts up to 1,150. A
+tank that holds aggro against more than that isn't better for it: no one in the raid can use the rest.
 
 ## Healing needed
 On each boss the tank gets a steady stream of heals, as often as real raids heal their main tank. We turn that
@@ -166,11 +176,18 @@ that takes big hits needs more healing than one that takes the same damage in sm
 Sometimes no amount of healing is enough, when the boss kills the tank between two heals too often. Then healing
 needed shows **none** and the score drops far below the rest.
 
+## Deaths at real healing
+The score has no limit on how often a tank may die: a tank that needs a lot of healing pays for it in the healers it
+costs. But a raid has the healers it has. So we also sim each tank with the healing real raids gave their main tank
+on that boss, and a tank that dies in more than 1 fight out of 20 there is marked **dies in X% of fights at real
+raid healing**. With that tank, plan on more healing than those raids had.
+
 ## The bosses
 Four Hyjal Summit bosses count toward the score, with the damage and healing real 20-player raids had on them in
 their first kills (Warcraft Logs of Forever, December 12 and 13). We picked the ones that hit their tank in a way of
-their own and left out the plain ones. Each fight is the time the main tank spends on the boss, or one tank's
-stretch on Gharalis, whom raids trade between tanks.
+their own and left out the plain ones. Raids trade Gharalis and Kathris between tanks, and so does the sim: the boss
+turns between two tanks of the same setup, the one off the boss keeps getting healed and taking what the boss puts on
+every tank, and after a swap the new tank starts from the old one's threat, as a taunt does.
 
 {bosses}
 
@@ -179,21 +196,22 @@ stretch on Gharalis, whom raids trade between tanks.
 - **Buttons for when you're low**: Last Stand, Shield Wall when you're low, health potions, Lay on Hands. Defensive
   cooldowns are used on cooldown or at a set time instead.
 - **Healers reacting to you**: the heals come at a steady pace whatever your health.
-- **Adds and tank swaps**: one tank on the boss. Raids trade Gharalis and Kathris between tanks.
+- **Adds**: one boss at a time. A swap's taunt costs no global cooldown here.
 
 ## The exact math
 On each boss:
 
-**Score = 2 × Safe DPS − weight × 900 × healing needed ÷ one healer's HPS**
+**Score = 2 × the smaller of Safe DPS and 1,150 − weight × 900 × healing needed ÷ 600**
 
-- **2 × Safe DPS**: the two DPS players closest to the tank's threat can both go that fast.
-- **Healing needed ÷ one healer's HPS**: how many healers the tank needs. One healer's HPS is what each healer on
-  the main tank healed in real kills of that boss, from about 170 to about 210.
+- **2 × Safe DPS**: the two DPS players closest to the tank's threat can both go that fast, up to the 1,150 the
+  fastest of them can use.
+- **Healing needed ÷ 600**: how many healers the tank needs. 600 is what one healer heals a tank for: the middle of
+  our healing sim's tank healers, from about 575 to about 730. It's the same on every boss.
 - **900**: the DPS a player would add in that healer's slot.
 - **Weight**: ⅓ for Max threat, 1 for Balanced, 3 for Max survival.
 
-The score is the average over the four bosses. The ± next to a number is how far it could move by luck: two setups
-closer than that are about even.
+The score is the average over the four bosses, and what the pages show is each tank's gap to the best of its setup.
+Every tank fights the same fights, so the luck in a gap is far smaller than the luck in either score.
 
 # Rotation
 
