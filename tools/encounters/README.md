@@ -91,12 +91,18 @@ are Warcraft Logs numbers.
 
 - **Forever's bosses** (`--site forever`): each ability event in the file whose spell `from_logs.py` lists
   (`log`) takes its rate from the logs, its hits or ticks a minute of tanking, on a timer that lands that
-  many over the file's fight on average, starting at the logs' first use (or half a cycle in, for a fight
-  that is one tank's stretch), and its damage from the logs' unmitigated hits when there are 8 or more. The
+  many over the file's fight on average, starting at the logs' first use counted from the main tank's first
+  swing (`first_tanked_median`: the tank bench's fight starts there, and Dusksong's Stormwraith comes a minute
+  into her pull), and its damage from the logs' unmitigated hits when there are 8 or more. The
   logs' abilities on the tank the file leaves out are spread over the kept ones. The length is the main
   tank's time on the boss, or for Gharalis, whom raids trade between tanks, his longest stretch on one
   tank. The abilities themselves (which ones, their school, how a DoT ticks) are written by hand from the
-  logs and the client's spell text, in `abilitiesSource`.
+  logs and the client's spell text, in `abilitiesSource`. A boss with no `log` (Gharalis, whose bleed
+  starts with each bite) keeps its events as the file has them, set by hand from the kills' events.
+  An ability the miner's boss abilities miss (Dusksong's own Shoot and Charged Shot: she isn't marked a
+  boss in the logs) is a hand-set event too. `raid_skip` lists abilities `raid_from_logs.py` leaves off the
+  non-tanks: an attack on the boss's target the logs count on a player they don't call a tank, or a hit no
+  healer can keep anyone through.
 - **The Classic bosses** (`classic/`): the Anniversary Hardcore realms' logs, which scored tanks until
   2026-12-13 (the user, 2026-11-02); `classic/sod/` has the same bosses from Season of Discovery's Normal
   raids, tuned far above a pre-raid tank, to compare. His weapon damage abilities are the logs'; the other
@@ -110,7 +116,7 @@ $W --site forever sample -o tools/encounters/logs/forever_hyjal_sample.json --zo
 # (forever_hyjal_sample_k.json is its kills, up to 6 raids a boss with a raid's duplicate uploads dropped;
 # what tank and raid mined for the files: forever_hyjal_tank.json and forever_hyjal_raid.json.)
 $W --site forever tank tools/encounters/logs/forever_hyjal_sample_k.json --difficulty 3 \
-    --encounter 3340 --encounter 3341 --encounter 3345 --encounter 3346 -o tools/encounters/logs/forever_hyjal_tank.json
+    -o tools/encounters/logs/forever_hyjal_tank.json
 $W --site sod sample -o tools/encounters/logs/sod_mc_sample.json --zone 2012 --reports 60 --class Priest
 # What the bosses did to their main tanks, Normal difficulty only.
 $W --site sod tank tools/encounters/logs/sod_mc_sample.json --difficulty 3 \

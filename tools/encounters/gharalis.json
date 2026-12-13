@@ -1,7 +1,7 @@
 {
  "name": "Gharalis the Abyssal",
- "source": "[logs: Forever] Melee 4,141 to 5,939 before armor under the bench's raid debuffs, a swing every 1.92 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-13 to 2026-12-13): the median of 99 normal hits' unmitigatedAmount (4,866), the 5th to 95th percentile of each hit over its own kill's median (98 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,362 weapon damage, spread 0.535, a 1.60 s swing. Length: his longest stretch on one tank a kill, median 25 s (10th to 90th percentile 12 to 29). Abilities from the logs: the logs' other abilities on the tank (16 of 377 landed a second) spread over these, their rates times 1.04; Vicious Bite 1263129 2.68 a minute of tanking, first at 10 s then every 20.2 s (1.2 hits a fight on average, the logs' rate 1.2), 11,689 to 12,341 unmitigated from 22 hits; Vicious Bite 1263129 ticks 24.26 a minute of tanking, 4 ticks 2 s apart an application (a new one restarts it), first at 4 s then every 8.0 s (10.0 ticks a fight on average, the logs' rate 10.5), 1,371 to 1,447 unmitigated from 199 hits; Boiling Scream 1263086 ticks 26.58 a minute of tanking, 4 ticks 2 s apart an application (a new one restarts it), first at 4 s then every 8.0 s (10.0 ticks a fight on average, the logs' rate 11.6), 250 to 318 unmitigated from 218 hits; tank swaps every 25 s, the median of each kill's longest stretch on one tank (10th to 90th percentile 12 to 29 s). Abilities: Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22) and a Physical bleed ticking every 2 s: the logs' main tanks bled 24.3 ticks a minute of tanking, so a bleed about 81% of the time, here one event of 4 ticks an application on its own timer. Boiling Scream 1263086: its Physical DoT on the tanks, every 2 s, 4 ticks an application (the logs' 26.6 ticks a minute of tanking: the tanks had it nearly all the time); its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\").",
- "abilitiesSource": "Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22) and a Physical bleed ticking every 2 s: the logs' main tanks bled 24.3 ticks a minute of tanking, so a bleed about 81% of the time, here one event of 4 ticks an application on its own timer. Boiling Scream 1263086: its Physical DoT on the tanks, every 2 s, 4 ticks an application (the logs' 26.6 ticks a minute of tanking: the tanks had it nearly all the time); its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\").",
+ "source": "[logs: Forever] Melee 4,141 to 5,939 before armor under the bench's raid debuffs, a swing every 1.92 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-13 to 2026-12-13): the median of 99 normal hits' unmitigatedAmount (4,866), the 5th to 95th percentile of each hit over its own kill's median (98 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,362 weapon damage, spread 0.535, a 1.60 s swing. Length: his longest stretch on one tank a kill, median 25 s (10th to 90th percentile 12 to 29). Tank swaps every 25 s, the median of each kill's longest stretch on one tank (10th to 90th percentile 12 to 29 s). Abilities (set by hand from the kills' events): Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22 on the main tanks) and a Physical bleed of 20 ticks a second apart (each landed bite in the six kills' main tanks' events ticked 20 times, 1,371 to 1,447 before armor, about 500 landed on a tank). Here the bleed has the bite's own timer, so it starts with each bite (it also follows a bite the tank avoided), and both come 15 s into the stretch: the logs' tanks took a bite about every 20 s and handed him over a few seconds later, so a stretch held 1.1 bites (2.68 a minute of tanking) and 10 of the bleed's ticks (24.3 a minute; the rest ticked after the swap), which a bite at 15 s of 25 gives. Boiling Scream 1263086: its Physical DoT, 28 ticks 2 s apart (its hits came every 33 s on the raid), was on the tanks nearly all the time (26.6 ticks a minute of tanking), so here it is on the tank from the start; its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Physical ticks go through armor under Forever (SpellFlagArmoredTicks): the bite's bleed kept 0.28 of its unmitigated amount on the tanks, Boiling Scream's ticks 0.30 on the tanks and 0.70 on the raid, as its hits did. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\").",
+ "abilitiesSource": "Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22 on the main tanks) and a Physical bleed of 20 ticks a second apart (each landed bite in the six kills' main tanks' events ticked 20 times, 1,371 to 1,447 before armor, about 500 landed on a tank). Here the bleed has the bite's own timer, so it starts with each bite (it also follows a bite the tank avoided), and both come 15 s into the stretch: the logs' tanks took a bite about every 20 s and handed him over a few seconds later, so a stretch held 1.1 bites (2.68 a minute of tanking) and 10 of the bleed's ticks (24.3 a minute; the rest ticked after the swap), which a bite at 15 s of 25 gives. Boiling Scream 1263086: its Physical DoT, 28 ticks 2 s apart (its hits came every 33 s on the raid), was on the tanks nearly all the time (26.6 ticks a minute of tanking), so here it is on the tank from the start; its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Physical ticks go through armor under Forever (SpellFlagArmoredTicks): the bite's bleed kept 0.28 of its unmitigated amount on the tanks, Boiling Scream's ticks 0.30 on the tanks and 0.70 on the raid, as its hits did. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\").",
  "reports": [
   "1WAw4a2t9nHYMzdy:38",
   "qXRF8NgM9ayc2dYW:50",
@@ -17,7 +17,7 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. Two or three tanks trade him (the logs' stints 12 to 38 s), so the fight is one tank's stretch on him (duration, the median of each kill's longest), with his timers at a random phase: held for the main tank's whole time on him (63 s), the bench's tanks died in 80 to 98% of fights on the healing their raids gave the tank. The heal bench's tank role has two tanks swapping at tankSwapSeconds, which only the raid and both roles' whole kill reaches. The bleed stacks in the game (two ticks a second apart in 10% of the logs' gaps); here it is one event at the logs' tick count, which also lands after a bite the tank avoided, and isn't tied to the bites' timer. Rotting Spit (a Shadow area hit and DoT, 13 a minute on the main tank) is spread over the kept abilities by from_logs.py.",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. Two or three tanks trade him (the logs' stints 12 to 38 s), so the fight is one tank's stretch on him (duration, the median of each kill's longest), from a full health bar. Holding him for the main tank's whole time on him (63 s, the length tankings gives) piled two or three bites and their bleeds on one tank with no swap: the bench's tanks died in 80 to 98% of fights, where the logs' main tanks died once in 6 kills (Vicious Bite killed 3 tanks in 6 kills, about 1 in 16 stretches). The heal bench's tank role has two tanks swapping at tankSwapSeconds, which only the raid and both roles' whole kill reaches. Rotting Spit (a Shadow area hit and DoT, 13 a minute on the main tank) is left out.",
  "encounter": {
   "duration": 25,
   "durationVariation": 8,
@@ -88,7 +88,7 @@
     "maxDamage": 12341,
     "who": "BossTarget",
     "melee": true,
-    "firstAt": 10.1,
+    "firstAt": 15.0,
     "everySeconds": 20.2,
     "spreadSeconds": 4.0
    },
@@ -98,11 +98,11 @@
     "minDamage": 1371,
     "maxDamage": 1447,
     "who": "BossTarget",
-    "ticks": 4,
-    "tickSeconds": 2,
-    "firstAt": 4.0,
-    "everySeconds": 8.0,
-    "spreadSeconds": 1.6
+    "ticks": 20,
+    "tickSeconds": 1,
+    "firstAt": 15.0,
+    "everySeconds": 20.2,
+    "spreadSeconds": 4.0
    },
    {
     "spellId": 1263086,
@@ -110,11 +110,9 @@
     "minDamage": 250,
     "maxDamage": 318,
     "who": "Tanks",
-    "ticks": 4,
+    "ticks": 28,
     "tickSeconds": 2,
-    "firstAt": 4.0,
-    "everySeconds": 8.0,
-    "spreadSeconds": 1.6
+    "firstAt": 0.5
    },
    {
     "spellId": 1263086,

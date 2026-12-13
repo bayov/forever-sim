@@ -542,8 +542,12 @@ def ability_timers(fs, ab):
     """When a boss ability is used: its first use after the pull and the gaps between uses, in s.
 
     A use is a cast on anyone. Hits closer than a second are one use (a breath or a cleave hits
-    several players at once)."""
-    firsts, gaps = [], []
+    several players at once).
+
+    Also its first use counted from when the main tank first had the boss, as the tank bench's
+    fight starts there: a boss that comes in late (Sylvestris Dusksong's Stormwraith, about a
+    minute into her fight) uses its abilities well before the pull's clock says."""
+    firsts, tanked, gaps = [], [], []
     for f in fs:
         ts = sorted(e['timestamp'] for e in f['boss'] if e.get('abilityGameID') == ab)
         uses = []
@@ -552,8 +556,12 @@ def ability_timers(fs, ab):
                 uses.append(t)
         if uses:
             firsts.append((uses[0] - f['start']) / 1000)
+        tank_start = f['windows'][0][0] if f.get('windows') else f['start']
+        after = [t for t in uses if t >= tank_start]
+        if after:
+            tanked.append((after[0] - tank_start) / 1000)
         gaps += [(y - x) / 1000 for x, y in zip(uses, uses[1:])]
-    return firsts, gaps
+    return firsts, tanked, gaps
 
 
 def cmd_tank(a):
@@ -658,7 +666,7 @@ def cmd_tank(a):
             oc = collections.Counter(HIT_NAMES.get(e['hitType'], e['hitType']) for e in evs)
             landed = [e['amount'] + e.get('absorbed', 0) for e in evs if e['hitType'] in LANDED]
             raw = [e['unmitigatedAmount'] for e in evs if e['hitType'] == HIT and e.get('unmitigatedAmount')]
-            firsts, ugaps = ability_timers(fs, ab)
+            firsts, tanked, ugaps = ability_timers(fs, ab)
             school = next((f['schools'].get(ab) for f in fs if f['schools'].get(ab)), None)
             print(f'  {ab:>8} {fs[0]["names"].get(ab, "?")[:20] + (" tick" if tick else ""):<26} {60 * len(evs) / max(secs, 1):5.2f}/min  '
                   + ' '.join(f'{k} {v}' for k, v in oc.most_common())
@@ -672,6 +680,7 @@ def cmd_tank(a):
                                   'landed_p05': pctl(landed, 5), 'landed_p95': pctl(landed, 95),
                                   'unmitigated_p05': pctl(raw, 5), 'unmitigated_median': median(raw),
                                   'unmitigated_p95': pctl(raw, 95), 'first_median': median(firsts),
+                                  'first_tanked_median': median(tanked),
                                   'gap_median': median(ugaps), 'gap_p10': pctl(ugaps, 10), 'gap_p90': pctl(ugaps, 90)}
         # What the main tank took and was healed for, while tanking.
         dmg = sum(e['amount'] + e.get('absorbed', 0) for f in fs for e in f['taken'])

@@ -49,12 +49,18 @@ DIFFICULTY = {3: 'Normal', 4: 'Heroic', 5: 'Mythic'}
 BOSSES = {
     # WoW Forever's Hyjal Summit (zone 3002, 20 players): the benches' bosses since 2026-12-13.
     # Gharalis is traded between two or three tanks: the bench's one tank holds him for one stretch, since holding him
-    # for the main tank's whole time (63 s) on the healing its raid gave it kills 80 to 98% of the time.
-    'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True,
-                 # Vicious Bite's hit, its bleed, and Boiling Scream's DoT on the tanks.
-                 'log': [1263129, 1263086]},
+    # for the main tank's whole time (63 s) piles bites and bleeds on one tank that the game spreads over two or three.
+    # His abilities on the tank are set by hand (no 'log'): the bleed starts with each bite, 15 s into the stretch,
+    # which the logs' rates alone don't give (gharalis.json abilitiesSource).
+    'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True},
     'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True, 'log': [1269404]},
-    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962]},
+    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962],
+                 # raid_from_logs.py leaves these off the non-tanks. Her Shoot and Charged Shot are on the tank by hand.
+                 'raid_skip': {
+                     1272771: 'it hits her target (in the logs 47 of 81 on a tank and most of the rest on paladins and '
+                              'druids, her first target before the Stormwraith comes), so it is a BossTarget event of the tank side',
+                     1272973: 'Ruination, 9,471 to 11,027 Shadow, more than a non-tank\'s health: it killed 11 of its 12 '
+                              'targets, in 2 of the 6 kills, which no healer can prevent, so it only made every healer\'s carry the same'}},
     'anara': {'ids': {'forever': 3341}, 'length': 'tanking', 'weapon': {},
               'log': [1270650, 1270651, 1271100, 1271047, 1293991]},
     # The Classic bosses the benches used until 2026-12-13 (tools/encounters/classic).
@@ -188,7 +194,7 @@ def log_events(m, cfg, events, dur, var):
         hits = sum(row['outcomes'].values())
         for ev in evs:
             count = row['per_minute'] * fill * dur / 60 / len(evs)
-            first = None if cfg['length'] == 'stint' else min(row['first_median'], dur / 2)
+            first = None if cfg['length'] == 'stint' else min(row.get('first_tanked_median', row['first_median']), dur / 2)
             first, every = timer_for(count, first, dur, var, ev.get('ticks') or 0, ev.get('tickSeconds') or 0)
             got = expected_hits(first, every, dur, var, ev.get('ticks') or 0, ev.get('tickSeconds') or 0)
             ev['firstAt'] = round(first, 1)
@@ -348,8 +354,16 @@ def main():
                  f'{fmt(base)} weapon damage, spread {spread:.3f}, a {swing:.2f} s swing. '
                  f'Length: {what}, median {dur:.0f} s (10th to 90th percentile {pctl(xs, 10):.0f} to {pctl(xs, 90):.0f}).')
         if ab_text:
-            melee += (' Abilities from the logs: ' if cfg.get('log') else ' Weapon damage abilities: ') + '; '.join(ab_text) + '.'
-        d['source'] = melee + ' Abilities: ' + d['abilitiesSource']
+            if cfg.get('log'):
+                melee += ' Abilities from the logs: ' + '; '.join(ab_text) + '.'
+            elif cfg.get('weapon'):
+                melee += ' Weapon damage abilities: ' + '; '.join(ab_text) + '.'
+            else:
+                text = '; '.join(ab_text)
+                melee += ' ' + text[0].upper() + text[1:] + '.'
+        # A boss whose abilities aren't fit to the logs (no 'log') has them set by hand in the file.
+        hand = is_forever(boss) and not cfg.get('log')
+        d['source'] = melee + (' Abilities (set by hand from the kills\' events): ' if hand else ' Abilities: ') + d['abilitiesSource']
         d['reports'] = m['reports']
         d['warcraftLogs'] = {'site': site['subdomain'], 'encounter': enc_id, 'zone': d['warcraftLogs']['zone'],
                              'difficulty': diff, 'mined': mined_path}

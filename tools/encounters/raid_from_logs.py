@@ -123,7 +123,16 @@ def main():
         rows = [r for r in m['abilities'] if r['share'] >= MIN_SHARE and r['fights'] >= MIN_FIGHTS * m['fights']
                 and r['source'] not in ('friendly', '?') and r['casts_per_second'] > 0]
         events, texts = [], []
+        # The abilities the boss's config leaves off the non-tanks (cfg['raid_skip']: an attack on the boss's target that
+        # the logs count on a player they don't call a tank, a hit no healer can keep anyone through): their damage is
+        # dropped, not spread over the rest.
+        skip = cfg.get('raid_skip', {})
+        for r in rows:
+            if r['ability'] in skip:
+                texts.append(f'{r["name"]} {r["ability"]}{" ticks" if r["tick"] else ""} ({100 * r["share"]:.0f}% of the '
+                             f'non-tanks\' damage) is left out: {skip[r["ability"]]}.')
         covered = sum(r['share'] for r in rows)
+        rows = [r for r in rows if r['ability'] not in skip]
         sim_dtps = 0
         for r in rows:
             ev, text, landed = event_of(r, m['fights'], 1 / covered, m['seconds_median'])
