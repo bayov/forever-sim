@@ -3640,6 +3640,8 @@ export function startReport(dash, events) {
   // A preset's own score: its weight's, or its role's.
   const ownScore = (b) => [mval(b, 'score', curRole().ownPick(b)), mse(b, 'score', curRole().ownPick(b))];
   // A tank's gap to the best preset of its setup (0 for the best), on a boss row or over the four (the build row).
+  // Data built before the gaps (no gap field) shows the score as it was.
+  const hasGaps = (rows) => curRole().gaps && (rows || []).some((r) => r && 'gap' in r);
   const gapText = (v) => (v == null ? '—' : v === 0 ? '0' : `${v > 0 ? '+' : '−'}${fmtV(Math.abs(v))}`);
   const evenText = (r, bestLabel) => (r && r.even ? `About even with ${bestLabel}: ${fmtV(Math.abs(r.gap))} raid DPS behind, within the sim's luck (±${fmtV(2 * r.gapSe)}).` : null);
   // The mark for a tank that dies too often at the healing real raids gave their tank: the score has no death limit.
@@ -3738,7 +3740,7 @@ export function startReport(dash, events) {
     let builds = roleBuilds();
     // one row a spec: the setup or role picked at the top (the Specs page shows the others)
     builds = builds.filter((b) => R.ownPick(b) === o.pick);
-    const gaps = R.gaps && o.metric === 'score';
+    const gaps = o.metric === 'score' && hasGaps(roleBuilds());
     const bossName = (boss) => roleEncs().find((e) => e.boss === boss)?.name;
     const rows = builds.map((b) => {
       const r = o.boss === 'mean' ? b : roleBossRow(b.id, o.boss);
@@ -3804,7 +3806,7 @@ export function startReport(dash, events) {
     const [sv, sse] = ownScore(b), peers = builds.filter((x) => R.ownPick(x) === R.ownPick(b));
     const se = (v) => (v != null ? `± ${fmtV(v)}` : null);
     $('#rs-tiles').replaceChildren(...(st.mode === 'tank' ? [
-      tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `raid DPS behind the best at ${roleName(b)}`,
+      !hasGaps([b]) ? tile('Score', fmtV(sv), el('span', {}, `at ${roleName(b)}`, sse != null ? ` · ± ${fmtV(sse)}` : ''), D.builds, R.scoreKey(b.preset), W) : tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `raid DPS behind the best at ${roleName(b)}`,
         b.gapSe ? ` · ± ${fmtV(b.gapSe)}` : '', b.even ? ' · about even' : '', b.diesAtRaidHealing ? ` · dies in ${fmtV(b.deathMax, '%')} of fights at real raid healing` : ''), D.builds, 'gap', W),
       tile('Rank', b.rank != null ? String(b.rank) : '—', `of ${peers.length} tanks at ${roleName(b)}`, D.builds, 'rank', W),
       tile('Safe DPS', fmtV(b.safeDps), 'DPS behind this tank without pulling aggro', D.builds, 'safeDps', W),
@@ -3858,9 +3860,9 @@ export function startReport(dash, events) {
     const cols = ROLE_COLS[st.mode];
     $('#rs-boss-note').textContent = st.mode === 'tank' ? `Gap to the best tank at ${roleName(b)} on each boss, in raid DPS (≈: within the sim's luck of it). Healing needed is in healing per second; "none" means no amount of healing keeps the tank alive. Hover a boss or a heading for more.` : `As ${roleName(b).toLowerCase()}. The score turns the boss's damage up; everything else is at its normal damage. Hover a boss or a heading for more.`;
     if (!specWait(table.querySelector('tbody'), [D.bosses, D.encounters].filter(Boolean), b)) return;
-    table.querySelector('thead tr').replaceChildren(el('th', { class: 'first', text: 'Boss' }), ...cols.map(([k, l]) => el('th', { class: 'n', text: l, title: COL_HELP[k] || curRole().help[k] || '' })));
+    table.querySelector('thead tr').replaceChildren(el('th', { class: 'first', text: 'Boss' }), ...cols.map(([k, l]) => el('th', { class: 'n', text: k === 'score' && curRole().gaps && !hasGaps([b]) ? 'Score' : l, title: COL_HELP[k] || curRole().help[k] || '' })));
     const cell = (r, [k, , unit]) => {
-      if (k === 'score' && curRole().gaps) {
+      if (k === 'score' && hasGaps([b])) {
         const g = r?.gap;
         return el('td', { class: 'n', title: r?.even ? 'About even with the best: within the sim\'s luck.' : '' }, g == null ? (r && r.healingNeeded == null ? 'none' : '—') : g === 0 ? 'best' : gapText(g),
           g ? el('small', { class: 'fv-se', text: ` ±${fmtV(r.gapSe)}${r.even ? ' ≈' : ''}` }) : null);
