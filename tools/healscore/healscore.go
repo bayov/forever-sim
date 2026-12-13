@@ -386,15 +386,34 @@ func Failed(role string, deaths int32) bool {
 }
 
 // Carry is the damage carried and the bracket it was found in: the two closest scales the search
-// simmed, on either side of the line, and their failures.
+// simmed, on either side of the line, and their failures. When the search never crossed the line,
+// K is the end it stopped at and a flag says which: Saturated, the failure stayed under 1 up to the
+// top scale (the healer carries at least K); Floored, it was 1 or more down to the bottom scale (the
+// healer carries at most K). K never leaves [Lo, Hi].
 type Carry struct {
 	K              float64
 	Lo, Hi         float64
 	FailLo, FailHi float64
+	Saturated      bool
+	Floored        bool
 }
 
 // Slope is the failure's change per unit of scale between the bracket's two scales.
 func (c Carry) Slope() float64 { return (c.FailHi - c.FailLo) / (c.Hi - c.Lo) }
+
+// Capped is whether the search never crossed the line, so K is a bound and not the carry.
+func (c Carry) Capped() bool { return c.Saturated || c.Floored }
+
+// Warning says why K is only a bound, or is empty when the carry was bracketed.
+func (c Carry) Warning() string {
+	switch {
+	case c.Saturated:
+		return fmt.Sprintf("carry saturated: failure %.3f < 1 still at the top scale %g, so the carry is at least %g", c.FailHi, c.Hi, c.K)
+	case c.Floored:
+		return fmt.Sprintf("carry floored: failure %.3f >= 1 already at the bottom scale %g, so the carry is at most %g", c.FailLo, c.Lo, c.K)
+	}
+	return ""
+}
 
 // Carry is the damage scale at which the deaths reach their line: bracketed by doubling or halving,
 // narrowed by bisection, then interpolated between the two closest scales.
@@ -405,7 +424,10 @@ func (b *Bench) Carry() (Carry, error) {
 	})
 }
 
-// CarrySearch is Carry's search on a failure function of the scale. It stops at the first error.
+// CarrySearch is Carry's search on a failure function of the scale, between 1/64 and 64. It stops at
+// the first error. The bracket moves both ends as it doubles or halves, so its two scales are always
+// the last pair simmed; one that never crosses the line skips the bisection and comes back Saturated
+// or Floored (Interpolate).
 func CarrySearch(failure func(float64) (float64, error)) (Carry, error) {
 	var err error
 	f := func(k float64) float64 {
@@ -419,8 +441,8 @@ func CarrySearch(failure func(float64) (float64, error)) (Carry, error) {
 	lo, hi := 1.0, 1.0
 	flo, fhi := f(1), 0.0
 	if flo >= 1 {
-		hi, fhi = lo, flo
 		for flo >= 1 && lo > 1.0/64 {
+			hi, fhi = lo, flo
 			lo /= 2
 			flo = f(lo)
 		}
@@ -433,7 +455,7 @@ func CarrySearch(failure func(float64) (float64, error)) (Carry, error) {
 			fhi = f(hi)
 		}
 	}
-	for i := 0; i < 5; i++ {
+	for i := 0; i < 5 && flo < 1 && fhi >= 1; i++ {
 		mid := (lo + hi) / 2
 		if fm := f(mid); fm < 1 {
 			lo, flo = mid, fm
@@ -448,10 +470,16 @@ func CarrySearch(failure func(float64) (float64, error)) (Carry, error) {
 }
 
 // Interpolate is the scale where the failure reaches 1 on the line through two scales on either
-// side of it, or lo when the failure doesn't rise between them.
+// side of it, or lo when the failure doesn't rise between them. It never extrapolates: when the
+// failure is under 1 at both it is hi, Saturated, and when it is 1 or more at both it is lo, Floored.
 func Interpolate(lo, hi, flo, fhi float64) Carry {
 	c := Carry{K: lo, Lo: lo, Hi: hi, FailLo: flo, FailHi: fhi}
-	if fhi > flo && !math.IsInf(fhi, 0) {
+	switch {
+	case flo >= 1:
+		c.Floored = true
+	case fhi < 1:
+		c.K, c.Saturated = hi, true
+	case fhi > flo && !math.IsInf(fhi, 0):
 		c.K = lo + (hi-lo)*(1-flo)/(fhi-flo)
 	}
 	return c

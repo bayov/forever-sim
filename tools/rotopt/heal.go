@@ -196,6 +196,9 @@ func healReference(setupReq *proto.RaidSimRequest) {
 	for i, slot := range healSlots {
 		fmt.Printf("heal slot %d, %s %s: reference carry %.3f, failure slope %.2f (failures %.2f at %.3f, %.2f at %.3f)\n",
 			i, slot.role, slot.boss, slot.ref.K, slot.slope, slot.ref.FailLo, slot.ref.Lo, slot.ref.FailHi, slot.ref.Hi)
+		if w := slot.ref.Warning(); w != "" {
+			fmt.Fprintf(os.Stderr, "warning: heal slot %d, %s %s: %s\n", i, slot.role, slot.boss, w)
+		}
 	}
 }
 
@@ -284,6 +287,9 @@ func simulateHeal(req *proto.RaidSimRequest, slot *healSlot) (result, error) {
 			return result{}, err
 		}
 		carry = c.K
+		if w := c.Warning(); w != "" {
+			fmt.Fprintf(os.Stderr, "warning: heal slot %s %s: %s\n", slot.role, slot.boss, w)
+		}
 		slope := c.Slope()
 		if !(slope > 0) || math.IsInf(slope, 0) {
 			slope = slot.slope
