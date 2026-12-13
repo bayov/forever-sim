@@ -10106,7 +10106,6 @@
     {
      "title": "Tier 1 four-piece bonuses add 24 attack power or 14 spell damage and healing",
      "kind": "game",
-     "moves": false,
      "classes": [
       "Druid",
       "Hunter",
@@ -10121,7 +10120,7 @@
      "commits": [
       "8fd4218afefaff1824fc3c87f2a89504fd149c63"
      ],
-     "note": "Eleven Tier 1 sets gained the bonus on top of their other four-piece effect. No preset wears Tier 1 yet."
+     "note": "Eleven Tier 1 sets gained the bonus on top of their other four-piece effect."
     },
     {
      "title": "Shadow priest Tier 1 five-piece cuts Shadow Word: Death's cooldown by 3 sec instead of Devouring Plague's",
@@ -10148,8 +10147,375 @@
      "title": "Tier 1 and other Phase 1 items get their stats, including a new Wildstalker's Spaulders",
      "kind": "game",
      "moves": false,
-     "commits": [],
-     "note": "The item database picks these up on its next refresh. No preset wears them."
+     "commits": [
+      "80f6fedb1621712a55d6aeee3ed3640ca8be8aff",
+      "3bdd628819a1039b5f0afa374f71067e48ec5a93",
+      "86e3c6a733ab001b384d16d2d51d077bf55082a7",
+      "2f80389690eec466d26ad37310e68db85f863326",
+      "4500a11ac0502d93317b840c1f7996b6e7e576ea",
+      "c48cccc27fde6e8c443b787cabbaf2a9adb9bb52",
+      "96161cfc657ec872a688847c2766512abfe872d6"
+     ],
+     "note": "264 new items and 102 with changed stats: Tier 1, the loot of Hyjal Summit, the Barrow Deeps and Onyxia's Lair, Direclaw Greaves, and the Wild Leather Armor Kit (+4 Defense and +10 Stamina)."
+    },
+    {
+     "title": "Tanking and Healing score four Hyjal Summit bosses: Gharalis the Abyssal, Kathris the Haunted, Sylvestris Dusksong and Anara Chillwind",
+     "kind": "method",
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs, Hyjal Summit on WoW Forever",
+      "url": "https://forever.warcraftlogs.com/zone/rankings/3002"
+     },
+     "commits": [
+      "1e4423a07b083f7ed168d3dd79aecf2487edca9a"
+     ],
+     "note": "They replace the Classic bosses the two benches scored against. Each boss's melee, tank swaps and raid damage come from WoW Forever's own Warcraft Logs of Hyjal Summit, and every boss is scored for both tanks and healers."
+    },
+    {
+     "title": "Level 63 bosses dodge 4.6% of a full-skill player's attacks, not 6.5%",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Druid",
+      "Shaman",
+      "Paladin",
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs, WoW Forever",
+      "url": "https://forever.warcraftlogs.com/"
+     },
+     "commits": [
+      "6a3431b888d2986f37ba99a0d1d128414269bff9"
+     ],
+     "note": "Counted on WoW Forever's Warcraft Logs: 47 Warriors, Rogues, Feral Druids and Enhancement Shamans with no expertise saw 4.6% of 17,798 attacks dodged. Weapon skill below the cap and expertise still lower it as before. Melee DPS, hunter pets included, rises about 1 to 2%."
+    },
+    {
+     "title": "Boss bleeds and other physical damage over time on tanks and the raid go through armor",
+     "kind": "sim",
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs, Hyjal Summit on WoW Forever",
+      "url": "https://forever.warcraftlogs.com/zone/rankings/3002"
+     },
+     "commits": [
+      "8d92c06ed76526cc5f3493c548cd4873b8c5d146"
+     ],
+     "note": "In the Hyjal Summit logs, tanks took about 30% of the full damage of Vicious Bite's, Rupture's and Boiling Scream's ticks, the same share armor leaves of the bosses' hits. Players' own bleeds still ignore the boss's armor."
+    },
+    {
+     "title": "Explosives and Oil of Immolation roll your spell hit against bosses",
+     "kind": "consumes",
+     "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior",
+      "Rogue",
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs, WoW Forever",
+      "url": "https://forever.warcraftlogs.com/"
+     },
+     "commits": [
+      "4dae18e7747c6ec9b0ac3b9c44f498b293dc5923",
+      "0b1f783fd85d9a8ac3c58d7e5c0bf9ae523a6e9e"
+     ],
+     "note": "On WoW Forever's raid bosses, Goblin Sapper Charge missed 7.0% of 1,410 hits and Dense Dynamite 6.7% of 1,376, as spells do. Builds short of the spell hit cap lose a little; casters and the Enhancement set, at the cap, don't move."
+    },
+    {
+     "title": "New consumables: Oil of Immolation and SAF-T Clever Dynamite",
+     "kind": "consumes",
+     "commits": [
+      "b3893296bfd6108fc8366b5038ef080794713bbc"
+     ],
+     "source": {
+      "label": "SAF-T Clever Dynamite's damage (client 71346)",
+      "url": "https://wago.tools/db2/SpellEffect?build=1.60.1.71346&filter%5BSpellID%5D=exact%3A1269282"
+     },
+     "note": "Oil of Immolation's Fire Shield deals 50 Fire every 3 sec to enemies within 5 yards and is kept up the whole fight. SAF-T Clever Dynamite deals 340 to 460 Fire on the shared explosive cooldown and needs no Engineering."
+    },
+    {
+     "title": "Elixir of Minor Force adds 1 physical damage, but not on top of Bogling Root",
+     "kind": "consumes",
+     "classes": [
+      "Warrior",
+      "Rogue",
+      "Druid",
+      "Shaman",
+      "Paladin",
+      "Hunter"
+     ],
+     "commits": [
+      "ea7d7cb2ddf3816d5da466989c32951d16493efb"
+     ],
+     "note": "Checked in game: the two are the same effect and don't stack. The sim used to leave the elixir out."
+    },
+    {
+     "title": "Phase 1 items get their Forever effects, and Deathbringer and Eskhandar's Right Claw are fixed",
+     "kind": "gear",
+     "commits": [
+      "219a38e74537e382fcbfd06588de683fadf9647f",
+      "56665c9b9bddd765a05c27f08a214c43a918e59a",
+      "70b762222409b5c8fc8e1efc4b18e5ae1f018123",
+      "ad04943c4404f6f05c5ddf5ebdbd0789dba80cb8",
+      "8dabc35ba17edc79d45b94f8995751e79a14bc4f"
+     ],
+     "note": "Raid items' attack power and spell damage against a creature type, Wyr'raendor's and Abysswalker Greathammer's procs, the new totems, Prism of Duality and items that work in water, in haunted areas or against elves are in. Crafted Tier 1 pieces count toward their raid set, and the Restoration Shaman and Battleplate of Glory sets give their bonuses. Deathbringer's proc deals 105 to 175, and Eskhandar's Right Claw's attack speed is 10% for 6 sec."
+    },
+    {
+     "title": "Phase 1 weapon proc rates measured on WoW Forever's Warcraft Logs",
+     "kind": "gear",
+     "source": {
+      "label": "Warcraft Logs, WoW Forever",
+      "url": "https://forever.warcraftlogs.com/"
+     },
+     "commits": [
+      "2f7462063093e00e3a015590da12cbb255624dbe"
+     ],
+     "note": "Abysswalker Greathammer procs 2.4 times a minute, Wyr'raendor 2.9, Treant's Bane 2.6, Soulrip Staff 0.6 and Malown's Slam's Strength buff 0.5, from about 186 reports of Onyxia's Lair, Hyjal Summit and the Barrow Deeps. Items nobody wore yet stay at 1 a minute."
+    },
+    {
+     "title": "Items seen in game: 379 hidden items get their real stats, Legguards of Bitter Cold their critical strike and Dream's Divide its 90 spell power",
+     "kind": "gear",
+     "moves": false,
+     "commits": [
+      "874cf6ff42464f67fc809d7a4cac8e5d95eae92a",
+      "9253c47401b41e6489fb958547dd890f0230cf48",
+      "a30773c910441b40fad0466eabfa38a13ecbaa59",
+      "68b1ca43d4578eef0191984836e40c0d09e47416"
+     ],
+     "note": "Tooltips seen in game fill in items whose stats the game files hide, the World Tree boughs among them."
+    },
+    {
+     "title": "Darkmoon Card: Blue Dragon, Twisting Nether, Maelstrom and Heroism, and the Orb and Amulet of the Darkmoon, are open from Phase 0",
+     "kind": "gear",
+     "commits": [
+      "e3a27715f52c87ba942449995bafe7dd983395e5"
+     ],
+     "note": "Their decks are open from the start, so every list may pick them."
+    },
+    {
+     "title": "Every warrior, paladin, hunter, rogue, shaman, mage and warlock list is picked again for the end of Phase 1",
+     "kind": "gear",
+     "classes": [
+      "Warrior",
+      "Paladin",
+      "Hunter",
+      "Rogue",
+      "Shaman",
+      "Mage",
+      "Warlock"
+     ],
+     "commits": [
+      "c37381a4080321075788a1ac2fd25b81c0b73b74",
+      "263c789085427c696e3aa798e512d0358fbed193",
+      "3d25bc30ecc6a67d6f4fed8c50126618e2bd2280",
+      "50d752c6a8471ee76f0744c5f29aa0522a284d38",
+      "5246b2458f2ffa07b446c59b8c117865046a848b",
+      "23ad3d88af46fe88c1a4595f598297c7309ab23d",
+      "6af795a6c7fc244224514af3bab0aed4e6afb9c6",
+      "077d034158a6e1892310f80c2a57e796af363cb0",
+      "f2ba8f41f3895da37a4db1c32aeedd28c1e82ada",
+      "49ee102a9fd4471a275c862710ed8e5bea2920bd",
+      "28b2ac5435e904baf4a7721dba2c4105b820658a",
+      "8164c753085b416b6e54094c71aabbf9ebd5d3f7",
+      "f4276aa29bfbc932aa8eb0aa058f622799160946",
+      "3ac9e42015af2be5f3fc48dbbc62acf761f71b29",
+      "dbaed105c855a3828d795811cc6e17d40f2d1777",
+      "03934c3df3b48998fe1e1d75ec0f921091632f55",
+      "ce593b14b8ae37aa09ffefd3611f795193195f1d",
+      "1113ab4cc844c8a637a394563977e3738c222301",
+      "9e2c03805495e9a644125afa4aa9028fef7dddcb",
+      "05828ed8e50995af24cb7f9e914f533f52a44c7d",
+      "7750be0e2c9ebeca341cd9984897bb537b9134c2",
+      "730460b3ec3c45d5f93b4f0db34758c45204b8aa"
+     ],
+     "note": "The premise is full clears of Hyjal Summit, the Barrow Deeps and Onyxia's Lair, every recipe and reputation, and at most two Artisan's Tier pieces. The Tier 1 chest, gloves and legs are in, though where they drop isn't confirmed yet. Picks whose source is unconfirmed are named under each preset's gear. Druids and priests keep their Phase 0 lists for now."
+    },
+    {
+     "title": "Warrior Phase 1 lists: Arms on the Battleplate of Glory four-piece, Fury and Protection on the new raid gear",
+     "kind": "gear",
+     "classes": [
+      "Warrior"
+     ],
+     "commits": [
+      "dc44b588301b5c3cd84dcd12081e25d2fe00cf69",
+      "618f718a74938e0025c4fd640b6c10293307fb4e",
+      "e60a8232f5e321c647001004b2440957e2e9e63a",
+      "9acf9961a8bf671e9a005b4db086405e701521bb",
+      "ea8774e8c9156daa771e2e14add04a4ee7b56ea4",
+      "f89fa1b248fc92f6570b60180f8c905a7255d1a5",
+      "3aba8e3aaaecf2bc7e9030025a6e9c606bf4048c",
+      "c30fe40f5d851d4838cafcdc0f25d24a6c2149ec",
+      "6e2f83ae34aee5f46f5a7b60eea7dc591ae26436",
+      "ab691e0b7f6880cf81f77b09392a4ad88b466b6c",
+      "4872511f6b0383279eedaa990d2943d24a3d832b",
+      "33ef7f92b826bc95338b0eb45fa7aaa4c3407d8a",
+      "eef705df1786328f3fb6ecde2e53929ba851b86b",
+      "7e6751f0623d9921f4a8b7b1184a9dfbaa5ee1d1"
+     ]
+    },
+    {
+     "title": "Paladin Phase 1 lists: Holy on five pieces of Justice Armor, Protection and Retribution on the new raid gear",
+     "kind": "gear",
+     "classes": [
+      "Paladin"
+     ],
+     "commits": [
+      "911f9868905af47e7e9faa2a04b34032f7d0d381",
+      "8395e78e1b3bca12b14e7e2b071fec0b2565072a",
+      "a0a8a61fdf3db33b76cdd3d40ec6804aa740530b",
+      "a76aa593ee36c40949e420b06912a82494ed21ab",
+      "8c19bdd7c96285a10ce35b8f1c5bdfeddfc444b8",
+      "bd11e2a1525d1d42ae072d30a24411ad3c855496",
+      "bd2806a972224bf010efa568ee09f18116637cef",
+      "9ea6550467ab5fd5d174a3c5a461d836ec52ca1c",
+      "c888566a36c2d3d7c6e92246c029a56b571f6f84",
+      "fc3ef0610ff30fdd1e70a00f57e3828cc9785643",
+      "cfc3de02f1f13b2f8a18814d45ae8e006665292d",
+      "ebf53cdcd35db548a6e71958f781ebcfa957f6b5",
+      "cd90721bbafc75e0d5f034d87eee815e1e221358",
+      "9829b3df4b32af788be3f5ed0473de081ce78ffd",
+      "02813f43e5fe49cb75f4d1a6540e9e03c4b349d8",
+      "6178222b6ff07963865fae045250045c7016c447",
+      "92bac1e26f117c46234a16459ef3ad1fce1612fd",
+      "f2bd668e20c1953b13725bffd8508afb0ba3866d",
+      "b6c3b92f1f4d3809a6ad3782d8a0888ee48704c2",
+      "df17fcb6221228362a3fe10986fc2514b8e7697d",
+      "35952912dcacc0367f0c79dfd0a29bb2e605579b"
+     ]
+    },
+    {
+     "title": "Hunter Phase 1 lists for every spec; Lone Wolf takes Heart of Wyrmthalak over Chained Essence of Eranikus",
+     "kind": "gear",
+     "classes": [
+      "Hunter"
+     ],
+     "commits": [
+      "9cc142340279e4f02af4cb40c15256bddc39284a",
+      "f94651d64e33f0f59466a0ba277674b344fa1b27",
+      "00a1bd6b9955070103f2d41d1c1df5bd911990fb",
+      "0c56293b560a957b14a44ca5d2f821b47e68e639",
+      "d29f48918804bd67410b514401ec34fe59969365",
+      "8485af1bf4de601c67586fc927f9bd4c60bf7baf",
+      "ed356a9fefb065f0b676e257e7c9a84bd1fe26b7",
+      "218b22a240ad8c507bc7282b3228f9245f33c303",
+      "4e27c566a7d23f0898cbf187140daaa29b6092c2"
+     ]
+    },
+    {
+     "title": "Rogue Phase 1 lists for swords, daggers, Assassination and Subtlety on the new raid gear",
+     "kind": "gear",
+     "classes": [
+      "Rogue"
+     ],
+     "commits": [
+      "ca9132f383597452a83963bbfc44703fe993eb43",
+      "fec8562b7a7429ec5aba988bd456de97a01c423d",
+      "04146d35a7d0f71ecf535cd1c214e674295a7554",
+      "9a5a5e90fa092081038edbe640edf047d520eb30",
+      "80ae85ffd1079f67857bf359fc20269503bc3abb",
+      "04d5ac330bba6ba7cb8ad7f6d9571cbec5bbfd72"
+     ]
+    },
+    {
+     "title": "Rogue rotations retuned for Phase 1 gear: Combat Swords holds Adrenaline Rush for 6 sec of Slice and Dice, Shank at 65 energy for Combat Daggers and 85 for Mutilate",
+     "kind": "rotation",
+     "classes": [
+      "Rogue"
+     ],
+     "commits": [
+      "420935b10bf29c2012fd4012016efd10c3d6abf9"
+     ]
+    },
+    {
+     "title": "Shaman Phase 1 lists: Enhancement, Elemental, Warden and Restoration on the new raid gear, Restoration with Fang of the Forlorn",
+     "kind": "gear",
+     "classes": [
+      "Shaman"
+     ],
+     "commits": [
+      "06122cbed698b3b6578780696f35f960e9d3558c",
+      "b6c9586ddad645702b84ae88a41bf3e4703f4108",
+      "892e93e289ce14ae7e084d3af2758f7198d65bb5",
+      "3152073b2e66120d7e25eff4ae0d635049be9a75",
+      "8f9304f778caa7298ada1aeac3c210bf0a489c13",
+      "8d77acebf86130b1da89c7299cde9ab0192918c1",
+      "fb457d5db53731cfb3e7cab94750773ff388c857",
+      "16d3ff569b653dab5f299b589776a9439e2cdf2f",
+      "10ec21bc2a261be2c16748cfe534ccd9dfa22d51",
+      "dd569519f6b11f4a0396125d9163990b1b255460",
+      "9089c5ec2aacb52cbc95223bf3cc7ec9e581997d",
+      "661915080b95f33a43282ae02bdfd94e0e907909",
+      "b3c0ad365a15faf5caad3815e2df7e21095b929a",
+      "34b4b2bdc9cac2356eeaf15539d6df307900374c",
+      "1bac84dfb2038c17c49876dadb0f023ccf239c0e",
+      "b09c60bdbf921ae58ebdae48b4ba9c6ea80d341f",
+      "31b429a4cfde1e812619adc64e869ed5395c92c0",
+      "7c68c6d162b83efc1a481666f76974a87fe6d97a",
+      "7309d04f6b8294e9cb50ebe9a235a7645fc6a09a"
+     ]
+    },
+    {
+     "title": "Mage Phase 1 lists: the Manaflare Tier 1 set, King's Covenant in every spec and Dream's Divide for Frost",
+     "kind": "gear",
+     "classes": [
+      "Mage"
+     ],
+     "commits": [
+      "8a80d6cae66c662520d4efb9fbae1cf4095ebb1b",
+      "13f5544c915076dd0cdc02b120ca5e3efdb836c1",
+      "4e4fdb8a9358b89b2a9468ae4d2f788bed007799",
+      "c55282dd431ff1be5445484e1eb654dd0fcb7c20",
+      "88081b136388c1ae2925bf047f0b145a19f7dd30",
+      "887803c2c9d940dc7412381594dd1c8d8f757f5e"
+     ]
+    },
+    {
+     "title": "Mages save Evocation for low mana: Arcane below 10% after the first minute, Fire and Frostfire below 30%",
+     "kind": "rotation",
+     "classes": [
+      "Mage"
+     ],
+     "commits": [
+      "799c95ee8044d98904eeb7953a4be2729ea6bd31",
+      "79a1be33c588c3ce38f13ce10128a32ae849f461"
+     ],
+     "note": "Fire evocates only while more than a minute of the fight is left."
+    },
+    {
+     "title": "Warlock Phase 1 lists: the Demonheart four-piece and King's Covenant in every spec",
+     "kind": "gear",
+     "classes": [
+      "Warlock"
+     ],
+     "commits": [
+      "e575df3c3c0e88b21809d6829021004f52298a9f",
+      "cf511fbb191249199a76a9d15fed61b6392b3195",
+      "912cd44bc46b87f9276d1700676f5d7fa3c853ca",
+      "69d17b71547a46a453c755df48af8153b9423a44",
+      "3f4c25c70b3188d8a28da77f8a2f26b1c8c83bac",
+      "85bfe586ed0d0adc3df3f6e7c8a077b54a470b38",
+      "d46ae672aaad6545817a29a258140f220ec3a771",
+      "7b19c887db95b3ba3b855f63b94b456624b72609",
+      "d5f96dd1c492fac5015121c9e4255d6498e3dd93",
+      "f88ef1a0fcf5256fa16176160c53a5032214a08b",
+      "08b2559c76dc62b2a57b6532e4c12ac112f415f6",
+      "40c24fe0b27c12a5e879f19f28836ff8495b1658",
+      "f4e1fdb1769a4e64c02b37819aedcd52466bdee7",
+      "4e1461fe1d2766f73bcff951257ad667e9a8150f",
+      "f48550f08a0e361938faf01624e0d2118ede1209",
+      "082063a6a1bf2889e91f5b8aa2e85427900001c1",
+      "4a897a7b280328176a1fbfc160ab34258165de6b",
+      "1ecc7f98bcec0da192250f1039255afc21c0cc23",
+      "c3900de9aa2ef54743d481d631ebabbe7185f987",
+      "4d0d9d74856dabbe2525e91b9150d0358123dcca",
+      "561fe018f9b9e8bf8450d0edd6b53357252a1664",
+      "d11d0c95887d48a44882a776e0c89c68fd8c18b3",
+      "2547fa1f265d2c94fbcfb51a7094a83b33cd6b44"
+     ]
     }
    ],
    "internal": [
@@ -10160,6 +10526,174 @@
     {
      "commit": "2e5bc0db2d52e8224c0243d015fba67dbde0bcdd",
      "why": "Ledger only"
+    },
+    {
+     "commit": "4a4a869315543ea99ae3b0c1cc77261f1e64f733",
+     "why": "test fixes only"
+    },
+    {
+     "commit": "ba8bcc2be1fa5b9938db32c5b4e85d0792e4a06c",
+     "why": "test hashes only"
+    },
+    {
+     "commit": "b90854c960527e08f50f437d6e3c2eb8d05f951b",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "a6e0278dd01459d94846a61715b4f3793df87864",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "d2c2c2ac56596fd8519b8f39fe5cdef391d5fbdc",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "e081d675905e846883060bb8087e8d0ca719e489",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "a425db40275f1603170be9ad8c184aad733f3f1c",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "052a4795c7feb439da559eb408d4feb5151981d4",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "e539a863cc56987d0be1fdd965f14f26833609ae",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "3010bdc59cbb4168c9df43db37d4bfaf82d0c2a5",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "83a869dd0dc1928d0177f292680025aae2ae4b2a",
+     "why": "test goldens and tests only"
+    },
+    {
+     "commit": "154ad76d71f567c03e81fd6f733557e2f2dddfc5",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "8035520ad05b676d8442f71a9649fa35ea061e06",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "d5a31fd7cf72091bb0ffcd6823c12ea4282c1f93",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "77562b5341dc325f3a4b35d7ad1f2548d6cc7b3a",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "48f6ff06f67215d78acda611b14f72187756e104",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "f9342b285449e4828e39e64d651a6bddd6067cd1",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "8f604cd9d24318b77eb562a94272f194e95ef256",
+     "why": "leveling sim only, not a report build"
+    },
+    {
+     "commit": "89dbae4195d56cb5207d8928950b7e89bc51a866",
+     "why": "data scrapers; the items they bring in are covered by the item lines"
+    },
+    {
+     "commit": "9d613836b8e3515bd4532b819b88f84aedeea1b0",
+     "why": "data scrapers; the items they bring in are covered by the item lines"
+    },
+    {
+     "commit": "4b6fbb70dfbc8085a86c4fb3bb107cdc31ccfed9",
+     "why": "data scrapers; the items they bring in are covered by the item lines"
+    },
+    {
+     "commit": "186f03627513223d466d9270c66528143ed5e029",
+     "why": "data scrapers; the items they bring in are covered by the item lines"
+    },
+    {
+     "commit": "9abb484f6c07e423b37047dc581e2257d9a73d67",
+     "why": "data scrapers; the items they bring in are covered by the item lines"
+    },
+    {
+     "commit": "9eecf2a6cb7e80580979d817247791d81a6ceef1",
+     "why": "item source and boss names in gear notes only"
+    },
+    {
+     "commit": "b75a41ce9902a4731c0a9ce7a616b0b53a0b6ecc",
+     "why": "item source and boss names in gear notes only"
+    },
+    {
+     "commit": "77663f6bd88536f7073c4b480fbee0723405a575",
+     "why": "item source and boss names in gear notes only"
+    },
+    {
+     "commit": "84eaf44494b7218a76ab7e42fab87165509de5ae",
+     "why": "item source and boss names in gear notes only"
+    },
+    {
+     "commit": "0fb3702b727333659f057b31541095cfb9881d66",
+     "why": "gear list notes only"
+    },
+    {
+     "commit": "e719014c338275f0c04ea9b7e52eb2351252bc76",
+     "why": "gear list notes only"
+    },
+    {
+     "commit": "7ad1a0a8f9b488ede8ccb1251e934631b5d870ae",
+     "why": "gear list notes only"
+    },
+    {
+     "commit": "6b1802b38f10e143daeb59bd5ca2324a6bc44b09",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "7e820184d740105b20adbd45e385d8b824e6a242",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "badab6140c7b6658863fc4409d8bdd65ad3d997a",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "6c660c6c09597dca3cb312948c7f66218e957d64",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "3f42cacb4af4eb7c61fea7483c928b5908775c4d",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "a8fd37c5e7a0e3be9d1d0843367a564f3d390c72",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "4abda70ecd73fabdde06b532d7fcef3e1ae288c8",
+     "why": "the in-game character's own Enhancement list; the report's Enhancement builds use the report list"
+    },
+    {
+     "commit": "11f00f6e443f8537dfd466a6219cef5bc2351e17",
+     "why": "gear search tooling"
+    },
+    {
+     "commit": "1ffa13c7ff4f314ccf47bdb4ca428f60f7bae037",
+     "why": "gear search tooling"
+    },
+    {
+     "commit": "28b36102621ee651cd9aacbf029bbcc1215fb576",
+     "why": "gear search tooling"
+    },
+    {
+     "commit": "72fa3f1467a5cdec97991d9017d9bb9a41eeb4d5",
+     "why": "gear search tooling"
+    },
+    {
+     "commit": "9c8037cfab4e611a5e58fc1c08511be1b97a68ba",
+     "why": "dev UI preset fix; the report builds pass their encounter already"
     }
    ],
    "source": {
