@@ -254,6 +254,12 @@ export const ExplosiveHolyHandGrenade: ConsumableInputConfig<Explosive> = {
 	value: Explosive.ExplosiveHolyHandGrenade,
 };
 
+export const ExplosiveSAFTCleverDynamite: ConsumableInputConfig<Explosive> = {
+	actionId: () => ActionId.fromItemId(260814),
+	showWhen: player => player.getLevel() >= 50,
+	value: Explosive.ExplosiveSAFTCleverDynamite,
+};
+
 export const EXPLOSIVES_CONFIG: ConsumableStatOption<Explosive>[] = [
 	{ config: ExplosiveSolidDynamite, stats: [] },
 	{ config: ExplosiveDenseDynamite, stats: [] },
@@ -262,6 +268,7 @@ export const EXPLOSIVES_CONFIG: ConsumableStatOption<Explosive>[] = [
 	{ config: ExplosiveEZThroDarkBomb, stats: [] },
 	{ config: ExplosiveEZThroThoriumGrenade, stats: [] },
 	{ config: ExplosiveHolyHandGrenade, stats: [] },
+	{ config: ExplosiveSAFTCleverDynamite, stats: [] },
 ];
 
 export const SAPPER_CONFIG: ConsumableStatOption<SapperExplosive>[] = [{ config: SapperGoblinSapper, stats: [] }];
@@ -752,10 +759,18 @@ export const RaptorPunch = makeBooleanMiscConsumeInput({
 	fieldName: 'raptorPunch',
 });
 
+// Used again each time its 15s Fire Shield ends, so it's up the whole fight.
+export const OilOfImmolation = makeBooleanMiscConsumeInput({
+	actionId: () => ActionId.fromItemId(8956),
+	fieldName: 'oilOfImmolation',
+	showWhen: player => player.getLevel() >= 31,
+});
+
 export const MISC_OFFENSIVE_CONSUMES_CONFIG: PickerStatOptions[] = [
 	{ config: JujuFlurry, picker: IconPicker, stats: [Stat.StatAttackPower] },
 	{ config: RaptorPunch, picker: IconPicker, stats: [Stat.StatIntellect] },
 	{ config: BoglingRoot, picker: IconPicker, stats: [Stat.StatAttackPower] },
+	{ config: OilOfImmolation, picker: IconPicker, stats: [] },
 ];
 
 export const makeMiscOffensiveConsumesInput = makeMultiIconConsumesInputFactory({

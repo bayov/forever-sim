@@ -36,6 +36,7 @@ func applyConsumeEffects(agent Agent, raidBuffs *proto.RaidBuffs) {
 	registerPotionCD(agent, consumes)
 	registerConjuredCD(agent, consumes)
 	registerExplosivesCD(agent, consumes)
+	registerOilOfImmolationCD(agent, consumes)
 }
 
 // Under Forever pets take no consumables: the pet scrolls' spells (Scroll of Agility IV's 12174,
@@ -1300,12 +1301,15 @@ var GoblinLandMineActionID = ActionID{ItemID: 4395}
 var EZThroDarkBombActionID = ActionID{ItemID: 260817}
 var EZThroThoriumGrenadeActionID = ActionID{ItemID: 260816}
 var HolyHandGrenadeActionID = ActionID{ItemID: 284868}
+var SAFTCleverDynamiteActionID = ActionID{ItemID: 260814}
 
 // Forever's explosives that need no profession, on the 60 sec category (24) every explosive
 // shares. Each casts in 1 sec, like the Engineering ones, and needs its item's level:
 //   - EZ-Thro Dark Bomb 260817 (1269334): 450 Fire ±50% (Variance 1), 225 to 675, level 60.
 //   - EZ-Thro Thorium Grenade 260816 (1269330): 400 Fire ±25% (Variance 0.5), 300 to 500, level 57.
 //   - Holy Hand Grenade of Alterac 284868 (1317268): 400 Holy ±25%, 300 to 500, level 52.
+//   - SAF-T Clever Dynamite 260814 (1269282): 400 Fire ±15% (Variance 0.3), 340 to 460, level 50.
+//     It's Dense Dynamite (23063) without Engineering, and states no mechanic, so it hits bosses.
 //
 // Whether a druid can throw these without leaving its form is in explosiveUsableInForm.
 type openExplosive struct {
@@ -1319,13 +1323,15 @@ var openExplosives = map[proto.Explosive]openExplosive{
 	proto.Explosive_ExplosiveEZThroDarkBomb:       {EZThroDarkBombActionID, SpellSchoolFire, 225, 675, 60},
 	proto.Explosive_ExplosiveEZThroThoriumGrenade: {EZThroThoriumGrenadeActionID, SpellSchoolFire, 300, 500, 57},
 	proto.Explosive_ExplosiveHolyHandGrenade:      {HolyHandGrenadeActionID, SpellSchoolHoly, 300, 500, 52},
+	proto.Explosive_ExplosiveSAFTCleverDynamite:   {SAFTCleverDynamiteActionID, SpellSchoolFire, 340, 460, 50},
 }
 
 // The explosives a druid uses without leaving its form. The sim has no spell attributes, so this
 // lists them from client 1.60.1.70790+hf: their SpellMisc rows have Attributes[0] 0x0, without
 // SPELL_ATTR0_NOT_SHAPESHIFTED (0x10000), and no SpellShapeshift row, and Cat, Bear and Dire Bear
 // Form (SpellShapeshiftForm 1, 5, 8) carry CanUseItems (0x80). Goblin Sapper Charge 13241, Goblin
-// Land Mine 4100, EZ-Thro Dark Bomb 1269334 and EZ-Thro Thorium Grenade 1269330 lack the flag.
+// Land Mine 4100, EZ-Thro Dark Bomb 1269334, EZ-Thro Thorium Grenade 1269330 and SAF-T Clever
+// Dynamite 1269282 (client 1.60.1.71346) lack the flag.
 // Solid Dynamite 12419, Dense Dynamite 23063, Iron Grenade 4068, Thorium Grenade 19769 and Holy
 // Hand Grenade of Alterac 1317268 carry it, so using one leaves the form (tank_mechanics-15).
 var explosivesUsableInForm = map[int32]bool{
@@ -1333,6 +1339,7 @@ var explosivesUsableInForm = map[int32]bool{
 	GoblinLandMineActionID.ItemID:       true,
 	EZThroDarkBombActionID.ItemID:       true,
 	EZThroThoriumGrenadeActionID.ItemID: true,
+	SAFTCleverDynamiteActionID.ItemID:   true,
 }
 
 // explosiveUsableInForm says whether the explosive can be used without leaving a form: one whose
@@ -1522,6 +1529,101 @@ func (character *Character) newThoriumGrenadeSpell(sharedTimer *Timer) *Spell {
 }
 func (character *Character) newGoblinLandMineSpell(sharedTimer *Timer) *Spell {
 	return character.GetOrRegisterSpell(character.newBasicExplosiveSpellConfig(sharedTimer, GoblinLandMineActionID, SpellSchoolFire, 394, 506, Cooldown{}, 0, 0))
+}
+
+///////////////////////////////////////////////////////////////////////////
+//                             Oil of Immolation
+///////////////////////////////////////////////////////////////////////////
+
+var OilOfImmolationActionID = ActionID{ItemID: 8956}
+
+// oilOfImmolationRadius is how close to the target we must stand for Fire Shield's hits to reach
+// it (11351's effect radius, index 8).
+const oilOfImmolationRadius = 5
+
+// registerOilOfImmolationCD keeps Oil of Immolation (item 8956) up the whole fight.
+//
+// The oil puts Fire Shield (11350) on us for 15 sec. Every 3 sec the aura triggers 11351, which
+// deals 50 Fire to every enemy within 5 yd of us. So one use hits each enemy in reach 5 times.
+// The hit has no variance and no spell power coefficient (client 1.60.1.71346).
+//
+// The use is instant and off the GCD: 11350 has no StartRecoveryCategory and no SpellCooldowns
+// row. The item's own 3 sec cooldown is in category 79 ("Item - Potion (Non-Combat)"), so it
+// shares nothing with the potions or the explosives. The item needs level 31.
+//
+// We use it again when Fire Shield ends, and not earlier. Using it while the aura is up starts the
+// aura and its 3 sec tick timer over, so the tick that was due is lost.
+//
+// Like the explosives, its hits take the target's fire resistance and our fire damage modifiers,
+// can crit (11351 has no Can't Crit), and get the explosives' hit cap.
+func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
+	character := agent.GetCharacter()
+	if consumes.MiscConsumes == nil || !consumes.MiscConsumes.OilOfImmolation || character.Level < 31 {
+		return
+	}
+
+	fireShieldHit := character.RegisterSpell(SpellConfig{
+		ActionID:    ActionID{SpellID: 11351},
+		SpellSchool: SpellSchoolFire,
+		DefenseType: DefenseTypeMagic,
+		ProcMask:    ProcMaskEmpty,
+		Flags:       SpellFlagPassiveSpell | SpellFlagNoOnCastComplete,
+
+		BonusHitRating: 100 * SpellHitRatingPerHitChance,
+
+		DamageMultiplier: 1,
+		ThreatMultiplier: 1,
+
+		ApplyEffects: func(sim *Simulation, _ *Unit, spell *Spell) {
+			// In a raid fight every enemy stands at the target, DistanceFromTarget from us. In a
+			// leveling session TargetsNear measures each mob's distance itself.
+			if sim.Encounter.leveling == nil && character.DistanceFromTarget > oilOfImmolationRadius {
+				return
+			}
+			for _, aoeTarget := range sim.Encounter.TargetsNear(sim, nil, oilOfImmolationRadius) {
+				spell.CalcAndDealDamage(sim, aoeTarget, 50*sim.Encounter.AOECapMultiplier(), spell.OutcomeMagicHitAndCrit)
+			}
+		},
+	})
+
+	oil := character.RegisterSpell(SpellConfig{
+		ActionID: OilOfImmolationActionID,
+		Flags:    SpellFlagNoOnCastComplete,
+		ProcMask: ProcMaskEmpty,
+
+		Cast: CastConfig{
+			CD: Cooldown{
+				Timer:    character.NewTimer(),
+				Duration: time.Second * 3,
+			},
+		},
+
+		Dot: DotConfig{
+			IsAOE: true,
+			Aura: Aura{
+				Label: "Fire Shield",
+			},
+			NumberOfTicks: 5,
+			TickLength:    time.Second * 3,
+			OnTick: func(sim *Simulation, _ *Unit, _ *Dot) {
+				fireShieldHit.Cast(sim, character.CurrentTarget)
+			},
+		},
+
+		ApplyEffects: func(sim *Simulation, _ *Unit, spell *Spell) {
+			spell.AOEDot().Apply(sim)
+		},
+	})
+
+	character.AddMajorCooldown(MajorCooldown{
+		Spell: oil,
+		Type:  CooldownTypeDPS,
+		ShouldActivate: func(_ *Simulation, character *Character) bool {
+			return !oil.AOEDot().IsActive() && character.canUseItemsInForm()
+		},
+		// Fire Shield ends and forms change only with events.
+		ShouldActivateNeedsEvent: true,
+	})
 }
 
 ///////////////////////////////////////////////////////////////////////////

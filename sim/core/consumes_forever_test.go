@@ -308,9 +308,9 @@ func TestForeverNaturalFlasks(t *testing.T) {
 	}
 }
 
-// Forever's EZ-Thro Dark Bomb, EZ-Thro Thorium Grenade and Holy Hand Grenade need no
-// Engineering, and roll 225 to 675 Fire, 300 to 500 Fire and 300 to 500 Holy on every enemy. The
-// Engineering explosives still need the profession.
+// Forever's EZ-Thro Dark Bomb, EZ-Thro Thorium Grenade, Holy Hand Grenade and SAF-T Clever Dynamite
+// need no Engineering, and roll 225 to 675 Fire, 300 to 500 Fire, 300 to 500 Holy and 340 to 460
+// Fire on every enemy. The Engineering explosives still need the profession.
 func TestForeverOpenExplosives(t *testing.T) {
 	cases := []struct {
 		explosive proto.Explosive
@@ -321,6 +321,7 @@ func TestForeverOpenExplosives(t *testing.T) {
 		{proto.Explosive_ExplosiveEZThroDarkBomb, EZThroDarkBombActionID, SpellSchoolFire, 225, 675},
 		{proto.Explosive_ExplosiveEZThroThoriumGrenade, EZThroThoriumGrenadeActionID, SpellSchoolFire, 300, 500},
 		{proto.Explosive_ExplosiveHolyHandGrenade, HolyHandGrenadeActionID, SpellSchoolHoly, 300, 500},
+		{proto.Explosive_ExplosiveSAFTCleverDynamite, SAFTCleverDynamiteActionID, SpellSchoolFire, 340, 460},
 	}
 	for _, c := range cases {
 		sim, character := newForeverConsumeSim(t, &proto.Consumes{FillerExplosive: c.explosive}, &proto.Encounter{}, 2, proto.Profession_ProfessionUnknown)
@@ -377,6 +378,7 @@ func TestForeverStunExplosivesOnBosses(t *testing.T) {
 		{proto.Explosive_ExplosiveEZThroThoriumGrenade, EZThroThoriumGrenadeActionID, proto.Profession_ProfessionUnknown, true},
 		{proto.Explosive_ExplosiveThoriumGrenade, ThoriumGrenadeActionID, proto.Profession_Engineering, true},
 		{proto.Explosive_ExplosiveHolyHandGrenade, HolyHandGrenadeActionID, proto.Profession_ProfessionUnknown, false},
+		{proto.Explosive_ExplosiveSAFTCleverDynamite, SAFTCleverDynamiteActionID, proto.Profession_ProfessionUnknown, false},
 		{proto.Explosive_ExplosiveDenseDynamite, DenseDynamiteActionID, proto.Profession_Engineering, false},
 	}
 	for _, c := range cases {
@@ -435,6 +437,61 @@ func TestForeverExplosiveReach(t *testing.T) {
 			t.Errorf("%v: not usable from %.0f yd", c.actionID, c.reach)
 		}
 	}
+}
+
+// Oil of Immolation (8956) is used off the GCD on its own 3 sec cooldown. Its Fire Shield hits every
+// enemy within 5 yd for 50 Fire every 3 sec, 5 times in its 15 sec, and is used again only once it
+// ends.
+func TestForeverOilOfImmolation(t *testing.T) {
+	oil := &proto.Consumes{MiscConsumes: &proto.MiscConsumes{OilOfImmolation: true}}
+	sim, character := newForeverConsumeSim(t, oil, &proto.Encounter{Duration: 600}, 2, proto.Profession_ProfessionUnknown)
+	mcd := character.GetMajorCooldown(OilOfImmolationActionID)
+	if mcd == nil {
+		t.Fatalf("no Oil of Immolation cooldown")
+	}
+	spell := mcd.Spell
+	if spell.DefaultCast.GCD != 0 || spell.DefaultCast.CastTime != 0 || spell.CD.Duration != time.Second*3 || spell.SharedCD.Timer != nil {
+		t.Errorf("GCD %v, cast %v, cooldown %v, shared cooldown %v; want instant off the GCD, 3s, none",
+			spell.DefaultCast.GCD, spell.DefaultCast.CastTime, spell.CD.Duration, spell.SharedCD.Timer != nil)
+	}
+	hit := character.GetSpell(ActionID{SpellID: 11351})
+	hit.Flags |= SpellFlagIgnoreResists
+	// Every hit lands and none crits, so each is 50 (the target has no fire resistance).
+	character.AddStatsDynamic(sim, stats.Stats{stats.SpellCrit: -100 * SpellCritRatingPerCritChance})
+
+	runUntil := func(at time.Duration) {
+		for len(sim.pendingActions) > 0 && sim.pendingActions[len(sim.pendingActions)-1].NextActionAt <= at {
+			if sim.Step() {
+				break
+			}
+		}
+	}
+	character.DistanceFromTarget = oilOfImmolationRadius
+	if !mcd.shouldActivateHelper(sim, character) || !spell.Cast(sim, sim.GetTargetUnit(0)) {
+		t.Fatalf("could not be used")
+	}
+	start := sim.CurrentTime
+	if mcd.shouldActivateHelper(sim, character) {
+		t.Errorf("wants to be used again while Fire Shield is up")
+	}
+	runUntil(start + time.Second*15)
+	for i := range 2 {
+		if m := hit.SpellMetrics()[i]; m.Hits != 5 || m.TotalDamage != 250 {
+			t.Errorf("target %d: %d hits for %.1f in 15s, want 5 for 250", i, m.Hits, m.TotalDamage)
+		}
+	}
+	if spell.AOEDot().IsActive() || !mcd.shouldActivateHelper(sim, character) {
+		t.Errorf("Fire Shield still up after 15s, or the oil isn't wanted again")
+	}
+
+	// Out of reach the aura runs, but hits no one.
+	character.DistanceFromTarget = oilOfImmolationRadius + 1
+	spell.Cast(sim, sim.GetTargetUnit(0))
+	runUntil(sim.CurrentTime + time.Second*15)
+	if m := hit.SpellMetrics()[0]; m.Hits != 5 {
+		t.Errorf("hit %d times from %.0f yd, want no more than the 5 from before", m.Hits, character.DistanceFromTarget)
+	}
+
 }
 
 // Dragonfire Potion (1252554) lands 1 sec after use on every enemy: 280 Fire, then 35 every 2 sec

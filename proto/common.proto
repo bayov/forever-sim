@@ -331,6 +331,7 @@ enum Explosive {
 	ExplosiveEZThroDarkBomb = 5;
 	ExplosiveEZThroThoriumGrenade = 6;
 	ExplosiveHolyHandGrenade = 7;
+	ExplosiveSAFTCleverDynamite = 8;
 }
 
 // NextIndex: 53
@@ -601,6 +602,8 @@ message MiscConsumes {
 	bool juju_escape = 4;
 	bool juju_flurry = 5;
 	bool raptor_punch = 6;
+	// Oil of Immolation (8956), used again each time its 15 sec Fire Shield ends.
+	bool oil_of_immolation = 7;
 }
 
 message PetMiscConsumes {
