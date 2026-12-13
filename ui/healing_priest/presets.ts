@@ -33,6 +33,7 @@ import HolyRaidHealerAPLJson from './apls/holy_raid_healer.apl.json';
 import HolyTankHealerAPLJson from './apls/holy_tank_healer.apl.json';
 import LevelingPlanHolyJSON from './apls/leveling_plan_holy.json';
 import LevelingPlanSoloJSON from './apls/leveling_plan_solo.json';
+import LevelingPlanDiscJSON from './apls/leveling_plan_disc.json';
 import Level60Phase1SyntheticGearJSON from './gear_sets/level60_phase1_synthetic.gear.json';
 import LevelingWeightsJSON from './leveling_weights.json';
 import LevelingRouteJSON from '../warrior/leveling_route.json';
@@ -352,12 +353,18 @@ const makeLevelingBuild = (name: string, tooltip: string, levelingPlan: Leveling
 // They compare builds, not real time, and say nothing of how well each heals.
 export const PresetBuildLevelingHoly = makeLevelingBuild(
 	'Leveling: Holy healer',
-	'Our 1 to 60 plan: healing talents first, ending in the Holy tank healer build (18/33/0). Solo sim: 201.2h, 18 deaths.',
+	'Our 1 to 60 plan: healing talents first, ending in the Holy tank healer build (18/33/0). Solo sim: 194.1h, 21 deaths.',
 	DefaultLevelingPlan,
 );
 // wowforever.info's leveling build (21/23/7), for comparison: faster alone, weaker as a healer.
 export const PresetBuildLevelingSolo = makeLevelingBuild(
 	'Leveling: Solo 21/23/7',
-	"wowforever.info's leveling build, Discipline first with Penance at 30. Solo sim: 187.4h, 22 deaths.",
+	"wowforever.info's leveling build, Discipline first with Penance at 30. Solo sim: 181.7h, 21 deaths.",
 	LevelingPlanSettings.fromJson(LevelingPlanSoloJSON as any),
+);
+// Discipline first, healing talents where it can, ending in the Discipline healer build (31/20/0).
+export const PresetBuildLevelingDisc = makeLevelingBuild(
+	'Leveling: Discipline 31/20',
+	'Discipline first with Penance at 30, ending in the Discipline healer build (31/20/0). Solo sim: 189.5h, 25 deaths.',
+	LevelingPlanSettings.fromJson(LevelingPlanDiscJSON as any),
 );

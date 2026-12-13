@@ -316,3 +316,32 @@ func TestLevelingDuoLevels(t *testing.T) {
 		t.Errorf("a level 29 priest with a level 30 warrior: %v", result.Error)
 	}
 }
+
+// TestLevelingDuoChannelCutShort: a Penance cut short by its target's death doesn't leave the
+// priest idle. Its last tick, which would wake the rotation, never comes, so before
+// killTarget woke it, a kill in the channel's last half second stopped the priest for good and
+// the warrior waited on it for the rest of the session.
+func TestLevelingDuoChannelCutShort(t *testing.T) {
+	req := duoRequest(t, func(req *proto.RaidSimRequest) {
+		req.SimOptions.Iterations = 40
+		priest := duoPriest(req)
+		priest.TalentsString = "005005031330011531"
+		penance := &proto.APLListItem{Action: &proto.APLAction{
+			Condition: &proto.APLValue{Value: &proto.APLValue_Cmp{Cmp: &proto.APLValueCompare{
+				Op:  proto.APLValueCompare_OpGe,
+				Lhs: &proto.APLValue{Value: &proto.APLValue_LevelingMobsOnUs{LevelingMobsOnUs: &proto.APLValueLevelingMobsOnUs{}}},
+				Rhs: &proto.APLValue{Value: &proto.APLValue_Const{Const: &proto.APLValueConst{Val: "1"}}},
+			}}},
+			Action: &proto.APLAction_CastSpell{CastSpell: &proto.APLActionCastSpell{SpellId: &proto.ActionID{RawId: &proto.ActionID_SpellId{SpellId: 402174}}}},
+		}}
+		priest.Rotation.PriorityList = append([]*proto.APLListItem{penance}, priest.Rotation.PriorityList...)
+	})
+	m := runDuo(t, req)
+	if m.Follower.ManaSpent == 0 {
+		t.Fatal("the priest spent no mana, so it never cast Penance")
+	}
+	if m.SecondsWaited > 60 {
+		t.Errorf("the warrior waited %.0f sec a session on the priest", m.SecondsWaited)
+	}
+	t.Logf("waited %.1f sec, %.1f kills a session", m.SecondsWaited, m.MobsKilled)
+}

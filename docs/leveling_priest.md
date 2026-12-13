@@ -31,7 +31,7 @@ rank we know at our level (`sim/priest/leveling.go` registers the attacks' rank 
 | Flash Heal | 20, 26, ..., 56 | The same, from 20. |
 | Mind Blast | 10, 16, ..., 58 | While mana is over 30%. 30 yards. |
 | Holy Fire | 20, 24, 30, ..., 60 | The pull from 20. 30 yards. |
-| Penance (talent) | 30, 40, 50, 60 | On cooldown while mana is over 30% (the solo route only). 30 yards. |
+| Penance (talent) | 30, 40, 50, 60 | On cooldown while mana is over 30% (the solo and Discipline routes). 30 yards. |
 | Shoot (wand, 5019) | any wand | When mana is under 30% or the mob under 25%. 30 yards. |
 
 Mind Flay reaches 20 yards, and Shadow Word: Death and Devouring Plague 30. The rotations don't
@@ -50,10 +50,11 @@ Sacrifice, Holy Reach and Shadow Reach (the reach stays 30 yards), and Spirit Ta
 ## Leveling 1-60
 
 The plans are presets of the healing priest sim, "Leveling: Holy healer" (the default,
-`DefaultLevelingPlan`) and "Leveling: Solo 21/23/7". Their JSONs are
-`ui/healing_priest/apls/leveling_plan_holy.json` and `leveling_plan_solo.json`, and
-`tools/levelingplan/configs/undead_priest_leveling_holy.json` and `_solo.json` make the same requests
-for the command line. Both play the same rotations. Measured 2026-12-12.
+`DefaultLevelingPlan`), "Leveling: Solo 21/23/7" and "Leveling: Discipline 31/20". Their JSONs are
+`ui/healing_priest/apls/leveling_plan_holy.json`, `leveling_plan_solo.json` and
+`leveling_plan_disc.json`, and `tools/levelingplan/configs/undead_priest_leveling_holy.json`,
+`_solo.json` and `_disc.json` make the same requests for the command line. All three play the same
+rotations. Measured 2026-12-12, again 2026-12-13 with the Discipline route.
 
 What every number assumes: solo grinding, mobs 1 level below us in a camp, single pulls (the
 rotation never looks for a second mob), 1 point of Thrill of Adventure, Talented (the first talent
@@ -63,7 +64,8 @@ The hours compare builds. They aren't a forecast.
 
 The leveling weights are measured in the duo (2026-12-12, "Stat weights" below): next to spell
 power, damage-only power is worth as much and healing power almost nothing. They judge the solo
-gear plan too.
+gear plan too. The priest alone has its own measured weights now ("Stat weights alone", below), but
+the solo hours still pick gear by the duo's, so all the hours here compare on the same gear.
 
 ### The healing route (default)
 
@@ -108,19 +110,66 @@ Power Word: Shield 3, Holy Specialization 5 (25-29), Penance at 30 (its spell co
 5, Twilight Focus 3, Holy Nova, Blessed Recovery 3, Searing Light 2, Holy Reach 1, Spiritual Guidance
 3 (46-48), Spirit Tap 5 and Improved Shadow Word: Pain 2 (49-55).
 
+### The Discipline route
+
+Discipline first and healing talents where it can, then Holy. It ends in the healing sim's
+Discipline healer build (31/20/0, `TalentsDiscipline`, docs/healing_priest.md), which is the only
+way to Power Infusion. Top Hyjal priests are said to run about 27 Discipline and 19 Holy
+(unverified).
+
+| Levels | Talent |
+| --- | --- |
+| 5-9 | Twin Disciplines 5 |
+| 10-14 | Mental Strength 5 |
+| 15-17 | Meditation 3 |
+| 18-20 | Improved Power Word: Shield 3 |
+| 21 | Inner Focus |
+| 22-24 | Mental Agility 3 |
+| 25 | Soul Warding |
+| 26-29 | Renewed Hope 4 |
+| 30 | Penance (its spell comes at 30) |
+| 31 | Renewed Hope 5 |
+| 32-34 | Divine Aegis 3 |
+| 35 | Power Infusion |
+| 36-38 | Improved Renew 3 |
+| 39-43 | Holy Specialization 5 |
+| 44-48 | Divine Fury 5 |
+| 49-51 | Inspiration 3 |
+| 52 | Holy Nova |
+| 53-55 | Improved Healing 3 |
+
+What the sims don't count of it:
+
+- Inner Focus and Power Infusion are in the sim, but no leveling rotation casts them. Here they are
+  dead points.
+- Penance is only cast at mobs, for damage (alone and in the duo). Its heal is never cast.
+- Divine Aegis, Renewed Hope and Inspiration work, but they need crit heals or shields on someone
+  who is getting hit. Alone we rarely heal, and in the duo the warrior barely needs it, so they add
+  next to nothing.
+- Discipline talents the route doesn't take and the sim doesn't have: Martyrdom, Improved Inner
+  Fire (Inner Fire isn't modelled) and Improved Mana Burn. Silent Resolve is in the sim, but there's
+  no threat in the session.
+
 ### Hours
 
 1 to 60, gear seeds 21 to 28, 400 sessions a level, the gear judged by the duo's measured weights
-(2026-12-12):
+(2026-12-13):
 
 | Plan | Hours | Deaths | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
 |---|---|---|---|---|---|---|---|---|
 | Leveling: Holy healer | 194.1 ± 1.0 | 20.9 | 2.9 | 10.8 | 20.4 | 33.7 | 52.9 | 73.3 |
-| Leveling: Solo 21/23/7 | 181.8 ± 0.8 | 24.1 | 2.8 | 10.5 | 18.9 | 31.2 | 50.5 | 67.8 |
+| Leveling: Solo 21/23/7 | 181.7 ± 0.8 | 21.1 | 2.8 | 10.5 | 18.9 | 31.2 | 50.5 | 67.7 |
+| Leveling: Discipline 31/20 | 189.5 ± 1.1 | 25.0 | 2.9 | 10.5 | 19.1 | 31.9 | 53.2 | 71.8 |
+
+The Discipline route is 4.6h ± 0.2 faster alone than the Holy one, and 7.8h ± 0.3 slower than the
+solo route. It gains from 10 to 39 (Mental Strength, Mental Agility and Penance at 30 come early) and
+loses it back from 40, where Holy's damage talents come late (Holy Specialization at 39 to 43,
+Divine Fury at 44 to 48) and it has no Power in Light or Searing Light. It dies 4 more times than
+Holy, mostly at 40 to 59.
 
 With the hand-set healer weights they took 201.2h and 187.4h: the measured weights buy damage.
 
-The solo route is 12.3h ± 0.2 (6%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
+The solo route is 12.5h (6%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
 Light). We still default to the healing route, because we heal far more than we kill alone. The
 warrior's plan takes 96.1h on the same terms, so a Holy priest grinding alone takes about twice as long.
 
@@ -640,7 +689,8 @@ The priest plays the "Duo" rotation (`ui/healing_priest/apls/leveling_duo.apl.js
   heal: Greater Heal 5, 3, 2, 1, Heal 4, 3, 2, 1, Lesser Heal 3, 2, 1. In a fight under 75%, between
   pulls under 70% with mana over 60%, and under 20% mana only when the warrior is under half.
 - When the warrior is over half health, help kill its target: Shadow Word: Pain with mana over
-  50%, Holy Fire over 50%, Smite over 35%, and the wand otherwise.
+  50%, Penance on cooldown over 35% (the Discipline route, from 30), Holy Fire over 50%, Smite over
+  35%, and the wand otherwise.
 
 Power Word: Fortitude, Divine Spirit (a trainer spell at 30 on Forever, not a talent) and Shadow
 Protection are on both of us all the time, at our level's rank, at no mana. Inner Fire isn't
@@ -659,8 +709,20 @@ measured weights ("Stat weights", below):
 | Who | Hours | Deaths | 1-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 |
 |---|---|---|---|---|---|---|---|---|
 | The duo (each of us) | 140.8 ± 0.2 | 0 | 2.7 | 8.9 | 15.8 | 24.3 | 38.0 | 51.0 |
+| The duo, Discipline priest | 140.7 ± 0.2 | 0 | 2.7 | 8.9 | 15.8 | 23.9 | 38.2 | 51.2 |
 | The warrior alone | 96.1 | 21 | 2.0 | 7.7 | 11.3 | 16.1 | 25.9 | 33.0 |
 | The priest alone | 194.1 ± 1.0 | 21 | 2.9 | 10.8 | 20.4 | 33.7 | 52.9 | 73.3 |
+
+The Discipline route (`undead_priest_leveling_disc_duo.json`, 2026-12-13, same seeds) is even with
+the Holy one in the duo: 0.13h ± 0.02 faster, which is nothing. Penance helps at 30 to 39 (0.4h),
+and Holy's earlier Holy Specialization and Divine Fury win it back from 40. Both deal the same share
+of the duo's damage and heal the same share, since the warrior barely needs heals either way.
+
+Penance first stalled the duo: when the warrior killed the mob in Penance's last half second, the
+channel ended with the mob, its last tick never came, and nothing woke the priest's rotation again.
+The warrior then waited on the priest for the rest of the session (about half the sessions at 30).
+`killTarget` now wakes the rotation of whoever channeled at the mob
+(`TestLevelingDuoChannelCutShort`). The Holy duo and the priests alone didn't change.
 
 The duo kills about 1.35 times as fast as the warrior alone, but each kill gives each of us half.
 So the warrior levels at two thirds of its speed alone (45h more), and the priest 53h faster than
@@ -783,6 +845,46 @@ These are for leveling in the duo. Healing in dungeons and raids wants healing p
 session can't show. The first round's gear came from the hand-set weights, the second from the
 first round's, in healing power units at 5 to 20; the file has them all in spell power units.
 
+### Stat weights alone
+
+The same measurement for the priest alone on the Holy route, grinding solo
+(`ui/healing_priest/leveling_weights_solo.json`, 2026-12-13): `-weights` on
+`undead_priest_leveling_holy.json`, gear seeds 21 to 24, 400 sessions a probe, 2 rounds. The metric
+is our kills in a 20 minute session, and the unit is spell power again (healing power stays under
+its bar at every level):
+
+| Level | Healing power | Spell damage | Holy damage | MP5 | Spirit | Intellect | Crit 1% | Hit 1% | Stamina | Wand DPS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 0.00 | 1.00 | 0.87 | 0.56 | 0.04 | 0.37 | 0.25 | 0.82 | 0.41 | 0 |
+| 10 | 0.13 | 0.98 | 0.66 | 0.89 | 0.15 | 0.61 | 0.40 | 0.90 | 0.58 | 0.1 |
+| 15 | 0.05 | 0.98 | 0.58 | 0.42 | 0.08 | 0.16 | 0.48 | 1.18 | 0.28 | 1.3 |
+| 20 | 0.03 | 0.98 | 0.64 | 0.54 | 0.10 | 0.34 | 0.69 | 1.28 | 0.25 | 1.1 |
+| 25 | 0.01 | 0.99 | 0.62 | 0.66 | 0.14 | 0.47 | 0.85 | 1.80 | 0.15 | 0.9 |
+| 30 | 0.03 | 0.98 | 0.61 | 0.85 | 0.21 | 0.45 | 1.31 | 2.78 | 0.21 | 1.2 |
+| 35 | 0.03 | 0.98 | 0.62 | 0.76 | 0.21 | 0.34 | 1.66 | 3.32 | 0.19 | 1.2 |
+| 40 | 0.04 | 0.97 | 0.57 | 0.89 | 0.40 | 0.23 | 2.09 | 4.46 | 0.26 | 1.9 |
+| 45 | 0.03 | 0.97 | 0.60 | 0.47 | 0.32 | 0.02 | 2.42 | 5.09 | 0.25 | 2.0 |
+| 50 | 0.02 | 0.99 | 0.60 | 0.67 | 0.40 | 0.00 | 3.09 | 6.37 | 0.21 | 2.0 |
+| 55 | 0.01 | 0.98 | 0.56 | 0.72 | 0.42 | 0.10 | 3.56 | 6.99 | 0.26 | 2.4 |
+| 59 | 0.02 | 0.98 | 0.58 | 0.89 | 0.51 | 0.14 | 4.33 | 8.84 | 0.31 | 3.4 |
+
+Errors are about 0.01 on the powers, under 0.1 on MP5, Spirit and Intellect, 0.1 to 0.3 on crit
+and hit.
+
+Next to the duo's:
+
+- Healing power is worth nothing alone either (0 to 0.13). We heal ourselves little.
+- Holy damage is worth only 0.6 of spell power alone (0.9 in the duo), because Shadow Word: Pain
+  and Mind Blast are a bigger part of our damage.
+- The mana stats are worth less alone: MP5 0.4 to 0.9 (1 to 3 in the duo) and Spirit 0.04 to 0.5
+  (0.4 to 0.9). Probably because alone we rest between pulls anyway.
+- The wand is worth a lot less alone (1 to 3.4 against 6 to 12), since alone we wand only to
+  finish mobs and save mana, while in the duo it's half the priest's damage.
+- Crit and hit grow the same way but a bit lower (crit 0.3 to 4.3, hit 0.8 to 8.8 per 1%).
+- Stamina is worth about the same (0.15 to 0.6 alone, 0.25 to 0.45 in the duo).
+
+The solo plans still pick their gear by the duo's weights, so the hours above stay comparable.
+
 ### Talent order: Meditation before or after Prayer of Mending
 
 The healing route takes Twin Disciplines, Mental Strength and Meditation at 27 to 39 and Spiritual
@@ -805,6 +907,22 @@ those levels and well under what the hand-set rotations and the missing threat c
 keep Meditation first. It's a weak answer for dungeons, where Prayer of Mending bounces between
 five players (phase 7).
 
+## What these sims can't tell us about dungeon healing
+
+There's no dungeon sim. Both sessions grind mobs a level below us in the open world. So they can't
+say:
+
+- Which heals better in a dungeon, Holy or Discipline. In the duo the warrior barely gets hurt, so
+  heals are 3% to 21% of what the priest does, and neither tree's healing talents get tested.
+- What healing power is worth. It's worth nothing in both sessions, but a dungeon is where it
+  should matter most.
+- How much Prayer of Mending, Divine Aegis, Inspiration, Renewed Hope and Penance's heal give,
+  since these need several people taking real damage at once.
+- Whether our mana lasts through a long dungeon run with bosses, where we can't drink between
+  every pull.
+- Anything about threat on the priest, the priest dying, Inner Focus and Power Infusion on a big
+  pull, or Fear Ward and dispels.
+
 ## What's next
 
 The full pass, like the shaman's and warrior's:
@@ -814,7 +932,7 @@ The full pass, like the shaman's and warrior's:
    (`orchestration/auditor_leveling.md`).
 2. The talent search on both routes, with the healing talents required by their levels
    (`requiredTalents`), so the search can only move the points the healing doesn't need.
-3. Measured stat weights are done for the duo ("Stat weights"). Dungeon and raid healing weights
+3. Measured stat weights are done for the duo ("Stat weights") and alone ("Stat weights alone"). Dungeon and raid healing weights
    need a heal fight that healing power can speed up (healbench's raids are saturated).
 4. A Holy priest quest route from `tools/leveling_route/route.py --race undead --class priest`.
    It reads the RestedXP guides from BayovCore's old RXPGuides folder, which has moved, so we take

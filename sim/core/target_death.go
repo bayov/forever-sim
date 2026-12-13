@@ -25,7 +25,23 @@ func (encounter *Encounter) killTarget(sim *Simulation, target *Unit) {
 	target.AutoAttacks.CancelAutoSwing(sim)
 	target.Hardcast = Hardcast{}
 	sim.sightEpoch++
+
+	// A channel at the target ends with it. Its last tick would have woken the caster's rotation,
+	// but that tick never comes now. So when the rotation already looked once during the channel
+	// (at the end of the GCD), nothing wakes it again. A Penance that the warrior's hit cuts short
+	// in its last half second left the duo's priest standing idle for the rest of the session.
+	var channeling []*Unit
+	for _, unit := range target.Env.Raid.AllUnits {
+		if dot := unit.ChanneledDot; dot != nil && dot.Unit == target && !dot.isWandShoot() {
+			channeling = append(channeling, unit)
+		}
+	}
 	target.auraTracker.expireAll(sim)
+	for _, unit := range channeling {
+		if unit.ChanneledDot == nil && unit.GCD.IsReady(sim) {
+			unit.WaitUntil(sim, sim.CurrentTime+unit.ChannelClipDelay)
+		}
+	}
 
 	for _, unit := range target.Env.Raid.AllUnits {
 		// A heal or buff "at" the mob (a rotation's default target) lands on us, so only a

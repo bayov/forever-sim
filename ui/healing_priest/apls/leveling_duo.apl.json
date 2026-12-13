@@ -2547,6 +2547,79 @@
 			"action": {
 				"castSpell": {
 					"spellId": {
+						"spellId": 1316995
+					}
+				},
+				"condition": {
+					"and": {
+						"vals": [
+							{
+								"and": {
+									"vals": [
+										{
+											"cmp": {
+												"lhs": {
+													"math": {
+														"lhs": {
+															"levelingMobsOnUs": {}
+														},
+														"op": "OpAdd",
+														"rhs": {
+															"levelingMobsRunningIn": {}
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "1"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"lhs": {
+													"currentHealthPercent": {
+														"sourceUnit": {
+															"type": "Tank"
+														}
+													}
+												},
+												"op": "OpGe",
+												"rhs": {
+													"const": {
+														"val": "0.5"
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"cmp": {
+									"lhs": {
+										"currentManaPercent": {}
+									},
+									"op": "OpGe",
+									"rhs": {
+										"const": {
+											"val": "0.35"
+										}
+									}
+								}
+							}
+						]
+					}
+				}
+			},
+			"notes": "Penance on its target on cooldown with mana over 35% (the Discipline route, from 30)."
+		},
+		{
+			"action": {
+				"castSpell": {
+					"spellId": {
 						"spellId": 15261
 					}
 				},

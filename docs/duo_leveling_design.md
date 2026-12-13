@@ -419,6 +419,8 @@ What it found (gear seeds 21 to 24, 400 sessions a probe, 2 rounds, about an hou
   (from 25), wand DPS 6 to 12, Stamina about 0.3 (Touch of the Grave).
 - The new weights buy damage, so the duo went from 142.5h to 140.8h, and the priest alone from
   201.2h to 194.1h.
+- The priest alone has its own weights too (2026-12-13, `leveling_weights_solo.json`, docs/leveling_priest.md
+  "Stat weights alone"). The same measurement without a partner in the config.
 
 For later: dungeon and raid healing weights need a heal fight that healing power can speed up.
 healbench's level 60 raids are saturated (extra healing changes nothing), and its Holy raid
