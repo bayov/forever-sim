@@ -579,11 +579,28 @@ different things, and the main session ruled each fix:
   went missing for presets with a floor of 3.7 to 5%. It is now the interval's lower half, doubled, and flagged
   ("near the death floor", `tankscore.Needed`).
 
+**First numbers** (2026-12-13, 200 fights a boss, labeled, the encounter files before their swap figures, so
+Gharalis one 25 s stint and Kathris 63 s, both now with two tanks): each preset's gap to the best of its setup over
+the four bosses, and the most it dies at the raid's real healing on one boss.
+
+| Setup | Best | Then |
+|---|---|---|
+| Max threat | Paladin (dies ≤ 1%) | Warrior −101 ± 10 (10%), Shaman −168 ± 10 (40%), Bear −288 ± 13 (73%) |
+| Balanced | Paladin (0%) | Warrior −53 ± 24 (0.5%), Shaman −250 ± 35 (6.5%), Bear −408 ± 45 (11%) |
+| Max survival | Warrior (0%) | Paladin −28 ± 57, about even (0%), Bear −249 ± 96 (0%), Shaman −1,119 ± 61 (1.5%) |
+
+Every preset's SafeDPS, even at its 5th percentile, is over the 1,150 ceiling on every boss (the shaman's lowest,
+1,297 at Max survival), so threat no longer separates any two presets: the gaps are all healing needed, and the
+three setups differ only in how much they weigh it.
+
 ### Tank swaps
 
 **A boss with `tankSwapSeconds` trades between the scored tank and a copy of it** (`tankscore.SwapTanks`): the
 copy takes the first free raid slot and the second place in `Raid.tanks`, and the engine's swap timer turns the boss
-from one to the other for the whole fight. The copy has no healer and isn't scored, so it can't die. The scored
+from one to the other for the whole fight. The fight is the whole kill: with the encounter file's `tankSwaps`
+figures, the logs' median kill with half their 10th to 90th percentile spread as its variation
+(`tankscore.SwapFight`); without them, the file's own length (one stint on Gharalis, the main tank's time on Kathris).
+The copy has no healer and isn't scored, so it can't die. The scored
 tank's stand-in healer keeps healing it off the boss, as raids keep healing the tank waiting to taunt back, and it
 keeps taking what the boss puts on every tank (`Tanks` raid damage events, Boiling Scream). So healing needed and
 the chance of death see the stints and the rests between them, and DTPS is over the whole fight.
@@ -618,7 +635,15 @@ the paired error is still the right one for a gap.
 
 ## Open decisions
 
-None for the objective. The weights were checked by the gear searches: where two presets land on the same build
+- **The threat ceiling makes threat worthless for every preset today** (above): the Max threat presets now trade
+  survival for nothing. Either the ceiling stays and the presets collapse toward survival, or a different need
+  (more threat members, a burstier opening than the 60 s average) is the user's call.
+- **Gharalis over the whole kill** with the encounter files' new swap figures (the 210 s median kill, 28 s stints)
+  killed the Balanced tanks in 70 to 92% of fights at the logs' healing in a trial on the files in progress, where
+  the logs' main tanks died once in 6 kills: the stand-in healer doesn't react to a tank that took a bite, and the
+  stints are the logs' holds, not their shorter stretches. To check when those files land.
+
+Before the 2026-12-13 revision: none for the objective. The weights were checked by the gear searches: where two presets land on the same build
 (the paladin's Balanced and Max survival) the class doc says so.
 
 ## Before and after the core tank fixes (2026-11-04)
