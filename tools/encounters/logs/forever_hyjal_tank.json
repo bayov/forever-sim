@@ -1,0 +1,2197 @@
+{
+ "3337": {
+  "name": "Bandalar, Summit Guardian",
+  "fights": 6,
+  "reports": [
+   "n98L4M2QfZFCz7Vd:3",
+   "Y9c4fDtkXAgbhwCp:3",
+   "XtAb6wW8BmdJTvzM:1",
+   "njhwz4NZKFgBRfk6:1",
+   "hj6k2zqw8pTFytBC:1",
+   "V4dywa9rLQn7CHYB:1"
+  ],
+  "tank_classes": {
+   "Druid": 2,
+   "Warrior": 3,
+   "Paladin": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 200.0335,
+  "length_p10": 168.041,
+  "length_p90": 266.841,
+  "tanking_seconds": 989.4195,
+  "tanking_median": 150.92275,
+  "stint_median": 27.9195,
+  "lengths": [
+   168.041,
+   266.841,
+   348.222,
+   197.679,
+   189.892,
+   202.388
+  ],
+  "tankings": [
+   122.778,
+   181.22,
+   245.507,
+   150.892,
+   138.069,
+   150.9535
+  ],
+  "stints": [
+   27.3275,
+   28.0185,
+   27.9995,
+   30.592,
+   27.804,
+   27.8395
+  ],
+  "dates": [
+   1797176184843,
+   1797175801929,
+   1797175231430,
+   1797174965881,
+   1797174114426,
+   1797173897384
+  ],
+  "swings": {
+   "dodge": 85,
+   "hit": 68,
+   "crush": 33,
+   "miss": 45,
+   "block": 168,
+   "parry": 36,
+   "crit": 3
+  },
+  "swing_gap_median": 2.165,
+  "hit_median": 1341.5,
+  "unmitigated_min": 4426,
+  "unmitigated_p05": 4470,
+  "unmitigated_median": 4664.0,
+  "unmitigated_p95": 5518,
+  "unmitigated_max": 5767,
+  "unmitigated_hits": 68,
+  "unmitigated_rel_p05": 0.95,
+  "unmitigated_rel_p95": 1.1694117647058824,
+  "unmitigated_rel_hits": 67,
+  "abilities": {
+   "1330887": {
+    "id": 1330887,
+    "tick": false,
+    "school": "8",
+    "name": "Thorns Aura",
+    "per_minute": 49.301635959267024,
+    "outcomes": {
+     "hit": 157,
+     "partial resist": 636,
+     "miss": 7,
+     "block": 13
+    },
+    "landed_median": 120.0,
+    "landed_p05": 40,
+    "landed_p95": 152,
+    "unmitigated_p05": 145,
+    "unmitigated_median": 159,
+    "unmitigated_p95": 172,
+    "first_median": 1.251,
+    "gap_median": 1.134,
+    "gap_p10": 1.014,
+    "gap_p90": 1.647
+   },
+   "1250494": {
+    "id": 1250494,
+    "tick": false,
+    "school": "8",
+    "name": "Wild Slash",
+    "per_minute": 2.8501560763659906,
+    "outcomes": {
+     "partial resist": 40,
+     "hit": 7
+    },
+    "landed_median": 5060,
+    "landed_p05": 3985,
+    "landed_p95": 5693,
+    "unmitigated_p05": 6326,
+    "unmitigated_median": 6326,
+    "unmitigated_p95": 6326,
+    "first_median": 12.814,
+    "gap_median": 20.62,
+    "gap_p10": 18.196,
+    "gap_p90": 21.789
+   },
+   "1250396": {
+    "id": 1250396,
+    "tick": false,
+    "school": "8",
+    "name": "Heaven's Wrath",
+    "per_minute": 0.1212832372921698,
+    "outcomes": {
+     "partial resist": 1,
+     "hit": 1
+    },
+    "landed_median": 2581.0,
+    "landed_p05": 2327,
+    "landed_p95": 2835,
+    "unmitigated_p05": 3427,
+    "unmitigated_median": 3427,
+    "unmitigated_p95": 3427,
+    "first_median": 57.679,
+    "gap_median": 60.68,
+    "gap_p10": 60.516,
+    "gap_p90": 60.753
+   }
+  },
+  "dtps": 827.7277737097359,
+  "boss_dtps": 791.6844169737913,
+  "hps_effective": 834.3346780612268,
+  "hps_total": 1052.450452007465,
+  "absorbs_ps": 34.90531569268647,
+  "hps_raw": 1087.3557677001515,
+  "own_share": 0.031905811401929295,
+  "heals_ps": 1.6747193682760448,
+  "healers_median": 4.5,
+  "deaths": 0,
+  "healers_hps": 1053.776482068526,
+  "healers_heals_ps": 1.470559252167559,
+  "file_healing": {
+   "healers": 4.5,
+   "hpsEach": 234.17255157078358,
+   "castSeconds": 3.06006030927835
+  }
+ },
+ "3338": {
+  "name": "Old Gloomlurker",
+  "fights": 6,
+  "reports": [
+   "njhwz4NZKFgBRfk6:8",
+   "Gym9MgRZ4vzWLfVP:12",
+   "W2v41cTyMB9jFGQ3:15",
+   "ZBj3dfDGLcTVaFPW:5",
+   "6MQLHpVyKTnBvANb:20",
+   "tDhWdJAC9FGYpfrz:13"
+  ],
+  "tank_classes": {
+   "Warrior": 4,
+   "Paladin": 1,
+   "Druid": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 211.754,
+  "length_p10": 197.53,
+  "length_p90": 232.934,
+  "tanking_seconds": 1113.146,
+  "tanking_median": 166.07049999999998,
+  "stint_median": 63.59925,
+  "lengths": [
+   211.659,
+   286.801,
+   232.934,
+   211.849,
+   197.53,
+   208.555
+  ],
+  "tankings": [
+   165.78,
+   275.875,
+   166.361,
+   197.473,
+   162.919,
+   144.738
+  ],
+  "stints": [
+   59.122,
+   211.938,
+   61.494,
+   65.7045,
+   91.135,
+   38.238
+  ],
+  "dates": [
+   1797176144035,
+   1797174929469,
+   1797174089648,
+   1797172992820,
+   1797171310184,
+   1797170971133
+  ],
+  "swings": {
+   "crush": 48,
+   "block": 186,
+   "parry": 54,
+   "dodge": 68,
+   "hit": 102,
+   "miss": 46,
+   "crit": 6
+  },
+  "swing_gap_median": 2.011,
+  "hit_median": 1655.5,
+  "unmitigated_min": 4254,
+  "unmitigated_p05": 4271,
+  "unmitigated_median": 4429.5,
+  "unmitigated_p95": 5394,
+  "unmitigated_max": 5402,
+  "unmitigated_hits": 102,
+  "unmitigated_rel_p05": 0.8263632053105737,
+  "unmitigated_rel_p95": 1.2077772664519097,
+  "unmitigated_rel_hits": 102,
+  "abilities": {
+   "1271848": {
+    "id": 1271848,
+    "tick": false,
+    "school": "1",
+    "name": "Gruesome Wail",
+    "per_minute": 2.7489655445017993,
+    "outcomes": {
+     "hit": 17,
+     "miss": 3,
+     "block": 22,
+     "dodge": 7,
+     "parry": 2
+    },
+    "landed_median": 658,
+    "landed_p05": 545,
+    "landed_p95": 768,
+    "unmitigated_p05": 2010,
+    "unmitigated_median": 2010,
+    "unmitigated_p95": 2010,
+    "first_median": 18.072499999999998,
+    "gap_median": 18.2025,
+    "gap_p10": 15.806,
+    "gap_p90": 19.468
+   },
+   "1306438": {
+    "id": 1306438,
+    "tick": false,
+    "school": "1",
+    "name": "Mournful Blow",
+    "per_minute": 1.6170385555892939,
+    "outcomes": {
+     "parry": 3,
+     "dodge": 5,
+     "block": 15,
+     "hit": 7
+    },
+    "landed_median": 3768.5,
+    "landed_p05": 3394,
+    "landed_p95": 4115,
+    "unmitigated_p05": 10792,
+    "unmitigated_median": 10792,
+    "unmitigated_p95": 10792,
+    "first_median": 35.2315,
+    "gap_median": 35.192,
+    "gap_p10": 35.14,
+    "gap_p90": 36.534
+   }
+  },
+  "dtps": 690.2463827745867,
+  "boss_dtps": 639.9987063691556,
+  "hps_effective": 594.9399270176599,
+  "hps_total": 779.569795875833,
+  "absorbs_ps": 19.64881515991613,
+  "hps_raw": 799.2186110357492,
+  "own_share": 0.036834432888709634,
+  "heals_ps": 1.4813869878704142,
+  "healers_median": 4.0,
+  "deaths": 3,
+  "healers_hps": 770.5035997074957,
+  "healers_heals_ps": 1.2918341349652247,
+  "file_healing": {
+   "healers": 4.0,
+   "hpsEach": 192.62589992687393,
+   "castSeconds": 3.096372739916551
+  }
+ },
+ "3339": {
+  "name": "Time-Lost Battalion",
+  "fights": 6,
+  "reports": [
+   "9QCyhxv6c1q8W7Ga:40",
+   "krVAZXqgDY3KLGbP:27",
+   "tDhWdJAC9FGYpfrz:30",
+   "At8PJyTQV6jpbdxm:4",
+   "6GJfdCFnAcv3HNha:72",
+   "W2v41cTyMB9jFGQ3:5"
+  ],
+  "tank_classes": {
+   "Warrior": 6
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 409.377,
+  "length_p10": 352.438,
+  "length_p90": 457.773,
+  "tanking_seconds": 1123.316,
+  "tanking_median": 178.04399999999998,
+  "stint_median": 35.449749999999995,
+  "lengths": [
+   358.979,
+   483.334,
+   457.773,
+   352.438,
+   385.975,
+   432.779
+  ],
+  "tankings": [
+   119.373,
+   192.769,
+   279.958,
+   163.319,
+   145.388,
+   222.509
+  ],
+  "stints": [
+   36.602,
+   32.486,
+   41.787,
+   33.603,
+   34.2975,
+   41.634
+  ],
+  "dates": [
+   1797175762893,
+   1797175444691,
+   1797174798112,
+   1797174237640,
+   1797173067975,
+   1797172252293
+  ],
+  "swings": {
+   "miss": 95,
+   "dodge": 87,
+   "block": 277,
+   "parry": 74,
+   "hit": 53,
+   "crush": 30,
+   "crit": 4
+  },
+  "swing_gap_median": 1.8094999999999999,
+  "hit_median": 1068,
+  "unmitigated_min": 2265,
+  "unmitigated_p05": 2586,
+  "unmitigated_median": 2900,
+  "unmitigated_p95": 8355,
+  "unmitigated_max": 8597,
+  "unmitigated_hits": 53,
+  "unmitigated_rel_p05": 0.826417004048583,
+  "unmitigated_rel_p95": 2.6991974317817014,
+  "unmitigated_rel_hits": 53,
+  "abilities": {
+   "1290793 tick": {
+    "id": 1290793,
+    "tick": true,
+    "school": "4",
+    "name": "Chaos Brand",
+    "per_minute": 5.8220482927333,
+    "outcomes": {
+     "hit": 109
+    },
+    "landed_median": 613,
+    "landed_p05": 245,
+    "landed_p95": 633,
+    "unmitigated_p05": 672,
+    "unmitigated_median": 685,
+    "unmitigated_p95": 703,
+    "first_median": 10.035499999999999,
+    "gap_median": 1.992,
+    "gap_p10": 1.003,
+    "gap_p90": 20.361
+   },
+   "1313148 tick": {
+    "id": 1313148,
+    "tick": true,
+    "school": "4",
+    "name": "Fel Fire",
+    "per_minute": 4.273062967143707,
+    "outcomes": {
+     "partial resist": 69,
+     "hit": 11
+    },
+    "landed_median": 742.0,
+    "landed_p05": 259,
+    "landed_p95": 928,
+    "unmitigated_p05": 1031,
+    "unmitigated_median": 1031,
+    "unmitigated_p95": 1031,
+    "first_median": 11.046,
+    "gap_median": 1.499,
+    "gap_p10": 1.006,
+    "gap_p90": 10.817
+   },
+   "1291146": {
+    "id": 1291146,
+    "tick": false,
+    "school": "64",
+    "name": "Phasic Rend",
+    "per_minute": 2.724077641554113,
+    "outcomes": {
+     "hit": 47,
+     "resist": 4
+    },
+    "landed_median": 818,
+    "landed_p05": 739,
+    "landed_p95": 931,
+    "unmitigated_p05": 824,
+    "unmitigated_median": 930,
+    "unmitigated_p95": 1034,
+    "first_median": 132.63400000000001,
+    "gap_median": 9.702,
+    "gap_p10": 6.064,
+    "gap_p90": 35.321
+   },
+   "1313153 tick": {
+    "id": 1313153,
+    "tick": true,
+    "school": "32",
+    "name": "Curse of the Mountain",
+    "per_minute": 0.5875461579822596,
+    "outcomes": {
+     "hit": 11
+    },
+    "landed_median": 229,
+    "landed_p05": 224,
+    "landed_p95": 253,
+    "unmitigated_p05": 249,
+    "unmitigated_median": 254,
+    "unmitigated_p95": 281,
+    "first_median": 95.49799999999999,
+    "gap_median": 2.0045,
+    "gap_p10": 1.99,
+    "gap_p90": 8.984
+   },
+   "1313152": {
+    "id": 1313152,
+    "tick": false,
+    "school": "32",
+    "name": "Curse of the Mountain",
+    "per_minute": 0.21365314835718532,
+    "outcomes": {
+     "resist": 4
+    },
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 114.23349999999999,
+    "gap_median": 157.666,
+    "gap_p10": 43.668,
+    "gap_p90": 196.806
+   },
+   "1290793": {
+    "id": 1290793,
+    "tick": false,
+    "school": "4",
+    "name": "Chaos Brand",
+    "per_minute": 0.10682657417859266,
+    "outcomes": {
+     "resist": 2
+    },
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 10.035499999999999,
+    "gap_median": 1.992,
+    "gap_p10": 1.003,
+    "gap_p90": 20.361
+   },
+   "1291139": {
+    "id": 1291139,
+    "tick": false,
+    "school": "1",
+    "name": "Avalanche Wave",
+    "per_minute": 0.10682657417859266,
+    "outcomes": {
+     "hit": 2
+    },
+    "landed_median": 578.0,
+    "landed_p05": 328,
+    "landed_p95": 828,
+    "unmitigated_p05": 2143,
+    "unmitigated_median": 2188.0,
+    "unmitigated_p95": 2233,
+    "first_median": 143.74450000000002,
+    "gap_median": 0,
+    "gap_p10": 0,
+    "gap_p90": 0
+   },
+   "1291152": {
+    "id": 1291152,
+    "tick": false,
+    "school": "64",
+    "name": "Prismatic Aegis",
+    "per_minute": 0.05341328708929633,
+    "outcomes": {
+     "partial resist": 1
+    },
+    "landed_median": 2307,
+    "landed_p05": 2307,
+    "landed_p95": 2307,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 162.3745,
+    "gap_median": 2.004,
+    "gap_p10": 1.989,
+    "gap_p90": 40.105
+   },
+   "1313148": {
+    "id": 1313148,
+    "tick": false,
+    "school": "4",
+    "name": "Fel Fire",
+    "per_minute": 0.05341328708929633,
+    "outcomes": {
+     "miss": 1
+    },
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 11.046,
+    "gap_median": 1.499,
+    "gap_p10": 1.006,
+    "gap_p90": 10.817
+   }
+  },
+  "dtps": 682.7651346548968,
+  "boss_dtps": 633.8109668161052,
+  "hps_effective": 593.7581232707448,
+  "hps_total": 707.3023085222679,
+  "absorbs_ps": 19.586652375644967,
+  "hps_raw": 726.888960897913,
+  "own_share": 0.011352709295125132,
+  "heals_ps": 1.232956710311257,
+  "healers_median": 4.5,
+  "deaths": 0,
+  "healers_hps": 718.8591634054887,
+  "healers_heals_ps": 1.1661901014496365,
+  "file_healing": {
+   "healers": 4.5,
+   "hpsEach": 159.74648075677527,
+   "castSeconds": 3.858719083969466
+  }
+ },
+ "3340": {
+  "name": "Sylvestris Dusksong",
+  "fights": 6,
+  "reports": [
+   "ZBj3dfDGLcTVaFPW:24",
+   "At8PJyTQV6jpbdxm:11",
+   "1WAw4a2t9nHYMzdy:33",
+   "9WBkqmXCVFctfphQ:37",
+   "t2X7NCwg9bn4vPZ3:32",
+   "vpmdL9YRrHMZkgDb:12"
+  ],
+  "tank_classes": {
+   "Paladin": 2,
+   "Warrior": 4
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 309.7045,
+  "length_p10": 243.734,
+  "length_p90": 354.605,
+  "tanking_seconds": 1398.0415,
+  "tanking_median": 240.23874999999998,
+  "stint_median": 193.21800000000002,
+  "lengths": [
+   263.173,
+   305.769,
+   313.64,
+   354.605,
+   243.734,
+   411.629
+  ],
+  "tankings": [
+   201.83,
+   240.5845,
+   239.893,
+   287.936,
+   184.606,
+   243.192
+  ],
+  "stints": [
+   201.83,
+   240.5845,
+   97.585,
+   264.033,
+   184.606,
+   126.831
+  ],
+  "dates": [
+   1797175610119,
+   1797175290652,
+   1797170501503,
+   1797166334368,
+   1797163818231,
+   1797159929942
+  ],
+  "swings": {
+   "hit": 48,
+   "miss": 60,
+   "block": 266,
+   "dodge": 58,
+   "parry": 52,
+   "crush": 38,
+   "crit": 4
+  },
+  "swing_gap_median": 2.737,
+  "hit_median": 1278.5,
+  "unmitigated_min": 3201,
+  "unmitigated_p05": 3229,
+  "unmitigated_median": 3603.0,
+  "unmitigated_p95": 4380,
+  "unmitigated_max": 4480,
+  "unmitigated_hits": 48,
+  "unmitigated_rel_p05": 0.8519218651543793,
+  "unmitigated_rel_p95": 1.2171460800902425,
+  "unmitigated_rel_hits": 48,
+  "abilities": {
+   "1272982 tick": {
+    "id": 1272982,
+    "tick": true,
+    "school": "1",
+    "name": "Rupture",
+    "per_minute": 33.046229314365846,
+    "outcomes": {
+     "hit": 770
+    },
+    "landed_median": 201.0,
+    "landed_p05": 163,
+    "landed_p95": 620,
+    "unmitigated_p05": 574,
+    "unmitigated_median": 621.0,
+    "unmitigated_p95": 1670,
+    "first_median": 71.63900000000001,
+    "gap_median": 1.986,
+    "gap_p10": 1.003,
+    "gap_p90": 2.129
+   },
+   "1307008": {
+    "id": 1307008,
+    "tick": false,
+    "school": "8",
+    "name": "Lightning Aura",
+    "per_minute": 16.523114657182923,
+    "outcomes": {
+     "partial resist": 286,
+     "hit": 90,
+     "block": 6,
+     "miss": 3
+    },
+    "landed_median": 143.0,
+    "landed_p05": 50,
+    "landed_p95": 169,
+    "unmitigated_p05": 178,
+    "unmitigated_median": 185.0,
+    "unmitigated_p95": 195,
+    "first_median": 123.931,
+    "gap_median": 2.499,
+    "gap_p10": 2.489,
+    "gap_p90": 2.511
+   },
+   "1272982": {
+    "id": 1272982,
+    "tick": false,
+    "school": "1",
+    "name": "Rupture",
+    "per_minute": 4.978392987618751,
+    "outcomes": {
+     "miss": 9,
+     "block": 54,
+     "hit": 25,
+     "parry": 12,
+     "dodge": 15,
+     "immune": 1
+    },
+    "landed_median": 404,
+    "landed_p05": 313,
+    "landed_p95": 567,
+    "unmitigated_p05": 1389,
+    "unmitigated_median": 1498,
+    "unmitigated_p95": 1579,
+    "first_median": 71.63900000000001,
+    "gap_median": 1.986,
+    "gap_p10": 1.003,
+    "gap_p90": 2.129
+   },
+   "1272962": {
+    "id": 1272962,
+    "tick": false,
+    "school": "8",
+    "name": "Storm Leap",
+    "per_minute": 0.6866748948439656,
+    "outcomes": {
+     "block": 3,
+     "parry": 1,
+     "dodge": 3,
+     "hit": 8,
+     "miss": 1
+    },
+    "landed_median": 2512,
+    "landed_p05": 2214,
+    "landed_p95": 2512,
+    "unmitigated_p05": 2791,
+    "unmitigated_median": 2791.0,
+    "unmitigated_p95": 2791,
+    "first_median": 73.7185,
+    "gap_median": 16.3935,
+    "gap_p10": 14.731,
+    "gap_p90": 17.44
+   }
+  },
+  "dtps": 623.5165408179943,
+  "boss_dtps": 514.1721472502783,
+  "hps_effective": 602.1716808835789,
+  "hps_total": 844.3905277489974,
+  "absorbs_ps": 17.555272858495258,
+  "hps_raw": 861.9458006074926,
+  "own_share": 0.016836186237444865,
+  "heals_ps": 1.4649064423337934,
+  "healers_median": 5.0,
+  "deaths": 0,
+  "healers_hps": 847.7294844251762,
+  "healers_heals_ps": 1.3590440627120153,
+  "file_healing": {
+   "healers": 5.0,
+   "hpsEach": 169.54589688503523,
+   "castSeconds": 3.679056578947369
+  }
+ },
+ "3341": {
+  "name": "Anara Chillwind",
+  "fights": 6,
+  "reports": [
+   "6GJfdCFnAcv3HNha:89",
+   "vX1ABaCLcbz6mf8D:10",
+   "N4a9ch2TCbMWPRVQ:10",
+   "9WBkqmXCVFctfphQ:51",
+   "qXRF8NgM9ayc2dYW:29",
+   "tWbAZaprjR2m9gBT:35"
+  ],
+  "tank_classes": {
+   "Warrior": 2,
+   "Druid": 3,
+   "Paladin": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 167.47449999999998,
+  "length_p10": 143.942,
+  "length_p90": 205.232,
+  "tanking_seconds": 523.567,
+  "tanking_median": 86.61925,
+  "stint_median": 44.08,
+  "lengths": [
+   148.875,
+   152.671,
+   238.112,
+   205.232,
+   182.278,
+   143.942
+  ],
+  "tankings": [
+   67.519,
+   86.5095,
+   86.729,
+   103.0595,
+   69.6685,
+   110.0815
+  ],
+  "stints": [
+   47.16,
+   31.2835,
+   17.919,
+   43.0645,
+   45.0955,
+   61.2605
+  ],
+  "dates": [
+   1797175981106,
+   1797175716922,
+   1797173310679,
+   1797169053739,
+   1797167854058,
+   1797082569291
+  ],
+  "swings": {
+   "hit": 83,
+   "crush": 27,
+   "block": 53,
+   "dodge": 36,
+   "parry": 17,
+   "miss": 16,
+   "crit": 4,
+   "immune": 1
+  },
+  "swing_gap_median": 2.008,
+  "hit_median": 1294,
+  "unmitigated_min": 3597,
+  "unmitigated_p05": 3613,
+  "unmitigated_median": 4326,
+  "unmitigated_p95": 4717,
+  "unmitigated_max": 4784,
+  "unmitigated_hits": 83,
+  "unmitigated_rel_p05": 0.8395148122229997,
+  "unmitigated_rel_p95": 1.1,
+  "unmitigated_rel_hits": 83,
+  "abilities": {
+   "1293991 tick": {
+    "id": 1293991,
+    "tick": true,
+    "school": "32",
+    "name": "Singularity",
+    "per_minute": 5.1569331145775035,
+    "outcomes": {
+     "partial resist": 35,
+     "hit": 10
+    },
+    "landed_median": 108,
+    "landed_p05": 88,
+    "landed_p95": 132,
+    "unmitigated_p05": 142,
+    "unmitigated_median": 146.0,
+    "unmitigated_p95": 150,
+    "first_median": 142.8825,
+    "gap_median": 1.013,
+    "gap_p10": 1.003,
+    "gap_p90": 1.057
+   },
+   "1270651": {
+    "id": 1270651,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Fire",
+    "per_minute": 1.0313866229155009,
+    "outcomes": {
+     "resist": 5,
+     "hit": 3,
+     "block": 1
+    },
+    "landed_median": 2967.5,
+    "landed_p05": 2536,
+    "landed_p95": 3228,
+    "unmitigated_p05": 3085,
+    "unmitigated_median": 3159,
+    "unmitigated_p95": 3228,
+    "first_median": 93.34,
+    "gap_median": 31.565,
+    "gap_p10": 31.547,
+    "gap_p90": 32.7
+   },
+   "1271100": {
+    "id": 1271100,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Venting",
+    "per_minute": 0.916788109258223,
+    "outcomes": {
+     "partial resist": 7,
+     "hit": 1
+    },
+    "landed_median": 1423.5,
+    "landed_p05": 1206,
+    "landed_p95": 1675,
+    "unmitigated_p05": 1675,
+    "unmitigated_median": 1675,
+    "unmitigated_p95": 1675,
+    "first_median": 45.614,
+    "gap_median": 4.003,
+    "gap_p10": 3.999,
+    "gap_p90": 110.383
+   },
+   "1271351 tick": {
+    "id": 1271351,
+    "tick": true,
+    "school": "64",
+    "name": "Lunar Mark",
+    "per_minute": 0.802189595600945,
+    "outcomes": {
+     "hit": 7
+    },
+    "landed_median": 650,
+    "landed_p05": 634,
+    "landed_p95": 701,
+    "unmitigated_p05": 766,
+    "unmitigated_median": 782,
+    "unmitigated_p95": 796,
+    "first_median": 14.1755,
+    "gap_median": 1.99,
+    "gap_p10": 1.003,
+    "gap_p90": 14.872
+   },
+   "1271047": {
+    "id": 1271047,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Venting",
+    "per_minute": 0.6875910819436671,
+    "outcomes": {
+     "partial resist": 6
+    },
+    "landed_median": 2233.0,
+    "landed_p05": 1953,
+    "landed_p95": 2512,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 112.8245,
+    "gap_median": 4.005,
+    "gap_p10": 3.991,
+    "gap_p90": 8.003
+   },
+   "1270650": {
+    "id": 1270650,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Fire",
+    "per_minute": 0.5729925682863893,
+    "outcomes": {
+     "hit": 4,
+     "resist": 1
+    },
+    "landed_median": 2628.0,
+    "landed_p05": 2282,
+    "landed_p95": 2791,
+    "unmitigated_p05": 2725,
+    "unmitigated_median": 2775.0,
+    "unmitigated_p95": 2812,
+    "first_median": 9.8845,
+    "gap_median": 32.716,
+    "gap_p10": 31.6,
+    "gap_p90": 110.494
+   },
+   "1294848": {
+    "id": 1294848,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Cascade",
+    "per_minute": 0.34379554097183357,
+    "outcomes": {
+     "hit": 3
+    },
+    "landed_median": 1436,
+    "landed_p05": 1286,
+    "landed_p95": 1458,
+    "unmitigated_p05": 1429,
+    "unmitigated_median": 1436,
+    "unmitigated_p95": 1458,
+    "first_median": 70.224,
+    "gap_median": 3.002,
+    "gap_p10": 2.986,
+    "gap_p90": 3.012
+   },
+   "1270830": {
+    "id": 1270830,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Expulsion",
+    "per_minute": 0.22919702731455574,
+    "outcomes": {
+     "partial resist": 2
+    },
+    "landed_median": 3165.0,
+    "landed_p05": 2904,
+    "landed_p95": 3426,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 21.954,
+    "gap_median": 37.1005,
+    "gap_p10": 26.094,
+    "gap_p90": 107.498
+   },
+   "1271008": {
+    "id": 1271008,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Expulsion",
+    "per_minute": 0.22919702731455574,
+    "outcomes": {
+     "partial resist": 2
+    },
+    "landed_median": 2620.0,
+    "landed_p05": 2343,
+    "landed_p95": 2897,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 112.458,
+    "gap_median": 30.8035,
+    "gap_p10": 28.982,
+    "gap_p90": 32.625
+   },
+   "1271352 tick": {
+    "id": 1271352,
+    "tick": true,
+    "school": "32",
+    "name": "Umbral Mark",
+    "per_minute": 0.22919702731455574,
+    "outcomes": {
+     "hit": 2
+    },
+    "landed_median": 1605.0,
+    "landed_p05": 1519,
+    "landed_p95": 1691,
+    "unmitigated_p05": 1688,
+    "unmitigated_median": 1689.5,
+    "unmitigated_p95": 1691,
+    "first_median": 86.654,
+    "gap_median": 28.5225,
+    "gap_p10": 2.992,
+    "gap_p90": 32.721
+   },
+   "1294928": {
+    "id": 1294928,
+    "tick": false,
+    "school": "32",
+    "name": "Gravity Well",
+    "per_minute": 0.11459851365727787,
+    "outcomes": {
+     "hit": 1
+    },
+    "landed_median": 2909,
+    "landed_p05": 2909,
+    "landed_p95": 2909,
+    "unmitigated_p05": 3907,
+    "unmitigated_median": 3907,
+    "unmitigated_p95": 3907,
+    "first_median": 153.555,
+    "gap_median": 1.212,
+    "gap_p10": 1.212,
+    "gap_p90": 1.212
+   }
+  },
+  "dtps": 620.3847836093565,
+  "boss_dtps": 619.2636281507429,
+  "hps_effective": 556.5515015270252,
+  "hps_total": 829.0151976728862,
+  "absorbs_ps": 24.405663458544943,
+  "hps_raw": 853.4208611314311,
+  "own_share": 0.07700123259109079,
+  "heals_ps": 1.5680896618770854,
+  "healers_median": 4.5,
+  "deaths": 0,
+  "healers_hps": 789.585669073872,
+  "healers_heals_ps": 1.283503352961512,
+  "file_healing": {
+   "healers": 4.5,
+   "hpsEach": 175.463482016416,
+   "castSeconds": 3.5060290178571427
+  }
+ },
+ "3342": {
+  "name": "Elder Minderel",
+  "fights": 2,
+  "reports": [
+   "t2X7NCwg9bn4vPZ3:38",
+   "tWbAZaprjR2m9gBT:41"
+  ],
+  "tank_classes": {
+   "Paladin": 1,
+   "Druid": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 320.4995,
+  "length_p10": 310.64,
+  "length_p90": 330.359,
+  "tanking_seconds": 210.14100000000002,
+  "tanking_median": 105.07050000000001,
+  "stint_median": 26.121499999999997,
+  "lengths": [
+   330.359,
+   310.64
+  ],
+  "tankings": [
+   104.801,
+   105.34
+  ],
+  "stints": [
+   25.851,
+   26.392
+  ],
+  "dates": [
+   1797165667267,
+   1797084108585
+  ],
+  "swings": {
+   "crush": 22,
+   "dodge": 19,
+   "hit": 41,
+   "parry": 5,
+   "block": 11,
+   "miss": 7,
+   "crit": 3
+  },
+  "swing_gap_median": 1.994,
+  "hit_median": 1727,
+  "unmitigated_min": 4038,
+  "unmitigated_p05": 4066,
+  "unmitigated_median": 4836,
+  "unmitigated_p95": 4980,
+  "unmitigated_max": 5013,
+  "unmitigated_hits": 41,
+  "unmitigated_rel_p05": 0.9656092803613592,
+  "unmitigated_rel_p95": 1.035257184255011,
+  "unmitigated_rel_hits": 41,
+  "abilities": {
+   "1331079 tick": {
+    "id": 1331079,
+    "tick": true,
+    "school": "64",
+    "name": "Moonfire",
+    "per_minute": 1.99865804388482,
+    "outcomes": {
+     "hit": 5,
+     "partial resist": 2
+    },
+    "landed_median": 1066,
+    "landed_p05": 959,
+    "landed_p95": 1288,
+    "unmitigated_p05": 1288,
+    "unmitigated_median": 1288,
+    "unmitigated_p95": 1288,
+    "first_median": 130.27700000000002,
+    "gap_median": 3.0035,
+    "gap_p10": 2.99,
+    "gap_p90": 11.085
+   },
+   "1331079": {
+    "id": 1331079,
+    "tick": false,
+    "school": "64",
+    "name": "Moonfire",
+    "per_minute": 0.8565677330934943,
+    "outcomes": {
+     "partial resist": 2,
+     "hit": 1
+    },
+    "landed_median": 1675,
+    "landed_p05": 1642,
+    "landed_p95": 2206,
+    "unmitigated_p05": 2206,
+    "unmitigated_median": 2206,
+    "unmitigated_p95": 2206,
+    "first_median": 130.27700000000002,
+    "gap_median": 3.0035,
+    "gap_p10": 2.99,
+    "gap_p90": 11.085
+   }
+  },
+  "dtps": 803.6223297690598,
+  "boss_dtps": 743.1581652319156,
+  "hps_effective": 659.7284680286093,
+  "hps_total": 808.4714548802946,
+  "absorbs_ps": 38.740655083967425,
+  "hps_raw": 847.212109964262,
+  "own_share": 0.07817861830681665,
+  "heals_ps": 1.3705083729495908,
+  "healers_median": 4.5,
+  "deaths": 0,
+  "healers_hps": 784.0069286812187,
+  "healers_heals_ps": 1.2277470841006752,
+  "file_healing": {
+   "healers": 4.5,
+   "hpsEach": 174.2237619291597,
+   "castSeconds": 3.66525
+  }
+ },
+ "3343": {
+  "name": "Tracker Stillwind",
+  "fights": 2,
+  "reports": [
+   "t2X7NCwg9bn4vPZ3:48",
+   "tWbAZaprjR2m9gBT:48"
+  ],
+  "tank_classes": {
+   "Paladin": 1,
+   "Druid": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 265.7155,
+  "length_p10": 253.789,
+  "length_p90": 277.642,
+  "tanking_seconds": 297.808,
+  "tanking_median": 148.904,
+  "stint_median": 53.3795,
+  "lengths": [
+   253.789,
+   277.642
+  ],
+  "tankings": [
+   137.804,
+   160.004
+  ],
+  "stints": [
+   33.182,
+   73.577
+  ],
+  "dates": [
+   1797168774921,
+   1797086440731
+  ],
+  "swings": {
+   "miss": 75,
+   "block": 49,
+   "dodge": 53,
+   "parry": 16,
+   "crit": 6,
+   "hit": 59,
+   "crush": 26
+  },
+  "swing_gap_median": 0.957,
+  "hit_median": 960,
+  "unmitigated_min": 1986,
+  "unmitigated_p05": 2069,
+  "unmitigated_median": 4116,
+  "unmitigated_p95": 5139,
+  "unmitigated_max": 14358,
+  "unmitigated_hits": 59,
+  "unmitigated_rel_p05": 0.5051020408163265,
+  "unmitigated_rel_p95": 1.2558309037900874,
+  "unmitigated_rel_hits": 59,
+  "abilities": {
+   "1289375 tick": {
+    "id": 1289375,
+    "tick": true,
+    "school": "16",
+    "name": "Biting Chill",
+    "per_minute": 19.9457368505883,
+    "outcomes": {
+     "hit": 99
+    },
+    "landed_median": 146,
+    "landed_p05": 120,
+    "landed_p95": 146,
+    "unmitigated_p05": 146,
+    "unmitigated_median": 146,
+    "unmitigated_p95": 146,
+    "first_median": 0.044,
+    "gap_median": 1.239,
+    "gap_p10": 1.026,
+    "gap_p90": 1.757
+   },
+   "1294273 tick": {
+    "id": 1294273,
+    "tick": true,
+    "school": "16",
+    "name": "Chilling Blade",
+    "per_minute": 10.275076559393971,
+    "outcomes": {
+     "hit": 51
+    },
+    "landed_median": 741,
+    "landed_p05": 348,
+    "landed_p95": 2105,
+    "unmitigated_p05": 421,
+    "unmitigated_median": 842,
+    "unmitigated_p95": 2105,
+    "first_median": 48.418499999999995,
+    "gap_median": 1.998,
+    "gap_p10": 1.764,
+    "gap_p90": 2.161
+   },
+   "1294269": {
+    "id": 1294269,
+    "tick": false,
+    "school": "4",
+    "name": "Burning Blade",
+    "per_minute": 5.641218503196691,
+    "outcomes": {
+     "partial resist": 26,
+     "hit": 2
+    },
+    "landed_median": 2716.5,
+    "landed_p05": 1750,
+    "landed_p95": 3556,
+    "unmitigated_p05": 3556,
+    "unmitigated_median": 3652.5,
+    "unmitigated_p95": 3749,
+    "first_median": 2.464,
+    "gap_median": 7.848,
+    "gap_p10": 6.046,
+    "gap_p90": 47.649
+   },
+   "1287976 tick": {
+    "id": 1287976,
+    "tick": true,
+    "school": "1",
+    "name": "Serrated Barb",
+    "per_minute": 4.230913877397518,
+    "outcomes": {
+     "hit": 21
+    },
+    "landed_median": 989,
+    "landed_p05": 941,
+    "landed_p95": 1226,
+    "unmitigated_p05": 1174,
+    "unmitigated_median": 1196,
+    "unmitigated_p95": 1230,
+    "first_median": 12.795,
+    "gap_median": 3.0025,
+    "gap_p10": 2.985,
+    "gap_p90": 14.131
+   },
+   "1288847": {
+    "id": 1288847,
+    "tick": false,
+    "school": "16",
+    "name": "Freezing Arrow",
+    "per_minute": 1.6117767151990545,
+    "outcomes": {
+     "partial resist": 8
+    },
+    "landed_median": 898.0,
+    "landed_p05": 802,
+    "landed_p95": 1172,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 56.869,
+    "gap_median": 18.167,
+    "gap_p10": 16.486,
+    "gap_p90": 58.259
+   },
+   "1287976": {
+    "id": 1287976,
+    "tick": false,
+    "school": "1",
+    "name": "Serrated Barb",
+    "per_minute": 1.208832536399291,
+    "outcomes": {
+     "hit": 5,
+     "miss": 1
+    },
+    "landed_median": 2399,
+    "landed_p05": 2199,
+    "landed_p95": 2746,
+    "unmitigated_p05": 2721,
+    "unmitigated_median": 2746,
+    "unmitigated_p95": 2809,
+    "first_median": 12.795,
+    "gap_median": 3.0025,
+    "gap_p10": 2.985,
+    "gap_p90": 14.131
+   },
+   "1288908": {
+    "id": 1288908,
+    "tick": false,
+    "school": "1",
+    "name": "Pierce Armor",
+    "per_minute": 1.208832536399291,
+    "outcomes": {
+     "hit": 5,
+     "block": 1
+    },
+    "landed_median": 327.5,
+    "landed_p05": 281,
+    "landed_p95": 389,
+    "unmitigated_p05": 1302,
+    "unmitigated_median": 1302,
+    "unmitigated_p95": 1302,
+    "first_median": 61.799499999999995,
+    "gap_median": 45.521,
+    "gap_p10": 22.964,
+    "gap_p90": 69.169
+   },
+   "1294273": {
+    "id": 1294273,
+    "tick": false,
+    "school": "16",
+    "name": "Chilling Blade",
+    "per_minute": 1.007360446999409,
+    "outcomes": {
+     "resist": 5
+    },
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 48.418499999999995,
+    "gap_median": 1.998,
+    "gap_p10": 1.764,
+    "gap_p90": 2.161
+   },
+   "1289053": {
+    "id": 1289053,
+    "tick": false,
+    "school": "1",
+    "name": "Multi-Shot",
+    "per_minute": 0.8058883575995273,
+    "outcomes": {
+     "block": 2,
+     "hit": 2
+    },
+    "landed_median": 515.5,
+    "landed_p05": 419,
+    "landed_p95": 640,
+    "unmitigated_p05": 1840,
+    "unmitigated_median": 1881.0,
+    "unmitigated_p95": 1922,
+    "first_median": 12.9865,
+    "gap_median": 3.007,
+    "gap_p10": 1.002,
+    "gap_p90": 70.438
+   }
+  },
+  "dtps": 1136.6551603717833,
+  "boss_dtps": 1119.0062053403535,
+  "hps_effective": 973.2680116047924,
+  "hps_total": 1253.7708859399345,
+  "absorbs_ps": 32.60825766937087,
+  "hps_raw": 1286.3791436093054,
+  "own_share": 0.029899593714764732,
+  "heals_ps": 1.903911244828883,
+  "healers_median": 5.0,
+  "deaths": 1,
+  "healers_hps": 1248.8919035083006,
+  "healers_heals_ps": 1.605060978885725,
+  "file_healing": {
+   "healers": 5.0,
+   "hpsEach": 249.77838070166013,
+   "castSeconds": 3.1151464435146443
+  }
+ },
+ "3344": {
+  "name": "Ancient of Decay",
+  "fights": 6,
+  "reports": [
+   "NFxhCnfPXTkHW78L:19",
+   "hj6k2zqw8pTFytBC:11",
+   "ZBj3dfDGLcTVaFPW:13",
+   "gpTPQNvVfMWAHR78:16",
+   "9QCyhxv6c1q8W7Ga:29",
+   "krVAZXqgDY3KLGbP:18"
+  ],
+  "tank_classes": {
+   "Druid": 1,
+   "Paladin": 1,
+   "Warrior": 4
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 284.258,
+  "length_p10": 184.311,
+  "length_p90": 294.118,
+  "tanking_seconds": 649.846,
+  "tanking_median": 106.16300000000001,
+  "stint_median": 31.7705,
+  "lengths": [
+   337.787,
+   280.126,
+   184.311,
+   294.118,
+   200.731,
+   288.39
+  ],
+  "tankings": [
+   146.365,
+   114.766,
+   88.787,
+   127.703,
+   74.665,
+   97.56
+  ],
+  "stints": [
+   32.759,
+   34.542,
+   30.782,
+   33.92,
+   20.995,
+   23.409
+  ],
+  "dates": [
+   1797176050521,
+   1797175776064,
+   1797174100151,
+   1797172966766,
+   1797172363948,
+   1797171556298
+  ],
+  "swings": {
+   "crush": 21,
+   "dodge": 30,
+   "hit": 36,
+   "miss": 19,
+   "crit": 6,
+   "block": 72,
+   "parry": 15
+  },
+  "swing_gap_median": 3.0134999999999996,
+  "hit_median": 2273.0,
+  "unmitigated_min": 6077,
+  "unmitigated_p05": 6105,
+  "unmitigated_median": 7394.0,
+  "unmitigated_p95": 7927,
+  "unmitigated_max": 7986,
+  "unmitigated_hits": 36,
+  "unmitigated_rel_p05": 0.8448835763145167,
+  "unmitigated_rel_p95": 1.0813238443999171,
+  "unmitigated_rel_hits": 32,
+  "abilities": {
+   "1258277": {
+    "id": 1258277,
+    "tick": false,
+    "school": "1",
+    "name": "Putrid Strike",
+    "per_minute": 3.785512259827713,
+    "outcomes": {
+     "hit": 13,
+     "dodge": 5,
+     "miss": 4,
+     "block": 16,
+     "parry": 3
+    },
+    "landed_median": 3634,
+    "landed_p05": 1649,
+    "landed_p95": 4398,
+    "unmitigated_p05": 11164,
+    "unmitigated_median": 11164,
+    "unmitigated_p95": 11164,
+    "first_median": 9.019,
+    "gap_median": 13.41,
+    "gap_p10": 10.937,
+    "gap_p90": 21.949
+   },
+   "1258572": {
+    "id": 1258572,
+    "tick": false,
+    "school": "8",
+    "name": "Rotting Breath",
+    "per_minute": 2.5852278847603896,
+    "outcomes": {
+     "hit": 19,
+     "resist": 8,
+     "miss": 1
+    },
+    "landed_median": 3416,
+    "landed_p05": 2616,
+    "landed_p95": 7591,
+    "unmitigated_p05": 3163,
+    "unmitigated_median": 3163,
+    "unmitigated_p95": 3163,
+    "first_median": 15.729,
+    "gap_median": 19.2825,
+    "gap_p10": 15.976,
+    "gap_p90": 37.589
+   }
+  },
+  "dtps": 906.3624304835299,
+  "boss_dtps": 818.7308993207621,
+  "hps_effective": 811.2799032386134,
+  "hps_total": 1008.5174025846123,
+  "absorbs_ps": 32.82316117972566,
+  "hps_raw": 1041.340563764338,
+  "own_share": 0.0682335923684086,
+  "heals_ps": 1.8204313021854408,
+  "healers_median": 5.0,
+  "deaths": 1,
+  "healers_hps": 972.5257984199334,
+  "healers_heals_ps": 1.578835601050095,
+  "file_healing": {
+   "healers": 5.0,
+   "hpsEach": 194.50515968398668,
+   "castSeconds": 3.1668908382066276
+  }
+ },
+ "3345": {
+  "name": "Gharalis the Abyssal",
+  "fights": 6,
+  "reports": [
+   "1WAw4a2t9nHYMzdy:38",
+   "qXRF8NgM9ayc2dYW:50",
+   "TWbvzwHGtNYLPrhC:19",
+   "9WBkqmXCVFctfphQ:53",
+   "vpmdL9YRrHMZkgDb:29",
+   "2rNPZBkzvxtHKnyf:17"
+  ],
+  "tank_classes": {
+   "Warrior": 3,
+   "Druid": 3
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 209.8395,
+  "length_p10": 195.98,
+  "length_p90": 220.242,
+  "tanking_seconds": 492.1555,
+  "tanking_median": 65.696,
+  "stint_median": 25.09,
+  "lengths": [
+   211.37,
+   195.98,
+   208.309,
+   200.853,
+   220.242,
+   357.509
+  ],
+  "tankings": [
+   94.183,
+   68.871,
+   53.144,
+   62.521,
+   57.5705,
+   155.866
+  ],
+  "stints": [
+   24.66,
+   25.52,
+   12.838,
+   12.387,
+   28.5075,
+   37.994
+  ],
+  "dates": [
+   1797172965045,
+   1797171207686,
+   1797170442106,
+   1797169927662,
+   1797165872324,
+   1797164269484
+  ],
+  "swings": {
+   "hit": 99,
+   "block": 54,
+   "dodge": 43,
+   "crush": 34,
+   "parry": 6,
+   "miss": 16,
+   "crit": 4
+  },
+  "swing_gap_median": 1.99,
+  "hit_median": 1397,
+  "unmitigated_min": 4520,
+  "unmitigated_p05": 4545,
+  "unmitigated_median": 4866,
+  "unmitigated_p95": 5868,
+  "unmitigated_max": 6117,
+  "unmitigated_hits": 99,
+  "unmitigated_rel_p05": 0.8694568121104185,
+  "unmitigated_rel_p95": 1.202013974517057,
+  "unmitigated_rel_hits": 98,
+  "abilities": {
+   "1263086 tick": {
+    "id": 1263086,
+    "tick": true,
+    "school": "1",
+    "name": "Boiling Scream",
+    "per_minute": 26.57696601988599,
+    "outcomes": {
+     "hit": 218
+    },
+    "landed_median": 85.0,
+    "landed_p05": 55,
+    "landed_p95": 107,
+    "unmitigated_p05": 253,
+    "unmitigated_median": 284.0,
+    "unmitigated_p95": 315,
+    "first_median": 14.114,
+    "gap_median": 2.0,
+    "gap_p10": 1.989,
+    "gap_p90": 2.016
+   },
+   "1263129 tick": {
+    "id": 1263129,
+    "tick": true,
+    "school": "1",
+    "name": "Vicious Bite",
+    "per_minute": 24.260624944758312,
+    "outcomes": {
+     "hit": 199
+    },
+    "landed_median": 411,
+    "landed_p05": 212,
+    "landed_p95": 531,
+    "unmitigated_p05": 1375,
+    "unmitigated_median": 1443,
+    "unmitigated_p95": 1443,
+    "first_median": 20.7995,
+    "gap_median": 1.986,
+    "gap_p10": 1.003,
+    "gap_p90": 2.009
+   },
+   "1263129": {
+    "id": 1263129,
+    "tick": false,
+    "school": "1",
+    "name": "Vicious Bite",
+    "per_minute": 2.682079139621522,
+    "outcomes": {
+     "hit": 13,
+     "block": 2,
+     "dodge": 5,
+     "parry": 1,
+     "miss": 1
+    },
+    "landed_median": 3515,
+    "landed_p05": 2963,
+    "landed_p95": 4044,
+    "unmitigated_p05": 11722,
+    "unmitigated_median": 12308,
+    "unmitigated_p95": 12308,
+    "first_median": 20.7995,
+    "gap_median": 1.986,
+    "gap_p10": 1.003,
+    "gap_p90": 2.009
+   },
+   "1263086": {
+    "id": 1263086,
+    "tick": false,
+    "school": "1",
+    "name": "Boiling Scream",
+    "per_minute": 0.3657380644938439,
+    "outcomes": {
+     "hit": 2,
+     "miss": 1
+    },
+    "landed_median": 417.5,
+    "landed_p05": 409,
+    "landed_p95": 426,
+    "unmitigated_p05": 1296,
+    "unmitigated_median": 1307.5,
+    "unmitigated_p95": 1319,
+    "first_median": 14.114,
+    "gap_median": 2.0,
+    "gap_p10": 1.989,
+    "gap_p90": 2.016
+   },
+   "1263733": {
+    "id": 1263733,
+    "tick": false,
+    "school": "32",
+    "name": "Rotting Spit",
+    "per_minute": 0.3657380644938439,
+    "outcomes": {
+     "hit": 3
+    },
+    "landed_median": 1674,
+    "landed_p05": 704,
+    "landed_p95": 1675,
+    "unmitigated_p05": 1861,
+    "unmitigated_median": 1861,
+    "unmitigated_p95": 1954,
+    "first_median": 15.294,
+    "gap_median": 18.227,
+    "gap_p10": 1.804,
+    "gap_p90": 54.689
+   },
+   "1263738 tick": {
+    "id": 1263738,
+    "tick": true,
+    "school": "32",
+    "name": "Rotting Spit",
+    "per_minute": 0.24382537632922927,
+    "outcomes": {
+     "partial resist": 2
+    },
+    "landed_median": 737.0,
+    "landed_p05": 695,
+    "landed_p95": 779,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 36.2495,
+    "gap_median": 2.032,
+    "gap_p10": 1.002,
+    "gap_p90": 24.574
+   }
+  },
+  "dtps": 989.9635379468481,
+  "boss_dtps": 957.4555196477536,
+  "hps_effective": 733.249958600483,
+  "hps_total": 810.0671434130066,
+  "absorbs_ps": 32.65431352489203,
+  "hps_raw": 842.7214569378987,
+  "own_share": 0.052129658196192925,
+  "heals_ps": 1.3064976414974534,
+  "healers_median": 4.5,
+  "deaths": 1,
+  "healers_hps": 800.4929336358123,
+  "healers_heals_ps": 1.1480111468834544,
+  "file_healing": {
+   "healers": 4.5,
+   "hpsEach": 177.88731858573607,
+   "castSeconds": 3.919822566371682
+  }
+ },
+ "3346": {
+  "name": "Kathris the Haunted",
+  "fights": 4,
+  "reports": [
+   "1WAw4a2t9nHYMzdy:44",
+   "6GJfdCFnAcv3HNha:46",
+   "t2X7NCwg9bn4vPZ3:18",
+   "tWbAZaprjR2m9gBT:73"
+  ],
+  "tank_classes": {
+   "Warrior": 1,
+   "Paladin": 3
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 261.09250000000003,
+  "length_p10": 206.377,
+  "length_p90": 298.291,
+  "tanking_seconds": 216.933,
+  "tanking_median": 48.604,
+  "stint_median": 13.484,
+  "lengths": [
+   298.291,
+   295.588,
+   206.377,
+   226.597
+  ],
+  "tankings": [
+   95.369,
+   62.533,
+   24.356,
+   34.675
+  ],
+  "stints": [
+   17.715,
+   14.746,
+   10.48,
+   12.222
+  ],
+  "dates": [
+   1797174544516,
+   1797168582922,
+   1797160898194,
+   1797159185518
+  ],
+  "swings": {
+   "hit": 25,
+   "block": 38,
+   "dodge": 13,
+   "parry": 14,
+   "miss": 8,
+   "crush": 4
+  },
+  "swing_gap_median": 2.007,
+  "hit_median": 1667,
+  "unmitigated_min": 3949,
+  "unmitigated_p05": 4075,
+  "unmitigated_median": 4703,
+  "unmitigated_p95": 5146,
+  "unmitigated_max": 5161,
+  "unmitigated_hits": 25,
+  "unmitigated_rel_p05": 0.9576815811810355,
+  "unmitigated_rel_p95": 1.03027073118738,
+  "unmitigated_rel_hits": 25,
+  "abilities": {
+   "1269404": {
+    "id": 1269404,
+    "tick": false,
+    "school": "32",
+    "name": "Shrouding Bolt",
+    "per_minute": 1.6594985548533419,
+    "outcomes": {
+     "resist": 4,
+     "hit": 2
+    },
+    "landed_median": 5300.0,
+    "landed_p05": 4984,
+    "landed_p95": 5616,
+    "unmitigated_p05": 6025,
+    "unmitigated_median": 6407.5,
+    "unmitigated_p95": 6790,
+    "first_median": 6.266,
+    "gap_median": 26.726,
+    "gap_p10": 16.966,
+    "gap_p90": 58.261
+   },
+   "1269546": {
+    "id": 1269546,
+    "tick": false,
+    "school": "32",
+    "name": "Shriek",
+    "per_minute": 0.27658309247555696,
+    "outcomes": {
+     "hit": 1
+    },
+    "landed_median": 3667,
+    "landed_p05": 3667,
+    "landed_p95": 3667,
+    "unmitigated_p05": 4074,
+    "unmitigated_median": 4074,
+    "unmitigated_p95": 4074,
+    "first_median": 274.113,
+    "gap_median": 0,
+    "gap_p10": 0,
+    "gap_p90": 0
+   },
+   "1289435": {
+    "id": 1289435,
+    "tick": false,
+    "school": "32",
+    "name": "Tortured Mind",
+    "per_minute": 0.27658309247555696,
+    "outcomes": {
+     "partial resist": 1
+    },
+    "landed_median": 1295,
+    "landed_p05": 1295,
+    "landed_p95": 1295,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 17.2305,
+    "gap_median": 75.212,
+    "gap_p10": 52.208,
+    "gap_p90": 77.751
+   }
+  },
+  "dtps": 584.1573204630001,
+  "boss_dtps": 584.1573204630001,
+  "hps_effective": 521.4513236805834,
+  "hps_total": 796.1075539452273,
+  "absorbs_ps": 73.22998345111164,
+  "hps_raw": 869.337537396339,
+  "own_share": 0.027724056467209414,
+  "heals_ps": 1.4013543352094886,
+  "healers_median": 4.0,
+  "deaths": 0,
+  "healers_hps": 847.2662066167895,
+  "healers_heals_ps": 1.1063323699022278,
+  "file_healing": {
+   "healers": 4.0,
+   "hpsEach": 211.81655165419738,
+   "castSeconds": 3.6155500000000003
+  }
+ },
+ "3347": {
+  "name": "Council of Thorns",
+  "fights": 1,
+  "reports": [
+   "t2X7NCwg9bn4vPZ3:58"
+  ],
+  "tank_classes": {
+   "Druid": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 286.698,
+  "length_p10": 286.698,
+  "length_p90": 286.698,
+  "tanking_seconds": 243.557,
+  "tanking_median": 243.557,
+  "stint_median": 63.117,
+  "lengths": [
+   286.698
+  ],
+  "tankings": [
+   243.557
+  ],
+  "stints": [
+   63.117
+  ],
+  "dates": [
+   1797174695008
+  ],
+  "swings": {
+   "miss": 11,
+   "hit": 62,
+   "dodge": 76,
+   "crush": 19,
+   "crit": 5
+  },
+  "swing_gap_median": 1.152,
+  "hit_median": 935.0,
+  "unmitigated_min": 2252,
+  "unmitigated_p05": 2285,
+  "unmitigated_median": 3644.0,
+  "unmitigated_p95": 6196,
+  "unmitigated_max": 6325,
+  "unmitigated_hits": 62,
+  "unmitigated_rel_p05": 0.6270581778265643,
+  "unmitigated_rel_p95": 1.7003293084522502,
+  "unmitigated_rel_hits": 62,
+  "abilities": {
+   "1289140 tick": {
+    "id": 1289140,
+    "tick": true,
+    "school": "1",
+    "name": "Rake",
+    "per_minute": 10.346653966012063,
+    "outcomes": {
+     "hit": 42
+    },
+    "landed_median": 369.0,
+    "landed_p05": 334,
+    "landed_p95": 565,
+    "unmitigated_p05": 334,
+    "unmitigated_median": 369.0,
+    "unmitigated_p95": 565,
+    "first_median": 10.946,
+    "gap_median": 1.993,
+    "gap_p10": 1.002,
+    "gap_p90": 15.785
+   },
+   "1289144": {
+    "id": 1289144,
+    "tick": false,
+    "school": "1",
+    "name": "Maul",
+    "per_minute": 4.926978079053364,
+    "outcomes": {
+     "dodge": 11,
+     "hit": 9
+    },
+    "landed_median": 3787,
+    "landed_p05": 3030,
+    "landed_p95": 5818,
+    "unmitigated_p05": 12094,
+    "unmitigated_median": 13303,
+    "unmitigated_p95": 20438,
+    "first_median": 40.005,
+    "gap_median": 6.077,
+    "gap_p10": 6.056,
+    "gap_p90": 44.916
+   },
+   "1289142": {
+    "id": 1289142,
+    "tick": false,
+    "school": "1",
+    "name": "Ferocious Bite",
+    "per_minute": 2.956186847432018,
+    "outcomes": {
+     "hit": 8,
+     "dodge": 3,
+     "miss": 1
+    },
+    "landed_median": 1111.0,
+    "landed_p05": 836,
+    "landed_p95": 1443,
+    "unmitigated_p05": 836,
+    "unmitigated_median": 1111.0,
+    "unmitigated_p95": 1443,
+    "first_median": 12.143,
+    "gap_median": 9.713,
+    "gap_p10": 9.697,
+    "gap_p90": 51.008
+   },
+   "1289140": {
+    "id": 1289140,
+    "tick": false,
+    "school": "1",
+    "name": "Rake",
+    "per_minute": 1.9707912316213454,
+    "outcomes": {
+     "hit": 7,
+     "dodge": 1
+    },
+    "landed_median": 529,
+    "landed_p05": 474,
+    "landed_p95": 825,
+    "unmitigated_p05": 474,
+    "unmitigated_median": 529,
+    "unmitigated_p95": 825,
+    "first_median": 10.946,
+    "gap_median": 1.993,
+    "gap_p10": 1.002,
+    "gap_p90": 15.785
+   },
+   "1289141 tick": {
+    "id": 1289141,
+    "tick": true,
+    "school": "1",
+    "name": "Rip",
+    "per_minute": 1.7244423276686773,
+    "outcomes": {
+     "hit": 7
+    },
+    "landed_median": 505,
+    "landed_p05": 495,
+    "landed_p95": 622,
+    "unmitigated_p05": 495,
+    "unmitigated_median": 505,
+    "unmitigated_p95": 777,
+    "first_median": 16.965,
+    "gap_median": 3.003,
+    "gap_p10": 2.995,
+    "gap_p90": 70.414
+   },
+   "1289141": {
+    "id": 1289141,
+    "tick": false,
+    "school": "1",
+    "name": "Rip",
+    "per_minute": 0.7390467118580045,
+    "outcomes": {
+     "miss": 1,
+     "dodge": 2
+    },
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 16.965,
+    "gap_median": 3.003,
+    "gap_p10": 2.995,
+    "gap_p90": 70.414
+   },
+   "1289133 tick": {
+    "id": 1289133,
+    "tick": true,
+    "school": "8",
+    "name": "Mass Insect Swarm",
+    "per_minute": 0.24634890395266817,
+    "outcomes": {
+     "hit": 1
+    },
+    "landed_median": 1532,
+    "landed_p05": 1532,
+    "landed_p95": 1532,
+    "unmitigated_p05": 1532,
+    "unmitigated_median": 1532,
+    "unmitigated_p95": 1532,
+    "first_median": 46.08,
+    "gap_median": 22.1955,
+    "gap_p10": 3.011,
+    "gap_p90": 46.735
+   }
+  },
+  "dtps": 693.9196984689416,
+  "boss_dtps": 693.9196984689416,
+  "hps_effective": 657.8788538206662,
+  "hps_total": 842.7226480864849,
+  "absorbs_ps": 10.16599810311344,
+  "hps_raw": 852.8886461895984,
+  "own_share": 0.011629663192871167,
+  "heals_ps": 1.5150457593089093,
+  "healers_median": 3,
+  "deaths": 0,
+  "healers_hps": 843.0880656273481,
+  "healers_heals_ps": 1.45756434838662,
+  "file_healing": {
+   "healers": 3,
+   "hpsEach": 281.02935520911603,
+   "castSeconds": 2.0582281690140842
+  }
+ }
+}

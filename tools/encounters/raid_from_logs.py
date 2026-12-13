@@ -6,18 +6,20 @@ events with `who` NotTanks) with the logs' abilities, and writes what real raids
 (healers, their healing, deaths), `raidSource` and `raidReports`. The tank side (the boss's melee,
 the BossTarget and Tanks events, `healing`, `source`, `reports`) is the tank sim's and stays as it is.
 
+    python3 tools/encounters/raid_from_logs.py --site forever tools/encounters/logs/forever_hyjal_raid.json
     python3 tools/encounters/raid_from_logs.py --site anniversary tools/encounters/logs/anniversary_*_raid.json
     python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_*_raid.json
 
-Run it after from_logs.py, which writes a site's files from tools/encounters' own (so from the
-Season of Discovery raid side until this puts each site's own back).
+Run it after from_logs.py, which writes a Classic site's files from tools/encounters/classic's own (so
+from the Anniversary raid side until this puts each site's own back). A site's files are where
+from_logs.py puts them: Forever's in tools/encounters, the Classic sites' under classic/.
 """
 import argparse, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from from_logs import BOSSES, SITES, fmt, stretch  # noqa: E402
+from from_logs import BOSSES, SITES, fmt, site_dir, stretch  # noqa: E402
 
 # An ability goes in when it's at least this share of the non-tanks' damage taken and shows up in
 # this share of the fights (Chromaggus has two of his five breaths a kill, so each is in a few).
@@ -94,13 +96,12 @@ def event_of(row, fights, fill, kill):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--site', choices=SITES, required=True)
-    ap.add_argument('--out', help='where the files are (default: by site, tools/encounters for the Anniversary realms, '
-                    'whose files score tanks (the user, 2026-11-02), tools/encounters/<site> for the others)')
+    ap.add_argument('--out', help='where the files are (default: by site, as from_logs.py: tools/encounters for Forever, '
+                    'tools/encounters/classic for the Anniversary realms, classic/<site> for the others)')
     ap.add_argument('--boss', action='append', help='only this boss (repeat for more)')
     ap.add_argument('mined', nargs='+', help="wclcli.py raid -o files of this site")
     a = ap.parse_args()
-    if not a.out:
-        a.out = HERE if a.site == 'anniversary' else os.path.join(HERE, a.site)
+    a.out = a.out or site_dir(a.site)
     site = SITES[a.site]
     mined = {}
     for path in a.mined:
@@ -110,7 +111,9 @@ def main():
     for boss, cfg in BOSSES.items():
         if a.boss and boss not in a.boss:
             continue
-        enc_id = cfg['ids'][a.site]
+        enc_id = cfg['ids'].get(a.site)
+        if enc_id is None:
+            continue
         if enc_id not in mined:
             print(f'{boss}: no raid numbers for encounter {enc_id}, left as it is', file=sys.stderr)
             continue

@@ -1,15 +1,23 @@
 """Write the tank side of the encounter files from Warcraft Logs numbers.
 
-The boss's melee, its weapon damage abilities (Cleave, Mortal Strike, Knock Away), the fight's
-length and the healing a raid puts on its main tank, from what `wclcli.py tank -o` mined
-(tools/encounters/logs/*.json). The other abilities keep their client spell data and script
-timers. docs/tank_sim.md, Encounters, says how the numbers were picked.
+The boss's melee, its abilities on the tank, the fight's length and the healing a raid puts on its
+main tank, from what `wclcli.py tank -o` mined (tools/encounters/logs/*.json). docs/tank_sim.md,
+Encounters, says how the numbers were picked.
 
+    python3 tools/encounters/from_logs.py --site forever tools/encounters/logs/forever_hyjal_tank.json
     python3 tools/encounters/from_logs.py --site anniversary tools/encounters/logs/anniversary_*.json
     python3 tools/encounters/from_logs.py --site sod tools/encounters/logs/sod_*.json
 
-The template (the bosses, their abilities and abilitiesSource) is the top-level files, whatever
-logs they took last: a weapon damage ability with too few logged hits scales with the melee.
+WoW Forever's own bosses (Hyjal Summit, the benches' set) are tools/encounters/<boss>.json; the
+Classic bosses they replaced (2026-12-13) are tools/encounters/classic/, the Anniversary realms'
+logs there and Season of Discovery's in classic/sod/.
+
+The template (the bosses, their abilities and abilitiesSource) is the boss's own file, whatever
+logs it took last. For a Classic boss, a weapon damage ability (`weapon`) takes the logs' hits, or
+scales with the melee when they're too few, and the other abilities keep their client spell data
+and script timers. For a Forever boss, every ability event in the template whose spell is in `log`
+takes its rate from the logs (its hits or ticks a minute of tanking) and, with enough hits, its
+damage, and the logs' abilities on the tank left out of the template are spread over the kept ones.
 
 A log's swings had a raid's debuffs on the boss (Demoralizing Shout, Curse of Weakness,
 Thunder Clap), and the bench puts the requests' own on him again, so the weapon damage and swing
@@ -23,6 +31,8 @@ ROOT = os.path.normpath(os.path.join(HERE, '../..'))
 REQUEST = 'tools/tankbench/req/warrior_protection.json'
 
 SITES = {
+    # WoW Forever's own realms (forever.warcraftlogs.com): Hyjal Summit is zone 3002.
+    'forever': {'label': 'WoW Forever', 'tier': 'logs: Forever', 'subdomain': 'forever'},
     'sod': {'label': 'Season of Discovery', 'tier': 'logs: Season of Discovery', 'subdomain': 'sod'},
     # The Anniversary realms' Hardcore realms (Doomhowl, Soulseeker), which share the vanilla
     # site with Classic Era: fresh.warcraftlogs.com's API serves the Classic progression realms.
@@ -33,8 +43,21 @@ DIFFICULTY = {3: 'Normal', 4: 'Heroic', 5: 'Mythic'}
 
 # Each boss: its Warcraft Logs encounter on each site, what its fight length is (the kill's
 # length, the main tank's time on him, or his longest stretch on one tank), and its weapon damage
-# abilities: the file's spell ID and the IDs the logs show it as.
+# abilities: the file's spell ID and the IDs the logs show it as. A Forever boss instead names the
+# spells whose events take their rate and damage from the logs (`log`), and `swap` sets the boss's
+# tank swaps to the logs' median stretch on one tank.
 BOSSES = {
+    # WoW Forever's Hyjal Summit (zone 3002, 20 players): the benches' bosses since 2026-12-13.
+    # Gharalis is traded between two or three tanks: the bench's one tank holds him for one stretch, since holding him
+    # for the main tank's whole time (63 s) on the healing its raid gave it kills 80 to 98% of the time.
+    'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True,
+                 # Vicious Bite's hit, its bleed, and Boiling Scream's DoT on the tanks.
+                 'log': [1263129, 1263086]},
+    'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True, 'log': [1269404]},
+    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962]},
+    'anara': {'ids': {'forever': 3341}, 'length': 'tanking', 'weapon': {},
+              'log': [1270650, 1270651, 1271100, 1271047, 1293991]},
+    # The Classic bosses the benches used until 2026-12-13 (tools/encounters/classic).
     'magmadar': {'ids': {'sod': 100664, 'anniversary': 50664, 'era': 50664}, 'length': 'fight', 'weapon': {}},
     'golemagg': {'ids': {'sod': 100670, 'anniversary': 50670, 'era': 50670}, 'length': 'fight',
                  # Double Attack's extra swings log as white swings, so they're in the swing rate.
@@ -51,6 +74,19 @@ BOSSES = {
                     'weapon': {19983: [19983]}},
     'chromaggus': {'ids': {'sod': 100616, 'anniversary': 50616, 'era': 50616}, 'length': 'fight', 'weapon': {}},
 }
+CLASSIC = os.path.join(HERE, 'classic')
+
+
+def is_forever(boss):
+    return 'forever' in BOSSES[boss]['ids']
+
+
+def site_dir(site):
+    """Where a site's files are: Forever's in tools/encounters, the Anniversary realms' in classic/ (they scored tanks
+    until 2026-12-13, the user, 2026-11-02), the other sites' in classic/<site>."""
+    return HERE if site == 'forever' else CLASSIC if site == 'anniversary' else os.path.join(CLASSIC, site)
+
+
 LENGTHS = {'fight': ('lengths', 'the kills\' length'),
            'tanking': ('tankings', "the main tank's time on him a kill"),
            'stint': ('stints', "his longest stretch on one tank a kill")}
@@ -85,6 +121,103 @@ def fmt(x):
     return f'{x:,.0f}'
 
 
+def expected_hits(first, every, dur, var, ticks=0, tick_seconds=0):
+    """The hits (or ticks) a timer at first then every every seconds (0: once) makes on average in a fight of dur ± var
+    seconds (the sim rolls the length evenly in between). A ticking event's ticks stop at the next application, which
+    restarts it (a sim DoT refreshes, it doesn't stack)."""
+    n, tot = 200, 0
+    for i in range(n):
+        d = dur - var + (i + 0.5) / n * 2 * var
+        c = first
+        while c < d:
+            nxt = c + every if every > 0 else float('inf')
+            if ticks:
+                tot += sum(1 for j in range(1, ticks + 1) if c + j * tick_seconds < min(d, nxt))
+            else:
+                tot += 1
+            if every <= 0:
+                break
+            c = nxt
+    return tot / n
+
+
+def timer_for(count, first, dur, var, ticks=0, tick_seconds=0):
+    """firstAt and everySeconds (0: once) that make count hits or ticks on average, or as near as a ticking event's
+    applications come without overlapping (every no shorter than its ticks). first None starts the timer half a cycle
+    in (a stretch of the fight, whose phase is anyone's), else at first."""
+    def at(every):
+        return every / 2 if first is None else first
+    if first is not None and count <= expected_hits(first, 0, dur, var, ticks, tick_seconds):
+        return first, 0
+    lo, hi = max(0.5, ticks * tick_seconds), 20 * dur
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if expected_hits(at(mid), mid, dur, var, ticks, tick_seconds) > count else (lo, mid)
+    every = (lo + hi) / 2
+    return at(every), every
+
+
+def log_row(m, ev):
+    """The mined row of a template event: its ticks' row for a ticking event, else its hits'."""
+    return m['abilities'].get(f'{ev["spellId"]} tick' if ev.get('ticks') else str(ev['spellId']))
+
+
+def log_events(m, cfg, events, dur, var):
+    """A Forever boss's abilities on the tank from the logs: each event whose spell is in cfg['log'] on a timer that
+    lands the logs' hits (or ticks) a minute of tanking over the file's fight on average, its waits spread by a fifth
+    either side. It starts at the logs' first use (median, at most half the fight in), or for a fight that is one
+    tank's stretch (length stint), half a cycle in, since a stretch starts anywhere in the boss's timers. The logs' abilities on the tank left out of
+    the template are spread over the kept ones (fill, by their landed damage a second); events of one spell and kind
+    (two stacks of a bleed) share its rate. The damage is the logs' unmitigated 5th to 95th percentile stretched to
+    an even roll when it has 8 hits or more and isn't skewed (95th under 1.5 times the median), else the template's.
+    Returns sentences on where each number is from."""
+    dps = {k: r['per_minute'] * r['landed_median'] / 60 for k, r in m['abilities'].items()}
+    mine = [ev for ev in events if ev['spellId'] in cfg.get('log', ()) and ev.get('who') != 'NotTanks']  # the raid side's
+    keys = {}
+    for ev in mine:
+        row = log_row(m, ev)
+        if row is None:
+            sys.exit(f'{m["name"]}: no logged row for event {ev["spellId"]}{" ticks" if ev.get("ticks") else ""}')
+        keys.setdefault((ev['spellId'], bool(ev.get('ticks'))), []).append(ev)
+    kept = sum(dps[f'{sid} tick' if t else str(sid)] for sid, t in keys)
+    fill = sum(dps.values()) / kept if kept else 1
+    text = [f'the logs\' other abilities on the tank ({fmt(sum(dps.values()) - kept)} of {fmt(sum(dps.values()))} '
+            f'landed a second) spread over these, their rates times {fill:.2f}']
+    for (sid, ticking), evs in keys.items():
+        row = log_row(m, evs[0])
+        hits = sum(row['outcomes'].values())
+        for ev in evs:
+            count = row['per_minute'] * fill * dur / 60 / len(evs)
+            first = None if cfg['length'] == 'stint' else min(row['first_median'], dur / 2)
+            first, every = timer_for(count, first, dur, var, ev.get('ticks') or 0, ev.get('tickSeconds') or 0)
+            got = expected_hits(first, every, dur, var, ev.get('ticks') or 0, ev.get('tickSeconds') or 0)
+            ev['firstAt'] = round(first, 1)
+            ev.pop('randomTiming', None)
+            if every:
+                ev['everySeconds'], ev['spreadSeconds'] = round(every, 1), round(every / 5, 1)
+            else:
+                ev.pop('everySeconds', None)
+                ev.pop('spreadSeconds', None)
+        p05, med, p95 = row['unmitigated_p05'], row['unmitigated_median'], row['unmitigated_p95']
+        if p05 > 0 and hits >= MIN_ABILITY_HITS and p95 <= 1.5 * med:
+            lo, hi = stretch(p05, p95)
+            for ev in evs:
+                ev['minDamage'], ev['maxDamage'] = round(lo), round(hi)
+            dmg = f'{fmt(lo)} to {fmt(hi)} unmitigated from {hits} hits'
+        else:
+            dmg = (f'the template\'s {fmt(evs[0]["minDamage"])} to {fmt(evs[0]["maxDamage"])} ({hits} hits, unmitigated '
+                   + (f'{fmt(p05)}, {fmt(med)}, {fmt(p95)} at the 5th, 50th and 95th percentile' if p05 > 0 else 'not logged') + ')')
+        ev = evs[0]
+        text.append(f'{row["name"]} {sid}{" ticks" if ticking else ""} {row["per_minute"]:.2f} a minute of tanking'
+                    + (f' in {len(evs)} events' if len(evs) > 1 else '')
+                    + (f', {ev["ticks"]} ticks {ev["tickSeconds"]} s apart an application (a new one restarts it)' if ticking else '')
+                    + f', first at {ev["firstAt"]:.0f} s'
+                    + (f' then every {ev["everySeconds"]} s' if ev.get('everySeconds') else ' once')
+                    + f' ({got * len(evs):.1f} {"ticks" if ticking else "hits"} a fight on average, the logs\' rate '
+                    + f'{count * len(evs):.1f}), {dmg}')
+    return text
+
+
 def melee_from(m, st):
     """The file's minBaseDamage, damageSpread and swingSpeed from the log's normal hits."""
     # The roll within a kill, around the median over all kills: the spread between raids is
@@ -104,14 +237,14 @@ def melee_from(m, st):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--site', choices=SITES, required=True)
-    ap.add_argument('--out', help='where the files are (default: by site, tools/encounters for the Anniversary realms, '
-                    'whose files score tanks (the user, 2026-11-02), tools/encounters/<site> for the others)')
-    ap.add_argument('--template', default=HERE, help='the files whose bosses and abilities are kept (default tools/encounters)')
+    ap.add_argument('--out', help='where the files are (default: by site, tools/encounters for Forever, whose files score '
+                    'tanks and healers, tools/encounters/classic for the Anniversary realms, classic/<site> for the others)')
+    ap.add_argument('--template', help='the files whose bosses and abilities are kept (default: tools/encounters for '
+                    'a Forever boss, tools/encounters/classic for a Classic one)')
     ap.add_argument('--boss', action='append', help='only this boss (repeat for more)')
     ap.add_argument('mined', nargs='+', help="wclcli.py tank -o files of this site")
     a = ap.parse_args()
-    if not a.out:
-        a.out = HERE if a.site == 'anniversary' else os.path.join(HERE, a.site)
+    a.out = a.out or site_dir(a.site)
     site = SITES[a.site]
     mined = {}
     for path in a.mined:
@@ -119,17 +252,20 @@ def main():
         if isinstance(data, list):
             continue  # a sample file (the fights read), not what tank mined
         for enc, m in data.items():
-            mined[int(enc)] = (m, os.path.relpath(path, ROOT))
+            if not enc.startswith('_'):
+                mined[int(enc)] = (m, os.path.relpath(path, ROOT))
     os.makedirs(a.out, exist_ok=True)
     for boss, cfg in BOSSES.items():
         if a.boss and boss not in a.boss:
             continue
-        enc_id = cfg['ids'][a.site]
+        enc_id = cfg['ids'].get(a.site)
+        if enc_id is None:
+            continue
         if enc_id not in mined:
             print(f'{boss}: no log numbers for encounter {enc_id}, left as it is', file=sys.stderr)
             continue
         m, mined_path = mined[enc_id]
-        tpl_path = os.path.join(a.template, boss + '.json')
+        tpl_path = os.path.join(a.template or (HERE if is_forever(boss) else CLASSIC), boss + '.json')
         d = json.load(open(tpl_path))
         st = boss_stats(os.path.relpath(tpl_path, ROOT))
         target = d['encounter']['targets'][0]
@@ -176,6 +312,12 @@ def main():
         var = min((pctl(xs, 90) - pctl(xs, 10)) / 2, dur / 2)
         d['encounter']['duration'] = round(dur)
         d['encounter']['durationVariation'] = round(var)
+        if cfg.get('log'):
+            ab_text += log_events(m, cfg, events, round(dur), round(var))
+        if cfg.get('swap'):
+            target['tankSwapSeconds'] = round(median(m['stints']))
+            ab_text.append(f'tank swaps every {target["tankSwapSeconds"]} s, the median of each kill\'s longest stretch on one '
+                           f'tank (10th to 90th percentile {pctl(m["stints"], 10):.0f} to {pctl(m["stints"], 90):.0f} s)')
 
         # The healing on the main tank.
         h = m['file_healing']
@@ -206,7 +348,7 @@ def main():
                  f'{fmt(base)} weapon damage, spread {spread:.3f}, a {swing:.2f} s swing. '
                  f'Length: {what}, median {dur:.0f} s (10th to 90th percentile {pctl(xs, 10):.0f} to {pctl(xs, 90):.0f}).')
         if ab_text:
-            melee += ' Weapon damage abilities: ' + '; '.join(ab_text) + '.'
+            melee += (' Abilities from the logs: ' if cfg.get('log') else ' Weapon damage abilities: ') + '; '.join(ab_text) + '.'
         d['source'] = melee + ' Abilities: ' + d['abilitiesSource']
         d['reports'] = m['reports']
         d['warcraftLogs'] = {'site': site['subdomain'], 'encounter': enc_id, 'zone': d['warcraftLogs']['zone'],
