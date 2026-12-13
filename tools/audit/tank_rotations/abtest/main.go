@@ -78,11 +78,7 @@ func main() {
 			fail(err)
 		}
 		boss := strings.TrimSuffix(filepath.Base(ep), ".json")
-		each := 400.0
-		if enc.Healing != nil && enc.Healing.HpsEach > 0 {
-			each = enc.Healing.HpsEach
-		}
-		obj := tankscore.Objective{Weight: weight, ThreatMembers: threatMembers, DpsSlot: dpsSlot, HealerEach: each, Death: deathTarget}
+		obj := tankscore.Objective{Weight: weight, ThreatMembers: threatMembers, DpsSlot: dpsSlot, HealerEach: tankscore.HealerHPS, ThreatNeed: tankscore.ThreatNeed, Death: deathTarget}
 		ma := runOne(pathA, enc, *iters, *seed)
 		mb := runOne(pathB, enc, *iters, *seed)
 		sa, sb := obj.Score(ma, int32(*iters)), obj.Score(mb, int32(*iters))
@@ -98,19 +94,19 @@ func main() {
 			need = fmt.Sprintf("%8s", "none")
 		}
 		fmt.Printf("%-13s %8.0f %8.0f %7.1f %6.1f %8.1f %s%s\n", boss, sa.Value, sb.Value, diff, se, sb.SafeDps-sa.SafeDps, need, note)
-		if boss != "ragnaros" { // the Classic set's shown-only boss (tools/encounters/classic); the Hyjal set scores all
-			sum += diff
-			sumSq += se * se
-			n++
-		}
+		sum += diff
+		sumSq += se * se
+		n++
 	}
 	if n > 0 {
 		se := math.Sqrt(sumSq) / float64(n)
+		// The bosses share the seed, so their errors aren't independent: the mean's error is about
+		// 1.25 times the independent one for absolute scores (tankscore.SharedSeedSD) and 1.4 for
+		// paired differences (tankscore.SharedSeedGapSD, docs/tank_sim.md, Noise).
 		if unpaired {
-			// An unpaired boss's error is that of two absolute scores, and the bosses share the
-			// seed, so their scores correlate: the mean's error is about 1.25 times the independent
-			// one (tankscore.SharedSeedSD, finding tank_rotations-20261104-13). Paired diffs don't need it.
 			se *= tankscore.SharedSeedSD
+		} else if n > 1 {
+			se *= tankscore.SharedSeedGapSD
 		}
 		fmt.Printf("%-13s %8s %8s %7.1f %6.1f\n", "scoring_mean", "", "", sum/float64(n), se)
 	}

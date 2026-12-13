@@ -266,7 +266,7 @@ func main() {
 					h = *enc.Healing
 				}
 				tankSlots = append(tankSlots, tankSlot{enc: enc, healing: h, obj: &tankscore.Objective{Weight: w,
-					ThreatMembers: *tankThreatMembers, DpsSlot: *tankDpsSlot, HealerEach: h.HpsEach, Death: *tankDeath}})
+					ThreatMembers: *tankThreatMembers, DpsSlot: *tankDpsSlot, HealerEach: tankscore.HealerHPS, ThreatNeed: tankscore.ThreatNeed, Death: *tankDeath}})
 				labels = append(labels, strconv.Itoa(i))
 				if i == 0 {
 					tankscore.UseEncounter(setup.request, enc)
@@ -294,9 +294,9 @@ func main() {
 		}
 		tankscore.MakeTank(setup.request, healing.Model(), &proto.TankScoring{})
 		tankObjective = &tankscore.Objective{Weight: w, ThreatMembers: *tankThreatMembers, DpsSlot: *tankDpsSlot,
-			HealerEach: healing.HpsEach, Death: *tankDeath}
-		fmt.Printf("tank objective: %g x SafeDPS - %g x %g x healing needed at %g%% deaths / %g, in raid DPS\n",
-			*tankThreatMembers, w, *tankDpsSlot, 100**tankDeath, healing.HpsEach)
+			HealerEach: tankscore.HealerHPS, ThreatNeed: tankscore.ThreatNeed, Death: *tankDeath}
+		fmt.Printf("tank objective: %g x min(SafeDPS's 5th percentile, %g) - %g x %g x healing needed at %g%% deaths / %g, in raid DPS\n",
+			*tankThreatMembers, tankscore.ThreatNeed, w, *tankDpsSlot, 100**tankDeath, tankscore.HealerHPS)
 	}
 
 	if *healRoles != "" {

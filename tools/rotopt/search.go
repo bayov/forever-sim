@@ -229,7 +229,8 @@ func (s *searcher) combine(p *pendingScore) result {
 	if len(tankSlots) > 1 {
 		// The tank encounters' runs share their seed, so their scores correlate and the mean's
 		// error is about 1.25 times the independent one (tankscore.SharedSeedSD, finding
-		// tank_rotations-20261104-13). gainNoise's paired error doesn't need it.
+		// tank_rotations-20261104-13 and the 2026-12-13 audit). gainNoise's paired error carries
+		// its own factor (tankscore.SharedSeedGapSD).
 		r.stderr *= tankscore.SharedSeedSD
 	}
 	addUses(&r, p)

@@ -144,7 +144,8 @@ type tankPart struct {
 // score over several fight lengths, it's the two errors added up.
 //
 // Over several encounters (or fight lengths) the score is their mean, so the paired error is the
-// root of the summed paired variances over their count: the encounters' runs are independent.
+// root of the summed paired variances over their count, times tankscore.SharedSeedGapSD over
+// several tank encounters: their runs share the seed, so the bosses' paired errors aren't independent.
 func gainNoise(a, b result) float64 {
 	if noise, ok := healGainNoise(a, b); ok {
 		return noise
@@ -166,6 +167,9 @@ func gainNoise(a, b result) float64 {
 			variance += se * se
 		}
 		if ok {
+			if n > 1 {
+				return tankscore.SharedSeedGapSD * math.Sqrt(variance) / float64(n)
+			}
 			return math.Sqrt(variance) / float64(n)
 		}
 	}

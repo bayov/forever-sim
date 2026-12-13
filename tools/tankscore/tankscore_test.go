@@ -364,3 +364,114 @@ func TestPairedDiff(t *testing.T) {
 		t.Error("a rejected run paired")
 	}
 }
+
+// SafeDPS is its 5th percentile over the fights, and threat past ThreatNeed earns nothing: two tanks
+// over the ceiling score the same threat, and its error fades out there.
+func TestScoreThreatCeiling(t *testing.T) {
+	o := Default(1)
+	n := 1000
+	each := func(base float64) []float64 {
+		v := make([]float64, n)
+		for i := range v {
+			v[i] = base + float64(i) // the 5th percentile: base + 49
+		}
+		return v
+	}
+	hps := make([]float64, n)
+	for i := range hps {
+		hps[i] = 600
+	}
+	score := func(base float64) Score {
+		return o.Score(&proto.UnitMetrics{TankScore: &proto.TankScore{SurviveHps: hps, SafeDpsEach: each(base), SafeDps: &proto.DistributionMetrics{Avg: base + 500}}}, int32(n))
+	}
+	low := score(500)
+	if low.SafeDps != 549 || low.SafeDpsMean != 1000 {
+		t.Errorf("SafeDPS %.0f (mean %.0f), want the 5th percentile 549 (mean 1000)", low.SafeDps, low.SafeDpsMean)
+	}
+	if want := 2*549 - 900.0/HealerHPS*600; math.Abs(low.Value-want) > 1e-9 {
+		t.Errorf("score %.1f, want %.1f", low.Value, want)
+	}
+	high, higher := score(3000), score(5000)
+	if high.Value != higher.Value || math.Abs(high.Value-(2*ThreatNeed-900)) > 1e-9 {
+		t.Errorf("over the ceiling: %.1f and %.1f, want both %.1f", high.Value, higher.Value, 2*ThreatNeed-900.0)
+	}
+	if high.StdErr > 1e-6 {
+		t.Errorf("over the ceiling the threat error still counts: %.3f", high.StdErr)
+	}
+}
+
+// Within its error of the death floor, healing needed's error is finite and flagged, not +Inf
+// (a 3.7 to 5% floor made the report's score unreadable).
+func TestNeededNearFloor(t *testing.T) {
+	n := 1000
+	surv := make([]float64, n)
+	for i := range surv {
+		surv[i] = 300 + float64(i)
+	}
+	for i := n - 45; i < n; i++ { // a 4.5% floor
+		surv[i] = math.Inf(1)
+	}
+	needed, se, floor, near := Needed(surv, 0.05)
+	if needed < 0 || math.IsInf(se, 0) || math.IsNaN(se) || se <= 0 || !near || math.Abs(floor-0.045) > 1e-9 {
+		t.Errorf("needed %.1f ± %.1f, floor %.3f, near %v: want a finite flagged error", needed, se, floor, near)
+	}
+	for i := n - 45; i < n; i++ {
+		surv[i] = 2000
+	}
+	if _, _, _, near := Needed(surv, 0.05); near {
+		t.Error("flagged with no death floor")
+	}
+}
+
+// A boss that trades tanks gets a copy of the tank to trade with; the copy takes the boss's swings on
+// its turns, and the scored tank's SafeDPS follows the holder's threat.
+func TestSwapTanks(t *testing.T) {
+	rsr := scoredRequest(t, "../tankbench/req/warrior_protection_balanced.json", 600)
+	if SwapTanks(rsr) {
+		t.Fatal("a boss with no swap timer got a second tank")
+	}
+	rsr = scoredRequest(t, "../tankbench/req/warrior_protection_balanced.json", 600)
+	rsr.Encounter.Duration = 60
+	rsr.Encounter.Targets[0].TankSwapSeconds = 15
+	if !SwapTanks(rsr) || len(rsr.Raid.Tanks) != 2 {
+		t.Fatalf("no second tank: %v", rsr.Raid.Tanks)
+	}
+	// Set up again (another encounter, a changed tank): still one copy, of the tank as it is now.
+	rsr.Raid.Parties[0].Players[0].Race = proto.Race_RaceDwarf
+	MakeTank(rsr, rsr.Raid.Parties[0].Players[0].HealingModel, &proto.TankScoring{})
+	copies := 0
+	for _, pl := range rsr.Raid.Parties[0].Players {
+		if pl.Name == SwapTankName {
+			copies++
+		}
+	}
+	if copies != 1 || rsr.Raid.Parties[0].Players[1].Race != proto.Race_RaceDwarf || len(rsr.Raid.Tanks) != 2 {
+		t.Fatalf("set up again: %d copies, tanks %v", copies, rsr.Raid.Tanks)
+	}
+	other := rsr.Raid.Parties[0].Players[1]
+	if other.TankScoring != nil || other.HealingModel != nil || other.Class != rsr.Raid.Parties[0].Players[0].Class {
+		t.Fatal("the copy is scored, healed or another class")
+	}
+	res := core.RunRaidSim(rsr)
+	if res.Error != nil {
+		t.Fatal(res.Error.Message)
+	}
+	main, copy := res.RaidMetrics.Parties[0].Players[0], res.RaidMetrics.Parties[0].Players[1]
+	var onMain, onCopy int32
+	for _, a := range res.EncounterMetrics.Targets[0].Actions {
+		for _, tg := range a.Targets {
+			n := tg.Hits + tg.Crits + tg.Crushes + tg.Blocks + tg.Misses + tg.Dodges + tg.Parries
+			if tg.UnitIndex == main.UnitIndex {
+				onMain += n
+			} else if tg.UnitIndex == copy.UnitIndex {
+				onCopy += n
+			}
+		}
+	}
+	if onMain == 0 || onCopy == 0 {
+		t.Errorf("the boss swung %d times at the tank and %d at the copy: want both", onMain, onCopy)
+	}
+	if main.TankScore == nil || main.TankScore.SafeDps.GetAvg() <= 0 {
+		t.Error("no SafeDPS with swaps")
+	}
+}

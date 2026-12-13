@@ -15,9 +15,16 @@ func Seed(userSeed int64) int64 {
 }
 
 // SharedSeedSD is how much the standard deviation of a score's mean over several encounters
-// (absolute scores, not paired differences) is understated when the error is worked out as if
-// the encounters' runs were independent: every encounter of one run uses the same seed, so
-// iteration i of each sees the same rolls and their scores correlate (about 0.11-0.14; the six-
-// boss mean's SD is about 1.25 times the independent one, finding tank_rotations-20261104-13).
-// Paired differences don't need it: their error covers the seed-to-seed spread.
+// (absolute scores) is understated when the error is worked out as if the encounters' runs were
+// independent: every encounter of one run uses the same seed, so iteration i of each sees the same
+// rolls and their scores correlate. Measured twice: the Classic set's six-boss mean at about 1.25
+// times the independent error (finding tank_rotations-20261104-13), and the Hyjal set's four-boss
+// mean of the 12 presets over 6 seeds at 1,000 iterations, labeled, at 1.24 (the tank score audit,
+// 2026-12-13; docs/tank_sim.md, Noise), while each boss's own error held (0.94).
 const SharedSeedSD = 1.25
+
+// SharedSeedGapSD is the same for the mean over several encounters of paired differences
+// (tankscore.PairedDiff): each boss's paired error held over 6 seeds (1.04), but their mean over
+// the four Hyjal bosses spread 1.38 times the independent combination of them, so paired gaps
+// between two builds over several encounters need it too (docs/tank_sim.md, Noise). Rounded to 1.4.
+const SharedSeedGapSD = 1.4

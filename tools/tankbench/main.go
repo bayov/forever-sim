@@ -54,7 +54,8 @@ func main() {
 	dpsThreat := flag.Float64("dps-threat", 1, "SafeDPS: the reference DPS member's threat a point of damage (1: Forever removed Salvation, which was 0.7)")
 	threatMembers := flag.Float64("threat-members", 2, "the objective: raid members close to the tank's threat, whose DPS a point of SafeDPS frees")
 	dpsSlot := flag.Float64("dps-slot", 900, "the objective: a raid DPS member's DPS, what a healer slot costs")
-	healerEach := flag.Float64("healer-each", 0, "the objective: one healer's HPS on the tank, 0 for the encounter's (or 400 without one)")
+	healerEach := flag.Float64("healer-each", tankscore.HealerHPS, "the objective: one healer's HPS on the tank, what a point of healing needed costs (tankscore.HealerHPS, the same on every boss; the encounter's healers only set the stand-in stream)")
+	threatNeed := flag.Float64("threat-need", tankscore.ThreatNeed, "the objective: the SafeDPS a raid's top DPS needs, past which threat earns nothing (tankscore.ThreatNeed; 0 for no ceiling)")
 	encounterPath := flag.String("encounter", "", "a tank encounter file (tools/encounters/*.json, shared with the healing sim) in place of the request's encounter and the healer flags' defaults")
 	healers := flag.Float64("healers", 0, "healers on the tank, in place of the encounter's (with -healer-hps and -heal-cast; -hps and -cadence win over them)")
 	healerHps := flag.Float64("healer-hps", 0, "each healer's healing per second on the tank, in place of the encounter's")
@@ -62,6 +63,7 @@ func main() {
 	firstSeed := flag.Int64("first-seed", 0, "the first fight's raw random seed in place of -seed's spaced one, 0 for -seed's (fight i is the fight a one-fight run with first-seed + i sims; bench_races.py tops paired fights up with it)")
 	labeled := flag.Bool("labeled", false, "give each kind of random roll its own stream (SimOptions.useLabeledRands), so two builds' fights stay alike past where they differ")
 	vectors := flag.String("vectors", "", "also append each build's per-fight values to this file, one JSON line a build: SafeDPS, the healing it lives through (-1: none), DTPS and TPS")
+	gaps := flag.Bool("gaps", false, "also print, at each preset's weight, the paired gap between every two builds whose names end in that preset (max_threat, balanced, max_survival): b less a, its error from the same fights (tankscore.PairedDiff; run with -labeled), or the two errors added up when they don't pair")
 	bossStats := flag.Bool("boss-stats", false, "print, as JSON, the boss's attack power, flat weapon damage and attack speed under each request's debuffs, and sim nothing (tools/encounters/from_logs.py reads it to turn a log's swings into the file's)")
 	flag.Parse()
 	sim.RegisterAll()
@@ -114,15 +116,19 @@ func main() {
 		fmt.Println("The boss crits at Classic's rate.")
 	}
 	each := *healerEach
-	if each == 0 {
-		each = 400
-		if team.HpsEach > 0 {
-			each = team.HpsEach
+	fmt.Printf("Objective: %g x min(SafeDPS, %g) - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
+		*threatMembers, *threatNeed, *dpsSlot, 100**deathTarget, each, 100*tankscore.SafeShare)
+	if enc != nil {
+		for _, t := range enc.encounter.Targets {
+			if t.TankSwapSeconds > 0 {
+				fmt.Printf("Tank swaps: the boss turns between the tank and a copy of it every %g s over the %g s fight; the tank's healer keeps healing it off the boss, and SafeDPS follows the holder's threat (taunt rules).\n",
+					t.TankSwapSeconds, enc.encounter.Duration)
+				break
+			}
 		}
 	}
-	fmt.Printf("Objective: %g x SafeDPS - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3).\n\n",
-		*threatMembers, *dpsSlot, 100**deathTarget, each)
-	header := []string{"Build", "Max threat", "Balanced", "Max survival", "SafeDPS", "Healing needed", "Death floor", "TPS", "DPS", "DTPS", "TMI", "Death", "Health", "EH", "Biggest hit", "Armor", "Def", "No crit at", "Miss", "Dodge", "Parry", "Block", "Crit", "Crush", "Crush gap", "Took: avoid", "block", "crit", "crush"}
+	fmt.Println()
+	header := []string{"Build", "Max threat", "Balanced", "Max survival", "SafeDPS", "SafeDPS mean", "Healing needed", "Death floor", "TPS", "DPS", "DTPS", "TMI", "Death", "Health", "EH", "Biggest hit", "Armor", "Def", "No crit at", "Miss", "Dodge", "Parry", "Block", "Crit", "Crush", "Crush gap", "Took: avoid", "block", "crit", "crush"}
 	if *bisect {
 		header = append(header, "Bisection: needed", "floor")
 	}
@@ -130,6 +136,11 @@ func main() {
 	fmt.Println("|" + strings.Repeat("---|", len(header)))
 
 	var breakdown []string
+	type scored struct {
+		name string
+		ts   *proto.TankScore
+	}
+	var all []scored
 	for _, path := range flag.Args() {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -190,6 +201,8 @@ func main() {
 			CadenceVariation: *variation,
 			BurstWindow:      int32(*window),
 		}
+		// A boss that trades tanks trades with a copy of this one (tankscore.SwapTanks).
+		tankscore.SwapTanks(rsr)
 
 		if *bossStats {
 			printBossStats(path, rsr)
@@ -206,7 +219,10 @@ func main() {
 		if *vectors != "" {
 			writeVectors(*vectors, path, m, each)
 		}
-		objective := tankscore.Objective{ThreatMembers: *threatMembers, DpsSlot: *dpsSlot, HealerEach: each, Death: *deathTarget}
+		if *gaps {
+			all = append(all, scored{strings.TrimSuffix(filepath.Base(path), ".json"), m.GetTankScore()})
+		}
+		objective := tankscore.Objective{ThreatMembers: *threatMembers, DpsSlot: *dpsSlot, HealerEach: each, ThreatNeed: *threatNeed, Death: *deathTarget}
 		score := func(preset string) string {
 			objective.Weight = tankscore.Presets[preset]
 			sc := objective.Score(m, int32(*iterations))
@@ -219,11 +235,16 @@ func main() {
 		need := "none works"
 		if sc.Needed >= 0 {
 			need = fmt.Sprintf("%.0f ± %.0f (%.2fx DTPS)", sc.Needed, sc.NeededErr, sc.Needed/max(m.Dtps.Avg, 1))
+			if sc.NearFloor {
+				// Within its error of the death floor: the error is the lower side's (tankscore.Needed).
+				need += " near the death floor"
+			}
 		}
 		row := []string{
 			strings.TrimSuffix(filepath.Base(path), ".json"),
 			score("max-threat"), score("balanced"), score("max-survival"),
 			fmt.Sprintf("%.0f ± %.0f", sc.SafeDps, sc.SafeDpsErr),
+			fmt.Sprintf("%.0f", sc.SafeDpsMean),
 			need, pct(sc.DeathFloor),
 			fmt.Sprintf("%.0f", m.Threat.Avg),
 			fmt.Sprintf("%.0f", m.Dps.Avg),
@@ -257,6 +278,36 @@ func main() {
 	}
 	for _, line := range breakdown {
 		fmt.Println(line)
+	}
+	if *gaps {
+		// The score's zero point is arbitrary: only the gaps between builds mean anything, and builds
+		// that share their fights (one seed, -labeled) have far smaller errors on them than their
+		// scores' added up.
+		fmt.Println()
+		fmt.Println("Paired gaps: gap <preset> <a> <b> <score of b less a> ± <its error> (paired, or unpaired when the fights don't pair, or none when either is rejected)")
+		for _, preset := range []string{"max-threat", "balanced", "max-survival"} {
+			suffix := strings.ReplaceAll(preset, "-", "_")
+			objective := tankscore.Objective{Weight: tankscore.Presets[preset], ThreatMembers: *threatMembers, DpsSlot: *dpsSlot, HealerEach: each, ThreatNeed: *threatNeed, Death: *deathTarget}
+			for _, a := range all {
+				for _, b := range all {
+					if a.name == b.name || !strings.HasSuffix(a.name, suffix) || !strings.HasSuffix(b.name, suffix) {
+						continue
+					}
+					sa := objective.Score(&proto.UnitMetrics{TankScore: a.ts}, int32(*iterations))
+					sb := objective.Score(&proto.UnitMetrics{TankScore: b.ts}, int32(*iterations))
+					if sa.Needed < 0 || sb.Needed < 0 {
+						fmt.Printf("gap %s %s %s none\n", suffix, a.name, b.name)
+						continue
+					}
+					diff, se, ok := objective.PairedDiff(a.ts, b.ts)
+					kind := "paired"
+					if !ok {
+						diff, se, kind = sb.Value-sa.Value, math.Hypot(sa.StdErr, sb.StdErr), "unpaired"
+					}
+					fmt.Printf("gap %s %s %s %.1f ± %.1f %s\n", suffix, a.name, b.name, diff, se, kind)
+				}
+			}
+		}
 	}
 }
 

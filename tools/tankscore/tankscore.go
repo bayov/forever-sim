@@ -2,10 +2,12 @@
 // objective), shared by tools/tankbench and rotopt's -tank: the encounter files
 // (tools/encounters), setting a request up to score its first player as the tank, and the score.
 //
-// The score is in raid DPS: threat members × SafeDPS − w × DPS slot × healing needed / one healer's
-// HPS. A healer on the tank costs one DPS slot, and each point of SafeDPS frees the DPS of the raid
-// members close to the tank's threat. The presets weigh survival by w: Max threat 1/3, Balanced 1,
-// Max survival 3 (the user's ruling, 2026-11-02).
+// The score is in raid DPS: threat members × min(SafeDPS, ThreatNeed) − w × DPS slot × healing
+// needed / HealerHPS. A healer on the tank costs one DPS slot, and each point of SafeDPS frees the
+// DPS of the raid members close to the tank's threat, up to the threat a raid's top DPS needs. SafeDPS
+// is its 5th percentile over the fights, a bad case like healing needed's 95th. The presets weigh
+// survival by w: Max threat 1/3, Balanced 1, Max survival 3 (the user's ruling, 2026-11-02). Only
+// gaps between two scores mean anything: the zero point is arbitrary.
 package tankscore
 
 import (
@@ -14,6 +16,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"os"
+	"sort"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -23,6 +26,30 @@ import (
 
 // Presets are the survival weights of the three tank presets.
 var Presets = map[string]float64{"max-threat": 1.0 / 3, "balanced": 1, "max-survival": 3}
+
+// HealerHPS is one healer's effective healing per second on a tank: what a point of healing needed
+// costs, one DPS slot for every HealerHPS (Objective.HealerEach). One number for every boss: the
+// encounter files' hpsEach (170 to 212) is the logs' healing on the tank split over however many
+// healers had 5% of it, a headcount artifact, not what a healer can do (the tank score audit,
+// 2026-12-13). This is the healing sim's tank healers' useful HPS at the bosses' own damage, the
+// median of its five tank-healer presets (Restoration Shaman's 599; the others 575 to 730, the DPS
+// Report's Healing mode, run 20261213-27010c8), rounded. The encounters' hpsEach stays the stand-in
+// healer's stream, the healing those raids put on their tank (Healing.Model).
+const HealerHPS float64 = 600
+
+// ThreatNeed is the SafeDPS a raid's top DPS needs behind its tank: threat past it frees no DPS, so
+// it earns nothing (Objective.ThreatNeed). It is the DPS Report's highest threat per second over the
+// opening, put in SafeDPS's terms (a member making 1 threat a point of damage, pulling at 110%): the
+// Fury warrior's 1,296 DPS over a 60 s fight (its shortest length, the opening's cooldowns in) at its
+// 0.89 threat a point of damage, 1,154 TPS; next the two-hander Fury's 1,103 and the Lone Wolf
+// hunter's 1,197 TPS, which at range pulls at 130%, so 1,013 in melee terms (builds.json and
+// lengths.json, run 20261213-27010c8). Rounded to 1,150.
+const ThreatNeed float64 = 1150
+
+// SafeShare is the share of fights SafeDPS is the bad case of: its 5th percentile, so a raid's
+// top DPS holds back to it in all but 1 fight in 20, as healing needed is the healing the tank
+// lives on in all but 1 fight in 20.
+const SafeShare = 0.05
 
 // Encounter is a tank encounter file (tools/encounters/README.md).
 type Encounter struct {
@@ -101,6 +128,68 @@ func MakeTank(request *proto.RaidSimRequest, healing *proto.HealingModel, scorin
 	tank.HealingModel.Hps = max(tank.HealingModel.Hps, 1e-9)
 	tank.TankScoring = scoring
 	OwnDebuffs(request)
+	SwapTanks(request)
+}
+
+// SwapTankName names the copy SwapTanks adds.
+const SwapTankName = "Swap tank"
+
+// SwapTanks gives a boss that trades tanks (Target.tank_swap_seconds) a second tank to trade with:
+// a copy of the scored tank (the request's first player) in the first free raid slot, second in
+// Raid.tanks, so the boss turns from one to the other on the swap timer (core's registerTankSwaps)
+// for the whole fight. The copy isn't scored and has no healer: it can't die. The scored tank keeps
+// its healer off the boss, as raids keep healing a tank waiting to taunt back, and keeps taking
+// what the boss puts on every tank (a Tanks raid damage event). Its SafeDPS follows the holder's
+// threat under taunt rules (sim/core/tank_swap_threat.go). Without a swap, or with a second tank
+// already, it does nothing and returns false (docs/tank_sim.md, Tank swaps). A copy an earlier call
+// made (a request set up again for another encounter, or after a search changed the tank) is taken
+// out first, so the copy is always the tank as it is now.
+func SwapTanks(request *proto.RaidSimRequest) bool {
+	raid := request.GetRaid()
+	if raid == nil || len(raid.Parties) == 0 || len(raid.Parties[0].Players) == 0 {
+		return false
+	}
+	for _, party := range raid.Parties {
+		for slot, pl := range party.Players {
+			if pl != nil && pl.Name == SwapTankName {
+				party.Players[slot] = &proto.Player{}
+				if len(raid.Tanks) == 2 {
+					raid.Tanks = raid.Tanks[:1]
+				}
+			}
+		}
+	}
+	swaps := false
+	for _, target := range request.GetEncounter().GetTargets() {
+		swaps = swaps || target.TankSwapSeconds > 0
+	}
+	if !swaps || len(raid.Tanks) > 1 {
+		return false
+	}
+	tank := raid.Parties[0].Players[0]
+	other := googleProto.Clone(tank).(*proto.Player)
+	other.Name = SwapTankName
+	other.TankScoring = nil
+	other.HealingModel = nil
+	other.InFrontOfTarget = true
+	index := -1
+	for p, party := range raid.Parties {
+		for len(party.Players) < 5 {
+			party.Players = append(party.Players, &proto.Player{})
+		}
+		for slot, pl := range party.Players {
+			if index < 0 && (pl == nil || pl.Class == proto.Class_ClassUnknown) && !(p == 0 && slot == 0) {
+				party.Players[slot] = other
+				index = 5*p + slot
+			}
+		}
+	}
+	if index < 0 {
+		raid.Parties = append(raid.Parties, &proto.Party{Players: []*proto.Player{other}})
+		index = 5 * (len(raid.Parties) - 1)
+	}
+	raid.Tanks = []*proto.UnitReference{{Type: proto.UnitReference_Player, Index: 0}, {Type: proto.UnitReference_Player, Index: int32(index)}}
+	return true
 }
 
 // OwnDebuffs takes off the raid's debuffs the tank keeps up itself (the user's ruling, 2026-11-02:
@@ -137,15 +226,27 @@ type Objective struct {
 	Weight        float64 // w, the survival weight
 	ThreatMembers float64 // raid members close to the tank's threat
 	DpsSlot       float64 // a raid DPS member's DPS
-	HealerEach    float64 // one healer's HPS on the tank
+	HealerEach    float64 // one healer's HPS on the tank (HealerHPS)
+	ThreatNeed    float64 // the SafeDPS past which threat earns nothing (ThreatNeed), 0 for no ceiling
 	Death         float64 // the chance of death healing needed aims at (5% for tanks)
+}
+
+// Default is the objective at survival weight w with the ruled numbers: 2 threat members, a 900 DPS
+// slot, HealerHPS, ThreatNeed and 5% deaths.
+func Default(w float64) Objective {
+	return Objective{Weight: w, ThreatMembers: 2, DpsSlot: 900, HealerEach: HealerHPS, ThreatNeed: ThreatNeed, Death: 0.05}
 }
 
 // Score is a tank's score from its metrics.
 type Score struct {
-	Value, StdErr          float64
-	SafeDps, SafeDpsErr    float64
-	Needed, NeededErr      float64 // healing needed, -1 when no healing saves it
+	Value, StdErr       float64
+	SafeDps, SafeDpsErr float64 // SafeDPS's 5th percentile over the fights (SafeShare)
+	SafeDpsMean         float64 // and its mean, for reference
+	Needed, NeededErr   float64 // healing needed, -1 when no healing saves it
+	// NearFloor: healing needed sits so near the death floor that its 95% interval reaches it, so
+	// its upper side is infinite. NeededErr is then the lower side's, a finite stand-in, and the
+	// value is flagged.
+	NearFloor              bool
 	DeathFloor, Iterations float64
 }
 
@@ -159,17 +260,75 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 	if ts == nil {
 		return Score{Value: math.NaN()}
 	}
-	s.Needed, s.NeededErr, s.DeathFloor = core.TankScoreSummary(ts, o.Death)
-	s.SafeDps = ts.SafeDps.GetAvg()
-	s.SafeDpsErr = ts.SafeDps.GetStdev() / math.Sqrt(float64(iterations))
+	s.Needed, s.NeededErr, s.DeathFloor, s.NearFloor = Needed(ts.GetSurviveHps(), o.Death)
+	s.SafeDpsMean = ts.SafeDps.GetAvg()
+	s.SafeDps, s.SafeDpsErr = LowQuantile(ts.GetSafeDpsEach(), SafeShare)
+	if len(ts.GetSafeDpsEach()) == 0 {
+		s.SafeDps, s.SafeDpsErr = s.SafeDpsMean, ts.SafeDps.GetStdev()/math.Sqrt(float64(iterations))
+	}
 	if s.Needed < 0 {
 		s.Value = Rejected * (1 + s.DeathFloor)
 		return s
 	}
+	threat, threatErr := o.threat(s.SafeDps, s.SafeDpsErr)
 	perHps := o.Weight * o.DpsSlot / o.HealerEach
-	s.Value = o.ThreatMembers*s.SafeDps - perHps*s.Needed
-	s.StdErr = math.Hypot(o.ThreatMembers*s.SafeDpsErr, perHps*s.NeededErr)
+	s.Value = o.ThreatMembers*threat - perHps*s.Needed
+	s.StdErr = math.Hypot(o.ThreatMembers*threatErr, perHps*s.NeededErr)
 	return s
+}
+
+// threat is the SafeDPS the score counts, min(SafeDPS, ThreatNeed), and its error: SafeDPS's, times
+// the chance SafeDPS is under the ceiling (a normal curve), so it fades out past the ceiling.
+func (o Objective) threat(safe, err float64) (float64, float64) {
+	if o.ThreatNeed <= 0 {
+		return safe, err
+	}
+	if err <= 0 {
+		if safe < o.ThreatNeed {
+			return safe, 0
+		}
+		return o.ThreatNeed, 0
+	}
+	under := 0.5 * math.Erfc((safe-o.ThreatNeed)/(err*math.Sqrt2))
+	return min(safe, o.ThreatNeed), err * under
+}
+
+// LowQuantile is the p quantile of values (the k-th smallest, k = ceil(p × n)) and its standard
+// error from the order statistics 1.96 binomial standard errors either side, as
+// core.TankScoreSummary does for healing needed.
+func LowQuantile(values []float64, p float64) (q, stdErr float64) {
+	n := len(values)
+	if n == 0 {
+		return 0, 0
+	}
+	v := append([]float64(nil), values...)
+	sort.Float64s(v)
+	at := func(k float64) float64 {
+		i := int(math.Ceil(k)) - 1
+		return v[max(0, min(n-1, i))]
+	}
+	k := p * float64(n)
+	spread := 1.96 * math.Sqrt(float64(n)*p*(1-p))
+	return at(k), (at(k+spread) - at(k-spread)) / (2 * 1.96)
+}
+
+// Needed is core.TankScoreSummary's healing needed, its error and the death floor, with the error
+// kept finite: within 1.96 standard errors of the death floor the 95% interval's upper end is a fight
+// no healing saves, and the error would be infinite (the tank score audit: a floor of 3.7 to 5% made
+// the report's score unreadable). There the error is the interval's lower half, doubled to stand
+// for both, and nearFloor says so.
+func Needed(survive []float64, death float64) (needed, stdErr, floor float64, nearFloor bool) {
+	needed, stdErr, floor = core.TankScoreSummary(&proto.TankScore{SurviveHps: survive}, death)
+	if needed < 0 || !math.IsInf(stdErr, 0) && !math.IsNaN(stdErr) {
+		return needed, stdErr, floor, false
+	}
+	v := append([]float64(nil), survive...)
+	sort.Float64s(v)
+	n := len(v)
+	q := (1 - death) * float64(n)
+	spread := 1.96 * math.Sqrt(float64(n)*death*(1-death))
+	lo := v[max(0, min(n-1, int(math.Ceil(q-spread))-1))]
+	return needed, (needed - lo) / 1.96, floor, true
 }
 
 // pairedResamples is how many bootstrap resamples PairedDiff draws: its standard error is good to
@@ -228,11 +387,12 @@ func (o Objective) PairedDiff(a, b *proto.TankScore) (diff, stdErr float64, ok b
 // resampled is the score over the iterations idx (repeats allowed), false when no healing saves the
 // tank at the death share.
 func (o Objective) resampled(ts *proto.TankScore, idx []int) (float64, bool) {
-	safe := 0.0
-	for _, i := range idx {
-		safe += ts.SafeDpsEach[i]
+	safe := make([]float64, len(idx))
+	for k, i := range idx {
+		safe[k] = ts.SafeDpsEach[i]
 	}
-	safe /= float64(len(idx))
+	low, _ := LowQuantile(safe, SafeShare)
+	threat, _ := o.threat(low, 0)
 	needed := 0.0
 	if len(ts.SurviveHps) > 0 {
 		hps := make([]float64, len(idx))
@@ -244,5 +404,5 @@ func (o Objective) resampled(ts *proto.TankScore, idx []int) (float64, bool) {
 			return 0, false
 		}
 	}
-	return o.ThreatMembers*safe - o.Weight*o.DpsSlot/o.HealerEach*needed, true
+	return o.ThreatMembers*threat - o.Weight*o.DpsSlot/o.HealerEach*needed, true
 }
