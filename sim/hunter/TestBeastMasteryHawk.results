@@ -68,8 +68,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.00085
-  weights: 6.60351
-  weights: 10.61523
+  weights: 6.65463
+  weights: 10.60736
   weights: 0
   weights: 0
   weights: 0
@@ -99,217 +99,217 @@ stat_weights_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BeastmasterArmor"
  value: {
-  dps: 1110.26633
-  tps: 780.41475
-  dtps: 1.72817
+  dps: 1109.88267
+  tps: 780.03121
+  dtps: 1.63733
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BeastmasterArmor-1669"
  value: {
-  dps: 1110.26633
-  tps: 780.24748
-  dtps: 1.72817
+  dps: 1109.88267
+  tps: 779.86394
+  dtps: 1.63733
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1202.53583
-  tps: 838.14885
+  dps: 1202.15217
+  tps: 837.76531
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1209.028
-  tps: 843.62541
+  dps: 1208.64433
+  tps: 843.24187
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Champion'sPursuance"
  value: {
-  dps: 1175.22183
-  tps: 821.9527
-  dtps: 1.7965
+  dps: 1174.83817
+  tps: 821.56917
+  dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Champion'sPursuit"
  value: {
-  dps: 1095.87767
-  tps: 766.11125
-  dtps: 1.7695
+  dps: 1095.54917
+  tps: 765.78288
+  dtps: 1.64533
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-CryptstalkerArmor"
  value: {
-  dps: 1287.55483
-  tps: 907.45784
+  dps: 1287.17117
+  tps: 907.0743
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1232.91017
-  tps: 858.7079
+  dps: 1232.61333
+  tps: 858.41113
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1225.66683
-  tps: 852.87873
+  dps: 1225.37
+  tps: 852.58196
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DragonstalkerArmor"
  value: {
-  dps: 1214.05033
-  tps: 856.64621
-  dtps: 1.651
+  dps: 1213.66667
+  tps: 856.26267
+  dtps: 1.57033
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-FieldMarshal'sPursuit"
  value: {
-  dps: 1128.58367
-  tps: 790.96168
-  dtps: 1.7695
+  dps: 1128.2
+  tps: 790.57814
+  dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-General'sChainGloves-16571"
  value: {
-  dps: 1222.69
-  tps: 854.18961
+  dps: 1222.30633
+  tps: 853.80607
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-GiantstalkerArmor"
  value: {
-  dps: 1164.08067
-  tps: 813.33598
+  dps: 1163.697
+  tps: 812.95244
   dtps: 1.6575
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1231.24333
-  tps: 858.88025
+  dps: 1230.9465
+  tps: 858.58349
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1207.219
-  tps: 840.44782
+  dps: 1206.92217
+  tps: 840.15105
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1202.53583
-  tps: 838.14885
+  dps: 1202.15217
+  tps: 837.76531
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1209.028
-  tps: 843.62541
+  dps: 1208.64433
+  tps: 843.24187
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-LieutenantCommander'sPursuance"
  value: {
-  dps: 1175.22183
-  tps: 821.9527
-  dtps: 1.7965
+  dps: 1174.83817
+  tps: 821.56917
+  dtps: 1.70567
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-LieutenantCommander'sPursuit"
  value: {
-  dps: 1095.87767
-  tps: 766.11125
-  dtps: 1.7695
+  dps: 1095.54917
+  tps: 765.78288
+  dtps: 1.64533
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Marshal'sChainGrips-16463"
  value: {
-  dps: 1222.69
-  tps: 854.18961
+  dps: 1222.30633
+  tps: 853.80607
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1160.89267
-  tps: 806.50807
-  dtps: 1.7695
+  dps: 1160.509
+  tps: 806.12453
+  dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 1224.61033
-  tps: 853.74085
+  dps: 1224.3135
+  tps: 853.44408
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Striker'sGarb"
  value: {
-  dps: 1238.86067
-  tps: 868.50676
+  dps: 1238.477
+  tps: 868.12322
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1238.67633
-  tps: 864.34517
+  dps: 1238.3795
+  tps: 864.04841
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Warlord'sPursuit"
  value: {
-  dps: 1128.58367
-  tps: 790.96168
-  dtps: 1.7695
+  dps: 1128.2
+  tps: 790.57814
+  dtps: 1.67867
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1222.621
-  tps: 862.08296
+  dps: 1222.23733
+  tps: 861.69942
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Average-Default"
  value: {
-  dps: 1237.95419
-  tps: 863.83858
-  dtps: 1.73345
+  dps: 1237.73039
+  tps: 863.61478
+  dtps: 1.73571
  }
 }
 dps_results: {
@@ -399,8 +399,8 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1238.15267
-  tps: 864.68023
+  dps: 1237.85583
+  tps: 864.38347
   dtps: 1.7965
  }
 }

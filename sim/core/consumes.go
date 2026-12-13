@@ -1487,8 +1487,14 @@ func (character *Character) newBasicExplosiveSpellConfig(sharedTimer *Timer, act
 
 		ExtraCastCondition: nearOnly,
 
-		// Explosives always have 1% resist chance, so just give them hit cap.
-		BonusHitRating: 100 * SpellHitRatingPerHitChance,
+		// In Classic explosives always have 1% resist chance, so just give them hit cap.
+		//
+		// Under Forever they roll our spell hit like any other spell. We counted it on Warcraft
+		// Logs (2026-12-13, 110 Forever raid reports): on bosses the Goblin Sapper Charge missed 98
+		// of 1,410 hits (7.0%), Dense Dynamite 92 of 1,376 (6.7%), Ez-Thro Dynamite 12 of 163 and
+		// SAF-T Clever Dynamite 10 of 170. Flame Lash, an item proc on the plain spell table, missed
+		// 6.4% of 60,585 hits on the same bosses. Bosses resisted no part of any hit.
+		BonusHitRating: TernaryFloat64(character.Env.IsForever(), 0, 100*SpellHitRatingPerHitChance),
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
@@ -1557,7 +1563,7 @@ const oilOfImmolationRadius = 5
 // Like the explosives, its hits take the target's fire resistance and our fire damage modifiers,
 // and can crit (11351 has no Can't Crit).
 //
-// Unlike the explosives in the sim, its hits roll our spell hit, so they miss 17% of the time on a
+// Like the explosives under Forever, its hits roll our spell hit, so they miss 17% of the time on a
 // level 63 boss less our hit. We counted it on Warcraft Logs (2026-12-13): in 59 Forever raid reports
 // rogues, paladins and warriors landed 336 ticks on bosses and 25 missed (7.4%). Those players have
 // a lot of gear hit, which counts for spells under Forever. Their other spell hits on the same

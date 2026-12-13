@@ -335,6 +335,8 @@ func TestForeverOpenExplosives(t *testing.T) {
 			t.Errorf("%s: school %v, cast %v, shared cooldown %v; want %v, 1s, 1m", c.explosive, spell.SpellSchool, spell.DefaultCast.CastTime, spell.SharedCD.Duration, c.school)
 		}
 		spell.Flags |= SpellFlagIgnoreResists
+		// Spell hit to land every throw (they roll it, TestForeverExplosivesRollSpellHit).
+		character.AddStatsDynamic(sim, stats.Stats{stats.SpellHit: 100 * SpellHitRatingPerHitChance})
 		// Targets that can be stunned, below a raid boss's level (TestForeverStunExplosivesOnBosses).
 		for i := range 2 {
 			sim.GetTargetUnit(int32(i)).StunImmune = false
@@ -405,6 +407,23 @@ func TestForeverStunExplosivesOnBosses(t *testing.T) {
 		}
 		if !c.stun && m.TotalDamage == 0 {
 			t.Errorf("%s: no damage on a boss", c.explosive)
+		}
+	}
+}
+
+// Under Forever the explosives roll our spell hit: 17% misses on a level 63 boss with none.
+func TestForeverExplosivesRollSpellHit(t *testing.T) {
+	consumes := &proto.Consumes{SapperExplosive: proto.SapperExplosive_SapperGoblinSapper, FillerExplosive: proto.Explosive_ExplosiveDenseDynamite}
+	sim, character := newForeverConsumeSim(t, consumes, &proto.Encounter{}, 1, proto.Profession_Engineering)
+	boss := sim.GetTargetUnit(0)
+	for _, actionID := range []ActionID{SapperActionID, DenseDynamiteActionID} {
+		mcd := character.GetMajorCooldown(actionID)
+		if mcd == nil {
+			t.Fatalf("%v: no cooldown", actionID)
+		}
+		table := character.AttackTables[boss.UnitIndex][mcd.Spell.CastType]
+		if got := mcd.Spell.SpellChanceToMiss(table); math.Abs(got-0.17) > 1e-9 {
+			t.Errorf("%v: misses %.1f%% on a level 63 boss at 0%% spell hit, want 17%%", actionID, 100*got)
 		}
 	}
 }
