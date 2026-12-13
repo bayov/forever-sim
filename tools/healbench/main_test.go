@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"testing"
 
 	"github.com/wowsims/classic/sim"
@@ -29,7 +30,7 @@ func raidBench(t *testing.T, healer, boss string) *healscore.Bench {
 // fight's healing per second of the healers.
 func fightHps(t *testing.T, b *healscore.Bench, seed int64, n int) []float64 {
 	t.Helper()
-	b.O.Seed, b.O.Iterations, b.O.AllValues = seed, n, true
+	b.O.FirstSeed, b.O.Iterations, b.O.AllValues = seed, n, true
 	req, err := b.Request(1, false)
 	if err != nil {
 		t.Fatal(err)
@@ -123,12 +124,13 @@ func unpace(v *proto.APLValue) int {
 	return n
 }
 
-// The priest tank healers run low on Sylvestris Dusksong, the one long single-tank fight (240 s): at
-// the report's damage both end with a few hundred mana (on Chromaggus, the Classic set's long stint, too:
-// docs/healing_priest.md, Mana on Chromaggus). Their Flash Heal first lines (more healing a second for
-// less a mana) only fire while the mana keeps pace with the fight, so the long fight spends less on
-// them: more healing a mana than the same rotation without the pace check (Holy 3.95 to 3.98,
-// Discipline 4.02 to 4.05 at 200 fights, 2026-12-13; on Chromaggus 4.08 to 4.17 and 4.24 to 4.30).
+// The priest tank healers run low alone on Sylvestris Dusksong's whole kill (310 s, both tanks): at
+// the report's damage both end with about 3,000 mana (on Chromaggus, the Classic set's long stint, a
+// few hundred: docs/healing_priest.md, Mana on Chromaggus). Their Flash Heal first lines (more healing
+// a second for less a mana) only fire while the mana keeps pace with the fight, so the long fight
+// spends less on them: more healing a mana than the same rotation without the pace check (Holy 3.97
+// to 4.08, Discipline 4.09 to 4.17 at 200 fights, 2026-12-13 after the mixed team; before it, one
+// tank for 240 s, 3.95 to 3.98 and 4.02 to 4.05; on Chromaggus 4.08 to 4.17 and 4.24 to 4.30).
 func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
 	for _, healer := range []string{"priest_holy", "priest_discipline"} {
 		paced := read("req/" + healer + ".json")
@@ -143,7 +145,9 @@ func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
 		}
 		var perMana, manaEnd [2]float64
 		for i, rsr := range []*proto.RaidSimRequest{unpaced, paced} {
-			r, err := tankBench(t, rsr, "dusksong", 200).Run(1, false)
+			b := tankBench(t, rsr, "dusksong", 200)
+			b.O.Healers = 1 // the healer alone, so its own mana decides
+			r, err := b.Run(1, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -153,5 +157,117 @@ func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
 		if perMana[1] <= perMana[0]+0.02 {
 			t.Errorf("%s on Dusksong: paced %.3f healing a mana, not 0.02 above the unpaced %.3f", healer, perMana[1], perMana[0])
 		}
+	}
+}
+
+// The bench scores the preset as one healer of a mixed team at the logs' healer count: the preset
+// first in a healer party with the stand-ins (a shaman among them, for its Mana Tide), idle fillers up
+// to the logs' 18 non-tanks, both tanks assigned in the tank role, and the deaths line from the logs.
+func TestMixedTeam(t *testing.T) {
+	stand := func(role string) []*proto.Player {
+		ps, err := healscore.LoadStandIns("../..", role)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return ps
+	}
+	// The tank line: the tank deaths a kill over every Hyjal kill.
+	var deaths, kills float64
+	for _, boss := range []string{"gharalis", "kathris", "dusksong", "anara"} {
+		l := healscore.ReadLogs("../encounters/" + boss + ".json")
+		deaths += l.TanksPerKill * float64(l.Kills)
+		kills += float64(l.Kills)
+	}
+	for _, c := range []struct {
+		role, boss string
+	}{
+		{"tank", "gharalis"}, {"tank", "dusksong"}, {"raid", "anara"}, {"raid", "kathris"},
+	} {
+		logs := healscore.ReadLogs("../encounters/" + c.boss + ".json")
+		want := struct {
+			tanks, healers, fillers int
+			line                    float64
+		}{2, logs.TankHealers, logs.RaidSize - logs.Tanks - logs.TankHealers, 0}
+		if c.role == "tank" {
+			// the tanks die as often as the logs' tanks over all four bosses
+			want.line = deaths / kills
+		} else {
+			want.tanks, want.healers, want.fillers, want.line = 0, logs.RaidHealers, logs.RaidSize-logs.Tanks-logs.RaidHealers, logs.OthersPerKill
+		}
+		var b *healscore.Bench
+		if c.role == "tank" {
+			b = tankBench(t, read("req/druid_restoration.json"), c.boss, 10)
+		} else {
+			b = raidBench(t, "druid_restoration_raid", c.boss)
+			b.O = healscore.DefaultOptions("raid")
+			b.O.Duration = b.Fight.Duration("raid")
+		}
+		b.StandIns = stand(c.role)
+		req, err := b.Request(1, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if b.Tanks() != want.tanks || b.Healers() != want.healers || b.Fillers() != want.fillers || want.healers < 3 {
+			t.Errorf("%s %s: %d tanks, %d healers, %d fillers, want %d, %d, %d", c.role, c.boss, b.Tanks(), b.Healers(), b.Fillers(), want.tanks, want.healers, want.fillers)
+		}
+		if math.Abs(b.Line()-want.line) > 1e-9 || !(b.Line() > 0) {
+			t.Errorf("%s %s: line %.4f deaths a fight, want %.4f", c.role, c.boss, b.Line(), want.line)
+		}
+		if got := b.Fight.Duration(c.role); got != healscore.KillSeconds("../encounters/"+c.boss+".json") {
+			t.Errorf("%s %s: judged at %.0f s, not the logs' median kill", c.role, c.boss, got)
+		}
+		healerParty := -1
+		shamans, presets := 0, 0
+		for pi, party := range b.Slots {
+			for si, r := range party {
+				p := req.Raid.Parties[pi].Players[si]
+				switch r {
+				case healscore.RoleHealer, healscore.RoleStandIn:
+					if r == healscore.RoleHealer {
+						presets++
+						healerParty = pi
+						if si != 0 {
+							t.Errorf("%s %s: the preset is in slot %d of its party, not first", c.role, c.boss, si)
+						}
+					} else if pi != healerParty {
+						t.Errorf("%s %s: a stand-in in party %d, the preset's is %d", c.role, c.boss, pi, healerParty)
+					}
+					if p.Class == proto.Class_ClassShaman {
+						shamans++
+					}
+					if want := 2 * map[string]int{"tank": 1}[c.role]; len(p.HealAssignment) != want {
+						t.Errorf("%s %s: a healer assigned %d tanks, want %d", c.role, c.boss, len(p.HealAssignment), want)
+					}
+				case healscore.RoleFiller:
+					if len(p.Rotation.GetPriorityList()) != 0 || len(p.Rotation.GetPrepullActions()) != 0 {
+						t.Errorf("%s %s: a filler has a rotation (Ice Barrier soaks its damage)", c.role, c.boss)
+					}
+				}
+			}
+		}
+		if presets != 1 || shamans == 0 {
+			t.Errorf("%s %s: %d presets and %d shamans in the healer party, want 1 and some", c.role, c.boss, presets, shamans)
+		}
+		if c.boss == "gharalis" && c.role == "tank" && req.Encounter.Targets[0].TankSwapSeconds == 0 {
+			t.Errorf("%s %s: the tanks don't trade the boss over the kill", c.role, c.boss)
+		}
+	}
+}
+
+// Two seeds share no fights: the bench spaces them a billion fights apart (seeds 101 and 202 used
+// to share 899 of 1,000 fights).
+func TestSeedsDisjoint(t *testing.T) {
+	b := raidBench(t, "druid_restoration_raid", "anara")
+	seeds := map[int64]int64{}
+	for _, s := range []int64{101, 202} {
+		b.O.Seed, b.O.Iterations = s, 1000
+		req, err := b.Request(1, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		seeds[s] = req.SimOptions.RandomSeed
+	}
+	if d := seeds[202] - seeds[101]; d < 1000 && d > -1000 {
+		t.Errorf("seeds 101 and 202 start %d fights apart: they share fights", d)
 	}
 }

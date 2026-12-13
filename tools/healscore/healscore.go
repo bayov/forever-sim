@@ -2,19 +2,27 @@
 // docs/healing_sim.md settles it: the damage they carry, in a role. tools/healbench is its command
 // line, and rotopt's healer objective (-heal-roles) scores gear with it.
 //
-// A Bench builds a raid around a healer: the tanks (DefaultTank, the tank bench's warrior), copies of
-// the healer, and fillers (DefaultFiller, the DPS report's Frost mage). It turns on the healing fight
-// (Encounter.track_health), so every player loses health and can die, and nobody has the stand-in
-// healing model. The role picks what the healers face and what fails:
+// A Bench scores one healer, the preset, as one of a mixed team (docs/healing_sim.md, The score,
+// 2026-12-13): the tanks (DefaultTank, the tank bench's warrior), the preset, stand-in healers up to
+// the logs' healer count (DefaultStandIns: one of each healing class's preset for the role, the same
+// for every preset scored), and fillers (DefaultFiller, the DPS report's Frost mage, idle, so none
+// casts Ice Barrier) up to the logs' raid. It turns on the healing fight (Encounter.track_health),
+// so every player loses health and can die, and nobody has the stand-in healing model. The role
+// picks what the healers face and what fails:
 //
-//   - tank: the boss's melee and its abilities on the tanks, nothing on the raid; the healers are
-//     assigned the tanks; a fight fails when a tank dies. The line is 2% of fights.
-//   - raid: only the damage on the raid (no boss melee, no tanks); a fight fails when anyone dies.
-//     The line is 5%.
-//   - both: everything; a tank death over 2% or another death over 5% fails.
+//   - tank: the boss's melee and its abilities on the tanks, nothing on the raid, for the whole kill;
+//     the logs' tank healers (the file's healing.healers) are all assigned both tanks, which trade
+//     the boss at the logs' stints. The failure is the tanks' deaths a fight.
+//   - raid: only the damage on the raid (no boss melee, no tanks) on the logs' 18 non-tanks, the
+//     logs' raid healers (raidHealing.healers) among them; the failure is the others' deaths a fight.
+//   - both: everything; the failure is everyone's deaths a fight.
 //
-// Carry finds the damage carried: the scale of all the damage at which the deaths reach their line,
-// by bisection on paired seeds and interpolation between the two closest scales.
+// The line a failure is measured against is the logs' deaths a kill, scaled to the bench's size
+// (LineDeaths), so a carry of 1 is a team that loses as many players as the logs' raids did at the
+// logs' damage. LineFights keeps the old lines: 2% of fights with a tank death, 5% with any.
+//
+// Carry finds the damage carried: the scale of all the damage at which the failure reaches 1, by
+// bisection on paired seeds and interpolation between the two closest scales.
 package healscore
 
 import (
@@ -22,6 +30,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path/filepath"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -30,10 +39,27 @@ import (
 	googleProto "google.golang.org/protobuf/proto"
 )
 
-// The death lines (the user's ruling, 2026-11-02).
+// The lines.
+const (
+	// LineDeaths: the failure is the deaths a fight over the logs' deaths a kill, scaled to the
+	// bench's raid (the user's call, 2026-12-13, replacing the ruling of 2026-11-02 below).
+	LineDeaths = "deaths"
+	// LineFights: the failure is the share of fights with a death over TankLine (a tank's) or
+	// OtherLine (anyone else's), the user's ruling of 2026-11-02. -line fights restores it.
+	LineFights = "fights"
+)
+
+// The old death lines (the user's ruling, 2026-11-02), LineFights.
 const (
 	TankLine  = 0.02
 	OtherLine = 0.05
+)
+
+// The lines a fight with no logs (a made-up profile) gets under LineDeaths: the old lines read as
+// deaths a fight.
+const (
+	DefaultTankDeaths  = TankLine
+	DefaultOtherDeaths = OtherLine
 )
 
 // The raid around the healer, healbench's -tank and -filler defaults.
@@ -42,37 +68,80 @@ const (
 	DefaultFiller = "tools/dps_report/req/mage__frost.json"
 )
 
-// DefaultSeed is healbench's -seed, the report's HEAL_SEED (tools/dps_report/tankheal.py).
+// DefaultStandIns are the stand-in healers of a role, in the order a team takes them: one of each
+// healing class's preset for the role (the raid role's _raid requests). A team of n healers is the
+// preset and the first n - 1 of these, the same for every preset, so the preset's own healing and
+// what it brings decide the carry. The Holy priest and the shaman come first, so a team of four has
+// a Mana Tide whoever the preset is.
+func DefaultStandIns(role string) []string {
+	suffix := ""
+	if role == "raid" {
+		suffix = "_raid"
+	}
+	var out []string
+	for _, s := range []string{"priest_holy", "shaman_restoration", "paladin_holy", "druid_restoration"} {
+		out = append(out, "tools/healbench/req/"+s+suffix+".json")
+	}
+	return out
+}
+
+// DefaultSeed is healbench's -seed, the report's HEAL_SEED (tools/dps_report/tankheal.py). Seeds
+// are spaced a billion fights apart (tankscore.Seed), so two seeds share no fights.
 const DefaultSeed = 101
+
+// DefaultNonTanks is the raid's players other than the tanks when the fight has no logs: a raid of
+// 20 with 2 tanks, as the Hyjal logs had.
+const DefaultNonTanks = 18
 
 // Options are the bench's settings, healbench's flags.
 type Options struct {
-	StopCast   float64
-	Reaction   float64
-	Role       string
-	Scale      float64
-	Healers    int
+	StopCast float64
+	Reaction float64
+	Role     string
+	Scale    float64
+	// Healers is the team's healers, the preset among them; 0 for the logs' count for the role.
+	Healers int
+	// Fillers is the fillers; -1 for the raid's non-tanks less the healers.
 	Fillers    int
 	Iterations int
 	Duration   float64
-	Seed       int64
-	Labeled    bool
-	AllValues  bool
+	// Seed is the spaced seed (tankscore.Seed); FirstSeed, when not 0, the first fight's raw seed
+	// in its place (bench_races.py tops a vector of fights up with it).
+	Seed      int64
+	FirstSeed int64
+	Labeled   bool
+	AllValues bool
+	// Line is LineDeaths or LineFights.
+	Line string
+	// Copies fills the team with copies of the preset in place of the stand-ins (the bench before
+	// 2026-12-13).
+	Copies bool
 }
 
-// DefaultOptions are healbench's defaults for a role, with the healers its default for the role and
-// the duration 0 (SetDuration fills it in).
+// DefaultOptions are healbench's defaults for a role: the logs' healers, the raid's fillers,
+// labeled random streams, the deaths line, and the duration 0 (SetDuration fills it in).
 func DefaultOptions(role string) Options {
-	return Options{StopCast: 0.5, Reaction: 0.3, Role: role, Scale: 1, Healers: DefaultHealers(role), Fillers: 7,
-		Iterations: 1000, Seed: DefaultSeed}
+	return Options{StopCast: 0.5, Reaction: 0.3, Role: role, Scale: 1, Fillers: -1,
+		Iterations: 1000, Seed: DefaultSeed, Labeled: true, Line: LineDeaths}
 }
 
-// DefaultHealers is the healers a role has by default: 1 for tank, 2 otherwise.
+// DefaultHealers is the healers a role has with no logs: 1 for tank, 2 otherwise.
 func DefaultHealers(role string) int {
 	if role == "tank" {
 		return 1
 	}
 	return 2
+}
+
+// Logs is what the raids in the logs had on a boss: the encounter file's raidHealing and healing.
+type Logs struct {
+	RaidSize, Tanks int
+	// The healers on the main tank (healing.healers) and in the raid (raidHealing.healers).
+	TankHealers, RaidHealers int
+	// Deaths a kill: the boss's others', and the tanks' pooled over every boss file beside it
+	// (PooledTankDeaths), since a boss has too few tank deaths for a line of its own.
+	OthersPerKill, TanksPerKill float64
+	Kills                       int
 }
 
 // Fight is the damage: the boss with its melee, and the events on the raid.
@@ -82,6 +151,12 @@ type Fight struct {
 	Encounter         *proto.Encounter
 	// The median kill in the logs (the file's raidHealing.fightSeconds), 0 when it has none.
 	KillSeconds float64
+	// Stint is a tank's time on the boss before the other takes it: the target's tank_swap_seconds,
+	// else, for a file without the logs' swaps (tankSwaps), its duration (the main tank's time on the
+	// boss) when that is shorter than the kill. 0 when one tank holds the boss for the whole kill.
+	Stint float64
+	// Logs is nil for a fight with no logs.
+	Logs *Logs
 }
 
 // LoadFight is a boss file of tools/encounters as a fight.
@@ -92,14 +167,26 @@ func LoadFight(path string) (Fight, error) {
 	}
 	f := EncounterFight(enc)
 	f.KillSeconds = KillSeconds(path)
+	f.Logs = ReadLogs(path)
+	for _, t := range f.Encounter.Targets {
+		if t.TankSwapSeconds > 0 {
+			f.Stint = t.TankSwapSeconds
+		}
+	}
+	if f.Stint == 0 && !hasTankSwaps(path) && f.KillSeconds > f.Encounter.Duration && f.Encounter.Duration > 0 {
+		f.Stint = f.Encounter.Duration
+	}
+	if f.Logs != nil && f.Logs.Tanks > f.Tanks {
+		f.Tanks = f.Logs.Tanks
+	}
 	return f, nil
 }
 
-// Duration is the fight length a role is judged at, the boss's own (the user's ruling): for role
-// raid and both the logs' median kill, for tank the file's duration, the main tank's time on the
-// boss (Onyxia's first phase, one tank's stint on Vaelastrasz).
+// Duration is the fight length a role is judged at: the logs' median kill for every role (the
+// user's call, 2026-12-13: the tank healer follows the swaps for the whole kill, so mana over the
+// fight counts on every boss), else the file's duration.
 func (f Fight) Duration(role string) float64 {
-	if role != "tank" && f.KillSeconds > 0 {
+	if f.KillSeconds > 0 {
 		return f.KillSeconds
 	}
 	return f.Encounter.Duration
@@ -123,6 +210,79 @@ func KillSeconds(path string) float64 {
 	return f.RaidHealing.FightSeconds[1]
 }
 
+// hasTankSwaps is whether an encounter file has the logs' tank swaps (tankSwaps, from_logs.py): then
+// a boss with no tank_swap_seconds is one the logs' main tank held alone.
+func hasTankSwaps(path string) bool {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return false
+	}
+	var f struct {
+		TankSwaps json.RawMessage `json:"tankSwaps"`
+	}
+	return json.Unmarshal(data, &f) == nil && len(f.TankSwaps) > 0 && string(f.TankSwaps) != "null"
+}
+
+// logsFile is the part of an encounter file ReadLogs reads.
+type logsFile struct {
+	Healing struct {
+		Healers int `json:"healers"`
+	} `json:"healing"`
+	RaidHealing *struct {
+		RaidSize            int     `json:"raidSize"`
+		Tanks               int     `json:"tanks"`
+		Healers             int     `json:"healers"`
+		DeathsOthersPerKill float64 `json:"deathsOthersPerKill"`
+		DeathsTanksPerKill  float64 `json:"deathsTanksPerKill"`
+		KillsWithoutDeath   string  `json:"killsWithoutDeath"`
+	} `json:"raidHealing"`
+	RaidReports []json.RawMessage `json:"raidReports"`
+}
+
+func readLogsFile(path string) (logsFile, int, bool) {
+	var f logsFile
+	data, err := os.ReadFile(path)
+	if err != nil || json.Unmarshal(data, &f) != nil || f.RaidHealing == nil || f.RaidHealing.RaidSize == 0 {
+		return f, 0, false
+	}
+	// The kills: "2/6" kills without a death, else the reports.
+	kills := len(f.RaidReports)
+	var a, b int
+	if _, err := fmt.Sscanf(f.RaidHealing.KillsWithoutDeath, "%d/%d", &a, &b); err == nil && b > 0 {
+		kills = b
+	}
+	return f, max(kills, 1), true
+}
+
+// ReadLogs is an encounter file's logs, or nil.
+func ReadLogs(path string) *Logs {
+	f, kills, ok := readLogsFile(path)
+	if !ok {
+		return nil
+	}
+	rh := f.RaidHealing
+	return &Logs{RaidSize: rh.RaidSize, Tanks: rh.Tanks, TankHealers: f.Healing.Healers, RaidHealers: rh.Healers,
+		OthersPerKill: rh.DeathsOthersPerKill, TanksPerKill: PooledTankDeaths(path), Kills: kills}
+}
+
+// PooledTankDeaths is the tanks' deaths a kill over every boss file in path's folder that has logs,
+// kills weighed alike: the logs' tanks died 4 times in the 22 Hyjal kills, 0 times on two of the
+// four bosses, too few for a line a boss.
+func PooledTankDeaths(path string) float64 {
+	files, _ := filepath.Glob(filepath.Join(filepath.Dir(path), "*.json"))
+	deaths, kills := 0.0, 0
+	for _, p := range files {
+		if f, k, ok := readLogsFile(p); ok {
+			deaths += f.RaidHealing.DeathsTanksPerKill * float64(k)
+			kills += k
+		}
+	}
+	if kills == 0 {
+		return 0
+	}
+	return deaths / float64(kills)
+}
+
 // EncounterFight is a loaded encounter as a fight, with no kill length.
 func EncounterFight(enc *tankscore.Encounter) Fight {
 	f := Fight{Name: enc.Name, Description: enc.Notes, Encounter: enc.Encounter, Tanks: 1}
@@ -144,8 +304,11 @@ type Role int
 
 const (
 	RoleTank Role = iota
+	// RoleHealer is the preset, the healer scored.
 	RoleHealer
 	RoleFiller
+	// RoleStandIn is a stand-in healer.
+	RoleStandIn
 )
 
 // Bench is a healer in a fight, with the raid around it.
@@ -153,33 +316,124 @@ type Bench struct {
 	O                    Options
 	Fight                Fight
 	Tank, Healer, Filler *proto.Player
-	Buffs                *proto.RaidBuffs
-	Debuffs              *proto.Debuffs
+	// StandIns are the stand-in healers in the order a team takes them (LoadStandIns); a team needing
+	// more takes them again from the first. Nil, or O.Copies, fills the team with copies of Healer.
+	StandIns []*proto.Player
+	Buffs    *proto.RaidBuffs
+	Debuffs  *proto.Debuffs
 	// Slots is who each raid slot holds, by party, and TankIndexes the tanks' raid indexes, as the
 	// last Request built them.
 	Slots       [][]Role
 	TankIndexes []int32
 }
 
+// LoadStandIns reads the stand-in healers' requests (DefaultStandIns) for a role, from the
+// repository at root ("" for the working directory).
+func LoadStandIns(root, role string) ([]*proto.Player, error) {
+	var out []*proto.Player
+	for _, p := range DefaultStandIns(role) {
+		rsr, err := ReadRequest(filepath.Join(root, p))
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, FirstPlayer(rsr))
+	}
+	return out, nil
+}
+
+// Tanks is the tanks the role's raid has.
+func (b *Bench) Tanks() int {
+	if b.O.Role == "raid" {
+		return 0
+	}
+	return b.Fight.Tanks
+}
+
+// Healers is the team's healers, the preset among them: Options.Healers, else the logs' for the
+// role (the tank healers on the main tank for tank, the raid's healers otherwise).
+func (b *Bench) Healers() int {
+	if b.O.Healers > 0 {
+		return b.O.Healers
+	}
+	if l := b.Fight.Logs; l != nil {
+		if b.O.Role == "tank" && l.TankHealers > 0 {
+			return l.TankHealers
+		}
+		if b.O.Role != "tank" && l.RaidHealers > 0 {
+			return l.RaidHealers
+		}
+	}
+	return DefaultHealers(b.O.Role)
+}
+
+// NonTanks is the logs' raid less its tanks, or DefaultNonTanks.
+func (b *Bench) NonTanks() int {
+	if l := b.Fight.Logs; l != nil && l.RaidSize > l.Tanks {
+		return l.RaidSize - l.Tanks
+	}
+	return DefaultNonTanks
+}
+
+// Fillers is the fillers: Options.Fillers, else the non-tanks less the healers.
+func (b *Bench) Fillers() int {
+	if b.O.Fillers >= 0 {
+		return b.O.Fillers
+	}
+	return max(b.NonTanks()-b.Healers(), 0)
+}
+
+// Lines are the role's lines under LineDeaths: the deaths a fight of the tanks and of the others a
+// failure of 1 stands for, the logs' deaths a kill scaled to the bench's raid (tanks by the tanks,
+// the others by the non-tanks).
+func (b *Bench) Lines() (tank, other float64) {
+	l := b.Fight.Logs
+	if l == nil {
+		return DefaultTankDeaths, DefaultOtherDeaths
+	}
+	tank = l.TanksPerKill
+	if l.Tanks > 0 {
+		tank *= float64(max(b.Fight.Tanks, 1)) / float64(l.Tanks)
+	}
+	other = l.OthersPerKill * float64(b.Healers()+b.Fillers()) / float64(b.NonTanks())
+	return tank, other
+}
+
+// Line is the deaths a fight (LineDeaths) or the share of fights with a death (LineFights) a
+// failure of 1 stands for in the role.
+func (b *Bench) Line() float64 {
+	if b.O.Line == LineFights {
+		if b.O.Role == "raid" {
+			return OtherLine
+		}
+		return TankLine
+	}
+	tank, other := b.Lines()
+	switch b.O.Role {
+	case "tank":
+		return tank
+	case "raid":
+		return other
+	}
+	return tank + other
+}
+
 // Request builds the raid and the fight at a scale of the damage. With floor, every player is
 // topped off by the stand-in heal stream instead of the healers healing.
 func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error) {
-	tanks := b.Fight.Tanks
-	fillers := b.O.Fillers
-	if b.O.Role == "raid" {
-		tanks = 0
-	}
+	tanks, healers, fillers := b.Tanks(), b.Healers(), b.Fillers()
 	// The tank role keeps the fillers, idle (below): a raid around the tank, so a heal that jumps
 	// (Prayer of Mending) has the raid to land on, not only the tank and the healer
 	// (healer_fairness-20261104-1). They take no damage there, since the role drops the raid's.
 
-	// The tanks go in the first party, the healers one to a party in turn, and the fillers in the
-	// slots left, so Chain Heal and the party heals see a raid's spread.
-	total := tanks + b.O.Healers + fillers
+	// The tanks go in the first party, the healers together from the next party on (a healer party,
+	// as raids put them, so a shaman's Mana Tide reaches the healers), the preset first, and the
+	// fillers in the slots left.
+	total := tanks + healers + fillers
 	if total > 40 {
 		return nil, fmt.Errorf("%d players, 40 at most", total)
 	}
-	numParties := (total + 4) / 5
+	firstHealerParty := (tanks + 4) / 5
+	numParties := max((total+4)/5, firstHealerParty+(healers+4)/5)
 	b.Slots = make([][]Role, numParties)
 	place := func(r Role, party int) {
 		for len(b.Slots[party]) == 5 {
@@ -190,8 +444,12 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 	for i := 0; i < tanks; i++ {
 		place(RoleTank, 0)
 	}
-	for i := 0; i < b.O.Healers; i++ {
-		place(RoleHealer, i%numParties)
+	for i := 0; i < healers; i++ {
+		r := RoleStandIn
+		if i == 0 {
+			r = RoleHealer
+		}
+		place(r, firstHealerParty+i/5)
 	}
 	for i := 0; i < fillers; i++ {
 		place(RoleFiller, 0)
@@ -209,30 +467,50 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 			}
 		}
 	}
-	healerNumber := 0
+	standIns := b.StandIns
+	if b.O.Copies || len(standIns) == 0 {
+		standIns = []*proto.Player{b.Healer}
+	}
+	standIn := 0
 	for pi, party := range b.Slots {
 		for si, r := range party {
-			player := clonePlayer(map[Role]*proto.Player{RoleTank: b.Tank, RoleHealer: b.Healer, RoleFiller: b.Filler}[r])
-			if r == RoleTank {
+			var player *proto.Player
+			switch r {
+			case RoleTank:
+				player = clonePlayer(b.Tank)
 				// A tank faces the boss: the boss parries and blocks it, and its parries haste the swing.
 				player.InFrontOfTarget = true
+			case RoleHealer:
+				player = clonePlayer(b.Healer)
+			case RoleStandIn:
+				player = clonePlayer(standIns[standIn%len(standIns)])
+			default:
+				player = clonePlayer(b.Filler)
 			}
-			if r == RoleHealer {
-				// Each healer reacts a little differently, so identical healers don't act in lockstep.
+			if r == RoleHealer || r == RoleStandIn {
+				// The preset reacts in the bench's time; the stand-ins a little apart, spread ±25% around it,
+				// so no two healers act in lockstep.
 				spread := 0.0
-				if b.O.Healers > 1 {
-					spread = -0.25 + 0.5*float64(healerNumber)/float64(b.O.Healers-1)
+				if r == RoleStandIn && healers > 2 {
+					spread = -0.25 + 0.5*float64(standIn)/float64(healers-2)
+				} else if r == RoleStandIn {
+					spread = 0.25
 				}
 				player.ReactionTimeMs = int32(1000 * b.O.Reaction * (1 + spread))
 				player.StopCastOverheal = b.O.StopCast
-				healerNumber++
+				if r == RoleStandIn {
+					standIn++
+				}
 			}
 			player.HealingModel = nil
-			if r == RoleFiller && b.O.Role == "tank" {
+			if r == RoleFiller {
+				// The fillers stand idle: they're there to take the raid's damage and be healed, and an idle
+				// Frost mage casts no Ice Barrier, which soaked about 19 DTPS of each one's damage (the
+				// 2026-12-13 audit).
 				player.Rotation = &proto.APLRotation{Type: proto.APLRotation_TypeAPL}
 			}
 			player.Name = fmt.Sprintf("Player %d", pi*5+si+1)
-			if r == RoleHealer && b.O.Role == "tank" {
+			if (r == RoleHealer || r == RoleStandIn) && b.O.Role == "tank" {
 				for _, idx := range b.TankIndexes {
 					player.HealAssignment = append(player.HealAssignment, &proto.UnitReference{Type: proto.UnitReference_Player, Index: idx})
 				}
@@ -240,7 +518,7 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 			if floor {
 				// A full heal every 1.5 ± 0.5 s: only a one-shot or a burst between heals kills.
 				player.HealingModel = &proto.HealingModel{Hps: 50000, CadenceSeconds: 1.5, CadenceVariation: 0.5}
-				if r == RoleHealer {
+				if r == RoleHealer || r == RoleStandIn {
 					player.Rotation = &proto.APLRotation{Type: proto.APLRotation_TypeAPL}
 				}
 			}
@@ -265,14 +543,21 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 		if b.O.Role == "raid" {
 			target.TankIndex = -1
 			target.TankSwapSeconds = 0
+		} else if tanks > 1 && target.TankSwapSeconds == 0 && b.Fight.Stint > 0 && b.Fight.Stint < b.O.Duration {
+			// The tanks trade the boss at the logs' stints for the whole kill.
+			target.TankSwapSeconds = b.Fight.Stint
 		}
 	}
 	ScaleDamage(encounter, scale)
 
+	seed := tankscore.Seed(b.O.Seed)
+	if b.O.FirstSeed != 0 {
+		seed = b.O.FirstSeed
+	}
 	return &proto.RaidSimRequest{
 		Raid:       raid,
 		Encounter:  encounter,
-		SimOptions: &proto.SimOptions{Iterations: int32(b.O.Iterations), RandomSeed: b.O.Seed, UseLabeledRands: b.O.Labeled, SaveAllValues: b.O.AllValues},
+		SimOptions: &proto.SimOptions{Iterations: int32(b.O.Iterations), RandomSeed: seed, UseLabeledRands: b.O.Labeled, SaveAllValues: b.O.AllValues},
 	}, nil
 }
 
@@ -288,14 +573,18 @@ func ScaleDamage(encounter *proto.Encounter, scale float64) {
 	}
 }
 
-// Result is what a sim tells about the healers and the raid.
+// Result is what a sim tells about the healer scored (the preset, not the stand-ins) and the raid.
 type Result struct {
 	Hps, Ehps, Overheal, Healing, ManaSpent, ManaEnd, Tto float64
 	TankDtps, RaidDtps, TankScares, RaidScares            float64
 	TankDied, OtherDied, AnyDied, FirstDeath              float64
-	Duration                                              float64
+	// The deaths a fight, of the tanks and of the others.
+	TankDeaths, OtherDeaths float64
+	Duration                float64
 	// Iterations is the fights the sim ran.
 	Iterations int
+	// Failures is each fight's failure in seed order: its mean is the bench's Failure.
+	Failures []float64
 }
 
 // Run sims the bench at a scale of the damage.
@@ -314,7 +603,6 @@ func (b *Bench) Run(scale float64, floor bool) (Result, error) {
 // Read is the result of a sim of a request the bench built.
 func (b *Bench) Read(res *proto.RaidSimResult) Result {
 	r := Result{Duration: res.AvgIterationDuration}
-	healers := float64(b.O.Healers)
 	for pi, party := range res.RaidMetrics.Parties {
 		for si, m := range party.Players {
 			who := b.Slots[pi][si]
@@ -328,8 +616,8 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 				r.Hps += m.Hps.Avg
 				r.Ehps += m.Ehps.Avg
 				r.ManaSpent += m.ManaSpentAvg
-				r.ManaEnd += m.ManaEnd.Avg / healers
-				r.Tto += m.Tto.Avg / healers
+				r.ManaEnd += m.ManaEnd.Avg
+				r.Tto += m.Tto.Avg
 				for _, a := range m.Actions {
 					for _, t := range a.Targets {
 						r.Healing += t.Healing
@@ -345,39 +633,73 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 		r.TankDied = float64(hf.FightsTankDeath) / n
 		r.OtherDied = float64(hf.FightsOtherDeath) / n
 		r.AnyDied = float64(hf.FightsAnyDeath) / n
+		r.TankDeaths = float64(hf.TankDeaths) / n
+		r.OtherDeaths = float64(hf.OtherDeaths) / n
 		if hf.FightsAnyDeath > 0 {
 			r.FirstDeath = hf.FirstDeathSecondsSum / float64(hf.FightsAnyDeath)
 		}
+		r.Failures = b.FightFailures(hf)
 	}
 	return r
 }
 
-// Failure is how far over its lines a sim's deaths are: 1 is on the line.
-func Failure(role string, r Result) float64 {
-	switch role {
-	case "tank":
-		return r.TankDied / TankLine
-	case "raid":
-		return r.AnyDied / OtherLine
-	default:
+// FightFailures is each fight's failure, in seed order, whose mean is the failure: under LineDeaths
+// the role's deaths in it over the line, under LineFights whether it failed over the line.
+func (b *Bench) FightFailures(hf *proto.HealingFightMetrics) []float64 {
+	line := b.Line()
+	out := make([]float64, len(hf.FightDeaths))
+	for i, flags := range hf.FightDeaths {
+		var v float64
+		if b.O.Line == LineFights {
+			if Failed(b.O.Role, flags) {
+				v = 1
+			}
+		} else {
+			if i < len(hf.FightTankDeaths) && b.O.Role != "raid" {
+				v += float64(hf.FightTankDeaths[i])
+			}
+			if i < len(hf.FightOtherDeaths) && b.O.Role != "tank" {
+				v += float64(hf.FightOtherDeaths[i])
+			}
+		}
+		if line > 0 {
+			out[i] = v / line
+		} else if v > 0 {
+			out[i] = math.Inf(1)
+		}
+	}
+	return out
+}
+
+// Failure is how far over its line a sim's deaths are: 1 is on the line.
+func (b *Bench) Failure(r Result) float64 {
+	line := b.Line()
+	var v float64
+	switch {
+	case b.O.Line == LineFights && b.O.Role == "tank":
+		v = r.TankDied
+	case b.O.Line == LineFights && b.O.Role == "raid":
+		v = r.AnyDied
+	case b.O.Line == LineFights:
 		return max(r.TankDied/TankLine, r.OtherDied/OtherLine)
+	case b.O.Role == "tank":
+		v = r.TankDeaths
+	case b.O.Role == "raid":
+		v = r.OtherDeaths
+	default:
+		v = r.TankDeaths + r.OtherDeaths
 	}
+	if line <= 0 {
+		if v > 0 {
+			return math.Inf(1)
+		}
+		return 0
+	}
+	return v / line
 }
 
-// Failure is how far over its lines a sim's deaths are: 1 is on the line.
-func (b *Bench) Failure(r Result) float64 { return Failure(b.O.Role, r) }
-
-// Line is a role's death line: the share of fights that fail at a failure of 1. Role both has two,
-// and gives the tanks'.
-func Line(role string) float64 {
-	if role == "raid" {
-		return OtherLine
-	}
-	return TankLine
-}
-
-// Failed is whether a fight failed in a role, from its deaths (HealingFightMetrics.fight_deaths:
-// 1 a tank, 2 another, 3 both). For role both it is any death.
+// Failed is whether a fight failed in a role under LineFights, from its deaths
+// (HealingFightMetrics.fight_deaths: 1 a tank, 2 another, 3 both). For role both it is any death.
 func Failed(role string, deaths int32) bool {
 	if role == "tank" {
 		return deaths&1 != 0
@@ -505,4 +827,45 @@ func FirstPlayer(rsr *proto.RaidSimRequest) *proto.Player {
 
 func clonePlayer(p *proto.Player) *proto.Player {
 	return googleProto.Clone(p).(*proto.Player)
+}
+
+// Influence is each fight's pull on a carry found at slope: how far the carry would move were the
+// failure that fight alone, -(f_i - mean f) / slope, in seed order. Its spread over the square root
+// of the fights is the carry's standard error, and the spread of two presets' difference, fight by
+// fight on the same fights, their gap's paired error (PairedSE). Nil when the slope can't be used.
+func Influence(failures []float64, slope float64) []float64 {
+	if len(failures) == 0 || !(slope > 0) || math.IsInf(slope, 0) {
+		return nil
+	}
+	mean := 0.0
+	for _, f := range failures {
+		if math.IsInf(f, 0) {
+			return nil
+		}
+		mean += f
+	}
+	mean /= float64(len(failures))
+	out := make([]float64, len(failures))
+	for i, f := range failures {
+		out[i] = -(f - mean) / slope
+	}
+	return out
+}
+
+// PairedSE is the standard error of the mean of a - b over their fights (b nil: of a alone), or NaN.
+func PairedSE(a, b []float64) float64 {
+	if len(a) == 0 || (b != nil && len(b) != len(a)) {
+		return math.NaN()
+	}
+	var sum, sumSq float64
+	for i, x := range a {
+		if b != nil {
+			x -= b[i]
+		}
+		sum += x
+		sumSq += x * x
+	}
+	n := float64(len(a))
+	mean := sum / n
+	return math.Sqrt(max(sumSq/n-mean*mean, 0) / n)
 }

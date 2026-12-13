@@ -34,10 +34,10 @@ func TestHealEstimate(t *testing.T) {
 func TestHealBracket(t *testing.T) {
 	line := 1.37
 	failure := func(x float64) float64 { return math.Pow(x/line, 8) }
-	sim := func(x float64) (float64, int, error) { return failure(x), int(1000 * 0.02 * failure(x)), nil }
+	sim := func(x float64) (float64, []float64, error) { return failure(x), []float64{failure(x)}, nil }
 	full, _ := healscore.CarrySearch(func(x float64) (float64, error) { return failure(x), nil })
 	for _, k := range []float64{0.8, 1.0, 1.6, 2.5} {
-		c, _, err := healBracket(k, failure(k), 0, sim)
+		c, _, err := healBracket(k, failure(k), nil, sim)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -57,17 +57,17 @@ func TestHealBracket(t *testing.T) {
 // pair (a fallback, or no parts on one side) still give an error and don't crash.
 func TestHealGainNoise(t *testing.T) {
 	slot := &healSlot{role: "tank", slope: 4}
-	fails := make([]bool, 1000)
+	fails := make([]float64, 1000)
 	for i := 0; i < 20; i++ {
-		fails[i*50] = true
+		fails[i*50] = 50
 	}
-	a := result{dps: 120, stderr: 3, healParts: []healPart{{slot: slot, failed: fails, stderr: 3}}}
+	a := result{dps: 120, stderr: 3, healParts: []healPart{{slot: slot, fails: fails, stderr: 3}}}
 	if n := gainNoise(a, a); n != 0 {
 		t.Errorf("the same fights: noise %g, want 0", n)
 	}
-	moved := append([]bool(nil), fails...)
-	moved[1], moved[2] = true, true
-	b := result{dps: 118, stderr: 3, healParts: []healPart{{slot: slot, failed: moved, stderr: 3}}}
+	moved := append([]float64(nil), fails...)
+	moved[1], moved[2] = 50, 50
+	b := result{dps: 118, stderr: 3, healParts: []healPart{{slot: slot, fails: moved, stderr: 3}}}
 	if n := gainNoise(a, b); !(n > 0 && n < 3) {
 		t.Errorf("two more failed fights: noise %g, want a paired error under the unpaired 3", n)
 	}

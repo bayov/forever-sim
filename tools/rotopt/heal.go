@@ -24,8 +24,9 @@ import (
 // A full carry is about 10 sims, too slow for a gear search. So the first set scored (the starting
 // set) gets the full carry k on each slot and the failure's slope s there (healscore.Carry.Slope),
 // and every set after is one sim at k: carry ≈ k + (1 - f)/s, with f the deaths over their line.
-// When f is outside healTrust or no fight failed, the line is too far for the slope, and the run
-// brackets it from k instead (healFallback).
+// When f is outside healTrust or nobody died, the line is too far for the slope, and the run
+// brackets it from k instead (healFallback). The player is scored as one healer of the bench's mixed
+// team (the logs' healer count, the rest stand-ins), on the bench's deaths-a-fight line.
 
 var (
 	healRoles        = flag.String("heal-roles", "", "score the player as a healer by the damage carried (docs/healing_sim.md): tank, raid or tank,raid, one slot per role and boss, the score 100 x their mean carry")
@@ -51,7 +52,7 @@ type healSlot struct {
 	// The starting set's carry and the failure's slope there, set by healReference.
 	ref   healscore.Carry
 	slope float64
-	// healerAt is the party and place of the first copy of the healer in the slot's raid.
+	// healerAt is the party and place of the healer scored in the slot's raid.
 	healerAt [2]int
 }
 
@@ -103,8 +104,12 @@ func setupHeal(durs *string, combined *bool) error {
 			o := healscore.DefaultOptions(role)
 			o.Seed = *healSeed
 			o.Duration = fight.Duration(role)
+			standIns, err := healscore.LoadStandIns("", role)
+			if err != nil {
+				return err
+			}
 			slot := &healSlot{role: role, boss: strings.TrimSuffix(filepath.Base(path), ".json"),
-				bench: healscore.Bench{O: o, Fight: fight, Tank: healscore.FirstPlayer(tankReq), Filler: healscore.FirstPlayer(fillerReq)}}
+				bench: healscore.Bench{O: o, Fight: fight, Tank: healscore.FirstPlayer(tankReq), Filler: healscore.FirstPlayer(fillerReq), StandIns: standIns}}
 			if role == "raid" {
 				slot.raid = raid
 			}
@@ -156,7 +161,7 @@ func (slot *healSlot) healRequest(setupReq *proto.RaidSimRequest, iterations int
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
-	// The first healer's party and place, the same in every request of the slot.
+	// The healer's party and place, the same in every request of the slot.
 find:
 	for pi, party := range b.Slots {
 		for si, who := range party {
@@ -210,13 +215,11 @@ func (slot *healSlot) fullCarry(req *proto.RaidSimRequest) (healscore.Carry, err
 	})
 }
 
-// healRun is one sim of a slot at a scale: the failure, and which fights failed in seed order.
+// healRun is one sim of a slot at a scale: the failure, and each fight's failure in seed order.
 type healRun struct {
-	fail    float64
-	failed  []bool
-	healer  *proto.UnitMetrics
-	fights  int
-	failCnt int
+	fail   float64
+	fails  []float64
+	healer *proto.UnitMetrics
 }
 
 // runAt sims a slot request (built at scale 1) at a scale of its damage.
@@ -231,23 +234,20 @@ func (slot *healSlot) runAt(req *proto.RaidSimRequest, scale float64) (healRun, 
 	if hf == nil || hf.Fights == 0 {
 		return healRun{}, fmt.Errorf("no healing fight metrics")
 	}
-	run := healRun{fights: int(hf.Fights), failed: make([]bool, len(hf.FightDeaths))}
-	for i, d := range hf.FightDeaths {
-		if healscore.Failed(slot.role, d) {
-			run.failed[i] = true
-			run.failCnt++
-		}
+	run := healRun{fails: slot.bench.FightFailures(hf)}
+	for _, f := range run.fails {
+		run.fail += f
 	}
-	run.fail = float64(run.failCnt) / float64(run.fights) / healscore.Line(slot.role)
+	run.fail /= float64(len(run.fails))
 	run.healer = res.RaidMetrics.Parties[slot.healerAt[0]].Players[slot.healerAt[1]]
 	return run, nil
 }
 
-// healPart is a slot's share of a set's score, for gainNoise: the fights that failed at the
+// healPart is a slot's share of a set's score, for gainNoise: each fight's failure at the
 // reference scale when the score is the linear estimate there.
 type healPart struct {
 	slot   *healSlot
-	failed []bool // nil when the score came from the fallback bracket
+	fails  []float64 // nil when the score came from the fallback bracket
 	stderr float64
 }
 
@@ -260,11 +260,16 @@ func estimate(k, slope, f float64) (float64, bool) {
 	return k + (1-f)/slope, true
 }
 
-// binomialErr is the standard error of a carry from the share of fights failed at a failure slope:
-// the binomial error of the share, over the line and the slope. A share of 0 counts as one fight.
-func binomialErr(failCnt, fights int, line, slope float64) float64 {
-	p := max(float64(failCnt), 1) / float64(fights)
-	return math.Sqrt(p*(1-p)/float64(fights)) / line / slope
+// failureErr is the standard error of a carry from each fight's failure at a failure slope: the
+// error of the mean failure over the slope. With nobody dead it counts as one fight with one death
+// (unit: the failure one death makes, 1 over the line).
+func failureErr(fails []float64, unit, slope float64) float64 {
+	n := float64(len(fails))
+	se := healscore.PairedSE(fails, nil)
+	if math.IsNaN(se) || n == 0 {
+		return math.Inf(1)
+	}
+	return max(se, unit/n) / slope
 }
 
 // simulateHeal scores one slot: the linear estimate at the reference carry, or the fallback
@@ -275,15 +280,15 @@ func simulateHeal(req *proto.RaidSimRequest, slot *healSlot) (result, error) {
 	if err != nil {
 		return result{}, err
 	}
-	line := healscore.Line(slot.role)
+	unit := 1 / slot.bench.Line()
 	carry, ok := estimate(k, slot.slope, run.fail)
 	var part healPart
 	if ok {
-		part = healPart{slot: slot, failed: run.failed, stderr: 100 * binomialErr(run.failCnt, run.fights, line, slot.slope)}
+		part = healPart{slot: slot, fails: run.fails, stderr: 100 * failureErr(run.fails, unit, slot.slope)}
 	} else {
 		var c healscore.Carry
-		var nearCnt int
-		if c, nearCnt, err = slot.fallback(req, k, run); err != nil {
+		var near []float64
+		if c, near, err = slot.fallback(req, k, run); err != nil {
 			return result{}, err
 		}
 		carry = c.K
@@ -294,37 +299,37 @@ func simulateHeal(req *proto.RaidSimRequest, slot *healSlot) (result, error) {
 		if !(slope > 0) || math.IsInf(slope, 0) {
 			slope = slot.slope
 		}
-		part = healPart{slot: slot, stderr: 100 * binomialErr(nearCnt, run.fights, line, slope)}
+		part = healPart{slot: slot, stderr: 100 * failureErr(near, unit, slope)}
 	}
 	r := result{dps: 100 * carry, stderr: part.stderr, healParts: []healPart{part}}
 	if h := run.healer; h != nil {
-		n := math.Sqrt(float64(run.fights))
+		n := math.Sqrt(float64(len(run.fails)))
 		r.mana, r.manaStderr, r.tto = h.ManaEnd.GetAvg(), h.ManaEnd.GetStdev()/n, h.Tto.GetAvg()
 	}
 	return r, nil
 }
 
 // fallback brackets the line from the reference scale k (healBracket), simming the slot.
-func (slot *healSlot) fallback(req *proto.RaidSimRequest, k float64, first healRun) (healscore.Carry, int, error) {
-	return healBracket(k, first.fail, first.failCnt, func(x float64) (float64, int, error) {
+func (slot *healSlot) fallback(req *proto.RaidSimRequest, k float64, first healRun) (healscore.Carry, []float64, error) {
+	return healBracket(k, first.fail, first.fails, func(x float64) (float64, []float64, error) {
 		run, err := slot.runAt(req, x)
-		return run.fail, run.failCnt, err
+		return run.fail, run.fails, err
 	})
 }
 
-// healBracket finds the carry from a scale k whose failure f0 (from cnt0 failed fights) is too far
+// healBracket finds the carry from a scale k whose failure f0 (from fails0, each fight's) is too far
 // from the line for the linear estimate: up or down by 10% a step until the failure crosses 1, two
-// bisections, and the interpolation between the two closest scales. It also gives the failed fights
-// at the closer of the two, for the error. failure sims a scale.
-func healBracket(k, f0 float64, cnt0 int, failure func(float64) (float64, int, error)) (healscore.Carry, int, error) {
+// bisections, and the interpolation between the two closest scales. It also gives each fight's
+// failure at the closer of the two, for the error. failure sims a scale.
+func healBracket(k, f0 float64, fails0 []float64, failure func(float64) (float64, []float64, error)) (healscore.Carry, []float64, error) {
 	var err error
-	cnt := map[float64]int{k: cnt0}
+	fails := map[float64][]float64{k: fails0}
 	f := func(x float64) float64 {
 		if err != nil {
 			return 0
 		}
 		var fx float64
-		fx, cnt[x], err = failure(x)
+		fx, fails[x], err = failure(x)
 		return fx
 	}
 	lo, hi, flo, fhi := k, k, f0, f0
@@ -353,13 +358,13 @@ func healBracket(k, f0 float64, cnt0 int, failure func(float64) (float64, int, e
 	if math.Abs(fhi-1) < math.Abs(1-flo) {
 		near = hi
 	}
-	return healscore.Interpolate(lo, hi, flo, fhi), cnt[near], err
+	return healscore.Interpolate(lo, hi, flo, fhi), fails[near], err
 }
 
 // healGainNoise is the paired error of b's heal score less a's: where both slots scored by the
-// estimate at the same scale, the error of the mean difference of their failed fights, over the
-// line and the slope; elsewhere the two errors added up. ok is false when the results have no
-// heal parts to pair.
+// estimate at the same scale, the error of the mean difference of their fights' failures, over the
+// slope; elsewhere the two errors added up. ok is false when the results have no heal parts to
+// pair.
 func healGainNoise(a, b result) (float64, bool) {
 	n := len(a.healParts)
 	if n == 0 || n != len(b.healParts) {
@@ -368,25 +373,11 @@ func healGainNoise(a, b result) (float64, bool) {
 	variance := 0.0
 	for i := range a.healParts {
 		pa, pb := a.healParts[i], b.healParts[i]
-		if pa.failed == nil || len(pa.failed) != len(pb.failed) || pa.slot != pb.slot {
+		if pa.fails == nil || len(pa.fails) != len(pb.fails) || pa.slot != pb.slot {
 			variance += pa.stderr*pa.stderr + pb.stderr*pb.stderr
 			continue
 		}
-		var sum, sumSq float64
-		for j := range pa.failed {
-			d := 0.0
-			if pb.failed[j] {
-				d++
-			}
-			if pa.failed[j] {
-				d--
-			}
-			sum += d
-			sumSq += d * d
-		}
-		m := float64(len(pa.failed))
-		mean := sum / m
-		se := math.Sqrt(max(sumSq/m-mean*mean, 0)/m) / healscore.Line(pa.slot.role) / pa.slot.slope
+		se := healscore.PairedSE(pb.fails, pa.fails) / pa.slot.slope
 		variance += 100 * 100 * se * se
 	}
 	return math.Sqrt(variance) / float64(n), true

@@ -5,25 +5,34 @@
 //	go run -tags=with_db ./tools/healbench -encounter tools/encounters/kathris.json -role tank -carry ...
 //
 // Each request is a RaidSimRequest with the healer as the first player. The bench (tools/healscore)
-// builds a raid around it: the tanks from -tank (the tank bench's requests), -healers copies of the
-// healer, and -fillers copies of the first player of -filler. It turns on the healing fight
+// scores it as one healer of a mixed team: the tanks from -tank (the tank bench's requests), the
+// healer, stand-in healers (-standins, by default one of each healing class's preset for the role)
+// up to -healers (by default the logs' healer count for the role), and -fillers idle copies of the
+// first player of -filler up to the logs' raid. It turns on the healing fight
 // (Encounter.track_health), so every player loses health and can die, and nobody has the stand-in
-// healing model.
+// healing model. -copies fills the team with copies of the healer instead (the bench before
+// 2026-12-13).
 //
 // The damage is a made-up -profile or a boss from tools/encounters (-encounter), judged at the
-// boss's own fight length (the user's ruling): for -role raid and both the logs' median kill
-// (raidHealing.fightSeconds), for tank the file's duration, the main tank's time on the boss. -role picks what the healers face and what fails:
+// logs' median kill (raidHealing.fightSeconds) in every role, the tanks trading the boss at the
+// logs' stints. -role picks what the healers face and what fails:
 //
 //   - tank: the boss's melee and its abilities on the tanks, nothing on the raid; the healers are
-//     assigned the tanks; a fight fails when a tank dies. The line is 2% of fights.
-//   - raid: only the damage on the raid (no boss melee, no tanks); a fight fails when anyone dies.
-//     The line is 5%.
-//   - both: everything; a tank death over 2% or another death over 5% fails.
+//     assigned both tanks; the failure is the tanks' deaths a fight.
+//   - raid: only the damage on the raid (no boss melee, no tanks); the failure is the others'
+//     deaths a fight.
+//   - both: everything; the failure is everyone's deaths a fight.
 //
-// With -carry the bench finds the damage carried: the scale of all the damage at which the deaths
-// reach their line, by bisection on paired seeds and interpolation between the two closest scales.
-// It reports the death floor next to it: the deaths at that scale when every player is topped off
-// every 1.5 s or so, which no healer can stop (a one-shot, a burst between two heals).
+// The line (-line deaths, the default) is the logs' deaths a kill scaled to the bench's raid, so a
+// carry of 1 loses as many players as the logs' raids did; -line fights is the old one (2% of fights
+// with a tank death, 5% with any).
+//
+// With -carry the bench finds the damage carried: the scale of all the damage at which the failure
+// reaches 1, by bisection on paired seeds and interpolation between the two closest scales, and its
+// standard error from the fights at the carry (healscore.Influence). Below the table it prints the
+// paired error of each two healers' carry gap: every healer fights the same fights (-labeled). It
+// reports the death floor next to the carry: the deaths at that scale when every player is topped
+// off every 1.5 s or so, which no healer can stop (a one-shot, a burst between two heals).
 package main
 
 import (
@@ -48,29 +57,33 @@ func main() {
 	encounterPath := flag.String("encounter", "", "a boss from tools/encounters, in place of -profile")
 	roleName := flag.String("role", "both", "tank, raid or both")
 	scale := flag.Float64("scale", 1, "scales all of the damage, the boss's melee too")
-	healers := flag.Int("healers", 0, "copies of the healer (default 1 for -role tank, 2 otherwise)")
-	fillers := flag.Int("fillers", 7, "copies of the filler")
+	healers := flag.Int("healers", 0, "the team's healers, the healer scored among them (default the logs' healers for the role: healing.healers for tank, raidHealing.healers otherwise)")
+	fillers := flag.Int("fillers", -1, "copies of the filler (default the logs' raid less its tanks and the healers)")
+	standIns := flag.String("standins", "", "the stand-in healers' requests, comma separated, in the order a team takes them (default healscore.DefaultStandIns for the role)")
+	copies := flag.Bool("copies", false, "fill the team with copies of the healer in place of the stand-ins")
+	line := flag.String("line", healscore.LineDeaths, "deaths: the logs' deaths a kill a fight; fights: the old 2% / 5% of fights with a death")
 	iterations := flag.Int("iters", 1000, "iterations a sim")
-	duration := flag.Float64("dur", 0, "fight length in seconds (default the encounter's: the logs' median kill for -role raid or both, the main tank's time for tank; 180 for a profile)")
+	duration := flag.Float64("dur", 0, "fight length in seconds (default the logs' median kill, else the encounter's duration; 180 for a profile)")
 	carry := flag.Bool("carry", false, "also find the damage carried, and the death floor there")
 	floorOnly := flag.Bool("floor", false, "print the death floor at -scale instead")
 	logOne := flag.Bool("log", false, "print one iteration's log of the first build instead")
 	stopCast := flag.Float64("stopcast", 0.5, "healers cancel a heal that would overheal by more than this share (0 never)")
 	reaction := flag.Float64("reaction", 0.3, "the healers' average reaction time in seconds, spread ±25% between them (0 sees at once)")
-	seed := flag.Int64("seed", healscore.DefaultSeed, "the first fight's random seed (fight i is the fight a one-fight run with seed + i sims)")
-	labeled := flag.Bool("labeled", false, "give each kind of random roll its own stream (SimOptions.useLabeledRands), so two healers' fights stay alike past where they differ")
+	seed := flag.Int64("seed", healscore.DefaultSeed, "random seed, spaced a billion fights apart (tankscore.Seed) so two seeds share no fights")
+	firstSeed := flag.Int64("first-seed", 0, "the first fight's raw random seed in place of -seed's spaced one, 0 for -seed's (fight i is the fight a one-fight run with first-seed + i sims; bench_races.py tops paired fights up with it)")
+	labeled := flag.Bool("labeled", true, "give each kind of random roll its own stream (SimOptions.useLabeledRands), so two healers' fights stay alike past where they differ")
 	scales := flag.String("scales", "", "with -vectors: the damage scales to sim each healer at, comma separated, in place of the table")
-	vectors := flag.String("vectors", "", "append each healer's per-fight values at each of -scales to this file, one JSON line a scale: the deaths (1 a tank, 2 another, 3 both), HPS, useful HPS and mana left")
+	vectors := flag.String("vectors", "", "append each healer's per-fight values at each of -scales to this file, one JSON line a scale: the failure (the role's deaths over the line), the deaths (1 a tank, 2 another, 3 both), HPS, useful HPS and mana left")
 	flag.Parse()
 	sim.RegisterAll()
 
 	o := healscore.Options{StopCast: *stopCast, Reaction: *reaction, Role: *roleName, Scale: *scale, Healers: *healers, Fillers: *fillers, Iterations: *iterations, Duration: *duration,
-		Seed: *seed, Labeled: *labeled, AllValues: *vectors != ""}
+		Seed: *seed, FirstSeed: *firstSeed, Labeled: *labeled, AllValues: *vectors != "", Line: *line, Copies: *copies}
 	if o.Role != "tank" && o.Role != "raid" && o.Role != "both" {
 		fail(fmt.Errorf("-role is tank, raid or both"))
 	}
-	if o.Healers == 0 {
-		o.Healers = healscore.DefaultHealers(o.Role)
+	if o.Line != healscore.LineDeaths && o.Line != healscore.LineFights {
+		fail(fmt.Errorf("-line is deaths or fights"))
 	}
 
 	var fight healscore.Fight
@@ -91,19 +104,36 @@ func main() {
 	}
 	tank := healscore.FirstPlayer(read(*tankPath))
 	filler := healscore.FirstPlayer(read(*fillerPath))
-
-	fmt.Printf("%s, role %s ×%.2f, %.0f s, %d iterations a sim. Healers react in %.2f s ± 25%% and cancel heals over %.0f%% overheal.\n%s\n\n",
-		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, 100*o.StopCast, fight.Description)
-	header := []string{"Healer", "HPS", "EHPS", "Overheal", "EH per mana", "Mana left", "OOM at", "Tank DTPS", "Raid DTPS", "Tank died", "Other died", "First death", "Tank scares", "Raid scares"}
-	if *carry {
-		header = append(header, "Carry", "Death floor")
+	var stand []*proto.Player
+	standRole := o.Role
+	if standRole == "both" {
+		standRole = "raid"
 	}
+	standPaths := healscore.DefaultStandIns(standRole)
+	if *standIns != "" {
+		standPaths = strings.Split(*standIns, ",")
+	}
+	if !o.Copies {
+		for _, p := range standPaths {
+			stand = append(stand, healscore.FirstPlayer(read(strings.TrimSpace(p))))
+		}
+	}
+	setup := &healscore.Bench{O: o, Fight: fight}
+
+	fmt.Printf("%s, role %s ×%.2f, %.0f s, %d iterations a sim. Healers react in %.2f s ± 25%% and cancel heals over %.0f%% overheal. %s\n%s\n\n",
+		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, 100*o.StopCast, team(setup, standPaths), fight.Description)
+	header := []string{"Healer", "HPS", "EHPS", "Overheal", "EH per mana", "Mana left", "OOM at", "Tank DTPS", "Raid DTPS", "Tank died", "Other died", "Tank deaths", "Other deaths", "First death", "Tank scares", "Raid scares"}
+	if *carry {
+		header = append(header, "Carry", "Carry SE", "Death floor")
+	}
+	var names []string
+	var influence [][]float64
 	fmt.Println("| " + strings.Join(header, " | ") + " |")
 	fmt.Println("|" + strings.Repeat("---|", len(header)))
 
 	for _, path := range flag.Args() {
 		rsr := read(path)
-		b := &healscore.Bench{O: o, Fight: fight, Tank: tank, Healer: healscore.FirstPlayer(rsr), Filler: filler, Buffs: rsr.Raid.Buffs, Debuffs: rsr.Raid.Debuffs}
+		b := &healscore.Bench{O: o, Fight: fight, Tank: tank, Healer: healscore.FirstPlayer(rsr), Filler: filler, StandIns: stand, Buffs: rsr.Raid.Buffs, Debuffs: rsr.Raid.Debuffs}
 		if *vectors != "" {
 			for _, part := range strings.Split(*scales, ",") {
 				k, err := strconv.ParseFloat(strings.TrimSpace(part), 64)
@@ -140,11 +170,70 @@ func main() {
 			if err != nil {
 				fail(err)
 			}
+			// The fights at the carry: each one's pull on it, for its error and the paired gaps below.
+			inf := healscore.Influence(run(b, c.K, false).Failures, c.Slope())
+			se := "-"
+			if inf != nil {
+				se = fmt.Sprintf("%.4f", healscore.PairedSE(inf, nil))
+			}
 			floor := run(b, c.K, true)
-			row = append(row, fmt.Sprintf("%.3f", c.K), fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)))
+			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)))
+			names = append(names, row[0])
+			influence = append(influence, inf)
 		}
 		fmt.Println("| " + strings.Join(row, " | ") + " |")
 	}
+	if len(names) > 1 {
+		// The paired error of each two healers' carry gap: the same fights, so the luck they share drops out.
+		fmt.Print("\nPaired SE of the carry gap (row less column), on the same fights:\n\n")
+		fmt.Println("| Healer | " + strings.Join(names, " | ") + " |")
+		fmt.Println("|" + strings.Repeat("---|", len(names)+1))
+		for i, a := range names {
+			cells := []string{a}
+			for j := range names {
+				v := "-"
+				if i != j && influence[i] != nil && influence[j] != nil {
+					v = fmt.Sprintf("%.4f", healscore.PairedSE(influence[i], influence[j]))
+				}
+				cells = append(cells, v)
+			}
+			fmt.Println("| " + strings.Join(cells, " | ") + " |")
+		}
+	}
+}
+
+// team says who the bench's raid holds and what a failure of 1 is, on the header line.
+func team(b *healscore.Bench, standPaths []string) string {
+	h, f, t := b.Healers(), b.Fillers(), b.Tanks()
+	var who []string
+	if b.O.Copies {
+		who = append(who, fmt.Sprintf("%d copies of the healer", h))
+	} else {
+		var names []string
+		for i := 0; i < h-1; i++ {
+			names = append(names, strings.TrimSuffix(filepath.Base(standPaths[i%len(standPaths)]), ".json"))
+		}
+		if len(names) == 0 {
+			who = append(who, "the healer alone")
+		} else {
+			who = append(who, fmt.Sprintf("%d healers (the healer and %s)", h, strings.Join(names, ", ")))
+		}
+	}
+	who = append(who, fmt.Sprintf("%d tanks", t), fmt.Sprintf("%d idle fillers", f))
+	line := ""
+	switch {
+	case b.O.Line == healscore.LineFights && b.O.Role == "raid":
+		line = "a death in 5% of fights"
+	case b.O.Line == healscore.LineFights:
+		line = "a tank death in 2% of fights"
+	case b.O.Role == "tank":
+		line = fmt.Sprintf("%.3f tank deaths a fight", b.Line())
+	case b.O.Role == "raid":
+		line = fmt.Sprintf("%.3f deaths a fight", b.Line())
+	default:
+		line = fmt.Sprintf("%.3f deaths a fight, tanks included", b.Line())
+	}
+	return fmt.Sprintf("Team: %s. Line: %s.", strings.Join(who, ", "), line)
 }
 
 // writeVectors appends a healer's per-fight values at a scale of the damage, in seed order, as one
@@ -162,6 +251,7 @@ func writeVectors(b *healscore.Bench, file, path string, scale float64) {
 	if hf == nil || len(hf.FightDeaths) != b.O.Iterations {
 		fail(fmt.Errorf("%s: no per-fight deaths", path))
 	}
+	failures := b.FightFailures(hf)
 	hps := make([]float64, b.O.Iterations)
 	ehps := make([]float64, b.O.Iterations)
 	manaEnd := make([]float64, b.O.Iterations)
@@ -173,12 +263,13 @@ func writeVectors(b *healscore.Bench, file, path string, scale float64) {
 			for i := range hps {
 				hps[i] += m.Hps.AllValues[i]
 				ehps[i] += m.Ehps.AllValues[i]
-				manaEnd[i] += m.ManaEnd.AllValues[i] / float64(b.O.Healers)
+				manaEnd[i] += m.ManaEnd.AllValues[i]
 			}
 		}
 	}
 	line, err := json.Marshal(map[string]any{"build": strings.TrimSuffix(filepath.Base(path), ".json"), "scale": scale,
-		"deaths": hf.FightDeaths, "hps": hps, "ehps": ehps, "manaEnd": manaEnd})
+		"failure": failures, "deaths": hf.FightDeaths, "tankDeaths": hf.FightTankDeaths, "otherDeaths": hf.FightOtherDeaths,
+		"hps": hps, "ehps": ehps, "manaEnd": manaEnd})
 	if err != nil {
 		fail(err)
 	}
@@ -230,6 +321,8 @@ func cells(r healscore.Result) []string {
 		fmt.Sprintf("%.0f", r.RaidDtps),
 		pct(r.TankDied),
 		pct(r.OtherDied),
+		fmt.Sprintf("%.3f", r.TankDeaths),
+		fmt.Sprintf("%.3f", r.OtherDeaths),
 		first,
 		fmt.Sprintf("%.2f", r.TankScares),
 		fmt.Sprintf("%.2f", r.RaidScares),
