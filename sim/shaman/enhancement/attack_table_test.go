@@ -18,7 +18,8 @@ import (
 // crit.
 //
 // With 300 weapon skill against 315 defense the 1.12 numbers are 8% miss, 6.5% dodge, 14%
-// parry, 5% block and 40% glancing. We add 20% crit, so that the crit roll is big enough to
+// parry, 5% block and 40% glancing. Forever's level 63 bosses dodge 4.6%, not 6.5% (see
+// NewAttackTable), so we count on that. We add 20% crit, so that the crit roll is big enough to
 // tell one roll from two. Then we add 60% from behind, which pushes the white table past
 // the crit cap. Only there does the order matter: glancing comes first and takes its full
 // 40%, and crits fill what is left.
@@ -68,7 +69,7 @@ func (c *outcomeCounts) add(outcome core.HitOutcome) {
 func testAttackTable(t *testing.T, front bool, addedCrit float64) {
 	const (
 		miss   = 0.08
-		dodge  = 0.065
+		dodge  = 0.046
 		parry  = 0.14
 		block  = 0.05
 		glance = 0.4

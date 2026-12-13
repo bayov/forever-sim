@@ -17,7 +17,8 @@ import (
 // weapon skill, and skill from gear counts. Parry is 5% plus 0.1% a point of defense over
 // our level times 5, or 0.6% a point when that gap is more than 10, so skill from gear
 // doesn't lower it. Block is 5%. Blizzard gave 6.5% dodge and 14% parry for a mob 3 levels
-// up in 2019 Classic, and magey's tests there fit the rest. Parry and block only happen
+// up in 2019 Classic, and magey's tests there fit the rest. Forever's level 63 bosses dodge
+// 1.9 points less, 4.6% at full skill, as counted on Warcraft Logs (see NewAttackTable). Parry and block only happen
 // from the front (TestOrcShamanAttackTable).
 //
 // Forever's expertise-like stat takes 1% off dodge and parry for each 1% of it. Dwarven
@@ -32,9 +33,9 @@ func TestOrcShamanEnemyAvoidance(t *testing.T) {
 		skill, expertise   float64
 		dodge, parry       float64
 	}{
-		{"level 60 against a level 63 boss", 60, 63, darkEdge, 0, 0, 0.065, 0.14},
-		{"310 skill against the boss", 60, 63, darkEdge, 10, 0, 0.055, 0.14},
-		{"2% expertise against the boss", 60, 63, darkEdge, 0, 2, 0.045, 0.12},
+		{"level 60 against a level 63 boss", 60, 63, darkEdge, 0, 0, 0.046, 0.14},
+		{"310 skill against the boss", 60, 63, darkEdge, 10, 0, 0.036, 0.14},
+		{"2% expertise against the boss", 60, 63, darkEdge, 0, 2, 0.026, 0.12},
 		{"level 30 against Vishas (level 32)", 30, 32, whirlwind, 0, 0, 0.06, 0.06},
 		{"152 skill and 0.6% expertise against Vishas", 30, 32, whirlwind, 2, 0.6, 0.052, 0.054},
 		{"Dwarven Tree Chopper's 0.6% expertise against Vishas", 30, 32, treeChop, 0, 0, 0.054, 0.054},

@@ -50,27 +50,27 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestProtection-Phase4-StatWeights-Default"
  value: {
-  weights: 0.1358
-  weights: 0.05329
+  weights: 0.13866
+  weights: 0.05905
   weights: 0
-  weights: 0.00587
+  weights: 0.0066
   weights: 0
-  weights: 0.21564
-  weights: 0
-  weights: 0
-  weights: 0
-  weights: 0.16763
+  weights: 0.21842
   weights: 0
   weights: 0
   weights: 0
-  weights: 1.92955
-  weights: 1.33749
+  weights: 0.17013
   weights: 0
   weights: 0
-  weights: 0.06173
-  weights: 1.92955
-  weights: 1.33749
-  weights: 0.69237
+  weights: 0
+  weights: 2.1894
+  weights: 1.38259
+  weights: 0
+  weights: 0
+  weights: 0.06303
+  weights: 2.1894
+  weights: 1.38259
+  weights: 0.83735
   weights: 0
   weights: 0
   weights: 0
@@ -99,211 +99,211 @@ stat_weights_results: {
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Avenger'sBattlegear"
  value: {
-  dps: 231.12283
-  tps: 661.01305
+  dps: 233.10117
+  tps: 667.53845
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-BattlegearofEternalJustice"
  value: {
-  dps: 203.08567
-  tps: 524.60564
+  dps: 205.8765
+  tps: 531.23733
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Champion'sAegis"
  value: {
-  dps: 184.67567
-  tps: 541.57729
+  dps: 186.52633
+  tps: 547.43094
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Champion'sVindication"
  value: {
-  dps: 196.49933
-  tps: 565.53756
+  dps: 198.44783
+  tps: 571.52939
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-FieldMarshal'sAegis"
  value: {
-  dps: 189.67733
-  tps: 556.06518
+  dps: 191.5665
+  tps: 561.94549
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-FieldMarshal'sVindication"
  value: {
-  dps: 207.69417
-  tps: 596.22963
+  dps: 209.77533
+  tps: 602.56533
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Freethinker'sArmor"
  value: {
-  dps: 182.78267
-  tps: 524.90057
+  dps: 184.68367
+  tps: 530.54471
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-HolySynthetic(Phase1)"
  value: {
-  dps: 173.639
-  tps: 507.67593
+  dps: 175.37617
+  tps: 512.9239
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JudgementArmor"
  value: {
-  dps: 229.16383
-  tps: 661.08792
+  dps: 231.21283
+  tps: 667.90056
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JusticeArmor"
  value: {
-  dps: 193.7775
-  tps: 566.83222
+  dps: 195.42617
+  tps: 572.23723
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JusticeBattlegear"
  value: {
-  dps: 216.05483
-  tps: 614.48732
+  dps: 219.74033
+  tps: 623.64932
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JusticeBattleplate"
  value: {
-  dps: 197.40017
-  tps: 580.27603
+  dps: 200.13167
+  tps: 587.51423
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Knight-Lieutenant'sLamellarGauntlets-16410"
  value: {
-  dps: 174.20517
-  tps: 507.69393
+  dps: 176.125
+  tps: 513.44584
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Knight-Lieutenant'sLamellarGauntlets-23274"
  value: {
-  dps: 175.2255
-  tps: 510.63704
+  dps: 177.1805
+  tps: 516.37133
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LawbringerArmor"
  value: {
-  dps: 184.57717
-  tps: 527.44101
+  dps: 186.673
+  tps: 533.41027
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LieutenantCommander'sAegis"
  value: {
-  dps: 184.67567
-  tps: 541.57729
+  dps: 186.52633
+  tps: 547.43094
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LieutenantCommander'sRedoubt"
  value: {
-  dps: 215.5935
-  tps: 620.46199
+  dps: 217.852
+  tps: 627.30638
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LieutenantCommander'sVindication"
  value: {
-  dps: 196.49933
-  tps: 565.53756
+  dps: 198.44783
+  tps: 571.52939
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Marshal'sLamellarGloves-16471"
  value: {
-  dps: 176.17167
-  tps: 512.42542
+  dps: 178.1305
+  tps: 518.17483
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-ProtectionPaladinSynthetic(Phase1)"
  value: {
-  dps: 176.779
-  tps: 511.98684
+  dps: 178.76133
+  tps: 517.83392
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-ProtectionPaladinSyntheticStrengthOn-UseTrinket(Phase1)-990716"
  value: {
-  dps: 172.24067
-  tps: 504.16292
+  dps: 174.11433
+  tps: 509.82982
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-RedemptionArmor"
  value: {
-  dps: 180.88667
-  tps: 524.72152
+  dps: 182.33967
+  tps: 529.50728
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-RetributionSynthetic(Phase1)"
  value: {
-  dps: 189.3905
-  tps: 554.03761
+  dps: 192.2425
+  tps: 560.53756
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-RetributionSyntheticSpellPowerOn-UseTrinket(Phase1)-992015"
  value: {
-  dps: 172.24067
-  tps: 504.16292
+  dps: 174.11433
+  tps: 509.82982
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-SanctifiedOrb-20512"
  value: {
-  dps: 175.50883
-  tps: 514.08347
+  dps: 177.3655
+  tps: 519.81172
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-SoulforgeArmor"
  value: {
-  dps: 219.49117
-  tps: 625.27151
+  dps: 221.53917
+  tps: 631.69505
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-TenetsoftheSilverHand-249397"
  value: {
-  dps: 172.24067
-  tps: 504.16292
+  dps: 174.11433
+  tps: 509.82982
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Warlord'sAegis"
  value: {
-  dps: 189.67733
-  tps: 556.06518
+  dps: 191.5665
+  tps: 561.94549
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Warlord'sVindication"
  value: {
-  dps: 207.69417
-  tps: 596.22963
+  dps: 209.77533
+  tps: 602.56533
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Average-Default"
  value: {
-  dps: 172.97444
-  tps: 505.8922
+  dps: 175.27339
+  tps: 511.67926
  }
 }
 dps_results: {
@@ -393,7 +393,7 @@ dps_results: {
 dps_results: {
  key: "TestProtection-Phase4-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 156.47433
-  tps: 462.49338
+  dps: 158.68033
+  tps: 468.08161
  }
 }

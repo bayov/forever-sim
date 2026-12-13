@@ -838,21 +838,21 @@ func TestForeverPetWhiteSwingTakesInheritedCrit(t *testing.T) {
 }
 
 // A hawk's hit takes its misses, dodges and parries off by the same share (EV-0074): against the
-// level 63 boss from behind (8% miss, 6.5% dodge), 12% hit leaves 2.5% of its swings avoided,
-// 8/14.5 of that missed and 6.5/14.5 dodged, where the usual table would leave 6.5% dodged.
-// Below the miss chance it avoids as often as the usual table.
+// level 63 boss from behind (8% miss, and Forever's 4.6% boss dodge), 12% hit leaves 0.6% of its
+// swings avoided, 8/12.6 of that missed and 4.6/12.6 dodged, where the usual table would leave
+// 4.6% dodged. Below the miss chance it avoids as often as the usual table.
 func TestHawkHitTakesAllAvoidance(t *testing.T) {
 	sim, hunter := newHunterSim(t, BeastMasteryHawkTalents, &proto.Debuffs{})
 	hawk := hunter.hawks[0]
 	target := hunter.CurrentTarget
 	swing := hawk.AutoAttacks.MHAuto()
 	table := hawk.AttackTables[target.UnitIndex][swing.CastType]
-	if math.Abs(table.BaseMissChance-0.08) > 1e-9 || math.Abs(table.BaseDodgeChance-0.065) > 1e-9 || hawk.PseudoStats.InFrontOfTarget {
-		t.Fatalf("the hawk's table is %.4f miss, %.4f dodge, in front %v; want 0.08, 0.065 from behind", table.BaseMissChance, table.BaseDodgeChance, hawk.PseudoStats.InFrontOfTarget)
+	if math.Abs(table.BaseMissChance-0.08) > 1e-9 || math.Abs(table.BaseDodgeChance-0.046) > 1e-9 || hawk.PseudoStats.InFrontOfTarget {
+		t.Fatalf("the hawk's table is %.4f miss, %.4f dodge, in front %v; want 0.08, 0.046 from behind", table.BaseMissChance, table.BaseDodgeChance, hawk.PseudoStats.InFrontOfTarget)
 	}
 	for _, c := range []struct {
 		hit, miss, dodge float64
-	}{{0.12, 0.025 * 8 / 14.5, 0.025 * 6.5 / 14.5}, {0.04, 0.105 * 8 / 14.5, 0.105 * 6.5 / 14.5}} {
+	}{{0.12, 0.006 * 8 / 12.6, 0.006 * 4.6 / 12.6}, {0.04, 0.086 * 8 / 12.6, 0.086 * 4.6 / 12.6}} {
 		hawk.AddStatDynamic(sim, stats.MeleeHit, c.hit*100*core.MeleeHitRatingPerHitChance-hawk.GetStat(stats.MeleeHit))
 		const n = 200000
 		misses, dodges := 0, 0

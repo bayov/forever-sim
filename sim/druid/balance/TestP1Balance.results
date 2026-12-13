@@ -53,7 +53,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.14503
+  weights: 0.1445
   weights: 0
   weights: 0.80737
   weights: 0
@@ -63,8 +63,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 9.28343
-  weights: 8.04338
+  weights: 9.27295
+  weights: 8.04027
   weights: 0
   weights: 0
   weights: 0
@@ -99,15 +99,15 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-BalanceSynthetic(Phase1)"
  value: {
-  dps: 943.10433
-  tps: 674.70147
+  dps: 943.18117
+  tps: 674.77825
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-CenarionRaiment"
  value: {
-  dps: 685.135
-  tps: 493.61292
+  dps: 685.1695
+  tps: 493.65234
  }
 }
 dps_results: {
@@ -120,57 +120,57 @@ dps_results: {
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Champion'sSanctuary"
  value: {
-  dps: 714.52617
-  tps: 514.92225
+  dps: 714.464
+  tps: 514.86007
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Champion'sWildhide"
  value: {
-  dps: 772.4095
-  tps: 555.46439
+  dps: 772.48617
+  tps: 555.54117
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralSynthetic(Phase1)"
  value: {
-  dps: 862.7045
-  tps: 618.7593
+  dps: 862.7865
+  tps: 618.84124
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralSyntheticStrengthTrinket(Phase1)-998115"
  value: {
-  dps: 925.87133
-  tps: 662.67859
+  dps: 925.94817
+  tps: 662.75537
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralTankSynthetic(Phase1)"
  value: {
-  dps: 862.68733
-  tps: 618.74153
+  dps: 862.76733
+  tps: 618.82154
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralTankSyntheticArmorTrinket(Phase1)-990815"
  value: {
-  dps: 925.81117
-  tps: 662.61862
+  dps: 925.888
+  tps: 662.6954
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralheartRaiment"
  value: {
-  dps: 707.7745
-  tps: 509.86585
+  dps: 707.99733
+  tps: 510.05378
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralheartRaiment-1667"
  value: {
-  dps: 714.10083
-  tps: 515.59502
+  dps: 714.19083
+  tps: 515.68997
  }
 }
 dps_results: {
@@ -183,15 +183,15 @@ dps_results: {
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FieldMarshal'sSanctuary"
  value: {
-  dps: 719.29517
-  tps: 518.47261
+  dps: 719.24417
+  tps: 518.42152
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FieldMarshal'sWildhide"
  value: {
-  dps: 802.15183
-  tps: 576.41388
+  dps: 802.09683
+  tps: 576.35892
  }
 }
 dps_results: {
@@ -211,36 +211,36 @@ dps_results: {
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-LieutenantCommander'sSanctuary"
  value: {
-  dps: 714.52617
-  tps: 514.92225
+  dps: 714.464
+  tps: 514.86007
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-LieutenantCommander'sWildhide"
  value: {
-  dps: 772.4095
-  tps: 555.46439
+  dps: 772.48617
+  tps: 555.54117
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-RestorationDruidSynthetic(Phase1)"
  value: {
-  dps: 890.1735
-  tps: 637.5889
+  dps: 890.25033
+  tps: 637.66568
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-StormrageRaiment"
  value: {
-  dps: 663.06217
-  tps: 477.77865
+  dps: 663.0835
+  tps: 477.80992
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-SymbolsofUnendingLife"
  value: {
-  dps: 875.3555
-  tps: 627.46577
+  dps: 875.40383
+  tps: 627.51415
  }
 }
 dps_results: {
@@ -253,22 +253,22 @@ dps_results: {
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Warlord'sSanctuary"
  value: {
-  dps: 719.29517
-  tps: 518.47261
+  dps: 719.24417
+  tps: 518.42152
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Warlord'sWildhide"
  value: {
-  dps: 802.15183
-  tps: 576.41388
+  dps: 802.09683
+  tps: 576.35892
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Average-Default"
  value: {
-  dps: 959.84526
-  tps: 686.76943
+  dps: 959.85997
+  tps: 686.78193
  }
 }
 dps_results: {

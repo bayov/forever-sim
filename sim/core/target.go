@@ -420,6 +420,25 @@ func newWeaponAttackTable(attacker *Unit, defender *Unit, weapon *Item, skillGap
 		table.BaseSpellMissChance = spellMissChance(defender.Level - attacker.Level)
 		table.BaseBlockChance = 0.05
 		table.BaseDodgeChance = 0.05 + (targetDefense-weaponSkill)*0.001
+		// Forever's level 63 raid bosses dodge 4.6% of a full-skill player's melee attacks, not
+		// Classic's 6.5%, so we take 1.9 points off. Skill below the most for our level still
+		// adds 0.1% a point on top.
+		//
+		// We counted it on Warcraft Logs (2026-12-13): 47 Warrior, Rogue, Feral and Enhancement
+		// parses with no expertise, on Onyxia, Council of Thorns, Time-Lost Battalion, Ancient of
+		// Decay and Nythus, dodged 4.6% of 17,798 attacks (95% bootstrap over parses 4.3 to 5.0).
+		// Every boss glances 40% of white swings, so they are +3. Bosses differ a little, from
+		// 3.8% on Nythus to 5.7% on Time-Lost Battalion. Top, rank 20+ and median parses agree.
+		// Forever has no weapon skill racials, and no gear, buff or boss debuff in those fights
+		// lowers dodge. Warcraft Logs matched our own combat log dodge for dodge on 24 boss pulls.
+		//
+		// Expertise still takes its tooltip's percent off (Spaulders of The Five Thunders:
+		// "Reduces chance to be Dodged or Parried by 1.0%"). The logs hint at only about 0.5% a
+		// point (fit 0.53, 95% 0.17 to 0.89, and our own raid swings at 1.31 expertise dodged
+		// 4.0%), but that rests on few players with expertise, so we keep the tooltip.
+		if attacker.Env != nil && attacker.Env.IsForever() && defender.Level == 63 {
+			table.BaseDodgeChance -= 0.019
+		}
 		// Glancing blows are capped at 40%, which a level 60 reaches against a level 63 boss.
 		// Without the cap a level 20 against a level 30 enemy would glance 110% of the time.
 		//

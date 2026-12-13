@@ -547,8 +547,11 @@ func TestDruidHealingTalentMultipliers(t *testing.T) {
 }
 
 // critRate is the crit share of a heal's direct hits over many iterations.
+//
+// We run 400 iterations, for about 2,800 Regrowths. At 40 the share moved by 0.05 when an
+// unrelated change shifted the random rolls, which is as much as the tests allow.
 func critRate(t *testing.T, rsr *proto.RaidSimRequest, spellID int32) float64 {
-	rsr.SimOptions.Iterations = 40
+	rsr.SimOptions.Iterations = 400
 	var hits, crits int32
 	for _, a := range playerMetrics(runRaid(t, rsr), 1).Actions {
 		if a.Id.GetSpellId() == spellID {
@@ -597,8 +600,13 @@ func TestDruidIntellectTalents(t *testing.T) {
 }
 
 // Omen of Clarity procs on heals and makes the next heal free.
+//
+// We fight for 10 minutes, for about 48 Healing Touches and 4 or 5 free ones. In 3 minutes
+// some random seeds gave none.
 func TestDruidOmenOfClarityOnHeals(t *testing.T) {
-	l := runDruidLog(t, druidRaid(t, nil, 0, castAt(htTop, "Tank", "")))
+	rsr := druidRaid(t, nil, 0, castAt(htTop, "Tank", ""))
+	rsr.Encounter.Duration = 600
+	l := runDruidLog(t, rsr)
 	free := 0
 	for _, c := range l.casts[htTop] {
 		if c.cost == 0 {
@@ -606,7 +614,7 @@ func TestDruidOmenOfClarityOnHeals(t *testing.T) {
 		}
 	}
 	if free == 0 {
-		t.Error("no free Healing Touch from Clearcasting in 180 sec")
+		t.Error("no free Healing Touch from Clearcasting in 600 sec")
 	}
 }
 
