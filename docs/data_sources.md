@@ -37,9 +37,10 @@ When two sources disagree, the one higher in this list wins:
 3. Anniversary, then 2019 Classic.
 
 **Boss encounters** (what bosses hit for, how often and whom, for the tank and healing sims) come from
-Warcraft Logs, which shows what Blizzard's servers did (the user, 2026-11-02): Season of Discovery logs
-first, then Anniversary (its Vanilla raids, then TBC), then Era. vmangos is the last resort, only where no
-log shows a value, and says so where it's used.
+Warcraft Logs, which shows what Blizzard's servers did (the user, 2026-11-02): WoW Forever's own logs first
+(its raids have them since the 2026-12-09 Phase 1 opening; the benches' bosses are Hyjal Summit's since
+2026-12-13), then for a Classic boss Season of Discovery, then Anniversary (its Vanilla raids, then TBC), then
+Era. vmangos is the last resort, only where no log shows a value, and says so where it's used.
 
 Otherwise never cite vmangos, and never change the sim on a tooltip alone. Wowhead and foreverchanges.pro
 report what the client says, so they rank with it when they show client data. The daily routine
@@ -565,12 +566,15 @@ spell text in them (tooltip templates filled in, cost lines, icons) comes from o
 ## Warcraft Logs API
 
 - **What:** public reports, for proc and glancing statistics, and the boss encounters' damage for the
-  tank and healing sims (see [Which source wins](#which-source-wins)): SoD, then Anniversary, then Era.
+  tank and healing sims (see [Which source wins](#which-source-wins)): Forever's own, then SoD, then
+  Anniversary, then Era.
 - **URLs:** `https://www.warcraftlogs.com/oauth/token`, `https://<site>.warcraftlogs.com/api/v2/client`.
 - **Fetcher:** `python3 tools/warcraftlogs/wclcli.py --site <s> ...` through
   `tools/warcraftlogs/wcl.py`. Credentials in `~/.config/forever-sim/wcl.json`.
-- **Cache:** `~/.cache/forever-sim/wcl/`. 3600 API points an hour.
-- **Sites** (2026-11-02): `sod` for Season of Discovery, `vanilla` for Classic Era and the Anniversary
+- **Cache:** `~/.cache/forever-sim/wcl/`. 3600 API points an hour, but the key in the cloud environment
+  allows only 1000 (2026-12-13).
+- **Sites** (2026-11-02): `forever` for WoW Forever's own realms (2026-12-13: zones 3001 Onyxia, 3002
+  Hyjal Summit, 3003 Barrow Deeps), `sod` for Season of Discovery, `vanilla` for Classic Era and the Anniversary
   Hardcore realms (told apart by realm, `sample --server`). The Anniversary Normal and PvP realms aren't
   reachable through the API: `fresh` serves the Classic progression realms' reports. Ranked reports from 2019
   to 2024 are archived. `tools/warcraftlogs/README.md`, Tank profiles.

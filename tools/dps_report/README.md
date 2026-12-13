@@ -337,15 +337,16 @@ tooltips, talenttrees, treeart) have `"mode": "common"`, and no mode means DPS.
 What is simmed (the docs say how, `tankheal.py` does not choose):
 
 - Tanking: the 12 presets in `tools/tankbench/req/` (`warrior_protection.json` is the healbench's default tank, not a
-  preset), `tankbench -iters 1000 -encounter tools/encounters/<boss>.json` for each of the 7 bosses, the reqs' own seed
-  (`simOptions.randomSeed`). A score is the mean over the six scored bosses (Ragnaros is shown, not scored; docs/tank_sim.md),
+  preset), `tankbench -iters 1000 -encounter tools/encounters/<boss>.json` for each of the 4 bosses (`tankheal.py` BOSSES: Hyjal
+  Summit's Gharalis, Kathris, Dusksong and Anara from WoW Forever's logs, since 2026-12-13; docs/tank_sim.md, Hyjal
+  Summit), the reqs' own seed (`simOptions.randomSeed`). A score is the mean over the four, all scored,
   weights max threat 1/3, balanced 1, max survival 3.
 - Healing: the presets in `tools/healbench/req/`, `-carry`, `-role tank` for the tank healer files and `-role raid` for
-  `_raid`, 1,000 iterations, each file at its own length, healbench's fixed seed 101, and the mean over the 7 boss files
-  (docs/healing_sim.md, the "Carry, 1,000 iterations" table and the shaman's "raid mean over these 7 files").
+  `_raid`, 1,000 iterations, each file at its own length, healbench's fixed seed 101, and the mean over the 4 boss files
+  (docs/healing_sim.md, Hyjal Summit). Until 2026-12-13 both modes ran the 7 Classic bosses, now in tools/encounters/classic.
 - Gear: each request wears its Phase 0 list in `.raid.parties[0].players[0].equipment` (standards 35, 36 and 43, since
   2026-11-25; the synthetic sets before that). `bis_phase0.sh` searches it by the report's own score: a tank preset's
-  tank score, the mean over the six scored bosses, one list per preset; a healer's damage carried, one list per spec
+  tank score, the mean over the report's scored bosses (the Classic six for the lists made before 2026-12-13), one list per preset; a healer's damage carried, one list per spec
   (its `_raid` request wears the same). The candidates are the item pool's rows at `PHASE` (0 by default,
   `tools/rotopt/item_pool.json`), with no acquisition budget (2026-12-06). The lists' gearOut is in
   `tools/rotopt/phase0_specs.json` (the rows with a `bench` field). A request not searched yet still wears the
@@ -407,7 +408,7 @@ fresh mode records its provenance (`stale.mjs --record-bench <modes> --iteration
 
 Staleness is per preset, like the DPS builds. `stale.mjs` reports the stale presets of each mode separately from the DPS
 builds (`benches` in `--json`, so probe.py's ids are unchanged). A preset's fingerprint covers the shared sim code and
-the top-level `sim/*.go`, the bench's sources (its `req/` left out), `tools/tankscore`, `tools/healscore`, the seven boss files,
+the top-level `sim/*.go`, the bench's sources (its `req/` left out), `tools/tankscore`, `tools/healscore`, the boss files (tankheal.py BOSSES, mirrored in stale.mjs),
 `tankheal.py`, `bench_races.py`, `adaptive.py`, `dashpaths.py` and `run_build.py` (its `CLASS_RACES`), then its own request and the code of every class in its raid with the db items those requests wear. A tank
 preset's raid is the tank alone. A healing preset's raid is the healer and healbench's frost mage fillers, plus the
 warrior tank for a tank healer (a raid healer's raid has no tank). So a `sim/shaman` change stales the shaman presets, a

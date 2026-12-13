@@ -5,11 +5,12 @@ TPS against damage taken, so the sim has to sim the boss hitting the tank and sa
 to dying. This comes before the raid sim's simmed tanks ([raid_sim.md](raid_sim.md), Threat), which
 replace its 700 TPS stand-in.
 
-**Where it stands (2026-11-04):** the engine reports a tank sheet with the thresholds tanks gear for, and
-`tools/tankbench` sims tank builds against seven Classic raid bosses (`tools/encounters`) with the healing a
-raid puts on its tank, and finds each build's healing needed and death floor. The bosses' melee, the fight lengths
-and the healing are Warcraft Logs numbers from the Anniversary realms, which score tanks, with Season of Discovery's
-kept to compare ([Encounters](#encounters)). Four tanks run, three presets each (Max threat, Balanced, Max
+**Where it stands (2026-11-04; the bosses 2026-12-13):** the engine reports a tank sheet with the thresholds tanks
+gear for, and `tools/tankbench` sims tank builds against four Hyjal Summit bosses (`tools/encounters`) with the
+healing a raid puts on its tank, and finds each build's healing needed and death floor. The bosses' melee, their
+abilities on the tank, the fight lengths and the healing are Warcraft Logs numbers from WoW Forever's own first
+kills ([Hyjal Summit](#hyjal-summit-2026-12-13)); until 2026-12-13 they were seven Classic bosses from the
+Anniversary realms' logs, now in `tools/encounters/classic` ([Encounters](#encounters)). Four tanks run, three presets each (Max threat, Balanced, Max
 survival): the Protection warrior, the Protection paladin, the Feral bear and the Warden shaman. Each has had three
 rounds of talent, rotation, race, gear and consumable searches on the score (the class docs: [tank_warrior.md](tank_warrior.md),
 [tank_paladin.md](tank_paladin.md), [tank_druid.md](tank_druid.md), [tank_shaman.md](tank_shaman.md)); the current
@@ -34,7 +35,7 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
   we dont"). See [Encounters](#encounters).
 - **Sources for boss and healing numbers, best first:** Warcraft Logs from Season of Discovery, then the
   Anniversary realms (Vanilla, then TBC), then Classic Era, then private server cores like vmangos
-  (docs/data_sources.md).
+  (docs/data_sources.md). Since Forever's raids opened (2026-12-09), its own logs come first.
 - **The optimizer's objective** as proposed (see [The optimizer's objective](#the-optimizers-objective)):
   SafeDPS against healing needed in raid DPS, healing needed by replay, presets at w = 1/3, 1 and 3.
 - **Tanks keep 5% deaths** for healing needed. The healing sim judges healers at under 2% tank deaths, a
@@ -44,7 +45,7 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
 
 **One set of boss encounters for the tank and healing sims** (agreed with the healing sim session,
 2026-11-02), in `tools/encounters/<boss>.json` (its README has the format). The tank bench reads them
-(`-encounter`), the heal bench not yet (it has its own `-profile`). Each file is a proto Encounter
+(`-encounter`), and so does the heal bench. Each file is a proto Encounter
 (the boss's melee, its abilities as raid damage events, tank swaps) and the healing a raid puts on its main
 tank, with the sources and the Warcraft Logs reports behind the numbers. The tank sim writes the tank side
 (the boss's melee, its abilities on the tank, the healing on the tank), the healing sim the raid damage.
@@ -63,12 +64,64 @@ drops (Knock Away and the like), armor cuts (Corrosive Acid, Magma Splash), stac
 its own event), and abilities that scale with the boss's attack power (the files take Demoralizing Shout's
 cut off the weapon damage ones).
 
-**The seven** (2026-11-02): Magmadar, Golemagg, Ragnaros, Onyxia, Broodlord Lashlayer, Vaelastrasz and
-Chromaggus, their tank side only. Forever's own raids (Barrow Deeps, Hyjal Summit, Onyxia) have no logs yet, so
-these are stand-ins.
+### Hyjal Summit (2026-12-13)
 
-**Their numbers are Warcraft Logs'** (2026-11-02). **Tanks are scored on the Anniversary realms' set**,
-`tools/encounters/` (the user, 2026-11-02). `tools/encounters/sod/` is the same bosses from Season of
+**The benches' bosses are four Hyjal Summit bosses from WoW Forever's own logs** (the user, 2026-12-13: "To
+avoid too many expensive sims, let's not include encounters that don't [do] anything, so only include an
+encounter if it's special. Use logs to choose"), every one scored in the tank and the healing modes
+(`tools/dps_report/tankheal.py` BOSSES). Picked from the first kills' profiles (`wclcli.py --site forever`,
+zone 3002, 20 players, kills of 2026-12-12 and 13, 4 to 6 raids a boss; `tools/encounters/logs/forever_hyjal_*`):
+
+- **Gharalis the Abyssal** (3345): Vicious Bite, 11,700 to 12,300 Physical before armor, a melee hit with a
+  bleed of about 1,400 every 2 s, and Boiling Scream's DoT on the tanks too. Two or three tanks trade him
+  (stints of 12 to 38 s), the hardest on his tank (990 damage taken a second, the logs' highest of the kills).
+- **Kathris the Haunted** (3346): Shrouding Bolt, 6,000 to 6,800 Shadow, each raising the damage the target
+  takes from the next (cumulative to 10 stacks in the client); tanks swap every 10 to 18 s. In for his tank
+  side and for healing the tank: his raid damage is the kills' lowest.
+- **Sylvestris Dusksong** (3340): the longest single-tank fight (one tank for 98 to 264 s, 74% of the kill on
+  the main tank), slow 3,600 swings, Rupture's stacking Physical bleed (33 ticks a minute), Nature pulses and
+  Storm Leap; spiky random hits on the raid.
+- **Anara Chillwind** (3341): Arcane and Shadow nukes and their burns on the tank; Lunar Cascade on nearly
+  everyone every 3 s and Lunar Mark's Arcane DoTs on the raid. The logs are after the December 11 hotfix
+  that cut Singularity and Starfall 35%.
+
+Left out: Bandalar and Time-Lost Battalion (plain), Old Gloomlurker and Ancient of Decay (they overlap
+Gharalis), Elder Minderel (overlaps Anara), Tracker Stillwind and Council of Thorns (armor shred, four bosses at
+once, too few kills), Nythus and The Wild King (no kills yet).
+
+**How a file is written** (`tools/encounters/from_logs.py --site forever`, README there): the melee as for the
+Classic set below; each of the boss's abilities on the tank that the file keeps at the logs' rate (its hits or
+ticks a minute of tanking, on a timer that lands as many over the file's fight on average) and, with 8 hits or
+more, the logs' unmitigated damage; the logs' abilities on the tank the file leaves out spread over the kept
+ones. What the files can't express is approximated and said in each file's `notes`:
+
+- **Tank swaps**: Gharalis's fight is one tank's stretch (his longest on one tank, median 25 s): held for the
+  main tank's whole time on him (63 s) on the healing his raids gave the tank, every tank died in 80 to 98% of
+  the fights. Kathris's is the main tank's time on him (63 s), his bolts at the logs' rate. Both set
+  `tankSwapSeconds` (25 and 15 s), which the heal bench's tank role turns into two tanks.
+- **Stacking bleeds** are one event a stack: Rupture is two (the logs' tanks carried about 1.6 stacks), Vicious
+  Bite's bleed one at the logs' tick count, not tied to the bite's timer.
+- **Shrouding Bolt's stacking damage taken** is a documented multiplier: the bolts land at the logs' tank bolts,
+  about 2.4 times the bolts on the rest of the raid, the stack the real swaps left. A tank holding him alone
+  would take growing bolts; escalation isn't modelled.
+- **Anara's two halves** are mixed over the main tank's time on her, each ability at its rate.
+- The bosses keep the Classic files' level 63, 805 attack power and 3,625 armor, and no creature type.
+
+| Encounter | Melee before armor | Swing | Length | Healers × HPS, heal | Logs' tank DTPS | Bench DTPS (warrior, paladin, bear, shaman Balanced, 200 iterations) | Death at the file's healing |
+|---|---|---|---|---|---|---|---|
+| Gharalis | 4,141 to 5,939 | 1.92 s | 25 ± 8 s, swaps every 25 s | 4 × 200, 3.5 s | 990 | 918, 803, 1,401, 1,323 | 10%, 4%, 26%, 60% |
+| Kathris | 4,485 to 4,864 | 2.13 s | 63 ± 31 s, swaps every 15 s | 4 × 212, 3.6 s | 584 | 619, 552, 772, 685 | 0%, 0%, 3.5%, 0% |
+| Sylvestris Dusksong | 2,996 to 4,458 | 2.66 s | 240 ± 29 s | 5 × 170, 3.7 s | 624 | 678, 589, 770, 728 | 6%, 0.5%, 45%, 22% |
+| Anara Chillwind | 3,569 to 4,821 | 2.21 s | 87 ± 18 s | 4 × 197, 3.1 s | 620 | 565, 492, 688, 609 | 0%, 0%, 6.5%, 0.5% |
+
+### The Classic set (2026-11-02 to 2026-12-13)
+
+**The seven** (2026-11-02): Magmadar, Golemagg, Ragnaros, Onyxia, Broodlord Lashlayer, Vaelastrasz and
+Chromaggus, their tank side only, now in `tools/encounters/classic`. Forever's own raids had no logs yet, so
+these were stand-ins.
+
+**Their numbers are Warcraft Logs'** (2026-11-02). **Tanks were scored on the Anniversary realms' set**,
+`tools/encounters/classic/` (the user, 2026-11-02). `tools/encounters/classic/sod/` is the same bosses from Season of
 Discovery's Normal raids, first in the source order but tuned far above a pre-raid tank, kept to compare. From the logs: the boss's melee, his weapon damage abilities (Cleave,
 Mortal Strike, Knock Away), the fight's length, Elemental Fire's rate and the healing on the main tank. The other abilities
 keep the Classic Era client's spell data and the vmangos scripts' timers. `tools/encounters/from_logs.py`

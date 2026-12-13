@@ -1,18 +1,31 @@
 # Boss encounters
 
-Boss fights for the tank bench (`tools/tankbench -encounter`) and, once it reads them, the heal
-bench (`tools/healbench`), one file a boss, shared so the two sims score against the same fights
+Boss fights for the tank bench (`tools/tankbench -encounter`) and the heal bench
+(`tools/healbench -encounter`), one file a boss, shared so the two sims score against the same fights
 (docs/tank_sim.md, docs/healing_sim.md).
+
+- **The benches' bosses** (`tools/dps_report/tankheal.py` BOSSES, every one scored in both modes) are
+  four Hyjal Summit bosses from WoW Forever's own logs (2026-12-13), the ones that do something special,
+  picked from the logs (the user: "only include an encounter if it's special. Use logs to choose"):
+  `gharalis.json` (Vicious Bite's 12k hit and stacking bleed, Boiling Scream on everyone, tank swaps),
+  `kathris.json` (Shrouding Bolt's stacking Shadow hits, tank swaps), `dusksong.json` (the longest
+  single-tank fight, Rupture's stacking bleed, spiky random hits on the raid) and `anara.json` (Arcane
+  and Shadow on the tank, Lunar Cascade on nearly everyone). Left out as plain or overlapping: Bandalar,
+  Time-Lost Battalion, Old Gloomlurker, Ancient of Decay, Elder Minderel; Tracker Stillwind and Council
+  of Thorns (armor shred, four bosses at once, too few kills); Nythus and The Wild King (no kills yet).
+- **`classic/`** holds the Classic bosses the benches used before (Magmadar, Golemagg, Onyxia,
+  Broodlord, Vaelastrasz, Chromaggus, Ragnaros), from the Anniversary realms' logs, and `classic/sod/`
+  the same bosses from Season of Discovery's.
 
 ```json
 {
-  "name": "Broodlord Lashlayer",
+  "name": "Gharalis the Abyssal",
   "source": "where each number comes from, with its source tier",
   "abilitiesSource": "where the abilities' numbers come from (from_logs.py keeps it and writes the rest of source)",
   "reports": ["Warcraft Logs report code:fight, for the numbers taken from logs"],
-  "warcraftLogs": {"site": "sod", "encounter": 100612, "zone": "...", "difficulty": "Normal", "mined": "logs/sod_bwl.json"},
+  "warcraftLogs": {"site": "forever", "encounter": 3345, "zone": "Hyjal Summit", "difficulty": "Normal", "mined": "logs/forever_hyjal_tank.json"},
   "notes": "what the file leaves out",
-  "encounter": { "a proto Encounter in protojson": "the boss's melee (targets), tank_swap_seconds, raid_damage" },
+  "encounter": { "a proto Encounter in protojson": "the boss's melee (targets, with tankSwapSeconds), raidDamage, naturalFlaskZone" },
   "healing": {
     "healers": 3, "hpsEach": 300, "castSeconds": 2.5,
     "notes": "the raid's healing on its main tank: the tank bench's stand-in stream until the healing sim's healers heal"
@@ -27,10 +40,15 @@ bench (`tools/healbench`), one file a boss, shared so the two sims score against
   melee one (Mortal Strike, Cleave, Hateful Strike) sets `melee`, so it rolls the tank's
   avoidance and block. A healing cut sets `healing_taken_multiplier` and `debuff_seconds`. A DoT
   that stacks is one event a stack, since a sim DoT restarts instead of stacking.
-- **Sources, best first** (the user, 2026-11-02, docs/data_sources.md): Warcraft Logs from Season
-  of Discovery, then the Anniversary realms (Vanilla, then TBC), then Classic Era, then the
-  private server cores. `tools/warcraftlogs/wclcli.py tank` reads a boss's damage on its main
-  tank and the tank's healing from logs.
+- **Sources, best first** (docs/data_sources.md): WoW Forever's own Warcraft Logs (site `forever`,
+  since its raids opened); for a Classic boss, Season of Discovery, then the Anniversary realms
+  (Vanilla, then TBC), then Classic Era, then the private server cores (the user, 2026-11-02).
+  `tools/warcraftlogs/wclcli.py tank` reads a boss's damage on its main tank and the tank's
+  healing from logs.
+- **What the miner can't express** is fixed by hand in the template and said in `notes`: a
+  stacking DoT is one event a stack (Rupture's two), a tank swap is the target's
+  `tankSwapSeconds` (the heal bench's tank role then has two tanks; the tank bench has one), and
+  a stacking damage taken debuff is a documented multiplier (Kathris's Shrouding Bolt).
 - The tank side (the boss's melee, its abilities on the tank, the healing on the tank) comes
   from the tank sim, the raid damage from the healing sim.
 
@@ -39,12 +57,14 @@ bench (`tools/healbench`), one file a boss, shared so the two sims score against
 The healing sim's part of each file: the damage on the players who aren't tanks, as `raidDamage`
 events with `who` NotTanks, and what real raids had for healing it. `raid_from_logs.py` writes them
 from what `wclcli.py raid` mined, after `from_logs.py` (which leaves NotTanks events in place but
-copies the top-level files' into `sod/`). Each script picks a site's folder itself:
+copies the Anniversary files' into `classic/sod/`). Each script picks a site's folder itself (Forever's
+here, the Anniversary realms' in `classic/`, the other sites' in `classic/<site>/`):
 
 ```sh
 W="python3 tools/warcraftlogs/wclcli.py"
-$W raid tools/encounters/logs/sod_mc_sample.json --difficulty 3 \
-    --encounter 100664 --encounter 100670 --encounter 100672 -o tools/encounters/logs/sod_mc_raid.json
+$W --site forever raid tools/encounters/logs/forever_hyjal_sample_k.json --difficulty 3 \
+    --encounter 3340 --encounter 3341 --encounter 3345 --encounter 3346 -o tools/encounters/logs/forever_hyjal_raid.json
+python3 tools/encounters/raid_from_logs.py --site forever tools/encounters/logs/forever_hyjal_raid.json
 python3 tools/encounters/raid_from_logs.py --site anniversary tools/encounters/logs/anniversary_*_raid.json
 python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_*_raid.json
 ```
@@ -66,21 +86,37 @@ python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_
 
 ## From the logs
 
-The top-level files are the Anniversary Hardcore realms' logs, and they score tanks (the user,
-2026-11-02). `sod/` has the same bosses from Season of Discovery's Normal raids, the first source in
-the order, but tuned far above a pre-raid tank, to compare. In both, the
-boss's melee, his weapon damage abilities, the fight's length and the healing on the main tank are
-Warcraft Logs numbers. The other abilities keep the client's spell data and the scripts' timers.
+`from_logs.py` writes the tank side: the boss's melee, the fight's length and the healing on the main tank
+are Warcraft Logs numbers.
+
+- **Forever's bosses** (`--site forever`): each ability event in the file whose spell `from_logs.py` lists
+  (`log`) takes its rate from the logs, its hits or ticks a minute of tanking, on a timer that lands that
+  many over the file's fight on average, starting at the logs' first use (or half a cycle in, for a fight
+  that is one tank's stretch), and its damage from the logs' unmitigated hits when there are 8 or more. The
+  logs' abilities on the tank the file leaves out are spread over the kept ones. The length is the main
+  tank's time on the boss, or for Gharalis, whom raids trade between tanks, his longest stretch on one
+  tank. The abilities themselves (which ones, their school, how a DoT ticks) are written by hand from the
+  logs and the client's spell text, in `abilitiesSource`.
+- **The Classic bosses** (`classic/`): the Anniversary Hardcore realms' logs, which scored tanks until
+  2026-12-13 (the user, 2026-11-02); `classic/sod/` has the same bosses from Season of Discovery's Normal
+  raids, tuned far above a pre-raid tank, to compare. His weapon damage abilities are the logs'; the other
+  abilities keep the client's spell data and the scripts' timers.
 
 ```sh
 W="python3 tools/warcraftlogs/wclcli.py"
 # Fights: the newest public reports of a zone (rankings favour the fastest kills, and old
 # ranked reports are archived).
+$W --site forever sample -o tools/encounters/logs/forever_hyjal_sample.json --zone 3002 --since 2026-12-11 --reports 50
+# (forever_hyjal_sample_k.json is its kills, up to 6 raids a boss with a raid's duplicate uploads dropped;
+# what tank and raid mined for the files: forever_hyjal_tank.json and forever_hyjal_raid.json.)
+$W --site forever tank tools/encounters/logs/forever_hyjal_sample_k.json --difficulty 3 \
+    --encounter 3340 --encounter 3341 --encounter 3345 --encounter 3346 -o tools/encounters/logs/forever_hyjal_tank.json
 $W --site sod sample -o tools/encounters/logs/sod_mc_sample.json --zone 2012 --reports 60 --class Priest
 # What the bosses did to their main tanks, Normal difficulty only.
 $W --site sod tank tools/encounters/logs/sod_mc_sample.json --difficulty 3 \
     --encounter 100664 --encounter 100670 --encounter 100672 -o tools/encounters/logs/sod_mc.json
 # Into the files (it runs tankbench -boss-stats for the debuffs).
+python3 tools/encounters/from_logs.py --site forever tools/encounters/logs/forever_hyjal_tank.json
 python3 tools/encounters/from_logs.py --site anniversary tools/encounters/logs/anniversary_*.json
 python3 tools/encounters/from_logs.py --site sod tools/encounters/logs/sod_*.json
 ```

@@ -21,7 +21,8 @@ environment variables.
 
 ## Going easy on the API
 
-Every client gets 3600 points an hour. A report's fights, actors and abilities cost about 2
+Every client gets 3600 points an hour, except the key in the cloud environment (2026-12-13), which
+gets 1000: the 90% stop below then comes at 900, so mine in small runs there. A report's fights, actors and abilities cost about 2
 points, and one page of events (up to 10000) about 1. The tool spends as little as it can:
 
 - Every response is cached in `~/.cache/forever-sim/wcl/`. Report data stays there forever,
@@ -37,8 +38,8 @@ Every command ends with a line like `[wcl] 29 requests, 47 from cache, 28.0 poin
 
 ## Commands
 
-All of them take `--site` first (the Warcraft Logs subdomain: `sod`, `vanilla`, `fresh`,
-`classic`). The default is `sod`.
+All of them take `--site` first (the Warcraft Logs subdomain: `forever`, `sod`, `vanilla`,
+`fresh`, `classic`). The default is `sod`.
 
 ```sh
 W="python3 tools/warcraftlogs/wclcli.py"
@@ -108,8 +109,15 @@ levels) pick the fights before any query, and `--min-size` (default 10) drops bo
 characters of a later expansion. Kills only, unless `--wipes`. `-o` writes the numbers that
 `tools/encounters/from_logs.py` turns into the encounter files.
 
-Where the realms are (2026-11-02):
+Where the realms are (2026-11-02, Forever 2026-12-13):
 
+- **WoW Forever:** `--site forever` (forever.warcraftlogs.com). Zones 3001 Onyxia's Lair, 3002 Hyjal Summit and
+  3003 Barrow Deeps, the Phase 1 raids. Hyjal Summit's encounters are 3337 to 3349 (3337 Bandalar, 3338 Old
+  Gloomlurker, 3339 Time-Lost Battalion, 3340 Sylvestris Dusksong, 3341 Anara Chillwind, 3342 Elder Minderel,
+  3343 Tracker Stillwind, 3344 Ancient of Decay, 3345 Gharalis the Abyssal, 3346 Kathris the Haunted, 3347
+  Council of Thorns, 3348 Nythus the Dreambound, 3349 The Wild King), 20 players at difficulty 3. Its first
+  kills are from 2026-12-12. `tools/encounters/logs/forever_hyjal_*.json` keeps the samples and what `tank`
+  and `raid` mined from them (the tank and healing benches' bosses, tools/encounters/README.md).
 - **Season of Discovery:** `--site sod`. Encounter IDs are Classic's with 100 in front (100664
   Magmadar), Onyxia 151084. Molten Core and Blackwing Lair have Normal, Heroic and Mythic.
 - **Classic Era and the Anniversary Hardcore realms** (Doomhowl, Soulseeker): `--site vanilla`,
@@ -122,9 +130,9 @@ Where the realms are (2026-11-02):
 - Ranked reports from 2019 to 2024 are archived: their events need a paid account, and `tank` skips
   them. Newest reports by zone (`sample --zone`, with `--since` and `--until` for a phase) work.
 
-The source order for tank and healing numbers (the user, 2026-11-02): Season of Discovery logs
-first, then the Anniversary realms (Vanilla, then TBC), then Classic Era, then private server
-cores (vmangos).
+The source order for tank and healing numbers (the user, 2026-11-02): WoW Forever's own logs
+first (since its raids opened, 2026-12-09), then for a Classic boss Season of Discovery, then the
+Anniversary realms (Vanilla, then TBC), then Classic Era, then private server cores (vmangos).
 
 ### Raid profiles
 

@@ -12,8 +12,9 @@ and damage groundwork, which this doc's first milestone builds.
 **Where it stands (2026-11-02):** H1, the engine groundwork, is in. Heals are aimed at the hurt and their
 overhealing is booked, a healing fight tracks every player's health and kills, the boss has raid damage
 events and tank swaps, and the shaman heals others. `tools/healbench` sims a healer in a raid against made-up
-profiles and the seven boss files, whose raid damage now comes from Warcraft Logs ([Raid damage from the
-logs](#raid-damage-from-the-logs-2026-11-02)). H2, the Restoration shaman, is registered with a tank healer
+profiles and the boss files, whose raid damage comes from Warcraft Logs ([Raid damage from the
+logs](#raid-damage-from-the-logs-2026-11-02)): since 2026-12-13 four Hyjal Summit bosses from WoW Forever's own
+logs ([Hyjal Summit](#hyjal-summit-2026-12-13)), before that seven Classic ones (`tools/encounters/classic`). H2, the Restoration shaman, is registered with a tank healer
 and a raid healer rotation ([H2](#h2-the-restoration-shaman-2026-11-02)) and its own synthetic set. H3, the
 priest, paladin and druid healers and the shaman's update to the November 2 notes, is in ([H3](#h3-the-other-healers-2026-11-04)).
 
@@ -410,12 +411,49 @@ A rank cast at 80% of its size overheals more and runs out of mana sooner on the
 Still open from the audit's list: absorbs, healer-aware mana support, range and groups, the damage model's
 gaps.
 
+## Hyjal Summit (2026-12-13)
+
+The benches' bosses are four Hyjal Summit bosses from WoW Forever's own first kills (tank_sim.md, [Hyjal
+Summit](tank_sim.md#hyjal-summit-2026-12-13), has why these four), every one scored as tank healer and as raid
+healer. Their raid side is `raid_from_logs.py --site forever` on 4 to 6 kills a boss (2026-12-12 and 13, 20
+players, difficulty 3), as below. Every file's events land the logs' damage on each non-tank to 0.1 a second.
+
+What the raids had (effective healing a second, the healers' HPS with overheal; Warcraft Logs' healer role):
+
+| Boss | Raid | Tanks | Healers | HPS each | Raid HPS | On tanks | On the rest | Each non-tank's DTPS | Deaths a kill (others / tanks) | Kill |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gharalis the Abyssal | 20 | 2 | 5 | 751 | 2,915 | 839 | 2,071 | 97.6 | 1.5 / 0.5 | 210 s |
+| Kathris the Haunted | 20 | 2 | 4 | 739 | 1,761 | 473 | 1,284 | 57.1 | 2.0 / 0.25 | 261 s |
+| Sylvestris Dusksong | 20 | 2 | 5 | 738 | 2,088 | 698 | 1,385 | 75.0 | 6.7 / 0 | 310 s |
+| Anara Chillwind | 20 | 2 | 5 | 624 | 2,269 | 677 | 1,596 | 96.8 | 4.7 / 0 | 167 s |
+
+Gharalis's Boiling Scream (a hit on everyone, then its DoT) is 87% of the raid's damage; Kathris's Haunt on
+everyone 58%; Dusksong's is spiky random hits (Ricochet 2,233, Storm Leap 2,791, Charged Shot 9,303 and
+Ruination 9,500 to 11,000 before armor on one player); Anara's Lunar Mark DoTs and Lunar Cascade on 89% of the
+raid every 3 s. Kathris's raid side is light, but each healer's raid carry on it still differs (below), so the
+benches run every boss in both roles rather than skip him for raid healers.
+
+**A smoke run** (100 iterations, every preset, at the files' damage; carry, then the deaths at ×1):
+
+| Boss | Tank healers: carry | Raid healers: carry, other deaths at ×1 |
+|---|---|---|
+| Gharalis (25 s) | 0.72 to 0.82, tank deaths 38 to 71% | 0.96 to 1.14, 0 to 6% |
+| Kathris (63 s) | 0.46 to 1.03 | 1.00 to 1.18, 1 to 7% |
+| Sylvestris Dusksong (240 s tank, 310 s raid) | 0.56 to 0.82, mostly out of mana | 0.52 to 0.53, 95 to 100% |
+| Anara Chillwind (87 s tank, 167 s raid) | 0.97 to 1.10 | 0.64 to 0.69, 67 to 81% |
+
+Dusksong's raid carry is the same 0.52 to 0.53 for every healer, with a death floor of 1% and mana to spare
+(the paladin ends with 5,277): its 9,000 to 11,000 single hits kill a Frost mage filler from part health before
+any heal lands, so the raid role there measures little between healers. The real raids lost 6.7 players a
+kill to them (Ruination killed 11 in 6 kills).
+
 ## Raid damage from the logs (2026-11-02)
 
-The seven boss files (`tools/encounters`, shared with the tank sim) have their raid side from Warcraft Logs: the
-boss's damage on the players who aren't tanks as `raidDamage` events with `who` NotTanks, and what real raids
-had in `raidHealing`. The tank sim scores on the Anniversary realms' set (`tools/encounters/*.json`, the user's
-ruling to the tank session), so that's the one benched here; Season of Discovery's is in `tools/encounters/sod/`.
+The seven Classic boss files (`tools/encounters/classic` since 2026-12-13, shared with the tank sim) have their
+raid side from Warcraft Logs: the boss's damage on the players who aren't tanks as `raidDamage` events with `who`
+NotTanks, and what real raids had in `raidHealing`. The tank sim scored on the Anniversary realms' set (the user's
+ruling to the tank session), so that's the one benched here; Season of Discovery's is in
+`tools/encounters/classic/sod/`.
 How they're mined and written: `tools/warcraftlogs/wclcli.py raid` (`wclraid.py`) and
 `tools/encounters/raid_from_logs.py`, README in both folders.
 
