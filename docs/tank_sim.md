@@ -15,7 +15,9 @@ survival): the Protection warrior, the Protection paladin, the Feral bear and th
 rounds of talent, rotation, race, gear and consumable searches on the score (the class docs: [tank_warrior.md](tank_warrior.md),
 [tank_paladin.md](tank_paladin.md), [tank_druid.md](tank_druid.md), [tank_shaman.md](tank_shaman.md)); the current
 numbers are in `orchestration/audit/ref/tank_bench/summary.tsv`. The optimizer's objective is ruled and built: the
-bench prints it, and rotopt's searches maximize it with `-tank`, with a paired noise test. The rules audit has done
+bench prints it, and rotopt's searches maximize it with `-tank`, with a paired noise test. The tank score audit
+(2026-12-13) revised it: one healer price on every boss, a threat ceiling, SafeDPS's bad case, two-tank swaps and the
+report's gaps ([The revision of 2026-12-13](#the-revision-of-2026-12-13)). The rules audit has done
 all four tanks ([Rules audit](#rules-audit), [tank_shaman.md](tank_shaman.md#rules-audit)), and the tank_fairness,
 tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/findings/`). Real healers come from the healing sim ([healing_sim.md](healing_sim.md)).
 
@@ -39,7 +41,9 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
 - **The optimizer's objective** as proposed (see [The optimizer's objective](#the-optimizers-objective)):
   SafeDPS against healing needed in raid DPS, healing needed by replay, presets at w = 1/3, 1 and 3.
 - **Tanks keep 5% deaths** for healing needed. The healing sim judges healers at under 2% tank deaths, a
-  separate line for a separate score.
+  separate line for a separate score. The line is a boss's chance of death a fight, not a night's: a raid that
+  pulls a boss five times at 5% loses its tank on about one night in four. The audit of 2026-12-13 raised it, and
+  it stays the user's ruling.
 
 ## Encounters
 
@@ -95,7 +99,8 @@ ticks a minute of tanking, on a timer that lands as many over the file's fight o
 more, the logs' unmitigated damage; the logs' abilities on the tank the file leaves out spread over the kept
 ones. What the files can't express is approximated and said in each file's `notes`:
 
-- **Tank swaps**: Gharalis's fight is one tank's stretch (his longest on one tank, median 25 s) from a full
+- **Tank swaps** (until 2026-12-13; the tank bench now trades the boss between two tanks, [Tank
+  swaps](#tank-swaps)): Gharalis's fight is one tank's stretch (his longest on one tank, median 25 s) from a full
   health bar. The first file held him for the main tank's whole time on him (63 s, the logs' median time on
   him a kill), which piles two or three bites and their bleeds on one tank that the game spreads over two or
   three. Kathris's is the main tank's time on him (63 s), his bolts at the logs' rate. Both set
@@ -348,12 +353,15 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
 - **The stand-in healer** is the engine's healing model (below), at `-hps` (default 600) every `-cadence`
   seconds (2 ± `-cadence-variation` 1), or the encounter's healers (`-healers`, `-healer-hps`, `-heal-cast`),
   whose variation is half their cadence. It's the same trick as the raid sim's 700 TPS tank.
-- **It prints** the objective at the three presets, SafeDPS, healing needed at `-death` (5%) and the death
-  floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance of death, the sheet,
+- **A boss that trades tanks** (its `tankSwapSeconds`) trades with a copy of the tank ([Tank swaps](#tank-swaps)).
+- **It prints** the objective at the three presets, SafeDPS (its 5th percentile, and its mean), healing needed at
+  `-death` (5%) and the death floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance of death, the sheet,
   and how the boss's swings landed over the fight. `-actions` adds threat by ability, `-bisect` checks the
   replay's healing needed by bisection over whole sims (about 10 more a build), `-classic-crit` gives the
-  boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members`, `-dps-slot` and `-healer-each` set
-  the objective.
+  boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members`, `-dps-slot`, `-healer-each` (600,
+  `tankscore.HealerHPS`) and `-threat-need` (1,150, `tankscore.ThreatNeed`) set the objective. `-gaps` prints
+  every two builds' paired gap at each preset's weight (builds named for the preset), with `-labeled` so they
+  share their fights: the report's gaps.
 
 ### The stand-in healer
 
@@ -431,7 +439,10 @@ warrior's table and the paladin's Holy Shield is down most of the fight.
 From a metrics review (2026-11-02, a subagent that read the bench and measured its noise), adopted by the
 user as proposed the same day, and built.
 
-**Score, in raid DPS: threat members × SafeDPS − w × DPS slot × healing needed / one healer's HPS.**
+**Score, in raid DPS: threat members × min(SafeDPS, ThreatNeed) − w × DPS slot × healing needed / HealerHPS**,
+with 2 threat members, a 900 DPS slot, ThreatNeed 1,150, HealerHPS 600, and SafeDPS its 5th percentile over the
+fights (since 2026-12-13, [The revision of 2026-12-13](#the-revision-of-2026-12-13); before it, SafeDPS's mean with
+no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean anything.
 
 - **Healing needed stays the survival number.** DTPS gives Stamina no value, effective health ignores
   avoidance, TMI is a stand-in for what healing needed measures directly, and the chance of death at the
@@ -444,13 +455,16 @@ user as proposed the same day, and built.
   over 6 seeds of 1,000 iterations). It's exact only while nothing reads the tank's health (health-based
   defensives and potions), which a scoring run turns off.
 - **SafeDPS for threat:** the steady DPS a reference DPS member can do without passing the tank at any
-  moment of the fight, the mean over iterations of each one's lowest ratio. Passes come in the first
+  moment of the fight: each iteration's lowest ratio, and over the iterations their 5th percentile (their mean
+  until 2026-12-13). Passes come in the first
   seconds ([raid_sim.md](raid_sim.md), Threat), which fight TPS hides, and a threat drop shows as a dip.
   Fight TPS stays as a column.
 - **Both in raid DPS:** a healer on the tank costs one DPS slot, and SafeDPS frees the DPS of the members
   close to the tank's threat (2 or 3). So w = 1 means one more healer costs one DPS player, which holds
   across bosses and gear. Presets: Max threat w = 1/3, Balanced 1, Max survival 3.
-- **One hard reject:** a death floor over 5% (no healing saves it).
+- **One hard reject:** a death floor over 5% (no healing saves it). Deaths at the encounter's own healing don't
+  enter the score (no death chance floor, the user's ruling); the report marks a preset that dies in over 5% of
+  fights there.
 - **The sheet's thresholds report and explain, they aren't scored.** Their effect is already in the
   outcomes. Final presets are re-checked with `-classic-crit`, where a 440 Defense build can flip.
 
@@ -522,6 +536,85 @@ searches: the debuffs a tank brings itself have to come from its own talents.
 Not modelled yet, which the score would reward once it is: threat drops from boss abilities (Knock Away),
 and a tank's own health-based effects, which the replay can't follow (health potions, defensives at a health
 share, APL conditions on health). A scoring run leaves those out.
+
+### The revision of 2026-12-13
+
+The tank score audit (2026-12-13: a design auditor recomputed the rankings from the shipped data under other
+choices, an implementation auditor read the bench and the report) found the objective's parts measured against
+different things, and the main session ruled each fix:
+
+- **One healer price on every boss** (`tankscore.HealerHPS`, 600). Healing needed was divided by each encounter's
+  `hpsEach` (170 to 212), the logs' healing on the tank split over however many healers had 5% of it: a headcount,
+  not what a healer can do, so the same HPS cost 25% more on Dusksong than on Kathris. The price is now the healing
+  sim's tank healers' useful HPS at the bosses' own damage, the median of its five tank-healer presets (Restoration
+  Shaman 599; Holy Priest 575, Discipline 583, Restoration Druid 712, Holy Paladin 730; the DPS Report's Healing mode,
+  run 20261213-27010c8). `hpsEach` stays the stand-in healer's stream: the healing those raids put on their tank.
+- **A threat ceiling** (`tankscore.ThreatNeed`, 1,150). Threat past what the raid's DPS can use frees nothing, but
+  SafeDPS had no end: every tank but the shaman sat at 1,500 to 3,000, and Max threat bought the gap above any DPS's
+  reach. The ceiling is the DPS Report's highest threat a second over the opening, in SafeDPS's terms (1 threat a
+  point, pulling at 110%): Fury (one-hand) 1,296 DPS over 60 s, its shortest length with the opening's cooldowns,
+  × 0.89 threat a point = 1,154; next the Lone Wolf hunter's 1,197 TPS, at range pulling at 130%, so 1,013 in melee
+  terms, and two-hand Fury's 1,103 (`builds.json` and `lengths.json` of that run). Rounded to 1,150. With the
+  ceiling, threat's error fades with the chance SafeDPS is under it (a normal curve).
+- **SafeDPS is a bad case like survival**: its 5th percentile over the fights (`tankscore.SafeShare`), with the
+  order statistics' error as healing needed's (`tankscore.LowQuantile`). The mean let a tank's good openings pay
+  for its bad ones, while healing needed is the 95th percentile. The bench prints the mean beside it.
+- **Deaths at the raid's real healing** are marked, not scored (the user ruled out a death chance floor in the
+  score, 2026-11-02): each preset's chance of death at the encounter's logged healing (the bench's Death column),
+  and over 5% on a boss the report's Ranking and Specs pages mark it ("dies in X% of fights at real raid healing";
+  `tank_builds` `diesAtRaidHealing`, `deathMax`, `deathMaxBoss`; `tank_bosses` `diesAtRaidHealing`). The bear's Max
+  threat preset dies in 40 to 73% of fights on every boss at that healing.
+- **Two-tank swaps** ([Tank swaps](#tank-swaps)): `tank_swap_seconds` did nothing in the tank bench (a swap needs
+  two tanks, `player_death.go`), so Gharalis was a 25 s health pool test.
+- **The report shows gaps.** The score's zero point is arbitrary (it moves with the DPS slot and the weights), so
+  a preset's number alone says nothing and its sign misled (Max survival's negatives). The Ranking, the Specs page
+  and the boss table show each preset's gap to the best preset of its setup in raid DPS, with the paired error;
+  presets within 2 errors of the best are marked about even (≈). The Method text says only gaps count.
+- **Noise**: every preset runs on labeled random streams (`-labeled`), so presets share their fights as far as they
+  can, and the bench's `-gaps` lines give each gap's paired error per boss (`tankscore.PairedDiff`). Over the four bosses the
+  per-boss errors are added as independent ones, times a factor for the seed the bosses share, measured below
+  ([Noise](#noise)). The audit measured the real spread of the four-boss mean at about 1.3 times the reported error.
+- **Healing needed's error near the death floor** is finite: within 1.96 errors of the floor the 95% interval
+  reaches fights no healing saves and the error was +Inf, which the report's parser couldn't read, so the score
+  went missing for presets with a floor of 3.7 to 5%. It is now the interval's lower half, doubled, and flagged
+  ("near the death floor", `tankscore.Needed`).
+
+### Tank swaps
+
+**A boss with `tankSwapSeconds` trades between the scored tank and a copy of it** (`tankscore.SwapTanks`): the
+copy takes the first free raid slot and the second place in `Raid.tanks`, and the engine's swap timer turns the boss
+from one to the other for the whole fight. The copy has no healer and isn't scored, so it can't die. The scored
+tank's stand-in healer keeps healing it off the boss, as raids keep healing the tank waiting to taunt back, and it
+keeps taking what the boss puts on every tank (`Tanks` raid damage events, Boiling Scream). So healing needed and
+the chance of death see the stints and the rests between them, and DTPS is over the whole fight.
+
+**Threat after a swap follows taunt rules** (`sim/core/tank_swap_threat.go`): the tank taking the boss taunts, which
+raises its threat to the highest on the boss, and adds its own from there; the tank off the boss keeps its own
+threat, which counts again when it taunts back. The scored tank's SafeDPS follows the holder's threat (its own while
+it holds the boss, its copy's while that one does), since a raid member pulls the boss off whoever holds it. The
+taunt costs no GCD here.
+
+### Noise
+
+Measured on 6 seeds (`tankbench -seed 1` to 6, `-labeled -gaps`) of the 12 presets on the four bosses at 1,000
+fights, before the encounter files' swap fields: the spread of each figure over the seeds (SD) against the error
+the bench reports for it, pooled over the presets as the root of the mean variance ratio.
+
+| Figure | SD / reported error | Presets |
+|---|---|---|
+| A boss's score | 0.94 | 12 × 4 bosses |
+| A boss's paired gap to the best of its setup | 1.04 | 9 × 4 |
+| The four-boss mean score, per-boss errors added as independent | 1.24 (median 0.97) | 12 |
+| The four-boss mean gap, per-boss paired errors added as independent | 1.38 (median 1.11) | 9 |
+
+So each boss's errors hold, and the shortfall is the bosses moving together on their shared seed, most for the
+shaman (its Max survival four-boss mean spread 51 against 22). The four-boss errors take the factors: 1.25 for
+scores (`tankscore.SharedSeedSD`, which the Classic set had measured at 1.25 too; tankheal.py `SHARED_SEED_SD`) and
+1.4 for gaps (`tankscore.SharedSeedGapSD`, now also in rotopt's paired noise test over several encounters and
+abtest's paired mean; tankheal.py `GAP_SEED_SD`). Between presets of different classes pairing hardly helps (the
+Balanced warrior's gap to the paladin spread 7.7 over the seeds, its two scores 4.7 and 5.1): their fights part at the
+first roll that differs. It helps where builds stay alike, a preset's races and racials and a search's candidates, and
+the paired error is still the right one for a gap.
 
 ## Open decisions
 

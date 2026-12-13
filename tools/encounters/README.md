@@ -47,7 +47,7 @@ Boss fights for the tank bench (`tools/tankbench -encounter`) and the heal bench
   healing from logs.
 - **What the miner can't express** is fixed by hand in the template and said in `notes`: a
   stacking DoT is one event a stack (Rupture's two), a tank swap is the target's
-  `tankSwapSeconds` (the heal bench's tank role then has two tanks; the tank bench has one), and
+  `tankSwapSeconds` (the heal bench's tank role then has two tanks, and the tank bench trades the boss between the tank and a copy of it), and
   a stacking damage taken debuff is a documented multiplier (Kathris's Shrouding Bolt).
 - The tank side (the boss's melee, its abilities on the tank, the healing on the tank) comes
   from the tank sim, the raid damage from the healing sim.
