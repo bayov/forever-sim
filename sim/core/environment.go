@@ -59,6 +59,10 @@ type Environment struct {
 	// The raid's tanks (Raid.tanks), in order. A missing player leaves a nil.
 	RaidTanks []*Unit
 
+	// The holder's threat on a boss that swaps tanks, for the scored tank's SafeDPS
+	// (tank_swap_threat.go). Nil without a swap or a scored tank.
+	swapThreat *swapThreat
+
 	// The simulation running in this environment, for what reads the time without being handed it
 	// (heal_comm.go). Set as each iteration starts.
 	sim *Simulation

@@ -74,8 +74,12 @@ func (unit *Unit) watchThreat(sim *Simulation, target *Unit, threat float64) {
 	if l := sim.Encounter.leveling; l != nil && l.follower != nil {
 		l.bookDuoThreat(sim, unit, target, threat)
 	}
-	if ts := unit.tankScore; ts != nil && target.Type == EnemyUnit && target.UnitIndex == 0 && sim.CurrentTime >= 0 {
-		ts.threatBooked(sim, threat)
+	if target.Type == EnemyUnit && target.UnitIndex == 0 && sim.CurrentTime >= 0 {
+		if st := unit.Env.swapThreat; st.tracks(unit) {
+			st.booked(sim, unit, threat)
+		} else if ts := unit.tankScore; ts != nil {
+			ts.threatBooked(sim, threat)
+		}
 	}
 	watch := unit.aggro
 	// The boss is the first target. Before the pull nobody is in combat.

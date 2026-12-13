@@ -440,8 +440,9 @@ func (druid *Druid) registerBashSpell() {
 	actionID := core.ActionID{SpellID: rank.spellID}
 	impact := time.Duration(druid.Talents.BrutalImpact)
 	stuns := druid.NewEnemyAuraArray(func(target *core.Unit) *core.Aura {
+		// Each druid's own: two bears on one boss (a tank swap, tankscore.SwapTanks) each have one.
 		return target.RegisterAura(core.Aura{
-			Label:    "Bash",
+			Label:    "Bash-" + druid.Label,
 			ActionID: actionID,
 			Duration: rank.stun + impact*500*time.Millisecond,
 		})

@@ -87,13 +87,16 @@ func (env *Environment) registerTankSwaps() {
 			continue
 		}
 		unit := &target.Unit
+		st := env.newSwapThreat(unit)
 		unit.RegisterResetEffect(func(sim *Simulation) {
+			st.reset()
 			swap := &PendingAction{NextActionAt: every}
 			swap.OnAction = func(sim *Simulation) {
 				if next := env.nextLivingTank(unit.CurrentTarget); next != nil && next != unit.CurrentTarget {
 					if sim.Log != nil {
 						unit.Log(sim, "Turns to %s", next.Label)
 					}
+					st.taunt(sim, unit.CurrentTarget, next)
 					unit.CurrentTarget = next
 				}
 				swap.NextActionAt = sim.CurrentTime + every
