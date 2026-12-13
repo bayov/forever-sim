@@ -428,24 +428,34 @@ What the raids had (effective healing a second, the healers' HPS with overheal; 
 | Anara Chillwind | 20 | 2 | 5 | 624 | 2,269 | 677 | 1,596 | 96.8 | 4.7 / 0 | 167 s |
 
 Gharalis's Boiling Scream (a hit on everyone, then its DoT) is 87% of the raid's damage; Kathris's Haunt on
-everyone 58%; Dusksong's is spiky random hits (Ricochet 2,233, Storm Leap 2,791, Charged Shot 9,303 and
-Ruination 9,500 to 11,000 before armor on one player); Anara's Lunar Mark DoTs and Lunar Cascade on 89% of the
-raid every 3 s. Kathris's raid side is light, but each healer's raid carry on it still differs (below), so the
-benches run every boss in both roles rather than skip him for raid healers.
+everyone 58%; Dusksong's is spiky random hits (Ricochet 2,233, Storm Leap 2,791 and Shoot 2,400 before armor on
+one player); Anara's Lunar Mark DoTs and Lunar Cascade on 89% of the raid every 3 s. Kathris's raid side is
+light, but each healer's raid carry on it still differs (below), so the benches run every boss in both roles
+rather than skip him for raid healers.
 
-**A smoke run** (100 iterations, every preset, at the files' damage; carry, then the deaths at ×1):
+Physical ticks from a boss go through armor under Forever (`SpellFlagArmoredTicks`, tank_sim.md): Boiling
+Scream's ticks kept 0.70 of their unmitigated amount on the raid in the logs, as its hits did. Before that the
+sim dealt them whole, a third more than the logs on Gharalis's raid.
 
-| Boss | Tank healers: carry | Raid healers: carry, other deaths at ×1 |
+Dusksong's raid side leaves out two abilities (`from_logs.py` BOSSES `raid_skip`, said in the file's
+`raidSource`): **Charged Shot** (9,303), which hits her target (47 of 81 on a tank, most of the rest on the
+paladins and druids who hold her before the Stormwraith comes), so it is on the tank side; and **Ruination**
+(9,500 to 11,000 Shadow on one player, 2 of the 6 kills, 11 deaths in its 12 hits), which no healer can keep
+anyone through. With them on random non-tanks every healer's raid carry was the same 0.52 to 0.53, set by the
+one-shots, not the healing.
+
+**A smoke run** (200 iterations, every preset, at the files' damage; carry, then the deaths at ×1), after the
+calibration of 2026-12-13 (the first run's in brackets):
+
+| Boss | Tank healers: carry, tank deaths at ×1 | Raid healers: carry, other deaths at ×1 |
 |---|---|---|
-| Gharalis (25 s) | 0.72 to 0.82, tank deaths 38 to 71% | 0.96 to 1.14, 0 to 6% |
-| Kathris (63 s) | 0.46 to 1.03 | 1.00 to 1.18, 1 to 7% |
-| Sylvestris Dusksong (240 s tank, 310 s raid) | 0.56 to 0.82, mostly out of mana | 0.52 to 0.53, 95 to 100% |
-| Anara Chillwind (87 s tank, 167 s raid) | 0.97 to 1.10 | 0.64 to 0.69, 67 to 81% |
+| Gharalis (25 s) | 0.84 to 0.95, 6 to 23% (0.72 to 0.82, 38 to 71%) | 1.13 to 1.31, 0 to 1% (0.96 to 1.14) |
+| Kathris (63 s) | 0.50 to 1.01, 1 to 42% | 1.00 to 1.16, 2 to 5% |
+| Sylvestris Dusksong (240 s tank, 310 s raid) | 0.61 to 0.95, mostly out of mana (0.56 to 0.82) | 0.86 to 1.07, 2 to 21% (0.52 to 0.53, 95 to 100%) |
+| Anara Chillwind (87 s tank, 167 s raid) | 0.99 to 1.10 | 0.63 to 0.71, 69 to 82% |
 
-Dusksong's raid carry is the same 0.52 to 0.53 for every healer, with a death floor of 1% and mana to spare
-(the paladin ends with 5,277): its 9,000 to 11,000 single hits kill a Frost mage filler from part health before
-any heal lands, so the raid role there measures little between healers. The real raids lost 6.7 players a
-kill to them (Ruination killed 11 in 6 kills).
+Anara's raid carry is the narrowest left (0.63 to 0.71), with most fights losing someone at ×1: her Lunar
+Cascade and Lunar Mark on nearly everyone are what the logs show (4.7 deaths a kill there).
 
 ## Raid damage from the logs (2026-11-02)
 

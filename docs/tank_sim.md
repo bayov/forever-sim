@@ -73,7 +73,7 @@ encounter if it's special. Use logs to choose"), every one scored in the tank an
 zone 3002, 20 players, kills of 2026-12-12 and 13, 4 to 6 raids a boss; `tools/encounters/logs/forever_hyjal_*`):
 
 - **Gharalis the Abyssal** (3345): Vicious Bite, 11,700 to 12,300 Physical before armor, a melee hit with a
-  bleed of about 1,400 every 2 s, and Boiling Scream's DoT on the tanks too. Two or three tanks trade him
+  bleed of about 1,400 a second for 20 s (before armor), and Boiling Scream's DoT on the tanks too. Two or three tanks trade him
   (stints of 12 to 38 s), the hardest on his tank (990 damage taken a second, the logs' highest of the kills).
 - **Kathris the Haunted** (3346): Shrouding Bolt, 6,000 to 6,800 Shadow, each raising the damage the target
   takes from the next (cumulative to 10 stacks in the client); tanks swap every 10 to 18 s. In for his tank
@@ -95,24 +95,47 @@ ticks a minute of tanking, on a timer that lands as many over the file's fight o
 more, the logs' unmitigated damage; the logs' abilities on the tank the file leaves out spread over the kept
 ones. What the files can't express is approximated and said in each file's `notes`:
 
-- **Tank swaps**: Gharalis's fight is one tank's stretch (his longest on one tank, median 25 s): held for the
-  main tank's whole time on him (63 s) on the healing his raids gave the tank, every tank died in 80 to 98% of
-  the fights. Kathris's is the main tank's time on him (63 s), his bolts at the logs' rate. Both set
+- **Tank swaps**: Gharalis's fight is one tank's stretch (his longest on one tank, median 25 s) from a full
+  health bar. The first file held him for the main tank's whole time on him (63 s, the logs' median time on
+  him a kill), which piles two or three bites and their bleeds on one tank that the game spreads over two or
+  three. Kathris's is the main tank's time on him (63 s), his bolts at the logs' rate. Both set
   `tankSwapSeconds` (25 and 15 s), which the heal bench's tank role turns into two tanks.
-- **Stacking bleeds** are one event a stack: Rupture is two (the logs' tanks carried about 1.6 stacks), Vicious
-  Bite's bleed one at the logs' tick count, not tied to the bite's timer.
+- **Physical ticks go through armor** under Forever when a boss deals them (`SpellFlagArmoredTicks`, set on the
+  files' ticking events): the logs' tanks kept 0.28 to 0.32 of the unmitigated amount of Vicious Bite's,
+  Rupture's and Boiling Scream's ticks, and the raid 0.70 of Boiling Scream's, as of its hits (0.69). Classic's
+  rule, that bleeds ignore armor, made these bleeds three times the logs' on a tank, and was most of the
+  first files' tank deaths (calibration of 2026-12-13, below).
+- **Timers count from the main tank's first swing** (`first_tanked_median` in the mined logs), where the tank
+  bench's fight starts. Sylvestris Dusksong's Stormwraith comes about a minute into her pull, so counted from the
+  pull her abilities started a minute late and came twice as often to fit their count.
+- **Stacking bleeds** are one event a stack: Rupture is two (the logs' tanks carried about 1.6 stacks). Vicious
+  Bite's bleed (20 ticks a second apart after each bite) shares the bite's timer, 15 s into the stretch, set by
+  hand: the logs' tanks handed him over a few seconds after a bite, so a stretch held 1.1 bites and 10 of the
+  bleed's ticks. It also follows a bite the tank avoided.
 - **Shrouding Bolt's stacking damage taken** is a documented multiplier: the bolts land at the logs' tank bolts,
   about 2.4 times the bolts on the rest of the raid, the stack the real swaps left. A tank holding him alone
   would take growing bolts; escalation isn't modelled.
 - **Anara's two halves** are mixed over the main tank's time on her, each ability at its rate.
+- **Sylvestris Dusksong's own Shoot and Charged Shot** hit whoever holds her, the main tank once the Stormwraith is
+  up: 110 of its 624 a second. The miner's boss abilities miss them (she isn't marked a boss), so they are set by
+  hand as BossTarget events.
 - The bosses keep the Classic files' level 63, 805 attack power and 3,625 armor, and no creature type.
 
-| Encounter | Melee before armor | Swing | Length | Healers × HPS, heal | Logs' tank DTPS | Bench DTPS (warrior, paladin, bear, shaman Balanced, 200 iterations) | Death at the file's healing |
+| Encounter | Melee before armor | Swing | Length | Healers × HPS, heal | Logs' tank DTPS (tanks) | Bench DTPS (warrior, paladin, bear, shaman Balanced, 200 iterations) | Death at the file's healing |
 |---|---|---|---|---|---|---|---|
-| Gharalis | 4,141 to 5,939 | 1.92 s | 25 ± 8 s, swaps every 25 s | 4 × 200, 3.5 s | 990 | 918, 803, 1,401, 1,323 | 10%, 4%, 26%, 60% |
-| Kathris | 4,485 to 4,864 | 2.13 s | 63 ± 31 s, swaps every 15 s | 4 × 212, 3.6 s | 584 | 619, 552, 772, 685 | 0%, 0%, 3.5%, 0% |
-| Sylvestris Dusksong | 2,996 to 4,458 | 2.66 s | 240 ± 29 s | 5 × 170, 3.7 s | 624 | 678, 589, 770, 728 | 6%, 0.5%, 45%, 22% |
-| Anara Chillwind | 3,569 to 4,821 | 2.21 s | 87 ± 18 s | 4 × 197, 3.1 s | 620 | 565, 492, 688, 609 | 0%, 0%, 6.5%, 0.5% |
+| Gharalis | 4,141 to 5,939 | 1.92 s | 25 ± 8 s, swaps every 25 s | 4 × 200, 3.5 s | 933 warriors, 972 druids | 705, 553, 1,024, 932 | 0%, 0.5%, 9%, 6% |
+| Kathris | 4,485 to 4,864 | 2.13 s | 63 ± 31 s, swaps every 15 s | 4 × 212, 3.6 s | 584 | 618, 542, 774, 676 | 0%, 0%, 1%, 0% |
+| Sylvestris Dusksong | 2,996 to 4,458 | 2.66 s | 240 ± 29 s | 5 × 170, 3.7 s | 624 (4 warriors, 2 paladins) | 611, 501, 700, 635 | 0%, 0%, 0.5%, 0% |
+| Anara Chillwind | 3,569 to 4,821 | 2.21 s | 87 ± 18 s | 4 × 197, 3.1 s | 620 | 568, 492, 689, 611 | 0%, 0%, 4%, 0% |
+
+**Calibration against the logs' deaths** (2026-12-13). The logs' main tanks died once in 6 Gharalis kills (a
+druid, to a bite; Vicious Bite killed 3 tanks in 6 kills, about 1 in 16 stretches) and never on Sylvestris
+Dusksong. The first files killed Dusksong's bear in 45% of fights and Gharalis's shaman in 60%: the bleeds
+ignored armor, Dusksong's timers ran from the pull, and her Shoot and Charged Shot were missing (her tank DTPS
+was right only by those errors cancelling). After the fixes the logs' kind of tank lives about as often as the
+logs': Dusksong's warrior and paladin never die, Gharalis's bear dies in 9% of stretches. The bench's warrior
+takes less than the logs' (its gear and avoidance are the preset's, above a December raid's), the bear about
+the logs' druids.
 
 ### The Classic set (2026-11-02 to 2026-12-13)
 
