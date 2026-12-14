@@ -124,7 +124,8 @@ tables, which the sim's are:
 Penance's healing bolts (`penance.go`; 402289, 1240723, 1240724, 1316991): 126 + 0.87/level (30 to 39), 200 +
 0.98 (40 to 49), 268 + 1.27 (50 to 59), 425 (60), no variance, coefficient 0.19 a bolt, 3 bolts, the cast's
 mana and 12 s cooldown (client). The sim had only the damage bolts; the channel now fires the heal bolts at a
-friendly target.
+friendly target. Forever's tuning of 2026-12-15 doubles these base heals (the coefficient stays), and the sim
+plays that unless `FOREVER_DATE` names an earlier day (`core.ForeverDec15Tuning`).
 
 Other heal rules (client 70753 unless said):
 
@@ -158,10 +159,10 @@ masks. Forever's percent spell modifiers multiply each other (as the cost ones d
 | Mental Agility | 3/7/10% off the instants in its mask: of the heals Renew, PW:S, Holy Nova, Prayer of Mending | damage spells only | as client | TalentValues |
 | Twilight Focus (14913) | 23/47/70% pushback protection on the heals with a cast | damage spells only | as client | (pushback only) |
 | Improved Power Word: Shield | 7/14/20% absorb | missing | as client | TalentValues |
-| Soul Warding | PW:S no cooldown, 15% cost | missing | as client | TalentValues |
+| Soul Warding | PW:S no cooldown, 15% cost (60% from 2026-12-15, `core.ForeverDec15Tuning`) | missing | as client | TalentValues, TestForeverDec15PriestTuning |
 | Meditation | 17/33/50% Spirit regen while casting | in | unchanged | TalentValues |
 | Inner Focus | next spell free, 25% crit if not periodic | in | heals too | InnerFocusAndPowerInfusion |
-| Power Infusion | 20% damage and healing, 15 s | damage only | both (client 10060) | InnerFocusAndPowerInfusion |
+| Power Infusion | 20% damage and healing, 15 s, and from 2026-12-15 20% more absorbed by PW:S | damage only | both (client 10060) | InnerFocusAndPowerInfusion, TestForeverDec15PriestTuning |
 | Renewed Hope (425280) | 2% crit a rank for Flash Heal, Lesser Heal, Heal, Greater Heal and Penance on a target with Weakened Soul, and each cuts its Weakened Soul by 1 s a rank | missing | as client | RenewedHope |
 | Divine Aegis (431622, 431624) | a crit heal (not a tick) shields its target for 5% a rank of the heal, 12 s, up to 20 a level | missing | as client; a new crit adds to the shield, to the limit (Calls for the user) | DivineAegis |
 | Inspiration (14892, 14893) | a crit heal (not a tick) gives 8/17/25% armor for 15 s | missing | as client, one buff a player | Inspiration |

@@ -1,0 +1,526 @@
+{
+  "route": "Holy and Discipline",
+  "note": "tools/dungeonbench -weights: the seconds an hour a dungeon group loses to our mana and deaths, damage ×0.7, 10 repeats of 20 iterations a visit; docs/dungeon_healing_design.md, phase 3; the mean of both routes' seconds a point",
+  "levels": [
+    {
+      "level": 15,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 106,
+      "wipesPerHour": 0.409,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 1.784,
+        "MP5": 2.052,
+        "MeleeCrit": 0.931,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 0.555,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.018,
+        "MP5": 0.046,
+        "MeleeCrit": 0.169,
+        "Spirit": 0.018,
+        "Stamina": 0.009
+      },
+      "secondsPerPoint": {
+        "HealingPower": 1.7196,
+        "Intellect": 2.9009,
+        "MP5": 1.896,
+        "MeleeCrit": 0.4832,
+        "Spirit": 0.3157,
+        "Stamina": -0.0227
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0112,
+        "Intellect": 0.0181,
+        "MP5": 0.1005,
+        "MeleeCrit": 0.2076,
+        "Spirit": 0.0244,
+        "Stamina": 0.0195
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.0886,
+        "Intellect": -0.3695,
+        "MP5": 0.3506,
+        "MeleeCrit": 0.1051,
+        "Spirit": 0.1151,
+        "Stamina": -0.033
+      },
+      "visits": 4,
+      "pulls": 181,
+      "priest": "Holy: 737 mana, 5 +heal, 54 Spirit, 0 MP5, 4.7% crit; Discipline: 797 mana, 5 +heal, 54 Spirit, 0 MP5, 5.1% crit"
+    },
+    {
+      "level": 20,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 127,
+      "wipesPerHour": 0.236,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 1.659,
+        "MP5": 2.126,
+        "MeleeCrit": 1.019,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 0.559,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.017,
+        "MP5": 0.042,
+        "MeleeCrit": 0.164,
+        "Spirit": 0.017,
+        "Stamina": 0.01
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.9811,
+        "Intellect": 1.9174,
+        "MP5": 3.6464,
+        "MeleeCrit": 2.0325,
+        "Spirit": 1.1844,
+        "Stamina": -0.1018
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0176,
+        "Intellect": 0.0236,
+        "MP5": 0.058,
+        "MeleeCrit": 0.4067,
+        "Spirit": 0.0418,
+        "Stamina": 0.0153
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.1786,
+        "Intellect": -0.3436,
+        "MP5": 0.5999,
+        "MeleeCrit": 0.1821,
+        "Spirit": 0.21,
+        "Stamina": -0.0417
+      },
+      "visits": 8,
+      "pulls": 305,
+      "priest": "Holy: 937 mana, 41 +heal, 62 Spirit, 0 MP5, 4.1% crit; Discipline: 1012 mana, 37 +heal, 72 Spirit, 0 MP5, 4.3% crit"
+    },
+    {
+      "level": 25,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 58,
+      "wipesPerHour": 0,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 1.572,
+        "MP5": 3.141,
+        "MeleeCrit": 1.907,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 0.923,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.047,
+        "MP5": 0.137,
+        "MeleeCrit": 0.323,
+        "Spirit": 0.047,
+        "Stamina": 0.035
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.4065,
+        "Intellect": 0.3366,
+        "MP5": 1.0623,
+        "MeleeCrit": 0.6509,
+        "Spirit": 0.2382,
+        "Stamina": -0.1326
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.01,
+        "Intellect": 0.0175,
+        "MP5": 0.0383,
+        "MeleeCrit": 0.2263,
+        "Spirit": 0.0199,
+        "Stamina": 0.0192
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.2576,
+        "Intellect": -0.0385,
+        "MP5": 0.5961,
+        "MeleeCrit": 0.3516,
+        "Spirit": 0.1472,
+        "Stamina": -0.0686
+      },
+      "visits": 7,
+      "pulls": 240,
+      "priest": "Holy: 1717 mana, 70 +heal, 67 Spirit, 2 MP5, 5.4% crit; Discipline: 1762 mana, 72 +heal, 75 Spirit, 2 MP5, 5.5% crit"
+    },
+    {
+      "level": 30,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 169,
+      "wipesPerHour": 0.382,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 1.428,
+        "MP5": 2.709,
+        "MeleeCrit": 1.972,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 0.644,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.059,
+        "MP5": 0.172,
+        "MeleeCrit": 0.454,
+        "Spirit": 0.055,
+        "Stamina": 0.047
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.8204,
+        "Intellect": 1.2165,
+        "MP5": 2.2272,
+        "MeleeCrit": 1.5283,
+        "Spirit": 0.6144,
+        "Stamina": 0.0057
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0413,
+        "Intellect": 0.0688,
+        "MP5": 0.2561,
+        "MeleeCrit": 0.5327,
+        "Spirit": 0.083,
+        "Stamina": 0.0731
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.2229,
+        "Intellect": -0.0472,
+        "MP5": 0.8244,
+        "MeleeCrit": 0.5529,
+        "Spirit": 0.2003,
+        "Stamina": -0.011
+      },
+      "visits": 6,
+      "pulls": 177,
+      "priest": "Holy: 1907 mana, 135 +heal, 123 Spirit, 2 MP5, 4.7% crit; Discipline: 2012 mana, 137 +heal, 124 Spirit, 2 MP5, 4.9% crit"
+    },
+    {
+      "level": 35,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 137,
+      "wipesPerHour": 0.282,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 1.839,
+        "MP5": 3.671,
+        "MeleeCrit": 2.448,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 1.108,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.09,
+        "MP5": 0.227,
+        "MeleeCrit": 0.595,
+        "Spirit": 0.077,
+        "Stamina": 0.07
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.5744,
+        "Intellect": 1.0191,
+        "MP5": 1.5907,
+        "MeleeCrit": 1.3736,
+        "Spirit": 0.3082,
+        "Stamina": -0.0129
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0228,
+        "Intellect": 0.0399,
+        "MP5": 0.1104,
+        "MeleeCrit": 0.5695,
+        "Spirit": 0.0386,
+        "Stamina": 0.036
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.1769,
+        "Intellect": -0.0621,
+        "MP5": 0.6936,
+        "MeleeCrit": 0.46,
+        "Spirit": 0.1744,
+        "Stamina": -0.0205
+      },
+      "visits": 8,
+      "pulls": 247,
+      "priest": "Holy: 2176 mana, 196 +heal, 146 Spirit, 8 MP5, 4.3% crit; Discipline: 1981 mana, 173 +heal, 150 Spirit, 8 MP5, 3.9% crit"
+    },
+    {
+      "level": 40,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 108,
+      "wipesPerHour": 0.211,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 2.188,
+        "MP5": 4.516,
+        "MeleeCrit": 3.909,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 1.568,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.118,
+        "MP5": 0.262,
+        "MeleeCrit": 0.856,
+        "Spirit": 0.099,
+        "Stamina": 0.091
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.3683,
+        "Intellect": 1.0069,
+        "MP5": 2.6539,
+        "MeleeCrit": 1.4144,
+        "Spirit": 1.0313,
+        "Stamina": -0.1861
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0323,
+        "Intellect": 0.0872,
+        "MP5": 0.195,
+        "MeleeCrit": 0.6873,
+        "Spirit": 0.0785,
+        "Stamina": 0.0933
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.1471,
+        "Intellect": -0.0104,
+        "MP5": 0.6284,
+        "MeleeCrit": 0.2821,
+        "Spirit": 0.2544,
+        "Stamina": -0.0357
+      },
+      "visits": 8,
+      "pulls": 329,
+      "priest": "Holy: 2701 mana, 268 +heal, 144 Spirit, 5 MP5, 4.5% crit; Discipline: 2746 mana, 230 +heal, 156 Spirit, 5 MP5, 4.6% crit"
+    },
+    {
+      "level": 45,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 68,
+      "wipesPerHour": 0.08,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 2.31,
+        "MP5": 6.552,
+        "MeleeCrit": 6.41,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 2.657,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.144,
+        "MP5": 0.373,
+        "MeleeCrit": 1.002,
+        "Spirit": 0.153,
+        "Stamina": 0.115
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.2531,
+        "Intellect": 0.59,
+        "MP5": 1.1553,
+        "MeleeCrit": 1.8866,
+        "Spirit": 0.5361,
+        "Stamina": 0.081
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0218,
+        "Intellect": 0.0321,
+        "MP5": 0.0795,
+        "MeleeCrit": 0.4689,
+        "Spirit": 0.0382,
+        "Stamina": 0.0418
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.1134,
+        "Intellect": -0.0062,
+        "MP5": 0.4373,
+        "MeleeCrit": 0.3348,
+        "Spirit": 0.203,
+        "Stamina": -0.0483
+      },
+      "visits": 7,
+      "pulls": 433,
+      "priest": "Holy: 3811 mana, 292 +heal, 170 Spirit, 6 MP5, 5.5% crit; Discipline: 3631 mana, 189 +heal, 209 Spirit, 6 MP5, 5.3% crit"
+    },
+    {
+      "level": 50,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 273,
+      "wipesPerHour": 0.436,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 2.508,
+        "MP5": 7.451,
+        "MeleeCrit": 10.198,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 3.038,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.11,
+        "MP5": 0.318,
+        "MeleeCrit": 0.873,
+        "Spirit": 0.131,
+        "Stamina": 0.074
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.3451,
+        "Intellect": 0.6353,
+        "MP5": 2.5229,
+        "MeleeCrit": 2.8945,
+        "Spirit": 1.001,
+        "Stamina": -0.3592
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0159,
+        "Intellect": 0.0365,
+        "MP5": 0.0965,
+        "MeleeCrit": 0.4158,
+        "Spirit": 0.0414,
+        "Stamina": 0.0385
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.1487,
+        "Intellect": -0.0262,
+        "MP5": 1.0837,
+        "MeleeCrit": 0.9586,
+        "Spirit": 0.451,
+        "Stamina": -0.0277
+      },
+      "visits": 20,
+      "pulls": 997,
+      "priest": "Holy: 4201 mana, 334 +heal, 190 Spirit, 28 MP5, 5.9% crit; Discipline: 4621 mana, 256 +heal, 190 Spirit, 20 MP5, 6.0% crit"
+    },
+    {
+      "level": 55,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 265,
+      "wipesPerHour": 0.45,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 3.015,
+        "MP5": 11.042,
+        "MeleeCrit": 14.518,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 4.253,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.133,
+        "MP5": 0.454,
+        "MeleeCrit": 0.95,
+        "Spirit": 0.177,
+        "Stamina": 0.079
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.241,
+        "Intellect": 0.8798,
+        "MP5": 2.5749,
+        "MeleeCrit": 3.7774,
+        "Spirit": 1.0123,
+        "Stamina": -0.114
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0133,
+        "Intellect": 0.0201,
+        "MP5": 0.0723,
+        "MeleeCrit": 0.2236,
+        "Spirit": 0.0254,
+        "Stamina": 0.0209
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.0823,
+        "Intellect": -0.0146,
+        "MP5": 0.9366,
+        "MeleeCrit": 1.0393,
+        "Spirit": 0.3645,
+        "Stamina": -0.0647
+      },
+      "visits": 54,
+      "pulls": 2136,
+      "priest": "Holy: 4711 mana, 406 +heal, 258 Spirit, 31 MP5, 5.4% crit; Discipline: 4891 mana, 313 +heal, 258 Spirit, 31 MP5, 5.6% crit"
+    },
+    {
+      "level": 60,
+      "unit": "HealingPower",
+      "scale": 0.7,
+      "lostPerHour": 346,
+      "wipesPerHour": 0.51,
+      "weights": {
+        "HealingPower": 1,
+        "Intellect": 4.057,
+        "MP5": 14.356,
+        "MeleeCrit": 19.962,
+        "MeleeHit": 0,
+        "SpellDamage": 0,
+        "SpellPower": 1,
+        "Spirit": 5.454,
+        "Stamina": 0
+      },
+      "errors": {
+        "Intellect": 0.251,
+        "MP5": 0.86,
+        "MeleeCrit": 1.523,
+        "Spirit": 0.327,
+        "Stamina": 0.101
+      },
+      "secondsPerPoint": {
+        "HealingPower": 0.1476,
+        "Intellect": 0.6969,
+        "MP5": 3.0039,
+        "MeleeCrit": 3.9797,
+        "Spirit": 1.1073,
+        "Stamina": -0.1888
+      },
+      "secondsPerPointSE": {
+        "HealingPower": 0.0175,
+        "Intellect": 0.034,
+        "MP5": 0.0832,
+        "MeleeCrit": 0.3282,
+        "Spirit": 0.0332,
+        "Stamina": 0.0286
+      },
+      "waitPerPoint": {
+        "HealingPower": 0.0591,
+        "Intellect": -0.0502,
+        "MP5": 1.1276,
+        "MeleeCrit": 1.1479,
+        "Spirit": 0.4476,
+        "Stamina": -0.0685
+      },
+      "visits": 47,
+      "pulls": 1626,
+      "priest": "Holy: 5251 mana, 384 +heal, 314 Spirit, 20 MP5, 5.5% crit; Discipline: 5521 mana, 262 +heal, 296 Spirit, 26 MP5, 5.8% crit"
+    }
+  ]
+}

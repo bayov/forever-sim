@@ -43,6 +43,11 @@ type reportSwitchSet struct {
 	// constant it names. Unset, every knob is its default, which is master's constant.
 	assume map[string]float64
 
+	// FOREVER_DATE=<YYYY-MM-DD>: plays Forever as it was on that day, so a change announced for a
+	// later day is off (forever_dates.go). Unset, every change we know of is on, announced ones
+	// included.
+	foreverDate string
+
 	// The knobs read for every hit, tick or cast, parsed once here.
 	bleedTickCrit         float64 // bleed_tick_crit, when bleedTickCritSet
 	bleedTickCritSet      bool    //
@@ -64,6 +69,7 @@ func parseReportSwitches(getenv func(string) string) reportSwitchSet {
 		racialsOff:      map[string]bool{},
 		racialsOffClass: strings.ToLower(strings.TrimSpace(getenv("DASH_RACIALS_OFF_CLASS"))),
 		assume:          map[string]float64{},
+		foreverDate:     strings.TrimSpace(getenv("FOREVER_DATE")),
 	}
 	if n, err := strconv.Atoi(getenv("DASH_SPLITS")); err == nil && n > 0 {
 		s.splits = int32(n)

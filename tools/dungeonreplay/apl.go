@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/priest"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -78,11 +79,28 @@ type APLKnobs struct {
 	OtherRenew     float64 // Renew on the others under this
 	PoH            float64 // Prayer of Healing on 3 under this
 	Covers         float64 // a deficit heal when the missing health is this share of its heal
+	// Penance when the missing health is this share of its heal. 0 takes 1 before Forever's
+	// 2026-12-15 tuning and 0.35 after it (APLKnobs.penance).
+	Penance float64
 	// Under this much mana, Renew goes only on the tank and the deficit heals skip Greater Heal
 	// and Flash Heal (0 never).
 	LowMana float64
 	// Leaves Lesser Heal out once Heal is known (16).
 	NoLesserHeal bool
+}
+
+// penance is the Penance knob. Once Forever's 2026-12-15 tuning doubles Penance's heal
+// (core.ForeverDec15Tuning), waiting for all of it to be missing left Penance at a third of its
+// casts. Tuned by hand at 30 to 60 (2026-12-14): 1, 0.7, 0.5, 0.35 and 0.25 lost 4630, 4366,
+// 4273, 4194 and 4368 s/h summed over 30, 40, 50 and 60 at ×1 and ×0.7.
+func (k APLKnobs) penance() float64 {
+	switch {
+	case k.Penance != 0:
+		return k.Penance
+	case core.ForeverChangeLive(core.ForeverDec15Tuning):
+		return 0.35
+	}
+	return 1
 }
 
 // DefaultKnobs are what the bench plays, tuned by hand at 30, 50 and 60 (2026-12-14). The leveling
@@ -163,7 +181,7 @@ func DungeonAPLWith(disc bool, level int32, others int, k APLKnobs) *proto.APLRo
 	}
 	if disc {
 		for _, id := range penance {
-			b.cast(id, tank, b.covers(tank, id, 1), "Penance on the tank when its heal is all missing")
+			b.cast(id, tank, b.covers(tank, id, k.penance()), "Penance on the tank when its heal is missing")
 		}
 	}
 	if len(renew) > 0 {
@@ -199,7 +217,7 @@ func DungeonAPLWith(disc bool, level int32, others int, k APLKnobs) *proto.APLRo
 	}
 	if disc {
 		for _, id := range penance {
-			b.cast(id, hurt, b.covers(hurt, id, 1), "Penance on the most hurt")
+			b.cast(id, hurt, b.covers(hurt, id, k.penance()), "Penance on the most hurt")
 		}
 	}
 	small := append(append(append([]int32{}, heal...), lesser...), greater...)

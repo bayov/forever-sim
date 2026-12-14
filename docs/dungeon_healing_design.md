@@ -1,8 +1,8 @@
 # Dungeon healing sim (design, 2026-12-14)
 
 A plan for a 5-player dungeon healing sim for the user's Priest, to be built in phases by later
-sessions. Phases 0 to 2 are built (2026-12-14, their sections below the phase table). The rest
-isn't.
+sessions. Phases 0 to 3 are built (2026-12-14, their sections below the phase table), with Forever's
+Priest tuning of 2026-12-15 in. The rest isn't.
 
 The user levels a Holy Priest that heals dungeons, mostly next to their own Warrior (Rageless) as
 tank, and stays a healer at 60. Today forever-sim can't say anything about dungeon healing
@@ -258,7 +258,7 @@ Each phase lands on its own and ends with a doc section and the numbers. Smalles
 | 0 | **Pull extractor.** `tools/dungeon_logs/extract.py` turns every visit into a pull file (JSON per visit, in the repo or in `~/wow-combat-logs/forever/pulls/`): the fields under "A run is a list of logged pulls", slots, levels, the coverage table. Check whether `SWING_DAMAGE_LANDED`'s advanced block carries the target's health (it should: that's why it exists), else get maximum health from other events where the member is the info unit. Fit the health-by-level curve. | Data for all | Small |
 | 1 | **Replay engine.** A new `ReplayDamage` input on the encounter (exact time, slot, net and pre-mitigation amount, school), replay dummy party members with fixed health, and the drinking math lifted out of `leveling_rest.go`. Validation 1. | Nothing yet | Medium |
 | 2 | **Dungeon bench and Holy vs Discipline.** `tools/dungeonbench`: builds the Priest from a levelingplan config at level N, loads the runs within ±5 levels, compresses the gaps, plays `holy_dungeon` and `disc_dungeon`, and reports seconds lost, deaths, mana and spell mix. Run both routes at 20, 30, 40, 50 and 60. Validation 2. | Question 2 | Medium |
-| 3 | **Weights.** The weights.go probes on the bench's score, every 5 levels, 2 rounds, `dungeon_weights.json`, then the gear plan re-picked with them. | Question 1 | Small |
+| 3 | **Weights** (built 2026-12-14). The weights.go probes on the bench's score, every 5 levels, 2 rounds, `dungeon_weights.json`, then the gear plan re-picked with them. | Question 1 | Small |
 | 4 | **Check against logged Priests** (validation 3 and 4) and fix the APLs where they're off. Re-run phases 2 and 3 if the APLs change. | Trust in 1 and 2 | Medium |
 | 5 | **Ranks and talent order.** For each level, try the bound rank sets around the efficient and fast ranks of the Heal ranks table (a few sets each, not a full search) and keep the one that loses the least time. Then the two talent orders at 27 to 50, paired. Updates the Heal ranks table in docs/leveling_priest.md with a "dungeon" column. | Questions 3 and 4 | Small |
 | 6 | **Level 60 and Hyjal.** Pull the top Hyjal Priests' healing by ability from Warcraft Logs (a few reports, under 100 points), rewrite `holy_raid_healer` to match (Renew rolling on many targets at 16 to 30 casts a minute, Prayer of Mending on cooldown, Prayer of Healing when a group is hurt, Inner Focus then Prayer of Healing once a fight, top ranks), and give healbench a mana score like this one (one Priest healer per group of 5, the fight's damage at ×1, seconds out of mana and deaths) so it can measure 60 raid weights too. Check the spell mix against the logs (Renew 43%, PoM 32%, PoH 9.5%, Flash 7.7%, Greater Heal 4%). | Question 5 | Medium |
@@ -536,6 +536,9 @@ it saves 25 s an hour at 20 and 55 s at 60 (on against off, ×1). Discipline tak
 
 ### Holy against Discipline
 
+These are from before Forever's Priest tuning of 2026-12-15, which puts Discipline even with Holy or
+ahead (its section, below).
+
 Seconds lost an hour (waiting on mana, 60 s a death, 180 s and the pull a wipe), mean of 5 repeats
 ± their standard error. "Holy - Disc" has the 5th to 95th percentile of a bootstrap over the band's
 visits (paired, the same visits for both), which is the logs' noise and far bigger than the sim's.
@@ -598,6 +601,137 @@ rule on a Priest with less mana.
   At 20 and 30 Lesser Heal is half the healing at a tenth to a half of its coefficient.
 - **Healing need**: at ×1 our Priest gives 0.75 to 0.92 of what the logged healer gave (it falls
   short where it wipes), at ×0.7 0.89 to 0.99.
+
+## Forever's 2026-12-15 Priest tuning (2026-12-14)
+
+The class tuning announced on 2026-12-12 for the maintenance of 2026-12-15 changes three things for
+the Priest. Blizzard's post (t/2447984) lists only the Warrior. The Priest lines are from
+foreverchanges.pro's list of that update, which gives no numbers beyond these:
+
+- Penance's base healing doubles. The sim doubles every rank's base heal and keeps the 19%
+  coefficient a bolt.
+- Soul Warding takes 60% off Power Word: Shield's mana cost, not 15%.
+- Power Infusion always applies to the Priest too, and Power Word: Shield benefits from it (the sim:
+  20% more absorbed while it's up). Our Priest only casts it on itself, so only the shield part
+  changes anything here.
+
+The sim has no patch mechanism, so these sit behind a new switch: `core.ForeverChangeLive(day)`
+(`sim/core/forever_dates.go`) and the environment variable `FOREVER_DATE`. Unset, every change we
+know of is on, so the sim already plays the game of 2026-12-15. `FOREVER_DATE=2026-12-14` gives the
+game before it, and reproduces phase 2's numbers exactly. `TestForeverDec15PriestTuning` holds the
+three changes. The Holy route has no Soul Warding, Penance or Power Infusion, so it doesn't move.
+
+With Penance's heal doubled, disc_dungeon's "Penance when all its heal is missing" cast it a third
+as often as before (26% of the healing at 30 fell to 9%). Its knob is now `Penance` (the share of
+the heal missing, `APLKnobs.penance`): 0.35 after the change, 1 before it. Summed over 30, 40, 50
+and 60 at ×1 and ×0.7, 1, 0.7, 0.5, 0.35 and 0.25 lost 4630, 4366, 4273, 4194 and 4368 s/h.
+
+Holy against Discipline after the change, the same Priests and runs as phase 2 (seconds lost an
+hour, 5 repeats of 20 iterations, the bootstrap's 5th to 95th percentile):
+
+| Level | Holy | Discipline | Holy - Disc (5-95%) | Before (phase 2) | Holy ×0.7 | Disc ×0.7 | Holy - Disc ×0.7 (5-95%) | Before |
+|---|---|---|---|---|---|---|---|---|
+| 20 | 674 ± 3 | 451 ± 4 | +223 (+75 to +360) | +223 | 153 ± 2 | 113 ± 1 | +40 (+9 to +100) | +40 |
+| 30 | 1008 ± 8 | 395 ± 1 | +613 (+272 to +1039) | +292 | 320 ± 1 | 46 ± 0 | +274 (+60 to +564) | +37 |
+| 40 | 674 ± 3 | 606 ± 2 | +67 (+34 to +102) | -218 | 187 ± 5 | 157 ± 3 | +30 (+16 to +47) | -108 |
+| 50 | 1108 ± 3 | 1047 ± 1 | +61 (+21 to +106) | -353 | 392 ± 3 | 381 ± 1 | +11 (-25 to +48) | -297 |
+| 60 | 1132 ± 2 | 1085 ± 2 | +47 (+12 to +80) | -264 | 480 ± 2 | 477 ± 2 | +3 (-26 to +33) | -209 |
+| 50, Warrior tanks | 906 ± 4 | 838 ± 5 | +68 (+13 to +129) | -296 | 280 ± 4 | 288 ± 3 | -8 (-37 to +18) | -194 |
+| 60, Warrior tanks | 652 ± 3 | 607 ± 4 | +45 (-8 to +108) | -283 | 135 ± 2 | 102 ± 1 | +33 (+4 to +66) | -152 |
+
+| Level (×1) | Disc waited s/h | Drinks/h (s/h) | Deaths/h | Wipes/h | Mana at pull end | Disc healing by spell |
+|---|---|---|---|---|---|---|
+| 30 | 66 | 52 (363) | 1.9 | 0.7 | 72% | Penance 38%, Shield 38%, Lesser Heal 10%, Renew 8% |
+| 40 | 97 | 52 (416) | 1.0 | 1.8 | 66% | Penance 38%, Shield 31%, Heal 13%, Renew 12% |
+| 50 | 157 | 47 (467) | 2.8 | 3.1 | 54% | Shield 31%, Penance 29%, Heal 20%, Renew 9% |
+| 60 | 185 | 50 (489) | 2.9 | 2.9 | 58% | Shield 32%, Heal 27%, Penance 23%, Renew 8% |
+
+So Discipline is now as good as Holy or better at every level. At ×1 it's ahead by about a minute
+an hour from 40 on, and far ahead at 30, where Penance comes (30 rests on 6 visits). At ×0.7, 50
+and 60 are even. Discipline gains 290 to 410 s/h at 40 to 60 (×1). With the old Penance line it gained 200 to
+320, and the retuned line adds about 100 more. Holy is unchanged.
+
+## Phase 3: stat weights (built 2026-12-14)
+
+`dungeonbench -weights` measures what a point of each stat saves, in seconds lost an hour, on each
+route at 15, 20, ..., 60. Each probe adds one stat to the Priest (healing power 60, MP5 12, Spirit
+30, Intellect 30, crit 3%, Stamina 30), and replays the band's visits on the same seeds as the
+Priest without it: 10 repeats of 20 iterations, damage ×0.7, with the 2026-12-15 tuning.
+
+```
+go run --tags=with_db ./tools/levelingplan -in tools/levelingplan/configs/undead_priest_dungeon_holy.json -level-requests /tmp/holy
+go run --tags=with_db ./tools/levelingplan -in tools/levelingplan/configs/undead_priest_dungeon_disc.json -level-requests /tmp/disc
+go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -disc /tmp/disc -levels 15,20,25,30,35,40,45,50,55,60 \
+    -scales 0.7 -iterations 20 -repeats 10 -weights 'ui/healing_priest/dungeon_weights_%s.json'
+```
+
+It writes `dungeon_weights_holy.json`, `dungeon_weights_disc.json` and, from both, the one set
+`dungeon_weights.json` (the mean of the two routes' seconds a point). They're in the shape of
+`leveling_weights.json`, with `secondsPerPoint` (and its errors, and the same from the wait for
+mana alone) in place of mobs. `-combine holy.json,disc.json -weights 'out_%s.json'` makes the one
+set from two files. The run takes about 35 minutes a route on 16 cores.
+
+- **Spell power, damage-only spell power and hit aren't probed.** The Priest only heals, so their
+  probes came out exactly 0 at 50 (the same seeds play the same fight), and spell power exactly as
+  healing power. The files say 1, 0 and 0.
+- **Stamina is worth nothing**: a point of it moves the score by under 0.4 s/h either way, mostly
+  the wrong way, so it's written as 0. The Priest is rarely the one who dies.
+- **Weights are pooled over 3 levels.** A point of healing power saves under a second an hour, and
+  on the Discipline route almost nothing at 30 to 45 (0.1 s/h), so a level alone divides by noise.
+  Each row's weight is the seconds a point summed over its level and the levels 5 below and above,
+  over the same sum for healing power.
+- **Two rounds.** Round 1 measured on the leveling plan's gear (picked by the duo's weights). Round
+  2 re-picked the gear with round 1's weights and measured again, and that's what the files hold.
+  The dungeon gear has more mana and healing (Holy at 60: 5251 mana and 384 healing against 4111
+  and 321) and loses 20 to 30% less time at 60: Holy 1132 → 905 s/h at ×1 and 480 → 356 at ×0.7,
+  Discipline 1085 → 855 and 477 → 334.
+  The configs `undead_priest_dungeon_holy.json` and `_disc.json` pick the gear with the final files.
+
+Weights with healing power 1, damage ×0.7, round 2:
+
+| Level | Holy MP5 / Spirit / Int / crit 1% | Discipline MP5 / Spirit / Int / crit 1% | Both (the one set) | Healing power saves, s/h a point (Holy, Disc) |
+|---|---|---|---|---|
+| 15 | 2.2 / 0.4 / 1.8 / 0.9 | 1.9 / 0.7 / 1.7 / 1.0 | 2.1 / 0.6 / 1.8 / 0.9 | 1.69, 1.76 |
+| 20 | 2.3 / 0.4 / 1.7 / 1.2 | 1.9 / 0.7 / 1.6 / 0.8 | 2.1 / 0.6 / 1.7 / 1.0 | 1.14, 0.82 |
+| 25 | 2.8 / 0.7 / 1.6 / 1.9 | 4.0 / 1.6 / 1.5 / 1.9 | 3.1 / 0.9 / 1.6 / 1.9 | 0.58, 0.23 |
+| 30 | 2.7 / 0.6 / 1.6 / 2.3 | 3.2 / 1.3 / 0.4 / 0.0 | 2.7 / 0.6 / 1.4 / 2.0 | 1.54, 0.11 |
+| 35 | 2.9 / 0.8 / 1.7 / 2.5 | 7.9 / 3.1 / 2.8 / 2.4 | 3.7 / 1.1 / 1.8 / 2.5 | 1.04, 0.11 |
+| 40 | 3.3 / 1.0 / 1.7 / 4.0 | 8.0 / 3.1 / 3.6 / 3.8 | 4.5 / 1.6 / 2.2 / 3.9 | 0.39, 0.34 |
+| 45 | 4.5 / 2.0 / 1.1 / 6.3 | 8.8 / 3.4 / 3.7 / 6.5 | 6.6 / 2.7 / 2.3 / 6.4 | 0.32, 0.18 |
+| 50 | 5.5 / 2.4 / 1.4 / 9.0 | 9.9 / 3.8 / 3.9 / 11.7 | 7.5 / 3.0 / 2.5 / 10.2 | 0.31, 0.38 |
+| 55 | 9.1 / 3.6 / 2.1 / 12.9 | 13.4 / 5.0 / 4.1 / 16.4 | 11.0 / 4.3 / 3.0 / 14.5 | 0.29, 0.19 |
+| 60 | 11.4 / 4.4 / 3.0 / 16.7 | 19.1 / 7.2 / 5.8 / 25.1 | 14.4 / 5.5 / 4.1 / 20.0 | 0.19, 0.11 |
+
+Errors (one standard error) are 2 to 10% of a weight, crit's 10 to 40%.
+
+**The two routes agree on what a mana point is worth and differ on healing power.** At 40 to 60 a
+point of MP5 saves 1.2 to 3.5 s/h on both, Spirit 0.5 to 1.4, Intellect 0.2 to 1.5 and 1% crit 1.1
+to 4.6. But healing power saves less on Discipline (0.11 to 0.38 s/h against 0.19 to 0.39), whose
+shields and Penance go out by the clock and not by need, so every other weight is 1.5 to 2.4
+times Holy's at 40 to 60.
+
+**Healing power is worth little, and that's partly the rotation.** A deficit heal waits for twice
+its heal to be missing (`Covers`), so a bigger heal is cast later rather than saving its mana, and
+the wait for mana (`waitPerPoint`) barely moves with healing power (0.03 to 0.35 s/h a point, MP5
+0.2 to 1.2). Most of what healing power saves is wipes. Phase 5's retune of the ranks and `Covers`
+will likely raise healing power's value and shrink the others, most at 50 to 60, where they climb
+fastest.
+
+**×1 as a check** (5 repeats, round 2's gear): the one set comes out MP5 2.7, 2.4, 3.8, 5.6 and 8.2
+at 20, 30, 40, 50 and 60 (×0.7: 2.1, 2.7, 4.5, 7.5, 14.4), Spirit 0.7 to 3.1, Intellect 1.3 to 3.7
+and crit 0.5 to 15.2. The same shape, smaller at 55 and 60, where wipes are most of the score.
+Holy alone at 60: MP5 7.1, Spirit 2.7, Int 3.4, crit 14.4.
+
+**Wipes don't skew it much.** From the wait for mana alone, MP5, Spirit and crit keep their order.
+Intellect is the exception: alone it's worth nothing or less in the wait (`waitPerPoint` -0.44 to
+0.04), because the group waits for the Priest to drink to 80% of a bigger pool. Its weight comes
+from fewer wipes, when the bigger pool lasts a long pull.
+
+**Against the hand-set healer guesses** (healing power 1, MP5 2, Spirit 0.8, Intellect 0.7, crit 5,
+hit 0.5, damage-only 0.3, Stamina 0.5): to 35 the measured set is close for MP5 (2.1 to 3.7) and
+Spirit (0.6 to 1.1), Intellect is worth 2 to 2.5 times the guess, crit a fifth to a half of it (0.9 to 2.5), and
+hit, damage-only and Stamina are 0. From 40 the mana stats and crit climb far past the guesses (at
+60 MP5 14, Spirit 5.5, Intellect 4, crit 20), because healing power, the unit, is worth less there.
 
 ## Open questions for the user
 

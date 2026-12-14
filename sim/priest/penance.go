@@ -27,7 +27,8 @@ var PenanceManaCost = [PenanceRanks + 1]float64{0, 150, 220, 270, 385}
 // Penance at an ally heals with each bolt instead (402289, 1240723, 1240724 and 1316991): the
 // rank's heal at its cap, growing as the damage does, at the same 19% coefficient, and the bolts
 // can crit. It is cast at a player by the healing priest's rotation; the damage at a mob stays as
-// it was.
+// it was. These are the heals before Forever's 2026-12-15 tuning, which doubles them
+// (registerPenanceRank).
 var PenanceHealSpellId = [PenanceRanks + 1]int32{0, 402289, 1240723, 1240724, 1316991}
 var PenanceBoltHealing = [PenanceRanks + 1]float64{0, 133.83, 208.82, 279.43, 425}
 var PenanceHealScaling = [PenanceRanks + 1]core.RankScaling{{}, {39, 0.87}, {49, 0.98}, {59, 1.27}, {}}
@@ -80,7 +81,7 @@ func (priest *Priest) registerPenanceRank(rank int, cdTimer *core.Timer) *core.S
 		},
 	})
 
-	boltHealing := PenanceHealScaling[rank].At(PenanceBoltHealing[rank], priest.Level)
+	boltHealing := priest.PenanceBoltBaseHealing(rank)
 	healBolt := priest.RegisterSpell(core.SpellConfig{
 		SpellCode:   SpellCode_PriestPenance,
 		ActionID:    core.ActionID{SpellID: PenanceHealSpellId[rank]},
@@ -173,6 +174,16 @@ func (priest *Priest) registerPenanceRank(rank int, cdTimer *core.Timer) *core.S
 			return PenanceBolts * healBolt.ExpectedHealing(target, boltHealing)
 		},
 	})
+}
+
+// PenanceBoltBaseHealing is a heal bolt's base healing at a rank, at our level. Forever's
+// 2026-12-15 tuning doubles it (core.ForeverDec15Tuning), and the coefficient stays.
+func (priest *Priest) PenanceBoltBaseHealing(rank int) float64 {
+	heal := PenanceHealScaling[rank].At(PenanceBoltHealing[rank], priest.Level)
+	if priest.Env.IsForever() && core.ForeverChangeLive(core.ForeverDec15Tuning) {
+		heal *= 2
+	}
+	return heal
 }
 
 // PowerInLightMultiplier is Power in Light's 2% a rank on Smite and Penance against a

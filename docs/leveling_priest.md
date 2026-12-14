@@ -169,6 +169,12 @@ Holy, mostly at 40 to 59.
 
 With the hand-set healer weights they took 201.2h and 187.4h: the measured weights buy damage.
 
+Forever's Priest tuning of 2026-12-15 (cheaper shields with Soul Warding, Penance heals twice as
+much; docs/dungeon_healing_design.md) takes the Discipline route to 187.2h ± 1.2 alone, 2.3h less,
+most of it at 30 to 59 where it rests less (24% of 50-59 resting before, 21% after). The table
+above is from before it (`FOREVER_DATE=2026-12-14` gives the same numbers). The solo route,
+re-run, comes out the same to the hundredth of an hour, and the Holy route takes neither talent.
+
 The solo route is 12.5h (6%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
 Light). We still default to the healing route, because we heal far more than we kill alone. The
 warrior's plan takes 96.1h on the same terms, so a Holy priest grinding alone takes about twice as long.
@@ -714,7 +720,8 @@ measured weights ("Stat weights", below):
 | The priest alone | 194.1 ± 1.0 | 21 | 2.9 | 10.8 | 20.4 | 33.7 | 52.9 | 73.3 |
 
 The Discipline route (`undead_priest_leveling_disc_duo.json`, 2026-12-13, same seeds) is even with
-the Holy one in the duo: 0.13h ± 0.02 faster, which is nothing. Penance helps at 30 to 39 (0.4h),
+the Holy one in the duo: 0.13h ± 0.02 faster, which is nothing. The 2026-12-15 tuning moves it by
+0.04h (140.65h), since the duo's priest barely shields or heals with Penance. Penance helps at 30 to 39 (0.4h),
 and Holy's earlier Holy Specialization and Divine Fury win it back from 40. Both deal the same share
 of the duo's damage and heal the same share, since the warrior barely needs heals either way.
 
@@ -909,49 +916,66 @@ five players (phase 7).
 
 ## Dungeon healing
 
-The dungeon sim (docs/dungeon_healing_design.md, phase 2, 2026-12-14) replays the damage real
+The dungeon sim (docs/dungeon_healing_design.md, phases 2 and 3, 2026-12-14) replays the damage real
 Forever parties took in our combat logs, pull by pull, onto a party our Priest heals. The Priest
 is the leveling plan's at that level, on its gear, talents and ranks, with the `holy_dungeon` or
 `disc_dungeon` rotation. The score is the time the group loses an hour: waiting for our mana
 between pulls at a chain-pull pace, 60 seconds a death, and 3 minutes plus the pull a wipe. It
 uses the pulls logged within 5 levels of ours, any tank, and we heal only.
 
-| Level | Holy route | Discipline route | Holy - Discipline | Easier pulls (damage ×0.7): Holy - Discipline |
-|---|---|---|---|---|
-| 20 | 674 s/h | 451 s/h | +223 (+75 to +360) | +40 (+9 to +100) |
-| 30 | 1008 | 716 | +292 (+105 to +504) | +37 (+8 to +91) |
-| 40 | 674 | 892 | -218 (-286 to -107) | -108 (-213 to -24) |
-| 50 | 1108 | 1461 | -353 (-418 to -291) | -297 (-402 to -203) |
-| 60 | 1132 | 1396 | -264 (-305 to -225) | -209 (-257 to -163) |
-| 50, Warrior tanks only | 906 | 1202 | -296 (-422 to -213) | -194 (-303 to -113) |
-| 60, Warrior tanks only | 652 | 936 | -283 (-346 to -224) | -152 (-237 to -80) |
+With Forever's Priest tuning of 2026-12-15 (Penance heals twice as much, Soul Warding takes 60% off
+the shield, Power Infusion helps the shield), seconds lost an hour on the leveling gear:
+
+| Level | Holy route | Discipline route | Holy - Discipline | Easier pulls (damage ×0.7): Holy - Discipline | Before 12-15 (×1) |
+|---|---|---|---|---|---|
+| 20 | 674 s/h | 451 s/h | +223 (+75 to +360) | +40 (+9 to +100) | +223 |
+| 30 | 1008 | 395 | +613 (+272 to +1039) | +274 (+60 to +564) | +292 |
+| 40 | 674 | 606 | +67 (+34 to +102) | +30 (+16 to +47) | -218 |
+| 50 | 1108 | 1047 | +61 (+21 to +106) | +11 (-25 to +48) | -353 |
+| 60 | 1132 | 1085 | +47 (+12 to +80) | +3 (-26 to +33) | -264 |
+| 50, Warrior tanks only | 906 | 838 | +68 (+13 to +129) | -8 (-37 to +18) | -296 |
+| 60, Warrior tanks only | 652 | 607 | +45 (-8 to +108) | +33 (+4 to +66) | -283 |
 
 The brackets are how far the difference could move with other logged runs (5th to 95th
-percentile). None crosses 0, so every difference is real for these logs. 20 to 40 rest on 6 to 8
-logged runs each, so those are the least sure.
+percentile). 20 to 40 rest on 6 to 8 logged runs each, so those are the least sure.
 
-- **Discipline is better at 20 and 30.** It has Meditation, Improved Power Word: Shield and Inner
-  Focus by 21 and Penance at 30, while Holy heals with Lesser Heal and Renew.
-- **Holy is better from 40 on**, by 3.5 to 6 minutes an hour, and by more once Prayer of Mending
-  comes at 50 (a third of its healing). Over the levels we'd heal most, Holy wins.
-- **Most of the lost time is wipes** on the leveling gear: about 3 an hour at 50 and 60. Our Priest
-  has less mana and healing than the logged Priests (3481 mana and 244 healing at 52, where a
-  logged Scholomance Priest had 5101 mana), and runs out on big pulls.
+- **Discipline is now as good as Holy or better at every level.** Before the tuning Holy was ahead
+  from 40 by 3.5 to 6 minutes an hour. Now Discipline is a minute an hour ahead at ×1 from 40, and
+  even at ×0.7 at 50 and 60. At 30 it's far ahead (Penance comes at 30).
+- **Most of the lost time is wipes** on the leveling gear: about 3 an hour at 50 and 60. Gear picked
+  for dungeons (the weights below) has more mana and healing and loses 20 to 30% less time at 60.
 
-What each heals with (damage ×1):
+Stat weights for dungeon healing (phase 3, `ui/healing_priest/dungeon_weights.json`, healing power
+1, damage ×0.7, the mean of both routes):
+
+| Level | MP5 | Spirit | Intellect | Crit 1% | Hit, damage only, Stamina |
+|---|---|---|---|---|---|
+| 20 | 2.1 | 0.6 | 1.7 | 1.0 | 0 |
+| 30 | 2.7 | 0.6 | 1.4 | 2.0 | 0 |
+| 40 | 4.5 | 1.6 | 2.2 | 3.9 | 0 |
+| 50 | 7.5 | 3.0 | 2.5 | 10.2 | 0 |
+| 60 | 14.4 | 5.5 | 4.1 | 20.0 | 0 |
+
+Each route's own are in `dungeon_weights_holy.json` and `dungeon_weights_disc.json`. They agree on
+what a point of a mana stat saves, but healing power saves less on Discipline, so its other weights
+are 1.5 to 2.4 times Holy's at 40 to 60. Healing power is worth so little partly because the
+rotation casts a heal only when twice its size is missing, so phase 5 (ranks and that rule) will
+likely bring the mana weights at 50 to 60 down.
+
+What each heals with (damage ×1, after the tuning):
 
 | Level | Holy | Discipline |
 |---|---|---|
 | 20 | Lesser Heal 51%, Renew 42% | Power Word: Shield 34%, Lesser Heal 33%, Renew 29% |
-| 30 | Lesser Heal 45%, Renew 24%, Heal 24% | Shield 37%, Penance 26%, Lesser Heal 15%, Renew 14% |
-| 40 | Heal 57%, Renew 32%, Prayer of Healing 7% | Shield 29%, Penance 26%, Renew 22%, Heal 16% |
-| 50 | Heal 40%, Prayer of Mending 32%, Renew 16% | Heal 30%, Shield 30%, Penance 17%, Renew 11% |
-| 60 | Heal 41%, Prayer of Mending 33%, Renew 15% | Heal 34%, Shield 31%, Penance 13%, Renew 11% |
+| 30 | Lesser Heal 45%, Renew 24%, Heal 24% | Penance 38%, Shield 38%, Lesser Heal 10%, Renew 8% |
+| 40 | Heal 57%, Renew 32%, Prayer of Healing 7% | Penance 38%, Shield 31%, Heal 13%, Renew 12% |
+| 50 | Heal 40%, Prayer of Mending 32%, Renew 16% | Shield 31%, Penance 29%, Heal 20%, Renew 9% |
+| 60 | Heal 41%, Prayer of Mending 33%, Renew 15% | Shield 32%, Heal 27%, Penance 23%, Renew 8% |
 
 Logged Priests heal with Renew 28%, Prayer of Mending 21%, Greater Heal 14%, Penance 10%, Heal 10%,
 Flash Heal 8% and Prayer of Healing 6%. Ours lean on Heal, because the rotation waits for twice a
-heal's amount to be missing before it casts it, which suits a Priest short of mana. The stat
-weights (phase 3) and the ranks to bind (phase 5) come next.
+heal's amount to be missing before it casts it, which suits a Priest short of mana. The ranks to
+bind (phase 5) come next.
 
 ## What these sims can't tell us about dungeon healing
 
@@ -978,8 +1002,9 @@ The full pass, like the shaman's and warrior's:
    (`orchestration/auditor_leveling.md`).
 2. The talent search on both routes, with the healing talents required by their levels
    (`requiredTalents`), so the search can only move the points the healing doesn't need.
-3. Measured stat weights are done for the duo ("Stat weights") and alone ("Stat weights alone"). Dungeon and raid healing weights
-   need a heal fight that healing power can speed up (healbench's raids are saturated).
+3. Measured stat weights are done for the duo ("Stat weights"), alone ("Stat weights alone") and for
+   dungeon healing ("Dungeon healing"). Raid healing weights need a heal fight that healing power
+   can speed up (healbench's raids are saturated; dungeon design phase 6).
 4. A Holy priest quest route from `tools/leveling_route/route.py --race undead --class priest`.
    It reads the RestedXP guides from BayovCore's old RXPGuides folder, which has moved, so we take
    the Undead warrior's route for now.

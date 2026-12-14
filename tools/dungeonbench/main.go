@@ -8,6 +8,7 @@
 //	go run --tags=with_db ./tools/levelingplan -in tools/levelingplan/configs/undead_priest_leveling_disc.json -level-requests /tmp/disc
 //	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -disc /tmp/disc -levels 20,30,40,50,60
 //	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -validate
+//	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -disc /tmp/disc -levels 15,20,25,30,35,40,45,50,55,60 -scales 0.7,1 -weights 'ui/healing_priest/dungeon_weights_%s.json'
 //
 // A level's runs are the visits logged within -band levels of it, each played -repeats times (a
 // seed each) with -iterations iterations. A repeat's score sums every visit's, so the spread of
@@ -57,6 +58,8 @@ var (
 	knobsFlag  = flag.String("knobs", "", `the rotations' thresholds over the defaults, as JSON like {"OtherRenew":0.7}`)
 	knobs      = dungeonreplay.DefaultKnobs
 	writeAPLs  = flag.String("write-apls", "", "write holy_dungeon and disc_dungeon at 60 into this directory and stop")
+	weightsOut = flag.String("weights", "", "measure each route's stat weights at -levels and write them here, %s taking the route (holy, disc); with both routes, the two together go where _%s is left out")
+	combine    = flag.String("combine", "", "with -weights, only write the two routes' files given here (holy,disc) as one set")
 )
 
 func main() {
@@ -96,6 +99,15 @@ func main() {
 	}
 	if *validate {
 		runValidation(index, visits)
+		return
+	}
+	if *combine != "" {
+		parts := strings.Split(*combine, ",")
+		writeWeights(strings.Replace(*weightsOut, "_%s", "", 1), combineWeights(readWeights(parts[0]), readWeights(parts[1])))
+		return
+	}
+	if *weightsOut != "" {
+		runWeights(*weightsOut, index, visits, curve)
 		return
 	}
 

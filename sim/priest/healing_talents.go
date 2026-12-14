@@ -57,12 +57,16 @@ func (priest *Priest) applyHealingTalents() {
 		})
 	}
 
-	// Soul Warding's cost part: 15% off Power Word: Shield (its cooldown part is in
-	// registerPowerWordShieldSpell).
+	// Soul Warding's cost part: 15% off Power Word: Shield, 60% from Forever's 2026-12-15 tuning
+	// (core.ForeverDec15Tuning). Its cooldown part is in registerPowerWordShieldSpell.
 	if priest.Talents.SoulWarding {
+		percent := int32(15)
+		if core.ForeverChangeLive(core.ForeverDec15Tuning) {
+			percent = 60
+		}
 		priest.OnSpellRegistered(func(spell *core.Spell) {
 			if spell.Cost != nil && spellIn(spell, SpellCode_PriestPowerWordShield) {
-				priest.reduceCost(spell, 15)
+				priest.reduceCost(spell, percent)
 			}
 		})
 	}

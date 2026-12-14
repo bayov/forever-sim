@@ -479,8 +479,8 @@ func TestHealingPriestPrayerOfMending(t *testing.T) {
 	}
 }
 
-// Penance at a player heals with 3 bolts over 2 sec, each its base plus 19% of healing power, on a
-// 12 sec cooldown.
+// Penance at a player heals with 3 bolts over 2 sec, each its base (twice the client's since
+// Forever's 2026-12-15 tuning) plus 19% of healing power, on a 12 sec cooldown.
 func TestHealingPriestPenanceHeal(t *testing.T) {
 	rsr := priestRaid(t, priestTalents(map[string]int{"penance": 1}), 0)
 	rsr.SimOptions.Iterations = 10
@@ -489,7 +489,10 @@ func TestHealingPriestPenanceHeal(t *testing.T) {
 	penance := top(hp.Penance)
 	tankUnit := &sim.Raid.Parties[0].Players[0].GetCharacter().Unit
 	bolt := hp.GetSpell(core.ActionID{SpellID: priest.PenanceHealSpellId[4]})
-	want := bolt.ExpectedHealing(tankUnit, 425)
+	want := bolt.ExpectedHealing(tankUnit, hp.PenanceBoltBaseHealing(4))
+	if hp.PenanceBoltBaseHealing(4) != 850 {
+		t.Errorf("Penance's top rank heals %.1f a bolt before healing power, want 850 (twice 425)", hp.PenanceBoltBaseHealing(4))
+	}
 	_, m, tank, _ := fightPriest(t, rsr, castLine(penance.SpellID, "Tank", ""))
 	cast := actionMetrics(m, penance.SpellID, -1)
 	bolts := actionMetrics(m, priest.PenanceHealSpellId[4], tank)
@@ -600,7 +603,8 @@ func TestHealingPriestTalentValues(t *testing.T) {
 		}},
 		{"soul_warding", 1, func(hp *healing.HealingPriest) []check {
 			return []check{
-				{"Power Word: Shield's cost", cost(hp, pws), 0.85 * cost(base, pws)},
+				// 60% off since Forever's 2026-12-15 tuning (15% before, core.ForeverDec15Tuning).
+				{"Power Word: Shield's cost", cost(hp, pws), 0.40 * cost(base, pws)},
 				{"Power Word: Shield's cooldown", pws(hp).CD.Duration.Seconds(), 0},
 			}
 		}},

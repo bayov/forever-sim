@@ -1110,19 +1110,28 @@ func registerPowerInfusionCD(agent Agent, numPowerInfusions int32) {
 
 func PowerInfusionAura(character *Unit, actionTag int32) *Aura {
 	actionID := ActionID{SpellID: 10060, Tag: actionTag}
+	shields := false
 	aura := character.GetOrRegisterAura(Aura{
 		Label:    "PowerInfusion-" + actionID.String(),
 		Tag:      PowerInfusionAuraTag,
 		ActionID: actionID,
 		Duration: PowerInfusionDuration,
-		// 20% more spell damage and healing (client 10060: auras 79 and 136).
+		// 20% more spell damage and healing (client 10060: auras 79 and 136). From Forever's
+		// 2026-12-15 tuning it makes Power Word: Shield absorb 20% more too (ForeverDec15Tuning).
 		OnGain: func(aura *Aura, sim *Simulation) {
 			character.PseudoStats.SchoolDamageDealtMultiplier.MultiplyMagicSchools(1.2)
 			character.PseudoStats.HealingDealtMultiplier *= 1.2
+			shields = sim.Environment.IsForever() && ForeverChangeLive(ForeverDec15Tuning)
+			if shields {
+				character.PseudoStats.ShieldDealtMultiplier *= 1.2
+			}
 		},
 		OnExpire: func(aura *Aura, sim *Simulation) {
 			character.PseudoStats.SchoolDamageDealtMultiplier.MultiplyMagicSchools(1 / 1.2)
 			character.PseudoStats.HealingDealtMultiplier /= 1.2
+			if shields {
+				character.PseudoStats.ShieldDealtMultiplier /= 1.2
+			}
 		},
 	})
 	return aura
