@@ -202,7 +202,7 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsoftheVirtuous-1675"
  value: {
-  tps: 14.85517
+  tps: 14.83183
   dtps: 29.203
   hps: 138.48793
  }
@@ -250,17 +250,17 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  tps: 21.2196
-  dtps: 40.82
-  hps: 167.68843
+  tps: 19.94892
+  dtps: 40.78167
+  hps: 167.28529
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  tps: 21.2196
-  dtps: 40.82
-  hps: 167.68843
+  tps: 19.94892
+  dtps: 40.78167
+  hps: 167.28529
  }
 }
 dps_results: {
