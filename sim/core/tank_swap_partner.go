@@ -1,6 +1,7 @@
 package core
 
 import (
+	"slices"
 	"time"
 
 	"github.com/wowsims/classic/sim/core/proto"
@@ -26,9 +27,8 @@ import (
 //     (holding him or not, in a gap or not), so a taunt back costs the scored tank what it did with
 //     the copy.
 //
-// What it doesn't do is act on the boss: the copy's own debuffs (a warrior's Sunder Armor and
-// Thunder Clap, a druid's Faerie Fire) are gone, so the scored tank keeps them
-// up alone, as a tank with no help from the other one (docs/tank_sim.md, The virtual partner).
+//   - Debuffs (mirrorDebuffs): the scored tank's own debuffs on the boss, landed again on a schedule
+//     mirrored from its casts, as the copy kept its own up.
 //
 // It exists only in a tank score's replay (the scored tank's health is replayed, tankScore.replay)
 // with one raid tank and a boss with stretches (Target.tank_swap_stretch_seconds); a healing fight's
@@ -307,12 +307,80 @@ func (p *swapPartner) startDot(sim *Simulation, event int, spell *Spell, snapsho
 }
 
 // registerPartnerStretches is registerSwapStretches with the virtual partner as the second tank.
+// mirrorDebuffs keeps up the scored tank's debuffs on the boss for the partner, as the copy cast its
+// own (the user, 2026-12-14): each time one of the scored tank's spells lands one of its debuffs on
+// him (a boss aura of the spell's ID that isn't a DoT), the partner lands the same one, a stacking one
+// at once (another stack, so Sunder Armor stacks twice as fast at the pull) and any other half its
+// duration later (the two tanks' refreshes staggered, so the scored tank's own come half as often).
+// No threat is booked for them: the partner's threat is its rate's (accrue).
+func (p *swapPartner) mirrorDebuffs(boss *Unit) {
+	main := p.tank
+	var debuffs map[*Spell]*Aura
+	find := func() {
+		debuffs = map[*Spell]*Aura{}
+		for _, aura := range boss.GetAuras() {
+			if aura.ActionID.SpellID == 0 {
+				continue
+			}
+			for _, spell := range main.Spellbook {
+				if spell.ActionID.SpellID != aura.ActionID.SpellID {
+					continue
+				}
+				if slices.ContainsFunc(spell.dots, func(d *Dot) bool { return d != nil && d.Aura == aura }) {
+					continue
+				}
+				if len(aura.ExclusiveEffects) == 0 || aura.MaxStacks <= 1 && (aura.Duration <= 0 || aura.Duration == NeverExpires) {
+					continue
+				}
+				debuffs[spell] = aura
+			}
+		}
+	}
+	main.RegisterAura(Aura{
+		Label:    "Swap Partner Debuffs",
+		Duration: NeverExpires,
+		OnReset: func(aura *Aura, sim *Simulation) {
+			if debuffs == nil {
+				find()
+			}
+			aura.Activate(sim)
+		},
+		OnSpellHitDealt: func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+			d := debuffs[spell]
+			if d == nil || result.Target != boss || !result.Landed() || sim.CurrentTime < 0 {
+				return
+			}
+			delay := time.Duration(0)
+			if d.MaxStacks <= 1 {
+				delay = d.Duration / 2
+			}
+			sim.AddPendingAction(&PendingAction{
+				NextActionAt: sim.CurrentTime + delay,
+				OnAction: func(sim *Simulation) {
+					if d.IsActive() {
+						d.Refresh(sim)
+					} else {
+						d.Activate(sim)
+					}
+					if d.MaxStacks > 1 {
+						d.AddStack(sim)
+					}
+					if sim.Log != nil {
+						boss.Log(sim, "%s keeps up %s", SwapPartnerLabel, d.ActionID)
+					}
+				},
+			})
+		},
+	})
+}
+
 func (env *Environment) registerPartnerStretches(target *Target, st *swapThreat, p *swapPartner) {
 	unit := &target.Unit
 	if env.swapGap == nil {
 		env.swapGap = map[*Unit]bool{}
 	}
 	main := p.tank
+	p.mirrorDebuffs(unit)
 	st.partner = p
 	st.threat[p.key] = 0
 	stopped := false

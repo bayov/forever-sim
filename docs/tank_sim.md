@@ -765,15 +765,32 @@ tank's damage a held second 1,265 against 1,342. By class, over the three swap b
 | Shaman | +4 (z −1.1 to +1.1) | +0.4% (z −0.8 to +3.3) | +0.1% (z −1.5 to +1.0) | z −0.5 to +1.4 |
 | Warrior | −69 (z −2.9 to −1.0) | −3.7% (z −4.7 to −0.9) | −1.5% (z −1.9 to +0.3) | z −1.5 to +1.7 |
 
-Healing needed and deaths hold within noise. SafeDPS moves by class, and that is **what the partner loses: it
-doesn't act on the boss**. The copy kept its own debuffs on him from the pull (a warrior copy had Sunder Armor at 5
-stacks by 6 s, the scored warrior alone at 15 s), so the scored warrior and bear did more damage and threat early,
-where SafeDPS's 5th percentile sits. The paladin's and shaman's small gain isn't traced (perhaps a copy's
-Judgement or Earth Shock taking the place of the scored tank's own). With the partner the scored tank keeps its
-debuffs up alone, as a tank with no help would. The Balanced four-boss means keep their order: paladin 2,444 to 2,482, druid 2,342 to 2,304, warrior 2,134 to 2,074, shaman 1,381 to 1,398. The
-other approximations: its threat rate is the scored tank's so far in the fight, so its early stretches lean on the
-scored tank's opening; its health takes the scored tank's holding mitigation, where the copy took about 5% less a
-swing on Gharalis.
+Healing needed and deaths hold within noise. SafeDPS moved by class: the copy kept its own debuffs on the boss from
+the pull (a warrior copy had Sunder Armor at 5 stacks by 6 s, the scored warrior alone at 15 s), so the scored warrior
+did more damage and threat early, where SafeDPS's 5th percentile sits.
+
+**So the partner keeps up the scored tank's debuffs** (2026-12-14, `swapPartner.mirrorDebuffs`): each time one of the
+scored tank's spells lands one of its debuffs on the boss (a boss aura of the spell's ID with an exclusive effect,
+not a DoT: a warrior's Sunder Armor, Thunder Clap and Demoralizing Shout, a bear's Demoralizing Roar), the partner
+lands the same one: a stacking one at once (Sunder stacks twice as fast at the pull, as with the copy), any other half
+its duration later (the two tanks' refreshes staggered). It books no threat for them. The paladin and shaman presets
+put no such debuff of their own on him (their judgements and shocks aren't one). Against the copy again (the same run
+as above, the 1,000 fights, the objective of 2026-12-14):
+
+| Class | Score | SafeDPS p5 | Healing needed | Badge deaths |
+|---|---|---|---|---|
+| Druid | −11 (z −3.1 to +0.5) | −2.2% (z −2.9 to +0.1) | +0.4% (z −1.9 to +3.3) | z −2.0 to +3.0 |
+| Paladin | +5 (z −1.0 to +2.9) | +0.7% (z −1.6 to +3.3) | −0.7% (z −3.7 to +1.3) | z −3.6 to 0 |
+| Shaman | −4 (z −2.1 to +1.0) | +0.4% (z −0.8 to +3.3) | +0.6% (z −1.3 to +2.3) | z −0.5 to +1.4 |
+| Warrior | −11 (z −2.5 to +0.7) | −1.2% (z −2.2 to +0.3) | −0.7% (z −1.8 to +1.3) | z −1.2 to +2.2 |
+
+The warrior's SafeDPS gap went from −3.7% to −1.2%, and its own TPS is the copy world's again (Gharalis 1,647 against
+1,641). What's left is **the partner's threat rate**: SafeDPS's mean is higher with the partner (warrior Balanced on
+Gharalis 1,833 to 1,981, bear 2,404 to 2,478) while its 5th percentile is lower, a wider spread. The partner accrues
+the scored tank's own rate so far in the fight in the same state, which in the first stretches is the scored
+tank's opening (its cooldowns and its ramp), where the copy's was its own steady holding. The bear's −2.2% is that,
+not debuffs: its presets cast none in these fights. Its health takes the scored tank's holding mitigation, where the
+copy took about 5% less a swing on Gharalis.
 
 ### Noise
 
