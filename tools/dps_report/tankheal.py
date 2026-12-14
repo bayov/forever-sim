@@ -1460,7 +1460,7 @@ def split_parts(cls, race, v, key):
     return out
 
 
-def race_rows(mode, H, bid, s, cls, req, cr, main, rs):
+def race_rows(mode, H, bid, s, cls, req, cr, main, rs, per_boss=None):
     """The preset's race rows and their racial parts. Every race comes from the race sims (one set of fights), moved by
     the preset race's gap to its main-run numbers, so the preset race's row is the main run's and the gaps between
     races are the paired ones. Each row's pse holds the paired error of its gap to every other race."""
@@ -1491,7 +1491,10 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs):
             row['role'] = heal_role(s)
             # the preset race's error is its main run's; another race's adds the paired error of its gap to the preset race
             row['carrySe'] = main.get('carrySe') if rc == own else (math.hypot(main.get('carrySe') or 0, po) if po is not None else main.get('carrySe'))
-        row['pse'] = {rname(o): round(e, 5) for o, e in ((r or {}).get('pse') or {}).items() if e is not None}
+            row.update(race_norm(rc == own, r, ref, main, per_boss, po))
+        # a healer's paired errors are on the normalized score, as its rank (race_norm's factor)
+        f = heal_norm_factor(main) if mode == 'heal' else 1.0
+        row['pse'] = {rname(o): round(e * f, 5) for o, e in ((r or {}).get('pse') or {}).items() if e is not None}
         row['iters'] = (r or {}).get('iters')
         races.append(row)
         if not r or 'off' not in v:
@@ -1507,6 +1510,33 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs):
             parts.append({'build': bid, 'race': nm, 'part': p, 'label': title, 'v': round(d, 4), 'se': round(e, 4), 'active': live,
                           'note': '' if live else 'no effect on this preset', 'text': text, 'icon': icon})
     return races, parts
+
+
+def heal_norm_factor(main):
+    """The normalized score's change for a change of the plain mean carry, near the preset's: its normalized over its
+    plain mean (each boss's carry is over a median near the mean's scale)."""
+    return main['carryNorm'] / main['carry'] if main.get('carryNorm') is not None and main.get('carry') else 1.0
+
+
+def race_norm(own, r, ref, main, per_boss, po):
+    """A healing race row's normalized score (the coordinator's call, 2026-12-14: races rank as the presets do): each
+    boss's carry, the main run's moved by the race's gap to the preset race in the race sims (bench_races' carryBosses),
+    over the role's median carry there, averaged. Its error adds the paired error of its gap, scaled to the normalized
+    score. Race data from before carryBosses moves the main run's normalized score by the mean carry's gap."""
+    if own or not r:
+        return {'carryNorm': main.get('carryNorm'), 'carryNormSe': main.get('carryNormSe')}
+    cb, rb = r.get('carryBosses') or {}, (ref or {}).get('carryBosses') or {}
+    pb = per_boss or {}
+    if cb and rb and pb and all(b in cb and b in rb and pb.get(b, {}).get('median') and pb[b].get('carry') is not None for b in BOSSES):
+        norm = sum((pb[b]['carry'] + cb[b] - rb[b]) / pb[b]['median'] for b in BOSSES) / len(BOSSES)
+    elif main.get('carryNorm') is not None and r.get('carry') is not None and (ref or {}).get('carry') is not None:
+        norm = main['carryNorm'] + (r['carry'] - ref['carry']) * heal_norm_factor(main)
+    else:
+        return {'carryNorm': None, 'carryNormSe': None}
+    se = main.get('carryNormSe')
+    if po is not None and se is not None:
+        se = math.hypot(se, po * heal_norm_factor(main))
+    return {'carryNorm': round(norm, 4), 'carryNormSe': round(se, 5) if se is not None else None}
 
 
 def build():
@@ -1636,7 +1666,7 @@ def build():
                     if b in rows:
                         bosses.append({'build': bid, 'boss': b, 'role': role, **rows[b]})
             # races: every race from the race sims, put on the main run's numbers (race_rows)
-            rr_, rp_ = race_rows(mode, H, bid, s, cls, req, cr, agg, RS.get(s, {}))
+            rr_, rp_ = race_rows(mode, H, bid, s, cls, req, cr, agg, RS.get(s, {}), rows if mode == 'heal' else None)
             races += rr_
             rparts += rp_
             g, st = gear_setup(H, bid, req)

@@ -528,7 +528,10 @@ players as the logs' raids did at the logs' damage:
   22 kills, 0.182 a fight: `healscore.PooledTankDeaths`), times the bench's tanks over the logs'. A boss has too
   few tank deaths for a line of its own: 0 in 6 kills on Dusksong and Anara would make any death a failure.
 - **Raid role**: the others' deaths a fight against the boss's `deathsOthersPerKill` (Gharalis 1.5, Kathris 2.0,
-  Dusksong 6.67, Anara 4.67), times the bench's non-tanks over the logs' (18 / 18).
+  Dusksong 4.83, Anara 4.67), times the bench's non-tanks over the logs' (18 / 18). Dusksong's 6.67 leaves out the
+  11 kills of Ruination in 6 kills, which the raid side leaves out as unhealable (`healscore.UnhealableKillers`,
+  counted from the raid pull's `killers`; the coordinator's call, 2026-12-14), so the line counts deaths of the
+  damage the bench deals.
 - **Both**: everyone's deaths against the sum.
 - `-line fights` (`healscore.LineFights`, the constants `TankLine` and `OtherLine`) restores the old lines.
 
@@ -586,9 +589,12 @@ party (a jump stays in the previous target's party), which would tie Chain Heal'
 parties, and those now follow Mana Tide, not where players stand. So Chain Heal still jumps to the most hurt player in
 the raid (in its own party when cast at its own party), and the page's Method card says so.
 
-**What the new score leaves for the user** (see Open decisions): the pooled tank line, Dusksong's line with the
-deaths of the left-out Ruination in it (11 of its 40 deaths), the stand-in order, and whether the race rows should
-move to the normalized mean too.
+**The user's calls on it** (the coordinator's, 2026-12-14): the raid line stays the logs' deaths, the page leading
+with the normalized score and the carry noted as running over 1.00 for raid healers; the tank line stays pooled;
+Dusksong's raid line leaves Ruination's kills out (4.83); the stand-in order stays; the race rows rank on the
+normalized score as the presets do (`tankheal.race_norm`: each boss's carry, the main run's moved by the race's gap
+in the race sims, `bench_races`' `carryBosses`, over the role's median there); Dusksong's tank-side share goes to the
+encounter worker, who owns the swap stretches.
 
 **10. Does a log-like team die as the logs' raids did?** At x1 and the logs' healer count (200 fights, Holy paladin
 and Holy priest presets):
@@ -948,16 +954,8 @@ chooses how many healers.
 1. **The scare line**: 20% health, or another; reported only (proposed).
 2. **Absorbs** (Power Word: Shield): effective as long as they absorb, and the unused part as overheal
    (proposed).
-3. **The healer score's lines** (2026-12-13, [The score](#the-score-2026-12-13)): the tank line pooled over the four
-   bosses (0.18 tank deaths a fight) rather than each boss's own (0, 0, 0.25, 0.5); Dusksong's raid line (6.67 a
-   kill) counts the deaths of Ruination, which the file leaves out (11 of its 40 deaths: 4.83 without them); the
-   stand-ins' order (Holy priest, shaman, paladin, druid); and whether the race rows rank by the normalized mean too
-   (they show the plain mean carry).
-4. **The raid line against the logs' deaths** (2026-12-14, The score, 10): at x1 the bench's non-tanks die 5 to 200
-   times less often than the logs', whose raid deaths are mostly ones healing can't prevent, so raid carries run 1.5
-   to 1.9 (the tank side's 0.02 to 0.08 tank deaths a fight at x1 are under the pooled 0.18 too). Keep the logs'
-   deaths as the line (the ranking doesn't move), lower it to the deaths a healer could have prevented (which the logs
-   don't tell apart), or calibrate the line to the bench's own deaths at x1 for a middle team (1.00 would be "as good
-   as the middle preset", the normalized mean's meaning already).
+3. **Done 2026-12-14**: the healer score's lines and the race rows (The score, the user's calls on it).
+4. **Done 2026-12-14**: the raid line stays the logs' deaths (The score, 10).
 5. **Dusksong's tank side** (2026-12-14, The score, 1): the shared stretch model lands it over about 95% of her kill
-   against the logs' 77% (240 of 310 s), since it draws no time before her first stretch or after her last.
+   against the logs' 77% (240 of 310 s), since it draws no time before her first stretch or after her last. With the
+   encounter worker.

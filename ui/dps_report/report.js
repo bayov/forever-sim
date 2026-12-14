@@ -3616,7 +3616,7 @@ export function startReport(dash, events) {
         const lost = tank ? 'tanks' : 'players';
         if (!e) return `Each boss's score is how much of the boss's damage ${who} can take while losing no more ${lost} a fight than real raids did; 1.20× is 20% more damage than real raids took. The average puts each boss's score over the middle healer's there, so 1.00× is the middle healer and a boss where every score is high weighs no more than the others.`;
         const line = tank ? e.tankLine : e.raidLine;
-        const logs = tank ? `real raids lost ${f2(e.deathsTanksPerKill ?? 0)} tanks a kill here (${f2(line ?? 0)} a fight over all four bosses, too few for each boss's own)` : `real raids lost ${f2(e.deathsOthersPerKill ?? 0)} players other than the tanks a kill here`;
+        const logs = tank ? `real raids lost ${f2(e.deathsTanksPerKill ?? 0)} tanks a kill here (${f2(line ?? 0)} a fight over all four bosses, too few for each boss's own)` : `real raids lost ${f2(e.deathsOthersPerKill ?? 0)} players other than the tanks a kill here${(e.deathsOthersPerKill ?? 0) - (line ?? 0) > 0.01 ? `, ${f2(e.deathsOthersPerKill - line)} of them to damage no healer can survive, left out` : ''}`;
         const most = tank ? '' : ' Most of real raids\' deaths are ones no healer could have saved, which the sim leaves out, so raid scores run well over 1.00.';
         return `1.00× on ${e.name}: ${who} loses ${f2(line ?? 0)} ${lost} a fight at the boss's real damage, as many as real raids did (${logs}). 1.20× holds that line at 20% more damage.${most}`;
       },
@@ -3648,6 +3648,8 @@ export function startReport(dash, events) {
   const roleBuilds = () => rowsOf(curDs().builds) || [];
   const roleBossRow = (bid, boss) => (rowsOf(curDs().bosses) || []).find((r) => r.build === bid && r.boss === boss);
   const roleEncs = () => [...(rowsOf(curDs().encounters) || [])].sort((a, b) => a.order - b.order);
+  // A race row's score: a healer's normalized as its preset's (carryNorm; data from before it, the plain carry)
+  const raceScore = (r, pick) => (st.mode === 'heal' && r.carryNorm != null ? [r.carryNorm, r.carryNormSe] : [mval(r, 'score', pick), mse(r, 'score', pick)]);
   // A preset's own score: its weight's, or its role's (a healer's: its average over the bosses, each over the middle healer's).
   const ownScore = (b) => (st.mode === 'heal' ? [b.carryNorm, b.carryNormSe] : [mval(b, 'score', curRole().ownPick(b)), mse(b, 'score', curRole().ownPick(b))]);
   // A tank's gap to the best preset of its setup (0 for the best), on a boss row or over the four (the build row).
@@ -3924,7 +3926,7 @@ export function startReport(dash, events) {
     $('#rs-races-link').onclick = (e) => { e.stopPropagation(); mst().build = b.id; persist(); hideTip(); showTab('races'); $('.sim-ui').scrollTo({ top: 0 }); };
     const bd = d3.group((D.raceParts ? rowsOf(D.raceParts) : []).filter((q) => q.build === b.id), (q) => q.race);
     const rows = rowsOf(D.raceRows).filter((r) => r.build === b.id && (sc.fac === 'All' || r.faction === sc.fac))
-      .map((r) => ({ ...r, v: mval(r, 'score', pick), se: mse(r, 'score', pick) })).filter((r) => r.v != null).sort((p, q) => q.v - p.v);
+      .map((r) => ({ ...r, v: raceScore(r, pick)[0], se: raceScore(r, pick)[1] })).filter((r) => r.v != null).sort((p, q) => q.v - p.v);
     if (!rows.length) {
       host.replaceChildren(el('p', { class: 'fv-note', text: sc.fac === 'All' ? 'No race data for this preset.' : 'No race of this faction plays this preset.' }));
       axis.hidden = true; $('#rr-legend').replaceChildren();
@@ -4056,7 +4058,7 @@ export function startReport(dash, events) {
     $('#r-race-title').textContent = `${b.label} · ${roleName(b)} by race`;
     $('#r-race-note').textContent = st.mode === 'tank' ? `The score at ${roleName(b)}, averaged over four bosses, for each race the class can play. The race the setup uses is marked.` : `The score as ${roleName(b).toLowerCase()}, averaged over four bosses, for each race the class can play. The race the setup uses is marked.`;
     const rows = rowsOf(D.raceRows).filter((r) => r.build === b.id).map((r) => ({
-      id: r.race, label: r.race, v: mval(r, 'score', pick), se: mse(r, 'score', pick), color: ccol(b.class), mine: !!r.isPreset,
+      id: r.race, label: r.race, v: raceScore(r, pick)[0], se: raceScore(r, pick)[1], color: ccol(b.class), mine: !!r.isPreset,
       icon: tt(raceIco(r.raceIcon), `r:${r.race}:${b.class}`, false, b.id), name: [el('b', { text: r.race }), r.isPreset ? el('span', { class: 'fv-badge', text: 'preset' }) : null].filter(Boolean),
       sub: st.mode === 'tank' ? [facIco(r.faction), el('em', { text: `Safe DPS ${fmtV(r.safeDps)} · needs ${fmtV(r.healingNeeded)} healing per second` })] : [facIco(r.faction), el('em', { text: `HPS ${fmtV(r.hps)}` })],
     }));

@@ -31,6 +31,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -229,6 +230,7 @@ func hasTankSwaps(path string) bool {
 
 // logsFile is the part of an encounter file ReadLogs reads.
 type logsFile struct {
+	Name    string `json:"name"`
 	Healing struct {
 		Healers int `json:"healers"`
 	} `json:"healing"`
@@ -265,8 +267,52 @@ func ReadLogs(path string) *Logs {
 		return nil
 	}
 	rh := f.RaidHealing
+	others := rh.DeathsOthersPerKill
+	if names := UnhealableKillers[strings.TrimSuffix(filepath.Base(path), ".json")]; len(names) > 0 {
+		others = max(0, others-killedBy(path, f.Name, kills, names))
+	}
 	return &Logs{RaidSize: rh.RaidSize, Tanks: rh.Tanks, TankHealers: f.Healing.Healers, RaidHealers: rh.Healers,
-		OthersPerKill: rh.DeathsOthersPerKill, TanksPerKill: PooledTankDeaths(path), Kills: kills}
+		OthersPerKill: others, TanksPerKill: PooledTankDeaths(path), Kills: kills}
+}
+
+// UnhealableKillers are, by encounter file, the abilities its raid side leaves out as damage no
+// healer can keep anyone through (from_logs.py's raid_skip), whose kills leave the raid line too, so
+// the line counts only deaths of the damage the bench deals (the coordinator's call, 2026-12-14):
+// Dusksong's Ruination, 9,471 to 11,027 Shadow, killed 11 non-tanks in 6 kills (6.67 a kill, 4.83
+// without them).
+var UnhealableKillers = map[string][]string{"dusksong": {"Ruination"}}
+
+// RaidLogsFile is the Warcraft Logs raid pull beside the encounter files (raid_from_logs.py's input),
+// whose killers count each boss's deaths by the ability that dealt the killing blow.
+const RaidLogsFile = "logs/forever_hyjal_raid.json"
+
+// killedBy is the deaths a kill the raid pull beside path counts to these killers on the boss of
+// this name, 0 when it has none or its kills aren't the file's.
+func killedBy(path, name string, kills int, killers []string) float64 {
+	data, err := os.ReadFile(filepath.Join(filepath.Dir(path), RaidLogsFile))
+	if err != nil {
+		return 0
+	}
+	var pull map[string]json.RawMessage // a boss by encounter id, and _site
+	if json.Unmarshal(data, &pull) != nil {
+		return 0
+	}
+	for _, raw := range pull {
+		var b struct {
+			Name    string         `json:"name"`
+			Fights  int            `json:"fights"`
+			Killers map[string]int `json:"killers"`
+		}
+		if json.Unmarshal(raw, &b) != nil || b.Name != name || b.Fights != kills || kills == 0 {
+			continue
+		}
+		n := 0
+		for _, k := range killers {
+			n += b.Killers[k]
+		}
+		return float64(n) / float64(kills)
+	}
+	return 0
 }
 
 // PooledTankDeaths is the tanks' deaths a kill over every boss file in path's folder that has logs,

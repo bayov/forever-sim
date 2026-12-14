@@ -336,7 +336,7 @@ class HealSide:
             cs.append(crossing(ks, [f.mean() for f in fl], self.line, self.caps.get(b)))
         one = list(self.one.values())
         hps, ehps = float(np.mean([a[:, 1].mean() for a in one])), float(np.mean([a[:, 2].mean() for a in one]))
-        return {'carry': float(np.mean(cs)), 'capped': {b: c for b, c in sorted(self.caps.items())} or None, 'hps': hps, 'ehps': ehps, 'overheal': 100 * (1 - ehps / hps) if hps else None,
+        return {'carry': float(np.mean(cs)), 'carryBosses': {b: round(c, 5) for b, c in zip(self.b, cs)}, 'capped': {b: c for b, c in sorted(self.caps.items())} or None, 'hps': hps, 'ehps': ehps, 'overheal': 100 * (1 - ehps / hps) if hps else None,
                 'manaLeft': float(np.mean([a[:, 3].mean() for a in one]))}
 
     def boot(self, n):

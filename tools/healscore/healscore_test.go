@@ -60,3 +60,18 @@ func TestCarrySearchCaps(t *testing.T) {
 		t.Errorf("Interpolate across the line: %+v, want K 1.5", c)
 	}
 }
+
+// Dusksong's raid line leaves out Ruination's kills, damage the raid side leaves out as unhealable:
+// 6.67 deaths a kill in the logs, 11 of them in 6 kills to Ruination.
+func TestUnhealableKillsLeaveTheLine(t *testing.T) {
+	l := ReadLogs("../encounters/dusksong.json")
+	if l == nil {
+		t.Fatal("no logs for Dusksong")
+	}
+	if want := 6.67 - 11.0/6; math.Abs(l.OthersPerKill-want) > 0.01 {
+		t.Errorf("Dusksong's others' deaths a kill %.3f, want %.3f", l.OthersPerKill, want)
+	}
+	if g := ReadLogs("../encounters/gharalis.json"); g == nil || g.OthersPerKill != 1.5 {
+		t.Errorf("Gharalis's line moved: %+v", g)
+	}
+}

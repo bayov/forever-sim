@@ -406,6 +406,26 @@ class ShortVectors(unittest.TestCase):
             adaptive.D = old
 
 
+class RaceNorm(unittest.TestCase):
+    """tankheal.race_norm: a healing race ranks on the normalized score, each boss's carry moved by its race gap."""
+
+    def test_moves_each_boss(self):
+        old = tankheal.BOSSES
+        tankheal.BOSSES = ['a', 'b']
+        try:
+            main = {'carry': 1.5, 'carryNorm': 1.0, 'carryNormSe': 0.004}
+            pb = {'a': {'carry': 1.2, 'median': 1.2}, 'b': {'carry': 1.8, 'median': 1.8}}
+            ref = {'carry': 1.5, 'carryBosses': {'a': 1.19, 'b': 1.79}}
+            r = {'carry': 1.53, 'carryBosses': {'a': 1.22, 'b': 1.84}}
+            got = tankheal.race_norm(False, r, ref, main, pb, 0.006)
+            self.assertAlmostEqual(got['carryNorm'], (1.23 / 1.2 + 1.85 / 1.8) / 2, places=4)
+            self.assertAlmostEqual(got['carryNormSe'], math.hypot(0.004, 0.006 / 1.5), places=5)
+            self.assertEqual(tankheal.race_norm(True, r, ref, main, pb, None), {'carryNorm': 1.0, 'carryNormSe': 0.004})
+            self.assertAlmostEqual(tankheal.race_norm(False, {'carry': 1.53}, {'carry': 1.5}, main, None, None)['carryNorm'], 1.02, places=4)
+        finally:
+            tankheal.BOSSES = old
+
+
 class HealLatticeEnds(unittest.TestCase):
     """bench_races.heal_side: a walk that reaches the lattice's end without crossing the line is flagged, and its
     carry is that end, never extrapolated past it."""

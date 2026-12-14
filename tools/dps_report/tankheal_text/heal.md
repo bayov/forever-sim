@@ -101,7 +101,8 @@ Mind on a third of the raid.
 ## dusksong
 The longest fight, so mana matters most: the main tank holds her for about 4 minutes of a 5 minute kill, with
 Rupture's bleed. On the raid, big random hits: Ricochet, Storm Leap and Shoot. Ruination (about 10,000 on one player,
-which no healer keeps anyone through) is left out.
+which no healer keeps anyone through) is left out, and so are the 11 players it killed in 6 kills from the deaths a
+raid healer is measured against.
 
 ## anara
 Arcane and Shadow hits on the tank. On the raid, Lunar Cascade hits nearly everyone every few seconds, and Lunar
@@ -146,9 +147,10 @@ team of five, a Restoration Druid, all in the healers' group so the shaman's Man
   4 in the 22 kills of the four bosses (too few for each boss's own).
 - **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
   length of a real kill. A score of 1.00 means as many players die a fight as in the real raids on that boss: from 1.5
-  a kill on Gharalis to 6.7 on Sylvestris Dusksong. Most of those deaths are ones no healer could have saved (fire,
-  one-shots, damage nobody can heal), which the sim leaves out, so raid healers' scores run well over 1.00: compare
-  them with each other, not with 1.00.
+  a kill on Gharalis to 4.8 on Sylvestris Dusksong (her Ruination's deaths left out). Most of those deaths are ones
+  no healer could have saved (fire, one-shots, damage nobody can heal), which the sim leaves out, so raid healers'
+  scores run well over 1.00: the score leads with each healer over the middle one, and the damage carried is there
+  for reference.
 
 ## The bosses
 Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
