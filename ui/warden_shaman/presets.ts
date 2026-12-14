@@ -106,18 +106,20 @@ export const DefaultAPL = APLLevel60Balanced;
 
 export const TalentsLevel60 = PresetUtils.makePresetTalents('Level 60', SavedTalents.create({ talentsString: '35050013-0502333135510102' }));
 
-// The optimized tank builds (docs/tank_shaman.md, Presets), one a weight (round 3): Balanced takes Elemental Warding 3
-// and Toughness 4; Max survival Guardian Totems 2 for Improved Lightning Shield 2. Max threat was re-searched after the
-// Nov 10 shaman notes (2026-11-12): Elemental Devastation +2, Elemental Warding +2 and Shamanistic Focus for 3 points
-// of Toughness and 2 of Improved Reincarnation.
-export const TalentsLevel60Tank = PresetUtils.makePresetTalents('Level 60 Tank', SavedTalents.create({ talentsString: '05050003-050032203451012201-050002' }));
+// The optimized tank builds (docs/tank_shaman.md, Presets), one a weight. Balanced and Max threat were re-searched on the
+// final tank objective (2026-12-14: the measured threat curve, healing on the logs' reactive shape, the virtual swap
+// partner), each above 30 standard errors over the old string; Max survival's search gained nothing significant.
+// Balanced: Maelstrom Weapon 5, Ancestral Knowledge 2 and Shamanistic Focus for Elemental Warding 3, Improved Lightning
+// Shield 2 (it casts no Lightning Shield now), 2 of Toughness and a point of Reverberation. Max threat: Toughness 5,
+// Shamanistic Focus and Elemental Focus for a point of Elemental Weapons and Anticipation and 2 of Reverberation.
+export const TalentsLevel60Tank = PresetUtils.makePresetTalents('Level 60 Tank', SavedTalents.create({ talentsString: '0504-052030213251012251-050002' }));
 export const TalentsLevel60TankMaxSurvival = PresetUtils.makePresetTalents(
 	'Level 60 Tank Max survival',
 	SavedTalents.create({ talentsString: '05050003-050230113541012201-050002' }),
 );
 export const TalentsLevel60TankMaxThreat = PresetUtils.makePresetTalents(
 	'Level 60 Tank Max threat',
-	SavedTalents.create({ talentsString: '05350002-050032313251012201-05' }),
+	SavedTalents.create({ talentsString: '0533001-051031212551012201-050002' }),
 );
 
 export const TalentPresets = {
@@ -276,7 +278,7 @@ export const EncounterLevel60TankMaxSurvival = benchEncounter('Generic boss, tan
 // The three Level 60 tank presets (threat against survival as weights, Balanced the default; docs/tank_sim.md).
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
 	tooltip:
-		"Scored with survival weighed at 1/3 (docs/tank_sim.md). Troll, Mana Spring Totem, Searing Totem and Fire Nova all fight, the attack power trinket on cooldown. Round 5 consumables: Natural Precision, Ground Scorpok Assay, Greater Stoneshield Potion on cooldown.",
+		"Scored with survival weighed at 1/3 (docs/tank_sim.md). Troll, Mana Spring Totem, Searing Totem and Fire Nova in the last 80 sec, the attack power trinket on cooldown. Round 5 consumables: Natural Precision, Ground Scorpok Assay, Greater Stoneshield Potion on cooldown.",
 	gear: GearLevel60Synthetic,
 	talents: TalentsLevel60TankMaxThreat,
 	rotation: APLLevel60MaxThreat,
@@ -286,7 +288,7 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
 	tooltip:
-		"Scored with survival weighed at 1 (docs/tank_sim.md). Troll, Healing Stream Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown.",
+		"Scored with survival weighed at 1 (docs/tank_sim.md). Troll, Mana Spring Totem and no Lightning Shield, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown.",
 	gear: GearLevel60SyntheticArmorTrinketBalanced,
 	talents: TalentsLevel60Tank,
 	rotation: APLLevel60Balanced,

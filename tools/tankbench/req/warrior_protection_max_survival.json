@@ -7,7 +7,7 @@
             "inFrontOfTarget": true,
             "race": "RaceUndead",
             "class": "ClassWarrior",
-            "talentsString": "05-05050005-250530020310001351",
+            "talentsString": "05-05050032-250530020310001351",
             "equipment": {
               "items": [
                 {
@@ -193,7 +193,7 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "itemId": 18466
+                        "itemId": 272437
                       }
                     },
                     "condition": {
@@ -235,7 +235,7 @@
                                     }
                                   },
                                   "spellId": {
-                                    "itemId": 18466
+                                    "itemId": 272437
                                   }
                                 }
                               },
@@ -342,7 +342,7 @@
                         "op": "OpLe",
                         "rhs": {
                           "const": {
-                            "val": "13s"
+                            "val": "59s"
                           }
                         }
                       }

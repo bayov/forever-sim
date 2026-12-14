@@ -214,6 +214,134 @@
                       "and": {
                         "vals": [
                           {
+                            "or": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "auraNumStacks": {
+                                        "auraId": {
+                                          "spellId": 1235827
+                                        },
+                                        "sourceUnit": {
+                                          "type": "CurrentTarget"
+                                        }
+                                      }
+                                    },
+                                    "op": "OpLt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "5"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "dotRemainingTime": {
+                                        "spellId": {
+                                          "spellId": 1235827
+                                        }
+                                      }
+                                    },
+                                    "op": "OpLt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "5s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "math": {
+                                        "lhs": {
+                                          "autoSwingTime": {
+                                            "autoType": "MainHand"
+                                          }
+                                        },
+                                        "op": "OpSub",
+                                        "rhs": {
+                                          "autoTimeToNext": {
+                                            "autoType": "MainHand"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.1s"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "autoTimeToNext": {
+                                        "autoType": "MainHand"
+                                      }
+                                    },
+                                    "op": "OpGe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.1s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Lacerate to 5 stacks, and again before they drop (under 5 sec left)."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 22812
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "currentTime": {}
+                        },
+                        "op": "OpGt",
+                        "rhs": {
+                          "const": {
+                            "val": "20s"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Barkskin on cooldown from 20 sec in: 20% less Physical damage for 15 sec of each minute (on a timer: a scoring run reads no health)."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1235827
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
                             "cmp": {
                               "lhs": {
                                 "math": {
@@ -274,13 +402,13 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "20"
+                            "val": "65"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Maul queued at 20 Rage or more."
+                  "notes": "Maul queued at 65 Rage or more."
                 }
               ]
             }

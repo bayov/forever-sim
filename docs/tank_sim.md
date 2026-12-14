@@ -801,6 +801,48 @@ tank's opening (its cooldowns and its ramp), where the copy's was its own steady
 not debuffs: its presets cast none in these fights. Its health takes the scored tank's holding mitigation, where the
 copy took about 5% less a swing on Gharalis.
 
+### The re-tune of 2026-12-14
+
+Every preset was re-searched on the final objective: the threat curve, healing needed on the reactive shape, the
+DPS slot at 1,030 and the virtual swap partner with its mirrored debuffs, on the four Hyjal bosses. For each preset,
+rotopt ran its knob search (1,000 fights a candidate, 3,000 to confirm) from the shipped knobs, or from the shelved
+search of the diminishing-returns objective where there was one. A talent search followed (500 and 2,000). Each
+result was then paired against the shipped request by `abtest` at 10,000 fights on two seeds. A preset changed only
+when both seeds put it above 2 standard errors (the scoring mean of the four bosses):
+
+| Preset | Change | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Shaman Balanced | Maelstrom Weapon 5, Ancestral Knowledge 2, Shamanistic Focus for Elemental Warding 3, Improved Lightning Shield 2, 2 Toughness, 1 Reverberation; no Lightning Shield, Mana Spring Totem | +150.2 (4.2) | +143.1 (4.4) |
+| Shaman Max threat | Toughness 5, Shamanistic Focus, Elemental Focus for 1 Elemental Weapons, 1 Anticipation, 2 Reverberation | +81.7 (6.0) | +80.1 (4.9) |
+| Warrior Balanced | Improved Sunder Armor 2 for a point of Enrage; Shield Block from 40 Rage; Shield Wall in the last 58 s | +66.5 (3.8) | +62.4 (3.5) |
+| Warrior Max threat | Thunder Clap kept up; Heroic Strike above 70 Rage; Shield Block from 40 Rage | +75.8 (2.7) | +74.4 (2.7) |
+| Warrior Max survival | Blood Craze 3 for 3 points of Enrage; Shield Wall in the last 59 s | +92.5 (7.7) | +89.5 (7.7) |
+| Paladin Balanced | Seal of Fury put back under 2 s left; Templar's Bulwark from 9 s | +8.7 (3.3) | +10.3 (3.1) |
+| Paladin Max threat | Seal of Fury, not Righteousness (it wins Kathris, Anara and Dusksong, loses Gharalis); Shield Specialization 2 for Anticipation 2 | +16.3 (1.8) | +19.6 (1.9) |
+| Bear Balanced | Demoralizing Roar kept up; no Frenzied Regeneration | +51.8 (5.1) | +46.3 (5.0) |
+| Bear Max threat | Barkskin on cooldown from 20 s; Lacerate kept up from 5 s; Maul from 65 Rage | +34.3 (3.6) | +31.0 (3.6) |
+
+Unchanged: Shaman Max survival (its knobs −6.9 (7.6) and −9.7 (7.4), with talents +3.5 (12.1) and +13.6 (10.1)),
+Paladin Max survival (knobs about 0, talents −36), Bear Max survival (the same rotation).
+
+The searches also showed template drift, and both cases were dead lines. The shaman Max survival's request cast
+272437, a trinket it doesn't wear (it wears 280071). The warrior Max survival's cast 18466, which has no use. Each line
+is now removed, and the paired score is unchanged (0.0 on both seeds). Holding Flamebreak Talisman for the last 25 s
+in place of the autocast scored −6.6 (7.6) and −10.0 (7.4), so it isn't used. Rotopt now writes the worn trinket
+itself (`withRealTrinket`). The UI's APLs keep the synthetic sets' trinket IDs.
+
+On the shelved diminishing-returns search (`abtest` at 1,000 fights), only the warrior's gains held: Balanced
++59 (12), Max threat +40 (9), Max survival +91 (26). The bear's and the paladin's were within their errors.
+
+The Balanced ranking after the re-tune is the mean of the four Hyjal bosses at 1,000 fights each, before → after:
+
+| Tank | Before | After |
+|---|---|---|
+| Paladin | 2,120 | 2,130 |
+| Bear | 1,934 | 1,977 |
+| Warrior | 1,876 | 1,952 |
+| Shaman | 1,479 | 1,618 |
+
 ### Noise
 
 Measured on 6 seeds (`tankbench -seed 1` to 6, `-labeled -gaps`) of the 12 presets on the four bosses at 1,000
@@ -840,7 +882,8 @@ search's candidates, and the paired error is still the right one for a gap.
 
 - **Ruled 2026-12-14: the threat ceiling made threat worthless for every preset**, so the Max threat presets
   traded survival for nothing. The user ruled diminishing returns past the need in place of the hard cap (The
-  revision of 2026-12-13, A threat ceiling); the tank presets were re-tuned on it.
+  revision of 2026-12-13, A threat ceiling), then [the threat curve](#the-threat-curve); the tank presets were
+  re-tuned on the final objective ([The re-tune of 2026-12-14](#the-re-tune-of-2026-12-14)).
 - **Deaths at the logs' healing, under the logs' stretches and gaps** (2026-12-14, 200 fights, the four presets
   of each setup; the logs' main tanks in brackets): Gharalis 5 to 92%, Balanced 50 to 68% (1 in 6 kills);
   Kathris 0 to 42%, Balanced 0 to 3% (1 in 4); Dusksong 0 to 42%, Balanced 0% (0); Anara 0.5 to 26%, Balanced 4 to

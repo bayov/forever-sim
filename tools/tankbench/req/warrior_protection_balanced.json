@@ -7,7 +7,7 @@
             "inFrontOfTarget": true,
             "race": "RaceUndead",
             "class": "ClassWarrior",
-            "talentsString": "05-05050005-250530020310001351",
+            "talentsString": "05-05050004-250530020320001351",
             "equipment": {
               "items": [
                 {
@@ -234,7 +234,7 @@
                         "op": "OpLe",
                         "rhs": {
                           "const": {
-                            "val": "17s"
+                            "val": "58s"
                           }
                         }
                       }
@@ -250,14 +250,33 @@
                       }
                     },
                     "condition": {
-                      "not": {
-                        "val": {
-                          "auraIsActive": {
-                            "auraId": {
-                              "spellId": 2565
+                      "and": {
+                        "vals": [
+                          {
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 2565
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentRage": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "40"
+                                }
+                              }
                             }
                           }
-                        }
+                        ]
                       }
                     }
                   },

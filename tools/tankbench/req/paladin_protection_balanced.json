@@ -127,13 +127,13 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "10s"
+                            "val": "9s"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Templar's Bulwark on cooldown from 10 sec in, on a timer (a scoring run reads no health). Off the global cooldown. Without the talent ignore the warning on this line."
+                  "notes": "Templar's Bulwark on cooldown from 9 sec in, on a timer (a scoring run reads no health). Off the global cooldown. Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
@@ -143,18 +143,20 @@
                       }
                     },
                     "condition": {
-                      "not": {
-                        "val": {
-                          "auraIsActive": {
-                            "auraId": {
-                              "spellId": 20423
-                            }
+                      "cmp": {
+                        "lhs": {
+                          "currentSealRemainingTime": {}
+                        },
+                        "op": "OpLt",
+                        "rhs": {
+                          "const": {
+                            "val": "2s"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Seal of Fury whenever it is down. Judgement does not consume it under Forever."
+                  "notes": "Seal of Fury again when it has less than 2.0 sec left."
                 },
                 {
                   "action": {

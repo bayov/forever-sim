@@ -8,7 +8,7 @@
             "race": "RaceTroll",
             "class": "ClassShaman",
             "level": 60,
-            "talentsString": "05050003-050032203451012201-050002",
+            "talentsString": "0504-052030213251012251-050002",
             "equipment": {
               "items": [
                 {
@@ -114,20 +114,6 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 10432
-                      }
-                    }
-                  },
-                  "doAtValue": {
-                    "const": {
-                      "val": "-6s"
-                    }
-                  }
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
                         "spellId": 10408
                       }
                     }
@@ -156,7 +142,7 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 10463
+                        "spellId": 10497
                       }
                     }
                   },
@@ -168,33 +154,6 @@
                 }
               ],
               "priorityList": [
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 10432
-                      }
-                    },
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "not": {
-                              "val": {
-                                "auraIsActive": {
-                                  "auraId": {
-                                    "spellId": 10432
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "notes": "Lightning Shield whenever its orbs are gone: their threat beats the 370 mana."
-                },
                 {
                   "action": {
                     "castSpell": {
@@ -359,7 +318,7 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 10463
+                        "spellId": 10497
                       }
                     },
                     "condition": {

@@ -227,14 +227,33 @@
                       }
                     },
                     "condition": {
-                      "not": {
-                        "val": {
-                          "auraIsActive": {
-                            "auraId": {
-                              "spellId": 2565
+                      "and": {
+                        "vals": [
+                          {
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 2565
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentRage": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "40"
+                                }
+                              }
                             }
                           }
-                        }
+                        ]
                       }
                     }
                   },
@@ -261,6 +280,63 @@
                     }
                   },
                   "notes": "Shield Slam on cooldown."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 6,
+                        "spellId": 11581
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "auraRemainingTime": {
+                                  "auraId": {
+                                    "rank": 6,
+                                    "spellId": 11581
+                                  },
+                                  "sourceUnit": {
+                                    "type": "CurrentTarget"
+                                  }
+                                }
+                              },
+                              "op": "OpLt",
+                              "rhs": {
+                                "const": {
+                                  "val": "2s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "auraRemainingTime": {
+                                  "auraId": {
+                                    "rank": 6,
+                                    "spellId": 11581
+                                  },
+                                  "sourceUnit": {
+                                    "type": "CurrentTarget"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Thunder Clap kept up: the tank applies its own slow."
                 },
                 {
                   "action": {
@@ -359,7 +435,7 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "30"
+                            "val": "70"
                           }
                         }
                       }

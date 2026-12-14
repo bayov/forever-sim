@@ -307,7 +307,7 @@ export const EncounterLevel60TankMaxSurvival = PresetUtils.makePresetEncounter('
 // was a Tauren (Endurance's 5% health) until the user's ruling of 2026-12-08: on its legal Alliance Phase 0 set the
 // Night Elf leads the Tauren (on the Horde copy) by 39.3 (2.5), paired over the same 40,000 fights.
 export const PresetBuildMaxThreat = PresetUtils.makePresetBuild('Max threat', {
-	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Strength enchants on the head, legs, wrist and weapon; Enrage under 70 Rage; R.O.I.D.S. for Spirit of Zanza.',
+	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Strength enchants on the head, legs, wrist and weapon; Enrage under 80 Rage; Maul from 65 Rage; Lacerate kept up from 5 sec left; Barkskin on cooldown from 20 sec in; R.O.I.D.S. for Spirit of Zanza.',
 	gear: GearLevel60Phase1SyntheticMaxThreat,
 	talents: TalentsBear,
 	rotation: APLMaxThreat,
@@ -315,7 +315,7 @@ export const PresetBuildMaxThreat = PresetUtils.makePresetBuild('Max threat', {
 	race: Race.RaceNightElf,
 });
 export const PresetBuildBalanced = PresetUtils.makePresetBuild('Balanced', {
-	tooltip: 'Scored with survival weighed at 1 (docs/tank_sim.md). The default.',
+	tooltip: 'Scored with survival weighed at 1 (docs/tank_sim.md). The default. Demoralizing Roar kept up from 3 sec left, no Frenzied Regeneration.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsBear,
 	rotation: APLBalanced,

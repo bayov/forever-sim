@@ -7,7 +7,7 @@
             "inFrontOfTarget": true,
             "race": "RaceUndead",
             "class": "ClassPaladin",
-            "talentsString": "05005-25300100413201531-5023",
+            "talentsString": "05005-25300102413001531-5023",
             "equipment": {
               "items": [
                 {
@@ -80,7 +80,7 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 20293
+                        "spellId": 20423
                       }
                     }
                   },
@@ -139,22 +139,24 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 20293
+                        "spellId": 20423
                       }
                     },
                     "condition": {
-                      "not": {
-                        "val": {
-                          "auraIsActive": {
-                            "auraId": {
-                              "spellId": 20293
-                            }
+                      "cmp": {
+                        "lhs": {
+                          "currentSealRemainingTime": {}
+                        },
+                        "op": "OpLt",
+                        "rhs": {
+                          "const": {
+                            "val": "3s"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Seal of Righteousness whenever it is down. Judgement does not consume it under Forever."
+                  "notes": "Seal of Fury again when it has less than 3.0 sec left."
                 },
                 {
                   "action": {
@@ -166,7 +168,7 @@
                     "condition": {
                       "auraIsActive": {
                         "auraId": {
-                          "spellId": 20293
+                          "spellId": 20423
                         }
                       }
                     }
@@ -186,7 +188,7 @@
                           {
                             "auraIsActive": {
                               "auraId": {
-                                "spellId": 20293
+                                "spellId": 20423
                               }
                             }
                           }
@@ -250,7 +252,7 @@
             },
             "protectionPaladin": {
               "options": {
-                "primarySeal": "Righteousness",
+                "primarySeal": "Fury",
                 "righteousFury": true,
                 "aura": "DevotionAura"
               }

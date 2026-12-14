@@ -118,24 +118,26 @@ export const P5ProtTalents = {
 };
 
 // Max survival's string (since the 2026-12-04 class tuning round: Improved Seals and Divine Strength 5 over
-// Anticipation and a point of Toughness, docs/tank_paladin.md).
+// Anticipation and a point of Toughness, docs/tank_paladin.md), and Max threat's since its re-search on the final tank
+// objective (2026-12-14: Shield Specialization 2 over Anticipation 2).
 export const TalentsLevel60 = {
-	name: 'Level 60 Protection (Max survival)',
+	name: 'Level 60 Protection (Max survival, Max threat)',
 	data: SavedTalents.create({
 		talentsString: '05005-25300102413001531-5023',
 	}),
 };
 
-// Max threat's and Balanced's string (docs/tank_paladin.md, the 2026-12-04 class tuning round).
-export const TalentsLevel60MaxThreat = {
-	name: 'Level 60 Protection (Max threat, Balanced)',
+// Balanced's string (docs/tank_paladin.md, the 2026-12-04 class tuning round; its 2026-12-14 talent search gained
+// nothing significant).
+export const TalentsLevel60Balanced = {
+	name: 'Level 60 Protection (Balanced)',
 	data: SavedTalents.create({
 		talentsString: '05005-25300100413201531-5023',
 	}),
 };
 
 export const TalentPresets = {
-	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60MaxThreat],
+	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60Balanced],
 	[Phase.Phase2]: [],
 	[Phase.Phase3]: [],
 	[Phase.Phase4]: [P4ProtTalents],
@@ -301,26 +303,27 @@ export const EncounterLevel60TankMaxSurvival = bench_encounter('Generic boss, ta
 
 // The three Level 60 tank presets (the user's ruling: threat against survival as weights, Balanced the default;
 // docs/tank_sim.md). Undead sims best of the paladin's races at every weight: Touch of the Grave's drain heals and makes threat.
-// Max threat seals Righteousness since Righteous Fury's 80% all threat (Blizzard 2026-12-04 class tuning, t/2438971,
-// live Dec 7); Balanced and Max survival seal Fury for its absorb. One seal on every boss, the one that wins the most
-// bosses (user ruling 2026-12-05, tank_rotations-20261205-2).
+// All three seal Fury for its absorb. One seal on every boss, the one that wins the most bosses (user ruling
+// 2026-12-05, tank_rotations-20261205-2): Max threat sealed Righteousness after Righteous Fury's 80% all threat
+// (Blizzard 2026-12-04 class tuning, t/2438971), until the 2026-12-14 re-tune on the final tank objective, where Fury
+// wins three of the four Hyjal bosses (it loses Gharalis).
 const Level60TankOptions = { primarySeal: PaladinSeal.Fury, righteousFury: true, aura: PaladinAura.DevotionAura };
-const Level60TankThreatOptions = { ...Level60TankOptions, primarySeal: PaladinSeal.Righteousness };
 
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
-	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.',
+	tooltip:
+		"Scored with survival weighed at 1/3 (docs/tank_sim.md). Seal of Fury, put back under 3 sec left; Max survival's talents (Shield Specialization 2 over Anticipation). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
 	gear: GearLevel60SyntheticMaxThreat,
-	talents: TalentsLevel60MaxThreat,
+	talents: TalentsLevel60,
 	rotation: APLLevel60MaxThreat,
 	race: Race.RaceUndead,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
-	options: Level60TankThreatOptions,
+	options: Level60TankOptions,
 	encounter: EncounterLevel60TankMaxThreat,
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
-	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's whole build since the 2026-12-04 class tuning round: its talents, gear and Consecration at any mana, with Seal of Fury (it wins four of the six bosses; one seal on every boss). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
+	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's gear and Consecration at any mana, with Seal of Fury put back under 2 sec left and Templar's Bulwark from 9 sec in; the 2026-12-04 talents (Anticipation 2). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
 	gear: GearLevel60SyntheticMaxThreat,
-	talents: TalentsLevel60MaxThreat,
+	talents: TalentsLevel60Balanced,
 	rotation: APLLevel60Balanced,
 	race: Race.RaceUndead,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
