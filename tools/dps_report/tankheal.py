@@ -1425,12 +1425,26 @@ def objective_text():
             'threat_examples': ', '.join(ex[:-1]) + ' and ' + ex[-1]}
 
 
+def heal_line_text(src=os.path.join(HERE, '..', 'healscore', 'healscore.go')):
+    """The healer score's fixed lines ({tank_line}, {raid_line} in tankheal_text/heal.md): healscore's TankLineDeaths and
+    RaidLineDeaths, read from its Go source so the page can't show other lines than the score uses. A line gone or no
+    longer a plain number stops the build."""
+    text = open(src).read()
+    out = {}
+    for key, name in (('tank_line', 'TankLineDeaths'), ('raid_line', 'RaidLineDeaths')):
+        m = re.search(rf'^\s*(?:const\s+)?{name}(?:\s+float64)?\s*=\s*([0-9_.]+)\s*(?://.*)?$', text, re.M)
+        if not m:
+            sys.exit(f'tankheal.py: tools/healscore has no plain numeric constant {name}')
+        out[key] = f"{float(m[1].replace('_', '')):g}"
+    return out
+
+
 def method_rows(md2html, mode, T, encs):
     if mode == 'tank':
         lst = '\n'.join(f"- **{e['name']}** ({secs(e['duration'])}): {T['Bosses'][e['boss']]}" for e in encs)
     else:
         lst = '\n'.join(f"- **{e['name']}** (tank {secs(e['tankDuration'])}, raid {secs(e['raidDuration'])}): {T['Bosses'][e['boss']]}" for e in encs)
-    fill = dict(objective_text(), bosses=lst)
+    fill = dict(objective_text(), **heal_line_text(), bosses=lst)
     rows = []
     for i, (t, body) in enumerate(T['Method']):
         body = re.sub(r'\{(\w+)\}', lambda m: fill[m[1]] if m[1] in fill else m[0], body)

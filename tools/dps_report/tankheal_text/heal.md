@@ -181,8 +181,8 @@ the plain ones.
 On each boss, the score is the biggest multiple of the damage real raids took there at which the team loses no more
 players a fight than the line:
 
-- **Tank healer**: the tanks' deaths a fight, against 0.05 (a tank death in about one fight in 20).
-- **Raid healer**: the deaths of everyone but the tanks a fight, against 0.5 (one death every other fight).
+- **Tank healer**: the tanks' deaths a fight, against {tank_line}.
+- **Raid healer**: the deaths of everyone but the tanks a fight, against {raid_line}.
 
 The lines are the same on every boss and set for how well they rank healers: low enough that the deaths come from
 healing running short rather than from hits no healer could have stopped, and high enough that the ranking holds

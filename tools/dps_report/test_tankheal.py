@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for tankheal.py's per-preset race reuse: python3 tools/dps_report/test_tankheal.py (no sims run)."""
-import contextlib, io, json, math, os, sys, tempfile, unittest
+import contextlib, io, json, math, os, re, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -634,6 +634,23 @@ class MethodNumbers(unittest.TestCase):
         self.assertEqual(rows[0]['html'], f"Score = {fill['threat_members']} x - {fill['dps_slot']} / {fill['healer_hps']}")
         with self.assertRaises(SystemExit):
             tankheal.method_rows(md, 'tank', {'Method': [('Math', '{dps_slots}')], 'Bosses': {}}, [])
+
+    def test_heal_lines(self):
+        # heal.md's lines are healscore's TankLineDeaths and RaidLineDeaths, and a missing one stops the build
+        src = os.path.join(tankheal.HERE, '..', 'healscore', 'healscore.go')
+        text = open(src).read()
+        fill = tankheal.heal_line_text(src)
+        for key, name in (('tank_line', 'TankLineDeaths'), ('raid_line', 'RaidLineDeaths')):
+            m = re.search(rf'^\s*{name}\s*=\s*([0-9.]+)', text, re.M)
+            self.assertEqual(fill[key], f'{float(m[1]):g}')
+        md = type('M', (), {'convert': staticmethod(lambda t: t)})
+        rows = tankheal.method_rows(md, 'heal', {'Method': [('Math', 'against {tank_line} and {raid_line}')], 'Bosses': {}}, [])
+        self.assertEqual(rows[0]['html'], f"against {fill['tank_line']} and {fill['raid_line']}")
+        with tempfile.TemporaryDirectory() as d:
+            bad = os.path.join(d, 'healscore.go')
+            open(bad, 'w').write(text.replace('RaidLineDeaths =', 'RaidLineDeathz ='))
+            with self.assertRaises(SystemExit):
+                tankheal.heal_line_text(bad)
 
 
 if __name__ == '__main__':
