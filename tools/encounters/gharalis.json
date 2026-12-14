@@ -1,7 +1,7 @@
 {
  "name": "Gharalis the Abyssal",
- "source": "[logs: Forever] Melee 4,141 to 5,939 before armor under the bench's raid debuffs, a swing every 1.92 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-13 to 2026-12-13): the median of 99 normal hits' unmitigatedAmount (4,866), the 5th to 95th percentile of each hit over its own kill's median (98 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,362 weapon damage, spread 0.535, a 1.60 s swing. Length: his longest stretch on one tank a kill, median 25 s (10th to 90th percentile 12 to 29). Tank swaps every 25 s, the median of each kill's longest stretch on one tank (10th to 90th percentile 12 to 29 s). Abilities (set by hand from the kills' events): Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22 on the main tanks) and a Physical bleed of 20 ticks a second apart (each landed bite in the six kills' main tanks' events ticked 20 times, 1,371 to 1,447 before armor, about 500 landed on a tank). Here the bleed has the bite's own timer, so it starts with each bite (it also follows a bite the tank avoided), and both come 15 s into the stretch: the logs' tanks took a bite about every 20 s and handed him over a few seconds later, so a stretch held 1.1 bites (2.68 a minute of tanking) and 10 of the bleed's ticks (24.3 a minute; the rest ticked after the swap), which a bite at 15 s of 25 gives. Boiling Scream 1263086: its Physical DoT, 28 ticks 2 s apart (its hits came every 33 s on the raid), was on the tanks nearly all the time (26.6 ticks a minute of tanking), so here it is on the tank from the start; its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Physical ticks go through armor under Forever (SpellFlagArmoredTicks): the bite's bleed kept 0.28 of its unmitigated amount on the tanks, Boiling Scream's ticks 0.30 on the tanks and 0.70 on the raid, as its hits did. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\").",
- "abilitiesSource": "Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22 on the main tanks) and a Physical bleed of 20 ticks a second apart (each landed bite in the six kills' main tanks' events ticked 20 times, 1,371 to 1,447 before armor, about 500 landed on a tank). Here the bleed has the bite's own timer, so it starts with each bite (it also follows a bite the tank avoided), and both come 15 s into the stretch: the logs' tanks took a bite about every 20 s and handed him over a few seconds later, so a stretch held 1.1 bites (2.68 a minute of tanking) and 10 of the bleed's ticks (24.3 a minute; the rest ticked after the swap), which a bite at 15 s of 25 gives. Boiling Scream 1263086: its Physical DoT, 28 ticks 2 s apart (its hits came every 33 s on the raid), was on the tanks nearly all the time (26.6 ticks a minute of tanking), so here it is on the tank from the start; its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Physical ticks go through armor under Forever (SpellFlagArmoredTicks): the bite's bleed kept 0.28 of its unmitigated amount on the tanks, Boiling Scream's ticks 0.30 on the tanks and 0.70 on the raid, as its hits did. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\").",
+ "source": "[logs: Forever] Melee 4,141 to 5,939 before armor under the bench's raid debuffs, a swing every 1.92 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-13 to 2026-12-13): the median of 99 normal hits' unmitigatedAmount (4,866), the 5th to 95th percentile of each hit over its own kill's median (98 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,362 weapon damage, spread 0.535, a 1.60 s swing. Length: his longest stretch on one tank a kill, median 25 s (10th to 90th percentile 13 to 33). Abilities from the logs: every ability the logs show on the tank has an event; Rotting Spit 1263733 0.37 a minute of tanking, first at 32 s then every 63.9 s, reaching the tank 98% of the time (share) (0.15 hits landing a fight on average, the logs' 0.15), the template's 1,851 to 2,057 (3 hits, unmitigated 1,861, 1,861, 1,954 at the 5th, 50th and 95th percentile); Rotting Spit 1263738 ticks 0.24 a minute of tanking, 2 ticks 1 s apart an application (a new one restarts it), first at 32 s then every 64.9 s (0.10 ticks landing a fight on average, the logs' 0.10), the template's 930 to 1,197 (2 hits, unmitigated not logged); tank swaps every 28 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 13 to 74 s; 2 swaps a kill, tankSwaps). Abilities: Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22 on the main tanks) and a Physical bleed of 20 ticks a second apart (each landed bite in the six kills' main tanks' events ticked 20 times, 1,371 to 1,447 before armor, about 500 landed on a tank). Here the bleed has the bite's own timer, so it starts with each bite (it also follows a bite the tank avoided), and both come 15 s into the stretch: the logs' tanks took a bite about every 20 s and handed him over a few seconds later, so a stretch held 1.1 bites (2.68 a minute of tanking) and 10 of the bleed's ticks (24.3 a minute; the rest ticked after the swap), which a bite at 15 s of 25 gives. Boiling Scream 1263086: its Physical DoT, 28 ticks 2 s apart (its hits came every 33 s on the raid), was on the tanks nearly all the time (26.6 ticks a minute of tanking), so here it is on the tank from the start; its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Physical ticks go through armor under Forever (SpellFlagArmoredTicks): the bite's bleed kept 0.28 of its unmitigated amount on the tanks, Boiling Scream's ticks 0.30 on the tanks and 0.70 on the raid, as its hits did. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\"). Rotting Spit 1263733 (a Nature area hit, \"inflicts $S1 Nature damage to all players within $r of where the acid lands\") and its DoT 1263738 (\"inflicting $s1 Nature damage every $t1 sec\", 2 ticks a second apart in the logs): on the boss's target at the logs' rate on the main tank (0.37 and 0.24 a minute of tanking), the damage the raid's (1,861 to 2,047 and 943 to 1,184 unmitigated, stretched); Boiling Scream's DoT on the tanks comes again every 32.8 s, the logs' gap between Screams, for a fight longer than one stretch.",
+ "abilitiesSource": "Vicious Bite 1263129: a melee hit (it rolls the tank's avoidance and block in the logs: 13 hits, 2 blocks, 6 dodges or parries, 1 miss of 22 on the main tanks) and a Physical bleed of 20 ticks a second apart (each landed bite in the six kills' main tanks' events ticked 20 times, 1,371 to 1,447 before armor, about 500 landed on a tank). Here the bleed has the bite's own timer, so it starts with each bite (it also follows a bite the tank avoided), and both come 15 s into the stretch: the logs' tanks took a bite about every 20 s and handed him over a few seconds later, so a stretch held 1.1 bites (2.68 a minute of tanking) and 10 of the bleed's ticks (24.3 a minute; the rest ticked after the swap), which a bite at 15 s of 25 gives. Boiling Scream 1263086: its Physical DoT, 28 ticks 2 s apart (its hits came every 33 s on the raid), was on the tanks nearly all the time (26.6 ticks a minute of tanking), so here it is on the tank from the start; its first hit reached the main tank 3 times in 6 kills and is left to the raid side. Physical ticks go through armor under Forever (SpellFlagArmoredTicks): the bite's bleed kept 0.28 of its unmitigated amount on the tanks, Boiling Scream's ticks 0.30 on the tanks and 0.70 on the raid, as its hits did. Schools from Warcraft Logs, the abilities from the client's spell text (Vicious Bite: \"Deals physical damage to the current target, causing them to bleed\"). Rotting Spit 1263733 (a Nature area hit, \"inflicts $S1 Nature damage to all players within $r of where the acid lands\") and its DoT 1263738 (\"inflicting $s1 Nature damage every $t1 sec\", 2 ticks a second apart in the logs): on the boss's target at the logs' rate on the main tank (0.37 and 0.24 a minute of tanking), the damage the raid's (1,861 to 2,047 and 943 to 1,184 unmitigated, stretched); Boiling Scream's DoT on the tanks comes again every 32.8 s, the logs' gap between Screams, for a fight longer than one stretch.",
  "reports": [
   "1WAw4a2t9nHYMzdy:38",
   "qXRF8NgM9ayc2dYW:50",
@@ -17,10 +17,10 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. Two or three tanks trade him (the logs' stints 12 to 38 s), so the fight is one tank's stretch on him (duration, the median of each kill's longest), from a full health bar. Holding him for the main tank's whole time on him (63 s, the length tankings gives) piled two or three bites and their bleeds on one tank with no swap: the bench's tanks died in 80 to 98% of fights, where the logs' main tanks died once in 6 kills (Vicious Bite killed 3 tanks in 6 kills, about 1 in 16 stretches). The heal bench's tank role has two tanks swapping at tankSwapSeconds, which only the raid and both roles' whole kill reaches. Rotting Spit (a Shadow area hit and DoT, 13 a minute on the main tank) is left out.",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. Two tanks trade him (tankSwaps: 2 swaps a kill, a tank holding him about 28 s), and he melees in stretches of about 11 s with gaps of about 6 s between them (and one of 40 s or so), 90 s of a 210 s kill; the tank bench's fight is one tank's stretch on him (duration, the median of each kill's longest), from a full health bar (the logs' tanks took him back at 96% health, the median). Holding him for the main tank's whole time on him (66 s) piled two or three bites and their bleeds on one tank with no swap: the bench's tanks died in 80 to 98% of fights, where the logs' main tanks died once in 6 kills (Vicious Bite killed 3 tanks in 6 kills). A bench that sims his whole kill with two tanks reads tankSwaps (the kill's length, the stretches, the gaps, the holds and the health on taking him back) and tankSwapSeconds, the median hold. Rotting Spit is Nature, as the client says (Warcraft Logs calls it Shadow).",
  "encounter": {
   "duration": 25,
-  "durationVariation": 8,
+  "durationVariation": 10,
   "naturalFlaskZone": true,
   "targets": [
    {
@@ -77,7 +77,7 @@
     "minBaseDamage": 3362.4,
     "damageSpread": 0.5347,
     "swingSpeed": 1.6,
-    "tankSwapSeconds": 25
+    "tankSwapSeconds": 28
    }
   ],
   "raidDamage": [
@@ -112,7 +112,31 @@
     "who": "Tanks",
     "ticks": 28,
     "tickSeconds": 2,
-    "firstAt": 0.5
+    "firstAt": 0.5,
+    "everySeconds": 32.8
+   },
+   {
+    "spellId": 1263733,
+    "school": "SpellSchoolNature",
+    "minDamage": 1851,
+    "maxDamage": 2057,
+    "who": "BossTarget",
+    "firstAt": 31.9,
+    "everySeconds": 63.9,
+    "spreadSeconds": 12.8,
+    "share": 0.983
+   },
+   {
+    "spellId": 1263738,
+    "school": "SpellSchoolNature",
+    "minDamage": 930,
+    "maxDamage": 1197,
+    "who": "BossTarget",
+    "ticks": 2,
+    "tickSeconds": 1,
+    "firstAt": 32.5,
+    "everySeconds": 64.9,
+    "spreadSeconds": 13.0
    },
    {
     "spellId": 1263086,
@@ -123,7 +147,7 @@
     "firstAt": 16.1,
     "ticks": 29,
     "tickSeconds": 2.0,
-    "everySeconds": 83.65,
+    "everySeconds": 67.1,
     "randomTiming": true
    },
    {
@@ -133,23 +157,23 @@
     "maxDamage": 1541,
     "who": "NotTanks",
     "firstAt": 14.1,
-    "everySeconds": 40.34,
+    "everySeconds": 51.42,
     "randomTiming": true
    },
    {
     "spellId": 1263733,
-    "school": "SpellSchoolShadow",
+    "school": "SpellSchoolNature",
     "minDamage": 1851,
     "maxDamage": 2057,
     "who": "NotTanks",
     "share": 0.118,
     "firstAt": 15.3,
-    "everySeconds": 22.72,
+    "everySeconds": 26.18,
     "randomTiming": true
    },
    {
     "spellId": 1263738,
-    "school": "SpellSchoolShadow",
+    "school": "SpellSchoolNature",
     "minDamage": 930,
     "maxDamage": 1197,
     "who": "NotTanks",
@@ -157,7 +181,7 @@
     "firstAt": 36.8,
     "ticks": 2,
     "tickSeconds": 1.0,
-    "everySeconds": 31.28,
+    "everySeconds": 36.66,
     "randomTiming": true
    }
   ]
@@ -191,6 +215,20 @@
   "hpsOnOthers": 2071,
   "hpsOnOthersWithOverheal": 2682,
   "dtpsEachOther": 97.6,
+  "dtpsEachOtherUnmitigated": 134.8,
+  "dtpsEachOtherModeled": 134.8,
+  "schoolsEachOther": {
+   "Physical": {
+    "landed": 84.8,
+    "unmitigated": 122.2,
+    "landedShare": 0.69
+   },
+   "Shadow": {
+    "landed": 12.2,
+    "unmitigated": 12.6,
+    "landedShare": 0.97
+   }
+  },
   "dtpsTanks": 819,
   "deathsOthersPerKill": 1.5,
   "deathsTanksPerKill": 0.5,
@@ -200,9 +238,9 @@
    210,
    289
   ],
-  "notes": "What WoW Forever raids had on Gharalis the Abyssal (6 kills, Warcraft Logs): the median kill's raid of 20 with 2 tanks (0 of them on adds, who took 0 a second together, not in the events), 5 healers by Warcraft Logs' healer role (81% of the healing), each 751 HPS with overheal. The raid healed 2,915 a second (839 on the tanks, 2,071 on the rest, 23% overheal on the rest). Each non-tank took 97.6 a second after mitigation. Fight length is the 10th percentile, median and 90th percentile kill. For the healing sim to check its healer counts against."
+  "notes": "What WoW Forever raids had on Gharalis the Abyssal (6 kills, Warcraft Logs): the median kill's raid of 20 with 2 tanks (0 of them on adds, who took 0 a second together, not in the events), 5 healers by Warcraft Logs' healer role (81% of the healing), each 751 HPS with overheal. The raid healed 2,915 a second (839 on the tanks, 2,071 on the rest, 23% overheal on the rest). Each non-tank took 97.6 a second after mitigation, 134.8 before it (dtpsEachOtherUnmitigated: the unmitigated amount of what landed), 134.8 of that in the events (dtpsEachOtherModeled: without the abilities left out); schoolsEachOther is each school's landed and unmitigated damage a second on each, and the share that landed (the logs' armor and resistances, which the bench's players have their own of). Fight length is the 10th percentile, median and 90th percentile kill. For the healing sim to check its healer counts against."
  },
- "raidSource": "[logs: WoW Forever] The raidDamage events with who NotTanks: Warcraft Logs, 6 kills (tools/warcraftlogs/wclcli.py raid, tools/encounters/logs/forever_hyjal_raid.json): the abilities that dealt 2% or more of the non-tanks' damage taken in 10% or more of the kills, 99% of it together, their rates scaled by 1.01 for the rest. Each is a share of the non-tanks, so the file fits any raid size. Boiling Scream 1263086 ticks from Gharalis the Abyssal (64% of the non-tanks' damage, in 6 of 6 kills): 251 to 316 unmitigated, the 5th to 95th percentile stretched to an even roll; 94% of the non-tanks a cast (10th to 90th percentile 6 to 100), 62.7 landed a second on each (70% of it landing), so a cast every 83.65 s at random (the logs count 0.9 casts a minute), the first at 16 s (median) of a 210 s kill, 29 ticks 2.0 s apart. Boiling Scream 1263086 from Gharalis the Abyssal (23% of the non-tanks' damage, in 6 of 6 kills): 1,228 to 1,541 unmitigated, the 5th to 95th percentile stretched to an even roll; 100% of the non-tanks a cast (10th to 90th percentile 82 to 100), 22.0 landed a second on each (69% of it landing), so a cast every 40.34 s at random (the logs count 1.5 casts a minute), the first at 14 s (median) of a 210 s kill. Rotting Spit 1263733 from Gharalis the Abyssal (10% of the non-tanks' damage, in 6 of 6 kills): 1,851 to 2,057 unmitigated, the 5th to 95th percentile stretched to an even roll; 12% of the non-tanks a cast (10th to 90th percentile 6 to 28), 9.3 landed a second on each (100% of it landing), so a cast every 22.72 s at random (the logs count 1.9 casts a minute), the first at 15 s (median) of a 210 s kill. Rotting Spit 1263738 ticks from Gharalis the Abyssal (3% of the non-tanks' damage, in 6 of 6 kills): 930 to 1,197 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 15), 2.9 landed a second on each (87% of it landing), so a cast every 31.28 s at random (the logs count 1.1 casts a minute), the first at 37 s (median) of a 210 s kill, 2 ticks 1.0 s apart. Together they land 97.6 a second on each non-tank over a median kill, at the logs' mitigation, against 97.6 in the logs.",
+ "raidSource": "[logs: WoW Forever] The raidDamage events with who NotTanks: Warcraft Logs, 6 kills (tools/warcraftlogs/wclcli.py raid, tools/encounters/logs/forever_hyjal_raid.json): the abilities that dealt 0.5% or more of the non-tanks' damage taken in 10% or more of the kills, 99.9% of its unmitigated amount together, their rates scaled by 1.001 for the rest. Each is a share of the non-tanks, so the file fits any raid size. Each rate is the one at which the engine's casts (one at the first cast, then waits at random) deal the logs' unmitigated damage a second on each non-tank over the bench's 210 s fight, the logs' median kill; what lands is the bench players' armor and resistances' to say. Boiling Scream 1263086 ticks from Gharalis the Abyssal (64% of the non-tanks' damage, in 6 of 6 kills): 251 to 316 unmitigated, the 5th to 95th percentile stretched to an even roll; 94% of the non-tanks a cast (10th to 90th percentile 6 to 100), 90.4 unmitigated a second on each (69% of it landing in the logs), so a cast every 67.1 s at random after the first (the logs count 0.9 casts a minute), the first at 16 s (median) of a 210 s kill, 29 ticks 2.0 s apart. Boiling Scream 1263086 from Gharalis the Abyssal (23% of the non-tanks' damage, in 6 of 6 kills): 1,228 to 1,541 unmitigated, the 5th to 95th percentile stretched to an even roll; 100% of the non-tanks a cast (10th to 90th percentile 82 to 100), 31.7 unmitigated a second on each (69% of it landing in the logs), so a cast every 51.42 s at random after the first (the logs count 1.5 casts a minute), the first at 14 s (median) of a 210 s kill. Rotting Spit 1263733 from Gharalis the Abyssal (10% of the non-tanks' damage, in 6 of 6 kills; Warcraft Logs calls it Shadow, the client's spell text \"inflicts $S1 Nature damage\"): 1,851 to 2,057 unmitigated, the 5th to 95th percentile stretched to an even roll; 12% of the non-tanks a cast (10th to 90th percentile 6 to 28), 9.2 unmitigated a second on each (101% of it landing in the logs), so a cast every 26.18 s at random after the first (the logs count 1.9 casts a minute), the first at 15 s (median) of a 210 s kill. Rotting Spit 1263738 ticks from Gharalis the Abyssal (3% of the non-tanks' damage, in 6 of 6 kills; Warcraft Logs calls it Shadow, the client's spell text \"inflicting $s1 Nature damage every $t1 sec\"): 930 to 1,197 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 15), 3.4 unmitigated a second on each (85% of it landing in the logs), so a cast every 36.66 s at random after the first (the logs count 1.1 casts a minute), the first at 37 s (median) of a 210 s kill, 2 ticks 1.0 s apart. Together they deal 134.8 unmitigated a second on each non-tank over a median kill, against 134.8 in the logs without the abilities left out (134.8 with them; 97.6 landed).",
  "raidReports": [
   "1WAw4a2t9nHYMzdy:38",
   "2rNPZBkzvxtHKnyf:17",
@@ -210,5 +248,56 @@
   "TWbvzwHGtNYLPrhC:19",
   "qXRF8NgM9ayc2dYW:50",
   "vpmdL9YRrHMZkgDb:29"
- ]
+ ],
+ "tankSwaps": {
+  "kills": 6,
+  "killSeconds": [
+   198.0,
+   210.0,
+   289.0
+  ],
+  "tanks": 2.0,
+  "stretches": [
+   5.0,
+   8.0,
+   11.0
+  ],
+  "stretchSeconds": [
+   6.0,
+   11.3,
+   23.6
+  ],
+  "gapSeconds": [
+   0.2,
+   6.0,
+   43.1
+  ],
+  "meleeSeconds": [
+   73.0,
+   90.0,
+   142.0
+  ],
+  "mainTankShare": 0.72,
+  "swaps": [
+   0.0,
+   2.0,
+   5.0
+  ],
+  "holdSeconds": [
+   12.6,
+   27.8,
+   73.5
+  ],
+  "retakeHealth": [
+   0.72,
+   0.96,
+   1.0
+  ],
+  "handoffHealth": [
+   0.24,
+   0.57,
+   0.89
+  ],
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank."
+ }
 }

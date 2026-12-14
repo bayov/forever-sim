@@ -24,7 +24,7 @@ Thunder Clap), and the bench puts the requests' own on him again, so the weapon 
 speed are taken back through them (`tankbench -boss-stats`): under the bench's debuffs the sim's
 boss swings as the log's did. That assumes the logged raids had about the bench's debuffs.
 """
-import argparse, copy, json, os, subprocess, sys, time
+import argparse, copy, json, os, statistics, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '../..'))
@@ -48,21 +48,32 @@ DIFFICULTY = {3: 'Normal', 4: 'Heroic', 5: 'Mythic'}
 # tank swaps to the logs' median stretch on one tank.
 BOSSES = {
     # WoW Forever's Hyjal Summit (zone 3002, 20 players): the benches' bosses since 2026-12-13.
-    # Gharalis is traded between two or three tanks: the bench's one tank holds him for one stretch, since holding him
-    # for the main tank's whole time (63 s) piles bites and bleeds on one tank that the game spreads over two or three.
-    # His abilities on the tank are set by hand (no 'log'): the bleed starts with each bite, 15 s into the stretch,
-    # which the logs' rates alone don't give (gharalis.json abilitiesSource).
-    'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True},
-    'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True, 'log': [1269404]},
+    # Gharalis is traded between two tanks: the bench's one tank holds him for one stretch, since holding him for the
+    # main tank's whole time (66 s) piles bites and bleeds on one tank that the game spreads over two. Vicious Bite and
+    # Boiling Scream are set by hand (not in 'log'): the bleed starts with each bite, 15 s into the stretch, which the
+    # logs' rates alone don't give (gharalis.json abilitiesSource). Rotting Spit's hit and DoT take the logs' rates.
+    # 'schools' overrides Warcraft Logs' school of a spell with the client's (both scripts read it).
+    'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True, 'log': [1263733, 1263738],
+                 'schools': {1263733: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
+                                       '"inflicts $S1 Nature damage"'),
+                             1263738: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
+                                       '"inflicting $s1 Nature damage every $t1 sec"')}},
+    'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True,
+                'log': [1269404, 1269546, 1289435, 1269554]},
     'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962],
+                 # What the logs' main tanks took from the hand-set events the miner can't see (she isn't marked a boss),
+                 # for check_files.py: landed uses a minute of tanking and the unmitigated hit (dusksong.json abilitiesSource).
+                 'tank_extra': {1272941: (5.88, 2413, 'Shoot: 137 of 151 uses landed in 23.3 minutes of tanking'),
+                                1272771: (0.386, 9303, 'Charged Shot: 9 landed in 23.3 minutes of tanking')},
                  # raid_from_logs.py leaves these off the non-tanks. Her Shoot and Charged Shot are on the tank by hand.
                  'raid_skip': {
                      1272771: 'it hits her target (in the logs 47 of 81 on a tank and most of the rest on paladins and '
                               'druids, her first target before the Stormwraith comes), so it is a BossTarget event of the tank side',
                      1272973: 'Ruination, 9,471 to 11,027 Shadow, more than a non-tank\'s health: it killed 11 of its 12 '
                               'targets, in 2 of the 6 kills, which no healer can prevent, so it only made every healer\'s carry the same'}},
-    'anara': {'ids': {'forever': 3341}, 'length': 'tanking', 'weapon': {},
-              'log': [1270650, 1270651, 1271100, 1271047, 1293991]},
+    # Raids trade Anara between two tanks too (5 of the 6 kills, 3 to 8 swaps), so 'swap'.
+    'anara': {'ids': {'forever': 3341}, 'length': 'tanking', 'weapon': {}, 'swap': True,
+              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352, 1294928]},
     # The Classic bosses the benches used until 2026-12-13 (tools/encounters/classic).
     'magmadar': {'ids': {'sod': 100664, 'anniversary': 50664, 'era': 50664}, 'length': 'fight', 'weapon': {}},
     'golemagg': {'ids': {'sod': 100670, 'anniversary': 50670, 'era': 50670}, 'length': 'fight',
@@ -103,12 +114,20 @@ MIN_ABILITY_HITS = 8
 
 
 def pctl(xs, p):
+    """The p-th percentile (0 to 100) of xs, interpolated between the two nearest values (as numpy's and
+    wclraid.py's): with a handful of kills, a nearest rank jumps a whole kill."""
     xs = sorted(xs)
-    return xs[min(len(xs) - 1, max(0, round(p / 100 * (len(xs) - 1))))] if xs else 0
+    if not xs:
+        return 0
+    k = p / 100 * (len(xs) - 1)
+    i = int(k)
+    return xs[i] + (xs[min(i + 1, len(xs) - 1)] - xs[i]) * (k - i)
 
 
 def median(xs):
-    return pctl(xs, 50)
+    """The true median: the mean of the two middle values of an even count (pctl's nearest rank took the upper
+    one, which made Kathris's tank time 63 s against the logs' 48.6 s)."""
+    return statistics.median(xs) if xs else 0
 
 
 def stretch(p05, p95):
@@ -125,6 +144,22 @@ def boss_stats(path):
 
 def fmt(x):
     return f'{x:,.0f}'
+
+
+# A logged outcome on the tank the sim's event doesn't make: a full resist (under Forever only a binary spell
+# resists whole, and the events always land), an immunity, and for an event that isn't melee a miss. A melee event
+# (melee true) rolls the tank's miss, dodge, parry and block itself, so those count as casts for it.
+NOT_LANDED = {'resist', 'immune'}
+NOT_LANDED_SPELL = NOT_LANDED | {'miss'}
+
+
+def landed_share(row, melee):
+    """The share of an ability's logged uses on the tank its event stands for (Shrouding Bolt: 10 of 28 fully
+    resisted). The proto has no resist chance for an event, so its rate is the landed ones'."""
+    oc = row['outcomes']
+    n = sum(oc.values())
+    drop = NOT_LANDED if melee else NOT_LANDED_SPELL
+    return sum(v for k, v in oc.items() if k not in drop) / n if n else 1
 
 
 def expected_hits(first, every, dur, var, ticks=0, tick_seconds=0):
@@ -171,14 +206,19 @@ def log_row(m, ev):
 def log_events(m, cfg, events, dur, var):
     """A Forever boss's abilities on the tank from the logs: each event whose spell is in cfg['log'] on a timer that
     lands the logs' hits (or ticks) a minute of tanking over the file's fight on average, its waits spread by a fifth
-    either side. It starts at the logs' first use (median, at most half the fight in), or for a fight that is one
-    tank's stretch (length stint), half a cycle in, since a stretch starts anywhere in the boss's timers. The logs' abilities on the tank left out of
-    the template are spread over the kept ones (fill, by their landed damage a second); events of one spell and kind
-    (two stacks of a bleed) share its rate. The damage is the logs' unmitigated 5th to 95th percentile stretched to
-    an even roll when it has 8 hits or more and isn't skewed (95th under 1.5 times the median), else the template's.
+    either side, every use counted. Its share, the chance a cast reaches the tank, is the share of the uses that
+    landed (landed_share: the event has no full resist of its own), and for an ability under once a fight, which
+    comes once at the logs' first use, also how often it came at all. It starts at the logs' first use (median, at
+    most half the fight in), or for a fight that is one tank's stretch (length stint), half a cycle in, since a stretch
+    starts anywhere in the boss's timers. The logs' abilities on the tank that no event of the file stands for (by spell) are spread
+    over the logged ones (fill, by their landed damage a second); events of one spell and kind (two stacks of a
+    bleed) share its rate. The damage is the logs' unmitigated 5th to 95th percentile stretched to an even roll when
+    it has 8 hits or more and isn't skewed (95th under 1.5 times the median), else the template's.
     Returns sentences on where each number is from."""
     dps = {k: r['per_minute'] * r['landed_median'] / 60 for k, r in m['abilities'].items()}
-    mine = [ev for ev in events if ev['spellId'] in cfg.get('log', ()) and ev.get('who') != 'NotTanks']  # the raid side's
+    side = [ev for ev in events if ev.get('who') != 'NotTanks']  # the raid side's are raid_from_logs.py's
+    modeled = {ev['spellId'] for ev in side}
+    mine = [ev for ev in side if ev['spellId'] in cfg.get('log', ())]
     keys = {}
     for ev in mine:
         row = log_row(m, ev)
@@ -186,21 +226,39 @@ def log_events(m, cfg, events, dur, var):
             sys.exit(f'{m["name"]}: no logged row for event {ev["spellId"]}{" ticks" if ev.get("ticks") else ""}')
         keys.setdefault((ev['spellId'], bool(ev.get('ticks'))), []).append(ev)
     kept = sum(dps[f'{sid} tick' if t else str(sid)] for sid, t in keys)
-    fill = sum(dps.values()) / kept if kept else 1
-    text = [f'the logs\' other abilities on the tank ({fmt(sum(dps.values()) - kept)} of {fmt(sum(dps.values()))} '
-            f'landed a second) spread over these, their rates times {fill:.2f}']
+    missing = {k: v for k, v in dps.items() if m['abilities'][k]['id'] not in modeled}
+    fill = (kept + sum(missing.values())) / kept if kept else 1
+    if missing:
+        names = ', '.join(f'{m["abilities"][k]["name"]}{" ticks" if m["abilities"][k]["tick"] else ""} {fmt(v)}'
+                          for k, v in sorted(missing.items(), key=lambda x: -x[1]))
+        text = [f'the logs\' abilities on the tank that no event stands for ({names}: {sum(missing.values()):.1f} of '
+                f'{fmt(sum(dps.values()))} landed a second) spread over the logged ones, their rates times {fill:.3f}']
+    else:
+        text = ['every ability the logs show on the tank has an event']
     for (sid, ticking), evs in keys.items():
         row = log_row(m, evs[0])
         hits = sum(row['outcomes'].values())
+        landed = landed_share(row, evs[0].get('melee'))
         for ev in evs:
+            ticks, tick_s = ev.get('ticks') or 0, ev.get('tickSeconds') or 0
             count = row['per_minute'] * fill * dur / 60 / len(evs)
             first = None if cfg['length'] == 'stint' else min(row.get('first_tanked_median', row['first_median']), dur / 2)
-            first, every = timer_for(count, first, dur, var, ev.get('ticks') or 0, ev.get('tickSeconds') or 0)
-            got = expected_hits(first, every, dur, var, ev.get('ticks') or 0, ev.get('tickSeconds') or 0)
-            ev['firstAt'] = round(first, 1)
+            first, every = timer_for(count, first, dur, var, ticks, tick_s)
+            first, every = round(first, 1), round(every, 1)
+            once = expected_hits(first, every, dur, var, ticks, tick_s)
+            # share on an event of one target is the chance a cast reaches it: the uses that land (a full resist
+            # isn't an outcome the event has), and for one under once a fight at the logs' first use, how often
+            # it comes at all.
+            share = landed * min(1, count / once) if once else landed
+            got = once * share
+            ev['firstAt'] = first
             ev.pop('randomTiming', None)
+            if share < 0.995:
+                ev['share'] = round(share, 3)
+            else:
+                ev.pop('share', None)
             if every:
-                ev['everySeconds'], ev['spreadSeconds'] = round(every, 1), round(every / 5, 1)
+                ev['everySeconds'], ev['spreadSeconds'] = every, round(every / 5, 1)
             else:
                 ev.pop('everySeconds', None)
                 ev.pop('spreadSeconds', None)
@@ -214,14 +272,55 @@ def log_events(m, cfg, events, dur, var):
             dmg = (f'the template\'s {fmt(evs[0]["minDamage"])} to {fmt(evs[0]["maxDamage"])} ({hits} hits, unmitigated '
                    + (f'{fmt(p05)}, {fmt(med)}, {fmt(p95)} at the 5th, 50th and 95th percentile' if p05 > 0 else 'not logged') + ')')
         ev = evs[0]
+        oc = ', '.join(f'{v} {k}' for k, v in sorted(row['outcomes'].items(), key=lambda x: -x[1]))
         text.append(f'{row["name"]} {sid}{" ticks" if ticking else ""} {row["per_minute"]:.2f} a minute of tanking'
+                    + (f' ({oc}: {100 * landed:.0f}% of them land, the event\'s share)' if landed < 1 else '')
                     + (f' in {len(evs)} events' if len(evs) > 1 else '')
                     + (f', {ev["ticks"]} ticks {ev["tickSeconds"]} s apart an application (a new one restarts it)' if ticking else '')
                     + f', first at {ev["firstAt"]:.0f} s'
                     + (f' then every {ev["everySeconds"]} s' if ev.get('everySeconds') else ' once')
-                    + f' ({got * len(evs):.1f} {"ticks" if ticking else "hits"} a fight on average, the logs\' rate '
-                    + f'{count * len(evs):.1f}), {dmg}')
+                    + (f', reaching the tank {100 * ev["share"]:.0f}% of the time (share)' if ev.get('share') else '')
+                    + f' ({got * len(evs):.2f} {"ticks" if ticking else "hits"} landing a fight on average, the logs\' '
+                    + f'{count * landed * len(evs):.2f}), {dmg}')
     return text
+
+
+def swap_stats(sw, min_swings=3):
+    """A boss's tank swaps from what wclcli.py tank --swaps mined: each kill's stretches on a tank (3 swings or more:
+    a lone swing is a taunt's overlap), the gaps between them (the boss on nobody: casting, moving, an intermission),
+    the holds (from a tank taking him to the next tank taking him), and the tanks' health taking him back and handing
+    him over. Returns the file's tankSwaps (the 10th, 50th and 90th percentile of each)."""
+    def q(xs, nd=1):
+        return [round(pctl(xs, 10), nd), round(median(xs), nd), round(pctl(xs, 90), nd)] if xs else []
+    kills, stretches, gaps, melee, mt_share, holds, swaps, back, hand, tanks = [], [], [], [], [], [], [], [], [], []
+    for k in sw['kills']:
+        st = [x for x in k['stints'] if x['swings'] >= min_swings]
+        if not st:
+            continue
+        kills.append(k['seconds'])
+        tanks.append(len({x['tank'] for x in st}))
+        stretches.append(len(st))
+        gaps += [b['start'] - (a['start'] + a['seconds']) for a, b in zip(st, st[1:])]
+        tot = sum(x['seconds'] for x in st)
+        melee.append(tot)
+        mt_share.append(sum(x['seconds'] for x in st if x['tank'] == 0) / tot)
+        hs = []
+        for x in st:
+            if not hs or hs[-1][0] != x['tank']:
+                hs.append((x['tank'], x['start']))
+        swaps.append(len(hs) - 1)
+        holds += [b[1] - a[1] for a, b in zip(hs, hs[1:])]
+        seen = set()
+        for x in st:
+            if x['tank'] in seen and x['health_start'] is not None:
+                back.append(x['health_start'])
+            seen.add(x['tank'])
+            if x['health_end'] is not None:
+                hand.append(x['health_end'])
+    return {'kills': len(kills), 'killSeconds': q(kills, 0), 'tanks': median(tanks), 'stretches': q(stretches),
+            'stretchSeconds': q([x['seconds'] for k in sw['kills'] for x in k['stints'] if x['swings'] >= min_swings]),
+            'gapSeconds': q(gaps), 'meleeSeconds': q(melee, 0), 'mainTankShare': round(median(mt_share), 2),
+            'swaps': q(swaps), 'holdSeconds': q(holds), 'retakeHealth': q(back, 2), 'handoffHealth': q(hand, 2)}
 
 
 def melee_from(m, st):
@@ -318,12 +417,23 @@ def main():
         var = min((pctl(xs, 90) - pctl(xs, 10)) / 2, dur / 2)
         d['encounter']['duration'] = round(dur)
         d['encounter']['durationVariation'] = round(var)
+        for ev in events:
+            if ev['spellId'] in cfg.get('schools', {}):
+                ev['school'] = cfg['schools'][ev['spellId']][0]
         if cfg.get('log'):
             ab_text += log_events(m, cfg, events, round(dur), round(var))
+        if m.get('swaps'):
+            d['tankSwaps'] = swap_stats(m['swaps'])
+            d['tankSwaps']['source'] = (f'Warcraft Logs, {m["fights"]} kills ({mined_path}, wclcli.py tank --swaps): every '
+                                        f'player the boss swung at 10 times or more and for 5% or more of his swings is a tank.')
+        else:
+            d.pop('tankSwaps', None)
         if cfg.get('swap'):
-            target['tankSwapSeconds'] = round(median(m['stints']))
-            ab_text.append(f'tank swaps every {target["tankSwapSeconds"]} s, the median of each kill\'s longest stretch on one '
-                           f'tank (10th to 90th percentile {pctl(m["stints"], 10):.0f} to {pctl(m["stints"], 90):.0f} s)')
+            ts = d['tankSwaps']
+            target['tankSwapSeconds'] = round(ts['holdSeconds'][1])
+            ab_text.append(f'tank swaps every {target["tankSwapSeconds"]} s, the median hold (a tank taking him to the next '
+                           f'tank taking him, 10th to 90th percentile {ts["holdSeconds"][0]:.0f} to {ts["holdSeconds"][2]:.0f} s; '
+                           f'{ts["swaps"][1]:.0f} swaps a kill, tankSwaps)')
 
         # The healing on the main tank.
         h = m['file_healing']

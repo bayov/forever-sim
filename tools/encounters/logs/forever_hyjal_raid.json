@@ -52,7 +52,8 @@
      "16": 4897,
      "0": 72,
      "10": 5
-    }
+    },
+    "raw_dtps_each": 44.18746318216241
    },
    {
     "ability": 1250396,
@@ -82,7 +83,8 @@
     "hit_types": {
      "16": 89,
      "1": 25
-    }
+    },
+    "raw_dtps_each": 15.792816543984456
    },
    {
     "ability": 1,
@@ -116,7 +118,8 @@
      "0": 15,
      "8": 15,
      "4": 1
-    }
+    },
+    "raw_dtps_each": 15.342402933169781
    },
    {
     "ability": 1250494,
@@ -146,9 +149,89 @@
     "hit_types": {
      "1": 1,
      "16": 2
-    }
+    },
+    "raw_dtps_each": 0.7874665597458198
    }
   ],
+  "raw_dtps_others_each": 76.11014921906246,
+  "schools_others_each": {
+   "1": {
+    "landed": 10.454077085499042,
+    "raw": 15.342402933169781
+   },
+   "8": {
+    "landed": 54.215649406178095,
+    "raw": 60.767746285892684
+   }
+  },
+  "add_tank_abilities": [
+   {
+    "ability": 1,
+    "name": "Melee",
+    "source": "Treant",
+    "tick": false,
+    "school": "1",
+    "hits": 1510,
+    "fights": 6,
+    "hit_types": {
+     "8": 84,
+     "1": 851,
+     "0": 106,
+     "4": 191,
+     "7": 241,
+     "2": 37
+    },
+    "dtps": 354.99317948266025,
+    "raw_dtps": 1088.281455402993
+   },
+   {
+    "ability": 1330887,
+    "name": "Thorns Aura",
+    "source": "Bandalar, Summit Guardian",
+    "tick": false,
+    "school": "8",
+    "hits": 388,
+    "fights": 6,
+    "hit_types": {
+     "16": 307,
+     "1": 72,
+     "4": 4,
+     "0": 5
+    },
+    "dtps": 33.6554112957672,
+    "raw_dtps": 44.05770164952373
+   },
+   {
+    "ability": 1250396,
+    "name": "Heaven's Wrath",
+    "source": "Bandalar, Summit Guardian",
+    "tick": false,
+    "school": "8",
+    "hits": 10,
+    "fights": 4,
+    "hit_types": {
+     "16": 10
+    },
+    "dtps": 18.200184550890963,
+    "raw_dtps": 24.342655799478973
+   },
+   {
+    "ability": 1250494,
+    "name": "Wild Slash",
+    "source": "Bandalar, Summit Guardian",
+    "tick": false,
+    "school": "8",
+    "hits": 2,
+    "fights": 2,
+    "hit_types": {
+     "1": 1,
+     "16": 1
+    },
+    "dtps": 7.0360937553484435,
+    "raw_dtps": 9.214435171583531
+   }
+  ],
+  "seconds_total": 1373.063,
   "deaths_others_mean": 0.6666666666666666,
   "deaths_tanks_mean": 0.16666666666666666,
   "deathless_fights": 3,
@@ -228,7 +311,8 @@
      "1": 1342,
      "0": 184,
      "10": 16
-    }
+    },
+    "raw_dtps_each": 65.71061585479866
    },
    {
     "ability": 1271848,
@@ -261,7 +345,8 @@
      "1": 901,
      "8": 17,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 73.69406875891286
    },
    {
     "ability": 1,
@@ -294,9 +379,75 @@
      "0": 3,
      "7": 1,
      "2": 1
-    }
+    },
+    "raw_dtps_each": 3.837482484530333
    }
   ],
+  "raw_dtps_others_each": 143.24216709824185,
+  "schools_others_each": {
+   "1": {
+    "landed": 52.27806396862139,
+    "raw": 77.5315512434432
+   },
+   "8": {
+    "landed": 58.48452707774111,
+    "raw": 65.71061585479866
+   }
+  },
+  "add_tank_abilities": [
+   {
+    "ability": 1,
+    "name": "Melee",
+    "source": "Foglurker",
+    "tick": false,
+    "school": "1",
+    "hits": 74,
+    "fights": 1,
+    "hit_types": {
+     "4": 26,
+     "8": 4,
+     "1": 30,
+     "0": 6,
+     "7": 8
+    },
+    "dtps": 41.74522428942407,
+    "raw_dtps": 127.74358791931984
+   },
+   {
+    "ability": 1271867,
+    "name": "Writhing Agony",
+    "source": "Mist-Forgotten Horror",
+    "tick": false,
+    "school": "8",
+    "hits": 62,
+    "fights": 1,
+    "hit_types": {
+     "16": 43,
+     "1": 11,
+     "0": 2,
+     "4": 6
+    },
+    "dtps": 10.560812493330014,
+    "raw_dtps": 15.214239977233111
+   },
+   {
+    "ability": 1271848,
+    "name": "Gruesome Wail",
+    "source": "Old Gloomlurker",
+    "tick": false,
+    "school": "1",
+    "hits": 8,
+    "fights": 1,
+    "hit_types": {
+     "4": 4,
+     "8": 1,
+     "1": 3
+    },
+    "dtps": 3.3787188882169494,
+    "raw_dtps": 10.42741275657216
+   }
+  ],
+  "seconds_total": 1349.328,
   "deaths_others_mean": 1.3333333333333333,
   "deaths_tanks_mean": 0.5,
   "deathless_fights": 3,
@@ -374,7 +525,8 @@
     "raw_p95": 2279.75,
     "hit_types": {
      "1": 706
-    }
+    },
+    "raw_dtps_each": 17.605129121351446
    },
    {
     "ability": 1294592,
@@ -405,7 +557,8 @@
      "1": 374,
      "10": 2,
      "0": 5
-    }
+    },
+    "raw_dtps_each": 14.354722293466894
    },
    {
     "ability": 1291152,
@@ -435,7 +588,8 @@
     "hit_types": {
      "1": 47,
      "16": 59
-    }
+    },
+    "raw_dtps_each": 6.767583033916672
    },
    {
     "ability": 1313148,
@@ -465,7 +619,8 @@
     "hit_types": {
      "16": 170,
      "1": 46
-    }
+    },
+    "raw_dtps_each": 5.102943947427414
    },
    {
     "ability": 1,
@@ -499,7 +654,8 @@
      "7": 9,
      "15": 1,
      "8": 2
-    }
+    },
+    "raw_dtps_each": 5.125720855336594
    },
    {
     "ability": 1291107,
@@ -528,7 +684,8 @@
     "raw_p95": 1116.0,
     "hit_types": {
      "1": 192
-    }
+    },
+    "raw_dtps_each": 4.069527680026882
    },
    {
     "ability": 1291138,
@@ -557,7 +714,8 @@
     "raw_p95": 1674.0,
     "hit_types": {
      "1": 118
-    }
+    },
+    "raw_dtps_each": 3.8317679250312513
    },
    {
     "ability": 1290729,
@@ -586,7 +744,8 @@
     "raw_p95": 344.0,
     "hit_types": {
      "1": 308
-    }
+    },
+    "raw_dtps_each": 2.4278259022067274
    },
    {
     "ability": 1291143,
@@ -615,7 +774,8 @@
     "raw_p95": 2977.0,
     "hit_types": {
      "1": 31
-    }
+    },
+    "raw_dtps_each": 2.114700704441183
    },
    {
     "ability": 1291139,
@@ -644,7 +804,8 @@
     "raw_p95": 2233.0,
     "hit_types": {
      "1": 69
-    }
+    },
+    "raw_dtps_each": 2.9486700840736
    },
    {
     "ability": 1289449,
@@ -675,7 +836,8 @@
      "1": 118,
      "0": 2,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 2.7840530756032256
    },
    {
     "ability": 1291088,
@@ -704,9 +866,590 @@
     "raw_p95": 8023.0,
     "hit_types": {
      "1": 16
-    }
+    },
+    "raw_dtps_each": 2.9414749642713036
+   },
+   {
+    "ability": 1294122,
+    "name": "Time-Lost Arrow",
+    "source": "Archer",
+    "tick": false,
+    "school": "1",
+    "share": 0.025415230335318083,
+    "dtps_each": 1.6911052118766865,
+    "fights": 6,
+    "casts_per_fight": 26.0,
+    "casts_per_second": 0.07364610537543732,
+    "tick_seconds": 0,
+    "landed_share": 0.95,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.1111111111111111,
+    "hits_per_target": 1.0,
+    "first": 26.3925,
+    "gap": 2.9145000000000003,
+    "gap_p10": 2.0275,
+    "gap_p90": 37.408,
+    "landed_median": 354.0,
+    "raw_p05": 517.0,
+    "raw_median": 529.0,
+    "raw_p95": 542.0,
+    "hit_types": {
+     "1": 209,
+     "0": 11
+    },
+    "raw_dtps_each": 2.5352027537785777
+   },
+   {
+    "ability": 1294189,
+    "name": "Poison Spear",
+    "source": "Dryad",
+    "tick": false,
+    "school": "8",
+    "share": 0.010144603124860098,
+    "dtps_each": 0.6750122265479253,
+    "fights": 6,
+    "casts_per_fight": 2.0,
+    "casts_per_second": 0.006879031820782607,
+    "tick_seconds": 0,
+    "landed_share": 0.9642857142857143,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.17777777777777784,
+    "hits_per_target": 1.0,
+    "first": 149.058,
+    "gap": 59.552,
+    "gap_p10": 12.019,
+    "gap_p90": 178.093,
+    "landed_median": 1087.0,
+    "raw_p05": 1087.0,
+    "raw_median": 1087.0,
+    "raw_p95": 1087.0,
+    "hit_types": {
+     "1": 27,
+     "0": 1
+    },
+    "raw_dtps_each": 0.6725145575719688
+   },
+   {
+    "ability": 3,
+    "name": "Falling",
+    "source": "Environment",
+    "tick": false,
+    "school": "1",
+    "share": 0.008563576818042503,
+    "dtps_each": 0.5698122424321833,
+    "fights": 6,
+    "casts_per_fight": 3.5,
+    "casts_per_second": 0.008902276473953962,
+    "tick_seconds": 0,
+    "landed_share": 1.0,
+    "hit_fraction": 0.08496732026143791,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.2339869281045752,
+    "hits_per_target": 1.0,
+    "first": 110.9675,
+    "gap": 43.36,
+    "gap_p10": 18.557000000000002,
+    "gap_p90": 169.14499999999998,
+    "landed_median": 108.0,
+    "raw_p05": 13.0,
+    "raw_median": 108.0,
+    "raw_p95": 2018.0,
+    "hit_types": {
+     "1": 51
+    },
+    "raw_dtps_each": 0.5698122424321833
+   },
+   {
+    "ability": 1313151,
+    "name": "Fel Kindling",
+    "source": "Environment",
+    "tick": false,
+    "school": "4",
+    "share": 0.006837224198552936,
+    "dtps_each": 0.4549423839324634,
+    "fights": 6,
+    "casts_per_fight": 3.5,
+    "casts_per_second": 0.007283680751416877,
+    "tick_seconds": 0,
+    "landed_share": 0.08374384236453201,
+    "hit_fraction": 0.2565359477124183,
+    "hit_fraction_p10": 0.0954248366013072,
+    "hit_fraction_p90": 0.3333333333333333,
+    "hits_per_target": 5.5,
+    "first": 13.411,
+    "gap": 30.126,
+    "gap_p10": 2.9948,
+    "gap_p90": 232.2337,
+    "landed_median": 349.5,
+    "raw_p05": 515.0,
+    "raw_median": 515.0,
+    "raw_p95": 515.0,
+    "hit_types": {
+     "0": 744,
+     "16": 68
+    },
+    "raw_dtps_each": 0.8024620875045265
+   },
+   {
+    "ability": 1291383,
+    "name": "Arcane Bloom",
+    "source": "Environment",
+    "tick": true,
+    "school": "64",
+    "share": 0.005644653059256632,
+    "dtps_each": 0.37558983655872913,
+    "fights": 5,
+    "casts_per_fight": 3.0,
+    "casts_per_second": 0.0060697339595140645,
+    "tick_seconds": 1.0025,
+    "landed_share": 1.0,
+    "hit_fraction": 0.058823529411764705,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.1111111111111111,
+    "hits_per_target": 1.0,
+    "first": 166.722,
+    "gap": 48.705,
+    "gap_p10": 3.9457,
+    "gap_p90": 107.4122,
+    "landed_median": 688.5,
+    "raw_p05": 937.0,
+    "raw_median": 937.0,
+    "raw_p95": 937.0,
+    "hit_types": {
+     "16": 23,
+     "1": 1
+    },
+    "raw_dtps_each": 0.5152988984523641
+   },
+   {
+    "ability": 1294208,
+    "name": "Slow Poison",
+    "source": "Dryad",
+    "tick": true,
+    "school": "8",
+    "share": 0.003346637693237505,
+    "dtps_each": 0.22268208356279234,
+    "fights": 6,
+    "casts_per_fight": 1.5,
+    "casts_per_second": 0.004451138236976981,
+    "tick_seconds": 0.997,
+    "landed_share": 1.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.16666666666666666,
+    "hits_per_target": 2.0,
+    "first": 184.8855,
+    "gap": 178.09,
+    "gap_p10": 19.3524,
+    "gap_p90": 196.9846,
+    "landed_median": 172.0,
+    "raw_p05": 172.0,
+    "raw_median": 172.0,
+    "raw_p95": 172.0,
+    "hit_types": {
+     "1": 56
+    },
+    "raw_dtps_each": 0.22071144565515702
+   },
+   {
+    "ability": 1313153,
+    "name": "Curse of the Mountain",
+    "source": "Basaltus",
+    "tick": true,
+    "school": "32",
+    "share": 0.0030373888098739242,
+    "dtps_each": 0.20210495750399554,
+    "fights": 4,
+    "casts_per_fight": 1.5,
+    "casts_per_second": 0.0032371914450741676,
+    "tick_seconds": 2.0004999999999997,
+    "landed_share": 1.0,
+    "hit_fraction": 0.058823529411764705,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.130718954248366,
+    "hits_per_target": 3.0,
+    "first": 95.49799999999999,
+    "gap": 23.68,
+    "gap_p10": 15.2913,
+    "gap_p90": 171.38900000000004,
+    "landed_median": 283.0,
+    "raw_p05": 252.0,
+    "raw_median": 268.0,
+    "raw_p95": 280.5,
+    "hit_types": {
+     "1": 31
+    },
+    "raw_dtps_each": 0.18998324293261076
+   },
+   {
+    "ability": 1290729,
+    "name": "Fel Kindling",
+    "source": "Vaelorian",
+    "tick": false,
+    "school": "4",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 5,
+    "casts_per_fight": 1.0,
+    "casts_per_second": 0.002832542514439897,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.056862745098039215,
+    "hits_per_target": 1.0,
+    "first": 13.486,
+    "gap": 214.846,
+    "gap_p10": 193.4092,
+    "gap_p90": 236.2828,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "14": 7
+    },
+    "raw_dtps_each": 0.0
+   },
+   {
+    "ability": 1313148,
+    "name": "Fel Fire",
+    "source": "Vaelorian",
+    "tick": false,
+    "school": "4",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 1,
+    "casts_per_fight": 1.0,
+    "casts_per_second": 0.00040464893063427095,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.058823529411764705,
+    "hit_fraction_p10": 0.058823529411764705,
+    "hit_fraction_p90": 0.058823529411764705,
+    "hits_per_target": 1.0,
+    "first": 11.995,
+    "gap": 0,
+    "gap_p10": 0,
+    "gap_p90": 0,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "0": 1
+    },
+    "raw_dtps_each": 0.0
+   },
+   {
+    "ability": 1313330,
+    "name": "Arcane Bloom",
+    "source": "Astraea",
+    "tick": false,
+    "school": "64",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 4,
+    "casts_per_fight": 1.0,
+    "casts_per_second": 0.0016185957225370838,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.05784313725490196,
+    "hits_per_target": 1.0,
+    "first": 178.32600000000002,
+    "gap": 0,
+    "gap_p10": 0,
+    "gap_p90": 0,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "14": 4
+    },
+    "raw_dtps_each": 0.0
+   },
+   {
+    "ability": 1290793,
+    "name": "Chaos Brand",
+    "source": "Vaelorian",
+    "tick": false,
+    "school": "4",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 1,
+    "casts_per_fight": 1.0,
+    "casts_per_second": 0.00040464893063427095,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.058823529411764705,
+    "hit_fraction_p10": 0.058823529411764705,
+    "hit_fraction_p90": 0.058823529411764705,
+    "hits_per_target": 1.0,
+    "first": 282.687,
+    "gap": 0,
+    "gap_p10": 0,
+    "gap_p90": 0,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "14": 1
+    },
+    "raw_dtps_each": 0.0
+   },
+   {
+    "ability": 1294208,
+    "name": "Slow Poison",
+    "source": "Dryad",
+    "tick": false,
+    "school": "8",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 3,
+    "casts_per_fight": 1.0,
+    "casts_per_second": 0.0016185957225370838,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.05555555555555555,
+    "hits_per_target": 1.0,
+    "first": 206.912,
+    "gap": 192.612,
+    "gap_p10": 192.612,
+    "gap_p90": 192.612,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "0": 1,
+     "14": 3
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 75.58010481548058,
+  "schools_others_each": {
+   "1": {
+    "landed": 16.71298009465524,
+    "raw": 24.806229580553616
+   },
+   "124": {
+    "landed": 14.454285336591028,
+    "raw": 14.354722293466894
+   },
+   "32": {
+    "landed": 0.20210495750399554,
+    "raw": 0.18998324293261076
+   },
+   "4": {
+    "landed": 7.369429599545067,
+    "raw": 8.333231937138667
+   },
+   "64": {
+    "landed": 26.306595374486623,
+    "raw": 27.002711758161666
+   },
+   "8": {
+    "landed": 0.8976943101107175,
+    "raw": 0.8932260032271259
+   }
+  },
+  "add_tank_abilities": [
+   {
+    "ability": 1,
+    "name": "Melee",
+    "source": "Dryad",
+    "tick": false,
+    "school": "1",
+    "hits": 11,
+    "fights": 1,
+    "hit_types": {
+     "1": 9,
+     "7": 1,
+     "2": 1
+    },
+    "dtps": 5.682484932897068,
+    "raw_dtps": 7.845333467137245
+   },
+   {
+    "ability": 1294592,
+    "name": "Chaotic Attack",
+    "source": "Vaelorian",
+    "tick": false,
+    "school": "124",
+    "hits": 4,
+    "fights": 1,
+    "hit_types": {
+     "1": 4
+    },
+    "dtps": 3.213317158166746,
+    "raw_dtps": 2.7111478352496157
+   },
+   {
+    "ability": 1291152,
+    "name": "Prismatic Aegis",
+    "source": "Astraea",
+    "tick": false,
+    "school": "64",
+    "hits": 2,
+    "fights": 1,
+    "hit_types": {
+     "1": 2
+    },
+    "dtps": 2.4497446260598763,
+    "raw_dtps": 2.2267830652803933
+   },
+   {
+    "ability": 1294938,
+    "name": "Phasic Rend",
+    "source": "Environment",
+    "tick": false,
+    "school": "64",
+    "hits": 6,
+    "fights": 1,
+    "hit_types": {
+     "1": 6
+    },
+    "dtps": 2.4367958602795796,
+    "raw_dtps": 2.2142389484307308
+   },
+   {
+    "ability": 1313148,
+    "name": "Fel Fire",
+    "source": "Vaelorian",
+    "tick": true,
+    "school": "4",
+    "hits": 4,
+    "fights": 1,
+    "hit_types": {
+     "16": 3,
+     "1": 1
+    },
+    "dtps": 1.714092870166772,
+    "raw_dtps": 1.6687721899357335
+   },
+   {
+    "ability": 1291143,
+    "name": "Arcane Bloom",
+    "source": "Astraea",
+    "tick": false,
+    "school": "64",
+    "hits": 1,
+    "fights": 1,
+    "hit_types": {
+     "1": 1
+    },
+    "dtps": 1.3252252478272375,
+    "raw_dtps": 1.2046398664982247
+   },
+   {
+    "ability": 1291107,
+    "name": "Avalanche Wave",
+    "source": "Basaltus",
+    "tick": false,
+    "school": "1",
+    "hits": 2,
+    "fights": 1,
+    "hit_types": {
+     "1": 2
+    },
+    "dtps": 0.5911920876566699,
+    "raw_dtps": 0.9031764131756929
+   },
+   {
+    "ability": 1289449,
+    "name": "Glaive",
+    "source": "Huntress",
+    "tick": false,
+    "school": "1",
+    "hits": 2,
+    "fights": 1,
+    "hit_types": {
+     "1": 2
+    },
+    "dtps": 0.45927653626989756,
+    "raw_dtps": 0.6887124799395292
+   },
+   {
+    "ability": 1291138,
+    "name": "Avalanche Wave",
+    "source": "Basaltus",
+    "tick": false,
+    "school": "1",
+    "hits": 1,
+    "fights": 1,
+    "hit_types": {
+     "1": 1
+    },
+    "dtps": 0.4398533875994525,
+    "raw_dtps": 0.6773823098817696
+   },
+   {
+    "ability": 1294122,
+    "name": "Time-Lost Arrow",
+    "source": "Archer",
+    "tick": false,
+    "school": "1",
+    "hits": 2,
+    "fights": 1,
+    "hit_types": {
+     "1": 2
+    },
+    "dtps": 0.27677986855384135,
+    "raw_dtps": 0.43176040898676715
+   },
+   {
+    "ability": 1294208,
+    "name": "Slow Poison",
+    "source": "Dryad",
+    "tick": true,
+    "school": "8",
+    "hits": 2,
+    "fights": 1,
+    "hit_types": {
+     "1": 2
+    },
+    "dtps": 0.15295729577975442,
+    "raw_dtps": 0.13919923213818922
+   },
+   {
+    "ability": 3,
+    "name": "Falling",
+    "source": "Environment",
+    "tick": false,
+    "school": "1",
+    "hits": 1,
+    "fights": 1,
+    "hit_types": {
+     "1": 1
+    },
+    "dtps": 0.0060697339595140645,
+    "raw_dtps": 0.0060697339595140645
+   },
+   {
+    "ability": 1313151,
+    "name": "Fel Kindling",
+    "source": "Environment",
+    "tick": false,
+    "school": "4",
+    "hits": 5,
+    "fights": 1,
+    "hit_types": {
+     "0": 5
+    },
+    "dtps": 0.0,
+    "raw_dtps": 0.0
+   }
+  ],
+  "seconds_total": 2471.2780000000002,
   "deaths_others_mean": 5.666666666666667,
   "deaths_tanks_mean": 0.3333333333333333,
   "deathless_fights": 0,
@@ -792,7 +1535,8 @@
     "hit_types": {
      "1": 481,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 30.652843497275704
    },
    {
     "ability": 1272962,
@@ -826,7 +1570,8 @@
      "8": 10,
      "4": 1,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 18.718225164593722
    },
    {
     "ability": 1307008,
@@ -859,7 +1604,8 @@
      "0": 21,
      "4": 7,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 12.155423669133434
    },
    {
     "ability": 1272941,
@@ -891,7 +1637,8 @@
      "0": 16,
      "4": 27,
      "10": 2
-    }
+    },
+    "raw_dtps_each": 21.49420229741431
    },
    {
     "ability": 1272606,
@@ -920,7 +1667,8 @@
     "raw_p95": 2062.0,
     "hit_types": {
      "1": 118
-    }
+    },
+    "raw_dtps_each": 6.943966814530423
    },
    {
     "ability": 1272982,
@@ -954,7 +1702,8 @@
      "4": 13,
      "8": 9,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 6.045191777582558
    },
    {
     "ability": 1272771,
@@ -986,7 +1735,8 @@
      "4": 2,
      "0": 4,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 7.69941958190879
    },
    {
     "ability": 1272973,
@@ -1016,7 +1766,8 @@
     "hit_types": {
      "16": 9,
      "1": 3
-    }
+    },
+    "raw_dtps_each": 3.5123373875860535
    },
    {
     "ability": 1272982,
@@ -1045,7 +1796,8 @@
     "raw_p95": 654.0,
     "hit_types": {
      "1": 55
-    }
+    },
+    "raw_dtps_each": 0.9564235802633533
    },
    {
     "ability": 1,
@@ -1079,9 +1831,142 @@
      "15": 2,
      "0": 1,
      "2": 1
-    }
+    },
+    "raw_dtps_each": 1.4149007329184653
    }
   ],
+  "raw_dtps_others_each": 109.59293450320682,
+  "schools_others_each": {
+   "1": {
+    "landed": 42.4200242043973,
+    "raw": 75.2069482818936
+   },
+   "32": {
+    "landed": 1.6942107791702912,
+    "raw": 3.5123373875860535
+   },
+   "8": {
+    "landed": 29.92995359520574,
+    "raw": 30.873648833727156
+   }
+  },
+  "add_tank_abilities": [
+   {
+    "ability": 1272941,
+    "name": "Shoot",
+    "source": "Sylvestris Dusksong",
+    "tick": false,
+    "school": "1",
+    "hits": 97,
+    "fights": 2,
+    "hit_types": {
+     "1": 67,
+     "0": 10,
+     "4": 20
+    },
+    "dtps": 33.52830836701804,
+    "raw_dtps": 111.96692293466488
+   },
+   {
+    "ability": 1272771,
+    "name": "Charged Shot",
+    "source": "Sylvestris Dusksong",
+    "tick": false,
+    "school": "1",
+    "hits": 16,
+    "fights": 2,
+    "hit_types": {
+     "4": 6,
+     "1": 8,
+     "0": 2
+    },
+    "dtps": 20.40950040950041,
+    "raw_dtps": 68.8182610763256
+   },
+   {
+    "ability": 1272962,
+    "name": "Storm Leap",
+    "source": "Stormwraith",
+    "tick": false,
+    "school": "8",
+    "hits": 9,
+    "fights": 2,
+    "hit_types": {
+     "7": 2,
+     "1": 6,
+     "0": 1
+    },
+    "dtps": 8.553538876119521,
+    "raw_dtps": 8.848379170959817
+   },
+   {
+    "ability": 1307008,
+    "name": "Lightning Aura",
+    "source": "Stormwraith",
+    "tick": false,
+    "school": "8",
+    "hits": 100,
+    "fights": 2,
+    "hit_types": {
+     "16": 69,
+     "1": 31
+    },
+    "dtps": 8.20480304351272,
+    "raw_dtps": 9.83699241763758
+   },
+   {
+    "ability": 1,
+    "name": "Melee",
+    "source": "Sylvestris Dusksong",
+    "tick": false,
+    "school": "1",
+    "hits": 29,
+    "fights": 2,
+    "hit_types": {
+     "15": 4,
+     "4": 4,
+     "1": 6,
+     "8": 4,
+     "7": 9,
+     "0": 2
+    },
+    "dtps": 7.749861298248395,
+    "raw_dtps": 22.108266624395657
+   },
+   {
+    "ability": 1272982,
+    "name": "Rupture",
+    "source": "Stormwraith",
+    "tick": false,
+    "school": "1",
+    "hits": 28,
+    "fights": 2,
+    "hit_types": {
+     "4": 7,
+     "7": 9,
+     "1": 8,
+     "8": 2,
+     "0": 2
+    },
+    "dtps": 3.3853795144117727,
+    "raw_dtps": 11.84433700562733
+   },
+   {
+    "ability": 1272758,
+    "name": "Ricochet",
+    "source": "Sylvestris Dusksong",
+    "tick": false,
+    "school": "1",
+    "hits": 7,
+    "fights": 2,
+    "hit_types": {
+     "1": 7
+    },
+    "dtps": 2.6128768064251937,
+    "raw_dtps": 8.259226968904388
+   }
+  ],
+  "seconds_total": 1892.55,
   "deaths_others_mean": 6.666666666666667,
   "deaths_tanks_mean": 0,
   "deathless_fights": 0,
@@ -1165,7 +2050,8 @@
     "raw_p95": 800.0,
     "hit_types": {
      "1": 638
-    }
+    },
+    "raw_dtps_each": 25.668091130102358
    },
    {
     "ability": 1294848,
@@ -1197,7 +2083,8 @@
      "1": 252,
      "0": 2,
      "10": 2
-    }
+    },
+    "raw_dtps_each": 19.278392901289454
    },
    {
     "ability": 1293991,
@@ -1227,7 +2114,8 @@
     "hit_types": {
      "16": 1589,
      "1": 276
-    }
+    },
+    "raw_dtps_each": 14.19044001515245
    },
    {
     "ability": 1271047,
@@ -1258,7 +2146,8 @@
      "16": 64,
      "1": 8,
      "0": 1
-    }
+    },
+    "raw_dtps_each": 10.34559343885339
    },
    {
     "ability": 1271100,
@@ -1288,7 +2177,8 @@
     "hit_types": {
      "1": 41,
      "16": 46
-    }
+    },
+    "raw_dtps_each": 7.502346848386233
    },
    {
     "ability": 1294728,
@@ -1318,7 +2208,8 @@
     "hit_types": {
      "16": 16,
      "1": 17
-    }
+    },
+    "raw_dtps_each": 6.005738696850204
    },
    {
     "ability": 1270830,
@@ -1348,7 +2239,8 @@
     "hit_types": {
      "1": 10,
      "16": 12
-    }
+    },
+    "raw_dtps_each": 4.24219166448465
    },
    {
     "ability": 1271352,
@@ -1377,7 +2269,8 @@
     "raw_p95": 1751.3999999999999,
     "hit_types": {
      "1": 37
-    }
+    },
+    "raw_dtps_each": 3.2742100179356157
    },
    {
     "ability": 1294914,
@@ -1406,7 +2299,8 @@
     "raw_p95": 2015.3999999999962,
     "hit_types": {
      "1": 83
-    }
+    },
+    "raw_dtps_each": 3.4115149350373217
    },
    {
     "ability": 1271008,
@@ -1436,7 +2330,8 @@
     "hit_types": {
      "16": 17,
      "1": 1
-    }
+    },
+    "raw_dtps_each": 3.4395216372882884
    },
    {
     "ability": 1271414,
@@ -1465,7 +2360,8 @@
     "raw_p95": 2112.0,
     "hit_types": {
      "1": 51
-    }
+    },
+    "raw_dtps_each": 2.464744246810711
    },
    {
     "ability": 1294928,
@@ -1495,9 +2391,150 @@
     "hit_types": {
      "16": 8,
      "1": 2
-    }
+    },
+    "raw_dtps_each": 2.0114372370317386
+   },
+   {
+    "ability": 1,
+    "name": "Melee",
+    "source": "Anara Chillwind",
+    "tick": false,
+    "school": "1",
+    "share": 0.0034697749779382314,
+    "dtps_each": 0.3358230124688516,
+    "fights": 1,
+    "casts_per_fight": 1.0,
+    "casts_per_second": 0.0009336109269822895,
+    "tick_seconds": 0,
+    "landed_share": 1.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.05555555555555555,
+    "hits_per_target": 2.0,
+    "first": 15.103,
+    "gap": 0,
+    "gap_p10": 0,
+    "gap_p90": 0,
+    "landed_median": 3261.5,
+    "raw_p05": 3587.7,
+    "raw_median": 3693.0,
+    "raw_p95": 3798.3,
+    "hit_types": {
+     "15": 1,
+     "1": 1
+    },
+    "raw_dtps_each": 0.38025276254713136
+   },
+   {
+    "ability": 1271414,
+    "name": "Collapsing Star",
+    "source": "Anara Chillwind",
+    "tick": false,
+    "school": "64",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 6,
+    "casts_per_fight": 3.0,
+    "casts_per_second": 0.021473051320592657,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05263157894736842,
+    "hit_fraction_p90": 0.1111111111111111,
+    "hits_per_target": 1.0,
+    "first": 51.88249999999999,
+    "gap": 19.625,
+    "gap_p10": 4.256600000000001,
+    "gap_p90": 91.7068,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "14": 27,
+     "0": 3
+    },
+    "raw_dtps_each": 0.0
+   },
+   {
+    "ability": 1294914,
+    "name": "Umbral Collapse",
+    "source": "Umbral Void",
+    "tick": false,
+    "school": "32",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 6,
+    "casts_per_fight": 2.0,
+    "casts_per_second": 0.014937774831716632,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.08333333333333333,
+    "hits_per_target": 1.0,
+    "first": 104.7775,
+    "gap": 17.131,
+    "gap_p10": 1.5433,
+    "gap_p90": 35.47459999999999,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "14": 17,
+     "0": 4
+    },
+    "raw_dtps_each": 0.0
+   },
+   {
+    "ability": 1293991,
+    "name": "Singularity",
+    "source": "Anara Chillwind",
+    "tick": false,
+    "school": "32",
+    "share": 0.0,
+    "dtps_each": 0.0,
+    "fights": 1,
+    "casts_per_fight": 2.0,
+    "casts_per_second": 0.001867221853964579,
+    "tick_seconds": 0,
+    "landed_share": 0.0,
+    "hit_fraction": 0.05555555555555555,
+    "hit_fraction_p10": 0.05555555555555555,
+    "hit_fraction_p90": 0.05555555555555555,
+    "hits_per_target": 1.0,
+    "first": 153.183,
+    "gap": 1.623,
+    "gap_p10": 1.623,
+    "gap_p90": 1.623,
+    "landed_median": 0,
+    "raw_p05": 0,
+    "raw_median": 0,
+    "raw_p95": 0,
+    "hit_types": {
+     "10": 2
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 102.21447553176954,
+  "schools_others_each": {
+   "1": {
+    "landed": 0.3358230124688516,
+    "raw": 0.38025276254713136
+   },
+   "32": {
+    "landed": 32.094393706894,
+    "raw": 36.6727172812988
+   },
+   "64": {
+    "landed": 63.712673475521584,
+    "raw": 65.1615054879236
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 1071.11,
   "deaths_others_mean": 4.666666666666667,
   "deaths_tanks_mean": 0,
   "deathless_fights": 2,
@@ -1579,7 +2616,8 @@
     "hit_types": {
      "16": 216,
      "1": 156
-    }
+    },
+    "raw_dtps_each": 41.526845855713766
    },
    {
     "ability": 1331079,
@@ -1611,7 +2649,8 @@
      "1": 36,
      "10": 1,
      "0": 1
-    }
+    },
+    "raw_dtps_each": 19.651963402265665
    },
    {
     "ability": 1288471,
@@ -1641,7 +2680,8 @@
     "hit_types": {
      "1": 197,
      "0": 7
-    }
+    },
+    "raw_dtps_each": 16.72181495862968
    },
    {
     "ability": 1,
@@ -1674,7 +2714,8 @@
      "7": 5,
      "2": 6,
      "8": 1
-    }
+    },
+    "raw_dtps_each": 11.353025165059194
    },
    {
     "ability": 1288559,
@@ -1704,7 +2745,8 @@
     "hit_types": {
      "16": 73,
      "1": 19
-    }
+    },
+    "raw_dtps_each": 5.482847867157359
    },
    {
     "ability": 1300821,
@@ -1734,7 +2776,8 @@
     "hit_types": {
      "1": 45,
      "0": 2
-    }
+    },
+    "raw_dtps_each": 3.635211079372459
    },
    {
     "ability": 1306794,
@@ -1763,7 +2806,8 @@
     "raw_p95": 3163.0,
     "hit_types": {
      "1": 4
-    }
+    },
+    "raw_dtps_each": 1.0965522393777352
    },
    {
     "ability": 1288548,
@@ -1792,7 +2836,8 @@
     "raw_p95": 100.0,
     "hit_types": {
      "1": 118
-    }
+    },
+    "raw_dtps_each": 1.022709170459791
    },
    {
     "ability": 1306811,
@@ -1821,7 +2866,8 @@
     "raw_p95": 2458.4,
     "hit_types": {
      "1": 3
-    }
+    },
+    "raw_dtps_each": 0.624979307473352
    },
    {
     "ability": 1300821,
@@ -1850,7 +2896,8 @@
     "raw_p95": 1613.95,
     "hit_types": {
      "1": 2
-    }
+    },
+    "raw_dtps_each": 0.27812489220385334
    },
    {
     "ability": 1289941,
@@ -1880,7 +2927,8 @@
     "hit_types": {
      "14": 5,
      "1": 16
-    }
+    },
+    "raw_dtps_each": 0.04229509111732017
    },
    {
     "ability": 1288560,
@@ -1909,9 +2957,27 @@
     "raw_p95": 0,
     "hit_types": {
      "14": 7
-    }
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 101.43636902883017,
+  "schools_others_each": {
+   "1": {
+    "landed": 16.814552146120526,
+    "raw": 28.074840123688872
+   },
+   "64": {
+    "landed": 62.60765530748791,
+    "raw": 66.81367677640682
+   },
+   "8": {
+    "landed": 5.846516314551366,
+    "raw": 6.54785212873447
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 640.999,
   "deaths_others_mean": 6,
   "deaths_tanks_mean": 0,
   "deathless_fights": 0,
@@ -1985,7 +3051,8 @@
     "raw_p95": 146.0,
     "hit_types": {
      "1": 2777
-    }
+    },
+    "raw_dtps_each": 43.2241752300236
    },
    {
     "ability": 1287976,
@@ -2014,7 +3081,8 @@
     "raw_p95": 1231.0,
     "hit_types": {
      "1": 323
-    }
+    },
+    "raw_dtps_each": 43.779071141042884
    },
    {
     "ability": 1287976,
@@ -2045,7 +3113,8 @@
      "1": 76,
      "10": 2,
      "0": 4
-    }
+    },
+    "raw_dtps_each": 22.135830741275292
    },
    {
     "ability": 1294269,
@@ -2076,7 +3145,8 @@
      "16": 31,
      "1": 12,
      "0": 1
-    }
+    },
+    "raw_dtps_each": 16.321236644288934
    },
    {
     "ability": 1289053,
@@ -2106,7 +3176,8 @@
     "hit_types": {
      "1": 55,
      "0": 2
-    }
+    },
+    "raw_dtps_each": 10.701504261345523
    },
    {
     "ability": 1294444,
@@ -2135,7 +3206,8 @@
     "raw_p95": 169.0,
     "hit_types": {
      "1": 146
-    }
+    },
+    "raw_dtps_each": 2.579408761961154
    },
    {
     "ability": 1288847,
@@ -2165,7 +3237,8 @@
     "hit_types": {
      "16": 18,
      "1": 2
-    }
+    },
+    "raw_dtps_each": 3.402762227520287
    },
    {
     "ability": 1294353,
@@ -2196,7 +3269,8 @@
      "1": 11,
      "14": 2,
      "10": 4
-    }
+    },
+    "raw_dtps_each": 2.2643265698337762
    },
    {
     "ability": 1,
@@ -2226,7 +3300,8 @@
     "hit_types": {
      "1": 1,
      "0": 1
-    }
+    },
+    "raw_dtps_each": 0.5299109594869534
    },
    {
     "ability": 1289375,
@@ -2256,7 +3331,8 @@
     "hit_types": {
      "14": 17,
      "10": 26
-    }
+    },
+    "raw_dtps_each": 0.0
    },
    {
     "ability": 1294444,
@@ -2285,9 +3361,27 @@
     "raw_p95": 0,
     "hit_types": {
      "10": 12
-    }
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 144.93822653677842,
+  "schools_others_each": {
+   "1": {
+    "landed": 71.73461841706639,
+    "raw": 77.14631710315065
+   },
+   "16": {
+    "landed": 51.06213224294406,
+    "raw": 51.47067278933882
+   },
+   "4": {
+    "landed": 14.090049110587998,
+    "raw": 16.321236644288934
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 531.431,
   "deaths_others_mean": 8.5,
   "deaths_tanks_mean": 1,
   "deathless_fights": 0,
@@ -2371,7 +3465,8 @@
      "16": 35,
      "1": 2,
      "0": 1
-    }
+    },
+    "raw_dtps_each": 4.324065675039016
    },
    {
     "ability": 1258572,
@@ -2401,7 +3496,8 @@
     "hit_types": {
      "1": 24,
      "14": 5
-    }
+    },
+    "raw_dtps_each": 2.7196751580323943
    },
    {
     "ability": 1,
@@ -2433,7 +3529,8 @@
      "15": 1,
      "7": 1,
      "1": 1
-    }
+    },
+    "raw_dtps_each": 1.0298380021293232
    },
    {
     "ability": 1258277,
@@ -2463,7 +3560,8 @@
     "hit_types": {
      "1": 1,
      "0": 1
-    }
+    },
+    "raw_dtps_each": 0.3999690887379288
    },
    {
     "ability": 1259290,
@@ -2493,9 +3591,23 @@
     "hit_types": {
      "14": 29,
      "0": 2
-    }
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 8.473547923938662,
+  "schools_others_each": {
+   "1": {
+    "landed": 0.8786135732899467,
+    "raw": 1.429807090867252
+   },
+   "8": {
+    "landed": 7.758375678382721,
+    "raw": 7.043740833071411
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 1585.463,
   "deaths_others_mean": 5.166666666666667,
   "deaths_tanks_mean": 1.1666666666666667,
   "deathless_fights": 1,
@@ -2575,7 +3687,8 @@
     "raw_p95": 313.0,
     "hit_types": {
      "1": 7889
-    }
+    },
+    "raw_dtps_each": 90.3584894029623
    },
    {
     "ability": 1263086,
@@ -2606,7 +3719,8 @@
      "1": 567,
      "10": 2,
      "0": 4
-    }
+    },
+    "raw_dtps_each": 31.666796352755597
    },
    {
     "ability": 1263733,
@@ -2637,7 +3751,8 @@
      "1": 119,
      "14": 16,
      "0": 4
-    }
+    },
+    "raw_dtps_each": 9.222479685600499
    },
    {
     "ability": 1263738,
@@ -2667,7 +3782,8 @@
     "hit_types": {
      "16": 66,
      "1": 13
-    }
+    },
+    "raw_dtps_each": 3.3738324462468006
    },
    {
     "ability": 1,
@@ -2697,7 +3813,8 @@
     "hit_types": {
      "1": 1,
      "7": 1
-    }
+    },
+    "raw_dtps_each": 0.18331212881567632
    },
    {
     "ability": 1263129,
@@ -2726,7 +3843,8 @@
     "raw_p95": 0,
     "hit_types": {
      "7": 1
-    }
+    },
+    "raw_dtps_each": 0.0
    },
    {
     "ability": 1263738,
@@ -2755,9 +3873,23 @@
     "raw_p95": 0,
     "hit_types": {
      "0": 1
-    }
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 134.8049100163809,
+  "schools_others_each": {
+   "1": {
+    "landed": 84.8083559610295,
+    "raw": 122.20859788453357
+   },
+   "32": {
+    "landed": 12.199816283654805,
+    "raw": 12.5963121318473
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 1394.263,
   "deaths_others_mean": 1.5,
   "deaths_tanks_mean": 0.5,
   "deathless_fights": 1,
@@ -2837,7 +3969,8 @@
      "1": 44,
      "0": 11,
      "10": 6
-    }
+    },
+    "raw_dtps_each": 43.95025755224693
    },
    {
     "ability": 1289435,
@@ -2868,7 +4001,8 @@
      "16": 87,
      "0": 2,
      "1": 3
-    }
+    },
+    "raw_dtps_each": 13.468833940353093
    },
    {
     "ability": 1289433,
@@ -2897,7 +4031,8 @@
     "raw_p95": 752.0,
     "hit_types": {
      "1": 192
-    }
+    },
+    "raw_dtps_each": 6.939169989321393
    },
    {
     "ability": 1269404,
@@ -2929,7 +4064,8 @@
      "1": 29,
      "0": 1,
      "10": 1
-    }
+    },
+    "raw_dtps_each": 3.6173216655635443
    },
    {
     "ability": 1269546,
@@ -2960,7 +4096,8 @@
      "0": 1,
      "14": 4,
      "1": 13
-    }
+    },
+    "raw_dtps_each": 2.91256221352309
    },
    {
     "ability": 1294620,
@@ -2989,7 +4126,8 @@
     "raw_p95": 567.0,
     "hit_types": {
      "1": 1
-    }
+    },
+    "raw_dtps_each": 0.03117480178709139
    },
    {
     "ability": 1294620,
@@ -3019,7 +4157,8 @@
     "hit_types": {
      "10": 4,
      "14": 2
-    }
+    },
+    "raw_dtps_each": 0.0
    },
    {
     "ability": 1289433,
@@ -3049,9 +4188,19 @@
     "hit_types": {
      "0": 1,
      "10": 2
-    }
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 70.91932016279515,
+  "schools_others_each": {
+   "32": {
+    "landed": 56.53624529807564,
+    "raw": 70.91932016279515
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 1026.853,
   "deaths_others_mean": 2,
   "deaths_tanks_mean": 0.25,
   "deathless_fights": 2,
@@ -3125,7 +4274,8 @@
     "raw_p95": 1949.0,
     "hit_types": {
      "1": 46
-    }
+    },
+    "raw_dtps_each": 16.870757731131715
    },
    {
     "ability": 1,
@@ -3157,7 +4307,8 @@
      "1": 51,
      "7": 7,
      "0": 2
-    }
+    },
+    "raw_dtps_each": 9.125892053659252
    },
    {
     "ability": 1289130,
@@ -3186,7 +4337,8 @@
     "raw_p95": 2058.2,
     "hit_types": {
      "1": 12
-    }
+    },
+    "raw_dtps_each": 4.760453508569994
    },
    {
     "ability": 1280471,
@@ -3215,7 +4367,8 @@
     "raw_p95": 948.0,
     "hit_types": {
      "1": 1
-    }
+    },
+    "raw_dtps_each": 0.20666345771508698
    },
    {
     "ability": 1289133,
@@ -3245,7 +4398,8 @@
     "hit_types": {
      "14": 4,
      "0": 2
-    }
+    },
+    "raw_dtps_each": 0.0
    },
    {
     "ability": 1289130,
@@ -3274,9 +4428,27 @@
     "raw_p95": 0,
     "hit_types": {
      "10": 1
-    }
+    },
+    "raw_dtps_each": 0.0
    }
   ],
+  "raw_dtps_others_each": 30.963766751076047,
+  "schools_others_each": {
+   "1": {
+    "landed": 7.002141626380373,
+    "raw": 9.125892053659252
+   },
+   "64": {
+    "landed": 0.20666345771508698,
+    "raw": 0.20666345771508698
+   },
+   "8": {
+    "landed": 22.173811815917798,
+    "raw": 21.63121123970171
+   }
+  },
+  "add_tank_abilities": [],
+  "seconds_total": 286.698,
   "deaths_others_mean": 2,
   "deaths_tanks_mean": 1,
   "deathless_fights": 0,
