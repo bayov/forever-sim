@@ -414,7 +414,8 @@ says where the cliff falls, and a small change in DTPS swings the result.
 
 ## Scoring survival
 
-**Healing needed** (the user's ruling): the stand-in healer's HPS at which the tank dies in 5% of fights.
+**Healing needed** (the user's ruling): the stand-in healer's HPS at which the tank dies in 5% of fights. On a boss
+with the logs' reactive rates it has their shape since 2026-12-14 ([On the reactive shape](#healing-needed-on-the-reactive-shape)).
 It's one number per build that doesn't depend on picking a healer, and it counts both damage taken and
 spikes (a spiky build needs more healing to stay at 5%). TMI and DTPS stay next to it. It comes from a
 replay of each iteration (see [The optimizer's objective](#the-optimizers-objective)), checked against the
@@ -594,7 +595,28 @@ different things, and the main session ruled each fix:
   counts are small: 3 of 12 has a 95% interval of 5 to 57%. Gharalis's deaths came 10 to 25 s into a stretch, under
   a bite and its bleed, where the logs' raids handed him over when a tank ran low (`handoffHealth` 10th percentile
   0.24). With the health handoffs ([Tank swaps](#tank-swaps), same day) the Balanced presets die in 7 to 13.5% of
-  Gharalis's kills and 0.5 to 8% of Kathris's (fewer bolts on the main tank).
+  Gharalis's kills and 0.5 to 8% of Kathris's (fewer bolts on the main tank). Since the reactive shape (below) the
+  badge is k, healing needed's own scale of those rates.
+
+### Healing needed on the reactive shape
+
+**Since 2026-12-14 healing needed heals the way the logs' raids healed** (the user's choice), on a boss with
+`reactiveHealing`: each fight's replay heals at k × the logs' rate for the tank's state at each stand-in heal (the
+stream still times the heals; their size is k × the state's rate × the seconds since the last), and the engine
+bisects the least k each fight lives through (`TankScore.survive_scale`; `tankScore.atLogsRates` turns the heals into
+the rates, `leastHps` searches k, and `replayFrom`'s restart holds since health only grows with k). k's 95th
+percentile, as healing needed was, is **the scale of the logs' healing the tank needs**.
+
+**In HPS, so the healer price still applies**: healing needed = k at 5% deaths × R̄, R̄ the mean over the run's fights
+of each fight's rates weighed by the seconds each heal covers (`TankScore.reactive_hps`, `tankscore.Survival`): the
+HPS the stand-in heals at k = 1, the logs' healing in the states this tank's fights had. Its error is k's times R̄.
+Healing needed's vector (tankbench `-vectors`) is each fight's k × R̄, so its quantile is the same number. A boss
+without rates keeps the flat stream's HPS. `-bisect`'s whole-sim check is the flat stream's, so it checks only a boss
+without rates.
+
+**The badge is k** (tankbench's "Logs' healing x", `Score.Scale`): "needs X% more healing than real raids gave
+(± Y%)", X = 100 (k − 1), marked when k − 2 SE > 1 (`Score.MoreThanLogs`, tankheal.py `more_than_logs`), on the boss
+the preset needs the most on. The Death column stays the share of fights that die at k = 1.
 - **Two-tank swaps** ([Tank swaps](#tank-swaps)): `tank_swap_seconds` did nothing in the tank bench (a swap needs
   two tanks, `player_death.go`), so Gharalis was a 25 s health pool test.
 - **The report shows gaps.** The score's zero point is arbitrary (it moves with the DPS slot and the weights), so

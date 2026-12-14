@@ -282,7 +282,8 @@ func (rsrc *raidSimResultCombiner) combineUnitMetrics(base *proto.UnitMetrics, a
 		// The threads' iterations follow one another in seed order, so the lists stay in it.
 		base.TankScore.SurviveHps = append(base.TankScore.SurviveHps, add.TankScore.SurviveHps...)
 		base.TankScore.SafeDpsEach = append(base.TankScore.SafeDpsEach, add.TankScore.SafeDpsEach...)
-		base.TankScore.DiesAtLogsHealing = append(base.TankScore.DiesAtLogsHealing, add.TankScore.DiesAtLogsHealing...)
+		base.TankScore.SurviveScale = append(base.TankScore.SurviveScale, add.TankScore.SurviveScale...)
+		base.TankScore.ReactiveHps = append(base.TankScore.ReactiveHps, add.TankScore.ReactiveHps...)
 		rsrc.combineDistMetrics(base.TankScore.SafeDps, add.TankScore.SafeDps, isLast, weight)
 	}
 	rsrc.combineDistMetrics(base.Hps, add.Hps, isLast, weight)

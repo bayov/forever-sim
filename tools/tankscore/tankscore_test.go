@@ -530,3 +530,38 @@ func TestSwapFight(t *testing.T) {
 		t.Error("no figures, still set")
 	}
 }
+
+// On a boss with the logs' reactive rates healing needed is the least scale k of them at 5% deaths
+// times their mean over the fights, and the badge is k: marked when k − 2 SE > 1.
+func TestNeededOnTheReactiveShape(t *testing.T) {
+	n := 1000
+	ts := &proto.TankScore{SafeDpsEach: make([]float64, n), SafeDps: &proto.DistributionMetrics{}}
+	for i := range n {
+		ts.SurviveScale = append(ts.SurviveScale, 0.5+float64(i)/1000) // the 95th percentile: 1.449
+		ts.ReactiveHps = append(ts.ReactiveHps, 500+float64(i%3)*100)  // mean 600
+	}
+	o := Default(1)
+	s := o.Score(&proto.UnitMetrics{TankScore: ts}, int32(n))
+	if !s.Reactive || math.Abs(s.Scale-1.449) > 1e-9 || math.Abs(s.LogsHps-600) > 0.5 {
+		t.Fatalf("k %.4f at %.1f HPS, want 1.449 at 600", s.Scale, s.LogsHps)
+	}
+	if math.Abs(s.Needed-s.Scale*s.LogsHps) > 1e-9 || math.Abs(s.NeededErr-s.ScaleErr*s.LogsHps) > 1e-9 || s.ScaleErr <= 0 {
+		t.Errorf("healing needed %.1f ± %.2f, want k × the rates' mean %.1f ± %.2f", s.Needed, s.NeededErr, s.Scale*s.LogsHps, s.ScaleErr*s.LogsHps)
+	}
+	if !s.MoreThanLogs() {
+		t.Error("k 1.45 well over 1: should be marked")
+	}
+	if d, ok := DiesAtLogsHealing(&proto.UnitMetrics{TankScore: ts}); !ok || math.Abs(d-0.499) > 1e-9 {
+		t.Errorf("deaths at the logs' healing %.3f, want the share of k over 1, 0.499", d)
+	}
+	for i := range ts.SurviveScale {
+		ts.SurviveScale[i] -= 0.45 // k 0.999
+	}
+	if s := o.Score(&proto.UnitMetrics{TankScore: ts}, int32(n)); s.MoreThanLogs() {
+		t.Errorf("k %.3f ± %.3f isn't over 1 beyond its noise", s.Scale, s.ScaleErr)
+	}
+	// Paired runs pair on k.
+	if _, _, ok := o.PairedDiff(ts, ts); !ok {
+		t.Error("two reactive runs should pair")
+	}
+}

@@ -95,19 +95,34 @@ func (e *Encounter) HealingModel(h Healing) *proto.HealingModel {
 }
 
 // DiesAtLogsHealing is the share of iterations the tank died in with its stand-in heals at the logs'
-// reactive rates (ReactiveHealing), and whether the run had them.
+// reactive rates (ReactiveHealing): its least scale of them over 1. ok is whether the run had them.
 func DiesAtLogsHealing(m *proto.UnitMetrics) (float64, bool) {
-	d := m.GetTankScore().GetDiesAtLogsHealing()
+	d := m.GetTankScore().GetSurviveScale()
 	if len(d) == 0 {
 		return 0, false
 	}
 	n := 0
-	for _, dies := range d {
-		if dies {
+	for _, k := range d {
+		if k > 1 {
 			n++
 		}
 	}
 	return float64(n) / float64(len(d)), true
+}
+
+// Survival is each iteration's least healing it lives through and what one unit of it is in HPS:
+// the stand-in HPS and 1 on a boss with the flat stream; on one with the logs' reactive rates the
+// scale k of them and the rates' mean over the fights (TankScore.survive_scale, reactive_hps), so
+// healing needed is k's quantile times that mean (docs/tank_sim.md, Healing needed).
+func Survival(ts *proto.TankScore) (values []float64, perUnit float64) {
+	if k := ts.GetSurviveScale(); len(k) > 0 {
+		sum := 0.0
+		for _, r := range ts.GetReactiveHps() {
+			sum += r
+		}
+		return k, sum / float64(max(1, len(ts.GetReactiveHps())))
+	}
+	return ts.GetSurviveHps(), 1
 }
 
 // TankSwaps is an encounter file's tank swap figures from the logs (tools/encounters/README.md), each
@@ -354,6 +369,18 @@ type Score struct {
 	// value is flagged.
 	NearFloor              bool
 	DeathFloor, Iterations float64
+	// On a boss with the logs' reactive rates: healing needed as a scale of the logs' healing (k at
+	// the death share, 1 is what real raids gave) and its error, and the rates' mean in HPS, which
+	// turns k into healing needed.
+	Reactive        bool
+	Scale, ScaleErr float64
+	LogsHps         float64
+}
+
+// MoreThanLogs is whether the tank needs more healing than the logs' raids gave, beyond its noise:
+// k − 2 SE > 1 (the badge).
+func (s Score) MoreThanLogs() bool {
+	return s.Reactive && (s.Needed < 0 || s.Scale-2*s.ScaleErr > 1)
 }
 
 // Rejected is the score of a tank no healing saves at the death share: far below any real score,
@@ -366,7 +393,15 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 	if ts == nil {
 		return Score{Value: math.NaN()}
 	}
-	s.Needed, s.NeededErr, s.DeathFloor, s.NearFloor = Needed(ts.GetSurviveHps(), o.Death)
+	survive, perUnit := Survival(ts)
+	s.Needed, s.NeededErr, s.DeathFloor, s.NearFloor = Needed(survive, o.Death)
+	if len(ts.GetSurviveScale()) > 0 {
+		s.Reactive, s.LogsHps = true, perUnit
+		s.Scale, s.ScaleErr = s.Needed, s.NeededErr
+		if s.Needed >= 0 {
+			s.Needed, s.NeededErr = s.Needed*perUnit, s.NeededErr*perUnit
+		}
+	}
 	s.SafeDpsMean = ts.SafeDps.GetAvg()
 	s.SafeDps, s.SafeDpsErr = LowQuantile(ts.GetSafeDpsEach(), SafeShare)
 	if len(ts.GetSafeDpsEach()) == 0 {
@@ -444,8 +479,9 @@ const pairedResamples = 400
 // two errors added up.
 func (o Objective) PairedDiff(a, b *proto.TankScore) (diff, stdErr float64, ok bool) {
 	n := len(a.GetSafeDpsEach())
-	if n < 2 || len(b.GetSafeDpsEach()) != n || len(a.GetSurviveHps()) != len(b.GetSurviveHps()) ||
-		(len(a.GetSurviveHps()) != 0 && len(a.GetSurviveHps()) != n) {
+	sa, _ := Survival(a)
+	sb, _ := Survival(b)
+	if n < 2 || len(b.GetSafeDpsEach()) != n || len(sa) != len(sb) || (len(sa) != 0 && len(sa) != n) {
 		return 0, 0, false
 	}
 	idx := make([]int, n)
@@ -493,15 +529,16 @@ func (o Objective) resampled(ts *proto.TankScore, idx []int) (float64, bool) {
 	low, _ := LowQuantile(safe, SafeShare)
 	threat, _ := o.threat(low, 0)
 	needed := 0.0
-	if len(ts.SurviveHps) > 0 {
+	if survive, perUnit := Survival(ts); len(survive) > 0 {
 		hps := make([]float64, len(idx))
 		for k, i := range idx {
-			hps[k] = ts.SurviveHps[i]
+			hps[k] = survive[i]
 		}
 		needed, _, _ = core.TankScoreSummary(&proto.TankScore{SurviveHps: hps}, o.Death)
 		if needed < 0 {
 			return 0, false
 		}
+		needed *= perUnit
 	}
 	return o.ThreatMembers*threat - o.Weight*o.DpsSlot/o.HealerEach*needed, true
 }

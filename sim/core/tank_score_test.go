@@ -97,7 +97,7 @@ func TestTankScoreOneShotFromFullNeedsInf(t *testing.T) {
 		if ts.lives(1e9) {
 			t.Errorf("%s: lived through a 150 hit on 100 max health at 1e9 HPS", c.name)
 		}
-		if got := ts.leastHps(); !math.IsInf(got, 1) {
+		if got := ts.leastHps(ts.hps); !math.IsInf(got, 1) {
 			t.Errorf("%s: leastHps = %v, want +Inf: a one-shot from full kills at any HPS", c.name, got)
 		}
 	}
@@ -130,23 +130,32 @@ func TestTankScoreReactiveHealingRatePerState(t *testing.T) {
 		t.Errorf("off and bleeding with no rate = %v, want the off rate 300", got)
 	}
 
-	// The replay: 2 s of stand-in healing while tanking heals 1400, while off 600.
+	// The replay heals at a scale k of those rates: 2 s of stand-in healing while tanking heals
+	// k × 1400, while off k × 600, and 2000 − 1500 + heal must stay over 1800.
 	unit := &Unit{}
 	unit.healthBar.unit = unit
 	unit.stats[stats.Health] = 2000
 	m := &ResourceMetrics{}
-	ts = &tankScore{replay: true, hps: 500, streamMetrics: m, reactive: ts.reactive, swingTimes: []float64{1}}
-	ts.startHealth = 2000
-	at := func(s float64) *Simulation { return &Simulation{CurrentTime: DurationFromSeconds(s)} }
-	ts.damageTaken(at(1), unit, 1500)
-	ts.healTaken(at(2), unit, 500*2, m) // tanking: +1400
-	ts.damageTaken(at(2.5), unit, 1800)
-	if !ts.livesAtLogsHealing() {
-		t.Errorf("died: 2000 - 1500 + 1400 = 1900 lives through 1800")
-	}
-	ts.swingTimes = nil // off: +600 leaves 1100, dead to 1800
-	if ts.livesAtLogsHealing() {
-		t.Errorf("lived on the off rate: 2000 - 1500 + 600 = 1100 under 1800")
+	for _, c := range []struct {
+		name         string
+		swings       []float64
+		rate, leastK float64
+	}{
+		{"tanking", []float64{1}, 700, 1300.0 / 1400},
+		{"off", nil, 300, 1300.0 / 600},
+	} {
+		ts := &tankScore{replay: true, hps: 500, streamMetrics: m, reactive: ts.reactive, swingTimes: c.swings}
+		ts.startHealth = 2000
+		at := func(s float64) *Simulation { return &Simulation{CurrentTime: DurationFromSeconds(s)} }
+		ts.damageTaken(at(1), unit, 1500)
+		ts.healTaken(at(2), unit, 500*2, m)
+		ts.damageTaken(at(2.5), unit, 1800)
+		if got := ts.atLogsRates(); got != c.rate {
+			t.Errorf("%s: the rates' mean %v, want %v", c.name, got, c.rate)
+		}
+		if got := ts.leastHps(1); math.Abs(got-c.leastK) > 1e-5*c.leastK {
+			t.Errorf("%s: least scale %v, want %v", c.name, got, c.leastK)
+		}
 	}
 }
 

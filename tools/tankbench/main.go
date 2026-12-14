@@ -154,7 +154,7 @@ func main() {
 		}
 	}
 	fmt.Println()
-	header := []string{"Build", "Max threat", "Balanced", "Max survival", "SafeDPS", "SafeDPS mean", "Healing needed", "Death floor", "TPS", "DPS", "DTPS", "TMI", "Death", "Health", "EH", "Biggest hit", "Armor", "Def", "No crit at", "Miss", "Dodge", "Parry", "Block", "Crit", "Crush", "Crush gap", "Took: avoid", "block", "crit", "crush"}
+	header := []string{"Build", "Max threat", "Balanced", "Max survival", "SafeDPS", "SafeDPS mean", "Healing needed", "Death floor", "TPS", "DPS", "DTPS", "TMI", "Death", "Logs' healing x", "Health", "EH", "Biggest hit", "Armor", "Def", "No crit at", "Miss", "Dodge", "Parry", "Block", "Crit", "Crush", "Crush gap", "Took: avoid", "block", "crit", "crush"}
 	if *bisect {
 		header = append(header, "Bisection: needed", "floor")
 	}
@@ -278,7 +278,7 @@ func main() {
 			fmt.Sprintf("%.0f", m.Dps.Avg),
 			fmt.Sprintf("%.0f", m.Dtps.Avg),
 			fmt.Sprintf("%.0f", m.Tmi.Avg),
-			pct(death(m)),
+			pct(death(m)), logsScale(sc),
 			fmt.Sprintf("%.0f", s.Health),
 			fmt.Sprintf("%.0f", s.EffectiveHealth),
 			fmt.Sprintf("%.0f (%.1f to kill)", s.BiggestHit, s.Health/max(s.BiggestHit, 1)),
@@ -343,10 +343,15 @@ func main() {
 // tools/dps_report/tankheal.py pairs fight by fight between races and racials.
 func writeVectors(file, path string, m *proto.UnitMetrics, each float64) {
 	ts := m.GetTankScore()
-	surv := make([]float64, len(ts.GetSurviveHps()))
-	for i, v := range ts.GetSurviveHps() {
+	// In HPS: on a boss with the logs' rates, each fight's scale of them times their mean
+	// (tankscore.Survival), so the vector's quantile is healing needed.
+	values, perUnit := tankscore.Survival(ts)
+	surv := make([]float64, len(values))
+	for i, v := range values {
 		if math.IsInf(v, 1) {
 			v = -1
+		} else {
+			v *= perUnit
 		}
 		surv[i] = v
 	}
@@ -461,6 +466,23 @@ func tookLines(name string, boss *proto.UnitMetrics, tankIndex int32, n, seconds
 		if damage > 0 {
 			out = append(out, fmt.Sprintf("  %-60s %7.1f DTPS %6.1f landed", a.Id.String(), damage/n/seconds, float64(landed)/n))
 		}
+	}
+	return out
+}
+
+// logsScale is healing needed as a scale of the logs' healing on a boss with their reactive rates, k
+// at the death share ± its error, "more" when k − 2 SE > 1 (tankscore.Score.MoreThanLogs); "-" without
+// the rates.
+func logsScale(sc tankscore.Score) string {
+	if !sc.Reactive {
+		return "-"
+	}
+	if sc.Needed < 0 {
+		return "none works"
+	}
+	out := fmt.Sprintf("%.2f ± %.2f", sc.Scale, sc.ScaleErr)
+	if sc.MoreThanLogs() {
+		out += " more"
 	}
 	return out
 }

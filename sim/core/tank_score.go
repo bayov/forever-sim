@@ -39,13 +39,14 @@ type tankScore struct {
 	safeMin float64
 
 	// The logs' reactive healing (HealingModel.reactive): this iteration's boss swings at the tank
-	// and its bleed ticks, which set its state at each stand-in heal, and over the iterations
-	// whether it died with the heals replayed at the state's rate.
-	reactive   *proto.ReactiveHealing
-	bleeds     map[int32]bool
-	swingTimes []float64
-	bleedTimes []float64
-	diesLogs   []bool
+	// and its bleed ticks, which set its state at each stand-in heal, and over the iterations the
+	// least scale of the state's rates it lives through and the rates' mean.
+	reactive    *proto.ReactiveHealing
+	bleeds      map[int32]bool
+	swingTimes  []float64
+	bleedTimes  []float64
+	scale       []float64
+	reactiveHps []float64
 
 	// Over the iterations.
 	survive  []float64
@@ -150,25 +151,24 @@ func (ts *tankScore) reactiveRate(t float64) float64 {
 	return r.Off
 }
 
-// livesAtLogsHealing replays the iteration with each stand-in heal at the logs' rate for the
-// tank's state then, in place of the stream's HPS: its units are the seconds since the last heal.
-func (ts *tankScore) livesAtLogsHealing() bool {
-	health := ts.startHealth
+// atLogsRates turns the iteration's stand-in heals into the logs' rate for the tank's state then
+// (their units, the seconds since the last heal, times the rate), so its replay's HPS is a scale k
+// of the logs' healing. It returns the rates' mean over the fight, weighed by the seconds.
+func (ts *tankScore) atLogsRates() float64 {
+	healed, seconds := 0.0, 0.0
 	for i := range ts.events {
 		e := &ts.events[i]
-		switch {
-		case e.damage > 0:
-			health = min(health, e.maxHealth) - e.damage
-			if health <= 0 {
-				return false
-			}
-		case e.units > 0:
-			health = min(health+ts.reactiveRate(e.at)*e.units, e.maxHealth)
-		case e.heal > 0:
-			health = min(health+e.heal, e.maxHealth)
+		if e.units > 0 {
+			r := ts.reactiveRate(e.at)
+			healed += r * e.units
+			seconds += e.units
+			e.units *= r
 		}
 	}
-	return true
+	if seconds <= 0 {
+		return 0
+	}
+	return healed / seconds
 }
 
 // readsNoHealth is whether the unit is scored by a tank score's replay, where nothing may read its
@@ -230,11 +230,12 @@ func (ts *tankScore) doneIteration(sim *Simulation) {
 	ts.safe.Total = ts.safeMin * sim.Duration.Seconds()
 	ts.safe.doneIteration(sim)
 	ts.safeEach = append(ts.safeEach, ts.safeMin)
-	if ts.replay {
-		ts.survive = append(ts.survive, ts.leastHps())
-	}
-	if ts.reactive != nil {
-		ts.diesLogs = append(ts.diesLogs, !ts.livesAtLogsHealing())
+	switch {
+	case ts.replay && ts.reactive != nil:
+		ts.reactiveHps = append(ts.reactiveHps, ts.atLogsRates())
+		ts.scale = append(ts.scale, ts.leastHps(1))
+	case ts.replay:
+		ts.survive = append(ts.survive, ts.leastHps(ts.hps))
 	}
 }
 
@@ -286,9 +287,10 @@ func (ts *tankScore) lives(hps float64) bool {
 	return ok
 }
 
-// leastHps is the least stand-in HPS the iteration lives through, to a millionth, +Inf when every
-// heal topping the tank off still isn't enough.
-func (ts *tankScore) leastHps() float64 {
+// leastHps is the least stand-in HPS the iteration lives through (with the logs' rates, the least
+// scale of them), to a millionth, +Inf when every heal topping the tank off still isn't enough. The
+// search starts its doubling from guess.
+func (ts *tankScore) leastHps(guess float64) float64 {
 	ok, from, h0 := ts.replayFrom(0, 0, ts.startHealth)
 	if ok {
 		return 0
@@ -296,7 +298,7 @@ func (ts *tankScore) leastHps() float64 {
 	if ok, _, _ := ts.replayFrom(math.Inf(1), from, h0); !ok {
 		return math.Inf(1)
 	}
-	lo, hi := 0.0, max(ts.hps, 1)
+	lo, hi := 0.0, max(guess, 1e-3)
 	for {
 		ok, f, h := ts.replayFrom(hi, from, h0)
 		if ok {
@@ -321,7 +323,8 @@ func (ts *tankScore) toProto() *proto.TankScore {
 		SafeDps:     ts.safe.ToProto(),
 		SafeDpsEach: append([]float64(nil), ts.safeEach...),
 
-		DiesAtLogsHealing: append([]bool(nil), ts.diesLogs...),
+		SurviveScale: append([]float64(nil), ts.scale...),
+		ReactiveHps:  append([]float64(nil), ts.reactiveHps...),
 	}
 }
 

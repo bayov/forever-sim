@@ -174,8 +174,10 @@ and never more than the average need, about 1,550. So 1,200 Safe DPS counts as a
 as 1,514 and 3,000 as 1,551.
 
 ## Healing needed
-On each boss the tank gets a steady stream of heals, as often as real raids heal their main tank. We turn that
-healing down until the tank dies in 1 fight out of 20. That amount, in HPS, is the healing it needs.
+On each boss the tank is healed the way real raids healed their main tank: as often as they did, and as hard as
+they did in each moment: more while it tanked the boss, more again while it bled, less while the other tank had the
+boss. We scale all of that healing up or down together until the tank dies in 1 fight out of 20. That scale, times
+the healing those raids gave on average over the fight, is the healing it needs, in HPS.
 
 It counts everything that keeps a tank alive: armor, avoidance, health and blocks. Spiky damage counts too: a tank
 that takes big hits needs more healing than one that takes the same damage in small ones.
@@ -183,12 +185,12 @@ that takes big hits needs more healing than one that takes the same damage in sm
 Sometimes no amount of healing is enough, when the boss kills the tank between two heals too often. Then healing
 needed shows **none** and the score drops far below the rest.
 
-## Deaths at real healing
-The score has no limit on how often a tank may die: a tank that needs a lot of healing pays for it in the healers it
-costs. But a raid has the healers it has. So we also sim each tank with the healing real raids gave their main tank
-on that boss, at the rates they healed it: more while it tanked the boss, more again while it bled, less while
-the other tank had the boss. A tank that dies in more than 1 fight out of 20 there is marked **dies in X% of fights at real
-raid healing**. With that tank, plan on more healing than those raids had.
+## More healing than real raids gave
+The score has no limit on how much healing a tank may need: a tank that needs a lot pays for it in the healers it
+costs. But a raid has the healers it has. The scale above says it directly: 1 is the healing real raids gave their
+main tank on that boss. A tank whose scale is over 1, by more than twice the sim's own error, is marked **needs X%
+more healing than real raids gave (± Y%)**, on the boss it needs the most on. With that tank, plan on more healing
+than those raids had.
 
 ## The bosses
 Four Hyjal Summit bosses count toward the score, with the damage and healing real 20-player raids had on them in

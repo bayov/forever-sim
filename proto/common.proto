@@ -1678,8 +1678,9 @@ message HealingModel {
 	double inspiration_uptime = 3;
 	// TMI burst window bin size
 	int32 burst_window = 4;
-	// The logs' raids' healing on their main tank by its state, for the chance of death at the logs'
-	// healing (TankScore.dies_at_logs_healing). The stream above stays the one healing needed scales.
+	// The logs' raids' healing on their main tank by its state: a tank score's replay heals at k ×
+	// these rates and healing needed is the least k it lives through (TankScore.survive_scale); the
+	// stream above times its heals.
 	ReactiveHealing reactive = 6;
 }
 

@@ -114,7 +114,6 @@ TANK_SEED = 1  # tankbench's -seed default, tankscore.Seed(1) = 1: it overrides 
 # held: 0.94 and 1.04). tools/tankscore's SharedSeedSD and SharedSeedGapSD, which rotopt and abtest use.
 SHARED_SEED_SD = 1.25
 GAP_SEED_SD = 1.4
-DEATH_BADGE = 5.0  # % of fights: a preset that dies more often than this at the encounter's logged healing is marked
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -961,6 +960,13 @@ def _num(s):
     return float(m.group(1)) if m else None
 
 
+def more_than_logs(row):
+    """Whether a boss row needs more healing than the logs' raids gave beyond its noise: k - 2 SE > 1
+    (tankscore.Score.MoreThanLogs)."""
+    k, se = row.get('logsScale'), row.get('logsScaleSe')
+    return k is not None and k - 2 * (se or 0) > 1
+
+
 def _pm(s):
     """'4648 ± 15' -> (4648, 15); 'none' -> (None, None). An error the bench couldn't bound ('± +Inf', before tankscore
     kept it finite) is no error: (4648, None)."""
@@ -1009,6 +1015,9 @@ def tank_rows(text):
         sc = {k: _pm(r[n]) for k, n in (('scoreMaxThreat', 'Max threat'), ('scoreBalanced', 'Balanced'), ('scoreMaxSurvival', 'Max survival'))}
         safe = _pm(r['SafeDPS'])
         need = _pm(r['Healing needed'])
+        # healing needed as a scale of the logs' healing, k ± its error (tankbench's "Logs' healing x"; '-' without the
+        # encounter's reactive rates)
+        logs = _pm(r.get("Logs' healing x", '-'))
         mx = re.search(r'\(([\d.]+)x DTPS', r['Healing needed'])
         bh = re.match(r'([\d.]+) \(([\d.]+) to kill\)', r['Biggest hit'])
         ar = re.match(r'([\d.]+) \(([\d.]+)%\)', r['Armor'])
@@ -1021,6 +1030,7 @@ def tank_rows(text):
                     'healingNone': need[0] is None or any(v is None for v, _ in sc.values()),
                     'deathFloor': _num(r['Death floor']), 'tps': _num(r['TPS']), 'dps': _num(r['DPS']), 'dtps': _num(r['DTPS']),
                     'tmi': _num(r['TMI']), 'death': _num(r['Death']), 'health': _num(r['Health']), 'eh': _num(r['EH']),
+                    'logsScale': logs[0], 'logsScaleSe': logs[1],
                     'biggestHit': float(bh.group(1)) if bh else _num(r['Biggest hit']), 'hitsToKill': float(bh.group(2)) if bh else None,
                     'armor': float(ar.group(1)) if ar else _num(r['Armor']), 'armorReduction': float(ar.group(2)) if ar else None,
                     'def': _num(r['Def']), 'noCritAt': _num(r['No crit at']), 'miss': _num(r['Miss']), 'dodge': _num(r['Dodge']),
@@ -1630,17 +1640,19 @@ def build():
                     agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
                     # the bosses share their seed: their errors don't add up as independent ones (SHARED_SEED_SD)
                     agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc], SHARED_SEED_SD) if len(sc) == len(SCORED) else None
-                for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi', 'safeDpsMean'):
+                for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi', 'safeDpsMean', 'logsScale'):
                     agg[k] = mean([r.get(k) for r in sc]) if len(sc) == len(SCORED) else None
                 agg['healingNone'] = sum(1 for r in sc if r['healingNone'])
                 agg['nearFloor'] = sum(1 for r in sc if r.get('nearFloor'))
-                # deaths at the raid's real healing (the encounter's logged healers): no floor in the score (the user's
-                # ruling, 2026-11-02), a mark over DEATH_BADGE on the boss it dies most on
-                worst = max(sc, key=lambda r: r['death'] if r['death'] is not None else -1, default=None)
+                # the healing it needs against what real raids gave their tank (the logs' reactive rates): no limit in
+                # the score (the user's ruling, 2026-11-02), a mark on the boss it needs the most on when that is more
+                # than the logs' beyond its noise (k - 2 SE > 1, the user's ruling, 2026-12-14)
+                worst = max(sc, key=lambda r: r['logsScale'] if r.get('logsScale') is not None else -1, default=None)
                 wb = next((b for b in SCORED if rows.get(b) is worst), None)
-                agg['deathMax'] = worst['death'] if worst else None
-                agg['deathMaxBoss'] = wb
-                agg['diesAtRaidHealing'] = bool(worst and worst['death'] is not None and worst['death'] > DEATH_BADGE)
+                agg['logsScaleMax'] = worst['logsScale'] if worst else None
+                agg['logsScaleMaxSe'] = worst['logsScaleSe'] if worst else None
+                agg['logsScaleMaxBoss'] = wb
+                agg['needsMoreThanLogs'] = bool(worst and more_than_logs(worst))
                 g = gp.get(s, {}).get('mean', (None, None, False, None))
                 agg.update({'gap': g[0], 'gapSe': g[1], 'even': g[2], 'gapBest': bid_of(g[3]) if g[3] else None})
                 builds.append({'id': bid, 'class': cls, 'spec': spec, 'specKey': specKey, 'preset': preset, 'presetName': PRESET_NAME[preset],
@@ -1651,7 +1663,7 @@ def build():
                         g = gp.get(s, {}).get(b, (None, None, False, None))
                         bosses.append({'build': bid, 'boss': b, 'scored': b in SCORED, **rows[b], 'gap': g[0], 'gapSe': g[1], 'even': g[2],
                                        'gapBest': bid_of(g[3]) if g[3] else None,
-                                       'diesAtRaidHealing': rows[b]['death'] is not None and rows[b]['death'] > DEATH_BADGE})
+                                       'needsMoreThanLogs': more_than_logs(rows[b])})
             else:
                 role = heal_role(s)
                 spec = HEAL_SPEC[s[:-5] if role == 'raid' else s]
