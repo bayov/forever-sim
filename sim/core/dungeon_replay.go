@@ -49,6 +49,8 @@ type dungeonReplay struct {
 	hitSpells    [7]*Spell
 	hitAmount    float64
 	reviveHealth *ResourceMetrics
+	// The rest of the party's heals (ReplayPull.heals).
+	othersHealth *ResourceMetrics
 
 	// The iteration.
 	pull, tries     int
@@ -58,12 +60,19 @@ type dungeonReplay struct {
 	sitting         bool
 	waitStart       time.Duration
 	hitIndex        int
+	healPull        int // the pull whose heals land, -1 for none
+	healIndex       int
+	healAction      *PendingAction
 	next, hitAction *PendingAction
-	tick            *PendingAction
-	sitSince        time.Duration
+	// The healer's effective healing when the current pull started.
+	healedAtStart float64
+	tick          *PendingAction
+	sitSince      time.Duration
 
 	cur, agg replayTotals
 	n        int
+	// The healer's effective healing by pull, summed over the iterations.
+	pullHealing []float64
 	// Each slot's first death in the first iteration, in seconds, or -1.
 	firstDeaths []float64
 }
@@ -81,7 +90,7 @@ type replayTotals struct {
 	seconds, inPulls, waited, drinking     float64
 	pulls, drinks, deaths, wipes, lowMana  float64
 	wipedPullSeconds, manaSpent, manaAtEnd float64
-	damage                                 float64
+	damage, othersHealing                  float64
 	slotDamage                             []float64
 }
 
@@ -154,6 +163,8 @@ func (r *dungeonReplay) initialize() {
 	r.seat = restSeat{character: r.healer, player: &r.healer.Unit}
 	r.seat.initSeat(env, r.healer.Level)
 	r.reviveHealth = r.healer.NewHealthMetrics(ActionID{SpellID: 2006}) // Resurrection
+	r.othersHealth = r.healer.NewHealthMetrics(ActionID{OtherID: proto.OtherAction_OtherActionHealingModel})
+	r.pullHealing = make([]float64, len(r.config.Pulls))
 
 	for i := range r.hitSpells {
 		r.hitSpells[i] = r.mob.RegisterSpell(SpellConfig{
@@ -180,7 +191,8 @@ func (r *dungeonReplay) initialize() {
 func (r *dungeonReplay) reset(sim *Simulation) {
 	r.pull, r.tries = 0, 0
 	r.inPull, r.waiting, r.sitting, r.wiping = false, false, false, false
-	r.next, r.hitAction, r.tick = nil, nil, nil
+	r.next, r.hitAction, r.tick, r.healAction = nil, nil, nil, nil
+	r.healPull = -1
 	r.seat.resetSeat()
 	r.cur = replayTotals{slotDamage: make([]float64, len(r.slots))}
 	for _, s := range r.slots {
@@ -207,9 +219,14 @@ func (r *dungeonReplay) startPull(sim *Simulation) {
 	r.standUp(sim)
 	r.waiting = false
 	r.inPull = true
+	r.bookPullHealing()
 	r.pullStart = sim.CurrentTime
+	r.healedAtStart = r.healerHealing()
 	r.hitIndex = 0
 	r.cur.pulls++
+	cancel(sim, &r.healAction)
+	r.healPull, r.healIndex = r.pull, 0
+	r.scheduleHeals(sim)
 	pull := r.config.Pulls[r.pull]
 	if sim.Log != nil {
 		r.healer.Log(sim, "Dungeon replay: pull %d of %d (try %d), %d hits over %.1f s, at %.0f%% mana", r.pull+1,
@@ -251,6 +268,13 @@ func (r *dungeonReplay) landHits(sim *Simulation) {
 		}
 		before := s.unit.CurrentHealth()
 		r.hitAmount = hit.Amount
+		// More armor on the member than the logged one had (Inspiration) cuts a physical hit by
+		// the armor the log implies: a share dr of it mitigated at armor A makes armor m·A leave
+		// 1/(1+(m-1)·dr) of what landed, with no need to know the mob's level.
+		if m := s.unit.PseudoStats.ArmorMultiplier; m != 1 && hit.School == proto.SpellSchool_SpellSchoolPhysical && hit.PreMitigation > hit.Amount {
+			dr := min(1-hit.Amount/hit.PreMitigation, 0.75)
+			r.hitAmount = hit.Amount / (1 + (m-1)*dr)
+		}
 		school := int(hit.School)
 		if school < 0 || school >= len(r.hitSpells) {
 			school = 0
@@ -507,6 +531,9 @@ func (r *dungeonReplay) onRotationIdle(sim *Simulation, unit *Unit) {
 // finish ends the fight with the last pull.
 func (r *dungeonReplay) finish(sim *Simulation) {
 	cancel(sim, &r.next)
+	cancel(sim, &r.healAction)
+	r.bookPullHealing()
+	r.healPull = -1
 	if r.tick != nil {
 		r.tick.Cancel(sim)
 		r.tick = nil
@@ -521,6 +548,7 @@ func (r *dungeonReplay) doneIteration(sim *Simulation) {
 		r.cur.waited += (sim.CurrentTime - r.waitStart).Seconds()
 	}
 	r.standUp(sim)
+	r.bookPullHealing()
 	c := &r.cur
 	c.seconds = sim.CurrentTime.Seconds()
 	c.manaSpent = r.healer.Metrics.ManaSpent
@@ -551,6 +579,7 @@ func (r *dungeonReplay) doneIteration(sim *Simulation) {
 	a.manaSpent += c.manaSpent
 	a.manaAtEnd += c.manaAtEnd
 	a.damage += c.damage
+	a.othersHealing += c.othersHealing
 	for i := range a.slotDamage {
 		a.slotDamage[i] += c.slotDamage[i]
 	}
@@ -578,6 +607,7 @@ func (r *dungeonReplay) metrics() *proto.DungeonReplayMetrics {
 		LowManaPulls:    a.lowMana / n,
 		ManaSpent:       a.manaSpent / n,
 		DamageTaken:     a.damage / n,
+		OthersHealing:   a.othersHealing / n,
 		SlotFirstDeath:  r.firstDeaths,
 	}
 	if run > 0 {
@@ -589,5 +619,68 @@ func (r *dungeonReplay) metrics() *proto.DungeonReplayMetrics {
 	for _, d := range a.slotDamage {
 		m.SlotDamageTaken = append(m.SlotDamageTaken, d/n)
 	}
+	for _, h := range r.pullHealing {
+		m.PullHealing = append(m.PullHealing, h/n)
+	}
 	return m
+}
+
+// healerHealing is the healer's effective healing so far this iteration, its shields' absorbs
+// included (absorb.go books them as healing as they absorb).
+func (r *dungeonReplay) healerHealing() float64 {
+	total := 0.0
+	for _, spell := range r.healer.Spellbook {
+		for i := range spell.metrics {
+			total += spell.metrics[i].TotalHealing - spell.metrics[i].TotalOverhealing
+		}
+	}
+	return total
+}
+
+// bookPullHealing books the healer's healing since the last pull started to that pull.
+func (r *dungeonReplay) bookPullHealing() {
+	if r.cur.pulls == 0 || r.healPull < 0 {
+		return
+	}
+	r.pullHealing[r.healPull] += r.healerHealing() - r.healedAtStart
+	r.healedAtStart = r.healerHealing()
+}
+
+// scheduleHeals wakes up at the next of the rest of the party's heals.
+func (r *dungeonReplay) scheduleHeals(sim *Simulation) {
+	if r.healPull < 0 {
+		return
+	}
+	heals := r.config.Pulls[r.healPull].Heals
+	if r.healIndex >= len(heals) {
+		return
+	}
+	at := r.pullStart + DurationFromSeconds(heals[r.healIndex].AtSeconds)
+	r.after(sim, &r.healAction, max(at-sim.CurrentTime, 0), r.landHeals)
+}
+
+// landHeals lands every heal of the rest of the party that's due, on the living, as effective
+// healing (what they healed in the log).
+func (r *dungeonReplay) landHeals(sim *Simulation) {
+	heals := r.config.Pulls[r.healPull].Heals
+	for r.healIndex < len(heals) {
+		heal := heals[r.healIndex]
+		if r.pullStart+DurationFromSeconds(heal.AtSeconds) > sim.CurrentTime {
+			break
+		}
+		r.healIndex++
+		if heal.Slot < 0 || int(heal.Slot) >= len(r.slots) || heal.Amount <= 0 {
+			continue
+		}
+		u := r.slots[heal.Slot].unit
+		if u.dead {
+			continue
+		}
+		amount := min(heal.Amount, u.MaxHealth()-u.CurrentHealth())
+		if amount > 0 {
+			u.GainHealth(sim, amount, r.othersHealth)
+			r.cur.othersHealing += amount
+		}
+	}
+	r.scheduleHeals(sim)
 }

@@ -328,7 +328,7 @@ func (priest *Priest) partyOf(unit *core.Unit) []*core.Unit {
 	}
 	units := []*core.Unit{unit}
 	for _, member := range agent.GetCharacter().Party.Players {
-		if _, ok := member.(*core.TargetDummy); ok {
+		if core.IsFillerDummy(member) {
 			continue
 		}
 		if u := &member.GetCharacter().Unit; u != unit {
@@ -598,7 +598,7 @@ func (priest *Priest) registerPrayerOfMendingSpell() {
 			if unit == from || unit.IsDead() {
 				continue
 			}
-			if _, ok := priest.Env.Raid.GetPlayerFromUnit(unit).(*core.TargetDummy); ok {
+			if core.IsFillerDummy(priest.Env.Raid.GetPlayerFromUnit(unit)) {
 				continue
 			}
 			if slices.ContainsFunc(unit.GetAurasWithTag("PrayerOfMending"), func(a *core.Aura) bool { return a.IsActive() }) {

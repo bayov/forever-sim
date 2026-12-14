@@ -1240,6 +1240,17 @@ message ReplayPull {
 	double duration_seconds = 2;
 	// In time order.
 	repeated ReplayHit hits = 3;
+	// The rest of the party's healing (not the healer's we sim): what it healed in the log, at its
+	// logged time from the pull's start, landing as effective healing on the living. A time past
+	// the pull's length lands in the gap after it, unless the next pull starts first. In time
+	// order.
+	repeated ReplayHeal heals = 4;
+}
+
+message ReplayHeal {
+	double at_seconds = 1;
+	int32 slot = 2;
+	double amount = 3;
 }
 
 message ReplayHit {

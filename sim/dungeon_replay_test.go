@@ -133,3 +133,25 @@ func TestDungeonReplayDrinkAndWait(t *testing.T) {
 		t.Errorf("lost %.1f sec, want the wait (%.1f)", m.SecondsLost, m.SecondsWaited)
 	}
 }
+
+// The rest of the party's heals land as effective healing on the living, at their times from the
+// pull's start, the gap after it included. A dead member takes none.
+func TestDungeonReplayOthersHeal(t *testing.T) {
+	priest := testPriest("")
+	req := replayRaid(priest,
+		&proto.ReplayPull{DurationSeconds: 10, Hits: []*proto.ReplayHit{hit(1, 1, 300), hit(2, 2, 1200)},
+			Heals: []*proto.ReplayHeal{
+				{AtSeconds: 3, Slot: 1, Amount: 100},  // 100 effective
+				{AtSeconds: 4, Slot: 2, Amount: 500},  // dead
+				{AtSeconds: 12, Slot: 1, Amount: 500}, // in the gap: 200 effective
+			}},
+		&proto.ReplayPull{GapBeforeSeconds: 5, DurationSeconds: 5},
+	)
+	m := runReplay(t, req)
+	if math.Abs(m.OthersHealing-300) > 1e-6 {
+		t.Errorf("the others healed %.1f, want 300", m.OthersHealing)
+	}
+	if len(m.PullHealing) != 2 || m.PullHealing[0] != 0 {
+		t.Errorf("the healer's healing by pull is %v, want [0 0] (a priest with no rotation)", m.PullHealing)
+	}
+}

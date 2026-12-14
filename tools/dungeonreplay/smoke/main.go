@@ -3,25 +3,23 @@
 // (phase 2) does the real runs.
 //
 // The Priest comes from a levelingplan level request (levelingplan -in CONFIG -level-requests DIR
-// writes DIR/level_NN.json), with a plain party-healing rotation in place of its leveling one.
+// writes DIR/level_NN.json), with holy_dungeon or disc_dungeon (dungeonreplay.DungeonAPL) in place
+// of its leveling rotation.
 //
 //	go run --tags=with_db ./tools/dungeonreplay/smoke -priest DIR/level_53.json -visit 111326_101810_02
 //	go run --tags=with_db ./tools/dungeonreplay/smoke -priest DIR/level_53.json -validate
 package main
 
 import (
-	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
 	"math"
-	"os"
 
 	"github.com/wowsims/classic/sim"
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/tools/dungeonreplay"
-	"google.golang.org/protobuf/encoding/protojson"
 )
 
 func main() {
@@ -34,6 +32,8 @@ func main() {
 	maxGap := flag.Float64("max-gap", 0, "the longest gap between pulls, seconds (0 takes 10, under 0 the logged gaps)")
 	validate := flag.Bool("validate", false, "check the replay against every visit's log with nobody healing")
 	debug := flag.Bool("debug", false, "print the first iteration's log")
+	disc := flag.Bool("disc", false, "play disc_dungeon (holy_dungeon otherwise)")
+	retries := flag.Int("wipe-retries", -1, "plays a wiped pull again this many times (under 0 never)")
 	verbose = flag.Bool("v", false, "with -validate, print each slot that fails")
 	flag.Parse()
 	sim.RegisterAll()
@@ -64,8 +64,8 @@ func main() {
 	if ourLevel == 0 {
 		ourLevel = priest.Level
 	}
-	priest.Rotation = PartyHealAPL()
-	o := dungeonreplay.Options{Level: ourLevel, Curve: curve, MaxGapSeconds: *maxGap}
+	o := dungeonreplay.Options{Level: ourLevel, Curve: curve, MaxGapSeconds: *maxGap, WipeRetries: int32(*retries)}
+	priest.Rotation = dungeonreplay.DungeonAPL(*disc, priest.Level, len(dungeonreplay.Slots(v, o))-1)
 	st, err := dungeonreplay.HealerStats(dungeonreplay.Request(priest, dungeonreplay.Replay(v, o), 1, 1))
 	if err != nil {
 		log.Fatal(err)
@@ -117,15 +117,7 @@ func loadPriest(path string) (*proto.Player, error) {
 	if path == "" {
 		return nil, fmt.Errorf("-priest is needed: a levelingplan level request (levelingplan -in CONFIG -level-requests DIR)")
 	}
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	req := &proto.RaidSimRequest{}
-	if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(data, req); err != nil {
-		return nil, err
-	}
-	return req.Raid.Parties[0].Players[0], nil
+	return dungeonreplay.LoadPriest(path)
 }
 
 // validateAll is validation 1 of the design: per visit, (1) the damage each slot takes with
@@ -146,7 +138,7 @@ func validateAll(dir string, priest *proto.Player) error {
 			return err
 		}
 		// (1) Damage.
-		o := dungeonreplay.Options{AllDummies: true, DummyHealth: 1e9, MaxGapSeconds: -1, WipeRetries: -1}
+		o := dungeonreplay.Options{AllDummies: true, DummyHealth: 1e9, MaxGapSeconds: -1, WipeRetries: -1, NoOtherHeals: true}
 		replay := dungeonreplay.Replay(v, o)
 		res := core.RunRaidSimConcurrent(dungeonreplay.Request(priest, replay, 1, 1))
 		if res.Error != nil {
@@ -177,7 +169,7 @@ func validateAll(dir string, priest *proto.Player) error {
 
 		// (2) Deaths at the logged health, nobody healing.
 		// No tank, so no wipes: every hit lands as logged, as long as its target lives.
-		o = dungeonreplay.Options{AllDummies: true, MaxGapSeconds: -1, WipeRetries: -1}
+		o = dungeonreplay.Options{AllDummies: true, MaxGapSeconds: -1, WipeRetries: -1, NoOtherHeals: true}
 		replay = dungeonreplay.Replay(v, o)
 		for _, s := range replay.Slots {
 			s.Tank = false
@@ -211,66 +203,4 @@ func validateAll(dir string, priest *proto.Player) error {
 	fmt.Printf("deaths: %d of %d slots that died in the log die in the sim no later, with nobody healing (%d later, %d never)\n",
 		deathsOK, deathsAll, late, deathsAll-deathsOK-late)
 	return nil
-}
-
-// Spell ranks, top first: a rotation lists every rank, and the ones we don't know drop out, so
-// each line casts the best rank we know.
-var (
-	flashHeal   = []int32{10917, 10916, 10915, 9474, 9473, 9472, 2061}
-	greaterHeal = []int32{25314, 10965, 10964, 10963, 2060}
-	heal        = []int32{6064, 6063, 2055, 2054}
-	lesserHeal  = []int32{2053, 2052, 2050}
-	renew       = []int32{25315, 10929, 10928, 10927, 6078, 6077, 6076, 6075, 6074, 139}
-	shield      = []int32{10901, 10900, 10899, 10898, 6066, 6065, 3747, 600, 592, 17}
-	mending     = []int32{1240827}
-)
-
-// PartyHealAPL is a plain party healer for the smoke run, until phase 2's holy_dungeon: Flash
-// Heal on anyone under 40%, Power Word: Shield on the tank under 60%, Prayer of Mending on a hurt
-// tank, Renew on the tank under 95% and on the most hurt under 80%, the biggest heal on the tank
-// under 50%, then the biggest heal whose healing the most hurt member's missing health covers (80%
-// of it), Greater Heal, Heal and Lesser Heal ranks alike.
-func PartyHealAPL() *proto.APLRotation {
-	var list []*proto.APLListItem
-	add := func(ids []int32, target *proto.UnitReference, cond func(id int32) string) {
-		for _, id := range ids {
-			item := fmt.Sprintf(`{"action":{"castSpell":{"spellId":{"spellId":%d},"target":%s},"condition":%s}}`,
-				id, unitJSON(target), cond(id))
-			parsed := &proto.APLListItem{}
-			if err := protojson.Unmarshal([]byte(item), parsed); err != nil {
-				panic(err)
-			}
-			list = append(list, parsed)
-		}
-	}
-	tank := &proto.UnitReference{Type: proto.UnitReference_Tank}
-	lowest := &proto.UnitReference{Type: proto.UnitReference_LowestHealth}
-	hurt := &proto.UnitReference{Type: proto.UnitReference_MostHurt}
-	under := func(unit *proto.UnitReference, share float64) string {
-		return fmt.Sprintf(`{"cmp":{"op":"OpLt","lhs":{"currentHealthPercent":{"sourceUnit":%s}},"rhs":{"const":{"val":"%g"}}}}`, unitJSON(unit), share)
-	}
-	noRenew := func(unit *proto.UnitReference, share float64) func(int32) string {
-		return func(id int32) string {
-			return fmt.Sprintf(`{"and":{"vals":[%s,{"not":{"val":{"dotIsActive":{"spellId":{"spellId":%d},"targetUnit":%s}}}}]}}`, under(unit, share), id, unitJSON(unit))
-		}
-	}
-	add(flashHeal, lowest, func(int32) string { return under(lowest, 0.4) })
-	add(shield, tank, func(int32) string { return under(tank, 0.6) })
-	add(mending, tank, func(int32) string { return under(tank, 0.95) })
-	add(greaterHeal, tank, func(int32) string { return under(tank, 0.5) })
-	add(renew, tank, noRenew(tank, 0.95))
-	add(renew, hurt, noRenew(hurt, 0.8))
-	covers := func(id int32) string {
-		return fmt.Sprintf(`{"cmp":{"op":"OpGe","lhs":{"healthMissing":{"sourceUnit":%s}},"rhs":{"math":{"op":"OpMul","lhs":{"spellExpectedHealing":{"spellId":{"spellId":%d},"targetUnit":%s}},"rhs":{"const":{"val":"0.8"}}}}}}`,
-			unitJSON(hurt), id, unitJSON(hurt))
-	}
-	for _, ids := range [][]int32{greaterHeal, heal, lesserHeal} {
-		add(ids, hurt, covers)
-	}
-	return &proto.APLRotation{Type: proto.APLRotation_TypeAPL, PriorityList: list}
-}
-
-func unitJSON(u *proto.UnitReference) string {
-	data, _ := json.Marshal(map[string]string{"type": u.Type.String()})
-	return string(data)
 }

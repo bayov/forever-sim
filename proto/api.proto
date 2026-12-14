@@ -612,6 +612,11 @@ message DungeonReplayMetrics {
 	repeated double slot_damage_taken = 15;
 	// Seconds into the run of each slot's first death, -1 for none, from the first iteration.
 	repeated double slot_first_death = 16;
+	// The healer's effective healing (what its shields absorbed included) from each pull's start
+	// to the next one's, by pull (a wiped pull's tries together), and the effective healing of
+	// the rest of the party (ReplayPull.heals).
+	repeated double pull_healing = 17;
+	double others_healing = 18;
 }
 
 // What a grinding session (docs/leveling_sim.md) came to, averaged over the iterations.

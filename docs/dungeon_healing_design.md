@@ -1,7 +1,7 @@
 # Dungeon healing sim (design, 2026-12-14)
 
 A plan for a 5-player dungeon healing sim for the user's Priest, to be built in phases by later
-sessions. Phases 0 and 1 are built (2026-12-14, their sections below the phase table). The rest
+sessions. Phases 0 to 2 are built (2026-12-14, their sections below the phase table). The rest
 isn't.
 
 The user levels a Holy Priest that heals dungeons, mostly next to their own Warrior (Rageless) as
@@ -277,8 +277,10 @@ After phase 2 the user can pick a route. After phase 3 BayovCore gets real heale
   after, the pull's tank, its mobs (name, level, max health), every hit (`hit_fields`: time, member,
   amount, before mitigation, school, absorbed, blocked, resisted, overkill, crit, mob, kind), the
   logged healer's heals (`heal_fields`), the other members' effective healing by target, and the
-  healer's mana just before and after. At the visit level, the deaths and every mana reading of the
-  healer.
+  healer's mana just before and after. Since phase 2 also the rest of the party's heals in the pull
+  one by one (`other_heal_events`: time, target, effective), and the effective healing in the gap
+  after the pull by target, the healer's (`gap_heals`) and the rest's (`gap_other_heals`). At the
+  visit level, the deaths and every mana reading of the healer.
 - `~/.cache/forever-sim/dungeon_pulls/index.json`, a line a visit.
 - `tools/dungeon_logs/health_curve.json` (in the repo): max health by level, a least-squares
   quadratic for tanks and for the others, with the medians by level beside it.
@@ -377,8 +379,9 @@ The health curve (`health(L) = a·L² + b·L + c`, 92 tank and 376 other points)
   raid index 0, the tank first after it), scales each hit by the slot's max health over the logged
   member's (the healer's slot by our Priest's health), and builds the request.
   `tools/dungeonreplay/smoke` plays one visit with a Priest from a levelingplan level request
-  (`levelingplan -in configs/undead_priest_leveling_holy.json -level-requests DIR`) and a stand-in
-  party healing rotation (`PartyHealAPL`), or validates (`-validate`).
+  (`levelingplan -in configs/undead_priest_leveling_holy.json -level-requests DIR`) and, since phase
+  2, `holy_dungeon` or `disc_dungeon` (`-disc`), or validates (`-validate`). Phase 1 played a
+  stand-in rotation, `PartyHealAPL`, which phase 2 removed.
 - **Tests**: `sim/dungeon_replay_test.go` (hits land whole, deaths, wipes and their cost, drinking
   and waiting).
 
@@ -416,6 +419,185 @@ Phase 2 must know why before it trusts a score:
 4. **A wipe repeats the pull**, so a healer who can't hold a pull pays twice. 37 wipes in 73 pulls
    is a healer that never could. Phase 2 may want the retry off while the APL is tuned.
 5. **Inspiration** isn't in yet: hits carry `pre_mitigation`, which the engine doesn't use.
+
+## Phase 2: the dungeon bench, Holy against Discipline (built 2026-12-14)
+
+`tools/dungeonbench` plays the leveling plan's Priest of each route (`levelingplan -level-requests`,
+the one at 59 with its level set to 60, since the plan ends at 59) on every visit logged within 5
+levels of ours, with the party at the health curve's health of our level, chain pulling, heal
+only, wipe retries off. Each visit plays 5 repeats of 20 iterations, and the whole bench (5 levels,
+2 routes, 2 damage scales) takes 45 seconds on 16 cores.
+
+```
+go run --tags=with_db ./tools/levelingplan -in tools/levelingplan/configs/undead_priest_leveling_holy.json -level-requests /tmp/holy
+go run --tags=with_db ./tools/levelingplan -in tools/levelingplan/configs/undead_priest_leveling_disc.json -level-requests /tmp/disc
+go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -disc /tmp/disc -iterations 20 -repeats 5 -scales 1,0.7
+go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -validate            # validation 2
+go run --tags=with_db ./tools/dungeonbench -write-apls ui/healing_priest/apls     # the rotations at 60
+```
+
+Other flags: `-tank Warrior`, `-knobs '{"Covers":1.5}'` (the rotation's thresholds), `-no-others`
+(phase 1's replay), `-max-gap -1` (the logged gaps), `-out` (JSON).
+
+### Fix 1: what the logged healer was asked for
+
+Phase 1 found the logged healer's heals were 68% of the damage taken. The rest is all accounted for
+once the extractor keeps the heals between pulls. Over the 44 Priest-healed visits, the damage
+(what landed plus what shields took) came back as:
+
+| Logged healer's heals in pulls | Shields' absorbs | Its heals between pulls | Others' heals in pulls | Others' heals between pulls | Health lost to deaths | Overkill | Left over |
+|---|---|---|---|---|---|---|---|
+| 67.6% | 9.3% | 7.8% | 10.1% | 2.0% | 3.0% | 0.2% | -0.1% |
+
+So nothing came back through regen or food, and the dummies don't regen. The logged healer gave
+about 85% (heals, its shields and its heals between pulls), and the rest of the party 12%.
+
+The visits a Shaman, Druid or Paladin healed leave about 20% unexplained, up to 88% on one visit.
+Most of it is Blackrock Spire, where the party was half of a 10-player raid and heals from outside
+the party aren't in the party's log.
+
+The replay now lands the rest of the party's healing (`ReplayPull.heals`) as effective healing on
+the living:
+
+- their logged heals in the pull, at their times.
+- their heals between pulls, 1 second after the pull.
+- each member's unexplained share (`dungeonreplay.FillShares`, at most 0.9) of every hit on it, 2
+  seconds after the hit. It's about nothing on the Priest-healed visits.
+
+Our Priest is then asked for what the logged healer gave. Validation 2 (`dungeonbench -validate`)
+holds our Priest's effective healing in each pull and the gap after it (shields included,
+`DungeonReplayMetrics.pull_healing`) against the logged healer's, at the logged level and health,
+with the logged gaps. Holy, the 44 Priest-healed visits (1668 pulls):
+
+| Replay | Ours over logged | Median pull | Middle half of pulls | Pulls within ±15% | Deaths + wipes (logged deaths 131) |
+|---|---|---|---|---|---|
+| Phase 1 (`-no-others`) | 0.93 | 1.03 | 0.81 to 1.29 | 35% | 90 + 144 |
+| Phase 2, damage ×1 | 0.84 | 0.93 | 0.76 to 1.08 | 42% | 72 + 92 |
+| Phase 2, damage ×0.7 | 0.96 | 0.95 | 0.82 to 1.09 | 51% | 21 + 14 |
+
+By band at ×0.7, ours over logged is 0.94 to 1.05 everywhere. So the need is right to about 5%. At
+×1 our Priest falls short at 50+ (0.82) because it runs out of mana and wipes: it has 3481 mana and
+244 healing at 52 where the logged Scholomance Priest had 5101 and more. A pull counts in the table
+when the logged healer gave a tenth of a member's health or more. Single pulls stay noisy (who the
+mobs hit, crits, Prayer of Mending's bounces), but the totals hold.
+
+### Fix 2: holy_dungeon and disc_dungeon
+
+`dungeonreplay.DungeonAPL` makes them for a level, with the top 4 ranks known there of Flash Heal,
+Heal and Greater Heal bound (the user's ruling), each rank on its own missing-health condition. The
+party's raid indexes are fixed (the healer 0, the tank 1, the rest 2 to 4), so "Renew on whoever
+has none" is a line for each member, and "3 or more hurt" an `or` of every group of 3. The files at
+60 are `ui/healing_priest/apls/holy_dungeon.apl.json` and `disc_dungeon.apl.json`, for reading.
+
+Holy, top first: Flash Heal on anyone under 30%, Power Word: Shield on anyone under 30%, Prayer of
+Mending on the tank whenever it's ready, the biggest heal on the tank under 50% (after Inner Focus
+when the whole heal is missing), Renew on the tank under 80%, Prayer of Healing when 3 are under
+75% (Inner Focus first when 4 are under 60%), the deficit heals on the tank, Renew on the others
+under 70%, the deficit heals on the most hurt. Discipline adds Power Word: Shield on the tank
+whenever Weakened Soul is off (so before the hits) over 35% mana or under 70% health, Power
+Infusion with Inner Focus, and Penance on the tank and then the most hurt when its heal is all
+missing. It has no Prayer of Mending.
+
+Tuned by hand at 30, 50 and 60 (`APLKnobs`, `DefaultKnobs`):
+
+- **A deficit heal waits for twice its heal missing** (`Covers` 2). With the Renew and shield
+  changes below, the rotation lost 10 to 30% less time than the first try (0.9). Our Priest is
+  short of mana, and Renew, Prayer of Mending and the rest of the party fill much of the gap. 2.5
+  was no better.
+- **Lesser Heal goes at 40**, when Greater Heal comes. Its rank 3 then heals with a tenth of our
+  +healing (downranking) and took a third of the healing. Without it 40 to 60 lose the same or a
+  little less, but 20 loses 200 to 300 s an hour more and Holy at 30 100 more, so it stays until
+  then.
+- Renew on the tank under 80% and the others under 70%, and the shield under 30%, gained a few
+  percent each. The urgent line, Prayer of Healing's line, the big heal's line and Discipline's
+  shield line moved the score by 1 to 3% either way.
+
+Both drink between pulls by the replay's rules (sit below 95% when there's nothing to heal, the
+group waits for 80%). `PartyHealAPL` is gone.
+
+Prayer of Healing and Prayer of Mending's jumps passed over target dummies. They now reach a
+dummy with a health bar (`core.IsFillerDummy`), which only the replay's are. A solo and a duo
+levelingplan run at 20-21 came out byte for byte the same before and after.
+
+### Fix 3: the weaker Priest
+
+Wipes are 1.4 to 4.6 an hour at ×1, 2 to 9% of the pulls, not most of them. So ×1 stays the score,
+and `-scales` reports ×0.7 beside it, where wipes drop to about 1 an hour and the wait for mana is
+most of the lost time. The logged parties, at the same chain pace, lost their tank 1.0, 0.4, 0.4,
+1.2 and 1.7 times an hour at 20 to 60 and someone else 2.6 to 5.7 times. Ours wipe more and lose
+fewer others.
+
+### Fix 4: Inspiration
+
+Modelled. A dummy with more armor than the logged member (Inspiration's `ArmorMultiplier` m) takes
+a physical hit at `1/(1+(m-1)·dr)` of what landed, where `dr` is the share the log says armor and
+block took (1 - landed over pre-mitigation, at most 0.75). It needs no mob level. On the Holy route
+it saves 25 s an hour at 20 and 55 s at 60 (on against off, ×1). Discipline takes it at 49 to 51.
+
+### Holy against Discipline
+
+Seconds lost an hour (waiting on mana, 60 s a death, 180 s and the pull a wipe), mean of 5 repeats
+± their standard error. "Holy - Disc" has the 5th to 95th percentile of a bootstrap over the band's
+visits (paired, the same visits for both), which is the logs' noise and far bigger than the sim's.
+
+| Level | Visits, pulls | Holy | Discipline | Holy - Disc (5-95%) | Holy ×0.7 | Disc ×0.7 | Holy - Disc ×0.7 (5-95%) |
+|---|---|---|---|---|---|---|---|
+| 20 | 8, 305 | 674 ± 3 | 451 ± 4 | +223 (+75 to +360) | 153 ± 2 | 113 ± 1 | +40 (+9 to +100) |
+| 30 | 6, 177 | 1008 ± 8 | 716 ± 3 | +292 (+105 to +504) | 320 ± 1 | 283 ± 6 | +37 (+8 to +91) |
+| 40 | 8, 329 | 674 ± 3 | 892 ± 4 | -218 (-286 to -107) | 187 ± 5 | 295 ± 3 | -108 (-213 to -24) |
+| 50 | 20, 997 | 1108 ± 3 | 1461 ± 1 | -353 (-418 to -291) | 392 ± 3 | 689 ± 2 | -297 (-402 to -203) |
+| 60 | 47, 1626 | 1132 ± 2 | 1396 ± 1 | -264 (-305 to -225) | 480 ± 2 | 689 ± 1 | -209 (-257 to -163) |
+| 50, Warrior tanks | 9, 383 | 906 ± 4 | 1202 ± 3 | -296 (-422 to -213) | 280 ± 4 | 473 ± 2 | -194 (-303 to -113) |
+| 60, Warrior tanks | 15, 586 | 652 ± 3 | 936 ± 4 | -283 (-346 to -224) | 135 ± 2 | 286 ± 1 | -152 (-237 to -80) |
+
+| Level, route (×1) | Waited s/h | Drinks/h (s/h) | Deaths/h | Wipes/h | Mana at pull end | Healing by spell |
+|---|---|---|---|---|---|---|
+| 20 Holy | 31 | 47 (314) | 1.2 | 2.1 | 66% | Lesser Heal 51%, Renew 42%, Heal 4% |
+| 20 Disc | 34 | 79 (411) | 1.2 | 1.4 | 64% | Shield 34%, Lesser Heal 33%, Renew 29%, Heal 3% |
+| 30 Holy | 116 | 48 (447) | 0.5 | 3.4 | 54% | Lesser Heal 45%, Renew 24%, Heal 24%, PoH 5% |
+| 30 Disc | 110 | 66 (494) | 0.4 | 2.3 | 58% | Shield 37%, Penance 26%, Lesser Heal 15%, Renew 14%, Heal 5% |
+| 40 Holy | 107 | 50 (440) | 1.1 | 2.0 | 63% | Heal 57%, Renew 32%, PoH 7%, Greater Heal 2% |
+| 40 Disc | 125 | 65 (497) | 1.2 | 2.8 | 56% | Shield 29%, Penance 26%, Renew 22%, Heal 16%, PoH 4% |
+| 50 Holy | 170 | 56 (517) | 2.7 | 3.2 | 49% | Heal 40%, PoM 32%, Renew 16%, GH 4%, PoH 4%, Flash 3% |
+| 50 Disc | 192 | 52 (511) | 3.1 | 4.6 | 42% | Heal 30%, Shield 30%, Penance 17%, Renew 11%, PoH 4%, Flash 4% |
+| 60 Holy | 194 | 55 (516) | 2.5 | 3.1 | 55% | Heal 41%, PoM 33%, Renew 15%, Flash 4%, GH 4%, PoH 3% |
+| 60 Disc | 239 | 56 (578) | 3.3 | 3.9 | 46% | Heal 34%, Shield 31%, Penance 13%, Renew 11%, Flash 4%, PoH 4% |
+
+The sim's own noise (± above) is a few seconds an hour. The difference between routes is noise only
+where the bootstrap interval crosses 0, and it doesn't anywhere. At 20 and 30 Discipline is ahead:
+it has Meditation, Improved Power Word: Shield and Inner Focus by 21 and Penance at 30, and Holy
+heals with Lesser Heal and Renew. From 40 Holy is ahead: Improved Healing and Meditation by 39,
+Spiritual Guidance's +healing at 41 to 45, then Prayer of Mending at 50, a third of its healing. The
+Warrior-tanked visits agree. Thin bands: 30 has 177 pulls in 6 visits (25 to 35, and 30 to 39
+alone has 133), 20 has 305 and 40 has 329, so their intervals are wide and the dungeons are the
+ones we happened to run.
+
+Against the logged Priests (validation 3, phase 4): they cast Renew for 28% of their healing,
+Prayer of Mending 21%, Greater Heal 14%, Penance 10%, Heal 10%, Flash Heal 8%, Prayer of Healing 6%
+and Lesser Heal 1%. Ours cast Heal far more and Greater Heal far less, which is the twice-the-heal
+rule on a Priest with less mana.
+
+### What phase 3 (weights) must know
+
+- **At ×1 a wipe is most of the score.** About 3 wipes an hour at 4 minutes each is 700 to 800 of
+  the 1100 seconds lost at 50 and 60. Wipes are lumpy, so a probe's paired change will be noisy
+  there. ×0.7 is where the Priest is short of mana but rarely wipes, and the wait for mana is most
+  of the score. Measure both, or ×0.7 for the weights with ×1 as the check.
+- **The rotation was tuned for the leveling gear.** The twice-the-heal rule makes the deficit
+  heals small, because mana is the limit. A probe of +healing or mana changes what the best rule
+  would be, so weights measured with fixed knobs undervalue throughput a little. Phase 5 (ranks)
+  should retune `Covers` with the ranks.
+- **Holy's +healing includes Spiritual Guidance** (25% of Spirit at 45), so Holy's Spirit weight
+  holds healing as well as mana.
+- **A wipe refills the Priest's mana for free** (everyone comes back full, as phase 1 has it), and
+  costs 180 s and the pull. A Priest that wipes saves the drink.
+- **Sim noise is small and runs are fast**: ±1 to 8 s an hour at 5 repeats of 20 iterations, the
+  full bench in 45 s. Pair the probes on the same seeds and visits. The logs' noise (which visits
+  we have) is the bigger one, and the bootstrap above shows it.
+- **Lesser Heal leaves at 40**, so a +healing probe at 40 and up meets no tenth-coefficient heals.
+  At 20 and 30 Lesser Heal is half the healing at a tenth to a half of its coefficient.
+- **Healing need**: at ×1 our Priest gives 0.75 to 0.92 of what the logged healer gave (it falls
+  short where it wipes), at ×0.7 0.89 to 0.99.
 
 ## Open questions for the user
 

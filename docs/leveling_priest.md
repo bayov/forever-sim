@@ -907,10 +907,56 @@ those levels and well under what the hand-set rotations and the missing threat c
 keep Meditation first. It's a weak answer for dungeons, where Prayer of Mending bounces between
 five players (phase 7).
 
+## Dungeon healing
+
+The dungeon sim (docs/dungeon_healing_design.md, phase 2, 2026-12-14) replays the damage real
+Forever parties took in our combat logs, pull by pull, onto a party our Priest heals. The Priest
+is the leveling plan's at that level, on its gear, talents and ranks, with the `holy_dungeon` or
+`disc_dungeon` rotation. The score is the time the group loses an hour: waiting for our mana
+between pulls at a chain-pull pace, 60 seconds a death, and 3 minutes plus the pull a wipe. It
+uses the pulls logged within 5 levels of ours, any tank, and we heal only.
+
+| Level | Holy route | Discipline route | Holy - Discipline | Easier pulls (damage ×0.7): Holy - Discipline |
+|---|---|---|---|---|
+| 20 | 674 s/h | 451 s/h | +223 (+75 to +360) | +40 (+9 to +100) |
+| 30 | 1008 | 716 | +292 (+105 to +504) | +37 (+8 to +91) |
+| 40 | 674 | 892 | -218 (-286 to -107) | -108 (-213 to -24) |
+| 50 | 1108 | 1461 | -353 (-418 to -291) | -297 (-402 to -203) |
+| 60 | 1132 | 1396 | -264 (-305 to -225) | -209 (-257 to -163) |
+| 50, Warrior tanks only | 906 | 1202 | -296 (-422 to -213) | -194 (-303 to -113) |
+| 60, Warrior tanks only | 652 | 936 | -283 (-346 to -224) | -152 (-237 to -80) |
+
+The brackets are how far the difference could move with other logged runs (5th to 95th
+percentile). None crosses 0, so every difference is real for these logs. 20 to 40 rest on 6 to 8
+logged runs each, so those are the least sure.
+
+- **Discipline is better at 20 and 30.** It has Meditation, Improved Power Word: Shield and Inner
+  Focus by 21 and Penance at 30, while Holy heals with Lesser Heal and Renew.
+- **Holy is better from 40 on**, by 3.5 to 6 minutes an hour, and by more once Prayer of Mending
+  comes at 50 (a third of its healing). Over the levels we'd heal most, Holy wins.
+- **Most of the lost time is wipes** on the leveling gear: about 3 an hour at 50 and 60. Our Priest
+  has less mana and healing than the logged Priests (3481 mana and 244 healing at 52, where a
+  logged Scholomance Priest had 5101 mana), and runs out on big pulls.
+
+What each heals with (damage ×1):
+
+| Level | Holy | Discipline |
+|---|---|---|
+| 20 | Lesser Heal 51%, Renew 42% | Power Word: Shield 34%, Lesser Heal 33%, Renew 29% |
+| 30 | Lesser Heal 45%, Renew 24%, Heal 24% | Shield 37%, Penance 26%, Lesser Heal 15%, Renew 14% |
+| 40 | Heal 57%, Renew 32%, Prayer of Healing 7% | Shield 29%, Penance 26%, Renew 22%, Heal 16% |
+| 50 | Heal 40%, Prayer of Mending 32%, Renew 16% | Heal 30%, Shield 30%, Penance 17%, Renew 11% |
+| 60 | Heal 41%, Prayer of Mending 33%, Renew 15% | Heal 34%, Shield 31%, Penance 13%, Renew 11% |
+
+Logged Priests heal with Renew 28%, Prayer of Mending 21%, Greater Heal 14%, Penance 10%, Heal 10%,
+Flash Heal 8% and Prayer of Healing 6%. Ours lean on Heal, because the rotation waits for twice a
+heal's amount to be missing before it casts it, which suits a Priest short of mana. The stat
+weights (phase 3) and the ranks to bind (phase 5) come next.
+
 ## What these sims can't tell us about dungeon healing
 
-There's no dungeon sim. Both sessions grind mobs a level below us in the open world. So they can't
-say:
+The leveling and duo sims grind mobs a level below us in the open world. So they can't say the
+following (the dungeon sim, above, now answers the first three in part):
 
 - Which heals better in a dungeon, Holy or Discipline. In the duo the warrior barely gets hurt, so
   heals are 3% to 21% of what the priest does, and neither tree's healing talents get tested.

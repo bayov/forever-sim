@@ -473,10 +473,19 @@ def build_visit(stay, vpulls, members, heals, mana, deaths, mobs, number):
         pheals = [[round(h[0] - start, 3), idx[h[2]], h[3], h[4], h[5], h[6], h[7]]
                   for h in vheals if h[1] == healer and h[2] in idx and start - 1 <= h[0] <= end + 1]
         other = collections.Counter()
+        other_events = []
         for h in vheals:
             if h[1] != healer and h[2] in idx and start - 1 <= h[0] <= end + 1:
                 other[idx[h[2]]] += h[5] - h[6]
+                if h[5] - h[6] > 0:
+                    other_events.append([round(h[0] - start, 3), idx[h[2]], h[5] - h[6]])
         gap = (vpulls[i + 1][0][0] - end) if i + 1 < len(vpulls) else None
+        # Effective healing in the gap after the pull (the healer's, and the others'), by target.
+        gap_end = vpulls[i + 1][0][0] - 1 if i + 1 < len(vpulls) else end + 1 + PULL_GAP
+        gap_heals, gap_other = collections.Counter(), collections.Counter()
+        for h in vheals:
+            if h[2] in idx and end + 1 < h[0] < gap_end:
+                (gap_heals if h[1] == healer else gap_other)[idx[h[2]]] += h[5] - h[6]
 
         def mana_near(t, before):
             best = None
@@ -496,6 +505,9 @@ def build_visit(stay, vpulls, members, heals, mana, deaths, mobs, number):
             'hits': hits,
             'heals': pheals,
             'other_heals': {str(k): v for k, v in other.items()},
+            'other_heal_events': other_events,
+            'gap_heals': {str(k): v for k, v in gap_heals.items()},
+            'gap_other_heals': {str(k): v for k, v in gap_other.items()},
             'mana_before': mana_near(start, True), 'mana_after': mana_near(end, True),
         })
     return {

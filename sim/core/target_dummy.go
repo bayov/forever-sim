@@ -49,3 +49,12 @@ func (td *TargetDummy) ApplyTalents()                              {}
 func (td *TargetDummy) Initialize()                                {}
 func (td *TargetDummy) Reset(sim *Simulation)                      {}
 func (td *TargetDummy) ExecuteCustomRotation(sim *Simulation)      {}
+
+// IsFillerDummy is a target dummy that only fills a raid slot, which a heal that spreads over a
+// party or the raid (Prayer of Healing, Prayer of Mending's jumps) passes over. A dungeon replay's
+// dummies stand in for party members (dungeon_replay.go): they have a health bar, and those heals
+// reach them.
+func IsFillerDummy(agent Agent) bool {
+	dummy, ok := agent.(*TargetDummy)
+	return ok && !dummy.HasHealthBar()
+}
