@@ -115,6 +115,10 @@ TANK_SEED = 1  # tankbench's -seed default: it overrides the requests' simOption
 FLOOR_FLAG = 2.0  # % of fights no healing saves on a boss, from which a preset is flagged near the death floor
 SURVIVE_TAIL = 0.2  # the share of a preset's fights whose least healing the main bench's text keeps (survive lines)
 DEATH_SLOPE = (0.025, 0.10)  # the death shares either side of the 5% line the elasticity is read between (death_elasticity)
+# The healer bench's own factors, measured the same way over 6 seeds of the 9 healing presets at 400 fights
+# (docs/healing_sim.md, Noise): heal_agg's four-boss errors of the carry and the normalized carry, and its paired gaps.
+HEAL_SHARED_SEED_SD = 1.0
+HEAL_GAP_SEED_SD = 1.0
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -1171,7 +1175,11 @@ def heal_rows(text):
             'hps': _num(r['HPS']), 'ehps': _num(r['EHPS']), 'overheal': _num(r['Overheal']), 'ehPerMana': _num(r['EH per mana']),
             'manaLeft': _num(r['Mana left']), 'oomAt': _num(oom), 'oomInFight': not oom.startswith('('),
             'tankDtps': _num(r['Tank DTPS']), 'raidDtps': _num(r['Raid DTPS']), 'tankDied': _num(r['Tank died']), 'otherDied': _num(r['Other died']),
-            'firstDeath': _num(r['First death']), 'tankScares': _num(r['Tank scares']), 'raidScares': _num(r['Raid scares'])}
+            'firstDeath': _num(r['First death']), 'tankScares': _num(r['Tank scares']), 'raidScares': _num(r['Raid scares']),
+            # d ln(deaths) / d ln(damage) at the carry (healbench's secant 5% either side): steep, a mana cliff; gentle, spikes
+            'carrySlope': _num(r.get('Slope', '')),
+            # the scares a fight at the carry (a dip under 20% health that lived), of the role's side: a diagnostic
+            'carryScares': _num(r.get('Scares at carry', ''))}
     return out
 
 
@@ -1468,25 +1476,50 @@ def heal_norm(per, stems):
             if not ks:
                 continue
             med = ks[len(ks) // 2] if len(ks) % 2 else (ks[len(ks) // 2 - 1] + ks[len(ks) // 2]) / 2
+            # the median's own presets (one, or the two it averages): it is a carry with its own luck
+            have = sorted((per[s][b]['carry'], s) for s in mine if b in per.get(s, {}) and per[s][b].get('carry') is not None)
+            mids = [have[len(have) // 2][1]] if len(have) % 2 else [have[len(have) // 2 - 1][1], have[len(have) // 2][1]]
             for s in mine:
                 r = per.get(s, {}).get(b)
                 if r is None or r.get('carry') is None:
                     continue
                 r['median'] = round(med, 4)
                 r['carryNorm'] = round(r['carry'] / med, 4)
-                r['carryNormSe'] = round(r['carrySe'] / med, 5) if r.get('carrySe') is not None else None
+                r['carryNormSe'] = heal_norm_se(per, s, b, mids, med)
                 r['carryNormPse'] = {o: round(x / med, 5) for o, x in (r.get('carryPse') or {}).items()}
+
+
+def heal_norm_se(per, s, boss, mids, med):
+    """The error of a preset's carry over the median on a boss, the median's own luck included: the error of the carry less
+    the median, (c - m) / m, from the bench's paired errors on the same fights (heal_norm's mids: the median's preset, or
+    the two it averages: Var(c - (a + b) / 2) = Var(c - a) / 2 + Var(c - b) / 2 - Var(a - b) / 4). The median's own
+    preset is 1 by construction, so its error is 0 with one middle preset. Without paired errors, the carry's error over
+    the median, as if the median were exact."""
+    r = per[s][boss]
+
+    def pse(x, y):
+        if x == y:
+            return 0.0
+        return (per[x][boss].get('carryPse') or {}).get(bid_of(y))
+
+    ps = [pse(s, m) for m in mids] + ([pse(mids[0], mids[1])] if len(mids) == 2 else [])
+    if any(p is None for p in ps):
+        return round(r['carrySe'] / med, 5) if r.get('carrySe') is not None else None
+    var = ps[0] ** 2 if len(mids) == 1 else ps[0] ** 2 / 2 + ps[1] ** 2 / 2 - ps[2] ** 2 / 4
+    return round(math.sqrt(max(var, 0)) / med, 5)
 
 
 def heal_agg(sc):
     """A healing preset's mean over the bosses (sc: its rows, every boss): the mean carry and its error, the normalized mean
     (heal_norm) and its paired errors to the other presets, and its worst boss by the normalized carry. The bosses' errors
-    add as independent: each boss is its own fights."""
+    add as independent, times the healer bench's shared-seed factors (HEAL_SHARED_SEED_SD for a score, HEAL_GAP_SEED_SD
+    for the paired gaps): every boss runs on the same seed, so their luck lines up."""
     if len(sc) != len(BOSSES) or any(r.get('carry') is None for r in sc):
         return {'carry': None, 'carrySe': None, 'carryNorm': None, 'carryNormSe': None, 'carryPse': {}, 'carryNormPse': {}, 'worstBoss': None}
     n = len(sc)
-    se = lambda xs: round(math.sqrt(sum(x * x for x in xs)) / n, 5) if all(x is not None for x in xs) else None
-    pse = lambda key: {o: round(math.sqrt(sum(r[key][o] ** 2 for r in sc)) / n, 5) for o in sc[0].get(key, {}) if all(o in r.get(key, {}) for r in sc)}
+    se = lambda xs: round(HEAL_SHARED_SEED_SD * math.sqrt(sum(x * x for x in xs)) / n, 5) if all(x is not None for x in xs) else None
+    pse = lambda key: {o: round(HEAL_GAP_SEED_SD * math.sqrt(sum(r[key][o] ** 2 for r in sc)) / n, 5)
+                       for o in sc[0].get(key, {}) if all(o in r.get(key, {}) for r in sc)}
     worst = min(zip(BOSSES, sc), key=lambda br: br[1]['carryNorm'])
     return {'carry': round(sum(r['carry'] for r in sc) / n, 4), 'carrySe': se([r.get('carrySe') for r in sc]),
             'carryNorm': round(sum(r['carryNorm'] for r in sc) / n, 4), 'carryNormSe': se([r.get('carryNormSe') for r in sc]),
@@ -1811,7 +1844,7 @@ def build():
                 spec = HEAL_SPEC[s[:-5] if role == 'raid' else s]
                 sc = [rows[b] for b in BOSSES if b in rows]
                 agg = {k: mean([r[k] for r in sc]) for k in ('carry', 'hps', 'ehps', 'overheal', 'ehPerMana', 'manaLeft', 'oomAt', 'tankDied', 'otherDied',
-                                                             'tankDeaths', 'otherDeaths')}
+                                                             'tankDeaths', 'otherDeaths', 'carrySlope', 'carryScares')}
                 agg.update(heal_agg(sc))
                 agg['oomInFight'] = sum(1 for r in sc if r['oomInFight'])
                 agg['utility'] = ' '.join(T.get('Utility', {}).get(cls, '').split())

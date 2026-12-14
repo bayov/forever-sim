@@ -3608,7 +3608,7 @@ export function startReport(dash, events) {
     heal: {
       pickLabel: 'Role', picks: [['tank', 'Tank healer'], ['raid', 'Raid healer']], def: 'tank', ownPick: (b) => b.role,
       scoreKey: () => 'carry',
-      metrics: [['score', 'Score'], ['carry', 'Damage carried', '', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths a fight', 'low', 'd']],
+      metrics: [['score', 'Score'], ['carry', 'Damage carried', '', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths a fight', 'low', 'd'], ['carrySlope', 'Slope at the score'], ['carryScares', 'Scares at the score', '', 'd']],
       meanName: 'Average of four bosses', unit: '×', what: 'healer',
       // what 1.00× means, for the role picked and the boss (none: the average)
       noteFor: (pick, e) => {
@@ -3617,7 +3617,7 @@ export function startReport(dash, events) {
         const lost = tank ? 'tanks' : 'players';
         if (!e) return `Each boss's score is how much of the boss's damage ${who} can take while losing no more ${lost} a fight than real raids did; 1.20× is 20% more damage than real raids took. The average puts each boss's score over the middle healer's there, so 1.00× is the middle healer and a boss where every score is high weighs no more than the others.`;
         const line = tank ? e.tankLine : e.raidLine;
-        const logs = tank ? `real raids lost ${f2(e.deathsTanksPerKill ?? 0)} tanks a kill here (${f2(line ?? 0)} a fight over all four bosses, too few for each boss's own)` : `real raids lost ${f2(e.deathsOthersPerKill ?? 0)} players other than the tanks a kill here${(e.deathsOthersPerKill ?? 0) - (line ?? 0) > 0.01 ? `, ${f2(e.deathsOthersPerKill - line)} of them to damage no healer can survive, left out` : ''}`;
+        const logs = tank ? `real raids lost ${f2(e.deathsTanksPerKill ?? 0)} tanks a kill here (${f2(line ?? 0)} a fight over all four bosses, too few for each boss's own)` : `real raids lost ${f2(e.deathsOthersPerKill ?? 0)} players other than the tanks a kill here, and ${f2(line ?? 0)} a kill over all four bosses with the deaths to damage no healer can survive left out; every boss is held to that, since one boss's few kills are too few for a line of its own`;
         const most = tank ? '' : ' Most of real raids\' deaths are ones no healer could have saved, which the sim leaves out, so raid scores run well over 1.00.';
         return `1.00× on ${e.name}: ${who} loses ${f2(line ?? 0)} ${lost} a fight at the boss's real damage, as many as real raids did (${logs}). 1.20× holds that line at 20% more damage.${most}`;
       },
@@ -3629,6 +3629,8 @@ export function startReport(dash, events) {
         ehPerMana: 'Healing per mana: useful healing for each point of mana spent.',
         manaLeft: 'Mana left: the mana the healer has at the end of the fight.',
         deaths: 'Deaths a fight: how many tanks (tank healer) or other players (raid healer) die in a fight at the boss\'s normal damage, with this healer in the team. Lower is better.',
+        carrySlope: 'Slope at the score: how fast deaths climb with the damage where the score is set, in percent more deaths for each percent more damage. Steep means a cliff: the team holds, then runs out of mana and loses many at once. Gentle means spikes: a few die at any damage, to hits no heal arrives in time for. Not part of the score.',
+        carryScares: 'Scares at the score: how often a fight someone the healer looks after drops under 20% health and lives, at the damage where the score is set. Many scares at the same score means the team catches spikes late but in time. Not part of the score.',
       },
     },
   };
@@ -3905,7 +3907,7 @@ export function startReport(dash, events) {
   // the preset on each boss, the average last; a header's tip says what it is (ROLE help)
   const ROLE_COLS = {
     tank: [['score', 'Gap to the best'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken'], ['healingNeeded', 'Healing needed'], ['death', 'Died %', '%'], ['deathElasticity', 'Deaths per healing'], ['biggestHit', 'Biggest hit']],
-    heal: [['score', 'Score', '×'], ['carryNorm', 'Over the middle', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd']],
+    heal: [['score', 'Score', '×'], ['carryNorm', 'Over the middle', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd'], ['carrySlope', 'Slope', 'd'], ['carryScares', 'Scares', 'd']],
   };
   const COL_HELP = {
     score: 'The score on this boss.', biggestHit: 'The biggest single hit the tank took.',

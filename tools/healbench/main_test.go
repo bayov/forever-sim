@@ -174,7 +174,10 @@ func TestMixedTeam(t *testing.T) {
 	// The tank line: the tank deaths a kill over every Hyjal kill.
 	var deaths, kills float64
 	for _, boss := range []string{"gharalis", "kathris", "dusksong", "anara"} {
-		l := healscore.ReadLogs("../encounters/" + boss + ".json")
+		l, err := healscore.ReadLogs("../encounters/" + boss + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
 		deaths += l.TanksPerKill * float64(l.Kills)
 		kills += float64(l.Kills)
 	}
@@ -183,7 +186,10 @@ func TestMixedTeam(t *testing.T) {
 	}{
 		{"tank", "gharalis"}, {"tank", "dusksong"}, {"raid", "anara"}, {"raid", "kathris"},
 	} {
-		logs := healscore.ReadLogs("../encounters/" + c.boss + ".json")
+		logs, err := healscore.ReadLogs("../encounters/" + c.boss + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
 		want := struct {
 			tanks, healers, fillers int
 			line                    float64

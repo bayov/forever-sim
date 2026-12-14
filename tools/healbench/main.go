@@ -29,7 +29,9 @@
 //
 // With -carry the bench finds the damage carried: the scale of all the damage at which the failure
 // reaches 1, by bisection on paired seeds and interpolation between the two closest scales, and its
-// standard error from the fights at the carry (healscore.Influence). Below the table it prints the
+// standard error from the fights at the carry (healscore.Influence) at the slope of a secant 5%
+// either side of it (healscore.SecantAround), whose elasticity is the Slope column: d ln(deaths) /
+// d ln(scale) at the carry. Scares at carry is the scares a fight there, a diagnostic. Below the table it prints the
 // paired error of each two healers' carry gap: every healer fights the same fights (-labeled). It
 // reports the death floor next to the carry: the deaths at that scale when every player is topped
 // off every 1.5 s or so, which no healer can stop (a one-shot, a burst between two heals).
@@ -39,6 +41,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -124,7 +127,7 @@ func main() {
 		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, 100*o.StopCast, team(setup, standPaths), fight.Description)
 	header := []string{"Healer", "HPS", "EHPS", "Overheal", "EH per mana", "Mana left", "OOM at", "Tank DTPS", "Raid DTPS", "Tank died", "Other died", "Tank deaths", "Other deaths", "First death", "Tank scares", "Raid scares"}
 	if *carry {
-		header = append(header, "Carry", "Carry SE", "Death floor", "Capped")
+		header = append(header, "Carry", "Carry SE", "Death floor", "Capped", "Slope", "Scares at carry")
 	}
 	var names []string
 	var influence [][]float64
@@ -176,14 +179,37 @@ func main() {
 				fmt.Fprintf(os.Stderr, "%s: %s\n", path, w)
 				capped = map[bool]string{true: "saturated", false: "floored"}[c.Saturated]
 			}
+			// The slope at the carry, from a secant 5% either side of it on the same fights (the search's
+			// last bracket is too narrow to read it from): the carry's error, and its elasticity, a column.
+			slope, elasticity := c.Slope(), "-"
+			if !c.Capped() {
+				sec, err := healscore.SecantAround(c.K, func(k float64) (float64, error) { return b.Failure(run(b, k, false)), nil })
+				if err != nil {
+					fail(err)
+				}
+				if sec.Slope() > 0 {
+					slope = sec.Slope()
+				}
+				if e := sec.Elasticity(); !math.IsNaN(e) {
+					elasticity = fmt.Sprintf("%.2f", e)
+				}
+			}
 			// The fights at the carry: each one's pull on it, for its error and the paired gaps below.
-			inf := healscore.Influence(run(b, c.K, false).Failures, c.Slope())
+			atK := run(b, c.K, false)
+			inf := healscore.Influence(atK.Failures, slope)
 			se := "-"
 			if inf != nil {
 				se = fmt.Sprintf("%.4f", healscore.PairedSE(inf, nil))
 			}
+			// The scares a fight at the carry (a player under 20% health who lives), of the side the role
+			// scores: how often the healers catch a spike. A diagnostic; it doesn't count in the carry.
+			scares := atK.RaidScares
+			if o.Role == "tank" {
+				scares = atK.TankScares
+			}
 			floor := run(b, c.K, true)
-			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)), capped)
+			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)), capped,
+				elasticity, fmt.Sprintf("%.2f", scares))
 			names = append(names, row[0])
 			influence = append(influence, inf)
 		}

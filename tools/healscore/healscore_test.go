@@ -1,7 +1,10 @@
 package healscore
 
 import (
+	"encoding/json"
 	"math"
+	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -61,17 +64,70 @@ func TestCarrySearchCaps(t *testing.T) {
 	}
 }
 
-// Dusksong's raid line leaves out Ruination's kills, damage the raid side leaves out as unhealable:
-// 6.67 deaths a kill in the logs, 11 of them in 6 kills to Ruination.
-func TestUnhealableKillsLeaveTheLine(t *testing.T) {
-	l := ReadLogs("../encounters/dusksong.json")
-	if l == nil {
-		t.Fatal("no logs for Dusksong")
+// Dusksong's own line leaves out Ruination's kills, damage the raid side leaves out as unhealable:
+// 6.67 deaths a kill in the logs, 11 of them in 6 kills to Ruination. Every scored boss shares the
+// pooled lines: (9 + 8 + 29 + 28) other deaths in 22 kills, net of Ruination, and the tanks' 4.
+func TestPooledLines(t *testing.T) {
+	tank, other, err := PooledDeaths("../encounters")
+	if err != nil {
+		t.Fatal(err)
 	}
-	if want := 6.67 - 11.0/6; math.Abs(l.OthersPerKill-want) > 0.01 {
-		t.Errorf("Dusksong's others' deaths a kill %.3f, want %.3f", l.OthersPerKill, want)
+	if want := 74.0 / 22; math.Abs(other-want) > 1e-9 {
+		t.Errorf("pooled other deaths %.4f a kill, want %.4f", other, want)
 	}
-	if g := ReadLogs("../encounters/gharalis.json"); g == nil || g.OthersPerKill != 1.5 {
-		t.Errorf("Gharalis's line moved: %+v", g)
+	if want := 4.0 / 22; math.Abs(tank-want) > 1e-9 {
+		t.Errorf("pooled tank deaths %.4f a kill, want %.4f", tank, want)
+	}
+	for _, boss := range ScoredBosses {
+		l, err := ReadLogs("../encounters/" + boss + ".json")
+		if err != nil || l == nil {
+			t.Fatalf("%s: %v", boss, err)
+		}
+		if l.OthersPerKill != other || l.TanksPerKill != tank {
+			t.Errorf("%s: lines %.4f / %.4f, want the pooled %.4f / %.4f", boss, l.OthersPerKill, l.TanksPerKill, other, tank)
+		}
+		if boss == "dusksong" {
+			if want := 6.67 - 11.0/6; math.Abs(l.BossOthersPerKill-want) > 0.01 {
+				t.Errorf("Dusksong's own others' deaths a kill %.3f, want %.3f", l.BossOthersPerKill, want)
+			}
+		}
+	}
+}
+
+// A raid pull whose kills aren't the file's fails the line, never quietly counting Ruination back in.
+func TestUnhealableKillsNeedTheirPull(t *testing.T) {
+	dir := t.TempDir()
+	for _, boss := range ScoredBosses {
+		data, err := os.ReadFile("../encounters/" + boss + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, boss+".json"), data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := ReadLogs(filepath.Join(dir, "dusksong.json")); err == nil {
+		t.Error("no raid pull: want an error")
+	}
+	data, err := os.ReadFile(filepath.Join("../encounters", RaidLogsFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var pull map[string]any
+	if err := json.Unmarshal(data, &pull); err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range pull {
+		if b, ok := v.(map[string]any); ok && b["name"] == "Sylvestris Dusksong" {
+			b["fights"] = 7
+		}
+	}
+	out, _ := json.Marshal(pull)
+	os.MkdirAll(filepath.Join(dir, filepath.Dir(RaidLogsFile)), 0o755)
+	if err := os.WriteFile(filepath.Join(dir, RaidLogsFile), out, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ReadLogs(filepath.Join(dir, "gharalis.json")); err == nil {
+		t.Error("a pull of 7 Dusksong kills against the file's 6: want an error")
 	}
 }

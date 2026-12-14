@@ -139,10 +139,14 @@ type Logs struct {
 	RaidSize, Tanks int
 	// The healers on the main tank (healing.healers) and in the raid (raidHealing.healers).
 	TankHealers, RaidHealers int
-	// Deaths a kill: the boss's others', and the tanks' pooled over every boss file beside it
-	// (PooledTankDeaths), since a boss has too few tank deaths for a line of its own.
+	// Deaths a kill, each pooled over the scored bosses (ScoredBosses), kills weighed alike: the
+	// others' net of the unhealable kills (PooledOtherDeaths) and the tanks' (PooledTankDeaths). A
+	// boss's own 4 to 6 kills are too few for a line of their own (the design audit, 2026-12-14).
 	OthersPerKill, TanksPerKill float64
-	Kills                       int
+	// BossOthersPerKill is this boss's own others' deaths a kill, net of the unhealable kills: shown,
+	// not scored.
+	BossOthersPerKill float64
+	Kills             int
 }
 
 // Fight is the damage: the boss with its melee, and the events on the raid.
@@ -171,7 +175,9 @@ func LoadFight(path string) (Fight, error) {
 	}
 	f := EncounterFight(enc)
 	f.KillSeconds = KillSeconds(path)
-	f.Logs = ReadLogs(path)
+	if f.Logs, err = ReadLogs(path); err != nil {
+		return Fight{}, err
+	}
 	f.Swaps = enc.TankSwaps
 	for _, t := range f.Encounter.Targets {
 		if t.TankSwapSeconds > 0 {
@@ -260,19 +266,81 @@ func readLogsFile(path string) (logsFile, int, bool) {
 	return f, max(kills, 1), true
 }
 
-// ReadLogs is an encounter file's logs, or nil.
-func ReadLogs(path string) *Logs {
+// ReadLogs is an encounter file's logs, or nil when it has none. Its lines are pooled over the
+// scored bosses beside it (PooledDeaths); an error when one of them is missing or its unhealable
+// kills can't be read.
+func ReadLogs(path string) (*Logs, error) {
 	f, kills, ok := readLogsFile(path)
 	if !ok {
-		return nil
+		return nil, nil
+	}
+	own, err := othersPerKill(path, f, kills)
+	if err != nil {
+		return nil, err
+	}
+	tank, other, err := PooledDeaths(filepath.Dir(path))
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	rh := f.RaidHealing
-	others := rh.DeathsOthersPerKill
-	if names := UnhealableKillers[strings.TrimSuffix(filepath.Base(path), ".json")]; len(names) > 0 {
-		others = max(0, others-killedBy(path, f.Name, kills, names))
-	}
 	return &Logs{RaidSize: rh.RaidSize, Tanks: rh.Tanks, TankHealers: f.Healing.Healers, RaidHealers: rh.Healers,
-		OthersPerKill: others, TanksPerKill: PooledTankDeaths(path), Kills: kills}
+		OthersPerKill: other, TanksPerKill: tank, BossOthersPerKill: own, Kills: kills}, nil
+}
+
+// othersPerKill is a boss file's others' deaths a kill, net of its unhealable kills.
+func othersPerKill(path string, f logsFile, kills int) (float64, error) {
+	others := f.RaidHealing.DeathsOthersPerKill
+	if names := UnhealableKillers[strings.TrimSuffix(filepath.Base(path), ".json")]; len(names) > 0 {
+		n, err := killedBy(path, f.Name, kills, names)
+		if err != nil {
+			return 0, err
+		}
+		others = max(0, others-n)
+	}
+	return others, nil
+}
+
+// ScoredBosses are the boss files the healer and tank scores run on (tools/dps_report/tankheal.py's
+// BOSSES), whose logs the pooled lines are built from: an explicit list, so a file added beside them
+// doesn't move the line.
+var ScoredBosses = []string{"gharalis", "kathris", "dusksong", "anara"}
+
+// PooledDeaths is the tanks' and the others' deaths a kill over the scored bosses in dir, kills
+// weighed alike; the others' net of the unhealable kills. A boss's deaths a kill times its kills is
+// its deaths, rounded back to a whole number (the files keep two decimals). An error when a scored
+// boss's file is missing or has no logs.
+func PooledDeaths(dir string) (tank, other float64, err error) {
+	var tankDeaths, otherDeaths float64
+	kills := 0
+	for _, boss := range ScoredBosses {
+		path := filepath.Join(dir, boss+".json")
+		f, k, ok := readLogsFile(path)
+		if !ok {
+			return 0, 0, fmt.Errorf("pooled lines: %s has no logs (ScoredBosses)", path)
+		}
+		own, err := othersPerKill(path, f, k)
+		if err != nil {
+			return 0, 0, err
+		}
+		tankDeaths += math.Round(f.RaidHealing.DeathsTanksPerKill * float64(k))
+		otherDeaths += math.Round(own * float64(k))
+		kills += k
+	}
+	return tankDeaths / float64(kills), otherDeaths / float64(kills), nil
+}
+
+// PooledTankDeaths is the tanks' deaths a kill pooled over the scored bosses in dir (PooledDeaths):
+// the logs' tanks died 4 times in the 22 Hyjal kills, 0 times on two of the four bosses.
+func PooledTankDeaths(dir string) (float64, error) {
+	tank, _, err := PooledDeaths(dir)
+	return tank, err
+}
+
+// PooledOtherDeaths is the others' deaths a kill pooled over the scored bosses in dir, net of the
+// unhealable kills (PooledDeaths): (9 + 8 + 29 + 28) / 22 = 3.36 on the Hyjal files.
+func PooledOtherDeaths(dir string) (float64, error) {
+	_, other, err := PooledDeaths(dir)
+	return other, err
 }
 
 // UnhealableKillers are, by encounter file, the abilities its raid side leaves out as damage no
@@ -287,15 +355,17 @@ var UnhealableKillers = map[string][]string{"dusksong": {"Ruination"}}
 const RaidLogsFile = "logs/forever_hyjal_raid.json"
 
 // killedBy is the deaths a kill the raid pull beside path counts to these killers on the boss of
-// this name, 0 when it has none or its kills aren't the file's.
-func killedBy(path, name string, kills int, killers []string) float64 {
-	data, err := os.ReadFile(filepath.Join(filepath.Dir(path), RaidLogsFile))
+// this name. An error, never 0, when the pull is missing, has no such boss, or counts other kills
+// than the file's: a re-pull would otherwise put the unhealable deaths quietly back in the line.
+func killedBy(path, name string, kills int, killers []string) (float64, error) {
+	pullPath := filepath.Join(filepath.Dir(path), RaidLogsFile)
+	data, err := os.ReadFile(pullPath)
 	if err != nil {
-		return 0
+		return 0, fmt.Errorf("%s: the unhealable kills of %s: %w", path, strings.Join(killers, ", "), err)
 	}
 	var pull map[string]json.RawMessage // a boss by encounter id, and _site
-	if json.Unmarshal(data, &pull) != nil {
-		return 0
+	if err := json.Unmarshal(data, &pull); err != nil {
+		return 0, fmt.Errorf("%s: %w", pullPath, err)
 	}
 	for _, raw := range pull {
 		var b struct {
@@ -303,34 +373,20 @@ func killedBy(path, name string, kills int, killers []string) float64 {
 			Fights  int            `json:"fights"`
 			Killers map[string]int `json:"killers"`
 		}
-		if json.Unmarshal(raw, &b) != nil || b.Name != name || b.Fights != kills || kills == 0 {
+		if json.Unmarshal(raw, &b) != nil || b.Name != name {
 			continue
+		}
+		if b.Fights != kills || kills == 0 {
+			return 0, fmt.Errorf("%s: the raid pull %s counts %d kills of %s, the file %d: re-derive the file from the pull (raid_from_logs.py) or the line would count deaths it leaves out",
+				path, pullPath, b.Fights, name, kills)
 		}
 		n := 0
 		for _, k := range killers {
 			n += b.Killers[k]
 		}
-		return float64(n) / float64(kills)
+		return float64(n) / float64(kills), nil
 	}
-	return 0
-}
-
-// PooledTankDeaths is the tanks' deaths a kill over every boss file in path's folder that has logs,
-// kills weighed alike: the logs' tanks died 4 times in the 22 Hyjal kills, 0 times on two of the
-// four bosses, too few for a line a boss.
-func PooledTankDeaths(path string) float64 {
-	files, _ := filepath.Glob(filepath.Join(filepath.Dir(path), "*.json"))
-	deaths, kills := 0.0, 0
-	for _, p := range files {
-		if f, k, ok := readLogsFile(p); ok {
-			deaths += f.RaidHealing.DeathsTanksPerKill * float64(k)
-			kills += k
-		}
-	}
-	if kills == 0 {
-		return 0
-	}
-	return deaths / float64(kills)
+	return 0, fmt.Errorf("%s: the raid pull %s has no %s", path, pullPath, name)
 }
 
 // EncounterFight is a loaded encounter as a fight, with no kill length.
@@ -710,12 +766,28 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 
 // FightFailures is each fight's failure, in seed order, whose mean is the failure: under LineDeaths
 // the role's deaths in it over the line, under LineFights whether it failed over the line.
+//
+// Role both under LineFights fails on whichever line its fights are further over (Failure: the larger
+// of the tank deaths' share over TankLine and the others' over OtherLine), so each fight's failure is
+// its own death on that line, and their mean is Failure's.
 func (b *Bench) FightFailures(hf *proto.HealingFightMetrics) []float64 {
 	line := b.Line()
+	bothBit := int32(0) // role both under LineFights: the fight_deaths bit of the binding line
+	if b.O.Line == LineFights && b.O.Role == "both" && hf.Fights > 0 {
+		n := float64(hf.Fights)
+		bothBit = 1
+		if float64(hf.FightsOtherDeath)/n/OtherLine > float64(hf.FightsTankDeath)/n/TankLine {
+			bothBit, line = 2, OtherLine
+		}
+	}
 	out := make([]float64, len(hf.FightDeaths))
 	for i, flags := range hf.FightDeaths {
 		var v float64
-		if b.O.Line == LineFights {
+		if bothBit != 0 {
+			if flags&bothBit != 0 {
+				v = 1
+			}
+		} else if b.O.Line == LineFights {
 			if Failed(b.O.Role, flags) {
 				v = 1
 			}
@@ -787,6 +859,41 @@ type Carry struct {
 
 // Slope is the failure's change per unit of scale between the bracket's two scales.
 func (c Carry) Slope() float64 { return (c.FailHi - c.FailLo) / (c.Hi - c.Lo) }
+
+// SecantStep is the half-width of the secant the carry's slope is read from, relative to the carry:
+// sims at K×0.95 and K×1.05 on the carry's fights. The search's own bracket is 1/32 of a doubling
+// wide, so two noisy failures that close give a noisy slope (the design audit, 2026-12-14).
+const SecantStep = 0.05
+
+// Secant is the failure at two scales around the carry, on the same fights.
+type Secant struct {
+	Lo, Hi, FailLo, FailHi float64
+}
+
+// SecantAround sims the failure at k×(1-SecantStep) and k×(1+SecantStep).
+func SecantAround(k float64, failure func(float64) (float64, error)) (Secant, error) {
+	s := Secant{Lo: k * (1 - SecantStep), Hi: k * (1 + SecantStep)}
+	var err error
+	if s.FailLo, err = failure(s.Lo); err != nil {
+		return s, err
+	}
+	s.FailHi, err = failure(s.Hi)
+	return s, err
+}
+
+// Slope is the failure's change per unit of scale across the secant, for Influence.
+func (s Secant) Slope() float64 { return (s.FailHi - s.FailLo) / (s.Hi - s.Lo) }
+
+// Elasticity is d ln(deaths) / d ln(scale) across the secant: how many percent the deaths rise for
+// each percent more damage at the carry. Steep is a cliff (a healer running out of mana, so a little
+// more damage kills many), gentle is spikes (deaths that come at every scale, from bursts a heal can't
+// meet). NaN without deaths at both ends.
+func (s Secant) Elasticity() float64 {
+	if !(s.FailLo > 0) || !(s.FailHi > 0) || math.IsInf(s.FailHi, 0) {
+		return math.NaN()
+	}
+	return math.Log(s.FailHi/s.FailLo) / math.Log(s.Hi/s.Lo)
+}
 
 // Capped is whether the search never crossed the line, so K is a bound and not the carry.
 func (c Carry) Capped() bool { return c.Saturated || c.Floored }

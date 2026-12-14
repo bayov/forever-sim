@@ -150,8 +150,9 @@ team of five, a Restoration Druid, all in the healers' group so the shaman's Man
   kill). A score of 1.00 means the tanks die as often as real raids' tanks did: about 0.18 tank deaths a fight,
   4 in the 22 kills of the four bosses (too few for each boss's own).
 - **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
-  length of a real kill. A score of 1.00 means as many players die a fight as in the real raids on that boss: from 1.5
-  a kill on Gharalis to 4.8 on Sylvestris Dusksong (her Ruination's deaths left out). Most of those deaths are ones
+  length of a real kill. A score of 1.00 means as many players die a fight as in real raids: 3.36 a kill over all four
+  bosses (74 deaths in 22 kills, Sylvestris Dusksong's Ruination left out), one line for every boss, since a boss's own
+  4 to 6 kills are too few for a line of their own (from 1.5 a kill on Gharalis to 4.8 on Dusksong). Most of those deaths are ones
   no healer could have saved (fire, one-shots, damage nobody can heal), which the sim leaves out, so raid healers'
   scores run well over 1.00: the score leads with each healer over the middle one, and the damage carried is there
   for reference.
@@ -184,12 +185,23 @@ On each boss, the score is the biggest multiple of the boss's damage at which th
 than real raids did there:
 
 - **Tank healer**: the tanks' deaths a fight, against 0.18 (real raids' tank deaths a kill over all four bosses).
-- **Raid healer**: the deaths of everyone but the tanks a fight, against real raids' deaths a kill on that boss.
+- **Raid healer**: the deaths of everyone but the tanks a fight, against 3.36 (real raids' deaths of the others a kill
+  over all four bosses, with the deaths to damage no healer can survive left out).
 
 The average over the four bosses puts each boss's score over the middle healer's score there first, so a boss where
 every healer scores high doesn't count for more than the others; the Ranking lists each healer's worst boss next to
 it. Every healer fights the very same fights, so the ± next to a number is how far it could move by luck, and two
-healers whose gap is under twice the luck of that gap are about even (≈).
+healers whose gap is under twice the luck of that gap are about even (≈). The luck counts the middle healer's own (it
+is a score with luck of its own), and that the four bosses share their fights' luck, so it doesn't average out over
+them as four separate runs' would.
+
+Two more columns describe the score without counting in it:
+
+- **Slope**: how fast the deaths climb with the damage where the score is set, in percent more deaths for each
+  percent more damage (read from the damage 5% under and over the score, on the same fights). Steep is a cliff: the
+  team holds until its mana runs out, then loses many at once. Gentle is spikes: a few players die at any damage, to
+  hits that land between two heals.
+- **Scares**: how often a fight someone drops under 20% health and lives, at the score's damage.
 
 # Rotation
 
