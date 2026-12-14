@@ -251,6 +251,14 @@ func TestMixedTeam(t *testing.T) {
 		if c.boss == "gharalis" && c.role == "tank" && req.Encounter.Targets[0].TankSwapSeconds == 0 {
 			t.Errorf("%s %s: the tanks don't trade the boss over the kill", c.role, c.boss)
 		}
+		// The boss trades the tanks by the logs' stretches and gaps over the kill, on every boss in the
+		// tank role (Dusksong's main tank holding her alone), and nobody holds him in the raid role.
+		if tg := req.Encounter.Targets[0]; c.role == "tank" && (len(tg.TankSwapStretchSeconds) != 3 || len(tg.TankSwapGapSeconds) != 3 || tg.MainTankShare <= 0 || tg.TankSwapSeconds <= 0) {
+			t.Errorf("%s %s: no stretches and gaps (%v, %v, share %.2f, timer %.0f)", c.role, c.boss, tg.TankSwapStretchSeconds, tg.TankSwapGapSeconds, tg.MainTankShare, tg.TankSwapSeconds)
+		}
+		if tg := req.Encounter.Targets[0]; c.role == "raid" && len(tg.TankSwapStretchSeconds) != 0 {
+			t.Errorf("%s %s: the untanked boss has stretches", c.role, c.boss)
+		}
 	}
 }
 

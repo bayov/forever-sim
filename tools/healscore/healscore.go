@@ -155,6 +155,9 @@ type Fight struct {
 	// else, for a file without the logs' swaps (tankSwaps), its duration (the main tank's time on the
 	// boss) when that is shorter than the kill. 0 when one tank holds the boss for the whole kill.
 	Stint float64
+	// Swaps is the file's tankSwaps (nil without): in the tank role the boss melees in the logs'
+	// stretches with gaps between them, as the tank bench's (tankscore.SwapFight).
+	Swaps *tankscore.TankSwaps
 	// Logs is nil for a fight with no logs.
 	Logs *Logs
 }
@@ -168,6 +171,7 @@ func LoadFight(path string) (Fight, error) {
 	f := EncounterFight(enc)
 	f.KillSeconds = KillSeconds(path)
 	f.Logs = ReadLogs(path)
+	f.Swaps = enc.TankSwaps
 	for _, t := range f.Encounter.Targets {
 		if t.TankSwapSeconds > 0 {
 			f.Stint = t.TankSwapSeconds
@@ -546,6 +550,19 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 		} else if tanks > 1 && target.TankSwapSeconds == 0 && b.Fight.Stint > 0 && b.Fight.Stint < b.O.Duration {
 			// The tanks trade the boss at the logs' stints for the whole kill.
 			target.TankSwapSeconds = b.Fight.Stint
+		}
+		// The tank side is a rate a second of tanking, and the boss melees only part of the kill
+		// (Gharalis 90 of 210 s): he trades the tanks by the logs' stretches and gaps, as in the tank
+		// bench (core's registerSwapStretches), his tank-side events landing only in a stretch. On
+		// Dusksong, held by her main tank alone (mainTankShare 1), the timer only switches it on.
+		if sw := b.Fight.Swaps; b.O.Role == "tank" && tanks > 1 && target.TankIndex >= 0 && sw != nil &&
+			len(sw.StretchSeconds) == 3 && len(sw.GapSeconds) == 3 && sw.MainTankShare > 0 {
+			target.TankSwapStretchSeconds = sw.StretchSeconds
+			target.TankSwapGapSeconds = sw.GapSeconds
+			target.MainTankShare = sw.MainTankShare
+			if target.TankSwapSeconds == 0 {
+				target.TankSwapSeconds = b.O.Duration
+			}
 		}
 	}
 	ScaleDamage(encounter, scale)
