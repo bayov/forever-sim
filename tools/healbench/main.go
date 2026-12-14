@@ -23,9 +23,10 @@
 //     deaths a fight.
 //   - both: everything; the failure is everyone's deaths a fight.
 //
-// The line (-line deaths, the default) is the logs' deaths a kill scaled to the bench's raid, so a
-// carry of 1 loses as many players as the logs' raids did; -line fights is the old one (2% of fights
-// with a tank death, 5% with any).
+// The line (-line deaths, the default) is a fixed number of deaths a fight per role
+// (healscore.TankLineDeaths, RaidLineDeaths), so the carry is how much more than real raids' damage
+// the team handles at the line; -line fights is the old one (2% of fights with a tank death, 5% with
+// any).
 //
 // With -carry the bench finds the damage carried: the scale of all the damage at which the failure
 // reaches 1, by bisection on paired seeds and interpolation between the two closest scales, and its
@@ -44,6 +45,8 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"runtime/pprof"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -64,7 +67,7 @@ func main() {
 	fillers := flag.Int("fillers", -1, "copies of the filler (default the logs' raid less its tanks and the healers)")
 	standIns := flag.String("standins", "", "the stand-in healers' requests, comma separated, in the order a team takes them (default healscore.DefaultStandIns for the role)")
 	copies := flag.Bool("copies", false, "fill the team with copies of the healer in place of the stand-ins")
-	line := flag.String("line", healscore.LineDeaths, "deaths: the logs' deaths a kill a fight; fights: the old 2% / 5% of fights with a death")
+	line := flag.String("line", healscore.LineDeaths, "deaths: deaths a fight against the role's fixed line (healscore.TankLineDeaths, RaidLineDeaths); fights: the old 2% / 5% of fights with a death")
 	iterations := flag.Int("iters", 1000, "iterations a sim")
 	duration := flag.Float64("dur", 0, "fight length in seconds (default the logs' median kill, else the encounter's duration; 180 for a profile)")
 	carry := flag.Bool("carry", false, "also find the damage carried, and the death floor there")
@@ -77,7 +80,35 @@ func main() {
 	labeled := flag.Bool("labeled", true, "give each kind of random roll its own stream (SimOptions.useLabeledRands), so two healers' fights stay alike past where they differ")
 	scales := flag.String("scales", "", "with -vectors: the damage scales to sim each healer at, comma separated, in place of the table")
 	vectors := flag.String("vectors", "", "append each healer's per-fight values at each of -scales to this file, one JSON line a scale: the failure (the role's deaths over the line), the deaths (1 a tank, 2 another, 3 both), HPS, useful HPS and mana left")
+	cpuProfile := flag.String("cpuprofile", "", "write a CPU profile of the run to this file")
+	safeCarry := flag.Bool("safe", true, "with -carry, the safe carry too: the damage at which 2% of fights have a death in the role (healscore.SafeShare), a lattice search from the carry's sims; shown, not scored")
+	search := flag.String("search", "bisect", "the carry's search: bisect (from 1, doubling then 5 bisections, a secant 5% either side, a sim at the carry) or lattice (warm: from -carry-cache's carry, else a coarse search on a quarter of the fights, then scales 1.1^j to a 10% bracket)")
+	cachePath := flag.String("carry-cache", "", "with -search lattice: a JSON file of the carries found before, read to start from and written back")
 	flag.Parse()
+	if *cpuProfile != "" {
+		f, err := os.Create(*cpuProfile)
+		if err != nil {
+			fail(err)
+		}
+		if err := pprof.StartCPUProfile(f); err != nil {
+			fail(err)
+		}
+		defer pprof.StopCPUProfile()
+	}
+	cache := map[string]float64{}
+	if *cachePath != "" {
+		if data, err := os.ReadFile(*cachePath); err == nil {
+			if err := json.Unmarshal(data, &cache); err != nil {
+				fail(fmt.Errorf("-carry-cache %s: %w", *cachePath, err))
+			}
+		}
+		defer func() {
+			data, _ := json.MarshalIndent(cache, "", "  ")
+			if err := os.WriteFile(*cachePath, append(data, '\n'), 0o644); err != nil {
+				fail(err)
+			}
+		}()
+	}
 	sim.RegisterAll()
 
 	o := healscore.Options{StopCast: *stopCast, Reaction: *reaction, Role: *roleName, Scale: *scale, Healers: *healers, Fillers: *fillers, Iterations: *iterations, Duration: *duration,
@@ -127,7 +158,7 @@ func main() {
 		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, 100*o.StopCast, team(setup, standPaths), fight.Description)
 	header := []string{"Healer", "HPS", "EHPS", "Overheal", "EH per mana", "Mana left", "OOM at", "Tank DTPS", "Raid DTPS", "Tank died", "Other died", "Tank deaths", "Other deaths", "First death", "Tank scares", "Raid scares"}
 	if *carry {
-		header = append(header, "Carry", "Carry SE", "Death floor", "Capped", "Slope", "Scares at carry")
+		header = append(header, "Carry", "Carry SE", "Death floor", "Capped", "Slope", "Scares at carry", "Safe carry", "Safe carry SE")
 	}
 	var names []string
 	var influence [][]float64
@@ -169,47 +200,45 @@ func main() {
 		r := run(b, o.Scale, false)
 		row := append([]string{strings.TrimSuffix(filepath.Base(path), ".json")}, cells(r)...)
 		if *carry {
-			c, err := b.Carry()
-			if err != nil {
-				fail(err)
+			var cr carryRun
+			if *search == "lattice" {
+				cr = latticeCarry(b, cache[cacheKey(o, *encounterPath, path)])
+				cache[cacheKey(o, *encounterPath, path)] = cr.c.K
+			} else {
+				cr = bisectCarry(b)
 			}
+			c := cr.c
 			// A carry the search never bracketed is only a bound: said on stderr, flagged in the table.
 			capped := "-"
 			if w := c.Warning(); w != "" {
 				fmt.Fprintf(os.Stderr, "%s: %s\n", path, w)
 				capped = map[bool]string{true: "saturated", false: "floored"}[c.Saturated]
 			}
-			// The slope at the carry, from a secant 5% either side of it on the same fights (the search's
-			// last bracket is too narrow to read it from): the carry's error, and its elasticity, a column.
-			slope, elasticity := c.Slope(), "-"
-			if !c.Capped() {
-				sec, err := healscore.SecantAround(c.K, func(k float64) (float64, error) { return b.Failure(run(b, k, false)), nil })
-				if err != nil {
-					fail(err)
-				}
-				if sec.Slope() > 0 {
-					slope = sec.Slope()
-				}
-				if e := sec.Elasticity(); !math.IsNaN(e) {
-					elasticity = fmt.Sprintf("%.2f", e)
-				}
-			}
-			// The fights at the carry: each one's pull on it, for its error and the paired gaps below.
-			atK := run(b, c.K, false)
-			inf := healscore.Influence(atK.Failures, slope)
+			inf := healscore.Influence(cr.atK, cr.slope)
 			se := "-"
 			if inf != nil {
 				se = fmt.Sprintf("%.4f", healscore.PairedSE(inf, nil))
 			}
-			// The scares a fight at the carry (a player under 20% health who lives), of the side the role
-			// scores: how often the healers catch a spike. A diagnostic; it doesn't count in the carry.
-			scares := atK.RaidScares
-			if o.Role == "tank" {
-				scares = atK.TankScares
+			elasticity := "-"
+			if !math.IsNaN(cr.elasticity) {
+				elasticity = fmt.Sprintf("%.2f", cr.elasticity)
 			}
 			floor := run(b, c.K, true)
+			safe, safeSe := "-", "-"
+			if *safeCarry {
+				sc, sse := findSafeCarry(b, cr.results)
+				safe = fmt.Sprintf("%.3f", sc.K)
+				if sc.Saturated {
+					safe = ">=" + safe
+				} else if sc.Floored {
+					safe = "<=" + safe
+				}
+				if !math.IsNaN(sse) {
+					safeSe = fmt.Sprintf("%.4f", sse)
+				}
+			}
 			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)), capped,
-				elasticity, fmt.Sprintf("%.2f", scares))
+				elasticity, fmt.Sprintf("%.2f", cr.scares), safe, safeSe)
 			names = append(names, row[0])
 			influence = append(influence, inf)
 		}
@@ -316,6 +345,149 @@ func writeVectors(b *healscore.Bench, file, path string, scale float64) {
 }
 
 // run sims the bench, or fails.
+// carryRun is a preset's carry and what the table reads at it: each fight's failure at the carry
+// (for Influence), the slope the error is read at, the elasticity (the Slope column) and the scares a
+// fight of the role's side at the carry.
+type carryRun struct {
+	c                         healscore.Carry
+	atK                       []float64
+	slope, elasticity, scares float64
+	// results is every sim the search ran at the bench's full fights, by scale: where the safe carry's
+	// search starts.
+	results map[float64]healscore.Result
+}
+
+func roleScares(role string, r healscore.Result) float64 {
+	if role == "tank" {
+		return r.TankScares
+	}
+	return r.RaidScares
+}
+
+// bisectCarry is the search from 1 (healscore.CarrySearch), its slope from a secant 5% either side of
+// the carry on the same fights (the search's last bracket is too narrow to read it from), and a sim at
+// the carry for the fights' failures and scares.
+func bisectCarry(b *healscore.Bench) carryRun {
+	results := map[float64]healscore.Result{}
+	fail1 := func(k float64) (float64, error) {
+		r := run(b, k, false)
+		results[k] = r
+		return b.Failure(r), nil
+	}
+	c, err := healscore.CarrySearch(fail1)
+	if err != nil {
+		fail(err)
+	}
+	cr := carryRun{c: c, slope: c.Slope(), elasticity: math.NaN(), results: results}
+	if !c.Capped() {
+		sec, err := healscore.SecantAround(c.K, fail1)
+		if err != nil {
+			fail(err)
+		}
+		if sec.Slope() > 0 {
+			cr.slope = sec.Slope()
+		}
+		cr.elasticity = sec.Elasticity()
+	}
+	atK := run(b, c.K, false)
+	results[c.K] = atK
+	cr.atK, cr.scares = atK.Failures, roleScares(b.O.Role, atK)
+	return cr
+}
+
+// latticeCarry is the warm search (healscore.LatticeSearch) from k0, the carry a run before found
+// for this preset, boss and bench (-carry-cache); without one, from a coarse search on a quarter of
+// the fights (a prefix of them: labeled streams). The bracket it ends on is 10% wide, so its two sims
+// are the secant: the slope, the elasticity, and each fight's failure and the scares at the carry
+// are read between them, with no sim at the carry.
+func latticeCarry(b *healscore.Bench, k0 float64) carryRun {
+	if !(k0 > 0) {
+		coarse := *b
+		coarse.O.Iterations = max(b.O.Iterations/4, 50)
+		c0, err := healscore.CarrySearch(func(k float64) (float64, error) { return coarse.Failure(run(&coarse, k, false)), nil })
+		if err != nil {
+			fail(err)
+		}
+		k0 = c0.K
+	}
+	results := map[float64]healscore.Result{}
+	c, err := healscore.LatticeSearch(k0, func(k float64) (float64, error) {
+		r := run(b, k, false)
+		results[k] = r
+		return b.Failure(r), nil
+	})
+	if err != nil {
+		fail(err)
+	}
+	lo, hi := results[c.Lo], results[c.Hi]
+	cr := carryRun{c: c, slope: c.Slope(), elasticity: c.Elasticity(), atK: healscore.AtCarry(c, lo.Failures, hi.Failures), results: results}
+	u := (c.K - c.Lo) / (c.Hi - c.Lo)
+	cr.scares = roleScares(b.O.Role, lo) + (roleScares(b.O.Role, hi)-roleScares(b.O.Role, lo))*u
+	return cr
+}
+
+// findSafeCarry is the safe carry (healscore.SafeShare): the lattice search (healscore.LatticeSearch)
+// on the share of fights with a death in the role, started where the carry's own sims (seen) put it,
+// reusing any of them on the lattice. Its error is the carry's, from the fights' deaths at the
+// bracket's two scales; NaN when the bracket has no slope.
+func findSafeCarry(b *healscore.Bench, seen map[float64]healscore.Result) (healscore.Carry, float64) {
+	k0 := safeStart(seen)
+	results := map[float64]healscore.Result{}
+	c, err := healscore.LatticeSearch(k0, func(k float64) (float64, error) {
+		r, ok := seen[k]
+		if !ok {
+			r = run(b, k, false)
+		}
+		results[k] = r
+		return healscore.SafeFailure(r), nil
+	})
+	if err != nil {
+		fail(err)
+	}
+	at := healscore.AtCarry(c, results[c.Lo].Died, results[c.Hi].Died)
+	for i := range at {
+		at[i] /= healscore.SafeShare // in SafeFailure's units, as the slope
+	}
+	inf := healscore.Influence(at, c.Slope())
+	if c.Capped() || inf == nil {
+		return c, math.NaN()
+	}
+	return c, healscore.PairedSE(inf, nil)
+}
+
+// safeStart is where the safe carry's search starts: between the highest scale simmed with deaths in
+// under SafeShare of the fights and the next one simmed with more, else past the end the sims reached.
+func safeStart(seen map[float64]healscore.Result) float64 {
+	var scales []float64
+	for k := range seen {
+		scales = append(scales, k)
+	}
+	sort.Float64s(scales)
+	if len(scales) == 0 {
+		return 1
+	}
+	lo := -1
+	for i, k := range scales {
+		if healscore.SafeFailure(seen[k]) < 1 {
+			lo = i
+		}
+	}
+	switch {
+	case lo < 0:
+		return scales[0] / 1.5
+	case lo == len(scales)-1:
+		return scales[lo]
+	}
+	hi := scales[lo+1]
+	return healscore.InterpolateLog(scales[lo], hi, healscore.SafeFailure(seen[scales[lo]]), healscore.SafeFailure(seen[hi])).K
+}
+
+// cacheKey is a carry's key in -carry-cache: the bench (role, line, healers, fillers, iterations),
+// the boss and the request.
+func cacheKey(o healscore.Options, encounter, request string) string {
+	return fmt.Sprintf("%s|%s|%d|%d|%d|%s|%s", o.Role, o.Line, o.Healers, o.Fillers, o.Iterations, filepath.Base(encounter), filepath.Base(request))
+}
+
 func run(b *healscore.Bench, scale float64, floor bool) healscore.Result {
 	r, err := b.Run(scale, floor)
 	if err != nil {

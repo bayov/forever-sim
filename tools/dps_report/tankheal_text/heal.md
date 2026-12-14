@@ -132,9 +132,10 @@ team here has it), Dispel Magic and Abolish Disease.
 # Method
 
 ## How healers are scored
-We turn the boss's damage up until the healers can't keep the raid alive as well as real raids did. The score is how
-far it got: **1.00** means the team loses as many players a fight as real raids did on that boss at its real damage,
-**1.20** means it still does at 20% more damage, and **0.80** that it already loses more at 80% of it.
+We turn the boss's damage up until the team starts losing more players than a fixed line. The score is how far it
+got, in times the damage real raids took on that boss: **1.20** means the team holds the line at 20% more damage than
+real raids took, and **0.80** that it already loses more at 80% of it. The line is the same on every boss and is set so
+the score ranks healers well. It isn't a count of deaths that are fine: the aim is no deaths at all.
 
 This counts everything that matters in a fight: how much you heal, how well your heals land where they're needed,
 and whether your mana lasts.
@@ -147,15 +148,11 @@ team of five, a Restoration Druid, all in the healers' group so the shaman's Man
 - **Tank healer**: the team (four or five healers, as real raids put on the main tank) heals two Protection Warrior
   tanks who trade the boss as real raids did, for the whole length of a real kill. The boss stops hitting the tanks
   for breaks as long and as often as in the real kills too (Gharalis hits a tank for about 90 seconds of a 210 second
-  kill). A score of 1.00 means the tanks die as often as real raids' tanks did: about 0.18 tank deaths a fight,
-  4 in the 22 kills of the four bosses (too few for each boss's own).
+  kill). The line is a number of tank deaths a fight.
 - **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
-  length of a real kill. A score of 1.00 means as many players die a fight as in real raids: 3.36 a kill over all four
-  bosses (74 deaths in 22 kills, Sylvestris Dusksong's Ruination left out), one line for every boss, since a boss's own
-  4 to 6 kills are too few for a line of their own (from 1.5 a kill on Gharalis to 4.8 on Dusksong). Most of those deaths are ones
-  no healer could have saved (fire, one-shots, damage nobody can heal), which the sim leaves out, so raid healers'
-  scores run well over 1.00: the score leads with each healer over the middle one, and the damage carried is there
-  for reference.
+  length of a real kill. The line is a number of deaths a fight of everyone but the tanks. The sim leaves out damage
+  no healer could have saved (fire, one-shots, damage nobody can heal), so raid healers' scores run well over 1.00:
+  the score leads with each healer over the middle one, and the damage carried is there for reference.
 
 ## The bosses
 Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
@@ -181,27 +178,32 @@ the plain ones.
   (in its own group when cast at someone of its own group). In the game it only jumps to players near the last one.
 
 ## The exact math
-On each boss, the score is the biggest multiple of the boss's damage at which the team loses no more players a fight
-than real raids did there:
+On each boss, the score is the biggest multiple of the damage real raids took there at which the team loses no more
+players a fight than the line:
 
-- **Tank healer**: the tanks' deaths a fight, against 0.18 (real raids' tank deaths a kill over all four bosses).
-- **Raid healer**: the deaths of everyone but the tanks a fight, against 3.36 (real raids' deaths of the others a kill
-  over all four bosses, with the deaths to damage no healer can survive left out).
+- **Tank healer**: the tanks' deaths a fight, against 0.18.
+- **Raid healer**: the deaths of everyone but the tanks a fight, against 3.36.
+
+The lines are the same on every boss and set for how well they rank healers. For now they are what real raids lost
+over the four bosses (4 tank deaths and 74 others in 22 kills, not counting deaths to damage no healer can survive),
+but they don't stand for an acceptable number of deaths.
 
 The average over the four bosses puts each boss's score over the middle healer's score there first, so a boss where
 every healer scores high doesn't count for more than the others; the Ranking lists each healer's worst boss next to
 it. Every healer fights the very same fights, so the ± next to a number is how far it could move by luck, and two
 healers whose gap is under twice the luck of that gap are about even (≈). The luck counts the middle healer's own (it
-is a score with luck of its own), and that the four bosses share their fights' luck, so it doesn't average out over
-them as four separate runs' would.
+is a score with luck of its own), and each boss is fought on fights of its own, so the luck partly averages out over
+the four.
 
-Two more columns describe the score without counting in it:
+Three more columns describe the score without counting in it:
 
 - **Slope**: how fast the deaths climb with the damage where the score is set, in percent more deaths for each
   percent more damage (read from the damage 5% under and over the score, on the same fights). Steep is a cliff: the
   team holds until its mana runs out, then loses many at once. Gentle is spikes: a few players die at any damage, to
   hits that land between two heals.
 - **Scares**: how often a fight someone drops under 20% health and lives, at the score's damage.
+- **Safe**: the damage, in times real raids', at which only 2% of fights have a death (a tank's for tank healers,
+  anyone's for raid healers): how far the team is from deathless. It is information, not part of the score.
 
 # Rotation
 

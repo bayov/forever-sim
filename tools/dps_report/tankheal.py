@@ -62,7 +62,7 @@ the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrar
 Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid -iters 1000 -encounter <boss>`
 (files ending _raid are raid healers), at the logs' median kill, the bench's seed (101) on labeled random streams, each
 preset one healer of a mixed team at the logs' healer count (docs/healing_sim.md, The score, 2026-12-13): the score is the
-damage carried at the logs' deaths a kill, with its error and the paired errors of the gaps between presets (the same
+damage carried at the role's fixed deaths line (healscore.TankLineDeaths, RaidLineDeaths), with its error and the paired errors of the gaps between presets (the same
 fights), and the presets rank by the normalized mean (each boss's carry over the role's median carry there, averaged
 over the four boss files); the plain mean carry and the worst boss ride along.
 Races (bench_races.py, into <mode>/races.jsonl): each preset at every race its class can be (run_build.CLASS_RACES),
@@ -105,7 +105,7 @@ MODES = ('tank', 'heal')
 BOSSES = ['gharalis', 'kathris', 'dusksong', 'anara']
 SCORED = list(BOSSES)
 ITERS = 1000
-HEAL_SEED = 101  # tools/healbench/main.go: SimOptions RandomSeed 101 (paired across the carry's bisection)
+HEAL_SEED = 101  # healbench's -seed default: every preset fights the same fights on a boss (paired across the carry's search)
 TANK_SEED = 1  # tankbench's -seed default: it overrides the requests' simOptions.randomSeed
 # Each boss runs its own iterations of the seed (tankscore.BossSeed: tankbench picks the boss's window by its name), the
 # same for every preset, so presets pair on a boss and the bosses' errors are independent: the four-boss mean's error is
@@ -115,10 +115,8 @@ TANK_SEED = 1  # tankbench's -seed default: it overrides the requests' simOption
 FLOOR_FLAG = 2.0  # % of fights no healing saves on a boss, from which a preset is flagged near the death floor
 SURVIVE_TAIL = 0.2  # the share of a preset's fights whose least healing the main bench's text keeps (survive lines)
 DEATH_SLOPE = (0.025, 0.10)  # the death shares either side of the 5% line the elasticity is read between (death_elasticity)
-# The healer bench's own factors, measured the same way over 6 seeds of the 9 healing presets at 400 fights
-# (docs/healing_sim.md, Noise): heal_agg's four-boss errors of the carry and the normalized carry, and its paired gaps.
-HEAL_SHARED_SEED_SD = 1.0
-HEAL_GAP_SEED_SD = 1.0
+# The healer bench runs each boss on its own iterations too (healscore.Fight.SeedOffset, by the same tankscore.BossSlot),
+# so heal_agg adds the bosses' errors as independent (docs/healing_sim.md, The design audit).
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -1179,7 +1177,11 @@ def heal_rows(text):
             # d ln(deaths) / d ln(damage) at the carry (healbench's secant 5% either side): steep, a mana cliff; gentle, spikes
             'carrySlope': _num(r.get('Slope', '')),
             # the scares a fight at the carry (a dip under 20% health that lived), of the role's side: a diagnostic
-            'carryScares': _num(r.get('Scares at carry', ''))}
+            'carryScares': _num(r.get('Scares at carry', '')),
+            # the damage at which 2% of fights have a death in the role (healbench -safe): how far from deathless the team
+            # is, shown, not scored; '>=1.8' / '<=0.5' when its search never crossed (capped, the bound kept)
+            'safeCarry': _num(r.get('Safe carry', '').lstrip('<>=')), 'safeCarrySe': _num(r.get('Safe carry SE', '')),
+            'safeCarryCapped': {'>': 'saturated', '<': 'floored'}.get(r.get('Safe carry', '')[:1])}
     return out
 
 
@@ -1512,13 +1514,12 @@ def heal_norm_se(per, s, boss, mids, med):
 def heal_agg(sc):
     """A healing preset's mean over the bosses (sc: its rows, every boss): the mean carry and its error, the normalized mean
     (heal_norm) and its paired errors to the other presets, and its worst boss by the normalized carry. The bosses' errors
-    add as independent, times the healer bench's shared-seed factors (HEAL_SHARED_SEED_SD for a score, HEAL_GAP_SEED_SD
-    for the paired gaps): every boss runs on the same seed, so their luck lines up."""
+    add as independent: each boss runs on its own iterations (healscore.Fight.SeedOffset)."""
     if len(sc) != len(BOSSES) or any(r.get('carry') is None for r in sc):
         return {'carry': None, 'carrySe': None, 'carryNorm': None, 'carryNormSe': None, 'carryPse': {}, 'carryNormPse': {}, 'worstBoss': None}
     n = len(sc)
-    se = lambda xs: round(HEAL_SHARED_SEED_SD * math.sqrt(sum(x * x for x in xs)) / n, 5) if all(x is not None for x in xs) else None
-    pse = lambda key: {o: round(HEAL_GAP_SEED_SD * math.sqrt(sum(r[key][o] ** 2 for r in sc)) / n, 5)
+    se = lambda xs: round(math.sqrt(sum(x * x for x in xs)) / n, 5) if all(x is not None for x in xs) else None
+    pse = lambda key: {o: round(math.sqrt(sum(r[key][o] ** 2 for r in sc)) / n, 5)
                        for o in sc[0].get(key, {}) if all(o in r.get(key, {}) for r in sc)}
     worst = min(zip(BOSSES, sc), key=lambda br: br[1]['carryNorm'])
     return {'carry': round(sum(r['carry'] for r in sc) / n, 4), 'carrySe': se([r.get('carrySe') for r in sc]),
@@ -1652,6 +1653,11 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs, per_boss=None):
     keys = RACE_KEYS[mode]
     skey = next(v for k, v in SCORE_KEY.items() if s.endswith(k)) if mode == 'tank' else 'carry'
     ref = (rs.get(own) or {}).get('race')
+    # the other races are put on the main run through the preset race's own race sim; without it they can't be, and
+    # their numbers are the race sims' own, unanchored: said here and flagged on every row (raceUnanchored)
+    unanchored = not ref and any((rs.get(rc) or {}).get('race') for rc in cr[cls] if rc != own)
+    if unanchored:
+        print(f'race_rows: {bid}: no race sim of its own race {own} (races.jsonl), so its other races are not put on the main run', file=sys.stderr)
     shift = {k: (main[k] - ref[k]) if ref and main.get(k) is not None and ref.get(k) is not None else 0.0 for k in keys}
     races, parts = [], []
     for rc in cr[cls]:
@@ -1665,9 +1671,16 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs, per_boss=None):
         for k in keys:
             row[k] = main.get(k) if rc == own or not r else (r[k] + shift[k] if r.get(k) is not None else None)
         po = (r or {}).get('pse', {}).get(own) if rc != own else None
+        if unanchored:
+            row['raceUnanchored'] = True
+        if rc != own and r and po is None:
+            # no paired error of this race's gap to the preset race: its error is the main run's alone, which is too
+            # small, so the row says so (pseMissing) in place of quietly leaving the gap's error out
+            row['pseMissing'] = True
+            print(f'race_rows: {bid} {rc}: no paired error to {own}; its error leaves the gap\'s out (pseMissing)', file=sys.stderr)
         if mode == 'tank':
             for k in ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded'):
-                row[k + 'Se'] = main.get(k + 'Se') if rc == own else (math.hypot(main.get(k + 'Se') or 0, po or 0) if k == skey else main.get(k + 'Se'))
+                row[k + 'Se'] = main.get(k + 'Se') if rc == own else (math.hypot(main.get(k + 'Se') or 0, po) if k == skey and po is not None else main.get(k + 'Se'))
             row['healingNone'] = main['healingNone'] if rc == own or not r else r['none']
         else:
             row['role'] = heal_role(s)
@@ -1844,7 +1857,7 @@ def build():
                 spec = HEAL_SPEC[s[:-5] if role == 'raid' else s]
                 sc = [rows[b] for b in BOSSES if b in rows]
                 agg = {k: mean([r[k] for r in sc]) for k in ('carry', 'hps', 'ehps', 'overheal', 'ehPerMana', 'manaLeft', 'oomAt', 'tankDied', 'otherDied',
-                                                             'tankDeaths', 'otherDeaths', 'carrySlope', 'carryScares')}
+                                                             'tankDeaths', 'otherDeaths', 'carrySlope', 'carryScares', 'safeCarry')}
                 agg.update(heal_agg(sc))
                 agg['oomInFight'] = sum(1 for r in sc if r['oomInFight'])
                 agg['utility'] = ' '.join(T.get('Utility', {}).get(cls, '').split())

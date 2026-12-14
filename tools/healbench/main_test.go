@@ -171,16 +171,6 @@ func TestMixedTeam(t *testing.T) {
 		}
 		return ps
 	}
-	// The tank line: the tank deaths a kill over every Hyjal kill.
-	var deaths, kills float64
-	for _, boss := range []string{"gharalis", "kathris", "dusksong", "anara"} {
-		l, err := healscore.ReadLogs("../encounters/" + boss + ".json")
-		if err != nil {
-			t.Fatal(err)
-		}
-		deaths += l.TanksPerKill * float64(l.Kills)
-		kills += float64(l.Kills)
-	}
 	for _, c := range []struct {
 		role, boss string
 	}{
@@ -195,10 +185,9 @@ func TestMixedTeam(t *testing.T) {
 			line                    float64
 		}{2, logs.TankHealers, logs.RaidSize - logs.Tanks - logs.TankHealers, 0}
 		if c.role == "tank" {
-			// the tanks die as often as the logs' tanks over all four bosses
-			want.line = deaths / kills
+			want.line = healscore.TankLineDeaths
 		} else {
-			want.tanks, want.healers, want.fillers, want.line = 0, logs.RaidHealers, logs.RaidSize-logs.Tanks-logs.RaidHealers, logs.OthersPerKill
+			want.tanks, want.healers, want.fillers, want.line = 0, logs.RaidHealers, logs.RaidSize-logs.Tanks-logs.RaidHealers, healscore.RaidLineDeaths
 		}
 		var b *healscore.Bench
 		if c.role == "tank" {
@@ -283,5 +272,30 @@ func TestSeedsDisjoint(t *testing.T) {
 	}
 	if d := seeds[202] - seeds[101]; d < 1000 && d > -1000 {
 		t.Errorf("seeds 101 and 202 start %d fights apart: they share fights", d)
+	}
+}
+
+// TestSafeStart: the safe carry's search starts between the highest scale with deaths in under 2% of
+// fights and the next one simmed, and past the ends the sims reached when none or all of them do.
+func TestSafeStart(t *testing.T) {
+	died := func(n int) healscore.Result {
+		r := healscore.Result{Died: make([]float64, 100)}
+		for i := 0; i < n; i++ {
+			r.Died[i] = 1
+		}
+		return r
+	}
+	seen := map[float64]healscore.Result{0.5: died(0), 1: died(1), 2: died(4), 1.5: died(3)}
+	if k := safeStart(seen); !(k > 1 && k < 1.5) {
+		t.Errorf("start %.3f, want between 1 and 1.5", k)
+	}
+	if k := safeStart(map[float64]healscore.Result{1: died(5), 2: died(9)}); k >= 1 {
+		t.Errorf("start %.3f with every scale over the line, want under 1", k)
+	}
+	if k := safeStart(map[float64]healscore.Result{1: died(0), 2: died(1)}); k != 2 {
+		t.Errorf("start %.3f with no scale over the line, want 2", k)
+	}
+	if f := healscore.SafeFailure(died(2)); math.Abs(f-1) > 1e-9 {
+		t.Errorf("SafeFailure of 2 deaths in 100 fights %.3f, want 1", f)
 	}
 }

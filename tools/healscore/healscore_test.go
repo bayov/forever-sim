@@ -2,6 +2,7 @@ package healscore
 
 import (
 	"encoding/json"
+	"github.com/wowsims/classic/tools/tankscore"
 	"math"
 	"os"
 	"path/filepath"
@@ -129,5 +130,24 @@ func TestUnhealableKillsNeedTheirPull(t *testing.T) {
 	}
 	if _, err := ReadLogs(filepath.Join(dir, "gharalis.json")); err == nil {
 		t.Error("a pull of 7 Dusksong kills against the file's 6: want an error")
+	}
+}
+
+// TestBossSeedsApart: a boss file's fight runs on the boss's own window of the seed, the tank bench's
+// (tankscore.BossSeed), so presets pair on a boss and the bosses are independent.
+func TestBossSeedsApart(t *testing.T) {
+	seen := map[int64]string{}
+	for _, b := range ScoredBosses {
+		f, err := LoadFight(filepath.Join("..", "encounters", b+".json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := tankscore.BossSeed(DefaultSeed, b) - tankscore.Seed(DefaultSeed); f.SeedOffset != want {
+			t.Errorf("%s: offset %d, want %d", b, f.SeedOffset, want)
+		}
+		if o, ok := seen[f.SeedOffset]; ok {
+			t.Errorf("%s and %s share a seed window", b, o)
+		}
+		seen[f.SeedOffset] = b
 	}
 }

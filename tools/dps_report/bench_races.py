@@ -26,13 +26,14 @@ The scores and their paired errors:
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
-  heal   the damage carried: the scale of all the damage at which the deaths reach their line (the logs' deaths a kill:
-         the tanks' a fight for tank healers, the others' for raid healers, docs/healing_sim.md The score), averaged over
+  heal   the damage carried: the scale of all the damage at which the deaths reach their line (a fixed number of deaths
+         a fight: the tanks' for tank healers, the others' for raid healers, docs/healing_sim.md The score), averaged over
          the four bosses. healbench's vectors hold each fight's failure (its deaths over the line), so the line is a
          mean failure of 1 whatever the role or line (-line fights gives the old 2% / 5% lines the same way). Each fight is
          simmed on a lattice of scales 1.03^j around the crossing, every race and racial on the same lattice, and the
          carry is read between the two lattice scales that bracket the line (healbench's interpolation). Its paired
-         error is the same bootstrap. HPS and useful HPS are at the encounter's own damage (scale 1).
+         error is the same bootstrap, each boss's fights resampled apart (each boss has a seed base of its own, so the
+         bosses are independent). HPS and useful HPS are at the encounter's own damage (scale 1).
 
 A race of the other faction from the request's own race wears the spec's other-faction Phase 0 set when it exists
 (faction_set: `<gearOut>_<horde|alliance>.gear.json` beside the spec's gearOut in tools/rotopt/phase0_specs.json, at the
@@ -288,8 +289,9 @@ def tank_score(safe, need, w):
 
 @functools.lru_cache(maxsize=4)
 def _boot_idx(bosses, n):
-    # Each boss's own resamples: the tank bench runs every boss on its own iterations (tankscore.BossSeed), so fight i of
-    # one boss has nothing to do with fight i of another, and their scores are independent.
+    # Each boss's own resamples: both benches run every boss on its own iterations (tankscore.BossSeed; the heal bench's
+    # healscore.Fight.SeedOffset), so fight i of one boss has nothing to do with fight i of another, and their scores are
+    # independent.
     rng = np.random.default_rng(n)
     return {b: rng.integers(0, n, size=(BOOT, n), dtype=np.int32) for b in bosses}
 

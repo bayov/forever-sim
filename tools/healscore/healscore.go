@@ -17,9 +17,9 @@
 //     logs' raid healers (raidHealing.healers) among them; the failure is the others' deaths a fight.
 //   - both: everything; the failure is everyone's deaths a fight.
 //
-// The line a failure is measured against is the logs' deaths a kill, scaled to the bench's size
-// (LineDeaths), so a carry of 1 is a team that loses as many players as the logs' raids did at the
-// logs' damage. LineFights keeps the old lines: 2% of fights with a tank death, 5% with any.
+// The line a failure is measured against is a fixed number of deaths a fight per role (LineDeaths:
+// TankLineDeaths, RaidLineDeaths), so the carry is how much more than real raids' damage the team
+// handles at the line. LineFights keeps the old lines: 2% of fights with a tank death, 5% with any.
 //
 // Carry finds the damage carried: the scale of all the damage at which the failure reaches 1, by
 // bisection on paired seeds and interpolation between the two closest scales.
@@ -42,8 +42,9 @@ import (
 
 // The lines.
 const (
-	// LineDeaths: the failure is the deaths a fight over the logs' deaths a kill, scaled to the
-	// bench's raid (the user's call, 2026-12-13, replacing the ruling of 2026-11-02 below).
+	// LineDeaths: the failure is the deaths a fight over a fixed line (TankLineDeaths,
+	// RaidLineDeaths: the user's ruling, 2026-12-14; from 2026-12-13 the logs' deaths a kill, which
+	// replaced the ruling of 2026-11-02 below).
 	LineDeaths = "deaths"
 	// LineFights: the failure is the share of fights with a death over TankLine (a tank's) or
 	// OtherLine (anyone else's), the user's ruling of 2026-11-02. -line fights restores it.
@@ -56,11 +57,17 @@ const (
 	OtherLine = 0.05
 )
 
-// The lines a fight with no logs (a made-up profile) gets under LineDeaths: the old lines read as
-// deaths a fight.
+// The pass lines under LineDeaths (the user's ruling, 2026-12-14): the deaths a fight a failure of 1
+// stands for, a fixed level per role chosen for its power to rank healers. They make no claim about
+// acceptable deaths: real raids' deaths are "not something we want to treat as ok; as time goes on we
+// want to reach 0 deaths". The damage at x1 stays the logs'. Until the line audit sets the levels they
+// hold the logs' pooled deaths a kill (PooledTankDeaths, PooledOtherDeaths: 4 and 74 in 22 kills), kept
+// only as a reference.
 const (
-	DefaultTankDeaths  = TankLine
-	DefaultOtherDeaths = OtherLine
+	// TankLineDeaths is the tanks' deaths a fight in the tank role.
+	TankLineDeaths = 4.0 / 22
+	// RaidLineDeaths is the others' deaths a fight in the raid role, for a raid of the logs' size.
+	RaidLineDeaths = 74.0 / 22
 )
 
 // The raid around the healer, healbench's -tank and -filler defaults.
@@ -140,8 +147,8 @@ type Logs struct {
 	// The healers on the main tank (healing.healers) and in the raid (raidHealing.healers).
 	TankHealers, RaidHealers int
 	// Deaths a kill, each pooled over the scored bosses (ScoredBosses), kills weighed alike: the
-	// others' net of the unhealable kills (PooledOtherDeaths) and the tanks' (PooledTankDeaths). A
-	// boss's own 4 to 6 kills are too few for a line of their own (the design audit, 2026-12-14).
+	// others' net of the unhealable kills (PooledOtherDeaths) and the tanks' (PooledTankDeaths). Shown
+	// for reference: the lines are fixed (TankLineDeaths, RaidLineDeaths; 2026-12-14).
 	OthersPerKill, TanksPerKill float64
 	// BossOthersPerKill is this boss's own others' deaths a kill, net of the unhealable kills: shown,
 	// not scored.
@@ -165,6 +172,12 @@ type Fight struct {
 	Swaps *tankscore.TankSwaps
 	// Logs is nil for a fight with no logs.
 	Logs *Logs
+	// SeedOffset is added to every fight's random seed: the boss's own window of the seed
+	// (tankscore.BossSlot of the file's name, as the tank bench's tankscore.BossSeed), so each boss
+	// draws its own luck while every preset on a boss sees the same fights. Fight i ran on the same
+	// seed on every boss before 2026-12-14, so the four bosses' luck lined up and their mean spread up
+	// to 1.3 times the error the bosses read as independent (docs/healing_sim.md, The design audit).
+	SeedOffset int64
 }
 
 // LoadFight is a boss file of tools/encounters as a fight.
@@ -179,6 +192,7 @@ func LoadFight(path string) (Fight, error) {
 		return Fight{}, err
 	}
 	f.Swaps = enc.TankSwaps
+	f.SeedOffset = tankscore.BossSlot(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))) * tankscore.BossStride
 	for _, t := range f.Encounter.Targets {
 		if t.TankSwapSeconds > 0 {
 			f.Stint = t.TankSwapSeconds
@@ -489,19 +503,10 @@ func (b *Bench) Fillers() int {
 }
 
 // Lines are the role's lines under LineDeaths: the deaths a fight of the tanks and of the others a
-// failure of 1 stands for, the logs' deaths a kill scaled to the bench's raid (tanks by the tanks,
-// the others by the non-tanks).
+// failure of 1 stands for, TankLineDeaths and RaidLineDeaths, the others' scaled to a team built
+// smaller or bigger than the logs' raid (-fillers).
 func (b *Bench) Lines() (tank, other float64) {
-	l := b.Fight.Logs
-	if l == nil {
-		return DefaultTankDeaths, DefaultOtherDeaths
-	}
-	tank = l.TanksPerKill
-	if l.Tanks > 0 {
-		tank *= float64(max(b.Fight.Tanks, 1)) / float64(l.Tanks)
-	}
-	other = l.OthersPerKill * float64(b.Healers()+b.Fillers()) / float64(b.NonTanks())
-	return tank, other
+	return TankLineDeaths, RaidLineDeaths * float64(b.Healers()+b.Fillers()) / float64(b.NonTanks())
 }
 
 // Line is the deaths a fight (LineDeaths) or the share of fights with a death (LineFights) a
@@ -675,6 +680,7 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 	if b.O.FirstSeed != 0 {
 		seed = b.O.FirstSeed
 	}
+	seed += b.Fight.SeedOffset
 	return &proto.RaidSimRequest{
 		Raid:       raid,
 		Encounter:  encounter,
@@ -706,6 +712,9 @@ type Result struct {
 	Iterations int
 	// Failures is each fight's failure in seed order: its mean is the bench's Failure.
 	Failures []float64
+	// Died is each fight's death in the role (Failed), 1 or 0 in seed order: its mean over SafeShare
+	// is SafeFailure.
+	Died []float64
 }
 
 // Run sims the bench at a scale of the damage.
@@ -760,8 +769,32 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 			r.FirstDeath = hf.FirstDeathSecondsSum / float64(hf.FightsAnyDeath)
 		}
 		r.Failures = b.FightFailures(hf)
+		r.Died = make([]float64, len(hf.FightDeaths))
+		for i, flags := range hf.FightDeaths {
+			if Failed(b.O.Role, flags) {
+				r.Died[i] = 1
+			}
+		}
 	}
 	return r
+}
+
+// SafeShare is the safe carry's line: the share of fights with a death in the role (a tank's in the
+// tank role, anyone's otherwise). The safe carry, the damage at which 2% of fights have one, is how
+// far from deathless the team is: shown, not scored (the user's call, 2026-12-14).
+const SafeShare = 0.02
+
+// SafeFailure is a sim's share of fights with a death in the role over SafeShare: the safe carry is
+// where it reaches 1.
+func SafeFailure(r Result) float64 {
+	if len(r.Died) == 0 {
+		return 0
+	}
+	n := 0.0
+	for _, d := range r.Died {
+		n += d
+	}
+	return n / float64(len(r.Died)) / SafeShare
 }
 
 // FightFailures is each fight's failure, in seed order, whose mean is the failure: under LineDeaths
@@ -961,6 +994,93 @@ func CarrySearch(failure func(float64) (float64, error)) (Carry, error) {
 		return Carry{}, err
 	}
 	return Interpolate(lo, hi, flo, fhi), nil
+}
+
+// LatticeStep is the warm search's scale step: it sims only scales LatticeStep^j, so the bracket it
+// ends on is the same adjacent pair wherever it starts, and 10% wide, the secant the carry's slope and
+// error are read from (SecantStep's ±5%).
+const LatticeStep = 1.1
+
+// latticeEnd bounds the warm search's j: LatticeStep^±44 is about 1/66 to 66, CarrySearch's ends.
+const latticeEnd = 44
+
+// LatticeScale is the lattice's j-th scale.
+func LatticeScale(j int) float64 { return math.Pow(LatticeStep, float64(j)) }
+
+// LatticeSearch is the carry's search started from a carry found before (k0, the nearest lattice
+// scale; 1 when k0 isn't positive): it sims lattice scales outward from there until two adjacent
+// ones bracket the line, so a good k0 costs two sims. K is interpolated between them on a power law
+// (InterpolateLog), as the failure rises about as a power of the damage. Capped at the lattice's ends.
+func LatticeSearch(k0 float64, failure func(float64) (float64, error)) (Carry, error) {
+	j := 0
+	if k0 > 0 {
+		j = int(math.Round(math.Log(k0) / math.Log(LatticeStep)))
+	}
+	j = min(max(j, -latticeEnd), latticeEnd-1)
+	seen := map[int]float64{}
+	f := func(j int) (float64, error) {
+		if v, ok := seen[j]; ok {
+			return v, nil
+		}
+		v, err := failure(LatticeScale(j))
+		seen[j] = v
+		return v, err
+	}
+	lo, err := f(j)
+	if err != nil {
+		return Carry{}, err
+	}
+	if lo < 1 {
+		for {
+			hi, err := f(j + 1)
+			if err != nil {
+				return Carry{}, err
+			}
+			if hi >= 1 || j+1 >= latticeEnd {
+				return InterpolateLog(LatticeScale(j), LatticeScale(j+1), lo, hi), nil
+			}
+			j, lo = j+1, hi
+		}
+	}
+	for {
+		below, err := f(j - 1)
+		if err != nil {
+			return Carry{}, err
+		}
+		if below < 1 || j-1 <= -latticeEnd {
+			return InterpolateLog(LatticeScale(j-1), LatticeScale(j), below, lo), nil
+		}
+		j, lo = j-1, below
+	}
+}
+
+// InterpolateLog is Interpolate on a power law: where ln(failure) reaches 0 on the line through the
+// two scales' ln(scale), ln(failure); Interpolate's linear line when a failure is 0 or infinite.
+func InterpolateLog(lo, hi, flo, fhi float64) Carry {
+	c := Interpolate(lo, hi, flo, fhi)
+	if !c.Capped() && flo > 0 && fhi > flo && !math.IsInf(fhi, 0) {
+		c.K = lo * math.Pow(hi/lo, math.Log(1/flo)/math.Log(fhi/flo))
+	}
+	return c
+}
+
+// Elasticity is d ln(failure) / d ln(scale) across the bracket, NaN without a failure at both ends.
+func (c Carry) Elasticity() float64 {
+	return Secant{Lo: c.Lo, Hi: c.Hi, FailLo: c.FailLo, FailHi: c.FailHi}.Elasticity()
+}
+
+// AtCarry is each fight's failure at the carry, from the fights at the bracket's two scales,
+// interpolated as the carry is between them (linearly in the scale, the slope the error is read at).
+func AtCarry(c Carry, lo, hi []float64) []float64 {
+	if len(lo) != len(hi) || c.Hi <= c.Lo {
+		return nil
+	}
+	u := (c.K - c.Lo) / (c.Hi - c.Lo)
+	out := make([]float64, len(lo))
+	for i := range lo {
+		out[i] = lo[i] + (hi[i]-lo[i])*u
+	}
+	return out
 }
 
 // Interpolate is the scale where the failure reaches 1 on the line through two scales on either
