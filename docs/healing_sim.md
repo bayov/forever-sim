@@ -18,6 +18,11 @@ logs ([Hyjal Summit](#hyjal-summit-2026-12-13)), before that seven Classic ones 
 and a raid healer rotation ([H2](#h2-the-restoration-shaman-2026-11-02)) and its own synthetic set. H3, the
 priest, paladin and druid healers and the shaman's update to the November 2 notes, is in ([H3](#h3-the-other-healers-2026-11-04)).
 
+**The score since 2026-12-13** ([The score](#the-score-2026-12-13)): each preset is one healer of a mixed team at
+the logs' healer count, over the whole kill in both roles (the tank role's boss trading tanks at the logs' holds and
+pausing in the logs' share of melee gaps), and the line is the logs' deaths a kill, not 2% / 5% of fights. That
+replaces the user's ruling of 2026-11-02 on the lines (below), at the user's request.
+
 ## The user's rulings (2026-11-02)
 
 - **What a healer is scored on:** effective healing per second, efficient use of mana, keeping the tanks and
@@ -30,7 +35,8 @@ priest, paladin and druid healers and the shaman's update to the November 2 note
   various other raid members taking damage (depending on encounter)").
 - **The damage until Forever's bosses exist** (no boss data before 2026-12-09): configurable damage profiles,
   with some representative Classic and Season of Discovery bosses as stand-ins.
-- **The score** (2026-11-02, after the scoring agents' report): **damage carried**, the highest scale of a
+- **The score** (2026-11-02, after the scoring agents' report; **the lines changed 2026-12-13** at the user's request,
+  [The score](#the-score-2026-12-13): the deaths a fight against the logs' deaths a kill, `-line fights` keeps these): **damage carried**, the highest scale of a
   profile's damage the healers hold, with **separate lines**: tank deaths in under 2% of fights, the others'
   deaths in under 5%. Judged at **the encounter's own fight length**. **Separate tank healer and raid healer
   scores** per build, and presets per role. In the raid sim healing is a requirement with a **20% margin**
@@ -306,7 +312,8 @@ code). Fixed:
 4. **Absorbs and armor from crit heals**: Power Word: Shield, Divine Aegis and Renewed Hope have no absorb
    pipeline, and Inspiration is missing.
 5. **Range and groups**: "everyone in reach" flatters Chain Heal. Group heals and totems reach a party, and
-   Prayer of Mending needs a damage taken hook.
+   Prayer of Mending needs a damage taken hook. *Chain Heal still open 2026-12-13* ([The score](#the-score-2026-12-13),
+   Left as it was): no cheap stand-in for position was faithful.
 6. **The damage model**: "the healthiest melee in reach" (Hateful Strike), players saving themselves
    (healthstones, potions, tank cooldowns), and Judgement of Light, which does nothing yet.
 7. **Aura values on Most Hurt or Lowest Health** ("Riptide not on Lowest Health"): the rotation drops them when
@@ -316,6 +323,8 @@ code). Fixed:
 9. **An idle healer checks its rotation every 50 ms**, which costs some speed in a long fight.
 
 ## The score in the bench (2026-11-02)
+
+*Superseded on the team, the fight length and the lines by [The score](#the-score-2026-12-13) (2026-12-13).*
 
 **The engine books how a healing fight went** (`RaidMetrics.healing_fight`): fights, fights with any death, a
 tank's death and another's, the first death's time and the seconds players spent dead, as counts and sums so
@@ -456,6 +465,181 @@ calibration of 2026-12-13 (the first run's in brackets):
 
 Anara's raid carry is the narrowest left (0.63 to 0.71), with most fights losing someone at ×1: her Lunar
 Cascade and Lunar Mark on nearly everyone are what the logs show (4.7 deaths a kill there).
+
+## The score (2026-12-13)
+
+An audit of the healer score (the main session's, 2026-12-13: design, implementation and calibration auditors) found
+that the bench answered a different question from the one the report asks. Fixed at the user's request, each with the
+finding behind it:
+
+**1. The tank role is the whole kill.** The tank role ran at the file's duration, one main tank's stretch (25 s on
+Gharalis, 63 s on Kathris), so mana only counted on Dusksong (240 s). It runs at the logs' median kill
+(`raidHealing.fightSeconds`, 167 to 310 s) now, with the logs' tanks (2), and every healer is assigned both:
+
+- **Holds**: the boss turns to the other tank at the target's `tankSwapSeconds`, the logs' median hold (Gharalis 28 s,
+  Kathris 56 s, Anara 30 s), on the wall clock. Dusksong's main tank held her alone, so no swaps there. A file
+  without `tankSwaps` turns him at its duration when the kill is longer (`healscore.Fight.Stint`).
+- **Gaps**: the files' tank-side rates are a second of tanking, and the boss melees only part of the kill
+  (`tankSwaps.meleeSeconds`: Gharalis 90 of 210 s, Kathris 68 of 254, Anara 115 of 167, Dusksong 240 of 310).
+  Applied for the whole kill, Gharalis's tanks took 1,287 a second (paladin_holy, 200 fights) where the logs' kill
+  has 990 for 90 s of it. The engine's target has `melee_stretch_seconds` and `melee_gap_seconds` now
+  (`sim/core/melee_gaps.go`): in a gap the boss doesn't swing, and its events on its target or on the tanks wait,
+  their clocks stopped (an event due 3 s into a gap comes 3 s after it); its raid events and its swap timer keep
+  going. `healscore.Fight.MeleeCycle` sets them in the tank role from the median `stretches` (rounded) and the share
+  of the kill he melees: n stretches of share x kill / n, each followed by an even gap of (1 - share) x kill / n
+  (Gharalis 8 of 11.3 s with 15 s gaps, Kathris 6 of 11.2 s with 31 s, Anara 7 of 16.4 s with 7.4 s, Dusksong 2 of
+  120 s with 35 s). The logs' gaps aren't even (Gharalis's are about 6 s with one of 40 s or so), and their timing
+  isn't kept; the share and the count are. Gharalis's tanks take 737 a second over the kill now. Bleeds and other
+  ticks already running keep ticking in a gap.
+- `Fight.Duration` is the kill for every role. The raid role has no tanks on the boss, so no gaps.
+
+**2. One healer in a mixed team at the logs' healer count.** The tank role had one healer alone and the raid role two
+copies of the preset with 7 mages: neither is what the logs' raids had, and a preset's copies amplified its own
+quirks. Now the preset is one healer of a team:
+
+- **Tank role**: the logs' tank healers (`healing.healers`: 4 on Gharalis, Kathris and Anara, 5 on Dusksong), all on
+  both tanks.
+- **Raid role**: the logs' raid healers (`raidHealing.healers`: 5, Kathris 4) among the logs' 18 non-tanks
+  (`raidSize` less `tanks`), the rest fillers.
+- **The stand-ins** (`healscore.DefaultStandIns`) are the role's presets of the four healing classes in a fixed
+  order: Holy priest, Restoration shaman, Holy paladin, Restoration druid; a team of n takes the preset and the first
+  n - 1. They are the same for every preset scored, so the only thing that changes between two presets' benches is
+  the preset: its healing, its mana and what it gives the team. Why real presets and not the healing model: the
+  stand-ins must spend mana, see each other's heals in flight and get Mana Tide like real healers, or the preset
+  would share the work with a healer that never runs dry. Why this order: one of each class, so no class's buff
+  (Inspiration, Ancestral Fortitude) is doubled for everyone, and the shaman second so every team of four has a Mana
+  Tide whoever the preset is. A preset of a stand-in's class plays next to its own preset (the Holy priest next to the
+  Holy priest stand-in), as in a real raid with two of a class. `-copies` brings back copies of the preset.
+- **Parties as raids set them**: the tanks in the first party, the healers together in the next (a healer party:
+  the shaman's Mana Tide and Mana Spring reach the healers), the preset first, the fillers in the rest.
+- **The fillers stand idle** (an empty rotation), in both roles. The Frost mage filler's Ice Barrier soaked about
+  19 DTPS of each mage's raid damage (the audit), which no healer had to heal; an idle mage casts none. The fillers
+  only need to take damage and be healed, and the fights are fixed length, so their DPS counts for nothing.
+- The preset reacts in the bench's 0.3 s; the stand-ins spread ±25% around it.
+
+**3. Deaths a fight against the logs' deaths a kill.** The old lines (2% of fights with a tank death, 5% with any
+death: the user's ruling of 2026-11-02) asked far more than real raids did: the logs' raids lost 1.5 to 6.7 players a
+kill and a tank in 4 of 22 kills. **At the user's request this changes that ruling**: the failure is the expected
+deaths a fight over a line from the logs, scaled to the bench's size, so a carry of 1.00 is a team that loses as many
+players as the logs' raids did at the logs' damage:
+
+- **Tank role**: the tanks' deaths a fight against the tank deaths a kill **pooled over the four bosses** (4 deaths in
+  22 kills, 0.182 a fight: `healscore.PooledTankDeaths`), times the bench's tanks over the logs'. A boss has too
+  few tank deaths for a line of its own: 0 in 6 kills on Dusksong and Anara would make any death a failure.
+- **Raid role**: the others' deaths a fight against the boss's `deathsOthersPerKill` (Gharalis 1.5, Kathris 2.0,
+  Dusksong 6.67, Anara 4.67), times the bench's non-tanks over the logs' (18 / 18).
+- **Both**: everyone's deaths against the sum.
+- `-line fights` (`healscore.LineFights`, the constants `TankLine` and `OtherLine`) restores the old lines.
+
+The engine books each fight's deaths of tanks and of the others (`HealingFightMetrics.tank_deaths`, `other_deaths`,
+`fight_tank_deaths`, `fight_other_deaths`); a player dies at most once a fight. healbench's `-vectors` carry each
+fight's failure (`failure`: its deaths over the line), which `bench_races.py` crosses at a mean of 1, and rotopt's
+healer objective pairs gains on it the same way.
+
+**4. Pairing and errors.**
+
+- The bench runs on labeled random streams by default (`-labeled`, now on), so two presets' fights stay alike past
+  where their healing differs.
+- `-carry` sims once more at the carry and gives each fight's pull on it, `-(f_i - mean f) / slope`
+  (`healscore.Influence`, the slope the bisection's two closest scales give). Its spread over the square root of the
+  fights is the carry's error (`Carry SE`), and the spread of two presets' difference fight by fight is their gap's
+  paired error, printed as a table below the carries. The report ships `carrySe` (heal_builds, heal_bosses and the
+  race rows: the preset race's own, another race's added to its paired gap) and `carryPse` / `carryNormPse` by preset
+  id. Over the four bosses the errors add as independent (each boss is its own fights; the seeds are shared, so the
+  mean's error is a little understated, as tankscore.SharedSeedSD says for the tanks).
+- Two presets whose gap is under twice its paired error are **about even** (`evenWith`, the Ranking's ≈).
+- **Seeds are disjoint**: fight i was the fight seed + i, so seeds 101 and 202 shared 899 of 1,000 fights. healbench
+  spaces seeds a billion fights apart as the tank bench does (`tankscore.Seed`), and `-first-seed` gives a raw first
+  seed (bench_races.py tops vectors up with it, as for the tanks).
+
+**5. A normalized mean.** The plain mean let the bosses where every carry runs high weigh most. The ranking's score is
+now the **arithmetic mean of each boss's carry over the median carry of the role's presets there** (`carryNorm`,
+1.00 is the middle preset on average), with each preset's worst boss by it (`worstBoss`). The arithmetic mean of the
+ratios, not a geometric mean: the ratios stay near 1 (0.8 to 1.3), where the two differ by under 0.01, and the
+arithmetic mean's error adds up simply. The plain mean carry (`carry`) stays in the data and on the page, since 1.00
+there is still "as many deaths as the logs".
+
+**6. Utility outside the score.** tankheal_text/heal.md's Utility section gives each class a line of what the score
+leaves out (Innervate and Power Infusion on another player, dispels, totems for other groups) and what is the same in
+every team (blessings, Fortitude, Mark of the Wild, Arcane Intellect: every heal request has the same raid buffs). The
+Method card says it, with **dispels**: the engine has none, so Cleanse and Dispel Magic count for nothing. What is in
+the score: Mana Tide and Mana Spring for the healer party, the Discipline priest's Power Infusion and the druid's
+Innervate on themselves.
+
+**7. Disc's EHPS and absorbs: no change needed.** The audit read the proto's "EHPS: no shielding" as shields left out.
+They aren't: the absorb pipeline (`sim/core/absorb.go`) books what a shield absorbs as its caster's healing, so EHPS and
+EH per mana already hold it (Discipline on Dusksong, 50 fights: Power Word: Shield 13,322 healing a fight, 100
+overheal; nothing in the old Shielding field). The proto's comment now says so; only the old `Shielding` field
+(`shield.go`, which no healer uses) stays out of EHPS.
+
+**8. Presentation.** The Ranking says per role what 1.00 means and, on a boss, the logs' deaths a kill there and the
+line (heal_encounters `tankLine`, `raidLine`, `deathsOthersPerKill`, `deathsTanksPerKill`); the boss table shows the
+tanks' and the others' deaths a fight in place of the share of fights with a death.
+
+**9. Stale text** fixed: the proto's share "at least 1" (a share under one player hits one player that often),
+`healscore.Duration`'s Onyxia and Vaelastrasz, bench_races.py's six and seven bosses, the boss lines of the page
+(Gharalis's 25 s, Dusksong's Ruination, which the raid side leaves out).
+
+**Left as it was: Chain Heal's reach** (Not fixed yet, 5). The engine has no positions. The only cheap stand-in is the
+party (a jump stays in the previous target's party), which would tie Chain Heal's value to how the bench fills its
+parties, and those now follow Mana Tide, not where players stand. So Chain Heal still jumps to the most hurt player in
+the raid (in its own party when cast at its own party), and the page's Method card says so.
+
+**What the new score leaves for the user** (see Open decisions): the pooled tank line, Dusksong's line with the
+deaths of the left-out Ruination in it (11 of its 40 deaths), the stand-in order, and whether the race rows should
+move to the normalized mean too.
+
+**10. Does a log-like team die as the logs' raids did?** At x1 and the logs' healer count (200 fights, Holy paladin
+and Holy priest presets):
+
+| | Gharalis | Kathris | Anara | Dusksong | Logs |
+|---|---|---|---|---|---|
+| Tank deaths a fight, paladin / priest | 0.23 / 0.55 | 0.02 / 0.09 | 0.20 / 0.27 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
+| Other deaths a fight (raid role), paladin / priest | 0 / 0 | 0.04 / 0.02 | 0.28 / 0.24 | 0.03 / 0.03 | 1.5, 2.0, 4.67, 6.67 |
+
+The tank side lands about the logs' tank deaths pooled over the bosses (the bench's mean over the four, 0.11 and 0.23,
+against 0.18), with the bosses in a different order (Anara's tanks die on the bench, the logs' didn't in 6 kills).
+**The raid side doesn't**: the bench's non-tanks die 5 to 200 times less often than the logs' at the logs' damage,
+so its carries are well over 1 (the damage has to rise by half or more before the team loses as many as the logs'
+raids). Those deaths are mostly ones a healer can't prevent: unhealable damage the raid side leaves out (Dusksong's
+Ruination, 11 of its 40 deaths), standing in fire, one-shots on a player out of position, deaths in the last seconds
+of a kill. The raid line is then the logs' deaths, not the healers' failures. The ranking (a ratio to the median) and
+the paired errors don't depend on it, but "1.00 is the logs' deaths" doesn't hold for the raid role. Open decision 4.
+
+**11. A carry the search never bracketed is flagged.** healscore's carry search now returns the bracket and whether it
+hit an end (`healscore.Carry`: Saturated, the carry is at least its top scale; Floored, at most its bottom one; the
+engine worker's fix of 2026-12-13). healbench prints the warning and a `Capped` column, tankheal carries it as
+`carryCapped` (per boss, and {boss: cap} over the four), and the Ranking says the carry is only a bound there.
+bench_races.py's lattice walk had the same flaw (at j = -60 it stepped on to -61, at +60 both scales stayed under the
+line, and the crossing extrapolated past them): it stays in [-60, 60] (scales 0.17 to 5.9), flags a capped boss
+(`capped` in the race rows) and clamps every crossing to the lattice.
+
+**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101, before the
+carry search's new bracket (it moves the carries by under the bisection's tolerance). Normalized mean (± its error),
+plain mean carry, worst boss by the normalized carry:
+
+| Tank healer | Normalized | Carry | Worst boss |
+|---|---|---|---|
+| Restoration druid | 1.105 ± 0.007 | 1.262 | Dusksong 1.000 |
+| Holy paladin | 1.054 ± 0.006 | 1.202 | Dusksong 0.938 |
+| Restoration shaman | 0.998 ± 0.007 | 1.169 | Kathris 0.993 |
+| Discipline priest | 0.996 ± 0.007 | 1.169 | Gharalis 0.991 |
+| Holy priest | 0.995 ± 0.005 | 1.167 | Gharalis 0.984 |
+
+Per boss: Gharalis 0.80 to 1.04 (druid, paladin, then the other three together), Kathris 1.06 to 1.12, Dusksong 1.79 to
+1.92 (her tanks didn't die in the logs; the pooled line is easy there), Anara 0.90 to 0.98. The druid is ahead of the
+paladin by 0.051 (paired error 0.005); the shaman and both priests are about even (gaps of 0.000 to 0.002, paired
+errors 0.006 to 0.007).
+
+| Raid healer | Normalized | Carry | Worst boss |
+|---|---|---|---|
+| Restoration shaman | 1.012 ± 0.004 | 1.678 | Anara 0.996 |
+| Holy paladin | 1.005 ± 0.003 | 1.665 | Kathris 0.998 |
+| Holy priest | 0.997 ± 0.004 | 1.649 | Dusksong 0.982 |
+| Restoration druid | 0.995 ± 0.005 | 1.646 | Dusksong 0.983 |
+
+The raid healers are within 2% of each other: the shaman ahead of the paladin by 0.007 (paired error 0.002), the
+priest and the druid about even (0.002, 0.003). Raid carries run 1.50 to 1.91 (10 above). No carry was capped.
 
 ## Raid damage from the logs (2026-11-02)
 
@@ -698,7 +882,7 @@ head, Voracity on the legs, Greater Stats on the chest and a kit on the bare han
 
 The gear search (`tools/rotopt -gear-search`) can score a healer by the score the Tanking and Healing report
 publishes, the damage carried. `-heal-roles tank`, `raid` or `tank,raid` turns it on, with one slot per role and
-boss (`-heal-encounter`, the 7 boss files by default) in place of the fight lengths. A set's score is 100 times
+boss (`-heal-encounter`, the 4 Hyjal boss files by default since 2026-12-13) in place of the fight lengths. A set's score is 100 times
 the mean carry over the slots, so in percent of the boss's damage, and with both roles each role weighs half.
 The bench is healbench's, moved into `tools/healscore`: the same raid (`-heal-tank`, `-heal-filler`, their
 defaults), healers, fight lengths and seed (`-heal-seed 101`). The tank slots sim the setup's player with its
@@ -712,8 +896,11 @@ gets the full carry k on each slot (at `-heal-ref-iters`, 1000 by default) and t
 at k, on the same seed, and its carry is the linear estimate k + (1 - f)/s. When f is under 0.3 or over 3 (no
 deaths, or far past the line) the slope can't be trusted that far, and the slot brackets the line from k
 instead: steps of 10% until f crosses 1, two bisections and the interpolation, as the full carry does. The
-error is the binomial error of the share of fights failed, over the line and the slope. Two sets pair fight by
-fight on the same seed, so the noise a gain is tested against is the error of the difference in failed fights.
+error is the error of the mean of the fights' failures (each fight's deaths over the line since 2026-12-13, [The
+score](#the-score-2026-12-13); the binomial error of the share of fights failed before), over the slope. Two sets pair
+fight by fight on the same seed, so the noise a gain is tested against is the error of the difference in the fights'
+failures. Since 2026-12-13 the slots sim the player as one healer of the bench's mixed team (the stand-ins of
+`healscore.DefaultStandIns`), over the whole kill, on the deaths line.
 
 The uses count inside the fights, so the objective wants `-use-dur 0` (`-use-aoe-targets 0`), and refuses a
 `-use-dur` above 0. That leaves out `-gear-rank-cooldowns` and `-gear-effects-out`, which need it. The boss
@@ -760,3 +947,15 @@ chooses how many healers.
 1. **The scare line**: 20% health, or another; reported only (proposed).
 2. **Absorbs** (Power Word: Shield): effective as long as they absorb, and the unused part as overheal
    (proposed).
+3. **The healer score's lines** (2026-12-13, [The score](#the-score-2026-12-13)): the tank line pooled over the four
+   bosses (0.18 tank deaths a fight) rather than each boss's own (0, 0, 0.25, 0.5); Dusksong's raid line (6.67 a
+   kill) counts the deaths of Ruination, which the file leaves out (11 of its 40 deaths: 4.83 without them); the
+   stand-ins' order (Holy priest, shaman, paladin, druid); and whether the race rows rank by the normalized mean too
+   (they show the plain mean carry).
+4. **The raid line against the logs' deaths** (2026-12-14, The score, 10): at x1 the bench's non-tanks die 5 to 200
+   times less often than the logs', whose raid deaths are mostly ones healing can't prevent, so raid carries run
+   1.5 to 1.9. Keep the logs' deaths as the line (the ranking doesn't move), lower it to the deaths a healer could
+   have prevented (which the logs don't tell apart), or calibrate the line to the bench's own deaths at x1 for a
+   middle team (1.00 would be "as good as the middle preset", the normalized mean's meaning already).
+5. **The tank role's melee gaps** (2026-12-14, The score, 1): even gaps at the logs' count and share, or the logs'
+   gap lengths drawn at random (Gharalis's one long gap).
