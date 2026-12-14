@@ -6,6 +6,23 @@ warrior uses or can reach, what was fixed and built, the tests, the rotation tem
 presets and their numbers, and the calls only the user can make. `docs/tank_sim.md` has the scoring (the objective,
 the encounters, the bench) and its Rules audit's first pass, which this builds on.
 
+## The shipped presets now (re-tune of 2026-12-14)
+
+All three presets were re-searched on the final objective and paired against the shipped requests on two seeds; the
+method, the gains and the Balanced ranking are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
+The sections below are the history of how each preset got here. Where one disagrees with this list, this list wins
+(`tools/tankbench/req/warrior_protection_*.json`, `ui/tank_warrior/presets.ts`).
+
+| Preset | Talents | Rotation knobs | Re-tune gain (seed 1 / 2) |
+|---|---|---|---|
+| Max threat | `05-05050005-250330020330001351` (unchanged) | Thunder Clap (rank 6) kept up; Heroic Strike above 70 Rage (was 30); Shield Block only from 40 Rage; Shield Wall in the last 13 s | +75.8 / +74.4 |
+| Balanced | `05-05050004-250530020320001351`: Improved Sunder Armor 2 for a point of Enrage | Shield Block from 40 Rage; Shield Wall in the last 58 s (was 17) | +66.5 / +62.4 |
+| Max survival | `05-05050032-250530020310001351`: Blood Craze 3 for 3 points of Enrage (the UI has it as its own talent preset) | Shield Wall in the last 59 s (was 13); the dead cast of item 18466 removed (paired score 0.0) | +92.5 / +89.5 |
+
+Threat at the pull still matters most here, but the old "Max threat has no Thunder Clap" and the "Shield Wall at 13 s / 17 s"
+lines in the Presets history are superseded. On the shelved diminishing-returns search only the warrior's gains held
+(Balanced +59, Max threat +40, Max survival +91 at 1,000 fights).
+
 ## Rules audit
 
 Against Forever's newest client, **1.60.1.70753** (2026-11-02, which carries the launch realms' October 30 hotfix:
@@ -402,6 +419,8 @@ against the shipped knobs (`rotopt -eval`).
   survival -36.1 / -38.8 and -83.6 / -79.8. Rage and the GCD are worth more than the roll.
 
 ## Presets (2026-11-04, round 2; round 3 on top)
+> **Superseded by [the shipped presets now](#the-shipped-presets-now-re-tune-of-2026-12-14):** the talents, Shield Wall timings, Thunder Clap, Heroic Strike and Shield Block rules below are the 2026-11 searches, and their scores are on the old objective.
+
 
 **Round 3** (2026-11-04, after the second tank audit; master fd9538c: mana-gain threat unmultiplied, tank_mechanics
 -12, and disjoint tank seeds, tank_rotations -13). The warrior gains no mana; at 1,000 iterations the presets bench

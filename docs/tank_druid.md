@@ -11,6 +11,22 @@ the spec `sim/druid/tank`; tests `sim/druid/tank/bear_rules_test.go` (a test per
 `tools/database/forever_synthetic_items_druid_tank.go`; the requests `tools/tankbench/req/druid_bear*.json`;
 the UI `ui/feral_tank_druid`.
 
+## The shipped presets now (re-tune of 2026-12-14)
+
+Max threat and Balanced were re-searched on the final objective; the method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
+The sections below are the history. Where one disagrees with this list, this list wins
+(`tools/tankbench/req/druid_bear_*.json`, `ui/feral_tank_druid/presets.ts`). The talents are `-5022233202310212551-055`
+at Max threat and Balanced and `-5023133202310212551-055` at Max survival, all unchanged, Night Elf.
+
+| Preset | Rotation | Re-tune gain (seed 1 / 2) |
+|---|---|---|
+| Max threat | Barkskin on cooldown from 20 s in (new); Lacerate kept up from 5 s left (new); Maul from 65 Rage (was 20); Enrage under 80 Rage (was 70) | +34.3 / +31.0 |
+| Balanced (default) | Demoralizing Roar kept up (refreshed under 3 s left); no Frenzied Regeneration (it was cast at 100 Rage) | +51.8 / +46.3 |
+| Max survival | unchanged (the same rotation) | none |
+
+Balanced went from 1,934 to 1,977 in the Balanced ranking. The Frenzied Regeneration line, the Roar choices and the
+Maul and Enrage Rage knobs in the history are superseded where they differ.
+
 ## After the 70753 update (2026-11-04)
 
 The audit below was made on client 1.60.1.70753 already (its talent trees, Lacerate a row 4 talent with
@@ -449,6 +465,8 @@ since Endurance (+5% health) changes no rotation choice.
 Superseded 2026-12-08: on the legal Phase 0 sets the Night Elf leads (item 9 below), and Max survival is a Night Elf.
 
 ## Presets (round 3, 2026-11-04: unmultiplied mana-gain threat, disjoint seeds)
+> **Superseded by [the shipped presets now](#the-shipped-presets-now-re-tune-of-2026-12-14):** the knobs below (Maul, Enrage, Roar, Frenzied Regeneration, Barkskin, Lacerate) are the 2026-11 and 2026-12-05 searches, and their scores are on the old objective.
+
 
 Round 3 re-searched the three presets on master 95bd28c's engine: mana-gain threat at 0.5 a mana with no threat
 multiplier (tank_mechanics-20261104-12; the bear's 2.15 had multiplied Judgement of Wisdom's mana), and `-seed s`

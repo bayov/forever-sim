@@ -12,6 +12,22 @@ standards 36, and it has a rotopt template (`tools/rotopt/shaman_tank.go`) and t
 (`tools/tankbench/req/shaman_warden_*.json`, `ui/warden_shaman`), re-optimized in tank round 3 and extended in round 4 (Presets),
 and re-tuned on 2026-11-12 after the Nov 10 shaman notes and the Natural flask cut (next section).
 
+## The shipped presets now (re-tune of 2026-12-14)
+
+Balanced and Max threat were re-searched on the final objective, each above 30 standard errors over the old string; the
+method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
+The tables below are the history. Where one disagrees with this list, this list wins
+(`tools/tankbench/req/shaman_warden_*.json`, `ui/warden_shaman/presets.ts`).
+
+| Preset | Race | Talents | Rotation and totems | Re-tune gain (seed 1 / 2) |
+|---|---|---|---|---|
+| Max threat | Troll | `0533001-051031212551012201-050002`: Toughness 5, Shamanistic Focus, Elemental Focus for 1 Elemental Weapons, 1 Anticipation, 2 Reverberation | Mana Spring Totem, Searing Totem, Fire Nova only in the last 80 s; attack power trinket on cooldown | +81.7 / +80.1 |
+| Balanced | Troll | `0504-052030213251012251-050002`: Maelstrom Weapon 5, Ancestral Knowledge 2, Shamanistic Focus for Elemental Warding 3, Improved Lightning Shield 2, 2 Toughness, 1 Reverberation | no Lightning Shield; Mana Spring Totem (was Healing Stream); Searing Totem, Fire Nova in the last 60 s; armor trinket held for the last 25 s | +150.2 / +143.1 |
+| Max survival | Tauren | `05050003-050230113541012201-050002` (unchanged) | unchanged; knobs -6.9 / -9.7 and talents +3.5 / +13.6, none significant. Its request lost the dead cast of trinket 272437 (it wears 280071); paired score 0.0 | none |
+
+Holding Flamebreak Talisman for the last 25 s in place of the autocast scored -6.6 / -10.0, so it isn't used. The shaman is
+the last tank in the Balanced ranking but gained most there: 1,479 to 1,618.
+
 ## Re-tuned after the Nov 10 shaman notes and the flask cut (2026-11-12)
 
 Findings tank_rotations-20261111-1 and tank_fairness-20261111-1. The Nov 10 notes (Stormstrike 100% and 8 s, Mental
@@ -55,6 +71,8 @@ search on it (`-require spiritWeapons`, 1,000 a candidate) wandered on mana tie-
 which loses at 10,000 (-13.4 ± 4.8 / -15.0 ± 4.5), so the talents stay.
 
 ## Presets (re-optimized 2026-11-04, tank round 3; rounds 4 and 5 the same day)
+> **Superseded by [the shipped presets now](#the-shipped-presets-now-re-tune-of-2026-12-14):** Max threat's and Balanced's talents, totems and Lightning Shield below were replaced on 2026-12-14, and the scores are on the old objective.
+
 
 Three presets on the six scoring encounters (Magmadar, Golemagg, Onyxia, Broodlord, Vaelastrasz, Chromaggus), by
 the tank objective at w = 1/3, 1 and 3 (`docs/tank_sim.md`): `tools/tankbench/req/shaman_warden_<preset>.json`,

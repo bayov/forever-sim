@@ -291,7 +291,25 @@ preset's own weight:
 
 The step 1 rules alone, on the old presets: 5,065 / 4,373 / 2,762; the re-tune adds +159 / +117 / +25.
 
+## The shipped presets now (re-tune of 2026-12-14)
+
+Every preset was re-searched on the final objective; the method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
+The tables below are the history. Where one disagrees with this list, this list wins
+(`tools/tankbench/req/paladin_protection_*.json`, `ui/protection_paladin/presets.ts`).
+
+| Preset | Talents | Seal and rotation | Re-tune gain (seed 1 / 2) |
+|---|---|---|---|
+| Max threat | `05005-25300102413001531-5023` (Shield Specialization 2 for Anticipation 2; Max survival's string) | **Seal of Fury** (was Righteousness since the Dec 7 tuning: it wins Kathris, Anara and Dusksong and loses Gharalis), put back under 3 s left | +16.3 / +19.6 |
+| Balanced (default) | `05005-25300100413201531-5023` (the 2026-12-04 string; its talent search gained nothing significant; it is no longer Max survival's build) | Seal of Fury put back under 2 s left; Templar's Bulwark from 9 s (was 10) | +8.7 / +10.3 |
+| Max survival | `05005-25300102413001531-5023` (unchanged) | unchanged | none (knobs about 0, talents -36) |
+
+All three seal Fury now, one seal on every boss. In the UI, `TalentsLevel60` is the string of Max survival and Max threat and
+`TalentsLevel60Balanced` Balanced's. The "Balanced is Max threat's whole build" and "Seal of Righteousness" lines in the
+history are superseded.
+
 ## Presets (step 6)
+> **Superseded by [the shipped presets now](#the-shipped-presets-now-re-tune-of-2026-12-14):** the table's talents and seal for Max threat and Balanced changed on 2026-12-14, and its scores are on the old objective.
+
 
 The presets now (round 5: Balanced on Max threat's talents and boots, Greater Agility boots at every preset, Max
 threat's Consecration at any mana; the rest of the rotation unchanged since the first round):
