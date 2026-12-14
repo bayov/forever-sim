@@ -601,12 +601,13 @@ and Holy priest presets):
 
 | | Gharalis | Kathris | Anara | Dusksong | Logs |
 |---|---|---|---|---|---|
-| Tank deaths a fight, paladin / priest | 0.04 / 0.22 | 0.03 / 0.08 | 0.01 / 0.03 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
+| Tank deaths a fight, paladin / priest | 0.01 / 0.02 | 0.02 / 0.02 | 0.03 / 0.01 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
 | Other deaths a fight (raid role), paladin / priest | 0 / 0 | 0.04 / 0.02 | 0.28 / 0.24 | 0.03 / 0.03 | 1.5, 2.0, 4.67, 6.67 |
 
-**Neither side reproduces the logs' deaths at x1.** The tank side comes closest: the bench's tanks die 0.02 and 0.08
-times a fight over the four bosses, against the logs' pooled 0.18, so tank carries run 0.96 to 1.56 on the swap
-bosses and 1.76 to 1.84 on Dusksong (her tanks didn't die in the logs). The raid side is far off: the bench's
+**Neither side reproduces the logs' deaths at x1.** On the tank side, with the handoffs and the re-tuned presets (2026-12-14),
+the bench's tanks die about 0.01 times a fight over the four bosses, against the logs' pooled 0.18, so tank carries
+run 1.14 to 1.41 on the swap bosses and 1.80 to 1.95 on Dusksong (her tanks didn't die in the logs). Before the
+handoffs and the re-tune they died 0.02 and 0.08 times. The raid side is far off: the bench's
 non-tanks die 5 to 200 times less often than the logs' at the logs' damage, so its carries run 1.50 to 1.91 (the
 damage has to rise by half or more before the team loses as many as the logs' raids). Those deaths are mostly ones a
 healer can't prevent: unhealable damage the raid side leaves out (Dusksong's Ruination, 11 of its 40 deaths),
@@ -622,31 +623,67 @@ bench_races.py's lattice walk had the same flaw (at j = -60 it stepped on to -61
 line, and the crossing extrapolated past them): it stays in [-60, 60] (scales 0.17 to 5.9), flags a capped boss
 (`capped` in the race rows) and clamps every crossing to the lattice.
 
-**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101, on the
-encounter files of 2026-12-14 (master 79e8063c8).
-Normalized mean (± its error), plain mean carry, worst boss by the normalized carry:
+**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101, on master
+583bef87b's encounter files (the fitted gaps and handoffs, Kathris's fewest-stacks bolts), Dusksong's raid line
+without Ruination (4.83) and the re-tuned presets (below). Normalized mean (± its error), plain mean carry, worst
+boss by the normalized carry:
 
 | Tank healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
-| Restoration druid | 1.073 ± 0.009 | 1.407 | Dusksong 1.007 |
-| Holy paladin | 1.048 ± 0.007 | 1.366 | Dusksong 0.960 |
-| Discipline priest | 0.997 ± 0.009 | 1.319 | Dusksong 0.988 |
-| Holy priest | 0.995 ± 0.007 | 1.319 | Anara 0.983 |
-| Restoration shaman | 0.995 ± 0.007 | 1.320 | Gharalis 0.982 |
+| Discipline priest | 1.027 ± 0.005 | 1.452 | Dusksong 1.003 |
+| Holy priest | 1.014 ± 0.005 | 1.439 | Kathris 0.998 |
+| Restoration druid | 1.008 ± 0.006 | 1.429 | Gharalis 1.000 |
+| Restoration shaman | 0.989 ± 0.007 | 1.403 | Gharalis 0.979 |
+| Holy paladin | 0.980 ± 0.005 | 1.382 | Dusksong 0.940 |
 
-Per boss: Gharalis 0.96 to 1.14 (the druid and the paladin 1.14, the rest 0.96 to 0.98), Kathris 1.04 to 1.10,
-Dusksong 1.76 to 1.84, Anara 1.43 to 1.56. The druid leads the paladin by 0.025 (paired error 0.008); the Discipline
-priest, the Holy priest and the shaman are about even (gaps of 0.001 to 0.002, paired errors 0.007 to 0.008).
+Per boss: Gharalis 1.22 to 1.30, Kathris 1.14 to 1.18, Dusksong 1.80 to 1.95, Anara 1.33 to 1.41. Discipline leads
+Holy by 0.013 (paired error 0.005); Holy and the druid are about even (0.006, 0.006), and so are the shaman and the
+paladin (0.009, 0.006).
 
 | Raid healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
-| Restoration shaman | 1.012 ± 0.004 | 1.678 | Anara 0.996 |
-| Holy paladin | 1.005 ± 0.003 | 1.665 | Kathris 0.998 |
-| Holy priest | 0.997 ± 0.004 | 1.649 | Dusksong 0.982 |
-| Restoration druid | 0.995 ± 0.005 | 1.646 | Dusksong 0.983 |
+| Restoration druid | 1.015 ± 0.004 | 1.688 | Dusksong 0.996 |
+| Restoration shaman | 1.003 ± 0.004 | 1.669 | Anara 0.991 |
+| Holy paladin | 0.995 ± 0.003 | 1.655 | Gharalis 0.983 |
+| Holy priest | 0.991 ± 0.004 | 1.647 | Gharalis 0.979 |
 
-The raid healers are within 2% of each other: the shaman ahead of the paladin by 0.007 (paired error 0.002), the
-priest and the druid about even (0.002, 0.003). No carry was capped.
+The druid leads the shaman by 0.012 (paired error 0.003); the paladin and the Holy priest are about even (0.004,
+0.003). No carry was capped.
+
+## The presets re-tuned on the Hyjal bosses (2026-12-14)
+
+The presets were tuned on the seven Classic boss files, one healer alone or two copies. Re-tuned on the new bench
+(the four Hyjal files in the preset's role, the mixed team at the logs' healer count, the deaths line; the
+coordinator's call, 2026-12-14), a change taken only where it beats the preset by more than 2 paired errors:
+
+- **The variants**: every gate and threshold in the preset's priority list (health percents, mana percents, the
+  share of a heal's Expected Healing what is missing must cover) moved 20% down and 25% up, alone and, for a value
+  several lines share (the main heals' 0.8x), all together; and every heal gated on the first tank's health aimed
+  at the most hurt of the assignment instead. Talents, ranks and consumables were not re-screened.
+- **The measure**: the mean over the four bosses of each boss's carry gap to the preset over the preset's carry
+  there, with the paired error of the gaps (the same fights). Screened at 100 fights a boss (seed 101); the raid
+  candidates over 0.5 errors, and in the tank role the shared gates and the retarget (the tank role's single
+  thresholds were too noisy at 100 fights, ±2.5%), then confirmed at 800 fights on seed 202. The variants play
+  next to the old presets as stand-ins.
+
+| Preset | Change | Gain (mean relative carry) |
+|---|---|---|
+| Restoration druid, raid | Regrowth at whoever is under 95%, was 60% | +3.1% ± 0.2 (0.75: +1.0%, 0.85: +2.3%, 1.0: +2.9%) |
+| Discipline priest, tank | Power Word: Shield, Penance, Greater Heal and Flash Heal at the most hurt of its assignment, were the first tank | +10.4% ± 0.7 (old stand-ins); +6.0% ± 0.6 next to the re-tuned Holy stand-in |
+| Holy priest, tank | the same retarget for Flash Heal, Greater Heal and Inner Focus | +8.0% ± 0.8 |
+| Holy paladin, tank | Holy Shock and Flash of Light under 44%, were 35% | +0.6% ± 0.3 (seed 202), +0.8% ± 0.4 (seed 505) |
+
+Why the priests gain most: their big heals waited on the first tank's health, and the tank role's boss now trades
+the tanks (about 30% of his melee on the other), so they sat on mana while the other tank dropped. The paladin,
+druid and shaman tank presets already heal the most hurt or lowest with their fast heals; their retarget moved
+-3.1%, -0.1% and -0.1%. Discipline's shared 0.5 gates up to 0.625 on top of the retarget gained +0.7% ± 0.4, under 2
+errors, so not taken. The other presets keep theirs: no variant beat them by 2 errors (the raid Holy priest's best
+-0.03%, the shaman's +0.25% ± 0.19, the paladin's +0.21% ± 0.67 at screening; the tank druid's and shaman's best
+-0.04% and +0.23%).
+
+The presets are both the request (tools/healbench/req) and the UI's APL (ui/*/apls), written from the same rotation.
+The class generators in orchestration/tools/healers keep their old defaults. A re-tuned preset is also a stand-in
+(the Holy priest and the paladin), so every tank healer's bench moved with them.
 
 ## Raid damage from the logs (2026-11-02)
 
