@@ -20,8 +20,11 @@ priest, paladin and druid healers and the shaman's update to the November 2 note
 
 **The score since 2026-12-13** ([The score](#the-score-2026-12-13)): each preset is one healer of a mixed team at the
 logs' healer count, over the whole kill in both roles (the tank role's boss trading tanks and meleeing in the logs'
-stretches and gaps, as the tank bench's), and the line is the logs' deaths a kill, not 2% / 5% of fights. That
-replaces the user's ruling of 2026-11-02 on the lines (below), at the user's request.
+stretches and gaps, as the tank bench's), and the line is deaths a fight, not 2% / 5% of fights. That
+replaces the user's ruling of 2026-11-02 on the lines (below), at the user's request. **Since 2026-12-14** ([The
+design audit](#the-design-audit-2026-12-14)) the line is a fixed constant per role chosen for ranking, not the logs'
+deaths (the user's ruling: the aim is no deaths), each boss runs on its own window of the seed, and the bench reports
+the slope, the scares and the safe carry (2% of fights with a death) beside the carry.
 
 ## The user's rulings (2026-11-02)
 
@@ -36,7 +39,8 @@ replaces the user's ruling of 2026-11-02 on the lines (below), at the user's req
 - **The damage until Forever's bosses exist** (no boss data before 2026-12-09): configurable damage profiles,
   with some representative Classic and Season of Discovery bosses as stand-ins.
 - **The score** (2026-11-02, after the scoring agents' report; **the lines changed 2026-12-13** at the user's request,
-  [The score](#the-score-2026-12-13): the deaths a fight against the logs' deaths a kill, `-line fights` keeps these): **damage carried**, the highest scale of a
+  [The score](#the-score-2026-12-13): the deaths a fight against a line of deaths, since 2026-12-14 a fixed constant
+  per role ([The design audit](#the-design-audit-2026-12-14)), `-line fights` keeps these): **damage carried**, the highest scale of a
   profile's damage the healers hold, with **separate lines**: tank deaths in under 2% of fights, the others'
   deaths in under 5%. Judged at **the encounter's own fight length**. **Separate tank healer and raid healer
   scores** per build, and presets per role. In the raid sim healing is a requirement with a **20% margin**
@@ -735,6 +739,156 @@ its `renew` block checks for its own Renew first.
   logs' damage, both tank priests end with about 7,700 mana and no tank dies (smoke above, carry 1.95), so there is
   nothing to fix; the regenerated report will show it.
 
+## The design audit (2026-12-14)
+
+An audit of the score's design (the coordinator's, 2026-12-14) made recommendations and found bugs. The user: "use
+the recommendations, for bugs, fix". The same day the user ruled on the line itself (1), and the coordinator asked for
+a seed window per boss in place of a measured factor (6).
+
+**1. The pass line is a fixed constant (the user's ruling, 2026-12-14).** The logs' deaths are "not something we want
+to treat as 'ok'; as time goes on we want to reach 0 deaths", and the sim is there to rank specs, races, gear, talents,
+consumables, stat weights and rotations. So:
+
+- The damage at x1 stays the logs' damage.
+- The line is a fixed number of expected deaths a fight per role, chosen for how well it ranks, with no claim about
+  how many deaths are acceptable: **`healscore.TankLineDeaths` = 0.05** (the tanks', tank role) and
+  **`RaidLineDeaths` = 0.5** (everyone else's, raid role; scaled when `-fillers` builds a raid of another size). A
+  fight with no logs (a made-up profile) gets the same; `DefaultTankDeaths` and `DefaultOtherDeaths` are gone.
+- The pooled logs' values (`healscore.PooledTankDeaths` 0.182, `PooledOtherDeaths` 3.364, item 2) and `-line fights`
+  (2% / 5% of fights) stay as documented references only.
+- A carry is "how many times real raids' damage the team takes at the line". The page's notes, its Damage carried
+  help and the Method card no longer say 1.00 is the logs' deaths; they say the line is fixed for ranking and is not
+  a count of deaths that are fine.
+
+**Why these levels** (the line audit's sweep, the auditor's: every preset on the 4 bosses at each level, seeds 101
+and 202, 800 fights). Per level: the
+normalized score's error, the pairs of presets about even (of 10 tank, 6 raid), the rank correlation of the two
+seeds' orders over the four bosses (rho) and per boss (per boss), the median carry per boss (Gharalis, Kathris,
+Dusksong, Anara), and per boss the share of fights the death floor alone kills someone in against the share the
+team loses someone in, at the carry (%):
+
+| Role, line | Error | Even | rho / per boss | Median carry | Floor / team deaths |
+|---|---|---|---|---|---|
+| Tank 0.03 | 0.0065 | 3 | 1.00 / 0.85 | 1.08, 1.01, 1.65, 1.09 | 1.8/4.5, 2.2/2.6, 16.4/6.9, 1.0/4.1 |
+| **Tank 0.05** | 0.0041 | 1 | 1.00 / 0.88 | 1.11, 1.04, 1.72, 1.16 | 2.9/4.8, 4.4/4.2, 21.9/10.8, 2.8/6.2 |
+| Tank 0.1 | 0.0041 | 2 | 1.00 / 0.85 | 1.19, 1.09, 1.80, 1.27 | 9.8/8.9, 8.1/8.2, 33.8/17.8, 5.2/12.0 |
+| Tank 0.18 (logs) | 0.0031 | 2 | 1.00 / 0.87 | 1.26, 1.15, 1.90, 1.37 | 17.1/16.1, 16.0/16.4, 47.6/28.0, 9.8/19.9 |
+| Tank 0.3 | 0.0026 | 0 | 1.00 / 0.97 | 1.33, 1.21, 2.00, 1.47 | 28.5/27.8, 24.6/24.4, 57.6/33.8, 17.5/29.2 |
+| Raid 0.1 | 0.0027 | 3 | 0.60 / 0.65 | 1.50, 1.07, 1.08, 0.91 | 0.2/9.4, 2.6/9.2, 2.6/9.5, 1.1/9.2 |
+| Raid 0.2 | 0.0022 | 2 | 1.00 / 0.80 | 1.56, 1.14, 1.17, 0.97 | 0.6/17.0, 4.0/16.2, 4.9/17.1, 3.0/18.8 |
+| Raid 0.35 | 0.0019 | 1 | 0.80 / 0.85 | 1.64, 1.22, 1.24, 1.03 | 1.9/26.6, 4.9/26.5, 9.2/30.5, 5.4/28.0 |
+| **Raid 0.5** | 0.0015 | 1 | 1.00 / 0.95 | 1.68, 1.26, 1.29, 1.07 | 2.2/30.4, 6.5/35.2, 14.5/40.0, 7.6/36.4 |
+| Raid 1 | 0.0013 | 1 | 1.00 / 0.85 | 1.79, 1.37, 1.39, 1.16 | 4.2/50.1, 13.2/54.1, 26.6/60.5, 14.4/56.2 |
+| Raid 2 | 0.0009 | 1 | 1.00 / 0.90 | 1.93, 1.51, 1.52, 1.29 | 8.8/69.2, 24.2/77.1, 51.4/86.0, 27.4/82.5 |
+| Raid 3.36 (logs) | 0.0010 | 0 | 1.00 / 0.85 | 2.07, 1.63, 1.65, 1.41 | 15.0/86.1, 61.3/93.0, 76.6/95.6, 40.9/93.4 |
+
+- **Raid 0.5**: the ranking holds between the seeds (rho 1.00, 0.95 per boss), one pair of six is about even, and
+  the floor is 2 to 15% of fights against the team's 30 to 40%, so the deaths are the healing's. At the logs' 3.36
+  the floor was 15 to 77%: the line sat in unhealable bursts, and the score rewarded whoever lasted longest into
+  them (sustain) rather than healing. Lower lines (0.1, 0.35) lose the ranking's stability.
+- **Tank 0.05**: the order is the same at every level (Discipline, druid, Holy, shaman, paladin). 0.05 is the lowest
+  level whose floor stays under or level with the tanks' own deaths on three bosses of four (Dusksong's floor is over
+  at every level), with an error of 0.004.
+- The bisection's doubling from 1 brackets these carries (1.0 to 1.8) in one or two steps, and the lattice search
+  covers 1/66 to 66.
+
+**2. One pooled raid line** (before the ruling; now a reference). The raid line was each
+boss's own deaths a kill (Gharalis 1.5, Kathris 2.0, Anara 4.67, Dusksong 4.83 net of Ruination), from 4 to 6 kills a
+boss: too few to tell a boss's real deaths from its luck, and the boss with the most deaths got the most lenient
+line. It was pooled over the scored bosses as the tank line was: 74 deaths in 22 kills, 3.364 a fight (each boss's
+deaths a kill times its kills, rounded, summed, over all the kills; Dusksong's net of Ruination's 11). Both pooled
+lines are built from an explicit list, `healscore.ScoredBosses` (tankheal.py's BOSSES), and fail when a scored file
+has no logs, so a boss file added beside them can't move the line. `TestPooledLines` checks 74/22 and 4/22.
+
+**3. The slope from a wider secant.** The carry's error is each fight's failure at the carry over the failure's slope
+(`healscore.Influence`). The slope came from the search's last bracket, 1/32 of a doubling wide (about 3%), whose two
+failures are each noisy, so the slope (and the error) was too. It now comes from two sims at K x 0.95 and K x 1.05 on
+the same fights (`healscore.SecantAround`, `SecantStep`). Over 4 seeds the per-boss carry error matches the carries'
+spread (ratio 0.96). The secant's elasticity, d ln(deaths) / d ln(scale), is the **Slope** column (healbench, the
+page's Slope at the score): at the fixed lines 11.8 to 13.5 for tank healers, 8.5 to 9.9 for raid healers. Steep is a cliff (the team runs
+out of mana and loses many at once), gentle is spikes.
+
+**4. Scares at the carry**, a diagnostic: the scares a fight of the role's side (the tanks' in the tank role, the
+raid's otherwise) in the sim at the carry. At the fixed lines tank healers 0.39 to 0.47 a fight, raid healers 2.1 to
+2.2.
+
+**5. The safe carry.** The damage at which 2% of fights have a death in the role (a tank's in the tank role,
+anyone's otherwise; `healscore.SafeShare`): how far the team is from deathless, which the user cares about. It is
+shown, not scored (healbench `-safe`, on by default; tankheal's `safeCarry`, the page's Safe column). Its search is
+the lattice walk (`healscore.LatticeSearch`, scales 1.1^j) started where the carry's own sims put it, so it costs 2
+or 3 sims a preset; its error is the carry's, from the bracket's two sims (at 400 fights 2% is 8 fights, so it is
+coarse: ±0.01 to ±0.10). Tank healers 1.14 to 1.21, raid healers 0.99 to 1.02 (Anara 0.75 to 0.80: its raid
+loses someone in 2% of fights below the logs' damage). On Anara at the logs' lines every tank healer's was 1.10: the
+deaths no healing stops (the death floor) reach 2% of fights near there, so there it measures the boss more than the
+healer.
+
+**6. A seed window per boss.** Every boss ran on the same seed, so fight i of each saw the same rolls and the four
+bosses' carries moved together. Measured over 4 seeds of the 9 presets on the 4 bosses at 400 fights, the four-boss
+mean spread 1.16 times the error the bosses' errors give as independent (1.11 for tank healers,
+1.31 for raid healers), each boss's own error held (0.96). bench_races.py's bootstrap, which resampled each
+boss apart, put the raid heal side's four-boss error 1.14 to 1.21 times too low against one resample matrix shared
+by the bosses (the tank side 0.99 to 1.06). Rather than a factor, each boss now runs on its own window of the seed
+(`healscore.Fight.SeedOffset`: `tankscore.BossSlot` of the file's name times `BossStride`, the tank bench's
+`tankscore.BossSeed`), the same for every preset on it, so presets still pair and the bosses are independent. That
+holds in healbench, tankheal's heal runs, rotopt's healer objective and bench_races.py's heal vectors (its
+`-first-seed` gets the same offset). heal_agg's factors are gone, and bench_races resamples each boss apart on both
+sides. Over 3 seeds with a window per boss (at the logs' lines, before item 1's levels), the four-boss mean spread 0.94 times
+its independent error (0.97 tank, 0.84 raid), each boss's own 0.93: the factor is 1.
+
+**7. The normalized error counts the median's own luck.** The normalized carry is the carry over the role's median on
+the boss, and the median is a preset's carry with its own luck. Its error is now the paired error to the median's
+preset (`tankheal.heal_norm_se`): with an even count, the paired error to the mean of the two middle presets,
+Var(c - (a + b)/2) = PSE(c, a)²/2 + PSE(c, b)²/2 - PSE(a, b)²/4; the median preset itself has none on that boss.
+
+**8. The paired errors run a little high.** Over the 4 shared seeds the spread of two presets' carry gap was 0.71
+times its paired error on a boss and 0.78 over the four; over the 3 seeds with a window per boss, 0.87 and 0.97. The
+normalized carry's error (7) runs higher: 0.66 of it per boss and 0.81 over the four. So "about even" calls are conservative, if
+anything. Not changed: open decision 8.
+
+**9. Bugs fixed.**
+
+- `-role both -line fights`: Failure took the larger of the tanks' and the others' shares over their lines, but each
+  fights' failures (FightFailures, the error's input) didn't average to it. Each fight's failure is now its death on
+  the binding line, so their mean is Failure's.
+- A boss's unhealable kills (`killedBy`, Dusksong's Ruination) were dropped silently when the pull file was missing,
+  lacked the boss or had another count of fights than the boss file; each is an error now (`TestUnhealableKillsNeedTheirPull`).
+- tankheal's `race_rows`: a preset with no race sim of its own race moved its other races by 0 in silence; it warns
+  and flags every row (`raceUnanchored`). A race with no paired error from the race sims got 0 for it; it warns and
+  flags the row (`pseMissing`).
+
+**The smoke** (healbench at the fixed lines, 0.05 and 0.5, every preset in its role, the 4 bosses, 400 fights a sim,
+seed 101, a window per boss, the bisection with the safe carry). Normalized mean (± its error), carry (± its error),
+and the means over the bosses of Slope, Scares and Safe, and the worst boss by the normalized carry:
+
+| Tank healer | Normalized | Carry | Slope | Scares | Safe | Worst boss |
+|---|---|---|---|---|---|---|
+| Discipline priest | 1.017 ± 0.012 | 1.290 ± 0.012 | 13.5 | 0.39 | 1.21 | Dusksong 1.003 |
+| Holy priest | 1.006 ± 0.009 | 1.281 ± 0.010 | 12.8 | 0.46 | 1.19 | Anara 0.993 |
+| Restoration druid | 1.003 ± 0.007 | 1.274 ± 0.012 | 12.9 | 0.44 | 1.20 | Dusksong 0.998 |
+| Restoration shaman | 0.974 ± 0.008 | 1.240 ± 0.011 | 13.4 | 0.41 | 1.15 | Gharalis 0.911 |
+| Holy paladin | 0.974 ± 0.011 | 1.231 ± 0.012 | 11.8 | 0.47 | 1.14 | Dusksong 0.936 |
+
+| Raid healer | Normalized | Carry | Slope | Scares | Safe | Worst boss |
+|---|---|---|---|---|---|---|
+| Restoration druid | 1.008 ± 0.003 | 1.337 ± 0.008 | 8.5 | 2.12 | 1.02 | Dusksong 1.002 |
+| Holy priest | 1.005 ± 0.003 | 1.331 ± 0.007 | 9.5 | 2.16 | 1.01 | Gharalis 1.000 |
+| Restoration shaman | 0.995 ± 0.002 | 1.319 ± 0.008 | 9.1 | 2.12 | 0.99 | Anara 0.989 |
+| Holy paladin | 0.990 ± 0.003 | 1.310 ± 0.007 | 9.9 | 2.14 | 1.01 | Gharalis 0.985 |
+
+Carries per boss: tank healers Gharalis 1.04 to 1.16, Kathris 1.05 to 1.09, Dusksong 1.59 to 1.74, Anara 1.14 to
+1.20; raid healers Gharalis 1.65 to 1.71, Kathris 1.25 to 1.28, Dusksong 1.28 to 1.29, Anara 1.05 to 1.08. No carry
+was capped.
+
+**What moved.** At the logs' lines (seed 101, the same code otherwise) the tank order was Discipline 1.029, Holy
+1.005, druid 1.003, shaman 0.981, paladin 0.980, and the raid order druid 1.016, shaman 1.001, Holy priest 0.996,
+paladin 0.994. At the fixed lines the tank order holds, but Discipline's lead shrinks to about even with Holy and the
+druid (gaps 0.011 and 0.014, paired errors 0.010 and 0.011; the error grows, since 0.05 deaths a fight is a few
+fights' deaths at 400 fights), and the shaman and the paladin are level. On the raid side the Holy priest moves from
+third to second, about even with the druid (0.003, 0.005), and the shaman and the paladin are about even (0.006,
+0.004): at the logs' 3.36 the line sat in bursts no healing stops, where the shaman's and the druid's sustain counted
+most (item 1). The tank side's error at 400 fights is about 2.5 times the raid side's; the report's 1,000 fights
+bring it to about 0.005 to 0.007.
+
 ## Raid damage from the logs (2026-11-02)
 
 The seven Classic boss files (`tools/encounters/classic` since 2026-12-13, shared with the tank sim) have their
@@ -1042,7 +1196,8 @@ chooses how many healers.
 2. **Absorbs** (Power Word: Shield): effective as long as they absorb, and the unused part as overheal
    (proposed).
 3. **Done 2026-12-14**: the healer score's lines and the race rows (The score, the user's calls on it).
-4. **Done 2026-12-14**: the raid line stays the logs' deaths (The score, 10).
+4. **Done 2026-12-14**: the raid line stays the logs' deaths (The score, 10). **Superseded the same day**: the
+   lines are fixed constants per role, chosen for ranking ([The design audit](#the-design-audit-2026-12-14), 1).
 5. **Dusksong's tank side** (2026-12-14, The score, 1): the shared stretch model lands it over about 95% of her kill
    against the logs' 77% (240 of 310 s), since it draws no time before her first stretch or after her last. With the
    encounter worker.
@@ -1052,4 +1207,8 @@ chooses how many healers.
    bench over 8 seeds the four-boss mean's spread against its independent error went from 1.21 to 0.95 (scores) and
    1.15 to 0.83 (gaps), and the bosses' fight-level SafeDPS correlation from 0.48 to 0. The heal side (healbench,
    bench_races.py's HealSide) still runs every boss on the same seed and can take the same approach. For the heal
-   worker.
+   worker. **Done 2026-12-14** on the heal side too ([The design audit](#the-design-audit-2026-12-14), 6).
+7. **Done 2026-12-14: the lines' level** (The design audit, 1): 0.05 tank deaths and 0.5 other deaths a fight, from
+   the line audit's sweep.
+8. **The paired gap errors run high** (The design audit, 8): about 0.7 to 0.8 of their stated size over the seeds,
+   so "about even" is conservative. Left as it is unless the coordinator wants them scaled.
