@@ -10088,7 +10088,7 @@
    "title": "Phase 1 and the December 10 hotfixes",
    "date": "2026-12-10",
    "baselineData": "c8b8bf2bdb922acb1ad26110553001e94050b154",
-   "endData": null,
+   "endData": "8942740be365d274d05a23a6fc75fb7b01fc9050",
    "lines": [
     {
      "title": "Hunter pets and warlock demons deal 17% less with their auto attacks, not 20%",
@@ -10699,6 +10699,20 @@
    "source": {
     "label": "wago.tools hotfixes",
     "url": "https://wago.tools/hotfixes?product=wowf"
+   }
+  },
+  {
+   "id": "2026-12-15-maintenance",
+   "type": "game",
+   "title": "December 15 maintenance: Priest tuning, and the Tanking and Healing rework",
+   "date": "2026-12-15",
+   "baselineData": "8942740be365d274d05a23a6fc75fb7b01fc9050",
+   "endData": null,
+   "lines": [],
+   "internal": [],
+   "source": {
+    "label": "Blizzard forum: Forever maintenance notes",
+    "url": "https://us.forums.blizzard.com/en/wow/t/2447984"
    }
   }
  ]
