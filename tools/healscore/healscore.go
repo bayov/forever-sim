@@ -605,6 +605,8 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 			len(sw.StretchSeconds) == 3 && len(sw.GapSeconds) == 3 && sw.MainTankShare > 0 {
 			target.TankSwapStretchSeconds = sw.StretchSeconds
 			target.TankSwapGapSeconds = sw.GapSeconds
+			// A stretch ends early when its tank's health runs under the logs' handoff (handoffBelow).
+			target.TankSwapHandoffHealth = sw.HandoffBelow
 			target.MainTankShare = sw.MainTankShare
 			if target.TankSwapSeconds == 0 {
 				target.TankSwapSeconds = b.O.Duration
