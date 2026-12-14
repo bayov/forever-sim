@@ -1315,7 +1315,8 @@ message RaidDamageEvent {
 
 	// A melee ability (Cleave, Mortal Strike, Hateful Strike): it rolls the player's miss, dodge,
 	// parry and block like the boss's white swing, then crits on a roll of its own, and never
-	// crushes (OutcomeEnemyMeleeSpecial). Otherwise it always lands. Not for a ticking event.
+	// crushes (OutcomeEnemyMeleeSpecial). Otherwise it always lands. With ticks, only as a hit that
+	// leaves a DoT (dot_min_damage).
 	bool melee = 14;
 	// What a landed hit leaves on the player: its healing taken times this for debuff_seconds,
 	// refreshed by the next hit (Mortal Strike's 0.5 for 5 s), or by the next application of a
@@ -1327,6 +1328,23 @@ message RaidDamageEvent {
 	// share times the group's living players, the fraction a chance of one more, at least 1. It's
 	// how logs give an ability on part of the raid (Warcraft Logs, tools/warcraftlogs raid).
 	double share = 17;
+
+	// A melee hit that leaves a DoT when it lands (Vicious Bite's bleed): with melee and ticks,
+	// the hit deals min_damage to max_damage, and a hit that lands, blocked or not, puts ticks of
+	// dot_min_damage to dot_max_damage on the player, one every tick_seconds; a new one restarts
+	// it. A dodge, parry or miss leaves none, as the logs' bites did.
+	double dot_min_damage = 18;
+	double dot_max_damage = 19;
+
+	// A spell the boss casts whether or not he's meleeing (Kathris's Shrouding Bolt): in a gap
+	// between a swap fight's stretches it still lands, on the tank he last meleed. Otherwise a
+	// BossTarget or Tanks event waits with his melee there.
+	bool in_gaps = 20;
+	// Each hit of this event that lands raises its later hits on the same player by this share,
+	// for the rest of the fight, up to max_stacks (Shrouding Bolt: "increases damage taken from
+	// the next", 0.1 a landed bolt in the logs).
+	double stack_multiplier = 21;
+	int32 max_stacks = 22;
 }
 
 // A grinding session (docs/leveling_sim.md). A field left at 0 takes its default.

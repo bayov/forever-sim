@@ -50,9 +50,12 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 
 	// A melee ability rolls the player's avoidance and block, and is a melee hit for its procs
 	// (Holy Shield, Shield Block's charges).
-	// A ticking event is never a melee hit: it lands and ticks, and its debuff comes with it.
+	// A ticking event is never a melee hit: it lands and ticks, and its debuff comes with it. But a
+	// melee hit can leave a DoT where it lands (dot_min_damage, Vicious Bite's bleed).
+	tickDefense := defenseType
+	dotOnHit := event.Melee && event.Ticks > 0 && event.TickSeconds > 0 && max(event.DotMinDamage, event.DotMaxDamage) > 0
 	procMask := ProcMaskSpellDamage
-	if event.Melee && event.Ticks == 0 {
+	if event.Melee && (event.Ticks == 0 || dotOnHit) {
 		procMask = ProcMaskMeleeMHSpecial
 		defenseType = DefenseTypeMelee
 	}
@@ -75,14 +78,33 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 			})
 		}
 	}
+	// A landed hit's stacks on each player (stack_multiplier), for the rest of the fight.
+	var stacks map[*Unit]int32
+	if event.StackMultiplier > 0 {
+		stacks = map[*Unit]int32{}
+		boss.RegisterResetEffect(func(sim *Simulation) {
+			clear(stacks)
+		})
+	}
+	var dotSpell *Spell
 	deal := func(sim *Simulation, target *Unit, spell *Spell) {
 		outcome := spell.OutcomeAlwaysHit
 		if event.Melee {
 			outcome = spell.OutcomeEnemyMeleeSpecial
 		}
-		result := spell.CalcAndDealDamage(sim, target, roll(sim), outcome)
+		damage := roll(sim)
+		if stacks != nil {
+			damage *= 1 + event.StackMultiplier*float64(stacks[target])
+		}
+		result := spell.CalcAndDealDamage(sim, target, damage, outcome)
+		if stacks != nil && result.Landed() && (event.MaxStacks <= 0 || stacks[target] < event.MaxStacks) {
+			stacks[target]++
+		}
 		if aura := debuffs[target]; aura != nil && result.Landed() {
 			aura.Activate(sim)
+		}
+		if dotSpell != nil && result.Landed() {
+			dotSpell.Cast(sim, target)
 		}
 	}
 
@@ -96,12 +118,8 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
 	}
-	if event.Ticks > 0 && event.TickSeconds > 0 {
-		// Under Forever a boss's physical ticks go through armor, as its hits do.
-		if env.IsForever() {
-			config.Flags |= SpellFlagArmoredTicks
-		}
-		config.Dot = DotConfig{
+	dotConfig := func(roll func(sim *Simulation) float64) DotConfig {
+		return DotConfig{
 			Aura:          Aura{Label: "Raid Damage " + strconv.Itoa(index+1)},
 			NumberOfTicks: event.Ticks,
 			TickLength:    DurationFromSeconds(event.TickSeconds),
@@ -112,6 +130,33 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 				dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
 			},
 		}
+	}
+	// Under Forever a boss's physical ticks go through armor, as its hits do.
+	var tickFlags SpellFlag
+	if env.IsForever() {
+		tickFlags = SpellFlagArmoredTicks
+	}
+	if dotOnHit {
+		dotMin, dotMax := event.DotMinDamage, max(event.DotMaxDamage, event.DotMinDamage)
+		dotSpell = boss.RegisterSpell(SpellConfig{
+			ActionID:         actionID.WithTag(1),
+			SpellSchool:      school,
+			DefenseType:      tickDefense,
+			ProcMask:         ProcMaskSpellDamage,
+			Flags:            SpellFlagNoOnCastComplete | SpellFlagPassiveSpell | tickFlags,
+			DamageMultiplier: 1,
+			ThreatMultiplier: 1,
+			Dot: dotConfig(func(sim *Simulation) float64 {
+				return sim.RollWithLabel(dotMin, dotMax, "Raid Damage")
+			}),
+			ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
+				spell.Dot(target).Apply(sim)
+			},
+		})
+		config.ApplyEffects = deal
+	} else if event.Ticks > 0 && event.TickSeconds > 0 {
+		config.Flags |= tickFlags
+		config.Dot = dotConfig(roll)
 		config.ApplyEffects = func(sim *Simulation, target *Unit, spell *Spell) {
 			spell.Dot(target).Apply(sim)
 			if aura := debuffs[target]; aura != nil {
@@ -166,8 +211,9 @@ func (env *Environment) raidDamageTargets(sim *Simulation, event *proto.RaidDama
 	}
 
 	// In a gap between stretches the boss melees nobody, and what it does to its tanks waits with
-	// its melee: their rates are a second of tanking (registerSwapStretches).
-	if event.Who != proto.RaidDamageEvent_NotTanks && env.swapGap[boss] {
+	// its melee: their rates are a second of tanking (registerSwapStretches). A spell he casts in the
+	// gaps too (in_gaps) lands on the tank he last meleed, his current target.
+	if event.Who != proto.RaidDamageEvent_NotTanks && !event.InGaps && env.swapGap[boss] {
 		return nil
 	}
 
