@@ -24,7 +24,7 @@ Thunder Clap), and the bench puts the requests' own on him again, so the weapon 
 speed are taken back through them (`tankbench -boss-stats`): under the bench's debuffs the sim's
 boss swings as the log's did. That assumes the logged raids had about the bench's debuffs.
 """
-import argparse, copy, json, os, statistics, subprocess, sys, time
+import argparse, copy, json, math, os, random, statistics, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '../..'))
@@ -113,6 +113,9 @@ LENGTHS = {'fight': ('lengths', 'the kills\' length'),
 
 # Fewer normal hits than this and a range isn't worth fitting.
 MIN_HITS = 20
+# A state of the main tank's (heal_states) with fewer seconds over the kills has no rate of its own: the tank bench
+# heals it at the clean one.
+MIN_STATE_SECONDS = 60
 MIN_ABILITY_HITS = 8
 
 
@@ -300,6 +303,58 @@ def log_events(m, cfg, events, dur, var):
     return text
 
 
+def swap_length(rng, q):
+    """A stretch's or gap's length from its 10th, 50th and 90th percentiles, as the engine draws it
+    (sim/core/tank_swap_stretches.go swapLength)."""
+    z = max(-2.5, min(2.5, rng.gauss(0, 1)))
+    z90 = 1.2815515655446004
+    return max(0, q[1] + z / z90 * (q[1] - q[0])) if z < 0 else q[1] + z / z90 * (q[2] - q[1])
+
+
+def stretches(rng, length, sw):
+    """A swap fight's stretches, [(start, end)], as the engine's registerSwapStretches makes them: the boss melees a
+    tank for a stretch from the pull, then nobody for a gap, and so on."""
+    out, t, on = [], 0.0, True
+    while t < length:
+        d = swap_length(rng, sw['stretchSeconds'] if on else sw['gapSeconds'])
+        if on:
+            out.append((t, min(length, t + d)))
+        t, on = t + max(d, 0.001), not on
+    return out
+
+
+def melee_share(sw, fights=4000):
+    """The share of the kill the boss melees in the engine's swap model (tankscore.SwapFight's kill length)."""
+    rng, k, tot, mel = random.Random(1), sw['killSeconds'], 0.0, 0.0
+    for _ in range(fights):
+        length = k[1] + (k[2] - k[0]) / 2 * rng.uniform(-1, 1)
+        tot += length
+        mel += sum(b - a for a, b in stretches(rng, length, sw))
+    return mel / tot
+
+
+# A wait before the boss's first stretch or after his last longer than this is a gap (Dusksong's Stormwraith comes
+# about a minute into the pull; Gharalis melees nobody for his last 30 to 60 s).
+EDGE_GAP_SECONDS = 2
+
+
+def fit_gaps(sw):
+    """The gaps' 90th percentile set so the engine's model melees the logs' share of the kill
+    (meleeSeconds / killSeconds): it draws every length on its own, from the pull with a stretch, so a boss whose
+    melee time sits in one long wait (Dusksong's minute before her Stormwraith) or after his last stretch melees too
+    much of the kill on the percentiles alone (Dusksong 97% against the logs' 77%). Each draw of the model's is a
+    normal deviate apart, so a higher 90th percentile is a longer mean gap and a lower share."""
+    want = sw['meleeSeconds'][1] / sw['killSeconds'][1]
+    lo, hi = sw['gapSeconds'][1], max(sw['gapSeconds'][2], sw['gapSeconds'][1]) * 8 + 10
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        if melee_share({**sw, 'gapSeconds': sw['gapSeconds'][:2] + [mid]}) > want:
+            lo = mid
+        else:
+            hi = mid
+    return round((lo + hi) / 2, 1)
+
+
 def swap_stats(sw, min_swings=3):
     """A boss's tank swaps from what wclcli.py tank --swaps mined: each kill's stretches on a tank (3 swings or more:
     a lone swing is a taunt's overlap), the gaps between them (the boss on nobody: casting, moving, an intermission),
@@ -316,6 +371,7 @@ def swap_stats(sw, min_swings=3):
         tanks.append(len({x['tank'] for x in st}))
         stretches.append(len(st))
         gaps += [b['start'] - (a['start'] + a['seconds']) for a, b in zip(st, st[1:])]
+        gaps += [g for g in (st[0]['start'], k['seconds'] - st[-1]['start'] - st[-1]['seconds']) if g > EDGE_GAP_SECONDS]
         tot = sum(x['seconds'] for x in st)
         melee.append(tot)
         mt_share.append(sum(x['seconds'] for x in st if x['tank'] == 0) / tot)
@@ -332,10 +388,15 @@ def swap_stats(sw, min_swings=3):
             seen.add(x['tank'])
             if x['health_end'] is not None:
                 hand.append(x['health_end'])
-    return {'kills': len(kills), 'killSeconds': q(kills, 0), 'tanks': median(tanks), 'stretches': q(stretches),
-            'stretchSeconds': q([x['seconds'] for k in sw['kills'] for x in k['stints'] if x['swings'] >= min_swings]),
-            'gapSeconds': q(gaps), 'meleeSeconds': q(melee, 0), 'mainTankShare': round(median(mt_share), 2),
-            'swaps': q(swaps), 'holdSeconds': q(holds), 'retakeHealth': q(back, 2), 'handoffHealth': q(hand, 2)}
+    out = {'kills': len(kills), 'killSeconds': q(kills, 0), 'tanks': median(tanks), 'stretches': q(stretches),
+           'stretchSeconds': q([x['seconds'] for k in sw['kills'] for x in k['stints'] if x['swings'] >= min_swings]),
+           'gapSeconds': q(gaps), 'meleeSeconds': q(melee, 0), 'mainTankShare': round(median(mt_share), 2),
+           'swaps': q(swaps), 'holdSeconds': q(holds), 'retakeHealth': q(back, 2), 'handoffHealth': q(hand, 2)}
+    if len(out['gapSeconds']) == 3 and len(out['stretchSeconds']) == 3:
+        out['gapSecondsLogs'] = out['gapSeconds']
+        out['gapSeconds'] = out['gapSeconds'][:2] + [fit_gaps(out)]
+        out['meleeShare'] = [round(out['meleeSeconds'][1] / out['killSeconds'][1], 2), round(melee_share(out), 2)]
+    return out
 
 
 def melee_from(m, st):
@@ -440,9 +501,29 @@ def main():
         if m.get('swaps'):
             d['tankSwaps'] = swap_stats(m['swaps'])
             d['tankSwaps']['source'] = (f'Warcraft Logs, {m["fights"]} kills ({mined_path}, wclcli.py tank --swaps): every '
-                                        f'player the boss swung at 10 times or more and for 5% or more of his swings is a tank.')
+                                        f'player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts '
+                                        f'the wait before his first stretch and after his last when over {EDGE_GAP_SECONDS} s; '
+                                        f'gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the '
+                                        f'engine\'s model melees the logs\' share of the kill (meleeShare: the logs\', the '
+                                        f'model\'s; from_logs.py fit_gaps).')
         else:
             d.pop('tankSwaps', None)
+        hs = m.get('heal_states')
+        if hs and hs.get('tanking', {}).get('seconds') and hs.get('off', {}).get('seconds'):
+            def rate(state):
+                return round(hs[state]['gross_ps']) if hs.get(state, {}).get('seconds', 0) >= MIN_STATE_SECONDS else 0
+            d['reactiveHealing'] = {
+                'tanking': rate('tanking'), 'tankingBleeding': rate('tanking_bleeding'),
+                'off': rate('off'), 'offBleeding': rate('off_bleeding'), 'bleedSpellIds': hs.get('bleeds', []),
+                'source': (f'Warcraft Logs, {m["fights"]} kills ({mined_path}, wclcli.py tank --swaps, heal_states): '
+                           f'the healing others put on the main tank a second, with overheal and absorbs, in each of its '
+                           f'states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or '
+                           f'off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. '
+                           + ', '.join(f'{k.replace("_", " ")} {v["seconds"]:.0f} s' for k, v in hs.items()
+                                       if isinstance(v, dict)) + '. The tank bench\'s death chance heals at these.'),
+            }
+        else:
+            d.pop('reactiveHealing', None)
         if cfg.get('swap'):
             ts = d['tankSwaps']
             target['tankSwapSeconds'] = round(ts['holdSeconds'][1])

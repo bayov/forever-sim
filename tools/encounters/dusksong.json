@@ -1,6 +1,6 @@
 {
  "name": "Sylvestris Dusksong",
- "source": "[logs: Forever] Melee 2,996 to 4,458 before armor under the bench's raid debuffs, a swing every 2.66 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-13 to 2026-12-13): the median of 48 normal hits' unmitigatedAmount (3,603), the 5th to 95th percentile of each hit over its own kill's median (48 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 2,441 weapon damage, spread 0.599, a 2.21 s swing. Length: the main tank's time on him a kill, median 240 s (10th to 90th percentile 193 to 266). Abilities from the logs: every ability the logs show on the tank has an event; Rupture 1272982 4.98 a minute of tanking (54 block, 25 hit, 15 dodge, 12 parry, 9 miss, 1 immune: 99% of them land, the event's share), first at 9 s then every 11.9 s, reaching the tank 99% of the time (share) (19.74 hits landing a fight on average, the logs' 19.74), 1,378 to 1,590 unmitigated from 116 hits; Rupture 1272982 ticks 33.05 a minute of tanking in 2 events, 4 ticks 2 s apart an application (a new one restarts it), first at 9 s then every 14.1 s (132.18 ticks landing a fight on average, the logs' 132.18), the template's 574 to 668 (770 hits, unmitigated 574, 621, 1,670 at the 5th, 50th and 95th percentile); Lightning Aura 1307008 16.52 a minute of tanking (286 partial resist, 90 hit, 6 block, 3 miss: 99% of them land, the event's share), first at 61 s then every 2.7 s, reaching the tank 98% of the time (share) (65.58 hits landing a fight on average, the logs' 65.58), 177 to 196 unmitigated from 385 hits; Storm Leap 1272962 0.69 a minute of tanking, first at 10 s then every 106.1 s (2.75 hits landing a fight on average, the logs' 2.75), 2,791 to 2,791 unmitigated from 16 hits. Abilities: Rupture 1272982: a melee hit (the logs: 25 hits, 54 blocks, 27 dodges or parries, 9 misses) and a Physical bleed ticking every 2 s (\"bleed ... every T2 sec\", cumulative to 5 stacks in the client). The logs' bleed ticks 33 a minute of tanking, after its first Rupture at 72 s (median): about 1.6 stacks at once, so the bleed is two events (two stacks) of 4 ticks an application. Its ticks are 574 to 668 before armor, an even roll around their median 621 (the 95th percentile, 1,670, is the hit or stacked ticks and would double the bleed as a roll). They go through armor (SpellFlagArmoredTicks): the logs' tanks took 201 of a 621 tick, as from a hit. Lightning Aura 1307008: Nature pulses on the tanks, 178 to 195. Storm Leap 1272962: Nature, 2,791, rolling the tank's avoidance and block as the logs show (8 hits, 3 blocks, 4 dodges or parries, 1 miss). Her own Shoot 1272941 and Charged Shot 1272771 hit her target, the tank too once the Stormwraith is up (the main tanks' events, which the miner's boss abilities leave out as she isn't marked a boss): Shoot 5.9 landed a minute of tanking (67 hits, 70 blocks, 14 misses, so it rolls no avoidance here), 2,111 to 2,716 unmitigated, from 60 s into the tank's time (the median kill's first on the main tank) every 7.8 s; Charged Shot 9,303 unmitigated, 9 landed in 6 kills, from 92 s every 145 s. Together with her melee and Ricochet they were 110 of the main tanks' 624 a second. The timers count from the main tank's first swing (about a minute into the pull, when the Stormwraith comes). Schools from Warcraft Logs; Rupture, Lightning Aura and Storm Leap come from her Stormwraith form (its name in the logs).",
+ "source": "[logs: Forever] Melee 2,996 to 4,458 before armor under the bench's raid debuffs, a swing every 2.66 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-13 to 2026-12-13): the median of 48 normal hits' unmitigatedAmount (3,603), the 5th to 95th percentile of each hit over its own kill's median (48 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 2,441 weapon damage, spread 0.599, a 2.21 s swing. Length: the main tank's time on him a kill, median 240 s (10th to 90th percentile 193 to 266). Abilities from the logs: every ability the logs show on the tank has an event; Rupture 1272982 5.02 a minute of tanking (54 block, 25 hit, 15 dodge, 12 parry, 10 miss, 1 immune: 99% of them land, the event's share), first at 9 s then every 11.8 s, reaching the tank 99% of the time (share) (19.90 hits landing a fight on average, the logs' 19.91), 1,378 to 1,590 unmitigated from 117 hits; Rupture 1272982 ticks 33.05 a minute of tanking in 2 events, 4 ticks 2 s apart an application (a new one restarts it), first at 9 s then every 14.1 s (132.18 ticks landing a fight on average, the logs' 132.18), the template's 574 to 668 (770 hits, unmitigated 574, 621, 1,670 at the 5th, 50th and 95th percentile); Lightning Aura 1307008 16.74 a minute of tanking (289 partial resist, 92 hit, 6 block, 3 miss: 99% of them land, the event's share), first at 61 s then every 2.7 s, reaching the tank 99% of the time (share) (66.42 hits landing a fight on average, the logs' 66.44), 177 to 196 unmitigated from 390 hits; Storm Leap 1272962 0.69 a minute of tanking, first at 10 s then every 106.1 s (2.75 hits landing a fight on average, the logs' 2.75), 2,791 to 2,791 unmitigated from 16 hits. Abilities: Rupture 1272982: a melee hit (the logs: 25 hits, 54 blocks, 27 dodges or parries, 9 misses) and a Physical bleed ticking every 2 s (\"bleed ... every T2 sec\", cumulative to 5 stacks in the client). The logs' bleed ticks 33 a minute of tanking, after its first Rupture at 72 s (median): about 1.6 stacks at once, so the bleed is two events (two stacks) of 4 ticks an application. Its ticks are 574 to 668 before armor, an even roll around their median 621 (the 95th percentile, 1,670, is the hit or stacked ticks and would double the bleed as a roll). They go through armor (SpellFlagArmoredTicks): the logs' tanks took 201 of a 621 tick, as from a hit. Lightning Aura 1307008: Nature pulses on the tanks, 178 to 195. Storm Leap 1272962: Nature, 2,791, rolling the tank's avoidance and block as the logs show (8 hits, 3 blocks, 4 dodges or parries, 1 miss). Her own Shoot 1272941 and Charged Shot 1272771 hit her target, the tank too once the Stormwraith is up (the main tanks' events, which the miner's boss abilities leave out as she isn't marked a boss): Shoot 5.9 landed a minute of tanking (67 hits, 70 blocks, 14 misses, so it rolls no avoidance here), 2,111 to 2,716 unmitigated, from 60 s into the tank's time (the median kill's first on the main tank) every 7.8 s; Charged Shot 9,303 unmitigated, 9 landed in 6 kills, from 92 s every 145 s. Together with her melee and Ricochet they were 110 of the main tanks' 624 a second. The timers count from the main tank's first swing (about a minute into the pull, when the Stormwraith comes). Schools from Warcraft Logs; Rupture, Lightning Aura and Storm Leap come from her Stormwraith form (its name in the logs).",
  "abilitiesSource": "Rupture 1272982: a melee hit (the logs: 25 hits, 54 blocks, 27 dodges or parries, 9 misses) and a Physical bleed ticking every 2 s (\"bleed ... every T2 sec\", cumulative to 5 stacks in the client). The logs' bleed ticks 33 a minute of tanking, after its first Rupture at 72 s (median): about 1.6 stacks at once, so the bleed is two events (two stacks) of 4 ticks an application. Its ticks are 574 to 668 before armor, an even roll around their median 621 (the 95th percentile, 1,670, is the hit or stacked ticks and would double the bleed as a roll). They go through armor (SpellFlagArmoredTicks): the logs' tanks took 201 of a 621 tick, as from a hit. Lightning Aura 1307008: Nature pulses on the tanks, 178 to 195. Storm Leap 1272962: Nature, 2,791, rolling the tank's avoidance and block as the logs show (8 hits, 3 blocks, 4 dodges or parries, 1 miss). Her own Shoot 1272941 and Charged Shot 1272771 hit her target, the tank too once the Stormwraith is up (the main tanks' events, which the miner's boss abilities leave out as she isn't marked a boss): Shoot 5.9 landed a minute of tanking (67 hits, 70 blocks, 14 misses, so it rolls no avoidance here), 2,111 to 2,716 unmitigated, from 60 s into the tank's time (the median kill's first on the main tank) every 7.8 s; Charged Shot 9,303 unmitigated, 9 landed in 6 kills, from 92 s every 145 s. Together with her melee and Ricochet they were 110 of the main tanks' 624 a second. The timers count from the main tank's first swing (about a minute into the pull, when the Stormwraith comes). Schools from Warcraft Logs; Rupture, Lightning Aura and Storm Leap come from her Stormwraith form (its name in the logs).",
  "reports": [
   "ZBj3dfDGLcTVaFPW:24",
@@ -88,7 +88,7 @@
     "who": "BossTarget",
     "melee": true,
     "firstAt": 9.0,
-    "everySeconds": 11.9,
+    "everySeconds": 11.8,
     "spreadSeconds": 2.4,
     "share": 0.991
    },
@@ -125,7 +125,7 @@
     "firstAt": 60.6,
     "everySeconds": 2.7,
     "spreadSeconds": 0.5,
-    "share": 0.98
+    "share": 0.992
    },
    {
     "spellId": 1272962,
@@ -338,9 +338,9 @@
    225.1
   ],
   "gapSeconds": [
-   2.7,
-   3.5,
-   5.2
+   3.0,
+   4.5,
+   117.4
   ],
   "meleeSeconds": [
    193.0,
@@ -368,7 +368,16 @@
    0.83,
    0.95
   ],
-  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank."
+  "gapSecondsLogs": [
+   3.0,
+   4.5,
+   63.7
+  ],
+  "meleeShare": [
+   0.77,
+   0.77
+  ],
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps)."
  },
  "addTank": {
   "raidDamage": [
@@ -407,5 +416,13 @@
   "dtps": 84.4,
   "dtpsUnmitigated": 241.7,
   "notes": "What the add tanks took, over every kill's time (6 kills; only some kills had one): Shoot 1272941 from Sylvestris Dusksong (112.0 unmitigated a second, 97 uses in 2 kills); Charged Shot 1272771 from Sylvestris Dusksong (68.8 unmitigated a second, 16 uses in 2 kills); Melee 1 from Sylvestris Dusksong (22.1 unmitigated a second, 29 uses in 2 kills). The tank bench leaves it out (its one tank holds the boss); a bench with a tank of its own for the add gives it these. The proto has no who for one tank but the boss's target, so they are kept apart from encounter.raidDamage."
+ },
+ "reactiveHealing": {
+  "tanking": 824,
+  "tankingBleeding": 0,
+  "off": 741,
+  "offBleeding": 0,
+  "bleedSpellIds": [],
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps, heal_states): the healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. off 502 s, tanking 1393 s. The tank bench's death chance heals at these."
  }
 }

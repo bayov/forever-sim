@@ -1,6 +1,6 @@
 {
  "name": "Anara Chillwind",
- "source": "[logs: Forever] Melee 3,569 to 4,821 before armor under the bench's raid debuffs, a swing every 2.21 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-12 to 2026-12-13): the median of 83 normal hits' unmitigatedAmount (4,326), the 5th to 95th percentile of each hit over its own kill's median (83 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 2,902 weapon damage, spread 0.431, a 1.84 s swing. Length: the main tank's time on him a kill, median 87 s (10th to 90th percentile 69 to 107). Abilities from the logs: every ability the logs show on the tank has an event; Lunar Fire 1270650 0.57 a minute of tanking (4 hit, 1 resist: 80% of them land, the event's share), first at 9 s once, reaching the tank 66% of the time (share) (0.66 hits landing a fight on average, the logs' 0.66), the template's 2,725 to 2,812 (5 hits, unmitigated 2,725, 2,775, 2,812 at the 5th, 50th and 95th percentile); Umbral Fire 1270651 1.03 a minute of tanking (5 resist, 3 hit, 1 block: 44% of them land, the event's share), first at 57 s then every 29.9 s, reaching the tank 44% of the time (share) (0.66 hits landing a fight on average, the logs' 0.66), 3,077 to 3,236 unmitigated from 9 hits; Lunar Venting 1271100 0.92 a minute of tanking, first at 44 s then every 49.8 s (1.33 hits landing a fight on average, the logs' 1.33), 1,675 to 1,675 unmitigated from 8 hits; Umbral Venting 1271047 0.69 a minute of tanking, first at 58 s once (1.00 hits landing a fight on average, the logs' 1.00), the template's 2,791 to 2,791 (6 hits, unmitigated not logged); Singularity 1293991 ticks 5.16 a minute of tanking, 8 ticks 1 s apart an application (a new one restarts it), first at 71 s then every 25.3 s (7.47 ticks landing a fight on average, the logs' 7.48), 142 to 150 unmitigated from 45 hits; Lunar Mark 1271351 ticks 0.80 a minute of tanking, 6 ticks 1 s apart an application (a new one restarts it), first at 14 s once, reaching the tank 19% of the time (share) (1.16 ticks landing a fight on average, the logs' 1.16), the template's 762 to 802 (7 hits, unmitigated 766, 782, 796 at the 5th, 50th and 95th percentile); Lunar Cascade 1294848 0.34 a minute of tanking, first at 51 s once, reaching the tank 50% of the time (share) (0.50 hits landing a fight on average, the logs' 0.50), the template's 1,410 to 1,561 (3 hits, unmitigated 1,429, 1,436, 1,458 at the 5th, 50th and 95th percentile); Lunar Expulsion 1270830 0.23 a minute of tanking, first at 13 s once, reaching the tank 33% of the time (share) (0.33 hits landing a fight on average, the logs' 0.33), the template's 3,642 to 3,822 (2 hits, unmitigated not logged); Umbral Expulsion 1271008 0.23 a minute of tanking, first at 59 s once, reaching the tank 33% of the time (share) (0.33 hits landing a fight on average, the logs' 0.33), the template's 3,536 to 3,896 (2 hits, unmitigated not logged); Umbral Mark 1271352 ticks 0.23 a minute of tanking, 1 ticks 3 s apart an application (a new one restarts it), first at 55 s once, reaching the tank 33% of the time (share) (0.33 ticks landing a fight on average, the logs' 0.33), the template's 1,679 to 1,755 (2 hits, unmitigated 1,688, 1,690, 1,691 at the 5th, 50th and 95th percentile); Gravity Well 1294928 0.11 a minute of tanking, first at 71 s once, reaching the tank 18% of the time (share) (0.17 hits landing a fight on average, the logs' 0.17), the template's 3,907 to 3,907 (1 hits, unmitigated 3,907, 3,907, 3,907 at the 5th, 50th and 95th percentile); tank swaps every 30 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 10 to 63 s; 4 swaps a kill, tankSwaps). Abilities: Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,725 to 2,812) and Umbral Fire 1270651 (Shadow, 3,085 to 3,228), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,675) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 142 to 150 a tick, 8 ticks a second apart, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The logs are all after the December 11 hotfix, which cut Singularity and Starfall 35% and made them resistible. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events).",
+ "source": "[logs: Forever] Melee 3,569 to 4,821 before armor under the bench's raid debuffs, a swing every 2.21 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-12 to 2026-12-13): the median of 83 normal hits' unmitigatedAmount (4,326), the 5th to 95th percentile of each hit over its own kill's median (83 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 2,902 weapon damage, spread 0.431, a 1.84 s swing. Length: the main tank's time on him a kill, median 87 s (10th to 90th percentile 69 to 107). Abilities from the logs: the logs' abilities on the tank that no event stands for (Starfall 6: 6.1 of 255 landed a second) spread over the logged ones, their rates times 1.024; Lunar Fire 1270650 1.03 a minute of tanking (7 hit, 2 resist: 78% of them land, the event's share), first at 9 s then every 77.0 s, reaching the tank 78% of the time (share) (1.19 hits landing a fight on average, the logs' 1.19), 2,719 to 2,836 unmitigated from 9 hits; Umbral Fire 1270651 1.15 a minute of tanking (5 resist, 4 hit, 1 block: 50% of them land, the event's share), first at 57 s then every 23.6 s, reaching the tank 50% of the time (share) (0.85 hits landing a fight on average, the logs' 0.85), 3,077 to 3,236 unmitigated from 10 hits; Lunar Venting 1271100 0.92 a minute of tanking, first at 44 s then every 48.5 s (1.36 hits landing a fight on average, the logs' 1.36), 1,675 to 1,675 unmitigated from 8 hits; Umbral Venting 1271047 1.03 a minute of tanking, first at 58 s then every 27.5 s (1.53 hits landing a fight on average, the logs' 1.53), the template's 2,791 to 2,791 (9 hits, unmitigated not logged); Singularity 1293991 ticks 5.16 a minute of tanking, 8 ticks 1 s apart an application (a new one restarts it), first at 71 s then every 24.4 s (7.66 ticks landing a fight on average, the logs' 7.66), 142 to 150 unmitigated from 45 hits; Lunar Mark 1271351 ticks 0.80 a minute of tanking, 6 ticks 1 s apart an application (a new one restarts it), first at 14 s once, reaching the tank 20% of the time (share) (1.19 ticks landing a fight on average, the logs' 1.19), the template's 762 to 802 (7 hits, unmitigated 766, 782, 796 at the 5th, 50th and 95th percentile); Lunar Cascade 1294848 0.34 a minute of tanking, first at 51 s once, reaching the tank 51% of the time (share) (0.51 hits landing a fight on average, the logs' 0.51), the template's 1,410 to 1,561 (3 hits, unmitigated 1,429, 1,436, 1,458 at the 5th, 50th and 95th percentile); Lunar Expulsion 1270830 0.69 a minute of tanking, first at 13 s then every 92.4 s (1.02 hits landing a fight on average, the logs' 1.02), the template's 3,642 to 3,822 (6 hits, unmitigated 3,639, 3,725, 3,772 at the 5th, 50th and 95th percentile); Umbral Expulsion 1271008 0.23 a minute of tanking, first at 59 s once, reaching the tank 34% of the time (share) (0.34 hits landing a fight on average, the logs' 0.34), the template's 3,536 to 3,896 (2 hits, unmitigated not logged); Umbral Mark 1271352 ticks 0.23 a minute of tanking, 1 ticks 3 s apart an application (a new one restarts it), first at 55 s once, reaching the tank 34% of the time (share) (0.34 ticks landing a fight on average, the logs' 0.34), the template's 1,679 to 1,755 (2 hits, unmitigated 1,688, 1,690, 1,691 at the 5th, 50th and 95th percentile); Gravity Well 1294928 0.11 a minute of tanking, first at 71 s once, reaching the tank 19% of the time (share) (0.17 hits landing a fight on average, the logs' 0.17), the template's 3,907 to 3,907 (1 hits, unmitigated 3,907, 3,907, 3,907 at the 5th, 50th and 95th percentile); tank swaps every 30 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 10 to 63 s; 4 swaps a kill, tankSwaps). Abilities: Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,725 to 2,812) and Umbral Fire 1270651 (Shadow, 3,085 to 3,228), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,675) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 142 to 150 a tick, 8 ticks a second apart, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The logs are all after the December 11 hotfix, which cut Singularity and Starfall 35% and made them resistible. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events).",
  "abilitiesSource": "Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,725 to 2,812) and Umbral Fire 1270651 (Shadow, 3,085 to 3,228), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,675) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 142 to 150 a tick, 8 ticks a second apart, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The logs are all after the December 11 hotfix, which cut Singularity and Starfall 35% and made them resistible. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events).",
  "reports": [
   "6GJfdCFnAcv3HNha:89",
@@ -84,11 +84,13 @@
    {
     "spellId": 1270650,
     "school": "SpellSchoolArcane",
-    "minDamage": 2725,
-    "maxDamage": 2812,
+    "minDamage": 2719,
+    "maxDamage": 2836,
     "who": "BossTarget",
     "firstAt": 8.8,
-    "share": 0.665
+    "share": 0.778,
+    "everySeconds": 77.0,
+    "spreadSeconds": 15.4
    },
    {
     "spellId": 1270651,
@@ -97,9 +99,9 @@
     "maxDamage": 3236,
     "who": "BossTarget",
     "firstAt": 57.2,
-    "share": 0.444,
-    "everySeconds": 29.9,
-    "spreadSeconds": 6.0
+    "share": 0.499,
+    "everySeconds": 23.6,
+    "spreadSeconds": 4.7
    },
    {
     "spellId": 1271100,
@@ -108,8 +110,8 @@
     "maxDamage": 1675,
     "who": "BossTarget",
     "firstAt": 43.7,
-    "everySeconds": 49.8,
-    "spreadSeconds": 10.0
+    "everySeconds": 48.5,
+    "spreadSeconds": 9.7
    },
    {
     "spellId": 1271047,
@@ -117,7 +119,9 @@
     "minDamage": 2791,
     "maxDamage": 2791,
     "who": "BossTarget",
-    "firstAt": 58.2
+    "firstAt": 58.2,
+    "everySeconds": 27.5,
+    "spreadSeconds": 5.5
    },
    {
     "spellId": 1293991,
@@ -128,8 +132,8 @@
     "ticks": 8,
     "tickSeconds": 1,
     "firstAt": 71.1,
-    "everySeconds": 25.3,
-    "spreadSeconds": 5.1
+    "everySeconds": 24.4,
+    "spreadSeconds": 4.9
    },
    {
     "spellId": 1271351,
@@ -140,7 +144,7 @@
     "ticks": 6,
     "tickSeconds": 1,
     "firstAt": 13.7,
-    "share": 0.194
+    "share": 0.199
    },
    {
     "spellId": 1294848,
@@ -149,7 +153,7 @@
     "maxDamage": 1561,
     "who": "BossTarget",
     "firstAt": 50.7,
-    "share": 0.499
+    "share": 0.511
    },
    {
     "spellId": 1270830,
@@ -158,7 +162,8 @@
     "maxDamage": 3822,
     "who": "BossTarget",
     "firstAt": 12.7,
-    "share": 0.332
+    "everySeconds": 92.4,
+    "spreadSeconds": 18.5
    },
    {
     "spellId": 1271008,
@@ -167,7 +172,7 @@
     "maxDamage": 3896,
     "who": "BossTarget",
     "firstAt": 58.7,
-    "share": 0.332
+    "share": 0.34
    },
    {
     "spellId": 1271352,
@@ -178,7 +183,7 @@
     "ticks": 1,
     "tickSeconds": 3,
     "firstAt": 55.3,
-    "share": 0.332
+    "share": 0.34
    },
    {
     "spellId": 1294928,
@@ -187,7 +192,7 @@
     "maxDamage": 3907,
     "who": "BossTarget",
     "firstAt": 71.2,
-    "share": 0.182
+    "share": 0.186
    },
    {
     "spellId": 1271351,
@@ -412,8 +417,8 @@
   ],
   "gapSeconds": [
    0.0,
-   7.6,
-   20.9
+   7.4,
+   16.4
   ],
   "meleeSeconds": [
    108.0,
@@ -441,6 +446,23 @@
    0.71,
    0.89
   ],
-  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank."
+  "gapSecondsLogs": [
+   0.0,
+   7.4,
+   20.5
+  ],
+  "meleeShare": [
+   0.69,
+   0.69
+  ],
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps)."
+ },
+ "reactiveHealing": {
+  "tanking": 765,
+  "tankingBleeding": 0,
+  "off": 452,
+  "offBleeding": 0,
+  "bleedSpellIds": [],
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps, heal_states): the healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. tanking 558 s, off 514 s. The tank bench's death chance heals at these."
  }
 }

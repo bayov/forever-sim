@@ -27,7 +27,7 @@ import argparse, json, math, os, random, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from from_logs import BOSSES, NOT_LANDED, NOT_LANDED_SPELL, boss_stats, is_forever  # noqa: E402
+from from_logs import BOSSES, NOT_LANDED, NOT_LANDED_SPELL, boss_stats, is_forever, stretches  # noqa: E402
 
 TOLERANCE = 0.05
 
@@ -68,15 +68,23 @@ def targets_hit(ev, group, rng):
     return rng.sample(group, count)
 
 
-def simulate(events, players, length_of, fights, seed=1):
+def simulate(events, players, length_of, fights, seed=1, swaps=None):
     """The mean unmitigated damage a second on each of the players over fights fights: events all hit the group of
-    players (who decides the group before this is called), length_of(rng) rolls a fight's length."""
+    players (who decides the group before this is called), length_of(rng) rolls a fight's length. With swaps (a
+    tankSwaps), the fight is the tank bench's swap fight: a cast lands only in a stretch, and the damage is a second of
+    stretch, a hit or tick counted only in one, as the logs' are a second of tanking."""
     rng = random.Random(seed)
     total = seconds = 0
     group = list(range(players))
     for _ in range(fights):
         length = length_of(rng)
-        seconds += length
+        if swaps:
+            on = stretches(rng, length, swaps)
+            inside = lambda t: any(a <= t < b for a, b in on)
+            seconds += sum(b - a for a, b in on)
+        else:
+            inside = lambda t: True
+            seconds += length
         for ev in events:
             hit = (ev['minDamage'] + max(ev['maxDamage'], ev['minDamage'])) / 2
             ticks, tick_s = ev.get('ticks', 0), ev.get('tickSeconds', 0)
@@ -88,6 +96,8 @@ def simulate(events, players, length_of, fights, seed=1):
                 tick = (ev['dotMinDamage'] + max(ev.get('dotMaxDamage', 0), ev['dotMinDamage'])) / 2
             last = {}  # player -> the time of its application
             for t in cast_times(ev, length, rng):
+                if not inside(t):
+                    continue
                 for p in targets_hit(ev, group, rng):
                     if on_hit:
                         total += hit
@@ -98,10 +108,10 @@ def simulate(events, players, length_of, fights, seed=1):
                         continue
                     if p in last:  # the earlier application's ticks up to now, then it restarts
                         a = last[p]
-                        total += tick * sum(1 for j in range(1, ticks + 1) if a + j * tick_s < t)
+                        total += tick * sum(1 for j in range(1, ticks + 1) if a + j * tick_s < t and inside(a + j * tick_s))
                     last[p] = t
             for a in last.values():
-                total += tick * sum(1 for j in range(1, ticks + 1) if a + j * tick_s <= length)
+                total += tick * sum(1 for j in range(1, ticks + 1) if a + j * tick_s <= length and inside(a + j * tick_s))
     return total / seconds / players
 
 
@@ -155,7 +165,15 @@ def tank_side(d, m, cfg, fights, stats):
     gaps = {e['spellId'] for e in evs if e.get('inGaps')}
     evs = [e for e in evs if not e.get('inGaps')]
     evs = [dict(e, _landed=landed_on_tank(m, e['spellId'])) if e.get('dotMinDamage') else e for e in evs]
-    abil = simulate(evs, 1, lambda rng: dur - var + rng.random() * 2 * var, fights)
+    # A boss the tank bench fights for the whole kill (tankscore.SwapFight: tankSwaps with killSeconds and stretches)
+    # is checked over that fight, a second of his stretches; another over the file's own length.
+    sw = d.get('tankSwaps') or {}
+    swapping = any(t.get('tankSwapSeconds', 0) > 0 for t in enc['targets'])
+    if swapping and len(sw.get('killSeconds') or []) == 3 and sw.get('stretchSeconds') and sw.get('gapSeconds'):
+        k = sw['killSeconds']
+        abil = simulate(evs, 1, lambda rng: max(1, k[1] + (k[2] - k[0]) / 2 * (2 * rng.random() - 1)), fights, swaps=sw)
+    else:
+        abil = simulate(evs, 1, lambda rng: dur - var + rng.random() * 2 * var, fights)
     t = enc['targets'][0]
     melee = None
     if stats:

@@ -40,6 +40,8 @@ Boss fights for the tank bench (`tools/tankbench -encounter`) and the heal bench
                 "stretchSeconds": [6.0, 11.3, 23.6], "gapSeconds": [0.2, 6.0, 43.1], "meleeSeconds": [73, 90, 142],
                 "mainTankShare": 0.72, "swaps": [0, 2, 5], "holdSeconds": [12.6, 27.8, 73.5],
                 "retakeHealth": [0.72, 0.96, 1.0], "handoffHealth": [0.24, 0.57, 0.89], "source": "..."},
+  "reactiveHealing": {"tanking": 638, "tankingBleeding": 926, "off": 450, "offBleeding": 868,
+                      "bleedSpellIds": [1263129], "source": "..."},
   "addTank": {"raidDamage": ["events with who Tanks"], "dtps": 84.4, "dtpsUnmitigated": 241.7, "notes": "..."}
 }
 ```
@@ -51,7 +53,10 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   swung at 10 times or more and for 5% or more of his swings; a stretch is a run of his swings on one tank with no
   gap over 6 s, of 3 swings or more (one swing is a taunt's overlap). `killSeconds` the kill's length; `tanks` the
   tanks a kill; `stretches` the stretches a kill (all tanks); `stretchSeconds` a stretch's length; `gapSeconds` the
-  time between one stretch's end and the next's start (he melees nobody: casting, moving, an intermission);
+  time between one stretch's end and the next's start (he melees nobody: casting, moving, an intermission), and
+  the wait before his first stretch and after his last when over 2 s, with its 90th percentile set so the engine's
+  model melees the logs' share of the kill (`gapSecondsLogs` the logs' own percentiles, `meleeShare` the logs' share
+  and the model's, from_logs.py `fit_gaps`);
   `meleeSeconds` his stretches' total a kill (Gharalis melees 90 s of a 210 s kill); `mainTankShare` the main tank's
   part of it; `swaps` the changes of tank a kill; `holdSeconds` from a tank taking him to the next tank taking him;
   `retakeHealth` a tank's health (a share of its maximum, before the hit) at the first boss hit of a stretch after
@@ -59,6 +64,12 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   median hold for a boss that swaps (Gharalis, Kathris, Anara). For such a boss the tank bench fights the whole kill
   (`killSeconds`, tankscore.SwapFight) in place of `duration`, one tank's time on him, which the abilities' rates
   are still fit over (their rates a second of tanking; he melees only `meleeSeconds` of the kill).
+- **`reactiveHealing`** (the bosses mined with `--swaps`, from `heal_states`): the healing others put on the main
+  tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s:
+  `tanking` (the boss swung at it within 2 s) and `tankingBleeding` (with a tick of `bleedSpellIds` within 1 s,
+  from `--bleed`), `off` the boss and `offBleeding`. A state the logs held under 60 s is 0 and heals at the clean
+  rate. The tank bench's Death column, the report's "dies at real raid healing", heals at these
+  (docs/tank_sim.md); healing needed stays on `healing`'s flat stream.
 - **`addTank`** (Dusksong): what the add tanks took (the tank of an enemy the logs don't mark a boss: Sylvestris
   herself, given a tank of her own in 2 of 6 kills), as events with `who` Tanks at the logs' rate over every kill's
   time, `dtps` landed and `dtpsUnmitigated` a second. The proto has no `who` for one tank but the boss's target, so
@@ -127,7 +138,8 @@ python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_
   51 on the non-tanks only lower its rate.
 - `check_files.py` (and `test_check_files.py`, its test) simulates each file's events as the engine casts them,
   apart from the formulas the scripts solve with, and fails when the tank side (the melee and the BossTarget and
-  Tanks events, on one tank over `duration` ± `durationVariation`) or the non-tank side (over the median kill) is
+  Tanks events, on one tank over `duration` ± `durationVariation`; for a boss that swaps, over the kill with the
+  bench's stretches and gaps from `tankSwaps`, a second of stretch, as the miner counts a second of tanking) or the non-tank side (over the median kill) is
   more than 5% off the logs' unmitigated damage a second. On 2026-12-14:
 
   | Boss | Non-tank, before | after | logs | Tank, before | after | logs |
@@ -194,7 +206,7 @@ $W --site forever sample -o tools/encounters/logs/forever_hyjal_sample.json --zo
 # (forever_hyjal_sample_k.json is its kills, up to 6 raids a boss with a raid's duplicate uploads dropped;
 # what tank and raid mined for the files: forever_hyjal_tank.json and forever_hyjal_raid.json.)
 $W --site forever tank tools/encounters/logs/forever_hyjal_sample_k.json --difficulty 3 \
-    --swaps 3340 --swaps 3341 --swaps 3345 --swaps 3346 -o tools/encounters/logs/forever_hyjal_tank.json
+    --swaps 3340 --swaps 3341 --swaps 3345 --swaps 3346 --bleed 3345:1263129 -o tools/encounters/logs/forever_hyjal_tank.json
 # Kathris's tank side from 24 kills (2026-12-13, the zone's reports since 2026-12-11, a raid's duplicate uploads
 # dropped): forever_hyjal_sample_kathris.json. Its numbers override the 4 kills of forever_hyjal_tank.json.
 $W --site forever tank tools/encounters/logs/forever_hyjal_sample_kathris.json --difficulty 3 --encounter 3346 \
