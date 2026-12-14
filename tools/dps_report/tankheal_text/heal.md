@@ -42,16 +42,19 @@ Riptide on whoever is hurt and Chain Heal as the main heal, Healing Wave for one
 someone drops low.
 
 ## priest__discipline
-Power Word: Shield on the tank whenever you can, Penance, Renew, and Flash Heal or Greater Heal in the rank that fits
-the damage. Flash Heal first while you have lots of mana. Power Infusion and Inner Focus for the big heals.
+Power Word: Shield, Penance, Flash Heal and Greater Heal at whichever tank is more hurt (the tanks trade the boss),
+each heal in the rank that fits the damage, and Renew kept on the main tank. Flash Heal first while you have lots of
+mana. Power Infusion and Inner Focus for the big heals.
 
 ## priest__holy
-Renew and Prayer of Mending kept on the tank, Flash Heal or Greater Heal in the rank that fits the damage, Flash Heal
-first while you have lots of mana. Power Infusion and Inner Focus for the big heals.
+Renew and Prayer of Mending kept on the main tank, Flash Heal or Greater Heal at whichever tank is more hurt (the
+tanks trade the boss), in the rank that fits the damage, Flash Heal first while you have lots of mana. Inner Focus for
+the big heals.
 
 ## priest__holy_raid
-Prayer of Mending, Renew and Power Word: Shield on whoever is hurt, Flash Heal or Greater Heal in the rank that fits,
-and Prayer of Healing when a group is hurt.
+Prayer of Mending on whoever is most hurt whenever it's ready, Power Word: Shield on anyone under 60% health, and
+top-rank Flash Heal on whoever is most hurt once they're missing about half of one. No Renew, Prayer of Healing or
+Greater Heal: each lost to Flash Heal alone in the sim.
 
 # Notes
 
@@ -85,8 +88,9 @@ Shadowfiend and Lightwell aren't used.
 On the tank, Holy and Discipline heal about the same. Discipline runs tighter on mana in long fights.
 
 ## priest__holy_raid: Prayer of Healing
-Prayer of Healing is weak here: these groups rarely have five hurt players at once. Most of the healing is Flash
-Heal, Greater Heal and Prayer of Mending.
+This rotation has no Prayer of Healing. In the sim, it lost or broke even wherever it went: first in line, after
+Flash Heal, or after Inner Focus. Flash Heal and Prayer of Mending already heal what it would. Raid logs show priests
+casting it about once a fight, after Inner Focus, but in the sim that did no better than leaving it out.
 
 # Bosses
 
@@ -223,10 +227,16 @@ from: and what it misses covers the heal
 to: and enough health is missing
 
 from: only once what is missing covers 100% of a Greater Heal 5
-to: only once the tank is missing a full Greater Heal
+to: only once it's missing a full Greater Heal
 
 from: ^Penance once what is missing covers its 3 bolts\.
-to: Penance once the tank is missing enough health for all 3 bolts.
+to: Penance once the more hurt tank is missing enough health for all 3 bolts.
+
+from: the most hurt of my assignment \(either tank as they trade the boss\)
+to: whichever tank is more hurt (the tanks trade the boss)
+
+from: the most hurt of my assignment
+to: whichever tank is more hurt
 
 from: , whatever it misses
 to:

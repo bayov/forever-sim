@@ -691,6 +691,49 @@ The class generators in orchestration/tools/healers write them (priest_tuning/pr
 druid_restoration_apl.py's `rg_low=0.95`, paladin_holy_requests.py's tank defaults). A re-tuned preset is also a
 stand-in (the Holy priest and the paladin), so every tank healer's bench moved with them.
 
+## The priests against the logs' habits (2026-12-14)
+
+Another session compared the sim's priests with Warcraft Logs (67 Hyjal kills, the top 45 priests): Renew 43% of
+their healing, Prayer of Mending 32%, Prayer of Healing 9.5%, Flash Heal 7.7%, Greater Heal 4.2%, the shield 2.2%,
+top ranks, Inner Focus once a fight followed by a Prayer of Healing, no Penance, Power Infusion or Shadowfiend.
+The habits were benched as candidates (the user's ruling: what top players do isn't right by itself), each kept
+only if it beats the preset by more than 2 paired errors of the mean relative carry over the four Hyjal bosses
+(screened at 300 / 400 fights, seed 101; the raid finalists at 800, seed 202). priest_tuning/rots.py's holy_raid
+gained the blocks `tankrenew` (Renew on both tanks) and `ifpoh` (Inner Focus, then Prayer of Healing under it), and
+its `renew` block checks for its own Renew first.
+
+| Variant (raid Holy priest unless named) | Mixed team (the bench) | Old team (`-copies`) |
+|---|---|---|
+| Flash Heal 7 alone, no rank 4 | **+0.56% ± 0.14 (800 fights), shipped** | |
+| Inner Focus, then Prayer of Healing, ahead of Flash Heal | +0.04% ± 0.15 (800) | |
+| both of the above | +0.68% ± 0.14 (800): the Inner Focus part +0.1% | |
+| Prayer of Healing after Flash Heal (gated on all or half of it) | never cast: identical fights | |
+| Prayer of Healing first | -0.92% ± 0.37 | |
+| Renew at the most hurt, first, on any hurt (blanket) | -1.02% ± 0.28 | -18.5% ± 0.4 |
+| Renew first once half of it is missing | -0.71% ± 0.33 | -14.9% ± 0.3 |
+| Renew after Flash Heal (blanket filler) | -0.29% ± 0.29 | -4.0% ± 0.3 |
+| the logs' order: Inner Focus and Prayer of Healing, Renew, Flash Heal | -0.82% ± 0.29 | -16.6% ± 0.4 |
+| Renew on both tanks | never cast: identical fights | |
+| the logs' modal talents `00500503103-23505003030121531` | +0.20% ± 0.30 | |
+| Holy tank: Flash Heal 7 alone / Greater Heal 5 alone / both | -0.54% ± 0.56 / +0.13% / -0.37% ± 0.60 | |
+| Holy tank: the logs' modal talents | identical fights | |
+| Discipline tank: Greater Heal 5 alone | -0.32% ± 0.48 | |
+
+- **Renew and the tanks.** The raid role has never had tanks on the boss (it is the raid's damage only, on the logs'
+  non-tanks), in 2026-11-04's bench or today's, so Renew on the tanks never goes out and missing tanks weren't why
+  Renew lost. The team was part of it: on the old team (copies of the healer, no stand-ins) Renew loses 4 to 19%, on
+  today's mixed team 0.3 to 1%. It loses on both.
+- **Ranks.** The raid Holy priest's Flash Heal 4 cost carry; Flash Heal 7 alone ships. The tank healers' ranks keep
+  theirs (no top-rank variant within 2 errors of a gain).
+- **Talents.** The logs' "27 Discipline / 19 Holy" was a mapping error. Through tools/forever_talents/client/priest.json
+  (a talent's `id` is the combatant info's `nodeID`), the 124 healing priests' combatant infos cached in
+  ~/.cache/forever-sim/wcl read 17 to 19 Discipline / 32 to 35 Holy: the presets' Holy build, give or take Twilight
+  Focus and one Discipline point. No Discipline-heavy build to bench; the modal build is level with the presets.
+- **Dusksong's priests out of mana.** The report's Dusksong rows (out of mana at 116 and 122 sec, the tank dead every
+  fight, carry 0.61 to 0.66) are from the 240 sec file before the encounter rework. On today's 310 sec file, at the
+  logs' damage, both tank priests end with about 7,700 mana and no tank dies (smoke above, carry 1.95), so there is
+  nothing to fix; the regenerated report will show it.
+
 ## Raid damage from the logs (2026-11-02)
 
 The seven Classic boss files (`tools/encounters/classic` since 2026-12-13, shared with the tank sim) have their
