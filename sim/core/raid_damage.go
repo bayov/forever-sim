@@ -80,10 +80,13 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 	}
 	// A landed hit's stacks on each player (stack_multiplier), for the rest of the fight.
 	var stacks map[*Unit]int32
+	// The virtual partner's stacks (tank_swap_partner.go).
+	var partnerStacks int32
 	if event.StackMultiplier > 0 {
 		stacks = map[*Unit]int32{}
 		boss.RegisterResetEffect(func(sim *Simulation) {
 			clear(stacks)
+			partnerStacks = 0
 		})
 	}
 	var dotSpell *Spell
@@ -168,6 +171,41 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 	}
 	spell := boss.RegisterSpell(config)
 
+	// How a virtual swap partner takes this event (tank_swap_partner.go): what lands on every tank the
+	// same as the scored tank, a stacking event live with its own stacks, the rest from the tape.
+	if env.partnerKinds == nil {
+		env.partnerKinds = map[*Spell]partnerKind{}
+	}
+	kind := partnerLive
+	if event.Who == proto.RaidDamageEvent_Tanks || event.Who == proto.RaidDamageEvent_Everyone {
+		kind = partnerMirror
+	}
+	env.partnerKinds[spell] = kind
+	if dotSpell != nil {
+		env.partnerKinds[dotSpell] = kind
+	}
+	// dealPartner is this event's hit on the partner: the scored tank's mitigation, the partner's
+	// stacks, and its dot on the partner.
+	dealPartner := func(sim *Simulation, p *swapPartner) {
+		damage := roll(sim) * (1 + event.StackMultiplier*float64(partnerStacks))
+		if !dotOnHit && event.Ticks > 0 && event.TickSeconds > 0 {
+			// A dot of its own: it lands and ticks.
+			p.startDot(sim, index, spell, damage, event.Ticks, DurationFromSeconds(event.TickSeconds))
+			return
+		}
+		outcome := spell.OutcomeAlwaysHit
+		if event.Melee {
+			outcome = spell.OutcomeEnemyMeleeSpecial
+		}
+		landed := p.liveHit(sim, spell, damage, outcome)
+		if stacks != nil && landed && (event.MaxStacks <= 0 || partnerStacks < event.MaxStacks) {
+			partnerStacks++
+		}
+		if dotSpell != nil && landed {
+			p.startDot(sim, index, dotSpell, sim.RollWithLabel(event.DotMinDamage, max(event.DotMaxDamage, event.DotMinDamage), "Raid Damage"), event.Ticks, DurationFromSeconds(event.TickSeconds))
+		}
+	}
+
 	every := DurationFromSeconds(max(event.EverySeconds, 0))
 	spread := DurationFromSeconds(max(event.SpreadSeconds, 0))
 	wait := func(sim *Simulation) time.Duration {
@@ -186,11 +224,32 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 			if boss.dead {
 				return
 			}
-			for _, target := range env.raidDamageTargets(sim, event, boss) {
-				if event.InGapsFewestStacks && stacks != nil && env.swapGap[boss] {
-					target = env.fewestStacks(target, stacks)
+			gap := env.swapGap[boss]
+			p := env.swapPartner
+			if p != nil && p.boss != boss {
+				p = nil
+			}
+			if p.holdsFor(event, gap) {
+				// The partner's, dealt to it live (in a gap a stacking one goes to the scored tank if
+				// it has fewer stacks).
+				if event.Share <= 0 || event.Share >= 1 || sim.RandomFloat("Raid Damage Share") < event.Share {
+					if gap && event.InGapsFewestStacks && !p.tank.dead && stacks[p.tank] < partnerStacks {
+						spell.Cast(sim, p.tank)
+					} else {
+						dealPartner(sim, p)
+					}
 				}
-				spell.Cast(sim, target)
+			} else {
+				for _, target := range env.raidDamageTargets(sim, event, boss) {
+					if event.InGapsFewestStacks && stacks != nil && gap {
+						target = env.fewestStacks(target, stacks)
+						if p != nil && target == p.tank && partnerStacks < stacks[target] {
+							dealPartner(sim, p)
+							continue
+						}
+					}
+					spell.Cast(sim, target)
+				}
 			}
 			if every <= 0 {
 				return

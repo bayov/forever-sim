@@ -699,10 +699,13 @@ func (sim *Simulation) reset() {
 		sim.Encounter.DurationIsEstimate = false
 	}
 	sim.Duration = sim.BaseDuration
-	if sim.DurationVariation != 0 {
+	if q := sim.DurationQuantiles; q != nil {
+		sim.Duration = DurationFromSeconds(quantileDraw(q, math.Sqrt2*math.Erfinv(2*sim.RandomFloat("sim duration")-1)))
+	} else if sim.DurationVariation != 0 {
 		variation := sim.DurationVariation * 2
 		sim.Duration += time.Duration(sim.RandomFloat("sim duration")*float64(variation)) - sim.DurationVariation
 	}
+	sim.Duration = max(sim.Duration, min(MinFightDuration, sim.BaseDuration))
 
 	sim.pendingActions = sim.pendingActions[:0]
 	sim.pendingActions = append(sim.pendingActions, sentinelPendingAction)

@@ -203,6 +203,14 @@ type tankSlot struct {
 // the place of a fight length in the search (each runs at its encounter's own length).
 var tankSlots []tankSlot
 
+// useTankSlots is whether -tank-encounter's files run as tankSlots, each at its own fight: always
+// but for one file with -durs given. A single swap boss must, or its whole kill's length
+// (tankscore.SwapFight) would be overwritten by the file's stint and its wide variation drawn
+// around that (Gharalis ran from -20 to 70 s).
+func useTankSlots(paths []string, dursSet bool) bool {
+	return len(paths) > 1 || (len(paths) == 1 && paths[0] != "" && !dursSet)
+}
+
 // objectiveFor is the tank objective of a run at this fight length, or of this encounter.
 func objectiveFor(duration float64) *tankscore.Objective {
 	if tankSlots != nil {
@@ -264,7 +272,7 @@ func (s *setup) runRequest(rot *proto.APLRotation, duration float64, iterations 
 		// search's changes to the setup reach every encounter.
 		slot := tankSlots[int(duration)]
 		tankscore.UseEncounter(request, slot.enc)
-		tankscore.MakeTank(request, slot.healing.Model(), &proto.TankScoring{})
+		tankscore.MakeTank(request, slot.enc.HealingModel(slot.healing), &proto.TankScoring{})
 	} else {
 		request.Encounter.Duration = duration
 	}

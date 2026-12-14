@@ -92,6 +92,18 @@ func (r *ReactiveHealing) Model() *proto.ReactiveHealing {
 		OffBleeding: r.OffBleeding, BleedSpellIds: r.BleedSpellIds}
 }
 
+// HealingModel is the stand-in stream for h (Healing.Model) with the encounter's reactive rates, the
+// logs' healing in each state, when the file has them: the bench's badge deaths and the swap
+// handoffs' health (sim/core/tank_swap_stretches.go) run at those. Every tank score's setup uses it,
+// so rotopt, abtest and the bench score the same fight.
+func (e *Encounter) HealingModel(h Healing) *proto.HealingModel {
+	m := h.Model()
+	if e != nil {
+		m.Reactive = e.ReactiveHealing.Model()
+	}
+	return m
+}
+
 // DiesAtLogsHealing is the share of iterations the tank died in with its stand-in heals at the logs'
 // reactive rates (ReactiveHealing), and whether the run had them.
 func DiesAtLogsHealing(m *proto.UnitMetrics) (float64, bool) {
@@ -123,7 +135,8 @@ type TankSwaps struct {
 }
 
 // SwapFight sets a fight whose boss trades tanks (a target's tank_swap_seconds) to the whole kill,
-// the logs' median kill with half their 10th to 90th percentile spread as its variation, and has
+// each iteration's length drawn from the logs' 10th, 50th and 90th percentile kills (Encounter.
+// duration_quantiles: skewed like the logs', where a uniform ± half their spread had 0.8 of it), and has
 // the boss trade the two tanks (SwapTanks) the way the logs' raids did: a stretch on one tank, a gap
 // on nobody, the next stretch on the main tank with the logs' main tank share of his melee, else
 // on the other (Target.tank_swap_stretch_seconds, docs/tank_sim.md, Tank swaps). Without stretches
@@ -138,6 +151,9 @@ func SwapFight(fight *proto.Encounter, swaps *TankSwaps) bool {
 		if target.TankSwapSeconds > 0 {
 			fight.Duration = swaps.KillSeconds[1]
 			fight.DurationVariation = max(0, swaps.KillSeconds[2]-swaps.KillSeconds[0]) / 2
+			if k := swaps.KillSeconds; k[0] > 0 && k[0] <= k[1] && k[1] <= k[2] {
+				fight.DurationQuantiles = append([]float64(nil), k...)
+			}
 			if len(swaps.StretchSeconds) == 3 && len(swaps.GapSeconds) == 3 && swaps.MainTankShare > 0 {
 				target.TankSwapStretchSeconds = swaps.StretchSeconds
 				target.TankSwapGapSeconds = swaps.GapSeconds
@@ -223,7 +239,15 @@ func MakeTank(request *proto.RaidSimRequest, healing *proto.HealingModel, scorin
 // SwapTankName names the copy SwapTanks adds.
 const SwapTankName = "Swap tank"
 
-// SwapTanks gives a boss that trades tanks (Target.tank_swap_seconds) a second tank to trade with:
+// SimmedPartner has SwapTanks add the simmed copy even for a boss with the logs' stretches, where the
+// engine's virtual partner (sim/core/tank_swap_partner.go) otherwise stands in for it: for checking
+// one against the other (tankbench -simmed-partner).
+var SimmedPartner = false
+
+// SwapTanks gives a boss that trades tanks on the swap timer alone (Target.tank_swap_seconds, no
+// stretches) a second tank to trade with; a boss with the logs' stretches and gaps trades with the
+// engine's virtual partner instead (sim/core/tank_swap_partner.go, the user's ruling of 2026-12-14),
+// which mirrors the scored tank without simming it, unless SimmedPartner. The second tank is
 // a copy of the scored tank (the request's first player) in the first free raid slot, second in
 // Raid.tanks, so the boss turns from one to the other on the swap timer (core's registerTankSwaps)
 // for the whole fight. The copy isn't scored and has no healer: it can't die. The scored tank keeps
@@ -248,11 +272,14 @@ func SwapTanks(request *proto.RaidSimRequest) bool {
 			}
 		}
 	}
-	swaps := false
+	swaps, stretches := false, true
 	for _, target := range request.GetEncounter().GetTargets() {
-		swaps = swaps || target.TankSwapSeconds > 0
+		if target.TankSwapSeconds > 0 {
+			swaps = true
+			stretches = stretches && len(target.TankSwapStretchSeconds) == 3 && len(target.TankSwapGapSeconds) == 3
+		}
 	}
-	if !swaps || len(raid.Tanks) > 1 {
+	if !swaps || len(raid.Tanks) > 1 || (stretches && !SimmedPartner) {
 		return false
 	}
 	tank := raid.Parties[0].Players[0]

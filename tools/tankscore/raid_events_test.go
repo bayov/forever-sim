@@ -116,11 +116,15 @@ func TestHandoffAndFewestStacks(t *testing.T) {
 	}
 
 	bolt := regexp.MustCompile(`^\[[\d.]+\] \[Target 1\] \[[^\]]*\((#\d)\)\] \{SpellID: 1269404\} \w+`)
+	// A bolt on the virtual partner (sim/core/tank_swap_partner.go) is logged as dealt to it live.
+	onPartner := regexp.MustCompile(`\[Target 1\] \{SpellID: 1269404\} on Swap tank: \w+`)
 	on := map[string]int{}
 	for seed := int64(1); seed <= 6; seed++ {
 		for _, line := range strings.Split(encounterLog(t, "../encounters/kathris.json", seed), "\n") {
 			if m := bolt.FindStringSubmatch(line); m != nil && !strings.Contains(line, "[DEBUG]") {
 				on[m[1]]++
+			} else if onPartner.MatchString(line) {
+				on["#2"]++
 			}
 		}
 	}

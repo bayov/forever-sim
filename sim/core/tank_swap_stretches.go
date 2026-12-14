@@ -133,7 +133,10 @@ func (env *Environment) registerSwapStretches(target *Target, st *swapThreat) {
 // swapHealth is a tank's health in a tank score's fight as the logs' healers would keep it, for the
 // boss's handoffs (registerSwapStretches): it takes the tank's damage and heals it without a break
 // at the logs' rate for its state, tanking (the boss swung at it in the last 2 s) or not, bleeding
-// (a bleed ticked in the last second) or not, as tankScore.reactiveRate does after the fight.
+// (a bleed ticked in the last second) or not. The logs' states (wclcli.py's heal_states) and
+// tankScore.reactiveRate, which replays after the fight, look 2 s (1 s) either way; a fight can only
+// look back, so here a stretch's tanking rate starts at its first swing, not 2 s before it, and a
+// bleeding rate at the first tick. The difference is at most 2 s of the tanking rate's extra a stretch.
 type swapHealth struct {
 	unit   *Unit
 	rates  *proto.ReactiveHealing
@@ -253,11 +256,5 @@ func (h *swapHealth) share(sim *Simulation) float64 {
 // deviate on each side of the median, so a skewed spread stays skewed, kept within 2.5 deviates
 // and at 0 or more.
 func swapLength(sim *Simulation, label string, q []float64) float64 {
-	z := math.Sqrt2 * math.Erfinv(2*sim.RandomFloat(label)-1)
-	z = max(-2.5, min(2.5, z))
-	const z90 = 1.2815515655446004
-	if z < 0 {
-		return max(0, q[1]+z/z90*(q[1]-q[0]))
-	}
-	return q[1] + z/z90*(q[2]-q[1])
+	return quantileDraw(q, math.Sqrt2*math.Erfinv(2*sim.RandomFloat(label)-1))
 }

@@ -1200,6 +1200,11 @@ message Encounter {
 	// played onto the party in order, each hit at its logged time on its party member. Needs
 	// track_health. The fight ends when the last pull does.
 	DungeonReplay dungeon_replay = 18;
+
+	// The fight length's 10th, 50th and 90th percentiles in seconds, for a skewed spread like the logs'
+	// kill lengths. When set, each iteration draws its length from them (linear in the normal deviate on
+	// each side of the median, within 2.5 deviates) in place of duration ± duration_variation.
+	repeated double duration_quantiles = 19;
 }
 
 // A dungeon run replayed from the combat logs (docs/dungeon_healing_design.md). The party is the

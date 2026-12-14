@@ -83,10 +83,19 @@ func (env *Environment) registerTankSwaps() {
 	for _, target := range env.Encounter.Targets {
 		every := target.tankSwapEvery
 		// A swap trades the boss between tanks, so it needs one to start on (Target.tank_index).
-		if every <= 0 || len(env.RaidTanks) < 2 || target.CurrentTarget == nil {
+		if every <= 0 || target.CurrentTarget == nil {
 			continue
 		}
 		unit := &target.Unit
+		if len(env.RaidTanks) < 2 {
+			// One tank in a tank score's replay: a virtual partner to trade with (tank_swap_partner.go).
+			if p := env.newSwapPartner(target); p != nil {
+				if st := env.newSwapThreat(unit); st != nil {
+					env.registerPartnerStretches(target, st, p)
+				}
+			}
+			continue
+		}
 		st := env.newSwapThreat(unit)
 		if target.tankSwapStretch != nil {
 			env.registerSwapStretches(target, st)

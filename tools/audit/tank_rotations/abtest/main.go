@@ -128,9 +128,10 @@ func runOne(path string, enc *tankscore.Encounter, iters int, seed int64) *proto
 	h := enc.Healing
 	var hm *proto.HealingModel
 	if h != nil && h.Healers > 0 && h.HpsEach > 0 && h.CastSeconds > 0 {
-		hm = h.Model()
+		hm = enc.HealingModel(*h)
 	} else { // tankbench's flag defaults: 600 HPS every 2 +- 1 s
 		hm = &proto.HealingModel{Hps: 600, CadenceSeconds: 2, CadenceVariation: 1, BurstWindow: window}
+		hm.Reactive = enc.ReactiveHealing.Model()
 	}
 	tankscore.MakeTank(rsr, hm, &proto.TankScoring{DpsStart: dpsStart, ThreatPerDamage: dpsThreat})
 	res := core.RunRaidSimConcurrent(googleProto.Clone(rsr).(*proto.RaidSimRequest))

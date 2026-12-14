@@ -61,6 +61,7 @@ func main() {
 	dpsSlot := flag.Float64("dps-slot", 900, "the objective: a raid DPS member's DPS, what a healer slot costs")
 	healerEach := flag.Float64("healer-each", tankscore.HealerHPS, "the objective: one healer's HPS on the tank, what a point of healing needed costs (tankscore.HealerHPS, the same on every boss; the encounter's healers only set the stand-in stream)")
 	threatNeed := flag.Float64("threat-need", tankscore.ThreatNeed, "the objective: the SafeDPS a raid's top DPS needs, past which threat has diminishing returns, N x (1 + ln(x/N)) (tankscore.ThreatNeed; 0 for none)")
+	simmedPartner := flag.Bool("simmed-partner", false, "a swap boss trades with a simmed copy of the tank, not the engine's virtual partner (tankscore.SimmedPartner), to check one against the other")
 	encounterPath := flag.String("encounter", "", "a tank encounter file (tools/encounters/*.json, shared with the healing sim) in place of the request's encounter and the healer flags' defaults")
 	healers := flag.Float64("healers", 0, "healers on the tank, in place of the encounter's (with -healer-hps and -heal-cast; -hps and -cadence win over them)")
 	healerHps := flag.Float64("healer-hps", 0, "each healer's healing per second on the tank, in place of the encounter's")
@@ -71,6 +72,7 @@ func main() {
 	gaps := flag.Bool("gaps", false, "also print, at each preset's weight, the paired gap between every two builds whose names end in that preset (max_threat, balanced, max_survival): b less a, its error from the same fights (tankscore.PairedDiff; run with -labeled), or the two errors added up when they don't pair")
 	bossStats := flag.Bool("boss-stats", false, "print, as JSON, the boss's attack power, flat weapon damage and attack speed under each request's debuffs, and sim nothing (tools/encounters/from_logs.py reads it to turn a log's swings into the file's)")
 	flag.Parse()
+	tankscore.SimmedPartner = *simmedPartner
 	sim.RegisterAll()
 
 	set := map[string]bool{}

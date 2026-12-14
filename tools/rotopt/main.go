@@ -252,8 +252,13 @@ func main() {
 			}
 		}
 		healing := tankscore.Healing{Healers: 1, HpsEach: *tankHps, CastSeconds: 2}
-		if paths := strings.Split(*tankEncounter, ","); len(paths) > 1 {
-			// Several encounters: the score is their mean, each at its own length and healing.
+		dursSet := false
+		flag.Visit(func(f *flag.Flag) { dursSet = dursSet || f.Name == "durs" })
+		var firstEnc *tankscore.Encounter
+		if paths := strings.Split(*tankEncounter, ","); useTankSlots(paths, dursSet) {
+			// Encounters at their own fights: the score is their mean, each at its own length and
+			// healing. One encounter goes this way too, so a boss that trades tanks keeps the kill's
+			// length that UseEncounter (tankscore.SwapFight) gives it, which a -durs would overwrite.
 			var labels []string
 			for i, path := range paths {
 				enc, err := tankscore.LoadEncounter(path)
@@ -271,6 +276,7 @@ func main() {
 				if i == 0 {
 					tankscore.UseEncounter(setup.request, enc)
 					healing = h
+					firstEnc = enc
 				}
 			}
 			*durs = strings.Join(labels, ",")
@@ -282,17 +288,17 @@ func main() {
 				fmt.Fprintf(os.Stderr, "loading the tank encounter: %v\n", err)
 				os.Exit(2)
 			}
+			// With -durs, the encounter at those lengths (a swap boss's whole kill is then the
+			// -durs given, and its variation off).
 			tankscore.UseEncounter(setup.request, enc)
+			setup.request.Encounter.DurationVariation = 0
+			setup.request.Encounter.DurationQuantiles = nil
 			if enc.Healing != nil {
 				healing = *enc.Healing
 			}
-			dursSet := false
-			flag.Visit(func(f *flag.Flag) { dursSet = dursSet || f.Name == "durs" })
-			if !dursSet {
-				*durs = strconv.FormatFloat(enc.Encounter.Duration, 'f', -1, 64)
-			}
+			firstEnc = enc
 		}
-		tankscore.MakeTank(setup.request, healing.Model(), &proto.TankScoring{})
+		tankscore.MakeTank(setup.request, firstEnc.HealingModel(healing), &proto.TankScoring{})
 		tankObjective = &tankscore.Objective{Weight: w, ThreatMembers: *tankThreatMembers, DpsSlot: *tankDpsSlot,
 			HealerEach: tankscore.HealerHPS, ThreatNeed: tankscore.ThreatNeed, Death: *tankDeath}
 		fmt.Printf("tank objective: %g x f(SafeDPS's 5th percentile), x up to %g and diminishing past it, - %g x %g x healing needed at %g%% deaths / %g, in raid DPS\n",

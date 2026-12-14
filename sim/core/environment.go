@@ -44,6 +44,8 @@ type Environment struct {
 
 	BaseDuration      time.Duration // base duration
 	DurationVariation time.Duration // variation per duration
+	// The length's 10th, 50th and 90th percentiles (Encounter.duration_quantiles), nil for base ± variation.
+	DurationQuantiles []float64
 
 	// Each target's Judgement of the Crusader, which every paladin shares (debuffs.go).
 	judgementsOfTheCrusader map[*Unit]*judgementOfTheCrusader
@@ -62,6 +64,10 @@ type Environment struct {
 	// The holder's threat on a boss that swaps tanks, for the scored tank's SafeDPS
 	// (tank_swap_threat.go). Nil without a swap or a scored tank.
 	swapThreat *swapThreat
+	// The virtual second tank of a tank score's swap boss (tank_swap_partner.go), nil without one.
+	swapPartner *swapPartner
+	// How the partner takes each raid damage spell the scored tank takes; partnerTape when absent.
+	partnerKinds map[*Spell]partnerKind
 
 	// The bosses melee nobody now: a gap between the logs' stretches (player_death.go).
 	swapGap map[*Unit]bool
@@ -98,6 +104,9 @@ func (env *Environment) construct(raidProto *proto.Raid, encounterProto *proto.E
 	env.Encounter = NewEncounter(encounterProto)
 	env.BaseDuration = env.Encounter.Duration
 	env.DurationVariation = env.Encounter.DurationVariation
+	if q := encounterProto.GetDurationQuantiles(); len(q) == 3 && q[1] > 0 && !env.Encounter.DurationIsEstimate {
+		env.DurationQuantiles = q
+	}
 	env.Raid = NewRaid(raidProto)
 
 	env.Raid.updatePlayersAndPets()
@@ -378,7 +387,25 @@ func (env *Environment) reset(sim *Simulation) {
 
 // The maximum possible duration for any iteration.
 func (env *Environment) GetMaxDuration() time.Duration {
+	if q := env.DurationQuantiles; q != nil {
+		return max(env.BaseDuration, DurationFromSeconds(quantileDraw(q, 2.5)))
+	}
 	return env.BaseDuration + env.DurationVariation
+}
+
+// MinFightDuration is the shortest an iteration's drawn length can be: a wide variation around a short
+// base can't make a fight of no length or a negative one.
+const MinFightDuration = time.Second
+
+// quantileDraw is the length at normal deviate z from its 10th, 50th and 90th percentiles: linear in
+// z on each side of the median, so a skewed spread stays skewed, z kept within ±2.5, at 0 or more.
+func quantileDraw(q []float64, z float64) float64 {
+	z = max(-2.5, min(2.5, z))
+	const z90 = 1.2815515655446004
+	if z < 0 {
+		return max(0, q[1]+z/z90*(q[1]-q[0]))
+	}
+	return q[1] + z/z90*(q[2]-q[1])
 }
 
 func (env *Environment) GetNumTargets() int32 {

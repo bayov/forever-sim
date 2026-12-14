@@ -358,7 +358,11 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
 - **The stand-in healer** is the engine's healing model (below), at `-hps` (default 600) every `-cadence`
   seconds (2 ± `-cadence-variation` 1), or the encounter's healers (`-healers`, `-healer-hps`, `-heal-cast`),
   whose variation is half their cadence. It's the same trick as the raid sim's 700 TPS tank.
-- **A boss that trades tanks** (its `tankSwapSeconds`) trades with a copy of the tank ([Tank swaps](#tank-swaps)).
+- **A boss that trades tanks** (its `tankSwapSeconds`) trades with a virtual partner that mirrors the tank, or with
+  a simmed copy of it under `-simmed-partner` ([Tank swaps](#tank-swaps)).
+- **The healing model** every caller hands the engine (tankbench, rotopt and abtest's `MakeTank`) is
+  `Encounter.HealingModel`: the healer flags' model plus the encounter's `reactiveHealing` rates. Until 2026-12-14
+  rotopt and abtest left the rates out, so their handoffs and badge deaths ran on the flat HPS.
 - **It prints** the objective at the three presets, SafeDPS (its 5th percentile, and its mean), healing needed at
   `-death` (5%) and the death floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance
   of death (at the encounter's `reactiveHealing` when it has it, else at the flat HPS), the sheet,
@@ -624,17 +628,22 @@ diminishing returns (2026-12-14, above): threat past the need counts again, at N
 
 ### Tank swaps
 
-**A boss with `tankSwapSeconds` trades between the scored tank and a copy of it** (`tankscore.SwapTanks`): the
-copy takes the first free raid slot and the second place in `Raid.tanks`. The fight is the whole kill: with the
-encounter file's `tankSwaps` figures, the logs' median kill with half their 10th to 90th percentile spread as its
-variation (`tankscore.SwapFight`); without them, the file's own length (one stint on Gharalis, the main tank's time
-on Kathris).
+**A boss with `tankSwapSeconds` trades between the scored tank and a second tank**: in the tank bench a virtual
+partner ([below](#the-virtual-partner)); with `-simmed-partner`, in the heal bench, or when a swap target has no
+stretches, a simmed copy of the scored tank (`tankscore.SwapTanks`) that takes the first free raid slot and the
+second place in `Raid.tanks`. The fight is the whole kill: with the encounter file's `tankSwaps` figures, each
+fight's length is drawn from the logs' kill times' 10th, 50th and 90th percentiles (`tankscore.SwapFight` sets
+`Encounter.duration_quantiles`; linear in the normal deviate on each side of the median like the stretches, within
+2.5 deviates, so it keeps the logs' long tail: Gharalis 198, 217 and 289 s); without them, the file's own length
+(one stint on Gharalis, the main tank's time on Kathris). Every fight lasts at least a second
+(`core.MinFightDuration`), whatever its variation. rotopt on one encounter file keeps the kill too: until
+2026-12-14 it set its own 210 s ± 45 s over it, so a Gharalis fight ran from −20 to 70 s at the ends.
 
 **The boss trades them the way the logs' raids did** (2026-12-14, `sim/core/tank_swap_stretches.go`,
 `Target.tank_swap_stretch_seconds`): he melees one tank for a stretch, then nobody for a gap, then the next stretch's
 tank. Each stretch and gap is drawn from the logs' `stretchSeconds` and `gapSeconds` (10th, 50th, 90th percentile,
 linear in the normal deviate on each side of the median, so the long tail stays). The first stretch is the scored
-tank's (the main tank), each later one is with the logs' `mainTankShare`, else the copy's, who taunts. In a gap his
+tank's (the main tank), each later one is with the logs' `mainTankShare`, else the second tank's, who taunts. In a gap his
 auto attacks stop and his `BossTarget` and `Tanks` events don't land (their rates are a second of tanking, so they
 come over his melee); a DoT already on a tank keeps ticking. The model draws every length on its own and starts
 with a stretch at the pull, so the logs' waits before a boss's first stretch and after his last (Dusksong's minute
@@ -652,7 +661,9 @@ is what the tank of an add took, not the boss's tank, and the proto has no `who`
 other taunts him at once for a stretch of its own, no gap between. In a healing fight that is real health. The tank
 bench's health is replayed at other HPS after the fight, so its handoffs read the health the logs' healing keeps
 each tank at (`swapHealth`): the damage the enemies deal it, healed without a break at the encounter's
-`reactiveHealing` rate for its state (else the stand-in's HPS), the copy too. So every replay, healing needed's
+`reactiveHealing` rate for its state (else the stand-in's HPS), the second tank too. The state looks back only (a
+swing in the last 2 s, a bleed tick in the last 1 s), while the logs' states and the badge's replay look both ways,
+so a stretch's tanking rate starts at its first swing: at most 2 s of the tanking rate's extra a stretch. So every replay, healing needed's
 too, sees the handoffs the logs' raids would have made. Fit in the tank bench (warrior Balanced, 100 to 150 fights a
 setting) to the logs' `handoffHealth` and `stretchSeconds`: Gharalis 0.1, with stretches of 4.1, 10.4 and 19.2 s,
 8.0 a kill, and handoff health 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3 and 23.6 s, 8, and 0.24, 0.57 and 0.89);
@@ -660,15 +671,55 @@ his gaps' 90th percentile is 76 s to keep his melee at 43% of the kill. The sim'
 whatever the threshold; a higher one ended stretches early and passed him back and forth. On Kathris and Anara no
 threshold moved the fit, so they have none, and Dusksong's tank never handed her over.
 
-The copy has no healer and isn't scored, so it can't die. The scored tank's stand-in healer keeps healing it off
+The second tank has no healer and isn't scored, so it can't die. The scored tank's stand-in healer keeps healing it off
 the boss and in the gaps, as raids keep healing the tank waiting to taunt back. So healing needed and the chance of
 death see the stretches and the rests between them, and DTPS is over the whole fight.
 
 **Threat after a swap follows taunt rules** (`sim/core/tank_swap_threat.go`): the tank taking the boss taunts, which
 raises its threat to the highest on the boss, and adds its own from there; the tank off the boss keeps its own
 threat, which counts again when it taunts back. The scored tank's SafeDPS follows the holder's threat (its own while
-it holds the boss, its copy's while that one does), since a raid member pulls the boss off whoever holds it. The
-taunt costs no GCD here.
+it holds the boss, the second tank's while that one does), since a raid member pulls the boss off whoever holds
+it. The taunt costs no GCD here.
+
+### The virtual partner
+
+**The tank bench fakes the second tank** (2026-12-14, `sim/core/tank_swap_partner.go`; the user: "fake second tank
+to avoid wasting performance on simming it"). It mirrors the scored tank, as the copy did, without simming it:
+
+- **Health, for the handoffs**: a `swapHealth` at the scored tank's max health, healed at the logs' rates for its
+  state. While it holds the boss he swings at it on his own swing timer (kept across a handoff, at once after a
+  gap), each swing the next of a tape of what the scored tank took from his swings while it held him (misses,
+  dodges, parries and blocks included), from a random point. His `BossTarget` events land on it live on their own
+  timers, rolled on the scored tank's mitigation without dealing it, and their DoTs tick on after it hands him back.
+  What lands on every tank (`Tanks`, `Everyone`) it takes when the scored tank does.
+- **Stacks**: its own count for a stacking event (Kathris's bolts), so the bolt in a gap goes to the tank with
+  fewer.
+- **Threat**: its own, accruing at the scored tank's own threat a second so far in the same state (holding him or
+  not, in a gap or not). The taunt rules above apply to it as to the copy, and its threat moves SafeDPS while it
+  holds him.
+
+**Checked against the copy** (2026-12-14, the 12 shipped presets on the four Hyjal bosses at 1,000 fights, copy
+against partner, the same seed): the bench runs a swap boss in about half the time (12 presets: Gharalis 17.1 s to
+9.3 s, Kathris 18.1 to 9.5, Anara 13.4 to 8.1; Dusksong, which doesn't trade, 10.0 either way). Gharalis's handoffs
+(warrior Max threat, 250 fights each): 14.2 ± 1.2 a kill with the copy, 16.9 ± 1.5 with the partner; the second
+tank's damage a held second 1,265 against 1,342. By class, over the three swap bosses:
+
+| Class | Score | SafeDPS p5 | Healing needed | Badge deaths |
+|---|---|---|---|---|
+| Druid | −55 (z −1.6 to −0.2) | −2.0% (z −2.9 to +0.5) | +0.6% (z −1.4 to +1.0) | z −2.0 to +3.0 |
+| Paladin | +26 (z −0.7 to +2.3) | +0.7% (z −1.6 to +3.3) | −1.6% (z −2.9 to +0.7) | z −3.6 to 0 |
+| Shaman | +4 (z −1.1 to +1.1) | +0.4% (z −0.8 to +3.3) | +0.1% (z −1.5 to +1.0) | z −0.5 to +1.4 |
+| Warrior | −69 (z −2.9 to −1.0) | −3.7% (z −4.7 to −0.9) | −1.5% (z −1.9 to +0.3) | z −1.5 to +1.7 |
+
+Healing needed and deaths hold within noise. SafeDPS moves by class, and that is **what the partner loses: it
+doesn't act on the boss**. The copy kept its own debuffs on him from the pull (a warrior copy had Sunder Armor at 5
+stacks by 6 s, the scored warrior alone at 15 s), so the scored warrior and bear did more damage and threat early,
+where SafeDPS's 5th percentile sits. The paladin's and shaman's small gain isn't traced (perhaps a copy's
+Judgement or Earth Shock taking the place of the scored tank's own). With the partner the scored tank keeps its
+debuffs up alone, as a tank with no help would. The Balanced four-boss means keep their order: paladin 2,444 to 2,482, druid 2,342 to 2,304, warrior 2,134 to 2,074, shaman 1,381 to 1,398. The
+other approximations: its threat rate is the scored tank's so far in the fight, so its early stretches lean on the
+scored tank's opening; its health takes the scored tank's holding mitigation, where the copy took about 5% less a
+swing on Gharalis.
 
 ### Noise
 

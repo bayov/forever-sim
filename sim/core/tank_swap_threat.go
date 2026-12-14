@@ -15,6 +15,10 @@ type swapThreat struct {
 	ts *tankScore
 	// Each raid tank's own threat on the boss this iteration, the taunt's raises included.
 	threat map[*Unit]float64
+	// The tank holding the boss since the last taunt, nil for his current target.
+	holder *Unit
+	// The virtual partner (tank_swap_partner.go), nil with two real tanks.
+	partner *swapPartner
 }
 
 // newSwapThreat follows the first boss's holder when a raid tank is scored (Player.tank_scoring);
@@ -59,12 +63,20 @@ func (st *swapThreat) reset() {
 	for tank := range st.threat {
 		st.threat[tank] = 0
 	}
+	st.holder = nil
 }
 
 // booked is a tank's threat on the boss: the holder's moves SafeDPS, the other's waits for its taunt.
 func (st *swapThreat) booked(sim *Simulation, unit *Unit, threat float64) {
 	st.threat[unit] += threat
-	if st.boss.CurrentTarget == unit {
+	if st.partner != nil {
+		st.partner.produced(threat)
+	}
+	holder := st.holder
+	if holder == nil {
+		holder = st.boss.CurrentTarget
+	}
+	if holder == unit {
 		st.ts.threatBooked(sim, threat)
 	}
 }
@@ -78,11 +90,18 @@ func (st *swapThreat) taunt(sim *Simulation, from, to *Unit) {
 	if _, ok := st.threat[to]; !ok {
 		return
 	}
+	if st.partner != nil {
+		st.partner.accrue(sim, st)
+	}
 	top := st.threat[to]
 	for _, t := range st.threat {
 		top = max(top, t)
 	}
 	st.threat[to] = top
+	st.holder = to
 	// The holder's threat so far is the scored tank's tankScore.threat; the taunt adds the rest.
 	st.ts.threatBooked(sim, max(0, top-st.ts.threat))
+	if st.partner != nil {
+		st.partner.holderChanged(sim, st, to != st.partner.key)
+	}
 }
