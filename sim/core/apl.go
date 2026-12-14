@@ -312,6 +312,9 @@ func (apl *APLRotation) DoNextAction(sim *Simulation) {
 		if sim.Encounter.leveling != nil {
 			sim.Encounter.leveling.onRotationIdle(sim, apl.unit)
 		}
+		if sim.Encounter.replay != nil {
+			sim.Encounter.replay.onRotationIdle(sim, apl.unit)
+		}
 		if apl.unit.GCD.IsReady(sim) {
 			apl.unit.WaitUntil(sim, sim.CurrentTime+time.Millisecond*50)
 		}
@@ -336,6 +339,9 @@ func (apl *APLRotation) DoNextAction(sim *Simulation) {
 	}
 	if i == 0 && sim.Encounter.leveling != nil {
 		sim.Encounter.leveling.onRotationIdle(sim, apl.unit)
+	}
+	if i == 0 && sim.Encounter.replay != nil {
+		sim.Encounter.replay.onRotationIdle(sim, apl.unit)
 	}
 	if i == 0 {
 		apl.noteIdle(sim)

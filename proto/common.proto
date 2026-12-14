@@ -1179,6 +1179,69 @@ message Encounter {
 	// Under Forever the world buffs work only outside a raid instance (Environment.ForeverRaidInstance),
 	// and a fight is in one unless this, leveling, pvp or outdoor_terrain says otherwise.
 	bool outside_raid = 17;
+
+	// A dungeon replay (docs/dungeon_healing_design.md, sim/core/dungeon_replay.go): logged pulls
+	// played onto the party in order, each hit at its logged time on its party member. Needs
+	// track_health. The fight ends when the last pull does.
+	DungeonReplay dungeon_replay = 18;
+}
+
+// A dungeon run replayed from the combat logs (docs/dungeon_healing_design.md). The party is the
+// healer we sim and target dummies (Raid.target_dummies) standing in for the others, each with a
+// fixed max health. The hits land as they are, with no armor, resistance or damage taken modifier
+// of the member's, but through its shields (Power Word: Shield). Between pulls the healer drinks
+// (restSeat), and the group waits for its mana before the next one.
+message DungeonReplay {
+	// The party members the hits land on, by slot (ReplayHit.slot).
+	repeated ReplaySlot slots = 1;
+	repeated ReplayPull pulls = 2;
+	// The healer the group waits on, by raid index.
+	int32 healer_index = 3;
+	// The longest gap between two pulls, in seconds: the logged gap or this, whichever is shorter
+	// (chain pulling). 0 takes 10, and under 0 keeps the logged gaps.
+	double max_gap_seconds = 4;
+	// The group starts a pull only once the healer has this share of its mana, and waits while
+	// it drinks. 0 takes 0.8.
+	double start_mana = 5;
+	// In a gap the healer sits down to drink, once its rotation has nothing to do, below this
+	// share of its mana. 0 takes 0.95, and over 1 never drinks before the group waits on it.
+	double drink_below = 6;
+	// What a death costs the group, in seconds: one of the party other than the tank (0 takes
+	// 60: the rez, buffs and the mana for it), and a wipe (0 takes 180, and the pull again).
+	double death_seconds = 7;
+	double wipe_seconds = 8;
+	// How many times a wiped pull is played again before we go on to the next one. 0 takes 1,
+	// under 0 never.
+	int32 wipe_retries = 9;
+}
+
+message ReplaySlot {
+	// The party member, by raid index. A target dummy gets max_health. A player keeps its own.
+	int32 raid_index = 1;
+	double max_health = 2;
+	// The tank: its death is a wipe.
+	bool tank = 3;
+}
+
+message ReplayPull {
+	// The logged gap before it (from the last pull's end), and its length (from its first hit to
+	// its end), in seconds.
+	double gap_before_seconds = 1;
+	double duration_seconds = 2;
+	// In time order.
+	repeated ReplayHit hits = 3;
+}
+
+message ReplayHit {
+	// Seconds from the pull's start.
+	double at_seconds = 1;
+	int32 slot = 2;
+	// What lands on a member with no shield: the logged amount and what shields took of it.
+	double amount = 3;
+	// The amount before the logged member's mitigation (armor, block), for talents that change it.
+	double pre_mitigation = 4;
+	SpellSchool school = 5;
+	bool melee = 6;
 }
 
 // How a tank is scored (Player.tank_scoring, docs/tank_sim.md). SafeDPS is the steady DPS a

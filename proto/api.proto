@@ -579,6 +579,39 @@ message EncounterMetrics {
 
 	// Set in leveling mode (Encounter.leveling): averages over the iterations.
 	LevelingMetrics leveling = 2;
+
+	// Set in a dungeon replay (Encounter.dungeon_replay): averages over the iterations.
+	DungeonReplayMetrics dungeon_replay = 3;
+}
+
+// What a dungeon replay (docs/dungeon_healing_design.md) came to, averaged over the iterations.
+message DungeonReplayMetrics {
+	// The score: seconds the group lost because of the healer. The waits for its mana, plus each
+	// death's and wipe's cost (DungeonReplay.death_seconds, wipe_seconds) and a wiped pull's length.
+	double seconds_lost = 1;
+	// The same per hour of the run (its time in the sim plus the death and wipe costs).
+	double seconds_lost_per_hour = 2;
+	// Seconds of the run: all of it, in pulls, waiting on the healer's mana after a gap, and the
+	// healer drinking.
+	double seconds = 3;
+	double seconds_in_pulls = 4;
+	double seconds_waited = 5;
+	double seconds_drinking = 6;
+	// Pulls played (a wiped one again counts again), drinks started, deaths other than the
+	// tank's (the healer's too), wipes, and pulls the healer ended under 10% mana.
+	double pulls = 7;
+	double drinks = 8;
+	double deaths = 9;
+	double wipes = 10;
+	double low_mana_pulls = 11;
+	// The healer's mana spent, and its mana as a share of max at the end of each pull, on average.
+	double mana_spent = 12;
+	double mana_at_pull_end = 13;
+	// Damage the party took (health lost, after shields), and each slot's.
+	double damage_taken = 14;
+	repeated double slot_damage_taken = 15;
+	// Seconds into the run of each slot's first death, -1 for none, from the first iteration.
+	repeated double slot_first_death = 16;
 }
 
 // What a grinding session (docs/leveling_sim.md) came to, averaged over the iterations.

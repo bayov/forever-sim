@@ -53,7 +53,7 @@ type levelingSession struct {
 	opts levelingOptions
 
 	// The player who grinds, the lead of a duo: its character, unit and rest (leveling_rest.go).
-	levelingSeat
+	restSeat
 	level int32
 	// The one who follows the lead and heals it in a duo (leveling_duo.go), nil alone.
 	follower *levelingFollower

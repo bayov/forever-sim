@@ -31,6 +31,8 @@ type Encounter struct {
 
 	// The grinding session in leveling mode (leveling.go), nil otherwise.
 	leveling *levelingSession
+	// A dungeon replay (dungeon_replay.go), or nil.
+	replay *dungeonReplay
 
 	// PvP mode, and the share of the fight out of melee range (in PvP or not), see pvp.go.
 	PvP              bool
@@ -126,6 +128,9 @@ func (encounter *Encounter) doneIteration(sim *Simulation) {
 	if encounter.leveling != nil {
 		encounter.leveling.doneIteration(sim)
 	}
+	if encounter.replay != nil {
+		encounter.replay.doneIteration(sim)
+	}
 	for i := range encounter.Targets {
 		target := encounter.Targets[i]
 		target.doneIteration(sim)
@@ -144,6 +149,9 @@ func (encounter *Encounter) GetMetricsProto() *proto.EncounterMetrics {
 	}
 	if encounter.leveling != nil {
 		metrics.Leveling = encounter.leveling.metrics()
+	}
+	if encounter.replay != nil {
+		metrics.DungeonReplay = encounter.replay.metrics()
 	}
 
 	return metrics

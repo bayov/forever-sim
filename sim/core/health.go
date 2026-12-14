@@ -296,6 +296,8 @@ func (character *Character) died(sim *Simulation) {
 	}
 	if session := character.Env.Encounter.leveling; session != nil {
 		session.onPlayerDeath(sim)
+	} else if replay := character.Env.Encounter.replay; replay != nil {
+		replay.onDeath(sim, &character.Unit)
 	} else if character.Env.Encounter.TrackHealth {
 		character.Env.killPlayer(sim, &character.Unit)
 	}

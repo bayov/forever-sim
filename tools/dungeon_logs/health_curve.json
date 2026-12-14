@@ -1,0 +1,475 @@
+{
+ "note": "Party max health by level (tools/dungeon_logs/extract.py --curve). health(L) = a*L^2 + b*L + c.",
+ "fit": {
+  "tank": {
+   "a": 0.9327,
+   "b": 44.249,
+   "c": 120.8,
+   "points": 92,
+   "levels": [
+    3,
+    62
+   ]
+  },
+  "other": {
+   "a": 0.9266,
+   "b": 13.445,
+   "c": 405.1,
+   "points": 376,
+   "levels": [
+    3,
+    62
+   ]
+  }
+ },
+ "by_level": {
+  "3": {
+   "tank": {
+    "median": 391,
+    "n": 1
+   },
+   "other": {
+    "median": 318,
+    "n": 1
+   }
+  },
+  "5": {
+   "tank": {
+    "median": 314,
+    "n": 1
+   },
+   "other": {
+    "median": 352,
+    "n": 2
+   }
+  },
+  "8": {
+   "tank": {
+    "median": 620,
+    "n": 3
+   },
+   "other": {
+    "median": 763,
+    "n": 2
+   }
+  },
+  "13": {
+   "tank": {
+    "median": 1126,
+    "n": 1
+   },
+   "other": {
+    "median": 905,
+    "n": 2
+   }
+  },
+  "17": {
+   "tank": {
+    "median": 1036,
+    "n": 2
+   },
+   "other": {
+    "median": 822,
+    "n": 2
+   }
+  },
+  "21": {
+   "tank": {
+    "median": 1713,
+    "n": 1
+   },
+   "other": {
+    "median": 1235,
+    "n": 2
+   }
+  },
+  "24": {
+   "tank": {
+    "median": 1282,
+    "n": 3
+   },
+   "other": {
+    "median": 1282,
+    "n": 5
+   }
+  },
+  "27": {
+   "tank": {
+    "median": 1241,
+    "n": 1
+   },
+   "other": {
+    "median": 1700,
+    "n": 1
+   }
+  },
+  "29": {
+   "tank": {
+    "median": 1765,
+    "n": 2
+   },
+   "other": {
+    "median": 1608,
+    "n": 2
+   }
+  },
+  "32": {
+   "tank": {
+    "median": 2232,
+    "n": 1
+   }
+  },
+  "33": {
+   "tank": {
+    "median": 2720,
+    "n": 2
+   },
+   "other": {
+    "median": 1818,
+    "n": 3
+   }
+  },
+  "37": {
+   "tank": {
+    "median": 2478,
+    "n": 1
+   },
+   "other": {
+    "median": 2694,
+    "n": 5
+   }
+  },
+  "38": {
+   "tank": {
+    "median": 3792,
+    "n": 3
+   }
+  },
+  "41": {
+   "tank": {
+    "median": 3708,
+    "n": 1
+   },
+   "other": {
+    "median": 2715,
+    "n": 5
+   }
+  },
+  "44": {
+   "tank": {
+    "median": 3508,
+    "n": 2
+   },
+   "other": {
+    "median": 2018,
+    "n": 1
+   }
+  },
+  "48": {
+   "tank": {
+    "median": 3678,
+    "n": 2
+   },
+   "other": {
+    "median": 3394,
+    "n": 8
+   }
+  },
+  "49": {
+   "tank": {
+    "median": 3845,
+    "n": 4
+   },
+   "other": {
+    "median": 2980,
+    "n": 6
+   }
+  },
+  "50": {
+   "tank": {
+    "median": 6690,
+    "n": 1
+   },
+   "other": {
+    "median": 3711,
+    "n": 6
+   }
+  },
+  "51": {
+   "tank": {
+    "median": 5595,
+    "n": 4
+   },
+   "other": {
+    "median": 3362,
+    "n": 16
+   }
+  },
+  "52": {
+   "tank": {
+    "median": 4655,
+    "n": 2
+   },
+   "other": {
+    "median": 3390,
+    "n": 15
+   }
+  },
+  "53": {
+   "tank": {
+    "median": 4824,
+    "n": 4
+   },
+   "other": {
+    "median": 3552,
+    "n": 26
+   }
+  },
+  "54": {
+   "tank": {
+    "median": 6231,
+    "n": 3
+   },
+   "other": {
+    "median": 4215,
+    "n": 12
+   }
+  },
+  "55": {
+   "tank": {
+    "median": 6273,
+    "n": 3
+   },
+   "other": {
+    "median": 3657,
+    "n": 15
+   }
+  },
+  "56": {
+   "tank": {
+    "median": 4909,
+    "n": 4
+   },
+   "other": {
+    "median": 3416,
+    "n": 11
+   }
+  },
+  "57": {
+   "tank": {
+    "median": 5056,
+    "n": 6
+   },
+   "other": {
+    "median": 3563,
+    "n": 17
+   }
+  },
+  "58": {
+   "tank": {
+    "median": 6540,
+    "n": 2
+   },
+   "other": {
+    "median": 4046,
+    "n": 20
+   }
+  },
+  "59": {
+   "tank": {
+    "median": 6372,
+    "n": 7
+   },
+   "other": {
+    "median": 4060,
+    "n": 19
+   }
+  },
+  "60": {
+   "tank": {
+    "median": 7011,
+    "n": 9
+   },
+   "other": {
+    "median": 4436,
+    "n": 32
+   }
+  },
+  "61": {
+   "tank": {
+    "median": 5231,
+    "n": 15
+   },
+   "other": {
+    "median": 4304,
+    "n": 48
+   }
+  },
+  "62": {
+   "tank": {
+    "median": 5231,
+    "n": 1
+   },
+   "other": {
+    "median": 5005,
+    "n": 20
+   }
+  },
+  "4": {
+   "other": {
+    "median": 362,
+    "n": 2
+   }
+  },
+  "6": {
+   "other": {
+    "median": 454,
+    "n": 8
+   }
+  },
+  "7": {
+   "other": {
+    "median": 468,
+    "n": 3
+   }
+  },
+  "9": {
+   "other": {
+    "median": 1133,
+    "n": 1
+   }
+  },
+  "11": {
+   "other": {
+    "median": 1042,
+    "n": 1
+   }
+  },
+  "12": {
+   "other": {
+    "median": 700,
+    "n": 2
+   }
+  },
+  "14": {
+   "other": {
+    "median": 927,
+    "n": 1
+   }
+  },
+  "15": {
+   "other": {
+    "median": 824,
+    "n": 2
+   }
+  },
+  "16": {
+   "other": {
+    "median": 762,
+    "n": 1
+   }
+  },
+  "18": {
+   "other": {
+    "median": 942,
+    "n": 4
+   }
+  },
+  "20": {
+   "other": {
+    "median": 994,
+    "n": 6
+   }
+  },
+  "22": {
+   "other": {
+    "median": 1415,
+    "n": 4
+   }
+  },
+  "23": {
+   "other": {
+    "median": 1240,
+    "n": 2
+   }
+  },
+  "25": {
+   "other": {
+    "median": 1085,
+    "n": 1
+   }
+  },
+  "26": {
+   "other": {
+    "median": 975,
+    "n": 1
+   }
+  },
+  "28": {
+   "other": {
+    "median": 1155,
+    "n": 3
+   }
+  },
+  "31": {
+   "other": {
+    "median": 1687,
+    "n": 2
+   }
+  },
+  "34": {
+   "other": {
+    "median": 1834,
+    "n": 2
+   }
+  },
+  "35": {
+   "other": {
+    "median": 2156,
+    "n": 12
+   }
+  },
+  "36": {
+   "other": {
+    "median": 1727,
+    "n": 1
+   }
+  },
+  "39": {
+   "other": {
+    "median": 2572,
+    "n": 1
+   }
+  },
+  "40": {
+   "other": {
+    "median": 2981,
+    "n": 3
+   }
+  },
+  "42": {
+   "other": {
+    "median": 2310,
+    "n": 2
+   }
+  },
+  "45": {
+   "other": {
+    "median": 2870,
+    "n": 2
+   }
+  },
+  "46": {
+   "other": {
+    "median": 2823,
+    "n": 2
+   }
+  },
+  "47": {
+   "other": {
+    "median": 3167,
+    "n": 3
+   }
+  }
+ }
+}

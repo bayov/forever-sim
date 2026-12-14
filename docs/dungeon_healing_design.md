@@ -1,7 +1,8 @@
 # Dungeon healing sim (design, 2026-12-14)
 
 A plan for a 5-player dungeon healing sim for the user's Priest, to be built in phases by later
-sessions. Nothing here is built yet.
+sessions. Phases 0 and 1 are built (2026-12-14, their sections below the phase table). The rest
+isn't.
 
 The user levels a Holy Priest that heals dungeons, mostly next to their own Warrior (Rageless) as
 tank, and stays a healer at 60. Today forever-sim can't say anything about dungeon healing
@@ -265,6 +266,157 @@ Each phase lands on its own and ends with a doc section and the numbers. Smalles
 
 After phase 2 the user can pick a route. After phase 3 BayovCore gets real healer weights.
 
+## Phase 0: the pull extractor (built 2026-12-14)
+
+`uv run tools/dungeon_logs/extract.py --curve` reads every `~/wow-combat-logs/forever/*.txt.xz`
+(16 at once, about 5 seconds) and writes:
+
+- `~/.cache/forever-sim/dungeon_pulls/visits/<id>.json`, one a visit (11 MB in all, so not in the
+  repo: run it again to make them). The party (name, guessed class, level, median max health,
+  slot, role tank, healer or other, first and last time seen), and the pulls: start, length, the gap
+  after, the pull's tank, its mobs (name, level, max health), every hit (`hit_fields`: time, member,
+  amount, before mitigation, school, absorbed, blocked, resisted, overkill, crit, mob, kind), the
+  logged healer's heals (`heal_fields`), the other members' effective healing by target, and the
+  healer's mana just before and after. At the visit level, the deaths and every mana reading of the
+  healer.
+- `~/.cache/forever-sim/dungeon_pulls/index.json`, a line a visit.
+- `tools/dungeon_logs/health_curve.json` (in the repo): max health by level, a least-squares
+  quadratic for tanks and for the others, with the medians by level beside it.
+
+What a visit is: the time the zone (ZONE_CHANGE) is a dungeon, by name or instance id, the
+Forever-new 5-player ones included (Ruins of Lordaeron, Excavation Site: Wetlands, City of Dalaran).
+Stays in one dungeon less than 10 minutes apart merge (corpse runs, the entrance flickering). A
+visit splits after 15 minutes without a hit on the party, or where two of the party change at once.
+A visit needs 3 pulls and 4 members. Slots: 0 is the tank (most melee taken over the visit), then
+the healer (most effective healing on others), then the others by damage taken. Someone who joins
+after a member left takes that member's slot.
+
+What the logs taught (fixes to the "What the probe found" list above):
+
+- **`SWING_DAMAGE_LANDED`'s advanced block is the target's**, so it carries the member's health.
+  So do `SPELL_PERIODIC_DAMAGE` and the heals. Max health comes from all of them.
+- **Every party member's level is in the advanced block**, not only ours. A visit's level is the
+  median of its members'.
+- **Entering a dungeon often logs no ZONE_CHANGE with the instance id.** It logs the zone's name
+  with instance id 0 (`0,"Scholomance",0` near the entrance), so the extractor goes by name.
+- **No drink auras are logged** (not on anyone, in any log). Validation 3's drink time has to come
+  from the healer's mana readings: mana rising fast between pulls.
+- **A hit a shield took whole** is a `*_MISSED` with `ABSORB` and the amount. The extractor keeps
+  it, and a hit's damage for the replay is what landed plus what shields took.
+- **Lava, falls and drowning** (`ENVIRONMENTAL_DAMAGE`) are hits too, kind 4.
+- **Feign Death logs `UNIT_DIED`.** A death counts only when nothing happens to or from the member
+  for 8 seconds after.
+
+| Dungeon (pulls) | 1-19 | 20-29 | 30-39 | 40-49 | 50-62 |
+|---|---|---|---|---|---|
+| Ragefire Chasm | 74 | | | | |
+| Ruins of Lordaeron (Forever) | 39 | | | | |
+| Shadowfang Keep | 23 | | | | |
+| Wailing Caverns | 112 | | | | |
+| Blackfathom Deeps | | 46 | | | |
+| City of Dalaran (Forever) | | 40 | | | |
+| Excavation Site: Wetlands (Forever) | | 25 | | | |
+| Gnomeregan | | 59 | | | |
+| Razorfen Kraul | | 40 | | | |
+| Scarlet Monastery | | 30 | 24 | | |
+| Razorfen Downs | | | 21 | | |
+| The Drowned City (Forever) | | | 62 | | |
+| Uldaman | | | 26 | | |
+| Alcaz Prison (Forever) | | | | 52 | |
+| Blackrock Depths | | | | 119 | 141 |
+| Maraudon | | | | 114 | |
+| Temple of Atal'Hakkar | | | | 69 | 34 |
+| Zul'Farrak | | | | 54 | |
+| Blackmaw Hold (Forever) | | | | | 54 |
+| Blackrock Spire | | | | | 873 |
+| Dire Maul | | | | | 261 |
+| Scholomance | | | | | 626 |
+| Shaper's Terrace (Forever) | | | | | 104 |
+| Stratholme | | | | | 317 |
+| **Pulls** | **248** | **240** | **133** | **408** | **2410** |
+| Visits | 8 | 7 | 7 | 6 | 64 |
+| Minutes of visits | 291 | 280 | 166 | 534 | 2933 |
+| Healed by a Priest (visits, pulls) | 7, 223 | 2, 105 | 5, 101 | 3, 257 | 27, 982 |
+| Tanked by a Warrior (visits, pulls) | 1, 15 | 3, 110 | 1, 21 | 2, 119 | 22, 857 |
+
+3439 pulls in 92 visits. The design's count of 133 visits cut them differently (it split more), so
+go by pulls. The extractor's own visits are longer, since a run's stays merge.
+
+The health curve (`health(L) = a·L² + b·L + c`, 92 tank and 376 other points):
+
+| Level | 15 | 20 | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|---|---|
+| Tank | 994 | 1379 | 2288 | 3383 | 4665 | 6133 |
+| Others | 815 | 1045 | 1642 | 2425 | 3394 | 4548 |
+
+## Phase 1: the replay engine (built 2026-12-14)
+
+- **`Encounter.dungeon_replay`** (`proto/common.proto` `DungeonReplay`, `ReplaySlot`, `ReplayPull`,
+  `ReplayHit`) and `sim/core/dungeon_replay.go`. The party is the healer and target dummies
+  (`Raid.target_dummies`) that get the slot's max health, a health bar and death tracking. Each hit
+  lands at its time from the pull's start as a spell of the encounter's first target that ignores
+  the member's armor, resistances and damage taken modifiers but not its shields. A dead member
+  takes no more hits. The tank's death is a wipe and ends the pull at once.
+- **Between pulls**: the logged gap, at most `max_gap_seconds` (10 by default, under 0 the logged
+  gaps). The healer's rotation tops the party up, and when it has nothing to do it sits down to
+  drink below `drink_below` (95%). At the gap's end the next pull starts if the healer has
+  `start_mana` (80%). Otherwise the group waits, the healer stops casting and drinks, and the wait
+  counts. The healer stands up when the pull starts.
+- **Deaths and wipes**: the dead come back at full health when the pull ends, 60 seconds each in
+  the score. A wipe brings everyone back at full health and the healer at full mana, costs 180
+  seconds and the time the pull took, and plays the pull again once (`wipe_retries`). Health and
+  mana don't come back in the sim during those costs: they're only in the score.
+- **Metrics** (`EncounterMetrics.dungeon_replay`, `DungeonReplayMetrics`): seconds lost and lost
+  an hour, the run's seconds (in pulls, waited, drinking), pulls, drinks, deaths, wipes, pulls
+  ended under 10% mana, mana spent, mana at pulls' end, damage taken by slot, and each slot's first
+  death.
+- **Drinking lifted out of leveling**: `levelingSeat` is now `restSeat` in `sim/core/rest_seat.go`
+  (and `levelingRest` is `restGoal`), used by the leveling session, the duo follower and the replay.
+  A solo and a duo levelingplan run at 20-21 came out byte for byte the same before and after.
+- **`tools/dungeonreplay`**: loads the pull files and the curve, lays out the slots (the healer at
+  raid index 0, the tank first after it), scales each hit by the slot's max health over the logged
+  member's (the healer's slot by our Priest's health), and builds the request.
+  `tools/dungeonreplay/smoke` plays one visit with a Priest from a levelingplan level request
+  (`levelingplan -in configs/undead_priest_leveling_holy.json -level-requests DIR`) and a stand-in
+  party healing rotation (`PartyHealAPL`), or validates (`-validate`).
+- **Tests**: `sim/dungeon_replay_test.go` (hits land whole, deaths, wipes and their cost, drinking
+  and waiting).
+
+**Validation 1** (`smoke -validate`, gaps as logged, nobody healing): all 459 slots of the 92 visits
+take exactly the logged damage. Of 182 slots that died in the log, 175 die in the sim no later
+(with no wipes, so every logged hit lands while its target lives). The other 7 (3 of them in one
+Blackfathom Deeps visit, 2 Hunters, a Warlock) weren't looked into. Likely causes: damage that isn't a hostile hit
+(Life Tap), a Feign Death the 8-second rule took for a death, or a max health the visit's median
+overstates.
+
+**Smoke test** (the levelingplan Holy Priest with `PartyHealAPL`, chain pulling, 50 iterations):
+
+| Visit | Our Priest | Run | Lost an hour | Waited | Drank (drinks) | Deaths | Wipes | Mana at pull end |
+|---|---|---|---|---|---|---|---|---|
+| Scholomance 52 (logged Priest, Druid tank) | 52: 3469 mana, 234 healing | 82 min, 98 pulls | 2777 s | 873 s | 954 s (77) | 6.3 | 37.1 | 19% |
+| Same, logged gaps | | 111 min | 2378 s | 851 s | 1004 s (77) | 6.0 | 35.3 | 20% |
+| Blackrock Depths 58 (Priest, Warrior) | 58: 3988 mana, 318 healing | 27 min, 27 pulls | 965 s | 417 s | 422 s (25) | 0.3 | 0 | 22% |
+| Scarlet Monastery 32 (Priest, Paladin) | 32: 1774 mana, 137 healing | 18 min, 20 pulls | 3198 s | 56 s | 122 s (14) | 0 | 13.2 | 4% |
+| Gnomeregan 24 (Priest, Paladin) | 24: 1340 mana, 68 healing | 61 min, 71 pulls | 2660 s | 449 s | 778 s (64) | 3.1 | 22.0 | 22% |
+
+The engine works, and the numbers say the leveling Priest with this rotation can't heal these runs.
+Phase 2 must know why before it trusts a score:
+
+1. **The healing need is too high.** In the 44 Priest-healed visits the logged healer's effective
+   healing covers 68% of the damage taken, the others' heals 10%. The other 22% came back without a
+   heal we see: health regen and food between pulls, shields the healer cast, and overkill on
+   deaths. The dummies never regen, so our Priest heals all of it. Validation 2 (our effective
+   healing within 15% of the logged healer's) will fail until the dummies regen between pulls (or
+   eat) or the damage is scaled to the logged healing.
+2. **The leveling Priest is weaker than the logged ones.** The Scholomance Priest at 53 had 5101
+   mana and healed 297 a second in pulls. Ours at 52 has 3469 and heals 187 a second in pulls. That's
+   gear (levelingplan's leveling gear, not dungeon gear) and the rotation.
+3. **`PartyHealAPL` is a stand-in.** Flash Heal on anyone under 40% burns the mana. It has no
+   Prayer of Healing and casts Prayer of Mending only on the tank. `holy_dungeon` replaces it.
+4. **A wipe repeats the pull**, so a healer who can't hold a pull pays twice. 37 wipes in 73 pulls
+   is a healer that never could. Phase 2 may want the retry off while the APL is tuned.
+5. **Inspiration** isn't in yet: hits carry `pre_mitigation`, which the engine doesn't use.
+
 ## Open questions for the user
 
 1. **Who tanks for you?** If it's your Warrior most of the time, should the sim use only pulls a
@@ -280,3 +432,8 @@ After phase 2 the user can pick a route. After phase 3 BayovCore gets real heale
    stats.
 5. **Which dungeons count?** All the ones we have logs of, weighted by how often we ran them, or
    the ones you plan to run (for example the Forever-new ones)? My pick: all, as logged.
+
+**Defaults until the user answers** (set 2026-12-14): any tank, with a Warrior-only check at 50+
+later. Chain pulling (gaps at most 10 seconds). The Priest heals only, no wand or Smite. A DPS
+death costs 60 seconds, a wipe 3 minutes plus the pull again. All logged dungeons count. These are
+the replay's defaults (`DungeonReplay`).

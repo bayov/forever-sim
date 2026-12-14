@@ -355,6 +355,9 @@ func (rsrc *raidSimResultCombiner) AddResult(result *proto.RaidSimResult, isLast
 	if add := result.EncounterMetrics.Leveling; add != nil {
 		combineLevelingMetrics(rsrc.Combined.EncounterMetrics.Leveling, add, isLast, weight)
 	}
+	if add := result.EncounterMetrics.DungeonReplay; add != nil {
+		combineDungeonReplayMetrics(rsrc.Combined.EncounterMetrics.DungeonReplay, add, weight)
+	}
 
 	rsrc.Combined.AvgIterationDuration += result.AvgIterationDuration * weight
 	rsrc.Combined.IterationsDone += result.IterationsDone
@@ -390,6 +393,11 @@ func (rsrc *raidSimResultCombiner) SetBaseResult(baseRsr *proto.RaidSimResult) {
 	}
 	if baseRsr.EncounterMetrics.Leveling != nil {
 		newRsr.EncounterMetrics.Leveling = &proto.LevelingMetrics{}
+	}
+	if baseRsr.EncounterMetrics.DungeonReplay != nil {
+		newRsr.EncounterMetrics.DungeonReplay = &proto.DungeonReplayMetrics{
+			SlotFirstDeath: baseRsr.EncounterMetrics.DungeonReplay.SlotFirstDeath,
+		}
 	}
 
 	rsrc.Combined = newRsr
@@ -725,5 +733,30 @@ func combineLevelingMetrics(base, add *proto.LevelingMetrics, isLast bool, weigh
 	base.AllKills = append(base.AllKills, add.AllKills...)
 	if isLast {
 		base.MobsKilledStdev = math.Sqrt(max(base.MobsKilledStdev-base.MobsKilled*base.MobsKilled, 0))
+	}
+}
+
+// combineDungeonReplayMetrics adds one thread's dungeon replay averages, weighted by its share of
+// the iterations. The first deaths are the first thread's (SetBaseResult).
+func combineDungeonReplayMetrics(base, add *proto.DungeonReplayMetrics, weight float64) {
+	base.SecondsLost += add.SecondsLost * weight
+	base.SecondsLostPerHour += add.SecondsLostPerHour * weight
+	base.Seconds += add.Seconds * weight
+	base.SecondsInPulls += add.SecondsInPulls * weight
+	base.SecondsWaited += add.SecondsWaited * weight
+	base.SecondsDrinking += add.SecondsDrinking * weight
+	base.Pulls += add.Pulls * weight
+	base.Drinks += add.Drinks * weight
+	base.Deaths += add.Deaths * weight
+	base.Wipes += add.Wipes * weight
+	base.LowManaPulls += add.LowManaPulls * weight
+	base.ManaSpent += add.ManaSpent * weight
+	base.ManaAtPullEnd += add.ManaAtPullEnd * weight
+	base.DamageTaken += add.DamageTaken * weight
+	if len(base.SlotDamageTaken) < len(add.SlotDamageTaken) {
+		base.SlotDamageTaken = append(base.SlotDamageTaken, make([]float64, len(add.SlotDamageTaken)-len(base.SlotDamageTaken))...)
+	}
+	for i, d := range add.SlotDamageTaken {
+		base.SlotDamageTaken[i] += d * weight
 	}
 }

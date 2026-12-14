@@ -13,7 +13,7 @@ import (
 // reaches, and no mob ever turns to it, so it never takes damage. Its rotation runs as usual: its
 // heals land on the lead, and its attacks go at the lead's target.
 //
-// Each of us rests on our own (levelingSeat), and the rest_sync option says how the two line up:
+// Each of us rests on our own (restSeat), and the rest_sync option says how the two line up:
 // whether the lead waits while the follower drinks, pulls anyway, or eats meanwhile. The follower
 // can only sit down out of combat, and it's in combat once it heals or attacks in the lead's fight,
 // until the lead leaves combat. While the follower sits it does nothing else, like the lead.
@@ -28,7 +28,7 @@ import (
 
 // levelingFollower is the follower's side of a duo.
 type levelingFollower struct {
-	levelingSeat
+	restSeat
 	s *levelingSession
 
 	// Sitting to eat or drink, dead in a wipe until the lead's corpse run is over, and in combat:
@@ -191,12 +191,12 @@ func (s *levelingSession) isFollower(unit *Unit) bool {
 }
 
 // seatOf is the unit's side of resting, nil for anyone but the lead and the follower.
-func (s *levelingSession) seatOf(unit *Unit) *levelingSeat {
+func (s *levelingSession) seatOf(unit *Unit) *restSeat {
 	if unit == s.player {
-		return &s.levelingSeat
+		return &s.restSeat
 	}
 	if s.isFollower(unit) {
-		return &s.follower.levelingSeat
+		return &s.follower.restSeat
 	}
 	return nil
 }
@@ -229,7 +229,7 @@ func (s *levelingSession) leadInTrouble() bool {
 // canRest is whether the follower can sit down for this rest now: out of combat, not casting and
 // short of it, and not while the lead is low. Waiting for the follower (rest_sync Wait or Eat
 // Too), the lead doesn't pull while it sits, so it doesn't sit down in the lead's pull or fight.
-func (f *levelingFollower) canRest(sim *Simulation, rest levelingRest) bool {
+func (f *levelingFollower) canRest(sim *Simulation, rest restGoal) bool {
 	s := f.s
 	if f.sitting || f.dead || f.inCombat || f.player.IsCasting(sim) || s.leadInTrouble() || !f.needsRest(rest) {
 		return false
@@ -239,7 +239,7 @@ func (f *levelingFollower) canRest(sim *Simulation, rest levelingRest) bool {
 }
 
 // sit sits the follower down.
-func (f *levelingFollower) sit(sim *Simulation, rest levelingRest) {
+func (f *levelingFollower) sit(sim *Simulation, rest restGoal) {
 	f.sitting, f.sitSince = true, sim.CurrentTime
 	f.sitDown(sim, rest)
 	if sim.Log != nil {
@@ -332,7 +332,7 @@ func (s *levelingSession) leaveReady(sim *Simulation) {
 		}
 	}
 	if s.opts.restSync == proto.LevelingRestSync_RestSyncEatToo && f.sitting {
-		eat := levelingRest{eat: true, healthUntil: 1}
+		eat := restGoal{eat: true, healthUntil: 1}
 		if !s.player.IsCasting(sim) && s.needsRest(eat) {
 			s.startRest(sim, eat)
 		}
@@ -383,7 +383,7 @@ func (s *levelingSession) tryResurrect(sim *Simulation) {
 	}
 	spell := f.resurrection
 	if cost := spell.Cost.GetCurrentCost(); f.player.CurrentMana() < cost {
-		f.sit(sim, levelingRest{drink: true, manaUntil: min(1, (cost+1)/f.player.MaxMana())})
+		f.sit(sim, restGoal{drink: true, manaUntil: min(1, (cost+1)/f.player.MaxMana())})
 		return
 	}
 	if f.player.IsCasting(sim) || !spell.Cast(sim, s.player) {

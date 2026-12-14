@@ -154,6 +154,11 @@ func (env *Environment) construct(raidProto *proto.Raid, encounterProto *proto.E
 		env.Encounter.leveling = newLevelingSession(env, encounterProto)
 	}
 
+	// A dungeon replay: logged pulls on the party (dungeon_replay.go).
+	if encounterProto.DungeonReplay != nil && encounterProto.Leveling == nil {
+		env.Encounter.replay = newDungeonReplay(env, encounterProto.DungeonReplay)
+	}
+
 	env.State = Constructed
 }
 
@@ -181,6 +186,9 @@ func (env *Environment) initialize(raidProto *proto.Raid, encounterProto *proto.
 		}
 	}
 
+	if env.Encounter.replay != nil {
+		env.Encounter.replay.initialize()
+	}
 	env.registerRaidDamageHits()
 	env.registerRaidDamage()
 	env.registerTankSwaps()
