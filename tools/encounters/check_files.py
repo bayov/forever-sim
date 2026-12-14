@@ -80,19 +80,28 @@ def simulate(events, players, length_of, fights, seed=1):
         for ev in events:
             hit = (ev['minDamage'] + max(ev['maxDamage'], ev['minDamage'])) / 2
             ticks, tick_s = ev.get('ticks', 0), ev.get('tickSeconds', 0)
+            tick = hit
+            # A melee hit that leaves a DoT where it lands (dotMinDamage): the hit every cast, then the DoT's ticks at
+            # their own damage on the share of hits that land.
+            on_hit = bool(ev.get('melee') and ticks and tick_s and ev.get('dotMinDamage', 0) > 0)
+            if on_hit:
+                tick = (ev['dotMinDamage'] + max(ev.get('dotMaxDamage', 0), ev['dotMinDamage'])) / 2
             last = {}  # player -> the time of its application
-            times = cast_times(ev, length, rng)
-            for i, t in enumerate(times):
+            for t in cast_times(ev, length, rng):
                 for p in targets_hit(ev, group, rng):
-                    if not ticks or not tick_s:
+                    if on_hit:
+                        total += hit
+                        if rng.random() >= ev.get('_landed', 1):
+                            continue
+                    elif not ticks or not tick_s:
                         total += hit
                         continue
                     if p in last:  # the earlier application's ticks up to now, then it restarts
                         a = last[p]
-                        total += hit * sum(1 for j in range(1, ticks + 1) if a + j * tick_s < t)
+                        total += tick * sum(1 for j in range(1, ticks + 1) if a + j * tick_s < t)
                     last[p] = t
             for a in last.values():
-                total += hit * sum(1 for j in range(1, ticks + 1) if a + j * tick_s <= length)
+                total += tick * sum(1 for j in range(1, ticks + 1) if a + j * tick_s <= length)
     return total / seconds / players
 
 
@@ -106,13 +115,15 @@ def raid_side(d, fights):
     return got, rh.get('dtpsEachOtherModeled')
 
 
-def logged_tank(m, cfg, melee_ids):
+def logged_tank(m, cfg, melee_ids, skip=()):
     """What the logs' main tanks took a second of tanking, unmitigated: every swing at the normal hits' median, and each
     ability's uses that landed (for an ability the file has as a melee hit, every use) at its own median."""
     swings = sum(m['swings'].values())
     melee = swings * m['unmitigated_median'] / m['tanking_seconds']
     abil = 0
     for k, r in m['abilities'].items():
+        if r['id'] in skip:
+            continue
         drop = NOT_LANDED if r['id'] in melee_ids else NOT_LANDED_SPELL
         n = sum(v for o, v in r['outcomes'].items() if o not in drop)
         per = r['unmitigated_median'] or r['landed_median']
@@ -121,11 +132,29 @@ def logged_tank(m, cfg, melee_ids):
     return melee, abil + extra
 
 
+AVOIDED = NOT_LANDED_SPELL | {'dodge', 'parry'}
+
+
+def landed_on_tank(m, spell_id):
+    """The share of a melee ability's uses on the logs' main tanks that landed (blocks too): the share of its hits
+    that leave their DoT (dotMinDamage), since a dodge, parry or miss leaves none."""
+    for r in m['abilities'].values():
+        if r['id'] == spell_id and not r.get('tick'):
+            n = sum(r['outcomes'].values())
+            return sum(v for o, v in r['outcomes'].items() if o not in AVOIDED) / n if n else 1
+    return 1
+
+
 def tank_side(d, m, cfg, fights, stats):
     """The file's melee and BossTarget and Tanks events on one tank, against the logs."""
     enc = d['encounter']
     dur, var = enc['duration'], enc.get('durationVariation', 0)
     evs = [e for e in enc['raidDamage'] if e.get('who', 'Everyone') in ('BossTarget', 'Tanks', 'Everyone')]
+    # An event that lands in the swap fight's gaps too (inGaps, Kathris's Shrouding Bolt) has the kill's rate, not a
+    # second of tanking, and grows with its stacks: it's left out on both sides (its file says where its rate is from).
+    gaps = {e['spellId'] for e in evs if e.get('inGaps')}
+    evs = [e for e in evs if not e.get('inGaps')]
+    evs = [dict(e, _landed=landed_on_tank(m, e['spellId'])) if e.get('dotMinDamage') else e for e in evs]
     abil = simulate(evs, 1, lambda rng: dur - var + rng.random() * 2 * var, fights)
     t = enc['targets'][0]
     melee = None
@@ -134,7 +163,7 @@ def tank_side(d, m, cfg, fights, stats):
         lo = (t['minBaseDamage'] * k + stats['flatDamage']) * stats['damageDone']
         hi = (t['minBaseDamage'] * (k + t['damageSpread']) + stats['flatDamage']) * stats['damageDone']
         melee = (lo + hi) / 2 / (t['swingSpeed'] / stats['attackSpeed'])
-    log_melee, log_abil = logged_tank(m, cfg, {e['spellId'] for e in evs if e.get('melee')})
+    log_melee, log_abil = logged_tank(m, cfg, {e['spellId'] for e in evs if e.get('melee')}, gaps)
     return melee, abil, log_melee, log_abil
 
 

@@ -75,7 +75,14 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
 - A boss's abilities on the tank are `raid_damage` events with `who` BossTarget or Tanks. A
   melee one (Mortal Strike, Cleave, Hateful Strike) sets `melee`, so it rolls the tank's
   avoidance and block. A healing cut sets `healing_taken_multiplier` and `debuff_seconds`. A DoT
-  that stacks is one event a stack, since a sim DoT restarts instead of stacking.
+  that stacks is one event a stack, since a sim DoT restarts instead of stacking. A melee hit that
+  leaves a DoT where it lands sets `dotMinDamage` and `dotMaxDamage` with its `ticks` (Vicious Bite's
+  bleed: the logs' bites left it after a hit or a block, never after a dodge, parry or miss; as two
+  events with their own timers the bleed came without its bite, and after the avoided 32%). A spell the
+  boss casts while meleeing nobody sets `inGaps`, so it lands in a swap fight's gaps on the tank he last
+  meleed, at the kill's rate (Kathris's Shrouding Bolt: 142 of the 236 bolts on his tanks), and one whose
+  hits raise its next on the same player sets `stackMultiplier` and `maxStacks` (the bolt, 0.1 a landed
+  bolt, up to 10).
 - **Sources, best first** (docs/data_sources.md): WoW Forever's own Warcraft Logs (site `forever`,
   since its raids opened); for a Classic boss, Season of Discovery, then the Anniversary realms
   (Vanilla, then TBC), then Classic Era, then the private server cores (the user, 2026-11-02).
@@ -84,8 +91,8 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
 - **What the miner can't express** is fixed by hand in the template and said in `notes`: a
   stacking DoT is one event a stack (Rupture's two), a tank swap is the target's
   `tankSwapSeconds` (the heal bench's tank role then has two tanks, and the tank bench trades the boss between the
-  tank and a copy of it) with the logs' swaps in `tankSwaps`, and a stacking damage taken debuff is a documented
-  multiplier (Kathris's Shrouding Bolt).
+  tank and a copy of it) with the logs' swaps in `tankSwaps`, and Kathris's Shrouding Bolt (in the gaps, stacking)
+  and Gharalis's Vicious Bite (with its bleed) are set by hand.
 - The tank side (the boss's melee, its abilities on the tank, the healing on the tank) comes
   from the tank sim, the raid damage from the healing sim.
 
@@ -131,7 +138,9 @@ python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_
   | Anara | 146.0 (+43%) | 102.1 | 102.2 | 2,111 | 2,077 | 2,122 |
 
   The old rates assumed (kill - first) / every casts where the engine makes one more, and a DoT that runs all its
-  ticks where the next cast restarts it.
+  ticks where the next cast restarts it. Later the same day Gharalis's bite leaves its bleed only where it lands (the
+  tank side 3,646, -4.3%: the one-stretch fight cuts more of the bleed than the logs' tanking did), and Kathris's
+  Shrouding Bolt, at the kill's rate in the gaps too, is left out on both sides (2,246 against 2,170, +3.5%).
 - **The mitigation gap.** The logs' non-tanks kept (`schoolsEachOther.landedShare`): Physical 0.69 on Gharalis
   and 0.56 on Dusksong, Nature 0.97, Shadow 0.80 on Kathris and 0.88 on Anara, Arcane 0.98. The heal bench
   (`-role raid`, 2 holy priests and 7 affliction warlocks, which absorb nothing) lands 99.1, 60.9, 74.9 and 94.2 a
@@ -156,7 +165,8 @@ are Warcraft Logs numbers.
   (`log`) takes its rate from the logs, its uses a minute of tanking, on a timer that makes that
   many over the file's fight on average, starting at the logs' first use counted from the main tank's first
   swing (`first_tanked_median`: the tank bench's fight starts there, and Dusksong's Stormwraith comes a minute
-  into her pull), and its damage from the logs' unmitigated hits when there are 8 or more. Its `share` is the
+  into her pull; a first use past half the fight goes in its second half in the logs' order and spacing,
+  `first_use`, where capping them at half put Anara's eight once-a-fight events together at 43.5 s), and its damage from the logs' unmitigated hits when there are 8 or more. Its `share` is the
   chance a cast lands (the logs' full resists, which an event can't roll), and an ability under once a fight
   comes once at its first use with the share that lands the logs' rate. Every ability the logs show on the
   main tank is an event (Anara's marks and bursts, Kathris's Shriek, Gharalis's Rotting Spit); the few without

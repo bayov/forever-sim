@@ -58,8 +58,11 @@ BOSSES = {
                                        '"inflicts $S1 Nature damage"'),
                              1263738: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
                                        '"inflicting $s1 Nature damage every $t1 sec"')}},
+    # Kathris's Shrouding Bolt is set by hand (not in 'log'): 60% of the bolts on his tanks came while he meleed nobody,
+    # so its rate is the kill's, not a minute of tanking, and each landed bolt raised the next on that tank by about 10%
+    # (kathris.json abilitiesSource).
     'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True,
-                'log': [1269404, 1269546, 1289435, 1269554]},
+                'log': [1269546, 1289435, 1269554]},
     'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962],
                  # What the logs' main tanks took from the hand-set events the miner can't see (she isn't marked a boss),
                  # for check_files.py: landed uses a minute of tanking and the unmitigated hit (dusksong.json abilitiesSource).
@@ -203,13 +206,25 @@ def log_row(m, ev):
     return m['abilities'].get(f'{ev["spellId"]} tick' if ev.get('ticks') else str(ev['spellId']))
 
 
+def first_use(row, dur, kill):
+    """When an event starts in the file's fight: the logs' first use on the main tank (median), as it is when that
+    is in the fight's first half. A later one is put in the fight's second half in the logs' order and spacing, their
+    times from half the fight to the kill's end taken onto half the fight to 0.9 of it. Capping them all at half the
+    fight put Anara's eight once-a-fight events at 43.5 s together, where the logs have them from 44 to 142 s."""
+    t = row.get('first_tanked_median', row['first_median'])
+    half, late = dur / 2, 0.9 * dur
+    if t <= half:
+        return t
+    return half + (min(t, kill) - half) / max(kill - half, 1e-9) * (late - half)
+
+
 def log_events(m, cfg, events, dur, var):
     """A Forever boss's abilities on the tank from the logs: each event whose spell is in cfg['log'] on a timer that
     lands the logs' hits (or ticks) a minute of tanking over the file's fight on average, its waits spread by a fifth
     either side, every use counted. Its share, the chance a cast reaches the tank, is the share of the uses that
     landed (landed_share: the event has no full resist of its own), and for an ability under once a fight, which
-    comes once at the logs' first use, also how often it came at all. It starts at the logs' first use (median, at
-    most half the fight in), or for a fight that is one tank's stretch (length stint), half a cycle in, since a stretch
+    comes once at the logs' first use, also how often it came at all. It starts at the logs' first use (median; one
+    past half the fight in the second half in the logs' order, first_use), or for a fight that is one tank's stretch (length stint), half a cycle in, since a stretch
     starts anywhere in the boss's timers. The logs' abilities on the tank that no event of the file stands for (by spell) are spread
     over the logged ones (fill, by their landed damage a second); events of one spell and kind (two stacks of a
     bleed) share its rate. The damage is the logs' unmitigated 5th to 95th percentile stretched to an even roll when
@@ -242,7 +257,7 @@ def log_events(m, cfg, events, dur, var):
         for ev in evs:
             ticks, tick_s = ev.get('ticks') or 0, ev.get('tickSeconds') or 0
             count = row['per_minute'] * fill * dur / 60 / len(evs)
-            first = None if cfg['length'] == 'stint' else min(row.get('first_tanked_median', row['first_median']), dur / 2)
+            first = None if cfg['length'] == 'stint' else first_use(row, dur, m['length_median'])
             first, every = timer_for(count, first, dur, var, ticks, tick_s)
             first, every = round(first, 1), round(every, 1)
             once = expected_hits(first, every, dur, var, ticks, tick_s)

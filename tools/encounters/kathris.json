@@ -1,7 +1,7 @@
 {
  "name": "Kathris the Haunted",
- "source": "[logs: Forever] Melee 3,902 to 5,769 before armor under the bench's raid debuffs, a swing every 2.17 s on the tank: Warcraft Logs, 24 kills on WoW Forever (Normal, 2026-12-12 to 2026-12-13): the median of 120 normal hits' unmitigatedAmount (4,685), the 5th to 95th percentile of each hit over its own kill's median (107 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,170 weapon damage, spread 0.589, a 1.81 s swing. Length: the main tank's time on him a kill, median 51 s (10th to 90th percentile 35 to 73). Abilities from the logs: the logs' abilities on the tank that no event stands for (Aura of Fear ticks 1: 0.9 of 152 landed a second) spread over the logged ones, their rates times 1.006; Shrouding Bolt 1269404 1.35 a minute of tanking (16 hit, 10 resist, 2 block: 64% of them land, the event's share), first at 5 s then every 59.0 s, reaching the tank 64% of the time (share) (0.74 hits landing a fight on average, the logs' 0.74), 6,018 to 8,792 unmitigated from 28 hits; Shriek 1269546 0.10 a minute of tanking, first at 26 s once, reaching the tank 8% of the time (share) (0.08 hits landing a fight on average, the logs' 0.08), the template's 2,791 to 4,074 (2 hits, unmitigated 2,791, 3,432, 4,074 at the 5th, 50th and 95th percentile); Tortured Mind 1289435 0.24 a minute of tanking, first at 15 s once, reaching the tank 21% of the time (share) (0.21 hits landing a fight on average, the logs' 0.21), the template's 1,863 to 3,749 (5 hits, unmitigated not logged); Haunt 1269554 0.05 a minute of tanking, first at 22 s once, reaching the tank 4% of the time (share) (0.04 hits landing a fight on average, the logs' 0.04), the template's 654 to 1,050 (1 hits, unmitigated not logged); tank swaps every 56 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 11 to 139 s; 3 swaps a kill, tankSwaps). Abilities: Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). Its damage is the logs' bolts on the main tanks (24 kills: 16 hits, 2 blocks, 10 full resists; 6,157 to 8,653 unmitigated); the rest of the raid took bolts of 2,680 (median, 1,025 to 3,974), so a tank's bolt is about 2.7 times one with no stack: the tanks swap and take each bolt with a stack or two on them. Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074), Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs.",
- "abilitiesSource": "Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). Its damage is the logs' bolts on the main tanks (24 kills: 16 hits, 2 blocks, 10 full resists; 6,157 to 8,653 unmitigated); the rest of the raid took bolts of 2,680 (median, 1,025 to 3,974), so a tank's bolt is about 2.7 times one with no stack: the tanks swap and take each bolt with a stack or two on them. Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074), Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs.",
+ "source": "[logs: Forever] Melee 3,902 to 5,769 before armor under the bench's raid debuffs, a swing every 2.17 s on the tank: Warcraft Logs, 24 kills on WoW Forever (Normal, 2026-12-12 to 2026-12-13): the median of 120 normal hits' unmitigatedAmount (4,685), the 5th to 95th percentile of each hit over its own kill's median (107 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,170 weapon damage, spread 0.589, a 1.81 s swing. Length: the main tank's time on him a kill, median 51 s (10th to 90th percentile 35 to 73). Abilities from the logs: the logs' abilities on the tank that no event stands for (Aura of Fear ticks 1: 0.9 of 152 landed a second) spread over the logged ones, their rates times 1.086; Shriek 1269546 0.10 a minute of tanking, first at 32 s once, reaching the tank 9% of the time (share) (0.09 hits landing a fight on average, the logs' 0.09), the template's 2,791 to 4,074 (2 hits, unmitigated 2,791, 3,432, 4,074 at the 5th, 50th and 95th percentile); Tortured Mind 1289435 0.24 a minute of tanking, first at 15 s once, reaching the tank 22% of the time (share) (0.22 hits landing a fight on average, the logs' 0.22), the template's 1,863 to 3,749 (5 hits, unmitigated not logged); Haunt 1269554 0.05 a minute of tanking, first at 22 s once, reaching the tank 4% of the time (share) (0.04 hits landing a fight on average, the logs' 0.04), the template's 654 to 1,050 (1 hits, unmitigated not logged); tank swaps every 56 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 11 to 139 s; 3 swaps a kill, tankSwaps). Abilities: Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). On a tank it is a bigger bolt than the rest of the raid's 2,680 (median, 1,025 to 3,974): a tank's first bolt of the kill, with no stack on it, was 6,260 unmitigated (median). Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074), Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs. Shrouding Bolt 1269404 on the tanks is set by hand from the 24 kills' events (tools/encounters/logs/forever_hyjal_sample_kathris.json): 9.5 bolts a kill reached a tank (5 a tank, the median), 142 of 236 of them while he meleed nobody, so it comes every 26.8 s of the 255 s kill on the tank he last meleed, in the gaps too (inGaps), first at 5 s, landing on 64% (16 hits and 2 blocks of 28 on the main tanks, the rest full resists: share). Its damage grew with each bolt on the same tank, the median unmitigated 6,260, 6,316, 6,998, 7,678, 8,190 for a tank's first to fifth, which 10% more a landed bolt before it fits (stackMultiplier 0.1, up to the client's 10 stacks), so the roll is the first bolt's, 5,730 to 6,790. The logs' tanks died to it: 8 tank deaths in 24 kills, 7 to a bolt, all past 189 s, at 4,800 to 10,600 landed.",
+ "abilitiesSource": "Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). On a tank it is a bigger bolt than the rest of the raid's 2,680 (median, 1,025 to 3,974): a tank's first bolt of the kill, with no stack on it, was 6,260 unmitigated (median). Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074), Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs. Shrouding Bolt 1269404 on the tanks is set by hand from the 24 kills' events (tools/encounters/logs/forever_hyjal_sample_kathris.json): 9.5 bolts a kill reached a tank (5 a tank, the median), 142 of 236 of them while he meleed nobody, so it comes every 26.8 s of the 255 s kill on the tank he last meleed, in the gaps too (inGaps), first at 5 s, landing on 64% (16 hits and 2 blocks of 28 on the main tanks, the rest full resists: share). Its damage grew with each bolt on the same tank, the median unmitigated 6,260, 6,316, 6,998, 7,678, 8,190 for a tank's first to fifth, which 10% more a landed bolt before it fits (stackMultiplier 0.1, up to the client's 10 stacks), so the roll is the first bolt's, 5,730 to 6,790. The logs' tanks died to it: 8 tank deaths in 24 kills, 7 to a bolt, all past 189 s, at 4,800 to 10,600 landed.",
  "reports": [
   "V862v1RxmgZcPX9D:68",
   "tWbAZaprjR2m9gBT:73",
@@ -35,7 +35,7 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank_kathris.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The tank side is from 24 kills (logs/forever_hyjal_tank_kathris.json), the raid side from 4 (logs/forever_hyjal_raid.json). Shrouding Bolt's stacking damage taken is a documented multiplier, not escalation: every bolt lands at the logs' tank bolts, which hold the stack the real swaps left on the tank (about 2.7 times a bolt on the rest of the raid). Its share (0.64) is the chance a bolt lands: 10 of the main tanks' 28 bolts and 20 of the rest's 51 were fully resisted, which the engine's events can't roll, so share stands for it. Two tanks trade him (tankSwaps: 3 swaps a kill, a hold of about 56 s), and he melees only 68 s of a 255 s kill. Shriek (on the main tank twice in 24 kills), Tortured Mind and Haunt reach the tank rarely: each comes once at the logs' first use with a share that lands the logs' rate. On the raid, Shriek came once, at 274 s of the one kill of 4 that had it, after the 261 s median kill: it is moved to 235 s on the share of the raid that makes its damage. His raid damage is the lowest of the Hyjal kills (57 a second landed on each non-tank).",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The tank side is from 24 kills (logs/forever_hyjal_tank_kathris.json), the raid side from 4 (logs/forever_hyjal_raid.json). Shrouding Bolt stacks: each landed bolt raises the next on that tank by 10% for the rest of the kill (stackMultiplier), as the logs' bolts grew, and it lands while he melees nobody too (inGaps), on the tank he last meleed, at the kill's rate; its share (0.64) stands for the full resists (10 of the main tanks' 28 bolts), which the engine's events can't roll. The logs' tanks died 8 times in 24 kills, 7 to a bolt past 189 s. Two tanks trade him (tankSwaps: 3 swaps a kill, a hold of about 56 s), and he melees only 68 s of a 255 s kill. Shriek (on the main tank twice in 24 kills), Tortured Mind and Haunt reach the tank rarely: each comes once at the logs' first use with a share that lands the logs' rate. On the raid, Shriek came once, at 274 s of the one kill of 4 that had it, after the 261 s median kill: it is moved to 235 s on the share of the raid that makes its damage. His raid damage is the lowest of the Hyjal kills (57 a second landed on each non-tank).",
  "encounter": {
   "duration": 51,
   "durationVariation": 19,
@@ -102,13 +102,16 @@
    {
     "spellId": 1269404,
     "school": "SpellSchoolShadow",
-    "minDamage": 6018,
-    "maxDamage": 8792,
+    "minDamage": 5730,
+    "maxDamage": 6790,
     "who": "BossTarget",
     "firstAt": 5.2,
-    "share": 0.642,
-    "everySeconds": 59.0,
-    "spreadSeconds": 11.8
+    "share": 0.643,
+    "everySeconds": 26.8,
+    "spreadSeconds": 5.4,
+    "inGaps": true,
+    "stackMultiplier": 0.1,
+    "maxStacks": 10
    },
    {
     "spellId": 1269546,
@@ -116,8 +119,8 @@
     "minDamage": 2791,
     "maxDamage": 4074,
     "who": "BossTarget",
-    "firstAt": 25.5,
-    "share": 0.082
+    "firstAt": 31.7,
+    "share": 0.089
    },
    {
     "spellId": 1289435,
@@ -126,7 +129,7 @@
     "maxDamage": 3749,
     "who": "BossTarget",
     "firstAt": 14.6,
-    "share": 0.206
+    "share": 0.222
    },
    {
     "spellId": 1269554,
@@ -135,7 +138,7 @@
     "maxDamage": 1050,
     "who": "BossTarget",
     "firstAt": 21.9,
-    "share": 0.041
+    "share": 0.044
    },
    {
     "spellId": 1269554,
