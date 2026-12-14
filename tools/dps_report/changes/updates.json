@@ -10708,8 +10708,125 @@
    "date": "2026-12-15",
    "baselineData": "8942740be365d274d05a23a6fc75fb7b01fc9050",
    "endData": null,
-   "lines": [],
-   "internal": [],
+   "lines": [
+    {
+     "title": "Penance heals twice as much, Power Word: Shield costs 60% less mana with Soul Warding, and Power Infusion applies to the Priest too and boosts Power Word: Shield",
+     "kind": "game",
+     "classes": [
+      "Priest"
+     ],
+     "commits": [
+      "d6471c999966c2222c7113a497131260472d66c7",
+      "8b8cd1d6d42edbfbc8fe949a0eab3eccbc97aff1"
+     ],
+     "note": "Part of the December 15 maintenance. Our Priest casts Power Infusion on itself only, so only its shield part changes anything here."
+    },
+    {
+     "title": "Priest healing presets re-tuned: Raid Holy casts Flash Heal 7 alone, and Discipline and Holy rotations and weights follow the December 15 changes",
+     "kind": "sim",
+     "classes": [
+      "Priest"
+     ],
+     "commits": [
+      "5234193215403c8ec90165db20c05b7cee8616c6",
+      "842e9bd317e42e826000982f96080fd2edaf7e90",
+      "997be40fa7ae9f7f20b95fb9aae88ab845ea9a89",
+      "187e045fe696a1dfb790e5c12543df1e834466da"
+     ],
+     "note": "Healing presets for every healer were re-searched on the Hyjal bosses."
+    },
+    {
+     "title": "Tank objective rebuilt: threat counts up to a measured need and fades past it, and each tank is scored by the healing it needs on the logs' reactive healing shape",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "commits": [
+      "cdd80e571fae84b9ad2f6b6e603338c54c606652",
+      "9781f653918552bef459e612d4e5506ef8c20e31",
+      "7d11f7e81b9674b4d4e363491d179fc180eda4ea",
+      "b9d317a1394951fe024d9e3b1594426ae68e693c",
+      "084e1b58f9f420608fc088e495b7e29e8e4c4234",
+      "65cf009f96484702f1f3635c6133ebc0e3ae1ee4",
+      "6df3e6168f74c3f962c14711775785ef0c850610",
+      "96c5bd068158282cfeef842822c3278a181cc204"
+     ],
+     "note": "Safe DPS is the damage a raid member can do before tank threat runs out. The reference raid DPS is now 1,030, the report's median. Tank presets were re-tuned on the new objective."
+    },
+    {
+     "title": "Tank swaps: a virtual swap partner holds the boss between the scored tank's stretches, and a tank low on health hands the boss over",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "commits": [
+      "2ab77c2c6d441296b521e0facda14e991167154d",
+      "1b286114cfab2a834b7c10830b29cc2a7e3de55a",
+      "12cea606ef563b784fbfd227669e8e426799bb1f",
+      "8658d3fea7e24e3c87872e93bafc44f607db9a87",
+      "3561ac75a7c845b865f8770be1fd4d2b9cf15077",
+      "a1fcb277866904ff8e7c00fdadf9d9f58b0d8c69",
+      "5c74f06fe9bc82b12cade773819ffdd9e11fcf72"
+     ],
+     "note": "The boss trades tanks by the stretches and gaps seen in the logs. A bear now starts the pull at full health, and the death badge heals at the logs' reactive rates."
+    },
+    {
+     "title": "Healing needed is scored on the logs' reactive shape, with fixed healer death lines (0.5 per raid, 0.05 per tank) and a deaths-per-healing column",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+     ],
+     "commits": [
+      "67faadcabd3b6eba954091c3c2a39edb1bba2b31",
+      "add680eb901fca3fa751682df9f23372faa41c02",
+      "5c7a8dec687554b7fe425a59efc691489d46dbd5",
+      "58e91d995847ca30541fab73b456a5fd71df8631"
+     ],
+     "note": "Healing runs now book each fight's tank and other deaths. New columns show deaths per healing, the worst boss, near-floor fights, a Safe carry, slope, scares and error bars."
+    },
+    {
+     "title": "Raid boss fights: a melee hit's damage over time lands where it should, spells land in swap gaps, and stacking hits stack",
+     "kind": "sim",
+     "classes": [],
+     "commits": [
+      "cdf6da4ce6676747cd19d69891b38d99e5b4dad4"
+     ],
+     "note": "Fixes to how the raid boss's damage events are played in Tanking and Healing fights."
+    },
+    {
+     "title": "Oil of Immolation reaches 5 yards and lands on the raid boss whenever it is used",
+     "kind": "sim",
+     "classes": [],
+     "commits": [
+      "865c404679ad8effd623605c5dbc09d9008bf1a0",
+      "936d35b98a02965b5e9f933f86440bb8cee93a7b"
+     ],
+     "note": "Applies to raid fights."
+    }
+   ],
+   "internal": [
+    {
+     "commit": "3cf0d352d4155a712f9d548cc1c29deb5027e5a5",
+     "why": "dungeon healing sim and leveling plan, not a report build"
+    },
+    {
+     "commit": "37892adf12bbd4f5ae8bf55a042f784148b5586b",
+     "why": "dungeon healing sim and leveling plan, not a report build"
+    },
+    {
+     "commit": "95f87be10ee6ce9a2e8fc06405e0d1ab1b84ce3e",
+     "why": "dungeon healing sim and leveling plan, not a report build"
+    }
+   ],
    "source": {
     "label": "Blizzard forum: Forever maintenance notes",
     "url": "https://us.forums.blizzard.com/en/wow/t/2447984"

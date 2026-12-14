@@ -27,10 +27,10 @@ WARNING rotation: 5 conditions read like code, with no wording in rotation_text.
 WARNING rotation: 21 rotation_text.json entries no line uses, e.g. ((Mana Tide Totem is ready and mana under fight time left times 20 minus 1160) or (Mana Tide Totem is not ready and under 20 mana per second of fight left)) and Clearcasting is not up
 WARNING rotation: 11 rotation_text.json why entries no line uses, e.g. {'builds': ['paladin__level_60'], 'key': 's20293', 'when': 'or 3 when the mana', 'why': "Why swap at 2 echoes instead of 3? Windfury's extra swing can waste an echo. When short on mana, waiting for 3 is worth it."}
 rotation conditions shown in compact form: []
-tooltips: 1005 rows, 391 KB
+tooltips: 1005 rows, 390 KB
 tooltips without text: ['i10455 Chained Essence of Eranikus', 'i11815 Hand of Justice', "i13965 Blackhand's Breadth", 'i13968 Eye of the Beast', 'i18641 Dense Dynamite', 'i19289 Darkmoon Card: Maelstrom', 'i19812 Rune of the Dawn', 'i22321 Heart of Wyrmthalak', 'i272438 Weakness Analyzer', 'o11 Raid damage hit', 's13897 Fiery Weapon', 's408501 Maelstrom Ready!', 'enchant Enchant Weapon - Fiery Weapon', 'enchant Enchant Boots - Minor Speed', "setup Sunder Ramp ({'pullSunders': 1, 'tank': True})", "setup Sunder Ramp ({'tank': True, 'pullSunders': 1})", "setup Sunder Ramp ({'tank': True})"]
 talenttrees: 467 rows, 180 KB
-wowhead coverage: {'item:forever': 69, 'spell:none': 4, 'spell:sim': 8, 'spell:forever': 259, 'spell:wiki': 11, 'spell:client': 14, 'spell:classic': 1, 'item:db': 158, 'enchant:db': 136, 'enchant:forever': 223, 'enchant:none': 2, 'setup:sim': 5, 'setup:forever': 34, 'item:classic': 1, 'setup:none': 3} {'forever': 314, 'none': 3, 'other': 180, 'classic': 1} {'forever': 1340, 'none': 31}
+wowhead coverage: {'item:forever': 69, 'spell:none': 4, 'spell:sim': 8, 'spell:forever': 260, 'spell:wiki': 11, 'spell:client': 14, 'item:db': 158, 'enchant:db': 136, 'enchant:forever': 223, 'enchant:none': 2, 'setup:sim': 5, 'setup:forever': 34, 'item:classic': 1, 'setup:none': 3} {'forever': 315, 'none': 3, 'other': 180} {'forever': 1340, 'none': 31}
 icons: 81 rows, 163 KB
 icons_more: 652 rows, 984 KB
 names: 315 rows, 30 KB

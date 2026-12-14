@@ -3723,7 +3723,7 @@ export function startReport(dash, events) {
       const p = rows[i - 1];
       // two healers' gap has its paired error (the same fights) when the data carries it
       const ps = i > 0 ? (x.pse?.[p.id] ?? p.pse?.[x.id]) : null;
-      const [sa, sb] = ps != null ? [ps, 0] : [x.se, p.se];
+      const [sa, sb] = ps != null ? [ps, 0] : [x.se, p?.se];
       const tie = x.tie !== undefined ? x.tie : i > 0 && sa != null && sb != null && isTie(x.v, sa, p.v, sb) ? tieText(p.label, x.v, sa, p.v, sb, metric) : null;
       const row = el('button', { class: 'fv-row' + (i === 0 && rows.length > 1 ? ' top' : '') + (tie ? ' tied' : '') + (x.mine ? ' mine' : ''), 'data-id': x.id, type: 'button',
         'aria-label': `${x.label}, ${fmtV(x.v, unit)} ${metric}${tie ? `. ${tie}` : ''}` },
