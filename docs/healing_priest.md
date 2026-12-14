@@ -219,7 +219,7 @@ That put the priest 2.4% over the others; the stats were worth 0.003 carry.
 | Build | Talents | Rotation | Knobs (`priest_tuning/presets.sh`) |
 |---|---|---|---|
 | Holy tank healer (the default) | Holy `00500503113-03505103030121531` | `apls/holy_tank_healer.apl.json` | `pi=0 fhfirst=1 pace=1 target=mosthurt pws=0 fh=7,4 emergency=0.5 gate=0.7 share=0.8 cons_mainHandImbue=LesserManaOil` |
-| Holy raid healer | Holy raid `00500503113-33505100030121531` (Twilight Focus 3 for Inspiration 3) | `apls/holy_raid_healer.apl.json` | `pi=0 pws=0.6 order=fh fh=7,4 share=0.5` |
+| Holy raid healer | Holy raid `00500503113-33505100030121531` (Twilight Focus 3 for Inspiration 3) | `apls/holy_raid_healer.apl.json` | `pi=0 pws=0.6 order=fh fh=7 share=0.5` |
 | Discipline tank healer | Discipline `005005031330011531-0350510303` | `apls/discipline_tank_healer.apl.json` | `fhfirst=1 pace=1 target=mosthurt fh=7 emergency=0.5 gate=0.85 pwsgate=0.7 pwsneed=1.0 share=0.5` |
 
 The rotations are written by `orchestration/tools/healers/priest_tuning/rots.py` (run `presets.sh` from the repo
@@ -240,7 +240,8 @@ Infusion on the priest when a big heal is due. The Holy build has no Power Infus
   mana is over 70% and keeps pace with the fight (Mana on Chromaggus, below), then Inner Focus, Greater Heal 5, 4, 2 and Flash Heal 7, 4, each once the tank misses 80%
   of its Expected Healing.
 - **Holy raid**: Prayer of Mending at the most hurt whenever it's ready, a shield on whoever drops under 60%,
-  then Flash Heal 7, 4 at the most hurt once it misses half a heal's Expected Healing. That's all it casts: until 2026-11-04 the rotation went on with
+  then Flash Heal 7 at the most hurt once it misses half a heal's Expected Healing (7 and 4 until 2026-12-14; top rank alone
+  won on the Hyjal bench, `docs/healing_sim.md`). That's all it casts: until 2026-11-04 the rotation went on with
   Prayer of Healing 5, Renew, Inner Focus and Greater Heal 5, 2, but Flash Heal 7 and 4 take every hole those
   would, so they never fired (0 casts in logged iterations on five bosses, Inner Focus once), and moving any of
   them ahead of Flash Heal loses (Prayer of Healing first -0.094 mean carry, Renew first -0.182, Inner Focus

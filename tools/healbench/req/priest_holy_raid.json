@@ -216,51 +216,7 @@
                       }
                     }
                   },
-                  "notes": "Flash Heal 7, 4 at the most hurt: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 9474
-                      },
-                      "target": {
-                        "type": "MostHurt"
-                      }
-                    },
-                    "condition": {
-                      "cmp": {
-                        "op": "OpGe",
-                        "lhs": {
-                          "healthMissing": {
-                            "sourceUnit": {
-                              "type": "MostHurt"
-                            }
-                          }
-                        },
-                        "rhs": {
-                          "math": {
-                            "op": "OpMul",
-                            "lhs": {
-                              "spellExpectedHealing": {
-                                "spellId": {
-                                  "spellId": 9474
-                                },
-                                "targetUnit": {
-                                  "type": "MostHurt"
-                                }
-                              }
-                            },
-                            "rhs": {
-                              "const": {
-                                "val": "0.5"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "notes": "Flash Heal 7 at the most hurt: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
                 }
               ]
             },

@@ -142,11 +142,18 @@ def holy_raid(knobs):
     poh = k(knobs, 'poh', [5])
     fh = k(knobs, 'fh', [7, 5])
     gh = k(knobs, 'gh', [5, 2])
+    rr = k(knobs, 'renewrank', 10)
     blocks = {
         'poh': bound(POH, poh, MOSTHURT, k(knobs, 'pohshare', 1.0)) if poh else [],
         'fh': bound(FH, fh, MOSTHURT, k(knobs, 'share', 1.0)),
         'gh': ([inner_focus(knobs, GH[gh[0]], MOSTHURT)] + bound(GH, gh, MOSTHURT)) if gh else [],
-        'renew': [cast(RENEW[k(knobs, 'renewrank', 10)], MOSTHURT, covers(RENEW[k(knobs, 'renewrank', 10)], MOSTHURT, k(knobs, 'renewshare', 1.0)), f"Renew at the most hurt once what is missing covers {k(knobs, 'renewshare', 1.0):.0%} of its Expected Healing.")] if k(knobs, 'renew', True) else [],
+        'renew': [cast(RENEW[rr], MOSTHURT, AND(NOT(dot_active(RENEW[rr], MOSTHURT)), covers(RENEW[rr], MOSTHURT, k(knobs, 'renewshare', 1.0))), f"Renew at the most hurt when it has none of mine, once what is missing covers {k(knobs, 'renewshare', 1.0):.0%} of its Expected Healing.")] if k(knobs, 'renew', True) else [],
+        # Renew on both tanks whenever it is off them.
+        'tankrenew': [cast(RENEW[rr], t, NOT(dot_active(RENEW[rr], t)), 'Renew on each tank whenever it is off.' if i == 0 else None)
+                      for i, t in enumerate(({'type': 'Tank', 'index': 0}, {'type': 'Tank', 'index': 1}))],
+        # Inner Focus, then a Prayer of Healing under it (the logs' once a fight).
+        'ifpoh': [cast(INNER_FOCUS, None, covers(POH[poh[0] if poh else 5], MOSTHURT, k(knobs, 'ifpohshare', 1.0)), 'Inner Focus once the most hurt party misses a Prayer of Healing...'),
+                  cast(POH[poh[0] if poh else 5], MOSTHURT, aura_active(INNER_FOCUS), '...and the Prayer of Healing under it.')],
     }
     for name in k(knobs, 'order', 'poh,gh,renew,fh').split(','):
         items += blocks[name]
