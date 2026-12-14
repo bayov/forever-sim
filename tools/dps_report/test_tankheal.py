@@ -582,6 +582,44 @@ class HealScore(unittest.TestCase):
             tankheal.BOSSES = bosses
 
 
+class TankDiagnostics(unittest.TestCase):
+    """The tank page's diagnostics: deaths per healing from the survive lines, the worst boss's gap, the floor flag."""
+
+    def test_death_elasticity(self):
+        # least healing h_i = 1000 / u_i: deaths at healing h are P(H > h) = 1000 / h, an elasticity of exactly -1
+        n = 4000
+        v = sorted(1000 / ((i + 0.5) / n) for i in range(n))
+        tail = v[n - int(tankheal.SURVIVE_TAIL * n):]
+        e, se = tankheal.death_elasticity(n, tail)
+        self.assertAlmostEqual(e, -1, delta=0.02)
+        self.assertGreater(se, 0)
+        # deaths falling as h^-8: a steeper curve
+        v8 = sorted(((i + 0.5) / n) ** (-1 / 8) for i in range(n))
+        self.assertAlmostEqual(tankheal.death_elasticity(n, v8[-800:])[0], -8, delta=0.2)
+        # 3% of the fights die whatever the healing: no healing gets to 2.5%, flat
+        floor = v[:-120] + [math.inf] * 120
+        self.assertEqual(tankheal.death_elasticity(n, floor[-800:])[0], 0.0)
+        # the tail doesn't reach the 10% line: no figure
+        self.assertEqual(tankheal.death_elasticity(n, v[-100:]), (None, None))
+
+    def test_survive_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, 'v.jsonl')
+            open(p, 'w').write(json.dumps({'build': 'a_balanced', 'surviveHps': [float(i) for i in range(99)] + [-1]}) + '\n')
+            lines = tankheal.survive_lines(p)
+        self.assertEqual(len(lines), 1)
+        n, tail = tankheal.tank_survive(''.join(lines))['a_balanced']
+        self.assertEqual((n, len(tail), tail[0], tail[-1]), (100, 20, 80.0, math.inf))
+        with self.assertRaises(ValueError):
+            tankheal.tank_survive('survive a_balanced 3 5 nan 7\n')
+
+    def test_worst_gap(self):
+        g = {'mean': (-5.0, 2.0, False, 'x'), 'gharalis': (-1.0, 3.0, True, 'x'), 'kathris': (-12.0, 4.0, False, 'x'),
+             'dusksong': (0.0, 0.0, False, 'x'), 'anara': (None, None, False, None)}
+        self.assertEqual(tankheal.worst_gap(g), {'worstGap': -12.0, 'worstGapSe': 4.0, 'worstGapBoss': 'kathris'})
+        self.assertEqual(tankheal.worst_gap({})['worstGapBoss'], None)
+
+
 class MethodNumbers(unittest.TestCase):
     """The Method text's numbers come from tools/tankscore."""
 

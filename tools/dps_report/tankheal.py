@@ -112,6 +112,9 @@ TANK_SEED = 1  # tankbench's -seed default: it overrides the requests' simOption
 # the per-boss errors combined (mean_se). When the four shared their iterations, their mean spread 1.2 times that for
 # scores and 1.15 times for the gaps between presets over 12 seeds, which fudge factors made up for (the tank score
 # audit, 2026-12-14; docs/tank_sim.md, Noise).
+FLOOR_FLAG = 2.0  # % of fights no healing saves on a boss, from which a preset is flagged near the death floor
+SURVIVE_TAIL = 0.2  # the share of a preset's fights whose least healing the main bench's text keeps (survive lines)
+DEATH_SLOPE = (0.025, 0.10)  # the death shares either side of the 5% line the elasticity is read between (death_elasticity)
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -379,7 +382,16 @@ def run(modes, races=True, resume=False, only=None, part=None):
                 name = boss if mode == 'tank' else f'{g}_{boss}'
                 args = enc if mode == 'tank' else ['-carry', '-role', g] + enc
                 if name not in secs and name + '.txt' not in carried:
+                    vec = os.path.join(out, '.' + name + '.vectors.jsonl')  # a dot file: neither packed nor carried
+                    if mode == 'tank':
+                        if os.path.exists(vec):
+                            os.remove(vec)
+                        args = args + ['-vectors', vec]
                     note(name, round(bench(mode, args, files, os.path.join(out, name + '.txt')), 1))
+                    if mode == 'tank':
+                        with open(os.path.join(out, name + '.txt'), 'a') as fh:
+                            fh.writelines(survive_lines(vec))
+                        os.remove(vec)
                     print(f'{mode} {name}: {secs[name]} s', flush=True)
         kept, raced = {}, []
         if races and not (part and part.get('main_only')):
@@ -1024,8 +1036,77 @@ def table(text):
     return rows
 
 
+def survive_lines(vec):
+    """The tank bench's per-fight least healing each preset lives through (-vectors), as lines for its text: `survive
+    <stem> <fights> <values>`, the top SURVIVE_TAIL of them ascending, inf where no healing saves the fight. Enough for
+    the death curve around the 5% line (death_elasticity) without a pack of every fight."""
+    out = []
+    for ln in open(vec):
+        d = json.loads(ln)
+        v = sorted(math.inf if x < 0 else x for x in d['surviveHps'])
+        n = len(v)
+        keep = v[n - math.ceil(SURVIVE_TAIL * n):]
+        out.append(f"survive {d['build']} {n} " + ' '.join('inf' if math.isinf(x) else f'{x:.6g}' for x in keep) + '\n')
+    return out
+
+
+def tank_survive(text):
+    """The survive lines: {stem: (fights, the top of the least healing, ascending)}. A pack from before them has none."""
+    out = {}
+    for ln in text.split('\n'):
+        if ln.startswith('survive '):
+            _, stem, n, *vals = ln.split()
+            v = [float(x) for x in vals]
+            if any(math.isnan(x) for x in v) or v != sorted(v):
+                raise ValueError(f'tank_survive: a survive line this build can\'t read: {stem}')
+            out[stem] = (int(n), v)
+    return out
+
+
+def tail_quantile(n, tail, p):
+    """The healing that lets a share p of the fights die (tankscore's healing needed at a death share p: the
+    (1 - p) quantile, core.TankScoreSummary) and its error from the order statistics 1.96 binomial errors either side,
+    as tankscore.Needed: the lower half doubled when the upper end is a fight no healing saves. None when the stored
+    tail doesn't reach it."""
+    start = n - len(tail)
+
+    def at(k):
+        i = max(0, min(n - 1, math.ceil(k) - 1))
+        return tail[i - start] if i >= start else None
+    k, spread = (1 - p) * n, 1.96 * math.sqrt(n * p * (1 - p))
+    q, lo, hi = at(k), at(k - spread), at(k + spread)
+    if q is None or lo is None:
+        return None, None
+    return q, (hi - lo) / 3.92 if not math.isinf(hi) else (q - lo) / 1.96 if not math.isinf(q) else None
+
+
+def death_elasticity(n, tail, shares=DEATH_SLOPE):
+    """d ln(deaths) / d ln(healing) at the 5% line: how many percent fewer fights the tank dies in for 1% more healing,
+    negative. Read between the healing that lets 10% of the fights die and the one that lets 2.5% die, which sit
+    either side of 5% on a log scale, so the slope is the 5% line's: ln(2.5% / 10%) / ln(h2.5 / h10). 0 when no
+    healing gets the deaths down to 2.5% (the death floor). Its error from the two healings' (tail_quantile), as
+    independent. (None, None) without the fights or with no healing needed."""
+    lo_p, hi_p = shares
+    h_lo, se_lo = tail_quantile(n, tail, lo_p)  # the higher healing: fewer deaths
+    h_hi, se_hi = tail_quantile(n, tail, hi_p)
+    if h_lo is None or h_hi is None or math.isinf(h_hi) or h_hi <= 0:
+        return None, None
+    if math.isinf(h_lo):
+        return 0.0, None
+    span = math.log(h_lo / h_hi)
+    if span <= 0:
+        return None, None
+    e = math.log(lo_p / hi_p) / span
+    se = None
+    if se_lo is not None and se_hi is not None:
+        se = abs(e) / span * math.hypot(se_lo / h_lo, se_hi / h_hi)
+    return round(e, 2), round(se, 2) if se is not None else None
+
+
 def tank_rows(text):
     out = {}
+    surv = tank_survive(text)
+    it = re.search(r'(\d+) iterations\.', text)
     for r in table(text):
         sc = {k: _pm(r[n]) for k, n in (('scoreMaxThreat', 'Max threat'), ('scoreBalanced', 'Balanced'), ('scoreMaxSurvival', 'Max survival'))}
         safe = _pm(r['SafeDPS'])
@@ -1052,6 +1133,15 @@ def tank_rows(text):
                     'parry': _num(r['Parry']), 'block': _num(r['Block']), 'crit': _num(r['Crit']), 'crush': _num(r['Crush']),
                     'crushGap': _num(r['Crush gap']), 'tookAvoid': _num(r['Took: avoid']), 'tookBlock': _num(r['block']),
                     'tookCrit': _num(r['crit']), 'tookCrush': _num(r['crush'])})
+        # near the death floor: so many fights die whatever the healing that healing needed is steep, and more healing
+        # barely helps (FLOOR_FLAG)
+        row['deathFloorHigh'] = row['deathFloor'] is not None and row['deathFloor'] >= FLOOR_FLAG
+        n, tail = surv.get(r['Build'], (None, None))
+        row['deathElasticity'], row['deathElasticitySe'] = death_elasticity(n, tail) if tail else (None, None)
+        # the deaths at the logs' healing, a share of the fights: its binomial error, which the badge shows with it
+        fights = n or (int(it.group(1)) if it else None)
+        d = row['death']
+        row['deathSe'] = round(100 * math.sqrt(d / 100 * (1 - d / 100) / fights), 2) if d is not None and fights else None
         out[r['Build']] = row
     return out
 
@@ -1414,6 +1504,16 @@ def mean_se(xs):
     return round(math.sqrt(sum(x * x for x in xs)) / len(xs), 2) if xs and all(x is not None for x in xs) else None
 
 
+def worst_gap(g):
+    """A preset's worst boss: the one it is furthest behind its setup's best on (gap_rows' per-boss gaps), with that
+    gap's paired error. {} when no boss has a gap; a best on every boss has 0."""
+    have = [(v[0], v[1], b) for b, v in g.items() if b != 'mean' and b in SCORED and v[0] is not None]
+    if not have:
+        return {'worstGap': None, 'worstGapSe': None, 'worstGapBoss': None}
+    gap, se, boss = min(have, key=lambda x: (x[0], SCORED.index(x[2])))
+    return {'worstGap': gap, 'worstGapSe': se, 'worstGapBoss': boss}
+
+
 def gap_rows(stems, per, gaps):
     """Each preset's gap to the best preset of its setup (the presets sharing its weight), on each boss and over the
     four: {stem: {boss or 'mean': (gap, error, about even)}}. The best is the one with the highest score there; the gap
@@ -1681,6 +1781,10 @@ def build():
                     agg[k] = mean([r.get(k) for r in sc]) if len(sc) == len(SCORED) else None
                 agg['healingNone'] = sum(1 for r in sc if r['healingNone'])
                 agg['nearFloor'] = sum(1 for r in sc if r.get('nearFloor'))
+                el = [r.get('deathElasticity') for r in sc]
+                agg['deathElasticity'] = mean(el) if len(sc) == len(SCORED) and None not in el else None
+                agg['deathElasticitySe'] = mean_se([r.get('deathElasticitySe') for r in sc]) if agg['deathElasticity'] is not None else None
+                agg['deathFloorHigh'] = [b for b in SCORED if rows.get(b, {}).get('deathFloorHigh')]
                 # the healing it needs against what real raids gave their tank (the logs' reactive rates): no limit in
                 # the score (the user's ruling, 2026-11-02), a mark on the boss it needs the most on when that is more
                 # than the logs' beyond its noise (k - 2 SE > 1, the user's ruling, 2026-12-14)
@@ -1692,6 +1796,7 @@ def build():
                 agg['needsMoreThanLogs'] = bool(worst and more_than_logs(worst))
                 g = gp.get(s, {}).get('mean', (None, None, False, None))
                 agg.update({'gap': g[0], 'gapSe': g[1], 'even': g[2], 'gapBest': bid_of(g[3]) if g[3] else None})
+                agg.update(worst_gap(gp.get(s, {})))
                 builds.append({'id': bid, 'class': cls, 'spec': spec, 'specKey': specKey, 'preset': preset, 'presetName': PRESET_NAME[preset],
                                'weight': round(WEIGHT[preset], 4), 'label': label, **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg,
                                'iterations': info['iterations'], 'seed': TANK_SEED, 'bosses': len(sc)})

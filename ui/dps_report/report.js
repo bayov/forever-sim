@@ -3593,7 +3593,7 @@ export function startReport(dash, events) {
       scoreKey: (pick) => (TANK_W.find((w) => w[0] === pick) || TANK_W[1])[2],
       // The score's zero point means nothing: what a tank page shows is each preset's gap to the best of its setup.
       gaps: true,
-      metrics: [['score', 'Score'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken', 'low'], ['healingNeeded', 'Healing needed', 'low'], ['death', 'Died', 'low', '%']],
+      metrics: [['score', 'Score'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken', 'low'], ['healingNeeded', 'Healing needed', 'low'], ['death', 'Died', 'low', '%'], ['deathElasticity', 'Deaths per healing', 'low']],
       meanName: 'Average of four bosses', unit: '', what: 'tank',
       note: 'The score is each tank\'s gap to the best of its setup, in raid DPS: the threat it lets the raid\'s top damage dealers use, less the healers its damage taken costs. Only the gaps mean anything. Tanks within the sim\'s luck of the best are marked ≈.',
       help: {
@@ -3602,6 +3602,7 @@ export function startReport(dash, events) {
         dtps: 'Damage taken: the damage the tank takes per second, after armor, dodges, parries and blocks. Lower is better.',
         healingNeeded: 'Healing needed: the healing per second the tank needs to die in only 1 fight out of 20. Lower is better. "none" means no amount of healing is enough.',
         death: 'Died: how often the tank dies with the healing real raids gave their tank on that boss. Lower is better. A tank that dies in more than 5% of fights on a boss is marked.',
+        deathElasticity: 'Deaths per healing: how fast the tank\'s deaths fall with more healing, around the healing it needs. −5 means 1% more healing cuts its deaths by about 5%. Near 0, more healing barely helps: the boss kills it between heals too often.',
       },
     },
     heal: {
@@ -3667,6 +3668,18 @@ export function startReport(dash, events) {
       ? el('span', { class: 'fv-badge fv-badge-warn', title: 'At the healing real raids gave their tank, this tank dies in more than 1 fight out of 20. The score doesn\'t count it.',
         text: `dies in ${fmtV(r.deathMax ?? r.death, '%')} of fights at real raid healing${bossName ? ` (${bossName})` : ''}` })
       : null);
+  // The mark for a tank near the death floor: on a boss (its row) or the bosses where it is (a preset), at least 2% of
+  // the fights die whatever the healing, so its healing needed is steep there and more healing barely helps.
+  const floorBadge = (r, bossName) => {
+    const bosses = Array.isArray(r?.deathFloorHigh) ? r.deathFloorHigh.map(bossName) : r?.deathFloorHigh ? [] : null;
+    if (!bosses || (Array.isArray(r.deathFloorHigh) && !bosses.length)) return null;
+    return el('span', { class: 'fv-badge fv-badge-warn', title: 'At least 2 fights out of 100 kill this tank whatever the healing: the boss kills it between heals. Its healing needed is steep there, and more healing barely helps.',
+      text: `near the death floor${bosses.length ? ` (${bosses.join(', ')})` : ''}` });
+  };
+  // A tank's worst boss: the one it is furthest behind its setup's best on, with that gap's error.
+  const worstGapNote = (b) => (b.worstGapBoss && b.worstGap
+    ? el('span', { class: 'fv-muted', title: 'The boss this tank is furthest behind the best of its setup on, in raid DPS.', text: `worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` })
+    : null);
   const facIco = (f) => (iconMap() ? iconImg(f === 'Horde' ? 'ui_hordeicon' : 'ui_allianceicon', 'fv-ico') : null);
 
   // Notes and method sections are HTML the build converts from the report's own written text. We still copy only the
@@ -3772,9 +3785,11 @@ export function startReport(dash, events) {
       return { id: b.id, label: `${b.label} (${roleName(b)})`, v: gaps ? r?.gap ?? null : norm ? b.carryNorm : mval(r, o.metric, o.pick),
         se: gaps ? (r?.gap ? r.gapSe : null) : norm ? b.carryNormSe : mse(r, o.metric === 'carry' ? 'score' : o.metric, o.pick),
         pse: sc && r ? (norm ? r.carryNormPse : r.carryPse) : null, color: ccol(b.class),
-        icon: specIco(b), name: [el('b', { text: b.label }), el('span', { text: '· ' + roleName(b) }), diesBadge(r, o.boss === 'mean' ? bossName(b.logsScaleMaxBoss ?? b.deathMaxBoss) : null)].filter(Boolean),
+        icon: specIco(b), name: [el('b', { text: b.label }), el('span', { text: '· ' + roleName(b) }), diesBadge(r, o.boss === 'mean' ? bossName(b.logsScaleMaxBoss ?? b.deathMaxBoss) : null),
+          st.mode === 'tank' ? floorBadge(r, (x) => bossName(x) || x) : null].filter(Boolean),
         sub: [tt(raceIco(b.raceIcon), `r:${b.race}:${b.class}`, false, b.id), el('em', { text: b.race }), facIco(b.faction),
           norm && b.worstBoss ? el('span', { class: 'fv-muted', text: `worst: ${roleEncs().find((e) => e.boss === b.worstBoss)?.name || b.worstBoss} ${f2(b.worstBossNorm)}×` }) : null,
+          gaps && o.boss === 'mean' ? worstGapNote(b) : null,
           st.mode === 'heal' && b.utility ? el('span', { class: 'fv-muted', text: `· ${b.utility}` }) : null,
           sc ? cappedNote(r?.carryCapped) : null],
         ...(gaps ? { gapOf: true, tie: evenText(r, best ? best.label : 'the best') } : {}),
@@ -3846,7 +3861,9 @@ export function startReport(dash, events) {
     const se = (v) => (v != null ? `± ${fmtV(v)}` : null);
     $('#rs-tiles').replaceChildren(...(st.mode === 'tank' ? [
       !hasGaps([b]) ? tile('Score', fmtV(sv), el('span', {}, `at ${roleName(b)}`, sse != null ? ` · ± ${fmtV(sse)}` : ''), D.builds, R.scoreKey(b.preset), W) : tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `raid DPS behind the best at ${roleName(b)}`,
-        b.gapSe ? ` · ± ${fmtV(b.gapSe)}` : '', b.even ? ' · about even' : '', b.needsMoreThanLogs ? ` · ${moreHealingText(b.logsScaleMax, b.logsScaleMaxSe)}` : b.diesAtRaidHealing ? ` · dies in ${fmtV(b.deathMax, '%')} of fights at real raid healing` : ''), D.builds, 'gap', W),
+        b.gapSe ? ` · ± ${fmtV(b.gapSe)}` : '', b.even ? ' · about even' : '',
+        b.worstGapBoss && b.worstGap ? ` · worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` : '',
+        b.needsMoreThanLogs ? ` · ${moreHealingText(b.logsScaleMax, b.logsScaleMaxSe)}` : b.diesAtRaidHealing ? ` · dies in ${fmtV(b.deathMax, '%')} of fights at real raid healing` : ''), D.builds, 'gap', W),
       tile('Rank', b.rank != null ? String(b.rank) : '—', `of ${peers.length} tanks at ${roleName(b)}`, D.builds, 'rank', W),
       tile('Safe DPS', fmtV(b.safeDps), 'DPS behind this tank without pulling aggro', D.builds, 'safeDps', W),
       tile('Healing needed', fmtV(b.healingNeeded), b.healingNone ? `HPS · no healing is enough on ${b.healingNone} boss${b.healingNone > 1 ? 'es' : ''}` : 'healing per second to stay alive', D.builds, 'healingNeeded', W),
@@ -3887,7 +3904,7 @@ export function startReport(dash, events) {
   }
   // the preset on each boss, the average last; a header's tip says what it is (ROLE help)
   const ROLE_COLS = {
-    tank: [['score', 'Gap to the best'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken'], ['healingNeeded', 'Healing needed'], ['death', 'Died %', '%'], ['biggestHit', 'Biggest hit']],
+    tank: [['score', 'Gap to the best'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken'], ['healingNeeded', 'Healing needed'], ['death', 'Died %', '%'], ['deathElasticity', 'Deaths per healing'], ['biggestHit', 'Biggest hit']],
     heal: [['score', 'Score', '×'], ['carryNorm', 'Over the middle', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd']],
   };
   const COL_HELP = {
@@ -3908,8 +3925,9 @@ export function startReport(dash, events) {
         return el('td', { class: 'n', title: r?.even ? 'About even with the best: within the sim\'s luck.' : '' }, g == null ? (r && r.healingNeeded == null ? 'none' : '—') : g === 0 ? 'best' : gapText(g),
           g ? el('small', { class: 'fv-se', text: ` ±${fmtV(r.gapSe)}${r.even ? ' ≈' : ''}` }) : null);
       }
-      const v = mval(r, k, pick), sev = k === 'score' || k === 'safeDps' || k === 'healingNeeded' ? mse(r, k, pick) : null;
-      return el('td', { class: 'n' }, v == null ? (k === 'healingNeeded' || k === 'score' ? 'none' : '—') : fmtV(v, unit), sev != null && v != null ? el('small', { class: 'fv-se', text: ` ±${fmtV(sev)}` }) : null);
+      const v = mval(r, k, pick), sev = k === 'score' || k === 'safeDps' || k === 'healingNeeded' || k === 'deathElasticity' || k === 'death' ? mse(r, k, pick) : null;
+      const floor = k === 'healingNeeded' && (r?.deathFloorHigh === true || (Array.isArray(r?.deathFloorHigh) && r.deathFloorHigh.length)) ? el('small', { class: 'fv-se', title: 'Near the death floor: at least 2 fights out of 100 die whatever the healing.', text: ' floor' }) : null;
+      return el('td', { class: 'n' }, v == null ? (k === 'healingNeeded' || k === 'score' ? 'none' : '—') : fmtV(v, unit), sev != null && v != null ? el('small', { class: 'fv-se', text: ` ±${fmtV(sev, unit)}` }) : null, floor);
     };
     const rows = roleEncs().map((e) => {
       const r = roleBossRow(b.id, e.boss);

@@ -185,7 +185,14 @@ It counts everything that keeps a tank alive: armor, avoidance, health and block
 that takes big hits needs more healing than one that takes the same damage in small ones.
 
 Sometimes no amount of healing is enough, when the boss kills the tank between two heals too often. Then healing
-needed shows **none** and the score drops far below the rest.
+needed shows **none** and the score drops far below the rest. A tank that dies in at least 2 fights out of 100
+whatever the healing is marked **near the death floor**: its healing needed is steep there, and more healing barely
+helps.
+
+**Deaths per healing** says how fast a tank's deaths fall as the healing goes up, around the healing it needs: −5
+means 1% more healing cuts its deaths by about 5%. A steep tank (−20 or so) is safe as soon as its healers reach
+its healing needed; a flat one (near 0) keeps dying to spikes however much it gets. We read it from the healing that
+lets the tank die in 1 fight out of 10 and the one that lets it die in 1 out of 40.
 
 ## More healing than real raids gave
 The score has no limit on how much healing a tank may need: a tank that needs a lot pays for it in the healers it
@@ -228,7 +235,7 @@ On each boss:
 The score is the average over the four bosses, and what the pages show is each tank's gap to the best of its setup.
 Every tank fights the same fights on a boss, so the luck in a gap is far smaller than the luck in either score. Each
 boss has fights of its own, so the luck on one boss doesn't carry over to the next, and the average's luck is the
-four bosses' put together.
+four bosses' put together. Next to a tank's gap, **worst** names the boss it is furthest behind the best on.
 
 # Rotation
 
