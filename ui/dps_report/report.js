@@ -3617,7 +3617,8 @@ export function startReport(dash, events) {
         if (!e) return `Each boss's score is how much of the boss's damage ${who} can take while losing no more ${lost} a fight than real raids did; 1.20× is 20% more damage than real raids took. The average puts each boss's score over the middle healer's there, so 1.00× is the middle healer and a boss where every score is high weighs no more than the others.`;
         const line = tank ? e.tankLine : e.raidLine;
         const logs = tank ? `real raids lost ${f2(e.deathsTanksPerKill ?? 0)} tanks a kill here (${f2(line ?? 0)} a fight over all four bosses, too few for each boss's own)` : `real raids lost ${f2(e.deathsOthersPerKill ?? 0)} players other than the tanks a kill here`;
-        return `1.00× on ${e.name}: ${who} loses ${f2(line ?? 0)} ${lost} a fight at the boss's real damage, as many as real raids did (${logs}). 1.20× holds that line at 20% more damage.`;
+        const most = tank ? '' : ' Most of real raids\' deaths are ones no healer could have saved, which the sim leaves out, so raid scores run well over 1.00.';
+        return `1.00× on ${e.name}: ${who} loses ${f2(line ?? 0)} ${lost} a fight at the boss's real damage, as many as real raids did (${logs}). 1.20× holds that line at 20% more damage.${most}`;
       },
       help: {
         carry: 'Damage carried: the score before it is put over the middle healer\'s, so 1.00× is as many deaths as real raids had at the boss\'s real damage, averaged over the bosses.',
@@ -3767,7 +3768,8 @@ export function startReport(dash, events) {
         icon: specIco(b), name: [el('b', { text: b.label }), el('span', { text: '· ' + roleName(b) }), diesBadge(r, o.boss === 'mean' ? bossName(b.deathMaxBoss) : null)].filter(Boolean),
         sub: [tt(raceIco(b.raceIcon), `r:${b.race}:${b.class}`, false, b.id), el('em', { text: b.race }), facIco(b.faction),
           norm && b.worstBoss ? el('span', { class: 'fv-muted', text: `worst: ${roleEncs().find((e) => e.boss === b.worstBoss)?.name || b.worstBoss} ${f2(b.worstBossNorm)}×` }) : null,
-          st.mode === 'heal' && b.utility ? el('span', { class: 'fv-muted', text: `· ${b.utility}` }) : null],
+          st.mode === 'heal' && b.utility ? el('span', { class: 'fv-muted', text: `· ${b.utility}` }) : null,
+          sc ? cappedNote(r?.carryCapped) : null],
         ...(gaps ? { gapOf: true, tie: evenText(r, best ? best.label : 'the best') } : {}),
         gap: r && o.metric === 'healingNeeded' && r.healingNeeded == null ? 'no healing saves it' : gaps && r && r.gap === 0 ? 'best' : '', click: () => openSpec(b.id) };
     });
@@ -3778,6 +3780,16 @@ export function startReport(dash, events) {
       tile(o.metric === 'score' ? `Top ${R.what}` : `Top for ${mlabel}`, top ? top.label : '—', top ? (gaps ? 'the others are measured from it' : `${fmtV(top.v, unit)} ${o.metric === 'score' ? '' : mlabel}`) : null, D.builds, null, null),
       tile('Specs', String(builds.length), `${new Set(builds.map((b) => b.class)).size} classes`, D.builds, null, null),
       tile('Bosses', String(roleEncs().filter((e) => e.scored !== false).length || '—'), roleEncs().some((e) => e.scored === false) ? `+ ${roleEncs().filter((e) => e.scored === false).map((e) => e.name).join(', ')}, not scored` : 'in the score', D.encounters || D.builds, null, null));
+  };
+
+  // a healer's carry the search never bracketed is only a bound: 'saturated' (at least this), 'floored' (at most);
+  // per boss a string, over the bosses {boss: string}
+  const cappedNote = (cap) => {
+    if (!cap) return null;
+    const bound = (c) => c === 'saturated' ? 'at least' : 'at most';
+    const text = typeof cap === 'string' ? `· ${bound(cap)} this: the search hit its end`
+      : `· ${Object.entries(cap).map(([b, c]) => `${roleEncs().find((e) => e.boss === b)?.name || b} ${bound(c)}`).join(', ')}: the search hit its end`;
+    return el('span', { class: 'fv-muted', text });
   };
 
   // the open mode's preset picker, grouped by class

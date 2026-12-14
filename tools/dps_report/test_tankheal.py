@@ -406,6 +406,31 @@ class ShortVectors(unittest.TestCase):
             adaptive.D = old
 
 
+class HealLatticeEnds(unittest.TestCase):
+    """bench_races.heal_side: a walk that reaches the lattice's end without crossing the line is flagged, and its
+    carry is that end, never extrapolated past it."""
+
+    def side(self, f):
+        import numpy as np
+        br = tankheal.bench_races
+
+        class Bench:
+            def heal(self, stem, race, off, boss, role, k, n):
+                return np.full((n, 4), f(k))
+        return br.heal_side(Bench(), 's', 'r', None, 'tank', ['b'], {'b': 0}, 8, 8)[0]
+
+    def test_ends(self):
+        br = tankheal.bench_races
+        for f, cap, k in ((lambda k: 5.0, 'floored', br.lattice(-br.LATTICE_END)),
+                          (lambda k: 0.0, 'saturated', br.lattice(br.LATTICE_END)),
+                          (lambda k: k / 1.5, None, 1.5)):
+            s = self.side(f)
+            self.assertEqual(s.caps.get('b'), cap)
+            self.assertEqual(s.score()['capped'], {'b': cap} if cap else None)
+            self.assertAlmostEqual(s.score()['carry'], k, places=4)
+            self.assertTrue(all(abs(c - k) < 1e-4 for c in s.boot(8)))
+
+
 class FactionSet(unittest.TestCase):
     """bench_races: a race of the other faction wears the spec's other-faction Phase 0 set when it exists."""
 

@@ -1048,6 +1048,8 @@ def heal_rows(text):
         oom = r['OOM at']
         out[r['Healer']] = {
             'carry': _num(r['Carry']), 'carrySe': _num(r.get('Carry SE', '')), 'carryPse': pse.get(r['Healer'], {}),
+            # 'saturated' (the carry is at least this) or 'floored' (at most this) when the search never crossed the line
+            'carryCapped': r.get('Capped') if r.get('Capped') in ('saturated', 'floored') else None,
             'tankDeaths': _num(r.get('Tank deaths', '')), 'otherDeaths': _num(r.get('Other deaths', '')),
             'deathFloorTank': float(fl.group(1)) if fl else None, 'deathFloorOther': float(fl.group(2)) if fl else None,
             'hps': _num(r['HPS']), 'ehps': _num(r['EHPS']), 'overheal': _num(r['Overheal']), 'ehPerMana': _num(r['EH per mana']),
@@ -1349,7 +1351,9 @@ def heal_agg(sc):
     worst = min(zip(BOSSES, sc), key=lambda br: br[1]['carryNorm'])
     return {'carry': round(sum(r['carry'] for r in sc) / n, 4), 'carrySe': se([r.get('carrySe') for r in sc]),
             'carryNorm': round(sum(r['carryNorm'] for r in sc) / n, 4), 'carryNormSe': se([r.get('carryNormSe') for r in sc]),
-            'carryPse': pse('carryPse'), 'carryNormPse': pse('carryNormPse'), 'worstBoss': worst[0], 'worstBossNorm': worst[1]['carryNorm']}
+            'carryPse': pse('carryPse'), 'carryNormPse': pse('carryNormPse'), 'worstBoss': worst[0], 'worstBossNorm': worst[1]['carryNorm'],
+            # the bosses whose carry is only a bound ({boss: 'saturated' | 'floored'}), None when every one was bracketed
+            'carryCapped': {b: r['carryCapped'] for b, r in zip(BOSSES, sc) if r.get('carryCapped')} or None}
 
 
 def mean(xs):

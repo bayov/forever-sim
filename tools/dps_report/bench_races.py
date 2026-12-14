@@ -296,22 +296,30 @@ class TankSide:
         return self._boot[1]
 
 
-def crossing(ks, fs, line):
+def crossing(ks, fs, line, cap=None):
     """The scale where the failure share reaches the line: linear between the two lattice scales (healbench's
-    interpolation), and out along that line when a resample's share has moved past one of them."""
+    interpolation), and out along that line when a resample's share has moved past one of them, but never past the
+    lattice's ends. A boss whose walk hit an end without crossing (cap 'floored' or 'saturated') is that end: the
+    carry is only a bound there (healscore.Carry's Floored and Saturated)."""
     (k0, k1), (f0, f1) = ks, fs
+    if cap == 'floored':
+        return k0
+    if cap == 'saturated':
+        return k1
     if f1 <= f0:
         return k0 if f0 >= line else k1
-    return k0 + (k1 - k0) * (line - f0) / (f1 - f0)
+    return min(max(k0 + (k1 - k0) * (line - f0) / (f1 - f0), lattice(-LATTICE_END)), lattice(LATTICE_END))
 
 
 class HealSide:
     """A race or racial of a healing preset on the four bosses: per boss the fights at its two lattice scales around
     the line, and at the encounter's own damage."""
 
-    def __init__(self, role, per_boss, at_one):
+    def __init__(self, role, per_boss, at_one, caps=None):
         self.role, self.b, self.one = role, per_boss, at_one  # b: {boss: {scale: failures}}, one: {boss: (n, 4) array}
         self.line = LINE
+        # {boss: 'floored' | 'saturated'} for a boss whose walk reached the lattice's end without crossing the line
+        self.caps = caps or {}
 
     def n(self):
         return min(len(v) for pts in self.b.values() for v in pts.values())
@@ -325,10 +333,10 @@ class HealSide:
         cs = []
         for b in self.b:
             ks, fl = self._fails(b, n)
-            cs.append(crossing(ks, [f.mean() for f in fl], self.line))
+            cs.append(crossing(ks, [f.mean() for f in fl], self.line, self.caps.get(b)))
         one = list(self.one.values())
         hps, ehps = float(np.mean([a[:, 1].mean() for a in one])), float(np.mean([a[:, 2].mean() for a in one]))
-        return {'carry': float(np.mean(cs)), 'hps': hps, 'ehps': ehps, 'overheal': 100 * (1 - ehps / hps) if hps else None,
+        return {'carry': float(np.mean(cs)), 'capped': {b: c for b, c in sorted(self.caps.items())} or None, 'hps': hps, 'ehps': ehps, 'overheal': 100 * (1 - ehps / hps) if hps else None,
                 'manaLeft': float(np.mean([a[:, 3].mean() for a in one]))}
 
     def boot(self, n):
@@ -342,6 +350,10 @@ class HealSide:
             d = np.where(f1 > f0, f1 - f0, np.nan)
             c = ks[0] + (ks[1] - ks[0]) * (self.line - f0) / d
             c = np.where(np.isnan(d), np.where(f0 >= self.line, ks[0], ks[1]), c)
+            c = np.clip(c, lattice(-LATTICE_END), lattice(LATTICE_END))
+            cap = self.caps.get(b)
+            if cap:
+                c = np.full_like(c, ks[0] if cap == 'floored' else ks[1])
             out = out + c
         self._boot = (n, out / len(self.b))
         return self._boot[1]
@@ -395,6 +407,10 @@ def inert(bench, stem, race, off, base, n):
 
 # ---------------------------------------------------------------- the walk on the healing lattice
 
+# The healing lattice's ends, j from -LATTICE_END to LATTICE_END: scales 0.17 to 5.9.
+LATTICE_END = 60
+
+
 def lattice(j):
     return round(STEP ** j, 6)
 
@@ -404,26 +420,33 @@ def heal_side(bench, stem, race, off, role, bosses, start, n, one_n):
     two scales) out to the two around this side's line, so most sides of a preset compare at the very same scales.
     HPS, useful HPS and mana left at the encounter's own damage are from one_n fights (the pilot's)."""
     line = LINE
-    per, one, js = {}, {}, {}
+    per, one, js, caps = {}, {}, {}, {}
     for boss in bosses:
-        j, pts = start[boss], {}
+        j, pts = min(max(start[boss], -LATTICE_END), LATTICE_END - 1), {}
 
         def F(j):
             k = lattice(j)
             if k not in pts:
                 pts[k] = bench.heal(stem, race, off, boss, role, k, n)[:, 0]
             return np.asarray(pts[k], dtype=float).mean()
+        # Walk down until the lower scale is under the line, or up until the upper one is over it, never past the
+        # lattice's ends: a walk that reaches an end without crossing is flagged, and its carry is that end, a bound.
         if F(j) >= line:
-            while F(j - 1) >= line and j > -60:
+            while j > -LATTICE_END and F(j - 1) >= line:
                 j -= 1
-            j -= 1
+            if j > -LATTICE_END:
+                j -= 1
+            else:
+                caps[boss] = 'floored'
         else:
-            while F(j + 1) < line and j < 60:
+            while j + 1 < LATTICE_END and F(j + 1) < line:
                 j += 1
+            if F(j + 1) < line:
+                caps[boss] = 'saturated'
         F(j), F(j + 1)
         per[boss], js[boss] = {lattice(j): pts[lattice(j)], lattice(j + 1): pts[lattice(j + 1)]}, j
         one[boss] = bench.heal(stem, race, off, boss, role, 1.0, one_n)
-    return HealSide(role, per, one), js
+    return HealSide(role, per, one, caps), js
 
 
 # ---------------------------------------------------------------- a preset

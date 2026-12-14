@@ -124,7 +124,7 @@ func main() {
 		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, 100*o.StopCast, team(setup, standPaths), fight.Description)
 	header := []string{"Healer", "HPS", "EHPS", "Overheal", "EH per mana", "Mana left", "OOM at", "Tank DTPS", "Raid DTPS", "Tank died", "Other died", "Tank deaths", "Other deaths", "First death", "Tank scares", "Raid scares"}
 	if *carry {
-		header = append(header, "Carry", "Carry SE", "Death floor")
+		header = append(header, "Carry", "Carry SE", "Death floor", "Capped")
 	}
 	var names []string
 	var influence [][]float64
@@ -170,6 +170,12 @@ func main() {
 			if err != nil {
 				fail(err)
 			}
+			// A carry the search never bracketed is only a bound: said on stderr, flagged in the table.
+			capped := "-"
+			if w := c.Warning(); w != "" {
+				fmt.Fprintf(os.Stderr, "%s: %s\n", path, w)
+				capped = map[bool]string{true: "saturated", false: "floored"}[c.Saturated]
+			}
 			// The fights at the carry: each one's pull on it, for its error and the paired gaps below.
 			inf := healscore.Influence(run(b, c.K, false).Failures, c.Slope())
 			se := "-"
@@ -177,7 +183,7 @@ func main() {
 				se = fmt.Sprintf("%.4f", healscore.PairedSE(inf, nil))
 			}
 			floor := run(b, c.K, true)
-			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)))
+			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)), capped)
 			names = append(names, row[0])
 			influence = append(influence, inf)
 		}
