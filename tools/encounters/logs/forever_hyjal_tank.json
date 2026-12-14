@@ -82,18 +82,18 @@
     "tick": false,
     "school": "8",
     "name": "Thorns Aura",
-    "per_minute": 49.301635959267024,
+    "per_minute": 58.397878756179765,
     "outcomes": {
-     "hit": 157,
-     "partial resist": 636,
-     "miss": 7,
+     "hit": 190,
+     "partial resist": 749,
+     "miss": 11,
      "block": 13
     },
     "landed_median": 120.0,
-    "landed_p05": 40,
+    "landed_p05": 42,
     "landed_p95": 152,
-    "unmitigated_p05": 145,
-    "unmitigated_median": 159,
+    "unmitigated_p05": 144,
+    "unmitigated_median": 158.0,
     "unmitigated_p95": 172,
     "first_median": 1.251,
     "first_tanked_median": 0.497,
@@ -106,16 +106,16 @@
     "tick": false,
     "school": "8",
     "name": "Wild Slash",
-    "per_minute": 2.8501560763659906,
+    "per_minute": 3.09272255095033,
     "outcomes": {
-     "partial resist": 40,
-     "hit": 7
+     "partial resist": 43,
+     "hit": 8
     },
-    "landed_median": 5060,
+    "landed_median": 5010,
     "landed_p05": 3985,
     "landed_p95": 5693,
     "unmitigated_p05": 6326,
-    "unmitigated_median": 6326,
+    "unmitigated_median": 6326.0,
     "unmitigated_p95": 6326,
     "first_median": 12.814,
     "first_tanked_median": 11.82,
@@ -147,7 +147,7 @@
    }
   },
   "dtps": 827.7277737097359,
-  "boss_dtps": 791.6844169737913,
+  "boss_dtps": 828.3614786245874,
   "hps_effective": 834.3346780612268,
   "hps_total": 1052.450452007465,
   "absorbs_ps": 34.90531569268647,
@@ -247,19 +247,19 @@
     "tick": false,
     "school": "1",
     "name": "Gruesome Wail",
-    "per_minute": 2.7489655445017993,
+    "per_minute": 3.0184719704333487,
     "outcomes": {
-     "hit": 17,
+     "hit": 18,
+     "block": 26,
      "miss": 3,
-     "block": 22,
      "dodge": 7,
      "parry": 2
     },
-    "landed_median": 658,
+    "landed_median": 657.5,
     "landed_p05": 545,
     "landed_p95": 768,
     "unmitigated_p05": 2010,
-    "unmitigated_median": 2010,
+    "unmitigated_median": 2010.0,
     "unmitigated_p95": 2010,
     "first_median": 18.072499999999998,
     "first_tanked_median": 16.746000000000002,
@@ -272,10 +272,10 @@
     "tick": false,
     "school": "1",
     "name": "Mournful Blow",
-    "per_minute": 1.6170385555892939,
+    "per_minute": 1.6709398407756035,
     "outcomes": {
+     "dodge": 6,
      "parry": 3,
-     "dodge": 5,
      "block": 15,
      "hit": 7
     },
@@ -293,7 +293,7 @@
    }
   },
   "dtps": 690.2463827745867,
-  "boss_dtps": 639.9987063691556,
+  "boss_dtps": 642.8491860007582,
   "hps_effective": 594.9399270176599,
   "hps_total": 779.569795875833,
   "absorbs_ps": 19.64881515991613,
@@ -434,9 +434,9 @@
     "tick": false,
     "school": "64",
     "name": "Phasic Rend",
-    "per_minute": 2.724077641554113,
+    "per_minute": 2.830904215732706,
     "outcomes": {
-     "hit": 47,
+     "hit": 49,
      "resist": 4
     },
     "landed_median": 818,
@@ -576,10 +576,31 @@
     "gap_median": 1.499,
     "gap_p10": 1.006,
     "gap_p90": 10.817
+   },
+   "1291143": {
+    "id": 1291143,
+    "tick": false,
+    "school": "64",
+    "name": "Arcane Bloom",
+    "per_minute": 0.05341328708929633,
+    "outcomes": {
+     "hit": 1
+    },
+    "landed_median": 2679,
+    "landed_p05": 2679,
+    "landed_p95": 2679,
+    "unmitigated_p05": 2977,
+    "unmitigated_median": 2977,
+    "unmitigated_p95": 2977,
+    "first_median": 188.308,
+    "first_tanked_median": 187.281,
+    "gap_median": 52.458,
+    "gap_p10": 15.796,
+    "gap_p90": 126.249
    }
   },
   "dtps": 682.7651346548968,
-  "boss_dtps": 633.8109668161052,
+  "boss_dtps": 637.6433701647621,
   "hps_effective": 593.7581232707448,
   "hps_total": 707.3023085222679,
   "absorbs_ps": 19.586652375644967,
@@ -699,14 +720,14 @@
     "tick": false,
     "school": "8",
     "name": "Lightning Aura",
-    "per_minute": 16.523114657182923,
+    "per_minute": 16.73770056182166,
     "outcomes": {
-     "partial resist": 286,
-     "hit": 90,
+     "partial resist": 289,
+     "hit": 92,
      "block": 6,
      "miss": 3
     },
-    "landed_median": 143.0,
+    "landed_median": 143,
     "landed_p05": 50,
     "landed_p95": 169,
     "unmitigated_p05": 178,
@@ -723,9 +744,9 @@
     "tick": false,
     "school": "1",
     "name": "Rupture",
-    "per_minute": 4.978392987618751,
+    "per_minute": 5.021310168546498,
     "outcomes": {
-     "miss": 9,
+     "miss": 10,
      "block": 54,
      "hit": 25,
      "parry": 12,
@@ -997,8 +1018,23 @@
     0.8328537797541198
    ]
   },
+  "heal_states": {
+   "off": {
+    "seconds": 501.5,
+    "gross_ps": 741.3280159521436,
+    "effective_ps": 287.6311066799601,
+    "damage_ps": 270.9551345962114
+   },
+   "tanking": {
+    "seconds": 1393.0,
+    "gross_ps": 824.4644651830581,
+    "effective_ps": 588.5204594400574,
+    "damage_ps": 626.6956209619526
+   },
+   "bleeds": []
+  },
   "dtps": 623.5165408179943,
-  "boss_dtps": 514.1721472502783,
+  "boss_dtps": 514.6699865490402,
   "hps_effective": 602.1716808835789,
   "hps_total": 844.3905277489974,
   "absorbs_ps": 17.555272858495258,
@@ -1121,23 +1157,66 @@
     "tick": false,
     "school": "32",
     "name": "Umbral Fire",
-    "per_minute": 1.0313866229155009,
+    "per_minute": 1.1459851365727787,
     "outcomes": {
      "resist": 5,
-     "hit": 3,
+     "hit": 4,
      "block": 1
     },
-    "landed_median": 2967.5,
+    "landed_median": 3159,
     "landed_p05": 2536,
     "landed_p95": 3228,
     "unmitigated_p05": 3085,
-    "unmitigated_median": 3159,
+    "unmitigated_median": 3163.5,
     "unmitigated_p95": 3228,
     "first_median": 93.34,
     "first_tanked_median": 92.243,
     "gap_median": 31.565,
     "gap_p10": 31.547,
     "gap_p90": 32.7
+   },
+   "1270650": {
+    "id": 1270650,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Fire",
+    "per_minute": 1.0313866229155009,
+    "outcomes": {
+     "hit": 7,
+     "resist": 2
+    },
+    "landed_median": 2547,
+    "landed_p05": 2282,
+    "landed_p95": 2791,
+    "unmitigated_p05": 2725,
+    "unmitigated_median": 2791,
+    "unmitigated_p95": 2830,
+    "first_median": 9.8845,
+    "first_tanked_median": 8.7825,
+    "gap_median": 32.716,
+    "gap_p10": 31.6,
+    "gap_p90": 110.494
+   },
+   "1271047": {
+    "id": 1271047,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Venting",
+    "per_minute": 1.0313866229155009,
+    "outcomes": {
+     "partial resist": 9
+    },
+    "landed_median": 2233,
+    "landed_p05": 1953,
+    "landed_p95": 2512,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 112.8245,
+    "first_tanked_median": 96.0385,
+    "gap_median": 4.005,
+    "gap_p10": 3.991,
+    "gap_p90": 8.003
    },
    "1271100": {
     "id": 1271100,
@@ -1182,48 +1261,27 @@
     "gap_p10": 1.003,
     "gap_p90": 14.872
    },
-   "1271047": {
-    "id": 1271047,
-    "tick": false,
-    "school": "32",
-    "name": "Umbral Venting",
-    "per_minute": 0.6875910819436671,
-    "outcomes": {
-     "partial resist": 6
-    },
-    "landed_median": 2233.0,
-    "landed_p05": 1953,
-    "landed_p95": 2512,
-    "unmitigated_p05": 0,
-    "unmitigated_median": 0,
-    "unmitigated_p95": 0,
-    "first_median": 112.8245,
-    "first_tanked_median": 96.0385,
-    "gap_median": 4.005,
-    "gap_p10": 3.991,
-    "gap_p90": 8.003
-   },
-   "1270650": {
-    "id": 1270650,
+   "1270830": {
+    "id": 1270830,
     "tick": false,
     "school": "64",
-    "name": "Lunar Fire",
-    "per_minute": 0.5729925682863893,
+    "name": "Lunar Expulsion",
+    "per_minute": 0.6875910819436671,
     "outcomes": {
-     "hit": 4,
-     "resist": 1
+     "partial resist": 3,
+     "hit": 3
     },
-    "landed_median": 2628.0,
-    "landed_p05": 2282,
-    "landed_p95": 2791,
-    "unmitigated_p05": 2725,
-    "unmitigated_median": 2775.0,
-    "unmitigated_p95": 2812,
-    "first_median": 9.8845,
-    "first_tanked_median": 8.7825,
-    "gap_median": 32.716,
-    "gap_p10": 31.6,
-    "gap_p90": 110.494
+    "landed_median": 3227.0,
+    "landed_p05": 2904,
+    "landed_p95": 3639,
+    "unmitigated_p05": 3639,
+    "unmitigated_median": 3725,
+    "unmitigated_p95": 3772,
+    "first_median": 21.954,
+    "first_tanked_median": 12.7355,
+    "gap_median": 37.1005,
+    "gap_p10": 26.094,
+    "gap_p90": 107.498
    },
    "1294848": {
     "id": 1294848,
@@ -1245,27 +1303,6 @@
     "gap_median": 3.002,
     "gap_p10": 2.986,
     "gap_p90": 3.012
-   },
-   "1270830": {
-    "id": 1270830,
-    "tick": false,
-    "school": "64",
-    "name": "Lunar Expulsion",
-    "per_minute": 0.22919702731455574,
-    "outcomes": {
-     "partial resist": 2
-    },
-    "landed_median": 3165.0,
-    "landed_p05": 2904,
-    "landed_p95": 3426,
-    "unmitigated_p05": 0,
-    "unmitigated_median": 0,
-    "unmitigated_p95": 0,
-    "first_median": 21.954,
-    "first_tanked_median": 12.7355,
-    "gap_median": 37.1005,
-    "gap_p10": 26.094,
-    "gap_p90": 107.498
    },
    "1271008": {
     "id": 1271008,
@@ -1329,6 +1366,27 @@
     "gap_median": 1.212,
     "gap_p10": 1.212,
     "gap_p90": 1.212
+   },
+   "1294728": {
+    "id": 1294728,
+    "tick": false,
+    "school": "64",
+    "name": "Starfall",
+    "per_minute": 0.11459851365727787,
+    "outcomes": {
+     "partial resist": 1
+    },
+    "landed_median": 3182,
+    "landed_p05": 3182,
+    "landed_p95": 3182,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 23.71,
+    "first_tanked_median": 40.666,
+    "gap_median": 19.389,
+    "gap_p10": 18.233,
+    "gap_p90": 123.756
    }
   },
   "swaps": {
@@ -2008,8 +2066,23 @@
     0.8662658433539161
    ]
   },
+  "heal_states": {
+   "tanking": {
+    "seconds": 558.5,
+    "gross_ps": 765.3625783348255,
+    "effective_ps": 507.0008952551477,
+    "damage_ps": 595.5810205908684
+   },
+   "off": {
+    "seconds": 514.0,
+    "gross_ps": 452.4046692607004,
+    "effective_ps": 260.988326848249,
+    "damage_ps": 262.2451361867704
+   },
+   "bleeds": []
+  },
   "dtps": 620.3847836093565,
-  "boss_dtps": 619.2636281507429,
+  "boss_dtps": 683.778771389335,
   "hps_effective": 556.5515015270252,
   "hps_total": 829.0151976728862,
   "absorbs_ps": 24.405663458544943,
@@ -2110,10 +2183,11 @@
     "tick": false,
     "school": "64",
     "name": "Moonfire",
-    "per_minute": 0.8565677330934943,
+    "per_minute": 1.1420903107913256,
     "outcomes": {
      "partial resist": 2,
-     "hit": 1
+     "hit": 1,
+     "miss": 1
     },
     "landed_median": 1675,
     "landed_p05": 1642,
@@ -2126,10 +2200,31 @@
     "gap_median": 3.0035,
     "gap_p10": 2.99,
     "gap_p90": 11.085
+   },
+   "1289941": {
+    "id": 1289941,
+    "tick": false,
+    "school": "8",
+    "name": "Cyclonic Winds",
+    "per_minute": 0.5710451553956628,
+    "outcomes": {
+     "hit": 2
+    },
+    "landed_median": 29.0,
+    "landed_p05": 29,
+    "landed_p95": 29,
+    "unmitigated_p05": 29,
+    "unmitigated_median": 29.0,
+    "unmitigated_p95": 29,
+    "first_median": 139.954,
+    "first_tanked_median": 19.607999999999997,
+    "gap_median": 23.079,
+    "gap_p10": 1.196,
+    "gap_p90": 66.785
    }
   },
   "dtps": 803.6223297690598,
-  "boss_dtps": 743.1581652319156,
+  "boss_dtps": 743.4341703903568,
   "hps_effective": 659.7284680286093,
   "hps_total": 808.4714548802946,
   "absorbs_ps": 38.740655083967425,
@@ -2288,6 +2383,29 @@
     "gap_p10": 2.985,
     "gap_p90": 14.131
    },
+   "1287976": {
+    "id": 1287976,
+    "tick": false,
+    "school": "1",
+    "name": "Serrated Barb",
+    "per_minute": 1.6117767151990545,
+    "outcomes": {
+     "hit": 6,
+     "block": 1,
+     "miss": 1
+    },
+    "landed_median": 2399,
+    "landed_p05": 2199,
+    "landed_p95": 2840,
+    "unmitigated_p05": 2721,
+    "unmitigated_median": 2747.0,
+    "unmitigated_p95": 2840,
+    "first_median": 12.795,
+    "first_tanked_median": 10.9665,
+    "gap_median": 3.0025,
+    "gap_p10": 2.985,
+    "gap_p90": 14.131
+   },
    "1288847": {
     "id": 1288847,
     "tick": false,
@@ -2309,37 +2427,16 @@
     "gap_p10": 16.486,
     "gap_p90": 58.259
    },
-   "1287976": {
-    "id": 1287976,
-    "tick": false,
-    "school": "1",
-    "name": "Serrated Barb",
-    "per_minute": 1.208832536399291,
-    "outcomes": {
-     "hit": 5,
-     "miss": 1
-    },
-    "landed_median": 2399,
-    "landed_p05": 2199,
-    "landed_p95": 2746,
-    "unmitigated_p05": 2721,
-    "unmitigated_median": 2746,
-    "unmitigated_p95": 2809,
-    "first_median": 12.795,
-    "first_tanked_median": 10.9665,
-    "gap_median": 3.0025,
-    "gap_p10": 2.985,
-    "gap_p90": 14.131
-   },
    "1288908": {
     "id": 1288908,
     "tick": false,
     "school": "1",
     "name": "Pierce Armor",
-    "per_minute": 1.208832536399291,
+    "per_minute": 1.4103046257991727,
     "outcomes": {
      "hit": 5,
-     "block": 1
+     "block": 1,
+     "miss": 1
     },
     "landed_median": 327.5,
     "landed_p05": 281,
@@ -2395,10 +2492,31 @@
     "gap_median": 3.007,
     "gap_p10": 1.002,
     "gap_p90": 70.438
+   },
+   "1289375": {
+    "id": 1289375,
+    "tick": false,
+    "school": "16",
+    "name": "Biting Chill",
+    "per_minute": 0.6044162681996454,
+    "outcomes": {
+     "resist": 3
+    },
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 0.044,
+    "first_tanked_median": 1.202,
+    "gap_median": 1.239,
+    "gap_p10": 1.026,
+    "gap_p90": 1.757
    }
   },
   "dtps": 1136.6551603717833,
-  "boss_dtps": 1119.0062053403535,
+  "boss_dtps": 1136.1548380164402,
   "hps_effective": 973.2680116047924,
   "hps_total": 1253.7708859399345,
   "absorbs_ps": 32.60825766937087,
@@ -2498,19 +2616,19 @@
     "tick": false,
     "school": "1",
     "name": "Putrid Strike",
-    "per_minute": 3.785512259827713,
+    "per_minute": 4.524148798330681,
     "outcomes": {
-     "hit": 13,
-     "dodge": 5,
+     "hit": 16,
+     "dodge": 6,
      "miss": 4,
-     "block": 16,
+     "block": 20,
      "parry": 3
     },
-    "landed_median": 3634,
-    "landed_p05": 1649,
-    "landed_p95": 4398,
+    "landed_median": 3633.5,
+    "landed_p05": 2361,
+    "landed_p95": 4334,
     "unmitigated_p05": 11164,
-    "unmitigated_median": 11164,
+    "unmitigated_median": 11164.0,
     "unmitigated_p95": 11164,
     "first_median": 9.019,
     "first_tanked_median": 8.572,
@@ -2523,17 +2641,17 @@
     "tick": false,
     "school": "8",
     "name": "Rotting Breath",
-    "per_minute": 2.5852278847603896,
+    "per_minute": 2.8622165866990024,
     "outcomes": {
-     "hit": 19,
+     "hit": 22,
      "resist": 8,
      "miss": 1
     },
-    "landed_median": 3416,
+    "landed_median": 3922.0,
     "landed_p05": 2616,
     "landed_p95": 7591,
     "unmitigated_p05": 3163,
-    "unmitigated_median": 3163,
+    "unmitigated_median": 3163.0,
     "unmitigated_p95": 3163,
     "first_median": 15.729,
     "first_tanked_median": 14.212,
@@ -2543,7 +2661,7 @@
    }
   },
   "dtps": 906.3624304835299,
-  "boss_dtps": 818.7308993207621,
+  "boss_dtps": 881.9812694084444,
   "hps_effective": 811.2799032386134,
   "hps_total": 1008.5174025846123,
   "absorbs_ps": 32.82316117972566,
@@ -2684,17 +2802,17 @@
     "tick": false,
     "school": "1",
     "name": "Vicious Bite",
-    "per_minute": 2.682079139621522,
+    "per_minute": 3.657380644938439,
     "outcomes": {
-     "hit": 13,
-     "block": 2,
-     "dodge": 5,
+     "hit": 17,
+     "block": 5,
+     "dodge": 6,
      "parry": 1,
      "miss": 1
     },
-    "landed_median": 3515,
-    "landed_p05": 2963,
-    "landed_p95": 4044,
+    "landed_median": 3645.0,
+    "landed_p05": 2805,
+    "landed_p95": 4417,
     "unmitigated_p05": 11722,
     "unmitigated_median": 12308,
     "unmitigated_p95": 12308,
@@ -2709,17 +2827,17 @@
     "tick": false,
     "school": "1",
     "name": "Boiling Scream",
-    "per_minute": 0.3657380644938439,
+    "per_minute": 1.8286903224692195,
     "outcomes": {
-     "hit": 2,
+     "hit": 14,
      "miss": 1
     },
-    "landed_median": 417.5,
-    "landed_p05": 409,
-    "landed_p95": 426,
-    "unmitigated_p05": 1296,
-    "unmitigated_median": 1307.5,
-    "unmitigated_p95": 1319,
+    "landed_median": 406.0,
+    "landed_p05": 327,
+    "landed_p95": 525,
+    "unmitigated_p05": 1269,
+    "unmitigated_median": 1343.0,
+    "unmitigated_p95": 1536,
     "first_median": 14.114,
     "first_tanked_median": 12.919,
     "gap_median": 2.0,
@@ -2731,8 +2849,9 @@
     "tick": false,
     "school": "32",
     "name": "Rotting Spit",
-    "per_minute": 0.3657380644938439,
+    "per_minute": 0.48765075265845853,
     "outcomes": {
+     "resist": 1,
      "hit": 3
     },
     "landed_median": 1674,
@@ -3568,8 +3687,37 @@
     0.575794976041818
    ]
   },
+  "heal_states": {
+   "tanking": {
+    "seconds": 343.0,
+    "gross_ps": 638.469387755102,
+    "effective_ps": 519.2478134110787,
+    "damage_ps": 790.600583090379
+   },
+   "off": {
+    "seconds": 616.0,
+    "gross_ps": 450.4626623376623,
+    "effective_ps": 308.112012987013,
+    "damage_ps": 221.45941558441558
+   },
+   "tanking_bleeding": {
+    "seconds": 225.0,
+    "gross_ps": 926.0577777777778,
+    "effective_ps": 869.5466666666666,
+    "damage_ps": 1125.9066666666668
+   },
+   "off_bleeding": {
+    "seconds": 211.5,
+    "gross_ps": 867.7304964539007,
+    "effective_ps": 811.243498817967,
+    "damage_ps": 633.7021276595744
+   },
+   "bleeds": [
+    1263129
+   ]
+  },
   "dtps": 989.9635379468481,
-  "boss_dtps": 957.4555196477536,
+  "boss_dtps": 1019.9235810633021,
   "hps_effective": 733.249958600483,
   "hps_total": 810.0671434130066,
   "absorbs_ps": 32.65431352489203,
@@ -3657,22 +3805,44 @@
     "tick": false,
     "school": "32",
     "name": "Shrouding Bolt",
-    "per_minute": 1.6594985548533419,
+    "per_minute": 3.3189971097066837,
     "outcomes": {
-     "resist": 4,
-     "hit": 2
+     "hit": 6,
+     "resist": 6
     },
-    "landed_median": 5300.0,
+    "landed_median": 5621.5,
     "landed_p05": 4984,
-    "landed_p95": 5616,
+    "landed_p95": 5933,
     "unmitigated_p05": 6025,
-    "unmitigated_median": 6407.5,
-    "unmitigated_p95": 6790,
+    "unmitigated_median": 6670.0,
+    "unmitigated_p95": 9894,
     "first_median": 6.266,
     "first_tanked_median": 5.1395,
     "gap_median": 26.726,
     "gap_p10": 16.966,
     "gap_p90": 58.261
+   },
+   "1269554": {
+    "id": 1269554,
+    "tick": false,
+    "school": "32",
+    "name": "Haunt",
+    "per_minute": 1.6594985548533419,
+    "outcomes": {
+     "partial resist": 5,
+     "hit": 1
+    },
+    "landed_median": 454.0,
+    "landed_p05": 327,
+    "landed_p95": 694,
+    "unmitigated_p05": 1043,
+    "unmitigated_median": 1043,
+    "unmitigated_p95": 1043,
+    "first_median": 23.271,
+    "first_tanked_median": 23.55,
+    "gap_median": 1.994,
+    "gap_p10": 1.003,
+    "gap_p90": 52.848
    },
    "1269546": {
     "id": 1269546,
@@ -4145,8 +4315,23 @@
     0.5911396335783046
    ]
   },
+  "heal_states": {
+   "tanking": {
+    "seconds": 262.5,
+    "gross_ps": 744.4609523809523,
+    "effective_ps": 516.2971428571428,
+    "damage_ps": 505.0857142857143
+   },
+   "off": {
+    "seconds": 765.5,
+    "gross_ps": 320.35401698236444,
+    "effective_ps": 133.83409536250815,
+    "damage_ps": 179.8249510124102
+   },
+   "bleeds": []
+  },
   "dtps": 584.1573204630001,
-  "boss_dtps": 584.1573204630001,
+  "boss_dtps": 702.4472993965879,
   "hps_effective": 521.4513236805834,
   "hps_total": 796.1075539452273,
   "absorbs_ps": 73.22998345111164,

@@ -73,7 +73,9 @@ $W procrate sod_enh.json --ability 408505 --triggers 1,17364,408507
 $W --site sod sample -o mc.json --zone 2012 --reports 60 --class Priest
 $W --site sod tank mc.json --difficulty 3 --encounter 100664 --encounter 100670 -o mc_tank.json
 # --swaps ENC adds a boss's tank swaps: every tank's stretches on him each kill and its health taking him
-# back (one more query a kill, the boss's damage done with includeResources' hit points).
+# back (one more query a kill, the boss's damage done with includeResources' hit points), and the main tank's
+# healing in each state (heal_states: tanking or off the boss, bleeding or clean). --bleed ENC:SPELL names a DoT
+# whose ticks make it bleeding (Gharalis: --bleed 3345:1263129).
 ```
 
 # The raid side of the same boss fights (docs/healing_sim.md): damage on the non-tanks by
@@ -94,7 +96,9 @@ events with `overheal` and `absorbed` events.
 
 Everything is measured while the boss is on the main tank: stretches of his swings on it no more
 than 6 s apart. Tank swaps, air phases and knockbacks fall outside them, so the rates are the main
-tank's own. By encounter it prints:
+tank's own. A boss ability's hit counts within 2 s of a stretch (`EDGE_MS`): the logs'
+tanks swapped right after a bite or a bolt, and the stretches alone left out 87 of Gharalis's 534
+ability hits on the main tanks and 50 of Anara's 140. Ticks and white swings keep the stretches. By encounter it prints:
 
 - the fight length (kills' median and spread), the main tanks' classes, and their time on the boss
 - the white swings on the main tank: a second, gaps, outcomes, the normal hit after mitigation and

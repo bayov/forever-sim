@@ -473,6 +473,9 @@ def pctl(xs, p):
     return xs[min(len(xs) - 1, max(0, round(p / 100 * (len(xs) - 1))))]
 
 
+EDGE_MS = 2000
+
+
 def tanking_windows(swing_times):
     """The stretches the boss swung at the tank: [(start, end)] in ms, each swing's gap included."""
     out = []
@@ -533,7 +536,11 @@ def tank_fight(code, fight_id):
             'tanking': sum(e - s for s, e in windows) / 1000,
             'tank': actors.get(mt, {}).get('name'), 'tank_class': actors.get(mt, {}).get('subType'),
             'boss': boss_evs, 'mt': mt, 'windows': windows,
-            'on_tank': [e for e in boss_evs if e['targetID'] == mt and inside(e['timestamp'], windows)],
+            # A boss ability cast at the tank counts a few seconds either side of its stretch too (EDGE_MS): the boss
+            # bites or casts as he turns to it or leaves it, and the windows (first swing to a gap past the last) left
+            # out 87 of Gharalis's 534 ability hits on his main tanks and 50 of Anara's 140. Ticks keep the windows.
+            'on_tank': [e for e in boss_evs if e['targetID'] == mt and inside(e['timestamp'], windows if (
+                e.get('tick') or e.get('abilityGameID') == WHITE) else [(s - EDGE_MS, t + EDGE_MS) for s, t in windows])],
             'taken': taken, 'heals': heals, 'names': names, 'schools': schools, 'actors': actors,
             'stints': [(e - s) / 1000 for s, e in windows]}
 
@@ -568,6 +575,45 @@ def swap_profile(f):
                            'swings': sum(1 for t in times if s0 <= t < e0), 'health_start': start, 'health_end': end})
     stints.sort(key=lambda x: x['start'])
     return {'report': f'{f["code"]}:{f["fight"]}', 'seconds': f['seconds'], 'tanks': len(tanks), 'stints': stints}
+
+
+def heal_states(f, bleeds=()):
+    """The main tank's damage taken and healing taken in each state over a whole kill, sampled every 0.5 s: tanking
+    (the boss swung at it within 2 s) or off the boss, and bleeding (a tick of one of bleeds on it within 1 s) or
+    clean. Healing is others' (the tank's own is left out, as the sim's tank makes its own), gross (with overheal)
+    and effective (with absorbs), each landed on the state at its time, so a
+    state's rate is how hard the raid healed the tank in it: real healers react to a bite and its bleed. One query
+    past tank_fight's, cached: every event on the main tank."""
+    mt = f['mt']
+    evs = [e for e in wcl.events(f['code'], f['fight'], data_type='All', target_id=mt) if e.get('targetID') == mt]
+    swings = sorted(e['timestamp'] for e in f['boss'] if e['targetID'] == mt and e.get('abilityGameID') == WHITE)
+    ticks = sorted(e['timestamp'] for e in evs if e['type'] == 'damage' and e.get('tick') and e.get('abilityGameID') in bleeds)
+
+    def near(xs, t, w):
+        i = bisect.bisect_left(xs, t)
+        return any(0 <= j < len(xs) and abs(t - xs[j]) < w for j in (i - 1, i))
+
+    def state(t):
+        return ('tanking' if near(swings, t, 2000) else 'off') + ('_bleeding' if near(ticks, t, 1000) else '')
+    out = collections.defaultdict(lambda: {'seconds': 0.0, 'gross': 0.0, 'effective': 0.0, 'damage': 0.0})
+    end = f['start'] + 1000 * f['seconds']
+    for t in range(f['start'], int(end), 500):
+        out[state(t)]['seconds'] += 0.5
+    for e in evs:
+        if e['type'] not in ('heal', 'absorbed', 'damage'):
+            continue
+        if e['type'] != 'damage' and e.get('sourceID') == mt:
+            continue  # the tank's own heals and shields: the sim's tank makes its own
+        o = out[state(e['timestamp'])]
+        if e['type'] == 'heal':
+            o['gross'] += e.get('amount', 0) + e.get('overheal', 0)
+            o['effective'] += e.get('amount', 0)
+        elif e['type'] == 'absorbed':
+            o['gross'] += e.get('amount', 0)
+            o['effective'] += e.get('amount', 0)
+        else:
+            o['damage'] += e.get('amount', 0) + e.get('absorbed', 0)
+    return dict(out)
 
 
 def ability_timers(fs, ab):
@@ -714,6 +760,22 @@ def cmd_tank(a):
                   f'stretches a kill (median), a stretch median {median(swaps["stint_seconds"]):.1f} s '
                   f'({pctl(swaps["stint_seconds"], 10):.1f} to {pctl(swaps["stint_seconds"], 90):.1f}), health taking him back '
                   f'median {100 * median(back):.0f}% ({len(back)} stretches), handing him over {100 * median(given):.0f}%')
+        # The main tank's healing and damage taken in each state over the whole kill (heal_states).
+        states = None
+        if enc in (a.swaps or ()):
+            bleeds = {int(b.split(':')[1]) for b in (a.bleed or ()) if int(b.split(':')[0]) == enc}
+            states = collections.defaultdict(lambda: collections.Counter())
+            for f in fs:
+                try:
+                    for k, v in heal_states(f, bleeds).items():
+                        states[k].update(v)
+                except RuntimeError as err:
+                    print(f'{f["code"]}:{f["fight"]}: no states ({err})', file=sys.stderr)
+            states = {k: {'seconds': v['seconds'], **{f'{x}_ps': v[x] / v['seconds'] for x in ('gross', 'effective', 'damage')}}
+                      for k, v in states.items() if v['seconds'] > 0}
+            states['bleeds'] = sorted(bleeds)
+            print('main tank by state (gross heal, damage taken a second): ' + ', '.join(
+                f'{k} {v["seconds"]:.0f} s {v["gross_ps"]:.0f} {v["damage_ps"]:.0f}' for k, v in sorted(states.items()) if k != 'bleeds'))
         for (ab, tick), evs in sorted(abil.items(), key=lambda x: -len(x[1])):
             oc = collections.Counter(HIT_NAMES.get(e['hitType'], e['hitType']) for e in evs)
             landed = [e['amount'] + e.get('absorbed', 0) for e in evs if e['hitType'] in LANDED]
@@ -793,7 +855,7 @@ def cmd_tank(a):
                          'unmitigated_median': median(raws), 'unmitigated_p95': pctl(raws, 95),
                          'unmitigated_max': max(raws, default=0), 'unmitigated_hits': len(raws),
                          'unmitigated_rel_p05': pctl(rel, 5), 'unmitigated_rel_p95': pctl(rel, 95), 'unmitigated_rel_hits': len(rel),
-                         'abilities': abilities, **({'swaps': swaps} if swaps else {}), 'dtps': dmg / max(secs, 1), 'boss_dtps': boss_dmg / max(secs, 1),
+                         'abilities': abilities, **({'swaps': swaps} if swaps else {}), **({'heal_states': states} if states else {}), 'dtps': dmg / max(secs, 1), 'boss_dtps': boss_dmg / max(secs, 1),
                          'hps_effective': eff / max(secs, 1), 'hps_total': (eff + over) / max(secs, 1),
                          'absorbs_ps': absorbs / max(secs, 1), 'hps_raw': raw_hps, 'own_share': own / max(eff + over, 1),
                          'heals_ps': heals_ps, 'healers_median': hc, 'deaths': deaths,
@@ -874,6 +936,8 @@ def main():
     s.add_argument('--swaps', type=int, action='append',
                    help="this encounter's tank swaps too (repeat for more): every tank's stretches and its health taking "
                         "the boss back, one more query a kill")
+    s.add_argument('--bleed', action='append', metavar='ENCOUNTER:SPELL',
+                   help="with --swaps, a DoT whose ticks make the main tank's state bleeding for heal_states (repeat for more)")
     s.add_argument('-o', '--out', help='also write the numbers to this JSON file')
 
     wclraid.add_parser(analysis)

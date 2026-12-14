@@ -172,36 +172,58 @@
     "tick": false,
     "school": "32",
     "name": "Shrouding Bolt",
-    "per_minute": 1.3478683822570778,
+    "per_minute": 2.7920130775325185,
     "outcomes": {
-     "hit": 16,
-     "resist": 10,
+     "hit": 35,
+     "resist": 21,
      "block": 2
     },
-    "landed_median": 6232.0,
-    "landed_p05": 5471,
-    "landed_p95": 7789,
-    "unmitigated_p05": 6157,
-    "unmitigated_median": 7180.0,
-    "unmitigated_p95": 8653,
+    "landed_median": 6090,
+    "landed_p05": 3636,
+    "landed_p95": 7937,
+    "unmitigated_p05": 3260,
+    "unmitigated_median": 7086,
+    "unmitigated_p95": 9138,
     "first_median": 6.340999999999999,
     "first_tanked_median": 5.175000000000001,
     "gap_median": 29.097,
     "gap_p10": 16.775,
     "gap_p90": 66.79
    },
+   "1269554": {
+    "id": 1269554,
+    "tick": false,
+    "school": "32",
+    "name": "Haunt",
+    "per_minute": 1.9736644168764355,
+    "outcomes": {
+     "partial resist": 38,
+     "hit": 3
+    },
+    "landed_median": 511,
+    "landed_p05": 291,
+    "landed_p95": 709,
+    "unmitigated_p05": 962,
+    "unmitigated_median": 1011,
+    "unmitigated_p95": 1043,
+    "first_median": 25.268,
+    "first_tanked_median": 21.9345,
+    "gap_median": 1.992,
+    "gap_p10": 1.002,
+    "gap_p90": 50.23
+   },
    "1289435": {
     "id": 1289435,
     "tick": false,
     "school": "32",
     "name": "Tortured Mind",
-    "per_minute": 0.24069078254590676,
+    "per_minute": 0.2888289390550881,
     "outcomes": {
-     "partial resist": 5
+     "partial resist": 6
     },
-    "landed_median": 1295,
+    "landed_median": 1410.5,
     "landed_p05": 903,
-    "landed_p95": 2067,
+    "landed_p95": 2110,
     "unmitigated_p05": 0,
     "unmitigated_median": 0,
     "unmitigated_p95": 0,
@@ -216,15 +238,16 @@
     "tick": false,
     "school": "32",
     "name": "Shriek",
-    "per_minute": 0.0962763130183627,
+    "per_minute": 0.1925526260367254,
     "outcomes": {
-     "hit": 2
+     "hit": 3,
+     "resist": 1
     },
-    "landed_median": 3229.0,
-    "landed_p05": 2791,
+    "landed_median": 2791,
+    "landed_p05": 2701,
     "landed_p95": 3667,
     "unmitigated_p05": 2791,
-    "unmitigated_median": 3432.5,
+    "unmitigated_median": 3070,
     "unmitigated_p95": 4074,
     "first_median": 105.889,
     "first_tanked_median": 95.427,
@@ -253,26 +276,26 @@
     "gap_p10": 1.011,
     "gap_p90": 69.554
    },
-   "1269554": {
-    "id": 1269554,
+   "1294620": {
+    "id": 1294620,
     "tick": false,
     "school": "32",
-    "name": "Haunt",
+    "name": "Aura of Fear",
     "per_minute": 0.04813815650918135,
     "outcomes": {
-     "partial resist": 1
+     "resist": 1
     },
-    "landed_median": 709,
-    "landed_p05": 709,
-    "landed_p95": 709,
+    "landed_median": 0,
+    "landed_p05": 0,
+    "landed_p95": 0,
     "unmitigated_p05": 0,
     "unmitigated_median": 0,
     "unmitigated_p95": 0,
-    "first_median": 25.268,
-    "first_tanked_median": 21.9345,
-    "gap_median": 1.992,
-    "gap_p10": 1.002,
-    "gap_p90": 50.23
+    "first_median": 77.685,
+    "first_tanked_median": 73.44,
+    "gap_median": 2.0,
+    "gap_p10": 1.011,
+    "gap_p90": 69.554
    }
   },
   "swaps": {
@@ -3112,8 +3135,23 @@
     0.49589948085170416
    ]
   },
+  "heal_states": {
+   "off": {
+    "seconds": 4608.5,
+    "gross_ps": 343.3386134317023,
+    "effective_ps": 164.0811543886297,
+    "damage_ps": 186.4170554410329
+   },
+   "tanking": {
+    "seconds": 1500.0,
+    "gross_ps": 684.1426666666666,
+    "effective_ps": 462.8066666666667,
+    "damage_ps": 515.1486666666667
+   },
+   "bleeds": []
+  },
   "dtps": 606.5897124748027,
-  "boss_dtps": 606.101912488843,
+  "boss_dtps": 717.6091382267107,
   "hps_effective": 506.7608035060624,
   "hps_total": 753.1808289791703,
   "absorbs_ps": 37.84220713447595,
