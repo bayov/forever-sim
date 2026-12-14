@@ -538,6 +538,38 @@ def tank_fight(code, fight_id):
             'stints': [(e - s) / 1000 for s, e in windows]}
 
 
+def swap_profile(f):
+    """How a kill's tanks traded the boss: every tank's stretches on him, in order, with its health
+    (a share of its maximum) at the first boss hit of each stretch, before that hit, and after the last.
+
+    A tank is a player the boss swung at 10 times or more and for 5% or more of his swings. One query a
+    boss past tank_fight's: his damage done again with the targets' hit points (includeResources).
+    """
+    sources = sorted({e['sourceID'] for e in f['boss'] if e.get('abilityGameID') == WHITE})
+    res = []
+    for b in sources:
+        res += [e for e in wcl.events(f['code'], f['fight'], data_type='DamageDone', source_id=b, hostility='Enemies',
+                                      resources=True) if e.get('sourceID') == b and e['type'] == 'damage']
+    swings = collections.Counter(e['targetID'] for e in f['boss'] if e.get('abilityGameID') == WHITE)
+    total = sum(swings.values())
+    tanks = [t for t, n in swings.most_common() if n >= max(10, 0.05 * total)]
+    stints = []
+    for i, t in enumerate(tanks):
+        times = [e['timestamp'] for e in f['boss'] if e['targetID'] == t and e.get('abilityGameID') == WHITE]
+        on = sorted((e for e in res if e['targetID'] == t and e.get('maxHitPoints')), key=lambda e: e['timestamp'])
+        for n, (s0, e0) in enumerate(tanking_windows(times)):
+            inside_ = [e for e in on if s0 <= e['timestamp'] < e0]
+            start = end = None
+            if inside_:
+                first, last = inside_[0], inside_[-1]
+                start = min(1, (first['hitPoints'] + first.get('amount', 0)) / first['maxHitPoints'])
+                end = last['hitPoints'] / last['maxHitPoints']
+            stints.append({'tank': i, 'nth': n, 'start': (s0 - f['start']) / 1000, 'seconds': (e0 - s0) / 1000,
+                           'swings': sum(1 for t in times if s0 <= t < e0), 'health_start': start, 'health_end': end})
+    stints.sort(key=lambda x: x['start'])
+    return {'report': f'{f["code"]}:{f["fight"]}', 'seconds': f['seconds'], 'tanks': len(tanks), 'stints': stints}
+
+
 def ability_timers(fs, ab):
     """When a boss ability is used: its first use after the pull and the gaps between uses, in s.
 
@@ -662,6 +694,26 @@ def cmd_tank(a):
             print('abilities on the tank (a minute of tanking, outcomes, after mitigation, before it, '
                   'first use and gap between uses on anyone):')
         abilities = {}
+        # A boss that trades tanks (--swaps): each kill's stretches on every tank, and their health on taking him.
+        swaps = None
+        if enc in (a.swaps or ()):
+            kills = []
+            for f in fs:
+                try:
+                    kills.append(swap_profile(f))
+                except RuntimeError as err:  # a report made private since tank read it
+                    print(f'{f["code"]}:{f["fight"]}: no swaps ({err})', file=sys.stderr)
+            all_st = [s for k in kills for s in k['stints']]
+            back = [s['health_start'] for s in all_st if s['nth'] > 0 and s['health_start'] is not None]
+            given = [s['health_end'] for s in all_st if s['health_end'] is not None]
+            swaps = {'kills': kills, 'tanks_median': median([k['tanks'] for k in kills]),
+                     'stints_median': median([len(k['stints']) for k in kills]),
+                     'stint_seconds': [s['seconds'] for s in all_st],
+                     'retake_health': back, 'handoff_health': given}
+            print(f'tank swaps: {median([k["tanks"] for k in kills]):.1f} tanks and {median([len(k["stints"]) for k in kills]):.0f} '
+                  f'stretches a kill (median), a stretch median {median(swaps["stint_seconds"]):.1f} s '
+                  f'({pctl(swaps["stint_seconds"], 10):.1f} to {pctl(swaps["stint_seconds"], 90):.1f}), health taking him back '
+                  f'median {100 * median(back):.0f}% ({len(back)} stretches), handing him over {100 * median(given):.0f}%')
         for (ab, tick), evs in sorted(abil.items(), key=lambda x: -len(x[1])):
             oc = collections.Counter(HIT_NAMES.get(e['hitType'], e['hitType']) for e in evs)
             landed = [e['amount'] + e.get('absorbed', 0) for e in evs if e['hitType'] in LANDED]
@@ -741,7 +793,7 @@ def cmd_tank(a):
                          'unmitigated_median': median(raws), 'unmitigated_p95': pctl(raws, 95),
                          'unmitigated_max': max(raws, default=0), 'unmitigated_hits': len(raws),
                          'unmitigated_rel_p05': pctl(rel, 5), 'unmitigated_rel_p95': pctl(rel, 95), 'unmitigated_rel_hits': len(rel),
-                         'abilities': abilities, 'dtps': dmg / max(secs, 1), 'boss_dtps': boss_dmg / max(secs, 1),
+                         'abilities': abilities, **({'swaps': swaps} if swaps else {}), 'dtps': dmg / max(secs, 1), 'boss_dtps': boss_dmg / max(secs, 1),
                          'hps_effective': eff / max(secs, 1), 'hps_total': (eff + over) / max(secs, 1),
                          'absorbs_ps': absorbs / max(secs, 1), 'hps_raw': raw_hps, 'own_share': own / max(eff + over, 1),
                          'heals_ps': heals_ps, 'healers_median': hc, 'deaths': deaths,
@@ -819,6 +871,9 @@ def main():
     s.add_argument('--min-size', type=int, default=10,
                    help='only fights with this many players or more (default 10, which drops soloed bosses)')
     s.add_argument('--top', type=int, default=8, help='heal spells to list')
+    s.add_argument('--swaps', type=int, action='append',
+                   help="this encounter's tank swaps too (repeat for more): every tank's stretches and its health taking "
+                        "the boss back, one more query a kill")
     s.add_argument('-o', '--out', help='also write the numbers to this JSON file')
 
     wclraid.add_parser(analysis)

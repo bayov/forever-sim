@@ -110,6 +110,12 @@ def landed(e):
     return e.get('amount', 0) + e.get('absorbed', 0)
 
 
+def raw_of(e):
+    """An event's damage before armor, resistance and absorbs: its unmitigatedAmount, or what landed when
+    the logs give none."""
+    return e.get('unmitigatedAmount') or landed(e)
+
+
 def casts(evs):
     """Split one ability's hits from one source into casts: [(time, [events])]."""
     out = []
@@ -207,6 +213,30 @@ def summarize(name, enc, fs, top):
             dropped.append(f'{fs[0]["names"].get(ab, ab)} ({cls.most_common(1)[0][0]}, {100 * amt / max(dmg_others, 1):.1f}%)')
             continue
         rows.append((amt, ab, src, tick, fe))
+    # The unmitigated damage of what landed (an event fully resisted, missed or avoided is left out, as a
+    # sim event that lands every time stands for the ones that land), by ability and by school.
+    raw_others = sum(raw_of(e) for r in rows for _, e in r[4] if landed(e) > 0)
+    by_school = collections.defaultdict(lambda: [0.0, 0.0])
+    for amt, ab, src, tick, fe in rows:
+        sc = str(fs[0]['schools'].get(ab))
+        by_school[sc][0] += amt
+        by_school[sc][1] += sum(raw_of(e) for _, e in fe if landed(e) > 0)
+    # What the add tanks took (the tank of an enemy the logs don't mark a boss, such as Sylvestris
+    # Dusksong herself before her Stormwraith comes), by ability, over the fights' whole time.
+    add_abil = collections.defaultdict(list)
+    for f in fs:
+        for e in f['taken']:
+            if e['targetID'] in f['add_tanks'] and not friendly(f, e):
+                add_abil[(e.get('abilityGameID'), bool(e.get('tick')))].append((f, e))
+    add_rows = []
+    for (ab, tick), fe in sorted(add_abil.items(), key=lambda x: -sum(landed(e) for _, e in x[1])):
+        src = collections.Counter(f['actors'].get(e.get('sourceID'), {}).get('name') for f, e in fe).most_common(1)[0][0]
+        add_rows.append({'ability': ab, 'name': fs[0]['names'].get(ab, '?'), 'source': src, 'tick': tick,
+                         'school': next((f['schools'].get(ab) for f in fs if f['schools'].get(ab)), None),
+                         'hits': len(fe), 'fights': len({id(f) for f, _ in fe}),
+                         'hit_types': {str(k): v for k, v in collections.Counter(e.get('hitType') for _, e in fe).items()},
+                         'dtps': sum(landed(e) for _, e in fe) / tot_secs,
+                         'raw_dtps': sum(raw_of(e) for _, e in fe if landed(e) > 0) / tot_secs})
     if dropped:
         print('left out as self damage: ' + ', '.join(dropped))
     rows.sort(key=lambda r: -r[0])
@@ -264,7 +294,8 @@ def summarize(name, enc, fs, top):
                          'hit_fraction_p90': pct(targets, .9), 'hits_per_target': med(hits_per_target),
                          'first': med(firsts), 'gap': med(gaps), 'gap_p10': pct(gaps, .1), 'gap_p90': pct(gaps, .9),
                          'landed_median': med(land), 'raw_p05': pct(raw, .05), 'raw_median': med(raw),
-                         'raw_p95': pct(raw, .95), 'hit_types': {str(k): v for k, v in hit_types.items()}})
+                         'raw_p95': pct(raw, .95), 'hit_types': {str(k): v for k, v in hit_types.items()},
+                         'raw_dtps_each': sum(raw_of(e) for e in evs if landed(e) > 0) / max(others_secs, 1)})
 
     # Deaths.
     d_tank = [sum(1 for e in f['deaths'] if e['targetID'] in f['tanks']) for f in fs]
@@ -318,6 +349,10 @@ def summarize(name, enc, fs, top):
             'dtps_others_total': dmg_others / tot_secs, 'dtps_others_each': dmg_others / max(others_secs, 1),
             'dtps_tanks_total': dmg_tanks / tot_secs, 'dtps_add_tanks_total': add_dmg / tot_secs,
             'add_tanks_median': med(nadd), 'dtps_friendly_total': dmg_friendly / tot_secs, 'abilities': out_abil,
+            'raw_dtps_others_each': raw_others / max(others_secs, 1),
+            'schools_others_each': {k: {'landed': v[0] / max(others_secs, 1), 'raw': v[1] / max(others_secs, 1)}
+                                    for k, v in sorted(by_school.items())},
+            'add_tank_abilities': add_rows, 'seconds_total': tot_secs,
             'deaths_others_mean': statistics.mean(d_other), 'deaths_tanks_mean': statistics.mean(d_tank),
             'deathless_fights': sum(1 for a, b in zip(d_tank, d_other) if a + b == 0),
             'killers': dict(killers.most_common(10)),

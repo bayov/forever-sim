@@ -171,12 +171,14 @@ def report_meta(code):
 
 
 def events(code, fight=None, data_type='All', source_id=None, target_id=None, ability_id=None,
-           hostility=None):
+           hostility=None, resources=False):
     """Every event of one fight (or of the whole report when fight is None), page by page.
 
     Each page is one cached query. With source_id we also get the events of that player's
     pets, so callers check sourceID themselves. hostility is the API's hostilityType: None for its
-    default (Friendlies), 'Enemies' for what enemies do, such as a boss's damage done.
+    default (Friendlies), 'Enemies' for what enemies do, such as a boss's damage done. resources asks for
+    the units' hit points on each event (the API's includeResources: hitPoints and maxHitPoints of the
+    event's resourceActor, the target of a damage event).
     """
     meta = report_meta(code)
     if fight is None:
@@ -189,11 +191,15 @@ def events(code, fight=None, data_type='All', source_id=None, target_id=None, ab
             'dst': target_id, 'ab': ability_id}
     if hostility:
         args['host'] = hostility
+    if resources:
+        args['res'] = True
     while start is not None:
         args['start'] = start
         # The hostility argument is only in the query when asked for, so the cached answers of
         # the queries without it stay valid.
         host_arg, host_use = (', $host: HostilityType', ', hostilityType: $host') if hostility else ('', '')
+        if resources:
+            host_arg, host_use = host_arg + ', $res: Boolean', host_use + ', includeResources: $res'
         d = query('''query($code: String!, $fights: [Int], $start: Float, $end: Float,
                            $dt: EventDataType, $src: Int, $dst: Int, $ab: Float''' + host_arg + ''') {
             reportData { report(code: $code) {

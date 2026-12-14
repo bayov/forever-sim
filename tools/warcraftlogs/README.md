@@ -72,6 +72,8 @@ $W procrate sod_enh.json --ability 408505 --triggers 1,17364,408507
 # Sample boss fights first, from any spec's rankings: only the fights matter, not the player.
 $W --site sod sample -o mc.json --zone 2012 --reports 60 --class Priest
 $W --site sod tank mc.json --difficulty 3 --encounter 100664 --encounter 100670 -o mc_tank.json
+# --swaps ENC adds a boss's tank swaps: every tank's stretches on him each kill and its health taking him
+# back (one more query a kill, the boss's damage done with includeResources' hit points).
 ```
 
 # The raid side of the same boss fights (docs/healing_sim.md): damage on the non-tanks by
@@ -152,6 +154,10 @@ reports and logs with under 80% of the raid in them. By encounter it prints:
 - deaths a kill, tanks apart, and what killed them
 - the healers (Warcraft Logs' healer role, their share of the healing and classes), HPS each, the
   raid's healing and overheal, and the healing on the tanks and on the rest
+
+`-o` also has each ability's and each school's unmitigated damage on each non-tank a second
+(`raw_dtps_each`, `schools_others_each`, `raw_dtps_others_each`: the unmitigatedAmount of the hits that
+landed) and what the add tanks took by ability (`add_tank_abilities`).
 
 `--difficulty`, `--encounter` and `--min-size` pick fights as `tank`'s do. `-o` writes what
 `tools/encounters/raid_from_logs.py` puts in the encounter files.
