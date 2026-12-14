@@ -224,7 +224,9 @@ On each boss:
 - **Weight**: ⅓ for Max threat, 1 for Balanced, 3 for Max survival.
 
 The score is the average over the four bosses, and what the pages show is each tank's gap to the best of its setup.
-Every tank fights the same fights, so the luck in a gap is far smaller than the luck in either score.
+Every tank fights the same fights on a boss, so the luck in a gap is far smaller than the luck in either score. Each
+boss has fights of its own, so the luck on one boss doesn't carry over to the next, and the average's luck is the
+four bosses' put together.
 
 # Rotation
 

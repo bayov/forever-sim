@@ -11,8 +11,12 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
-// The tank tools' -seed is spaced apart (tankscore.Seed), so two seeds run disjoint iterations and give
-// clearly different results, while one seed reproduces its own (finding tank_rotations-20261104-13).
+// The tank tools' -seed is spaced apart (tankscore.Seed) and each boss runs its own window of it
+// (tankscore.BossSeed), so two seeds, or two bosses' seeds, run different iterations, while one seed
+// reproduces its own (finding tank_rotations-20261104-13). An iteration is told apart by what it
+// gives: its SafeDPS and the least healing it lives through together, so two runs that only
+// happen to share a few SafeDPS values don't pass for the same iterations, and two that shift the
+// same iterations by one don't pass for different ones.
 func TestSeedsDisjoint(t *testing.T) {
 	sim.RegisterAll()
 	data, err := os.ReadFile("req/warrior_protection_balanced.json")
@@ -24,7 +28,8 @@ func TestSeedsDisjoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	const iters = 300
-	run := func(seed int64) []float64 {
+	type fight [2]float64 // SafeDPS, the least healing it lives through
+	run := func(seed int64) []fight {
 		rsr := &proto.RaidSimRequest{}
 		if err := protojson.Unmarshal(data, rsr); err != nil {
 			t.Fatal(err)
@@ -37,39 +42,60 @@ func TestSeedsDisjoint(t *testing.T) {
 		if res.Error != nil {
 			t.Fatal(res.Error.Message)
 		}
-		return res.RaidMetrics.Parties[0].Players[0].TankScore.SafeDpsEach
+		ts := res.RaidMetrics.Parties[0].Players[0].TankScore
+		if len(ts.SafeDpsEach) != iters || len(ts.SurviveHps) != iters {
+			t.Fatalf("%d SafeDPS and %d survive HPS values, want %d of each", len(ts.SafeDpsEach), len(ts.SurviveHps), iters)
+		}
+		out := make([]fight, iters)
+		for i := range out {
+			out[i] = fight{ts.SafeDpsEach[i], ts.SurviveHps[i]}
+		}
+		return out
 	}
-	// How many of b's iterations also appear in a, by value.
-	shared := func(a, b []float64) int {
-		seen := map[float64]bool{}
+	// How many of b's iterations also appear somewhere in a, and how many at the same place.
+	shared := func(a, b []fight) (anywhere, same int) {
+		seen := map[fight]bool{}
 		for _, v := range a {
 			seen[v] = true
 		}
-		n := 0
-		for _, v := range b {
+		for i, v := range b {
 			if seen[v] {
-				n++
+				anywhere++
+			}
+			if a[i] == v {
+				same++
 			}
 		}
-		return n
+		return anywhere, same
 	}
-	h1, h1again, h2 := run(tankscore.Seed(1)), run(tankscore.Seed(1)), run(tankscore.Seed(2))
 	if tankscore.Seed(1) != 1 {
-		t.Errorf("the default seed 1 maps to %d, want 1 so earlier numbers stand", tankscore.Seed(1))
+		t.Errorf("the default seed 1 maps to %d, want 1", tankscore.Seed(1))
 	}
-	if len(h1) != iters {
-		t.Fatalf("%d per-iteration SafeDPS values, want %d", len(h1), iters)
-	}
-	for i := range h1 {
-		if h1[i] != h1again[i] {
-			t.Fatalf("seed 1 isn't reproducible: iteration %d %g vs %g", i, h1[i], h1again[i])
+	h1 := run(tankscore.BossSeed(1, enc.Name))
+	for i, v := range run(tankscore.BossSeed(1, enc.Name)) {
+		if v != h1[i] {
+			t.Fatalf("seed 1 isn't reproducible: iteration %d %v vs %v", i, h1[i], v)
 		}
 	}
-	if n := shared(h1, h2); n > iters/20 {
-		t.Errorf("spaced seeds 1 and 2 share %d of %d iterations", n, iters)
+	for _, c := range []struct {
+		name string
+		seed int64
+	}{
+		{"spaced seed 2", tankscore.BossSeed(2, enc.Name)},
+		{"another boss's seed 1", tankscore.BossSeed(1, "Gharalis the Abyssal")},
+		{"the plain seed 1", tankscore.Seed(1)},
+	} {
+		if n, same := shared(h1, run(c.seed)); n > iters/20 || same > iters/50 {
+			t.Errorf("%s shares %d of %d iterations with this boss's seed 1 (%d at the same place)", c.name, n, iters, same)
+		}
 	}
-	// The plain seeds overlap in all but one iteration, which tankscore.Seed is there to avoid.
-	if n := shared(run(1), run(2)); n < iters-5 {
+	// The plain seeds overlap in all but one iteration, shifted by one, which tankscore.Seed is there
+	// to avoid: the check above would see it.
+	p1, p2 := run(1), run(2)
+	if n, _ := shared(p1, p2); n < iters-5 {
 		t.Errorf("plain seeds 1 and 2 share only %d of %d iterations; is the sim still seeding iteration i with seed+i?", n, iters)
+	}
+	if p1[1] != p2[0] {
+		t.Errorf("plain seed 2's first iteration %v isn't seed 1's second %v", p2[0], p1[1])
 	}
 }

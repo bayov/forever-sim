@@ -291,6 +291,7 @@ func main() {
 			// With -durs, the encounter at those lengths (a swap boss's whole kill is then the
 			// -durs given, and its variation off).
 			tankscore.UseEncounter(setup.request, enc)
+			tankBoss = enc.Name
 			setup.request.Encounter.DurationVariation = 0
 			setup.request.Encounter.DurationQuantiles = nil
 			if enc.Healing != nil {

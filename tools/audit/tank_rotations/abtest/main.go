@@ -4,8 +4,9 @@
 //	abtest [-preset max_threat|balanced|max_survival] [-iters 1000] [-seed 1] A.json B.json [encounter.json ...]
 //
 // The preset is inferred from A's filename suffix when not given. Both runs use the same seed
-// (-seed, spaced apart by tankscore.Seed so two seeds share no iterations), so iteration k of each has
-// the same rolls, and tankscore's PairedDiff pairs them.
+// (-seed, spaced apart by tankscore.Seed so two seeds share no iterations, and each boss on its own
+// iterations, tankscore.BossSeed), so iteration k of each has the same rolls, and tankscore's
+// PairedDiff pairs them.
 package main
 
 import (
@@ -71,7 +72,6 @@ func main() {
 	fmt.Printf("%-13s %8s %8s %7s %6s %8s %8s\n", "boss", "scoreA", "scoreB", "diff", "se", "safeDiff", "needDiff")
 	var sum, sumSq float64
 	var n int
-	unpaired := false
 	for _, ep := range encs {
 		enc, err := tankscore.LoadEncounter(ep)
 		if err != nil {
@@ -87,7 +87,6 @@ func main() {
 		if !paired {
 			diff, se = sb.Value-sa.Value, math.Hypot(sa.StdErr, sb.StdErr)
 			note = " (unpaired)"
-			unpaired = true
 		}
 		need := fmt.Sprintf("%8.0f", sb.Needed-sa.Needed)
 		if sa.Needed < 0 || sb.Needed < 0 {
@@ -97,17 +96,10 @@ func main() {
 		sum += diff
 		sumSq += se * se
 		n++
+		// Each boss runs its own iterations (tankscore.BossSeed), so their errors are independent.
 	}
 	if n > 0 {
 		se := math.Sqrt(sumSq) / float64(n)
-		// The bosses share the seed, so their errors aren't independent: the mean's error is about
-		// 1.25 times the independent one for absolute scores (tankscore.SharedSeedSD) and 1.4 for
-		// paired differences (tankscore.SharedSeedGapSD, docs/tank_sim.md, Noise).
-		if unpaired {
-			se *= tankscore.SharedSeedSD
-		} else if n > 1 {
-			se *= tankscore.SharedSeedGapSD
-		}
 		fmt.Printf("%-13s %8s %8s %7.1f %6.1f\n", "scoring_mean", "", "", sum/float64(n), se)
 	}
 }
@@ -123,7 +115,7 @@ func runOne(path string, enc *tankscore.Encounter, iters int, seed int64) *proto
 		fail(fmt.Errorf("%s: %w", path, err))
 	}
 	rsr.SimOptions.Iterations = int32(iters)
-	rsr.SimOptions.RandomSeed = tankscore.Seed(seed)
+	rsr.SimOptions.RandomSeed = tankscore.BossSeed(seed, enc.Name)
 	tankscore.UseEncounter(rsr, enc)
 	h := enc.Healing
 	var hm *proto.HealingModel

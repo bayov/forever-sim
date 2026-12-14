@@ -106,14 +106,12 @@ BOSSES = ['gharalis', 'kathris', 'dusksong', 'anara']
 SCORED = list(BOSSES)
 ITERS = 1000
 HEAL_SEED = 101  # tools/healbench/main.go: SimOptions RandomSeed 101 (paired across the carry's bisection)
-TANK_SEED = 1  # tankbench's -seed default, tankscore.Seed(1) = 1: it overrides the requests' simOptions.randomSeed
-# How much the four-boss mean's error is understated when each boss's error is added in as if independent (mean_se):
-# every boss runs on the same seed, so their fights' rolls line up and the bosses' scores move together. Measured over 6
-# seeds of the 12 presets at 1000 fights (docs/tank_sim.md, Noise): the spread of the four-boss mean over the seeds
-# against mean_se of the per-boss errors, 1.24 for scores and 1.38 for the gaps between presets (each boss's own errors
-# held: 0.94 and 1.04). tools/tankscore's SharedSeedSD and SharedSeedGapSD, which rotopt and abtest use.
-SHARED_SEED_SD = 1.25
-GAP_SEED_SD = 1.4
+TANK_SEED = 1  # tankbench's -seed default: it overrides the requests' simOptions.randomSeed
+# Each boss runs its own iterations of the seed (tankscore.BossSeed: tankbench picks the boss's window by its name), the
+# same for every preset, so presets pair on a boss and the bosses' errors are independent: the four-boss mean's error is
+# the per-boss errors combined (mean_se). When the four shared their iterations, their mean spread 1.2 times that for
+# scores and 1.15 times for the gaps between presets over 12 seeds, which fudge factors made up for (the tank score
+# audit, 2026-12-14; docs/tank_sim.md, Noise).
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -1371,17 +1369,17 @@ def mean(xs):
     return round(sum(xs) / len(xs), 2) if xs and all(x is not None for x in xs) else None
 
 
-def mean_se(xs, shared=1.0):
-    """The error of the mean of independent figures with errors xs, times `shared` for runs that share their seed."""
-    return round(shared * math.sqrt(sum(x * x for x in xs)) / len(xs), 2) if xs and all(x is not None for x in xs) else None
+def mean_se(xs):
+    """The error of the mean of independent figures with errors xs (each boss runs its own iterations)."""
+    return round(math.sqrt(sum(x * x for x in xs)) / len(xs), 2) if xs and all(x is not None for x in xs) else None
 
 
 def gap_rows(stems, per, gaps):
     """Each preset's gap to the best preset of its setup (the presets sharing its weight), on each boss and over the
     four: {stem: {boss or 'mean': (gap, error, about even)}}. The best is the one with the highest score there; the gap
     is its score less the best's (0 for the best), with the bench's paired error (the -gaps lines; per boss), and over
-    the four bosses the mean of the per-boss gaps to the mean's best with their errors combined, times GAP_SEED_SD for
-    the seed the bosses share. About even: within 2 errors of the best. A preset or best no healing saves, or a pack
+    the four bosses the mean of the per-boss gaps to the mean's best with their errors combined as independent ones
+    (each boss runs its own iterations). About even: within 2 errors of the best. A preset or best no healing saves, or a pack
     from before the -gaps lines, has no gap (None)."""
     out = {s: {} for s in stems}
     for pick, key in SCORE_KEY.items():
@@ -1404,7 +1402,7 @@ def gap_rows(stems, per, gaps):
                     if sc[s] is None or any(x is None or x[0] is None for x in g):
                         out[s][where] = (None, None, False, best)
                         continue
-                    gap, se = mean([x[0] for x in g]), mean_se([x[1] for x in g], GAP_SEED_SD)
+                    gap, se = mean([x[0] for x in g]), mean_se([x[1] for x in g])
                 else:
                     x = gaps.get(where, {}).get((pick, best, s))
                     if sc[s] is None or x is None or x[0] is None:
@@ -1638,8 +1636,7 @@ def build():
                 agg = {}
                 for k in ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded'):
                     agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
-                    # the bosses share their seed: their errors don't add up as independent ones (SHARED_SEED_SD)
-                    agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc], SHARED_SEED_SD) if len(sc) == len(SCORED) else None
+                    agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc]) if len(sc) == len(SCORED) else None
                 for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi', 'safeDpsMean', 'logsScale'):
                     agg[k] = mean([r.get(k) for r in sc]) if len(sc) == len(SCORED) else None
                 agg['healingNone'] = sum(1 for r in sc if r['healingNone'])

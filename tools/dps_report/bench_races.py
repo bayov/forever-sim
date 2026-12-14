@@ -288,6 +288,8 @@ class TankSide:
         self.b, self.w = per_boss, w
 
     def n(self):
+    # Each boss's own resamples: the tank bench runs every boss on its own iterations (tankscore.BossSeed), so fight i of
+    # one boss has nothing to do with fight i of another, and their scores are independent.
         return min(len(a) for a in self.b.values())
 
     def score(self, n=None, w=None):

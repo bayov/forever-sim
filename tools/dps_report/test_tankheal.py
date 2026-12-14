@@ -512,7 +512,7 @@ class TankGaps(unittest.TestCase):
         self.assertEqual(g['a_balanced']['mean'][:3], (0.0, 0.0, False))
         gap, se, even, best = g['b_balanced']['mean']
         self.assertEqual((gap, best), (-10.0, 'a_balanced'))
-        self.assertAlmostEqual(se, round(tankheal.GAP_SEED_SD * 3.0 * 2 / 4, 2))  # four bosses' 3.0 errors, combined
+        self.assertAlmostEqual(se, round(3.0 * 2 / 4, 2))  # four bosses' independent 3.0 errors, combined
         self.assertEqual(even, 10 < 2 * se)
         self.assertEqual(g['c_balanced']['mean'][0], None)  # no healing saves it: no gap
         self.assertEqual(g['b_balanced']['kathris'][:2], (-10.0, 3.0))

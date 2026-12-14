@@ -531,10 +531,13 @@ and 2 would share all but one iteration. The tank tools (tankbench, abtest and r
 `-seed`, default 1) space the seeds a billion apart (`tankscore.Seed`: start at 1 + (seed − 1) × 10⁹), so different
 `-seed` values run disjoint iterations for any count under a billion, and the default seed 1 still starts at 1, so
 numbers benched before stand; the DPS sims keep the plain seed. One seed at 3,000 and at 10,000 iterations still shares the first
-3,000, so confirm a search's result on a different seed. The bosses of one run share their seed, so their scores
-correlate (0.11 to 0.14) and the six-boss mean's error, for absolute scores, is about 1.25 times the independent
-one: rotopt's mean over encounters and abtest's unpaired `scoring_mean` multiply it by 1.25
-(`tankscore.SharedSeedSD`). Paired differences don't need it.
+3,000, so confirm a search's result on a different seed. **Each boss runs its own iterations** (2026-12-14,
+`tankscore.BossSeed`): the seed's window moves by a slot of a million iterations picked from the boss's name
+(FNV-1a, 1,000 slots; `TestBossSlotsDistinct` checks the encounter files' bosses each get their own), the same for
+every preset and in every tool (tankbench, its `-first-seed`, rotopt, abtest, the report), so presets pair on a boss
+and the bosses' scores are independent. When every boss ran the same iterations, their scores correlated and the
+four-boss mean's error came out about 1.2 times the independent one, which the tools made up for with factors
+(`SharedSeedSD` 1.25, `SharedSeedGapSD` 1.4); they are gone (Noise, below).
 
 **First search with it** (2026-11-02): the warrior's talent search at Chromaggus (Anniversary), Balanced, 600
 iterations a candidate and 3,000 to confirm (789 sims, 73 s). It took Improved Thunder Clap's 3 points into Cruelty
@@ -805,14 +808,27 @@ the bench reports for it, pooled over the presets as the root of the mean varian
 | The four-boss mean score, per-boss errors added as independent | 1.24 (median 0.97) | 12 |
 | The four-boss mean gap, per-boss paired errors added as independent | 1.38 (median 1.11) | 9 |
 
-So each boss's errors hold, and the shortfall is the bosses moving together on their shared seed, most for the
-shaman (its Max survival four-boss mean spread 51 against 22). The four-boss errors take the factors: 1.25 for
-scores (`tankscore.SharedSeedSD`, which the Classic set had measured at 1.25 too; tankheal.py `SHARED_SEED_SD`) and
-1.4 for gaps (`tankscore.SharedSeedGapSD`, now also in rotopt's paired noise test over several encounters and
-abtest's paired mean; tankheal.py `GAP_SEED_SD`). Between presets of different classes pairing hardly helps (the
-Balanced warrior's gap to the paladin spread 7.7 over the seeds, its two scores 4.7 and 5.1): their fights part at the
-first roll that differs. It helps where builds stay alike, a preset's races and racials and a search's candidates, and
-the paired error is still the right one for a gap.
+So each boss's errors held, and the shortfall was the bosses moving together on their shared seed, most for the
+shaman (its Max survival four-boss mean spread 51 against 22). The four-boss errors took factors: 1.25 for scores
+(`tankscore.SharedSeedSD`) and 1.4 for gaps (`tankscore.SharedSeedGapSD`), in rotopt, abtest and tankheal.py.
+Re-measured over 12 seeds (the tank score audit, 2026-12-14) they were about 1.2 and 1.15.
+
+**Per-boss seeds** (2026-12-14): rather than a factor, each boss now runs its own iterations (`tankscore.BossSeed`,
+Seeds above), and the factors are gone. The same 8 seeds of the 12 presets, 1,000 fights, shared and per-boss seeds:
+
+| Figure | Shared seed | Per-boss seeds |
+|---|---|---|
+| A boss's score | 0.94 | 0.90 |
+| A boss's paired gap to the best of its setup | 0.90 | 0.92 |
+| The four-boss mean score, per-boss errors as independent | 1.21 (median 1.16) | 0.95 (median 0.89) |
+| The four-boss mean gap, per-boss paired errors as independent | 1.15 (median 1.02) | 0.83 (median 0.73) |
+| Bootstrap of the four-boss mean, same fights on every boss / each boss's own | 1.24 | 0.99 |
+| Fight-level SafeDPS correlation between two bosses (median) | 0.48 | −0.01 |
+
+The four-boss errors now match the spread across seeds as they are. Between presets of different classes pairing
+hardly helps (the Balanced warrior's gap to the paladin spread 7.7 over the seeds, its two scores 4.7 and 5.1): their
+fights part at the first roll that differs. It helps where builds stay alike, a preset's races and racials and a
+search's candidates, and the paired error is still the right one for a gap.
 
 ## Open decisions
 

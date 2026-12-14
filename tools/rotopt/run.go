@@ -144,8 +144,8 @@ type tankPart struct {
 // score over several fight lengths, it's the two errors added up.
 //
 // Over several encounters (or fight lengths) the score is their mean, so the paired error is the
-// root of the summed paired variances over their count, times tankscore.SharedSeedGapSD over
-// several tank encounters: their runs share the seed, so the bosses' paired errors aren't independent.
+// root of the summed paired variances over their count: each boss runs its own iterations
+// (tankscore.BossSeed), so the bosses' paired errors are independent.
 func gainNoise(a, b result) float64 {
 	if noise, ok := healGainNoise(a, b); ok {
 		return noise
@@ -167,9 +167,6 @@ func gainNoise(a, b result) float64 {
 			variance += se * se
 		}
 		if ok {
-			if n > 1 {
-				return tankscore.SharedSeedGapSD * math.Sqrt(variance) / float64(n)
-			}
 			return math.Sqrt(variance) / float64(n)
 		}
 	}
@@ -187,7 +184,6 @@ func gainNoise(a, b result) float64 {
 		mean := sum / float64(n)
 		return math.Sqrt(max(sumSq/float64(n)-mean*mean, 0) / float64(n))
 	}
-	// Over several tank encounters each stderr already carries tankscore.SharedSeedSD (combine).
 	return math.Hypot(a.stderr, b.stderr)
 }
 
@@ -221,6 +217,10 @@ func objectiveFor(duration float64) *tankscore.Objective {
 
 // tankObjective scores the player as a tank (-tank), nil for DPS.
 var tankObjective *tankscore.Objective
+
+// tankBoss is the name of the one -tank-encounter run at -durs's fight lengths, which picks the
+// runs' seed (tankscore.BossSeed); "" otherwise.
+var tankBoss string
 
 func (r result) String() string {
 	if r.leveling != nil {
@@ -267,10 +267,12 @@ func (s *setup) runRequest(rot *proto.APLRotation, duration float64, iterations 
 		healRefOnce.Do(func() { healReference(request) })
 		return healSlots[int(duration)].healRequest(request, iterations)
 	}
+	boss := tankBoss // the -tank-encounter of a run at -durs's lengths
 	if tankSlots != nil {
 		// The encounter's own fight and healing on a clone of the setup, so a gear or talent
 		// search's changes to the setup reach every encounter.
 		slot := tankSlots[int(duration)]
+		boss = slot.enc.Name
 		tankscore.UseEncounter(request, slot.enc)
 		tankscore.MakeTank(request, slot.enc.HealingModel(slot.healing), &proto.TankScoring{})
 	} else {
@@ -281,8 +283,9 @@ func (s *setup) runRequest(rot *proto.APLRotation, duration float64, iterations 
 	request.SimOptions.RandomSeed = simSeed
 	if tankSlots != nil || tankObjective != nil {
 		// A tank run's seed is spaced apart so different -seed values run disjoint iterations
-		// (tankscore.Seed; -seed 1 maps to itself). DPS runs keep the plain seed, so their numbers don't move.
-		request.SimOptions.RandomSeed = tankscore.Seed(simSeed)
+		// (tankscore.Seed), and each boss runs its own (tankscore.BossSeed), so the encounters'
+		// scores are independent. DPS runs keep the plain seed, so their numbers don't move.
+		request.SimOptions.RandomSeed = tankscore.BossSeed(simSeed, boss)
 	}
 	return request
 }

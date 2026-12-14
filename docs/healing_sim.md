@@ -550,7 +550,8 @@ healer objective pairs gains on it the same way.
   paired error, printed as a table below the carries. The report ships `carrySe` (heal_builds, heal_bosses and the
   race rows: the preset race's own, another race's added to its paired gap) and `carryPse` / `carryNormPse` by preset
   id. Over the four bosses the errors add as independent (each boss is its own fights; the seeds are shared, so the
-  mean's error is a little understated, as tankscore.SharedSeedSD says for the tanks).
+  mean's error is a little understated: on the tank side, before it gave each boss its own iterations, the four-boss
+  mean spread about 1.2 times its independent error; Open decisions 6).
 - Two presets whose gap is under twice its paired error are **about even** (`evenWith`, the Ranking's ≈).
 - **Seeds are disjoint**: fight i was the fight seed + i, so seeds 101 and 202 shared 899 of 1,000 fights. healbench
   spaces seeds a billion fights apart as the tank bench does (`tankscore.Seed`), and `-first-seed` gives a raw first
@@ -1045,3 +1046,10 @@ chooses how many healers.
 5. **Dusksong's tank side** (2026-12-14, The score, 1): the shared stretch model lands it over about 95% of her kill
    against the logs' 77% (240 of 310 s), since it draws no time before her first stretch or after her last. With the
    encounter worker.
+6. **Per-boss seeds** (2026-12-14, from the tank side): the tank tools now run each boss on its own iterations
+   (`tankscore.BossSeed`: the user seed's window moved by a slot picked from the boss's name, the same for every
+   preset, so presets still pair on a boss), and their fudge factors for the four-boss mean are gone. On the tank
+   bench over 8 seeds the four-boss mean's spread against its independent error went from 1.21 to 0.95 (scores) and
+   1.15 to 0.83 (gaps), and the bosses' fight-level SafeDPS correlation from 0.48 to 0. The heal side (healbench,
+   bench_races.py's HealSide) still runs every boss on the same seed and can take the same approach. For the heal
+   worker.
