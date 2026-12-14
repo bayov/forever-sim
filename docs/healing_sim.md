@@ -681,9 +681,15 @@ errors, so not taken. The other presets keep theirs: no variant beat them by 2 e
 -0.03%, the shaman's +0.25% ± 0.19, the paladin's +0.21% ± 0.67 at screening; the tank druid's and shaman's best
 -0.04% and +0.23%).
 
+**The retarget on the Dec 15 Priest tuning** (Penance's healing doubled, Soul Warding, Power Infusion on the shield;
+8b8cd1d6d): the old targeting against the retargeted presets at 800 fights, seed 303, both priests' stand-ins
+retargeted. The retarget still clears 2 errors, by less: Discipline +3.0% ± 0.5 (Gharalis +6.6%, Kathris +2.4%,
+Dusksong -0.7%, Anara +3.6%), Holy +1.3% ± 0.4 (+2.6%, +0.7%, -0.4%, +2.2%). Kept.
+
 The presets are both the request (tools/healbench/req) and the UI's APL (ui/*/apls), written from the same rotation.
-The class generators in orchestration/tools/healers keep their old defaults. A re-tuned preset is also a stand-in
-(the Holy priest and the paladin), so every tank healer's bench moved with them.
+The class generators in orchestration/tools/healers write them (priest_tuning/presets.sh's `target=mosthurt`,
+druid_restoration_apl.py's `rg_low=0.95`, paladin_holy_requests.py's tank defaults). A re-tuned preset is also a
+stand-in (the Holy priest and the paladin), so every tank healer's bench moved with them.
 
 ## Raid damage from the logs (2026-11-02)
 
