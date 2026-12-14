@@ -63,6 +63,9 @@ type Environment struct {
 	// (tank_swap_threat.go). Nil without a swap or a scored tank.
 	swapThreat *swapThreat
 
+	// The bosses melee nobody now: a gap between the logs' stretches (player_death.go).
+	swapGap map[*Unit]bool
+
 	// The simulation running in this environment, for what reads the time without being handed it
 	// (heal_comm.go). Set as each iteration starts.
 	sim *Simulation

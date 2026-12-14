@@ -165,6 +165,12 @@ func (env *Environment) raidDamageTargets(sim *Simulation, event *proto.RaidDama
 		return false
 	}
 
+	// In a gap between stretches the boss melees nobody, and what it does to its tanks waits with
+	// its melee: their rates are a second of tanking (registerSwapStretches).
+	if event.Who != proto.RaidDamageEvent_NotTanks && env.swapGap[boss] {
+		return nil
+	}
+
 	var group []*Unit
 	switch event.Who {
 	case proto.RaidDamageEvent_BossTarget:

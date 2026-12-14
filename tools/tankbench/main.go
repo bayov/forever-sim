@@ -125,6 +125,12 @@ func main() {
 			fight.Duration = *duration
 		}
 		for _, t := range fight.Targets {
+			if t.TankSwapSeconds > 0 && t.TankSwapStretchSeconds != nil {
+				fmt.Printf("Tank swaps: over the %g ± %g s fight the boss melees the tank or a copy of it for the logs' stretches (%g, %g, %g s at the 10th, 50th, 90th percentile), the tank's with a %g chance, and nobody between them (%g, %g, %g s), when his abilities on the tanks wait too; the tank's healer keeps healing it off the boss, and SafeDPS follows the holder's threat (taunt rules).\n",
+					fight.Duration, fight.DurationVariation, t.TankSwapStretchSeconds[0], t.TankSwapStretchSeconds[1], t.TankSwapStretchSeconds[2],
+					t.MainTankShare, t.TankSwapGapSeconds[0], t.TankSwapGapSeconds[1], t.TankSwapGapSeconds[2])
+				break
+			}
 			if t.TankSwapSeconds > 0 {
 				fmt.Printf("Tank swaps: the boss turns between the tank and a copy of it every %g s over the %g ± %g s fight; the tank's healer keeps healing it off the boss, and SafeDPS follows the holder's threat (taunt rules).\n",
 					t.TankSwapSeconds, fight.Duration, fight.DurationVariation)

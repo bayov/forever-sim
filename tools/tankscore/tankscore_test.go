@@ -483,6 +483,13 @@ func TestSwapFight(t *testing.T) {
 	if !SwapFight(fight, swaps) || fight.Duration != 210 || fight.DurationVariation != 45.5 {
 		t.Errorf("with swaps: %g ± %g s, want 210 ± 45.5", fight.Duration, fight.DurationVariation)
 	}
+	if got := fight.Targets[0].TankSwapStretchSeconds; got != nil {
+		t.Errorf("stretches from no figures: %v", got)
+	}
+	swaps.StretchSeconds, swaps.GapSeconds, swaps.MainTankShare = []float64{6, 11.3, 23.6}, []float64{0.2, 6, 43.1}, 0.72
+	if SwapFight(fight, swaps); fight.Targets[0].MainTankShare != 0.72 || len(fight.Targets[0].TankSwapGapSeconds) != 3 {
+		t.Errorf("the logs' stretches not set: %v", fight.Targets[0])
+	}
 	single := &proto.Encounter{Duration: 240, Targets: []*proto.Target{{}}}
 	if SwapFight(single, swaps) || single.Duration != 240 {
 		t.Errorf("without swaps the length moved to %g", single.Duration)

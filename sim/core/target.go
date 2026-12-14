@@ -165,6 +165,10 @@ type Target struct {
 
 	// Target.tank_swap_seconds: how often it turns to the next tank (player_death.go).
 	tankSwapEvery time.Duration
+	// Target.tank_swap_stretch_seconds and tank_swap_gap_seconds, each [10th, 50th, 90th]
+	// percentile, and main_tank_share: the logs' stretches and gaps in place of the timer.
+	tankSwapStretch, tankSwapGap []float64
+	mainTankShare                float64
 }
 
 func NewTarget(options *proto.Target, targetIndex int32) *Target {
@@ -210,6 +214,11 @@ func NewTarget(options *proto.Target, targetIndex int32) *Target {
 	target.PseudoStats.InFrontOfTarget = true
 	target.PseudoStats.DamageSpread = options.DamageSpread
 	target.tankSwapEvery = DurationFromSeconds(max(options.TankSwapSeconds, 0))
+	if len(options.TankSwapStretchSeconds) == 3 && len(options.TankSwapGapSeconds) == 3 {
+		target.tankSwapStretch = options.TankSwapStretchSeconds
+		target.tankSwapGap = options.TankSwapGapSeconds
+		target.mainTankShare = options.MainTankShare
+	}
 	target.PseudoStats.ClassicCrit = options.ClassicCrit
 	target.UsesMana = options.UsesMana
 

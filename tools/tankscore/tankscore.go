@@ -64,17 +64,25 @@ type Encounter struct {
 	Encounter *proto.Encounter `json:"-"`
 }
 
-// TankSwaps is an encounter file's tank swap figures from the logs (tools/encounters/README.md): the
-// kills' lengths, their 10th percentile, median and 90th percentile.
+// TankSwaps is an encounter file's tank swap figures from the logs (tools/encounters/README.md), each
+// [10th, 50th, 90th] percentile over the kills: the kills' lengths, his stretches on one tank and
+// the gaps between them, when he melees nobody, and the main tank's share of his melee.
 type TankSwaps struct {
-	KillSeconds []float64 `json:"killSeconds"`
+	KillSeconds    []float64 `json:"killSeconds"`
+	StretchSeconds []float64 `json:"stretchSeconds"`
+	GapSeconds     []float64 `json:"gapSeconds"`
+	MeleeSeconds   []float64 `json:"meleeSeconds"`
+	MainTankShare  float64   `json:"mainTankShare"`
 }
 
 // SwapFight sets a fight whose boss trades tanks (a target's tank_swap_seconds) to the whole kill,
-// the logs' median kill with half their 10th to 90th percentile spread as its variation, so the
-// two tanks trade him on the swap timer over all of it (SwapTanks). A file's own duration is then
-// one stint or the main tank's time on him, which a single tank was scored on before (docs/tank_sim.md,
-// Tank swaps). Without swaps or the figures it changes nothing and returns false.
+// the logs' median kill with half their 10th to 90th percentile spread as its variation, and has
+// the boss trade the two tanks (SwapTanks) the way the logs' raids did: a stretch on one tank, a gap
+// on nobody, the next stretch on the main tank with the logs' main tank share of his melee, else
+// on the other (Target.tank_swap_stretch_seconds, docs/tank_sim.md, Tank swaps). Without stretches
+// and gaps the tanks trade him on the swap timer. A file's own duration is one tank's time on him,
+// which a single tank was scored on before. Without swaps or the figures it changes nothing and
+// returns false.
 func SwapFight(fight *proto.Encounter, swaps *TankSwaps) bool {
 	if swaps == nil || len(swaps.KillSeconds) != 3 || swaps.KillSeconds[1] <= 0 {
 		return false
@@ -83,6 +91,11 @@ func SwapFight(fight *proto.Encounter, swaps *TankSwaps) bool {
 		if target.TankSwapSeconds > 0 {
 			fight.Duration = swaps.KillSeconds[1]
 			fight.DurationVariation = max(0, swaps.KillSeconds[2]-swaps.KillSeconds[0]) / 2
+			if len(swaps.StretchSeconds) == 3 && len(swaps.GapSeconds) == 3 && swaps.MainTankShare > 0 {
+				target.TankSwapStretchSeconds = swaps.StretchSeconds
+				target.TankSwapGapSeconds = swaps.GapSeconds
+				target.MainTankShare = swaps.MainTankShare
+			}
 			return true
 		}
 	}

@@ -88,6 +88,10 @@ func (env *Environment) registerTankSwaps() {
 		}
 		unit := &target.Unit
 		st := env.newSwapThreat(unit)
+		if target.tankSwapStretch != nil {
+			env.registerSwapStretches(target, st)
+			continue
+		}
 		unit.RegisterResetEffect(func(sim *Simulation) {
 			st.reset()
 			swap := &PendingAction{NextActionAt: every}

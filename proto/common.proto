@@ -1104,6 +1104,16 @@ message Target {
 	// make the tanks trade it. See docs/healing_sim.md.
 	double tank_swap_seconds = 16;
 
+	// The logs' swaps (tools/encounters/README.md, tankSwaps), each [10th, 50th, 90th] percentile.
+	// With both set, a mob with tank_swap_seconds trades its tanks by these instead of the timer:
+	// it melees one tank a stretch (tank_swap_stretch_seconds), then nobody for a gap
+	// (tank_swap_gap_seconds: casting, moving), when neither its melee nor its BossTarget and Tanks
+	// events land. Each stretch after the first goes to tank_index's tank with main_tank_share's
+	// chance, else to the next living tank. See docs/tank_sim.md, Tank swaps.
+	repeated double tank_swap_stretch_seconds = 19;
+	repeated double tank_swap_gap_seconds = 20;
+	double main_tank_share = 21;
+
 	// Custom Target AI parameters
 	repeated TargetInput target_inputs = 14;
 

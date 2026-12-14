@@ -596,14 +596,26 @@ three setups differ only in how much they weigh it.
 ### Tank swaps
 
 **A boss with `tankSwapSeconds` trades between the scored tank and a copy of it** (`tankscore.SwapTanks`): the
-copy takes the first free raid slot and the second place in `Raid.tanks`, and the engine's swap timer turns the boss
-from one to the other for the whole fight. The fight is the whole kill: with the encounter file's `tankSwaps`
-figures, the logs' median kill with half their 10th to 90th percentile spread as its variation
-(`tankscore.SwapFight`); without them, the file's own length (one stint on Gharalis, the main tank's time on Kathris).
-The copy has no healer and isn't scored, so it can't die. The scored
-tank's stand-in healer keeps healing it off the boss, as raids keep healing the tank waiting to taunt back, and it
-keeps taking what the boss puts on every tank (`Tanks` raid damage events, Boiling Scream). So healing needed and
-the chance of death see the stints and the rests between them, and DTPS is over the whole fight.
+copy takes the first free raid slot and the second place in `Raid.tanks`. The fight is the whole kill: with the
+encounter file's `tankSwaps` figures, the logs' median kill with half their 10th to 90th percentile spread as its
+variation (`tankscore.SwapFight`); without them, the file's own length (one stint on Gharalis, the main tank's time
+on Kathris).
+
+**The boss trades them the way the logs' raids did** (2026-12-14, `sim/core/tank_swap_stretches.go`,
+`Target.tank_swap_stretch_seconds`): he melees one tank for a stretch, then nobody for a gap, then the next stretch's
+tank. Each stretch and gap is drawn from the logs' `stretchSeconds` and `gapSeconds` (10th, 50th, 90th percentile,
+linear in the normal deviate on each side of the median, so the long tail stays). The first stretch is the scored
+tank's (the main tank), each later one is with the logs' `mainTankShare`, else the copy's, who taunts. In a gap his
+auto attacks stop and his `BossTarget` and `Tanks` events don't land (their rates are a second of tanking, so they
+come over his melee); a DoT already on a tank keeps ticking. Over many fights this gives Gharalis 102 s of melee in
+7.9 stretches (the logs: 90 s, 8), Kathris 74 s in 7.5 (68, 6), Anara 109 s in 6.9 (115, 7). Without stretches and
+gaps in the file the old timer turns him every `tankSwapSeconds`. A `share` on a `BossTarget` event is the chance a
+cast lands on the holder (`raidDamageTargets`), melee hits and DoTs included. Dusksong's `addTank` stays out: it
+is what the tank of an add took, not the boss's tank, and the proto has no `who` for it.
+
+The copy has no healer and isn't scored, so it can't die. The scored tank's stand-in healer keeps healing it off
+the boss and in the gaps, as raids keep healing the tank waiting to taunt back. So healing needed and the chance of
+death see the stretches and the rests between them, and DTPS is over the whole fight.
 
 **Threat after a swap follows taunt rules** (`sim/core/tank_swap_threat.go`): the tank taking the boss taunts, which
 raises its threat to the highest on the boss, and adds its own from there; the tank off the boss keeps its own
@@ -635,13 +647,26 @@ the paired error is still the right one for a gap.
 
 ## Open decisions
 
-- **The threat ceiling makes threat worthless for every preset today** (above): the Max threat presets now trade
+- **The threat ceiling made threat worthless for every preset** on the fixed swap timer (above; the swap fights of
+  2026-12-14 bring a few survival presets under it again, below): the Max threat presets now trade
   survival for nothing. Either the ceiling stays and the presets collapse toward survival, or a different need
   (more threat members, a burstier opening than the 60 s average) is the user's call.
-- **Gharalis over the whole kill** with the encounter files' new swap figures (the 210 s median kill, 28 s stints)
-  killed the Balanced tanks in 70 to 92% of fights at the logs' healing in a trial on the files in progress, where
-  the logs' main tanks died once in 6 kills: the stand-in healer doesn't react to a tank that took a bite, and the
-  stints are the logs' holds, not their shorter stretches. To check when those files land.
+- **Deaths at the logs' healing, under the logs' stretches and gaps** (2026-12-14, 200 fights, the four presets
+  of each setup; the logs' main tanks in brackets): Gharalis 5 to 92%, Balanced 50 to 68% (1 in 6 kills);
+  Kathris 0 to 42%, Balanced 0 to 3% (1 in 4); Dusksong 0 to 42%, Balanced 0% (0); Anara 0.5 to 26%, Balanced 4 to
+  9% (0). Not calibrated away, since the swap model now matches the logs' melee time and stretches. What's left:
+  - Gharalis: the logs' tanks land 0.29 of the unmitigated physical damage (melee hits 1,397 of 4,866, Vicious
+    Bite 3,515 of 12,000, its bleed 411 of 1,409 a tick), the bench's warrior and bear about 0.37 to 0.39, so about
+    30% more per hit. The stand-in healer also doesn't react to a bite and its 20-tick bleed, which real healers
+    do. And Boiling Scream, a Tanks DoT, ticks over the whole kill (75 ticks a fight against the logs' 33 over the
+    main tank's tanking).
+  - Anara: her eight once-a-fight events (`firstAt` 43.5 s, no `everySeconds`) can all land on the holder at once:
+    a 6.5% death floor for the Balanced paladin. The old 30 s timer hid it by having the copy hold at 43.5 s.
+  - Kathris dies less than the logs: Shrouding Bolt lands on 64% of casts, and what killed the logs' tanks isn't
+    in the file.
+- **The threat ceiling binds again for a few survival presets** under the swap fights: SafeDPS's 5th percentile
+  is under 1,150 for the Max survival shaman on Gharalis (1,144), Kathris (1,104) and Anara (1,136), the Max
+  survival warrior on Kathris (1,038), everyone else above it (lowest the Balanced shaman, 1,194 on Kathris).
 
 Before the 2026-12-13 revision: none for the objective. The weights were checked by the gear searches: where two presets land on the same build
 (the paladin's Balanced and Max survival) the class doc says so.

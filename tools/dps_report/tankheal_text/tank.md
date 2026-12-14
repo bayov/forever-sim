@@ -118,13 +118,15 @@ healing. Its threat comes early instead: Earth Shock with a full mana bar, Storm
 
 ## gharalis
 Vicious Bite: a hit of about 12,000 before armor, then a bleed, with Boiling Scream's damage over time on the tanks
-too. Raids trade him between tanks, and so does the sim: he turns between two tanks of the same setup, and the one off
-him keeps getting healed. The hardest boss here to keep a tank alive on.
+too. Raids trade him between tanks, and so does the sim: he bites one tank for about 11 seconds at a time, then
+pauses or turns to a second tank of the same setup, as real raids' tanks had him. The hardest boss here to keep a tank
+alive on.
 
 ## kathris
 Shrouding Bolt: a Shadow bolt of 6,000 to 7,000 about every 40 seconds while you hold him, so Shadow resistance helps.
 Each bolt makes the next one hit you harder, and raids swap tanks to shed it: the bolts here hit as hard as they did
-on real tanks who swapped. He turns between two tanks every 15 seconds, as real raids traded him.
+on real tanks who swapped. He hits one tank for about 10 seconds at a time, then pauses or turns to the other, as
+real raids traded him.
 
 ## dusksong
 The longest fight: one tank holds her storm form for about 4 minutes. Slow swings, Rupture's hits and its bleed
@@ -133,6 +135,7 @@ stacking twice, Lightning Aura's Nature pulses and Storm Leap.
 ## anara
 Arcane and Shadow on the tank: Lunar Fire, Umbral Fire and the pulses of their burns, and Singularity's pull, so
 resistance to both helps. Her two halves are mixed together here, and the bursts when the burns end are left out.
+Raids trade her between two tanks too, and so does the sim.
 
 # Method
 
@@ -185,9 +188,11 @@ raid healing**. With that tank, plan on more healing than those raids had.
 ## The bosses
 Four Hyjal Summit bosses count toward the score, with the damage and healing real 20-player raids had on them in
 their first kills (Warcraft Logs of Forever, December 12 and 13). We picked the ones that hit their tank in a way of
-their own and left out the plain ones. Raids trade Gharalis and Kathris between tanks, and so does the sim: the boss
-turns between two tanks of the same setup, the one off the boss keeps getting healed and taking what the boss puts on
-every tank, and after a swap the new tank starts from the old one's threat, as a taunt does.
+their own and left out the plain ones. Raids trade Gharalis, Kathris and Anara between tanks, and so does the sim,
+over the whole kill: the boss hits one tank of the same setup for a stretch, then nobody for a while, then the next
+stretch's tank, with stretches, pauses and the main tank's share as long as real raids' were. The tank off the boss
+keeps getting healed and taking what the boss puts on every tank, and after a swap the new tank starts from the old
+one's threat, as a taunt does.
 
 {bosses}
 
