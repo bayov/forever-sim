@@ -115,6 +115,9 @@ type TankSwaps struct {
 	GapSeconds     []float64 `json:"gapSeconds"`
 	MeleeSeconds   []float64 `json:"meleeSeconds"`
 	MainTankShare  float64   `json:"mainTankShare"`
+	// The health share under which a stretch's tank hands him over at once
+	// (Target.tank_swap_handoff_health), 0 for none.
+	HandoffBelow float64 `json:"handoffBelow"`
 }
 
 // SwapFight sets a fight whose boss trades tanks (a target's tank_swap_seconds) to the whole kill,
@@ -137,6 +140,7 @@ func SwapFight(fight *proto.Encounter, swaps *TankSwaps) bool {
 				target.TankSwapStretchSeconds = swaps.StretchSeconds
 				target.TankSwapGapSeconds = swaps.GapSeconds
 				target.MainTankShare = swaps.MainTankShare
+				target.TankSwapHandoffHealth = swaps.HandoffBelow
 			}
 			return true
 		}

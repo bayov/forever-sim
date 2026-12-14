@@ -169,6 +169,8 @@ type Target struct {
 	// percentile, and main_tank_share: the logs' stretches and gaps in place of the timer.
 	tankSwapStretch, tankSwapGap []float64
 	mainTankShare                float64
+	// Target.tank_swap_handoff_health: a stretch ends when its tank's health share falls under it.
+	tankSwapHandoff float64
 }
 
 func NewTarget(options *proto.Target, targetIndex int32) *Target {
@@ -218,6 +220,7 @@ func NewTarget(options *proto.Target, targetIndex int32) *Target {
 		target.tankSwapStretch = options.TankSwapStretchSeconds
 		target.tankSwapGap = options.TankSwapGapSeconds
 		target.mainTankShare = options.MainTankShare
+		target.tankSwapHandoff = max(options.TankSwapHandoffHealth, 0)
 	}
 	target.PseudoStats.ClassicCrit = options.ClassicCrit
 	target.UsesMana = options.UsesMana

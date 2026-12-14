@@ -226,6 +226,9 @@ func (hb *healthBar) removeHealth(sim *Simulation, amount float64, tmi bool) {
 		m.scareOpen = true
 		m.Scares++
 	}
+	for _, f := range hb.unit.swapDamaged {
+		f(sim, amount)
+	}
 }
 
 var ChanceOfDeathAuraLabel = "Chance of Death"

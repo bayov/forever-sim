@@ -187,6 +187,9 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 				return
 			}
 			for _, target := range env.raidDamageTargets(sim, event, boss) {
+				if event.InGapsFewestStacks && stacks != nil && env.swapGap[boss] {
+					target = env.fewestStacks(target, stacks)
+				}
 				spell.Cast(sim, target)
 			}
 			if every <= 0 {
@@ -197,6 +200,18 @@ func (env *Environment) registerRaidDamageEvent(index int, event *proto.RaidDama
 		}
 		sim.AddPendingAction(pa)
 	})
+}
+
+// fewestStacks is the living raid tank with the fewest of an event's stacks, holder (the tank the
+// boss last meleed) on a tie (RaidDamageEvent.in_gaps_fewest_stacks).
+func (env *Environment) fewestStacks(holder *Unit, stacks map[*Unit]int32) *Unit {
+	best := holder
+	for _, tank := range env.RaidTanks {
+		if tank != nil && !tank.dead && (best == nil || stacks[tank] < stacks[best]) {
+			best = tank
+		}
+	}
+	return best
 }
 
 // raidDamageTargets picks the living players an event hits this time.

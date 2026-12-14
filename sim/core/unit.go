@@ -97,6 +97,8 @@ type Unit struct {
 	aggro *aggroWatch
 	// The tank score, for a tank with Player.tank_scoring (tank_score.go).
 	tankScore *tankScore
+	// Called after each loss of health, for a tank a boss trades by health (tank_swap_stretches.go).
+	swapDamaged []func(sim *Simulation, amount float64)
 
 	MovementHandler *MovementHandler
 

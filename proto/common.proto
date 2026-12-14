@@ -1113,6 +1113,12 @@ message Target {
 	repeated double tank_swap_stretch_seconds = 19;
 	repeated double tank_swap_gap_seconds = 20;
 	double main_tank_share = 21;
+	// A share of max health. With stretches, a stretch also ends at once when its tank's health
+	// falls under this after a hit, and the other tank taunts the boss off it for a stretch of its
+	// own, as the logs' raids handed a boss over when its tank ran low (tankSwaps.handoffHealth).
+	// Real health in a healing fight; in a tank score's replay, the health the logs' healing
+	// (HealingModel.reactive, else the stand-in's HPS) keeps each tank at. 0 is none.
+	double tank_swap_handoff_health = 22;
 
 	// Custom Target AI parameters
 	repeated TargetInput target_inputs = 14;
@@ -1347,6 +1353,10 @@ message RaidDamageEvent {
 	// the next", 0.1 a landed bolt in the logs).
 	double stack_multiplier = 21;
 	int32 max_stacks = 22;
+	// With in_gaps and stack_multiplier: in a gap, the cast goes to the raid tank with the fewest of
+	// its stacks, ties to the tank he last meleed, as Kathris's bolts went to the tank with fewer
+	// stacks when he meleed nobody (tools/encounters/kathris.json).
+	bool in_gaps_fewest_stacks = 23;
 }
 
 // A grinding session (docs/leveling_sim.md). A field left at 0 takes its default.

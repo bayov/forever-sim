@@ -65,9 +65,9 @@ func TestInGapsAndStacks(t *testing.T) {
 		gap := false
 		for _, line := range strings.Split(encounterLog(t, "../encounters/kathris.json", seed), "\n") {
 			switch {
-			case strings.HasSuffix(line, "[Target 1] Melees nobody"):
+			case strings.Contains(line, "[Target 1] Melees nobody"):
 				gap = true
-			case swing.MatchString(line), strings.Contains(line, "[Target 1] Turns to"):
+			case swing.MatchString(line), strings.Contains(line, "[Target 1] Turns to"), strings.Contains(line, "[Target 1] Melees "):
 				gap = false
 			}
 			if m := cast.FindStringSubmatch(line); m != nil {
@@ -84,5 +84,47 @@ func TestInGapsAndStacks(t *testing.T) {
 	}
 	if top <= 6790*1.05 {
 		t.Errorf("the biggest bolt rolled %.0f, want past its roll's 6,790 by a stack", top)
+	}
+}
+
+// Gharalis's tank hands him over at once when a hit leaves it under tankSwaps.handoffBelow of its
+// health (the health the logs' healing keeps it at), and Kathris's bolts in a gap go to the tank
+// with fewer of their stacks, so both tanks take them.
+func TestHandoffAndFewestStacks(t *testing.T) {
+	enc, err := LoadEncounter("../encounters/gharalis.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	below := enc.TankSwaps.HandoffBelow
+	if below <= 0 {
+		t.Fatalf("gharalis.json has no handoffBelow")
+	}
+	hand := regexp.MustCompile(`\[Target 1\] Hands off \(.* at ([\d.]+) health\)`)
+	handoffs := 0
+	for seed := int64(1); seed <= 8; seed++ {
+		for _, line := range strings.Split(encounterLog(t, "../encounters/gharalis.json", seed), "\n") {
+			if m := hand.FindStringSubmatch(line); m != nil {
+				handoffs++
+				if share, _ := strconv.ParseFloat(m[1], 64); share > below+0.005 {
+					t.Errorf("handed off at %.2f health, over %.2f: %s", share, below, line)
+				}
+			}
+		}
+	}
+	if handoffs == 0 {
+		t.Errorf("no handoff in 8 Gharalis fights")
+	}
+
+	bolt := regexp.MustCompile(`^\[[\d.]+\] \[Target 1\] \[[^\]]*\((#\d)\)\] \{SpellID: 1269404\} \w+`)
+	on := map[string]int{}
+	for seed := int64(1); seed <= 6; seed++ {
+		for _, line := range strings.Split(encounterLog(t, "../encounters/kathris.json", seed), "\n") {
+			if m := bolt.FindStringSubmatch(line); m != nil && !strings.Contains(line, "[DEBUG]") {
+				on[m[1]]++
+			}
+		}
+	}
+	if mt, other := on["#1"], on["#2"]; other == 0 || float64(mt)/float64(mt+other) > 0.65 {
+		t.Errorf("Kathris's bolts: %d on the main tank, %d on the other; the fewest-stacks rule spreads them about evenly", mt, other)
 	}
 }

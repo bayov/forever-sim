@@ -149,3 +149,22 @@ func TestTankScoreReactiveHealingRatePerState(t *testing.T) {
 		t.Errorf("lived on the off rate: 2000 - 1500 + 600 = 1100 under 1800")
 	}
 }
+
+// A tank's health for the boss's handoffs heals without a break at the logs' rate for its state: tanking
+// for 2 s after a swing, bleeding for 1 s after a tick, off the boss after.
+func TestSwapHealthHealsByState(t *testing.T) {
+	unit := &Unit{}
+	unit.healthBar.unit = unit
+	unit.stats[stats.Health] = 10000
+	unit.PseudoStats.HealingTakenMultiplier = 1
+	h := &swapHealth{unit: unit, rates: &proto.ReactiveHealing{Tanking: 700, TankingBleeding: 1000, Off: 300}}
+	sim := &Simulation{}
+	h.reset(sim)
+	h.health = 0
+	h.lastSwing, h.lastBleed = 0, 0.5
+	sim.CurrentTime = DurationFromSeconds(4)
+	// 0 to 1.5 s tanking and bleeding, 1.5 to 2 s tanking, 2 to 4 s off: 1500 + 350 + 600.
+	if got := h.share(sim) * 10000; math.Abs(got-2450) > 1e-6 {
+		t.Errorf("healed %v, want 2450", got)
+	}
+}
