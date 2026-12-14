@@ -54,8 +54,9 @@ Tanking: every preset request in tools/tankbench/req (warrior_protection.json is
 boss files of tools/encounters (BOSSES: WoW Forever's own logs, since 2026-12-13; the Classic set they replaced is
 tools/encounters/classic), `tankbench -iters 1000 -labeled -gaps -encounter <boss>`, on tankbench's seed 1 (-seed's
 default, tankscore.Seed(1): it overrides the requests' simOptions.randomSeed), every preset on the same labeled random
-streams so they share their fights. The score is docs/tank_sim.md's objective (2 x min(SafeDPS, 1150) - w x 900 x
-healing needed / 600, w = 1/3, 1, 3; SafeDPS the 5th percentile of the fights') and a preset's score is the mean over
+streams so they share their fights. The score is docs/tank_sim.md's objective (2 x f(SafeDPS) - w x 900 x
+healing needed / 600, w = 1/3, 1, 3; f(x) = x up to 1150 and 1150 x (1 + ln(x/1150)) past it; SafeDPS the 5th
+percentile of the fights') and a preset's score is the mean over
 the four, all scored. What the page shows is each preset's gap to the best of its setup, with the paired error of
 the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary.
 Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid -iters 1000 -encounter <boss>`

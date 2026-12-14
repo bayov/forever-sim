@@ -365,9 +365,10 @@ func TestPairedDiff(t *testing.T) {
 	}
 }
 
-// SafeDPS is its 5th percentile over the fights, and threat past ThreatNeed earns nothing: two tanks
-// over the ceiling score the same threat, and its error fades out there.
-func TestScoreThreatCeiling(t *testing.T) {
+// SafeDPS is its 5th percentile over the fights, and threat past ThreatNeed has diminishing returns:
+// N × (1 + ln(x/N)), so doubling it past the need adds N ln 2 whatever the start, and its error
+// shrinks by N/x.
+func TestScoreThreatDiminishing(t *testing.T) {
 	o := Default(1)
 	n := 1000
 	each := func(base float64) []float64 {
@@ -391,12 +392,26 @@ func TestScoreThreatCeiling(t *testing.T) {
 	if want := 2*549 - 900.0/HealerHPS*600; math.Abs(low.Value-want) > 1e-9 {
 		t.Errorf("score %.1f, want %.1f", low.Value, want)
 	}
-	high, higher := score(3000), score(5000)
-	if high.Value != higher.Value || math.Abs(high.Value-(2*ThreatNeed-900)) > 1e-9 {
-		t.Errorf("over the ceiling: %.1f and %.1f, want both %.1f", high.Value, higher.Value, 2*ThreatNeed-900.0)
+	high, higher := score(3000), score(6049)
+	x := 3049.0
+	if want := 2*ThreatNeed*(1+math.Log(x/ThreatNeed)) - 900; math.Abs(high.Value-want) > 1e-9 {
+		t.Errorf("past the need: %.1f, want %.1f", high.Value, want)
 	}
-	if high.StdErr > 1e-6 {
-		t.Errorf("over the ceiling the threat error still counts: %.3f", high.StdErr)
+	if d, want := higher.Value-score(2*3049-49).Value, 0.0; math.Abs(d-want) > 1e-9 {
+		t.Errorf("same SafeDPS scored differently: %.3f", d)
+	}
+	if d := score(2*3049-49).Value - high.Value; math.Abs(d-2*ThreatNeed*math.Ln2) > 1e-9 {
+		t.Errorf("doubling SafeDPS past the need adds %.2f, want 2 N ln 2 = %.2f", d, 2*ThreatNeed*math.Ln2)
+	}
+	if high.StdErr <= 0 || high.StdErr >= low.StdErr {
+		t.Errorf("past the need the threat error should shrink, not vanish: %.3f (under the need %.3f)", high.StdErr, low.StdErr)
+	}
+	// Continuous with slope 1 at the need.
+	if d := ThreatDR(ThreatNeed+1e-6, ThreatNeed) - ThreatNeed; math.Abs(d-1e-6) > 1e-9 {
+		t.Errorf("slope at the need %.6g, want 1", d/1e-6)
+	}
+	if ThreatDR(800, ThreatNeed) != 800 {
+		t.Error("under the need the threat counts in full")
 	}
 }
 

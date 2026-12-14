@@ -2,9 +2,10 @@
 // objective), shared by tools/tankbench and rotopt's -tank: the encounter files
 // (tools/encounters), setting a request up to score its first player as the tank, and the score.
 //
-// The score is in raid DPS: threat members × min(SafeDPS, ThreatNeed) − w × DPS slot × healing
-// needed / HealerHPS. A healer on the tank costs one DPS slot, and each point of SafeDPS frees the
-// DPS of the raid members close to the tank's threat, up to the threat a raid's top DPS needs. SafeDPS
+// The score is in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS,
+// with f(x) = x up to ThreatNeed and N × (1 + ln(x/N)) past it (N = ThreatNeed). A healer on the tank
+// costs one DPS slot, and each point of SafeDPS frees the DPS of the raid members close to the tank's
+// threat, in full up to the threat a raid's top DPS needs and with diminishing returns past it. SafeDPS
 // is its 5th percentile over the fights, a bad case like healing needed's 95th. The presets weigh
 // survival by w: Max threat 1/3, Balanced 1, Max survival 3 (the user's ruling, 2026-11-02). Only
 // gaps between two scores mean anything: the zero point is arbitrary.
@@ -37,8 +38,9 @@ var Presets = map[string]float64{"max-threat": 1.0 / 3, "balanced": 1, "max-surv
 // healer's stream, the healing those raids put on their tank (Healing.Model).
 const HealerHPS float64 = 600
 
-// ThreatNeed is the SafeDPS a raid's top DPS needs behind its tank: threat past it frees no DPS, so
-// it earns nothing (Objective.ThreatNeed). It is the DPS Report's highest threat per second over the
+// ThreatNeed is the SafeDPS a raid's top DPS needs behind its tank: threat past it earns less and
+// less, each percent more the same N/100 (Objective.ThreatNeed; the user's ruling, 2026-12-14, in
+// place of the hard cap). It is the DPS Report's highest threat per second over the
 // opening, put in SafeDPS's terms (a member making 1 threat a point of damage, pulling at 110%): the
 // Fury warrior's 1,296 DPS over a 60 s fight (its shortest length, the opening's cooldowns in) at its
 // 0.89 threat a point of damage, 1,154 TPS; next the two-hander Fury's 1,103 and the Lone Wolf
@@ -314,7 +316,7 @@ type Objective struct {
 	ThreatMembers float64 // raid members close to the tank's threat
 	DpsSlot       float64 // a raid DPS member's DPS
 	HealerEach    float64 // one healer's HPS on the tank (HealerHPS)
-	ThreatNeed    float64 // the SafeDPS past which threat earns nothing (ThreatNeed), 0 for no ceiling
+	ThreatNeed    float64 // the SafeDPS past which threat has diminishing returns (ThreatNeed), 0 for none
 	Death         float64 // the chance of death healing needed aims at (5% for tanks)
 }
 
@@ -364,20 +366,24 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 	return s
 }
 
-// threat is the SafeDPS the score counts, min(SafeDPS, ThreatNeed), and its error: SafeDPS's, times
-// the chance SafeDPS is under the ceiling (a normal curve), so it fades out past the ceiling.
+// threat is the SafeDPS the score counts and its error: ThreatDR(SafeDPS) and SafeDPS's error times
+// the curve's slope there.
 func (o Objective) threat(safe, err float64) (float64, float64) {
-	if o.ThreatNeed <= 0 {
+	if o.ThreatNeed <= 0 || safe <= o.ThreatNeed {
 		return safe, err
 	}
-	if err <= 0 {
-		if safe < o.ThreatNeed {
-			return safe, 0
-		}
-		return o.ThreatNeed, 0
+	return ThreatDR(safe, o.ThreatNeed), err * o.ThreatNeed / safe
+}
+
+// ThreatDR is the threat a SafeDPS of x counts for with the need n: x up to n, n × (1 + ln(x/n))
+// past it. The curve is continuous with slope 1 at n, and past n every percent more threat is worth
+// the same n/100 (the user's ruling, 2026-12-14: diminishing returns for threat past what the top
+// DPS needs, in place of the hard cap).
+func ThreatDR(x, n float64) float64 {
+	if n <= 0 || x <= n {
+		return x
 	}
-	under := 0.5 * math.Erfc((safe-o.ThreatNeed)/(err*math.Sqrt2))
-	return min(safe, o.ThreatNeed), err * under
+	return n * (1 + math.Log(x/n))
 }
 
 // LowQuantile is the p quantile of values (the k-th smallest, k = ceil(p × n)) and its standard

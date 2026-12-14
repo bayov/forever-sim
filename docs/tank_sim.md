@@ -16,7 +16,7 @@ rounds of talent, rotation, race, gear and consumable searches on the score (the
 [tank_paladin.md](tank_paladin.md), [tank_druid.md](tank_druid.md), [tank_shaman.md](tank_shaman.md)); the current
 numbers are in `orchestration/audit/ref/tank_bench/summary.tsv`. The optimizer's objective is ruled and built: the
 bench prints it, and rotopt's searches maximize it with `-tank`, with a paired noise test. The tank score audit
-(2026-12-13) revised it: one healer price on every boss, a threat ceiling, SafeDPS's bad case, two-tank swaps and the
+(2026-12-13) revised it: one healer price on every boss, a threat need (a hard ceiling, diminishing returns since 2026-12-14), SafeDPS's bad case, two-tank swaps and the
 report's gaps ([The revision of 2026-12-13](#the-revision-of-2026-12-13)). The rules audit has done
 all four tanks ([Rules audit](#rules-audit), [tank_shaman.md](tank_shaman.md#rules-audit)), and the tank_fairness,
 tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/findings/`). Real healers come from the healing sim ([healing_sim.md](healing_sim.md)).
@@ -445,9 +445,9 @@ warrior's table and the paladin's Holy Shield is down most of the fight.
 From a metrics review (2026-11-02, a subagent that read the bench and measured its noise), adopted by the
 user as proposed the same day, and built.
 
-**Score, in raid DPS: threat members × min(SafeDPS, ThreatNeed) − w × DPS slot × healing needed / HealerHPS**,
-with 2 threat members, a 900 DPS slot, ThreatNeed 1,150, HealerHPS 600, and SafeDPS its 5th percentile over the
-fights (since 2026-12-13, [The revision of 2026-12-13](#the-revision-of-2026-12-13); before it, SafeDPS's mean with
+**Score, in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS**, with
+f(x) = x up to N = ThreatNeed and N × (1 + ln(x/N)) past it, 2 threat members, a 900 DPS slot, ThreatNeed 1,150,
+HealerHPS 600, and SafeDPS its 5th percentile over the fights (f since 2026-12-14, before it min(x, N); the rest since 2026-12-13, [The revision of 2026-12-13](#the-revision-of-2026-12-13); before it, SafeDPS's mean with
 no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean anything.
 
 - **Healing needed stays the survival number.** DTPS gives Stamina no value, effective health ignores
@@ -560,8 +560,13 @@ different things, and the main session ruled each fix:
   reach. The ceiling is the DPS Report's highest threat a second over the opening, in SafeDPS's terms (1 threat a
   point, pulling at 110%): Fury (one-hand) 1,296 DPS over 60 s, its shortest length with the opening's cooldowns,
   × 0.89 threat a point = 1,154; next the Lone Wolf hunter's 1,197 TPS, at range pulling at 130%, so 1,013 in melee
-  terms, and two-hand Fury's 1,103 (`builds.json` and `lengths.json` of that run). Rounded to 1,150. With the
-  ceiling, threat's error fades with the chance SafeDPS is under it (a normal curve).
+  terms, and two-hand Fury's 1,103 (`builds.json` and `lengths.json` of that run). Rounded to 1,150.
+  **Diminishing returns since 2026-12-14** (the user's ruling: "Instead of hard cap, let's just use diminishing
+  returns for more threat per second than max dps needed"): past the need SafeDPS counts N × (1 + ln(x/N))
+  (`tankscore.ThreatDR`), continuous with slope 1 at N, so each percent more threat past the need is worth the same
+  N/100 = 11.5 threat (23 raid DPS at 2 threat members): 1,500 counts 1,456, 2,000 counts 1,786, 3,000 counts 2,253.
+  Threat's error is SafeDPS's times the slope there, N/x. Under the hard ceiling (2026-12-13 to 12-14) threat past
+  1,150 earned nothing and its error faded with the chance SafeDPS was under it.
 - **SafeDPS is a bad case like survival**: its 5th percentile over the fights (`tankscore.SafeShare`), with the
   order statistics' error as healing needed's (`tankscore.LowQuantile`). The mean let a tank's good openings pay
   for its bad ones, while healing needed is the 95th percentile. The bench prints the mean beside it.
@@ -613,8 +618,9 @@ the four bosses, and the most it dies at the raid's real healing on one boss.
 | Max survival | Warrior (0%) | Paladin −28 ± 57, about even (0%), Bear −249 ± 96 (0%), Shaman −1,119 ± 61 (1.5%) |
 
 Every preset's SafeDPS, even at its 5th percentile, is over the 1,150 ceiling on every boss (the shaman's lowest,
-1,297 at Max survival), so threat no longer separates any two presets: the gaps are all healing needed, and the
-three setups differ only in how much they weigh it.
+1,297 at Max survival), so under the hard ceiling threat no longer separated any two presets: the gaps were all
+healing needed, and the three setups differed only in how much they weigh it. That is why the ceiling became
+diminishing returns (2026-12-14, above): threat past the need counts again, at N/x of its full worth.
 
 ### Tank swaps
 
@@ -688,10 +694,9 @@ the paired error is still the right one for a gap.
 
 ## Open decisions
 
-- **The threat ceiling made threat worthless for every preset** on the fixed swap timer (above; the swap fights of
-  2026-12-14 bring a few survival presets under it again, below): the Max threat presets now trade
-  survival for nothing. Either the ceiling stays and the presets collapse toward survival, or a different need
-  (more threat members, a burstier opening than the 60 s average) is the user's call.
+- **Ruled 2026-12-14: the threat ceiling made threat worthless for every preset**, so the Max threat presets
+  traded survival for nothing. The user ruled diminishing returns past the need in place of the hard cap (The
+  revision of 2026-12-13, A threat ceiling); the tank presets were re-tuned on it.
 - **Deaths at the logs' healing, under the logs' stretches and gaps** (2026-12-14, 200 fights, the four presets
   of each setup; the logs' main tanks in brackets): Gharalis 5 to 92%, Balanced 50 to 68% (1 in 6 kills);
   Kathris 0 to 42%, Balanced 0 to 3% (1 in 4); Dusksong 0 to 42%, Balanced 0% (0); Anara 0.5 to 26%, Balanced 4 to
@@ -718,7 +723,7 @@ the paired error is still the right one for a gap.
     4,800 to 10,600): 60% of the bolts on his tanks came while he meleed nobody, and each landed one raised the
     next on that tank about 10%. The file now has both (`inGaps`, `stackMultiplier`); the bench's tanks take 60%
     more from him but still die in 0 to 5.5% (Balanced), against the logs' 1 in 3 kills.
-- **The threat ceiling binds again for a few survival presets** under the swap fights: SafeDPS's 5th percentile
+- **SafeDPS falls under the need for a few survival presets** under the swap fights (the hard-cap numbers): SafeDPS's 5th percentile
   is under 1,150 for the Max survival shaman on Gharalis (1,144), Kathris (1,104) and Anara (1,136), the Max
   survival warrior on Kathris (1,038), everyone else above it (lowest the Balanced shaman, 1,194 on Kathris).
 

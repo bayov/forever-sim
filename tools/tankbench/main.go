@@ -60,7 +60,7 @@ func main() {
 	threatMembers := flag.Float64("threat-members", 2, "the objective: raid members close to the tank's threat, whose DPS a point of SafeDPS frees")
 	dpsSlot := flag.Float64("dps-slot", 900, "the objective: a raid DPS member's DPS, what a healer slot costs")
 	healerEach := flag.Float64("healer-each", tankscore.HealerHPS, "the objective: one healer's HPS on the tank, what a point of healing needed costs (tankscore.HealerHPS, the same on every boss; the encounter's healers only set the stand-in stream)")
-	threatNeed := flag.Float64("threat-need", tankscore.ThreatNeed, "the objective: the SafeDPS a raid's top DPS needs, past which threat earns nothing (tankscore.ThreatNeed; 0 for no ceiling)")
+	threatNeed := flag.Float64("threat-need", tankscore.ThreatNeed, "the objective: the SafeDPS a raid's top DPS needs, past which threat has diminishing returns, N x (1 + ln(x/N)) (tankscore.ThreatNeed; 0 for none)")
 	encounterPath := flag.String("encounter", "", "a tank encounter file (tools/encounters/*.json, shared with the healing sim) in place of the request's encounter and the healer flags' defaults")
 	healers := flag.Float64("healers", 0, "healers on the tank, in place of the encounter's (with -healer-hps and -heal-cast; -hps and -cadence win over them)")
 	healerHps := flag.Float64("healer-hps", 0, "each healer's healing per second on the tank, in place of the encounter's")
@@ -125,7 +125,7 @@ func main() {
 		fmt.Println("The boss crits at Classic's rate.")
 	}
 	each := *healerEach
-	fmt.Printf("Objective: %g x min(SafeDPS, %g) - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
+	fmt.Printf("Objective: %g x f(SafeDPS), f(x) = x up to %g and N x (1 + ln(x/N)) past it, - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
 		*threatMembers, *threatNeed, *dpsSlot, 100**deathTarget, each, 100*tankscore.SafeShare)
 	if enc != nil {
 		fight := googleProto.Clone(enc.encounter).(*proto.Encounter)

@@ -165,9 +165,10 @@ DPS you can keep up in all but 1 fight out of 20, the way healing needed is abou
 at 110% of the tank's threat, as in melee range. Forever has no Blessing of Salvation, so every point of your damage
 is a point of threat.
 
-**Threat past what the raid can use earns nothing.** The fastest damage dealers in the DPS Report make about 1,150
-threat per second over a fight's opening (a Fury warrior with its cooldowns up), so Safe DPS counts up to 1,150. A
-tank that holds aggro against more than that isn't better for it: no one in the raid can use the rest.
+**Threat past what the raid can use counts less and less.** The fastest damage dealers in the DPS Report make about
+1,150 threat per second over a fight's opening (a Fury warrior with its cooldowns up), so Safe DPS counts in full up
+to 1,150. Past that it has diminishing returns: each extra percent is worth the same, so 1,500 Safe DPS counts as
+about 1,456, 2,000 as 1,786 and 3,000 as 2,253.
 
 ## Healing needed
 On each boss the tank gets a steady stream of heals, as often as real raids heal their main tank. We turn that
@@ -207,10 +208,10 @@ one's threat, as a taunt does.
 ## The exact math
 On each boss:
 
-**Score = 2 × the smaller of Safe DPS and 1,150 − weight × 900 × healing needed ÷ 600**
+**Score = 2 × counted Safe DPS − weight × 900 × healing needed ÷ 600**
 
-- **2 × Safe DPS**: the two DPS players closest to the tank's threat can both go that fast, up to the 1,150 the
-  fastest of them can use.
+- **2 × counted Safe DPS**: the two DPS players closest to the tank's threat can both go that fast. Safe DPS
+  counts in full up to 1,150, what the fastest of them can use, and as 1,150 × (1 + ln(Safe DPS ÷ 1,150)) past it.
 - **Healing needed ÷ 600**: how many healers the tank needs. 600 is what one healer heals a tank for: the middle of
   our healing sim's tank healers, from about 575 to about 730. It's the same on every boss.
 - **900**: the DPS a player would add in that healer's slot.

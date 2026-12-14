@@ -21,7 +21,8 @@ already stops an inert racial at its pilot (same() compares every fight), and ta
 way (Skyborne High Order and Windshaper, off:windblessed and off).
 
 The scores and their paired errors:
-  tank   a preset's score at its own weight w: 2 x min(SafeDPS, THREAT_NEED) - w x 900 x healing needed / HEALER_HPS,
+  tank   a preset's score at its own weight w: 2 x f(SafeDPS) - w x 900 x healing needed / HEALER_HPS, f(x) = x up to
+         THREAT_NEED and THREAT_NEED x (1 + ln(x / THREAT_NEED)) past it (diminishing returns),
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
@@ -73,7 +74,7 @@ STEP = 1.03  # the healing lattice: scales 1.03^j
 LINE = 1.0  # heal: the mean of the fights' failures (healbench -vectors 'failure', deaths over the role's line) at the line
 DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -death)
 # tools/tankscore's objective, which these must match: one healer's HPS on the tank (HealerHPS), the SafeDPS past which
-# threat earns nothing (ThreatNeed), and the share of fights SafeDPS is the bad case of (SafeShare).
+# threat has diminishing returns (ThreatNeed), and the share of fights SafeDPS is the bad case of (SafeShare).
 HEALER_HPS = 600
 THREAT_NEED = 1150
 SAFE_SHARE = 0.05
@@ -248,8 +249,10 @@ def low_safe(safe, share=SAFE_SHARE):
 
 def tank_score(safe, need, w):
     """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): threat past
-    THREAT_NEED earns nothing."""
-    return 2 * np.minimum(safe, THREAT_NEED) - w * 900 / HEALER_HPS * need
+    THREAT_NEED has diminishing returns, THREAT_NEED x (1 + ln(x / THREAT_NEED)) (tankscore.ThreatDR)."""
+    safe = np.asarray(safe, dtype=float)
+    over = THREAT_NEED * (1 + np.log(np.maximum(safe, THREAT_NEED) / THREAT_NEED))
+    return 2 * np.where(safe > THREAT_NEED, over, safe) - w * 900 / HEALER_HPS * need
 
 
 @functools.lru_cache(maxsize=4)
