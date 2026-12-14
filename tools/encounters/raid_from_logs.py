@@ -19,7 +19,7 @@ import argparse, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from from_logs import BOSSES, SITES, fmt, site_dir, stretch  # noqa: E402
+from from_logs import BOSSES, SITES, fmt, merge_mined, site_dir, stretch  # noqa: E402
 import check_files  # noqa: E402
 
 # An ability goes in when it's at least this share of the non-tanks' damage taken and shows up in
@@ -207,11 +207,7 @@ def main():
     a = ap.parse_args()
     a.out = a.out or site_dir(a.site)
     site = SITES[a.site]
-    mined = {}
-    for path in a.mined:
-        for enc, m in json.load(open(path)).items():
-            if not enc.startswith('_'):
-                mined[int(enc)] = (m, os.path.relpath(path, ROOT))
+    mined = merge_mined(a.mined)
     for boss, cfg in BOSSES.items():
         if a.boss and boss not in a.boss:
             continue

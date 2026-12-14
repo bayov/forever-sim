@@ -297,10 +297,11 @@
   ],
   "meleeShare": [
    0.43,
-   0.43
+   0.38
   ],
   "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps). handoffBelow is the health share under which the stretch's tank hands the boss over at once (the engine's Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 100 to 150 fights a setting, 2026-12-14) to the logs' handoffHealth and stretchSeconds: on Gharalis 0.1, which gives stretches of 4.1, 10.4 and 19.2 s, 8.0 a kill, and handoff health of 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3, 23.6 s, 8 a kill, and 0.24, 0.57, 0.89; the sim's tanks run lower, which no threshold moves), with the gaps' 90th percentile raised to 76 s to keep his melee at the logs' 43% of the kill (handoffs come with no gap). A higher threshold ended stretches too early and handed him back and forth. On Kathris and Anara no threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill), so they have none; Dusksong's tank never handed her over.",
-  "handoffBelow": 0.1
+  "handoffBelow": 0.1,
+  "meleeShareHandoffs": "assumed the logs' (fit 2026-12-14, warrior Balanced); meleeShare[1] is the model without handoffs"
  },
  "reactiveHealing": {
   "tanking": 638,

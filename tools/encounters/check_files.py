@@ -182,7 +182,7 @@ def tank_side(d, m, cfg, fights, stats):
         hi = (t['minBaseDamage'] * (k + t['damageSpread']) + stats['flatDamage']) * stats['damageDone']
         melee = (lo + hi) / 2 / (t['swingSpeed'] / stats['attackSpeed'])
     log_melee, log_abil = logged_tank(m, cfg, {e['spellId'] for e in evs if e.get('melee')}, gaps)
-    return melee, abil, log_melee, log_abil
+    return melee, abil, log_melee, log_abil, sorted(gaps)
 
 
 def mined_tank(d):
@@ -190,8 +190,16 @@ def mined_tank(d):
     return json.load(open(path))[str(d['warcraftLogs']['encounter'])]
 
 
+def unchecked(boss):
+    """The boss's tank events no side checks: those that land in the swap fight's gaps too (inGaps), which tank_side
+    leaves out on both sides, so nothing here tests their rate. [spellId]"""
+    d = json.load(open(os.path.join(HERE, boss + '.json')))
+    return [e['spellId'] for e in d['encounter']['raidDamage'] if e.get('inGaps')]
+
+
 def check(boss, fights=4000, melee=True):
-    """[(side, file, logs)] for one boss; melee runs tankbench -boss-stats (go)."""
+    """[(side, file, logs)] for one boss; melee runs tankbench -boss-stats (go). Without it the tank side has no
+    check: only its abilities, which don't count toward a pass."""
     path = os.path.join(HERE, boss + '.json')
     d = json.load(open(path))
     cfg = BOSSES[boss]
@@ -199,7 +207,7 @@ def check(boss, fights=4000, melee=True):
     got, want = raid_side(d, fights)
     out.append(('non-tank', got, want))
     stats = boss_stats(os.path.relpath(path, ROOT)) if melee else None
-    m_melee, m_abil, l_melee, l_abil = tank_side(d, mined_tank(d), cfg, fights, stats)
+    m_melee, m_abil, l_melee, l_abil, _ = tank_side(d, mined_tank(d), cfg, fights, stats)
     if m_melee is not None:
         out.append(('tank', m_melee + m_abil, l_melee + l_abil))
     out.append(('tank abilities', m_abil, l_abil))
@@ -210,9 +218,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--boss', action='append', help='only this boss (repeat for more)')
     ap.add_argument('--fights', type=int, default=4000, help='fights simulated a side (default 4000)')
-    ap.add_argument('--no-melee', action='store_true', help="leave out the boss's melee (needs go for tankbench -boss-stats)")
+    ap.add_argument('--no-melee', action='store_true', help="leave out the boss's melee (which needs go for tankbench "
+                    "-boss-stats): the tank side is then not checked, and the run exits 2 when the rest passes")
     a = ap.parse_args()
-    bad = []
+    bad, skipped = [], []
     for boss in BOSSES:
         if not is_forever(boss) or (a.boss and boss not in a.boss):
             continue
@@ -222,8 +231,16 @@ def main():
             print(f'{boss:<9} {side:<15} {got:8.1f} unmitigated a second, logs {want:8.1f} ({100 * off:+.1f}%){flag}')
             if flag:
                 bad.append((boss, side))
+        if a.no_melee:
+            skipped.append(boss)
+            print(f'{boss:<9} TANK SIDE SKIPPED (--no-melee): its abilities alone are shown, not checked')
+        for sid in unchecked(boss):
+            print(f'{boss:<9} not checked: spell {sid} lands in the swap gaps too (inGaps), left out on both sides')
     if bad:
         sys.exit(f'{len(bad)} past {100 * TOLERANCE:.0f}%: ' + ', '.join(f'{b} {s}' for b, s in bad))
+    if skipped:
+        print(f'TANK SIDE SKIPPED on {", ".join(skipped)} (--no-melee): only the non-tank side passed', file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == '__main__':

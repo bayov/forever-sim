@@ -13,6 +13,8 @@ from from_logs import BOSSES, is_forever, median, pctl  # noqa: E402
 class TestFiles(unittest.TestCase):
     def test_damage_matches_logs(self):
         melee = shutil.which('go') is not None
+        if not melee:  # said, not passed quietly: the tank side needs tankbench -boss-stats
+            print('test_check_files: no go, the tank side is skipped', file=sys.stderr)
         for boss in BOSSES:
             if not is_forever(boss):
                 continue
@@ -22,6 +24,8 @@ class TestFiles(unittest.TestCase):
                 with self.subTest(boss=boss, side=side):
                     self.assertLessEqual(abs(got / want - 1), check_files.TOLERANCE,
                                          f'{boss} {side}: {got:.1f} unmitigated a second, the logs {want:.1f}')
+        if not melee:
+            self.skipTest('no go for tankbench -boss-stats: the tank side was not checked')
 
 
 class TestRates(unittest.TestCase):

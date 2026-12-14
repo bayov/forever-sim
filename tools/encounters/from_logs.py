@@ -371,6 +371,10 @@ HANDOFF_TEXT = (
     'never handed her over.')
 
 
+# What meleeShare is with a boss's handoffs on (gap90): the share the gaps' 90th was fit to, assumed, not measured.
+HANDOFF_SHARE = 'assumed the logs\' (fit 2026-12-14, warrior Balanced); meleeShare[1] is the model without handoffs'
+
+
 def swap_stats(sw, min_swings=3):
     """A boss's tank swaps from what wclcli.py tank --swaps mined: each kill's stretches on a tank (3 swings or more:
     a lone swing is a taunt's overlap), the gaps between them (the boss on nobody: casting, moving, an intermission),
@@ -431,6 +435,33 @@ def melee_from(m, st):
     return round(base, 1), round(spread, 4), round(gap * st['attackSpeed'], 2), lo, hi, gap
 
 
+def merge_mined(paths, what='kills'):
+    """{encounter id: (mined numbers, file)} from wclcli.py's -o files. An encounter in more than one file takes the file
+    with the most kills (its 'fights') and says which won; two with as many kills and different numbers stop the run,
+    since the order the files were given in would pick one."""
+    mined = {}
+    for path in paths:
+        data = json.load(open(path))
+        if isinstance(data, list):
+            continue  # a sample file (the fights read), not what tank mined
+        for enc, m in data.items():
+            if enc.startswith('_'):
+                continue
+            rel = os.path.relpath(path, ROOT)
+            old = mined.get(int(enc))
+            if old is not None:
+                n_old, n_new = old[0].get('fights', 0), m.get('fights', 0)
+                if n_old == n_new and old[0] != m:
+                    sys.exit(f'encounter {enc} is in {old[1]} and {rel} with {n_new} {what} each and different numbers: '
+                             'give only the one to use')
+                keep = old if n_old >= n_new else (m, rel)
+                print(f'encounter {enc}: in {old[1]} ({n_old} {what}) and {rel} ({n_new}); using {keep[1]}', file=sys.stderr)
+                if keep is old:
+                    continue
+            mined[int(enc)] = (m, rel)
+    return mined
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--site', choices=SITES, required=True)
@@ -443,14 +474,7 @@ def main():
     a = ap.parse_args()
     a.out = a.out or site_dir(a.site)
     site = SITES[a.site]
-    mined = {}
-    for path in a.mined:
-        data = json.load(open(path))
-        if isinstance(data, list):
-            continue  # a sample file (the fights read), not what tank mined
-        for enc, m in data.items():
-            if not enc.startswith('_'):
-                mined[int(enc)] = (m, os.path.relpath(path, ROOT))
+    mined = merge_mined(a.mined)
     os.makedirs(a.out, exist_ok=True)
     for boss, cfg in BOSSES.items():
         if a.boss and boss not in a.boss:
@@ -544,8 +568,11 @@ def main():
             ts = d['tankSwaps']
             ts['handoffBelow'] = cfg.get('handoff', 0)
             if cfg.get('gap90'):
+                # The model here has no handoffs, so it melees less of the kill at the raised 90th than the engine; that
+                # the engine's handoffs bring it back to the logs' share was fit in the tank bench, not measured here.
                 ts['gapSeconds'][2] = cfg['gap90']
-                ts['meleeShare'][1] = ts['meleeShare'][0]
+                ts['meleeShare'][1] = round(melee_share(ts), 2)
+                ts['meleeShareHandoffs'] = HANDOFF_SHARE
             ts['source'] += ' ' + HANDOFF_TEXT
         if cfg.get('swap'):
             ts = d['tankSwaps']

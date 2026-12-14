@@ -56,7 +56,9 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   time between one stretch's end and the next's start (he melees nobody: casting, moving, an intermission), and
   the wait before his first stretch and after his last when over 2 s, with its 90th percentile set so the engine's
   model melees the logs' share of the kill (`gapSecondsLogs` the logs' own percentiles, `meleeShare` the logs' share
-  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set with his handoffs on, `gap90`); `handoffBelow`
+  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set with his handoffs on, `gap90`, which this model
+  doesn't have: his `meleeShare` is the model's without them, and `meleeShareHandoffs` says the share with them is
+  assumed to be the logs', from the bench fit, not measured); `handoffBelow`
   the health share under which a stretch's tank hands him over at once (`Target.tank_swap_handoff_health`, fit in the
   tank bench, from_logs.py `HANDOFF_TEXT`);
   `meleeSeconds` his stretches' total a kill (Gharalis melees 90 s of a 210 s kill); `mainTankShare` the main tank's
@@ -142,7 +144,10 @@ python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_
   apart from the formulas the scripts solve with, and fails when the tank side (the melee and the BossTarget and
   Tanks events, on one tank over `duration` ± `durationVariation`; for a boss that swaps, over the kill with the
   bench's stretches and gaps from `tankSwaps`, a second of stretch, as the miner counts a second of tanking) or the non-tank side (over the median kill) is
-  more than 5% off the logs' unmitigated damage a second. On 2026-12-14:
+  more than 5% off the logs' unmitigated damage a second. `--no-melee` (no go) can't check the tank side: it says
+  TANK SIDE SKIPPED and exits 2. An `inGaps` event (Kathris's Shrouding Bolt) is left out of both sides and printed
+  as not checked: nothing tests its rate. The stretches here have no handoffs (`handoffBelow`, which needs the tank's
+  health), so Gharalis's tank events are checked over the model's stretches without them. On 2026-12-14:
 
   | Boss | Non-tank, before | after | logs | Tank, before | after | logs |
   |---|---|---|---|---|---|---|
