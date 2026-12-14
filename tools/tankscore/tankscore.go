@@ -3,9 +3,9 @@
 // (tools/encounters), setting a request up to score its first player as the tank, and the score.
 //
 // The score is in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS,
-// with f(x) = x up to ThreatNeed and N × (1 + ln(x/N)) past it (N = ThreatNeed). A healer on the tank
-// costs one DPS slot, and each point of SafeDPS frees the DPS of the raid members close to the tank's
-// threat, in full up to the threat a raid's top DPS needs and with diminishing returns past it. SafeDPS
+// with f(x) = E[min(x, D)], D the threat the hungriest DPS members need (ThreatNeeds). A healer on the
+// tank costs one DPS slot, and each point of SafeDPS frees the DPS of the raid members close to the
+// tank's threat as often as one of them needs it, so threat past every need earns nothing. SafeDPS
 // is its 5th percentile over the fights, a bad case like healing needed's 95th. The presets weigh
 // survival by w: Max threat 1/3, Balanced 1, Max survival 3 (the user's ruling, 2026-11-02). Only
 // gaps between two scores mean anything: the zero point is arbitrary.
@@ -37,16 +37,6 @@ var Presets = map[string]float64{"max-threat": 1.0 / 3, "balanced": 1, "max-surv
 // Report's Healing mode, run 20261213-27010c8), rounded. The encounters' hpsEach stays the stand-in
 // healer's stream, the healing those raids put on their tank (Healing.Model).
 const HealerHPS float64 = 600
-
-// ThreatNeed is the SafeDPS a raid's top DPS needs behind its tank: threat past it earns less and
-// less, each percent more the same N/100 (Objective.ThreatNeed; the user's ruling, 2026-12-14, in
-// place of the hard cap). It is the DPS Report's highest threat per second over the
-// opening, put in SafeDPS's terms (a member making 1 threat a point of damage, pulling at 110%): the
-// Fury warrior's 1,296 DPS over a 60 s fight (its shortest length, the opening's cooldowns in) at its
-// 0.89 threat a point of damage, 1,154 TPS; next the two-hander Fury's 1,103 and the Lone Wolf
-// hunter's 1,197 TPS, which at range pulls at 130%, so 1,013 in melee terms (builds.json and
-// lengths.json, run 20261213-27010c8). Rounded to 1,150.
-const ThreatNeed float64 = 1150
 
 // SafeShare is the share of fights SafeDPS is the bad case of: its 5th percentile, so a raid's
 // top DPS holds back to it in all but 1 fight in 20, as healing needed is the healing the tank
@@ -339,18 +329,18 @@ func OwnDebuffs(request *proto.RaidSimRequest) {
 
 // Objective is how the score is weighed.
 type Objective struct {
-	Weight        float64 // w, the survival weight
-	ThreatMembers float64 // raid members close to the tank's threat
-	DpsSlot       float64 // a raid DPS member's DPS
-	HealerEach    float64 // one healer's HPS on the tank (HealerHPS)
-	ThreatNeed    float64 // the SafeDPS past which threat has diminishing returns (ThreatNeed), 0 for none
-	Death         float64 // the chance of death healing needed aims at (5% for tanks)
+	Weight        float64      // w, the survival weight
+	ThreatMembers float64      // raid members close to the tank's threat
+	DpsSlot       float64      // a raid DPS member's DPS
+	HealerEach    float64      // one healer's HPS on the tank (HealerHPS)
+	Threat        *ThreatCurve // f, what a SafeDPS counts for (ThreatNeeds); nil counts it all
+	Death         float64      // the chance of death healing needed aims at (5% for tanks)
 }
 
 // Default is the objective at survival weight w with the ruled numbers: 2 threat members, a 900 DPS
-// slot, HealerHPS, ThreatNeed and 5% deaths.
+// slot, HealerHPS, ThreatNeeds and 5% deaths.
 func Default(w float64) Objective {
-	return Objective{Weight: w, ThreatMembers: 2, DpsSlot: 900, HealerEach: HealerHPS, ThreatNeed: ThreatNeed, Death: 0.05}
+	return Objective{Weight: w, ThreatMembers: 2, DpsSlot: 900, HealerEach: HealerHPS, Threat: ThreatNeeds, Death: 0.05}
 }
 
 // Score is a tank's score from its metrics.
@@ -393,24 +383,13 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 	return s
 }
 
-// threat is the SafeDPS the score counts and its error: ThreatDR(SafeDPS) and SafeDPS's error times
-// the curve's slope there.
+// threat is the SafeDPS the score counts and its error: f(SafeDPS) and SafeDPS's error times f's
+// slope there.
 func (o Objective) threat(safe, err float64) (float64, float64) {
-	if o.ThreatNeed <= 0 || safe <= o.ThreatNeed {
+	if o.Threat == nil {
 		return safe, err
 	}
-	return ThreatDR(safe, o.ThreatNeed), err * o.ThreatNeed / safe
-}
-
-// ThreatDR is the threat a SafeDPS of x counts for with the need n: x up to n, n × (1 + ln(x/n))
-// past it. The curve is continuous with slope 1 at n, and past n every percent more threat is worth
-// the same n/100 (the user's ruling, 2026-12-14: diminishing returns for threat past what the top
-// DPS needs, in place of the hard cap).
-func ThreatDR(x, n float64) float64 {
-	if n <= 0 || x <= n {
-		return x
-	}
-	return n * (1 + math.Log(x/n))
+	return o.Threat.Value(safe), err * o.Threat.Slope(safe)
 }
 
 // LowQuantile is the p quantile of values (the k-th smallest, k = ceil(p × n)) and its standard

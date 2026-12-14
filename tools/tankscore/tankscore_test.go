@@ -365,10 +365,9 @@ func TestPairedDiff(t *testing.T) {
 	}
 }
 
-// SafeDPS is its 5th percentile over the fights, and threat past ThreatNeed has diminishing returns:
-// N × (1 + ln(x/N)), so doubling it past the need adds N ln 2 whatever the start, and its error
-// shrinks by N/x.
-func TestScoreThreatDiminishing(t *testing.T) {
+// SafeDPS is its 5th percentile over the fights, counted as f(x) = E[min(x, D)]: in full below every
+// need, nothing more past every one, and its error times the slope P(D > x).
+func TestScoreThreatCurve(t *testing.T) {
 	o := Default(1)
 	n := 1000
 	each := func(base float64) []float64 {
@@ -389,29 +388,47 @@ func TestScoreThreatDiminishing(t *testing.T) {
 	if low.SafeDps != 549 || low.SafeDpsMean != 1000 {
 		t.Errorf("SafeDPS %.0f (mean %.0f), want the 5th percentile 549 (mean 1000)", low.SafeDps, low.SafeDpsMean)
 	}
-	if want := 2*549 - 900.0/HealerHPS*600; math.Abs(low.Value-want) > 1e-9 {
-		t.Errorf("score %.1f, want %.1f", low.Value, want)
+	if want := 2*549 - o.DpsSlot/HealerHPS*600; math.Abs(low.Value-want) > 1e-9 {
+		t.Errorf("under every need: score %.1f, want %.1f", low.Value, want)
 	}
-	high, higher := score(3000), score(6049)
-	x := 3049.0
-	if want := 2*ThreatNeed*(1+math.Log(x/ThreatNeed)) - 900; math.Abs(high.Value-want) > 1e-9 {
-		t.Errorf("past the need: %.1f, want %.1f", high.Value, want)
+	c := ThreatNeeds
+	q := c.Table.Quantiles
+	top := q[len(q)-1]
+	high, higher := score(top), score(2*top)
+	if want := 2*c.Mean() - o.DpsSlot; math.Abs(high.Value-want) > 1e-9 || math.Abs(higher.Value-high.Value) > 1e-9 {
+		t.Errorf("past every need: %.1f and %.1f, want E[D] twice less the healing, %.1f", high.Value, higher.Value, want)
 	}
-	if d, want := higher.Value-score(2*3049-49).Value, 0.0; math.Abs(d-want) > 1e-9 {
-		t.Errorf("same SafeDPS scored differently: %.3f", d)
+	if high.StdErr != o.DpsSlot/HealerHPS*high.NeededErr {
+		t.Errorf("past every need threat has no error left: %.3f", high.StdErr)
 	}
-	if d := score(2*3049-49).Value - high.Value; math.Abs(d-2*ThreatNeed*math.Ln2) > 1e-9 {
-		t.Errorf("doubling SafeDPS past the need adds %.2f, want 2 N ln 2 = %.2f", d, 2*ThreatNeed*math.Ln2)
+	// E[D] is the mean of the percentiles' steps' midpoints.
+	mean := 0.0
+	for i := 0; i+1 < len(q); i++ {
+		mean += (q[i] + q[i+1]) / 2 / float64(len(q)-1)
 	}
-	if high.StdErr <= 0 || high.StdErr >= low.StdErr {
-		t.Errorf("past the need the threat error should shrink, not vanish: %.3f (under the need %.3f)", high.StdErr, low.StdErr)
+	if math.Abs(c.Mean()-mean) > 1e-9 {
+		t.Errorf("E[D] %.3f, want %.3f", c.Mean(), mean)
 	}
-	// Continuous with slope 1 at the need.
-	if d := ThreatDR(ThreatNeed+1e-6, ThreatNeed) - ThreatNeed; math.Abs(d-1e-6) > 1e-9 {
-		t.Errorf("slope at the need %.6g, want 1", d/1e-6)
+	// The slope is P(D > x), f's derivative: 1/2 at the median, and f under x.
+	med := q[(len(q)-1)/2]
+	if s := c.Slope(med); math.Abs(s-0.5) > 1e-9 {
+		t.Errorf("slope at D's median %.4f, want 0.5", s)
 	}
-	if ThreatDR(800, ThreatNeed) != 800 {
-		t.Error("under the need the threat counts in full")
+	for _, x := range []float64{q[0] - 100, q[3] + 7, med, q[90] + 3} {
+		h := 1e-4
+		if d := (c.Value(x+h) - c.Value(x-h)) / (2 * h); math.Abs(d-c.Slope(x)) > 1e-6 {
+			t.Errorf("at %.0f the slope %.6f, f's derivative %.6f", x, c.Slope(x), d)
+		}
+		if c.Value(x) > x+1e-9 {
+			t.Errorf("f(%.0f) = %.1f, over x", x, c.Value(x))
+		}
+	}
+	if math.Abs(c.Value(q[0])-q[0]) > 1e-9 {
+		t.Error("under every need the threat counts in full")
+	}
+	mid := score(med - 49)
+	if r := mid.StdErr / math.Hypot(2*mid.SafeDpsErr*0.5, o.DpsSlot/HealerHPS*mid.NeededErr); math.Abs(r-1) > 1e-9 {
+		t.Errorf("at the median the threat error should halve: ratio %.4f", r)
 	}
 }
 

@@ -21,8 +21,8 @@ already stops an inert racial at its pilot (same() compares every fight), and ta
 way (Skyborne High Order and Windshaper, off:windblessed and off).
 
 The scores and their paired errors:
-  tank   a preset's score at its own weight w: 2 x f(SafeDPS) - w x 900 x healing needed / HEALER_HPS, f(x) = x up to
-         THREAT_NEED and THREAT_NEED x (1 + ln(x / THREAT_NEED)) past it (diminishing returns),
+  tank   a preset's score at its own weight w: 2 x f(SafeDPS) - w x 900 x healing needed / HEALER_HPS, f(x) = E[min(x, D)], D
+         the threat the hungriest DPS members need (tools/tankscore/threat_need.json, threat_curve),
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
@@ -73,11 +73,12 @@ BOOT = 400  # bootstrap resamples: an error good to about 1 / sqrt(2 x 400), 4%
 STEP = 1.03  # the healing lattice: scales 1.03^j
 LINE = 1.0  # heal: the mean of the fights' failures (healbench -vectors 'failure', deaths over the role's line) at the line
 DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -death)
-# tools/tankscore's objective, which these must match: one healer's HPS on the tank (HealerHPS), the SafeDPS past which
-# threat has diminishing returns (ThreatNeed), and the share of fights SafeDPS is the bad case of (SafeShare).
+# tools/tankscore's objective, which these must match: one healer's HPS on the tank (HealerHPS) and the share of fights
+# SafeDPS is the bad case of (SafeShare). The threat curve's D, the threat the hungriest DPS members need, is read from
+# tankscore's own file (ThreatNeeds), its one source.
 HEALER_HPS = 600
-THREAT_NEED = 1150
 SAFE_SHARE = 0.05
+THREAT_NEED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tankscore", "threat_need.json")
 
 
 def parts_for(cls, race):
@@ -247,12 +248,26 @@ def low_safe(safe, share=SAFE_SHARE):
     return np.partition(safe, i, axis=-1)[..., i]
 
 
+@functools.lru_cache(maxsize=1)
+def threat_need_quantiles():
+    """D's percentiles 0 to 100 (tools/tankscore/threat_need.json)."""
+    return np.asarray(json.load(open(THREAT_NEED_FILE))["quantiles"], dtype=float)
+
+
+def threat_curve(x):
+    """f(x) = E[min(x, D)], D linear between its percentiles (tankscore.ThreatCurve.Value)."""
+    q = threat_need_quantiles()
+    a, b = q[:-1], q[1:]
+    x = np.asarray(x, dtype=float)[..., None]
+    inside = ((x * x - a * a) / 2 + x * (b - x)) / np.where(b > a, b - a, 1)
+    seg = np.where(x <= a, x, np.where(x >= b, (a + b) / 2, inside))
+    return seg.mean(axis=-1)
+
+
 def tank_score(safe, need, w):
-    """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): threat past
-    THREAT_NEED has diminishing returns, THREAT_NEED x (1 + ln(x / THREAT_NEED)) (tankscore.ThreatDR)."""
-    safe = np.asarray(safe, dtype=float)
-    over = THREAT_NEED * (1 + np.log(np.maximum(safe, THREAT_NEED) / THREAT_NEED))
-    return 2 * np.where(safe > THREAT_NEED, over, safe) - w * 900 / HEALER_HPS * need
+    """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): SafeDPS counts
+    as f(x) = E[min(x, D)] (threat_curve)."""
+    return 2 * threat_curve(safe) - w * 900 / HEALER_HPS * need
 
 
 @functools.lru_cache(maxsize=4)

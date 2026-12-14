@@ -16,7 +16,7 @@ rounds of talent, rotation, race, gear and consumable searches on the score (the
 [tank_paladin.md](tank_paladin.md), [tank_druid.md](tank_druid.md), [tank_shaman.md](tank_shaman.md)); the current
 numbers are in `orchestration/audit/ref/tank_bench/summary.tsv`. The optimizer's objective is ruled and built: the
 bench prints it, and rotopt's searches maximize it with `-tank`, with a paired noise test. The tank score audit
-(2026-12-13) revised it: one healer price on every boss, a threat need (a hard ceiling, diminishing returns since 2026-12-14), SafeDPS's bad case, two-tank swaps and the
+(2026-12-13) revised it: one healer price on every boss, a threat need (a hard ceiling, then diminishing returns, then since 2026-12-14 a curve bounded by the DPS's measured needs), SafeDPS's bad case, two-tank swaps and the
 report's gaps ([The revision of 2026-12-13](#the-revision-of-2026-12-13)). The rules audit has done
 all four tanks ([Rules audit](#rules-audit), [tank_shaman.md](tank_shaman.md#rules-audit)), and the tank_fairness,
 tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/findings/`). Real healers come from the healing sim ([healing_sim.md](healing_sim.md)).
@@ -369,7 +369,7 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
   and how the boss's swings landed over the fight. `-actions` adds threat by ability, `-bisect` checks the
   replay's healing needed by bisection over whole sims (about 10 more a build), `-classic-crit` gives the
   boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members`, `-dps-slot`, `-healer-each` (600,
-  `tankscore.HealerHPS`) and `-threat-need` (1,150, `tankscore.ThreatNeed`) set the objective. `-gaps` prints
+  `tankscore.HealerHPS`) and `-threat-curve` (on: `tankscore.ThreatNeeds`; off counts all of SafeDPS) set the objective. `-gaps` prints
   every two builds' paired gap at each preset's weight (builds named for the preset), with `-labeled` so they
   share their fights: the report's gaps.
 
@@ -450,8 +450,9 @@ From a metrics review (2026-11-02, a subagent that read the bench and measured i
 user as proposed the same day, and built.
 
 **Score, in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS**, with
-f(x) = x up to N = ThreatNeed and N × (1 + ln(x/N)) past it, 2 threat members, a 900 DPS slot, ThreatNeed 1,150,
-HealerHPS 600, and SafeDPS its 5th percentile over the fights (f since 2026-12-14, before it min(x, N); the rest since 2026-12-13, [The revision of 2026-12-13](#the-revision-of-2026-12-13); before it, SafeDPS's mean with
+f(x) = E[min(x, D)], D the threat the hungriest DPS members need ([The threat curve](#the-threat-curve)), 2 threat
+members, a 900 DPS slot, HealerHPS 600, and SafeDPS its 5th percentile over the fights (f since 2026-12-14, before it
+N × (1 + ln(x/N)) past N = 1,150 for a day and min(x, 1,150) before that; the rest since 2026-12-13, [The revision of 2026-12-13](#the-revision-of-2026-12-13); before it, SafeDPS's mean with
 no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean anything.
 
 - **Healing needed stays the survival number.** DTPS gives Stamina no value, effective health ignores
@@ -565,12 +566,10 @@ different things, and the main session ruled each fix:
   point, pulling at 110%): Fury (one-hand) 1,296 DPS over 60 s, its shortest length with the opening's cooldowns,
   × 0.89 threat a point = 1,154; next the Lone Wolf hunter's 1,197 TPS, at range pulling at 130%, so 1,013 in melee
   terms, and two-hand Fury's 1,103 (`builds.json` and `lengths.json` of that run). Rounded to 1,150.
-  **Diminishing returns since 2026-12-14** (the user's ruling: "Instead of hard cap, let's just use diminishing
-  returns for more threat per second than max dps needed"): past the need SafeDPS counts N × (1 + ln(x/N))
-  (`tankscore.ThreatDR`), continuous with slope 1 at N, so each percent more threat past the need is worth the same
-  N/100 = 11.5 threat (23 raid DPS at 2 threat members): 1,500 counts 1,456, 2,000 counts 1,786, 3,000 counts 2,253.
-  Threat's error is SafeDPS's times the slope there, N/x. Under the hard ceiling (2026-12-13 to 12-14) threat past
-  1,150 earned nothing and its error faded with the chance SafeDPS was under it.
+  Replaced twice on 2026-12-14: first by diminishing returns past it, N × (1 + ln(x/N)) (the user: "Instead of hard
+  cap, let's just use diminishing returns for more threat per second than max dps needed"), which left the score
+  almost all threat (a gap worth 2N ln(x1/x2), the Max threat bear that dies in half its fights on top); then by
+  [the threat curve](#the-threat-curve), the user's choice.
 - **SafeDPS is a bad case like survival**: its 5th percentile over the fights (`tankscore.SafeShare`), with the
   order statistics' error as healing needed's (`tankscore.LowQuantile`). The mean let a tank's good openings pay
   for its bad ones, while healing needed is the 95th percentile. The bench prints the mean beside it.
@@ -625,6 +624,39 @@ Every preset's SafeDPS, even at its 5th percentile, is over the 1,150 ceiling on
 1,297 at Max survival), so under the hard ceiling threat no longer separated any two presets: the gaps were all
 healing needed, and the three setups differed only in how much they weigh it. That is why the ceiling became
 diminishing returns (2026-12-14, above): threat past the need counts again, at N/x of its full worth.
+
+### The threat curve
+
+**f(x) = E[min(x, D)]** (2026-12-14, the user's choice; `tankscore.ThreatCurve`): D is what the hungriest DPS members
+need of the tank's threat, in SafeDPS's terms, over their fights, so SafeDPS counts for the share of that need it
+meets on average. Its slope is P(D > x): 1 under every need, 0 past every one, so f is bounded by E[D] and threat past
+what any DPS can use earns nothing, without a hard edge. SafeDPS's error counts times the slope.
+
+**A DPS member's need in a fight** (`AggroMetrics.need_each`, `sim/core/threat_check.go`) is the running peak of its
+threat a second from the pull, from `core.ThreatNeedFrom` (2 s) on, at the melee pull ratio (a member at range
+needs 1.1/1.3 of its own): the steady SafeDPS it would take for that member never to pass the tank, matching
+`checkSafe`'s steady reference member counted from its own start. Before 2 s the peak is a first hit over a sliver
+of a second; the floor matters for an opening burst (the Retribution paladin's median need is 2,472 from 1 s, 1,804
+from 2 s, 1,479 from 3 s, 1,160 from 5 s; the Fury warrior's 1,534, 1,412, 1,398, 1,238), and 2 s is SafeDPS's own
+start (`-dps-start`).
+
+**D** (`tools/tankscore/threat_need.json`, written by `tools/threatneed`, read by tankscore and bench_races.py, its
+one source): the DPS Report's five DPS presets with the most threat a second (`builds.json`, no duty or encounter
+variants; the Lone Wolf hunter at range), 1,000 fights each on the four Hyjal bosses (the encounter's boss and kill
+length, no tank), pooled, stored as its percentiles 0 to 100 and linear between them:
+
+| Preset | 5% | 10% | 25% | 50% | 75% | 90% | 95% |
+|---|---|---|---|---|---|---|---|
+| Fury (one-hand) | 1,046 | 1,108 | 1,234 | 1,397 | 1,578 | 1,759 | 1,906 |
+| Fury (two-hand) | 1,015 | 1,075 | 1,225 | 1,422 | 1,672 | 1,913 | 2,104 |
+| Lone Wolf hunter | 1,148 | 1,197 | 1,288 | 1,404 | 1,512 | 1,603 | 1,665 |
+| Retribution paladin | 1,304 | 1,394 | 1,574 | 1,804 | 2,065 | 2,368 | 2,521 |
+| Enhancement shaman | 1,029 | 1,104 | 1,273 | 1,498 | 1,870 | 2,272 | 2,504 |
+| **Pooled D** | 1,067 | 1,146 | 1,293 | 1,474 | 1,737 | 2,063 | 2,297 |
+
+E[D] is 1,552. f(1,000) = 999, f(1,200) = 1,184 (slope 0.85), f(1,500) = 1,385 (0.47), f(2,000) = 1,514 (0.13),
+f(3,000) = 1,551. Regenerate with
+`go run -tags=with_db ./tools/threatneed -iters 1000 -out tools/tankscore/threat_need.json <the five requests>`.
 
 ### Tank swaps
 

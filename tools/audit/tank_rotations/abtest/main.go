@@ -78,7 +78,7 @@ func main() {
 			fail(err)
 		}
 		boss := strings.TrimSuffix(filepath.Base(ep), ".json")
-		obj := tankscore.Objective{Weight: weight, ThreatMembers: threatMembers, DpsSlot: dpsSlot, HealerEach: tankscore.HealerHPS, ThreatNeed: tankscore.ThreatNeed, Death: deathTarget}
+		obj := tankscore.Objective{Weight: weight, ThreatMembers: threatMembers, DpsSlot: dpsSlot, HealerEach: tankscore.HealerHPS, Threat: tankscore.ThreatNeeds, Death: deathTarget}
 		ma := runOne(pathA, enc, *iters, *seed)
 		mb := runOne(pathB, enc, *iters, *seed)
 		sa, sb := obj.Score(ma, int32(*iters)), obj.Score(mb, int32(*iters))

@@ -539,6 +539,10 @@ message AggroMetrics {
 	repeated int32 first_pass = 3;
 	// Its highest threat in each iteration, as a share of what pulls aggro (above 1 is a pass).
 	DistributionMetrics peak = 4;
+	// Its threat need in each iteration, in a tank score's SafeDPS terms: the running peak of its
+	// threat a second from the pull, at a melee member's pull ratio (a member at range needs 1.1/1.3
+	// of its own), from core.ThreatNeedFrom seconds on (docs/tank_sim.md, The threat curve).
+	repeated double need_each = 5;
 }
 
 // Results for a whole raid.

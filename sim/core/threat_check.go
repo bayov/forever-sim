@@ -27,16 +27,24 @@ type aggroWatch struct {
 	headStart float64
 	pullRatio float64
 
-	// This iteration.
+	// This iteration. need: the running peak of its threat a second from ThreatNeedFrom on, at the
+	// melee pull ratio, in a tank score's SafeDPS terms.
 	threat   float64
 	peak     float64
+	need     float64
 	passedAt time.Duration // -1 while it hasn't passed
 
 	// Over the iterations.
 	passes    int32
 	firstPass []int32 // passes by the second of the fight they came in
 	peaks     DistributionMetrics
+	needEach  []float64
 }
+
+// ThreatNeedFrom is when a DPS member's threat need starts (aggroWatch.need), seconds from the pull,
+// as SafeDPS starts its reference member 2 s after it (tankbench -dps-start): before it the running
+// peak of its threat a second is its first hits over a sliver of a second.
+const ThreatNeedFrom = 2.0
 
 func newAggroWatch(check *proto.ThreatCheck, pullRatio float64) *aggroWatch {
 	return &aggroWatch{
@@ -87,6 +95,9 @@ func (unit *Unit) watchThreat(sim *Simulation, target *Unit, threat float64) {
 		return
 	}
 	watch.threat += threat
+	if t := sim.CurrentTime.Seconds(); t >= ThreatNeedFrom {
+		watch.need = max(watch.need, watch.threat/t*MeleePullRatio/watch.pullRatio)
+	}
 	tank := watch.tankTPS * (sim.CurrentTime.Seconds() + watch.headStart)
 	if tank <= 0 {
 		return
@@ -104,6 +115,7 @@ func (unit *Unit) watchThreat(sim *Simulation, target *Unit, threat float64) {
 func (watch *aggroWatch) reset() {
 	watch.threat = 0
 	watch.peak = 0
+	watch.need = 0
 	watch.passedAt = -1
 }
 
@@ -119,6 +131,7 @@ func (watch *aggroWatch) doneIteration(sim *Simulation) {
 	// DistributionMetrics divides by the fight length.
 	watch.peaks.Total = watch.peak * sim.Duration.Seconds()
 	watch.peaks.doneIteration(sim)
+	watch.needEach = append(watch.needEach, watch.need)
 }
 
 func (watch *aggroWatch) toProto() *proto.AggroMetrics {
@@ -128,5 +141,6 @@ func (watch *aggroWatch) toProto() *proto.AggroMetrics {
 		Chance:    float64(watch.passes) / n,
 		FirstPass: watch.firstPass,
 		Peak:      watch.peaks.ToProto(),
+		NeedEach:  watch.needEach,
 	}
 }

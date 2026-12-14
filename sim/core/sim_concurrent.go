@@ -304,6 +304,7 @@ func (rsrc *raidSimResultCombiner) combineUnitMetrics(base *proto.UnitMetrics, a
 			base.Aggro.FirstPass[i] += n
 		}
 		rsrc.combineDistMetrics(base.Aggro.Peak, add.Aggro.Peak, isLast, weight)
+		base.Aggro.NeedEach = append(base.Aggro.NeedEach, add.Aggro.NeedEach...)
 	}
 
 	for _, addAction := range add.Actions {

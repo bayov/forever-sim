@@ -165,10 +165,13 @@ DPS you can keep up in all but 1 fight out of 20, the way healing needed is abou
 at 110% of the tank's threat, as in melee range. Forever has no Blessing of Salvation, so every point of your damage
 is a point of threat.
 
-**Threat past what the raid can use counts less and less.** The fastest damage dealers in the DPS Report make about
-1,150 threat per second over a fight's opening (a Fury warrior with its cooldowns up), so Safe DPS counts in full up
-to 1,150. Past that it has diminishing returns: each extra percent is worth the same, so 1,500 Safe DPS counts as
-about 1,456, 2,000 as 1,786 and 3,000 as 2,253.
+**Threat counts as often as the raid can use it.** We simmed the DPS Report's five hungriest damage dealers (two
+Fury warriors, the Lone Wolf hunter, the Retribution paladin and the Enhancement shaman) for 1,000 fights on each boss
+and took, in each fight, the most threat per second they ever needed from 2 seconds in, in Safe DPS terms (a hunter at
+range gets 130%). Those needs run from about 1,070 in a good fight to 2,300 in a hungry one, 1,470 in the middle.
+Safe DPS counts for the share of those needs it covers on average: in full up to about 1,000, then less and less,
+and never more than the average need, about 1,550. So 1,200 Safe DPS counts as about 1,184, 1,500 as 1,385, 2,000
+as 1,514 and 3,000 as 1,551.
 
 ## Healing needed
 On each boss the tank gets a steady stream of heals, as often as real raids heal their main tank. We turn that
@@ -211,7 +214,8 @@ On each boss:
 **Score = 2 × counted Safe DPS − weight × 900 × healing needed ÷ 600**
 
 - **2 × counted Safe DPS**: the two DPS players closest to the tank's threat can both go that fast. Safe DPS
-  counts in full up to 1,150, what the fastest of them can use, and as 1,150 × (1 + ln(Safe DPS ÷ 1,150)) past it.
+  counts as the average of min(Safe DPS, need) over the hungriest DPS players' fights, so each point more is worth
+  the share of those fights that need more than that.
 - **Healing needed ÷ 600**: how many healers the tank needs. 600 is what one healer heals a tank for: the middle of
   our healing sim's tank healers, from about 575 to about 730. It's the same on every boss.
 - **900**: the DPS a player would add in that healer's slot.

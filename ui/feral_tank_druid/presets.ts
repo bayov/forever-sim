@@ -39,8 +39,9 @@ import Level60Phase1SyntheticMaxSurvivalGearJSON from './gear_sets/level60_phase
 import Level60Phase1SyntheticMaxThreatGearJSON from './gear_sets/level60_phase1_synthetic_max_threat.gear.json';
 
 // The Forever bear (docs/tank_druid.md has the audit, the searches and the numbers). Three presets along
-// the tank sim's objective, 2 x SafeDPS - w x 900 x healing needed / one healer's HPS (docs/tank_sim.md,
-// the user's ruling of 2026-11-02): Max threat (w = 1/3), Balanced (1, the default) and Max survival (3),
+// the tank sim's objective, 2 x f(SafeDPS) - w x DPS slot x healing needed / one healer's HPS, f(x) the
+// share of the hungriest DPS members' threat need it meets (docs/tank_sim.md, The optimizer's objective;
+// the user's rulings of 2026-11-02 and 2026-12-14): Max threat (w = 1/3), Balanced (1, the default) and Max survival (3),
 // each searched (tools/rotopt -tank, template druid_tank) on the Anniversary encounters without Ragnaros
 // (tools/encounters), scored as their mean.
 
