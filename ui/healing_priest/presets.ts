@@ -293,13 +293,20 @@ const levelingGearWeights = (file: LevelingWeightsFile) =>
 
 export const EPLevelingGearPlan = levelingGearWeights(LevelingWeightsJSON);
 
-// The leveling plan of the Leveling mode, 1 to 60, with Talented's first talent at 5. The healing
-// route: Holy's healing talents first (Holy Binding at 20 with Flash Heal), Meditation by 39, Prayer of
-// Mending at 50, and the Holy tank healer build above (18/33/0) at 55. We heal a warrior in a duo and in
-// dungeons, so the talents follow healing, not solo speed (docs/leveling_priest.md). Its rotations
-// ("Solo 1" and "Solo 20") are the solo kill rotations, for the times we play alone.
+// The leveling plan of the Leveling mode, 1 to 60, with Talented's first talent at 5. The Discipline
+// route: Discipline first and healing talents where it can, Penance at 30, Power Infusion at 35, then
+// Holy, ending in the Discipline healer build (31/20/0). It's the default since 2026-12-14 (the user's
+// ruling, for now): after Forever's Priest tuning of 2026-12-15 it heals dungeons as well as Holy or
+// better at every level, and it levels a little faster alone (docs/leveling_priest.md). The Holy route
+// stays a preset. Its rotations ("Solo 1" and "Solo 20") are the solo kill rotations, for the times we
+// play alone. tools/levelingplan/configs/undead_priest_leveling_disc.json makes the same plan for the
+// command line.
+export const DefaultLevelingPlan = LevelingPlanSettings.fromJson(LevelingPlanDiscJSON as any);
+
+// The healing route: Holy's healing talents first (Holy Binding at 20 with Flash Heal), Meditation by
+// 39, Prayer of Mending at 50, and the Holy tank healer build above (18/33/0) at 55.
 // tools/levelingplan/configs/undead_priest_leveling_holy.json makes the same plan for the command line.
-export const DefaultLevelingPlan = LevelingPlanSettings.fromJson(LevelingPlanHolyJSON as any);
+export const LevelingPlanHoly = LevelingPlanSettings.fromJson(LevelingPlanHolyJSON as any);
 
 // We're Undead, so we take the Undead warrior's RestedXP route (tools/leveling_route) for its quest
 // rewards and dungeons. It has a few warrior class quests a priest wouldn't do.
@@ -353,8 +360,8 @@ const makeLevelingBuild = (name: string, tooltip: string, levelingPlan: Leveling
 // They compare builds, not real time, and say nothing of how well each heals.
 export const PresetBuildLevelingHoly = makeLevelingBuild(
 	'Leveling: Holy healer',
-	'Our 1 to 60 plan: healing talents first, ending in the Holy tank healer build (18/33/0). Solo sim: 194.1h, 21 deaths.',
-	DefaultLevelingPlan,
+	'Holy healing talents first, ending in the Holy tank healer build (18/33/0). Solo sim: 194.1h, 21 deaths.',
+	LevelingPlanHoly,
 );
 // wowforever.info's leveling build (21/23/7), for comparison: faster alone, weaker as a healer.
 export const PresetBuildLevelingSolo = makeLevelingBuild(
@@ -362,9 +369,10 @@ export const PresetBuildLevelingSolo = makeLevelingBuild(
 	"wowforever.info's leveling build, Discipline first with Penance at 30. Solo sim: 181.7h, 21 deaths.",
 	LevelingPlanSettings.fromJson(LevelingPlanSoloJSON as any),
 );
-// Discipline first, healing talents where it can, ending in the Discipline healer build (31/20/0).
+// Our 1 to 60 plan (DefaultLevelingPlan): Discipline first, healing talents where it can, ending in the
+// Discipline healer build (31/20/0).
 export const PresetBuildLevelingDisc = makeLevelingBuild(
 	'Leveling: Discipline 31/20',
-	'Discipline first with Penance at 30, ending in the Discipline healer build (31/20/0). Solo sim: 189.5h, 25 deaths.',
-	LevelingPlanSettings.fromJson(LevelingPlanDiscJSON as any),
+	'Our 1 to 60 plan: Discipline first with Penance at 30, ending in the Discipline healer build (31/20/0). Solo sim: 187.2h.',
+	DefaultLevelingPlan,
 );

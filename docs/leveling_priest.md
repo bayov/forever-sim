@@ -49,8 +49,8 @@ Sacrifice, Holy Reach and Shadow Reach (the reach stays 30 yards), and Spirit Ta
 
 ## Leveling 1-60
 
-The plans are presets of the healing priest sim, "Leveling: Holy healer" (the default,
-`DefaultLevelingPlan`), "Leveling: Solo 21/23/7" and "Leveling: Discipline 31/20". Their JSONs are
+The plans are presets of the healing priest sim, "Leveling: Discipline 31/20" (the default,
+`DefaultLevelingPlan`), "Leveling: Holy healer" and "Leveling: Solo 21/23/7". Their JSONs are
 `ui/healing_priest/apls/leveling_plan_holy.json`, `leveling_plan_solo.json` and
 `leveling_plan_disc.json`, and `tools/levelingplan/configs/undead_priest_leveling_holy.json`,
 `_solo.json` and `_disc.json` make the same requests for the command line. All three play the same
@@ -67,7 +67,13 @@ power, damage-only power is worth as much and healing power almost nothing. They
 gear plan too. The priest alone has its own measured weights now ("Stat weights alone", below), but
 the solo hours still pick gear by the duo's, so all the hours here compare on the same gear.
 
-### The healing route (default)
+The Discipline route is the default since 2026-12-14, the user's ruling for now. After Forever's
+Priest tuning of 2026-12-15, Discipline ties or beats Holy in dungeons at every level ("Dungeon
+healing", below), and it levels a little faster alone (187.2h to Holy's 194.1h, "Hours"). The user
+decides for good before making the Priest, the week of 2026-12-21. Until 2026-12-14 the healing
+route was the default. BayovCore's Training widget takes its heals and talents from the default.
+
+### The healing route
 
 Holy's healing core first, Meditation next, then Holy's deep talents. It ends in the healing sim's
 Holy tank healer build (18/33/0, `TalentsHoly`, docs/healing_priest.md).
@@ -110,7 +116,7 @@ Power Word: Shield 3, Holy Specialization 5 (25-29), Penance at 30 (its spell co
 5, Twilight Focus 3, Holy Nova, Blessed Recovery 3, Searing Light 2, Holy Reach 1, Spiritual Guidance
 3 (46-48), Spirit Tap 5 and Improved Shadow Word: Pain 2 (49-55).
 
-### The Discipline route
+### The Discipline route (default)
 
 Discipline first and healing talents where it can, then Holy. It ends in the healing sim's
 Discipline healer build (31/20/0, `TalentsDiscipline`, docs/healing_priest.md), which is the only
@@ -176,8 +182,8 @@ above is from before it (`FOREVER_DATE=2026-12-14` gives the same numbers). The 
 re-run, comes out the same to the hundredth of an hour, and the Holy route takes neither talent.
 
 The solo route is 12.5h (6%) faster alone, most of it from 30 on (Penance, Power in Light, Searing
-Light). We still default to the healing route, because we heal far more than we kill alone. The
-warrior's plan takes 96.1h on the same terms, so a Holy priest grinding alone takes about twice as long.
+Light). We still default to a healing route (Discipline since 2026-12-14), because we heal far
+more than we kill alone. The warrior's plan takes 96.1h on the same terms, so a Holy priest grinding alone takes about twice as long.
 
 The rotation's thresholds came from a few hand tries on 2 gear seeds (2026-12-12): Smite and Mind
 Blast down to 30% mana beat 50% by about 8h, and resting under 55% mana beat 45%. Power Word: Shield

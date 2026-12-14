@@ -84,9 +84,9 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecHealingPriest, {
 			Presets.PresetBuildHolyTankHealer,
 			Presets.PresetBuildHolyRaidHealer,
 			Presets.PresetBuildDisciplineTankHealer,
+			Presets.PresetBuildLevelingDisc,
 			Presets.PresetBuildLevelingHoly,
 			Presets.PresetBuildLevelingSolo,
-			Presets.PresetBuildLevelingDisc,
 		],
 		// Preset talents that the user can quickly select.
 		talents: Presets.TalentPresets,
