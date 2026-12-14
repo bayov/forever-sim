@@ -654,16 +654,29 @@ the paired error is still the right one for a gap.
 - **Deaths at the logs' healing, under the logs' stretches and gaps** (2026-12-14, 200 fights, the four presets
   of each setup; the logs' main tanks in brackets): Gharalis 5 to 92%, Balanced 50 to 68% (1 in 6 kills);
   Kathris 0 to 42%, Balanced 0 to 3% (1 in 4); Dusksong 0 to 42%, Balanced 0% (0); Anara 0.5 to 26%, Balanced 4 to
-  9% (0). Not calibrated away, since the swap model now matches the logs' melee time and stretches. What's left:
-  - Gharalis: the logs' tanks land 0.29 of the unmitigated physical damage (melee hits 1,397 of 4,866, Vicious
-    Bite 3,515 of 12,000, its bleed 411 of 1,409 a tick), the bench's warrior and bear about 0.37 to 0.39, so about
-    30% more per hit. The stand-in healer also doesn't react to a bite and its 20-tick bleed, which real healers
-    do. And Boiling Scream, a Tanks DoT, ticks over the whole kill (75 ticks a fight against the logs' 33 over the
-    main tank's tanking).
-  - Anara: her eight once-a-fight events (`firstAt` 43.5 s, no `everySeconds`) can all land on the holder at once:
-    a 6.5% death floor for the Balanced paladin. The old 30 s timer hid it by having the copy hold at 43.5 s.
-  - Kathris dies less than the logs: Shrouding Bolt lands on 64% of casts, and what killed the logs' tanks isn't
-    in the file.
+  9% (0). Not calibrated away, since the swap model now matches the logs' melee time and stretches.
+  After the encounter fixes of 2026-12-14 (Balanced, 200 fights): Gharalis 46 to 61% (paladin 46%, warrior 57%),
+  Kathris 0 to 5.5%, Dusksong 0 to 1%, Anara 0 to 1%. What was found:
+  - Gharalis's armor is not the gap: Warcraft Logs' `unmitigatedAmount` is before the crushing and crit
+    multipliers (normal hits 4,901, crushes 4,906), so landed over unmitigated mixes crushes in; on normal hits the
+    logs' warriors kept 0.32 to 0.37 at 7,700 to 10,300 armor and Defensive Stance, the bench's warrior 0.355 at
+    8,841 (A / (A + 5,755), as the engine has it). The logs' 0.29 comes from their druids (11,800 to 14,400 armor,
+    0.28 to 0.33) and buffs the bench doesn't give: Inspiration 6 to 26% of the kill, Ancestral Fortitude 15 to
+    23%, Greater Stoneshield, Barkskin, Shield Wall 5%. The bench's bear has 8,814 armor (0.395 kept).
+  - Boiling Scream's 75 ticks are right: the logs' tanks took 60 to 78 a kill (everyone has it from 14 s); the 33
+    were only the ticks inside the main tank's tanking.
+  - Vicious Bite's bleed came without its bite (two events on their own timers) and after a dodged bite; now one
+    event leaves it where the bite lands (`dotMinDamage`), as the logs' 12.4 ticks a bite.
+  - What's left is the stand-in healer: the logs' tanks took about the bench's damage a second of tanking (924
+    against 942 by 0.5 s states over 12 fights, 1,126 against 1,154 while bleeding) and less over the kill, but
+    their healers reacted, 975 a second (gross) while the tank tanked and bled, 697 tanking clean, 497 off the
+    boss, where the stand-in heals 800 throughout. A healer that follows the damage, or the logs' buffs, is a
+    change to what healing needed measures.
+  - Anara's eight once-a-fight events now come in the logs' order (`first_use`, 44 to 71 s), not together at 43.5.
+  - Kathris's tanks died to Shrouding Bolt (7 of the logs' 8 tank deaths in 24 kills, all past 189 s, landing
+    4,800 to 10,600): 60% of the bolts on his tanks came while he meleed nobody, and each landed one raised the
+    next on that tank about 10%. The file now has both (`inGaps`, `stackMultiplier`); the bench's tanks take 60%
+    more from him but still die in 0 to 5.5% (Balanced), against the logs' 1 in 3 kills.
 - **The threat ceiling binds again for a few survival presets** under the swap fights: SafeDPS's 5th percentile
   is under 1,150 for the Max survival shaman on Gharalis (1,144), Kathris (1,104) and Anara (1,136), the Max
   survival warrior on Kathris (1,038), everyone else above it (lowest the Balanced shaman, 1,194 on Kathris).
