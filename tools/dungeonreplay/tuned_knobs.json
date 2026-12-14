@@ -1,0 +1,26 @@
+{
+	"holy": {
+		"15": {"CoversTank": 1.5, "LowMana": 0.35, "OtherRenew": 0.5, "RenewDown": 1, "TankRenew": 0.6},
+		"20": {"CoversTank": 3, "LowMana": 0.2, "OtherRenew": 0.5, "TankRenew": 0.6},
+		"25": {"Big": 0.6, "CoversTank": 3, "LowMana": 0.2, "OtherRenew": 0.5, "TankRenew": 0.6, "Urgent": 0.4},
+		"30": {"Big": 0.6, "Covers": 2.5, "Flash": {"N": 1, "Skip": 1}, "Heal": {"N": 2, "Skip": 0}, "LowMana": 0.2, "OtherRenew": 0.85, "PoH": 0.6, "RenewDown": 3, "TankRenew": 0.9},
+		"35": {"Big": 0.6, "Covers": 3, "Flash": {"N": 1, "Skip": 1}, "Heal": {"N": 2, "Skip": 0}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.6, "RenewDown": 2, "TankRenew": 0.99},
+		"40": {"Big": 0.6, "Covers": 2.5, "Flash": {"N": 1, "Skip": 0}, "Heal": {"N": 2, "Skip": 0}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.6, "RenewDown": 2, "TankRenew": 0.99},
+		"45": {"Big": 0.6, "Covers": 2.5, "Flash": {"N": 1, "Skip": 0}, "Heal": {"N": 2, "Skip": 0}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.6, "RenewDown": 2, "TankRenew": 0.99},
+		"50": {"Big": 0.6, "Covers": 2.5, "Flash": {"N": 1, "Skip": 0}, "Heal": {"N": 1, "Skip": 1}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.7, "PoMDown": 1, "RenewDown": 3, "Urgent": 0.2},
+		"55": {"Big": 0.6, "Covers": 3, "Flash": {"N": 1, "Skip": 0}, "Heal": {"N": 1, "Skip": 0}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.6, "PoMDown": 1, "RenewDown": 2, "TankRenew": 0.9, "Urgent": 0.4},
+		"60": {"Big": 0.6, "Covers": 3, "Flash": {"N": 1, "Skip": 1}, "Greater": {"N": 1, "Skip": 1}, "Heal": {"N": 1, "Skip": 0}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.6, "PoMDown": 1, "RenewDown": 3, "TankRenew": 0.9}
+	},
+	"disc": {
+		"15": {"Covers": 1.5, "DiscShieldMana": 1.01, "LowMana": 0.35, "OtherRenew": 0.5, "RenewDown": 1, "TankRenew": 0.6, "Urgent": 0.15},
+		"20": {"Covers": 1.5, "CoversTank": 3, "DiscShieldMana": 1.01, "DiscShieldTank": 0.5, "Heal": {"N": 0, "Skip": 9}, "OtherRenew": 0.95, "RenewDown": 2, "ShieldAny": 0, "ShieldDown": 1, "TankRenew": 0.9, "Urgent": 0.15},
+		"25": {"CoversTank": 3, "DiscShieldMana": 0.35, "DiscShieldTank": 0.5, "Heal": {"N": 0, "Skip": 9}, "LowMana": 0.2, "OtherRenew": 0.95, "RenewDown": 2, "ShieldAny": 0.45, "TankRenew": 0.9},
+		"30": {"Covers": 3, "CoversTank": 3, "DiscShieldTank": 0.5, "Heal": {"N": 0, "Skip": 9}, "LowMana": 0.2, "OtherRenew": 0.95, "Penance": 0.7, "RenewDown": 2, "ShieldAny": 0.45, "ShieldDown": 1, "TankRenew": 0.9, "Urgent": 0.15},
+		"35": {"Covers": 3, "Lesser": {"N": 0, "Skip": 9}, "LowMana": 0.35, "RenewDown": 3, "Urgent": 0.15},
+		"40": {"Big": 0.6, "Covers": 2.5, "Heal": {"N": 0, "Skip": 9}, "Lesser": {"N": 0, "Skip": 9}, "LowMana": 0.35, "PoH": 0.6, "RenewDown": 3, "TankRenew": 0.6, "Urgent": 0.15},
+		"45": {"Big": 0.6, "Covers": 2.5, "DiscShieldMana": 0.7, "Heal": {"N": 0, "Skip": 9}, "Lesser": {"N": 0, "Skip": 9}, "LowMana": 0.35, "OtherRenew": 0.85, "PoH": 0.6, "RenewDown": 3, "TankRenew": 0.6, "Urgent": 0.15},
+		"50": {"Big": 0.6, "Heal": {"N": 0, "Skip": 9}, "Lesser": {"N": 0, "Skip": 9}, "LowMana": 0.35, "OtherRenew": 0.95, "Penance": 0.7, "PoH": 0.6, "RenewDown": 3, "ShieldAny": 0.45, "TankRenew": 0.6, "Urgent": 0.15},
+		"55": {"Big": 0.6, "Covers": 3, "Heal": {"N": 0, "Skip": 9}, "Lesser": {"N": 0, "Skip": 9}, "LowMana": 0.35, "OtherRenew": 0.95, "Penance": 0.7, "PoH": 0.6, "PoHDown": 1, "RenewDown": 2, "ShieldAny": 0.45, "TankRenew": 0.6, "Urgent": 0.15},
+		"60": {"DiscShieldMana": 0.7, "Greater": {"N": 1, "Skip": 0}, "Heal": {"N": 0, "Skip": 9}, "Lesser": {"N": 0, "Skip": 9}, "LowMana": 0.35, "OtherRenew": 0.85, "Penance": 0.7, "PoH": 0.6, "TankRenew": 0.6, "Urgent": 0.15}
+	}
+}

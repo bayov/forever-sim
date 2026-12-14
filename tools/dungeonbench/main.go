@@ -9,6 +9,10 @@
 //	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -disc /tmp/disc -levels 20,30,40,50,60
 //	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -validate
 //	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -disc /tmp/disc -levels 15,20,25,30,35,40,45,50,55,60 -scales 0.7,1 -weights 'ui/healing_priest/dungeon_weights_%s.json'
+//	go run --tags=with_db ./tools/dungeonbench -holy /tmp/holy -levels 15,20,25,30,35,40,45,50,55,60 -scales 0.7,1 -iterations 10 -repeats 8 -search /tmp/tuned_holy.json
+//
+// The rotations play the knobs tuned for each level (dungeonreplay.TunedKnobs, phase 5's -search),
+// or phase 2's with -untuned.
 //
 // A level's runs are the visits logged within -band levels of it, each played -repeats times (a
 // seed each) with -iterations iterations. A repeat's score sums every visit's, so the spread of
@@ -43,6 +47,7 @@ var (
 	curvePath  = flag.String("curve", "tools/dungeon_logs/health_curve.json", "the party's health by level")
 	holyDir    = flag.String("holy", "", "levelingplan level requests of the Holy route (level_NN.json)")
 	discDir    = flag.String("disc", "", "levelingplan level requests of the Discipline route")
+	holyAlt    = flag.String("holy-b", "", "another Holy route's level requests (a talent order), played and compared as Holy B")
 	levelsFlag = flag.String("levels", "20,30,40,50,60", "our levels")
 	band       = flag.Int("band", 5, "the visits logged within this many levels of ours")
 	iterations = flag.Int("iterations", 10, "iterations of a visit in a repeat")
@@ -51,12 +56,13 @@ var (
 	tankClass  = flag.String("tank", "", "only visits this class tanked (Warrior), all when empty")
 	maxGap     = flag.Float64("max-gap", 0, "the longest gap between pulls, seconds (0 takes 10, under 0 the logged gaps)")
 	noOthers   = flag.Bool("no-others", false, "leave out the rest of the party's heals (phase 1's replay)")
+	startMana  = flag.Float64("start-mana", 0, "the group starts a pull once the healer has this share of its mana (0 takes 0.8)")
 	retries    = flag.Int("wipe-retries", -1, "plays a wiped pull again this many times (under 0 never)")
 	workers    = flag.Int("workers", 16, "sims at once")
 	validate   = flag.Bool("validate", false, "validation 2: our healing per pull against the logged healer's, at the logged level")
 	outPath    = flag.String("out", "", "write the results as JSON here")
-	knobsFlag  = flag.String("knobs", "", `the rotations' thresholds over the defaults, as JSON like {"OtherRenew":0.7}`)
-	knobs      = dungeonreplay.DefaultKnobs
+	knobsFlag  = flag.String("knobs", "", `the rotations' thresholds over the tuned ones, as JSON like {"OtherRenew":0.7}`)
+	untuned    = flag.Bool("untuned", false, "play dungeonreplay.DefaultKnobs, not the knobs tuned for each level (TunedKnobs)")
 	writeAPLs  = flag.String("write-apls", "", "write holy_dungeon and disc_dungeon at 60 into this directory and stop")
 	weightsOut = flag.String("weights", "", "measure each route's stat weights at -levels and write them here, %s taking the route (holy, disc); with both routes, the two together go where _%s is left out")
 	combine    = flag.String("combine", "", "with -weights, only write the two routes' files given here (holy,disc) as one set")
@@ -65,14 +71,9 @@ var (
 func main() {
 	flag.Parse()
 	sim.RegisterAll()
-	if *knobsFlag != "" {
-		if err := json.Unmarshal([]byte(*knobsFlag), &knobs); err != nil {
-			log.Fatal(err)
-		}
-	}
 	if *writeAPLs != "" {
 		for name, disc := range map[string]bool{"holy_dungeon": false, "disc_dungeon": true} {
-			data := aplJSON(dungeonreplay.DungeonAPL(disc, 60, 4))
+			data := aplJSON(dungeonreplay.DungeonAPLWith(disc, 60, 4, knobsFor(disc, 60)))
 			if err := os.WriteFile(filepath.Join(*writeAPLs, name+".apl.json"), data, 0o644); err != nil {
 				log.Fatal(err)
 			}
@@ -110,6 +111,10 @@ func main() {
 		runWeights(*weightsOut, index, visits, curve)
 		return
 	}
+	if *searchOut != "" {
+		runSearch(*searchOut, index, visits, curve)
+		return
+	}
 
 	var results []*result
 	for _, scale := range floats(*scalesFlag) {
@@ -117,7 +122,7 @@ func main() {
 			for _, spec := range []struct {
 				name string
 				dir  string
-			}{{"Holy", *holyDir}, {"Discipline", *discDir}} {
+			}{{"Holy", *holyDir}, {"Discipline", *discDir}, {"Holy B", *holyAlt}} {
 				if spec.dir == "" {
 					continue
 				}
@@ -200,8 +205,27 @@ func simAll(runs []*run) {
 // request is the visit with this Priest at its level: the party at the curve's health of that
 // level (or the logged health at level 0) and our Priest's own health on its slot.
 func request(p *proto.Player, disc bool, v *dungeonreplay.Visit, o dungeonreplay.Options, seed int64) *proto.RaidSimRequest {
+	return requestWith(p, disc, v, o, seed, knobsFor(disc, p.Level))
+}
+
+// knobsFor are the rotation's knobs at a level: the tuned ones (or the defaults with -untuned),
+// with -knobs over them.
+func knobsFor(disc bool, level int32) dungeonreplay.APLKnobs {
+	k := dungeonreplay.TunedKnobs(disc, level)
+	if *untuned {
+		k = dungeonreplay.DefaultKnobs
+	}
+	if *knobsFlag != "" {
+		if err := json.Unmarshal([]byte(*knobsFlag), &k); err != nil {
+			log.Fatal(err)
+		}
+	}
+	return k
+}
+
+func requestWith(p *proto.Player, disc bool, v *dungeonreplay.Visit, o dungeonreplay.Options, seed int64, k dungeonreplay.APLKnobs) *proto.RaidSimRequest {
 	p = googleProto.Clone(p).(*proto.Player)
-	p.Rotation = dungeonreplay.DungeonAPLWith(disc, p.Level, len(dungeonreplay.Slots(v, o))-1, knobs)
+	p.Rotation = dungeonreplay.DungeonAPLWith(disc, p.Level, len(dungeonreplay.Slots(v, o))-1, k)
 	st, err := dungeonreplay.HealerStats(dungeonreplay.Request(p, dungeonreplay.Replay(v, o), 1, 1))
 	if err != nil {
 		log.Fatal(err)
@@ -270,7 +294,7 @@ func bench(spec, specDir string, level int32, scale float64, index []dungeonrepl
 	visits map[string]*dungeonreplay.Visit, curve *dungeonreplay.HealthCurve) *result {
 	disc := spec == "Discipline"
 	p := loadPriest(specDir, level)
-	o := dungeonreplay.Options{Level: level, Curve: curve, DamageScale: scale, MaxGapSeconds: *maxGap, WipeRetries: int32(*retries), NoOtherHeals: *noOthers}
+	o := dungeonreplay.Options{Level: level, Curve: curve, DamageScale: scale, MaxGapSeconds: *maxGap, WipeRetries: int32(*retries), NoOtherHeals: *noOthers, StartMana: *startMana}
 	res := &result{Spec: spec, Level: level, Scale: scale, Spells: map[string]float64{}}
 	var runs []*run
 	logged := 0.0
@@ -390,6 +414,9 @@ func meanSE(xs []float64) (float64, float64) {
 
 var families = map[int32]string{}
 
+// rankOf is each heal rank's rank, by spell ID.
+var rankOf = map[int32]struct{ rank int }{}
+
 func init() {
 	add := func(name string, ids ...int32) {
 		for _, id := range ids {
@@ -408,6 +435,9 @@ func init() {
 		"Prayer of Mending":  ids(priest.PrayerOfMendingRanks),
 	} {
 		add(name, ranks...)
+		for i, id := range ranks {
+			rankOf[id] = struct{ rank int }{i + 1}
+		}
 	}
 	add("Prayer of Mending", priest.PrayerOfMendingHealID)
 	add("Divine Aegis", 431624)

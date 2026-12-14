@@ -245,7 +245,7 @@ func runWeights(path string, index []dungeonreplay.IndexEntry, visits map[string
 		if spec.dir == "" {
 			continue
 		}
-		out := &weightsFileOut{Route: spec.name, Note: fmt.Sprintf("tools/dungeonbench -weights: the seconds an hour a dungeon group loses to our mana and deaths, damage ×%g, %d repeats of %d iterations a visit; docs/dungeon_healing_design.md, phase 3", scale, *repeats, *iterations)}
+		out := &weightsFileOut{Route: spec.name, Note: fmt.Sprintf("tools/dungeonbench -weights: the seconds an hour a dungeon group loses to our mana and deaths, damage ×%g, %d repeats of %d iterations a visit; the rotations tuned in phase 5 (tuned_knobs.json); docs/dungeon_healing_design.md, phases 3 and 5", scale, *repeats, *iterations)}
 		for _, level := range floats(*levelsFlag) {
 			if row := measureWeights(spec.name, spec.dir, int32(level), scale, index, visits, curve); row != nil {
 				out.Levels = append(out.Levels, row)

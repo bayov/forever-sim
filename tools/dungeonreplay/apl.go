@@ -1,6 +1,7 @@
 package dungeonreplay
 
 import (
+	_ "embed"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -38,16 +39,30 @@ import (
 //
 // Neither Smites or wands (the user's default: heal only). Drinking between pulls is the
 // replay's (DungeonReplay.drink_below, start_mana).
+//
+// DungeonAPL plays the knobs phase 5 searched for each route every 5 levels (TunedKnobs,
+// tuned_knobs.json): the thresholds above and which ranks each heal binds (RankSet). They wait
+// for more missing health than the defaults, bind lower ranks of Renew and Prayer of Mending, and
+// save mana under 35%. DefaultKnobs are phase 2's, tuned by hand.
 
-// The ranks known at a level, top first, at most n.
-func ranksAt(ranks []priestRank, level int32, n int) []int32 {
-	var ids []int32
-	for i := len(ranks) - 1; i >= 1 && len(ids) < n; i-- {
+// RankSet is which ranks of a heal the rotation binds: N ranks, from Skip below the top rank known
+// at the level (0 the top). When Skip passes the lowest rank, the lowest is bound.
+type RankSet struct {
+	Skip, N int
+}
+
+func pickRanks(ranks []priestRank, level int32, set RankSet) []int32 {
+	var known []int32
+	for i := len(ranks) - 1; i >= 1; i-- {
 		if ranks[i].LearnLevel() <= level {
-			ids = append(ids, ranks[i].SpellID())
+			known = append(known, ranks[i].SpellID())
 		}
 	}
-	return ids
+	if len(known) == 0 || set.N <= 0 {
+		return nil
+	}
+	from := min(set.Skip, len(known)-1)
+	return known[from:min(from+set.N, len(known))]
 }
 
 type priestRank interface {
@@ -87,6 +102,28 @@ type APLKnobs struct {
 	LowMana float64
 	// Leaves Lesser Heal out once Heal is known (16).
 	NoLesserHeal bool
+
+	// Phase 4 and 5 (2026-12-14): the deficit heals on the tank wait for this share of their heal
+	// missing (0 takes Covers), and Greater Heal for this share (0 takes the tank's).
+	CoversTank, CoversGreater float64
+	// Prayer of Mending on the tank whenever it's ready, hurt or not (logged Priests do).
+	PoMAlways bool
+	// Flash Heal's bound ranks heal by deficit too, after the slower heals.
+	FlashDeficit bool
+	// Keeps Lesser Heal once Greater Heal is known (40).
+	KeepLesser bool
+	// The ranks bound: N from Skip below the top known (RankSet). An empty set takes the
+	// default: the top 4 of Heal, Greater Heal and Flash Heal (Flash Heal's top one for the
+	// urgent line), and the top one of the rest.
+	Heal, Greater, Lesser, Flash                         RankSet
+	RenewDown, ShieldDown, PoHDown, PenanceDown, PoMDown int
+}
+
+func (s RankSet) or(def RankSet) RankSet {
+	if s.N == 0 && s.Skip == 0 {
+		return def
+	}
+	return s
 }
 
 // penance is the Penance knob. Once Forever's 2026-12-15 tuning doubles Penance's heal
@@ -103,8 +140,8 @@ func (k APLKnobs) penance() float64 {
 	return 1
 }
 
-// DefaultKnobs are what the bench plays, tuned by hand at 30, 50 and 60 (2026-12-14). The leveling
-// Priest runs out of mana, so the deficit heals wait for twice their heal missing (Renew, Prayer
+// DefaultKnobs are phase 2's knobs, tuned by hand at 30, 50 and 60 (2026-12-14), and what the
+// tuned knobs change (TunedKnobs). The leveling Priest runs out of mana, so the deficit heals wait for twice their heal missing (Renew, Prayer
 // of Mending and the rest of the party's heals fill much of it): that lost 15 to 30% less time
 // than 0.9, and 2.5 no better. Renew on the tank under 80% and on the others under 70%, and
 // Power Word: Shield on anyone under 30%, gained a little each.
@@ -112,33 +149,89 @@ var DefaultKnobs = APLKnobs{Urgent: 0.3, ShieldAny: 0.3, DiscShieldMana: 0.35, D
 	TankRenew: 0.8, OtherRenew: 0.7, PoH: 0.75, Covers: 2}
 
 // DungeonAPL is holy_dungeon (disc false) or disc_dungeon at a level, for a party of the healer
-// and members at raid indexes 1 to others, with the default knobs.
+// and members at raid indexes 1 to others, with the knobs tuned for that level (TunedKnobs).
 func DungeonAPL(disc bool, level int32, others int) *proto.APLRotation {
-	return DungeonAPLWith(disc, level, others, DefaultKnobs)
+	return DungeonAPLWith(disc, level, others, TunedKnobs(disc, level))
+}
+
+// tuned_knobs.json holds the knobs phase 5's search (dungeonbench -search, 2026-12-14) found best
+// for each route every 5 levels, as changes to DefaultKnobs.
+//
+//go:embed tuned_knobs.json
+var tunedKnobsJSON []byte
+
+// TunedKnobs are the searched knobs of the route at the tuned level at or below ours (the lowest
+// tuned level below that). Without a tuned level they are DefaultKnobs.
+func TunedKnobs(disc bool, level int32) APLKnobs {
+	var file map[string]map[string]json.RawMessage
+	if err := json.Unmarshal(tunedKnobsJSON, &file); err != nil {
+		panic(err)
+	}
+	route := "holy"
+	if disc {
+		route = "disc"
+	}
+	best, bestLevel := json.RawMessage(nil), int32(-1)
+	lowest, lowestLevel := json.RawMessage(nil), int32(1000)
+	for key, raw := range file[route] {
+		var l int32
+		fmt.Sscan(key, &l)
+		if l <= level && l > bestLevel {
+			best, bestLevel = raw, l
+		}
+		if l < lowestLevel {
+			lowest, lowestLevel = raw, l
+		}
+	}
+	if best == nil {
+		best = lowest
+	}
+	k := DefaultKnobs
+	if best != nil {
+		if err := json.Unmarshal(best, &k); err != nil {
+			panic(err)
+		}
+	}
+	return k
 }
 
 // DungeonAPLWith is DungeonAPL with other knobs.
 func DungeonAPLWith(disc bool, level int32, others int, k APLKnobs) *proto.APLRotation {
 	b := &aplBuilder{}
-	flash := ranksAt(asRanks(priest.FlashHealRanks), level, 4)
-	greater := ranksAt(asRanks(priest.GreaterHealRanks), level, 4)
-	heal := ranksAt(asRanks(priest.HealRanks), level, 4)
-	lesser := ranksAt(asRanks(priest.LesserHealRanks), level, 1)
+	flash := pickRanks(asRanks(priest.FlashHealRanks), level, k.Flash.or(RankSet{N: 4}))
+	greater := pickRanks(asRanks(priest.GreaterHealRanks), level, k.Greater.or(RankSet{N: 4}))
+	heal := pickRanks(asRanks(priest.HealRanks), level, k.Heal.or(RankSet{N: 4}))
+	lesser := pickRanks(asRanks(priest.LesserHealRanks), level, k.Lesser.or(RankSet{N: 1}))
 	// Lesser Heal goes once Greater Heal comes (40): by then its rank 3 heals with a tenth of
 	// our +healing (downranking), and it would take a third of the healing at 40 to 60.
-	if len(greater) > 0 || len(heal) > 0 && k.NoLesserHeal {
+	if len(greater) > 0 && !k.KeepLesser || len(heal) > 0 && k.NoLesserHeal {
 		lesser = nil
 	}
-	renew := ranksAt(asRanks(priest.RenewRanks), level, 1)
-	shield := ranksAt(asRanks(priest.PowerWordShieldRanks), level, 1)
-	poh := ranksAt(asRanks(priest.PrayerOfHealingRanks), level, 1)
-	pom := ranksAt(asRanks(priest.PrayerOfMendingRanks), level, 1)
+	renew := pickRanks(asRanks(priest.RenewRanks), level, RankSet{Skip: k.RenewDown, N: 1})
+	shield := pickRanks(asRanks(priest.PowerWordShieldRanks), level, RankSet{Skip: k.ShieldDown, N: 1})
+	poh := pickRanks(asRanks(priest.PrayerOfHealingRanks), level, RankSet{Skip: k.PoHDown, N: 1})
+	pom := pickRanks(asRanks(priest.PrayerOfMendingRanks), level, RankSet{Skip: k.PoMDown, N: 1})
 	var penance []int32
+	var knownPenance []int32
 	for r := len(priest.PenanceSpellId) - 1; r >= 1; r-- {
 		if int32(priest.PenanceLevel[r]) <= level {
-			penance = append(penance, priest.PenanceSpellId[r])
-			break
+			knownPenance = append(knownPenance, priest.PenanceSpellId[r])
 		}
+	}
+	if len(knownPenance) > 0 {
+		penance = []int32{knownPenance[min(k.PenanceDown, len(knownPenance)-1)]}
+	}
+	coversTank := k.Covers
+	if k.CoversTank > 0 {
+		coversTank = k.CoversTank
+	}
+	coversGreater := coversTank
+	if k.CoversGreater > 0 {
+		coversGreater = k.CoversGreater
+	}
+	isGreater := map[int32]bool{}
+	for _, id := range greater {
+		isGreater[id] = true
 	}
 
 	tank := unit("Tank", 0)
@@ -166,7 +259,11 @@ func DungeonAPLWith(disc bool, level int32, others int, k APLKnobs) *proto.APLRo
 		}
 	}
 	if len(pom) > 0 {
-		b.cast(pom[0], tank, tankHurt(0.98), "Prayer of Mending on the tank whenever it's ready")
+		cond := tankHurt(0.98)
+		if k.PoMAlways {
+			cond = b.alive(tank)
+		}
+		b.cast(pom[0], tank, cond, "Prayer of Mending on the tank whenever it's ready")
 	}
 
 	// 4. The tank under 50%: the biggest heal, after Inner Focus (and Power Infusion).
@@ -200,14 +297,23 @@ func DungeonAPLWith(disc bool, level int32, others int, k APLKnobs) *proto.APLRo
 	for _, id := range append(append([]int32{}, greater...), flash...) {
 		expensive[id] = true
 	}
-	deficit := func(u string, id int32) string {
+	deficit := func(u string, id int32, share float64) string {
 		if expensive[id] {
-			return and(not(lowMana), b.covers(u, id, k.Covers))
+			return and(not(lowMana), b.covers(u, id, share))
 		}
-		return b.covers(u, id, k.Covers)
+		return b.covers(u, id, share)
+	}
+	tankShare := func(id int32) float64 {
+		if isGreater[id] {
+			return coversGreater
+		}
+		return coversTank
+	}
+	if k.FlashDeficit {
+		big = append(big, flash...)
 	}
 	for _, id := range big {
-		b.cast(id, tank, deficit(tank, id), "The tank by deficit")
+		b.cast(id, tank, deficit(tank, id, tankShare(id)), "The tank by deficit")
 	}
 	for i, p := range party {
 		if i == 1 || len(renew) == 0 {
@@ -221,8 +327,11 @@ func DungeonAPLWith(disc bool, level int32, others int, k APLKnobs) *proto.APLRo
 		}
 	}
 	small := append(append(append([]int32{}, heal...), lesser...), greater...)
+	if k.FlashDeficit {
+		small = append(small, flash...)
+	}
 	for _, id := range small {
-		b.cast(id, hurt, deficit(hurt, id), "The most hurt by deficit")
+		b.cast(id, hurt, deficit(hurt, id, k.Covers), "The most hurt by deficit")
 	}
 	return &proto.APLRotation{Type: proto.APLRotation_TypeAPL, PriorityList: b.list}
 }

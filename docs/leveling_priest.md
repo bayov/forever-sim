@@ -244,7 +244,8 @@ What it says:
 - Prayer of Healing is the worst per mana (0.5 to 0.7 for each of us), even counted twice.
 
 The Duo rotation (below) casts heals by deficit, biggest rank first, and so follows these ranks
-for Heal and Greater Heal. What it casts, rank by rank, is in "Duo report" below.
+for Heal and Greater Heal. What it casts, rank by rank, is in "Duo report" below. For dungeons the
+ranks were searched ("Heal ranks for dungeons", below).
 
 <details>
 <summary>Every rank, every 4 levels</summary>
@@ -911,71 +912,109 @@ first wins 0.09h at 27 to 37 (more spell power for Smite), and loses 0.34h at 38
 lacks Meditation's regen while casting. Prayer of Mending adds little in a duo: its jump goes to
 the priest, who isn't hit, so each cast heals once. The difference is real but small, 0.3% of
 those levels and well under what the hand-set rotations and the missing threat could move. So
-keep Meditation first. It's a weak answer for dungeons, where Prayer of Mending bounces between
-five players (phase 7).
+keep Meditation first. Dungeons, where Prayer of Mending bounces between five players, say the
+same by a wider margin ("Talent order in dungeons", below).
 
 ## Dungeon healing
 
-The dungeon sim (docs/dungeon_healing_design.md, phases 2 and 3, 2026-12-14) replays the damage real
-Forever parties took in our combat logs, pull by pull, onto a party our Priest heals. The Priest
-is the leveling plan's at that level, on its gear, talents and ranks, with the `holy_dungeon` or
-`disc_dungeon` rotation. The score is the time the group loses an hour: waiting for our mana
-between pulls at a chain-pull pace, 60 seconds a death, and 3 minutes plus the pull a wipe. It
-uses the pulls logged within 5 levels of ours, any tank, and we heal only.
+The dungeon sim (docs/dungeon_healing_design.md, phases 2 to 5, 2026-12-14) replays the damage
+real Forever parties took in our combat logs, pull by pull, onto a party our Priest heals. The
+Priest has the route's talents and ranks and gear picked for dungeons, and the `holy_dungeon` or
+`disc_dungeon` rotation, whose thresholds and ranks were searched for every 5 levels (phase 5). The
+score is the time the group loses an hour: waiting for our mana between pulls at a chain-pull pace
+(the group starts a pull once we have 80%), 60 seconds a death, and 3 minutes plus the pull a wipe.
+It uses the pulls logged within 5 levels of ours, any tank, and we heal only. Forever's Priest
+tuning of 2026-12-15 is in.
 
-With Forever's Priest tuning of 2026-12-15 (Penance heals twice as much, Soul Warding takes 60% off
-the shield, Power Infusion helps the shield), seconds lost an hour on the leveling gear:
+Seconds lost an hour:
 
-| Level | Holy route | Discipline route | Holy - Discipline | Easier pulls (damage ×0.7): Holy - Discipline | Before 12-15 (×1) |
+| Level | Holy route | Discipline route | Holy - Discipline | Easier pulls (damage ×0.7): Holy - Discipline | Before the retune (×1) |
 |---|---|---|---|---|---|
-| 20 | 674 s/h | 451 s/h | +223 (+75 to +360) | +40 (+9 to +100) | +223 |
-| 30 | 1008 | 395 | +613 (+272 to +1039) | +274 (+60 to +564) | +292 |
-| 40 | 674 | 606 | +67 (+34 to +102) | +30 (+16 to +47) | -218 |
-| 50 | 1108 | 1047 | +61 (+21 to +106) | +11 (-25 to +48) | -353 |
-| 60 | 1132 | 1085 | +47 (+12 to +80) | +3 (-26 to +33) | -264 |
-| 50, Warrior tanks only | 906 | 838 | +68 (+13 to +129) | -8 (-37 to +18) | -296 |
-| 60, Warrior tanks only | 652 | 607 | +45 (-8 to +108) | +33 (+4 to +66) | -283 |
+| 20 | 497 s/h | 236 s/h | +260 (+104 to +500) | +50 (+6 to +135) | +223 |
+| 30 | 554 | 253 | +301 (+139 to +531) | +112 (+33 to +220) | +613 |
+| 40 | 407 | 288 | +118 (+6 to +199) | +16 (+2 to +36) | +67 |
+| 50 | 652 | 558 | +94 (+56 to +136) | +27 (+4 to +52) | +61 |
+| 60 | 482 | 382 | +100 (+53 to +164) | +19 (+4 to +39) | +47 |
+| 50, Warrior tanks only | 503 | 438 | +65 (+35 to +109) | +24 (+2 to +58) | +68 |
+| 60, Warrior tanks only | 194 | 146 | +48 (+13 to +89) | -4 (-6 to -2) | +45 |
 
 The brackets are how far the difference could move with other logged runs (5th to 95th
 percentile). 20 to 40 rest on 6 to 8 logged runs each, so those are the least sure.
 
-- **Discipline is now as good as Holy or better at every level.** Before the tuning Holy was ahead
-  from 40 by 3.5 to 6 minutes an hour. Now Discipline is a minute an hour ahead at ×1 from 40, and
-  even at ×0.7 at 50 and 60. At 30 it's far ahead (Penance comes at 30).
-- **Most of the lost time is wipes** on the leveling gear: about 3 an hour at 50 and 60. Gear picked
-  for dungeons (the weights below) has more mana and healing and loses 20 to 30% less time at 60.
+- **Discipline is ahead at every level**, by 1.5 to 5 minutes an hour, and by 4 to 5 below 40.
+- **The retuned rotations lose 3 to 8 minutes an hour less** than the first ones on both routes.
+  Most of it is binding no cheap Heal ranks (they keep a tenth of our +healing at 50) and a Renew
+  below its top rank. The Priest now ends pulls with 70 to 90% of its mana.
 
-Stat weights for dungeon healing (phase 3, `ui/healing_priest/dungeon_weights.json`, healing power
-1, damage ×0.7, the mean of both routes):
-
-| Level | MP5 | Spirit | Intellect | Crit 1% | Hit, damage only, Stamina |
-|---|---|---|---|---|---|
-| 20 | 2.1 | 0.6 | 1.7 | 1.0 | 0 |
-| 30 | 2.7 | 0.6 | 1.4 | 2.0 | 0 |
-| 40 | 4.5 | 1.6 | 2.2 | 3.9 | 0 |
-| 50 | 7.5 | 3.0 | 2.5 | 10.2 | 0 |
-| 60 | 14.4 | 5.5 | 4.1 | 20.0 | 0 |
-
-Each route's own are in `dungeon_weights_holy.json` and `dungeon_weights_disc.json`. They agree on
-what a point of a mana stat saves, but healing power saves less on Discipline, so its other weights
-are 1.5 to 2.4 times Holy's at 40 to 60. Healing power is worth so little partly because the
-rotation casts a heal only when twice its size is missing, so phase 5 (ranks and that rule) will
-likely bring the mana weights at 50 to 60 down.
-
-What each heals with (damage ×1, after the tuning):
+What each heals with (damage ×1):
 
 | Level | Holy | Discipline |
 |---|---|---|
-| 20 | Lesser Heal 51%, Renew 42% | Power Word: Shield 34%, Lesser Heal 33%, Renew 29% |
-| 30 | Lesser Heal 45%, Renew 24%, Heal 24% | Penance 38%, Shield 38%, Lesser Heal 10%, Renew 8% |
-| 40 | Heal 57%, Renew 32%, Prayer of Healing 7% | Penance 38%, Shield 31%, Heal 13%, Renew 12% |
-| 50 | Heal 40%, Prayer of Mending 32%, Renew 16% | Shield 31%, Penance 29%, Heal 20%, Renew 9% |
-| 60 | Heal 41%, Prayer of Mending 33%, Renew 15% | Shield 32%, Heal 27%, Penance 23%, Renew 8% |
+| 20 | Lesser Heal 90%, Renew 4% | Lesser Heal 62%, Renew 37% |
+| 30 | Lesser Heal 53%, Renew 31%, Heal 13% | Penance 33%, Power Word: Shield 32%, Renew 28% |
+| 40 | Renew 59%, Greater Heal 34% | Penance 49%, Shield 32%, Renew 8%, Greater Heal 8% |
+| 50 | Renew 35%, Prayer of Mending 29%, Greater Heal 24%, Heal 7% | Penance 32%, Shield 32%, Renew 22%, Greater Heal 11% |
+| 60 | Renew 44%, Prayer of Mending 31%, Greater Heal 17% | Renew 32%, Shield 30%, Penance 30%, Greater Heal 5% |
 
-Logged Priests heal with Renew 28%, Prayer of Mending 21%, Greater Heal 14%, Penance 10%, Heal 10%,
-Flash Heal 8% and Prayer of Healing 6%. Ours lean on Heal, because the rotation waits for twice a
-heal's amount to be missing before it casts it, which suits a Priest short of mana. The ranks to
-bind (phase 5) come next.
+Logged Priests at 50+ heal with Prayer of Mending, Renew and Greater Heal most, as ours now do (the
+design doc's phase 4). They start pulls at about 72% mana and drink every fifth pull or so, where
+ours waits for 80%. So ours saves more mana than they do.
+
+### Heal ranks for dungeons
+
+Which ranks the tuned rotations bind ("Holy / Discipline" where they differ). The levels after
+each row, up to the next, take the same number of ranks below the top. Several ranks in a cell are
+bound together, and the rotation casts the biggest that the missing health covers 2.5 to 3 times.
+Flash Heal is only the emergency heal.
+
+| Level | Lesser Heal | Heal | Flash Heal | Greater Heal | Renew | Shield | Prayer of Healing | Prayer of Mending (Holy) | Penance (Disc) |
+|---|---|---|---|---|---|---|---|---|---|
+| 15 | 3 | - | - | - | 1 | 2 | - | - | - |
+| 20 | 3 | 1 / - | 1 | - | 3 / 1 | 3 / 2 | - | - | - |
+| 25 | 3 | 2, 1 / - | 1 | - | 3 / 1 | 4 | - | - | - |
+| 30 | 3 | 3, 2 / - | 1 / 2 | - | 1 / 2 | 5 / 4 | 1 | - | 1 |
+| 35 | 3 / - | 4, 3 / 4 to 1 | 2 / 3 | - | 3 / 2 | 5 | 1 | - | 1 |
+| 40 | - | 4, 3 / - | 4 | 1 | 4 / 3 | 6 | 2 | 1 | 2 |
+| 45 | - | 4, 3 / - | 5 | 1 | 5 / 4 | 7 | 2 | 1 | 2 |
+| 50 | - | 3 / - | 6 | 2, 1 | 5 | 8 | 3 | 1 | 3 |
+| 55 | - | 4 / - | 6 | 3, 2, 1 | 6 | 9 | 3 / 2 | 1 | 3 |
+| 60 | - | 4 / - | 6 / 7 | 4 / 5 | 7 / 10 | 10 | 5 | 2 | 4 |
+
+- **Never bind Heal 1 and 2 past the 30s.** Holy keeps the top one or two Heal ranks, Discipline
+  none past 20.
+- **Renew one to three ranks below the top**, which is cheaper for what it heals. Neighbouring
+  ranks differ by a few seconds an hour, so it's "not the top", more than which.
+- **Prayer of Mending rank 1 until 60.** It heals 5 times wherever it bounces.
+- **Greater Heal, Shield, Prayer of Healing and Penance**: the top rank, or near it.
+- **Lesser Heal 3** until about 35, then it goes.
+
+### Talent order in dungeons
+
+Meditation first stays, and by more than in the duo. Spiritual Guidance, Spiritual Healing and
+Prayer of Mending first save 1.5 to 2.5 minutes an hour at 30 to 37, but without Meditation the
+Priest loses 5 to 6 minutes an hour at 40 to 48 (×1, paired). For Discipline, moving Improved
+Renew before Divine Aegis and Power Infusion loses 0.5 to 1 minute an hour at 32 to 35, so its
+order stays too.
+
+### Stat weights for dungeon healing
+
+`ui/healing_priest/dungeon_weights.json` (healing power 1, damage ×0.7, both routes together,
+with the retuned rotations):
+
+| Level | MP5 | Spirit | Intellect | Crit 1% | Hit, damage only, Stamina | Before the retune: MP5 / Spirit / Int / crit |
+|---|---|---|---|---|---|---|
+| 20 | 2.6 | 0.9 | 1.1 | 3.0 | 0 | 2.1 / 0.6 / 1.7 / 1.0 |
+| 30 | 3.5 | 0.6 | 1.3 | 5.7 | 0 | 2.7 / 0.6 / 1.4 / 2.0 |
+| 40 | 3.7 | 0.8 | 1.3 | 6.7 | 0 | 4.5 / 1.6 / 2.2 / 3.9 |
+| 50 | 3.7 | 1.7 | 1.1 | 5.6 | 0 | 7.5 / 3.0 / 2.5 / 10.2 |
+| 60 | 5.0 | 2.4 | 1.3 | 9.0 | 0 | 14.4 / 5.5 / 4.1 / 20.0 |
+
+The retuned Priest rarely runs dry, so a point of a mana stat saves far less than before, and the
+mana weights at 50 to 60 fell by half to two thirds. Healing power's own worth barely moved. Crit
+rose below 40. Damage ×1 gives about the same set. Each route's own are in
+`dungeon_weights_holy.json` and `dungeon_weights_disc.json`. The Discipline one is noisy at 35, 40
+and 60 (healing power saves almost nothing there), so the Discipline gear plan picks with the one
+set.
 
 ## What these sims can't tell us about dungeon healing
 

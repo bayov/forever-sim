@@ -15,7 +15,7 @@
 	"planFile": "../../../ui/healing_priest/apls/leveling_plan_disc.json",
 	"routeFile": "../../../ui/warrior/leveling_route.json",
 	"weights": {
-		"free": "../../../ui/healing_priest/dungeon_weights_disc.json"
+		"free": "../../../ui/healing_priest/dungeon_weights.json"
 	},
 	"gearSeed": 1,
 	"seed": 1
