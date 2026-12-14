@@ -1,6 +1,6 @@
 {
- "run": "20261214-cdd80e5",
- "commit": "cdd80e571fae84b9ad2f6b6e603338c54c606652",
+ "run": "20261214-34f1e2b",
+ "commit": "34f1e2bee8734ccff42e49f73dc03fe284b7ff70",
  "modes": [
   "dps",
   "tank",
@@ -30,7 +30,7 @@
     "warlock__demonology-duty-recklessness"
    ],
    "estimate": 959,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 dps-0 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --shard 0/5"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b dps-0 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --shard 0/5"
   },
   {
    "session": "dps-1",
@@ -54,7 +54,7 @@
     "paladin__level_60_shock_ret-duty-wisdom"
    ],
    "estimate": 948,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 dps-1 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --shard 1/5"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b dps-1 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --shard 1/5"
   },
   {
    "session": "dps-2",
@@ -81,7 +81,7 @@
     "paladin__level_60_sub_holy-duty-wisdom"
    ],
    "estimate": 971,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 dps-2 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --shard 2/5"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b dps-2 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --shard 2/5"
   },
   {
    "session": "dps-3",
@@ -108,7 +108,7 @@
     "druid__balance-duty-ff"
    ],
    "estimate": 973,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 dps-3 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --shard 3/5"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b dps-3 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --shard 3/5"
   },
   {
    "session": "dps-4",
@@ -134,7 +134,7 @@
     "paladin__level_60-duty-wisdom"
    ],
    "estimate": 948,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 dps-4 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --shard 4/5"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b dps-4 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --shard 4/5"
   },
   {
    "session": "tank",
@@ -155,7 +155,7 @@
    ],
    "main": true,
    "estimate": 940,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 tank --commit cdd80e571fae84b9ad2f6b6e603338c54c606652"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b tank --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70"
   },
   {
    "session": "heal-0",
@@ -169,7 +169,7 @@
     "priest_holy_raid": 1522
    },
    "estimate": 1144,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-0 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --main --presets priest_holy_raid"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-0 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --main --presets priest_holy_raid"
   },
   {
    "session": "heal-1",
@@ -183,7 +183,7 @@
     "druid_restoration_raid": 1203
    },
    "estimate": 953,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-1 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --presets druid_restoration_raid --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-1 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --presets druid_restoration_raid --carries-from heal-0"
   },
   {
    "session": "heal-2",
@@ -197,7 +197,7 @@
     "shaman_restoration_raid": 842
    },
    "estimate": 736,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-2 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --presets shaman_restoration_raid --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-2 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --presets shaman_restoration_raid --carries-from heal-0"
   },
   {
    "session": "heal-3",
@@ -211,7 +211,7 @@
     "priest_discipline": 810
    },
    "estimate": 717,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-3 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --presets priest_discipline --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-3 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --presets priest_discipline --carries-from heal-0"
   },
   {
    "session": "heal-4",
@@ -225,7 +225,7 @@
     "priest_holy": 712
    },
    "estimate": 658,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-4 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --presets priest_holy --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-4 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --presets priest_holy --carries-from heal-0"
   },
   {
    "session": "heal-5",
@@ -239,7 +239,7 @@
     "paladin_holy_raid": 547
    },
    "estimate": 559,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-5 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --presets paladin_holy_raid --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-5 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --presets paladin_holy_raid --carries-from heal-0"
   },
   {
    "session": "heal-6",
@@ -257,7 +257,7 @@
     "shaman_restoration": 293
    },
    "estimate": 796,
-   "command": "python3 tools/dps_report/parallel.py worker 20261214-cdd80e5 heal-6 --commit cdd80e571fae84b9ad2f6b6e603338c54c606652 --presets druid_restoration,paladin_holy,shaman_restoration --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261214-34f1e2b heal-6 --commit 34f1e2bee8734ccff42e49f73dc03fe284b7ff70 --presets druid_restoration,paladin_holy,shaman_restoration --carries-from heal-0"
   }
  ]
 }
