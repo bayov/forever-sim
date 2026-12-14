@@ -26,17 +26,39 @@ def power_infusion(knobs):
 NAMES = {id(GH): 'Greater Heal', id(FH): 'Flash Heal', id(POH): 'Prayer of Healing'}
 UNITS = {'Tank': 'the tank', 'MostHurt': 'the most hurt', 'LowestHealth': 'the lowest'}
 
-def bound(spells, ranks, unit, share=1.0):
+def heal_target(knobs):
+    # target=mosthurt: the tank healers' heals that wait on what the tank misses go to the most hurt of the
+    # assignment instead, which is either tank once they trade the boss (re-tuned on the Hyjal bosses,
+    # docs/healing_sim.md, 2026-12-14). Renew and Prayer of Mending stay on the first tank.
+    if k(knobs, 'target', 'tank') == 'mosthurt':
+        return MOSTHURT, 'the most hurt of my assignment'
+    return TANK, None
+
+def flash_first(knobs, fh, unit, share, rich, gate):
+    # Flash Heal first while mana is over the gate; pace=1 also needs mana % at least the fight's remaining %
+    # (docs/healing_priest.md, Mana on Chromaggus).
+    pace = cmp('OpGe', mana_pct(), {'remainingTimePercent': {}}) if k(knobs, 'pace', False) else None
+    when = f'mana is over {gate:.0%}' + (" and keeps pace with the fight (mana % at least the fight's remaining %)" if pace else '')
+    items = []
+    for r in fh:
+        conds = [c for c in (rich, pace, covers(FH[r], unit, share)) if c]
+        items.append(cast(FH[r], unit, AND(*conds) if len(conds) > 1 else conds[0],
+                          f'Flash Heal first while {when}: more healing a second, if less a mana.' if r == fh[0] else ''))
+    return items
+
+
+def bound(spells, ranks, unit, share=1.0, label=None):
     # The ranks bound for a heal (at most 4), biggest first: each when what's missing covers it.
     name = NAMES.get(id(spells), 'the heal')
     what = 'what is missing covers its Expected Healing' if share >= 1 else f'what is missing covers {share:.0%} of its Expected Healing'
-    note = f"{name} {', '.join(map(str, ranks))} at {UNITS[unit['type']]}: each rank, biggest first, once {what}."
+    note = f"{name} {', '.join(map(str, ranks))} at {label or UNITS[unit['type']]}: each rank, biggest first, once {what}."
     return [cast(spells[r], unit, covers(spells[r], unit, share), note if i == 0 else None) for i, r in enumerate(ranks)]
 
 def holy_tank(knobs):
+    H, label = heal_target(knobs)
     items = [autocast(), emergency(knobs, TANK)]
     if k(knobs, 'pi', True):
-        items.append(cast(PI, SELF, cmp('OpGe', missing(TANK), expected(GH[5], TANK)), 'Power Infusion on myself when a big heal is due: 20% more healing for 15 sec.'))
+        items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[5], H)), 'Power Infusion on myself when a big heal is due: 20% more healing for 15 sec.'))
     gate = k(knobs, 'gate', 0.0)
     rich = cmp('OpGe', mana_pct(), const(gate)) if gate > 0 else None
     if k(knobs, 'pws', False):
@@ -51,32 +73,31 @@ def holy_tank(knobs):
     # (healer_fairness-20261104-2).
     share = k(knobs, 'share', 1.0)
     if k(knobs, 'fhfirst', False):
-        for r in fh:
-            cond = covers(FH[r], TANK, share)
-            items.append(cast(FH[r], TANK, AND(rich, cond) if rich else cond,
-                              f'Flash Heal first while mana is over {gate:.0%}: more healing a second, if less a mana.' if r == fh[0] else ''))
-    items.append(inner_focus(knobs, GH[gh[0]], TANK, k(knobs, 'ghshare', share)))
-    items += bound(GH, gh, TANK, k(knobs, 'ghshare', share))
-    items += bound(FH, fh, TANK, share)
+        items += flash_first(knobs, fh, H, share, rich, gate)
+    items.append(inner_focus(knobs, GH[gh[0]], H, k(knobs, 'ghshare', share)))
+    # The tank healer's first line at the most hurt says why (Discipline's is its shield).
+    items += bound(GH, gh, H, k(knobs, 'ghshare', share), label and label + ' (either tank as they trade the boss)')
+    items += bound(FH, fh, H, share, label)
     return rotation(items)
 
 def disc_tank(knobs):
+    H, label = heal_target(knobs)
     items = [autocast(), emergency(knobs, TANK)]
     gate = k(knobs, 'gate', 0.0)
     rich = cmp('OpGe', mana_pct(), const(gate)) if gate > 0 else None
     if k(knobs, 'pi', True):
-        items.append(cast(PI, SELF, cmp('OpGe', missing(TANK), expected(GH[5], TANK)), 'Power Infusion on myself when a big heal is due.'))
+        items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[5], H)), 'Power Infusion on myself when a big heal is due.'))
     pwsgate = k(knobs, 'pwsgate', 0.0)
     pwscond = None
     if pwsgate > 0:
         # Below the gate, a shield only when the tank is hurt enough to use it soon.
-        pwscond = OR(cmp('OpGe', mana_pct(), const(pwsgate)), covers(GH[5], TANK, k(knobs, 'pwsneed', 0.5)))
-    pwsnote = 'Power Word: Shield on the tank whenever Weakened Soul is off it (Renewed Hope cuts it short)'
+        pwscond = OR(cmp('OpGe', mana_pct(), const(pwsgate)), covers(GH[5], H, k(knobs, 'pwsneed', 0.5)))
+    pwsnote = f"Power Word: Shield on {label + ' (either tank as they trade the boss)' if label else 'the tank'} whenever Weakened Soul is off it (Renewed Hope cuts it short)"
     if pwsgate > 0:
         pwsnote += f"; under {pwsgate:.0%} mana only once what is missing covers {k(knobs, 'pwsneed', 0.5):.0%} of a Greater Heal 5"
-    items.append(cast(PWS[10], TANK, pwscond, pwsnote + '.'))
+    items.append(cast(PWS[10], H, pwscond, pwsnote + '.'))
     if k(knobs, 'penance', True):
-        items.append(cast(PEN[4], TANK, covers(PEN[4], TANK, k(knobs, 'penshare', 1.0)), 'Penance once what is missing covers its 3 bolts.'))
+        items.append(cast(PEN[4], H, covers(PEN[4], H, k(knobs, 'penshare', 1.0)), 'Penance once what is missing covers its 3 bolts.'))
     if k(knobs, 'pom', False):
         items.append(cast(POM[3], TANK, None, 'Prayer of Mending on the tank whenever it is ready.'))
     if k(knobs, 'renew', True):
@@ -90,25 +111,22 @@ def disc_tank(knobs):
     # (healer_fairness-20261104-2).
     share = k(knobs, 'share', 1.0)
     if k(knobs, 'fhfirst', False):
-        for r in fh:
-            cond = covers(FH[r], TANK, share)
-            items.append(cast(FH[r], TANK, AND(rich, cond) if rich else cond,
-                              f'Flash Heal first while mana is over {gate:.0%}: more healing a second, if less a mana.' if r == fh[0] else ''))
-    items.append(inner_focus(knobs, GH[gh[0]], TANK, k(knobs, 'ghshare', share)))
-    items += bound(GH, gh, TANK, k(knobs, 'ghshare', share))
+        items += flash_first(knobs, fh, H, share, rich, gate)
+    items.append(inner_focus(knobs, GH[gh[0]], H, k(knobs, 'ghshare', share)))
+    items += bound(GH, gh, H, k(knobs, 'ghshare', share), label)
     fhlow = k(knobs, 'fhlow', [])
     if fhlow:
         # The Flash Heal ranks `fh` only while mana is at least `fhlowgate`; the cheaper ranks `fhlow` below it
         # (healer_rotations-20261104-2).
         lg = k(knobs, 'fhlowgate', 0.5)
         for i, r in enumerate(fh):
-            items.append(cast(FH[r], TANK, AND(cmp('OpGe', mana_pct(), const(lg)), covers(FH[r], TANK, share)),
-                              f'Flash Heal {r} at the tank while mana is at least {lg:.0%}, once what is missing covers {share:.0%} of its Expected Healing.' if i == 0 else None))
+            items.append(cast(FH[r], H, AND(cmp('OpGe', mana_pct(), const(lg)), covers(FH[r], H, share)),
+                              f'Flash Heal {r} at {label or 'the tank'} while mana is at least {lg:.0%}, once what is missing covers {share:.0%} of its Expected Healing.' if i == 0 else None))
         for i, r in enumerate(fhlow):
-            items.append(cast(FH[r], TANK, covers(FH[r], TANK, share),
+            items.append(cast(FH[r], H, covers(FH[r], H, share),
                               f'Flash Heal {r} below that: less healing, and less mana a heal.' if i == 0 else None))
     else:
-        items += bound(FH, fh, TANK, share)
+        items += bound(FH, fh, H, share, label)
     return rotation(items)
 
 def holy_raid(knobs):

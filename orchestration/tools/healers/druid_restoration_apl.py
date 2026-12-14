@@ -119,8 +119,11 @@ def build(role, k):
     if k.get('swiftmend_low', '1') == '1':
         pl.append(line(cast(SWIFTMEND, 'LowestHealth'), cmp('OpLt', hp('LowestHealth'), const(low)),
                        f'Swiftmend whoever in my assignment is under {int(100 * low)}% health and has my HoT.'))
-    pl.append(line(cast(RG[9], 'LowestHealth'), cmp('OpLt', hp('LowestHealth'), const(low)),
-                   f'Regrowth at whoever is under {int(100 * low)}%: the fast heal.'))
+    # rg_low: the Regrowth line's own threshold (the raid healer's 95%, re-tuned on the Hyjal bosses,
+    # docs/healing_sim.md, 2026-12-14); Swiftmend and Nature's Swiftness keep `low`.
+    rg_low = float(k.get('rg_low', low))
+    pl.append(line(cast(RG[9], 'LowestHealth'), cmp('OpLt', hp('LowestHealth'), const(k.get('rg_low', k['low']))),
+                   f'Regrowth at whoever is under {int(round(100 * rg_low))}%: the fast heal.'))
     if role == 'tank':
         if k.get('tranq', '0') != '0':
             pass

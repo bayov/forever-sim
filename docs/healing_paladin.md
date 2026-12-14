@@ -298,7 +298,8 @@ Vigil against 0.815; Vaelastrasz 1.008 for the Vigil against 0.996). On the merg
 | and Holy Light only above 40, 50 or 60% mana | 0.714 | 0.983 | 0.596 to 0.597 |
 
 Both presets take Holy Light 9 and 8 and the 50% mana line (one set of knobs: it costs the raid healer
-nothing). Since December 7 the tank healer casts Holy Shock under 35% and gates its main heals at 0.8x (below).
+nothing). Since December 7 the tank healer casts Holy Shock under 35% and gates its main heals at 0.8x (below); since
+2026-12-14 Holy Shock and Flash of Light go out under 43.8% (re-tuned on the Hyjal bosses, docs/healing_sim.md).
 
 **Re-tuned 2026-11-12 (healer_fairness-20261104-5): the raid healer is a Flash of Light healer.** With no tank
 in the raid role, the tank healer's Holy Light lines (target the tank) never fire, and its rotation in the raid

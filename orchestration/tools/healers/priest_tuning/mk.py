@@ -19,8 +19,13 @@ p['talentsString'] = talents
 p.pop('restorationShaman', None)
 p['healingPriest'] = {'options': {}}
 p['rotation'] = ROTS[rot](knobs)
-p['equipment'] = json.load(open('ui/healing_priest/gear_sets/level60_phase1_synthetic.gear.json'))
+# Keep the committed request's equipment (the Phase 0 gear) when it exists, as paladin_holy_requests.py does;
+# the synthetic set is the fallback for a new file.
+if os.path.exists(out):
+    p['equipment'] = json.load(open(out))['raid']['parties'][0]['players'][0]['equipment']
+else:
+    p['equipment'] = json.load(open('ui/healing_priest/gear_sets/level60_phase1_synthetic.gear.json'))
 for key in list(knobs):
     if key.startswith('cons_'):
         p['consumes'][key[5:]] = knobs.pop(key)
-json.dump(base, open(out, 'w'), indent=2)
+open(out, "w").write(json.dumps(base, indent=2) + "\n")

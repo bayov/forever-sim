@@ -323,7 +323,8 @@ Windshaper Skyborne, the synthetic set. Carry on `tools/healbench`, screened at 
     of the Windshaper, the High Order the same as it (its Read Leyline never goes up, since Innervate is never
     on cooldown at 60% mana; the generator's `leyline` knob is there for a build that is mana bound).
 - **Raid healer** (`apls/raid_healer.apl.json`, `req/druid_restoration_raid.json`: now `rj_scale=0.2 low=0.6
-  sm_scale=0.6 ns_on=rg ns_at=0.45`, see above and the Nature's Swiftness round; the round below shipped `rj_scale=0.2 low=0.5`):
+  sm_scale=0.6 ns_on=rg ns_at=0.45 rg_low=0.95`, the Regrowth line at 95% since the re-tune on the Hyjal bosses
+  (docs/healing_sim.md, 2026-12-14), see above and the Nature's Swiftness round; the round below shipped `rj_scale=0.2 low=0.5`):
   - Rejuvenation at the most hurt once it misses 20% of the HoT, with a 50% emergency line, against 30% and 35%,
     at 1,000: ahead on every file (Onyxia 0.711 / 0.679, Chromaggus 0.953 / 0.887, Ragnaros 1.240 / 1.181,
     Magmadar 1.605 / 1.456, Golemagg 2.021 / 1.877).

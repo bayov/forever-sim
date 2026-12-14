@@ -55,11 +55,10 @@ DEFAULTS = {
 
 # What one role's preset sets over DEFAULTS (a --set still wins).
 ROLE_DEFAULTS = {
-    # The tank healer: Holy Shock under 35% and the main heals' gates at 0.8x since Holy Shock's +20% and the
-    # Oath's +50% (Blizzard 2026-12-04 class tuning, t/2438971, live Dec 7; docs/healing_paladin.md).
-    # The tank healer: Holy Shock under 35% and the main heals' gates at 0.8x since Holy Shock's +20% and the
-    # Oath's +50% (Blizzard 2026-12-04 class tuning, t/2438971, live Dec 7; docs/healing_paladin.md).
-    'tank': {'fit': 0.8, 'shock_emergency': 0.35},
+    # The tank healer: the main heals' gates at 0.8x since Holy Shock's +20% and the Oath's +50% (Blizzard
+    # 2026-12-04 class tuning, t/2438971, live Dec 7; docs/healing_paladin.md), and Holy Shock and Flash of Light
+    # at whoever is under 43.8% (35% before the re-tune on the Hyjal bosses, docs/healing_sim.md, 2026-12-14).
+    'tank': {'fit': 0.8, 'shock_emergency': 0.438, 'emergency': 0.438},
     # The raid healer: Flash of Light 6 and 4 at the most hurt at 0.7x, no Holy Light or Divine Favor
     # (healer_fairness-20261104-5, docs/healing_paladin.md "Raid healer").
     'raid': {'oil': 'LesserManaOil', 'hl': '', 'favor': 0, 'fit': 0.7, 'fol': '6,4'},

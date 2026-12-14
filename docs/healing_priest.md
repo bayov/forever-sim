@@ -218,13 +218,17 @@ That put the priest 2.4% over the others; the stats were worth 0.003 carry.
 
 | Build | Talents | Rotation | Knobs (`priest_tuning/presets.sh`) |
 |---|---|---|---|
-| Holy tank healer (the default) | Holy `00500503113-03505103030121531` | `apls/holy_tank_healer.apl.json` | `pi=0 fhfirst=1 pws=0 fh=7,4 emergency=0.5 gate=0.7 share=0.8` |
+| Holy tank healer (the default) | Holy `00500503113-03505103030121531` | `apls/holy_tank_healer.apl.json` | `pi=0 fhfirst=1 pace=1 target=mosthurt pws=0 fh=7,4 emergency=0.5 gate=0.7 share=0.8 cons_mainHandImbue=LesserManaOil` |
 | Holy raid healer | Holy raid `00500503113-33505100030121531` (Twilight Focus 3 for Inspiration 3) | `apls/holy_raid_healer.apl.json` | `pi=0 pws=0.6 order=fh fh=7,4 share=0.5` |
-| Discipline tank healer | Discipline `005005031330011531-0350510303` | `apls/discipline_tank_healer.apl.json` | `fhfirst=1 fh=7 emergency=0.5 gate=0.85 pwsgate=0.7 pwsneed=1.0 share=0.5` |
+| Discipline tank healer | Discipline `005005031330011531-0350510303` | `apls/discipline_tank_healer.apl.json` | `fhfirst=1 pace=1 target=mosthurt fh=7 emergency=0.5 gate=0.85 pwsgate=0.7 pwsneed=1.0 share=0.5` |
 
 The rotations are written by `orchestration/tools/healers/priest_tuning/rots.py` (run `presets.sh` from the repo
 root; it also writes `tools/healbench/req/priest_holy.json`, `priest_holy_raid.json` and
-`priest_discipline.json`, which are the shaman's request with the priest in its slot). Every rotation casts
+`priest_discipline.json`, which are the shaman's request with the priest in its slot, keeping a committed
+request's equipment). `pace=1` adds the Mana on Chromaggus pace gate to the Flash Heal first lines; `target=mosthurt`
+aims the tank healers' heals that wait on what's missing at the most hurt of the assignment, which is either tank
+once they trade the boss (Renew and Prayer of Mending stay on the first tank; re-tuned on the Hyjal bosses,
+`docs/healing_sim.md`, 2026-12-14). Every rotation casts
 Flash Heal 7 at whoever in its assignment drops under the emergency line and binds at most 4 ranks of a heal,
 each cast once what's missing covers its Expected Healing (or the `share=` part of it, the heal gate). The
 tank healers cast Inner Focus right before the biggest heal; the Discipline tank healer also casts Power
