@@ -83,7 +83,7 @@ def is_input(path):
     if NOT_BUILT.search(path):
         return False
     if any(path.startswith(t + '/') for t in TOOL_PACKAGES):
-        return path.endswith(('.go', '/default.pgo'))
+        return path.endswith(('.go', '/default.pgo')) or path == 'tools/tankscore/threat_need.json'  # embedded by tankscore
     return any(path == p or path.startswith(p + '/') for p in INPUTS)
 
 
