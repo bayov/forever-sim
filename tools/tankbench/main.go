@@ -13,6 +13,11 @@
 // one's healing per second and their heals' cast time. Until the healing sim's healers heal
 // (docs/healing_sim.md), that healing is the engine's stand-in stream: the healers' HPS added up,
 // a heal every cast time over the healers, each about one healer's heal.
+//
+// The Death column is the chance of death at the logs' healing. When the encounter has the logs'
+// reactive rates (reactiveHealing: the main tank's healing a second while tanking and bleeding,
+// tanking clean, off the boss), each run is replayed with its stand-in heals at the rate for the
+// tank's state then; without them it is the live run's deaths at the flat HPS.
 package main
 
 import (
@@ -112,6 +117,10 @@ func main() {
 	}
 	fmt.Printf("Stand-in healer: %.0f HPS every %.2f ± %.2f s. TMI over %d s windows. %d iterations.\n\n",
 		*hps, *cadence, *variation, *window, *iterations)
+	if r := enc.reactive(); r != nil {
+		fmt.Printf("Death heals at the logs' rates on the main tank: %.0f HPS tanking, %.0f tanking and bleeding, %.0f off the boss, %.0f off and bleeding (0: the clean rate).\n",
+			r.Tanking, r.TankingBleeding, r.Off, r.OffBleeding)
+	}
 	if *classicCrit {
 		fmt.Println("The boss crits at Classic's rate.")
 	}
@@ -213,6 +222,7 @@ func main() {
 			CadenceVariation: *variation,
 			BurstWindow:      int32(*window),
 		}
+		tank.HealingModel.Reactive = enc.reactive()
 		// A boss that trades tanks trades with a copy of this one (tankscore.SwapTanks).
 		tankscore.SwapTanks(rsr)
 
@@ -262,7 +272,7 @@ func main() {
 			fmt.Sprintf("%.0f", m.Dps.Avg),
 			fmt.Sprintf("%.0f", m.Dtps.Avg),
 			fmt.Sprintf("%.0f", m.Tmi.Avg),
-			pct(m.ChanceOfDeath),
+			pct(death(m)),
 			fmt.Sprintf("%.0f", s.Health),
 			fmt.Sprintf("%.0f", s.EffectiveHealth),
 			fmt.Sprintf("%.0f (%.1f to kill)", s.BiggestHit, s.Health/max(s.BiggestHit, 1)),
@@ -449,6 +459,22 @@ func tookLines(name string, boss *proto.UnitMetrics, tankIndex int32, n, seconds
 	return out
 }
 
+// death is the tank's chance of death at the logs' healing: with the stand-in heals replayed at the
+// encounter's reactive rates when it has them (tankscore.ReactiveHealing), else at the flat HPS.
+func death(m *proto.UnitMetrics) float64 {
+	if d, ok := tankscore.DiesAtLogsHealing(m); ok {
+		return d
+	}
+	return m.ChanceOfDeath
+}
+
+func (enc *tankEncounter) reactive() *proto.ReactiveHealing {
+	if enc == nil {
+		return nil
+	}
+	return enc.ReactiveHealing.Model()
+}
+
 type shares struct{ avoided, blocked, crit, crush float64 }
 
 // tankEncounter is a tank encounter file: the fight, and the healing a raid puts on its tank.
@@ -463,6 +489,8 @@ type tankEncounter struct {
 	Healing   *tankHealing    `json:"healing"`
 	// The logs' tank swaps: a boss that trades tanks is fought for the whole kill (tankscore.SwapFight).
 	TankSwaps *tankscore.TankSwaps `json:"tankSwaps"`
+	// The logs' healing on the main tank in each state: the Death column heals at it.
+	ReactiveHealing *tankscore.ReactiveHealing `json:"reactiveHealing"`
 
 	encounter *proto.Encounter
 }

@@ -148,7 +148,7 @@ func (hb *healthBar) GainHealth(sim *Simulation, amount float64, metrics *Resour
 	}
 
 	if ts := hb.unit.tankScore; ts != nil {
-		ts.healTaken(hb.unit, amount, metrics)
+		ts.healTaken(sim, hb.unit, amount, metrics)
 	}
 
 	oldHealth := hb.currentHealth
@@ -203,7 +203,7 @@ func (hb *healthBar) removeHealth(sim *Simulation, amount float64, tmi bool) {
 	metrics.AddEvent(-amount, newHealth-oldHealth)
 
 	if ts := hb.unit.tankScore; ts != nil {
-		ts.damageTaken(hb.unit, amount)
+		ts.damageTaken(sim, hb.unit, amount)
 	}
 
 	// TMI calculations need timestamps and Max HP information for each damage taken event

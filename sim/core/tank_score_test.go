@@ -4,6 +4,7 @@ import (
 	"math"
 	"testing"
 
+	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
@@ -18,7 +19,7 @@ func TestTankScoreReplayCapsAtMaxHealthDrop(t *testing.T) {
 	ts.startHealth = 100
 
 	unit.stats[stats.Health] = 50
-	ts.damageTaken(unit, 60)
+	ts.damageTaken(&Simulation{}, unit, 60)
 
 	if ts.lives(0) {
 		t.Errorf("the replay kept health over the dropped max health: lived through 60 damage at 50 max health")
@@ -30,8 +31,8 @@ func TestTankScoreReplayCapsAtMaxHealthDrop(t *testing.T) {
 	// A heal after the drop still caps at the lower max health.
 	ts.reset()
 	ts.startHealth = 50
-	ts.healTaken(unit, 1000, &ResourceMetrics{})
-	ts.damageTaken(unit, 49)
+	ts.healTaken(&Simulation{}, unit, 1000, &ResourceMetrics{})
+	ts.damageTaken(&Simulation{}, unit, 49)
 	if !ts.lives(0) {
 		t.Errorf("the tank at 50 of 50 died to 49 damage")
 	}
@@ -70,24 +71,24 @@ func TestTankScoreOneShotFromFullNeedsInf(t *testing.T) {
 		events func(ts *tankScore)
 	}{
 		{"after a stand-in top-off", func(ts *tankScore) {
-			ts.damageTaken(unit, 30)
-			ts.healTaken(unit, 10*2, m)
-			ts.damageTaken(unit, 150)
-			ts.healTaken(unit, 10*2, m)
-			ts.damageTaken(unit, 10)
+			ts.damageTaken(&Simulation{}, unit, 30)
+			ts.healTaken(&Simulation{}, unit, 10*2, m)
+			ts.damageTaken(&Simulation{}, unit, 150)
+			ts.healTaken(&Simulation{}, unit, 10*2, m)
+			ts.damageTaken(&Simulation{}, unit, 10)
 		}},
 		{"the first hit", func(ts *tankScore) {
-			ts.damageTaken(unit, 150)
-			ts.healTaken(unit, 10*2, m)
-			ts.damageTaken(unit, 10)
+			ts.damageTaken(&Simulation{}, unit, 150)
+			ts.healTaken(&Simulation{}, unit, 10*2, m)
+			ts.damageTaken(&Simulation{}, unit, 10)
 		}},
 		{"after a self-heal top-off", func(ts *tankScore) {
-			ts.damageTaken(unit, 40)
-			ts.healTaken(unit, 10*2, m)
-			ts.healTaken(unit, 60, &ResourceMetrics{})
-			ts.damageTaken(unit, 120)
-			ts.healTaken(unit, 10*2, m)
-			ts.damageTaken(unit, 30)
+			ts.damageTaken(&Simulation{}, unit, 40)
+			ts.healTaken(&Simulation{}, unit, 10*2, m)
+			ts.healTaken(&Simulation{}, unit, 60, &ResourceMetrics{})
+			ts.damageTaken(&Simulation{}, unit, 120)
+			ts.healTaken(&Simulation{}, unit, 10*2, m)
+			ts.damageTaken(&Simulation{}, unit, 30)
 		}},
 	} {
 		ts := &tankScore{replay: true, hps: 10, streamMetrics: m}
@@ -99,5 +100,52 @@ func TestTankScoreOneShotFromFullNeedsInf(t *testing.T) {
 		if got := ts.leastHps(); !math.IsInf(got, 1) {
 			t.Errorf("%s: leastHps = %v, want +Inf: a one-shot from full kills at any HPS", c.name, got)
 		}
+	}
+}
+
+// The badge's replay heals at the logs' rate for the tank's state at each stand-in heal: tanking
+// when the boss swung at it within 2 s, bleeding when a bleed ticked within 1 s, off otherwise.
+func TestTankScoreReactiveHealingRatePerState(t *testing.T) {
+	ts := &tankScore{
+		reactive:   &proto.ReactiveHealing{Tanking: 700, TankingBleeding: 1000, Off: 300},
+		swingTimes: []float64{10, 12},
+		bleedTimes: []float64{11.5},
+	}
+	for _, c := range []struct {
+		at, want float64
+	}{
+		{9, 700},     // a swing 1 s later
+		{11.8, 1000}, // tanking, a tick 0.3 s ago
+		{13.9, 700},  // the last swing 1.9 s ago, the tick 2.4 s ago
+		{14.5, 300},  // nothing near
+		{11.5, 1000},
+	} {
+		if got := ts.reactiveRate(c.at); got != c.want {
+			t.Errorf("rate at %v s = %v, want %v", c.at, got, c.want)
+		}
+	}
+	// No bleeding rate off the boss: a tick there heals at the off rate.
+	ts.bleedTimes = []float64{20}
+	if got := ts.reactiveRate(20); got != 300 {
+		t.Errorf("off and bleeding with no rate = %v, want the off rate 300", got)
+	}
+
+	// The replay: 2 s of stand-in healing while tanking heals 1400, while off 600.
+	unit := &Unit{}
+	unit.healthBar.unit = unit
+	unit.stats[stats.Health] = 2000
+	m := &ResourceMetrics{}
+	ts = &tankScore{replay: true, hps: 500, streamMetrics: m, reactive: ts.reactive, swingTimes: []float64{1}}
+	ts.startHealth = 2000
+	at := func(s float64) *Simulation { return &Simulation{CurrentTime: DurationFromSeconds(s)} }
+	ts.damageTaken(at(1), unit, 1500)
+	ts.healTaken(at(2), unit, 500*2, m) // tanking: +1400
+	ts.damageTaken(at(2.5), unit, 1800)
+	if !ts.livesAtLogsHealing() {
+		t.Errorf("died: 2000 - 1500 + 1400 = 1900 lives through 1800")
+	}
+	ts.swingTimes = nil // off: +600 leaves 1100, dead to 1800
+	if ts.livesAtLogsHealing() {
+		t.Errorf("lived on the off rate: 2000 - 1500 + 600 = 1100 under 1800")
 	}
 }

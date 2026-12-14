@@ -60,8 +60,50 @@ type Encounter struct {
 	Healing *Healing        `json:"healing"`
 	// The logs' tank swaps, when the file has them.
 	TankSwaps *TankSwaps `json:"tankSwaps"`
+	// The logs' healing on the main tank in each state, when the file has it.
+	ReactiveHealing *ReactiveHealing `json:"reactiveHealing"`
 
 	Encounter *proto.Encounter `json:"-"`
+}
+
+// ReactiveHealing is the healing the logs' raids put on their main tank a second, with overheal, in
+// each of its states over the kill (wclcli.py's heal_states): tanking the boss and bleeding, tanking
+// clean, off the boss and bleeding, off the boss. Real healers react, so a tank that takes a bite
+// and its bleed gets more. The tank bench's death chance replays its stand-in heals at these rates
+// (HealingModel.reactive); "healing needed" stays on the flat stream, to compare builds.
+type ReactiveHealing struct {
+	Tanking         float64 `json:"tanking"`
+	TankingBleeding float64 `json:"tankingBleeding"`
+	Off             float64 `json:"off"`
+	OffBleeding     float64 `json:"offBleeding"`
+	// The bleeds whose ticks make the tank bleeding.
+	BleedSpellIds []int32 `json:"bleedSpellIds"`
+	Source        string  `json:"source"`
+}
+
+// Model is the rates as the engine takes them, or nil without both a tanking and an off rate.
+func (r *ReactiveHealing) Model() *proto.ReactiveHealing {
+	if r == nil || r.Tanking <= 0 || r.Off <= 0 {
+		return nil
+	}
+	return &proto.ReactiveHealing{Tanking: r.Tanking, TankingBleeding: r.TankingBleeding, Off: r.Off,
+		OffBleeding: r.OffBleeding, BleedSpellIds: r.BleedSpellIds}
+}
+
+// DiesAtLogsHealing is the share of iterations the tank died in with its stand-in heals at the logs'
+// reactive rates (ReactiveHealing), and whether the run had them.
+func DiesAtLogsHealing(m *proto.UnitMetrics) (float64, bool) {
+	d := m.GetTankScore().GetDiesAtLogsHealing()
+	if len(d) == 0 {
+		return 0, false
+	}
+	n := 0
+	for _, dies := range d {
+		if dies {
+			n++
+		}
+	}
+	return float64(n) / float64(len(d)), true
 }
 
 // TankSwaps is an encounter file's tank swap figures from the logs (tools/encounters/README.md), each

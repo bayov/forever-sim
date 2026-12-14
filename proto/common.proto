@@ -1663,6 +1663,22 @@ message HealingModel {
 	double inspiration_uptime = 3;
 	// TMI burst window bin size
 	int32 burst_window = 4;
+	// The logs' raids' healing on their main tank by its state, for the chance of death at the logs'
+	// healing (TankScore.dies_at_logs_healing). The stream above stays the one healing needed scales.
+	ReactiveHealing reactive = 6;
+}
+
+// How hard the logs' raids healed their main tank (gross, overheal in) in each state, sampled
+// every 0.5 s over the kill: tanking (the boss swung at it within 2 s) or off the boss, bleeding
+// (a tick of one of bleed_spell_ids on it within 1 s) or clean (wclcli.py tank heal_states). The
+// tank score replays each fight's stand-in heals at these rates: real healers react to a bite and
+// its bleed, and ease off a tank waiting to taunt back. 0 for a bleeding rate is the clean one.
+message ReactiveHealing {
+	double tanking = 1;
+	double tanking_bleeding = 2;
+	double off = 3;
+	double off_bleeding = 4;
+	repeated int32 bleed_spell_ids = 5;
 }
 
 message CustomRotation {

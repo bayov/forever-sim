@@ -523,6 +523,10 @@ message TankScore {
 	// Each iteration's SafeDPS, in seed order as survive_hps is: two runs with the same seed and
 	// iterations pair up iteration by iteration (tools/tankscore, PairedDiff).
 	repeated double safe_dps_each = 3;
+	// Each iteration, in seed order, whether the tank died with the stand-in heals replayed at the
+	// logs' reactive rates (HealingModel.reactive): the chance of death at the logs' healing.
+	// Empty without the rates.
+	repeated bool dies_at_logs_healing = 4;
 }
 
 // How often a player or pet passed the tank's threat on the boss, over the iterations.

@@ -38,6 +38,15 @@ type tankScore struct {
 	threat  float64
 	safeMin float64
 
+	// The logs' reactive healing (HealingModel.reactive): this iteration's boss swings at the tank
+	// and its bleed ticks, which set its state at each stand-in heal, and over the iterations
+	// whether it died with the heals replayed at the state's rate.
+	reactive   *proto.ReactiveHealing
+	bleeds     map[int32]bool
+	swingTimes []float64
+	bleedTimes []float64
+	diesLogs   []bool
+
 	// Over the iterations.
 	survive  []float64
 	safe     DistributionMetrics
@@ -53,6 +62,7 @@ type tankReplayEvent struct {
 	heal      float64
 	units     float64
 	maxHealth float64
+	at        float64 // seconds into the fight
 }
 
 // setupTankScore gives a tank the boss attacks its score, when the player asks for one. It comes
@@ -83,8 +93,82 @@ func (character *Character) setupTankScore(scoring *proto.TankScoring, healingMo
 		ts.replay = true
 		ts.hps = healingModel.Hps
 		ts.streamMetrics = character.healingModelMetrics
+		if r := healingModel.Reactive; r != nil && r.Tanking > 0 && r.Off > 0 {
+			ts.setupReactive(character, r)
+		}
 	}
 	character.Unit.tankScore = ts
+}
+
+// setupReactive records what sets the tank's state for the logs' reactive healing: the boss's
+// white swings at it, whatever their outcome, and the ticks of the bleeds.
+func (ts *tankScore) setupReactive(character *Character, r *proto.ReactiveHealing) {
+	ts.reactive = r
+	ts.bleeds = map[int32]bool{}
+	for _, id := range r.BleedSpellIds {
+		ts.bleeds[id] = true
+	}
+	character.RegisterAura(Aura{
+		Label:    "Tank Score Reactive Healing",
+		Duration: NeverExpires,
+		OnReset: func(aura *Aura, sim *Simulation) {
+			aura.Activate(sim)
+		},
+		OnSpellHitTaken: func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+			if spell.Unit.Type == EnemyUnit && spell.ActionID.OtherID == proto.OtherAction_OtherActionAttack {
+				ts.swingTimes = append(ts.swingTimes, sim.CurrentTime.Seconds())
+			}
+		},
+		OnPeriodicDamageTaken: func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+			if spell.Unit.Type == EnemyUnit && ts.bleeds[spell.ActionID.SpellID] {
+				ts.bleedTimes = append(ts.bleedTimes, sim.CurrentTime.Seconds())
+			}
+		},
+	})
+}
+
+// near is whether a time in the sorted times is within w seconds of t.
+func near(times []float64, t, w float64) bool {
+	i := sort.SearchFloat64s(times, t)
+	return (i < len(times) && times[i]-t < w) || (i > 0 && t-times[i-1] < w)
+}
+
+// reactiveRate is the logs' healing a second in the tank's state at t, as wclcli.py's heal_states
+// samples it: tanking when the boss swung at it within 2 s, bleeding when a bleed ticked on it
+// within 1 s.
+func (ts *tankScore) reactiveRate(t float64) float64 {
+	r := ts.reactive
+	tanking, bleeding := near(ts.swingTimes, t, 2), near(ts.bleedTimes, t, 1)
+	switch {
+	case tanking && bleeding && r.TankingBleeding > 0:
+		return r.TankingBleeding
+	case tanking:
+		return r.Tanking
+	case bleeding && r.OffBleeding > 0:
+		return r.OffBleeding
+	}
+	return r.Off
+}
+
+// livesAtLogsHealing replays the iteration with each stand-in heal at the logs' rate for the
+// tank's state then, in place of the stream's HPS: its units are the seconds since the last heal.
+func (ts *tankScore) livesAtLogsHealing() bool {
+	health := ts.startHealth
+	for i := range ts.events {
+		e := &ts.events[i]
+		switch {
+		case e.damage > 0:
+			health = min(health, e.maxHealth) - e.damage
+			if health <= 0 {
+				return false
+			}
+		case e.units > 0:
+			health = min(health+ts.reactiveRate(e.at)*e.units, e.maxHealth)
+		case e.heal > 0:
+			health = min(health+e.heal, e.maxHealth)
+		}
+	}
+	return true
 }
 
 // readsNoHealth is whether the unit is scored by a tank score's replay, where nothing may read its
@@ -96,6 +180,8 @@ func (unit *Unit) readsNoHealth() bool {
 
 func (ts *tankScore) reset() {
 	ts.events = ts.events[:0]
+	ts.swingTimes = ts.swingTimes[:0]
+	ts.bleedTimes = ts.bleedTimes[:0]
 	ts.threat = 0
 	ts.safeMin = math.Inf(1)
 }
@@ -105,20 +191,21 @@ func (ts *tankScore) startPull(unit *Unit) {
 	ts.startHealth = unit.CurrentHealth()
 }
 
-func (ts *tankScore) damageTaken(unit *Unit, amount float64) {
+func (ts *tankScore) damageTaken(sim *Simulation, unit *Unit, amount float64) {
 	if ts.replay {
-		ts.events = append(ts.events, tankReplayEvent{damage: amount, maxHealth: unit.MaxHealth()})
+		ts.events = append(ts.events, tankReplayEvent{damage: amount, maxHealth: unit.MaxHealth(), at: sim.CurrentTime.Seconds()})
 	}
 }
 
-func (ts *tankScore) healTaken(unit *Unit, amount float64, metrics *ResourceMetrics) {
+func (ts *tankScore) healTaken(sim *Simulation, unit *Unit, amount float64, metrics *ResourceMetrics) {
 	if !ts.replay {
 		return
 	}
+	at := sim.CurrentTime.Seconds()
 	if metrics == ts.streamMetrics {
-		ts.events = append(ts.events, tankReplayEvent{units: amount / ts.hps, maxHealth: unit.MaxHealth()})
+		ts.events = append(ts.events, tankReplayEvent{units: amount / ts.hps, maxHealth: unit.MaxHealth(), at: at})
 	} else {
-		ts.events = append(ts.events, tankReplayEvent{heal: amount, maxHealth: unit.MaxHealth()})
+		ts.events = append(ts.events, tankReplayEvent{heal: amount, maxHealth: unit.MaxHealth(), at: at})
 	}
 }
 
@@ -145,6 +232,9 @@ func (ts *tankScore) doneIteration(sim *Simulation) {
 	ts.safeEach = append(ts.safeEach, ts.safeMin)
 	if ts.replay {
 		ts.survive = append(ts.survive, ts.leastHps())
+	}
+	if ts.reactive != nil {
+		ts.diesLogs = append(ts.diesLogs, !ts.livesAtLogsHealing())
 	}
 }
 
@@ -230,6 +320,8 @@ func (ts *tankScore) toProto() *proto.TankScore {
 		SurviveHps:  append([]float64(nil), ts.survive...),
 		SafeDps:     ts.safe.ToProto(),
 		SafeDpsEach: append([]float64(nil), ts.safeEach...),
+
+		DiesAtLogsHealing: append([]bool(nil), ts.diesLogs...),
 	}
 }
 

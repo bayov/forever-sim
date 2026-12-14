@@ -114,9 +114,11 @@ ones. What the files can't express is approximated and said in each file's `note
   bench's fight starts. Sylvestris Dusksong's Stormwraith comes about a minute into her pull, so counted from the
   pull her abilities started a minute late and came twice as often to fit their count.
 - **Stacking bleeds** are one event a stack: Rupture is two (the logs' tanks carried about 1.6 stacks). Vicious
-  Bite's bleed (20 ticks a second apart after each bite) shares the bite's timer, 15 s into the stretch, set by
-  hand: the logs' tanks handed him over a few seconds after a bite, so a stretch held 1.1 bites and 10 of the
-  bleed's ticks. It also follows a bite the tank avoided.
+  Bite's bleed (20 ticks a second apart after each bite) is the bite's own (`dotMinDamage`), set by hand: 15 s
+  in, then every 16.4 ± 3.3 s over the kill, held back in the gaps, the logs' 3.66 bites a minute of the main
+  tanks' tanking. The miner's swing windows left out the bites within 2 s of a stretch's edge (87 of the 534
+  ability hits on Gharalis's main tanks) and gave 2.68, which made the sim 8% light on him per tanking second
+  (`EDGE_MS`, tools/warcraftlogs).
 - **Shrouding Bolt's stacking damage taken** is a documented multiplier: the bolts land at the logs' tank bolts,
   about 2.4 times the bolts on the rest of the raid, the stack the real swaps left. A tank holding him alone
   would take growing bolts; escalation isn't modelled.
@@ -355,7 +357,8 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
   whose variation is half their cadence. It's the same trick as the raid sim's 700 TPS tank.
 - **A boss that trades tanks** (its `tankSwapSeconds`) trades with a copy of the tank ([Tank swaps](#tank-swaps)).
 - **It prints** the objective at the three presets, SafeDPS (its 5th percentile, and its mean), healing needed at
-  `-death` (5%) and the death floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance of death, the sheet,
+  `-death` (5%) and the death floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance
+  of death (at the encounter's `reactiveHealing` when it has it, else at the flat HPS), the sheet,
   and how the boss's swings landed over the fight. `-actions` adds threat by ability, `-bisect` checks the
   replay's healing needed by bisection over whole sims (about 10 more a build), `-classic-crit` gives the
   boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members`, `-dps-slot`, `-healer-each` (600,
@@ -564,6 +567,22 @@ different things, and the main session ruled each fix:
   and over 5% on a boss the report's Ranking and Specs pages mark it ("dies in X% of fights at real raid healing";
   `tank_builds` `diesAtRaidHealing`, `deathMax`, `deathMaxBoss`; `tank_bosses` `diesAtRaidHealing`). The bear's Max
   threat preset dies in 40 to 73% of fights on every boss at that healing.
+- **The badge's healing reacts** (2026-12-14). Healing needed stays a flat stand-in HPS found by replay, to
+  compare specs with each other. The badge heals as the logs' healers did: an encounter's `reactiveHealing` is the
+  healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole
+  kill (`wclcli.py tank --swaps` with `--bleed`, `heal_states`): tanking (the boss swung at it within 2 s) and
+  bleeding (a tick of the file's `bleedSpellIds` within 1 s), tanking clean, off the boss, off and bleeding. On
+  Gharalis that is 926, 638, 450 and 868 HPS; a bite and its bleed draw 1.45 times the clean tanking rate. The
+  engine (`HealingModel.reactive`) records the boss's swings at the tank and the bleeds' ticks and replays each
+  fight with every stand-in heal at its state's rate times the seconds it covers (`tankScore.livesAtLogsHealing`,
+  `TankScore.dies_at_logs_healing`); the Death column is the share of those replays that die. A state the logs
+  held under 60 s heals at the clean rate; a boss without rates keeps the live run's deaths at the flat HPS. At 200
+  fights a boss the Balanced presets die in 34 to 58% of Gharalis's kills (the logs' main tanks: 1 of 6, every
+  tank 3 of 12), 2 to 13% of Kathris's (2 of 24, every tank 8 of 48, 7 to Shrouding Bolt past 189 s; the sim's
+  deaths too come late, 55% past 189 s), 0 to 1% of Dusksong's and 0.5 to 5.5% of Anara's (0 of 6 each). The logs'
+  counts are small: 3 of 12 has a 95% interval of 5 to 57%. Gharalis's deaths come 10 to 25 s into a stretch, under
+  a bite and its bleed; the logs' raids handed him over when a tank ran low (`handoffHealth` 10th percentile 0.24),
+  where the bench's stretches end at random.
 - **Two-tank swaps** ([Tank swaps](#tank-swaps)): `tank_swap_seconds` did nothing in the tank bench (a swap needs
   two tanks, `player_death.go`), so Gharalis was a 25 s health pool test.
 - **The report shows gaps.** The score's zero point is arbitrary (it moves with the DPS slot and the weights), so
@@ -607,8 +626,13 @@ tank. Each stretch and gap is drawn from the logs' `stretchSeconds` and `gapSeco
 linear in the normal deviate on each side of the median, so the long tail stays). The first stretch is the scored
 tank's (the main tank), each later one is with the logs' `mainTankShare`, else the copy's, who taunts. In a gap his
 auto attacks stop and his `BossTarget` and `Tanks` events don't land (their rates are a second of tanking, so they
-come over his melee); a DoT already on a tank keeps ticking. Over many fights this gives Gharalis 102 s of melee in
-7.9 stretches (the logs: 90 s, 8), Kathris 74 s in 7.5 (68, 6), Anara 109 s in 6.9 (115, 7). Without stretches and
+come over his melee); a DoT already on a tank keeps ticking. The model draws every length on its own and starts
+with a stretch at the pull, so the logs' waits before a boss's first stretch and after his last (Dusksong's minute
+before her Stormwraith, Gharalis's last 30 to 60 s) count as gaps (over 2 s), and the gaps' 90th percentile is set
+so the model melees the logs' share of the kill (`gapSecondsLogs` the logs' percentiles, `meleeShare` the two
+shares, from_logs.py `fit_gaps`, 2026-12-14): Gharalis 43%, Kathris 27%, Dusksong 77%, Anara 69%. On the
+percentiles alone Dusksong's held 97% of her kill (the heal bench's tank role, which trades her too), Gharalis
+49%. Without stretches and
 gaps in the file the old timer turns him every `tankSwapSeconds`. A `share` on a `BossTarget` event is the chance a
 cast lands on the holder (`raidDamageTargets`), melee hits and DoTs included. Dusksong's `addTank` stays out: it
 is what the tank of an add took, not the boss's tank, and the proto has no `who` for it.

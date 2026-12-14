@@ -182,7 +182,8 @@ needed shows **none** and the score drops far below the rest.
 ## Deaths at real healing
 The score has no limit on how often a tank may die: a tank that needs a lot of healing pays for it in the healers it
 costs. But a raid has the healers it has. So we also sim each tank with the healing real raids gave their main tank
-on that boss, and a tank that dies in more than 1 fight out of 20 there is marked **dies in X% of fights at real
+on that boss, at the rates they healed it: more while it tanked the boss, more again while it bled, less while
+the other tank had the boss. A tank that dies in more than 1 fight out of 20 there is marked **dies in X% of fights at real
 raid healing**. With that tank, plan on more healing than those raids had.
 
 ## The bosses
