@@ -9,6 +9,9 @@ Sections (# level), each a list of ## entries:
             Specs page of every preset it names (a class: all of its presets)
   Bosses    ## <boss file name>: a line or two on what the fight has and what it leaves out
   Method    ## <card title>, then Markdown; a line {bosses} becomes the list of bosses from the Bosses section
+            and {threat_members}, {dps_slot}, {healer_hps} and the threat curve's {threat_need_low}, {threat_need_high},
+            {threat_need_median}, {threat_need_mean}, {threat_full}, {threat_examples} the score's numbers
+            (tools/tankscore's constants and threat_need.json; tankheal.py objective_text)
   Rotation  from: <regex> / to: <replacement> pairs, applied in order to the rotation's notes (the requests' own)
 Every preset and boss needs its entry: the build stops when one is missing.
 -->
@@ -168,10 +171,9 @@ is a point of threat.
 **Threat counts as often as the raid can use it.** We simmed the DPS Report's five hungriest damage dealers (two
 Fury warriors, the Lone Wolf hunter, the Retribution paladin and the Enhancement shaman) for 1,000 fights on each boss
 and took, in each fight, the most threat per second they ever needed from 2 seconds in, in Safe DPS terms (a hunter at
-range gets 130%). Those needs run from about 1,070 in a good fight to 2,300 in a hungry one, 1,470 in the middle.
-Safe DPS counts for the share of those needs it covers on average: in full up to about 1,000, then less and less,
-and never more than the average need, about 1,550. So 1,200 Safe DPS counts as about 1,184, 1,500 as 1,385, 2,000
-as 1,514 and 3,000 as 1,551.
+range gets 130%). Those needs run from about {threat_need_low} in a good fight to {threat_need_high} in a hungry one, {threat_need_median} in the middle.
+Safe DPS counts for the share of those needs it covers on average: in full up to about {threat_full}, then less and less,
+and never more than the average need, about {threat_need_mean}. So {threat_examples}.
 
 ## Healing needed
 On each boss the tank is healed the way real raids healed their main tank: as often as they did, and as hard as
@@ -213,14 +215,14 @@ one's threat, as a taunt does.
 ## The exact math
 On each boss:
 
-**Score = 2 × counted Safe DPS − weight × 900 × healing needed ÷ 600**
+**Score = {threat_members} × counted Safe DPS − weight × {dps_slot} × healing needed ÷ {healer_hps}**
 
-- **2 × counted Safe DPS**: the two DPS players closest to the tank's threat can both go that fast. Safe DPS
+- **{threat_members} × counted Safe DPS**: the {threat_members} DPS players closest to the tank's threat can all go that fast. Safe DPS
   counts as the average of min(Safe DPS, need) over the hungriest DPS players' fights, so each point more is worth
   the share of those fights that need more than that.
-- **Healing needed ÷ 600**: how many healers the tank needs. 600 is what one healer heals a tank for: the middle of
+- **Healing needed ÷ {healer_hps}**: how many healers the tank needs. {healer_hps} is what one healer heals a tank for: the middle of
   our healing sim's tank healers, from about 575 to about 730. It's the same on every boss.
-- **900**: the DPS a player would add in that healer's slot.
+- **{dps_slot}**: the DPS a player would add in that healer's slot, the middle of the DPS Report's specs.
 - **Weight**: ⅓ for Max threat, 1 for Balanced, 3 for Max survival.
 
 The score is the average over the four bosses, and what the pages show is each tank's gap to the best of its setup.

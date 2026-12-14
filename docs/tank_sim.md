@@ -368,8 +368,10 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
   of death (at the encounter's `reactiveHealing` when it has it, else at the flat HPS), the sheet,
   and how the boss's swings landed over the fight. `-actions` adds threat by ability, `-bisect` checks the
   replay's healing needed by bisection over whole sims (about 10 more a build), `-classic-crit` gives the
-  boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members`, `-dps-slot`, `-healer-each` (600,
-  `tankscore.HealerHPS`) and `-threat-curve` (on: `tankscore.ThreatNeeds`; off counts all of SafeDPS) set the objective. `-gaps` prints
+  boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members` (2, `tankscore.ThreatMembers`),
+  `-dps-slot` (1,030, `tankscore.DpsSlot`), `-healer-each` (600, `tankscore.HealerHPS`) and `-threat-curve` (on:
+  `tankscore.ThreatNeeds`; off counts all of SafeDPS) set the objective; `-hps`, the stand-in healer without an
+  encounter, defaults to HealerHPS. `-gaps` prints
   every two builds' paired gap at each preset's weight (builds named for the preset), with `-labeled` so they
   share their fights: the report's gaps.
 
@@ -452,7 +454,8 @@ user as proposed the same day, and built.
 
 **Score, in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS**, with
 f(x) = E[min(x, D)], D the threat the hungriest DPS members need ([The threat curve](#the-threat-curve)), 2 threat
-members, a 900 DPS slot, HealerHPS 600, and SafeDPS its 5th percentile over the fights (f since 2026-12-14, before it
+members (`tankscore.ThreatMembers`), a 1,030 DPS slot (`tankscore.DpsSlot`: the DPS Report's median DPS over its 37
+presets, 1,026 in run 20261213-27010c8, since 2026-12-14; a guessed 900 before), HealerHPS 600, and SafeDPS its 5th percentile over the fights (f since 2026-12-14, before it
 N × (1 + ln(x/N)) past N = 1,150 for a day and min(x, 1,150) before that; the rest since 2026-12-13, [The revision of 2026-12-13](#the-revision-of-2026-12-13); before it, SafeDPS's mean with
 no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean anything.
 
@@ -495,8 +498,11 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
   any other (−1,000,000, lower the more often it dies), so a search still climbs out of it.
 - **rotopt** `-tank max-threat|balanced|max-survival` (or a weight) scores the player as a tank in place of
   DPS, so every search (rotation knobs, gear, talents) maximizes it, against `-tank-encounter` (whose fight
-  length is the default `-durs`) or a 600 HPS healer (`-tank-hps`). `-tank-threat-members`,
-  `-tank-dps-slot` and `-tank-death` set the rest.
+  length is the default `-durs`) or a 600 HPS healer (`-tank-hps`, HealerHPS). `-tank-threat-members`,
+  `-tank-dps-slot` and `-tank-death` set the rest, defaulting to tankscore's constants. Those constants are the one
+  source of the objective's numbers: tankbench's and rotopt's flags and abtest take them, the DPS Report's tank side
+  reads them from the package's source (bench_races.py `go_consts`) and fills its Method text with them
+  (tankheal.py `objective_text`).
 
 **First search** (2026-11-02): rotopt's talent search on the warrior at Broodlord, Balanced, 600 iterations a
 candidate and 3,000 to confirm (248 sims). It kept the build. Its best swap, Improved Thunder Clap's 3 points

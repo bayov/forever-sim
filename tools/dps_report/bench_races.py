@@ -21,8 +21,8 @@ already stops an inert racial at its pilot (same() compares every fight), and ta
 way (Skyborne High Order and Windshaper, off:windblessed and off).
 
 The scores and their paired errors:
-  tank   a preset's score at its own weight w: 2 x f(SafeDPS) - w x 900 x healing needed / HEALER_HPS, f(x) = E[min(x, D)], D
-         the threat the hungriest DPS members need (tools/tankscore/threat_need.json, threat_curve),
+  tank   a preset's score at its own weight w: THREAT_MEMBERS x f(SafeDPS) - w x DPS_SLOT x healing needed / HEALER_HPS,
+         f(x) = E[min(x, D)], D the threat the hungriest DPS members need (tools/tankscore/threat_need.json, threat_curve),
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
@@ -73,11 +73,27 @@ BOOT = 400  # bootstrap resamples: an error good to about 1 / sqrt(2 x 400), 4%
 STEP = 1.03  # the healing lattice: scales 1.03^j
 LINE = 1.0  # heal: the mean of the fights' failures (healbench -vectors 'failure', deaths over the role's line) at the line
 DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -death)
-# tools/tankscore's objective, which these must match: one healer's HPS on the tank (HealerHPS) and the share of fights
-# SafeDPS is the bad case of (SafeShare). The threat curve's D, the threat the hungriest DPS members need, is read from
-# tankscore's own file (ThreatNeeds), its one source.
-HEALER_HPS = 600
-SAFE_SHARE = 0.05
+
+
+def go_consts(names, src=os.path.join(HERE, '..', 'tankscore')):
+    """tools/tankscore's numeric constants (`const Name [float64] = 1_030`), read from its Go source so the objective has
+    one source: a constant gone or no longer a plain number stops the import."""
+    found = {}
+    for path in sorted(glob.glob(os.path.join(src, '*.go'))):
+        if not path.endswith('_test.go'):
+            for k, v in re.findall(r'^const (\w+)(?: float64)? = ([0-9_.]+)\s*(?://.*)?$', open(path).read(), re.M):
+                found[k] = float(v.replace('_', ''))
+    miss = [n for n in names if n not in found]
+    if miss:
+        raise SystemExit(f'bench_races.py: tools/tankscore has no plain numeric constant {", ".join(miss)}')
+    return [found[n] for n in names]
+
+
+# tools/tankscore's objective, read from its source: one healer's HPS on the tank (HealerHPS), a raid DPS member's DPS
+# that a healer slot costs (DpsSlot), the raid members close to the tank's threat (ThreatMembers), and the share of
+# fights SafeDPS is the bad case of (SafeShare). The threat curve's D, the threat the hungriest DPS members need, is
+# read from tankscore's own file (ThreatNeeds), its one source.
+HEALER_HPS, DPS_SLOT, THREAT_MEMBERS, SAFE_SHARE = go_consts(['HealerHPS', 'DpsSlot', 'ThreatMembers', 'SafeShare'])
 THREAT_NEED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tankscore", "threat_need.json")
 
 
@@ -267,11 +283,13 @@ def threat_curve(x):
 def tank_score(safe, need, w):
     """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): SafeDPS counts
     as f(x) = E[min(x, D)] (threat_curve)."""
-    return 2 * threat_curve(safe) - w * 900 / HEALER_HPS * need
+    return THREAT_MEMBERS * threat_curve(safe) - w * DPS_SLOT / HEALER_HPS * need
 
 
 @functools.lru_cache(maxsize=4)
 def _boot_idx(bosses, n):
+    # Each boss's own resamples: the tank bench runs every boss on its own iterations (tankscore.BossSeed), so fight i of
+    # one boss has nothing to do with fight i of another, and their scores are independent.
     rng = np.random.default_rng(n)
     return {b: rng.integers(0, n, size=(BOOT, n), dtype=np.int32) for b in bosses}
 
@@ -288,8 +306,6 @@ class TankSide:
         self.b, self.w = per_boss, w
 
     def n(self):
-    # Each boss's own resamples: the tank bench runs every boss on its own iterations (tankscore.BossSeed), so fight i of
-    # one boss has nothing to do with fight i of another, and their scores are independent.
         return min(len(a) for a in self.b.values())
 
     def score(self, n=None, w=None):

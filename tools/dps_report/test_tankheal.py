@@ -554,5 +554,21 @@ class HealScore(unittest.TestCase):
             tankheal.BOSSES = bosses
 
 
+class MethodNumbers(unittest.TestCase):
+    """The Method text's numbers come from tools/tankscore."""
+
+    def test_method_numbers(self):
+        # the Method text's numbers are tools/tankscore's constants, and an unknown placeholder stops the build
+        fill = tankheal.objective_text()
+        self.assertEqual(fill['dps_slot'], f'{tankheal.bench_races.DPS_SLOT:,.0f}')
+        self.assertTrue(fill['threat_examples'].startswith('1,200 Safe DPS counts as about '))
+        self.assertLess(float(fill['threat_need_low'].replace(',', '')), float(fill['threat_need_median'].replace(',', '')))
+        md = type('M', (), {'convert': staticmethod(lambda t: t)})
+        rows = tankheal.method_rows(md, 'tank', {'Method': [('Math', 'Score = {threat_members} x - {dps_slot} / {healer_hps}')], 'Bosses': {}}, [])
+        self.assertEqual(rows[0]['html'], f"Score = {fill['threat_members']} x - {fill['dps_slot']} / {fill['healer_hps']}")
+        with self.assertRaises(SystemExit):
+            tankheal.method_rows(md, 'tank', {'Method': [('Math', '{dps_slots}')], 'Bosses': {}}, [])
+
+
 if __name__ == '__main__':
     unittest.main()

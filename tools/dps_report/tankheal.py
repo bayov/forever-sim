@@ -54,9 +54,9 @@ Tanking: every preset request in tools/tankbench/req (warrior_protection.json is
 boss files of tools/encounters (BOSSES: WoW Forever's own logs, since 2026-12-13; the Classic set they replaced is
 tools/encounters/classic), `tankbench -iters 1000 -labeled -gaps -encounter <boss>`, on tankbench's seed 1 (-seed's
 default, tankscore.Seed(1): it overrides the requests' simOptions.randomSeed), every preset on the same labeled random
-streams so they share their fights. The score is docs/tank_sim.md's objective (2 x f(SafeDPS) - w x 900 x
-healing needed / 600, w = 1/3, 1, 3; f(x) = E[min(x, D)], D tools/tankscore/threat_need.json; SafeDPS the 5th
-percentile of the fights') and a preset's score is the mean over
+streams so they share their fights. The score is docs/tank_sim.md's objective (ThreatMembers x f(SafeDPS) - w x DpsSlot
+x healing needed / HealerHPS, w = 1/3, 1, 3; f(x) = E[min(x, D)], D tools/tankscore/threat_need.json; SafeDPS the 5th
+percentile of the fights'; tools/tankscore's constants, which bench_races.py reads) and a preset's score is the mean over
 the four, all scored. What the page shows is each preset's gap to the best of its setup, with the paired error of
 the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary.
 Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid -iters 1000 -encounter <boss>`
@@ -1288,12 +1288,35 @@ def secs(n):
     return f'{n} sec' if n < 60 else f'{n // 60} min {n % 60} sec' if n % 60 else f'{n // 60} min'
 
 
+def objective_text():
+    """The Method text's numbers of the tank score ({name} in tankheal_text/tank.md), from tools/tankscore's constants
+    and its threat need file (bench_races.go_consts and threat_curve), so the page can't show other numbers than the
+    score uses: the threat need D's 5th, 95th and 50th percentiles and its mean, the SafeDPS it counts in full up to
+    (its 1st percentile), and what a few SafeDPS count for."""
+    q = bench_races.threat_need_quantiles()
+    mean = float(((q[:-1] + q[1:]) / 2).mean())  # E[D], tankscore.ThreatCurve.Mean
+    r = lambda x, k: f'{round(x / k) * k:,.0f}'  # noqa: E731
+    ex = [f'{x:,} Safe DPS counts as about {float(bench_races.threat_curve(x)):,.0f}' if i == 0 else
+          f'{x:,} as {float(bench_races.threat_curve(x)):,.0f}' for i, x in enumerate((1200, 1500, 2000, 3000))]
+    return {'threat_members': f'{bench_races.THREAT_MEMBERS:g}', 'dps_slot': f'{bench_races.DPS_SLOT:,.0f}',
+            'healer_hps': f'{bench_races.HEALER_HPS:,.0f}', 'threat_need_low': r(q[5], 10), 'threat_need_high': r(q[95], 100),
+            'threat_need_median': r(q[50], 10), 'threat_need_mean': r(mean, 50), 'threat_full': r(q[1], 100),
+            'threat_examples': ', '.join(ex[:-1]) + ' and ' + ex[-1]}
+
+
 def method_rows(md2html, mode, T, encs):
     if mode == 'tank':
         lst = '\n'.join(f"- **{e['name']}** ({secs(e['duration'])}): {T['Bosses'][e['boss']]}" for e in encs)
     else:
         lst = '\n'.join(f"- **{e['name']}** (tank {secs(e['tankDuration'])}, raid {secs(e['raidDuration'])}): {T['Bosses'][e['boss']]}" for e in encs)
-    return [{'order': i, 'title': t, 'html': md2html.convert(body.replace('{bosses}', lst))} for i, (t, body) in enumerate(T['Method'])]
+    fill = dict(objective_text(), bosses=lst)
+    rows = []
+    for i, (t, body) in enumerate(T['Method']):
+        body = re.sub(r'\{(\w+)\}', lambda m: fill[m[1]] if m[1] in fill else m[0], body)
+        if left := re.findall(r'\{\w+\}', body):
+            sys.exit(f'tankheal_text/{mode}.md: Method "{t}" has unknown placeholders {", ".join(left)}')
+        rows.append({'order': i, 'title': t, 'html': md2html.convert(body)})
+    return rows
 
 
 # The words that mean the page shows our tools, files or working notes instead of the game: the build stops on any.

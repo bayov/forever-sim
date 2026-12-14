@@ -352,10 +352,10 @@ type Objective struct {
 	Death         float64      // the chance of death healing needed aims at (5% for tanks)
 }
 
-// Default is the objective at survival weight w with the ruled numbers: 2 threat members, a 900 DPS
-// slot, HealerHPS, ThreatNeeds and 5% deaths.
+// Default is the objective at survival weight w with the ruled numbers: ThreatMembers, DpsSlot,
+// HealerHPS, ThreatNeeds and 5% deaths.
 func Default(w float64) Objective {
-	return Objective{Weight: w, ThreatMembers: 2, DpsSlot: 900, HealerEach: HealerHPS, Threat: ThreatNeeds, Death: 0.05}
+	return Objective{Weight: w, ThreatMembers: ThreatMembers, DpsSlot: DpsSlot, HealerEach: HealerHPS, Threat: ThreatNeeds, Death: 0.05}
 }
 
 // Score is a tank's score from its metrics.

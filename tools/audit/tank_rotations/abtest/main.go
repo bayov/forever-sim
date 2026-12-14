@@ -27,12 +27,10 @@ import (
 
 // tankbench's flag defaults.
 const (
-	dpsStart      = 2.0
-	dpsThreat     = 1.0
-	threatMembers = 2.0
-	dpsSlot       = 900.0
-	deathTarget   = 0.05
-	window        = 6
+	dpsStart    = 2.0
+	dpsThreat   = 1.0
+	deathTarget = 0.05
+	window      = 6
 )
 
 func main() {
@@ -78,7 +76,7 @@ func main() {
 			fail(err)
 		}
 		boss := strings.TrimSuffix(filepath.Base(ep), ".json")
-		obj := tankscore.Objective{Weight: weight, ThreatMembers: threatMembers, DpsSlot: dpsSlot, HealerEach: tankscore.HealerHPS, Threat: tankscore.ThreatNeeds, Death: deathTarget}
+		obj := tankscore.Objective{Weight: weight, ThreatMembers: tankscore.ThreatMembers, DpsSlot: tankscore.DpsSlot, HealerEach: tankscore.HealerHPS, Threat: tankscore.ThreatNeeds, Death: deathTarget}
 		ma := runOne(pathA, enc, *iters, *seed)
 		mb := runOne(pathB, enc, *iters, *seed)
 		sa, sb := obj.Score(ma, int32(*iters)), obj.Score(mb, int32(*iters))
@@ -96,9 +94,9 @@ func main() {
 		sum += diff
 		sumSq += se * se
 		n++
-		// Each boss runs its own iterations (tankscore.BossSeed), so their errors are independent.
 	}
 	if n > 0 {
+		// Each boss runs its own iterations (tankscore.BossSeed), so their errors are independent.
 		se := math.Sqrt(sumSq) / float64(n)
 		fmt.Printf("%-13s %8s %8s %7.1f %6.1f\n", "scoring_mean", "", "", sum/float64(n), se)
 	}
@@ -121,8 +119,8 @@ func runOne(path string, enc *tankscore.Encounter, iters int, seed int64) *proto
 	var hm *proto.HealingModel
 	if h != nil && h.Healers > 0 && h.HpsEach > 0 && h.CastSeconds > 0 {
 		hm = enc.HealingModel(*h)
-	} else { // tankbench's flag defaults: 600 HPS every 2 +- 1 s
-		hm = &proto.HealingModel{Hps: 600, CadenceSeconds: 2, CadenceVariation: 1, BurstWindow: window}
+	} else { // tankbench's flag defaults: tankscore.HealerHPS every 2 +- 1 s
+		hm = &proto.HealingModel{Hps: tankscore.HealerHPS, CadenceSeconds: 2, CadenceVariation: 1, BurstWindow: window}
 		hm.Reactive = enc.ReactiveHealing.Model()
 	}
 	tankscore.MakeTank(rsr, hm, &proto.TankScoring{DpsStart: dpsStart, ThreatPerDamage: dpsThreat})

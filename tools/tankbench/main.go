@@ -42,7 +42,7 @@ import (
 )
 
 func main() {
-	hps := flag.Float64("hps", 600, "the stand-in healer's healing per second on the tank")
+	hps := flag.Float64("hps", tankscore.HealerHPS, "the stand-in healer's healing per second on the tank (tankscore.HealerHPS)")
 	cadence := flag.Float64("cadence", 2, "seconds between the stand-in healer's heals on average")
 	variation := flag.Float64("cadence-variation", 1, "how far a heal's timing varies from the cadence, in seconds")
 	window := flag.Int("tmi-window", 6, "seconds of the TMI's moving window")
@@ -57,8 +57,8 @@ func main() {
 	deathTarget := flag.Float64("death", 0.05, "the chance of death healing needed aims at (the user's ruling for tanks: 5%)")
 	dpsStart := flag.Float64("dps-start", 2, "SafeDPS: seconds after the pull the reference DPS member starts")
 	dpsThreat := flag.Float64("dps-threat", 1, "SafeDPS: the reference DPS member's threat a point of damage (1: Forever removed Salvation, which was 0.7)")
-	threatMembers := flag.Float64("threat-members", 2, "the objective: raid members close to the tank's threat, whose DPS a point of SafeDPS frees")
-	dpsSlot := flag.Float64("dps-slot", 900, "the objective: a raid DPS member's DPS, what a healer slot costs")
+	threatMembers := flag.Float64("threat-members", tankscore.ThreatMembers, "the objective: raid members close to the tank's threat, whose DPS a point of SafeDPS frees (tankscore.ThreatMembers)")
+	dpsSlot := flag.Float64("dps-slot", tankscore.DpsSlot, "the objective: a raid DPS member's DPS, what a healer slot costs (tankscore.DpsSlot)")
 	healerEach := flag.Float64("healer-each", tankscore.HealerHPS, "the objective: one healer's HPS on the tank, what a point of healing needed costs (tankscore.HealerHPS, the same on every boss; the encounter's healers only set the stand-in stream)")
 	threatCurve := flag.Bool("threat-curve", true, "the objective: count SafeDPS x as f(x) = E[min(x, D)], D what the hungriest DPS members need (tankscore.ThreatNeeds); false counts all of it")
 	simmedPartner := flag.Bool("simmed-partner", false, "a swap boss trades with a simmed copy of the tank, not the engine's virtual partner (tankscore.SimmedPartner), to check one against the other")
