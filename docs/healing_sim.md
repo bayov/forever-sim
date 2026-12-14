@@ -486,7 +486,7 @@ Gharalis, 63 s on Kathris), so mana only counted on Dusksong (240 s). It runs at
   score worker's, 2026-12-14; docs/tank_sim.md, Tank swaps) from the file's `tankSwaps`: the boss melees one tank a
   stretch and nobody a gap, each drawn from the logs' 10th, 50th and 90th percentiles, each later stretch on the main
   tank with the logs' `mainTankShare`, else on the other, and his events on his target or the tanks land only in a
-  stretch. The swap timer (`tankSwapSeconds`) is then unused. Gharalis's tanks take 680 a second over the kill.
+  stretch. The swap timer (`tankSwapSeconds`) is then unused. Gharalis's tanks take 621 a second over the kill (after the encounter fixes of 2026-12-14).
   Dusksong's main tank held her alone (share 1), so she gets the same model with the timer only switching it on:
   her logs' gaps are short (3.5 s against stretches of 71 s), so her tank side lands over about 95% of the kill
   against the logs' 77% (the time before her first stretch and after her last isn't drawn), 645 a second against 660
@@ -595,11 +595,11 @@ and Holy priest presets):
 
 | | Gharalis | Kathris | Anara | Dusksong | Logs |
 |---|---|---|---|---|---|
-| Tank deaths a fight, paladin / priest | 0.07 / 0.23 | 0.01 / 0.04 | 0.10 / 0.11 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
+| Tank deaths a fight, paladin / priest | 0.04 / 0.22 | 0.03 / 0.08 | 0.01 / 0.03 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
 | Other deaths a fight (raid role), paladin / priest | 0 / 0 | 0.04 / 0.02 | 0.28 / 0.24 | 0.03 / 0.03 | 1.5, 2.0, 4.67, 6.67 |
 
-**Neither side reproduces the logs' deaths at x1.** The tank side comes closest: the bench's tanks die 0.04 and 0.09
-times a fight over the four bosses, against the logs' pooled 0.18, so tank carries run 0.93 to 1.21 on the swap
+**Neither side reproduces the logs' deaths at x1.** The tank side comes closest: the bench's tanks die 0.02 and 0.08
+times a fight over the four bosses, against the logs' pooled 0.18, so tank carries run 0.96 to 1.56 on the swap
 bosses and 1.76 to 1.84 on Dusksong (her tanks didn't die in the logs). The raid side is far off: the bench's
 non-tanks die 5 to 200 times less often than the logs' at the logs' damage, so its carries run 1.50 to 1.91 (the
 damage has to rise by half or more before the team loses as many as the logs' raids). Those deaths are mostly ones a
@@ -616,20 +616,21 @@ bench_races.py's lattice walk had the same flaw (at j = -60 it stepped on to -61
 line, and the crossing extrapolated past them): it stays in [-60, 60] (scales 0.17 to 5.9), flags a capped boss
 (`capped` in the race rows) and clamps every crossing to the lattice.
 
-**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101.
+**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101, on the
+encounter files of 2026-12-14 (master 79e8063c8).
 Normalized mean (± its error), plain mean carry, worst boss by the normalized carry:
 
 | Tank healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
-| Restoration druid | 1.057 ± 0.008 | 1.316 | Kathris 1.004 |
-| Holy paladin | 1.033 ± 0.007 | 1.282 | Dusksong 0.960 |
-| Holy priest | 1.005 ± 0.008 | 1.265 | Gharalis 1.000 |
-| Discipline priest | 0.993 ± 0.010 | 1.250 | Gharalis 0.984 |
-| Restoration shaman | 0.985 ± 0.009 | 1.243 | Kathris 0.969 |
+| Restoration druid | 1.073 ± 0.009 | 1.407 | Dusksong 1.007 |
+| Holy paladin | 1.048 ± 0.007 | 1.366 | Dusksong 0.960 |
+| Discipline priest | 0.997 ± 0.009 | 1.319 | Dusksong 0.988 |
+| Holy priest | 0.995 ± 0.007 | 1.319 | Anara 0.983 |
+| Restoration shaman | 0.995 ± 0.007 | 1.320 | Gharalis 0.982 |
 
-Per boss: Gharalis 0.93 to 1.12 (the druid and the paladin 1.12, the rest 0.93 to 0.95), Kathris 1.16 to 1.21,
-Dusksong 1.76 to 1.84, Anara 1.04 to 1.10. The druid leads the paladin by 0.024 (paired error 0.005); the Discipline
-priest is about even with the Holy priest (0.012, paired 0.006) and with the shaman (0.008, paired 0.008).
+Per boss: Gharalis 0.96 to 1.14 (the druid and the paladin 1.14, the rest 0.96 to 0.98), Kathris 1.04 to 1.10,
+Dusksong 1.76 to 1.84, Anara 1.43 to 1.56. The druid leads the paladin by 0.025 (paired error 0.008); the Discipline
+priest, the Holy priest and the shaman are about even (gaps of 0.001 to 0.002, paired errors 0.007 to 0.008).
 
 | Raid healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
@@ -954,7 +955,7 @@ chooses how many healers.
    (they show the plain mean carry).
 4. **The raid line against the logs' deaths** (2026-12-14, The score, 10): at x1 the bench's non-tanks die 5 to 200
    times less often than the logs', whose raid deaths are mostly ones healing can't prevent, so raid carries run 1.5
-   to 1.9 (the tank side's 0.04 to 0.09 tank deaths a fight at x1 are under the pooled 0.18 too). Keep the logs'
+   to 1.9 (the tank side's 0.02 to 0.08 tank deaths a fight at x1 are under the pooled 0.18 too). Keep the logs'
    deaths as the line (the ranking doesn't move), lower it to the deaths a healer could have prevented (which the logs
    don't tell apart), or calibrate the line to the bench's own deaths at x1 for a middle team (1.00 would be "as good
    as the middle preset", the normalized mean's meaning already).
