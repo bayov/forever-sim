@@ -92,7 +92,7 @@ Heal, Greater Heal and Prayer of Mending.
 
 ## gharalis
 Vicious Bite's big hit and bleed on the tank, and Boiling Scream on everyone: a hit, then damage over time. Raids
-trade him between the tanks about every 30 seconds, and so do ours.
+trade him between the tanks, and so do ours.
 
 ## kathris
 Shrouding Bolt's big Shadow hits on the tank. The raid takes little: Haunt on everyone now and then, and Tortured
@@ -140,9 +140,9 @@ on the boss, with the same other healers for everyone: a Holy Priest, a Restorat
 team of five, a Restoration Druid, all in the healers' group so the shaman's Mana Tide reaches them.
 
 - **Tank healer**: the team (four or five healers, as real raids put on the main tank) heals two Protection Warrior
-  tanks who trade the boss as often as real raids did, for the whole length of a real kill. The boss stops hitting
-  the tanks as often as he did in the real kills too (Gharalis hits a tank for 90 seconds of a 210 second kill), in
-  even breaks. A score of 1.00 means the tanks die as often as real raids' tanks did: about 0.18 tank deaths a fight,
+  tanks who trade the boss as real raids did, for the whole length of a real kill. The boss stops hitting the tanks
+  for breaks as long and as often as in the real kills too (Gharalis hits a tank for about 90 seconds of a 210 second
+  kill). A score of 1.00 means the tanks die as often as real raids' tanks did: about 0.18 tank deaths a fight,
   4 in the 22 kills of the four bosses (too few for each boss's own).
 - **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
   length of a real kill. A score of 1.00 means as many players die a fight as in the real raids on that boss: from 1.5

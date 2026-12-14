@@ -18,9 +18,9 @@ logs ([Hyjal Summit](#hyjal-summit-2026-12-13)), before that seven Classic ones 
 and a raid healer rotation ([H2](#h2-the-restoration-shaman-2026-11-02)) and its own synthetic set. H3, the
 priest, paladin and druid healers and the shaman's update to the November 2 notes, is in ([H3](#h3-the-other-healers-2026-11-04)).
 
-**The score since 2026-12-13** ([The score](#the-score-2026-12-13)): each preset is one healer of a mixed team at
-the logs' healer count, over the whole kill in both roles (the tank role's boss trading tanks at the logs' holds and
-pausing in the logs' share of melee gaps), and the line is the logs' deaths a kill, not 2% / 5% of fights. That
+**The score since 2026-12-13** ([The score](#the-score-2026-12-13)): each preset is one healer of a mixed team at the
+logs' healer count, over the whole kill in both roles (the tank role's boss trading tanks and meleeing in the logs'
+stretches and gaps, as the tank bench's), and the line is the logs' deaths a kill, not 2% / 5% of fights. That
 replaces the user's ruling of 2026-11-02 on the lines (below), at the user's request.
 
 ## The user's rulings (2026-11-02)
@@ -476,21 +476,22 @@ finding behind it:
 Gharalis, 63 s on Kathris), so mana only counted on Dusksong (240 s). It runs at the logs' median kill
 (`raidHealing.fightSeconds`, 167 to 310 s) now, with the logs' tanks (2), and every healer is assigned both:
 
-- **Holds**: the boss turns to the other tank at the target's `tankSwapSeconds`, the logs' median hold (Gharalis 28 s,
-  Kathris 56 s, Anara 30 s), on the wall clock. Dusksong's main tank held her alone, so no swaps there. A file
-  without `tankSwaps` turns him at its duration when the kill is longer (`healscore.Fight.Stint`).
-- **Gaps**: the files' tank-side rates are a second of tanking, and the boss melees only part of the kill
-  (`tankSwaps.meleeSeconds`: Gharalis 90 of 210 s, Kathris 68 of 254, Anara 115 of 167, Dusksong 240 of 310).
+- **Holds**: a file without `tankSwaps` stretches and gaps turns the boss at the target's `tankSwapSeconds`, the
+  logs' median hold (Gharalis 28 s, Kathris 56 s, Anara 30 s), or at its duration when the kill is longer
+  (`healscore.Fight.Stint`). The four Hyjal files have them, so the stretches below decide.
+- **Stretches and gaps**: the files' tank-side rates are a second of tanking, and the boss melees only part of the
+  kill (`tankSwaps.meleeSeconds`: Gharalis 90 of 210 s, Kathris 68 of 254, Anara 115 of 167, Dusksong 240 of 310).
   Applied for the whole kill, Gharalis's tanks took 1,287 a second (paladin_holy, 200 fights) where the logs' kill
-  has 990 for 90 s of it. The engine's target has `melee_stretch_seconds` and `melee_gap_seconds` now
-  (`sim/core/melee_gaps.go`): in a gap the boss doesn't swing, and its events on its target or on the tanks wait,
-  their clocks stopped (an event due 3 s into a gap comes 3 s after it); its raid events and its swap timer keep
-  going. `healscore.Fight.MeleeCycle` sets them in the tank role from the median `stretches` (rounded) and the share
-  of the kill he melees: n stretches of share x kill / n, each followed by an even gap of (1 - share) x kill / n
-  (Gharalis 8 of 11.3 s with 15 s gaps, Kathris 6 of 11.2 s with 31 s, Anara 7 of 16.4 s with 7.4 s, Dusksong 2 of
-  120 s with 35 s). The logs' gaps aren't even (Gharalis's are about 6 s with one of 40 s or so), and their timing
-  isn't kept; the share and the count are. Gharalis's tanks take 737 a second over the kill now. Bleeds and other
-  ticks already running keep ticking in a gap.
+  has 990 for 90 s of it. The tank role uses the tank bench's swap model (core's `registerSwapStretches`, the tank
+  score worker's, 2026-12-14; docs/tank_sim.md, Tank swaps) from the file's `tankSwaps`: the boss melees one tank a
+  stretch and nobody a gap, each drawn from the logs' 10th, 50th and 90th percentiles, each later stretch on the main
+  tank with the logs' `mainTankShare`, else on the other, and his events on his target or the tanks land only in a
+  stretch. The swap timer (`tankSwapSeconds`) is then unused. Gharalis's tanks take 680 a second over the kill.
+  Dusksong's main tank held her alone (share 1), so she gets the same model with the timer only switching it on:
+  her logs' gaps are short (3.5 s against stretches of 71 s), so her tank side lands over about 95% of the kill
+  against the logs' 77% (the time before her first stretch and after her last isn't drawn), 645 a second against 660
+  with no gaps. An earlier draft of this change had even gaps at the logs' share of the kill (Dusksong 508), dropped
+  to share the tank bench's model.
 - `Fight.Duration` is the kill for every role. The raid role has no tanks on the boss, so no gaps.
 
 **2. One healer in a mixed team at the logs' healer count.** The tank role had one healer alone and the raid role two
@@ -594,17 +595,18 @@ and Holy priest presets):
 
 | | Gharalis | Kathris | Anara | Dusksong | Logs |
 |---|---|---|---|---|---|
-| Tank deaths a fight, paladin / priest | 0.23 / 0.55 | 0.02 / 0.09 | 0.20 / 0.27 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
+| Tank deaths a fight, paladin / priest | 0.07 / 0.23 | 0.01 / 0.04 | 0.10 / 0.11 | 0 / 0 | 0.5, 0.25, 0, 0 a kill; 0.18 pooled |
 | Other deaths a fight (raid role), paladin / priest | 0 / 0 | 0.04 / 0.02 | 0.28 / 0.24 | 0.03 / 0.03 | 1.5, 2.0, 4.67, 6.67 |
 
-The tank side lands about the logs' tank deaths pooled over the bosses (the bench's mean over the four, 0.11 and 0.23,
-against 0.18), with the bosses in a different order (Anara's tanks die on the bench, the logs' didn't in 6 kills).
-**The raid side doesn't**: the bench's non-tanks die 5 to 200 times less often than the logs' at the logs' damage,
-so its carries are well over 1 (the damage has to rise by half or more before the team loses as many as the logs'
-raids). Those deaths are mostly ones a healer can't prevent: unhealable damage the raid side leaves out (Dusksong's
-Ruination, 11 of its 40 deaths), standing in fire, one-shots on a player out of position, deaths in the last seconds
-of a kill. The raid line is then the logs' deaths, not the healers' failures. The ranking (a ratio to the median) and
-the paired errors don't depend on it, but "1.00 is the logs' deaths" doesn't hold for the raid role. Open decision 4.
+**Neither side reproduces the logs' deaths at x1.** The tank side comes closest: the bench's tanks die 0.04 and 0.09
+times a fight over the four bosses, against the logs' pooled 0.18, so tank carries run 0.93 to 1.21 on the swap
+bosses and 1.76 to 1.84 on Dusksong (her tanks didn't die in the logs). The raid side is far off: the bench's
+non-tanks die 5 to 200 times less often than the logs' at the logs' damage, so its carries run 1.50 to 1.91 (the
+damage has to rise by half or more before the team loses as many as the logs' raids). Those deaths are mostly ones a
+healer can't prevent: unhealable damage the raid side leaves out (Dusksong's Ruination, 11 of its 40 deaths),
+standing in fire, one-shots on a player out of position, deaths in the last seconds of a kill. The line is then the
+logs' deaths, not the healers' failures. The ranking (a ratio to the median) and the paired errors don't depend on
+it, but "1.00 is the logs' deaths" holds for neither role. Open decision 4.
 
 **11. A carry the search never bracketed is flagged.** healscore's carry search now returns the bracket and whether it
 hit an end (`healscore.Carry`: Saturated, the carry is at least its top scale; Floored, at most its bottom one; the
@@ -614,22 +616,20 @@ bench_races.py's lattice walk had the same flaw (at j = -60 it stepped on to -61
 line, and the crossing extrapolated past them): it stays in [-60, 60] (scales 0.17 to 5.9), flags a capped boss
 (`capped` in the race rows) and clamps every crossing to the lattice.
 
-**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101, before the
-carry search's new bracket (it moves the carries by under the bisection's tolerance). Normalized mean (± its error),
-plain mean carry, worst boss by the normalized carry:
+**The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101.
+Normalized mean (± its error), plain mean carry, worst boss by the normalized carry:
 
 | Tank healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
-| Restoration druid | 1.105 ± 0.007 | 1.262 | Dusksong 1.000 |
-| Holy paladin | 1.054 ± 0.006 | 1.202 | Dusksong 0.938 |
-| Restoration shaman | 0.998 ± 0.007 | 1.169 | Kathris 0.993 |
-| Discipline priest | 0.996 ± 0.007 | 1.169 | Gharalis 0.991 |
-| Holy priest | 0.995 ± 0.005 | 1.167 | Gharalis 0.984 |
+| Restoration druid | 1.057 ± 0.008 | 1.316 | Kathris 1.004 |
+| Holy paladin | 1.033 ± 0.007 | 1.282 | Dusksong 0.960 |
+| Holy priest | 1.005 ± 0.008 | 1.265 | Gharalis 1.000 |
+| Discipline priest | 0.993 ± 0.010 | 1.250 | Gharalis 0.984 |
+| Restoration shaman | 0.985 ± 0.009 | 1.243 | Kathris 0.969 |
 
-Per boss: Gharalis 0.80 to 1.04 (druid, paladin, then the other three together), Kathris 1.06 to 1.12, Dusksong 1.79 to
-1.92 (her tanks didn't die in the logs; the pooled line is easy there), Anara 0.90 to 0.98. The druid is ahead of the
-paladin by 0.051 (paired error 0.005); the shaman and both priests are about even (gaps of 0.000 to 0.002, paired
-errors 0.006 to 0.007).
+Per boss: Gharalis 0.93 to 1.12 (the druid and the paladin 1.12, the rest 0.93 to 0.95), Kathris 1.16 to 1.21,
+Dusksong 1.76 to 1.84, Anara 1.04 to 1.10. The druid leads the paladin by 0.024 (paired error 0.005); the Discipline
+priest is about even with the Holy priest (0.012, paired 0.006) and with the shaman (0.008, paired 0.008).
 
 | Raid healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
@@ -639,7 +639,7 @@ errors 0.006 to 0.007).
 | Restoration druid | 0.995 ± 0.005 | 1.646 | Dusksong 0.983 |
 
 The raid healers are within 2% of each other: the shaman ahead of the paladin by 0.007 (paired error 0.002), the
-priest and the druid about even (0.002, 0.003). Raid carries run 1.50 to 1.91 (10 above). No carry was capped.
+priest and the druid about even (0.002, 0.003). No carry was capped.
 
 ## Raid damage from the logs (2026-11-02)
 
@@ -953,9 +953,10 @@ chooses how many healers.
    stand-ins' order (Holy priest, shaman, paladin, druid); and whether the race rows rank by the normalized mean too
    (they show the plain mean carry).
 4. **The raid line against the logs' deaths** (2026-12-14, The score, 10): at x1 the bench's non-tanks die 5 to 200
-   times less often than the logs', whose raid deaths are mostly ones healing can't prevent, so raid carries run
-   1.5 to 1.9. Keep the logs' deaths as the line (the ranking doesn't move), lower it to the deaths a healer could
-   have prevented (which the logs don't tell apart), or calibrate the line to the bench's own deaths at x1 for a
-   middle team (1.00 would be "as good as the middle preset", the normalized mean's meaning already).
-5. **The tank role's melee gaps** (2026-12-14, The score, 1): even gaps at the logs' count and share, or the logs'
-   gap lengths drawn at random (Gharalis's one long gap).
+   times less often than the logs', whose raid deaths are mostly ones healing can't prevent, so raid carries run 1.5
+   to 1.9 (the tank side's 0.04 to 0.09 tank deaths a fight at x1 are under the pooled 0.18 too). Keep the logs'
+   deaths as the line (the ranking doesn't move), lower it to the deaths a healer could have prevented (which the logs
+   don't tell apart), or calibrate the line to the bench's own deaths at x1 for a middle team (1.00 would be "as good
+   as the middle preset", the normalized mean's meaning already).
+5. **Dusksong's tank side** (2026-12-14, The score, 1): the shared stretch model lands it over about 95% of her kill
+   against the logs' 77% (240 of 310 s), since it draws no time before her first stretch or after her last.
