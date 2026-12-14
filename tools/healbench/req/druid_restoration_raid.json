@@ -219,13 +219,13 @@
                         },
                         "rhs": {
                           "const": {
-                            "val": "0.6"
+                            "val": "0.95"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Regrowth at whoever is under 60%: the fast heal."
+                  "notes": "Regrowth at whoever is under 95%: the fast heal (retuned on the Hyjal bosses, 2026-12-14: 60% before)."
                 },
                 {
                   "action": {

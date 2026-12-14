@@ -142,7 +142,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -152,7 +152,7 @@
                               "spellId": 25314
                             },
                             "targetUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         }
@@ -168,7 +168,7 @@
                         "spellId": 10901
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -193,7 +193,7 @@
                               "lhs": {
                                 "healthMissing": {
                                   "sourceUnit": {
-                                    "type": "Tank"
+                                    "type": "MostHurt"
                                   }
                                 }
                               },
@@ -203,7 +203,7 @@
                                     "spellId": 25314
                                   },
                                   "targetUnit": {
-                                    "type": "Tank"
+                                    "type": "MostHurt"
                                   }
                                 }
                               }
@@ -213,7 +213,7 @@
                       }
                     }
                   },
-                  "notes": "Power Word: Shield on the tank whenever Weakened Soul is off it (Renewed Hope cuts it short); under 70% mana only once what is missing covers 100% of a Greater Heal 5."
+                  "notes": "Power Word: Shield on the most hurt of my assignment (either tank as they trade the boss) whenever Weakened Soul is off it (Renewed Hope cuts it short); under 70% mana only once what is missing covers 100% of a Greater Heal 5."
                 },
                 {
                   "action": {
@@ -222,7 +222,7 @@
                         "spellId": 1316995
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -231,7 +231,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -241,7 +241,7 @@
                               "spellId": 1316995
                             },
                             "targetUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         }
@@ -284,7 +284,7 @@
                         "spellId": 10917
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -320,7 +320,7 @@
                               "lhs": {
                                 "healthMissing": {
                                   "sourceUnit": {
-                                    "type": "Tank"
+                                    "type": "MostHurt"
                                   }
                                 }
                               },
@@ -333,7 +333,7 @@
                                         "spellId": 10917
                                       },
                                       "targetUnit": {
-                                        "type": "Tank"
+                                        "type": "MostHurt"
                                       }
                                     }
                                   },
@@ -365,7 +365,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -378,7 +378,7 @@
                                   "spellId": 25314
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -401,7 +401,7 @@
                         "spellId": 25314
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -410,7 +410,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -423,7 +423,7 @@
                                   "spellId": 25314
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -437,7 +437,7 @@
                       }
                     }
                   },
-                  "notes": "Greater Heal 5, 4, 2 at the tank: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
+                  "notes": "Greater Heal 5, 4, 2 at the most hurt of my assignment: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
                 },
                 {
                   "action": {
@@ -446,7 +446,7 @@
                         "spellId": 10965
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -455,7 +455,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -468,7 +468,7 @@
                                   "spellId": 10965
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -490,7 +490,7 @@
                         "spellId": 10963
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -499,7 +499,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -512,7 +512,7 @@
                                   "spellId": 10963
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -534,7 +534,7 @@
                         "spellId": 10917
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -543,7 +543,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -556,7 +556,7 @@
                                   "spellId": 10917
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -570,7 +570,7 @@
                       }
                     }
                   },
-                  "notes": "Flash Heal 7 at the tank: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
+                  "notes": "Flash Heal 7 at the most hurt of my assignment: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
                 }
               ]
             },

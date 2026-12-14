@@ -108,13 +108,13 @@
             },
             "rhs": {
               "const": {
-                "val": "0.35"
+                "val": "0.438"
               }
             }
           }
         }
       },
-      "notes": "Holy Shock at whoever is under 35% health: an instant heal."
+      "notes": "Holy Shock at whoever is under 44% health: an instant heal."
     },
     {
       "action": {
@@ -138,13 +138,13 @@
             },
             "rhs": {
               "const": {
-                "val": "0.35"
+                "val": "0.438"
               }
             }
           }
         }
       },
-      "notes": "Flash of Light at whoever is under 35% health: the fast heal."
+      "notes": "Flash of Light at whoever is under 44% health: the fast heal."
     },
     {
       "action": {

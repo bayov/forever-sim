@@ -177,7 +177,7 @@
                         "spellId": 10917
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -213,7 +213,7 @@
                               "lhs": {
                                 "healthMissing": {
                                   "sourceUnit": {
-                                    "type": "Tank"
+                                    "type": "MostHurt"
                                   }
                                 }
                               },
@@ -226,7 +226,7 @@
                                         "spellId": 10917
                                       },
                                       "targetUnit": {
-                                        "type": "Tank"
+                                        "type": "MostHurt"
                                       }
                                     }
                                   },
@@ -252,7 +252,7 @@
                         "spellId": 9474
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -288,7 +288,7 @@
                               "lhs": {
                                 "healthMissing": {
                                   "sourceUnit": {
-                                    "type": "Tank"
+                                    "type": "MostHurt"
                                   }
                                 }
                               },
@@ -301,7 +301,7 @@
                                         "spellId": 9474
                                       },
                                       "targetUnit": {
-                                        "type": "Tank"
+                                        "type": "MostHurt"
                                       }
                                     }
                                   },
@@ -332,7 +332,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -345,7 +345,7 @@
                                   "spellId": 25314
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -368,7 +368,7 @@
                         "spellId": 25314
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -377,7 +377,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -390,7 +390,7 @@
                                   "spellId": 25314
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -404,7 +404,7 @@
                       }
                     }
                   },
-                  "notes": "Greater Heal 5, 4, 2 at the tank: each rank, biggest first, once what is missing covers 80% of its Expected Healing."
+                  "notes": "Greater Heal 5, 4, 2 at the most hurt of my assignment (either tank as they trade the boss): each rank, biggest first, once what is missing covers 80% of its Expected Healing."
                 },
                 {
                   "action": {
@@ -413,7 +413,7 @@
                         "spellId": 10965
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -422,7 +422,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -435,7 +435,7 @@
                                   "spellId": 10965
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -457,7 +457,7 @@
                         "spellId": 10963
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -466,7 +466,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -479,7 +479,7 @@
                                   "spellId": 10963
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -501,7 +501,7 @@
                         "spellId": 10917
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -510,7 +510,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -523,7 +523,7 @@
                                   "spellId": 10917
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
@@ -537,7 +537,7 @@
                       }
                     }
                   },
-                  "notes": "Flash Heal 7, 4 at the tank: each rank, biggest first, once what is missing covers 80% of its Expected Healing."
+                  "notes": "Flash Heal 7, 4 at the most hurt of my assignment: each rank, biggest first, once what is missing covers 80% of its Expected Healing."
                 },
                 {
                   "action": {
@@ -546,7 +546,7 @@
                         "spellId": 9474
                       },
                       "target": {
-                        "type": "Tank"
+                        "type": "MostHurt"
                       }
                     },
                     "condition": {
@@ -555,7 +555,7 @@
                         "lhs": {
                           "healthMissing": {
                             "sourceUnit": {
-                              "type": "Tank"
+                              "type": "MostHurt"
                             }
                           }
                         },
@@ -568,7 +568,7 @@
                                   "spellId": 9474
                                 },
                                 "targetUnit": {
-                                  "type": "Tank"
+                                  "type": "MostHurt"
                                 }
                               }
                             },
