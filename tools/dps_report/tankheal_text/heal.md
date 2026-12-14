@@ -151,8 +151,8 @@ team of five, a Restoration Druid, all in the healers' group so the shaman's Man
   kill). The line is a number of tank deaths a fight.
 - **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
   length of a real kill. The line is a number of deaths a fight of everyone but the tanks. The sim leaves out damage
-  no healer could have saved (fire, one-shots, damage nobody can heal), so raid healers' scores run well over 1.00:
-  the score leads with each healer over the middle one, and the damage carried is there for reference.
+  no healer could have saved (fire, one-shots, damage nobody can heal). The score leads with each healer over the
+  middle one, and the damage carried is there for reference.
 
 ## The bosses
 Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
@@ -181,12 +181,13 @@ the plain ones.
 On each boss, the score is the biggest multiple of the damage real raids took there at which the team loses no more
 players a fight than the line:
 
-- **Tank healer**: the tanks' deaths a fight, against 0.18.
-- **Raid healer**: the deaths of everyone but the tanks a fight, against 3.36.
+- **Tank healer**: the tanks' deaths a fight, against 0.05 (a tank death in about one fight in 20).
+- **Raid healer**: the deaths of everyone but the tanks a fight, against 0.5 (one death every other fight).
 
-The lines are the same on every boss and set for how well they rank healers. For now they are what real raids lost
-over the four bosses (4 tank deaths and 74 others in 22 kills, not counting deaths to damage no healer can survive),
-but they don't stand for an acceptable number of deaths.
+The lines are the same on every boss and set for how well they rank healers: low enough that the deaths come from
+healing running short rather than from hits no healer could have stopped, and high enough that the ranking holds
+from one set of fights to the next. They don't stand for an acceptable number of deaths. Real raids lost more (4 tank
+deaths and 74 others in 22 kills over the four bosses), mostly to damage no healer can stop.
 
 The average over the four bosses puts each boss's score over the middle healer's score there first, so a boss where
 every healer scores high doesn't count for more than the others; the Ranking lists each healer's worst boss next to

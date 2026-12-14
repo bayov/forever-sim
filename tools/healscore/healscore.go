@@ -57,17 +57,20 @@ const (
 	OtherLine = 0.05
 )
 
-// The pass lines under LineDeaths (the user's ruling, 2026-12-14): the deaths a fight a failure of 1
-// stands for, a fixed level per role chosen for its power to rank healers. They make no claim about
-// acceptable deaths: real raids' deaths are "not something we want to treat as ok; as time goes on we
-// want to reach 0 deaths". The damage at x1 stays the logs'. Until the line audit sets the levels they
-// hold the logs' pooled deaths a kill (PooledTankDeaths, PooledOtherDeaths: 4 and 74 in 22 kills), kept
-// only as a reference.
+// The pass lines under LineDeaths (the user's ruling, 2026-12-14): the expected deaths a fight a
+// failure of 1 stands for, a fixed level per role chosen for its power to rank healers. They make no
+// claim about acceptable deaths: real raids' deaths are "not something we want to treat as ok; as time
+// goes on we want to reach 0 deaths". The damage at x1 stays the logs'. The levels come from a sweep of
+// the line (seeds 101 and 202, 800 fights; docs/healing_sim.md, The design audit, 1): the lowest whose
+// ranking holds between seeds and whose death floor (deaths no healing stops) stays mostly under the
+// team's own deaths, so the score measures healing and not unhealable bursts. The logs' pooled deaths a
+// kill (PooledTankDeaths 0.182, PooledOtherDeaths 3.364) and LineFights are kept only as references.
 const (
-	// TankLineDeaths is the tanks' deaths a fight in the tank role.
-	TankLineDeaths = 4.0 / 22
-	// RaidLineDeaths is the others' deaths a fight in the raid role, for a raid of the logs' size.
-	RaidLineDeaths = 74.0 / 22
+	// TankLineDeaths is the tanks' expected deaths a fight in the tank role.
+	TankLineDeaths = 0.05
+	// RaidLineDeaths is the others' expected deaths a fight in the raid role, for a raid of the logs'
+	// size.
+	RaidLineDeaths = 0.5
 )
 
 // The raid around the healer, healbench's -tank and -filler defaults.
