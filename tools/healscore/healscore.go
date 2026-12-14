@@ -112,7 +112,7 @@ type Options struct {
 	Scale    float64
 	// Healers is the team's healers, the preset among them; 0 for the logs' count for the role.
 	Healers int
-	// Fillers is the fillers; -1 for the raid's non-tanks less the healers.
+	// Fillers is the fillers; -1 for the default (Bench.Fillers).
 	Fillers    int
 	Iterations int
 	Duration   float64
@@ -497,10 +497,16 @@ func (b *Bench) NonTanks() int {
 	return DefaultNonTanks
 }
 
-// Fillers is the fillers: Options.Fillers, else the non-tanks less the healers.
+// Fillers is the fillers: Options.Fillers, else none in the tank role and the non-tanks less the
+// healers otherwise. In the tank role nothing hits a filler, and an idle filler gives the healers no
+// buff, so the raid's 13 cost half the bench's time for nothing (the A/B of 2026-12-14: every preset's
+// carry within 0.7 of an error; docs/healing_sim.md, A cheaper bench).
 func (b *Bench) Fillers() int {
 	if b.O.Fillers >= 0 {
 		return b.O.Fillers
+	}
+	if b.O.Role == "tank" {
+		return 0
 	}
 	return max(b.NonTanks()-b.Healers(), 0)
 }

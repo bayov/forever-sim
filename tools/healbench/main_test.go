@@ -183,7 +183,7 @@ func TestMixedTeam(t *testing.T) {
 		want := struct {
 			tanks, healers, fillers int
 			line                    float64
-		}{2, logs.TankHealers, logs.RaidSize - logs.Tanks - logs.TankHealers, 0}
+		}{2, logs.TankHealers, 0, 0} // no fillers in the tank role
 		if c.role == "tank" {
 			want.line = healscore.TankLineDeaths
 		} else {
@@ -276,7 +276,8 @@ func TestSeedsDisjoint(t *testing.T) {
 }
 
 // TestSafeStart: the safe carry's search starts between the highest scale with deaths in under 2% of
-// fights and the next one simmed, and past the ends the sims reached when none or all of them do.
+// fights and the next one simmed, and extrapolated past the ends the sims reached when none or all
+// of them do.
 func TestSafeStart(t *testing.T) {
 	died := func(n int) healscore.Result {
 		r := healscore.Result{Died: make([]float64, 100)}

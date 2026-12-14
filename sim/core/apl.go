@@ -283,6 +283,15 @@ func (apl *APLRotation) DoNextAction(sim *Simulation) {
 		return
 	}
 
+	// In a healing fight an empty rotation (the healing bench's idle fillers) has nothing to look for,
+	// so it doesn't wake up every 50 ms to find that out: the raid role's 13 idle fillers' wake-ups
+	// were a third of its time (docs/healing_sim.md, A cheaper bench). Only there: elsewhere an empty
+	// rotation's wake-ups drive what tests check (a swing's extra attacks, a cast's mana), and the
+	// leveling session and the replay hear about every idle check.
+	if len(apl.priorityList) == 0 && sim.Encounter.TrackHealth && sim.Encounter.leveling == nil && sim.Encounter.replay == nil {
+		return
+	}
+
 	if apl.inLoop {
 		return
 	}

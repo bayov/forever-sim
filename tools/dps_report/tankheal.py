@@ -117,6 +117,10 @@ SURVIVE_TAIL = 0.2  # the share of a preset's fights whose least healing the mai
 DEATH_SLOPE = (0.025, 0.10)  # the death shares either side of the 5% line the elasticity is read between (death_elasticity)
 # The healer bench runs each boss on its own iterations too (healscore.Fight.SeedOffset, by the same tankscore.BossSlot),
 # so heal_agg adds the bosses' errors as independent (docs/healing_sim.md, The design audit).
+# Where healbench's warm carry search starts (-carry-cache): the carries the last runs found, by role, line, team, fights,
+# boss and preset. Only a start: a stale or missing one costs sims, and the search ends on the same lattice bracket from
+# any start unless the deaths cross the line more than once.
+HEAL_CARRY_CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'forever-sim', 'healbench_carries.json')
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
 WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
@@ -382,7 +386,7 @@ def run(modes, races=True, resume=False, only=None, part=None):
             for g, st in groups.items():
                 files = [req_path(mode, s) for s in st]
                 name = boss if mode == 'tank' else f'{g}_{boss}'
-                args = enc if mode == 'tank' else ['-carry', '-role', g] + enc
+                args = enc if mode == 'tank' else ['-carry', '-role', g, '-carry-cache', HEAL_CARRY_CACHE] + enc
                 if name not in secs and name + '.txt' not in carried:
                     vec = os.path.join(out, '.' + name + '.vectors.jsonl')  # a dot file: neither packed nor carried
                     if mode == 'tank':
@@ -689,7 +693,7 @@ def probe_one(mode, stem, work):
     from probe_cli import digest
     for boss, name in zip(BOSSES, boss_files(mode, stem)):
         args = ['-encounter', f'tools/encounters/{boss}.json', '-iters', os.environ['TANKHEAL_PROBE_ITERS']]
-        bench(mode, args if mode == 'tank' else ['-carry', '-role', heal_role(stem)] + args, [req_path(mode, stem)], os.path.join(work, name + '.txt'))
+        bench(mode, args if mode == 'tank' else ['-carry', '-role', heal_role(stem), '-carry-cache', HEAL_CARRY_CACHE] + args, [req_path(mode, stem)], os.path.join(work, name + '.txt'))
     race_sims(mode, [stem], work)
     texts = {n: open(os.path.join(work, n)).read() for n in os.listdir(work) if n.endswith('.txt')}
     rows = main_rows(texts, mode, stem)

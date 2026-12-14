@@ -889,6 +889,62 @@ third to second, about even with the druid (0.003, 0.005), and the shaman and th
 most (item 1). The tank side's error at 400 fights is about 2.5 times the raid side's; the report's 1,000 fights
 bring it to about 0.005 to 0.007.
 
+## A cheaper bench (2026-12-14)
+
+The user asked for a cheaper healer bench, each change A/B'd against the bench of the day: every preset in its role,
+the 4 bosses, 400 fights, seed 101, at the fixed lines. A change passes when every preset's carry and normalized carry
+stay within about 2 errors and the ranking moves only within pairs that are about even. Time is CPU seconds (user +
+sys) for the whole role, so other sessions' load on the machine counts less; the base, the bisection with the safe
+carry, took 1,831 s for the tank role and 1,485 s for the raid role.
+
+**A profile first** (`healbench -cpuprofile`, one boss a role): about 60% of the time is the rotations' checks
+(`APLRotation.DoNextAction`). A player with nothing to do looks again every 50 ms, and the raid's 13 idle fillers and
+the stand-ins do that for the whole kill. In the raid role, finding the most hurt target (`pickHealTarget`,
+`seenMissingWith`) is another 30%.
+
+| Change | Tank role | Raid role | Largest change (errors) | Ranking | Shipped |
+|---|---|---|---|---|---|
+| Lattice search, cold (no start) | 1.76x | 2.07x | 1.7 | within even pairs | yes, the default |
+| Lattice search, warm (last run's carries) | 2.31x | 2.57x | 1.7 | within even pairs | yes, the report's runs |
+| No fillers in the tank role | 2.02x | - | 0.7 | within even pairs | yes |
+| Idle fillers don't wake up | 1.20x to 1.50x (with fillers) | 1.47x to 1.50x | 0 (the same carries) | the same | yes |
+| The safe carry's start from the carry's sims, the row's sim reused | 1.31x (Kathris) | 1.62x (Kathris; 16 to 12 sims a preset) | 0 (the same values) | the same | yes |
+| Stand-ins on trimmed rotations | 1.31x | 1.18x | 3.7 | moves | no |
+| **All shipped, cold** | **4.83x** | **3.50x** | 1.5 | within even pairs | |
+| **All shipped, warm** | **7.48x** | **4.92x** | 1.5 | within even pairs | |
+
+- **The lattice search** (`healbench -search lattice`, now the default; `-search bisect` keeps the old one). It sims
+  only the scales 1.1^j, walking from a start to the two that bracket the line, and reads the carry between them on a
+  power law (`healscore.LatticeSearch`, `InterpolateLog`). The bracket is 10% wide, the same span the secant had, so
+  its two sims give the slope, the error and the scares at the carry with no sim at the carry. The start is the carry
+  a run before found for the same preset, boss and bench (`-carry-cache`; tankheal.py keeps it in
+  `~/.cache/forever-sim/healbench_carries.json`), else a coarse search on a quarter of the fights. A good start costs
+  two sims a preset, against the bisection's ten. The carries come out about 0.3% higher (the power law reads the
+  curve better than a straight line over the bisection's last 3%), every preset alike, so the normalized carry
+  doesn't move.
+- **No fillers in the tank role** (`healscore.Bench.Fillers`). What they did: nothing hits them in the tank role, an
+  idle mage casts nothing and gives the healers no buff (Arcane Intellect is among every team's buffs), and Prayer of
+  Mending only jumps to the hurt. They were kept for its jumps (2026-11-04), which never reach an unhurt filler.
+  `-fillers` puts them back.
+- **Idle fillers don't wake up** (core's `APLRotation.DoNextAction`): in a healing fight (`TrackHealth`) an empty
+  rotation no longer looks for something to do every 50 ms. Carries, deaths and errors are the same; mana left moves
+  by a point or two (when the healers' mana is settled). Only in healing fights: elsewhere the empty rotations of tests
+  drive what they check (a swing's extra attacks, a cast's mana), and the leveling session and the replay hear every
+  idle check.
+- **The safe carry's start**: when no carry sim was under 2% of fights with a death, its search started a third below
+  the lowest scale and walked up 10% at a time (4 sims); it now starts where the power law through the two lowest
+  sims puts it, and reuses any sim on the lattice. The table's row at x1 is reused by the carry search too.
+- **Rejected: stand-ins on trimmed rotations** (the middle ground before a virtual healer: the stand-ins' rotations cut
+  to their main heals). It saved 18 to 31%, but the carries fell 0.03 to 0.05 in the tank role (up to 3.7 errors)
+  and the raid Holy priest lost 1.5 errors against the others: the stand-ins heal differently, so the presets' work
+  around them changes. **Not built: virtual stand-ins.** A stand-in that heals from a fitted profile (throughput over
+  time, mana, Mana Tide, heals in flight, reaction, most-hurt targeting, their buffs) would have to match the real
+  presets better than the trimmed rotations did, which already move the ranking; the real presets stay. What's left
+  of their cost is the rotations' checks; letting a healer sleep until someone is hurt is an engine change for
+  another day.
+- **Fewer fights early**: the cold lattice's coarse search on a quarter of the fights gives the start; the carry and
+  its error come from the full fights at the bracket, so nothing is lost.
+
 ## Raid damage from the logs (2026-11-02)
 
 The seven Classic boss files (`tools/encounters/classic` since 2026-12-13, shared with the tank sim) have their

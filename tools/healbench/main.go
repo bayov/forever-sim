@@ -29,13 +29,18 @@
 // any).
 //
 // With -carry the bench finds the damage carried: the scale of all the damage at which the failure
-// reaches 1, by bisection on paired seeds and interpolation between the two closest scales, and its
-// standard error from the fights at the carry (healscore.Influence) at the slope of a secant 5%
-// either side of it (healscore.SecantAround), whose elasticity is the Slope column: d ln(deaths) /
-// d ln(scale) at the carry. Scares at carry is the scares a fight there, a diagnostic. Below the table it prints the
-// paired error of each two healers' carry gap: every healer fights the same fights (-labeled). It
-// reports the death floor next to the carry: the deaths at that scale when every player is topped
-// off every 1.5 s or so, which no healer can stop (a one-shot, a burst between two heals).
+// reaches 1, on the same fights at every scale. The search (-search lattice, the default) walks the
+// scales 1.1^j from a start (-carry-cache's carry a run before found, else a coarse search on a
+// quarter of the fights) to the two that bracket the line, and reads the carry between them on a
+// power law; -search bisect doubles from 1, bisects 5 times and reads it linearly, with a secant 5%
+// either side (healscore.SecantAround) and a sim at the carry. Either way the carry's standard error
+// is from each fight's failure at the carry (healscore.Influence) at the slope across a 10% span, whose
+// elasticity is the Slope column: d ln(deaths) / d ln(scale) at the carry. Scares at carry is the
+// scares a fight there, a diagnostic, and Safe carry (-safe) the damage at which 2% of fights have a
+// death, shown, not scored. Below the table it prints the paired error of each two healers' carry gap:
+// every healer fights the same fights (-labeled). It reports the death floor next to the carry: the
+// deaths at that scale when every player is topped off every 1.5 s or so, which no healer can stop (a
+// one-shot, a burst between two heals).
 package main
 
 import (
@@ -64,7 +69,7 @@ func main() {
 	roleName := flag.String("role", "both", "tank, raid or both")
 	scale := flag.Float64("scale", 1, "scales all of the damage, the boss's melee too")
 	healers := flag.Int("healers", 0, "the team's healers, the healer scored among them (default the logs' healers for the role: healing.healers for tank, raidHealing.healers otherwise)")
-	fillers := flag.Int("fillers", -1, "copies of the filler (default the logs' raid less its tanks and the healers)")
+	fillers := flag.Int("fillers", -1, "copies of the filler (default none in the tank role, else the logs' raid less its tanks and the healers)")
 	standIns := flag.String("standins", "", "the stand-in healers' requests, comma separated, in the order a team takes them (default healscore.DefaultStandIns for the role)")
 	copies := flag.Bool("copies", false, "fill the team with copies of the healer in place of the stand-ins")
 	line := flag.String("line", healscore.LineDeaths, "deaths: deaths a fight against the role's fixed line (healscore.TankLineDeaths, RaidLineDeaths); fights: the old 2% / 5% of fights with a death")
@@ -82,7 +87,7 @@ func main() {
 	vectors := flag.String("vectors", "", "append each healer's per-fight values at each of -scales to this file, one JSON line a scale: the failure (the role's deaths over the line), the deaths (1 a tank, 2 another, 3 both), HPS, useful HPS and mana left")
 	cpuProfile := flag.String("cpuprofile", "", "write a CPU profile of the run to this file")
 	safeCarry := flag.Bool("safe", true, "with -carry, the safe carry too: the damage at which 2% of fights have a death in the role (healscore.SafeShare), a lattice search from the carry's sims; shown, not scored")
-	search := flag.String("search", "bisect", "the carry's search: bisect (from 1, doubling then 5 bisections, a secant 5% either side, a sim at the carry) or lattice (warm: from -carry-cache's carry, else a coarse search on a quarter of the fights, then scales 1.1^j to a 10% bracket)")
+	search := flag.String("search", "lattice", "the carry's search: bisect (from 1, doubling then 5 bisections, a secant 5% either side, a sim at the carry) or lattice (warm: from -carry-cache's carry, else a coarse search on a quarter of the fights, then scales 1.1^j to a 10% bracket)")
 	cachePath := flag.String("carry-cache", "", "with -search lattice: a JSON file of the carries found before, read to start from and written back")
 	flag.Parse()
 	if *cpuProfile != "" {
@@ -95,19 +100,9 @@ func main() {
 		}
 		defer pprof.StopCPUProfile()
 	}
-	cache := map[string]float64{}
+	cache, found := readCache(*cachePath), map[string]float64{}
 	if *cachePath != "" {
-		if data, err := os.ReadFile(*cachePath); err == nil {
-			if err := json.Unmarshal(data, &cache); err != nil {
-				fail(fmt.Errorf("-carry-cache %s: %w", *cachePath, err))
-			}
-		}
-		defer func() {
-			data, _ := json.MarshalIndent(cache, "", "  ")
-			if err := os.WriteFile(*cachePath, append(data, '\n'), 0o644); err != nil {
-				fail(err)
-			}
-		}()
+		defer writeCache(*cachePath, found)
 	}
 	sim.RegisterAll()
 
@@ -202,10 +197,10 @@ func main() {
 		if *carry {
 			var cr carryRun
 			if *search == "lattice" {
-				cr = latticeCarry(b, cache[cacheKey(o, *encounterPath, path)])
-				cache[cacheKey(o, *encounterPath, path)] = cr.c.K
+				cr = latticeCarry(b, cache[cacheKey(o, *encounterPath, path)], map[float64]healscore.Result{o.Scale: r})
+				found[cacheKey(o, *encounterPath, path)] = cr.c.K
 			} else {
-				cr = bisectCarry(b)
+				cr = bisectCarry(b, map[float64]healscore.Result{o.Scale: r})
 			}
 			c := cr.c
 			// A carry the search never bracketed is only a bound: said on stderr, flagged in the table.
@@ -366,12 +361,15 @@ func roleScares(role string, r healscore.Result) float64 {
 
 // bisectCarry is the search from 1 (healscore.CarrySearch), its slope from a secant 5% either side of
 // the carry on the same fights (the search's last bracket is too narrow to read it from), and a sim at
-// the carry for the fights' failures and scares.
-func bisectCarry(b *healscore.Bench) carryRun {
-	results := map[float64]healscore.Result{}
+// the carry for the fights' failures and scares. results holds sims already run (the table's row at
+// -scale), which the search reuses.
+func bisectCarry(b *healscore.Bench, results map[float64]healscore.Result) carryRun {
 	fail1 := func(k float64) (float64, error) {
-		r := run(b, k, false)
-		results[k] = r
+		r, ok := results[k]
+		if !ok {
+			r = run(b, k, false)
+			results[k] = r
+		}
 		return b.Failure(r), nil
 	}
 	c, err := healscore.CarrySearch(fail1)
@@ -399,8 +397,8 @@ func bisectCarry(b *healscore.Bench) carryRun {
 // for this preset, boss and bench (-carry-cache); without one, from a coarse search on a quarter of
 // the fights (a prefix of them: labeled streams). The bracket it ends on is 10% wide, so its two sims
 // are the secant: the slope, the elasticity, and each fight's failure and the scares at the carry
-// are read between them, with no sim at the carry.
-func latticeCarry(b *healscore.Bench, k0 float64) carryRun {
+// are read between them, with no sim at the carry. results holds sims already run, which it reuses.
+func latticeCarry(b *healscore.Bench, k0 float64, results map[float64]healscore.Result) carryRun {
 	if !(k0 > 0) {
 		coarse := *b
 		coarse.O.Iterations = max(b.O.Iterations/4, 50)
@@ -410,10 +408,12 @@ func latticeCarry(b *healscore.Bench, k0 float64) carryRun {
 		}
 		k0 = c0.K
 	}
-	results := map[float64]healscore.Result{}
 	c, err := healscore.LatticeSearch(k0, func(k float64) (float64, error) {
-		r := run(b, k, false)
-		results[k] = r
+		r, ok := results[k]
+		if !ok {
+			r = run(b, k, false)
+			results[k] = r
+		}
 		return b.Failure(r), nil
 	})
 	if err != nil {
@@ -456,7 +456,8 @@ func findSafeCarry(b *healscore.Bench, seen map[float64]healscore.Result) (heals
 }
 
 // safeStart is where the safe carry's search starts: between the highest scale simmed with deaths in
-// under SafeShare of the fights and the next one simmed with more, else past the end the sims reached.
+// under SafeShare of the fights and the next one simmed with more, else extrapolated past the end the
+// sims reached on the power law through the two scales nearest it (at most halving or doubling it).
 func safeStart(seen map[float64]healscore.Result) float64 {
 	var scales []float64
 	for k := range seen {
@@ -472,14 +473,64 @@ func safeStart(seen map[float64]healscore.Result) float64 {
 			lo = i
 		}
 	}
+	f := func(i int) float64 { return healscore.SafeFailure(seen[scales[i]]) }
+	extrapolate := func(i, j int, limit float64) float64 {
+		k := scales[i]
+		if fi, fj := f(i), f(j); fi > 0 && fj > 0 && fi != fj {
+			k = scales[i] * math.Pow(scales[j]/scales[i], math.Log(1/fi)/math.Log(fj/fi))
+		}
+		return min(max(k, scales[i]/2), scales[i]*2, max(limit, scales[i]/2))
+	}
 	switch {
+	case lo < 0 && len(scales) > 1:
+		return extrapolate(0, 1, scales[0])
 	case lo < 0:
 		return scales[0] / 1.5
+	case lo == len(scales)-1 && lo > 0:
+		return extrapolate(lo, lo-1, 2*scales[lo])
 	case lo == len(scales)-1:
 		return scales[lo]
 	}
 	hi := scales[lo+1]
 	return healscore.InterpolateLog(scales[lo], hi, healscore.SafeFailure(seen[scales[lo]]), healscore.SafeFailure(seen[hi])).K
+}
+
+// readCache is -carry-cache's carries, none when the file is missing or unreadable (a start is only a
+// guess: the search finds the carry from anywhere).
+func readCache(path string) map[string]float64 {
+	cache := map[string]float64{}
+	if path != "" {
+		if data, err := os.ReadFile(path); err == nil {
+			if err := json.Unmarshal(data, &cache); err != nil {
+				fmt.Fprintf(os.Stderr, "-carry-cache %s: %v; starting cold\n", path, err)
+				cache = map[string]float64{}
+			}
+		}
+	}
+	return cache
+}
+
+// writeCache merges the carries this run found into -carry-cache as it is now (other runs may have
+// written it meanwhile) and replaces it in one rename, so runs at once don't leave it half written.
+func writeCache(path string, found map[string]float64) {
+	if len(found) == 0 {
+		return
+	}
+	cache := readCache(path)
+	for k, v := range found {
+		cache[k] = v
+	}
+	data, _ := json.MarshalIndent(cache, "", "  ")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		fail(err)
+	}
+	tmp := fmt.Sprintf("%s.%d.tmp", path, os.Getpid())
+	if err := os.WriteFile(tmp, append(data, '\n'), 0o644); err != nil {
+		fail(err)
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		fail(err)
+	}
 }
 
 // cacheKey is a carry's key in -carry-cache: the bench (role, line, healers, fillers, iterations),
