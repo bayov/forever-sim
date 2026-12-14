@@ -53,7 +53,11 @@ BOSSES = {
     # Boiling Scream are set by hand (not in 'log'): the bleed starts with each bite, 15 s into the stretch, which the
     # logs' rates alone don't give (gharalis.json abilitiesSource). Rotting Spit's hit and DoT take the logs' rates.
     # 'schools' overrides Warcraft Logs' school of a spell with the client's (both scripts read it).
+    # 'handoff' is the health share under which a stretch's tank hands him over (tankSwaps.handoffBelow) and 'gap90'
+    # the gaps' 90th percentile with those handoffs on, both fit in the tank bench (warrior Balanced, 100 to 150
+    # fights a setting, 2026-12-14): see handoff_text.
     'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True, 'log': [1263733, 1263738],
+                 'handoff': 0.1, 'gap90': 76.0,
                  'schools': {1263733: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
                                        '"inflicts $S1 Nature damage"'),
                              1263738: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
@@ -355,6 +359,18 @@ def fit_gaps(sw):
     return round((lo + hi) / 2, 1)
 
 
+HANDOFF_TEXT = (
+    'handoffBelow is the health share under which the stretch\'s tank hands the boss over at once (the engine\'s '
+    'Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 100 to 150 fights a setting, '
+    '2026-12-14) to the logs\' handoffHealth and stretchSeconds: on Gharalis 0.1, which gives stretches of 4.1, 10.4 '
+    'and 19.2 s, 8.0 a kill, and handoff health of 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3, 23.6 s, 8 a kill, and '
+    '0.24, 0.57, 0.89; the sim\'s tanks run lower, which no threshold moves), with '
+    'the gaps\' 90th percentile raised to 76 s to keep his melee at the logs\' 43% of the kill (handoffs come with no '
+    'gap). A higher threshold ended stretches too early and handed him back and forth. On Kathris and Anara no '
+    'threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill), so they have none; Dusksong\'s tank '
+    'never handed her over.')
+
+
 def swap_stats(sw, min_swings=3):
     """A boss's tank swaps from what wclcli.py tank --swaps mined: each kill's stretches on a tank (3 swings or more:
     a lone swing is a taunt's overlap), the gaps between them (the boss on nobody: casting, moving, an intermission),
@@ -524,6 +540,13 @@ def main():
             }
         else:
             d.pop('reactiveHealing', None)
+        if d.get('tankSwaps'):
+            ts = d['tankSwaps']
+            ts['handoffBelow'] = cfg.get('handoff', 0)
+            if cfg.get('gap90'):
+                ts['gapSeconds'][2] = cfg['gap90']
+                ts['meleeShare'][1] = ts['meleeShare'][0]
+            ts['source'] += ' ' + HANDOFF_TEXT
         if cfg.get('swap'):
             ts = d['tankSwaps']
             target['tankSwapSeconds'] = round(ts['holdSeconds'][1])

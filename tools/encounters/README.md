@@ -56,7 +56,9 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   time between one stretch's end and the next's start (he melees nobody: casting, moving, an intermission), and
   the wait before his first stretch and after his last when over 2 s, with its 90th percentile set so the engine's
   model melees the logs' share of the kill (`gapSecondsLogs` the logs' own percentiles, `meleeShare` the logs' share
-  and the model's, from_logs.py `fit_gaps`);
+  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set with his handoffs on, `gap90`); `handoffBelow`
+  the health share under which a stretch's tank hands him over at once (`Target.tank_swap_handoff_health`, fit in the
+  tank bench, from_logs.py `HANDOFF_TEXT`);
   `meleeSeconds` his stretches' total a kill (Gharalis melees 90 s of a 210 s kill); `mainTankShare` the main tank's
   part of it; `swaps` the changes of tank a kill; `holdSeconds` from a tank taking him to the next tank taking him;
   `retakeHealth` a tank's health (a share of its maximum, before the hit) at the first boss hit of a stretch after

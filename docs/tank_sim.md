@@ -120,8 +120,11 @@ ones. What the files can't express is approximated and said in each file's `note
   ability hits on Gharalis's main tanks) and gave 2.68, which made the sim 8% light on him per tanking second
   (`EDGE_MS`, tools/warcraftlogs).
 - **Shrouding Bolt's stacking damage taken** is a documented multiplier: the bolts land at the logs' tank bolts,
-  about 2.4 times the bolts on the rest of the raid, the stack the real swaps left. A tank holding him alone
-  would take growing bolts; escalation isn't modelled.
+  about 2.4 times the bolts on the rest of the raid, the stack the real swaps left. Each landed bolt raises the next
+  on that tank by 10% (`stackMultiplier`). In a gap a bolt goes to the tank with fewer stacks, ties to the one he
+  last meleed (`inGapsFewestStacks`, 2026-12-14): the logs' gap bolts went to the tank with fewer 90 times and more
+  47, and 56% of the tank bolts to the main tank, which the rule gives 53% of (73% when every gap bolt went to
+  the tank he last meleed, which put 4.8 landed bolts a kill on the main tank against the logs' 3.5).
 - **Anara's two halves** are mixed over the main tank's time on her, each ability at its rate.
 - **Sylvestris Dusksong's own Shoot and Charged Shot** hit whoever holds her, the main tank once the Stormwraith is
   up: 110 of its 624 a second. The miner's boss abilities miss them (she isn't marked a boss), so they are set by
@@ -580,9 +583,10 @@ different things, and the main session ruled each fix:
   fights a boss the Balanced presets die in 34 to 58% of Gharalis's kills (the logs' main tanks: 1 of 6, every
   tank 3 of 12), 2 to 13% of Kathris's (2 of 24, every tank 8 of 48, 7 to Shrouding Bolt past 189 s; the sim's
   deaths too come late, 55% past 189 s), 0 to 1% of Dusksong's and 0.5 to 5.5% of Anara's (0 of 6 each). The logs'
-  counts are small: 3 of 12 has a 95% interval of 5 to 57%. Gharalis's deaths come 10 to 25 s into a stretch, under
-  a bite and its bleed; the logs' raids handed him over when a tank ran low (`handoffHealth` 10th percentile 0.24),
-  where the bench's stretches end at random.
+  counts are small: 3 of 12 has a 95% interval of 5 to 57%. Gharalis's deaths came 10 to 25 s into a stretch, under
+  a bite and its bleed, where the logs' raids handed him over when a tank ran low (`handoffHealth` 10th percentile
+  0.24). With the health handoffs ([Tank swaps](#tank-swaps), same day) the Balanced presets die in 7 to 13.5% of
+  Gharalis's kills and 0.5 to 8% of Kathris's (fewer bolts on the main tank).
 - **Two-tank swaps** ([Tank swaps](#tank-swaps)): `tank_swap_seconds` did nothing in the tank bench (a swap needs
   two tanks, `player_death.go`), so Gharalis was a 25 s health pool test.
 - **The report shows gaps.** The score's zero point is arbitrary (it moves with the DPS slot and the weights), so
@@ -636,6 +640,19 @@ percentiles alone Dusksong's held 97% of her kill (the heal bench's tank role, w
 gaps in the file the old timer turns him every `tankSwapSeconds`. A `share` on a `BossTarget` event is the chance a
 cast lands on the holder (`raidDamageTargets`), melee hits and DoTs included. Dusksong's `addTank` stays out: it
 is what the tank of an add took, not the boss's tank, and the proto has no `who` for it.
+
+**A tank low on health hands him over** (`Target.tank_swap_handoff_health`, the file's `tankSwaps.handoffBelow`,
+2026-12-14): when a hit leaves the stretch's tank under that share of its health and the other tank has more, the
+other taunts him at once for a stretch of its own, no gap between. In a healing fight that is real health. The tank
+bench's health is replayed at other HPS after the fight, so its handoffs read the health the logs' healing keeps
+each tank at (`swapHealth`): the damage the enemies deal it, healed without a break at the encounter's
+`reactiveHealing` rate for its state (else the stand-in's HPS), the copy too. So every replay, healing needed's
+too, sees the handoffs the logs' raids would have made. Fit in the tank bench (warrior Balanced, 100 to 150 fights a
+setting) to the logs' `handoffHealth` and `stretchSeconds`: Gharalis 0.1, with stretches of 4.1, 10.4 and 19.2 s,
+8.0 a kill, and handoff health 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3 and 23.6 s, 8, and 0.24, 0.57 and 0.89);
+his gaps' 90th percentile is 76 s to keep his melee at 43% of the kill. The sim's tanks run lower than the logs'
+whatever the threshold; a higher one ended stretches early and passed him back and forth. On Kathris and Anara no
+threshold moved the fit, so they have none, and Dusksong's tank never handed her over.
 
 The copy has no healer and isn't scored, so it can't die. The scored tank's stand-in healer keeps healing it off
 the boss and in the gaps, as raids keep healing the tank waiting to taunt back. So healing needed and the chance of
