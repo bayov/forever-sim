@@ -624,20 +624,20 @@ line, and the crossing extrapolated past them): it stays in [-60, 60] (scales 0.
 (`capped` in the race rows) and clamps every crossing to the lattice.
 
 **The smoke (2026-12-14)**: the nine presets on the four bosses in their role, 400 fights a sim, seed 101, on master
-583bef87b's encounter files (the fitted gaps and handoffs, Kathris's fewest-stacks bolts), Dusksong's raid line
-without Ruination (4.83) and the re-tuned presets (below). Normalized mean (± its error), plain mean carry, worst
-boss by the normalized carry:
+583bef87b's encounter files (the fitted gaps and handoffs, Kathris's fewest-stacks bolts) and Forever's 2026-12-15
+Priest tuning (8b8cd1d6d), Dusksong's raid line without Ruination (4.83) and the re-tuned presets (below).
+Normalized mean (± its error), plain mean carry, worst boss by the normalized carry:
 
 | Tank healer | Normalized | Carry | Worst boss |
 |---|---|---|---|
-| Discipline priest | 1.027 ± 0.005 | 1.452 | Dusksong 1.003 |
+| Discipline priest | 1.029 ± 0.004 | 1.458 | Kathris 1.016 |
 | Holy priest | 1.014 ± 0.005 | 1.439 | Kathris 0.998 |
 | Restoration druid | 1.008 ± 0.006 | 1.429 | Gharalis 1.000 |
 | Restoration shaman | 0.989 ± 0.007 | 1.403 | Gharalis 0.979 |
 | Holy paladin | 0.980 ± 0.005 | 1.382 | Dusksong 0.940 |
 
 Per boss: Gharalis 1.22 to 1.30, Kathris 1.14 to 1.18, Dusksong 1.80 to 1.95, Anara 1.33 to 1.41. Discipline leads
-Holy by 0.013 (paired error 0.005); Holy and the druid are about even (0.006, 0.006), and so are the shaman and the
+Holy by 0.015 (paired error 0.005); Holy and the druid are about even (0.006, 0.006), and so are the shaman and the
 paladin (0.009, 0.006).
 
 | Raid healer | Normalized | Carry | Worst boss |
