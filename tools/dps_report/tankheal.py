@@ -131,9 +131,24 @@ def bid_of(stem):
     return f'{c}__{rest}'
 
 
+# The tank presets the page shows, one request each in tools/tankbench/req: a list, not whatever .json files the folder
+# holds, so a stray or missing request file stops the build instead of adding or dropping a preset (presets()).
+TANK_PRESETS = ('druid_bear_balanced', 'druid_bear_max_survival', 'druid_bear_max_threat',
+                'paladin_protection_balanced', 'paladin_protection_max_survival', 'paladin_protection_max_threat',
+                'shaman_warden_balanced', 'shaman_warden_max_survival', 'shaman_warden_max_threat',
+                'warrior_protection_balanced', 'warrior_protection_max_survival', 'warrior_protection_max_threat')
+
+
 def presets(mode):
     d = os.path.join(TREE, TANK_REQ if mode == 'tank' else HEAL_REQ)
-    return sorted(s for s in (os.path.basename(p)[:-5] for p in glob.glob(os.path.join(d, '*.json'))) if s not in NOT_PRESETS)
+    files = sorted(s for s in (os.path.basename(p)[:-5] for p in glob.glob(os.path.join(d, '*.json'))) if s not in NOT_PRESETS)
+    if mode != 'tank':
+        return files
+    if missing := [s for s in TANK_PRESETS if s not in files]:
+        sys.exit(f'{TANK_REQ}: no request for the tank presets {", ".join(missing)} (tankheal.py TANK_PRESETS)')
+    if extra := [s for s in files if s not in TANK_PRESETS]:
+        sys.exit(f'{TANK_REQ}: {", ".join(extra)} is no tank preset: add it to tankheal.py TANK_PRESETS or NOT_PRESETS')
+    return sorted(TANK_PRESETS)
 
 
 def req_path(mode, stem):
@@ -984,6 +999,8 @@ def tank_gaps(text):
     out = {}
     for ln in text.split('\n'):
         m = GAP_LINE.match(ln.strip())
+        if not m and ln.startswith('gap '):  # a NaN or Inf, or a format the build doesn't know: not a gap to drop quietly
+            raise ValueError(f'tank_gaps: a -gaps line this build can\'t read: {ln.strip()!r}')
         if m:
             p, a, b, d, e, k = m.groups()
             out[(p, a, b)] = (float(d), float(e), k == 'paired') if d is not None else (None, None, False)

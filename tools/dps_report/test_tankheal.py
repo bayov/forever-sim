@@ -518,6 +518,34 @@ class TankGaps(unittest.TestCase):
         self.assertEqual(g['b_balanced']['kathris'][:2], (-10.0, 3.0))
         self.assertEqual(g['a_max_threat']['mean'][:2], (0.0, 0.0))  # alone in its setup
 
+    def test_gap_lines_unread_fail(self):
+        # a NaN or Inf gap stops the build: dropping it would leave the preset without its gap and nothing said
+        for bad in ('NaN ± 3.0 paired', '-10.0 ± +Inf paired', '-10.0 ± NaN unpaired'):
+            with self.assertRaises(ValueError):
+                tankheal.tank_gaps(f'gap balanced a_balanced b_balanced {bad}\n')
+
+    def test_presets_listed(self):
+        # the tank presets are TANK_PRESETS: a request missing or a stray one in the folder stops the build
+        saved = tankheal.TREE
+        with tempfile.TemporaryDirectory() as tmp:
+            d = os.path.join(tmp, tankheal.TANK_REQ)
+            os.makedirs(d)
+            tankheal.TREE = tmp
+            try:
+                for s in tankheal.TANK_PRESETS + tuple(tankheal.NOT_PRESETS):
+                    open(os.path.join(d, s + '.json'), 'w').write('{}')
+                self.assertEqual(tankheal.presets('tank'), sorted(tankheal.TANK_PRESETS))
+                open(os.path.join(d, 'warrior_protection_copy.json'), 'w').write('{}')
+                with self.assertRaises(SystemExit):
+                    tankheal.presets('tank')
+                os.remove(os.path.join(d, 'warrior_protection_copy.json'))
+                os.remove(os.path.join(d, tankheal.TANK_PRESETS[0] + '.json'))
+                with self.assertRaises(SystemExit):
+                    tankheal.presets('tank')
+            finally:
+                tankheal.TREE = saved
+        self.assertEqual(tankheal.presets('tank'), sorted(tankheal.TANK_PRESETS))  # the checkout's own folder
+
 
 class HealScore(unittest.TestCase):
     """healbench's carry table, its paired errors below it, and the normalized mean over the bosses."""

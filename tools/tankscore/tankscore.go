@@ -394,6 +394,7 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 		return Score{Value: math.NaN()}
 	}
 	survive, perUnit := Survival(ts)
+	mustHaveHealing(survive, iterations)
 	s.Needed, s.NeededErr, s.DeathFloor, s.NearFloor = Needed(survive, o.Death)
 	if len(ts.GetSurviveScale()) > 0 {
 		s.Reactive, s.LogsHps = true, perUnit
