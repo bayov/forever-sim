@@ -58,10 +58,15 @@ ROLE_DEFAULTS = {
     # The tank healer: the main heals' gates at 0.8x since Holy Shock's +20% and the Oath's +50% (Blizzard
     # 2026-12-04 class tuning, t/2438971, live Dec 7; docs/healing_paladin.md), and Holy Shock and Flash of Light
     # at whoever is under 43.8% (35% before the re-tune on the Hyjal bosses, docs/healing_sim.md, 2026-12-14).
-    'tank': {'fit': 0.8, 'shock_emergency': 0.438, 'emergency': 0.438},
+    # Since the Dec 15 class tuning (Holy Shock's base heal x2, the Oath's Holy Shock bonus 600; t/2447984) Holy Shock
+    # also goes at the tank whenever it misses the heal (+0.027 score, 5 paired errors, docs/healing_paladin.md).
+    'tank': {'fit': 0.8, 'shock_emergency': 0.438, 'emergency': 0.438, 'shock_tank': 1},
     # The raid healer: Flash of Light 6 and 4 at the most hurt at 0.7x, no Holy Light or Divine Favor
     # (healer_fairness-20261104-5, docs/healing_paladin.md "Raid healer").
-    'raid': {'oil': 'LesserManaOil', 'hl': '', 'favor': 0, 'fit': 0.7, 'fol': '6,4'},
+    # Since the Dec 15 class tuning (Infusion of Light on every Holy Light for 15 sec, Illumination 70%, Holy Shock x2):
+    # Holy Light 9 at the most hurt above half mana with Divine Favor before it, and Holy Shock at whoever is under 90%
+    # (+0.005 score, 2.3 paired errors, docs/healing_paladin.md).
+    'raid': {'oil': 'LesserManaOil', 'hl': '9', 'favor': 1, 'shock_emergency': 0.9, 'fit': 0.7, 'fol': '6,4'},
 }
 
 

@@ -396,6 +396,35 @@ on master, after = this re-tune:
 The races on the same runs (not bench_races.py's paired lattice): tank Human 1.298, Dwarf 1.296, Undead 1.289;
 raid Human 1.681, Dwarf 1.676, Undead 1.672. Human stays the race.
 
+### Re-tuned for the December 15 class tuning (2026-12-16)
+
+Blizzard's Dec 15 tuning (t/2447984; orchestration/update_ledger.md, PAL-D15-01 to 06) doubles Holy Shock's base heal,
+raises the Oath of Light's bonus to 600 on Holy Shock and 350 on Flash of Light and makes it free, makes Infusion of
+Light last its 15 sec on every Holy Light, raises Illumination to 70% and takes 20% off Light's Vigil. FOREVER_DATE=2026-12-14
+plays the old game. Bench: four Hyjal bosses, 800 fights a boss on seed 202, score = mean of carry / the role's median carry
+(the committed presets of the other healers, same fights).
+
+| Preset | | Gharalis | Kathris | Dusksong | Anara | Score |
+|---|---|---|---|---|---|---|
+| Tank healer | before (Dec 14) | 1.114 ± 0.015 | 1.074 ± 0.012 | 1.601 ± 0.031 | 1.174 ± 0.020 | 0.969 |
+| | old APL, Dec 15 | 1.124 ± 0.011 | 1.072 ± 0.014 | 1.584 ± 0.020 | 1.161 ± 0.018 | 0.970 |
+| | re-tuned, Dec 15 | 1.145 ± 0.009 | 1.084 ± 0.015 | 1.632 ± 0.016 | 1.221 ± 0.016 | 0.997 |
+| Raid healer | before (Dec 14) | 1.669 ± 0.009 | 1.265 ± 0.008 | 1.278 ± 0.007 | 1.070 ± 0.008 | 0.992 |
+| | old APL, Dec 15 | 1.672 ± 0.010 | 1.271 ± 0.009 | 1.287 ± 0.008 | 1.080 ± 0.009 | 0.995 |
+| | re-tuned, Dec 15 | 1.678 ± 0.010 | 1.278 ± 0.008 | 1.296 ± 0.007 | 1.085 ± 0.009 | 1.000 |
+
+The mechanics alone move both presets by little: the tank healer casts Holy Shock only in emergencies and the raid
+healer casts no Holy Light, so most of the new power sat unused. Kept:
+
+- Tank healer: `shock_tank=1`, Holy Shock at the tank whenever it misses the heal (with the Oath there, 768 + 600):
+  +0.027 ± 0.005 on the score. Next best, not kept: Holy Shock's emergency line at 80% on top (+0.007 ± 0.005).
+  Not kept: Light's Vigil, no Divine Favor, other fits and emergency lines; the Holy Light mana gate never binds.
+- Raid healer: Holy Light 9 at the most hurt above half mana with Divine Favor before it (Infusion now speeds every Holy
+  Light for 15 sec) and Holy Shock at whoever is under 90% (was 50%): +0.005 ± 0.002 (2.3 paired errors). Not kept:
+  the Oath on ourselves, Light's Vigil, Holy Light 8 too, other fits, Flash of Light 6 alone.
+- Talents unchanged: giving up Boundless Light, Holy Power or Spiritual Focus for Divine Strength was even or worse on
+  both presets.
+
 ## The numbers (re-benched 2026-11-04)
 
 The presets (`tools/healbench/req/paladin_holy.json`, `paladin_holy_raid.json`, the UI's
