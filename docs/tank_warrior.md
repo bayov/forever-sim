@@ -23,6 +23,29 @@ Threat at the pull still matters most here, but the old "Max threat has no Thund
 lines in the Presets history are superseded. On the shelved diminishing-returns search only the warrior's gains held
 (Balanced +59, Max threat +40, Max survival +91 at 1,000 fights).
 
+### The December 15 tuning (checked 2026-12-16): no change
+
+The tuning's crit Enrage (5% a point for 12 s on any crit taken) barely fires for a tank: Forever's boss crits at
+0.6% less the Defense past 300, so Balanced (332) and Max survival (411) take no crits and Max threat (312) 0.1%. Spearing
+Strike, Mortal Strike and Iron Will are out of reach or unused (5 points in Arms; no preset had Iron Will). Tank score,
+the mean of the four Hyjal bosses, `tankbench -iters 5000 -labeled`, before (`FOREVER_DATE=2026-12-14`) → after:
+Max threat 2,564.0 (1.8) → 2,566.2 (1.9), Balanced 1,949.8 (3.1) → 1,951.0 (3.1), Max survival 555.5 (6.6) → 556.0 (6.7).
+The Enrage trades, `abtest` at 5,000 fights, seeds 1 / 2, none past 2 standard errors on both:
+
+| Preset | Variant | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Max threat | Enrage 4, Anticipation 3 → 4 | −1.9 (0.9) | −2.2 (1.0) |
+| Balanced | Enrage 5, Improved Sunder Armor 2 → 1 | −8.5 (3.4) | −9.9 (3.4) |
+| Balanced | Enrage 5, Anticipation 5 → 4 | +0.7 (1.8) | +0.8 (1.8) |
+| Max survival | Enrage 3, Improved Sunder Armor 1 → 0 | −13.3 (8.7) | −14.0 (8.4) |
+| Max survival | Enrage 5, Blood Craze 3 → 0 | −42.9 (8.0) | −46.4 (7.6) |
+| Max survival | Enrage 1, Improved Sunder Armor 1 → 2 | +10.9 (8.6) | +0.5 (8.8) |
+
+The knobs weren't searched again: nothing a Defensive Stance tank does changed since the re-tune of 2026-12-14. Races
+on the new game (`tankbench -iters 3000 -labeled -gaps`, the request's gear): Undead stays the best of the Horde and
+Night Elf of the Alliance in all three presets (Undead over Troll +38.4 (2.9), +21.4 (1.9), +126.7 (6.0); Night Elf over
+Gnome +12.0 (2.7), +4.6 (1.7), +35.5 (6.8) for Balanced, Max threat, Max survival).
+
 ## Rules audit
 
 Against Forever's newest client, **1.60.1.70753** (2026-11-02, which carries the launch realms' October 30 hotfix:

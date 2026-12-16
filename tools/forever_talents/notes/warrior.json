@@ -4,15 +4,16 @@
   {
    "tree": "Protection",
    "op": "set",
-   "name": "Defiance",
+   "name": "Iron Will",
    "fields": {
+    "max": 3,
     "desc": {
-     "1": "Increases all threat generated in Defensive stance by an additional 7% while a shield is equipped.",
-     "2": "Increases all threat generated in Defensive stance by an additional 13% while a shield is equipped.",
-     "3": "Increases all threat generated in Defensive stance by an additional 20% while a shield is equipped."
+     "1": "Reduces the duration of Stun and Fear effects inflicted on you by 5%.",
+     "2": "Reduces the duration of Stun and Fear effects inflicted on you by 10%.",
+     "3": "Reduces the duration of Stun and Fear effects inflicted on you by 15%."
     }
    },
-   "source": "development notes 2026-11-02 (post 9): Defiance 7/13/20% (was 5/10/15%); clients 70753 and 70755 still 5/10/15 (orchestration/round_70753/warrior.md)"
+   "source": "Blizzard post 2026-12-12 (us.forums.blizzard.com t/2447984, Kaivax's second post), live 2026-12-15: \"Iron Will changed to a 3-point talent granting 5/10/15% duration reduction to Fear and Stun effects (was a 5-point talent granting 3/6/9/12/15% duration reduction)\". Client 71427 and the hotfix rows up to 2026-12-16 still have 5 ranks at 3/6/9/12/15 (curve 125265); its square (Protection row 0, column 2) doesn't move."
   }
  ]
 }

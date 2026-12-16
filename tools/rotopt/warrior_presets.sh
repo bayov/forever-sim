@@ -110,6 +110,25 @@
 # 20,000 iterations, seed 1, 120 / 180 / 300 sec: Fury +5.6 / +4.1 / +4.5, its Sunder duty +4.1 / +3.1 / +3.8,
 # its Battle Shout duty +5.6 / +4.3 / +4.2. recklessSwingsRage=70 (the search's other move) adds nothing past noise.
 #
+# 2026-12-16 (the December 15 tuning, core.ForeverDec15Tuning: Spearing Strike gives 15 Rage instead of costing 15, on
+# a 15 sec cooldown, and Mortal Strike does 150% weapon damage + 160, was 100%): the knob search over 120, 180 and 300
+# sec together (-combined -iters 4000; on the duty and Dragonkin presets with the cooldown timing knobs held) and the
+# talent search at 180 sec, each change kept only where it beat the old by 2 paired standard errors at 20,000
+# iterations at 120, 180 and 300 sec (seeds 1 and 1000003 pooled). Arms and both its duties take Spearing Strike for
+# the point in Improved Bloodrage (the Dragonkin preset's talents, 30303213132215201-05050005012-1) and cast it on
+# cooldown after Mortal Strike and Slam, ahead of Overpower (spearPrio=2, new; spearPrio=1, first of the strikes,
+# loses 7 at 180 sec): about +45 at 180 sec. Mortal Strike's place doesn't move: Slam stays ahead of it (msFirst=1 loses
+# 7). All three take the Sapper on cooldown (mineSync=1): +4.4 / +3.0 / +3.7 at 120 / 180 / 300 sec on Arms over
+# seeds 1 and 1000003, +3 to +6 on the duties. Arms and its Battle Shout duty queue Heroic Strike from 80 Rage (was
+# 90): +1.9 / +2.7 / +2.8 on Arms, +1.6 / +2.5 / +3.2 on the duty. Dragonkin casts Spearing Strike the same way
+# (spearPrio=2, +5.6 at 180 sec over spearingRage=15) and takes Reckless Swings below 30 Rage (was on cooldown),
+# Heroic Strike from 70 and mineSync=1: +9.2 / +10.4 / +10.9 more. Fury and two-hand Fury don't take Spearing
+# Strike: the stance dance for it (spearDance, with the new spearDanceMin=0 Rage floor) and its point lose 15 on
+# Fury and 2 to 3 on two-hand Fury after their own knob and talent searches. Their knobs don't move with the tuning,
+# but mineSync=1 wins there too, in the old game as well: Fury +2.5 / +3.0 / +3.4, two-hand Fury +2.7 / +1.3 / +2.6,
+# their Battle Shout duties +1.5 / +1.4 / +2.0 and +2.9 / +1.8 / +1.7. Both Sunder duties keep mineSync=0 (it loses
+# about 1 at 120 sec there).
+#
 # The searches: tools/rotopt -talent-search and the knob search, one after the other until
 # neither moved, from these talents and knobs.
 set -e
@@ -124,7 +143,7 @@ gen() {
 	echo "wrote ui/warrior/apls/$name.apl.json ($knobs)"
 }
 gen warrior_fury level60_fury 30313113002-050530055120100231-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=50,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=20,hsExecute=1,hsRage=60,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=3,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=50,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=20,hsExecute=1,hsRage=60,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=3,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25
 # level60_fury on Sunder Armor duty (docs/raid_sim.md, Sunder upkeep): 5 stacks from the pull,
 # refreshed in their last 3 sec, for a raid with no warrior tank (its request has no raid Sunder Armor).
 gen warrior_fury level60_fury_sunder 30313113002-050530055120100231-1 \
@@ -135,9 +154,9 @@ gen warrior_fury level60_fury_sunder 30313113002-050530055120100231-1 \
 # queues Heroic Strike from 60 Rage in Reckless Swings (rsHsRage=60): +5.4 / +5.3 at 180 sec, +4.7 / +5.2
 # at 120 and +6.5 / +7.1 at 300 on seeds 1 and 1000003 (20000 iterations).
 gen warrior_fury level60_fury_battle_shout 30313113002-050530055120100231-1 \
-	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=10,hsExecute=1,hsRage=80,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=3,rsHsRage=60,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=1,wwRage=25
+	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=10,hsExecute=1,hsRage=80,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=3,rsHsRage=60,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=1,wwRage=25
 gen warrior_fury level60_fury_2h 30313113032-350500150122100231 \
-	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=2,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=2,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
 # level60_fury_2h on Sunder Armor duty (docs/raid_sim.md, Sunder upkeep): 5 stacks from the pull,
 # refreshed in their last 3 sec, for a raid with no warrior tank (its request has no raid Sunder Armor).
 gen warrior_fury level60_fury_2h_sunder 30313113032-350500150122100231 \
@@ -145,21 +164,22 @@ gen warrior_fury level60_fury_2h_sunder 30313113032-350500150122100231 \
 # level60_fury_2h on Battle Shout duty (standards 23): shouts before the pull and refreshes it. The duty
 # search takes Bloodrage below 20 Rage (+1.6 at 180 sec), since the pull's Bloodrage goes before the shout.
 gen warrior_fury level60_fury_2h_battle_shout 30313113032-350500150122100231 \
-	battleShout=1,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=2,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
-gen warrior_arms level60_arms 30303213032215201-05050005012-2 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=2,rsLate=1,rend=1,slamAfterSwing=0,slamRage=20,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
+	battleShout=1,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=2,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
+gen warrior_arms level60_arms 30303213132215201-05050005012-1 \
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
 # level60_arms on Sunder Armor duty (docs/raid_sim.md, Sunder upkeep): 5 stacks from the pull,
 # refreshed in their last 3 sec, for a raid with no warrior tank (its request has no raid Sunder Armor).
 # Its own search (2026-11-02) puts Slam ahead of Mortal Strike (msFirst=0): with the duty's Sunders
 # taking GCDs, Slam's 15 sec cooldown loses more to a wait than Mortal Strike's 6 sec. +2.1 / +2.3 / +1.6
 # at 120 / 180 / 300 sec (seed 1000003 +3.0 / +2.7 / +1.5); on the base build it is not 2 standard errors.
-gen warrior_arms level60_arms_sunder 30303213032215201-05050005012-2 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=100,recklessness=2,rsLate=1,rend=1,slamAfterSwing=1,slamRage=20,spearingRage=0,stance=1,sunderDuty=1,trinketAt=0,wfGate=1,wwRage=25
+gen warrior_arms level60_arms_sunder 30303213132215201-05050005012-1 \
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=100,recklessness=2,rend=1,rsLate=1,slamAfterSwing=1,slamRage=20,spearPrio=2,spearingRage=0,stance=1,sunderDuty=1,trinketAt=0,wfGate=1,wwRage=25
 # level60_arms on Battle Shout duty (standards 23): shouts before the pull and refreshes it.
-gen warrior_arms level60_arms_battle_shout 30303213032215201-05050005012-2 \
-	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=2,rsLate=1,rend=1,slamAfterSwing=0,slamRage=20,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
-# Arms against a Giant or Dragonkin boss (Onyxia), where Spearing Strike does 80% more weapon damage:
+gen warrior_arms level60_arms_battle_shout 30303213132215201-05050005012-1 \
+	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
+# Arms against a Giant or Dragonkin boss (Onyxia), where Spearing Strike does 75% more weapon damage:
 # the talent and knob searches on a Dragonkin boss take Spearing Strike and Improved Bloodrage for two
-# points of Booming Voice and one of Improved Execute.
+# points of Booming Voice and one of Improved Execute. Since the December 15 tuning Arms takes the same
+# talents; this preset's knobs differ (Reckless Swings below 30 Rage, Heroic Strike from 70).
 gen warrior_arms level60_arms_dragonkin 30303213132215201-05050005012-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=100,recklessness=2,rsLate=1,rend=1,slamAfterSwing=0,slamRage=20,spearingRage=15,stance=1,trinketAt=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=70,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=30,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wwRage=25

@@ -696,6 +696,24 @@ post's own figures. FOREVER_DATE=2026-12-14 gives the old game.
 Open: read the hotfix rows once wago.tools serves them (the Oath's per-level values, Infusion's ranks and charges, the Vigil's
 exact costs) and drop the switch once nobody needs the Dec 14 numbers.
 
+## Warrior: the December 15 class tuning (hotfix push 114967, client 1.60.1.71427)
+
+Kaivax's second post in "WoW Forever Class Tuning Incoming - December 15" (us.forums.blizzard.com t/2447984,
+2026-12-12) lists the Warrior lines. They went live as wago.tools hotfix push 114967 (product wowf, region 91,
+rows dated 2026-12-15 and 12-16, read with `tools/sources/hotfixes.page('114967', n)`). Client 71427 has none of
+them. Every line is gated with `core.ForeverChangeLive(core.ForeverDec15Tuning)`, and `FOREVER_DATE=2026-12-14`
+plays the old game. Checked 2026-12-16.
+
+| ID | Source | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|
+| WAR-D15-1 | post; push 114967 SpellPower 314497, SpellEffect 1378967 | Spearing Strike costs 0 Rage (was 15) and generates 15 (new effect 4: energize 150 Rage units on the caster) | yes (Arms) | landed | `sim/warrior/spearing_strike.go`. The Rage comes with the cast, hit or miss (a self effect), so there is no refund |
+| WAR-D15-2 | push 114967 SpellCooldowns 101004; foreverchanges.pro | Spearing Strike's cooldown 15 sec (was 20). Not in the post | yes | landed | same file |
+| WAR-D15-3 | post; push 114967 Spell 1310222 text | Spearing Strike's extra damage also hits targets with an active Physical damage absorb | no | n/a | our bosses never have one |
+| WAR-D15-4 | post; push 114967 SpellEffect 1378984-1378986, 1378988 | Mortal Strike: new effect 3, weapon percent damage 150, on every rank. The normalized weapon damage effect keeps its flat bonus (689350: 85 at rank 1, 160 at rank 4), tooltip "deals $s3% weapon damage plus $s2" | yes (Arms) | landed, judgment | `sim/warrior/mortal_strike.go`: 1.5 x weapon damage + bonus, as the tooltip reads. The effect order (percent after the bonus) could also give 1.5 x (weapon + bonus), 80 more a hit at rank 4; no log yet |
+| WAR-D15-5 | post; push 114967 Spell 12317, SpellEffect 1378915-1378916, SpellAuraOptions 124859, curve 129495 | Enrage: also a 100% chance of 5/10/15/20/25% Physical damage for 12 sec after a critical strike taken, on top of the 30% chance of 2-10% after any damaging hit taken. Developers' note: the crit Enrage is overwritten by the weaker one only with under 3 sec left | tanks (and DPS hit by crits) | landed | `sim/warrior/talents.go` applyEnrage. The raid damage hits of the DPS presets never crit, so the DPS presets don't see it |
+| WAR-D15-6 | post; push 114967 TraitNodeEntry 141192 (3 ranks), curve 125265 (5/10/15) | Iron Will: 3 ranks at 5/10/15% Stun and Fear duration (was 5 at 3-15%), same square (Protection row 0, column 2) | no | landed (tree only) | `tools/forever_talents/notes/warrior.json`, `ui/core/talents/trees/warrior.json`. No preset had more than 1 point in it, so no talent string moves. Stuns and fears aren't simulated |
+
+
 ## Per-class ledgers
 
 Each section below has five parts:

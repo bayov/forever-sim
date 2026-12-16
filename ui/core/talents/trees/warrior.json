@@ -900,7 +900,7 @@
         ],
         "maxPoints": 2,
         "name": "Gore Drinker",
-        "description": "Your Enrage, Berserker Rage, Bloodrage, Death Wish, and Bloodthirst abilities cause your next {0} melee attacks to restore {1}% of your maximum Health.",
+        "description": "Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next {0} melee attacks to restore {1}% of your maximum Health.",
         "ranks": [
           [
             3,
@@ -1108,21 +1108,15 @@
           12961,
           12962
         ],
-        "maxPoints": 5,
+        "maxPoints": 3,
         "name": "Iron Will",
         "description": "Reduces the duration of Stun and Fear effects inflicted on you by {0}%.",
         "ranks": [
           [
-            3
+            5
           ],
           [
-            6
-          ],
-          [
-            9
-          ],
-          [
-            12
+            10
           ],
           [
             15
