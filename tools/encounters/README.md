@@ -123,7 +123,13 @@ here, the Anniversary realms' in `classic/`, the other sites' in `classic/<site>
 W="python3 tools/warcraftlogs/wclcli.py"
 $W --site forever raid tools/encounters/logs/forever_hyjal_sample_k.json --difficulty 3 --top 30 \
     -o tools/encounters/logs/forever_hyjal_raid.json
-python3 tools/encounters/raid_from_logs.py --site forever tools/encounters/logs/forever_hyjal_raid.json
+# Gharalis and Anara from the kills after the December 15 hotfix (forever_hyjal_sample_dec16_k.json, below).
+$W --site forever raid tools/encounters/logs/forever_hyjal_sample_dec16_k.json --difficulty 3 --top 30 \
+    --encounter 3341 --encounter 3345 -o tools/encounters/logs/forever_hyjal_raid_dec16.json
+python3 tools/encounters/raid_from_logs.py --site forever --boss dusksong --boss kathris \
+    tools/encounters/logs/forever_hyjal_raid.json
+python3 tools/encounters/raid_from_logs.py --site forever --boss gharalis --boss anara \
+    tools/encounters/logs/forever_hyjal_raid_dec16.json
 python3 tools/encounters/raid_from_logs.py --site anniversary tools/encounters/logs/anniversary_*_raid.json
 python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_*_raid.json
 ```
@@ -223,9 +229,18 @@ $W --site sod sample -o tools/encounters/logs/sod_mc_sample.json --zone 2012 --r
 # What the bosses did to their main tanks, Normal difficulty only.
 $W --site sod tank tools/encounters/logs/sod_mc_sample.json --difficulty 3 \
     --encounter 100664 --encounter 100670 --encounter 100672 -o tools/encounters/logs/sod_mc.json
-# Into the files (it runs tankbench -boss-stats for the debuffs).
-python3 tools/encounters/from_logs.py --site forever tools/encounters/logs/forever_hyjal_tank.json \
-    tools/encounters/logs/forever_hyjal_tank_kathris.json
+# Gharalis and Anara since the December 15 hotfix (Boiling Scream's ticks 20% less, Lunar Mark's 10%): 6 kills
+# each of 2026-12-16 (from 04:22 UTC; the hotfix's hour isn't given, so none of the 15th), a raid's duplicate uploads
+# dropped, the six earliest raids a boss.
+$W --site forever sample -o tools/encounters/logs/forever_hyjal_sample_dec16.json --zone 3002 --since 2026-12-16 --reports 50
+$W --site forever tank tools/encounters/logs/forever_hyjal_sample_dec16_k.json --difficulty 3 --encounter 3341 \
+    --encounter 3345 --swaps 3341 --swaps 3345 --bleed 3345:1263129 -o tools/encounters/logs/forever_hyjal_tank_dec16.json
+# Into the files (it runs tankbench -boss-stats for the debuffs). Two files with as many kills of a boss stop the run,
+# so each boss is written from its own.
+python3 tools/encounters/from_logs.py --site forever --boss dusksong --boss kathris \
+    tools/encounters/logs/forever_hyjal_tank.json tools/encounters/logs/forever_hyjal_tank_kathris.json
+python3 tools/encounters/from_logs.py --site forever --boss gharalis --boss anara \
+    tools/encounters/logs/forever_hyjal_tank_dec16.json
 python3 tools/encounters/check_files.py   # after raid_from_logs.py: every file against the logs within 5%
 python3 tools/encounters/from_logs.py --site anniversary tools/encounters/logs/anniversary_*.json
 python3 tools/encounters/from_logs.py --site sod tools/encounters/logs/sod_*.json

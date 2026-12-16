@@ -218,7 +218,8 @@ def summarize(name, enc, fs, top):
     raw_others = sum(raw_of(e) for r in rows for _, e in r[4] if landed(e) > 0)
     by_school = collections.defaultdict(lambda: [0.0, 0.0])
     for amt, ab, src, tick, fe in rows:
-        sc = str(fs[0]['schools'].get(ab))
+        # Any fight's school, as the abilities' rows below: a fight whose report never saw the ability has none.
+        sc = str(next((f['schools'].get(ab) for f in fs if f['schools'].get(ab)), None))
         by_school[sc][0] += amt
         by_school[sc][1] += sum(raw_of(e) for _, e in fe if landed(e) > 0)
     # What the add tanks took (the tank of an enemy the logs don't mark a boss, such as Sylvestris
