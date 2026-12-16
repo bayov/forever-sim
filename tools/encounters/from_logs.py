@@ -57,11 +57,10 @@ BOSSES = {
     # the gaps' 90th percentile with those handoffs on, both fit in the tank bench (warrior Balanced, 100 to 150
     # fights a setting, 2026-12-14): see handoff_text.
     'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True, 'log': [1263733, 1263738],
-                 'handoff': 0.1, 'gap90': 76.0,
-                 'schools': {1263733: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
-                                       '"inflicts $S1 Nature damage"'),
-                             1263738: ('SpellSchoolNature', 'Warcraft Logs calls it Shadow, the client\'s spell text '
-                                       '"inflicting $s1 Nature damage every $t1 sec"')}},
+                 'handoff': 0.1, 'gap90': 76.0},
+    # Rotting Spit (1263733, 1263738) takes Warcraft Logs' school, Shadow: the 1.60.1.71427 client's SpellMisc
+    # SchoolMask is 32 for both (1263733 was 8, Nature, in 71346; 1263738 was already 32), and every kill since
+    # 2026-12-12 logs both as Shadow. Until 2026-12-16 'schools' set both to Nature from the tooltip text.
     # Kathris's Shrouding Bolt is set by hand (not in 'log'): 60% of the bolts on his tanks came while he meleed nobody,
     # so its rate is the kill's, not a minute of tanking, and each landed bolt raised the next on that tank by about 10%
     # (kathris.json abilitiesSource).

@@ -636,6 +636,32 @@ any locale (commit 6789972f8). Checked 2026-12-10.
 Open: the Eskhandar night doubling, Aura of Zeal's owner, Shard of the Flame (17082) still in set 241 in the DB, the
 contents of the removed ItemSetSpell rows 8472-8478, and registering druid sets 2114/2115 once the DB has their pieces.
 
+## The four Hyjal bench bosses: the December 11 hotfix, build 1.60.1.71427 and the December 14 hotfix (checked 2026-12-16)
+
+The Tanking and Healing benches score four bosses: Gharalis the Abyssal (3345), Kathris the Haunted (3346),
+Sylvestris Dusksong (3340) and Anara Chillwind (3341), in `tools/encounters/*.json`. Their damage is calibrated to
+WoW Forever Warcraft Logs kills of 2026-12-12 and 13: 6 kills each, 24 for Kathris. Each change below was checked
+against the following sources:
+- the client: wago.tools SpellName, SpellMisc and SpellEffect for 1.60.1.71427 against 71346, the `wowf` build
+  before it;
+- the announcements: the Blizzard hotfix thread us.forums.blizzard.com/en/wow/t/2403040 (posts of Dec 10, 11 and
+  14) and foreverchanges.pro/patch-notes;
+- the logs, Dec 14 to 16: the ranked Normal kills, at least 521 a boss from Dec 14 on. The 12 a boss sampled from
+  them were compared ability by ability with the mined kills.
+
+wago.tools/hotfixes answered HTTP 403, so there are no push IDs here.
+
+| ID | Source | Change | Already in the calibration? | Sim status | Code location / note |
+|---|---|---|---|---|---|
+| ENC-HF-01 | Blizzard 2403040, Dec 11 (tier 4) | Anara: Singularity and Starfall 35% less and resistible; Starfall's first cast 2 s later; Lunar Mark 7 s more cooldown, 5 targets (was 6), 4% less; Lunar Fire 2 s less cooldown (the buff); Lunar Venting 35% less | yes: all 6 mined kills are 2026-12-12 and 13. The Dec 11 kills ran 02:00–04:00 and 19:00–22:00 UTC; the hotfix hour is not given, but every mined kill is a day or more later | landed (by the logs) | `tools/encounters/anara.json` unchanged; docs/tank_sim.md "The December 11 and 14 changes" |
+| ENC-HF-02 | wago SpellMisc 71346 → 71427 (tier 2), WCL | Rotting Spit 1263733 SchoolMask 8 → 32 (Nature → Shadow). Its DoT 1263738 is 32 in both builds | the damage, yes: the logs called both Shadow in every kill, Dec 12 to 16. The school, no: the file had both as Nature, from the tooltip text | landed | `tools/encounters/from_logs.py:61` (the `schools` override removed), `tools/encounters/gharalis.json` (the 4 Rotting Spit events), `tools/encounters/test_check_files.py` TestSchools. Benches on Gharalis, 2026-12-16: every tank preset's score within 8 of before (1 SE or less, 1000 fights), every healer's carry within 0.017 (1 SE or less, 300 fights) |
+| ENC-HF-03 | wago SpellMisc 71346 → 71427 | The other 29 spells the files model: no school change and no rename | n/a | n/a | TestSchools lists every modeled spell's 71427 school |
+| ENC-HF-04 | wago SpellEffect 71346 → 71427 | Base points raised on Shrouding Bolt (85 → 175), Shriek (25 → 75), Haunt (14.5 → 18.5), Tortured Mind (a 60 damage effect added), Rain of Arrows (30 → 60), Charged Shot (120 → 250), Storm Leap (50 → 75), Umbral and Lunar Venting (25 → 75, 35 → 72), Umbral Mark (15 → 50), Singularity (5 → 7.1), Lunar Cascade (35 → 40); lowered on Boiling Scream (10 → 8, 40 → 36), Lunar Fire (85 → 75) and Lunar Mark (25 → 23.75) | yes: the 12 Dec 14–16 kills a boss hit like the mined ones (medians within ±10%, no step), so the server dealt these values before the client caught up | n/a (the logs are the calibration) | no change |
+| ENC-HF-05 | foreverchanges.pro, 71427 (tier 5) | Renames: Hippogryph Rider → Sylvestris and Stormwraith; The Haunted → Kathris the Haunted. School lines with no boss named: Rotting Spit (ENC-HF-02), Bulwark of Lost Seasons (Frost), Gruesome Wail (Physical), Serrated Barb (Physical) | the names, yes: the files use the logs' names | n/a | none of the other three is a spell in the four files |
+| ENC-HF-06 | Blizzard 2403040 and foreverchanges.pro, Dec 14 | Well of Sorrow (Barrow Deeps): Power Overwhelming with Clearcasting no longer blocks casting | n/a: not a Hyjal boss | n/a | |
+| ENC-HF-07 | Blizzard 2403040 and foreverchanges.pro, Dec 14 | Hyjal: "significantly reduced the melee power of the Underdusk Frenzies" | n/a: the NPC (262443) is in the same reports but never an enemy or a damage source in the four fights | n/a | |
+| ENC-HF-08 | foreverchanges.pro and Blizzard 2403040, Dec 15 | Lunar Mark 4 targets (was 5) and 10% less; Lunar Bombardment 15% less; Gharalis's Boiling Scream periodic 20% less | no: after the mined kills | open | outside this check, needs its own re-mine or scaling. The Dec 14–16 sample's Boiling Scream median is 164, against 195 mined |
+
 
 ## Mage and Warlock hotfixes of December 11 and 14, 2026 (server push 114738 and others, client 1.60.1.71427)
 

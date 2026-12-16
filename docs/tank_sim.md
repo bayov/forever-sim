@@ -93,6 +93,20 @@ Left out: Bandalar and Time-Lost Battalion (plain), Old Gloomlurker and Ancient 
 Gharalis), Elder Minderel (overlaps Anara), Tracker Stillwind and Council of Thorns (armor shred, four bosses at
 once, too few kills), Nythus and The Wild King (no kills yet).
 
+**The December 11 and 14 changes** (checked 2026-12-16, orchestration/update_ledger.md "The four Hyjal bench
+bosses"): the four files stay calibrated to their Dec 12–13 kills, except that Rotting Spit is now Shadow.
+- **Anara's Dec 11 hotfix** (Singularity and Starfall 35% less and resistible, Lunar Venting 35% less, Lunar Mark 4%
+  less on 5 targets with 7 s more cooldown, Starfall's first cast 2 s later, Lunar Fire's cooldown 2 s shorter) went
+  out before every kill her file was mined from (6 kills, 2026-12-12 and 13), so her numbers already include it.
+- **Build 1.60.1.71427** (Dec 14) moved one school of the 30 spells the files model: Gharalis's Rotting Spit
+  1263733, Nature to Shadow. The logs had called its hit and its DoT 1263738 Shadow from the start, while the file had
+  both as Nature from the tooltip text. They are now Shadow on the tank and the raid. The client's damage values
+  rose too (Shrouding Bolt 85 to 175, Charged Shot 120 to 250 and others), but 12 kills a boss from Dec 14 to 16 hit
+  like the mined ones, so the server already dealt those values. The renames (Hippogryph Rider to Sylvestris and
+  Stormwraith, The Haunted to Kathris the Haunted) match the names the files already took from the logs.
+- **The Dec 14 hotfix** doesn't touch these fights. Well of Sorrow is a Barrow Deeps boss. The Underdusk Frenzies
+  (NPC 262443) show up in the same reports but are never an enemy or a damage source in these four fights.
+
 **How a file is written** (`tools/encounters/from_logs.py --site forever`, README there): the melee as for the
 Classic set below; each of the boss's abilities on the tank that the file keeps at the logs' rate (its hits or
 ticks a minute of tanking, on a timer that lands as many over the file's fight on average) and, with 8 hits or
