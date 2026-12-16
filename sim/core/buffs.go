@@ -1568,7 +1568,12 @@ func ManaTideTotemAura(character *Character, actionTag int32) *Aura {
 		metrics = character.NewManaMetrics(actionID)
 	}
 
+	// Rank 4's 290 a tick, 363 from the class tuning of 2026-12-15 (25% more, hotfix push 115007;
+	// sim/shaman/water_totems.go).
 	manaPerTick := 290.0
+	if character.Env.IsForever() && ForeverChangeLive(ForeverDec15Tuning) {
+		manaPerTick = 363
+	}
 
 	return character.GetOrRegisterAura(Aura{
 		Label:    "ManaTideTotem-" + actionID.String(),

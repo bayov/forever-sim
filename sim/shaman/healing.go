@@ -90,6 +90,9 @@ var ChainHealRanks = []healRank{
 // (147 / 180 / 231). The ticks and the Chain Heal bonus are the client's. The ticks'
 // coefficient is 0.1 (0.214 was the instant heal's); sim/core takes it down for a rank far below
 // our level (downrank.go).
+//
+// The class tuning of 2026-12-15 (RiptideDec15Cooldown below) takes the cooldown to 8 sec, the
+// ticks to 0.2 of healing power, adds a tick at the cast and raises the Chain Heal bonus to 50%.
 type riptideRank struct {
 	healRank
 	tick, tickPerLevel float64
@@ -112,6 +115,17 @@ const (
 	RiptideChainHealBonus  = 0.25
 	RiptideTicks           = 5
 
+	// The class tuning of 2026-12-15 (Blizzard's post t/2447984, first post; live in hotfix push
+	// 115007 of build 1.60.1.71427 and the hotfix post t/2403040/26): an 8 sec cooldown (was 12,
+	// SpellCooldowns 94614 / 94615), 0.2 of healing power a tick (was 0.1, the heal over time's
+	// EffectBonusCoefficient), a tick at once on application (SpellMisc Attributes[5] gains 0x200,
+	// the client's tick-on-apply flag: a sixth tick of the same size at the cast, the five on the
+	// 3 sec period still to come) and 50% more on a Chain Heal cast at the target (was 25%, effect 2's
+	// base points). Behind core.ForeverDec15Tuning.
+	RiptideDec15Cooldown        = 8 * time.Second
+	RiptideDec15TickCoefficient = 0.2
+	RiptideDec15ChainHealBonus  = 0.5
+
 	// The development notes' Riptide (post 9, 2026-11-02; client 1.60.1.70753 unchanged). Client
 	// 1.60.1.70790 carries it: 150 / 180 / 230 mana (SpellPower 304804, 310863, 310864), close to
 	// but not exactly 60% of the old 245 / 300 / 385 (147 / 180 / 231); riptideForeverManaCost.
@@ -123,6 +137,28 @@ const (
 // cooldown and 40% less mana (Forever only, standards 37).
 func (shaman *Shaman) riptideNotes() bool {
 	return shaman.Env != nil && shaman.Env.IsForever()
+}
+
+// dec15Tuning is whether the class tuning of 2026-12-15 is in the game the sim plays (Forever
+// only): Riptide's, Purification's cast time, Tidal Focus's 2% a point and Mana Tide's 25% more.
+func (shaman *Shaman) dec15Tuning() bool {
+	return shaman.Env != nil && shaman.Env.IsForever() && core.ForeverChangeLive(core.ForeverDec15Tuning)
+}
+
+// riptideTickCoefficient is the share of healing power each Riptide tick takes.
+func (shaman *Shaman) riptideTickCoefficient() float64 {
+	if shaman.dec15Tuning() {
+		return RiptideDec15TickCoefficient
+	}
+	return RiptideTickCoefficient
+}
+
+// riptideTickCount is how many ticks a Riptide heals: 6 from 2026-12-15 (one at the cast).
+func (shaman *Shaman) riptideTickCount() int {
+	if shaman.dec15Tuning() {
+		return RiptideTicks + 1
+	}
+	return RiptideTicks
 }
 
 // riptideForeverManaCost is each rank's mana in client 1.60.1.70790 and later.
@@ -170,6 +206,9 @@ func (shaman *Shaman) newHealSpellConfig(r healRank, rank int, spellCode int32) 
 	if spellCode == SpellCode_ShamanHealingWave {
 		castTime -= shaman.improvedHealingWaveReduction()
 		multiplier *= shaman.healingWayMultiplier()
+	}
+	if spellCode == SpellCode_ShamanHealingWave || spellCode == SpellCode_ShamanChainHeal {
+		castTime -= shaman.purificationCastTimeReduction()
 	}
 
 	var spell *core.Spell // this rank, once registered, for ExpectedHealing
@@ -293,7 +332,13 @@ func (shaman *Shaman) newRiptideSpellConfig(rank int, timer *core.Timer) core.Sp
 	if notes {
 		coefficient, cooldown = 0, RiptideNotesCooldown
 	}
+	if shaman.dec15Tuning() {
+		cooldown = RiptideDec15Cooldown
+	}
 	cooldown -= shaman.riptideCooldownCut
+	tickCoefficient := shaman.riptideTickCoefficient()
+	tickAtOnce := shaman.dec15Tuning()
+	ticks := shaman.riptideTickCount()
 
 	var spell *core.Spell // this rank, once registered, for ExpectedHealing
 	return core.SpellConfig{
@@ -333,7 +378,7 @@ func (shaman *Shaman) newRiptideSpellConfig(rank int, timer *core.Timer) core.Sp
 			},
 			NumberOfTicks:    RiptideTicks,
 			TickLength:       time.Second * 3,
-			BonusCoefficient: RiptideTickCoefficient,
+			BonusCoefficient: tickCoefficient,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				dot.SnapshotHeal(target, tick, isRollover)
 			},
@@ -356,6 +401,10 @@ func (shaman *Shaman) newRiptideSpellConfig(rank int, timer *core.Timer) core.Sp
 			}
 			if hot := spell.Hot(target); hot != nil {
 				hot.Apply(sim)
+				if tickAtOnce {
+					// The tick on application: an extra tick, the five on the period still to come.
+					hot.TickOnce(sim)
+				}
 			}
 		},
 		// For a rotation that casts it when it fits what's missing (APLValueSpellExpectedHealing):
@@ -370,7 +419,7 @@ func (shaman *Shaman) newRiptideSpellConfig(rank int, timer *core.Timer) core.Sp
 				return spell.ExpectedHealing(target, (low+high)/2)
 			}
 			hot := spell.Hot(target)
-			return RiptideTicks * spell.ExpectedHealing(target, tick+hot.BonusCoefficient*spell.HealingPower(target)) * hot.DamageMultiplier
+			return float64(ticks) * spell.ExpectedHealing(target, tick+hot.BonusCoefficient*spell.HealingPower(target)) * hot.DamageMultiplier
 		},
 	}
 }
@@ -395,6 +444,9 @@ func (shaman *Shaman) riptideOn(target *core.Unit) *core.Dot {
 func (shaman *Shaman) riptideChainHealMultiplier(spell *core.Spell, target *core.Unit) float64 {
 	if spell.SpellCode != SpellCode_ShamanChainHeal || shaman.riptideOn(target) == nil {
 		return 1
+	}
+	if shaman.dec15Tuning() {
+		return 1 + RiptideDec15ChainHealBonus
 	}
 	return 1 + RiptideChainHealBonus
 }

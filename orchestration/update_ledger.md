@@ -637,6 +637,30 @@ Open: the Eskhandar night doubling, Aura of Zeal's owner, Shard of the Flame (17
 contents of the removed ItemSetSpell rows 8472-8478, and registering druid sets 2114/2115 once the DB has their pieces.
 
 
+## The December 11 Power Word: Shield hotfix and the December 15 Shaman tuning (build 1.60.1.71427)
+
+The Dec 11 shield line is Blizzard's hotfix post (us.forums.blizzard.com/en/wow/t/2403040, post 24), live since
+that day and so not behind a date switch; wago.tools hotfix push 114738 (build 71346) carries its SpellEffect base
+points. The Shaman lines are Blizzard's class tuning post for December 15 (t/2447984, first post), confirmed live by
+the hotfix post t/2403040/26 and hotfix push 115007 (build 71427, 2026-12-15); the 71427 client still holds the old
+values. They are behind `core.ForeverChangeLive(core.ForeverDec15Tuning)`, so FOREVER_DATE=2026-12-14 plays the old
+game. foreverchanges.pro gives the same lines with Mana Tide's new numbers. Checked 2026-12-16.
+
+| ID | Push | Table | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| PRI-HF-1211 | 114738 | SpellEffect (17 ... 10900) | Power Word: Shield base absorb, ranks 1-6 +30%, 7 +20%, 8 +15%, 9 +7%, rank 10 unchanged: 57 / 112 / 200 / 294 / 378 / 478 / 564 / 680 / 801 / 928 (were 44 / 86 / 154 / 226 / 291 / 368 / 470 / 591 / 749 / 928) | no (the presets cast rank 10) | landed, ungated | sim/priest/healing.go PowerWordShieldRanks; growth a level kept (not in the hotfix) |
+| SHA-DEC15-1 | 115007 | SpellCooldowns 94614 / 94615 | Riptide cooldown 8 sec (was 12) | heal only | landed, gated | sim/shaman/healing.go RiptideDec15Cooldown; the Tier 1 5-piece's 1 sec still comes off (7 sec) |
+| SHA-DEC15-2 | 115007 | SpellEffect (Riptide heal over time) | tick coefficient 0.2 (was 0.1) | heal only | landed, gated | healing.go RiptideDec15TickCoefficient |
+| SHA-DEC15-3 | 115007 | SpellMisc Attributes[5] +0x200 | "an initial tick on application": modelled as one extra tick of the same size at the cast (6 ticks, was 5); the text gives no amount, so this is our reading of the tick-on-apply flag | heal only | landed, gated | healing.go, Riptide's ApplyEffects (TickOnce) |
+| SHA-DEC15-4 | 115007 | SpellEffect (Riptide effect 2) | Chain Heal at the Riptide target +50% (was 25%) | heal only | landed, gated | healing.go RiptideDec15ChainHealBonus |
+| SHA-DEC15-5 | 115007 | SpellEffect (16178 effect 2, curve 129555) | Purification takes 0.1 / 0.2 / 0.3 / 0.4 / 0.5 sec off Healing Wave and Chain Heal casts; its 2-10% healing is unchanged | heal only | landed, gated | sim/shaman/talents.go purificationCastTimeReduction |
+| SHA-DEC15-6 | 115007 | curve 85321 (Tidal Focus 16179) | heal mana cost 2-10% off (was 1-5%); hit unchanged | heal only | landed, gated | talents.go tidalFocusCostCut |
+| SHA-DEC15-7 | 115007 | SpellEffect 693253 / 694604 / 694758 / 1362475 | Mana Tide Totem 25% more mana a tick: 110 / 166 / 246 / 363 (were 88 / 133 / 197 / 290) | Enhancement mana-tide build only, +0.02 DPS (noise); Elemental's mana-tide build unchanged | landed, gated | sim/shaman/water_totems.go ManaTideTotemDec15ManaRestore; the party buff's 290 in sim/core/buffs.go ManaTideTotemAura |
+
+Open: the size of Riptide's initial tick (taken as one normal tick) is our reading of the flag, to check against a
+combat log. The Warden tank and the Elemental and Enhancement presets use no Riptide, Purification or Chain Heal;
+Tidal Focus only touches heals, so none of their DPS moved except the Mana Tide build above.
+
 ## Per-class ledgers
 
 Each section below has five parts:

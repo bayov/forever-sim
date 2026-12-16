@@ -159,6 +159,7 @@ func TestOrcShamanHealAmounts(t *testing.T) {
 // TestOrcShamanHealTalents checks the talents that change a heal's cast, cost, crit and
 // pushback.
 func TestOrcShamanHealTalents(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	castTime := func(talents string, spell func(*EnhancementShaman) *core.Spell) time.Duration {
 		_, enh := healSim(t, 60, talents, 0, 0)
 		return spell(enh).DefaultCast.CastTime
@@ -287,6 +288,7 @@ func TestOrcShamanAncestralHealing(t *testing.T) {
 // mana (client 70790; 385 before). Chain Heal at us while it's up heals 25% more. The client's
 // Riptide healed 799 to 883 at once on top.
 func TestOrcShamanRiptide(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	sim, enh := healSim(t, 60, restoRiptidePurif, 100, 0)
 	if enh.Riptide == nil || enh.Riptide != enh.RiptideRanks[3] {
 		t.Fatal("no Riptide rank 3 with the talent at 60")
@@ -343,6 +345,7 @@ func TestOrcShamanRiptide(t *testing.T) {
 // (sim/core's downranking: 5% a level past 40 + 17). A level 50 knows ranks 1 and 2, and a level
 // 40 rank 1.
 func TestOrcShamanRiptideRanks(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	for _, c := range []struct {
 		level int32
 		ranks int
@@ -408,6 +411,7 @@ func TestOrcShamanRiptideRanks(t *testing.T) {
 // with healing power and Purification. 5 short of it, the line waits; 5 over, it casts. Before
 // 2026-11-03 Riptide had no Expected Healing, so such a line was dropped.
 func TestOrcShamanRiptideExpectedHealing(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	player := newOrcShaman(60, restoRiptidePurif, &proto.EnhancementShaman_Options{})
 	rotation := &proto.APLRotation{}
 	if err := protojson.Unmarshal([]byte(rotationOf(`{"action":{"condition":{"cmp":{"op":"OpGe","lhs":{"healthMissing":{"sourceUnit":{"type":"Self"}}},"rhs":{"spellExpectedHealing":{"spellId":{"spellId":1239243}}}}},"castSpell":{"spellId":{"spellId":1239243}}}}`)), rotation); err != nil {

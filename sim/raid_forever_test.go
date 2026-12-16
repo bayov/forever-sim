@@ -302,19 +302,27 @@ func TestRaidForeverManaTide(t *testing.T) {
 	for i := 0; i < 5; i++ {
 		players = append(players, raidPlayer(t, "mage__arcane"))
 	}
-	rsr := raidOf(t, "mage__arcane", players, 20)
-	rsr.Raid.Parties[0].Buffs = &proto.PartyBuffs{ManaTideTotems: 1}
-	res := runRaid(t, rsr)
-	for i, pl := range res.RaidMetrics.Parties[0].Players {
-		gain := 0.0
-		for _, r := range pl.Resources {
-			if r.Id.GetSpellId() == core.ManaTideTotemActionID.SpellID {
-				gain += r.Gain
+	// 290 a tick before the class tuning of 2026-12-15, 363 (25% more) from it.
+	t.Cleanup(func() { core.ForeverDateForTest("") })
+	for _, c := range []struct {
+		day  string
+		tick int
+	}{{"2026-12-14", 290}, {"", 363}} {
+		core.ForeverDateForTest(c.day)
+		rsr := raidOf(t, "mage__arcane", players, 20)
+		rsr.Raid.Parties[0].Buffs = &proto.PartyBuffs{ManaTideTotems: 1}
+		res := runRaid(t, rsr)
+		for i, pl := range res.RaidMetrics.Parties[0].Players {
+			gain := 0.0
+			for _, r := range pl.Resources {
+				if r.Id.GetSpellId() == core.ManaTideTotemActionID.SpellID {
+					gain += r.Gain
+				}
 			}
-		}
-		// One totem a fight (first at 60 s, 5 min cooldown), 4 ticks of 290.
-		if got := gain / 20; got != 4*290 {
-			t.Errorf("member %d gained %.0f mana from Mana Tide, want %d", i, got, 4*290)
+			// One totem a fight (first at 60 s, 5 min cooldown), 4 ticks.
+			if got := gain / 20; got != float64(4*c.tick) {
+				t.Errorf("FOREVER_DATE %q: member %d gained %.0f mana from Mana Tide, want %d", c.day, i, got, 4*c.tick)
+			}
 		}
 	}
 }

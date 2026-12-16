@@ -46,6 +46,7 @@ func restoSetSim(t *testing.T, ids ...int32) (*core.Simulation, *EnhancementSham
 // Tier 1 2 piece, +10 Spirit (1300960), and nothing else; worn as 4 and 5 pieces the set gives 26
 // healing (9 spell power and 17 healing, 1301093) and 1 sec off Riptide's cooldown (1301713).
 func TestRestorationSyntheticSet(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	for _, id := range []int32{restoSyntheticHead, restoSyntheticChest} {
 		if got := core.ItemsByID[id].SetName; got != shaman.ItemSetRestorationSyntheticPhase1.Name {
 			t.Errorf("item %d is in set %q, want %q", id, got, shaman.ItemSetRestorationSyntheticPhase1.Name)
