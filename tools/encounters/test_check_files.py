@@ -78,5 +78,30 @@ class TestSchools(unittest.TestCase):
         self.assertFalse(BOSSES['gharalis'].get('schools'))
 
 
+class TestDecember15Hotfix(unittest.TestCase):
+    # The December 15 2026 hotfix cut Boiling Scream's periodic damage 20% and Lunar Mark's 10% (and to 4 targets).
+    # Gharalis and Anara are mined from kills of 2026-12-16, after it; before, their ticks were these (5th to 95th
+    # percentile stretched, unmitigated), from the kills of 2026-12-12 and 13.
+    BEFORE = {('gharalis', 1263086, 'Tanks'): (250, 318), ('gharalis', 1263086, 'NotTanks'): (251, 316),
+              ('anara', 1271351, 'NotTanks'): (762, 802)}
+    CUT = {1263086: 0.8, 1271351: 0.9}
+
+    def test_mined_after_the_hotfix(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        for boss in ('gharalis', 'anara'):
+            with open(os.path.join(here, boss + '.json')) as f:
+                d = json.load(f)
+            self.assertEqual(d['warcraftLogs']['mined'], 'tools/encounters/logs/forever_hyjal_tank_dec16.json')
+            for (b, spell, who), (lo, hi) in self.BEFORE.items():
+                if b != boss:
+                    continue
+                ticks = [ev for ev in d['encounter']['raidDamage']
+                         if ev['spellId'] == spell and ev.get('who') == who and ev['minDamage'] < lo]
+                with self.subTest(boss=boss, spell=spell, who=who):
+                    self.assertEqual(len(ticks), 1)
+                    mid, want = (ticks[0]['minDamage'] + ticks[0]['maxDamage']) / 2, (lo + hi) / 2 * self.CUT[spell]
+                    self.assertAlmostEqual(mid / want, 1, delta=0.05)
+
+
 if __name__ == '__main__':
     unittest.main()

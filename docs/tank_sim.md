@@ -94,7 +94,8 @@ Gharalis), Elder Minderel (overlaps Anara), Tracker Stillwind and Council of Tho
 once, too few kills), Nythus and The Wild King (no kills yet).
 
 **The December 11 and 14 changes** (checked 2026-12-16, orchestration/update_ledger.md "The four Hyjal bench
-bosses"): the four files stay calibrated to their Dec 12–13 kills, except that Rotting Spit is now Shadow.
+bosses"): Dusksong and Kathris stay calibrated to their Dec 12–13 kills. Gharalis and Anara are re-mined from 6
+kills each of Dec 16, after the Dec 15 hotfix (last item). Rotting Spit is now Shadow.
 - **Anara's Dec 11 hotfix** (Singularity and Starfall 35% less and resistible, Lunar Venting 35% less, Lunar Mark 4%
   less on 5 targets with 7 s more cooldown, Starfall's first cast 2 s later, Lunar Fire's cooldown 2 s shorter) went
   out before every kill her file was mined from (6 kills, 2026-12-12 and 13), so her numbers already include it.
@@ -106,6 +107,14 @@ bosses"): the four files stay calibrated to their Dec 12–13 kills, except that
   Stormwraith, The Haunted to Kathris the Haunted) match the names the files already took from the logs.
 - **The Dec 14 hotfix** doesn't touch these fights. Well of Sorrow is a Barrow Deeps boss. The Underdusk Frenzies
   (NPC 262443) show up in the same reports but are never an enemy or a damage source in these four fights.
+- **The Dec 15 hotfix** cut Boiling Scream's periodic damage 20% and Lunar Mark's 10%, and moved Lunar Mark to 4
+  targets. Gharalis and Anara are therefore re-mined from 6 kills each of 2026-12-16, with the method above
+  (`tools/encounters/logs/forever_hyjal_*_dec16.json`). In those kills Boiling Scream's tick fell 284 to 225 and
+  Lunar Mark's 782 to 703. The kills were also shorter (Gharalis 210 to 178 s, Anara 167 to 139 s), and the raid took
+  less damage. Two pieces stay hand-set from the first kills: Gharalis's Vicious Bite, which the hotfix didn't touch,
+  and Anara's Gravity Well on the tank, with one hit before and none after. Gharalis's tank-side abilities now deal
+  14% less than the new logs (6% less before). His melee and the total stay within check_files' 5%. The table
+  below is of the first kills.
 
 **How a file is written** (`tools/encounters/from_logs.py --site forever`, README there): the melee as for the
 Classic set below; each of the boss's abilities on the tank that the file keeps at the logs' rate (its hits or

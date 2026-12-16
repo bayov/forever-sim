@@ -1,0 +1,1658 @@
+{
+ "3341": {
+  "name": "Anara Chillwind",
+  "fights": 6,
+  "reports": [
+   "B8mjChTny6FxQtNc:44",
+   "Pd9tx6KaGCnXfRyJ:42",
+   "ahTxXkR9CfPKFv21:39",
+   "4LzaWBJtr3kxNF9C:27",
+   "3MbT2FaxZ8PqCyvD:22",
+   "yXv7WtPYJ6VKbmCA:46"
+  ],
+  "tank_classes": {
+   "Druid": 3,
+   "Paladin": 3
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 139.451,
+  "length_p10": 126.026,
+  "length_p90": 146.067,
+  "tanking_seconds": 503.007,
+  "tanking_median": 86.36574999999999,
+  "stint_median": 48.380250000000004,
+  "lengths": [
+   136.521,
+   126.026,
+   130.951,
+   142.381,
+   146.067,
+   195.912
+  ],
+  "tankings": [
+   54.765,
+   71.568,
+   103.1645,
+   101.1635,
+   60.907,
+   111.439
+  ],
+  "stints": [
+   26.266,
+   52.843,
+   54.3995,
+   58.2495,
+   23.564,
+   43.9175
+  ],
+  "dates": [
+   1797394962334,
+   1797413686169,
+   1797415818829,
+   1797416184154,
+   1797420829640,
+   1797422183158
+  ],
+  "swings": {
+   "miss": 26,
+   "hit": 65,
+   "crit": 3,
+   "crush": 38,
+   "dodge": 44,
+   "parry": 9,
+   "block": 42
+  },
+  "swing_gap_median": 2.004,
+  "hit_median": 1255,
+  "unmitigated_min": 3586,
+  "unmitigated_p05": 3603,
+  "unmitigated_median": 3867,
+  "unmitigated_p95": 4768,
+  "unmitigated_max": 4800,
+  "unmitigated_hits": 65,
+  "unmitigated_rel_p05": 0.9625107112253641,
+  "unmitigated_rel_p95": 1.0379469181838124,
+  "unmitigated_rel_hits": 64,
+  "abilities": {
+   "1293991 tick": {
+    "id": 1293991,
+    "tick": true,
+    "school": "32",
+    "name": null,
+    "per_minute": 2.38565268475389,
+    "outcomes": {
+     "partial resist": 9,
+     "hit": 11
+    },
+    "landed_median": 115.0,
+    "landed_p05": 100,
+    "landed_p95": 134,
+    "unmitigated_p05": 141,
+    "unmitigated_median": 147,
+    "unmitigated_p95": 155,
+    "first_median": 143.0645,
+    "first_tanked_median": 131.6575,
+    "gap_median": 1.0074999999999998,
+    "gap_p10": 1.003,
+    "gap_p90": 1.127
+   },
+   "1270651": {
+    "id": 1270651,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Fire",
+    "per_minute": 1.0735437081392505,
+    "outcomes": {
+     "hit": 6,
+     "resist": 3
+    },
+    "landed_median": 3130.0,
+    "landed_p05": 2552,
+    "landed_p95": 3199,
+    "unmitigated_p05": 3085,
+    "unmitigated_median": 3166.0,
+    "unmitigated_p95": 3232,
+    "first_median": 93.39699999999999,
+    "first_tanked_median": 85.394,
+    "gap_median": 31.583,
+    "gap_p10": 31.526,
+    "gap_p90": 31.612
+   },
+   "1270650": {
+    "id": 1270650,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Fire",
+    "per_minute": 0.8349784396638615,
+    "outcomes": {
+     "hit": 6,
+     "resist": 1
+    },
+    "landed_median": 2750.5,
+    "landed_p05": 2312,
+    "landed_p95": 2847,
+    "unmitigated_p05": 2750,
+    "unmitigated_median": 2815.5,
+    "unmitigated_p95": 2847,
+    "first_median": 9.681999999999999,
+    "first_tanked_median": 19.933,
+    "gap_median": 32.723,
+    "gap_p10": 32.677,
+    "gap_p90": 33.115
+   },
+   "1270830": {
+    "id": 1270830,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Expulsion",
+    "per_minute": 0.7156958054261671,
+    "outcomes": {
+     "partial resist": 6
+    },
+    "landed_median": 2971.5,
+    "landed_p05": 2405,
+    "landed_p95": 3294,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 15.088000000000001,
+    "first_tanked_median": 5.55,
+    "gap_median": 34.005,
+    "gap_p10": 30.228,
+    "gap_p90": 111.535
+   },
+   "1271352 tick": {
+    "id": 1271352,
+    "tick": true,
+    "school": "32",
+    "name": "Umbral Mark",
+    "per_minute": 0.5964131711884725,
+    "outcomes": {
+     "hit": 5
+    },
+    "landed_median": 1711,
+    "landed_p05": 1696,
+    "landed_p95": 1735,
+    "unmitigated_p05": 1696,
+    "unmitigated_median": 1711,
+    "unmitigated_p95": 1735,
+    "first_median": 86.705,
+    "first_tanked_median": 78.67,
+    "gap_median": 3.001,
+    "gap_p10": 2.985,
+    "gap_p90": 25.557
+   },
+   "1271008": {
+    "id": 1271008,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Expulsion",
+    "per_minute": 0.5964131711884725,
+    "outcomes": {
+     "partial resist": 5
+    },
+    "landed_median": 2902,
+    "landed_p05": 2612,
+    "landed_p95": 3428,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 97.393,
+    "first_tanked_median": 91.533,
+    "gap_median": 31.61,
+    "gap_p10": 30.303,
+    "gap_p90": 32.917
+   },
+   "1271100": {
+    "id": 1271100,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Venting",
+    "per_minute": 0.477130536950778,
+    "outcomes": {
+     "partial resist": 2,
+     "hit": 2
+    },
+    "landed_median": 1407.0,
+    "landed_p05": 1327,
+    "landed_p95": 1474,
+    "unmitigated_p05": 1675,
+    "unmitigated_median": 1675.0,
+    "unmitigated_p95": 1675,
+    "first_median": 46.592,
+    "first_tanked_median": 35.344,
+    "gap_median": 70.9795,
+    "gap_p10": 31.601,
+    "gap_p90": 110.358
+   },
+   "1271351 tick": {
+    "id": 1271351,
+    "tick": true,
+    "school": "64",
+    "name": "Lunar Mark",
+    "per_minute": 0.477130536950778,
+    "outcomes": {
+     "hit": 4
+    },
+    "landed_median": 619.0,
+    "landed_p05": 603,
+    "landed_p95": 628,
+    "unmitigated_p05": 686,
+    "unmitigated_median": 703.0,
+    "unmitigated_p95": 713,
+    "first_median": 14.5345,
+    "first_tanked_median": 6.6185,
+    "gap_median": 1.991,
+    "gap_p10": 1.005,
+    "gap_p90": 17.226
+   },
+   "1294848": {
+    "id": 1294848,
+    "tick": false,
+    "school": "64",
+    "name": "Lunar Cascade",
+    "per_minute": 0.238565268475389,
+    "outcomes": {
+     "resist": 1,
+     "hit": 1
+    },
+    "landed_median": 1232,
+    "landed_p05": 1232,
+    "landed_p95": 1232,
+    "unmitigated_p05": 1489,
+    "unmitigated_median": 1489,
+    "unmitigated_p95": 1489,
+    "first_median": 70.1895,
+    "first_tanked_median": 62.179500000000004,
+    "gap_median": 2.998,
+    "gap_p10": 2.988,
+    "gap_p90": 3.007
+   },
+   "1271047": {
+    "id": 1271047,
+    "tick": false,
+    "school": "32",
+    "name": "Umbral Venting",
+    "per_minute": 0.1192826342376945,
+    "outcomes": {
+     "partial resist": 1
+    },
+    "landed_median": 2210,
+    "landed_p05": 2210,
+    "landed_p95": 2210,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 128.907,
+    "first_tanked_median": 117.798,
+    "gap_median": 0,
+    "gap_p10": 0,
+    "gap_p90": 0
+   },
+   "1294728": {
+    "id": 1294728,
+    "tick": false,
+    "school": "64",
+    "name": "Starfall",
+    "per_minute": 0.1192826342376945,
+    "outcomes": {
+     "partial resist": 1
+    },
+    "landed_median": 2800,
+    "landed_p05": 2800,
+    "landed_p95": 2800,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 24.089,
+    "first_tanked_median": 16.079,
+    "gap_median": 18.214,
+    "gap_p10": 18.185,
+    "gap_p90": 19.429
+   }
+  },
+  "swaps": {
+   "kills": [
+    {
+     "report": "B8mjChTny6FxQtNc:44",
+     "seconds": 136.521,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 1.266,
+       "seconds": 7.562,
+       "swings": 5,
+       "health_start": 1,
+       "health_end": 0.7745907184413476
+      },
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 12.007,
+       "seconds": 22.943,
+       "swings": 10,
+       "health_start": 1,
+       "health_end": 0.8139961058298019
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 31.742,
+       "seconds": 1.91,
+       "swings": 1,
+       "health_start": null,
+       "health_end": null
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 43.704,
+       "seconds": 13.355,
+       "swings": 7,
+       "health_start": 1,
+       "health_end": 0.9087160691787882
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 45.689,
+       "seconds": 1.91,
+       "swings": 1,
+       "health_start": null,
+       "health_end": null
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 76.32,
+       "seconds": 13.22,
+       "swings": 7,
+       "health_start": 0.8773508320930862,
+       "health_end": 0.46746042484102285
+      },
+      {
+       "tank": 1,
+       "nth": 2,
+       "start": 89.627,
+       "seconds": 9.304,
+       "swings": 5,
+       "health_start": 0.9121521017065628,
+       "health_end": 0.3864391249570496
+      },
+      {
+       "tank": 0,
+       "nth": 4,
+       "start": 98.128,
+       "seconds": 26.266,
+       "swings": 14,
+       "health_start": 0.8828304694899202,
+       "health_end": 0.8813421729130023
+      },
+      {
+       "tank": 1,
+       "nth": 3,
+       "start": 126.918,
+       "seconds": 6.007,
+       "swings": 3,
+       "health_start": 1,
+       "health_end": 0.0
+      },
+      {
+       "tank": 0,
+       "nth": 5,
+       "start": 133.113,
+       "seconds": 3.897,
+       "swings": 2,
+       "health_start": 0.5919361385468813,
+       "health_end": 0.42362332566635097
+      }
+     ]
+    },
+    {
+     "report": "Pd9tx6KaGCnXfRyJ:42",
+     "seconds": 126.026,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 2.232,
+       "seconds": 7.192,
+       "swings": 4,
+       "health_start": 1,
+       "health_end": 0.9007303622000298
+      },
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 11.0,
+       "seconds": 6.855,
+       "swings": 3,
+       "health_start": 1,
+       "health_end": 0.8904798027688223
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 17.861,
+       "seconds": 18.205,
+       "swings": 9,
+       "health_start": 1,
+       "health_end": 0.8074228648084663
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 44.548,
+       "seconds": 11.87,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 0.8919021429926038
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 75.057,
+       "seconds": 52.843,
+       "swings": 25,
+       "health_start": 0.9297363929451925,
+       "health_end": 0.9035653328276123
+      }
+     ]
+    },
+    {
+     "report": "ahTxXkR9CfPKFv21:39",
+     "seconds": 130.951,
+     "tanks": 1,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 0.82,
+       "seconds": 35.7985,
+       "swings": 15,
+       "health_start": 1,
+       "health_end": 0.9163450243329417
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 43.515,
+       "seconds": 12.9665,
+       "swings": 7,
+       "health_start": 0.7691726799798624,
+       "health_end": 0.8830340661184762
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 78.439,
+       "seconds": 54.3995,
+       "swings": 23,
+       "health_start": 1,
+       "health_end": 0.8852156402080886
+      }
+     ]
+    },
+    {
+     "report": "4LzaWBJtr3kxNF9C:27",
+     "seconds": 142.381,
+     "tanks": 1,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 4.944,
+       "seconds": 30.5825,
+       "swings": 12,
+       "health_start": 1,
+       "health_end": 0.8804655297825911
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 43.523,
+       "seconds": 12.3315,
+       "swings": 6,
+       "health_start": 0.8198496726743716,
+       "health_end": 0.3972359169158652
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 78.626,
+       "seconds": 58.2495,
+       "swings": 23,
+       "health_start": 1,
+       "health_end": 0.8844257657803282
+      }
+     ]
+    },
+    {
+     "report": "3MbT2FaxZ8PqCyvD:22",
+     "seconds": 146.067,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 1.325,
+       "seconds": 7.629,
+       "swings": 4,
+       "health_start": 1,
+       "health_end": 0.8726205583756346
+      },
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 11.566,
+       "seconds": 23.564,
+       "swings": 9,
+       "health_start": 1,
+       "health_end": 0.9344752863481581
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 34.33,
+       "seconds": 2.395,
+       "swings": 1,
+       "health_start": null,
+       "health_end": null
+      },
+      {
+       "tank": 1,
+       "nth": 2,
+       "start": 44.674,
+       "seconds": 2.395,
+       "swings": 1,
+       "health_start": 1,
+       "health_end": 0.8804727157360406
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 46.686,
+       "seconds": 10.9,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 1.0
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 78.817,
+       "seconds": 14.427,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 0.8617273759157982
+      },
+      {
+       "tank": 1,
+       "nth": 3,
+       "start": 95.667,
+       "seconds": 29.409,
+       "swings": 11,
+       "health_start": 1,
+       "health_end": 0.8504917512690355
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 128.376,
+       "seconds": 10.011,
+       "swings": 5,
+       "health_start": 1,
+       "health_end": 0.8559488184913837
+      },
+      {
+       "tank": 0,
+       "nth": 4,
+       "start": 146.045,
+       "seconds": 2.005,
+       "swings": 1,
+       "health_start": 1,
+       "health_end": 0.8563615725931276
+      }
+     ]
+    },
+    {
+     "report": "yXv7WtPYJ6VKbmCA:46",
+     "seconds": 195.912,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 1.087,
+       "seconds": 8.6455,
+       "swings": 7,
+       "health_start": 1,
+       "health_end": 0.8442843316485643
+      },
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 11.248,
+       "seconds": 25.1915,
+       "swings": 9,
+       "health_start": 1,
+       "health_end": 0.6615502686108979
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 44.359,
+       "seconds": 11.2485,
+       "swings": 7,
+       "health_start": 0.7296483492848693,
+       "health_end": 0.9995036399735274
+      },
+      {
+       "tank": 1,
+       "nth": 2,
+       "start": 77.435,
+       "seconds": 15.7985,
+       "swings": 9,
+       "health_start": 0.6972792773416496,
+       "health_end": 0.43026131842133564
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 94.707,
+       "seconds": 43.9175,
+       "swings": 22,
+       "health_start": 0.8458502357197676,
+       "health_end": 0.851880276285495
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 147.611,
+       "seconds": 31.2965,
+       "swings": 12,
+       "health_start": 0.9255564082885649,
+       "health_end": 0.6399517596754741
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 186.528,
+       "seconds": 11.0335,
+       "swings": 7,
+       "health_start": 0.5140883675035632,
+       "health_end": 0.2728867448744655
+      }
+     ]
+    }
+   ],
+   "tanks_median": 2.0,
+   "stints_median": 6.0,
+   "stint_seconds": [
+    7.562,
+    22.943,
+    1.91,
+    13.355,
+    1.91,
+    13.22,
+    9.304,
+    26.266,
+    6.007,
+    3.897,
+    7.192,
+    6.855,
+    18.205,
+    11.87,
+    52.843,
+    35.7985,
+    12.9665,
+    54.3995,
+    30.5825,
+    12.3315,
+    58.2495,
+    7.629,
+    23.564,
+    2.395,
+    2.395,
+    10.9,
+    14.427,
+    29.409,
+    10.011,
+    2.005,
+    8.6455,
+    25.1915,
+    11.2485,
+    15.7985,
+    43.9175,
+    31.2965,
+    11.0335
+   ],
+   "retake_health": [
+    1,
+    0.8773508320930862,
+    0.9121521017065628,
+    0.8828304694899202,
+    1,
+    0.5919361385468813,
+    1,
+    1,
+    0.9297363929451925,
+    0.7691726799798624,
+    1,
+    0.8198496726743716,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.7296483492848693,
+    0.6972792773416496,
+    0.8458502357197676,
+    0.9255564082885649,
+    0.5140883675035632
+   ],
+   "handoff_health": [
+    0.7745907184413476,
+    0.8139961058298019,
+    0.9087160691787882,
+    0.46746042484102285,
+    0.3864391249570496,
+    0.8813421729130023,
+    0.0,
+    0.42362332566635097,
+    0.9007303622000298,
+    0.8904798027688223,
+    0.8074228648084663,
+    0.8919021429926038,
+    0.9035653328276123,
+    0.9163450243329417,
+    0.8830340661184762,
+    0.8852156402080886,
+    0.8804655297825911,
+    0.3972359169158652,
+    0.8844257657803282,
+    0.8726205583756346,
+    0.9344752863481581,
+    0.8804727157360406,
+    1.0,
+    0.8617273759157982,
+    0.8504917512690355,
+    0.8559488184913837,
+    0.8563615725931276,
+    0.8442843316485643,
+    0.6615502686108979,
+    0.9995036399735274,
+    0.43026131842133564,
+    0.851880276285495,
+    0.6399517596754741,
+    0.2728867448744655
+   ]
+  },
+  "heal_states": {
+   "tanking": {
+    "seconds": 520.5,
+    "gross_ps": 837.3621517771373,
+    "effective_ps": 516.2247838616714,
+    "damage_ps": 578.5513928914505
+   },
+   "off": {
+    "seconds": 359.0,
+    "gross_ps": 484.0891364902507,
+    "effective_ps": 119.49025069637884,
+    "damage_ps": 151.14206128133705
+   },
+   "bleeds": []
+  },
+  "dtps": 592.4947366537642,
+  "boss_dtps": 615.8085275155216,
+  "hps_effective": 527.7660151846793,
+  "hps_total": 873.3357587468962,
+  "absorbs_ps": 70.65110425898645,
+  "hps_raw": 943.9868630058826,
+  "own_share": 0.06113445665089894,
+  "heals_ps": 1.4989851035870276,
+  "healers_median": 4.0,
+  "deaths": 0,
+  "healers_hps": 890.5959559210905,
+  "healers_heals_ps": 1.2624078790156001,
+  "file_healing": {
+   "healers": 4.0,
+   "hpsEach": 222.64898898027263,
+   "castSeconds": 3.168548031496063
+  }
+ },
+ "3345": {
+  "name": "Gharalis the Abyssal",
+  "fights": 6,
+  "reports": [
+   "B8mjChTny6FxQtNc:48",
+   "Pd9tx6KaGCnXfRyJ:10",
+   "4LzaWBJtr3kxNF9C:10",
+   "yXv7WtPYJ6VKbmCA:12",
+   "ahTxXkR9CfPKFv21:26",
+   "x8qcKnCWDwtg16XL:23"
+  ],
+  "tank_classes": {
+   "Druid": 2,
+   "Paladin": 3,
+   "Warrior": 1
+  },
+  "difficulty": [
+   3
+  ],
+  "length_median": 178.095,
+  "length_p10": 159.708,
+  "length_p90": 181.893,
+  "tanking_seconds": 421.578,
+  "tanking_median": 62.5475,
+  "stint_median": 26.798000000000002,
+  "lengths": [
+   175.526,
+   180.664,
+   163.556,
+   181.893,
+   159.708,
+   215.74
+  ],
+  "tankings": [
+   64.082,
+   66.343,
+   57.567,
+   56.24,
+   61.013,
+   116.333
+  ],
+  "stints": [
+   28.768,
+   41.313,
+   24.828,
+   19.021,
+   15.332,
+   28.82
+  ],
+  "dates": [
+   1797395541078,
+   1797409336065,
+   1797412209123,
+   1797412991470,
+   1797413627586,
+   1797417989335
+  ],
+  "swings": {
+   "crush": 21,
+   "dodge": 40,
+   "hit": 31,
+   "miss": 25,
+   "block": 59,
+   "parry": 25,
+   "crit": 1
+  },
+  "swing_gap_median": 2.004,
+  "hit_median": 1457,
+  "unmitigated_min": 4517,
+  "unmitigated_p05": 4552,
+  "unmitigated_median": 4800,
+  "unmitigated_p95": 5303,
+  "unmitigated_max": 5903,
+  "unmitigated_hits": 31,
+  "unmitigated_rel_p05": 0.9548673501744002,
+  "unmitigated_rel_p95": 1.0842363524841545,
+  "unmitigated_rel_hits": 25,
+  "abilities": {
+   "1263086 tick": {
+    "id": 1263086,
+    "tick": true,
+    "school": "1",
+    "name": "Boiling Scream",
+    "per_minute": 25.47571267950415,
+    "outcomes": {
+     "hit": 179
+    },
+    "landed_median": 72,
+    "landed_p05": 55,
+    "landed_p95": 90,
+    "unmitigated_p05": 203,
+    "unmitigated_median": 225,
+    "unmitigated_p95": 247,
+    "first_median": 14.023,
+    "first_tanked_median": 12.8595,
+    "gap_median": 2.001,
+    "gap_p10": 1.989,
+    "gap_p90": 2.013
+   },
+   "1263129 tick": {
+    "id": 1263129,
+    "tick": true,
+    "school": "1",
+    "name": "Vicious Bite",
+    "per_minute": 24.764100593484482,
+    "outcomes": {
+     "hit": 174
+    },
+    "landed_median": 426.0,
+    "landed_p05": 325,
+    "landed_p95": 533,
+    "unmitigated_p05": 1375,
+    "unmitigated_median": 1443.0,
+    "unmitigated_p95": 1443,
+    "first_median": 20.662,
+    "first_tanked_median": 19.1515,
+    "gap_median": 1.9895,
+    "gap_p10": 1.002,
+    "gap_p90": 2.005
+   },
+   "1263129": {
+    "id": 1263129,
+    "tick": false,
+    "school": "1",
+    "name": "Vicious Bite",
+    "per_minute": 3.558060430098345,
+    "outcomes": {
+     "hit": 12,
+     "dodge": 3,
+     "miss": 3,
+     "block": 4,
+     "parry": 3
+    },
+    "landed_median": 4016.0,
+    "landed_p05": 3316,
+    "landed_p95": 4458,
+    "unmitigated_p05": 11722,
+    "unmitigated_median": 12308.0,
+    "unmitigated_p95": 12308,
+    "first_median": 20.662,
+    "first_tanked_median": 19.1515,
+    "gap_median": 1.9895,
+    "gap_p10": 1.002,
+    "gap_p90": 2.005
+   },
+   "1263086": {
+    "id": 1263086,
+    "tick": false,
+    "school": "1",
+    "name": "Boiling Scream",
+    "per_minute": 1.8501914236511394,
+    "outcomes": {
+     "hit": 12,
+     "miss": 1
+    },
+    "landed_median": 415.5,
+    "landed_p05": 323,
+    "landed_p95": 554,
+    "unmitigated_p05": 1298,
+    "unmitigated_median": 1417.5,
+    "unmitigated_p95": 1474,
+    "first_median": 14.023,
+    "first_tanked_median": 12.8595,
+    "gap_median": 2.001,
+    "gap_p10": 1.989,
+    "gap_p90": 2.013
+   },
+   "1263733": {
+    "id": 1263733,
+    "tick": false,
+    "school": "32",
+    "name": "Rotting Spit",
+    "per_minute": 0.5692896688157352,
+    "outcomes": {
+     "resist": 1,
+     "miss": 1,
+     "hit": 2
+    },
+    "landed_median": 1577.5,
+    "landed_p05": 1539,
+    "landed_p95": 1616,
+    "unmitigated_p05": 1861,
+    "unmitigated_median": 1907.5,
+    "unmitigated_p95": 1954,
+    "first_median": 14.525,
+    "first_tanked_median": 13.754999999999999,
+    "gap_median": 17.888,
+    "gap_p10": 1.679,
+    "gap_p90": 55.997
+   },
+   "1263738 tick": {
+    "id": 1263738,
+    "tick": true,
+    "school": "32",
+    "name": "Rotting Spit",
+    "per_minute": 0.2846448344078676,
+    "outcomes": {
+     "partial resist": 2
+    },
+    "landed_median": 611.0,
+    "landed_p05": 573,
+    "landed_p95": 649,
+    "unmitigated_p05": 0,
+    "unmitigated_median": 0,
+    "unmitigated_p95": 0,
+    "first_median": 37.0065,
+    "first_tanked_median": 27.075,
+    "gap_median": 2.853,
+    "gap_p10": 1.005,
+    "gap_p90": 30.937
+   }
+  },
+  "swaps": {
+   "kills": [
+    {
+     "report": "B8mjChTny6FxQtNc:48",
+     "seconds": 175.526,
+     "tanks": 1,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 1.465,
+       "seconds": 6.191,
+       "swings": 4,
+       "health_start": 1,
+       "health_end": 0.8009741577594371
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 16.287,
+       "seconds": 9.874,
+       "swings": 5,
+       "health_start": 1,
+       "health_end": 0.6161547828439995
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 30.346,
+       "seconds": 9.23,
+       "swings": 5,
+       "health_start": 0.7314977675551346,
+       "health_end": 0.6125693410905155
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 64.09,
+       "seconds": 6.017,
+       "swings": 3,
+       "health_start": 0.7258151806250845,
+       "health_end": 0.714179407387363
+      },
+      {
+       "tank": 0,
+       "nth": 4,
+       "start": 106.785,
+       "seconds": 2.001,
+       "swings": 1,
+       "health_start": null,
+       "health_end": null
+      },
+      {
+       "tank": 0,
+       "nth": 5,
+       "start": 115.654,
+       "seconds": 28.768,
+       "swings": 15,
+       "health_start": 0.9998647003111892,
+       "health_end": 0.9362061967257476
+      },
+      {
+       "tank": 0,
+       "nth": 6,
+       "start": 150.801,
+       "seconds": 2.001,
+       "swings": 1,
+       "health_start": 0.5932214855905832,
+       "health_end": 0.5190772561223109
+      }
+     ]
+    },
+    {
+     "report": "Pd9tx6KaGCnXfRyJ:10",
+     "seconds": 180.664,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 4.876,
+       "seconds": 4.0095,
+       "swings": 2,
+       "health_start": 1,
+       "health_end": 0.8668358160091668
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 15.792,
+       "seconds": 10.0305,
+       "swings": 5,
+       "health_start": 1,
+       "health_end": 0.35439515468980193
+      },
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 25.809,
+       "seconds": 2.004,
+       "swings": 1,
+       "health_start": null,
+       "health_end": null
+      },
+      {
+       "tank": 1,
+       "nth": 2,
+       "start": 35.627,
+       "seconds": 8.0255,
+       "swings": 4,
+       "health_start": 0.9529382877721395,
+       "health_end": 0.42502864625961695
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 43.652,
+       "seconds": 21.022,
+       "swings": 9,
+       "health_start": 0.9798027688223023,
+       "health_end": 0.6563626019343827
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 102.09,
+       "seconds": 2.004,
+       "swings": 1,
+       "health_start": 1,
+       "health_end": 0.6931538023895316
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 111.027,
+       "seconds": 41.313,
+       "swings": 17,
+       "health_start": 0.9535368860231367,
+       "health_end": 0.48776787407547884
+      }
+     ]
+    },
+    {
+     "report": "4LzaWBJtr3kxNF9C:10",
+     "seconds": 163.556,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 0.543,
+       "seconds": 9.6275,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 0.8614382583868665
+      },
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 16.218,
+       "seconds": 12.996,
+       "swings": 6,
+       "health_start": 0.994199535962877,
+       "health_end": 0.9730692741133576
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 33.492,
+       "seconds": 12.8065,
+       "swings": 6,
+       "health_start": 0.9802819414703783,
+       "health_end": 0.5818165596002856
+      },
+      {
+       "tank": 1,
+       "nth": 2,
+       "start": 52.357,
+       "seconds": 5.3525,
+       "swings": 3,
+       "health_start": 0.9669878658101356,
+       "health_end": 0.5835117773019272
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 93.496,
+       "seconds": 19.743,
+       "swings": 7,
+       "health_start": 1,
+       "health_end": 0.7437023533311237
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 119.164,
+       "seconds": 24.828,
+       "swings": 10,
+       "health_start": 0.759115014915479,
+       "health_end": 0.3615346370566788
+      }
+     ]
+    },
+    {
+     "report": "yXv7WtPYJ6VKbmCA:12",
+     "seconds": 181.893,
+     "tanks": 2,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 0.871,
+       "seconds": 8.398,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 0.8266049625836943
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 16.195,
+       "seconds": 11.948,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 0.784757778653013
+      },
+      {
+       "tank": 1,
+       "nth": 0,
+       "start": 31.816,
+       "seconds": 12.382,
+       "swings": 6,
+       "health_start": 0.9980643079901065,
+       "health_end": 0.1648564361759329
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 44.147,
+       "seconds": 1.834,
+       "swings": 1,
+       "health_start": null,
+       "health_end": null
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 52.073,
+       "seconds": 11.758,
+       "swings": 7,
+       "health_start": 1,
+       "health_end": 0.7746159905474597
+      },
+      {
+       "tank": 1,
+       "nth": 1,
+       "start": 102.897,
+       "seconds": 2.397,
+       "swings": 1,
+       "health_start": 1,
+       "health_end": 0.7599741907732014
+      },
+      {
+       "tank": 0,
+       "nth": 4,
+       "start": 110.544,
+       "seconds": 19.021,
+       "swings": 9,
+       "health_start": 0.9016345017723513,
+       "health_end": 0.5059078377313904
+      },
+      {
+       "tank": 1,
+       "nth": 2,
+       "start": 129.77,
+       "seconds": 9.601,
+       "swings": 4,
+       "health_start": 1,
+       "health_end": 0.9898913861705559
+      },
+      {
+       "tank": 1,
+       "nth": 3,
+       "start": 146.841,
+       "seconds": 4.801,
+       "swings": 2,
+       "health_start": 1,
+       "health_end": 0.3663834820948489
+      },
+      {
+       "tank": 0,
+       "nth": 5,
+       "start": 151.648,
+       "seconds": 3.281,
+       "swings": 2,
+       "health_start": 0.9668176447420245,
+       "health_end": 0.7783576211106735
+      }
+     ]
+    },
+    {
+     "report": "ahTxXkR9CfPKFv21:26",
+     "seconds": 159.708,
+     "tanks": 1,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 1.191,
+       "seconds": 7.385,
+       "swings": 5,
+       "health_start": 1,
+       "health_end": 0.7321222606689735
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 16.49,
+       "seconds": 10.676,
+       "swings": 5,
+       "health_start": 0.9921184159938485,
+       "health_end": 0.6757016532103037
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 32.047,
+       "seconds": 13.626,
+       "swings": 7,
+       "health_start": 0.9659746251441753,
+       "health_end": 0.9915417147251058
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 52.859,
+       "seconds": 2.006,
+       "swings": 1,
+       "health_start": 1,
+       "health_end": 0.8274702037677816
+      },
+      {
+       "tank": 0,
+       "nth": 4,
+       "start": 88.532,
+       "seconds": 2.006,
+       "swings": 1,
+       "health_start": 1,
+       "health_end": 0.8020953479430988
+      },
+      {
+       "tank": 0,
+       "nth": 5,
+       "start": 97.558,
+       "seconds": 15.332,
+       "swings": 8,
+       "health_start": 1,
+       "health_end": 0.7557855822550832
+      },
+      {
+       "tank": 0,
+       "nth": 6,
+       "start": 127.439,
+       "seconds": 9.982,
+       "swings": 3,
+       "health_start": 0.7049907578558225,
+       "health_end": 0.9912533640907343
+      }
+     ]
+    },
+    {
+     "report": "x8qcKnCWDwtg16XL:23",
+     "seconds": 215.74,
+     "tanks": 1,
+     "stints": [
+      {
+       "tank": 0,
+       "nth": 0,
+       "start": 1.06,
+       "seconds": 9.207,
+       "swings": 4,
+       "health_start": 1,
+       "health_end": 0.8106463143657617
+      },
+      {
+       "tank": 0,
+       "nth": 1,
+       "start": 15.16,
+       "seconds": 12.059,
+       "swings": 6,
+       "health_start": 1,
+       "health_end": 0.6077673654719351
+      },
+      {
+       "tank": 0,
+       "nth": 2,
+       "start": 34.991,
+       "seconds": 28.82,
+       "swings": 12,
+       "health_start": 0.720510095642933,
+       "health_end": 0.27543232537919043
+      },
+      {
+       "tank": 0,
+       "nth": 3,
+       "start": 70.734,
+       "seconds": 11.44,
+       "swings": 7,
+       "health_start": 1,
+       "health_end": 0.8328663897208
+      },
+      {
+       "tank": 0,
+       "nth": 4,
+       "start": 119.503,
+       "seconds": 2.854,
+       "swings": 2,
+       "health_start": 1,
+       "health_end": 0.8235919234856536
+      },
+      {
+       "tank": 0,
+       "nth": 5,
+       "start": 126.926,
+       "seconds": 27.917,
+       "swings": 13,
+       "health_start": 0.9607767365471935,
+       "health_end": 0.6039996135639069
+      },
+      {
+       "tank": 0,
+       "nth": 6,
+       "start": 161.502,
+       "seconds": 24.036,
+       "swings": 12,
+       "health_start": 1,
+       "health_end": 0.7037001255917302
+      }
+     ]
+    }
+   ],
+   "tanks_median": 1.5,
+   "stints_median": 7.0,
+   "stint_seconds": [
+    6.191,
+    9.874,
+    9.23,
+    6.017,
+    2.001,
+    28.768,
+    2.001,
+    4.0095,
+    10.0305,
+    2.004,
+    8.0255,
+    21.022,
+    2.004,
+    41.313,
+    9.6275,
+    12.996,
+    12.8065,
+    5.3525,
+    19.743,
+    24.828,
+    8.398,
+    11.948,
+    12.382,
+    1.834,
+    11.758,
+    2.397,
+    19.021,
+    9.601,
+    4.801,
+    3.281,
+    7.385,
+    10.676,
+    13.626,
+    2.006,
+    2.006,
+    15.332,
+    9.982,
+    9.207,
+    12.059,
+    28.82,
+    11.44,
+    2.854,
+    27.917,
+    24.036
+   ],
+   "retake_health": [
+    1,
+    0.7314977675551346,
+    0.7258151806250845,
+    0.9998647003111892,
+    0.5932214855905832,
+    1,
+    0.9529382877721395,
+    0.9798027688223023,
+    1,
+    0.9535368860231367,
+    0.9802819414703783,
+    0.9669878658101356,
+    1,
+    0.759115014915479,
+    1,
+    1,
+    1,
+    0.9016345017723513,
+    1,
+    1,
+    0.9668176447420245,
+    0.9921184159938485,
+    0.9659746251441753,
+    1,
+    1,
+    1,
+    0.7049907578558225,
+    1,
+    0.720510095642933,
+    1,
+    1,
+    0.9607767365471935,
+    1
+   ],
+   "handoff_health": [
+    0.8009741577594371,
+    0.6161547828439995,
+    0.6125693410905155,
+    0.714179407387363,
+    0.9362061967257476,
+    0.5190772561223109,
+    0.8668358160091668,
+    0.35439515468980193,
+    0.42502864625961695,
+    0.6563626019343827,
+    0.6931538023895316,
+    0.48776787407547884,
+    0.8614382583868665,
+    0.9730692741133576,
+    0.5818165596002856,
+    0.5835117773019272,
+    0.7437023533311237,
+    0.3615346370566788,
+    0.8266049625836943,
+    0.784757778653013,
+    0.1648564361759329,
+    0.7746159905474597,
+    0.7599741907732014,
+    0.5059078377313904,
+    0.9898913861705559,
+    0.3663834820948489,
+    0.7783576211106735,
+    0.7321222606689735,
+    0.6757016532103037,
+    0.9915417147251058,
+    0.8274702037677816,
+    0.8020953479430988,
+    0.7557855822550832,
+    0.9912533640907343,
+    0.8106463143657617,
+    0.6077673654719351,
+    0.27543232537919043,
+    0.8328663897208,
+    0.8235919234856536,
+    0.6039996135639069,
+    0.7037001255917302
+   ]
+  },
+  "heal_states": {
+   "tanking": {
+    "seconds": 269.5,
+    "gross_ps": 620.6641929499073,
+    "effective_ps": 392.4935064935065,
+    "damage_ps": 637.5732838589981
+   },
+   "off": {
+    "seconds": 454.0,
+    "gross_ps": 543.420704845815,
+    "effective_ps": 348.49118942731275,
+    "damage_ps": 314.2488986784141
+   },
+   "tanking_bleeding": {
+    "seconds": 198.5,
+    "gross_ps": 978.8110831234256,
+    "effective_ps": 885.7732997481108,
+    "damage_ps": 982.8866498740554
+   },
+   "off_bleeding": {
+    "seconds": 157.0,
+    "gross_ps": 830.9044585987261,
+    "effective_ps": 660.8152866242038,
+    "damage_ps": 559.6305732484077
+   },
+   "bleeds": [
+    1263129
+   ]
+  },
+  "dtps": 826.7888741822392,
+  "boss_dtps": 847.2595818567384,
+  "hps_effective": 630.1064097272629,
+  "hps_total": 786.8959006399765,
+  "absorbs_ps": 94.58273439316093,
+  "hps_raw": 881.4786350331375,
+  "own_share": 0.03589278285876203,
+  "heals_ps": 1.259553392254814,
+  "healers_median": 4.0,
+  "deaths": 0,
+  "healers_hps": 853.2347513390168,
+  "healers_heals_ps": 1.0769062901764324,
+  "file_healing": {
+   "healers": 4.0,
+   "hpsEach": 213.3086878347542,
+   "castSeconds": 3.714343612334802
+  }
+ }
+}

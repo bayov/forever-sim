@@ -67,16 +67,18 @@ func TestCarrySearchCaps(t *testing.T) {
 
 // Dusksong's own line leaves out Ruination's kills, damage the raid side leaves out as unhealable:
 // 6.67 deaths a kill in the logs, 11 of them in 6 kills to Ruination. Every scored boss shares the
-// pooled lines: (9 + 8 + 29 + 28) other deaths in 22 kills, net of Ruination, and the tanks' 4.
+// pooled lines: (2 + 8 + 29 + 14) other deaths in 22 kills, net of Ruination, and the tanks' 3 (Kathris 1,
+// Anara 2). Gharalis and Anara are their 6 kills of 2026-12-16, after the December 15 hotfix (they were 9 and 28
+// other deaths, and the tanks 4, in the first kills).
 func TestPooledLines(t *testing.T) {
 	tank, other, err := PooledDeaths("../encounters")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := 74.0 / 22; math.Abs(other-want) > 1e-9 {
+	if want := 53.0 / 22; math.Abs(other-want) > 1e-9 {
 		t.Errorf("pooled other deaths %.4f a kill, want %.4f", other, want)
 	}
-	if want := 4.0 / 22; math.Abs(tank-want) > 1e-9 {
+	if want := 3.0 / 22; math.Abs(tank-want) > 1e-9 {
 		t.Errorf("pooled tank deaths %.4f a kill, want %.4f", tank, want)
 	}
 	for _, boss := range ScoredBosses {

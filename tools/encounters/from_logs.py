@@ -57,7 +57,10 @@ BOSSES = {
     # the gaps' 90th percentile with those handoffs on, both fit in the tank bench (warrior Balanced, 100 to 150
     # fights a setting, 2026-12-14): see handoff_text.
     'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True, 'log': [1263733, 1263738],
-                 'handoff': 0.1, 'gap90': 76.0},
+                 'handoff': 0.1, 'gap90': 76.0,
+                 # raid_from_logs.py leaves this off the non-tanks: the tank side has his swings.
+                 'raid_skip': {1: 'his melee on players the logs don\'t call tanks (a third tank taking him for a few '
+                                  'swings at a swap, in 3 of the 6 kills of 2026-12-16): his swings are the tank side\'s'}},
     # Rotting Spit (1263733, 1263738) takes Warcraft Logs' school, Shadow: the 1.60.1.71427 client's SpellMisc
     # SchoolMask is 32 for both (1263733 was 8, Nature, in 71346; 1263738 was already 32), and every kill since
     # 2026-12-12 logs both as Shadow. Until 2026-12-16 'schools' set both to Nature from the tooltip text.
@@ -79,7 +82,10 @@ BOSSES = {
                               'targets, in 2 of the 6 kills, which no healer can prevent, so it only made every healer\'s carry the same'}},
     # Raids trade Anara between two tanks too (5 of the 6 kills, 3 to 8 swaps), so 'swap'.
     'anara': {'ids': {'forever': 3341}, 'length': 'tanking', 'weapon': {}, 'swap': True,
-              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352, 1294928]},
+              # Gravity Well 1294928 is set by hand (not in 'log'): it hit her main tank once in the 6 kills of
+              # 2026-12-12 and 13 and never in the 6 after the December 15 hotfix (which didn't change it), so it
+              # keeps the first kills' hit and rate (anara.json abilitiesSource).
+              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352]},
     # The Classic bosses the benches used until 2026-12-13 (tools/encounters/classic).
     'magmadar': {'ids': {'sod': 100664, 'anniversary': 50664, 'era': 50664}, 'length': 'fight', 'weapon': {}},
     'golemagg': {'ids': {'sod': 100670, 'anniversary': 50670, 'era': 50670}, 'length': 'fight',
