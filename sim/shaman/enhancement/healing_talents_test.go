@@ -34,6 +34,7 @@ func resto(idx, points int, after string) string {
 // Forever client curve (70338, the same in 70425). The other healing tests only check the
 // top rank, so a wrong value for a lower rank would get past them.
 func TestOrcShamanHealTalentPoints(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	near := func(a, b float64) bool { return math.Abs(a-b) < 1e-9 }
 
 	// Improved Healing Wave (16182): 0.1 sec off Healing Wave a point, nothing else.

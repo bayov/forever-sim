@@ -133,6 +133,7 @@ func TestOrcShamanChainHealAmount(t *testing.T) {
 // Attributes_8 has 0x200, the periodic crit flag), for 1.5 times, and Tidal Mastery's crit
 // (16194: aura 107 on mask word 2 0x10, Riptide's) reaches them.
 func TestOrcShamanRiptideTickCrits(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	// Every tick crits: 5 of 161 + 10% of healing power, Purification's 10%, 1.5 times.
 	sim, enh := healSim(t, 60, restoRiptidePurif, 100, 200)
 	healOnce(t, sim, enh, enh.Riptide, 1, 0)
@@ -180,6 +181,7 @@ func TestOrcShamanRiptideTickCrits(t *testing.T) {
 // 16176 0x15550, 408510 0x362a8) leave out periodic heals (0x40000). A Lesser Healing Wave
 // crit after does both.
 func TestOrcShamanRiptideTickCritsProcNothing(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	// Ancestral Healing 3, Water Shield, Purification 5 and Riptide.
 	sim, enh := healSim(t, 60, "--0000003010000051", 0, 200)
 	fortitude := enh.GetAura("Ancestral Fortitude")
@@ -249,6 +251,7 @@ func TestOrcShamanNaturesSwiftnessKept(t *testing.T) {
 // 0x80000) and its heal (5672-10461, 0x2000): the totem costs its 80 mana (SpellPower of
 // 10463), and the heal's crit and multiplier stay as without them.
 func TestOrcShamanHealingStreamNoTidalTalents(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	_, plain := healSim(t, 60, "", 0, 0)
 	// Tidal Focus 5 and Tidal Mastery 5.
 	_, enh := healSim(t, 60, "--0500000005", 0, 0)

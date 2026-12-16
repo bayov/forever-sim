@@ -262,6 +262,7 @@ func TestOrcShamanManaSpring(t *testing.T) {
 // after the cast. We look at the mana a moment before and after the tick, so the regen in
 // between is under 0.1 mana.
 func TestOrcShamanManaTideRanks(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	for _, c := range []struct {
 		level int32
 		rank  int
@@ -297,6 +298,7 @@ func TestOrcShamanManaTideRanks(t *testing.T) {
 // The totem stands for 13 sec, as in the Forever client (shaman_audit.md 7.1), so the water
 // slot stays taken a second after the last tick, with no fifth tick.
 func TestOrcShamanManaTide(t *testing.T) {
+	beforeDec15(t) // the values before the class tuning of 2026-12-15 (dec15_test.go has the new ones)
 	// Mana Tide Totem.
 	sim, enh := newShamanSim(newOrcShaman(60, "--000000000001", &proto.EnhancementShaman_Options{}), &proto.Debuffs{}, 30)
 	full := enh.ManaRegenPerSecondWhileNotCasting()

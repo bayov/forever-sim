@@ -236,6 +236,11 @@ const ManaTideTotemRanks = 4
 // lower values (they were 197 and 290 at 48 and 58).
 var ManaTideTotemSpellId = [ManaTideTotemRanks + 1]int32{0, 16190, 17354, 17359, 1325256}
 var ManaTideTotemManaRestore = [ManaTideTotemRanks + 1]float64{0, 88, 133, 197, 290}
+
+// ManaTideTotemDec15ManaRestore is each rank's mana a tick from the class tuning of 2026-12-15,
+// 25% more (Blizzard's post t/2447984 and hotfix post t/2403040/26, "all ranks"; hotfix push
+// 115007's SpellEffect rows 693253 / 694604 / 694758 / 1362475). Behind core.ForeverDec15Tuning.
+var ManaTideTotemDec15ManaRestore = [ManaTideTotemRanks + 1]float64{0, 110, 166, 246, 363}
 var ManaTideTotemManaCost = [ManaTideTotemRanks + 1]float64{0, 10, 20, 30, 60}
 var ManaTideTotemLevel = [ManaTideTotemRanks + 1]int{0, 1, 38, 48, 58}
 
@@ -268,6 +273,9 @@ func (shaman *Shaman) registerManaTideTotemSpell() {
 func (shaman *Shaman) newManaTideTotemSpellConfig(rank int, cooldown *core.Timer) core.SpellConfig {
 	spellId := ManaTideTotemSpellId[rank]
 	manaRestore := ManaTideTotemManaRestore[rank]
+	if shaman.dec15Tuning() {
+		manaRestore = ManaTideTotemDec15ManaRestore[rank]
+	}
 	duration := core.ManaTideTotemDuration
 
 	var players []*core.Character

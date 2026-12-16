@@ -85,7 +85,7 @@ func (shaman *Shaman) ApplyTalents() {
 	if shaman.Talents.TidalFocus > 0 {
 		shaman.OnSpellRegistered(func(spell *core.Spell) {
 			if spell.Flags.Matches(SpellFlagShaman) && spell.ProcMask.Matches(core.ProcMaskSpellHealing) && spell.Cost != nil {
-				spell.Cost.Factor *= 1 - .01*float64(shaman.Talents.TidalFocus)
+				spell.Cost.Factor *= 1 - shaman.tidalFocusCostCut()
 			}
 		})
 
@@ -949,6 +949,27 @@ func (shaman *Shaman) healingWayMultiplier() float64 {
 // the same kind (shaman_audit.md 5.6).
 func (shaman *Shaman) purificationMultiplier() float64 {
 	return 1 + .02*float64(shaman.Talents.Purification)
+}
+
+// purificationCastTimeReduction is Purification's 0.1 sec off Healing Wave's and Chain Heal's
+// cast a point, from the class tuning of 2026-12-15 (Blizzard's post t/2447984; hotfix push 115007
+// adds 16178's effect 2, a flat cast time modifier of -500 ms on curve 129555: -100 to -500 ms by
+// rank). Its 2% more healing a point stays. Behind core.ForeverDec15Tuning.
+func (shaman *Shaman) purificationCastTimeReduction() time.Duration {
+	if !shaman.dec15Tuning() {
+		return 0
+	}
+	return time.Duration(shaman.Talents.Purification) * 100 * time.Millisecond
+}
+
+// tidalFocusCostCut is Tidal Focus's share off our healing spells' mana: 2% a point from the
+// class tuning of 2026-12-15 (Blizzard's post t/2447984; hotfix push 115007 moves 16179's curve
+// 85321 to -2 / -4 / -6 / -8 / -10), 1% before. Its hit chance is unchanged.
+func (shaman *Shaman) tidalFocusCostCut() float64 {
+	if shaman.dec15Tuning() {
+		return .02 * float64(shaman.Talents.TidalFocus)
+	}
+	return .01 * float64(shaman.Talents.TidalFocus)
 }
 
 // healingFocusChance is Healing Focus's chance for a hit not to push back a heal: 23, 47 and

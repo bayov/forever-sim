@@ -696,6 +696,16 @@ The class generators in orchestration/tools/healers write them (priest_tuning/pr
 druid_restoration_apl.py's `rg_low=0.95`, paladin_holy_requests.py's tank defaults). A re-tuned preset is also a
 stand-in (the Holy priest and the paladin), so every tank healer's bench moved with them.
 
+**The Shaman on the Dec 15 tuning** (Riptide 8 sec, 0.2 a tick, a tick at the cast, Chain Heal +50%;
+Purification's 0.5 sec off Healing Wave and Chain Heal; Tidal Focus 10%; Mana Tide 25% more): the same variants
+(every gate 20% down and 25% up), plus Chain Heal at the tank under its Riptide, Healing Wave in place of Lesser
+Healing Wave, a second Riptide at the most hurt, Healing Wave before Chain Heal in the raid and Riptide at the
+lowest. Screened at 300 fights (seed 101), confirmed at 800 (seed 202). Kept: the tank preset casts Riptide at the
+most hurt too, after the tank's, +2.5% ± 0.7 (Gharalis +5.4%, Kathris +1.5%, Dusksong 0.0%, Anara +3.1%). Nothing
+else held: Lesser Healing Wave never giving way to Healing Wave +0.2% ± 0.7, the fast heal at 44% +0.1% ± 0.4,
+the raid's Chain Heal at 0.56 +0.03% ± 0.25 and Riptide at the lowest +0.1% ± 0.2. The tank preset's mana gates
+(50% Lesser Healing Wave, 35% Mana Tide) and Healing Wave's 0.6 never bind on these fights.
+
 ## The priests against the logs' habits (2026-12-14)
 
 Another session compared the sim's priests with Warcraft Logs (67 Hyjal kills, the top 45 priests): Renew 43% of
