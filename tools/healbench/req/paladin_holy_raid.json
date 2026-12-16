@@ -153,13 +153,13 @@
                         },
                         "rhs": {
                           "const": {
-                            "val": "0.5"
+                            "val": "0.9"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Holy Shock at whoever is under 50% health: an instant heal."
+                  "notes": "Holy Shock at whoever is under 90% health: an instant heal."
                 },
                 {
                   "action": {
@@ -190,6 +190,112 @@
                     }
                   },
                   "notes": "Flash of Light at whoever is under 35% health: the fast heal."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20216
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "op": "OpGe",
+                        "lhs": {
+                          "healthMissing": {
+                            "sourceUnit": {
+                              "type": "MostHurt"
+                            }
+                          }
+                        },
+                        "rhs": {
+                          "math": {
+                            "op": "OpMul",
+                            "lhs": {
+                              "spellExpectedHealing": {
+                                "spellId": {
+                                  "spellId": 25292
+                                },
+                                "targetUnit": {
+                                  "type": "MostHurt"
+                                }
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "0.7"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Divine Favor for the Holy Light rank 9 that comes next."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 25292
+                      },
+                      "target": {
+                        "type": "MostHurt"
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "op": "OpGe",
+                              "lhs": {
+                                "healthMissing": {
+                                  "sourceUnit": {
+                                    "type": "MostHurt"
+                                  }
+                                }
+                              },
+                              "rhs": {
+                                "math": {
+                                  "op": "OpMul",
+                                  "lhs": {
+                                    "spellExpectedHealing": {
+                                      "spellId": {
+                                        "spellId": 25292
+                                      },
+                                      "targetUnit": {
+                                        "type": "MostHurt"
+                                      }
+                                    }
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "0.7"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "currentManaPercent": {}
+                              },
+                              "rhs": {
+                                "const": {
+                                  "val": "0.5"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Holy Light rank 9, the biggest that what is missing covers."
                 },
                 {
                   "action": {

@@ -196,6 +196,7 @@ func TestLowerHealRanks(t *testing.T) {
 // 276, was 114, 156 and 230, so 109.7 to 118.3, 150.1 to 161.9 and 221.3 to 238.7), with 0.35, 0.85
 // and all of the 0.429 coefficient (rank 2 learned at 40).
 func TestHolyShockRanks(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	for _, c := range []struct {
 		cast, heal int32
 		mana       float64
@@ -228,6 +229,7 @@ func TestHolyShockRanks(t *testing.T) {
 // times the rank's 320 at 0.079 variance (307.4 to 332.6, now 368.8 to 399.2), and its damage at the
 // boss stays 334 to 362 (the line is healing only).
 func TestHolyShockHealDec7(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := newHolySim(t, holyOpts{talents: talentHolyShock})
 	noCrit(sim, pal, 0)
 	noHealingPower(sim, pal, 0)
@@ -257,6 +259,7 @@ func TestHolyShockHealDec7(t *testing.T) {
 // TestLightsVigilRanks: the Vigil's ranks 1 and 2 cost 730 and 1000 mana, and rank 2's party heal is
 // 487 + 1.5 a level to 59, variance 0.056: 486.4 to 514.6 at 60 with no healing power.
 func TestLightsVigilRanks(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	for _, c := range []struct {
 		id   int32
 		mana float64
@@ -300,6 +303,7 @@ var (
 // Benediction's mask can't reach them. The Divine Favor and Oath assertions fail on the code that put
 // paladin.benediction() on both (54.43 and 108.86).
 func TestBenediction(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	for _, c := range []struct {
 		talents         string
 		hs, df, oath    float64
@@ -405,6 +409,7 @@ func TestHolyPowerShockAndVigil(t *testing.T) {
 // 3) once a detonation that crits, not once a player healed, and nothing on one that doesn't; and half
 // Holy Light 9's base cost (330), not of its cost under Libram of Economy (627, which would be 313.5).
 func TestIlluminationVigilAndLibram(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := newHolySim(t, holyOpts{talents: holyTalents(map[int]int{4: 2, 8: 5, 17: 1}), n: 5})
 	vigilHeal := spell(t, pal, 1311596)
 	pal.SpendMana(sim, 3000, pal.GetManaNotCastingMetrics())
@@ -521,6 +526,7 @@ func TestDivineFavorShockDamageAndVigil(t *testing.T) {
 // it: Holy Light 6 (learned 38) 75% of 600, Flash of Light 3 (learned 34) 55% of 175; Holy Light 8
 // (learned 54) all 600 (the Dec 7 values, TestOathOfLight).
 func TestOathDownranked(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := newHolySim(t, holyOpts{talents: talentOath, n: 3})
 	noCrit(sim, pal, 0)
 	castAt(t, sim, pal, spell(t, pal, 1328548), units[1])

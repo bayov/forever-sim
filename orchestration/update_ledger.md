@@ -676,6 +676,26 @@ Open: the size of Riptide's initial tick (taken as one normal tick) is our readi
 combat log. The Warden tank and the Elemental and Enhancement presets use no Riptide, Purification or Chain Heal;
 Tidal Focus only touches heals, so none of their DPS moved except the Mana Tide build above.
 
+## December 15 class tuning: Paladin (Blizzard t/2447984, gated on core.ForeverDec15Tuning)
+
+Blizzard's "WoW Forever Class Tuning Incoming - December 15" (posted 2026-12-12, first post never edited) lists seven Holy
+Paladin lines and nothing for Retribution or Protection. foreverchanges.pro's "Hotfix, December 15" agrees (Holy Shock about
+twice, Oath free, Illumination 70%, Infusion on every Holy Light for 15 sec). wago.tools refused the fetch (403) and Wowhead
+Forever still shows Oath of Light at 8% of base mana, so no client or hotfix row backs the numbers yet: the sim takes the
+post's own figures. FOREVER_DATE=2026-12-14 gives the old game.
+
+| ID | Push | Table | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| PAL-D15-01 | post t/2447984 | (SpellEffect 1311605, 25914, 25913, 25903, not read) | "Holy Shock base healing (before spell power) increased by 100%": the Dec 7 bases 137 / 187 / 276 / 384 double to 274 / 374 / 552 / 768 | no (heal) | landed | `sim/paladin/holy_shock.go` `HolyShockHealDec15Multiplier`; `TestHolyShockDec15` |
+| PAL-D15-02 | post | (SpellEffect 1328548, not read) | Oath of Light's Holy Shock bonus 345 -> 600 and Flash of Light 175 -> 350 at 60 (Holy Light stays 600); per level 10 / 5.833 / 10 | no | landed | `sim/paladin/holy_talents.go` `OathOfLightDec15PerLevel`; `TestOathOfLightDec15` |
+| PAL-D15-03 | post | (SpellPower 1328548, not read) | "Oath of Light no longer has a Mana cost" (was 8% of base mana) | no | landed | `registerOathOfLight`; `TestOathOfLightDec15` |
+| PAL-D15-04 | post | (SpellAuraOptions 437063, not read) | Infusion of Light has no charges: Holy Light 1 sec faster for the whole 15 sec | no | landed; ambiguous on ranks | `applyInfusionOfLight`; the sim keeps 0.5 sec a rank (1 sec at 2/2, as the post reads for the full talent); `TestInfusionOfLightDec15` |
+| PAL-D15-05 | post | (SpellEffect 20210 ranks, not read) | Illumination refunds 70% of the base cost (was 50%) | no | landed | `applyIllumination`; `TestIlluminationDec15` |
+| PAL-D15-06 | post | (SpellPower 1310911, 1311590, 1311595, not read) | Light's Vigil (all ranks) 20% less mana: 730 / 1000 / 1340 -> 584 / 800 / 1072 | no | landed | `sim/paladin/lights_vigil.go` `lightsVigilCost`; Illumination refunds on the new cost; `TestLightsVigilDec15` |
+
+Open: read the hotfix rows once wago.tools serves them (the Oath's per-level values, Infusion's ranks and charges, the Vigil's
+exact costs) and drop the switch once nobody needs the Dec 14 numbers.
+
 ## Per-class ledgers
 
 Each section below has five parts:

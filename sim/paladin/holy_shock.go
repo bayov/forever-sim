@@ -107,6 +107,9 @@ const HolyShockHealBaseMultiplier = 1.2
 // The 20% rounded to whole points; variance, coefficient and per level are unchanged.
 var HolyShockHealForeverBase = map[int32]float64{1311605: 137, 25914: 187, 25913: 276, 25903: 384}
 
+// HolyShockHealDec15Multiplier is the Dec 15 tuning's doubling of Holy Shock's base heal.
+const HolyShockHealDec15Multiplier = 2.0
+
 // holyShockHeal is one rank of Holy Shock's heal spell and its average for Expected Healing.
 type holyShockHeal struct {
 	spell    *core.Spell
@@ -122,6 +125,13 @@ func (paladin *Paladin) registerHolyShockHeal(rank int, extraCrit float64) *holy
 	// damage spell (registerHolyShock), whose rows the hotfix left alone.
 	if paladin.Env.IsForever() {
 		scale := HolyShockHealForeverBase[r.spellID] / r.base
+		// Blizzard's Dec 15 class tuning (t/2447984, core.ForeverDec15Tuning): "Holy Shock base
+		// healing (before spell power) increased by 100%". It doubles the base as it stands after
+		// Dec 7 (137 -> 274 ... 384 -> 768); the Oath's bonus, the coefficient and the damage spell
+		// stay as they are.
+		if core.ForeverChangeLive(core.ForeverDec15Tuning) {
+			scale *= HolyShockHealDec15Multiplier
+		}
 		low, high = low*scale, high*scale
 	}
 	oath := paladin.oathOfLightBonus(SpellCode_PaladinHolyShockHeal, r.learnLevel)
