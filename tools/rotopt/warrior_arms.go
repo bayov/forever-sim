@@ -25,6 +25,11 @@ func (warriorArms) Knobs() []Knob {
 		Knob{Name: "rend", Default: 1, Min: 0, Max: 1, Step: 1},
 		// Battle Stance only: Spearing Strike on cooldown above this much Rage, 0 never.
 		Knob{Name: "spearingRage", Default: 0, Min: 0, Max: 60, Step: 15},
+		// Battle Stance only: Spearing Strike on cooldown at any Rage, since the 2026-12-15 tuning
+		// made it give 15 Rage instead of costing 15 (spearingRage is then not read). 1 first of the
+		// strikes, ahead of Execute, Mortal Strike and Slam; 2 after Mortal Strike and Slam, ahead of
+		// Overpower; 0 not (spearingRage decides).
+		Knob{Name: "spearPrio", Default: 0, Min: 0, Max: 2, Step: 1},
 		// Berserker Stance only: Whirlwind on cooldown above this much Rage, 0 never.
 		Knob{Name: "wwRage", Default: 25, Min: 0, Max: 55, Step: 10},
 		// Mortal Strike ahead of Whirlwind and Slam (1), or Slam first (0).
@@ -54,6 +59,10 @@ func (warriorArms) Build(k Knobs) *proto.APLRotation {
 	}
 	items = append(items, warriorCooldowns(k)...)
 
+	spearLine := cast(spearingStrike, nil, "On cooldown: it gives 15 Rage. Without the talent ignore the warning on this line.")
+	if battle && k["spearPrio"] == 1 {
+		items = append(items, spearLine)
+	}
 	if k["executeFirst"] == 1 {
 		items = append(items, cast(execute, nil, ""))
 	}
@@ -75,13 +84,16 @@ func (warriorArms) Build(k Knobs) *proto.APLRotation {
 		items = append(items, slamLine, ms)
 	}
 	if battle {
+		if k["spearPrio"] == 2 {
+			items = append(items, spearLine)
+		}
 		if k["overpowerRage"] > 0 {
 			items = append(items, cast(overpower, ge(currentRage(), num(k["overpowerRage"])), "After a dodge or a Bloodthrill proc."))
 		}
 		if k["rend"] == 1 {
 			items = append(items, cast(rend, and(not(dotIsActive(rend)), not(executePhase())), "Kept up for Bloodthrill."))
 		}
-		if k["spearingRage"] > 0 {
+		if k["spearingRage"] > 0 && k["spearPrio"] == 0 {
 			items = append(items, cast(spearingStrike, ge(currentRage(), num(k["spearingRage"])), "Spearing Strike. Without the talent ignore the warning on this line."))
 		}
 	} else if k["wwRage"] > 0 {

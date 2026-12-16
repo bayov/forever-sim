@@ -32,6 +32,9 @@ func (warriorFury) Knobs() []Knob {
 		// ready outside the execute phase, go to Battle Stance with at most this much Rage (more
 		// is lost to Tactical Mastery), cast it and go back. 0 never.
 		Knob{Name: "spearDance", Default: 0, Min: 0, Max: 55, Step: 15},
+		// The dance's Rage floor: 15 while Spearing Strike cost 15 Rage, 0 since the 2026-12-15
+		// tuning made it give 15.
+		Knob{Name: "spearDanceMin", Default: 15, Min: 0, Max: 15, Step: 15},
 	)
 }
 
@@ -43,7 +46,7 @@ func (warriorFury) Build(k Knobs) *proto.APLRotation {
 			cast(battleStance, and(
 				not(auraIsActive(battleStance)),
 				spellIsReady(spearingStrike),
-				ge(currentRage(), num(15)),
+				ge(currentRage(), num(k["spearDanceMin"])),
 				le(currentRage(), num(k["spearDance"])),
 				not(executePhase()),
 			), "Battle Stance for Spearing Strike, with no more Rage than Tactical Mastery keeps."),

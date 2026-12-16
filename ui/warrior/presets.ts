@@ -129,7 +129,9 @@ export const DefaultGear = GearLevel60Phase1SyntheticArms;
 // auditor's pass 14) lost 2.4 at 120 sec after the two-hand Rage crit fix, since its 2 min cooldown
 // outlasts the fight and costs the potion with Death Wish and Recklessness; dropped on 2026-11-02
 // (+2.4 / +1.3 at 120 sec on seeds 1 / 1000003, identical at 180 and 300). The Sapper goes on cooldown with the other
-// cooldowns (no Goblin Land Mine since 2026-10-24, see the consumables below). Blood Fury, Berserking and Elune's Light wait for Death Wish when that costs
+// cooldowns (no Goblin Land Mine since 2026-10-24, see the consumables below); since 2026-12-16 on its own cooldown
+// (mineSync=1), +2.5 / +3.0 / +3.4 at 120 / 180 / 300 sec over seeds 1 and 1000003 (it wins in the game before the
+// December 15 tuning too; the Battle Shout duties take it, the Sunder duties lose 1 at 120 sec with it and don't). Blood Fury, Berserking and Elune's Light wait for Death Wish when that costs
 // no use. It is 1031.1 (Human) where the old Classic rotation (dps_reck.apl.json) is 981.2. Slam on its 18 sec
 // cooldown and holding the fillers for Bloodthirst and Whirlwind both lost then. 2026-11-04, on the
 // November 2 notes' tree: Bloodthirst ahead of Whirlwind, Heroic Strike from 60 Rage and Hamstring
@@ -154,6 +156,9 @@ export const APLLevel60Fury = PresetUtils.makePresetAPLRotation('Fury', Level60F
 // Rage to under 10 and Slam from 45 Rage to 60: Berserker Rage takes a GCD a Hamstring would use, and
 // the crits' Rage makes it and Slam's swing delay needed less often. 1038.9 to 1044.4 at 180 sec
 // (Orc, seed 1; +5.6 / +5.5 / +3.8 at 120 / 180 / 300 sec, seed 1000003 +5.0 / +5.2 / +5.0).
+// 2026-12-16: the Sapper on its own cooldown, +2.7 / +1.3 / +2.6 (as dual wield Fury). Neither Fury build takes
+// Spearing Strike after the December 15 tuning: a stance dance for it (with no Rage floor now that it gives 15 Rage)
+// and its talent point lose 2 to 3 on two-hand Fury and 15 on dual wield Fury after their own knob and talent searches.
 export const APLLevel60Fury2H = PresetUtils.makePresetAPLRotation('Fury 2H', Level60Fury2HAPLJSON, { group: 'Synthetic' });
 // The tools/rotopt search (template warrior_arms) on the Level 60 Arms talents and the two-hand
 // set, Human, 180 sec: Battle Stance, Mortal Strike, Slam above 20 Rage (15 sec cooldown with
@@ -169,8 +174,15 @@ export const APLLevel60Fury2H = PresetUtils.makePresetAPLRotation('Fury 2H', Lev
 // (with Slam and Hamstring at 20, +6.9 at 180 sec, the rotation auditor's pass 2). The rotation audit found the stance swap and
 // the Hamstring filler missing: without them Arms did 811.9, with them 868.7 (the auditor's
 // numbers, on the earlier gear). Berserker Stance with Whirlwind in place of Overpower and
-// Rend for the whole fight was 790.0 with its own talents on the earlier gear, 90 behind. Spearing Strike is worth
-// nothing at 15 Rage for 40% weapon damage, except against Giants and Dragonkin (the preset below).
+// Rend for the whole fight was 790.0 with its own talents on the earlier gear, 90 behind. Spearing Strike was worth
+// nothing at 15 Rage for 40% weapon damage, except against Giants and Dragonkin (the preset below), until the December
+// 15 tuning (15 Rage gained, 15 sec cooldown; Mortal Strike 150% weapon damage + 160): 2026-12-16, Arms takes the
+// talent and casts it on cooldown after Mortal Strike and Slam, ahead of Overpower (first of the strikes loses 7 at
+// 180 sec), about +45 at 180 sec. Slam stays ahead of Mortal Strike (Mortal Strike first loses 7). With the Sapper
+// on its own cooldown (+4.4 / +3.0 / +3.7) and Heroic Strike from 80 Rage (+1.9 / +2.7 / +2.8 at 120 / 180 / 300
+// sec over seeds 1 and 1000003): 1160.4 / 1131.1 / 1096.0 to 1211.0 / 1182.5 / 1147.9 (Orc, seed 1, 20,000
+// iterations; 1090.9 / 1063.8 / 1030.9 before the tuning). The duty presets take the same Spearing Strike, Sapper
+// and (Battle Shout duty) Heroic Strike changes.
 // Under Windfury Totem's Forever rule (every landed main hand melee hit rolls it, with a 100 ms
 // cooldown) Mortal Strike, Overpower, Rend, Execute and Hamstring wait out the 0.1 sec
 // after a main hand swing, so a totem proc from the swing doesn't take their roll: +0.8 / +0.8 / +0.4
@@ -178,8 +190,11 @@ export const APLLevel60Fury2H = PresetUtils.makePresetAPLRotation('Fury 2H', Lev
 // Fury and the Dragonkin preset lose with it and don't wait.
 export const APLLevel60Arms = PresetUtils.makePresetAPLRotation('Arms', Level60ArmsAPLJSON, { group: 'Synthetic' });
 // Arms against a Giant or Dragonkin boss (Onyxia is Dragonkin in Phase 1), where Spearing Strike does
-// 120% of normalized weapon damage instead of 40%: the Arms rotation with Spearing Strike on cooldown
+// 150% of normalized weapon damage instead of 75%: the Arms rotation with Spearing Strike on cooldown
 // from 15 Rage (946.1 to 948.4 at 180 sec with the Arms re-search's Hamstring and Bloodrage, 2026-10-25).
+// Since the December 15 tuning (2026-12-16) it casts it as Arms does, after Mortal Strike and Slam (+5.6 at 180
+// sec), with Reckless Swings below 30 Rage, Heroic Strike from 70 and the Sapper on its own cooldown (+9.2 / +10.4 /
+// +10.9 at 120 / 180 / 300 sec more): 1237.6 / 1207.4 / 1173.0 to 1256.0 / 1224.3 / 1189.1 (Orc, seed 1).
 export const APLLevel60ArmsDragonkin = PresetUtils.makePresetAPLRotation('Arms · vs Dragonkin', Level60ArmsDragonkinAPLJSON, {
 	group: 'Synthetic',
 });
@@ -281,7 +296,9 @@ export const TalentsLevel60Fury2H = PresetUtils.makePresetTalents('Fury 2H', Sav
 // Two-Handed Weapon Specialization 6%, Reckless Swings): the 4 freed points and a third point of
 // Improved Heroic Strike (to open Two-Handed Weapon Specialization's row again) go to Reckless
 // Swings, Enrage 5/5 and Improved Bloodrage 2/2, for Booming Voice: 1050.6 to 1086.6 at 180 sec.
-export const TalentsLevel60Arms = PresetUtils.makePresetTalents('Arms', SavedTalents.create({ talentsString: '30303213032215201-05050005012-2' }), {
+// 2026-12-16, the December 15 tuning (Spearing Strike gives 15 Rage on a 15 sec cooldown): Spearing Strike for the
+// second point of Improved Bloodrage, the Dragonkin build below; the talent search moves nothing from there.
+export const TalentsLevel60Arms = PresetUtils.makePresetTalents('Arms', SavedTalents.create({ talentsString: '30303213132215201-05050005012-1' }), {
 	tooltip: 'Level 60 Arms talents from the talent search.',
 	group: 'Synthetic',
 });
