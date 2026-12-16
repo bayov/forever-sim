@@ -475,6 +475,15 @@ Hyjal bench bosses"): Anara's Dec 11 hotfix came before every kill her file was 
 her numbers. The Dec 14 hotfix (Well of Sorrow in Barrow Deeps, the Underdusk Frenzies) doesn't touch the four
 fights. Build 1.60.1.71427 made Gharalis's Rotting Spit hit and DoT Shadow, as the logs had them all along; the
 file had them as Nature. The healer team's damage is the same as before; only the resistance that meets it changed.
+The Dec 15 hotfix (Boiling Scream's ticks 20% less, Lunar Mark's 10% less, on 4 targets) led to re-mining Gharalis
+and Anara from 6 kills each of 2026-12-16. Their raid sides changed:
+
+| Boss | Non-tank damage, unmitigated, per second | Raid healers | Deaths of others a kill | Kill |
+|---|---|---|---|---|
+| Gharalis | 134.8 → 115.9 | 5 → 4 | 1.5 → 0.33 | 210 → 178 s |
+| Anara | 102.2 → 79.8 | 5 → 4 | 4.7 → 2.3 | 167 → 139 s |
+
+The table above is of the first kills.
 
 ## The score (2026-12-13)
 
