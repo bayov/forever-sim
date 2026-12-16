@@ -159,14 +159,14 @@ Lesser Heal, Smite, Renew, Desperate Prayer, Resurrection, Cure Disease, Heal, F
 - **Soul Warding** (1 rank, column 3) [NEW]
   - Requires: Improved Power Word: Shield (3/3)
   - Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%.
-  - From 2026-12-15 (announced 2026-12-12, foreverchanges.pro): 60% off the mana cost, not 15%. In the sim from that day (`core.ForeverDec15Tuning`, `FOREVER_DATE`).
+  - From 2026-12-15 (announced 2026-12-12 in Blizzard's post us.forums.blizzard.com t/2447984): 60% off the mana cost, not 15%. In the sim from that day (`core.ForeverDec15Tuning`, `FOREVER_DATE`).
 
 #### Row 5 (20 points)
 
 - **Penance** (1 rank, column 2) [NEW]
   - Cost: 100 Mana, Enemy: 36 yd range / Friendly: 40 yd range, Channeled, 12 sec cooldown
   - Launches a volley of holy light at the target, causing 96 Holy damage to an enemy, or 233 healing to an ally. Instantly and every 1 sec for 2 sec.
-  - From 2026-12-15 (announced 2026-12-12, foreverchanges.pro): its base healing doubles. No new numbers were given, so the sim doubles every rank's base heal and keeps the 19% coefficient a bolt.
+  - From 2026-12-15 (announced 2026-12-12 in Blizzard's post us.forums.blizzard.com t/2447984): its base healing doubles. No new numbers were given, so the sim doubles every rank's base heal and keeps the 19% coefficient a bolt.
 - **Renewed Hope** (5 ranks, column 3) [NEW] [ranks settled by client trait curves]
   - Requires: Soul Warding (1/1)
   - Rank 1: Your heals from Flash Heal, Binding Heal, Lesser Heal, Heal, Greater Heal and Penance gain 2% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 1 sec.
@@ -190,7 +190,7 @@ Lesser Heal, Smite, Renew, Desperate Prayer, Resurrection, Cure Disease, Heal, F
   - Cost: 173 Mana, 30 yd range, Instant, 3 min cooldown
   - Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.
   - Classic: Infuses the target with power, increasing their spell damage and healing by 20%. Lasts 15 sec.
-  - From 2026-12-15 (announced 2026-12-12, foreverchanges.pro): it always applies to the Priest too, and Power Word: Shield benefits from it (the sim: 20% more absorbed while it's up). The sim's Priest casts it only on itself, so the first part changes nothing there.
+  - From 2026-12-15 (announced 2026-12-12 in Blizzard's post us.forums.blizzard.com t/2447984): it always applies to the Priest too, and Power Word: Shield benefits from it (the sim: 20% more absorbed while it's up). The sim's Priest casts it only on itself, so the first part changes nothing there.
 
 ### Holy
 

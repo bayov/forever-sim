@@ -605,8 +605,8 @@ rule on a Priest with less mana.
 ## Forever's 2026-12-15 Priest tuning (2026-12-14)
 
 The class tuning announced on 2026-12-12 for the maintenance of 2026-12-15 changes three things for
-the Priest. Blizzard's post (t/2447984) lists only the Warrior. The Priest lines are from
-foreverchanges.pro's list of that update, which gives no numbers beyond these:
+the Priest, all from the first post of Blizzard's "WoW Forever Class Tuning Incoming - December 15"
+(us.forums.blizzard.com t/2447984), which gives no numbers beyond these:
 
 - Penance's base healing doubles. The sim doubles every rank's base heal and keeps the 19%
   coefficient a bolt.
