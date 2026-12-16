@@ -2,7 +2,7 @@
 
     python3 -m unittest tools/encounters/test_check_files.py
 """
-import os, shutil, sys, unittest
+import json, os, shutil, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_files  # noqa: E402
@@ -47,6 +47,35 @@ class TestRates(unittest.TestCase):
         xs = [95.369, 62.533, 24.356, 34.675]
         self.assertAlmostEqual(median(xs), 48.604)
         self.assertAlmostEqual(pctl(xs, 10), 24.356 + 0.3 * (34.675 - 24.356))
+
+
+class TestSchools(unittest.TestCase):
+    # Every spell school the four Hyjal files model, as the 1.60.1.71427 client's SpellMisc SchoolMask has it
+    # (wago.tools, compared with 71346 on 2026-12-16; only Rotting Spit 1263733 moved, Nature to Shadow). A file
+    # whose event says another school, or a spell not listed here, fails until it is checked against the client.
+    CLIENT = {
+        'gharalis': {1263086: 'Physical', 1263129: 'Physical', 1263733: 'Shadow', 1263738: 'Shadow'},
+        'kathris': {1269404: 'Shadow', 1269546: 'Shadow', 1269554: 'Shadow', 1289433: 'Shadow', 1289435: 'Shadow'},
+        'dusksong': {0: 'Physical', 1272606: 'Physical', 1272758: 'Physical', 1272771: 'Physical',
+                     1272941: 'Physical', 1272962: 'Nature', 1272982: 'Physical', 1307008: 'Nature'},
+        'anara': {1270650: 'Arcane', 1270651: 'Shadow', 1270830: 'Arcane', 1271008: 'Shadow', 1271047: 'Shadow',
+                  1271100: 'Arcane', 1271351: 'Arcane', 1271352: 'Shadow', 1271414: 'Arcane', 1293991: 'Shadow',
+                  1294728: 'Arcane', 1294848: 'Arcane', 1294914: 'Shadow', 1294928: 'Shadow'},
+    }
+
+    def test_schools_match_the_client(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        for boss, schools in self.CLIENT.items():
+            with open(os.path.join(here, boss + '.json')) as f:
+                events = json.load(f)['encounter']['raidDamage']
+            for ev in events:
+                with self.subTest(boss=boss, spell=ev['spellId'], who=ev.get('who')):
+                    self.assertIn(ev['spellId'], schools)
+                    self.assertEqual(ev['school'], 'SpellSchool' + schools[ev['spellId']])
+
+    def test_no_school_overrides_left(self):
+        # The override that made Rotting Spit Nature (from its tooltip text) is gone: the logs' school is the client's.
+        self.assertFalse(BOSSES['gharalis'].get('schools'))
 
 
 if __name__ == '__main__':

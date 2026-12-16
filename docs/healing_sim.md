@@ -470,6 +470,12 @@ calibration of 2026-12-13 (the first run's in brackets):
 Anara's raid carry is the narrowest left (0.63 to 0.71), with most fights losing someone at ×1: her Lunar
 Cascade and Lunar Mark on nearly everyone are what the logs show (4.7 deaths a kill there).
 
+**The December 11 and 14 changes** (checked 2026-12-16; docs/tank_sim.md, orchestration/update_ledger.md "The four
+Hyjal bench bosses"): Anara's Dec 11 hotfix came before every kill her file was mined from, so it is already in
+her numbers. The Dec 14 hotfix (Well of Sorrow in Barrow Deeps, the Underdusk Frenzies) doesn't touch the four
+fights. Build 1.60.1.71427 made Gharalis's Rotting Spit hit and DoT Shadow, as the logs had them all along; the
+file had them as Nature. The healer team's damage is the same as before; only the resistance that meets it changed.
+
 ## The score (2026-12-13)
 
 An audit of the healer score (the main session's, 2026-12-13: design, implementation and calibration auditors) found

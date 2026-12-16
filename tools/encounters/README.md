@@ -191,7 +191,8 @@ are Warcraft Logs numbers.
   main tank is an event (Anara's marks and bursts, Kathris's Shriek, Gharalis's Rotting Spit); the few without
   one (Kathris's Aura of Fear, 2 ticks in 24 kills) are spread over the logged ones. Medians are true medians
   and percentiles interpolate (a nearest rank took the upper middle of Kathris's 4 kills, 63 s for 48.6 s).
-  `schools` overrides Warcraft Logs' school with the client's (Rotting Spit is Nature). The length is the main
+  `schools` overrides Warcraft Logs' school with the client's, where they differ. None differ now: Rotting Spit was
+  set to Nature from its tooltip text until build 1.60.1.71427's SchoolMask made it Shadow, as the logs had it. The length is the main
   tank's time on the boss, or for Gharalis, whom raids trade between tanks, his longest stretch on one
   tank. The abilities themselves (which ones, their school, how a DoT ticks) are written by hand from the
   logs and the client's spell text, in `abilitiesSource`. A boss with no `log` (Gharalis, whose bleed
