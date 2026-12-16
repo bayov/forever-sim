@@ -540,3 +540,23 @@ func TestWarlockRainOfFireJudgementOfWisdom(t *testing.T) {
 		t.Errorf("Judgement of Wisdom paid %.2f times a cast, want about 0.5 (the cast's roll, no waves)", paid)
 	}
 }
+
+// TestWarlockLifeTapImprovedOnlyMana checks that Improved Life Tap 2/2 raises only the mana Life Tap
+// gives (client 1.60.1.71427 and hotfix push 114858): rank 6 at 60 takes 424 health plus Spirit
+// and gives 20% more mana than that.
+func TestWarlockLifeTapImprovedOnlyMana(t *testing.T) {
+	sim, lock := newWarlockSim(t, "2", &proto.WarlockOptions{})
+	lifeTap := last(lock.LifeTap)
+	want := 424 + lock.GetStat(stats.Spirit)
+
+	sim.Encounter.TargetUnits[0].CurrentTarget = &lock.Unit // so the tap costs health
+	lock.SpendMana(sim, lock.CurrentMana(), lock.NewManaMetrics(core.ActionID{OtherID: 1}))
+	health, mana := lock.CurrentHealth(), lock.CurrentMana()
+	castNow(t, sim, lock, lifeTap)
+	if got := health - lock.CurrentHealth(); math.Abs(got-want) > 1e-6 {
+		t.Errorf("Life Tap took %.1f health, want %.1f", got, want)
+	}
+	if got := lock.CurrentMana() - mana; math.Abs(got-want*1.2) > 1e-6 {
+		t.Errorf("Life Tap gave %.1f mana, want %.1f", got, want*1.2)
+	}
+}

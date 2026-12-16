@@ -117,7 +117,15 @@ func (mage *Mage) newConeOfColdSpellConfig(rank int, cdTimer *core.Timer) core.S
 
 // Winter's Chill (5 points): Frostbolt and Frost Blast hits that land (the sim has no Frost Blast),
 // and an Ice Lance cast at a Frozen target, have a 20% chance a point to put a stack on the target,
-// up to 5, for 15 sec (wowsims/forever talents_frost.go). Each mage has their own stacks, which only
+// up to 5, for 15 sec (wowsims/forever talents_frost.go; client 11180 curve 83063, 20 to 100).
+// Since the December 14, 2026 hotfix (Blizzard t/2403040 post 25; Spell 11180's text in hotfix
+// push 114664: "Frostbolt's chance is reduced for ranks with shorter base cast times") Frostbolt's
+// chance is scaled by its rank's cast time over the top rank's, both after Improved Frostbolt:
+// Blizzard's examples are a 1 sec rank 1 at 40% with Improved Frostbolt (1.0 / 2.5) and 1.5 sec at
+// 50% without (1.5 / 3.0), which only fit the talent-shortened times. Haste is left out, as the
+// examples leave it out. The server script (SpellScript 113681) is hidden, so the exact form is
+// read from those examples; scaling the lower talent ranks the same way is our reading. Every
+// rank from 5 up casts in 3 sec, so the top ranks keep the full chance. Each mage has their own stacks, which only
 // their own Cone of Cold reads, and spends. Under Forever only: in Classic it was a crit debuff for
 // everyone's Frost spells, which the sim never modelled.
 func (mage *Mage) applyWintersChill() {
@@ -140,11 +148,22 @@ func (mage *Mage) applyWintersChill() {
 		Label: "Winter's Chill Talent",
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 			if spell.SpellCode == SpellCode_MageFrostbolt && result.Landed() {
-				mage.procWintersChill(sim, result.Target, procChance)
+				mage.procWintersChill(sim, result.Target, procChance*mage.wintersChillFrostboltScale(spell.Rank))
 			}
 		},
 	}))
 	mage.wintersChillChance = procChance
+}
+
+// wintersChillFrostboltScale is the share of Winter's Chill's chance a Frostbolt of rank gets: its
+// cast time over the top rank's, both less Improved Frostbolt's 0.1 sec a point.
+func (mage *Mage) wintersChillFrostboltScale(rank int) float64 {
+	if rank < 1 || rank > FrostboltRanks {
+		return 1
+	}
+	talent := 100 * float64(mage.Talents.ImprovedFrostbolt)
+	maxCast := float64(FrostboltCastTime[FrostboltRanks]) - talent
+	return min(1, (float64(FrostboltCastTime[rank])-talent)/maxCast)
 }
 
 // procWintersChill rolls Winter's Chill for a stack on target.

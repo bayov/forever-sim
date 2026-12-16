@@ -5,9 +5,12 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
-// Forever's Life Tap converts its points plus one health per point of Spirit, times Improved
-// Life Tap (client 11689: ($m1 + $SPI) * (1 + $18182m1 / 100), 420 + 1 a level to 66), and no
-// longer gains from spell power (1.12 gave it 80% of it).
+// Forever's Life Tap converts its points plus one health per point of Spirit (420 + 1 a level to 66
+// at rank 6) into that much mana times Improved Life Tap, and no longer gains from spell power
+// (1.12 gave it 80% of it). Improved Life Tap raises only the mana: client 1.60.1.71427 and hotfix
+// push 114858 (Spell 1454-11689) changed the tooltip's health from ($m1 + $SPI) * (1 + $18182m1 /
+// 100) to $m1 + $SPI, and the effect rows never carried the talent. The health only matters when
+// the warlock tanks.
 func (warlock *Warlock) getLifeTapBaseConfig(rank int) core.SpellConfig {
 	data := lifeTapRanks[rank]
 	baseAmount := data.damageAt(warlock.Level)
@@ -41,8 +44,8 @@ func (warlock *Warlock) getLifeTapBaseConfig(rank int) core.SpellConfig {
 		ThreatMultiplier: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			health := (baseAmount + warlock.GetStat(stats.Spirit)) * impLifeTap
-			restore := health * (1 + warlock.lifeTapBonus)
+			health := baseAmount + warlock.GetStat(stats.Spirit)
+			restore := health * impLifeTap * (1 + warlock.lifeTapBonus)
 
 			if warlock.IsTanking() {
 				warlock.RemoveHealth(sim, health)
