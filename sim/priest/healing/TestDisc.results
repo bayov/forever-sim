@@ -90,17 +90,17 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  tps: 14.23842
-  dtps: 29.25367
-  hps: 141.49116
+  tps: 14.23558
+  dtps: 29.24767
+  hps: 141.51784
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  tps: 14.43992
-  dtps: 29.59883
-  hps: 140.72128
+  tps: 14.43592
+  dtps: 29.5905
+  hps: 140.74854
  }
 }
 dps_results: {
@@ -138,9 +138,9 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-AllItems-RaimentsofConviction"
  value: {
-  tps: 14.40533
-  dtps: 29.53983
-  hps: 141.32817
+  tps: 14.45567
+  dtps: 29.67417
+  hps: 141.06144
  }
 }
 dps_results: {
@@ -162,9 +162,9 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsofConviction"
  value: {
-  tps: 14.25208
-  dtps: 29.32933
-  hps: 141.7364
+  tps: 14.19625
+  dtps: 29.27367
+  hps: 142.09005
  }
 }
 dps_results: {

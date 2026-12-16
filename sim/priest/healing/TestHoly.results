@@ -90,17 +90,17 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  tps: 60.76776
+  tps: 60.76789
   dtps: 118.17333
-  hps: 189.2386
+  hps: 189.31748
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  tps: 61.14886
+  tps: 61.14899
   dtps: 118.17333
-  hps: 190.6822
+  hps: 190.76441
  }
 }
 dps_results: {
@@ -138,9 +138,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-AllItems-RaimentsofConviction"
  value: {
-  tps: 61.14849
+  tps: 61.14982
   dtps: 118.17333
-  hps: 190.43558
+  hps: 191.48847
  }
 }
 dps_results: {
@@ -162,9 +162,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofConviction"
  value: {
-  tps: 60.20973
+  tps: 60.12519
   dtps: 118.17333
-  hps: 218.05186
+  hps: 215.85344
  }
 }
 dps_results: {

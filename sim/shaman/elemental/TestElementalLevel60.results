@@ -235,8 +235,8 @@ dps_results: {
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 826.7115
-  tps: 716.1732
+  dps: 816.268
+  tps: 706.90639
   dtps: 1.54217
  }
 }
@@ -283,16 +283,16 @@ dps_results: {
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 819.36067
-  tps: 712.96467
+  dps: 850.68533
+  tps: 739.67931
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 900.63317
-  tps: 784.1413
+  dps: 909.554
+  tps: 792.14005
   dtps: 1.5705
  }
 }
