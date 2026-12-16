@@ -75,13 +75,16 @@ var siphonLifeRanks = []spellRank{
 	{SpellID: 18881, Level: 58, MaxLevel: 68, Base: 41, PerLevel: 0, Variance: 0, Coef: 0.05, Cost: 365, CastMs: 0},
 }
 
+// Drain Life's ranks 1 to 5 since the December 11, 2026 hotfix (wago.tools hotfix push 114738,
+// SpellEffect 679110, 680111, 679278, 685861, 690580: 10/14/22/28/39 to 12/17/26/34/43; Blizzard
+// t/2403040 post 24 says +20% for ranks 1 to 4 and +9% for rank 5). Rank 6 is unchanged.
 var drainLifeRanks = []spellRank{
 	{},
-	{SpellID: 689, Level: 14, MaxLevel: 19, Base: 10, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 55, CastMs: 0},
-	{SpellID: 699, Level: 22, MaxLevel: 27, Base: 14, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 85, CastMs: 0},
-	{SpellID: 709, Level: 30, MaxLevel: 35, Base: 22, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 135, CastMs: 0},
-	{SpellID: 7651, Level: 38, MaxLevel: 43, Base: 28, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 185, CastMs: 0},
-	{SpellID: 11699, Level: 46, MaxLevel: 51, Base: 39, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 240, CastMs: 0},
+	{SpellID: 689, Level: 14, MaxLevel: 19, Base: 12, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 55, CastMs: 0},
+	{SpellID: 699, Level: 22, MaxLevel: 27, Base: 17, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 85, CastMs: 0},
+	{SpellID: 709, Level: 30, MaxLevel: 35, Base: 26, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 135, CastMs: 0},
+	{SpellID: 7651, Level: 38, MaxLevel: 43, Base: 34, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 185, CastMs: 0},
+	{SpellID: 11699, Level: 46, MaxLevel: 51, Base: 43, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 240, CastMs: 0},
 	{SpellID: 11700, Level: 54, MaxLevel: 59, Base: 51, PerLevel: 0, Variance: 0, Coef: 0.1, Cost: 300, CastMs: 0},
 }
 

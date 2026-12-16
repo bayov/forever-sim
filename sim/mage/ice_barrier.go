@@ -16,8 +16,9 @@ var IceBarrierManaCost = [IceBarrierRanks + 1]float64{0, 305, 360, 420, 480}
 var IceBarrierLevel = [IceBarrierRanks + 1]int{0, 40, 46, 52, 58}
 
 // The absorb's base points, growth per level and the level the growth stops at (effect 1 of each
-// rank in the 70450 client).
-var IceBarrierAbsorb = [IceBarrierRanks + 1]float64{0, 431, 542, 671, 811}
+// rank in the 70450 client). Ranks 1 to 3 since the December 11, 2026 hotfix (push 114738,
+// SpellEffect 688591, 690830, 690153: 431/542/671 to 517/650/738, +20% +20% +10%); rank 4 is unchanged.
+var IceBarrierAbsorb = [IceBarrierRanks + 1]float64{0, 517, 650, 738, 811}
 var IceBarrierAbsorbPerLevel = [IceBarrierRanks + 1]float64{0, 2.8, 3.2, 3.6, 4}
 var IceBarrierMaxLevel = [IceBarrierRanks + 1]int{0, 46, 52, 58, 64}
 

@@ -28,6 +28,13 @@ func TestWarlockRanksAtSixty(t *testing.T) {
 		{"Bane of Agony tick", baneOfAgonyRanks[6], 46, 46},
 		{"Siphon Life tick", siphonLifeRanks[4], 41, 41},
 		{"Life Tap", lifeTapRanks[6], 424, 424},
+		// Drain Life since the December 11, 2026 hotfix (push 114738): ranks 1 to 5 up, rank 6 not.
+		{"Drain Life 1", drainLifeRanks[1], 12, 12},
+		{"Drain Life 2", drainLifeRanks[2], 17, 17},
+		{"Drain Life 3", drainLifeRanks[3], 26, 26},
+		{"Drain Life 4", drainLifeRanks[4], 34, 34},
+		{"Drain Life 5", drainLifeRanks[5], 43, 43},
+		{"Drain Life 6", drainLifeRanks[6], 51, 51},
 		{"Imp Firebolt", impFireboltRanks[7], 42.63, 47.77},
 		{"Lash of Pain", lashOfPainRanks[6], 50, 50},
 	}

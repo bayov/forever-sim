@@ -637,6 +637,22 @@ Open: the Eskhandar night doubling, Aura of Zeal's owner, Shard of the Flame (17
 contents of the removed ItemSetSpell rows 8472-8478, and registering druid sets 2114/2115 once the DB has their pieces.
 
 
+## Mage and Warlock hotfixes of December 11 and 14, 2026 (server push 114738 and others, client 1.60.1.71427)
+
+Blizzard's hotfix thread (us.forums.blizzard.com/en/wow/t/2403040, posts 24 of Dec 11 and 25 of Dec 14), wago.tools
+hotfixes (product wowf, region 91) and the 71427 client against 71346. All live, so ungated. Checked 2026-12-16.
+
+| ID | Push / source | Table | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| MAGE-HF-08 | 114664 (Spell 11180 text, SpellScript 113681 hidden), post 24 and 25 | script | Winter's Chill's Frostbolt chance scales with the rank's cast time over the top rank's. Post 25's examples (1 sec with Improved Frostbolt 40%, 1.5 sec without 50%) fit talent-shortened times on both sides, no haste | no (ranks 5 to 11 all cast in 3 sec; Frost casts rank 10) | landed | `wintersChillFrostboltScale`, `sim/mage/cone_of_cold.go`. Lower talent ranks scaled the same way: our reading, notes.md |
+| MAGE-HF-09 | 114738 | SpellEffect 688591, 690830, 690153 | Ice Barrier ranks 1 to 3 base points 431/542/671 to 517/650/738; rank 4 (13033) has no row | no (presets cast rank 4) | landed | `IceBarrierAbsorb`, `sim/mage/ice_barrier.go` |
+| MAGE-HF-10 | 114738 | SpellEffect 680332, 687693, 685057, 687805, 687748 | Mana Shield ranks 1 to 5: 120/210/300/390/480 to 144/252/360/468/518; rank 6 unchanged | no | n/a | not used: the sim has no Mana Shield |
+| MAGE-HF-11 | 114738 | SpellEffect 678894, 687414, 686122, 687910 (Fire Ward), 685051, 686139, 686192, 687290 (Frost Ward) | Fire and Frost Ward ranks 1 to 4: 162/285(284)/463/668 to 211/369/602/768; rank 5 unchanged | no | n/a | not used: the sim has no wards |
+| WL-HF-11 | 114738 | SpellEffect 679110, 680111, 679278, 685861, 690580 | Drain Life ranks 1 to 5 per tick 10/14/22/28/39 to 12/17/26/34/43 (rank 5 +10% as stored, the post says +9%); rank 6 (11700, 51) unchanged. The 71427 client still has the old values | no (presets cast rank 6) | landed | `drainLifeRanks`, `sim/warlock/spell_data.go` |
+| WL-HF-12 | 114858, client 71427 | Spell 1454-11689 (text) | Life Tap's tooltip health is now $m1 + $SPI; Improved Life Tap raises only the mana. The effect rows never carried the talent, so the real cost did not change in the data; the sim had the old tooltip's cost | no (health is taken only when the warlock tanks) | landed | `sim/warlock/lifetap.go` |
+| WL-U-19 | client 71427 | SpellEffect | Health Funnel and Healthstone base points about +25% | no | n/a | not modelled |
+
+
 ## Per-class ledgers
 
 Each section below has five parts:

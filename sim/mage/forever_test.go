@@ -526,6 +526,13 @@ func TestMageIceBarrier(t *testing.T) {
 		t.Errorf("Fire Blast's damage multiplier moved to %.3f, want %.3f", got, fireBase)
 	}
 
+	// Ranks 1 to 3 since the December 11, 2026 hotfix (push 114738): 517, 650 and 738 base, which
+	// grow to 533, 669 and 759 at their capped levels.
+	for rank, want := range map[int]float64{1: 533, 2: 669, 3: 759} {
+		if got := IceBarrierAbsorbAt(rank, 60, 0, 0); got != want {
+			t.Errorf("rank %d absorbs %.1f at 60, want %.1f", rank, got, want)
+		}
+	}
 	// Rank 4 at 60 is 811 + 2 levels of 4, times 1.2 for Frost Warding 2.
 	if got, want := IceBarrierAbsorbAt(4, 60, 0, 2), 819*1.2; math.Abs(got-want) > 1e-9 {
 		t.Errorf("absorb %.1f with no spell power, want %.1f", got, want)
@@ -1206,4 +1213,31 @@ func TestMageConeOfColdFingersOfFrostOncePerCast(t *testing.T) {
 		for until := sim.CurrentTime + 2*time.Second; sim.CurrentTime < until && !sim.Step(); {
 		}
 	}
+}
+
+// TestMageWintersChillFrostboltRank checks Winter's Chill's Frostbolt chance since the December 14,
+// 2026 hotfix: the rank's cast time over the top rank's, both after Improved Frostbolt. Blizzard's
+// examples: a 1 sec rank 1 has 40% with Improved Frostbolt 5, and 1.5 sec has 50% without it.
+func TestMageWintersChillFrostboltRank(t *testing.T) {
+	cases := []struct {
+		talents string
+		rank    int
+		want    float64
+	}{
+		{"--05", 1, 0.4},
+		{"--05", 4, 2.1 / 2.5},
+		{"--05", 5, 1},
+		{"--05", 10, 1},
+		{"--0", 1, 0.5},
+		{"--0", 2, 0.6},
+		{"--0", 11, 1},
+	}
+	for _, c := range cases {
+		_, mage := newMageSim(t, c.talents)
+		if got := mage.wintersChillFrostboltScale(c.rank); math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("talents %q rank %d: Winter's Chill scale %.3f, want %.3f", c.talents, c.rank, got, c.want)
+		}
+	}
+
+	// TestMageConeOfColdAndWintersChill has the top rank's sure stack at Winter's Chill 5.
 }
