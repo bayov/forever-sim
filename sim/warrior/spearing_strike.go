@@ -12,9 +12,27 @@ import (
 // (effect 1, weapon %) 40 -> 75 and 1339768 (effect 2, the creature-type bonus's multiplier) 2 -> 1,
 // so the bonus goes from 80% to 75% (client 70755 still 40 / 80). ForeverChanges says it needs
 // Battle Stance since the 1 October build.
+//
+// The 2026-12-15 tuning (core.ForeverDec15Tuning; Kaivax, us.forums.blizzard.com t/2447984, second
+// post of 2026-12-12): "Spearing Strike now generates 15 Rage (was a 15 Rage cost)", and hotfix push
+// 114967 of 2026-12-15 puts its cooldown at 15 sec (SpellCooldowns 101004, RecoveryTime 20000 ->
+// 15000; foreverchanges.pro lists it too, the post doesn't) and its Rage cost at 0 (SpellPower
+// 314497). The Rage comes with the cast, so a miss gets it too and there is nothing to refund. The
+// post's other line, the bonus damage "against targets that have an active Physical damage Absorb",
+// changes nothing here: our bosses never have one.
 func (warrior *Warrior) registerSpearingStrikeSpell() {
 	if !warrior.Talents.SpearingStrike {
 		return
+	}
+
+	dec15 := core.ForeverChangeLive(core.ForeverDec15Tuning)
+	rageCost := core.RageCostOptions{Cost: 15, Refund: 0.8}
+	cooldown := time.Second * 20
+	var rageMetrics *core.ResourceMetrics
+	if dec15 {
+		rageCost = core.RageCostOptions{}
+		cooldown = time.Second * 15
+		rageMetrics = warrior.NewRageMetrics(core.ActionID{SpellID: 1310222})
 	}
 
 	warrior.SpearingStrike = warrior.RegisterSpell(BattleStance, core.SpellConfig{
@@ -24,10 +42,7 @@ func (warrior *Warrior) registerSpearingStrikeSpell() {
 		ProcMask:    core.ProcMaskMeleeMHSpecial,
 		Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagAPL | SpellFlagOffensive,
 
-		RageCost: core.RageCostOptions{
-			Cost:   15,
-			Refund: 0.8,
-		},
+		RageCost: rageCost,
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{
 				GCD: core.GCDDefault,
@@ -35,7 +50,7 @@ func (warrior *Warrior) registerSpearingStrikeSpell() {
 			IgnoreHaste: true,
 			CD: core.Cooldown{
 				Timer:    warrior.NewTimer(),
-				Duration: time.Second * 20,
+				Duration: cooldown,
 			},
 		},
 
@@ -46,13 +61,16 @@ func (warrior *Warrior) registerSpearingStrikeSpell() {
 		BonusCoefficient: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+			if rageMetrics != nil {
+				warrior.AddRage(sim, 15, rageMetrics)
+			}
 			weaponPercent := 0.75
 			if target.MobType == proto.MobType_MobTypeGiant || target.MobType == proto.MobType_MobTypeDragonkin {
 				weaponPercent += 0.75
 			}
 			baseDamage := weaponPercent * spell.Unit.MHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeWeaponSpecialHitAndCrit)
-			if !result.Landed() {
+			if !result.Landed() && rageMetrics == nil {
 				spell.IssueRefund(sim)
 			}
 		},

@@ -17,6 +17,19 @@ func (warrior *Warrior) registerMortalStrikeSpell(cdTimer *core.Timer) {
 	bonusDamage := []float64{0, 85, 110, 135, 160}[rank]
 	spellID := spellIDs[rank]
 
+	// The 2026-12-15 tuning (core.ForeverDec15Tuning; Kaivax, us.forums.blizzard.com t/2447984,
+	// second post of 2026-12-12): "Mortal Strike now deals 150% Weapon damage (Was 100%)". Hotfix
+	// push 114967 of 2026-12-15 adds effect 3 to every rank, a weapon percent damage of 150
+	// (SpellEffect 1378984-1378986 and 1378988), keeps effect 2's normalized weapon damage and its
+	// flat bonus (689350: 85 at rank 1), and makes the tooltip "deals $s3% weapon damage plus $s2".
+	// We read it as the tooltip does, 150% of the weapon's damage plus the bonus. The game's order of
+	// effects could also put the bonus under the 150% (1.5 x (weapon + bonus), 80 more a hit at rank
+	// 4); no log has told them apart yet.
+	weaponPercent := 1.0
+	if core.ForeverChangeLive(core.ForeverDec15Tuning) && warrior.Env.IsForever() {
+		weaponPercent = 1.5
+	}
+
 	warrior.MortalStrike = warrior.RegisterSpell(AnyStance, core.SpellConfig{
 		SpellCode:   SpellCode_WarriorMortalStrike,
 		ActionID:    core.ActionID{SpellID: spellID},
@@ -47,7 +60,7 @@ func (warrior *Warrior) registerMortalStrikeSpell(cdTimer *core.Timer) {
 		BonusCoefficient: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			baseDamage := bonusDamage + spell.Unit.MHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
+			baseDamage := bonusDamage + weaponPercent*spell.Unit.MHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
 
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeWeaponSpecialHitAndCrit)
 

@@ -313,14 +313,29 @@ func (warrior *Warrior) applyFuriousPrecision() {
 // damage taken, where Classic only fired it on crits (client 70338: 30% proc chance on spell
 // 12317, curve 2 to 10 for the damage). We read the BlizzCon tooltip the other way round, a
 // chance growing by points for a flat 2%, until the client tree came in.
+//
+// The 2026-12-15 tuning (core.ForeverDec15Tuning; Kaivax, us.forums.blizzard.com t/2447984, second
+// post of 2026-12-12) adds a crit Enrage: "a 30% chance to deal 2/4/6/8/10% increased Physical
+// damage after being the victim of any damaging attack and a 100% chance to deal 5/10/15/20/25%
+// increased Physical damage after being the victim of a Critical Strike. Lasts 12 seconds", with the
+// developers' note "Enrage from being critically struck is only overwritten by the weaker Enrage if
+// the remaining duration is less than 3 seconds." So a crit taken always gives the strong one, and a
+// weaker proc leaves a stronger Enrage alone while 3 sec or more of it remain. Client 71427 and the
+// hotfix rows up to 2026-12-16 carry neither the crit spell nor its numbers; the post's are used.
 func (warrior *Warrior) applyEnrage() {
 	if warrior.Talents.Enrage == 0 {
 		return
 	}
 
 	procChance := 0.3
-	multiplier := 1 + 0.02*float64(warrior.Talents.Enrage)
+	points := float64(warrior.Talents.Enrage)
+	normalMultiplier := 1 + 0.02*points
+	critMultiplier := 0.0
+	if core.ForeverChangeLive(core.ForeverDec15Tuning) {
+		critMultiplier = 1 + 0.05*points
+	}
 
+	multiplier := normalMultiplier
 	warrior.EnrageAura = warrior.GetOrRegisterAura(core.Aura{
 		Label:    "Enrage",
 		ActionID: core.ActionID{SpellID: 12880},
@@ -335,6 +350,20 @@ func (warrior *Warrior) applyEnrage() {
 
 	warrior.EnrageAura.NewExclusiveEffect("Enrage", true, core.ExclusiveEffect{Priority: 2})
 
+	// enrage gives the Enrage of the given strength, keeping a stronger one with 3 sec or more left.
+	enrage := func(sim *core.Simulation, m float64) {
+		aura := warrior.EnrageAura
+		if aura.IsActive() && multiplier > m && aura.RemainingDuration(sim) >= 3*time.Second {
+			return
+		}
+		if aura.IsActive() && multiplier != m {
+			aura.Deactivate(sim)
+		}
+		multiplier = m
+		aura.Activate(sim)
+		warrior.goreDrinker(sim)
+	}
+
 	core.MakePermanent(warrior.RegisterAura(core.Aura{
 		Label: "Enrage Trigger",
 		OnSpellHitTaken: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
@@ -342,9 +371,12 @@ func (warrior *Warrior) applyEnrage() {
 				return
 			}
 
+			if critMultiplier > 0 && result.DidCrit() {
+				enrage(sim, critMultiplier)
+				return
+			}
 			if sim.Proc(procChance, "Enrage") {
-				warrior.EnrageAura.Activate(sim)
-				warrior.goreDrinker(sim)
+				enrage(sim, normalMultiplier)
 			}
 		},
 	}))
