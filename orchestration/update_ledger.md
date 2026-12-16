@@ -637,6 +637,37 @@ Open: the Eskhandar night doubling, Aura of Zeal's owner, Shard of the Flame (17
 contents of the removed ItemSetSpell rows 8472-8478, and registering druid sets 2114/2115 once the DB has their pieces.
 
 
+## Build 1.60.1.71427 (first seen 2026-12-14) and the December 11 and 14 hotfixes
+
+Worker branch `claude/dec14-items`, checked 2026-12-16. Sources: wago.tools hotfix log (product wowf, region 91,
+build 71427, the full ItemSparse search, 118,657 of 118,766 rows; 109 are records whose whole ID is a search
+suffix and can't be reached), the 71427 client tables, Wowhead Forever (dataEnv 16, scraped 2026-12-16),
+foreverchanges.pro patch notes and item pages, Blizzard's hotfix thread t/2403040. Hotfixes already live, so
+ungated. The changed items the presets wear, old to new, are in `orchestration/dec14_item_changes.md`.
+
+| ID | Source | Table | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| SHR-HF-45 | push 114977 (2026-12-14 21:13 UTC) | ItemSparse, 378 records | Raid items rise in item level, 65 to 68, 70 or 72 (305 items), and others have their stats re-split at the same level (73: 65, 75 and 60). This is the patch notes' "item level 77 raid items buffed": Forever's raid gear shows as 65 to 75 in the tables. Every Tier 1 piece (Manaflare, Grimstitch, Glory, Justice, Demonheart, Wildstalker, Spiritcaller, Grovekeeper, Conviction) is in it | yes (gear) | DB regen | `assets/db_inputs/forever_client_items.csv` (71427+hf), `forever_revealed.json`, 328 refreshed foreverchanges entries in `forever_seen_in_game.json`, `assets/database/db.json`. 750 items changed in the DB, 39 added, none removed |
+| SHR-HF-46 | push 114977 | ItemSparse | Spirit of Eskhandar (set 261): Left and Right Claw 65 to 70, Collar 65 to 68, Pelt re-split (Sta 15 to 10, +16 AP). Scale of the Gods (set 241): Shard of the Scale 65 to 68, Bark of the Scale 72 | yes (gear) | DB regen | set bonuses unchanged (SHR-HF-35, -36) |
+| SHR-HF-47 | push 114977 | ItemSparse | Loop of Lingering Echoes 65 to 68 (Int 9, 38 AP, +12 AP in Haunted areas, not modelled), Warplate of Burden 65 to 72 (loses Spirit), Featherstorm Longbow 65 to 70 | yes (gear) | DB regen | |
+| SHR-HF-48 | push 114977, Wowhead | ItemSparse status 3 | Legwraps of Gathering Flame (278970): held back from enUS clients by push 114977. Wowhead gives item level 72 (crit 14, Int 17, Sta 25, SP 15, healing 29) | no preset wears it | DB from Wowhead | `hotfixes.py` keeps a status 3 row hidden, as before |
+| SHR-HF-49 | Blizzard, foreverchanges 12-14 | none found | Underdusk Frenzies' melee power reduced, Power Overwhelming can't leave raids, Well of Sorrow's spell fixed | no | n/a | no item or spell of these names in the 71427 tables or the DB. Power Overwhelming is four new raid spells (1293381, 1293537, 1311134, 1311137) and four "Fel Drenched" ones; Well of Sorrow looks like a Barrow Deeps encounter. Not modelled |
+| SHR-HF-50 | foreverchanges 12-11, Blizzard | none needed | Stat elixirs of 30 minutes last 1 hour, Winterfall and Distilled Firewater 30 minutes (were 20). Flasks unchanged | no | n/a | the sim applies elixirs and flasks as stats for the whole fight (`sim/core/consumes.go`), so no duration to change |
+| SHR-HF-51 | wago.tools hotfix log | ItemSparse | From 2026-12-14 19:24 UTC the log has rows under push ID 2**24 + record ID (dbcache.py's SYNTHETIC_PUSH; all 63,658 fit). They hold the rows from before that day's real pushes (Warplate of Burden at 65) and outranked push 114977 | n/a | landed | `tools/sources/hotfixes.py` `_rank` and `revealed.py`: synthetic pushes rank below real ones |
+| SHR-HF-52 | client 71427 | SpellItemEnchantment | Defense +5 enchants give 5 Defense (were 2), HP +100 gives 150 Health | tanks | DB regen | `assets/db_inputs/forever_enchants.json` |
+| SHR-HF-53 | client 71427 | talent tables | Numbers only: druid 6, hunter 3, paladin 6, priest 6, rogue 11; wording for hunter Strider Kick (shares a cooldown with Aimed Shot and Multi-Shot) and mage Frost Blast. No renames or structure changes. Shaman's import stops on the old Elemental Mastery set note, so shaman is still 70755 | check | client files written | `tools/forever_talents/client/*.json`. The class workers should read the numbers against the sim |
+| SHR-HF-54 | client 71427 | Spell, SpellEffect (997 spells, 640 new) | Druid: Maul 1289144 115 to 325, Moonfire 1280468 tick 15.5 to 45.5 every 3 s, Rake 1289140, Rip 1289141 10 to 20.5, Tiger's Fury 1289238 20 to 30. Hunter Multi-Shot 1289053 45 to 50, 45 degree cone. Mage Arcane Wrath 1280471 20 to 25. Warlock Haunt 1269554 14.5 to 18.5, Healthstone and Health Funnel +25%. Priest Crystal Restore 15229 134 to 168. Balance T1 5P 1301242 3000 to 4000 | check | open | spell IDs in the 1.28M to 1.29M range, which look like the Forever leveling and NPC versions. Not checked against the sim: a full pass or the class workers should |
+| WAR-HF-06 | client 71427 | SpellEffect 1301096 | Battleplate of Glory 4P: 12 expertise rating (1.2% less dodge and parry). The sim left it out | tank | landed | `sim/warrior/item_sets_pve.go`, as Justice Battleplate's 4P |
+
+Tier 1 set bonuses: all 17 Tier 1 sets match 71427 plus hotfixes, apart from WAR-HF-06, and Grovekeeper Rage (2113), which the
+sim doesn't register (the bear's synthetic set carries Grovekeeper Ferocity's bonuses). The Restoration druid synthetic
+3P comment says Barkskin; the client's 1301006 is Rebirth's range and cost (comment only). No ItemSet hotfix row
+touches sets 2098 to 2115.
+
+Open: the 8 in-game entries of `forever_seen_in_game.json` recorded before the hotfix (Quel'Serrar, six Premier
+Centurion's or Knight-Champion's boots, Demonheart Robes) keep their old item level until bayovui's sync records them
+again; SHR-HF-54's spells; `dbcache.py` (needs the game client).
+
 ## Per-class ledgers
 
 Each section below has five parts:
