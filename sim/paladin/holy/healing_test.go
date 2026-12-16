@@ -184,6 +184,7 @@ func TestHealRanks(t *testing.T) {
 // client's coefficient times healing power, Forever's downranking taking a rank learned more than 17
 // levels below us down 5% a level.
 func TestHealAmounts(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := holySim(t, talentHolyShock, 0, 2)
 	noCrit(sim, pal, 0)
 	pal.AddStatDynamic(sim, stats.HealingPower, 500-pal.GetStat(stats.HealingPower)-pal.GetStat(stats.SpellPower))
@@ -363,6 +364,7 @@ func TestDivineFavor(t *testing.T) {
 // TestIllumination: 5/5 gives back 50% of a heal's base cost on every crit (330 for Holy Light 9, 162.5
 // for Holy Shock 4), and nothing on a normal heal.
 func TestIllumination(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	for _, c := range []struct {
 		id     int32
 		refund float64
@@ -400,6 +402,7 @@ func TestIllumination(t *testing.T) {
 // TestInfusionOfLight: 2/2 takes 1 sec off the next Holy Light after a Flash of Light or Holy Shock
 // crit, once.
 func TestInfusionOfLight(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := holySim(t, talentInfusion, 0, 2)
 	hl := spell(t, pal, 25292)
 	if _, ct := castAt(t, sim, pal, hl, units[1]); ct != 2500*time.Millisecond {
@@ -432,6 +435,7 @@ func TestInfusionOfLight(t *testing.T) {
 // The values are Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7, as hotfix push 114623 sets
 // 1328548's effects: 10, 2.91667 and 5.75 a level (was 6.667, 1.917 and 3.833: 400 / 115 / 230).
 func TestOathOfLight(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := holySim(t, talentOath, 0, 3)
 	noCrit(sim, pal, 0)
 	oath := spell(t, pal, 1328548)
@@ -493,6 +497,7 @@ func TestBoundlessLight(t *testing.T) {
 // heals the target and the four others of its party for rank 3's 684 to 724, none in another party. One
 // Vigil in each party, 1340 mana, 1.5 sec, a 6 sec cooldown.
 func TestLightsVigil(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := holySim(t, talentVigil, 0, 7)
 	noCrit(sim, pal, 0)
 	pal.AddStatDynamic(sim, stats.HealingPower, -pal.GetStat(stats.HealingPower)-pal.GetStat(stats.SpellPower))
@@ -576,6 +581,7 @@ func TestLayOnHands(t *testing.T) {
 // TestExpectedHealing: other healers see a Holy Light or Flash of Light in flight at its average before
 // crits (heal_comm.go), with healing power, Healing Light and our Oath of Light on the target.
 func TestExpectedHealing(t *testing.T) {
+	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := holySim(t, holyTalents(map[int]int{3: 3, 12: 1}), 0, 2)
 	castAt(t, sim, pal, spell(t, pal, 1328548), units[1])
 	hp := pal.GetStat(stats.HealingPower) + pal.GetStat(stats.SpellPower)

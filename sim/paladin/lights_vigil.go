@@ -61,7 +61,7 @@ func (paladin *Paladin) registerLightsVigil() {
 				}
 				// Illumination once a detonation, on the Vigil's base cost (Calls for the user).
 				if crit {
-					paladin.illuminate(sim, r.manaCost)
+					paladin.illuminate(sim, paladin.lightsVigilCost(r.manaCost))
 				}
 			},
 		})
@@ -98,7 +98,7 @@ func (paladin *Paladin) registerLightsVigil() {
 			Rank:          rank,
 
 			ManaCost: core.ManaCostOptions{
-				FlatCost: r.manaCost,
+				FlatCost: paladin.lightsVigilCost(r.manaCost),
 			},
 			Cast: core.CastConfig{
 				DefaultCast: core.Cast{
@@ -152,4 +152,15 @@ func (paladin *Paladin) detonateLightsVigil(sim *core.Simulation, target *core.U
 	holyShock.CD.Reset()
 	heal := paladin.vigilHeals[paladin.vigilRank[target.UnitIndex]]
 	heal.Cast(sim, target)
+}
+
+// lightsVigilCost is a Vigil rank's mana cost. Blizzard's Dec 15 class tuning (t/2447984,
+// core.ForeverDec15Tuning): "Light's Vigil (all ranks) mana cost reduced by 20%", so 584 / 800 /
+// 1072 at levels 40 / 50 / 60. The post gives no new numbers and client data wasn't reachable, so
+// the sim takes 20% off the old flat costs; Illumination refunds its share of the new cost.
+func (paladin *Paladin) lightsVigilCost(cost float64) float64 {
+	if paladin.Env.IsForever() && core.ForeverChangeLive(core.ForeverDec15Tuning) {
+		return 0.8 * cost
+	}
+	return cost
 }

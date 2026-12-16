@@ -27,9 +27,15 @@ func (paladin *Paladin) applyIllumination() {
 	actionID := core.ActionID{SpellID: 20272} // Illumination's mana, as Classic's log names it
 	metrics := paladin.NewManaMetrics(actionID)
 	chance := 0.2 * float64(paladin.Talents.Illumination)
+	// Blizzard's Dec 15 class tuning (t/2447984, core.ForeverDec15Tuning): "Illumination now
+	// refunds 70% of the base mana cost", was 50%.
+	refund := 0.5
+	if paladin.Env.IsForever() && core.ForeverChangeLive(core.ForeverDec15Tuning) {
+		refund = 0.7
+	}
 	paladin.illuminate = func(sim *core.Simulation, baseCost float64) {
 		if sim.Proc(chance, "Illumination") {
-			paladin.AddMana(sim, 0.5*baseCost, metrics)
+			paladin.AddMana(sim, refund*baseCost, metrics)
 		}
 	}
 
@@ -67,12 +73,19 @@ func (paladin *Paladin) applyInfusionOfLight() {
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 			paladin.infusionReduction = 0
 		},
-		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+	})
+	// Blizzard's Dec 15 class tuning (t/2447984, core.ForeverDec15Tuning): "Infusion of Light no
+	// longer has charges and now reduces the cast time of Holy Light by 1 second for the full 15
+	// seconds". Every Holy Light in the 15 sec is faster, and a new crit refreshes it. The post's
+	// 1 sec is the 2/2 talent's, as before; the sim keeps 0.5 sec a rank (the post names no ranks
+	// and the client rows weren't reachable).
+	if !(paladin.Env.IsForever() && core.ForeverChangeLive(core.ForeverDec15Tuning)) {
+		buff.OnCastComplete = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
 			if spell.SpellCode == SpellCode_PaladinHolyLight {
 				aura.Deactivate(sim)
 			}
-		},
-	})
+		}
+	}
 	trigger := func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 		if result.DidCrit() && (spell.SpellCode == SpellCode_PaladinFlashOfLight || spell.SpellCode == SpellCode_PaladinHolyShock || spell.SpellCode == SpellCode_PaladinHolyShockHeal) {
 			buff.Activate(sim)
@@ -128,8 +141,9 @@ func (paladin *Paladin) registerOathOfLight() {
 
 		ManaCost: core.ManaCostOptions{
 			// No Benediction: 1328548's SpellClassOptions mask is empty, so Benediction's class
-			// mask (20101 e0 aura 108 misc 14) can't reach it.
-			BaseCost: 0.08,
+			// mask (20101 e0 aura 108 misc 14) can't reach it. Blizzard's Dec 15 class tuning
+			// (t/2447984, core.ForeverDec15Tuning): "Oath of Light no longer has a Mana cost."
+			BaseCost: core.TernaryFloat64(paladin.Env.IsForever() && core.ForeverChangeLive(core.ForeverDec15Tuning), 0, 0.08),
 		},
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{
@@ -171,6 +185,9 @@ func (paladin *Paladin) oathOfLightBonus(spellCode int32, learnLevel int32) floa
 	perLevel := OathOfLightPerLevel[effect]
 	if paladin.Env.IsForever() {
 		perLevel = OathOfLightForeverPerLevel[effect]
+		if core.ForeverChangeLive(core.ForeverDec15Tuning) {
+			perLevel = OathOfLightDec15PerLevel[effect]
+		}
 	}
 	return perLevel * float64(paladin.Level) * paladin.downrankFactor(learnLevel)
 }
@@ -184,6 +201,13 @@ var OathOfLightPerLevel = [3]float64{6.66666984558, 1.91666996479, 3.833329916}
 // 1328548's effects to 10, 2.91667 and 5.75 a level, so 600 Holy Light, 175 Flash of Light and 345
 // Holy Shock at 60 (Flash of Light +52%, the other two +50%).
 var OathOfLightForeverPerLevel = [3]float64{10, 2.9166700839996, 5.75}
+
+// OathOfLightDec15PerLevel: Blizzard's Dec 15 class tuning (t/2447984, core.ForeverDec15Tuning):
+// "Oath of Light bonus to Holy Shock increased by 74%, making the bonus at max level 600 (was 345)"
+// and "Bonus to Flash of Light increased by 100%, making the bonus at max level 350 (was 175)";
+// Holy Light's 600 is unchanged. The post's level 60 values over 60 (client rows weren't
+// reachable).
+var OathOfLightDec15PerLevel = [3]float64{10, 350.0 / 60, 10}
 
 // HasOathOfLight is whether our Oath of Light is on the unit.
 func (paladin *Paladin) HasOathOfLight(unit *core.Unit) bool {
