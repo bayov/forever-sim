@@ -27,27 +27,34 @@ func init() {
 	})
 }
 
-// The bonuses of Forever's Tier 1 Restoration druid set (Molten Core; the client has the bonus spells
-// 1300943, 1301006, 1301077 and 1301250), which the synthetic Phase 1 Restoration druid set carries on
-// two pieces (tools/database/forever_synthetic_items_druid_restoration.go).
-var ItemSetRestorationDruidSyntheticPhase1 = core.NewItemSet(core.ItemSet{
-	Name: "Restoration Druid Synthetic (Phase 1)",
-	Bonuses: map[int32]core.ApplyEffect{
-		// +10 Spirit.
-		2: func(agent core.Agent) {
-			agent.GetCharacter().AddStat(stats.Spirit, 10)
-		},
-		// Reduces the cooldown of your Barkskin spell by 10 sec.
-		3: func(agent core.Agent) {
-			// Nothing to do
-		},
-		// Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects.
-		4: func(agent core.Agent) {
-			agent.GetCharacter().AddStats(stats.Stats{stats.HealingPower: 17, stats.SpellPower: 9})
-		},
-		// Reduces the cooldown of your Swiftmend spell by 3 sec.
-		5: func(agent core.Agent) {
-			agent.(DruidAgent).GetDruid().swiftmendCooldownCut += 3 * time.Second
-		},
+// grovekeeperRaimentBonuses are the set bonuses of Grovekeeper Raiment, Forever's Tier 1 Restoration
+// druid set (item set 2112, spells 1300943, 1301006, 1301077 and 1301250 in client 1.60.1.71427).
+// ItemSetGrovekeeperRaiment (item_sets_pve.go) registers it by ID, and the synthetic Phase 1
+// Restoration druid set carries the bonuses on two pieces
+// (tools/database/forever_synthetic_items_druid_restoration.go). Push 114864 gave it no second
+// 4-piece bonus.
+var grovekeeperRaimentBonuses = map[int32]core.ApplyEffect{
+	// 1300943: +10 Spirit.
+	2: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Spirit, 10)
 	},
+	// 1301006: increases the range of your Rebirth by 15 yards and reduces its Mana cost by 50%
+	// (Barkskin's cooldown until a later client).
+	3: func(agent core.Agent) {
+		// Nothing to do
+	},
+	// 1301077: increases healing done by up to 26 and damage done by up to 9 for all magical spells
+	// and effects.
+	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStats(stats.Stats{stats.HealingPower: 17, stats.SpellPower: 9})
+	},
+	// 1301250: reduces the cooldown of your Swiftmend spell by 3 sec.
+	5: func(agent core.Agent) {
+		agent.(DruidAgent).GetDruid().swiftmendCooldownCut += 3 * time.Second
+	},
+}
+
+var ItemSetRestorationDruidSyntheticPhase1 = core.NewItemSet(core.ItemSet{
+	Name:    "Restoration Druid Synthetic (Phase 1)",
+	Bonuses: grovekeeperRaimentBonuses,
 })
