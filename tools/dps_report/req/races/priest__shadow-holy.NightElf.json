@@ -1,60 +1,58 @@
 {
- "gearSet": "level60_phase0_shadow_alliance",
+ "gearSet": "level60_phase1_shadow_alliance",
  "equipment": {
   "items": [
    {
-    "id": 226957,
+    "id": 278615,
     "enchant": 2544
    },
    {
-    "id": 22403,
+    "id": 278495,
     "enchant": 1249057
    },
    {
-    "id": 227808
+    "id": 278946
    },
    {
-    "id": 272411
+    "id": 278270
    },
    {
-    "id": 14136,
+    "id": 278236,
     "enchant": 1254966
    },
    {
-    "id": 19595,
+    "id": 278210,
     "enchant": 1220624
    },
    {
-    "id": 18407,
+    "id": 278971,
     "enchant": 1254966
    },
    {
     "id": 228190
    },
    {
-    "id": 14334,
-    "randomSuffix": 1864,
+    "id": 279495,
     "enchant": 2544
    },
    {
-    "id": 14329,
-    "randomSuffix": 1857,
+    "id": 278463,
     "enchant": 1254966
    },
    {
-    "id": 22339
+    "id": 275982
    },
    {
-    "id": 19325
+    "id": 278981
    },
    {
-    "id": 13968
+    "id": 272438
    },
    {
     "id": 10455
    },
    {
-    "id": 20070,
+    "id": 278454,
     "enchant": 1248805
    },
    {
@@ -66,6 +64,6 @@
    }
   ]
  },
- "note": "Alliance: wears level60_phase0_shadow_alliance, the set without the Horde rewards",
- "how": "race_gear.py: NightElf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_shadow. It wears level60_phase0_shadow_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "note": "Alliance: wears level60_phase1_shadow_alliance, the set without the Horde rewards",
+ "how": "race_gear.py: NightElf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_shadow. It wears level60_phase1_shadow_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }
