@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 995.58,
   "made": "2026-12-17",
-  "sim": "544f2bbba958",
+  "sim": "1661eddf4a66",
   "slots": {
     "head": [
       {
@@ -52,6 +52,13 @@
         "dps": 974.13,
         "loss": 21.45,
         "note": "Hyjal Summit, Sylvestris Dusksong (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 280998,
+        "name": "Grovekeeper Cowl",
+        "dps": 971.94,
+        "loss": 23.64,
+        "note": "Onyxia's Lair, Onyxia (Corrupted Helm token) (tier token) · revealed by 2026-12-10, stats from foreverchanges.pro · both factions: wowhead's Horde side is the token turn-in quest, seen from one side only"
       },
       {
         "id": 278940,
@@ -198,14 +205,6 @@
         "dps": 967.47,
         "loss": 28.11,
         "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10111,
-        "suffix": 990527,
-        "name": "Wanderer's Hat of Magic",
-        "dps": 967.47,
-        "loss": 28.11,
-        "note": "Random world drop · BoE"
       }
     ],
     "neck": [
@@ -293,7 +292,8 @@
         "dps": 973.07,
         "loss": 22.51,
         "unsourced": true,
-        "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so"
+        "avail": "doubtful",
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or wowtbc.gg (2026-12-17) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 14558,
@@ -351,7 +351,7 @@
         "name": "Locket of Forbidden Love",
         "dps": 971.08,
         "loss": 24.51,
-        "note": "Barrow Deeps (Barrow raid icon on foreverchanges.pro) · revealed by 2026-12-15, stats from foreverchanges.pro"
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 22150,
@@ -366,6 +366,12 @@
         "dps": 970.75,
         "loss": 24.83,
         "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+      },
+      {
+        "id": 276740,
+        "name": "Sentimental Locket",
+        "dps": 970.75,
+        "loss": 24.83
       },
       {
         "id": 284097,
@@ -386,13 +392,6 @@
         "name": "Tempest Talisman",
         "dps": 970.07,
         "loss": 25.51
-      },
-      {
-        "id": 278271,
-        "name": "Seed of Unreason",
-        "dps": 969.14,
-        "loss": 26.45,
-        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
     "shoulder": [
@@ -410,7 +409,8 @@
         "loss": 0,
         "unsourced": true,
         "bis": true,
-        "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so"
+        "avail": "doubtful",
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or wowtbc.gg (2026-12-17) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 278441,
@@ -573,12 +573,11 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 14298,
-        "suffix": 990428,
-        "name": "Bonecaster's Spaulders of Magic",
-        "dps": 968.3,
-        "loss": 27.28,
-        "note": "Random world drop · BoE"
+        "id": 278442,
+        "name": "Sunken Spaulders",
+        "dps": 968.65,
+        "loss": 26.93,
+        "note": "Hyjal Summit, Gharalis the Abyssal (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 15067,
@@ -662,6 +661,13 @@
         "name": "Hide of the Wild",
         "dps": 977.38,
         "loss": 18.2
+      },
+      {
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "dps": 977.07,
+        "loss": 18.51,
+        "note": "Barrow Deeps, Elder Tangleclaw (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 10212,
@@ -772,13 +778,6 @@
         "name": "Impenetrable Cloak of Magic",
         "dps": 976.23,
         "loss": 19.36
-      },
-      {
-        "id": 10120,
-        "suffix": 990235,
-        "name": "Ornate Cloak of Magic",
-        "dps": 976.23,
-        "loss": 19.36
       }
     ],
     "chest": [
@@ -812,7 +811,7 @@
         "dps": 988.17,
         "loss": 7.41,
         "unsourced": true,
-        "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so"
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or wowtbc.gg (2026-12-17) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 226776,
@@ -1018,7 +1017,8 @@
         "id": 280208,
         "name": "Bracers of the Unmade King",
         "dps": 993.17,
-        "loss": 2.41
+        "loss": 2.41,
+        "note": "Hyjal Summit, Valdrus Blackthorne (Wowhead Forever) · revealed 2026-12-14, stats from the client (build 71427)"
       },
       {
         "id": 10256,
@@ -1166,12 +1166,11 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 10059,
-        "suffix": 990205,
-        "name": "Duskwoven Bracers of Magic",
-        "dps": 987.29,
-        "loss": 8.29,
-        "note": "Random world drop · BoE"
+        "id": 278505,
+        "name": "Shackles of Lost Sisters",
+        "dps": 987.22,
+        "loss": 8.36,
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no source in our data (2026-12-11)"
       }
     ],
     "hands": [
@@ -1181,7 +1180,8 @@
         "dps": 995.58,
         "loss": 0,
         "bis": true,
-        "enchant": 1213626
+        "enchant": 1213626,
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 278552,
@@ -1301,7 +1301,8 @@
         "id": 278941,
         "name": "Songwood Grasps",
         "dps": 978.87,
-        "loss": 16.71
+        "loss": 16.71,
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 14314,
@@ -1355,12 +1356,12 @@
         "loss": 17.85
       },
       {
-        "id": 10099,
-        "suffix": 990428,
-        "name": "Councillor's Gloves of Magic",
-        "dps": 977.73,
-        "loss": 17.85,
-        "note": "Random world drop · BoE"
+        "id": 13258,
+        "suffix": 1820,
+        "name": "Slaghide Gauntlets of Arcane Wrath",
+        "dps": 977.25,
+        "loss": 18.33,
+        "note": "Urok Doomhowl (Blackrock Spire) · random suffix"
       }
     ],
     "waist": [
@@ -1770,7 +1771,8 @@
         "id": 278966,
         "name": "Footpads of Secret Trysts",
         "dps": 986.76,
-        "loss": 8.82
+        "loss": 8.82,
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 273887,
@@ -1792,7 +1794,8 @@
         "dps": 983.1,
         "loss": 12.48,
         "unsourced": true,
-        "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so"
+        "avail": "doubtful",
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or wowtbc.gg (2026-12-17) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 10247,
@@ -1947,7 +1950,8 @@
         "name": "Signet of Darkhallow",
         "dps": 995.58,
         "loss": 0,
-        "bis": true
+        "bis": true,
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 278395,
@@ -1991,7 +1995,8 @@
         "id": 279499,
         "name": "Paradox Band",
         "dps": 990.27,
-        "loss": 5.31
+        "loss": 5.31,
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 275977,
@@ -2042,7 +2047,8 @@
         "dps": 986.1,
         "loss": 9.48,
         "unsourced": true,
-        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-17) · revealed by 2026-12-15, stats from Wowhead's Forever listing (2026-12-17)"
+        "avail": "doubtful",
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or wowtbc.gg (2026-12-17) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 278311,
@@ -2400,6 +2406,23 @@
         "note": "Drop: Golem Lord Argelmach, Blackrock Depths"
       },
       {
+        "id": 272437,
+        "name": "Adaptive Combat Assistant",
+        "dps": 980.36,
+        "loss": 15.22,
+        "conditional": [
+          {
+            "label": "vs 4 mobs",
+            "rank": 23,
+            "loss": 13.43
+          }
+        ],
+        "cooldown": {
+          "loss": 16.27
+        },
+        "note": "Pix Xizzix · 125 Reals"
+      },
+      {
         "id": 11905,
         "name": "Linken's Boomerang",
         "dps": 980.33,
@@ -2415,7 +2438,7 @@
         "dps": 980.14,
         "loss": 15.44,
         "cooldown": {
-          "rank": 24,
+          "rank": 25,
           "loss": 15.44
         },
         "note": "Drop: Ambassador Flamelash, Blackrock Depths"
@@ -2548,7 +2571,8 @@
         "id": 278671,
         "name": "Parallax",
         "dps": 965.84,
-        "loss": 29.75
+        "loss": 29.75,
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 287034,
@@ -2846,6 +2870,14 @@
         "note": "Random world drop · hidden stats, no Forever data"
       },
       {
+        "id": 278405,
+        "name": "Despair's End",
+        "dps": 982.85,
+        "loss": 12.73,
+        "with": 278209,
+        "note": "Hyjal Summit, Nythus the Dreambound (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
         "id": 15982,
         "suffix": 990205,
         "name": "Bloodwoven Rod of Magic",
@@ -2868,15 +2900,6 @@
         "dps": 982.83,
         "loss": 12.76,
         "with": 278209
-      },
-      {
-        "id": 10796,
-        "suffix": 1813,
-        "name": "Drakestone of Arcane Wrath",
-        "dps": 982.69,
-        "loss": 12.89,
-        "with": 278209,
-        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple"
       }
     ],
     "ranged": [
