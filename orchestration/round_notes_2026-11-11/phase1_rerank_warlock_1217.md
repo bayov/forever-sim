@@ -94,7 +94,18 @@ preset's gear (its warning, as before).
 
 ## Rotation and talents (step 6)
 
-See the end of this file.
+Spell hit stays at the cap (16.2 to 16.8%), but without the set, time-to-OOM at 180 s fell from about 194 s to 174 s
+(Destruction) and 177 s (Shadow Bolt), and Demonology sits at 191 s. So all three got a talent search (`rotopt -template
+warlock -settings <request> -durs 180 -talent-search -iters 2000`, Demonology `-require suppression`) and a knob search
+(`-durs 120,180,300 -iters 3000 -confirm-iters 10000`, knobs from `warlock_presets.sh`). Talents came back identical.
+The best knob steps were inside noise (Demonology `prepullAt=3` +0.7/+0.4/+0.2, Shadow Bolt +0.5/+0.2/+0.2,
+Destruction `corruptionMinTime=12` +0.2/+0.1/0.0). Nothing changed. Baselines 120/180/300 s: Demonology
+1055.7/1037.4/1007.3, Destruction 1020.8/1011.0/988.6, Shadow Bolt 980.1/969.9/948.4.
+
+Pre-existing, not changed: the Destruction and Fire request rotations gate a cooldown on Eye of the Beast's (13968)
+time to ready, but neither build wears it (both wear Chained Essence of Eranikus and 272438, as on Dec 10). The
+Shadow Bolt and Demonology rotations reference 10455, which is worn. The rotations want regenerating from the template
+(`withRealTrinket`) at some point.
 
 ## Flagged picks
 
