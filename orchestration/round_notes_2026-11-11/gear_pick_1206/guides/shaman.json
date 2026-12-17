@@ -91,6 +91,27 @@
    "specs": [
     "enh"
    ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+   "title": "WoW Forever Shaman BiS List (Raid BiS section; Elemental, Restoration)",
+   "author_or_site": "RankedBoost",
+   "date": "2026-12-15",
+   "phase": "Phase 1 Raid BiS",
+   "specs": [
+    "ele",
+    "shaman_restoration"
+   ]
+  },
+  {
+   "url": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+   "title": "WoW Forever Elemental Shaman BiS List (Barrow Deeps loot)",
+   "author_or_site": "wowtbc.gg",
+   "date": "2026-12-17 (seen; page shows no date)",
+   "phase": "T1 with Barrow Deeps loot",
+   "specs": [
+    "ele"
+   ]
   }
  ],
  "specs": {
@@ -169,6 +190,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278417,
+     "alt_ids": [],
+     "name": "Helm of the Murkwatch",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278457,
+     "alt_ids": [],
+     "name": "Starsong Circlet",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "neck": [
@@ -243,6 +280,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 22403,
+     "alt_ids": [],
+     "name": "Nacreous Shell Necklace",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278495,
+     "alt_ids": [],
+     "name": "King's Covenant",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "shoulder": [
@@ -321,6 +374,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278431,
+     "alt_ids": [],
+     "name": "Pauldrons of the Hollow God",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278959,
+     "alt_ids": [],
+     "name": "Skyhowl Spaulder",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "back": [
@@ -387,6 +456,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 272411,
+     "alt_ids": [],
+     "name": "Arcanoweave Cloak",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278270,
+     "alt_ids": [],
+     "name": "Decayer's Drape",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "chest": [
@@ -463,6 +548,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278931,
+     "alt_ids": [],
+     "name": "Breastplate of the Drowned Moon",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278307,
+     "alt_ids": [],
+     "name": "Starshaper Vestments",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "wrist": [
@@ -542,6 +643,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278213,
+     "alt_ids": [],
+     "name": "Stormroot Bindings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279494,
+     "alt_ids": [],
+     "name": "Vambraces of Echoing Stone",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "hands": [
@@ -620,6 +737,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278510,
+     "alt_ids": [],
+     "name": "Thunderwake Handguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278988,
+     "alt_ids": [],
+     "name": "Legionmaster's Handgrips",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "waist": [
@@ -692,6 +825,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 18676,
+     "alt_ids": [],
+     "name": "Sash of the Windreaver",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 279489,
+     "alt_ids": [],
+     "name": "Starcaller Cord",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "legs": [
@@ -778,6 +927,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 6,
      "note": "alt"
+    },
+    {
+     "id": 252486,
+     "alt_ids": [],
+     "name": "Ironfeather Leggings",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278414,
+     "alt_ids": [],
+     "name": "Miststalker Leggings",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "feet": [
@@ -846,6 +1011,24 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 280959,
+     "alt_ids": [
+      276541
+     ],
+     "name": "Spiritcaller Boots",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278301,
+     "alt_ids": [],
+     "name": "Phasewalkers",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "finger": [
@@ -952,6 +1135,38 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 272406,
+     "alt_ids": [],
+     "name": "Channeler's Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 275982,
+     "alt_ids": [],
+     "name": "Warden's Signet of Brilliance",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 2,
+     "note": "BiS"
+    },
+    {
+     "id": 278981,
+     "alt_ids": [],
+     "name": "Signet of Darkhallow",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278395,
+     "alt_ids": [],
+     "name": "Band of the Bound Wyrm",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 2,
+     "note": "BiS"
     }
    ],
    "trinket": [
@@ -1115,6 +1330,30 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 9,
      "note": "alt"
+    },
+    {
+     "id": 13968,
+     "alt_ids": [],
+     "name": "Eye of the Beast",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278304,
+     "alt_ids": [],
+     "name": "Prism of Duality",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 272438,
+     "alt_ids": [],
+     "name": "Weakness Analyzer",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 2,
+     "note": "BiS"
     }
    ],
    "mainhand": [
@@ -1205,6 +1444,30 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 7,
      "note": "alt"
+    },
+    {
+     "id": 250617,
+     "alt_ids": [],
+     "name": "Stormcarver",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 22384,
+     "alt_ids": [],
+     "name": "Persuader",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 2,
+     "note": "BiS"
+    },
+    {
+     "id": 278209,
+     "alt_ids": [],
+     "name": "Bandalar's Grasp",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "offhand": [
@@ -1279,6 +1542,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278658,
+     "alt_ids": [],
+     "name": "Crystalline Rampart",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 278658,
+     "alt_ids": [],
+     "name": "Crystalline Rampart",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "ranged": [
@@ -1313,6 +1592,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 23199,
+     "alt_ids": [],
+     "name": "Totem of the Storm",
+     "guide": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ]
   },
@@ -3055,6 +3342,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 3,
      "note": "alt"
+    },
+    {
+     "id": 252561,
+     "alt_ids": [],
+     "name": "Living Crown",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "neck": [
@@ -3137,6 +3432,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 18723,
+     "alt_ids": [],
+     "name": "Animated Chain Necklace",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "shoulder": [
@@ -3221,6 +3524,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 278942,
+     "alt_ids": [],
+     "name": "Gravesilk Mantle",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "back": [
@@ -3303,6 +3614,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 18510,
+     "alt_ids": [],
+     "name": "Hide of the Wild",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "chest": [
@@ -3369,6 +3688,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 3,
      "note": "alt"
+    },
+    {
+     "id": 278422,
+     "alt_ids": [],
+     "name": "Gloomhide Chestguard",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "wrist": [
@@ -3446,6 +3773,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 3,
      "note": "alt"
+    },
+    {
+     "id": 13969,
+     "alt_ids": [],
+     "name": "Loomguard Armbraces",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "hands": [
@@ -3522,6 +3857,16 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 280949,
+     "alt_ids": [
+      273937
+     ],
+     "name": "Spiritcaller Gauntlets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "waist": [
@@ -3604,6 +3949,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 5,
      "note": "alt"
+    },
+    {
+     "id": 14553,
+     "alt_ids": [],
+     "name": "Sash of Mercy",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "legs": [
@@ -3680,6 +4033,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 3,
      "note": "alt"
+    },
+    {
+     "id": 18386,
+     "alt_ids": [],
+     "name": "Padre's Trousers",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "feet": [
@@ -3756,6 +4117,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 13954,
+     "alt_ids": [],
+     "name": "Verdant Footpads",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "finger": [
@@ -3880,6 +4249,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 4,
      "note": "alt"
+    },
+    {
+     "id": 16058,
+     "alt_ids": [],
+     "name": "Fordring's Seal",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "trinket": [
@@ -4021,6 +4398,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 6,
      "note": "alt"
+    },
+    {
+     "id": 272439,
+     "alt_ids": [],
+     "name": "Serenity Field",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 18471,
+     "alt_ids": [],
+     "name": "Royal Seal of Eldre'Thalas",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 2,
+     "note": "BiS"
     }
    ],
    "mainhand": [
@@ -4119,6 +4512,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 7,
      "note": "alt"
+    },
+    {
+     "id": 13161,
+     "alt_ids": [],
+     "name": "Trindlehaven Staff",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
+    },
+    {
+     "id": 17710,
+     "alt_ids": [],
+     "name": "Charstone Dirk",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 2,
+     "note": "BiS"
     }
    ],
    "offhand": [
@@ -4193,6 +4602,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-shaman-bis/",
      "rank": 3,
      "note": "alt"
+    },
+    {
+     "id": 22319,
+     "alt_ids": [],
+     "name": "Tome of Divine Right",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/shaman/",
+     "rank": 1,
+     "note": "BiS"
     }
    ],
    "ranged": [
