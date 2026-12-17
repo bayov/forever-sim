@@ -289,6 +289,10 @@ def latest(build, region=REGION, product=PRODUCT):
     return best
 
 
+# A row that didn't come in a real push has 2**24 plus its record ID as its push ID (as dbcache.py).
+SYNTHETIC_PUSH = 1 << 24
+
+
 def _rank(r):
     """Which of a record's rows wins: the newest push, then within one push a row with data, then enUS.
 
@@ -296,8 +300,16 @@ def _rank(r):
     spell from gets status 3 or 4 with no data where another locale's client gets the row: push
     114864's Tier 1 item stats reached wago.tools only in esES and koKR rows. Only the text
     fields differ between locales, so such a row stands in for the enUS one, text and all.
+
+    Since 2026-12-14 19:24 UTC (build 71427) wago.tools also logs ItemSparse rows that came in
+    no real push, under SYNTHETIC_PUSH plus the record's own ID (Warplate of Burden 278452 in
+    push 17055668). They carry the row as it was before the numbered pushes of
+    that day (Warplate at item level 65, where push 114977 and Wowhead have the Dec 14 hotfix's
+    72), so they rank below every numbered push and win only a record no numbered push has.
     """
-    return (int(r['push_id']), r['data'] is not None and int(r['status']) == STATUS_DATA,
+    push = int(r['push_id'])
+    numbered = push < SYNTHETIC_PUSH
+    return (numbered, push, r['data'] is not None and int(r['status']) == STATUS_DATA,
             r.get('locale', 'enUS') == 'enUS', int(r['id']))
 
 

@@ -206,7 +206,9 @@ def from_wago():
         when = (r.get('created_at') or '')[:10]
         if when:
             first[rid] = min(first.get(rid, when), when)
-        rank = (int(r['build']), r.get('locale') == 'enUS', int(r['push_id']), int(r['id']))
+        push = int(r['push_id'])
+        # a synthetic push's row is older than any real push's (hotfixes._rank)
+        rank = (int(r['build']), push < hotfixes.SYNTHETIC_PUSH, r.get('locale') == 'enUS', push, int(r['id']))
         if rid not in best or best[rid][0] < rank:
             best[rid] = (rank, r)
     out = {}

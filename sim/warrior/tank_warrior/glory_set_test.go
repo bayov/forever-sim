@@ -59,9 +59,10 @@ func TestForeverBattleplateOfGloryRegistered(t *testing.T) {
 		}
 		return char.GetStat(stats.Defense)
 	}
-	// Handguards (280905) and Sabatons (280906) have 9 Defense each.
+	// Handguards (280905) and Sabatons (280906) have 10 Defense each (9 until the Dec 14 hotfix raised
+	// them to item level 70, push 114977).
 	one, two := defense(280905), defense(280905, 280906)
-	if got := two - one; got != 9+7 {
-		t.Errorf("the second piece adds %v Defense, want 16 (9 on the item, 7 from the 2 piece)", got)
+	if got := two - one; got != 10+7 {
+		t.Errorf("the second piece adds %v Defense, want 17 (10 on the item, 7 from the 2 piece)", got)
 	}
 }

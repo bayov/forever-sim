@@ -139,16 +139,16 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  dps: 893.418
-  tps: 643.06512
+  dps: 893.5775
+  tps: 643.18393
   dtps: 1.67117
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  dps: 933.90717
-  tps: 671.87915
+  dps: 934.871
+  tps: 672.56544
   dtps: 1.67117
  }
 }
@@ -187,8 +187,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-RaimentsofConviction"
  value: {
-  dps: 982.97117
-  tps: 705.82739
+  dps: 989.58117
+  tps: 710.55083
   dtps: 1.61433
  }
 }
@@ -211,8 +211,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-VestmentsofConviction"
  value: {
-  dps: 903.29583
-  tps: 649.90411
+  dps: 907.89433
+  tps: 653.16996
   dtps: 2.97983
  }
 }

@@ -840,9 +840,12 @@ var battleplateOfGloryBonuses = map[int32]core.ApplyEffect{
 	// Reduces the cooldown of your Challenging Shout ability by 300 sec (1301071, client 71309; until
 	// 71139 Intervene -10 sec): not simmed, the sim has no Challenging Shout.
 	3: func(agent core.Agent) {},
-	// Reduces the chance for your melee attacks to be Dodged or Parried by 1.2% (1301096): not
-	// simmed (the core has no parry reduction).
-	4: func(agent core.Agent) {},
+	// Reduces the chance for your melee attacks to be Dodged or Parried by 1.2% (1301096: aura 189,
+	// 12 expertise rating, client 1.60.1.71427), at Forever's 10 rating a percent, as Justice
+	// Battleplate's 4 piece (sim/paladin/item_sets_pve.go).
+	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Expertise, 1.2*core.ExpertiseRatingPerExpertiseChance)
+	},
 	// Reduces the cooldown of your Last Stand ability by 60 sec (1301722, client 71309; until 71139
 	// Shield Wall -30 sec).
 	5: func(agent core.Agent) {

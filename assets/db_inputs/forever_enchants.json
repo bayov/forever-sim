@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71346", "fetched": "2026-12-09T22:53Z", "source": "client beta 1.60.1.71346 (wago.tools)", "tool": "tools/sources/enchants.py"},
+"meta": {"build": "1.60.1.71427", "fetched": "2026-12-16T08:11Z", "source": "client beta 1.60.1.71427 (wago.tools)", "tool": "tools/sources/enchants.py"},
 "enchants": {
 "2152": {"enchant": 15, "item": 2304, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 8, "Stamina": 1}},
 "2165": {"enchant": 8481, "item": 2313, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 16, "Stamina": 2}},
@@ -79,7 +79,7 @@
 "13640": {"enchant": 850, "name": "Stamina +6", "stats": {"Stamina": 6}},
 "13642": {"enchant": 851, "name": "Spirit +5", "stats": {"Spirit": 5}},
 "13644": {"enchant": 254, "name": "Stamina +4", "stats": {"Stamina": 4}},
-"13646": {"enchant": 925, "name": "Defense +5", "stats": {"Defense": 2}},
+"13646": {"enchant": 925, "name": "Defense +5", "stats": {"Defense": 5}},
 "13648": {"enchant": 852, "name": "Stamina +5", "stats": {"Stamina": 5}},
 "13653": {"enchant": 853, "name": "Beastslaying +6", "other": ["spell 13650 aura 59"], "stats": {}},
 "13655": {"enchant": 854, "name": "Elemental Slayer +6", "other": ["spell 13651 aura 59"], "stats": {}},
@@ -121,7 +121,7 @@
 "13947": {"enchant": 930, "name": "Minor Mount Speed Increase", "other": ["spell 13927 aura 130"], "stats": {}},
 "13948": {"enchant": 931, "name": "Haste +1%", "other": ["spell 13928 aura 342", "spell 13928 aura 65"], "stats": {}},
 "15340": {"enchant": 1483, "name": "Mana +150", "stats": {"Mana": 150}},
-"15389": {"enchant": 1503, "name": "HP +100", "stats": {"Health": 100}},
+"15389": {"enchant": 1503, "name": "HP +100", "stats": {"Health": 150}},
 "15391": {"enchant": 1504, "name": "Armor +125", "stats": {"BonusArmor": 125}},
 "15394": {"enchant": 1505, "name": "+20 Fire Resistance", "stats": {"FireResistance": 20}},
 "15397": {"enchant": 1506, "name": "Strength +8", "stats": {"Strength": 8}},
@@ -360,7 +360,7 @@
 "1249057": {"enchant": 8218, "name": "+$k1 Spell Power", "stats": {"SpellPower": 6}},
 "1249058": {"enchant": 8219, "name": "Healing Spells +$k1, Damage Spells +$k2", "stats": {"HealingPower": 11, "SpellDamage": 4}},
 "1249059": {"enchant": 904, "name": "Agility +5", "stats": {"Agility": 5}},
-"1249060": {"enchant": 925, "name": "Defense +5", "stats": {"Defense": 2}},
+"1249060": {"enchant": 925, "name": "Defense +5", "stats": {"Defense": 5}},
 "1249071": {"enchant": 8220, "name": "Absorption", "other": ["spell 1249072 aura 42"], "stats": {}},
 "1254738": {"enchant": 8481, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 16, "Stamina": 2}},
 "1254740": {"enchant": 8483, "name": "Attack Power +$k2 and Armor +$k1", "stats": {"AttackPower": 4, "BonusArmor": 16, "RangedAttackPower": 4}},

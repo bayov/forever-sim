@@ -128,7 +128,10 @@ EQUIP = [
 # Mountainous areas") gives the stat only some of the time. A stat that's
 # "doubled at Night" or "in Mountainous areas" is there all the time, so the
 # item has its base value (Moonwoven Leggings, Talusguard Legplates).
-DOUBLED = r'(?: This effect is doubled [^.]*\.)?$'
+# A conditional bonus after the line's stat, which the sim doesn't model: doubled at night (Spirit of
+# Eskhandar), or more in one kind of zone ("+38 Attack Power. In Haunted areas, gain an additional 12
+# Attack Power.", Loop of Lingering Echoes since the Dec 14 hotfix). The line's own number is taken.
+DOUBLED = r'(?: (?:This effect is doubled [^.]*|In [\w ]+ areas, gain an additional \d+ [\w ]+)\.)?$'
 EQUIP = [(re.compile(r'^Equip: ' + p.rstrip('$') + r'\.?' + DOUBLED, re.I), names, how) for p, names, how in EQUIP]
 HEALING_DAMAGE = re.compile(r'^Equip: Increases healing done by up to (\d+) and damage done by up to (\d+)'
                             r' for all magical spells and effects\.?' + DOUBLED, re.I)
