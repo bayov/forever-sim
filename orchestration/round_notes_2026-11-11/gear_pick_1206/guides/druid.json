@@ -140,6 +140,54 @@
     "druid_bear_max_survival",
     "druid_bear_max_threat"
    ]
+  },
+  {
+   "url": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+   "title": "WoW Forever Druid BiS List, Raid BiS tables (RankedBoost; Balance/Feral Cat/Feral Bear/Restoration)",
+   "author_or_site": "rankedboost.com",
+   "date": "2026-12-17 (page updated 2026-12-15)",
+   "phase": "Raid BiS (Barrow Deeps, Hyjal Summit, Watchers rep; Onyxia not itemized)",
+   "specs": [
+    "balance",
+    "feral",
+    "druid_bear_balanced",
+    "druid_bear_max_survival",
+    "druid_bear_max_threat",
+    "druid_restoration"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+   "title": "WoW Forever Balance Druid BiS, Phase 1 preview section (Timesaver)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-17 (page updated 2026-12-12)",
+   "phase": "Phase 1 (preview: Grovekeeper Eclipse tier only; no raid drops listed)",
+   "specs": [
+    "balance"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+   "title": "WoW Forever Feral Druid BiS, Phase 1 preview section (Timesaver; Ferocity cat, Rage bear sets)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-17 (page updated 2026-12-12)",
+   "phase": "Phase 1 (preview: Grovekeeper Ferocity and Rage tier only; no raid drops listed)",
+   "specs": [
+    "feral",
+    "druid_bear_balanced",
+    "druid_bear_max_survival",
+    "druid_bear_max_threat"
+   ]
+  },
+  {
+   "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+   "title": "WoW Forever Restoration Druid BiS, Phase 1 preview section (Timesaver)",
+   "author_or_site": "timesaver.gg",
+   "date": "2026-12-17 (page updated 2026-12-12)",
+   "phase": "Phase 1 (preview: Grovekeeper Raiment tier only; no raid drops listed)",
+   "specs": [
+    "druid_restoration"
+   ]
   }
  ],
  "specs": {
@@ -260,6 +308,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 280998,
+     "alt_ids": [],
+     "name": "Grovekeeper Cowl",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+     "rank": 15,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Eclipse (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "neck": [
@@ -524,6 +580,22 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 278607,
+     "alt_ids": [],
+     "name": "Auroral Epaulets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 16,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280999,
+     "alt_ids": [],
+     "name": "Grovekeeper Shoulderpads",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+     "rank": 17,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Eclipse (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "back": [
@@ -740,6 +812,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 281000,
+     "alt_ids": [],
+     "name": "Grovekeeper Vest",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+     "rank": 15,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Eclipse (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "wrist": [
@@ -958,6 +1038,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 281003,
+     "alt_ids": [],
+     "name": "Grovekeeper Grips",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+     "rank": 14,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Eclipse (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "waist": [
@@ -1068,6 +1156,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 3,
      "note": "alt (listed #3)"
+    },
+    {
+     "id": 278204,
+     "alt_ids": [],
+     "name": "Wildkeeper's Cord",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 14,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "legs": [
@@ -1178,6 +1274,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 3,
      "note": "alt (listed #3)"
+    },
+    {
+     "id": 281001,
+     "alt_ids": [],
+     "name": "Grovekeeper Trousers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+     "rank": 14,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Eclipse (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "feet": [
@@ -1284,6 +1388,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
      "rank": 3,
      "note": "alt (listed #3)"
+    },
+    {
+     "id": 281002,
+     "alt_ids": [],
+     "name": "Grovekeeper Stompers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/balance#phase1",
+     "rank": 14,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Eclipse (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "finger": [
@@ -2143,6 +2255,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 280992,
+     "alt_ids": [],
+     "name": "Grovekeeper Antlers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 14,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Ferocity (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "neck": [
@@ -2371,6 +2491,22 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 278660,
+     "alt_ids": [],
+     "name": "Twin Fang Mantle",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 15,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280993,
+     "alt_ids": [],
+     "name": "Grovekeeper Mantle",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 16,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Ferocity (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "back": [
@@ -2575,6 +2711,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 280994,
+     "alt_ids": [],
+     "name": "Grovekeeper Leathers",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 13,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Ferocity (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "wrist": [
@@ -2771,6 +2915,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 280997,
+     "alt_ids": [],
+     "name": "Grovekeeper Mitts",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 12,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Ferocity (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "waist": [
@@ -3035,6 +3187,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 280995,
+     "alt_ids": [],
+     "name": "Grovekeeper Kilt",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 18,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Ferocity (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "feet": [
@@ -3133,6 +3293,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 280996,
+     "alt_ids": [],
+     "name": "Grovekeeper Sandals",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 13,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Ferocity (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "finger": [
@@ -3618,6 +3786,14 @@
      "guide": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
      "rank": 2,
      "note": "alt (listed #2)"
+    },
+    {
+     "id": 278614,
+     "alt_ids": [],
+     "name": "Strataspike",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 14,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "offhand": [
@@ -3770,6 +3946,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 280977,
+     "alt_ids": [],
+     "name": "Grovekeeper Cover",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+     "rank": 12,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Raiment (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "neck": [
@@ -3970,6 +4154,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 278607,
+     "alt_ids": [],
+     "name": "Auroral Epaulets",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 12,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280976,
+     "alt_ids": [],
+     "name": "Grovekeeper Pauldrons",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+     "rank": 13,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Raiment (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "back": [
@@ -4166,6 +4366,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 280974,
+     "alt_ids": [],
+     "name": "Grovekeeper Chestguard",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+     "rank": 12,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Raiment (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "wrist": [
@@ -4367,6 +4575,22 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 278947,
+     "alt_ids": [],
+     "name": "Hands of the Ancestors",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 13,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280965,
+     "alt_ids": [],
+     "name": "Grovekeeper Handguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+     "rank": 14,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Raiment (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "waist": [
@@ -4565,6 +4789,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 4,
      "note": "alt (listed #4)"
+    },
+    {
+     "id": 280971,
+     "alt_ids": [],
+     "name": "Grovekeeper Legguards",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+     "rank": 13,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Raiment (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "feet": [
@@ -4659,6 +4891,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 3,
      "note": "alt (listed #3)"
+    },
+    {
+     "id": 280967,
+     "alt_ids": [],
+     "name": "Grovekeeper Boots",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration#phase1",
+     "rank": 12,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Raiment (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "finger": [
@@ -4837,6 +5077,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 5,
      "note": "alt (listed #5)"
+    },
+    {
+     "id": 278519,
+     "alt_ids": [],
+     "name": "Votive Ring",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 23,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "trinket": [
@@ -5181,6 +5429,14 @@
      "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
      "rank": 6,
      "note": "alt (listed #6)"
+    },
+    {
+     "id": 13161,
+     "alt_ids": [],
+     "name": "Trindlehaven Staff",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 18,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "offhand": [
@@ -5389,6 +5645,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280986,
+     "alt_ids": [],
+     "name": "Grovekeeper Headdress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 10,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "neck": [
@@ -5513,6 +5777,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280987,
+     "alt_ids": [],
+     "name": "Grovekeeper Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "back": [
@@ -5571,6 +5843,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278962,
+     "alt_ids": [],
+     "name": "Omenfur Pelt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 8,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "chest": [
@@ -5645,6 +5925,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280988,
+     "alt_ids": [],
+     "name": "Grovekeeper Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 10,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "wrist": [
@@ -5771,6 +6059,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280991,
+     "alt_ids": [],
+     "name": "Grovekeeper Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "waist": [
@@ -5919,6 +6215,22 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278958,
+     "alt_ids": [],
+     "name": "Greatbear Legguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 10,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280989,
+     "alt_ids": [],
+     "name": "Grovekeeper Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 11,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "feet": [
@@ -5985,6 +6297,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280990,
+     "alt_ids": [],
+     "name": "Grovekeeper Treads",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "finger": [
@@ -6239,6 +6559,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278228,
+     "alt_ids": [],
+     "name": "Halberd of Regret",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 9,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "ranged": [
@@ -6357,6 +6685,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280986,
+     "alt_ids": [],
+     "name": "Grovekeeper Headdress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 10,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "neck": [
@@ -6481,6 +6817,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280987,
+     "alt_ids": [],
+     "name": "Grovekeeper Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "back": [
@@ -6539,6 +6883,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278962,
+     "alt_ids": [],
+     "name": "Omenfur Pelt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 8,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "chest": [
@@ -6613,6 +6965,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280988,
+     "alt_ids": [],
+     "name": "Grovekeeper Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 10,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "wrist": [
@@ -6739,6 +7099,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280991,
+     "alt_ids": [],
+     "name": "Grovekeeper Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "waist": [
@@ -6887,6 +7255,22 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278958,
+     "alt_ids": [],
+     "name": "Greatbear Legguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 10,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280989,
+     "alt_ids": [],
+     "name": "Grovekeeper Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 11,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "feet": [
@@ -6953,6 +7337,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280990,
+     "alt_ids": [],
+     "name": "Grovekeeper Treads",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "finger": [
@@ -7207,6 +7599,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278228,
+     "alt_ids": [],
+     "name": "Halberd of Regret",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 9,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "ranged": [
@@ -7325,6 +7725,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280986,
+     "alt_ids": [],
+     "name": "Grovekeeper Headdress",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 10,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "neck": [
@@ -7449,6 +7857,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280987,
+     "alt_ids": [],
+     "name": "Grovekeeper Spaulders",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "back": [
@@ -7507,6 +7923,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278962,
+     "alt_ids": [],
+     "name": "Omenfur Pelt",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 8,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "chest": [
@@ -7581,6 +8005,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280988,
+     "alt_ids": [],
+     "name": "Grovekeeper Armor",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 10,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "wrist": [
@@ -7707,6 +8139,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280991,
+     "alt_ids": [],
+     "name": "Grovekeeper Gauntlets",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "waist": [
@@ -7855,6 +8295,22 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278958,
+     "alt_ids": [],
+     "name": "Greatbear Legguards",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 10,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
+    },
+    {
+     "id": 280989,
+     "alt_ids": [],
+     "name": "Grovekeeper Leggings",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 11,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "feet": [
@@ -7921,6 +8377,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 280990,
+     "alt_ids": [],
+     "name": "Grovekeeper Treads",
+     "guide": "https://timesaver.gg/tools/wow-forever/bis/druid/feral#phase1",
+     "rank": 9,
+     "note": "Phase 1 preview: Tier 1 Grovekeeper Rage (raid loot not yet itemized); piece ids matched by set name and item names"
     }
    ],
    "finger": [
@@ -8175,6 +8639,14 @@
      "guide": "https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/",
      "rank": 1,
      "note": "BiS/first listed"
+    },
+    {
+     "id": 278228,
+     "alt_ids": [],
+     "name": "Halberd of Regret",
+     "guide": "https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/#raid-bis",
+     "rank": 9,
+     "note": "Raid BiS table (RankedBoost, 2026-12-15)"
     }
    ],
    "ranged": [
@@ -8221,7 +8693,9 @@
    ]
   }
  },
- "none": {},
+ "none": {
+  "phase1_raid_drops": "timesaver.gg lists no Hyjal/Barrow Deeps/Onyxia drops on 2026-12-17 (tier sets only; Onyxia 9 datamined items unnamed); method.gg balance still pre-raid only (2026-11-30); rankedboost Raid BiS lists only a few raid items; icy-veins 403, mobalytics not fetched; wowhead skipped; no timesaver Phase 1 section for bear (Rage set not on its feral-tank page)"
+ },
  "rejected": [
   {
    "url": "https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-gear-best-in-slot",
