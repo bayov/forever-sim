@@ -51,6 +51,10 @@ const (
 	Snowrunners                = 278656
 	StillwaterStriders         = 278930
 	LoopOfLingeringEchoes      = 278433
+	EskhandarsPelt             = 18204
+	FlickerstepTreads          = 278937
+	WebwovenSash               = 278659
+	PhantomspeakerMask         = 278450
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -94,9 +98,17 @@ func init() {
 		{DeepscarKnucklebreaker, humanoid, 15},
 		{Beastbreaker, beast, 15},
 		{WildGodsFavor, beast, 81},
+		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18), since the client has no public
+		// ItemXItemEffect rows for it yet.
+		{FlickerstepTreads, elemental, 33},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeAttackPowerEffect(e.id, e.types, e.ap) })
 	}
+
+	// Eskhandar's Pelt (Chillhowl, Barrow Deeps) under Forever: "+15 Attack Power against Humanoids"
+	// on its Wowhead Forever tooltip (dataEnv 16, 2026-12-18), the client's Humanoid Slaying 15
+	// (1292025: aura 102 and 131 at 15 on creature mask 64). Classic's pelt has no such line.
+	core.NewMobTypeAttackPowerEffectForever(EskhandarsPelt, humanoid, 0, 15)
 
 	// "Equip: Increases damage done to <type> by magical spells and effects by up to N."
 	for _, e := range []struct {
@@ -112,6 +124,8 @@ func init() {
 		{OldGloomlurkerEye, elemental, 35},
 		{BandOfTheBoundWyrm, demon, 12},
 		{DemonWorshippersNecklace, demon, 11},
+		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18).
+		{WebwovenSash, beast, 28},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeSpellPowerEffect(e.id, e.types, e.sp) })
 	}
@@ -210,7 +224,11 @@ func init() {
 	// Legguards of Bitter Cold: 1% crit, "doubled in Snowy areas" (1308516).
 	// Snowrunners: 21 spell damage and healing, "doubled in Snowy areas" (1308351).
 	// Stillwater Striders: 1% crit, "doubled while in or on Water" (1308816).
-	// Loop of Lingering Echoes: 36 Attack Power, "In Haunted areas, gain an additional 12" (1318328).
+	// Loop of Lingering Echoes: 38 Attack Power, "In Haunted areas, gain an additional 12" (1318328
+	// and 1307199 at 12).
+	// Phantomspeaker Mask: "Increases healing done by up to 18 and damage done by up to 6 for all
+	// magical spells and effects while in Haunted areas" (1307334: aura 135 at 18 and aura 13 at 6),
+	// which is 6 spell power and 12 more healing.
 	crit := stats.Stats{stats.MeleeCrit: 1 * core.CritRatingPerCritChance, stats.SpellCrit: 1 * core.SpellCritRatingPerCritChance}
 	for _, e := range []struct {
 		id        int32
@@ -222,6 +240,8 @@ func init() {
 		{Snowrunners, stats.Stats{stats.SpellPower: 21}, proto.OutdoorTerrain_OutdoorTerrainSnow, core.ConditionInSnow},
 		{StillwaterStriders, crit, proto.OutdoorTerrain_OutdoorTerrainWater, core.ConditionInWater},
 		{LoopOfLingeringEchoes, stats.Stats{stats.AttackPower: 12, stats.RangedAttackPower: 12},
+			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
+		{PhantomspeakerMask, stats.Stats{stats.SpellPower: 6, stats.HealingPower: 12},
 			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
 	} {
 		registerIfKnown(e.id, func() {

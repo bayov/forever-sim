@@ -112,6 +112,9 @@ func TestForeverPhase1MobTypePower(t *testing.T) {
 		{"Bonecrusher", proto.ItemSlot_ItemSlotMainHand, common.Bonecrusher, proto.MobType_MobTypeUndead, false, 30, 0},
 		{"Royal Seal of Eldre'Thalas", proto.ItemSlot_ItemSlotTrinket1, common.RoyalSealOfEldreThalas, proto.MobType_MobTypeDemon, true, 18, 0},
 		{"Demon Worshipper's Necklace", proto.ItemSlot_ItemSlotNeck, common.DemonWorshippersNecklace, proto.MobType_MobTypeDemon, true, 11, 11},
+		{"Eskhandar's Pelt", proto.ItemSlot_ItemSlotBack, common.EskhandarsPelt, proto.MobType_MobTypeHumanoid, false, 15, 0},
+		{"Flickerstep Treads", proto.ItemSlot_ItemSlotFeet, common.FlickerstepTreads, proto.MobType_MobTypeElemental, false, 33, 33},
+		{"Webwoven Sash", proto.ItemSlot_ItemSlotWaist, common.WebwovenSash, proto.MobType_MobTypeBeast, true, 28, 28},
 	} {
 		for _, ruleset := range []proto.Ruleset{proto.Ruleset_RulesetForever, proto.Ruleset_RulesetClassic} {
 			_, enh := newTrinketSimWith(t, withItems(map[proto.ItemSlot]int32{tc.slot: tc.item}, withMobType(tc.mobType),
@@ -139,6 +142,8 @@ func TestForeverPhase1TerrainEquips(t *testing.T) {
 		{proto.ItemSlot_ItemSlotFeet, common.Snowrunners, stats.SpellPower, proto.OutdoorTerrain_OutdoorTerrainSnow, 21},
 		{proto.ItemSlot_ItemSlotFeet, common.StillwaterStriders, stats.SpellCrit, proto.OutdoorTerrain_OutdoorTerrainWater, 1 * core.SpellCritRatingPerCritChance},
 		{proto.ItemSlot_ItemSlotFinger1, common.LoopOfLingeringEchoes, stats.AttackPower, proto.OutdoorTerrain_OutdoorTerrainHaunted, 12},
+		{proto.ItemSlot_ItemSlotHead, common.PhantomspeakerMask, stats.SpellPower, proto.OutdoorTerrain_OutdoorTerrainHaunted, 6},
+		{proto.ItemSlot_ItemSlotHead, common.PhantomspeakerMask, stats.HealingPower, proto.OutdoorTerrain_OutdoorTerrainHaunted, 12},
 	} {
 		items := map[proto.ItemSlot]int32{tc.slot: tc.item}
 		_, base := newTrinketSimWith(t, withItems(items), 1, 10)
