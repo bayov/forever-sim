@@ -135,3 +135,5 @@ The balanced helm cases (+1.6, +2.7) are inside the 1.8 se.
 - Knob search (step 6): not re-run. The DPS rotations and talents were re-tuned for the Dec 15 changes just before this
   round. Hit stays at or over the 8% cap in the final sets: Arms 8.5%, Fury 2H 8.1%, and Fury DW 10.1%, where the
   search kept the extra hit for dual wield white swings.
+- Report hashes: the 10 Warrior DPS builds moved (Arms, Arms dragonkin, Fury, Fury 2H and their duty variants). No
+  other line moved. Goldens: `go test --tags=with_db ./sim/warrior/...` passes unchanged. No golden wears a report set.
