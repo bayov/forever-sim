@@ -1,6 +1,6 @@
 # Shortlist: priest_holy
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `310e9338fc9de1793de9`, in 2m50s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `310e9338fc9de1793de9`, in 2m14s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -176,7 +176,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
 | 1 | Cloak of Wild Majesty (280205) | 0.2 |  |  |  | 0.2 | top |  |
-| 2 | Hide of the Wild (18510) | 0.2 |  |  |  | 0.2 | top, current | yes |
+| 2 | Hide of the Wild (18510) | 0.2 |  |  |  | 0.2 | top, current |  |
 | 3 | Sapphiron Drape (17078) | 0.2 |  |  |  | 0.2 | top |  |
 | 4 | Cloak of the Cosmos (18389) | 0.2 |  |  |  | 0.2 | top, guide |  |
 | 5 | Royal Tribunal Cloak (13376) | 0.1 |  |  |  | 0.1 | top |  |
@@ -234,7 +234,7 @@ Weights per point (the six largest):
 | 5 | Garb of Conviction (280919) | 0.2 |  |  | 0.0 | 0.2 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 6 | Magister's Robes (16688) | 0.2 |  |  | 0.0 | 0.2 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 7 | Robes of Fiery Devastation (279266) | 0.2 |  |  |  | 0.2 | top |  |
-| 8 | Devout Robe (16690) | 0.2 |  |  | 0.0 | 0.2 | top, current: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 8 | Devout Robe (16690) | 0.2 |  |  | 0.0 | 0.2 | top, current: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled | yes |
 | 9 | Alanna's Embrace (13314) | 0.2 |  |  |  | 0.2 | top |  |
 | 10 | The Postmaster's Tunic (13388) | 0.2 |  |  | 0.0 | 0.2 | top |  |
 | 11 | Robe of Veiled Stars (278299) | 0.2 |  |  |  | 0.2 | top |  |

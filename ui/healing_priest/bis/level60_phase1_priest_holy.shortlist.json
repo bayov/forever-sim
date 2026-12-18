@@ -23,7 +23,7 @@
    "BonusArmor 0.0000"
   ]
  },
- "seconds": 170.106731051,
+ "seconds": 134.320598584,
  "slots": {
   "back": [
    {
@@ -63,8 +63,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "back",
@@ -1116,7 +1115,8 @@
      "top",
      "current"
     ],
-    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled"
+    "unvalued": "Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled",
+    "picked": true
    },
    {
     "slot": "chest",
