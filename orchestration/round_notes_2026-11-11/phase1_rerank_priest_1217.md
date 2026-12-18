@@ -107,6 +107,22 @@ Therazane's Touch, wand Ritssyn's Wand of Bad Mojo. The full rank ended at 724.7
   Timbermaw (needs Tailoring to wear). Knowledge of the Timbermaw needs Tailoring to wear (both DPS lists).
 - Effects as in Phase 0: Weakness Analyzer and Chained Essence of Eranikus (uses, modelled).
 
+## Discipline: 134.24 (Phase 0 list, old bench) to 146.0
+
+The Phase 0 number predates the Dec 15 Priest healer tuning and the 4-boss bench, so it doesn't compare. Two container restarts killed full ranks, so the list was ranked in staged groups (`RANK_ONLY=1 SLOTS=<group>`, `-gear-shortlist-iters 250`), each group starting from the previous group's list; the first group started from the method.gg Phase 1 Disc picks (Truefaith Vestments kept as Devout Robe: it needs Tailoring, BoP).
+
+| slot | Phase 0 | Phase 1 |
+|---|---|---|
+| head, shoulder, hands, legs, feet | Virtuous pieces | Vestments of Conviction 5P |
+| wrist | Virtuous Bracers | Shackles of Lost Sisters |
+| waist | Belt of the Archmage | Belt of Restorative Gales |
+| rings | Fordring's Seal, Blessed Band of Light | Astraea's Promise, Warden's Signet of Resolve |
+| trinkets | Second Wind, Serenity Field | Darkmoon Card: Blue Dragon, Royal Seal of Eldre'Thalas |
+| main hand / off hand | Glowing Brightwood Staff | Matron's Call / Lei of the Lifegiver |
+| wand | Ritssyn's Wand of Bad Mojo | Wand of Pale Light |
+
+Unchanged: neck Animated Chain Necklace, back Hide of the Wild, chest Devout Robe. Gear set `ui/healing_priest/gear_sets/level60_phase1_priest_discipline.gear.json` (no faction-only pick, no copy); `tools/healbench/req/priest_discipline.json` repointed by `phase_gear.py`, healbench carry 145.05 (0.49) vs the fixed-set check 144.72 (0.48). Tagged on the way: Lesser Spirit bracer enchant, Coldstone Slippers, Ironweave Boots, Legwraps of Gathering Flame (doubtful), Magus Ring, Backbreaker.
+
 ## Discipline set trap (Vestments of Conviction), healbench carry, 4 bosses
 
 Fixed-set evaluations of the Phase 1 list's gear (healbench `-role tank -carry`, 10000 iters on Gharalis and Kathris, 4000 on Dusksong and Anara; scores are about 1.3 below rotopt's list score, deltas are what count):
