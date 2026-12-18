@@ -22,6 +22,8 @@ import (
 //   - The content check (-gear-content, tools/rotopt/phase0_content.json) gives it a
 //     "faction", for what our data can't tell: a Classic quest reward with no quest in our
 //     data, a reputation vendor we have no row for.
+//     "faction": "both" opens it to both, over a side the next two give, for a raid tier
+//     token's turn-in quest wowhead has only seen one side take (2026-12-17).
 //   - Its own restriction (UIItem.FactionRestriction), from wowhead's side of the item, or of
 //     the quests when quests are its only source, or AtlasLoot's PvP reputation lists.
 //   - Its sources, when every one of them belongs to the same faction: a reputation for one
@@ -79,7 +81,8 @@ func newFactionCheck(race proto.Race, contentPath, questsPath string) (*factionC
 			if err != nil {
 				return nil, fmt.Errorf("%s: item %s: %w", contentPath, k, err)
 			}
-			if id, err := strconv.Atoi(k); err == nil && f != proto.Faction_Unknown {
+			// "both" is kept too: it overrides a side the item's data gives wrongly.
+			if id, err := strconv.Atoi(k); err == nil && v.Faction != "" {
 				c.tags[int32(id)] = f
 			}
 		}

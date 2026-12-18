@@ -87,6 +87,11 @@ func TestFactionCheckFiles(t *testing.T) {
 		if got := c.otherFaction(theramore) != ""; got != (want == proto.Faction_Horde) {
 			t.Errorf("%v: Theramore Pauldrons left out %v", race, got)
 		}
+		// Tagged "both" over wowhead's Horde side for its token quest.
+		crown := &proto.UIItem{Id: 280455, Name: "Manaflare Crown", FactionRestriction: proto.UIItem_FACTION_RESTRICTION_HORDE_ONLY}
+		if why := c.otherFaction(crown); why != "" {
+			t.Errorf("%v: Manaflare Crown left out (%s)", race, why)
+		}
 	}
 }
 
