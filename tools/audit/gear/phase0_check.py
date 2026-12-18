@@ -85,10 +85,17 @@ def heal_tables(pack):
             if not re.fullmatch(r'(tank|raid)_\w+\.txt', name):
                 continue
             role, boss = name[:-len('.txt')].split('_', 1)
+            carry = None  # the Carry column, found by its header: the table gains columns
             for line in tf.extractfile(m).read().decode().splitlines():
                 cells = [c.strip() for c in line.strip().strip('|').split('|')]
-                if line.startswith('| ') and cells[0] != 'Healer' and len(cells) > 2:
-                    out.setdefault((role, boss), {})[cells[0]] = float(cells[-2])
+                if not line.startswith('| ') or len(cells) <= 2:
+                    continue
+                if cells[0] == 'Healer':
+                    if 'Carry' not in cells:
+                        break  # the tables after the first one (a healer by healer matrix) hold no carries
+                    carry = cells.index('Carry')
+                elif carry is not None:
+                    out.setdefault((role, boss), {})[cells[0]] = float(cells[carry])
     return out
 
 
@@ -169,7 +176,7 @@ def main():
         if why:
             flag(f"{where}: {name} ({iid}) is {why}")
         only = (pool_rows.get(iid) or {}).get('faction') or (c or {}).get('faction')
-        if faction and only and only != faction:
+        if faction and only and only != 'both' and only != faction:  # "both" opens an item to both factions
             flag(f"{where}: {name} ({iid}) is {only} only, the build is {faction}")
 
     def ench_ok(where, e, faction):
