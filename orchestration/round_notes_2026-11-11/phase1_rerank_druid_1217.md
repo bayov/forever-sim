@@ -63,6 +63,16 @@ scores (4048, 5290, 2671) were on another scale and are given only for the recor
 
 The Horde copies re-ranked only the slots where the Alliance pick is not a Phase 1 raid item.
 
+Requests (cb3071b) point at the Phase 1 sets through `phase_gear.py`, limited to these five builds. Each one wears its
+gear set item for item.
+- **Balance:** 985.22 (0.26) against the list's 995.58, a gap of -10.4.
+- **Feral:** 1180.25 (0.25) against 1190.70, a gap of -10.5. Both DPS gaps are the variable-length fight against the
+  list's fixed 180 s, at 20000 iterations.
+- **Bears:** mean `tankbench -encounter` over the four Hyjal bosses at 1000 iterations. Balanced 2302.5, Max threat
+  2807.0, Max survival 1087.75, each within 0.1 of its list.
+- **Race rows:** the six (Balance, Balance Wrath and Feral cat, each for Tauren and Skyborne Windshaper) are KEEP (rule).
+  They wear the Horde copy.
+
 ### Slot changes (Phase 0 → Phase 1, Alliance)
 
 **Balance**
@@ -174,7 +184,8 @@ No list here is sensitive to them.
 `TestP1Balance.results` and `TestP1Feral.results` each gain the 28 lines of the new set cases (01d4fd7). No existing
 result moved. The repo has no update flag: the two `.results.tmp` files were copied by hand, since `make update-tests`
 touches every class. TestForeverBear still fails ("Demoralizing Roar up 107 sec"), as it does on master.
-`report_hashes.txt`: HASHES_TBD
+`report_hashes.txt`: six entries moved, all from the new gear: `druid__balance`, `-duty-ff`, `-wrath`, `-wrath-duty-ff`,
+`druid__feral-cat` and `-duty-ff`. RESTO_HASH_TBD
 
 ## Process notes
 
