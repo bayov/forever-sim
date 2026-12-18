@@ -98,7 +98,8 @@ func TestForeverEskhandarsRightClaw(t *testing.T) {
 	}
 }
 
-// The creature type bonuses: attack power against Undead and spell damage against Demons.
+// The creature type bonuses: attack power and spell damage against one creature type, Forever's
+// 2026-12-18 tooltip values.
 func TestForeverPhase1MobTypePower(t *testing.T) {
 	for _, tc := range []struct {
 		name             string
@@ -108,7 +109,9 @@ func TestForeverPhase1MobTypePower(t *testing.T) {
 		spell            bool
 		forever, classic float64
 	}{
-		{"Abysswalker Greathammer", proto.ItemSlot_ItemSlotMainHand, common.AbysswalkerGreathammer, proto.MobType_MobTypeUndead, false, 33, 0},
+		{"Abysswalker Greathammer", proto.ItemSlot_ItemSlotMainHand, common.AbysswalkerGreathammer, proto.MobType_MobTypeUndead, false, 36, 0},
+		{"Sky-Shorn Bracers", proto.ItemSlot_ItemSlotWrist, common.SkyShornBracers, proto.MobType_MobTypeDragonkin, false, 39, 39},
+		{"Counterattack Lodestone", proto.ItemSlot_ItemSlotTrinket1, common.CounterattackLodestone, proto.MobType_MobTypeMechanical, false, 30, 0},
 		{"Bonecrusher", proto.ItemSlot_ItemSlotMainHand, common.Bonecrusher, proto.MobType_MobTypeUndead, false, 30, 0},
 		{"Royal Seal of Eldre'Thalas", proto.ItemSlot_ItemSlotTrinket1, common.RoyalSealOfEldreThalas, proto.MobType_MobTypeDemon, true, 18, 0},
 		{"Demon Worshipper's Necklace", proto.ItemSlot_ItemSlotNeck, common.DemonWorshippersNecklace, proto.MobType_MobTypeDemon, true, 11, 11},

@@ -10,8 +10,15 @@ import (
 )
 
 // Phase 1 raid items (Hyjal Summit, Barrow Deeps, Onyxia's Lair, opened 2026-12-09) whose equip
-// effects the sim can model. The values are from Wowhead's Forever tooltips (dataEnv 16,
-// 2026-12-10), since the client data we have doesn't carry these items' spells yet.
+// effects the sim can model. The values are from Wowhead's Forever tooltips (dataEnv 16), since
+// the client data we have doesn't carry these items' spells yet. The item rows name the bonus as
+// its own stat (125 Attack Power against Humanoids, 126 Elementals, 128 Undead, 131 Beasts, 139
+// spell damage to Beasts, and so on), and the item database has no stat for it, so the amounts
+// live here.
+//
+// On 2026-12-18 we read the tooltips again, and most creature type bonuses were higher than our
+// 2026-12-10 numbers (Sky-Shorn Bracers 39 against Dragonkin, not 15, Legionstriders 36 against
+// Demons, not 18). foreverchanges.pro's item dump of build 1.60.1.71542 has the same numbers.
 //
 // Most of them only count against one creature type. The generic boss has no type, so they add
 // nothing to a list's main rank, but the BiS lists rank each of them a second time with its
@@ -55,6 +62,10 @@ const (
 	FlickerstepTreads          = 278937
 	WebwovenSash               = 278659
 	PhantomspeakerMask         = 278450
+	HuntersTrophy              = 278980
+	SpauldersOfTheKingsHunt    = 278410
+	FootpadsOfFinalJudgment    = 278976
+	CounterattackLodestone     = 18537
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -82,25 +93,27 @@ func init() {
 		types []proto.MobType
 		ap    float64
 	}{
-		{TunicOfTheRestless, undead, 21},
-		{Legionstriders, demon, 18},
-		{GodhunterGrips, beast, 15},
-		{MoonGuardWarhelm, demon, 21},
-		{KaldoreiResistanceLeggings, demon, 30},
-		{DreadmireHatchet, elemental, 21},
-		{SkyShornBracers, dragonkin, 15},
-		{BandsOfTheAbyss, undead, 24},
-		{WildfangChainmail, beast, 21},
-		{PulsewalkerBoots, elemental, 18},
+		{TunicOfTheRestless, undead, 39},
+		{Legionstriders, demon, 36},
+		{GodhunterGrips, beast, 24},
+		{MoonGuardWarhelm, demon, 63},
+		{KaldoreiResistanceLeggings, demon, 45},
+		{DreadmireHatchet, elemental, 42},
+		{SkyShornBracers, dragonkin, 39},
+		{BandsOfTheAbyss, undead, 39},
+		{WildfangChainmail, beast, 45},
+		{PulsewalkerBoots, elemental, 39},
 		{VaeloriansClutches, demon, 33},
-		{GemcuttersGrips, elemental, 18},
+		{GemcuttersGrips, elemental, 33},
 		{PrestorsStride, humanoid, 30},
-		{DeepscarKnucklebreaker, humanoid, 15},
-		{Beastbreaker, beast, 15},
-		{WildGodsFavor, beast, 81},
+		{DeepscarKnucklebreaker, humanoid, 42},
+		{Beastbreaker, beast, 24},
+		{WildGodsFavor, beast, 90},
 		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18), since the client has no public
 		// ItemXItemEffect rows for it yet.
 		{FlickerstepTreads, elemental, 33},
+		{HuntersTrophy, humanoid, 33},
+		{SpauldersOfTheKingsHunt, beast, 30},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeAttackPowerEffect(e.id, e.types, e.ap) })
 	}
@@ -110,34 +123,40 @@ func init() {
 	// (1292025: aura 102 and 131 at 15 on creature mask 64). Classic's pelt has no such line.
 	core.NewMobTypeAttackPowerEffectForever(EskhandarsPelt, humanoid, 0, 15)
 
+	// Counterattack Lodestone under Forever: "+30 Attack Power, doubled against Mechanical units"
+	// (Wowhead Forever tooltip, dataEnv 16, 2026-12-18). The 30 is in its stats, so 30 more against
+	// Mechanicals. Classic's lodestone has none.
+	core.NewMobTypeAttackPowerEffectForever(CounterattackLodestone, []proto.MobType{proto.MobType_MobTypeMechanical}, 0, 30)
+
 	// "Equip: Increases damage done to <type> by magical spells and effects by up to N."
 	for _, e := range []struct {
 		id    int32
 		types []proto.MobType
 		sp    float64
 	}{
-		{TheTangleclaw, beast, 14},
-		{VestOfUnshackledBeasts, humanoid, 11},
+		{TheTangleclaw, beast, 19},
+		{VestOfUnshackledBeasts, humanoid, 21},
 		{BlightbarkHauberk, elemental, 16},
 		{FootwrapsOfTheFallenWatch, undead, 19},
-		{BandalarsGrasp, demon, 18},
+		{BandalarsGrasp, demon, 26},
 		{OldGloomlurkerEye, elemental, 35},
-		{BandOfTheBoundWyrm, demon, 12},
+		{BandOfTheBoundWyrm, demon, 28},
 		{DemonWorshippersNecklace, demon, 11},
 		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18).
 		{WebwovenSash, beast, 28},
+		{FootpadsOfFinalJudgment, humanoid, 30},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeSpellPowerEffect(e.id, e.types, e.sp) })
 	}
 
-	// Gharalis' Nightmare: +42 Attack Power and up to 23 spell damage against Undead. One item can
+	// Gharalis' Nightmare: +51 Attack Power and up to 30 spell damage against Undead. One item can
 	// hold one effect, so both go in one aura here.
 	registerIfKnown(GharalisNightmare, func() {
 		core.RegisterItemConditions(GharalisNightmare, core.MobTypeCondition(proto.MobType_MobTypeUndead))
 		core.NewItemEffect(GharalisNightmare, func(agent core.Agent) {
 			character := agent.GetCharacter()
-			addMobTypeAttackPower(character, GharalisNightmare, undead, 42)
-			addMobTypeSpellPower(character, GharalisNightmare, undead, 23)
+			addMobTypeAttackPower(character, GharalisNightmare, undead, 51)
+			addMobTypeSpellPower(character, GharalisNightmare, undead, 30)
 		})
 	})
 
@@ -167,11 +186,11 @@ func init() {
 			}})
 	})
 
-	// Abysswalker Greathammer: +33 Attack Power against Undead, and a chance on hit (Light in the
-	// Dark, 1307940) to deal 151 to 185 Holy damage, three times as much to Undead and Demons. The
-	// client has 168 with variance 0.2 and no spell power coefficient (client 1.60.1.70790
-	// SpellEffect), and the Forever tooltip reads the same. Like Wyr'raendor's, its row states no
-	// rate, so we take abysswalkerPPM.
+	// Abysswalker Greathammer: +36 Attack Power against Undead (33 until the 2026-12-18 recheck),
+	// and a chance on hit (Light in the Dark, 1307940) to deal 151 to 185 Holy damage, three times
+	// as much to Undead and Demons. The client has 168 with variance 0.2 and no spell power
+	// coefficient (client 1.60.1.70790 SpellEffect), and the Forever tooltip reads the same. Like
+	// Wyr'raendor's, its row states no rate, so we take abysswalkerPPM.
 	registerIfKnown(AbysswalkerGreathammer, func() {
 		core.RegisterItemConditions(AbysswalkerGreathammer, core.MobTypeCondition(proto.MobType_MobTypeUndead),
 			core.MobTypeCondition(proto.MobType_MobTypeDemon))
@@ -181,7 +200,7 @@ func init() {
 				return target.MobType == proto.MobType_MobTypeUndead || target.MobType == proto.MobType_MobTypeDemon
 			},
 			OnEquip: func(character *core.Character) {
-				addMobTypeAttackPower(character, AbysswalkerGreathammer, undead, 33)
+				addMobTypeAttackPower(character, AbysswalkerGreathammer, undead, 36)
 			}})
 	})
 

@@ -325,3 +325,59 @@ func TestForeverCloakOfFire(t *testing.T) {
 		}
 	}
 }
+
+// Cannonball Runner's cannon fires 6 shots of 85 to 139 Holy, the first 1.3 sec after the use and
+// then one every 1.625 sec, at every enemy. Undead take twice as much. 4.8% of the shots crit
+// for double damage.
+func TestForeverCannonballRunner(t *testing.T) {
+	sim, enh := newTrinketSim(t, 3, 300, common.CannonballRunner)
+	use := enh.GetSpell(core.ActionID{ItemID: common.CannonballRunner})
+	fire := enh.GetSpell(core.ActionID{SpellID: 17501})
+	if use == nil || fire == nil {
+		t.Fatal("no Cannonball Runner use or Cannon Fire")
+	}
+	if use.CD.Duration != 5*time.Minute {
+		t.Errorf("Cannonball Runner cooldown %v, want 5m", use.CD.Duration)
+	}
+	use.Cast(sim, enh.CurrentTarget)
+	shots := func() int32 {
+		var n int32
+		for _, m := range fire.SpellMetrics() {
+			n += m.Hits + m.Crits
+		}
+		return n
+	}
+	for end := 1250 * time.Millisecond; sim.CurrentTime < end && !sim.Step(); {
+	}
+	if got := shots(); got != 0 {
+		t.Errorf("%d shots in the first 1.25 sec, want 0", got)
+	}
+	for end := 10 * time.Second; sim.CurrentTime < end && !sim.Step(); {
+	}
+	if got := shots(); got != 6*3 {
+		t.Errorf("%d shots on 3 targets in 10 sec, want 18", got)
+	}
+
+	for _, tc := range []struct {
+		mobType proto.MobType
+		mean    float64
+	}{
+		{proto.MobType_MobTypeUnknown, 112},
+		{proto.MobType_MobTypeUndead, 224},
+	} {
+		sim, enh := newTrinketSimWith(t, withMobType(tc.mobType), 1, 100, common.CannonballRunner)
+		fire := enh.GetSpell(core.ActionID{SpellID: 17501})
+		target := enh.CurrentTarget
+		for range 4000 {
+			fire.Cast(sim, target)
+		}
+		m := fire.SpellMetrics()[target.UnitIndex]
+		if got := m.TotalDamage / float64(m.Hits+2*m.Crits); math.Abs(got-tc.mean) > tc.mean*0.02 {
+			t.Errorf("vs %s: %.1f a shot before crits, want about %.0f", tc.mobType, got, tc.mean)
+		}
+		// 4000 shots at 4.8% is 192 crits, with a standard deviation of about 13.5.
+		if m.Crits < 150 || m.Crits > 235 {
+			t.Errorf("vs %s: %d crits in 4000 shots, want about 192", tc.mobType, m.Crits)
+		}
+	}
+}
