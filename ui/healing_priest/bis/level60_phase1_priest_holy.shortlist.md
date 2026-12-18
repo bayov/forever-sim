@@ -1,6 +1,6 @@
 # Shortlist: priest_holy
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m16s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m11s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -341,7 +341,7 @@ Weights per point (the six largest):
 | 1 | Gloves of Flourishing Grace (278407) | 0.2 |  |  |  | 0.2 | top |  |
 | 2 | Gloves of Distant Self (278971) | 0.2 |  |  |  | 0.2 | top |  |
 | 3 | Brightspark Gloves (18387) | 0.2 |  |  |  | 0.2 | top |  |
-| 4 | Handguards of Conviction (280913) | 0.1 |  |  | 0.0 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes | yes |
+| 4 | Handguards of Conviction (280913) | 0.1 |  |  | 0.0 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 5 | Handguards of Conviction (273925) | 0.1 |  |  | 0.0 | 0.2 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 6 | Theramore Handwraps (271945) | 0.2 |  |  |  | 0.2 | top |  |
 | 7 | Last Seer's Handwraps (278508) | 0.1 |  |  |  | 0.1 | top, guide |  |
@@ -420,7 +420,7 @@ Weights per point (the six largest):
 | 30 | Arachnidian Girdle of the Physician (14289, suffix 990401) | 0.1 |  |  |  | 0.1 | top |  |
 | 31 | Devout Belt (16696) | 0.1 |  |  |  | 0.1 | top, guide: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 32 | Dawnspire Cord (12466) | 0.1 |  |  |  | 0.1 | top |  |
-| 33 | Belt of Restorative Gales (278272) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 33 | Belt of Restorative Gales (278272) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 34 | Cincture of Possession (278428) | 0.1 |  |  |  | 0.1 | top |  |
 | 35 | Dreadmist Belt (16702) | 0.1 |  |  |  | 0.1 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 36 | Stormpike Cloth Girdle (19094) | 0.1 |  |  |  | 0.1 | top |  |
