@@ -1448,7 +1448,7 @@
 {"id":15257,"name":"Shin Blade","slot":"twohand","ilvl":62,"reqLevel":57,"quality":"Uncommon","type":"Sword","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15258,"name":"Divine Warblade","slot":"twohand","ilvl":65,"reqLevel":60,"quality":"Uncommon","type":"Sword","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"},{"kind":"auction house"}],"note":"Random world drop · uncommon BoE with a random suffix (of Agility), AH price not checked"},
 {"id":15263,"name":"Royal Mallet","slot":"twohand","ilvl":50,"reqLevel":45,"quality":"Uncommon","type":"Mace","phase":0,"phaseWhy":"open","sources":[]},
-{"id":15264,"name":"Backbreaker","slot":"twohand","ilvl":56,"reqLevel":51,"quality":"Uncommon","type":"Mace","phase":0,"phaseWhy":"open","sources":[]},
+{"id":15264,"name":"Backbreaker","slot":"twohand","ilvl":56,"reqLevel":51,"quality":"Uncommon","type":"Mace","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"}],"note":"World drop (BoE, random suffix two-hand mace)"},
 {"id":15265,"name":"Painbringer","slot":"twohand","ilvl":58,"reqLevel":53,"quality":"Uncommon","type":"Mace","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15266,"name":"Fierce Mauler","slot":"twohand","ilvl":61,"reqLevel":56,"quality":"Uncommon","type":"Mace","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15267,"name":"Brutehammer","slot":"twohand","ilvl":63,"reqLevel":58,"quality":"Uncommon","type":"Mace","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"}],"note":"Random world drop"},
