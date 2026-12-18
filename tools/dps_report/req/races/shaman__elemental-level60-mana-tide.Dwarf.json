@@ -1,0 +1,17 @@
+{
+ "bonusStats": {
+  "SpellHit": -1.0,
+  "Intellect": 2.068,
+  "SpellPower": 7.988,
+  "SpellCrit": 0.076
+ },
+ "note": "1% hit over the cap re-spent as 8.0 spell power, 2.1 Intellect and 0.08% crit",
+ "gain": {
+  "dps": 3.62,
+  "se": 0.1,
+  "iterations": 20000,
+  "seed": 1,
+  "duration": 180
+ },
+ "how": "race_gear.py: Dwarf hit 17.7% against the 16% spell cap, the set's own hit 11.7%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (SpellPower 68.7%, Intellect 20.7%, CritRating 10.6%). Hit and crit are one pool for the gear, so each is written once. Dwarf 980.2 with the preset's gear, 983.9 with the swap; gain.se is the paired error (the same seeded fights), 0.34 unpaired."
+}
