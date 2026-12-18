@@ -1,6 +1,6 @@
 # Shortlist: priest_discipline
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cb0ad5de93270a4c093c`, in 2m1s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cb0ad5de93270a4c093c`, in 2m9s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -593,7 +593,7 @@ Weights per point (the six largest):
 | 6 | Everlook Pathcarver (274759) | 0.0 | 0.5 |  |  | 0.5 | top |  |
 | 7 | Serenity Field (272439) | 0.1 | 0.3 |  |  | 0.4 | top, guide |  |
 | 8 | Golden Banana (270226) | 0.0 | 0.3 |  |  | 0.3 | top |  |
-| 9 | Darkmoon Card: Blue Dragon (19288) | 0.0 | 0.3 |  |  | 0.3 | top, current | yes |
+| 9 | Darkmoon Card: Blue Dragon (19288) | 0.0 | 0.3 |  |  | 0.3 | top, current |  |
 | 10 | Shard of the Scale (17064) | 0.3 |  |  |  | 0.3 | top, guide |  |
 | 11 | Weakness Analyzer (272438) | 0.2 | 0.1 |  |  | 0.3 | top |  |
 | 12 | Inverted Stopwatch (278975) | 0.3 |  |  |  | 0.3 | top |  |
@@ -603,7 +603,7 @@ Weights per point (the six largest):
 | 16 | Briarwood Reed (12930) | 0.1 |  |  |  | 0.1 | top |  |
 | 17 | Lucky Shovelnose Tuft (280060) | 0.1 |  |  |  | 0.1 | top |  |
 | 18 | Scalding Flamehoof (280074) | 0.1 |  |  |  | 0.1 | top |  |
-| 19 | Royal Seal of Eldre'Thalas (18469) | 0.1 |  |  |  | 0.1 | top, current | yes |
+| 19 | Royal Seal of Eldre'Thalas (18469) | 0.1 |  |  |  | 0.1 | top, current |  |
 | 20 | Zarla's Snack Pouch (276744) | 0.1 |  |  |  | 0.1 | top, guide |  |
 | 21 | Thunderbrew's Boot Flask (744) | 0.1 |  |  |  | 0.1 | top, unvalued: unmodelled use |  |
 | 22 | Uther's Strength (11302) | 0.1 |  |  |  | 0.1 | top, guide |  |
@@ -683,7 +683,7 @@ Weights per point (the six largest):
 | 16 | Redemption (22406) | 1.3 |  |  |  | 1.3 | top, top two-hand, guide |  |
 | 17 | Dancing Sliver (15854) | 1.3 |  |  |  | 1.3 | top, top two-hand |  |
 | 18 | Hammer of Divine Might (22333) | 1.3 |  |  |  | 1.3 | top, top two-hand |  |
-| 19 | Matron's Call (278551) | 1.3 |  |  |  | 1.3 | top, top one-hand, current |  |
+| 19 | Matron's Call (278551) | 1.3 |  |  |  | 1.3 | top, top one-hand, current | yes |
 | 20 | Rod of the Ogre Magi (18534) | 1.3 |  |  |  | 1.3 | top, top two-hand |  |
 | 21 | Hand of Edward the Odd (2243) | 1.3 |  |  |  | 1.3 | top, top one-hand, guide |  |
 | 22 | Ironbark Staff (20069) | 1.2 |  |  |  | 1.2 | top, top two-hand |  |
@@ -749,7 +749,7 @@ Weights per point (the six largest):
 | 7 | Master's Rod of the Elder (15942, suffix 990397) | 0.4 |  |  |  | 0.4 | top |  |
 | 8 | Eternal Rod of the Elder (15989, suffix 990397) | 0.4 |  |  |  | 0.4 | top |  |
 | 9 | Thaurissan's Royal Scepter (11928) | 0.4 |  |  |  | 0.4 | top, guide |  |
-| 10 | Lei of the Lifegiver (19312) | 0.4 |  |  |  | 0.4 | top, current |  |
+| 10 | Lei of the Lifegiver (19312) | 0.4 |  |  |  | 0.4 | top, current | yes |
 | 11 | Elegant Scepter of the Elder (15940, suffix 990406) | 0.4 |  |  |  | 0.4 | top |  |
 | 12 | Bonecaster's Star of the Elder (15986, suffix 990406) | 0.4 |  |  |  | 0.4 | top |  |
 | 13 | Astral Orb of the Elder (15987, suffix 990406) | 0.4 |  |  |  | 0.4 | top |  |
@@ -805,7 +805,7 @@ Weights per point (the six largest):
 | 10 | Wizard's Hand of the Elder (15280, suffix 990186) | 0.2 |  |  |  | 0.2 | top |  |
 | 11 | Cairnstone Sliver (9654) | 0.2 |  |  |  | 0.2 | top |  |
 | 12 | Sorrow's Reflection (278667) | 0.2 |  |  |  | 0.2 | top |  |
-| 13 | Wand of Pale Light (278305) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 13 | Wand of Pale Light (278305) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 14 | Ritssyn's Wand of Bad Mojo (22408) | 0.1 |  |  |  | 0.1 | top, guide |  |
 | 15 | Stormrager (16997) | 0.1 |  |  |  | 0.1 | top |  |
 | 16 | Tidesong Wand (276735) | 0.1 |  |  |  | 0.1 | top |  |
