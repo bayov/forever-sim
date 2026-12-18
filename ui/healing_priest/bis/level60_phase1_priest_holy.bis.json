@@ -18,7 +18,7 @@
   ],
   "dps": 145.04,
   "made": "2026-12-18",
-  "sim": "fbce6abb35e4+",
+  "sim": "bfa6c32d05d8+",
   "slots": {
     "head": [
       {
@@ -482,7 +482,8 @@
         "id": 14138,
         "name": "Mooncloth Vest",
         "dps": 144.96,
-        "loss": 0.08
+        "loss": 0.08,
+        "note": "Tailoring craft (BoE)"
       },
       {
         "id": 280912,
@@ -636,189 +637,98 @@
     ],
     "hands": [
       {
+        "id": 14302,
+        "suffix": 990429,
+        "name": "Bonecaster's Gloves of the Physician",
+        "dps": 145.25,
+        "loss": -0.21
+      },
+      {
+        "id": 10099,
+        "suffix": 990429,
+        "name": "Councillor's Gloves of the Physician",
+        "dps": 145.25,
+        "loss": -0.21,
+        "note": "Random world drop · BoE"
+      },
+      {
+        "id": 280920,
+        "name": "Gloves of Conviction",
+        "dps": 145.17,
+        "loss": -0.13,
+        "note": "Hyjal Summit tier set (item level 65, set 2105) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 10176,
+        "suffix": 990434,
+        "name": "Mystical Gloves of the Physician",
+        "dps": 145.11,
+        "loss": -0.07
+      },
+      {
+        "id": 18693,
+        "name": "Shivery Handwraps",
+        "dps": 145.11,
+        "loss": -0.07
+      },
+      {
+        "id": 18387,
+        "name": "Brightspark Gloves",
+        "dps": 145.05,
+        "loss": -0.01
+      },
+      {
         "id": 280913,
         "name": "Handguards of Conviction",
+        "dps": 145.04,
+        "loss": 0,
         "bis": true,
         "enchant": 1255096,
         "note": "Hyjal Summit tier set (item level 65, set 2104) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       },
       {
-        "id": 18369,
-        "name": "Gordok's Handwraps",
-        "dps": 145.06,
-        "loss": -0.02,
-        "note": "Quest reward, Dire Maul · quest not identified in our data, like Gordok's Gauntlets · seen in game Nov 24"
+        "id": 14294,
+        "suffix": 990401,
+        "name": "Arachnidian Gloves of the Physician",
+        "dps": 145,
+        "loss": 0.04
       },
       {
-        "id": 12554,
-        "name": "Hands of the Exalted Herald",
-        "dps": 145.05,
-        "loss": -0.01,
-        "note": "Princess Moira Bronzebeard · Blackrock Depths"
+        "id": 10062,
+        "suffix": 990401,
+        "name": "Duskwoven Gloves of the Physician",
+        "dps": 145,
+        "loss": 0.04
       },
       {
-        "id": 226950,
-        "name": "Virtuous Mitts",
-        "dps": 145.04,
-        "loss": 0,
-        "enchant": 1255096,
-        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "id": 14282,
+        "suffix": 990401,
+        "name": "Opulent Gloves of the Physician",
+        "dps": 145,
+        "loss": 0.04
       },
       {
-        "id": 226958,
-        "name": "Virtuous Hands",
-        "dps": 144.97,
-        "loss": 0.07,
-        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
-      },
-      {
-        "id": 14333,
-        "suffix": 990449,
-        "name": "Eternal Gloves of the Prophet",
-        "dps": 144.89,
-        "loss": 0.15,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10251,
-        "suffix": 990449,
-        "name": "Master's Gloves of the Prophet",
-        "dps": 144.89,
-        "loss": 0.15,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 18409,
-        "name": "Mooncloth Gloves",
-        "dps": 144.83,
-        "loss": 0.21,
-        "note": "Tailoring 280 · pattern from Knot Thimblejack's Cache (Dire Maul) 13% · BoE · 12 Runecloth bolts · 6 Mooncloth · 2 Golden Pearl · 2 Rune Thread"
-      },
-      {
-        "id": 20717,
-        "name": "Desert Bloom Gloves",
-        "dps": 144.82,
-        "loss": 0.22,
-        "avail": "doubtful",
-        "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges"
-      },
-      {
-        "id": 16692,
-        "name": "Devout Gloves",
-        "dps": 144.79,
-        "loss": 0.25
-      },
-      {
-        "id": 14314,
-        "suffix": 990394,
-        "name": "Celestial Handwraps of the Prophet",
-        "dps": 144.78,
-        "loss": 0.26,
-        "note": "Random world drop · BoE"
+        "id": 278407,
+        "name": "Gloves of Flourishing Grace",
+        "dps": 144.96,
+        "loss": 0.08,
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)"
       },
       {
         "id": 10214,
-        "suffix": 990394,
-        "name": "Elegant Gloves of the Prophet",
-        "dps": 144.78,
-        "loss": 0.26,
+        "suffix": 990393,
+        "name": "Elegant Gloves of the Physician",
+        "dps": 144.95,
+        "loss": 0.09,
         "note": "Random world drop · BoE"
       },
       {
-        "id": 11634,
-        "name": "Silkweb Gloves",
-        "dps": 144.78,
-        "loss": 0.26
-      },
-      {
-        "id": 22256,
-        "name": "Mana Shaping Handwraps",
-        "dps": 144.77,
-        "loss": 0.27,
-        "note": "Watchman Doomgrip and the Secret Safe (Blackrock Depths)"
-      },
-      {
-        "id": 14302,
-        "suffix": 990430,
-        "name": "Bonecaster's Gloves of the Prophet",
-        "dps": 144.67,
-        "loss": 0.37
-      },
-      {
-        "id": 10099,
-        "suffix": 990430,
-        "name": "Councillor's Gloves of the Prophet",
-        "dps": 144.67,
-        "loss": 0.37,
+        "id": 14314,
+        "suffix": 990393,
+        "name": "Celestial Handwraps of the Physician",
+        "dps": 144.94,
+        "loss": 0.1,
         "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10140,
-        "suffix": 990456,
-        "name": "High Councillor's Gloves of the Prophet",
-        "dps": 144.65,
-        "loss": 0.39,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 14323,
-        "suffix": 990456,
-        "name": "Resplendent Gauntlets of the Prophet",
-        "dps": 144.65,
-        "loss": 0.39,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 18730,
-        "name": "Shadowy Laced Handwraps",
-        "dps": 144.64,
-        "loss": 0.4,
-        "note": "Baroness Anastari · Stratholme"
-      },
-      {
-        "id": 16684,
-        "name": "Magister's Gloves",
-        "dps": 144.63,
-        "loss": 0.41
-      },
-      {
-        "id": 13525,
-        "name": "Darkbind Fingers",
-        "dps": 144.62,
-        "loss": 0.42
-      },
-      {
-        "id": 271946,
-        "name": "Theramore Handwraps",
-        "dps": 144.61,
-        "loss": 0.43,
-        "note": "Alliance only · Theramore Exalted · Bryanna Embreeze"
-      },
-      {
-        "id": 271945,
-        "name": "Theramore Handwraps",
-        "dps": 144.59,
-        "loss": 0.45,
-        "note": "Alliance only · Theramore Exalted · Bryanna Embreeze"
-      },
-      {
-        "id": 18693,
-        "name": "Shivery Handwraps",
-        "dps": 144.59,
-        "loss": 0.45
-      },
-      {
-        "id": 273925,
-        "name": "Handguards of Conviction",
-        "dps": 144.59,
-        "loss": 0.45,
-        "note": "Tailoring 300 · crafted Tier 1 piece, Unique-Equipped: Artisan's Tier · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9)"
-      },
-      {
-        "id": 13181,
-        "name": "Demonskin Gloves",
-        "dps": 144.58,
-        "loss": 0.46
       }
     ],
     "waist": [
@@ -2621,7 +2531,7 @@
         "spell": 1248661,
         "name": "Enchant Bracer - Superior Intellect",
         "effect": "+9 Intellect",
-        "dps": 145.21,
+        "dps": 145.22,
         "loss": 0.21,
         "note": "Merchant's Favor Honored"
       },
@@ -2698,9 +2608,18 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 145.44,
-        "loss": -0.01,
+        "dps": 145.59,
+        "loss": -0.16,
         "note": "90 Merchant's Favor, Honored"
+      },
+      {
+        "id": 1255074,
+        "game": 8489,
+        "spell": 1255074,
+        "name": "Mystic Thick Armor Kit",
+        "effect": "+5 spell power, +32 armor",
+        "dps": 145.51,
+        "loss": -0.08
       },
       {
         "id": 1255096,
@@ -2713,44 +2632,24 @@
         "bis": true
       },
       {
-        "id": 1255074,
-        "game": 8489,
-        "spell": 1255074,
-        "name": "Mystic Thick Armor Kit",
-        "effect": "+5 spell power, +32 armor",
-        "dps": 145.43,
-        "loss": 0
-      },
-      {
         "id": 1255124,
         "game": 8482,
         "spell": 1255124,
         "name": "Mystic Medium Armor Kit",
         "effect": "+2 spell power, +16 armor",
-        "dps": 145.35,
-        "loss": 0.08
+        "dps": 145.3,
+        "loss": 0.13
       },
       {
-        "id": 17,
-        "game": 8484,
-        "spell": 2833,
-        "item": 4265,
-        "name": "Heavy Armor Kit",
-        "effect": "+3 Stamina, +24 armor",
-        "dps": 145.29,
-        "loss": 0.14,
-        "note": "Leatherworking craft"
-      },
-      {
-        "id": 1843,
-        "game": 8490,
-        "spell": 19057,
-        "item": 15564,
-        "name": "Rugged Armor Kit",
-        "effect": "+5 Stamina, +40 armor",
-        "dps": 145.28,
-        "loss": 0.15,
-        "note": "Leatherworking craft"
+        "id": 1306532,
+        "game": 8719,
+        "spell": 1306532,
+        "name": "Wild Leather Armor Kit",
+        "effect": "+10 Stamina, +4 Defense",
+        "dps": 145.22,
+        "loss": 0.2,
+        "avail": "doubtful",
+        "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+"
       },
       {
         "id": 18,
@@ -2759,8 +2658,29 @@
         "item": 8173,
         "name": "Thick Armor Kit",
         "effect": "+4 Stamina, +32 armor",
-        "dps": 145.27,
-        "loss": 0.16,
+        "dps": 145.2,
+        "loss": 0.23,
+        "note": "Leatherworking craft"
+      },
+      {
+        "id": 1255073,
+        "game": 8488,
+        "spell": 1255073,
+        "name": "Forceful Thick Armor Kit",
+        "effect": "+8 AP, +32 armor",
+        "dps": 145.19,
+        "loss": 0.23,
+        "note": "60 Merchant's Favor, Friendly"
+      },
+      {
+        "id": 1843,
+        "game": 8490,
+        "spell": 19057,
+        "item": 15564,
+        "name": "Rugged Armor Kit",
+        "effect": "+5 Stamina, +40 armor",
+        "dps": 145.19,
+        "loss": 0.23,
         "note": "Leatherworking craft"
       },
       {
@@ -2770,8 +2690,8 @@
         "item": 2313,
         "name": "Medium Armor Kit",
         "effect": "+2 Stamina, +16 armor",
-        "dps": 145.26,
-        "loss": 0.17,
+        "dps": 145.17,
+        "loss": 0.25,
         "note": "Leatherworking craft"
       },
       {
@@ -2780,18 +2700,8 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 145.26,
-        "loss": 0.17
-      },
-      {
-        "id": 1255073,
-        "game": 8488,
-        "spell": 1255073,
-        "name": "Forceful Thick Armor Kit",
-        "effect": "+8 AP, +32 armor",
-        "dps": 145.26,
-        "loss": 0.17,
-        "note": "60 Merchant's Favor, Friendly"
+        "dps": 145.17,
+        "loss": 0.25
       }
     ],
     "legs": [

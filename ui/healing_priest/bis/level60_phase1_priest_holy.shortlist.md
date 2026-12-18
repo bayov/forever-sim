@@ -1,6 +1,6 @@
 # Shortlist: priest_holy
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 26m23s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m16s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -295,7 +295,7 @@ Weights per point (the six largest):
 | 8 | High Councillor's Bracers of the Physician (10136, suffix 990412) | 0.1 |  |  |  | 0.1 | top |  |
 | 9 | Eternal Bindings of the Physician (14330, suffix 990412) | 0.1 |  |  |  | 0.1 | top |  |
 | 10 | Master's Bracers of the Physician (10248, suffix 990412) | 0.1 |  |  |  | 0.1 | top |  |
-| 11 | Shackles of Lost Sisters (278505) | 0.1 |  |  |  | 0.1 | top, current | yes |
+| 11 | Shackles of Lost Sisters (278505) | 0.1 |  |  |  | 0.1 | top, current |  |
 | 12 | Flameweave Cuffs of the Eagle (11766, suffix 866) | 0.1 |  |  |  | 0.1 | top |  |
 | 13 | Mardenholde Armbands (278570) | 0.1 |  |  |  | 0.1 | top |  |
 | 14 | Resplendent Bracelets of the Physician (14320, suffix 990292) | 0.1 |  |  |  | 0.1 | top |  |
@@ -341,7 +341,7 @@ Weights per point (the six largest):
 | 1 | Gloves of Flourishing Grace (278407) | 0.2 |  |  |  | 0.2 | top |  |
 | 2 | Gloves of Distant Self (278971) | 0.2 |  |  |  | 0.2 | top |  |
 | 3 | Brightspark Gloves (18387) | 0.2 |  |  |  | 0.2 | top |  |
-| 4 | Handguards of Conviction (280913) | 0.1 |  |  | 0.0 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 4 | Handguards of Conviction (280913) | 0.1 |  |  | 0.0 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes | yes |
 | 5 | Handguards of Conviction (273925) | 0.1 |  |  | 0.0 | 0.2 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 6 | Theramore Handwraps (271945) | 0.2 |  |  |  | 0.2 | top |  |
 | 7 | Last Seer's Handwraps (278508) | 0.1 |  |  |  | 0.1 | top, guide |  |
