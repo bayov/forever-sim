@@ -59,7 +59,7 @@ scores (4048, 5290, 2671) were on another scale and are given only for the recor
 | Bear Balanced | (4048) | 2302.37 | 2295.38, same picks | 13 of 17 |
 | Bear Max threat | (5290) | 2806.93 | 2798.92, same picks | 14 of 17 |
 | Bear Max survival | (2671) | 1087.65 | 1042.50, same picks | 11 of 17 |
-| Resto | 126.55 | RESTO_TBD | n/a (Horde build) | RESTO_TBD |
+| Resto | 126.55 (145.9 on today's code) | no Phase 1 list (see below) | n/a, Horde build | 0 in round 1 |
 
 The Horde copies re-ranked only the slots where the Alliance pick is not a Phase 1 raid item.
 
@@ -137,7 +137,30 @@ gear set item for item.
 - Trinket: Darkmoon Card: Heroism.
 - Weapon: Sorlandris.
 
-**Resto:** RESTO_SLOTS_TBD
+**Resto: no Phase 1 list, because the healer score does not respond to gear.**
+
+The search started from the Phase 0 set, which scores 145.9 on today's code. The shortlist took 4h32m, with weights all
+near zero: HealingPower -0.007 and Crit -0.015 per point. Round 1, a full pass over every slot with the ilvl 68-72
+raid healing gear in the pool, ran 6h49m and swapped nothing. A container restart then killed the confirming slot
+ranking, about 23 h in, and I did not re-run it.
+
+A direct check with `tools/healbench -carry`, 2000 iterations, the same four bosses and both roles, stderr about 0.4:
+
+| Gear | Score |
+|---|---|
+| Phase 0 set | 144.4 |
+| +200 healing power | 144.7 |
+| Six Grovekeeper Raiment pieces | 144.9 |
+| The Raiment plus five raid pieces | 144.5 |
+
+No boss is Capped or Saturated. +200 healing power raises HPS by about 8%, but the carry does not move. The carry is
+set by deaths no healer can prevent:
+- Tank deaths at the carry: 2.7% to 24.4% across the four bosses.
+- Raid deaths: 2.4% to 21.3%.
+
+The Phase 0 list and request stay as they are. A Resto Phase 1 list needs a score that turns throughput into
+survival. That is shared healscore and healbench work, which is out of scope here. The other healers' Phase 1 lists
+are likely just as flat.
 
 ## Set trap
 
@@ -146,7 +169,8 @@ gear set item for item.
 - **Eclipse:** not taken by Balance. Its pieces fall 8.7 to 24.9 short, against +11.9 for the 4P and +16.1 for the
   5P.
 - **Ferocity:** not taken by Feral. Its pieces fall 3.7 to 26.7 short, against +4.7, +7.3 and +10.3 at 2P, 4P and 5P.
-- **Grovekeeper Raiment (Resto):** RESTO_SET_TBD
+- **Grovekeeper Raiment (Resto):** not taken. Six pieces score 144.9 against the Phase 0 set's 144.4, within noise;
+  the score is flat.
 - **Spirit of Eskhandar:** no build takes it. The closest piece is the Pelt, -2.4 for Bear Max threat, and the set
   bonus adds +0.0.
 - **Scale of the Gods:** no build takes it, and none of its pieces reach the logs.
@@ -185,11 +209,12 @@ No list here is sensitive to them.
 result moved. The repo has no update flag: the two `.results.tmp` files were copied by hand, since `make update-tests`
 touches every class. TestForeverBear still fails ("Demoralizing Roar up 107 sec"), as it does on master.
 `report_hashes.txt`: six entries moved, all from the new gear: `druid__balance`, `-duty-ff`, `-wrath`, `-wrath-duty-ff`,
-`druid__feral-cat` and `-duty-ff`. RESTO_HASH_TBD
+`druid__feral-cat` and `-duty-ff`. No Resto hash entry moved, since its request is unchanged.
 
 ## Process notes
 
 - **`item_pool.json` race:** `bis_phase0.sh` rewrites `tools/rotopt/item_pool.json` at every start. Two starts close
   together race on it and fail with jq "Unfinished JSON", so starts need to be 90 s apart. Worth a lock in the script.
 - **Container restart:** a restart killed every run in flight, so Feral, the bears and Resto were run twice.
-- **Resto runtime:** the shortlist took 4h32m and round 1 took 6h49m.
+- **Resto runtime:** the shortlist took 4h32m and round 1 took 6h49m. Two container restarts killed Resto searches,
+  about 10 h and 23 h in.
