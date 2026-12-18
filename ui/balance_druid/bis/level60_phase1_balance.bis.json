@@ -12,7 +12,7 @@
   "use_dur": 90,
   "dps": 995.58,
   "made": "2026-12-17",
-  "sim": "1661eddf4a66",
+  "sim": "c95dc9a95aac",
   "slots": {
     "head": [
       {
@@ -1349,19 +1349,19 @@
         "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
-        "id": 14302,
-        "suffix": 990428,
-        "name": "Bonecaster's Gloves of Magic",
-        "dps": 977.73,
-        "loss": 17.85
-      },
-      {
         "id": 13258,
         "suffix": 1820,
         "name": "Slaghide Gauntlets of Arcane Wrath",
         "dps": 977.25,
         "loss": 18.33,
         "note": "Urok Doomhowl (Blackrock Spire) · random suffix"
+      },
+      {
+        "id": 278947,
+        "name": "Hands of the Ancestors",
+        "dps": 977.23,
+        "loss": 18.35,
+        "note": "Barrow Deeps, Elder Tangleclaw (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       }
     ],
     "waist": [
@@ -1727,27 +1727,24 @@
         "note": "Random world drop · BoE"
       },
       {
-        "id": 10101,
-        "suffix": 990527,
-        "name": "Councillor's Pants of Magic",
-        "dps": 972.11,
-        "loss": 23.47,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10112,
-        "suffix": 990527,
-        "name": "Wanderer's Leggings of Magic",
-        "dps": 972.11,
-        "loss": 23.47,
-        "note": "Random world drop · BoE"
-      },
-      {
         "id": 226779,
         "name": "Feralheart Kilt",
         "dps": 971.66,
         "loss": 23.92,
         "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+      },
+      {
+        "id": 281001,
+        "name": "Grovekeeper Trousers",
+        "dps": 970.65,
+        "loss": 24.93,
+        "note": "Hyjal Summit, tier set (tier set) · token for this slot not known yet · revealed by 2026-12-10, stats from foreverchanges.pro · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+      },
+      {
+        "id": 11823,
+        "name": "Luminary Kilt",
+        "dps": 969.76,
+        "loss": 25.82
       }
     ],
     "feet": [
