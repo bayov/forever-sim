@@ -236,12 +236,19 @@ func init() {
 // close to the PPM the sim wants.
 //
 // Abysswalker Greathammer is 2.39 from 161 procs (6 players, 14 fights). Soulrip Staff is 0.61
-// per minute of casting from 39 procs (2 warlocks). Secare'alas and Prism of Duality had no
-// wearers, so they stay at the 1 PPM of a usual Classic proc (Need to Verify).
+// per minute of casting from 39 procs (2 warlocks). Secare'alas had no wearers, so it stays at
+// the 1 PPM of a usual Classic proc (Need to Verify).
+//
+// Prism of Duality is 2.8 procs a minute on the cast time of the spell that lands, at least 1.5
+// sec. Our own sample had no wearers, but wowsims/forever's EV-0297 counted every wearer in 8,515
+// Forever raid reports of 2026-12-09 to 12 (25 wearers, 2,709 procs on 37,122 landings). Their two
+// counts read 2.67 [2.51, 2.85] and 2.83 [2.74, 2.93], and a rate on cast time fit the procs better
+// than a flat chance a landing (7.3%). The five shamans read 2.45 from 121 procs, inside the
+// interval. We take 2.8, as they do.
 const (
 	abysswalkerPPM    = 2.4
 	secarealasPPM     = 1.0
-	prismOfDualityPPM = 1.0
+	prismOfDualityPPM = 2.8
 	soulripStaffPPM   = 0.6
 )
 

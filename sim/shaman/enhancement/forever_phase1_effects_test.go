@@ -229,6 +229,57 @@ func TestForeverPhase1Uses(t *testing.T) {
 	}
 }
 
+// Infernal Lasso is a burst trinket (category 1141): its use puts Blackhand's Breadth on a 12 sec
+// cooldown, and Blackhand's Breadth's use puts the Lasso on a 20 sec one.
+func TestForeverInfernalLassoSharesBurstCooldown(t *testing.T) {
+	for _, tc := range []struct {
+		first, second string
+		wait          time.Duration
+	}{
+		{"Infernal Lasso", "Blackhand's Breadth", 12 * time.Second},
+		{"Blackhand's Breadth", "Infernal Lasso", 20 * time.Second},
+	} {
+		sim, enh := newTrinketSim(t, 1, 300, common.InfernalLasso, common.BlackhandsBreadth)
+		uses := map[string]*core.Spell{
+			"Infernal Lasso":      enh.GetSpell(core.ActionID{SpellID: 443265}),
+			"Blackhand's Breadth": enh.GetSpell(core.ActionID{ItemID: common.BlackhandsBreadth}),
+		}
+		first, second := uses[tc.first], uses[tc.second]
+		if first == nil || second == nil {
+			t.Fatal("missing a trinket use")
+		}
+		first.Cast(sim, enh.CurrentTarget)
+		if got := second.ReadyAt() - sim.CurrentTime; got != tc.wait {
+			t.Errorf("after %s, %s is ready in %v, want %v", tc.first, tc.second, got, tc.wait)
+		}
+	}
+}
+
+// Prism of Duality procs 2.8 times a minute on the cast time of the harmful spell that lands, at
+// least 1.5 sec (wowsims/forever EV-0297). So an instant Earth Shock procs it 7% of the time. With
+// 4000 shocks 1 sec apart (past the 100 ms cooldown) we expect 280 procs, and the bounds are
+// about 3 standard deviations wide.
+func TestForeverPrismOfDualityRate(t *testing.T) {
+	sim, enh := newTrinketSim(t, 1, 100000, common.PrismOfDuality)
+	target := enh.CurrentTarget
+	procs := func() (n int32) {
+		for tag := int32(0); tag < 2; tag++ {
+			if spell := enh.GetSpell(core.ActionID{SpellID: 1308128, Tag: tag}); spell != nil {
+				n += spell.SpellMetrics()[target.UnitIndex].Casts
+			}
+		}
+		return n
+	}
+	earthShock := topRank(t, "Earth Shock", enh.EarthShock)
+	for range 4000 {
+		sim.CurrentTime += time.Second
+		landHit(sim, earthShock, target, false)
+	}
+	if got := procs(); got < 232 || got > 328 {
+		t.Errorf("%d Prism of Duality procs from 4000 Earth Shocks, want about 280", got)
+	}
+}
+
 // Partners in Crime: both rings give 22 Strength and the Angry proc.
 func TestForeverPartnersInCrime(t *testing.T) {
 	_, one := newTrinketSimWith(t, withItems(map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotFinger1: 284716}), 1, 10)
