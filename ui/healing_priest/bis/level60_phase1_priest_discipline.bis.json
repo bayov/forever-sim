@@ -14,7 +14,7 @@
   ],
   "dps": 145.91,
   "made": "2026-12-18",
-  "sim": "3c6b1cf6498d+",
+  "sim": "1d2afdd646df+",
   "slots": {
     "head": [
       {
@@ -1178,7 +1178,7 @@
         "id": 11980,
         "suffix": 990397,
         "name": "Opal Ring of the Elder",
-        "dps": 146.16,
+        "dps": 146.17,
         "loss": -0.26,
         "note": "Random world drop"
       },
@@ -1186,7 +1186,7 @@
         "id": 12017,
         "suffix": 990397,
         "name": "Prismatic Band of the Elder",
-        "dps": 146.16,
+        "dps": 146.17,
         "loss": -0.26,
         "note": "Random world drop"
       },
@@ -1201,7 +1201,7 @@
         "id": 12005,
         "suffix": 990406,
         "name": "Granite Ring of the Elder",
-        "dps": 146.06,
+        "dps": 146.07,
         "loss": -0.16,
         "note": "Random world drop · other suffixes on AH ~3.3g"
       },
@@ -1209,7 +1209,7 @@
         "id": 12016,
         "suffix": 990406,
         "name": "Jungle Ring of the Elder",
-        "dps": 146.06,
+        "dps": 146.07,
         "loss": -0.16,
         "note": "Random world drop"
       },
@@ -1217,7 +1217,7 @@
         "id": 11979,
         "suffix": 990406,
         "name": "Peridot Circle of the Elder",
-        "dps": 146.06,
+        "dps": 146.07,
         "loss": -0.16,
         "note": "Random world drop"
       },
@@ -1225,7 +1225,7 @@
         "id": 11992,
         "suffix": 990406,
         "name": "Vermilion Band of the Elder",
-        "dps": 146.06,
+        "dps": 146.07,
         "loss": -0.16,
         "note": "Random world drop"
       },
@@ -1249,86 +1249,111 @@
     ],
     "trinket": [
       {
+        "id": 274760,
+        "name": "Everlook Delivery Bot",
+        "dps": 145.97,
+        "loss": -0.07,
+        "note": "Zippie Fizzbolt, Everlook"
+      },
+      {
+        "id": 219345,
+        "name": "Infernal Lasso",
+        "dps": 145.93,
+        "loss": -0.02,
+        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item"
+      },
+      {
         "id": 19288,
         "name": "Darkmoon Card: Blue Dragon",
+        "dps": 145.91,
+        "loss": 0,
         "bis": true,
         "note": "Darkmoon Faire deck · open from Phase 0 (user, 2026-12-11)"
       },
       {
         "id": 18469,
         "name": "Royal Seal of Eldre'Thalas",
+        "dps": 145.91,
+        "loss": 0,
         "bis": true,
         "note": "Quest: Holy Bologna: What the Light Won't Tell You (Priest), Dire Maul"
       },
       {
-        "id": 272438,
-        "name": "Weakness Analyzer",
-        "dps": 147.02,
-        "loss": -1.11,
-        "note": "Pix Xizzix · 125 Reals · unique with ACA"
-      },
-      {
-        "id": 11302,
-        "name": "Uther's Strength",
-        "dps": 146.34,
-        "loss": -0.43,
-        "avail": "doubtful",
-        "note": "No known source"
+        "id": 18371,
+        "name": "Mindtap Talisman",
+        "dps": 145.85,
+        "loss": 0.06,
+        "note": "Drop: Magister Kalendris, Dire Maul"
       },
       {
         "id": 13968,
         "name": "Eye of the Beast",
-        "dps": 146.3,
-        "loss": -0.39,
+        "dps": 145.83,
+        "loss": 0.07,
         "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
-        "id": 13503,
-        "name": "Alchemist's Stone",
-        "dps": 146.24,
-        "loss": -0.33
+        "id": 272438,
+        "name": "Weakness Analyzer",
+        "dps": 145.72,
+        "loss": 0.19,
+        "note": "Pix Xizzix · 125 Reals · unique with ACA"
       },
       {
-        "id": 18371,
-        "name": "Mindtap Talisman",
-        "dps": 146.22,
-        "loss": -0.31,
-        "note": "Drop: Magister Kalendris, Dire Maul"
+        "id": 270276,
+        "name": "Cleansed Vilebranch Icon",
+        "dps": 145.69,
+        "loss": 0.22,
+        "note": "Quest: Saving Sharpbeak · Alliance only"
       },
       {
-        "id": 10659,
-        "name": "Shard of the Splithooves",
-        "dps": 146.22,
-        "loss": -0.31,
-        "note": "Quest: Heroes of Old, Blasted Lands"
-      },
-      {
-        "id": 276744,
-        "name": "Zarla's Snack Pouch",
-        "dps": 146.22,
-        "loss": -0.31,
-        "note": "Drop: Blazeroar (Forever rare, zone not in our data)"
-      },
-      {
-        "id": 270226,
-        "name": "Golden Banana",
-        "dps": 146.15,
-        "loss": -0.24,
-        "note": "Quest: Message in a Bottle, Stranglethorn Vale"
-      },
-      {
-        "id": 11819,
-        "name": "Second Wind",
-        "dps": 145.91,
-        "loss": 0,
-        "note": "Drop: Golem Lord Argelmach, Blackrock Depths"
+        "id": 744,
+        "name": "Thunderbrew's Boot Flask",
+        "dps": 145.65,
+        "loss": 0.25,
+        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)"
       },
       {
         "id": 272439,
         "name": "Serenity Field",
-        "dps": 145.91,
-        "loss": 0,
+        "dps": 145.63,
+        "loss": 0.28,
         "note": "Pix Xizzix · 125 Reals"
+      },
+      {
+        "id": 17064,
+        "name": "Shard of the Scale",
+        "dps": 145.62,
+        "loss": 0.29,
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
+      },
+      {
+        "id": 13503,
+        "name": "Alchemist's Stone",
+        "dps": 145.62,
+        "loss": 0.29
+      },
+      {
+        "id": 12930,
+        "name": "Briarwood Reed",
+        "dps": 145.62,
+        "loss": 0.29,
+        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire"
+      },
+      {
+        "id": 11302,
+        "name": "Uther's Strength",
+        "dps": 145.61,
+        "loss": 0.3,
+        "avail": "doubtful",
+        "note": "No known source"
+      },
+      {
+        "id": 10659,
+        "name": "Shard of the Splithooves",
+        "dps": 145.56,
+        "loss": 0.35,
+        "note": "Quest: Heroes of Old, Blasted Lands"
       }
     ],
     "mainhand": [

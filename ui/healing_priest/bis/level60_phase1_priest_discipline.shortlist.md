@@ -1,6 +1,6 @@
 # Shortlist: priest_discipline
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cb0ad5de93270a4c093c`, in 2m19s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cb0ad5de93270a4c093c`, in 2m1s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -532,7 +532,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Astraea's Promise (278498) | 0.6 |  |  |  | 0.6 | top, current | yes |
+| 1 | Astraea's Promise (278498) | 0.6 |  |  |  | 0.6 | top, current |  |
 | 2 | Votive Ring (278519) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 3 | Jereman's Bauble (275738) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 4 | Band of the Damned (276073) | 0.4 |  |  |  | 0.4 | top, guide |  |
@@ -542,7 +542,7 @@ Weights per point (the six largest):
 | 8 | Darkened Apotheosis Signet (280213) | 0.4 |  |  |  | 0.4 | top |  |
 | 9 | Maiden's Circle (13001) | 0.4 |  |  |  | 0.4 | top |  |
 | 10 | Band of Mending (22334) | 0.4 |  |  |  | 0.4 | top, guide |  |
-| 11 | Warden's Signet of Resolve (275983) | 0.4 |  |  |  | 0.4 | top, current | yes |
+| 11 | Warden's Signet of Resolve (275983) | 0.4 |  |  |  | 0.4 | top, current |  |
 | 12 | Opal Ring of the Elder (11980, suffix 990397) | 0.4 |  |  |  | 0.4 | top |  |
 | 13 | Prismatic Band of the Elder (12017, suffix 990397) | 0.4 |  |  |  | 0.4 | top |  |
 | 14 | Ring of Violet Diamonds (278921) | 0.4 |  |  |  | 0.4 | top |  |
@@ -593,7 +593,7 @@ Weights per point (the six largest):
 | 6 | Everlook Pathcarver (274759) | 0.0 | 0.5 |  |  | 0.5 | top |  |
 | 7 | Serenity Field (272439) | 0.1 | 0.3 |  |  | 0.4 | top, guide |  |
 | 8 | Golden Banana (270226) | 0.0 | 0.3 |  |  | 0.3 | top |  |
-| 9 | Darkmoon Card: Blue Dragon (19288) | 0.0 | 0.3 |  |  | 0.3 | top, current |  |
+| 9 | Darkmoon Card: Blue Dragon (19288) | 0.0 | 0.3 |  |  | 0.3 | top, current | yes |
 | 10 | Shard of the Scale (17064) | 0.3 |  |  |  | 0.3 | top, guide |  |
 | 11 | Weakness Analyzer (272438) | 0.2 | 0.1 |  |  | 0.3 | top |  |
 | 12 | Inverted Stopwatch (278975) | 0.3 |  |  |  | 0.3 | top |  |
@@ -603,7 +603,7 @@ Weights per point (the six largest):
 | 16 | Briarwood Reed (12930) | 0.1 |  |  |  | 0.1 | top |  |
 | 17 | Lucky Shovelnose Tuft (280060) | 0.1 |  |  |  | 0.1 | top |  |
 | 18 | Scalding Flamehoof (280074) | 0.1 |  |  |  | 0.1 | top |  |
-| 19 | Royal Seal of Eldre'Thalas (18469) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 19 | Royal Seal of Eldre'Thalas (18469) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 20 | Zarla's Snack Pouch (276744) | 0.1 |  |  |  | 0.1 | top, guide |  |
 | 21 | Thunderbrew's Boot Flask (744) | 0.1 |  |  |  | 0.1 | top, unvalued: unmodelled use |  |
 | 22 | Uther's Strength (11302) | 0.1 |  |  |  | 0.1 | top, guide |  |

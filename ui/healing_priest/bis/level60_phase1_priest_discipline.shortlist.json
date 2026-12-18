@@ -17,7 +17,7 @@
    "HealingPower 0.0036"
   ]
  },
- "seconds": 138.594344771,
+ "seconds": 120.637797963,
  "slots": {
   "back": [
    {
@@ -2871,8 +2871,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -3068,8 +3067,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "finger1",
@@ -11690,7 +11688,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -11884,7 +11883,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
