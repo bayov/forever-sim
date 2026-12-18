@@ -195,6 +195,34 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestP1Balance-Phase1-AllItems-GrovekeeperEclipse"
+ value: {
+  dps: 884.98233
+  tps: 634.06673
+ }
+}
+dps_results: {
+ key: "TestP1Balance-Phase1-AllItems-GrovekeeperFerocity"
+ value: {
+  dps: 723.43
+  tps: 521.30499
+ }
+}
+dps_results: {
+ key: "TestP1Balance-Phase1-AllItems-GrovekeeperRage"
+ value: {
+  dps: 715.80217
+  tps: 516.01017
+ }
+}
+dps_results: {
+ key: "TestP1Balance-Phase1-AllItems-GrovekeeperRaiment"
+ value: {
+  dps: 782.36883
+  tps: 561.90446
+ }
+}
+dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Haruspex'sGarb"
  value: {
   dps: 800.30267
