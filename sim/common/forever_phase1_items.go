@@ -129,15 +129,21 @@ func init() {
 
 	// Wyr'raendor, the Rotcleaver: +30 Attack Power against Elementals, and a chance on hit
 	// (spell 1306622) to deal 105 to 147 Nature damage to the target and its nearest ally, three
-	// times as much to Plants and Undead. Neither the client data we have nor wowsims/forever gives
-	// its rate. On Forever's Warcraft Logs (2026-12-12) it was 2.94 procs a minute of the wearer's
-	// fight time, from 93 procs (3 players, 7 fights), so we use 2.9. A boss fight has no nearest
-	// ally, so we deal the damage to the target only.
+	// times as much to Plants and Undead. The client row states no rate, so the server sets it. A
+	// boss fight has no nearest ally, so we deal the damage to the target only.
+	//
+	// It is 2 PPM on each landed melee hit (white swings, Stormstrike, Windfury attacks), priced on
+	// the weapon's speed. wowsims/forever counted 13,624 procs on 117,964 hits of 89 wearers on
+	// Forever's Warcraft Logs, 47 of them shamans (their EV-0293, 2.00 [1.98, 2.03], 2026-12-09 to
+	// 12-16). Our own count of two shamans in the 2026-12-12 logs reads 1.95 (40 procs). We had
+	// 2.9 before (2026-12-12), which was procs per minute of fight time. That counts the Windfury
+	// and Stormstrike hits as if they were white swings, so it read about 45% high. The hotfix of
+	// 2026-12-14 (71427) moved the weapon from 3.4 to 3.7 sec, and the rate held at 2 PPM.
 	registerIfKnown(WyrraendorTheRotcleaver, func() {
 		core.RegisterItemConditions(WyrraendorTheRotcleaver, core.MobTypeCondition(proto.MobType_MobTypeElemental),
 			core.MobTypeCondition(proto.MobType_MobTypeUndead), core.ConditionVsPlants)
 		plantOrUndead := isMobFamily(proto.MobFamily_MobFamilyPlant)
-		newForeverWeaponProc(WyrraendorTheRotcleaver, "Wyr'raendor, the Rotcleaver", foreverProc{PPM: 2.9, SpellID: 1306622,
+		newForeverWeaponProc(WyrraendorTheRotcleaver, "Wyr'raendor, the Rotcleaver", foreverProc{PPM: wyrraendorPPM, SpellID: 1306622,
 			School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic, DmgMin: 105, DmgRange: 42,
 			VsMultiplier: 3, Vs: func(target *core.Unit) bool {
 				return target.MobType == proto.MobType_MobTypeUndead || plantOrUndead(target)
@@ -230,14 +236,17 @@ func init() {
 // The rates of the Phase 1 procs. Their client rows state 100% and no rate (client 1.60.1.71346
 // SpellAuraOptions), so the server sets them.
 //
-// We measured the ones we could on Forever's Warcraft Logs (2026-12-12, about 186 Onyxia, Hyjal
-// and Barrow Deeps reports). A rate is procs per minute of the wearer's fight time. That counts
-// downtime against it, but yellow hits for it, so for a two-hander mostly swinging white it is
-// close to the PPM the sim wants.
+// A weapon's rate is per landed melee hit, priced on the weapon's speed: white swings, abilities and
+// Windfury attacks all roll. Our first pass (2026-12-12) took procs per minute of the wearer's
+// fight time instead. For a shaman that counts each Windfury and Stormstrike hit as one more white
+// swing, so those rates read 45 to 60% high.
 //
-// Abysswalker Greathammer is 2.39 from 161 procs (6 players, 14 fights). Soulrip Staff is 0.61
-// per minute of casting from 39 procs (2 warlocks). Secare'alas had no wearers, so it stays at
-// the 1 PPM of a usual Classic proc (Need to Verify).
+// Abysswalker Greathammer is 1.5 PPM: wowsims/forever counted 11,391 procs on 126,717 hits of 90
+// wearers on Forever's Warcraft Logs, 29 of them shamans (their EV-0286, 1.50 [1.47, 1.53],
+// 2026-12-09 to 12-16), and our count of one shaman in the 2026-12-12 logs reads 1.56 (60 procs on
+// 643 hits). Soulrip Staff is 0.61 per minute of casting from 39 procs (2 warlocks, Need to
+// Verify: wowsims/forever reads 2.1 on cast time from 2,369 procs, their EV-0297). Secare'alas had
+// no wearers, so it stays at the 1 PPM of a usual Classic proc (Need to Verify).
 //
 // Prism of Duality is 2.8 procs a minute on the cast time of the spell that lands, at least 1.5
 // sec. Our own sample had no wearers, but wowsims/forever's EV-0297 counted every wearer in 8,515
@@ -246,7 +255,8 @@ func init() {
 // than a flat chance a landing (7.3%). The five shamans read 2.45 from 121 procs, inside the
 // interval. We take 2.8, as they do.
 const (
-	abysswalkerPPM    = 2.4
+	abysswalkerPPM    = 1.5
+	wyrraendorPPM     = 2.0
 	secarealasPPM     = 1.0
 	prismOfDualityPPM = 2.8
 	soulripStaffPPM   = 0.6

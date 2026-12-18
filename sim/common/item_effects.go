@@ -3249,10 +3249,13 @@ func init() {
 	// damage bp 175, then a dummy effect bp 3). It has no spell power coefficient. A Plant is a
 	// target with mob_family Plant.
 	//
-	// Neither the client nor wowsims/forever has a rate for it. On Forever's Warcraft Logs
-	// (2026-12-12) it was 2.62 procs a minute of the wearer's fight time, from 190 procs, but all
-	// of them by one shaman, so we use 2.6 (Need to Verify). Classic's Treant's Bane has no proc.
-	itemhelpers.CreateWeaponProcSpellByRuleset(TreantsBane, "Treant's Bane", 0, 2.6, func(character *core.Character) *core.Spell {
+	// The client has no rate for it. It is 2.05 PPM on each landed melee hit, priced on the weapon's
+	// speed. wowsims/forever counted 12,441 procs on 135,980 hits of 52 wearers on Forever's Warcraft
+	// Logs (their EV-0271, 2.03 [2.00, 2.07]), and our count of one shaman in the 2026-12-12 logs
+	// reads 2.08 (185 procs on 1,972 hits). We had 2.6 before (2026-12-12), which was procs per
+	// minute of fight time and so counted the Windfury and Stormstrike hits as white swings.
+	// Classic's Treant's Bane has no proc.
+	itemhelpers.CreateWeaponProcSpellByRuleset(TreantsBane, "Treant's Bane", 0, 2.05, func(character *core.Character) *core.Spell {
 		return character.RegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 1302354},
 			SpellSchool: core.SpellSchoolFire,
