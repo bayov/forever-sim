@@ -23,6 +23,14 @@ import (
 // push 113944). Drop such an entry once the listing has the change. gen_db merges them after
 // the Wowhead listing, so they win.
 //
+// A hand entry also has to replace a recording that a hotfix made out of date, even when the
+// listing already has the change. Otherwise the old recording comes back with the next sync,
+// because seen_items.py keeps any recording that differs from the listing. The crafted
+// Spiritcaller Leggings, Grips, Spaulders and Treads (273932 to 273935) are like that: we saw
+// them in game on 2026-11-24, and push 114977 (first sent 2026-12-14, still the live row on
+// client 1.60.1.71542) gave them new stats. Their hand entries come from those ItemSparse rows,
+// and Wowhead's Forever tooltips (dataEnv 16) of 2026-12-18 agree.
+//
 // An item the database already has takes only the fields the entry gives, and its type
 // too when the entry has an inventoryType. An item it doesn't have yet needs that slot and
 // type, from the entry's inventoryType, classID and subclassID (the game's own numbers,
