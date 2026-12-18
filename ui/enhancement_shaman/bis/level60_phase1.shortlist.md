@@ -1,6 +1,6 @@
 # Shortlist: enh
 
-Made 2026-12-17 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `837c9c1927b2b264ff13`, in 45s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `c1537191ffb5db653d78`, in 46s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -20,7 +20,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Starsong Circlet (278457) | 29.3 |  |  |  | 29.3 | 57.5 | 23.9 | top |  |
 | 2 | Mask of the Unforgiven (13404) | 15.4 |  |  |  | 15.4 | 48.1 | 9.8 | top, guide |  |
-| 3 | Thaloruun, Crown of the Wild King (278488) | 44.4 |  |  |  | 44.4 | 45.9 | 45.3 | top |  |
+| 3 | Thaloruun, Crown of the Wild King (278488) | 44.4 |  |  |  | 44.4 | 45.9 | 45.3 | top, current | yes |
 | 4 | Crown of the Crescent Hunt (278302) | 21.9 |  |  |  | 21.9 | 45.2 | 18.3 | top |  |
 | 5 | Crown of the Hollow Queen (278615) | 27.9 |  |  |  | 27.9 | 43.5 | 24.6 | top |  |
 | 6 | Spiritcaller Headdress (280963) | 24.9 |  |  | 2.9 | 27.9 | 43.4 | 24.7 | top, unvalued: The Spiritcaller's Storm: 3 piece bonus not modelled |  |
@@ -28,7 +28,7 @@ Weights per point (the six largest):
 | 8 | Scarlet Executioner's Guise (284086) | 17.2 |  |  |  | 17.2 | 41.2 | 12.4 | top, guide |  |
 | 9 | Black Dragonscale Helm (252605) | 37.7 |  |  |  | 37.7 | 40.6 | 37.3 | top, guide |  |
 | 10 | Tempestwing Circlet (278280) | 38.9 |  |  |  | 38.9 | 40.4 | 38.4 | top |  |
-| 11 | Spiritcaller Crown (280957) | 34.2 |  |  | 5.6 | 39.8 | 38.8 | 39.7 | top, current: The Spiritcaller's Rage: 3 piece bonus not modelled | yes |
+| 11 | Spiritcaller Crown (280957) | 34.2 |  |  | 5.6 | 39.8 | 38.8 | 39.7 | top, current: The Spiritcaller's Rage: 3 piece bonus not modelled |  |
 | 12 | Blue Dragonscale Helm (252604) | 23.4 |  |  |  | 23.4 | 39.2 | 20.1 | top, guide |  |
 | 13 | Coif of The Five Thunders (227002) | 35.2 |  |  | 3.1 | 38.3 | 38.9 | 37.9 | top, guide |  |
 | 14 | Hood of Twisted Renewal (278247) | 36.7 |  |  |  | 36.7 | 38.8 | 36.1 | top |  |
@@ -235,12 +235,12 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Nightwarden Bindings (278977) | 10.5 |  |  |  | 10.5 | 35.8 | 6.4 | top |  |
-| 2 | Kindred Bands (278499) | 15.2 |  |  |  | 15.2 | 32.7 | 12.3 | top |  |
+| 2 | Kindred Bands (278499) | 15.2 |  |  |  | 15.2 | 32.7 | 12.3 | top, current | yes |
 | 3 | Dreamsap Wristguards (278542) | 14.2 |  |  |  | 14.2 | 30.4 | 10.7 | top |  |
 | 4 | Moonwake Bands (278210) | 9.9 |  |  |  | 9.9 | 25.9 | 6.6 | top |  |
 | 5 | Stillwind's Bindings (278502) | 7.7 |  |  |  | 7.7 | 24.8 | 5.0 | top |  |
 | 6 | Black Court Bindings (279047) | 7.7 |  |  |  | 7.7 | 23.5 | 4.8 | top |  |
-| 7 | Vambraces of Echoing Stone (279494) | 23.0 |  |  |  | 23.0 | 23.4 | 23.1 | top, current | yes |
+| 7 | Vambraces of Echoing Stone (279494) | 23.0 |  |  |  | 23.0 | 23.4 | 23.1 | top, current |  |
 | 8 | Slashclaw Bracers (13211) | 5.7 |  |  |  | 5.7 | 22.5 | 2.7 | top, guide |  |
 | 9 | Blackmist Armguards (12966) | 5.4 |  |  |  | 5.4 | 21.3 | 2.5 | top, guide |  |
 | 10 | Time-Forgotten Bindings (287041) | 3.2 |  |  |  | 3.2 | 19.4 | 0.2 | top |  |
@@ -366,12 +366,12 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Wildweave Pants (278389) | 27.6 |  |  |  | 27.6 | 53.0 | 22.5 | top |  |
 | 2 | Dreadspun Legwraps (278934) | 28.2 |  |  |  | 28.2 | 52.7 | 23.9 | top |  |
-| 3 | Moonscribe Trousers (278520) | 31.7 |  |  |  | 31.7 | 47.7 | 28.0 | top, current | yes |
+| 3 | Moonscribe Trousers (278520) | 31.7 |  |  |  | 31.7 | 47.7 | 28.0 | top, current |  |
 | 4 | Leggings of the White Summit (278319) | 24.1 |  |  |  | 24.1 | 45.2 | 20.6 | top |  |
 | 5 | Outrider's Chain Leggings (22673) | 23.7 |  |  |  | 23.7 | 42.9 | 21.5 | top |  |
 | 6 | Miststalker Leggings (278414) | 40.7 |  |  |  | 40.7 | 41.7 | 40.9 | top |  |
 | 7 | Overgrowth Leggings (279516) | 25.9 |  |  |  | 25.9 | 41.7 | 22.5 | top |  |
-| 8 | Spiritcaller Leggings (280954) | 34.3 |  |  | 5.6 | 39.9 | 40.3 | 39.7 | top, guide: The Spiritcaller's Rage: 3 piece bonus not modelled |  |
+| 8 | Spiritcaller Leggings (280954) | 34.3 |  |  | 5.6 | 39.9 | 40.3 | 39.7 | top, current: The Spiritcaller's Rage: 3 piece bonus not modelled | yes |
 | 9 | Kilt of The Five Thunders (227005) | 20.5 |  |  | 3.1 | 23.6 | 39.7 | 20.0 | top |  |
 | 10 | Prestor's Stride (278553) | 19.7 |  |  |  | 19.7 | 37.8 | 16.8 | top |  |
 | 11 | Leggings of Ancient Council (278443) | 35.1 |  |  |  | 35.1 | 35.9 | 35.2 | top |  |
