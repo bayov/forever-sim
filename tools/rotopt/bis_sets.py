@@ -29,15 +29,19 @@ each swap alone is far. So we search in rounds:
 2. Pairs of swaps: each single within --wide of the threshold takes a second swap of that reach
    when the two could land near the threshold. We add the second swap's single loss to the
    first's, but work its hit part out again at the first set's hit (a model: what 1% hit is
-   worth, up to --hit-cap). When the second swap gives back a set piece the first took off (or
-   the other way round), up to --set-credit comes off too. A pair is screened when that
-   estimate is within --margin of the threshold.
-3. Up to --max-swaps swaps: each item's best --keep sets grow by one more swap the same way,
-   from their screened loss and hit.
+   worth, up to --hit-cap). When the second swap changes the count of a set the first changed
+   (it gives back a set piece the first took off, or the other way round, or it adds a second
+   piece of a set the first started), up to --set-credit comes off too. A pair is screened when
+   that estimate is within --margin of the threshold.
+3. Up to --max-swaps swaps: each item's best --keep sets (and with --beam, the best sets of the
+   round whatever their items) grow by one more swap the same way, from their screened loss and
+   hit. With --depth-budget, a round screens only that many new sets, the best estimates first.
 4. Each item's best few sets, when they screened near the threshold, are confirmed at
    --confirm-iters on each of --seeds disjoint seed blocks (the list's own scoring, no labeled
    rands), all sets on the same random numbers. The loss of a set is its mean difference to the
-   picks over the blocks.
+   picks over the blocks. --confirm-within also confirms every set that screened near the
+   threshold, so we know how many sets there are, not only each item's best. --cache reuses an
+   earlier run's screened and confirmed sets on the same sim.
 
 Each item then gets its best confirmed set, but a set with fewer swaps wins when it's within
 the noise of the best. The file keeps every such set within --threshold-pct of the picks. When
@@ -241,6 +245,21 @@ class Screen:
     def __init__(self, c):
         self.c = c
         self.res = {}
+        for d in c.args.cache or []:
+            path = os.path.join(d, "screen.json")
+            if not os.path.exists(path):
+                continue
+            meta = os.path.join(d, "meta.json")
+            sim = json.load(open(meta)).get("sim") if os.path.exists(meta) else None
+            if sim and sim != sim_commit():
+                log(f"{path}: screened on sim {sim}, not {sim_commit()} (reused anyway: the caller vouches it's the same sim)")
+            n = 0
+            for r in json.load(open(path)):
+                g = tuple(r["gear"])
+                if key(g) not in self.res:
+                    self.res[key(g)] = (g, r["loss"], r["hit"])
+                    n += 1
+            log(f"{path}: {n} screened sets from an earlier run")
 
     def run(self, sets, label):
         c = self.c
@@ -307,15 +326,17 @@ def search(c):
     def promising(gear, m):
         """Whether swap m on a screened set could land near the threshold. Its single loss adds
         to the set's, but for the hit model's part, which we work out again at the set's hit.
-        When it gives back a set bonus piece the set lost, or takes one the set added, we take
-        up to --set-credit off."""
+        When it changes a set the set already changed (gives back a piece the set lost, takes
+        one it added, or adds to a set it started), we take up to --set-credit off."""
         lm, dh, dset = info[m]
         loss, hit = sc.loss(gear), sc.hit(gear)
         est = loss + lm - (hit_loss(c, h0 + dh) - hit_loss(c, h0)) + (hit_loss(c, hit + dh) - hit_loss(c, hit))
         have = set_counts(c, gear)
-        if any((have.get(k, 0) - sp.get(k, 0)) * v < 0 for k, v in dset.items()):
+        # Taking off a second piece of a set never wins a bonus back, so that gets no credit.
+        if any((have.get(k, 0) - sp.get(k, 0)) * v < 0 or (have.get(k, 0) > sp.get(k, 0) and v > 0)
+               for k, v in dset.items()):
             est -= a.set_credit
-        return est <= T + a.margin
+        return est
 
     wide = [m for m, v in info.items() if v[0] <= T + a.wide]
     log(f"{len(wide)} swaps within {T + a.wide:.1f} DPS alone")
@@ -324,19 +345,30 @@ def search(c):
         return [(g, gear[g]) for g in range(17) if gear[g] != picks[g]]
 
     def grow(seeds, label):
-        new = []
+        new = {}
         for gear in seeds:
             moves = moves_of(gear)
             used = {g for g, _ in moves}
             for m in wide:
                 g, iid = m
-                if g in used or not promising(gear, m):
+                if g in used:
+                    continue
+                est = promising(gear, m)
+                if est > T + a.margin:
                     continue
                 ng = list(gear)
                 ng[g] = iid
                 if valid(c, ng):
-                    new.append(tuple(ng))
-        sc.run(new, label)
+                    k = key(ng)
+                    if k not in new or est < new[k][0]:
+                        new[k] = (est, tuple(ng))
+        # The most promising first, when there are more than --depth-budget new ones.
+        todo = sorted((v for k, v in new.items() if k not in sc.res), key=lambda v: v[0])
+        if a.depth_budget and len(todo) > a.depth_budget:
+            log(f"{label}: {len(todo)} promising sets, screening the best {a.depth_budget} by estimate"
+                f" (up to {todo[a.depth_budget - 1][0]:.1f} DPS)")
+            todo = todo[:a.depth_budget]
+        sc.run([g for _, g in todo] + [g for k, (_, g) in new.items() if k in sc.res], label)
 
     def best_per_item(n, swaps_count):
         """Each swapped-in item's best n screened sets of swaps_count swaps, near the threshold."""
@@ -349,6 +381,11 @@ def search(c):
         for lst in by.values():
             lst.sort()
             out |= {gear for loss, gear in lst[:n] if loss <= T + a.margin}
+        # And the best --beam sets of that size, whatever items they hold.
+        if a.beam:
+            near = sorted((loss, gear) for gear, loss, _ in sc.res.values()
+                          if len(moves_of(gear)) == swaps_count and loss <= T + a.margin)
+            out |= {gear for _, gear in near[:a.beam]}
         return out
 
     # 2 and 3. Grow sets one swap at a time: every single within the wide reach, then each
@@ -371,7 +408,7 @@ def confirm(c, sets):
         seed = 1 + b * a.seed_gap
         t0 = time.time()
         res = []
-        for i in range(1, len(sets), a.batch):
+        for i in range(1, max(len(sets), 2), a.batch):
             res.append(run_eval(c, [picks] + sets[i:i + a.batch], a.confirm_iters, seed, False))
         # Every batch has the picks first: the same runs, so the same numbers.
         row = [res[0][0]] + [s for r in res for s in r[1:]]
@@ -409,6 +446,11 @@ def main():
     p.add_argument("--set-credit", type=float, default=30.0, help="what a swap that gives a set bonus back may win back at most, for the screen's pick")
     p.add_argument("--keep", type=int, default=3, help="each item's best sets that grow and go to the confirm")
     p.add_argument("--max-swaps", type=int, default=4)
+    p.add_argument("--beam", type=int, default=0, help="the best this many sets of each size also grow, whatever items they hold")
+    p.add_argument("--depth-budget", type=int, default=0, help="screen at most this many new sets a round, the best estimates first (0: all)")
+    p.add_argument("--confirm-keep", type=int, help="each item's best sets that go to the confirm (--keep by default)")
+    p.add_argument("--confirm-within", type=float, help="also confirm every set that screened this far past the threshold, not only each item's best --keep")
+    p.add_argument("--cache", action="append", help="a --work folder of an earlier run on the same sim: its screened sets, and its confirmed ones at the same iterations and seeds, are not simmed again (repeatable)")
     p.add_argument("--hit-cap", type=float, default=8.0)
     p.add_argument("--artisan-tier-cap", type=int, default=2)
     p.add_argument("--batch", type=int, default=400)
@@ -441,7 +483,7 @@ def search_and_confirm(c, args):
     os.makedirs(work, exist_ok=True)
     sc = search(c)
     json.dump([{"gear": g, "loss": l, "hit": h} for g, l, h in sc.res.values()], open(os.path.join(work, "screen.json"), "w"))
-    k = args.keep
+    k = args.keep if args.confirm_keep is None else args.confirm_keep
     by = {}
     for gk, loss, _ in sc.res.values():
         for m in changed(c, gk):
@@ -452,13 +494,38 @@ def search_and_confirm(c, args):
         for loss, gk in lst[:k]:
             if loss <= c.threshold + args.margin:
                 todo.add(gk)
-    log(f"confirming {len(todo)} sets")
-    conf = confirm(c, sorted(todo))
+    # Every set that screened within --confirm-within of the threshold, so we know how many
+    # sets are near the picks, not only each item's best.
+    if args.confirm_within is not None:
+        todo |= {gk for gk, loss, _ in sc.res.values() if loss <= c.threshold + args.confirm_within}
+    cached = {}
+    for d in args.cache or []:
+        path, meta = os.path.join(d, "confirm.json"), os.path.join(d, "meta.json")
+        if not os.path.exists(path) or not os.path.exists(meta):
+            continue
+        m = json.load(open(meta))
+        if any(m.get(f) != getattr(args, f) for f in ("confirm_iters", "seeds", "seed_gap")):
+            log(f"{path}: confirmed at other iterations or seeds, not reused")
+            continue
+        for r in json.load(open(path)):
+            cached.setdefault(key(r.pop("gear")), r)
+    reuse = {g: cached[key(g)] for g in todo if key(g) in cached and g != tuple(c.picks)}
+    log(f"confirming {len(todo)} sets ({len(reuse)} confirmed by an earlier run)")
+    conf = confirm(c, sorted(g for g in todo if g not in reuse))
+    conf.update(reuse)
     json.dump([dict(v, gear=g) for g, v in conf.items()], open(os.path.join(work, "confirm.json"), "w"))
-    json.dump({"confirm_iters": args.confirm_iters, "seeds": args.seeds, "seed_gap": args.seed_gap},
+    json.dump({"confirm_iters": args.confirm_iters, "seeds": args.seeds, "seed_gap": args.seed_gap,
+               "screen_iters": args.screen_iters, "sim": sim_commit()},
               open(os.path.join(work, "meta.json"), "w"))
     log(f"the screened and confirmed sets are in {work} (--reuse {work} picks them again without sims)")
     return conf
+
+
+def sim_commit():
+    jj = subprocess.run(["jj", "log", "--no-graph", "-r", "@-", "-T", "commit_id.short()"], capture_output=True, text=True)
+    if jj.returncode == 0:
+        return jj.stdout.strip()
+    return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 
 def select_and_write(c, args, conf, out_path):
@@ -511,8 +578,7 @@ def select_and_write(c, args, conf, out_path):
         if s != picks:
             row["swaps"] = [{"slot": n, "id": i, "name": c.items[i]["name"]} for n, i in changed(c, s)]
         rows.append(row)
-    jj = subprocess.run(["jj", "log", "--no-graph", "-r", "@-", "-T", "commit_id.short()"], capture_output=True, text=True)
-    sim = jj.stdout.strip() if jj.returncode == 0 else subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
+    sim = sim_commit()
     doc = {"made": date.today().isoformat(), "sim": sim, "list": os.path.basename(args.bis), "list_dps": c.bis["dps"],
            "durations": c.bis["durations"], "use_dur": c.use_dur, "threshold_pct": args.threshold_pct,
            "iters": args.confirm_iters * args.seeds, "seeds": [1 + b * args.seed_gap for b in range(args.seeds)],
