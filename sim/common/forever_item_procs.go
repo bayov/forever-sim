@@ -514,6 +514,11 @@ func init() {
 
 	// Infernal Lasso: "Use: Deals 504 Fire damage over 12 sec. Demons and Beasts are Rooted in place
 	// for 6 sec. (5 Min Cooldown)" (443265: 84 Fire every 2 sec, no spell power coefficient).
+	//
+	// Its use is a burst trinket. It puts the other burst trinkets (Blackhand's Breadth, Adaptive
+	// Combat Assistant, Chained Essence of Eranikus) on a 12 sec cooldown, the way theirs put the
+	// Lasso on theirs (client 1.60.1.71542 ItemEffect 183857: SpellCategoryID 1141 "Item - Burst
+	// Trinket", CategoryCoolDownMSec 12000).
 	core.NewItemEffect(InfernalLasso, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		if !character.Env.IsForever() {
@@ -529,6 +534,10 @@ func init() {
 				CD: core.Cooldown{
 					Timer:    character.NewTimer(),
 					Duration: time.Minute * 5,
+				},
+				SharedCD: core.Cooldown{
+					Timer:    character.GetOffensiveTrinketCD(),
+					Duration: time.Second * 12,
 				},
 			},
 			DamageMultiplier: 1,

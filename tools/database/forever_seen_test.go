@@ -89,3 +89,38 @@ func TestForeverEquipStats(t *testing.T) {
 		t.Errorf("Talon of Tor'Rel from Wowhead has %v weapon damage, want 2", got)
 	}
 }
+
+// The crafted Spiritcaller pieces were itemized again in the realms' hotfix push 114977
+// (first sent 2026-12-14): Agility went off the Leggings for 1% crit, and each of the other
+// three got a rating too. Our in-game sighting from 2026-11-24 had the older stats, so the
+// file carries hand entries from the hotfix rows. This test reads the real file, so it fails
+// when a sync brings the old sighting back.
+func TestForeverSeenInGameSpiritcallerCrafted(t *testing.T) {
+	path := filepath.Join("..", "..", "assets", "db_inputs", "forever_seen_in_game.json")
+	var old stats.Stats
+	old[stats.Agility], old[stats.Strength] = 12, 18
+	db := NewWowDatabase()
+	for id := int32(273932); id <= 273935; id++ {
+		db.Items[id] = &proto.UIItem{Id: id, Stats: old.ToFloatArray()}
+	}
+	db.MergeItems(ReadForeverSeenInGame(path, db.Items))
+
+	type want struct {
+		str, agi, exp float64
+		hit, crit     float64
+	}
+	for id, w := range map[int32]want{
+		273932: {str: 18, crit: 14}, // Spiritcaller Leggings
+		273933: {str: 14, hit: 9},   // Spiritcaller Grips
+		273934: {str: 14, exp: 1},   // Spiritcaller Spaulders
+		273935: {str: 13, crit: 14}, // Spiritcaller Treads
+	} {
+		item := db.Items[id]
+		s := stats.FromFloatArray(item.Stats)
+		if s[stats.Strength] != w.str || s[stats.Agility] != w.agi || s[stats.Expertise] != w.exp ||
+			item.HitRating != w.hit || item.CritRating != w.crit {
+			t.Errorf("%d (%s) has %s, hit %v, crit %v, want Strength %v, Agility %v, Expertise %v, hit %v, crit %v",
+				id, item.Name, s.FlatString(), item.HitRating, item.CritRating, w.str, w.agi, w.exp, w.hit, w.crit)
+		}
+	}
+}

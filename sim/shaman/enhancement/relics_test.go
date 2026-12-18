@@ -123,9 +123,10 @@ func TestOrcShamanRelics(t *testing.T) {
 	})
 
 	t.Run("Totem of the Maelstrom", func(t *testing.T) {
-		// A Lightning Bolt that lands rolls half the chance of a main hand swing to give a
-		// Maelstrom Weapon stack. Without the relic a bolt never gives one. We land 20,000 bolts
-		// with each and count the stacks.
+		// A Lightning Bolt that lands gives a Maelstrom Weapon stack 11.3% of the time at 5/5,
+		// whatever the weapon speed (Forever's Warcraft Logs, 2026-12-18, see applyMaelstromWeapon).
+		// Without the relic a bolt never gives one. We land 20,000 bolts with each and count the
+		// stacks.
 		const bolts = 20000
 		for _, c := range []struct {
 			name  string
@@ -149,14 +150,12 @@ func TestOrcShamanRelics(t *testing.T) {
 			runSim(sim)
 			want := 0.0
 			if c.half {
-				// Since Blizzard's class tuning hotfixes of 2026-11-10 a white swing gives a stack
-				// at (5 + rank) PPM by main hand speed (10 PPM at 5/5), so a bolt rolls half of
-				// that: 0.5 * 10 * 3.5 / 60 = 29.2% with Dark Edge of Insanity. It was 50% when
-				// every landed melee hit gave a stack.
+				// Half of a 3.5 sec swing's chance would give 29.2% here, but the logs show the
+				// relic doesn't follow the weapon speed.
 				if speed := enh.MainHand().SwingSpeed; speed != 3.5 {
 					t.Fatalf("the main hand swings every %.2f sec, want 3.5", speed)
 				}
-				want = .5 * 10 * 3.5 / 60
+				want = 0.113
 			}
 			rate := float64(stacks) / bolts
 			if se := math.Sqrt(want * (1 - want) / bolts); math.Abs(rate-want) > 4*se+1e-9 {

@@ -1,7 +1,7 @@
 {
  "spec": "enh",
- "made": "2026-12-17",
- "cacheKey": "837c9c1927b2b264ff13",
+ "made": "2026-12-18",
+ "cacheKey": "c1537191ffb5db653d78",
  "n": 20,
  "regimes": [
   "current",
@@ -72,7 +72,7 @@
    "ShadowPower 0.0392"
   ]
  },
- "seconds": 44.714478197,
+ "seconds": 45.773600103,
  "slots": {
   "back": [
    {
@@ -4809,8 +4809,10 @@
     "rank": 3,
     "needN": 1,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -5000,8 +5002,7 @@
      "top",
      "current"
     ],
-    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled",
-    "picked": true
+    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled"
    },
    {
     "slot": "head",
@@ -5736,8 +5737,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "legs",
@@ -5852,9 +5852,10 @@
     "needN": 2,
     "reasons": [
      "top",
-     "guide"
+     "current"
     ],
-    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled"
+    "unvalued": "The Spiritcaller's Rage: 3 piece bonus not modelled",
+    "picked": true
    },
    {
     "slot": "legs",
@@ -13234,8 +13235,10 @@
     "rank": 2,
     "needN": 2,
     "reasons": [
-     "top"
-    ]
+     "top",
+     "current"
+    ],
+    "picked": true
    },
    {
     "slot": "wrist",
@@ -13351,8 +13354,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "wrist",

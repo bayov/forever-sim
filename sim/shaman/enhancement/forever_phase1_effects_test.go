@@ -98,7 +98,8 @@ func TestForeverEskhandarsRightClaw(t *testing.T) {
 	}
 }
 
-// The creature type bonuses: attack power against Undead and spell damage against Demons.
+// The creature type bonuses: attack power and spell damage against one creature type, Forever's
+// 2026-12-18 tooltip values.
 func TestForeverPhase1MobTypePower(t *testing.T) {
 	for _, tc := range []struct {
 		name             string
@@ -108,10 +109,15 @@ func TestForeverPhase1MobTypePower(t *testing.T) {
 		spell            bool
 		forever, classic float64
 	}{
-		{"Abysswalker Greathammer", proto.ItemSlot_ItemSlotMainHand, common.AbysswalkerGreathammer, proto.MobType_MobTypeUndead, false, 33, 0},
+		{"Abysswalker Greathammer", proto.ItemSlot_ItemSlotMainHand, common.AbysswalkerGreathammer, proto.MobType_MobTypeUndead, false, 36, 0},
+		{"Sky-Shorn Bracers", proto.ItemSlot_ItemSlotWrist, common.SkyShornBracers, proto.MobType_MobTypeDragonkin, false, 39, 39},
+		{"Counterattack Lodestone", proto.ItemSlot_ItemSlotTrinket1, common.CounterattackLodestone, proto.MobType_MobTypeMechanical, false, 30, 0},
 		{"Bonecrusher", proto.ItemSlot_ItemSlotMainHand, common.Bonecrusher, proto.MobType_MobTypeUndead, false, 30, 0},
 		{"Royal Seal of Eldre'Thalas", proto.ItemSlot_ItemSlotTrinket1, common.RoyalSealOfEldreThalas, proto.MobType_MobTypeDemon, true, 18, 0},
 		{"Demon Worshipper's Necklace", proto.ItemSlot_ItemSlotNeck, common.DemonWorshippersNecklace, proto.MobType_MobTypeDemon, true, 11, 11},
+		{"Eskhandar's Pelt", proto.ItemSlot_ItemSlotBack, common.EskhandarsPelt, proto.MobType_MobTypeHumanoid, false, 15, 0},
+		{"Flickerstep Treads", proto.ItemSlot_ItemSlotFeet, common.FlickerstepTreads, proto.MobType_MobTypeElemental, false, 33, 33},
+		{"Webwoven Sash", proto.ItemSlot_ItemSlotWaist, common.WebwovenSash, proto.MobType_MobTypeBeast, true, 28, 28},
 	} {
 		for _, ruleset := range []proto.Ruleset{proto.Ruleset_RulesetForever, proto.Ruleset_RulesetClassic} {
 			_, enh := newTrinketSimWith(t, withItems(map[proto.ItemSlot]int32{tc.slot: tc.item}, withMobType(tc.mobType),
@@ -139,6 +145,8 @@ func TestForeverPhase1TerrainEquips(t *testing.T) {
 		{proto.ItemSlot_ItemSlotFeet, common.Snowrunners, stats.SpellPower, proto.OutdoorTerrain_OutdoorTerrainSnow, 21},
 		{proto.ItemSlot_ItemSlotFeet, common.StillwaterStriders, stats.SpellCrit, proto.OutdoorTerrain_OutdoorTerrainWater, 1 * core.SpellCritRatingPerCritChance},
 		{proto.ItemSlot_ItemSlotFinger1, common.LoopOfLingeringEchoes, stats.AttackPower, proto.OutdoorTerrain_OutdoorTerrainHaunted, 12},
+		{proto.ItemSlot_ItemSlotHead, common.PhantomspeakerMask, stats.SpellPower, proto.OutdoorTerrain_OutdoorTerrainHaunted, 6},
+		{proto.ItemSlot_ItemSlotHead, common.PhantomspeakerMask, stats.HealingPower, proto.OutdoorTerrain_OutdoorTerrainHaunted, 12},
 	} {
 		items := map[proto.ItemSlot]int32{tc.slot: tc.item}
 		_, base := newTrinketSimWith(t, withItems(items), 1, 10)
@@ -226,6 +234,57 @@ func TestForeverPhase1Uses(t *testing.T) {
 	dot := lasso.Dot(enh.CurrentTarget)
 	if lasso.CD.Duration != 5*time.Minute || dot.NumberOfTicks != 6 || dot.TickLength != 2*time.Second {
 		t.Errorf("Infernal Lasso: %v cooldown, %d ticks every %v", lasso.CD.Duration, dot.NumberOfTicks, dot.TickLength)
+	}
+}
+
+// Infernal Lasso is a burst trinket (category 1141): its use puts Blackhand's Breadth on a 12 sec
+// cooldown, and Blackhand's Breadth's use puts the Lasso on a 20 sec one.
+func TestForeverInfernalLassoSharesBurstCooldown(t *testing.T) {
+	for _, tc := range []struct {
+		first, second string
+		wait          time.Duration
+	}{
+		{"Infernal Lasso", "Blackhand's Breadth", 12 * time.Second},
+		{"Blackhand's Breadth", "Infernal Lasso", 20 * time.Second},
+	} {
+		sim, enh := newTrinketSim(t, 1, 300, common.InfernalLasso, common.BlackhandsBreadth)
+		uses := map[string]*core.Spell{
+			"Infernal Lasso":      enh.GetSpell(core.ActionID{SpellID: 443265}),
+			"Blackhand's Breadth": enh.GetSpell(core.ActionID{ItemID: common.BlackhandsBreadth}),
+		}
+		first, second := uses[tc.first], uses[tc.second]
+		if first == nil || second == nil {
+			t.Fatal("missing a trinket use")
+		}
+		first.Cast(sim, enh.CurrentTarget)
+		if got := second.ReadyAt() - sim.CurrentTime; got != tc.wait {
+			t.Errorf("after %s, %s is ready in %v, want %v", tc.first, tc.second, got, tc.wait)
+		}
+	}
+}
+
+// Prism of Duality procs 2.8 times a minute on the cast time of the harmful spell that lands, at
+// least 1.5 sec (wowsims/forever EV-0297). So an instant Earth Shock procs it 7% of the time. With
+// 4000 shocks 1 sec apart (past the 100 ms cooldown) we expect 280 procs, and the bounds are
+// about 3 standard deviations wide.
+func TestForeverPrismOfDualityRate(t *testing.T) {
+	sim, enh := newTrinketSim(t, 1, 100000, common.PrismOfDuality)
+	target := enh.CurrentTarget
+	procs := func() (n int32) {
+		for tag := int32(0); tag < 2; tag++ {
+			if spell := enh.GetSpell(core.ActionID{SpellID: 1308128, Tag: tag}); spell != nil {
+				n += spell.SpellMetrics()[target.UnitIndex].Casts
+			}
+		}
+		return n
+	}
+	earthShock := topRank(t, "Earth Shock", enh.EarthShock)
+	for range 4000 {
+		sim.CurrentTime += time.Second
+		landHit(sim, earthShock, target, false)
+	}
+	if got := procs(); got < 232 || got > 328 {
+		t.Errorf("%d Prism of Duality procs from 4000 Earth Shocks, want about 280", got)
 	}
 }
 

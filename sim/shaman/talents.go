@@ -677,10 +677,22 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 		shaman.AddStat(stats.SpellHit, MaelstromWeaponSpellHit[shaman.Talents.MaelstromWeapon]*core.SpellHitRatingPerHitChance)
 	}
 	ppmm := shaman.AutoAttacks.NewPPMManager(ppm, core.ProcMaskMelee)
-	// meleeChance is a main hand white swing's chance to give a stack.
-	meleeChance := func() float64 {
-		return ppmm.Chance(core.ProcMaskMeleeMHAuto)
-	}
+	// lightningBoltChance is the chance that a landed Lightning Bolt gives a stack with Totem of
+	// the Maelstrom.
+	//
+	// The relic's text says "with a 50% reduced chance", and its client spell (1291078) is only a
+	// dummy with the value 50, so the server decides what the 50% comes off. We first gave half a
+	// main hand swing's chance (29% with a 3.5 sec two-hander), like wowsims/forever does. But on
+	// Forever's Warcraft Logs (Onyxia, Hyjal Summit and Barrow Deeps, cached on 2026-12-18) a landed
+	// bolt with no melee hit within 60 ms gave a stack 55 times in 486 (11.3%, 95% interval 8.6 to
+	// 14.4%) in 62 fights of relic wearers, and 0 times in 485 in 78 fights without it. Their white
+	// swings gave stacks at the 5/5 rate (0.55 a swing at 3.6 sec, some lost at five stacks). It doesn't
+	// follow the weapon speed: 5 of 48 (10.4%) with a 2.0 sec weapon, 35 of 334 (10.5%) at 3.6 sec
+	// and 10 of 68 (14.7%) at 4.0 sec, where half a swing's chance gives 16.7%, 30% and 33%.
+	//
+	// So we use the measured 11.3% at 5/5 and scale it with the talent's rate per minute for lower
+	// ranks. That scaling is a guess, because no log has the relic below 5/5.
+	lightningBoltChance := 0.113 * ppm / 10
 
 	// EV-0180: under Forever Maelstrom Ready! (408501) goes up as the stacks reach five and comes off
 	// with them, or at the next Lightning Bolt, Chain Lightning, Healing Wave or Lesser Healing Wave,
@@ -758,9 +770,7 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 			}
 			procced := ppmm.Proc(sim, spell.ProcMask, "Maelstrom Weapon")
 			if spell.SpellCode == SpellCode_ShamanLightningBolt && spell.ProcMask.Matches(core.ProcMaskSpellDamage) && shaman.lightningBoltTriggersMaelstrom {
-				// We take the main hand swing chance, so the bolt procs half as often as a white
-				// hit would.
-				procced = sim.RandomFloat("Maelstrom Weapon") < 0.5*meleeChance()
+				procced = sim.RandomFloat("Maelstrom Weapon") < lightningBoltChance
 			}
 			if procced {
 				shaman.MaelstromWeaponAura.Activate(sim)
