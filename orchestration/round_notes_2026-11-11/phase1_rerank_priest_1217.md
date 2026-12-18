@@ -106,3 +106,19 @@ Therazane's Touch, wand Ritssyn's Wand of Bad Mojo. The full rank ended at 724.7
 - Doubtful: Smite's Virtuous Cowl and Slippers (Dungeon Set 2 copy, quest giver unknown), Rugged Mantle of the
   Timbermaw (needs Tailoring to wear). Knowledge of the Timbermaw needs Tailoring to wear (both DPS lists).
 - Effects as in Phase 0: Weakness Analyzer and Chained Essence of Eranikus (uses, modelled).
+
+## Discipline set trap (Vestments of Conviction), healbench carry, 4 bosses
+
+Fixed-set evaluations of the Phase 1 list's gear (healbench `-role tank -carry`, 10000 iters on Gharalis and Kathris, 4000 on Dusksong and Anara; scores are about 1.3 below rotopt's list score, deltas are what count):
+
+| variant | score (se) | vs 5P list |
+|---|---|---|
+| 5P (list) | 144.72 (0.48) | 0 |
+| 6P (Vestments chest for Devout Robe) | 144.72 (0.49) | 0.00 |
+| 4P, Celestial Crown head | 145.07 (0.34) | +0.35 |
+| 4P, Devout Mantle shoulder | 145.05 (0.49) | +0.33 |
+| 3P, both | 145.35 (0.35) | +0.62 |
+| 2P, plus Lucid Slumber Leggings | 144.95 (0.51) | +0.23 |
+| 0P, plus Gloves of Flourishing and Ironweave Boots | 144.85 (0.49) | +0.12 |
+
+All within noise (paired se of a gap about 0.3 to 0.4): the set is neither a trap nor a must; the list keeps the guide's 5P.
