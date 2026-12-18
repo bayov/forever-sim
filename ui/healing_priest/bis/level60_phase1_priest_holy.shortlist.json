@@ -24,7 +24,7 @@
    "BonusArmor -0.0000"
   ]
  },
- "seconds": 130.900589843,
+ "seconds": 139.892231435,
  "slots": {
   "back": [
    {
@@ -6187,7 +6187,8 @@
      "top",
      "current"
     ],
-    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes"
+    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes",
+    "picked": true
    },
    {
     "slot": "legs",
@@ -14262,8 +14263,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "waist",
