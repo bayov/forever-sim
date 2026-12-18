@@ -17,7 +17,7 @@
    "HealingPower 0.0036"
   ]
  },
- "seconds": 1296.421963536,
+ "seconds": 114.046705108,
  "slots": {
   "back": [
    {
@@ -2061,7 +2061,8 @@
      "top",
      "current"
     ],
-    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes"
+    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes",
+    "picked": true
    },
    {
     "slot": "feet",
@@ -3816,8 +3817,7 @@
      "top",
      "current"
     ],
-    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes",
-    "picked": true
+    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes"
    },
    {
     "slot": "hands",
@@ -5818,7 +5818,8 @@
      "top",
      "current"
     ],
-    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes"
+    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes",
+    "picked": true
    },
    {
     "slot": "legs",
@@ -13014,8 +13015,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "waist",
@@ -14065,8 +14065,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "wrist",

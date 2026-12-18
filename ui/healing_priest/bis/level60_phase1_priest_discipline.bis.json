@@ -14,7 +14,7 @@
   ],
   "dps": 145.91,
   "made": "2026-12-18",
-  "sim": "f92bb5b26925",
+  "sim": "0891a87e8320+",
   "slots": {
     "head": [
       {
@@ -903,7 +903,7 @@
       {
         "id": 278407,
         "name": "Gloves of Flourishing Grace",
-        "dps": 146.39,
+        "dps": 146.4,
         "loss": -0.49,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)"
       },
@@ -963,7 +963,7 @@
       {
         "id": 226954,
         "name": "Virtuous Cord",
-        "dps": 146.02,
+        "dps": 146.03,
         "loss": -0.12,
         "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
@@ -977,28 +977,28 @@
       {
         "id": 16696,
         "name": "Devout Belt",
-        "dps": 146,
+        "dps": 146.01,
         "loss": -0.1,
         "note": "Trash (Blackrock Spire)"
       },
       {
         "id": 282074,
         "name": "Ogre Sorcerer Belt",
-        "dps": 146,
+        "dps": 146.01,
         "loss": -0.1,
         "note": "Random world drop · BoE · item_pool.json phase 0, no source listed"
       },
       {
         "id": 18405,
         "name": "Belt of the Archmage",
-        "dps": 146,
+        "dps": 146.01,
         "loss": -0.1,
         "note": "Skipped for now (user, 2026-12-06) · Tailoring 295 · pattern on AH ~131g · Loom on AH ~10g"
       },
       {
         "id": 272393,
         "name": "Magician's Cord",
-        "dps": 145.97,
+        "dps": 145.98,
         "loss": -0.07,
         "note": "Pix Xizzix · 100 Reals · mage, priest and warlock (Dec 1 hotfix)"
       },
@@ -1020,7 +1020,7 @@
         "id": 14337,
         "suffix": 990452,
         "name": "Eternal Cord of the Elder",
-        "dps": 145.93,
+        "dps": 145.94,
         "loss": -0.03,
         "note": "Random world drop · BoE"
       },
@@ -1028,7 +1028,7 @@
         "id": 10144,
         "suffix": 990452,
         "name": "High Councillor's Sash of the Elder",
-        "dps": 145.93,
+        "dps": 145.94,
         "loss": -0.03,
         "note": "Random world drop · BoE"
       },
@@ -1036,7 +1036,7 @@
         "id": 10255,
         "suffix": 990452,
         "name": "Master's Belt of the Elder",
-        "dps": 145.93,
+        "dps": 145.94,
         "loss": -0.03,
         "note": "Random world drop · BoE"
       },
@@ -1074,14 +1074,14 @@
       {
         "id": 13856,
         "name": "Runecloth Belt",
-        "dps": 145.89,
+        "dps": 145.9,
         "loss": 0.01
       },
       {
         "id": 14304,
         "suffix": 990426,
         "name": "Bonecaster's Belt of the Elder",
-        "dps": 145.88,
+        "dps": 145.89,
         "loss": 0.02,
         "note": "Random world drop · BoE"
       },
@@ -1089,397 +1089,79 @@
         "id": 14309,
         "suffix": 990426,
         "name": "Celestial Belt of the Elder",
-        "dps": 145.88,
+        "dps": 145.89,
         "loss": 0.02,
         "note": "Random world drop · BoE"
       },
       {
         "id": 272394,
         "name": "Penitent's Cinch",
-        "dps": 145.87,
+        "dps": 145.88,
         "loss": 0.03,
         "note": "item_pool.json says world drop · unsure, its siblings 272393-272399 are Pix Xizzix Reals belts"
       }
     ],
     "legs": [
       {
-        "id": 280915,
-        "name": "Leggings of Conviction",
-        "bis": true,
-        "enchant": 1254966,
-        "note": "Hyjal Summit tier set (item level 65, set 2104) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
+        "id": 278448,
+        "name": "Lucid Slumber Leggings",
+        "dps": 146.47,
+        "loss": -0.56,
+        "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
-        "id": 18386,
-        "name": "Padre's Trousers",
-        "dps": 146.46,
-        "loss": -0.55,
-        "note": "Illyanna Ravenoak (Dire Maul West)"
+        "id": 278970,
+        "name": "Legwraps of Gathering Flame",
+        "dps": 146.18,
+        "loss": -0.27,
+        "unsourced": true,
+        "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so"
       },
       {
-        "id": 13170,
-        "name": "Skyshroud Leggings",
-        "dps": 145.98,
-        "loss": -0.07,
-        "note": "Highlord Omokk (Lower Blackrock Spire)"
+        "id": 280922,
+        "name": "Pants of Conviction",
+        "dps": 146.1,
+        "loss": -0.19,
+        "note": "Hyjal Summit tier set (item level 65, set 2105) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       },
       {
-        "id": 226946,
-        "name": "Virtuous Skirt",
-        "dps": 145.91,
-        "loss": 0,
-        "enchant": 1254966,
-        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
-      },
-      {
-        "id": 226956,
-        "name": "Virtuous Leggings",
-        "dps": 145.83,
-        "loss": 0.08,
-        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
-      },
-      {
-        "id": 11841,
-        "name": "Senior Designer's Pantaloons",
-        "dps": 145.72,
-        "loss": 0.19,
-        "note": "Fineous Darkvire, General Angerforge · Blackrock Depths"
-      },
-      {
-        "id": 22752,
-        "name": "Sentinel's Silk Leggings",
-        "dps": 145.68,
-        "loss": 0.23,
-        "note": "Alliance only · Silverwing Sentinels Exalted · Illiyana Moonblaze"
-      },
-      {
-        "id": 14137,
-        "name": "Mooncloth Leggings",
-        "dps": 145.61,
-        "loss": 0.3
-      },
-      {
-        "id": 16694,
-        "name": "Devout Skirt",
-        "dps": 145.6,
-        "loss": 0.31,
-        "note": "Baron Rivendare · Stratholme"
-      },
-      {
-        "id": 254125,
-        "name": "Earthenweave Leggings",
-        "dps": 145.51,
-        "loss": 0.4,
-        "note": "Tailoring · pattern source not in our data · Bolt of Runecloth (6), Essence of Earth (2), Rune Thread · BoE · unsure, used by standards 42"
-      },
-      {
-        "id": 13206,
-        "name": "Wolfshear Leggings",
-        "dps": 145.44,
-        "loss": 0.47
-      },
-      {
-        "id": 20707,
-        "name": "Cenarion Reservist's Pants",
-        "dps": 145.35,
-        "loss": 0.56,
-        "avail": "doubtful",
-        "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges"
-      },
-      {
-        "id": 284847,
-        "name": "Hippogryph Down Leggings",
-        "dps": 145.33,
-        "loss": 0.58,
-        "note": "Random world drop · item_pool.json phase 0"
-      },
-      {
-        "id": 14144,
-        "name": "Ghostweave Pants",
-        "dps": 145.3,
-        "loss": 0.61,
-        "note": "Tailoring 245 · pattern from Spectral Citizen (Stratholme) 4.8% drop · 6 Runecloth bolts · 4 Ghost Dye"
-      },
-      {
-        "id": 16699,
-        "name": "Dreadmist Leggings",
-        "dps": 145.19,
-        "loss": 0.72,
+        "id": 16687,
+        "name": "Magister's Leggings",
+        "dps": 146.04,
+        "loss": -0.14,
         "note": "Baron Rivendare (Stratholme)"
       },
       {
-        "id": 10217,
-        "suffix": 990571,
-        "name": "Elegant Leggings of the Prophet",
-        "dps": 145.14,
-        "loss": 0.77,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 14334,
-        "suffix": 990561,
-        "name": "Eternal Sarong of the Prophet",
-        "dps": 145.13,
-        "loss": 0.78,
-        "note": "Prince Tortheldrin (Dire Maul West) · also random world drop · BoE"
-      },
-      {
-        "id": 10141,
-        "suffix": 990561,
-        "name": "High Councillor's Pants of the Prophet",
-        "dps": 145.13,
-        "loss": 0.78,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10252,
-        "suffix": 990561,
-        "name": "Master's Leggings of the Prophet",
-        "dps": 145.13,
-        "loss": 0.78,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 12965,
-        "name": "Spiritshroud Leggings",
-        "dps": 145.02,
-        "loss": 0.89,
-        "note": "The Beast (Upper Blackrock Spire)"
-      },
-      {
-        "id": 14305,
-        "suffix": 990530,
-        "name": "Bonecaster's Sarong of the Prophet",
-        "dps": 144.92,
-        "loss": 0.99,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10101,
-        "suffix": 990530,
-        "name": "Councillor's Pants of the Prophet",
-        "dps": 144.92,
-        "loss": 0.99,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 9484,
-        "name": "Spellshock Leggings",
-        "dps": 144.92,
-        "loss": 0.99,
-        "note": "Drop: Zul'Farrak trash"
-      },
-      {
-        "id": 13389,
-        "name": "The Postmaster's Trousers",
-        "dps": 144.9,
-        "loss": 1.01,
-        "note": "Postmaster Malown (Stratholme)"
-      },
-      {
-        "id": 14577,
-        "name": "Skullsmoke Pants",
-        "dps": 144.89,
-        "loss": 1.02,
-        "avail": "doubtful",
-        "note": "Vectus · Scholomance"
-      },
-      {
-        "id": 18745,
-        "name": "Sacred Cloth Leggings",
-        "dps": 144.87,
-        "loss": 1.04,
-        "note": "Drop: Stratholme trash"
+        "id": 280915,
+        "name": "Leggings of Conviction",
+        "dps": 145.91,
+        "loss": 0,
+        "bis": true,
+        "enchant": 1254966,
+        "note": "Hyjal Summit tier set (item level 65, set 2104) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       }
     ],
     "feet": [
       {
+        "id": 22311,
+        "name": "Ironweave Boots",
+        "dps": 145.96,
+        "loss": -0.06
+      },
+      {
         "id": 280914,
         "name": "Boots of Conviction",
+        "dps": 145.91,
+        "loss": 0,
         "bis": true,
         "enchant": 1254966,
         "note": "Hyjal Summit tier set (item level 65, set 2104) · token: Hyjal Summit, Tracker Stillwind (Corrupted Boots token)"
       },
       {
-        "id": 226952,
-        "name": "Virtuous Sandals",
-        "dps": 145.91,
-        "loss": 0,
-        "enchant": 1254966,
-        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
-      },
-      {
-        "id": 11822,
-        "name": "Omnicast Boots",
-        "dps": 145.86,
-        "loss": 0.05
-      },
-      {
-        "id": 13282,
-        "name": "Ogreseer Tower Boots",
-        "dps": 145.81,
-        "loss": 0.1,
-        "note": "Spirestone Lord Magus · Lower Blackrock Spire"
-      },
-      {
-        "id": 14310,
-        "suffix": 990390,
-        "name": "Celestial Slippers of Healing",
-        "dps": 145.78,
-        "loss": 0.13,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10211,
-        "suffix": 990390,
-        "name": "Elegant Boots of Healing",
-        "dps": 145.78,
-        "loss": 0.13,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 14319,
-        "suffix": 990390,
-        "name": "Resplendent Boots of Healing",
-        "dps": 145.78,
-        "loss": 0.13,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 15802,
-        "name": "Mooncloth Boots",
-        "dps": 145.74,
-        "loss": 0.17,
-        "note": "Tailoring 250 craft · recipe source not in our data (trainer in Classic) · 6 Runecloth bolts · 4 Mooncloth · 2 Black Pearl · Rune Thread · BoE"
-      },
-      {
-        "id": 22247,
-        "name": "Faith Healer's Boots",
-        "dps": 145.74,
-        "loss": 0.17,
-        "note": "Drop: Warchief Rend Blackhand, Blackrock Spire"
-      },
-      {
-        "id": 287038,
-        "name": "Naturopathy Footpads",
-        "dps": 145.73,
-        "loss": 0.18
-      },
-      {
-        "id": 226959,
-        "name": "Virtuous Slippers",
-        "dps": 145.7,
-        "loss": 0.21,
-        "note": "Forever's Dungeon Set 2 copy (set 1675) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
-      },
-      {
-        "id": 275609,
-        "name": "Swarmtender's Footpads",
-        "dps": 145.62,
-        "loss": 0.29,
-        "note": "Tailoring 295 · pattern from Mishta (Silithus) 7.5g · reagents unchecked"
-      },
-      {
-        "id": 18102,
-        "name": "Dragonrider Boots",
-        "dps": 145.57,
-        "loss": 0.34
-      },
-      {
-        "id": 18507,
-        "name": "Boots of the Full Moon",
-        "dps": 145.57,
-        "loss": 0.34,
-        "note": "Drop: Captain Kromcrush, Dire Maul"
-      },
-      {
-        "id": 22245,
-        "name": "Soot Encrusted Footwear",
-        "dps": 145.56,
-        "loss": 0.35,
-        "note": "Drop: Panzor the Invincible, Blackrock Depths"
-      },
-      {
-        "id": 14329,
-        "suffix": 990461,
-        "name": "Eternal Boots of Healing",
-        "dps": 145.5,
-        "loss": 0.41,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10137,
-        "suffix": 990461,
-        "name": "High Councillor's Boots of Healing",
-        "dps": 145.5,
-        "loss": 0.41,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10247,
-        "suffix": 990445,
-        "name": "Master's Boots of Healing",
-        "dps": 145.49,
-        "loss": 0.42,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10095,
-        "suffix": 990441,
-        "name": "Councillor's Boots of Healing",
-        "dps": 145.47,
-        "loss": 0.44,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 14299,
-        "suffix": 990472,
-        "name": "Bonecaster's Boots of Healing",
-        "dps": 145.46,
-        "loss": 0.45,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 10179,
-        "suffix": 990472,
-        "name": "Mystical Boots of Healing",
-        "dps": 145.46,
-        "loss": 0.45
-      },
-      {
-        "id": 14290,
-        "suffix": 990398,
-        "name": "Arachnidian Footpads of Healing",
-        "dps": 145.45,
-        "loss": 0.46
-      },
-      {
-        "id": 10058,
-        "suffix": 990398,
-        "name": "Duskwoven Sandals of Healing",
-        "dps": 145.45,
-        "loss": 0.46,
-        "note": "Random world drop · BoE"
-      },
-      {
-        "id": 14285,
-        "suffix": 990398,
-        "name": "Opulent Boots of Healing",
-        "dps": 145.45,
-        "loss": 0.46
-      },
-      {
-        "id": 17748,
-        "name": "Vinerot Sandals",
-        "dps": 145.41,
-        "loss": 0.5
-      },
-      {
-        "id": 14631,
-        "name": "Necropile Boots",
-        "dps": 145.4,
-        "loss": 0.51,
-        "note": "Scholomance bosses (Necropile set)"
+        "id": 18697,
+        "name": "Coldstone Slippers",
+        "dps": 145.9,
+        "loss": 0.01
       }
     ],
     "finger": [
@@ -2362,7 +2044,7 @@
         "spell": 13846,
         "name": "Enchant Bracer - Greater Spirit",
         "effect": "+7 Spirit",
-        "dps": 145.31,
+        "dps": 145.32,
         "loss": 0.11,
         "note": "Formula on AH ~0.4g"
       },
@@ -2383,7 +2065,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 145.52,
+        "dps": 145.53,
         "loss": -0.1,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -2393,7 +2075,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 145.45,
+        "dps": 145.46,
         "loss": -0.03
       },
       {
@@ -2418,6 +2100,16 @@
     ],
     "legs": [
       {
+        "id": 2544,
+        "spell": 22844,
+        "item": 18330,
+        "name": "Arcanum of Focus",
+        "effect": "+8 spell power",
+        "dps": 145.52,
+        "loss": -0.1,
+        "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
+      },
+      {
         "id": 1254966,
         "game": 8492,
         "spell": 1254966,
@@ -2429,25 +2121,6 @@
         "note": "90 Merchant's Favor, Honored"
       },
       {
-        "id": 1509,
-        "spell": 15404,
-        "item": 11648,
-        "name": "Lesser Arcanum of Voracity",
-        "effect": "+8 Intellect",
-        "dps": 145.42,
-        "loss": 0.01
-      },
-      {
-        "id": 2544,
-        "spell": 22844,
-        "item": 18330,
-        "name": "Arcanum of Focus",
-        "effect": "+8 spell power",
-        "dps": 145.42,
-        "loss": 0.01,
-        "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
-      },
-      {
         "id": 1255074,
         "game": 8489,
         "spell": 1255074,
@@ -2457,40 +2130,13 @@
         "loss": 0.03
       },
       {
-        "id": 1510,
-        "spell": 15406,
-        "item": 11649,
-        "name": "Lesser Arcanum of Voracity",
-        "effect": "+8 Spirit",
-        "dps": 145.37,
-        "loss": 0.06
-      },
-      {
-        "id": 1255124,
-        "game": 8482,
-        "spell": 1255124,
-        "name": "Mystic Medium Armor Kit",
-        "effect": "+2 spell power, +16 armor",
-        "dps": 145.32,
-        "loss": 0.11
-      },
-      {
         "id": 1255096,
         "game": 8485,
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 145.32,
-        "loss": 0.11
-      },
-      {
-        "id": 1483,
-        "spell": 15340,
-        "item": 11622,
-        "name": "Lesser Arcanum of Rumination",
-        "effect": "+150 mana",
-        "dps": 145.28,
-        "loss": 0.15
+        "dps": 145.38,
+        "loss": 0.05
       }
     ],
     "feet": [
@@ -2515,13 +2161,14 @@
         "loss": 0.03
       },
       {
-        "id": 1255124,
-        "game": 8482,
-        "spell": 1255124,
-        "name": "Mystic Medium Armor Kit",
-        "effect": "+2 spell power, +16 armor",
-        "dps": 145.32,
-        "loss": 0.11
+        "id": 13687,
+        "game": 8203,
+        "spell": 13687,
+        "name": "Enchant Boots - Lesser Spirit",
+        "effect": "+4 Spirit",
+        "dps": 145.39,
+        "loss": 0.04,
+        "note": "Formula on AH ~0.1g"
       },
       {
         "id": 1255096,
@@ -2529,8 +2176,17 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 145.32,
-        "loss": 0.11
+        "dps": 145.38,
+        "loss": 0.05
+      },
+      {
+        "id": 851,
+        "spell": 20024,
+        "name": "Enchant Boots - Spirit",
+        "effect": "+5 Spirit",
+        "dps": 145.35,
+        "loss": 0.08,
+        "note": "Formula on AH ~0.9g"
       }
     ],
     "mainhand": [

@@ -1,6 +1,6 @@
 # Shortlist: priest_discipline
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cb0ad5de93270a4c093c`, in 21m36s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `cb0ad5de93270a4c093c`, in 1m54s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -282,7 +282,7 @@ Weights per point (the six largest):
 | 5 | Dreadmist Bracers (16703) | 0.3 |  |  | 0.2 | 0.5 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 6 | Dryad's Wrist Bindings (19595) | 0.5 |  |  |  | 0.5 | top, guide |  |
 | 7 | Specterskin Bracers (278434) | 0.4 |  |  |  | 0.4 | top, guide |  |
-| 8 | Shackles of Lost Sisters (278505) | 0.4 |  |  |  | 0.4 | top, current | yes |
+| 8 | Shackles of Lost Sisters (278505) | 0.4 |  |  |  | 0.4 | top, current |  |
 | 9 | Sublime Wristguards (18497) | 0.4 |  |  |  | 0.4 | top |  |
 | 10 | Dryad's Wrist Bindings (19596) | 0.4 |  |  |  | 0.4 | top |  |
 | 11 | Necropile Cuffs (14629) | 0.3 |  |  | 0.1 | 0.4 | top |  |
@@ -325,7 +325,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Handguards of Conviction (280913) | 0.8 |  |  | 0.0 | 0.8 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes | yes |
+| 1 | Handguards of Conviction (280913) | 0.8 |  |  | 0.0 | 0.8 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 2 | Virtuous Hands (226958) | 0.6 |  |  | 0.1 | 0.8 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
 | 3 | Virtuous Mitts (226950) | 0.6 |  |  | 0.1 | 0.7 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
 | 4 | Last Seer's Handwraps (278508) | 0.7 |  |  |  | 0.7 | top, guide |  |
@@ -377,7 +377,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Belt of Restorative Gales (278272) | 0.8 |  |  |  | 0.8 | top, current | yes |
+| 1 | Belt of Restorative Gales (278272) | 0.8 |  |  |  | 0.8 | top, current |  |
 | 2 | Devout Belt (16696) | 0.6 |  |  | 0.2 | 0.8 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 3 | Virtuous Belt (226948) | 0.6 |  |  | 0.1 | 0.8 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
 | 4 | Virtuous Cord (226954) | 0.6 |  |  | 0.1 | 0.7 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
@@ -433,7 +433,7 @@ Weights per point (the six largest):
 | 3 | Moonscribe Trousers (278520) | 0.9 |  |  |  | 0.9 | top |  |
 | 4 | Virtuous Skirt (226946) | 0.7 |  |  | 0.1 | 0.9 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
 | 5 | Pants of Conviction (280922) | 0.8 |  |  | 0.1 | 0.9 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 6 | Leggings of Conviction (280915) | 0.9 |  |  | 0.0 | 0.9 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 6 | Leggings of Conviction (280915) | 0.9 |  |  | 0.0 | 0.9 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes | yes |
 | 7 | Dreadmist Leggings (16699) | 0.7 |  |  | 0.2 | 0.9 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 8 | Virtuous Leggings (226956) | 0.7 |  |  | 0.1 | 0.9 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
 | 9 | Magister's Leggings (16687) | 0.6 |  |  | 0.2 | 0.8 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
@@ -486,7 +486,7 @@ Weights per point (the six largest):
 | 5 | Moonstep Slippers (278306) | 0.7 |  |  |  | 0.7 | top, guide |  |
 | 6 | Devout Sandals (16691) | 0.5 |  |  | 0.2 | 0.7 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 | 7 | Footwraps of Serenity (278455) | 0.7 |  |  |  | 0.7 | top |  |
-| 8 | Boots of Conviction (280914) | 0.6 |  |  | 0.0 | 0.7 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 8 | Boots of Conviction (280914) | 0.6 |  |  | 0.0 | 0.7 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes | yes |
 | 9 | Treads of Conviction (280921) | 0.6 |  |  | 0.1 | 0.7 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 10 | Footwraps of the Fallen Watch (278254) | 0.6 |  |  |  | 0.6 | top |  |
 | 11 | Blackthorne Boots (278501) | 0.6 |  |  |  | 0.6 | top, guide |  |
