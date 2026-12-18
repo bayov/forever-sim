@@ -412,7 +412,11 @@ from="$(from_path "$spec")"
 # rotopt leaves them out of the search and takes them off the starting set (-gear-pool), and the
 # list's picks give their place up (picks below).
 pool=tools/rotopt/item_pool.json
-go run --tags=with_db ./tools/rotopt -item-pool-write "$pool" -gear-content "$content"
+# Written to a temporary file and renamed, so runs started together (one per spec, up to nproc)
+# never read a half-written pool (2026-12-17: four of six parallel runs died on a jq parse error).
+pool_tmp="$pool.$$.tmp"
+go run --tags=with_db ./tools/rotopt -item-pool-write "$pool_tmp" -gear-content "$content"
+mv -f "$pool_tmp" "$pool"
 exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), .excluded[].id] | join(",")' "$pool")"
 # skipped is what the user leaves out of their own character for now (avail "skipped" in the hand
 # check). Only a character list ("character": true in the spec table) honours it: the search

@@ -178,13 +178,17 @@ are likely just as flat.
 
 ## Flagged picks
 
-Doubtful, with no known source or late content:
-- Deepburn Mantle (278946) and Idol of the Moon (23197), Balance.
-- Band of Fallen Ambition (280212), Feral.
-- Hunter's Trophy (278980), Bear Balanced and Max threat. Tagged this round: ilvl 72, 12 Agility, 16 hit rating,
-  11 Stamina, revealed Dec 15.
-- Worldspine Maul (278427), Max threat. Its stats come from Wowhead only.
-- Idol of the Ursine Twins (279251), Max threat. Its formula has no known source.
+Doubtful, or with a source still unconfirmed after the merge with master of 2026-12-18:
+- **Idol of the Moon (23197), Balance:** no known source, possibly late content.
+- **Deepburn Mantle (278946), Balance:** master now places it on Umbrinoth in the Barrow Deeps, from wowtbc.gg only and
+  not confirmed elsewhere.
+- **Hunter's Trophy (278980), Bear Balanced and Max threat:** master places it in the Barrow Deeps, boss not known. It
+  has an effect, +33 attack power against Humanoids, valued only by target type.
+- **Idol of the Ursine Twins (279251), Max threat:** its formula has no known source.
+
+No longer doubtful on master:
+- Band of Fallen Ambition (280212), Feral: Hyjal Summit, The Wild King.
+- Worldspine Maul (278427), Max threat: Hyjal Summit, The Wild King, and seen worn in logs.
 
 Hand-check notes without a source:
 - Thaloruun (278488) and Gloves of Stolen Divinity (280209), Feral.
@@ -194,8 +198,10 @@ Tagged this round:
   carries +7 Defense.
 - Balance: 278964, 278966, 278971, 278981 and 280208. 278964 has no source and an unknown bonus stat, 135.
 - Bears: Insurgent's Manifesto (271932), a Theramore Revered vendor item and Alliance only.
-- Enchant Cloak - Lesser Shadow Resistance (13522). It has no modelled value. The final Bear Balanced set uses
-  Enchant Cloak - Agility, and 13522 is the 0.95 runner-up.
+- Enchant Cloak - Lesser Shadow Resistance (13522). Master has its own entry, a rare formula drop, and the merge keeps
+  it. The enchant has no modelled value: the final Bear Balanced set uses Enchant Cloak - Agility, and 13522 is the
+  0.95 runner-up.
+- Where master had tagged the same items, the merge kept master's entries.
 
 ## Build 71427 spells
 
@@ -209,12 +215,16 @@ No list here is sensitive to them.
 result moved. The repo has no update flag: the two `.results.tmp` files were copied by hand, since `make update-tests`
 touches every class. TestForeverBear still fails ("Demoralizing Roar up 107 sec"), as it does on master.
 `report_hashes.txt`: six entries moved, all from the new gear: `druid__balance`, `-duty-ff`, `-wrath`, `-wrath-duty-ff`,
-`druid__feral-cat` and `-duty-ff`. No Resto hash entry moved, since its request is unchanged.
+`druid__feral-cat` and `-duty-ff`. I regenerated them after the last merge with master, whose new item database moves
+the Feral hashes again. No Resto hash entry moved, since its request is unchanged. On master's tree the same test also
+moves four `shaman__enhancement-*` and three `warrior__fury_2h*` hashes. Those are not mine, so I left them at master's
+values; they are stale on master.
 
 ## Process notes
 
-- **`item_pool.json` race:** `bis_phase0.sh` rewrites `tools/rotopt/item_pool.json` at every start. Two starts close
-  together race on it and fail with jq "Unfinished JSON", so starts need to be 90 s apart. Worth a lock in the script.
-- **Container restart:** a restart killed every run in flight, so Feral, the bears and Resto were run twice.
+- **`item_pool.json` race:** two starts close together raced on the pool rewrite and failed with jq "Unfinished JSON",
+  so I started runs 90 s apart. Master has since fixed it by writing a temp file and moving it into place.
+- **Container restart:** a restart killed every run in flight, so Feral, the bears and Resto were run twice. The
+  lists were ranked on the item database before the merge of 2026-12-18.
 - **Resto runtime:** the shortlist took 4h32m and round 1 took 6h49m. Two container restarts killed Resto searches,
   about 10 h and 23 h in.
