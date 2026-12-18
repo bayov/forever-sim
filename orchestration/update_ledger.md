@@ -759,7 +759,7 @@ ungated. The changed items the presets wear, old to new, are in `orchestration/d
 | SHR-HF-51 | wago.tools hotfix log | ItemSparse | From 2026-12-14 19:24 UTC the log has rows under push ID 2**24 + record ID (dbcache.py's SYNTHETIC_PUSH; all 63,658 fit). They hold the rows from before that day's real pushes (Warplate of Burden at 65) and outranked push 114977 | n/a | landed | `tools/sources/hotfixes.py` `_rank` and `revealed.py`: synthetic pushes rank below real ones |
 | SHR-HF-52 | client 71427 | SpellItemEnchantment | Defense +5 enchants give 5 Defense (were 2), HP +100 gives 150 Health | tanks | DB regen | `assets/db_inputs/forever_enchants.json` |
 | SHR-HF-53 | client 71427 | talent tables | Numbers only: druid 6, hunter 3, paladin 6, priest 6, rogue 11; wording for hunter Strider Kick (shares a cooldown with Aimed Shot and Multi-Shot) and mage Frost Blast. No renames or structure changes. Shaman's import stops on the old Elemental Mastery set note, so shaman is still 70755 | check | client files written | `tools/forever_talents/client/*.json`. The class workers should read the numbers against the sim |
-| SHR-HF-54 | client 71427 | Spell, SpellEffect (997 spells, 640 new) | Druid: Maul 1289144 115 to 325, Moonfire 1280468 tick 15.5 to 45.5 every 3 s, Rake 1289140, Rip 1289141 10 to 20.5, Tiger's Fury 1289238 20 to 30. Hunter Multi-Shot 1289053 45 to 50, 45 degree cone. Mage Arcane Wrath 1280471 20 to 25. Warlock Haunt 1269554 14.5 to 18.5, Healthstone and Health Funnel +25%. Priest Crystal Restore 15229 134 to 168. Balance T1 5P 1301242 3000 to 4000 | check | open | spell IDs in the 1.28M to 1.29M range, which look like the Forever leveling and NPC versions. Not checked against the sim: a full pass or the class workers should |
+| SHR-HF-54 | client 71427 | Spell, SpellEffect (997 spells, 640 new) | Druid: Maul 1289144 115 to 325, Moonfire 1280468 tick 15.5 to 45.5 every 3 s, Rake 1289140, Rip 1289141 10 to 20.5, Tiger's Fury 1289238 20 to 30. Hunter Multi-Shot 1289053 45 to 50, 45 degree cone. Mage Arcane Wrath 1280471 20 to 25. Warlock Haunt 1269554 14.5 to 18.5, Healthstone and Health Funnel +25%. Priest Crystal Restore 15229 134 to 168. Balance T1 5P 1301242 3000 to 4000 | check | done | checked 2026-12-17: no change reaches a spell the level 60 presets use; see "Build 1.60.1.71427 spell changes" below |
 | WAR-HF-06 | client 71427 | SpellEffect 1301096 | Battleplate of Glory 4P: 12 expertise rating (1.2% less dodge and parry). The sim left it out | tank | landed | `sim/warrior/item_sets_pve.go`, as Justice Battleplate's 4P |
 
 Tier 1 set bonuses: all 17 Tier 1 sets match 71427 plus hotfixes, apart from WAR-HF-06, and Grovekeeper Rage (2113), which the
@@ -769,7 +769,39 @@ touches sets 2098 to 2115.
 
 Open: the 8 in-game entries of `forever_seen_in_game.json` recorded before the hotfix (Quel'Serrar, six Premier
 Centurion's or Knight-Champion's boots, Demonheart Robes) keep their old item level until bayovui's sync records them
-again; SHR-HF-54's spells; `dbcache.py` (needs the game client).
+again; `dbcache.py` (needs the game client).
+
+## Build 1.60.1.71427 spell changes
+
+Worker branch `claude/71427-spells`, checked 2026-12-17 (SHR-HF-54). Method: `tools/sources/db2diff.py`-style diff of the
+wago.tools client tables (Spell, SpellName, SpellEffect, SpellMisc, SpellCooldowns, SpellPower, SpellAuraOptions,
+SpellCategories, SpellLevels, SpellClassOptions, SpellReagents and the rest of the spell family) between 1.60.1.71346
+and 1.60.1.71427: 997 spells, 640 of them new. Server hotfix rows: fetched (region 91) for the named spells below only;
+for them `71346 + hotfixes` equals `71427 + hotfixes` (the build bakes in the pushes), apart from the NPC rows noted.
+Relevance: a spell counts when the sim casts its ID, it is a talent or set bonus the presets take, or it is
+player-learnable (SkillLineAbility 71427) at level 60. Every 1.25M to 1.34M class-named ID in the diff is missing from
+SkillLineAbility and has SpellLevels 0 or none: NPC or encounter copies. The sim casts the classic rank IDs, and none of
+those changed. Sources: client 71427 (tier 2), hotfix rows (tier 1) where named.
+
+| ID | Source | Table | Change | L60 DPS? | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| SP-71427-01 | client 71427 | SpellEffect 1289144, 1289140, 1289141, 1289238 | Druid NPC copies: Maul 115 to 325 (hotfix push 115121: 243), Rake hit 12 to 20, tick 10 to 15 (push 115121: period 3000), Rip 10 to 20.5, Tiger's Fury 20 to 30 | no | not relevant | SpellLevels 0, no SkillLineAbility. Sim casts Maul 6807-9881 (`sim/druid/bear_attacks.go:24`), Rake 1822-9904 (`rake.go:19`), Rip 1079-9896 (`rip.go:20`), Tiger's Fury 5217 (`tigers_fury.go:27`), none changed |
+| SP-71427-02 | client 71427 | SpellEffect, SpellMisc 1280468, 1331079 | Moonfire NPC copy: tick 15.5 to 45.5 every 3 s (was 2), duration index 18 to 86 | no | not relevant | no SpellLevels row; sim's Moonfire 8921-9835 (`sim/druid/moonfire.go:12`) unchanged |
+| SP-71427-03 | client 71427 | SpellEffect 1326279 | Balance T1 5P (1301242): Insect Swarm +3000 to +4000 ms | yes | already matched | `sim/druid/item_sets_pve.go:244`, from hotfix push 114860 on 71346 |
+| SP-71427-04 | client 71427 | SpellEffect 1289053, 1288961 | Hunter Multi-Shot NPC copy: 45 to 50, cone 15 to 45 degrees | no | not relevant | no SpellLevels row; sim casts 2643 ranks (`sim/hunter/multi_shot.go:28`), unchanged |
+| SP-71427-05 | client 71427 | SpellEffect 690463, 691196, 691371; new 1334709, 1334724, 1334727 | Explosive Trap's DoT moves into its own triggered spell per rank (15 / 24 / 33 every 2 s, 20 s, same as before); the direct effect's second target 15 to 7 | AoE only | already matched | amounts and period unchanged; the sim applies the DoT on every trigger with untouched ticks (`sim/hunter/explosive_trap.go:22`, `:106`) |
+| SP-71427-06 | client 71427 | SpellEffect 1281461, SpellTargetRestrictions | Haunt 1269554: 14.5 to 18.5, at most 10 targets | no | not relevant | not a warlock talent (`ui/core/talents/trees/warlock.json`), not learnable; see TASKS.md 71037 note |
+| SP-71427-07 | client 71427 | SpellEffect | Healthstones (all ranks) +25% | no (defensive) | already matched | `sim/core/consumes.go:1717` (x1.25 from the 2026-12-08 hotfix) |
+| SP-71427-08 | client 71427 | SpellEffect | Health Funnel 755-11695 and Mend Pet 136-13544 +25% (Mend Pet coefficient 0.2 to 0.25) | no | not relevant | pet heals, not simmed |
+| SP-71427-09 | client 71427 | Spell 1454-11689 | Life Tap tooltip: Improved Life Tap raises only the mana | yes | already matched | `sim/warlock/lifetap.go:8`, from hotfix push 114858 |
+| SP-71427-10 | client 71427 | SpellEffect 1377932, 1377933 | Hunter and Warlock Pet Scaling (415429, 416189): aura 344 -17, pet auto attacks | yes | already matched | `sim/hunter/pet.go:171`, `sim/warlock/pet.go:193`, from the 71346 hotfixes |
+| SP-71427-11 | client 71427 | SpellEffect | Touch of the Grave (1260189, 1260198, 1260201) 5 to 4 | yes (Undead) | already matched | `sim/core/racials_forever.go:570` |
+| SP-71427-12 | client 71427 | SpellEffect 1280471 | Mage Arcane Wrath NPC copy 20 to 25 (hotfix push 114954 adds an attribute) | no | not relevant | no SpellLevels row, not a talent |
+| SP-71427-13 | client 71427 | SpellEffect, SpellAuraOptions 15229 | Crystal Restore 134 to 168 (item proc, level 50-55) | no | not relevant | not in the sim; hotfix push 114672 already in the 71346 rows |
+| SP-71427-14 | client 71427 | many | Other class-named spells: Force of Nature, Starfall, Tree of Life, Bloom, Barkskin, Regrowth, Renew, Blizzard, Blink, Fan of Knives, Shadowstep, Rupture, Garrote, Execute, Mortal Strike, Hellfire, Metamorphosis, Immolation Aura, Drain Mana, Curse of Doom and others (1.25M-1.34M) | no | not relevant | none in SkillLineAbility, SpellLevels 0 or none, none cast by the sim; Revive, Resurrection, Redemption and Ancestral Spirit get new rank IDs (rezzes) |
+| SP-71427-15 | client 71427 | SpellEffect, SpellReagents (271 item spells) | Healing, absorb, food and drink items +25% (e.g. Tea with Sugar, Whipper Root Tuber, Night Dragon's Breath, Blazing Emblem, Damage Absorb 23991); crafting reagent counts halved; new crafting and quest spells | no | not relevant | none referenced by the sim's item or consume code; Auto Shot 75 gains Attributes_16 256 only |
+
+Nothing modelled, so no preset moved and no paired run was needed.
 
 ## Per-class ledgers
 
