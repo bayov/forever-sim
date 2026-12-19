@@ -114,23 +114,22 @@ Therazane's Touch, wand Ritssyn's Wand of Bad Mojo. The full rank ended at 724.7
   isn't in the pool: Tailoring BoP.
 - Effects as in Phase 0: Weakness Analyzer and Chained Essence of Eranikus (uses, modelled).
 
-## Holy: 150.64 (Phase 0 list, old bench) to 145.0
+## Holy: 150.64 (Phase 0 list, old bench) to 145.0, then 6P (about +0.65)
 
 The Phase 0 number predates the Dec 15 Priest healer tuning and the 4-boss bench, so it doesn't compare. Three container restarts killed the full rank and two multi-slot groups (one at 6.5 hours, on its last step), so the list was ranked one slot per group (weapons together), each from the previous group's list, the first from the method.gg Phase 1 Holy picks (Truefaith kept as Devout Robe). No group moved a pick off the guide start: the guide's set is the list, every slot's best swap within about 2 se.
 
 | slot | Phase 0 | Phase 1 |
 |---|---|---|
-| head, shoulder, hands, legs | Virtuous pieces | Vestments of Conviction 4P |
+| head, shoulder, hands, legs, chest, feet | Virtuous pieces (chest Devout Robe) | Vestments of Conviction 6P (set-trap switch, below) |
 | neck | Emberfury Talisman | Animated Chain Necklace |
 | wrist | Virtuous Bracers | Shackles of Lost Sisters |
 | waist | Belt of the Archmage | Belt of Restorative Gales |
-| feet | Virtuous Sandals | Blackthorne Boots |
 | rings | Blessed Band of Light, Fordring's Seal | Astraea's Promise, Warden's Signet of Resolve |
 | trinkets | Adaptive Combat Assistant, Skarr's Broken Gauntlet | Darkmoon Card: Blue Dragon, Royal Seal of Eldre'Thalas |
 | main hand / off hand | Gift of the Elven Magi / Brightly Glowing Stone | Matron's Call / Lei of the Lifegiver |
 | wand | Ritssyn's Wand of Bad Mojo | Wand of Pale Light |
 
-Unchanged: back Hide of the Wild, chest Devout Robe. Gear set `ui/healing_priest/gear_sets/level60_phase1_priest_holy.gear.json` (no faction-only pick). Tagged on the way: Gemburst Circlet, Dragonskin Cowl, Circlet of Preserved Moments (doubtful), Expeditionary's Cape (ilvl 63), Minor Protection cloak and Minor Mana chest enchants, Mooncloth Vest, Mystical and Bonecaster's Gloves, Shivery Handwraps, Arcane Sash, Sash of the Burning Heart, Arcane Leggings, Band of the Penitent, Duskwoven Branch.
+Unchanged: back Hide of the Wild. The staged rank ended on Devout Robe and Blackthorne Boots (4P, 145.0); the set trap below moved both to the set (e5ee040). Gear set `ui/healing_priest/gear_sets/level60_phase1_priest_holy.gear.json` (no faction-only pick). Tagged on the way: Gemburst Circlet, Dragonskin Cowl, Circlet of Preserved Moments (doubtful), Expeditionary's Cape (ilvl 63), Minor Protection cloak and Minor Mana chest enchants, Mooncloth Vest, Mystical and Bonecaster's Gloves, Shivery Handwraps, Arcane Sash, Sash of the Burning Heart, Arcane Leggings, Band of the Penitent, Duskwoven Branch.
 
 ## Discipline: 134.24 (Phase 0 list, old bench) to 146.0
 
@@ -163,3 +162,18 @@ Fixed-set evaluations of the Phase 1 list's gear (healbench `-role tank -carry`,
 | 0P, plus Gloves of Flourishing and Ironweave Boots | 144.85 (0.49) | +0.12 |
 
 All within noise (paired se of a gap about 0.3 to 0.4): the set is neither a trap nor a must; the list keeps the guide's 5P.
+
+## Holy set trap (Vestments of Conviction), healbench carry, 4 bosses
+
+Same method as Discipline, paired (same seeds per variant), 10000 iters per boss; p4, p5, p6 then rerun at 30000 per boss with a new seed and a fresh carry cache:
+
+| variant | run 1 score | run 1 vs 4P (paired se) | run 2 score | run 2 vs 4P (paired se) |
+|---|---|---|---|---|
+| 4P (staged-rank list) | 143.10 (0.23) | 0 | 143.43 (0.16) | 0 |
+| 5P, Boots of Conviction for Blackthorne Boots | | +0.38 (0.19) | 143.78 (0.13) | +0.35 (0.14) |
+| 6P, plus Robes of Conviction for Devout Robe | | +0.45 (0.19) | 144.07 (0.13) | +0.65 (0.14) |
+| 3P, Crown of the Hollow Queen head | 142.97 | -0.12 (0.14) | | |
+| 2P, plus Dreamless Sky Epaulets | 142.88 | -0.22 (0.15) | | |
+| 0P, plus Councillor's Gloves, Necropile Leggings | 142.82 | -0.28 (0.17) | | |
+
+6P per boss (run 2, x100 carry): Gharalis +1.30 (0.40), Kathris +0.30 (0.18), Dusksong +1.00 (0.25), Anara 0.00 (0.24). The 6P bonus is a real gain (4.6 se) that the one-slot-at-a-time rank couldn't see, since each single swap broke or missed the bonus. The list, gear set and both healbench requests now use 6P (e5ee040); tests pass, no golden or report hash moved.
