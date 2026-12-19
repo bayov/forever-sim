@@ -1,6 +1,6 @@
 # Shortlist: priest_holy
 
-Made 2026-12-18 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m20s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-19 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m14s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -445,7 +445,7 @@ Weights per point (the six largest):
 | 4 | Pants of Conviction (273920) | 0.2 |  |  |  | 0.2 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 5 | Skullsmoke Pants (14577) | 0.2 |  |  |  | 0.2 | top |  |
 | 6 | Dreadspun Legwraps (278934) | 0.2 |  |  |  | 0.2 | top |  |
-| 7 | Leggings of Conviction (280915) | 0.1 |  |  | 0.0 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes | yes |
+| 7 | Leggings of Conviction (280915) | 0.1 |  |  | 0.0 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 8 | Leggings of Conviction (273924) | 0.1 |  |  | 0.0 | 0.2 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
 | 9 | Moonscribe Trousers (278520) | 0.2 |  |  |  | 0.2 | top |  |
 | 10 | Lucid Slumber Leggings (278448) | 0.1 |  |  |  | 0.1 | top, guide |  |
@@ -501,7 +501,7 @@ Weights per point (the six largest):
 | 7 | Coldstone Slippers (18697) | 0.1 |  |  |  | 0.1 | top |  |
 | 8 | Maleki's Footwraps (18735) | 0.1 |  |  |  | 0.1 | top |  |
 | 9 | Master's Boots of the Physician (10247, suffix 990448) | 0.1 |  |  |  | 0.1 | top |  |
-| 10 | Blackthorne Boots (278501) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 10 | Blackthorne Boots (278501) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 11 | Kayser's Boots of Precision (22231) | 0.1 |  |  |  | 0.1 | top |  |
 | 12 | High Councillor's Boots of the Physician (10137, suffix 990455) | 0.1 |  |  |  | 0.1 | top |  |
 | 13 | Eternal Boots of the Physician (14329, suffix 990455) | 0.1 |  |  |  | 0.1 | top |  |

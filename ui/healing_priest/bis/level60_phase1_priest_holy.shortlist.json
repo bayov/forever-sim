@@ -1,6 +1,6 @@
 {
  "spec": "priest_holy",
- "made": "2026-12-18",
+ "made": "2026-12-19",
  "cacheKey": "ef236d84ed118bb52b28",
  "n": 45,
  "regimes": [
@@ -24,7 +24,7 @@
    "BonusArmor -0.0000"
   ]
  },
- "seconds": 139.892231435,
+ "seconds": 134.385241788,
  "slots": {
   "back": [
    {
@@ -2137,7 +2137,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "feet",
@@ -6187,8 +6188,7 @@
      "top",
      "current"
     ],
-    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes",
-    "picked": true
+    "unvalued": "Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes"
    },
    {
     "slot": "legs",

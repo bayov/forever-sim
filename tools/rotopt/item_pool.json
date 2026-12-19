@@ -109,7 +109,7 @@
 {"id":8286,"name":"Arcane Cloak","slot":"back","ilvl":55,"reqLevel":50,"quality":"Uncommon","phase":0,"phaseWhy":"open","sources":[]},
 {"id":8287,"name":"Arcane Gloves","slot":"hands","ilvl":57,"reqLevel":52,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[]},
 {"id":8288,"name":"Arcane Pads","slot":"shoulder","ilvl":59,"reqLevel":54,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[]},
-{"id":8289,"name":"Arcane Leggings","slot":"legs","ilvl":60,"reqLevel":55,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[]},
+{"id":8289,"name":"Arcane Leggings","slot":"legs","ilvl":60,"reqLevel":55,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"}],"note":"World drop (BoE, random suffix)"},
 {"id":8290,"name":"Arcane Robe","slot":"chest","ilvl":61,"reqLevel":56,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[]},
 {"id":8291,"name":"Arcane Sash","slot":"waist","ilvl":56,"reqLevel":51,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"}],"note":"World drop (BoE, random suffix)"},
 {"id":8292,"name":"Arcane Cover","slot":"head","ilvl":58,"reqLevel":53,"quality":"Uncommon","type":"Cloth","phase":0,"phaseWhy":"open","sources":[]},
