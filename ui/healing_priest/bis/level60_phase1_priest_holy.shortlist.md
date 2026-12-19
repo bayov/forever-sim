@@ -1,6 +1,6 @@
 # Shortlist: priest_holy
 
-Made 2026-12-19 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m14s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-19 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m9s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -501,7 +501,7 @@ Weights per point (the six largest):
 | 7 | Coldstone Slippers (18697) | 0.1 |  |  |  | 0.1 | top |  |
 | 8 | Maleki's Footwraps (18735) | 0.1 |  |  |  | 0.1 | top |  |
 | 9 | Master's Boots of the Physician (10247, suffix 990448) | 0.1 |  |  |  | 0.1 | top |  |
-| 10 | Blackthorne Boots (278501) | 0.1 |  |  |  | 0.1 | top, current | yes |
+| 10 | Blackthorne Boots (278501) | 0.1 |  |  |  | 0.1 | top, current |  |
 | 11 | Kayser's Boots of Precision (22231) | 0.1 |  |  |  | 0.1 | top |  |
 | 12 | High Councillor's Boots of the Physician (10137, suffix 990455) | 0.1 |  |  |  | 0.1 | top |  |
 | 13 | Eternal Boots of the Physician (14329, suffix 990455) | 0.1 |  |  |  | 0.1 | top |  |
@@ -567,7 +567,7 @@ Weights per point (the six largest):
 | 16 | Band of the Penitent (13217) | 0.1 |  |  |  | 0.1 | top |  |
 | 17 | Darkened Apotheosis Signet (280213) | 0.1 |  |  |  | 0.1 | top |  |
 | 18 | Malefactor's End (260218) | 0.1 |  |  |  | 0.1 | top |  |
-| 19 | Astraea's Promise (278498) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 19 | Astraea's Promise (278498) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 20 | Nighthunt Signet (278547) | 0.1 |  |  |  | 0.1 | top |  |
 | 21 | Militant's Band (271913) | 0.1 |  |  |  | 0.1 | top |  |
 | 22 | Gloomrunner's Ring (278426) | 0.1 |  |  |  | 0.1 | top |  |
@@ -598,7 +598,7 @@ Weights per point (the six largest):
 | 61 | Rosewine Circle (13178) | 0.1 |  |  |  | 0.1 | guide |  |
 | 63 | Bloodclot Band (22257) | 0.1 |  |  |  | 0.1 | guide |  |
 | 79 | Blessed Band of Light (272407) | 0.0 |  |  |  | 0.0 | guide |  |
-| 87 | Warden's Signet of Resolve (275983) | 0.0 |  |  |  | 0.0 | current |  |
+| 87 | Warden's Signet of Resolve (275983) | 0.0 |  |  |  | 0.0 | current | yes |
 | 95 | Watcher's Signet of Resolve (275979) | 0.0 |  |  |  | 0.0 | guide |  |
 | 99 | Murmuring Ring (18345) | 0.0 |  |  |  | 0.0 | guide |  |
 | 127 | Band of Bossman (286428) | 0.0 |  |  |  | 0.0 | guide |  |

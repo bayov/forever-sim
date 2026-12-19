@@ -24,7 +24,7 @@
    "BonusArmor -0.0000"
   ]
  },
- "seconds": 134.385241788,
+ "seconds": 129.04403164,
  "slots": {
   "back": [
    {
@@ -2137,8 +2137,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "feet",
@@ -3329,7 +3328,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
@@ -3933,7 +3933,8 @@
     "needN": 87,
     "reasons": [
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "finger1",
