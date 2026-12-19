@@ -24,7 +24,7 @@
    "BonusArmor -0.0000"
   ]
  },
- "seconds": 139.3063088,
+ "seconds": 129.018834367,
  "slots": {
   "back": [
    {
@@ -7627,7 +7627,8 @@
      "top",
      "top one-hand",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "mainhand",
@@ -9503,7 +9504,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "offhand",
@@ -10429,7 +10431,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "ranged",
@@ -12392,8 +12395,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "trinket1",
@@ -13554,8 +13556,7 @@
     "needN": 115,
     "reasons": [
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "trinket1",

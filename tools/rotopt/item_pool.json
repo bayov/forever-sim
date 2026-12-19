@@ -1615,7 +1615,7 @@
 {"id":15890,"name":"Vanguard Shield","slot":"offhand","ilvl":59,"reqLevel":54,"quality":"Uncommon","type":"Shield","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15930,"name":"Imperial Red Scepter","slot":"offhand","ilvl":56,"reqLevel":51,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15931,"name":"Arcane Star","slot":"offhand","ilvl":61,"reqLevel":56,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[]},
-{"id":15936,"name":"Duskwoven Branch","slot":"offhand","ilvl":55,"reqLevel":50,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[]},
+{"id":15936,"name":"Duskwoven Branch","slot":"offhand","ilvl":55,"reqLevel":50,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"}],"note":"World drop (BoE, random suffix)"},
 {"id":15937,"name":"Hibernal Sphere","slot":"offhand","ilvl":51,"reqLevel":46,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15938,"name":"Mystical Orb","slot":"offhand","ilvl":58,"reqLevel":53,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[]},
 {"id":15939,"name":"Councillor's Scepter","slot":"offhand","ilvl":59,"reqLevel":54,"quality":"Uncommon","type":"OffHand","phase":0,"phaseWhy":"open","sources":[{"kind":"world drop"}],"note":"Random world drop"},

@@ -1,6 +1,6 @@
 # Shortlist: priest_holy
 
-Made 2026-12-19 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m19s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2026-12-19 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `ef236d84ed118bb52b28`, in 2m9s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
@@ -631,7 +631,7 @@ Weights per point (the six largest):
 | 16 | Scalding Flamehoof (280074) | 0.0 |  |  |  | 0.0 | top |  |
 | 17 | Volunteer's Lucky Seal (271906) | 0.0 |  |  |  | 0.0 | top |  |
 | 18 | Guardian Talisman (1490) | 0.0 |  |  |  | 0.0 | top |  |
-| 19 | Royal Seal of Eldre'Thalas (18469) | 0.0 |  |  |  | 0.0 | top, current | yes |
+| 19 | Royal Seal of Eldre'Thalas (18469) | 0.0 |  |  |  | 0.0 | top, current |  |
 | 20 | Serenity Field (272439) | 0.0 |  |  |  | 0.0 | top, guide |  |
 | 21 | Uther's Strength (11302) | 0.0 |  |  |  | 0.0 | top |  |
 | 22 | The Hanging Thread (278939) | 0.0 |  |  |  | 0.0 | top |  |
@@ -690,7 +690,7 @@ Weights per point (the six largest):
 | 105 | Thunderbrew's Boot Flask (744) | -0.0 |  |  |  | -0.0 | unvalued: unmodelled use |  |
 | 109 | Ankh of Life (1713) | -0.0 |  |  |  | -0.0 | unvalued: unmodelled use |  |
 | 112 | Ultra-Flash Shadow Reflector (18639) | -0.0 |  |  |  | -0.0 | unvalued: unmodelled use |  |
-| 115 | Darkmoon Card: Blue Dragon (19288) | 0.0 | -0.1 |  |  | -0.1 | current | yes |
+| 115 | Darkmoon Card: Blue Dragon (19288) | 0.0 | -0.1 |  |  | -0.1 | current |  |
 | 116 | Burst of Knowledge (11832) | 0.1 | -0.1 |  |  | -0.1 | guide |  |
 | 118 | Second Wind (11819) | 0.0 | -0.1 |  |  | -0.1 | guide |  |
 | 119 | Mindtap Talisman (18371) | 0.0 | -0.2 |  |  | -0.1 | guide |  |
@@ -729,7 +729,7 @@ Weights per point (the six largest):
 | 28 | Bloodstrike Dagger of the Physician (15247, suffix 990635) | 0.2 |  |  |  | 0.2 | top, top one-hand |  |
 | 29 | Staff of Metanoia (22394) | 0.2 |  |  |  | 0.2 | top, guide |  |
 | 30 | Parallax (278671) | 0.2 |  |  |  | 0.2 | top |  |
-| 31 | Matron's Call (278551) | 0.2 |  |  |  | 0.2 | top, top one-hand, current |  |
+| 31 | Matron's Call (278551) | 0.2 |  |  |  | 0.2 | top, top one-hand, current | yes |
 | 32 | Lorekeeper's Staff (19570) | 0.2 |  |  |  | 0.2 | top |  |
 | 33 | Skilled Fighting Blade (12062) | 0.0 |  | 0.2 |  | 0.2 | top, top one-hand |  |
 | 34 | Fang of the Forlorn (278223) | 0.2 |  |  |  | 0.2 | top, top one-hand, guide |  |
@@ -779,7 +779,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---|---|
 | 1 | Despair's End (278405) | 0.1 |  |  |  | 0.1 | top, guide |  |
 | 2 | Scepter of Interminable Focus (22329) | 0.1 |  |  |  | 0.1 | top |  |
-| 3 | Lei of the Lifegiver (19312) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 3 | Lei of the Lifegiver (19312) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 4 | Tome of Divine Right (22319) | 0.1 |  |  |  | 0.1 | top, guide |  |
 | 5 | Insurgent's Manifesto (271932) | 0.1 |  |  |  | 0.1 | top |  |
 | 6 | High Councillor's Scepter of the Physician (15941, suffix 990401) | 0.1 |  |  |  | 0.1 | top |  |
@@ -831,7 +831,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---|---|
 | 1 | Sorrow's Reflection (278667) | 0.1 |  |  |  | 0.1 | top, guide |  |
 | 2 | Tidesong Wand (276735) | 0.1 |  |  |  | 0.1 | top |  |
-| 3 | Wand of Pale Light (278305) | 0.1 |  |  |  | 0.1 | top, current |  |
+| 3 | Wand of Pale Light (278305) | 0.1 |  |  |  | 0.1 | top, current | yes |
 | 4 | Lunar Wand of the Physician (15283, suffix 990294) | 0.0 |  |  |  | 0.0 | top |  |
 | 5 | Stormrager (16997) | 0.0 |  |  |  | 0.0 | top |  |
 | 6 | Sparklance Wand (280031) | 0.0 |  |  |  | 0.0 | top |  |
