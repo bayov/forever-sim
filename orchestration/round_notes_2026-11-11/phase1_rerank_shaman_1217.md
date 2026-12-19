@@ -154,4 +154,21 @@ Content tags were added in b106c8c:
 
 ## Restoration
 
-(pending, filled in below when its run finishes)
+Full healbench search, about 23 h: the shortlist took 1h42m and each round about 3 h. The old list scored 162.12. The old picks score 144.1 on the new data: the Dec 15 Restoration re-tune (23913f6) and the 4-boss bench account for that, not the picks. The new list scores 144.8 (se 0.3, 8 seeds).
+
+- **Gear:** neck Jeweled Amulet of Cainwyn 1443 → Beads of Ogre Mojo 22149.
+- **Enchants:**
+  - back Resistance → Superior Defense
+  - shield Law of Nature → Stamina
+  - legs Mystic Rugged Armor Kit → Lesser Arcanum of Rumination
+  - feet Mystic Rugged → Mystic Medium Armor Kit
+- **Recall:** picks 17/17, guide items 118/118 (18 not in pool).
+- **Set trap** (T1 Earthfury, deltas from base 144.2 at 1000 iterations):
+  - 2P -0.1, 3P +0.1, 4P +0.4, 5P +0.3, 6P +0.3.
+  - I re-ran 6P at other seeds and 3000 iterations: about +0.7 on average. That is under the roughly 2-point healer noise, so it was not applied.
+  - Eskhandar 2P +0.2, 3P -0.05. Scale of the Gods 2P -0.1.
+- **Requests:** the gear set and both healbench requests now match the list. They score 144.6 on average against the list's 144.8.
+- **Hashes:** report_hashes has no Restoration line.
+- **Tags:** the 10 ranked but untagged items and enchant 7859 are now tagged (3bacf7c5b).
+  - Doubtful: the materials for the two Leatherworking crafts (15047 and 275621) and the Reals price of 272402 are not in our data.
+  - Beads of Ogre Mojo has no faction flag in our data, and its quest side is unconfirmed. **Flagged:** no Alliance copy was made.
