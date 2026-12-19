@@ -155,7 +155,7 @@ func TestOrcShamanRelics(t *testing.T) {
 				if speed := enh.MainHand().SwingSpeed; speed != 3.5 {
 					t.Fatalf("the main hand swings every %.2f sec, want 3.5", speed)
 				}
-				want = 0.113
+				want = 0.125
 			}
 			rate := float64(stacks) / bolts
 			if se := math.Sqrt(want * (1 - want) / bolts); math.Abs(rate-want) > 4*se+1e-9 {

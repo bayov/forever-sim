@@ -690,9 +690,18 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 	// follow the weapon speed: 5 of 48 (10.4%) with a 2.0 sec weapon, 35 of 334 (10.5%) at 3.6 sec
 	// and 10 of 68 (14.7%) at 4.0 sec, where half a swing's chance gives 16.7%, 30% and 33%.
 	//
-	// So we use the measured 11.3% at 5/5 and scale it with the talent's rate per minute for lower
-	// ranks. That scaling is a guess, because no log has the relic below 5/5.
-	lightningBoltChance := 0.113 * ppm / 10
+	// A 5-agent recheck on 2026-12-19 settled it at 12.5% a landed bolt at 5/5:
+	//   - A fresh Warcraft Logs count over 14 wearers: 248 of 1998 clean landed bolts (12.4%, 95%
+	//     interval 11.0 to 13.9%), 1 of 971 for non-wearers. Flat across weapon speeds 3.0 to 4.0,
+	//     crits and hard casts alike, one shared rate across players, no internal cooldown.
+	//   - A raw combat log of 2026-12-11 (Onyxia, two wearers) gave 23 of 117 (19.7%). The same rules
+	//     on both sources count the same thing, so that raid reads as a high draw. Pooled with the
+	//     first Warcraft Logs count it's 12.2% (10.3 to 14.4%).
+	//   - wowsims/forever's own count is 50 of 341 (15%), though their sim still gives half a swing.
+	// 12.5% is half the talent's 10 PPM taken over the bolt's 1.5 sec global cooldown, the one rule
+	// with a mechanism that fits. Below 5/5 we scale it with the talent's rate per minute, which that
+	// rule also implies. Only one wearer at 4/5 exists in the logs (13 of 88), too few to test it.
+	lightningBoltChance := 0.5 * ppm * 1.5 / 60
 
 	// EV-0180: under Forever Maelstrom Ready! (408501) goes up as the stacks reach five and comes off
 	// with them, or at the next Lightning Bolt, Chain Lightning, Healing Wave or Lesser Healing Wave,
