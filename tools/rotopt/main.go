@@ -377,6 +377,23 @@ func main() {
 		}
 	}
 
+	if *gearEvalSets != "" {
+		if len(durations) != 1 {
+			fmt.Fprintln(os.Stderr, "-gear-eval-sets needs one fight length in -durs")
+			os.Exit(2)
+		}
+		s := &searcher{
+			setup: setup, template: template, durations: durations,
+			iterations: int32(*confirmIterations), cache: map[string]result{}, useScores: *useDur > 0,
+			labeledRands: *gearEvalLabeled,
+		}
+		if err := evalGearSets(s, start, *gearEvalSets, *gearEvalOut); err != nil {
+			fmt.Fprintf(os.Stderr, "-gear-eval-sets: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	if *gearSearch {
 		level := int32(core.CharacterMaxLevel)
 		if l := setup.player().Level; l > 0 {
@@ -643,6 +660,7 @@ func main() {
 		confirm := &searcher{
 			setup: setup, template: template, durations: j.durations,
 			iterations: int32(*confirmIterations), cache: map[string]result{}, survival: *survival,
+			useScores: *useDur > 0 && len(j.durations) == 1,
 		}
 		label := fmt.Sprintf("%gs", j.durations)
 		if setup.request.Encounter.GetLeveling() != nil {

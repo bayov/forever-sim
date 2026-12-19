@@ -10,8 +10,15 @@ import (
 )
 
 // Phase 1 raid items (Hyjal Summit, Barrow Deeps, Onyxia's Lair, opened 2026-12-09) whose equip
-// effects the sim can model. The values are from Wowhead's Forever tooltips (dataEnv 16,
-// 2026-12-10), since the client data we have doesn't carry these items' spells yet.
+// effects the sim can model. The values are from Wowhead's Forever tooltips (dataEnv 16), since
+// the client data we have doesn't carry these items' spells yet. The item rows name the bonus as
+// its own stat (125 Attack Power against Humanoids, 126 Elementals, 128 Undead, 131 Beasts, 139
+// spell damage to Beasts, and so on), and the item database has no stat for it, so the amounts
+// live here.
+//
+// On 2026-12-18 we read the tooltips again, and most creature type bonuses were higher than our
+// 2026-12-10 numbers (Sky-Shorn Bracers 39 against Dragonkin, not 15, Legionstriders 36 against
+// Demons, not 18). foreverchanges.pro's item dump of build 1.60.1.71542 has the same numbers.
 //
 // Most of them only count against one creature type. The generic boss has no type, so they add
 // nothing to a list's main rank, but the BiS lists rank each of them a second time with its
@@ -51,6 +58,14 @@ const (
 	Snowrunners                = 278656
 	StillwaterStriders         = 278930
 	LoopOfLingeringEchoes      = 278433
+	EskhandarsPelt             = 18204
+	FlickerstepTreads          = 278937
+	WebwovenSash               = 278659
+	PhantomspeakerMask         = 278450
+	HuntersTrophy              = 278980
+	SpauldersOfTheKingsHunt    = 278410
+	FootpadsOfFinalJudgment    = 278976
+	CounterattackLodestone     = 18537
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -78,25 +93,40 @@ func init() {
 		types []proto.MobType
 		ap    float64
 	}{
-		{TunicOfTheRestless, undead, 21},
-		{Legionstriders, demon, 18},
-		{GodhunterGrips, beast, 15},
-		{MoonGuardWarhelm, demon, 21},
-		{KaldoreiResistanceLeggings, demon, 30},
-		{DreadmireHatchet, elemental, 21},
-		{SkyShornBracers, dragonkin, 15},
-		{BandsOfTheAbyss, undead, 24},
-		{WildfangChainmail, beast, 21},
-		{PulsewalkerBoots, elemental, 18},
+		{TunicOfTheRestless, undead, 39},
+		{Legionstriders, demon, 36},
+		{GodhunterGrips, beast, 24},
+		{MoonGuardWarhelm, demon, 63},
+		{KaldoreiResistanceLeggings, demon, 45},
+		{DreadmireHatchet, elemental, 42},
+		{SkyShornBracers, dragonkin, 39},
+		{BandsOfTheAbyss, undead, 39},
+		{WildfangChainmail, beast, 45},
+		{PulsewalkerBoots, elemental, 39},
 		{VaeloriansClutches, demon, 33},
-		{GemcuttersGrips, elemental, 18},
+		{GemcuttersGrips, elemental, 33},
 		{PrestorsStride, humanoid, 30},
-		{DeepscarKnucklebreaker, humanoid, 15},
-		{Beastbreaker, beast, 15},
-		{WildGodsFavor, beast, 81},
+		{DeepscarKnucklebreaker, humanoid, 42},
+		{Beastbreaker, beast, 24},
+		{WildGodsFavor, beast, 90},
+		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18), since the client has no public
+		// ItemXItemEffect rows for it yet.
+		{FlickerstepTreads, elemental, 33},
+		{HuntersTrophy, humanoid, 33},
+		{SpauldersOfTheKingsHunt, beast, 30},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeAttackPowerEffect(e.id, e.types, e.ap) })
 	}
+
+	// Eskhandar's Pelt (Chillhowl, Barrow Deeps) under Forever: "+15 Attack Power against Humanoids"
+	// on its Wowhead Forever tooltip (dataEnv 16, 2026-12-18), the client's Humanoid Slaying 15
+	// (1292025: aura 102 and 131 at 15 on creature mask 64). Classic's pelt has no such line.
+	core.NewMobTypeAttackPowerEffectForever(EskhandarsPelt, humanoid, 0, 15)
+
+	// Counterattack Lodestone under Forever: "+30 Attack Power, doubled against Mechanical units"
+	// (Wowhead Forever tooltip, dataEnv 16, 2026-12-18). The 30 is in its stats, so 30 more against
+	// Mechanicals. Classic's lodestone has none.
+	core.NewMobTypeAttackPowerEffectForever(CounterattackLodestone, []proto.MobType{proto.MobType_MobTypeMechanical}, 0, 30)
 
 	// "Equip: Increases damage done to <type> by magical spells and effects by up to N."
 	for _, e := range []struct {
@@ -104,40 +134,49 @@ func init() {
 		types []proto.MobType
 		sp    float64
 	}{
-		{TheTangleclaw, beast, 14},
-		{VestOfUnshackledBeasts, humanoid, 11},
+		{TheTangleclaw, beast, 19},
+		{VestOfUnshackledBeasts, humanoid, 21},
 		{BlightbarkHauberk, elemental, 16},
 		{FootwrapsOfTheFallenWatch, undead, 19},
-		{BandalarsGrasp, demon, 18},
+		{BandalarsGrasp, demon, 26},
 		{OldGloomlurkerEye, elemental, 35},
-		{BandOfTheBoundWyrm, demon, 12},
+		{BandOfTheBoundWyrm, demon, 28},
 		{DemonWorshippersNecklace, demon, 11},
+		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18).
+		{WebwovenSash, beast, 28},
+		{FootpadsOfFinalJudgment, humanoid, 30},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeSpellPowerEffect(e.id, e.types, e.sp) })
 	}
 
-	// Gharalis' Nightmare: +42 Attack Power and up to 23 spell damage against Undead. One item can
+	// Gharalis' Nightmare: +51 Attack Power and up to 30 spell damage against Undead. One item can
 	// hold one effect, so both go in one aura here.
 	registerIfKnown(GharalisNightmare, func() {
 		core.RegisterItemConditions(GharalisNightmare, core.MobTypeCondition(proto.MobType_MobTypeUndead))
 		core.NewItemEffect(GharalisNightmare, func(agent core.Agent) {
 			character := agent.GetCharacter()
-			addMobTypeAttackPower(character, GharalisNightmare, undead, 42)
-			addMobTypeSpellPower(character, GharalisNightmare, undead, 23)
+			addMobTypeAttackPower(character, GharalisNightmare, undead, 51)
+			addMobTypeSpellPower(character, GharalisNightmare, undead, 30)
 		})
 	})
 
 	// Wyr'raendor, the Rotcleaver: +30 Attack Power against Elementals, and a chance on hit
 	// (spell 1306622) to deal 105 to 147 Nature damage to the target and its nearest ally, three
-	// times as much to Plants and Undead. Neither the client data we have nor wowsims/forever gives
-	// its rate. On Forever's Warcraft Logs (2026-12-12) it was 2.94 procs a minute of the wearer's
-	// fight time, from 93 procs (3 players, 7 fights), so we use 2.9. A boss fight has no nearest
-	// ally, so we deal the damage to the target only.
+	// times as much to Plants and Undead. The client row states no rate, so the server sets it. A
+	// boss fight has no nearest ally, so we deal the damage to the target only.
+	//
+	// It is 2 PPM on each landed melee hit (white swings, Stormstrike, Windfury attacks), priced on
+	// the weapon's speed. wowsims/forever counted 13,624 procs on 117,964 hits of 89 wearers on
+	// Forever's Warcraft Logs, 47 of them shamans (their EV-0293, 2.00 [1.98, 2.03], 2026-12-09 to
+	// 12-16). Our own count of two shamans in the 2026-12-12 logs reads 1.95 (40 procs). We had
+	// 2.9 before (2026-12-12), which was procs per minute of fight time. That counts the Windfury
+	// and Stormstrike hits as if they were white swings, so it read about 45% high. The hotfix of
+	// 2026-12-14 (71427) moved the weapon from 3.4 to 3.7 sec, and the rate held at 2 PPM.
 	registerIfKnown(WyrraendorTheRotcleaver, func() {
 		core.RegisterItemConditions(WyrraendorTheRotcleaver, core.MobTypeCondition(proto.MobType_MobTypeElemental),
 			core.MobTypeCondition(proto.MobType_MobTypeUndead), core.ConditionVsPlants)
 		plantOrUndead := isMobFamily(proto.MobFamily_MobFamilyPlant)
-		newForeverWeaponProc(WyrraendorTheRotcleaver, "Wyr'raendor, the Rotcleaver", foreverProc{PPM: 2.9, SpellID: 1306622,
+		newForeverWeaponProc(WyrraendorTheRotcleaver, "Wyr'raendor, the Rotcleaver", foreverProc{PPM: wyrraendorPPM, SpellID: 1306622,
 			School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic, DmgMin: 105, DmgRange: 42,
 			VsMultiplier: 3, Vs: func(target *core.Unit) bool {
 				return target.MobType == proto.MobType_MobTypeUndead || plantOrUndead(target)
@@ -147,11 +186,11 @@ func init() {
 			}})
 	})
 
-	// Abysswalker Greathammer: +33 Attack Power against Undead, and a chance on hit (Light in the
-	// Dark, 1307940) to deal 151 to 185 Holy damage, three times as much to Undead and Demons. The
-	// client has 168 with variance 0.2 and no spell power coefficient (client 1.60.1.70790
-	// SpellEffect), and the Forever tooltip reads the same. Like Wyr'raendor's, its row states no
-	// rate, so we take abysswalkerPPM.
+	// Abysswalker Greathammer: +36 Attack Power against Undead (33 until the 2026-12-18 recheck),
+	// and a chance on hit (Light in the Dark, 1307940) to deal 151 to 185 Holy damage, three times
+	// as much to Undead and Demons. The client has 168 with variance 0.2 and no spell power
+	// coefficient (client 1.60.1.70790 SpellEffect), and the Forever tooltip reads the same. Like
+	// Wyr'raendor's, its row states no rate, so we take abysswalkerPPM.
 	registerIfKnown(AbysswalkerGreathammer, func() {
 		core.RegisterItemConditions(AbysswalkerGreathammer, core.MobTypeCondition(proto.MobType_MobTypeUndead),
 			core.MobTypeCondition(proto.MobType_MobTypeDemon))
@@ -161,7 +200,7 @@ func init() {
 				return target.MobType == proto.MobType_MobTypeUndead || target.MobType == proto.MobType_MobTypeDemon
 			},
 			OnEquip: func(character *core.Character) {
-				addMobTypeAttackPower(character, AbysswalkerGreathammer, undead, 33)
+				addMobTypeAttackPower(character, AbysswalkerGreathammer, undead, 36)
 			}})
 	})
 
@@ -204,7 +243,11 @@ func init() {
 	// Legguards of Bitter Cold: 1% crit, "doubled in Snowy areas" (1308516).
 	// Snowrunners: 21 spell damage and healing, "doubled in Snowy areas" (1308351).
 	// Stillwater Striders: 1% crit, "doubled while in or on Water" (1308816).
-	// Loop of Lingering Echoes: 36 Attack Power, "In Haunted areas, gain an additional 12" (1318328).
+	// Loop of Lingering Echoes: 38 Attack Power, "In Haunted areas, gain an additional 12" (1318328
+	// and 1307199 at 12).
+	// Phantomspeaker Mask: "Increases healing done by up to 18 and damage done by up to 6 for all
+	// magical spells and effects while in Haunted areas" (1307334: aura 135 at 18 and aura 13 at 6),
+	// which is 6 spell power and 12 more healing.
 	crit := stats.Stats{stats.MeleeCrit: 1 * core.CritRatingPerCritChance, stats.SpellCrit: 1 * core.SpellCritRatingPerCritChance}
 	for _, e := range []struct {
 		id        int32
@@ -216,6 +259,8 @@ func init() {
 		{Snowrunners, stats.Stats{stats.SpellPower: 21}, proto.OutdoorTerrain_OutdoorTerrainSnow, core.ConditionInSnow},
 		{StillwaterStriders, crit, proto.OutdoorTerrain_OutdoorTerrainWater, core.ConditionInWater},
 		{LoopOfLingeringEchoes, stats.Stats{stats.AttackPower: 12, stats.RangedAttackPower: 12},
+			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
+		{PhantomspeakerMask, stats.Stats{stats.SpellPower: 6, stats.HealingPower: 12},
 			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
 	} {
 		registerIfKnown(e.id, func() {
@@ -230,18 +275,29 @@ func init() {
 // The rates of the Phase 1 procs. Their client rows state 100% and no rate (client 1.60.1.71346
 // SpellAuraOptions), so the server sets them.
 //
-// We measured the ones we could on Forever's Warcraft Logs (2026-12-12, about 186 Onyxia, Hyjal
-// and Barrow Deeps reports). A rate is procs per minute of the wearer's fight time. That counts
-// downtime against it, but yellow hits for it, so for a two-hander mostly swinging white it is
-// close to the PPM the sim wants.
+// A weapon's rate is per landed melee hit, priced on the weapon's speed: white swings, abilities and
+// Windfury attacks all roll. Our first pass (2026-12-12) took procs per minute of the wearer's
+// fight time instead. For a shaman that counts each Windfury and Stormstrike hit as one more white
+// swing, so those rates read 45 to 60% high.
 //
-// Abysswalker Greathammer is 2.39 from 161 procs (6 players, 14 fights). Soulrip Staff is 0.61
-// per minute of casting from 39 procs (2 warlocks). Secare'alas and Prism of Duality had no
-// wearers, so they stay at the 1 PPM of a usual Classic proc (Need to Verify).
+// Abysswalker Greathammer is 1.5 PPM: wowsims/forever counted 11,391 procs on 126,717 hits of 90
+// wearers on Forever's Warcraft Logs, 29 of them shamans (their EV-0286, 1.50 [1.47, 1.53],
+// 2026-12-09 to 12-16), and our count of one shaman in the 2026-12-12 logs reads 1.56 (60 procs on
+// 643 hits). Soulrip Staff is 0.61 per minute of casting from 39 procs (2 warlocks, Need to
+// Verify: wowsims/forever reads 2.1 on cast time from 2,369 procs, their EV-0297). Secare'alas had
+// no wearers, so it stays at the 1 PPM of a usual Classic proc (Need to Verify).
+//
+// Prism of Duality is 2.8 procs a minute on the cast time of the spell that lands, at least 1.5
+// sec. Our own sample had no wearers, but wowsims/forever's EV-0297 counted every wearer in 8,515
+// Forever raid reports of 2026-12-09 to 12 (25 wearers, 2,709 procs on 37,122 landings). Their two
+// counts read 2.67 [2.51, 2.85] and 2.83 [2.74, 2.93], and a rate on cast time fit the procs better
+// than a flat chance a landing (7.3%). The five shamans read 2.45 from 121 procs, inside the
+// interval. We take 2.8, as they do.
 const (
-	abysswalkerPPM    = 2.4
+	abysswalkerPPM    = 1.5
+	wyrraendorPPM     = 2.0
 	secarealasPPM     = 1.0
-	prismOfDualityPPM = 1.0
+	prismOfDualityPPM = 2.8
 	soulripStaffPPM   = 0.6
 )
 

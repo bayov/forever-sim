@@ -35,8 +35,9 @@ func inTerrain(terrain proto.OutdoorTerrain) func(*proto.RaidSimRequest) {
 }
 
 // Each weapon procs at its own rate under each ruleset: Gravestone War Axe 1.9 PPM and Seeping
-// Willow 2.1 under Forever (EV-0003) (0.5 in Classic), Brain Hacker 1 and Treant's Bane 2.6 under Forever
-// only. We count the procs from white swings alone over 5 hours.
+// Willow 2.1 under Forever (EV-0003) (0.5 in Classic), and Brain Hacker 1, Treant's Bane 2.05,
+// Abysswalker Greathammer 1.5 and Wyr'raendor 2 under Forever only (Warcraft Logs, per landed hit).
+// We count the procs from white swings alone over 5 hours.
 func TestForeverWeaponProcRates(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
@@ -48,7 +49,9 @@ func TestForeverWeaponProcRates(t *testing.T) {
 		{"Gravestone War Axe", common.GravestoneWarAxe, 18289, 1.9, 0.5},
 		{"Seeping Willow", common.SeepingWillow, 17196, 2.1, 0.5}, // EV-0003
 		{"Brain Hacker", common.BrainHacker, 17148, 1, 0},
-		{"Treant's Bane", common.TreantsBane, 1302354, 2.6, 0},
+		{"Treant's Bane", common.TreantsBane, 1302354, 2.05, 0},
+		{"Abysswalker Greathammer", common.AbysswalkerGreathammer, 1307940, 1.5, 0},
+		{"Wyr'raendor, the Rotcleaver", common.WyrraendorTheRotcleaver, 1306622, 2, 0},
 	} {
 		for _, ruleset := range []proto.Ruleset{proto.Ruleset_RulesetForever, proto.Ruleset_RulesetClassic} {
 			ppm := tc.forever
