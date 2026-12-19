@@ -105,7 +105,32 @@ Therazane's Touch, wand Ritssyn's Wand of Bad Mojo. The full rank ended at 724.7
   Darkhallow (both DPS lists).
 - Doubtful: Smite's Virtuous Cowl and Slippers (Dungeon Set 2 copy, quest giver unknown), Rugged Mantle of the
   Timbermaw (needs Tailoring to wear). Knowledge of the Timbermaw needs Tailoring to wear (both DPS lists).
+- Master's Dec 15 to 18 data (merged in): Gloves of Distant Self and Signet of Darkhallow now read "The Barrow Deeps,
+  boss not known yet" (revealed 2026-12-15); Deepburn Mantle is tagged doubtful (no known source) since the Shadow rank
+  ran. Still no boss in our data: Crown of the Hollow Queen, Shriekstep Slippers, Leggings of Overwhelming Power
+  (Shadow), and for both healers Shackles of Lost Sisters, plus Holy's Blackthorne Boots.
+- Healers: Warden's Signet of Resolve needs the Watchers reputation (Barrow Deeps); Lei of the Lifegiver is AV Exalted
+  (either faction); Royal Seal of Eldre'Thalas is the Priest Dire Maul quest. Truefaith Vestments (method.gg's chest)
+  isn't in the pool: Tailoring BoP.
 - Effects as in Phase 0: Weakness Analyzer and Chained Essence of Eranikus (uses, modelled).
+
+## Holy: 150.64 (Phase 0 list, old bench) to 145.0
+
+The Phase 0 number predates the Dec 15 Priest healer tuning and the 4-boss bench, so it doesn't compare. Three container restarts killed the full rank and two multi-slot groups (one at 6.5 hours, on its last step), so the list was ranked one slot per group (weapons together), each from the previous group's list, the first from the method.gg Phase 1 Holy picks (Truefaith kept as Devout Robe). No group moved a pick off the guide start: the guide's set is the list, every slot's best swap within about 2 se.
+
+| slot | Phase 0 | Phase 1 |
+|---|---|---|
+| head, shoulder, hands, legs | Virtuous pieces | Vestments of Conviction 4P |
+| neck | Emberfury Talisman | Animated Chain Necklace |
+| wrist | Virtuous Bracers | Shackles of Lost Sisters |
+| waist | Belt of the Archmage | Belt of Restorative Gales |
+| feet | Virtuous Sandals | Blackthorne Boots |
+| rings | Blessed Band of Light, Fordring's Seal | Astraea's Promise, Warden's Signet of Resolve |
+| trinkets | Adaptive Combat Assistant, Skarr's Broken Gauntlet | Darkmoon Card: Blue Dragon, Royal Seal of Eldre'Thalas |
+| main hand / off hand | Gift of the Elven Magi / Brightly Glowing Stone | Matron's Call / Lei of the Lifegiver |
+| wand | Ritssyn's Wand of Bad Mojo | Wand of Pale Light |
+
+Unchanged: back Hide of the Wild, chest Devout Robe. Gear set `ui/healing_priest/gear_sets/level60_phase1_priest_holy.gear.json` (no faction-only pick). Tagged on the way: Gemburst Circlet, Dragonskin Cowl, Circlet of Preserved Moments (doubtful), Expeditionary's Cape (ilvl 63), Minor Protection cloak and Minor Mana chest enchants, Mooncloth Vest, Mystical and Bonecaster's Gloves, Shivery Handwraps, Arcane Sash, Sash of the Burning Heart, Arcane Leggings, Band of the Penitent, Duskwoven Branch.
 
 ## Discipline: 134.24 (Phase 0 list, old bench) to 146.0
 
