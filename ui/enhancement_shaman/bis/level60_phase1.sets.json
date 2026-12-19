@@ -1,12 +1,12 @@
 {
- "made": "2026-12-18",
- "sim": "25cf38867809",
+ "made": "2026-12-19",
+ "sim": "212921731308",
  "list": "level60_phase1.bis.json",
- "list_dps": 1239.6,
+ "list_dps": 1227.04,
  "durations": [
   240
  ],
- "use_dur": 90,
+ "use_dur": 240,
  "threshold_pct": 0.5,
  "iters": 150000,
  "seeds": [
@@ -14,23 +14,23 @@
   1000001,
   2000001
  ],
- "top_dps": 1240.42,
+ "top_dps": 1227.02,
  "noise": 0.39,
  "sets": [
   {
-   "dps": 1240.42,
-   "se": 0.16,
+   "dps": 1227.02,
+   "se": 0.15,
    "loss": 0.0,
    "loss_se": 0.0,
    "loss_pct": 0.0,
-   "hit": 7.7,
+   "hit": 7.9,
    "items": {
     "head": 278488,
     "neck": 279498,
     "shoulder": 280956,
     "back": 278539,
     "chest": 280955,
-    "wrist": 278499,
+    "wrist": 279494,
     "hands": 280952,
     "waist": 278308,
     "legs": 280954,
@@ -40,28 +40,28 @@
      278921
     ],
     "trinket": [
-     22321,
-     13965
+     278304,
+     22321
     ],
     "mainhand": 278217,
-    "ranged": 272432
+    "ranged": 22395
    },
    "enchants": {}
   },
   {
-   "dps": 1239.52,
+   "dps": 1226.38,
    "se": 0.15,
-   "loss": 0.9,
-   "loss_se": 0.04,
-   "loss_pct": 0.073,
-   "hit": 8.2,
+   "loss": 0.64,
+   "loss_se": 0.22,
+   "loss_pct": 0.052,
+   "hit": 7.9,
    "items": {
     "head": 278488,
     "neck": 279498,
     "shoulder": 280956,
     "back": 278539,
     "chest": 280955,
-    "wrist": 278977,
+    "wrist": 279494,
     "hands": 280952,
     "waist": 278308,
     "legs": 280954,
@@ -71,8 +71,8 @@
      278921
     ],
     "trinket": [
-     22321,
-     13965
+     278304,
+     22321
     ],
     "mainhand": 278217,
     "ranged": 272432
@@ -80,26 +80,26 @@
    "enchants": {},
    "swaps": [
     {
-     "slot": "wrist",
-     "id": 278977,
-     "name": "Nightwarden Bindings"
+     "slot": "ranged",
+     "id": 272432,
+     "name": "Totem of the Maelstrom"
     }
    ]
   },
   {
-   "dps": 1239.05,
+   "dps": 1225.57,
    "se": 0.15,
-   "loss": 1.38,
-   "loss_se": 0.11,
-   "loss_pct": 0.111,
-   "hit": 8.1,
+   "loss": 1.44,
+   "loss_se": 0.12,
+   "loss_pct": 0.118,
+   "hit": 7.9,
    "items": {
     "head": 278488,
     "neck": 279498,
     "shoulder": 280956,
-    "back": 18204,
+    "back": 278539,
     "chest": 280955,
-    "wrist": 278977,
+    "wrist": 279494,
     "hands": 280952,
     "waist": 278308,
     "legs": 280954,
@@ -109,11 +109,87 @@
      278921
     ],
     "trinket": [
-     22321,
-     13965
+     278304,
+     19289
     ],
     "mainhand": 278217,
-    "ranged": 272432
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "trinket",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom"
+    }
+   ]
+  },
+  {
+   "dps": 1225.35,
+   "se": 0.15,
+   "loss": 1.67,
+   "loss_se": 0.17,
+   "loss_pct": 0.136,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 272433
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "ranged",
+     "id": 272433,
+     "name": "Burning Totem"
+    }
+   ]
+  },
+  {
+   "dps": 1224.96,
+   "se": 0.15,
+   "loss": 2.06,
+   "loss_se": 0.04,
+   "loss_pct": 0.168,
+   "hit": 7.8,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 18204,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
    },
    "enchants": {},
    "swaps": [
@@ -121,28 +197,23 @@
      "slot": "back",
      "id": 18204,
      "name": "Eskhandar's Pelt"
-    },
-    {
-     "slot": "wrist",
-     "id": 278977,
-     "name": "Nightwarden Bindings"
     }
    ]
   },
   {
-   "dps": 1238.88,
+   "dps": 1224.2,
    "se": 0.15,
-   "loss": 1.55,
-   "loss_se": 0.13,
-   "loss_pct": 0.125,
-   "hit": 7.7,
+   "loss": 2.82,
+   "loss_se": 0.2,
+   "loss_pct": 0.23,
+   "hit": 7.9,
    "items": {
     "head": 278488,
     "neck": 279498,
     "shoulder": 280956,
     "back": 278539,
     "chest": 280955,
-    "wrist": 278499,
+    "wrist": 279494,
     "hands": 280952,
     "waist": 278308,
     "legs": 280954,
@@ -152,65 +223,103 @@
      278921
     ],
     "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 280206,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "mainhand",
-     "id": 280206,
-     "name": "Abysswalker Greathammer"
-    }
-   ]
-  },
-  {
-   "dps": 1238.88,
-   "se": 0.15,
-   "loss": 1.55,
-   "loss_se": 0.08,
-   "loss_pct": 0.125,
-   "hit": 7.7,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278542,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
+     278304,
+     22321
     ],
     "mainhand": 278217,
-    "ranged": 272432
+    "ranged": 278963
    },
    "enchants": {},
    "swaps": [
     {
-     "slot": "wrist",
-     "id": 278542,
-     "name": "Dreamsap Wristguards"
+     "slot": "ranged",
+     "id": 278963,
+     "name": "Totem of Elders"
     }
    ]
   },
   {
-   "dps": 1238.73,
+   "dps": 1223.98,
    "se": 0.15,
-   "loss": 1.69,
-   "loss_se": 0.14,
-   "loss_pct": 0.136,
+   "loss": 3.04,
+   "loss_se": 0.02,
+   "loss_pct": 0.248,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 228176
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "ranged",
+     "id": 228176,
+     "name": "Totem of Thunder"
+    }
+   ]
+  },
+  {
+   "dps": 1223.93,
+   "se": 0.15,
+   "loss": 3.09,
+   "loss_se": 0.05,
+   "loss_pct": 0.252,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     11815
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "trinket",
+     "id": 11815,
+     "name": "Hand of Justice"
+    }
+   ]
+  },
+  {
+   "dps": 1223.78,
+   "se": 0.15,
+   "loss": 3.23,
+   "loss_se": 0.12,
+   "loss_pct": 0.264,
    "hit": 7.7,
    "items": {
     "head": 278488,
@@ -229,13 +338,18 @@
     ],
     "trinket": [
      19289,
-     13965
+     22321
     ],
     "mainhand": 278217,
-    "ranged": 272432
+    "ranged": 22395
    },
    "enchants": {},
    "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands"
+    },
     {
      "slot": "trinket",
      "id": 19289,
@@ -244,11 +358,682 @@
    ]
   },
   {
-   "dps": 1238.24,
+   "dps": 1223.55,
    "se": 0.15,
-   "loss": 2.19,
-   "loss_se": 0.09,
-   "loss_pct": 0.176,
+   "loss": 3.47,
+   "loss_se": 0.23,
+   "loss_pct": 0.283,
+   "hit": 8.2,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 278977,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     19289,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings"
+    },
+    {
+     "slot": "trinket",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom"
+    }
+   ]
+  },
+  {
+   "dps": 1223.25,
+   "se": 0.15,
+   "loss": 3.77,
+   "loss_se": 0.03,
+   "loss_pct": 0.307,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 273935,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "feet",
+     "id": 273935,
+     "name": "Spiritcaller Treads"
+    }
+   ]
+  },
+  {
+   "dps": 1223.18,
+   "se": 0.15,
+   "loss": 3.84,
+   "loss_se": 0.0,
+   "loss_pct": 0.313,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 278440
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "ranged",
+     "id": 278440,
+     "name": "Totem of The Undergrove"
+    }
+   ]
+  },
+  {
+   "dps": 1223.03,
+   "se": 0.15,
+   "loss": 3.98,
+   "loss_se": 0.16,
+   "loss_pct": 0.325,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 280206,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "mainhand",
+     "id": 280206,
+     "name": "Abysswalker Greathammer"
+    }
+   ]
+  },
+  {
+   "dps": 1222.98,
+   "se": 0.15,
+   "loss": 4.04,
+   "loss_se": 0.04,
+   "loss_pct": 0.33,
+   "hit": 7.8,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 272411,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak"
+    }
+   ]
+  },
+  {
+   "dps": 1222.88,
+   "se": 0.15,
+   "loss": 4.14,
+   "loss_se": 0.04,
+   "loss_pct": 0.337,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 273934,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "shoulder",
+     "id": 273934,
+     "name": "Spiritcaller Spaulders"
+    }
+   ]
+  },
+  {
+   "dps": 1222.44,
+   "se": 0.15,
+   "loss": 4.58,
+   "loss_se": 0.04,
+   "loss_pct": 0.373,
+   "hit": 7.8,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 273933,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "hands",
+     "id": 273933,
+     "name": "Spiritcaller Grips"
+    }
+   ]
+  },
+  {
+   "dps": 1222.34,
+   "se": 0.15,
+   "loss": 4.68,
+   "loss_se": 0.03,
+   "loss_pct": 0.381,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 273932,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "legs",
+     "id": 273932,
+     "name": "Spiritcaller Leggings"
+    }
+   ]
+  },
+  {
+   "dps": 1222.29,
+   "se": 0.15,
+   "loss": 4.73,
+   "loss_se": 0.12,
+   "loss_pct": 0.385,
+   "hit": 7.8,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278412,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring"
+    }
+   ]
+  },
+  {
+   "dps": 1222.09,
+   "se": 0.15,
+   "loss": 4.92,
+   "loss_se": 0.1,
+   "loss_pct": 0.401,
+   "hit": 7.7,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 278542,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     19289,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278542,
+     "name": "Dreamsap Wristguards"
+    },
+    {
+     "slot": "trinket",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom"
+    }
+   ]
+  },
+  {
+   "dps": 1222.02,
+   "se": 0.15,
+   "loss": 5.0,
+   "loss_se": 0.15,
+   "loss_pct": 0.407,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 278321,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278321,
+     "name": "Snowdrift Bindings"
+    }
+   ]
+  },
+  {
+   "dps": 1221.85,
+   "se": 0.15,
+   "loss": 5.17,
+   "loss_se": 0.27,
+   "loss_pct": 0.421,
+   "hit": 8.1,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278962,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt"
+    }
+   ]
+  },
+  {
+   "dps": 1221.85,
+   "se": 0.15,
+   "loss": 5.17,
+   "loss_se": 0.06,
+   "loss_pct": 0.421,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 278458,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278458,
+     "name": "Bracers of Natural Order"
+    }
+   ]
+  },
+  {
+   "dps": 1221.33,
+   "se": 0.16,
+   "loss": 5.69,
+   "loss_se": 0.08,
+   "loss_pct": 0.463,
+   "hit": 7.7,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 279497,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "waist",
+     "id": 279497,
+     "name": "Warbelt of the Wildlord"
+    }
+   ]
+  },
+  {
+   "dps": 1221.15,
+   "se": 0.15,
+   "loss": 5.87,
+   "loss_se": 0.11,
+   "loss_pct": 0.478,
+   "hit": 7.9,
+   "items": {
+    "head": 280957,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 279494,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 278414,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "head",
+     "id": 280957,
+     "name": "Spiritcaller Crown"
+    },
+    {
+     "slot": "legs",
+     "id": 278414,
+     "name": "Miststalker Leggings"
+    }
+   ]
+  },
+  {
+   "dps": 1221.02,
+   "se": 0.15,
+   "loss": 6.0,
+   "loss_se": 0.2,
+   "loss_pct": 0.489,
+   "hit": 7.9,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 278499,
+    "hands": 280952,
+    "waist": 278616,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     280212,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands"
+    },
+    {
+     "slot": "waist",
+     "id": 278616,
+     "name": "Winterhide Cinch"
+    }
+   ]
+  },
+  {
+   "dps": 1220.93,
+   "se": 0.15,
+   "loss": 6.09,
+   "loss_se": 0.29,
+   "loss_pct": 0.496,
+   "hit": 8.1,
+   "items": {
+    "head": 278488,
+    "neck": 279498,
+    "shoulder": 280956,
+    "back": 278539,
+    "chest": 280955,
+    "wrist": 278499,
+    "hands": 280952,
+    "waist": 278308,
+    "legs": 280954,
+    "feet": 280953,
+    "finger": [
+     278311,
+     278921
+    ],
+    "trinket": [
+     278304,
+     22321
+    ],
+    "mainhand": 278217,
+    "ranged": 22395
+   },
+   "enchants": {},
+   "swaps": [
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands"
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light"
+    }
+   ]
+  },
+  {
+   "dps": 1220.93,
+   "se": 0.15,
+   "loss": 6.09,
+   "loss_se": 0.24,
+   "loss_pct": 0.496,
    "hit": 7.9,
    "items": {
     "head": 278488,
@@ -270,505 +1055,14 @@
      13965
     ],
     "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "wrist",
-     "id": 279494,
-     "name": "Vambraces of Echoing Stone"
-    },
-    {
-     "slot": "trinket",
-     "id": 278304,
-     "name": "Prism of Duality"
-    }
-   ]
-  },
-  {
-   "dps": 1237.42,
-   "se": 0.15,
-   "loss": 3.0,
-   "loss_se": 0.21,
-   "loss_pct": 0.242,
-   "hit": 7.6,
-   "items": {
-    "head": 280957,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 279494,
-    "hands": 278941,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "head",
-     "id": 280957,
-     "name": "Spiritcaller Crown"
-    },
-    {
-     "slot": "wrist",
-     "id": 279494,
-     "name": "Vambraces of Echoing Stone"
-    },
-    {
-     "slot": "hands",
-     "id": 278941,
-     "name": "Songwood Grasps"
-    }
-   ]
-  },
-  {
-   "dps": 1237.23,
-   "se": 0.16,
-   "loss": 3.2,
-   "loss_se": 0.28,
-   "loss_pct": 0.258,
-   "hit": 7.7,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     11815,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "trinket",
-     "id": 11815,
-     "name": "Hand of Justice"
-    }
-   ]
-  },
-  {
-   "dps": 1236.93,
-   "se": 0.15,
-   "loss": 3.5,
-   "loss_se": 0.19,
-   "loss_pct": 0.282,
-   "hit": 8.2,
-   "items": {
-    "head": 278488,
-    "neck": 278475,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "neck",
-     "id": 278475,
-     "name": "Gorget of Remorse"
-    }
-   ]
-  },
-  {
-   "dps": 1236.64,
-   "se": 0.15,
-   "loss": 3.78,
-   "loss_se": 0.13,
-   "loss_pct": 0.305,
-   "hit": 7.9,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278962,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "back",
-     "id": 278962,
-     "name": "Omenfur Pelt"
-    }
-   ]
-  },
-  {
-   "dps": 1236.37,
-   "se": 0.15,
-   "loss": 4.05,
-   "loss_se": 0.12,
-   "loss_pct": 0.327,
-   "hit": 7.6,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 272411,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "back",
-     "id": 272411,
-     "name": "Arcanoweave Cloak"
-    }
-   ]
-  },
-  {
-   "dps": 1236.28,
-   "se": 0.16,
-   "loss": 4.14,
-   "loss_se": 0.13,
-   "loss_pct": 0.334,
-   "hit": 8,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278977,
-    "hands": 280952,
-    "waist": 279497,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "wrist",
-     "id": 278977,
-     "name": "Nightwarden Bindings"
-    },
-    {
-     "slot": "waist",
-     "id": 279497,
-     "name": "Warbelt of the Wildlord"
-    }
-   ]
-  },
-  {
-   "dps": 1236.22,
-   "se": 0.15,
-   "loss": 4.21,
-   "loss_se": 0.05,
-   "loss_pct": 0.339,
-   "hit": 8.1,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278412,
-    "chest": 280955,
-    "wrist": 278977,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "back",
-     "id": 278412,
-     "name": "Cloak of the Unerring"
-    },
-    {
-     "slot": "wrist",
-     "id": 278977,
-     "name": "Nightwarden Bindings"
-    }
-   ]
-  },
-  {
-   "dps": 1235.95,
-   "se": 0.15,
-   "loss": 4.47,
-   "loss_se": 0.18,
-   "loss_pct": 0.36,
-   "hit": 7.7,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
     "ranged": 22395
    },
    "enchants": {},
    "swaps": [
     {
-     "slot": "ranged",
-     "id": 22395,
-     "name": "Totem of Rage"
-    }
-   ]
-  },
-  {
-   "dps": 1235.33,
-   "se": 0.16,
-   "loss": 5.09,
-   "loss_se": 0.06,
-   "loss_pct": 0.41,
-   "hit": 7.8,
-   "items": {
-    "head": 278488,
-    "neck": 278495,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 279494,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "neck",
-     "id": 278495,
-     "name": "King's Covenant"
-    },
-    {
-     "slot": "wrist",
-     "id": 279494,
-     "name": "Vambraces of Echoing Stone"
-    }
-   ]
-  },
-  {
-   "dps": 1234.98,
-   "se": 0.15,
-   "loss": 5.45,
-   "loss_se": 0.09,
-   "loss_pct": 0.439,
-   "hit": 7.7,
-   "items": {
-    "head": 280957,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 278414,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "head",
-     "id": 280957,
-     "name": "Spiritcaller Crown"
-    },
-    {
-     "slot": "legs",
-     "id": 278414,
-     "name": "Miststalker Leggings"
-    }
-   ]
-  },
-  {
-   "dps": 1234.59,
-   "se": 0.15,
-   "loss": 5.83,
-   "loss_se": 0.35,
-   "loss_pct": 0.47,
-   "hit": 7.7,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278499,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272433
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "ranged",
-     "id": 272433,
-     "name": "Burning Totem"
-    }
-   ]
-  },
-  {
-   "dps": 1234.23,
-   "se": 0.15,
-   "loss": 6.19,
-   "loss_se": 0.08,
-   "loss_pct": 0.499,
-   "hit": 7.7,
-   "items": {
-    "head": 278488,
-    "neck": 279498,
-    "shoulder": 280956,
-    "back": 278539,
-    "chest": 280955,
-    "wrist": 278210,
-    "hands": 280952,
-    "waist": 278308,
-    "legs": 280954,
-    "feet": 280953,
-    "finger": [
-     280212,
-     278921
-    ],
-    "trinket": [
-     22321,
-     13965
-    ],
-    "mainhand": 278217,
-    "ranged": 272432
-   },
-   "enchants": {},
-   "swaps": [
-    {
-     "slot": "wrist",
-     "id": 278210,
-     "name": "Moonwake Bands"
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth"
     }
    ]
   }
