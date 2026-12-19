@@ -677,10 +677,31 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 		shaman.AddStat(stats.SpellHit, MaelstromWeaponSpellHit[shaman.Talents.MaelstromWeapon]*core.SpellHitRatingPerHitChance)
 	}
 	ppmm := shaman.AutoAttacks.NewPPMManager(ppm, core.ProcMaskMelee)
-	// meleeChance is a main hand white swing's chance to give a stack.
-	meleeChance := func() float64 {
-		return ppmm.Chance(core.ProcMaskMeleeMHAuto)
-	}
+	// lightningBoltChance is the chance that a landed Lightning Bolt gives a stack with Totem of
+	// the Maelstrom.
+	//
+	// The relic's text says "with a 50% reduced chance", and its client spell (1291078) is only a
+	// dummy with the value 50, so the server decides what the 50% comes off. We first gave half a
+	// main hand swing's chance (29% with a 3.5 sec two-hander), like wowsims/forever does. But on
+	// Forever's Warcraft Logs (Onyxia, Hyjal Summit and Barrow Deeps, cached on 2026-12-18) a landed
+	// bolt with no melee hit within 60 ms gave a stack 55 times in 486 (11.3%, 95% interval 8.6 to
+	// 14.4%) in 62 fights of relic wearers, and 0 times in 485 in 78 fights without it. Their white
+	// swings gave stacks at the 5/5 rate (0.55 a swing at 3.6 sec, some lost at five stacks). It doesn't
+	// follow the weapon speed: 5 of 48 (10.4%) with a 2.0 sec weapon, 35 of 334 (10.5%) at 3.6 sec
+	// and 10 of 68 (14.7%) at 4.0 sec, where half a swing's chance gives 16.7%, 30% and 33%.
+	//
+	// A 5-agent recheck on 2026-12-19 settled it at 12.5% a landed bolt at 5/5:
+	//   - A fresh Warcraft Logs count over 14 wearers: 248 of 1998 clean landed bolts (12.4%, 95%
+	//     interval 11.0 to 13.9%), 1 of 971 for non-wearers. Flat across weapon speeds 3.0 to 4.0,
+	//     crits and hard casts alike, one shared rate across players, no internal cooldown.
+	//   - A raw combat log of 2026-12-11 (Onyxia, two wearers) gave 23 of 117 (19.7%). The same rules
+	//     on both sources count the same thing, so that raid reads as a high draw. Pooled with the
+	//     first Warcraft Logs count it's 12.2% (10.3 to 14.4%).
+	//   - wowsims/forever's own count is 50 of 341 (15%), though their sim still gives half a swing.
+	// 12.5% is half the talent's 10 PPM taken over the bolt's 1.5 sec global cooldown, the one rule
+	// with a mechanism that fits. Below 5/5 we scale it with the talent's rate per minute, which that
+	// rule also implies. Only one wearer at 4/5 exists in the logs (13 of 88), too few to test it.
+	lightningBoltChance := 0.5 * ppm * 1.5 / 60
 
 	// EV-0180: under Forever Maelstrom Ready! (408501) goes up as the stacks reach five and comes off
 	// with them, or at the next Lightning Bolt, Chain Lightning, Healing Wave or Lesser Healing Wave,
@@ -758,9 +779,7 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 			}
 			procced := ppmm.Proc(sim, spell.ProcMask, "Maelstrom Weapon")
 			if spell.SpellCode == SpellCode_ShamanLightningBolt && spell.ProcMask.Matches(core.ProcMaskSpellDamage) && shaman.lightningBoltTriggersMaelstrom {
-				// We take the main hand swing chance, so the bolt procs half as often as a white
-				// hit would.
-				procced = sim.RandomFloat("Maelstrom Weapon") < 0.5*meleeChance()
+				procced = sim.RandomFloat("Maelstrom Weapon") < lightningBoltChance
 			}
 			if procced {
 				shaman.MaelstromWeaponAura.Activate(sim)

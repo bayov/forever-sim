@@ -194,6 +194,7 @@ const (
 	BrainHacker               = 1263
 	BriarwoodReed             = 12930
 	SmokeysLighter            = 13171
+	CannonballRunner          = 13382
 	TreantsBane               = 18538
 	RuneOfTheGuardCaptain     = 19120
 	CouriersClasp             = 279833
@@ -3249,10 +3250,13 @@ func init() {
 	// damage bp 175, then a dummy effect bp 3). It has no spell power coefficient. A Plant is a
 	// target with mob_family Plant.
 	//
-	// Neither the client nor wowsims/forever has a rate for it. On Forever's Warcraft Logs
-	// (2026-12-12) it was 2.62 procs a minute of the wearer's fight time, from 190 procs, but all
-	// of them by one shaman, so we use 2.6 (Need to Verify). Classic's Treant's Bane has no proc.
-	itemhelpers.CreateWeaponProcSpellByRuleset(TreantsBane, "Treant's Bane", 0, 2.6, func(character *core.Character) *core.Spell {
+	// The client has no rate for it. It is 2.05 PPM on each landed melee hit, priced on the weapon's
+	// speed. wowsims/forever counted 12,441 procs on 135,980 hits of 52 wearers on Forever's Warcraft
+	// Logs (their EV-0271, 2.03 [2.00, 2.07]), and our count of one shaman in the 2026-12-12 logs
+	// reads 2.08 (185 procs on 1,972 hits). We had 2.6 before (2026-12-12), which was procs per
+	// minute of fight time and so counted the Windfury and Stormstrike hits as white swings.
+	// Classic's Treant's Bane has no proc.
+	itemhelpers.CreateWeaponProcSpellByRuleset(TreantsBane, "Treant's Bane", 0, 2.05, func(character *core.Character) *core.Spell {
 		return character.RegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 1302354},
 			SpellSchool: core.SpellSchoolFire,
@@ -4131,9 +4135,9 @@ func init() {
 	//   - Julie's Dagger (6660) heals, and Hammer of the Titans (12796) and The Unstoppable Force
 	//     (19323) only stun, so they deal nothing to a boss.
 	// Jewelry uses we leave unmodelled (Phase 0 check, client 1.60.1.71037):
-	//   - Cannonball Runner (13382) summons a cannon for 10s that casts Cannon Fire (17501, 85 to 139
-	//     Holy to nearby enemies), and Arcanite Dragonling (16022) a dragonling for 60s. The client
-	//     has neither creature's spells or cast rate, so we can't say what they deal.
+	//   - Arcanite Dragonling (16022) summons a dragonling for 60s. The client has neither its
+	//     spells nor its cast rate, so we can't say what it deals. (Cannonball Runner's cannon is
+	//     modelled from logs since 2026-12-18, below Smokey's Lighter.)
 	//   - Six Demon Bag (7734) picks its spell on the server. The client has only a dummy effect.
 	//   - Ramstein's Lightning Bolts (13515) is a 2s stun in Forever (1299443), no damage.
 	//   - The rest are defensive or out of combat: absorbs, heals, reflectors, resistances,
@@ -4753,6 +4757,113 @@ func init() {
 		})
 	})
 	core.RegisterItemConditions(SmokeysLighter, core.ConditionVsPlants)
+
+	// Forever: Use: Summons a Scarlet Cannon that fires at targets, dealing 85 to 139 Holy damage.
+	// This effect deals 2 times as much damage to Undead enemies. (5 Min Cooldown)
+	//
+	// The client has the summon (6251: creature 11199 for 10 sec, ItemEffect 99780 with a 5 min
+	// cooldown and 10 sec on category 1141, the burst trinket category) and the cannon's spell,
+	// Cannon Fire (17501: a 1 sec cast, 112 Holy, varying by 48%, so 85 to 139, with no spell
+	// power coefficient). The client 1.60.1.71542 tables don't say how often the cannon casts, so
+	// we take it from the logs.
+	//
+	// In the user's logs of 2026-12-09 and 10 (UBRS and Barrow Deeps), 7 summons cast Cannon Fire 6
+	// times each, unless the mobs died first. The first cast lands about 1.3 sec after the summon
+	// and the next ones every 1.625 sec, so the last lands at about 9.4 sec, just before the
+	// cannon goes away. Five Warcraft Logs Forever reports with a summon show the same 6 casts 1.62
+	// sec apart. Each shot also hits the mobs next to its target, up to 5 in our logs, so we hit
+	// every enemy.
+	//
+	// The cannon's crit doesn't come from us. Over the 146 hits in both sources, 7 crit (4.8%),
+	// for twice the damage (206 from 103). None of them missed or lost damage to a resist, on mobs
+	// up to level 62. Our damage bonuses don't count, since the cannon deals the damage. The
+	// target's debuffs do.
+	//
+	// An Undead target takes twice as much (170 to 278 on the Barrow Deeps Undead in the log of
+	// 2026-12-10). Classic's cannon fires only at enemies attacking us, and we leave it out.
+	core.RegisterItemConditions(CannonballRunner, core.MobTypeCondition(proto.MobType_MobTypeUndead))
+	core.NewItemEffect(CannonballRunner, func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() {
+			return
+		}
+
+		const (
+			shots       = 6
+			firstShot   = 1300 * time.Millisecond
+			shotGap     = 1625 * time.Millisecond
+			critChance  = 7.0 / 146
+			critDamage  = 2.0
+			undeadBonus = 2.0
+		)
+
+		var cannonFire *core.Spell
+		shotOutcome := func(sim *core.Simulation, result *core.SpellResult, _ *core.AttackTable) {
+			metrics := &cannonFire.SpellMetrics()[result.Target.UnitIndex]
+			if sim.Proc(critChance, "Cannon Fire Crit") {
+				result.Outcome = core.OutcomeCrit
+				result.Damage *= critDamage
+				metrics.Crits++
+				return
+			}
+			result.Outcome = core.OutcomeHit
+			metrics.Hits++
+		}
+
+		cannonFire = character.RegisterSpell(core.SpellConfig{
+			ActionID:    core.ActionID{SpellID: 17501},
+			SpellSchool: core.SpellSchoolHoly,
+			DefenseType: core.DefenseTypeMagic,
+			ProcMask:    core.ProcMaskEmpty,
+			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagIgnoreAttackerModifiers | core.SpellFlagIgnoreResists,
+
+			DamageMultiplier: 1,
+			ThreatMultiplier: 1,
+
+			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, spell *core.Spell) {
+				for _, target := range sim.Encounter.ActiveTargetUnits {
+					damage := sim.RollWithLabel(85, 139, "Cannon Fire")
+					if target.MobType == proto.MobType_MobTypeUndead {
+						damage *= undeadBonus
+					}
+					spell.CalcAndDealDamage(sim, target, damage, shotOutcome)
+				}
+			},
+		})
+
+		spell := character.RegisterSpell(core.SpellConfig{
+			ActionID: core.ActionID{ItemID: CannonballRunner},
+			ProcMask: core.ProcMaskEmpty,
+			Flags:    core.SpellFlagNoOnCastComplete | core.SpellFlagOffensiveEquipment,
+
+			Cast: core.CastConfig{
+				CD: core.Cooldown{
+					Timer:    character.NewTimer(),
+					Duration: time.Minute * 5,
+				},
+				SharedCD: core.Cooldown{
+					Timer:    character.GetOffensiveTrinketCD(),
+					Duration: time.Second * 10,
+				},
+			},
+
+			ApplyEffects: func(sim *core.Simulation, target *core.Unit, _ *core.Spell) {
+				for i := 0; i < shots; i++ {
+					core.StartDelayedAction(sim, core.DelayedActionOptions{
+						DoAt: sim.CurrentTime + firstShot + time.Duration(i)*shotGap,
+						OnAction: func(sim *core.Simulation) {
+							cannonFire.Cast(sim, target)
+						},
+					})
+				}
+			},
+		})
+
+		character.AddMajorCooldown(core.MajorCooldown{
+			Type:  core.CooldownTypeDPS,
+			Spell: spell,
+		})
+	})
 
 	// https://www.wowhead.com/classic/item=13213/smolderwebs-eye
 	// Use: Poisons target for 20 Nature damage every 2 sec for 20 sec. (2 Min Cooldown)
