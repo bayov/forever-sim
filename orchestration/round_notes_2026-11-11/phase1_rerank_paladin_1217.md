@@ -57,7 +57,23 @@ Vigilance 275971, Band of the Better Half 284716); last round such ring entries 
 
 ## Holy (`paladin_holy`, healbench score)
 
-HOLY_PENDING
+**List kept unchanged (score 163.27 on the old score; 142.5±0.5 on the re-tuned APL).** The full rank ran
+about 17 h (round 1 6h50m, round 2 4h25m, then the enchant passes) and was stopped by hand: the healer score
+cannot tell gear apart.
+
+- Round 1 found one swap, finger2 → Band of Bossman, +0.4 (SE 0.5): noise.
+- The enchant passes called Mighty Intellect (MH) and Arcanum of Focus (head) "does nothing" and put Enchant
+  Shield - Lesser Protection over Law of Nature.
+- Probe (healbench -carry, 3000 it, Gharalis, current request + bonus stats), carry ± SE:
+  base tank 1.311±.012 / raid 1.833±.007; +22 int 1.313 / 1.832; +60 healing 1.317 / 1.834;
+  +200 healing 1.315 / 1.844. Tank role does not move at all; raid +0.6% for +3% hps.
+- Cause (shared code, not changed): the score is damage carried at a fixed deaths-per-fight line
+  (`tools/rotopt/healscore.go:20-25,69`). The tank role sits on a death floor of unhealable bursts
+  (13-14% tank deaths at the carry, `healscore.go:64-66`), and no boss is mana limited (6300-7100 mana left,
+  OOM at 2000-3600 s), so Intellect and healing power buy nothing. Gear ranking on this score is noise.
+  Needs a lower line, a mana-limited or longer encounter, or a higher damage scale before Holy can be ranked.
+- Recall, set trap, gear set and healbench requests: not run, since the list did not change. The gear set and
+  `tools/healbench/req/paladin_holy{,_raid}.json` still point at the old list.
 
 ## Shared problems (not fixed here)
 
