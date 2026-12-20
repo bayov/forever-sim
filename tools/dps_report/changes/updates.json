@@ -11182,6 +11182,17 @@
       "70a8168da47157f3ac6151273e1b5c06a20a5de0"
      ],
      "note": "Only the Survival Hunter builds wear these enchants. Their damage is unchanged; their threat is 0.2% lower."
+    },
+    {
+     "title": "Subtlety now plays Ghostly Strike and Dirty Deeds, as top players do: Ghostly Strike lets Garrote open from the front whenever it's down, and Death Mark spends 4 combo points",
+     "kind": "rotation",
+     "classes": [
+      "Rogue"
+     ],
+     "note": "Slice and Dice is kept and Hemorrhage stays the filler; Subtlety went from 1159 to 1250 DPS at 180 s.",
+     "commits": [
+      "72ef2ef06e7fe2b55ff408cc603a0bd94dcf6523"
+     ]
     }
    ],
    "internal": [
@@ -11359,6 +11370,18 @@
     },
     {
      "commit": "001390b2b48a6eb9bff690f2c1e916c038c757ce",
+     "why": "personal Enhancement BiS lists, not a report preset"
+    },
+    {
+     "commit": "2c3df3e55c902d9a24efb3a8da32778116ede396",
+     "why": "Warcraft Logs comparison tool and talent tree IDs; no report number moved"
+    },
+    {
+     "commit": "cb73a2e57b963126bb61cea46f4f55d48e61fc68",
+     "why": "Warcraft Logs comparison tool and talent tree IDs; no report number moved"
+    },
+    {
+     "commit": "72539e53c244df435f68f9dd9303276e8c118387",
      "why": "personal Enhancement BiS lists, not a report preset"
     }
    ],
