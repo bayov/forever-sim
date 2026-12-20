@@ -10704,7 +10704,7 @@
   {
    "id": "2026-12-15-maintenance",
    "type": "game",
-   "title": "December 15 maintenance: Priest tuning, and the Tanking and Healing rework",
+   "title": "December 14 and 15 updates: Priest, Paladin, Shaman and Warrior tuning, the raid item hotfix, Phase 1 gear, and the Tanking and Healing rework",
    "date": "2026-12-15",
    "baselineData": "8942740be365d274d05a23a6fc75fb7b01fc9050",
    "endData": null,
@@ -10811,6 +10811,366 @@
       "936d35b98a02965b5e9f933f86440bb8cee93a7b"
      ],
      "note": "Applies to raid fights."
+    },
+    {
+     "title": "Holy Paladin: Holy Shock heals twice as much, Oath of Light costs no mana and adds more to Holy Shock and Flash of Light, Infusion of Light speeds Holy Light for its whole 15 sec, Illumination refunds 70% and Light's Vigil costs 20% less",
+     "kind": "game",
+     "classes": [
+      "Paladin"
+     ],
+     "source": {
+      "label": "Blizzard forum: Forever class tuning, December 15",
+      "url": "https://us.forums.blizzard.com/en/wow/t/2447984"
+     },
+     "commits": [
+      "a9debe9fbb34c12dda23ea9689803b7daa75f16b"
+     ]
+    },
+    {
+     "title": "Restoration Shaman: Riptide on an 8 sec cooldown with stronger ticks and a tick on the cast, Chain Heal heals its Riptide target 50% more, and Purification, Tidal Focus and Mana Tide Totem are stronger",
+     "kind": "game",
+     "classes": [
+      "Shaman",
+      "Priest"
+     ],
+     "source": {
+      "label": "Blizzard forum: Forever class tuning, December 15",
+      "url": "https://us.forums.blizzard.com/en/wow/t/2447984"
+     },
+     "note": "Purification takes up to 0.5 sec off Healing Wave and Chain Heal, Tidal Focus up to 10% off heal costs, and Mana Tide Totem restores 25% more. Power Word: Shield ranks 1 to 9 also take their December 11 hotfix absorbs.",
+     "commits": [
+      "5a49ee10f73142b37b3fc0f14ac91b92a76e077e"
+     ]
+    },
+    {
+     "title": "Warrior: Spearing Strike costs no Rage, generates 15 and has a 15 sec cooldown, Mortal Strike deals 150% weapon damage, and Enrage also triggers on critical strikes taken",
+     "kind": "game",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Blizzard forum: Forever class tuning, December 15",
+      "url": "https://us.forums.blizzard.com/en/wow/t/2447984"
+     },
+     "note": "Iron Will becomes 3 ranks; the report doesn't model stuns or fears.",
+     "commits": [
+      "808c9e21d9100f5f070aeda61c5f398a2e21212f"
+     ]
+    },
+    {
+     "title": "Mage and Warlock hotfixes: Winter's Chill's chance from Frostbolt scales with the rank's cast time, low ranks of Drain Life and Ice Barrier take new values, and Improved Life Tap raises only Life Tap's mana",
+     "kind": "game",
+     "classes": [
+      "Mage",
+      "Warlock"
+     ],
+     "source": {
+      "label": "WoW: Forever Hotfixes, December 8 (updated)",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040/25"
+     },
+     "note": "Drain Life ranks 1 to 5 and Ice Barrier ranks 1 to 3 are affected. Mana Shield and the wards aren't simulated.",
+     "commits": [
+      "50cf93347c7a3d61d3dfe023f84f7a754cc25cad"
+     ]
+    },
+    {
+     "title": "December 14 hotfix: 305 Phase 1 raid items rise from item level 65 to 68, 70 or 72, every Tier 1 piece among them, and 73 more have their stats re-split",
+     "kind": "game",
+     "source": {
+      "label": "wago.tools hotfixes",
+      "url": "https://wago.tools/hotfixes?product=wowf"
+     },
+     "note": "Items revealed in client 71427 get their stats too, and Loop of Lingering Echoes keeps its 38 attack power.",
+     "commits": [
+      "4f5e94b6b878f433b8d835054aeea520bf750813",
+      "481297e4e5245f8cc8f8dde229b3b0fb1694fb0e",
+      "55274782250a49d51be62f6227c8daa093627227",
+      "2f073ba7e707efd2aa4d12c5c95ce0a9d8ae4216",
+      "d0986b1e17fa4018a32c9c9d9beaf007e7449bc4",
+      "86d7a2cbbb6fa2888cef98607f7bc4b67900a183"
+     ]
+    },
+    {
+     "title": "Crafted Spiritcaller Leggings, Grips, Spaulders and Treads take their December 14 stats: critical strike, hit and expertise in place of some Agility, Stamina and Intellect",
+     "kind": "game",
+     "classes": [
+      "Shaman"
+     ],
+     "source": {
+      "label": "wago.tools hotfixes",
+      "url": "https://wago.tools/hotfixes?product=wowf"
+     },
+     "commits": [
+      "78fb58a566983987aa8cc8f47ce85efa915cf20e"
+     ]
+    },
+    {
+     "title": "Presets re-tuned for the December 15 changes: Arms takes Spearing Strike, warriors use Goblin Sapper Charge on cooldown, Holy Paladins lean on Holy Shock, and the Restoration Shaman tank healer adds a Riptide on the most hurt",
+     "kind": "rotation",
+     "classes": [
+      "Warrior",
+      "Paladin",
+      "Shaman"
+     ],
+     "note": "Arms casts Spearing Strike after Mortal Strike and Slam, about +50 DPS at 180 s; Fury leaves it out. The Holy Paladin raid healer casts Holy Light at the most hurt with Divine Favor.",
+     "commits": [
+      "670f1fc907d12f4e56c7e44595aeeae933ec00bb",
+      "a8a2c5d730d4ba751b0e57ffbd7a07ce8bcdc834",
+      "4e4d72582372927b6d34d0d9ed33b2af6ba60b0e"
+     ]
+    },
+    {
+     "title": "Totem of the Maelstrom gives Maelstrom Weapon on 12.5% of landed Lightning Bolts at 5/5",
+     "kind": "sim",
+     "classes": [
+      "Shaman"
+     ],
+     "source": {
+      "label": "Warcraft Logs, WoW Forever",
+      "url": "https://forever.warcraftlogs.com/"
+     },
+     "note": "It used half a main hand swing's chance, about 29% with a slow two-hander. Forever's Warcraft Logs show about 12.4% over 14 wearers, with no link to weapon speed. Totem of Rage now edges it out for Enhancement.",
+     "commits": [
+      "212921731308656d07c9d1b59f42669954adbbf2",
+      "4622616c560bfa108454fa6cc18e65f8991e0ca9"
+     ]
+    },
+    {
+     "title": "Proc rates: Abysswalker Greathammer 1.5, Wyr'raendor 2 and Treant's Bane 2.05 a minute per landed hit, Prism of Duality 2.8 a minute, and Infernal Lasso shares the burst trinket cooldown",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs, WoW Forever",
+      "url": "https://forever.warcraftlogs.com/"
+     },
+     "note": "The earlier weapon rates were counted per minute of fight time, which read 45 to 60% high for shamans, whose Windfury and Stormstrike hits each count as a swing. Prism of Duality was a guessed 1 a minute. Infernal Lasso now shares its 12 sec cooldown with Blackhand's Breadth and the other burst trinkets.",
+     "commits": [
+      "8c510b630bbed6a67af3d2c29a146d977bb9a9a5",
+      "562efc85300e690e3df2aed1724ccf92578dc6d2"
+     ]
+    },
+    {
+     "title": "Creature type bonuses: Eskhandar's Pelt gives 15 attack power against Humanoids, Flickerstep Treads 33 against Elementals, Webwoven Sash 28 spell damage against Beasts, and other Phase 1 bonuses take their current values; Cannonball Runner fires as seen in combat logs",
+     "kind": "sim",
+     "note": "Most Phase 1 creature type bonuses went up, like Abysswalker Greathammer's 33 to 36; Phantomspeaker Mask gets its Haunted bonus. Cannonball Runner fires 6 shots of 85 to 139 Holy damage, twice against Undead. A boss with no creature type is unaffected.",
+     "commits": [
+      "5c5f977793946041881b59f98fa1aa1949c705a1",
+      "34aba7d9d43192cdf70b232c588c2d26aa7b9dc2"
+     ]
+    },
+    {
+     "title": "Tier 1 set bonuses: the four Grovekeeper sets give their bonuses, and Battleplate of Glory's four-piece adds 1.2% expertise",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Warrior"
+     ],
+     "note": "Grovekeeper pieces counted no set bonus until now. Grovekeeper Rage gives 7 Defense at two pieces and 1.2% expertise at four, Grovekeeper Raiment 10 Spirit, healing and Swiftmend's shorter cooldown.",
+     "commits": [
+      "c95dc9a95aac7641c0b0c088187f8d31c4d47752",
+      "af5bad114c78ab8791515372c8225abbf9606e4a"
+     ]
+    },
+    {
+     "title": "Tier 1 helms and shoulders and Manaflare Crown are open to Alliance characters again",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+     ],
+     "note": "Their token turn-in quests had been read as Horde only, but the tokens drop for both factions.",
+     "commits": [
+      "d3ea0df07c3e6742dd45880f6893a9d360713e91",
+      "4b42a10b06e37a1cb950cd97ccee9f71389ad9c3"
+     ]
+    },
+    {
+     "title": "Drop sources found for 17 Phase 1 raid items",
+     "kind": "gear",
+     "moves": false,
+     "note": "Picks with no known source yet are still marked under each preset's gear.",
+     "commits": [
+      "1a70afbafb2233d2f47b1b5e2e92aa09d55cb1ca",
+      "a4c549afc49d067cb7fbc5c24a6cfd26b6c1d6af",
+      "3d018faf006faaaccadf19e313c43495b217d6dd",
+      "75026dff06debcf6b8439cbe70c4212e8674de9c"
+     ]
+    },
+    {
+     "title": "Druid Phase 1 lists for Balance, Feral and every bear goal on the new raid gear; the bears wear five Grovekeeper Rage pieces",
+     "kind": "gear",
+     "classes": [
+      "Druid"
+     ],
+     "note": "Restoration keeps its list: six Grovekeeper Raiment pieces score within noise of it. The Horde copies wear the same picks.",
+     "commits": [
+      "cb3071b407a451d708fe4a664b31e5fee0a19913",
+      "52fc5c5324cece49bd8cafb6b2212e571254b7b4",
+      "85327842571b5858c7b9b7eb155fdc5e097bd331",
+      "9b434343d379957a82b2d8374c0d62da20e532f8",
+      "4bb371b11719f61bcc44377295acd0e2b53094ea",
+      "d62d93133f7abd20a1348fc69470f5f707a9c4da",
+      "6ad14c9c7bf3a3ba2223c2015455872683764a80",
+      "bcdbcc3a019b91d10677b72c7725021a83846184",
+      "09b7df312bd238188b2ab14d04c61536aa75ec0e",
+      "3044f0e9d11d27410fd7ce53d8c2458981d7309d",
+      "544f2bbba958c0d6ddd548673f02a61bfc9854ab"
+     ]
+    },
+    {
+     "title": "Hunter Phase 1 lists re-picked on the December 14 raid items: Beast Mastery, Lone Wolf and Survival on five Wildstalker pieces",
+     "kind": "gear",
+     "classes": [
+      "Hunter"
+     ],
+     "note": "Marksmanship wears two. Survival gains the most, about 90 DPS at 180 s.",
+     "commits": [
+      "f28c471fedf4deb0fd71b8bf99d259b63b915281",
+      "00c8bab49d5b2d86c1458460d0acf1b6dc18b175",
+      "731cbe33bea4444cea18eca903798fb422f33f04",
+      "1b44648c1f7c805d4fb93487bf2df8e6854c3e66",
+      "455e32a564f896f2bffb12d557367c48ddc5eb77",
+      "351ed5c33a588edf403d1ada173da0bb230e591e",
+      "2735ff5acce18f3fecc37487e6f684189e1d1844",
+      "0e4f939beff0c7a9fe4eccc7ea9e8c0be2ef3abe"
+     ]
+    },
+    {
+     "title": "Mage Phase 1 lists re-picked on the December 14 raid items: Fire, Frost and Frostfire on five Manaflare pieces, Arcane on four",
+     "kind": "gear",
+     "classes": [
+      "Mage"
+     ],
+     "commits": [
+      "7f192770a1b389d44e8a289ba2692f9b0de89942"
+     ]
+    },
+    {
+     "title": "Paladin Phase 1 lists re-picked: Retribution takes Abysswalker Greathammer and Hand of Justice, Protection Max threat moves onto Justice Battleplate",
+     "kind": "gear",
+     "classes": [
+      "Paladin"
+     ],
+     "note": "Holy keeps its list.",
+     "commits": [
+      "c9b935431c3b08fcd4d12618a1b5cbde943e9da3",
+      "1a4be697454335be3d04d30c86f49d9291e890a3",
+      "c6578274bbb0c88c880b40c0b10052f38b5404c3",
+      "53b081a3f1e4a0fc05178a2cbe74c6808fcb8089",
+      "bbfe90b1aae6e2fc9e2be4777bbbac759682a322",
+      "dae49da6bbac1b58e921b7dabf8927e216313f61",
+      "13451bf42a81aece09fa073843431851ad2940f4",
+      "aa81394e74879c0634f9291fc8f39dc00b19a808",
+      "8cbe8f34e2850b9ea799b07eddd58abae3b21dca"
+     ]
+    },
+    {
+     "title": "Priest Phase 1 lists: Holy on the six-piece Vestments of Conviction, Discipline, Shadow and Smite on the new raid gear",
+     "kind": "gear",
+     "classes": [
+      "Priest"
+     ],
+     "note": "Holy and Discipline wore their Phase 0 lists until now. Smite does better with its Virtuous set broken down to two pieces.",
+     "commits": [
+      "e5ee040ec7a95a38d24eb3906d3c7cc7b4bc7a63",
+      "26805ffbaedc89f71a01ad535c9287d7aa64246d",
+      "af066581a343a6ee6626c15a9723711a4d51f585",
+      "273cd750d759a8347f1a8417b03bebdbe896b820",
+      "41041aee6789902e7783862c537d240632ef964c",
+      "2f5e0241d1cf52ba452f088fb3a0462909dfcb6a",
+      "222500ee1bf27e7bf2156ac7d534ff98ae356931",
+      "cac8e13dd333dc0753de67d7f0d159c932bb0ebb",
+      "249d8c14d213f6e00d345941df2bd7441c222d91",
+      "bfa6c32d05d81f355039f137e9ba8557be626149",
+      "fbce6abb35e4e816e4cf68f4ee6e25238c3756d0",
+      "dba3a3897b92fbd84668f8c97466b03d2acf4f42",
+      "f6d2ecedb7a1540ec79a19060fbee3a8f00abe6e",
+      "0b7edb52f963a123f23845029be412e9754ada88",
+      "05c3c25a94ce6b61adffcc12e5757d1e3aeb421d",
+      "7689f8d72e69ef5164f289775c1304f73c332faf",
+      "74d9ac746a01f7f34d662820e9ffbf3be6963844",
+      "d65f34daca2796d7a40fd53a015fbfdcbc059da8",
+      "3c6b1cf6498dd3a875ee198f284706e386895664",
+      "6e1ae61f46832ec4042d51c31932a8ae050def3c",
+      "57bdb15128621e6bdfc696439ad34ab4ab9f47fb",
+      "ee3ad596b5ffa07db64e015dab7d6ada0e9fb740",
+      "d6049eda17a2c1dad597ce44942690a2a53179d8",
+      "5ec8825c2cff7f90406e502b4491b940b6790401",
+      "af35e8b67a55a2aecc4b51a84c28ba06bde6b2e0"
+     ]
+    },
+    {
+     "title": "Rogue Phase 1 lists re-picked on the December 14 raid items, keeping five Grimstitch pieces",
+     "kind": "gear",
+     "classes": [
+      "Rogue"
+     ],
+     "commits": [
+      "7a0197b8d6071e375adc34519d12998f9544536d",
+      "2ba793a58dbcac62478c2376296458e0bd694ce5",
+      "07e5a1011c0f939a3ba0e0e92ecae066cea05cba",
+      "60392fd9dd7342a52651ddeb046a5053a3e34816",
+      "8e994a6338043b18aeae58ecccdde9c64599070b"
+     ]
+    },
+    {
+     "title": "Shaman Phase 1 lists re-picked: Enhancement on five Spiritcaller pieces with Thaloruun, Elemental, Warden and Restoration on the new raid gear",
+     "kind": "gear",
+     "classes": [
+      "Shaman"
+     ],
+     "note": "Enhancement values its on-use items over a 240 sec raid fight: Prism of Duality joins Heart of Wyrmthalak and Totem of Rage replaces Totem of the Maelstrom.",
+     "commits": [
+      "04c613baefd4c59585ff20e5295007b678499ae6",
+      "d2d0bbe65f3debda70911d0c4997830725377b5d",
+      "e139ffbb0589fde2dced5eeb21665b69748b37e7",
+      "b1083a947319ab9f2e1685ebb6a2ea92bd803632",
+      "cc8c8da62d57296f640fb9e0b5ee178995763cb9",
+      "85b584768a4a4e44cf8567da9983090c3fab1d49",
+      "6a313d2d0d0c8ce3a8819ce9e6fda3361bd65b56",
+      "485502c269304223609a39b4267ed1671be0357f",
+      "6fae338ffc54d9b732d7ced416e13569efa8eea2",
+      "e59c4f98cc8d2160f456e8c30d07d9a85317f20a",
+      "3c87b790c0c82be3c52999909da5b8c727a6bb23",
+      "a6294680ab5407820a51835ad2e0ffb392855502",
+      "86898475aa9ec55ab8bd795ee78ae5399df798da",
+      "aa74cab240605164a93a6f5293c0297ff7395d95"
+     ]
+    },
+    {
+     "title": "Warlock Phase 1 lists re-picked: Shadow Bolt Affliction, Demonology and Destruction drop the Demonheart four-piece, Fire Destruction keeps five pieces",
+     "kind": "gear",
+     "classes": [
+      "Warlock"
+     ],
+     "commits": [
+      "fb33d4d8880d9068264cf3e092c68536a13eed1c",
+      "2cfe7d81b3557a486b8e98a1b79d4586dd917760"
+     ]
+    },
+    {
+     "title": "Warrior Phase 1 lists re-picked: Arms keeps the Battlegear of Glory four-piece, Fury drops to two pieces for Warplate of Burden, and Protection keeps its sets",
+     "kind": "gear",
+     "classes": [
+      "Warrior"
+     ],
+     "commits": [
+      "22ac0e19a5f3c26bd4da5c1a4f7a34909eaa8e8c",
+      "e9f6c278b4767de0611cb4307cfde42120ebda75",
+      "4884b1d5dd903c3999b2e4320145e02bfa68bf53",
+      "a1dfe6c012d304a983e39c235523f6f3cf5aaf20",
+      "c04ab0edd7a5eb22d0f415f4d7e83d7b37d884f2"
+     ]
     }
    ],
    "internal": [
@@ -10825,6 +11185,166 @@
     {
      "commit": "95f87be10ee6ce9a2e8fc06405e0d1ab1b84ce3e",
      "why": "dungeon healing sim and leveling plan, not a report build"
+    },
+    {
+     "commit": "888f1c01fb34596b4cca266670e1643c6977b3c2",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "7100f9958d78bf15adb5de502c1697c77d6f6f3a",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "ca4b800414478b39b759f8719c6b02824f3187ad",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "cab42dcfe50c57d4b885b30ba4650456524934e6",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "01d4fd77c329d81c8bc2306c02382d87e546b83a",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "4aff581d950f04ff6bd69eb1d566ef5d3edd4810",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "1c3d0081c263ed0165fa498bfa31b86b16cbd6f1",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "ee1afce5bd6f5e0c5afcb7a2d0576f5e774fccdf",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "a889fe9e62bdaa05118a54fa7e1dbaac5be31b0f",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "9bd2918102dfda8f8a60c31589d07063e53e51da",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "8be98ebf1f3ea2be62f058f608c64dd106f51c76",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "aa97fa00532bb3d93e6737b89f5ab7aa7f0c786e",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "b6edc52e17689dc634b055b8e3084580bd4787d5",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "3bacf7c5ba1a2396dc20655684b9f9923072d5fc",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "07f9dac8f7e08201161b5642b678e232287d46f6",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "1d2afdd646df5242bdd13d751967526bb47e45fb",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "eedb6532d437ed0a47a2e36c107b2c5d8c5a2dac",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "415766a22968d56574188b7437d2df7ecebbad4d",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "0891a87e8320484020d91ac5e37a0ed772239cd2",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "35056d9be6b0a1fde0add1b01dcd2744fa2bc6c4",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "103a1b8d9f3fb5442619e340514a0a8a1152457f",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "9cec73f6b1866934ca5730fd36d759ab7ffa5e13",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "a498bb6b1e505641a7cb8a54c931a295fbec669d",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "b106c8c0a3c559d743941bfcf00be6618387c871",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "ee790d2a548a6fb2b835a3c92d3a36776504cdbd",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "3c00a7d41599aa81c943a750cc2de35777d302da",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "33d37cea33ab42c2965d77fecf5df07d6b6bb136",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "1661eddf4a6604795bfffbd571942a6b70879c24",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "64c76c5347ae7a124faa1a03d87288186457729b",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "4a38417c980a9a82b230ebf3333a010ee7ca5484",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "227ac4a9e4495e227a2cb453b77b44bf88af2660",
+     "why": "gear search item pool and content tags; the class list lines carry their moves"
+    },
+    {
+     "commit": "a2f5759679559a1b97e2a374df018e41ff0a0825",
+     "why": "gear search tooling; no preset moves by itself"
+    },
+    {
+     "commit": "25cf388678098d23c46ae3599f4a98a8853b8c35",
+     "why": "gear search tooling; no preset moves by itself"
+    },
+    {
+     "commit": "81c36866ff304de96b3ecd8db2f1c76c5c7220d4",
+     "why": "gear search tooling; no preset moves by itself"
+    },
+    {
+     "commit": "a34e0537a2610537a87c0ab5dfc3c4b9fb60f6eb",
+     "why": "guide items for the gear search's recall check; no pick moves"
+    },
+    {
+     "commit": "ca02ef8955f94df40b4a9460c8449d448bce94ca",
+     "why": "guide items for the gear search's recall check; no pick moves"
+    },
+    {
+     "commit": "253fcdb0bafa4e21453f11d699686a9f65337e9b",
+     "why": "guide items for the gear search's recall check; no pick moves"
+    },
+    {
+     "commit": "cf3f273201350aa986dd15154fb36d1560ff58de",
+     "why": "guide items for the gear search's recall check; no pick moves"
+    },
+    {
+     "commit": "f7fa14c6e3c609435229a9f6dff54e61fcb98e81",
+     "why": "code comment and docs only"
+    },
+    {
+     "commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
+     "why": "test expectations only"
     }
    ],
    "source": {
