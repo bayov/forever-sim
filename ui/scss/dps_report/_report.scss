@@ -4846,6 +4846,11 @@ dialog.fv-about-modal {
 .fv-row-name .fv-badge {
 	margin-left: 0.35rem;
 	font-size: 0.65rem;
+	// a long badge gives way before the name does: its tooltip has the whole text
+	flex: 0 1000 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 // a tank that dies too often at the healing real raids gave their tank
