@@ -434,8 +434,9 @@ func TestForeverWardenImprovedStormstrikeReset(t *testing.T) {
 
 // TestForeverWardenTank runs the tank bench's Balanced Warden (tools/tankbench/req/shaman_warden_balanced.json)
 // against its boss with a stand-in healer and checks that it tanks: the boss attacks it, it blocks with its
-// shield and parries with Spirit Weapons, its rotation's abilities go out, Lightning Shield and Stoneskin stay
-// up, Rockbiter's threat is on its swings, and the tank score replays every iteration.
+// shield and parries with Spirit Weapons, its rotation's abilities go out, Stoneskin stays up and Lightning Shield
+// never does (the preset casts none, docs/tank_sim.md), Rockbiter's threat is on its swings, and the tank score
+// replays every iteration.
 func TestForeverWardenTank(t *testing.T) {
 	data, err := os.ReadFile("../../../tools/tankbench/req/shaman_warden_balanced.json")
 	if err != nil {
@@ -493,10 +494,11 @@ func TestForeverWardenTank(t *testing.T) {
 	for _, a := range m.Auras {
 		uptime[a.Id.GetSpellId()] = a.UptimeSecondsAvg / seconds
 	}
-	for id, name := range map[int32]string{10405: "Stoneskin", 10432: "Lightning Shield"} {
-		if uptime[id] < 0.8 {
-			t.Errorf("%s up %.0f%% of the fight, want it kept up", name, 100*uptime[id])
-		}
+	if uptime[10405] < 0.8 {
+		t.Errorf("Stoneskin up %.0f%% of the fight, want it kept up", 100*uptime[10405])
+	}
+	if uptime[10432] > 0 {
+		t.Errorf("Lightning Shield up %.0f%% of the fight, want none: the preset doesn't cast it", 100*uptime[10432])
 	}
 	if m.Threat.Avg <= 0 || math.IsNaN(m.Dtps.Avg) || m.Dtps.Avg <= 0 {
 		t.Errorf("TPS %.0f and DTPS %.0f, want both above 0", m.Threat.Avg, m.Dtps.Avg)
