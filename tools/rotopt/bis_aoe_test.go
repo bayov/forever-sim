@@ -49,18 +49,29 @@ func TestUseValuesAgainstMobs(t *testing.T) {
 	s := &searcher{setup: setup, template: fixedRotation{setup.player().Rotation}, durations: []float64{180},
 		iterations: 300, useScores: true, cache: map[string]result{}}
 
-	score := func(targets int) result {
+	// score also gives the DPS of the run at the fight length, from the cache. dps-useSum would
+	// round it off: (x+a)-a isn't always x in floats.
+	score := func(targets int) (result, float64) {
 		s.useTargets = targets
 		s.cache = map[string]result{}
-		return s.scoreAll([]*pendingScore{s.prepare(nil)})[0]
+		r := s.scoreAll([]*pendingScore{s.prepare(nil)})[0]
+		if len(s.cache) != 1 {
+			t.Fatalf("%d runs at the fight length, want 1", len(s.cache))
+		}
+		var fight float64
+		for _, c := range s.cache {
+			fight = c.dps
+		}
+		return r, fight
 	}
-	boss, mobs := score(0), score(4)
+	boss, bossFight := score(0)
+	mobs, mobsFight := score(4)
 	if len(setup.request.Encounter.Targets) != 1 {
 		t.Fatalf("the setup's encounter has %d targets after the runs, want 1", len(setup.request.Encounter.Targets))
 	}
 	// The part at the fight length is the same run, to the last digit.
-	if a, b := boss.dps-boss.useSum, mobs.dps-mobs.useSum; a != b {
-		t.Errorf("the 180s part against the boss %.4f and with the uses on 4 mobs %.4f, want the same", a, b)
+	if bossFight != mobsFight {
+		t.Errorf("the 180s part against the boss %.17g and with the uses on 4 mobs %.17g, want the same", bossFight, mobsFight)
 	}
 	lighter, pummeler := int32(common.SmokeysLighter), int32(common.ManualCrowdPummeler)
 	t.Logf("Smokey's Lighter's use %+.1f on the boss, %+.1f on 4 mobs", boss.uses[lighter], mobs.uses[lighter])
