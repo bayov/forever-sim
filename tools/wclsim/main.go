@@ -291,19 +291,13 @@ func (ctx *context) run(r *record) *result {
 	res.Preset, res.Warnings = ctx.sim(b.request(nil))
 	logBuffs := b.withLogBuffs(r, ctx.uptime, res)
 	res.LogBuffs, _ = ctx.sim(b.request(logBuffs))
-	// A log with no pet damage (Warcraft Logs left the pets out) is compared with the sim's
-	// owner alone.
-	compared := func(d simDps) float64 {
-		if r.PetBossDamage == nil {
-			return d.Dps - d.PetDps
-		}
-		return d.Dps
-	}
+	// Warcraft Logs' damage table counts a pet's damage in its owner's total (a warlock's entry
+	// lists its pets, a hunter's doesn't even list them), so a log with no pet_boss_damage of
+	// its own is compared with the sim's owner and pets together. Leaving the pets out made
+	// Beast Mastery look 13% above the sim while its owner and pet together sit at about 77%,
+	// as Lone Wolf does.
+	compared := func(d simDps) float64 { return d.Dps }
 	res.ComparedTo = "total"
-	if r.PetBossDamage == nil && res.Preset.PetDps > 0 {
-		res.ComparedTo = "owner"
-		res.Fallbacks = append(res.Fallbacks, fmt.Sprintf("pets: the log has no pet damage, so the ratio is against the sim's owner alone (its pets do %.0f DPS)", res.Preset.PetDps))
-	}
 	if d := compared(res.Preset); d > 0 {
 		res.Ratio = res.LogDps / d
 		res.RatioActive = res.LogDpsActive / d
