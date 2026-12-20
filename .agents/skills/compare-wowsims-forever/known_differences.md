@@ -33,17 +33,15 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   (Seal of Command's totem roll, Judgement of Command's one weapon roll, Destiny) left Retribution +10.0
   and Holy Shock Ret +9.9: the totem's strike (about 10, 7.6), Judgement of the Crusader (5.3 to 6.8), the
   Judgement wake-up and the queue window for theirs, against the chili (2.5 to 3.6) for ours.
-- **Shaman:** 2026-12-07 (ours 4c3d24eaf, theirs 97ea16a790, 20,000 iterations, the usual alignment):
-  Enhancement +12.1 (imp-gw +12.3, mana-tide +6.3, water-shield +7.7), all ±1.2; was -6.4 to -7.6 on
-  12-03. Level60, flips at 20,000: Brain Hacker's hit giving a Maelstrom stack in theirs 7.4, the queue
-  window 6.0, the miss floor and Maelstrom's damage beside Concussion 8.6 together (about 4 and 3 at
-  3,000) for theirs; Flurry from proc hits' crits 1.9 for ours; -8.0 left, the 12-01 rows (the totem's
-  strike for theirs, Blood Fury's weapon damage, Stormstrike's speed, Crusader for ours). Imp-gw wields
-  The Blackrock Slicer: its Wound giving a stack in theirs 17.5, Flurry 2.7 for ours, -16.2 left, the
-  same rows plus 499 mana a fight from Judgement of Wisdom (about 4.5 of Fire Nova; not the avoided
-  swings rule, which matches, likely Wound's hit rolling it in ours, not traced) and the chili
-  from Wound. Elemental not rerun; on 12-03 -0.2 (Mana Tide +1.0), its rank 9 Lightning Bolts (3.7 casts
-  to 2.4, mana) not traced.
+- **Shaman:** 2026-12-20 (ours 686b12c, theirs 784897e108, 20,000 iterations, the usual alignment; the converter
+  now maps Windfury Weapon's cooldown 16362 to their 439431, 2.1 for theirs, which the 12-07 numbers lacked):
+  Enhancement -29.6 (imp-gw -31.4, mana-tide -29.8, water-shield -29.5), all ±1.3; all four now wear the same
+  Phase 1 gear (Wyr'raendor, Spiritcaller's Rage, Totem of the Maelstrom), so Brain Hacker's and The
+  Blackrock Slicer's rows no longer apply. Level60, flips: the level 63 boss's dodge 23.8 (22.0 to 23.1 on the
+  others), Stormstrike's speed 4.8 and Blood Fury's weapon damage 3.8 for ours; Totem of the Maelstrom 4.9
+  for theirs (3.7 alone); -2.0 left with their queue window on (-3.5 to -4.0 on the others), mostly Windfury
+  Weapon hits about 1% bigger in ours, not traced (bonus AP 333 and Elemental Weapons match). Was +12.1
+  (imp-gw +12.3, mana-tide +6.3, water-shield +7.7) on 12-07. Elemental not rerun; on 12-03 -0.2.
 - **Druid:** Feral -34.8 (duty -34.9): Shadowmeld into Ravage 19.3, Darkmoon Card: Maelstrom 6.7, and
   Ferocious Bite and Shred 14.6 (Energy after the Ravage, not split further) for ours, the totem bundle 4.7
   for theirs; adds up. Balance -3.5 (duty -1.7), Balance Wrath -8.5 (-6.5) with push 114344 in both; on
@@ -70,6 +68,7 @@ assumption key), **Evidence** (ours on evidence), **Choice** (engine or fight, n
 | Windfury Totem's attack, after the Nov 13-14 hotfixes | A white extra swing: glances, procs Unbridled Wrath, Reckless Swings and Omen of Clarity; since 2026-11-22 it spends no Flurry and opens no Bloodthrill (Settled) | A main-hand special: never glances, spends no Flurry, procs none of those but Unbridled Wrath (their 91aeeeebb3, push 114060; Unbridled Wrath hears it as a swing, EV-0136, `talents_fury.go:75-89`) | Glancing and the hit table matched since 2026-12-07: the user's logs (Nov 14 to Dec 1) have the strike never glance, so ours takes the special table (notes.md All classes). The procs stay white in ours, and the logs agree: Reckless Swings and Omen of Clarity follow it like a white swing's (settled 2026-12-07, ours right). Before (the whole bundle) for theirs: 2026-12-03 Survival 25.7, Seal Fate Swords 20.3, Feral 4.7 (the whole bundle: no glance, Flurry, Omen, +246); 2026-12-01 Fury 48.3, Fury 2H 28.8, Arms 20.0, Combat Swords 24.5, Subtlety 23.0, Seal Fate Daggers 17.6, Mutilate 17.5, Combat Daggers 16.3, Retribution about 10, Holy Shock Ret 7.6, Enhancement 6.4 |
 | Windfury Totem's +246 attack power | A buff with 2 charges, so the next swing or ability after the extra attack takes it too (`sim/core/buffs.go:2112-2117`) | On the extra strike only (`sim/core/buffs/drivers.go:253-320`) | Ruling (2026-11-15, kept 2026-12-01), Open for a log. For ours (2026-12-01): Fury 3.8, Fury 2H 2.8, Arms 2.9, Dragonkin 2.7, rogues 1.6 to 2.6, Survival 3.0. With Blood Fury's weapon damage it is the "physical hits bigger in ours" of the 2026-11-22 gaps: flipped, Subtlety's white hits went from 0.66% bigger to 0.02%, Fury's and Arms' from 1.2% to 0.2% |
 | Raid damage taken | 2 hits a minute of 1,500 (standards 24) | None | Choice. `--no-raid-damage`. Rage (2026-12-01): Fury 19.3, Fury 2H 23.0, Arms 16.5, Dragonkin 18.3. Casters and hunters in their tables |
+| A level 63 boss's dodge at full weapon skill | 4.6% (6a3431b8, 2026-12-13, Warcraft Logs: 47 parses, 17,798 attacks) | Classic's 6.5% (`sim/core/target.go:589`), no evidence of their own | Their bug (the logs), not reported. 2026-12-20: Enhancement 22.0 to 23.8 for ours |
 | Off-GCD items (Thistle Tea, Cold Blood, Bloodrage) | Fire when the rotation says | Only at the next GCD check; Thistle Tea at energy <= 0 never fires | Choice. For ours (2026-12-01): Thistle Tea Feral 18.7, Seal Fate Daggers 15.9, Combat Swords 12.8, about 1 elsewhere; Bloodrage on Arms about 6 (2.7 casts to 2.1). Cold Blood's 1.0 a fight to 0.35 was the converter (fixed 2026-11-15, now 1.0 both) |
 | Judgement of Wisdom on avoided white swings | Landed swings only under Forever since bd7029410 (2026-11-22, `sim/core/debuffs.go` newJudgementOfWisdomAura) | Landed swings only (their 9f254e8d87, a level 41 log) | Matched, settled 2026-12-07 by the user's logs (0 of 501 avoided swings paid, 1,277 of 2,604 landed; notes.md Paladin). The 499 mana a fight ours had over theirs on Enhancement imp-gw was The Blackrock Slicer's Wound hit rolling it in ours (1.6 DPS, not 4.5); matched since 2026-12-07 too: an item's strike pays nothing (`SpellFlagItemProcHit`; Brain Hacker logs, 0.07 a hit against 0.5) |
 | Blood Fury's weapon damage | +10% of weapon average damage beside +10% AP (beta sheets, logs) | AP only | Settled 2026-12-09 on the user's live logs (notes.md All classes): white swings 1.0970 ± 0.0020 under it (ours 1.100, theirs 1.059), weapon part 1.00 ± 0.02 of ours. Their bug, not reported. For ours: 2026-12-01 Fury 3.7, Fury 2H 4.4, Arms 4.0, Dragonkin 4.2, Survival 1.7; 2026-11-24 Combat Swords 4.5, Enhancement 3.7, Beast Mastery 1.8 |
@@ -141,6 +140,7 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 | Raid damage taken | Pushes back casts | None | Choice. Elemental 6.1 (2026-11-22) |
 | Lightning Shield's orbs | Paced differently (not traced) | | Choice (pacing). Elemental 0.3 for theirs (2026-12-01) |
 | Totem ranks | Trainer (Strength of Earth 42, Grace of Air 77) | AQ books' (53, 89) | No AQ books at launch (assumed) |
+| Totem of the Maelstrom's Maelstrom Weapon stacks | A stack on 12.5% of landed Lightning Bolts (`sim/shaman/talents.go:680-704`, Warcraft Logs 248 of 1,998, 2026-12-19) | Half the talent's PPM priced on the main hand's speed, about 31% on a 3.7 s weapon (`sim/shaman/item_totems.go:85-94`), no evidence file | Their bug (the logs), not reported. 2026-12-20: Enhancement 3.7 to 4.9 for theirs |
 
 Gone since 2026-12-01: Windfury Weapon beside Windfury Totem (its hits roll no totem now, Melee table),
 Revelation on the fire totems' attacks and on Lightning Overload's copies, and Magma Totem's last pulse

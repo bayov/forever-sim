@@ -144,7 +144,8 @@ def ench(v):
     if o['effectId'] == v and any(e['effectId'] == v for e in TE): return v
     st = {SMAP.get(i): x for i, x in enumerate(o.get('stats', [])) if x}
     for e in TE:
-        if e['name'] == o['name'] and all(e['stats'][k] == x for k, x in st.items() if k is not None):
+        es = e.get('stats') or dict(enumerate((e.get('unitStats') or {}).get('stats', [])))
+        if e['name'] == o['name'] and all(es.get(k, es.get(str(k), 0)) == x for k, x in st.items() if k is not None):
             return e['effectId']
     raise SystemExit(f'enchant {v} ({o["name"]}): no match in theirs, add it to ENCH')
 equip = [{k: (ench(v) if k == 'enchant' else v) for k, v in it.items()} for it in p['equipment']['items']]
@@ -154,7 +155,7 @@ for slot, nid in SUFFIX_SWAP.items():
 # Consumables: our enum name -> their item id. A new one is looked up in theirs' database by name.
 C = {'FlaskOfNaturalAggression': 274274, 'FlaskOfNaturalPrecision': 274275, 'FlaskOfNaturalAccuracy': 274273,
      'FoodFlankAuPoivre': 250069, 'ElixirOfTheMongoose': 13452, 'GreaterMagebloodElixir': 250341,
-     'ElixirOfGreaterIntellect': 9179, 'ElixirOfFerocity': 250350, 'JujuMight': 12460, 'GroundScorpokAssay': 8412,
+     'ElixirOfGreaterIntellect': 9179, 'ElixirOfFerocity': 250350, 'JujuMight': 12460, 'JujuPower': 12451, 'JujuFlurry': 12450, 'GroundScorpokAssay': 8412,
      'MajorManaPotion': 13444, 'MajorFrenzyPotion': 250943, 'ConjuredDemonicRune': 12662,
      'ConjuredRogueThistleTea': 7676, 'SapperGoblinSapper': 10646, 'ExplosiveEZThroDarkBomb': 260817,
      'ExplosiveEZThroThoriumGrenade': 260816, 'ExplosiveDenseDynamite': 18641, 'ExplosiveThoriumGrenade': 15993,
@@ -341,6 +342,10 @@ elif klass == 'ClassShaman':
         if t_: return t_
         if n.get('spellId') == 26297:  # Berserking: ours keys the shaman's 26297, theirs Forever's 20554
             n = {k: v for k, v in n.items() if k != 'tag'}; n['spellId'] = 20554
+        # Windfury Weapon's cooldown: ours keys the imbue's rank (16362), theirs the passive trigger 439431.
+        aic = n.get('auraInternalCooldown')
+        if aic and (aic.get('auraId') or {}).get('spellId') in (8232, 8235, 10486, 16362):
+            n = {'auraInternalCooldown': {**aic, 'auraId': {'spellId': 439431}}}
         return n
 elif klass == 'ClassMage':
     mo = p['mage'].get('options', {})

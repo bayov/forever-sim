@@ -127,7 +127,7 @@ Theirs registers only some ranks; `remap()` moves ours.
   difference is the AQ ranks' worth). Raptor Strike's queue is tag 3 in ours, tag 1 in theirs.
 - Warrior: Whirlwind is cast as its main hand copy, tag 14 (untagged it never casts, about 100
   DPS on Fury). Charge has no rank. Berserking 20554.
-- Shaman: Berserking 20554; every rank our rotations cast.
+- Shaman: Berserking 20554; every rank our rotations cast. Windfury Weapon's cooldown, which our Stormstrike line reads with `auraInternalCooldown` of 16362 (or another rank), is their 439431 (2026-12-20; unmapped, theirs cast Stormstrike off-cycle, 2.1 DPS). Their enchants keep stats in `unitStats.stats` since about 2026-12-19.
 - Mage: Berserking 20554; only Frostfire Bolt's top rank, so a downranking line (about 1 DPS)
   never casts there.
 - Warlock, priest, druid: every rank our rotations cast.
