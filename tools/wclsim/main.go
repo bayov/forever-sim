@@ -51,6 +51,7 @@ func main() {
 	uptime := flag.Float64("uptime", 50, "a buff or debuff counts as up from this uptime percent")
 	only := flag.String("only", "", "sim only the records whose name contains this")
 	variation := flag.Float64("variation", 0, "fight length variation in seconds")
+	flag.BoolVar(&strictUptime, "strict-uptime", false, "in the log-buffs sim, turn in-combat raid buffs off when buff_uptime lacks them even if it has none of the raid's buffs")
 	skip := flag.String("skip-specs", "Protection,Restoration,Holy,Discipline,Guardian,Warden,Justicar", "specs left out (tanks and healers)")
 	flag.Parse()
 	if *in == "" {
@@ -237,9 +238,10 @@ type result struct {
 	LogDpsActive  float64  `json:"log_dps_active"`
 	Preset        simDps   `json:"sim_preset_buffs"`
 	LogBuffs      simDps   `json:"sim_log_buffs"`
-	ComparedTo    string   `json:"compared_to"`     // "owner" when the log has no pet damage: the ratios leave the sim's pets out
-	Ratio         float64  `json:"ratio"`           // log DPS / sim DPS with the preset's buffs
-	RatioLogBuffs float64  `json:"ratio_log_buffs"` // log DPS / sim DPS with the log's buffs
+	ComparedTo    string   `json:"compared_to"` // "owner" when the log has no pet damage: the ratios leave the sim's pets out
+	Ratio         float64  `json:"ratio"`       // log DPS / sim DPS with the preset's buffs
+	RatioLogBuffs float64  `json:"ratio_log_buffs"`
+	RatioActive   float64  `json:"ratio_active"` // log DPS over the player's active time / sim DPS with the preset's buffs // log DPS / sim DPS with the log's buffs
 	MissingItems  []string `json:"missing_items"`
 	Enchants      []string `json:"enchant_notes"`
 	Fallbacks     []string `json:"fallbacks"`
@@ -304,6 +306,7 @@ func (ctx *context) run(r *record) *result {
 	}
 	if d := compared(res.Preset); d > 0 {
 		res.Ratio = res.LogDps / d
+		res.RatioActive = res.LogDpsActive / d
 	}
 	if d := compared(res.LogBuffs); d > 0 {
 		res.RatioLogBuffs = res.LogDps / d
@@ -338,6 +341,7 @@ func (b *built) request(buffs *buffSet) *proto.RaidSimRequest {
 		rsr.Raid.Buffs = buffs.raid
 		rsr.Raid.Debuffs = buffs.debuffs
 		rsr.Raid.Parties[0].Players[0].Buffs = buffs.individual
+		rsr.Raid.Parties[0].Players[0].Consumes = buffs.consumes
 	}
 	return rsr
 }

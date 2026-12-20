@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"sort"
 	"strings"
@@ -16,6 +17,7 @@ type buffSet struct {
 	raid       *proto.RaidBuffs
 	debuffs    *proto.Debuffs
 	individual *proto.IndividualBuffs
+	consumes   *proto.Consumes
 }
 
 // Where each aura of the log goes: "raid.", "ind." (the player's own IndividualBuffs) or
@@ -79,113 +81,228 @@ var bossAuras = map[string]string{
 	"crystal yield": "debuff.crystal_yield",
 }
 
-// withLogBuffs is the preset's buffs with every field we can map set from the log: on when an
-// aura for it was up at least `uptime` percent of the kill, off otherwise. Fields we can't map
-// keep the preset's value, and res says which.
+// The consumables a player's auras at the pull show, as "cons.<field>=<enum value>". An "id:"
+// key goes by the aura's spell, for a name a talent shares (Fire Power) or one that hides the
+// item (Greater Strength is Elixir of the Giants). Well Fed keeps the preset's food: Forever's
+// foods are new spells we don't tell apart, so only whether there was one counts.
+var consumeAuras = map[string]string{
+	"flask of the titans": "cons.flask=FlaskOfTheTitans", "distilled wisdom": "cons.flask=FlaskOfDistilledWisdom",
+	"supreme power": "cons.flask=FlaskOfSupremePower", "chromatic resistance": "cons.flask=FlaskOfChromaticResistance",
+	"flask of natural accuracy": "cons.flask=FlaskOfNaturalAccuracy", "flask of natural aggression": "cons.flask=FlaskOfNaturalAggression",
+	"flask of natural precision": "cons.flask=FlaskOfNaturalPrecision", "flask of natural swiftness": "cons.flask=FlaskOfNaturalSwiftness",
+	"well fed":               "cons.food=keep",
+	"elixir of the mongoose": "cons.agility_elixir=ElixirOfTheMongoose", "greater agility": "cons.agility_elixir=ElixirOfGreaterAgility",
+	"lesser agility":           "cons.agility_elixir=ElixirOfLesserAgility",
+	"greater mageblood elixir": "cons.mana_regen_elixir=GreaterMagebloodElixir", "lesser mageblood elixir": "cons.mana_regen_elixir=LesserMagebloodElixir",
+	"minor mageblood elixir": "cons.mana_regen_elixir=MinorMagebloodElixir", "mana regeneration": "cons.mana_regen_elixir=MagebloodPotion",
+	"juju power": "cons.strength_buff=JujuPower", "id:11405": "cons.strength_buff=ElixirOfGiants",
+	"elixir of the giants": "cons.strength_buff=ElixirOfGiants", "elixir of the grizzly": "cons.strength_buff=ElixirOfTheGrizzly",
+	"juju might": "cons.attack_power_buff=JujuMight", "winterfall firewater": "cons.attack_power_buff=WinterfallFirewater",
+	"distilled firewater":   "cons.attack_power_buff=DistilledFirewater",
+	"greater arcane elixir": "cons.spell_power_buff=GreaterArcaneElixir", "arcane elixir": "cons.spell_power_buff=ArcaneElixir",
+	"lesser arcane elixir": "cons.spell_power_buff=LesserArcaneElixir",
+	"shadow power":         "cons.shadow_power_buff=ElixirOfShadowPower",
+	"id:7844":              "cons.fire_power_buff=ElixirOfFirepower", "greater firepower": "cons.fire_power_buff=ElixirOfGreaterFirepower",
+	"id:21920":               "cons.frost_power_buff=ElixirOfFrostPower",
+	"elixir of nature power": "cons.nature_power_buff=ElixirOfNaturePower", "nature power": "cons.nature_power_buff=ElixirOfNaturePower",
+	"rumsey rum black label": "cons.alcohol=AlcoholRumseyRumBlackLabel", "gordok green grog": "cons.alcohol=AlcoholGordokGreenGrog",
+	"rumsey rum dark": "cons.alcohol=AlcoholRumseyRumDark", "rumsey rum light": "cons.alcohol=AlcoholRumseyRumLight",
+	"kreeg's stout beatdown": "cons.alcohol=AlcoholKreegsStoutBeatdown",
+	"spirit of zanza":        "cons.zanza_buff=SpiritOfZanza", "sheen of zanza": "cons.zanza_buff=SheenOfZanza",
+	"swiftness of zanza": "cons.zanza_buff=SwiftnessOfZanza", "rage of ages": "cons.zanza_buff=ROIDS",
+	"strike of the scorpok": "cons.zanza_buff=GroundScorpokAssay", "infallible mind": "cons.zanza_buff=CerebralCortexCompound",
+	"spiritual domination": "cons.zanza_buff=GizzardGum", "spirit of the boar": "cons.zanza_buff=LungJuiceCocktail",
+	"greater armor": "cons.armor_elixir=ElixirOfSuperiorDefense", "elixir of the phalanx": "cons.armor_elixir=ElixirOfThePhalanx",
+	"elixir of greater fortitude": "cons.health_elixir=ElixirOfGreaterFortitude",
+	"greater intellect":           "cons.intellect_elixir=ElixirOfGreaterIntellect", "elixir of the owl": "cons.intellect_elixir=ElixirOfTheOwl",
+	"elixir of the sages": "cons.spirit_elixir=ElixirOfSages",
+}
+
+// strictUptime (-strict-uptime) turns the in-combat raid buffs off when buff_uptime doesn't show them,
+// even when it shows none of the other players' buffs at all.
+var strictUptime bool
+
+// The raid buffs that go up in combat, not before the pull.
+var inCombatBuffs = map[string]bool{
+	"raid.battle_shout": true, "raid.trueshot_aura": true, "raid.leader_of_the_pack": true, "raid.moonkin_aura": true,
+	"raid.blood_pact": true, "raid.mana_spring_totem": true, "raid.grace_of_air_totem": true,
+	"raid.strength_of_earth_totem": true, "raid.totem_weapon_buff": true, "raid.retribution_aura": true,
+	"raid.devotion_aura": true, "raid.sanctity_aura": true, "raid.fire_resistance_aura": true,
+	"raid.frost_resistance_aura": true, "raid.shadow_resistance_aura": true, "raid.furious_howl": true,
+	"raid.stoneskin_totem": true, "raid.aspect_of_the_wild": true, "raid.thorns": true,
+}
+
+// withLogBuffs is the preset's buffs with every field we can map set from the log.
+//
+//   - The player's raid buffs and consumables: on when the aura was on them at the pull
+//     (combatantinfo's auras), or up at least `uptime` percent of the kill (for the ones cast in
+//     combat: Battle Shout, totems, Trueshot Aura, Leader of the Pack), off otherwise.
+//   - The boss's debuffs: on from `uptime` percent.
+//
+// Fields we can't map keep the preset's value, and res says which.
 func (b *built) withLogBuffs(r *record, uptime float64, res *result) *buffSet {
 	player := b.rsr.Raid.Parties[0].Players[0]
 	set := &buffSet{
 		raid:       cloneOr(b.rsr.Raid.Buffs, &proto.RaidBuffs{}),
 		debuffs:    cloneOr(b.rsr.Raid.Debuffs, &proto.Debuffs{}),
 		individual: cloneOr(player.Buffs, &proto.IndividualBuffs{}),
+		consumes:   cloneOr(player.Consumes, &proto.Consumes{}),
 	}
-	msgs := map[string]protoreflect.Message{"raid": set.raid.ProtoReflect(), "ind": set.individual.ProtoReflect(), "debuff": set.debuffs.ProtoReflect()}
+	msgs := map[string]protoreflect.Message{"raid": set.raid.ProtoReflect(), "ind": set.individual.ProtoReflect(),
+		"debuff": set.debuffs.ProtoReflect(), "cons": set.consumes.ProtoReflect()}
 
-	on := map[string]string{} // target -> why
+	playerTable := map[string]string{}
+	maps.Copy(playerTable, playerAuras)
+	maps.Copy(playerTable, consumeAuras)
+	lookup := func(table map[string]string, a aura) (string, bool) {
+		if t, ok := table[fmt.Sprintf("id:%d", a.ID)]; ok {
+			return t, true
+		}
+		t, ok := table[strings.ToLower(strings.TrimSpace(a.Name))]
+		return t, ok
+	}
+	field := func(target string) string { return strings.SplitN(target, "=", 2)[0] }
+
+	on := map[string]string{} // field -> the value after "=" (or "") and why, as "value|why"
 	mapped := map[string]bool{}
-	for _, m := range []map[string]string{playerAuras, bossAuras} {
+	for _, m := range []map[string]string{playerTable, bossAuras} {
 		for _, target := range m {
-			mapped[strings.SplitN(target, "=", 2)[0]] = true
+			mapped[field(target)] = true
 		}
 	}
 	// A list the log scraper left empty is no data, not no buffs: its fields keep the preset's.
-	// So is one with fewer than two of the table's auras at any uptime (only the player's own
-	// buffs, or the debuffs on the player rather than the boss): no Hyjal raid goes without them.
+	// So is one with fewer than two of the table's auras (only the player's own buffs, or the
+	// debuffs on the player rather than the boss): no Hyjal raid goes without them.
 	noData := map[string]bool{}
-	scan := func(auras []aura, table map[string]string) {
+	scan := func(auras []aura, table map[string]string, what string) {
 		known := map[string]bool{}
 		for _, a := range auras {
-			if target, ok := table[strings.ToLower(strings.TrimSpace(a.Name))]; ok {
-				known[target] = true
+			if target, ok := lookup(table, a); ok {
+				known[field(target)] = true
 			}
 		}
-		if len(known) < 2 { // one could be the player's own aura or totem
+		if len(known) < 2 {
 			for _, target := range table {
-				noData[strings.SplitN(target, "=", 2)[0]] = true
+				noData[field(target)] = true
 			}
-			res.BuffsUnmapped = append(res.BuffsUnmapped, "no data for "+map[bool]string{true: "the boss's debuffs", false: "the player's buffs"}[table["sunder armor"] != ""]+" (none we map), preset's kept")
+			res.BuffsUnmapped = append(res.BuffsUnmapped, "no data for "+what+" (none we map), preset's kept")
 			return
 		}
-		scale := 1.0
-		if len(auras) > 0 && !slices.ContainsFunc(auras, func(a aura) bool { return a.Pct > 1 }) {
-			scale = 100 // fractions, not percents
-		}
 		for _, a := range auras {
-			pct := a.Pct * scale
-			if pct < uptime {
+			if a.Pct < uptime {
 				continue
 			}
-			target, ok := table[strings.ToLower(strings.TrimSpace(a.Name))]
+			target, ok := lookup(table, a)
 			if !ok {
-				res.BuffsUnmapped = append(res.BuffsUnmapped, fmt.Sprintf("%s (%d, %.0f%%)", a.Name, a.ID, pct))
+				res.BuffsUnmapped = append(res.BuffsUnmapped, fmt.Sprintf("%s (%d, %s)", a.Name, a.ID, pctText(a.Pct)))
 				continue
 			}
-			on[target] = fmt.Sprintf("%s %.0f%%", a.Name, pct)
+			f, value, _ := strings.Cut(target, "=")
+			on[f] = value + "|" + fmt.Sprintf("%s %s", a.Name, pctText(a.Pct))
 		}
 	}
-	scan(r.BuffUptime, playerAuras)
-	scan(r.BossDebuffs, bossAuras)
+	var playerList []aura
+	for _, a := range r.AurasAtPull {
+		a.Pct = -1 // at the pull
+		playerList = append(playerList, a)
+	}
+	pulled := len(playerList) > 0
+	for _, a := range percents(r.BuffUptime) {
+		if !pulled || a.Pct >= uptime {
+			playerList = append(playerList, a)
+		}
+	}
+	// At the pull counts as up whatever -uptime is.
+	for i := range playerList {
+		if playerList[i].Pct < 0 {
+			playerList[i].Pct = 1000
+		}
+	}
+	// The buffs cast in combat (shouts, totems, auras) aren't on anyone at the pull, so only
+	// buff_uptime shows them. If it holds none of the long raid buffs the player had at the pull
+	// (Arcane Brilliance, Fortitude...), it's the player's own buffs only, and those fields keep
+	// the preset's: off would be a hole in the data, not in the raid. -strict-uptime turns them
+	// off anyway.
+	if !strictUptime && pulled {
+		uptimeNames := map[string]bool{}
+		for _, a := range r.BuffUptime {
+			uptimeNames[strings.ToLower(a.Name)] = true
+		}
+		othersInUptime := false
+		for _, a := range r.AurasAtPull {
+			if t, ok := playerAuras[strings.ToLower(a.Name)]; ok && !inCombatBuffs[field(t)] && uptimeNames[strings.ToLower(a.Name)] {
+				othersInUptime = true
+			}
+		}
+		if !othersInUptime {
+			for f := range inCombatBuffs {
+				noData[f] = true
+			}
+			res.BuffsUnmapped = append(res.BuffsUnmapped, "no data for in-combat raid buffs (buff_uptime has only the player's own), preset's kept")
+		}
+	}
+	scan(playerList, playerTable, "the player's buffs")
+	scan(percents(r.BossDebuffs), bossAuras, "the boss's debuffs")
 
 	// Each mapped field: on or off.
 	targets := make([]string, 0, len(mapped))
 	for t := range mapped {
-		if noData[t] {
-			continue
+		if !noData[t] {
+			targets = append(targets, t)
 		}
-		targets = append(targets, t)
 	}
 	sort.Strings(targets)
 	for _, target := range targets {
-		msgName, field, _ := strings.Cut(target, ".")
+		msgName, fieldName, _ := strings.Cut(target, ".")
 		msg := msgs[msgName]
-		fd := msg.Descriptor().Fields().ByName(protoreflect.Name(field))
+		fd := msg.Descriptor().Fields().ByName(protoreflect.Name(fieldName))
 		if fd == nil {
 			res.BuffsUnmapped = append(res.BuffsUnmapped, "no field "+target)
 			continue
 		}
 		was := msg.Get(fd)
-		why, isOn := on[target]
+		state, isOn := on[target]
+		want, why, _ := strings.Cut(state, "|")
 		var value protoreflect.Value
 		switch {
-		case field == "totem_weapon_buff":
-			value = protoreflect.ValueOfEnum(0)
-			for _, n := range []string{"1", "2"} {
-				if w, ok := on[target+"="+n]; ok {
-					value, isOn, why = protoreflect.ValueOfEnum(protoreflect.EnumNumber(atoi(n))), true, w
-				}
+		case want == "keep":
+			value = was
+			if !isOn {
+				value = protoreflect.ValueOfEnum(0)
+			}
+		case want != "":
+			// A named value: an enum's name or number.
+			if ev := fd.Enum().Values().ByName(protoreflect.Name(want)); ev != nil {
+				value = protoreflect.ValueOfEnum(ev.Number())
+			} else if ev := fd.Enum().Values().ByName(protoreflect.Name(fd.Enum().Name()) + protoreflect.Name(want)); ev != nil {
+				value = protoreflect.ValueOfEnum(ev.Number())
+			} else if n := atoi(want); n != 0 {
+				value = protoreflect.ValueOfEnum(protoreflect.EnumNumber(n))
+			} else {
+				res.BuffsUnmapped = append(res.BuffsUnmapped, fmt.Sprintf("no value %s for %s", want, target))
+				continue
 			}
 		case fd.Kind() == protoreflect.BoolKind:
 			value = protoreflect.ValueOfBool(isOn)
-		case fd.Kind() == protoreflect.EnumKind:
+		case fd.Kind() == protoreflect.EnumKind && !isOn:
+			value = protoreflect.ValueOfEnum(0)
+		case fd.Kind() == protoreflect.EnumKind && fd.Enum().Values().ByNumber(1) != nil && strings.HasPrefix(string(fd.Enum().Name()), "Tristate"):
 			// A tristate: keep the preset's level (often its improved talent), else regular.
-			switch {
-			case !isOn:
-				value = protoreflect.ValueOfEnum(0)
-			case was.Enum() != 0:
-				value = was
-			default:
+			value = was
+			if was.Enum() == 0 {
 				value = protoreflect.ValueOfEnum(1)
 			}
+		case fd.Kind() == protoreflect.EnumKind:
+			value = was
 		default:
 			continue
 		}
 		msg.Set(fd, value)
-		wasOn := isSet(fd, was)
 		switch {
 		case isOn:
-			res.BuffsOn = append(res.BuffsOn, fmt.Sprintf("%s (%s)", field, why))
-		case wasOn:
-			res.BuffsOff = append(res.BuffsOff, field)
+			res.BuffsOn = append(res.BuffsOn, fmt.Sprintf("%s (%s)", fieldName, why))
+		case isSet(fd, was):
+			res.BuffsOff = append(res.BuffsOff, fieldName)
 		}
 	}
 	// Sunder Armor: the preset's ramp (a tank sundering from the pull) when the boss had it.
@@ -209,6 +326,25 @@ func (b *built) withLogBuffs(r *record, uptime float64, res *result) *buffSet {
 	}
 	sort.Strings(res.BuffsKept)
 	return set
+}
+
+func pctText(p float64) string {
+	if p >= 1000 {
+		return "at pull"
+	}
+	return fmt.Sprintf("%.0f%%", p)
+}
+
+// percents is the list with its uptimes in percent: a scraper may write fractions.
+func percents(auras []aura) []aura {
+	if len(auras) == 0 || slices.ContainsFunc(auras, func(a aura) bool { return a.Pct > 1 }) {
+		return auras
+	}
+	out := slices.Clone(auras)
+	for i := range out {
+		out[i].Pct *= 100
+	}
+	return out
 }
 
 func isSet(fd protoreflect.FieldDescriptor, v protoreflect.Value) bool {
