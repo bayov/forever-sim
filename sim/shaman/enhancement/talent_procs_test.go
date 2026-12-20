@@ -289,3 +289,69 @@ func TestOrcShamanElementalDevastationBuff(t *testing.T) {
 		runSim(sim)
 	}
 }
+
+// TestOrcShamanFieryWeaponGivesNoElementalDevastation checks that a Fiery Weapon crit never gives
+// Elemental Devastation, whatever attack set it off, while a shock crit still does.
+//
+// Fiery Weapon's hit (13897) is a proc, and Elemental Devastation's row lacks Can Proc From Procs.
+// On Warcraft Logs 0 of 36 lone Fiery Weapon crits from 4 Enhancement shamans with it at 3/3 gave
+// the buff (2026-12-20). The sim gave it when Stormstrike or a Windfury attack set off the proc.
+// We land each attack until Fiery Weapon has crit 20 times, with 50% more spell crit so it crits
+// often. The attacks themselves never crit, so any buff we see came from the Fiery Weapon crit.
+func TestOrcShamanFieryWeaponGivesNoElementalDevastation(t *testing.T) {
+	sim, enh := weaponSim{level: 60, talents: talentProcTalents, weapon: &proto.ItemSpec{Id: darkEdge, Enchant: 803}, imbue: proto.WeaponImbue_WindfuryWeapon, seconds: 60}.start()
+	buff := enh.GetAura("Elemental Devastation Proc")
+	fiery := enh.GetSpell(core.ActionID{SpellID: 13897})
+	if buff == nil || fiery == nil {
+		t.Fatalf("Elemental Devastation Proc %v, Fiery Weapon %v", buff, fiery)
+	}
+	enh.GetAura("Windfury Imbue").Deactivate(sim)
+	enh.AddStatsDynamic(sim, stats.Stats{stats.SpellCrit: 50 * core.SpellCritRatingPerCritChance})
+	target := enh.CurrentTarget
+
+	for _, a := range []struct {
+		name  string
+		spell *core.Spell
+	}{
+		{"white hit", enh.AutoAttacks.MHAuto()},
+		{"Stormstrike", enh.Stormstrike},
+		{"Windfury Weapon attack", enh.WindfuryWeaponMH},
+	} {
+		fieryCrits, gave := 0, 0
+		for range 5000 {
+			before := fiery.SpellMetrics()[target.UnitIndex].Crits
+			a.spell.CalcAndDealDamage(sim, target, 100, forcedOutcome(core.OutcomeHit))
+			if fiery.SpellMetrics()[target.UnitIndex].Crits > before {
+				fieryCrits++
+				if buff.IsActive() {
+					gave++
+				}
+			}
+			buff.Deactivate(sim)
+			if fieryCrits == 20 {
+				break
+			}
+		}
+		if fieryCrits < 20 {
+			t.Errorf("%s: only %d Fiery Weapon crits", a.name, fieryCrits)
+		}
+		if gave > 0 {
+			t.Errorf("%s: %d of %d Fiery Weapon crits gave Elemental Devastation, want 0", a.name, gave, fieryCrits)
+		}
+	}
+
+	for _, shock := range []struct {
+		name  string
+		ranks []*core.Spell
+	}{
+		{"Earth Shock", enh.EarthShock},
+		{"Flame Shock", enh.FlameShock},
+		{"Frost Shock", enh.FrostShock},
+	} {
+		topRank(t, shock.name, shock.ranks).CalcAndDealDamage(sim, target, 100, forcedOutcome(core.OutcomeCrit))
+		if !buff.IsActive() {
+			t.Errorf("a %s crit gave no Elemental Devastation", shock.name)
+		}
+		buff.Deactivate(sim)
+	}
+}

@@ -173,6 +173,18 @@ func init() {
 
 		procMaskOnAuto := core.ProcMaskDamageProc     // Both spell and melee proc combo
 		procMaskOnSpecial := core.ProcMaskSpellDamage // TODO: check if core.ProcMaskSpellDamage remains on special
+		// Under Forever the hit is a proc when a special sets it off too, as it is on a white swing.
+		//
+		// 13897 is a spell that enchant 803 triggers, so only auras with Can Proc From Procs
+		// (Attributes[3] 0x04000000) hear it. Elemental Devastation (30160) lacks it, and on Warcraft
+		// Logs 0 of 36 lone Fiery Weapon crits from 4 Enhancement shamans with it at 3/3 gave the buff,
+		// while 81 of 81 of their shock and Lightning Bolt crits did (2026-12-20). On the beta
+		// Flametongue Weapon, Flametongue Totem and Fire Nova crits never gave it either. Until then
+		// a Fiery Weapon crit off Stormstrike or a Windfury attack gave Elemental Devastation, and
+		// Prism of Duality, Judgement of Wisdom and Water Shield heard it too.
+		if character.Env.IsForever() {
+			procMaskOnSpecial = procMaskOnAuto
+		}
 
 		procSpell := character.RegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 13897},
@@ -492,6 +504,10 @@ func init() {
 
 		procMaskOnAuto := core.ProcMaskDamageProc     // Both spell and melee proc combo
 		procMaskOnSpecial := core.ProcMaskSpellDamage // TODO: check if core.ProcMaskSpellDamage remains on special
+		// Under Forever the hit is a proc off a special too, by the same client rule as Fiery Weapon's.
+		if character.Env.IsForever() {
+			procMaskOnSpecial = procMaskOnAuto
+		}
 
 		procSpell := character.RegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 20004},
