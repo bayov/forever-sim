@@ -77,6 +77,15 @@ func main() {
 			log.Fatal(err)
 		}
 	}
+	shamans := map[string]int{}
+	for _, r := range records {
+		if norm(r.Class) == "shaman" {
+			shamans[fmt.Sprintf("%s:%d", r.Report, r.Fight)]++
+		}
+	}
+	for _, r := range records {
+		r.KillShamans = max(shamans[fmt.Sprintf("%s:%d", r.Report, r.Fight)], r.RaidComp["Shaman"])
+	}
 	skipped := 0
 	records = slices.DeleteFunc(records, func(r *record) bool {
 		s := slices.Contains(strings.Split(norm(*skip), ","), norm(r.Spec))
@@ -162,6 +171,12 @@ type record struct {
 	// The player's DamageDone table by ability, for the swing counts and Windfury Totem.
 	Abilities []logAbility `json:"abilities"`
 	ActorID   int          `json:"actor_id"` // the player's actor in the report, to tell its rows from its pets'
+	// The share of the kill the player spent on the boss (tools/wclsim/coverage.py) and how it
+	// was measured: "melee", "ranged" or "cast".
+	Coverage     *float64 `json:"coverage"`
+	CoverageKind string   `json:"coverage_kind"`
+	// The kill's shamans, from its players in -in (healers too) or its raid_comp, whichever has more.
+	KillShamans int `json:"-"`
 }
 
 type logItem struct {
@@ -194,6 +209,8 @@ func attachKills(records []*record, path string) error {
 		Fight       int            `json:"fight"`
 		BossDebuffs []aura         `json:"boss_debuffs"`
 		RaidComp    map[string]int `json:"raid_comp"`
+		// The scraper's raid comp: the classes in the kill's damage table.
+		RaidCompDD map[string]int `json:"raid_comp_dps_damage_dealers"`
 	}
 	byKey := map[string]kill{}
 	var asMap map[string]kill
@@ -224,6 +241,9 @@ func attachKills(records []*record, path string) error {
 		if len(r.RaidComp) == 0 {
 			r.RaidComp = k.RaidComp
 		}
+		if len(r.RaidComp) == 0 {
+			r.RaidComp = k.RaidCompDD
+		}
 	}
 	return nil
 }
@@ -247,7 +267,7 @@ type result struct {
 	ComparedTo    string   `json:"compared_to"` // "owner" when the log has no pet damage: the ratios leave the sim's pets out
 	Ratio         float64  `json:"ratio"`       // log DPS / sim DPS with the preset's buffs
 	RatioLogBuffs float64  `json:"ratio_log_buffs"`
-	RatioActive   float64  `json:"ratio_active"` // log DPS over the player's active time / sim DPS with the preset's buffs // log DPS / sim DPS with the log's buffs
+	RatioActive   float64  `json:"ratio_active"` // log DPS over the player's active time / sim DPS with the preset's buffs
 	MissingItems  []string `json:"missing_items"`
 	Enchants      []string `json:"enchant_notes"`
 	Fallbacks     []string `json:"fallbacks"`
@@ -264,10 +284,28 @@ type result struct {
 	// counts them (logSwings, simSwings), and the white swings alone.
 	MeleeUptime     float64 `json:"melee_uptime,omitempty"`
 	WhiteSwingRatio float64 `json:"white_swing_ratio,omitempty"`
-	RangedUptime    float64 `json:"ranged_uptime,omitempty"`    // a hunter's Auto Shots / the sim's
-	LogWFPerSwing   float64 `json:"log_wf_per_swing,omitempty"` // Windfury Totem strikes per swing slot
-	SimWFPerSwing   float64 `json:"sim_wf_per_swing,omitempty"`
-	Error           string  `json:"error,omitempty"`
+	RangedUptime    float64 `json:"ranged_uptime,omitempty"` // a hunter's Auto Shots / the sim's
+	// Windfury Totem: the log's landed hits that roll it (wfEligible), its strikes per such hit
+	// in the log and in the sim, and its uptime, the log's strikes / (20% of those hits).
+	LogWFEligible float64  `json:"log_wf_eligible,omitempty"`
+	LogWFPerHit   float64  `json:"log_wf_per_hit,omitempty"`
+	SimWFPerHit   float64  `json:"sim_wf_per_hit,omitempty"`
+	WFUptime      *float64 `json:"wf_uptime,omitempty"`
+	// With a partial uptime, sim_log_buffs is the sims with Windfury on and off, weighed by it.
+	LogBuffsWFOn  *simDps `json:"sim_log_buffs_wf_on,omitempty"`
+	LogBuffsWFOff *simDps `json:"sim_log_buffs_wf_off,omitempty"`
+	// Time on the boss (README, "Time off the boss"): the record's coverage, and the ratio at
+	// equal coverage, against the log-buffs sim. A melee spec's sim takes the same share out
+	// of melee range (Encounter.pvp_melee_downtime, sim_log_buffs_downtime); a caster's or
+	// hunter's ratio is divided by the coverage (coverage_method "sim" or "divided").
+	Coverage       float64 `json:"coverage,omitempty"`
+	CoverageKind   string  `json:"coverage_kind,omitempty"`
+	CoverageMethod string  `json:"coverage_method,omitempty"`
+	LogBuffsDown   *simDps `json:"sim_log_buffs_downtime,omitempty"`
+	RatioCoverage  float64 `json:"ratio_coverage,omitempty"`
+	// The log's talents that aren't in the sim's tree, by name (or the log's ID).
+	UnmappedTalents []string `json:"unmapped_talents,omitempty"`
+	Error           string   `json:"error,omitempty"`
 }
 
 type simDps struct {
@@ -309,20 +347,7 @@ func (ctx *context) run(r *record) *result {
 	res.Preset, res.Warnings = ctx.sim(b.request(nil))
 	logBuffs := b.withLogBuffs(r, ctx.uptime, res)
 	res.LogBuffs, _ = ctx.sim(b.request(logBuffs))
-	// Warcraft Logs' damage table counts a pet's damage in its owner's total (a warlock's entry
-	// lists its pets, a hunter's doesn't even list them), so a log with no pet_boss_damage of
-	// its own is compared with the sim's owner and pets together. Leaving the pets out made
-	// Beast Mastery look 13% above the sim while its owner and pet together sit at about 77%,
-	// as Lone Wolf does.
-	compared := func(d simDps) float64 { return d.Dps }
-	res.ComparedTo = "total"
-	if d := compared(res.Preset); d > 0 {
-		res.Ratio = res.LogDps / d
-		res.RatioActive = res.LogDpsActive / d
-	}
-	if d := compared(res.LogBuffs); d > 0 {
-		res.RatioLogBuffs = res.LogDps / d
-	}
+	wfOn := res.LogBuffs // the log-buffs sim with Windfury Totem as the strikes say, on or off
 	if ls := swingsOf(r); ls != nil && physicalSpec(r.Class, r.Spec) {
 		res.LogSwings = ls
 		if ss := res.LogBuffs.Swings; ss != nil {
@@ -331,15 +356,96 @@ func (ctx *context) run(r *record) *result {
 				if ss.Melee > 0 {
 					res.WhiteSwingRatio = float64(ls.Melee) / ss.Melee
 				}
-				res.LogWFPerSwing = float64(ls.WFTotem) / logSlots
-				res.SimWFPerSwing = ss.WFTotem / ss.Slots
 			}
 			if ss.Ranged > 0 && ls.AutoShot > 0 {
 				res.RangedUptime = float64(ls.AutoShot) / ss.Ranged
 			}
+			res.LogWFEligible = wfEligible(ls, ss)
+			if res.LogWFEligible > 0 {
+				res.LogWFPerHit = float64(ls.WFTotem) / res.LogWFEligible
+			}
+			if ss.WFEligible > 0 && ss.WFTotem > 0 {
+				res.SimWFPerHit = ss.WFTotem / ss.WFEligible
+			}
+			ctx.windfuryUptime(b, r, logBuffs, ls, res)
 		}
 	}
+	// Warcraft Logs' damage table counts a pet's damage in its owner's total (a warlock's entry
+	// lists its pets, a hunter's doesn't even list them), so a log with no pet_boss_damage of
+	// its own is compared with the sim's owner and pets together. Leaving the pets out made
+	// Beast Mastery look 13% above the sim while its owner and pet together sit at about 77%,
+	// as Lone Wolf does.
+	res.ComparedTo = "total"
+	if d := res.Preset.Dps; d > 0 {
+		res.Ratio = res.LogDps / d
+		res.RatioActive = res.LogDpsActive / d
+	}
+	if d := res.LogBuffs.Dps; d > 0 {
+		res.RatioLogBuffs = res.LogDps / d
+	}
+	ctx.coverage(b, r, logBuffs, wfOn, res)
 	return res
+}
+
+// windfuryUptime scales Windfury Totem by its uptime in the log: the player's strikes over the
+// 20% of their eligible hits (wfEligible) that a totem up all kill would give. The sim has no
+// share of a totem, so with an uptime under 99.5% the log-buffs sim is run again with Windfury
+// off, and sim_log_buffs is the two weighed by the uptime. Its effect is a share of the hits
+// it rides on, so the weighing is linear in it. Strength of Earth (and Grace of Air) stay as
+// totemsFromStrikes set them.
+func (ctx *context) windfuryUptime(b *built, r *record, logBuffs *buffSet, ls *logSwings, res *result) {
+	if res.WFTotem == nil {
+		return
+	}
+	u := 0.0
+	if *res.WFTotem && res.LogWFEligible > 0 {
+		u = min(float64(ls.WFTotem)/(0.2*res.LogWFEligible), 1)
+	}
+	res.WFUptime = &u
+	if u == 0 || u >= 0.995 || logBuffs == nil {
+		return
+	}
+	off := *logBuffs
+	off.raid = googleProto.Clone(logBuffs.raid).(*proto.RaidBuffs)
+	off.raid.TotemWeaponBuff = proto.TotemWeaponBuff_TotemWeaponBuffNone
+	offDps, _ := ctx.sim(b.request(&off))
+	on := res.LogBuffs
+	res.LogBuffsWFOn, res.LogBuffsWFOff = &on, &offDps
+	res.LogBuffs = simDps{
+		Dps:    u*on.Dps + (1-u)*offDps.Dps,
+		Stderr: math.Hypot(u*on.Stderr, (1-u)*offDps.Stderr),
+		PetDps: u*on.PetDps + (1-u)*offDps.PetDps,
+		Swings: on.Swings,
+	}
+	res.Fallbacks = append(res.Fallbacks, fmt.Sprintf("Windfury Totem at %.0f%% uptime (%d strikes, %.0f eligible hits): log-buffs sim weighed between on and off", 100*u, ls.WFTotem, res.LogWFEligible))
+}
+
+// coverage gives the ratio at the log's coverage. A melee spec's log-buffs sim (with
+// Windfury Totem on as the strikes say) is run again out of melee range for the share of the
+// kill the player was off the boss, through the sim's melee downtime (random stretches of 1 to
+// 10 sec, Encounter.pvp_melee_downtime), and that sim's loss is laid on the uptime-weighed
+// log-buffs DPS. The sim has nothing like it for a caster or a hunter, whose ratio is divided
+// by the coverage instead.
+func (ctx *context) coverage(b *built, r *record, logBuffs *buffSet, wfOn simDps, res *result) {
+	if r.Coverage == nil || *r.Coverage <= 0 || res.LogBuffs.Dps <= 0 {
+		return
+	}
+	cov := min(*r.Coverage, 1)
+	res.Coverage, res.CoverageKind = cov, r.CoverageKind
+	melee := physicalSpec(r.Class, r.Spec) && norm(r.Class) != "hunter"
+	if melee && cov < 0.995 && wfOn.Dps > 0 {
+		req := b.request(logBuffs)
+		req.Encounter.PvpMeleeDowntime = 1 - cov
+		down, _ := ctx.sim(req)
+		if down.Dps > 0 {
+			res.LogBuffsDown = &down
+			res.CoverageMethod = "sim"
+			res.RatioCoverage = res.LogDps / (res.LogBuffs.Dps * down.Dps / wfOn.Dps)
+			return
+		}
+	}
+	res.CoverageMethod = "divided"
+	res.RatioCoverage = res.RatioLogBuffs / cov
 }
 
 func (ctx *context) sim(rsr *proto.RaidSimRequest) (simDps, []string) {
@@ -354,7 +460,11 @@ func (ctx *context) sim(rsr *proto.RaidSimRequest) (simDps, []string) {
 	for _, pet := range p.Pets {
 		d.PetDps += pet.Dps.Avg
 	}
-	d.Swings = swingsFromMetrics(p, ctx.iters)
+	var names map[int32]string
+	if ctx.client != nil {
+		names = ctx.client.spellNames
+	}
+	d.Swings = swingsFromMetrics(p, ctx.iters, names)
 	return d, nil
 }
 
@@ -372,11 +482,30 @@ func (b *built) request(buffs *buffSet) *proto.RaidSimRequest {
 		rsr.Raid.Parties[0].Players[0].Buffs = buffs.individual
 		rsr.Raid.Parties[0].Players[0].Consumes = buffs.consumes
 	}
+	if ib := rsr.Raid.Parties[0].Players[0].Buffs; ib != nil {
+		worldBuffsOff(ib)
+	}
 	return rsr
 }
 
+// worldBuffsOff takes the world buffs off. The encounter's outdoor terrain (Forest, for the
+// trinkets that care) makes the sim read the fight as outside a raid instance, where they work,
+// but Hyjal Summit is one, and in game they do nothing there (sim/core/buffs.go,
+// ForeverRaidInstance).
+func worldBuffsOff(ib *proto.IndividualBuffs) {
+	ib.RallyingCryOfTheDragonslayer = false
+	ib.WarchiefsBlessing = false
+	ib.SpiritOfZandalar = false
+	ib.SongflowerSerenade = false
+	ib.FengusFerocity = false
+	ib.MoldarsMoxie = false
+	ib.SlipkiksSavvy = false
+	ib.SaygesFortune = proto.SaygesFortune_SaygesUnknown
+}
+
 func (ctx *context) build(r *record, res *result) (*built, error) {
-	talents, perTree, talentNote := parseTalents(r, ctx.client)
+	talents, perTree, talentNote, unmapped := parseTalents(r, ctx.client)
+	res.UnmappedTalents = unmapped
 	p := pickPreset(ctx.presets, r, perTree, talents)
 	if p == nil {
 		return nil, fmt.Errorf("no DPS Report preset for %s %s", r.Class, r.Spec)
@@ -392,6 +521,13 @@ func (ctx *context) build(r *record, res *result) (*built, error) {
 	// Fight: the kill's length against the report's boss (no armor for Ancient of Decay in the repo).
 	rsr.Encounter.Duration = r.KillSecs
 	rsr.Encounter.DurationVariation = ctx.variation
+	// No raid damage: the report's presets hit every player twice a minute for 1500 (an
+	// encounter assumption that gives a warrior rage and Enrage), but on Ancient of Decay the
+	// DPS warriors take none.
+	rsr.Encounter.RaidDamageHitsPerMinute = 0
+	// Hyjal Summit is outdoors, in forest: Jewel of the Guard Captain and Cleansed Vilebranch Icon
+	// give their 16 more spell power there in game. The world buffs stay off (worldBuffsOff).
+	rsr.Encounter.OutdoorTerrain = proto.OutdoorTerrain_OutdoorTerrainForest
 	res.Fallbacks = append(res.Fallbacks, "boss: the report's level 63 target (3731 armor), no Ancient of Decay armor in the repo")
 
 	// Race.
@@ -416,6 +552,11 @@ func (ctx *context) build(r *record, res *result) (*built, error) {
 		res.Fallbacks = append(res.Fallbacks, "talents: preset's "+player.TalentsString+" ("+talentNote+")")
 	}
 	res.Talents = player.TalentsString
+	if talents != "" {
+		if missing := activesMissing(r.Class, talents, p.req.Raid.Parties[0].Players[0].TalentsString); len(missing) > 0 {
+			res.Fallbacks = append(res.Fallbacks, fmt.Sprintf("rotation: %s's talents lack the log's %s", p.ID, strings.Join(missing, ", ")))
+		}
+	}
 
 	// Gear.
 	ctx.equip(player, r, res)
@@ -649,8 +790,9 @@ func loadPresets() ([]*preset, error) {
 func norm(s string) string { return strings.ToLower(strings.ReplaceAll(s, " ", "")) }
 
 // pickPreset takes the class's presets of the log's spec (any of the class's when none has it)
-// and picks the one nearest the log: talent points per tree, then the weapons (two-hander or
-// not, dagger or not), then the report's default for the spec.
+// and picks the one nearest the log: the talents that teach an ability (activeTalents), talent
+// points per tree, then the weapons (two-hander or not, dagger or not), then the report's
+// default for the spec.
 func pickPreset(presets []*preset, r *record, perTree *[3]int, talents string) *preset {
 	var sameClass, sameSpec []*preset
 	for _, p := range presets {
@@ -682,8 +824,19 @@ func pickPreset(presets []*preset, r *record, perTree *[3]int, talents string) *
 			oh = core.ItemsByID[g.ID]
 		}
 	}
+	actives := activeTalents(r.Class)
 	score := func(p *preset) float64 {
 		s := 0.0
+		// The build's abilities first: each one the log has and the preset hasn't, or the other
+		// way round, is worth more than a tree's points (a Mutilate rogue is no Seal Fate one).
+		if talents != "" {
+			ptal := p.req.Raid.Parties[0].Players[0].TalentsString
+			for at := range actives {
+				if hasTalent(talents, at) != hasTalent(ptal, at) {
+					s += 15
+				}
+			}
+		}
 		if perTree != nil {
 			for i := range 3 {
 				s += math.Abs(float64(perTree[i] - p.points[i]))

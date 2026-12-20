@@ -202,6 +202,7 @@ const (
 	FrozenHeartOfTheMountain  = 249469
 	MoltenHeartOfTheMountain  = 249470
 	JewelOfTheGuardCaptain    = 270225
+	CleansedVilebranchIcon    = 270276 // the Alliance twin of Jewel of the Guard Captain
 	GoldenBanana              = 270226
 	AdaptiveCombatAssistant   = 272437
 	WeaknessAnalyzer          = 272438
@@ -4466,11 +4467,16 @@ func init() {
 	// equip (1318002), 16 more, that only works in area group 9161 (client 1.60.1.70959
 	// SpellCastingRequirements). So we add 16 when the encounter's outdoor_terrain is Forest or
 	// Grassland.
-	core.NewItemEffect(JewelOfTheGuardCaptain, func(agent core.Agent) {
-		addTerrainStats(agent.GetCharacter(), stats.Stats{stats.SpellPower: 16},
-			proto.OutdoorTerrain_OutdoorTerrainForest, proto.OutdoorTerrain_OutdoorTerrainGrassland)
-	})
-	core.RegisterItemConditions(JewelOfTheGuardCaptain, core.ConditionInForestOrGrassland)
+	//
+	// Cleansed Vilebranch Icon (270276, the Alliance quest's) is its twin: Equip 1318004, 8 spell
+	// damage and healing, and 1318003, 16 more in the same areas.
+	for _, id := range []int32{JewelOfTheGuardCaptain, CleansedVilebranchIcon} {
+		core.NewItemEffect(id, func(agent core.Agent) {
+			addTerrainStats(agent.GetCharacter(), stats.Stats{stats.SpellPower: 16},
+				proto.OutdoorTerrain_OutdoorTerrainForest, proto.OutdoorTerrain_OutdoorTerrainGrassland)
+		})
+		core.RegisterItemConditions(id, core.ConditionInForestOrGrassland)
+	}
 
 	// https://www.wowhead.com/classic/item=23570/jom-gabbar
 	// Use: Increases attack power by 65 and an additional 65 every 2 sec.  Lasts 20 sec. (2 Min Cooldown)
