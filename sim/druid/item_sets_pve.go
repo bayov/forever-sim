@@ -216,10 +216,10 @@ func mobTypeBonus(c *core.Character, label string, mobType proto.MobType, attack
 
 // grovekeeperEclipseBonuses are the set bonuses of Grovekeeper Eclipse, Forever's crafted level 60
 // Balance set (item set 2114, leather head, shoulders, chest, hands, legs and feet 280998 to 281003,
-// in the 1.60.1.70338 client).
+// in the 1.60.1.70338 client; spells 1300940, 1300975, 1301073 and 1335846, 1301242).
 //
-// The client pieces got stats in push 114864 and the reveals.
-// See the end of the file for the set ID. We give the same bonuses to
+// The client pieces got stats in push 114864 and the reveals. ItemSetGrovekeeperEclipse below
+// registers the set by its ID. We give the same bonuses to
 // the synthetic Phase 1 Balance set below, the way the enhancement shaman's carries The Spiritcaller's Rage.
 var grovekeeperEclipseBonuses = map[int32]core.ApplyEffect{
 	// Improves your chance to hit by 1%.
@@ -250,7 +250,8 @@ var grovekeeperEclipseBonuses = map[int32]core.ApplyEffect{
 
 // grovekeeperFerocityBonuses are the set bonuses of Grovekeeper Ferocity, Forever's crafted level 60
 // Feral set (item set 2115, leather head, shoulders, chest, hands, legs and feet 280992 to 280997, in the
-// 1.60.1.70338 client). The synthetic Phase 1 Feral set below carries them.
+// 1.60.1.70338 client; spells 1300934, 1300999, 1301075 and 1335843, 1301247). ItemSetGrovekeeperFerocity
+// below registers the set by its ID, and the synthetic Phase 1 Feral sets carry its bonuses.
 var grovekeeperFerocityBonuses = map[int32]core.ApplyEffect{
 	// Increases your attack speed and casting speed by 1%.
 	2: func(agent core.Agent) {
@@ -298,6 +299,63 @@ var ItemSetFeralTankSyntheticPhase1 = core.NewItemSet(core.ItemSet{
 	Bonuses: grovekeeperFerocityBonuses,
 })
 
-// Grovekeeper Eclipse (2114) and Grovekeeper Ferocity (2115) are not registered by their client set ID
-// yet: the item database has none of their pieces (280992 to 281003), and NewItemSet panics on a set
-// without items. Register them like the other Tier 1 sets once it does.
+// grovekeeperRageBonuses are the set bonuses of Grovekeeper Rage, Forever's Tier 1 Guardian set
+// (item set 2113, 280986 to 280991, and the crafted legs, hands, shoulders and feet 273896 to 273899;
+// ItemSetSpell in client 1.60.1.71427). Push 114864 gave it no second 4-piece bonus.
+var grovekeeperRageBonuses = map[int32]core.ApplyEffect{
+	// 1300942: +7 Defense.
+	2: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Defense, 7)
+	},
+	// 1301005: reduces the cooldown of your Challenging Roar by 300 sec.
+	3: func(agent core.Agent) {
+		// Nothing to do
+	},
+	// 1301076: 12 expertise rating, 1.2% off the chance to be dodged or parried, as Justice
+	// Battleplate's 4-piece bonus.
+	4: func(agent core.Agent) {
+		agent.GetCharacter().AddStat(stats.Expertise, 1.2*core.ExpertiseRatingPerExpertiseChance)
+	},
+	// 1301249: reduces the cooldown of your Barkskin by 20 sec (Berserk until client 70170).
+	5: func(agent core.Agent) {
+		druid := agent.(DruidAgent).GetDruid()
+		druid.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.ActionID.SpellID == 22812 && spell.CD.Timer != nil {
+				spell.CD.Duration -= time.Second * 20
+			}
+		})
+	},
+}
+
+// Forever's Tier 1 druid sets, by the client's set IDs (ItemSet and ItemSetSpell in client
+// 1.60.1.71427, wago.tools). Each set has six raid pieces and four crafted ones (legs, hands,
+// shoulders and feet, 273884 to 273899) that carry the same set ID. Forever only, like the other
+// classes' Tier 1 sets.
+
+// https://www.wowhead.com/forever/item-set=2112/grovekeeper-raiment
+var ItemSetGrovekeeperRaiment = core.NewItemSet(core.ItemSet{
+	ID:      2112,
+	Name:    "Grovekeeper Raiment",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperRaimentBonuses),
+})
+
+// https://www.wowhead.com/forever/item-set=2113/grovekeeper-rage
+var ItemSetGrovekeeperRage = core.NewItemSet(core.ItemSet{
+	ID:      2113,
+	Name:    "Grovekeeper Rage",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperRageBonuses),
+})
+
+// https://www.wowhead.com/forever/item-set=2114/grovekeeper-eclipse
+var ItemSetGrovekeeperEclipse = core.NewItemSet(core.ItemSet{
+	ID:      2114,
+	Name:    "Grovekeeper Eclipse",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperEclipseBonuses),
+})
+
+// https://www.wowhead.com/forever/item-set=2115/grovekeeper-ferocity
+var ItemSetGrovekeeperFerocity = core.NewItemSet(core.ItemSet{
+	ID:      2115,
+	Name:    "Grovekeeper Ferocity",
+	Bonuses: core.RulesetSetBonuses(nil, grovekeeperFerocityBonuses),
+})
