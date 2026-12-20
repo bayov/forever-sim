@@ -138,6 +138,8 @@ def enchant_for(c, g, item_id):
     if ench is None or fits(c, ench, item_id):
         return ench
     for e in c.bis.get("enchants", {}).get(GEAR_SLOTS[g], []):
+        if e.get("avail") in ("out", "infeasible", "skipped"):
+            continue
         if fits(c, e["id"], item_id):
             return e["id"]
     return None

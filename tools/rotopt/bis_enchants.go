@@ -27,8 +27,9 @@ import (
 // only, a kit's item and character level, the class and profession an enchant may need.
 // -gear-phase also holds for enchants, so a Zul'Gurub or Naxxramas one never comes up.
 // What's left out on top of that is in the -gear-rank-enchants file, a hand check of what
-// the game has open, keyed by the enchant's spell ID: "out" leaves an enchant out, and
-// "avail" ("doubtful") and "note" go on its entry the way phase0_content.json's do on items.
+// the game has open, keyed by the enchant's spell ID: "out" leaves an enchant out, "infeasible"
+// ranks it but never makes it the pick (enchantPick), and "avail" and "note" go on its entry the
+// way phase0_content.json's do on items.
 // "faction" leaves it out of the other faction's builds, like an item (faction.go).
 //
 // Each slot holds one enchant, so things that share it can't stack: Iron Counterweight
@@ -298,12 +299,18 @@ func (s *searcher) rankEnchants(best []*proto.ItemSpec, knobs Knobs) ([]bisEncha
 				}
 				continue
 			}
-			top := ranked[0]
+			avail := func(r rankedGear) string { return checks[byOption[r.option.name].SpellId].Avail }
+			pick := enchantPick(ranked, avail)
+			if pick < 0 {
+				continue
+			}
+			top := ranked[pick]
 			if top.option.spec.Enchant == spec.Enchant {
 				continue
 			}
 			cur := slices.IndexFunc(ranked, func(r rankedGear) bool { return r.option.spec.Enchant == spec.Enchant })
-			if cur >= 0 {
+			// An infeasible enchant the slot starts with (the list it ran from had it) always gives way.
+			if cur >= 0 && avail(ranked[cur]) != "infeasible" {
 				if gain := top.result.dps - ranked[cur].result.dps; gain <= s.confidence*gainNoise(ranked[cur].result, top.result) {
 					continue
 				}
@@ -362,6 +369,17 @@ func (s *searcher) rankEnchants(best []*proto.ItemSpec, knobs Knobs) ([]bisEncha
 		}
 	}
 	return out, nil
+}
+
+// enchantPick is the index in ranked (best first) of the enchant a slot may take: the best one
+// the hand check doesn't mark "infeasible", or -1 when it marks them all.
+//
+// "infeasible" is for an enchant that is open but costs too much for what it gives. Spellblasting
+// is 1.1 DPS ahead of Crusader on the Enhancement Phase 1 main hand, but its materials cost about
+// 139g an enchant against about 25g for Crusader (user, 2026-12-20). It stays on the list with its
+// real loss, and the slot takes the next one.
+func enchantPick(ranked []rankedGear, avail func(rankedGear) string) int {
+	return slices.IndexFunc(ranked, func(r rankedGear) bool { return avail(r) != "infeasible" })
 }
 
 // trimEnchants puts a slot's enchant list in order of loss, best first, and keeps keep entries,

@@ -62,3 +62,30 @@ func TestEnchantEffect(t *testing.T) {
 		}
 	}
 }
+
+func TestEnchantPick(t *testing.T) {
+	ranked := func(names ...string) []rankedGear {
+		var out []rankedGear
+		for _, n := range names {
+			out = append(out, rankedGear{option: gearOption{name: n}})
+		}
+		return out
+	}
+	// Spellblasting is open but too dear for its 1.1 DPS over Crusader (user, 2026-12-20).
+	avail := map[string]string{"Spellblasting": "infeasible", "Mighty Intellect": "doubtful"}
+	of := func(r rankedGear) string { return avail[r.option.name] }
+	for _, c := range []struct {
+		ranked []rankedGear
+		want   int
+	}{
+		{ranked("Crusader", "Spellblasting"), 0},
+		{ranked("Spellblasting", "Crusader", "Mighty Spell Power"), 1},
+		{ranked("Mighty Intellect", "Crusader"), 0},
+		{ranked("Spellblasting"), -1},
+		{nil, -1},
+	} {
+		if got := enchantPick(c.ranked, of); got != c.want {
+			t.Errorf("%v: got %d, want %d", c.ranked, got, c.want)
+		}
+	}
+}

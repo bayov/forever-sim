@@ -430,8 +430,10 @@ The value of `-gear-rank-enchants` is the hand check of what the game has open, 
 enchant's spell ID (`tools/rotopt/phase0_enchants.json`, 2026-11-14). `avail` is
 `doubtful` or `out`, as for items, `note` says why for the player, and `source` is
 where the formula comes from, for us. `out` leaves the enchant out of the search (Molten Core's
-Weapon Spell Power, the Alliance quest's Fiery Blaze). A formula with no known source or a drop
-under about 0.5% is `doubtful`. Anything else is open, and its `note` says what it takes
+Weapon Spell Power, the Alliance quest's Fiery Blaze). `infeasible` ranks the enchant with its
+real loss but never makes it the pick: Spellblasting is 1.1 DPS ahead of Crusader on the
+Enhancement Phase 1 main hand, but its materials cost about 139g an enchant against about 25g
+(user, 2026-12-20). A formula with no known source or a drop under about 0.5% is `doubtful`. Anything else is open, and its `note` says what it takes
 (Honored reputation, a formula drop rate). An
 enchant the search lists with no line in the file gets a warning in the output, so the check
 can be filled in.

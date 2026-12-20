@@ -158,7 +158,9 @@
 #
 # There is no acquisition budget (user ruling 2026-12-06): any item obtainable in the phase is
 # fair, whatever it costs in gold or reputation grind. No gold line, no "infeasible", and so no
-# exception for items we already hold.
+# exception for items we already hold. Enchants are the one exception: an enchant the user rules too
+# dear for what it gives is "infeasible" in phase0_enchants.json (Spellblasting, 2026-12-20), ranked
+# but never picked.
 #
 # The hand check, tools/rotopt/phase0_content.json, keeps what our data can't say: a note per item
 # ("Drop: Zul'Farrak trash"), "doubtful" when we don't know a way to get it yet (it stays in, its
