@@ -6,7 +6,7 @@ Each DPS build (req/<id>.meta.json) whose gearSet is a level60_phase<M> set gets
 as the request's equipment, where that file is in ui/*/gear_sets (else it is left as it is, and said so). Each tank and
 healer row of tools/rotopt/phase0_specs.json (bench) puts its gearOut at phase N on its reqFile and raidReqFile.
 A set made of synthetic items (ID 990000 and up, the old made-up Phase 1 sets such as
-level60_phase1_smite) is not a phase's list: a build or row whose phase N set is one keeps its gear, and says so.
+level60_phase1_synthetic_smite) is not a phase's list: a build or row whose phase N set is one keeps its gear, and says so.
 N is --phase, else $PHASE. A name picks a build id or row key, its variants (id-...), or a class (warrior picks warrior__*
 and warrior_*); none picks all. Run from the repo root. The race rows follow the meta: run race_gear.py <ids> --write
 after it. bench_races.py finds a bench set's faction copy from the set the request wears.

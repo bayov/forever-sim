@@ -316,7 +316,7 @@
   "duration": 180
  },
  "how": "rotopt -template priest_smite -race Dwarf -durs 180 from the template defaults on the Phase 0 set (2026-11-24): smiteManaRate 20 -> 30. Same rotation at the preset race (Undead): +0.3. The old Holy Fire or no Devouring Plague override lost 11 to 17 to the new defaults.",
- "gearSet": "level60_phase0_smite_alliance",
+ "gearSet": "level60_phase1_smite_alliance",
  "equipment": {
   "items": [
    {
@@ -324,18 +324,17 @@
     "enchant": 2544
    },
    {
-    "id": 19426,
+    "id": 278495,
     "enchant": 1249057
    },
    {
     "id": 227808
    },
    {
-    "id": 272411
+    "id": 278539
    },
    {
-    "id": 14328,
-    "randomSuffix": 990589,
+    "id": 278236,
     "enchant": 1254966
    },
    {
@@ -343,14 +342,14 @@
     "enchant": 1220624
    },
    {
-    "id": 226958,
+    "id": 278971,
     "enchant": 1213622
    },
    {
     "id": 228190
    },
    {
-    "id": 226956,
+    "id": 278520,
     "enchant": 2544
    },
    {
@@ -358,10 +357,10 @@
     "enchant": 1254966
    },
    {
-    "id": 13001
+    "id": 278981
    },
    {
-    "id": 275738
+    "id": 275982
    },
    {
     "id": 10455
@@ -370,7 +369,7 @@
     "id": 272438
    },
    {
-    "id": 2243,
+    "id": 278454,
     "enchant": 1248805
    },
    {
@@ -384,14 +383,14 @@
  },
  "bonusStats": {
   "SpellHit": -1.0,
-  "SpellCrit": 0.041,
-  "Intellect": 2.996,
-  "SpellPower": 7.48
+  "SpellCrit": 0.077,
+  "Intellect": 2.788,
+  "SpellPower": 7.14
  },
- "gearNote": "Alliance: wears level60_phase0_smite_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 7.5 spell power and 3.0 Intellect",
- "gearHow": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase0_smite. It wears level60_phase0_smite_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 21% (with Holy Precision 3/3) against the 16% spell cap, the set's own hit 2%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (SpellPower 64.3%, Intellect 30.0%, CritRating 5.7%). Hit and crit are one pool for the gear, so each is written once. Dwarf 676.2 with the set, 679.5 with the swap; gain.se is the paired error (the same seeded fights), 0.17 unpaired.",
+ "gearNote": "Alliance: wears level60_phase1_smite_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 7.1 spell power, 2.8 Intellect and 0.08% crit",
+ "gearHow": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_smite. It wears level60_phase1_smite_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 26.4% (with Holy Precision 3/3) against the 16% spell cap, the set's own hit 7.4%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (SpellPower 61.4%, Intellect 27.9%, CritRating 10.7%). Hit and crit are one pool for the gear, so each is written once. Dwarf 695.1 with the set, 698.5 with the swap; gain.se is the paired error (the same seeded fights), 0.16 unpaired.",
  "gearGain": {
-  "dps": 3.26,
+  "dps": 3.38,
   "se": 0.05,
   "iterations": 20000,
   "seed": 1,

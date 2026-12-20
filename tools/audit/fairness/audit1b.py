@@ -32,7 +32,7 @@ SETS = [  # (class, gear path, target name, archetype, weapon kind)
  ("warlock", "ui/warlock/gear_sets/level60_phase1_synthetic.gear.json", "Warlock (Destruction / Affliction / Fire)", "cast", "cast"),
  ("warlock", "ui/warlock/gear_sets/level60_phase1_synthetic_demonology.gear.json", "Warlock Demonology", "cast", "cast"),
  ("priest", "ui/shadow_priest/gear_sets/level60_phase1_synthetic.gear.json", "Shadow priest", "cast", "cast"),
- ("priest", "ui/shadow_priest/gear_sets/level60_phase1_smite.gear.json", "Smite priest", "cast", "cast"),
+ ("priest", "ui/shadow_priest/gear_sets/level60_phase1_synthetic_smite.gear.json", "Smite priest", "cast", "cast"),
 ]
 F = {"cast": (1.053, 1.026, .995), "phys": (.950, .959, .911), "hunter": (1.028, 1.056, .977), "hyb": (1.093, 1.103, 1.048)}
 SLOTS = ["head","neck","shoulder","back","chest","wrist","hands","waist","legs","feet","fing1","fing2","trink1","trink2","mh","oh","ranged"]
