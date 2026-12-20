@@ -126,7 +126,10 @@ func main() {
 	close(jobs)
 	wg.Wait()
 
-	outData, _ := json.MarshalIndent(results, "", " ")
+	outData, err := json.MarshalIndent(results, "", " ")
+	if err != nil {
+		log.Fatal(err)
+	}
 	if err := os.WriteFile(*out, outData, 0644); err != nil {
 		log.Fatal(err)
 	}
@@ -156,6 +159,9 @@ type record struct {
 	BuffUptime    []aura          `json:"buff_uptime"`
 	BossDebuffs   []aura          `json:"boss_debuffs"`
 	RaidComp      map[string]int  `json:"raid_comp"`
+	// The player's DamageDone table by ability, for the swing counts and Windfury Totem.
+	Abilities []logAbility `json:"abilities"`
+	ActorID   int          `json:"actor_id"` // the player's actor in the report, to tell its rows from its pets'
 }
 
 type logItem struct {
@@ -250,13 +256,25 @@ type result struct {
 	BuffsUnmapped []string `json:"log_buffs_unmapped"`
 	BuffsKept     []string `json:"log_buffs_kept_from_preset"`
 	Warnings      []string `json:"sim_warnings,omitempty"`
-	Error         string   `json:"error,omitempty"`
+	// From the log's abilities (physical specs only): whether the player had Windfury Totem
+	// strikes, and its swings against the log-buffs sim's.
+	WFTotem   *bool      `json:"wf_totem,omitempty"`
+	LogSwings *logSwings `json:"log_swings,omitempty"`
+	// Log swing slots (white swings and on-next-swing attacks) / the log-buffs sim's, as the log
+	// counts them (logSwings, simSwings), and the white swings alone.
+	MeleeUptime     float64 `json:"melee_uptime,omitempty"`
+	WhiteSwingRatio float64 `json:"white_swing_ratio,omitempty"`
+	RangedUptime    float64 `json:"ranged_uptime,omitempty"`    // a hunter's Auto Shots / the sim's
+	LogWFPerSwing   float64 `json:"log_wf_per_swing,omitempty"` // Windfury Totem strikes per swing slot
+	SimWFPerSwing   float64 `json:"sim_wf_per_swing,omitempty"`
+	Error           string  `json:"error,omitempty"`
 }
 
 type simDps struct {
-	Dps    float64 `json:"dps"`
-	Stderr float64 `json:"stderr"`
-	PetDps float64 `json:"pet_dps"` // in dps
+	Dps    float64    `json:"dps"`
+	Stderr float64    `json:"stderr"`
+	PetDps float64    `json:"pet_dps"` // in dps
+	Swings *simSwings `json:"swings,omitempty"`
 }
 
 type context struct {
@@ -305,6 +323,22 @@ func (ctx *context) run(r *record) *result {
 	if d := compared(res.LogBuffs); d > 0 {
 		res.RatioLogBuffs = res.LogDps / d
 	}
+	if ls := swingsOf(r); ls != nil && physicalSpec(r.Class, r.Spec) {
+		res.LogSwings = ls
+		if ss := res.LogBuffs.Swings; ss != nil {
+			if logSlots := float64(ls.Melee + ls.NextSwing); ss.Slots > 0 && logSlots > 0 {
+				res.MeleeUptime = logSlots / ss.Slots
+				if ss.Melee > 0 {
+					res.WhiteSwingRatio = float64(ls.Melee) / ss.Melee
+				}
+				res.LogWFPerSwing = float64(ls.WFTotem) / logSlots
+				res.SimWFPerSwing = ss.WFTotem / ss.Slots
+			}
+			if ss.Ranged > 0 && ls.AutoShot > 0 {
+				res.RangedUptime = float64(ls.AutoShot) / ss.Ranged
+			}
+		}
+	}
 	return res
 }
 
@@ -320,6 +354,7 @@ func (ctx *context) sim(rsr *proto.RaidSimRequest) (simDps, []string) {
 	for _, pet := range p.Pets {
 		d.PetDps += pet.Dps.Avg
 	}
+	d.Swings = swingsFromMetrics(p, ctx.iters)
 	return d, nil
 }
 

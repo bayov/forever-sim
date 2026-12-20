@@ -19,7 +19,8 @@ Run it from the repo root. Flags: `-iters` (1500, about 0.2% standard error), `-
 `players.json` is a list of one player on one kill: `report, fight, name, class, spec, race,
 kill_secs, boss_damage, total_damage, active_secs, pet_boss_damage, parse_pct, ilvl, gear
 [{slot, id, enchant, temp_enchant, gems, bonusIDs?}], talents_raw, auras_at_pull, buff_uptime
-[{id, name, pct}], boss_debuffs, raid_comp`. `boss_debuffs` can live per kill in `kills.json`
+[{id, name, pct}], boss_debuffs, raid_comp, abilities [{guid, name, total, hitCount, missCount,
+actor, actorType}], actor_id`. `boss_debuffs` can live per kill in `kills.json`
 (a list with report and fight, or a map keyed `report:fight`).
 
 ## What each record gets
@@ -47,7 +48,35 @@ kill_secs, boss_damage, total_damage, active_secs, pet_boss_damage, parse_pct, i
   (shouts, totems, paladin auras, Trueshot, Leader of the Pack) keep the preset's;
   `-strict-uptime` turns them off instead. A list with fewer than two auras we map counts as no
   data and keeps the preset's.
+- **Shaman totems** (physical specs: Arms, Fury, every rogue and hunter, Retribution,
+  Enhancement, Feral): Forever's combat log writes no aura for Strength of Earth, Grace of Air or
+  Windfury Totem, only their SPELL_SUMMON, so `buff_uptime` never has them. Windfury Totem's proc
+  does show, as a "Windfury Totem" strike on the player who swung. With the player's `abilities`
+  (their DamageDone table by ability), the log-buffs sim has Windfury Totem on when there is any
+  such strike and off when there is none, and Strength of Earth and Grace of Air follow it: we
+  assume the shaman who drops Windfury drops the other two for the same party. A hunter shows a
+  strike only when it melees, so one in a shaman's party who never swung reads as off. Without
+  `abilities` the totems keep the rule above.
 - **Pets**: with no `pet_boss_damage` the ratio is against the sim's owner alone (`compared_to`).
+
+## Swing uptime
+
+With `abilities` (and `actor_id`, the player's actor, to leave its pets' rows out), each physical
+spec's result has `log_swings` and the log-buffs sim's `swings` (per iteration), counted the same
+way on both sides: every outcome (hits, crits, glancing blows, misses, dodges, parries).
+
+- The log's "Melee" is the player's SWING_DAMAGE and SWING_MISSED: both hands, and the extra
+  swings of Hand of Justice, Sword Specialization, Reckoning and the like. Windfury Totem's proc is
+  no swing under Forever but a strike of its own (the user's log of 2026-12-12: 288 of 304 had no
+  swing of the same player in the next 0.5 sec), so the sim's Windfury Totem extra swings (its
+  "Windfury Attack" procs) come off its white swings.
+- Heroic Strike, Cleave, Maul and Raptor Strike take a main hand swing's place, and players queue
+  fewer than the sim, so `melee_uptime` is swing slots, white swings plus those, log over sim;
+  `white_swing_ratio` is the white swings alone. Windfury Weapon's strikes count on neither side.
+- A hunter's `ranged_uptime` is Auto Shots, log over sim.
+- `log_wf_per_swing` and `sim_wf_per_swing` are Windfury Totem strikes per swing slot.
+
+The sim's swing count is the log-buffs sim's, since its haste buffs change it.
 
 Each result says what fell back (`fallbacks`), which enchants and items were left off, and which
 log auras we couldn't map.

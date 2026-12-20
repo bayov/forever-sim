@@ -62,6 +62,49 @@ def talent_names():
     return names
 
 
+def med(xs, fmt='{:.2f}'):
+    xs = [x for x in xs if x]
+    return fmt.format(statistics.median(xs)) if xs else '-'
+
+
+def swing_section(ok):
+    """Windfury Totem from the log's strikes, and the swing uptime against the log-buffs sim."""
+    phys = [r for r in ok if r.get('log_swings')]
+    if not phys:
+        return []
+    out = ['', '## Windfury Totem and swing uptime (physical specs, log-buffs sim)', '',
+           'From each player\'s DamageDone table by ability. "WF" = the player has Windfury Totem strikes; '
+           'the log-buffs sim then has Windfury, Strength of Earth and Grace of Air on, and all three off '
+           'without (Forever\'s log writes no aura for them). Uptime = the log\'s swing slots (white swings, '
+           'all outcomes, plus Heroic Strike, Cleave, Maul and Raptor Strike) over the log-buffs sim\'s, '
+           'Windfury Totem\'s strikes left out on both sides (players with 10 or more swing slots); "white" is '
+           'the white swings alone. Auto Shot: a hunter\'s Auto Shots over the sim\'s. WF/slot: Windfury Totem strikes per swing slot, log and sim, '
+           'players with WF only.', '',
+           '| Spec | n 95+ / 90+ | WF share 95+ | ratio log buffs 95+ | with WF | without WF | uptime 95+ | uptime 90+ '
+           '| white 95+ | Auto Shot 95+ | Auto Shot 90+ | WF/slot log | WF/slot sim |',
+           '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    by = defaultdict(list)
+    for r in phys:
+        by[spec_name(r)].append(r)
+    for spec, rs in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        top = [r for r in rs if (r.get('parse_pct') or 0) >= 95]
+        hunter = rs[0]['class'] == 'Hunter'
+
+        def melee(rs, key='melee_uptime'):
+            # A hunter who swung fewer than 10 times (the sim's may melee weave) has no melee uptime.
+            return med(r.get(key) for r in rs if sum((r['log_swings'][k] for k in ('melee', 'next_swing'))) >= 10)
+        wf = [r for r in top if r.get('wf_totem')]
+        nowf = [r for r in top if r.get('wf_totem') is False]
+        wfall = [r for r in rs if r.get('wf_totem')]
+        share = f'{len(wf)}/{len(top)}' if top else '-'
+        out.append(f'| {spec} | {len(top)} / {len(rs)} | {share} | {med(r["ratio_log_buffs"] for r in top)} '
+                   f'| {med(r["ratio_log_buffs"] for r in wf)} ({len(wf)}) | {med(r["ratio_log_buffs"] for r in nowf)} ({len(nowf)}) '
+                   f'| {melee(top)} | {melee(rs)} | {melee(top, "white_swing_ratio")} '
+                   f'| {med(r.get("ranged_uptime") for r in top) if hunter else "-"} | {med(r.get("ranged_uptime") for r in rs) if hunter else "-"} '
+                   f'| {med((r.get("log_wf_per_swing") for r in wfall), "{:.3f}")} | {med((r.get("sim_wf_per_swing") for r in wfall), "{:.3f}")} |')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('results')
@@ -120,6 +163,8 @@ def main():
             xs = [r['ratio'] for r in rs if bracket(r) == b]
             cells.append(f'{statistics.median(xs):.2f} ({len(xs)})' if xs else '')
         out.append(f'| {spec} | ' + ' | '.join(cells) + ' |')
+
+    out += swing_section(ok)
 
     # What fell back, so a gap can be read against it.
     fb = Counter()

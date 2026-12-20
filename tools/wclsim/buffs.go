@@ -243,6 +243,7 @@ func (b *built) withLogBuffs(r *record, uptime float64, res *result) *buffSet {
 	}
 	scan(playerList, playerTable, "the player's buffs")
 	scan(percents(r.BossDebuffs), bossAuras, "the boss's debuffs")
+	b.totemsFromStrikes(r, on, noData, res)
 
 	// Each mapped field: on or off.
 	targets := make([]string, 0, len(mapped))
@@ -366,4 +367,43 @@ func cloneOr[T googleProto.Message](m T, empty T) T {
 		return googleProto.Clone(m).(T)
 	}
 	return empty
+}
+
+// The totems an Enhancement shaman's party gets, which Forever's combat log never writes as auras.
+var totemFields = []string{"raid.totem_weapon_buff", "raid.strength_of_earth_totem", "raid.grace_of_air_totem"}
+
+// totemsFromStrikes sets the shaman totems of a physical spec from its Windfury Totem strikes.
+//
+// Forever's combat log writes no aura events for Strength of Earth, Grace of Air or Windfury
+// Totem (only SPELL_SUMMON), so Warcraft Logs' Buffs table never shows them. What it does show
+// is Windfury Totem's proc, a "Windfury Totem" strike on the player who swung. So:
+//
+//   - Windfury Totem is on when the player's DamageDone table has any Windfury Totem strike, and
+//     off when it has none.
+//   - Strength of Earth and Grace of Air follow it (assumption: the shaman who drops Windfury
+//     drops the earth and the other air totem for the same party, and no party has those two
+//     without Windfury). For a hunter too, whose agility and strength they raise, though a
+//     hunter shows a Windfury strike only when it melees, so a hunter in a shaman's party who
+//     never swung reads as off.
+//
+// It needs the abilities (players.json's `abilities`); without them the fields keep the rule
+// above (the log's buffs, or the preset's when buff_uptime holds only the player's own).
+func (b *built) totemsFromStrikes(r *record, on map[string]string, noData map[string]bool, res *result) {
+	ls := swingsOf(r)
+	if ls == nil || !physicalSpec(r.Class, r.Spec) {
+		return
+	}
+	wf := ls.WFTotem > 0
+	res.WFTotem = &wf
+	for _, f := range totemFields {
+		delete(noData, f)
+		delete(on, f)
+	}
+	if !wf {
+		return
+	}
+	why := fmt.Sprintf("%d Windfury Totem strikes", ls.WFTotem)
+	on["raid.totem_weapon_buff"] = "1|" + why
+	on["raid.strength_of_earth_totem"] = "|" + why
+	on["raid.grace_of_air_totem"] = "|" + why
 }
