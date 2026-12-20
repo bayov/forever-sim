@@ -11171,6 +11171,17 @@
       "a1dfe6c012d304a983e39c235523f6f3cf5aaf20",
       "c04ab0edd7a5eb22d0f415f4d7e83d7b37d884f2"
      ]
+    },
+    {
+     "title": "Fiery Weapon and Lifestealing now also proc from special attacks, as they do in game",
+     "kind": "sim",
+     "classes": [
+      "Hunter"
+     ],
+     "commits": [
+      "70a8168da47157f3ac6151273e1b5c06a20a5de0"
+     ],
+     "note": "Only the Survival Hunter builds wear these enchants. Their damage is unchanged; their threat is 0.2% lower."
     }
    ],
    "internal": [
@@ -11345,6 +11356,10 @@
     {
      "commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
      "why": "test expectations only"
+    },
+    {
+     "commit": "001390b2b48a6eb9bff690f2c1e916c038c757ce",
+     "why": "personal Enhancement BiS lists, not a report preset"
     }
    ],
    "source": {

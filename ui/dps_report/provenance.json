@@ -2,15 +2,15 @@
 	"note": "2026-10-25 regeneration: all 64 builds re-simmed locally on claude/keen-brown-o2g32n at e8a8b50d55 (the wowsims/forever alignment round and the class workers' regenerated presets), in a scratch tree with tools/dps_report/patches 0001 to 0004 applied and the binaries built with -tags=with_db; 20,000 iterations for the main runs. Then the Mark duty ruling (2026-10-25): the 7 hunter builds were re-simmed at 5429f41856 (every hunter keeps up its own Hunter's Mark, the four -duty-mark builds are gone); the other 53 are re-recorded there unchanged, since that commit's tools/rotopt changes touch only the hunter templates and specs (mksettings writes their requests byte for byte as before) and their data came out identical.",
 	"builds": {
 		"rogue__combat-daggers": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.398Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.203Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -37,15 +37,15 @@
 			}
 		},
 		"rogue__combat-swords": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.082Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.181Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -71,15 +71,15 @@
 			}
 		},
 		"rogue__seal-fate-daggers": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.626Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.192Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -105,15 +105,15 @@
 			}
 		},
 		"rogue__mutilate": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.313Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.218Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -140,15 +140,15 @@
 			}
 		},
 		"rogue__seal-fate-swords": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.822Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.145Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -176,15 +176,15 @@
 			}
 		},
 		"rogue__subtlety": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.417Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.169Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -210,15 +210,15 @@
 			}
 		},
 		"hunter__lone-wolf": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.593Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.233Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -249,15 +249,15 @@
 			}
 		},
 		"hunter__marksmanship": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.791Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.304Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -287,15 +287,15 @@
 			}
 		},
 		"hunter__beast-mastery": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.563Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.273Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -325,15 +325,15 @@
 			}
 		},
 		"hunter__survival": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.060Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:50:49.338Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
+			"simCommit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -363,15 +363,15 @@
 			}
 		},
 		"paladin__level_60_sub_holy_undead": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.937Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.382Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -398,15 +398,15 @@
 			}
 		},
 		"paladin__level_60": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.367Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.407Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -433,15 +433,15 @@
 			}
 		},
 		"paladin__level_60_sub_holy": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.924Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.448Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -467,15 +467,15 @@
 			}
 		},
 		"shaman__enhancement-level60": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.639Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.517Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -502,15 +502,15 @@
 			}
 		},
 		"shaman__enhancement-imp-gw": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.326Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.539Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -537,15 +537,15 @@
 			}
 		},
 		"shaman__enhancement-water-shield": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.886Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.561Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -572,15 +572,15 @@
 			}
 		},
 		"shaman__enhancement-mana-tide": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.480Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.581Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -607,15 +607,15 @@
 			}
 		},
 		"shaman__elemental-level60": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.460Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.601Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -642,15 +642,15 @@
 			}
 		},
 		"shaman__elemental-level60-mana-tide": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.125Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.618Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -677,15 +677,15 @@
 			}
 		},
 		"druid__balance": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.151Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.669Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -714,15 +714,15 @@
 			}
 		},
 		"druid__balance-wrath": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.353Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.703Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -750,15 +750,15 @@
 			}
 		},
 		"druid__feral-cat": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.677Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.636Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -786,15 +786,15 @@
 			}
 		},
 		"mage__frostfire": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.495Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.746Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -821,15 +821,15 @@
 			}
 		},
 		"mage__fire": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.339Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.730Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -856,15 +856,15 @@
 			}
 		},
 		"mage__arcane": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.138Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.756Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -891,15 +891,15 @@
 			}
 		},
 		"mage__frost": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.663Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.772Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -927,15 +927,15 @@
 			}
 		},
 		"warlock__demonology": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.432Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.783Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -963,15 +963,15 @@
 			}
 		},
 		"warlock__destruction": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.109Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.855Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -999,15 +999,15 @@
 			}
 		},
 		"warlock__affliction": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.092Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.837Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1035,15 +1035,15 @@
 			}
 		},
 		"warlock__destruction_fire": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.864Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.946Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1071,15 +1071,15 @@
 			}
 		},
 		"priest__shadow": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.949Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.993Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1109,15 +1109,15 @@
 			}
 		},
 		"priest__shadow-holy": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.983Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:24.022Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1147,15 +1147,15 @@
 			}
 		},
 		"priest__smite": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.189Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:24.049Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1186,15 +1186,15 @@
 			}
 		},
 		"warrior__fury": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.282Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.020Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1221,15 +1221,15 @@
 			}
 		},
 		"warrior__fury_2h": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.298Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.049Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1256,15 +1256,15 @@
 			}
 		},
 		"warrior__arms": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.186Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.090Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1291,15 +1291,15 @@
 			}
 		},
 		"warrior__arms_dragonkin": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.382Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:22.775Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1327,15 +1327,15 @@
 			}
 		},
 		"warrior__fury-duty-battle-shout": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.380Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.038Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1363,15 +1363,15 @@
 			}
 		},
 		"warrior__arms-duty-battle-shout": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.513Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.100Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1399,15 +1399,15 @@
 			}
 		},
 		"warrior__fury_2h-duty-battle-shout": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.401Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.063Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1435,15 +1435,15 @@
 			}
 		},
 		"paladin__level_60_sub_holy-duty-crusader": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.035Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.456Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1470,15 +1470,15 @@
 			}
 		},
 		"druid__balance-duty-ff": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.261Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.688Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1510,15 +1510,15 @@
 			}
 		},
 		"druid__balance-wrath-duty-ff": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.423Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.719Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1547,15 +1547,15 @@
 			}
 		},
 		"druid__feral-cat-duty-ff": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.743Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.659Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1584,15 +1584,15 @@
 			}
 		},
 		"warlock__demonology-duty-curse": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.537Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.805Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1622,15 +1622,15 @@
 			}
 		},
 		"warlock__destruction-duty-curse": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.237Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.875Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1660,15 +1660,15 @@
 			}
 		},
 		"warlock__affliction-duty-curse": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.214Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.892Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1697,15 +1697,15 @@
 			}
 		},
 		"warlock__destruction_fire-duty-curse": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.007Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.966Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1735,15 +1735,15 @@
 			}
 		},
 		"paladin__level_60_shock_ret": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.727Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.479Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1769,15 +1769,15 @@
 			}
 		},
 		"paladin__level_60-duty-crusader": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.433Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.424Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1805,15 +1805,15 @@
 			}
 		},
 		"paladin__level_60_shock_ret-duty-crusader": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.756Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.503Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1840,15 +1840,15 @@
 			}
 		},
 		"paladin__level_60-duty-wisdom": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.446Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.437Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1876,15 +1876,15 @@
 			}
 		},
 		"paladin__level_60_sub_holy-duty-wisdom": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.047Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.467Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1911,15 +1911,15 @@
 			}
 		},
 		"paladin__level_60_shock_ret-duty-wisdom": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.770Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.490Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1946,15 +1946,15 @@
 			}
 		},
 		"warrior__arms-duty-sunder": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.525Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.132Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -1982,15 +1982,15 @@
 			}
 		},
 		"warrior__fury-duty-sunder": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.390Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.078Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2018,15 +2018,15 @@
 			}
 		},
 		"warrior__fury_2h-duty-sunder": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.413Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.115Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2054,15 +2054,15 @@
 			}
 		},
 		"warlock__affliction-duty-recklessness": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.224Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.904Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2091,15 +2091,15 @@
 			}
 		},
 		"warlock__demonology-duty-recklessness": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.552Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.824Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2128,15 +2128,15 @@
 			}
 		},
 		"warlock__destruction-duty-recklessness": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.250Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.915Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2165,15 +2165,15 @@
 			}
 		},
 		"warlock__destruction_fire-duty-recklessness": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.024Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.981Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2202,15 +2202,15 @@
 			}
 		},
 		"hunter__beast-mastery-tallstrider": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.703Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.369Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2241,15 +2241,15 @@
 			}
 		},
 		"hunter__beast-mastery-wolf": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.715Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.357Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2280,15 +2280,15 @@
 			}
 		},
 		"hunter__marksmanship-tallstrider": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.901Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.344Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2319,15 +2319,15 @@
 			}
 		},
 		"hunter__marksmanship-wolf": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.911Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.331Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2358,15 +2358,15 @@
 			}
 		},
 		"hunter__survival-tallstrider": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.170Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:50:49.525Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
+			"simCommit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2397,15 +2397,15 @@
 			}
 		},
 		"hunter__survival-wolf": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:04.179Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:50:49.536Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
+			"simCommit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
@@ -2436,15 +2436,15 @@
 			}
 		},
 		"warlock__affliction_shadow_bolt": {
-			"commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
-			"recordedAt": "2026-12-20T03:38:03.845Z",
+			"commit": "562fa5d58196b542509e30b0b18d9cd1574e0819",
+			"recordedAt": "2026-12-20T03:53:23.927Z",
 			"iterations": 20000,
-			"by": "sim",
+			"by": "hand",
 			"simCommit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
 			"format": 3,
 			"inputs": {
 				"sim/core": "6dea2e74843fe5339a3a9c29ddc2074764029b681a80f6899a217d25df8918f8",
-				"sim/common": "2dfec24f099cc27b7e8c797ddd21bb1ffa8178b500e6855c352dbf85df734d31",
+				"sim/common": "98e709e578b921c5b0fb6875c204f9e44e30b8a8bd9747ed5ff67961e416acec",
 				"sim/encounters": "06888e75dc9bff67a5565179ae58340a78a60411cc5951597f9bba62312c4f3e",
 				"sim/lib": "eb38e51242e9b119f789fd57002d94947253def110ad9d526e3783d0d9cf4793",
 				"proto": "8e9ba74478992cbdccf1860c2212e5d2b18e9a5adc7b0b20706d4e6b0a00241a",
