@@ -164,7 +164,7 @@ func AutocastOtherCooldowns(condition Value, notes string) *proto.APLListItem {
 	}
 }
 
-// Rotation leaves out the casts of spell ID 0.
+// Rotation leaves out nil lines and the casts of spell ID 0.
 //
 // A template names a spell the level doesn't know yet as spell ID 0 (like Fire Nova before level
 // 12 in shaman_enh_leveling), and a line that casts nothing only shows up as an empty "Cast Spell"
@@ -172,6 +172,9 @@ func AutocastOtherCooldowns(condition Value, notes string) *proto.APLListItem {
 func Rotation(items ...*proto.APLListItem) *proto.APLRotation {
 	kept := make([]*proto.APLListItem, 0, len(items))
 	for _, item := range items {
+		if item == nil {
+			continue
+		}
 		if cast := item.GetAction().GetCastSpell(); cast != nil && cast.GetSpellId().GetSpellId() == 0 && cast.GetSpellId().GetOtherId() == 0 && cast.GetSpellId().GetItemId() == 0 {
 			continue
 		}

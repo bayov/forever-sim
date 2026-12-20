@@ -116,6 +116,12 @@ type rogueCooldowns struct {
 	holdNotes string
 	// prepull holds the Blade Flurry prepull when the knob asks for one.
 	prepull []*proto.APLPrepullAction
+	// sndUp is true while Slice and Dice is up, nil for a rotation without it (the snd knob of the
+	// Backstab templates at 0), so the lines that wait for it drop the wait.
+	sndUp value
+	// sndAtLeast is true with that many sec of Slice and Dice left, nil for 0 sec or a rotation
+	// without it.
+	sndAtLeast func(secs float64) value
 	// shank is the Shank line a template puts before its builder, nil when the knob turns it off.
 	shank *proto.APLListItem
 	// builderTiming is the swing timing (mhGap, preSwing) a template adds to its builder's
@@ -159,9 +165,13 @@ func swingTimingNotes(gap, before, override float64) string {
 }
 
 func buildRogueCooldowns(k Knobs) rogueCooldowns {
+	// A rotation with no Slice and Dice (the Backstab templates' snd knob at 0; the other
+	// templates have no such knob and always keep it).
+	snd, hasSndKnob := k["snd"]
+	noSnd := hasSndKnob && snd == 0
 	// Slice and Dice left, or nil when the knob is 0 so the rule drops out entirely.
 	sndAtLeast := func(secs float64) value {
-		if secs == 0 {
+		if secs == 0 || noSnd {
 			return nil
 		}
 		return ge(auraRemainingTime(sliceAndDice), seconds(secs))
@@ -204,11 +214,14 @@ func buildRogueCooldowns(k Knobs) rogueCooldowns {
 	// points" that takes every finisher (a Mutilate or Seal Fate build has no Adrenaline
 	// Rush). The constant false keeps the window rule false then.
 	var sndForWindow value
-	if len(waiting) > 0 {
+	if len(waiting) > 0 && !noSnd {
 		sndForWindow = and(ge(comboPoints(), num(5)), or(append(waiting, lt(num(1), num(0)))...))
 	}
 
-	c := rogueCooldowns{}
+	c := rogueCooldowns{sndAtLeast: sndAtLeast}
+	if !noSnd {
+		c.sndUp = auraIsActive(sliceAndDice)
+	}
 	// While Cold Blood is ready the 5 points are for its Eviscerate: neither Rupture nor
 	// the Slice and Dice refresh gets them. Slice and Dice goes back up on the point
 	// Ruthlessness leaves after the Eviscerate.
@@ -249,6 +262,9 @@ func buildRogueCooldowns(k Knobs) rogueCooldowns {
 		and(ge(comboPoints(), num(k["sndRefreshCp"])), lt(auraRemainingTime(sliceAndDice), seconds(k["sndRefresh"])), gt(remainingTime(), seconds(9)), c.ruptureHold),
 		sndForWindow,
 	), sndNotes)
+	if noSnd {
+		c.sliceAndDice = nil
+	}
 
 	// Forever regenerates energy continuously, so there is no tick to line Adrenaline
 	// Rush up with: a tick's worth of energy no longer arrives in one lump.
@@ -269,6 +285,10 @@ func buildRogueCooldowns(k Knobs) rogueCooldowns {
 	if k["eurekaCp"] == 0 {
 		eurekaLine = cast(eureka, sndAtLeast(k["eurekaSnd"]),
 			"Gnome. Eureka! on cooldown: for 8 sec, abilities cost 10% less and hit 10% harder. Other races can ignore the warning on this line.")
+	}
+	sapperNotes := "Goblin Sapper Charge on cooldown once Slice and Dice is up."
+	if noSnd {
+		sapperNotes = "Goblin Sapper Charge on cooldown."
 	}
 	berserkingNotes := "Berserking is auto attack speed, so it goes on cooldown."
 	if k["berserkingHoldForBf"] == 1 && hasBladeFlurry {
@@ -300,19 +320,25 @@ func buildRogueCooldowns(k Knobs) rogueCooldowns {
 		// The Land Mine's 1 sec cast restarts both swing timers from its end, so it goes right after a
 		// main hand swing (rotations auditor, +0.6 to +1.5). It shares the explosives cooldown with the
 		// Sapper, so the Sapper needs its own line first or it would never go out.
-		cast(sapper, auraIsActive(sliceAndDice), "Goblin Sapper Charge on cooldown once Slice and Dice is up."),
-		cast(landMine, and(auraIsActive(sliceAndDice), ge(mainHandTimeToNext(), sub(mainHandSwingTime(), seconds(0.4)))),
+		cast(sapper, c.sndUp, sapperNotes),
+		cast(landMine, and(c.sndUp, ge(mainHandTimeToNext(), sub(mainHandSwingTime(), seconds(0.4)))),
 			"Goblin Land Mine right after a main hand swing, so its 1 sec cast loses no swing time."),
 
-		autocastOtherCooldowns(auraIsActive(sliceAndDice), "Anything not listed above (trinkets)."),
+		autocastOtherCooldowns(c.sndUp, "Anything not listed above (trinkets)."),
 	)
 
+	// Without Slice and Dice up, Eviscerate waits for high energy so the points go to Slice and
+	// Dice instead. A rotation without Slice and Dice has nothing to keep them for.
+	var evisSndWait value
+	if !noSnd {
+		evisSndWait = or(auraIsActive(sliceAndDice), ge(energy(), num(k["evisEnergy"])), lt(remainingTime(), seconds(6)))
+	}
 	// A 5 point Eviscerate, or whatever points are left in the last seconds of the fight,
 	// which are lost otherwise (+4 DPS at 180 sec, rotation audit 2026-10-12).
 	c.evisWhen = or(
 		and(
 			ge(comboPoints(), num(k["evisCp"])),
-			or(auraIsActive(sliceAndDice), ge(energy(), num(k["evisEnergy"])), lt(remainingTime(), seconds(6))),
+			evisSndWait,
 		),
 		and(ge(comboPoints(), num(1)), lt(remainingTime(), seconds(3))),
 	)

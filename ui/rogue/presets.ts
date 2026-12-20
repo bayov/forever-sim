@@ -223,7 +223,8 @@ export const ROTATION_PRESET_LEVEL60_MUTILATE = PresetUtils.makePresetAPLRotatio
 	group: 'Synthetic',
 });
 export const ROTATION_PRESET_LEVEL60_SUBTLETY = PresetUtils.makePresetAPLRotation('Subtlety', Level60SubtletyAPL, {
-	tooltip: 'Hemorrhage, Ghostly Strike on cooldown, a 3 point Rupture, Premeditation and Vanish into Ambush at 3 points or fewer.',
+	tooltip:
+		'Hemorrhage, Ghostly Strike into Garrote whenever Garrote is down, Death Mark at 4 points, a 4 point Rupture, Slice and Dice, Premeditation and Vanish into Garrote or Ambush.',
 	group: 'Synthetic',
 });
 
@@ -306,8 +307,13 @@ export const TalentsLevel60Mutilate = PresetUtils.makePresetTalents('Mutilate', 
 	tooltip: 'Assassination for Mutilate: Seal Fate, Relentless Strikes, Venom, Cold Blood, Vile Poisons, with Puncturing Wounds and Opportunity.',
 	group: 'Synthetic',
 });
-export const TalentsLevel60Subtlety = PresetUtils.makePresetTalents('Subtlety', SavedTalents.create({ talentsString: '00530301-320003-015013231320021151' }), {
-	tooltip: 'Subtlety for Death Mark, Boot Knife, Hemorrhage, Premeditation and Preparation, with Blood Splatter in Assassination.',
+// Subtlety on Ghostly Strike since 2026-12-20, the build every top Subtlety log on Hyjal's Ancient of Decay plays (Ghostly
+// Strike and Dirty Deeds for Garrote without Stealth), with Improved Ambush for the logs' Stealth talents the sim doesn't
+// score, and Improved Slice and Dice 3/3 since the sim keeps Slice and Dice (tools/rotopt/rogue_presets.sh). 1272.7 / 1250.0 / 1230.4 DPS at 120 / 180 / 300 sec on
+// the report request, was 1184.0 / 1159.3 / 1144.3 without Ghostly Strike.
+export const TalentsLevel60Subtlety = PresetUtils.makePresetTalents('Subtlety', SavedTalents.create({ talentsString: '00530301-320003-005203231321101151' }), {
+	tooltip:
+		'Subtlety for Death Mark, Boot Knife, Hemorrhage, Ghostly Strike, Dirty Deeds, Premeditation and Preparation, with Blood Splatter in Assassination.',
 	group: 'Synthetic',
 });
 

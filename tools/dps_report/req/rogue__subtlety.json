@@ -91,7 +91,7 @@
               "blessingOfWisdom": "TristateEffectImproved",
               "blessingOfMight": "TristateEffectImproved"
             },
-            "talentsString": "00530301-320003-015013231320021151",
+            "talentsString": "00530301-320003-005203231321101151",
             "level": 60,
             "profession1": "Engineering",
             "profession2": "Leatherworking",
@@ -192,7 +192,7 @@
                                     "op": "OpGe",
                                     "rhs": {
                                       "const": {
-                                        "val": "4"
+                                        "val": "1"
                                       }
                                     }
                                   }
@@ -236,7 +236,7 @@
                                     "op": "OpGe",
                                     "rhs": {
                                       "const": {
-                                        "val": "5"
+                                        "val": "4"
                                       }
                                     }
                                   }
@@ -279,7 +279,7 @@
                       }
                     }
                   },
-                  "notes": "Slice and Dice at 4 combo points once it is down (a short one at fewer points would eat every point before a Rupture), refresh at 5 when it is about to drop."
+                  "notes": "Slice and Dice up at any combo points, refresh at 4 when it is about to drop."
                 },
                 {
                   "action": {
@@ -656,7 +656,7 @@
                         "op": "OpLe",
                         "rhs": {
                           "const": {
-                            "val": "10"
+                            "val": "0"
                           }
                         }
                       }
@@ -749,7 +749,49 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 11275
+                        "spellId": 1325758
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentComboPoints": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "4"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "6s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Death Mark on cooldown at enough combo points while its 6 sec store can still go off in the fight. Without the talent ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 16511
                       }
                     },
                     "condition": {
@@ -764,6 +806,104 @@
                               "rhs": {
                                 "const": {
                                   "val": "3"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentComboPoints": {}
+                              },
+                              "op": "OpLt",
+                              "rhs": {
+                                "const": {
+                                  "val": "5"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "not": {
+                              "val": {
+                                "dotIsActive": {
+                                  "spellId": {
+                                    "spellId": 11275
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 16511
+                                  },
+                                  "sourceUnit": {
+                                    "type": "CurrentTarget"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "auraRemainingTime": {
+                                  "auraId": {
+                                    "rank": 2,
+                                    "spellId": 6774
+                                  }
+                                }
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "0s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "12s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Hemorrhage right before a Rupture when the debuff is missing, so the first ticks land with it (each tick reads it as it lands)."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11275
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentComboPoints": {}
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "const": {
+                                  "val": "4"
                                 }
                               }
                             }
@@ -831,55 +971,13 @@
                         "op": "OpLe",
                         "rhs": {
                           "const": {
-                            "val": "3"
+                            "val": "1"
                           }
                         }
                       }
                     }
                   },
                   "notes": "Premeditation needs no Stealth under Forever, so it goes out whenever the 2 points fit."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1325758
-                      }
-                    },
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "currentComboPoints": {}
-                              },
-                              "op": "OpGe",
-                              "rhs": {
-                                "const": {
-                                  "val": "5"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "remainingTime": {}
-                              },
-                              "op": "OpGt",
-                              "rhs": {
-                                "const": {
-                                  "val": "6s"
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "notes": "Death Mark on cooldown at enough combo points while its 6 sec store can still go off in the fight. Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
@@ -1162,218 +1260,6 @@
                 },
                 {
                   "action": {
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "spellIsReady": {
-                              "spellId": {
-                                "spellId": 20580
-                              }
-                            }
-                          },
-                          {
-                            "not": {
-                              "val": {
-                                "frontOfTarget": {}
-                              }
-                            }
-                          },
-                          {
-                            "not": {
-                              "val": {
-                                "auraIsActive": {
-                                  "auraId": {
-                                    "spellId": 1787
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "currentComboPoints": {}
-                              },
-                              "op": "OpLe",
-                              "rhs": {
-                                "const": {
-                                  "val": "3"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "currentEnergy": {}
-                              },
-                              "op": "OpGe",
-                              "rhs": {
-                                "spellCurrentCost": {
-                                  "spellId": {
-                                    "spellId": 11269
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "auraIsActive": {
-                              "auraId": {
-                                "rank": 2,
-                                "spellId": 6774
-                              }
-                            }
-                          },
-                          {
-                            "and": {
-                              "vals": [
-                                {
-                                  "not": {
-                                    "val": {
-                                      "dotIsActive": {
-                                        "spellId": {
-                                          "rank": 6,
-                                          "spellId": 11290
-                                        }
-                                      }
-                                    }
-                                  }
-                                },
-                                {
-                                  "cmp": {
-                                    "lhs": {
-                                      "remainingTime": {}
-                                    },
-                                    "op": "OpGt",
-                                    "rhs": {
-                                      "const": {
-                                        "val": "9s"
-                                      }
-                                    }
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    "strictSequence": {
-                      "actions": [
-                        {
-                          "castSpell": {
-                            "spellId": {
-                              "spellId": 20580
-                            }
-                          }
-                        },
-                        {
-                          "castSpell": {
-                            "spellId": {
-                              "rank": 6,
-                              "spellId": 11290
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "notes": "Night Elf: Shadowmeld into Garrote when it is not ticking, as the Vanish line. Other races can ignore the warning on this line."
-                },
-                {
-                  "action": {
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "spellIsReady": {
-                              "spellId": {
-                                "spellId": 20580
-                              }
-                            }
-                          },
-                          {
-                            "not": {
-                              "val": {
-                                "frontOfTarget": {}
-                              }
-                            }
-                          },
-                          {
-                            "not": {
-                              "val": {
-                                "auraIsActive": {
-                                  "auraId": {
-                                    "spellId": 1787
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "currentComboPoints": {}
-                              },
-                              "op": "OpLe",
-                              "rhs": {
-                                "const": {
-                                  "val": "3"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "currentEnergy": {}
-                              },
-                              "op": "OpGe",
-                              "rhs": {
-                                "spellCurrentCost": {
-                                  "spellId": {
-                                    "spellId": 11269
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "auraIsActive": {
-                              "auraId": {
-                                "rank": 2,
-                                "spellId": 6774
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    "strictSequence": {
-                      "actions": [
-                        {
-                          "castSpell": {
-                            "spellId": {
-                              "spellId": 20580
-                            }
-                          }
-                        },
-                        {
-                          "castSpell": {
-                            "spellId": {
-                              "spellId": 11269
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "notes": "Night Elf: Shadowmeld into Ambush, as the Vanish line. Other races can ignore the warning on this line."
-                },
-                {
-                  "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 11269
@@ -1463,6 +1349,171 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
+                        "spellId": 14278
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentComboPoints": {}
+                              },
+                              "op": "OpLt",
+                              "rhs": {
+                                "const": {
+                                  "val": "5"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "not": {
+                                    "val": {
+                                      "dotIsActive": {
+                                        "spellId": {
+                                          "rank": 6,
+                                          "spellId": 11290
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "remainingTime": {}
+                                    },
+                                    "op": "OpLe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "9s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "not": {
+                                    "val": {
+                                      "spellIsReady": {
+                                        "spellId": {
+                                          "spellId": 1856
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "remainingTime": {}
+                                    },
+                                    "op": "OpLe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "10s"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "currentComboPoints": {}
+                                    },
+                                    "op": "OpGe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "4"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "not": {
+                                    "val": {
+                                      "auraIsActive": {
+                                        "auraId": {
+                                          "rank": 2,
+                                          "spellId": 6774
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Ghostly Strike once Garrote has stopped ticking (on cooldown in the last 9 sec): a builder, and its 7 sec window lets Garrote go out without Stealth."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 6,
+                        "spellId": 11290
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "auraIsActive": {
+                              "auraId": {
+                                "spellId": 14278,
+                                "tag": 1
+                              }
+                            }
+                          },
+                          {
+                            "not": {
+                              "val": {
+                                "dotIsActive": {
+                                  "spellId": {
+                                    "rank": 6,
+                                    "spellId": 11290
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "9s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Garrote in the window Ghostly Strike opens, when it is not ticking and the fight lasts for its ticks. Without Ghostly Strike ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
                         "spellId": 1329549
                       }
                     },
@@ -1474,13 +1525,13 @@
                         "op": "OpLe",
                         "rhs": {
                           "const": {
-                            "val": "75"
+                            "val": "65"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Shank on cooldown at 75 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up."
+                  "notes": "Shank on cooldown at 65 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up."
                 },
                 {
                   "action": {
@@ -1595,7 +1646,7 @@
                                           "op": "OpLe",
                                           "rhs": {
                                             "const": {
-                                              "val": "0.25s"
+                                              "val": "0.5s"
                                             }
                                           }
                                         }
@@ -1636,7 +1687,7 @@
                       }
                     }
                   },
-                  "notes": "Hemorrhage as the builder, at 40 energy, and in the last 6 sec. While Vanish is ready for an Ambush it leaves the Ambush's energy alone. Within 0.25 sec before the next main hand swing (or at 80 energy, or in the last 6 sec), so a Windfury Totem proc's attack power reaches that swing."
+                  "notes": "Hemorrhage as the builder, at 40 energy, and in the last 6 sec. While Vanish is ready for an Ambush it leaves the Ambush's energy alone. Within 0.5 sec before the next main hand swing (or at 80 energy, or in the last 6 sec), so a Windfury Totem proc's attack power reaches that swing."
                 },
                 {
                   "action": {
@@ -1751,7 +1802,7 @@
                                           "op": "OpLe",
                                           "rhs": {
                                             "const": {
-                                              "val": "0.25s"
+                                              "val": "0.5s"
                                             }
                                           }
                                         }
@@ -1792,7 +1843,7 @@
                       }
                     }
                   },
-                  "notes": "Backstab at 40 energy, and in the last 6 sec. While Vanish is ready for an Ambush it leaves the Ambush's energy alone. Within 0.25 sec before the next main hand swing (or at 80 energy, or in the last 6 sec), so a Windfury Totem proc's attack power reaches that swing."
+                  "notes": "Backstab at 40 energy, and in the last 6 sec. While Vanish is ready for an Ambush it leaves the Ambush's energy alone. Within 0.5 sec before the next main hand swing (or at 80 energy, or in the last 6 sec), so a Windfury Totem proc's attack power reaches that swing."
                 }
               ]
             },

@@ -115,3 +115,26 @@ func TestPoisonBesideSharpeningStone(t *testing.T) {
 		t.Errorf("poisons from Consumes are %v and %v, want Deadly and Instant", mh, oh)
 	}
 }
+
+// TestDirtyDeedsGarrote checks that Dirty Deeds 2/2 in the Subtlety preset's talents (client 1.60.1.71346:
+// spell 14082's power cost modifier on Garrote and Cheap Shot, -10 and -20 by rank, curve 83003) takes
+// Garrote from 50 to 30 Energy and lets it go out in front of the target, after Ghostly Strike's opening.
+func TestDirtyDeedsGarrote(t *testing.T) {
+	sim, rogue := newRogueSim("005320011-320003-025210231321101151")
+	target := rogue.CurrentTarget
+	if rogue.Talents.DirtyDeeds != 2 || !rogue.Talents.GhostlyStrike {
+		t.Fatalf("the talents give Dirty Deeds %d and Ghostly Strike %v, want 2 and true", rogue.Talents.DirtyDeeds, rogue.Talents.GhostlyStrike)
+	}
+	rogue.PoisedAura.Deactivate(sim) // the pull's Poised takes 10 more off the first ability
+	if got := rogue.Garrote.Cost.GetCurrentCost(); got != 30 {
+		t.Errorf("Garrote costs %v Energy with Dirty Deeds 2/2, want 30", got)
+	}
+	rogue.PseudoStats.InFrontOfTarget = true
+	rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+	rogue.GhostlyStrike.Cast(sim, target)
+	rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+	rogue.SetGCDTimer(sim, sim.CurrentTime)
+	if !rogue.Garrote.CanCast(sim, target) {
+		t.Error("Garrote isn't castable in front of the target with Dirty Deeds, after Ghostly Strike")
+	}
+}
