@@ -27,6 +27,10 @@ type clientTables struct {
 	// traitSpell is a talent's spell by its TraitNodeEntry ID, which a Forever log's
 	// combatantinfo talentTree carries.
 	traitSpell map[int32]int32
+	// traitName is the talent's name by the same ID: the definition's override name, else its
+	// spell's. Our trees' spell IDs aren't always the client's (Mutilate's was a rank a hotfix
+	// deleted, Dirty Tricks held Dirty Deeds'), so the name is what maps a log's talent.
+	traitName map[int32]string
 	// bonusShares and randPropPoints give a random suffix's stats (tools/logcheck/wago.go).
 	bonusShares    map[int32][][2]int32
 	randPropPoints map[int32][3][5]float64
@@ -121,14 +125,25 @@ func loadClient() (*clientTables, error) {
 		return nil, err
 	}
 	definitions := map[int32]int32{}
+	defNames := map[int32]string{}
 	if err := readCSV(filepath.Join(dir, "TraitDefinition.csv"), func(get func(string) string) {
 		definitions[atoi(get("ID"))] = atoi(get("SpellID"))
+		if n := get("OverrideName_lang"); n != "" {
+			defNames[atoi(get("ID"))] = n
+		}
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "talents from a log's talentTree won't map:", err)
 	}
 	t.traitSpell = map[int32]int32{}
+	t.traitName = map[int32]string{}
 	_ = readCSV(filepath.Join(dir, "TraitNodeEntry.csv"), func(get func(string) string) {
-		t.traitSpell[atoi(get("ID"))] = definitions[atoi(get("TraitDefinitionID"))]
+		def := atoi(get("TraitDefinitionID"))
+		t.traitSpell[atoi(get("ID"))] = definitions[def]
+		if n := defNames[def]; n != "" {
+			t.traitName[atoi(get("ID"))] = n
+		} else if n := t.spellNames[definitions[def]]; n != "" {
+			t.traitName[atoi(get("ID"))] = n
+		}
 	})
 	t.bonusShares = map[int32][][2]int32{}
 	if err := readCSV(filepath.Join(dir, "ItemBonus.csv"), func(get func(string) string) {
@@ -225,6 +240,9 @@ var (
 		41: proto.Stat_StatHealingPower, 42: proto.Stat_StatSpellDamage, 43: proto.Stat_StatMP5, 45: proto.Stat_StatSpellPower,
 		50: proto.Stat_StatBonusArmor, 51: proto.Stat_StatFireResistance, 52: proto.Stat_StatFrostResistance,
 		54: proto.Stat_StatShadowResistance, 55: proto.Stat_StatNatureResistance, 56: proto.Stat_StatArcaneResistance,
+		// A school's spell damage, as random suffixes like "of Shadow Wrath" give it.
+		84: proto.Stat_StatHolyPower, 85: proto.Stat_StatFirePower, 86: proto.Stat_StatNaturePower,
+		87: proto.Stat_StatFrostPower, 88: proto.Stat_StatShadowPower, 89: proto.Stat_StatArcanePower,
 	}
 	clientResistances = map[int32]proto.Stat{
 		0: proto.Stat_StatBonusArmor, 2: proto.Stat_StatFireResistance, 3: proto.Stat_StatNatureResistance,

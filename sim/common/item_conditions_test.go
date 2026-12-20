@@ -28,6 +28,7 @@ func TestItemConditions(t *testing.T) {
 		{common.DraconicInfusedEmblem, "vs Dragonkin"},
 		{common.RuneOfTheGuardCaptain, "in forest or grassland"},
 		{common.JewelOfTheGuardCaptain, "in forest or grassland"},
+		{common.CleansedVilebranchIcon, "in forest or grassland"},
 		{common.BriarwoodReed, "in marsh or swamp"},
 		{common.SecondWind, "in mountains"},
 		{common.HandOfJustice, "vs Dwarves"},

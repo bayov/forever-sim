@@ -380,9 +380,9 @@ var totemFields = []string{"raid.totem_weapon_buff", "raid.strength_of_earth_tot
 //
 //   - Windfury Totem is on when the player's DamageDone table has any Windfury Totem strike, and
 //     off when it has none.
-//   - Strength of Earth and Grace of Air follow it (assumption: the shaman who drops Windfury
-//     drops the earth and the other air totem for the same party, and no party has those two
-//     without Windfury). For a hunter too, whose agility and strength they raise, though a
+//   - Strength of Earth follows it (assumption: the shaman who drops Windfury drops the earth
+//     totem for the same party, and no party has it without Windfury). Grace of Air too, but
+//     only when the kill has two or more shamans: it takes the air slot Windfury holds. For a hunter too, whose agility and strength they raise, though a
 //     hunter shows a Windfury strike only when it melees, so a hunter in a shaman's party who
 //     never swung reads as off.
 //
@@ -405,5 +405,11 @@ func (b *built) totemsFromStrikes(r *record, on map[string]string, noData map[st
 	why := fmt.Sprintf("%d Windfury Totem strikes", ls.WFTotem)
 	on["raid.totem_weapon_buff"] = "1|" + why
 	on["raid.strength_of_earth_totem"] = "|" + why
-	on["raid.grace_of_air_totem"] = "|" + why
+	// Grace of Air shares the air slot with Windfury under Forever, so a party gets both only
+	// from two shamans.
+	if r.KillShamans >= 2 {
+		on["raid.grace_of_air_totem"] = "|" + why + fmt.Sprintf(", %d shamans in the raid", r.KillShamans)
+	} else {
+		res.BuffsOff = append(res.BuffsOff, fmt.Sprintf("Grace of Air (%d shaman in the raid: the air slot holds Windfury)", r.KillShamans))
+	}
 }
