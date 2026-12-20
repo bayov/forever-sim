@@ -1,6 +1,6 @@
 {
  "mode": "dps",
- "commit": "34f1e2bee8734ccff42e49f73dc03fe284b7ff70",
+ "commit": "2cbb0eeb285fd632e8d91301c35975d3240fc061",
  "splits": 4,
  "ids": [
   "warrior__fury",
@@ -22,13 +22,13 @@
   4,
   5
  ],
- "seconds": 774,
+ "seconds": 759,
  "stamp": {
-  "inputHash": "82add3a0f3f5b3881de920443374859c4145a9f25b08cb02f4d1819ee7043dd2",
+  "inputHash": "fdc1349c8d8f24114099ed75cb8768889a07e5fb1909f4dcdaa2dcacb770a727",
   "go": "go version go1.27.2 linux/amd64",
   "binaries": {
-   "dashstats": "d68e28c1b15fc54babae67d06380f514aee7d54562ca6bc7d7c95d3ba6ed2cd5",
-   "wowsimcli": "f878b41e8c5e87e8407fcf43072175e5dcd15d6699368b7997afa86396ddd38d"
+   "dashstats": "625176eb0f47379e81e6945c13035fe7fa3801dffe1546dcbe01d0cdb2fba0ae",
+   "wowsimcli": "78923547661d299d2410943809d8d0f543fa0ba1c44d87befacba38cc0190675"
   }
  }
 }
