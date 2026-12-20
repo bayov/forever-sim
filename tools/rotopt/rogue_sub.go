@@ -5,10 +5,12 @@ import (
 )
 
 // Subtlety under Forever rules. It is the Backstab template with the Subtlety lines on:
-// Ghostly Strike on cooldown, Hemorrhage before a Rupture (Forever's Hemorrhage makes
-// the rogue's own Rupture hit 15% harder), Premeditation out of Stealth and Rupture at 5
-// points for Serrated Blades and Thousand Cuts. The talent and knob searches decide
-// which of them stay.
+// Ghostly Strike whenever Garrote has stopped ticking, so its 7 sec window lets Garrote go out
+// without Stealth (the way the top Subtlety logs on Hyjal's Ancient of Decay play it, every one
+// of 29 with a 95+ parse, December 2026), Hemorrhage before a Rupture (Forever's Hemorrhage
+// makes the rogue's own Rupture and Garrote hit harder), Premeditation out of Stealth and
+// Rupture at 5 points for Serrated Blades. The talent and knob searches decide which of them
+// stay.
 type rogueSub struct{}
 
 func init() {
@@ -18,6 +20,9 @@ func init() {
 func (rogueSub) Knobs() []Knob {
 	return withDefaults(rogueBS{}.Knobs(), map[string]float64{
 		"ghostly":        1,
+		"ghostlyWait":    1,
+		"ghostlyGarrote": 1,
+		"ghostlyAmbush":  0,
 		"hemoForRupture": 1,
 		"ruptureCp":      5,
 		"premedCp":       3,
