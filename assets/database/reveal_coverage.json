@@ -1,18 +1,18 @@
 {
  "meta": {
-  "build": "1.60.1.71427",
+  "build": "1.60.1.71542",
   "source": "foreverchanges.pro /items/list and /hidden-items, against forever_revealed.json",
   "tool": "tools/sources/revealed.py",
-  "fetched": "2026-12-16T12:49Z"
+  "fetched": "2026-12-21T22:18Z"
  },
  "ours": {
   "forever": [
-   1616,
+   1641,
    2504
   ],
   "classic": [
-   4138,
-   5002
+   4136,
+   5000
   ],
   "sod": [
    172,
@@ -21,22 +21,22 @@
  },
  "theirs": {
   "all": [
-   6681,
-   12612
+   6704,
+   12610
   ],
   "forever": [
-   1744,
+   1769,
    null
   ],
   "classic": [
-   4138,
-   5002
+   4136,
+   5000
   ],
   "sod": [
    799,
    4974
   ]
  },
- "listed": 12353,
+ "listed": 12388,
  "gaps": []
 }

@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71427", "fetched": "2026-12-16T08:11Z", "source": "client beta 1.60.1.71427 (wago.tools)", "tool": "tools/sources/enchants.py"},
+"meta": {"build": "1.60.1.71542", "fetched": "2026-12-21T21:41Z", "source": "client beta 1.60.1.71542 (wago.tools)", "tool": "tools/sources/enchants.py"},
 "enchants": {
 "2152": {"enchant": 15, "item": 2304, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 8, "Stamina": 1}},
 "2165": {"enchant": 8481, "item": 2313, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 16, "Stamina": 2}},
@@ -121,7 +121,7 @@
 "13947": {"enchant": 930, "name": "Minor Mount Speed Increase", "other": ["spell 13927 aura 130"], "stats": {}},
 "13948": {"enchant": 931, "name": "Haste +1%", "other": ["spell 13928 aura 342", "spell 13928 aura 65"], "stats": {}},
 "15340": {"enchant": 1483, "name": "Mana +150", "stats": {"Mana": 150}},
-"15389": {"enchant": 1503, "name": "HP +100", "stats": {"Health": 150}},
+"15389": {"enchant": 1503, "name": "HP +150", "stats": {"Health": 150}},
 "15391": {"enchant": 1504, "name": "Armor +125", "stats": {"BonusArmor": 125}},
 "15394": {"enchant": 1505, "name": "+20 Fire Resistance", "stats": {"FireResistance": 20}},
 "15397": {"enchant": 1506, "name": "Strength +8", "stats": {"Strength": 8}},
