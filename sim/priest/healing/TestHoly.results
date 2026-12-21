@@ -52,7 +52,7 @@ dps_results: {
  value: {
   tps: 61.63717
   dtps: 118.17333
-  hps: 189.50192
+  hps: 189.38443
  }
 }
 dps_results: {
@@ -60,7 +60,7 @@ dps_results: {
  value: {
   tps: 61.57313
   dtps: 118.17333
-  hps: 189.8888
+  hps: 189.79631
  }
 }
 dps_results: {
@@ -68,7 +68,7 @@ dps_results: {
  value: {
   tps: 61.6361
   dtps: 118.17333
-  hps: 188.38781
+  hps: 188.2703
  }
 }
 dps_results: {
@@ -76,7 +76,7 @@ dps_results: {
  value: {
   tps: 61.89608
   dtps: 118.17333
-  hps: 192.18213
+  hps: 192.11855
  }
 }
 dps_results: {
@@ -92,7 +92,7 @@ dps_results: {
  value: {
   tps: 61.55336
   dtps: 118.17333
-  hps: 195.58072
+  hps: 195.45933
  }
 }
 dps_results: {
@@ -100,7 +100,7 @@ dps_results: {
  value: {
   tps: 61.63668
   dtps: 118.17333
-  hps: 190.65875
+  hps: 190.57782
  }
 }
 dps_results: {
@@ -108,7 +108,7 @@ dps_results: {
  value: {
   tps: 61.58563
   dtps: 118.17333
-  hps: 196.82446
+  hps: 196.70884
  }
 }
 dps_results: {
@@ -116,7 +116,7 @@ dps_results: {
  value: {
   tps: 62.159
   dtps: 118.17333
-  hps: 176.15128
+  hps: 176.12237
  }
 }
 dps_results: {
@@ -124,7 +124,7 @@ dps_results: {
  value: {
   tps: 61.57313
   dtps: 118.17333
-  hps: 189.8888
+  hps: 189.79631
  }
 }
 dps_results: {
@@ -132,7 +132,7 @@ dps_results: {
  value: {
   tps: 61.89608
   dtps: 118.17333
-  hps: 192.18213
+  hps: 192.11855
  }
 }
 dps_results: {
@@ -140,39 +140,39 @@ dps_results: {
  value: {
   tps: 61.63724
   dtps: 118.17333
-  hps: 191.38565
+  hps: 191.30472
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-ShadowSynthetic(Phase1)"
  value: {
-  tps: 60.88734
+  tps: 60.89375
   dtps: 118.17333
-  hps: 186.70964
+  hps: 186.86646
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-SmiteSynthetic(Phase1)"
  value: {
-  tps: 60.8622
+  tps: 60.86862
   dtps: 118.17333
-  hps: 188.23517
+  hps: 188.35849
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofConviction"
  value: {
-  tps: 63.89292
+  tps: 64.0541
   dtps: 118.17333
-  hps: 251.08832
+  hps: 251.74437
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofFaith"
  value: {
-  tps: 60.81633
+  tps: 60.82274
   dtps: 118.17333
-  hps: 188.65857
+  hps: 188.7883
  }
 }
 dps_results: {
@@ -180,15 +180,15 @@ dps_results: {
  value: {
   tps: 58.42061
   dtps: 111.82
-  hps: 178.9966
+  hps: 178.93879
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofTranscendence"
  value: {
-  tps: 57.0665
+  tps: 57.07292
   dtps: 110.71333
-  hps: 174.78823
+  hps: 174.92279
  }
 }
 dps_results: {
@@ -196,7 +196,7 @@ dps_results: {
  value: {
   tps: 61.09276
   dtps: 116.64
-  hps: 183.70704
+  hps: 183.68969
  }
 }
 dps_results: {
@@ -204,7 +204,7 @@ dps_results: {
  value: {
   tps: 62.05943
   dtps: 116.64
-  hps: 183.70704
+  hps: 183.68969
  }
 }
 dps_results: {
@@ -212,7 +212,7 @@ dps_results: {
  value: {
   tps: 61.55332
   dtps: 118.17333
-  hps: 195.49579
+  hps: 195.37439
  }
 }
 dps_results: {
@@ -220,23 +220,23 @@ dps_results: {
  value: {
   tps: 61.6366
   dtps: 118.17333
-  hps: 190.57228
+  hps: 190.49135
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-Settings-Human-level60_phase1_synthetic-Holy-holy_raid_healer-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  tps: 60.81814
+  tps: 60.82456
   dtps: 118.17333
-  hps: 190.06171
+  hps: 190.16391
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-Settings-Human-level60_phase1_synthetic-Holy-holy_raid_healer-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  tps: 60.81814
+  tps: 60.82456
   dtps: 118.17333
-  hps: 190.06171
+  hps: 190.16391
  }
 }
 dps_results: {
@@ -252,7 +252,7 @@ dps_results: {
  value: {
   tps: 75.69633
   dtps: 131.84
-  hps: 225.56848
+  hps: 225.53958
  }
 }
 dps_results: {
@@ -260,7 +260,7 @@ dps_results: {
  value: {
   tps: 75.69633
   dtps: 131.84
-  hps: 225.56848
+  hps: 225.53958
  }
 }
 dps_results: {
@@ -274,8 +274,8 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  tps: 60.81814
+  tps: 60.82456
   dtps: 118.17333
-  hps: 190.06171
+  hps: 190.16391
  }
 }
