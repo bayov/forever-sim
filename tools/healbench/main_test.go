@@ -160,9 +160,10 @@ func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
 	}
 }
 
-// The bench scores the preset as one healer of a mixed team at the logs' healer count: the preset
-// first in a healer party with the stand-ins (a shaman among them, for its Mana Tide), idle fillers up
-// to the logs' 18 non-tanks, both tanks assigned in the tank role, and the deaths line from the logs.
+// The bench scores the preset as one healer of a mixed team, the role's share of the raid's 4
+// healers (1 on the tanks, 3 on the raid): the preset first in a healer party with the stand-ins (a
+// shaman among them in the raid role, for its Mana Tide), idle fillers up to the logs' 18 non-tanks,
+// both tanks assigned in the tank role, and the deaths line from the logs.
 func TestMixedTeam(t *testing.T) {
 	stand := func(role string) []*proto.Player {
 		ps, err := healscore.LoadStandIns("../..", role)
@@ -183,11 +184,11 @@ func TestMixedTeam(t *testing.T) {
 		want := struct {
 			tanks, healers, fillers int
 			line                    float64
-		}{2, logs.TankHealers, 0, 0} // no fillers in the tank role
+		}{2, 1, 0, 0} // no fillers in the tank role
 		if c.role == "tank" {
 			want.line = healscore.TankLineDeaths
 		} else {
-			want.tanks, want.healers, want.fillers, want.line = 0, logs.RaidHealers, logs.RaidSize-logs.Tanks-logs.RaidHealers, healscore.RaidLineDeaths
+			want.tanks, want.healers, want.fillers, want.line = 0, 3, logs.RaidSize-logs.Tanks-3, healscore.RaidLineDeaths
 		}
 		var b *healscore.Bench
 		if c.role == "tank" {
@@ -202,7 +203,7 @@ func TestMixedTeam(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if b.Tanks() != want.tanks || b.Healers() != want.healers || b.Fillers() != want.fillers || want.healers < 3 {
+		if b.Tanks() != want.tanks || b.Healers() != want.healers || b.Fillers() != want.fillers {
 			t.Errorf("%s %s: %d tanks, %d healers, %d fillers, want %d, %d, %d", c.role, c.boss, b.Tanks(), b.Healers(), b.Fillers(), want.tanks, want.healers, want.fillers)
 		}
 		if math.Abs(b.Line()-want.line) > 1e-9 || !(b.Line() > 0) {
@@ -240,8 +241,8 @@ func TestMixedTeam(t *testing.T) {
 				}
 			}
 		}
-		if presets != 1 || shamans == 0 {
-			t.Errorf("%s %s: %d presets and %d shamans in the healer party, want 1 and some", c.role, c.boss, presets, shamans)
+		if presets != 1 || (shamans == 0) != (c.role == "tank") {
+			t.Errorf("%s %s: %d presets and %d shamans in the healer party, want 1 and some in the raid role", c.role, c.boss, presets, shamans)
 		}
 		if c.boss == "gharalis" && c.role == "tank" && req.Encounter.Targets[0].TankSwapSeconds == 0 {
 			t.Errorf("%s %s: the tanks don't trade the boss over the kill", c.role, c.boss)
@@ -298,5 +299,149 @@ func TestSafeStart(t *testing.T) {
 	}
 	if f := healscore.SafeFailure(died(2)); math.Abs(f-1) > 1e-9 {
 		t.Errorf("SafeFailure of 2 deaths in 100 fights %.3f, want 1", f)
+	}
+}
+
+// The both role trades the boss by the logs' stretches as the tank role does (it took the boss's
+// melee unbroken before 2026-12-21): its tanks' damage on Gharalis is the tank role's within 5%, the
+// raid's damage that lands on them included. Every player is topped off (the death floor's heal
+// stream), so no death cuts a fight's damage short.
+func TestBothRoleTradesTheBoss(t *testing.T) {
+	dtps := map[string]float64{}
+	for _, role := range []string{"tank", "both"} {
+		b := tankBench(t, read("req/druid_restoration.json"), "gharalis", 40)
+		b.O.Role = role
+		req, err := b.Request(1, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if tg := req.Encounter.Targets[0]; len(tg.TankSwapStretchSeconds) != 3 {
+			t.Fatalf("%s: no stretches (%v)", role, tg.TankSwapStretchSeconds)
+		}
+		r, err := b.Run(1, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		dtps[role] = r.TankDtps
+	}
+	t.Logf("tank DTPS on Gharalis: tank role %.0f, both role %.0f", dtps["tank"], dtps["both"])
+	if math.Abs(dtps["both"]/dtps["tank"]-1) > 0.05 {
+		t.Errorf("tank DTPS on Gharalis: both role %.0f, %.1f%% off the tank role's %.0f", dtps["both"], 100*(dtps["both"]/dtps["tank"]-1), dtps["tank"])
+	}
+}
+
+// Each healer keeps its request's own StopCast (a preset's knob, 2026-12-21): a request with none
+// cancels at healscore.BenchStopCast, one with a negative value never (the sim reads it as 0), and
+// -stopcast sets every healer's.
+func TestStopCastPerRequest(t *testing.T) {
+	b := raidBench(t, "priest_holy_raid", "kathris")
+	b.O.Healers, b.O.Fillers = 3, 0
+	stand, err := healscore.LoadStandIns("../..", "raid")
+	if err != nil {
+		t.Fatal(err)
+	}
+	b.StandIns = stand
+	b.StandIns[0] = googleProto.Clone(stand[0]).(*proto.Player)
+	b.StandIns[0].StopCastOverheal = 0.8
+	b.StandIns[1] = googleProto.Clone(stand[1]).(*proto.Player)
+	b.StandIns[1].StopCastOverheal = -1
+	b.Healer = googleProto.Clone(b.Healer).(*proto.Player)
+	b.Healer.StopCastOverheal = 0
+	for _, c := range []struct {
+		override float64
+		want     []float64
+	}{{-1, []float64{healscore.BenchStopCast, 0.8, -1}}, {0.75, []float64{0.75, 0.75, 0.75}}} {
+		b.O.StopCast = c.override
+		req, err := b.Request(1, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []float64
+		for pi, party := range b.Slots {
+			for si, r := range party {
+				if r == healscore.RoleHealer || r == healscore.RoleStandIn {
+					got = append(got, req.Raid.Parties[pi].Players[si].StopCastOverheal)
+				}
+			}
+		}
+		if len(got) != 3 || got[0] != c.want[0] || got[1] != c.want[1] || got[2] != c.want[2] {
+			t.Errorf("-stopcast %g: StopCast %v, want %v", c.override, got, c.want)
+		}
+	}
+}
+
+// A bench druid Innervates the team's priest, not itself (the logs' priests got 16 of 33 Innervates):
+// its Innervate's target and its rotation's Innervate line point at the priest, and the priest has the
+// aura. Alone in a team, it keeps Innervate on itself.
+func TestDruidInnervatesThePriest(t *testing.T) {
+	stand, err := healscore.LoadStandIns("../..", "raid")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Dusksong's whole kill at the logs' damage takes the priest under the druid's line (35% mana).
+	b := raidBench(t, "druid_restoration_raid", "dusksong")
+	b.StandIns, b.O.Healers, b.O.Fillers, b.O.Iterations = stand, 3, 15, 5
+	req, err := b.Request(1, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	druid, priest := int32(-1), int32(-1)
+	for pi, party := range req.Raid.Parties {
+		for si, p := range party.Players {
+			if b.Slots[pi][si] == healscore.RoleHealer {
+				druid = int32(pi*5 + si)
+			} else if p.Class == proto.Class_ClassPriest {
+				priest = int32(pi*5 + si)
+			}
+		}
+	}
+	dp := req.Raid.Parties[druid/5].Players[druid%5]
+	if tg := dp.GetRestorationDruid().GetOptions().GetInnervateTarget(); tg.GetType() != proto.UnitReference_Player || tg.GetIndex() != priest {
+		t.Fatalf("the druid Innervates %v, want the priest (player %d)", tg, priest)
+	}
+	lines := 0
+	for _, item := range dp.Rotation.PriorityList {
+		if cs := item.GetAction().GetCastSpell(); cs != nil && cs.SpellId.GetSpellId() == healscore.InnervateSpellID {
+			lines++
+			if cs.SpellId.Tag != druid {
+				t.Errorf("the Innervate line casts tag %d, want the druid's index %d", cs.SpellId.Tag, druid)
+			}
+		}
+	}
+	if lines == 0 {
+		t.Errorf("the druid's rotation has no Innervate line")
+	}
+	if self := healscore.FirstPlayer(read("req/druid_restoration_raid.json")).GetRestorationDruid().GetOptions().GetInnervateTarget(); self.GetType() != proto.UnitReference_Self {
+		t.Errorf("the request's Innervate moved off the druid: %v", self)
+	}
+	res := core.RunRaidSim(req)
+	if res.Error != nil {
+		t.Fatal(res.Error.Message)
+	}
+	uptime := 0.0
+	for _, a := range res.RaidMetrics.Parties[priest/5].Players[priest%5].Auras {
+		if a.Id.GetSpellId() == healscore.InnervateSpellID {
+			uptime += a.UptimeSecondsAvg
+		}
+	}
+	t.Logf("Innervate on the priest: %.1f s a fight", uptime)
+	if uptime <= 0 {
+		t.Errorf("Innervate never lands on the priest")
+	}
+
+	alone := tankBench(t, read("req/druid_restoration.json"), "gharalis", 1)
+	alone.StandIns, alone.O.Healers = stand, 1
+	req, err = alone.Request(1, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for pi, party := range alone.Slots {
+		for si, r := range party {
+			if r == healscore.RoleHealer {
+				if tg := req.Raid.Parties[pi].Players[si].GetRestorationDruid().GetOptions().GetInnervateTarget(); tg.GetType() != proto.UnitReference_Self {
+					t.Errorf("a druid alone Innervates %v, want itself", tg)
+				}
+			}
+		}
 	}
 }

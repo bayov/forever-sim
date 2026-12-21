@@ -14,8 +14,8 @@ The generators: priest_tuning/rots.py (the knobs shipped in priest_tuning/preset
 (DRUID_SHIPPED below, docs/healing_druid.md), paladin_holy_requests.py (its DEFAULTS and ROLE_DEFAULTS) and
 shaman_restoration_variants.py (the shaman's hand-kept APL, edited). Every preset also takes:
 
-- stopcast=X: the player's own StopCastOverheal (proto Player.stop_cast_overheal; 0 never cancels). The bench uses
-  it once HS1 keeps a request's StopCast; until then healbench's -stopcast (0.5) overrides every healer.
+- stopcast=X: the player's own StopCastOverheal (proto Player.stop_cast_overheal), which the bench keeps: a request
+  with none cancels at the bench's 0.5 (healscore.BenchStopCast), and a negative value never cancels.
 - cons_KEY=VALUE: a consumable (cons_flask=FlaskOfDistilledWisdom), race=, talents=.
 """
 import copy, json, os, re, sys
@@ -127,7 +127,7 @@ SWITCHES = {
 }
 # StopCast for every preset (the hook HS1 makes the bench read).
 for _s in SWITCHES.values():
-    _s.update({'stopcast_never': 'stopcast=0', 'stopcast_75': 'stopcast=0.75', 'stopcast_90': 'stopcast=0.9'})
+    _s.update({'stopcast_never': 'stopcast=-1', 'stopcast_75': 'stopcast=0.75', 'stopcast_90': 'stopcast=0.9'})
 
 PRESETS = list(SWITCHES)
 GENERIC = ('stopcast', 'race', 'talents')

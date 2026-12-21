@@ -30,8 +30,8 @@ every shipped preset, for the re-tunes (HS4-HS7) to screen.
   `DIR/PRESET__SWITCH.json` (and `PRESET__base.json`, the shipped request byte for byte); `a+b` combines switches
   and a bare `knob=value` is a one-off. `variants.py check` (and `python3 -m unittest
   orchestration/tools/healers/test_variants.py`) fails unless every base is the shipped request and every switch
-  changes its request. Every preset also takes `stopcast=X` (the player's StopCastOverheal: the hook HS1 makes the
-  bench read; before HS1 healbench's -stopcast overrides it, and the screen says so), `cons_KEY=VALUE`, `race=` and
+  changes its request. Every preset also takes `stopcast=X` (the player's StopCastOverheal, which the
+  bench keeps: none is the bench's 0.5, a negative value never cancels; healbench's -stopcast overrides every healer's), `cons_KEY=VALUE`, `race=` and
   `talents=`.
 - The switches are knobs of the class generators: priest_tuning/rots.py (`renewmh`, `renewmhshare`, `renewrank`,
   `pwsmh`, `pwstanks`, `pwstanksgate`, beside its older `order`, `pws`, `share`, `gate` ...), druid_restoration_apl.py

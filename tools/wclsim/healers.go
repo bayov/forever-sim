@@ -277,6 +277,8 @@ func (ctx *context) healRun(r *healRecord, roles []string, iters int, asPreset b
 			stand = append(stand, healscore.FirstPlayer(mustRead(p)))
 		}
 		o := healscore.DefaultOptions(role)
+		// The logs' own team (4, Dusksong 5), as the logs' healers healed, not the score's split team.
+		o.Team = healscore.TeamLogs
 		o.Iterations = iters
 		o.Duration = fight.Duration(role)
 		b := &healscore.Bench{O: o, Fight: fight, Tank: tank, Healer: player, Filler: filler, StandIns: stand,

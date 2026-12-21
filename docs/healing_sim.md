@@ -24,7 +24,10 @@ stretches and gaps, as the tank bench's), and the line is deaths a fight, not 2%
 replaces the user's ruling of 2026-11-02 on the lines (below), at the user's request. **Since 2026-12-14** ([The
 design audit](#the-design-audit-2026-12-14)) the line is a fixed constant per role chosen for ranking, not the logs'
 deaths (the user's ruling: the aim is no deaths), each boss runs on its own window of the seed, and the bench reports
-the slope, the scares and the safe carry (2% of fights with a death) beside the carry.
+the slope, the scares and the safe carry (2% of fights with a death) beside the carry. **Since 2026-12-21** ([Split
+teams](#the-score-split-teams-2026-12-21)) a 20-player raid has 4 healers, split between the scored roles by the
+logs' healing on the tanks (1 on the tanks, 3 on the raid), so mana binds; each healer keeps its own StopCast, a
+druid Innervates the team's priest, and the bench prints mana left and time active at the carry.
 
 ## The user's rulings (2026-11-02)
 
@@ -379,8 +382,9 @@ The audit's top gap, now in (`sim/core/heal_comm.go`), for healing fights only:
   it never gets the chance.
 
 `tools/healbench` gives its healers 0.3 s ± 25% (spread between them so identical healers don't act in
-lockstep) and cancels over 50% overheal; `-reaction` and `-stopcast` change them. What each piece does, 800
-iterations:
+lockstep) and cancels over 50% overheal (since 2026-12-21 each healer's request's own `stopCastOverheal`, 50% when it
+sets none: [Split teams](#the-score-split-teams-2026-12-21)); `-reaction` and `-stopcast` change them. What each
+piece does, 800 iterations:
 
 | Healers see | Tank profile, 2 healers: overheal, mana left, carry | Raid profile, both roles: carry |
 |---|---|---|
@@ -514,7 +518,8 @@ Gharalis, 63 s on Kathris), so mana only counted on Dusksong (240 s). It runs at
   to share the tank bench's model.
 - `Fight.Duration` is the kill for every role. The raid role has no tanks on the boss, so no gaps.
 
-**2. One healer in a mixed team at the logs' healer count.** The tank role had one healer alone and the raid role two
+**2. One healer in a mixed team at the logs' healer count** (the team's size replaced on 2026-12-21: [Split
+teams](#the-score-split-teams-2026-12-21)). The tank role had one healer alone and the raid role two
 copies of the preset with 7 mages: neither is what the logs' raids had, and a preset's copies amplified its own
 quirks. Now the preset is one healer of a team:
 
@@ -589,7 +594,7 @@ leaves out (Innervate and Power Infusion on another player, dispels, totems for 
 every team (blessings, Fortitude, Mark of the Wild, Arcane Intellect: every heal request has the same raid buffs). The
 Method card says it, with **dispels**: the engine has none, so Cleanse and Dispel Magic count for nothing. What is in
 the score: Mana Tide and Mana Spring for the healer party, the Discipline priest's Power Infusion and the druid's
-Innervate on themselves.
+Innervate on themselves (since 2026-12-21 on the team's priest: [Split teams](#the-score-split-teams-2026-12-21)).
 
 **7. Disc's EHPS and absorbs: no change needed.** The audit read the proto's "EHPS: no shielding" as shields left out.
 They aren't: the absorb pipeline (`sim/core/absorb.go`) books what a shield absorbs as its caster's healing, so EHPS and
@@ -670,6 +675,104 @@ paladin (0.009, 0.006).
 
 The druid leads the shaman by 0.012 (paired error 0.003); the paladin and the Holy priest are about even (0.004,
 0.003). No carry was capped.
+
+## The score: split teams (2026-12-21)
+
+The tank and heal comparison against Warcraft Logs (orchestration/tankheal_logs_plan/heal_score.md, G1) found that mana
+never bound: at the carry the tank role's healers ended with 93-99% of their mana and the raid role's with 54-83%, so
++2,000 mana moved the raid score by 0.5% (under one paired error) and the tank score by nothing. The cause was the
+team: each scored role had the logs' whole healer count (4, Dusksong 5) on its part of the damage, while in the logs
+those healers did both jobs. The tank role had 3-4 times the logs' tank-healing capacity, the raid role 1.4-1.5 times.
+
+**The user's ruling (2026-12-21): a 20-player raid has 4 healers, not 5,** split between the scored roles by the logs'
+healing split. Both roles still score every healer preset, at each boss's own median kill (not the DPS report's
+170 s fight), and the lines (0.05 / 0.5), size scaling and the normalized mean stay as they were.
+
+- **The team** (`healscore.Bench.Healers`, `TeamHealers`, `SplitHealers`): `RaidTeamHealers` (4 for 20 players, in
+  proportion for another size) split at the logs' share of the healing on the tanks (`Logs.TankShare`, raidHealing's
+  hpsOnTanks over hpsOnTanks and hpsOnOthers: Gharalis 0.28, Kathris 0.27, Dusksong 0.34, Anara 0.29). The tank role
+  has the nearest whole number of the 4 at that share, at least 1 (1 on every boss), the raid role the rest (3), the
+  both role all 4. `-healers` still overrides, and `-team logs` brings back the logs' whole count in each role as a
+  reference.
+- **Dusksong: 1 and 3, as the other bosses.** Her 0.34 is 1.7 healers of the logs' 5 but 1.3 of the raid's 4, so the
+  rule gives 1. The A/B below also ran her at 2 and 2: there +150 healing and +2,000 mana move the tank score by under
+  one error (+2.0%, +0.9%) against 2.5 and 4.8 errors at one healer, and 2 raid healers on the raid's 2.7 healers'
+  worth of damage spread the raid presets by 23%, a ranking of who survives an overload. 1 and 3 is the closer fit
+  to the 4 and the one that ranks.
+- **The both role trades the boss** (G12): the logs' stretches and gaps apply in every role but raid, so the both
+  role's tanks take the tank role's damage (Gharalis within 5%: `TestBothRoleTradesTheBoss`) where it took the boss's
+  melee unbroken. The role stays unscored, a diagnostic.
+- **StopCast per preset** (G8): a healer keeps its request's own `stopCastOverheal`. One that sets none (every
+  shipped request today) cancels at `healscore.BenchStopCast`, the old blanket 0.5, so no number moved; a negative
+  value never cancels (the sim reads it as 0; `variants.py`'s `stopcast_never`). `-stopcast` sets every healer's.
+  The re-tune sweeps it per preset.
+- **Innervate on the priest**: a Restoration druid in the bench, preset or stand-in, Innervates the team's first
+  other healer by priest, paladin, shaman (`healscore.InnervateOrder`; 16 of the logs' 33 priests got one), itself
+  when alone. Its rotation's Innervate line casts the druid's own Innervate (core tags it with the druid's raid index)
+  and reads that healer's mana where it read its own (35%); Dreamstate gives the druid its share. The requests keep
+  Innervate on the druid for the UI. In the split teams that is the raid druid (with the priest stand-in); the tank
+  druid is alone.
+- **Mana and activity at the carry**: healbench's `Mana at carry` (mana left at the end over mana at the start) and
+  `Active at carry` (the share of the fight casting, core's cast times; a cancelled heal counts its whole cast, so a
+  healer that cancels a lot reads a little high), read between the lattice's two bracketing sims. tankheal.py can
+  carry them as `manaAtCarry` and `activeAtCarry` (the report refresh).
+- **The carry cache** (`-carry-cache`) keys a carry on the team as built (`team N`, the fillers), so the old bench's
+  carries don't start the new one's search.
+- **Made-up profiles** (`-profile`) run 170 s, the DPS fight's length; the bosses keep their logs' kills.
+- **Who else uses the bench**: rotopt's healer objective (`-heal-roles`) scores at the split team, as the report
+  does; `wclsim heal` keeps the logs' team (`TeamLogs`), since it sets the logs' own healers beside what they did.
+
+**The A/B** (400 fights, seed 101, the 4 bosses, every preset in its role, 2026-12-21 master). Three request sets
+that differ only for every healer of the team, presets and stand-ins: no flask; no flask and +150 healing power (a
+bonus stat: Supreme Power is damage-only now); Distilled Wisdom (+2,000 mana). Each cell is the four-boss mean of the
+relative change over the role's presets; in brackets, over the paired error ("Paired SE": the median paired error of
+two presets' carries on a boss over the median carry, the yardstick a ranking is read against). CPU is user + sys
+seconds of one 400-fight run of the role on the 4 bosses (the mean of the three sets):
+
+| Team | Role | Paired SE | +150 healing | +2,000 mana | Class spread | CPU |
+|---|---|---|---|---|---|---|
+| The logs' (before) | raid | 0.66% | +1.1% (1.7) | +0.6% (1.0) | 1.8% (2.8) | 272 s |
+| The logs' (before) | tank | 2.39% | -0.1% (0) | +0.2% (0.1) | 6.0% (2.5) | 342 s |
+| **Split** | **raid** | **0.67%** | **+2.7% (4.0)** | **+2.4% (3.6)** | **5.5% (8.2)** | **153 s** |
+| **Split** | **tank** | **2.54%** | **+3.8% (1.5)** | **+5.4% (2.1)** | **29.5% (11.6)** | **99 s** |
+
+- **The raid score now prices both**, over 3.5 errors each: the bar (≥2) is met. Per boss: Gharalis +4.3% / +4.1%,
+  Dusksong +3.6% / +4.1%, Kathris +1.6% / +1.0%, Anara +1.1% / +0.5% (13-17% of her fights at the carry die to the
+  floor, a property of the boss).
+- **The tank score prices mana (2.1 errors) but healing power only at 1.5.** Gharalis (+8.6% / +10.6%) and Dusksong
+  (+5.1% / +9.9%) respond; on Kathris (+0.3% / -0.3%) and Anara (+1.5% / +1.6%) a lone tank healer loses its tanks to
+  spikes between heals, which neither stat stops. The tank role's error is a rare-event error (tank deaths), the same
+  as before.
+- **Seeds**: seed 202 (no flask) ranks both roles the same as 101 (Spearman 1.00; normalized means within 0.02).
+- **Cost**: the split teams are 0.56 times the raid role's CPU and 0.29 times the tank role's, at the same paired
+  errors (0.66 to 0.67%, 2.39 to 2.54%), so the report keeps its iteration counts (1,000 fights a role; the plan's
+  2,000 tank fights aren't needed).
+- **Tank carries fall under 1**: Gharalis 0.52-0.61, Kathris 0.63-0.93, Dusksong 0.68-0.90, Anara 0.70-1.11. One
+  healer carries less than the logs' tank damage at the 0.05 line; the carry is a ranking scale, and 1.00 isn't
+  "held". Raid carries: Gharalis 1.50-1.60, Kathris 1.24-1.29, Dusksong 1.10-1.22, Anara 1.13-1.15.
+- **The ranking moves** (no flask, normalized): raid shaman 1.026, druid 1.003, paladin 0.991, Holy priest 0.985;
+  tank paladin 1.088, Discipline 1.005, Holy 0.994, druid 0.987, shaman 0.846 (the shaman's tank preset casts all
+  fight, its Chain Heal with little to jump to). The presets were tuned under the old team; the re-tune (HS4-HS7)
+  comes next.
+
+**Mana and activity at the carry** (split, no flask, mana left / active):
+
+| Preset | Raid role | Tank role |
+|---|---|---|
+| Holy priest | 5-17% / 60-71% (Dusksong 5%) | 29-64% / 55-70% |
+| Discipline priest | - | 37-73% / 48-68% |
+| Restoration druid | 8-25% / 68-73% | 51-78% / 42-69% |
+| Holy paladin | 21-56% / 70-86% | 46-88% / 38-66% |
+| Restoration shaman | 18-47% / 72-88% | 45-93% / 94-101% |
+
+Mana binds for the raid priest and druid and on Dusksong for everyone; the raid paladin and shaman still end most
+bosses with 40-55%, and the tank role mostly with half or more. The re-tune (presets that spend what they have) and
+the healer rule fixes close the rest.
+
+**Not run.** Rate scaling (the designers' `-scale-by rate`: hits more often, not bigger) doubled the paired error in
+their A/B, so it needs 4 times the fights for the same ranking error, and the split teams meet the bar without it.
+A totem-only shaman (Mana Spring, Mana Tide) in the 1-healer tank team's party: the tank healer ends with half its
+mana or more on most bosses, so it would add a player for little; worth an A/B if the re-tuned tank presets run dry.
 
 ## The presets re-tuned on the Hyjal bosses (2026-12-14)
 

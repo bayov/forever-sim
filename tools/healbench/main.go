@@ -7,15 +7,17 @@
 // Each request is a RaidSimRequest with the healer as the first player. The bench (tools/healscore)
 // scores it as one healer of a mixed team: the tanks from -tank (the tank bench's requests), the
 // healer, stand-in healers (-standins, by default one of each healing class's preset for the role)
-// up to -healers (by default the logs' healer count for the role), and -fillers idle copies of the
-// first player of -filler up to the logs' raid. It turns on the healing fight
+// up to -healers (by default the role's share of the raid's 4 healers by the logs' healing split: 1
+// in the tank role, 3 in the raid role, 4 in both; -team logs for the logs' whole count in each
+// role), and -fillers idle copies of the first player of -filler up to the logs' raid. It turns on the healing fight
 // (Encounter.track_health), so every player loses health and can die, and nobody has the stand-in
 // healing model. -copies fills the team with copies of the healer instead (the bench before
 // 2026-12-13).
 //
-// The damage is a made-up -profile or a boss from tools/encounters (-encounter), judged at the
-// logs' median kill (raidHealing.fightSeconds) in every role, the tanks trading the boss at the
-// logs' stints. -role picks what the healers face and what fails:
+// The damage is a made-up -profile (170 s, the DPS fight's length) or a boss from tools/encounters
+// (-encounter), judged at the logs' median kill (raidHealing.fightSeconds) in every role, the tanks
+// trading the boss at the logs' stints. Each healer cancels heals at its request's own StopCast
+// (stopCastOverheal, healscore.BenchStopCast when it sets none) unless -stopcast sets every one's. -role picks what the healers face and what fails:
 //
 //   - tank: the boss's melee and its abilities on the tanks, nothing on the raid; the healers are
 //     assigned both tanks; the failure is the tanks' deaths a fight.
@@ -37,7 +39,9 @@
 // is from each fight's failure at the carry (healscore.Influence) at the slope across a 10% span, whose
 // elasticity is the Slope column: d ln(deaths) / d ln(scale) at the carry. Scares at carry is the
 // scares a fight there, a diagnostic, and Safe carry (-safe) the damage at which 2% of fights have a
-// death, shown, not scored. Below the table it prints the paired error of each two healers' carry gap:
+// death, shown, not scored. Mana at carry and Active at carry are the healer's mana left when the
+// fight ends, as a share of its mana at the start, and the share of the fight it spent casting, at
+// the carry: when mana is not what decides, the first stays high. Below the table it prints the paired error of each two healers' carry gap:
 // every healer fights the same fights (-labeled). It reports the death floor next to the carry: the
 // deaths at that scale when every player is topped off every 1.5 s or so, which no healer can stop (a
 // one-shot, a burst between two heals).
@@ -68,17 +72,18 @@ func main() {
 	encounterPath := flag.String("encounter", "", "a boss from tools/encounters, in place of -profile")
 	roleName := flag.String("role", "both", "tank, raid or both")
 	scale := flag.Float64("scale", 1, "scales all of the damage, the boss's melee too")
-	healers := flag.Int("healers", 0, "the team's healers, the healer scored among them (default the logs' healers for the role: healing.healers for tank, raidHealing.healers otherwise)")
+	healers := flag.Int("healers", 0, "the team's healers, the healer scored among them (default -team's for the role)")
+	teamName := flag.String("team", healscore.TeamSplit, "split: the raid's 4 healers split between the roles by the logs' healing on the tanks (tank 1, raid 3, both 4); logs: each role has the logs' whole healer count (healing.healers for tank, raidHealing.healers otherwise), the bench before 2026-12-21")
 	fillers := flag.Int("fillers", -1, "copies of the filler (default none in the tank role, else the logs' raid less its tanks and the healers)")
 	standIns := flag.String("standins", "", "the stand-in healers' requests, comma separated, in the order a team takes them (default healscore.DefaultStandIns for the role)")
 	copies := flag.Bool("copies", false, "fill the team with copies of the healer in place of the stand-ins")
 	line := flag.String("line", healscore.LineDeaths, "deaths: deaths a fight against the role's fixed line (healscore.TankLineDeaths, RaidLineDeaths); fights: the old 2% / 5% of fights with a death")
 	iterations := flag.Int("iters", 1000, "iterations a sim")
-	duration := flag.Float64("dur", 0, "fight length in seconds (default the logs' median kill, else the encounter's duration; 180 for a profile)")
+	duration := flag.Float64("dur", 0, "fight length in seconds (default the logs' median kill, else the encounter's duration; 170 for a profile)")
 	carry := flag.Bool("carry", false, "also find the damage carried, and the death floor there")
 	floorOnly := flag.Bool("floor", false, "print the death floor at -scale instead")
 	logOne := flag.Bool("log", false, "print one iteration's log of the first build instead")
-	stopCast := flag.Float64("stopcast", 0.5, "healers cancel a heal that would overheal by more than this share (0 never)")
+	stopCast := flag.Float64("stopcast", -1, "every healer cancels a heal that would overheal by more than this share (0 never); default each request's own stopCastOverheal, healscore.BenchStopCast (0.5) when it sets none")
 	reaction := flag.Float64("reaction", 0.3, "the healers' average reaction time in seconds, spread ±25% between them (0 sees at once)")
 	seed := flag.Int64("seed", healscore.DefaultSeed, "random seed, spaced a billion fights apart (tankscore.Seed) so two seeds share no fights")
 	firstSeed := flag.Int64("first-seed", 0, "the first fight's raw random seed in place of -seed's spaced one, 0 for -seed's (fight i is the fight a one-fight run with first-seed + i sims; bench_races.py tops paired fights up with it)")
@@ -106,13 +111,16 @@ func main() {
 	}
 	sim.RegisterAll()
 
-	o := healscore.Options{StopCast: *stopCast, Reaction: *reaction, Role: *roleName, Scale: *scale, Healers: *healers, Fillers: *fillers, Iterations: *iterations, Duration: *duration,
+	o := healscore.Options{StopCast: *stopCast, Reaction: *reaction, Role: *roleName, Scale: *scale, Healers: *healers, Team: *teamName, Fillers: *fillers, Iterations: *iterations, Duration: *duration,
 		Seed: *seed, FirstSeed: *firstSeed, Labeled: *labeled, AllValues: *vectors != "", Line: *line, Copies: *copies}
 	if o.Role != "tank" && o.Role != "raid" && o.Role != "both" {
 		fail(fmt.Errorf("-role is tank, raid or both"))
 	}
 	if o.Line != healscore.LineDeaths && o.Line != healscore.LineFights {
 		fail(fmt.Errorf("-line is deaths or fights"))
+	}
+	if o.Team != healscore.TeamSplit && o.Team != healscore.TeamLogs {
+		fail(fmt.Errorf("-team is split or logs"))
 	}
 
 	var fight healscore.Fight
@@ -149,11 +157,15 @@ func main() {
 	}
 	setup := &healscore.Bench{O: o, Fight: fight}
 
-	fmt.Printf("%s, role %s ×%.2f, %.0f s, %d iterations a sim. Healers react in %.2f s ± 25%% and cancel heals over %.0f%% overheal. %s\n%s\n\n",
-		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, 100*o.StopCast, team(setup, standPaths), fight.Description)
+	cancel := fmt.Sprintf("each at its own StopCast (%.0f%% overheal unless its request sets one)", 100*healscore.BenchStopCast)
+	if o.StopCast >= 0 {
+		cancel = fmt.Sprintf("over %.0f%% overheal", 100*o.StopCast)
+	}
+	fmt.Printf("%s, role %s ×%.2f, %.0f s, %d iterations a sim. Healers react in %.2f s ± 25%% and cancel heals %s. %s\n%s\n\n",
+		fight.Name, o.Role, o.Scale, o.Duration, o.Iterations, o.Reaction, cancel, team(setup, standPaths), fight.Description)
 	header := []string{"Healer", "HPS", "EHPS", "Overheal", "EH per mana", "Mana left", "OOM at", "Tank DTPS", "Raid DTPS", "Tank died", "Other died", "Tank deaths", "Other deaths", "First death", "Tank scares", "Raid scares"}
 	if *carry {
-		header = append(header, "Carry", "Carry SE", "Death floor", "Capped", "Slope", "Scares at carry", "Safe carry", "Safe carry SE")
+		header = append(header, "Carry", "Carry SE", "Death floor", "Capped", "Slope", "Scares at carry", "Safe carry", "Safe carry SE", "Mana at carry", "Active at carry")
 	}
 	var names []string
 	var influence [][]float64
@@ -197,8 +209,9 @@ func main() {
 		if *carry {
 			var cr carryRun
 			if *search == "lattice" {
-				cr = latticeCarry(b, cache[cacheKey(o, *encounterPath, path)], map[float64]healscore.Result{o.Scale: r})
-				found[cacheKey(o, *encounterPath, path)] = cr.c.K
+				key := cacheKey(b, *encounterPath, path)
+				cr = latticeCarry(b, cache[key], map[float64]healscore.Result{o.Scale: r})
+				found[key] = cr.c.K
 			} else {
 				cr = bisectCarry(b, map[float64]healscore.Result{o.Scale: r})
 			}
@@ -232,8 +245,12 @@ func main() {
 					safeSe = fmt.Sprintf("%.4f", sse)
 				}
 			}
+			manaAt := "-"
+			if mana, err := b.HealerMana(); err == nil && mana > 0 {
+				manaAt = pct(cr.manaEnd / mana)
+			}
 			row = append(row, fmt.Sprintf("%.3f", c.K), se, fmt.Sprintf("%s tank, %s other", pct(floor.TankDied), pct(floor.OtherDied)), capped,
-				elasticity, fmt.Sprintf("%.2f", cr.scares), safe, safeSe)
+				elasticity, fmt.Sprintf("%.2f", cr.scares), safe, safeSe, manaAt, pct(cr.active))
 			names = append(names, row[0])
 			influence = append(influence, inf)
 		}
@@ -347,6 +364,8 @@ type carryRun struct {
 	c                         healscore.Carry
 	atK                       []float64
 	slope, elasticity, scares float64
+	// manaEnd and active are the healer's mana left and active share at the carry.
+	manaEnd, active float64
 	// results is every sim the search ran at the bench's full fights, by scale: where the safe carry's
 	// search starts.
 	results map[float64]healscore.Result
@@ -390,6 +409,7 @@ func bisectCarry(b *healscore.Bench, results map[float64]healscore.Result) carry
 	atK := run(b, c.K, false)
 	results[c.K] = atK
 	cr.atK, cr.scares = atK.Failures, roleScares(b.O.Role, atK)
+	cr.manaEnd, cr.active = atK.ManaEnd, atK.Active
 	return cr
 }
 
@@ -422,7 +442,10 @@ func latticeCarry(b *healscore.Bench, k0 float64, results map[float64]healscore.
 	lo, hi := results[c.Lo], results[c.Hi]
 	cr := carryRun{c: c, slope: c.Slope(), elasticity: c.Elasticity(), atK: healscore.AtCarry(c, lo.Failures, hi.Failures), results: results}
 	u := (c.K - c.Lo) / (c.Hi - c.Lo)
-	cr.scares = roleScares(b.O.Role, lo) + (roleScares(b.O.Role, hi)-roleScares(b.O.Role, lo))*u
+	at := func(f func(healscore.Result) float64) float64 { return f(lo) + (f(hi)-f(lo))*u }
+	cr.scares = at(func(r healscore.Result) float64 { return roleScares(b.O.Role, r) })
+	cr.manaEnd = at(func(r healscore.Result) float64 { return r.ManaEnd })
+	cr.active = at(func(r healscore.Result) float64 { return r.Active })
 	return cr
 }
 
@@ -533,10 +556,12 @@ func writeCache(path string, found map[string]float64) {
 	}
 }
 
-// cacheKey is a carry's key in -carry-cache: the bench (role, line, healers, fillers, iterations),
-// the boss and the request.
-func cacheKey(o healscore.Options, encounter, request string) string {
-	return fmt.Sprintf("%s|%s|%d|%d|%d|%s|%s", o.Role, o.Line, o.Healers, o.Fillers, o.Iterations, filepath.Base(encounter), filepath.Base(request))
+// cacheKey is a carry's key in -carry-cache: the bench (role, line, the team's healers and fillers as
+// built, iterations), the boss and the request. The team is the one built, so the carries of a
+// bench with other teams (the logs' whole count before 2026-12-21) don't start this one's search.
+func cacheKey(b *healscore.Bench, encounter, request string) string {
+	o := b.O
+	return fmt.Sprintf("%s|%s|team %d|%d|%d|%s|%s", o.Role, o.Line, b.Healers(), b.Fillers(), o.Iterations, filepath.Base(encounter), filepath.Base(request))
 }
 
 func run(b *healscore.Bench, scale float64, floor bool) healscore.Result {
@@ -599,7 +624,8 @@ func (p profile) fight() healscore.Fight {
 		Description: p.description,
 		Tanks:       p.tanks,
 		Encounter: &proto.Encounter{
-			Duration:         180,
+			// The DPS fight's length (2:50, 2026-12-21); the bosses keep their logs' kills.
+			Duration:         170,
 			NaturalFlaskZone: true,
 			Targets: []*proto.Target{{
 				Name: "Level 60", Level: 63, MinBaseDamage: p.bossSwing, SwingSpeed: 2, DamageSpread: 0.3333,

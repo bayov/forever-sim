@@ -153,3 +153,57 @@ func TestBossSeedsApart(t *testing.T) {
 		seen[f.SeedOffset] = b
 	}
 }
+
+// The split team (2026-12-21): the raid's 4 healers split between the roles by the logs' healing on
+// the tanks, 1 on the tanks and 3 on the raid on every Hyjal boss (Dusksong's 34% is 1.3 of the 4),
+// all 4 in the both role; -team logs keeps the logs' whole count in each role (Dusksong's 5).
+func TestSplitTeams(t *testing.T) {
+	for _, c := range []struct {
+		boss               string
+		tank, raid, both   int
+		logsTank, logsRaid int
+		shareLo, shareHi   float64
+	}{
+		{"gharalis", 1, 3, 4, 4, 4, 0.27, 0.29},
+		{"kathris", 1, 3, 4, 4, 4, 0.26, 0.28},
+		{"dusksong", 1, 3, 4, 5, 5, 0.33, 0.34},
+		{"anara", 1, 3, 4, 4, 4, 0.29, 0.30},
+	} {
+		f, err := LoadFight(filepath.Join("../encounters", c.boss+".json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if s := f.Logs.TankShare; s < c.shareLo || s > c.shareHi {
+			t.Errorf("%s: tank share %.3f, want %.2f-%.2f", c.boss, s, c.shareLo, c.shareHi)
+		}
+		for role, want := range map[string][2]int{"tank": {c.tank, c.logsTank}, "raid": {c.raid, c.logsRaid}, "both": {c.both, c.logsRaid}} {
+			b := Bench{O: DefaultOptions(role), Fight: f}
+			if got := b.Healers(); got != want[0] {
+				t.Errorf("%s %s: %d healers, want %d", c.boss, role, got, want[0])
+			}
+			b.O.Team = TeamLogs
+			if got := b.Healers(); got != want[1] {
+				t.Errorf("%s %s, -team logs: %d healers, want %d", c.boss, role, got, want[1])
+			}
+			b.O.Team, b.O.Healers = TeamSplit, 2
+			if got := b.Healers(); got != 2 {
+				t.Errorf("%s %s, -healers 2: %d healers", c.boss, role, got)
+			}
+		}
+	}
+	if got := TeamHealers(20); got != 4 {
+		t.Errorf("a raid of 20 has %d healers, want 4", got)
+	}
+	if got := TeamHealers(40); got != 8 {
+		t.Errorf("a raid of 40 has %d healers, want 8", got)
+	}
+	for _, c := range []struct {
+		team       int
+		share      float64
+		tank, raid int
+	}{{4, 0.335, 1, 3}, {5, 0.335, 2, 3}, {4, 0.05, 1, 3}, {4, 0.9, 3, 1}, {2, 0.5, 1, 1}} {
+		if tank, raid := SplitHealers(c.team, c.share); tank != c.tank || raid != c.raid {
+			t.Errorf("SplitHealers(%d, %.3f) = %d, %d, want %d, %d", c.team, c.share, tank, raid, c.tank, c.raid)
+		}
+	}
+}

@@ -4,18 +4,20 @@
 //
 // A Bench scores one healer, the preset, as one of a mixed team (docs/healing_sim.md, The score,
 // 2026-12-13): the tanks (DefaultTank, the tank bench's warrior), the preset, stand-in healers up to
-// the logs' healer count (DefaultStandIns: one of each healing class's preset for the role, the same
-// for every preset scored), and fillers (DefaultFiller, the DPS report's Frost mage, idle, so none
-// casts Ice Barrier) up to the logs' raid. It turns on the healing fight (Encounter.track_health),
-// so every player loses health and can die, and nobody has the stand-in healing model. The role
-// picks what the healers face and what fails:
+// the role's team (Bench.Healers: the raid's 4 healers split between the roles by the logs' healing
+// split, 2026-12-21; DefaultStandIns: one of each healing class's preset for the role, the same for
+// every preset scored), and fillers (DefaultFiller, the DPS report's Frost mage, idle, so none casts
+// Ice Barrier) up to the logs' raid. It turns on the healing fight (Encounter.track_health), so every
+// player loses health and can die, and nobody has the stand-in healing model. The role picks what
+// the healers face and what fails:
 //
 //   - tank: the boss's melee and its abilities on the tanks, nothing on the raid, for the whole kill;
-//     the logs' tank healers (the file's healing.healers) are all assigned both tanks, which trade
-//     the boss at the logs' stints. The failure is the tanks' deaths a fight.
+//     the tank healers (the raid's healers at the logs' share of the healing on the tanks: 1 of 4)
+//     are all assigned both tanks, which trade the boss at the logs' stints. The failure is the
+//     tanks' deaths a fight.
 //   - raid: only the damage on the raid (no boss melee, no tanks) on the logs' 18 non-tanks, the
-//     logs' raid healers (raidHealing.healers) among them; the failure is the others' deaths a fight.
-//   - both: everything; the failure is everyone's deaths a fight.
+//     raid's other healers (3 of 4) among them; the failure is the others' deaths a fight.
+//   - both: everything, on all 4 healers; the failure is everyone's deaths a fight.
 //
 // The line a failure is measured against is a fixed number of deaths a fight per role (LineDeaths:
 // TankLineDeaths, RaidLineDeaths), so the carry is how much more than real raids' damage the team
@@ -38,6 +40,7 @@ import (
 	"github.com/wowsims/classic/tools/tankscore"
 	"google.golang.org/protobuf/encoding/protojson"
 	googleProto "google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // The lines.
@@ -82,7 +85,7 @@ const (
 // DefaultStandIns are the stand-in healers of a role, in the order a team takes them: one of each
 // healing class's preset for the role (the raid role's _raid requests). A team of n healers is the
 // preset and the first n - 1 of these, the same for every preset, so the preset's own healing and
-// what it brings decide the carry. The Holy priest and the shaman come first, so a team of four has
+// what it brings decide the carry. The Holy priest and the shaman come first, so a team of three has
 // a Mana Tide whoever the preset is.
 func DefaultStandIns(role string) []string {
 	suffix := ""
@@ -104,14 +107,40 @@ const DefaultSeed = 101
 // 20 with 2 tanks, as the Hyjal logs had.
 const DefaultNonTanks = 18
 
+// BenchStopCast is a healer's StopCast (Player.stop_cast_overheal: it cancels a heal that would
+// overheal by more than this share) when its request sets none: the bench's blanket 0.5 before each
+// preset had its own (2026-12-21). A request that never cancels says so with a negative value, which
+// the sim reads as 0.
+const BenchStopCast = 0.5
+
+// RaidTeamHealers is a 20-player raid's healers (the user's ruling, 2026-12-21: 4, not the 5 some of
+// the logs' Dusksong raids took). TeamHealers scales it to another raid size.
+const RaidTeamHealers = 4
+
+// The teams (Options.Team).
+const (
+	// TeamSplit: the raid's healers (TeamHealers) split between the scored roles by the logs' share of
+	// the healing on the tanks (Logs.TankShare): 1 on the tanks and 3 on the raid on every Hyjal boss
+	// (2026-12-21). The both role has all of them.
+	TeamSplit = "split"
+	// TeamLogs: each role has the logs' whole healer count (healing.healers for tank,
+	// raidHealing.healers otherwise), the bench of 2026-12-13 to 2026-12-21. A reference, as
+	// LineFights and Copies are.
+	TeamLogs = "logs"
+)
+
 // Options are the bench's settings, healbench's flags.
 type Options struct {
+	// StopCast, when 0 or more, is every healer's StopCast (healbench -stopcast); below 0 each keeps
+	// its request's own (BenchStopCast when the request sets none).
 	StopCast float64
 	Reaction float64
 	Role     string
 	Scale    float64
-	// Healers is the team's healers, the preset among them; 0 for the logs' count for the role.
+	// Healers is the team's healers, the preset among them; 0 for the role's team (Team).
 	Healers int
+	// Team is TeamSplit ("" too) or TeamLogs: whose healer count a role has when Healers is 0.
+	Team string
 	// Fillers is the fillers; -1 for the default (Bench.Fillers).
 	Fillers    int
 	Iterations int
@@ -129,11 +158,25 @@ type Options struct {
 	Copies bool
 }
 
-// DefaultOptions are healbench's defaults for a role: the logs' healers, the raid's fillers,
-// labeled random streams, the deaths line, and the duration 0 (SetDuration fills it in).
+// DefaultOptions are healbench's defaults for a role: the split team, each healer's own StopCast,
+// the raid's fillers, labeled random streams, the deaths line, and the duration 0 (SetDuration fills
+// it in).
 func DefaultOptions(role string) Options {
-	return Options{StopCast: 0.5, Reaction: 0.3, Role: role, Scale: 1, Fillers: -1,
+	return Options{StopCast: -1, Reaction: 0.3, Role: role, Scale: 1, Team: TeamSplit, Fillers: -1,
 		Iterations: 1000, Seed: DefaultSeed, Labeled: true, Line: LineDeaths}
+}
+
+// TeamHealers is the healers of a raid of a size: RaidTeamHealers for 20, in proportion otherwise,
+// at least 2 (one for each scored role).
+func TeamHealers(raidSize int) int {
+	return max(2, int(math.Round(float64(RaidTeamHealers*raidSize)/20)))
+}
+
+// SplitHealers is a team of healers split between the tank and raid roles by the share of the
+// healing on the tanks: the nearest whole number on the tanks, at least 1 there and 1 on the raid.
+func SplitHealers(team int, tankShare float64) (tank, raid int) {
+	tank = min(max(1, int(math.Round(float64(team)*tankShare))), team-1)
+	return tank, team - tank
 }
 
 // DefaultHealers is the healers a role has with no logs: 1 for tank, 2 otherwise.
@@ -149,6 +192,9 @@ type Logs struct {
 	RaidSize, Tanks int
 	// The healers on the main tank (healing.healers) and in the raid (raidHealing.healers).
 	TankHealers, RaidHealers int
+	// TankShare is the share of the raid's healing that went on the tanks (raidHealing's hpsOnTanks
+	// over hpsOnTanks and hpsOnOthers): Gharalis 0.28, Kathris 0.27, Dusksong 0.34, Anara 0.29.
+	TankShare float64
 	// Deaths a kill, each pooled over the scored bosses (ScoredBosses), kills weighed alike: the
 	// others' net of the unhealable kills (PooledOtherDeaths) and the tanks' (PooledTankDeaths). Shown
 	// for reference: the lines are fixed (TankLineDeaths, RaidLineDeaths; 2026-12-14).
@@ -261,6 +307,8 @@ type logsFile struct {
 		RaidSize            int     `json:"raidSize"`
 		Tanks               int     `json:"tanks"`
 		Healers             int     `json:"healers"`
+		HpsOnTanks          float64 `json:"hpsOnTanks"`
+		HpsOnOthers         float64 `json:"hpsOnOthers"`
 		DeathsOthersPerKill float64 `json:"deathsOthersPerKill"`
 		DeathsTanksPerKill  float64 `json:"deathsTanksPerKill"`
 		KillsWithoutDeath   string  `json:"killsWithoutDeath"`
@@ -300,7 +348,11 @@ func ReadLogs(path string) (*Logs, error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	rh := f.RaidHealing
-	return &Logs{RaidSize: rh.RaidSize, Tanks: rh.Tanks, TankHealers: f.Healing.Healers, RaidHealers: rh.Healers,
+	share := 0.0
+	if rh.HpsOnTanks+rh.HpsOnOthers > 0 {
+		share = rh.HpsOnTanks / (rh.HpsOnTanks + rh.HpsOnOthers)
+	}
+	return &Logs{RaidSize: rh.RaidSize, Tanks: rh.Tanks, TankHealers: f.Healing.Healers, RaidHealers: rh.Healers, TankShare: share,
 		OthersPerKill: other, TanksPerKill: tank, BossOthersPerKill: own, Kills: kills}, nil
 }
 
@@ -472,18 +524,36 @@ func (b *Bench) Tanks() int {
 	return b.Fight.Tanks
 }
 
-// Healers is the team's healers, the preset among them: Options.Healers, else the logs' for the
-// role (the tank healers on the main tank for tank, the raid's healers otherwise).
+// Healers is the team's healers, the preset among them: Options.Healers, else the role's team. The
+// split team (TeamSplit, the user's ruling of 2026-12-21) gives each scored role its share of the
+// raid's 4 healers by the logs' healing split (SplitHealers of TeamHealers at Logs.TankShare): 1 on
+// the tanks and 3 on the raid on every Hyjal boss. Dusksong's 0.34 is 1.7 healers of the logs' 5 but
+// 1.3 of the raid's 4, so it rounds to 1 too. The both role has the 4. Each role carries its share of
+// the logs' damage with its share of the healers, so mana binds as it does in the raid (it never bound
+// when each role had the logs' whole team; docs/healing_sim.md, The score). TeamLogs is that old
+// team: the logs' healers on the main tank for tank, the raid's otherwise.
 func (b *Bench) Healers() int {
 	if b.O.Healers > 0 {
 		return b.O.Healers
 	}
 	if l := b.Fight.Logs; l != nil {
-		if b.O.Role == "tank" && l.TankHealers > 0 {
-			return l.TankHealers
-		}
-		if b.O.Role != "tank" && l.RaidHealers > 0 {
-			return l.RaidHealers
+		if b.O.Team == TeamLogs {
+			if b.O.Role == "tank" && l.TankHealers > 0 {
+				return l.TankHealers
+			}
+			if b.O.Role != "tank" && l.RaidHealers > 0 {
+				return l.RaidHealers
+			}
+		} else if l.RaidSize > 0 && l.TankShare > 0 {
+			team := TeamHealers(l.RaidSize)
+			tank, raid := SplitHealers(team, l.TankShare)
+			switch b.O.Role {
+			case "tank":
+				return tank
+			case "raid":
+				return raid
+			}
+			return team
 		}
 	}
 	return DefaultHealers(b.O.Role)
@@ -617,7 +687,12 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 					spread = 0.25
 				}
 				player.ReactionTimeMs = int32(1000 * b.O.Reaction * (1 + spread))
-				player.StopCastOverheal = b.O.StopCast
+				// Each healer's own StopCast (a preset's knob, 2026-12-21), unless -stopcast sets every one's.
+				if b.O.StopCast >= 0 {
+					player.StopCastOverheal = b.O.StopCast
+				} else if player.StopCastOverheal == 0 {
+					player.StopCastOverheal = BenchStopCast
+				}
 				if r == RoleStandIn {
 					standIn++
 				}
@@ -646,6 +721,7 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 		}
 	}
 	raid.NumActiveParties = int32(len(raid.Parties))
+	b.innervateTeam(raid)
 
 	encounter := googleProto.Clone(b.Fight.Encounter).(*proto.Encounter)
 	encounter.Duration = b.O.Duration
@@ -671,7 +747,9 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 		// (Gharalis 90 of 210 s): he trades the tanks by the logs' stretches and gaps, as in the tank
 		// bench (core's registerSwapStretches), his tank-side events landing only in a stretch. On
 		// Dusksong, held by her main tank alone (mainTankShare 1), the timer only switches it on.
-		if sw := b.Fight.Swaps; b.O.Role == "tank" && tanks > 1 && target.TankIndex >= 0 && sw != nil &&
+		// The both role trades them the same way (it took the boss's melee unbroken for the whole kill
+		// before 2026-12-21, half again the tank role's tank damage on Gharalis).
+		if sw := b.Fight.Swaps; b.O.Role != "raid" && tanks > 1 && target.TankIndex >= 0 && sw != nil &&
 			len(sw.StretchSeconds) == 3 && len(sw.GapSeconds) == 3 && sw.MainTankShare > 0 {
 			target.TankSwapStretchSeconds = sw.StretchSeconds
 			target.TankSwapGapSeconds = sw.GapSeconds
@@ -697,6 +775,109 @@ func (b *Bench) Request(scale float64, floor bool) (*proto.RaidSimRequest, error
 	}, nil
 }
 
+// InnervateOrder is whom a bench druid Innervates: the first other healer of the team in this order
+// (the priest gains most: 16 of the logs' 33 priests got one, about 26 mana a second), else itself.
+var InnervateOrder = []proto.Class{proto.Class_ClassPriest, proto.Class_ClassPaladin, proto.Class_ClassShaman}
+
+// innervateTeam points each Restoration druid healer's Innervate at the team's healer who gains most
+// (InnervateOrder), the preset's and the stand-ins' alike, as a raid's druid would. The requests keep
+// Innervate on the druid itself for the UI, where a druid plays alone. Its rotation's Innervate lines
+// then cast the druid's Innervate on that healer (core tags it with the druid's raid index) and read
+// that healer's mana where they read their own.
+func (b *Bench) innervateTeam(raid *proto.Raid) {
+	var healers []int32
+	for pi, party := range b.Slots {
+		for si, r := range party {
+			if r == RoleHealer || r == RoleStandIn {
+				healers = append(healers, int32(pi*5+si))
+			}
+		}
+	}
+	player := func(idx int32) *proto.Player { return raid.Parties[idx/5].Players[idx%5] }
+	for _, idx := range healers {
+		p := player(idx)
+		resto := p.GetRestorationDruid()
+		if resto == nil {
+			continue
+		}
+		target := int32(-1)
+		for _, class := range InnervateOrder {
+			for _, other := range healers {
+				if other != idx && player(other).Class == class {
+					target = other
+					break
+				}
+			}
+			if target >= 0 {
+				break
+			}
+		}
+		if target < 0 {
+			continue
+		}
+		resto = googleProto.Clone(resto).(*proto.RestorationDruid)
+		if resto.Options == nil {
+			resto.Options = &proto.RestorationDruid_Options{}
+		}
+		resto.Options.InnervateTarget = &proto.UnitReference{Type: proto.UnitReference_Player, Index: target}
+		p.Spec = &proto.Player_RestorationDruid{RestorationDruid: resto}
+		if p.Rotation != nil {
+			ref := &proto.UnitReference{Type: proto.UnitReference_Player, Index: target}
+			for _, item := range p.Rotation.PriorityList {
+				retargetInnervate(item.GetAction(), idx, ref)
+			}
+		}
+	}
+}
+
+// InnervateSpellID is Innervate's spell (core.InnervateAura, the druid's castable 29166).
+const InnervateSpellID = 29166
+
+// retargetInnervate makes an APL action that casts Innervate cast the druid's (raid index druid)
+// Innervate on target: the spell tagged with the druid's index, and the action's own mana values
+// read target's mana.
+func retargetInnervate(action *proto.APLAction, druid int32, target *proto.UnitReference) {
+	if action == nil {
+		return
+	}
+	cast := action.GetCastSpell()
+	if cast == nil || cast.SpellId.GetSpellId() != InnervateSpellID {
+		return
+	}
+	cast.SpellId.Tag = druid
+	setManaSource(action.Condition.ProtoReflect(), target)
+}
+
+// setManaSource points every mana value under a message with no source unit of its own at unit.
+func setManaSource(m protoreflect.Message, unit *proto.UnitReference) {
+	if !m.IsValid() {
+		return
+	}
+	switch v := m.Interface().(type) {
+	case *proto.APLValueCurrentMana:
+		if v.SourceUnit == nil {
+			v.SourceUnit = googleProto.Clone(unit).(*proto.UnitReference)
+		}
+		return
+	case *proto.APLValueCurrentManaPercent:
+		if v.SourceUnit == nil {
+			v.SourceUnit = googleProto.Clone(unit).(*proto.UnitReference)
+		}
+		return
+	}
+	m.Range(func(fd protoreflect.FieldDescriptor, val protoreflect.Value) bool {
+		switch {
+		case fd.IsList() && fd.Message() != nil:
+			for i := 0; i < val.List().Len(); i++ {
+				setManaSource(val.List().Get(i).Message(), unit)
+			}
+		case fd.Message() != nil && !fd.IsMap():
+			setManaSource(val.Message(), unit)
+		}
+		return true
+	})
+}
+
 // ScaleDamage multiplies all of an encounter's damage, the boss's melee too, by scale. A request
 // Request built at scale 1 and scaled here is the one it builds at that scale.
 func ScaleDamage(encounter *proto.Encounter, scale float64) {
@@ -717,6 +898,10 @@ type Result struct {
 	// The deaths a fight, of the tanks and of the others.
 	TankDeaths, OtherDeaths float64
 	Duration                float64
+	// Active is the share of the fight the healer scored spent casting: its casts' cast times (a
+	// GCD for an instant, a channel's time; core's cast_time_ms), a cancelled heal's whole cast
+	// time included, so a little over the time it was busy.
+	Active float64
 	// Iterations is the fights the sim ran.
 	Iterations int
 	// Failures is each fight's failure in seed order: its mean is the bench's Failure.
@@ -761,6 +946,7 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 					for _, t := range a.Targets {
 						r.Healing += t.Healing
 						r.Overheal += t.Overhealing
+						r.Active += t.CastTimeMs / 1000
 					}
 				}
 			}
@@ -778,6 +964,9 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 			r.FirstDeath = hf.FirstDeathSecondsSum / float64(hf.FightsAnyDeath)
 		}
 		r.Failures = b.FightFailures(hf)
+		if r.Duration > 0 {
+			r.Active /= n * r.Duration
+		}
 		r.Died = make([]float64, len(hf.FightDeaths))
 		for i, flags := range hf.FightDeaths {
 			if Failed(b.O.Role, flags) {
@@ -786,6 +975,27 @@ func (b *Bench) Read(res *proto.RaidSimResult) Result {
 		}
 	}
 	return r
+}
+
+// HealerMana is the preset's mana when the fight starts (its final stats in the team, buffs
+// included): what Result.ManaEnd is a share of.
+func (b *Bench) HealerMana() (float64, error) {
+	req, err := b.Request(1, false)
+	if err != nil {
+		return 0, err
+	}
+	cs := core.ComputeStats(&proto.ComputeStatsRequest{Raid: req.Raid, Encounter: req.Encounter})
+	if cs.ErrorResult != "" {
+		return 0, fmt.Errorf("%s", cs.ErrorResult)
+	}
+	for pi, party := range cs.RaidStats.GetParties() {
+		for si, ps := range party.Players {
+			if pi < len(b.Slots) && si < len(b.Slots[pi]) && b.Slots[pi][si] == RoleHealer && ps.FinalStats != nil {
+				return ps.FinalStats.Stats[proto.Stat_StatMana], nil
+			}
+		}
+	}
+	return 0, fmt.Errorf("no healer in the team")
 }
 
 // SafeShare is the safe carry's line: the share of fights with a death in the role (a tank's in the
