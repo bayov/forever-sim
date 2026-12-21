@@ -196,7 +196,12 @@
     "share": 0.187,
     "firstAt": 234.9
    }
-  ]
+  ],
+  "reach": {
+   "yards_12_5": 0.47,
+   "yards_20": 0.73,
+   "yards_30": 0.95
+  }
  },
  "healing": {
   "healers": 4,

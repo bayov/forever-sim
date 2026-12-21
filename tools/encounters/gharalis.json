@@ -177,7 +177,12 @@
     "everySeconds": 15.34,
     "randomTiming": true
    }
-  ]
+  ],
+  "reach": {
+   "yards_12_5": 0.24,
+   "yards_20": 0.41,
+   "yards_30": 0.65
+  }
  },
  "healing": {
   "healers": 4,
