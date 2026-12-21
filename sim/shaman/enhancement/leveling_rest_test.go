@@ -36,7 +36,8 @@ func TestLevelingRotationRests(t *testing.T) {
 	logLines(t, result.Logs, func(at float64, line string) {
 		if m := sitLine.FindStringSubmatch(line); m != nil {
 			sits++
-			if m[1] != "true" || m[2] != "true" || (atoi(m[3]) >= 60 && atoi(m[4]) >= 40) {
+			// The log rounds to whole percents, so 59.6% health reads 60.
+			if m[1] != "true" || m[2] != "true" || (atoi(m[3]) > 60 && atoi(m[4]) > 40) {
 				t.Errorf("at %.2f %s, want eating and drinking below 60%% health or 40%% mana", at, m[0])
 			}
 		} else if m := standLine.FindStringSubmatch(line); m != nil {

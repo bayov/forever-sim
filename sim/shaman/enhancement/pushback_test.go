@@ -85,6 +85,10 @@ func TestLevelingHealPushback(t *testing.T) {
 			hits++
 		case casting && strings.HasPrefix(event, "[ (#1)] Cast {SpellID: 939} pushed back"):
 			pushbacks++
+		case casting && event == "[ (#1)] Dead":
+			// The hit that killed us ended the cast, which takes no pushback.
+			hits--
+			casting = false
 		}
 	}
 	if hits < 10 {

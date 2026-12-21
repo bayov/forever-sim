@@ -490,9 +490,9 @@ type PseudoStats struct {
 	CanBlock bool
 	CanParry bool
 	CanCrush bool
-	// Under Forever, crit players at Classic's rate at any level (Target.classic_crit).
+	// Under Forever, crit players at Classic's rate, melee abilities too (Target.classic_crit).
 	ClassicCrit bool
-	// Under Forever, crit players at normal mobs' rate even as a level 63 boss (Target.forever_crit).
+	// Under Forever, crit players at the mobs' rule before 2026-12-02, 0.2% a level above them (Target.forever_crit).
 	ForeverCrit bool
 	Stunned     bool // prevents blocks, dodges, and parries
 

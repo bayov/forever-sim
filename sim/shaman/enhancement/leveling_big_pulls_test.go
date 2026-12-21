@@ -85,7 +85,7 @@ func TestLevelingFacing(t *testing.T) {
 				dazed = m[1] == "gained"
 				if dazed {
 					dazes, dazedAt = dazes+1, at
-				} else if at < dazedAt+3.99 {
+				} else if at < dazedAt+3.99 && at < 1200 { // every aura fades as the 20 min session ends
 					t.Errorf("at %.2f the daze of %.2f ended early", at, dazedAt)
 				}
 			}

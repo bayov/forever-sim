@@ -45,6 +45,17 @@ import "os"
 //   - Iron Will becomes 3 ranks (talent tree data only; stuns and fears aren't simulated).
 const ForeverDec15Tuning = "2026-12-15"
 
+// ForeverDec2MobCrit is the day Forever's mobs began critting players at Classic's rate, 5% plus
+// 0.2% a level above us, less 0.04% a Defense point past 300 (newWeaponAttackTable). It wasn't
+// announced: the user's own logs show it (60,710 mob swings on their characters, 2026-12-21's
+// check). Before about 12:30 on 2026-12-02, world and dungeon mobs alike almost never crit (144
+// crits where Classic's rate expects about 1,700, Forever's old rule of only 0.2% a level above us
+// fitting); from then on world mobs, dungeon mobs and elites crit at about Classic's rate (world
+// mobs 5 or more levels under us 4.66%, 202 in 4,338; dungeon elites 4.3 to 4.9%). Warcraft Logs'
+// raid bosses, adds, trash and dungeon mobs, all December, crit at it too (docs/tank_sim.md,
+// Forever's boss crit). Before it, every Forever mob takes the old rule.
+const ForeverDec2MobCrit = "2026-12-02"
+
 // ForeverChangeLive is whether a Forever change announced for day (YYYY-MM-DD) is in the game the
 // sim plays.
 func ForeverChangeLive(day string) bool {

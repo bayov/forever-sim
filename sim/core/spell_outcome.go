@@ -1132,11 +1132,13 @@ func (spell *Spell) OutcomeEnemyMeleeSpecial(sim *Simulation, result *SpellResul
 // players about 2,400 times with no crit, where Classic's table gives about 110 (about 15 on the
 // tanks, whose white swings crit at Classic's rate, and 95 on players at 300 Defense) and Forever's
 // normal-mob rule about 10. Target.classic_crit gives Classic's crit back, and forever_crit the
-// sim's rule before the logs (the white swing's, docs/tank_sim.md, Forever's boss crit). A mob under
-// level 63 keeps its white swing's rule, like the white swing's crit (newWeaponAttackTable).
+// old rule (the white swing's, docs/tank_sim.md, Forever's boss crit), as a FOREVER_DATE before
+// ForeverDec2MobCrit does. A mob under level 63 keeps its white swing's rule (newWeaponAttackTable);
+// adds' and dungeon mobs' abilities aren't measured.
 func foreverSpecialCrits(attacker *Unit) bool {
 	return attacker.Env == nil || !attacker.Env.IsForever() || attacker.Level < 63 ||
-		attacker.PseudoStats.ClassicCrit || attacker.PseudoStats.ForeverCrit
+		attacker.PseudoStats.ClassicCrit || attacker.PseudoStats.ForeverCrit ||
+		!ForeverChangeLive(ForeverDec2MobCrit)
 }
 
 func (spell *Spell) OutcomeExpectedTick(_ *Simulation, _ *SpellResult, _ *AttackTable) {

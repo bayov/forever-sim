@@ -322,8 +322,19 @@ be uncrushable and leans on armor and health. TBC's own caps (490 Defense, exper
 
 **Settled 2026-12-21 for raid bosses: a level 63 boss's white swing crits a player at Classic's rate, 5.6% less
 0.04% a Defense point past 300**, on the table in Classic's order (miss, dodge, parry, block, crit, crush, hit),
-so 440 Defense stops it (`sim/core/target.go`, `newWeaponAttackTable`). Elites and dungeon bosses (levels 55 to 62)
-keep the normal mobs' rule until they're measured, and the boss's melee abilities don't crit at all.
+so 440 Defense stops it (`sim/core/target.go`, `newWeaponAttackTable`). The boss's melee abilities don't crit at all.
+
+**Every Forever mob crits at Classic's rate since 2026-12-02, at any level, world mobs too** (`ForeverDec2MobCrit`,
+`sim/core/forever_dates.go`). The user's own logs (60,710 mob swings on their characters, checked 2026-12-21) show a
+server change, not a rule by zone or classification: before about 12:30 on 2026-12-02 world and dungeon mobs alike
+almost never crit (144 crits where Classic's rate expects about 1,700), and from then on world mobs, dungeon mobs
+and elites all crit at about Classic's rate (world mobs 5 or more levels under us 4.66%, 202 in 4,338; dungeon
+elites 4.3 to 4.9%). Warcraft Logs' December raids and dungeons agree (below, and Elites and dungeon bosses). Before
+that day the sim gives every mob the old rule, 0.2% a level above us and no 5% base (`FOREVER_DATE=2026-12-01`),
+raid bosses included, which nothing measured then. A mob under 63's melee abilities crit on its white swing's table
+(not measured). The four bosses' fights don't move: their adds' hits are the boss's own events (`raid_damage`,
+level 63). The same logs show crushing blows nearly gone after 2026-12-02 (558 before, 4 after), which nothing
+explains yet: Warcraft Logs' raid bosses still crush tanks at the sim's rate, so the sim's crush is unchanged.
 
 **The measurement** (Warcraft Logs, Forever's Hyjal Summit kills, 149 tank kills, 6,466 white swings on the tanks,
 `tools/warcraftlogs/wcltanks.py avoid`; the tank compare of 2026-12-21):
@@ -341,9 +352,8 @@ three, and every tank in the logs has 330 to 445 Defense: it's ruled out for rai
 
 **Why the leveling logs disagree.** Normal mobs 1 to 5 levels over us crit 4 times in 745 swings (0.54%,
 notes.md, how often mobs crit us), where Classic gives about 5.6%. Raid bosses 3 levels over crit at Classic's
-rate. The same level gap gets two rates, so the server goes by the mob's classification (normal, elite, boss),
-not the level gap. The sim's Target has no classification, so **level 63 stands in for "raid boss"**: every
-Forever raid boss is 63 ("??"), and no other mob a level 60 player meets is.
+rate. The same level gap gets two rates. It was a server change on 2026-12-02 (above): the leveling logs are
+from October and November, the raid logs from December.
 
 **The boss's melee abilities don't crit.** Its dodgeable abilities on the same kills (Rupture, Vicious Bite,
 Gruesome Wail, Putrid Strike, Mournful Blow, Maul, Rake, Ferocious Bite, Pierce Armor, Rip) hit players about
@@ -353,9 +363,6 @@ weak on its own; together they rule a crit out. So under Forever a level 63 boss
 (`RaidDamageEvent.melee`, `OutcomeEnemyMeleeSpecial`, `foreverSpecialCrits`) never crits; a lower mob's keeps its
 white swing's rule. Its spells never crit either (about 800 in the profiles), as the sim has them.
 
-**Still open:** elites and dungeon bosses. The leveling logs rule Classic out for normal mobs, and nothing yet
-tells an elite from a normal mob; a dungeon's trash and bosses in the logs settle it.
-
 **What it changes.** Crit immunity costs 140 Defense again, not 15. A bear or Warden can't push crits off, so
 every point to 440 is worth something to them again; a warrior pushes crits off in Shield Block and a paladin
 partly in Holy Shield, so it's worth less there. The bench's old-rule comparison (12 presets, 4 bosses, 1,000
@@ -363,9 +370,9 @@ fights) had every preset losing (Warden Balanced −75, Max survival −129; bea
 with no change in order at the shipped gear, but the presets were searched with Defense worth about nothing past
 315, so their gear and talent searches need running again.
 
-**Both rules can still be run.** A target's `forever_crit` (`proto/common.proto`, Target) gives a level 63 boss
-the normal mobs' rule for its white swings and its abilities' old crit, as the sim had it before the logs, and the
-bench's `-forever-crit` sets it. `classic_crit` gives Classic's rate at any level, the abilities included, and wins
+**Both rules can still be run.** A target's `forever_crit` (`proto/common.proto`, Target) gives any mob the rule
+before 2026-12-02 on any day; on a level 63 boss that's its white swings' and its abilities' old crit, as the sim
+had it before the logs, and the bench's `-forever-crit` sets it. `classic_crit` gives Classic's rate at any level, the abilities included, and wins
 over `forever_crit`.
 
 ### Elites and dungeon bosses (logs, 2026-12-21)
@@ -407,10 +414,8 @@ where these dungeon mobs crit at 2-5%. So the server seems to give instanced mob
 Forever's, or it changed between those logs (October and November) and these (December). Warcraft Logs has no
 open-world reports to tell them apart. A level 60 log of world mobs (the user's machine, `logcheck -mobs`) would.
 
-**Recommended rule** (not in the sim yet): Classic's crit for every mob in a raid or dungeon, whatever its level
-or size: the raid bosses (level 63 today), their adds, raid trash and every dungeon mob. Forever's rule
-stays only for world mobs, so the leveling sim's mobs ask for it (`forever_crit`) and every other Forever target
-takes Classic's by default. The dungeon sim and dungeon healing get more crits from that, the leveling sim none.
+**Settled by the user's logs (2026-12-21):** it was a server change on 2026-12-02, world mobs included (Forever's
+boss crit, above). The sim gives every Forever mob Classic's crit from that day.
 
 ## The tank sheet
 

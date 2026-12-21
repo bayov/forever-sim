@@ -77,24 +77,32 @@ func TestNormalMobStats(t *testing.T) {
 // character sheet, 0.2% less a level up. We have no shield and no Spirit Weapons, so no block
 // or parry. Crushing blows take a mob 3 levels above us.
 //
-// Crits are Forever's. A mob at or under our level never crits us, and one above us crits
-// 0.2% a level.
+// Crits are Classic's too since 2026-12-02 (core.ForeverDec2MobCrit, the user's logs): 5% at our
+// level, 0.2% more a level up and less a level down. Before that day a mob at or under our level
+// never crit us, and one above us crit 0.2% a level.
 //
 // While we cast we can't dodge, parry or block, so a hit lands more often.
 func TestNormalMobSwingOutcomes(t *testing.T) {
+	defer core.ForeverDateForTest("")
 	for _, c := range []struct {
 		name     string
 		mobLevel int32
 		casting  bool
 		crush    float64
+		before   bool // FOREVER_DATE before 2026-12-02
 	}{
-		{"a level 29 mob", 29, false, 0},
-		{"a level 30 mob", 30, false, 0},
-		{"a level 31 mob", 31, false, 0},
-		{"a level 33 mob", 33, false, 0.15},
-		{"a level 30 mob while we cast", 30, true, 0},
+		{"a level 29 mob", 29, false, 0, false},
+		{"a level 30 mob", 30, false, 0, false},
+		{"a level 31 mob", 31, false, 0, false},
+		{"a level 33 mob", 33, false, 0.15, false},
+		{"a level 30 mob while we cast", 30, true, 0, false},
+		{"a level 29 mob before 2026-12-02", 29, false, 0, true},
+		{"a level 30 mob before 2026-12-02", 30, false, 0, true},
+		{"a level 31 mob before 2026-12-02", 31, false, 0, true},
+		{"a level 33 mob before 2026-12-02", 33, false, 0.15, true},
 	} {
 		t.Run(c.name, func(t *testing.T) {
+			core.ForeverDateForTest(map[bool]string{true: "2026-12-01"}[c.before])
 			sim := core.NewSim(normalMobRequest([]*proto.Target{core.NormalMobTarget(c.mobLevel, proto.MobType_MobTypeBeast, 1)}, true, 1), simsignals.CreateSignals())
 			sim.Reset()
 			enh := sim.Raid.Parties[0].Players[0].(*EnhancementShaman)
@@ -108,7 +116,11 @@ func TestNormalMobSwingOutcomes(t *testing.T) {
 			if c.casting {
 				dodge = 0
 			}
-			want := map[string]float64{"miss": 0.05 + delta, "dodge": dodge, "parry": 0, "block": 0, "crit": max(-delta, 0), "crush": c.crush}
+			crit := 0.05 - delta
+			if c.before {
+				crit = max(-delta, 0)
+			}
+			want := map[string]float64{"miss": 0.05 + delta, "dodge": dodge, "parry": 0, "block": 0, "crit": crit, "crush": c.crush}
 
 			const rolls = 200000
 			swing := mob.AutoAttacks.MHAuto()

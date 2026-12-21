@@ -331,8 +331,9 @@ anything leveling-specific exists.
        expected (13% at 3 levels over, 26% at 4). Split by level, about 2,900 swings from
        mobs at or under our level never crit, and mobs 1 to 5 levels over crit 4 times in
        745 swings. So the sim now gives Forever's mobs no 5% base crit, only the 0.2% a
-       level over us (4.6 crits expected there). Bosses and elites aren't checked (notes.md,
-       Need to Verify).
+       level over us (4.6 crits expected there). Since 2026-12-02 that's history: the user's
+       later logs show every mob, world mobs included, crits at Classic's rate from that day,
+       so the sim does too (`ForeverDec2MobCrit`, docs/tank_sim.md, Forever's boss crit).
      - Check the player's defenses at low level (dodge per Agility for every class, block,
        armor) against the beta's character sheet. notes.md has dodge per Agility checked at
        level 1 for some classes only.
