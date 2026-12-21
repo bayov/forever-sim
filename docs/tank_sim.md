@@ -364,6 +364,50 @@ the normal mobs' rule for its white swings and its abilities' old crit, as the s
 bench's `-forever-crit` sets it. `classic_crit` gives Classic's rate at any level, the abilities included, and wins
 over `forever_crit`.
 
+### Elites and dungeon bosses (logs, 2026-12-21)
+
+**Every mob in a raid or a dungeon crits at Classic's rate, at any level and size, and Forever's rule as the
+sim has it is out for all of them.** `tools/warcraftlogs/wcltrash.py` counted the white swings on level 60
+players in 14 Hyjal reports (their trash and boss-fight adds; the reports of `wcltanks.py avoid`) and in about
+30 runs of the level 55-60 dungeons (Stratholme, Scholomance, Upper and Lower Blackrock Spire, Dire Maul,
+Blackrock Depths, Blackmaw Hold; December 2026). Each NPC's level comes from the log (the players' swings with
+includeResources carry it, and their glancing fits it: 11, 23, 34% at 60, 61, 62). Each tank's Defense comes from
+its own gear and talents (wclsim -tank-requests, then tankbench -dump's sheet); non-tanks count as Defense 300.
+Expected crits are each swing's chance summed, for a table that isn't full:
+
+| Attacker | Defender | Swings | Crits | Rate (95%) | Classic expects | Forever expects |
+|---|---|---|---|---|---|---|
+| Raid trash, elite (61-62) | druid tanks | 4,520 | 124 | 2.7% (2.3-3.3) | 122 | 0.9 |
+| Raid trash, elite (61-62) | every tank | 24,764 | 426 | 1.7% (1.6-1.9) | 618 | 3.0 |
+| Raid trash, elite (61-62) | non-tanks | 610 | 24 | 3.9% (2.7-5.8) | 32 | 1.3 |
+| Boss-fight adds (60-63) | every tank | 16,214 | 386 | 2.4% (2.2-2.6) | 520 | 16 |
+| Boss-fight adds (60-63) | non-tanks | 975 | 40 | 4.1% (3.0-5.5) | 52 | 3.5 |
+| Dungeon bosses (58-63) | every tank | 2,317 | 58 | 2.5% (1.9-3.2) | 74 | 0.2 |
+| Dungeon elites (15k+ health) | every tank | 13,890 | 261 | 1.9% (1.7-2.1) | 341 | 0.6 |
+| Dungeon elites (15k+ health) | non-tanks | 568 | 22 | 3.9% (2.6-5.8) | 28 | 0 |
+| Dungeon mobs under 15k health | every tank | 17,383 | 487 | 2.8% (2.6-3.1) | 528 | 0 |
+| Dungeon mobs under 6k health (whelps, students) | every tank | 5,736 | 166 | 2.9% (2.5-3.4) | 167 | 0 |
+
+- **Druids fit Classic's rule** (124 crits against 122 on raid elites). Warriors and paladins fall short of it, as on raid bosses, because Shield Block and
+  Holy Shield fill the table and push crits off it.
+- **Druids fit it in dungeons too:** 147 crits against Classic's 150 from mobs at their level or 1 to 3 under.
+- **The level gap doesn't switch it off.** Mobs 1 to 5 levels under a level 60 player still crit at Classic's
+  rate (`5% + 0.04% x (skill - Defense)`), where Forever's rule gives none below our level.
+- **Classification doesn't either.** Mobs of normal size (3-6k health) in a dungeon crit like the elites.
+- **Players under 60 in dungeons take it too:** tank class players at levels 10-39 took 315 crits in 8,002 swings
+  (Classic 315, Forever 4). Levels 40-49 took fewer (10 in 1,778, Classic 37), still far over Forever's 0.
+
+**The open question is the open world.** The user's leveling logs (notes.md, how often mobs crit us) saw almost
+no crits from world mobs (0.2-0.4% at or below our level in 13,474 swings, 4 in 745 from 1 to 5 levels over),
+where these dungeon mobs crit at 2-5%. So the server seems to give instanced mobs Classic's rule and world mobs
+Forever's, or it changed between those logs (October and November) and these (December). Warcraft Logs has no
+open-world reports to tell them apart. A level 60 log of world mobs (the user's machine, `logcheck -mobs`) would.
+
+**Recommended rule** (not in the sim yet): Classic's crit for every mob in a raid or dungeon, whatever its level
+or size: the raid bosses (level 63 today), their adds, raid trash and every dungeon mob. Forever's rule
+stays only for world mobs, so the leveling sim's mobs ask for it (`forever_crit`) and every other Forever target
+takes Classic's by default. The dungeon sim and dungeon healing get more crits from that, the leveling sim none.
+
 ## The tank sheet
 
 `UnitMetrics.tank_sheet`, for a player the boss attacks (`sim/core/tank_sheet.go`). It's taken once, as the
