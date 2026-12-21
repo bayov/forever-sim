@@ -78,11 +78,11 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: -0.1852
+  weights: -0.20398
   weights: 0
   weights: 0.3435
-  weights: -0.48639
-  weights: -0.02805
+  weights: -0.64628
+  weights: -0.18774
   weights: 0
   weights: 0
   weights: 0
@@ -232,8 +232,8 @@ dps_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Average-Default"
  value: {
-  dps: 469.10116
-  tps: 1560.51023
+  dps: 480.26795
+  tps: 1584.63052
   dtps: 523.81386
  }
 }
@@ -318,8 +318,8 @@ dps_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 393.90283
-  tps: 1314.79399
+  dps: 406.149
+  tps: 1341.25103
   dtps: 577.2805
  }
 }
