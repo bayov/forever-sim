@@ -9,6 +9,7 @@ import argparse, bisect, calendar, collections, json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wcl
 import wclraid
+import wclrace
 
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/database/db.json')
 
@@ -161,6 +162,14 @@ def cmd_sample(a):
             wcl.die(f'no player {name} in {code}')
         out.append({'site': wcl.SITE, 'code': code, 'fight': int(fight) if fight else None,
                     'player': actor['id'], 'name': name, 'class': actor['subType'], 'spec': None})
+    if a.race:
+        # Each entry gets the race its player's racials show (one cheap query a report), and
+        # only the races asked for stay. A player who used no racial there has none.
+        try:
+            out = wclrace.tag_sample(out, set(a.race) if a.race != ['any'] else None)
+        except wcl.BudgetError as err:
+            wcl.die(f'stopped reading races: {err}')
+        print(f'{len(out)} entries of race {", ".join(a.race)}', file=sys.stderr)
     if os.path.exists(a.out) and a.append:
         old = json.load(open(a.out))
         keys = {(s['code'], s['fight'], s['player']) for s in old}
@@ -893,6 +902,9 @@ def main():
     s.add_argument('--exclude-server', action='append', help='with --zone: not guilds of this realm, nor reports with no guild')
     s.add_argument('--report', action='append', metavar='CODE:FIGHT:NAME',
                    help='one player in one report (leave FIGHT empty for every fight)')
+    s.add_argument('--race', action='append', choices=sorted(wclrace.RACES | set(wclrace.SHARED)) + ['any'],
+                   help="keep only players of this race, read off the racials they use (repeat for more; "
+                        "'any' tags every entry with its race and keeps them all)")
 
     s = sub.add_parser('abilities', help="list a player's abilities by event type")
     s.add_argument('target', metavar='CODE:FIGHT:NAME')
@@ -941,6 +953,7 @@ def main():
     s.add_argument('-o', '--out', help='also write the numbers to this JSON file')
 
     wclraid.add_parser(analysis)
+    wclrace.add_parser(sub)
 
     a = ap.parse_args()
     wcl.SITE = a.site
@@ -948,7 +961,8 @@ def main():
     try:
         {'zones': cmd_zones, 'sample': cmd_sample, 'abilities': cmd_abilities, 'gaps': cmd_gaps,
          'glance': cmd_glance, 'procrate': cmd_procrate, 'tank': cmd_tank,
-         'raid': lambda a: wclraid.cmd_raid(a, load_sample, fight_ranges)}[a.cmd](a)
+         'raid': lambda a: wclraid.cmd_raid(a, load_sample, fight_ranges),
+         'races': wclrace.cmd_races}[a.cmd](a)
     except wcl.BudgetError as err:
         print(f'stopped: {err}', file=sys.stderr)
     print(wcl.summary(), file=sys.stderr)

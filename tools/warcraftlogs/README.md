@@ -55,6 +55,12 @@ $W sample -o forever_war.json --zone <ID> --reports 10 --class Warrior
 # Or one player by hand (leave the fight empty for the whole report):
 $W sample -o one.json --report DqwpC17Z328HjdQB:116:Kim
 # --append adds to an existing sample file.
+# --race keeps only players of a race (repeat for more), read off the racials they use; --race any
+# tags every entry with its race and keeps them all. About 1 point a report.
+$W --site forever sample -o undead.json --zone 3002 --reports 20 --class Warrior --race Undead
+
+# Each player's race in some reports, and the racials that show it (wclrace.py).
+$W --site forever races PqxzyfHmD3pNK4cW
 
 # Every ability a player shows up with, by event type, to find a game's spell IDs.
 $W abilities DqwpC17Z328HjdQB:116:Kim
@@ -277,3 +283,22 @@ What we learned from SoD logs (they should hold for Forever, which reuses the cl
    80 new fights fit in one run's default budget.
 4. For the cooldowns, run `gaps` with the IDs from step 2. For the Windfury Totem use
    players who don't have Windfury Weapon (warriors and rogues).
+
+## Races
+
+Warcraft Logs doesn't record a player's race, so `wclrace.py` reads it off the racials the player
+uses in the report: a Touch of the Grave drain is Undead, a Blood Fury an Orc, Eureka! a Gnome,
+Plainsrunning a Tauren. The spell IDs are `ui/core/forever/racials.json`'s, which
+`tools/sources/racials.py` builds from the client, plus the spells a racial sets off that only the
+log shows (`LOG_ONLY` in `wclrace.py`: Touch of the Grave's drain, Read Leyline's Energized and
+others). One events query a report, filtered to those IDs, reads every player's (about 1 point).
+
+A player who used no racial in the report has no race (2 of 20 in a Hyjal Summit test raid,
+2026-12-21). Walk on Air and Wind Blessed belong to both Skyborne races; a player seen with only
+those gets the race of the report's faction, which the other players give, or stays `Skyborne`.
+A player whose racials point at two races gets none (`races` prints `conflict` and what it saw).
+The IDs are Forever's: on other sites only the racials whose IDs Classic shares (Blood Fury 20572,
+War Stomp, Stoneform, Shadowmeld, Perception and others) are read, and Touch of the Grave isn't there.
+
+In a script: `wclrace.report_races(code)` gives `{actor id: race}`, `wclrace.player_race(code, id)`
+one player's, and `wclrace.tag_sample(entries, races)` tags and filters a sample.
