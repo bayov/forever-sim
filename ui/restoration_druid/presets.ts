@@ -38,7 +38,8 @@ import Level60Phase1SyntheticGearJSON from './gear_sets/level60_phase1_synthetic
 // The Restoration druid synthetic Phase 1 set (tools/database/forever_synthetic_items_druid_restoration.go, ids
 // 990401 to 990413), on the Restoration druid row of orchestration/gear_targets.md: the two Wowhead druid lists'
 // average, healing on top of spell power, Intellect, Spirit 10%, a little crit and MP5, no hit. The shaman's
-// trinkets and enchants, the staff path, and the Idol of Swiftness (3 sec off Swiftmend).
+// trinkets and enchants but Insight on the staff (docs/healing_druid.md, the split teams re-tune), the staff path, and
+// the Idol of Swiftness (3 sec off Swiftmend).
 export const GearLevel60Phase1Synthetic = PresetUtils.makePresetGear('Restoration', Level60Phase1SyntheticGearJSON, {
 	tooltip: 'A guess at Phase 1 BiS for a healer under Forever, made of synthetic items that are not in the game.',
 	group: 'Synthetic',
@@ -108,15 +109,16 @@ export const DefaultOptions = RestorationDruidOptions.create({
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
 // Arcane Elixir's spell damage doesn't heal), Flask of Supreme Power, the phase 1 oils only (Brilliant Wizard and
 // Brilliant Mana Oil are Zandalar vendor formulas).
-// The druid takes the Wicked Smoothie (20 Spirit) and the Wizard Oil in both roles.
+// The druid takes the Wicked Smoothie (20 Spirit), Flask of Distilled Wisdom and the Lesser Mana Oil in both roles
+// (docs/healing_druid.md, the split teams re-tune: Supreme Power's spell power heals nothing under Forever).
 export const DefaultConsumes = Consumes.create({
 	defaultConjured: Conjured.ConjuredDemonicRune,
 	defaultPotion: Potions.MajorManaPotion,
-	flask: Flask.FlaskOfSupremePower,
+	flask: Flask.FlaskOfDistilledWisdom,
 	food: Food.FoodWickedSmoothie,
 	healingPowerBuff: HealingPowerBuff.GreaterClericsElixir,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.WizardOil,
+	mainHandImbue: WeaponImbue.LesserManaOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	spiritElixir: SpiritElixir.ElixirOfSages,
 	zanzaBuff: ZanzaBuff.CerebralCortexCompound,

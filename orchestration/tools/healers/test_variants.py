@@ -28,7 +28,7 @@ class TestVariants(unittest.TestCase):
         self.assertEqual((name, knobs), ('wg_first+rj_first', ['wg_first=1', 'rj_first=1']))
         s = spells(variants.request('druid_restoration_raid', knobs))
         # Wild Growth, then Rejuvenation, then the Regrowth at whoever is under 95%.
-        wg, rj, rg = s.index(1238215), s.index(25299), s.index(9858, s.index(17116) + 2)
+        wg, rj, rg = s.index(1238215), s.index(9841), s.index(9858, s.index(17116) + 2)
         self.assertLess(wg, rj)
         self.assertLess(rj, rg)
 

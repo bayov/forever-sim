@@ -4,9 +4,10 @@
 """
 import json, sys
 
-HT = {11: 25297, 10: 9889, 9: 9888, 8: 9758, 7: 8903, 6: 6778, 5: 5189, 4: 5188}
+# Forever's top ranks: Healing Touch 11 and Rejuvenation 11 are the Ahn'Qiraj books, out under Forever (HR2).
+HT = {10: 9889, 9: 9888, 8: 9758, 7: 8903, 6: 6778, 5: 5189, 4: 5188}
 RG = {9: 9858, 8: 9857, 7: 9856, 6: 9750, 5: 8941, 4: 8940}
-RJ = {11: 25299, 10: 9841, 9: 9840, 8: 9839, 7: 8910, 6: 3627, 5: 2091}
+RJ = {10: 9841, 9: 9840, 8: 9839, 7: 8910, 6: 3627, 5: 2091}
 TRANQ = 9863
 WG = {3: 1238215, 2: 1238214, 1: 408120}
 SWIFTMEND, NS, INNERVATE = 18562, 17116, 29166
@@ -89,7 +90,7 @@ def bound(spell, t, scale, notes):
 
 def build(role, k):
     ns_on = k.get('ns_on', 'auto')
-    if k.get('ns', '0') != '0':  # the older knob: an instant Healing Touch 11 under `ns`
+    if k.get('ns', '0') != '0':  # the older knob: an instant Healing Touch 10 under `ns`
         ns_on, k['ns_at'] = 'ht', k['ns']
     if ns_on == 'auto':
         pl = [line({'autocastOtherCooldowns': {}}, notes='Racials, trinkets, potions, Demonic Rune and Nature\'s Swiftness.')]
@@ -108,9 +109,9 @@ def build(role, k):
     low = float(k['low'])
     if ns_on != 'auto':
         # Nature's Swiftness when someone is under `ns_at` (default the emergency line), spent on the heal
-        # `ns_on` names: rg the emergency Regrowth, ht Healing Touch 11, wg Wild Growth on their party.
+        # `ns_on` names: rg the emergency Regrowth, ht Healing Touch 10, wg Wild Growth on their party.
         ns_at = float(k.get('ns_at', low))
-        ns_spell, ns_name = {'rg': (RG[9], 'Regrowth'), 'ht': (HT[11], 'Healing Touch rank 11'),
+        ns_spell, ns_name = {'rg': (RG[9], 'Regrowth'), 'ht': (HT[10], 'Healing Touch rank 10'),
                              'wg': (WG[3], 'Wild Growth')}[ns_on]
         pl.append(line(cast(NS), cmp('OpLt', hp('LowestHealth'), const(ns_at)),
                        f'Nature\'s Swiftness when someone in my assignment is under {int(100 * ns_at)}% health...'))
@@ -192,8 +193,8 @@ def raid(pl, fast, k):
 
 
 DEFAULTS = {
-    'tank': dict(innervate='0.35', low='0.35', rejuv='11', regrowth='9', rg_scale='1', sm_scale='1', ht='11,10,9', ht_scale='1'),
-    'raid': dict(innervate='0.35', low='0.35', rejuv='11', rj_scale='1', sm_scale='1', rg='9', rg_scale='1', ht='11,9', ht_scale='1', wg='3', wg_scale='1'),
+    'tank': dict(innervate='0.35', low='0.35', rejuv='10', regrowth='9', rg_scale='1', sm_scale='1', ht='10,9,8', ht_scale='1'),
+    'raid': dict(innervate='0.35', low='0.35', rejuv='10', rj_scale='1', sm_scale='1', rg='9', rg_scale='1', ht='10,9', ht_scale='1', wg='3', wg_scale='1'),
 }
 
 if __name__ == '__main__':
