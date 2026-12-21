@@ -30,18 +30,39 @@ const hawkDuration = time.Second * 18
 const summonHawkDiveTime = time.Second
 
 // The hawk is a guardian the client does not describe; the row that scales it, Hunter Guardian Hawk
-// Pet Scaling 01 (1293586), is not in the client, so its swing is fitted to combat logs taken after
-// Blizzard's 2026-11-10 hotfix, which raised it by about 80% (EV-0073, wowsims/forever: 7,352 swings
-// of 24 level 60 hunters, 114 reports in all). A swing before armor at level 60 is 0.153 of the
-// creature auto attack dps over its 2.5 sec swing, 22% either side, plus 2.5/60 of the hawk's attack
-// power (60 attack power a point of dps). The logs' hunters had Unleashed Fury 5/5 and Focused Fire
-// 2/2, which reach the hawk, so both are stated here before them. The sim takes the level 60
-// creature dps at every level, as the tamed pet does (pet.go). Before, the sim took the level 30
-// pre-hotfix fit (0.0815 of the creature dps, 112 attack power a point of dps, 80% of ranged attack
-// power alone) times the announced 1.8.
+// Pet Scaling 01 (1293586), is not in the client, so its swing is fitted to combat logs. Since
+// Blizzard's 2026-12-04 class tuning ("damage reduced by approximately 25%"), a swing before armor at
+// level 60 is 0.121 of the creature auto attack dps over its 2.5 sec swing, 20% either side, plus
+// 2.5/98.4 of the hawk's attack power (98.4 attack power a point of dps), both as logged with
+// Unleashed Fury 5/5 and Focused Fire 2/2, which reach the hawk, so they are stated here before
+// them. Warcraft Logs, 2026-12-21: 1,715 non-crit swings (hits and glances, whose unmitigated amount
+// is the same) of 7 hunters in 16 Hyjal Summit fights with both talents read 18.2 + 0.0254 x the
+// hawk's own logged attack power (its cast events) at 1,494 to 2,308 of it (slope 95% 0.0248 to
+// 0.0260 over fights, 0.0230 to 0.0258 within fights; 18.2 at 0, 17.3 to 19.2; two more fights read
+// 12% above it all fight, a damage buff the hunter had, and are left out). The spread is the same
+// ±3.55 at the lower and the higher half of the attack power (sd 2.08 and 2.06, uniform), so it is
+// on the fixed part alone, ±19.5% of it. The hawk's logged attack power is 0.800 of its owner's
+// (3,062 swings), and the owner's logged attack power is the ranged attack power plus 14 a point of
+// the main hand's dps (34 hunters: 1.011 of the sheet's ranged attack power plus that, quartiles
+// 0.988 to 1.054), so the attack power the sim gives the hawk below is the one the fit reads.
+// The cut came on Dec 4: 2 hawks in dungeon logs of Nov 28 and Dec 1 still hit for 1.015 and 0.997
+// of the rule before (426 swings), 2 on Dec 6 for 0.655 and 0.648 (964), as today's 0.653 (SE
+// 0.001). So the pet auto attack cut of 2026-12-08 (pet.go) doesn't reach it. Before Dec 4 (from
+// 2026-11-25; EV-0073, wowsims/forever: 7,352 swings of 24 level 60 hunters after the 2026-11-10
+// hotfix, which raised it by about 80%) the swing was 0.153 of the creature dps, 22% either side,
+// plus 2.5/60 of the attack power; the cut takes off about 35% at today's attack power (39% of the
+// attack power's part, 21% of the fixed part). The sim takes the level 60 creature dps at every
+// level, as the tamed pet does (pet.go). Before 2026-11-25, the sim took the level 30 pre-hotfix
+// fit (0.0815 of the creature dps, 112 attack power a point of dps, 80% of ranged attack power
+// alone) times the announced 1.8.
 const hawkLogDamageMultiplier = 1.15 * 1.02
 
-var hawkSwingAverage = 0.153 * creatureAutoAttackDps60 * 2.5 / hawkLogDamageMultiplier
+var hawkSwingAverage = 0.121 * creatureAutoAttackDps60 * 2.5 / hawkLogDamageMultiplier
+
+const (
+	hawkSwingSpread          = 0.2
+	hawkLogAttackPowerPerDPS = 98.4
+)
 
 // The hawk takes 80% of its owner's attack power as the log shows it: the ranged attack power plus 14
 // a point of the main hand's dps, or 7 with no main-hand weapon; the ranged weapon and the off hand
@@ -125,10 +146,10 @@ func (hunter *Hunter) newHawks() []*HawkPet {
 		hawk.PseudoStats.HitTakesAllAvoidance = true
 		hawk.EnableAutoAttacks(hawk, core.AutoAttackOptions{
 			MainHand: core.Weapon{
-				BaseDamageMin:     hawkSwingAverage * (1 - 0.22),
-				BaseDamageMax:     hawkSwingAverage * (1 + 0.22),
+				BaseDamageMin:     hawkSwingAverage * (1 - hawkSwingSpread),
+				BaseDamageMax:     hawkSwingAverage * (1 + hawkSwingSpread),
 				SwingSpeed:        2.5,
-				AttackPowerPerDPS: 60 * hawkLogDamageMultiplier,
+				AttackPowerPerDPS: hawkLogAttackPowerPerDPS * hawkLogDamageMultiplier,
 			},
 			AutoSwingMelee: true,
 		})
