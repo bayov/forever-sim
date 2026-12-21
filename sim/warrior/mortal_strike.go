@@ -22,9 +22,11 @@ func (warrior *Warrior) registerMortalStrikeSpell(cdTimer *core.Timer) {
 	// push 114967 of 2026-12-15 adds effect 3 to every rank, a weapon percent damage of 150
 	// (SpellEffect 1378984-1378986 and 1378988), keeps effect 2's normalized weapon damage and its
 	// flat bonus (689350: 85 at rank 1), and makes the tooltip "deals $s3% weapon damage plus $s2".
-	// We read it as the tooltip does, 150% of the weapon's damage plus the bonus. The game's order of
-	// effects could also put the bonus under the 150% (1.5 x (weapon + bonus), 80 more a hit at rank
-	// 4); no log has told them apart yet.
+	// The server adds the bonus to the weapon damage before it takes the 150%, as it does for
+	// Backstab: 1.5 x (normalized weapon damage + bonus), 240 at rank 4, not the tooltip's 150% of the
+	// weapon plus 160. Warcraft Logs, 2026-12-21: 283 normal hits from 10 Arms warriors with two-handers
+	// give an added bonus of 249 +- 9 over 1.5 x the normalized weapon damage at speed 3.3 (see notes.md,
+	// normalized speeds).
 	weaponPercent := 1.0
 	if core.ForeverChangeLive(core.ForeverDec15Tuning) && warrior.Env.IsForever() {
 		weaponPercent = 1.5
@@ -60,7 +62,7 @@ func (warrior *Warrior) registerMortalStrikeSpell(cdTimer *core.Timer) {
 		BonusCoefficient: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			baseDamage := bonusDamage + weaponPercent*spell.Unit.MHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
+			baseDamage := weaponPercent * (bonusDamage + spell.Unit.MHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target)))
 
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeWeaponSpecialHitAndCrit)
 

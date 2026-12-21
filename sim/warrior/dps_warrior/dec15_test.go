@@ -9,7 +9,8 @@ import (
 )
 
 // TestDec15MortalStrike: from the 2026-12-15 tuning (core.ForeverDec15Tuning, hotfix push 114967)
-// Mortal Strike rank 4 deals 150% of normalized weapon damage plus 160; it dealt 100% plus 160 before.
+// Mortal Strike rank 4 deals 150% of (normalized weapon damage plus 160), the bonus under the percent
+// (Warcraft Logs, 2026-12-21); it dealt 100% plus 160 before.
 func TestDec15MortalStrike(t *testing.T) {
 	for _, c := range []struct {
 		day     string
@@ -29,8 +30,8 @@ func TestDec15MortalStrike(t *testing.T) {
 		ap := spell.MeleeAttackPower(target)
 		norm := w.NormalizedSwingSpeed * ap / w.AttackPowerPerDPS
 		m := spell.AttackerDamageMultiplier(at, false)
-		wantLow := (c.percent*(w.BaseDamageMin+norm) + 160) * m
-		wantHigh := (c.percent*(w.BaseDamageMax+norm) + 160) * m
+		wantLow := c.percent * (w.BaseDamageMin + norm + 160) * m
+		wantHigh := c.percent * (w.BaseDamageMax + norm + 160) * m
 		gotLow, gotHigh := landedRange(sim, spell, target, 600)
 		slack := 1 + 0.01*(wantHigh-wantLow)
 		if gotLow < wantLow-1 || gotLow > wantLow+slack || gotHigh > wantHigh+1 || gotHigh < wantHigh-slack {
