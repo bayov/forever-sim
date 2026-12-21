@@ -137,6 +137,7 @@ Other heal rules (client 70753 unless said):
 | Power Word: Shield replaced only by an equal or higher rank | notes ("can now correctly be replaced by a Power Word: Shield of equal or greater rank"); no client field | `ExtraCastCondition`: a lower rank can't be cast over our shield still up. Test `TestHealingPriestShieldReplaceRank` |
 | Prayer of Mending: 5 charges, 30 s, 10 s cooldown, jumps on damage taken to a random raid member without it | client (401859 auras; heal 401863) | `registerPrayerOfMendingSpell` |
 | Prayer of Healing: its target's party | deep dive 2026-09-30, ImplicitTarget 132/31 | `partyOf(target)` |
+| Prayer of Mending's and Prayer of Healing's heals crit at 1.6 × the chance without Inner Focus, Inner Focus's 25% added after (Forever only) | [logs: Forever] HR9, measured, unexplained, **provisional** (orchestration/tankheal_logs_plan/findings/HR9.md; docs/healing_sim.md, "Open: verify and understand") | `ForeverPrayerCritMultiplier`, `foreverPrayerCrit`. Test `TestForeverPrayerCrit` |
 | Holy Nova: heals the priest's party (the damage part is not simulated) | client 23455 etc. | `partyOf(priest)` |
 | Binding Heal removed | notes ("Binding Heal removed."); client 70753 still has its rows in SkillLineAbility | gone: no rank registered. Test in `TestHealingPriestRanks` |
 | Downranking: a rank keeps 1 - 5% a level past 17 of its coefficient | sim/core/downrank.go (user ruling 2026-11-08: heals only) | each heal sets `Rank`/`RequiredLevel`; Prayer of Mending's heal and Penance's heal bolts their rank's `DownrankLevel`. Test in `TestHealingPriestRanks` |
@@ -535,3 +536,6 @@ Each has a default the sim uses now. Say the word and it changes.
 17. **The heal gate is lower than the old "missing the whole heal"**: 0.8 for the Holy tank, 0.5 for the
     Discipline tank and the Holy raid healer. Half a Flash Heal missing on the most hurt is a looser trigger than
     a player would use, but it's what carries most here. Default: as benched.
+18. **Prayer of Mending and Prayer of Healing crit 1.6 times as often** under Forever (HR9, 2026-12-21), measured from
+    the logs with no source found; provisional until it is understood (docs/healing_sim.md, "Open: verify and
+    understand"). Default: on.

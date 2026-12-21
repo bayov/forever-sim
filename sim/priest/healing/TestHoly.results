@@ -52,7 +52,7 @@ dps_results: {
  value: {
   tps: 61.63717
   dtps: 118.17333
-  hps: 189.38443
+  hps: 194.6543
  }
 }
 dps_results: {
@@ -60,7 +60,7 @@ dps_results: {
  value: {
   tps: 61.57313
   dtps: 118.17333
-  hps: 189.79631
+  hps: 194.96904
  }
 }
 dps_results: {
@@ -68,7 +68,7 @@ dps_results: {
  value: {
   tps: 61.6361
   dtps: 118.17333
-  hps: 188.2703
+  hps: 193.57256
  }
 }
 dps_results: {
@@ -76,7 +76,7 @@ dps_results: {
  value: {
   tps: 61.89608
   dtps: 118.17333
-  hps: 192.11855
+  hps: 197.68844
  }
 }
 dps_results: {
@@ -84,7 +84,7 @@ dps_results: {
  value: {
   tps: 61.62621
   dtps: 118.17333
-  hps: 201.1073
+  hps: 207.29588
  }
 }
 dps_results: {
@@ -92,7 +92,7 @@ dps_results: {
  value: {
   tps: 61.55336
   dtps: 118.17333
-  hps: 195.45933
+  hps: 201.0235
  }
 }
 dps_results: {
@@ -100,15 +100,15 @@ dps_results: {
  value: {
   tps: 61.63668
   dtps: 118.17333
-  hps: 190.57782
+  hps: 196.04964
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-GarmentsoftheOracle"
  value: {
-  tps: 61.58563
+  tps: 61.59733
   dtps: 118.17333
-  hps: 196.70884
+  hps: 202.83695
  }
 }
 dps_results: {
@@ -116,7 +116,7 @@ dps_results: {
  value: {
   tps: 62.159
   dtps: 118.17333
-  hps: 176.12237
+  hps: 180.92988
  }
 }
 dps_results: {
@@ -124,7 +124,7 @@ dps_results: {
  value: {
   tps: 61.57313
   dtps: 118.17333
-  hps: 189.79631
+  hps: 194.96904
  }
 }
 dps_results: {
@@ -132,7 +132,7 @@ dps_results: {
  value: {
   tps: 61.89608
   dtps: 118.17333
-  hps: 192.11855
+  hps: 197.68844
  }
 }
 dps_results: {
@@ -140,71 +140,71 @@ dps_results: {
  value: {
   tps: 61.63724
   dtps: 118.17333
-  hps: 191.30472
+  hps: 196.79745
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-ShadowSynthetic(Phase1)"
  value: {
-  tps: 60.89375
+  tps: 60.86242
   dtps: 118.17333
-  hps: 186.86646
+  hps: 191.74165
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-SmiteSynthetic(Phase1)"
  value: {
-  tps: 60.86862
+  tps: 60.85045
   dtps: 118.17333
-  hps: 188.35849
+  hps: 193.37475
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofConviction"
  value: {
-  tps: 64.0541
+  tps: 63.5365
   dtps: 118.17333
-  hps: 251.74437
+  hps: 255.83579
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofFaith"
  value: {
-  tps: 60.82274
+  tps: 60.81099
   dtps: 118.17333
-  hps: 188.7883
+  hps: 193.94397
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofProphecy"
  value: {
-  tps: 58.42061
+  tps: 58.44402
   dtps: 111.82
-  hps: 178.93879
+  hps: 184.52536
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsofTranscendence"
  value: {
-  tps: 57.07292
+  tps: 57.0385
   dtps: 110.71333
-  hps: 174.92279
+  hps: 180.44117
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsoftheVirtuous"
  value: {
-  tps: 61.09276
+  tps: 61.11968
   dtps: 116.64
-  hps: 183.68969
+  hps: 188.18084
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-VestmentsoftheVirtuous-1675"
  value: {
-  tps: 62.05943
+  tps: 62.08634
   dtps: 116.64
-  hps: 183.68969
+  hps: 188.18084
  }
 }
 dps_results: {
@@ -212,7 +212,7 @@ dps_results: {
  value: {
   tps: 61.55332
   dtps: 118.17333
-  hps: 195.37439
+  hps: 200.93559
  }
 }
 dps_results: {
@@ -220,31 +220,31 @@ dps_results: {
  value: {
   tps: 61.6366
   dtps: 118.17333
-  hps: 190.49135
+  hps: 195.96007
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-Settings-Human-level60_phase1_synthetic-Holy-holy_raid_healer-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  tps: 60.82456
+  tps: 60.81281
   dtps: 118.17333
-  hps: 190.16391
+  hps: 195.26679
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-Settings-Human-level60_phase1_synthetic-Holy-holy_raid_healer-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  tps: 60.82456
+  tps: 60.81281
   dtps: 118.17333
-  hps: 190.16391
+  hps: 195.26679
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-Settings-Human-level60_phase1_synthetic-Holy-holy_raid_healer-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  tps: 58.65019
+  tps: 58.66066
   dtps: 117.7
-  hps: 174.09823
+  hps: 181.64094
  }
 }
 dps_results: {
@@ -252,7 +252,7 @@ dps_results: {
  value: {
   tps: 75.69633
   dtps: 131.84
-  hps: 225.53958
+  hps: 230.39013
  }
 }
 dps_results: {
@@ -260,7 +260,7 @@ dps_results: {
  value: {
   tps: 75.69633
   dtps: 131.84
-  hps: 225.53958
+  hps: 230.39013
  }
 }
 dps_results: {
@@ -268,14 +268,14 @@ dps_results: {
  value: {
   tps: 69.04167
   dtps: 131.66667
-  hps: 217.26666
+  hps: 223.0921
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  tps: 60.82456
+  tps: 60.81281
   dtps: 118.17333
-  hps: 190.16391
+  hps: 195.26679
  }
 }

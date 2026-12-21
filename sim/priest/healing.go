@@ -172,7 +172,7 @@ const (
 // tick, then jumps to another player within 20 yards for 30 sec more, healing 5 times in all (the
 // deep dive: "until it heals a total of 5 times"). One priest has one up at a time, and a player
 // carries only one. 10 sec cooldown. The heal is the rank's dummy base at a 0.429 coefficient, and
-// it can crit.
+// it can crit (under Forever 1.6 times as often, ForeverPrayerCritMultiplier: measured, provisional).
 //
 // [logs: Forever] HR7 (2026-12-21, 1,956 PoM heals of 33 priest-kills, docs/healing_sim.md): the
 // jump goes to the most injured player in reach (the largest deficit among those within 20 yd 81%
@@ -326,7 +326,7 @@ func (priest *Priest) directHeal(sim *core.Simulation, spell *core.Spell, unit *
 // directHealSnapshot is directHeal with the caster's side fixed at snap when it isn't nil
 // (Prayer of Mending's charges).
 func (priest *Priest) directHealSnapshot(sim *core.Simulation, spell *core.Spell, unit *core.Unit, base float64, snap *core.HealSnapshot) *core.SpellResult {
-	critBonus := priest.renewedHopeCrit(spell, unit)
+	critBonus := priest.healCritBonus(spell, unit)
 	spell.BonusCritRating += critBonus
 	var result *core.SpellResult
 	if snap != nil {
@@ -337,6 +337,59 @@ func (priest *Priest) directHealSnapshot(sim *core.Simulation, spell *core.Spell
 	spell.BonusCritRating -= critBonus
 	priest.afterDirectHeal(sim, spell, result)
 	return result
+}
+
+// healCritBonus is the crit rating a direct heal of spell at unit adds for its roll: Renewed Hope's,
+// then Forever's prayer rule on top of it.
+func (priest *Priest) healCritBonus(spell *core.Spell, unit *core.Unit) float64 {
+	renewedHope := priest.renewedHopeCrit(spell, unit)
+	spell.BonusCritRating += renewedHope
+	prayer := priest.foreverPrayerCrit(spell)
+	spell.BonusCritRating -= renewedHope
+	return renewedHope + prayer
+}
+
+// HealCritChance is the crit chance a direct heal of spell at unit rolls with now.
+func (priest *Priest) HealCritChance(spell *core.Spell, unit *core.Unit) float64 {
+	bonus := priest.healCritBonus(spell, unit)
+	spell.BonusCritRating += bonus
+	chance := spell.HealingCritChance()
+	spell.BonusCritRating -= bonus
+	return chance
+}
+
+// ForeverPrayerCritMultiplier is how much more often Prayer of Mending's and Prayer of Healing's
+// heals crit under Forever: 1.6 times the crit chance the priest's sheet gives them (Intellect,
+// rating, Holy Specialization, Renewed Hope), with Inner Focus's 25% added after, not multiplied.
+//
+// [logs: Forever] MEASURED, UNEXPLAINED, PROVISIONAL (HR9, 2026-12-21, user ruling: "add the 1.6x
+// rule but add it as something we need to eventually verify and understand";
+// orchestration/tankheal_logs_plan/findings/HR9.md). Against the same priests' other heals, Prayer
+// of Mending crits +8.6 points in the user's logs (n=8,720) and +10.2 to +11.0 on Warcraft Logs
+// (n=10,526), Prayer of Healing +7.9 and +10.9; their direct heals crit at the sheet's rate. A
+// multiplier fits best (x1.625; flat +8 and two rolls fit worse), and Inner Focus's heals fit its
+// 25% added after. No client field, talent, item or note explains it. To verify: the cause, flat
+// against x1.6, and whether rank 5 Renewed Hope adds more to Prayer of Healing (docs/healing_sim.md,
+// "Open: verify and understand").
+const ForeverPrayerCritMultiplier = 1.6
+
+// foreverPrayerCrit is the crit rating to add for one prayer heal's roll under Forever, so it
+// crits at ForeverPrayerCritMultiplier times the chance it has without Inner Focus, then Inner
+// Focus's 25% on top, at most 100%. Zero for other spells and outside Forever.
+func (priest *Priest) foreverPrayerCrit(spell *core.Spell) float64 {
+	if spell.SpellCode != SpellCode_PriestPrayerOfMending && spell.SpellCode != SpellCode_PriestPrayerOfHealing {
+		return 0
+	}
+	if priest.Env == nil || !priest.Env.IsForever() {
+		return 0
+	}
+	chance := spell.HealingCritChance()
+	innerFocus := 0.0
+	if priest.InnerFocusAura != nil && priest.InnerFocusAura.IsActive() {
+		innerFocus = 0.25 // registerInnerFocus's bonus, on every prayer while it waits
+	}
+	want := min(1, ForeverPrayerCritMultiplier*max(0, chance-innerFocus)+innerFocus)
+	return (want - chance) * core.CritRatingPerCritChance * 100
 }
 
 // healTarget is where a heal cast at target lands: the player it was cast at, or the priest for a

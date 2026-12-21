@@ -1365,7 +1365,8 @@ near the tank and the melee.
   health within 20 yd, at random among equals (81% in the logs, a random pick would give 26%). The charge lands 232
   ms after the heal (the median flight), and its heal is fixed at the cast (373 of 403 casts healed the same
   amount each time): the priest's healing power and healing multipliers when cast, the bearer's healing taken and the
-  crit roll at each heal (`core.HealSnapshot`).
+  crit roll at each heal (`core.HealSnapshot`), at 1.6 times the sheet's chance under Forever ([Open: verify and
+  understand](#open-verify-and-understand), 1).
 - The 30 yd share is stored for party auras (Mana Spring) but nothing uses it yet.
 
 On the bench (both roles, 200 iterations, the priest and shaman raid presets, all four bosses), before and after:
@@ -1442,3 +1443,22 @@ chooses how many healers.
    the line audit's sweep.
 8. **The paired gap errors run high** (The design audit, 8): about 0.7 to 0.8 of their stated size over the seeds,
    so "about even" is conservative. Left as it is unless the coordinator wants them scaled.
+
+## Open: verify and understand
+
+Rules the sim plays from measurement alone, with no source that explains them. Each stays until someone finds the
+cause or the logs stop showing it.
+
+1. **Prayer of Mending and Prayer of Healing crit 1.6 times as often under Forever** (HR9, 2026-12-21, the user's
+   ruling: "add the 1.6x rule but add it as something we need to eventually verify and understand"). Source [logs:
+   Forever], measured, unexplained, provisional. Their heals crit at 1.6 × the chance the sim gives them without Inner
+   Focus, then Inner Focus's 25% on top, at most 100% (`priest.ForeverPrayerCritMultiplier`, `sim/priest/healing.go`;
+   test `TestForeverPrayerCrit`). Against the same priests' other heals Prayer of Mending crits +8.6 points in the
+   user's logs (n=8,720) and +10.2 to +11.0 on Warcraft Logs (n=10,526), Prayer of Healing +7.9 and +10.9; no other
+   heal does. Against the sheet's crit the direct heals sit at +2.5 and the prayers at +10 to +15, so the prayers
+   are boosted. No client field, talent, item, note or web mention explains it
+   (orchestration/tankheal_logs_plan/findings/HR9.md). To settle:
+   - the cause (likely a server script);
+   - flat (+8 points) or ×1.6 (the fits are 10 log-units apart; they part for priests far from ~15-20% crit);
+   - whether rank 5 Renewed Hope adds about +6 to Prayer of Healing (2σ, n=208);
+   - the dip to +4.9 in the user's logs of Dec 1-9.
