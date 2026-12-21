@@ -13,9 +13,14 @@ import (
 // during pulls do (docs/leveling_sim.md).
 //
 // Chain Heal heals 3 targets in all, each jump 50% as much as the one before (the tooltip,
-// Wowhead's Classic and Forever pages agree), and jumps to the most hurt player each time. Cast
-// at a party member, it jumps only within that party. Everyone is in reach for now. A
-// shaman soloing mobs has no one to jump to.
+// Wowhead's Classic and Forever pages agree). Each jump goes to the most hurt player within 12.5
+// yards of the one it jumps from, or to one at full health there when nobody in reach is hurt
+// (target type 45, the chain heal ally, radius 12.5 yd in the client; [logs: Forever] HR7,
+// 2026-12-21: 99% of 1,877 jumps within 12.5 yd, 77% to the largest deficit in reach, 14% to a
+// full player, 2.79 hits a cast). It is not held to the party: 13% of the jumps from a target in
+// the shaman's party left it. Who stands within 12.5 yd is the encounter's reach share
+// (core.Simulation.InReach), the whole raid when the encounter leaves it unset. A shaman soloing
+// mobs has no one to jump to.
 //
 // Every value is the Forever client's (1.60.1.70338, SpellEffect, SpellLevels, SpellMisc and
 // SpellPower on wago.tools). A rank heals its base at the level it's learned, plus its growth
@@ -211,7 +216,8 @@ func (shaman *Shaman) newHealSpellConfig(r healRank, rank int, spellCode int32) 
 		castTime -= shaman.purificationCastTimeReduction()
 	}
 
-	var spell *core.Spell // this rank, once registered, for ExpectedHealing
+	var spell *core.Spell  // this rank, once registered, for ExpectedHealing
+	var reach []*core.Unit // Chain Heal's jumps: who is in reach, reused
 	config := core.SpellConfig{
 		SpellCode:   spellCode,
 		ActionID:    core.ActionID{SpellID: r.spellID},
@@ -250,10 +256,10 @@ func (shaman *Shaman) newHealSpellConfig(r healRank, rank int, spellCode int32) 
 			spell.CalcAndDealHealing(sim, target, sim.Roll(low, high), spell.OutcomeHealingCrit)
 			if spellCode == SpellCode_ShamanChainHeal {
 				healed := []*core.Unit{target}
-				candidates := shaman.chainHealCandidates(target)
 				jump := 1.0
-				for len(healed) < ChainHealTargets {
-					next := core.MostHurtAmong(candidates, healed...)
+				for from := target; len(healed) < ChainHealTargets; from = healed[len(healed)-1] {
+					reach = sim.InReach(from, shaman.Env.Raid.AllPlayerUnits, core.ChainHealJumpYards, reach)
+					next := core.MostHurtOrFullAmong(reach, healed...)
 					if next == nil {
 						break
 					}
@@ -291,21 +297,6 @@ func (shaman *Shaman) healTarget(target *core.Unit) *core.Unit {
 		return &shaman.Unit
 	}
 	return target
-}
-
-// chainHealCandidates are who a Chain Heal at target can jump to: the target's party when it's
-// in ours, the raid otherwise.
-func (shaman *Shaman) chainHealCandidates(target *core.Unit) []*core.Unit {
-	for _, agent := range shaman.Party.Players {
-		if &agent.GetCharacter().Unit == target {
-			units := make([]*core.Unit, 0, len(shaman.Party.Players))
-			for _, a := range shaman.Party.Players {
-				units = append(units, &a.GetCharacter().Unit)
-			}
-			return units
-		}
-	}
-	return shaman.Env.Raid.AllPlayerUnits
 }
 
 func (shaman *Shaman) registerRiptideSpell() {

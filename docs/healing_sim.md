@@ -179,10 +179,10 @@ two healers can both start a big heal on the same tank, and one heal lands as ov
 overhealing. A first version doesn't model healers watching each other's casts, and the overheal it causes is
 part of the score.
 
-**Chain Heal** jumps to the most hurt players, within the target's party when it's in ours (the tooltip).
+**Chain Heal** jumps to the most hurt player in reach, and **Prayer of Mending** to the most injured in reach
+([The reach of the heals that jump](#the-reach-of-the-heals-that-jump-2026-12-21)).
 **The group heals** (Prayer of Healing, Tranquility, Holy Nova, Healing Stream, Light's Vigil's party heal)
-reach a party and don't jump. Everyone is in reach of everyone for now (the raid sim's ruling for buffs), which
-flatters Chain Heal's jumps between melee and ranged.
+reach a party and don't jump. Everyone is in reach of everyone for buffs (the raid sim's ruling).
 
 ### What a healer scores
 
@@ -1236,6 +1236,51 @@ The uses count inside the fights, so the objective wants `-use-dur 0` (`-use-aoe
 `-use-dur` above 0. That leaves out `-gear-rank-cooldowns` and `-gear-effects-out`, which need it. The boss
 files are the fight, so a condition (vs Undead and the like) can't reach it, and `-gear-rank-conditions` is
 skipped.
+
+## The reach of the heals that jump (2026-12-21)
+
+The engine has no positions, so an encounter says how close its raid stands: `Encounter.reach`, the share of the
+other players within 12.5, 20 and 30 yards of a player. A jump draws who it can reach from that share, each other
+player at random with the share's chance (`core.Simulation.InReach`, `sim/core/heal_targets.go`). Unset, the share is 1
+and everyone is in reach, with no random draw, so files without it play as before. Source [logs: Forever]: HR7
+(orchestration/tankheal_logs_plan/findings/HR7.md), the positions of everyone healed within a second of each other,
+every 2 s over 40 kills. They lean high, since a player only has a position when healed, and the healed stand
+near the tank and the melee.
+
+| Boss | 12.5 yd | 20 yd | 30 yd |
+|---|---|---|---|
+| Gharalis the Abyssal | 0.24 | 0.41 | 0.65 |
+| Kathris the Haunted | 0.47 | 0.73 | 0.95 |
+| Sylvestris Dusksong | 0.21 | 0.42 | 0.73 |
+| Anara Chillwind | 0.50 | 0.72 | 0.92 |
+
+- **Chain Heal** (`sim/shaman/healing.go`) jumps to the most hurt player within 12.5 yd of the one it jumps from,
+  or one at full health there when nobody in reach is hurt (target type 45; the logs: 77% of jumps took the largest
+  deficit in reach, 14% went to a full player). It isn't held to the party: 13% of the logs' jumps from the shaman's
+  own party left it.
+- **Prayer of Mending** (`sim/priest/healing.go`) jumps to the alive player with no Prayer of Mending missing the most
+  health within 20 yd, at random among equals (81% in the logs, a random pick would give 26%). The charge lands 232
+  ms after the heal (the median flight), and its heal is fixed at the cast (373 of 403 casts healed the same
+  amount each time): the priest's healing power and healing multipliers when cast, the bearer's healing taken and the
+  crit roll at each heal (`core.HealSnapshot`).
+- The 30 yd share is stored for party auras (Mana Spring) but nothing uses it yet.
+
+On the bench (both roles, 200 iterations, the priest and shaman raid presets, all four bosses), before and after:
+
+| | Before | After | Logs |
+|---|---|---|---|
+| Prayer of Mending overheal | 33-54% | 32-52% | 21% (post-tuning), 25% (pre) |
+| Prayer of Mending heals a cast | 1.5-4.2 | 2.7-4.3 | 4.13 |
+| Charges used up by a heal | 17-56% | 32-70% | about 31% |
+| Chain Heal overheal | 7.5-14% | 12.5-28% | 28-32% |
+| Chain Heal hits a cast | 2.67-2.95 | 2.96-3.00 | 2.79 |
+| Chain Heal jumps to a full player | | 5-25% | 14% |
+
+Prayer of Mending still overheals past the logs, and too many of its charges go off on a heal. Most of the gap is likely
+the damage. The raid side's hits land too seldom on the bosses other than Gharalis, so a hurt bearer is healed before
+a hit takes the charge. The raid preset also recasts Prayer of Mending whenever it's ready, which moves a charge that
+still has heals left. Chain Heal almost never runs out of targets, since each player's reach is drawn on its own: in
+the game the raid stands in clumps, so a jump from a lone player finds nobody 7% of the time.
 
 ## Milestones
 

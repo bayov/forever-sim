@@ -56,6 +56,9 @@ type Encounter struct {
 	TrackHealth bool
 	// The boss's abilities on the raid in a healing fight (raid_damage.go).
 	RaidDamage []*proto.RaidDamageEvent
+	// How close the raid stands, for the heals that jump (Encounter.reach, heal_targets.go). Nil is
+	// everyone in reach.
+	Reach *proto.Reach
 }
 
 func NewEncounter(options *proto.Encounter) Encounter {
@@ -79,6 +82,7 @@ func NewEncounter(options *proto.Encounter) Encounter {
 		OutsideRaid:             options.OutsideRaid,
 		TrackHealth:             options.TrackHealth,
 		RaidDamage:              options.RaidDamage,
+		Reach:                   options.Reach,
 	}
 	// If UseHealth is set, we use the sum of targets health.
 	if options.UseHealth {

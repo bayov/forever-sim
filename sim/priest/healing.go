@@ -169,10 +169,18 @@ const (
 
 // Prayer of Mending (the 31 point Holy talent, 401859 and its ranks 1240826 and 1240827): it sits
 // on its target for 30 sec and heals it the next time it takes damage or a heal that isn't a
-// tick, then jumps to another player in the raid (within 20 yards: anyone, for now) for 30 sec
-// more, healing 5 times in all (the deep dive: "until it heals a total of 5 times"). One priest
-// has one up at a time, and a player carries only one. 10 sec cooldown. The heal is the rank's
-// dummy base at a 0.429 coefficient, and it can crit.
+// tick, then jumps to another player within 20 yards for 30 sec more, healing 5 times in all (the
+// deep dive: "until it heals a total of 5 times"). One priest has one up at a time, and a player
+// carries only one. 10 sec cooldown. The heal is the rank's dummy base at a 0.429 coefficient, and
+// it can crit.
+//
+// [logs: Forever] HR7 (2026-12-21, 1,956 PoM heals of 33 priest-kills, docs/healing_sim.md): the
+// jump goes to the most injured player in reach (the largest deficit among those within 20 yd 81%
+// of the time, a random pick would be 26%; at full health only when nobody in reach is hurt), and
+// lands 232 ms after the heal (the median, the missile's flight). The heal's amount is fixed when
+// the priest casts it (373 of 403 casts healed the same amount every time), while its crit rolls
+// as each heal lands (Inner Focus counts then). Who stands within 20 yd is the encounter's reach
+// share (core.Simulation.InReach), the whole raid when the encounter leaves it unset.
 var PrayerOfMendingRanks = []healRank{
 	{},
 	{401859, 172, 0, 0, 40, 40, 0.4289999902, 0, 210},
@@ -185,6 +193,8 @@ const (
 	PrayerOfMendingDuration = 30 * time.Second
 	PrayerOfMendingCooldown = 10 * time.Second
 	PrayerOfMendingHealID   = 401863
+	// The jump's flight from the heal to the next player (HR7's median, p10 63 ms, p90 454 ms).
+	PrayerOfMendingJumpDelay = 232 * time.Millisecond
 )
 
 func init() {
@@ -310,9 +320,20 @@ func (priest *Priest) registerHealRank(r healRank, rank int, spellCode int32) *c
 // directHeal is one heal that isn't a tick on unit, with what follows it: Renewed Hope's crit and
 // Weakened Soul cut, Divine Aegis and Inspiration on a crit, and Holy Binding.
 func (priest *Priest) directHeal(sim *core.Simulation, spell *core.Spell, unit *core.Unit, base float64) *core.SpellResult {
+	return priest.directHealSnapshot(sim, spell, unit, base, nil)
+}
+
+// directHealSnapshot is directHeal with the caster's side fixed at snap when it isn't nil
+// (Prayer of Mending's charges).
+func (priest *Priest) directHealSnapshot(sim *core.Simulation, spell *core.Spell, unit *core.Unit, base float64, snap *core.HealSnapshot) *core.SpellResult {
 	critBonus := priest.renewedHopeCrit(spell, unit)
 	spell.BonusCritRating += critBonus
-	result := spell.CalcAndDealHealing(sim, unit, base, spell.OutcomeHealingCrit)
+	var result *core.SpellResult
+	if snap != nil {
+		result = spell.CalcAndDealSnapshotHealing(sim, unit, base, *snap, spell.OutcomeHealingCrit)
+	} else {
+		result = spell.CalcAndDealHealing(sim, unit, base, spell.OutcomeHealingCrit)
+	}
 	spell.BonusCritRating -= critBonus
 	priest.afterDirectHeal(sim, spell, result)
 	return result
@@ -534,10 +555,13 @@ func (priest *Priest) registerPrayerOfMendingSpell() {
 	}
 	timer := priest.NewTimer()
 
-	// The rank and heal spell the charge on a target carries, and the charges left.
+	// The rank and heal spell the charge on a target carries, its caster side as cast, and the
+	// charges left. cast counts the casts, so a jump in flight from an earlier one lands nowhere.
 	var current *core.Spell
-	charges := 0
+	var snapshot core.HealSnapshot
+	charges, cast := 0, 0
 	var onTarget *core.Aura
+	var reach, best []*core.Unit
 
 	heals := make([]*core.Spell, len(PrayerOfMendingRanks))
 	var auras core.AuraArray
@@ -598,10 +622,14 @@ func (priest *Priest) registerPrayerOfMendingSpell() {
 		onTarget.Activate(sim)
 	}
 
-	// The next player: one alive with no Prayer of Mending on it, at random.
+	// The next player: of those in reach, alive with no Prayer of Mending on it, the one missing
+	// the most health, at random among equals (everyone at full health is a tie). It gets the
+	// charge when the jump lands. None in reach, and the charge is gone.
 	jump = func(sim *core.Simulation, from *core.Unit) {
-		var candidates []*core.Unit
-		for _, unit := range priest.Env.Raid.AllPlayerUnits {
+		reach = sim.InReach(from, priest.Env.Raid.AllPlayerUnits, core.PrayerOfMendingJumpYards, reach)
+		best = best[:0]
+		bestMissing := 0.0
+		for _, unit := range reach {
 			if unit == from || unit.IsDead() {
 				continue
 			}
@@ -611,13 +639,34 @@ func (priest *Priest) registerPrayerOfMendingSpell() {
 			if slices.ContainsFunc(unit.GetAurasWithTag("PrayerOfMending"), func(a *core.Aura) bool { return a.IsActive() }) {
 				continue
 			}
-			candidates = append(candidates, unit)
+			missing := unit.MaxHealth() - unit.CurrentHealth()
+			if len(best) > 0 && missing < bestMissing {
+				continue
+			}
+			if len(best) == 0 || missing > bestMissing {
+				best, bestMissing = best[:0], missing
+			}
+			best = append(best, unit)
 		}
-		if len(candidates) == 0 {
+		if len(best) == 0 {
 			current = nil
 			return
 		}
-		place(sim, candidates[int(sim.RandomFloat("Prayer of Mending")*float64(len(candidates)))%len(candidates)])
+		next := best[int(sim.RandomFloat("Prayer of Mending")*float64(len(best)))%len(best)]
+		jumpCast := cast
+		core.StartDelayedAction(sim, core.DelayedActionOptions{
+			DoAt: sim.CurrentTime + PrayerOfMendingJumpDelay,
+			OnAction: func(sim *core.Simulation) {
+				if jumpCast != cast || current == nil {
+					return
+				}
+				if next.IsDead() {
+					current = nil
+					return
+				}
+				place(sim, next)
+			},
+		})
 	}
 
 	priest.PrayerOfMending = make([]*core.Spell, len(PrayerOfMendingRanks))
@@ -643,7 +692,7 @@ func (priest *Priest) registerPrayerOfMendingSpell() {
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				if !target.IsDead() {
-					priest.directHeal(sim, spell, target, r.base)
+					priest.directHealSnapshot(sim, spell, target, r.base, &snapshot)
 				}
 			},
 		})
@@ -683,7 +732,9 @@ func (priest *Priest) registerPrayerOfMendingSpell() {
 				priest.litanyOfLight(sim, spell, r.manaCost)
 				spell.SpellMetrics()[target.UnitIndex].Hits++
 				current = heal
+				snapshot = heal.SnapshotHealing()
 				charges = PrayerOfMendingCharges
+				cast++
 				place(sim, target)
 			},
 			// One heal at its target, before crits.
