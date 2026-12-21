@@ -333,6 +333,15 @@ func sameGear(spec *proto.ItemSpec, o gearOption) bool {
 // the set's best enchants and races every item of the pool, where the search screened them
 // at a few hundred iterations. On 2026-11-14 the Phase 0 list kept Wildheart Bracers while
 // its own wrist ranking had Windtalker's Wristguards 2.5 DPS ahead.
+//
+// Every run of the ranking gives each kind of roll its own random source (labeled rands), the
+// base set's run too. Without them a swap that changes one roll (a point of hit, a proc) shifts
+// every roll after it in the iteration, and the item's run and the base's run are about as noisy
+// as two unrelated runs. Then each loss on the list was about 1.5 DPS off at 2000 iterations,
+// and all of a list's losses moved together with the base's own luck. On the Enhancement Phase 1
+// list of 2026-12-21, Chain of the Dark Elder lost 17.9 to the chest pick, where a swap of the
+// two at 150000 iterations has it 13.8 behind. With labeled rands its loss at 2000 iterations is
+// 14.1, and the spread over seeds goes from 1.5 to 0.5 DPS.
 func (s *searcher) rankBis(path string, pool [][]gearOption, best []*proto.ItemSpec, names []string, unsourced []bool, knobs Knobs) error {
 	from, err := loadRankFrom()
 	if err != nil {
@@ -347,6 +356,9 @@ func (s *searcher) rankBis(path string, pool [][]gearOption, best []*proto.ItemS
 	if *useBossDur > 0 && !s.useScores {
 		return fmt.Errorf("-use-boss-dur needs -use-dur")
 	}
+	labeled := s.labeledRands
+	s.labeledRands = true
+	defer func() { s.labeledRands = labeled }()
 	for pass := 1; ; pass++ {
 		enchants, base, slots, sources, challengers, err := s.rankBisPass(pool, best, names, unsourced, knobs)
 		if err != nil {
