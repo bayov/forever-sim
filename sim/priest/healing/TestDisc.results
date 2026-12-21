@@ -6,7 +6,7 @@ character_stats_results: {
   final_stats: 332
   final_stats: 423
   final_stats: 331
-  final_stats: 574
+  final_stats: 400
   final_stats: 0
   final_stats: 0
   final_stats: 0
@@ -43,239 +43,239 @@ character_stats_results: {
   final_stats: 65
   final_stats: 505
   final_stats: 522
-  final_stats: 4
+  final_stats: 178
   final_stats: 0
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Champion'sInvestiture"
  value: {
-  tps: 14.44817
-  dtps: 29.6065
-  hps: 140.5439
+  tps: 14.75775
+  dtps: 30.769
+  hps: 138.91821
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Champion'sInvestiture-2072"
  value: {
-  tps: 14.25167
-  dtps: 29.35167
-  hps: 140.49018
+  tps: 14.75667
+  dtps: 30.62483
+  hps: 139.36772
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Champion'sRaiment"
  value: {
-  tps: 14.42492
-  dtps: 29.54883
-  hps: 140.66381
+  tps: 14.90117
+  dtps: 30.98083
+  hps: 139.57258
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Champion'sRaiment-549"
  value: {
-  tps: 14.4955
-  dtps: 29.70567
-  hps: 139.96786
+  tps: 15.226
+  dtps: 31.57267
+  hps: 140.31316
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Confessor'sRaiment"
  value: {
-  tps: 14.26042
-  dtps: 29.16933
-  hps: 142.71705
+  tps: 14.66125
+  dtps: 30.11667
+  hps: 140.20509
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  tps: 14.23558
-  dtps: 29.24767
-  hps: 141.51784
+  tps: 14.6705
+  dtps: 30.18283
+  hps: 140.4889
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  tps: 14.43592
-  dtps: 29.5905
-  hps: 140.74854
+  tps: 14.78283
+  dtps: 30.59083
+  hps: 139.38555
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-GarmentsoftheOracle"
  value: {
-  tps: 14.38433
-  dtps: 29.4155
-  hps: 141.91956
+  tps: 14.69733
+  dtps: 30.36933
+  hps: 141.08632
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  tps: 15.32717
-  dtps: 31.58883
-  hps: 140.32238
+  tps: 16.12058
+  dtps: 33.01217
+  hps: 141.35791
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-LieutenantCommander'sInvestiture"
  value: {
-  tps: 14.25167
-  dtps: 29.35167
-  hps: 140.49018
+  tps: 14.75667
+  dtps: 30.62483
+  hps: 139.36772
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-LieutenantCommander'sRaiment"
  value: {
-  tps: 14.4955
-  dtps: 29.70567
-  hps: 139.96786
+  tps: 15.226
+  dtps: 31.57267
+  hps: 140.31316
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-RaimentsofConviction"
  value: {
-  tps: 14.45567
-  dtps: 29.67417
-  hps: 141.06144
+  tps: 14.84892
+  dtps: 30.75817
+  hps: 139.56749
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-ShadowSynthetic(Phase1)"
  value: {
-  tps: 14.02883
-  dtps: 28.90317
-  hps: 142.46503
+  tps: 14.36883
+  dtps: 29.51783
+  hps: 141.14356
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-SmiteSynthetic(Phase1)"
  value: {
-  tps: 13.99267
-  dtps: 28.872
-  hps: 142.8554
+  tps: 14.28492
+  dtps: 29.34183
+  hps: 141.35632
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsofConviction"
  value: {
-  tps: 14.19625
-  dtps: 29.27367
-  hps: 142.09005
+  tps: 14.64717
+  dtps: 30.0295
+  hps: 140.08945
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsofFaith"
  value: {
-  tps: 13.993
-  dtps: 28.9685
-  hps: 142.89074
+  tps: 14.512
+  dtps: 29.78683
+  hps: 141.12047
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsofProphecy"
  value: {
-  tps: 12.53183
-  dtps: 25.882
-  hps: 133.22561
+  tps: 12.85525
+  dtps: 26.394
+  hps: 132.78726
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsofTranscendence"
  value: {
-  tps: 11.97725
-  dtps: 24.57617
-  hps: 132.52781
+  tps: 12.11525
+  dtps: 25.19217
+  hps: 131.31042
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsoftheVirtuous"
  value: {
-  tps: 14.2385
-  dtps: 29.203
-  hps: 138.48793
+  tps: 14.87583
+  dtps: 30.82183
+  hps: 139.75463
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-VestmentsoftheVirtuous-1675"
  value: {
-  tps: 14.83183
-  dtps: 29.203
-  hps: 138.48793
+  tps: 15.5075
+  dtps: 30.82183
+  hps: 139.75463
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Warlord'sInvestiture"
  value: {
-  tps: 14.23842
-  dtps: 29.25367
-  hps: 141.49116
+  tps: 14.67358
+  dtps: 30.1895
+  hps: 140.46084
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Warlord'sRaiment"
  value: {
-  tps: 14.43992
-  dtps: 29.59883
-  hps: 140.72128
+  tps: 14.80975
+  dtps: 30.68583
+  hps: 139.48291
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  tps: 13.87225
-  dtps: 28.59417
-  hps: 143.1522
+  tps: 14.4
+  dtps: 29.36067
+  hps: 141.48978
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  tps: 13.87225
-  dtps: 28.59417
-  hps: 143.1522
+  tps: 14.4
+  dtps: 29.36067
+  hps: 141.48978
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  tps: 14.20667
-  dtps: 30.81917
-  hps: 142.57005
+  tps: 14.005
+  dtps: 31.67
+  hps: 138.73133
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  tps: 19.94892
-  dtps: 40.78167
-  hps: 167.28529
+  tps: 21.00358
+  dtps: 43.062
+  hps: 164.84626
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  tps: 19.94892
-  dtps: 40.78167
-  hps: 167.28529
+  tps: 21.00358
+  dtps: 43.062
+  hps: 164.84626
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-Settings-Human-level60_phase1_synthetic-Disc-discipline_tank_healer-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  tps: 19.21667
-  dtps: 42.58583
-  hps: 165.69149
+  tps: 20.39625
+  dtps: 44.9925
+  hps: 163.98239
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  tps: 13.87225
-  dtps: 28.59417
-  hps: 143.1522
+  tps: 14.4
+  dtps: 29.36067
+  hps: 141.48978
  }
 }

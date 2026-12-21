@@ -36,13 +36,13 @@ func TestOrcShamanImbueRules(t *testing.T) {
 		shamanImbue, consumes proto.WeaponImbue
 		want                  stats.Stats
 	}{
-		{"Rockbiter and Brilliant Wizard Oil", rockbiter, oil, stats.Stats{stats.AttackPower: 177.6, stats.SpellPower: 36, stats.SpellCrit: core.SpellCritRatingPerCritChance}},
+		{"Rockbiter and Brilliant Wizard Oil", rockbiter, oil, stats.Stats{stats.AttackPower: 177.6, stats.SpellDamage: 36, stats.SpellCrit: core.SpellCritRatingPerCritChance}},
 		{"Rockbiter in both", rockbiter, rockbiter, stats.Stats{stats.AttackPower: 177.6}},
 		{"Rockbiter in the consumables", proto.WeaponImbue_WeaponImbueUnknown, rockbiter, stats.Stats{stats.AttackPower: 177.6}},
 		{"Windfury in the class settings, Rockbiter in the consumables", proto.WeaponImbue_WindfuryWeapon, rockbiter, stats.Stats{}},
 	} {
 		enh := newShaman(c.shamanImbue, c.consumes)
-		for _, stat := range []stats.Stat{stats.AttackPower, stats.SpellPower, stats.SpellCrit} {
+		for _, stat := range []stats.Stat{stats.AttackPower, stats.SpellPower, stats.SpellDamage, stats.SpellCrit} {
 			if got := enh.GetStat(stat) - none.GetStat(stat); math.Abs(got-c.want[stat]) > 1e-9 {
 				t.Errorf("%s: %s went up %.2f, want %.2f", c.name, stat.StatName(), got, c.want[stat])
 			}
