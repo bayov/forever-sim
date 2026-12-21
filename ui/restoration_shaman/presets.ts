@@ -59,27 +59,28 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 // Mana Spring Totem back after it, and bind at most 4 ranks of a heal (the user's ruling), each cast
 // when what's missing covers its Expected Healing.
 //
-// The tank healer: Nature's Swiftness when the tank is under 50% health, Riptide on the tank whenever
-// it's off, Lesser Healing Wave 6 at the tank while mana is at least 50%, then Healing Wave 10,
-// 8 and 6 at the tank, and Chain Heal 3, 2 and 1 at the most hurt when the tank is topped. Water
-// Shield goes back up as soon as its globes are spent: a tank healer is seldom hit, so its globes go
-// on its heals' crits. Lesser Healing Wave heals more a second than Healing Wave for a little more a
-// mana, and the short fights end with mana to spare: on round 70753 (the notes' Riptide), 1.072
-// against 0.959 mean carry over the bench's nine rows (1,000 iterations, one healer on the tank),
-// 1.798 against 1.503 on Magmadar, 1.141 against 1.045 on Onyxia, 0.969 against 0.974 at 300 sec. The
-// mana floor at 50 to 70% and Nature's Swiftness at 35 to 50% are within 0.01 (docs/healing_shaman.md).
+// The tank healer: Nature's Swiftness when the most hurt of its assignment is under 50% health, Riptide at
+// the most hurt whenever they have none, then Healing Wave 9, 8 and 6 at the most hurt, each when what
+// they miss covers 60% of its heal, and Chain Heal 3, 2 and 1 at the most hurt for the rest. Water Shield
+// goes back up as soon as its globes are spent: a tank healer is seldom hit, so its globes go on its
+// heals' crits. In the healer bench its assignment is the two tanks, who trade the boss, so the most hurt
+// is the one he hits; with no assignment it is the raid's most hurt. Re-tuned 2026-12-21 for the split
+// teams (one healer on the tanks): its lines aimed at the first tank, and Lesser Healing Wave went at
+// that tank above half mana whatever it missed, so it spent the other tank's stints casting at a full one.
+// At the most hurt, and with Healing Wave for Lesser Healing Wave, it carries 40% more on the four Hyjal
+// bosses (800 fights a boss; docs/healing_shaman.md).
 export const APLTankHealer = PresetUtils.makePresetAPLRotation('Tank healer', TankHealerAPLJson, {
-	tooltip: 'Riptide, Lesser Healing Wave above half mana and bound ranks of Healing Wave at the tank, Nature\'s Swiftness at half health, Chain Heal at the most hurt, with Water Shield, Mana Spring and Mana Tide.',
+	tooltip: 'Riptide and bound ranks of Healing Wave at the most hurt, Nature\'s Swiftness at half health, Chain Heal for the rest, with Water Shield, Mana Spring and Mana Tide.',
 	group: 'Healing sim',
 });
 // The raid healer: Riptide at the most hurt whenever they have none, then Chain Heal 3, 2 and 1 at the
-// most hurt, then Healing Wave 10 and 8 for one big hole. Raid damage spends Water Shield's globes
+// most hurt, then Healing Wave 9 and 8 for one big hole. Raid damage spends Water Shield's globes
 // fast, and a recast every few hits costs the healing its global cooldowns, so it goes back up only
 // below 60% mana. On round 70753 (the notes' Riptide: no instant heal) it carries 1.123 mean over the
 // bench's eight rows, against 1.183 on master before (1.196 with the client's three Riptide ranks);
 // Riptide kept on the tank (-0.007), Lesser Healing Wave at the most hurt above 70% mana (-0.013) and
 // other Water Shield or Mana Tide floors (no change: the fights end first) don't do better. Nature's Swiftness
-// waits for someone in the assignment under 65% health and goes on an instant Healing Wave 10 at them (it was
+// waits for someone in the assignment under 65% health and goes on an instant Healing Wave 9 at them (it was
 // autocast before 2026-11-12): 1.392 -> 1.412 mean carry over the seven boss files (docs/healing_shaman.md).
 export const APLRaidHealer = PresetUtils.makePresetAPLRotation('Raid healer', RaidHealerAPLJson, {
 	tooltip: 'Chain Heal and Riptide at the most hurt, Healing Wave for a big hole, Nature\'s Swiftness on an instant Healing Wave under 65% health, with Water Shield, Mana Spring and Mana Tide.',
@@ -131,13 +132,15 @@ export const DefaultOptions = RestorationShamanOptions.create({});
 
 // Each healer preset takes the consumables that score best on its own bench objective (healbench damage carried,
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
-// Arcane Elixir's spell damage doesn't heal), Flask of Supreme Power, the phase 1 oils only (Brilliant Wizard and
-// Brilliant Mana Oil are Zandalar vendor formulas).
-// The shaman takes Runn Tum Tuber Surprise (15 Intellect) and the Wizard Oil in both roles.
+// Arcane Elixir's spell damage doesn't heal), the phase 1 oils only (Brilliant Wizard and Brilliant Mana Oil are
+// Zandalar vendor formulas).
+// The shaman takes Runn Tum Tuber Surprise (15 Intellect) and the Wizard Oil in both roles, and Flask of Distilled
+// Wisdom (2026-12-21): Flask of Supreme Power's 150 is spell damage only, which heals nothing, and the 2,000 mana
+// carries 3.4% more on the tank side and 0.5% on the raid (docs/healing_shaman.md).
 export const DefaultConsumes = Consumes.create({
 	defaultConjured: Conjured.ConjuredDemonicRune,
 	defaultPotion: Potions.MajorManaPotion,
-	flask: Flask.FlaskOfSupremePower,
+	flask: Flask.FlaskOfDistilledWisdom,
 	food: Food.FoodRunnTumTuberSurprise,
 	healingPowerBuff: HealingPowerBuff.GreaterClericsElixir,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,

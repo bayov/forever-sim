@@ -175,8 +175,7 @@
             "lhs": {
               "currentHealthPercent": {
                 "sourceUnit": {
-                  "type": "Tank",
-                  "index": 0
+                  "type": "MostHurt"
                 }
               }
             },
@@ -188,34 +187,7 @@
           }
         }
       },
-      "notes": "Nature's Swiftness when the tank is under 50% health: the next Healing Wave is instant."
-    },
-    {
-      "action": {
-        "castSpell": {
-          "spellId": {
-            "spellId": 1239243
-          },
-          "target": {
-            "type": "Tank"
-          }
-        },
-        "condition": {
-          "not": {
-            "val": {
-              "dotIsActive": {
-                "spellId": {
-                  "spellId": 1239243
-                },
-                "targetUnit": {
-                  "type": "Tank"
-                }
-              }
-            }
-          }
-        }
-      },
-      "notes": "Riptide on the tank whenever it's off: a HoT, and Chain Heal's 50% on it."
+      "notes": "Nature's Swiftness when the most hurt of my assignment is under 50% health: the next Healing Wave is instant."
     },
     {
       "action": {
@@ -242,34 +214,7 @@
           }
         }
       },
-      "notes": "Riptide also at the most hurt whenever they have none (its 8 sec cooldown leaves room once the tank's is up): a tick at once, a HoT and Chain Heal's 50% on them."
-    },
-    {
-      "action": {
-        "castSpell": {
-          "spellId": {
-            "spellId": 10468
-          },
-          "target": {
-            "type": "Tank",
-            "index": 0
-          }
-        },
-        "condition": {
-          "cmp": {
-            "op": "OpGe",
-            "lhs": {
-              "currentManaPercent": {}
-            },
-            "rhs": {
-              "const": {
-                "val": "0.5"
-              }
-            }
-          }
-        }
-      },
-      "notes": "Lesser Healing Wave 6 at the tank while mana is at least 50%, whatever it misses: more healing a second than Healing Wave, if less a mana."
+      "notes": "Riptide at the most hurt of my assignment whenever they have none: a HoT, and Chain Heal's 50% on them."
     },
     {
       "action": {
@@ -278,8 +223,7 @@
             "spellId": 10396
           },
           "target": {
-            "type": "Tank",
-            "index": 0
+            "type": "MostHurt"
           }
         },
         "condition": {
@@ -288,8 +232,7 @@
             "lhs": {
               "healthMissing": {
                 "sourceUnit": {
-                  "type": "Tank",
-                  "index": 0
+                  "type": "MostHurt"
                 }
               }
             },
@@ -302,8 +245,7 @@
                       "spellId": 10396
                     },
                     "targetUnit": {
-                      "type": "Tank",
-                      "index": 0
+                      "type": "MostHurt"
                     }
                   }
                 },
@@ -317,7 +259,7 @@
           }
         }
       },
-      "notes": "Healing Wave rank 10 at the tank, the biggest whose heal 60% of what it misses covers (below 50% mana first)."
+      "notes": "Healing Wave rank 9 (Forever's top) at the most hurt of my assignment, the biggest whose heal 60% of what they miss covers. In the bench that is the tanks, who trade the boss, so the most hurt is the one he hits."
     },
     {
       "action": {
@@ -326,8 +268,7 @@
             "spellId": 10395
           },
           "target": {
-            "type": "Tank",
-            "index": 0
+            "type": "MostHurt"
           }
         },
         "condition": {
@@ -336,8 +277,7 @@
             "lhs": {
               "healthMissing": {
                 "sourceUnit": {
-                  "type": "Tank",
-                  "index": 0
+                  "type": "MostHurt"
                 }
               }
             },
@@ -350,8 +290,7 @@
                       "spellId": 10395
                     },
                     "targetUnit": {
-                      "type": "Tank",
-                      "index": 0
+                      "type": "MostHurt"
                     }
                   }
                 },
@@ -365,7 +304,7 @@
           }
         }
       },
-      "notes": "Healing Wave rank 8 at the tank."
+      "notes": "Healing Wave rank 8 at the most hurt."
     },
     {
       "action": {
@@ -374,8 +313,7 @@
             "spellId": 959
           },
           "target": {
-            "type": "Tank",
-            "index": 0
+            "type": "MostHurt"
           }
         },
         "condition": {
@@ -384,8 +322,7 @@
             "lhs": {
               "healthMissing": {
                 "sourceUnit": {
-                  "type": "Tank",
-                  "index": 0
+                  "type": "MostHurt"
                 }
               }
             },
@@ -398,8 +335,7 @@
                       "spellId": 959
                     },
                     "targetUnit": {
-                      "type": "Tank",
-                      "index": 0
+                      "type": "MostHurt"
                     }
                   }
                 },
@@ -413,7 +349,7 @@
           }
         }
       },
-      "notes": "Healing Wave rank 6 at the tank."
+      "notes": "Healing Wave rank 6 at the most hurt."
     },
     {
       "action": {
@@ -448,7 +384,7 @@
           }
         }
       },
-      "notes": "Chain Heal rank 3 at the most hurt when the tank is topped."
+      "notes": "Chain Heal rank 3 at the most hurt when they miss its whole heal: it jumps to the other tank."
     },
     {
       "action": {
