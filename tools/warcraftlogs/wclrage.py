@@ -37,7 +37,8 @@ BOSS_MELEE = 1                     # the abilityGameID of every white swing
 # The sim's rule (sim/core/rage.go): Rage = 2.5 (1 - A) D / c, with c the conversion at the attacker's level.
 LEVEL = 63
 CONV = 0.0091107836 * LEVEL ** 2 + 3.225598133 * LEVEL + 4.2652911
-ARMOR_A = 0.40                     # foreverDamageTakenRageArmor(63)
+ARMOR_A = 0.38                     # foreverDamageTakenRageArmor(63) (0.40 until R-RAGE, 2026-12-21)
+FIT_A = 0.40                       # the A the fit's factors below were read against (TB3)
 K = 2.5
 SPELL_FACTOR = 2.0                 # specials, spells and ticks give twice a melee auto's
 MANA_FACTOR = 0.57
@@ -135,10 +136,10 @@ def hit_category(e, names):
 def rule_gain(e, cat, mods, mana):
     """The sim's Rage for this hit (sim/core/rage.go ForeverDamageTakenRage, ModsAll), from the log's numbers.
 
-    Melee and every spell or tick: the hit before armor (WCL's unmitigatedAmount, which the crit is in) times our
-    modifiers. A Physical special: what landed before absorbs (amount + absorbed + blocked is not in it: the block
-    is already taken off), our modifiers left in."""
-    if cat == 'special-physical':
+    Melee: the hit before armor (WCL's unmitigatedAmount, which the crit is in) times our modifiers. Every other hit,
+    spells and ticks included: what landed before absorbs (amount + absorbed + blocked is not in it: the block is
+    already taken off), our modifiers left in (R-RAGE; until then spells and ticks read the hit before armor)."""
+    if cat != 'melee':
         d = e.get('amount', 0) + e.get('absorbed', 0)
     else:
         d = (e.get('unmitigatedAmount') or 0) * mods
@@ -338,7 +339,7 @@ def cmd_fit(a):
         print(f'  {key[0]:8} {key[1]:6} D = {key[2]:6}: n={len(n):4} k = {k:5.3f} ± {se:5.3f}  (A would be {1 - (1 - ARMOR_A) * k:5.3f})')
 
 
-SIM_DUMPS = '/tmp/claude-0/s/770519810663/scratchpad/tankheal/tank/logsimdump'
+SIM_DUMPS = '/tmp/claude-0/s/770519810663/scratchpad/tankheal/tank/logsimdump'   # --sim-dumps
 
 
 def sim_income(path):
@@ -396,10 +397,10 @@ def tank_income(r):
             un = (e.get('unmitigatedAmount') or 0) * mods
             land = (e.get('amount') or 0) + (e.get('absorbed') or 0)
             g0 = gain0(cat, m)
-            # the sim's rule: melee, spells, ticks on the hit before armor; physical specials on what landed
-            out['taken_rule'] += g0 * (land if cat == 'special-physical' else un)
-            # the fit: everything but melee on what landed
-            out['taken_fit'] += g0 * (un * 1.05 if cat == 'melee' else land * 1.035)
+            # the sim's rule: melee on the hit before armor, everything else on what landed
+            out['taken_rule'] += g0 * (un if cat == 'melee' else land)
+            # TB3's fit (k read against A = FIT_A): everything but melee on what landed
+            out['taken_fit'] += g0 * (1 - FIT_A) / (1 - ARMOR_A) * (un * 1.05 if cat == 'melee' else land * 1.035)
             out['hits_' + cat] += 1
         if e['type'] == 'damage' and e.get('targetID') == tid and actors.get(e.get('sourceID'), {}).get('type') == 'NPC':
             out['hp'] += e.get('amount', 0)
@@ -433,7 +434,7 @@ QUEUED_LOG = {'Warrior': ('Heroic Strike', 'Cleave'), 'Druid': ('Maul',)}
 
 def cmd_income(a):
     """Per tank-kill and pooled by class and boss: Rage from damage taken per 1000 hit points lost (log by the sim's
-    rule, log by the fit, the sim's own-gear run of the same tank), Rage per landed swing, and the queued specials
+    rule, log by the fit, the sim's own-gear run of the same tank before the 100 cap, and after it), Rage per landed swing, and the queued specials
     (Heroic Strike and Cleave, or Maul) and white swings a minute while tanking. The log's rates are per tanking
     minute, the sim's per fight minute, so exposure doesn't compare across them (a tank swap keeps the sim's tank
     off the boss part of the fight): only the per-hit-point and per-swing numbers do."""
@@ -444,7 +445,7 @@ def cmd_income(a):
         except wcl.BudgetError:
             continue
         mn = secs / 60
-        sim = os.path.join(SIM_DUMPS, f'{r["boss"]}__{r["name"].replace(" ", "-")}_{r["report"]}_{r["fight"]}_{r["boss"]}.json')
+        sim = os.path.join(a.sim_dumps or SIM_DUMPS, f'{r["boss"]}__{r["name"].replace(" ", "-")}_{r["report"]}_{r["fight"]}_{r["boss"]}.json')
         row = {'secs': secs, 'rule_kHP': o['taken_rule'] / o['hp'] * 1000, 'fit_kHP': o['taken_fit'] / o['hp'] * 1000,
                'swing_rage': (o['swings'] + o['wf_swings']) / max(o['n_swings'] + o['n_wf'], 1),
                'white_min': o['cast_Melee'] / mn, 'queued_min': sum(o['cast_' + n] for n in QUEUED_LOG[r['class']]) / mn}
@@ -453,12 +454,16 @@ def cmd_income(a):
             pl = next(p for p in d['raidMetrics']['parties'][0]['players'] if p.get('tankSheet'))
             S = d['avgIterationDuration'] * d['iterationsDone']
             hl = -sum(x['gain'] for x in pl['resources'] if x['type'] == 'ResourceTypeHealth' and x['id'].get('otherId') == 'OtherActionDamageTaken')
-            tk = sum(x['actualGain'] for x in pl['resources'] if x['type'] == 'ResourceTypeRage' and x['id'].get('otherId') == 'OtherActionDamageTaken')
+            # gain, not actualGain: the log side counts every hit's Rage, the cap's overflow too (R-RAGE: the sim's
+            # bears lose 20-27% of it at the cap, which read as a gap in TB3's actualGain)
+            taken = [x for x in pl['resources'] if x['type'] == 'ResourceTypeRage' and x['id'].get('otherId') == 'OtherActionDamageTaken']
+            tk = sum(x['gain'] for x in taken)
+            tk_cap = sum(x.get('actualGain', 0) for x in taken)
             wh = [x for x in pl['resources'] if x['type'] == 'ResourceTypeRage' and x['id'].get('otherId') == 'OtherActionAttack' and x['id'].get('tag') == 1]
             q = [x for x in pl['resources'] if x['type'] == 'ResourceTypeRage' and x['id'].get('spellId') in QUEUED_SIM[r['class']] and x['gain'] < 0]
-            row.update({'sim_kHP': tk / hl * 1000, 'sim_swing_rage': sum(x['gain'] for x in wh) / max(sum(x['events'] for x in wh), 1),
+            row.update({'sim_kHP': tk / hl * 1000, 'sim_capped_kHP': tk_cap / hl * 1000, 'sim_swing_rage': sum(x['gain'] for x in wh) / max(sum(x['events'] for x in wh), 1),
                         'sim_white_min': sum(x['events'] for x in wh) / S * 60, 'sim_queued_min': sum(x['events'] for x in q) / S * 60})
-        print(f'{r["boss"]:9} {r["class"]:7} {r["name"][:14]:14} {secs:4.0f}s  Rage/kHP rule {row["rule_kHP"]:5.1f} fit {row["fit_kHP"]:5.1f} sim {row.get("sim_kHP", 0):5.1f} | '
+        print(f'{r["boss"]:9} {r["class"]:7} {r["name"][:14]:14} {secs:4.0f}s  Rage/kHP rule {row["rule_kHP"]:5.1f} fit {row["fit_kHP"]:5.1f} sim {row.get("sim_kHP", 0):5.1f} (capped {row.get("sim_capped_kHP", 0):4.1f}) | '
               f'Rage/swing log {row["swing_rage"]:5.2f} sim {row.get("sim_swing_rage", 0):5.2f} | white/min log {row["white_min"]:4.1f} sim {row.get("sim_white_min", 0):4.1f} | '
               f'queued/min log {row["queued_min"]:4.1f} sim {row.get("sim_queued_min", 0):4.1f}')
         for k, x in row.items():
@@ -546,6 +551,7 @@ def main():
         s.add_argument('--per-boss', type=int, default=0)
         s.add_argument('--min-n', type=int, default=5)
         s.add_argument('--by-boss', action='store_true')
+        s.add_argument('--sim-dumps', help='the own-gear sims\' folder (tankbench -dump), for income')
     a = ap.parse_args()
     wcl.SITE = a.site
     wcl.BUDGET = a.budget

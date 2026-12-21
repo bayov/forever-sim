@@ -106,7 +106,7 @@ func TestForeverShieldWallCutsRage(t *testing.T) {
 		attack.DealDamage(sim, result)
 		return war.CurrentRage()
 	}
-	formula := 1000 * 2.5 * (1 - 0.40) / core.GetRageConversion(63)
+	formula := 1000 * 2.5 * (1 - 0.38) / core.GetRageConversion(63)
 	stanceOnly := war.PseudoStats.DamageTakenMultiplier
 	if got, want := hitRage(), 0.9*formula; math.Abs(got-want) > 1e-6 {
 		t.Errorf("a 1000 hit in Defensive Stance gave %.3f Rage, want %.3f", got, want)
