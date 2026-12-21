@@ -454,6 +454,24 @@ func (spell *Spell) outcomeMeleeWeaponSpecialHitAndCrit(sim *Simulation, result 
 	}
 }
 
+// Like OutcomeMeleeWeaponSpecialHitAndCrit, but the target never blocks it, from the front either:
+// missed, dodged and parried as the others, then a separate roll for the crit.
+func (spell *Spell) OutcomeMeleeWeaponSpecialHitAndCritNoBlock(sim *Simulation, result *SpellResult, attackTable *AttackTable) {
+	if spell.Unit.PseudoStats.InFrontOfTarget {
+		roll := sim.RandomFloat("White Hit Table")
+		chance := 0.0
+
+		if !result.applyAttackTableMissNoDWPenalty(spell, attackTable, roll, &chance, true) &&
+			!result.applyAttackTableDodge(spell, attackTable, roll, &chance, true) &&
+			!result.applyAttackTableParry(spell, attackTable, roll, &chance, true) &&
+			!result.applyAttackTableCritSeparateRoll(sim, spell, attackTable, true) {
+			result.applyAttackTableHit(spell, true)
+		}
+	} else {
+		spell.outcomeMeleeSpecialHitAndCrit(sim, result, attackTable, true)
+	}
+}
+
 // Outcome for counted melee abilities matching:
 // ✓ Miss
 // ✓ Block
