@@ -20,11 +20,10 @@ import (
 // 377) * 5] Fire damage", the 10% Burning Crusade's patch 2.3.0 added); High twice that. The sim
 // takes Expected, read when the trap goes off. Under Forever only.
 //
-// Warcraft Logs, 2026-12-21 (272 level 60 ticks, 6 players): a tick is 138 + 1.65% of the log's
-// attackPower, but that field is not the ranged attack power itself. It moves one for one with it
-// (Aspect of the Hawk +110, Trueshot Aura 90, Agility 2 a point), yet Auto Shot's damage and the
-// gear and buffs both put the ranged attack power near 0.7 of it, where the share would be up to
-// about 2.6%. So the logs bound the share at 1.65 to 2.6% and 2% stays.
+// Warcraft Logs, 2026-12-21 (273 level 60 ticks, 6 players): the log's attackPower is the ranged
+// attack power plus 14 x the main-hand's dps. Without that term a tick is 138 + 2.3% (2.15 to 2.4%),
+// and 2.07% if the hits carry the same 2% of unexplained damage that brings Serpent Sting's share to
+// its 5% in these logs. So 2% stays.
 const ImmolationTrapRAPPerTick = 0.02
 
 func (hunter *Hunter) getImmolationTrapConfig(rank int, timer *core.Timer) core.SpellConfig {
