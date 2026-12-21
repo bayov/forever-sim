@@ -54,7 +54,7 @@ func TestHealingCoreDirectHealSchoolCrit(t *testing.T) {
 		rsr := priestRaid(t, "", 0)
 		wearTestSet(t, rsr.Raid.Parties[0].Players[1], "Vestments of Prophecy", 999_300, pieces)
 		_, hp := newPriestSim(t, rsr)
-		return hp.GreaterHeal[5].HealingCritChance()
+		return hp.GreaterHeal[4].HealingCritChance()
 	}
 	if four, five := chance(4), chance(5); !near(five-four, 0.02, 1e-9) {
 		t.Errorf("Greater Heal crits %.4f with 5 pieces of Vestments of Prophecy, %.4f with 4: want 0.02 more", five, four)
@@ -64,7 +64,7 @@ func TestHealingCoreDirectHealSchoolCrit(t *testing.T) {
 	rsr.Encounter.Targets[0].MinBaseDamage = 0
 	sim, hp := newPriestSim(t, rsr)
 	tank := &sim.Raid.Parties[0].Players[0].GetCharacter().Unit
-	gh := hp.GreaterHeal[5]
+	gh := hp.GreaterHeal[4]
 	critRate := func(sim *core.Simulation) float64 {
 		const n = 1000
 		before := gh.SpellMetrics()[tank.UnitIndex].Crits

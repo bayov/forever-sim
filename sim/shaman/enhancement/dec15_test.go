@@ -82,13 +82,13 @@ func TestDec15Riptide(t *testing.T) {
 func TestDec15Purification(t *testing.T) {
 	casts := func() (hw, ch, lhw time.Duration) {
 		_, enh := healSim(t, 60, restoPurification, 0, 0)
-		return enh.HealingWave[10].DefaultCast.CastTime, enh.ChainHeal[3].DefaultCast.CastTime, enh.LesserHealingWave[6].DefaultCast.CastTime
+		return enh.HealingWave[9].DefaultCast.CastTime, enh.ChainHeal[3].DefaultCast.CastTime, enh.LesserHealingWave[6].DefaultCast.CastTime
 	}
 	if hw, ch, lhw := casts(); hw != 2500*time.Millisecond || ch != 2000*time.Millisecond || lhw != 1500*time.Millisecond {
 		t.Errorf("Purification 5: Healing Wave %s, Chain Heal %s, Lesser Healing Wave %s; want 2.5s, 2s, 1.5s", hw, ch, lhw)
 	}
 	_, onePoint := healSim(t, 60, "--000000000000001", 0, 0)
-	if got := onePoint.HealingWave[10].DefaultCast.CastTime; got != 2900*time.Millisecond {
+	if got := onePoint.HealingWave[9].DefaultCast.CastTime; got != 2900*time.Millisecond {
 		t.Errorf("Purification 1: Healing Wave %s, want 2.9s", got)
 	}
 	beforeDec15(t)
@@ -101,14 +101,14 @@ func TestDec15Purification(t *testing.T) {
 func TestDec15TidalFocus(t *testing.T) {
 	cost := func() float64 {
 		_, enh := healSim(t, 60, "--05", 0, 0)
-		return enh.HealingWave[10].Cost.GetCurrentCost()
+		return enh.HealingWave[9].Cost.GetCurrentCost()
 	}
-	if got := cost(); math.Abs(got-620*0.9) > 0.01 {
-		t.Errorf("Healing Wave costs %.1f with Tidal Focus 5, want %.1f", got, 620*0.9)
+	if got := cost(); math.Abs(got-560*0.9) > 0.01 {
+		t.Errorf("Healing Wave costs %.1f with Tidal Focus 5, want %.1f", got, 560*0.9)
 	}
 	beforeDec15(t)
-	if got := cost(); math.Abs(got-620*0.95) > 0.01 {
-		t.Errorf("FOREVER_DATE=2026-12-14: Healing Wave costs %.1f with Tidal Focus 5, want %.1f", got, 620*0.95)
+	if got := cost(); math.Abs(got-560*0.95) > 0.01 {
+		t.Errorf("FOREVER_DATE=2026-12-14: Healing Wave costs %.1f with Tidal Focus 5, want %.1f", got, 560*0.95)
 	}
 }
 

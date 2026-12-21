@@ -407,7 +407,7 @@ func TestHolyPowerShockAndVigil(t *testing.T) {
 
 // TestIlluminationVigilAndLibram: Illumination 5/5 gives back half the Vigil's base cost (670 for rank
 // 3) once a detonation that crits, not once a player healed, and nothing on one that doesn't; and half
-// Holy Light 9's base cost (330), not of its cost under Libram of Economy (627, which would be 313.5).
+// Holy Light 8's base cost (290), not of its cost under Libram of Economy (551, which would be 275.5).
 func TestIlluminationVigilAndLibram(t *testing.T) {
 	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := newHolySim(t, holyOpts{talents: holyTalents(map[int]int{4: 2, 8: 5, 17: 1}), n: 5})
@@ -433,16 +433,16 @@ func TestIlluminationVigilAndLibram(t *testing.T) {
 	}
 
 	sim, pal, units = newHolySim(t, holyOpts{talents: talentIllumination, items: map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotRanged: libramOfEconomy}})
-	hl := spell(t, pal, 25292)
-	if mana, _ := castAt(t, sim, pal, hl, units[1]); math.Abs(mana-627) > 0.5 {
-		t.Fatalf("Holy Light 9 under Libram of Economy cost %.1f, want 627", mana)
+	hl := spell(t, pal, 10329)
+	if mana, _ := castAt(t, sim, pal, hl, units[1]); math.Abs(mana-551) > 0.5 {
+		t.Fatalf("Holy Light 8 under Libram of Economy cost %.1f, want 551", mana)
 	}
 	pal.SpendMana(sim, 2000, pal.GetManaNotCastingMetrics())
 	noCrit(sim, pal, 100)
 	before := pal.CurrentMana()
 	hl.ApplyEffects(sim, units[1], hl)
-	if got := pal.CurrentMana() - before; math.Abs(got-330) > 0.01 {
-		t.Errorf("a Holy Light 9 crit under Libram of Economy gave back %.2f, want 330", got)
+	if got := pal.CurrentMana() - before; math.Abs(got-290) > 0.01 {
+		t.Errorf("a Holy Light 8 crit under Libram of Economy gave back %.2f, want 290", got)
 	}
 }
 
@@ -450,7 +450,7 @@ func TestIlluminationVigilAndLibram(t *testing.T) {
 // gives it (the proc flags take harmful spells); the buff lasts 15 sec.
 func TestInfusionOfLightMore(t *testing.T) {
 	sim, pal, units := newHolySim(t, holyOpts{talents: holyTalents(map[int]int{11: 1})})
-	hl, fol := spell(t, pal, 25292), spell(t, pal, 19943)
+	hl, fol := spell(t, pal, 10329), spell(t, pal, 19943)
 	noCrit(sim, pal, 100)
 	castAt(t, sim, pal, fol, units[1])
 	noCrit(sim, pal, 0)
@@ -459,7 +459,7 @@ func TestInfusionOfLightMore(t *testing.T) {
 	}
 
 	sim, pal, units = newHolySim(t, holyOpts{talents: talentInfusion})
-	hl, hs := spell(t, pal, 25292), spell(t, pal, 20930)
+	hl, hs := spell(t, pal, 10329), spell(t, pal, 20930)
 	pal.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
 	noCrit(sim, pal, 100)
 	boss := pal.CurrentTarget
@@ -478,7 +478,7 @@ func TestInfusionOfLightMore(t *testing.T) {
 		want time.Duration
 	}{{14900 * time.Millisecond, 1500 * time.Millisecond}, {15100 * time.Millisecond, 2500 * time.Millisecond}} {
 		sim, pal, units := newHolySim(t, holyOpts{talents: talentInfusion})
-		hl, fol := spell(t, pal, 25292), spell(t, pal, 19943)
+		hl, fol := spell(t, pal, 10329), spell(t, pal, 19943)
 		noCrit(sim, pal, 100)
 		castAt(t, sim, pal, fol, units[1])
 		noCrit(sim, pal, 0)
@@ -573,7 +573,7 @@ func TestLayOnHandsRanks(t *testing.T) {
 	}
 	// A heal with a mana cost does start it.
 	sim, pal, units := newHolySim(t, holyOpts{})
-	castAt(t, sim, pal, spell(t, pal, 25292), units[1])
+	castAt(t, sim, pal, spell(t, pal, 10329), units[1])
 	if pal.PseudoStats.FiveSecondRuleRefreshTime <= sim.CurrentTime {
 		t.Errorf("Holy Light didn't start the five second rule")
 	}
@@ -695,7 +695,7 @@ func TestSpiritualFocusPushback(t *testing.T) {
 		if swing == nil {
 			t.Fatalf("the boss has no spell to hit with")
 		}
-		hl := spell(t, pal, 25292)
+		hl := spell(t, pal, 10329)
 		const n = 300
 		pushed := 0
 		for range n {

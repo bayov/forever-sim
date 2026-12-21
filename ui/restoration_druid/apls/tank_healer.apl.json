@@ -61,7 +61,7 @@
    "action": {
     "castSpell": {
      "spellId": {
-      "spellId": 25297
+      "spellId": 9889
      },
      "target": {
       "type": "LowestHealth"
@@ -141,7 +141,7 @@
    "action": {
     "castSpell": {
      "spellId": {
-      "spellId": 25299
+      "spellId": 9841
      },
      "target": {
       "type": "Tank",
@@ -153,7 +153,7 @@
       "val": {
        "dotIsActive": {
         "spellId": {
-         "spellId": 25299
+         "spellId": 9841
         },
         "targetUnit": {
          "type": "Tank",
@@ -277,7 +277,7 @@
    "action": {
     "castSpell": {
      "spellId": {
-      "spellId": 25297
+      "spellId": 9889
      },
      "target": {
       "type": "Tank",
@@ -301,7 +301,7 @@
         "lhs": {
          "spellExpectedHealing": {
           "spellId": {
-           "spellId": 25297
+           "spellId": 9889
           },
           "targetUnit": {
            "type": "Tank",
@@ -421,7 +421,7 @@
    "action": {
     "castSpell": {
      "spellId": {
-      "spellId": 25299
+      "spellId": 9841
      },
      "target": {
       "type": "MostHurt"
@@ -435,7 +435,7 @@
          "val": {
           "dotIsActive": {
            "spellId": {
-            "spellId": 25299
+            "spellId": 9841
            },
            "targetUnit": {
             "type": "MostHurt"
@@ -457,7 +457,7 @@
          "rhs": {
           "spellExpectedHealing": {
            "spellId": {
-            "spellId": 25299
+            "spellId": 9841
            },
            "targetUnit": {
             "type": "MostHurt"

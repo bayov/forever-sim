@@ -47,7 +47,7 @@ func TestDruidReflection(t *testing.T) {
 // casting faster runs out of mana sooner, so the two runs don't cast for the same time.
 func TestDruidNaturesFocus(t *testing.T) {
 	reHit := regexp.MustCompile(`^\[[\d.]+\] \[Target 1\] \[1 \(#2\)\] .* for [\d.]+ damage`)
-	rePush := regexp.MustCompile(`\(#2\)\] Cast \{SpellID: 25297\} pushed back to complete at ([\d.]+)`)
+	rePush := regexp.MustCompile(`\(#2\)\] Cast \{SpellID: 9889\} pushed back to complete at ([\d.]+)`)
 	share := func(points int) (pushed, hits int) {
 		raidHits := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 50, MaxDamage: 50, Who: proto.RaidDamageEvent_NotTanks, EverySeconds: 1, FirstAt: 1}
 		rsr := druidRaid(t, map[string]int{"naturesFocus": points}, 0, castAt(htTop, "Tank", ""))
@@ -57,7 +57,7 @@ func TestDruidNaturesFocus(t *testing.T) {
 			rsr.SimOptions.RandomSeed = seed
 			start, end := -1.0, -1.0
 			for _, line := range runDruidLog(t, rsr).lines {
-				if m := reCast.FindStringSubmatch(line); m != nil && m[2] == "25297" {
+				if m := reCast.FindStringSubmatch(line); m != nil && m[2] == "9889" {
 					ct, _ := strconv.ParseFloat(m[4], 64)
 					if m[5] == "ms" {
 						ct /= 1000

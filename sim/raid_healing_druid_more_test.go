@@ -63,7 +63,7 @@ func TestDruidSwiftmendPicksLeastTimeLeft(t *testing.T) {
 	// Rejuvenation at 0 (ends at 12), Regrowth after it (ends at 24.5): Swiftmend reads Rejuvenation.
 	l := runDruidLog(t, druidRaid(t, map[string]int{"swiftmend": 1}, 0, sm,
 		castAt(rjTop, "Tank", hotOff(rjTop, "Tank")), castAt(rgTop, "Tank", hotOff(rgTop, "Tank"))))
-	if h := l.directs(smID); len(h) == 0 || !druidNear(h[0].base, 4*(194+0.2*h[0].healingPower), 2) {
+	if h := l.directs(smID); len(h) == 0 || !druidNear(h[0].base, 4*(161+0.2*h[0].healingPower), 2) {
 		t.Errorf("the first Swiftmend %v, want Rejuvenation's 4 ticks", h[:min(1, len(h))])
 	}
 	// Regrowth at 0 (ends at 23), Rejuvenation at 12 (ends at 24): Swiftmend reads Regrowth.
@@ -215,7 +215,7 @@ func TestDruidNaturesSwiftnessOnRegrowth(t *testing.T) {
 func TestDruidMoonglowLeavesHeals(t *testing.T) {
 	l := runDruidLog(t, druidRaid(t, map[string]int{"moonglow": 3}, 0,
 		castAt(rjTop, "Tank", hotOff(rjTop, "Tank")), castAt(rgTop, "Tank", hotOff(rgTop, "Tank")), castAt(htTop, "Tank", "")))
-	if l.casts[htTop][0].cost != 840 || l.casts[rgTop][0].cost != 525 || l.casts[rjTop][0].cost != 360 {
+	if l.casts[htTop][0].cost != 755 || l.casts[rgTop][0].cost != 525 || l.casts[rjTop][0].cost != 335 {
 		t.Errorf("with Moonglow 3/3 Healing Touch, Regrowth and Rejuvenation cost %.1f, %.1f and %.1f", l.casts[htTop][0].cost, l.casts[rgTop][0].cost, l.casts[rjTop][0].cost)
 	}
 }

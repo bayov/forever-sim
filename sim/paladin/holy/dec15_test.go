@@ -64,7 +64,7 @@ func TestOathOfLightDec15(t *testing.T) {
 	for _, c := range []struct {
 		id    int32
 		bonus float64
-	}{{25292, 600}, {19943, 350}, {20930, 600}} {
+	}{{10329, 600}, {19943, 350}, {20930, 600}} {
 		s := spell(t, pal, c.id)
 		if d := mean(s, units[1]) - mean(s, units[2]); math.Abs(d-c.bonus) > 0.03*c.bonus {
 			t.Errorf("%d heals %.1f more on the Oath's target, want %.1f", c.id, d, c.bonus)
@@ -76,7 +76,7 @@ func TestOathOfLightDec15(t *testing.T) {
 // sec takes 1.5 s, and the one after takes 2.5 s again.
 func TestInfusionOfLightDec15(t *testing.T) {
 	sim, pal, units := holySim(t, talentInfusion, 0, 2)
-	hl := spell(t, pal, 25292)
+	hl := spell(t, pal, 10329)
 	noCrit(sim, pal, 100)
 	castAt(t, sim, pal, spell(t, pal, 19943), units[1])
 	noCrit(sim, pal, 0)
@@ -91,13 +91,13 @@ func TestInfusionOfLightDec15(t *testing.T) {
 	}
 }
 
-// TestIlluminationDec15: a crit gives back 70% of the base cost (was 50%): Holy Light 9's 660 -> 462,
+// TestIlluminationDec15: a crit gives back 70% of the base cost (was 50%): Holy Light 8's 580 -> 406,
 // Flash of Light 6's 140 -> 98, Holy Shock 4's 325 -> 227.5.
 func TestIlluminationDec15(t *testing.T) {
 	for _, c := range []struct {
 		id     int32
 		refund float64
-	}{{25292, 462}, {19943, 98}, {20930, 227.5}} {
+	}{{10329, 406}, {19943, 98}, {20930, 227.5}} {
 		sim, pal, units := holySim(t, talentIllumination, 0, 2)
 		s := spell(t, pal, c.id)
 		pal.SpendMana(sim, 2000, pal.GetManaNotCastingMetrics())

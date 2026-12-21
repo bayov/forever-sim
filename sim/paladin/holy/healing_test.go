@@ -175,8 +175,8 @@ func TestHealRanks(t *testing.T) {
 		}
 		return
 	}
-	if hl, fol := count(pal.HolyLight), count(pal.FlashOfLight); hl != 9 || fol != 6 {
-		t.Errorf("%d Holy Light and %d Flash of Light ranks at 60, want 9 and 6", hl, fol)
+	if hl, fol := count(pal.HolyLight), count(pal.FlashOfLight); hl != 8 || fol != 6 {
+		t.Errorf("%d Holy Light and %d Flash of Light ranks at 60, want 8 and 6 (rank 9 is an Ahn'Qiraj book)", hl, fol)
 	}
 }
 
@@ -197,7 +197,8 @@ func TestHealAmounts(t *testing.T) {
 		id        int32
 		low, high float64
 	}{
-		{25292, r(1495.36) + 0.714*hp, r(1664.64) + 0.714*hp},
+		// Holy Light 8 (rank 9 is an Ahn'Qiraj book): 1243 at its max level 59.
+		{10329, r(1175.99) + 0.714*hp, r(1310.01) + 0.714*hp},
 		// Learned at 38: 75% of its coefficient at 60.
 		{3472, r(665 * (1 - 0.11096075922/2)), r(665 * (1 + 0.11096075922/2))},
 		{19943, r(308.2*(1-0.11019284278/2)) + 0.429*hp, r(308.2*(1+0.11019284278/2)) + 0.429*hp},
@@ -213,7 +214,7 @@ func TestHealAmounts(t *testing.T) {
 	}
 
 	// A heal at a mob lands on the paladin.
-	hl := spell(t, pal, 25292)
+	hl := spell(t, pal, 10329)
 	before := hl.SpellMetrics()[pal.UnitIndex].TotalHealing
 	hl.ApplyEffects(sim, pal.CurrentTarget, hl)
 	if hl.SpellMetrics()[pal.UnitIndex].TotalHealing <= before {
@@ -252,8 +253,8 @@ func castAt(t *testing.T, sim *core.Simulation, pal *HolyPaladin, s *core.Spell,
 	return before - pal.CurrentMana(), castTime
 }
 
-// TestHealCostsAndCasts checks each heal's mana, cast time and cooldown: Holy Light 9 660 mana in 2.5
-// sec (627 with Libram of Economy), Flash of Light 6 140 in 1.5, Holy Shock 4 325 (Benediction is a
+// TestHealCostsAndCasts checks each heal's mana, cast time and cooldown: Holy Light 8 580 mana in 2.5
+// sec (551 with Libram of Economy), Flash of Light 6 140 in 1.5, Holy Shock 4 325 (Benediction is a
 // Retribution talent, none here) instant on a 10 sec cooldown that every rank shares.
 func TestHealCostsAndCasts(t *testing.T) {
 	for _, c := range []struct {
@@ -263,8 +264,8 @@ func TestHealCostsAndCasts(t *testing.T) {
 		mana     float64
 		castTime time.Duration
 	}{
-		{"Holy Light 9", 0, 25292, 660, 2500 * time.Millisecond},
-		{"Holy Light 9, Libram of Economy", libramOfEconomy, 25292, 627, 2500 * time.Millisecond},
+		{"Holy Light 8", 0, 10329, 580, 2500 * time.Millisecond},
+		{"Holy Light 8, Libram of Economy", libramOfEconomy, 10329, 551, 2500 * time.Millisecond},
 		{"Holy Light 6", 0, 3472, 365, 2500 * time.Millisecond},
 		{"Flash of Light 6", 0, 19943, 140, 1500 * time.Millisecond},
 		{"Flash of Light 6, Libram of Economy", libramOfEconomy, 19943, 140, 1500 * time.Millisecond},
@@ -300,7 +301,7 @@ func TestHealingLight(t *testing.T) {
 		}
 		return total / 2000
 	}
-	for _, id := range []int32{25292, 19943, 20930} {
+	for _, id := range []int32{10329, 19943, 20930} {
 		off, on := avg(talentHolyShock, id), avg(talentHealingLight, id)
 		if r := on / off; math.Abs(r-1.12) > 0.004 {
 			t.Errorf("Healing Light 3 heals %.4f times as much with %d, want 1.12", r, id)
@@ -347,7 +348,7 @@ func TestDivineFavor(t *testing.T) {
 		t.Errorf("Divine Favor ready in %s, GCD %s", df.CD.TimeToReady(sim), df.DefaultCast.GCD)
 	}
 	aura := pal.GetAura("Divine Favor")
-	for _, id := range []int32{19943, 25292, 20930} {
+	for _, id := range []int32{19943, 10329, 20930} {
 		aura.Activate(sim)
 		if _, crit := healOf(sim, spell(t, pal, id), units[1]); !crit || aura.IsActive() {
 			t.Errorf("%d under Divine Favor: crit %v, buff still up %v", id, crit, aura.IsActive())
@@ -355,20 +356,20 @@ func TestDivineFavor(t *testing.T) {
 	}
 	// Without it, none of 200 heals crit at 0 crit.
 	for range 200 {
-		if _, crit := healOf(sim, spell(t, pal, 25292), units[1]); crit {
+		if _, crit := healOf(sim, spell(t, pal, 10329), units[1]); crit {
 			t.Fatalf("a crit at 0 crit without Divine Favor")
 		}
 	}
 }
 
-// TestIllumination: 5/5 gives back 50% of a heal's base cost on every crit (330 for Holy Light 9, 162.5
+// TestIllumination: 5/5 gives back 50% of a heal's base cost on every crit (290 for Holy Light 8, 162.5
 // for Holy Shock 4), and nothing on a normal heal.
 func TestIllumination(t *testing.T) {
 	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	for _, c := range []struct {
 		id     int32
 		refund float64
-	}{{25292, 330}, {19943, 70}, {20930, 162.5}} {
+	}{{10329, 290}, {19943, 70}, {20930, 162.5}} {
 		sim, pal, units := holySim(t, talentIllumination, 0, 2)
 		s := spell(t, pal, c.id)
 		pal.SpendMana(sim, 2000, pal.GetManaNotCastingMetrics())
@@ -385,7 +386,7 @@ func TestIllumination(t *testing.T) {
 	// 1/5 gives it back on 20% of the crits.
 	sim, pal, units := holySim(t, talentIllumination1, 0, 2)
 	noCrit(sim, pal, 100)
-	s := spell(t, pal, 25292)
+	s := spell(t, pal, 10329)
 	n := 0
 	for range 2000 {
 		pal.SpendMana(sim, pal.CurrentMana(), pal.GetManaNotCastingMetrics())
@@ -404,7 +405,7 @@ func TestIllumination(t *testing.T) {
 func TestInfusionOfLight(t *testing.T) {
 	beforeDec15(t) // the game before the Dec 15 tuning; dec15_test.go has the new numbers
 	sim, pal, units := holySim(t, talentInfusion, 0, 2)
-	hl := spell(t, pal, 25292)
+	hl := spell(t, pal, 10329)
 	if _, ct := castAt(t, sim, pal, hl, units[1]); ct != 2500*time.Millisecond {
 		t.Errorf("Holy Light took %s with no Infusion", ct)
 	}
@@ -457,7 +458,7 @@ func TestOathOfLight(t *testing.T) {
 	for _, c := range []struct {
 		id    int32
 		bonus float64
-	}{{25292, 600}, {19943, 175}, {20930, 345}} {
+	}{{10329, 600}, {19943, 175}, {20930, 345}} {
 		s := spell(t, pal, c.id)
 		if d := mean(s, units[1]) - mean(s, units[2]); math.Abs(d-c.bonus) > 0.03*c.bonus {
 			t.Errorf("%d heals %.1f more on the Oath's target, want %.1f", c.id, d, c.bonus)
@@ -549,13 +550,13 @@ func TestLightsVigil(t *testing.T) {
 // Vigil.
 func TestSpiritualFocus(t *testing.T) {
 	_, pal, _ := holySim(t, talentSpiritualFocus, 0, 1)
-	for _, id := range []int32{25292, 19943, 1311595} {
+	for _, id := range []int32{10329, 19943, 1311595} {
 		if got := spell(t, pal, id).PushbackReduction; math.Abs(got-0.7) > 1e-9 {
 			t.Errorf("%d resists %.2f of the pushback, want 0.70", id, got)
 		}
 	}
 	_, pal, _ = holySim(t, "", 0, 1)
-	if got := spell(t, pal, 25292).PushbackReduction; got != 0 {
+	if got := spell(t, pal, 10329).PushbackReduction; got != 0 {
 		t.Errorf("Holy Light resists %.2f of the pushback with no talent", got)
 	}
 }
@@ -589,7 +590,7 @@ func TestExpectedHealing(t *testing.T) {
 		id   int32
 		want float64
 	}{
-		{25292, (1580 + 600 + 0.714*hp) * 1.12},
+		{10329, (1243 + 600 + 0.714*hp) * 1.12},
 		{19943, (308.2 + 175 + 0.429*hp) * 1.12},
 	} {
 		pal.SetGCDTimer(sim, sim.CurrentTime)

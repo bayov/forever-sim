@@ -214,7 +214,7 @@
                             "lhs": {
                               "spellExpectedHealing": {
                                 "spellId": {
-                                  "spellId": 25292
+                                  "spellId": 10329
                                 },
                                 "targetUnit": {
                                   "type": "MostHurt"
@@ -237,7 +237,7 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 25292
+                        "spellId": 10329
                       },
                       "target": {
                         "type": "MostHurt"
@@ -262,7 +262,7 @@
                                   "lhs": {
                                     "spellExpectedHealing": {
                                       "spellId": {
-                                        "spellId": 25292
+                                        "spellId": 10329
                                       },
                                       "targetUnit": {
                                         "type": "MostHurt"

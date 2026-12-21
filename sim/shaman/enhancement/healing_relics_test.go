@@ -39,7 +39,7 @@ func TestOrcShamanHealingRelics(t *testing.T) {
 		spell        func(*EnhancementShaman) *core.Spell
 		tidalPercent float64
 	}{
-		{"Healing Wave 10", func(e *EnhancementShaman) *core.Spell { return e.HealingWave[10] }, 0.95},
+		{"Healing Wave 9", func(e *EnhancementShaman) *core.Spell { return e.HealingWave[9] }, 0.95},
 		{"Healing Wave 6", func(e *EnhancementShaman) *core.Spell { return e.HealingWave[6] }, 0.95},
 		{"Lesser Healing Wave 6", func(e *EnhancementShaman) *core.Spell { return e.LesserHealingWave[6] }, 1},
 		{"Chain Heal 3", func(e *EnhancementShaman) *core.Spell { return e.ChainHeal[3] }, 1},
@@ -77,8 +77,8 @@ func TestOrcShamanTotemOfTides(t *testing.T) {
 		}
 	}
 	for name, spells := range map[string][2]*core.Spell{
-		"Healing Wave 10": {plain.HealingWave[10], tides.HealingWave[10]},
-		"Chain Heal 3":    {plain.ChainHeal[3], tides.ChainHeal[3]},
+		"Healing Wave 9": {plain.HealingWave[9], tides.HealingWave[9]},
+		"Chain Heal 3":   {plain.ChainHeal[3], tides.ChainHeal[3]},
 	} {
 		if a, b := spells[0].Cost.GetCurrentCost(), spells[1].Cost.GetCurrentCost(); math.Abs(a-b) > 0.01 {
 			t.Errorf("Totem of Tides: %s costs %.2f, want %.2f", name, b, a)

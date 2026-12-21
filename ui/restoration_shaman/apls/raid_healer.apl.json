@@ -68,7 +68,7 @@
       "action": {
         "castSpell": {
           "spellId": {
-            "spellId": 25357
+            "spellId": 10396
           },
           "target": {
             "type": "LowestHealth"
@@ -394,7 +394,7 @@
       "action": {
         "castSpell": {
           "spellId": {
-            "spellId": 25357
+            "spellId": 10396
           },
           "target": {
             "type": "MostHurt"
@@ -413,7 +413,7 @@
             "rhs": {
               "spellExpectedHealing": {
                 "spellId": {
-                  "spellId": 25357
+                  "spellId": 10396
                 },
                 "targetUnit": {
                   "type": "MostHurt"
