@@ -65,6 +65,11 @@ func TestOrcShamanLightningMastery(t *testing.T) {
 		if !chain.CD.IsReady(sim) {
 			t.Errorf("Chain Lightning is on cooldown under Lightning Mastery, ready at %s", chain.CD.ReadyAt())
 		}
+		// No cast spends the buff (Forever logs): it is still up after the first one.
+		if !aura.IsActive() {
+			t.Errorf("a cast spent Lightning Mastery's buff")
+		}
+		checkCasts(sim, "after a cast under Lightning Mastery", 2000*time.Millisecond)
 		castNow(t, sim, enh, chain)
 	})
 	at(sim, 17, func(sim *core.Simulation) {
