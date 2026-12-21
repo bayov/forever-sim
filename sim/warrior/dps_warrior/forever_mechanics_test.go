@@ -741,6 +741,49 @@ func TestForeverWarriorSweepingStrikesKeepsCharges(t *testing.T) {
 	}
 }
 
+// TestForeverWarriorSweepingStrikesWhirlwindUsesOneCharge checks that under Forever a Whirlwind
+// that hits two targets uses one charge, and copies the normalized hit (Warcraft Logs, 2026-12-21).
+func TestForeverWarriorSweepingStrikesWhirlwindUsesOneCharge(t *testing.T) {
+	sim, war := newForeverWarriorTargets(t, "00000000000010000", 991016, 0, 2)
+	war.AutoAttacks.CancelAutoSwing(sim)
+	ss := war.GetAura("Sweeping Strikes")
+	ss.Activate(sim)
+	first := sim.Encounter.TargetUnits[0]
+	whirlwind := war.Whirlwind.Spell
+	whirlwind.ApplyEffects(sim, first, whirlwind)
+
+	landed := int32(0)
+	for _, metrics := range whirlwind.SpellMetrics() {
+		landed += metrics.Hits + metrics.Crits
+	}
+	if landed != 2 {
+		t.Fatalf("Whirlwind landed %d hits, want 2", landed)
+	}
+	if got := ss.GetStacks(); got != 4 {
+		t.Errorf("Sweeping Strikes has %d charges after a Whirlwind on two targets, want 4", got)
+	}
+}
+
+// TestForeverWarriorSweepingStrikesExecuteOnHealthyTarget checks that under Forever an Execute's
+// copy onto a target above execute range is the normalized hit (Warcraft Logs, 2026-12-21).
+func TestForeverWarriorSweepingStrikesExecuteOnHealthyTarget(t *testing.T) {
+	sim, war := newForeverWarriorTargets(t, "00000000000010000", 991016, 0, 2)
+	war.AutoAttacks.CancelAutoSwing(sim)
+	war.GetAura("Sweeping Strikes").Activate(sim)
+	first, second := sim.Encounter.TargetUnits[0], sim.Encounter.TargetUnits[1]
+	// The fight starts above execute range, so only a direct call makes an Execute here.
+	execute := war.Execute.Spell
+	for i := 0; i < 5; i++ {
+		execute.ApplyEffects(sim, first, execute)
+	}
+
+	normalized := war.GetSpell(core.ActionID{SpellID: 26654}).SpellMetrics()[second.UnitIndex].TotalDamage
+	copied := war.GetSpell(core.ActionID{SpellID: 12723}).SpellMetrics()[second.UnitIndex].TotalDamage
+	if normalized <= 0 || copied != 0 {
+		t.Errorf("an Execute onto a healthy target did %.0f normalized and %.0f copied damage, want only normalized", normalized, copied)
+	}
+}
+
 // TestForeverWarriorRageGainThreat checks the Forever rage threat the owner measured in game
 // (wowsims/forever 913a5bcf69, 6067c8469d): 5 threat a Rage, times the threat multiplier when the
 // Rage comes, split between the targets in combat; none from Charge, from hits dealt or taken, or

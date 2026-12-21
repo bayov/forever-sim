@@ -516,9 +516,9 @@ func TestForeverHunterCritPerAgility(t *testing.T) {
 	}
 }
 
-// Summon Hawk's hawk, wowsims/forever's log fit after the 2026-11-10 hotfix (EV-0073): a 2.5 sec swing
-// of 0.153 of the creature dps over the swing before Unleashed Fury 5/5 and Focused Fire 2/2, 22%
-// either side, at 60 × 1.15 × 1.02 attack power a point of dps, on 80% of the hunter's ranged attack
+// Summon Hawk's hawk, the Warcraft Logs fit of 2026-12-21 after the 2026-12-04 class tuning: a 2.5 sec
+// swing of 0.121 of the creature dps over the swing before Unleashed Fury 5/5 and Focused Fire 2/2, 20%
+// either side, at 98.4 × 1.15 × 1.02 attack power a point of dps, on 80% of the hunter's ranged attack
 // power plus 14 a point of the main hand's dps; the hunter's crit plus Ferocity whole (the tamed
 // pet's), its hit taking misses, dodges and parries off alike, none of its expertise (EV-0074);
 // Unleashed Fury and the hunter's damage done at the summon. The dive lands and the hawk appears
@@ -554,11 +554,11 @@ func TestSummonHawkHawks(t *testing.T) {
 	hawk1, hawk2 := hunter.hawks[0], hunter.hawks[1]
 
 	mh := hawk1.AutoAttacks.MH()
-	if avg := 0.153 * 60.4529 * 2.5 / (1.15 * 1.02); math.Abs(mh.BaseDamageMin-avg*0.78) > 1e-9 || math.Abs(mh.BaseDamageMax-avg*1.22) > 1e-9 {
-		t.Errorf("hawk swing %.2f to %.2f, want %.2f to %.2f", mh.BaseDamageMin, mh.BaseDamageMax, avg*0.78, avg*1.22)
+	if avg := 0.121 * 60.4529 * 2.5 / (1.15 * 1.02); math.Abs(mh.BaseDamageMin-avg*0.8) > 1e-9 || math.Abs(mh.BaseDamageMax-avg*1.2) > 1e-9 {
+		t.Errorf("hawk swing %.2f to %.2f, want %.2f to %.2f", mh.BaseDamageMin, mh.BaseDamageMax, avg*0.8, avg*1.2)
 	}
-	if mh.SwingSpeed != 2.5 || math.Abs(mh.AttackPowerPerDPS-60*1.15*1.02) > 1e-9 {
-		t.Errorf("hawk swings every %v sec at %v attack power a point of dps, want 2.5 and 70.38", mh.SwingSpeed, mh.AttackPowerPerDPS)
+	if mh.SwingSpeed != 2.5 || math.Abs(mh.AttackPowerPerDPS-98.4*1.15*1.02) > 1e-9 {
+		t.Errorf("hawk swings every %v sec at %v attack power a point of dps, want 2.5 and 115.43", mh.SwingSpeed, mh.AttackPowerPerDPS)
 	}
 
 	summon(0)

@@ -19,6 +19,12 @@ import (
 // attack power a tick, 10% over the five ticks (rank 8, 49056: "[(Ranged Attack Power * (2 / 100) +
 // 377) * 5] Fire damage", the 10% Burning Crusade's patch 2.3.0 added); High twice that. The sim
 // takes Expected, read when the trap goes off. Under Forever only.
+//
+// Warcraft Logs, 2026-12-21 (272 level 60 ticks, 6 players): a tick is 138 + 1.65% of the log's
+// attackPower, but that field is not the ranged attack power itself. It moves one for one with it
+// (Aspect of the Hawk +110, Trueshot Aura 90, Agility 2 a point), yet Auto Shot's damage and the
+// gear and buffs both put the ranged attack power near 0.7 of it, where the share would be up to
+// about 2.6%. So the logs bound the share at 1.65 to 2.6% and 2% stays.
 const ImmolationTrapRAPPerTick = 0.02
 
 func (hunter *Hunter) getImmolationTrapConfig(rank int, timer *core.Timer) core.SpellConfig {

@@ -48,7 +48,8 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 		},
 	})
 
-	// Procs from WW, also Execute? https://www.wowhead.com/classic/spell=26654/sweeping-strikes
+	// Whirlwind's copy, and under Forever an Execute's onto a target above execute range:
+	// https://www.wowhead.com/classic/spell=26654/sweeping-strikes
 	//
 	// Under Forever the normalized hit has the melee DefenseType and is a main-hand special, so the
 	// main hand's chance-on-hit weapons roll on it (R-0042, EV-0007: 0.83 of the white hit rate).
@@ -73,11 +74,17 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 
 	// Forever's Sweeping Strikes lasts 20 sec (client row 12292, DurationMs 20000; Wowhead's Forever
 	// buff tooltip reads "20 seconds remaining").
+	// The last Whirlwind cast that used a charge, by its time.
+	whirlwindSpentAt := core.NeverExpires
+
 	ssAura := warrior.RegisterAura(core.Aura{
 		Label:     "Sweeping Strikes",
 		ActionID:  actionID,
 		Duration:  core.TernaryDuration(warrior.Env.IsForever(), time.Second*20, time.Second*10),
 		MaxStacks: 5,
+		OnReset: func(aura *core.Aura, sim *core.Simulation) {
+			whirlwindSpentAt = core.NeverExpires
+		},
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			aura.SetStacks(sim, 5)
 		},
@@ -86,24 +93,42 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 				return
 			}
 
-			var spellToUse *WarriorSpell
-			if spell.SpellCode == SpellCode_WarriorWhirlwind {
-				spellToUse = hitSpecialNormalized
-			} else {
+			// Both hands' Whirlwind hits are spell 1680.
+			whirlwind := spell.SpellID == 1680
+			// Under Forever a Whirlwind uses one charge however many targets it hits (Warcraft Logs,
+			// 2026-12-21: 31 casts landing on two or more targets used one, none more, where Cleave's
+			// two hits used one each on 17 of 29). Classic's uses one a target.
+			if whirlwind && warrior.Env.IsForever() && whirlwindSpentAt == sim.CurrentTime {
+				return
+			}
+
+			target := warrior.sweepingStrikesTarget(sim, result.Target)
+			if target == nil {
+				// "Sweeping Strikes no longer loses charges if no second target is hit"
+				// (Blizzard hotfixes of 2026-11-10).
+				if !warrior.Env.IsForever() {
+					aura.RemoveStack(sim)
+				}
+				return
+			}
+
+			// Under Forever an Execute's copy onto a target above execute range is the normalized
+			// hit, as Whirlwind's (Warcraft Logs, 2026-12-21: 9 of 9 Executes with the second
+			// target above 20% health; 5 of 5 below it copied the Execute).
+			executeOnHealthy := warrior.Env.IsForever() && spell.SpellCode == SpellCode_WarriorExecute && !sim.InExecuteRange(target, 20)
+
+			spellToUse := hitSpecialNormalized
+			if !whirlwind && !executeOnHealthy {
 				curDmg = result.Damage
 				curDmg /= result.ResistanceMultiplier // Undo armor reduction to get the raw damage value.
 				spellToUse = hitSchoolDamagWithValue
 			}
-
-			if target := warrior.sweepingStrikesTarget(sim, result.Target); target != nil {
-				spellToUse.Cast(sim, target)
-				spellToUse.SpellMetrics()[target.UnitIndex].Casts--
-			} else if warrior.Env.IsForever() {
-				// "Sweeping Strikes no longer loses charges if no second target is hit"
-				// (Blizzard hotfixes of 2026-11-10).
-				return
+			if whirlwind {
+				whirlwindSpentAt = sim.CurrentTime
 			}
 
+			spellToUse.Cast(sim, target)
+			spellToUse.SpellMetrics()[target.UnitIndex].Casts--
 			aura.RemoveStack(sim)
 		},
 	})
