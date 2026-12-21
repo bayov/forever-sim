@@ -109,7 +109,21 @@ func (ur UnitReference) seenCurrentHealth(unit *Unit) float64 {
 // MostHurtAmong is the living player in units missing the most health, leaving out skip, for a
 // heal that jumps (Chain Heal). Nil when nobody else is hurt.
 func MostHurtAmong(units []*Unit, skip ...*Unit) *Unit {
-	var best *Unit
+	best, _ := mostHurtAmong(units, skip)
+	return best
+}
+
+// MostHurtOrFullAmong is MostHurtAmong, or when nobody else is hurt, the first living player in
+// units, at full health: a Chain Heal jumps to someone in reach even at full health (below).
+func MostHurtOrFullAmong(units []*Unit, skip ...*Unit) *Unit {
+	best, full := mostHurtAmong(units, skip)
+	if best == nil {
+		return full
+	}
+	return best
+}
+
+func mostHurtAmong(units []*Unit, skip []*Unit) (best, full *Unit) {
 	bestMissing := 0.0
 outer:
 	for _, player := range units {
@@ -121,9 +135,63 @@ outer:
 				continue outer
 			}
 		}
+		if full == nil {
+			full = player
+		}
 		if missing := player.MaxHealth() - player.CurrentHealth(); missing > bestMissing {
 			best, bestMissing = player, missing
 		}
 	}
-	return best
+	return best, full
+}
+
+// The heals that jump reach this far from the player they jump from (yards): Chain Heal's jump
+// radius and Prayer of Mending's (the client's radius indexes, docs/healing_sim.md).
+const (
+	ChainHealJumpYards       = 12.5
+	PrayerOfMendingJumpYards = 20
+)
+
+// ReachShare is the share of the other players within yards of a player in this fight: the
+// encounter's measured share for the nearest distance it has at or past yards (Encounter.reach),
+// and 1, the whole raid, when the encounter leaves it unset or yards is past 30.
+//
+// [logs: Forever] measured per boss in tools/encounters (HR7, 2026-12-21): the positions of everyone
+// healed within a second of each other, every 2 s over 40 kills.
+func (encounter *Encounter) ReachShare(yards float64) float64 {
+	r := encounter.Reach
+	if r == nil {
+		return 1
+	}
+	var share float64
+	switch {
+	case yards <= 12.5:
+		share = r.Yards_12_5
+	case yards <= 20:
+		share = r.Yards_20
+	case yards <= 30:
+		share = r.Yards_30
+	}
+	if share <= 0 || share >= 1 {
+		return 1
+	}
+	return share
+}
+
+// InReach is the units within yards of from, as the encounter's reach share draws them: from
+// itself, and each other unit at random with the share's chance, one roll each in units' order (so
+// every call draws as many). With a share of 1 it is units as given and draws nothing, so a fight
+// that leaves reach unset plays as before. buf is reused for the result.
+func (sim *Simulation) InReach(from *Unit, units []*Unit, yards float64, buf []*Unit) []*Unit {
+	share := sim.Encounter.ReachShare(yards)
+	if share >= 1 {
+		return units
+	}
+	buf = buf[:0]
+	for _, unit := range units {
+		if unit == from || sim.RandomFloat("Heal Reach") < share {
+			buf = append(buf, unit)
+		}
+	}
+	return buf
 }
