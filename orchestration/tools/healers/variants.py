@@ -115,7 +115,12 @@ SWITCHES = {
         'hw_lowest': 'hw_low=0.5',                   # Healing Wave 8 on the lowest under 50% (the logs' 7%)
         'lhw_lowest': 'lhw_low=0.5',                 # Lesser Healing Wave 6 the same (the logs' 4%)
         'rt_gated': 'rt_mh_low=0.8',                 # the most hurt's Riptide only under 80% (fewer Riptides)
-        'rt_tank_only': 'rt_mh=0',
+        'fast_25': 'fast=0.25',                      # the fast heal under 25% (HS7: +2.7% at 300, not held at 800)
+        'mt_50': 'mt=0.5',
+        'hw_gate_45': 'hw_gate=0.45',
+        'insight': 'mh_enchant=1248757',             # Insight for Mighty Intellect
+        'no_flask': 'cons_flask=FlaskUnknown',       # the validity check: Distilled Wisdom's 2,000 mana
+        'lmo': 'cons_mainHandImbue=LesserManaOil',
     },
     'shaman_restoration_raid': {
         'ch2_first': 'ch=2,3,1',
@@ -123,6 +128,9 @@ SWITCHES = {
         'hw_lowest': 'hw_low=0.5',
         'lhw_lowest': 'lhw_low=0.5',
         'rt_gated': 'rt_mh_low=0.8',
+        'ch_55': 'ch_scale=0.55',
+        'insight': 'mh_enchant=1248757',
+        'no_flask': 'cons_flask=FlaskUnknown',
     },
 }
 # StopCast for every preset (the hook HS1 makes the bench read).
@@ -181,7 +189,7 @@ def request(preset, extra):
         knobs.update(generic(p, parse(extra)))
         p['rotation'] = druid.build(role, knobs)
     elif preset.startswith('shaman_restoration'):
-        p['rotation'] = shaman.apply(p['rotation'], generic(p, parse(extra)))
+        p['rotation'] = shaman.apply(p['rotation'], shaman.player(p, generic(p, parse(extra))))
     else:
         raise SystemExit('no preset %s' % preset)
     return req

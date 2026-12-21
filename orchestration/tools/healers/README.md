@@ -37,7 +37,8 @@ every shipped preset, for the re-tunes (HS4-HS7) to screen.
   `pwsmh`, `pwstanks`, `pwstanksgate`, beside its older `order`, `pws`, `share`, `gate` ...), druid_restoration_apl.py
   (`wg_first`, `rj_first`, `tank_wg`), paladin_holy_requests.py (`fol_fit`, `vigil_target`), and
   shaman_restoration_variants.py, which edits the shaman's hand-kept APL (`ch`, `ch_scale`, `chR_scale`, `hw_low`,
-  `lhw_low`, `rt_mh_low`, `rt_mh`). The shipped knobs come from priest_tuning/presets.sh, `DRUID_SHIPPED` in
+  `lhw_low`, `rt_mh_low`, `rt_mh`; HS7's `tank`, `lhw_mana`, `lhw_gate`, `hw_gate`, `hw_ranks`, `mt`, `ns`, `fast`,
+  `ws`, `ch_before_hw`, and `mh_enchant` on the player). The shipped knobs come from priest_tuning/presets.sh, `DRUID_SHIPPED` in
   variants.py, the paladin generator's defaults and the shaman's request.
 - `screen.py PRESET [SWITCH ...] [--roles tank,raid] [--bosses ...] [--iters 300] [--seed 101] [--out DIR]` runs
   healbench -carry on each role and boss with the base and every variant together (the same fights), and prints each

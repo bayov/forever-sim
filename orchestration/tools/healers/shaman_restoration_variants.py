@@ -15,10 +15,26 @@ The knobs (all off by default):
   Riptides: the logs' 11% of single-target waves. lhw_low=X the same with Lesser Healing Wave 6.
 - rt_mh_low=X: the Riptide at the most hurt only once they are under X health (the logs' 16.5 Riptides a kill
   against the sim's 25.8); rt_mh=0 drops it (the tank healer keeps its Riptide on the tank).
+
+The re-tune's knobs (HS7, 2026-12-21):
+
+- tank=mh|low: the tank healer's lines at the first tank (Tank 0) aim at the most hurt (mh) or the lowest (low) of
+  its assignment instead, both tanks in the bench's tank role, where the tanks trade the boss; a Riptide line left
+  the same as the one after it is dropped.
+- lhw_mana=X: the tank healer's Lesser Healing Wave line's mana floor (shipped 0.5; 0 casts it at any mana, off drops it);
+  lhw_gate=X also waits until its target misses X of its heal.
+- hw_gate=X: the tank healer's Healing Wave lines' share of the heal the target must miss (shipped 0.6);
+  hw_ranks=9,8,6 those lines' ranks, in order; rhw_ranks=9,8 the raid healer's.
+- mt=X: Mana Tide Totem at X mana (shipped 0.35); ns=X: Nature's Swiftness when its unit is under X health;
+  fast=X: the fast heal's (Lesser Healing Wave 6 at the lowest) health line (shipped 0.35); ws=X: Water Shield only
+  below X mana (1 always).
+- ch_before_hw=1: the tank healer's Chain Heal lines before its Healing Wave lines (Chain Heal at a tank under the
+  healer's Riptide heals it 50% more and jumps to the other).
+- mh_enchant=ID: the main hand's enchant (Insight is 1248757), a player knob (`player`).
 """
 import copy, json, sys
 
-HW = {10: 25357, 9: 10396, 8: 10395, 7: 8005, 6: 959}
+HW = {9: 10396, 8: 10395, 7: 8005, 6: 959, 5: 913}  # rank 10 (25357) is an Ahn'Qiraj book's, out under Forever
 LHW = {6: 10468, 5: 10467, 4: 10466}
 CH = {3: 10623, 2: 10622, 1: 1064}
 RIPTIDE = 1239243
@@ -62,6 +78,133 @@ def below(unit, x):
     return {'cmp': {'op': 'OpLt', 'lhs': {'currentHealthPercent': {'sourceUnit': unit}}, 'rhs': const(x)}}
 
 
+def player(p, knobs):
+    """The knobs that change the player rather than the rotation; the rest are returned."""
+    rest = dict(knobs)
+    if 'mh_enchant' in rest:
+        p['equipment']['items'][14]['enchant'] = int(rest.pop('mh_enchant'))
+    return rest
+
+
+def walk(node, fn):
+    """Calls fn on every dict in an APL node, depth first."""
+    if isinstance(node, dict):
+        fn(node)
+        for v in node.values():
+            walk(v, fn)
+    elif isinstance(node, list):
+        for v in node:
+            walk(v, fn)
+
+
+def cond_and(item, extra):
+    c = item['action'].get('condition')
+    item['action']['condition'] = {'and': {'vals': [c, extra]}} if c else extra
+
+
+def mana_line(item):
+    """The const of a line's `currentManaPercent` comparison, or None."""
+    found = []
+    walk(item['action'].get('condition', {}),
+         lambda d: found.append(d) if 'cmp' in d and 'currentManaPercent' in d['cmp'].get('lhs', {}) else None)
+    return found[0]['cmp']['rhs']['const'] if found else None
+
+
+def health_line(item):
+    found = []
+    walk(item['action'].get('condition', {}),
+         lambda d: found.append(d) if 'cmp' in d and 'currentHealthPercent' in d['cmp'].get('lhs', {}) else None)
+    return found[0]['cmp']['rhs']['const'] if found else None
+
+
+def scale_of(item, x):
+    """Sets the share of the heal a missing-health gate waits for (adds the multiply if the gate has none)."""
+    cmp = item['action']['condition']['cmp']
+    if 'math' in cmp['rhs']:
+        cmp['rhs']['math']['rhs'] = const(x)
+    else:
+        cmp['rhs'] = {'math': {'op': 'OpMul', 'lhs': cmp['rhs'], 'rhs': const(x)}}
+
+
+def retune(pl, knobs):
+    """The HS7 knobs (see the module's text)."""
+    if 'tank' in knobs:
+        to = {'mh': 'MostHurt', 'low': 'LowestHealth'}[knobs['tank']]
+
+        def fix(d):
+            if d.get('type') == 'Tank':
+                d.clear()
+                d['type'] = to
+        for it in pl:
+            walk(it['action'], fix)
+            if 'notes' in it:
+                it['notes'] = it['notes'].replace('the tank', 'the most hurt tank' if to == 'MostHurt' else 'the lowest tank')
+        seen, keep = set(), []
+        for it in pl:
+            key = json.dumps(it['action'], sort_keys=True)
+            if spell_of(it) == RIPTIDE and key in seen:
+                continue
+            seen.add(key)
+            keep.append(it)
+        pl[:] = keep
+    lhw = [it for it in pl if spell_of(it) == LHW[6] and 'currentManaPercent' in json.dumps(it['action'].get('condition', {}))]
+    if knobs.get('lhw_mana') == 'off':
+        pl[:] = [it for it in pl if not any(it is x for x in lhw)]
+        lhw = []
+    elif 'lhw_mana' in knobs:
+        for it in lhw:
+            if float(knobs['lhw_mana']) <= 0:
+                it['action'].pop('condition')
+            else:
+                mana_line(it)['val'] = knobs['lhw_mana']
+    if 'lhw_gate' in knobs:
+        for it in lhw:
+            t = it['action']['castSpell']['target']
+            cond_and(it, {'cmp': {'op': 'OpGe', 'lhs': {'healthMissing': {'sourceUnit': dict(t)}}, 'rhs': {'math': {
+                'op': 'OpMul', 'lhs': {'spellExpectedHealing': {'spellId': {'spellId': LHW[6]}, 'targetUnit': dict(t)}},
+                'rhs': const(knobs['lhw_gate'])}}}})
+    hw_ids = set(HW.values())
+    gated_hw = [i for i, it in enumerate(pl) if spell_of(it) in hw_ids and 'healthMissing' in json.dumps(it['action'].get('condition', {}))]
+    if 'hw_gate' in knobs:
+        for i in gated_hw:
+            scale_of(pl[i], float(knobs['hw_gate']))
+    for key in ('hw_ranks', 'rhw_ranks'):
+        if key in knobs and gated_hw:
+            tmpl = pl[gated_hw[0]]
+            new = []
+            for n, r in enumerate(int(x) for x in knobs[key].split(',')):
+                it = json.loads(json.dumps(tmpl).replace('"spellId": %d' % spell_of(tmpl), '"spellId": %d' % HW[r]))
+                it['notes'] = 'Healing Wave rank %d%s' % (r, tmpl['notes'][tmpl['notes'].find(' at'):] if n == 0 else '.')
+                new.append(it)
+            pl[gated_hw[0]:gated_hw[-1] + 1] = new
+            gated_hw = list(range(gated_hw[0], gated_hw[0] + len(new)))
+    if 'ch_before_hw' in knobs and gated_hw:
+        ch = [it for it in pl if spell_of(it) in CH.values()]
+        rest = [it for it in pl if spell_of(it) not in CH.values()]
+        at = rest.index(pl[gated_hw[0]])
+        pl[:] = rest[:at] + ch + rest[at:]
+    for key, sid in (('mt', 1325256), ('ws', 408510)):
+        if key not in knobs:
+            continue
+        for it in pl:
+            if spell_of(it) != sid:
+                continue
+            c = mana_line(it)
+            if c is not None and float(knobs[key]) >= 1 and 'and' in it['action']['condition']:
+                vals = it['action']['condition']['and']['vals']
+                it['action']['condition'] = vals[0]
+            elif c is not None:
+                c['val'] = knobs[key]
+            elif float(knobs[key]) < 1:
+                cond_and(it, {'cmp': {'op': 'OpLt', 'lhs': {'currentManaPercent': {}}, 'rhs': const(knobs[key])}})
+    for key, test in (('ns', lambda it: spell_of(it) == 16188),
+                      ('fast', lambda it: spell_of(it) == LHW[6] and target_of(it) == 'LowestHealth')):
+        if key in knobs:
+            for it in pl:
+                if test(it) and health_line(it) is not None:
+                    health_line(it)['val'] = knobs[key]
+
+
 def rotation(role, knobs):
     req = json.load(open(REQ[role]))
     rot = copy.deepcopy(req['raid']['parties'][0]['players'][0]['rotation'])
@@ -70,6 +213,7 @@ def rotation(role, knobs):
 
 def apply(rot, knobs):
     pl = rot['priorityList']
+    retune(pl, knobs)
     ch_ids = set(CH.values())
     if 'ch' in knobs or any(key == 'ch_scale' or (key.startswith('ch') and key.endswith('_scale')) for key in knobs):
         at = next(i for i, it in enumerate(pl) if spell_of(it) in ch_ids)
