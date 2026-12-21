@@ -30,7 +30,7 @@ both, and the spell mix side by side.
 `summary` prints per spec (and per role when the healer's healing went mostly on the tanks or on the raid) the
 median and quartiles of each number, the spell mix and the ranks.
 """
-import argparse, collections, json, os, statistics, sys
+import argparse, collections, json, os, re, statistics, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import wcl, wclraid
@@ -72,7 +72,9 @@ def light_fight(code, fid):
     return {'code': code, 'fight': fid, 'encounter': fight['encounterID'], 'actors': actors, 'roles': roles,
             'tanks': {t['id'] for t in roles.get('tanks', [])}, 'deaths': deaths,
             'heal_sources': wclraid.table(code, fid, 'Healing').get('entries', []),
-            'names': {x['gameID']: x['name'] for x in meta['masterData']['abilities']}}
+            # Some reports name their abilities with the rank ("Flash Heal (Rank 7)"): the spell's name is the
+            # name without it, the rank being in the ranks count by spell ID.
+            'names': {x['gameID']: re.sub(r' \(Rank \d+\)$', '', x['name']) for x in meta['masterData']['abilities']}}
 
 
 def intervals(evs, key, start, end):
