@@ -166,6 +166,16 @@ landed) and what the add tanks took by ability (`add_tank_abilities`).
 `--difficulty`, `--encounter` and `--min-size` pick fights as `tank`'s do. `-o` writes what
 `tools/encounters/raid_from_logs.py` puts in the encounter files.
 
+### Healer profiles
+
+`wclheal.py` (its own script: `python3 tools/warcraftlogs/wclheal.py --budget 100 fetch ...`) reads what each healer
+of a boss's kills did: two queries a healer (their events with includeResources, so each cast carries their mana and
+its cost, and the auras on them; `--no-buffs` skips the second, `--light` skips the kill's damage taken and takes
+the tanks from Warcraft Logs' roles). About 3 points a healer with both. `summary` prints per spec and role the
+healing, overheal, crits and ranks by spell, the tanks' share, casts and active time, mana by source and at the end,
+HoT uptime, dispels and auras; `compare` sets them beside `tools/wclsim heal`'s sims of the same healers
+(tools/wclsim/README.md).
+
 ### How procs are counted
 
 `--ability` is the proc's spell IDs and `--type` the event types that count. The default for

@@ -411,9 +411,11 @@ def sim_numbers(s, names):
         sp['eff'] += a['raw'] - a['over']
         sp['eff_tank'] += a['eff_tank']
         sp['ticks'] += a['ticks']
-        # The sim's hits leave its crits out; the log's direct heals count both.
-        sp['hits'] += a['hits'] + a['crits']
-        sp['crits'] += a['crits']
+        # The sim's hits leave its crits out; the log's direct heals count both. A cast that heals
+        # through another action (Prayer of Mending's cast books a hit) counts none.
+        if a['raw'] > 0:
+            sp['hits'] += a['hits'] + a['crits']
+            sp['crits'] += a['crits']
         sp['cast_secs'] += a['cast_secs']
     for sp in spells.values():
         sp['casts'] = sp.pop('casts_timed', 0) or sp.pop('casts_untimed', 0)
