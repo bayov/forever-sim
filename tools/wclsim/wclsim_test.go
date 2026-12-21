@@ -6,6 +6,9 @@ import (
 	"os"
 	"strings"
 	"testing"
+
+	"github.com/wowsims/classic/sim/common"
+	"github.com/wowsims/classic/sim/core"
 )
 
 // The tests read the talent trees, presets and client tables from the repo root, as wclsim does.
@@ -95,5 +98,22 @@ func TestWFEligible(t *testing.T) {
 	ss = &simSwings{Slots: 100} // a two-hander
 	if got := wfEligible(ls, ss); math.Abs(got-(160+30)) > 1e-9 {
 		t.Errorf("two-hander: %v, want 190", got)
+	}
+}
+
+// A log's Insight (client enchant 8216) maps to the sim's Insight through the spell that applies it
+// (1248757), not "not found, left off" (orchestration/tankheal_logs_plan/heal_rules.md, G9).
+func TestInsightEnchantMaps(t *testing.T) {
+	client, err := loadClient()
+	if err != nil {
+		t.Skip(err)
+	}
+	ctx := &context{client: client}
+	weapon := core.ItemsByID[278551] // a healer preset's main hand
+	if weapon.ID == 0 {
+		t.Skip("no item 278551 in the database")
+	}
+	if got, ok := ctx.findEnchant(8216, weapon); !ok || got != common.InsightEffectID {
+		t.Errorf("enchant 8216 on %s maps to %d (%v), want Insight %d", weapon.Name, got, ok, common.InsightEffectID)
 	}
 }

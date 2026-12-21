@@ -12,6 +12,20 @@ import (
 // new Forever enchants (tools/database/forever_enchants.go).
 const RevelationEffectID = 1248805
 
+// InsightEffectID is Forever's Enchant Weapon - Insight (client enchant 8216), by its spell ID like
+// the other new Forever enchants.
+const InsightEffectID = 1248757
+
+// Insight's proc (client 1.60.1.71346: enchant 8216 casts 1248758, aura 42 that triggers 1299796).
+const (
+	InsightICD      = 45 * time.Second // ProcCategoryRecovery 45000
+	InsightDuration = 10 * time.Second // 1299796's DurationIndex 1
+	InsightBuffID   = 1299796
+)
+
+// InsightProcChance is Insight's chance a roll (SpellAuraOptions ProcChance 35). Tests set it to 1.
+var InsightProcChance = 0.35
+
 // RevelationProcChance, when 0 or more, replaces Revelation's chance for every class (rotopt's
 // -revelation-chance). Below 0 the sim uses RevelationClassChance.
 var RevelationProcChance = -1.0
@@ -304,6 +318,84 @@ func init() {
 			w.BaseDamageMax += damage
 		})
 	}
+
+	// Forever's Weapon - Insight (Enchanting 140): a spell of ours that lands may double our Spirit
+	// for 10 sec (1299796: aura 137, MOD_TOTAL_STAT_PERCENTAGE, +100%, misc B 16 = Spirit), 35% a
+	// time, at most once in 45 sec (client 1.60.1.71346, 1248758's SpellAuraOptions).
+	//
+	// What rolls it: 1248758's ProcTypeMask 0x14000 is a helpful (0x4000) or harmful (0x10000) magic
+	// spell we deal, with no hit mask, so one that lands, and not a periodic tick (0x40000, not in the
+	// mask). The game rolls once a target the spell lands on, so a Chain Heal or Prayer of Healing
+	// rolls for each player it heals. In the sim that is:
+	//   - each direct heal of a heal spell (OnHealDealt), one roll a target;
+	//   - each landed direct hit of a damage spell, a debuff's application too (OnSpellHitDealt),
+	//     not melee or ranged attacks;
+	//   - a helpful heal spell that lands with no direct heal (a HoT's application, Power Word: Shield,
+	//     Prayer of Mending on its first target), one roll as its cast completes.
+	// Spells cast by a proc (SpellFlagPassiveSpell: Prayer of Mending's jumps, item procs) roll
+	// nothing: an aura's proc does not trigger another without the client's "can proc from procs"
+	// attribute. Warcraft Logs: 64 of 99 Forever raid healers wear it, with 14-19% uptime
+	// (orchestration/tankheal_logs_plan/heal_rules.md, G9).
+	core.AddWeaponEffect(InsightEffectID, func(agent core.Agent, _ proto.ItemSlot) {
+		character := agent.GetCharacter()
+		if character.HasAura("Insight Weapon") {
+			return // On the other weapon too. They share the buff.
+		}
+		spirit := character.NewDynamicMultiplyStat(stats.Spirit, 2)
+		buff := character.RegisterAura(core.Aura{
+			Label:    "Insight",
+			ActionID: core.ActionID{SpellID: InsightBuffID},
+			Duration: InsightDuration,
+			OnGain: func(aura *core.Aura, sim *core.Simulation) {
+				aura.Unit.EnableDynamicStatDep(sim, spirit)
+			},
+			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+				aura.Unit.DisableDynamicStatDep(sim, spirit)
+			},
+		})
+		icd := core.Cooldown{Timer: character.NewTimer(), Duration: InsightICD}
+		roll := func(sim *core.Simulation) {
+			if icd.IsReady(sim) && sim.Proc(InsightProcChance, "Insight") {
+				icd.Use(sim)
+				buff.Activate(sim)
+			}
+		}
+		ours := func(spell *core.Spell) bool {
+			return !spell.Flags.Matches(core.SpellFlagPassiveSpell|core.SpellFlagNoProcs) &&
+				!spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged)
+		}
+		// The last moment each spell rolled by its hits, so its cast doesn't roll again.
+		rolledAt := map[*core.Spell]time.Duration{}
+		hit := func(sim *core.Simulation, spell *core.Spell) {
+			rolledAt[spell] = sim.CurrentTime
+			roll(sim)
+		}
+		core.MakePermanent(character.RegisterAura(core.Aura{
+			Label: "Insight Weapon",
+			OnReset: func(aura *core.Aura, sim *core.Simulation) {
+				clear(rolledAt)
+			},
+			OnHealDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if ours(spell) && spell.ProcMask.Matches(core.ProcMaskSpellHealing) && result.Landed() {
+					hit(sim, spell)
+				}
+			},
+			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if ours(spell) && result.Landed() && !spell.Flags.Matches(core.SpellFlagHelpful) &&
+					(spell.ProcMask.Matches(core.ProcMaskSpellDamage) || spell.DefenseType == core.DefenseTypeMagic) {
+					hit(sim, spell)
+				}
+			},
+			// A spell's effects come before its cast completes, so a heal that healed has rolled.
+			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+				if ours(spell) && spell.Flags.Matches(core.SpellFlagHelpful) && spell.ProcMask.Matches(core.ProcMaskSpellHealing) {
+					if at, ok := rolledAt[spell]; !ok || at != sim.CurrentTime {
+						roll(sim)
+					}
+				}
+			},
+		}))
+	})
 
 	// Forever's Weapon - Revelation (Enchanting 140): a direct spell hit that lands but does not
 	// crit has a chance to give Revelation, whose one charge gives the next spell the wearer casts
