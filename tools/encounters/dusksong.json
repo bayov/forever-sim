@@ -17,7 +17,7 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The longest single-tank fight of the Hyjal kills: one tank (1 or 2 in the logs, 74% of the kill on the main tank), so no tank swaps. Rupture stacks to 5 in the client; the logs' tanks carried about 1.6, which the two bleed events give. Her first minute, before the Stormwraith comes (Shoot, Ricochet, Rain of Arrows on the raid, Shoot and Charged Shot on whoever holds her), is the raid side's; her Shoot and Charged Shot on the main tank are on the tank side. The tank bench's tanks don't die here on the file's healing, as the logs' main tanks (4 warriors, 2 paladins) didn't in 6 kills. The raid side leaves out Ruination (unhealable, 11 deaths in 2 kills) and Charged Shot on the non-tanks (raidSource). The add tanks (2 of the 6 kills gave Sylvestris a tank of her own) took 84 a second landed, 242 unmitigated, over every kill's time: addTank has it as events with who Tanks for a bench with a tank for her; the tank bench's one tank leaves it out.",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,760 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The longest single-tank fight of the Hyjal kills: one tank (1 or 2 in the logs, 74% of the kill on the main tank), so no tank swaps. Rupture stacks to 5 in the client; the logs' tanks carried about 1.6, which the two bleed events give. Her first minute, before the Stormwraith comes (Shoot, Ricochet, Rain of Arrows on the raid, Shoot and Charged Shot on whoever holds her), is the raid side's; her Shoot and Charged Shot on the main tank are on the tank side. The tank bench's tanks don't die here on the file's healing, as the logs' main tanks (4 warriors, 2 paladins) didn't in 6 kills. The raid side leaves out Ruination (unhealable, 11 deaths in 2 kills) and Charged Shot on the non-tanks (raidSource). The add tanks (2 of the 6 kills gave Sylvestris a tank of her own) took 84 a second landed, 242 unmitigated, over every kill's time: addTank has it as events with who Tanks for a bench with a tank for her; the tank bench's one tank leaves it out.",
  "encounter": {
   "duration": 240,
   "durationVariation": 36,
@@ -55,7 +55,7 @@
      0,
      0,
      0,
-     3625,
+     3760,
      0,
      0,
      0,

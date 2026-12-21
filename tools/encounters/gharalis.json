@@ -17,7 +17,7 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank_dec16.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. Two tanks trade him (tankSwaps: 2 swaps a kill, a tank holding him about 28 s), and he melees in stretches of about 11 s with gaps of about 6 s between them (and one of 40 s or so), 90 s of a 210 s kill; the tank bench's fight is one tank's stretch on him (duration, the median of each kill's longest), from a full health bar (the logs' tanks took him back at 96% health, the median). Holding him for the main tank's whole time on him (66 s) piled two or three bites and their bleeds on one tank with no swap: the bench's tanks died in 80 to 98% of fights, where the logs' main tanks died once in 6 kills (Vicious Bite killed 3 tanks in 6 kills). A bench that sims his whole kill with two tanks reads tankSwaps (the kill's length, the stretches, the gaps, the holds and the health on taking him back) and tankSwapSeconds, the median hold. Rotting Spit is Shadow, as Warcraft Logs and the 1.60.1.71427 client's SpellMisc say (Nature until 2026-12-16, from the tooltip text).",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,755 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. Two tanks trade him (tankSwaps: 2 swaps a kill, a tank holding him about 28 s), and he melees in stretches of about 11 s with gaps of about 6 s between them (and one of 40 s or so), 90 s of a 210 s kill; the tank bench's fight is one tank's stretch on him (duration, the median of each kill's longest), from a full health bar (the logs' tanks took him back at 96% health, the median). Holding him for the main tank's whole time on him (66 s) piled two or three bites and their bleeds on one tank with no swap: the bench's tanks died in 80 to 98% of fights, where the logs' main tanks died once in 6 kills (Vicious Bite killed 3 tanks in 6 kills). A bench that sims his whole kill with two tanks reads tankSwaps (the kill's length, the stretches, the gaps, the holds and the health on taking him back) and tankSwapSeconds, the median hold. Rotting Spit is Shadow, as Warcraft Logs and the 1.60.1.71427 client's SpellMisc say (Nature until 2026-12-16, from the tooltip text).",
  "encounter": {
   "duration": 27,
   "durationVariation": 9,
@@ -55,7 +55,7 @@
      0,
      0,
      0,
-     3625,
+     3755,
      0,
      0,
      0,

@@ -35,7 +35,7 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank_kathris.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The tank side is from 24 kills (logs/forever_hyjal_tank_kathris.json), the raid side from 4 (logs/forever_hyjal_raid.json). Shrouding Bolt stacks: each landed bolt raises the next on that tank by 10% for the rest of the kill (stackMultiplier), as the logs' bolts grew, and it lands while he melees nobody too (inGaps), on the tank he last meleed, at the kill's rate; its share (0.64) stands for the full resists (10 of the main tanks' 28 bolts), which the engine's events can't roll. The logs' tanks died 8 times in 24 kills, 7 to a bolt past 189 s. Two tanks trade him (tankSwaps: 3 swaps a kill, a hold of about 56 s), and he melees only 68 s of a 255 s kill. Shriek (on the main tank twice in 24 kills), Tortured Mind and Haunt reach the tank rarely: each comes once at the logs' first use with a share that lands the logs' rate. On the raid, Shriek came once, at 274 s of the one kill of 4 that had it, after the 261 s median kill: it is moved to 235 s on the share of the raid that makes its damage. His raid damage is the lowest of the Hyjal kills (57 a second landed on each non-tank).",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,740 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The tank side is from 24 kills (logs/forever_hyjal_tank_kathris.json), the raid side from 4 (logs/forever_hyjal_raid.json). Shrouding Bolt stacks: each landed bolt raises the next on that tank by 10% for the rest of the kill (stackMultiplier), as the logs' bolts grew, and it lands while he melees nobody too (inGaps), on the tank he last meleed, at the kill's rate; its share (0.64) stands for the full resists (10 of the main tanks' 28 bolts), which the engine's events can't roll. The logs' tanks died 8 times in 24 kills, 7 to a bolt past 189 s. Two tanks trade him (tankSwaps: 3 swaps a kill, a hold of about 56 s), and he melees only 68 s of a 255 s kill. Shriek (on the main tank twice in 24 kills), Tortured Mind and Haunt reach the tank rarely: each comes once at the logs' first use with a share that lands the logs' rate. On the raid, Shriek came once, at 274 s of the one kill of 4 that had it, after the 261 s median kill: it is moved to 235 s on the share of the raid that makes its damage. His raid damage is the lowest of the Hyjal kills (57 a second landed on each non-tank).",
  "encounter": {
   "duration": 51,
   "durationVariation": 19,
@@ -73,7 +73,7 @@
      0,
      0,
      0,
-     3625,
+     3740,
      0,
      0,
      0,

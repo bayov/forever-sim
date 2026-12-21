@@ -9,6 +9,7 @@ import (
 
 	"github.com/wowsims/classic/sim/common"
 	"github.com/wowsims/classic/sim/core"
+	"github.com/wowsims/classic/sim/core/proto"
 )
 
 // The tests read the talent trees, presets and client tables from the repo root, as wclsim does.
@@ -115,5 +116,52 @@ func TestInsightEnchantMaps(t *testing.T) {
 	}
 	if got, ok := ctx.findEnchant(8216, weapon); !ok || got != common.InsightEffectID {
 		t.Errorf("enchant 8216 on %s maps to %d (%v), want Insight %d", weapon.Name, got, ok, common.InsightEffectID)
+	}
+}
+
+// A tank request takes the log's flask and elixirs from the pull's auras, and keeps the preset's only for a kind the
+// log shows none of (R-ENC): the preset's Natural Precision flask used to ride on every own-gear request.
+func TestTankConsumesFromLog(t *testing.T) {
+	preset := func() *built {
+		return &built{rsr: &proto.RaidSimRequest{Raid: &proto.Raid{Parties: []*proto.Party{{Players: []*proto.Player{{
+			Consumes: &proto.Consumes{Flask: proto.Flask_FlaskOfNaturalPrecision, Food: proto.Food_FoodSmokedDesertDumpling,
+				AgilityElixir: proto.AgilityElixir_ElixirOfTheMongoose, ArmorElixir: proto.ArmorElixir_ElixirOfThePhalanx,
+				HealthElixir: proto.HealthElixir_ElixirOfGreaterFortitude},
+		}}}}}}}
+	}
+	auras := func(names ...string) *record {
+		r := &record{}
+		for _, n := range names {
+			r.AurasAtPull = append(r.AurasAtPull, aura{Name: n})
+		}
+		return r
+	}
+	get := func(b *built) *proto.Consumes { return b.rsr.Raid.Parties[0].Players[0].Consumes }
+
+	b := preset()
+	res := &result{}
+	b.logFlaskElixirsFood(auras("Flask of the Titans", "Greater Armor", "Well Fed"), 50, res)
+	c := get(b)
+	if c.Flask != proto.Flask_FlaskOfTheTitans {
+		t.Errorf("flask %v, want the log's Titans", c.Flask)
+	}
+	if c.ArmorElixir != proto.ArmorElixir_ElixirOfSuperiorDefense || c.AgilityElixir != 0 || c.HealthElixir != 0 {
+		t.Errorf("elixirs %v/%v/%v, want only the log's Greater Armor", c.ArmorElixir, c.AgilityElixir, c.HealthElixir)
+	}
+	if c.Food != proto.Food_FoodSmokedDesertDumpling || len(res.Fallbacks) != 0 {
+		t.Errorf("food %v, fallbacks %v: want the preset's food (Well Fed shown) and no fallback", c.Food, res.Fallbacks)
+	}
+
+	// No flask, no elixir and no Well Fed in the log (but two mapped auras so it is data): the preset's all.
+	b = preset()
+	res = &result{}
+	b.logFlaskElixirsFood(auras("Blessing of Kings", "Blessing of Might"), 50, res)
+	c = get(b)
+	if c.Flask != proto.Flask_FlaskOfNaturalPrecision || c.AgilityElixir != proto.AgilityElixir_ElixirOfTheMongoose ||
+		c.Food != proto.Food_FoodSmokedDesertDumpling {
+		t.Errorf("fell back wrong: flask %v, agility %v, food %v", c.Flask, c.AgilityElixir, c.Food)
+	}
+	if len(res.Fallbacks) != 3 {
+		t.Errorf("fallbacks %v, want flask, elixirs and food", res.Fallbacks)
 	}
 }

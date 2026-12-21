@@ -17,7 +17,7 @@
   "difficulty": "Normal",
   "mined": "tools/encounters/logs/forever_hyjal_tank_dec16.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power and 3,625 armor, as the Classic files had; Forever's own numbers for these aren't measured), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The halves' order isn't kept: each ability comes at the logs' rate over the main tank's time on her (first uses after half of it move to half). Every ability the logs show on the main tank is an event (none spread over the others): an ability under once a main tank's time on her comes once at its first use, with a share that lands the logs' rate, and a share of one that lands as often as the logs' (Umbral Fire: 5 of 9 fully resisted). Two tanks trade her in 5 of the 6 kills (tankSwaps: 3 or 4 swaps a kill, a hold of about 30 s), so tankSwapSeconds.",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,010 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The halves' order isn't kept: each ability comes at the logs' rate over the main tank's time on her (first uses after half of it move to half). Every ability the logs show on the main tank is an event (none spread over the others): an ability under once a main tank's time on her comes once at its first use, with a share that lands the logs' rate, and a share of one that lands as often as the logs' (Umbral Fire: 5 of 9 fully resisted). Two tanks trade her in 5 of the 6 kills (tankSwaps: 3 or 4 swaps a kill, a hold of about 30 s), so tankSwapSeconds.",
  "encounter": {
   "duration": 86,
   "durationVariation": 25,
@@ -56,7 +56,7 @@
      0,
      0,
      0,
-     3625,
+     3010,
      0,
      0,
      0,
