@@ -52,6 +52,8 @@ func main() {
 	only := flag.String("only", "", "sim only the records whose name contains this")
 	variation := flag.Float64("variation", 0, "fight length variation in seconds")
 	flag.BoolVar(&strictUptime, "strict-uptime", false, "in the log-buffs sim, turn in-combat raid buffs off when buff_uptime lacks them even if it has none of the raid's buffs")
+	tankRequests := flag.String("tank-requests", "", "tank mode: -in is tools/warcraftlogs/wcltanks.py's tank records; write each one's tank bench request (its class's tools/tankbench/req at -tank-preset, with the log's gear and talents) to this folder and sim nothing")
+	tankPreset := flag.String("tank-preset", "balanced", "tank mode: the tank bench setup each request starts from (max_threat, balanced, max_survival)")
 	skip := flag.String("skip-specs", "Protection,Restoration,Holy,Discipline,Guardian,Warden,Justicar", "specs left out (tanks and healers)")
 	flag.Parse()
 	if *in == "" {
@@ -85,6 +87,17 @@ func main() {
 	}
 	for _, r := range records {
 		r.KillShamans = max(shamans[fmt.Sprintf("%s:%d", r.Report, r.Fight)], r.RaidComp["Shaman"])
+	}
+	if *tankRequests != "" {
+		presets, _ := loadPresets()
+		ctx := &context{presets: presets}
+		if ctx.client, err = loadClient(); err != nil {
+			fmt.Fprintln(os.Stderr, "client tables:", err)
+		}
+		if err := writeTankRequests(ctx, data, records, *tankRequests, *tankPreset); err != nil {
+			log.Fatal(err)
+		}
+		return
 	}
 	skipped := 0
 	records = slices.DeleteFunc(records, func(r *record) bool {

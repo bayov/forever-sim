@@ -140,6 +140,20 @@ The source order for tank and healing numbers (the user, 2026-11-02): WoW Foreve
 first (since its raids opened, 2026-12-09), then for a Classic boss Season of Discovery, then the
 Anniversary realms (Vanilla, then TBC), then Classic Era, then private server cores (vmangos).
 
+### Every tank, log against sim
+
+`wcltanks.py` measures every tank of a boss kill (a player the bosses swung at 10 times or more and for 5% of their
+swings) the same way from the logs and from the tank bench (docs/tank_sim.md), to compare the sim's tanks with real
+ones. `measure` reads three things a tank (about 4 points): the bosses' damage done (tank_fight's query, so its cache
+serves both), every event on the tank and every event of the tank; it writes, over the tank's stretches, the boss's
+white swings by outcome, normal hits before and after mitigation, blocked amounts, the boss's abilities, damage taken a
+tanking second by kind and school, absorbs, healing and deaths, and over the kill and while tanking its damage done,
+casts a minute, aura uptimes, its debuffs on the boss and its combatantinfo. `avoid` is the cheap one: the white swings
+on every tank of every boss kill with the raid's combatantinfo (one query a kill past the bosses' damage), for the
+sheet's chances against the logs' (`tools/wclsim -tank-requests`). `debuffs` reads the raid's debuffs on the bosses
+(one Debuffs table a kill). `sim` reads tankbench `-dump` into the same shape, and `compare` prints both by boss and
+class. Listing a sample's kills reads only cached reports (`--fetch-meta` reads the rest).
+
 ### Raid profiles
 
 `raid` (`wclraid.py`) reads, a fight past the report's own: every damage event on a friendly

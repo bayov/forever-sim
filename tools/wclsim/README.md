@@ -128,3 +128,17 @@ out of melee range for the same share of the kill (`Encounter.pvp_melee_downtime
 10 sec stretches with no white swings or melee abilities, `coverage_method: "sim"`), and its loss
 is laid on the uptime-weighed log-buffs DPS. The sim has no time off target for casters or
 hunters, so their ratio is divided by the coverage (`"divided"`).
+
+## Tanks
+
+`-tank-requests DIR` turns tank records (`tools/warcraftlogs/wcltanks.py measure` or `avoid`: class, boss, gear,
+talents) into tank bench requests and sims nothing: each is its class's `tools/tankbench/req/<class>_<spec>_<setup>.json`
+(`-tank-preset`, Balanced by default) with the log's gear, enchants, suffixes and talents put on as above, world buffs
+off, named `<boss>__<name>_<report>_<fight>.json`, with a `manifest.json` of what fell back. tankbench sims them on the
+boss's encounter file, and `wcltanks.py sim --manifest` reads its `-dump` back:
+
+```bash
+go run -tags with_db ./tools/wclsim -in log_tanks.json -tank-requests treq
+go run -tags with_db ./tools/tankbench -iters 300 -labeled -dump dump -encounter tools/encounters/kathris.json treq/kathris__*.json
+python3 tools/warcraftlogs/wcltanks.py sim dump --manifest treq/manifest.json -o sim_tanks.json
+```

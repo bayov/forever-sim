@@ -237,6 +237,8 @@ var (
 	clientStats = map[int32]proto.Stat{
 		0: proto.Stat_StatMana, 1: proto.Stat_StatHealth, 3: proto.Stat_StatAgility, 4: proto.Stat_StatStrength,
 		5: proto.Stat_StatIntellect, 6: proto.Stat_StatSpirit, 7: proto.Stat_StatStamina, 38: proto.Stat_StatAttackPower,
+		// Defense, as Forever's armor enchants give it ("Defense +$k1 and Stamina +$k2", 8719), and block value.
+		12: proto.Stat_StatDefense, 48: proto.Stat_StatBlockValue,
 		41: proto.Stat_StatHealingPower, 42: proto.Stat_StatSpellDamage, 43: proto.Stat_StatMP5, 45: proto.Stat_StatSpellPower,
 		50: proto.Stat_StatBonusArmor, 51: proto.Stat_StatFireResistance, 52: proto.Stat_StatFrostResistance,
 		54: proto.Stat_StatShadowResistance, 55: proto.Stat_StatNatureResistance, 56: proto.Stat_StatArcaneResistance,

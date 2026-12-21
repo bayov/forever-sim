@@ -70,6 +70,7 @@ func main() {
 	labeled := flag.Bool("labeled", false, "give each kind of random roll its own stream (SimOptions.useLabeledRands), so two builds' fights stay alike past where they differ")
 	vectors := flag.String("vectors", "", "also append each build's per-fight values to this file, one JSON line a build: SafeDPS, the healing it lives through (-1: none), DTPS and TPS")
 	gaps := flag.Bool("gaps", false, "also print, at each preset's weight, the paired gap between every two builds whose names end in that preset (max_threat, balanced, max_survival): b less a, its error from the same fights (tankscore.PairedDiff; run with -labeled), or the two errors added up when they don't pair")
+	dump := flag.String("dump", "", "also write each build's sim result (protojson, its metrics: actions, auras, resources, the boss's swings by outcome) to this folder as <build>_<encounter file>.json, for tools/warcraftlogs/wcltanks.py's sim side")
 	bossStats := flag.Bool("boss-stats", false, "print, as JSON, the boss's attack power, flat weapon damage and attack speed under each request's debuffs, and sim nothing (tools/encounters/from_logs.py reads it to turn a log's swings into the file's)")
 	flag.Parse()
 	curve := tankscore.ThreatNeeds
@@ -242,6 +243,9 @@ func main() {
 			continue
 		}
 		res := run(path, rsr)
+		if *dump != "" {
+			writeDump(*dump, path, *encounterPath, res)
+		}
 		m := res.RaidMetrics.Parties[0].Players[0]
 		pct := func(x float64) string { return fmt.Sprintf("%.1f%%", 100*x) }
 		s := m.TankSheet
@@ -607,6 +611,27 @@ func tookShares(boss *proto.UnitMetrics, tankIndex int32) shares {
 		return shares{}
 	}
 	return shares{avoided / n, blocked / n, crit / n, crush / n}
+}
+
+// writeDump writes a build's sim result to dir, named for the build and the encounter.
+func writeDump(dir, path, encounter string, res *proto.RaidSimResult) {
+	boss := "default"
+	if encounter != "" {
+		boss = strings.TrimSuffix(filepath.Base(encounter), ".json")
+	}
+	out := googleProto.Clone(res).(*proto.RaidSimResult)
+	out.Logs = ""
+	data, err := protojson.Marshal(out)
+	if err != nil {
+		fail(err)
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		fail(err)
+	}
+	name := strings.TrimSuffix(filepath.Base(path), ".json") + "_" + boss + ".json"
+	if err := os.WriteFile(filepath.Join(dir, name), data, 0o644); err != nil {
+		fail(err)
+	}
 }
 
 func fail(err error) {
