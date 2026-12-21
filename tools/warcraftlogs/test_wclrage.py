@@ -63,9 +63,17 @@ def test_swing_after_an_extra_attack_is_left_out():
 
 
 def test_rule_gain_matches_the_sim_rule():
-    # a 1500 hit from a level 63 Rage user at A = 0.40 gives 2.5 x 0.6 x 1500 / c(63)
+    # a 1500 hit from a level 63 Rage user at A = 0.38 gives 2.5 x 0.62 x 1500 / c(63)
     e = hit(0, 0, unmit=1500)
-    want = 2.5 * 0.6 * 1500 / (0.0091107836 * 63 ** 2 + 3.225598133 * 63 + 4.2652911)
+    want = 2.5 * 0.62 * 1500 / (0.0091107836 * 63 ** 2 + 3.225598133 * 63 + 4.2652911)
     assert abs(wclrage.gain0('melee', False) * 1500 - want) < 1e-9
     assert abs(wclrage.gain0('special-physical', False) - 2 * wclrage.gain0('melee', False)) < 1e-12
     assert abs(wclrage.gain0('melee', True) / wclrage.gain0('melee', False) - 0.57) < 1e-12
+
+
+def test_rule_gain_reads_what_landed_off_a_melee_auto():
+    # a Rupture-like physical tick, 600 before armor and 195 landed, gives 2 x 195's Rage, not 600's
+    tick = {'abilityGameID': 7, 'tick': True, 'amount': 190, 'absorbed': 5, 'unmitigatedAmount': 600}
+    assert abs(wclrage.rule_gain(tick, 'tick-physical', 0.9, False) - 2 * wclrage.gain0('melee', False) * 195) < 1e-9
+    swing = {'abilityGameID': 1, 'amount': 900, 'absorbed': 0, 'unmitigatedAmount': 1500}
+    assert abs(wclrage.rule_gain(swing, 'melee', 0.9, False) - wclrage.gain0('melee', False) * 1350) < 1e-9

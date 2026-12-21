@@ -164,8 +164,8 @@ func TestForeverWarriorNormalizedRageLevels(t *testing.T) {
 
 // TestForeverWarriorDamageTakenRage checks Forever's Rage from taking damage (standards 21). A
 // boss's white melee hit gives 2.5 × (1 − A) × damage / the Rage conversion at the attacker's
-// level, with A the armor assumed for a level 63 attacker (40%), so 6.2 Rage for 1000 damage
-// (wowsims/forever ee2d69b16a, 73b317c7cf, de550b7df9). The damage is the attacker's, times every
+// level, with A the armor assumed for a level 63 attacker (38%, Warcraft Logs, findings/TB3.md), so
+// 6.4 Rage for 1000 damage (wowsims/forever ee2d69b16a, 73b317c7cf, de550b7df9). The damage is the attacker's, times every
 // damage taken modifier of ours, before armor and the block, as the user's Forever logs show
 // (build 1.60.1: Shield Wall 0.411 of the same mob's rate against a damage share of 0.401, blocked
 // hits 1.000): Defensive Stance gives 0.9 of Battle Stance's Rage, Berserker Stance 1.1, Shield
@@ -175,11 +175,13 @@ func TestForeverWarriorNormalizedRageLevels(t *testing.T) {
 // An attacker that uses mana gives 0.57 of it, but the full amount for a Physical special (the
 // user's Forever logs, build 1.60.1).
 //
-// Every other hit gives twice that (wowsims/forever EV-0052, EV-0118): a Fire hit and every tick,
-// Physical ones too, on the same damage, and a Physical special (a melee ability of the raid damage
-// model) on the damage that landed, after armor, our modifiers and the block, before absorbs.
+// Every other hit gives twice that (wowsims/forever EV-0052, EV-0118) on the damage that landed,
+// after armor and resists, our modifiers and the block, before absorbs: a Physical special (a melee
+// ability of the raid damage model), a spell hit and every tick, Physical ones too (Warcraft Logs,
+// findings/TB3.md: a Rupture tick of 600 before armor and 195 landed gives 2.5 Rage, a Haunt hit
+// scales with what landed after its resist).
 func TestForeverWarriorDamageTakenRage(t *testing.T) {
-	perPoint := 2.5 * (1 - 0.40) / core.GetRageConversion(63)
+	perPoint := 2.5 * (1 - 0.38) / core.GetRageConversion(63)
 	const (
 		battle = iota
 		defensive
@@ -191,6 +193,7 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		special        // a Physical melee ability of the raid damage model
 		fireTick
 		physicalTick
+		shadow // a direct Shadow hit of the raid damage model
 	)
 	cases := []struct {
 		name       string
@@ -202,29 +205,33 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		absorbed   bool    // an absorb takes all that landed
 		berserker  bool    // Berserker Rage up
 		want       float64 // Rage, for 1000 attacker damage
+		attacker   float64 // the attacker's damage in place of 1000
 	}{
-		{"a hit in Battle Stance", white, battle, core.OutcomeHit, 600, 1, false, false, 1000 * perPoint},
-		{"a hit in Defensive Stance", white, defensive, core.OutcomeHit, 540, 1, false, false, 0.9 * 1000 * perPoint},
-		{"a hit in Berserker Stance", white, berserker, core.OutcomeHit, 660, 1, false, false, 1.1 * 1000 * perPoint},
-		{"a hit under Shield Wall", white, battle, core.OutcomeHit, 240, 0.4, false, false, 0.4 * 1000 * perPoint},
-		{"a hit under Shield Wall in Defensive Stance", white, defensive, core.OutcomeHit, 216, 0.4, false, false, 0.4 * 0.9 * 1000 * perPoint},
-		{"a hit fully absorbed", white, battle, core.OutcomeHit, 600, 1, true, false, 1000 * perPoint},
-		{"a blocked hit", white, battle, core.OutcomeBlock, 300, 1, false, false, 1000 * perPoint},
-		{"a blocked hit in Defensive Stance", white, defensive, core.OutcomeBlock, 240, 1, false, false, 0.9 * 1000 * perPoint},
-		{"a crushing blow", white, battle, core.OutcomeCrush, 900, 1, false, false, 1500 * perPoint},
-		{"a dodge", white, battle, core.OutcomeDodge, 0, 1, false, false, 0},
-		{"a hit under Berserker Rage", white, battle, core.OutcomeHit, 600, 1, false, true, 2 * 1000 * perPoint},
-		{"a Fire hit in Battle Stance", fire, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint},
-		{"a Fire hit in Berserker Stance", fire, berserker, core.OutcomeHit, 1100, 1, false, false, 2 * 1.1 * 1000 * perPoint},
-		{"a Fire hit under Shield Wall in Defensive Stance", fire, defensive, core.OutcomeHit, 360, 0.4, false, false, 2 * 0.4 * 0.9 * 1000 * perPoint},
-		{"a Fire tick", fireTick, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint},
-		{"a Physical tick in Defensive Stance", physicalTick, defensive, core.OutcomeHit, 900, 1, false, false, 2 * 0.9 * 1000 * perPoint},
-		{"a special in Battle Stance", special, battle, core.OutcomeHit, 600, 1, false, false, 2 * 600 * perPoint},
-		{"a special in Defensive Stance", special, defensive, core.OutcomeHit, 540, 1, false, false, 2 * 540 * perPoint},
-		{"a special under Shield Wall in Defensive Stance", special, defensive, core.OutcomeHit, 216, 0.4, false, false, 2 * 216 * perPoint},
-		{"a special partly blocked", special, battle, core.OutcomeBlock, 400, 1, false, false, 2 * 400 * perPoint},
-		{"a special blocked in full", special, battle, core.OutcomeBlock, 0, 1, false, false, 0},
-		{"a special fully absorbed", special, battle, core.OutcomeHit, 600, 1, true, false, 2 * 600 * perPoint},
+		{"a hit in Battle Stance", white, battle, core.OutcomeHit, 600, 1, false, false, 1000 * perPoint, 0},
+		{"a hit in Defensive Stance", white, defensive, core.OutcomeHit, 540, 1, false, false, 0.9 * 1000 * perPoint, 0},
+		{"a hit in Berserker Stance", white, berserker, core.OutcomeHit, 660, 1, false, false, 1.1 * 1000 * perPoint, 0},
+		{"a hit under Shield Wall", white, battle, core.OutcomeHit, 240, 0.4, false, false, 0.4 * 1000 * perPoint, 0},
+		{"a hit under Shield Wall in Defensive Stance", white, defensive, core.OutcomeHit, 216, 0.4, false, false, 0.4 * 0.9 * 1000 * perPoint, 0},
+		{"a hit fully absorbed", white, battle, core.OutcomeHit, 600, 1, true, false, 1000 * perPoint, 0},
+		{"a blocked hit", white, battle, core.OutcomeBlock, 300, 1, false, false, 1000 * perPoint, 0},
+		{"a blocked hit in Defensive Stance", white, defensive, core.OutcomeBlock, 240, 1, false, false, 0.9 * 1000 * perPoint, 0},
+		{"a crushing blow", white, battle, core.OutcomeCrush, 900, 1, false, false, 1500 * perPoint, 0},
+		{"a dodge", white, battle, core.OutcomeDodge, 0, 1, false, false, 0, 0},
+		{"a hit under Berserker Rage", white, battle, core.OutcomeHit, 600, 1, false, true, 2 * 1000 * perPoint, 0},
+		{"a Fire hit in Battle Stance", fire, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint, 0},
+		{"a Fire hit in Berserker Stance", fire, berserker, core.OutcomeHit, 1100, 1, false, false, 2 * 1.1 * 1000 * perPoint, 0},
+		{"a Fire hit under Shield Wall in Defensive Stance", fire, defensive, core.OutcomeHit, 360, 0.4, false, false, 2 * 0.4 * 0.9 * 1000 * perPoint, 0},
+		{"a Fire tick", fireTick, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint, 0},
+		{"a Physical tick in Defensive Stance", physicalTick, defensive, core.OutcomeHit, 900, 1, false, false, 2 * 0.9 * 1000 * perPoint, 0},
+		{"a special in Battle Stance", special, battle, core.OutcomeHit, 600, 1, false, false, 2 * 600 * perPoint, 0},
+		{"a special in Defensive Stance", special, defensive, core.OutcomeHit, 540, 1, false, false, 2 * 540 * perPoint, 0},
+		{"a special under Shield Wall in Defensive Stance", special, defensive, core.OutcomeHit, 216, 0.4, false, false, 2 * 216 * perPoint, 0},
+		{"a special partly blocked", special, battle, core.OutcomeBlock, 400, 1, false, false, 2 * 400 * perPoint, 0},
+		{"a special blocked in full", special, battle, core.OutcomeBlock, 0, 1, false, false, 0, 0},
+		{"a special fully absorbed", special, battle, core.OutcomeHit, 600, 1, true, false, 2 * 600 * perPoint, 0},
+		{"a Rupture-like Physical tick, 600 before armor, 195 landed", physicalTick, defensive, core.OutcomeHit, 195, 1, false, false, 2 * 195 * perPoint, 600},
+		{"a Haunt-like Shadow hit, 1000 before its resist, 620 landed", shadow, defensive, core.OutcomeHit, 620, 1, false, false, 2 * 620 * perPoint, 0},
+		{"a Shadow hit fully absorbed", shadow, battle, core.OutcomeHit, 800, 1, true, false, 2 * 800 * perPoint, 0},
 	}
 	// The raid damage events never come on their own here: their first is past the fight.
 	raidDamage := []*proto.RaidDamageEvent{
@@ -232,6 +239,7 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		{School: proto.SpellSchool_SpellSchoolPhysical, MinDamage: 1000, Who: proto.RaidDamageEvent_BossTarget, FirstAt: 1000, Melee: true},
 		{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 1000, Who: proto.RaidDamageEvent_BossTarget, FirstAt: 1000, Ticks: 3, TickSeconds: 1},
 		{School: proto.SpellSchool_SpellSchoolPhysical, MinDamage: 1000, Who: proto.RaidDamageEvent_BossTarget, FirstAt: 1000, Ticks: 3, TickSeconds: 1},
+		{School: proto.SpellSchool_SpellSchoolShadow, MinDamage: 1000, Who: proto.RaidDamageEvent_BossTarget, FirstAt: 1000},
 	}
 	for _, mana := range []bool{false, true} {
 		for _, c := range cases {
@@ -247,7 +255,7 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 			}
 			attack := map[int]*core.Spell{
 				white: boss.AutoAttacks.MHAuto(), fire: eventSpell(0), special: eventSpell(1),
-				fireTick: eventSpell(2), physicalTick: eventSpell(3),
+				fireTick: eventSpell(2), physicalTick: eventSpell(3), shadow: eventSpell(4),
 			}[c.kind]
 			if attack == nil {
 				t.Fatalf("%s: no spell", c.name)
@@ -261,6 +269,9 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 			result := attack.NewResult(&war.Unit)
 			result.Outcome = c.outcome
 			result.AttackerDamage = 1000
+			if c.attacker > 0 {
+				result.AttackerDamage = c.attacker
+			}
 			result.PreAbsorbDamage = c.landed
 			result.Damage = c.landed
 			if c.absorbed {

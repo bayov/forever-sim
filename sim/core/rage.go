@@ -131,11 +131,11 @@ func (unit *Unit) foreverWhiteHitRage(spell *Spell, result *SpellResult) float64
 // foreverDamageTakenRageArmor). Our level, health and armor play no part. wowsims/forever
 // ee2d69b16a, 73b317c7cf and de550b7df9 fit it on combat logs from after the 8 October build:
 // warriors at 18 and 20 and bears at 30, attackers from level 16 to 60, geared and naked alike,
-// periodic ticks included (5ac4ffbcb6). At 60 a 1500 hit from a level 63 boss gives 9.2 Rage;
+// periodic ticks included (5ac4ffbcb6). At 60 a 1500 melee hit from a level 63 boss gives 9.5 Rage;
 // Classic gave 15.4.
 //
-// D is the attacker's hit before anything of ours touches it, times the crit or crushing blow
-// multiplier. Blizzard's 8 October notes (us.forums.blizzard.com/en/wow/t/2360696, post 5) count
+// For a melee auto attack, D is the attacker's hit before anything of ours touches it, times the
+// crit or crushing blow multiplier. Blizzard's 8 October notes (us.forums.blizzard.com/en/wow/t/2360696, post 5) count
 // "increased damage taken from combat multipliers, in particular from taking critical strikes or
 // crushing blows" and ignore absorbs "as if the Warrior/Druid had no absorb active". The Warrior
 // deep dive (news.blizzard.com/en-us/article/24301514) says "wearing Armor will no longer reduce
@@ -147,18 +147,25 @@ func (unit *Unit) foreverWhiteHitRage(spell *Spell, result *SpellResult) float64
 // the stances alone: 0.878, 1.109 and 1.017 of the stance-free rule in Defensive, Berserker and
 // Battle Stance on 2,306 melee hits from 157 warriors.
 //
-// That is a melee auto attack's Rage. Every other hit gives twice as much (wowsims/forever, logs of
-// warriors taking hits from Rage-using mobs, Defensive Stance divided out; their
-// SpellDamageTakenRageMultiplier):
-//   - a hit of a school other than Physical, and every periodic tick of any school, on the same D
-//     (EV-0052, 1eb92e03e9: Arcane swings 3.85 and Fire swings 3.83, Poison ticks 3.75, Rend ticks
-//     3.76, where Physical swings read 1.96 against the rule's 1.955; builds 70862 to 70938);
-//   - any other Physical direct hit (a mob's special, Shoot, Throw, the raid damage model's melee
-//     abilities), on the damage that landed, after armor, our damage taken modifiers, the block and
-//     flat reductions, before absorbs (EV-0118, 77c8d275e7: 3.83 on 166 such hits from 34
-//     attackers at every armor level, 3.66 partly blocked, against twice the rule's 3.91, where the
-//     damage before armor read 2.30 and fell as armor rose). Our modifiers other than the stance's
-//     are divided out of that damage, as D leaves them out.
+// That is a melee auto attack's Rage. Every other hit, of any school, direct or periodic, gives
+// twice as much (wowsims/forever's SpellDamageTakenRageMultiplier, logs of warriors taking hits from
+// Rage-using mobs, EV-0052 and EV-0118), and its D is the damage that landed: after armor and
+// resists, our damage taken modifiers, the block and flat reductions, before absorbs
+// (SpellResult.PreAbsorbDamage).
+//   - Physical specials (a mob's special, Shoot, Throw, the raid damage model's melee abilities):
+//     wowsims/forever EV-0118, 77c8d275e7, 3.83 on 166 such hits from 34 attackers at every armor
+//     level, 3.66 partly blocked, against twice the rule's 3.91, where the damage before armor read
+//     2.30 and fell as armor rose.
+//   - Spells and ticks of every school, Physical bleeds included: [logs: Forever] Warcraft Logs'
+//     Rage readings of 12 warrior and 13 bear tanks on the level 63 Hyjal bosses
+//     (tools/warcraftlogs/wclrage.py, orchestration/tankheal_logs_plan/findings/TB3.md, 2026-12-21).
+//     On what landed they read 1.00 to 1.03 of the rule in every ability (Rupture, Boiling Scream
+//     and Vicious Bite ticks on 370, Lightning Aura, Haunt and Lunar Cascade on 150, Singularity,
+//     Lunar Mark, Shadow Vent and Malady ticks on 150), and 0.31 to 0.40 on bleed ticks and 0.71 to
+//     1.02 on spells on the damage before armor and resists, which the sim read until then: a
+//     Rupture tick of 600 before armor, 195 landed, gave 2.5 Rage, not that rule's 6.6. wowsims/forever's
+//     EV-0052 (Arcane and Fire swings 3.85 and 3.83, Poison and Rend ticks 3.75 and 3.76, builds 70862
+//     to 70938) read the doubling on hits of low level mobs that armor and resists barely touch.
 //
 // Their logs were all in Defensive Stance, and the stance's share is in the reading.
 //
@@ -176,7 +183,7 @@ func ForeverDamageTakenRage(spell *Spell, result *SpellResult, periodic bool) fl
 	if damage <= 0 {
 		return 0
 	}
-	if periodic || !spell.SpellSchool.Matches(SpellSchoolPhysical) || !spell.ProcMask.Matches(ProcMaskMeleeWhiteHit) {
+	if !isForeverMeleeAuto(spell, periodic) {
 		damage *= ForeverSpellDamageTakenRageMultiplier
 	}
 	if spell.Unit.UsesMana && !isForeverPhysicalSpecial(spell, periodic) {
@@ -190,6 +197,12 @@ func ForeverDamageTakenRage(spell *Spell, result *SpellResult, periodic bool) fl
 // ForeverManaAttackerRageFactor is the share of the Rage a hit taken gives when the attacker uses
 // mana (ForeverDamageTakenRage).
 const ForeverManaAttackerRageFactor = 0.57
+
+// isForeverMeleeAuto says whether a hit taken is a Physical melee auto attack, the one kind of hit
+// whose Rage reads the damage before our armor (ForeverDamageTakenRage).
+func isForeverMeleeAuto(spell *Spell, periodic bool) bool {
+	return !periodic && spell.SpellSchool.Matches(SpellSchoolPhysical) && spell.ProcMask.Matches(ProcMaskMeleeWhiteHit)
+}
 
 // isForeverPhysicalSpecial says whether a hit taken is a Physical direct hit other than a melee
 // auto attack: a mob's special, Shoot or Throw.
@@ -210,8 +223,10 @@ const ForeverDamageTakenRageFactor = 2.5
 // (EV-0048: k 1.956 on the pooled hits up to 38, 1.903 at 42), 31% at 44 and 36% at 46 (EV-0048),
 // .377 at 47 (EV-0034: .377, .381 and .379 at 47 to 49 on about 300 pairs each), 38% at 50 and .381
 // at 55 (EV-0035: .369 to .382 at 50 to 55), 38% at 59 (EV-0050: k 1.544 to 1.559 at 55 to 59) and
-// 40% at 63, the top of the notes' "20% to 40% range, varying by level" (de550b7df9; no log covers
-// 60 to 63). Levels in between interpolate.
+// 38% at 63 ([logs: Forever] Warcraft Logs' Rage readings of warrior and bear tanks on the level 63
+// Hyjal bosses: 0.381 ± 0.003 pooled over 634 hits, melee autos 0.376 and the rest 0.387 for the
+// warriors, findings/TB3.md; wowsims/forever's de550b7df9 had 40%, the top of the notes' "20% to 40%
+// range, varying by level", with no log from 60 to 63). Levels in between interpolate.
 var foreverDamageTakenRageArmorRows = []struct {
 	level     int32
 	reduction float64
@@ -224,7 +239,7 @@ var foreverDamageTakenRageArmorRows = []struct {
 	{50, 0.38},
 	{55, 0.381},
 	{59, 0.38},
-	{63, 0.40},
+	{63, 0.38},
 }
 
 func foreverDamageTakenRageArmor(attackerLevel int32) float64 {
@@ -252,21 +267,21 @@ func foreverRageConversion(level int32) float64 {
 func foreverRageDamage(spell *Spell, result *SpellResult, periodic bool) float64 {
 	if result.AttackerDamage <= 0 {
 		// A result built by hand rather than by CalcDamage has no attacker damage: count what
-		// landed before our armor and resists, which already carries its crit.
-		if result.ResistanceMultiplier <= 0 {
+		// landed, and for a melee auto what landed before our armor, which already carries its crit.
+		if !isForeverMeleeAuto(spell, periodic) || result.ResistanceMultiplier <= 0 {
 			return result.Damage
 		}
 		return result.Damage / result.ResistanceMultiplier
 	}
 	attackTable := spell.Unit.AttackTables[result.Target.UnitIndex][spell.CastType]
-	if isForeverPhysicalSpecial(spell, periodic) {
-		// A Physical special: the damage that landed, before absorbs, with our modifiers that
+	if !isForeverMeleeAuto(spell, periodic) {
+		// Any other hit or tick: the damage that landed, before absorbs, with our modifiers that
 		// don't count taken out again.
-		targetMultiplier := spell.TargetDamageMultiplier(attackTable, false)
+		targetMultiplier := spell.TargetDamageMultiplier(attackTable, periodic)
 		if targetMultiplier <= 0 {
 			return 0
 		}
-		return result.PreAbsorbDamage / targetMultiplier * foreverRageModifier(spell, result, attackTable, false)
+		return result.PreAbsorbDamage / targetMultiplier * foreverRageModifier(spell, result, attackTable, periodic)
 	}
 	damage := result.AttackerDamage
 	if result.DidCrit() && spell.DefenseType != DefenseTypeNone {
