@@ -111,6 +111,19 @@ TR1), and any rule fix that TB2, TB3 or TR2 turns up.
 then deploy (`make dps-report-deploy`). Then TB9 (re-run the WCL tank compare on the new presets) and TB5
 (docs and Method text: ideal play, the full raid), with one more deploy.
 
+The wave 5 regeneration also re-sims the DPS mode, and must record these changes that landed on master meanwhile
+(from the user, 2026-12-21):
+- Touch of the Grave (6ecfe4d, merged in 3af5ae5): the Undead racial now rolls on each landed direct hit, once
+  per target, instead of once per cast when pressed. Misses roll nothing, bolts roll on impact, area attacks roll
+  per target; DoT spells with no outcome (Siphon Life) still roll on the cast. The 20% and 30% chances are
+  unchanged. Evidence: `notes.md` (Touch of the Grave) and `registerTouchOfTheGrave` in
+  sim/core/racials_forever.go. It moved 25 Undead requests in sim/testdata/report_hashes.txt (paladin, shadow
+  and smite priest, rogue, warlock); warrior and mage didn't move. Re-sim those and add a Changes tab line.
+- Brain Hacker now rolls 200-300, same mean; nothing moved.
+- `notes.md` updates and race detection in `tools/warcraftlogs`: no effect on the report.
+- R-RAGE moved 10 warrior hashes by noise only (DPS changes of 1.5 or less).
+- HR9 (provisional, measured): Prayer of Mending and Prayer of Healing heals crit at 1.6x, Inner Focus added after.
+
 **Dropped by the rulings:** TB4, TB7, TR4, TR5, HR4, HR5, HR6.
 
 ## Rules for every implementor
