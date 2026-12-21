@@ -8,7 +8,7 @@
             "race": "RaceTauren",
             "class": "ClassShaman",
             "level": 60,
-            "talentsString": "05050003-050230113541012201-050002",
+            "talentsString": "0505-050030113541012251-050002",
             "equipment": {
               "items": [
                 {
@@ -59,14 +59,14 @@
                   "id": 18406
                 },
                 {
-                  "id": 17909
+                  "id": 278208
                 },
                 {
                   "id": 13952,
                   "enchant": 8721
                 },
                 {
-                  "id": 278992,
+                  "id": 278216,
                   "enchant": 1886
                 },
                 {
@@ -397,6 +397,33 @@
                     }
                   },
                   "notes": "The water totem whenever it's down."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 15208
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "auraNumStacks": {
+                            "auraId": {
+                              "spellId": 408505
+                            }
+                          }
+                        },
+                        "op": "OpGe",
+                        "rhs": {
+                          "const": {
+                            "val": "5"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Lightning Bolt at enough Maelstrom Weapon stacks. Without the talent ignore the warning on this line."
                 }
               ]
             }
