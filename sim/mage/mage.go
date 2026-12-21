@@ -81,10 +81,12 @@ type Mage struct {
 	IceLance                []*core.Spell
 	quickDamageTimer        *core.Timer // category 19: Fire Blast and Ice Lance
 	Ignite                  *core.Spell
-	ManaGem                 []*core.Spell
-	PresenceOfMind          *core.Spell
-	Pyroblast               []*core.Spell
-	Scorch                  []*core.Spell
+	// flamestrikeBurn is set while a Flamestrike burn tick is worked out: it gets no Fire Power.
+	flamestrikeBurn bool
+	ManaGem         []*core.Spell
+	PresenceOfMind  *core.Spell
+	Pyroblast       []*core.Spell
+	Scorch          []*core.Spell
 
 	ArcaneBlastAura     *core.Aura
 	ArcanePowerAura     *core.Aura

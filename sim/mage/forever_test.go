@@ -271,7 +271,8 @@ func TestMageArcaneWrath(t *testing.T) {
 }
 
 // Fire Power: 1% more Fire damage per point for each of the mage's own Fire effects on the
-// target, at most 4. Frostfire Bolt's DoT is two schools and doesn't count.
+// target, at most 4. Frostfire Bolt's DoT is two schools and doesn't count, nor does
+// Flamestrike's.
 func TestMageFirePower(t *testing.T) {
 	// Fire to Fire Power 3, with Improved Scorch 3.
 	sim, mage := newMageSim(t, "-3550000123010003")
@@ -297,15 +298,19 @@ func TestMageFirePower(t *testing.T) {
 	check("Ignite and Fireball", fireball, 1.06)
 	check("Ignite and Fireball", frostbolt, 1)
 	check("Ignite and Fireball", mage.Ignite, 1)
+	topRank(t, "Flamestrike", mage.Flamestrike).AOEDot().Activate(sim)
+	check("Flamestrike's DoT too", fireball, 1.06)
 	aura := mage.ImprovedScorchAuras.Get(target)
 	aura.Activate(sim)
 	aura.SetStacks(sim, 5)
 	check("three effects", fireball, 1.15*1.09)
 	pyroblast.Dot(target).Activate(sim)
-	topRank(t, "Flamestrike", mage.Flamestrike).AOEDot().Activate(sim)
-	check("five effects", fireball, 1.15*1.12)
-	check("five effects", frostfireBolt, 1.15*1.12)
-	check("five effects", mage.Ignite, 1)
+	check("four effects", fireball, 1.15*1.12)
+	mage.flamestrikeBurn = true
+	check("Flamestrike's burn", topRank(t, "Flamestrike", mage.Flamestrike), 1.15)
+	mage.flamestrikeBurn = false
+	check("four effects", frostfireBolt, 1.15*1.12)
+	check("four effects", mage.Ignite, 1)
 }
 
 // Fire Vulnerability counts only for the mage's own Fire damage, 3% a stack.
@@ -1240,4 +1245,17 @@ func TestMageWintersChillFrostboltRank(t *testing.T) {
 	}
 
 	// TestMageConeOfColdAndWintersChill has the top rank's sure stack at Winter's Chill 5.
+}
+
+// Forever's Warcraft Logs (2026-12-21): Ignite loses 1/36 for each level the target is above the
+// mage, 11/12 of its share on a raid boss.
+func TestMageIgniteLevelMultiplier(t *testing.T) {
+	for _, c := range []struct {
+		targetLevel int32
+		want        float64
+	}{{58, 1}, {60, 1}, {62, 17.0 / 18}, {63, 11.0 / 12}} {
+		if got := igniteLevelMultiplier(60, c.targetLevel); math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("Ignite on a level %d target is %.4f of its share, want %.4f", c.targetLevel, got, c.want)
+		}
+	}
 }

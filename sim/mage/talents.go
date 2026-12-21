@@ -542,8 +542,9 @@ func (mage *Mage) applyImprovedScorch() {
 // Fire Power (3 points since 1.60.1.70425, 5 before): the mage's Fire spells do 1% more damage
 // per point for each of the mage's own Fire effects on the target, at most 4 of them (3 points:
 // 3% each, up to 12%). Effects of more than one school, like Frostfire Bolt's DoT, don't count.
-// The effects are the DoTs of the mage's Fire spells (Fireball, Pyroblast, Flamestrike, Ignite)
-// and Fire Vulnerability. Ignite takes a share of the crit, which already has the bonus, so it
+// The effects are Fireball's and Pyroblast's DoTs, Ignite and Fire Vulnerability (once, whatever
+// its stacks). Forever's Warcraft Logs (2026-12-21) give +2.9% a hit for each at 3/3, and nothing
+// for Flamestrike: its DoT doesn't count, and its burn gets no bonus. Ignite takes a share of the crit, which already has the bonus, so it
 // gets none itself. Frostfire Bolt is a Fire spell too and takes it (the tooltip doesn't say).
 const FirePowerMaxEffects = 4
 
@@ -553,11 +554,7 @@ func (mage *Mage) firePowerEffects(target *core.Unit, dots []*core.Spell) int {
 		count++
 	}
 	for _, spell := range dots {
-		if dot := spell.AOEDot(); dot != nil {
-			if dot.IsActive() {
-				count++
-			}
-		} else if spell.Dot(target).IsActive() {
+		if spell.Dot(target).IsActive() {
 			count++
 		}
 		if count >= FirePowerMaxEffects {
@@ -578,7 +575,7 @@ func (mage *Mage) applyFireTargetMultipliers() {
 	var fireDots []*core.Spell
 	if mage.Talents.FirePower > 0 {
 		mage.OnSpellRegistered(func(spell *core.Spell) {
-			if spell.Flags.Matches(SpellFlagMage) && spell.SpellSchool == core.SpellSchoolFire && (len(spell.Dots()) > 0 || spell.AOEDot() != nil) {
+			if spell.Flags.Matches(SpellFlagMage) && spell.SpellSchool == core.SpellSchoolFire && spell.SpellCode != SpellCode_MageFlamestrike && len(spell.Dots()) > 0 {
 				fireDots = append(fireDots, spell)
 			}
 		})
@@ -600,7 +597,7 @@ func (mage *Mage) applyFireTargetMultipliers() {
 					if fireVulnerability != nil && fireVulnerability.IsActive() {
 						multiplier *= 1 + 0.03*float64(fireVulnerability.GetStacks())
 					}
-					if firePowerPerEffect > 0 && spell.Flags.Matches(SpellFlagMage) && spell.SpellCode != SpellCode_MageIgnite {
+					if firePowerPerEffect > 0 && spell.Flags.Matches(SpellFlagMage) && spell.SpellCode != SpellCode_MageIgnite && !mage.flamestrikeBurn {
 						multiplier *= 1 + firePowerPerEffect*float64(mage.firePowerEffects(at.Defender, fireDots))
 					}
 					return multiplier
