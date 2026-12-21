@@ -154,9 +154,29 @@ func untrainedSpells(ids []int32) map[int32]bool {
 	return untrained
 }
 
+// The heal ranks that only Ahn'Qiraj books teach, which no sim under Forever knows
+// (Environment.IncludeAQRanks, standards 8a). Client 1.60.1.70338 has the books (tier 1) and no
+// trainer teaches the ranks; their only source in our inputs is AtlasLoot Forever v1.6.5's Ruins
+// of Ahn'Qiraj (zone 3429) "Class books" drop, a raid Forever hasn't opened. Wowhead's Forever
+// items, foreverchanges loot and the items seen in game have none of them, and 177 healer kills
+// on Warcraft Logs cast none of these ranks. Each rank's book is in its comment.
+var aqBookRanks = map[int32]bool{
+	25292: true, // Holy Light 9, Libram: Holy Light IX (21290)
+	25314: true, // Greater Heal 5, Codex of Greater Heal V (21284)
+	25315: true, // Renew 10, Codex of Renew X (21285)
+	25316: true, // Prayer of Healing 5, Codex of Prayer of Healing V (21287)
+	25297: true, // Healing Touch 11, Book of Healing Touch XI (21294)
+	25299: true, // Rejuvenation 11, Book of Rejuvenation XI (21296)
+	25357: true, // Healing Wave 10, Tablet of Healing Wave X (21291)
+}
+
 // KnowsRank is whether the character knows a spell rank: its level has reached the rank's,
-// and it isn't one we left untrained (Player.untrained_spells).
+// it isn't one we left untrained (Player.untrained_spells), and it isn't an Ahn'Qiraj book
+// rank the ruleset leaves out (aqBookRanks).
 func (character *Character) KnowsRank(spellID int32, learnLevel int32) bool {
+	if aqBookRanks[spellID] && character.Env != nil && !character.Env.IncludeAQRanks() {
+		return false
+	}
 	return learnLevel <= character.Level && !character.untrained[spellID]
 }
 

@@ -77,12 +77,13 @@ func TestHighestRankPick(t *testing.T) {
 	}
 
 	// The editor's "highest rank" pick: the highest rank we know carries the top rank's ID,
-	// the lower ranks and a top rank we know carry none.
+	// the lower ranks and a top rank we know carry none. At 60 under Forever that's Healing
+	// Wave 9, since rank 10 is an Ahn'Qiraj book nobody knows (-1: not in the spellbook).
 	for _, c := range []struct {
 		level   int32
 		spellID int32
 		want    int32
-	}{{14, 547, 25357}, {14, 332, 0}, {14, 8045, 10414}, {60, 25357, 0}} {
+	}{{14, 547, 25357}, {14, 332, 0}, {14, 8045, 10414}, {60, 10396, 25357}, {60, 25357, -1}} {
 		sim := core.NewSim(at(c.level, &proto.APLRotation{}), simsignals.CreateSignals())
 		enh := sim.Raid.Parties[0].Players[0].(*EnhancementShaman)
 		var got int32 = -1

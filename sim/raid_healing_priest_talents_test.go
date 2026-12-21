@@ -33,7 +33,7 @@ var (
 	tsFlashHeal       = rankOf("Flash Heal 7", func(hp *healing.HealingPriest) []*core.Spell { return hp.FlashHeal }, 7)
 	tsLesserHeal      = rankOf("Lesser Heal 3", func(hp *healing.HealingPriest) []*core.Spell { return hp.LesserHeal }, 3)
 	tsHeal            = rankOf("Heal 4", func(hp *healing.HealingPriest) []*core.Spell { return hp.Heal }, 4)
-	tsPrayerOfHealing = rankOf("Prayer of Healing 5", func(hp *healing.HealingPriest) []*core.Spell { return hp.PrayerOfHealing }, 5)
+	tsPrayerOfHealing = rankOf("Prayer of Healing 4", func(hp *healing.HealingPriest) []*core.Spell { return hp.PrayerOfHealing }, 4)
 	tsHolyNova        = rankOf("Holy Nova 6", func(hp *healing.HealingPriest) []*core.Spell { return hp.HolyNova }, 6)
 	tsPoMCast         = rankOf("Prayer of Mending 3", func(hp *healing.HealingPriest) []*core.Spell { return hp.PrayerOfMending }, 3)
 	tsPoMHeal         = spellByID("Prayer of Mending 3's heal", core.ActionID{SpellID: priest.PrayerOfMendingHealID, Tag: 3})
@@ -136,7 +136,7 @@ func TestHealingPriestRenewedHopeSpellList(t *testing.T) {
 	shieldID := priest.PowerWordShieldRanks[10].SpellID()
 	shield := castLine(shieldID, "Tank", "")
 	pulse := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 300, MaxDamage: 300, Who: proto.RaidDamageEvent_Everyone, EverySeconds: 2, FirstAt: 1}
-	renewID := priest.RenewRanks[10].SpellID()
+	renewID := priest.RenewRanks[9].SpellID()
 	for _, c := range []struct {
 		name   string
 		id     int32
@@ -144,7 +144,7 @@ func TestHealingPriestRenewedHopeSpellList(t *testing.T) {
 		events []*proto.RaidDamageEvent
 	}{
 		{"Renew", renewID, castLine(renewID, "Tank", ""), nil},
-		{"Prayer of Healing", priest.PrayerOfHealingRanks[5].SpellID(), castLine(priest.PrayerOfHealingRanks[5].SpellID(), "Tank", ""), nil},
+		{"Prayer of Healing", priest.PrayerOfHealingRanks[4].SpellID(), castLine(priest.PrayerOfHealingRanks[4].SpellID(), "Tank", ""), nil},
 		{"Prayer of Mending", priest.PrayerOfMendingHealID, castLine(priest.PrayerOfMendingRanks[3].SpellID(), "Tank", ""), []*proto.RaidDamageEvent{pulse}},
 	} {
 		base := map[string]int{"prayer_of_mending": 1, "holy_specialization": 5}
@@ -181,8 +181,8 @@ func TestHealingPriestLitanyOfLightSpells(t *testing.T) {
 	litany := map[string]int{"litany_of_light": 2, "holy_nova": 1, "penance": 1}
 	shield := castLine(priest.PowerWordShieldRanks[10].SpellID(), "Tank", "")
 	_, m := fightTalent(t, litany, 10, nil, 0, shield, greaterHealAtTank)
-	if got := litanyGained(m) / 10; !near(got, 71, 1e-6) {
-		t.Errorf("shields between Greater Heals gave back %.1f mana a fight, want 71 (the first Greater Heal only)", got)
+	if got := litanyGained(m) / 10; !near(got, 65.5, 1e-6) {
+		t.Errorf("shields between Greater Heals gave back %.1f mana a fight, want 65.5 (the first Greater Heal only)", got)
 	}
 
 	// Holy Nova alone: its first cast a fight, 10% of 750.
@@ -191,11 +191,11 @@ func TestHealingPriestLitanyOfLightSpells(t *testing.T) {
 		t.Errorf("Holy Nova alone gave back %.1f mana a fight, want 75 (the first cast)", got)
 	}
 
-	// Penance between Greater Heals: every Penance and the Greater Heal after it, 38.5 and 71.
+	// Penance between Greater Heals: every Penance and the Greater Heal after it, 38.5 and 65.5.
 	penanceID := priest.PenanceSpellId[4]
 	_, m = fightTalent(t, litany, 10, nil, 0, castLine(penanceID, "Tank", ""), greaterHealAtTank)
 	penances := float64(actionMetrics(m, penanceID, -1).casts)
-	if got, most := litanyGained(m), penances*(38.5+71); penances == 0 || got > most+1e-6 || got < most-10*(38.5+71)-1e-6 {
+	if got, most := litanyGained(m), penances*(38.5+65.5); penances == 0 || got > most+1e-6 || got < most-10*(38.5+65.5)-1e-6 {
 		t.Errorf("%.0f Penances between Greater Heals gave back %.1f mana, want about %.1f", penances, got, most)
 	}
 }
@@ -243,7 +243,7 @@ func auraUptime(res *proto.RaidSimResult, spellID int32) float64 {
 // bolts and Holy Nova, and not from Renew's crit ticks.
 func TestHealingPriestCritProcSpells(t *testing.T) {
 	pulse := &proto.RaidDamageEvent{School: proto.SpellSchool_SpellSchoolFire, MinDamage: 300, MaxDamage: 300, Who: proto.RaidDamageEvent_Everyone, EverySeconds: 2, FirstAt: 1}
-	renewID := priest.RenewRanks[10].SpellID()
+	renewID := priest.RenewRanks[9].SpellID()
 	for _, c := range []struct {
 		name   string
 		id     int32

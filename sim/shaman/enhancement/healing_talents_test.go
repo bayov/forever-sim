@@ -40,7 +40,7 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 	// Improved Healing Wave (16182): 0.1 sec off Healing Wave a point, nothing else.
 	for points := 1; points <= 5; points++ {
 		_, enh := healSim(t, 60, resto(restoIdxImprovedHealingWave, points, ""), 0, 0)
-		if got, want := enh.HealingWave[10].DefaultCast.CastTime, 3*time.Second-time.Duration(points)*100*time.Millisecond; got != want {
+		if got, want := enh.HealingWave[9].DefaultCast.CastTime, 3*time.Second-time.Duration(points)*100*time.Millisecond; got != want {
 			t.Errorf("Improved Healing Wave %d: Healing Wave casts in %s, want %s", points, got, want)
 		}
 		if got := enh.LesserHealingWave[6].DefaultCast.CastTime; got != 1500*time.Millisecond {
@@ -52,7 +52,7 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 	// Chain Heal aren't in its mask.
 	for points, bonus := range []float64{0, .08, .17, .25} {
 		_, enh := healSim(t, 60, resto(restoIdxHealingWay, points, ""), 0, 0)
-		if got := enh.HealingWave[10].DamageMultiplier; !near(got, 1+bonus) {
+		if got := enh.HealingWave[9].DamageMultiplier; !near(got, 1+bonus) {
 			t.Errorf("Healing Way %d: Healing Wave heals x%.3f, want x%.3f", points, got, 1+bonus)
 		}
 		for _, spell := range []*core.Spell{enh.LesserHealingWave[6], enh.ChainHeal[3]} {
@@ -68,7 +68,7 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 	for points := 1; points <= 5; points++ {
 		_, enh := healSim(t, 60, resto(restoIdxPurification, points, "1"), 0, 0)
 		want := 1 + .02*float64(points)
-		for _, spell := range []*core.Spell{enh.HealingWave[10], enh.LesserHealingWave[6], enh.ChainHeal[3], enh.Riptide} {
+		for _, spell := range []*core.Spell{enh.HealingWave[9], enh.LesserHealingWave[6], enh.ChainHeal[3], enh.Riptide} {
 			if got := spell.DamageMultiplier; !near(got, want) {
 				t.Errorf("Purification %d: %s heals x%.3f, want x%.3f", points, spell.ActionID, got, want)
 			}
@@ -86,7 +86,7 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 	// cast time. Lightning Bolt isn't in its mask.
 	for points, chance := range []float64{0, .23, .47, .70} {
 		_, enh := healSim(t, 60, resto(restoIdxHealingFocus, points, ""), 0, 0)
-		for _, spell := range []*core.Spell{enh.HealingWave[10], enh.LesserHealingWave[6], enh.ChainHeal[3]} {
+		for _, spell := range []*core.Spell{enh.HealingWave[9], enh.LesserHealingWave[6], enh.ChainHeal[3]} {
 			if got := spell.PushbackReduction; !near(got, chance) {
 				t.Errorf("Healing Focus %d: %s ignores pushback %.0f%% of the time, want %.0f%%", points, spell.ActionID, 100*got, 100*chance)
 			}
@@ -103,7 +103,7 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 		for _, c := range []struct {
 			spell *core.Spell
 			cost  float64
-		}{{enh.HealingWave[10], 620}, {enh.LesserHealingWave[6], 380}, {enh.ChainHeal[3], 405}, {enh.RiptideRanks[3], 230}, {enh.RiptideRanks[1], 150}} {
+		}{{enh.HealingWave[9], 560}, {enh.LesserHealingWave[6], 380}, {enh.ChainHeal[3], 405}, {enh.RiptideRanks[3], 230}, {enh.RiptideRanks[1], 150}} {
 			want := c.cost * (1 - .01*float64(points))
 			if got := c.spell.Cost.GetCurrentCost(); math.Abs(got-want) > 0.01 {
 				t.Errorf("Tidal Focus %d: %s costs %.2f, want %.2f", points, c.spell.ActionID, got, want)
@@ -117,8 +117,8 @@ func TestOrcShamanHealTalentPoints(t *testing.T) {
 		_, enh := healSim(t, 60, resto(restoIdxTidalMastery, points, "000001"), 0, 0)
 		_, base := healSim(t, 60, resto(restoIdxTidalMastery, 0, "000001"), 0, 0)
 		want := .01 * float64(points)
-		for i, spell := range []*core.Spell{enh.HealingWave[10], enh.LesserHealingWave[6], enh.ChainHeal[3], enh.Riptide} {
-			other := []*core.Spell{base.HealingWave[10], base.LesserHealingWave[6], base.ChainHeal[3], base.Riptide}[i]
+		for i, spell := range []*core.Spell{enh.HealingWave[9], enh.LesserHealingWave[6], enh.ChainHeal[3], enh.Riptide} {
+			other := []*core.Spell{base.HealingWave[9], base.LesserHealingWave[6], base.ChainHeal[3], base.Riptide}[i]
 			if got := spell.HealingCritChance() - other.HealingCritChance(); !near(got, want) {
 				t.Errorf("Tidal Mastery %d: %s gets %.3f more crit, want %.3f", points, spell.ActionID, got, want)
 			}
@@ -211,7 +211,7 @@ func TestOrcShamanHealingFocusPushback(t *testing.T) {
 func TestOrcShamanThunderingStrikesHeals(t *testing.T) {
 	heals := func(talents string) []*core.Spell {
 		_, enh := newShamanSim(newOrcShaman(60, talents, &proto.EnhancementShaman_Options{}), &proto.Debuffs{}, 1)
-		return []*core.Spell{enh.HealingWave[10], enh.LesserHealingWave[6], enh.ChainHeal[3]}
+		return []*core.Spell{enh.HealingWave[9], enh.LesserHealingWave[6], enh.ChainHeal[3]}
 	}
 	base := heals("")
 	for points := 1; points <= 5; points++ {

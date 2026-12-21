@@ -309,7 +309,7 @@ func bindRank(spellID int32) string {
 // A healer casts the biggest of its bound ranks that what's missing covers, and binds no more than
 // 4 ranks of a heal: a 5th rank's line is off.
 func TestHealingFightBoundRanks(t *testing.T) {
-	ranks := []int32{25357, 10395, 959, 913, 332} // Healing Wave 10, 8, 6, 4 and 2
+	ranks := []int32{10396, 10395, 959, 913, 332} // Healing Wave 9 (Forever's top), 8, 6, 4 and 2
 	rsr := healingRaid(t, 1, 1, 0)
 	rsr.SimOptions.Iterations = 20
 	var lines []string
@@ -323,7 +323,7 @@ func TestHealingFightBoundRanks(t *testing.T) {
 			casts[a.Id.GetSpellId()] += tgt.Casts
 		}
 	}
-	if casts[25357] == 0 || casts[10395]+casts[959]+casts[913] == 0 {
+	if casts[10396] == 0 || casts[10395]+casts[959]+casts[913] == 0 {
 		t.Errorf("casts by rank %v: want the top rank and lower ones", casts)
 	}
 	if casts[332] != 0 {

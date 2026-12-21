@@ -89,6 +89,13 @@ func TestOrcShamanHealRankTable(t *testing.T) {
 
 			_, enh := healSim(t, r.learn, "", 0, 0)
 			spell := h.spell(enh, rank)
+			if r.spellID == 25357 {
+				// An Ahn'Qiraj book rank: no Forever shaman knows it (core.Character.KnowsRank).
+				if spell != nil {
+					t.Errorf("a Forever level %d knows %s %d (%d), an Ahn'Qiraj book", r.learn, h.name, rank, r.spellID)
+				}
+				continue
+			}
 			if spell == nil {
 				t.Errorf("a level %d doesn't know %s %d (%d)", r.learn, h.name, rank, r.spellID)
 				continue
@@ -238,7 +245,7 @@ func TestOrcShamanNaturesSwiftnessKept(t *testing.T) {
 		}
 	})
 	at(sim, 5, func(sim *core.Simulation) {
-		castNow(t, sim, enh, enh.HealingWave[10])
+		castNow(t, sim, enh, enh.HealingWave[9])
 		if ns.IsActive() || enh.IsCasting(sim) {
 			t.Errorf("after Healing Wave: Nature's Swiftness up %v, casting %v; want neither", ns.IsActive(), enh.IsCasting(sim))
 		}
@@ -255,8 +262,8 @@ func TestOrcShamanHealingStreamNoTidalTalents(t *testing.T) {
 	_, plain := healSim(t, 60, "", 0, 0)
 	// Tidal Focus 5 and Tidal Mastery 5.
 	_, enh := healSim(t, 60, "--0500000005", 0, 0)
-	if got := enh.HealingWave[10].Cost.GetCurrentCost(); got != 620*0.95 {
-		t.Fatalf("Healing Wave costs %.1f with Tidal Focus 5, want %.1f", got, 620*0.95)
+	if got := enh.HealingWave[9].Cost.GetCurrentCost(); got != 560*0.95 {
+		t.Fatalf("Healing Wave costs %.1f with Tidal Focus 5, want %.1f", got, 560*0.95)
 	}
 	totem := topRank(t, "Healing Stream Totem", enh.HealingStreamTotem)
 	if totem.SpellID != 10463 {

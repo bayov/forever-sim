@@ -191,10 +191,10 @@ func (l druidLog) multiplier(t *testing.T, events []healEvent) float64 {
 func druidNear(a, b, tol float64) bool { return math.Abs(a-b) <= tol }
 
 const (
-	htTop  = 25297 // Healing Touch rank 11
-	rgTop  = 9858  // Regrowth rank 9
-	rjTop  = 25299 // Rejuvenation rank 11
-	trTop  = 9863  // Tranquility rank 4
+	htTop  = 9889 // Healing Touch rank 10 (rank 11 is an Ahn'Qiraj book)
+	rgTop  = 9858 // Regrowth rank 9
+	rjTop  = 9841 // Rejuvenation rank 10 (rank 11 is an Ahn'Qiraj book)
+	trTop  = 9863 // Tranquility rank 4
 	wgTop  = 1238215
 	smID   = 18562
 	nsID   = 17116
@@ -202,14 +202,15 @@ const (
 	innerv = 29166
 )
 
-// Healing Touch rank 11: 2332 ± 8.3% plus all of our healing power, 840 mana, a 3.5 sec cast.
+// Healing Touch rank 10 (Forever has no rank 11, an Ahn'Qiraj book): 1946 ± 8.3% plus all of our
+// healing power, 755 mana, a 3.5 sec cast.
 func TestDruidHealingTouch(t *testing.T) {
 	l := runDruidLog(t, druidRaid(t, nil, 0, castAt(htTop, "Tank", "")))
 	heals := l.directs(htTop)
 	if len(heals) < 10 {
 		t.Fatalf("%d Healing Touches", len(heals))
 	}
-	low, high := druid.HealingTouchRanks[11].At(60)
+	low, high := druid.HealingTouchRanks[10].At(60)
 	for _, h := range heals {
 		if roll := h.base - h.healingPower; roll < low-0.2 || roll > high+0.2 || h.target != "0 (#1)" {
 			t.Fatalf("a Healing Touch of %.1f with %.0f healing power at %s, want %.0f to %.0f plus it at the tank", h.base, h.healingPower, h.target, low, high)
@@ -219,8 +220,8 @@ func TestDruidHealingTouch(t *testing.T) {
 		t.Errorf("multiplier %.4f with no talents", m)
 	}
 	c := l.casts[htTop][0]
-	if c.cost != 840 || c.castTime != 3.5 {
-		t.Errorf("cost %.1f, cast %.2f s; want 840 and 3.5", c.cost, c.castTime)
+	if c.cost != 755 || c.castTime != 3.5 {
+		t.Errorf("cost %.1f, cast %.2f s; want 755 and 3.5", c.cost, c.castTime)
 	}
 }
 
@@ -299,14 +300,14 @@ func TestDruidRegrowth(t *testing.T) {
 	}
 }
 
-// Rejuvenation rank 11: 4 ticks of 194 plus 20% of healing power, 360 mana, instant; Nature's Splendor
-// makes it 5.
+// Rejuvenation rank 10 (Forever has no rank 11, an Ahn'Qiraj book): 4 ticks of 161 plus 20% of
+// healing power, 335 mana, instant; Nature's Splendor makes it 5.
 func TestDruidRejuvenation(t *testing.T) {
 	for _, splendor := range []int{0, 1} {
 		l := runDruidLog(t, druidRaid(t, map[string]int{"naturesSplendor": splendor}, 0, castAt(rjTop, "Tank", hotOff(rjTop, "Tank"))))
 		ticks := l.ticks(rjTop)
 		for _, h := range ticks {
-			if !druidNear(h.base, 194+0.2*h.healingPower, 0.2) {
+			if !druidNear(h.base, 161+0.2*h.healingPower, 0.2) {
 				t.Fatalf("a Rejuvenation tick of %.1f with %.0f healing power", h.base, h.healingPower)
 			}
 		}
@@ -314,8 +315,8 @@ func TestDruidRejuvenation(t *testing.T) {
 		if len(ticks) < want*(casts-1) || len(ticks) > want*casts || casts < 10 {
 			t.Errorf("Nature's Splendor %d: %d ticks from %d Rejuvenations, want %d a cast", splendor, len(ticks), casts, want)
 		}
-		if c := l.casts[rjTop][0]; c.cost != 360 || c.castTime != 0 {
-			t.Errorf("cost %.1f, cast %.2f s; want 360 and instant", c.cost, c.castTime)
+		if c := l.casts[rjTop][0]; c.cost != 335 || c.castTime != 0 {
+			t.Errorf("cost %.1f, cast %.2f s; want 335 and instant", c.cost, c.castTime)
 		}
 		if len(l.directs(rjTop)) != 0 {
 			t.Error("Rejuvenation healed at once")
@@ -367,7 +368,7 @@ func TestDruidSwiftmend(t *testing.T) {
 		t.Fatalf("%d Swiftmends", len(sm))
 	}
 	for _, h := range sm {
-		if !druidNear(h.base, 5*(194+0.2*h.healingPower), 2) {
+		if !druidNear(h.base, 5*(161+0.2*h.healingPower), 2) {
 			t.Errorf("a Swiftmend of %.1f, want 5 Rejuvenation ticks at %.0f healing power", h.base, h.healingPower)
 		}
 	}
@@ -535,8 +536,8 @@ func TestDruidHealingTalentMultipliers(t *testing.T) {
 	// Tranquil Spirit 5/5: 10% off Healing Touch and Tranquility, not Regrowth. Naturalist 5/5: 0.5 sec off
 	// Healing Touch.
 	l := runDruidLog(t, druidRaid(t, map[string]int{"tranquilSpirit": 5, "naturalist": 5}, 0, castAt(trTop, "", ""), rotation[1], rotation[2]))
-	if c := l.casts[htTop][0]; !druidNear(c.cost, 756, 0.01) || c.castTime != 3 {
-		t.Errorf("Healing Touch costs %.1f in %.2f s, want 756 in 3", c.cost, c.castTime)
+	if c := l.casts[htTop][0]; !druidNear(c.cost, 679.5, 0.01) || c.castTime != 3 {
+		t.Errorf("Healing Touch costs %.1f in %.2f s, want 679.5 in 3", c.cost, c.castTime)
 	}
 	if c := l.casts[trTop][0]; !druidNear(c.cost, 832.5, 0.01) {
 		t.Errorf("Tranquility costs %.1f, want 832.5", c.cost)

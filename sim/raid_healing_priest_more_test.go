@@ -178,8 +178,11 @@ func TestHealingPriestRankTables(t *testing.T) {
 				t.Errorf("%s: coefficient %.4f learned at %d, want %.4f at %d", what, r.Coefficient(), r.LearnLevel(), c.coef, c.learn)
 			}
 			spell := table.spells[c.rank]
-			if spell == nil {
-				t.Errorf("%s isn't registered", what)
+			if aq := c.spellID == 25314 || c.spellID == 25315 || c.spellID == 25316; aq || spell == nil {
+				// The Ahn'Qiraj book ranks: no Forever priest knows them (core.Character.KnowsRank).
+				if aq != (spell == nil) {
+					t.Errorf("%s registered %v, want %v", what, spell != nil, !aq)
+				}
 				continue
 			}
 			if got := spell.Cost.GetCurrentCost(); got != c.cost {
@@ -207,9 +210,9 @@ func TestHealingPriestHealVariance(t *testing.T) {
 		}{
 			{"Lesser Heal", hp.LesserHeal[3], 3},
 			{"Heal", hp.Heal[4], 4},
-			{"Greater Heal", hp.GreaterHeal[5], 5},
+			{"Greater Heal", hp.GreaterHeal[4], 4},
 			{"Flash Heal", hp.FlashHeal[7], 7},
-			{"Prayer of Healing", hp.PrayerOfHealing[5], 5},
+			{"Prayer of Healing", hp.PrayerOfHealing[4], 4},
 			{"Holy Nova", hp.HolyNova[6], 6},
 		} {
 			lowBase, highBase := clientHealRanks[c.name][c.rank-1].at(60)
@@ -453,20 +456,21 @@ func TestHealingPriestPrayerOfMendingSkipsHolders(t *testing.T) {
 }
 
 // A Renew of ours replaces our Renew of another rank on its target, and leaves another priest's.
+// Ranks 9 and 8: Forever has no rank 10 (an Ahn'Qiraj book).
 func TestHealingPriestRenewReplacesOurRank(t *testing.T) {
 	sim, a, b, tank := twoPriestRaid(t, "", 1)
 	at(sim, map[time.Duration]func(*core.Simulation){
 		time.Second: func(sim *core.Simulation) {
-			a.Renew[10].Cast(sim, tank)
-			b.Renew[10].Cast(sim, tank)
+			a.Renew[9].Cast(sim, tank)
+			b.Renew[9].Cast(sim, tank)
 		},
 		3 * time.Second: func(sim *core.Simulation) {
-			a.Renew[9].Cast(sim, tank)
-			if a.Renew[10].Hot(tank).IsActive() || !a.Renew[9].Hot(tank).IsActive() {
-				t.Errorf("after our Renew 9, Renew 10 up %v and Renew 9 up %v, want only 9", a.Renew[10].Hot(tank).IsActive(), a.Renew[9].Hot(tank).IsActive())
+			a.Renew[8].Cast(sim, tank)
+			if a.Renew[9].Hot(tank).IsActive() || !a.Renew[8].Hot(tank).IsActive() {
+				t.Errorf("after our Renew 8, Renew 9 up %v and Renew 8 up %v, want only 8", a.Renew[9].Hot(tank).IsActive(), a.Renew[8].Hot(tank).IsActive())
 			}
-			if !b.Renew[10].Hot(tank).IsActive() {
-				t.Error("our Renew 9 took off the other priest's Renew 10")
+			if !b.Renew[9].Hot(tank).IsActive() {
+				t.Error("our Renew 8 took off the other priest's Renew 9")
 			}
 		},
 	})
@@ -508,7 +512,7 @@ func TestHealingPriestTwilightFocusPushback(t *testing.T) {
 		var casts int32
 		var ms float64
 		for _, a := range m.Actions {
-			if a.Id.GetSpellId() == priest.GreaterHealRanks[5].SpellID() {
+			if a.Id.GetSpellId() == priest.GreaterHealRanks[4].SpellID() {
 				for _, tgt := range a.Targets {
 					casts += tgt.Casts
 					ms += tgt.CastTimeMs

@@ -173,9 +173,9 @@ func TestHealingPriestRanks(t *testing.T) {
 		{"Lesser Heal 3", hp.LesserHeal[3], 163 + 1.2*5, 0, 75, 2.5},
 		{"Heal 4", hp.Heal[4], 651 + 4.5*5, 0.857 * 0.55, 305, 3},
 		{"Greater Heal 1", hp.GreaterHeal[1], 844 + 5.1*5, 0.857 * 0.85, 370, 3},
-		{"Greater Heal 5", hp.GreaterHeal[5], 1960, 0.857, 710, 3},
+		{"Greater Heal 4", hp.GreaterHeal[4], 1782 + 7.5*2, 0.857, 655, 3},
 		{"Flash Heal 7", hp.FlashHeal[7], 825 + 4.2*4, 0.429, 380, 1.5},
-		{"Prayer of Healing 5", hp.PrayerOfHealing[5], 649 + 1.6*9, 0.286, 1070, 3},
+		{"Prayer of Healing 4", hp.PrayerOfHealing[4], 583, 0.286, 1030, 3},
 		{"Holy Nova 6", hp.HolyNova[6], 311, 0.107, 750, 0},
 	}
 	for _, c := range checks {
@@ -197,8 +197,8 @@ func TestHealingPriestRanks(t *testing.T) {
 			t.Errorf("%s heals %.1f on average, want %.1f", c.name, got, want)
 		}
 	}
-	if got := top(hp.Renew).Cost.GetCurrentCost(); got != 410 {
-		t.Errorf("Renew 10 costs %.0f, want 410", got)
+	if got := top(hp.Renew).Cost.GetCurrentCost(); got != 365 {
+		t.Errorf("Renew 9 costs %.0f, want 365", got)
 	}
 	if got := top(hp.PowerWordShield).Cost.GetCurrentCost(); got != 500 {
 		t.Errorf("Power Word: Shield 10 costs %.0f, want 500", got)
@@ -264,7 +264,7 @@ func TestHealingPriestDirectHeals(t *testing.T) {
 		pick func(*healing.HealingPriest) *core.Spell
 		avg  float64
 	}{
-		{"Greater Heal 5", func(hp *healing.HealingPriest) *core.Spell { return hp.GreaterHeal[5] }, 1960},
+		{"Greater Heal 4", func(hp *healing.HealingPriest) *core.Spell { return hp.GreaterHeal[4] }, 1782 + 7.5*2},
 		{"Flash Heal 7", func(hp *healing.HealingPriest) *core.Spell { return hp.FlashHeal[7] }, 825 + 4.2*4},
 		{"Heal 4", func(hp *healing.HealingPriest) *core.Spell { return hp.Heal[4] }, 651 + 4.5*5},
 	} {
@@ -305,7 +305,7 @@ func TestHealingPriestGroupHeals(t *testing.T) {
 		target      string
 		wantTargets int
 	}{
-		{"Prayer of Healing", priest.PrayerOfHealingRanks[5].SpellID(), "Tank", 5},
+		{"Prayer of Healing", priest.PrayerOfHealingRanks[4].SpellID(), "Tank", 5},
 		{"Holy Nova", priest.HolyNovaRanks[6].SpellID(), "", 5},
 	} {
 		rsr := priestRaid(t, talents, 3)
@@ -338,7 +338,7 @@ func TestHealingPriestRenew(t *testing.T) {
 	sim, hp := newPriestSim(t, rsr)
 	renew := top(hp.Renew)
 	tankUnit := &sim.Raid.Parties[0].Players[0].GetCharacter().Unit
-	tick := renew.ExpectedHealing(tankUnit, 166+0.2*renew.HealingPower(tankUnit))
+	tick := renew.ExpectedHealing(tankUnit, 134+0.2*renew.HealingPower(tankUnit))
 	// One Renew at the start of each fight only.
 	_, m, tank, _ := fightPriest(t, rsr, castLine(renew.SpellID, "Tank", `{"cmp":{"op":"OpLt","lhs":{"currentTime":{}},"rhs":{"const":{"val":"1s"}}}}`))
 	s := actionMetrics(m, renew.SpellID, tank)
@@ -348,8 +348,8 @@ func TestHealingPriestRenew(t *testing.T) {
 	if got := (s.healing - s.critHealing) / float64(s.ticks); !near(got, tick, 1e-6) {
 		t.Errorf("a Renew tick heals %.1f, want %.1f", got, tick)
 	}
-	if got := m.ManaSpentAvg; !near(got, 410, 1e-9) {
-		t.Errorf("Renew cost %.0f, want 410", got)
+	if got := m.ManaSpentAvg; !near(got, 365, 1e-9) {
+		t.Errorf("Renew cost %.0f, want 365", got)
 	}
 }
 
@@ -521,7 +521,7 @@ func TestHealingPriestTalentValues(t *testing.T) {
 	heal := func(hp *healing.HealingPriest, spell func(*healing.HealingPriest) *core.Spell) float64 {
 		return spell(hp).ExpectedHealing(tank, 1000)
 	}
-	gh := func(hp *healing.HealingPriest) *core.Spell { return hp.GreaterHeal[5] }
+	gh := func(hp *healing.HealingPriest) *core.Spell { return hp.GreaterHeal[4] }
 	fh := func(hp *healing.HealingPriest) *core.Spell { return hp.FlashHeal[7] }
 	renew := func(hp *healing.HealingPriest) *core.Spell { return top(hp.Renew) }
 	nova := func(hp *healing.HealingPriest) *core.Spell { return top(hp.HolyNova) }
@@ -639,12 +639,12 @@ func fightTalent(t *testing.T, ranks map[string]int, iterations int32, events []
 	return res, m
 }
 
-var greaterHealAtTank = castLine(priest.GreaterHealRanks[5].SpellID(), "Tank", "")
+var greaterHealAtTank = castLine(priest.GreaterHealRanks[4].SpellID(), "Tank", "")
 
 // Divine Aegis shields a heal's target for 15% of each crit (to 1200), and the shields absorb.
 func TestHealingPriestDivineAegis(t *testing.T) {
 	_, m := fightTalent(t, map[string]int{"divine_aegis": 3}, 20, nil, 0, greaterHealAtTank)
-	gh := actionMetrics(m, priest.GreaterHealRanks[5].SpellID(), -1)
+	gh := actionMetrics(m, priest.GreaterHealRanks[4].SpellID(), -1)
 	aegis := actionMetrics(m, 431624, -1)
 	if gh.crits == 0 || aegis.healing == 0 {
 		t.Fatalf("%d crits, %.0f healing from Divine Aegis", gh.crits, aegis.healing)
@@ -658,7 +658,7 @@ func TestHealingPriestDivineAegis(t *testing.T) {
 	sim, hp, tank := talentSim(t, map[string]int{"divine_aegis": 3})
 	sim.AddPendingAction(&core.PendingAction{NextActionAt: time.Second, OnAction: func(sim *core.Simulation) {
 		shield := hp.DivineAegisAbsorbs.Get(tank)
-		spell := hp.GreaterHeal[5]
+		spell := hp.GreaterHeal[4]
 		shield.Add(sim, spell, 500, 1200)
 		shield.Add(sim, spell, 500, 1200)
 		if got := shield.Remaining(); got != 1000 {
@@ -708,7 +708,7 @@ func TestHealingPriestRenewedHope(t *testing.T) {
 	if pwsOn.casts <= pwsOff.casts+20 {
 		t.Errorf("%d shields with Renewed Hope, %d without", pwsOn.casts, pwsOff.casts)
 	}
-	ghOn, ghOff := actionMetrics(on, priest.GreaterHealRanks[5].SpellID(), -1), actionMetrics(off, priest.GreaterHealRanks[5].SpellID(), -1)
+	ghOn, ghOff := actionMetrics(on, priest.GreaterHealRanks[4].SpellID(), -1), actionMetrics(off, priest.GreaterHealRanks[4].SpellID(), -1)
 	rateOn, rateOff := float64(ghOn.crits)/float64(ghOn.casts), float64(ghOff.crits)/float64(ghOff.casts)
 	if rateOn < rateOff+0.04 {
 		t.Errorf("Greater Heal crits %.1f%% with Renewed Hope, %.1f%% without", 100*rateOn, 100*rateOff)
@@ -729,14 +729,14 @@ func TestHealingPriestLitanyOfLight(t *testing.T) {
 	}
 	litany := map[string]int{"litany_of_light": 2}
 	_, alone := fightTalent(t, litany, 10, nil, 0, greaterHealAtTank)
-	if got := gained(alone) / 10; !near(got, 71, 1e-6) {
-		t.Errorf("Greater Heal alone gave back %.1f mana a fight, want 71 (the first cast)", got)
+	if got := gained(alone) / 10; !near(got, 65.5, 1e-6) {
+		t.Errorf("Greater Heal alone gave back %.1f mana a fight, want 65.5 (the first cast)", got)
 	}
-	renewID := priest.RenewRanks[10].SpellID()
+	renewID := priest.RenewRanks[9].SpellID()
 	renew := castLine(renewID, "Tank", `{"not":{"val":{"dotIsActive":{"spellId":{"spellId":`+strconv.Itoa(int(renewID))+`},"targetUnit":{"type":"Tank"}}}}}`)
 	_, mixed := fightTalent(t, litany, 10, nil, 0, renew, greaterHealAtTank)
 	renews := float64(actionMetrics(mixed, renewID, -1).casts)
-	if got, most := gained(mixed), renews*(41+71); got > most+1e-6 || got < most-10*71-1e-6 {
+	if got, most := gained(mixed), renews*(36.5+65.5); got > most+1e-6 || got < most-10*65.5-1e-6 {
 		t.Errorf("%.0f Renews between Greater Heals gave back %.0f mana, want %.0f (less a Greater Heal a fight at most)", renews, got, most)
 	}
 	_, off := fightTalent(t, map[string]int{}, 10, nil, 0, renew, greaterHealAtTank)
@@ -765,7 +765,7 @@ func TestHealingPriestHolyBinding(t *testing.T) {
 // healing for 15 sec.
 func TestHealingPriestInnerFocusAndPowerInfusion(t *testing.T) {
 	sim, hp, tank := talentSim(t, map[string]int{"inner_focus": 1, "power_infusion": 1})
-	gh := hp.GreaterHeal[5]
+	gh := hp.GreaterHeal[4]
 	sim.AddPendingAction(&core.PendingAction{NextActionAt: time.Second, OnAction: func(sim *core.Simulation) {
 		critBefore, healBefore := gh.BonusCritRating, gh.ExpectedHealing(tank, 1000)
 		hp.InnerFocusAura.Activate(sim)

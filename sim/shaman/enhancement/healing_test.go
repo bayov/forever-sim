@@ -88,7 +88,7 @@ func TestOrcShamanHealRanks(t *testing.T) {
 	for _, c := range []struct {
 		level         int32
 		hw, lhw, heal int
-	}{{30, 5, 2, 0}, {60, 10, 6, 3}} {
+	}{{30, 5, 2, 0}, {60, 9, 6, 3}} { // Healing Wave 10 is an Ahn'Qiraj book
 		_, enh := healSim(t, c.level, "", 0, 0)
 		count := func(spells []*core.Spell) int {
 			n := 0
@@ -118,7 +118,8 @@ func TestOrcShamanHealAmounts(t *testing.T) {
 		low      float64
 		high     float64
 	}
-	hw10 := func(enh *EnhancementShaman) *core.Spell { return enh.HealingWave[10] }
+	// Healing Wave 9: Forever has no rank 10 (an Ahn'Qiraj book). 1366 at 60, 13.25% variance.
+	hw9 := func(enh *EnhancementShaman) *core.Spell { return enh.HealingWave[9] }
 	hw1 := func(enh *EnhancementShaman) *core.Spell { return enh.HealingWave[1] }
 	lhw6 := func(enh *EnhancementShaman) *core.Spell { return enh.LesserHealingWave[6] }
 	for _, c := range []struct {
@@ -127,13 +128,13 @@ func TestOrcShamanHealAmounts(t *testing.T) {
 		heals   []heal
 	}{
 		{"no talents", "", []heal{
-			{"Healing Wave 10", hw10, 3, 1507.95 + 0.857*200, 1722.05 + 0.857*200},
+			{"Healing Wave 9", hw9, 3, 1275.49 + 0.857*200, 1456.51 + 0.857*200},
 			// Learned at 1: 0.429 * (1 - 0.05 * 42) is nothing at 60.
 			{"Healing Wave 1", hw1, 1.5, 36.44 + 0.7*0, 47.16 + 0.7*0},
 			{"Lesser Healing Wave 6", lhw6, 1.5, 820*(1-0.109090909/2) + 0.429*200, 820*(1+0.109090909/2) + 0.429*200},
 		}},
 		{"Healing Way 3 and Purification 5", restoHealingWayPurif, []heal{
-			{"Healing Wave 10", hw10, 3, (1507.95 + 0.857*200) * 1.1 * 1.25, (1722.05 + 0.857*200) * 1.1 * 1.25},
+			{"Healing Wave 9", hw9, 3, (1275.49 + 0.857*200) * 1.1 * 1.25, (1456.51 + 0.857*200) * 1.1 * 1.25},
 			{"Lesser Healing Wave 6", lhw6, 1.5, (820*(1-0.109090909/2) + 0.429*200) * 1.1, (820*(1+0.109090909/2) + 0.429*200) * 1.1},
 		}},
 	} {
@@ -164,7 +165,7 @@ func TestOrcShamanHealTalents(t *testing.T) {
 		_, enh := healSim(t, 60, talents, 0, 0)
 		return spell(enh).DefaultCast.CastTime
 	}
-	hw := func(enh *EnhancementShaman) *core.Spell { return enh.HealingWave[10] }
+	hw := func(enh *EnhancementShaman) *core.Spell { return enh.HealingWave[9] }
 	lhw := func(enh *EnhancementShaman) *core.Spell { return enh.LesserHealingWave[6] }
 	if got := castTime("", hw); got != 3*time.Second {
 		t.Errorf("Healing Wave casts in %s, want 3s", got)
@@ -180,12 +181,12 @@ func TestOrcShamanHealTalents(t *testing.T) {
 	for _, c := range []struct {
 		talents string
 		hw, lhw float64
-	}{{"", 620, 380}, {restoTidalFocus, 589, 361}} {
+	}{{"", 560, 380}, {restoTidalFocus, 532, 361}} {
 		_, enh := healSim(t, 60, c.talents, 0, 0)
 		for _, s := range []struct {
 			spell *core.Spell
 			want  float64
-		}{{enh.HealingWave[10], c.hw}, {enh.LesserHealingWave[6], c.lhw}} {
+		}{{enh.HealingWave[9], c.hw}, {enh.LesserHealingWave[6], c.lhw}} {
 			if got := s.spell.Cost.GetCurrentCost(); math.Abs(got-s.want) > 0.01 {
 				t.Errorf("%q: %s costs %.1f, want %.0f", c.talents, s.spell.ActionID, got, s.want)
 			}
@@ -195,7 +196,7 @@ func TestOrcShamanHealTalents(t *testing.T) {
 	// Tidal Mastery: 5% more crit on heals, none on Lightning Bolt.
 	_, plain := healSim(t, 60, "", 0, 0)
 	_, mastery := healSim(t, 60, restoTidalMastery, 0, 0)
-	if got := mastery.HealingWave[10].HealingCritChance() - plain.HealingWave[10].HealingCritChance(); math.Abs(got-0.05) > 1e-9 {
+	if got := mastery.HealingWave[9].HealingCritChance() - plain.HealingWave[9].HealingCritChance(); math.Abs(got-0.05) > 1e-9 {
 		t.Errorf("Tidal Mastery 5 adds %.3f crit to Healing Wave, want 0.05", got)
 	}
 	if mastery.LightningBolt[10].BonusCritRating != plain.LightningBolt[10].BonusCritRating {
@@ -204,7 +205,7 @@ func TestOrcShamanHealTalents(t *testing.T) {
 
 	// Healing Focus: 70% to ignore a hit's pushback on each heal with a cast time.
 	_, focus := healSim(t, 60, restoHealingFocus, 0, 0)
-	for _, spell := range []*core.Spell{focus.HealingWave[10], focus.LesserHealingWave[6], focus.ChainHeal[3]} {
+	for _, spell := range []*core.Spell{focus.HealingWave[9], focus.LesserHealingWave[6], focus.ChainHeal[3]} {
 		if spell.PushbackReduction != 0.70 {
 			t.Errorf("Healing Focus 3: %s ignores pushback %.0f%% of the time, want 70%%", spell.ActionID, 100*spell.PushbackReduction)
 		}
@@ -221,7 +222,7 @@ func TestOrcShamanNaturesSwiftnessHeal(t *testing.T) {
 	at(sim, 1, func(sim *core.Simulation) {
 		ns.Activate(sim)
 		enh.RemoveHealth(sim, enh.CurrentHealth()-1)
-		castNow(t, sim, enh, enh.HealingWave[10])
+		castNow(t, sim, enh, enh.HealingWave[9])
 		if enh.IsCasting(sim) {
 			t.Errorf("Healing Wave is casting until %s with Nature's Swiftness up", enh.Hardcast.Expires)
 		}
