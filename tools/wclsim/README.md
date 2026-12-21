@@ -142,3 +142,22 @@ go run -tags with_db ./tools/wclsim -in log_tanks.json -tank-requests treq
 go run -tags with_db ./tools/tankbench -iters 300 -labeled -dump dump -encounter tools/encounters/kathris.json treq/kathris__*.json
 python3 tools/warcraftlogs/wcltanks.py sim dump --manifest treq/manifest.json -o sim_tanks.json
 ```
+
+## Healers (`wclsim heal`, healers.go)
+
+```bash
+python3 tools/warcraftlogs/wclheal.py --budget 100 fetch --encounter 3345 -o heal_logs.json
+go run -tags with_db ./tools/wclsim heal -in heal_logs.json -out heal_sims.json -roles both,raid,tank
+go run -tags with_db ./tools/wclsim heal -presets -out heal_presets.json      # the presets as they ship
+python3 tools/warcraftlogs/wclheal.py compare heal_logs.json heal_sims.json --presets heal_presets.json
+```
+
+Each log healer is simmed as the healbench preset of its class and spec for the role (`tools/healbench/req`,
+the `_raid` request outside the tank role; a Discipline priest is the Holy one outside the tank role), with the
+log's talents and gear (the mapping above) and the preset's rotation, consumables and race, in the healing bench
+(`tools/healscore`: the mixed team at the logs' healer count, the stand-ins, the boss file of its encounter) at
+the logs' damage. Roles: `tank` and `raid` are the bench's scored roles; `both` is the raid's healers on the tanks
+and the raid at once, as the logs' healers heal. The results hold the scored healer's healing by action (raw,
+overheal, crits, ticks, casts, cast time, on the tanks, itself or the rest), its mana spent and gained by source,
+time out of mana, aura uptimes, its sheet (core.ComputeStats) and the team's healing, damage taken and deaths.
+`FOREVER_DATE=2026-12-14` sims the game before the December 15 class tuning, for logs from before it.

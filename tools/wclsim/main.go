@@ -43,6 +43,10 @@ import (
 const reqDir = "tools/dps_report/req"
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "heal" {
+		healMain(os.Args[2:]) // healers.go
+		return
+	}
 	in := flag.String("in", "", "players.json from the log scraper")
 	out := flag.String("out", "wclsim_results.json", "results file")
 	kills := flag.String("kills", "", "kills.json with boss_debuffs and raid_comp per report:fight (default: kills.json next to -in, when it's there)")
