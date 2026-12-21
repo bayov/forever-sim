@@ -100,8 +100,10 @@ var ruptureTotalDamage = map[int32][6]float64{
 }
 
 // Dec 7: Rupture damage +18% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) is the
-// client's base and per point tick of server hotfix push 114623 (class_tuning_1207.go); the attack
-// power part stays. Serrated Blades and Hemorrhage multiply on top of it.
+// client's base and per point tick of server hotfix push 114623 (class_tuning_1207.go), and the
+// attack power part rose with it: level 60 logs after Dec 7 on Warcraft Logs (2026-12-21) read about
+// 3.5% a tick at 3, 4 and 5 points (Era 3%) and 2.37% at 2 (Era 2%), the Era shares x 1.18. 1 point
+// is taken to carry it too. Serrated Blades and Hemorrhage multiply on top of it.
 func (rogue *Rogue) RuptureDamage(target *core.Unit, comboPoints int32) float64 {
 	baseTickDamage := rankAt(rogue.Level, ruptureTotalDamage)[comboPoints] / float64(3+comboPoints)
 	if rogue.Env.IsForever() {
@@ -110,7 +112,8 @@ func (rogue *Rogue) RuptureDamage(target *core.Unit, comboPoints int32) float64 
 	}
 
 	return baseTickDamage +
-		[]float64{0, 0.04 / 4, 0.10 / 5, 0.18 / 6, 0.21 / 7, 0.24 / 8}[comboPoints]*rogue.Rupture.MeleeAttackPower(target)
+		[]float64{0, 0.04 / 4, 0.10 / 5, 0.18 / 6, 0.21 / 7, 0.24 / 8}[comboPoints]*rogue.hotfix1207(1.18)*
+			rogue.Rupture.MeleeAttackPower(target)
 }
 
 // Blood Splatter adds 6 sec, 3 more ticks at the same damage (November 2 development notes).

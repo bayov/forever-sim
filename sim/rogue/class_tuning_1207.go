@@ -10,8 +10,10 @@ package rogue
 // 151 -> 168 a point), and the same for the poisons, Garrote and Rupture. So each line is a change to
 // the base value, not a multiplier on the final damage: every talent modifier (Vile Poisons, Coup de
 // Grace, Aggression, Serrated Blades, Opportunity, Hemorrhage) multiplies on top of it as before, and
-// the attack power shares, which are server side and in no client row, stay as they were (the push
-// changes no coefficient field). The tables below are the client values of 71309 + push 114623.
+// the attack power shares are server side and in no client row (the push changes no coefficient
+// field). Level 60 logs (2026-12-21) show the shares of the poisons, Rupture and Garrote rose by the
+// same percent as their damage (poisons.go, rupture.go, garrote.go); Eviscerate's share is the one of
+// the user's ruling (eviscerate.go). The tables below are the client values of 71309 + push 114623.
 
 // One rank's client damage values: EffectBasePointsF, Variance and EffectPointsPerResource. The
 // damage rolls between base x (1 - variance/2) and base x (1 + variance/2), plus perPoint a combo
