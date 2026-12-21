@@ -102,6 +102,9 @@ func (hunter *Hunter) applyMarksmanshipTalents() {
 	// arcane_shot.go. Barrage: aimed_shot.go, multi_shot.go and volley.go. Trueshot Aura: hunter.go.
 	// Sniper Shot: sniper_shot.go.
 
+	// Ranged Weapon Specialization leaves Serpent Sting's ticks alone: in Forever's Warcraft Logs a
+	// tick over the same hunter's Arcane Shot is 1/1.05 as large with 5/5 as without (15 and 10
+	// hunters, 2026-12-21).
 	if hunter.Talents.RangedWeaponSpecialization > 0 {
 		mult := 1 + 0.01*float64(hunter.Talents.RangedWeaponSpecialization)
 		hunter.OnSpellRegistered(func(spell *core.Spell) {
