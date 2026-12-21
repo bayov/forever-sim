@@ -299,6 +299,18 @@ Healbench, 1,000 iterations, all seven boss files, default carry and fight lengt
 5,900 to 6,300 mana at the end on Onyxia, so neither is mana bound. The tables below are from before these fixes
 and the engine's, and are kept for the record.
 
+## Racials (R-RACIAL, 2026-12-21)
+
+The user's ruling of 2026-12-21: "Add racial lines". Of the druid's races only the Night Elf has an active racial
+besides the High Order Skyborne's Read Leyline (its own line since HS5): Elune's Light, 10% crit for 15 sec, a major
+cooldown that Autocast Other Cooldowns already cast on cooldown from the pull. Both rotations now have its line
+(druid_restoration_apl.py, orchestration/tools/healers/racials.py), on cooldown as the autocast did, the same fights;
+the line is dropped for the other races, so the Healing mode's race rows (bench_races.py) cast it for the Night Elf.
+Shadowmeld does nothing for a healer. Carry gain on a Night Elf, the four Hyjal bosses in the preset's role (300
+fights, seed 101): on cooldown against unused +0.2% ± 0.4 (tank) and -0.0% ± 0.1 (raid); cast only when a Healing
+Touch is due (tank) or the most hurt misses a Regrowth (raid) against on cooldown +0.1% ± 0.5 and -0.3% ± 0.2, so it
+stays on cooldown. The presets stay Windshaper Skyborne.
+
 ## Tuning and the presets
 
 Consumables (2026-12-21, the split teams re-tune below): Flask of Distilled Wisdom, the Lesser Mana Oil and Insight

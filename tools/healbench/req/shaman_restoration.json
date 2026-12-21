@@ -128,7 +128,28 @@
                   "action": {
                     "autocastOtherCooldowns": {}
                   },
-                  "notes": "Racials, trinkets, potions and Demonic Rune."
+                  "notes": "Trinkets, potions and Demonic Rune."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 26297,
+                        "tag": 2
+                      }
+                    }
+                  },
+                  "notes": "Troll. Berserking (10% cast speed for 15 sec) on cooldown. Other races can ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20572
+                      }
+                    }
+                  },
+                  "notes": "Orc. Blood Fury (10% healing power for 15 sec) on cooldown. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {

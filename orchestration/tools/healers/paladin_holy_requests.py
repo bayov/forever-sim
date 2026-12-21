@@ -12,7 +12,10 @@ consumables and encounter) with the paladin, its synthetic set and its rotation.
 with the knobs below changed, for tuning on tools/healbench.
 Run from the repo root.
 """
-import argparse, copy, json, os
+import argparse, copy, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import racials  # noqa: E402
 
 TANK = {'type': 'Tank', 'index': 0}
 MOST = {'type': 'MostHurt'}
@@ -58,6 +61,7 @@ DEFAULTS = {
     'stopcast': 0.0,       # the player's StopCastOverheal (0: none, the bench's 0.5; negative: never cancel)
     # The logs' habits (HS3, orchestration/tankheal_logs_plan/heal_score.md), off by default:
     'fol_fit': 0.0,        # Flash of Light's own gate, in place of `fit` (0 the same as `fit`): the logs' FoL is 53%
+    'stoneform': 0.0,      # the Dwarf's Stoneform under this own health (0 never; racials.py)
     'vigil_target': 'self',  # Light's Vigil on ourselves (our party), 'mosthurt' (theirs) or 'tank' (the tank role's
                              # tank), with the Holy Shock after it
 }
@@ -176,6 +180,7 @@ def rotation(k, role):
     if k['emergency'] and fol:
         items.append(cast(FOL[fol[0]], LOW, cmp('OpLt', health_pct(LOW), const(k['emergency'])),
                           f"Flash of Light at whoever is under {k['emergency']:.0%} health: the fast heal."))
+    items += racials.stoneform(k, 0.0)
     if k['vigil'] and k['vigil_target'] == 'mosthurt':
         items.append(cast(VIGIL, MOST, AND(NOT(aura_active(VIGIL_MARK, MOST)), cmp('OpGe', missing(MOST), const(k['vigil_missing']))),
                           "Light's Vigil on the most hurt, for their party, once they miss enough."))

@@ -5,7 +5,17 @@
    "action": {
     "autocastOtherCooldowns": {}
    },
-   "notes": "Racials, trinkets, potions and Demonic Rune (Nature's Swiftness has its own line)."
+   "notes": "Trinkets, potions and Demonic Rune (Nature's Swiftness has its own line)."
+  },
+  {
+   "action": {
+    "castSpell": {
+     "spellId": {
+      "spellId": 1259799
+     }
+    }
+   },
+   "notes": "Night Elf. Elune's Light (10% crit for 15 sec) on cooldown. Other races can ignore the warning on this line."
   },
   {
    "action": {

@@ -21,6 +21,24 @@ values under Forever (standards 37; under "Notes-only values" below and in the r
 "Client" below is 70753. `shaman_audit.md` audited the shaman before the heals existed; its section 8 entries
 for the healing talents are done again here against `sim/shaman/healing.go` and `talents.go`.
 
+## Racials (R-RACIAL, 2026-12-21)
+
+The user's ruling of 2026-12-21: "Add racial lines". Both rotations now have a line for the Troll's Berserking (10% cast
+speed for 15 sec) and the Orc's Blood Fury (10% healing power for 15 sec), right after the autocast, on cooldown, which
+is what Autocast Other Cooldowns did with them before (the same fights); a line is dropped for a race without the
+spell, so the Healing mode's race rows (bench_races.py) cast each on its race. shaman_restoration_variants.py writes
+them (`racials=cd|window|off|auto`, orchestration/tools/healers/racials.py). Tauren and Windshaper have no active racial;
+the Dwarf's Stoneform has no line (under 50% own health on the raid healer: -0.2% ± 0.1 of carry).
+
+Carry gain on the race, the four Hyjal bosses in the preset's role:
+
+| | On cooldown vs unused | When the most hurt misses a Healing Wave 9 (tank) / Chain Heal 3 (raid) vs on cooldown |
+|---|---|---|
+| Tank, Troll | +0.4% ± 0.7 (300 fights); +1.0% ± 0.5 (800, seed 202) | +0.8% ± 0.7 (300); -0.0% ± 0.3 (800) |
+| Tank, Orc | +0.4% ± 0.5 | -0.5% ± 0.7 |
+| Raid, Troll | +0.2% ± 0.3 | -0.5% ± 0.3 |
+| Raid, Orc | +0.2% ± 0.2 | -0.1% ± 0.2 |
+
 ## Re-tune under the split teams (HS7, 2026-12-21)
 
 The healer bench now splits the raid's 4 healers between the scored roles (1 on the tanks, 3 on the raid;
