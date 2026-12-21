@@ -57,6 +57,9 @@ func druidRaid(t *testing.T, talents map[string]int, mages int, items ...string)
 	// whichever idol the bench wears (its Phase 0 set wears Idol of Rejuvenation, which adds 5% to
 	// Regrowth on a Rejuvenated target).
 	healer.Equipment.Items[proto.ItemSlot_ItemSlotRanged] = &proto.ItemSpec{Id: druid.IdolOfSwiftness}
+	// The bench's staff carries Insight (a 10 sec doubling of Spirit), so the tests that read Bloom's Spirit put
+	// back the flat Spellblasting enchant it had before (65 spell power).
+	healer.Equipment.Items[proto.ItemSlot_ItemSlotMainHand].Enchant = 1219580
 	rsr.Raid.Parties[0].Players = append([]*proto.Player{rsr.Raid.Parties[0].Players[0], healer}, rsr.Raid.Parties[0].Players[1:]...)
 	for i, p := range rsr.Raid.Parties[0].Players {
 		p.Name = strconv.Itoa(i)

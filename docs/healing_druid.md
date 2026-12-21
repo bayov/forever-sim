@@ -67,7 +67,7 @@ cooldown, so neither wastes the other.
 | 8 | 9758 | 44 | 1095 to 1303 (1199) | 520 | 3.5 s | 1.0 | missing |
 | 7 to 1 | 8903 … 5185 | 38 … 1 | 921 … 47 | 425 … 25 | 3.5 … 1.5 s | 1.0 … 0.429 | missing |
 
-Forever's Healing Touch is below 1.12's (rank 11 2267 to 2677). Downranking: 5% of the coefficient a level past
+Forever's Healing Touch is below 1.12's (rank 11 2267 to 2677). Rank 11 is an Ahn'Qiraj book, out under Forever (HR2, 2026-12-21), so the presets' top rank is 10. Downranking: 5% of the coefficient a level past
 the rank's learn level plus 17, from the engine (`sim/core/downrank.go`, every ranked heal: user
 ruling 2026-11-08, damage is out), so ranks 8 to 11 keep all of it at 60, rank 7 75%, rank 6 45%, rank 4 none. The HoTs take it
 the same way on their ticks (Rejuvenation rank 6 55%, Regrowth rank 4 35%); `TestDruidDownrankedHeals`.
@@ -94,7 +94,8 @@ Season of Discovery rows (436937 and on, 1.12's values) aren't trained in Foreve
 | 8 | 46 | 94 | 4 | 235 | 0.2 | missing |
 | 7 to 1 | 40 … 4 | 71 … 8 | 4 | 195 … 25 | 0.2 | missing |
 
-Instant. Forever cut it (1.12's rank 11 222 a tick). Rank 11 is a trainer rank at 60 in Forever (1.12's was an
+Instant. Forever cut it (1.12's rank 11 222 a tick). Rank 11 is out with the other Ahn'Qiraj book ranks (HR2,
+2026-12-21: no log druid casts it), so the presets cast rank 10. Before that: rank 11 is a trainer rank at 60 in Forever (1.12's was an
 Ahn'Qiraj book; SkillLineAbility has it with AcquireMethod 0).
 
 ### Tranquility (Nature, 9863 at 60)
@@ -300,7 +301,72 @@ and the engine's, and are kept for the record.
 
 ## Tuning and the presets
 
-Consumables (2026-11-12): Greater Cleric's Elixir for the Greater Arcane Elixir, the Wicked Smoothie, the Wizard Oil (the Brilliant Mana Oil is a Zandalar formula), Flask of Supreme Power, in both roles; the rest as every healer (`docs/healing_sim.md`, Consumables).
+Consumables (2026-12-21, the split teams re-tune below): Flask of Distilled Wisdom, the Lesser Mana Oil and Insight
+on the staff in both roles; Greater Cleric's Elixir for the Greater Arcane Elixir and the Wicked Smoothie since
+2026-11-12; the rest as every healer (`docs/healing_sim.md`, Consumables).
+
+### The split teams re-tune (2026-12-21)
+
+Under the split teams score (healing_sim.md, "The score": 1 tank and 3 raid healers of the raid's 4, the four
+Hyjal bosses), with Forever's top ranks (Healing Touch 10 and Rejuvenation 10: the generator still named the
+Ahn'Qiraj books, which the shipped requests had dropped), Flask of Supreme Power healing nothing (its 150 is spell
+damage under Forever) and the Wizard Oil's healing counted once. `orchestration/tools/healers/screen.py` with
+`variants.py`, the carry's normalized gain ± its paired error, a 300-fight screen on seed 101 and the finalists at
+800 fights on seed 202; a change is kept over z 2. `druid_restoration_ship.py` writes the requests and UI APLs.
+
+- **Flask: Distilled Wisdom.** Supreme Power is now no flask at all (the same carry to the last digit), and
+  Distilled Wisdom beats it by +5.8 ± 1.2% on the tank (z 4.8; Gharalis +12.5, Dusksong +8.0) and +1.5 ± 0.3% on
+  the raid (z 4.7): the check that mana is in the score.
+- **Insight and the Lesser Mana Oil**, over the Spellblasting staff enchant (+65 spell power) and the Wizard Oil.
+  Before Distilled Wisdom each won the screen in the raid role (+1.0 ± 0.3, +0.7 ± 0.2); after it, alone, neither
+  clears z 2 on its own (raid +0.8 ± 0.4 and +0.4 ± 0.4, tank +1.9 ± 0.7 and +1.0 ± 0.3 at 300; +0.3 / +0.0 raid,
+  +0.2 / +0.3 tank at 800), and together they do: raid +0.9 ± 0.5 at 300, **+0.5 ± 0.2 (z 3.3)** at 800; tank
+  **+1.2 ± 0.6 (z 2.1)** at 800. Both ship.
+- **Food**: Runn Tum Tuber Surprise against the Wicked Smoothie -0.6 ± 0.7 (tank) and -0.3 ± 0.3 (raid): kept.
+- **StopCast**: 0.5 stays. Never cancelling loses 3.2 ± 1.4 (tank) and 2.8 ± 0.4 (raid); 0.75 and 0.9 lose 1 to
+  2 (raid 0.75 -0.8 ± 0.3, 0.9 -1.4 ± 0.4).
+- **Ranks**: no change. Tank Healing Touch 10, 9, 8 for 10, 8, 6 +1.0 ± 0.8 (and +0.1 over Insight and the oil at
+  800); 10, 9, 6 is the same request in effect (0.0 ± 0.0). Raid: a second Rejuvenation at rank 8 (the logs' half)
+  +0.2 ± 0.4 after the flask; Healing Touch 10 alone the same as 10, 9.
+- **The logs' habits** (HS3's switches) all lose in the raid role: Rejuvenation first -3.1 ± 0.4, Wild Growth first
+  -1.8 ± 0.4 (at half its HoT -2.6), Regrowth only under 70% -2.9 or 60% -3.3, the three together -4.1 ± 0.4;
+  Swiftmend's emergency at 50% -0.1. On the tank, Wild Growth at the most hurt -5.4 ± 1.5, and Regrowth only under
+  70% or 60% splits the bosses (Gharalis +11 to +16, Dusksong +4 to +13, Kathris -4 to -6, Anara -5 to -9): +1.3 ±
+  0.7 at 300, +0.2 over Insight and the oil at 800. Not kept.
+- **The gates ±20-25%** (tank: the 85% emergency line, Regrowth's 70% and Healing Touch's 80% of the heal,
+  Nature's Swiftness at 45%, Innervate at 35%; raid: Rejuvenation at 20% of its HoT, the 60% emergency line,
+  Swiftmend at 60%, Nature's Swiftness at 45%, Regrowth at 95%, Wild Growth's scale, Innervate): none over z 2;
+  Regrowth at 90% in the raid loses 0.7 ± 0.3. Wild Growth's scale changes nothing: its line is never reached.
+
+The presets before and after, 800 fights, seed 202, the carry (its paired error):
+
+| Boss | Tank before | Tank after | Raid before | Raid after |
+|---|---|---|---|---|
+| Gharalis | 0.545 | 0.622 (± 0.018) | 1.576 | 1.628 (± 0.010) |
+| Kathris | 0.912 | 0.916 (± 0.003) | 1.298 | 1.312 (± 0.007) |
+| Dusksong | 0.718 | 0.810 (± 0.005) | 1.129 | 1.160 (± 0.003) |
+| Anara | 1.076 | 1.098 (± 0.019) | 1.138 | 1.142 (± 0.003) |
+| Mean, its gain | 0.813 | 0.862, +7.4 ± 0.9% | 1.285 | 1.310, +1.9 ± 0.2% |
+
+Mana left at the carry: tank 47-84% (it is active only 42-71% of the fight: the tank healer's single target
+doesn't keep it busy), raid 8-38% (active 75-81%), so mana now binds the raid healer.
+
+**Against the logs** (14 log druids after the October tuning; the presets at 100 fights a boss, `wclsim heal
+-presets`, both role): the presets still lead with Regrowth (91% of their healing, 43 casts) where the logs' druids
+lead with Rejuvenation (52%, 61 casts, half at rank 8), Wild Growth (15%) and Regrowth (15%); they cast 14 a minute
+to the logs' 26 and end with 47% of their mana to the logs' 18%. The score picks Regrowth, and the reasons are the
+sim's ideal play, not a missing rule:
+
+- Regrowth crits 68% of the time on this build (the logs' 61%), so as a top-up on whoever is most hurt it heals
+  more per second than a HoT, which overheals as the next heal lands; the bench's healers react in 0.3 s and see
+  every health bar, so a heal aimed at the most hurt rarely misses. Wild Growth below the 95% Regrowth line is
+  never reached, and ahead of it loses.
+- Some of what the logs' habits buy is outside the bench: dispels are out by the user's ruling (Remove Curse is
+  a quarter of the logs' druids' GCDs on Dusksong, 12% on Kathris), and the bench has no movement, where only
+  instants cast; HoTs rolled ahead of damage the healer can't see coming pay off in the game, and the bench's
+  healers see it as it lands.
+- The busy share is low because the tank role has one tank to heal and the raid role's three healers share the
+  damage; the logs' druids fill their time with Rejuvenation on whoever is free.
 
 `orchestration/tools/healers/druid_restoration_apl.py` writes the two rotations from knobs and
 `druid_restoration_req.py` the bench requests from the shaman's (the same raid, buffs and consumes): Thicc Resto
@@ -308,7 +374,7 @@ Consumables (2026-11-12): Greater Cleric's Elixir for the Greater Arcane Elixir,
 Windshaper Skyborne, the synthetic set. Carry on `tools/healbench`, screened at 400 to
 500 iterations, the finalists and the table at 1,000, on master with client 70753 and the November 2 notes.
 
-- **Tank healer** (`apls/tank_healer.apl.json`, `req/druid_restoration.json`: now `ht=11,8,6 ht_scale=0.8 rg_scale=0.7
+- **Tank healer** (`apls/tank_healer.apl.json`, `req/druid_restoration.json`: now `ht=10,8,6 ht_scale=0.8 rg_scale=0.7
   low=0.85 ns_on=ht ns_at=0.45`, see above and the Nature's Swiftness round; the round below shipped `ht=11,8,6 low=0.4 ht_scale=0.9`):
   - Healing Touch bound at ranks 11, 8 and 6 beats 11, 10, 9 on every file (Onyxia 1.165 against 1.094,
     Vaelastrasz 0.695 against 0.617, 500 iterations) and 11, 8, 7 or 11, 8, 6, 5 (500: 1.159 and 1.147 on Onyxia).

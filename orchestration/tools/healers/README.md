@@ -39,6 +39,8 @@ every shipped preset, for the re-tunes (HS4-HS7) to screen.
   shaman_restoration_variants.py, which edits the shaman's hand-kept APL (`ch`, `ch_scale`, `chR_scale`, `hw_low`,
   `lhw_low`, `rt_mh_low`, `rt_mh`). The shipped knobs come from priest_tuning/presets.sh, `DRUID_SHIPPED` in
   variants.py, the paladin generator's defaults and the shaman's request.
+- `druid_restoration_ship.py [tank|raid] [cons_KEY=V|enchant_mh=ID ...]` writes the druid's shipped requests and UI
+  APLs from `DRUID_SHIPPED`, keeping the consumables and enchant given (HS5).
 - `screen.py PRESET [SWITCH ...] [--roles tank,raid] [--bosses ...] [--iters 300] [--seed 101] [--out DIR]` runs
   healbench -carry on each role and boss with the base and every variant together (the same fights), and prints each
   switch's carry gain over the preset per boss, per role (the bosses' mean, errors in quadrature over their count)
