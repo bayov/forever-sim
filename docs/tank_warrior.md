@@ -6,7 +6,77 @@ warrior uses or can reach, what was fixed and built, the tests, the rotation tem
 presets and their numbers, and the calls only the user can make. `docs/tank_sim.md` has the scoring (the objective,
 the encounters, the bench) and its Rules audit's first pass, which this builds on.
 
-## The shipped presets now (re-tune of 2026-12-14)
+## The shipped presets now (re-search of 2026-12-21)
+
+Two rule changes moved what a warrior tank is worth: a raid boss now crits at Classic's rate, so Defense counts up to
+440 ([Forever's boss crit](tank_sim.md#forevers-boss-crit)), and the survival replay presses the emergency buttons
+([Emergency buttons](tank_sim.md#emergency-buttons-2026-12-21)), so Last Stand has a value at last. Each preset was
+re-searched on the four Hyjal bosses at its own weight (tank_behavior TB8), in this order: the buttons, the talents, the
+knobs, then the gear. Where this list and the history below disagree, this list wins
+(`tools/tankbench/req/warrior_protection_*.json`, `ui/tank_warrior/presets.ts`).
+
+| Preset | Talents | Buttons (`tankScoring`) | Rotation knobs that changed |
+|---|---|---|---|
+| Max threat | `05-05050005-250330110330001351`: Last Stand for a point of Master of Defense | Shield Wall under 20% health, Last Stand under 40% | none (the Shield Wall timer line goes) |
+| Balanced | `05-05050004-150530120320001351`: Last Stand for a point of Improved Bloodrage | the same | Heroic Strike from 80 Rage (was 40) |
+| Max survival | `05-05050032-250430120310001351`: Last Stand for a point of Anticipation | the same | Shield Block from 40 Rage (was whenever ready), Heroic Strike from 70 Rage (was 40) |
+
+**Gear**: one change, Max survival's shield is Bulwark of Lost Seasons (278216, with its Thorium Shield Spike) for Barrow
+Bastion (278992), paired +11.4 (6.0) / +11.9 (5.6) at 5,000 on seeds 1 / 2 and +9.5 (4.5) / +8.8 (4.0) at 10,000 on seeds
+3 / 4 (its Phase 1 list already had it 8.4 ahead of the pick). The Phase 1 list's pick and gear set follow. Defense
+toward 440 buys a warrior little, though the boss now crits: Shield Block's blocks push the crits off the table, so
+the presets take 0.2 to 0.6% of the boss's swings as crits (the logs' warriors 0.62%) for a sheet crit chance of 1.6%
+(Max survival, 401 Defense) to 4.7% (Max threat, 322). The lists' Defense pieces near their picks, paired at 2,000
+(seed 1) on the new builds, all lose or tie: at Max threat Bulwark of Lost Seasons −5.2 (2.2), Regent's Veil −4.6
+(1.6), Warden's Signet of Vigilance −5.4 (2.4), Great Bear's Mark −7.1 (2.9), Astral Bindings −2.9 (2.8), Superior
+Deflection on the wrists −2.7 (1.9), the Defense armor kit on the chest or legs +0.2 / +1.1 (1.5); at Balanced
+Greathelm of Glory −0.9 (4.2), Helm of Wrath −5.7 (5.2), Vambraces of Bound Spirit −1.0 (3.4), Regent's Veil −4.0
+(2.9), Superior Deflection −3.8 (3.4), the kit on the hands −1.3 (3.1); at Max survival Seed of Eternity −10.8 (9.4),
+Warden's Resolve −19.5 (14.0), Talusguard Legplates −4.0 (13.6), Vambraces −4.9 (12.4), Regent's Veil −0.2 (11.2),
+Handguards of Glory −8.1 (12.8), and Dream Prison Shackles +22.0 (9.1) that didn't hold (+7.3 (6.3) / −3.9 (6.5) at
+5,000). The full re-rank of the Phase 1 lists (`bis_phase0.sh` with `RANK_ONLY=1`, the shortlist measured again on
+the new rule) was started and stopped: at a tenth of a core each on the shared machine it was still measuring the
+shortlist's item values after three hours. Its measured weights agree with the A/Bs: Defense is in no preset's top
+six stats, under 440 or over it. A full re-rank on a quiet machine is still worth a run.
+
+**Before → after** (talents, buttons and knobs, and Max survival's shield; `abtest`, 10,000 fights a boss, the mean of
+the four bosses at the preset's weight, paired error, seeds 1 / 2): Max threat 2,615.0 → 2,657.0, **+41.6 (1.4) /
++39.9 (1.4)**; Balanced 2,036.2 → 2,160.8, **+124.6 (2.4) / +111.5 (2.3)**; Max survival 809.2 → 1,168.2, **+359.3
+(6.6) / +371.5 (6.3)**. Max survival's gain is largest on Gharalis (+653 / +695), whose tank swaps make the worst moments.
+
+How each step was searched, and what it found:
+
+- **The buttons.** Shield Wall's timer line out, the button in (`shieldWallBelow`), at TB6's best threshold, against
+  the shipped request (`abtest`, 1,000 fights): Max threat +23.6 (1.8), Balanced +47.4 (4.5), Max survival +109.5
+  (14.3). Then a grid of the two thresholds with Last Stand taken (20 / 30 / 40 / 50% each, and 15 and 35% near the
+  best; 1,500 fights, 2,000 at Max survival). The two buttons want different thresholds: pressed together they spend
+  both on one bad moment. Shield Wall under 20% and Last Stand under 40% is the best or tied at all three weights
+  (against both under 30%: Max threat +10.0 (1.1), Balanced +2.2 (2.3) against 20 / 30, Max survival +5.7 (3.8)); both
+  under 20% or both under 30% lose 20 to 30 at Balanced and Max survival.
+- **The talents.** rotopt's full talent search takes some 400 builds a round, too slow on a shared machine, so the
+  search took every one-point move between 16 talents a tank build weighs (Last Stand, Improved Shield Wall, Enrage,
+  Anticipation, Deflection, Blood Craze, Cruelty, Unbridled Wrath, Improved Sunder Armor, Master of Defense, Shield
+  Specialization, Defiance, Focused Rage, Improved Bloodrage, Improved Thunder Clap, Improved Revenge; 37 to 52 builds,
+  `rotopt -talents-file`, 1,000 fights), two rounds. Every preset's best move takes Last Stand: +57.9 at Balanced,
+  +172.0 at Max survival, +11.8 at Max threat (Last Stand for a point of Enrage, Deflection, Anticipation or Improved
+  Bloodrage, the next best, are within 7 at Balanced and Max survival). Paired at 3,000, the point's source doesn't matter: Balanced from Enrage
+  −1.0 (4.2), Max survival from Improved Bloodrage −8.4 (11.2), and Max threat's Last Stand +6.2 over the button alone.
+  The second round's best (a point of Master of Defense into Improved Sunder Armor at Balanced and Max survival,
+  Deflection into Anticipation at Max threat) paired at +1.3 (4.9), +3.4 (12.5) and −0.6, so it stops there.
+  Improved Shield Wall is never the best move (+1.1 at Max threat in round 2, noise; −7.7 at Max survival): the
+  button is pressed once a fight already, so a shorter cooldown buys nothing. The crit Enrage stays where it was
+  (Balanced 4, Max survival 2, Max threat 5).
+- **The knobs.** rotopt's knob search (1,000 fights a candidate, 3,000 to confirm) from the shipped knobs with the
+  buttons on, the timers, opener, racial and trinket timing held. Balanced takes Heroic Strike from 80 Rage: +21.8
+  (3.3) / +16.7 (3.7) at 5,000 on seeds 1 / 2. Max survival takes Shield Block from 40 Rage and Heroic Strike from 70
+  together: +52.0 (8.3) / +74.0 (8.7) (Shield Block alone +32.6 / +28.6, Heroic Strike alone +24.0 / +24.9). With crits
+  back, Rage spent on Heroic Strike is Rage Shield Block doesn't get, and a block pushes a crit off the table. A second
+  round at Max survival found the Sunder Armor filler at 20 Rage (was 30): +20.6 (6.3) / +7.8 (6.7), under two errors
+  on seed 2, so not taken. Max threat's knobs hold (its best, Heroic Strike from 50, +4.1 against noise 4.3).
+  **Demoralizing Shout** (tank_behavior's question, since crits change what boss attack power is worth) still loses
+  at all three: −11.7 (Max threat), −20.5 (Balanced), −1.3 (Max survival, noise 22), so the presets keep `demo=0`.
+
+## The re-tune of 2026-12-14
 
 All three presets were re-searched on the final objective and paired against the shipped requests on two seeds; the
 method, the gains and the Balanced ranking are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
@@ -138,7 +208,7 @@ talents the talent search may still try.
 
 **Battleplate of Glory** (set 2103, Forever's Tier 1 Protection set, items 280905 to 280910): 2-piece +7 Defense
 (1300970), 3 Challenging Shout's cooldown −300 s (not simmed: no Challenging Shout), 4 −1.2% dodged and parried (not
-simmed: the core has no parry reduction), 5 Last Stand −60 s (180 s to 120 s; not measured: Last Stand changes max health, which the survival replay doesn't follow, so no preset score moves, see "Last Stand stays out"). Client 71309 redesigned the 3 and 5 piece (Intervene −10 s
+simmed: the core has no parry reduction), 5 Last Stand −60 s (180 s to 120 s; the survival replay reads Last Stand's cooldown with it since 2026-12-21, but with one press a fight already the 5-piece adds little, and it isn't measured). Client 71309 redesigned the 3 and 5 piece (Intervene −10 s
 and Shield Wall −30 s until 71139; finding mechanics-20261205-3). The synthetic set carries the 2-piece only (standards 6).
 
 ### Hotfix push 113539 (2026-11-04)
@@ -233,9 +303,13 @@ tank's health:
   both or neither.
 - **Mighty Rage Potion** at the pull, when short of Rage, or never.
 - **Reckless Swings** (2026-11-04) on cooldown or below so much Rage, and **Slam** above so much Rage (never by default).
-- **Shield Wall on a timer**: never, at the pull, or for the last so many seconds (it reads no health).
+- **Shield Wall on a timer**: never, at the pull, or for the last so many seconds (it reads no health). Since
+  2026-12-21 no preset uses it: the score's survival replay presses Shield Wall and Last Stand at low health
+  ([Emergency buttons](tank_sim.md#emergency-buttons-2026-12-21)), set by the request's `tankScoring`
+  (`shieldWallBelow`, `lastStandBelow`), not by a knob, so the timer line would do nothing.
 
-Last Stand stays out: it changes max health, which the survival replay doesn't follow.
+Last Stand was out until 2026-12-21 (the replay didn't follow max health); now every preset takes it (The re-search of
+2026-12-21, above).
 
 ## Round 4 consumables (2026-11-04, findings tank_fairness -10, -11 and -9)
 
