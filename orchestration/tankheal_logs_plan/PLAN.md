@@ -111,6 +111,13 @@ TR1), and any rule fix that TB2, TB3 or TR2 turns up.
 then deploy (`make dps-report-deploy`). Then TB9 (re-run the WCL tank compare on the new presets) and TB5
 (docs and Method text: ideal play, the full raid), with one more deploy.
 
+**R-RACIAL, before wave 5 (the user, 2026-12-21: "Add racial lines").** Healer rotations cast no active
+racial (only the druid's Read Leyline), nor do the paladin, Warden and bear tank rotations; the race rows keep the
+preset's rotation, so Dark Sacrifice, Berserking and the like count as nothing. Add a line per active racial,
+gated on race, to every healer and tank rotation and its generator (ideal use: Dark Sacrifice when mana is short
+and health allows, Berserking with the heavy-healing or threat window, Stoneform and the like where the tank's
+own rotation would). Starts once wave 4's agents are done with those files.
+
 The wave 5 regeneration also re-sims the DPS mode, and must record these changes that landed on master meanwhile
 (from the user, 2026-12-21):
 - Touch of the Grave (6ecfe4d, merged in 3af5ae5): the Undead racial now rolls on each landed direct hit, once
