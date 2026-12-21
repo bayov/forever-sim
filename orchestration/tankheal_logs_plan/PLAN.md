@@ -117,6 +117,11 @@ preset's rotation, so Dark Sacrifice, Berserking and the like count as nothing. 
 gated on race, to every healer and tank rotation and its generator (ideal use: Dark Sacrifice when mana is short
 and health allows, Berserking with the heavy-healing or threat window, Stoneform and the like where the tank's
 own rotation would). Starts once wave 4's agents are done with those files.
+Healer half done (2026-12-21): the healer and tank rotations already autocast every racial cooldown on
+cooldown (Berserking, Blood Fury, Elune's Light, Eureka!, Stoneform), which bench_races sees; only Undead
+Dark Sacrifice was never cast. It now is (mana under 30%, health 50%+), and the sim charges its 1600 health in
+healing fights. Tank half: the tanks' autocast already fires their racials; left is only whether Stoneform
+does better as an emergency button than on cooldown, a small check for the tank re-rank.
 
 The wave 5 regeneration also re-sims the DPS mode, and must record these changes that landed on master meanwhile
 (from the user, 2026-12-21):
