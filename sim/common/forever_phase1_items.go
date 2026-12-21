@@ -24,48 +24,53 @@ import (
 // nothing to a list's main rank, but the BiS lists rank each of them a second time with its
 // condition met (core.RegisterItemConditions), like "vs Elementals" for Gemcutter's Grips.
 const (
-	TheTangleclaw              = 278668
-	TunicOfTheRestless         = 278449
-	VestOfUnshackledBeasts     = 278541
-	BlightbarkHauberk          = 278251
-	Legionstriders             = 278266
-	FootwrapsOfTheFallenWatch  = 278254
-	GodhunterGrips             = 278390
-	MoonGuardWarhelm           = 278524
-	KaldoreiResistanceLeggings = 278511
-	DreadmireHatchet           = 278227
-	BandalarsGrasp             = 278209
-	OldGloomlurkerEye          = 278419
-	SkyShornBracers            = 278473
-	BandsOfTheAbyss            = 278435
-	WildfangChainmail          = 278544
-	PulsewalkerBoots           = 278919
-	BandOfTheBoundWyrm         = 278395
-	VaeloriansClutches         = 278264
-	GemcuttersGrips            = 278918
-	PrestorsStride             = 278553
-	GharalisNightmare          = 278504
-	DeepscarKnucklebreaker     = 278555
-	Beastbreaker               = 278222
-	WildGodsFavor              = 278487
-	WyrraendorTheRotcleaver    = 278217
-	AbysswalkerGreathammer     = 280206
-	PrismOfDuality             = 278304
-	SoulripStaff               = 278229
-	SecarealasEdgeOfShattering = 278461
-	DemonWorshippersNecklace   = 287035
-	LegguardsOfBitterCold      = 278611
-	Snowrunners                = 278656
-	StillwaterStriders         = 278930
-	LoopOfLingeringEchoes      = 278433
-	EskhandarsPelt             = 18204
-	FlickerstepTreads          = 278937
-	WebwovenSash               = 278659
-	PhantomspeakerMask         = 278450
-	HuntersTrophy              = 278980
-	SpauldersOfTheKingsHunt    = 278410
-	FootpadsOfFinalJudgment    = 278976
-	CounterattackLodestone     = 18537
+	TheTangleclaw               = 278668
+	TunicOfTheRestless          = 278449
+	VestOfUnshackledBeasts      = 278541
+	BlightbarkHauberk           = 278251
+	Legionstriders              = 278266
+	FootwrapsOfTheFallenWatch   = 278254
+	GodhunterGrips              = 278390
+	MoonGuardWarhelm            = 278524
+	KaldoreiResistanceLeggings  = 278511
+	DreadmireHatchet            = 278227
+	BandalarsGrasp              = 278209
+	OldGloomlurkerEye           = 278419
+	SkyShornBracers             = 278473
+	BandsOfTheAbyss             = 278435
+	WildfangChainmail           = 278544
+	PulsewalkerBoots            = 278919
+	BandOfTheBoundWyrm          = 278395
+	VaeloriansClutches          = 278264
+	GemcuttersGrips             = 278918
+	PrestorsStride              = 278553
+	GharalisNightmare           = 278504
+	DeepscarKnucklebreaker      = 278555
+	Beastbreaker                = 278222
+	WildGodsFavor               = 278487
+	WyrraendorTheRotcleaver     = 278217
+	AbysswalkerGreathammer      = 280206
+	PrismOfDuality              = 278304
+	SoulripStaff                = 278229
+	SecarealasEdgeOfShattering  = 278461
+	DemonWorshippersNecklace    = 287035
+	LegguardsOfBitterCold       = 278611
+	Snowrunners                 = 278656
+	StillwaterStriders          = 278930
+	LoopOfLingeringEchoes       = 278433
+	EskhandarsPelt              = 18204
+	FlickerstepTreads           = 278937
+	WebwovenSash                = 278659
+	PhantomspeakerMask          = 278450
+	HuntersTrophy               = 278980
+	SpauldersOfTheKingsHunt     = 278410
+	FootpadsOfFinalJudgment     = 278976
+	CounterattackLodestone      = 18537
+	LeftTuskOfUmbrinoth         = 278990
+	RightTuskOfUmbrinoth        = 280573
+	FelclawGauntlets            = 278655
+	WarhideVest                 = 278973
+	PauldronsOfShatteredSummits = 278915
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -114,6 +119,10 @@ func init() {
 		{FlickerstepTreads, elemental, 33},
 		{HuntersTrophy, humanoid, 33},
 		{SpauldersOfTheKingsHunt, beast, 30},
+		// Barrow Deeps items revealed on build 71542, from their Wowhead Forever tooltips (dataEnv
+		// 16, 2026-12-21). foreverchanges.pro's loot pages read the same.
+		{FelclawGauntlets, humanoid, 45},
+		{WarhideVest, demon, 33},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeAttackPowerEffect(e.id, e.types, e.ap) })
 	}
@@ -237,6 +246,62 @@ func init() {
 			VsMultiplier: 3, Vs: isMobType(proto.MobType_MobTypeUndead)})
 	})
 
+	// The Tusks of Umbrinoth (Barrow Deeps, revealed on build 71542). Both are unique-equipped in one
+	// group, so a character wears one of them. Each one's proc only goes off against Demons and deals
+	// 368 to 416 Shadowflame damage (Shadow and Fire) with no spell power coefficient. That is 392
+	// with a variance of 0.123 in the Left Tusk's client row (1309321), and both Wowhead Forever
+	// tooltips (dataEnv 16, 2026-12-21) give the same range for the Right Tusk too, though its row
+	// (1309323) says 0.25.
+	//
+	// Left Tusk: 1.1% hit, and "Harmful spell casts against Demons have a chance to deal 368 to 416
+	// Shadowflame damage. (100ms cooldown)" (1309320).
+	registerIfKnown(LeftTuskOfUmbrinoth, func() {
+		core.RegisterItemConditions(LeftTuskOfUmbrinoth, core.MobTypeCondition(proto.MobType_MobTypeDemon))
+		newForeverSpellcastProc(LeftTuskOfUmbrinoth, foreverSpellcastProc{Name: "Left Tusk of Umbrinoth", SpellID: 1309321,
+			Schools: []core.SpellSchool{core.SpellSchoolShadow | core.SpellSchoolFire},
+			DmgMin:  368, DmgRange: 48, PPM: leftTuskPPM, ICD: time.Millisecond * 100,
+			Vs: isMobType(proto.MobType_MobTypeDemon), OnlyVs: true})
+	})
+
+	// Right Tusk: 1.1% expertise, and "Melee and ranged attacks against Demons have a chance to deal
+	// 368 to 416 Shadowflame damage. (100ms cooldown)" (1309322).
+	registerIfKnown(RightTuskOfUmbrinoth, func() {
+		core.RegisterItemConditions(RightTuskOfUmbrinoth, core.MobTypeCondition(proto.MobType_MobTypeDemon))
+		core.NewItemEffect(RightTuskOfUmbrinoth, func(agent core.Agent) {
+			character := agent.GetCharacter()
+			if !character.Env.IsForever() {
+				return
+			}
+			isDemon := isMobType(proto.MobType_MobTypeDemon)
+			proc := character.RegisterSpell(core.SpellConfig{
+				ActionID:         core.ActionID{SpellID: 1309323},
+				SpellSchool:      core.SpellSchoolShadow | core.SpellSchoolFire,
+				DefenseType:      core.DefenseTypeMagic,
+				ProcMask:         core.ProcMaskSpellDamageProc,
+				Flags:            core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell,
+				DamageMultiplier: 1,
+				ThreatMultiplier: 1,
+				ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+					damage := 368 + sim.RandomFloat("Right Tusk of Umbrinoth")*48
+					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHitAndCrit)
+				},
+			})
+			core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
+				Name:     "Right Tusk of Umbrinoth Trigger",
+				Callback: core.CallbackOnSpellHitDealt,
+				Outcome:  core.OutcomeLanded,
+				ProcMask: core.ProcMaskMeleeOrRanged,
+				PPM:      rightTuskPPM,
+				ICD:      time.Millisecond * 100,
+				Handler: func(sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
+					if isDemon(result.Target) {
+						proc.Cast(sim, result.Target)
+					}
+				},
+			})
+		})
+	})
+
 	// The items whose equip is doubled (or grows) in one kind of area. The item's stats carry the
 	// base value, and we add the rest when the encounter's outdoor_terrain is that area.
 	//
@@ -245,6 +310,9 @@ func init() {
 	// Stillwater Striders: 1% crit, "doubled while in or on Water" (1308816).
 	// Loop of Lingering Echoes: 38 Attack Power, "In Haunted areas, gain an additional 12" (1318328
 	// and 1307199 at 12).
+	// Pauldrons of Shattered Summits: 23 Strength, "Strength increased by 6 in Mountainous areas".
+	// Wowhead's listing gives 29 Strength, the two added up, so its stats come from
+	// foreverchanges.pro (forever_seen_in_game.json).
 	// Phantomspeaker Mask: "Increases healing done by up to 18 and damage done by up to 6 for all
 	// magical spells and effects while in Haunted areas" (1307334: aura 135 at 18 and aura 13 at 6),
 	// which is 6 spell power and 12 more healing.
@@ -262,6 +330,8 @@ func init() {
 			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
 		{PhantomspeakerMask, stats.Stats{stats.SpellPower: 6, stats.HealingPower: 12},
 			proto.OutdoorTerrain_OutdoorTerrainHaunted, core.ConditionInHauntedAreas},
+		{PauldronsOfShatteredSummits, stats.Stats{stats.Strength: 6}, proto.OutdoorTerrain_OutdoorTerrainMountains,
+			core.ConditionInMountains},
 	} {
 		registerIfKnown(e.id, func() {
 			core.RegisterItemConditions(e.id, e.condition)
@@ -293,12 +363,19 @@ func init() {
 // counts read 2.67 [2.51, 2.85] and 2.83 [2.74, 2.93], and a rate on cast time fit the procs better
 // than a flat chance a landing (7.3%). The five shamans read 2.45 from 121 procs, inside the
 // interval. We take 2.8, as they do.
+//
+// The Tusks of Umbrinoth came on 2026-12-21 with no logs yet (Need to Verify). The Left Tusk is a
+// chance on harmful spellcast with a 100ms cooldown like Prism of Duality's, so we take Prism's
+// rate. The Right Tusk is a chance on melee and ranged hits, so it takes the 1 PPM of a usual
+// Classic proc, like Secare'alas.
 const (
 	abysswalkerPPM    = 1.5
 	wyrraendorPPM     = 2.0
 	secarealasPPM     = 1.0
 	prismOfDualityPPM = 2.8
 	soulripStaffPPM   = 0.6
+	leftTuskPPM       = prismOfDualityPPM
+	rightTuskPPM      = 1.0
 )
 
 // foreverSpellcastProc is a Forever "chance on harmful spellcast" to deal DmgMin to DmgMin +
@@ -317,6 +394,9 @@ type foreverSpellcastProc struct {
 
 	VsMultiplier float64
 	Vs           func(target *core.Unit) bool
+	// OnlyVs is for a proc that only goes off against a target Vs matches (the Left Tusk of
+	// Umbrinoth's against Demons). VsMultiplier doesn't apply then.
+	OnlyVs bool
 }
 
 func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
@@ -337,7 +417,7 @@ func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
 				ThreatMultiplier: 1,
 				ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 					damage := p.DmgMin + sim.RandomFloat(p.Name)*p.DmgRange
-					if p.Vs != nil && p.Vs(target) {
+					if !p.OnlyVs && p.Vs != nil && p.Vs(target) {
 						damage *= p.VsMultiplier
 					}
 					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHitAndCrit)
@@ -350,7 +430,8 @@ func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskSpellDamage) ||
 					spell.ProcMask.Matches(core.ProcMaskProc|core.ProcMaskSpellDamageProc) ||
-					spell.Flags.Matches(core.SpellFlagPassiveSpell) || !icd.IsReady(sim) {
+					spell.Flags.Matches(core.SpellFlagPassiveSpell) || !icd.IsReady(sim) ||
+					(p.OnlyVs && !p.Vs(result.Target)) {
 					return
 				}
 				chance := p.PPM * max(spell.CurCast.CastTime, core.GCDDefault).Seconds() / 60
