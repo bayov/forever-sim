@@ -112,14 +112,17 @@ export const TalentsLevel60 = PresetUtils.makePresetTalents('Level 60', SavedTal
 // Balanced: Maelstrom Weapon 5, Ancestral Knowledge 2 and Shamanistic Focus for Elemental Warding 3, Improved Lightning
 // Shield 2 (it casts no Lightning Shield now), 2 of Toughness and a point of Reverberation. Max threat: Toughness 5,
 // Shamanistic Focus and Elemental Focus for a point of Elemental Weapons and Anticipation and 2 of Reverberation.
+// Re-searched after the boss crits at Classic's rate (2026-12-21, docs/tank_shaman.md): Max threat takes Maelstrom
+// Weapon 5 for 3 of Toughness, a point of Elemental Devastation and Elemental Focus; Max survival takes Maelstrom Weapon
+// 5 for Elemental Warding 3 and Guardian Totems 2. Both cast Lightning Bolt at 5 stacks, as Balanced now does.
 export const TalentsLevel60Tank = PresetUtils.makePresetTalents('Level 60 Tank', SavedTalents.create({ talentsString: '0504-052030213251012251-050002' }));
 export const TalentsLevel60TankMaxSurvival = PresetUtils.makePresetTalents(
 	'Level 60 Tank Max survival',
-	SavedTalents.create({ talentsString: '05050003-050230113541012201-050002' }),
+	SavedTalents.create({ talentsString: '0505-050030113541012251-050002' }),
 );
 export const TalentsLevel60TankMaxThreat = PresetUtils.makePresetTalents(
 	'Level 60 Tank Max threat',
-	SavedTalents.create({ talentsString: '0533001-051031212551012201-050002' }),
+	SavedTalents.create({ talentsString: '0523-051031212251012251-050002' }),
 );
 
 export const TalentPresets = {
@@ -146,13 +149,13 @@ export const DefaultOptions = EnhancementShamanOptions.create({
 // treatment (orchestration/standards.md item 11; docs/tank_shaman.md, Round 5). Every tank takes the same armor and
 // health elixirs (tank_fairness-20261104-1). Rockbiter Weapon stays on the main hand: a stone or oil in its place loses
 // about 1,900. The Greater Stoneshield Potion goes with the APLs' potion action (autocast never drinks a defensive
-// potion). Balanced is the default.
+// potion). Balanced is the default. Balanced takes no Demonic Rune since it costs life (2026-12-21: +6.3 / +7.5, then
+// +10.3 on the final rotation); Max threat and Max survival keep it (without it -11.4 and -2.2).
 export const BalancedConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
 	alcohol: Alcohol.AlcoholRumseyRumBlackLabel,
 	armorElixir: ArmorElixir.ElixirOfThePhalanx,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
-	defaultConjured: Conjured.ConjuredDemonicRune,
 	defaultPotion: Potions.GreaterStoneshieldPotion,
 	dragonBreathChili: true,
 	flask: Flask.FlaskOfTheTitans,
@@ -171,11 +174,16 @@ export const BalancedConsumes = Consumes.create({
 // Balanced +13.5 / +19.0, Max survival +254.6 / +230.3 over Natural Precision; Supreme Power loses at Max threat).
 export const MaxThreatConsumes = Consumes.create({
 	...BalancedConsumes,
+	defaultConjured: Conjured.ConjuredDemonicRune,
 	flask: Flask.FlaskOfNaturalPrecision,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 // Max survival leaves out the Greater Mageblood Elixir (a tie there). The Mageblood Potion is raid-only (tank_fairness-20261112-1).
-export const MaxSurvivalConsumes = Consumes.create({ ...BalancedConsumes, manaRegenElixir: ManaRegenElixir.ManaRegenElixirUnknown });
+export const MaxSurvivalConsumes = Consumes.create({
+	...BalancedConsumes,
+	defaultConjured: Conjured.ConjuredDemonicRune,
+	manaRegenElixir: ManaRegenElixir.ManaRegenElixirUnknown,
+});
 
 export const DefaultConsumes = BalancedConsumes;
 
@@ -278,7 +286,7 @@ export const EncounterLevel60TankMaxSurvival = benchEncounter('Generic boss, tan
 // The three Level 60 tank presets (threat against survival as weights, Balanced the default; docs/tank_sim.md).
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
 	tooltip:
-		"Scored with survival weighed at 1/3 (docs/tank_sim.md). Troll, Mana Spring Totem, Searing Totem and Fire Nova in the last 80 sec, the attack power trinket on cooldown. Round 5 consumables: Natural Precision, Ground Scorpok Assay, Greater Stoneshield Potion on cooldown.",
+		'Scored with survival weighed at 1/3 (docs/tank_sim.md). Troll, Maelstrom Weapon 5 and Lightning Bolt at 5 stacks, Mana Spring Totem, Searing Totem and Fire Nova all fight, the attack power trinket on cooldown. Consumables: Natural Precision, Ground Scorpok Assay, the Demonic Rune, Greater Stoneshield Potion on cooldown.',
 	gear: GearLevel60Synthetic,
 	talents: TalentsLevel60TankMaxThreat,
 	rotation: APLLevel60MaxThreat,
@@ -288,7 +296,7 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
 	tooltip:
-		"Scored with survival weighed at 1 (docs/tank_sim.md). Troll, Mana Spring Totem and no Lightning Shield, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown.",
+		'Scored with survival weighed at 1 (docs/tank_sim.md). Troll, Lightning Shield, Lightning Bolt at 5 Maelstrom Weapon stacks, Mana Spring Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown, no Demonic Rune.',
 	gear: GearLevel60SyntheticArmorTrinketBalanced,
 	talents: TalentsLevel60Tank,
 	rotation: APLLevel60Balanced,
@@ -298,7 +306,7 @@ export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
 	tooltip:
-		'Scored with survival weighed at 3 (docs/tank_sim.md). Tauren, Healing Stream Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown, no Mageblood.',
+		'Scored with survival weighed at 3 (docs/tank_sim.md). Tauren, Maelstrom Weapon 5 and Lightning Bolt at 5 stacks, Healing Stream Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, the Demonic Rune, Greater Stoneshield Potion on cooldown, no Mageblood.',
 	gear: GearLevel60SyntheticArmorTrinket,
 	talents: TalentsLevel60TankMaxSurvival,
 	rotation: APLLevel60MaxSurvival,

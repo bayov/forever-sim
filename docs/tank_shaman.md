@@ -12,7 +12,76 @@ standards 36, and it has a rotopt template (`tools/rotopt/shaman_tank.go`) and t
 (`tools/tankbench/req/shaman_warden_*.json`, `ui/warden_shaman`), re-optimized in tank round 3 and extended in round 4 (Presets),
 and re-tuned on 2026-11-12 after the Nov 10 shaman notes and the Natural flask cut (next section).
 
+## The shipped presets now (re-search of 2026-12-21)
+
+Re-searched after the boss started to crit at Classic's rate (5.6% against a level 63 boss, 0.04% less a point of
+Defense past 300, none at 440; [Forever's boss crit](tank_sim.md#forevers-boss-crit)), which cost the old presets
+34, 77 and 110 (Max threat, Balanced, Max survival), and after the Demonic Rune started to cost 600 to 1,000 life.
+The search, on the four Hyjal bosses at the final objective: gear first, then talents (`-talent-search -require
+spiritWeapons`, 500 a candidate, 2,000 to refine), then knobs (1,000 a candidate, 3,000 to confirm), each change kept
+only when it holds above 2 standard errors on seeds 1 and 2 at 10,000 fights (`abtest`, the four-boss mean, paired).
+Gear, talents and race are otherwise unchanged; Max threat keeps its gear.
+
+| Preset | Change | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Balanced | Onyxia Blood Talisman and Seed of Eternity for Chained Essence of Eranikus and Blackhand's Breadth (Defense 351 → 369) | +17.7 (3.5) | +15.6 (3.7) |
+| Balanced | no Demonic Rune | +6.3 (1.5) | +7.5 (1.5) |
+| Balanced | Lightning Shield again (`shield=1`) and Lightning Bolt at 5 Maelstrom Weapon stacks (`maelstromStacks=5`) | +81.1 (3.3) | +82.8 (3.4) |
+| Max threat | Searing Totem and Fire Nova all fight (`fireLast` 80 → 0) | +23.3 (2.0) | +25.6 (2.0) |
+| Max threat | Maelstrom Weapon 5 for 3 of Toughness, a point of Elemental Devastation and Elemental Focus, and Lightning Bolt at 5 stacks: `0523-051031212251012251-050002` | +42.8 (2.1) | +42.2 (2.2) |
+| Max survival | Bulwark of Lost Seasons and Seed of Eternity for Barrow Bastion and Frostwolf Insignia (Defense 374 → 386) | +29.0 (5.8) | +26.0 (6.3) |
+| Max survival | Maelstrom Weapon 5 for Elemental Warding 3 and Guardian Totems 2, and Lightning Bolt at 5 stacks: `0505-050030113541012251-050002` | +126.9 (6.9) | +130.6 (7.8) |
+
+Whole request against the shipped one (10,000 fights, the four-boss mean, seed 1 / seed 2, ± the paired error):
+
+| Preset | Before → after, seed 1 | Gain, seed 1 | Before → after, seed 2 | Gain, seed 2 |
+|---|---|---|---|---|
+| Max threat | 2,374.5 → 2,441.0 | +66.1 (2.2) | 2,376.2 → 2,444.2 | +67.8 (2.1) |
+| Balanced | 1,661.2 → 1,766.2 | +105.1 (3.4) | 1,657.8 → 1,764.0 | +106.0 (3.9) |
+| Max survival | −178.0 → −22.0 | +155.9 (7.5) | −191.0 → −34.5 | +156.6 (8.0) |
+
+**Defense.** A point of Defense is now worth about 0.6 (Max threat), 1.9 (Balanced) and 4.4 (Max survival) of score
+(`rotopt -bonus Defense=60` and 89, 2,000 to 10,000 fights; the old shortlists' weights, with avoidance alone and at 500
+fights, had 0.3, 1.0 and 3.9), but no Defense piece in the Phase 1 pool pays for the Agility, Stamina and armor it gives up, so the sets stay short of
+440 (Balanced 369, Max survival 386, Max threat 328). Paired at 2,000 fights, seed 1, Balanced: Greatbear Legguards
+−16.0 (7.4), Roostkeeper's Visage −1.2 (6.9), Astral Bindings −10.0 (8.2), Bulwark of Lost Seasons −8.4 (7.4), Barrow
+Bastion −7.3 (7.9); Mark of the Chosen or Hand of Justice in place of either new trinket −24 to −33. Max survival: the
+Defense legs, heads (2), shoulders, chest, feet, wrists (2), neck and gloves −11 to −59, the ring a tie (+2.3 (14.3)); the Defender's
+Grip Stabilizer +8.0 (9.9), Seed of Eternity in the other trinket slot −5.2 (11.1). Max threat: Seed of Eternity for
+either trinket −5.8 and −4.5 (4.1).
+
+**Lightning Bolt.** The template's `maelstromStacks` knob was 0 in every preset, so the 2026-12-14 talent search valued
+Maelstrom Weapon without the instant Lightning Bolt its 5 stacks give. With the bolt, Balanced (which had Maelstrom
+Weapon 5 already) gains most from its knobs, and Max threat and Max survival buy the talent: the talent searches ran
+with `maelstromStacks=0` and found only noise (Max threat +5.0 (2.0) / +0.6 (2.0) for Reverberation over Elemental
+Focus), and the moves above were tried by hand after the knob search took the bolt for Balanced. Max survival with
+Maelstrom Weapon 3 (Elemental Warding only) and the bolt: +88.4 (6.7) at seed 1; the last 2 points from Guardian
+Totems +56.0 (12.5), from Concussion +48.1 (12.4), from Reverberation +25.0 (13.6) at 3,000. Max threat's 5 points
+from Toughness alone: +16.7 (7.9) at 3,000. Neither knob search on the new talents moved anything (Max survival's
+best tie, `totemMinTime=30`, scored the same; Max threat's start was its best).
+
+**Consumables.** The Major Mana Potion in place of the Greater Stoneshield Potion loses at every weight (2,000 fights,
+seed 1: Max threat −89.0 (3.1), Balanced −218.8 (6.9), Max survival −445.6 (16.1); with no rune either, −88.0, −202.6,
+−396.3). The Demonic Rune, now paid in life, still pays at Max threat (without it −11.4 (1.7), 10,000, on the new
+knobs) and ties at Max survival (−2.2 (6.1)), so both keep it; Balanced drops it (above; with the new knobs, putting it
+back costs −10.3 (1.9)).
+
+**No emergency button.** The survival replay's buttons (Last Stand, Shield Wall, Barkskin, Templar's Bulwark;
+[Emergency buttons](tank_sim.md#emergency-buttons-2026-12-21)) have no Warden counterpart: its emergency buttons are
+heals (Nature's Swiftness into Healing Wave), which the replay doesn't model, so the presets have no threshold to tune.
+
+**The Demonic Rune and the score's replay.** The rune's half-health check (a careful player keeps half their health
+after its top cost) read the tank's live health in a scoring run, so Balanced's DTPS and SafeDPS moved with the
+stand-in HPS (`TestScoringRunReadsNoHealth`, `TestScoringRunAPLReadsNoHealth` failed on master). A scoring run now takes
+the tank as topped up there, as every other health read does (`sim/core/consumes.go`), and the replay pays the cost.
+
+Not done: the Phase 1 BiS lists (`ui/warden_shaman/bis/level60_phase1_*`) still mark the old trinkets and shield as
+picks and were ranked on the old talents and crit rule; the gear sets and requests wear the new ones. A `RANK_ONLY=1
+SLOTS=trinket,offhand` run (and a full run for the new talents) is left for when the machine is free.
+
 ## The shipped presets now (re-tune of 2026-12-14)
+> **Superseded by [the re-search of 2026-12-21](#the-shipped-presets-now-re-search-of-2026-12-21)** for the changes it lists; the rest of this section still holds.
+
 
 Balanced and Max threat were re-searched on the final objective, each above 30 standard errors over the old string; the
 method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.

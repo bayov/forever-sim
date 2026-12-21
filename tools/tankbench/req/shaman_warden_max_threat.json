@@ -8,7 +8,7 @@
             "race": "RaceTroll",
             "class": "ClassShaman",
             "level": 60,
-            "talentsString": "0533001-051031212551012201-050002",
+            "talentsString": "0523-051031212251012251-050002",
             "equipment": {
               "items": [
                 {
@@ -293,25 +293,12 @@
                                 }
                               }
                             }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "remainingTime": {}
-                              },
-                              "op": "OpLe",
-                              "rhs": {
-                                "const": {
-                                  "val": "80s"
-                                }
-                              }
-                            }
                           }
                         ]
                       }
                     }
                   },
-                  "notes": "The fire totem whenever it's down in the last 80 sec: earlier its mana is Earth Shock's."
+                  "notes": "The fire totem whenever it's down."
                 },
                 {
                   "action": {
@@ -321,39 +308,20 @@
                       }
                     },
                     "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "currentManaPercent": {}
-                              },
-                              "op": "OpGe",
-                              "rhs": {
-                                "const": {
-                                  "val": "0.4"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "lhs": {
-                                "remainingTime": {}
-                              },
-                              "op": "OpLe",
-                              "rhs": {
-                                "const": {
-                                  "val": "80s"
-                                }
-                              }
-                            }
+                      "cmp": {
+                        "lhs": {
+                          "currentManaPercent": {}
+                        },
+                        "op": "OpGe",
+                        "rhs": {
+                          "const": {
+                            "val": "0.4"
                           }
-                        ]
+                        }
                       }
                     }
                   },
-                  "notes": "Fire Nova around the fire totem in the last 80 sec: our own threat, with mana we'd otherwise end on."
+                  "notes": "Fire Nova around the fire totem: our own threat."
                 },
                 {
                   "action": {
@@ -398,6 +366,33 @@
                     }
                   },
                   "notes": "The water totem whenever it's down."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 15208
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "auraNumStacks": {
+                            "auraId": {
+                              "spellId": 408505
+                            }
+                          }
+                        },
+                        "op": "OpGe",
+                        "rhs": {
+                          "const": {
+                            "val": "5"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Lightning Bolt at enough Maelstrom Weapon stacks. Without the talent ignore the warning on this line."
                 }
               ]
             }

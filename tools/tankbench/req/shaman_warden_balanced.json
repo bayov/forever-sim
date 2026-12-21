@@ -56,10 +56,10 @@
                   "id": 275984
                 },
                 {
-                  "id": 10455
+                  "id": 18406
                 },
                 {
-                  "id": 13965
+                  "id": 278208
                 },
                 {
                   "id": 13952,
@@ -90,7 +90,6 @@
               "naturePowerBuff": "ElixirOfNaturePower",
               "intellectElixir": "ElixirOfGreaterIntellect",
               "zanzaBuff": "SpiritOfZanza",
-              "defaultConjured": "ConjuredDemonicRune",
               "manaRegenElixir": "GreaterMagebloodElixir"
             },
             "wardenShaman": {
@@ -110,6 +109,20 @@
             "rotation": {
               "type": "TypeAPL",
               "prepullActions": [
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10432
+                      }
+                    }
+                  },
+                  "doAtValue": {
+                    "const": {
+                      "val": "-6s"
+                    }
+                  }
+                },
                 {
                   "action": {
                     "castSpell": {
@@ -154,6 +167,33 @@
                 }
               ],
               "priorityList": [
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10432
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 10432
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Lightning Shield whenever its orbs are gone: their threat beats the 370 mana."
+                },
                 {
                   "action": {
                     "castSpell": {
@@ -357,6 +397,33 @@
                     }
                   },
                   "notes": "The water totem whenever it's down."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 15208
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "auraNumStacks": {
+                            "auraId": {
+                              "spellId": 408505
+                            }
+                          }
+                        },
+                        "op": "OpGe",
+                        "rhs": {
+                          "const": {
+                            "val": "5"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Lightning Bolt at enough Maelstrom Weapon stacks. Without the talent ignore the warning on this line."
                 }
               ]
             }
