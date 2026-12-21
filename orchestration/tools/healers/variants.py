@@ -107,7 +107,7 @@ SWITCHES = {
         'fol_share': 'mana_hl=0.8',
         'fol_only': 'hl=',
         'fol_fit': 'fol_fit=0.5',
-        'hl98': 'hl=9,8',
+        'hl87': 'hl=8,7',                          # Holy Light 7 under the top rank too
     },
     'shaman_restoration': {
         'ch2_first': 'ch=2,3,1',                     # Chain Heal rank 2 first (the logs' half of Chain Heal)

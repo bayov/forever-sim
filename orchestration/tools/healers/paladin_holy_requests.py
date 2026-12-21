@@ -19,7 +19,8 @@ MOST = {'type': 'MostHurt'}
 LOW = {'type': 'LowestHealth'}
 SELF = {'type': 'Self'}
 
-HL = {9: 25292, 8: 10329, 7: 10328, 6: 3472, 5: 1042}
+# Holy Light 9 (25292) is an Ahn'Qiraj book rank no Forever paladin knows (core.aqBookRanks): rank 8 is the top.
+HL = {8: 10329, 7: 10328, 6: 3472, 5: 1042}
 FOL = {6: 19943, 5: 19942, 4: 19941, 3: 19940}
 HOLY_SHOCK = 20930
 DIVINE_FAVOR = 20216
@@ -31,8 +32,9 @@ LAY_ON_HANDS = 10310
 DEFAULTS = {
     'talents': '53320015002101251-5-052330002',
     'race': 'RaceHuman',
-    'libram': 272436,      # Libram of Economy; 279248 Libram of Infusion
-    'hl': '9,8',           # the Holy Light ranks bound, biggest first
+    'libram': 279248,      # Libram of Infusion; 272436 Libram of Economy
+    'mh_enchant': 2568,    # the main hand's enchant: 2568 Mighty Intellect, 8216 Insight
+    'hl': '8',             # the Holy Light ranks bound, biggest first
     'fol': '6',            # the Flash of Light ranks bound
     'emergency': 0.35,     # Flash of Light (or Holy Shock) at the lowest health under this
     'shock_emergency': 0.5,  # Holy Shock at the lowest health under this (0 never)
@@ -51,6 +53,9 @@ DEFAULTS = {
     'mana_hl': 0.5,        # Holy Light only above this mana share (Flash of Light below it)
     'aura': 'NoPaladinAura',  # our own aura (ConcentrationAura: the party resists 35% of the pushback)
     'oil': 'WizardOil',    # the main hand's oil (docs/healing_sim.md, consumables)
+    'flask': 'FlaskOfSupremePower',  # FlaskOfDistilledWisdom
+    'food': 'FoodRunnTumTuberSurprise',
+    'stopcast': 0.0,       # the player's StopCastOverheal (0: none, the bench's 0.5; negative: never cancel)
     # The logs' habits (HS3, orchestration/tankheal_logs_plan/heal_score.md), off by default:
     'fol_fit': 0.0,        # Flash of Light's own gate, in place of `fit` (0 the same as `fit`): the logs' FoL is 53%
     'vigil_target': 'self',  # Light's Vigil on ourselves (our party), or 'mosthurt' (theirs) with the Holy Shock after it
@@ -67,9 +72,9 @@ ROLE_DEFAULTS = {
     # The raid healer: Flash of Light 6 and 4 at the most hurt at 0.7x, no Holy Light or Divine Favor
     # (healer_fairness-20261104-5, docs/healing_paladin.md "Raid healer").
     # Since the Dec 15 class tuning (Infusion of Light on every Holy Light for 15 sec, Illumination 70%, Holy Shock x2):
-    # Holy Light 9 at the most hurt above half mana with Divine Favor before it, and Holy Shock at whoever is under 90%
+    # Holy Light 8 (the top rank) at the most hurt above half mana with Divine Favor before it, and Holy Shock at whoever is under 90%
     # (+0.005 score, 2.3 paired errors, docs/healing_paladin.md).
-    'raid': {'oil': 'LesserManaOil', 'hl': '9', 'favor': 1, 'shock_emergency': 0.9, 'fit': 0.7, 'fol': '6,4'},
+    'raid': {'oil': 'LesserManaOil', 'hl': '8', 'favor': 1, 'shock_emergency': 0.9, 'fit': 0.7, 'fol': '6,4'},
 }
 
 
@@ -191,39 +196,62 @@ def rotation(k, role):
     return {'type': 'TypeAPL', 'prepullActions': prepull, 'priorityList': items}
 
 
+# The consumables (docs/healing_paladin.md, consumables): the shaman's set once, the paladin's own since the split-team
+# re-tune (HS6), so another healer's re-tune doesn't move them. The oil, flask and food are knobs.
+CONSUMES = {
+    'manaRegenElixir': 'GreaterMagebloodElixir',
+    'healingPowerBuff': 'GreaterClericsElixir',
+    'defaultPotion': 'MajorManaPotion',
+    'defaultConjured': 'ConjuredDemonicRune',
+    'zanzaBuff': 'CerebralCortexCompound',
+    'intellectElixir': 'ElixirOfGreaterIntellect',
+    'spiritElixir': 'ElixirOfSages',
+}
+
+
 def request(k, role):
-    base = json.load(open('tools/healbench/req/shaman_restoration%s.json' % ('' if role == 'tank' else '_raid')))
+    name = 'paladin_holy' if role == 'tank' else 'paladin_holy_raid'
+    preset = 'tools/healbench/req/%s.json' % name
+    # The committed preset is the base (its raid buffs, encounter and Phase 0 gear, f430903b and before); with no
+    # preset, the Restoration shaman's request and the synthetic set.
+    have = os.path.exists(preset)
+    base = json.load(open(preset if have else 'tools/healbench/req/shaman_restoration%s.json' % ('' if role == 'tank' else '_raid')))
     req = copy.deepcopy(base)
-    sham = base['raid']['parties'][0]['players'][0]
-    ench = {i: it.get('enchant') for i, it in enumerate(sham['equipment']['items'])}
-    items = [{'id': 990300 + n} for n in range(1, 13)] + [{'id': 992014}, {'id': 992015}, {'id': 990313}, {'id': 990314}, {'id': k['libram']}]
-    # The shaman's enchants slot for slot (head, neck, back, chest, wrist, legs, feet), and the caster
-    # one-hand's and off-hand's: Mighty Intellect (Thorium Brotherhood) and Off-Hand - Wisdom.
-    for i in range(12):
-        if ench.get(i):
-            items[i]['enchant'] = ench[i]
-    items[14]['enchant'] = 2568
-    items[15]['enchant'] = 1219579
+    old = base['raid']['parties'][0]['players'][0]
+    if have:
+        equipment = copy.deepcopy(old['equipment'])
+    else:
+        ench = {i: it.get('enchant') for i, it in enumerate(old['equipment']['items'])}
+        items = [{'id': 990300 + n} for n in range(1, 13)] + [{'id': 992014}, {'id': 992015}, {'id': 990313}, {'id': 990314}, {'id': k['libram']}]
+        # The shaman's enchants slot for slot (head, neck, back, chest, wrist, legs, feet), and the caster
+        # one-hand's and off-hand's: Mighty Intellect (Thorium Brotherhood) and Off-Hand - Wisdom.
+        for i in range(12):
+            if ench.get(i):
+                items[i]['enchant'] = ench[i]
+        items[15]['enchant'] = 1219579
+        equipment = {'items': items}
+    equipment['items'][14]['enchant'] = k['mh_enchant']
+    equipment['items'][16] = {'id': k['libram']}
+    consumes = dict(CONSUMES, flask=k['flask'], food=k['food'], mainHandImbue=k['oil'])
     p = {
         'race': k['race'],
         'class': 'ClassPaladin',
-        'equipment': {'items': items},
-        'consumes': dict(sham['consumes'], mainHandImbue=k['oil']),
-        'buffs': sham['buffs'],
+        'equipment': equipment,
+        'consumes': {key: consumes[key] for key in ('flask', 'food', 'manaRegenElixir', 'healingPowerBuff', 'mainHandImbue',
+                                                     'defaultPotion', 'defaultConjured', 'zanzaBuff', 'intellectElixir',
+                                                     'spiritElixir')},
+        'buffs': old['buffs'],
         'talentsString': k['talents'],
         'level': 60,
         'profession1': 'Engineering',
         'profession2': 'Alchemy',
         'rotation': rotation(k, role),
-        'reactionTimeMs': sham.get('reactionTimeMs', 200),
+        'reactionTimeMs': old.get('reactionTimeMs', 200),
         'distanceFromTarget': 20,
         'holyPaladin': {'options': {'aura': k['aura']} if k['aura'] != 'NoPaladinAura' else {}},
     }
-    # The presets now wear the Phase 0 gear the report's gear passes put on them (f430903b and before), not the
-    # synthetic set: keep the committed preset's equipment when there is one.
-    preset = 'tools/healbench/req/%s.json' % ('paladin_holy' if role == 'tank' else 'paladin_holy_raid')
-    if os.path.exists(preset):
-        p['equipment'] = json.load(open(preset))['raid']['parties'][0]['players'][0]['equipment']
+    if k['stopcast']:
+        p['stopCastOverheal'] = k['stopcast']
     req['raid']['parties'][0]['players'][0] = p
     return req
 
