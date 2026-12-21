@@ -1829,8 +1829,11 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 			if !((character.MaxMana()-(character.CurrentMana()+totalRegen) >= maxRoll) && character.canUseItemsInForm()) {
 				return false
 			}
-			// A careful player takes a rune only when its top cost still leaves half their health.
-			return !paysLife() || character.CurrentHealth()-lifeMax >= demonicRuneHealthFloor*character.MaxHealth()
+			// A careful player takes a rune only when its top cost still leaves half their health. A
+			// tank score's replay may not read health: it takes the tank as topped up, and the replay
+			// pays the cost itself.
+			return !paysLife() || character.readsNoHealth() ||
+				character.CurrentHealth()-lifeMax >= demonicRuneHealthFloor*character.MaxHealth()
 		},
 		// Regen only adds mana, so we only come to miss enough of it when we spend some.
 		ShouldActivateNeedsEvent: true,
