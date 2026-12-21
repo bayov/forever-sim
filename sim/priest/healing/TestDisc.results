@@ -90,17 +90,17 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  tps: 14.6705
-  dtps: 30.18283
-  hps: 140.4889
+  tps: 14.62517
+  dtps: 30.09067
+  hps: 140.79358
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  tps: 14.78283
-  dtps: 30.59083
-  hps: 139.38555
+  tps: 14.79417
+  dtps: 30.767
+  hps: 139.40734
  }
 }
 dps_results: {
@@ -210,17 +210,17 @@ dps_results: {
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Warlord'sInvestiture"
  value: {
-  tps: 14.67358
-  dtps: 30.1895
-  hps: 140.46084
+  tps: 14.62517
+  dtps: 30.09067
+  hps: 140.79358
  }
 }
 dps_results: {
  key: "TestDisc-Phase1-AllItems-Warlord'sRaiment"
  value: {
-  tps: 14.80975
-  dtps: 30.68583
-  hps: 139.48291
+  tps: 14.79417
+  dtps: 30.767
+  hps: 139.40734
  }
 }
 dps_results: {

@@ -90,17 +90,17 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  tps: 59.62583
+  tps: 59.62855
   dtps: 118.17333
-  hps: 149.08499
+  hps: 149.5098
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  tps: 59.85476
+  tps: 59.85533
   dtps: 118.17333
-  hps: 145.02212
+  hps: 145.17404
  }
 }
 dps_results: {
@@ -210,17 +210,17 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-AllItems-Warlord'sInvestiture"
  value: {
-  tps: 59.62537
+  tps: 59.62855
   dtps: 118.17333
-  hps: 149.01067
+  hps: 149.5098
  }
 }
 dps_results: {
  key: "TestHoly-Phase1-AllItems-Warlord'sRaiment"
  value: {
-  tps: 59.85447
+  tps: 59.85533
   dtps: 118.17333
-  hps: 144.94615
+  hps: 145.17404
  }
 }
 dps_results: {

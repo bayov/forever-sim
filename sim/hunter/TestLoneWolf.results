@@ -179,8 +179,8 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-FieldMarshal'sPursuit"
  value: {
-  dps: 1159.27167
-  tps: 1185.18342
+  dps: 1164.54833
+  tps: 1190.48175
   dtps: 1.65367
  }
 }
@@ -291,8 +291,8 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-Warlord'sPursuit"
  value: {
-  dps: 1159.27167
-  tps: 1185.18342
+  dps: 1164.54833
+  tps: 1190.48175
   dtps: 1.65367
  }
 }

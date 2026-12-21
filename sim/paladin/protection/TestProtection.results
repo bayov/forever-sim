@@ -127,15 +127,15 @@ dps_results: {
 dps_results: {
  key: "TestProtection-Phase4-AllItems-FieldMarshal'sAegis"
  value: {
-  dps: 191.5665
-  tps: 561.94549
+  dps: 191.57167
+  tps: 561.9632
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-FieldMarshal'sVindication"
  value: {
-  dps: 209.77533
-  tps: 602.56533
+  dps: 210.42
+  tps: 604.17519
  }
 }
 dps_results: {
@@ -288,15 +288,15 @@ dps_results: {
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Warlord'sAegis"
  value: {
-  dps: 191.5665
-  tps: 561.94549
+  dps: 191.57167
+  tps: 561.9632
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Warlord'sVindication"
  value: {
-  dps: 209.77533
-  tps: 602.56533
+  dps: 210.42
+  tps: 604.17519
  }
 }
 dps_results: {
