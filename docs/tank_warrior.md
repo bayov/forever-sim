@@ -25,8 +25,11 @@ lines in the Presets history are superseded. On the shelved diminishing-returns 
 
 ### The December 15 tuning (checked 2026-12-16): no change
 
-The tuning's crit Enrage (5% a point for 12 s on any crit taken) barely fires for a tank: Forever's boss crits at
-0.6% less the Defense past 300, so Balanced (332) and Max survival (411) take no crits and Max threat (312) 0.1%. Spearing
+The tuning's crit Enrage (5% a point for 12 s on any crit taken) barely fired for a tank under the sim's rule then:
+Forever's boss crit at 0.6% less the Defense past 300, so Balanced (332) and Max survival (411) took no crits and Max
+threat (312) 0.1%. **Live since 2026-12-21:** a raid boss crits at Classic's 5.6% (docs/tank_sim.md, Forever's boss
+crit; the logs' warriors take 0.62%, Shield Block pushing the rest off), so the Enrage fires again and is the warrior's
+talent search's to weigh (the wave 4 re-search, tank_behavior TB8). The numbers below are under the old rule. Spearing
 Strike, Mortal Strike and Iron Will are out of reach or unused (5 points in Arms; no preset had Iron Will). Tank score,
 the mean of the four Hyjal bosses, `tankbench -iters 5000 -labeled`, before (`FOREVER_DATE=2026-12-14`) → after:
 Max threat 2,564.0 (1.8) → 2,566.2 (1.9), Balanced 1,949.8 (3.1) → 1,951.0 (3.1), Max survival 555.5 (6.6) → 556.0 (6.7).

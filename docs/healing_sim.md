@@ -61,8 +61,9 @@ The user's rulings for tanks ([tank_sim.md](tank_sim.md), 2026-11-02) that apply
 - **Some deaths no healing stops**: a hit that kills from full, or a burst between two heals. A healer set
   isn't blamed for those, so the bench is to report them apart, as the tank bench's biggest hit and death floor
   do (not in `tools/healbench` yet).
-- **Forever's boss crit** (0.6% at level 63, `classic_crit` for Classic's 5.6%) holds for the boss's melee in a
-  healing fight, since it's the same engine.
+- **Forever's boss crit** (Classic's 5.6% less 0.04% a Defense point past 300 at level 63, since 2026-12-21 from the
+  Warcraft Logs; `forever_crit` for the old 0.6%) holds for the boss's white swings in a healing fight, since it's the
+  same engine, so the tanks take crit spikes again. Its melee abilities don't crit (docs/tank_sim.md).
 - **The stand-in healer** (the healing model) is what the tank sim scores with until real healers are
   simmed. The healing sim replaces it, and its cadence question (2 ± 1 s or the Molten Core logs' 0.3 s)
   goes away once real heals land.
