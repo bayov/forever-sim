@@ -211,6 +211,8 @@ func TestLevelingDuoDeaths(t *testing.T) {
 	deadly := func(death proto.LevelingLeadDeath) *proto.LevelingMetrics {
 		return runDuo(t, duoRequest(t, func(req *proto.RaidSimRequest) {
 			quietPriest(req)
+			// Not Undead: Touch of the Grave's drain heals the warrior.
+			req.Raid.Parties[0].Players[0].Race = proto.Race_RaceHuman
 			req.Encounter.Leveling.MobLevelOffset = 3
 			req.Encounter.Leveling.LeadDeath = death
 		}))

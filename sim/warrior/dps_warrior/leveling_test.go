@@ -443,7 +443,8 @@ func TestLevelingConcussionBlow(t *testing.T) {
 
 // TestLevelingGoreDrinker: after Bloodrage the next 3 melee hits heal 1% of max health each.
 func TestLevelingGoreDrinker(t *testing.T) {
-	sim, war := levelingWarrior{level: 40, talents: "-00000000000002"}.start(t)
+	// Not Undead: Touch of the Grave's drain would heal on top of Gore Drinker.
+	sim, war := levelingWarrior{race: proto.Race_RaceHuman, level: 40, talents: "-00000000000002"}.start(t)
 	toCombat(t, sim, war)
 	war.AutoAttacks.CancelAutoSwing(sim)
 	war.RemoveHealth(sim, 0.5*war.MaxHealth())
