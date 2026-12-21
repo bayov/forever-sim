@@ -26,8 +26,9 @@ import wcltanks as T
 
 # Armor the bench's raid debuffs take off a boss (sim/core/debuffs.go): Sunder 5 x 450 = 2250 and the minor armor
 # slot's 505. Faerie Fire and Curse of Recklessness share that slot (minorArmorReductionEffectCategory, 505 each), so
-# the bench's CoR takes nothing off while FF is up (a dump's Curse of Recklessness uptime reads 0). The logs show
-# both on the boss at once (CoR's 640 on top of FF), see the kept table below.
+# the bench's CoR takes nothing off while FF is up (a dump's Curse of Recklessness uptime reads 0). They do not stack on
+# Forever (client 11717 and 9907 are both -505 on one armor aura; no 640 rank exists, that is Classic's tooltip). The logs
+# show both on the boss at once, but the same kill's hits keep the same armor with or without CoR (R-AUDIT.md item 1).
 BENCH_ARMOR_TAKEN = 2250 + 505
 TANK_LEVEL = 60
 
@@ -381,10 +382,10 @@ def cmd_compare(a):
     for cls, n, r, nn, se, k, raw in sorted(flags):
         p(f'| {cls} | {n} | {r:.2f} | {nn} | {se if se is None else round(se, 2)} | {k} | {raw if raw is None else round(raw, 2)} |')
     p('\n## White swing armor kept per tank-kill (log Melee, normal hits: amount / unmitigated)\n')
-    p('The sim\'s bench: %.3f (Sunder 5 + the minor slot\'s 505; CoR adds nothing), %.3f if CoR stacked at 640, %.3f with neither. '
+    p('The sim\'s bench: %.3f (Sunder 5 + the minor slot\'s 505; CoR adds nothing), %.3f if CoR stacked at 640 (it does not on Forever), %.3f with neither. '
       'Rule: 1 - A / (A + 400 + 85 x %d), boss armor 3625.\n' % (armor_kept(3625 - BENCH_ARMOR_TAKEN),
                                                            armor_kept(3625 - BENCH_ARMOR_TAKEN - 640), armor_kept(3625), TANK_LEVEL))
-    p('| class | tank-kills | median kept | < 0.80 | 0.80 to 0.90 | >= 0.90 (CoR on top of FF) |')
+    p('| class | tank-kills | median kept | < 0.80 | 0.80 to 0.90 | >= 0.90 (a boss with less armor, not CoR) |')
     p('|---|---|---|---|---|---|')
     for cls, ks in sorted(kept_cl.items()):
         p(f'| {cls} | {len(ks)} | {statistics.median(ks):.3f} | {sum(k < 0.8 for k in ks)} | '

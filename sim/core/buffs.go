@@ -397,7 +397,7 @@ func applyBuffEffects(agent Agent, playerFaction proto.Faction, raidBuffs *proto
 
 	if raidBuffs.RetributionAura != proto.TristateEffect_TristateEffectMissing && isAlliance {
 		if character.Env.IsForever() {
-			ForeverRetributionAura(character, 0)
+			ForeverRaidRetributionAura(character)
 		} else {
 			RetributionAura(character, GetTristateValueInt32(raidBuffs.RetributionAura, 0, 2))
 		}
@@ -802,20 +802,44 @@ const ForeverRetributionAuraCoefficient = 0.06
 // ForeverRetributionAuraCoefficient when the character is the paladin who casts it, and 0
 // for another paladin's aura.
 func ForeverRetributionAura(character *Character, bonusCoefficient float64) *Aura {
+	return foreverRetributionAura(character, bonusCoefficient, 0)
+}
+
+// Nominal spell power of the caster of a raid Thorns or Retribution Aura, which adds
+// ForeverRetributionAuraCoefficient (6%) of it to each proc. Both scale with the caster's
+// spell power on Forever (client 71346: Thorns 9910 base 18, Retribution Aura 10301 base 20;
+// the coefficients are not in the client, so the 6% is the sim's). Warcraft Logs, 2026-12-12/13
+// kills of the log tanks: the median Thorns proc is about 32 over 45 kills (18 is the bare base,
+// the lowest kills sit on it) and Retribution Aura's about 56 over 14 kills. The power is set
+// so the proc lands on that median: 6% x 235 = +14.1, 6% x 600 = +36.
+const (
+	nominalRaidThornsSpellPower      = 235.0
+	nominalRaidRetributionSpellPower = 600.0
+)
+
+// ForeverRaidRetributionAura is another paladin's aura on the character: the base damage plus
+// the nominal caster's spell power (an ideal raid paladin's).
+func ForeverRaidRetributionAura(character *Character) *Aura {
+	return foreverRetributionAura(character, 0, ForeverRetributionAuraCoefficient*nominalRaidRetributionSpellPower)
+}
+
+func foreverRetributionAura(character *Character, bonusCoefficient float64, flatBonus float64) *Aura {
 	rank := HighestRankAt(character.Level, ForeverRetributionAuraLevel[:])
 	if rank == 0 {
 		return nil
 	}
-	return retributionAura(character, ForeverRetributionAuraSpellId[rank], ForeverRetributionAuraDamage[rank], bonusCoefficient)
+	return retributionAura(character, ForeverRetributionAuraSpellId[rank], ForeverRetributionAuraDamage[rank], bonusCoefficient, flatBonus)
 }
 
 func RetributionAura(character *Character, points int32) *Aura {
 	baseDamage := 20.0
 	damage := float64(baseDamage) * (1 + 0.25*float64(points))
-	return retributionAura(character, 10301, damage, 0)
+	return retributionAura(character, 10301, damage, 0, 0)
 }
 
-func retributionAura(character *Character, spellID int32, damage float64, bonusCoefficient float64) *Aura {
+// flatBonus is the nominal caster spell power's share, dropped when our own aura (a paladin's, with
+// its real spell power) takes over the spell.
+func retributionAura(character *Character, spellID int32, damage float64, bonusCoefficient float64, flatBonus float64) *Aura {
 	// A raid paladin's aura and the character's own (a paladin) are the same buff. When
 	// the raid buff came first, our own aura still adds our spell power to it.
 	if aura := character.GetAura("Retribution Aura"); aura != nil {
@@ -838,7 +862,11 @@ func retributionAura(character *Character, spellID int32, damage float64, bonusC
 		BonusCoefficient: bonusCoefficient,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
-			spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHit)
+			dmg := damage
+			if spell.BonusCoefficient == 0 {
+				dmg += flatBonus
+			}
+			spell.CalcAndDealDamage(sim, target, dmg, spell.OutcomeMagicHit)
 		},
 	})
 
@@ -861,8 +889,8 @@ func retributionAura(character *Character, spellID int32, damage float64, bonusC
 // nothing under Forever.
 //
 // The 2026-10-08 beta build put the damage back to Vanilla's 3 / 6 / 9 / 12 / 15 / 18 (it
-// was 4 / 9 / 11 / 13 / 16 / 22), plus 6% of the druid's spell power. We don't know the
-// druid's spell power, so we use the base damage.
+// was 4 / 9 / 11 / 13 / 16 / 22), plus 6% of the druid's spell power. The raid copy adds a
+// nominal caster spell power (nominalRaidThornsSpellPower, from the logs' median proc).
 var foreverThornsLevel = [...]int{0, 6, 14, 24, 34, 44, 54}
 var foreverThornsSpellId = [...]int32{0, 467, 782, 1075, 8914, 9756, 9910}
 var foreverThornsDamage = [...]float64{0, 3, 6, 9, 12, 15, 18}
@@ -878,7 +906,7 @@ func ThornsAura(character *Character, points int32) *Aura {
 			return nil
 		}
 		actionID = ActionID{SpellID: foreverThornsSpellId[rank]}
-		damage = foreverThornsDamage[rank]
+		damage = foreverThornsDamage[rank] + ForeverRetributionAuraCoefficient*nominalRaidThornsSpellPower
 	}
 
 	procSpell := character.RegisterSpell(SpellConfig{
