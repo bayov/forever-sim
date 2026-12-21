@@ -256,7 +256,8 @@ func (warlock *Warlock) registerAmplifyCurseSpell() {
 }
 
 // Bane of Doom (603): 1742 Shadow damage after 1 min, with a 400% spell power coefficient
-// (Classic's Curse of Doom was 3200 and 100%). 300 mana, 1 min cooldown, learned at 60.
+// (Classic's Curse of Doom was 3200 and 100%). 300 mana, 1 min cooldown, learned at 60. Warcraft
+// Logs ticks confirm the 400% (notes.md, 2026-12-21).
 func (warlock *Warlock) registerBaneOfDoomSpell() {
 	if warlock.Level < 60 {
 		return

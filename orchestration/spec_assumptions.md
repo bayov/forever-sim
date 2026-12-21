@@ -195,6 +195,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 ### `lock_bod_coef`: Bane of Doom's spell power coefficient (resolved 2026-10-25, one value)
 
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** 4.0, the client's value: client 70532's spell 603 still has 4.0, exactly duration / 15 sec, so the 2.0 Low (last measured −4.1 to −4.5%) is dropped. The knob `lock_bod_coef` stays in patch 0004. The history below is kept for reference.
+- **Confirmed 2026-12-21:** Warcraft Logs ticks give 4.005 (95% 3.99 to 4.02) (notes.md).
 
 - **Builds:** Demonology, Destruction, Affliction (Destruction Fire doesn't cast it).
 - **Sim now:** 1742 Shadow plus 4.0 × spell power after 60 sec. `sim/warlock/curses.go:290` (coefficient) and `:292` (base).
