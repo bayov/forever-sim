@@ -1,0 +1,251 @@
+"""Healer preset variants for screening: each shipped healbench request with named switches on (HS3,
+orchestration/tankheal_logs_plan/heal_score.md). A switch is a set of knobs for the class's generator, on top of the
+knobs the preset ships with; with no switch a preset's request comes out byte for byte the shipped one.
+
+    python3 -I orchestration/tools/healers/variants.py list [PRESET]
+    python3 -I orchestration/tools/healers/variants.py write PRESET OUTDIR [SWITCH|a+b|knob=value ...]
+    python3 -I orchestration/tools/healers/variants.py check
+
+Run from the repo root. `write` writes OUTDIR/PRESET__NAME.json for each switch (`base` for none; `a+b` both
+switches; a bare `key=value` is a one-off switch named after it) and prints the paths. `check` fails unless every
+preset's base is the shipped request and every switch changes its request.
+
+The generators: priest_tuning/rots.py (the knobs shipped in priest_tuning/presets.sh), druid_restoration_apl.py
+(DRUID_SHIPPED below, docs/healing_druid.md), paladin_holy_requests.py (its DEFAULTS and ROLE_DEFAULTS) and
+shaman_restoration_variants.py (the shaman's hand-kept APL, edited). Every preset also takes:
+
+- stopcast=X: the player's own StopCastOverheal (proto Player.stop_cast_overheal; 0 never cancels). The bench uses
+  it once HS1 keeps a request's StopCast; until then healbench's -stopcast (0.5) overrides every healer.
+- cons_KEY=VALUE: a consumable (cons_flask=FlaskOfDistilledWisdom), race=, talents=.
+"""
+import copy, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'priest_tuning'))
+
+import druid_restoration_apl as druid  # noqa: E402
+import paladin_holy_requests as paladin  # noqa: E402
+import shaman_restoration_variants as shaman  # noqa: E402
+from rots import ROTS  # noqa: E402
+
+REQ = 'tools/healbench/req/%s.json'
+
+# The druid's shipped knobs (docs/healing_druid.md, "Tuning and the presets"; the UI APLs were written with these).
+DRUID_SHIPPED = {
+    'tank': 'ht=11,8,6 ht_scale=0.8 rg_scale=0.7 low=0.85 ns_on=ht ns_at=0.45',
+    'raid': 'rj_scale=0.2 low=0.6 sm_scale=0.6 ns_on=rg ns_at=0.45 rg_low=0.95',
+}
+
+
+def priest_shipped():
+    """The priest's shipped knobs, read from presets.sh so the two never drift."""
+    text = open(os.path.join(HERE, 'priest_tuning', 'presets.sh')).read()
+    return {name: re.search(r'^%s="([^"]*)"' % name, text, re.M).group(1) for name in ('HOLY_TANK', 'HOLY_RAID', 'DISC_TANK')}
+
+
+def kv(s):
+    return [a for a in s.split() if a]
+
+
+# The logs' habits as switches (heal_compare.md's post-tuning spell mix; heal_score.md "G5-G7"), per preset. Each
+# is off in the shipped preset. Ranks and consumables are separate screens (HS4-HS7), not switches here.
+PRIEST_TANK = {
+    'renew_mh': 'renewmh=1 renewmhshare=0.45',      # Renew on the most hurt of the assignment (the logs' 25%)
+    'renew_mh_blanket': 'renewmh=1 renewmhshare=0',  # ... whenever it is off them
+    'fh_tight': 'share=1.0',                         # Flash Heal only once a whole heal is missing
+    'gh_lead': 'fhfirst=0',                          # Greater Heal before Flash Heal (less Flash Heal)
+}
+SWITCHES = {
+    'priest_holy': dict(PRIEST_TANK, **{
+        'pws_tank': 'pws=1',                         # PW:S on the tank (the logs' 15%)
+        'pws_mh': 'pws=1 pwsmh=1',                   # ... on the most hurt of the assignment
+        'fh_gate_high': 'gate=0.85',                 # Flash Heal first only above 85% mana
+    }),
+    'priest_discipline': dict(PRIEST_TANK, **{
+        'pws_more': 'pwsgate=0.5 pwsneed=0.5',       # more shields
+        'pws_blanket': 'pwsgate=0',                  # a shield whenever Weakened Soul is off
+        'fh_tight': 'share=0.8',
+    }),
+    'priest_holy_raid': {
+        'renew_after': 'order=fh,renew renewshare=0.2',   # Renew on the hurt without it, under Flash Heal's gate
+        'renew_first': 'order=renew,fh renewshare=0.45',  # ... ahead of it
+        'renew_blanket': 'order=fh,renew renewshare=0',
+        'tank_renew': 'order=tankrenew,fh',               # Renew on both tanks whenever it is off
+        'poh_first': 'order=poh,fh poh=4 pohshare=1.5',   # Prayer of Healing once a party is hurt (the logs' 7%)
+        'ifpoh': 'order=ifpoh,fh poh=4',                  # Inner Focus into Prayer of Healing
+        'pws_blanket': 'pws=0.95',                        # PW:S on whoever is under 95%
+        'pws_tanks': 'pwstanks=1',                        # PW:S on both tanks
+        'fh_tight': 'share=0.8',                          # less Flash Heal
+    },
+    'druid_restoration': {
+        'rg_low_70': 'rg_low=0.7',                   # Regrowth at whoever is under 70%, not 85% (less Regrowth)
+        'rg_low_60': 'rg_low=0.6',
+        'tank_wg': 'tank_wg=3',                      # Wild Growth at the most hurt (the logs' 15%)
+    },
+    'druid_restoration_raid': {
+        'wg_first': 'wg_first=1',                    # Wild Growth ahead of the Regrowth at whoever is under 95%
+        'wg_first_half': 'wg_first=1 wg_scale=0.5',
+        'rj_first': 'rj_first=1',                    # Rejuvenation ahead of it (the logs' 52%)
+        'rg_low_70': 'rg_low=0.7',                   # Regrowth as the filler at 70%, not 95% (less Regrowth)
+        'rg_low_60': 'rg_low=0.6',
+        'hot_led': 'wg_first=1 rj_first=1 rg_low=0.7',
+        'sm_low_50': 'low=0.5',                      # Swiftmend on a HoT target under 50%
+    },
+    'paladin_holy': {
+        'vigil': 'vigil=1',                          # Light's Vigil and its free Holy Shock (the logs' 12%)
+        'vigil_mh': 'vigil=1 vigil_target=mosthurt',
+        'shock_more': 'shock_fill=1',                # Holy Shock at the most hurt when it misses it
+        'shock_gated': 'shock_tank=0 shock_emergency=0.6',  # Holy Shock only under 60%, not on cooldown
+        'fol_share': 'mana_hl=0.8',                  # Holy Light only above 80% mana (more Flash of Light, the logs' 53%)
+        'fol_fit': 'fol_fit=0.6',
+    },
+    'paladin_holy_raid': {
+        'vigil': 'vigil=1',
+        'vigil_mh': 'vigil=1 vigil_target=mosthurt',
+        'shock_gated': 'shock_emergency=0.6',      # (its Holy Shock is already on cooldown at whoever is under 90%)
+        'fol_share': 'mana_hl=0.8',
+        'fol_only': 'hl=',
+        'fol_fit': 'fol_fit=0.5',
+        'hl98': 'hl=9,8',
+    },
+    'shaman_restoration': {
+        'ch2_first': 'ch=2,3,1',                     # Chain Heal rank 2 first (the logs' half of Chain Heal)
+        'ch2_first_wide': 'ch=2,3,1 ch3_scale=1.5',  # ... rank 3 for a bigger hole
+        'hw_lowest': 'hw_low=0.5',                   # Healing Wave 8 on the lowest under 50% (the logs' 7%)
+        'lhw_lowest': 'lhw_low=0.5',                 # Lesser Healing Wave 6 the same (the logs' 4%)
+        'rt_gated': 'rt_mh_low=0.8',                 # the most hurt's Riptide only under 80% (fewer Riptides)
+        'rt_tank_only': 'rt_mh=0',
+    },
+    'shaman_restoration_raid': {
+        'ch2_first': 'ch=2,3,1',
+        'ch2_first_wide': 'ch=2,3,1 ch3_scale=1.0',
+        'hw_lowest': 'hw_low=0.5',
+        'lhw_lowest': 'lhw_low=0.5',
+        'rt_gated': 'rt_mh_low=0.8',
+    },
+}
+# StopCast for every preset (the hook HS1 makes the bench read).
+for _s in SWITCHES.values():
+    _s.update({'stopcast_never': 'stopcast=0', 'stopcast_75': 'stopcast=0.75', 'stopcast_90': 'stopcast=0.9'})
+
+PRESETS = list(SWITCHES)
+GENERIC = ('stopcast', 'race', 'talents')
+
+
+def player(req):
+    return req['raid']['parties'][0]['players'][0]
+
+
+def generic(p, knobs):
+    """The knobs every preset takes, applied to the request's player; the rest are returned for the generator."""
+    rest = {}
+    for key, v in knobs.items():
+        if key == 'stopcast':
+            p['stopCastOverheal'] = float(v)
+        elif key == 'race':
+            p['race'] = v
+        elif key == 'talents':
+            p['talentsString'] = v
+        elif key.startswith('cons_'):
+            p['consumes'][key[5:]] = v
+        else:
+            rest[key] = v
+    return rest
+
+
+def parse(knob_list):
+    return dict(a.split('=', 1) for a in knob_list)
+
+
+def request(preset, extra):
+    """The preset's request with the knobs `extra` (a list of key=value) over the shipped ones."""
+    if preset.startswith('paladin_holy'):
+        role = 'raid' if preset.endswith('_raid') else 'tank'
+        # The paladin's generator writes the whole request; its own knobs are typed, the generic ones applied after.
+        own = [a for a in extra if a.split('=', 1)[0] in paladin.DEFAULTS and a.split('=', 1)[0] not in ('race', 'talents')]
+        req = paladin.request(paladin.knobs(role, own), role)
+        generic(player(req), {k: v for k, v in parse(extra).items() if k not in dict(parse(own))})
+        return req
+    req = json.load(open(REQ % preset))
+    p = player(req)
+    if preset.startswith('priest_'):
+        shipped = priest_shipped()
+        rot, ship = {'priest_holy': ('holy_tank', 'HOLY_TANK'), 'priest_holy_raid': ('holy_raid', 'HOLY_RAID'),
+                     'priest_discipline': ('disc_tank', 'DISC_TANK')}[preset]
+        knobs = generic(p, dict(parse([a for a in kv(shipped[ship]) if not a.startswith('cons_')]), **parse(extra)))
+        p['rotation'] = ROTS[rot](knobs)
+    elif preset.startswith('druid_restoration'):
+        role = 'raid' if preset.endswith('_raid') else 'tank'
+        knobs = dict(druid.DEFAULTS[role], **parse(kv(DRUID_SHIPPED[role])))
+        knobs.update(generic(p, parse(extra)))
+        p['rotation'] = druid.build(role, knobs)
+    elif preset.startswith('shaman_restoration'):
+        p['rotation'] = shaman.apply(p['rotation'], generic(p, parse(extra)))
+    else:
+        raise SystemExit('no preset %s' % preset)
+    return req
+
+
+def text(req):
+    return json.dumps(req, indent=2) + '\n'
+
+
+def resolve(preset, spec):
+    """A switch spec (a name, a+b, or a bare key=value) as (name, knob list)."""
+    if spec == 'base':
+        return 'base', []
+    knobs = []
+    for part in spec.split('+'):
+        if '=' in part:
+            knobs.append(part)
+        elif part in SWITCHES[preset]:
+            knobs += kv(SWITCHES[preset][part])
+        else:
+            raise SystemExit('%s has no switch %s (list: %s)' % (preset, part, ', '.join(SWITCHES[preset])))
+    name = re.sub(r'[^A-Za-z0-9_.+-]', '_', spec.replace('=', '-').replace(',', '_'))
+    return name, knobs
+
+
+def write(preset, outdir, specs):
+    os.makedirs(outdir, exist_ok=True)
+    paths = []
+    for spec in ['base'] + [s for s in specs if s != 'base']:
+        name, knobs = resolve(preset, spec)
+        path = os.path.join(outdir, '%s__%s.json' % (preset, name))
+        open(path, 'w').write(text(request(preset, knobs)))
+        paths.append(path)
+    return paths
+
+
+def check():
+    bad = []
+    for preset in PRESETS:
+        shipped = open(REQ % preset).read()
+        base = text(request(preset, []))
+        if base != shipped:
+            bad.append('%s: the base is not the shipped request' % preset)
+        for name, knobs in SWITCHES[preset].items():
+            if text(request(preset, kv(knobs))) == base:
+                bad.append('%s: switch %s changes nothing' % (preset, name))
+    return bad
+
+
+def main(argv):
+    if not argv or argv[0] not in ('list', 'write', 'check'):
+        raise SystemExit(__doc__)
+    if argv[0] == 'list':
+        for preset in argv[1:] or PRESETS:
+            print(preset)
+            for name, knobs in SWITCHES[preset].items():
+                print('  %-18s %s' % (name, knobs))
+    elif argv[0] == 'write':
+        print('\n'.join(write(argv[1], argv[2], argv[3:])))
+    else:
+        bad = check()
+        print('\n'.join(bad) or 'ok: %d presets reproduce their shipped requests; every switch changes its request' % len(PRESETS))
+        sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

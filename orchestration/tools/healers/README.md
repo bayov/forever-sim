@@ -20,3 +20,34 @@ The Holy paladin's (docs/healing_paladin.md):
 - `paladin_holy_synth.py`: the set, plate pieces and a caster main hand and held off-hand in place of the staff.
 - `paladin_holy_requests.py`: the healbench requests, UI rotations and gear set from one set of knobs;
   `--out FILE --role tank|raid --set key=value` writes one variant for tuning.
+
+## Rotation variants and screens (the logs' habits, HS3)
+
+orchestration/tankheal_logs_plan/heal_score.md (G5-G7, HS3): the Warcraft Logs healers' habits as switches, off in
+every shipped preset, for the re-tunes (HS4-HS7) to screen.
+
+- `variants.py list [PRESET]` lists each preset's switches; `variants.py write PRESET DIR SWITCH ...` writes
+  `DIR/PRESET__SWITCH.json` (and `PRESET__base.json`, the shipped request byte for byte); `a+b` combines switches
+  and a bare `knob=value` is a one-off. `variants.py check` (and `python3 -m unittest
+  orchestration/tools/healers/test_variants.py`) fails unless every base is the shipped request and every switch
+  changes its request. Every preset also takes `stopcast=X` (the player's StopCastOverheal: the hook HS1 makes the
+  bench read; before HS1 healbench's -stopcast overrides it, and the screen says so), `cons_KEY=VALUE`, `race=` and
+  `talents=`.
+- The switches are knobs of the class generators: priest_tuning/rots.py (`renewmh`, `renewmhshare`, `renewrank`,
+  `pwsmh`, `pwstanks`, `pwstanksgate`, beside its older `order`, `pws`, `share`, `gate` ...), druid_restoration_apl.py
+  (`wg_first`, `rj_first`, `tank_wg`), paladin_holy_requests.py (`fol_fit`, `vigil_target`), and
+  shaman_restoration_variants.py, which edits the shaman's hand-kept APL (`ch`, `ch_scale`, `chR_scale`, `hw_low`,
+  `lhw_low`, `rt_mh_low`, `rt_mh`). The shipped knobs come from priest_tuning/presets.sh, `DRUID_SHIPPED` in
+  variants.py, the paladin generator's defaults and the shaman's request.
+- `screen.py PRESET [SWITCH ...] [--roles tank,raid] [--bosses ...] [--iters 300] [--seed 101] [--out DIR]` runs
+  healbench -carry on each role and boss with the base and every variant together (the same fights), and prints each
+  switch's carry gain over the preset per boss, per role (the bosses' mean, errors in quadrature over their count)
+  and over both roles, with the paired error and z; it keeps a change only over z 2 (screen at 300 fights, confirm
+  at 800 on seed 202). Raw tables, requests and screen.json go to `--out` (default under the temp dir).
+  It runs healbench at GOMAXPROCS 2 (`--procs`): a 50-fight, one-boss, two-role run of 4 switches took 2 minutes, so a
+  full 300-fight, four-boss, two-role screen is about 15-20 minutes a switch.
+- Some switches do nothing in one role by design: the tank lines (`pws_tank`, `pws_tanks`, `tank_renew`) in the
+  raid role, which has no tanks; mana gates (`pws_blanket`, `fol_share`) while mana never falls under them. The
+  Discipline talents have no Prayer of Mending, so it has no `pom` switch. The game's "3+ of a party hurt" (Prayer of
+  Healing, Wild Growth, Chain Heal rank 3) has no APL value; the switches stand in with the most hurt missing more
+  of the heal (`pohshare=1.5`, `ch3_scale`).

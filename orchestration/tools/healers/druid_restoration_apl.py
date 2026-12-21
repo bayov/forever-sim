@@ -122,11 +122,20 @@ def build(role, k):
     # rg_low: the Regrowth line's own threshold (the raid healer's 95%, re-tuned on the Hyjal bosses,
     # docs/healing_sim.md, 2026-12-14); Swiftmend and Nature's Swiftness keep `low`.
     rg_low = float(k.get('rg_low', low))
-    pl.append(line(cast(RG[9], 'LowestHealth'), cmp('OpLt', hp('LowestHealth'), const(k.get('rg_low', k['low']))),
-                   f'Regrowth at whoever is under {int(round(100 * rg_low))}%: the fast heal.'))
+    fast = line(cast(RG[9], 'LowestHealth'), cmp('OpLt', hp('LowestHealth'), const(k.get('rg_low', k['low']))),
+                f'Regrowth at whoever is under {int(round(100 * rg_low))}%: the fast heal.')
+    if role == 'raid':
+        return raid(pl, fast, k)
+    pl.append(fast)
     if role == 'tank':
         if k.get('tranq', '0') != '0':
             pass
+        if k.get('tank_wg', '0') != '0':
+            # tank_wg=RANK (a logs' habit, HS3: Wild Growth is 15% of the logs' druid healing): Wild Growth at the
+            # most hurt of the assignment once what it misses covers `wg_scale` of the HoT.
+            wg = WG[int(k['tank_wg'])]
+            pl.append(line(cast(wg, 'MostHurt'), cmp('OpGe', missing('MostHurt'), expected(wg, 'MostHurt', float(k.get('wg_scale', '1')))),
+                           'Wild Growth at the most hurt of my assignment: a HoT on its whole party.'))
         rj = RJ[int(k['rejuv'])]
         pl.append(line(cast(rj, 'Tank'), NOT(hot_active(rj, 'Tank')), 'Rejuvenation on the tank whenever it\'s off.'))
         if k.get('regrowth_hot', '1') == '1':
@@ -142,31 +151,43 @@ def build(role, k):
             # The tank topped: HoTs on the most hurt of the rest.
             pl.append(line(cast(rj, 'MostHurt'), AND(NOT(hot_active(rj, 'MostHurt')), cmp('OpGe', missing('MostHurt'), expected(rj, 'MostHurt'))),
                            'Rejuvenation at the most hurt of the rest when it fits.'))
-    else:
-        if 'wg' in k and k['wg'] != '0':
-            wg = WG[int(k['wg'])]
-            pl.append(line(cast(wg, 'MostHurt'), cmp('OpGe', missing('MostHurt'), expected(wg, 'MostHurt', float(k['wg_scale']))),
-                           'Wild Growth at the most hurt: a HoT on its whole party.'))
-        if k.get('tranq', '0') != '0':
-            pl.append(line(cast(TRANQ), cmp('OpLt', hp('LowestHealth'), const(k['tranq'])),
-                           'Tranquility when the party is low.'))
-        rj = RJ[int(k['rejuv'])]
-        rj2 = RJ[int(k['rejuv2'])] if k.get('rejuv2') else None
-        none_up = AND(NOT(hot_active(rj, 'MostHurt')), NOT(hot_active(rj2, 'MostHurt')) if rj2 else None)
-        pl.append(line(cast(rj, 'MostHurt'), AND(none_up, cmp('OpGe', missing('MostHurt'), expected(rj, 'MostHurt', float(k['rj_scale'])))),
-                       f'Rejuvenation rank {k["rejuv"]} at the most hurt when it has none and misses {pct(k["rj_scale"])} of the HoT.'))
-        if rj2:
-            pl.append(line(cast(rj2, 'MostHurt'), AND(none_up, cmp('OpGe', missing('MostHurt'), expected(rj2, 'MostHurt', float(k['rj_scale'])))),
-                           f'Rejuvenation rank {k["rejuv2"]} for a smaller hole.'))
-        if k.get('swiftmend', '1') == '1':
-            pl.append(line(cast(SWIFTMEND, 'MostHurt'), cmp('OpGe', missing('MostHurt'), expected(SWIFTMEND, 'MostHurt', float(k['sm_scale']))),
-                           'Swiftmend at the most hurt when what it misses covers it.'))
-        for r in [int(x) for x in k['rg'].split(',') if x]:
-            rg = RG[r]
-            pl.append(line(cast(rg, 'MostHurt'), AND(NOT(hot_active(rg, 'MostHurt')), cmp('OpGe', missing('MostHurt'), expected(rg, 'MostHurt', float(k['rg_scale'])))),
-                           f'Regrowth rank {r} at the most hurt.'))
-        for r in [int(x) for x in k['ht'].split(',') if x]:
-            pl.append(bound(HT[r], 'MostHurt', float(k['ht_scale']), f'Healing Touch rank {r} at the most hurt when what it misses covers {pct(k["ht_scale"])} of the heal.'))
+    return {'type': 'TypeAPL', 'priorityList': pl}
+
+
+def raid(pl, fast, k):
+    # The raid healer's lines, in order: the Regrowth at whoever is under `rg_low`, Wild Growth, Tranquility,
+    # Rejuvenation, Swiftmend, the Regrowth and Healing Touch ranks. wg_first=1 and rj_first=1 (the logs' habits,
+    # HS3: Rejuvenation is half of the logs' druid healing and Wild Growth 15%, where Regrowth is 92% of the
+    # sim's) put Wild Growth and Rejuvenation ahead of that first Regrowth.
+    wgl, rjl = [], []
+    if 'wg' in k and k['wg'] != '0':
+        wg = WG[int(k['wg'])]
+        wgl.append(line(cast(wg, 'MostHurt'), cmp('OpGe', missing('MostHurt'), expected(wg, 'MostHurt', float(k['wg_scale']))),
+                        'Wild Growth at the most hurt: a HoT on its whole party.'))
+    tranq = []
+    if k.get('tranq', '0') != '0':
+        tranq.append(line(cast(TRANQ), cmp('OpLt', hp('LowestHealth'), const(k['tranq'])),
+                          'Tranquility when the party is low.'))
+    rj = RJ[int(k['rejuv'])]
+    rj2 = RJ[int(k['rejuv2'])] if k.get('rejuv2') else None
+    none_up = AND(NOT(hot_active(rj, 'MostHurt')), NOT(hot_active(rj2, 'MostHurt')) if rj2 else None)
+    rjl.append(line(cast(rj, 'MostHurt'), AND(none_up, cmp('OpGe', missing('MostHurt'), expected(rj, 'MostHurt', float(k['rj_scale'])))),
+                    f'Rejuvenation rank {k["rejuv"]} at the most hurt when it has none and misses {pct(k["rj_scale"])} of the HoT.'))
+    if rj2:
+        rjl.append(line(cast(rj2, 'MostHurt'), AND(none_up, cmp('OpGe', missing('MostHurt'), expected(rj2, 'MostHurt', float(k['rj_scale'])))),
+                        f'Rejuvenation rank {k["rejuv2"]} for a smaller hole.'))
+    wg_first, rj_first = k.get('wg_first', '0') == '1', k.get('rj_first', '0') == '1'
+    pl += (wgl if wg_first else []) + (rjl if rj_first else []) + [fast]
+    pl += ([] if wg_first else wgl) + tranq + ([] if rj_first else rjl)
+    if k.get('swiftmend', '1') == '1':
+        pl.append(line(cast(SWIFTMEND, 'MostHurt'), cmp('OpGe', missing('MostHurt'), expected(SWIFTMEND, 'MostHurt', float(k['sm_scale']))),
+                       'Swiftmend at the most hurt when what it misses covers it.'))
+    for r in [int(x) for x in k['rg'].split(',') if x]:
+        rg = RG[r]
+        pl.append(line(cast(rg, 'MostHurt'), AND(NOT(hot_active(rg, 'MostHurt')), cmp('OpGe', missing('MostHurt'), expected(rg, 'MostHurt', float(k['rg_scale'])))),
+                       f'Regrowth rank {r} at the most hurt.'))
+    for r in [int(x) for x in k['ht'].split(',') if x]:
+        pl.append(bound(HT[r], 'MostHurt', float(k['ht_scale']), f'Healing Touch rank {r} at the most hurt when what it misses covers {pct(k["ht_scale"])} of the heal.'))
     return {'type': 'TypeAPL', 'priorityList': pl}
 
 

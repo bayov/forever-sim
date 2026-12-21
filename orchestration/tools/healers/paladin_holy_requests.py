@@ -51,6 +51,9 @@ DEFAULTS = {
     'mana_hl': 0.5,        # Holy Light only above this mana share (Flash of Light below it)
     'aura': 'NoPaladinAura',  # our own aura (ConcentrationAura: the party resists 35% of the pushback)
     'oil': 'WizardOil',    # the main hand's oil (docs/healing_sim.md, consumables)
+    # The logs' habits (HS3, orchestration/tankheal_logs_plan/heal_score.md), off by default:
+    'fol_fit': 0.0,        # Flash of Light's own gate, in place of `fit` (0 the same as `fit`): the logs' FoL is 53%
+    'vigil_target': 'self',  # Light's Vigil on ourselves (our party), or 'mosthurt' (theirs) with the Holy Shock after it
 }
 
 # What one role's preset sets over DEFAULTS (a --set still wins).
@@ -129,10 +132,11 @@ def AND(*vs):
 FIT = [1.0]
 
 
-def fits(spell, t):
+def fits(spell, t, fit=None):
+    fit = FIT[0] if fit is None else fit
     e = expected(spell, t)
-    if FIT[0] != 1:
-        e = {'math': {'op': 'OpMul', 'lhs': e, 'rhs': const(FIT[0])}}
+    if fit != 1:
+        e = {'math': {'op': 'OpMul', 'lhs': e, 'rhs': const(fit)}}
     return cmp('OpGe', missing(t), e)
 
 
@@ -161,7 +165,11 @@ def rotation(k, role):
     if k['emergency'] and fol:
         items.append(cast(FOL[fol[0]], LOW, cmp('OpLt', health_pct(LOW), const(k['emergency'])),
                           f"Flash of Light at whoever is under {k['emergency']:.0%} health: the fast heal."))
-    if k['vigil']:
+    if k['vigil'] and k['vigil_target'] == 'mosthurt':
+        items.append(cast(VIGIL, MOST, AND(NOT(aura_active(VIGIL_MARK, MOST)), cmp('OpGe', missing(MOST), const(k['vigil_missing']))),
+                          "Light's Vigil on the most hurt, for their party, once they miss enough."))
+        items.append(cast(HOLY_SHOCK, MOST, aura_active(VIGIL_MARK, MOST), 'Holy Shock at my Vigil: no cooldown, and it heals their party.'))
+    elif k['vigil']:
         items.append(cast(VIGIL, SELF, AND(NOT(aura_active(VIGIL_MARK, SELF)), cmp('OpGe', missing(MOST), const(k['vigil_missing']))),
                           "Light's Vigil on myself, for my party, once someone misses enough."))
         items.append(cast(HOLY_SHOCK, SELF, aura_active(VIGIL_MARK, SELF), 'Holy Shock at my Vigil: no cooldown, and it heals my party.'))
@@ -179,7 +187,7 @@ def rotation(k, role):
         items.append(cast(HL[r], hl_target, c, f'Holy Light rank {r}, the biggest that what is missing covers.'))
     if k['fol_fill']:
         for r in fol:
-            items.append(cast(FOL[r], MOST, fits(FOL[r], MOST), f'Flash of Light rank {r} at the most hurt.'))
+            items.append(cast(FOL[r], MOST, fits(FOL[r], MOST, k['fol_fit'] or None), f'Flash of Light rank {r} at the most hurt.'))
     return {'type': 'TypeAPL', 'prepullActions': prepull, 'priorityList': items}
 
 
