@@ -1289,6 +1289,15 @@ message TankScoring {
 	double dps_start = 1;         // default 2
 	double threat_per_damage = 2; // default 0.7, under Salvation
 	double pull_ratio = 3;        // default 1.1, in melee range
+
+	// Emergency buttons (core/tank_score_reactive.go): the survival replay presses one when a hit
+	// leaves the tank under this share of its max health and the button is ready, as a player
+	// watching its health would. 0 never presses it. Only with the replay (the stand-in healer);
+	// a button pressed there is never cast in the live run, whatever its rotation says.
+	double last_stand_below = 4;       // warrior: +30% max health and that health, 20 s
+	double shield_wall_below = 5;      // warrior: 60% less damage taken, 12 s
+	double barkskin_below = 6;         // druid: 20% less Physical damage taken, 15 s
+	double templars_bulwark_below = 7; // paladin: an absorb of the max health, 8 s
 }
 
 // One of the boss's abilities on the raid, for a healing fight (docs/healing_sim.md).

@@ -33,6 +33,12 @@ type tankScore struct {
 	streamMetrics *ResourceMetrics
 	startHealth   float64
 	events        []tankReplayEvent
+	// The emergency buttons the replay presses (tank_score_reactive.go), and a replay's state of them.
+	buttons     []*tankButton
+	buttonState buttonState
+	// The school and the blocked amount of the boss's hit being taken now, for damageTaken.
+	hitSchool  SpellSchool
+	hitBlocked float64
 
 	// This iteration's threat on the boss since the pull, and the lowest SafeDPS so far.
 	threat  float64
@@ -58,12 +64,17 @@ type tankScore struct {
 // HPS, each capped at the max health then. Damage carries the max health too: when max health drops
 // (Last Stand ending), the live run cuts current health to it (unit.go, processDynamicBonus), so the
 // replay does the same before taking the damage.
+//
+// Damage the boss deals also carries its school and the block taken off it, for the emergency
+// buttons' cuts (tank_score_reactive.go); a health cost the tank pays has no school.
 type tankReplayEvent struct {
 	damage    float64
 	heal      float64
 	units     float64
 	maxHealth float64
 	at        float64 // seconds into the fight
+	blocked   float64
+	school    SpellSchool
 }
 
 // setupTankScore gives a tank the boss attacks its score, when the player asks for one. It comes
@@ -97,6 +108,7 @@ func (character *Character) setupTankScore(scoring *proto.TankScoring, healingMo
 		if r := healingModel.Reactive; r != nil && r.Tanking > 0 && r.Off > 0 {
 			ts.setupReactive(character, r)
 		}
+		ts.setupButtons(character, scoring)
 	}
 	character.Unit.tankScore = ts
 }
@@ -189,12 +201,25 @@ func (ts *tankScore) reset() {
 // startPull is the health the iteration starts the fight with, after the fight's permanent auras.
 func (ts *tankScore) startPull(unit *Unit) {
 	ts.startHealth = unit.CurrentHealth()
+	ts.startButtons(unit)
+}
+
+// bossHit says the damage taken next is a hit of the school with blocked taken off by a block,
+// from the boss's spell (trackChanceOfDeath).
+func (ts *tankScore) bossHit(spell *Spell, result *SpellResult) {
+	ts.hitSchool = spell.SpellSchool
+	ts.hitBlocked = 0
+	if result.DidBlock() {
+		ts.hitBlocked = result.Target.BlockValue()
+	}
 }
 
 func (ts *tankScore) damageTaken(sim *Simulation, unit *Unit, amount float64) {
 	if ts.replay {
-		ts.events = append(ts.events, tankReplayEvent{damage: amount, maxHealth: unit.MaxHealth(), at: sim.CurrentTime.Seconds()})
+		ts.events = append(ts.events, tankReplayEvent{damage: amount, maxHealth: unit.MaxHealth(), at: sim.CurrentTime.Seconds(),
+			school: ts.hitSchool, blocked: ts.hitBlocked})
 	}
+	ts.hitSchool, ts.hitBlocked = 0, 0
 }
 
 func (ts *tankScore) healTaken(sim *Simulation, unit *Unit, amount float64, metrics *ResourceMetrics) {
@@ -283,24 +308,33 @@ func (ts *tankScore) replayFrom(hps float64, from int, h0 float64) (bool, int, f
 }
 
 func (ts *tankScore) lives(hps float64) bool {
-	ok, _, _ := ts.replayFrom(hps, 0, ts.startHealth)
+	ok, _, _ := ts.replay1(hps, 0, ts.startHealth)
 	return ok
+}
+
+// replay1 is replayFrom, or with emergency buttons a replay from the pull that gives no restart
+// point (tank_score_reactive.go).
+func (ts *tankScore) replay1(hps float64, from int, h0 float64) (bool, int, float64) {
+	if len(ts.buttons) > 0 {
+		return ts.replayButtons(hps), 0, ts.startHealth
+	}
+	return ts.replayFrom(hps, from, h0)
 }
 
 // leastHps is the least stand-in HPS the iteration lives through (with the logs' rates, the least
 // scale of them), to a millionth, +Inf when every heal topping the tank off still isn't enough. The
 // search starts its doubling from guess.
 func (ts *tankScore) leastHps(guess float64) float64 {
-	ok, from, h0 := ts.replayFrom(0, 0, ts.startHealth)
+	ok, from, h0 := ts.replay1(0, 0, ts.startHealth)
 	if ok {
 		return 0
 	}
-	if ok, _, _ := ts.replayFrom(math.Inf(1), from, h0); !ok {
+	if ok, _, _ := ts.replay1(math.Inf(1), from, h0); !ok {
 		return math.Inf(1)
 	}
 	lo, hi := 0.0, max(guess, 1e-3)
 	for {
-		ok, f, h := ts.replayFrom(hi, from, h0)
+		ok, f, h := ts.replay1(hi, from, h0)
 		if ok {
 			break
 		}
@@ -308,7 +342,7 @@ func (ts *tankScore) leastHps(guess float64) float64 {
 	}
 	for hi-lo > 1e-6*hi {
 		mid := (lo + hi) / 2
-		if ok, f, h := ts.replayFrom(mid, from, h0); ok {
+		if ok, f, h := ts.replay1(mid, from, h0); ok {
 			hi = mid
 		} else {
 			lo, from, h0 = mid, f, h
