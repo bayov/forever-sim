@@ -16,9 +16,9 @@ import (
 // ticks 1% a tick, wowsims/forever's earlier reading of the 15 October dev notes' "Fire traps now
 // correctly scale with Attack Power" (3993d79540).
 //
-// Warcraft Logs, 2026-12-21 (106 level 60 hits, 9 players): the hit is 229 + 7.5% of the log's
-// attackPower, which is above the ranged attack power (see immolation_trap.go); against the attack
-// power rebuilt from gear and buffs it is about 12%. So 10% stays.
+// Warcraft Logs, 2026-12-21 (106 level 60 hits, 9 players): against the log's attackPower less 14 x
+// the main-hand's dps (see immolation_trap.go), with Clever Traps, Focused Fire and Lone Wolf divided
+// out, the hit is the roll's mean 236 + 9.8% (8.9 to 10.1%). So 10% stays.
 const ExplosiveTrapRAPOnHit = 0.10
 
 func (hunter *Hunter) getExplosiveTrapConfig(rank int, timer *core.Timer) core.SpellConfig {

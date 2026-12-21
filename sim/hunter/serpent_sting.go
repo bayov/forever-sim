@@ -17,7 +17,8 @@ import (
 // each tick at the base plus a share of ranged attack power, read live on every tick (about 0.035
 // in ElliotWood/Forever's fit, the forever-hunter wiki's 3% by report assumption
 // hunter_shot_ap_shares, user ruling 2026-10-15). Blizzard's 11-02 notes raise it to 5% a tick
-// "from 3%". The ticks crit with the hunter's ranged crit under Forever, and Mortal Shots is in its
+// "from 3%". The level 60 logs agree: 0.050 to 0.052 of the logged attack power less 14 x the
+// main-hand's dps (Warcraft Logs, 2026-12-21, 33 hunters; arcane_shot.go). The ticks crit with the hunter's ranged crit under Forever, and Mortal Shots is in its
 // class mask.
 const serpentStingRAPPerTick = 0.05
 

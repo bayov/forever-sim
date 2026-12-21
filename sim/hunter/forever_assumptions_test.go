@@ -14,11 +14,12 @@ import (
 
 // The report assumptions the user ruled on 2026-10-15 (hunter_shot_ap_shares, hunter_raptor_31plus):
 // Arcane Shot took 10% of ranged attack power and Serpent Sting 3% a tick (the forever-hunter
-// wiki); Blizzard's 11-02 notes raise them to 15% and 5%. Raptor Strike rank 8 adds 96 (the
+// wiki); Blizzard's 11-02 notes raise them to 15% and 5%, and the level 60 logs show Arcane Shot's
+// cut 30% with its damage since Dec 4, to 10.5% (Warcraft Logs, 2026-12-21). Raptor Strike rank 8 adds 96 (the
 // client's 70 raised halfway to 123).
 func TestHunterShotSharesAndRaptorStrike(t *testing.T) {
-	if arcaneShotRAPCoefficient != 0.15 {
-		t.Errorf("Arcane Shot takes %v of ranged attack power, want 0.15", arcaneShotRAPCoefficient)
+	if arcaneShotRAPCoefficient != 0.105 {
+		t.Errorf("Arcane Shot takes %v of ranged attack power, want 0.105", arcaneShotRAPCoefficient)
 	}
 	if serpentStingRAPPerTick != 0.05 {
 		t.Errorf("Serpent Sting takes %v of ranged attack power a tick, want 0.05", serpentStingRAPPerTick)

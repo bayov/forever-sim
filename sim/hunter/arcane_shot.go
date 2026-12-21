@@ -18,11 +18,15 @@ import (
 // Blizzard 2026-12-04 class tuning (t/2438971), live Dec 4 (hotfix post t/2403040/19): "Damage on
 // all ranks of Arcane Shot reduced by approximately 30%". Hotfix push 114597 (SpellEffect rows of
 // 3044 and 14281-14287) gives every rank x0.7 rounded down: 18 / 25 / 35 / 60 / 84 / 122 / 154 / 196.
-// The attack power share is server side, the push leaves it alone.
+// The attack power share is server side and the push has no row for it, yet the level 60 logs show
+// it cut with the base, 0.15 x 0.7 = 0.105 (Warcraft Logs, 2026-12-21): a Serpent Sting tick
+// (100 + 5%) gains 0.47 (0.44 to 0.48, 11 hunters) of what an Arcane Shot gains from the same attack
+// power change, so 0.106 (0.15 would give 0.33), and the hits themselves read 0.11 (0.105 to 0.113)
+// of the logged attack power less 14 x the main-hand's dps.
 // The 6 sec cooldown is shared with Summon Hawk (client category 1173). Every rank costs 11% of
 // base mana (server hotfix 113892 of 2026-11-10, SpellPower rows for 3044 and 14281-14287; the
 // client had 25 to 190 by rank).
-const arcaneShotRAPCoefficient = 0.15
+const arcaneShotRAPCoefficient = 0.105
 
 var ArcaneShotBaseDamage = [9]float64{0, 18, 25, 35, 60, 84, 122, 154, 196}
 
