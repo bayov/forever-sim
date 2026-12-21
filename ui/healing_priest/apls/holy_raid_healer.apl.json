@@ -29,13 +29,13 @@
             },
             "rhs": {
               "const": {
-                "val": "0.35"
+                "val": "0.45"
               }
             }
           }
         }
       },
-      "notes": "Someone in my assignment is under 35% health: the fast heal."
+      "notes": "Someone in my assignment is under 45% health: the fast heal."
     },
     {
       "action": {
@@ -59,13 +59,13 @@
             },
             "rhs": {
               "const": {
-                "val": "0.6"
+                "val": "0.45"
               }
             }
           }
         }
       },
-      "notes": "Power Word: Shield on whoever drops under 60% health, for the next hit."
+      "notes": "Power Word: Shield on whoever drops under 45% health, for the next hit."
     },
     {
       "action": {
@@ -84,7 +84,59 @@
       "action": {
         "castSpell": {
           "spellId": {
-            "spellId": 10917
+            "spellId": 14751
+          }
+        },
+        "condition": {
+          "cmp": {
+            "op": "OpGe",
+            "lhs": {
+              "healthMissing": {
+                "sourceUnit": {
+                  "type": "MostHurt"
+                }
+              }
+            },
+            "rhs": {
+              "spellExpectedHealing": {
+                "spellId": {
+                  "spellId": 10961
+                },
+                "targetUnit": {
+                  "type": "MostHurt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "notes": "Inner Focus once the most hurt party misses a Prayer of Healing..."
+    },
+    {
+      "action": {
+        "castSpell": {
+          "spellId": {
+            "spellId": 10961
+          },
+          "target": {
+            "type": "MostHurt"
+          }
+        },
+        "condition": {
+          "auraIsActive": {
+            "auraId": {
+              "spellId": 14751
+            }
+          }
+        }
+      },
+      "notes": "...and the Prayer of Healing under it."
+    },
+    {
+      "action": {
+        "castSpell": {
+          "spellId": {
+            "spellId": 10916
           },
           "target": {
             "type": "MostHurt"
@@ -106,7 +158,7 @@
                 "lhs": {
                   "spellExpectedHealing": {
                     "spellId": {
-                      "spellId": 10917
+                      "spellId": 10916
                     },
                     "targetUnit": {
                       "type": "MostHurt"
@@ -115,7 +167,7 @@
                 },
                 "rhs": {
                   "const": {
-                    "val": "0.5"
+                    "val": "0.8"
                   }
                 }
               }
@@ -123,7 +175,7 @@
           }
         }
       },
-      "notes": "Flash Heal 7 at the most hurt: each rank, biggest first, once what is missing covers 50% of its Expected Healing."
+      "notes": "Flash Heal 6 at the most hurt: each rank, biggest first, once what is missing covers 80% of its Expected Healing."
     }
   ]
 }

@@ -60,7 +60,7 @@
                 },
                 {
                   "id": 278551,
-                  "enchant": 2568
+                  "enchant": 1248757
                 },
                 {
                   "id": 19312,
@@ -72,7 +72,7 @@
               ]
             },
             "consumes": {
-              "flask": "FlaskOfSupremePower",
+              "flask": "FlaskOfDistilledWisdom",
               "food": "FoodRunnTumTuberSurprise",
               "manaRegenElixir": "GreaterMagebloodElixir",
               "healingPowerBuff": "GreaterClericsElixir",
@@ -174,155 +174,6 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 10917
-                      },
-                      "target": {
-                        "type": "MostHurt"
-                      }
-                    },
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "currentManaPercent": {}
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0.7"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "currentManaPercent": {}
-                              },
-                              "rhs": {
-                                "remainingTimePercent": {}
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "healthMissing": {
-                                  "sourceUnit": {
-                                    "type": "MostHurt"
-                                  }
-                                }
-                              },
-                              "rhs": {
-                                "math": {
-                                  "op": "OpMul",
-                                  "lhs": {
-                                    "spellExpectedHealing": {
-                                      "spellId": {
-                                        "spellId": 10917
-                                      },
-                                      "targetUnit": {
-                                        "type": "MostHurt"
-                                      }
-                                    }
-                                  },
-                                  "rhs": {
-                                    "const": {
-                                      "val": "0.8"
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "notes": "Flash Heal first while mana is over 70% and keeps pace with the fight (mana % at least the fight's remaining %): more healing a second, if less a mana."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 9474
-                      },
-                      "target": {
-                        "type": "MostHurt"
-                      }
-                    },
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "currentManaPercent": {}
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0.7"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "currentManaPercent": {}
-                              },
-                              "rhs": {
-                                "remainingTimePercent": {}
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "healthMissing": {
-                                  "sourceUnit": {
-                                    "type": "MostHurt"
-                                  }
-                                }
-                              },
-                              "rhs": {
-                                "math": {
-                                  "op": "OpMul",
-                                  "lhs": {
-                                    "spellExpectedHealing": {
-                                      "spellId": {
-                                        "spellId": 9474
-                                      },
-                                      "targetUnit": {
-                                        "type": "MostHurt"
-                                      }
-                                    }
-                                  },
-                                  "rhs": {
-                                    "const": {
-                                      "val": "0.8"
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
                         "spellId": 14751
                       }
                     },
@@ -404,51 +255,7 @@
                       }
                     }
                   },
-                  "notes": "Greater Heal 5, 4, 2 at the most hurt of my assignment (either tank as they trade the boss): each rank, biggest first, once what is missing covers 80% of its Expected Healing."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 10965
-                      },
-                      "target": {
-                        "type": "MostHurt"
-                      }
-                    },
-                    "condition": {
-                      "cmp": {
-                        "op": "OpGe",
-                        "lhs": {
-                          "healthMissing": {
-                            "sourceUnit": {
-                              "type": "MostHurt"
-                            }
-                          }
-                        },
-                        "rhs": {
-                          "math": {
-                            "op": "OpMul",
-                            "lhs": {
-                              "spellExpectedHealing": {
-                                "spellId": {
-                                  "spellId": 10965
-                                },
-                                "targetUnit": {
-                                  "type": "MostHurt"
-                                }
-                              }
-                            },
-                            "rhs": {
-                              "const": {
-                                "val": "0.8"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "notes": "Greater Heal 4, 2 at the most hurt of my assignment (either tank as they trade the boss): each rank, biggest first, once what is missing covers 80% of its Expected Healing."
                 },
                 {
                   "action": {
@@ -537,51 +344,7 @@
                       }
                     }
                   },
-                  "notes": "Flash Heal 7, 4 at the most hurt of my assignment: each rank, biggest first, once what is missing covers 80% of its Expected Healing."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 9474
-                      },
-                      "target": {
-                        "type": "MostHurt"
-                      }
-                    },
-                    "condition": {
-                      "cmp": {
-                        "op": "OpGe",
-                        "lhs": {
-                          "healthMissing": {
-                            "sourceUnit": {
-                              "type": "MostHurt"
-                            }
-                          }
-                        },
-                        "rhs": {
-                          "math": {
-                            "op": "OpMul",
-                            "lhs": {
-                              "spellExpectedHealing": {
-                                "spellId": {
-                                  "spellId": 9474
-                                },
-                                "targetUnit": {
-                                  "type": "MostHurt"
-                                }
-                              }
-                            },
-                            "rhs": {
-                              "const": {
-                                "val": "0.8"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "notes": "Flash Heal 7 at the most hurt of my assignment: each rank, biggest first, once what is missing covers 80% of its Expected Healing."
                 }
               ]
             },
