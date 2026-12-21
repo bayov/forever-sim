@@ -56,9 +56,14 @@ Tiger" with more or less of each stat), so only the best roll of each name is li
 item that scores no better than an empty slot does nothing in the sim (a Hook of the Master
 Angler in a trinket slot), so it isn't listed at all.
 
-A loss is the DPS difference at `-iters` with the same random
-seed, so two entries closer than a few tenths are a tie. An entry can even show a small
-negative loss when it is within the noise of the pick.
+A loss is the DPS difference at `-iters` with the same random seed, and every run of the
+ranking gives each kind of roll its own random source (labeled rands, as the use and effect
+values below), the base set's run too. Without them a swap that changes one roll shifts every
+roll after it, and the losses were about 1.5 DPS off at 2000 iterations, all of a list moving
+with the base's own luck: on the Enhancement Phase 1 list of 2026-12-21, Chain of the Dark Elder
+lost 17.9 where a swap of the two sets at 150000 iterations has 13.8. With labeled rands a loss
+at 2000 iterations is about 0.5 DPS off, so two entries closer than a DPS are a tie. An entry
+can even show a small negative loss when it is within the noise of the pick.
 
 The picks follow the ranking. When a slot's best item beats the set at all at `-iters`, we
 score it again next to the set at `-gear-rank-confirm-iters` (10 times `-iters` by default). If

@@ -77,12 +77,12 @@ func (s *searcher) writeEffects(path string, pool [][]gearOption, best []*proto.
 	if iterations <= 0 {
 		iterations = 10 * s.iterations
 	}
-	full := s.iterations
+	full, labeled := s.iterations, s.labeledRands
 	encounter := s.setup.request.Encounter
 	s.iterations, s.saveValues, s.labeledRands = iterations, true, true
 	s.resetUseValues()
 	defer func() {
-		s.iterations, s.saveValues, s.labeledRands = full, false, false
+		s.iterations, s.saveValues, s.labeledRands = full, false, labeled
 		s.meet(bisCondition{}, encounter)
 		s.setItemSwitches(nil, nil)
 		s.setBonusSwitches(nil, nil)

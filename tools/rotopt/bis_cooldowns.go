@@ -78,13 +78,13 @@ func (s *searcher) zeroTrinkets(slots []bisSlot, best []*proto.ItemSpec, knobs K
 	if at < 0 {
 		return nil
 	}
-	full := s.iterations
+	full, labeled := s.iterations, s.labeledRands
 	s.iterations, s.labeledRands = int32(*gearRankConfirmIters), true
 	if s.iterations <= 0 {
 		s.iterations = 10 * full
 	}
 	defer func() {
-		s.iterations, s.labeledRands = full, false
+		s.iterations, s.labeledRands = full, labeled
 		s.setGear(best)
 	}()
 	var pending []*pendingScore
