@@ -35,8 +35,10 @@ func (warrior *Warrior) ApplyTalents() {
 	warrior.registerLastStandCD()
 }
 
-// 1 Rage every 3 sec in combat, and Rage decays 30% slower out of it (client 71091, spell 12296; the
-// decay is in enableLeveling).
+// Forever: 1.5 Rage per 5 sec in combat, and Rage decays 30% slower out of it (client 71091, spell
+// 12296; the decay is in enableLeveling). The tooltip says 1 every 3 sec, but the logs have no 3 sec
+// ticks: Rage rises a little at a time, at 0.22 to 0.27 a second (Warcraft Logs, 2026-12-21,
+// notes.md), so we take the client's 0.3 in half-second steps. Elsewhere it is 1 every 3 sec.
 func (warrior *Warrior) applyAngerManagement() {
 	if !warrior.Talents.AngerManagement {
 		return
@@ -44,16 +46,20 @@ func (warrior *Warrior) applyAngerManagement() {
 
 	rageMetrics := warrior.NewRageMetrics(core.ActionID{SpellID: 12296})
 	leveling := warrior.Env.Encounter.IsLeveling()
+	period, rage := time.Second*3, 1.0
+	if warrior.Env.IsForever() {
+		period, rage = time.Millisecond*500, 0.15
+	}
 
 	warrior.RegisterResetEffect(func(sim *core.Simulation) {
 		core.StartPeriodicAction(sim, core.PeriodicActionOptions{
-			Period: time.Second * 3,
+			Period: period,
 			OnAction: func(sim *core.Simulation) {
 				if leveling && !sim.Encounter.LevelingInCombat(sim) {
 					sim.NothingHappened()
 					return
 				}
-				warrior.AddRage(sim, 1, rageMetrics)
+				warrior.AddRage(sim, rage, rageMetrics)
 				warrior.LastAMTick = sim.CurrentTime
 			},
 		})

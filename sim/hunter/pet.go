@@ -187,11 +187,21 @@ const creatureAutoAttackDps60 = 60.4529
 // 152 logged swings of a level 30 Cat (71d4f46012: 42-55 and 46-59 before armor at 119 and 146 attack
 // power, 1.2 sec, Unleashed Fury 5/5, the pet taken as Happy) puts every swing in this range, where
 // the whole creature dps as the weapon put 131 of them above it, about 32% high. The pet sheets'
-// damage range shows the whole creature dps, so they fit both. User ruling 2026-11-01; level 60 is
-// extrapolated through the creature dps (notes.md, To Verify).
+// damage range shows the whole creature dps, so they fit both. User ruling 2026-11-01.
+//
+// At level 60 the swing is 1.20 of that, about 102 (user ruling 2026-12-21). Forever's Warcraft Logs
+// of 2026-12-21 (after hotfix push 114915): 1,488 non-crit white hits, before armor, of 12 level 60
+// Cats in 24 Hyjal Summit kills, outside Bestial Wrath, Intimidation, Furious Howl and Hyjal's
+// Guidance buffs, read 1.12 of the sim's hit with Happy, the Cat's 1.10, the 0.83, Unleashed Fury
+// and Focused Fire all applied (11 pets 1.10 to 1.16, 95% 1.11 to 1.14), at each pet's logged
+// attack power, which matches the sim's. The hits' spread, at 20% either side, puts the whole gap
+// in the swing (1.20, sd 0.08 across pets) and none in the attack power (1.01). The pets are taken
+// as Happy: logs can't show it, and one pet's 0.94 reads as a Content one.
+const foreverPetSwingLogScale = 1.20
+
 const (
 	foreverPetAttackPower  = 0.3 * 14 * creatureAutoAttackDps60
-	foreverPetSwingAverage = (creatureAutoAttackDps60 - foreverPetAttackPower/14) * 2
+	foreverPetSwingAverage = (creatureAutoAttackDps60 - foreverPetAttackPower/14) * 2 * foreverPetSwingLogScale
 )
 
 // Under Forever every pet swings every 2.0 sec, and the beast's Faster Attack or Slower Attack
@@ -214,8 +224,11 @@ var foreverPetAttackSpeedPercent = map[proto.Hunter_Options_PetAttackSpeed]float
 }
 
 // Beast Training's Cobra Reflexes (25076, which 25077 on skill line 261 teaches): 30% attack speed.
-// The tooltip's "but reduces damage" states no number. Report assumption hunter_pet_speed's reading
-// (user ruling 2026-10-23) has its hits shrink with the speed, as a faster beast's do.
+// The tooltip's "but reduces damage" states no number. It cuts nothing (user ruling 2026-12-21, which
+// replaces 2026-10-23's hits that shrink with the speed): in Forever's Warcraft Logs of 2026-12-21
+// four Cats of four hunters, with no Frenzy, swing every 0.75 to 0.78 sec, a 1.0 sec beast's 1/1.3,
+// and hit 1.00 of what 1.0 sec Cats hit (95% 0.98 to 1.03; 703 hits in 10 Hyjal Summit fights
+// against 7 pets), where shrinking with the speed gives 0.77.
 const foreverCobraReflexesSpeedPercent = 30.0
 
 // The pet's swing under Forever: 2.0 sec sped up by the beast's passive and Cobra Reflexes.
@@ -266,13 +279,16 @@ func (hp *HunterPet) applyForeverRules() {
 	if !scales {
 		hitSeconds = 2
 	}
-	if v, ok := core.AssumeOk("hunter_cobra_damage"); ok && hp.hunterOwner.Options.CobraReflexes {
-		// DPS Report assumption knob: a Cobra Reflexes hit is v of the hit the pet has without it
-		// (wowsims/forever's 0.85, TBC's cut), not a hit that shrinks with the faster swing
+	if hp.hunterOwner.Options.CobraReflexes {
+		// Cobra Reflexes speeds the swing without shrinking the hit (foreverCobraReflexesSpeedPercent)
 		if scales {
 			hitSeconds *= 1 + foreverCobraReflexesSpeedPercent/100
 		}
-		hitSeconds *= v
+		// DPS Report assumption knob: a Cobra Reflexes hit is v of the hit the pet has without it
+		// (wowsims/forever's 0.85, TBC's cut; 1/1.3 for the hits that shrink with the speed)
+		if v, ok := core.AssumeOk("hunter_cobra_damage"); ok {
+			hitSeconds *= v
+		}
 	}
 	mh := hp.AutoAttacks.MH()
 	mh.BaseDamageMin = foreverPetSwingAverage * (1 - 0.2) * hitSeconds / 2

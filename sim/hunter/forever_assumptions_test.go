@@ -87,7 +87,8 @@ func TestForeverPetTakesNoConsumables(t *testing.T) {
 // A pet's hit and its speed (user ruling 2026-10-15, settled by logs 2026-12-09): under Forever a pet's white hit
 // scales with its attack speed as in Classic, so a 1.0 sec pet hits half as hard as a 2.0 sec pet.
 // A 2.0 sec pet's hit is the creature dps for level 60 less the pet's own attack power's share (0.7 of
-// it) over 2 sec, 20% either side (wowsims/forever 71d4f46012). The swing is 2.0 sec sped up by the beast's passive's row: Faster Attack VII 100%,
+// it) over 2 sec (wowsims/forever 71d4f46012), times 1.20 from Forever's Warcraft Logs (user ruling
+// 2026-12-21), 20% either side. The swing is 2.0 sec sped up by the beast's passive's row: Faster Attack VII 100%,
 // III 33%, Slower Attack III -26%. Classic keeps its 18.17 to 27.66 a second and round speeds.
 func TestForeverPetHitScalesWithSpeed(t *testing.T) {
 	for _, c := range []struct {
@@ -104,7 +105,7 @@ func TestForeverPetHitScalesWithSpeed(t *testing.T) {
 			min, max float64
 			seconds  float64
 		}{
-			{proto.Ruleset_RulesetForever, 0.7 * 60.4529 * 0.8, 0.7 * 60.4529 * 1.2, c.forever},
+			{proto.Ruleset_RulesetForever, 1.2 * 0.7 * 60.4529 * 0.8, 1.2 * 0.7 * 60.4529 * 1.2, c.forever},
 			{proto.Ruleset_RulesetClassic, 18.17, 27.66, c.classic},
 		} {
 			_, hunter := newHunterPetSim(t, c.speed, r.ruleset)
@@ -119,8 +120,8 @@ func TestForeverPetHitScalesWithSpeed(t *testing.T) {
 	}
 }
 
-// Cobra Reflexes (25076) speeds the pet up 30%, and its hits shrink with the speed (report assumption
-// hunter_pet_speed's reading, user ruling 2026-10-23). Neither ruleset gives the pet Pet Aggression: no
+// Cobra Reflexes (25076) speeds the pet up 30% and leaves its hits the size of the pet's without it
+// (Forever's Warcraft Logs, user ruling 2026-12-21). Neither ruleset gives the pet Pet Aggression: no
 // trainer teaches it under Forever (user ruling 2026-11-01).
 func TestForeverCobraReflexesNoPetAggression(t *testing.T) {
 	for _, c := range []struct {
@@ -139,7 +140,7 @@ func TestForeverCobraReflexesNoPetAggression(t *testing.T) {
 			t.Errorf("ruleset %v: a 1.0 sec pet with Cobra Reflexes swings every %.4f sec, want %.4f", c.ruleset, mh.SwingSpeed, c.swing)
 		}
 		if c.ruleset == proto.Ruleset_RulesetForever {
-			if want := 0.7 * 60.4529 * 0.8 * c.swing; math.Abs(mh.BaseDamageMin-want) > 1e-9 {
+			if want := 1.2 * 0.7 * 60.4529 * 0.8; math.Abs(mh.BaseDamageMin-want) > 1e-9 {
 				t.Errorf("ruleset %v: the pet's least hit is %.2f, want %.2f", c.ruleset, mh.BaseDamageMin, want)
 			}
 		}
@@ -516,9 +517,9 @@ func TestForeverHunterCritPerAgility(t *testing.T) {
 	}
 }
 
-// Summon Hawk's hawk, wowsims/forever's log fit after the 2026-11-10 hotfix (EV-0073): a 2.5 sec swing
-// of 0.153 of the creature dps over the swing before Unleashed Fury 5/5 and Focused Fire 2/2, 22%
-// either side, at 60 × 1.15 × 1.02 attack power a point of dps, on 80% of the hunter's ranged attack
+// Summon Hawk's hawk, the Warcraft Logs fit of 2026-12-21 after the 2026-12-04 class tuning: a 2.5 sec
+// swing of 0.121 of the creature dps over the swing before Unleashed Fury 5/5 and Focused Fire 2/2, 20%
+// either side, at 98.4 × 1.15 × 1.02 attack power a point of dps, on 80% of the hunter's ranged attack
 // power plus 14 a point of the main hand's dps; the hunter's crit plus Ferocity whole (the tamed
 // pet's), its hit taking misses, dodges and parries off alike, none of its expertise (EV-0074);
 // Unleashed Fury and the hunter's damage done at the summon. The dive lands and the hawk appears
@@ -554,11 +555,11 @@ func TestSummonHawkHawks(t *testing.T) {
 	hawk1, hawk2 := hunter.hawks[0], hunter.hawks[1]
 
 	mh := hawk1.AutoAttacks.MH()
-	if avg := 0.153 * 60.4529 * 2.5 / (1.15 * 1.02); math.Abs(mh.BaseDamageMin-avg*0.78) > 1e-9 || math.Abs(mh.BaseDamageMax-avg*1.22) > 1e-9 {
-		t.Errorf("hawk swing %.2f to %.2f, want %.2f to %.2f", mh.BaseDamageMin, mh.BaseDamageMax, avg*0.78, avg*1.22)
+	if avg := 0.121 * 60.4529 * 2.5 / (1.15 * 1.02); math.Abs(mh.BaseDamageMin-avg*0.8) > 1e-9 || math.Abs(mh.BaseDamageMax-avg*1.2) > 1e-9 {
+		t.Errorf("hawk swing %.2f to %.2f, want %.2f to %.2f", mh.BaseDamageMin, mh.BaseDamageMax, avg*0.8, avg*1.2)
 	}
-	if mh.SwingSpeed != 2.5 || math.Abs(mh.AttackPowerPerDPS-60*1.15*1.02) > 1e-9 {
-		t.Errorf("hawk swings every %v sec at %v attack power a point of dps, want 2.5 and 70.38", mh.SwingSpeed, mh.AttackPowerPerDPS)
+	if mh.SwingSpeed != 2.5 || math.Abs(mh.AttackPowerPerDPS-98.4*1.15*1.02) > 1e-9 {
+		t.Errorf("hawk swings every %v sec at %v attack power a point of dps, want 2.5 and 115.43", mh.SwingSpeed, mh.AttackPowerPerDPS)
 	}
 
 	summon(0)

@@ -496,9 +496,35 @@ func TestLevelingRageDecay(t *testing.T) {
 	toCombat(t, sim, war)
 	war.AutoAttacks.CancelAutoSwing(sim)
 	rage := war.CurrentRage()
-	advance(sim, 4*time.Second)
-	if war.CurrentRage() < rage+1 {
+	advance(sim, 10*time.Second)
+	// The mob's swings can add Rage of their own, so this is a floor: 1.5 per 5 sec.
+	if war.CurrentRage() < rage+3-0.01 {
 		t.Errorf("Rage went from %.2f to %.2f in combat, want Anger Management's", rage, war.CurrentRage())
+	}
+}
+
+// TestAngerManagementRage: under Forever it gives 0.15 Rage every half second (1.5 per 5 sec).
+func TestAngerManagementRage(t *testing.T) {
+	events, _ := levelingWarrior{level: 30, talents: "0000001"}.run(t)
+	last, n := -1.0, 0
+	for _, e := range events {
+		if !strings.Contains(e.text, "rage from {SpellID: 12296}") {
+			continue
+		}
+		if !strings.Contains(e.text, "Gained 0.150 ") {
+			t.Fatalf("at %.2f: %q, want 0.15 Rage", e.at, e.text)
+		}
+		// Ticks out of combat give nothing, so a gap can span several.
+		if last >= 0 && e.at-last < 0.499 {
+			t.Fatalf("ticks at %.2f and %.2f, want them 0.5 sec apart", last, e.at)
+		}
+		if math.Abs(e.at-last-0.5) < 0.001 {
+			n++
+		}
+		last = e.at
+	}
+	if n < 20 {
+		t.Errorf("%d ticks half a second apart, want 20 or more", n)
 	}
 }
 
