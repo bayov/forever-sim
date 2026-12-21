@@ -34,7 +34,8 @@ every shipped preset, for the re-tunes (HS4-HS7) to screen.
   bench keeps: none is the bench's 0.5, a negative value never cancels; healbench's -stopcast overrides every healer's), `cons_KEY=VALUE`, `race=` and
   `talents=`.
 - The switches are knobs of the class generators: priest_tuning/rots.py (`renewmh`, `renewmhshare`, `renewrank`,
-  `pwsmh`, `pwstanks`, `pwstanksgate`, beside its older `order`, `pws`, `share`, `gate` ...), druid_restoration_apl.py
+  `pwsmh`, `pwstanks`, `pwstanksgate`, `innerfocus=none`, beside its older `order`, `pws`, `share`, `gate` ...; the
+  priest also takes `mh_enchant=ID`, the main hand's enchant, 1248757 Insight), druid_restoration_apl.py
   (`wg_first`, `rj_first`, `tank_wg`), paladin_holy_requests.py (`fol_fit`, `vigil_target`), and
   shaman_restoration_variants.py, which edits the shaman's hand-kept APL (`ch`, `ch_scale`, `chR_scale`, `hw_low`,
   `lhw_low`, `rt_mh_low`, `rt_mh`). The shipped knobs come from priest_tuning/presets.sh, `DRUID_SHIPPED` in

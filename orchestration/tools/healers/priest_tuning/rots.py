@@ -18,7 +18,10 @@ def emergency(knobs, target):
                 f'Someone in my assignment is under {line:.0%} health: the fast heal.')
 
 def inner_focus(knobs, spell, unit, share=1.0):
-    return cast(INNER_FOCUS, None, covers(spell, unit, share), 'Inner Focus right before a big heal: free, and 25% more crit.')
+    # innerfocus=none (HS4): no Inner Focus before the big heal.
+    if k(knobs, 'innerfocus', 'gh') == 'none':
+        return []
+    return [cast(INNER_FOCUS, None, covers(spell, unit, share), 'Inner Focus right before a big heal: free, and 25% more crit.')]
 
 def power_infusion(knobs):
     return cast(PI, SELF, cmp('OpGe', mana_pct(), const(0)) if False else None, 'Power Infusion on myself: 20% more healing for 15 sec.')
@@ -67,7 +70,7 @@ def holy_tank(knobs):
     H, label = heal_target(knobs)
     items = [autocast(), emergency(knobs, TANK)]
     if k(knobs, 'pi', True):
-        items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[5], H)), 'Power Infusion on myself when a big heal is due: 20% more healing for 15 sec.'))
+        items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[4], H)), 'Power Infusion on myself when a big heal is due: 20% more healing for 15 sec.'))
     gate = k(knobs, 'gate', 0.0)
     rich = cmp('OpGe', mana_pct(), const(gate)) if gate > 0 else None
     if k(knobs, 'pws', False):
@@ -78,18 +81,18 @@ def holy_tank(knobs):
             items.append(cast(PWS[10], TANK, rich, 'Power Word: Shield on the tank whenever Weakened Soul is off it, while mana lasts.'))
     if k(knobs, 'pom', True):
         items.append(cast(POM[3], TANK, None, 'Prayer of Mending on the tank whenever it is ready.'))
-    rr = k(knobs, 'renewrank', 10)
+    rr = k(knobs, 'renewrank', 9)
     if k(knobs, 'renew', True):
         items.append(cast(RENEW[rr], TANK, NOT(dot_active(RENEW[rr], TANK)), 'Renew on the tank whenever it is off.'))
     items += renew_most_hurt(knobs, rr)
-    gh = k(knobs, 'gh', [5, 4, 2])
+    gh = k(knobs, 'gh', [4, 2])
     fh = k(knobs, 'fh', [7])
     # share: the heal gate, the part of a heal's Expected Healing the tank must miss before it's cast
     # (healer_fairness-20261104-2).
     share = k(knobs, 'share', 1.0)
     if k(knobs, 'fhfirst', False):
         items += flash_first(knobs, fh, H, share, rich, gate)
-    items.append(inner_focus(knobs, GH[gh[0]], H, k(knobs, 'ghshare', share)))
+    items += inner_focus(knobs, GH[gh[0]], H, k(knobs, 'ghshare', share))
     # The tank healer's first line at the most hurt says why (Discipline's is its shield).
     items += bound(GH, gh, H, k(knobs, 'ghshare', share), label and label + ' (either tank as they trade the boss)')
     items += bound(FH, fh, H, share, label)
@@ -101,35 +104,35 @@ def disc_tank(knobs):
     gate = k(knobs, 'gate', 0.0)
     rich = cmp('OpGe', mana_pct(), const(gate)) if gate > 0 else None
     if k(knobs, 'pi', True):
-        items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[5], H)), 'Power Infusion on myself when a big heal is due.'))
+        items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[4], H)), 'Power Infusion on myself when a big heal is due.'))
     pwsgate = k(knobs, 'pwsgate', 0.0)
     pwscond = None
     if pwsgate > 0:
         # Below the gate, a shield only when the tank is hurt enough to use it soon.
-        pwscond = OR(cmp('OpGe', mana_pct(), const(pwsgate)), covers(GH[5], H, k(knobs, 'pwsneed', 0.5)))
+        pwscond = OR(cmp('OpGe', mana_pct(), const(pwsgate)), covers(GH[4], H, k(knobs, 'pwsneed', 0.5)))
     pwsnote = f"Power Word: Shield on {label + ' (either tank as they trade the boss)' if label else 'the tank'} whenever Weakened Soul is off it (Renewed Hope cuts it short)"
     if pwsgate > 0:
-        pwsnote += f"; under {pwsgate:.0%} mana only once what is missing covers {k(knobs, 'pwsneed', 0.5):.0%} of a Greater Heal 5"
+        pwsnote += f"; under {pwsgate:.0%} mana only once what is missing covers {k(knobs, 'pwsneed', 0.5):.0%} of a Greater Heal 4"
     items.append(cast(PWS[10], H, pwscond, pwsnote + '.'))
     if k(knobs, 'penance', True):
         items.append(cast(PEN[4], H, covers(PEN[4], H, k(knobs, 'penshare', 1.0)), 'Penance once what is missing covers its 3 bolts.'))
     if k(knobs, 'pom', False):
         items.append(cast(POM[3], TANK, None, 'Prayer of Mending on the tank whenever it is ready.'))
-    rr = k(knobs, 'renewrank', 10)
+    rr = k(knobs, 'renewrank', 9)
     if k(knobs, 'renew', True):
         rg = k(knobs, 'renewgate', 0.0)
         rc = NOT(dot_active(RENEW[rr], TANK))
         items.append(cast(RENEW[rr], TANK, AND(rc, cmp('OpGe', mana_pct(), const(rg))) if rg > 0 else rc,
                           'Renew on the tank whenever it is off' + (f' and mana is over {rg:.0%}.' if rg > 0 else '.')))
     items += renew_most_hurt(knobs, rr)
-    gh = k(knobs, 'gh', [5, 4, 2])
+    gh = k(knobs, 'gh', [4, 2])
     fh = k(knobs, 'fh', [7])
     # share: the heal gate, the part of a heal's Expected Healing the tank must miss before it's cast
     # (healer_fairness-20261104-2).
     share = k(knobs, 'share', 1.0)
     if k(knobs, 'fhfirst', False):
         items += flash_first(knobs, fh, H, share, rich, gate)
-    items.append(inner_focus(knobs, GH[gh[0]], H, k(knobs, 'ghshare', share)))
+    items += inner_focus(knobs, GH[gh[0]], H, k(knobs, 'ghshare', share))
     items += bound(GH, gh, H, k(knobs, 'ghshare', share), label)
     fhlow = k(knobs, 'fhlow', [])
     if fhlow:
@@ -149,7 +152,7 @@ def disc_tank(knobs):
 def holy_raid(knobs):
     items = [autocast(), emergency(knobs, LOWEST)]
     if k(knobs, 'pi', True):
-        items.append(cast(PI, SELF, cmp('OpGe', missing(MOSTHURT), expected(POH[5], MOSTHURT)), 'Power Infusion on myself when the raid is hurt.'))
+        items.append(cast(PI, SELF, cmp('OpGe', missing(MOSTHURT), expected(POH[4], MOSTHURT)), 'Power Infusion on myself when the raid is hurt.'))
     pws = k(knobs, 'pws', 0.0)
     if pws > 0:
         items.append(cast(PWS[10], LOWEST, cmp('OpLt', health_pct(LOWEST), const(pws)), f'Power Word: Shield on whoever drops under {pws:.0%} health, for the next hit.'))
@@ -163,21 +166,21 @@ def holy_raid(knobs):
     if k(knobs, 'pom', True):
         items.append(cast(POM[3], MOSTHURT, None, 'Prayer of Mending at the most hurt whenever it is ready.'))
     first = k(knobs, 'first', 'poh')
-    poh = k(knobs, 'poh', [5])
+    poh = k(knobs, 'poh', [4])
     fh = k(knobs, 'fh', [7, 5])
-    gh = k(knobs, 'gh', [5, 2])
-    rr = k(knobs, 'renewrank', 10)
+    gh = k(knobs, 'gh', [4, 2])
+    rr = k(knobs, 'renewrank', 9)
     blocks = {
         'poh': bound(POH, poh, MOSTHURT, k(knobs, 'pohshare', 1.0)) if poh else [],
         'fh': bound(FH, fh, MOSTHURT, k(knobs, 'share', 1.0)),
-        'gh': ([inner_focus(knobs, GH[gh[0]], MOSTHURT)] + bound(GH, gh, MOSTHURT)) if gh else [],
+        'gh': (inner_focus(knobs, GH[gh[0]], MOSTHURT) + bound(GH, gh, MOSTHURT)) if gh else [],
         'renew': [cast(RENEW[rr], MOSTHURT, AND(NOT(dot_active(RENEW[rr], MOSTHURT)), covers(RENEW[rr], MOSTHURT, k(knobs, 'renewshare', 1.0))), f"Renew at the most hurt when it has none of mine, once what is missing covers {k(knobs, 'renewshare', 1.0):.0%} of its Expected Healing.")] if k(knobs, 'renew', True) else [],
         # Renew on both tanks whenever it is off them.
         'tankrenew': [cast(RENEW[rr], t, NOT(dot_active(RENEW[rr], t)), 'Renew on each tank whenever it is off.' if i == 0 else None)
                       for i, t in enumerate(({'type': 'Tank', 'index': 0}, {'type': 'Tank', 'index': 1}))],
         # Inner Focus, then a Prayer of Healing under it (the logs' once a fight).
-        'ifpoh': [cast(INNER_FOCUS, None, covers(POH[poh[0] if poh else 5], MOSTHURT, k(knobs, 'ifpohshare', 1.0)), 'Inner Focus once the most hurt party misses a Prayer of Healing...'),
-                  cast(POH[poh[0] if poh else 5], MOSTHURT, aura_active(INNER_FOCUS), '...and the Prayer of Healing under it.')],
+        'ifpoh': [cast(INNER_FOCUS, None, covers(POH[poh[0] if poh else 4], MOSTHURT, k(knobs, 'ifpohshare', 1.0)), 'Inner Focus once the most hurt party misses a Prayer of Healing...'),
+                  cast(POH[poh[0] if poh else 4], MOSTHURT, aura_active(INNER_FOCUS), '...and the Prayer of Healing under it.')],
     }
     for name in k(knobs, 'order', 'poh,gh,renew,fh').split(','):
         items += blocks[name]

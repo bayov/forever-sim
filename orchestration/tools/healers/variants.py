@@ -57,26 +57,34 @@ PRIEST_TANK = {
     'gh_lead': 'fhfirst=0',                          # Greater Heal before Flash Heal (less Flash Heal)
 }
 SWITCHES = {
-    'priest_holy': dict(PRIEST_TANK, **{
+    # Shipped since HS4: Greater Heal ahead of Flash Heal (no Flash Heal first), Flash Heal 7 alone.
+    'priest_holy': dict({k: v for k, v in PRIEST_TANK.items() if k != 'gh_lead'}, **{
         'pws_tank': 'pws=1',                         # PW:S on the tank (the logs' 15%)
         'pws_mh': 'pws=1 pwsmh=1',                   # ... on the most hurt of the assignment
-        'fh_gate_high': 'gate=0.85',                 # Flash Heal first only above 85% mana
+        'fh_lead': 'fhfirst=1 pace=1 gate=0.7',      # the Dec 21 preset's Flash Heal first above 70% mana
+        'fh_gate_high': 'fhfirst=1 pace=1 gate=0.85',  # ... only above 85% mana
+        'fh74': 'fh=7,4',                            # Flash Heal 4 under 7 (the Dec 21 preset)
     }),
+    # Shipped since HS4: a shield whenever Weakened Soul is off (no mana gate).
     'priest_discipline': dict(PRIEST_TANK, **{
-        'pws_more': 'pwsgate=0.5 pwsneed=0.5',       # more shields
-        'pws_blanket': 'pwsgate=0',                  # a shield whenever Weakened Soul is off
+        'pws_gated': 'pwsgate=0.7 pwsneed=1.0',      # the Dec 21 preset's shield gate under 70% mana
+        'pws_gated_less': 'pwsgate=0.5 pwsneed=0.5',
         'fh_tight': 'share=0.8',
     }),
+    # Shipped since HS4: Inner Focus into Prayer of Healing, Flash Heal 6 at 80% of its heal, PW:S under 45%, the
+    # emergency Flash Heal under 45%.
     'priest_holy_raid': {
+        'no_ifpoh': 'order=fh',                           # the Dec 21 preset: Flash Heal alone
+        'fh_loose': 'share=0.5',                          # Flash Heal once half its heal is missing (Dec 21)
+        'fh7': 'fh=7',                                    # Flash Heal 7 (Dec 21)
         'renew_after': 'order=fh,renew renewshare=0.2',   # Renew on the hurt without it, under Flash Heal's gate
         'renew_first': 'order=renew,fh renewshare=0.45',  # ... ahead of it
         'renew_blanket': 'order=fh,renew renewshare=0',
         'tank_renew': 'order=tankrenew,fh',               # Renew on both tanks whenever it is off
         'poh_first': 'order=poh,fh poh=4 pohshare=1.5',   # Prayer of Healing once a party is hurt (the logs' 7%)
-        'ifpoh': 'order=ifpoh,fh poh=4',                  # Inner Focus into Prayer of Healing
         'pws_blanket': 'pws=0.95',                        # PW:S on whoever is under 95%
         'pws_tanks': 'pwstanks=1',                        # PW:S on both tanks
-        'fh_tight': 'share=0.8',                          # less Flash Heal
+        'fh_tight': 'share=1.0',                          # less Flash Heal
     },
     'druid_restoration': {
         'rg_low_70': 'rg_low=0.7',                   # Regrowth at whoever is under 70%, not 85% (less Regrowth)
@@ -179,6 +187,8 @@ def request(preset, extra):
         rot, ship = {'priest_holy': ('holy_tank', 'HOLY_TANK'), 'priest_holy_raid': ('holy_raid', 'HOLY_RAID'),
                      'priest_discipline': ('disc_tank', 'DISC_TANK')}[preset]
         knobs = generic(p, dict(parse([a for a in kv(shipped[ship]) if not a.startswith('cons_')]), **parse(extra)))
+        if 'mh_enchant' in knobs:  # the main hand's enchant (2568 Mighty Intellect, 1248757 Insight)
+            p['equipment']['items'][14]['enchant'] = int(knobs.pop('mh_enchant'))
         p['rotation'] = ROTS[rot](knobs)
     elif preset.startswith('druid_restoration'):
         role = 'raid' if preset.endswith('_raid') else 'tank'

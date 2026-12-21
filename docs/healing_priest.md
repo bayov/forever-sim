@@ -209,8 +209,9 @@ or not (24.0% shielded against 65.3% without), so the score reads the shields on
 ## The presets
 
 Three builds, all on the healing priest synthetic set (990501 to 990514, the healing priest row of
-`orchestration/gear_targets.md`), the healers' consumables (Greater Cleric's Elixir, Runn Tum Tuber Surprise, Flask of Supreme Power; the Wizard Oil,
-but the Holy tank healer the Lesser Mana Oil; `docs/healing_sim.md`, Consumables, 2026-11-12), the Restoration
+`orchestration/gear_targets.md`), the healers' consumables (Greater Cleric's Elixir, Runn Tum Tuber Surprise, Flask of
+Distilled Wisdom since 2026-12-21 (Supreme Power before); the Wizard Oil, but the tank healers the Lesser Mana Oil;
+`docs/healing_sim.md`, Consumables, 2026-11-12; [the re-tune](#re-tuned-for-the-split-teams-2026-12-21)), the Restoration
 shaman's raid buffs and debuffs, and level 60.
 The set's wand (990514, slot 16) carries no stats since 2026-11-04 (healer_fairness-20261104-3): it had 6
 Intellect, 10 spell power and 15 healing, 21.4 weighted points (the wand budget of standards 1b), on top of the
@@ -219,14 +220,17 @@ That put the priest 2.4% over the others; the stats were worth 0.003 carry.
 
 | Build | Talents | Rotation | Knobs (`priest_tuning/presets.sh`) |
 |---|---|---|---|
-| Holy tank healer (the default) | Holy `00500503113-03505103030121531` | `apls/holy_tank_healer.apl.json` | `pi=0 fhfirst=1 pace=1 target=mosthurt pws=0 fh=7,4 emergency=0.5 gate=0.7 share=0.8 cons_mainHandImbue=LesserManaOil` |
-| Holy raid healer | Holy raid `00500503113-33505100030121531` (Twilight Focus 3 for Inspiration 3) | `apls/holy_raid_healer.apl.json` | `pi=0 pws=0.6 order=fh fh=7 share=0.5` |
-| Discipline tank healer | Discipline `005005031330011531-0350510303` | `apls/discipline_tank_healer.apl.json` | `fhfirst=1 pace=1 target=mosthurt fh=7 emergency=0.5 gate=0.85 pwsgate=0.7 pwsneed=1.0 share=0.5` |
+| Holy tank healer (the default) | Holy `00500503113-03505103030121531` | `apls/holy_tank_healer.apl.json` | `pi=0 target=mosthurt pws=0 fh=7 emergency=0.5 share=0.8 mh_enchant=1248757 cons_mainHandImbue=LesserManaOil cons_flask=FlaskOfDistilledWisdom` |
+| Holy raid healer | Holy raid `00500503113-33505100030121531` (Twilight Focus 3 for Inspiration 3) | `apls/holy_raid_healer.apl.json` | `pi=0 pws=0.45 order=ifpoh,fh fh=6 share=0.8 emergency=0.45 mh_enchant=1248757 cons_flask=FlaskOfDistilledWisdom` |
+| Discipline tank healer | Discipline `005005031330011531-0350510303` | `apls/discipline_tank_healer.apl.json` | `fhfirst=1 pace=1 target=mosthurt fh=7 emergency=0.5 gate=0.85 share=0.5 mh_enchant=1248757 cons_mainHandImbue=LesserManaOil cons_flask=FlaskOfDistilledWisdom` |
+
+Since 2026-12-21 every preset's main hand carries Insight (1248757, the healbench requests and the phase 1 gear sets;
+the UI's synthetic set keeps its own enchants).
 
 The rotations are written by `orchestration/tools/healers/priest_tuning/rots.py` (run `presets.sh` from the repo
 root; it also writes `tools/healbench/req/priest_holy.json`, `priest_holy_raid.json` and
-`priest_discipline.json`, which are the shaman's request with the priest in its slot, keeping a committed
-request's equipment). `pace=1` adds the Mana on Chromaggus pace gate to the Flash Heal first lines; `target=mosthurt`
+`priest_discipline.json`; a committed request is its own base, consumables, StopCast and gear, and a new one starts
+from the shaman's request with the priest in its slot). `pace=1` adds the Mana on Chromaggus pace gate to the Flash Heal first lines; `target=mosthurt`
 aims the tank healers' heals that wait on what's missing at the most hurt of the assignment, which is either tank
 once they trade the boss (Renew and Prayer of Mending stay on the first tank; re-tuned on the Hyjal bosses,
 `docs/healing_sim.md`, 2026-12-14). Every rotation casts
@@ -237,22 +241,111 @@ Infusion on the priest when a big heal is due. The Holy build has no Power Infus
 31-point talent and Holy spends 18 there), so the Holy rotations carry no Power Infusion line
 (healer_rotations-20261104-1, healer_fairness-20261104-3; Power Infusion builds under "Talents").
 
-- **Holy tank**: Prayer of Mending and Renew on the tank whenever they're off, Flash Heal 7 and 4 first while
-  mana is over 70% and keeps pace with the fight (Mana on Chromaggus, below), then Inner Focus, Greater Heal 5, 4, 2 and Flash Heal 7, 4, each once the tank misses 80%
-  of its Expected Healing.
-- **Holy raid**: Prayer of Mending at the most hurt whenever it's ready, a shield on whoever drops under 60%,
-  then Flash Heal 7 at the most hurt once it misses half a heal's Expected Healing (7 and 4 until 2026-12-14; top rank alone
-  won on the Hyjal bench, `docs/healing_sim.md`). That's all it casts: until 2026-11-04 the rotation went on with
+- **Holy tank** (since 2026-12-21): Prayer of Mending and Renew on the tank whenever they're off, then Inner Focus,
+  Greater Heal 4, 2 and Flash Heal 7, each once the most hurt of the assignment misses 80% of its Expected Healing.
+  Until 2026-12-21 Flash Heal 7 and 4 went first while mana was over 70% and kept pace with the fight (Mana on
+  Chromaggus, below).
+- **Holy raid** (since 2026-12-21): Prayer of Mending at the most hurt whenever it's ready, a shield on whoever drops
+  under 45%, Inner Focus and a Prayer of Healing under it once the most hurt party misses one, then Flash Heal 6 at the
+  most hurt once it misses 80% of its Expected Healing; the emergency Flash Heal 7 under 45%. Until 2026-12-21: the
+  shield under 60%, no Prayer of Healing, Flash Heal 7 at half a heal, the emergency under 35% (7 and 4 until
+  2026-12-14; top rank alone won on the Hyjal bench, `docs/healing_sim.md`). Until 2026-11-04 the rotation went on with
   Prayer of Healing 5, Renew, Inner Focus and Greater Heal 5, 2, but Flash Heal 7 and 4 take every hole those
   would, so they never fired (0 casts in logged iterations on five bosses, Inner Focus once), and moving any of
   them ahead of Flash Heal loses (Prayer of Healing first -0.094 mean carry, Renew first -0.182, Inner Focus
   first -0.003; healer_rotations-20261104-1). They're dropped; `rots.py`'s `order=` knob still writes them.
-- **Discipline tank**: Power Word: Shield whenever Weakened Soul is off the tank (under 70% mana only once
-  what's missing covers a Greater Heal 5), Penance once what's missing covers its 3 bolts, Renew, Flash Heal 7
-  first while mana is over 85% and keeps pace with the fight, then Inner Focus, Greater Heal 5, 4, 2 and Flash
-  Heal 7, each once the tank misses half its Expected Healing. The mana knobs (shield under 70%, Flash Heal
-  first over 85%, no Flash Heal 4) are what keeps it from running out of mana on Chromaggus
-  (healer_rotations-20261104-2; Tuning, below).
+- **Discipline tank**: Power Word: Shield whenever Weakened Soul is off the most hurt of the assignment (since
+  2026-12-21 at any mana; before, under 70% mana only once what's missing covered a Greater Heal), Penance once
+  what's missing covers its 3 bolts, Renew, Flash Heal 7 first while mana is over 85% and keeps pace with the fight,
+  then Inner Focus, Greater Heal 4, 2 and Flash Heal 7, each once the tank misses half its Expected Healing. The
+  mana knobs (Flash Heal first over 85%, no Flash Heal 4; the shield gate until 2026-12-21) kept it from running out
+  of mana on Chromaggus (healer_rotations-20261104-2; Tuning, below).
+
+Greater Heal 5, Renew 10 and Prayer of Healing 5 are the Ahn'Qiraj book ranks, out of the game; since 2026-12-21 the
+generator binds the top ranks it has (Greater Heal 4, Renew 9, Prayer of Healing 4), which drops the tank healers'
+duplicate Greater Heal 4 line (it never fired; the results are the same).
+
+### Re-tuned for the split teams (2026-12-21)
+
+HS4 (orchestration/tankheal_logs_plan/heal_score.md). The bench now scores each role at its share of the logs' healing
+(HS1): the tank role is this healer alone on the tanks, the raid role three healers. Since the flask fix Flask of
+Supreme Power's spell power heals nothing, Insight (HR3) is in, and Prayer of Mending's and Prayer of Healing's heals
+crit 1.6 times as often (HR9, provisional; docs/healing_sim.md, "Open: verify and understand"). Each preset was screened
+in its own role with `orchestration/tools/healers/screen.py`: the four Hyjal bosses, 150 fights on seed 101, the leaders
+at 300, the finalists at 800 on seed 202. A gain is each boss's carry over the preset's, less 1, their mean ± its
+paired error; a change is kept only over 2 errors.
+
+Before (the master presets: Supreme Power, Mighty Intellect, the old rotations) and after, 800 fights on seed 202:
+
+| Preset | | Gharalis | Kathris | Dusksong | Anara | Mean gain | Mana at carry | Active at carry |
+|---|---|---|---|---|---|---|---|---|
+| Holy tank | before | 0.556 | 0.912 | 0.634 | 1.060 | | 30-62% | 54-70% |
+| | after | 0.717 | 0.904 | 0.805 | 1.082 | **+14.3% ± 0.8** | 39-77% | 52-68% |
+| Discipline tank | before | 0.621 | 0.928 | 0.677 | 1.105 | | 34-73% | 48-69% |
+| | after | 0.699 | 0.945 | 0.806 | 1.121 | **+8.7% ± 1.0** | 36-81% | 48-68% |
+| Holy raid | before | 1.587 | 1.297 | 1.187 | 1.156 | | 6-26% | 61-72% |
+| | after | 1.634 | 1.318 | 1.232 | 1.162 | **+2.2% ± 0.3** | 16-72% | 60-80% |
+
+Shipped:
+
+- **Flask of Distilled Wisdom, every preset** (+2,000 mana). The validity check: over no flask (which is exactly
+  Supreme Power, 0.0 on every boss) Holy tank +8.1% ± 1.0, Discipline +3.3% ± 0.9, raid +0.9% ± 0.3 (150 fights),
+  so it clears 2 errors in each role.
+- **Insight on the main hand, every preset** (for Mighty Intellect): Holy tank +2.2% ± 0.7 (800), Discipline +2.2 on
+  top of its shield change (800: +3.6 ± 0.5 against +1.4 ± 0.4 for the shield alone), raid +0.4% ± 0.2 (800, +0.7 ± 0.2 at 300).
+- **Holy tank: Greater Heal leads** (no Flash Heal first above 70% mana) **and Flash Heal 7 alone** (no 4 under it):
+  with Insight +5.5% ± 0.6 over the Distilled Wisdom preset (800, seed 202; Greater Heal first +3.0 ± 0.7 with Insight,
+  Flash Heal 7 alone +2.5 ± 0.5). Mana stops binding the lone tank healer, so the bigger heal a cast carries more.
+- **Discipline tank: a shield whenever Weakened Soul is off** (no mana gate) **and the Lesser Mana Oil** (for the
+  Wizard Oil): with Insight +4.4% ± 0.5 over the Distilled Wisdom preset (800; the shield alone +1.4 ± 0.4).
+- **Holy raid: Inner Focus into Prayer of Healing, Flash Heal 6 at 80% of its heal, the shield under 45%, the
+  emergency Flash Heal under 45%**, with Insight: +1.6% ± 0.3 over the Distilled Wisdom preset (800). Without Flash
+  Heal 6 (7 kept) +1.1 ± 0.2; Inner Focus into Prayer of Healing alone +0.8 ± 0.3 (300).
+
+Not kept (gain over the Distilled Wisdom preset ± paired error, 150 fights unless said):
+
+| Switch | Holy tank | Discipline tank | Holy raid |
+|---|---|---|---|
+| Nightfin Soup for Runn Tum Tuber Surprise | -2.6 | -1.0 | -0.1 |
+| The other oil (Wizard / Lesser Mana) | -3.6 (Wizard) | kept | +0.3 (Lesser Mana), +0.1 ± 0.2 |
+| No Demonic Rune | -6.7 | -5.0 | -0.9 |
+| StopCast never / 0.75 / 0.9 (the bench's 0.5 kept) | -11.1 / -4.3 / -7.8 | -6.8 / -3.0 / -4.4 | -2.1 / -0.2 / -0.7 |
+| No Inner Focus before Greater Heal | -1.7 ± 1.9 | -2.4 ± 0.9 | |
+| Renew at the most hurt / whenever off them | -1.0 / -3.6 | -0.3 / -1.0 | |
+| Power Word: Shield on the tank / the most hurt | -1.9 / -3.6 | | |
+| Greater Heal ahead of Flash Heal | shipped | +1.0 ± 0.7 (300); -0.5 with the rest (800) | |
+| Flash Heal 7, 5 / 6, 4 / 7, 4 / 6 | +0.6 / +0.3 | -5.2 (7, 4) / -3.1 (6) | -0.6 (7, 5) / -0.7 (7, 4) / shipped (6) |
+| Greater Heal 4, 3, 2 / 4 alone | +0.2 / -1.1 | +0.1 / -1.6 | |
+| A heal only once the whole heal is missing | +0.4 ± 1.2 (300) | -0.3 (share 0.8) | shipped (0.8) |
+| Mana and heal gates ±20-25% (gate, share, emergency, pwsgate) | -1.6 to -0.3 | -2.8 to +0.2 | -0.1 to +0.9 (pws 0.45, emergency 0.45 shipped) |
+| No Prayer of Mending | +2.3 ± 1.1 (300); -1.5 on the new rotation (800) | | -2.5 ± 0.4 |
+| Prayer of Healing first (ranks 4 / 3) | | | -0.9 / -0.4 |
+| Renew after / ahead of Flash Heal / on everyone hurt | | | -1.1 / -1.4 / -1.1 |
+| Power Word: Shield under 95% / 75% | | | -1.5 / -0.1 |
+
+The Renew and shield lines on the tanks (`tank_renew`, `pws_tanks`) do nothing in the raid role, which has no tanks.
+
+**Against the logs** (heal_compare.md's post-tuning mix: PoM 31%, Renew 25%, PW:S 15%, FH 11%, GH 8%, PoH 7%, Heal 3%;
+15% mana at the end, 94% active). The sim's mix at the carry, mean of the four bosses, 300 fights (share of effective
+healing, overheal):
+
+| Preset | Mix |
+|---|---|
+| Holy tank | GH 31% (15%), FH 29% (14%), PoM 21% (44%), Renew 18% (55%), Holy Binding 2% |
+| Discipline tank | PW:S 27% (23%), FH 25% (14%), GH 22% (19%), Renew 15% (55%), Penance 9% |
+| Holy raid | FH 53% (10%), PoM 35% (38%), Holy Binding 10%, PoH 2% (1.1 casts, 60% crit with Inner Focus), PW:S under 1% |
+
+- **Renew, PW:S and PoH stay below the logs.** Every Renew and shield blanket the logs' priests use loses here: on
+  the tanks Renew already overheals 55% (the tank role's tanks are topped up between hits), and in the raid role a
+  Flash Heal on the most hurt carries more than a HoT or shield on whoever is hurt. The logs' priests also dispel
+  (Anara: 22 Dispel Magic a fight), which the bench leaves out by ruling.
+- **Prayer of Mending overheals 38-44% against the logs' 21%.** In the tank role nobody but the tanks takes damage,
+  so its jumps land on full players; in the raid role its trigger on heals still fires on players about to be topped up
+  (the reach section in docs/healing_sim.md). Its crit is the measured 1.6 times (33% at the carry; the logs 25-31%).
+- **Mana no longer binds** with Distilled Wisdom and Insight: 16-81% left at the carry against the logs' 15% at the end.
+  The score keeps the extra mana as margin rather than spending it on the logs' blankets, which it finds don't carry
+  more. Activity at the carry is 48-80% against the logs' 94%: the bench's priest waits for a hole, where the logs'
+  priests keep casting Renew and shields.
 
 ### Mana on Chromaggus (2026-11-27)
 

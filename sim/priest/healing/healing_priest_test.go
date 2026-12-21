@@ -109,7 +109,7 @@ var FullConsumes = core.ConsumesCombo{
 	Consumes: &proto.Consumes{
 		DefaultConjured:  proto.Conjured_ConjuredDemonicRune,
 		DefaultPotion:    proto.Potions_MajorManaPotion,
-		Flask:            proto.Flask_FlaskOfSupremePower,
+		Flask:            proto.Flask_FlaskOfDistilledWisdom,
 		Food:             proto.Food_FoodRunnTumTuberSurprise,
 		HealingPowerBuff: proto.HealingPowerBuff_GreaterClericsElixir,
 		IntellectElixir:  proto.IntellectElixir_ElixirOfGreaterIntellect,

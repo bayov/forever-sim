@@ -130,9 +130,11 @@ func unpace(v *proto.APLValue) int {
 // a second for less a mana) only fire while the mana keeps pace with the fight, so the long fight
 // spends less on them: more healing a mana than the same rotation without the pace check (Holy 3.97
 // to 4.08, Discipline 4.09 to 4.17 at 200 fights, 2026-12-13 after the mixed team; before it, one
-// tank for 240 s, 3.95 to 3.98 and 4.02 to 4.05; on Chromaggus 4.08 to 4.17 and 4.24 to 4.30).
+// tank for 240 s, 3.95 to 3.98 and 4.02 to 4.05; on Chromaggus 4.08 to 4.17 and 4.24 to 4.30). Since
+// 2026-12-21 (HS4) only the Discipline tank healer has them: the Holy one leads with Greater Heal
+// (4.75 to 4.79 for Discipline at 200 fights).
 func TestPriestTankHealersPaceFlashHeal(t *testing.T) {
-	for _, healer := range []string{"priest_holy", "priest_discipline"} {
+	for _, healer := range []string{"priest_discipline"} {
 		paced := read("req/" + healer + ".json")
 		unpaced := googleProto.Clone(paced).(*proto.RaidSimRequest)
 		dropped := 0
