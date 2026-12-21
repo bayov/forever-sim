@@ -23,7 +23,7 @@ import fcntl, json, os, resource, subprocess, sys, time
 REAL = os.environ.get('TIMING_REAL_BIN', '')
 LOG = os.environ.get('TIMING_LOG', '')
 BENCHES = ('tankbench', 'healbench')
-BOOL_FLAGS = {'carry', 'floor', 'log', 'actions', 'classic-crit', 'bisect', 'labeled', 'boss-stats'}  # the benches' bool flags
+BOOL_FLAGS = {'carry', 'floor', 'log', 'actions', 'forever-crit', 'bisect', 'labeled', 'boss-stats'}  # the benches' bool flags
 
 
 def append(path, rec):

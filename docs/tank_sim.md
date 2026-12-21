@@ -29,7 +29,8 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
   amount of healing will work, if tank can be one-shotted". So the bench also reports the boss's biggest hit
   and the death floor, and a build that dies too often whatever the healing says so.
 - **Forever's boss crit:** audit which rule is more likely and go with it until a log confirms it. The audit
-  below picks Forever's 0.6%.
+  picked Forever's 0.6%; the Warcraft Logs settled it on 2026-12-21: a raid boss crits at Classic's 5.6% (see
+  [Forever's boss crit](#forevers-boss-crit)).
 - **The stand-in healer stays** until the healing sim's healers heal, then tanks switch to them.
 - **Tanks are scored on realistic raid encounters**, not a generic boss: each one the boss's real damage on
   its tank and the healing such a raid puts on it, both tunable, the healing most of all, since it's our own
@@ -290,7 +291,7 @@ what our engine does under Forever. Chances are against a level 63 boss.
 
 | Threshold | Classic | What it means | Forever in our sim |
 |---|---|---|---|
-| Crit immune | 440 Defense (5.6% crit, 0.04% a point) | crits do double damage, the main spike | **315 Defense** (the boss crits 0.6%, see below), 440 with `classic_crit` |
+| Crit immune | 440 Defense (5.6% crit, 0.04% a point) | crits do double damage, the main spike | **the same against a raid boss** (the logs, see below); 315 with `forever_crit` (the normal mobs' 0.6%) |
 | Uncrushable | miss + dodge + parry + block ≥ 102.4% on the sheet | a crushing blow does 150%, 15% of swings | the same: the sheet's coverage plus the boss's crit at 100% (our chances already take off the 0.6% a stat for the level gap) |
 | Crush chance | 15% from a boss 3 levels up, none from 60 to 62 | | 15% at +3, none below |
 | Armor cap | 75% at 17,265 armor | A / (A + 400 + 85 × 63) | the same, capped since 2026-11-02 |
@@ -315,36 +316,53 @@ be uncrushable and leans on armor and health. TBC's own caps (490 Defense, exper
 
 ### Forever's boss crit
 
-**We go with Forever's rule: a level 63 boss crits a player 0.6% of the time, not Classic's 5.6%**
-(`sim/core/target.go`, `newWeaponAttackTable`). So crit immunity costs 15 Defense instead of 140, which
-takes most of Defense's value away and changes every tank gear set. Audited 2026-11-02, more likely than
-Classic's rule but not confirmed:
+**Settled 2026-12-21 for raid bosses: a level 63 boss's white swing crits a player at Classic's rate, 5.6% less
+0.04% a Defense point past 300**, on the table in Classic's order (miss, dodge, parry, block, crit, crush, hit),
+so 440 Defense stops it (`sim/core/target.go`, `newWeaponAttackTable`). Elites and dungeon bosses (levels 55 to 62)
+keep the normal mobs' rule until they're measured, and the boss's melee abilities don't crit at all.
 
-**For Forever's rule:**
+**The measurement** (Warcraft Logs, Forever's Hyjal Summit kills, 149 tank kills, 6,466 white swings on the tanks,
+`tools/warcraftlogs/wcltanks.py avoid`; the tank compare of 2026-12-21):
 
-- **Forever's server doesn't use Classic's rule for the mobs we've seen**, below or above us. In the
-  user's level 30 beta logs, about 2,900 swings from mobs at or under our level never crit, where Classic
-  gives about 85. Mobs 1 to 5 levels above crit 4 times in 745 swings, where Classic gives about 42 and
-  Forever's rule 4.6 (a flat 0.5% above us fits the 4 crits as well). A level 1 to 3 character took 136 swings with none (Classic about 7). The chance of
-  so few crits under Classic's rule is effectively nil (notes.md, how often mobs crit us).
-- **The rule that fits keeps Classic's level term and drops its 5% base.** Applied by level, a level 63
-  boss is 0.6%. Nothing in the client data or the dev notes says bosses use another formula.
+| Class | Swings | Crit taken | Classic's rule at the tanks' own Defense | Why it's lower than the sheet |
+|---|---|---|---|---|
+| Druid | 1,510 | 3.11% ± 0.45 | 3.03% | it isn't: coverage is about 35%, nothing pushes crits off |
+| Paladin | 1,576 | 1.52% ± 0.31 | 1.22% (mean Defense 410) | it isn't: miss, dodge, parry and block reach about 68% even with Holy Shield |
+| Warrior | 3,380 | 0.62% ± 0.14 | 2.78% on the sheet | Shield Block: with it up block is about 87%, the table is full and crit, crush and hit go. The warriors crush 3.4%, so the table is full about 23% of the time: 0.23 × 2.79% = 0.64% |
 
-**For Classic's rule:**
+Paladins by Defense: 2.96% at 350 to 399 (Classic 2.20%), 0.61% at 400 to 439 (0.74%), 0 of 378 at 440 and
+over. Leaving out the two bosses that fit worst: druids 3.3% (Classic 2.94%), paladins 1.8% (1.06%), warriors
+0.5%. Forever's normal-mob rule, which the sim used before (0.6% at 300 Defense, none from 315), gives 0 for all
+three, and every tank in the logs has 330 to 445 Defense: it's ruled out for raid bosses (p about 0).
 
-- **No elite or boss has been seen.** The logs are beta leveling zones (Durotar to level 30). A boss could
-  carry its own crit, or the server could give elites and bosses another rate.
-- **The guides say 440**, Warcraft Tavern's Forever stats guide among them, but that's Classic's text, not
-  a measurement.
-- **wowsims/forever uses 5.6%**: the TBC code they started from, with no Forever measurement in their
-  history.
+**Why the leveling logs disagree.** Normal mobs 1 to 5 levels over us crit 4 times in 745 swings (0.54%,
+notes.md, how often mobs crit us), where Classic gives about 5.6%. Raid bosses 3 levels over crit at Classic's
+rate. The same level gap gets two rates, so the server goes by the mob's classification (normal, elite, boss),
+not the level gap. The sim's Target has no classification, so **level 63 stands in for "raid boss"**: every
+Forever raid boss is 63 ("??"), and no other mob a level 60 player meets is.
 
-**Settles it:** a few hundred boss or elite swings on a tank 2 or 3 levels below it, in a dungeon on the
-release realms (a level 58 to 60 tank in Blackrock Spire or Stratholme), counting the crits. At Classic's
-5.4% for +2, 300 swings give about 16 crits, Forever's rule about 1.
+**The boss's melee abilities don't crit.** Its dodgeable abilities on the same kills (Rupture, Vicious Bite,
+Gruesome Wail, Putrid Strike, Mournful Blow, Maul, Rake, Ferocious Bite, Pierce Armor, Rip) hit players about
+2,400 times (597 on the tanks, about 1,800 on others at about 300 Defense) with no crit, where Classic's table
+gives about 110 and the normal-mob rule about 10. The earlier count on the 52 full profiles (0 in about 300) was
+weak on its own; together they rule a crit out. So under Forever a level 63 boss's melee ability
+(`RaidDamageEvent.melee`, `OutcomeEnemyMeleeSpecial`, `foreverSpecialCrits`) never crits; a lower mob's keeps its
+white swing's rule. Its spells never crit either (about 800 in the profiles), as the sim has them.
 
-**Both can be run.** A target's `classic_crit` (`proto/common.proto`, Target) gives it Classic's rate, and
-the bench's `-classic-crit` sets it.
+**Still open:** elites and dungeon bosses. The leveling logs rule Classic out for normal mobs, and nothing yet
+tells an elite from a normal mob; a dungeon's trash and bosses in the logs settle it.
+
+**What it changes.** Crit immunity costs 140 Defense again, not 15. A bear or Warden can't push crits off, so
+every point to 440 is worth something to them again; a warrior pushes crits off in Shield Block and a paladin
+partly in Holy Shield, so it's worth less there. The bench's old-rule comparison (12 presets, 4 bosses, 1,000
+fights) had every preset losing (Warden Balanced −75, Max survival −129; bear Max survival −63; plate −8 to −20)
+with no change in order at the shipped gear, but the presets were searched with Defense worth about nothing past
+315, so their gear and talent searches need running again.
+
+**Both rules can still be run.** A target's `forever_crit` (`proto/common.proto`, Target) gives a level 63 boss
+the normal mobs' rule for its white swings and its abilities' old crit, as the sim had it before the logs, and the
+bench's `-forever-crit` sets it. `classic_crit` gives Classic's rate at any level, the abilities included, and wins
+over `forever_crit`.
 
 ## The tank sheet
 
@@ -390,8 +408,8 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
   `-death` (5%) and the death floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance
   of death (at the encounter's `reactiveHealing` when it has it, else at the flat HPS), the sheet,
   and how the boss's swings landed over the fight. `-actions` adds threat by ability, `-bisect` checks the
-  replay's healing needed by bisection over whole sims (about 10 more a build), `-classic-crit` gives the
-  boss Classic's crit, and `-dps-start`, `-dps-threat`, `-threat-members` (2, `tankscore.ThreatMembers`),
+  replay's healing needed by bisection over whole sims (about 10 more a build), `-forever-crit` gives the
+  boss the normal mobs' crit (the sim's rule before the logs), and `-dps-start`, `-dps-threat`, `-threat-members` (2, `tankscore.ThreatMembers`),
   `-dps-slot` (1,030, `tankscore.DpsSlot`), `-healer-each` (600, `tankscore.HealerHPS`) and `-threat-curve` (on:
   `tankscore.ThreatNeeds`; off counts all of SafeDPS) set the objective; `-hps`, the stand-in healer without an
   encounter, defaults to HealerHPS. `-gaps` prints
@@ -504,7 +522,8 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
   enter the score (no death chance floor, the user's ruling); the report marks a preset that dies in over 5% of
   fights there.
 - **The sheet's thresholds report and explain, they aren't scored.** Their effect is already in the
-  outcomes. Final presets are re-checked with `-classic-crit`, where a 440 Defense build can flip.
+  outcomes. Since 2026-12-21 the boss crits at Classic's rate, so a 440 Defense build counts in the outcomes.
+  `-forever-crit` gives the old rule to compare with.
 
 **How it's built:**
 
@@ -1087,7 +1106,8 @@ Tear).
 Done since the 2026-11-03 list: the Feral tank is in the build, the four tanks' rotations, the three presets'
 searches and the tank gear searches (rounds 2 and 3, and round 4's warrior and paladin consumables).
 
-1. Ask for a dungeon boss log for Forever's boss crit.
+1. Forever's boss crit: settled for raid bosses (2026-12-21, Classic's 5.6%). Elites and dungeon bosses are still to
+   measure, from the logs' dungeon kills and trash.
 2. **Encounters**: Patchwerk, threat drops, armor cuts and stacking DoTs in the engine.
 3. **The report**: a tank section with TPS next to damage taken, healing needed and the sheet's thresholds.
 4. **The raid sim**: the simmed tank's threat in place of the 700 TPS stand-in, then the comp search.

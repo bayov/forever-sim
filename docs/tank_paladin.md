@@ -133,7 +133,7 @@ Through rotopt's objective (the template's defaults, 2,000 iterations) it is 334
 | Benediction (Retribution) | 2% off instant costs a rank | the same | client | right |
 | Improved Judgement (Retribution) | -1 sec a rank | the same | client | right |
 | Deflection (Retribution) | 1% parry a rank | the same | client | right |
-| Eye for an Eye (Retribution) | 5% of a crit taken back, a rank | not simmed | client | worth nothing under Forever's 0.6% boss crit (docs/tank_sim.md) |
+| Eye for an Eye (Retribution) | 5% of a crit taken back, a rank | not simmed | client | live since 2026-12-21: a raid boss crits at Classic's 5.6% (docs/tank_sim.md, Forever's boss crit), so its value is the paladin's talent search's to settle (the wave 4 re-search, tank_behavior TB8); before, it was worth nothing under the 0.6% rule |
 | Pursuit of Justice (Retribution) | movement speed | not simmed | client | worth nothing in the score; a call (below) |
 
 ### Relics

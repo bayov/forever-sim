@@ -223,6 +223,7 @@ func NewTarget(options *proto.Target, targetIndex int32) *Target {
 		target.tankSwapHandoff = max(options.TankSwapHandoffHealth, 0)
 	}
 	target.PseudoStats.ClassicCrit = options.ClassicCrit
+	target.PseudoStats.ForeverCrit = options.ForeverCrit
 	target.UsesMana = options.UsesMana
 
 	preset := GetPresetTargetWithID(options.Id)
@@ -515,15 +516,27 @@ func newWeaponAttackTable(attacker *Unit, defender *Unit, weapon *Item, skillGap
 		table.BaseMissChance = 0.05 + levelDelta
 		table.BaseDodgeChance = levelDelta // base dodge applied with class base stats
 		table.BaseCritChance = 0.05 - levelDelta
-		// Forever's mobs have no 5% base crit against us. They only crit by the level gap,
+		// Forever's normal mobs have no 5% base crit against us. They only crit by the level gap,
 		// 0.2% for each level they're above us.
 		//
 		// In the beta logs the level 30 shaman took about 2,900 swings from mobs at or under
 		// its level and none of them crit. Classic rules would have given about 85 crits.
 		// Mobs 1 to 5 levels above crit 4 times in 745 swings, where this rule expects 4.6.
-		// The crit roll takes no less than 0, so mobs under our level never crit. No elite or boss
-		// has been seen yet, so a target can keep Classic's rate (classic_crit, docs/tank_sim.md).
-		if attacker.Env != nil && attacker.Env.IsForever() && !attacker.PseudoStats.ClassicCrit {
+		// The crit roll takes no less than 0, so mobs under our level never crit.
+		//
+		// Forever's raid bosses (all level 63) crit at Classic's rate, 5.6% less 0.04% a Defense
+		// point past 300 (Warcraft Logs, 149 tank kills, 6,466 swings, 2026-12-21): druids 3.11% ±
+		// 0.45 where Classic gives 3.03%, paladins 1.52% ± 0.31 where it gives 1.22%, warriors
+		// 0.62% ± 0.14 where Shield Block's full table gives 0.64%; Forever's normal-mob rule
+		// gives 0 for all three. The same 3 levels over us gives a normal mob 0.6% and a boss
+		// 5.6%, so the rule goes by classification, which the sim's Target doesn't have: level 63
+		// stands in for "raid boss", as every Forever raid boss is 63 and no other mob a level 60
+		// player meets is. Elites and dungeon bosses (55 to 62) aren't measured yet, so they keep
+		// the normal mobs' rule. A raid boss's melee abilities don't crit (foreverSpecialCrits).
+		// classic_crit forces Classic's at any level, forever_crit Forever's at 63 too (the sim's
+		// rule before the logs).
+		if attacker.Env != nil && attacker.Env.IsForever() && !attacker.PseudoStats.ClassicCrit &&
+			(attacker.Level < 63 || attacker.PseudoStats.ForeverCrit) {
 			table.BaseCritChance = -levelDelta
 		}
 	}

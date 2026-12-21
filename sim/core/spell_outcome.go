@@ -1064,6 +1064,8 @@ func (result *SpellResult) applyEnemyAttackTableCrush(spell *Spell, at *AttackTa
 // miss, dodge, parry and block on one roll, as the white swing's, then a crit on a roll of its
 // own, and no crushing blow. A blocked hit can crit, and the block takes its value off after the
 // crit doubles it. While the player casts, it can't dodge, parry or block.
+//
+// Under Forever a raid boss's doesn't crit (foreverSpecialCrits).
 func (spell *Spell) OutcomeEnemyMeleeSpecial(sim *Simulation, result *SpellResult, attackTable *AttackTable) {
 	roll := sim.RandomFloat("Enemy Special Hit Table")
 	// A special attack has no dual wield miss, so the miss is the white swing's without it.
@@ -1089,7 +1091,7 @@ func (spell *Spell) OutcomeEnemyMeleeSpecial(sim *Simulation, result *SpellResul
 
 	critRoll := sim.RandomFloat("Enemy Special Crit Roll")
 	critChance := 0.0
-	crit := result.applyEnemyAttackTableCrit(spell, attackTable, critRoll, &critChance, true)
+	crit := foreverSpecialCrits(spell.Unit) && result.applyEnemyAttackTableCrit(spell, attackTable, critRoll, &critChance, true)
 	if blocked {
 		result.Outcome |= OutcomeBlock
 		if crit {
@@ -1104,6 +1106,19 @@ func (spell *Spell) OutcomeEnemyMeleeSpecial(sim *Simulation, result *SpellResul
 	if !crit && !blocked {
 		result.applyAttackTableHit(spell, true)
 	}
+}
+
+// foreverSpecialCrits says whether a mob's melee ability can crit. Under Forever a raid boss's don't:
+// in the Warcraft Logs' Hyjal kills (2026-12-21, the 149 tank kills' 89 fights) its dodgeable
+// abilities (Rupture, Vicious Bite, Gruesome Wail, Putrid Strike, Mournful Blow and five more) hit
+// players about 2,400 times with no crit, where Classic's table gives about 110 (about 15 on the
+// tanks, whose white swings crit at Classic's rate, and 95 on players at 300 Defense) and Forever's
+// normal-mob rule about 10. Target.classic_crit gives Classic's crit back, and forever_crit the
+// sim's rule before the logs (the white swing's, docs/tank_sim.md, Forever's boss crit). A mob under
+// level 63 keeps its white swing's rule, like the white swing's crit (newWeaponAttackTable).
+func foreverSpecialCrits(attacker *Unit) bool {
+	return attacker.Env == nil || !attacker.Env.IsForever() || attacker.Level < 63 ||
+		attacker.PseudoStats.ClassicCrit || attacker.PseudoStats.ForeverCrit
 }
 
 func (spell *Spell) OutcomeExpectedTick(_ *Simulation, _ *SpellResult, _ *AttackTable) {
