@@ -90,7 +90,12 @@ func (mage *Mage) newFlamestrikeSpellConfig(rank int) core.SpellConfig {
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				for _, aoeTarget := range sim.Encounter.ActiveTargetUnits {
-					dot.CalcAndDealPeriodicSnapshotDamage(sim, aoeTarget, dot.OutcomeTick)
+					// The burn gets no Fire Power (Forever's Warcraft Logs, 2026-12-21: 1279990 ticks the
+					// same with up to 3 Fire effects on the target).
+					mage.flamestrikeBurn = true
+					result := dot.CalcSnapshotDamage(sim, aoeTarget, dot.OutcomeTick)
+					mage.flamestrikeBurn = false
+					dot.Spell.DealPeriodicDamage(sim, result)
 				}
 			},
 		},
