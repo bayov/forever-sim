@@ -125,6 +125,11 @@ func (druid *Druid) TryMaul(sim *core.Simulation, mhSwingSpell *core.Spell) *cor
 // an in-game test of rank 1: 15 landed hits, 7.80 and 8.57 a stack against 7.84 and 8.61 predicted). Rend and Tear raises the ticks as it
 // does Rake's and Rip's (wowsims/forever has the same). Idol of the Ursine Twins: a Lacerate that
 // lands resets Primal Bite's cooldown 10% of the time (1306483, ProcChance 10).
+//
+// Under Forever a boss never blocks Lacerate's hit, from the front either, but dodges and parries
+// it as he does Maul (Forever measurement, Warcraft Logs, 13 bear kills of Hyjal bosses, 2026-12-21:
+// 0 blocks in 461 Lacerates, 235 of them while the bear tanked, where his 5% block from the front
+// gives 12 on those alone; the same bears' Maul was blocked 16 times in 376, Primal Bite 4 in 207).
 func (druid *Druid) registerLacerateSpell() {
 	if !druid.Talents.Lacerate {
 		return
@@ -201,7 +206,11 @@ func (druid *Druid) registerLacerateSpell() {
 			}
 			weapon := spell.Unit.MHWeaponDamage(sim, spell.MeleeAttackPower(target))
 			damage := perStack * float64(min(existing+1, 5)) * weapon * druid.RendAndTearMultiplier(target)
-			result := spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMeleeWeaponSpecialHitAndCrit)
+			outcome := spell.OutcomeMeleeWeaponSpecialHitAndCrit
+			if druid.Env.IsForever() {
+				outcome = spell.OutcomeMeleeWeaponSpecialHitAndCritNoBlock
+			}
+			result := spell.CalcAndDealDamage(sim, target, damage, outcome)
 			if !result.Landed() {
 				spell.IssueRefund(sim)
 				return

@@ -492,6 +492,30 @@ func TestLacerate(t *testing.T) {
 	}
 }
 
+// TestLacerateNeverBlocked: under Forever a boss never blocks Lacerate's hit, from the front either,
+// but dodges and parries it (Forever measurement, Warcraft Logs 2026-12-21: 0 blocks in 461
+// Lacerates, 235 of them tanking, where Maul was blocked 16 times in 376; bear_attacks.go).
+func TestLacerateNeverBlocked(t *testing.T) {
+	sim, bear := newBear(t, bearOpts{armor: 0, talents: talents(map[string]int{"lacerate": 1}, "")})
+	bear.PseudoStats.InFrontOfTarget = true
+	hits := record(bear, bear.Lacerate.ActionID)
+	castN(t, sim, bear, bear.Lacerate, 2000)
+	outcomes := map[core.HitOutcome]int{}
+	for _, h := range hits() {
+		if !h.tick {
+			outcomes[h.outcome]++
+		}
+	}
+	if outcomes[core.OutcomeBlock] > 0 {
+		t.Errorf("the boss blocked %d of 2000 Lacerates from the front, want none", outcomes[core.OutcomeBlock])
+	}
+	// From the front he still parries (14% less nothing, about 280) and dodges (about 90).
+	if outcomes[core.OutcomeParry] < 200 || outcomes[core.OutcomeDodge] < 50 {
+		t.Errorf("from the front the boss parried %d and dodged %d of 2000 Lacerates, want about 280 and 90",
+			outcomes[core.OutcomeParry], outcomes[core.OutcomeDodge])
+	}
+}
+
 // TestLacerateRanks: 1328617 at 25 (4 a tick), 1328616 at 34 (6), 414644 at 42 (10), 1235826 at 50
 // (12), 1235827 at 58 (15).
 func TestLacerateRanks(t *testing.T) {
