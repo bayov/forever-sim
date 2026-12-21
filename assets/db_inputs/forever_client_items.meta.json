@@ -1,8 +1,8 @@
 {
   "meta": {
-    "build": "1.60.1.71427+hf",
-    "fetched": "2026-12-16T12:45Z",
-    "source": "client beta 1.60.1.71427+hf (wago.tools ItemSparse and ItemSet)",
+    "build": "1.60.1.71542+hf",
+    "fetched": "2026-12-21T22:18Z",
+    "source": "client beta 1.60.1.71542+hf (wago.tools ItemSparse and ItemSet, hidden items from forever_revealed.json)",
     "tool": "tools/sources/itemsparse.py"
   }
 }

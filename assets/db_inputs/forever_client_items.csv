@@ -297,19 +297,19 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 929,Healing Potion,22,24576,0,0,0,-1,0
 930,Deprecated Deep Pocket Pouch,25,24580,0,0,0,-1,0
 931,Deprecated Heavy Brown Sack,25,24580,0,0,0,-1,0
-932,地狱战马的鞍囊,25,0,0,0,0,-1,0
+932,Fel Steed Saddlebags,25,0,0,0,0,-1,0
 933,Large Rucksack,25,24576,0,0,0,-1,0
-934,斯塔文的镰刀,37,16384,0,0,0,-1,0
+934,Stalvan's Reaper,37,16384,0,0,0,-1,0
 935,Night Watch Shortsword,20,24576,0,0,0,-1,0
-936,午夜钉锤,38,16384,0,0,0,-1,0
-937,暮色森林黑杖,38,16384,0,0,0,-1,0
+936,Midnight Mace,38,16384,0,0,0,-1,0
+937,Black Duskwood Staff,38,16384,0,0,0,-1,0
 938,Muddy Journal Pages,1,24576,0,0,0,-1,0
 939,A Bloodstained Journal Page,1,24576,0,0,0,-1,0
 940,Robes of Insight,47,16384,0,0,0,-1,0
 941,Deprecated Speedstone,40,24580,0,0,0,-1,0
 942,Freezing Band,52,16384,0,0,0,-1,0
-943,典狱官法杖,48,16384,0,0,0,-1,0
-944,元素法杖,61,16384,0,0,0,-1,0
+943,Warden Staff,48,16384,0,0,0,-1,0
+944,Elemental Mage Staff,61,16384,0,0,0,-1,0
 945,Shadow Sword,1,24576,0,0,5,-1,0
 948,Nature Sword,1,24576,0,0,3,-1,0
 951,Tome of Whirlwind (TEST),1,24580,0,0,0,1,0
@@ -9691,7 +9691,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 13083,Garrett Family Crest,62,16388,0,0,0,-1,0
 13084,Kaleidoscope Chain,35,16388,0,0,0,-1,0
 13085,Horizon Choker,51,16388,0,0,0,-1,0
-13086,Reins of the Winterspring Frostsaber,60,24582,0,0,0,-1,0
+13086,Reins of the Winterspring Frostsaber,60,24580,0,0,0,-1,0
 13087,River Pride Choker,33,16388,0,0,0,-1,0
 13088,Gazlowe's Charm,41,16388,0,0,0,-1,0
 13089,Skibi's Pendant,49,16388,0,0,0,-1,0
@@ -12982,6 +12982,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 17067,Ancient Cornerstone Grimoire,70,4,0,0,0,-1,0
 17068,Deathbringer,70,4,0,0,0,-1,0
 17073,Earthshaker,66,24580,0,0,0,-1,0
+17074,暗影之击,63,16388,0,0,0,-1,0
 17075,Vis'kag the Bloodletter,70,4,0,0,0,-1,0
 17078,Sapphiron Drape,68,4,0,0,0,-1,0
 17111,Blazefury Medallion,68,24580,0,0,0,-1,0
@@ -13190,6 +13191,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 17709,Recipe: Elixir of Frost Power,38,24580,0,0,0,32767,0
 17710,Charstone Dirk,54,4,0,0,0,-1,0
 17711,Elemental Rockridge Leggings,54,4,0,0,0,-1,0
+17712,Winter Veil Disguise Kit,1,16388,0,0,0,-1,0
 17713,Blackstone Ring,54,4,0,0,0,-1,0
 17714,Bracers of the Stone Princess,54,4,0,0,0,-1,0
 17715,Eye of Theradras,54,4,0,0,0,-1,0
@@ -15781,8 +15783,8 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 21521,Runesword of the Red,76,24580,0,0,0,32767,0
 21522,Shadowsong's Sorrow,76,24580,0,0,0,32767,0
 21523,Fang of Korialstrasz,76,24580,0,0,0,32767,0
-21524,Red Winter Hat,1,16388,0,0,0,32767,0
-21525,Green Winter Hat,1,16388,0,0,0,32767,0
+21524,Red Winter Hat,1,16801796,0,0,0,-1,0
+21525,Green Winter Hat,1,16801796,0,0,0,-1,0
 21526,Band of Icy Depths,77,24580,0,0,0,32767,0
 21527,Darkwater Robes,77,24580,0,0,0,32767,0
 21528,Colossal Bag of Loot,60,24580,0,0,0,32767,0
@@ -16899,7 +16901,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 34262,Pattern: Winter Boots,1,8192,0,0,0,-1,0
 34319,Pattern: Red Winter Clothes,1,8192,0,0,0,-1,0
 44803,Spring Circlet,1,2121728,0,0,0,-1,0
-46102,Whistle of the Venomhide Ravasaur,60,24577,0,0,0,-1,0
+46102,Whistle of the Venomhide Ravasaur,60,24576,0,0,0,-1,0
 46362,Venomhide Hatchling,1,8193,0,0,0,-1,0
 49311,"Monster - Staff, Jeweled D01 Blue (Med Blue Glow)",1,8192,0,0,0,-1,0
 49715,Forever-Lovely Rose,1,2121728,0,0,0,-1,0
@@ -20903,22 +20905,22 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 250081,Clam Linguine,55,24580,0,0,0,-1,0
 250101,Summit Guardian Polearm,1,8192,0,0,0,-1,0
 250173,Recipe: Savory Stag Sliders,1,8192,0,0,0,-1,0
-250174,Recipe: Soaring Pamplona,1,8192,0,0,0,-1,0
-250175,Recipe: Bat Hachee,1,8192,0,0,0,-1,0
-250176,Recipe: Savory Turtle Stew,1,8192,0,0,0,-1,0
-250177,Recipe: Flank au Poivre,1,8192,0,0,0,-1,0
-250178,Recipe: Bear Bruscitti,1,8192,0,0,0,-1,0
-250179,Recipe: Steaming Stag Steak,1,8192,0,0,0,-1,0
-250180,Recipe: Swiftstrike Steak,1,8192,0,0,0,-1,0
+250174,Recipe: Soaring Pamplona,1,24576,0,0,0,-1,0
+250175,Recipe: Bat Hachee,1,24576,0,0,0,-1,0
+250176,Recipe: Savory Turtle Stew,1,24576,0,0,0,-1,0
+250177,Recipe: Flank au Poivre,1,24576,0,0,0,-1,0
+250178,Recipe: Bear Bruscitti,1,24576,0,0,0,-1,0
+250179,Recipe: Steaming Stag Steak,1,24576,0,0,0,-1,0
+250180,Recipe: Swiftstrike Steak,1,24576,0,0,0,-1,0
 250181,Recipe: Raging Raptor Ribs,1,8192,0,0,0,-1,0
 250182,Recipe: Bear Brisket,1,8192,0,0,0,-1,0
-250183,Recipe: Prehistoric Pulled Raptor,1,8192,0,0,0,-1,0
+250183,Recipe: Prehistoric Pulled Raptor,1,24576,0,0,0,-1,0
 250184,Recipe: Raptor Rouladen,1,8192,0,0,0,-1,0
 250185,Recipe: Twice-Spiced Raptor Slice,1,8192,0,0,0,-1,0
 250186,Recipe: Giant Scrambled Eggs,1,8192,0,0,0,-1,0
 250187,Recipe: Tasty Raptor Bites,1,8192,0,0,0,-1,0
 250188,Recipe: Breakfast Omelette,1,8192,0,0,0,-1,0
-250189,Recipe: Clam Linguine,1,8192,0,0,0,-1,0
+250189,Recipe: Clam Linguine,1,24576,0,0,0,-1,0
 250217,Purveyor of Light,1,24580,0,0,0,-1,0
 250327,Potion of Predatory Senses,45,24576,0,0,0,-1,0
 250328,Elixir of Cunning,55,24576,0,0,0,-1,0
@@ -21138,6 +21140,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 250949,Major Mender's Potion,25,24576,0,0,0,-1,0
 250950,Potion of Venomous Blood,55,24576,0,0,0,-1,0
 250951,Caustic Smog Potion,5,24576,0,0,0,-1,0
+250952,Disorienting Smog Potion,25,16384,0,0,0,-1,0
 250953,Dragonfire Potion,45,24576,0,0,0,-1,0
 250954,Potion of Elemental Purging,55,24576,0,0,0,-1,0
 250955,Potion of Beast Slaying,55,24576,0,0,0,-1,0
@@ -22643,9 +22646,9 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 266148,Farmers' Mementos,1,24580,0,0,0,-1,0
 266149,Drums of Glory,1,12288,0,0,0,1104,0
 266150,Shroud of Stars,1,12288,0,0,0,1104,0
-266151,Twisted Bough of the World Tree,62,12288,0,0,0,1104,0
-266152,Bough of the World Tree,65,28672,0,0,0,1104,0
-266153,"Taldramir, the Whispering Wood",65,6320128,0,0,0,1104,0
+266151,Twisted Bough of the World Tree,65,12288,0,0,0,1104,0
+266152,Bough of the World Tree,70,28672,0,0,0,1104,0
+266153,"Taldramir, the Whispering Wood",72,6320128,0,0,0,1104,0
 266154,Lumber Tree Seed,1,24580,0,0,0,-1,0
 266156,Fresh Manure,1,24580,0,0,0,-1,0
 266157,Jumbo Crawfish Shell,1,24580,0,0,0,-1,0
@@ -22832,7 +22835,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 269011,Ash-tainted Sap,60,24580,0,0,0,-1,0
 269013,Altered Concoction of Cleansing,60,24580,0,0,0,-1,0
 269025,Ceremonial Mastic,1,8192,0,0,0,-1,0
-269027,索尼娅的黯淡长刃,70,1073741824,0,0,0,-1,0
+269027,Sonya's Darkened Glaive,70,1073741824,0,0,0,-1,0
 269233,Ashen Infused Crystal,1,24580,0,0,0,-1,0
 269244,Calcified Excrement,60,24580,0,0,0,-1,0
 269246,Warped Metal Scrap,60,24580,0,0,0,-1,0
@@ -23237,18 +23240,23 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 271920,Seal of the Expedition,33,8192,0,0,0,-1,0
 271921,Expeditionary's Cape,53,4,0,0,0,-1,0
 271922,Expeditionary's Cape,43,4,0,0,0,-1,0
+271923,Expeditionary's Cape,33,4,0,0,0,-1,0
 271924,Rebels' Rugged Reaper,63,4,0,0,0,-1,0
 271925,Rebels' Rugged Reaper,53,4,0,0,0,-1,0
 271926,Rebels' Rugged Reaper,43,4,0,0,0,-1,0
+271927,Rebels' Rugged Reaper,33,4,0,0,0,-1,0
 271928,Clever Expeditionary's Spellblade,63,4,0,0,0,-1,0
 271929,Clever Expeditionary's Spellblade,53,4,0,0,0,-1,0
 271930,Clever Expeditionary's Spellblade,43,4,0,0,0,-1,0
+271931,Clever Expeditionary's Spellblade,33,4,0,0,0,-1,0
 271932,Insurgent's Manifesto,63,4,0,0,0,-1,0
 271933,Insurgent's Manifesto,53,4,0,0,0,-1,0
 271934,Insurgent's Manifesto,43,4,0,0,0,-1,0
+271935,Insurgent's Manifesto,33,4,0,0,0,-1,0
 271936,Guerrilla's Jagged Mace,63,4,0,0,0,-1,0
 271937,Guerrilla's Jagged Mace,53,4,0,0,0,-1,0
 271938,Guerrilla's Jagged Mace,43,4,0,0,0,-1,0
+271939,Guerrilla's Jagged Mace,33,4,0,0,0,-1,0
 271940,Theramore Gauntlets,65,8192,0,0,0,-1,0
 271941,Theramore Gauntlets,55,8192,0,0,0,-1,0
 271945,Theramore Handwraps,65,8196,0,0,0,-1,0
@@ -23312,18 +23320,23 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 272075,Darkspear Warding Pendant,33,8192,0,0,0,-1,0
 272076,Darkspear Raider's Cloak,53,4,0,0,0,-1,0
 272077,Darkspear Raider's Cloak,43,4,0,0,0,-1,0
+272078,Darkspear Raider's Cloak,33,4,0,0,0,-1,0
 272079,Darkspear Raider's Reaper,63,4,0,0,0,-1,0
 272080,Darkspear Raider's Reaper,53,4,0,0,0,-1,0
 272081,Darkspear Raider's Reaper,43,4,0,0,0,-1,0
+272082,Darkspear Raider's Reaper,33,4,0,0,0,-1,0
 272083,Darkspear Insurgent's Spellblade,63,4,0,0,0,-1,0
 272084,Darkspear Insurgent's Spellblade,53,4,0,0,0,-1,0
 272085,Darkspear Insurgent's Spellblade,43,4,0,0,0,-1,0
+272086,Darkspear Insurgent's Spellblade,33,4,0,0,0,-1,0
 272087,Tome of the Darkspear Prophecy,63,4,0,0,0,-1,0
 272088,Tome of the Darkspear Prophecy,53,4,0,0,0,-1,0
 272089,Tome of the Darkspear Prophecy,43,4,0,0,0,-1,0
+272090,Tome of the Darkspear Prophecy,33,4,0,0,0,-1,0
 272091,Darkspear Skirmisher's Bludgeon,63,4,0,0,0,-1,0
 272092,Darkspear Skirmisher's Bludgeon,53,4,0,0,0,-1,0
 272093,Darkspear Skirmisher's Bludgeon,43,4,0,0,0,-1,0
+272094,Darkspear Skirmisher's Bludgeon,33,4,0,0,0,-1,0
 272095,Raider Gauntlets,65,8192,0,0,0,-1,0
 272096,Raider Gauntlets,55,8192,0,0,0,-1,0
 272097,Raider Handwraps,65,8196,0,0,0,-1,0
@@ -25016,6 +25029,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 276783,Spirit of Retribution,1,24580,0,0,0,-1,0
 276784,Charger's Lost Soul,1,24580,0,0,0,2,0
 276785,Danitha's Satchel,1,24580,0,0,0,-1,0
+276786,"Quel'Shalla, the Perfect Darkness",70,0,0,0,0,-1,0
 276877,Brewmancer Nightcap,55,4,0,0,0,-1,0
 276879,Backroom Bulwark,56,4,0,0,0,-1,0
 276884,Verek's Loyal Wraps,56,4,0,0,0,-1,0
@@ -25645,15 +25659,18 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 278552,Grips of Influence,68,4,0,0,0,-1,0
 278553,Prestor's Stride,68,4,0,0,0,-1,0
 278555,Deepscar Knucklebreaker,70,1073741824,0,0,0,-1,0
-278556,萨亚德步履便鞋,70,1073741828,0,0,0,-1,0
+278556,Sayaadstep Sandals,70,1073741828,0,0,0,-1,0
 278567,Stromgarde Hood,39,4,0,0,0,-1,0
 278569,Yesterday's Leftovers,5,24576,0,0,0,-1,0
 278570,Mardenholde Armbands,63,4,0,0,0,-1,0
 278607,Auroral Epaulets,65,1073741828,0,0,0,-1,0
+278608,Demonhide Harness,72,1073741828,0,0,0,-1,0
 278611,Legguards of Bitter Cold,65,1073741828,0,0,0,-1,0
+278613,Pit Lord Pauldrons,72,1073741828,0,0,0,-1,0
 278614,Strataspike,70,1073741828,0,0,0,-1,0
 278615,Crown of the Hollow Queen,65,1073741828,0,0,0,-1,0
 278616,Winterhide Cinch,65,1073741828,0,0,0,-1,0
+278655,Felclaw Gauntlets,72,1073741824,0,0,0,-1,0
 278656,Snowrunners,65,1073741828,0,0,0,-1,0
 278657,Deepwell Armguards,65,1073741828,0,0,0,-1,0
 278658,Crystalline Rampart,70,1073741828,0,0,0,-1,0
@@ -25663,25 +25680,33 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 278662,Garb of Endless Gleam,65,1073741828,0,0,0,-1,0
 278663,Cabochon-Stitched Leggings,65,1073741828,0,0,0,-1,0
 278664,Gallowsbough,70,1073741828,0,0,0,-1,0
-278665,裂隙之咬,70,1073741828,0,0,0,-1,0
+278665,Riftbite,70,1073741828,0,0,0,-1,0
 278666,Crystalstring Hornbow,70,1073741824,0,0,0,-1,0
 278667,Sorrow's Reflection,70,1073741824,0,0,3,-1,0
 278668,The Tangleclaw,70,1073741824,0,0,0,-1,0
 278669,Blackmaw Chopper,70,1073741824,0,0,0,-1,0
-278670,痴迷之刃,70,1073741828,0,0,0,-1,0
-278671,视差,70,1073741824,0,0,0,-1,0
+278670,Edge of Obsession,70,1073741828,0,0,0,-1,0
+278671,Parallax,70,1073741824,0,0,0,-1,0
+278678,"Drazhuul, Harvester of Empires",70,1073741824,0,0,0,-1,0
 278744,Mirage Mirror,40,8192,0,0,0,-1,0
 278796,Condensed Elemental Fragment,1,24580,0,0,0,-1,0
 278797,Crystallized Elemental Shard,1,24580,0,0,0,-1,0
 278836,Head of Rend Blackhand,1,24580,0,0,0,-1,0
 278868,Tremayne Family Blacksmithing Techniques,1,24580,0,0,0,-1,0
-278913,翁布里诺斯之心,72,1073741828,0,0,0,-1,0
+278913,Umbrinoth's Heart,72,1073741828,0,0,0,-1,0
 278914,Crystalheart Skullcap,65,1073741828,0,0,0,-1,0
-278916,隐辉护腰,70,1073741828,0,0,0,-1,0
+278915,Pauldrons of Shattered Summits,72,1073741828,0,0,0,-1,0
+278916,Waistguard of Hidden Splendor,70,1073741828,0,0,0,-1,0
+278917,Drape of the Black March,72,1073741824,0,0,0,-1,0
 278918,Gemcutter's Grips,65,1073741828,0,0,0,-1,0
 278919,Pulsewalker Boots,65,1073741828,0,0,0,-1,0
 278920,Talusguard Legplates,65,1073741828,0,0,0,-1,0
 278921,Ring of Violet Diamonds,65,1073741828,0,0,0,-1,0
+278922,Legion Commander Mantle,72,1073741828,0,0,0,-1,0
+278923,Grips of Tortured Worlds,72,1073741828,0,0,0,-1,0
+278924,Mooncrusher Handguards,72,1073741828,0,0,0,-1,0
+278925,Skullforged Pauldrons,72,1073741828,0,0,0,-1,0
+278926,Fallen World Girdle,72,1073741828,0,0,0,-1,0
 278927,Purified Loop,68,1073741824,0,0,0,-1,0
 278928,Manaflow Bracers,68,1073741824,0,0,0,-1,0
 278929,Moonmist Mask,68,1073741828,0,0,0,-1,0
@@ -25692,37 +25717,51 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 278934,Dreadspun Legwraps,68,1073741828,0,0,0,-1,0
 278935,Scarletfang Vest,68,1073741824,0,0,0,-1,0
 278936,Mask of the Dreadmother,68,1073741828,0,0,0,-1,0
-278937,闪步长靴,70,1073741828,0,0,0,-1,0
+278937,Flickerstep Treads,70,1073741828,0,0,0,-1,0
 278938,Venomclasp Gauntlets,68,1073741828,0,0,0,-1,0
 278939,The Hanging Thread,68,1073741824,0,0,0,-1,0
-278940,存时头环,70,1073741824,0,0,0,-1,0
-278941,歌木之握,70,1073741828,0,0,0,-1,0
+278940,Circlet of Preserved Moments,70,1073741824,0,0,0,-1,0
+278941,Songwood Grasps,70,1073741828,0,0,0,-1,0
 278942,Gravesilk Mantle,68,1073741828,0,0,0,-1,0
-278943,异处护腕,70,1073741824,0,0,0,-1,0
-278945,不定之环,70,1073741824,0,0,0,-1,0
-278946,深灼护肩,72,1073741828,0,0,0,-1,0
+278943,Bracers of Elsewhere,70,1073741824,0,0,0,-1,0
+278944,Waistguard of the Inexorable,72,1073741824,0,0,0,-1,0
+278945,The Uncertain Circle,70,1073741824,0,0,0,-1,0
+278946,Deepburn Mantle,72,1073741828,0,0,0,-1,0
 278947,Hands of the Ancestors,65,1073741828,0,0,0,-1,0
-278957,暴雪重炮,70,1073741824,0,0,0,-1,0
+278948,Destructive Bindings,72,1073741824,0,0,0,-1,0
+278951,Darklash Girdle,72,1073741828,0,0,0,-1,0
+278956,Doomseer Breastplate,72,1073741828,0,0,0,-1,0
+278957,Buriza-Do Kyanon,70,1073741824,0,0,0,-1,0
 278958,Greatbear Legguards,65,1073741824,0,0,0,-1,0
 278959,Skyhowl Spaulder,65,1073741828,0,0,0,-1,0
 278960,Crown of the Blackmaw,65,1073741828,0,0,0,-1,0
 278961,Earthshaker Sabatons,65,1073741824,0,0,0,-1,0
 278962,Omenfur Pelt,65,1073741824,0,0,0,-1,0
 278963,Totem of Elders,65,1073741828,0,0,0,32767,0
-278964,达莉莎的拥抱,70,1073741828,0,0,0,-1,0
-278965,恋人的狡计,70,1073741828,0,0,0,-1,0
-278966,秘会软靴,70,1073741828,0,0,0,-1,0
-278967,永恒奉献褶裙,70,1073741828,0,0,0,-1,0
-278969,原始吸引神像,70,1073741828,0,0,0,32767,0
-278971,远影手套,70,1073741828,0,0,0,-1,0
-278975,倒置秒表,70,1073741824,0,0,0,-1,0
-278976,最终审判软靴,72,1073741824,0,0,0,-1,0
-278977,夜卫腕带,72,1073741824,0,0,0,-1,0
-278978,无尽守望护腕,72,1073741828,0,0,0,-1,0
-278979,守望者的决意,72,1073741824,0,0,0,-1,0
-278980,猎人的战利品,72,1073741828,0,0,0,-1,0
-278981,暗影之谷玺戒,72,1073741824,0,0,0,-1,0
-278988,军团之主护手,72,1073741828,0,0,0,-1,0
+278964,Darlissa's Embrace,70,1073741828,0,0,0,-1,0
+278965,Lover's Guile,70,1073741828,0,0,0,-1,0
+278966,Footpads of Secret Trysts,70,1073741828,0,0,0,-1,0
+278967,Kilt of Eternal Devotion,70,1073741828,0,0,0,-1,0
+278968,Mantle of Desire,70,1073741828,0,0,0,-1,0
+278969,Idol of Primal Attraction,70,1073741828,0,0,0,32767,0
+278970,Legwraps of Gathering Flame,72,1073741828,0,0,0,-1,0
+278971,Gloves of Distant Self,70,1073741828,0,0,0,-1,0
+278972,Hood of Fractured Halls,72,1073741828,0,0,0,-1,0
+278973,Warhide Vest,72,1073741828,0,0,0,-1,0
+278974,Dreadbound Sabatons,72,1073741828,0,0,0,-1,0
+278975,Inverted Stopwatch,70,1073741824,0,0,0,-1,0
+278976,Footpads of Final Judgment,72,1073741824,0,0,0,-1,0
+278977,Nightwarden Bindings,72,1073741824,0,0,0,-1,0
+278978,Bracers of Unending Watch,72,1073741828,0,0,0,-1,0
+278979,Warden's Resolve,72,1073741824,0,0,0,-1,0
+278980,Hunter's Trophy,72,1073741828,0,0,0,-1,0
+278981,Signet of Darkhallow,72,1073741824,0,0,0,-1,0
+278985,Felbrand,70,1073741824,0,0,0,-1,0
+278986,Defiance Waistcord,72,1073741824,0,0,0,-1,0
+278987,Doomwarden Spaulders,72,1073741824,0,0,0,-1,0
+278988,Legionmaster's Handgrips,72,1073741828,0,0,0,-1,0
+278989,Worldbreaker Belt,72,1073741828,0,0,0,-1,0
+278990,Left Tusk of Umbrinoth,72,1073741824,0,0,0,-1,713
 278991,Ancient Verdict,62,1073741824,0,0,0,-1,0
 278992,Barrow Bastion,65,1073741828,0,0,0,-1,0
 279020,Unstable Potion,1,24580,0,0,0,-1,0
@@ -25873,9 +25912,9 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 279495,Leggings of Overwhelming Power,75,1073741828,0,0,0,-1,0
 279496,Broodweaver's Sabatons,75,1073741824,0,0,0,-1,0
 279497,Warbelt of the Wildlord,75,1073741824,0,0,0,-1,0
-279498,禁断之爱坠盒,75,1073741828,0,0,0,-1,0
+279498,Locket of Forbidden Love,75,1073741828,0,0,0,-1,0
 279499,Paradox Band,75,1073741824,0,0,0,-1,0
-279503,铁鸦之爪,75,1073741828,0,0,0,-1,0
+279503,Talons of the Iron Raven,75,1073741828,0,0,0,-1,0
 279505,Jagged Orcish Sword,22,24580,0,0,0,-1,0
 279507,Curved Orcish Dagger,22,24580,0,0,0,-1,0
 279511,Rootsilk Cuffs,65,1073741828,0,0,0,-1,0
@@ -25924,6 +25963,8 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 279857,Kroog's Backscratcher,43,0,0,0,0,-1,0
 279859,Indoctrinated Choker,46,0,0,0,0,-1,0
 279860,Convert's Bindings,46,0,0,0,0,-1,0
+279861,阴森织物长靴,44,0,0,0,0,-1,0
+279862,粗暴腿甲,44,0,0,0,0,-1,0
 279863,Black Horn Necklace,43,0,0,0,0,-1,0
 279864,Monstrous Cleaver,23,0,0,0,0,-1,0
 279865,Grave Shroud,23,0,0,0,0,-1,0
@@ -26089,10 +26130,12 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 280203,Jameson's Training Sword,1,24580,0,0,0,-1,0
 280205,Cloak of Wild Majesty,72,1073741824,0,0,0,-1,0
 280206,Abysswalker Greathammer,70,1073741824,0,0,0,-1,0
-280207,融合体劈裂斧,70,1073741824,0,0,0,-1,0
+280207,Amalgamation Splitter,70,1073741824,0,0,0,-1,0
+280208,Bracers of the Unmade King,72,1073741824,0,0,0,-1,0
 280209,Gloves of Stolen Divinity,72,1073741828,0,0,0,-1,0
 280210,Ritualforged Breastplate,72,1073741828,0,0,0,-1,0
 280211,Bracers of Borrowed Power,72,1073741828,0,0,0,-1,0
+280212,Band of Fallen Ambition,72,1073741824,0,0,0,-1,0
 280213,Darkened Apotheosis Signet,72,1073741824,0,0,0,-1,0
 280304,Invisible Dagger,1,4,0,0,0,-1,0
 280306,Whimsical Waistwrap,35,8192,0,0,0,-1,0
@@ -26150,7 +26193,9 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 280505,Old Leather Jacket,39,16388,0,0,0,-1,0
 280544,Cerulean Prideclaw,60,24580,0,0,0,-1,0
 280567,Small Sack of Gems,1,8192,0,0,0,-1,0
-280579,Gray Warden Saber Mount,60,16388,0,0,0,-1,0
+280573,Right Tusk of Umbrinoth,72,1073741824,0,0,0,-1,713
+280579,Shadowsong Prowler,60,16388,0,0,0,-1,0
+280603,Mossmane Groverunner,60,16388,0,0,0,-1,0
 280604,Rage of the Storm,40,8192,0,0,0,-1,0
 280605,Tidebringer's Claw,40,8192,0,0,0,-1,0
 280607,Lightning's Grasp,40,8192,0,0,0,-1,0
@@ -26830,6 +26875,7 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 286010,Broken Bone Trident,1,12288,0,0,0,-1,0
 286011,Banner Scrap,1,12288,0,0,0,-1,0
 286012,Orcish Dagger,1,12288,0,0,0,-1,0
+286014,Ravenlock's War Horn,65,16388,0,0,0,-1,0
 286017,Dewy Lasher Frond,1,8192,0,0,0,-1,0
 286069,Lashwater Salve,1,8192,0,0,0,-1,0
 286075,Herak's Head,1,8192,0,0,0,-1,0
@@ -27093,12 +27139,17 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 287648,Gilded Blademaster's Greatsword,1,8192,0,0,0,-1,0
 287958,Titan Relic,1,24580,0,0,0,-1,0
 287959,Titan Relic,1,24580,0,0,0,-1,0
+287960,便携式虫洞发生器,60,135168,0,0,0,-1,0
+287961,便携式修理机器人F型,60,135168,0,0,0,-1,0
+287962,附魔丝绸包,1,151552,0,0,0,-1,0
 287963,Roasted Quail,55,159744,0,0,0,-1,0
 287964,Morning Glory Dew,55,159744,0,0,0,-1,0
+287965,见习冒险者的补给包,1,151552,0,0,0,-1,0
 287966,Minor Healing Potion,5,159744,0,0,0,-1,0
 287967,Lesser Healing Potion,13,159744,0,0,0,-1,0
 287968,Minor Mana Potion,15,159748,0,0,0,-1,0
 287969,Lesser Mana Potion,24,159748,0,0,0,-1,0
+287970,见习冒险者的行囊,1,151552,0,0,0,-1,0
 287971,Woolen Bag,15,159748,0,0,0,-1,0
 287972,Rumsey Rum Dark,1,159748,0,0,0,-1,0
 287973,Tender Wolf Steak,45,159748,0,0,0,-1,0
@@ -27117,82 +27168,106 @@ ID,Name,ItemLevel,Flags_1,RequiredPVPRank,ItemSet,DamageType,AllowableClass,Limi
 288338,Red Firework,20,24580,0,0,0,-1,0
 288339,Red Streaks Firework,20,24580,0,0,0,-1,0
 288340,Yellow Rose Firework,20,24580,0,0,0,-1,0
-288823,,,,,2138,,,
-288824,,,,,2138,,,
-288825,,,,,2138,,,
-288826,,,,,2138,,,
-288827,,,,,2138,,,
-288828,,,,,2138,,,
-288829,,,,,2138,,,
-288830,,,,,2138,,,
-288831,,,,,2139,,,
-288832,,,,,2139,,,
-288833,,,,,2139,,,
-288834,,,,,2139,,,
-288835,,,,,2139,,,
-288836,,,,,2139,,,
-288837,,,,,2139,,,
-288838,,,,,2139,,,
-288839,,,,,2140,,,
-288840,,,,,2140,,,
-288841,,,,,2140,,,
-288842,,,,,2140,,,
-288843,,,,,2140,,,
-288844,,,,,2140,,,
-288845,,,,,2140,,,
-288846,,,,,2140,,,
-288847,,,,,2141,,,
-288848,,,,,2141,,,
-288849,,,,,2141,,,
-288850,,,,,2141,,,
-288851,,,,,2141,,,
-288852,,,,,2141,,,
-288853,,,,,2141,,,
-288854,,,,,2141,,,
-288855,,,,,2142,,,
-288856,,,,,2142,,,
-288857,,,,,2142,,,
-288858,,,,,2142,,,
-288859,,,,,2142,,,
-288860,,,,,2142,,,
-288861,,,,,2142,,,
-288862,,,,,2142,,,
-288863,,,,,2143,,,
-288864,,,,,2143,,,
-288865,,,,,2143,,,
-288866,,,,,2143,,,
-288867,,,,,2143,,,
-288868,,,,,2143,,,
-288869,,,,,2143,,,
-288870,,,,,2143,,,
-288871,,,,,2144,,,
-288872,,,,,2144,,,
-288873,,,,,2144,,,
-288874,,,,,2144,,,
-288875,,,,,2144,,,
-288876,,,,,2144,,,
-288877,,,,,2144,,,
-288878,,,,,2144,,,
-288879,,,,,2145,,,
-288880,,,,,2145,,,
-288881,,,,,2145,,,
-288882,,,,,2145,,,
-288883,,,,,2145,,,
-288884,,,,,2145,,,
-288885,,,,,2145,,,
-288886,,,,,2145,,,
-288887,,,,,2146,,,
-288888,,,,,2146,,,
-288889,,,,,2146,,,
-288890,,,,,2146,,,
-288891,,,,,2146,,,
-288892,,,,,2146,,,
-288893,,,,,2146,,,
-288894,,,,,2146,,,
+288823,奥术师头冠,30,16388,0,2138,0,128,0
+288824,奥术师护腿,30,16388,0,2138,0,128,0
+288825,奥术师衬肩,30,16388,0,2138,0,128,0
+288826,奥术师长袍,30,16388,0,2138,0,128,0
+288827,奥术师护腕,30,16388,0,2138,0,128,0
+288828,奥术师便鞋,30,16388,0,2138,0,128,0
+288829,奥术师手套,30,16388,0,2138,0,128,0
+288830,奥术师腰带,30,16388,0,2138,0,128,0
+288831,恶魔之心便鞋,30,16388,0,2139,0,256,0
+288832,恶魔之心护腕,30,16388,0,2139,0,256,0
+288833,恶魔之心手套,30,16388,0,2139,0,256,0
+288834,恶魔之心腰带,30,16388,0,2139,0,256,0
+288835,恶魔之心护肩,30,16388,0,2139,0,256,0
+288836,恶魔之心角饰,30,16388,0,2139,0,256,0
+288837,恶魔之心长袍,30,16388,0,2139,0,256,0
+288838,恶魔之心长裤,30,16388,0,2139,0,256,0
+288839,预言之靴,30,16388,0,2140,0,16,0
+288840,预言手套,30,16388,0,2140,0,16,0
+288841,预言头饰,30,16388,0,2140,0,16,0
+288842,预言短裤,30,16388,0,2140,0,16,0
+288843,预言法袍,30,16388,0,2140,0,16,0
+288844,预言衬肩,30,16388,0,2140,0,16,0
+288845,预言束带,30,16388,0,2140,0,16,0
+288846,预言臂甲,30,16388,0,2140,0,16,0
+288847,夜幕杀手胸甲,30,16388,0,2141,0,8,0
+288848,夜幕杀手头巾,30,16388,0,2141,0,8,0
+288849,夜幕杀手短裤,30,16388,0,2141,0,8,0
+288850,夜幕杀手护肩,30,16388,0,2141,0,8,0
+288851,夜幕杀手长靴,30,16388,0,2141,0,8,0
+288852,夜幕杀手护腕,30,16388,0,2141,0,8,0
+288853,夜幕杀手手套,30,16388,0,2141,0,8,0
+288854,夜幕杀手腰带,30,16388,0,2141,0,8,0
+288855,塞纳里奥腰带,30,16388,0,2142,0,1024,0
+288856,塞纳里奥长靴,30,16388,0,2142,0,1024,0
+288857,塞纳里奥护腕,30,16388,0,2142,0,1024,0
+288858,塞纳里奥手套,30,16388,0,2142,0,1024,0
+288859,塞纳里奥胸甲,30,16388,0,2142,0,1024,0
+288860,塞纳里奥头盔,30,16388,0,2142,0,1024,0
+288861,塞纳里奥护腿,30,16388,0,2142,0,1024,0
+288862,塞纳里奥肩甲,30,16388,0,2142,0,1024,0
+288863,大地之怒长靴,30,16388,0,2143,0,64,0
+288864,大地之怒腰带,30,16388,0,2143,0,64,0
+288865,大地之怒护手,30,16388,0,2143,0,64,0
+288866,大地之怒护腕,30,16388,0,2143,0,64,0
+288867,大地之怒外衣,30,16388,0,2143,0,64,0
+288868,大地之怒头盔,30,16388,0,2143,0,64,0
+288869,大地之怒腿甲,30,16388,0,2143,0,64,0
+288870,大地之怒肩饰,30,16388,0,2143,0,64,0
+288871,巨人追猎者胸甲,30,16388,0,2144,0,4,0
+288872,巨人追猎者头盔,30,16388,0,2144,0,4,0
+288873,巨人追猎者护腿,30,16388,0,2144,0,4,0
+288874,巨人追猎者肩饰,30,16388,0,2144,0,4,0
+288875,巨人追猎者长靴,30,16388,0,2144,0,4,0
+288876,巨人追猎者护腕,30,16388,0,2144,0,4,0
+288877,巨人追猎者腰带,30,16388,0,2144,0,4,0
+288878,巨人追猎者手套,30,16388,0,2144,0,4,0
+288879,秩序之源胸甲,30,16388,0,2145,0,2,0
+288880,秩序之源头盔,30,16388,0,2145,0,2,0
+288881,秩序之源腿铠,30,16388,0,2145,0,2,0
+288882,秩序之源肩铠,30,16388,0,2145,0,2,0
+288883,秩序之源护腕,30,16388,0,2145,0,2,0
+288884,秩序之源腰带,30,16388,0,2145,0,2,0
+288885,秩序之源战靴,30,16388,0,2145,0,2,0
+288886,秩序之源护手,30,16388,0,2145,0,2,0
+288887,力量护腕,30,16388,0,2146,0,1,0
+288888,力量马靴,30,16388,0,2146,0,1,0
+288889,力量护手,30,16388,0,2146,0,1,0
+288890,力量腰带,30,16388,0,2146,0,1,0
+288891,力量胸甲,30,16388,0,2146,0,1,0
+288892,力量头盔,30,16388,0,2146,0,1,0
+288893,力量腿铠,30,16388,0,2146,0,1,0
+288894,力量肩铠,30,16388,0,2146,0,1,0
 288896,Superior Healing Potion,30,24580,0,0,0,-1,0
 288897,Superior Mana Potion,30,24580,0,0,0,-1,0
 288898,Swiftness Potion,30,24580,0,0,0,-1,0
 288900,Earthshaker,30,24580,0,0,0,-1,0
+288901,脊骨收割者,30,16388,0,0,0,-1,0
+288902,超强绝热熔岩挖掘器,30,16388,0,0,0,-1,0
+288903,暗影之击,30,16388,0,0,0,-1,0
+288904,削骨之刃,30,16388,0,0,0,-1,0
+288905,黑曜石之刃,30,16388,0,0,0,-1,0
+288906,统御法杖,30,16388,0,0,0,-1,0
+288907,血腥撕裂者,30,16388,0,0,0,-1,0
+288908,光环石锤,30,16388,0,0,0,-1,0
+288909,毁灭之刃,30,16388,0,0,0,-1,0
+288910,巫术匕首,30,16388,0,0,0,-1,0
+288911,速射强弓,30,16388,0,0,0,-1,0
+288913,爆击猎枪,30,16388,0,0,0,-1,0
+288914,赤红震荡者,30,16388,0,0,2,-1,0
+288915,碧空之歌,30,16388,0,0,0,-1,0
+288916,钻孔虫之碟,30,16388,0,0,0,-1,0
+288917,火焰符文魔典,30,16388,0,0,0,-1,0
+288918,玛利斯达尔防御者,30,16388,0,0,0,-1,0
+288919,埃古雷亚指环,30,16388,0,0,0,-1,0
+288920,稳固之力勋章,30,16388,0,0,0,-1,0
+288921,环雾披风,30,16388,0,0,0,-1,0
+288922,龙血斗篷,30,16388,0,0,0,-1,0
+288923,启示项链,30,16388,0,0,0,-1,0
+288924,魔法导师的封印,30,16388,0,0,0,-1,0
+288925,防火披风,30,16388,0,0,0,-1,0
 288926,Choker of the Fire Lord,30,24580,0,0,0,-1,0
 288927,Quick Strike Ring,30,24580,0,0,0,-1,0
 288928,Heavy Dark Iron Ring,30,24580,0,0,0,-1,0

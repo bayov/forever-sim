@@ -145,7 +145,11 @@ report what the client says, so they rank with it when they show client data. Th
   tables with the realms' hotfix rows laid over them, through `wago.py`; `hotfixes.py fetch <build>
   ItemSparse ItemSet` first) and `forever_client_items.meta.json` with the build. Set IDs come from
   the ItemSet table's member lists first, because it also lists Classic items ItemSparse lacks.
-  Item stats don't come from here: ItemSparse gives them as shares of a budget, so they come from
+  The items Forever hides have no row in the build's ItemSparse, and their reveals reach a `+hf`
+  build only through the whole "<build> itemsparse" hotfix search (118,766 rows and about 10,000
+  wago.tools requests on 71427). So since 71542 itemsparse.py takes those items' rows from
+  `forever_revealed.json` instead (run `revealed.py` first), and `hotfixes.py fetch` asks only for
+  ItemSet. Item stats don't come from here: ItemSparse gives them as shares of a budget, so they come from
   Wowhead's Forever tooltips, which read the same hotfix rows.
 - **Gap:** a set Forever rebuilt keeps Classic members its own ItemSet table no longer lists
   (Shard of the Flame, 17082, in set 241, which Forever's client calls Scale of the Gods with Shard of
