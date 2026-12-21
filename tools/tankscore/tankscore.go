@@ -236,9 +236,33 @@ func MakeTank(request *proto.RaidSimRequest, healing *proto.HealingModel, scorin
 	tank.HealingModel = googleProto.Clone(healing).(*proto.HealingModel)
 	// An HPS of 0 asks the engine for its presim healer.
 	tank.HealingModel.Hps = max(tank.HealingModel.Hps, 1e-9)
-	tank.TankScoring = scoring
+	tank.TankScoring = KeepButtons(scoring, tank.TankScoring)
 	OwnDebuffs(request)
 	SwapTanks(request)
+}
+
+// KeepButtons is scoring with the emergency buttons (TankScoring.*_below,
+// core/tank_score_reactive.go) of the request's own, where scoring sets none: a preset's buttons
+// are part of how it plays, like its rotation, while the bench or the search sets the rest.
+func KeepButtons(scoring, request *proto.TankScoring) *proto.TankScoring {
+	if request == nil {
+		return scoring
+	}
+	if scoring == nil {
+		scoring = &proto.TankScoring{}
+	} else {
+		scoring = googleProto.Clone(scoring).(*proto.TankScoring)
+	}
+	keep := func(to *float64, from float64) {
+		if *to == 0 {
+			*to = from
+		}
+	}
+	keep(&scoring.LastStandBelow, request.LastStandBelow)
+	keep(&scoring.ShieldWallBelow, request.ShieldWallBelow)
+	keep(&scoring.BarkskinBelow, request.BarkskinBelow)
+	keep(&scoring.TemplarsBulwarkBelow, request.TemplarsBulwarkBelow)
+	return scoring
 }
 
 // SwapTankName names the copy SwapTanks adds.

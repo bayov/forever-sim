@@ -509,7 +509,8 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
   step and with a standard error for the search's noise test, at a tenth of the cost. Measured: the
   bisection's step (1% of DTPS, 4.3 HPS for the warrior) is bigger than the sims' own noise (about 2.4 HPS
   over 6 seeds of 1,000 iterations). It's exact only while nothing reads the tank's health (health-based
-  defensives and potions), which a scoring run turns off.
+  defensives and potions), which a scoring run turns off; the replay presses the emergency buttons itself
+  ([Emergency buttons](#emergency-buttons-2026-12-21)).
 - **SafeDPS for threat:** the steady DPS a reference DPS member can do without passing the tank at any
   moment of the fight: each iteration's lowest ratio, and over the iterations their 5th percentile (their mean
   until 2026-12-13). Passes come in the first
@@ -697,6 +698,56 @@ Every preset's SafeDPS, even at its 5th percentile, is over the 1,150 ceiling on
 1,297 at Max survival), so under the hard ceiling threat no longer separated any two presets: the gaps were all
 healing needed, and the three setups differed only in how much they weigh it. That is why the ceiling became
 diminishing returns (2026-12-14, above): threat past the need counts again, at N/x of its full worth.
+
+### Emergency buttons (2026-12-21)
+
+Real tanks press Last Stand, Shield Wall, Barkskin and Templar's Bulwark when their health drops (Last Stand is in
+half the logs' warrior talents, 6.5% uptime). The live run can't (nothing in a scoring run reads the tank's health),
+so until now they scored nothing or on a timer, and no search took Last Stand. The user's ruling (2026-12-21, 2:
+yes; 1: ideal play only) puts them in the survival replay (`sim/core/tank_score_reactive.go`):
+
+- `TankScoring.last_stand_below`, `shield_wall_below`, `barkskin_below`, `templars_bulwark_below`: after a hit that
+  leaves the replayed health under that share of max health, a ready button fires at once. 0 never presses it.
+  Damage cuts fire before Last Stand when one hit crosses both.
+- What a press does is the live spell's: Last Stand +30% max health and that health for 20 s, then cut back to the
+  max; Shield Wall damage × 0.4 for 12 s; Barkskin Physical × 0.8 for 15 s; Bulwark an absorb of the max health for
+  8 s. A cut comes before the block, as the sim's damage taken modifiers do: 0.4 × (taken + block) − block. A health
+  cost (Bloodrage) is never cut. The cooldowns are the live spells' (Improved Shield Wall, Sacred Duty, the warrior
+  set's 5-piece), each ready at the pull.
+- A button in the replay is never cast in the live run, so a preset's timer for it does nothing and it isn't
+  counted twice. So the live run doesn't pay the button's global cooldown (Shield Wall, Barkskin), Bulwark's 110 mana
+  or Forbearance: a small bias for the button, largest on Barkskin (a GCD a minute).
+- With buttons the health no longer only grows with the HPS (a lower HPS can spend a button a higher one keeps), so
+  the replay drops its restart from the last top-off and runs each try from the pull; the bisection finds the
+  boundary. `tankbench -bisect`, which sims at flat HPS, doesn't press them. Without buttons nothing changes, bit for
+  bit.
+- The bench and the searches (`tankscore.MakeTank`) keep the request's buttons (`tankScoring` on the tank in the
+  request), set by the preset like its rotation.
+
+Measured (200 fights a boss, the four bosses, `-labeled -gaps`, the presets as they are, a button's threshold the
+same for each; paired gap to the preset, ± its error):
+
+| Preset | Button at 20% | 30% | 40% | 50% |
+|---|---|---|---|---|
+| Warrior Max threat, Shield Wall (timer out) | +28.2 ± 4.2 | +32.0 ± 4.1 | +31.4 ± 4.4 | +25.4 ± 4.2 |
+| Warrior Balanced | +64.4 ± 11.9 | +56.9 ± 11.3 | +51.5 ± 11.6 | +46.8 ± 11.5 |
+| Warrior Max survival | +179.6 ± 29.5 | +174.8 ± 31.2 | +168.5 ± 31.6 | +158.2 ± 30.6 |
+| Bear Max threat, Barkskin (timer out) | −2.7 ± 4.2 | +3.2 ± 4.0 | +6.8 ± 3.4 | +7.2 ± 3.7 |
+| Bear Balanced | −13.6 ± 13.4 | +9.9 ± 10.0 | +22.7 ± 10.1 | +28.1 ± 10.4 |
+| Bear Max survival | −89.5 ± 23.0 | −68.0 ± 22.5 | −33.2 ± 22.4 | −1.7 ± 26.0 |
+| Paladin Max threat, Templar's Bulwark (timer out) | +28.7 ± 4.0 | +27.9 ± 3.9 | +20.2 ± 4.1 | +18.2 ± 3.7 |
+| Paladin Balanced | +75.4 ± 13.9 | +82.0 ± 13.6 | +78.0 ± 14.7 | +60.8 ± 14.3 |
+| Paladin Max survival | +178.9 ± 29.7 | +168.2 ± 31.2 | +164.6 ± 33.2 | +104.2 ± 33.4 |
+
+The Warden has no such button (its emergency buttons are heals, and Nature's Swiftness is out of a tank build's
+reach), so its scores don't move. Barkskin on its 1 min timer keeps more uptime than pressed at low health, so the
+bear's Max survival keeps the timer; the others gain from saving the button.
+
+Last Stand, taken for a point of Enrage (Fury, the warrior's cheapest: without buttons the swap costs −2.9 ± 0.8,
+−3.6 ± 1.2, −8.2 ± 2.7), with Shield Wall at the same threshold, against Shield Wall alone: Max threat +6.8 ± 3.3
+(20%) to −0.5 ± 2.5 (40%), Balanced +24.2 ± 7.8 (20%) / +21.4 ± 6.6 (30%), Max survival +140.6 ± 24.3 (30%).
+For a point of Improved Sunder Armor it is −8 to −18 at Max threat and +129 ± 32 at Max survival. So the talent
+search should now take Last Stand at Balanced and Max survival (TB8 re-searches talents and the thresholds).
 
 ### The threat curve
 

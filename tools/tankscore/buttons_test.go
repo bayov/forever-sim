@@ -1,0 +1,61 @@
+package tankscore
+
+import (
+	"testing"
+
+	"github.com/wowsims/classic/sim/core/proto"
+)
+
+// The survival replay's emergency buttons (core/tank_score_reactive.go) on the presets: a button
+// the replay presses is never cast in the live run (without one, the preset casts it on a timer),
+// so the live run (threat, damage taken) is the same whether the replay presses it at 50% health or
+// never (a threshold no living tank is under), and pressing it never needs more healing. MakeTank
+// keeps the request's buttons.
+func TestEmergencyButtonsInReplay(t *testing.T) {
+	for _, c := range []struct {
+		path    string
+		spellID int32
+		set     func(s *proto.TankScoring, below float64)
+	}{
+		{"../tankbench/req/warrior_protection_balanced.json", 871, func(s *proto.TankScoring, below float64) { s.ShieldWallBelow = below }},
+		{"../tankbench/req/druid_bear_balanced.json", 22812, func(s *proto.TankScoring, below float64) { s.BarkskinBelow = below }},
+		{"../tankbench/req/paladin_protection_balanced.json", 1311015, func(s *proto.TankScoring, below float64) { s.TemplarsBulwarkBelow = below }},
+	} {
+		var threat, needed [3]float64
+		for i, below := range []float64{1e-12, 0.5, 0} {
+			rsr := scoredRequest(t, c.path, 600)
+			tank := rsr.Raid.Parties[0].Players[0]
+			own := &proto.TankScoring{}
+			c.set(own, below)
+			tank.TankScoring = own
+			MakeTank(rsr, tank.HealingModel, &proto.TankScoring{DpsStart: 2})
+			if tank.TankScoring.DpsStart != 2 {
+				t.Fatalf("%s: MakeTank lost the bench's scoring", c.path)
+			}
+			m := runScored(t, rsr)
+			casts := int32(0)
+			for _, action := range m.Actions {
+				if action.Id.GetSpellId() == c.spellID {
+					for _, target := range action.Targets {
+						casts += target.Casts
+					}
+				}
+			}
+			// Without the button, the preset's rotation casts it on its timer.
+			if (below > 0) != (casts == 0) {
+				t.Errorf("%s: below %v, the live run cast %d %d times", c.path, below, c.spellID, casts)
+			}
+			threat[i] = m.Threat.Avg
+			for _, v := range m.TankScore.SurviveHps {
+				needed[i] += v
+			}
+		}
+		if threat[0] != threat[1] {
+			t.Errorf("%s: the live run's threat moved with the replay's threshold: %v, %v", c.path, threat[0], threat[1])
+		}
+		if !(needed[1] < needed[0]) {
+			t.Errorf("%s: pressing the button at 50%% health didn't lower the healing the fights need: %v, %v", c.path, needed[1], needed[0])
+		}
+		t.Logf("%s: the fights' least HPS summed %.0f without the button, %.0f with it", c.path, needed[0], needed[1])
+	}
+}
