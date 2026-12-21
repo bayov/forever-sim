@@ -1026,16 +1026,18 @@ func init() {
 	// https://www.wowhead.com/forever/item=1263/brain-hacker
 	// Forever: Chance on hit: Brain Hacker (17148) deals 250 Physical with variance 0.4 and makes
 	// the target's spells take 30% longer to cast for 30 sec (client 1.60.1.70959 SpellEffect: a
-	// school damage effect and aura 65). It is on the melee table (DefenseType 2). We roll it by
-	// the whole variance either side, 150 to 350, as we do for Gut Ripper's Wound. The client's
-	// proc chance reads the 101 placeholder.
+	// school damage effect and aura 65). It is on the melee table (DefenseType 2). It rolls 200 to
+	// 300, the tooltip's range (half the variance either side): 58 procs on Forever's Warcraft Logs
+	// (2026-12-21, 5 Enhancement shamans) read 201 to 296 before mitigation, none outside it. We
+	// rolled 150 to 350 before, the whole variance either side, as Gut Ripper's Wound still does.
+	// The client's proc chance reads the 101 placeholder.
 	//
 	// The slower casting is on the target, so it does nothing for our damage. Classic's
 	// Brain Hacker (200 damage and -25 Intellect) has no proc here.
 	// EV-0132: under Forever it procs 0.95 times a minute (wowsims/forever, Warcraft Logs).
 	itemhelpers.CreateWeaponCoHProcByRuleset(BrainHacker, "Brain Hacker", core.SpellSchoolPhysical,
 		itemhelpers.WeaponProc{},
-		itemhelpers.WeaponProc{PPM: 0.95, SpellID: 17148, DmgMin: 150, DmgRange: 200},
+		itemhelpers.WeaponProc{PPM: 0.95, SpellID: 17148, DmgMin: 200, DmgRange: 100},
 		0, core.DefenseTypeMelee)
 
 	// https://www.wowhead.com/classic/item=13148/chillpike
