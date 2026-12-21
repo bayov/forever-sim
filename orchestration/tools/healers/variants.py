@@ -16,7 +16,8 @@ shaman_restoration_variants.py (the shaman's hand-kept APL, edited). Every prese
 
 - stopcast=X: the player's own StopCastOverheal (proto Player.stop_cast_overheal), which the bench keeps: a request
   with none cancels at the bench's 0.5 (healscore.BenchStopCast), and a negative value never cancels.
-- cons_KEY=VALUE: a consumable (cons_flask=FlaskOfDistilledWisdom), race=, talents=.
+- cons_KEY=VALUE: a consumable (cons_flask=FlaskOfDistilledWisdom), race=, talents=, enchant_mh=EFFECT_ID (the main
+  hand's enchant: 1248757 Insight).
 """
 import copy, json, os, re, sys
 
@@ -33,7 +34,7 @@ REQ = 'tools/healbench/req/%s.json'
 
 # The druid's shipped knobs (docs/healing_druid.md, "Tuning and the presets"; the UI APLs were written with these).
 DRUID_SHIPPED = {
-    'tank': 'ht=11,8,6 ht_scale=0.8 rg_scale=0.7 low=0.85 ns_on=ht ns_at=0.45',
+    'tank': 'ht=10,8,6 ht_scale=0.8 rg_scale=0.7 low=0.85 ns_on=ht ns_at=0.45',
     'raid': 'rj_scale=0.2 low=0.6 sm_scale=0.6 ns_on=rg ns_at=0.45 rg_low=0.95',
 }
 
@@ -149,6 +150,8 @@ def generic(p, knobs):
             p['talentsString'] = v
         elif key.startswith('cons_'):
             p['consumes'][key[5:]] = v
+        elif key == 'enchant_mh':  # the main hand's enchant, by effect ID (enchant_mh=1248757, Insight)
+            p['equipment']['items'][14]['enchant'] = int(v)
         else:
             rest[key] = v
     return rest
