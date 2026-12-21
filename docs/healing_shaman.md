@@ -21,6 +21,102 @@ values under Forever (standards 37; under "Notes-only values" below and in the r
 "Client" below is 70753. `shaman_audit.md` audited the shaman before the heals existed; its section 8 entries
 for the healing talents are done again here against `sim/shaman/healing.go` and `talents.go`.
 
+## Re-tune under the split teams (HS7, 2026-12-21)
+
+The healer bench now splits the raid's 4 healers between the scored roles (1 on the tanks, 3 on the raid;
+`docs/healing_sim.md`, "The score: split teams"), on top of the flask and oil fix (Flask of Supreme Power and the
+wizard oils' spell damage heal nothing; Wizard Oil heals 24), the Demonic Rune's life cost, Insight, the Ahn'Qiraj
+book ranks out and Chain Heal's 12.5 yd jumps (`docs/healing_sim.md`, the reach section). Screens with
+`orchestration/tools/healers/screen.py` (the shaman's knobs in `shaman_restoration_variants.py`), the tank preset in
+the tank role and the raid preset in the raid role, the four Hyjal bosses: 300 fights on seed 101, then the finalists
+at 800 fights on seed 202. A change is kept over 2 paired errors.
+
+**Why the tank shaman scored 0.85 (HS1).** Every tank line but the 35% fast heal and the second Riptide aimed at the
+first tank (`Tank` 0), and Lesser Healing Wave 6 went at it whatever it missed while mana was at least 50%, which it
+was all fight. The bench's tanks trade the boss (about 30% of his melee on the other tank), and with one healer on
+them nobody else healed the second: while he held the boss the shaman cast Lesser Healing Wave after Lesser Healing
+Wave at a full first tank, each cancelled at the end by StopCast, busy 94-101% of the time with 45-93% of its mana
+left at the carry. Under the old team (4-5 healers) the stand-ins covered the other tank, which is why the retarget of
+2026-12-14 moved it by -0.1%.
+
+**What changed**
+
+| Preset | Change | Carry, 800 fights, seed 202 |
+|---|---|---|
+| Tank | every tank line at the most hurt of the assignment (the tanks, in the bench) | with Distilled Wisdom: Gharalis 0.611 → 0.714, Kathris 0.615 → 0.938, Dusksong 0.740 → 0.813, Anara 0.678 → 1.104 |
+| Tank | Lesser Healing Wave 6 at the tank above 50% mana dropped: Healing Wave 9, 8 and 6 at 60% of their heal take its place | +4.4% ± 0.5 over the line above (Gharalis +11.9%, Kathris -2.1%, Dusksong +7.4%, Anara +0.4%); screen +3.7% ± 1.1 |
+| Both | Flask of Distilled Wisdom for Flask of Supreme Power (which now heals nothing, so it equals no flask) | tank +3.4% ± 0.3 (z 11), raid +0.5% ± 0.2 (z 2.9); screens +4.3% ± 0.8 and +0.5% ± 0.3 |
+| Both | the notes name Healing Wave 9, Forever's top rank (10 is an Ahn'Qiraj book's) | none |
+
+The tank preset, before → after (800 fights, seed 202, carry with its paired error): Gharalis 0.611 → 0.799 (±0.014),
+Kathris 0.615 → 0.918 (±0.013), Dusksong 0.740 → 0.873 (±0.007), Anara 0.678 → 1.108 (±0.018): **+40.4% ± 1.0** on the
+mean of the bosses. Against HS1's ranking (no flask, normalized: paladin 1.088, Discipline 1.005, Holy 0.994, druid
+0.987, shaman 0.846) that puts it near 1.19, first, until the other re-tunes land (HS8 re-ranks). The raid preset is
+the old one with the flask: **+0.5% ± 0.2**.
+
+**Kept, as nothing beat it by 2 errors** (gain over the preset, ± its paired error):
+
+- Tank, on the new base (300 fights, seed 101; those near or over 2 errors there again at 800 fights, seed 202): the
+  fast heal under 25% (+2.7% ± 0.8; at 800 +0.9% ± 0.5) or 45% (-0.3%); StopCast 0.3 (+2.1% ± 1.0; at 800 -0.2% ±
+  0.5), 0.4 (+1.8% ± 0.9; at 800 -0.1% ± 0.5), 0.75 (-2.6% ± 0.8 on the base before) and never (-8.8% ± 1.7); Mana
+  Tide at 50% (+1.6% ± 0.6; at 800 -0.2% ± 0.2) or 20%; Lesser Mana Oil for Wizard Oil (+1.4% ± 0.7; at 800 +0.0% ±
+  0.4); the four together +1.1% ± 0.6 at 800; Healing Wave's gate at 0.45 (+1.9% ± 1.2; at 800 -0.0% ± 0.4), 0.8
+  (+1.4%) or 1.0 (+1.9% ± 1.0); its ranks 9 alone, 9 and 8 (+1.8% ± 1.0; at 800 -0.2% ± 0.6) or 9, 7 and 5; Nature's
+  Swiftness at 40% or 60% (+1.0%, +0.9% ± 0.7); Chain Heal at 0.7 of its heal (+0.6%) or before Healing Wave (-4.5% ±
+  1.0); Riptide at the most hurt only under 80% (+0.4% ± 1.2); Insight for Mighty Intellect (+0.3% ± 0.5; on the old
+  base +1.4% ± 0.8). Lesser Healing Wave at the tank kept: at any mana (-3.5% on the retarget), above 60%, 70% or 80%
+  mana (+0.7%, +0.7%, +1.7% ± 0.8 over 50%) or gated at half its heal (+0.2%), against +3.7% ± 1.1 dropped.
+- Tank, consumables: no Demonic Rune -3.3% ± 0.7 on the retarget (-1.7% ± 0.7 with Lesser Healing Wave dropped;
+  nothing hits the tank healer, so its life cost takes nothing that matters); Wicked Smoothie -0.6% and Nightfin Soup
+  -1.3% for Runn Tum Tuber Surprise.
+- Raid (300 fights, the four on 800 at seed 202): StopCast 0.75 (+0.3% ± 0.3), 0.9 (-0.2%), never (-0.3%); Lesser Mana
+  Oil (+0.3% ± 0.3; at 800 -0.1% ± 0.2); Insight (+0.2% ± 0.3; at 800 -0.1% ± 0.1); Wicked Smoothie (+0.2%), Nightfin
+  Soup and Sagefish Delight (-0.3%); no Demonic Rune (-0.5% ± 0.3); Chain Heal at 0.55 of its heal (+0.5% ± 0.2; at
+  800 -0.1% ± 0.1), 0.85 (-0.2%) or 1.0 (0.0%); rank 3 at 0.5 (-0.1%); ranks 3 and 1, or 3 alone (-0.1%, +0.1% ± 0.2);
+  rank 2 first (-0.2% ± 0.3); Nature's Swiftness at 50% or 75% (+0.1%, +0.4% ± 0.3; at 800 +0.0% ± 0.1); the fast heal
+  at 25% or 45%; Mana Tide at 20% (-0.3% ± 0.1) or 50%; Water Shield always or below 40%; Riptide only under 80% or
+  90%; Healing Wave 8 or Lesser Healing Wave 6 at the lowest under 50% (-0.5%, -0.6%); Healing Wave 9 alone for the
+  big hole (no change).
+
+**Mana and activity at the carry** (mana left, then time casting; the tank's before at 300 fights on seed 101, the
+rest at 800 on seed 202):
+
+| Boss | Tank before | Tank after | Raid |
+|---|---|---|---|
+| Gharalis | 73% / 98% | 78% / 59% | 52% / 89% |
+| Kathris | 93% / 100% | 92% / 42% | 54% / 73% |
+| Dusksong | 44% / 94% | 48% / 76% | 29% / 88% |
+| Anara | 80% / 101% | 73% / 74% | 59% / 71% |
+
+Neither preset is short of mana: the tank healer's carry is set by how fast it answers the tank's spikes, the raid
+healer's by the raid's bursts, so the mana tools (Mana Tide's floor, Water Shield, the oils, the food) don't move it,
+and the extra 2,000 mana of Distilled Wisdom counts only on Dusksong and Gharalis.
+
+**Against the logs** (the 11 post-tuning shamans of `orchestration/tankheal_logs_plan/heal_compare.md`, who heal tanks
+and raid at once; the sim's raid preset from `wclsim heal -presets -roles raid`, 200 fights a boss at the logs' damage
+and healer count; shares of effective healing):
+
+| | Chain Heal | Riptide | Healing Wave | Lesser Healing Wave | Mana at the end |
+|---|---|---|---|---|---|
+| Logs | 71% (overheal 32%; rank 2 for half the casts) | 15% (16.5 casts a kill) | 7% | 4% | 8% |
+| Raid preset | 71% (overheal 24%; rank 3 69% of 32 casts, rank 2 14%, rank 1 17%) | 24% (22.8 casts) | 4.5% | 0.2% | 75-81% |
+
+Where it differs, and why the score keeps it:
+
+- **Riptide** whenever the most hurt has none, a third more casts than the logs': it is the cheapest healing the
+  shaman has, and gating it to the most hurt under 80% or 90% lost (-0.2%, -0.1%). The logs don't say why players cast
+  it less.
+- **Chain Heal rank 2**: the logs' shamans downrank to save mana (they end with 8%); the raid preset ends with three
+  quarters of its mana at the logs' damage and half at the carry, so rank 3 wins (rank 2 first -0.2% ± 0.3). The mana
+  is left because the carry is set by the raid's bursts, not by sustained healing.
+- **Chain Heal overheal** 24% against 32%: the 12.5 yd jumps brought it from 8-14% to here; what's left is likely the
+  damage (bench hits land on fewer, more hurt players) and the logs' players casting rank 2 and Healing Wave on
+  smaller holes.
+- **Healing Wave and Lesser Healing Wave** 5% against 11%: casting them at the lowest under 50% lost (-0.5%, -0.6%).
+- **The tank preset** has no comparable log row (no log shaman healed the tanks alone). In the split bench it casts
+  Healing Wave 9, 8 and 6 and Riptide at whichever tank the boss hits, Chain Heal for what jumps to the other. `wclsim
+  heal`'s tank role puts the logs' 4 healers on the tanks, where it barely casts, so its mix isn't shown.
+
 ## What changed
 
 1. **Riptide is the development notes' (round 70753)**: no instant heal, ticks only; a 12 sec cooldown (6 in
@@ -173,6 +269,8 @@ under "Presets (round 70753)" below are from before them.
 | Raid | 1.809 | 2.662 | 1.235 | 0.919 | 0.902 | 1.152 | 1.090 | **1.396** |
 
 ## Presets (round 70753)
+
+The tank preset's lines and both presets' flask changed in the HS7 re-tune (above).
 
 Consumables (2026-11-12): Greater Cleric's Elixir for the Greater Arcane Elixir, Runn Tum Tuber Surprise, the Wizard Oil (the Brilliant Mana Oil is a Zandalar formula), Flask of Supreme Power, in both roles; the rest as every healer (`docs/healing_sim.md`, Consumables).
 
