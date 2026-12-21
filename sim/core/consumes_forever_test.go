@@ -642,3 +642,102 @@ func TestForceElixirNotWithBoglingRoot(t *testing.T) {
 		}
 	}
 }
+
+// HR1: Flask of Supreme Power is spell damage only (spell 17628: aura 13 150, no aura 135), and a
+// wizard oil gives N damage and, under Forever, N healing once (25109/25110/25111/25113: aura 13 N
+// and aura 135 N; client 1.60.1.71346). Damage power is SpellPower + SpellDamage and healing power
+// SpellPower + HealingPower (spell_result.go).
+func TestForeverFlaskAndWizardOilPowers(t *testing.T) {
+	damage := func(s stats.Stats) float64 { return s[stats.SpellPower] + s[stats.SpellDamage] }
+	healing := func(s stats.Stats) float64 { return s[stats.SpellPower] + s[stats.HealingPower] }
+
+	character := foreverTestCharacter()
+	applyFlaskConsumes(character, &proto.Consumes{Flask: proto.Flask_FlaskOfSupremePower})
+	if got := character.GetStats(); damage(got) != 150 || healing(got) != 0 {
+		t.Errorf("Flask of Supreme Power: damage %.0f, healing %.0f; want 150, 0", damage(got), healing(got))
+	}
+
+	classic := &Environment{Ruleset: proto.Ruleset_RulesetClassic}
+	for _, c := range []struct {
+		imbue proto.WeaponImbue
+		n     float64
+	}{
+		{proto.WeaponImbue_MinorWizardOil, 8},
+		{proto.WeaponImbue_LesserWizardOil, 16},
+		{proto.WeaponImbue_WizardOil, 24},
+		{proto.WeaponImbue_BrilliantWizardOil, 36},
+	} {
+		got := imbueStats(foreverTestCharacter().Env, c.imbue)
+		if damage(got) != c.n || healing(got) != c.n {
+			t.Errorf("Forever %s: damage %.0f, healing %.0f; want %.0f, %.0f", c.imbue, damage(got), healing(got), c.n, c.n)
+		}
+		if got := imbueStats(classic, c.imbue); damage(got) != c.n || healing(got) != 0 {
+			t.Errorf("Classic %s: damage %.0f, healing %.0f; want %.0f, 0", c.imbue, damage(got), healing(got), c.n)
+		}
+	}
+}
+
+// HS2: a Demonic Rune costs 600 to 1000 life (spell 16666 effect 2: SCHOOL_DAMAGE on the caster,
+// base points 800, variance 0.5; client 1.60.1.71346), only where health is kept, and is taken only
+// while its top cost leaves half our health, so it never kills us.
+func TestForeverDemonicRuneLifeCost(t *testing.T) {
+	rune := ActionID{ItemID: 12662}
+	consumes := &proto.Consumes{DefaultConjured: proto.Conjured_ConjuredDemonicRune}
+
+	sim, character := newForeverConsumeSim(t, consumes, &proto.Encounter{TrackHealth: true}, 1, proto.Profession_ProfessionUnknown)
+	mcd := character.GetMajorCooldown(rune)
+	if mcd == nil {
+		t.Fatal("no Demonic Rune cooldown")
+	}
+	manaMetrics := character.NewManaMetrics(ActionID{OtherID: proto.OtherAction_OtherActionNone})
+	healthMetrics := character.NewHealthMetrics(ActionID{OtherID: proto.OtherAction_OtherActionNone})
+	character.SpendMana(sim, character.CurrentMana(), manaMetrics)
+	maxHealth := character.MaxHealth()
+	setHealth := func(h float64) {
+		character.GainHealth(sim, maxHealth, healthMetrics)
+		if h < maxHealth {
+			character.PayHealthCost(sim, maxHealth-h)
+		}
+	}
+
+	if !mcd.ShouldActivate(sim, character) {
+		t.Fatal("not taken at full health and no mana")
+	}
+	floor := demonicRuneHealthFloor * maxHealth
+	setHealth(floor + 999)
+	if mcd.ShouldActivate(sim, character) {
+		t.Errorf("taken at %.0f health of %.0f, where 1000 would leave under half", floor+999, maxHealth)
+	}
+	setHealth(floor + 1000)
+	if !mcd.ShouldActivate(sim, character) {
+		t.Errorf("not taken at %.0f health of %.0f", floor+1000, maxHealth)
+	}
+	setHealth(900)
+	if mcd.ShouldActivate(sim, character) {
+		t.Errorf("taken at 900 health, where it can kill")
+	}
+
+	lo, hi := 1e9, 0.0
+	for range 2000 {
+		setHealth(maxHealth)
+		mcd.Spell.ApplyEffects(sim, &character.Unit, mcd.Spell)
+		cost := maxHealth - character.CurrentHealth()
+		lo, hi = min(lo, cost), max(hi, cost)
+	}
+	if lo < 600-1e-6 || hi > 1000+1e-6 || lo > 604 || hi < 996 {
+		t.Errorf("life cost %.1f to %.1f, want 600 to 1000", lo, hi)
+	}
+	if character.Metrics.Died {
+		t.Error("the rune killed its user")
+	}
+
+	// A DPS sim keeps no health for a player who doesn't tank: no cost, and no roll for it.
+	sim, character = newForeverConsumeSim(t, consumes, &proto.Encounter{}, 1, proto.Profession_ProfessionUnknown)
+	mcd = character.GetMajorCooldown(rune)
+	character.SpendMana(sim, character.CurrentMana(), manaMetrics)
+	before := character.CurrentHealth()
+	mcd.Spell.ApplyEffects(sim, &character.Unit, mcd.Spell)
+	if got := character.CurrentHealth(); got != before {
+		t.Errorf("untracked health moved %.0f -> %.0f", before, got)
+	}
+}

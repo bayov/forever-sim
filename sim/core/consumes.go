@@ -66,8 +66,11 @@ func applyFlaskConsumes(character *Character, consumes *proto.Consumes) {
 			stats.Mana: 2000,
 		})
 	case proto.Flask_FlaskOfSupremePower:
+		// Spell damage only: its spell 17628 has a single effect, aura 13 (MOD_DAMAGE_DONE) 150,
+		// and no aura 135 for healing (client 1.60.1.71346, the same in 1.12). stats.SpellPower is
+		// damage and healing.
 		character.AddStats(stats.Stats{
-			stats.SpellPower: 150,
+			stats.SpellDamage: 150,
 		})
 	case proto.Flask_FlaskOfTheTitans:
 		character.AddStats(stats.Stats{
@@ -280,17 +283,22 @@ func imbueWeaponDamage(character *Character, isMh bool, imbue proto.WeaponImbue)
 
 // imbueStats are the stats a wizard oil or mana oil adds. Forever's add healing too, and give
 // more mana.
+//
+// A wizard oil gives N spell damage, and under Forever N healing once: its equip spell (25109,
+// 25110, 25111, 25113 for Minor, Lesser, Wizard, Brilliant) carries aura 13 (MOD_DAMAGE_DONE) N
+// and aura 135 (MOD_HEALING_DONE) N, Brilliant also aura 57 +1% spell crit (client 1.60.1.71346).
+// So SpellDamage + HealingPower, not SpellPower, which is damage and healing already.
 func imbueStats(env *Environment, imbue proto.WeaponImbue) stats.Stats {
 	forever := env.IsForever()
 	switch imbue {
 	case proto.WeaponImbue_MinorWizardOil:
-		return stats.Stats{stats.SpellPower: 8, stats.HealingPower: TernaryFloat64(forever, 8, 0)}
+		return stats.Stats{stats.SpellDamage: 8, stats.HealingPower: TernaryFloat64(forever, 8, 0)}
 	case proto.WeaponImbue_LesserWizardOil:
-		return stats.Stats{stats.SpellPower: 16, stats.HealingPower: TernaryFloat64(forever, 16, 0)}
+		return stats.Stats{stats.SpellDamage: 16, stats.HealingPower: TernaryFloat64(forever, 16, 0)}
 	case proto.WeaponImbue_WizardOil:
-		return stats.Stats{stats.SpellPower: 24, stats.HealingPower: TernaryFloat64(forever, 24, 0)}
+		return stats.Stats{stats.SpellDamage: 24, stats.HealingPower: TernaryFloat64(forever, 24, 0)}
 	case proto.WeaponImbue_BrilliantWizardOil:
-		return stats.Stats{stats.SpellPower: 36, stats.SpellCrit: 1 * SpellCritRatingPerCritChance, stats.HealingPower: TernaryFloat64(forever, 36, 0)}
+		return stats.Stats{stats.SpellDamage: 36, stats.SpellCrit: 1 * SpellCritRatingPerCritChance, stats.HealingPower: TernaryFloat64(forever, 36, 0)}
 	case proto.WeaponImbue_MinorManaOil:
 		if forever {
 			return stats.Stats{stats.MP5: 5, stats.HealingPower: 10}
@@ -1764,6 +1772,9 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 	}
 }
 
+// demonicRuneHealthFloor is the share of our max health a Demonic Rune's top cost must leave.
+const demonicRuneHealthFloor = 0.5
+
 func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) MajorCooldown {
 	minRoll := map[int32]float64{
 		3385:  280.0,
@@ -1798,12 +1809,28 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 	actionID := ActionID{ItemID: itemId}
 	manaMetrics := character.NewManaMetrics(actionID)
 
+	// The Demonic Rune's life cost: its spell 16666 has effect 2 (SCHOOL_DAMAGE, shadow) on the
+	// caster, base points 800 with variance 0.5, so 600 to 1000 life, beside the 900 to 1500 mana
+	// (client 1.60.1.71346; the tooltip's "at the cost of 600 to 1000 life"). It's paid as a
+	// health cost (PayHealthCost), unmitigated, and only where the sim keeps our health: when we
+	// tank or every player's health is tracked (a healing fight). A DPS sim heals nobody, so there
+	// the cost would only run health down, and leaving its roll out keeps those results as they were.
+	lifeCost := itemId == 12662
+	const lifeMin, lifeMax = 600.0, 1000.0
+	paysLife := func() bool {
+		return lifeCost && character.HasHealthBar() && (character.Env.Encounter.TrackHealth || character.IsTanking())
+	}
+
 	return MajorCooldown{
 		Type: CooldownTypeMana,
 		ShouldActivate: func(sim *Simulation, character *Character) bool {
 			// Only pop if we have less than the max mana provided by the potion minus 1mp5 tick.
 			totalRegen := character.ManaRegenPerSecondWhileCasting() * 2
-			return (character.MaxMana()-(character.CurrentMana()+totalRegen) >= maxRoll) && character.canUseItemsInForm()
+			if !((character.MaxMana()-(character.CurrentMana()+totalRegen) >= maxRoll) && character.canUseItemsInForm()) {
+				return false
+			}
+			// A careful player takes a rune only when its top cost still leaves half their health.
+			return !paysLife() || character.CurrentHealth()-lifeMax >= demonicRuneHealthFloor*character.MaxHealth()
 		},
 		// Regen only adds mana, so we only come to miss enough of it when we spend some.
 		ShouldActivateNeedsEvent: true,
@@ -1825,6 +1852,12 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 			ApplyEffects: func(sim *Simulation, _ *Unit, _ *Spell) {
 				manaGain := sim.RollWithLabel(minRoll, maxRoll, "Mana Consumable")
 				character.AddMana(sim, manaGain, manaMetrics)
+				if paysLife() {
+					character.PayHealthCost(sim, sim.RollWithLabel(lifeMin, lifeMax, "Demonic Rune Life Cost"))
+					if character.CurrentHealth() <= 0 {
+						character.died(sim)
+					}
+				}
 			},
 		}),
 	}
