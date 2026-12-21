@@ -331,14 +331,13 @@ export const OtherDefaults = {
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 3 minute fight,
+// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 2:50 fight,
 // and the default buffs, debuffs and consumes, as for the enhancement shaman. The synthetic
 // Phase 1 set, the talents and the rotation were searched at 120, 180 and 300 sec.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 	'Generic boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -400,7 +399,7 @@ export const EncounterLevel60ManaTide = PresetUtils.makePresetEncounter('Element
 // 757.4, 754.6, 754.5, 745.8. Best overall and best Horde: Windshaper Skyborne. Best Alliance: Dwarf.
 export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Elemental', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Windshaper Skyborne on the synthetic Phase 1 gear with the Elemental rotation, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Windshaper Skyborne on the synthetic Phase 1 gear with the Elemental rotation, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60,
 	rotation: APLLevel60,

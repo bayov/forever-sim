@@ -84,13 +84,16 @@
 # Orc, Engineering and Leatherworking, its rotation, enchants, buffs and consumes.
 #
 # A set is scored in two parts (user, 2026-11-20, -use-dur in use_values.go). Everything but
-# the uses counts on a DUR second fight (180 by default) with every use off, because between
+# the uses counts on a DUR second fight (170 by default) with every use off, because between
 # fights there's little or no time to regen mana. Each use counts for what it adds on a USE_DUR
 # second fight (90 by default), pressed at the pull. The user's level 60 dungeon fights are short
 # (the logs of 2026-11-20: trash fights over 20s had a median of 32 to 38s, bosses 42s), an addon
 # swaps trinkets between fights, and swapping a usable item in puts it on a 30s equip cooldown,
-# so sometimes its use never gets pressed. 90s takes that into account roughly. When the raids
-# open (2026-12-09) their bosses and trash may need both lengths measured again from raid logs.
+# so sometimes its use never gets pressed. 90s takes that into account roughly.
+#
+# DUR is 170 since 2026-12-21 (user), about how long a Hyjal boss lasts after the nerf of
+# 2026-12-16. The median kill on Warcraft Logs is 2:47. Every list ranked before that used 180,
+# or 240 for Enhancement in Phase 1, and says so in its durations.
 #
 # Each item with a use also gets an "on cooldown" rank, without its use value
 # (-gear-rank-cooldowns): the swap addon takes it off while its use is on cooldown.
@@ -104,11 +107,11 @@
 #
 # USE_BOSS_DUR adds a "vs boss" conditional rank (user, 2026-12-11, -use-boss-dur in bis_aoe.go).
 # A use counts on USE_DUR for short pulls and swaps, but on a boss we wear the item from the pull
-# and the fight is long. So with USE_BOSS_DUR=240 each use is also valued on a 240s fight against
+# and the fight is long. So with USE_BOSS_DUR=170 each use is also valued on a 170s fight against
 # the one boss, while the DUR part stays as it is. An item gets the line, and its effect value with
 # it, only when its use is worth more than 1 DPS more on that fight. A long cooldown use can be
-# worth less there (Manual Crowd Pummeler's 30s haste is a third of 90s but a quarter of 240s), so
-# it gets no line. It is 0 (off) by default, so the other lists don't change, and tanks and healers
+# worth less there (Manual Crowd Pummeler's 30s haste is a third of 90s but under a fifth of 170s),
+# so it gets no line. It is 0 (off) by default, so the other lists don't change, and tanks and healers
 # never get it.
 #
 # The talents are the ones the user plays (2026-11-14), not the report's: TALENTS sets them, and
@@ -272,10 +275,10 @@ for s in $(echo "$spec" | tr , ' '); do
 		exit 1
 	fi
 done
-# The two fight lengths (user, 2026-11-20, see above). Everything but the uses counts on 180s,
-# because there's little or no time to regen mana between fights. The uses count on 90s, for the
-# short fights and the 30s equip cooldown a swapped in usable item gets. Revisit both for raids.
-dur="${DUR:-180}"
+# The two fight lengths (user, 2026-11-20 and 2026-12-21, see above). Everything but the uses
+# counts on 170s, because there's little or no time to regen mana between fights. The uses count
+# on 90s, for the short fights and the 30s equip cooldown a swapped in usable item gets.
+dur="${DUR:-170}"
 use_dur="${USE_DUR:-90}"
 # A tank or healer spec (bench in the table, 2026-11-25, see Tanks and healers below) scores its
 # sets on the report's bosses, each at its own length, so the bosses' index takes the fight
@@ -550,14 +553,16 @@ if [ -n "$EFFECTS_ONLY" ]; then
 	fi
 fi
 if [ -n "$RANK_ONLY" ]; then
-	# A rerun copies lists from FROM or ranks against its numbers, so FROM must have been ranked
-	# on the same fight lengths. A 45s list with 180s ranks in a few slots reads as one list but
-	# isn't. MIX_DURS=1 goes on anyway.
+	# A SLOTS run copies the other slots' lists from FROM, and an EFFECTS_ONLY or USE_READY_ONLY
+	# run writes values that go next to them, so FROM must have been ranked on the same fight
+	# lengths. A 180s list with 170s ranks in a few slots reads as one list but isn't. MIX_DURS=1
+	# goes on anyway. A run that ranks every slot takes only FROM's picks as its start and no
+	# numbers, so it can move a list to a new length.
 	from_durs="$(jq -r '"\(.durations[0] // "none")/\(.use_dur // "none")"' "$from")"
 	# Tank and healer lists rank on encounters, not fight lengths, so the check skips them.
-	if [ "$from_durs" != "$dur/$use_dur" ] && [ -z "$MIX_DURS" ] && [ -z "$bench" ]; then
+	if [ -n "$SLOTS$EFFECTS_ONLY" ] && [ "$from_durs" != "$dur/$use_dur" ] && [ -z "$MIX_DURS" ] && [ -z "$bench" ]; then
 		echo "$from was ranked at durations[0]/use_dur $from_durs, not DUR/USE_DUR $dur/$use_dur." >&2
-		echo "Rebuild it in full, or set MIX_DURS=1 to rerun on it anyway." >&2
+		echo "Rank every slot of it again first (RANK_ONLY=1 without SLOTS), or set MIX_DURS=1 to rerun on it anyway." >&2
 		exit 1
 	fi
 	jq --slurpfile list "$from" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \

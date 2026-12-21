@@ -242,6 +242,12 @@ function makePresetRotationHelper(name: string, rotation: SavedRotation, options
 // hit for about 1000 to 2500 in Classic.
 export const LEVEL_60_RAID_DAMAGE = { raidDamageHitsPerMinute: 2, raidDamagePerHit: 1500 };
 
+// The length of every level 60 DPS preset's fight, the DPS Report's too (tools/dps_report/dashpaths.py
+// MAIN_SECS): 2:50 since 2026-12-21 (the user's ruling). Hyjal was nerfed about 2026-12-16, and the
+// median kill on Warcraft Logs went down to 2:47. It was 180 before, which the presets' notes were
+// measured at. The tank presets keep the tank bench's own 180.
+export const LEVEL_60_FIGHT = { duration: 170, durationVariation: 20 };
+
 // Every level 60 preset's fight is in Hyjal Summit or the Barrow Deeps (the user's ruling
 // 2026-10-23), where Forever's natural flasks give their bonus beyond Stamina.
 export const LEVEL_60_ZONE = { naturalFlaskZone: true };

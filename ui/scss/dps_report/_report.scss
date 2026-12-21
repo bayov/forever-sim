@@ -368,7 +368,7 @@
 	align-items: center;
 }
 
-// When we show another fight length than the default 180s, its label turns gold like the Events tab's "New"
+// When we show another fight length than the main one, its label turns gold like the Events tab's "New"
 // iteration.
 .fv-lenbar.off .fv-label {
 	color: var(--gold-soft);

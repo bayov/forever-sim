@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify.py REQ.json [iters] [seed] [race] -> prints avg dps, stdev, stderr for the request (180 s as in the file).
+"""verify.py REQ.json [iters] [seed] [race] -> prints avg dps, stdev, stderr for the request (at the fight length in the file).
 For req/<id>.json at another race, that race's own rotation and gear (req/races/<id>.<Race>.json) apply, as in the race sweep."""
 import json, subprocess, sys, tempfile, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

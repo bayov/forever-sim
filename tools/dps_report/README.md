@@ -151,7 +151,7 @@ check each switch. `run_assumptions.py --identical` checks that a run with `DASH
 
 Each `req/<id>.meta.json` `notes` field records how its request was made. The usual way is
 `bin/mksettings -spec <spec> -gear <gearSet> -apl <apl> -talents <talents> -race <race>`, run with cwd `$DASH_TREE`, with the
-duration set to 180 s and the preset's encounter variation. A few builds then get small JSON edits, such as a variant's own
+duration set to the main fight length (`-duration 170`, see below) and the preset's encounter variation. A few builds then get small JSON edits, such as a variant's own
 consumes or the pet. The `-h` flag lists the specs. Rules: use the preset race and the build's own consumes, buffs, pet and imbues. Any
 `simOptions` will do, because the scripts override them.
 
@@ -159,7 +159,7 @@ To refresh a request after a class change, rerun mksettings with the same argume
 check it:
 
 ```bash
-python3 verify.py req/<id>.json [iters=20000] [seed=1] [Race]   # must match the published 180 s DPS within ±2
+python3 verify.py req/<id>.json [iters=20000] [seed=1] [Race]   # must match the published DPS within ±2
 ```
 
 Then update `meta.published` and `meta.verify`, and any `summary` / `caveats` / `consumes` text the class changed, from the
@@ -188,7 +188,7 @@ way with `builds` naming the Healing presets: one-value rows only, never simmed 
 A build's race sweep sims every race with the preset's rotation and gear, except where a race has its own (standards 29):
 `req/races/<id>.<Race>.json`, with `<Race>` the proto race name without `Race` (`Dwarf`, `NightElf`, `SkyborneHighOrder`).
 It holds an APL `rotation` (the request's `player.rotation` shape), `bonusStats` (`proto.Stat` names, the sim's units,
-added on top of the gear), a `note` for the Races tab, the `gain` over the preset's setup at that race (180 s, seed 1,
+added on top of the gear), a `note` for the Races tab, the `gain` over the preset's setup at that race (the main fight length, seed 1,
 20,000 iterations, paired seeds; a file exists only for a gain of 2 standard errors or more) and `how` it was made. A
 file has a rotation, bonus stats or both. Gear hit and crit are one pool under Forever (`unifyEquipHitAndCrit` adds the
 melee and spell values, bonus stats included), so a file lowers or raises each once, as `MeleeHit` or `SpellHit`, never both.
@@ -222,18 +222,32 @@ same way. `--write` writes the kept ones (merging the gear into a file that hold
 gear of earlier runs that no longer apply; every build and race's numbers go to `$DASH_DIR/race_gear.json`. Run it with
 `DASH_TREE` and `DASH_BIN` pointing at the tree and binaries built from it.
 
+### The main fight length
+
+Every DPS build sims at `MAIN_SECS` in `dashpaths.py`, 170 s since 2026-12-21 (user ruling, standards 46).
+The requests carry the same length, and `run_build.py` stops on one that doesn't.
+
+The data keeps the length it was simmed at: `fightSecs` in `builds`, and the column names `dps<secs>`,
+`se<secs>` and `pctAt<secs>` in `assumption_dps` and `mana_summary`. The page reads the length from there, so
+data at another length still shows correctly.
+
+One report never mixes two lengths. `rawstore.py lengths` stops `pipeline.sh plan`, `run`, `resume` and
+`publish` when a build they leave out was simmed at another length, and `parallel.py plan` and `merge.mjs` stop
+too. So after the length changes, the next build has to be every DPS build, with no `hydrate` first. A probe
+can't clear a build then either, since every fight is a new one.
+
 ## Sim steps
 
 Each step is restartable: it skips work whose output already exists. To redo a build, delete its output first.
 
 | Step | Command | Sims | Writes | Runtime, 4 CPUs |
 |---|---|---|---|---|
-| main + races + lengths + samples | `runner.sh` (start up to 4) or `python3 run_build.py <id>...`; `--resample <id>` redoes only the sample fights | Per build: main 180 s, 20k iterations, seed 1, all values saved. Race sweep: every race the class can be, each with its race override if any, at the fights the race goal needs (2k pilot, up to 40k). Lengths 60/120/180/300/480 s, 5k. 30 one-iteration rolls, then 3 logged sample fights at the 10th, 50th and 90th percentile. dashstats stat sheet. | `out/<id>.json`, `names/<id>.tsv` | about 22 min for all 36 (2 to 5 min per class) |
-| stat weights | `ls req/*.meta.json \| xargs -n1 basename \| sed 's/.meta.json//' \| xargs -P4 -n1 python3 weights.py` | Per build: the baseline plus 6 to 8 bonus-stat runs (hit also measured downward), 180 s, 40k iterations, seed 1 | `weights/<id>.json` | about 30 min |
+| main + races + lengths + samples | `runner.sh` (start up to 4) or `python3 run_build.py <id>...`; `--resample <id>` redoes only the sample fights | Per build: main 170 s, 20k iterations, seed 1, all values saved. Race sweep: every race the class can be, each with its race override if any, at the fights the race goal needs (2k pilot, up to 40k). Lengths 60/120/170/300/480 s, 5k. 30 one-iteration rolls, then 3 logged sample fights at the 10th, 50th and 90th percentile. dashstats stat sheet. | `out/<id>.json`, `names/<id>.tsv` | about 22 min for all 36 (2 to 5 min per class) |
+| stat weights | `ls req/*.meta.json \| xargs -n1 basename \| sed 's/.meta.json//' \| xargs -P4 -n1 python3 weights.py` | Per build: the baseline plus 6 to 8 bonus-stat runs (hit also measured downward), 170 s, 40k iterations, seed 1 | `weights/<id>.json` | about 30 min |
 | race scenarios | `python3 run_races.py [ids]` (`PAR=4` threads) | Per default build × race (encounter presets get only the race sweep): `off`, `off:<part>`, `beast`, `elemental`, `humanoid` (Priests only: Dwarf Chastise), and `weapon` / `weaponNoRacial` where the racial weapon is legal and neither hand holds it. The swap changes one weapon (the one whose speed changes least, the off hand on a tie) to the racial's type, at the nearest Phase 1 BiS speed of that type. Each race with its race override if any, except that a sim leaving out the racial a race's own gear is tuned around (`GEAR_PART`: Dwarf Artisan's Precision) wears the preset's gear, so the gear trade counts in that racial. Seed 1, at the fights the racial goal needs (1k pilot, up to 40k), paired with the race's sweep fights. The last full run was 1,084 sims. | appends to `rv/results.jsonl` (keyed build, race, variant) | about 35 min for all; the 458 beast and elemental reruns took about 16 min |
 | mana curves | `python3 mana_curves.py [ids]` (`FIGHTS=100 PAR=8`, `--force` redoes builds that already have an output) | Per mana-using build (every class but warrior and rogue): 100 logged one-fight runs at a fixed 480 s with no duration variation, seeds 1001 and up, the player's mana read from the log every 5 s. Plus one 5k run for the sim's seconds out of mana, time to OOM and mana left at the end. | `mana/<id>.json` | about 17 s for the 6 shaman builds |
 | setup ablation | `python3 ablate.py [ids]` (`ITERS=300 SEED=11 PAR=4`; `ABL_MERGE=1` keeps the other builds' entries) | Each preset with one consume, buff, debuff or profession left out, plus the non-stacking pairs. 1,957 sims. | `abl/ablate.json` | about 5 min |
-| assumption scenarios | `python3 run_assumptions.py [ids]` (`PAR=4`) | Per build an assumption touches (`assumptions_def.py`): the base, every non-default setting alone at 180 s (at the fights the assumption goal needs: 1k pilot, up to 40k) and 120 / 300 s (5k), every combination at 180 s where a build has 3 or fewer assumptions, and 12 random combinations otherwise (the multiplicative estimate's check). About 1,100 sims. | appends to `asm/results.jsonl`; `build_data.py` (via `asm_data.py`) writes `assumptions` and `assumption_dps` | about 1.5 h for all |
+| assumption scenarios | `python3 run_assumptions.py [ids]` (`PAR=4`) | Per build an assumption touches (`assumptions_def.py`): the base, every non-default setting alone at 170 s (at the fights the assumption goal needs: 1k pilot, up to 40k) and 120 / 300 s (5k), every combination at 170 s where a build has 3 or fewer assumptions, and 12 random combinations otherwise (the multiplicative estimate's check). About 1,100 sims. | appends to `asm/results.jsonl`; `build_data.py` (via `asm_data.py`) writes `assumptions` and `assumption_dps` | about 1.5 h for all |
 | tooltip ids | `python3 whids.py` (after a first `build_data.py`) | none | `fortt_ids.json` | seconds |
 | tooltip fetch | `python3 whcache.py fortt_ids.json` | none. Fetches from `nether.wowhead.com/{forever,classic}/tooltip/<kind>/<id>`, only ids missing from the cache. | `forever_tt_cache/` | about 13 min cold (about 1,400 requests at 0.35 s); seconds when warm |
 | datasets | `python3 build_data.py` | none | `data/*.json`, `fortt_coverage.json` | about 10 s warm; about 1 min more when icons must be fetched |
@@ -255,7 +269,7 @@ fights and the error is the paired one, sd(b_i - a_i) / sqrt(N):
 |---|---|---|---|
 | A race against the next race of the same preset | 0.35 DPS | `run_build.py` race sweep: every race of the preset gets the same N, from the widest spread between races next to each other | 2k |
 | A racial (or all of them) left out, another boss type, against the race | max(0.25 DPS, 10%) | `run_races.py`, each scenario against its race's sweep fights | 1k |
-| An assumption setting or combination against the preset, 180 s | max(0.25 DPS, 5%) | `run_assumptions.py`, against the main run's fights | 1k |
+| An assumption setting or combination against the preset, 170 s | max(0.25 DPS, 5%) | `run_assumptions.py`, against the main run's fights | 1k |
 
 From the pilot's paired sd, N = 1.2 x (sd / goal)^2, rounded up to a whole number of pilots, up to 40k (`ADAPT_PILOT`,
 `ADAPT_RACE_PILOT`, `ADAPT_MAX`), and both sides are topped up to N once: the top-up is a run from seed 1 + pilot, so
@@ -297,8 +311,8 @@ All are written by `build_data.py`. "out" means `out/<id>.json` from `run_build.
 | Dataset | Made by | Depends on | Runtime |
 |---|---|---|---|
 | builds | build_data.py | out (main 20k, race sweep, 120/300 s lengths), req meta, ranks across all builds | run_build |
-| races | build_data.py | out race sweep: every legal race, 180 s, its fights; `pse` the paired error to each other race | run_build |
-| lengths | build_data.py | out lengths: 60, 120, 180, 300 and 480 s at 5k | run_build |
+| races | build_data.py | out race sweep: every legal race, 170 s, its fights; `pse` the paired error to each other race | run_build |
+| lengths | build_data.py | out lengths: 60, 120, 170, 300 and 480 s at 5k | run_build |
 | hist | build_data.py | out main run: all 20k fight DPS values, 5-DPS bins | run_build |
 | abilities | build_data.py | out main run per-action metrics, names | run_build |
 | auras | build_data.py | out main run aura uptimes and procs (player and target), names | run_build |
@@ -318,7 +332,7 @@ All are written by `build_data.py`. "out" means `out/<id>.json` from `run_build.
 | race_notes | build_races.py | scenario and part texts, a finding per class from race_variants | run_races |
 | weights | build_data.py | `weights/*.json` (40k per stat) | weights.py |
 | mana | build_data.py (`mana_curves.datasets()`) | `mana/*.json`: per build and 5 s step, the average mana % of max over 100 fights at 480 s, with the 25th and 75th percentile fight | mana_curves.py |
-| mana_summary | build_data.py (`mana_curves.datasets()`) | `mana/*.json`: when mana first drops below 15% (`lowPct`) (median, p25, p75, null when that fight quantile never does), share of fights that do, mana % at 60/180/300/480 s, spend and regen per second, and the 5k run's `secondsOomAvg`, Tto and mana at the end | mana_curves.py |
+| mana_summary | build_data.py (`mana_curves.datasets()`) | `mana/*.json`: when mana first drops below 15% (`lowPct`) (median, p25, p75, null when that fight quantile never does), share of fights that do, mana % at 60/170/300/480 s, spend and regen per second, and the 5k run's `secondsOomAvg`, Tto and mana at the end | mana_curves.py |
 | tooltips | build_data.py + tooltips.py | `forever_tt_cache` (Forever wowhead, Classic fallback), the tree's wowhead csvs, `db.json` (items, the tanks' and healers' synthetic items while a request still wears them, enchants), `sim/*/item*sets_pve.go`, `sim/*/forever_synthetic_trinkets.go`, Forever wiki, `racials.json`, talent trees | whcache.py |
 | talenttrees | build_data.py | `ui/core/talents/trees/<class>.json`, plus wowhead links from the tooltip cache | none |
 | treeart | build_data.py | the tree icons from `tools/forever_talents/client/<class>.json`, and backgrounds fetched from each tree's `backgroundUrl` | icon fetch |

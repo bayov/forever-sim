@@ -70,6 +70,12 @@ is optional: `tankheal.py run` makes it only with `TANKHEAL_PROBE=1`, and that i
 when a mode is mostly stale and a full re-sim of it would take well over 2h. It spends the same
 time again probing what it simmed.
 
+**The main fight length changed** (170 s since 2026-12-21, standards 46, and the published data can
+still be at 180 s): every DPS build has to be re-simmed. Compare `MAIN_SECS` in
+`tools/dps_report/dashpaths.py` with `fightSecs` in `ui/dps_report/data/builds.json`. When they
+differ, skip `hydrate` and `probe`, and take "Every build" below. A run or publish of only some builds
+stops, so one report never mixes two lengths.
+
 Tell the user the scope in one line before long runs.
 
 ## 2. Generate data
@@ -95,7 +101,7 @@ throwaway checks only, since `stale.mjs --record` then refuses those builds (REA
 - **No sims:** `hydrate`, `publish`.
 - **After a probe:** `pipeline.sh run <the ids it names>`, then `publish` the same ids. Run
   the probe with the binaries the run will use, after the requests are regenerated.
-- **Every build:** only when packs have no probes or an audit failed: `run`, then
+- **Every build:** only when packs have no probes, an audit failed or the main fight length changed: `run`, then
   `publish <every id>` (the line `run` prints; a bare `publish` records, packs and
   samples none of them), no hydrate (about 95 min on 4 cores). With Tanking and Healing too, prefer
   "Parallel full regeneration" below. For more than one class's worth, shard
@@ -130,7 +136,7 @@ for players, not taken from the docs: a new preset or boss needs its entry there
 stops on a missing one or on a tool or file word in anything the page shows (`tankheal.py` LEAK).
 
 Settings come from `orchestration/standards.md`: 20,000+ iterations, the generic boss,
-120 / 180 / 300 s, binaries rebuilt after the last gear or DB change (the stamp check enforces it).
+120 / 170 / 300 s, binaries rebuilt after the last gear or DB change (the stamp check enforces it).
 
 ### The Changes tab
 

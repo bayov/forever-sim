@@ -102,6 +102,9 @@ export function startReport(dash, events) {
   const asmKeysOf = (bid) => new Set((rowsOf('assumptions') || []).filter((a) => arr(a.builds).includes(bid)).map((a) => a.key));
   // the exact combination where it was simmed, else the single settings multiplied. est says it's the latter: an
   // estimate, since settings that touch the same preset can add up to more or less than their product.
+  // The length of the fight the main numbers come from (fightSecs in builds): 180s in reports from before 2026-12-21,
+  // 170s since. The lengths rows and the dps<length> column of assumption_dps are named by it.
+  const mainSecs = () => +(rowsOf('builds') || [])[0]?.fightSecs || 170;
   const asmCalc = (bid, L) => {
     const one = { x: 1, est: false };
     if (!asmOn) return one;
@@ -109,7 +112,7 @@ export function startReport(dash, events) {
     const ks = asmKeysOf(bid), sel = asmSel().filter(([k]) => ks.has(k));
     const idx = asmIdx().get(bid);
     if (!sel.length || !idx) return one;
-    const f = +L === 120 ? 'dps120' : +L === 300 ? 'dps300' : 'dps180';
+    const f = `dps${+L === 120 || +L === 300 ? +L : mainSecs()}`;
     const base = idx.get('');
     if (!base || !+base[f]) return one;
     const exact = idx.get(sel.map(([k, v]) => `${k}=${v}`).join('|'));
@@ -119,10 +122,10 @@ export function startReport(dash, events) {
     return { x, est: n > 1 };
   };
   const asmFactor = (bid, L) => asmCalc(bid, L).x;
-  const asmEst = (bid) => asmCalc(bid, 180).est;
+  const asmEst = (bid) => asmCalc(bid, mainSecs()).est;
   const ASM_EST = 'Estimated from the single settings; not simmed together.';
   const adjB = (b) => {
-    const { x, est } = asmCalc(b.id, 180);
+    const { x, est } = asmCalc(b.id, mainSecs());
     if (x === 1) return b;
     const o = { ...b, asmF: x, asmEst: est };
     for (const k of ['dps', 'se', 'p1', 'p10', 'p25', 'p50', 'p75', 'p90', 'p99', 'stdev', 'bestRaceDps', 'hordeDps', 'allianceDps']) if (o[k] != null) o[k] = +o[k] * x;
@@ -180,8 +183,8 @@ export function startReport(dash, events) {
   const store = (() => { try { return window.localStorage; } catch { return null; } })();
   const saved = (() => { try { return JSON.parse(store?.getItem('fv-state') || '{}'); } catch { return {}; } })();
   // "Duty" is off by default; it's showDuty rather than the old duty, which every earlier visit saved as on
-  const st = Object.assign({ mode: 'dps', mt: {}, tab: 'ranking', cls: 'All', role: 'All', fac: 'All', topN: 'all', defaults: false, best: false, sort: 'dps', len: '180', build: null, sample: 0, A: null, B: null, Ar: null, Av: null, Br: null, Bv: null, alwaysOn: true, hlLen: null, hlMana: null, distMode: 'bins', abilMetric: 'share', spreadSort: 'spread', auraOwner: 'All', rotRace: 'All', rsOpt: {}, rsFac: 'All', srFac: 'All', slFac: 'All', rrFac: 'All', rsRole: 'All', rsCls: 'All', rsSpec: 'All', setupHide: false, enc: false, showDuty: false, asm: {}, asmOpen: [], chUp: null, chCls: 'All', chVar: false, chSim: false }, saved);
-  st.len = '180'; // a fight length other than 180s is never restored: the page always opens on the main numbers
+  const st = Object.assign({ mode: 'dps', mt: {}, tab: 'ranking', cls: 'All', role: 'All', fac: 'All', topN: 'all', defaults: false, best: false, sort: 'dps', len: '', build: null, sample: 0, A: null, B: null, Ar: null, Av: null, Br: null, Bv: null, alwaysOn: true, hlLen: null, hlMana: null, distMode: 'bins', abilMetric: 'share', spreadSort: 'spread', auraOwner: 'All', rotRace: 'All', rsOpt: {}, rsFac: 'All', srFac: 'All', slFac: 'All', rrFac: 'All', rsRole: 'All', rsCls: 'All', rsSpec: 'All', setupHide: false, enc: false, showDuty: false, asm: {}, asmOpen: [], chUp: null, chCls: 'All', chVar: false, chSim: false }, saved);
+  st.len = ''; // a picked fight length is never restored: the page always opens on the main numbers (drawRanking sets it)
   st.chUp = null; // nor an older update: the Changes tab opens on the newest unless a link names one
   st.mode = 'dps'; // nor another mode: an address without one is DPS's, as it always was
   if (!st.mt || typeof st.mt !== 'object') st.mt = {};
@@ -1015,9 +1018,11 @@ export function startReport(dash, events) {
   const drawRanking = () => {
     const host = $('#rank-chart');
     classChips($('#rank-classes'), 'cls');
-    const lens = statusOf('lengths') === 'ok' ? [...new Set([180, ...rowsOf('lengths').map((r) => +r.secs)])].sort((a, b) => a - b).map(String) : ['180'];
+    const main = mainSecs();
+    if (!st.len && rowsOf('builds')) st.len = String(main);
+    const lens = [...new Set([main, ...(statusOf('lengths') === 'ok' ? rowsOf('lengths').map((r) => +r.secs) : [])])].sort((a, b) => a - b).map(String);
     seg($('#rank-len'), 'len', lens.map((v) => [v, v + 's']));
-    $('#rank-lenbar').classList.toggle('off', st.len !== '180');
+    $('#rank-lenbar').classList.toggle('off', !!st.len && +st.len !== main);
     seg($('#rank-sort'), 'sort', SORTS);
     seg($('#rank-role'), 'role', [['All', 'All roles'], ['Melee', 'Melee'], ['Ranged', 'Ranged'], ['Caster', 'Caster']]);
     // With a class picked, the roles it has no preset for are off. A class with one role shows that role, with the
@@ -1044,22 +1049,22 @@ export function startReport(dash, events) {
     if (!waitOr(host, ['builds', 'lengths'])) return;
     const builds = rankB(), lengths = rowsOf('lengths'), roles = roleOf();
     const L = +st.len;
-    $('#rank-sort').parentElement.hidden = L !== 180;
+    $('#rank-sort').parentElement.hidden = L !== main;
     const lenMap = new Map(lengths.filter((r) => r.secs === L).map((r) => [r.build, r]));
     let rows = builds.filter((b) => (st.cls === 'All' || b.class === st.cls) && (st.fac === 'All' || b.faction === st.fac) && (role === 'All' || roles.get(b.id) === role));
-    const val = (b) => (L === 180 ? b.dps : (lenMap.get(b.id)?.dps ?? 0) * asmFactor(b.id, L));
-    const sortKey = L === 180 ? st.sort : 'dps';
+    const val = (b) => (L === main ? b.dps : (lenMap.get(b.id)?.dps ?? 0) * asmFactor(b.id, L));
+    const sortKey = L === main ? st.sort : 'dps';
     const key = { dps: val, p10: (b) => b.p10, p90: (b) => b.p90, cv: (b) => -b.cv }[sortKey] || val;
     rows = rows.sort((a, b) => key(b) - key(a));
     if (best) { const seen = new Set(); rows = rows.filter((b) => !seen.has(b.class) && seen.add(b.class)); }
-    const max = d3.max(builds, (b) => Math.max(L === 180 ? b.p90 : 0, val(b))) * 1.02;
+    const max = d3.max(builds, (b) => Math.max(L === main ? b.p90 : 0, val(b))) * 1.02;
     const x = (v) => (100 * v / max) + '%';
     const top = d3.max(builds, val);
     if (!rows.length) { host.replaceChildren(el('p', { class: 'fv-note', text: 'No preset matches these filters.' })); return; }
     // A row within the sim's luck of the row shown above it, on the figure the list is sorted by: the mean (or the DPS
     // at the picked length), or the 10th or 90th percentile. Steadiest gets no mark, since the spread's error depends
     // on the shape of each preset's luckiest and unluckiest fights.
-    const figOf = { dps: (b) => [val(b), L === 180 ? b.se : (lenMap.get(b.id)?.se ?? 0) * asmFactor(b.id, L)], p10: (b) => [b.p10, PCT_SE * b.se], p90: (b) => [b.p90, PCT_SE * b.se] }[sortKey];
+    const figOf = { dps: (b) => [val(b), L === main ? b.se : (lenMap.get(b.id)?.se ?? 0) * asmFactor(b.id, L)], p10: (b) => [b.p10, PCT_SE * b.se], p90: (b) => [b.p90, PCT_SE * b.se] }[sortKey];
     const figName = { p10: '10th percentile', p90: '90th percentile' }[sortKey];
     const tieAbove = (i) => {
       if (!figOf || i === 0) return null;
@@ -1069,12 +1074,12 @@ export function startReport(dash, events) {
     host.replaceChildren(...rows.map((b, i) => {
       const v = val(b), tie = tieAbove(i);
       const valEl = el('span', { class: 'fv-row-val', text: f1(v) });
-      if (L === 180) mark(valEl, 'builds', 'dps', 'id=' + enc(b.id));
+      if (L === main) mark(valEl, 'builds', 'dps', 'id=' + enc(b.id));
       else mark(valEl, 'lengths', 'dps', `build=${enc(b.id)}&secs=${L}`);
       const gap = 100 * (1 - v / top);
-      const extra = L === 180 && sortKey === 'p10' ? `10th ${f1(b.p10)}` : L === 180 && sortKey === 'p90' ? `90th ${f1(b.p90)}` : L === 180 && sortKey === 'cv' ? `spread ${f2(b.cv)}%` : gap < 0.05 ? 'top' : `−${f1(gap)}%`;
+      const extra = L === main && sortKey === 'p10' ? `10th ${f1(b.p10)}` : L === main && sortKey === 'p90' ? `90th ${f1(b.p90)}` : L === main && sortKey === 'cv' ? `spread ${f2(b.cv)}%` : gap < 0.05 ? 'top' : `−${f1(gap)}%`;
       const track = el('div', { class: 'fv-track' }, el('span', { class: 'fv-bar', style: `width:${x(v)};background:${ccol(b.class)}` }));
-      if (L === 180) {
+      if (L === main) {
         track.append(el('span', { class: 'fv-whisk', style: `left:${x(b.p10)};width:calc(${x(b.p90)} - ${x(b.p10)})` }),
           el('span', { class: 'fv-box', style: `left:${x(b.p25)};width:calc(${x(b.p75)} - ${x(b.p25)})` }),
           el('span', { class: 'fv-med', style: `left:${x(b.p50)}` }));
@@ -1097,10 +1102,10 @@ export function startReport(dash, events) {
         const behind = gap < 0.05 ? el('span', { class: 'fv-tip-m', text: 'top' }) : tipDelta(-gap);
         const race = el('span', {}, raceIco(b.raceIcon), ` ${b.race}`);
         const se = lenMap.get(b.id)?.se;
-        const lines = L === 180
+        const lines = L === main
           ? [tipKey(f1(b.dps), 'DPS', `± ${f2(b.se)}`), tipGrid([['Rank', el('span', {}, `${rankOf(b, builds)} of ${builds.length} · `, behind)], ['10th–90th', `${f1(b.p10)}–${f1(b.p90)}`],
             ['Middle half', `${f1(b.p25)}–${f1(b.p75)}`], ['Spread', `${f2(b.cv)}%`], ['Race', race], isEnc(b) ? ['Boss', `${b.encounter} · advantaged`] : null, isDuty(b) ? [isPet(b) ? 'Pet' : 'Duty', dutyCostEl(b, builds)] : null])]
-          : [tipKey(f1(v), 'DPS', se != null ? `± ${f2(se)} at ${L}s` : `at ${L}s`), tipGrid([['vs 180s', el('span', {}, `${f1(b.dps)} · `, tipDelta(100 * (v / b.dps - 1)))], ['vs the top', behind], ['Race', race]])];
+          : [tipKey(f1(v), 'DPS', se != null ? `± ${f2(se)} at ${L}s` : `at ${L}s`), tipGrid([[`vs ${main}s`, el('span', {}, `${f1(b.dps)} · `, tipDelta(100 * (v / b.dps - 1)))], ['vs the top', behind], ['Race', race]])];
         if (tie) lines.push(tipNote('≈ ', tie));
         if (b.asmEst) lines.push(tipNote(ASM_EST));
         showTip(card, rr.left - cr.left + 30, rr.bottom - cr.top + 6, tipTitle(b.label, null, specIco(b, '')), lines, { hl: row, open: b.id, below: true });
@@ -1193,14 +1198,14 @@ export function startReport(dash, events) {
     const host = $('#lenchart');
     if (!waitOr(host, ['lengths', 'builds'])) return;
     const builds = visB(), lengths = rowsOf('lengths');
-    const by = d3.group(lengths, (r) => r.build);
+    const by = d3.group(lengths, (r) => r.build), main = mainSecs();
     const series = builds.map((b) => {
       const pts = (by.get(b.id) || []).sort((p, q) => p.secs - q.secs);
-      const base = pts.find((p) => p.secs === 180)?.dps || 1;
+      const base = pts.find((p) => p.secs === main)?.dps || 1;
       const on = st.cls === 'All' || b.class === st.cls;
-      return { id: b.id, name: b.label, color: ccol(b.class), op: on ? 0.9 : 0.08, pick: on, w: on && st.cls !== 'All' ? 2 : 1.5, dots: on && st.cls !== 'All', pts: pts.map((p) => ({ s: p.secs, v: (100 * p.dps * asmFactor(b.id, p.secs)) / (base * asmFactor(b.id, 180)), dps: p.dps * asmFactor(b.id, p.secs) })) };
+      return { id: b.id, name: b.label, color: ccol(b.class), op: on ? 0.9 : 0.08, pick: on, w: on && st.cls !== 'All' ? 2 : 1.5, dots: on && st.cls !== 'All', pts: pts.map((p) => ({ s: p.secs, v: (100 * p.dps * asmFactor(b.id, p.secs)) / (base * asmFactor(b.id, main)), dps: p.dps * asmFactor(b.id, p.secs) })) };
     }).sort((a, b) => a.op - b.op);
-    drawLenChart(host, series, { fmt: (v) => d3.format('.0f')(v) + '%', ref: 100, focus: true, open: true, hlId: st.hlLen, onPick: (id) => { st.hlLen = id; persist(); }, tipMain: (p) => [`${f1(p.dps)} DPS`, p.s === 180 ? null : el('span', {}, tipDelta(p.v - 100), ' vs 180s')] });
+    drawLenChart(host, series, { fmt: (v) => d3.format('.0f')(v) + '%', ref: 100, focus: true, open: true, hlId: st.hlLen, onPick: (id) => { st.hlLen = id; persist(); }, tipMain: (p) => [`${f1(p.dps)} DPS`, p.s === main ? null : el('span', {}, tipDelta(p.v - 100), ` vs ${main}s`)] });
   };
 
   // ---------- mana ----------
@@ -2316,8 +2321,9 @@ export function startReport(dash, events) {
     const host = $('#sp-len');
     host.setAttribute('data-source', 'lengths');
     if (!specWait(host, ['lengths'], b)) return;
+    const main = mainSecs();
     const pts = rowsOf('lengths').filter((r) => r.build === b.id).sort((p, q) => p.secs - q.secs).map((p) => ({ s: p.secs, v: p.dps, oom: p.oomSecs }));
-    drawLenChart(host, [{ name: b.build, color: ccol(b.class), dots: true, pts }], { h: 200, tipMain: (p) => [`${f1(p.v)} DPS`, p.s === 180 ? null : el('span', {}, tipDelta(100 * (p.v / b.dps - 1)), ' vs 180s')], tipRows: (p) => [p.oom > 0 ? ['Out of mana', `${f1(p.oom)}s`] : null] });
+    drawLenChart(host, [{ name: b.build, color: ccol(b.class), dots: true, pts }], { h: 200, tipMain: (p) => [`${f1(p.v)} DPS`, p.s === main ? null : el('span', {}, tipDelta(100 * (p.v / b.dps - 1)), ` vs ${main}s`)], tipRows: (p) => [p.oom > 0 ? ['Out of mana', `${f1(p.oom)}s`] : null] });
   };
 
   // ---------- rotation ----------
@@ -3004,7 +3010,7 @@ export function startReport(dash, events) {
   };
   $('#asm-reset').addEventListener('click', (e) => { e.stopPropagation(); st.asm = {}; persist(); hideTip(); render(); });
   const bName = (id) => (rowsOf('builds') || []).find((b) => b.id === id)?.build || id;
-  // Effects are each setting's change against the presets' own setting at 180s, from `sens`. A signed number takes
+  // Effects are each setting's change against the presets' own setting at the main length, from `sens`. A signed number takes
   // the ok or bad colour; a range over several presets runs from the smaller change to the larger, with a % on both ends
   // ("+3.9% to +4.2%") and a word unit only at the end ("+19 to +26 DPS").
   const SPEC_SHORT = { Retribution: 'Ret', Enhancement: 'Enh', Elemental: 'Ele', 'Beast Mastery': 'BM', Marksmanship: 'MM', Assassination: 'Assassin', Destruction: 'Destro', Demonology: 'Demo' };
@@ -3017,7 +3023,7 @@ export function startReport(dash, events) {
     return el('span', { class: 'fv-asm-eff' }, asmSigned(p, f, unit.startsWith(' ') ? '' : unit, eps), el('span', { class: 'fv-asm-to', text: ' to ' }), asmSigned(q, f, unit, eps));
   };
   const asmPcts = (a, sid, ids) => arr(a.sens).filter((x) => x.setting === sid && (!ids || ids.includes(x.build))).map((x) => +x.pct);
-  // how much an assumption can move a preset at 180s, for the order within a class and the size badge
+  // how much an assumption can move a preset at the main length, for the order within a class and the size badge
   const asmImpact = (a) => (a.status === 'live' ? d3.max(arr(a.sens), (x) => Math.abs(+x.pct)) || 0 : -1);
   const asmSize = (v) => (v >= 4 ? ['big', 'Big'] : v >= 1.5 ? ['med', 'Medium'] : v >= 0.05 ? ['small', 'Small'] : ['none', 'No effect']);
   // Related assumptions (a.group) stay together: groups by their biggest row's impact, then where the group starts
@@ -3053,10 +3059,10 @@ export function startReport(dash, events) {
   // The presets' setting is the default: what the ranking uses, and the expected value since the 2026-10-15 rulings.
   const asmMarks = (a, x) => [x.id === a.defaultSetting ? el('span', { class: 'def', text: ' · default' }) : null];
   // One table per assumption. Each cell answers "if the truth is this column, this row's spec changes by this much at
-  // 180s, against what the ranking shows now": a column per setting, a row per spec, the % in the ok or bad colour
+  // the main length, against what the ranking shows now": a column per setting, a row per spec, the % in the ok or bad colour
   // and the DPS under it. The presets' column is the zero point ("–") whichever column is picked, so the numbers never
   // shift. The column heads are the buttons that apply a setting.
-  const ASM_CAP = 'DPS change at 180s';
+  const asmCap = () => `DPS change at ${mainSecs()}s`;
   // A warning icon on a spec's changed cells when the assumption carries a note for its presets (warn), like a
   // rotation that wasn't retuned for the setting. The note shows on hover, or on a tap on a phone.
   const asmWarn = (a, ids) => {
@@ -3136,7 +3142,7 @@ export function startReport(dash, events) {
         const [sz, szText] = ref ? ['ref', ''] : asmSize(imp);
         const picked = cur !== a.defaultSetting;
         const hd = el('div', { class: 'fv-asm-hd' },
-          el('div', { class: 'fv-asm-lbl' }, el('b', { text: a.label }), asmBug(a), live ? el('span', { class: `fv-asm-size ${sz}`, title: `Changes a preset's DPS by up to ${f1(imp)}% at 180s`, text: szText }) : null),
+          el('div', { class: 'fv-asm-lbl' }, el('b', { text: a.label }), asmBug(a), live ? el('span', { class: `fv-asm-size ${sz}`, title: `Changes a preset's DPS by up to ${f1(imp)}% at ${mainSecs()}s`, text: szText }) : null),
           ref ? null : el('p', { class: 'fv-asm-short', text: a.short || a.description }));
         asmHover(hd, a.bug ? el('div', { class: 'fv-tip-title' }, el('b', { text: a.label }), asmBug(a)) : a.label, () => asmTip(a));
         d.append(el('div', { class: 'fv-asm-row' + (ref ? ' one' : ''), 'data-key': a.key, 'data-size': sz },
@@ -3144,7 +3150,7 @@ export function startReport(dash, events) {
           // A one-value row's answer is its short line, in the right column where the other rows show their table.
           ref ? el('div', { class: 'fv-asm-body' }, el('p', { class: 'fv-asm-answer', text: a.short || a.description }))
             : el('div', { class: 'fv-asm-body' },
-            live ? el('p', { class: 'fv-asm-cap', text: picked ? 'DPS change at 180s vs the default' : ASM_CAP }) : null,
+            live ? el('p', { class: 'fv-asm-cap', text: picked ? `${asmCap()} vs the default` : asmCap() }) : null,
             asmMatrix(a, cur, (id) => asmPick(a, id)),
             !live ? el('p', { class: 'fv-asm-cap', text: a.status === 'pending' ? 'Not simulated yet.' : 'No longer applies.' }) : null)));
       }

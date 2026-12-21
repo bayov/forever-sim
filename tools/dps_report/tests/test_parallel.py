@@ -5,6 +5,7 @@ No sims run: the main bench and the race sims are stand-ins whose outputs depend
 do (fixed seeds and splits), and the race sims finish in a shuffled order, as two at a time do.
 """
 import contextlib, hashlib, io, json, os, random, shutil, subprocess, sys, tempfile, time, unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
@@ -323,7 +324,9 @@ class Planner(unittest.TestCase):
 
     def test_dps_only_plan_of_some_ids(self):
         ids = ['priest__smite', 'priest__shadow', 'mage__frost']
-        pl = parallel.plan('r1', 'abc', modes=['dps'], dps_ids=ids, dps_n=2)
+        # the published report may still be at another fight length, which test_length.py covers
+        with mock.patch.object(parallel, 'check_partial', lambda ids: None):
+            pl = parallel.plan('r1', 'abc', modes=['dps'], dps_ids=ids, dps_n=2)
         self.assertEqual([s['session'] for s in pl['sessions']], ['dps-0', 'dps-1'])
         self.assertEqual(sorted(b for s in pl['sessions'] for b in s['ids']), sorted(ids))
         self.assertIn('--ids priest__smite,priest__shadow,mage__frost', pl['sessions'][0]['command'])

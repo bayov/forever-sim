@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dashpaths import D, TREE  # base dir and merged tree (env DASH_DIR / DASH_TREE)
 from race_override import tuned_kind, note as race_note  # noqa: E402
 import gear_doubt  # noqa: E402
+import rawstore  # noqa: E402
 OUT = os.path.join(D, 'data')
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
@@ -331,6 +332,7 @@ def tree_points(talents):
 
 
 outs = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(D, 'out', '*.json')))]
+main_secs = rawstore.main_secs(outs)  # stops when the builds were simmed at more than one main fight length
 for _o in outs:  # the request's meta file is the source of truth for text (it can change without a re-run)
     _mp = os.path.join(D, 'req', _o['id'] + '.meta.json')
     if os.path.exists(_mp):
@@ -635,7 +637,7 @@ def unship(t):
 for b in builds:
     b['summary'] = unship(b['summary'])
 
-# What each duty (or a pet variant's pet) costs: its base's DPS minus its own, at 180s.
+# What each duty (or a pet variant's pet) costs: its base's DPS minus its own, at the main fight length.
 _by_id = {b['id']: b for b in builds}
 for b in builds:
     if b['duty'] or b['pet']:
@@ -729,7 +731,7 @@ if wrows:
 
 # mana over a 480s fight (mana_curves.py)
 import mana_curves
-mana_rows, mana_summary = mana_curves.datasets()
+mana_rows, mana_summary = mana_curves.datasets(main_secs)
 if mana_summary:
     dump('mana', mana_rows)
     dump('mana_summary', mana_summary)
@@ -737,7 +739,7 @@ if mana_summary:
 # assumption scenarios (run_assumptions.py): assumptions, assumption_dps
 if os.path.exists(os.path.join(D, 'asm', 'results.jsonl')):
     import asm_data
-    asm_data.build(dump, builds)
+    asm_data.build(dump, builds, main_secs)
 
 # rotation: each preset's real APL as plain-English priority rows (rotation.py)
 import rotation

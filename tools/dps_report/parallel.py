@@ -196,6 +196,17 @@ def dps_split(ids, cap, shards=None):
     return n, out
 
 
+def check_partial(ids):
+    """A plan of some DPS builds only: stop when the published report, whose other builds the run keeps, was simmed at
+    another main fight length than the workers would sim (dashpaths.py MAIN_SECS), before any worker starts."""
+    built = json.load(open(os.path.join(ROOT, 'ui', 'dps_report', 'data', 'builds.json')))
+    every = set(req_ids())
+    old = sorted({b['fightSecs'] for b in built if b['id'] in every - set(ids)} - {dashpaths.MAIN_SECS})
+    if old:
+        sys.exit(f'the published builds were simmed at {"/".join(map(str, old))} s, and the report now sims {dashpaths.MAIN_SECS} s '
+                 f'(MAIN_SECS in dashpaths.py). The report can\'t compare builds at two lengths: plan every DPS build (no --ids)')
+
+
 def plan(run, commit, heal_groups=None, heal_presets=None, logs=(), modes=('dps', 'tank', 'heal'), dps_ids=None, dps_n=None):
     """The worker sessions of a run: [{'session', 'mode', 'presets' or 'ids', 'main', 'carriesFrom', 'estimate', 'command'}]."""
     import tankheal
@@ -215,6 +226,7 @@ def plan(run, commit, heal_groups=None, heal_presets=None, logs=(), modes=('dps'
                              'estimate': round(MAIN_S['heal'] + wall([cost[s] for s in g])), 'command': cmd(name, *more)})
     if 'dps' in modes:
         ids = list(dps_ids) if dps_ids else req_ids()
+        check_partial(ids + [b for b in req_ids() if dps_meta(b).get('baseBuild') in ids])
         cap = max([s['estimate'] for s in sessions] or [DPS_ALONE_S])  # no DPS shard longer than the longest other session
         n, shards = dps_split(ids, cap, dps_n)
         more = ['--ids', ','.join(ids)] if dps_ids else []

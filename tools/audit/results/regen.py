@@ -1,6 +1,6 @@
 # Usage: python3 regen.py > drift_report.txt
 # Drift check: rebuilds every tools/dps_report/req/<id>.json in AUDIT_TREE with mksettings from its meta (spec mapped from the
-# id, gearSet, apl, talents, race, 180 s), then prints the field-by-field differences against the committed request, ignoring
+# id, gearSet, apl, talents, race, the report's fight length), then prints the field-by-field differences against the committed request, ignoring
 # simOptions and duration. Compare the output with orchestration/audit/ref/results/drift_report.txt.
 # Env: AUDIT_TREE (default: this repo), AUDIT_WORK (default ${TMPDIR:-/tmp}/audit-results; regenerated JSON goes to
 #      $AUDIT_WORK/drift/), AUDIT_BIN (dir holding mksettings; default $AUDIT_WORK/bin, built by build.sh).
@@ -10,6 +10,8 @@ TREE=os.environ.get('AUDIT_TREE') or os.path.abspath(os.path.join(D,'..','..','.
 WORK=os.environ.get('AUDIT_WORK') or os.path.join(os.environ.get('TMPDIR','/tmp'),'audit-results')
 BIN=os.environ.get('AUDIT_BIN') or os.path.join(WORK,'bin')
 os.makedirs(os.path.join(WORK,'drift'),exist_ok=True)
+sys.path.insert(0,os.path.join(TREE,'tools/dps_report'))
+from dashpaths import MAIN_SECS
 os.chdir(TREE)
 META={}
 def spec_for(m):
@@ -49,7 +51,7 @@ IGN=re.compile(r'(simOptions|duration|durationVariation)')
 for f in sorted(glob.glob('tools/dps_report/req/*.meta.json')):
     m=json.load(open(f)); i=m['id']; sp=spec_for(m)
     out=os.path.join(WORK,'drift',i+'.regen.json')
-    r=subprocess.run([os.path.join(BIN,'mksettings'),'-spec',sp,'-gear',m['gearSet'],'-apl',m['apl'],'-talents',m['talents'],'-race',m['race'],'-duration','180','-out',out],capture_output=True,text=True)
+    r=subprocess.run([os.path.join(BIN,'mksettings'),'-spec',sp,'-gear',m['gearSet'],'-apl',m['apl'],'-talents',m['talents'],'-race',m['race'],'-duration',str(MAIN_SECS),'-out',out],capture_output=True,text=True)
     if r.returncode: print(f'## {i} spec={sp} MKSETTINGS FAIL: {r.stderr.strip()[:200]}'); continue
     a=flat(json.load(open(f.replace('.meta.json','.json')))); b=flat(json.load(open(out)))
     diffs=[]

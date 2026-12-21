@@ -470,11 +470,10 @@ export const OtherDefaults = {
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 3 minute fight, and
+// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 2:50 fight, and
 // the default buffs, debuffs and consumes.
 const level60Encounter = Encounter.create({
-	duration: 180,
-	durationVariation: 20,
+	...PresetUtils.LEVEL_60_FIGHT,
 	executeProportion20: 0.2,
 	executeProportion25: 0.25,
 	executeProportion35: 0.35,
@@ -563,7 +562,7 @@ const buildCommon = {
 export const PresetBuildLevel60Frostfire = PresetUtils.makePresetBuild('Frostfire', {
 	...buildCommon,
 	distanceFromTarget: DistanceFrostfire,
-	tooltip: 'Level 60 Human Frostfire on the synthetic Phase 1 gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Human Frostfire on the synthetic Phase 1 gear, in a 2:50 raid fight.',
 	talents: TalentsLevel60Frostfire,
 	rotation: APLLevel60Frostfire,
 	race: Race.RaceHuman,
@@ -571,7 +570,7 @@ export const PresetBuildLevel60Frostfire = PresetUtils.makePresetBuild('Frostfir
 export const PresetBuildLevel60Frost = PresetUtils.makePresetBuild('Frost', {
 	...buildCommon,
 	distanceFromTarget: DistanceFrost,
-	tooltip: 'Level 60 Skyborne High Order Frost on the synthetic Phase 1 gear, in a 3 minute raid fight, with a Major Spellblasting Potion.',
+	tooltip: 'Level 60 Skyborne High Order Frost on the synthetic Phase 1 gear, in a 2:50 raid fight, with a Major Spellblasting Potion.',
 	encounter: EncounterLevel60Frost,
 	talents: TalentsLevel60Frost,
 	rotation: APLLevel60Frost,
@@ -581,7 +580,7 @@ export const PresetBuildLevel60Frost = PresetUtils.makePresetBuild('Frost', {
 export const PresetBuildLevel60Fire = PresetUtils.makePresetBuild('Fire', {
 	...buildCommon,
 	distanceFromTarget: DistanceFire,
-	tooltip: 'Level 60 Human Fire on the synthetic Phase 1 gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Human Fire on the synthetic Phase 1 gear, in a 2:50 raid fight.',
 	talents: TalentsLevel60Fire,
 	rotation: APLLevel60Fire,
 	race: Race.RaceHuman,
@@ -589,7 +588,7 @@ export const PresetBuildLevel60Fire = PresetUtils.makePresetBuild('Fire', {
 export const PresetBuildLevel60Arcane = PresetUtils.makePresetBuild('Arcane', {
 	...buildCommon,
 	distanceFromTarget: DistanceArcane,
-	tooltip: 'Level 60 Gnome Arcane on the synthetic Phase 1 gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Gnome Arcane on the synthetic Phase 1 gear, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticArcaneHitMinus1,
 	talents: TalentsLevel60Arcane,
 	rotation: APLLevel60Arcane,

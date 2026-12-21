@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """run_build.py <id> : sims one build's request ($DASH_DIR/req/<id>.json) and writes $DASH_DIR/out/<id>.json.
 
-Main run: 180 s, 20k iterations, seed 1, all values saved (distribution), first iteration logged.
+Main run: MAIN_SECS (170 s, dashpaths.py), 20k iterations, seed 1, all values saved (distribution), first iteration logged.
 Race sweep: every race the class can be, seed 1, each other race with its own rotation and gear where
 req/races/<id>.<Race>.json gives them (race_override.py, standards 29), at the fights the race luck goal needs
 (adaptive.py: a 2k pilot, then up to 40k).
-Fight lengths: 60/120/180/300/480 s, 5k iterations, preset race.
+Fight lengths: 60, 120, MAIN_SECS, 300 and 480 s, 5k iterations, preset race.
 Sample fights: of seeds 1..30, the ones nearest the 10th, 50th and 90th percentile, logged and parsed into a compact timeline.
 
 Iteration i of a run with seed 1 is the fight a one-iteration run with seed 1+i would sim (the sim reseeds every
@@ -14,7 +14,7 @@ Neither is simmed again.
 """
 import json, os, re, subprocess, sys, tempfile, copy, math
 
-from dashpaths import D, BIN, TREE, RNG  # base dir, binaries, merged tree (env DASH_DIR / DASH_BIN / DASH_TREE)
+from dashpaths import D, BIN, TREE, RNG, MAIN_SECS  # base dir, binaries, merged tree (env DASH_DIR / DASH_BIN / DASH_TREE)
 import race_override
 import adaptive
 CLI = os.path.join(BIN, 'wowsimcli')
@@ -32,7 +32,7 @@ CLASS_RACES = {
     'Druid': ['NightElf', 'SkyborneHighOrder', 'Tauren', 'SkyborneWindshaper'],
 }
 HORDE = {'Orc', 'Undead', 'Tauren', 'Troll', 'SkyborneWindshaper'}
-LENGTHS = [60, 120, 180, 300, 480]
+LENGTHS = [60, 120, MAIN_SECS, 300, 480]
 
 
 def run(req, iters, seed, debug=False, save_all=False, race=None, duration=None, names=None, log_all=False, replay=None):
@@ -220,8 +220,17 @@ def unit_actions(unit, iters, avgdur, owner):
     return rows
 
 
-def main(bid):
+def load_request(bid):
+    """The build's request, which must be a fight of the main length: the page compares every build at one length."""
     req = json.load(open(os.path.join(D, 'req', bid + '.json')))
+    secs = req['encounter'].get('duration')
+    if secs != MAIN_SECS:
+        sys.exit(f"req/{bid}.json is a {secs} s fight, but the report's main fight is {MAIN_SECS} s (MAIN_SECS in dashpaths.py)")
+    return req
+
+
+def main(bid):
+    req = load_request(bid)
     meta = json.load(open(os.path.join(D, 'req', bid + '.meta.json')))
     names = os.path.join(D, 'names', bid + '.tsv')
     os.makedirs(os.path.dirname(names), exist_ok=True)
@@ -329,9 +338,11 @@ def race_sweep(req, bid, meta, allv, main):
 
 
 def resample(bid):
-    req = json.load(open(os.path.join(D, 'req', bid + '.json')))
+    req = load_request(bid)
     path = os.path.join(D, 'out', bid + '.json')
     out = json.load(open(path))
+    if out['setup']['encounter'].get('duration') != MAIN_SECS:  # the sample fights are picked by the main run's percentiles
+        sys.exit(f'{bid}: its main run is at another fight length than {MAIN_SECS} s, so run the whole build again')
     pct = out['main']['pct']
     rolls = []
     for seed in range(1, 31):

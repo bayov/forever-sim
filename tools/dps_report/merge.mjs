@@ -46,6 +46,18 @@ const by = byIdx >= 0 ? rest[byIdx + 1] : 'Claude (forever-sim)';
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 
+// Every build must be simmed at one main fight length (dashpaths.py MAIN_SECS), or the page would compare two: checked
+// before anything is written.
+if (fs.existsSync(path.join(from, 'builds.json'))) {
+	const fresh = readJson(path.join(from, 'builds.json'));
+	const ids = new Set(fresh.map(b => b.id));
+	const secs = new Set([...readJson(path.join(dataDir, 'builds.json')).filter(b => !ids.has(b.id)), ...fresh].map(b => b.fightSecs));
+	if (secs.size > 1) {
+		console.error(`Not merged: the builds would be at different fight lengths (${[...secs].join(' and ')} s). Re-sim every build instead.`);
+		process.exit(1);
+	}
+}
+
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.json'))) {
 	const id = file.slice(0, -5);
 	if (!(id in manifest)) {

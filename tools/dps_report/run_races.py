@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """run_races.py: race scenario sims for the dashboard's Races tab.
 
-For every preset and every race its class can be (180 s, seed 1, the preset's settings otherwise), on top of the race
+For every preset and every race its class can be (the request's fight, seed 1, the preset's settings otherwise), on top of the race
 sweep run_build.py already did, each against the race's sweep fights at the fights the racial luck goal needs
 (adaptive.py: a 1k pilot, then up to 40k; a row's pse is its paired error against the race):
   off            the race's base stats only: every racial left out (DASH_RACIALS_OFF=all)

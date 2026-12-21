@@ -499,12 +499,11 @@ export const OtherDefaults = {
 
 // The level 60 raid setup: the sim's default boss (level 63, 3731 armor) as type Unknown, the
 // generic boss of standards 19, so no creature-type bonus applies (Exorcism and Holy Wrath do
-// nothing on it), a 3 minute fight, and the default buffs, debuffs and consumes.
+// nothing on it), a 2:50 fight, and the default buffs, debuffs and consumes.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 	'Generic boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -539,7 +538,7 @@ export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 // paladin. The duty builds follow their base builds.
 export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Ret twist', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead on the synthetic Phase 1 gear with the Ret twist talents and rotation, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Undead on the synthetic Phase 1 gear with the Ret twist talents and rotation, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticHitMinus3,
 	talents: TalentsLevel60,
 	rotation: APLLevel60,

@@ -410,13 +410,12 @@ export const OtherDefaults = {
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the sim's default boss (level 63, 3731 armor, type Unknown: a generic boss), a 3 minute
+// The level 60 raid setup: the sim's default boss (level 63, 3731 armor, type Unknown: a generic boss), a 2:50
 // fight, and the default buffs, debuffs and consumes, like the enhancement shaman's.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 	'Generic boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -473,7 +472,7 @@ export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 // Level 60 at 120 / 180 / 300 sec: 944.7 / 948.7 / 946.0; Level 60 + Holy 902.3 / 906.6 / 873.9.
 export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Shadow', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead on the synthetic Phase 1 gear with the Shadow rotation, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Undead on the synthetic Phase 1 gear with the Shadow rotation, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60,
 	rotation: APLLevel60,

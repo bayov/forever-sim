@@ -19,6 +19,11 @@ import (
 	googleProto "google.golang.org/protobuf/proto"
 )
 
+// DefaultFightSeconds is the fight length of a search that gives none, the DPS Report's
+// (tools/dps_report/dashpaths.py MAIN_SECS): 170 seconds since 2026-12-21, when Hyjal's nerf brought
+// the median kill down to 2:47. It was 180 before.
+const DefaultFightSeconds = 170
+
 // Fight is the encounter a run's single-player sims use.
 type Fight struct {
 	Duration          float64

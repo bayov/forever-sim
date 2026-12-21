@@ -2,7 +2,7 @@
 """weights.py <id>...: stat weights for each build ($DASH_DIR/req/<id>.json) into $DASH_DIR/weights/<id>.json.
 
 Each stat is added as a bonus stat (it goes through the same path as gear, so Forever's hit and crit
-unification and every stat multiplier apply), simmed at 180 s with the same seed and iteration count as
+unification and every stat multiplier apply), simmed at the request's fight length with the same seed and iteration count as
 the baseline, and the DPS change is divided by the amount added. Hit is also measured downward, since a
 build at the hit cap gains nothing from more but loses from less.
 

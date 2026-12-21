@@ -733,7 +733,7 @@ party are interchangeable. Dark Inspiration has a given form since M1b but isn't
 - **The creature type** picks the encounter variants in the pool (vs Humanoid, Undead, Dragonkin): a variant
   joins only when the boss's type matches.
 - **Length.** It can be set two ways (the user, 2026-10-29):
-  - **A fixed duration**, with the report's 180 ± 20 seconds as the default.
+  - **A fixed duration**, with the report's 170 ± 20 seconds as the default.
   - **The bosses' health**, set on the encounter, since no preset has Forever's numbers yet. The fight
     ends when every boss is dead, each one dying on its own (`sim/core/target_death.go`). A health fight
     has no duration variation. Before B the variation still moved the end of fight every rotation sees, and

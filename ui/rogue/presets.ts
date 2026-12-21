@@ -501,14 +501,13 @@ export const OtherDefaults = {
 //                                 Level 60
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the generic boss (level 63, 3731 armor, no creature type), a 3 minute
+// The level 60 raid setup: the generic boss (level 63, 3731 armor, no creature type), a 2:50
 // fight, and the default buffs, debuffs and consumes above.
 const level60Encounter = (name: string, mobType: MobType, consumes = P1Consumes) =>
 	PresetUtils.makePresetEncounter(
 		name,
 		Encounter.create({
-			duration: 180,
-			durationVariation: 20,
+			...PresetUtils.LEVEL_60_FIGHT,
 			executeProportion20: 0.2,
 			executeProportion25: 0.25,
 			executeProportion35: 0.35,
@@ -669,7 +668,7 @@ export const PresetBuildLevel60SealFateDaggers = level60Build(
 );
 export const PresetBuildLevel60CombatSwords = level60Build(
 	'Combat Swords',
-	'Level 60 Undead Combat Sinister Strike on a slow synthetic Phase 1 axe and a mace off hand, in a 3 minute raid fight.',
+	'Level 60 Undead Combat Sinister Strike on a slow synthetic Phase 1 axe and a mace off hand, in a 2:50 raid fight.',
 	GearLevel60SyntheticSwordsHitPlus2,
 	TalentsLevel60CombatSwords,
 	ROTATION_PRESET_LEVEL60_COMBAT_SWORDS,

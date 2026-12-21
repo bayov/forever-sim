@@ -25,13 +25,13 @@ import (
 // so an item gets the line only when its use is worth more than useMinGain more against the 4
 // mobs than against the boss.
 //
-// Uses on a boss. The user's fights are DUR long (240s since 2026-12-11), but a use counts for
+// Uses on a boss. The user's fights are DUR long (170s since 2026-12-21), but a use counts for
 // what it adds on the -use-dur fight (90s), for the short pulls and the 30s equip cooldown a
 // swapped in usable item gets. On a boss we have the item on from the pull and the fight is long,
-// so with -use-boss-dur 240 an item with a use gets the conditional rank "vs boss" too. Its use
+// so with -use-boss-dur 170 an item with a use gets the conditional rank "vs boss" too. Its use
 // counts on a fight of that length, against the same one boss, and the rest of the score stays at
-// -durs. A long cooldown use can be worth less on the longer fight (one press in 90s, but only two
-// in 240s), so the item gets the line only when its use is worth more than useMinGain more there,
+// -durs. A long cooldown use can be worth less on the longer fight (one press in 90s, and
+// still one in 170s), so the item gets the line only when its use is worth more than useMinGain more there,
 // as for the mobs.
 
 // useMinGain is how much more a use must be worth under a use condition ("vs N mobs", "vs boss")

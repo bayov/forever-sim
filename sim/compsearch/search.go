@@ -40,7 +40,7 @@ func Defaults(req *proto.CompSearchRequest) {
 		e.Name = "Generic"
 	}
 	if e.Duration == 0 {
-		e.Duration = 180
+		e.Duration = DefaultFightSeconds
 		if e.DurationVariation == 0 {
 			e.DurationVariation = 20
 		}

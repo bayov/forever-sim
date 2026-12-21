@@ -116,8 +116,9 @@ def r1(v):
     return None if v is None or math.isinf(v) else round(v, 1)
 
 
-def datasets():
-    """(mana, mana_summary) rows from $DASH_DIR/mana/*.json."""
+def datasets(main):
+    """(mana, mana_summary) rows from $DASH_DIR/mana/*.json. main: the report's main fight length, whose mana the summary
+    holds next to the 60, 300 and 480 s ones (`pctAt<main>`)."""
     curve, summary = [], []
     folder = os.path.join(D, 'mana')
     if not os.path.isdir(folder):
@@ -135,7 +136,7 @@ def datasets():
         summary.append({'build': b['id'], 'fights': b['fights'], 'dur': b['dur'], 'maxMana': round(b['maxMana']),
                         'lowAt': r1(q(low, 0.5)), 'lowAtP25': r1(q(low, 0.25)), 'lowAtP75': r1(q(low, 0.75)),
                         'lowPct': LOW, 'shareLow': r1(100 * sum(1 for v in low if not math.isinf(v)) / len(low)),
-                        'pctAt60': at(60), 'pctAt180': at(180), 'pctAt300': at(300), 'pctAt480': at(b['dur']),
+                        'pctAt60': at(60), f'pctAt{main}': at(main), 'pctAt300': at(300), 'pctAt480': at(b['dur']),
                         'minPct': min(r['pct'] for r in curve if r['build'] == b['id']),
                         'spentPerSec': r1(b['spentPerSec']), 'gainedPerSec': r1(b['gainedPerSec']),
                         'oomSecs': r1(b['oomSecs']), 'tto': r1(b['tto']), 'manaEnd': round(b['manaEnd'])})
@@ -143,7 +144,8 @@ def datasets():
 
 
 def write_data():
-    curve, summary = datasets()
+    import rawstore
+    curve, summary = datasets(rawstore.main_secs())
     os.makedirs(os.path.join(D, 'data'), exist_ok=True)
     for name, rows in (('mana', curve), ('mana_summary', summary)):
         p = os.path.join(D, 'data', name + '.json')

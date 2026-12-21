@@ -2234,7 +2234,7 @@ export class CompEditor {
 	// search's length, its health for a health fight, its creature type and its natural flask zone.
 	private searchEncounter(e: CompEncounter): { encounter: EncounterProto; boss: Boss } {
 		const encounter = EncounterProto.clone(this.data!.encounter);
-		encounter.duration = e.duration || 180;
+		encounter.duration = e.duration || 170;
 		encounter.durationVariation = e.durationVariation;
 		encounter.useHealth = e.useHealth;
 		encounter.naturalFlaskZone = e.naturalFlaskZone;

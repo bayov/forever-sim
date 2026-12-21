@@ -5,11 +5,11 @@ Binary: $DASH_BIN/wowsimcli, which reads the DASH_ASSUME knobs (report switches,
 DASH_ASSUME it is the plain sim (check with PLAIN_CLI=<a wowsimcli from another commit> run_assumptions.py --identical).
 
 Per build an assumption touches, seed 1, the build's request (req/<id>.json) otherwise:
-  base      no knob set: 180 s at 20k iterations, 120 and 300 s at 5k
+  base      no knob set: MAIN_SECS (170 s, dashpaths.py) at 20k iterations, 120 and 300 s at 5k
   single    one assumption at one non-default setting, the same three runs
-  grid      builds with 3 or fewer assumptions: every combination of two or more non-default settings, 180 s
-  check     builds with more: 12 random combinations, 180 s, to measure the multiplicative combination's error
-Every 180 s run but the base sims at the fights the assumption luck goal needs (adaptive.py: a 1k pilot, then up to
+  grid      builds with 3 or fewer assumptions: every combination of two or more non-default settings, MAIN_SECS
+  check     builds with more: 12 random combinations, MAIN_SECS, to measure the multiplicative combination's error
+Every MAIN_SECS run but the base sims at the fights the assumption luck goal needs (adaptive.py: a 1k pilot, then up to
 40k), paired with the base's fights: its DPS is the base's plus the paired difference, and pse that difference's error.
 A setting with the ice_lance edit runs the preset rotation and one with Ice Lance on every Fingers of Frost charge, and keeps
 the better (no setting uses it now: the Frost and Frostfire presets cast Ice Lance themselves). A setting with the
@@ -23,7 +23,7 @@ for its Stamina. An edit can set several request fields at once, ';'-separated: 
 asm_apls/<id>.<name>.apl.json, talents=<string> sets the talents and distance=<yards> the distance from the target
 (mage_cone_of_cold sets the APL, the preset's rotation with a Cone of Cold line after Missile Barrage, and the distance).
 Results append to asm/results.jsonl keyed (build, combo, secs, rot), so a rerun only does what is missing.
-The base rows are the same sims run_build.py ran (seed 1: the main 180 s run at 20k, the 120 and 300 s lengths at 5k,
+The base rows are the same sims run_build.py ran (seed 1: the main run at 20k, the 120 and 300 s lengths at 5k,
 and with no DASH_ASSUME the binary runs the plain sim), so they are copied from out/<id>.json when it
 is newer than the request. ASM_REUSE_OUT=0 sims them again.
 Every run first checks that each DASH_ASSUME key a setting sets is named in the sim code (sim/**/*.go without the tests).
@@ -33,7 +33,7 @@ import copy, itertools, json, math, os, random, subprocess, sys, tempfile, threa
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dashpaths import D, BIN, TREE, RNG  # noqa: E402
+from dashpaths import D, BIN, TREE, RNG, MAIN_SECS  # noqa: E402
 from assumptions_def import A  # noqa: E402
 import adaptive  # noqa: E402
 import build_bins  # noqa: E402
@@ -158,13 +158,13 @@ def fights(req, env, seed, count):
     return r['raidMetrics']['parties'][0]['players'][0]['dps'].get('allValues', [])
 
 
-def at180(bid, req, env, kind):
-    """A 180 s row against the build's base, at the fights the assumption luck goal needs (adaptive.py): the base is the
+def at_main(bid, req, env, kind):
+    """A MAIN_SECS row against the build's base, at the fights the assumption luck goal needs (adaptive.py): the base is the
     main run's 20k fights, a setting a pilot of PILOT fights of both, then both topped up to N from the pilot's paired
     spread. Its DPS is the base's plus the paired difference; pse is the difference's error."""
     def at(r):
         r = copy.deepcopy(r)
-        r['encounter']['duration'] = 180
+        r['encounter']['duration'] = MAIN_SECS
         return r
     req, (breq, benv) = at(req), request(bid, (), 'preset')
     breq = at(breq)
@@ -230,7 +230,9 @@ def base_from_out(bid):
     if os.environ.get('ASM_REUSE_OUT') == '0' or not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(req):
         return {}
     o = json.load(open(path))
-    rows = {180: (o['main']['iters'], o['main']['dps'], o['main']['se'])}
+    if o['setup']['encounter'].get('duration') != MAIN_SECS:
+        return {}  # simmed at another main length
+    rows = {MAIN_SECS: (o['main']['iters'], o['main']['dps'], o['main']['se'])}
     for x in o.get('lengths', []):
         if x['secs'] in (120, 300):
             rows[x['secs']] = (5000, x['dps'], x['se'])
@@ -247,15 +249,15 @@ def main(ids):
             done.add((x['build'], x['combo'], x['secs'], x['rot']))
     jobs = []
     for bid in ids:
-        if keys_for(bid) and (bid, '', 180, 'preset') not in done:
+        if keys_for(bid) and (bid, '', MAIN_SECS, 'preset') not in done:
             copied = base_from_out(bid)
             with open(RES, 'a') as fh:
                 for secs, (iters, d, se) in sorted(copied.items()):
-                    if (bid, '', secs, 'preset') not in done and iters == (20000 if secs == 180 else 5000):
+                    if (bid, '', secs, 'preset') not in done and iters == (20000 if secs == MAIN_SECS else 5000):
                         fh.write(json.dumps({'build': bid, 'combo': '', 'kind': 'base', 'secs': secs, 'iters': iters, 'rot': 'preset', 'dps': round(d, 3), 'se': round(se, 3)}) + '\n')
                         done.add((bid, '', secs, 'preset'))
         for b, combo, kind in tasks(bid):
-            lens = [(180, 20000)] + ([(120, 5000), (300, 5000)] if kind in ('base', 'single') else [])
+            lens = [(MAIN_SECS, 20000)] + ([(120, 5000), (300, 5000)] if kind in ('base', 'single') else [])
             for secs, iters in lens:
                 for rot in rots(combo):
                     if (b, combo_str(combo), secs, rot) not in done:
@@ -268,8 +270,8 @@ def main(ids):
         b, combo, kind, secs, iters, rot = j
         req, env = request(b, combo, rot)
         try:
-            if secs == 180:
-                row = at180(b, req, env, kind)
+            if secs == MAIN_SECS:
+                row = at_main(b, req, env, kind)
             else:
                 dps, se = run(req, env, iters, secs)
                 row = {'iters': iters, 'dps': dps, 'se': se}

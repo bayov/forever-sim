@@ -48,7 +48,7 @@ const defaultState = (): FormState => ({
 	fixedDps: [],
 	boss: 'Generic',
 	useHealth: false,
-	duration: 180,
+	duration: 170, // the DPS Report's fight (tools/dps_report/dashpaths.py MAIN_SECS)
 	variation: 20,
 	bossHealth: 2_000_000,
 	horde: true,

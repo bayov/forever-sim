@@ -39,7 +39,7 @@ on top of it (UPDATED 2026-11-24: it used to keep the faction set alone, so Dwar
 bonus stats swap against the faction set alone; a loss keeps the faction set without the bonus stats.
 
 A swap that takes hit away (a race over the cap: a lower step, or the bonus stats) is simmed at that race with the
-preset's gear and with the swap (180 s, seed 1, 20,000 iterations, both with the same seed, so the fights pair up: the
+preset's gear and with the swap (MAIN_SECS, seed 1, 20,000 iterations, both with the same seed, so the fights pair up: the
 error is the standard error of the per-fight difference) and kept where it gains at least 2 standard errors: dual
 wielders' extra hit still lowers their white misses, so it can lose. A higher step (a race under the cap) is kept by
 the rule, without a sim: the race's spells and yellow attacks miss more without it.
@@ -62,7 +62,7 @@ import glob, json, math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dashpaths import D, BIN, TREE  # noqa: E402
+from dashpaths import D, BIN, TREE, MAIN_SECS  # noqa: E402
 from run_build import CLASS_RACES, run  # noqa: E402
 import race_override  # noqa: E402
 
@@ -337,7 +337,7 @@ def hit_text(p):
 
 def gear_record(p, eq, iters):
     """The override keys for a kept swap: (gear keys, note, gain or None, how)."""
-    gain = ({'dps': p['gain'], 'se': p['se'], 'iterations': iters, 'seed': 1, 'duration': 180} if 'gain' in p else None)
+    gain = ({'dps': p['gain'], 'se': p['se'], 'iterations': iters, 'seed': 1, 'duration': MAIN_SECS} if 'gain' in p else None)
     pair = (f" {p['race']} {p['dpsPreset']:.1f} with the preset's gear, {p['dpsSwap']:.1f} with the swap; gain.se is the "
             f"paired error (the same seeded fights), {p['seUnpaired']:.2f} unpaired." if gain else '')
     if eq and p.get('faction'):
@@ -428,7 +428,7 @@ def main(args):
             elif p.get('faction'):  # the other faction's set, by the rule; a Dwarf's excess hit traded on top of it
                 if p.get('bonusStats'):
                     rq = at_race(req, race)  # req wears the faction set (plan)
-                    rq['encounter']['duration'] = 180
+                    rq['encounter']['duration'] = MAIN_SECS
                     base, swap, gain, se, se_unpaired = paired(rq, p['bonusStats'], iters)
                     p.update({'dpsPreset': round(base, 2), 'dpsSwap': round(swap, 2), 'gain': round(gain, 2),
                               'se': round(se, 2), 'seUnpaired': round(se_unpaired, 2), 'bonusKept': gain >= 2 * se})
@@ -442,7 +442,7 @@ def main(args):
                 p.update({'keep': True, 'note': describe_step(p)})  # under the cap: the higher step by the rule
             else:
                 rq = at_race(req, race)
-                rq['encounter']['duration'] = 180
+                rq['encounter']['duration'] = MAIN_SECS
                 base, swap, gain, se, se_unpaired = paired(rq, p.get('bonusStats'), iters, eq)
                 p.update({'dpsPreset': round(base, 2), 'dpsSwap': round(swap, 2), 'gain': round(gain, 2), 'se': round(se, 2),
                           'seUnpaired': round(se_unpaired, 2),

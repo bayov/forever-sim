@@ -229,7 +229,7 @@ With `-use-dur` (`tools/rotopt/use_values.go`) a set is scored in two parts (use
     score(S) = DPS at -durs of S with every use off + the sum of useValue(i, S) over S's uses
     useValue(i, S) = DPS at -use-dur of S - the same with only i's use off
 
-The Phase 0 list scores at 180s with a 90s `-use-dur`. Everything but the uses counts on 180s,
+A list scores at 170s with a 90s `-use-dur`. Everything but the uses counts on 170s,
 because there's little or no time to regen mana between the user's fights. The uses count on 90s,
 pressed at the pull as the APL's `autocastOtherCooldowns` does. The user's level 60 dungeon fights
 are short, an addon swaps trinkets between them, and swapping a usable item in puts it on a 30s
@@ -244,7 +244,7 @@ never castable.
 
 The use values of a set depend mostly on which uses it holds, so we measure them once for each
 group of uses and reuse them for every set with the same uses. An option without a use then costs
-only its run at 180s, and an option with a use adds the 90s runs of its group (one with every use
+only its run at 170s, and an option with a use adds the 90s runs of its group (one with every use
 pressed, and one for each use with it off). Each ranking measures its base set's values on the
 base itself. The 90s runs are at `-use-iters` (20000) with labeled random numbers (below).
 
@@ -312,15 +312,15 @@ of the trinkets and to the effects pass.
 
 A use counts on the `-use-dur` fight (90s), for the short pulls and the 30s equip cooldown a
 swapped in usable item gets. On a boss we wear the item from the pull, and the fight is as long as
-the list's (240s, user, 2026-12-11). So with `-use-boss-dur 240` (`tools/rotopt/bis_aoe.go`) an
+the list's (170s, user, 2026-12-21). So with `-use-boss-dur 170` (`tools/rotopt/bis_aoe.go`) an
 item with a use gets one more conditional rank, `vs boss`, with the rank rule of the other
 conditionals.
 
-Only the use counts on the boss fight. Its use value is measured on a 240s fight against the same
+Only the use counts on the boss fight. Its use value is measured on a 170s fight against the same
 one boss, and the rest of the score stays at `-durs`. A use on a short cooldown gets pressed more
 often there, and a mana use has more fight to help. A long cooldown use can be worth less: Manual
-Crowd Pummeler's 30s haste on a 3 min cooldown is a third of a 90s fight but only 60s of a 240s one
-(+81.1 at 90s and +59.3 at 240s on a test set). So, as for the mobs, an item gets the line only
+Crowd Pummeler's 30s haste on a 3 min cooldown is a third of a 90s fight but under a fifth of
+a 170s one (at 240s, the length before, it was worth +59.3 against +81.1 at 90s on a test set). So, as for the mobs, an item gets the line only
 when its use is worth more than 1 DPS more on the boss fight. Both values come from the same
 placement (in place of the same pick), for this line and the mobs' one, since a burst trinket's use
 is worth less next to another burst trinket it shares a cooldown with. The effects file gets the
@@ -546,11 +546,16 @@ build preset (with the list's talents, under the Phase 0 group). It skips that f
 is set, since then the list isn't the real one.
 
 It uses two fight lengths (user, 2026-11-20, see How uses count). Everything but the uses counts
-on `DUR` (180s), because there's little or no time to regen mana between fights. Each use counts
+on `DUR` (170s), because there's little or no time to regen mana between fights. Each use counts
 for what it adds on `USE_DUR` (90s), for the short dungeon fights and the 30s equip cooldown a
-swapped in usable item gets. When the raids open (2026-12-09) both may need measuring again from
-raid logs. The list records them as `durations` and `use_dur`, and the effects file as `dur` and
-`use_dur`. From 2026-11-20 to the rework the same day, the list was ranked on 45s with the uses in.
+swapped in usable item gets. The list records them as `durations` and `use_dur`, and the effects
+file as `dur` and `use_dur`.
+
+`DUR` is 170 since 2026-12-21 (user). Hyjal was nerfed about 2026-12-16, and the median boss kill on
+Warcraft Logs is now 2:47 (1,216 kills of December 20 and 21). Every DPS list we had then was ranked
+on 180s, and the two Enhancement Phase 1 lists on 240s. We didn't rank them again for this, so each
+one moves to 170s the next time it is ranked in full. `USE_DUR` stays 90, and tank and healer lists
+take their lengths from the boss encounters. From 2026-11-20 to the rework the same day, the list was ranked on 45s with the uses in.
 
 It runs the DPS Report's default
 Enhancement fight (Orc, Engineering and Leatherworking, level 63 boss) with the talents
@@ -577,7 +582,12 @@ several mobs, and 4 is a typical pack.
 
 `USE_BOSS_DUR` is the boss fight the uses are also valued on, for the `vs boss` lines (see Uses on
 a boss). It is 0 (off) by default, so lists ranked without it don't change, and tanks and healers
-never get it. The user ruled 240 for the Enhancement Phase 1 list (2026-12-11).
+never get it. When it is on, it is the same 170 as `DUR` (user, 2026-12-21).
+
+The Enhancement Phase 1 raid list was ranked with `DUR=240 USE_DUR=240 USE_BOSS_DUR=0`, so its uses
+count on the whole boss fight, and the dungeon list with `DUR=240 USE_DUR=90` (user, 2026-12-11). The
+240 is now 170, so the next raid list takes `PHASE=1 USE_DUR=170` and the next dungeon list takes
+`PHASE=1` with the default lengths.
 
 `RANK_ONLY=1 tools/rotopt/bis_phase0.sh` skips the gear search (`-gear-rank-only`) and ranks the
 list's own picks again, enchants included. It is for a rerun after
@@ -592,9 +602,11 @@ the Armaments of Battle rewards went out (the Argent Dawn quests aren't in Forev
 pool, and the script drops it from the lists a `SLOTS` run copies from `FROM` too. A copied
 list whose pick went out keeps it, and the run warns, so name that slot in `SLOTS`.
 
-A rerun (`RANK_ONLY`, `SLOTS`, `EFFECTS_ONLY`) reads `FROM`, so it stops when `FROM` was ranked on
-other lengths than `DUR` and `USE_DUR`: a few slots ranked on 180s next to lists copied from a 45s
-list would read as one list. `MIX_DURS=1` goes on anyway.
+A `SLOTS`, `EFFECTS_ONLY` or `USE_READY_ONLY` rerun stops when `FROM` was ranked on other lengths
+than `DUR` and `USE_DUR`. A few slots ranked on 170s next to lists copied from a 180s list would read
+as one list. `MIX_DURS=1` goes on anyway. `RANK_ONLY` without `SLOTS` ranks every slot again and takes
+only the picks from `FROM`, so it is how a list moves to a new length. The faction lists copy most
+slots from the main list, so rank the main list first.
 
 `EFFECTS_ONLY=1 tools/rotopt/bis_phase0.sh` only writes the effect values, for the picks of
 `FROM` (about 2.5 min). `EFFECTS_OUT` writes them somewhere else, and `EFFECTS_OUT=none` leaves

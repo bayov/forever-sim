@@ -316,13 +316,12 @@ export const OtherDefaults = {
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the shared Level 60 boss (level 63, 3731 armor, type Unknown, standards 19), a 3 minute
+// The level 60 raid setup: the shared Level 60 boss (level 63, 3731 armor, type Unknown, standards 19), a 2:50
 // fight, and the buffs, debuffs and consumes above.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 	'Generic boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -392,7 +391,7 @@ export const EncounterLevel60FaerieFireDuty = PresetUtils.makePresetEncounter('F
 // the builder at 5 on Clearcasting and the Poised opener lost or tied.
 export const PresetBuildLevel60 =PresetUtils.makePresetBuild('Feral', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Night Elf on the synthetic Phase 1 gear with the Feral rotation, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Night Elf on the synthetic Phase 1 gear with the Feral rotation, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticHitMinus4,
 	talents: TalentsLevel60,
 	rotation: APLLevel60,

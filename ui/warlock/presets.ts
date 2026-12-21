@@ -504,14 +504,13 @@ export const OtherDefaults = {
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 3 minute fight, and
+// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 2:50 fight, and
 // the default buffs, debuffs and consumes, like the enhancement shaman's.
 const level60Encounter = (name: string, debuffs: Debuffs) =>
 	PresetUtils.makePresetEncounter(
 		name,
 		Encounter.create({
-			duration: 180,
-			durationVariation: 20,
+			...PresetUtils.LEVEL_60_FIGHT,
 			executeProportion20: 0.2,
 			executeProportion25: 0.25,
 			executeProportion35: 0.35,
@@ -582,7 +581,7 @@ export const EncounterLevel60RecklessnessDuty = level60Encounter(
 // Undead 1034.1 / 1034.0, Orc 1032.8 / 1033.3, Human 1030.7 / 1031.2). Shadow Bolt Affliction keeps the Orc.
 export const PresetBuildLevel60Demonology = PresetUtils.makePresetBuild('Demonology', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Orc Demonology warlock on the synthetic Phase 1 gear, the Imp sacrificed and the Succubus out, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Orc Demonology warlock on the synthetic Phase 1 gear, the Imp sacrificed and the Succubus out, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticDemonology,
 	talents: TalentsLevel60Demonology,
 	rotation: RotationLevel60Demonology,
@@ -595,7 +594,7 @@ export const PresetBuildLevel60Demonology = PresetUtils.makePresetBuild('Demonol
 });
 export const PresetBuildLevel60Destruction = PresetUtils.makePresetBuild('Destruction', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Orc Destruction warlock on the synthetic Phase 1 gear with the Succubus out, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Orc Destruction warlock on the synthetic Phase 1 gear with the Succubus out, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60Destruction,
 	rotation: RotationLevel60Destruction,
@@ -608,7 +607,7 @@ export const PresetBuildLevel60Destruction = PresetUtils.makePresetBuild('Destru
 });
 export const PresetBuildLevel60Affliction = PresetUtils.makePresetBuild('Affliction', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead Affliction warlock on the synthetic Phase 1 gear, the Imp sacrificed, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Undead Affliction warlock on the synthetic Phase 1 gear, the Imp sacrificed, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60Affliction,
 	rotation: RotationLevel60Affliction,
@@ -622,7 +621,7 @@ export const PresetBuildLevel60Affliction = PresetUtils.makePresetBuild('Afflict
 
 export const PresetBuildLevel60AfflictionShadowBolt = PresetUtils.makePresetBuild('Affliction Shadow Bolt', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Orc Shadow Bolt Affliction warlock on the synthetic Phase 1 gear with the Succubus out, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Orc Shadow Bolt Affliction warlock on the synthetic Phase 1 gear with the Succubus out, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60AfflictionShadowBolt,
 	rotation: RotationLevel60AfflictionShadowBolt,
@@ -636,7 +635,7 @@ export const PresetBuildLevel60AfflictionShadowBolt = PresetUtils.makePresetBuil
 
 export const PresetBuildLevel60DestructionFire = PresetUtils.makePresetBuild('Destruction Fire', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead Destruction fire warlock on the synthetic Phase 1 gear, the Succubus sacrificed, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Undead Destruction fire warlock on the synthetic Phase 1 gear, the Succubus sacrificed, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticHitPlus1,
 	talents: TalentsLevel60DestructionFire,
 	rotation: RotationLevel60DestructionFire,

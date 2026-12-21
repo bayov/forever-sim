@@ -97,7 +97,7 @@ date with the patches while an open finding or a server hotfix says otherwise.
 
 **B3. Class work.** Give the class worker a concrete task: research, a fix, a gear round, a
 talent or rotation search, a race sweep or an encounter preset. It replies with numbers at
-120/180/300 s and the best Horde and Alliance race.
+120/170/300 s and the best Horde and Alliance race.
 - Only one branch changes a given piece of shared `sim/core`; the others merge it.
 - A permission prompt in a worker session needs the *user's* approval there. Tell the user;
   never work around it.
@@ -140,7 +140,7 @@ acquisition budget: any item obtainable in the phase is fair, Exalted and long g
 **B7. Report data refresh.** Run the `regenerate-dps-report` skill. On top of it, when
 classes have unmerged work:
 - Build the merged tree from master plus any unmerged class heads (no patches: the sim has the report switches).
-- Check each regenerated request against its class's published 180 s number (within 2).
+- Check each regenerated request against its class's published number at the same fight length (within 2).
 - For a delegated job use `prompts/dashboard/HANDOFF_dash_refresh.md`, but publish per
   regenerate-dps-report: its own publishing steps are for the deleted legacy dashboard.
 

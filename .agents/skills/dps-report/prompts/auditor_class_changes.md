@@ -35,7 +35,7 @@ Sources by tier:
 Cite the tier for every finding.
 
 Method:
-1. Check the sim code for each finding, and measure the DPS effect on the affected Level 60 presets with paired sims (20k iterations, 180 s, generic boss) in a local merged build. Never commit patches.
+1. Check the sim code for each finding, and measure the DPS effect on the affected Level 60 presets with paired sims (20k iterations, 170 s, generic boss) in a local merged build. Never commit patches.
 2. Send each affected class session the rule, its source, the sim location, the proposed fix and the measured effect. Class sessions:
    <class: session id list>
 3. For shared sim/core changes, propose ONE owner, or route them to the orchestrator for the shared `-consumes` branch.

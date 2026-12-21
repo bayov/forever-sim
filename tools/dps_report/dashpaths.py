@@ -18,4 +18,9 @@ BIN = os.path.abspath(os.environ.get('DASH_BIN') or os.path.join(D, 'bin'))
 # against race comparison fell about 3x (N for the same error about 9x) for about 24% more time per fight. Fight i is
 # still seed + i, so a top-up run from seed + N joins a shorter run bit for bit.
 RNG = {'useLabeledRands': True}
+# The length of the report's main fight, in seconds (plus or minus 20 s). It was 180 until 2026-12-21, when the user
+# ruled 170 (2:50): Hyjal was nerfed about 2026-12-16, and the median kill on Warcraft Logs went down to 2:47. Every
+# request (req/<id>.json) has this duration too, and run_build.py refuses one that doesn't. The datasets keep the
+# length they were simmed at (rawstore.py main_secs), so a report made before a change still rebuilds as it was.
+MAIN_SECS = 170
 TREE = os.path.abspath(os.environ.get('DASH_TREE') or os.path.join(HERE, '..', '..', '..', 'w-dash'))

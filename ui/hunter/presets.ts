@@ -72,7 +72,7 @@ import Level60SurvivalGear from './gear_sets/level60_phase1_synthetic_survival.g
 // attack and cast speed) is live.
 // Trinkets are synthetic too (standards 1b), since Forever's launch trinkets are not simulated: 32
 // Agility and 14 crit rating (45.9 of budget), and an on-use 415 ranged attack power for 20 sec
-// every 2 min (37 weighted points over a 3 minute fight, Earthstrike's size).
+// every 2 min (37 weighted points over a 2:50 fight, Earthstrike's size).
 export const GearLevel60Ranged = PresetUtils.makePresetGear('Beast Mastery', Level60RangedGear, {
 	tooltip: 'A guess at Phase 1 BiS for a ranged hunter under Forever, made of synthetic items that are not in the game.',
 	group: 'Synthetic',
@@ -451,8 +451,7 @@ export const OtherDefaults = {
 ///////////////////////////////////////////////////////////////////////////
 
 const level60Boss = Encounter.create({
-	duration: 180,
-	durationVariation: 20,
+	...PresetUtils.LEVEL_60_FIGHT,
 	executeProportion20: 0.2,
 	executeProportion25: 0.25,
 	executeProportion35: 0.35,
@@ -473,8 +472,8 @@ const level60Boss = Encounter.create({
 	],
 });
 
-// The level 60 raid setup: the generic level 60 boss (level 63, 3731 armor, type Unknown) in a 3
-// minute fight, and the raid and consumes above. The builds were searched at 180 sec.
+// The level 60 raid setup: the generic level 60 boss (level 63, 3731 armor, type Unknown) in a
+// 2:50 fight, and the raid and consumes above. The builds were searched at 180 sec.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter('Generic boss', level60Boss, {
 	tanks: [],
 	raidBuffs: DefaultRaidBuffs,
@@ -529,7 +528,7 @@ const professions: [Profession, Profession] = [OtherDefaults.profession1, OtherD
 // on the Windshaper before the 2026-10-23 round.
 export const PresetBuildBeastMastery = PresetUtils.makePresetBuild('Beast Mastery', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Beast Mastery on the synthetic Phase 1 ranged gear with a 1.0 sec cat, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Beast Mastery on the synthetic Phase 1 ranged gear with a 1.0 sec cat, in a 2:50 raid fight.',
 	gear: GearLevel60Ranged,
 	talents: TalentsBeastMastery,
 	rotation: APLBeastMastery,
@@ -582,7 +581,7 @@ export const PresetBuildBeastMasteryTallstrider = PresetUtils.makePresetBuild('B
 // the mana-gated weave).
 export const PresetBuildMarksmanship = PresetUtils.makePresetBuild('Marksmanship', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Marksmanship on the synthetic Phase 1 ranged gear with a 1.0 sec cat, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Marksmanship on the synthetic Phase 1 ranged gear with a 1.0 sec cat, in a 2:50 raid fight.',
 	gear: GearLevel60Ranged,
 	talents: TalentsMarksmanship,
 	rotation: APLMarksmanship,
@@ -636,7 +635,7 @@ export const PresetBuildMarksmanshipTallstrider = PresetUtils.makePresetBuild('M
 // and the weave held back for mana.
 export const PresetBuildLoneWolf = PresetUtils.makePresetBuild('Lone Wolf', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Marksmanship with Lone Wolf and no pet, on the synthetic Phase 1 ranged gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Marksmanship with Lone Wolf and no pet, on the synthetic Phase 1 ranged gear, in a 2:50 raid fight.',
 	gear: GearLevel60Ranged,
 	talents: TalentsLoneWolf,
 	rotation: APLLoneWolf,
@@ -657,7 +656,7 @@ export const PresetBuildLoneWolf = PresetUtils.makePresetBuild('Lone Wolf', {
 // rotation walks in before the pull, so starting at range in the UI costs nothing.
 export const PresetBuildSurvival = PresetUtils.makePresetBuild('Survival', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 melee Survival on the synthetic Phase 1 Survival gear, in a 3 minute raid fight with a melee group.',
+	tooltip: 'Level 60 melee Survival on the synthetic Phase 1 Survival gear, in a 2:50 raid fight with a melee group.',
 	gear: GearLevel60Survival,
 	talents: TalentsSurvival,
 	rotation: APLSurvival,

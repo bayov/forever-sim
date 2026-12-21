@@ -31,7 +31,7 @@ func DropKey(id string, camps bool) string {
 }
 
 // dropVariant is one more way a drop must hold: a faction (its race's own rotation), a fight length (0
-// for the request's own 180 ± 20 s) and a seed. The cache uses the table at every length, so it must hold
+// for the request's own 170 ± 20 s) and a seed. The cache uses the table at every length, so it must hold
 // at the short, long and very long ones too (an Enhancement shaman's own 5-minute totems run out).
 type dropVariant struct {
 	faction  proto.Faction

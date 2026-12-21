@@ -30,7 +30,7 @@ func main() {
 	iters := flag.Int("iterations", 1000, "the screening sims' iterations")
 	contender := flag.Int("contender-iterations", 10000, "the contenders' re-sims")
 	seed := flag.Int64("seed", 101, "random seed")
-	duration := flag.Float64("duration", 180, "fight length, seconds")
+	duration := flag.Float64("duration", compsearch.DefaultFightSeconds, "fight length, seconds")
 	variation := flag.Float64("variation", 20, "fight length variation, seconds")
 	boss := flag.String("boss", "Generic", "Generic or Onyxia (Dragonkin, outside the flask zone)")
 	health := flag.Float64("health", 0, "a health fight: the boss's health (the length is then a first guess)")

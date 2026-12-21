@@ -5,7 +5,7 @@ raid, from data the DPS Report already has. No sims.
 Reads each build's one-buff-at-a-time runs (abl.json in tools/dps_report/raw/<id>.tgz), the published DPS and
 the duty variants' DPS (req/*.meta.json). Writes docs/raid_sim_m0.md.
 
-It's rough on purpose: the runs are 300 iterations at 180 s under the report's full set, with no camps, and they
+It's rough on purpose: the runs are 300 iterations at the report's fight length under the report's full set, with no camps, and they
 skip buffs a request never had. M1's own role sims replace it.
 
     python3 tools/compsearch/m0.py
@@ -155,7 +155,7 @@ def main():
     builds, duties = load()
     surv, dom = dominated(builds)
     lines = ['# Raid sim M0: what each role is worth (rough)', '',
-             'Written by `tools/compsearch/m0.py` from the DPS Report\'s one-buff-at-a-time runs (300 iterations, 180 s,',
+             'Written by `tools/compsearch/m0.py` from the DPS Report\'s one-buff-at-a-time runs (300 iterations, the report\'s fight length,',
              'the report\'s full set, no camps). Additive, no sims: M1\'s own role sims replace it. A role a build\'s',
              'request never had shows 0 for it (marked *).', '']
     lines += ['## The fillers, by published DPS', '', '| Build | DPS | Dominated by |', '|---|---|---|']

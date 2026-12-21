@@ -807,40 +807,48 @@ func uniq(s []string) []string {
 }
 
 // loadAssumptionShifts is each build's DPS change under each of the report's open assumptions
-// (assumption_dps.json), at 180 s.
+// (assumption_dps.json), at the report's main fight length: the dps<seconds> column of builds.json's
+// fightSecs, dps180 in the reports from before 2026-12-21 and dps170 since.
 func loadAssumptionShifts(root string) map[string]map[string]float64 {
 	data, err := os.ReadFile(filepath.Join(root, "ui", "dps_report", "data", "assumption_dps.json"))
 	if err != nil {
 		return nil
 	}
-	var rows []struct {
-		Build  string   `json:"build"`
-		Combo  string   `json:"combo"`
-		Kind   string   `json:"kind"`
-		DPS180 *float64 `json:"dps180"`
-	}
+	var rows []map[string]any
 	if json.Unmarshal(data, &rows) != nil {
 		return nil
 	}
+	var builds []struct {
+		FightSecs float64 `json:"fightSecs"`
+	}
+	if data, err = os.ReadFile(filepath.Join(root, "ui", "dps_report", "data", "builds.json")); err != nil {
+		return nil
+	}
+	if json.Unmarshal(data, &builds) != nil || len(builds) == 0 {
+		return nil
+	}
+	column := fmt.Sprintf("dps%.0f", builds[0].FightSecs)
 	base := map[string]float64{}
 	for _, r := range rows {
-		if r.Kind == "base" && r.DPS180 != nil {
-			base[r.Build] = *r.DPS180
+		if dps, ok := r[column].(float64); ok && r["kind"] == "base" {
+			base[r["build"].(string)] = dps
 		}
 	}
 	out := map[string]map[string]float64{}
 	for _, r := range rows {
-		if r.Kind != "single" && r.Kind != "grid" || r.DPS180 == nil {
+		dps, ok := r[column].(float64)
+		if r["kind"] != "single" && r["kind"] != "grid" || !ok {
 			continue
 		}
-		b, ok := base[r.Build]
+		build, combo := r["build"].(string), r["combo"].(string)
+		b, ok := base[build]
 		if !ok {
 			continue
 		}
-		if out[r.Build] == nil {
-			out[r.Build] = map[string]float64{}
+		if out[build] == nil {
+			out[build] = map[string]float64{}
 		}
-		out[r.Build][r.Combo] = *r.DPS180 - b
+		out[build][combo] = dps - b
 	}
 	return out
 }

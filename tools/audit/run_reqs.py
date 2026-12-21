@@ -3,7 +3,7 @@
 
 usage: run_reqs.py <wowsimcli> <out_dir> [--iterations N] [--jobs J] [--only REGEX] [--duration S]
 
-Runs each request at its own encounter (180 s unless --duration), seed 1, N iterations (default
+Runs each request at its own encounter (170 s unless --duration), seed 1, N iterations (default
 20000, what the report publishes), J at a time (default: CPU count). Writes <out_dir>/<id>.json
 (the CLI's result) and <out_dir>/summary.tsv (id, dps, stdev, published dps). Requests are read
 from the CLI's own tree (<cli dir>/tree) when it has one, so old and new builds use their own

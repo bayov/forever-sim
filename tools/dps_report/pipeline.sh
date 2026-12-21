@@ -89,7 +89,10 @@ probe)
 	;;
 publish)
 	T0=$(date +%s.%N)
-	if [ $# -gt 0 ]; then set -- $(python3 $T/rawstore.py variants "$@"); fi  # what run <ids> re-simmed
+	if [ $# -gt 0 ]; then
+		set -- $(python3 $T/rawstore.py variants "$@")  # what run <ids> re-simmed
+		python3 $T/rawstore.py lengths  # and all of it at the main fight length, or it'd be recorded current
+	fi
 	python3 $T/probe.py audit "$@"  # after a probe check: its audit builds must come out unchanged (exits 1 if not)
 	PASSED=$(python3 $T/probe.py passed "$@")  # the builds it cleared, recorded below without sims
 	python3 $T/tankheal.py probe audit  # after a bench probe check: the same for the Tanking and Healing presets
@@ -124,6 +127,13 @@ plan | run | resume)
 	tankheal_on() { if [ -n "${TANKHEAL:-}" ]; then [ "$TANKHEAL" != 0 ]; else [ $# -eq 0 ]; fi; }  # TANKHEAL if set
 	if [ $# -gt 0 ]; then set -- $(python3 $T/rawstore.py variants "$@"); fi
 	ALL=$(ids "$@")
+	# Every build must be simmed at one main fight length (dashpaths.py MAIN_SECS). What this run leaves as it is must be
+	# at that length already: for resume that's every build with an output, for run and plan the builds it doesn't name.
+	if [ "$cmd" = resume ]; then
+		python3 $T/rawstore.py lengths $(for i in $ALL; do [ -e out/$i.json ] || echo $i; done)
+	else
+		python3 $T/rawstore.py lengths $ALL
+	fi
 	if [ "$cmd" != plan ]; then  # the binaries must match the code (build_bins.py), checked before the clean deletes anything
 		python3 $T/build_bins.py guard --what "pipeline.sh $cmd" --bin "${DASH_BIN:-$DASH_DIR/bin}" \
 			--need wowsimcli dashstats $(tankheal_on "$@" && echo tankbench healbench) \

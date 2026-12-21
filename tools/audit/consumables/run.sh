@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: AUDIT_TREE=<checkout> run.sh <request.json>...   Runs wowsimcli on each request and prints the average DPS.
-# Make requests with: go run --tags=with_db ./tools/rotopt/mksettings -spec X -gear G -apl A -talents T -race R -duration 180 -out f.json
+# Make requests with: go run --tags=with_db ./tools/rotopt/mksettings -spec X -gear G -apl A -talents T -race R -duration 170 -out f.json
 set -e
 cd "${AUDIT_TREE:?set AUDIT_TREE to the forever-sim checkout}"
 for f in "$@"; do

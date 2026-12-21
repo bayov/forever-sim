@@ -17,7 +17,7 @@ In short: audit the class's spells and talents against the newest Forever client
 
 Standards they all share:
 - Item budget: epic item value V(ilvl) = 1.2 * ilvl - 36.4; slot mods 1.0 head/chest/legs/two-hand, 0.77 shoulder/hands/waist/feet, 0.5625 neck/back/wrist/finger/off-hand, 0.42 one-hand, 0.32 ranged/wand/relic; a piece costs (sum (weight * amount)^1.5)^(2/3); weights Str/Agi/Sta/Int/Spi 1.0, spell power 0.55 (school-only lower), AP 0.5, ranged AP 0.4, hit rating and crit rating 1.0 per point (10 hit rating = 1%, 14 crit rating = 1%); weapon damage and speed come from the real Era weapon and are free; mana users spend about 10% on Spirit. A caster one-hander may keep its real Era weapon's budget if the file says so.
-- Raid: the shared level 60 raid in tools/rotopt/mksettings/main.go plus each spec's spec_<name>.go changes; the boss is level 63, 3731 armor, Humanoid; 180 sec default, also 120 and 300.
+- Raid: the shared level 60 raid in tools/rotopt/mksettings/main.go plus each spec's spec_<name>.go changes; the boss is level 63, 3731 armor, Humanoid; 170 sec default, also 120 and 300.
 - Forever specifics already settled: Curse of Shadow is gone and Curse of the Elements covers every magic school (Holy and Nature too) at 10%; Improved Scorch and Winter's Chill are personal to the mage; Shadow Weaving is personal to the priest; Human Sword Specialization is +2% crit on all spells and attacks with a sword; Touch of the Grave rolls on each ability press.
 
 ## The workers, their branches and PRs
@@ -48,7 +48,7 @@ Setup in your container (protoc isn't installed):
 
 Build a request from the shipped presets with mksettings (it only writes the settings JSON, it is not the optimizer), and sim it with the CLI. Set `"debug": true` in simOptions with a few iterations to get the combat log, or a high iteration count for averages:
 
-    go run --tags=with_db ./tools/rotopt/mksettings -spec <name> -gear <set> -apl <rotation> -talents <string> -race <Race> -duration 180 -out /tmp/x.json
+    go run --tags=with_db ./tools/rotopt/mksettings -spec <name> -gear <set> -apl <rotation> -talents <string> -race <Race> -duration 170 -out /tmp/x.json
     go run --tags=with_db ./cmd/wowsimcli sim --infile /tmp/x.json --outfile /tmp/out.json
 
 The spec names are in tools/rotopt/mksettings/spec_*.go on each branch. **Don't use tools/rotopt (its searches, -eval, -timeline, -breakdown).** The user wants you to reason it out yourself: read the code and the client data, read combat logs and the result JSON (per-action damage, casts, resource metrics, aura uptimes), and do the arithmetic. A few targeted sims to test a hypothesis are fine.

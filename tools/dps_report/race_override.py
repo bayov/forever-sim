@@ -9,7 +9,7 @@ proto race name without "Race": Dwarf, NightElf, SkyborneHighOrder, ...):
    "gearSet": "level60_phase1_synthetic_hit-1",                                       optional, with "equipment"
    "equipment": {"items": [...the gear set file's items...]},                         optional
    "note": "one line for the Races tab",
-   "gain": {"dps": .., "se": .., "iterations": 20000, "seed": 1, "duration": 180},
+   "gain": {"dps": .., "se": .., "iterations": 20000, "seed": 1, "duration": 170},
    "how": "how it was made",
    "gearNote", "gearHow", "gearGain": the gear's note, how and gain where race_gear.py added gear     optional
                                       to a file that holds the race's rotation (UPDATED 2026-11-04, phase 5)}

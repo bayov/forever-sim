@@ -494,13 +494,12 @@ export const OtherDefaults = {
 ///////////////////////////////////////////////////////////////////////////
 
 // The level 60 raid setup: the sim's default boss (level 63, 3731 armor, type Unknown so that no
-// creature-type bonus applies, standards 19), a 3 minute fight, and the default buffs, debuffs and
+// creature-type bonus applies, standards 19), a 2:50 fight, and the default buffs, debuffs and
 // consumes. The synthetic Phase 1 sets, their talents and rotations were searched at 180 sec.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 	'Generic boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -553,8 +552,7 @@ export const EncounterLevel60SunderDuty = PresetUtils.makePresetEncounter('Sunde
 export const EncounterLevel60Dragonkin = PresetUtils.makePresetEncounter(
 	'Dragonkin boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -675,7 +673,7 @@ export const EncounterLevel60ArmsSunderDuty = PresetUtils.makePresetEncounter('A
 // 986.4. Orc stays the best race for two-hand Fury (Undead 3.6 behind at 180 sec).
 export const PresetBuildLevel60Fury = PresetUtils.makePresetBuild('Fury', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 dual wield Fury on the synthetic Phase 1 gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 dual wield Fury on the synthetic Phase 1 gear, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticFuryHitPlus2,
 	talents: TalentsLevel60Fury,
 	rotation: APLLevel60Fury,
@@ -714,7 +712,7 @@ export const PresetBuildLevel60FurySunder = PresetUtils.makePresetBuild('Fury ·
 });
 export const PresetBuildLevel60Fury2H = PresetUtils.makePresetBuild('Fury 2H', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 two-hand Fury on the synthetic Phase 1 gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 two-hand Fury on the synthetic Phase 1 gear, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticArms,
 	talents: TalentsLevel60Fury2H,
 	rotation: APLLevel60Fury2H,
@@ -753,7 +751,7 @@ export const PresetBuildLevel60Fury2HSunder = PresetUtils.makePresetBuild('Fury 
 });
 export const PresetBuildLevel60Arms = PresetUtils.makePresetBuild('Arms', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Arms on the synthetic Phase 1 gear, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Arms on the synthetic Phase 1 gear, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticArms,
 	talents: TalentsLevel60Arms,
 	rotation: APLLevel60Arms,

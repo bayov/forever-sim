@@ -11,6 +11,8 @@ orchestration/dash_raw_store.md has the design; pipeline.sh wires these commands
   rawstore.py unpack              load every raw/<id>.tgz into an empty $DASH_DIR
   rawstore.py clean <ids...>      drop these builds from every raw output in $DASH_DIR, so every step re-sims them
   rawstore.py variants <ids...>   the ids plus every preset whose baseBuild is one of them (duty and encounter copies)
+  rawstore.py lengths [ids...]    before a run of these builds: stop when any other build in $DASH_DIR was simmed at another
+                                  main fight length than dashpaths.py's MAIN_SECS
   rawstore.py check [ids...]      rebuild nothing: compare $DASH_DIR/data (a fresh build_data.py) with the published
                                   datasets. A build outside [ids] whose sim numbers differ is drift: exit 1.
   rawstore.py prune               drop the builds that have no request any more (a removed preset): their sample
@@ -33,7 +35,7 @@ import glob, gzip, hashlib, io, json, os, subprocess, sys, tarfile
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dashpaths import D  # noqa: E402
+from dashpaths import D, MAIN_SECS  # noqa: E402
 import race_override  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +64,44 @@ def meta(bid):
 
 def all_ids():
     return sorted(os.path.basename(p)[:-10] for p in glob.glob(os.path.join(D, 'req', '*.meta.json')))
+
+
+def out_secs(out):
+    """The main fight length an out/<id>.json was simmed at."""
+    return int(out['setup']['encounter']['duration'])
+
+
+def main_secs(outs=None):
+    """The main fight length every build in $DASH_DIR/out was simmed at. The report compares builds, so it stops when they
+    weren't all simmed at the same one. It isn't always MAIN_SECS: a report simmed before MAIN_SECS changed still
+    rebuilds at its own length (hydrate, or publish with no ids)."""
+    if outs is None:
+        outs = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(D, 'out', '*.json')))]
+    by = {}
+    for o in outs:
+        by.setdefault(out_secs(o), []).append(o['id'])
+    if len(by) > 1:
+        sys.exit('The builds were simmed at different main fight lengths, so their DPS can\'t be compared: '
+                 + '; '.join(f'{len(b)} at {s} s ({" ".join(b[:3])}{" ..." if len(b) > 3 else ""})' for s, b in sorted(by.items()))
+                 + f'. Re-sim every build at {MAIN_SECS} s (pipeline.sh run with no ids, no hydrate).')
+    return next(iter(by), MAIN_SECS)
+
+
+def check_lengths(ids):
+    """Stop before a run of these builds when another build in $DASH_DIR was simmed at another main fight length: the
+    datasets span every build, so the report would compare builds at two lengths (main_secs stops it too, but only
+    after the sims)."""
+    ids, other = set(ids), []
+    for bid in all_ids():
+        p = os.path.join(D, 'out', bid + '.json')
+        if bid not in ids and os.path.exists(p):
+            secs = out_secs(json.load(open(p)))
+            if secs != MAIN_SECS:
+                other.append((bid, secs))
+    if other:
+        sys.exit(f'{len(other)} builds outside this run were simmed at {"/".join(str(s) for s in sorted({s for _, s in other}))} s, '
+                 f'and the report now sims {MAIN_SECS} s (MAIN_SECS in dashpaths.py), e.g. {other[0][0]}. The report can\'t compare '
+                 f'builds at two lengths, so re-sim every build: pipeline.sh run with no ids, no hydrate. Nothing was simmed.')
 
 
 def sha(path):
@@ -102,7 +142,7 @@ def expected(bid):
         import run_assumptions as ra
         if ra.keys_for(bid):
             for b, combo, kind in ra.tasks(bid):
-                lens = [180] + ([120, 300] if kind in ('base', 'single') else [])
+                lens = [MAIN_SECS] + ([120, 300] if kind in ('base', 'single') else [])
                 asm |= {(b, ra.combo_str(combo), secs, rot) for secs in lens for rot in ra.rots(combo)}
     return want, rv, asm
 
@@ -392,6 +432,8 @@ if __name__ == '__main__':
         clean(args)
     elif cmd == 'variants' and args:
         variants(args)
+    elif cmd == 'lengths':
+        check_lengths(args)
     elif cmd == 'check':
         check(args)
     elif cmd == 'copy':

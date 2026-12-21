@@ -775,15 +775,14 @@ export const OtherDefaults = {
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
-// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 3 minute
+// The level 60 raid setup: the sim's default boss (level 63, 3731 armor), a 2:50
 // fight, and the default buffs, debuffs and consumes. It is here so switching back from
 // the Level 20 build restores everything that build changed. The synthetic Phase 1 set and
 // its talents were searched at 180 sec.
 export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 	'Generic boss',
 	Encounter.create({
-		duration: 180,
-		durationVariation: 20,
+		...PresetUtils.LEVEL_60_FIGHT,
 		executeProportion20: 0.2,
 		executeProportion25: 0.25,
 		executeProportion35: 0.35,
@@ -894,7 +893,7 @@ export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 // Every Enhancement preset is Orc again.
 export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Enhancement', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Orc on the synthetic Phase 1 gear with the Enhancement rotation, in a 3 minute raid fight.',
+	tooltip: 'Level 60 Orc on the synthetic Phase 1 gear with the Enhancement rotation, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticHitMinus3,
 	talents: TalentsLevel60,
 	rotation: APLOptimized,
@@ -911,7 +910,7 @@ export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Enhancement', {
 // differently from the list's number.
 export const PresetBuildLevel60Phase0 = PresetUtils.makePresetBuild('Phase 0', {
 	group: 'Phase 0',
-	tooltip: 'Level 60 Orc on the Phase 0 BiS gear and talents, in a 3 minute fight.',
+	tooltip: 'Level 60 Orc on the Phase 0 BiS gear and talents, in a 2:50 fight.',
 	gear: GearLevel60Phase0,
 	talents: TalentsLevel60Phase0,
 	rotation: APLOptimized,
@@ -925,7 +924,7 @@ export const PresetBuildLevel60Phase0 = PresetUtils.makePresetBuild('Phase 0', {
 // The Phase 1 BiS list's fight: same race, professions, rotation and encounter as the Phase 0 build.
 export const PresetBuildLevel60Phase1 = PresetUtils.makePresetBuild('Phase 1', {
 	group: 'Phase 1',
-	tooltip: 'Level 60 Orc on the Phase 1 BiS gear and talents, in a 3 minute fight.',
+	tooltip: 'Level 60 Orc on the Phase 1 BiS gear and talents, in a 2:50 fight.',
 	gear: GearLevel60Phase1,
 	talents: TalentsLevel60Phase1,
 	rotation: APLOptimized,

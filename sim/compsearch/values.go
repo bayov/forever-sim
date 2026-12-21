@@ -168,7 +168,7 @@ func compFromRaidComp(pool *Pool, sc *Scenario, comp *proto.RaidComp) (*Comp, ma
 
 func compValues(pool *Pool, sim *Simmer, comp *proto.RaidComp, abort func() bool) (*proto.CompValuesResult, error) {
 	sc := &Scenario{Pool: pool, Sim: sim, Faction: comp.Faction, Camps: comp.CampBuffs, Assumptions: comp.Assumptions,
-		Iterations: 1000, Seed: 101, Fight: Fight{Duration: 180, DurationVariation: 20, FlaskZone: true}, Abort: abort}
+		Iterations: 1000, Seed: 101, Fight: Fight{Duration: DefaultFightSeconds, DurationVariation: 20, FlaskZone: true}, Abort: abort}
 	if sc.Faction == proto.Faction_Unknown {
 		sc.Faction = proto.Faction_Horde
 	}
@@ -186,7 +186,7 @@ func compValues(pool *Pool, sim *Simmer, comp *proto.RaidComp, abort func() bool
 			sc.Fight.MobType = e.Targets[0].MobType
 		}
 		if sc.Fight.Duration == 0 {
-			sc.Fight.Duration = 180
+			sc.Fight.Duration = DefaultFightSeconds
 		}
 	}
 	c, ids, err := compFromRaidComp(pool, sc, comp)
