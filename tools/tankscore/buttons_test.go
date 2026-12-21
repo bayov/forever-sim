@@ -7,7 +7,7 @@ import (
 )
 
 // The survival replay's emergency buttons (core/tank_score_reactive.go) on the presets: a button
-// the replay presses is never cast in the live run (without one, the preset casts it on a timer),
+// the replay presses is never cast in the live run (without one, a preset with a timer line casts it there),
 // so the live run (threat, damage taken) is the same whether the replay presses it at 50% health or
 // never (a threshold no living tank is under), and pressing it never needs more healing. MakeTank
 // keeps the request's buttons.
@@ -25,6 +25,13 @@ func TestEmergencyButtonsInReplay(t *testing.T) {
 		for i, below := range []float64{1e-12, 0.5, 0} {
 			rsr := scoredRequest(t, c.path, 600)
 			tank := rsr.Raid.Parties[0].Players[0]
+			// A preset that has the button (the request's tankScoring) has no timer line for it.
+			timer := false
+			for _, item := range tank.Rotation.GetPriorityList() {
+				if item.GetAction().GetCastSpell().GetSpellId().GetSpellId() == c.spellID {
+					timer = true
+				}
+			}
 			own := &proto.TankScoring{}
 			c.set(own, below)
 			tank.TankScoring = own
@@ -41,8 +48,8 @@ func TestEmergencyButtonsInReplay(t *testing.T) {
 					}
 				}
 			}
-			// Without the button, the preset's rotation casts it on its timer.
-			if (below > 0) != (casts == 0) {
+			// Without the button, a preset's rotation with a timer line casts it on its timer.
+			if below > 0 && casts != 0 || below == 0 && timer && casts == 0 {
 				t.Errorf("%s: below %v, the live run cast %d %d times", c.path, below, c.spellID, casts)
 			}
 			threat[i] = m.Threat.Avg

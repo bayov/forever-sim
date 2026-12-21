@@ -103,9 +103,9 @@ export const APLNoReck = PresetUtils.makePresetAPLRotation('DPS (No Reck)', APLN
 // cooldown, Revenge, Sunder Armor to 5 stacks, Heroic Strike from 50 Rage and Sunder Armor as the
 // filler from 40, Bloodrage under 30 Rage.
 export const APLProtection = PresetUtils.makePresetAPLRotation('Protection', ProtectionAPLJSON);
-// The three tank presets (docs/tank_warrior.md, Presets): the rotopt template warrior_tank searched on the six
-// Anniversary encounters at the survival weights 1/3, 1 and 3. None reads the tank's health; Shield Wall goes on a
-// timer and Last Stand is left to the player.
+// The three tank presets (docs/tank_warrior.md, Presets): the rotopt template warrior_tank searched on the four
+// Hyjal bosses at the survival weights 1/3, 1 and 3. None reads the tank's health: Shield Wall and Last Stand are the
+// player's emergency buttons, which the score presses under 20% and 40% health (docs/tank_sim.md, Emergency buttons).
 export const APLLevel60MaxThreat = PresetUtils.makePresetAPLRotation('Level 60 Max threat', Level60MaxThreatAPLJSON);
 export const APLLevel60Balanced = PresetUtils.makePresetAPLRotation('Level 60 Balanced', Level60BalancedAPLJSON);
 export const APLLevel60MaxSurvival = PresetUtils.makePresetAPLRotation('Level 60 Max survival', Level60MaxSurvivalAPLJSON);
@@ -125,20 +125,21 @@ export const DefaultAPL = APLPresets[Phase.Phase1][0];
 
 export const TalentsP1Prot = PresetUtils.makePresetTalents('Protection', SavedTalents.create({ talentsString: '35--251533120331221351' }));
 
-// The talent searches' builds (docs/tank_warrior.md, Presets). Balanced, re-searched on the final tank objective
-// (2026-12-14): Deflection 5; Cruelty and Unbridled Wrath 5/5, Enrage 4; Protection 31 with Shield Slam and Improved
-// Sunder Armor 2, no Last Stand or Vanguard.
-export const TalentsLevel60 = PresetUtils.makePresetTalents('Level 60 Protection', SavedTalents.create({ talentsString: '05-05050004-250530020320001351' }));
-// Max survival (the same re-search): Balanced's old string with Blood Craze 3 for 3 points of Enrage.
+// The talent searches' builds (docs/tank_warrior.md, The re-search of 2026-12-21). Since the score's survival replay
+// presses Last Stand and Shield Wall at low health (docs/tank_sim.md, Emergency buttons), every preset takes Last Stand.
+// Balanced: Deflection 5; Cruelty and Unbridled Wrath 5/5, Enrage 4; Protection 31 with Shield Slam, Last Stand (for a point
+// of Improved Bloodrage) and Improved Sunder Armor 2, no Vanguard.
+export const TalentsLevel60 = PresetUtils.makePresetTalents('Level 60 Protection', SavedTalents.create({ talentsString: '05-05050004-150530120320001351' }));
+// Max survival: Blood Craze 3 and Enrage 2, Last Stand for a point of Anticipation.
 export const TalentsLevel60MaxSurvival = PresetUtils.makePresetTalents(
 	'Level 60 Protection (Max survival)',
-	SavedTalents.create({ talentsString: '05-05050032-250530020310001351' }),
+	SavedTalents.create({ talentsString: '05-05050032-250430120310001351' }),
 );
-// Max threat: Deflection 5, no Blood Craze (round 5, on the full raid consumables), Anticipation 3, Improved Sunder
-// Armor 3 (Improved Heroic Strike went once Unbridled Wrath stopped proccing on Heroic Strike).
+// Max threat: Deflection 5, no Blood Craze, Anticipation 3, Improved Sunder Armor 3, Last Stand for a point of Master of
+// Defense (Improved Heroic Strike went once Unbridled Wrath stopped proccing on Heroic Strike).
 export const TalentsLevel60MaxThreat = PresetUtils.makePresetTalents(
 	'Level 60 Protection (Max threat)',
-	SavedTalents.create({ talentsString: '05-05050005-250330020330001351' }),
+	SavedTalents.create({ talentsString: '05-05050005-250330110330001351' }),
 );
 export const TalentPresets = {
 	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60MaxThreat, TalentsLevel60MaxSurvival, TalentsP1Prot],
@@ -316,7 +317,7 @@ export const PresetBuildTanky = PresetUtils.makePresetBuild('Tanky', { gear: Gea
 
 // The three Level 60 tank presets (the user's ruling: threat against survival as weights, Balanced the default).
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
-	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Its own talents, Thunder Clap kept up, Heroic Strike above 70 Rage, Shield Block from 40 Rage, Shield Wall in the last 13 sec.',
+	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Its own talents, Thunder Clap kept up, Heroic Strike above 70 Rage, Shield Block from 40 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
 	gear: GearLevel60Synthetic,
 	talents: TalentsLevel60MaxThreat,
 	rotation: APLLevel60MaxThreat,
@@ -324,7 +325,7 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 	race: Race.RaceUndead,
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
-	tooltip: 'Scored with survival weighed at 1 (docs/tank_sim.md). Shield Block from 40 Rage, Shield Wall in the last 58 sec.',
+	tooltip: 'Scored with survival weighed at 1 (docs/tank_sim.md). Shield Block from 40 Rage, Heroic Strike above 80 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
 	gear: GearLevel60SyntheticBalanced,
 	talents: TalentsLevel60,
 	rotation: APLLevel60Balanced,
@@ -332,7 +333,7 @@ export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 
 	race: Race.RaceUndead,
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
-	tooltip: 'Scored with survival weighed at 3 (docs/tank_sim.md). Its own talents (Blood Craze 3) and Balanced\'s rotation (but Sunder Armor as filler from 30 Rage, not 25, Shield Block whenever it\'s ready and Shield Wall in the last 59 sec), Dirge\'s chops, the Greater Stoneshield Potion and the Flask of the Titans, with the armor trinket held for the last 35 sec (it wins only on Broodlord, docs/tank_warrior.md).',
+	tooltip: 'Scored with survival weighed at 3 (docs/tank_sim.md). Its own talents (Blood Craze 3) and Balanced\'s rotation (but Sunder Armor as filler from 30 Rage, not 25, and Heroic Strike above 70 Rage, not 80), Dirge\'s chops, the Greater Stoneshield Potion and the Flask of the Titans, with the armor trinket held for the last 35 sec (it wins only on Broodlord, docs/tank_warrior.md). Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
 	gear: GearLevel60SyntheticArmorTrinket,
 	talents: TalentsLevel60MaxSurvival,
 	rotation: APLLevel60MaxSurvival,
