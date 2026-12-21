@@ -275,7 +275,7 @@
       "action": {
         "castSpell": {
           "spellId": {
-            "spellId": 25357
+            "spellId": 10396
           },
           "target": {
             "type": "Tank",
@@ -299,7 +299,7 @@
                 "lhs": {
                   "spellExpectedHealing": {
                     "spellId": {
-                      "spellId": 25357
+                      "spellId": 10396
                     },
                     "targetUnit": {
                       "type": "Tank",
