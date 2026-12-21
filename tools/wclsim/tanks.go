@@ -10,6 +10,7 @@ import (
 	"github.com/wowsims/classic/sim/core/proto"
 	"google.golang.org/protobuf/encoding/protojson"
 	googleProto "google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // The tank mode (-tank-requests DIR): each record is a log tank (tools/warcraftlogs/wcltanks.py measure's
@@ -101,6 +102,7 @@ func writeTankRequests(ctx *context, data []byte, records []*record, dir, setup 
 		if ib := player.Buffs; ib != nil {
 			worldBuffsOff(ib)
 		}
+		(&built{rsr: rsr}).logFlaskElixirsFood(r, ctx.uptime, res)
 		boss := bosses[i].Boss
 		file := fmt.Sprintf("%s__%s_%s_%d.json", boss, safeName(r.Name), r.Report, r.Fight)
 		out, err := protojson.MarshalOptions{Multiline: true}.Marshal(googleProto.Message(rsr))
@@ -120,6 +122,53 @@ func writeTankRequests(ctx *context, data []byte, records []*record, dir, setup 
 	}
 	fmt.Fprintf(os.Stderr, "wrote %d tank requests to %s\n", len(manifest), dir)
 	return nil
+}
+
+// The consumables a tank request takes from the log: its flask, its elixirs and its food. The raid's buffs stay
+// the preset's, the ideal raid's.
+var tankElixirFields = []string{"agility_elixir", "mana_regen_elixir", "strength_buff", "attack_power_buff",
+	"spell_power_buff", "shadow_power_buff", "fire_power_buff", "frost_power_buff", "nature_power_buff",
+	"armor_elixir", "health_elixir", "intellect_elixir", "spirit_elixir"}
+
+// logFlaskElixirsFood puts the log's flask, elixirs and food (the auras on the tank at the pull, as for the DPS
+// players' log-buffs sim) on the request in place of the preset's. Each of the three falls back to the preset's
+// only when the log shows none of its kind: no flask leaves the preset's flask, no mapped elixir leaves the
+// preset's elixirs (all of them, so a tank with one log elixir takes only that one), no Well Fed leaves the
+// preset's food. The log's food is the preset's food: Forever's foods are new spells we don't tell apart (buffs.go).
+func (b *built) logFlaskElixirsFood(r *record, uptime float64, res *result) {
+	player := b.rsr.Raid.Parties[0].Players[0]
+	if player.Consumes == nil {
+		player.Consumes = &proto.Consumes{}
+	}
+	scratch := &result{}
+	log := b.withLogBuffs(r, uptime, scratch).consumes.ProtoReflect()
+	dst := player.Consumes.ProtoReflect()
+	fields := dst.Descriptor().Fields()
+	take := func(names ...string) bool {
+		shown := false
+		for _, n := range names {
+			if fd := fields.ByName(protoreflect.Name(n)); fd != nil && isSet(fd, log.Get(fd)) {
+				shown = true
+			}
+		}
+		if shown {
+			for _, n := range names {
+				if fd := fields.ByName(protoreflect.Name(n)); fd != nil {
+					dst.Set(fd, log.Get(fd))
+				}
+			}
+		}
+		return shown
+	}
+	if !take("flask") {
+		res.Fallbacks = append(res.Fallbacks, "flask: preset's (the log shows none)")
+	}
+	if !take(tankElixirFields...) {
+		res.Fallbacks = append(res.Fallbacks, "elixirs: preset's (the log shows none)")
+	}
+	if !take("food") {
+		res.Fallbacks = append(res.Fallbacks, "food: preset's (the log shows no Well Fed)")
+	}
 }
 
 func safeName(s string) string {

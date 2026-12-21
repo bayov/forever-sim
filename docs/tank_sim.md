@@ -153,7 +153,11 @@ ones. What the files can't express is approximated and said in each file's `note
 - **Sylvestris Dusksong's own Shoot and Charged Shot** hit whoever holds her, the main tank once the Stormwraith is
   up: 110 of its 624 a second. The miner's boss abilities miss them (she isn't marked a boss), so they are set by
   hand as BossTarget events.
-- The bosses keep the Classic files' level 63, 805 attack power and 3,625 armor, and no creature type.
+- The bosses keep the Classic files' level 63 and 805 attack power, and no creature type. Their armor is measured from the
+  logs (R-ENC, 2026-12-21; the Classic files' 3,625 it replaced): the kept share of the main tanks' normal physical hits
+  12 s or more into 5 Sunder Armor stacks (Faerie Fire and Curse of Recklessness one 505 slot), through the sim's
+  A/(A+400+85x63): Gharalis 3,755 (phase 1 only: his later phase takes 1.2x), Dusksong 3,760, Kathris 3,740, Anara 3,010,
+  each ±15 to 60 (kills' SE). `from_logs.py` keeps the template's `stats`, so a re-mine keeps them.
 
 | Encounter | Melee before armor | Swing | Length | Healers × HPS, heal | Logs' tank DTPS (tanks) | Bench DTPS (warrior, paladin, bear, shaman Balanced, 200 iterations) | Death at the file's healing |
 |---|---|---|---|---|---|---|---|
