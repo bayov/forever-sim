@@ -17,7 +17,7 @@ Healbench's own output goes to OUT/raw/ROLE_BOSS.txt, the requests to OUT/req, t
 OUT/screen.json. The lattice search warm-starts from OUT/carry-cache.json, keyed on the request's name and the
 iterations, so a rerun of the same screen is cheaper; give another --out for another seed.
 """
-import argparse, json, math, os, re, subprocess, sys, tempfile
+import argparse, json, math, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -72,15 +72,6 @@ def combine(per_boss):
     return sum(g) / n, math.sqrt(sum(x * x for x in e)) / n
 
 
-def stopcast_note():
-    # HS1 makes the bench keep a request's own StopCast; before it, healscore gives every healer Options.StopCast.
-    src = open('tools/healscore/healscore.go').read()
-    if re.search(r'\n\t+player\.StopCastOverheal = b\.O\.StopCast\n', src):
-        return ('note: tools/healscore still gives every healer healbench\'s -stopcast, so the stopcast switches '
-                'screen nothing until HS1 lands')
-    return None
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('preset', choices=variants.PRESETS)
@@ -95,8 +86,6 @@ def main():
     a = ap.parse_args()
     out = a.out or os.path.join(tempfile.gettempdir(), 'healscreen', '%s_s%d' % (a.preset, a.seed))
     switches = a.switches or list(variants.SWITCHES[a.preset])
-    if any(s.startswith('stopcast') or 'stopcast=' in s for s in switches) and stopcast_note():
-        print(stopcast_note(), file=sys.stderr)
     paths = variants.write(a.preset, os.path.join(out, 'req'), switches)
     names = [os.path.basename(p)[:-5] for p in paths]
     base = names[0]
