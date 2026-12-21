@@ -71,9 +71,11 @@ Blizzard's class tuning of 2026-12-04 (t/2438971, Kaivax), live Monday Dec 7, is
   (SpellEffect EffectBasePointsF and EffectPointsPerResource), not a final damage multiplier. At 60 under Forever (no AQ ranks):
   Eviscerate 11300 107 (53.5 to 160.5) + 168 a point (was 96 + 151); Instant Poison VI 11337 106 (91.3 to 120.7, was 88);
   Deadly Poison IV 11354 24 a tick and stack (was 18); Garrote 11290 109 a tick (was 92); Rupture 11275 41 + 5.58 a point a
-  tick (was 35 + 4.73; 551 at 5 points over 8 ticks, was 469). Every lower rank moved alike. The attack power shares (Eviscerate
-  4% a point, Instant Poison 1%, Deadly Poison 0.9%, Garrote 3%, Rupture's) are server side and stay; every talent modifier (Coup
-  de Grace, Aggression, Vile Poisons, Venom, Serrated Blades, Opportunity, Hemorrhage) multiplies on top.
+  tick (was 35 + 4.73; 551 at 5 points over 8 ticks, was 469). Every lower rank moved alike. The attack power shares are server side.
+  Level 60 Warcraft Logs (2026-12-21) show the poisons', Garrote's and Rupture's rose by the same percent, and the sim has them
+  since then: Instant Poison 1.2% a hit, Deadly Poison 1.215% a stack and tick, Garrote 3.54% a tick, Rupture 2.36% a tick at 2
+  points and 3.54% at 3 to 5. Eviscerate reads 3.33% a point; the sim keeps 4% until the user rules (notes.md). Every talent
+  modifier (Coup de Grace, Aggression, Vile Poisons, Venom, Serrated Blades, Opportunity, Hemorrhage) multiplies on top.
 - Mutilate: 100% weapon damage (was 90%; the halves' effect 31 90 -> 100), the flat bonus still inside the percent, and x1.5 on a
   target with the rogue's Deadly or Wound Poison (was x1.2; the casts' poison dummy 20 -> 50).
 - Aggression: Sinister Strike and Eviscerate +10 / 20 / 30% (was 5 / 10 / 15%). From the post: the client's 18427 still reads 2.

@@ -115,10 +115,10 @@ func TestForeverFinisherMissRefund(t *testing.T) {
 	}
 }
 
-// Forever's Instant Poison adds 1% of attack power a hit (November 2 development notes, doubled from
+// Forever's Instant Poison adds 1.2% of attack power a hit (1% in the November 2 development notes, doubled from
 // wowsims/forever's 0.5%, "Confirmed by Zirene"). The Dec 7 tuning (Blizzard 2026-12-04 class tuning
-// (t/2438971): Instant Poison damage +20%) raised the client's base only (server hotfix push 114623),
-// so the share stays. The same seed gives the same rolls, so 2000 more attack power adds 20 to every
+// (t/2438971): Instant Poison damage +20%) raised the share from 1% to 1.2% with the base (Warcraft
+// Logs, 2026-12-21). The same seed gives the same rolls, so 2000 more attack power adds 24 to every
 // hit before the multipliers, and half as much again on a crit.
 func TestForeverInstantPoisonAttackPower(t *testing.T) {
 	const casts = 500
@@ -133,7 +133,7 @@ func TestForeverInstantPoisonAttackPower(t *testing.T) {
 	base, _ := damage(0)
 	more, poison := damage(2000)
 	metrics := poison.SpellMetrics()[poison.Unit.CurrentTarget.UnitIndex]
-	want := 0.01 * 2000 * poison.DamageMultiplier * (float64(metrics.Hits) + 1.5*float64(metrics.Crits))
+	want := 0.012 * 2000 * poison.DamageMultiplier * (float64(metrics.Hits) + 1.5*float64(metrics.Crits))
 	if got := more - base; math.Abs(got-want) > 0.01*want {
 		t.Errorf("2000 attack power added %.1f Instant Poison damage over %d casts, want %.1f", got, casts, want)
 	}
@@ -143,7 +143,8 @@ func TestForeverInstantPoisonAttackPower(t *testing.T) {
 // (wowsims/forever's EV-0086 count: 955 Deadly Poison IV ticks of a level 60 rogue's log, build
 // 71091, read 18 + 0.009 x attack power a stack and tick, not the 0.009 spread over the 4 ticks).
 // Since the Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971): Deadly Poison damage +35%)
-// rank 4's tick is 24 (server hotfix push 114623, 11354: 18 -> 24); the share stays.
+// rank 4's tick is 24 (server hotfix push 114623, 11354: 18 -> 24), and the share rose with it to
+// 1.215% (Warcraft Logs, 2026-12-21).
 func TestForeverDeadlyPoisonAttackPower(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "", 18832, 18805, 1)
 	target := rogue.CurrentTarget
@@ -160,7 +161,7 @@ func TestForeverDeadlyPoisonAttackPower(t *testing.T) {
 		rogue.AddStatDynamic(sim, stats.AttackPower, extra)
 		dot.TickOnce(sim)
 		ap := tickSpell.MeleeAttackPower(target)
-		if got, want := dot.SnapshotBaseDamage, (24+0.009*ap)*3; math.Abs(got-want) > 0.001 {
+		if got, want := dot.SnapshotBaseDamage, (24+0.01215*ap)*3; math.Abs(got-want) > 0.001 {
 			t.Errorf("a 3 stack tick at %.0f attack power takes %.3f before modifiers, want %.3f", ap, got, want)
 		}
 	}
@@ -244,7 +245,7 @@ func TestForeverRuptureTicksOnLiveStats(t *testing.T) {
 		}
 		ap := rogue.Rupture.MeleeAttackPower(target)
 		multiplier := rogue.Rupture.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], true)
-		want := (41 + 5.58*5 + 0.03*ap) * hemorrhage * multiplier
+		want := (41 + 5.58*5 + 0.0354*ap) * hemorrhage * multiplier
 		if got := tick(); math.Abs(got-want) >= 1 {
 			t.Errorf("Rupture at %.0f attack power ticks for %.3f, want %.3f", ap, got, want)
 		}
@@ -253,8 +254,8 @@ func TestForeverRuptureTicksOnLiveStats(t *testing.T) {
 
 // Under Forever Garrote's ticks read attack power and the damage modifiers when they land
 // (wowsims/forever 36cfc58328). Since the Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971):
-// Garrote damage +18%) rank 6's tick is 109 (server hotfix push 114623, 11290: 92 -> 109); the attack
-// power part stays.
+// Garrote damage +18%) rank 6's tick is 109 (server hotfix push 114623, 11290: 92 -> 109), and the
+// attack power share rose with it to 3.54% (Warcraft Logs, 2026-12-21).
 func TestForeverGarroteTicksOnLiveStats(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, "", 18805, 18805, 1)
 	target := rogue.CurrentTarget
@@ -266,7 +267,7 @@ func TestForeverGarroteTicksOnLiveStats(t *testing.T) {
 		rogue.PseudoStats.DamageDealtMultiplier *= 1.1
 		ap := rogue.Garrote.MeleeAttackPower(target)
 		multiplier := rogue.Garrote.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], true)
-		want := (109 + 0.03*ap) * multiplier
+		want := (109 + 0.0354*ap) * multiplier
 		before := metrics.TotalDamage
 		dot.TickOnce(sim)
 		if got := metrics.TotalDamage - before; math.Abs(got-want) >= 1 {

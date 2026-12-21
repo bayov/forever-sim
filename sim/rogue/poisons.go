@@ -17,17 +17,15 @@ import (
 // Deadly Poison over 12 sec: 24 at 30, 36 at 38, 56 at 46, 72 at 54, 92 at 60 (rank 5 is by book).
 // Wound Poison is unchanged from Classic, it only lowers healing.
 //
-// Forever's poisons also scale with attack power: Instant Poison adds 1% of it a hit, and each
-// Deadly Poison tick 0.9% of it a stack, read when the tick lands (wowsims/forever 16d879ae28 and
-// a8f1e0b5d2, "Confirmed by Zirene"). The client has no coefficient for either. Blizzard's
-// November 2 development notes doubled both: Deadly Poison 0.009 (was 0.0045) and Instant Poison
-// 0.01 (was 0.005). wowsims/forever's EV-0086 count (a level 60 rogue's Scholomance log, build
-// 71091, 955 Deadly Poison IV ticks) reads the 0.009 a tick and a stack, not spread over the 4
-// ticks: two parts 68 attack power apart differ by 0.71 a stack, where a per tick share gives 0.61
-// and a spread one 0.15.
+// Forever's poisons also scale with attack power, read when the hit or tick lands. The client has no
+// coefficient for either; Blizzard's November 2 development notes set Instant Poison's share to 1% a
+// hit and Deadly Poison's to 0.9% a stack and tick (wowsims/forever 16d879ae28, a8f1e0b5d2 and their
+// EV-0086 count), and the Dec 7 tuning raised both with the poisons' damage: +20% and +35%. Level 60
+// logs after Dec 7 on Warcraft Logs (2026-12-21) read 1.19% on 530 Instant Poison hits (95% 1.12 to
+// 1.26%) and 1.22% a stack on the Deadly Poison ticks of 19 player-fights (95% 1.19 to 1.25%).
 const (
-	instantPoisonAPCoefficient = 0.01
-	deadlyPoisonAPCoefficient  = 0.009
+	instantPoisonAPCoefficient = 0.01 * 1.20
+	deadlyPoisonAPCoefficient  = 0.009 * 1.35
 )
 
 // TODO: Add charges to poisons
@@ -173,7 +171,7 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 	apPerTick := core.TernaryFloat64(rogue.Env.IsForever(), deadlyPoisonAPCoefficient, 0)
 	// Dec 7: Deadly Poison damage +35% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) is
 	// the client's tick of server hotfix push 114623 (class_tuning_1207.go); the attack power share
-	// stays. Vile Poisons and Venom multiply on top of it.
+	// rose with it (deadlyPoisonAPCoefficient). Vile Poisons and Venom multiply on top of it.
 	if rogue.Env.IsForever() {
 		baseDamageTick = rankAt(rogue.Level, foreverDeadlyPoisonTick1207)
 	}
@@ -259,7 +257,7 @@ func (rogue *Rogue) makeInstantPoison() *core.Spell {
 	apCoefficient := core.TernaryFloat64(rogue.Env.IsForever(), instantPoisonAPCoefficient, 0)
 	// Dec 7: Instant Poison damage +20% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) is
 	// the client's roll of server hotfix push 114623 (class_tuning_1207.go); the attack power part
-	// stays. Vile Poisons and Venom multiply on top of it.
+	// rose with it (instantPoisonAPCoefficient). Vile Poisons and Venom multiply on top of it.
 	if rogue.Env.IsForever() {
 		baseDamageByLevel, damageVariance = rankAt(rogue.Level, foreverInstantPoison1207).roll()
 	}
