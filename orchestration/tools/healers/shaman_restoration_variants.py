@@ -31,8 +31,16 @@ The re-tune's knobs (HS7, 2026-12-21):
 - ch_before_hw=1: the tank healer's Chain Heal lines before its Healing Wave lines (Chain Heal at a tank under the
   healer's Riptide heals it 50% more and jumps to the other).
 - mh_enchant=ID: the main hand's enchant (Insight is 1248757), a player knob (`player`).
+
+The racial lines (R-RACIAL, racials.py): racials=auto|window|off, or berserking= and bloodfury= one at a time, replace
+the shipped lines of the racial cooldowns (Troll Berserking, Orc Blood Fury) right after the autocast; `window` casts
+them when the most hurt misses a Healing Wave 9 (tank) or a Chain Heal 3 (raid). stoneform=X: the Dwarf's Stoneform
+under X own health (0 none), right after the fast heal.
 """
-import copy, json, sys
+import copy, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import racials  # noqa: E402
 
 HW = {9: 10396, 8: 10395, 7: 8005, 6: 959, 5: 913}  # rank 10 (25357) is an Ahn'Qiraj book's, out under Forever
 LHW = {6: 10468, 5: 10467, 4: 10466}
@@ -211,8 +219,40 @@ def rotation(role, knobs):
     return apply(rot, knobs)
 
 
+RACIAL_IDS = {racials.COOLDOWNS[n][0]['spellId'] for n in racials.CLASS_COOLDOWNS['shaman']} | {racials.STONEFORM['spellId']}
+
+
+def racial_lines(pl, knobs):
+    """racials / berserking / bloodfury: the racial cooldowns' lines anew, right after the autocast. The role is the
+    APL's: the raid healer's has a Nature's Swiftness line before its fast heal."""
+    if not any(key in knobs for key in ('racials', 'stoneform') + tuple(racials.CLASS_COOLDOWNS['shaman'])):
+        return
+    shipped = [it for it in pl if spell_of(it) in RACIAL_IDS]
+    pl[:] = [it for it in pl if spell_of(it) not in RACIAL_IDS]
+    raid = spell_of(pl[1]) == 16188
+    big = CH[3] if raid else HW[9]
+    window = {'cmp': {'op': 'OpGe', 'lhs': {'healthMissing': {'sourceUnit': MOST}},
+                      'rhs': {'spellExpectedHealing': {'spellId': {'spellId': big}, 'targetUnit': MOST}}}}
+    # A knob left out keeps its shipped line: the cooldowns' mode as shipped, Stoneform's gate as shipped.
+    shipped_cds = {s for s in RACIAL_IDS if s != racials.STONEFORM['spellId'] and any(spell_of(it) == s for it in shipped)}
+    shipped_sf = [it for it in shipped if spell_of(it) == racials.STONEFORM['spellId']]
+    at = next(i for i, it in enumerate(pl) if 'autocastOtherCooldowns' in it['action']) + 1
+    if any(key in knobs for key in ('racials',) + tuple(racials.CLASS_COOLDOWNS['shaman'])):
+        pl[at:at] = racials.cooldown_lines('shaman', knobs, window, 'the most hurt misses a Chain Heal rank 3' if raid else
+                                           'the most hurt of my assignment misses a Healing Wave rank 9', 'auto')
+        auto = all(racials.mode(knobs, n, 'auto') == 'auto' for n in racials.CLASS_COOLDOWNS['shaman'])
+        note = pl[at - 1].get('notes', '')
+        pl[at - 1]['notes'] = note.replace('Trinkets, ', 'Racials, trinkets, ', 1) if auto and not note.startswith('Racials') else \
+            (note.replace('Racials, trinkets, ', 'Trinkets, ', 1) if not auto else note)
+    else:
+        pl[at:at] = [it for it in shipped if spell_of(it) in shipped_cds]
+    fast = next(i for i, it in enumerate(pl) if spell_of(it) == LHW[6] and target_of(it) == 'LowestHealth') + 1
+    pl[fast:fast] = racials.stoneform(knobs, 0.0) if 'stoneform' in knobs else shipped_sf
+
+
 def apply(rot, knobs):
     pl = rot['priorityList']
+    racial_lines(pl, knobs)
     retune(pl, knobs)
     ch_ids = set(CH.values())
     if 'ch' in knobs or any(key == 'ch_scale' or (key.startswith('ch') and key.endswith('_scale')) for key in knobs):

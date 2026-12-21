@@ -11,6 +11,37 @@
       "action": {
         "castSpell": {
           "spellId": {
+            "spellId": 26297,
+            "tag": 2
+          }
+        }
+      },
+      "notes": "Troll. Berserking (10% cast speed for 15 sec) on cooldown. Other races can ignore the warning on this line."
+    },
+    {
+      "action": {
+        "castSpell": {
+          "spellId": {
+            "spellId": 1259799
+          }
+        }
+      },
+      "notes": "Night Elf. Elune's Light (10% crit for 15 sec) on cooldown. Other races can ignore the warning on this line."
+    },
+    {
+      "action": {
+        "castSpell": {
+          "spellId": {
+            "spellId": 1259812
+          }
+        }
+      },
+      "notes": "Gnome. Eureka! (heals 10% bigger and 10% cheaper for 8 sec) on cooldown. Other races can ignore the warning on this line."
+    },
+    {
+      "action": {
+        "castSpell": {
+          "spellId": {
             "spellId": 10917
           },
           "target": {
@@ -36,6 +67,65 @@
         }
       },
       "notes": "Someone in my assignment is under 50% health: the fast heal."
+    },
+    {
+      "action": {
+        "castSpell": {
+          "spellId": {
+            "spellId": 1277328
+          }
+        },
+        "condition": {
+          "and": {
+            "vals": [
+              {
+                "cmp": {
+                  "op": "OpLt",
+                  "lhs": {
+                    "currentManaPercent": {}
+                  },
+                  "rhs": {
+                    "const": {
+                      "val": "0.3"
+                    }
+                  }
+                }
+              },
+              {
+                "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                    "currentHealthPercent": {
+                      "sourceUnit": {
+                        "type": "Self"
+                      }
+                    }
+                  },
+                  "rhs": {
+                    "const": {
+                      "val": "0.5"
+                    }
+                  }
+                }
+              },
+              {
+                "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                    "remainingTime": {}
+                  },
+                  "rhs": {
+                    "const": {
+                      "val": "15s"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Undead. Dark Sacrifice under 30% mana while my health is at least 50%, with its 15 sec left in the fight: 1600 health for 1600 mana plus Spirit. Other races can ignore the warning on this line."
     },
     {
       "action": {

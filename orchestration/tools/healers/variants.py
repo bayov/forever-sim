@@ -151,6 +151,16 @@ SWITCHES = {
 # StopCast for every preset (the hook HS1 makes the bench read).
 for _s in SWITCHES.values():
     _s.update({'stopcast_never': 'stopcast=-1', 'stopcast_75': 'stopcast=0.75', 'stopcast_90': 'stopcast=0.9'})
+# The racial lines (R-RACIAL, racials.py): the cooldowns ship on cooldown (`cd`), Dark Sacrifice under 30% mana while
+# health is at least 50%, and no Stoneform (it lost on the Dwarf raid healers).
+for _p in ('priest_holy', 'priest_holy_raid', 'priest_discipline', 'druid_restoration', 'druid_restoration_raid',
+           'shaman_restoration', 'shaman_restoration_raid'):
+    SWITCHES[_p].update({'racials_window': 'racials=window', 'racials_auto': 'racials=auto', 'racials_off': 'racials=off'})
+for _p in ('priest_holy', 'priest_holy_raid', 'priest_discipline'):
+    SWITCHES[_p].update({'darksac_off': 'darksac=0', 'darksac_15': 'darksac=0.15', 'darksac_50': 'darksac=0.5',
+                         'darksac_anyhp': 'darksachp=0'})
+for _p in ('priest_holy_raid', 'paladin_holy_raid', 'shaman_restoration_raid'):
+    SWITCHES[_p]['stoneform_50'] = 'stoneform=0.5'
 # The paladin tank healer ships StopCast 0.75 (HS6): its sweep's other end is the bench's 0.5.
 del SWITCHES['paladin_holy']['stopcast_75']
 SWITCHES['paladin_holy']['stopcast_50'] = 'stopcast=0.5'

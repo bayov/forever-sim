@@ -2,7 +2,10 @@
 
     python3 genapl.py tank|raid OUT.json [key=value ...]
 """
-import json, sys
+import json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import racials  # noqa: E402
 
 # Forever's top ranks: Healing Touch 11 and Rejuvenation 11 are the Ahn'Qiraj books, out under Forever (HR2).
 HT = {10: 9889, 9: 9888, 8: 9758, 7: 8903, 6: 6778, 5: 5189, 4: 5188}
@@ -12,6 +15,7 @@ TRANQ = 9863
 WG = {3: 1238215, 2: 1238214, 1: 408120}
 SWIFTMEND, NS, INNERVATE = 18562, 17116, 29166
 READ_LEYLINE = 1259705  # the High Order Skyborne's racial
+RACIALS = 'cd'  # the racial cooldowns' mode (racials.py): Elune's Light on cooldown (R-RACIAL, docs/healing_druid.md)
 
 
 def unit(t):
@@ -92,11 +96,16 @@ def build(role, k):
     ns_on = k.get('ns_on', 'auto')
     if k.get('ns', '0') != '0':  # the older knob: an instant Healing Touch 10 under `ns`
         ns_on, k['ns_at'] = 'ht', k['ns']
+    # The racial cooldowns have lines of their own unless their mode is the autocast (racials.py).
+    lead = 'Racials, trinkets, ' if racials.mode(k, 'elune', RACIALS) == 'auto' else 'Trinkets, '
     if ns_on == 'auto':
-        pl = [line({'autocastOtherCooldowns': {}}, notes='Racials, trinkets, potions, Demonic Rune and Nature\'s Swiftness.')]
+        pl = [line({'autocastOtherCooldowns': {}}, notes=f'{lead}potions, Demonic Rune and Nature\'s Swiftness.')]
     else:
-        pl = [line({'autocastOtherCooldowns': {}}, notes='Racials, trinkets, potions and Demonic Rune (Nature\'s Swiftness has its own line).')]
+        pl = [line({'autocastOtherCooldowns': {}}, notes=f'{lead}potions and Demonic Rune (Nature\'s Swiftness has its own line).')]
     who = 'Tank' if role == 'tank' else 'MostHurt'
+    big = HT[10] if role == 'tank' else RG[9]
+    pl += racials.cooldown_lines('druid', k, cmp('OpGe', missing(who), expected(big, who)),
+                                 'a Healing Touch is due' if role == 'tank' else 'the most hurt misses a Regrowth', RACIALS)
     pl.append(line(cast(INNERVATE), cmp('OpLe', mana(), const(k['innervate'])),
                    f'Innervate on ourselves at {int(100 * float(k["innervate"]))}% mana.'))
     if k.get('leyline', '0') != '0':

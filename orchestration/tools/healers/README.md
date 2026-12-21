@@ -55,3 +55,13 @@ every shipped preset, for the re-tunes (HS4-HS7) to screen.
   Discipline talents have no Prayer of Mending, so it has no `pom` switch. The game's "3+ of a party hurt" (Prayer of
   Healing, Wild Growth, Chain Heal rank 3) has no APL value; the switches stand in with the most hurt missing more
   of the heal (`pohshare=1.5`, `ch3_scale`).
+
+## Racial lines (R-RACIAL, 2026-12-21)
+
+`racials.py` writes every healer rotation's racial lines, one a racial the class's races can have, for every race (a
+line for a spell the race lacks is dropped on load, with a warning): the racial cooldowns (Berserking, Elune's Light,
+Eureka!, Blood Fury) by the knob `racials=auto|cd|window|off` or one at a time (`berserking=`, `elune=`, `eureka=`,
+`bloodfury=`), shipped `cd` (on cooldown, as the autocast did); the Undead priest's Dark Sacrifice (`darksac=0.3`,
+`darksachp=0.5`); the Dwarf's Stoneform (`stoneform=X`, shipped off). rots.py, druid_restoration_apl.py,
+paladin_holy_requests.py (Stoneform only) and shaman_restoration_variants.py call it; the measurements are in the
+class docs' Racials sections.

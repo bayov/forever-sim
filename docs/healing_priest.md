@@ -499,6 +499,44 @@ On the Holy tank healer (300 iterations): Human 1.232 / 0.859, Dwarf 1.227 / 0.8
 Gnome 1.227 / 0.849, Undead 1.228 / 0.859, Troll 1.225 / 0.870 (Onyxia / Broodlord). All within 0.02, so the
 presets take Human (Alliance) and Undead (Horde).
 
+### Racials (R-RACIAL, 2026-12-21)
+
+The user's ruling of 2026-12-21: "Add racial lines". Each of the three rotations (priest_tuning/rots.py, with
+orchestration/tools/healers/racials.py) has a line for every active racial a healing priest can have, written for every
+race: a line for a spell the race doesn't know is dropped when the rotation loads, with a warning, so the lines gate on
+race themselves, and the Healing mode's race rows (tools/dps_report/bench_races.py), which swap only the race, cast the
+racial of the race they sim. The presets stay Human.
+
+- Berserking (Troll), Elune's Light (Night Elf) and Eureka! (Gnome) are major cooldowns, which Autocast Other Cooldowns
+  already cast on cooldown from the pull: the race rows saw them before. Their lines cast them on cooldown too, the same
+  fights bit for bit (40 fights on Dusksong: the same carry, HPS and mana). Casting them only when a Greater Heal is due
+  (tank) or the most hurt party misses a Prayer of Healing (raid) did no better, and the racials themselves are worth
+  little to the score.
+- Dark Sacrifice (Undead) is a spell, so only its line casts it, and none did before: under 30% mana, while the priest's
+  own health is at least 50% and at least 15 sec of the fight are left. It now costs its 1600 health over the 15 sec where
+  the sim keeps health (healing fights, sim/priest/dark_sacrifice.go), like the Demonic Rune's life cost.
+- Stoneform (Dwarf) has no line: it cuts only Physical damage the priest takes, and on the Dwarf raid healers it lost
+  (below). Chastise, Starshards, Shadowguard and Shadowmeld do nothing for the heal score.
+
+The carry gain on the race, the four Hyjal bosses in the preset's own role (healbench -carry, paired error; 300 fights
+seed 101, Dark Sacrifice confirmed at 800 fights seed 202):
+
+| Preset | Racial on cooldown vs unused | When a big heal is due vs on cooldown |
+|---|---|---|
+| Holy tank | Berserking +0.1% ± 0.8, Eureka! +0.0% ± 0.5, Elune's Light -0.0% ± 1.1 | +0.2% ± 0.7, +0.1% ± 0.5, +0.0% ± 1.0 |
+| Discipline tank | Berserking +0.2% ± 0.5, Eureka! -0.4% ± 0.8, Elune's Light -0.0% ± 0.2 | -0.0% ± 1.2, +0.6% ± 0.8, +0.9% ± 0.6 |
+| Holy raid | Berserking +0.3% ± 0.3, Eureka! -0.1% ± 0.2, Elune's Light -0.1% ± 0.1 | -0.4% ± 0.3, -0.1% ± 0.2, +0.2% ± 0.2 |
+
+| Dark Sacrifice (800 fights) | under 15% mana | under 30% (shipped) | under 50% | 30%, any health |
+|---|---|---|---|---|
+| Holy tank | +3.6% ± 0.4 | +3.7% ± 0.5 | +3.3% ± 0.3 | |
+| Discipline tank | +1.8% ± 0.4 | +1.9% ± 0.2 | +2.0% ± 0.2 | |
+| Holy raid | +0.5% ± 0.1 | +0.4% ± 0.1 | +0.3% ± 0.1 | -0.02% ± 0.00 against the 50% gate |
+
+Dark Sacrifice pays where mana runs short (Dusksong +8.7%, Gharalis +5.9% on the Holy tank healer) and nothing where
+it doesn't (Kathris). At 300 fights it cast under 80% mana did as well as under 30% (-0.2% ± 0.5 Holy, -1.1% ± 0.7
+Discipline). No timing beat 30% by two errors, so all three presets take it.
+
 ### Downranking in sim/core
 
 The heals now take their coefficients from the engine (`sim/core/downrank.go`, each heal's `Rank` and

@@ -1,6 +1,8 @@
 """The priest's three healing rotations, with knobs. python3 rots.py NAME OUT [knob=value ...]"""
-import sys, json
+import os, sys, json
 from apl import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import racials  # noqa: E402
 
 def k(knobs, name, default):
     v = knobs.get(name, default)
@@ -22,6 +24,19 @@ def inner_focus(knobs, spell, unit, share=1.0):
     if k(knobs, 'innerfocus', 'gh') == 'none':
         return []
     return [cast(INNER_FOCUS, None, covers(spell, unit, share), 'Inner Focus right before a big heal: free, and 25% more crit.')]
+
+# The racial lines' defaults (R-RACIAL, racials.py; measured on the Hyjal bosses, docs/healing_priest.md "Racials"):
+# the cooldowns on cooldown, Dark Sacrifice under 30% mana while health is at least 50%, no Stoneform.
+RACIALS = 'cd'
+DARKSAC = 0.3
+DARKSAC_HP = 0.5
+STONEFORM = 0.0
+
+def racial_lines(knobs, window, when):
+    """The racial cooldowns when a big heal is due (racials.py), and the lines after the emergency heal: the Dwarf's
+    Stoneform and the Undead's Dark Sacrifice."""
+    return (racials.cooldown_lines('priest', knobs, window, when, RACIALS),
+            racials.stoneform(knobs, STONEFORM) + racials.dark_sacrifice(knobs, DARKSAC, DARKSAC_HP))
 
 def power_infusion(knobs):
     return cast(PI, SELF, cmp('OpGe', mana_pct(), const(0)) if False else None, 'Power Infusion on myself: 20% more healing for 15 sec.')
@@ -68,7 +83,8 @@ def renew_most_hurt(knobs, rr):
 
 def holy_tank(knobs):
     H, label = heal_target(knobs)
-    items = [autocast(), emergency(knobs, TANK)]
+    cds, ds = racial_lines(knobs, cmp('OpGe', missing(H), expected(GH[4], H)), 'a Greater Heal is due')
+    items = [autocast()] + cds + [emergency(knobs, TANK)] + ds
     if k(knobs, 'pi', True):
         items.append(cast(PI, SELF, cmp('OpGe', missing(H), expected(GH[4], H)), 'Power Infusion on myself when a big heal is due: 20% more healing for 15 sec.'))
     gate = k(knobs, 'gate', 0.0)
@@ -100,7 +116,8 @@ def holy_tank(knobs):
 
 def disc_tank(knobs):
     H, label = heal_target(knobs)
-    items = [autocast(), emergency(knobs, TANK)]
+    cds, ds = racial_lines(knobs, cmp('OpGe', missing(H), expected(GH[4], H)), 'a Greater Heal is due')
+    items = [autocast()] + cds + [emergency(knobs, TANK)] + ds
     gate = k(knobs, 'gate', 0.0)
     rich = cmp('OpGe', mana_pct(), const(gate)) if gate > 0 else None
     if k(knobs, 'pi', True):
@@ -150,7 +167,8 @@ def disc_tank(knobs):
     return rotation(items)
 
 def holy_raid(knobs):
-    items = [autocast(), emergency(knobs, LOWEST)]
+    cds, ds = racial_lines(knobs, cmp('OpGe', missing(MOSTHURT), expected(POH[4], MOSTHURT)), 'the most hurt party misses a Prayer of Healing')
+    items = [autocast()] + cds + [emergency(knobs, LOWEST)] + ds
     if k(knobs, 'pi', True):
         items.append(cast(PI, SELF, cmp('OpGe', missing(MOSTHURT), expected(POH[4], MOSTHURT)), 'Power Infusion on myself when the raid is hurt.'))
     pws = k(knobs, 'pws', 0.0)

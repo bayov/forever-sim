@@ -494,6 +494,16 @@ Not kept (gain over the preset ± paired error; tank on the new rotation at 300 
   on the raid healer (a paladin's Spirit regenerates little). The first HS6 screen set the client enchant 8216, which the
   sim ignores, so it was redone with Insight's spell ID 1248757 (the `insight` switches of `variants.py`).
 
+### Racials (R-RACIAL, 2026-12-21)
+
+The user's ruling of 2026-12-21: "Add racial lines". A paladin is Human, Dwarf or Undead, and the only active racial
+among them a healer could use is the Dwarf's Stoneform (Human Spirit and Ruthless, Artisan's Precision and Touch of the
+Grave are passive; Cannibalize is out of combat). Stoneform cuts only the Physical damage the paladin takes, for 8 sec
+on the global cooldown, and the autocast keeps it for low health, which no healer sets. A line at the paladin's own
+health under 50% lost on a Dwarf raid healer, -0.3% ± 0.2 of carry (300 fights, seed 101, the four Hyjal bosses; under
+30%: -0.02% ± 0.02), so the rotations have no racial line; the generator's `stoneform=X` knob writes one
+(orchestration/tools/healers/racials.py). The Restoration shaman's Dwarf did the same (-0.2% ± 0.1).
+
 ## The numbers (re-benched 2026-11-04)
 
 The presets (`tools/healbench/req/paladin_holy.json`, `paladin_holy_raid.json`, the UI's
