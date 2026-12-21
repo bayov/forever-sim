@@ -127,6 +127,11 @@ var ForeverEnchants = []*proto.UIEnchant{
 	// Enchanting 140. The proc is a weapon effect in sim/common.
 	foreverEnchant(1248805, "Enchant Weapon - Revelation", proto.ItemType_ItemTypeWeapon),
 
+	// Enchanting 140, its formula (249479) sold by vendors 248199 and 256732 for 45 of currency 3402,
+	// so phase 1. Client enchant 8216: a helpful or harmful spell that lands may double the wearer's
+	// Spirit for 10 sec. The proc is a weapon effect in sim/common.
+	foreverEnchant(1248757, "Enchant Weapon - Insight", proto.ItemType_ItemTypeWeapon),
+
 	// Enchanting 140, its formula for Merchant's Favor. It heals the wearer (sim/common), so only a
 	// tank or a leveling session gets something out of it.
 	foreverKeepEffect(8721, 1248760, "Enchant Weapon - Recovery", proto.ItemType_ItemTypeWeapon),
