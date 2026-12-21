@@ -53,12 +53,13 @@ DEFAULTS = {
     'mana_hl': 0.5,        # Holy Light only above this mana share (Flash of Light below it)
     'aura': 'NoPaladinAura',  # our own aura (ConcentrationAura: the party resists 35% of the pushback)
     'oil': 'WizardOil',    # the main hand's oil (docs/healing_sim.md, consumables)
-    'flask': 'FlaskOfSupremePower',  # FlaskOfDistilledWisdom
+    'flask': 'FlaskOfDistilledWisdom',  # FlaskOfSupremePower (damage only since the flask fix: no healing)
     'food': 'FoodRunnTumTuberSurprise',
     'stopcast': 0.0,       # the player's StopCastOverheal (0: none, the bench's 0.5; negative: never cancel)
     # The logs' habits (HS3, orchestration/tankheal_logs_plan/heal_score.md), off by default:
     'fol_fit': 0.0,        # Flash of Light's own gate, in place of `fit` (0 the same as `fit`): the logs' FoL is 53%
-    'vigil_target': 'self',  # Light's Vigil on ourselves (our party), or 'mosthurt' (theirs) with the Holy Shock after it
+    'vigil_target': 'self',  # Light's Vigil on ourselves (our party), 'mosthurt' (theirs) or 'tank' (the tank role's
+                             # tank), with the Holy Shock after it
 }
 
 # What one role's preset sets over DEFAULTS (a --set still wins).
@@ -68,13 +69,18 @@ ROLE_DEFAULTS = {
     # at whoever is under 43.8% (35% before the re-tune on the Hyjal bosses, docs/healing_sim.md, 2026-12-14).
     # Since the Dec 15 class tuning (Holy Shock's base heal x2, the Oath's Holy Shock bonus 600; t/2447984) Holy Shock
     # also goes at the tank whenever it misses the heal (+0.027 score, 5 paired errors, docs/healing_paladin.md).
-    'tank': {'fit': 0.8, 'shock_emergency': 0.438, 'emergency': 0.438, 'shock_tank': 1},
+    # Under the split teams (one tank healer, HS1; 2026-12-21, docs/healing_paladin.md) Holy Shock goes back to an
+    # emergency heal at whoever is under 60% (no longer at the tank whenever it misses the heal), heals cancel at
+    # 75% overheal, and Holy Light waits for 80% mana (more Flash of Light): +3.1% ± 0.7 (800 fights, seed 202).
+    'tank': {'fit': 0.8, 'shock_emergency': 0.6, 'emergency': 0.438, 'shock_tank': 0, 'stopcast': 0.75, 'mana_hl': 0.8},
     # The raid healer: Flash of Light 6 and 4 at the most hurt at 0.7x, no Holy Light or Divine Favor
     # (healer_fairness-20261104-5, docs/healing_paladin.md "Raid healer").
     # Since the Dec 15 class tuning (Infusion of Light on every Holy Light for 15 sec, Illumination 70%, Holy Shock x2):
     # Holy Light 8 (the top rank) at the most hurt above half mana with Divine Favor before it, and Holy Shock at whoever is under 90%
     # (+0.005 score, 2.3 paired errors, docs/healing_paladin.md).
-    'raid': {'oil': 'LesserManaOil', 'hl': '8', 'favor': 1, 'shock_emergency': 0.9, 'fit': 0.7, 'fol': '6,4'},
+    # Under the split teams (three raid healers, HS1; 2026-12-21) nothing in its rotation beat it; StopCast stays at the
+    # bench's 0.5, written out.
+    'raid': {'oil': 'LesserManaOil', 'hl': '8', 'favor': 1, 'shock_emergency': 0.9, 'fit': 0.7, 'fol': '6,4', 'stopcast': 0.5},
 }
 
 
@@ -174,6 +180,10 @@ def rotation(k, role):
         items.append(cast(VIGIL, MOST, AND(NOT(aura_active(VIGIL_MARK, MOST)), cmp('OpGe', missing(MOST), const(k['vigil_missing']))),
                           "Light's Vigil on the most hurt, for their party, once they miss enough."))
         items.append(cast(HOLY_SHOCK, MOST, aura_active(VIGIL_MARK, MOST), 'Holy Shock at my Vigil: no cooldown, and it heals their party.'))
+    elif k['vigil'] and k['vigil_target'] == 'tank' and role == 'tank':
+        items.append(cast(VIGIL, TANK, AND(NOT(aura_active(VIGIL_MARK, TANK)), cmp('OpGe', missing(TANK), const(k['vigil_missing']))),
+                          "Light's Vigil on the tank, for its party, once it misses enough."))
+        items.append(cast(HOLY_SHOCK, TANK, aura_active(VIGIL_MARK, TANK), 'Holy Shock at my Vigil on the tank: no cooldown, and it heals its party.'))
     elif k['vigil']:
         items.append(cast(VIGIL, SELF, AND(NOT(aura_active(VIGIL_MARK, SELF)), cmp('OpGe', missing(MOST), const(k['vigil_missing']))),
                           "Light's Vigil on myself, for my party, once someone misses enough."))

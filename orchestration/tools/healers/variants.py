@@ -95,9 +95,11 @@ SWITCHES = {
     'paladin_holy': {
         'vigil': 'vigil=1',                          # Light's Vigil and its free Holy Shock (the logs' 12%)
         'vigil_mh': 'vigil=1 vigil_target=mosthurt',
+        'vigil_tank': 'vigil=1 vigil_target=tank',   # ... on the tank
         'shock_more': 'shock_fill=1',                # Holy Shock at the most hurt when it misses it
-        'shock_gated': 'shock_tank=0 shock_emergency=0.6',  # Holy Shock only under 60%, not on cooldown
-        'fol_share': 'mana_hl=0.8',                  # Holy Light only above 80% mana (more Flash of Light, the logs' 53%)
+        # Shipped since HS6: Holy Shock only under 60% (the logs' fewer Holy Shocks), Holy Light above 80% mana.
+        'shock_on_cd': 'shock_tank=1 shock_emergency=0.438',  # the Dec 15 preset's Holy Shock at the tank on cooldown
+        'hl_half_mana': 'mana_hl=0.5',               # Holy Light above half mana (less Flash of Light)
         'fol_fit': 'fol_fit=0.6',
     },
     'paladin_holy_raid': {
@@ -128,6 +130,9 @@ SWITCHES = {
 # StopCast for every preset (the hook HS1 makes the bench read).
 for _s in SWITCHES.values():
     _s.update({'stopcast_never': 'stopcast=-1', 'stopcast_75': 'stopcast=0.75', 'stopcast_90': 'stopcast=0.9'})
+# The paladin tank healer ships StopCast 0.75 (HS6): its sweep's other end is the bench's 0.5.
+del SWITCHES['paladin_holy']['stopcast_75']
+SWITCHES['paladin_holy']['stopcast_50'] = 'stopcast=0.5'
 
 PRESETS = list(SWITCHES)
 GENERIC = ('stopcast', 'race', 'talents')

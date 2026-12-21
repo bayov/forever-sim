@@ -108,13 +108,13 @@
             },
             "rhs": {
               "const": {
-                "val": "0.438"
+                "val": "0.6"
               }
             }
           }
         }
       },
-      "notes": "Holy Shock at whoever is under 44% health: an instant heal."
+      "notes": "Holy Shock at whoever is under 60% health: an instant heal."
     },
     {
       "action": {
@@ -194,54 +194,6 @@
       "action": {
         "castSpell": {
           "spellId": {
-            "spellId": 20930
-          },
-          "target": {
-            "type": "Tank",
-            "index": 0
-          }
-        },
-        "condition": {
-          "cmp": {
-            "op": "OpGe",
-            "lhs": {
-              "healthMissing": {
-                "sourceUnit": {
-                  "type": "Tank",
-                  "index": 0
-                }
-              }
-            },
-            "rhs": {
-              "math": {
-                "op": "OpMul",
-                "lhs": {
-                  "spellExpectedHealing": {
-                    "spellId": {
-                      "spellId": 20930
-                    },
-                    "targetUnit": {
-                      "type": "Tank",
-                      "index": 0
-                    }
-                  }
-                },
-                "rhs": {
-                  "const": {
-                    "val": "0.8"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "notes": "Holy Shock at the tank when it misses its heal."
-    },
-    {
-      "action": {
-        "castSpell": {
-          "spellId": {
             "spellId": 10329
           },
           "target": {
@@ -294,7 +246,7 @@
                   },
                   "rhs": {
                     "const": {
-                      "val": "0.5"
+                      "val": "0.8"
                     }
                   }
                 }

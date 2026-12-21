@@ -63,10 +63,12 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 // what's missing covers 70% of its Expected Healing (healer_fairness-20261104-2 and -20261104-5).
 //
 // The tank healer: Oath of Light on the tank (at -1.5 sec and whenever it's off: 400 more on its Holy
-// Lights, 115 on its Flashes), Divine Favor before a Holy Light 9 the tank misses, Holy Light 9 and 8 at
-// the tank while above 50% mana (Flash of Light below it), and Flash of Light 6 at the most hurt in between.
+// Lights, 115 on its Flashes), Holy Shock only at whoever drops under 60% (an emergency heal, not on
+// cooldown), Divine Favor before a Holy Light 8 the tank misses, Holy Light 8 at the tank while above 80% mana
+// (Flash of Light below it), and Flash of Light 6 at the most hurt in between. The bench cancels its heals at 75%
+// overheal (docs/healing_paladin.md, the split-team re-tune of 2026-12-21).
 export const APLTankHealer = PresetUtils.makePresetAPLRotation('Tank healer', TankHealerAPLJson, {
-	tooltip: 'Oath of Light on the tank, bound ranks of Holy Light at it with Divine Favor, Flash of Light and Holy Shock for the rest.',
+	tooltip: 'Oath of Light on the tank, bound ranks of Holy Light at it with Divine Favor, Flash of Light for the rest, Holy Shock when someone drops low.',
 	group: 'Healing sim',
 });
 // The raid healer: no Oath, Holy Light or Divine Favor; Flash of Light 6 and 4 at the most hurt, the biggest
@@ -125,14 +127,15 @@ export const RaidSimConsumes = Consumes.create({
 
 // Each healer preset takes the consumables that score best on its own bench objective (healbench damage carried,
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
-// Arcane Elixir's spell damage doesn't heal), Flask of Supreme Power, the phase 1 oils only (Brilliant Wizard and
-// Brilliant Mana Oil are Zandalar vendor formulas).
+// Arcane Elixir's spell damage doesn't heal), the phase 1 oils only (Brilliant Wizard and Brilliant Mana Oil are
+// Zandalar vendor formulas). The paladin takes Flask of Distilled Wisdom since the split-team re-tune (2026-12-21):
+// Supreme Power's spell power heals nothing.
 // The paladin takes Runn Tum Tuber Surprise (15 Intellect); the tank healer the Wizard Oil, the raid healer the
 // Lesser Mana Oil (RaidHealerConsumes).
 export const DefaultConsumes = Consumes.create({
 	defaultConjured: Conjured.ConjuredDemonicRune,
 	defaultPotion: Potions.MajorManaPotion,
-	flask: Flask.FlaskOfSupremePower,
+	flask: Flask.FlaskOfDistilledWisdom,
 	food: Food.FoodRunnTumTuberSurprise,
 	healingPowerBuff: HealingPowerBuff.GreaterClericsElixir,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,

@@ -72,7 +72,7 @@
               ]
             },
             "consumes": {
-              "flask": "FlaskOfSupremePower",
+              "flask": "FlaskOfDistilledWisdom",
               "food": "FoodRunnTumTuberSurprise",
               "manaRegenElixir": "GreaterMagebloodElixir",
               "healingPowerBuff": "GreaterClericsElixir",
@@ -393,7 +393,8 @@
             "distanceFromTarget": 20,
             "holyPaladin": {
               "options": {}
-            }
+            },
+            "stopCastOverheal": 0.5
           }
         ],
         "buffs": {}

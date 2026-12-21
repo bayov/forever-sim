@@ -219,7 +219,7 @@ factors this branch had by hand, and those are 1.0 on every rank the presets cas
 
 ## The rotations (tuned on tools/healbench)
 
-Consumables (2026-11-12): Greater Cleric's Elixir for the Greater Arcane Elixir, Runn Tum Tuber Surprise, Flask of Supreme Power; the tank healer the Wizard Oil, the raid healer the Lesser Mana Oil (the Brilliant Mana Oil is a Zandalar formula); the rest as every healer (`docs/healing_sim.md`, Consumables).
+Consumables (2026-11-12; the flask 2026-12-21): Greater Cleric's Elixir for the Greater Arcane Elixir, Runn Tum Tuber Surprise, Flask of Distilled Wisdom (Supreme Power until the split-team re-tune below); the tank healer the Wizard Oil, the raid healer the Lesser Mana Oil (the Brilliant Mana Oil is a Zandalar formula); the rest as every healer (`docs/healing_sim.md`, Consumables).
 
 `orchestration/tools/healers/paladin_holy_requests.py` writes both presets from one set of knobs, and a
 variant with `--out FILE --set key=value`; each variant was benched against the default, 500 iterations, the
@@ -424,6 +424,72 @@ healer casts no Holy Light, so most of the new power sat unused. Kept:
   the Oath on ourselves, Light's Vigil, Holy Light 8 too, other fits, Flash of Light 6 alone.
 - Talents unchanged: giving up Boundless Light, Holy Power or Spiritual Focus for Divine Strength was even or worse on
   both presets.
+
+### Re-tuned for the split teams (2026-12-21)
+
+The score now benches each role at its share of the logs' healing (HS1, orchestration/tankheal_logs_plan/heal_score.md):
+the tank role is this healer alone on the tanks (two on Dusksong), the raid role three. Flask of Supreme Power heals
+nothing since the flask fix (its spell power is damage only), and Holy Light 9 is out (an Ahn'Qiraj book rank).
+Screens: `orchestration/tools/healers/screen.py`, the four Hyjal bosses, 150 then 300 fights on seed 101, the finalists at
+800 on seed 202; a gain is each boss's carry over the preset's, less 1, their mean with its paired error.
+
+Shipped:
+
+- **Both: Flask of Distilled Wisdom** (+2,000 mana). Supreme Power against it: tank -1.6% ± 0.6 (150 fights), -1.4% ± 0.5
+  (300, the new rotation); raid -0.3% ± 0.4 (150), -0.3% ± 0.1 (800, seed 202). The raid paladin's mana doesn't bind
+  (23-58% left at the carry), so the flask moves it by little.
+- **Tank healer: Holy Shock only at whoever is under 60%** (no longer at the tank whenever it misses the heal),
+  **heals cancelled at 75% overheal** (was the bench's 50%), **Holy Light only above 80% mana** (was 50%, so more
+  Flash of Light). Against the shock-gated preset: +2.0% ± 0.8 for the gate alone, +2.7% ± 0.8 with StopCast 0.75,
+  +3.1% ± 0.7 with both (800, seed 202; +3.2 / +3.7 / +4.0% on seed 101). StopCast 0.65 and 0.85 tie 0.75. Holding
+  Holy Shock for the spikes is what the lone tank healer needs: its tanks die to bursts between heals, not to mana.
+- **Raid healer: rotation unchanged**, StopCast written out at 0.5. Holy Shock under 70% (+0.7% ± 0.3 at 300 fights)
+  didn't hold at 800 (+0.1% ± 0.2), nor did 75% or 60%.
+
+Before (the master preset: Supreme Power, Holy Shock on the tank on cooldown, StopCast 0.5, Holy Light above half mana)
+and after, 800 fights on seed 202, carry:
+
+| Preset | | Gharalis | Kathris | Dusksong | Anara | Mean gain |
+|---|---|---|---|---|---|---|
+| Tank healer | before | 0.668 | 0.928 | 0.882 | 1.073 | |
+| | after | 0.691 | 0.938 | 1.023 | 1.113 | **+5.7% ± 0.7** |
+| Raid healer | before | 1.486 | 1.270 | 1.184 | 1.146 | |
+| | after | 1.488 | 1.273 | 1.194 | 1.148 | **+0.3% ± 0.1** |
+
+Not kept (gain over the preset ± paired error; tank on the new rotation at 300 fights, raid at 150 or 300):
+
+| Switch | Tank | Raid |
+|---|---|---|
+| Light's Vigil on ourselves and Holy Shock at it | -25.0% ± 1.3 | -2.4% ± 0.5 |
+| Light's Vigil on the most hurt | -22.6% ± 3.7 (old rotation) | -4.1% ± 0.7 |
+| Light's Vigil on the tank (`vigil_target=tank`, new) | -16.5% ± 1.0 | |
+| Holy Shock on the tank on cooldown (the Dec 15 line) | -2.0% ± 1.0 | |
+| Holy Shock at the most hurt whenever it misses it | -3.6% ± 1.0 | |
+| Insight on the main hand (for Mighty Intellect) | -0.3% ± 0.4 | -0.1% ± 0.3 |
+| Libram of Economy (for Infusion) | +0.0% ± 0.5 (old) | -0.2% ± 0.4 |
+| The other oil (Lesser Mana / Wizard) | -0.6% ± 0.3 | -0.5% ± 0.3 |
+| Wicked Smoothie (for Runn Tum Tuber Surprise) | +0.1% ± 0.3 (old) | -0.1% ± 0.3 |
+| Holy Light 8 and 7 | -1.2% ± 0.5 | -0.1% ± 0.4 |
+| Flash of Light 6 and 5 / raid: 6 alone, 6, 5 and 4 | -0.3% ± 0.4 | -0.7% ± 0.4 / -0.1% ± 0.2 |
+| Flash of Light at 60% / 50% of its heal (`fol_fit`) | +1.0% ± 1.0 (old) | -0.0% ± 0.2 (800) |
+| No Divine Favor | -0.9% ± 0.6 | |
+| Flash of Light only (no Holy Light) | | -1.6% ± 0.4 |
+| StopCast never / 0.75 / 0.9 | | -0.6 / -0.4 / -1.1% ± 0.5 |
+
+**Against the logs** (heal_compare.md, the 17 log paladins: Flash of Light 53% of healing, Holy Light 19%, Holy Shock
+16% at 9.5 casts a kill, Light's Vigil 12%):
+
+- **Holy Shock.** The sim cast it 17.9 times a kill (23%) on cooldown. The tank healer now holds it for emergencies,
+  about 4 casts in 3 minutes of a test fight (16 before); the raid healer still casts it on cooldown at whoever is
+  under 90% (about 20), since nothing else won there. The logs sit between the two roles, as their healers split 47/53.
+- **Light's Vigil stays out**, by 2.4 to 25% in every target. A 1.5 sec cast that heals nothing itself buys one Holy
+  Shock without its cooldown and 704 on the target's party: it is mana efficient, but under the split teams the
+  paladin never runs short of mana (23-88% left at the carry in both roles), and the 1.5 sec is what kills a lone
+  tank healer's tanks. The logs' paladins cast it for their party's healing, which the score doesn't need from them.
+- **Flash of Light.** The tank healer's Holy Light now waits for 80% mana, so more Flash of Light (the logs' way).
+- **Seal and Judgement of Wisdom** (the logs' paladins melee and judge between heals) are not screened: Judgement of
+  Wisdom is already one of the raid's kept debuffs, the bench's healer stands at 20 yd, and its mana doesn't bind.
+- **Insight**, which 64 of 99 log healers wear, ties Mighty Intellect: a paladin's Spirit regenerates little.
 
 ## The numbers (re-benched 2026-11-04)
 
