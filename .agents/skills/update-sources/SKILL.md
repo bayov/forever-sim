@@ -83,7 +83,8 @@ These follow a new client build (step 2). `stale.py` names the ones behind.
 ```bash
 python3 tools/sources/dbcache.py "<release client>" --write    # our clients' hotfix caches,
 python3 tools/sources/dbcache.py "<beta client>" --write       # each run adds to the last
-python3 tools/sources/hotfixes.py fetch <new> ItemSparse ItemSet --refresh   # the realms' item rows
+python3 tools/sources/hotfixes.py fetch <new> ItemSet --refresh   # the realms' item set rows
+python3 tools/sources/revealed.py --build <new> --client "<release client>"   # the hidden items' rows
 python3 tools/sources/itemsparse.py <new>+hf                   # item sets, factions, PvP ranks, unique-equip
 python3 tools/sources/enchants.py <new>                        # enchant values
 python3 tools/sources/racials.py <new> --write                 # racial text for the UI
@@ -91,6 +92,9 @@ python3 tools/sources/abilities.py <new>                       # ability text fo
 python3 tools/forever_talents/import_db2.py <new>              # talent trees, prints what changes
 python3 tools/forever_talents/import_db2.py <new> --write
 ```
+
+Don't fetch the whole "<new> itemsparse" hotfix search: it's about 10,000 requests to
+wago.tools, and itemsparse.py takes the hidden items' rows from `forever_revealed.json`.
 
 Read what each prints. The talent importer lists every talent whose structure, numbers or
 wording changed. A renamed talent changes the sim's talent strings once its tree is

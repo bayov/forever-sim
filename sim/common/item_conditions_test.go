@@ -56,6 +56,11 @@ func TestItemConditions(t *testing.T) {
 		{common.Snowrunners, "in snow"},
 		{common.StillwaterStriders, "in water"},
 		{common.LoopOfLingeringEchoes, "in haunted areas"},
+		{common.LeftTuskOfUmbrinoth, "vs Demons"},
+		{common.RightTuskOfUmbrinoth, "vs Demons"},
+		{common.FelclawGauntlets, "vs Humanoids"},
+		{common.WarhideVest, "vs Demons"},
+		{common.PauldronsOfShatteredSummits, "in mountains"},
 	}
 	for _, c := range cases {
 		labels := []string{}

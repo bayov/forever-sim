@@ -49,6 +49,7 @@ import wago  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_client_items.csv')
 META = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_client_items.meta.json')
+REVEALED = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_revealed.json')
 COLUMNS = ['ID', 'Name', 'ItemLevel', 'Flags_1', 'RequiredPVPRank', 'ItemSet', 'DamageType', 'AllowableClass',
            'LimitCategory']
 
@@ -60,12 +61,31 @@ def read(build):
                                'Flags_1': r['Flags_1'], 'RequiredPVPRank': r['RequiredPVPRank'],
                                'ItemSet': r['ItemSet'], 'DamageType': r['DamageType'],
                                'AllowableClass': r['AllowableClass'], 'LimitCategory': r['LimitCategory']}
+    # The items Forever hides have no row in the build's ItemSparse. Each reveal reaches the
+    # clients as a hotfix row, which a `+hf` build has only when hotfixes.py fetched the whole
+    # "<build> itemsparse" search: on 71427 that was 118,766 rows and about 10,000 requests to
+    # wago.tools. revealed.py already keeps the same rows (Raidbots, our client's cache, wago's
+    # log), so we take them from there. Its rows leave out the fields that are 0.
+    for item_id, e in revealed().items():
+        r = e.get('row')
+        if item_id in items or not r or e.get('partial') or not r.get('Display_lang'):
+            continue
+        items[item_id] = {'ID': str(item_id), 'Name': r['Display_lang'], **{
+            c: r.get(c, '0') for c in COLUMNS if c not in ('ID', 'Name')}}
     for s in wago.rows('ItemSet', build):
         for k, v in s.items():
             if k.startswith('ItemID_') and v not in ('', '0'):
                 row = items.setdefault(int(v), {'ID': v})
                 row['ItemSet'] = s['ID']
     return [items[i] for i in sorted(items)]
+
+
+def revealed():
+    """forever_revealed.json's items by ID, or none when the file isn't there."""
+    if not os.path.exists(REVEALED):
+        return {}
+    with open(REVEALED, encoding='utf-8') as f:
+        return {int(k): v for k, v in json.load(f)['items'].items()}
 
 
 def main(argv):
@@ -78,7 +98,7 @@ def main(argv):
         w = csv.DictWriter(f, COLUMNS, lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
-    m = meta.meta('client beta %s (wago.tools ItemSparse and ItemSet)' % build, 'tools/sources/itemsparse.py',
+    m = meta.meta('client beta %s (wago.tools ItemSparse and ItemSet, hidden items from forever_revealed.json)' % build, 'tools/sources/itemsparse.py',
                   build=build)
     with open(META, 'w', encoding='utf-8') as f:
         json.dump({'meta': m}, f, indent=2, sort_keys=True)

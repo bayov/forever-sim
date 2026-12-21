@@ -139,16 +139,16 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-FieldMarshal'sInvestiture"
  value: {
-  dps: 897.30517
-  tps: 645.92087
+  dps: 898.103
+  tps: 646.51356
   dtps: 1.60017
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-FieldMarshal'sRaiment"
  value: {
-  dps: 938.40033
-  tps: 675.16464
+  dps: 939.71967
+  tps: 676.12603
   dtps: 1.60017
  }
 }
@@ -259,16 +259,16 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Warlord'sInvestiture"
  value: {
-  dps: 897.146
-  tps: 645.80206
+  dps: 898.103
+  tps: 646.51356
   dtps: 1.60017
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-Warlord'sRaiment"
  value: {
-  dps: 937.48317
-  tps: 674.5103
+  dps: 939.71967
+  tps: 676.12603
   dtps: 1.60017
  }
 }

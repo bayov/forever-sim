@@ -163,9 +163,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-FieldMarshal'sThreads"
  value: {
-  dps: 903.51083
-  tps: 731.13674
-  hps: 1.6915
+  dps: 905.98233
+  tps: 733.02571
+  hps: 1.67933
  }
 }
 dps_results: {
@@ -235,9 +235,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Warlord'sThreads"
  value: {
-  dps: 903.51083
-  tps: 731.13674
-  hps: 1.6915
+  dps: 903.5725
+  tps: 731.10478
+  hps: 2.18867
  }
 }
 dps_results: {
