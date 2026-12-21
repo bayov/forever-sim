@@ -131,12 +131,14 @@ func TestBlockValueFormula(t *testing.T) {
 	}
 }
 
-// A boss's melee ability (OutcomeEnemyMeleeSpecial) under Forever's crit: a level 63 boss crits a
-// level 60 tank 0.6% less 0.04% a point of bonus Defense, rolled on what isn't missed, dodged or
-// parried, as the sheet says; Classic's 5.6% would be ten times as many. It never crushes.
+// A boss's melee ability (OutcomeEnemyMeleeSpecial) under Target.forever_crit, the sim's rule before
+// the logs: a level 63 boss crits a level 60 tank 0.6% less 0.04% a point of bonus Defense, rolled on
+// what isn't missed, dodged or parried, as the sheet says; Classic's 5.6% would be ten times as
+// many. It never crushes. (Without forever_crit it never crits: TestForeverBossAbilityNoCrit.)
 func TestForeverBossMeleeAbilityForeverCrit(t *testing.T) {
 	target := googleProto.Clone(core.NewDefaultTarget()).(*proto.Target)
 	target.SwingSpeed = 100
+	target.ForeverCrit = true
 	got, sheet := outcomeRun(t, target, []*proto.RaidDamageEvent{{
 		SpellId: 24573, School: proto.SpellSchool_SpellSchoolPhysical, MinDamage: 2000, MaxDamage: 2000,
 		Who: proto.RaidDamageEvent_BossTarget, EverySeconds: 1, Melee: true,

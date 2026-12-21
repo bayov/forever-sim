@@ -52,7 +52,7 @@ func main() {
 	bossLevel := flag.Int("boss-level", 0, "the boss's level, 0 keeps the request's")
 	swing := flag.Float64("boss-damage", 0, "the boss's smallest white hit before armor, 0 keeps the request's")
 	actions := flag.Bool("actions", false, "also print each build's threat and damage by ability, and the boss's damage on it by ability")
-	classicCrit := flag.Bool("classic-crit", false, "the boss crits at Classic's 5.6% (less our Defense past 300) instead of Forever's 0.6% (docs/tank_sim.md, Forever's boss crit)")
+	foreverCrit := flag.Bool("forever-crit", false, "the boss crits at Forever's normal-mob 0.6% (less our Defense past 300) instead of a raid boss's 5.6%, as the sim had it before the logs (docs/tank_sim.md, Forever's boss crit)")
 	bisect := flag.Bool("bisect", false, "also find healing needed and the death floor by bisection over whole sims (about 10 more sims a build), to check the replay's")
 	deathTarget := flag.Float64("death", 0.05, "the chance of death healing needed aims at (the user's ruling for tanks: 5%)")
 	dpsStart := flag.Float64("dps-start", 2, "SafeDPS: seconds after the pull the reference DPS member starts")
@@ -128,8 +128,8 @@ func main() {
 		fmt.Printf("Death heals at the logs' rates on the main tank: %.0f HPS tanking, %.0f tanking and bleeding, %.0f off the boss, %.0f off and bleeding (0: the clean rate).\n",
 			r.Tanking, r.TankingBleeding, r.Off, r.OffBleeding)
 	}
-	if *classicCrit {
-		fmt.Println("The boss crits at Classic's rate.")
+	if *foreverCrit {
+		fmt.Println("The boss crits at Forever's normal-mob rate (0.6% at level 63), not a raid boss's.")
 	}
 	each := *healerEach
 	fmt.Printf("Objective: %g x f(SafeDPS), f(x) = E[min(x, D)] (D's median %.0f, mean %.0f), - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
@@ -218,8 +218,8 @@ func main() {
 			if *swing > 0 {
 				target.MinBaseDamage = *swing
 			}
-			if *classicCrit {
-				target.ClassicCrit = true
+			if *foreverCrit {
+				target.ForeverCrit = true
 			}
 		}
 		tankscore.OwnDebuffs(rsr)

@@ -50,7 +50,7 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestP1TankWarrior-Phase1-StatWeights-Default"
  value: {
-  weights: 0.32619
+  weights: 0.32606
   weights: 0
   weights: 0
   weights: 0
@@ -67,7 +67,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.13969
+  weights: 0.13962
   weights: 0
   weights: 0
   weights: 0
@@ -78,11 +78,11 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.10186
+  weights: 0.03141
   weights: 0
-  weights: 0.3431
-  weights: -0.71178
-  weights: 0.01111
+  weights: 0.34354
+  weights: -0.61869
+  weights: 0.20614
   weights: 0
   weights: 0
   weights: 0
@@ -232,9 +232,9 @@ dps_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Average-Default"
  value: {
-  dps: 468.58875
-  tps: 1559.34481
-  dtps: 521.39505
+  dps: 468.65496
+  tps: 1559.50374
+  dtps: 523.8104
  }
 }
 dps_results: {
@@ -318,8 +318,8 @@ dps_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 394.53733
-  tps: 1316.88409
-  dtps: 573.26833
+  dps: 395.24017
+  tps: 1319.29477
+  dtps: 577.2805
  }
 }

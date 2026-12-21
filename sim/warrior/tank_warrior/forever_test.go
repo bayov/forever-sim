@@ -187,8 +187,9 @@ func TestForeverShieldSlamIsMainHandSpecial(t *testing.T) {
 
 // TestForeverTankSheet checks the tank sheet (core/tank_sheet.go) of an Orc warrior with only a
 // sword and the Bulwark against a level 63 boss under Forever: the level gap takes 0.6% off each of miss, parry
-// and block (0.2% a level), the boss crits only by the level gap (0.6%, so 15 Defense stops it
-// instead of Classic's 140), and crushes 15%.
+// and block (0.2% a level), the raid boss crits at Classic's 5.6% (so 140 Defense stops it, 440 in
+// all; the Warcraft Logs tank kills, docs/tank_sim.md, Forever's boss crit), and crushes 15%.
+// Target.forever_crit gives back the normal mobs' 0.6%, which 15 Defense stops.
 func TestForeverTankSheet(t *testing.T) {
 	sim, war := newForeverTankOf(t, "", true)
 	boss := sim.Encounter.TargetUnits[0]
@@ -205,9 +206,9 @@ func TestForeverTankSheet(t *testing.T) {
 	near("Miss", sheet.Miss, 0.044+0.0028)
 	near("Parry", sheet.Parry, 0.044+0.0028)
 	near("Block", sheet.Block, 0.044+0.0028)
-	near("Crit", sheet.Crit, 0.006-0.0028)
+	near("Crit", sheet.Crit, 0.056-0.0028)
 	near("Crush", sheet.Crush, 0.15)
-	near("Defense to stop crits", sheet.DefenseCritImmune, 315)
+	near("Defense to stop crits", sheet.DefenseCritImmune, 440)
 	near("Coverage", sheet.Coverage, sheet.Miss+sheet.Dodge+sheet.Parry+sheet.Block)
 	near("Crush gap", sheet.CrushGap, 1-sheet.Crit-sheet.Coverage)
 	near("Table total", sheet.Miss+sheet.Dodge+sheet.Parry+sheet.Block+sheet.Crit+sheet.Crush+sheet.Hit, 1)
@@ -218,27 +219,37 @@ func TestForeverTankSheet(t *testing.T) {
 	near("Armor reduction", sheet.ArmorReduction, sheet.Armor/(sheet.Armor+400+85*63))
 	near("Effective health", sheet.EffectiveHealth, sheet.Health/(1-sheet.ArmorReduction)/war.PseudoStats.DamageTakenMultiplier)
 
-	// 20 more Defense: crits gone, and 0.8% more of each of miss, dodge, parry and block.
+	// 20 more Defense: 0.8% less crit, and 0.8% more of each of miss, dodge, parry and block.
 	war.AddStatDynamic(sim, stats.Defense, 20)
 	more := core.TankSheet(&war.Unit, boss)
-	near("Crit at 327 Defense", more.Crit, 0)
-	near("Defense to stop crits at 327", more.DefenseCritImmune, 315)
+	near("Crit at 327 Defense", more.Crit, 0.056-0.0108)
+	near("Defense to stop crits at 327", more.DefenseCritImmune, 440)
 	near("Miss at 327 Defense", more.Miss, 0.044+0.0108)
 	near("Coverage at 320 Defense", more.Coverage-sheet.Coverage, 4*0.008)
 
 	// The test boss swings 4192.05 to 5589.3 before its 320 attack power (4192.05 * 320 / 2478 on
-	// top), and at 327 Defense it can no longer crit, so its biggest swing is a crushing blow.
+	// top). At 327 Defense it can still crit, so its biggest swing is a crit.
 	top := 4192.05 * (1.3333 + 320.0/(14*177))
-	near("Biggest hit", more.BiggestHit, top*1.5*(1-more.ArmorReduction)*war.PseudoStats.DamageTakenMultiplier)
-	near("Biggest hit while it can crit", sheet.BiggestHit, top*2*(1-sheet.ArmorReduction)*war.PseudoStats.DamageTakenMultiplier)
+	near("Biggest hit at 327 Defense", more.BiggestHit, top*2*(1-more.ArmorReduction)*war.PseudoStats.DamageTakenMultiplier)
+	near("Biggest hit", sheet.BiggestHit, top*2*(1-sheet.ArmorReduction)*war.PseudoStats.DamageTakenMultiplier)
+
+	// With Forever's normal-mob crit (Target.forever_crit, the sim's rule before the logs) the
+	// boss crits only by the level gap, 0.6%: 315 Defense stops it, and at 327 its biggest swing is
+	// a crushing blow.
+	boss.PseudoStats.ForeverCrit = true
+	old := core.TankSheet(&war.Unit, boss)
+	near("forever_crit crit at 327 Defense", old.Crit, 0)
+	near("forever_crit Defense to stop crits", old.DefenseCritImmune, 315)
+	near("forever_crit biggest hit at 327 Defense", old.BiggestHit, top*1.5*(1-old.ArmorReduction)*war.PseudoStats.DamageTakenMultiplier)
 
 	// With Classic's crit (Target.classic_crit) the boss crits 5.6% less our Defense past 300, and
-	// 440 Defense stops it.
+	// 440 Defense stops it, over forever_crit too.
 	boss.PseudoStats.ClassicCrit = true
 	classic := core.TankSheet(&war.Unit, boss)
 	near("Classic crit at 327 Defense", classic.Crit, 0.056-27*0.0004)
 	near("Classic Defense to stop crits", classic.DefenseCritImmune, 440)
 	boss.PseudoStats.ClassicCrit = false
+	boss.PseudoStats.ForeverCrit = false
 
 	// Our side: 8% special miss against a level 63 boss with no hit (Forever has no hit
 	// suppression), and the boss dodges and parries by its Defense over our weapon skill.
@@ -261,12 +272,10 @@ func TestArmorCap(t *testing.T) {
 	}
 }
 
-// TestForeverBossMeleeAbility checks a boss's melee ability (RaidDamageEvent.melee, the core's
-// OutcomeEnemyMeleeSpecial) on a tanked warrior: it misses, is dodged, parried and blocked like a
-// white swing, never crushes, and a landed hit leaves its healing taken debuff. The boss crits at
-// Classic's rate and dual wields, so blocked crits come up and must be booked once, and the special
-// attack takes no dual wield miss.
-func TestForeverBossMeleeAbility(t *testing.T) {
+// bossAbilityOutcomes runs TestForeverBossMeleeAbility's fight, with set's changes to the boss, and
+// sums the ability's outcomes on the warrior.
+func bossAbilityOutcomes(t *testing.T, set func(*proto.Target)) (*proto.TargetedActionMetrics, *proto.RaidSimResult) {
+	t.Helper()
 	player := &proto.Player{
 		Race:          proto.Race_RaceOrc,
 		Class:         proto.Class_ClassWarrior,
@@ -280,7 +289,7 @@ func TestForeverBossMeleeAbility(t *testing.T) {
 	raid.Tanks = []*proto.UnitReference{{Type: proto.UnitReference_Player, Index: 0}}
 	target := googleProto.Clone(core.NewDefaultTarget()).(*proto.Target)
 	target.SwingSpeed = 100 // nearly no white swings, so the ability's outcomes stand alone
-	target.ClassicCrit = true
+	set(target)
 	target.DualWield = true
 	res := core.RunRaidSim(&proto.RaidSimRequest{
 		Raid: raid,
@@ -310,6 +319,28 @@ func TestForeverBossMeleeAbility(t *testing.T) {
 			got.BlockedCrits += tm.BlockedCrits
 		}
 	}
+	return got, res
+}
+
+// TestForeverBossAbilityNoCrit checks that under Forever a raid boss's melee ability never crits,
+// as in the Warcraft Logs' Hyjal kills (foreverSpecialCrits), while its white swings do.
+func TestForeverBossAbilityNoCrit(t *testing.T) {
+	got, _ := bossAbilityOutcomes(t, func(*proto.Target) {})
+	if got.Crits != 0 || got.BlockedCrits != 0 {
+		t.Errorf("the ability crit %d times and %d blocked, want none", got.Crits, got.BlockedCrits)
+	}
+	if got.Hits == 0 || got.Blocks == 0 {
+		t.Errorf("the ability hit %d and was blocked %d times, want both above 0", got.Hits, got.Blocks)
+	}
+}
+
+// TestForeverBossMeleeAbility checks a boss's melee ability (RaidDamageEvent.melee, the core's
+// OutcomeEnemyMeleeSpecial) on a tanked warrior: it misses, is dodged, parried and blocked like a
+// white swing, never crushes, and a landed hit leaves its healing taken debuff. The boss crits at
+// Classic's rate (a raid boss, and classic_crit besides) and dual wields, so blocked crits come up and must be booked once, and the special
+// attack takes no dual wield miss.
+func TestForeverBossMeleeAbility(t *testing.T) {
+	got, res := bossAbilityOutcomes(t, func(target *proto.Target) { target.ClassicCrit = true })
 	// One a second from 0 to 300 s in each of the 20 iterations (passive spells book no casts).
 	uses := int32(20 * 301)
 	if sum := got.Misses + got.Dodges + got.Parries + got.Blocks + got.Hits + got.Crits + got.BlockedCrits; sum != uses {

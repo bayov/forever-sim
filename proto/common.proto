@@ -1123,10 +1123,15 @@ message Target {
 	// Custom Target AI parameters
 	repeated TargetInput target_inputs = 14;
 
-	// Under Forever, crit players at Classic's rate (5% plus 0.2% a level above them) instead of
-	// Forever's (0.2% a level above them, from the leveling logs). For a raid boss until Forever's
-	// boss crit is measured (docs/tank_sim.md, Forever's boss crit).
+	// Under Forever, crit players at Classic's rate (5% plus 0.2% a level above them) at any level,
+	// melee abilities included. Forever's level 63 raid bosses' white swings do already (Warcraft
+	// Logs, docs/tank_sim.md, Forever's boss crit), and their melee abilities don't crit; a lower
+	// mob's rate is Forever's normal mobs' (0.2% a level above us).
 	bool classic_crit = 15;
+	// Under Forever, a level 63 raid boss crits players at the normal mobs' rate (0.2% a level above
+	// them, no 5% base), its melee abilities too, as the sim had it before the logs
+	// (docs/tank_sim.md, Forever's boss crit). For reproducing the old numbers; classic_crit wins.
+	bool forever_crit = 23;
 
 	// The mob uses mana. Under Forever its hits on a warrior or bear give 0.57 of the Rage, its
 	// Physical specials excepted (ForeverDamageTakenRage). Off for Rage users and mobs with no power.
