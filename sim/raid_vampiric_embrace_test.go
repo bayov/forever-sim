@@ -14,6 +14,8 @@ import (
 // damage on the target heals no one.
 func TestRaidForeverVampiricEmbrace(t *testing.T) {
 	shadowReq := raidPlayer(t, "priest__shadow")
+	// Not Undead: Touch of the Grave's drain on a hit heals and Embraces on top of the Mind Blast.
+	shadowReq.Race = proto.Race_RaceHuman
 	rsr := raidOfParties(t, "mage__fire", [][]*proto.Player{
 		{idle(shadowReq), idle(raidPlayer(t, "mage__fire")), idle(raidPlayer(t, "warlock__affliction"))},
 	}, 1)
