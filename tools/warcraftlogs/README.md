@@ -154,6 +154,17 @@ sheet's chances against the logs' (`tools/wclsim -tank-requests`). `debuffs` rea
 (one Debuffs table a kill). `sim` reads tankbench `-dump` into the same shape, and `compare` prints both by boss and
 class. Listing a sample's kills reads only cached reports (`--fetch-meta` reads the rest).
 
+### Elite, trash and dungeon crit
+
+`wcltrash.py` (its own script, like `wcltanks.py`) counts the white swings of raid trash, boss-fight adds and dungeon
+mobs on players, by the NPC's level (the players' swings with includeResources carry each NPC's level and health),
+its kind (boss, or elite or normal by health) and the player's Defense (tank bench sheets from `wclsim
+-tank-requests`), against Classic's crit rule and the sim's Forever rule (docs/tank_sim.md, "Elites and dungeon
+bosses"). `find` picks raid reports (`--reports-from` wcltanks avoid's records) or dungeon runs (`--zone 3000`:
+Warcraft Logs' Dungeons zone makes a whole run one fight), `fetch` reads two queries a report or run plus
+combatantinfo (about 6 points a dungeon run, 2-3 a raid report, 12 more for each of the first `--level-reports`
+raid reports), `records` writes the tank class players with no sheet for wclsim, and `table` prints the counts.
+
 ### Raid profiles
 
 `raid` (`wclraid.py`) reads, a fight past the report's own: every damage event on a friendly
