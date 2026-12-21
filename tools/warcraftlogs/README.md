@@ -152,7 +152,25 @@ casts a minute, aura uptimes, its debuffs on the boss and its combatantinfo. `av
 on every tank of every boss kill with the raid's combatantinfo (one query a kill past the bosses' damage), for the
 sheet's chances against the logs' (`tools/wclsim -tank-requests`). `debuffs` reads the raid's debuffs on the bosses
 (one Debuffs table a kill). `sim` reads tankbench `-dump` into the same shape, and `compare` prints both by boss and
-class. Listing a sample's kills reads only cached reports (`--fetch-meta` reads the rest).
+class, with the tank's own white swings on the boss (the logs' over the kill and while it tanks, where the boss can
+parry; a glance counts as a hit on both sides, as Warcraft Logs' hitType 6 does) and a mark on a boss whose miss is
+over twice the sims'. Listing a sample's kills reads only cached reports (`--fetch-meta` reads the rest).
+
+`sheet` sets `avoid`'s swings beside the tank sheets of the same tanks simmed on their own gear (`tools/wclsim
+-tank-requests`, then `tankbench -dump` on one boss; `--stats` takes the requests' stat layers, tools/dashstats'
+JSON by request path, and `--debuffs` each kill's Insect Swarm uptime from `debuffs`). By boss it prints the
+outcomes against the sheet, the miss at the kill's Insect Swarm (or Scorpid Sting) uptime, the dodge at the
+combatantinfo's Agility, and flags a boss that misses over twice the expected or over 4 standard errors more
+(dual wield or a debuff the sim lacks); those stay out of the class totals (`--keep-odd` keeps them). Then, swing by
+swing, it rebuilds the tank's buffs from the aura events on it (measure's query when cached, else one Buffs query,
+fetched only with `--fetch-auras`, about 2 points) and the combatantinfo at the pull: Agility from Elixir of the
+Mongoose, Elixir of Greater Agility, Gift of the Wild and Kings as they come and go, block from Shield Block, Holy
+Shield and Redoubt (its rank from the talents). Grace of Air leaves no aura on Forever, but the combatantinfo's
+Agility shows whether it was up at the pull (85 above what the rest gives); the models hold it as at the pull, up
+all kill or never. Each swing gets the boss's table cut where it fills (Classic's crit at the sheet's Defense, or
+Forever's), and the sums of the swings' chances meet the observed outcomes by class, by buff state, by Defense and
+block aura for crits, and for every aura on the tank (the up-minus-down excess). Held at the pull, the per-swing
+model gives the snapshot's numbers exactly (the check of the method).
 
 ### Raid profiles
 
