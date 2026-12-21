@@ -52,6 +52,12 @@ import (
 // bonus), and the other pieces of a valued set with a piece on the shortlist, so the set
 // search can complete it.
 //
+// With -gear-rank-conditions it also keeps every item with a condition (core.ItemConditions:
+// vs Demons, vs Undead, in snow). The score is on a plain boss, where Warhide Vest's 33 attack
+// power vs Demons counts for nothing, so on 2026-12-22 the vest (chest rank 40) and Felclaw
+// Gauntlets (hands rank 58) missed the shortlist. The ranking only sees the shortlist, so they
+// got no conditional rank at all.
+//
 // Every measured value is cached in -gear-shortlist-cache, keyed by a hash of the rotopt
 // binary (the sim and the item data are compiled in) and of the spec's settings (the request
 // with the current set, the rotation, fight lengths, scoring flags, iterations and caps). A
@@ -775,6 +781,8 @@ func (s *searcher) buildShortlist(pool [][]gearOption, knobs Knobs) ([][]gearOpt
 				return "guide"
 			case r.Unvalued != "" && best[r.ID] == r:
 				return "unvalued"
+			case *gearRankConditions && len(core.ItemConditions(r.ID)) > 0 && best[r.ID] == r:
+				return "conditional"
 			}
 			return ""
 		}
