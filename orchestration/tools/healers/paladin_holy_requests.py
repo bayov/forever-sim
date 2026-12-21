@@ -33,7 +33,7 @@ DEFAULTS = {
     'talents': '53320015002101251-5-052330002',
     'race': 'RaceHuman',
     'libram': 279248,      # Libram of Infusion; 272436 Libram of Economy
-    'mh_enchant': 2568,    # the main hand's enchant: 2568 Mighty Intellect, 8216 Insight
+    'mh_enchant': 2568,    # the main hand's enchant: 2568 Mighty Intellect, 1248757 Insight (the sim knows it by spell ID; the client enchant 8216 is ignored)
     'hl': '8',             # the Holy Light ranks bound, biggest first
     'fol': '6',            # the Flash of Light ranks bound
     'emergency': 0.35,     # Flash of Light (or Holy Shock) at the lowest health under this

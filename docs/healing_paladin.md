@@ -465,7 +465,8 @@ Not kept (gain over the preset ± paired error; tank on the new rotation at 300 
 | Light's Vigil on the tank (`vigil_target=tank`, new) | -16.5% ± 1.0 | |
 | Holy Shock on the tank on cooldown (the Dec 15 line) | -2.0% ± 1.0 | |
 | Holy Shock at the most hurt whenever it misses it | -3.6% ± 1.0 | |
-| Insight on the main hand (for Mighty Intellect) | -0.3% ± 0.4 | -0.1% ± 0.3 |
+| Insight on the main hand (for Mighty Intellect; 1248757, 300 fights, seed 101) | -0.6% ± 0.4 | -0.1% ± 0.3 |
+| Insight and Lesser Mana Oil (for Mighty Intellect and Wizard Oil; same screen) | -0.5% ± 0.5 | -0.0% ± 0.4 |
 | Libram of Economy (for Infusion) | +0.0% ± 0.5 (old) | -0.2% ± 0.4 |
 | The other oil (Lesser Mana / Wizard) | -0.6% ± 0.3 | -0.5% ± 0.3 |
 | Wicked Smoothie (for Runn Tum Tuber Surprise) | +0.1% ± 0.3 (old) | -0.1% ± 0.3 |
@@ -489,7 +490,9 @@ Not kept (gain over the preset ± paired error; tank on the new rotation at 300 
 - **Flash of Light.** The tank healer's Holy Light now waits for 80% mana, so more Flash of Light (the logs' way).
 - **Seal and Judgement of Wisdom** (the logs' paladins melee and judge between heals) are not screened: Judgement of
   Wisdom is already one of the raid's kept debuffs, the bench's healer stands at 20 yd, and its mana doesn't bind.
-- **Insight**, which 64 of 99 log healers wear, ties Mighty Intellect: a paladin's Spirit regenerates little.
+- **Insight**, which 64 of 99 log healers wear, doesn't beat Mighty Intellect: -0.6% ± 0.4 on the tank healer, -0.1% ± 0.3
+  on the raid healer (a paladin's Spirit regenerates little). The first HS6 screen set the client enchant 8216, which the
+  sim ignores, so it was redone with Insight's spell ID 1248757 (the `insight` switches of `variants.py`).
 
 ## The numbers (re-benched 2026-11-04)
 

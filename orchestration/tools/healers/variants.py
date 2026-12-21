@@ -102,6 +102,8 @@ SWITCHES = {
         'shock_on_cd': 'shock_tank=1 shock_emergency=0.438',  # the Dec 15 preset's Holy Shock at the tank on cooldown
         'hl_half_mana': 'mana_hl=0.5',               # Holy Light above half mana (less Flash of Light)
         'fol_fit': 'fol_fit=0.6',
+        'insight': 'mh_enchant=1248757',             # Insight (spell ID 1248757; client enchant 8216 is unknown to the sim)
+        'insight_lmo': 'mh_enchant=1248757 oil=LesserManaOil',
     },
     'paladin_holy_raid': {
         'vigil': 'vigil=1',
@@ -111,6 +113,8 @@ SWITCHES = {
         'fol_only': 'hl=',
         'fol_fit': 'fol_fit=0.5',
         'hl87': 'hl=8,7',                          # Holy Light 7 under the top rank too
+        'insight': 'mh_enchant=1248757',
+        'insight_lmo': 'mh_enchant=1248757 oil=LesserManaOil',
     },
     'shaman_restoration': {
         'ch2_first': 'ch=2,3,1',                     # Chain Heal rank 2 first (the logs' half of Chain Heal)
