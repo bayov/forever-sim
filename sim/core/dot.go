@@ -262,9 +262,10 @@ func (dot *Dot) FreshDuration() time.Duration {
 // speed, through ApplyCastSpeedForSpell for a channel and ApplyCastSpeed otherwise, rounded to the
 // ms. With HasteReducesDuration the tick count stays and the dot ends sooner (Volley); without it
 // the dot keeps its base duration and ticks round(base duration / hasted period) times, rounding
-// half to even (Hurricane). Haste is read at the application, as theirs does; a haste change while
-// the dot runs does not move it. Theirs sets the flag on Hurricane and Volley only, so every other
-// dot and channel (Arcane Missiles, Blizzard, Mind Flay, Drain Life, ...) ticks at its base length.
+// half to even (Hurricane, and Blizzard by the user's ruling of 2026-12-22 on our logs). Haste is
+// read at the application, as theirs does; a haste change while the dot runs does not move it.
+// Theirs sets the flag on Hurricane and Volley only, ours on Blizzard too, so every other dot and
+// channel (Arcane Missiles, Mind Flay, Drain Life, ...) ticks at its base length.
 func (dot *Dot) hastedTicks() (time.Duration, int32) {
 	if !dot.AffectedByCastSpeed {
 		return dot.TickLength, 0

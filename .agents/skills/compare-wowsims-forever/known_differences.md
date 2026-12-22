@@ -181,6 +181,7 @@ Totem's rate (theirs 2.425 s, ours 2.5 s, equal hits). Since 2026-11-22 the Nov 
 | Read Leyline's Energized (aura 110, High Order) | Since 2026-11-24 half again of the Spirit regen and the MP5, but not Blessing of Wisdom's or Mana Spring's periodic energize share (EV-0114's Innervate rule, `racials_forever.go` registerReadLeyline); before, Spirit regen only | Half again of all the regen, the energize ticks included (`mana.go` manaRegenMultiplier) | Open: no log measures Energized. Frost (High Order) adds up without it (2026-12-01) |
 | Fire Blast's range | 20 yd, +15 a point Improved Fire Blast, checked only in leveling | Checked in raids | Settled for presets by standards 33. Our raid sims let any spell land from any distance |
 | Ignite on a target above the mage's level | Loses 1/36 a level, up to 3 (`sim/mage/ignite.go:11`, b2f1cd5f2) | All of the 40% (`sim/mage/talents_fire.go:71-115`, ignores resists, no level term) | Settled, ours right (2026-12-21, Warcraft Logs: tick x2 / crit 0.3666 on 2,846 level 63 Ignites). Their bug, not reported. For theirs: Fire 10.2, Frostfire 12.0, Arcane about 1.4 |
+| Blizzard and cast speed | Waves shorten with cast speed, rounded to the ms; the channel keeps its 8 s and gains the waves that fit, as Hurricane (`sim/mage/blizzard.go:~97`, AffectedByCastSpeed under Forever) | Unhasted, 8 waves at 1 s | Settled, ours right (user ruling 2026-12-22; our logs with Warchief's Blessing's 15% cast speed: 60 of 78 channels wave about every 0.86 s, 9 waves and 10 in a few, against 7 of 628 without it). Their bug, not reported. Presets cast no Blizzard |
 | Fire Power on Flamestrike's burn | None (`sim/mage/talents.go:~600`); its DoT is no effect | The DoT is no effect either (`talents_fire.go:282`), but the burn's tick hits take the bonus: the attack table rule reads every Fire spell-damage hit (`:291-292`, `flamestrike.go:19`) | Settled, ours right (2026-12-21: -0.09 ± 0.03% an effect on 1279990). Their bug (code read, not run), not reported. No report build casts Flamestrike |
 | Ancient Cornerstone Grimoire's skeleton (17067, 17490) | Not modelled (`sim/common/item_effects.go:~4133` names only Book of the Dead) | A guardian, 60 s (`sim/common/forever/item_guardians_auto_gen.go:18`, swing from EV-0217) | Open, theirs has the logs for the creature (summoned by Book of the Dead there); the Grimoire's own cooldown not checked. Worn by the Arcane build: theirs' pet line 14.9 |
 
@@ -478,10 +479,11 @@ A gap on one of these is a regression.
   since 2026-11-22 (`sim/paladin/talents.go` `applyWeaponSpecialization`), theirs since 3c82b227b2
   (2026-11-20). Hits are equal per hit, and theirs' 1.7 to 3.9% bigger Holy hits (Consecration,
   10333, 20286) are gone.
-- DoT and channel ticks and haste: cast speed shortens the ticks of Hurricane and Volley only,
+- DoT and channel ticks and haste: cast speed shortens the ticks of Hurricane and Volley,
   rounded to the ms and read at the cast (a channel through ApplyCastSpeedForSpell). Hurricane keeps
   its 10 s and gains the ticks that fit; Volley keeps its 6 waves and ends sooner, and Auto Shot waits
-  out the shorter channel. Every other DoT and channel ticks at its base length in both. Ours since
+  out the shorter channel. Every other DoT and channel but ours' Blizzard (Mage table) ticks at its
+  base length in both. Ours since
   2026-11-18, to verify against a log (user ruling; their `dot.go` CalcTickPeriod, `hurricane.go:41`,
   `volley.go:38-39`, b83fe9df5f).
 - Decimation's 3% a point on Shadow Bolt and Searing Pain at any target health; the Soul Fire buff stays

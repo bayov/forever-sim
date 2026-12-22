@@ -1259,3 +1259,94 @@ func TestMageIgniteLevelMultiplier(t *testing.T) {
 		}
 	}
 }
+
+// Under Forever Ignite's ticks ignore the target's resistances, which its crit has already met
+// (user ruling 2026-12-22; Warcraft Logs: 0 of 529 ticks on resisting mobs partly resisted). A
+// resisting target still takes some of Fireball's hits in part.
+func TestMageIgniteIgnoresResists(t *testing.T) {
+	sim, mage := newMageSim(t, "-005")
+	target := mage.CurrentTarget
+	target.AddStatDynamic(sim, stats.FireResistance, 300)
+	at := mage.AttackTables[target.UnitIndex][mage.Ignite.CastType]
+	fireball := topRank(t, "Fireball", mage.Fireball)
+	igniteResisted, fireballResisted := 0, 0
+	for range 1000 {
+		if m, _ := mage.Ignite.ResistanceMultiplier(sim, true, at); m != 1 {
+			igniteResisted++
+		}
+		if m, _ := fireball.ResistanceMultiplier(sim, false, at); m != 1 {
+			fireballResisted++
+		}
+	}
+	if igniteResisted != 0 {
+		t.Errorf("%d of 1000 Ignite ticks on 300 Fire resistance partly resisted, want 0", igniteResisted)
+	}
+	if fireballResisted == 0 {
+		t.Errorf("no Fireball hit on 300 Fire resistance partly resisted, want some")
+	}
+}
+
+// Under Forever Flamestrike's own hit is binary: its hit roll resists it whole and one that lands
+// takes no partial resist, while the ground ticks still meet a tenth of the resist (user ruling
+// 2026-12-22; Warcraft Logs: 82 of 277 hits on resisting mobs resisted whole, none in part).
+func TestMageFlamestrikeHitIsBinary(t *testing.T) {
+	sim, mage := newMageSim(t, "-005")
+	target := mage.CurrentTarget
+	flamestrike := topRank(t, "Flamestrike", mage.Flamestrike)
+	at := mage.AttackTables[target.UnitIndex][flamestrike.CastType]
+	missBefore := flamestrike.SpellChanceToMiss(at)
+	target.AddStatDynamic(sim, stats.FireResistance, 300)
+	// 300 resistance at level 60: an average resist of 300 / (300 + 499).
+	wantMiss := 1 - (1-at.BaseSpellMissChance)*(1-300.0/799) - flamestrike.SpellHitChance(target)
+	if got := flamestrike.SpellChanceToMiss(at); math.Abs(got-wantMiss) > 1e-9 || got <= missBefore {
+		t.Errorf("Flamestrike misses %.4f on 300 Fire resistance (%.4f on none), want %.4f", got, missBefore, wantMiss)
+	}
+	hitsResisted, ticksResisted := 0, 0
+	for range 1000 {
+		if m, _ := flamestrike.ResistanceMultiplier(sim, false, at); m != 1 {
+			hitsResisted++
+		}
+		if m, _ := flamestrike.ResistanceMultiplier(sim, true, at); m != 1 {
+			ticksResisted++
+		}
+	}
+	if hitsResisted != 0 {
+		t.Errorf("%d of 1000 landed Flamestrike hits partly resisted, want 0", hitsResisted)
+	}
+	if ticksResisted == 0 {
+		t.Errorf("no Flamestrike tick on 300 Fire resistance partly resisted, want the tenth's partials")
+	}
+}
+
+// Under Forever cast speed shortens Blizzard's waves, rounded to the ms, and Blizzard keeps its 8 s,
+// gaining the waves that fit, as Hurricane does (user ruling 2026-12-22; our logs with Warchief's
+// Blessing: about every 0.86 s, 9 waves). 15%: 1 s / 1.15 = 870 ms, 8 s / 870 ms = 9 waves.
+func TestMageBlizzardCastSpeed(t *testing.T) {
+	for _, c := range []struct {
+		castSpeed  float64
+		wantPeriod time.Duration
+		wantTicks  int32
+	}{{1, time.Second, 8}, {1.15, 870 * time.Millisecond, 9}} {
+		sim, mage := newMageSim(t, "")
+		target := mage.CurrentTarget
+		mage.MultiplyCastSpeed(c.castSpeed)
+		blizzard := topRank(t, "Blizzard", mage.Blizzard)
+		blizzard.Cost.Multiplier = 0
+		mage.SetGCDTimer(sim, sim.CurrentTime)
+		if !blizzard.Cast(sim, target) {
+			t.Fatalf("Blizzard didn't cast")
+		}
+		dot := blizzard.AOEDot()
+		if got := dot.TickPeriod(); got != c.wantPeriod {
+			t.Errorf("%.2f cast speed: Blizzard waves every %v, want %v", c.castSpeed, got, c.wantPeriod)
+		}
+		until := sim.CurrentTime + 9*time.Second
+		sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+		for sim.CurrentTime < until && !sim.Step() {
+		}
+		metrics := blizzard.SpellMetrics()[target.UnitIndex]
+		if got := metrics.Ticks; got != c.wantTicks {
+			t.Errorf("%.2f cast speed: Blizzard dealt %d waves, want %d", c.castSpeed, got, c.wantTicks)
+		}
+	}
+}
