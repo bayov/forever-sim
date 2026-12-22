@@ -460,9 +460,9 @@ func newWeaponAttackTable(attacker *Unit, defender *Unit, weapon *Item, skillGap
 		// lowers dodge. Warcraft Logs matched our own combat log dodge for dodge on 24 boss pulls.
 		//
 		// Expertise still takes its tooltip's percent off (Spaulders of The Five Thunders:
-		// "Reduces chance to be Dodged or Parried by 1.0%"). The logs hint at only about 0.5% a
-		// point (fit 0.53, 95% 0.17 to 0.89, and our own raid swings at 1.31 expertise dodged
-		// 4.0%), but that rests on few players with expertise, so we keep the tooltip.
+		// "Reduces chance to be Dodged or Parried by 1.0%"). The logs read about 0.8 a point
+		// (our own and Warcraft Logs pooled, 232 players, 95% 0.65 to 0.97), close enough
+		// that 1 a point is kept (user ruling 2026-12-22).
 		if attacker.Env != nil && attacker.Env.IsForever() && defender.Level == 63 {
 			table.BaseDodgeChance -= 0.019
 		}
