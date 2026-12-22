@@ -381,6 +381,8 @@ SETUP_TEXT = {'Salvation': 'Reduces the threat caused by all raid members by 30%
 # The id behind each consumes / buffs / debuffs chip, as the sim UI's pickers link it (ui/core/components/inputs/*.ts),
 # by the chip's value with any "(improved)" dropped. Forever's own ids where the UI uses them (Curse of the Elements, the 25xxxx consumables),
 # and the rank the sim casts where Forever's launch lacks the top one (Battle Shout 6, Strength of Earth 4, Grace of Air 2: Ahn'Qiraj books).
+# The Blessings of Might and Wisdom are the trainer's Greater Blessing rank 2 (133 attack power, 40 mana a 5 sec, standards 8a), not
+# Blessing of Might 7 and Wisdom 6, which only the Ahn'Qiraj books teach.
 SETUP_IDS = {
     'Scroll Of Imbue Greater Flame': ('item', 277500), 'Scroll Of Imbue Greater Frost': ('item', 277501), 'Scroll Of Imbue Precision': ('item', 277502),
     'Elixir Of Greater Agility': ('item', 9187), 'Elixir Of The Mongoose': ('item', 13452), 'Juju Might': ('item', 12460),
@@ -410,8 +412,8 @@ SETUP_IDS = {
     'Retribution Aura': ('spell', 10301), 'Sanctity Aura': ('spell', 20218), 'Shadow Protection': ('spell', 10958),
     'Strength Of Earth Totem': ('spell', 10442), 'Thorns': ('spell', 9910), 'Totem Weapon Buff (TotemWeaponBuffWindfury)': ('spell', 10614),
     'Totem Weapon Buff (TotemWeaponBuffFlametongue)': ('spell', 16387),
-    'Trueshot Aura': ('spell', 20906), 'Blessing Of Kings': ('spell', 20217), 'Blessing Of Might': ('spell', 25291),
-    'Blessing Of Wisdom': ('spell', 25290),
+    'Trueshot Aura': ('spell', 20906), 'Blessing Of Kings': ('spell', 20217), 'Blessing Of Might': ('spell', 25916),
+    'Blessing Of Wisdom': ('spell', 25918),
 }
 
 

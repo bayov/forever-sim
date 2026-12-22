@@ -63,12 +63,29 @@ def plain(when, trinkets=()):
     return when
 
 
+def _book_ranks(root=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sim')):
+    """The spell ranks only the Ahn'Qiraj books teach, to the rank a Forever character casts in their place (standards
+    8a): the sim's TernaryInt32(<unit>.Env.IncludeAQRanks(), <book rank>, <rank>), false under Forever. An APL may name
+    the book rank (the cast follows the rank family), and the page shows the rank cast."""
+    pat = re.compile(r'TernaryInt32\([^,()]*IncludeAQRanks\(\),\s*(\d+),\s*(\d+)\)')
+    out = {}
+    for d, _, files in os.walk(root):
+        for f in files:
+            if f.endswith('.go') and not f.endswith('_test.go'):
+                for m in pat.finditer(open(os.path.join(d, f)).read()):
+                    out[int(m.group(1))] = int(m.group(2))
+    return out
+
+
+BOOK_RANKS = _book_ranks()
+
+
 def key_of(ref):
     """APL spell/item/other ref -> the dashboard's name key."""
     if not isinstance(ref, dict):
         return None
     if ref.get('spellId'):
-        return 's%d' % ref['spellId'] + ('t%d' % ref['tag'] if ref.get('tag') else '')
+        return 's%d' % BOOK_RANKS.get(ref['spellId'], ref['spellId']) + ('t%d' % ref['tag'] if ref.get('tag') else '')
     if ref.get('itemId'):
         return 'i%d' % ref['itemId']
     if ref.get('otherId'):
