@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestCombatSinisterStrike-Phase5-StatWeights-Default"
  value: {
-  weights: 0.33597
-  weights: 0.55522
+  weights: 0.33625
+  weights: 0.55549
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.30543
-  weights: 7.3853
-  weights: 6.41642
+  weights: 0.30568
+  weights: 7.39355
+  weights: 6.41779
   weights: 0
   weights: 0
   weights: 0
@@ -99,141 +99,141 @@ stat_weights_results: {
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-BloodfangArmor"
  value: {
-  dps: 729.32217
-  tps: 517.81255
+  dps: 729.74817
+  tps: 518.11509
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-BonescytheArmor"
  value: {
-  dps: 825.3325
-  tps: 571.25919
+  dps: 825.75267
+  tps: 571.55535
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-Champion'sGuard"
  value: {
-  dps: 663.73633
-  tps: 471.25279
+  dps: 664.07017
+  tps: 471.48966
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-Champion'sVestments"
  value: {
-  dps: 610.53017
-  tps: 433.47211
+  dps: 610.8075
+  tps: 433.66829
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-Champion'sVestments-522"
  value: {
-  dps: 614.16533
-  tps: 436.05118
+  dps: 614.4405
+  tps: 436.24875
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-CombatSwordsSynthetic(Phase1)"
  value: {
-  dps: 712.48867
-  tps: 505.86646
+  dps: 712.847
+  tps: 506.12061
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-DaggersSynthetic(Phase1)"
  value: {
-  dps: 712.77817
-  tps: 506.06957
+  dps: 713.1365
+  tps: 506.32407
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-DarkmantleArmor"
  value: {
-  dps: 694.41233
-  tps: 493.03041
+  dps: 694.72967
+  tps: 493.25653
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-DarkmantleArmor-1676"
  value: {
-  dps: 694.91683
-  tps: 493.39147
+  dps: 695.23467
+  tps: 493.61705
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-Deathdealer'sEmbrace"
  value: {
-  dps: 743.63317
-  tps: 527.97569
+  dps: 743.99483
+  tps: 528.23198
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-EmblemsofVeiledShadows"
  value: {
-  dps: 703.98883
-  tps: 499.82851
+  dps: 704.3145
+  tps: 500.06032
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-FieldMarshal'sVestments"
  value: {
-  dps: 634.874
-  tps: 450.75928
+  dps: 635.1605
+  tps: 450.96429
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-GrimstitchArmor"
  value: {
-  dps: 711.3155
-  tps: 505.03263
+  dps: 711.676
+  tps: 505.28916
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-LieutenantCommander'sGuard"
  value: {
-  dps: 663.73633
-  tps: 471.25279
+  dps: 664.07017
+  tps: 471.48966
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-LieutenantCommander'sVestments"
  value: {
-  dps: 614.16533
-  tps: 436.05118
+  dps: 614.4405
+  tps: 436.24875
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-Madcap'sOutfit"
  value: {
-  dps: 706.48
-  tps: 501.60286
+  dps: 706.78717
+  tps: 501.8214
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-NightslayerArmor"
  value: {
-  dps: 688.48433
-  tps: 488.81885
+  dps: 688.79933
+  tps: 489.04346
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-RogueSyntheticOn-UseTrinket(Phase1)-994202"
  value: {
-  dps: 721.52933
-  tps: 512.27922
+  dps: 721.87317
+  tps: 512.52235
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-AllItems-Warlord'sVestments"
  value: {
-  dps: 634.874
-  tps: 450.75928
+  dps: 635.1605
+  tps: 450.96429
  }
 }
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-Average-Default"
  value: {
-  dps: 693.70931
-  tps: 492.53318
+  dps: 694.04038
+  tps: 492.76816
  }
 }
 dps_results: {
@@ -617,7 +617,7 @@ dps_results: {
 dps_results: {
  key: "TestCombatSinisterStrike-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 581.435
-  tps: 412.81254
+  dps: 581.717
+  tps: 413.0123
  }
 }
