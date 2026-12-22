@@ -21,19 +21,23 @@ Every preset and boss needs its entry: the build stops when one is missing.
 ## warrior__protection_max_threat
 The most threat a Protection Warrior makes. It moves a few talent points from defense to threat, skips Thunder Clap
 and spends Rage on Heroic Strike sooner. Your DPS can push harder, but you take more damage and need more healing.
+Last Stand under 40% health and Shield Wall under 20%.
 
 ## warrior__protection_balanced
-The all-round Protection Warrior: Deflection, 31 points in Protection with Shield Slam, Shield Block whenever it's
-down and Thunder Clap kept up on the boss. Strong threat and the least damage taken.
+The all-round Protection Warrior: Deflection, Last Stand, 31 points in Protection with Shield Slam, Shield Block
+whenever it's down, Thunder Clap kept up on the boss and Heroic Strike only from 80 Rage. Last Stand under 40% health
+and Shield Wall under 20%.
 
 ## warrior__protection_max_survival
-Built on Balanced's talents and rotation. Nothing we tried cut the healing the warrior needs by enough to be worth the
-threat it costs, so this plays almost exactly like Balanced.
+Balanced's plan with Rage saved for Shield Block: Shield Block from 40 Rage and Heroic Strike only from 70, so a block
+is ready to push the boss's crits off. Bulwark of Lost Seasons for the shield, Last Stand under 40% health and Shield
+Wall under 20%.
 
 ## paladin__protection_max_threat
 Seal of Righteousness and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike
-on cooldown, and Consecration whenever it's ready. Templar's Bulwark on cooldown. With Righteous Fury at 80% more threat,
-Seal of Righteousness's damage now beats Seal of Fury's absorb here.
+on cooldown, and Consecration whenever it's ready. Templar's Bulwark when you drop under 25% health, and Elixir of Holy
+Power with the Greater Arcane Elixir. With Righteous Fury at 80% more threat, Seal of Righteousness's damage beats Seal
+of Fury's absorb here.
 
 ## paladin__protection_balanced
 The same as Max threat: its talents, gear and rotation (Consecration whenever it's ready) also score best when survival
@@ -42,40 +46,42 @@ boss.
 
 ## paladin__protection_max_survival
 Seal of Fury and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike on
-cooldown, and Consecration while you have mana to spare. Templar's Bulwark on cooldown. Seal of Fury's absorb is what
-keeps you alive here; Improved Seals still beats Anticipation.
+cooldown, and Consecration while you have mana to spare. Templar's Bulwark when you drop under 25% health. Anticipation
+for Defense now that bosses crit, Flask of Supreme Power and Elixir of Holy Power. Seal of Fury's absorb is what keeps
+you alive here.
 
 ## druid__bear_max_threat
-Balanced without Frenzied Regeneration or Barkskin, Enrage under 80 Rage, and Primal Bite and Lacerate timed
+Balanced without Frenzied Regeneration, Barkskin only under 70% health, Enrage under 80 Rage, and Primal Bite and Lacerate timed
 just after a main hand swing and clear of the next one, so they can roll Windfury Totem.
 
 ## druid__bear_balanced
-Primal Bite on cooldown, Lacerate to 5 stacks and as the filler, Maul from 20 Rage, Barkskin on cooldown, Enrage under
-40 Rage and Frenzied Regeneration at 100 Rage. No Demoralizing Roar. No Furor: shift into Bear Form just before the pull.
+Primal Bite on cooldown, Lacerate to 5 stacks and as the filler, Maul from 20 Rage, Barkskin when you drop under 80%
+health, Enrage under 40 Rage and Frenzied Regeneration at 100 Rage. No Demoralizing Roar. No Furor: shift into Bear Form just before the pull.
 
 ## druid__bear_max_survival
 Lacerate kept at 5 stacks but not the filler, Maul from 40 Rage, Swipe as the filler at 80 Rage, Frenzied
-Regeneration at 80 Rage, Demoralizing Roar kept up and a Greater Stoneshield Potion on cooldown. Less threat for less
-healing needed.
+Regeneration from 90 Rage, Barkskin when you drop under 80% health, Demoralizing Roar kept up, Nordrassil's Ward and a
+Greater Stoneshield Potion on cooldown. Less threat for less healing needed.
 
 ## shaman__warden_max_threat
-Elemental Weapons in place of Shamanistic Focus, the attack power trinket and Mana Spring Totem. A bit more threat,
-but you run low on mana sooner.
+Maelstrom Weapon with Lightning Bolt at 5 stacks, Elemental Weapons, the attack power trinket, and Searing Totem and
+Fire Nova all fight. A bit more threat, but you run low on mana sooner.
 
 ## shaman__warden_balanced
 Tidal Focus for hit and Improved Reincarnation for 4% more health. Stoneskin Totem and Lightning Shield kept up,
-Stormstrike and Earth Shock on cooldown, the attack power trinket.
+Stormstrike and Earth Shock on cooldown, Lightning Bolt at 5 Maelstrom Weapon stacks, and Onyxia Blood Talisman with
+Seed of Eternity for Defense.
 
 ## shaman__warden_max_survival
-Balanced's talents and rotation with the armor on-use trinket in place of the attack power one.
+Balanced's rotation with Maelstrom Weapon in place of Elemental Warding and Guardian Totems, and Bulwark of Lost
+Seasons with Seed of Eternity for Defense.
 
 # Notes
 
 ## Warrior, Paladin: Why Undead
-Undead comes out on top because of Touch of the Grave: your attacks sometimes drain the boss and heal you, at most
-once every 15 seconds. The racial's tooltip says "up to" 5% of your health, but the drain itself says "equal to" 5%,
-so we count the full 5%. We haven't seen it in a combat log yet: if it heals for less in game, the gap to the other
-races shrinks, and another race may be as good.
+Undead does well here because of Touch of the Grave: a hit of yours that lands can drain the boss and heal you for 4%
+of your maximum health, at most once every 15 seconds. Each hit rolls for it, and each target an area attack hits, as
+Forever's combat logs show. The tooltip says "up to" 4%, but the drain itself says "equal to", so we count all of it.
 
 ## Warrior: Fears
 None of these bosses fears its tank, so Will of the Forsaken, and Berserker Rage in Berserker Stance, aren't worth
@@ -86,17 +92,18 @@ leave it out.
 
 ## Warrior: Racial buttons
 Blood Fury, Berserking, Elune's Light and Eureka! are used on cooldown from the pull. Waiting for the end of the fight
-or a few seconds in always scored lower: early threat is what lets your DPS start. Stoneform is different: it costs a global
-cooldown and some Rage from the hits it softens, so Balanced and Max survival use it on cooldown from 20 seconds in,
-after your opening, and Max threat skips it. In game, save it for a big hit or a bleed if you can.
+or a few seconds in always scored lower: early threat is what lets your DPS start. Stoneform is different: a Dwarf
+saves it for when you drop under 60% health (35% for a Warden), as a low-health button, which beat using it on
+cooldown for every tank that can be a Dwarf.
 
 ## Warrior: Low-health buttons
-The sim doesn't wait for you to get low. Shield Wall is used near the end of the fight, and Last Stand and health
-potions aren't used at all. In game, use them when you need them: that's on top of what's shown here.
+Last Stand and Shield Wall are used when you get low, as a careful player would: Last Stand under 40% health and
+Shield Wall under 20%, each when it's ready. Health potions aren't used.
 
 ## Paladin: No bubbles
 Divine Shield, Divine Protection and Lay on Hands aren't used: a tank under a bubble loses the boss to someone
-else. Templar's Bulwark is used on cooldown instead, and it shares Forbearance with them.
+else. Templar's Bulwark is your low-health button instead, used when you drop under 25% health, and it shares
+Forbearance with them.
 
 ## Druid: Bear Form threat
 Bear Form's threat bonus follows Blizzard's patch notes (+115%), not the older tooltip (+50%). If the notes are
@@ -160,6 +167,17 @@ twice that of the best are marked about even (≈): the sim can't tell them apar
 The three setups weigh these differently. **Max threat** cares most about aggro, **Max survival** most about needing
 less healing, and **Balanced** weighs them evenly.
 
+## How the sim plays
+- **As well as a good player can.** Every button is pressed on time, with nothing lost to moving, latency or
+  mistakes. Real tanks deal less damage than this: in Forever's combat logs, warriors about nine tenths of it while
+  they hold the boss, bears about three quarters and paladins about two thirds. The ranking is between tanks played
+  this well.
+- **Every raid buff and debuff is up**, all fight: the other raid members play well too.
+- **Low-health buttons when you're low**: Last Stand, Shield Wall, Barkskin, Templar's Bulwark and Stoneform are
+  pressed when your health drops under each setup's threshold and the button is ready, not on a timer.
+- **Each boss lasts as long as a typical real kill of it**, not the DPS ranking's 2:50.
+- **A steady healer**: the healing comes the way real raids healed their tanks, not from a healer who watches you.
+
 ## Safe DPS
 Aggro trouble mostly comes in the first seconds of a pull, before the tank has built a lead. So Safe DPS isn't the
 tank's average threat: it's the steady DPS a player can do, starting 2 seconds after the pull, without ever going
@@ -214,8 +232,7 @@ one's threat, as a taunt does.
 
 ## What the sim leaves out
 - **Threat drops**: none of these four has one, but some Hyjal bosses do, like Old Gloomlurker's Mournful Blow.
-- **Buttons for when you're low**: Last Stand, Shield Wall when you're low, health potions, Lay on Hands. Defensive
-  cooldowns are used on cooldown or at a set time instead.
+- **Other buttons for when you're low**: health potions and Lay on Hands aren't used.
 - **Healers reacting to you**: the heals come at a steady pace whatever your health.
 - **Adds**: one boss at a time. A swap's taunt costs no global cooldown here.
 

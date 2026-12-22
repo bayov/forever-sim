@@ -1,13 +1,13 @@
 builds: 68 rows, 102 KB
-races: 247 rows, 78 KB
+races: 247 rows, 79 KB
 lengths: 340 rows, 28 KB
-abilities: 777 rows, 216 KB
-auras: 1254 rows, 179 KB
-hist: 2739 rows, 147 KB
+abilities: 775 rows, 216 KB
+auras: 1250 rows, 178 KB
+hist: 2813 rows, 151 KB
 stats: 707 rows, 59 KB
 gear: 646 rows, 117 KB
-setup: 1856 rows, 464 KB
-notes: 1565 rows, 193 KB
+setup: 1856 rows, 463 KB
+notes: 1564 rows, 193 KB
 WARNING notes: 1 texts name the project's process, e.g. "Round 70753: the November 2 notes' rogue rework isn't in client 70753, so Shank, the new talents and the re-ranked ones take the notes' values. Shank'"
 race_variants: 954 rows, 335 KB
 race_breakdown: 1180 rows, 177 KB
@@ -16,33 +16,33 @@ race_notes: 49 rows, 11 KB
 weights: 266 rows, 53 KB
 mana: 5044 rows, 391 KB
 mana_summary: 52 rows, 16 KB
-assumptions: 39 rows, 40 KB
-WARNING assumptions: 7 texts name the project's process, e.g. "Blizzard's post says a shaman can benefit from both at once, with a chance to activate both, but not whether one proc blocks the other. The sim rolls "
+assumptions: 39 rows, 41 KB
+WARNING assumptions: 9 texts name the project's process, e.g. "Blizzard's post says a shaman can benefit from both at once, with a chance to activate both, but not whether one proc blocks the other. The sim rolls "
 assumption_dps: 108 rows, 16 KB
-rotation: 639 rows, 208 KB
-race_rotation: 216 rows, 78 KB
+rotation: 638 rows, 207 KB
+race_rotation: 216 rows, 77 KB
 WARNING race_rotation: 7 changed lines with no why in race_text.json, e.g. priest__smite Dwarf priority:s10934
-WARNING rotation: 17 rotation_text.json notes entries no line uses, e.g. Ambush from stealth after Vanish, or when Cutthroat lets it go out after a Backstab.
+WARNING rotation: 18 rotation_text.json notes entries no line uses, e.g. Ambush from stealth after Vanish, or when Cutthroat lets it go out after a Backstab.
 WARNING rotation: 5 conditions read like code, with no wording in rotation_text.json, e.g. (((5+ combo points and (Slice and Dice is up or 79+ Energy or in the last 6s of the fight)) or (any combo points and in the last 3s of the fight)) and (next main-hand swing in under 0.25s or 90+ Energy or in the last 6s of the fight)) or (any combo points and in the last 3s of the fight)
 WARNING rotation: 21 rotation_text.json entries no line uses, e.g. ((Mana Tide Totem is ready and mana under fight time left times 20 minus 1160) or (Mana Tide Totem is not ready and under 20 mana per second of fight left)) and Clearcasting is not up
-WARNING rotation: 10 rotation_text.json why entries no line uses, e.g. {'builds': ['paladin__level_60'], 'key': 's20293', 'when': 'or 3 when the mana', 'why': "Why swap at 2 echoes instead of 3? Windfury's extra swing can waste an echo. When short on mana, waiting for 3 is worth it."}
+WARNING rotation: 14 rotation_text.json why entries no line uses, e.g. {'builds': ['paladin__level_60'], 'key': 's20293', 'when': 'or 3 when the mana', 'why': "Why swap at 2 echoes instead of 3? Windfury's extra swing can waste an echo. When short on mana, waiting for 3 is worth it."}
 rotation conditions shown in compact form: []
-tooltips: 995 rows, 390 KB
+tooltips: 993 rows, 389 KB
 tooltips without text: ['i10455 Chained Essence of Eranikus', 'i11815 Hand of Justice', "i13965 Blackhand's Breadth", 'i13968 Eye of the Beast', 'i18641 Dense Dynamite', 'i19289 Darkmoon Card: Maelstrom', 'i19812 Rune of the Dawn', 'i22321 Heart of Wyrmthalak', 'i272438 Weakness Analyzer', 'o11 Raid damage hit', 's13897 Fiery Weapon', 's408501 Maelstrom Ready!', 'enchant Enchant Weapon - Fiery Weapon', 'enchant Enchant Boots - Minor Speed', "setup Sunder Ramp ({'pullSunders': 1, 'tank': True})", "setup Sunder Ramp ({'tank': True, 'pullSunders': 1})", "setup Sunder Ramp ({'tank': True})"]
 talenttrees: 467 rows, 180 KB
-wowhead coverage: {'item:forever': 68, 'spell:none': 5, 'spell:sim': 8, 'spell:forever': 261, 'spell:wiki': 11, 'spell:client': 14, 'item:db': 148, 'enchant:forever': 224, 'enchant:db': 134, 'enchant:none': 2, 'setup:sim': 5, 'setup:forever': 34, 'item:classic': 1, 'setup:none': 3} {'forever': 313, 'none': 4, 'other': 170} {'forever': 1338, 'none': 33}
+wowhead coverage: {'item:forever': 68, 'spell:none': 5, 'spell:sim': 8, 'spell:forever': 259, 'spell:wiki': 11, 'spell:client': 14, 'item:db': 148, 'enchant:forever': 224, 'enchant:db': 134, 'enchant:none': 2, 'setup:sim': 5, 'setup:forever': 34, 'item:classic': 1, 'setup:none': 3} {'forever': 311, 'none': 4, 'other': 170} {'forever': 1338, 'none': 33}
 icons: 81 rows, 163 KB
-icons_more: 646 rows, 973 KB
-names: 316 rows, 30 KB
+icons_more: 648 rows, 976 KB
+names: 314 rows, 30 KB
 names without an icon: ['Analyzing Weaknesses', 'Bloodthrill', 'Caustic Smog Potion', 'Cloud of Chained Essence', 'Consecration Mark', 'Curse of Elements', 'Dark Inspiration', 'Decimation', 'Decimation - Execute', 'Demonic Knowledge', 'Dragonfire Potion', 'Echo of Command', 'Echo of Righteousness', 'Eclipse', 'Fiery Weapon', 'Frigid Power', 'Heating Up', 'Improved Stormstrike', 'Lacerating Strikes', 'Maelstrom Ready!', 'Maelstrom Weapon', 'Major Frenzy Potion', 'Major Spellblasting Potion', 'Mana gain', 'Missile Barrage', 'Movement', 'Potion', 'Quick Strikes', 'Rage gain', 'Raid damage hit', 'Revelation', 'Shadow Word Death', 'Shadow and Flame (Shadow)', 'Spell 1305398', 'Spell 1306622', 'Spell 1307288', 'Spell 1307940', 'Tenets of the Silver Hand', 'Unsealed Wrath', 'Venom']
 treeart: 27 rows, 1063 KB
 missing icons: []
-timeline_warrior: 12 rows, 48 KB
-timeline_rogue: 18 rows, 55 KB
-timeline_hunter: 12 rows, 47 KB
-timeline_paladin: 12 rows, 43 KB
-timeline_shaman: 18 rows, 61 KB
-timeline_druid: 9 rows, 28 KB
-timeline_mage: 12 rows, 42 KB
-timeline_warlock: 15 rows, 28 KB
+timeline_warrior: 12 rows, 43 KB
+timeline_rogue: 18 rows, 54 KB
+timeline_hunter: 12 rows, 43 KB
+timeline_paladin: 12 rows, 42 KB
+timeline_shaman: 18 rows, 58 KB
+timeline_druid: 9 rows, 27 KB
+timeline_mage: 12 rows, 41 KB
+timeline_warlock: 15 rows, 27 KB
 timeline_priest: 9 rows, 24 KB

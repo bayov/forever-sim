@@ -118,7 +118,8 @@ Mark burns a few at a time.
 Blessings (every team here has the same ones), Cleanse (poisons, diseases and magic).
 
 ## Druid
-Innervate on another healer (the score has it on the druid itself), Remove Curse and Abolish Poison, Mark of the Wild
+Innervate on another healer (a raid healer's goes to the team's priest, and that's in the score; a tank healer,
+alone, keeps it), Remove Curse and Abolish Poison, Mark of the Wild
 (every team here has it).
 
 ## Shaman
@@ -141,18 +142,24 @@ This counts everything that matters in a fight: how much you heal, how well your
 and whether your mana lasts.
 
 ## Tank healer and raid healer
-Healers do two different jobs, so they're ranked apart. Each healer is scored as one of a team, the size real raids had
-on the boss, with the same other healers for everyone: a Holy Priest, a Restoration Shaman, a Holy Paladin and, for a
-team of five, a Restoration Druid, all in the healers' group so the shaman's Mana Tide reaches them.
+Healers do two different jobs, so they're ranked apart. A 20-player raid here has four healers, split the way real
+raids split their healing: about a quarter of it went on the tanks, so one healer heals the tanks and three heal the
+raid. Each healer is scored in the same team for everyone, so only its own healing, and what it brings the team,
+decides its score.
 
-- **Tank healer**: the team (four or five healers, as real raids put on the main tank) heals two Protection Warrior
-  tanks who trade the boss as real raids did, for the whole length of a real kill. The boss stops hitting the tanks
-  for breaks as long and as often as in the real kills too (Gharalis hits a tank for about 90 seconds of a 210 second
-  kill). The line is a number of tank deaths a fight.
-- **Raid healer**: the team (four or five healers) heals a raid of 18 through the boss's damage to the raid, for the
-  length of a real kill. The line is a number of deaths a fight of everyone but the tanks. The sim leaves out damage
-  no healer could have saved (fire, one-shots, damage nobody can heal). The score leads with each healer over the
-  middle one, and the damage carried is there for reference.
+- **Tank healer**: one healer, alone, heals two Protection Warrior tanks who trade the boss as real raids did. The
+  boss stops hitting the tanks for breaks as long and as often as in the real kills. The line is a number of tank
+  deaths a fight.
+- **Raid healer**: a team of three, this healer with a Holy Priest and a Restoration Shaman, all in one group so the
+  shaman's Mana Tide and Mana Spring reach them, heals a raid of 18 through the boss's damage to the raid. The line is a number of deaths a fight of everyone
+  but the tanks. The sim leaves out damage no healer could have saved (fire, one-shots, damage nobody can heal).
+
+Every fight lasts as long as a typical real kill of that boss, not the DPS ranking's 2:50.
+
+**A tank healer's score is usually under 1.00×.** One healer alone carries less than all the tank healing of a real
+kill, where it came from more than one healer. The score is a scale to rank tank healers by: 0.80× isn't a team that
+fails, only one that carries less than a 0.90× one. The score leads with each healer over the middle one, and the
+damage carried is there for reference.
 
 ## The bosses
 Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
@@ -163,19 +170,23 @@ the plain ones.
 
 ## How the sim heals
 - Healers react to damage in about 0.3 seconds, a bit faster or slower each time, like a player.
-- A heal that would mostly overheal (more than half) is cancelled before it lands, as a good healer would.
+- Every healer plays as well as a good player would: potions and runes when its mana runs low, and a heal that would
+  mostly overheal is cancelled before it lands (past half of it overhealing for most healers, three quarters for the
+  Holy Paladin on the tanks).
+- Every raid buff is up, and the druid's Innervate goes to the priest when the team has one.
 - A healer picks the biggest rank of a heal that fits the missing health, so it doesn't waste mana.
 - Shields count as healing as they soak damage, so a Discipline Priest's Power Word: Shield is in its healing a
   second and healing per mana.
 - The tables per boss show HPS, overhealing and mana at the boss's normal damage, not at the turned-up damage.
 
 ## What the score leaves out
-- **Dispels**: nobody dispels in the sim yet, so Cleanse, Dispel Magic, Abolish Poison and the like count for nothing.
-- **Help for other healers**: Innervate and Power Infusion on someone else, and totems for groups other than the
-  healers'. A shaman's Mana Tide and Mana Spring do count, for the healers' group.
+- **Dispels**: nobody dispels in the sim, so Cleanse, Dispel Magic, Abolish Poison and the like count for nothing.
+  The bosses here are examples of kinds of damage, not tests of who dispels what.
+- **Help for other healers**: Power Infusion on someone else, and totems for groups other than the healers'. A
+  shaman's Mana Tide and Mana Spring do count, for the healers' group, and so does a druid's Innervate on the priest.
 - **Buffs every team has**: Blessings, Fortitude, Mark of the Wild and Arcane Intellect are the same for every healer.
-- **Chain Heal's reach**: the sim has no positions, so Chain Heal jumps to the most hurt player anywhere in the raid
-  (in its own group when cast at someone of its own group). In the game it only jumps to players near the last one.
+- **Where players stand**: the sim has no map. Chain Heal and Prayer of Mending only jump to players close enough,
+  drawn at random at each boss's spacing, which comes from how close real raids stood.
 
 ## The exact math
 On each boss, the score is the biggest multiple of the damage real raids took there at which the team loses no more
@@ -196,7 +207,7 @@ healers whose gap is under twice the luck of that gap are about even (≈). The 
 is a score with luck of its own), and each boss is fought on fights of its own, so the luck partly averages out over
 the four.
 
-Three more columns describe the score without counting in it:
+Five more columns describe the score without counting in it:
 
 - **Slope**: how fast the deaths climb with the damage where the score is set, in percent more deaths for each
   percent more damage (read from the damage 5% under and over the score, on the same fights). Steep is a cliff: the
@@ -205,6 +216,10 @@ Three more columns describe the score without counting in it:
 - **Scares**: how often a fight someone drops under 20% health and lives, at the score's damage.
 - **Safe**: the damage, in times real raids', at which only 2% of fights have a death (a tank's for tank healers,
   anyone's for raid healers): how far the team is from deathless. It is information, not part of the score.
+- **Mana at score**: the healer's mana at the end of the fight, as a share of its mana at the start, at the score's
+  damage. A healer that ends with a lot left isn't held back by mana there, but by spikes or cast time.
+- **Casting at score**: the share of the fight the healer spends casting, at the score's damage (a cancelled heal
+  counts its whole cast).
 
 # Rotation
 
@@ -264,3 +279,6 @@ to: is missing at least a fifth of the HoT
 
 from: is under (\d+)%:
 to: is under \1% health:
+
+from: \s*In the bench that is the tanks, who trade the boss, so the most hurt is the one he hits\.
+to: 

@@ -262,6 +262,7 @@ func KeepButtons(scoring, request *proto.TankScoring) *proto.TankScoring {
 	keep(&scoring.ShieldWallBelow, request.ShieldWallBelow)
 	keep(&scoring.BarkskinBelow, request.BarkskinBelow)
 	keep(&scoring.TemplarsBulwarkBelow, request.TemplarsBulwarkBelow)
+	keep(&scoring.StoneformBelow, request.StoneformBelow)
 	return scoring
 }
 

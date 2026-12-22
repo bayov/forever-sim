@@ -14,6 +14,12 @@ and re-tuned on 2026-11-12 after the Nov 10 shaman notes and the Natural flask c
 
 ## The shipped presets now (re-search of 2026-12-21)
 
+**How the shipped presets play (2026-12-22).** Ideal play, every raid buff, each boss at its logs' median kill, the
+stand-in healer and no dispels ([What the shipped presets assume](tank_sim.md#what-the-shipped-presets-assume-2026-12-22)).
+The Warden has no low-health button but a Dwarf's Stoneform, pressed under 35% health (`tankScoring.stoneformBelow`
+0.35: +13.2 ± 1.8 / +26.3 ± 2.5 / +57.5 ± 6.3 on seed 2 against Stoneform on cooldown, Max threat / Balanced / Max
+survival; 0.6 gave Balanced +17.5 against 0.35's +24.6 on seed 1; [Stoneform](tank_sim.md#stoneform-2026-12-22)).
+
 Re-searched after the boss started to crit at Classic's rate (5.6% against a level 63 boss, 0.04% less a point of
 Defense past 300, none at 440; [Forever's boss crit](tank_sim.md#forevers-boss-crit)), which cost the old presets
 34, 77 and 110 (Max threat, Balanced, Max survival), and after the Demonic Rune started to cost 600 to 1,000 life.

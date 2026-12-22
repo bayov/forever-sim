@@ -10707,7 +10707,7 @@
    "title": "December 14 and 15 updates: Priest, Paladin, Shaman and Warrior tuning, the raid item hotfix, Phase 1 gear, and the Tanking and Healing rework",
    "date": "2026-12-15",
    "baselineData": "8942740be365d274d05a23a6fc75fb7b01fc9050",
-   "endData": null,
+   "endData": "608450458c661239fbca3a49001debb2c7c6995e",
    "lines": [
     {
      "title": "Penance heals twice as much, Power Word: Shield costs 60% less mana with Soul Warding, and Power Infusion applies to the Priest too and boosts Power Word: Shield",
@@ -11388,6 +11388,497 @@
    "source": {
     "label": "Blizzard forum: Forever maintenance notes",
     "url": "https://us.forums.blizzard.com/en/wow/t/2447984"
+   }
+  },
+  {
+   "id": "2026-12-21-build-71542",
+   "type": "game",
+   "title": "Client 71542, checks against Forever's combat logs, 2:50 fights, and the tank and healer re-tune",
+   "date": "2026-12-21",
+   "baselineData": "608450458c661239fbca3a49001debb2c7c6995e",
+   "endData": null,
+   "lines": [
+    {
+     "title": "Client 71542 items: 26 new items, and new stats on the Premier PvP gear and Warden's Signet of Vigilance",
+     "kind": "gear",
+     "note": "Tusks of Umbrinoth, Felclaw Gauntlets, Warhide Vest and Pauldrons of Shattered Summits now do what their tooltips say.",
+     "commits": [
+      "f99822eace93ff6b961b0da9b3e2b66375972617",
+      "7da149bfb302e9446d0a561c6e2e3db625e79995",
+      "ab85636cbfe68d09fef70d3d084ab29ff4b6aa65",
+      "cdcc73727aea32bce53a348732fb95ef6bc89b08"
+     ]
+    },
+    {
+     "title": "Fights last 2:50, down from 3:00: the typical Hyjal Summit kill on Forever's combat logs since the raid's damage was lowered",
+     "kind": "method",
+     "note": "Every damage number moves with the shorter fight. The Tanking and Healing fights keep each boss's own typical kill length.",
+     "commits": [
+      "efbe2a32ab41c24a26fe118fca96c9193c9249a6",
+      "859eda8227081b7eed79e7a871a8cd95da2e5faf",
+      "110a57ec5d395463a880217882eb3698b2ee5e0f"
+     ]
+    },
+    {
+     "title": "Touch of the Grave rolls on every hit that lands, once per target, instead of once per ability used",
+     "kind": "race",
+     "races": [
+      "Undead"
+     ],
+     "parts": [
+      "touch"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Misses roll nothing, bolts roll when they hit and area attacks roll for each target they hit. Damage over time spells that never hit (Siphon Life) still roll when cast. The chances are unchanged. Read from Forever's combat logs.",
+     "commits": [
+      "6ecfe4d08cf018571e1139018abe567c6aed0cbf"
+     ]
+    },
+    {
+     "title": "Prayer of Mending and Prayer of Healing crit 1.6 times as often as the character sheet's crit chance (measured, not yet explained)",
+     "kind": "sim",
+     "classes": [
+      "Priest"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "In Forever's combat logs these two heals crit far more often than the same priests' other heals. Inner Focus's crit is added on top. This stands until a patch note or the game's data explains it.",
+     "commits": [
+      "b8ff533d42fc9f2e6dde2d0b42c6f57de9653c98"
+     ]
+    },
+    {
+     "title": "Prayer of Mending and Chain Heal jump only to players close enough, spaced as raids stand on each boss",
+     "kind": "sim",
+     "classes": [
+      "Priest",
+      "Shaman"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Chain Heal jumps to the most hurt player within 12.5 yards of the last one, Prayer of Mending within 20 yards. How close players stand on each boss comes from Forever's combat logs.",
+     "commits": [
+      "2081885ebd7a7868a1aa325e5049a7e796832aad",
+      "4d21eb581e15ea0a89fe701119785e853b2b7bda"
+     ]
+    },
+    {
+     "title": "Mortal Strike's 160 bonus damage is multiplied by its 150% too, as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "9adba1e0333e9e4c6266089e6b44d3688eff443a"
+     ]
+    },
+    {
+     "title": "Anger Management gives 1.5 Rage every 5 sec, a little at a time",
+     "kind": "sim",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "518c3d6a31e94127c85f9a10b6754a9f8a77360a"
+     ]
+    },
+    {
+     "title": "Sweeping Strikes: a Whirlwind uses one charge however many targets it hits, and an Execute copies a normal hit onto a target above 20% health",
+     "kind": "sim",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "bf5ee3dca40d06a3e26d4969e671eb76a48bca48"
+     ]
+    },
+    {
+     "title": "Rage from damage taken counts what landed for every hit but melee swings, spells and damage over time included",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Checked against the Rage of warrior and bear tanks on Forever's combat logs. Arms and Fury move by 1.5 DPS or less.",
+     "commits": [
+      "be7f0b166d664d3d6c6e2ce10c41123a2fcd896b",
+      "f405db91570491d76a7896df15c3752cde072068"
+     ]
+    },
+    {
+     "title": "Instant Poison, Deadly Poison, Garrote and Rupture take a bigger share of attack power, in line with their December 7 damage increase",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Instant Poison 1.2% of attack power (was 1%), Deadly Poison 1.215% a stack and tick (was 0.9%), Garrote 3.54% (was 3%), Rupture 18% more. Read from Forever's combat logs.",
+     "commits": [
+      "48de4da6fe1fe1aa24730c673ed1ba3ff808dcd4"
+     ]
+    },
+    {
+     "title": "Arcane Shot takes 10.5% of ranged attack power (was 15%), as Forever's combat logs show since its December 4 change",
+     "kind": "sim",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "5759c12a023ef344782770490c94b511fe4933a3"
+     ]
+    },
+    {
+     "title": "Hunter pets: a level 60 pet's swing is 20% bigger, and Summon Hawk's hawk hits as hard as in the combat logs",
+     "kind": "sim",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "b58e7d48f83c2282ef50dae00c829754643a45d1",
+      "d77a4ae8b2c358691c4bb16faec1804306c455c1",
+      "608272d2c7764092b4813b39944c287bdd8683d8",
+      "29c21ae2ef05eb0b8d208088a58a1770c0bd2225",
+      "e69b2a19c5796ec983495e1f42e3bfdca223ab98"
+     ]
+    },
+    {
+     "title": "Ignite takes 11/12 of its share against a level 63 boss, never crits and has no cap; Flamestrike's burn gets no Fire Power bonus",
+     "kind": "sim",
+     "classes": [
+      "Mage"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "b2f1cd5f20c12e63c39c0ac4955a8e8ba6fbf038"
+     ]
+    },
+    {
+     "title": "Bane of Doom's tick uses your spell power when it lands",
+     "kind": "sim",
+     "classes": [
+      "Warlock"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Its 4.0 coefficient is confirmed by Forever's combat logs.",
+     "commits": [
+      "8fc3ef6a4bf9d4cfb44f2c340ec2550af689b087"
+     ]
+    },
+    {
+     "title": "Brain Hacker's hit rolls 200 to 300, as its tooltip says",
+     "kind": "sim",
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Same average as before, so nothing moves.",
+     "commits": [
+      "cc3dd77fe57f09178d65c397fd29960c47fb4999"
+     ]
+    },
+    {
+     "title": "Flask of Supreme Power and the wizard oils add spell damage only, not healing; Demonic Rune costs 600 to 1,000 health",
+     "kind": "consumes",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+     ],
+     "note": "Damage presets don't move. Healers now take Flask of Distilled Wisdom instead.",
+     "commits": [
+      "e5d3d715e7627286b0f0c598c8759d75eed8e3f9",
+      "262d2130ca4ac8ce6cd0cc059096ed2a15a04fd6",
+      "6aac1fb09859383e8041171ab7cc26ba018f2d50",
+      "13113ebe4fc025dfba658e784bd8eb00c0ed662e"
+     ]
+    },
+    {
+     "title": "Enchant Weapon - Insight: a spell that lands may double your Spirit for 10 sec; three spell power enchants corrected to the game's data",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+     ],
+     "note": "Zandalar Signet of Mojo, Enchant Weapon - Spell Power and Enchant Weapon - Healing Power now give what the game's data says. No damage preset wears them.",
+     "commits": [
+      "34da731e3a472b3d500bc0356f21188f8b51bdd0",
+      "d0c1e120245ba312585ca3187d20823b80ae9c62",
+      "8c9fbbe493689b907e407f5f9f6670151be732e6"
+     ]
+    },
+    {
+     "title": "Raid bosses and other mobs crit tanks at Classic's rate; their special attacks don't crit",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "A level 63 boss crits 5.6% of its swings, less 0.04% for each point of Defense over 300, so Defense counts up to 440. Forever's combat logs show mobs critting this way since December 2.",
+     "commits": [
+      "cc5999db6f072df009e2faa76bd00daacae00e81",
+      "6ce757fed4a5904a8fe8ca80fc3bf51c72419d26"
+     ]
+    },
+    {
+     "title": "Bosses never block Lacerate",
+     "kind": "sim",
+     "classes": [
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "3497010bf989a8e2cdaa8aab45146ce87f1e5de8"
+     ]
+    },
+    {
+     "title": "Raid Thorns and Retribution Aura hit attackers as hard as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "ff8ad0eafc13a82e4f20c83792d591b4882363ce"
+     ]
+    },
+    {
+     "title": "Tanks press their emergency buttons when low: Last Stand, Shield Wall, Barkskin, Templar's Bulwark and, for Dwarves, Stoneform",
+     "kind": "method",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "note": "Each preset presses them under its own health threshold, as a careful player would, instead of on a timer.",
+     "commits": [
+      "d0411213791956c030d6a48bf198e35d6ce5b5d9",
+      "e15a48b7f2542923a323ab338b58e9319ee62eb0"
+     ]
+    },
+    {
+     "title": "Healers use Forever's top trainable ranks; the Ahn'Qiraj book ranks are out",
+     "kind": "sim",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+     ],
+     "commits": [
+      "a28cb7befe67dc7db50b7c97edc0efb743de6453",
+      "4b1d9bfa92e308cbe50410f56bb3158b0103b1d7",
+      "6d858ba3a221aa36d3cb3f8b215c2c422e310da4",
+      "ddff0bfba0d5cb68bd59afe07bc21314fb794f21"
+     ]
+    },
+    {
+     "title": "Healers are scored as one of a 20-player raid's four healers: one on the tanks, three on the raid",
+     "kind": "method",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+     ],
+     "note": "Real raids put about a quarter of their healing on the tanks. A tank healer's score is usually under 1.00×: one healer alone carries less than all of a real raid's tank healing, and the score ranks tank healers against each other."
+    },
+    {
+     "title": "Tank presets searched again for boss crits and the emergency buttons: warriors take Last Stand, and bears press Barkskin and paladins Templar's Bulwark when low",
+     "kind": "rotation",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+     ],
+     "note": "Every preset plays as well as it can, with every raid buff and debuff up, against each boss for its typical kill length, healed by a steady stand-in healer.",
+     "commits": [
+      "302d8a10f1cacc9e861ff4fe7227fbabd30e783b",
+      "2a8a2d9ba8c42b9049bfe756c48bb4b97b644f7b",
+      "29f6036fa0b4aa3c12063a85c98be304a0d8cef5",
+      "18d3fb766410244ebe19ceabeeae1398134f687f",
+      "6d34ed7d22cbb416ce744767fb74d125d7ddb2a8",
+      "098457fe3ca108c1b8c6b8ccdb7ec8d78f596889",
+      "458f961916a1634c32d486f3783221573cfa93cc",
+      "a62140a1389324a2090d2601653bb6a29b1db421"
+     ]
+    },
+    {
+     "title": "Healer presets re-tuned for the four-healer raid: Flask of Distilled Wisdom and Insight for every healer, and racials used as a player would",
+     "kind": "rotation",
+     "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+     ],
+     "note": "Every preset plays as well as it can, with every raid buff up and no dispels, for each boss's typical kill length. The Undead priest's Dark Sacrifice is now used when mana runs short.",
+     "commits": [
+      "5b65ab5b185f3dfee241716bdfd507cff25581a5",
+      "02ec8437c4f150f7ff6eaedf2a11d37367d08916",
+      "49bdbac4ee4ca3ff95bbc947414136e8f37bbcad",
+      "7c069c1aed3b97e2e7a1642d9a594340723419b7",
+      "1f69b502ee0454b22ae576e18cfd42b776f91594"
+     ]
+    },
+    {
+     "title": "Eviscerate takes 3.33% of attack power a combo point (was 4%), as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "4fc240457f71698116bb9591401d2be8cd9f2216"
+     ]
+    },
+    {
+     "title": "Survival hunters no longer cast Lacerate: no trainer teaches it, and no hunter casts it in Forever's combat logs",
+     "kind": "rotation",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "4fc240457f71698116bb9591401d2be8cd9f2216"
+     ]
+    },
+    {
+     "title": "Bolt's Charged Eyeball shocks its wearer 25% of the time (was 30%), as Forever's combat logs show",
+     "kind": "sim",
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "No preset wears it, so nothing moves.",
+     "commits": [
+      "4fc240457f71698116bb9591401d2be8cd9f2216"
+     ]
+    },
+    {
+     "title": "Flametongue Weapon's top rank hits 6.8 less than the game's data says (was 5.5 less), as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Shaman"
+     ],
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "No preset uses it, so nothing moves.",
+     "commits": [
+      "e69b2a19c5796ec983495e1f42e3bfdca223ab98"
+     ]
+    },
+    {
+     "title": "Cannonball Runner's Cannon Fire crits 0.5% of the time (was 4.8%), as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Only the bear's Max threat preset wears it.",
+     "commits": [
+      "e69b2a19c5796ec983495e1f42e3bfdca223ab98"
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "commit": "916df3fdf60bad7d6a938dbe99762129c3d6f7d7",
+     "why": "test expectations only"
+    },
+    {
+     "commit": "75daec9f1d3cc4f8fd5c743d7d58ac78b16240ee",
+     "why": "developer notes only"
+    },
+    {
+     "commit": "8fe4d7111025a2096c2a3ae3b1623d88602ed0f7",
+     "why": "developer notes only"
+    },
+    {
+     "commit": "4dfc93326d2bb2af7ab22afbcf651fc19c78d3ab",
+     "why": "developer notes and a test; the sim already did this"
+    },
+    {
+     "commit": "3e350531518fee33d60743663a2a9ece68799a5b",
+     "why": "a gear search tool setting, no list changed"
+    }
+   ],
+   "source": {
+    "label": "wago.tools hotfixes",
+    "url": "https://wago.tools/hotfixes?product=wowf"
    }
   }
  ]

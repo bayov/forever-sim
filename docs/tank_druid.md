@@ -13,6 +13,11 @@ the UI `ui/feral_tank_druid`.
 
 ## The shipped presets now (TB8 re-search, 2026-12-21)
 
+**How the shipped presets play (2026-12-22).** Ideal play, every raid buff, each boss at its logs' median kill, the
+stand-in healer and no dispels ([What the shipped presets assume](tank_sim.md#what-the-shipped-presets-assume-2026-12-22)).
+Barkskin is pressed in the survival replay under 80% health (Balanced, Max survival) or 70% (Max threat). A bear
+can't be a Dwarf, so it has no Stoneform button.
+
 Re-searched on Classic's boss crit, the emergency buttons and the measured boss armor
 ([Re-searched on Classic's boss crit](#re-searched-on-classics-boss-crit-tb8-2026-12-21), below). Where the sections
 below disagree with this list, this list wins (`tools/tankbench/req/druid_bear_*.json`; the UI's APLs and talents in

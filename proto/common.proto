@@ -1315,6 +1315,7 @@ message TankScoring {
 	double shield_wall_below = 5;      // warrior: 60% less damage taken, 12 s
 	double barkskin_below = 6;         // druid: 20% less Physical damage taken, 15 s
 	double templars_bulwark_below = 7; // paladin: an absorb of the max health, 8 s
+	double stoneform_below = 8;        // Dwarf: 10% less Physical damage taken, 8 s
 }
 
 // One of the boss's abilities on the raid, for a healing fight (docs/healing_sim.md).
