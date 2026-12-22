@@ -480,10 +480,14 @@ A gap on one of these is a regression.
   10333, 20286) are gone.
 - DoT and channel ticks and haste: cast speed shortens the ticks of Hurricane and Volley only,
   rounded to the ms and read at the cast (a channel through ApplyCastSpeedForSpell). Hurricane keeps
-  its 10 s and gains the ticks that fit; Volley keeps its 6 waves and ends sooner, and Auto Shot waits
-  out the shorter channel. Every other DoT and channel ticks at its base length in both. Ours since
-  2026-11-18, to verify against a log (user ruling; their `dot.go` CalcTickPeriod, `hurricane.go:41`,
-  `volley.go:38-39`, b83fe9df5f).
+  its 10 s and gains the ticks that fit, in both. Every other DoT and channel ticks at its base length
+  in both. Ours since 2026-11-18 (user ruling; their `dot.go` CalcTickPeriod, `hurricane.go:41`,
+  b83fe9df5f). Volley differs since 2026-12-22 (user ruling, our Forever logs under Warchief's
+  Blessing's 15% cast speed: 215 of 237 channels tick at 0.87 s, the channel aura still lasts 6.0 s,
+  full channels mostly have 6 ticks, 53 against 20 with 7): ours keeps the full 6 s channel and ticks
+  every hasted period while it lasts, floor(6 s / period) times (6 at 15%, 7 at 20%), and Auto Shot
+  waits the whole 6 s (`sim/core/dot.go` KeepsDurationUnderHaste); theirs keeps the 6 waves and ends
+  the channel sooner, 4.998 s at 20% (`volley.go:42-43`, HasteReducesDuration).
 - Decimation's 3% a point on Shadow Bolt and Searing Pain at any target health; the Soul Fire buff stays
   under 35% (EV-0232, 31 logs). Ours since f53ec9230 (2026-12-01); before, Demonology 22.4 for theirs.
 - Soul Siphon recounts the target's afflictions at each tick of Wrack, Drain Life and Drain Soul (EV-0205).

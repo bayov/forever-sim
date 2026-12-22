@@ -72,12 +72,16 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 			},
 			NumberOfTicks: 6,
 			TickLength:    time.Second * 1,
-			// Under Forever, cast speed shortens the ticks and the channel with them, and the wave count
-			// stays 6 (wowsims/forever's volley.go sets AffectedByCastSpeed and HasteReducesDuration).
-			// Ranged haste does not. The user's ruling of 2026-11-18; to verify against a log.
-			AffectedByCastSpeed:  hunter.Env.IsForever(),
-			HasteReducesDuration: true,
-			BonusCoefficient:     .056,
+			// Under Forever the channel keeps its full 6 s under haste: cast speed only shortens the tick
+			// period, and Volley ticks every hasted period while the 6 s last, floor(6 s / period) times
+			// (user ruling 2026-12-22; our Forever logs under Warchief's Blessing, 15% cast speed: 215 of
+			// 237 channels tick at 0.87 s against 5 of 874 without it, the channel aura still lasts 6.0 s,
+			// full channels mostly have 6 ticks, 53 against 20 with 7, and a hunter at 16.7% gets 7).
+			// Ranged haste (Quick Shots, Rapid Fire) does nothing to it. Before, and in wowsims/forever's
+			// volley.go (HasteReducesDuration), the 6 waves stayed and the channel ended sooner.
+			AffectedByCastSpeed:     hunter.Env.IsForever(),
+			KeepsDurationUnderHaste: true,
+			BonusCoefficient:        .056,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				dot.Snapshot(target, baseDamage, isRollover)
 			},
@@ -93,7 +97,7 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 		ThreatMultiplier: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			// Auto Shot waits out the channel, hasted or not.
+			// Auto Shot waits out the whole channel, its full 6 s under haste too.
 			hunter.Unit.AutoAttacks.DelayRangedUntil(sim, sim.CurrentTime+spell.AOEDot().FreshDuration())
 			spell.AOEDot().Apply(sim)
 		},
