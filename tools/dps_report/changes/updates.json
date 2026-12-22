@@ -10707,7 +10707,7 @@
    "title": "December 14 and 15 updates: Priest, Paladin, Shaman and Warrior tuning, the raid item hotfix, Phase 1 gear, and the Tanking and Healing rework",
    "date": "2026-12-15",
    "baselineData": "8942740be365d274d05a23a6fc75fb7b01fc9050",
-   "endData": null,
+   "endData": "608450458c661239fbca3a49001debb2c7c6995e",
    "lines": [
     {
      "title": "Penance heals twice as much, Power Word: Shield costs 60% less mana with Soul Warding, and Power Infusion applies to the Priest too and boosts Power Word: Shield",
@@ -11388,6 +11388,20 @@
    "source": {
     "label": "Blizzard forum: Forever maintenance notes",
     "url": "https://us.forums.blizzard.com/en/wow/t/2447984"
+   }
+  },
+  {
+   "id": "2026-12-21-build-71542",
+   "type": "game",
+   "title": "Client 71542, checks against Forever's combat logs, 2:50 fights, and the tank and healer re-tune",
+   "date": "2026-12-21",
+   "baselineData": "608450458c661239fbca3a49001debb2c7c6995e",
+   "endData": null,
+   "lines": [],
+   "internal": [],
+   "source": {
+    "label": "wago.tools hotfixes",
+    "url": "https://wago.tools/hotfixes?product=wowf"
    }
   }
  ]
