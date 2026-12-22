@@ -121,8 +121,8 @@ func TestForeverPetHitScalesWithSpeed(t *testing.T) {
 	}
 }
 
-// Cobra Reflexes (25076) speeds the pet up 30% and leaves its hits the size of the pet's without it
-// (Forever's Warcraft Logs, user ruling 2026-12-21). Neither ruleset gives the pet Pet Aggression: no
+// Cobra Reflexes (25076) speeds the pet up 30%, and its hits shrink with the speed (report assumption
+// hunter_pet_speed's reading, user ruling 2026-10-23, back since 2026-12-22). Neither ruleset gives the pet Pet Aggression: no
 // trainer teaches it under Forever (user ruling 2026-11-01).
 func TestForeverCobraReflexesNoPetAggression(t *testing.T) {
 	for _, c := range []struct {
@@ -141,19 +141,19 @@ func TestForeverCobraReflexesNoPetAggression(t *testing.T) {
 			t.Errorf("ruleset %v: a 1.0 sec pet with Cobra Reflexes swings every %.4f sec, want %.4f", c.ruleset, mh.SwingSpeed, c.swing)
 		}
 		if c.ruleset == proto.Ruleset_RulesetForever {
-			// The whole hit, its base and its attack power share (attack power / 14 x SwingSpeed),
-			// is the size of the same pet's without Cobra Reflexes.
+			// The hit, its base and its attack power share (attack power / 14 x SwingSpeed), shrinks
+			// with the faster swing: the damage multiplier is the same pet's without Cobra Reflexes.
 			_, plain := newHunterPetSimOpts(t, &proto.Hunter_Options{
 				PetType: proto.Hunter_Options_Cat, PetUptime: 1, PetAttackSpeed: proto.Hunter_Options_One,
 			}, c.ruleset, nil, 0, 1)
 			pmh := plain.pet.AutoAttacks.MH()
 			mult := hunter.pet.AutoAttacks.MHConfig().DamageMultiplier
 			pmult := plain.pet.AutoAttacks.MHConfig().DamageMultiplier
-			if got, want := mh.BaseDamageMin*mult, pmh.BaseDamageMin*pmult; math.Abs(got-want) > 1e-9 {
-				t.Errorf("ruleset %v: the pet's least hit before attack power is %.2f with Cobra Reflexes, want %.2f", c.ruleset, got, want)
+			if math.Abs(mult-pmult) > 1e-9 {
+				t.Errorf("ruleset %v: the damage multiplier is %.4f with Cobra Reflexes, want the plain pet's %.4f", c.ruleset, mult, pmult)
 			}
-			if got, want := mh.SwingSpeed*mult, pmh.SwingSpeed*pmult; math.Abs(got-want) > 1e-9 {
-				t.Errorf("ruleset %v: the attack power's share of the hit is %.4f x AP/14 with Cobra Reflexes, want %.4f", c.ruleset, got, want)
+			if got, want := mh.BaseDamageMin, pmh.BaseDamageMin/1.3; math.Abs(got-want) > 1e-9 {
+				t.Errorf("ruleset %v: the pet's least hit before attack power is %.2f with Cobra Reflexes, want %.2f", c.ruleset, got, want)
 			}
 		}
 		if got := hunter.pet.PseudoStats.BonusPhysicalDamage; got != c.bonus {

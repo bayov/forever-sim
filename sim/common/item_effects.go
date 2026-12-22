@@ -4784,8 +4784,10 @@ func init() {
 	// sec apart. Each shot also hits the mobs next to its target, up to 5 in our logs, so we hit
 	// every enemy.
 	//
-	// The cannon's crit doesn't come from us. Over the 146 hits in both sources, 7 crit (4.8%),
-	// for twice the damage (206 from 103). None of them missed or lost damage to a resist, on mobs
+	// The cannon's crit doesn't come from us, and crits deal twice the damage (206 from 103). It
+	// crits 0.5% of the time (user ruling 2026-12-22): Forever's Warcraft Logs of 2026-12-22 read 12
+	// crits in 2,597 dungeon hits (0.46%) and 4 in 131 raid hits (3.1%), and wowsims/forever's count
+	// 11 in 2,243. It was 4.8%, 7 of the 146 hits in our logs and the first Warcraft Logs reports. None of them missed or lost damage to a resist, on mobs
 	// up to level 62. Our damage bonuses don't count, since the cannon deals the damage. The
 	// target's debuffs do.
 	//
@@ -4802,7 +4804,7 @@ func init() {
 			shots       = 6
 			firstShot   = 1300 * time.Millisecond
 			shotGap     = 1625 * time.Millisecond
-			critChance  = 7.0 / 146
+			critChance  = 0.005
 			critDamage  = 2.0
 			undeadBonus = 2.0
 		)

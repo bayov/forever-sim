@@ -33,11 +33,14 @@ var FlametongueWeaponScaling = [FlametongueWeaponRanks + 1]core.RankScaling{{}, 
 // speed): 74 raw in about 140 hits, where the full points give 81. That's the only weapon speed
 // we have for it, so we don't know yet whether its cut is flat like rank 3's.
 //
-// Rank 6 hits about 5.5 below, from our logs of Nov 12 and 13 at levels 55 to 60 (Alcaz
-// Willcrusher at 3.2 speed and Frightskull Shaft at 3.4). With no cut the sim gave 6 to 8 more
-// than the log, and with 7 it gave 1.4 less on average (about 15 windows). We haven't seen rank
-// 4, so it keeps the client's points.
-var FlametongueWeaponCut = [FlametongueWeaponRanks + 1]float64{0, 0, 2, 5, 0, 7, 5.5}
+// Rank 6 hits 6.8 below (user ruling 2026-12-22): Forever's Warcraft Logs of 2026-12-22, 11 level 60
+// shamans reading in rank 6's range (7 of them with the rank 6 imbue, 16342, in their casts), 488
+// non-crit hits at the spell power each hit's own cast event logs, read a cut of 6.8 (95% 6.45 to
+// 7.5, over players), the same at 1.5 and 3.8 speed. The spell power share reads the 10%. It was
+// 5.5 from our logs of Nov 12 and 13 at levels 55 to 60 (Alcaz Willcrusher at 3.2 speed and
+// Frightskull Shaft at 3.4), with spell power summed from gear. We haven't seen rank 4, so it
+// keeps the client's points.
+var FlametongueWeaponCut = [FlametongueWeaponRanks + 1]float64{0, 0, 2, 5, 0, 7, 6.8}
 
 func (shaman *Shaman) flametongueRank() int {
 	return core.HighestKnownRank(&shaman.Character, FlametongueWeaponLevel[:], FlametongueWeaponSpellId[:])

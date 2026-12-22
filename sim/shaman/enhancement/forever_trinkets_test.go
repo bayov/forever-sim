@@ -327,7 +327,7 @@ func TestForeverCloakOfFire(t *testing.T) {
 }
 
 // Cannonball Runner's cannon fires 6 shots of 85 to 139 Holy, the first 1.3 sec after the use and
-// then one every 1.625 sec, at every enemy. Undead take twice as much. 4.8% of the shots crit
+// then one every 1.625 sec, at every enemy. Undead take twice as much. 0.5% of the shots crit
 // for double damage.
 func TestForeverCannonballRunner(t *testing.T) {
 	sim, enh := newTrinketSim(t, 3, 300, common.CannonballRunner)
@@ -375,9 +375,9 @@ func TestForeverCannonballRunner(t *testing.T) {
 		if got := m.TotalDamage / float64(m.Hits+2*m.Crits); math.Abs(got-tc.mean) > tc.mean*0.02 {
 			t.Errorf("vs %s: %.1f a shot before crits, want about %.0f", tc.mobType, got, tc.mean)
 		}
-		// 4000 shots at 4.8% is 192 crits, with a standard deviation of about 13.5.
-		if m.Crits < 150 || m.Crits > 235 {
-			t.Errorf("vs %s: %d crits in 4000 shots, want about 192", tc.mobType, m.Crits)
+		// 4000 shots at 0.5% is 20 crits, with a standard deviation of about 4.5.
+		if m.Crits < 6 || m.Crits > 34 {
+			t.Errorf("vs %s: %d crits in 4000 shots, want about 20", tc.mobType, m.Crits)
 		}
 	}
 }
