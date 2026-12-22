@@ -26,6 +26,7 @@ func (warrior *Warrior) registerWhirlwindSpell() {
 	var whirlwindOh *core.Spell
 	if warrior.Env.IsForever() && warrior.AutoAttacks.IsDualWielding {
 		whirlwindOh = warrior.registerWhirlwindOffHandSpell()
+		warrior.whirlwindOH = whirlwindOh
 	}
 
 	warrior.Whirlwind = warrior.RegisterSpell(BerserkerStance, core.SpellConfig{
