@@ -11558,7 +11558,7 @@
      ]
     },
     {
-     "title": "Hunter pets: a level 60 pet's swing is 20% bigger, Cobra Reflexes no longer lowers its hits, and Summon Hawk's hawk hits as hard as in the combat logs",
+     "title": "Hunter pets: a level 60 pet's swing is 20% bigger, and Summon Hawk's hawk hits as hard as in the combat logs",
      "kind": "sim",
      "classes": [
       "Hunter"
@@ -11570,7 +11570,9 @@
      "commits": [
       "b58e7d48f83c2282ef50dae00c829754643a45d1",
       "d77a4ae8b2c358691c4bb16faec1804306c455c1",
-      "608272d2c7764092b4813b39944c287bdd8683d8"
+      "608272d2c7764092b4813b39944c287bdd8683d8",
+      "29c21ae2ef05eb0b8d208088a58a1770c0bd2225",
+      "e69b2a19c5796ec983495e1f42e3bfdca223ab98"
      ]
     },
     {
@@ -11777,6 +11779,78 @@
       "49bdbac4ee4ca3ff95bbc947414136e8f37bbcad",
       "7c069c1aed3b97e2e7a1642d9a594340723419b7",
       "1f69b502ee0454b22ae576e18cfd42b776f91594"
+     ]
+    },
+    {
+     "title": "Eviscerate takes 3.33% of attack power a combo point (was 4%), as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "4fc240457f71698116bb9591401d2be8cd9f2216"
+     ]
+    },
+    {
+     "title": "Survival hunters no longer cast Lacerate: no trainer teaches it, and no hunter casts it in Forever's combat logs",
+     "kind": "rotation",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "4fc240457f71698116bb9591401d2be8cd9f2216"
+     ]
+    },
+    {
+     "title": "Bolt's Charged Eyeball shocks its wearer 25% of the time (was 30%), as Forever's combat logs show",
+     "kind": "sim",
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "No preset wears it, so nothing moves.",
+     "commits": [
+      "4fc240457f71698116bb9591401d2be8cd9f2216"
+     ]
+    },
+    {
+     "title": "Flametongue Weapon's top rank hits 6.8 less than the game's data says (was 5.5 less), as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Shaman"
+     ],
+     "moves": false,
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "No preset uses it, so nothing moves.",
+     "commits": [
+      "e69b2a19c5796ec983495e1f42e3bfdca223ab98"
+     ]
+    },
+    {
+     "title": "Cannonball Runner's Cannon Fire crits 0.5% of the time (was 4.8%), as Forever's combat logs show",
+     "kind": "sim",
+     "classes": [
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "note": "Only the bear's Max threat preset wears it.",
+     "commits": [
+      "e69b2a19c5796ec983495e1f42e3bfdca223ab98"
      ]
     }
    ],
