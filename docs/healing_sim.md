@@ -774,6 +774,54 @@ their A/B, so it needs 4 times the fights for the same ranking error, and the sp
 A totem-only shaman (Mana Spring, Mana Tide) in the 1-healer tank team's party: the tank healer ends with half its
 mana or more on most bosses, so it would add a player for little; worth an A/B if the re-tuned tank presets run dry.
 
+## HS8: the re-rank on the re-tuned presets (2026-12-22)
+
+Every healer preset after the wave 4 re-tune (HS4-HS7), on the split teams with the re-tuned stand-ins
+(`healscore.DefaultStandIns`: the raid team is the preset, `priest_holy_raid` and `shaman_restoration_raid`; the tank
+team the preset alone), 800 fights a boss, seeds 202 and 101 (`healbench -carry -role tank|raid`). Normalized mean
+(each boss's carry over the role's median there, averaged over the four), gap to the best ± its paired error:
+
+| Tank role | Seed 202 | Seed 101 | Mana / casting at the carry |
+|---|---|---|---|
+| Holy paladin | 1.067 | 1.057 | 77% / 56% |
+| Restoration shaman | 1.052 (−0.015 ± 0.006) | 1.051 (−0.007 ± 0.006) | 73% / 62% |
+| Discipline priest | 1.011 (−0.055 ± 0.005) | 1.011 (−0.047 ± 0.005) | 61% / 60% |
+| Holy priest | 0.993 (−0.073 ± 0.006) | 0.979 (−0.079 ± 0.006) | 60% / 59% |
+| Restoration druid | 0.967 (−0.100 ± 0.006) | 0.965 (−0.092 ± 0.007) | 70% / 59% |
+
+| Raid role | Seed 202 | Seed 101 | Mana / casting at the carry |
+|---|---|---|---|
+| Holy priest | 1.003 | 1.006 | 50% / 69% |
+| Restoration shaman | 1.002 (−0.001 ± 0.002) | 1.000 (−0.005 ± 0.002) | 51% / 80% |
+| Restoration druid | 0.998 (−0.005 ± 0.002) | 0.999 (−0.007 ± 0.003) | 25% / 77% |
+| Holy paladin | 0.984 (−0.019 ± 0.002) | 0.982 (−0.023 ± 0.003) | 49% / 79% |
+
+Both seeds rank both roles the same. Carries (seed 202): tank Gharalis 0.62-0.80, Kathris 0.90-0.95, Dusksong
+0.81-1.02, Anara 1.08-1.12; raid Gharalis 1.56-1.67, Kathris 1.30-1.32, Dusksong 1.23-1.26, Anara 1.16-1.17. The
+fights last each boss's median kill in the logs: Gharalis 178 s, Kathris 261 s, Dusksong 310 s, Anara 139 s.
+
+Against the report before (the mixed teams of 2026-12-13): the tank role turns over, the paladin from last (0.992) to
+first and Discipline from first (1.027) to third. The teams changed (a lone tank healer now, not a share of a
+mixed team) and so did the presets (the paladin's Holy Shock only under 60% and its 75% StopCast, the shaman's heals
+at the most hurt tank without the ungated Lesser Healing Wave), and this run doesn't split the two; the raid role keeps its
+order (priest 1.003, druid 1.002, shaman 1.001, paladin 0.991 before), with the shaman past the druid by noise.
+
+**The stand-ins move the others.** The same raid presets with the stand-ins of before the re-tune (seed 202, then
+once more on seed 101 to confirm): the re-tuned Holy priest and shaman stand-ins lift every other preset's carry, by
+more than 2 errors (about 0.010 a boss):
+
+| Raid preset | New stand-ins − old, seed 202 | Seed 101 |
+|---|---|---|
+| Holy paladin | +0.041 | +0.041 |
+| Restoration druid | +0.030 | +0.029 |
+| Restoration shaman | +0.030 | +0.021 |
+| Holy priest | +0.007 | +0.012 |
+
+The Holy priest gains least, since only the shaman stand-in changed for its team (its other stand-in is its own
+preset), so under the old stand-ins it led the raid role by 0.016 to 0.020 and now by 0.001 to 0.005. The order is
+the same under both. A preset that is also a stand-in shares its team with a copy of itself (the priest and the
+shaman raid presets: two Mana Tides in the shaman's group), a property of the fixed team kept since 2026-12-21.
+
 ## The presets re-tuned on the Hyjal bosses (2026-12-14)
 
 The presets were tuned on the seven Classic boss files, one healer alone or two copies. Re-tuned on the new bench
