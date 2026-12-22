@@ -56,7 +56,7 @@
                   "id": 279518
                 },
                 {
-                  "id": 10455
+                  "id": 13382
                 },
                 {
                   "id": 19287
@@ -411,6 +411,9 @@
                   "notes": "Maul queued at 65 Rage or more."
                 }
               ]
+            },
+            "tankScoring": {
+              "barkskinBelow": 0.7
             }
           }
         ],
