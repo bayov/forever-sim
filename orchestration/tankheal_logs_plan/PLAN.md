@@ -143,6 +143,12 @@ The wave 5 regeneration also re-sims the DPS mode, and must record these changes
 - R-RAGE moved 10 warrior hashes by noise only (DPS changes of 1.5 or less).
 - HR9 (provisional, measured): Prayer of Mending and Prayer of Healing heals crit at 1.6x, Inner Focus added after.
 
+**Wave 5 done (2026-12-22), deployed.** HS8, the tank re-rank (Stoneform became a Dwarf emergency button), TB9, TB5,
+the AQ-rank tooltips and all three modes regenerated, including today's rogue and hunter rulings and the 96 seen items.
+Open for the user: the Warden preset's race (Tauren +13 at Balanced and Max threat), duplicate raid stand-ins (two
+Mana Tides), and Stoneform at 35% untried for warrior and paladin. Still for a quiet machine: the warrior Phase 1 gear
+re-rank, the Warden BiS lists, the bear `*_horde` lists and a fuller paladin RANK_ONLY run.
+
 **Dropped by the rulings:** TB4, TB7, TR4, TR5, HR4, HR5, HR6.
 
 ## Rules for every implementor
