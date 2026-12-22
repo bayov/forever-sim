@@ -2678,11 +2678,10 @@
 					}
 				},
 				"shaman_warden_balanced": {
-					"commit": "76fd4a796d666fc3e924898ff1ffa24b8e44508d",
-					"recordedAt": "2026-12-22T07:31:46.694Z",
-					"iterations": 1000,
+					"commit": "9a0d28a2ff60c36089a8f810d87fbebc3881fac4",
+					"recordedAt": "2026-12-22T11:46:57.302Z",
 					"by": "sim",
-					"simCommit": "76fd4a796d666fc3e924898ff1ffa24b8e44508d",
+					"simCommit": "9a0d28a2ff60c36089a8f810d87fbebc3881fac4",
 					"format": 3,
 					"inputs": {
 						"sim/core": "91fc6d2b94a7235d3bf42b7958aafd892b2342fbe368c4d4a9f9718075850a8b",
@@ -2699,7 +2698,7 @@
 						"tools/dps_report/adaptive.py": "053512f624e4a672f1ae1bb7a27037a07beae31ea77e25180929c72434ca3c58",
 						"tools/dps_report/dashpaths.py": "41a58605538146a125e5cbe1d998eb7a29e2636870f11a3bd219bd55440ea38e",
 						"tools/dps_report/run_build.py": "1c7219918a2f341d5230a221b601b0cc3795af6098e212655247b3f082dd30d5",
-						"tools/tankbench/req/shaman_warden_balanced.json": "a29f8d57879ba46af6855f153267a82cfdec9d9e5cf55edb8ebb20624f9ce297",
+						"tools/tankbench/req/shaman_warden_balanced.json": "04092d043cc6d5f35c678daea3dc3fdbbc0b7cf171b6b372506b9ea80a3a7f70",
 						"sim/shaman": "6dfc1f5bb5b7337f62db2a1a4bba632f3526d0ce1269b5455df477d022d42e3f",
 						"tools/encounters/gharalis.json": "b9def1c99c1c7157b79db995b5f565a41292f172e36b9bdc37351d1b3826e395",
 						"tools/encounters/kathris.json": "91183e9bd14814b34b342f12da83bc0e56914ec1f47f65d4c117fc8e9a98991e",
@@ -2745,11 +2744,10 @@
 					}
 				},
 				"shaman_warden_max_threat": {
-					"commit": "76fd4a796d666fc3e924898ff1ffa24b8e44508d",
-					"recordedAt": "2026-12-22T07:31:46.746Z",
-					"iterations": 1000,
+					"commit": "9a0d28a2ff60c36089a8f810d87fbebc3881fac4",
+					"recordedAt": "2026-12-22T11:46:57.504Z",
 					"by": "sim",
-					"simCommit": "76fd4a796d666fc3e924898ff1ffa24b8e44508d",
+					"simCommit": "9a0d28a2ff60c36089a8f810d87fbebc3881fac4",
 					"format": 3,
 					"inputs": {
 						"sim/core": "91fc6d2b94a7235d3bf42b7958aafd892b2342fbe368c4d4a9f9718075850a8b",
@@ -2766,7 +2764,7 @@
 						"tools/dps_report/adaptive.py": "053512f624e4a672f1ae1bb7a27037a07beae31ea77e25180929c72434ca3c58",
 						"tools/dps_report/dashpaths.py": "41a58605538146a125e5cbe1d998eb7a29e2636870f11a3bd219bd55440ea38e",
 						"tools/dps_report/run_build.py": "1c7219918a2f341d5230a221b601b0cc3795af6098e212655247b3f082dd30d5",
-						"tools/tankbench/req/shaman_warden_max_threat.json": "85e2c402842468fc35153a32d49fee4806f36e60106211208f96ea5b163f1c14",
+						"tools/tankbench/req/shaman_warden_max_threat.json": "7afe0aaa17f4276d62fbd63bfe1cf179c85b69238f23f527459b9fe71a5c897a",
 						"sim/shaman": "6dfc1f5bb5b7337f62db2a1a4bba632f3526d0ce1269b5455df477d022d42e3f",
 						"tools/encounters/gharalis.json": "b9def1c99c1c7157b79db995b5f565a41292f172e36b9bdc37351d1b3826e395",
 						"tools/encounters/kathris.json": "91183e9bd14814b34b342f12da83bc0e56914ec1f47f65d4c117fc8e9a98991e",
