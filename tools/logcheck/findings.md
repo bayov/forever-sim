@@ -181,7 +181,8 @@ sections 2 and 6 have the format).
 - **Dec 1 update**: the warrior played again in `120126_185614` (Dec 1, same character): `18:57:52 to 19:07:05` (183 attacks) and `19:08:58 to 19:18:03` (152, ends at level 7 to 8) fail the same way. `19:18:17` (32 attacks) is skipped as too small. 5 warrior windows now error on every run.
 - **Dec 13 update**: the warrior played on Dec 9, 12 and 13 (same character), 11 more windows error the same way and no Shaman window is new: `120926_213530` (`21:35:53` 618 attacks, `22:30:56` 115), `121226_163214` (`16:36:38` 119, `17:21:55` 409, `17:41:42` 152, `17:44:20` 524, `17:51:44` 201, `17:56:07` 143, `19:26:25` 89, `19:35:46` 442) and `121326_010909` (`01:09:10` 673). About 2,900 warrior attacks went unchecked. Build is still 71346 (build lens: nothing changed since the Dec 9 check under Watching).
 - **Dec 21 update**: no new warrior windows. The same 11 windows of Dec 9 to 13 still error on every run.
-- **Status**: open, first seen 2026-11-30, last updated 2026-12-13.
+- **Dec 22 update**: a new character, a priest (`Bayov-EU PvP`, Player-6940-0BB90312, level 1 to 8), played in `122226_002151` (Dec 22 `01:45` to `03:40`). Its 14 windows error as `logcheck doesn't know which spec to sim a PRIEST as yet`: `01:45:17` (92 attacks), `01:55:10` (187), `02:01:48` (402), `02:14:40` (394), `02:20:59` (71), `02:22:20` (72), `02:25:09` (123), `02:44:03` (211), `02:49:01` (314), `02:59:11` (276), `03:20:37` (120), `03:29:15` (106), `03:32:13` (74), `03:36:19` (215). About 2,660 attacks unchecked. No Shaman window is new, and the warrior's 11 windows still error. The audit now retries 25 windows on every run. Build is still 1.60.1 in the log header (build lens: nothing changed).
+- **Status**: open, first seen 2026-11-30, last updated 2026-12-22.
 
 ### Lightning Bolt raw reads 11 to 29 percent high since Dec 9 because we only cast it at 5 stacks
 
