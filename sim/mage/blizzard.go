@@ -93,9 +93,14 @@ func (mage *Mage) newBlizzardSpellConfig(rank int) core.SpellConfig {
 			Aura: core.Aura{
 				Label: fmt.Sprintf("Blizzard (Rank %d)", rank),
 			},
-			NumberOfTicks:    numTicks,
-			TickLength:       tickLength,
-			BonusCoefficient: spellCoeff,
+			NumberOfTicks: numTicks,
+			TickLength:    tickLength,
+			// Under Forever cast speed shortens the waves and Blizzard keeps its 8 s, gaining the waves
+			// that fit, as Hurricane does (user ruling 2026-12-22; our logs with Warchief's Blessing's
+			// 15% cast speed: 60 of 78 channels wave about every 0.86 s, 9 waves and 10 in a few, against
+			// 7 of 628 without it). wowsims/forever leaves it at 1 s. Before that it was unhasted.
+			AffectedByCastSpeed: mage.Env.IsForever(),
+			BonusCoefficient:    spellCoeff,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				dot.Snapshot(target, baseDamage, isRollover)
 			},

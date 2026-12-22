@@ -34,6 +34,11 @@ func igniteLevelMultiplier(mageLevel int32, targetLevel int32) float64 {
 // So Arcane Instability and Arcane Power stay off Ignite (ignoresDamagePercent) as well: the
 // development notes of 2026-09-24 (build 70009): "Ignite no longer double dips on % damage
 // increase modifiers". No later post or client build changes that.
+//
+// Under Forever the ticks ignore the target's resistances too, since the crit has already met them
+// (user ruling 2026-12-22; Warcraft Logs of Hyjal, Onyxia and Blackrock Spire: 0 of 529 ticks on
+// resisting mobs partly resisted, where a periodic tenth of their resist expects about 110). Before
+// that the sim rolled the tenth on top of the crit's own resist.
 func (mage *Mage) applyIgnite() {
 	if mage.Talents.Ignite == 0 {
 		return
@@ -47,7 +52,8 @@ func (mage *Mage) applyIgnite() {
 		SpellSchool: core.SpellSchoolFire,
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskSpellProc,
-		Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagIgnoreModifiers | core.SpellFlagNoPeriodicCrit | SpellFlagMage,
+		Flags: core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell | core.SpellFlagIgnoreModifiers | core.SpellFlagNoPeriodicCrit | SpellFlagMage |
+			core.Ternary(mage.Env.IsForever(), core.SpellFlagIgnoreResists, core.SpellFlagNone),
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,

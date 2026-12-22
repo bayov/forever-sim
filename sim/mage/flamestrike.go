@@ -50,12 +50,23 @@ func (mage *Mage) newFlamestrikeSpellConfig(rank int) core.SpellConfig {
 
 	castTime := time.Second * 3
 
+	// Under Forever the cast's own hit (10216 at rank 6) is binary: its hit roll resists it whole and
+	// one that lands takes no partial resist, as wowsims/forever derives from its area trigger effect
+	// (spelldata IsBinary, EV-0142). The ground ticks still meet a tenth of the resist (user ruling
+	// 2026-12-22; Forever's Warcraft Logs: 82 of 277 hits on resisting mobs resisted in full, none in
+	// part). Before that the hit could not miss and rolled partial resists.
+	flags := SpellFlagMage | core.SpellFlagAPL | core.SpellFlagKeepsSwingTimer // Do Not Reset Combat Timers in the client (Attributes[2] 0x20000 on every rank)
+	isForever := mage.Env.IsForever()
+	if isForever {
+		flags |= core.SpellFlagBinary | core.SpellFlagBinaryPartialTicks
+	}
+
 	return core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: spellId},
 		SpellSchool: core.SpellSchoolFire,
 		DefenseType: core.DefenseTypeMagic,
 		ProcMask:    core.ProcMaskSpellDamage,
-		Flags:       SpellFlagMage | core.SpellFlagAPL | core.SpellFlagKeepsSwingTimer, // Do Not Reset Combat Timers in the client (Attributes[2] 0x20000 on every rank)
+		Flags:       flags,
 		SpellCode:   SpellCode_MageFlamestrike,
 
 		RequiredLevel: level,
@@ -101,9 +112,10 @@ func (mage *Mage) newFlamestrikeSpellConfig(rank int) core.SpellConfig {
 		},
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+			outcome := core.Ternary(isForever, spell.OutcomeMagicHitAndCrit, spell.OutcomeMagicCrit)
 			for _, aoeTarget := range sim.Encounter.ActiveTargetUnits {
 				baseDamage := sim.Roll(baseDamageLow, baseDamageHigh)
-				spell.CalcAndDealDamage(sim, aoeTarget, baseDamage, spell.OutcomeMagicCrit)
+				spell.CalcAndDealDamage(sim, aoeTarget, baseDamage, outcome)
 			}
 			spell.AOEDot().Apply(sim)
 		},

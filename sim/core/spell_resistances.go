@@ -210,7 +210,9 @@ func (spell *Spell) foreverResistanceMultiplier(sim *Simulation, isPeriodic bool
 	}
 
 	averageResist := attackTable.Defender.foreverAverageResist(spell, attackTable.Attacker, isPeriodic)
-	if averageResist == 0 || averageResist > 0 && spell.Flags.Matches(SpellFlagBinary) && !spell.Flags.Matches(SpellFlagBinaryPartialResist) {
+	binaryLanded := spell.Flags.Matches(SpellFlagBinary) && !spell.Flags.Matches(SpellFlagBinaryPartialResist) &&
+		!(isPeriodic && spell.Flags.Matches(SpellFlagBinaryPartialTicks))
+	if averageResist == 0 || averageResist > 0 && binaryLanded {
 		return 1, OutcomeEmpty
 	}
 	chances := resistTenthsChances(math.Abs(averageResist))
