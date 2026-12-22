@@ -23,10 +23,11 @@ type DotConfig struct {
 
 	AffectedByCastSpeed bool // If true, tick length will be shortened based on casting speed.
 
-	// Under Forever, for a dot AffectedByCastSpeed: true keeps NumberOfTicks and lets haste shorten
-	// the whole dot (wowsims/forever's Volley), false keeps the base duration and adds the ticks that
-	// fit in it (wowsims/forever's Hurricane). See RecomputeAuraDuration.
-	HasteReducesDuration bool
+	// Under Forever, for a dot AffectedByCastSpeed: true keeps the base duration to the ms and ticks
+	// every hasted period while it lasts, floor(base duration / period) times, so the dot can run on
+	// past its last tick (Volley); false keeps about the base duration and ticks round(base duration /
+	// period) times, ending on the last tick (wowsims/forever's Hurricane). See hastedTicks.
+	KeepsDurationUnderHaste bool
 
 	OnSnapshot OnSnapshot
 	OnTick     OnTick
@@ -47,8 +48,8 @@ type Dot struct {
 
 	// If true, tick length will be shortened based on casting speed.
 	AffectedByCastSpeed bool
-	// See DotConfig.HasteReducesDuration.
-	HasteReducesDuration bool
+	// See DotConfig.KeepsDurationUnderHaste.
+	KeepsDurationUnderHaste bool
 
 	OnSnapshot OnSnapshot
 	OnTick     OnTick
@@ -245,12 +246,20 @@ func (dot *Dot) Cancel(sim *Simulation) {
 // Call this after manually changing NumberOfTicks or TickLength.
 func (dot *Dot) RecomputeAuraDuration() {
 	dot.tickPeriod, dot.hasteTicks = dot.hastedTicks()
-	dot.Aura.Duration = dot.tickPeriod * time.Duration(dot.NumberOfTicks+dot.hasteTicks)
+	dot.Aura.Duration = dot.hastedDuration(dot.tickPeriod, dot.hasteTicks)
 }
 
 // FreshDuration is the duration an application now would give the dot, haste included.
 func (dot *Dot) FreshDuration() time.Duration {
-	period, hasteTicks := dot.hastedTicks()
+	return dot.hastedDuration(dot.hastedTicks())
+}
+
+// The duration of a dot ticking every period, haste having added hasteTicks: the ticks' span, or the
+// base duration for a dot that keeps it under haste.
+func (dot *Dot) hastedDuration(period time.Duration, hasteTicks int32) time.Duration {
+	if dot.KeepsDurationUnderHaste && dot.AffectedByCastSpeed && dot.Spell.Unit.Env != nil && dot.Spell.Unit.Env.IsForever() {
+		return dot.TickLength * time.Duration(dot.NumberOfTicks)
+	}
 	return period * time.Duration(dot.NumberOfTicks+hasteTicks)
 }
 
@@ -260,12 +269,17 @@ func (dot *Dot) FreshDuration() time.Duration {
 // recomputeAuraDuration, origin/master b83fe9df5f), adopted by the user's ruling of 2026-11-18 and
 // still to verify against a log: a dot AffectedByCastSpeed ticks at its base tick length times cast
 // speed, through ApplyCastSpeedForSpell for a channel and ApplyCastSpeed otherwise, rounded to the
-// ms. With HasteReducesDuration the tick count stays and the dot ends sooner (Volley); without it
-// the dot keeps its base duration and ticks round(base duration / hasted period) times, rounding
-// half to even (Hurricane, and Blizzard by the user's ruling of 2026-12-22 on our logs). Haste is
-// read at the application, as theirs does; a haste change while the dot runs does not move it.
-// Theirs sets the flag on Hurricane and Volley only, ours on Blizzard too, so every other dot and
-// channel (Arcane Missiles, Mind Flay, Drain Life, ...) ticks at its base length.
+// ms. Without KeepsDurationUnderHaste the dot keeps about its base duration and ticks round(base
+// duration / hasted period) times, rounding half to even, ending on its last tick (Hurricane, and
+// Blizzard by the user's ruling of 2026-12-22 on our logs). With it the dot lasts its base duration
+// to the ms and ticks every hasted period while it lasts, floor(base duration / period) times
+// (Volley, user ruling 2026-12-22: our Forever logs under Warchief's Blessing, 15% cast speed, tick
+// at 0.87 s in 215 of 237 channels, the channel aura still lasts 6.0 s, and full channels mostly
+// have 6 ticks, 53 against 20 with 7; a hunter at 16.7%, 0.857 s, gets 7. Theirs, and ours before,
+// kept the 6 waves and ended the channel at 4.998 s at 20%). Haste is read at the application, as
+// theirs does; a haste change while the dot runs does not move it. Theirs sets the flag on
+// Hurricane and Volley only, ours on Blizzard too, so every other dot and channel (Arcane Missiles,
+// Mind Flay, Drain Life, ...) ticks at its base length.
 func (dot *Dot) hastedTicks() (time.Duration, int32) {
 	if !dot.AffectedByCastSpeed {
 		return dot.TickLength, 0
@@ -281,10 +295,13 @@ func (dot *Dot) hastedTicks() (time.Duration, int32) {
 	} else {
 		period = unit.ApplyCastSpeed(dot.TickLength).Round(time.Millisecond)
 	}
-	if period <= 0 || dot.HasteReducesDuration {
-		return max(period, time.Millisecond), 0
+	if period <= 0 {
+		return time.Millisecond, 0
 	}
 	baseDuration := dot.TickLength * time.Duration(dot.NumberOfTicks)
+	if dot.KeepsDurationUnderHaste {
+		return period, int32(baseDuration/period) - dot.NumberOfTicks
+	}
 	return period, int32(math.RoundToEven(float64(baseDuration)/float64(period))) - dot.NumberOfTicks
 }
 
@@ -308,9 +325,14 @@ func (dot *Dot) TickOnce(sim *Simulation) {
 
 	if dot.isChanneled {
 		// Note: even if the clip delay is 0ms, need a WaitUntil so that APL is called after the channel aura fully fades.
+		// A channel that keeps its duration under haste can run on past its last tick: wait for its end.
 		if dot.MaxTicksRemaining() == 0 {
 			if dot.Spell.Unit.GCD.IsReady(sim) {
-				dot.Spell.Unit.WaitUntil(sim, sim.CurrentTime+dot.Spell.Unit.ChannelClipDelay)
+				end := sim.CurrentTime
+				if dot.Aura.IsActive() {
+					end = max(end, dot.Aura.ExpiresAt())
+				}
+				dot.Spell.Unit.WaitUntil(sim, end+dot.Spell.Unit.ChannelClipDelay)
 			}
 		} else if dot.Spell.Unit.Rotation.shouldInterruptChannel(sim) {
 			dot.Cancel(sim)
@@ -431,11 +453,11 @@ func (spell *Spell) createDots(config DotConfig, isHot bool) {
 	dot := Dot{
 		Spell: config.Spell,
 
-		OriginalNumberOfTicks: config.NumberOfTicks,
-		NumberOfTicks:         config.NumberOfTicks,
-		TickLength:            config.TickLength,
-		AffectedByCastSpeed:   config.AffectedByCastSpeed,
-		HasteReducesDuration:  config.HasteReducesDuration,
+		OriginalNumberOfTicks:   config.NumberOfTicks,
+		NumberOfTicks:           config.NumberOfTicks,
+		TickLength:              config.TickLength,
+		AffectedByCastSpeed:     config.AffectedByCastSpeed,
+		KeepsDurationUnderHaste: config.KeepsDurationUnderHaste,
 
 		OnSnapshot: config.OnSnapshot,
 		OnTick:     config.OnTick,
