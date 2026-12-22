@@ -17,7 +17,7 @@
                 },
                 {
                   "id": 19491,
-                  "enchant": 1249059
+                  "enchant": 1249019
                 },
                 {
                   "id": 280987
@@ -50,7 +50,7 @@
                   "enchant": 1306532
                 },
                 {
-                  "id": 2246
+                  "id": 279518
                 },
                 {
                   "id": 272408
@@ -149,13 +149,13 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "80"
+                            "val": "90"
                           }
                         }
                       }
                     }
                   },
-                  "notes": "Frenzied Regeneration on cooldown at 80 Rage or more (on a timer: a scoring run reads no health)."
+                  "notes": "Frenzied Regeneration on cooldown at 90 Rage or more (on a timer: a scoring run reads no health)."
                 },
                 {
                   "action": {
@@ -343,6 +343,9 @@
                   "notes": "Maul queued at 40 Rage or more."
                 }
               ]
+            },
+            "tankScoring": {
+              "barkskinBelow": 0.8
             }
           }
         ],

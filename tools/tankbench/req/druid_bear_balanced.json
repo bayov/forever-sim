@@ -13,7 +13,7 @@
               "items": [
                 {
                   "id": 280986,
-                  "enchant": 1504
+                  "enchant": 2545
                 },
                 {
                   "id": 278980,
@@ -297,6 +297,9 @@
                   "notes": "Maul queued at 20 Rage or more."
                 }
               ]
+            },
+            "tankScoring": {
+              "barkskinBelow": 0.8
             }
           }
         ],

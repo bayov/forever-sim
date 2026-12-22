@@ -11,11 +11,97 @@ the spec `sim/druid/tank`; tests `sim/druid/tank/bear_rules_test.go` (a test per
 `tools/database/forever_synthetic_items_druid_tank.go`; the requests `tools/tankbench/req/druid_bear*.json`;
 the UI `ui/feral_tank_druid`.
 
-## The shipped presets now (re-tune of 2026-12-14)
+## The shipped presets now (TB8 re-search, 2026-12-21)
 
-Max threat and Balanced were re-searched on the final objective; the method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
-The sections below are the history. Where one disagrees with this list, this list wins
-(`tools/tankbench/req/druid_bear_*.json`, `ui/feral_tank_druid/presets.ts`). The talents are `-5022233202310212551-055`
+Re-searched on Classic's boss crit, the emergency buttons and the measured boss armor
+([Re-searched on Classic's boss crit](#re-searched-on-classics-boss-crit-tb8-2026-12-21), below). Where the sections
+below disagree with this list, this list wins (`tools/tankbench/req/druid_bear_*.json`; the UI's APLs and talents in
+`ui/feral_tank_druid` are unchanged). Talents `-5022233202310212551-055` at Max threat and Balanced and
+`-5023133202310212551-055` at Max survival, Night Elf, all unchanged. The rotations are the 2026-12-14 ones below but for
+Max survival's Frenzied Regeneration; what is new is Barkskin, which the survival replay now presses
+(`tankScoring.barkskinBelow`) instead of the timer, and a few gear picks:
+
+| Preset | New | Score at its own weight, four bosses, 10,000 fights (seed 1 / 2) | Gain |
+|---|---|---|---|
+| Max threat | Barkskin pressed under 70% health; Cannonball Runner for Chained Essence of Eranikus (a tie) | 2,800.0 → 2,813.5 / 2,799.5 → 2,812.8 | +13.5 ± 0.9 / +13.1 ± 0.9 |
+| Balanced (default) | Barkskin pressed under 80% health; Arcanum of Protection on the head for Lesser Arcanum of Tenacity (a tie) | 2,274.5 → 2,311.8 / 2,276.0 → 2,309.0 | +37.0 ± 2.1 / +32.9 ± 1.9 |
+| Max survival | Barkskin pressed under 80% health; Frenzied Regeneration from 90 Rage (was 80); Nordrassil's Ward for Myrmidon's Signet; Strength on the neck for Agility | 1,033.8 → 1,120.0 / 1,023.5 → 1,115.5 | +86.4 ± 7.7 / +92.0 ± 6.9 |
+
+The sheets now (tankbench, 1,000 fights): Defense 408 / 400 / 411 and crit left on the table 1.3% / 1.6% / 1.2%
+(Max threat / Balanced / Max survival). In the Balanced ranking (four bosses, 1,000 fights, seed 1) Balanced scores
+2,314.8, Max survival 2,289.5 and Max threat 2,276.8 at w = 1.
+
+## Re-searched on Classic's boss crit (TB8, 2026-12-21)
+
+Since 2026-12-21 a level 63 boss's white swing crits at Classic's rate, 5.6% less 0.04% a Defense point past 300
+([Forever's boss crit](tank_sim.md#forevers-boss-crit)), so Defense to 440 counts in the score again, and a bear can't
+push crits off the table any other way. The survival replay presses Barkskin when health falls under
+`tankScoring.barkskinBelow` ([Emergency buttons](tank_sim.md#emergency-buttons-2026-12-21)), and the four bosses carry
+their measured armor. Each preset was searched again in the order gear, talents, knobs, on the four Hyjal bosses at its
+own weight (orchestration/tankheal_logs_plan/tank_behavior.md, TB8); a change was taken only above two errors on both
+seeds at 10,000 fights (`abtest`, paired), as on 2026-12-14.
+
+**Gear** (`PHASE=1 SPEC=druid_bear_<preset> tools/rotopt/bis_phase0.sh`, its shortlist measured again under the new
+rule; Max threat at `-iters 500 -gear-screen-iters 200 -gear-rank-confirm-iters 2000 -gear-rank-enchant-iters 1000`, its
+score being the least noisy). The sheets were at 400 (Balanced), 403 (Max survival) and 408 (Max threat) Defense, with
+1.6%, 1.5% and 1.3% crit left on the table. **Defense to 440 doesn't pay for the bear**: the search's capped sets, the
+best set it could build on the other side of 440 Defense, lose at every weight, because the Defense pieces give up hit,
+expertise, Agility and dodge for it (the shortlist's weights below 440 Defense, Balanced: dodge 6.4 a percent, Defense
+1.3 a point):
+
+| Preset | Best set by the weights below 440 Defense | Best by the weights above it | Crossing 440 |
+|---|---|---|---|
+| Max threat | −60.1 ± 3.9 (434 Defense) | −63.7 ± 4.0 (377) | |
+| Balanced | −96.1 ± 8.1 (430) | −76.3 ± 8.0 (427) | |
+| Max survival | | −171.7 ± 26.1 (411) | −85.6 ± 27.2 (441) |
+
+What the searches changed, paired at 10,000 on seeds 1 / 2:
+
+- Max survival: **Nordrassil's Ward** (8 Defense, 18 Stamina, 8 Strength, 80 armor) for Myrmidon's Signet, and the
+  neck's Strength enchant for Agility: **+33.2 ± 5.3 / +35.5 ± 4.9**. The only Defense piece any search took.
+- Balanced: Arcanum of Protection (1% dodge) on the head for Lesser Arcanum of Tenacity (125 armor): +0.4 ± 1.5 /
+  +2.0 ± 1.3, a tie the list's own ranking settled; kept as the list has it.
+- Max threat: Cannonball Runner for Chained Essence of Eranikus: +0.4 ± 0.9 / −0.8 ± 0.9, a tie; kept as the list has it.
+
+The lists (`ui/feral_tank_druid/bis/level60_phase1_druid_bear_*`) and the gear sets were written by the runs; the
+requests took the sets with `tools/dps_report/phase_gear.py --phase 1`.
+
+**Talents** (`rotopt -talent-search -require feralSwiftness`, 500 a candidate, 2,000 to confirm): all three strings
+kept.
+
+**Knobs** (`rotopt -template druid_tank`, 1,000 a candidate and 3,000 to confirm, from the shipped knobs with the
+button at 70%): every knob kept but Max survival's Frenzied Regeneration. Demoralizing Roar stays where it was: its
+line off costs Balanced −31.4 (noise 7.2) and Max survival −86.5 (22.4), and Max threat keeps it off (on: −15.6, 3.4).
+Real bears never cast it in the logs (tank_sim.md); the score values it and the presets play ideally, so it stays.
+Frenzied Regeneration: Balanced none (every Rage from 10 to 100 loses 21 to 56), Max survival **from 90 Rage, not 80**
+(the search's +30.0 with noise 16.9; paired at 10,000 **+25.9 ± 5.4 / +24.5 ± 4.8**, 100 Rage +28.5 ± 6.6 /
++21.4 ± 6.0), Max threat none.
+
+**Barkskin as a button.** The replay's Barkskin, against the 1 min timer, four-boss mean gap (3,000 fights, seed 1):
+
+| Preset | Under 50% | 60% | 70% | 80% | 90% |
+|---|---|---|---|---|---|
+| Max threat | +10.6 ± 1.5 | +12.2 ± 1.5 | **+13.1 ± 1.5** | +12.6 ± 1.4 | +12.1 ± 1.5 |
+| Balanced | +33.3 ± 3.9 | +37.5 ± 3.8 | +39.5 ± 3.7 | **+41.1 ± 3.9** | +40.7 ± 3.9 |
+| Max survival | +4.0 ± 13.6 | +15.9 ± 13.6 | +22.2 ± 13.7 | **+23.3 ± 14.2** | +22.6 ± 14.1 |
+
+So every preset takes the button: Max threat at 70%, Balanced and Max survival at 80% (at 10,000 on the final gear,
+Max threat +13.2 ± 0.8 / +13.9 ± 0.8, Balanced +36.6 ± 2.2 / +31.0 ± 2.0, Max survival +27.2 ± 7.4 / +32.0 ± 7.1).
+TB6's table had Max survival keeping the timer (−1.7 ± 26.0 at 50%, 200 fights a boss); at 3,000 the 50% button is
+about even and the higher thresholds win. A threshold this high means pressing Barkskin soon after it comes back, in
+a bad stretch; the replay's button costs no global cooldown in the live run, a small bias for it (the timer's GCD freed
+is worth 7 to 52 SafeDPS a boss at Balanced, a few points of score past the threat curve's knee; an estimate). The
+requests keep the timer line in their APLs, as the UI's do: the bench never casts it while the button is set, and a sim
+without the replay (the UI) still uses Barkskin on its timer.
+
+**TestForeverBear** (`sim/druid/tank/tank_test.go`) failed since the re-tune of 2026-12-14 put Demoralizing Roar back
+into Balanced: it still wanted no Roar, as Balanced had from 2026-11-25. It now checks that the bear keeps its own Roar
+up (over 80% of the fight).
+
+## The re-tune of 2026-12-14
+
+Superseded by the list above where they differ. Max threat and Balanced were re-searched on the final objective; the method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
+The sections below are the history. Where one disagrees with this table, this table wins. The talents are `-5022233202310212551-055`
 at Max threat and Balanced and `-5023133202310212551-055` at Max survival, all unchanged, Night Elf.
 
 | Preset | Rotation | Re-tune gain (seed 1 / 2) |
@@ -465,7 +551,7 @@ since Endurance (+5% health) changes no rotation choice.
 Superseded 2026-12-08: on the legal Phase 0 sets the Night Elf leads (item 9 below), and Max survival is a Night Elf.
 
 ## Presets (round 3, 2026-11-04: unmultiplied mana-gain threat, disjoint seeds)
-> **Superseded by [the shipped presets now](#the-shipped-presets-now-re-tune-of-2026-12-14):** the knobs below (Maul, Enrage, Roar, Frenzied Regeneration, Barkskin, Lacerate) are the 2026-11 and 2026-12-05 searches, and their scores are on the old objective.
+> **Superseded by [the shipped presets now](#the-shipped-presets-now-tb8-re-search-2026-12-21):** the knobs below (Maul, Enrage, Roar, Frenzied Regeneration, Barkskin, Lacerate) are the 2026-11 and 2026-12-05 searches, and their scores are on the old objective.
 
 
 Round 3 re-searched the three presets on master 95bd28c's engine: mana-gain threat at 0.5 a mana with no threat

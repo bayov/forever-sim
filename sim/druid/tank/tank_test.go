@@ -84,12 +84,17 @@ func TestForeverBear(t *testing.T) {
 		t.Errorf("Primal Bite cast %.1f times in %d sec, over its cooldown", casts[1238070], seconds)
 	}
 
-	// No Demoralizing Roar on the boss: the bench drops the raid's (tankscore.OwnDebuffs), and since
-	// Lacerate's 10/3 threat Balanced leaves its own off (rotopt roarRefresh=0, docs/tank_druid.md).
+	// The bear's own Demoralizing Roar on the boss: the bench drops the raid's (tankscore.OwnDebuffs),
+	// and Balanced keeps its own up, refreshed under 3 sec left (rotopt roarRefresh=3, the re-tune of
+	// 2026-12-14 and the TB8 re-search of 2026-12-21, docs/tank_druid.md), so most of the fight.
+	roar := 0.0
 	for _, a := range res.EncounterMetrics.Targets[0].Auras {
-		if a.Id.GetSpellId() == 9898 && a.UptimeSecondsAvg > 0 {
-			t.Errorf("Demoralizing Roar up %.0f sec, want none", a.UptimeSecondsAvg)
+		if a.Id.GetSpellId() == 9898 {
+			roar = a.UptimeSecondsAvg
 		}
+	}
+	if roar < 0.8*seconds {
+		t.Errorf("Demoralizing Roar up %.0f of %d sec, want the bear's own kept up", roar, seconds)
 	}
 
 	if m.Threat.Avg <= 0 || m.Dps.Avg <= 0 {
