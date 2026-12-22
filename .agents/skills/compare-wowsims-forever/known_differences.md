@@ -7,7 +7,11 @@ builds, theirs' Grove Subjugator's Blade). Ranged hunters ran `--turret`. A size
 one-rule flip from that day's sweep (ours b23e0fa55, six days behind origin; theirs 4222b2f9ff), on
 rules no fix since has touched. A size with an older date, or none, wasn't remeasured since.
 
-Gaps 2026-12-03 (theirs - ours) and the rows that make them. 56 of 68 builds are within 2%. The
+The 2026-12-22 comparison (ours 195ea3eb7, theirs 67af8b9e3b, 3,000 iterations) checked the rules of the
+2026-12-21 Warcraft Logs findings and remeasured Hunter, Rogue, Feral and Shaman; the other classes' gaps
+are still 2026-12-03.
+
+Gaps (theirs - ours) and the rows that make them. On 2026-12-03, 56 of 68 builds were within 2%. The
 fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer but Feral and Arcane.
 
 - **Warrior:** Fury +5.3 (duty +4.0, +5.0), Fury 2H -6.7 (-8.7, -9.0), Arms -13.5 (-16.1, -12.9),
@@ -17,23 +21,31 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   Dragonkin -2.3. The 2026-11-22 Fury Heroic Strike gap was raid damage, Unbridled Wrath on abilities
   and Flurry batching. Those two rows, the demon's melee crit and Rage from hits taken closed on
   2026-12-09 (9380ad279, Settled), so the warrior and warlock gaps above want a rerun.
-- **Hunter:** Survival -47.2 (wolf -47.7, Tallstrider -48.0), -10.8 against a Giant: Improved Tracking
-  36.4, Lacerate 25.7, Quick Strikes about 12, Raptor Strike rank 8 5.2, the +246 second charge about 3
-  and Blood Fury's weapon damage 1.7 for ours, the totem's strike 25.7 for theirs; about 11 for theirs is
-  left (the unexplained row). Marksmanship -35.5 (wolf -36.2, Tallstrider -36.1) and Lone Wolf -45.0 are
-  Improved Tracking (44.5 to 44.9, 53.2): against a Giant +8.4 to +9.4 and +8.2, the shot mix. Beast
-  Mastery -1.9 (wolf -2.3, Tallstrider -2.1) adds up.
-- **Rogue:** Combat Daggers +11.0, Combat Swords +11.1, Mutilate +12.8, Seal Fate Daggers -2.3, Seal Fate
-  Swords +20.3 (all of it the totem's strike, 88.2 to 67.9), Subtlety -4.4; the rest not traced on 12-03.
-  On 12-01, every row flipped: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate
-  +0.3 and +1.8, Subtlety -22.6 (Shadowmeld's Ambush about 11, Death Mark's payouts 14.6 bigger in ours,
-  Hemorrhage 4.7 for theirs).
+- **Hunter (2026-12-22, 3,000 iterations, ALIGN attack power +21, converter gaps since fixed):** Beast Mastery
+  -31.0, all of it Cobra Reflexes (33.6 for ours; without it +2.4, the hawk's fit 2.8 of that for ours).
+  Marksmanship -53.9, -6.2 against a Giant: Cobra Reflexes 18.6 for ours, Ranged Weapon Specialization on
+  Serpent Sting 8.8 for theirs, the shot mix about 4 for theirs. Lone Wolf -40.4, +13.5 against a Giant: Ranged
+  Weapon Specialization about 7.5 and the shot mix about 6 for theirs. Survival -131.2, -87.4 against a Giant:
+  Lacerate 26.5, Cobra Reflexes 23.3, white swings 21.8 (main hand 13.2, off hand 8.6), Raptor Strike 13.9,
+  Strider Kick 9.0 (22.0 casts to 19.9) and Mongoose Bite 3.8 for ours, the totem's strike 9.1 and Wing Clip 3.3
+  for theirs; -10.8 on 12-03, so about 30 of it is new and not traced. The Cobra Reflexes numbers were measured
+  before a fix to ours that keeps the whole hit, attack power share included (about +22 more on Beast Mastery,
+  Cobra Reflexes row).
+- **Rogue (2026-12-22, screening):** Combat Swords -52.9, Combat Daggers -40.0, Seal Fate Swords -38.4, Seal Fate
+  Daggers -45.9, Mutilate -41.6, Subtlety -100.6. Boss dodge (4.6% vs 6.5%) is 12 to 14 of each, the 12-21 poison
+  and bleed shares 9 to 23, Eviscerate 0.7 to 9.5. Left after dodge and Eviscerate: -34, -21, -17, -23, -22, -87,
+  not traced. Subtlety's Death Mark is 277 DPS in ours and 234 in theirs (Death Mark row). On 12-01, every row
+  flipped: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate +0.3 and +1.8, Subtlety
+  -22.6 (Shadowmeld's Ambush about 11, Death Mark's payouts 14.6 bigger in ours, Hemorrhage 4.7 for theirs).
 - **Paladin:** Retribution +11.0 (duty +14.4, +12.2), Holy Shock Ret +14.8 (+14.1, +13.7), Sub Holy +10.5
   (+11.7, +12.0), Undead +6.5, not traced on 12-03. The 12-01 trace with our three paladin fixes applied
   (Seal of Command's totem roll, Judgement of Command's one weapon roll, Destiny) left Retribution +10.0
   and Holy Shock Ret +9.9: the totem's strike (about 10, 7.6), Judgement of the Crusader (5.3 to 6.8), the
   Judgement wake-up and the queue window for theirs, against the chili (2.5 to 3.6) for ours.
-- **Shaman:** 2026-12-20 (ours 686b12c, theirs 784897e108, 20,000 iterations, the usual alignment; the converter
+- **Shaman:** 2026-12-22 (3,000 iterations, ALIGN AP +21 and MP5 +4 on Enhancement, MP5 +4 on Elemental):
+  Enhancement level60 1205.6 to 1174.9, -30.8 ±3.5; Elemental level60 1018.4 to 1026.2, +7.9 ±1.9 (pull sheets
+  match, not traced; -0.2 on 12-03). The 12-20 binary (686b12c26) gives bit-identical DPS on both requests, so
+  the 12-21 changes move neither build. 2026-12-20 (ours 686b12c, theirs 784897e108, 20,000 iterations; the converter
   now maps Windfury Weapon's cooldown 16362 to their 439431, 2.1 for theirs, which the 12-07 numbers lacked):
   Enhancement -29.6 (imp-gw -31.4, mana-tide -29.8, water-shield -29.5), all ±1.3; all four now wear the same
   Phase 1 gear (Wyr'raendor, Spiritcaller's Rage, Totem of the Maelstrom), so Brain Hacker's and The
@@ -41,8 +53,9 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   others), Stormstrike's speed 4.8 and Blood Fury's weapon damage 3.8 for ours; Totem of the Maelstrom 4.9
   for theirs (3.7 alone); -2.0 left with their queue window on (-3.5 to -4.0 on the others), mostly Windfury
   Weapon hits about 1% bigger in ours, not traced (bonus AP 333 and Elemental Weapons match). Was +12.1
-  (imp-gw +12.3, mana-tide +6.3, water-shield +7.7) on 12-07. Elemental not rerun; on 12-03 -0.2.
-- **Druid:** Feral -34.8 (duty -34.9): Shadowmeld into Ravage 19.3, Darkmoon Card: Maelstrom 6.7, and
+  (imp-gw +12.3, mana-tide +6.3, water-shield +7.7) on 12-07.
+- **Druid:** Feral -76.5 (duty -73.9) on 2026-12-22: the boss's dodge 11.6 (10.9), 65 not traced (nothing changed
+  for the cat on 12-21). On 12-03 Feral -34.8 (duty -34.9): Shadowmeld into Ravage 19.3, Darkmoon Card: Maelstrom 6.7, and
   Ferocious Bite and Shred 14.6 (Energy after the Ravage, not split further) for ours, the totem bundle 4.7
   for theirs; adds up. Balance -3.5 (duty -1.7), Balance Wrath -8.5 (-6.5) with push 114344 in both; on
   12-01 the Wrath rank 8 ruling 3.1, Insect Swarm 3.3, Moonfire 1.2 and Starfire 1.1 were for ours.
@@ -67,8 +80,8 @@ assumption key), **Evidence** (ours on evidence), **Choice** (engine or fight, n
 | Which hits roll Windfury Totem | Every landed main-hand melee hit, white or special, extra attacks too (since 22d2cf952), and Shank (`SpellFlagRollsWindfuryTotem`, 746cead3f; the totem's hit is a main-hand one, EV-0230); never off-hand strikes, Windfury Weapon's attacks (since c52117249) or spells flagged `SpellFlagNoWindfuryTotem` (`windfuryTotemRollsOnForever`, `sim/core/buffs.go`). The Seal of Command hit rolls it since e59cadba3 | The same set (EV-0008 after the Nov 13 hotfix: Seal of Command 0.89, Judgement of Command 1.01, Retaliation 0.95 of a white swing; Windfury Weapon 0 of 13,207; Shank once, EV-0155), landed hits with no damage too | Matched since 2026-12-02 but for the no-damage hits (`wf_totem_nodamage`). Windfury Weapon: the user's logs have its hits roll the totem through Nov 16 (47 of 162 on Nov 13) and 0 of 1,174 from Nov 17 (user ruling 2026-12-02). Before (2026-12-01): Enhancement 16.6 to 20.4 for ours; Seal of Command 10.2 to 22.8 and Shank 6.0 to 11.5 for theirs |
 | Windfury Totem's attack, after the Nov 13-14 hotfixes | A white extra swing: glances, procs Unbridled Wrath, Reckless Swings and Omen of Clarity; since 2026-11-22 it spends no Flurry and opens no Bloodthrill (Settled) | A main-hand special: never glances, spends no Flurry, procs none of those but Unbridled Wrath (their 91aeeeebb3, push 114060; Unbridled Wrath hears it as a swing, EV-0136, `talents_fury.go:75-89`) | Glancing and the hit table matched since 2026-12-07: the user's logs (Nov 14 to Dec 1) have the strike never glance, so ours takes the special table (notes.md All classes). The procs stay white in ours, and the logs agree: Reckless Swings and Omen of Clarity follow it like a white swing's (settled 2026-12-07, ours right). Before (the whole bundle) for theirs: 2026-12-03 Survival 25.7, Seal Fate Swords 20.3, Feral 4.7 (the whole bundle: no glance, Flurry, Omen, +246); 2026-12-01 Fury 48.3, Fury 2H 28.8, Arms 20.0, Combat Swords 24.5, Subtlety 23.0, Seal Fate Daggers 17.6, Mutilate 17.5, Combat Daggers 16.3, Retribution about 10, Holy Shock Ret 7.6, Enhancement 6.4 |
 | Windfury Totem's +246 attack power | A buff with 2 charges, so the next swing or ability after the extra attack takes it too (`sim/core/buffs.go:2112-2117`) | On the extra strike only (`sim/core/buffs/drivers.go:253-320`) | Ruling (2026-11-15, kept 2026-12-01), Open for a log. For ours (2026-12-01): Fury 3.8, Fury 2H 2.8, Arms 2.9, Dragonkin 2.7, rogues 1.6 to 2.6, Survival 3.0. With Blood Fury's weapon damage it is the "physical hits bigger in ours" of the 2026-11-22 gaps: flipped, Subtlety's white hits went from 0.66% bigger to 0.02%, Fury's and Arms' from 1.2% to 0.2% |
-| Raid damage taken | 2 hits a minute of 1,500 (standards 24) | None | Choice. `--no-raid-damage`. Rage (2026-12-01): Fury 19.3, Fury 2H 23.0, Arms 16.5, Dragonkin 18.3. Casters and hunters in their tables |
-| A level 63 boss's dodge at full weapon skill | 4.6% (6a3431b8, 2026-12-13, Warcraft Logs: 47 parses, 17,798 attacks) | Classic's 6.5% (`sim/core/target.go:589`), no evidence of their own | Their bug (the logs), not reported. 2026-12-20: Enhancement 22.0 to 23.8 for ours |
+| Raid damage taken | 2 hits a minute of 1,500 (standards 24) | None | Choice. `--no-raid-damage`. For ours 2026-12-22: Fury 23.5, Fury 2H 23.5, Arms 28.3, Dragonkin 21.4 (much above 2026-12-01's Fury 19.3, Fury 2H 23.0, Arms 16.5, Dragonkin 18.3; cause of the rise not traced). Casters and hunters in their tables |
+| A level 63 boss's dodge at full weapon skill | 4.6% (6a3431b8, 2026-12-13, Warcraft Logs: 47 parses, 17,798 attacks; 2026-12-21: 4.46%, 88 players, 12,479 swings) | Classic's 6.5% (`sim/core/target.go:589`), no evidence of their own | Their bug (the logs), not reported. 2026-12-22, patched into theirs (+ for theirs): Fury 29.3, Fury 2H 32.6, Arms 8.1, Dragonkin 13.4. 2026-12-20: Enhancement 22.0 to 23.8 for ours |
 | Off-GCD items (Thistle Tea, Cold Blood, Bloodrage) | Fire when the rotation says | Only at the next GCD check; Thistle Tea at energy <= 0 never fires | Choice. For ours (2026-12-01): Thistle Tea Feral 18.7, Seal Fate Daggers 15.9, Combat Swords 12.8, about 1 elsewhere; Bloodrage on Arms about 6 (2.7 casts to 2.1). Cold Blood's 1.0 a fight to 0.35 was the converter (fixed 2026-11-15, now 1.0 both) |
 | Judgement of Wisdom on avoided white swings | Landed swings only under Forever since bd7029410 (2026-11-22, `sim/core/debuffs.go` newJudgementOfWisdomAura) | Landed swings only (their 9f254e8d87, a level 41 log) | Matched, settled 2026-12-07 by the user's logs (0 of 501 avoided swings paid, 1,277 of 2,604 landed; notes.md Paladin). The 499 mana a fight ours had over theirs on Enhancement imp-gw was The Blackrock Slicer's Wound hit rolling it in ours (1.6 DPS, not 4.5); matched since 2026-12-07 too: an item's strike pays nothing (`SpellFlagItemProcHit`; Brain Hacker logs, 0.07 a hit against 0.5) |
 | Blood Fury's weapon damage | +10% of weapon average damage beside +10% AP (beta sheets, logs) | AP only | Settled 2026-12-09 on the user's live logs (notes.md All classes): white swings 1.0970 ± 0.0020 under it (ours 1.100, theirs 1.059), weapon part 1.00 ± 0.02 of ours. Their bug, not reported. For ours: 2026-12-01 Fury 3.7, Fury 2H 4.4, Arms 4.0, Dragonkin 4.2, Survival 1.7; 2026-11-24 Combat Swords 4.5, Enhancement 3.7, Beast Mastery 1.8 |
@@ -81,12 +94,15 @@ Run every build with points in the Survival tree (Survival, Marksmanship, Lone W
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
 | Improved Tracking vs the generic boss | Counts the typeless boss as tracked (standards 19) | Only types a Track spell names; the generic boss has none (their e26d635da4) | Choice. `--their-mob-type MobTypeGiant` aligns it (the converter gives theirs Track Giants from the prepull). 2026-12-03: Lone Wolf 53.2, Marksmanship 44.9 (wolf 44.7, Tallstrider 44.5), Survival 36.4: Marksmanship and Lone Wolf spend 5 points in the Survival tree, and Improved Tracking 5/5 is the whole of their ranged hits 4.8 to 5.2% bigger in ours (Aimed and Sniper Shot's 7% is it times the ammo row below); Beast Mastery spends none and matches |
-| Cobra Reflexes | Hits shrink with the speed (`hunter_pet_speed`) | Same speed normalization since 8223020463 | Ruling. No preset trains it; not remeasured |
+| Cobra Reflexes | No damage cut (user ruling 2026-12-21, Forever's Warcraft Logs: four Cats hit 1.00 of a 1.0 sec Cat's hit, 95% 0.98 to 1.03). Measured here as then built: only the weapon part kept its size (`foreverSwingSpeed` puts Cobra into the weapon's SwingSpeed, so SwingSpeed x AP / 14 shrank by 1/1.3, a hit 0.909 of the pet's without it; `sim/hunter/pet.go:234-294`). Being fixed to keep the whole hit | A faster swing deals less a swing, the damage a second unchanged: the whole hit / 1.3 (`sim/hunter/pets.go:208-221`, `applyAttackSpeed`, "its 'reduces damage' is the normalization"; no log cited) | Theirs wrong on the logs. 2026-12-22, before the fix: Beast Mastery 33.6, Marksmanship 18.6, Survival 23.3 for ours (ours with it off: the pets agree within 0.7 to 8). Keeping the whole hit (`DASH_ASSUME=hunter_cobra_damage=1.153` gives the no-Cobra hit) is +22.5 more on Beast Mastery, about +12 Marksmanship and +15 Survival (scaled, not run). No preset trains it in their own builds |
+| The pet's own attack power | 254 + 20 (the client's creature dps), + 10% of ranged attack power; the 2026-12-21 logs read it 2 below (sd 17, 28 pet fights) | 0.3 x 14 x 72.54 = 305, + 10% of the higher of melee and ranged attack power (`pets.go:41`, `makeStatInheritance`); it rose 51 with 4f9dcac2b1 and no count since; their EV-0134 (before it) read 258.9 | Ours favoured (our logs; their own pre-change count). Their normal hits 3.2% bigger (114.6 to 111.0), offset by their pet's 2% less crit and more dodges (not traced): 0 DPS net |
+| Summon Hawk's swing after the 2026-12-04 tuning | 18.2 + 0.0254 x hawk attack power as logged: 0.121 of 60.45 over 2.5 sec, 20% either side, 98.4 attack power a point (`sim/hunter/summon_hawk.go:35-64`; 1,715 swings, 16 Hyjal fights, 2026-12-21) | 22.7 + 0.0223 x it: 0.125 of 72.54, 22% either side, 112 a point (`sim/hunter/summon_hawk.go:46-56`, f0bc8b8ac3 and 287ab0a85d; EV-0073 §Count of the 2026-12-04 reports, 1,421 hits; its free fit is 17.5 + 0.0256) | Agree in substance: their free fit is ours. Their constrained line runs 0.97 to 1.00 of ours at 1,500 to 2,300 hawk attack power: 2.8 for ours on Beast Mastery (2026-12-22, their binary on our line) |
+| Lacerate | Registered and cast by Survival (7.7 casts) | Never registered (`spell_data_auto_gen.go:363`) | Ours likely wrong: no hunter casts it in 211 report ability tables (300 hunter entries, ours 2026-12-21) nor in their counts (EV-0194: "in no report"), and Wowhead's Forever class spells (`assets/db_inputs/forever_wowhead_class_spells.json`, 2026-11-21) give its four ranks no trainer source or cost, unlike every trained rank. Survival 26.5 for ours (2026-12-22; 25.7 on 12-03). Their row meets a tenth of armor (`spell_data_armor_test.go:31`), ours none |
 | The pet's attack power after the summon | Fixed at the summon since fix-petap (`sim/hunter/pet.go`, keepSummonStats): the pet is summoned at the reset, so the owner's permanent buffs count; since 2026-11-23 the APL's prepull Aspect of the Hawk counts too (`summonedWithHawk`, the summon taken with the usual aspect up, a default), where theirs leaves it out | Fixed at the summon (`pets.go:144-155`, keepSummonStats, 8223020463, EV-0072: in the Nov 7 and 8 logs it holds through 20 Aspect of the Hawk toggles and a gear swap in one summon); health held too, armor follows the owner | Settled (fix-petap, after the user's 2026-11-22 ruling on log-confirmed rules). Ours inherits no health or armor, so only the attack power changes. Golden: Beast Mastery about -5, Marksmanship -2.5, Survival -2 |
 | Raptor Strike rank 8 | +96 (`hunter_raptor_31plus`) | +70 | Ruling. Survival 5.2 for ours (2026-12-03) |
 | AQ book ranks | Off under Forever | Top ranks only | `ours_aq_cli` aligns it. Worth 30 to 36 to ranged hunters |
-| Quick Strikes on an avoided swing | Every main-hand white swing rolls it, misses and dodges too (`sim/hunter/aspects.go:~150`; 19.5 procs from 195 swings) | Landed swings only: their decode takes a landed hit for any mask that names no outcome (`sim/core/proc_types.go`, `ProcTrigger` in `sim/hunter/aspects.go:85-125`) | Open. The client rows (1.60.1.70938) are silent: Aspect of the Beast's SpellAuraOptions has ProcTypeMask_0 4 (deal melee swing) and nothing else, and the client data has no hit mask (that is server side). Survival 12.0 for ours, 3.0 of it the pet's (2026-12-01; the extra procs reach the pet, which swings at the hunter's melee haste) |
-| Ranged Weapon Specialization on Serpent Sting | Left out (`sim/hunter/talents.go`) | Raises it (`talents_marksmanship.go:243`; their weapon-requirements.md: a per-weapon damage done mod of the mask's schools on ranged attacks) | Settled, ours right (2026-12-21, Warcraft Logs): sting tick over the same hunter's Arcane Shot is 0.953 as large with 5/5 as without (15 and 10 hunters), 1/1.05, so the talent raises the shot and not the DoT. Serpent Sting 4.9% bigger a cast in theirs, about 6 to 10 on Marksmanship and Lone Wolf (2026-12-01) |
+| Quick Strikes on an avoided swing | Every main-hand white swing rolls it, misses and dodges too (`sim/hunter/aspects.go`) | Landed swings only (`sim/hunter/aspects.go:105-112` names no outcome; Quick Shots beside it sets `OutcomeEmpty`) | Their bug, settled 2026-12-21 on Warcraft Logs (46 of 528 avoided main-hand swings proc, 8.7%, against 11.2% landed; none would read 0.4%), not reported. 2026-12-22, patched into theirs: Survival +10.8 (12.0 on 2026-12-01, 3.0 of it the pet's) |
+| Ranged Weapon Specialization on Serpent Sting | Left out (`sim/hunter/talents.go`) | Raises it (`talents_marksmanship.go:243`; their weapon-requirements.md: a per-weapon damage done mod of the mask's schools on ranged attacks) | Settled, ours right (2026-12-21, Warcraft Logs): sting tick over the same hunter's Arcane Shot is 0.953 as large with 5/5 as without (15 and 10 hunters), 1/1.05, so the talent raises the shot and not the DoT. Serpent Sting 4.9% bigger a cast in theirs, about 6 to 10 on Marksmanship and Lone Wolf (2026-12-01). 2026-12-22: Marksmanship 8.8, Lone Wolf about 7.5 for theirs (sting 4.9 to 5.2% bigger a cast) |
 | Tallstrider's Dust Cloud | Cast only when no stronger armor cut is up (`sim/hunter/pet_forever.go:400-417`) | Only onto an enemy without it (EV-0187) | Open, no log. Tallstrider Beast Mastery 1.5 for ours (2026-11-22) |
 | Raid damage taken | Pushes back shots | None | Choice. Survival 2.1 (2026-12-01), Marksmanship 1.9 (2026-11-22) |
 | Marksmanship's mana | ManaRegen tag 2 is regen outside the five-second rule (Spirit regen at the full rate plus MP5; tag 1 is inside it, MP5 alone for a hunter; `sim/core/mana.go:67-68`, `settle`) | The same tags (`mana.go:82-83`, `creditManaRegen`), the same rates (235 Spirit gives 35.6 a second in both) and the same rule (mana paid at a cast's end starts it) | Traced 2026-11-25 (ours 3f51835d7, theirs 589c7a574b, the de1cbdff1 request, 20,000 iterations, `--turret`): out of mana 3.2 s a fight for ours, 15.7 for theirs, 31.4 DPS. (1) Elixir of Greater Intellect under Arcane Brilliance: 27 Intellect, 405 mana, 16.9 for ours. Our bug, fixed (the settled list). (2) Greater Blessing of Wisdom's rank (the converter's MP5 4, which `align.py` doesn't add for hunters): 4.3 for ours. (3) Tag 2: ours spends 6.7 s a fight outside the rule, theirs 1.6 s, so 355 mana against 82: more stretches of 5 s with no mana spent, as Aimed Shot and Sniper Shot wait on the Auto Shot timing lines and pay at the cast's end. The shot mix's family (the unexplained row), a choice; 273 mana, worth 7.6 for ours (as MP5 on theirs). After all three: out of mana 6.9 s and 10.8 s, 2.6 for ours left |
@@ -102,11 +118,13 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 |---|---|---|---|
 | Poised after the prepull | The rogue starts the prepull at full Energy with Poised, so the opener gets it (`sim/rogue/poised.go:45`) | Not up at the pull | Choice (the fight's start). For ours: Combat Daggers 9.4 (2026-11-22, the whole prepull block; 9.5 left on 2026-12-01), Combat Swords 2.5 |
 | Gnome Eureka!'s timing on Combat Swords | Shifted by the prepull's Poised (the row above) | | Choice (the fight's start), follows from Poised. Combat Swords 0.8 (2026-11-24) |
-| Mutilate's strike order | Main hand first, then the off hand (`sim/rogue/mutilate.go:79-82`) | Off hand first | Open, not flipped. About 1.1 |
-| Death Mark's attack power and crit | Read at the cast, capped once at the detonation (path not traced) | Read live at each store, clamped each time (`death_mark.go:44,59`) | Open. Payouts 14.6 bigger in ours on Subtlety after the store fix (2026-12-01), 3.7 of it the cap read at the cast; the rest not traced |
+| Eviscerate's attack power a combo point | 4% (`sim/rogue/eviscerate.go:31`, user ruling 2026-10-30) | 2.9% x 1.113 = 3.23% (`sim/rogue/eviscerate.go:16,31`, EV-0086, their db5d422b97 of 2026-12-05) | Open, the user's ruling pending; ours wrong on both log counts (ours 3.34%, 95% 3.25 to 3.45; theirs after Dec 7 3.33%, 3.22 to 3.45). At 3.23%: Combat -5.9 to -6.4, Seal Fate -9.0 to -9.5, Mutilate -7.4, Subtlety -0.7; at 3.34% about 1 less |
+| Poison, Garrote and Rupture shares | 1.2 / 1.215 / 3.54 / 3.54% (2.36, 1.18 at 2, 1 points), since 48de4da6f | 1.205 / 1.187 / 3.45 / 3.525% (`poisons.go:99-107,143`, `garrote.go:10-14`, `rupture.go:9-11`) | Matched in substance, 2026-12-22: each within their or our log ranges; Garrote 2.7% and Deadly Poison 2.4% higher in ours (not measured apart). The change itself raised ours: Combat 9.2, 9.3, Seal Fate 14.1, 14.8, Mutilate 15.7, Subtlety 22.8 |
+| Mutilate's poisoned check | Each strike reads it (EV-0223) | Read once at the cast; Deadly or Wound Poison (`talents_assassination.go:213-218`) | Open, under 0.05% |
+| Death Mark's attack power and crit | Read at the cast, capped once at the detonation (path not traced) | Read live at each store, clamped each time (`death_mark.go:44,59`) | Open. Payouts 14.6 bigger in ours on Subtlety after the store fix (2026-12-01), 3.7 of it the cap read at the cast; the rest not traced. 2026-12-22: Death Mark is 277 DPS in ours, 234 in theirs on Subtlety |
 | Deadly Poison's damage multipliers | Snapshot at the application (`sim/rogue/poisons.go:~185-199`) | Read at each tick (not traced) | Open. Mutilate 1.4 for ours (2026-11-22) |
 | Shank's weapon damage | Normalized (`OHNormalizedWeaponDamage`, `sim/rogue/shank.go:~40`, notes.md:360 an assumption) | Not normalized (`OHWeaponDamage`, `sim/rogue/shank.go:40`) | Open. Seal Fate 0.4 to 0.5 for ours (2026-11-22) |
-| Unexplained (2026-12-03) | | | Not traced: Combat Daggers +11.0, Combat Swords +11.1, Mutilate +12.8, Subtlety -4.4, mostly the totem's strike. After every flip on 2026-12-01: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate +0.3 and +1.8, Subtlety -22.6 (Shadowmeld, Death Mark's payouts, Hemorrhage 4.7 for theirs) |
+| Unexplained (2026-12-22) | | | Not traced, after dodge and Eviscerate: Combat Swords -34, Combat Daggers -21, Seal Fate Swords -17, Seal Fate Daggers -23, Mutilate -22, Subtlety -87. On 12-03: Combat Daggers +11.0, Combat Swords +11.1, Mutilate +12.8, Subtlety -4.4, mostly the totem's strike. After every flip on 2026-12-01: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate +0.3 and +1.8, Subtlety -22.6 (Shadowmeld, Death Mark's payouts, Hemorrhage 4.7 for theirs) |
 
 ## Warrior
 
@@ -114,21 +132,23 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 |---|---|---|---|
 | Suppress Caster Procs hits and talent procs (Warblade of Caer Darrow's 1298499, Iceblade Hacker's 1298414) | Since 4ded70d27 (2026-12-01) a hit flagged `SpellFlagNoProcs` reaches none of the caster's raw `OnSpellHitDealt` or `OnPeriodicDamageDealt` listeners (`sim/core/aura.go`), so neither Weaponmaster nor Unbridled Wrath triggers off it (before, the flag stopped ProcTriggers only). Since b35c343b5 (user ruling 2026-12-01) the flag comes from the client rows' Suppress Caster Procs bit (Attributes[3] 0x10000) on every spell we model | The same rule, read from the client row (`resolve_spell.go:361`); EV-0165 (Warblade's crits never refresh Vengeance, 0 of 3,045) | Settled for Unbridled Wrath, supported for Weaponmaster. 4ded70d27 is 67.4 of Arms' report request (1,010.4 to 943.1; Dragonkin 65.0) and the elixir rule 6.8 more (8.0): the 7.3% Arms drop between b23e0fa55 and 4f9d0c887, no other commit moved it. 12-01 flip: Weaponmaster 57.9, Unbridled Wrath 7.3. Log check (2026-12-03, the user's logs of 2026-11-13 to 11-30, four warriors wearing Warblade or Iceblade): Unbridled Wrath (12964) energized after 0 of 1,013 lone weapon hits (no other melee of the wearer within 50 ms), against 1,380 of 2,301 lone white swings (60%). Weaponmaster's extra attack (SPELL_EXTRA_ATTACKS 1257049, the mapping not confirmed) after 0 of 573 lone weapon hits, against about 13.5% after swings: a small sample |
 | A queued Heroic Strike and the totem's extra attack | The extra attack takes the queued Heroic Strike (`sim/core/attack.go:~397`, replaceSwing) | Not | Engine. Nets about 0 on Fury and Arms, moves DPS between rows (2026-11-22); Heroic Strike hits 1.4% bigger in ours (2026-12-01) |
-| Anger Management | 1 rage every 3 s (tooltip) | 1.5 every 5 s (aura amount) | Open: a log of its rage ticks. Noise (2026-12-01); Arms 1.6 (2026-11-22) |
+| Anger Management | 0.15 Rage every 0.5 sec (since 2026-12-21; 1.5 per 5 sec) | 1.5 in one gain every 5 sec (`sim/warrior/talents_arms.go:81-102`) | Same rate. Delivery: our Warcraft Logs see no 3 or 5 sec tick (read 0.26 to 0.27 a sec, both sims give 0.30). Noise: theirs patched to 0.5 sec moves Arms 0.8, Dragonkin 2.5 (2026-12-22) |
 | Ironfoe's extra attacks | 9.3 a fight | 11.8 at the same chance (100 ms ICD, EV-0119) | Not traced. About 5 for theirs on Fury (2026-12-01) |
 | Rage from hits taken: the kind of hit | Twice a melee swing's for a non-Physical hit and any tick on the same damage, and for any other Physical direct hit on the landed damage before absorbs (`ForeverSpellDamageTakenRageMultiplier`, since 2026-11-25) | The same (`SpellDamageTakenRageMultiplier`, EV-0052, EV-0118) | Matched 2026-11-25. Raid hits (theirs has none): Fury +5.0, Fury 2H +5.1, Arms +2.9 at 3,000 iterations |
 | Rage from a melee swing blocked in full | Its full Rage: a block cuts none (our logs: 373 blocked hits, all partial) | None (`BlockedInFull`, `sim/core/rage.go:113`), from a review fix, no log | Open, needs a log of full blocks. Tanks only |
 | Rage from hits taken: the armor assumed by the attacker's level | 20% to 42, 30% at 44, 36% at 46, 38% at 50, 40% at 63 (`foreverDamageTakenRageArmorRows`) | 21.8% to 38, 23.9% at 42, 31% at 44, 36% at 46, 37.7% at 47, 38% at 50 to 59, 40% at 63 (EV-0048, EV-0034, EV-0035, EV-0050) | Open: theirs has more log rows. At a level 60 attacker ours 39.5%, theirs 38.5% (1.6% less Rage in ours); equal at 63, the raid boss |
 | Rotation re-checks, Heroic Strike during a cast | Re-checks at once on Rage gain; queued Heroic Strike goes off on a swing during Slam's cast | Re-checks 200 ms after Rage gain or swing; drops it during a cast (`hardcastRuns`); holds major cooldowns during a sequence step | Choice. Moves casts, nets 0 |
 | Explosives' hit | 1% miss at most (Era comment, `sim/core/consumes.go`) | Normal spell hit table | Open: client row 13241. Sapper +0.3 |
+| Sweeping Strikes off an Execute | The normalized strike 26654 only if the SECOND target is above 20% health, else a copy of the Execute (`sim/warrior/sweeping_strikes.go:~113`) | Checks the FIRST target (`result.Target.IsExecutePhase20()`, `sim/warrior/talents_arms.go:494`), which is always true when Execute is usable, so every Execute brings 26654 | Their bug (our Warcraft Logs 2026-12-21: 9 of 9 second targets above 20% got 26654, 5 of 5 below copied the Execute), not reported. Small sample. No preset has two targets |
+| Sweeping Strikes off a dual-wield Whirlwind | One charge a cast, the main-hand strike only (since 2026-12-21) | The same (`talents_arms.go:485-491`, `warrior.go:207-217`), with a TODO | Open, both probably short: their EV-0216 (6 warriors, 59 casts) has one 26654 plus one 462890 per off-hand strike, each using a charge (55 of 59 fit). Our 2026-12-21 logs had no dual-wield case. Two-handers agree (their EV-0054: one hit and one charge in 43 casts). No preset has two targets |
 | Unexplained (2026-12-03) | | | Not traced: Fury +5.3, Fury 2H -6.7, Arms -13.5, Dragonkin -10.0. After every flip on 2026-12-01: Fury -3.6 (Ironfoe), Arms -8.1 (Bloodrage off the GCD about 6), Dragonkin -2.3 |
-| Touch of the Grave's roll | On any ability cast (a guess, `racials_forever.go`) | On a landed damaging hit | Open. Undead Arms 0.4, Undead Retribution 1.1 |
 
 ## Shaman
 
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
 | Flametongue Totem beside Windfury Weapon | Works (`sham_ftt_stack`) | Nothing while any Windfury Totem stands | Ours right (the user, 2026-12-07, with Blizzard's 2026-11-10 hotfix "Weapon imbues and Weapon totems can now be used at the same time"). Moot for the report: Flametongue Totem takes the weapon's totem slot from Windfury Totem (settled 2026-11-08), and groups need Windfury Totem, so no build uses it. Enhancement 16.2 back when ours carried it |
+| Flametongue Weapon rank 6 damage | 2810/25/4 x speed - 5.5 + 10% spell power, x Elemental Weapons (`FlametongueWeaponCut`, `sim/shaman/flametongue_weapon.go`) | No cut: 16344's 2810/100 x speed + 10% spell power (`sim/shaman/weapon_imbues.go:168-182`), no evidence file | Logs favour ours (our Nov 12/13 logs; Warcraft Logs 2026-12-21 median cut 5.1, 98.8% -0.6 to 7.5, spell power from set bonuses left out; 0 not firmly excluded by Warcraft Logs alone). No report preset uses it; Enhancement level60 with the imbue swapped to Flametongue about 4 for theirs (1,000 iterations: 195 to 202 a landed hit) |
 | Stormstrike's weapon speed | Normalized + 0.3 (3.6 two-hander), fitted to beta (shaman_audit.md 4.1) | Normalized | Settled 2026-12-09 on the user's live logs (notes.md Shaman): 3.6, ours. Stormstrike against the white swings beside it, and an absolute fit with the corrected attack power (3.59 to 3.63 per weapon; 3.3 times any multiplier ruled out). The earlier 'lean 3.3' read the log's attack power field as attack power, which it isn't (notes.md All classes). Their bug, not reported. Enhancement 4.6 (2026-11-22); Holy Strike the same, Holy Shock Ret 2.8, Retribution 2.7 |
 | Warchief's Blessing | 15% melee and cast speed, so the spell GCD shortens to 1.304 s (`sim/core/buffs.go` ApplyWarchiefsBlessing) | Melee haste only (A_MOD_MELEE_HASTE_3, `spells_auto_gen.go:23600`) | Evidence: a beta log (Lightning Bolt 1.30 s with it, 1.505 s without, notes.md), so theirs is wrong. Outside a raid only: since 2026-11-25 ours gives no world buff in a raid fight (Settled, the user citing Blizzard: "No effect while in a raid instance", `sim/core/buffs.go` ForeverRaidInstance), as theirs, which ticks none. No report preset turns it on. Live logs agree (2026-12-09, Nov 12 to 30): Lightning Bolt 2.155 s with it (n=9) against 2.500 s without (n=31), and instant-cast GCD gaps at 1.30 s with it (125) against 1.5 s (27) |
 | Greater Blessing of Might and Wisdom | Rank 2's 133 AP, 40 MP5 (standards 8a) | Rank 1's 112, 36 | Ruling. `align.py` closes it (the AP +21, MP5 +4 of most runs) |
@@ -160,6 +180,9 @@ Totem's rate (theirs 2.425 s, ours 2.5 s, equal hits). Since 2026-11-22 the Nov 
 | Spell miss floor | 1% (Classic) | None (no source) | Matched since 2026-12-07: the user's logs settle it, no floor (2 misses in 17,559 spells at mob levels up to 62 at 8.5 to 9.3% hit; notes.md All classes). Their table, flat 17% past +3, still differs from ours (+11% a level); untested, nothing in the logs is above 63. Before, for theirs: Smite 5.8 (2026-11-22); Enhancement about 4 at level60 and 7.6 at imp-gw (2026-12-07) |
 | Read Leyline's Energized (aura 110, High Order) | Since 2026-11-24 half again of the Spirit regen and the MP5, but not Blessing of Wisdom's or Mana Spring's periodic energize share (EV-0114's Innervate rule, `racials_forever.go` registerReadLeyline); before, Spirit regen only | Half again of all the regen, the energize ticks included (`mana.go` manaRegenMultiplier) | Open: no log measures Energized. Frost (High Order) adds up without it (2026-12-01) |
 | Fire Blast's range | 20 yd, +15 a point Improved Fire Blast, checked only in leveling | Checked in raids | Settled for presets by standards 33. Our raid sims let any spell land from any distance |
+| Ignite on a target above the mage's level | Loses 1/36 a level, up to 3 (`sim/mage/ignite.go:11`, b2f1cd5f2) | All of the 40% (`sim/mage/talents_fire.go:71-115`, ignores resists, no level term) | Settled, ours right (2026-12-21, Warcraft Logs: tick x2 / crit 0.3666 on 2,846 level 63 Ignites). Their bug, not reported. For theirs: Fire 10.2, Frostfire 12.0, Arcane about 1.4 |
+| Fire Power on Flamestrike's burn | None (`sim/mage/talents.go:~600`); its DoT is no effect | The DoT is no effect either (`talents_fire.go:282`), but the burn's tick hits take the bonus: the attack table rule reads every Fire spell-damage hit (`:291-292`, `flamestrike.go:19`) | Settled, ours right (2026-12-21: -0.09 ± 0.03% an effect on 1279990). Their bug (code read, not run), not reported. No report build casts Flamestrike |
+| Ancient Cornerstone Grimoire's skeleton (17067, 17490) | Not modelled (`sim/common/item_effects.go:~4133` names only Book of the Dead) | A guardian, 60 s (`sim/common/forever/item_guardians_auto_gen.go:18`, swing from EV-0217) | Open, theirs has the logs for the creature (summoned by Book of the Dead there); the Grimoire's own cooldown not checked. Worn by the Arcane build: theirs' pet line 14.9 |
 
 Both have Arcane Concentration's split across an Arcane Missiles channel (theirs 5ad9515c15).
 Arcane's sheet at the pull shows spell crit 16.995 in ours to 19.995; crit per ability agrees (display
@@ -202,7 +225,6 @@ The miss floor is in the Mage table.
 
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
-| Nov 2 bleed scale | Rake, Rip, Ferocious Bite, Pounce base and AP x1.25 (`nov2BleedScale`, `sim/druid/tuning_70753.go:20`) | Client values | Ruling (Nov 2 notes, "about 25%"; user ruling 2026-11-15: hold the x1.25 until a level 60 log). The tick attack power shares are equal since be773f5eb (Rip 0.0114, Rake 0.065, EV-0036 and EV-0210; Rip 258.2 to 258.9). Ferocious Bite's 0.03 x 1.25 = 0.0375 against their 0.037 (not a bug); the x1.25 on the base is 1.4 for ours (2026-12-01) |
 | Eclipse charges | Granted when Wrath lands; a Starfire begun before keeps them (`sim/druid/talents.go:278-315`, notes.md:276, proc flag is a magic damage hit) | Granted at Wrath's cast; every Starfire spends one (`talents_balance.go:~165`, 7c70ac16e3) | Open: a log with a Wrath in flight. For theirs (2026-11-22): Balance 2.3, Balance Wrath 0 |
 | Raid damage taken | Pushes back Starfire and Wrath | None | Choice. Balance 5.0, Balance Wrath 3.6 (2026-11-22); Feral, Retribution 0 |
 | Shadowmeld into Ravage | Night Elf Shadowmeld in combat opens Ravage | Ravage and Pounce need Prowl (no source) | Closed 2026-12-05: the sim now follows Blizzard's 2026-11-10 hotfix ("Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce") and wowsims/forever, and Shadowmeld no longer opens the rogue's Ambush or Garrote either (client 71309: they need the Stealth form). Still "confirm in game" in notes.md. The earlier Feral 19.3 and Subtlety about 11 gaps from this are gone |
@@ -218,6 +240,19 @@ The miss floor is in the Mage table.
 | Shadow Oil's procs | 8.7 a fight | 7.8 | Not traced. About 1 for ours (2026-12-01; 2026-11-22 had it the other way) |
 | Vengeance after the seal hit of its crit | The stack is up when that swing's seal and totem hits are priced (Vengeance registers before the seals, `sim/paladin/talents.go:373-380`) | After them (EV-0224, 1,246 streams) | Open, small: stacks sit at 5 almost always, under 0.3 |
 
+## Items
+
+| Difference | Ours | Theirs | Status, DPS |
+|---|---|---|---|
+| Bolt's Charged Eyeball's share on the wearer | 30% (`sim/common/item_effects.go:3649`, 36 of the user's 117) | 25% (`sim/common/forever/items_trinkets.go:466`, EV-0202: 26.3% [25.3, 27.4] of 6,831) | Open, theirs' evidence is far stronger and excludes 30%; our 2026-12-21 logs (25.7%, 20.6 to 31.6) agree with theirs. About 0.45 on Enhancement wearing it (from notes.md's 0.9 per 10 points); no caster build wears it |
+| Cannonball Runner's Cannon Fire crits | 7/146 crit for double (`sim/common/item_effects.go:~4770`) | None: crits deal a normal hit (`sim/common/forever/items_cannonball_runner.go:35`, EV-0288) | Settled for the bonus, ours right: EV-0288 reads `unmitigatedAmount`, which leaves the crit bonus out. 2 crits on Hyjal bosses (2026-12-21) read `amount`/`unmitigated` 2.20 and 1.91 against 1.10 and 0.95 on normal hits on the same targets. Their bug, not reported. The rate is open (theirs counts 11 of 2,243, 0.5%; ours 4.8%). About 0.1 DPS |
+
+## Target
+
+| Difference | Ours | Theirs | Status, DPS |
+|---|---|---|---|
+| Level 63 boss armor by class | 3731 for every boss | Presets also 3731, but `core.CreatureArmor(level, class)` gives a Paladin-class (mana) creature x0.81 = 3022 (`sim/core/target_ai.go:85-103`, EV-0303); only Umbrinoth uses it (Warrior, 3731) | Their rule explains the 8 bosses reading 3022 in Warcraft Logs (2026-12-21): floor(3731 x 0.81) = 3022. Whether those 8 have mana is not yet checked. An encounter option is the user's call |
+
 ## Their bugs
 
 Theirs differs from its own evidence or data here; ours follows the evidence. Not reported (their
@@ -225,7 +260,6 @@ checkout is read-only to us).
 
 | Difference | Ours | Theirs | DPS |
 |---|---|---|---|
-| Lacerate | Registered and cast by Survival | Never registered (`spell_data_auto_gen.go:363`) | Survival 25.7 for ours (2026-12-03, 8.7 casts) |
 | Grove Subjugator's Blade's Spirit (287034) | -10 Spirit: our client cache's statShares [6, -6666] (`assets/db_inputs/forever_client_cache.json`) and the in-game tooltip (`forever_seen_in_game.json`, 2026-11-24) | No Spirit (their db.json, as Wowhead's record) | About 1 for theirs on the Balance and Destruction builds that wield it; `align.py` closes it with Spirit -10 (2026-12-03) |
 
 Unbridled Wrath on Whirlwind left this table on 2026-11-22: theirs no longer procs it (91c37d72cf).
@@ -237,8 +271,19 @@ A gap on one of these is a regression.
 
 - Arcane Intellect and Divine Spirit overwrite the elixirs of their stat under Forever: the higher counts, so at 60 Elixir of Greater Intellect, the Owl's and Cunning's Intellect, and Sages' and Greater Spirit's Spirit add nothing under them (their EV-0185, an in-game sheet check, 0941a3031a; ours since 2026-11-25, `elixirStatsOverwritten` in `sim/core/consumes.go`). Before, 16.9 for ours on Marksmanship; the 50 report builds that drink them lost 3 to 25 (3,000 iterations).
 - Two elixirs of one stat count the stronger only (their R-0054): Ferocity's Agility under the Mongoose, Greater Agility or Cunning adds nothing (its Strength still counts), Cunning's Intellect beside an Intellect elixir, Phalanx's Health beside a Health elixir. Ours since 98574786e (2026-12-01, user ruling); before, the ALIGN Agility +17 to +18 on every warrior, rogue, hunter and Feral, and 6 to 14 for ours on 42 report builds. Still apart, To Verify in notes.md: Fortitude over the Stamina elixirs, and the Zanza-type consumables, which ours stacks.
-- Pet swing damage: (creature DPS - pet AP / 14) x 2 per 2.0 s swing. Level 60 unmeasured
-  (notes.md To Verify).
+- The pet's swing at 60: 101.6 a 2.0 s swing before attack power. Ours 0.7 x the client's ExpectedStat
+  60.45 x 2 x 1.20 (`foreverPetSwingLogScale`, Forever's Warcraft Logs 2026-12-21), theirs 0.7 x 72.54 x 2, push
+  114504's ExpectedStat, 20% above the client (`sim/hunter/pets.go:41-50`, 4f9dcac2b1): the logs' 1.20 is that
+  rise. Without Cobra Reflexes the pet's white DPS matches (Beast Mastery 185.8 to 185.7, 2026-12-22).
+- Arcane Shot 10.5% of ranged attack power, Serpent Sting 5% a tick, Immolation Trap 2% a tick (theirs 10% over
+  its 5 ticks), Explosive Trap 10% on the hit and none on the ticks: both sims (theirs since 19a4e63cc9,
+  2026-12-05, EV-0068: four hunters across the 2026-12-04 hotfix at 0.692 of their old shot; ours since
+  2026-12-21). Arcane Shot's damage a cast matches within 0.2% on Marksmanship and Lone Wolf, Immolation Trap's
+  DPS exactly on Survival.
+- The logged attackPower is the sheet's ranged attack power plus 14 a point of the main hand's dps in both sims'
+  fits: theirs subtracts it in EV-0068 (Arcane Shot), EV-0073 (the hawk takes 0.8 of the logged value) and
+  EV-0134 (the pet's 10% is of the logged value less it); ours does the same since 2026-12-21. No hunter
+  coefficient of either sim is fitted on the raw logged value.
 - Pet focus: 10 a second, times the hunter's ranged haste auras (Quick Shots x1.3, Rapid Fire x1.4,
   Berserking x1.1; gear and quiver haste don't count). Ours since a8e5b4610 (2026-12-01, their EV-0072,
   490 pets); before, 10.0 on the Beast Mastery pet for theirs.
@@ -266,8 +311,7 @@ A gap on one of these is a regression.
   its `IgnoreHaste` was a Season of Discovery carryover, kept for Classic); before, Elemental 1.0 for
   theirs.
 - Explosive reach 10 yd.
-- Windfury Totem ICD 100 ms, extra attacks don't reset the swing, Eviscerate 4% AP a combo point
-  (on notes.md's To Verify list).
+- Windfury Totem ICD 100 ms, extra attacks don't reset the swing.
 - Mutilate rolls Windfury Totem once, as the user's 2026-11-15 ruling had ours (Blizzard's Nov 13
   note). Theirs since bd717cfa80 (2026-11-21, EV-0155, push 114313: the cast's mask is
   ProcMaskEmpty); before, 8.4 on Mutilate for theirs.
@@ -459,3 +503,25 @@ for ours after buffs is Battle Shout on their pull (align.py adds it) and the Gr
 rank row; the paladin's 6 crit at talents is Conviction, gated on a weapon in theirs (no DPS). Theirs'
 Spirit +10 at the gear layer on Balance and Destruction is Grove Subjugator's Blade (Their bugs). The
 Agility +17 to +18 of the 2026-12-01 runs was the elixir rule (Settled).
+- Sinister Strike is 1.3 (Aggression 3) x (weapon at 2.4 + 68) at 60 (theirs spell 11294 and
+  `sinister_strike.go`, 2026-12-22). The "logs read 13% high" reading was the attack power estimate: against the
+  same player's main-hand normal white hits the logs read 0.98 to 1.02 of the formula (5 players, 190 hits, 65
+  crits).
+- Mutilate x1.5 on a poisoned target, flat bonus inside it and not halved off hand; Coup de Grace and Aggression
+  multiply; Hemorrhage 145% / 210% with a dagger.
+- Feral: Shred, Ferocious Bite (3.1 a point of extra Energy), Rip (rank 6: theirs' 19 + 31.9 is our
+  (15 + 25.5) x 1.25; 0.0114, fifth point as fourth), Rake (76 / 42, 0.065), the paw (table DPS, +-20%, enchant and
+  stone whole).
+- Feral's Nov 2 bleed scale (ours x1.25, the ruling held until a level 60 log): the level 60 logs are in
+  (2026-12-21). Shred (weapon + 80) x 2.0, Ferocious Bite 3.69% a point (ours 3.75, theirs 3.7), Rip and Rake
+  match both.
+- Shaman, checked 2026-12-22: Lightning Mastery (15 s, ProcCharges 1 in the data but nothing spends it,
+  Lightning Bolt -0.5 s, Chain Lightning no cooldown, 2 min; EV-0137), Lightning Overload half damage, Elemental
+  Devastation 9% at 3/3, Windfury Weapon 1.5 s cooldown, Magma Totem 20 pulses (EV-0181), The Spiritcaller's
+  Storm bonuses, Natural flasks (30 Stamina, 2% in the three zones, both from the dummy; no log evidence on either
+  side).
+- Touch of the Grave's roll (matched since 2026-12-21, theirs' rule was right for abilities): ours rolls on each
+  landed direct hit, once a target, and on a DoT cast that lands, not on ticks (`sim/core/racials_forever.go:616`,
+  6ecfe4d08), as theirs (`sim/core/racials.go:448-500`). Drain DPS equal on the Undead builds (Affliction 11.7 and
+  11.7, Destruction Fire 16.0 and 16.2, Shadow 12.4 and 12.4, Smite 11.6 and 11.6). Both use the client's 30% for
+  casters; logs read Mage 17.6%, unsettled, neither measured it.

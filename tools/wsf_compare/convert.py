@@ -452,8 +452,14 @@ def remap(n):
     if n.get('spellId') == 1259812 and klass in EUREKA:
         n = {**n, 'spellId': EUREKA[klass]}
     return _class_remap(n)
+# "Fewer than 2 hawks out": ours asks for Summon Hawk's two DoTs (not (tag 1 and tag 2)). Theirs never reads that
+# as two hawks up, so it cast Summon Hawk on every cooldown and Arcane Shot not once (2026-12-22, 16.1 DPS on Beast
+# Mastery); it counts them in hunterActiveHawks.
+TWO_HAWKS = [{'dotIsActive': {'spellId': {'spellId': 1293527, 'tag': t}}} for t in (1, 2)]
 def walk(n):
     if isinstance(n, dict):
+        if n == {'not': {'val': {'and': {'vals': TWO_HAWKS}}}}:
+            return {'cmp': {'op': 'OpLt', 'lhs': {'hunterActiveHawks': {}}, 'rhs': {'const': {'val': '2'}}}}
         if '_done' in n: return n['_done']  # a node remap() already rewrote
         k = nospell(n)
         if k in ('spellIsReady', 'spellCanCast', 'auraIsActive'): return {'const': {'val': 'false'}}
@@ -570,6 +576,7 @@ if not APL.startswith('theirs:'):
             a['action']['condition'] = {'and': {'vals': ch}}
     for k in ('spellUsesRemaining', 'spellUsesLostByDelay', 'moveTime', 'inMeleeRange'):
         assert k not in json.dumps(apl), f'{k} left in theirs\' rotation'
+    assert '"dotIsActive": {"spellId": {"spellId": 1293527' not in json.dumps(apl), 'a Summon Hawk count walk() did not translate'
 
 # Improved Tracking in theirs needs the Track spell of the target's type up (e26d635da4, 2026-11-24): with
 # --their-mob-type, a hunter tracks that type from the prepull, so the talent counts on both sides.
@@ -590,9 +597,12 @@ player = {
     'reactionTimeMs': p['reactionTimeMs'], 'channelClipDelayMs': p['channelClipDelayMs'],
     'distanceFromTarget': THEIR_DISTANCE or p['distanceFromTarget'], 'bonusStats': {'stats': stats_arr(bonus)},
 }
+# Theirs gives the Natural flasks' zone bonus only in its zones (NaturalFlaskZones, 824ed46039; without one a hunter
+# lost 19 to 24 DPS). Ours has only the naturalFlaskZone switch: 616 (Hyjal) when it is on.
+zone = e.get('zoneId') or (616 if e.get('naturalFlaskZone') else 0)
 theirs = {
     'raid': {'parties': [{'players': [player], 'buffs': party_buffs}], 'buffs': raid_buffs, 'debuffs': debuffs},
-    'encounter': {'duration': e['duration'], 'durationVariation': e['durationVariation'],
+    'encounter': {'duration': e['duration'], 'durationVariation': e['durationVariation'], **({'zoneId': zone} if zone else {}),
                   'executeProportion20': e['executeProportion20'], 'executeProportion35': e['executeProportion35'],
                   'targets': [{'id': t['id'], 'name': t['name'], 'level': t['level'], 'stats': stats_arr(stats_map(t['stats'])),
                                'minBaseDamage': t['minBaseDamage'], 'damageSpread': t['damageSpread'],
