@@ -131,6 +131,12 @@ func readAtlasLootSourceData(db *WowDatabase, expansion proto.Expansion, path st
 func readAtlasLootDungeonData(db *WowDatabase, expansion proto.Expansion, path string) {
 	srcTxt := readAtlasLootFile(path)
 
+	// Drop the lines that are only a comment. AtlasLoot Forever 1.7.4 comments out Classic's
+	// Onyxia table line by line ("--data["Onyxia"] = {" down to "--}"). The table pattern below
+	// still matched its first line, found no "}" line to end it, and ran on into the next table,
+	// so all of Zul'Gurub's loot got Onyxia's Lair's MapID.
+	srcTxt = regexp.MustCompile(`(?m)^[ \t]*--[^\n]*\n`).ReplaceAllString(srcTxt, "")
+
 	// Convert newline to '@@@' so we can do regexes on the whole file as 1 line.
 	regex := regexp.MustCompile(`\r?\n`)
 	srcTxt = regex.ReplaceAllString(srcTxt, "@@@")
