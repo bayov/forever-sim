@@ -8,6 +8,13 @@ the encounters, the bench) and its Rules audit's first pass, which this builds o
 
 ## The shipped presets now (re-search of 2026-12-21)
 
+**How the shipped presets play (2026-12-22).** Ideal play, every raid buff, each boss at its logs' median kill, the
+stand-in healer and no dispels ([What the shipped presets assume](tank_sim.md#what-the-shipped-presets-assume-2026-12-22)).
+Every preset presses Last Stand under 40% health and Shield Wall under 20% in the survival replay, and a Dwarf
+Stoneform under 60% (`tankScoring.stoneformBelow` 0.6: +2.7 ± 0.5 / +13.7 ± 2.9 / +10.9 ± 5.7 on seed 2 against
+Stoneform on cooldown, Max threat / Balanced / Max survival; [Stoneform](tank_sim.md#stoneform-2026-12-22)). The
+`stoneformAt` timer below is history: the live run no longer casts Stoneform.
+
 Two rule changes moved what a warrior tank is worth: a raid boss now crits at Classic's rate, so Defense counts up to
 440 ([Forever's boss crit](tank_sim.md#forevers-boss-crit)), and the survival replay presses the emergency buttons
 ([Emergency buttons](tank_sim.md#emergency-buttons-2026-12-21)), so Last Stand has a value at last. Each preset was

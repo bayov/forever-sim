@@ -46,6 +46,26 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
   pulls a boss five times at 5% loses its tank on about one night in four. The audit of 2026-12-13 raised it, and
   it stays the user's ruling.
 
+## What the shipped presets assume (2026-12-22)
+
+The user's rulings of 2026-12-21 fix how the presets and their scores are played, and the Tanking mode's Method text
+says it in game terms (`tools/dps_report/tankheal_text/tank.md`, "How the sim plays"):
+
+- **Ideal play only.** Every button on time, nothing lost to moving, latency or mistakes. No log-execution variant
+  (an execution factor per class, [Against the logs](#against-the-logs-on-the-re-tuned-presets-2026-12-22)) is
+  simmed or shown: the ranking is between tanks played this well, and the gap to the logs is a note.
+- **Every raid buff and debuff up**, all fight (the requests' raid block; Salvation stays out, as Forever has none).
+- **Each boss at its logs' median kill**: the tank bench's fight is one tank's stretch on a traded boss
+  (`encounter.duration`, the median of each kill's longest), and the swaps' schedule fills the kill
+  ([Tank swaps](#tank-swaps)). Not the DPS mode's 2:50.
+- **No real healer.** The stand-in healer's stream, scaled to the tank's healing needed
+  ([The stand-in healer](#the-stand-in-healer)); no dispels.
+- **The emergency buttons are pressed by the survival replay** at each preset's threshold
+  ([Emergency buttons](#emergency-buttons-2026-12-21)): Last Stand under 40% and Shield Wall under 20% for every
+  warrior, Barkskin under 80% (Balanced, Max survival) or 70% (Max threat) for the bear, Templar's Bulwark under 25%
+  for every paladin, and Stoneform for a Dwarf (under 60%, 35% for the Warden; [Stoneform](#stoneform-2026-12-22)).
+  The thresholds are in each request's `tankScoring` and in the class docs' shipped-preset tables.
+
 ## Encounters
 
 **One set of boss encounters for the tank and healing sims** (agreed with the healing sim session,
@@ -802,6 +822,32 @@ Last Stand, taken for a point of Enrage (Fury, the warrior's cheapest: without b
 For a point of Improved Sunder Armor it is −8 to −18 at Max threat and +129 ± 32 at Max survival. So the talent
 search should now take Last Stand at Balanced and Max survival (TB8 re-searches talents and the thresholds).
 
+### Stoneform (2026-12-22)
+
+Stoneform (Dwarf, 20594: 10% less Physical damage taken for 8 s, 3 min) is a button too:
+`TankScoring.stoneform_below`, a damage cut on Physical hits only, like Barkskin's. A race without the spell never
+presses it, so the same request serves every race row, and the live run no longer casts it (the racials' autocast on
+cooldown was what the Dwarf rows had before). The bench left it as an autocast unless it gained by more than 2 errors
+as a button. Race rows of the shipped presets as Dwarves, button against autocast on cooldown (the four-boss mean,
+`-labeled -gaps`, paired ± its error):
+
+| Preset | Threshold | Seed 1, 1,000 fights | Seed 2, 2,000 fights |
+|---|---|---|---|
+| Warrior Max threat | 60% | +2.2 ± 0.8 | +2.7 ± 0.5 |
+| Warrior Balanced | 60% | +7.8 ± 4.2 | +13.7 ± 2.9 |
+| Warrior Max survival | 60% | +18.3 ± 8.1 | +10.9 ± 5.7 (pooled z 2.9) |
+| Paladin Max threat | 60% | +2.1 ± 0.6 | +2.2 ± 0.6 |
+| Paladin Balanced | 60% | +8.7 ± 2.4 | +5.4 ± 1.7 |
+| Paladin Max survival | 60% | +20.6 ± 5.2 | +13.9 ± 4.2 |
+| Warden Max threat | 35% | +13.4 ± 2.2 | +13.2 ± 1.8 |
+| Warden Balanced | 35% | +24.6 ± 3.7 | +26.3 ± 2.5 |
+| Warden Max survival | 35% | +46.6 ± 7.7 | +57.5 ± 6.3 |
+
+Every preset gains by more than 2 errors (Warrior Max survival's seed 2 alone by 1.9, pooled 2.9), so Stoneform is
+a button in every Dwarf-capable request: 0.6 for the warrior and paladin, 0.35 for the Warden, whose Balanced took
++17.5 at 0.6 against +24.6 at 0.35 (seed 1). The warrior's and paladin's 0.35 was not tried; the threshold is a knob
+for the next search. The GCD the live run no longer spends on it is a small bias for the button, as for the others.
+
 ### The threat curve
 
 **f(x) = E[min(x, D)]** (2026-12-14, the user's choice; `tankscore.ThreatCurve`): D is what the hungriest DPS members
@@ -1023,6 +1069,40 @@ The four-boss errors now match the spread across seeds as they are. Between pres
 hardly helps (the Balanced warrior's gap to the paladin spread 7.7 over the seeds, its two scores 4.7 and 5.1): their
 fights part at the first roll that differs. It helps where builds stay alike, a preset's races and racials and a
 search's candidates, and the paired error is still the right one for a gap.
+
+## Against the logs on the re-tuned presets (2026-12-22)
+
+T-CMP (`orchestration/tankheal_logs_plan/tank_compare.md`, 2026-12-21) ran again on the presets re-searched for boss
+crits and the emergency buttons: `tankbench -dump` of the 12 presets on the four bosses (1,000 fights) into
+`wcltanks.py sim` and `compare`, and the log tanks' own gear and talents on the new Balanced rotation (`wclsim
+-tank-requests`, 300 fights). The logs are the T-CMP cache (Forever, 26 warrior, 13 paladin and 13 bear tank-kills; no
+Warden tanked a log); no new Warcraft Logs points were spent.
+
+White swings on the tank, logs against the log tanks on their own gear with the new Balanced rotation (old in
+brackets):
+
+| Tank | Block, logs → sim | Crit, logs → sim | Dodge, logs → sim |
+|---|---|---|---|
+| Warrior | 51.8 → 56.3 (54.0) | 0.4 → 0.4 (0.0) | 13.3 → 16.9 |
+| Paladin | 33.8 → 44.6 (44.6) | 1.8 → 0.5 (0.0) | 12.1 → 15.7 |
+| Bear | — | 2.9 → 3.2 (0.0) | 21.1 → 27.0 |
+
+The crits now land near the logs ([Forever's boss crit](#forevers-boss-crit)). The warrior blocks more than before
+(Shield Block 6.0 a minute, was 4.6; the logs 8.7), the paladin's Holy Shield gap (T-CMP gap 2) and the dodge gap (gap
+3) are unchanged: neither is a preset choice.
+
+Damage dealt while holding the boss, log against the same tank on its own gear (median; old → new):
+
+| Tank | Log | Own-gear sim, old → new | Ratio, old → new |
+|---|---|---|---|
+| Warrior | 372 | 408 → 379 | 0.89 → 0.88 |
+| Paladin | 274 | 427 → 404 | 0.64 → 0.68 |
+| Bear | 420 | 567 → 540 | 0.69 → 0.78 |
+
+The new presets deal less (the warrior's Heroic Strike 6.5 a minute from 80 Rage, was 10.9, the logs 12.9; the bear's
+Maul 20.3, was 22.8, the logs 16.6), so the execution gap narrows, most for the bear. The rest of T-CMP's casts gap
+stands: real warriors Revenge 8.2 a minute against the sim's 2.7, Sunder 11.5 against 18.4; paladins Holy Strike 7.6
+against 9.3, Consecration 4.9 against 6.7. By the ruling of 2026-12-21 these stay notes: the presets play ideally.
 
 ## Open decisions
 

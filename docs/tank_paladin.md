@@ -293,6 +293,12 @@ The step 1 rules alone, on the old presets: 5,065 / 4,373 / 2,762; the re-tune a
 
 ## The wave 4 re-search (2026-12-21)
 
+**How the shipped presets play (2026-12-22).** Ideal play, every raid buff, each boss at its logs' median kill, the
+stand-in healer and no dispels ([What the shipped presets assume](tank_sim.md#what-the-shipped-presets-assume-2026-12-22)).
+Every preset presses Templar's Bulwark under 25% health in the survival replay, and a Dwarf Stoneform under 60%
+(`tankScoring.stoneformBelow` 0.6: +2.2 ± 0.6 / +5.4 ± 1.7 / +13.9 ± 4.2 on seed 2 against Stoneform on cooldown,
+Max threat / Balanced / Max survival; [Stoneform](tank_sim.md#stoneform-2026-12-22)).
+
 Every preset was searched again after the tank and heal fixes of the Warcraft Logs comparison
 (`orchestration/tankheal_logs_plan`, tank_behavior TB8): raid bosses crit at Classic's rate (Defense counts to 440), and
 Templar's Bulwark is pressed by the survival replay when health drops (`TankScoring.templars_bulwark_below`,
