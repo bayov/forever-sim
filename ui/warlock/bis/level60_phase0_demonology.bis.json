@@ -22,7 +22,8 @@
         "loss": 0,
         "bis": true,
         "enchant": 2544,
-        "note": "General Drakkisath (Upper Blackrock Spire)"
+        "note": "General Drakkisath (Upper Blackrock Spire)",
+        "source": "Upper Blackrock Spire - General Drakkisath"
       },
       {
         "id": 226909,
@@ -30,7 +31,9 @@
         "dps": 927.34,
         "loss": 3.85,
         "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Mask + Robe · end of the Valthalak chain, step gold unknown · or bought from the set vendor after"
+        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Mask + Robe · end of the Valthalak chain, step gold unknown · or bought from the set vendor after",
+        "source": "Dungeon Set 2 quest",
+        "detail": "Dreadmist Mask + Robe · end of the Valthalak chain, step gold unknown · or bought from the set vendor after"
       },
       {
         "id": 14332,
@@ -38,7 +41,9 @@
         "name": "Eternal Crown of Shadow Wrath",
         "dps": 926.46,
         "loss": 4.73,
-        "note": "Random world drop · BoE · also Ghansurok (Hyjal)"
+        "note": "Random world drop · BoE · also Ghansurok (Hyjal)",
+        "source": "World drop",
+        "detail": "BoE · also Ghansurok (Hyjal)"
       },
       {
         "id": 14312,
@@ -46,7 +51,9 @@
         "name": "Celestial Crown of Shadow Wrath",
         "dps": 925.73,
         "loss": 5.46,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10139,
@@ -54,7 +61,9 @@
         "name": "High Councillor's Circlet of Shadow Wrath",
         "dps": 925.73,
         "loss": 5.46,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10250,
@@ -62,7 +71,9 @@
         "name": "Master's Hat of Shadow Wrath",
         "dps": 925.73,
         "loss": 5.46,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14322,
@@ -70,7 +81,9 @@
         "name": "Resplendent Circlet of Shadow Wrath",
         "dps": 925.73,
         "loss": 5.46,
-        "note": "Random world drop · BoE · also Dire Maul"
+        "note": "Random world drop · BoE · also Dire Maul",
+        "source": "World drop",
+        "detail": "BoE · also Dire Maul"
       },
       {
         "id": 14307,
@@ -78,7 +91,9 @@
         "name": "Bonecaster's Crown of Shadow Wrath",
         "dps": 923.55,
         "loss": 7.64,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10219,
@@ -86,7 +101,9 @@
         "name": "Elegant Circlet of Shadow Wrath",
         "dps": 923.55,
         "loss": 7.64,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14293,
@@ -94,7 +111,9 @@
         "name": "Arachnidian Circlet of Shadow Wrath",
         "dps": 922.82,
         "loss": 8.37,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10097,
@@ -102,7 +121,9 @@
         "name": "Councillor's Circlet of Shadow Wrath",
         "dps": 922.82,
         "loss": 8.37,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10175,
@@ -110,61 +131,72 @@
         "name": "Mystical Headwrap of Shadow Wrath",
         "dps": 922.82,
         "loss": 8.37,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 18727,
         "name": "Crimson Felt Hat",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Magistrate Barthilas (Stratholme)"
+        "note": "Magistrate Barthilas (Stratholme)",
+        "source": "Stratholme - Magistrate Barthilas"
       },
       {
         "id": 14111,
         "name": "Felcloth Hood",
         "dps": 921.96,
         "loss": 9.23,
-        "note": "Tailoring 245 · pattern from Scarshield Grunt (Burning Steppes) 6% drop"
+        "note": "Tailoring 245 · pattern from Scarshield Grunt (Burning Steppes) 6% drop",
+        "source": "Tailoring 245",
+        "detail": "pattern from Scarshield Grunt (Burning Steppes) 6% drop"
       },
       {
         "id": 14281,
         "suffix": 1859,
         "name": "Opulent Crown of Shadow Wrath",
         "dps": 920.63,
-        "loss": 10.56
+        "loss": 10.56,
+        "source": "No known source"
       },
       {
         "id": 276877,
         "name": "Brewmancer Nightcap",
         "dps": 920.63,
-        "loss": 10.56
+        "loss": 10.56,
+        "source": "Blackrock Depths"
       },
       {
         "id": 9940,
         "suffix": 1858,
         "name": "Abjurer's Hood of Shadow Wrath",
         "dps": 919.18,
-        "loss": 12.01
+        "loss": 12.01,
+        "source": "No known source"
       },
       {
         "id": 10061,
         "suffix": 1858,
         "name": "Duskwoven Turban of Shadow Wrath",
         "dps": 919.18,
-        "loss": 12.01
+        "loss": 12.01,
+        "source": "No known source"
       },
       {
         "id": 13390,
         "name": "The Postmaster's Band",
         "dps": 916.99,
         "loss": 14.2,
-        "note": "Postmaster Malown (Stratholme)"
+        "note": "Postmaster Malown (Stratholme)",
+        "source": "Stratholme - Postmaster Malown"
       },
       {
         "id": 15999,
         "name": "Spellpower Goggles Xtreme Plus",
         "dps": 916.28,
-        "loss": 14.91
+        "loss": 14.91,
+        "source": "Engineering"
       },
       {
         "id": 280072,
@@ -172,33 +204,40 @@
         "dps": 916.14,
         "loss": 15.05,
         "avail": "doubtful",
-        "note": "Unbound Spirit · Blackmaw Hold · not in guides yet"
+        "note": "Unbound Spirit · Blackmaw Hold · not in guides yet",
+        "source": "Blackmaw Hold - Unbound Spirit",
+        "caveat": "unconfirmed"
       },
       {
         "id": 10041,
         "name": "Dreamweave Circlet",
         "dps": 915.86,
         "loss": 15.33,
-        "note": "Tailoring 205 · taught by the trainer"
+        "note": "Tailoring 205 · taught by the trainer",
+        "source": "Tailoring 205",
+        "detail": "taught by the trainer"
       },
       {
         "id": 16698,
         "name": "Dreadmist Mask",
         "dps": 915.39,
         "loss": 15.8,
-        "note": "Darkmaster Gandling (Scholomance)"
+        "note": "Darkmaster Gandling (Scholomance)",
+        "source": "Scholomance - Darkmaster Gandling"
       },
       {
         "id": 16686,
         "name": "Magister's Crown",
         "dps": 914.96,
-        "loss": 16.23
+        "loss": 16.23,
+        "source": "Scholomance - Darkmaster Gandling"
       },
       {
         "id": 284065,
         "name": "Crown of Maldazzar",
         "dps": 914.08,
-        "loss": 17.11
+        "loss": 17.11,
+        "source": "No known source"
       }
     ],
     "neck": [
@@ -209,27 +248,32 @@
         "loss": 0,
         "bis": true,
         "enchant": 1249057,
-        "note": "price restored 2026-11-24 (warlock step 4): the Enhancement price pass of 5e556ff1e dropped it, not being on that list"
+        "note": "price restored 2026-11-24 (warlock step 4): the Enhancement price pass of 5e556ff1e dropped it, not being on that list",
+        "source": "Stratholme - Cannon Master Willey"
       },
       {
         "id": 19426,
         "name": "Orb of the Darkmoon",
         "dps": 930.76,
         "loss": 0.43,
-        "note": "Quest: 1200 Tickets - Orb of the Darkmoon · Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11"
+        "note": "Quest: 1200 Tickets - Orb of the Darkmoon · Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11",
+        "source": "Quest: 1200 Tickets - Orb of the Darkmoon",
+        "detail": "Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11"
       },
       {
         "id": 18691,
         "name": "Dark Advisor's Pendant",
         "dps": 929.08,
         "loss": 2.11,
-        "note": "Drop: Vectus, Scholomance"
+        "note": "Drop: Vectus, Scholomance",
+        "source": "Scholomance - Vectus"
       },
       {
         "id": 12103,
         "name": "Star of Mystaria",
         "dps": 928.73,
-        "loss": 2.46
+        "loss": 2.46,
+        "source": "Stratholme - Balnazzar"
       },
       {
         "id": 275736,
@@ -237,7 +281,8 @@
         "dps": 926.68,
         "loss": 4.51,
         "avail": "doubtful",
-        "note": "Quest: Work Well Done"
+        "note": "Quest: Work Well Done",
+        "source": "Quest: Work Well Done"
       },
       {
         "id": 14558,
@@ -246,41 +291,54 @@
         "loss": 4.87,
         "unsourced": true,
         "avail": "doubtful",
-        "note": "Classic world drop · Forever source unknown · Forever item with no source on wowhead yet"
+        "note": "Classic world drop · Forever source unknown · Forever item with no source on wowhead yet",
+        "source": "World drop",
+        "caveat": "Forever source unknown"
       },
       {
         "id": 22149,
         "name": "Beads of Ogre Mojo",
         "dps": 925.6,
         "loss": 5.59,
-        "note": "Quest: Falrin's Vendetta · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Quest: Falrin's Vendetta · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Quest: Falrin's Vendetta",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 287035,
         "name": "Demon Worshipper's Necklace",
         "dps": 925.39,
         "loss": 5.8,
-        "note": "On AH ~20g"
+        "note": "On AH ~20g",
+        "source": "Auction House",
+        "caveat": "~20g"
       },
       {
         "id": 22150,
         "name": "Beads of Ogre Might",
         "dps": 924.62,
         "loss": 6.57,
-        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
+        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain",
+        "source": "Quest: Falrin's Vendetta",
+        "detail": "Dire Maul · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
       },
       {
         "id": 22340,
         "name": "Pendant of Celerity",
         "dps": 924.62,
         "loss": 6.57,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Lord Valthalak",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 276740,
         "name": "Sentimental Locket",
         "dps": 924.62,
-        "loss": 6.57
+        "loss": 6.57,
+        "source": "World drop"
       },
       {
         "id": 270126,
@@ -288,7 +346,9 @@
         "dps": 924.38,
         "loss": 6.81,
         "avail": "doubtful",
-        "note": "Quest: Operation: Death to Angerforge (Horde), Blackrock Depths"
+        "note": "Quest: Operation: Death to Angerforge (Horde), Blackrock Depths",
+        "source": "Quest: Operation: Death to Angerforge",
+        "detail": "Horde · Blackrock Depths"
       },
       {
         "id": 284097,
@@ -296,34 +356,41 @@
         "dps": 924.1,
         "loss": 7.09,
         "unsourced": true,
-        "note": "Forever item with no source on wowhead yet"
+        "note": "Forever item with no source on wowhead yet",
+        "source": "No known source"
       },
       {
         "id": 12929,
         "name": "Emberfury Talisman",
         "dps": 923.89,
         "loss": 7.3,
-        "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire"
+        "note": "Drop: Pyroguard Emberseer, Upper Blackrock Spire",
+        "source": "Upper Blackrock Spire - Pyroguard Emberseer"
       },
       {
         "id": 18317,
         "name": "Tempest Talisman",
         "dps": 923.79,
-        "loss": 7.4
+        "loss": 7.4,
+        "source": "Dire Maul - Hydrospawn"
       },
       {
         "id": 1443,
         "name": "Jeweled Amulet of Cainwyn",
         "dps": 923.55,
         "loss": 7.64,
-        "note": "On AH ~125g"
+        "note": "On AH ~125g",
+        "source": "Auction House",
+        "caveat": "~125g"
       },
       {
         "id": 15856,
         "name": "Archlight Talisman",
         "dps": 923.5,
         "loss": 7.69,
-        "note": "Quest: Hidden Treasures, Eastern Plaguelands"
+        "note": "Quest: Hidden Treasures, Eastern Plaguelands",
+        "source": "Quest: Hidden Treasures",
+        "detail": "Eastern Plaguelands"
       },
       {
         "id": 274384,
@@ -331,21 +398,24 @@
         "dps": 923.46,
         "loss": 7.73,
         "avail": "doubtful",
-        "note": "Quest: Soldier's Solace"
+        "note": "Quest: Soldier's Solace",
+        "source": "Quest: Soldier's Solace"
       },
       {
         "id": 18723,
         "name": "Animated Chain Necklace",
         "dps": 922.84,
         "loss": 8.35,
-        "note": "Drop: Ramstein the Gorger, Stratholme"
+        "note": "Drop: Ramstein the Gorger, Stratholme",
+        "source": "Stratholme - Ramstein the Gorger"
       },
       {
         "id": 281636,
         "name": "Museum Keeper's Chain",
         "dps": 922.77,
         "loss": 8.42,
-        "note": "Quest: Greater Friend of the Library (Forever quest, giver not in our data)"
+        "note": "Quest: Greater Friend of the Library (Forever quest, giver not in our data)",
+        "source": "Quest: Greater Friend of the Library"
       },
       {
         "id": 12048,
@@ -353,7 +423,8 @@
         "name": "Prismatic Pendant of the Elder",
         "dps": 922.18,
         "loss": 9.01,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 279833,
@@ -367,7 +438,9 @@
             "loss": 1.7
           }
         ],
-        "note": "Quest: Thrall Needs to Know (Horde)"
+        "note": "Quest: Thrall Needs to Know (Horde)",
+        "source": "Quest: Thrall Needs to Know",
+        "detail": "Horde"
       },
       {
         "id": 281281,
@@ -375,7 +448,8 @@
         "dps": 921.84,
         "loss": 9.35,
         "avail": "doubtful",
-        "note": "Quest: Halt the Hail"
+        "note": "Quest: Halt the Hail",
+        "source": "Quest: Halt the Hail"
       },
       {
         "id": 12036,
@@ -383,7 +457,9 @@
         "name": "Granite Necklace of the Elder",
         "dps": 921.5,
         "loss": 9.69,
-        "note": "Random world drop · other suffixes on AH ~5.8g"
+        "note": "Random world drop · other suffixes on AH ~5.8g",
+        "source": "World drop",
+        "detail": "other suffixes on AH ~5.8g"
       },
       {
         "id": 12046,
@@ -391,7 +467,8 @@
         "name": "Jungle Necklace of the Elder",
         "dps": 921.5,
         "loss": 9.69,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       }
     ],
     "shoulder": [
@@ -402,7 +479,10 @@
         "loss": 0,
         "bis": true,
         "avail": "doubtful",
-        "note": "Needs Tailoring to wear, the search checks it · Meilosh · Mantle of the Timbermaw (Loom blueprint unseen) + Mooncloth + 25 Winterfall Spirit Beads · the Loom blueprint is unsure, used by standards 42"
+        "note": "Needs Tailoring to wear, the search checks it · Meilosh · Mantle of the Timbermaw (Loom blueprint unseen) + Mooncloth + 25 Winterfall Spirit Beads · the Loom blueprint is unsure, used by standards 42",
+        "source": "Meilosh",
+        "caveat": "needs Tailoring · no station yet",
+        "detail": "Mantle of the Timbermaw (Loom blueprint unseen) + Mooncloth + 25 Winterfall Spirit Beads"
       },
       {
         "id": 19050,
@@ -410,7 +490,10 @@
         "dps": 923.89,
         "loss": 7.3,
         "avail": "doubtful",
-        "note": "BoE · Loom + Timbermaw Revered · station blueprint not seen dropping yet · not on our AH yet"
+        "note": "BoE · Loom + Timbermaw Revered · station blueprint not seen dropping yet · not on our AH yet",
+        "source": "Tailoring",
+        "caveat": "no station yet · not on AH yet",
+        "detail": "BoE · Loom + Timbermaw Revered"
       },
       {
         "id": 14335,
@@ -418,7 +501,9 @@
         "name": "Eternal Spaulders of Shadow Wrath",
         "dps": 922.48,
         "loss": 8.71,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10142,
@@ -426,7 +511,9 @@
         "name": "High Councillor's Mantle of Shadow Wrath",
         "dps": 922.48,
         "loss": 8.71,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10253,
@@ -434,7 +521,9 @@
         "name": "Master's Mantle of Shadow Wrath",
         "dps": 922.48,
         "loss": 8.71,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14325,
@@ -442,7 +531,9 @@
         "name": "Resplendent Epaulets of Shadow Wrath",
         "dps": 922.48,
         "loss": 8.71,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14316,
@@ -450,7 +541,9 @@
         "name": "Celestial Pauldrons of Shadow Wrath",
         "dps": 921.75,
         "loss": 9.44,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10210,
@@ -458,27 +551,34 @@
         "name": "Elegant Mantle of Shadow Wrath",
         "dps": 921.75,
         "loss": 9.44,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14112,
         "name": "Felcloth Shoulders",
         "dps": 920.67,
         "loss": 10.52,
-        "note": "Tailoring 265 · pattern from Gruff (Un'Goro) 6% drop · or Quel'Lithien Protector (Eastern Plaguelands)"
+        "note": "Tailoring 265 · pattern from Gruff (Un'Goro) 6% drop · or Quel'Lithien Protector (Eastern Plaguelands)",
+        "source": "Tailoring 265",
+        "detail": "pattern from Gruff (Un'Goro) 6% drop · or Quel'Lithien Protector (Eastern Plaguelands)"
       },
       {
         "id": 19059,
         "name": "Argent Shoulders",
         "dps": 920.05,
         "loss": 11.14,
-        "note": "Tailoring 290 · pattern ~40g from Argent Dawn quartermasters, Revered · 5 Mooncloth"
+        "note": "Tailoring 290 · pattern ~40g from Argent Dawn quartermasters, Revered · 5 Mooncloth",
+        "source": "Tailoring 290",
+        "detail": "pattern ~40g from Argent Dawn quartermasters, Revered · 5 Mooncloth"
       },
       {
         "id": 18681,
         "name": "Burial Shawl",
         "dps": 919.71,
-        "loss": 11.48
+        "loss": 11.48,
+        "source": "Scholomance - Instructor Malicia +5 more"
       },
       {
         "id": 14298,
@@ -486,7 +586,9 @@
         "name": "Bonecaster's Spaulders of Shadow Wrath",
         "dps": 919.57,
         "loss": 11.62,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10100,
@@ -494,7 +596,9 @@
         "name": "Councillor's Shoulders of Shadow Wrath",
         "dps": 919.57,
         "loss": 11.62,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10172,
@@ -502,66 +606,78 @@
         "name": "Mystical Mantle of Shadow Wrath",
         "dps": 919.57,
         "loss": 11.62,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14296,
         "suffix": 1853,
         "name": "Arachnidian Pauldrons of Shadow Wrath",
         "dps": 918.11,
-        "loss": 13.08
+        "loss": 13.08,
+        "source": "No known source"
       },
       {
         "id": 18720,
         "name": "Shroud of the Nathrezim",
         "dps": 917.75,
         "loss": 13.44,
-        "note": "Hel'nurath (Dire Maul East, summoned)"
+        "note": "Hel'nurath (Dire Maul East, summoned)",
+        "source": "Dire Maul East - Hel'nurath"
       },
       {
         "id": 10063,
         "suffix": 1852,
         "name": "Duskwoven Amice of Shadow Wrath",
         "dps": 917.38,
-        "loss": 13.81
+        "loss": 13.81,
+        "source": "No known source"
       },
       {
         "id": 14278,
         "suffix": 1852,
         "name": "Opulent Mantle of Shadow Wrath",
         "dps": 917.38,
-        "loss": 13.81
+        "loss": 13.81,
+        "source": "No known source"
       },
       {
         "id": 22412,
         "name": "Thuzadin Mantle",
         "dps": 917.07,
-        "loss": 14.12
+        "loss": 14.12,
+        "source": "Stratholme - Baron Rivendare"
       },
       {
         "id": 13374,
         "name": "Soulstealer Mantle",
         "dps": 916.58,
-        "loss": 14.61
+        "loss": 14.61,
+        "source": "Stratholme - Ramstein the Gorger"
       },
       {
         "id": 14538,
         "name": "Deadwalker Mantle",
         "dps": 916.44,
-        "loss": 14.75
+        "loss": 14.75,
+        "source": "Scholomance - Rattlegore"
       },
       {
         "id": 272103,
         "name": "Darkspear Shoulderpads",
         "dps": 916.28,
         "loss": 14.91,
-        "note": "Darkspear Raiders Revered · Revered per the item data · Creeg Bothunk (Barrens)"
+        "note": "Darkspear Raiders Revered · Revered per the item data · Creeg Bothunk (Barrens)",
+        "source": "Darkspear Raiders Revered",
+        "detail": "Revered per the item data · Creeg Bothunk (Barrens)"
       },
       {
         "id": 17732,
         "name": "Rotgrip Mantle",
         "dps": 915.61,
-        "loss": 15.58
+        "loss": 15.58,
+        "source": "Maraudon - Rotgrip"
       },
       {
         "id": 20176,
@@ -569,14 +685,18 @@
         "dps": 915.58,
         "loss": 15.61,
         "avail": "doubtful",
-        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed",
+        "source": "Defilers Exalted",
+        "caveat": "AB unconfirmed",
+        "detail": "Rutherford Twing"
       },
       {
         "id": 11624,
         "name": "Kentic Amice",
         "dps": 915.36,
         "loss": 15.83,
-        "note": "High Interrogator Gerstahn (Blackrock Depths)"
+        "note": "High Interrogator Gerstahn (Blackrock Depths)",
+        "source": "Blackrock Depths - High Interrogator Gerstahn"
       }
     ],
     "back": [
@@ -586,7 +706,9 @@
         "dps": 931.19,
         "loss": 0,
         "bis": true,
-        "note": "Pix Xizzix · 75 Reals"
+        "note": "Pix Xizzix · 75 Reals",
+        "source": "Pix Xizzix",
+        "caveat": "75 Reals"
       },
       {
         "id": 279269,
@@ -594,7 +716,10 @@
         "dps": 925.35,
         "loss": 5.84,
         "avail": "doubtful",
-        "note": "Tailoring 300 · pattern (279318) has no known source · its sibling crafts (Robes of Fiery Devastation, Rime-encrusted Boots) need raid essence"
+        "note": "Tailoring 300 · pattern (279318) has no known source · its sibling crafts (Robes of Fiery Devastation, Rime-encrusted Boots) need raid essence",
+        "source": "Tailoring 300",
+        "caveat": "recipe source unknown",
+        "detail": "its sibling crafts (Robes of Fiery Devastation, Rime-encrusted Boots) need raid essence"
       },
       {
         "id": 13386,
@@ -602,7 +727,8 @@
         "name": "Archivist Cape of Shadow Wrath",
         "dps": 923.74,
         "loss": 7.45,
-        "note": "Drop: Archivist Galford, Stratholme"
+        "note": "Drop: Archivist Galford, Stratholme",
+        "source": "Stratholme - Archivist Galford"
       },
       {
         "id": 10258,
@@ -610,7 +736,9 @@
         "name": "Adventurer's Cape of Shadow Wrath",
         "dps": 923.29,
         "loss": 7.9,
-        "note": "Random world drop · other suffixes on AH ~2.6g"
+        "note": "Random world drop · other suffixes on AH ~2.6g",
+        "source": "World drop",
+        "detail": "other suffixes on AH ~2.6g"
       },
       {
         "id": 14331,
@@ -618,7 +746,8 @@
         "name": "Eternal Cloak of Shadow Wrath",
         "dps": 923.29,
         "loss": 7.9,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10138,
@@ -626,7 +755,8 @@
         "name": "High Councillor's Cloak of Shadow Wrath",
         "dps": 923.29,
         "loss": 7.9,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10249,
@@ -634,7 +764,8 @@
         "name": "Master's Cloak of Shadow Wrath",
         "dps": 923.29,
         "loss": 7.9,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10267,
@@ -642,7 +773,8 @@
         "name": "Masterwork Cape of Shadow Wrath",
         "dps": 923.29,
         "loss": 7.9,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15437,
@@ -650,7 +782,8 @@
         "name": "Supreme Cape of Shadow Wrath",
         "dps": 923.29,
         "loss": 7.9,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10212,
@@ -658,7 +791,8 @@
         "name": "Elegant Cloak of Shadow Wrath",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15671,
@@ -666,7 +800,8 @@
         "name": "Magnificent Cloak of Shadow Wrath",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10159,
@@ -674,7 +809,8 @@
         "name": "Mercurial Cloak of Shadow Wrath",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10148,
@@ -682,7 +818,8 @@
         "name": "Mighty Cloak of Shadow Wrath",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10224,
@@ -690,14 +827,16 @@
         "name": "Nightshade Cloak of Shadow Wrath",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 14321,
         "suffix": 1850,
         "name": "Resplendent Cloak of Shadow Wrath",
         "dps": 922.56,
-        "loss": 8.63
+        "loss": 8.63,
+        "source": "No known source"
       },
       {
         "id": 15681,
@@ -705,14 +844,16 @@
         "name": "Triumphant Cloak of Shadow Wrath",
         "dps": 922.56,
         "loss": 8.63,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 14300,
         "suffix": 1849,
         "name": "Bonecaster's Cape of Shadow Wrath",
         "dps": 921.83,
-        "loss": 9.36
+        "loss": 9.36,
+        "source": "World drop"
       },
       {
         "id": 14313,
@@ -720,7 +861,8 @@
         "name": "Celestial Cape of Shadow Wrath",
         "dps": 921.83,
         "loss": 9.36,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10098,
@@ -728,7 +870,8 @@
         "name": "Councillor's Cloak of Shadow Wrath",
         "dps": 921.83,
         "loss": 9.36,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10231,
@@ -736,39 +879,45 @@
         "name": "Engraved Cape of Shadow Wrath",
         "dps": 921.83,
         "loss": 9.36,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 18350,
         "name": "Amplifying Cloak",
         "dps": 920.75,
         "loss": 10.44,
-        "note": "Drop: Magister Kalendris, Dire Maul"
+        "note": "Drop: Magister Kalendris, Dire Maul",
+        "source": "Dire Maul - Magister Kalendris"
       },
       {
         "id": 11623,
         "name": "Spritecaster Cape",
         "dps": 920.07,
         "loss": 11.12,
-        "note": "Houndmaster Grebmar (Blackrock Depths)"
+        "note": "Houndmaster Grebmar (Blackrock Depths)",
+        "source": "Blackrock Depths - Houndmaster Grebmar"
       },
       {
         "id": 15421,
         "name": "Shroud of the Exile",
         "dps": 919.89,
-        "loss": 11.3
+        "loss": 11.3,
+        "source": "Quest: In Dreams"
       },
       {
         "id": 18510,
         "name": "Hide of the Wild",
         "dps": 919.85,
-        "loss": 11.34
+        "loss": 11.34,
+        "source": "Leatherworking"
       },
       {
         "id": 19121,
         "name": "Deep Woodlands Cloak",
         "dps": 918.72,
-        "loss": 12.47
+        "loss": 12.47,
+        "source": "Quest: Wanted: Vile Priestess Hexx and Her Minions"
       }
     ],
     "chest": [
@@ -779,14 +928,19 @@
         "loss": 0,
         "bis": true,
         "enchant": 1254966,
-        "note": "Tailoring 295 · pattern from Darkmaster Gandling (Scholomance) 9% drop · BoP · warlock only · 40 Felcloth and 20 Demonic Rune"
+        "note": "Tailoring 295 · pattern from Darkmaster Gandling (Scholomance) 9% drop · BoP · warlock only · 40 Felcloth and 20 Demonic Rune",
+        "source": "Tailoring 295",
+        "caveat": "warlock only",
+        "detail": "pattern from Darkmaster Gandling (Scholomance) 9% drop · BoP · 40 Felcloth and 20 Demonic Rune"
       },
       {
         "id": 14136,
         "name": "Robe of Winter Night",
         "dps": 928.67,
         "loss": 2.52,
-        "note": "Tailoring 245 · pattern from Cobalt Mageweaver (Winterspring) 0.8% drop · BoP · 12 Felcloth, 10 Runecloth bolts and elemental essences"
+        "note": "Tailoring 245 · pattern from Cobalt Mageweaver (Winterspring) 0.8% drop · BoP · 12 Felcloth, 10 Runecloth bolts and elemental essences",
+        "source": "Tailoring 245",
+        "detail": "pattern from Cobalt Mageweaver (Winterspring) 0.8% drop · BoP · 12 Felcloth, 10 Runecloth bolts and elemental essences"
       },
       {
         "id": 280057,
@@ -794,7 +948,9 @@
         "dps": 928.38,
         "loss": 2.81,
         "avail": "doubtful",
-        "note": "Impaan the Imprisoner · Blackmaw Hold · not in guides yet"
+        "note": "Impaan the Imprisoner · Blackmaw Hold · not in guides yet",
+        "source": "Blackmaw Hold - Impaan the Imprisoner",
+        "caveat": "unconfirmed"
       },
       {
         "id": 14328,
@@ -803,7 +959,9 @@
         "dps": 926.12,
         "loss": 5.07,
         "unsourced": true,
-        "note": "Random world drop · BoE · Forever item with no source on wowhead yet"
+        "note": "Random world drop · BoE · Forever item with no source on wowhead yet",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14336,
@@ -811,7 +969,9 @@
         "name": "Eternal Wraps of Shadow Wrath",
         "dps": 926.12,
         "loss": 5.07,
-        "note": "Random world drop · BoE · also Azuregos"
+        "note": "Random world drop · BoE · also Azuregos",
+        "source": "World drop",
+        "detail": "BoE · also Azuregos"
       },
       {
         "id": 10143,
@@ -819,7 +979,9 @@
         "name": "High Councillor's Robe of Shadow Wrath",
         "dps": 926.12,
         "loss": 5.07,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10135,
@@ -827,7 +989,9 @@
         "name": "High Councillor's Tunic of Shadow Wrath",
         "dps": 926.12,
         "loss": 5.07,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10254,
@@ -835,7 +999,9 @@
         "name": "Master's Robe of Shadow Wrath",
         "dps": 926.12,
         "loss": 5.07,
-        "note": "Random world drop · BoE · also Eternium Lockbox"
+        "note": "Random world drop · BoE · also Eternium Lockbox",
+        "source": "World drop",
+        "detail": "BoE · also Eternium Lockbox"
       },
       {
         "id": 10246,
@@ -843,7 +1009,9 @@
         "name": "Master's Vest of Shadow Wrath",
         "dps": 926.12,
         "loss": 5.07,
-        "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)"
+        "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)",
+        "source": "World drop",
+        "detail": "BoE · also General Drakkisath (Upper Blackrock Spire)"
       },
       {
         "id": 14317,
@@ -851,7 +1019,9 @@
         "name": "Celestial Silk Robes of Shadow Wrath",
         "dps": 925.39,
         "loss": 5.8,
-        "note": "Random world drop · BoE · also Dire Maul"
+        "note": "Random world drop · BoE · also Dire Maul",
+        "source": "World drop",
+        "detail": "BoE · also Dire Maul"
       },
       {
         "id": 14308,
@@ -859,14 +1029,17 @@
         "name": "Celestial Tunic of Shadow Wrath",
         "dps": 925.39,
         "loss": 5.8,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10215,
         "suffix": 1864,
         "name": "Elegant Robes of Shadow Wrath",
         "dps": 925.39,
-        "loss": 5.8
+        "loss": 5.8,
+        "source": "No known source"
       },
       {
         "id": 10218,
@@ -874,7 +1047,9 @@
         "name": "Elegant Tunic of Shadow Wrath",
         "dps": 925.39,
         "loss": 5.8,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14326,
@@ -882,7 +1057,9 @@
         "name": "Resplendent Robes of Shadow Wrath",
         "dps": 925.39,
         "loss": 5.8,
-        "note": "Random world drop · BoE · also Dire Maul"
+        "note": "Random world drop · BoE · also Dire Maul",
+        "source": "World drop",
+        "detail": "BoE · also Dire Maul"
       },
       {
         "id": 14318,
@@ -891,14 +1068,16 @@
         "dps": 925.39,
         "loss": 5.8,
         "unsourced": true,
-        "note": "Forever item with no source on wowhead yet"
+        "note": "Forever item with no source on wowhead yet",
+        "source": "No known source"
       },
       {
         "id": 14303,
         "suffix": 1862,
         "name": "Bonecaster's Shroud of Shadow Wrath",
         "dps": 923.18,
-        "loss": 8.01
+        "loss": 8.01,
+        "source": "No known source"
       },
       {
         "id": 14306,
@@ -906,61 +1085,71 @@
         "name": "Bonecaster's Vest of Shadow Wrath",
         "dps": 923.18,
         "loss": 8.01,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10102,
         "suffix": 1862,
         "name": "Councillor's Robes of Shadow Wrath",
         "dps": 923.18,
-        "loss": 8.01
+        "loss": 8.01,
+        "source": "World drop"
       },
       {
         "id": 10104,
         "suffix": 1862,
         "name": "Councillor's Tunic of Shadow Wrath",
         "dps": 923.18,
-        "loss": 8.01
+        "loss": 8.01,
+        "source": "No known source"
       },
       {
         "id": 10181,
         "suffix": 1862,
         "name": "Mystical Armor of Shadow Wrath",
         "dps": 923.18,
-        "loss": 8.01
+        "loss": 8.01,
+        "source": "No known source"
       },
       {
         "id": 14106,
         "name": "Felcloth Robe",
         "dps": 922.44,
-        "loss": 8.75
+        "loss": 8.75,
+        "source": "Tailoring"
       },
       {
         "id": 18385,
         "name": "Robe of Everlasting Night",
         "dps": 920.57,
         "loss": 10.62,
-        "note": "Immol'thar (Dire Maul West)"
+        "note": "Immol'thar (Dire Maul West)",
+        "source": "Dire Maul West - Immol'thar"
       },
       {
         "id": 13314,
         "name": "Alanna's Embrace",
         "dps": 916.98,
-        "loss": 14.21
+        "loss": 14.21,
+        "source": "Scholomance - Ras Frostwhisper"
       },
       {
         "id": 13388,
         "name": "The Postmaster's Tunic",
         "dps": 915.13,
         "loss": 16.06,
-        "note": "Postmaster Malown (Stratholme)"
+        "note": "Postmaster Malown (Stratholme)",
+        "source": "Stratholme - Postmaster Malown"
       },
       {
         "id": 11924,
         "name": "Robes of the Royal Crown",
         "dps": 913.99,
         "loss": 17.2,
-        "note": "Emperor Dagran Thaurissan · Blackrock Depths"
+        "note": "Emperor Dagran Thaurissan · Blackrock Depths",
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
       }
     ],
     "wrist": [
@@ -971,14 +1160,16 @@
         "loss": 0,
         "bis": true,
         "enchant": 1220624,
-        "note": "Warsong Gulch Exalted"
+        "note": "Warsong Gulch Exalted",
+        "source": "Warsong Gulch Exalted"
       },
       {
         "id": 19596,
         "name": "Dryad's Wrist Bindings",
         "dps": 929.47,
         "loss": 1.72,
-        "note": "Warsong Gulch Exalted"
+        "note": "Warsong Gulch Exalted",
+        "source": "Warsong Gulch Exalted"
       },
       {
         "id": 10213,
@@ -986,7 +1177,9 @@
         "name": "Elegant Bracers of Shadow Wrath",
         "dps": 929.31,
         "loss": 1.88,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14330,
@@ -994,7 +1187,9 @@
         "name": "Eternal Bindings of Shadow Wrath",
         "dps": 929.31,
         "loss": 1.88,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 11766,
@@ -1002,7 +1197,8 @@
         "name": "Flameweave Cuffs of Shadow Wrath",
         "dps": 929.31,
         "loss": 1.88,
-        "note": "Lord Incendius (Blackrock Depths)"
+        "note": "Lord Incendius (Blackrock Depths)",
+        "source": "Blackrock Depths - Lord Incendius"
       },
       {
         "id": 10136,
@@ -1010,7 +1206,9 @@
         "name": "High Councillor's Bracers of Shadow Wrath",
         "dps": 929.31,
         "loss": 1.88,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10248,
@@ -1018,7 +1216,9 @@
         "name": "Master's Bracers of Shadow Wrath",
         "dps": 929.31,
         "loss": 1.88,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 13409,
@@ -1026,7 +1226,8 @@
         "name": "Tearfall Bracers of Shadow Wrath",
         "dps": 929.31,
         "loss": 1.88,
-        "note": "The Unforgiven (Stratholme)"
+        "note": "The Unforgiven (Stratholme)",
+        "source": "Stratholme - The Unforgiven"
       },
       {
         "id": 14311,
@@ -1034,7 +1235,9 @@
         "name": "Celestial Bindings of Shadow Wrath",
         "dps": 928.58,
         "loss": 2.61,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14320,
@@ -1042,7 +1245,9 @@
         "name": "Resplendent Bracelets of Shadow Wrath",
         "dps": 928.58,
         "loss": 2.61,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14301,
@@ -1050,7 +1255,9 @@
         "name": "Bonecaster's Bindings of Shadow Wrath",
         "dps": 927.84,
         "loss": 3.35,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10096,
@@ -1058,53 +1265,62 @@
         "name": "Councillor's Cuffs of Shadow Wrath",
         "dps": 927.84,
         "loss": 3.35,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10173,
         "suffix": 1849,
         "name": "Mystical Bracers of Shadow Wrath",
         "dps": 927.84,
-        "loss": 3.35
+        "loss": 3.35,
+        "source": "No known source"
       },
       {
         "id": 14291,
         "suffix": 1848,
         "name": "Arachnidian Bracelets of Shadow Wrath",
         "dps": 926.37,
-        "loss": 4.82
+        "loss": 4.82,
+        "source": "World drop"
       },
       {
         "id": 10059,
         "suffix": 1848,
         "name": "Duskwoven Bracers of Shadow Wrath",
         "dps": 926.37,
-        "loss": 4.82
+        "loss": 4.82,
+        "source": "World drop"
       },
       {
         "id": 254067,
         "name": "Netherpearl Cuffs",
         "dps": 924.99,
-        "loss": 6.2
+        "loss": 6.2,
+        "source": "Tailoring"
       },
       {
         "id": 18497,
         "name": "Sublime Wristguards",
         "dps": 924.76,
         "loss": 6.43,
-        "note": "Guard Mol'dar and Guard Slip'kik (Dire Maul North)"
+        "note": "Guard Mol'dar and Guard Slip'kik (Dire Maul North)",
+        "source": "Dire Maul North - Guard Mol'dar and Guard Slip'kik"
       },
       {
         "id": 284104,
         "name": "Cultist's Cuffs",
         "dps": 924.14,
-        "loss": 7.05
+        "loss": 7.05,
+        "source": "World drop"
       },
       {
         "id": 11962,
         "name": "Manacle Cuffs",
         "dps": 923.66,
-        "loss": 7.53
+        "loss": 7.53,
+        "source": "Quest: The Love Potion"
       },
       {
         "id": 254123,
@@ -1112,27 +1328,33 @@
         "dps": 923.32,
         "loss": 7.87,
         "avail": "doubtful",
-        "note": "Tailoring 250 · pattern from Pexmit (10g) · Quest: Threading a Solution (Hyjal)"
+        "note": "Tailoring 250 · pattern from Pexmit (10g) · Quest: Threading a Solution (Hyjal)",
+        "source": "Tailoring 250",
+        "detail": "pattern from Pexmit (10g) · Quest: Threading a Solution (Hyjal)"
       },
       {
         "id": 12626,
         "name": "Funeral Cuffs",
         "dps": 921.86,
-        "loss": 9.33
+        "loss": 9.33,
+        "source": "Blackrock Spire - Shadow Hunter Vosh'gajin"
       },
       {
         "id": 226907,
         "name": "Deathmist Bracers",
         "dps": 921.55,
         "loss": 9.64,
-        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Bracers (BoE) + 15 Silithus Venom Samples + 20g, like the Five Thunders bracer quest · or bought from the set vendor after"
+        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Bracers (BoE) + 15 Silithus Venom Samples + 20g, like the Five Thunders bracer quest · or bought from the set vendor after",
+        "source": "Dungeon Set 2 quest",
+        "detail": "Dreadmist Bracers (BoE) + 15 Silithus Venom Samples + 20g, like the Five Thunders bracer quest · or bought from the set vendor after"
       },
       {
         "id": 12546,
         "name": "Aristocratic Cuffs",
         "dps": 921.44,
         "loss": 9.75,
-        "note": "Trash (Blackrock Depths)"
+        "note": "Trash (Blackrock Depths)",
+        "source": "Blackrock Depths - Trash"
       },
       {
         "id": 254131,
@@ -1140,14 +1362,18 @@
         "dps": 921.22,
         "loss": 9.97,
         "avail": "doubtful",
-        "note": "Tailoring 255 · pattern 0.8% drop from Tortured Druid (Silithus), one drop sample only"
+        "note": "Tailoring 255 · pattern 0.8% drop from Tortured Druid (Silithus), one drop sample only",
+        "source": "Tailoring 255",
+        "detail": "pattern 0.8% drop from Tortured Druid (Silithus), one drop sample only"
       },
       {
         "id": 14629,
         "name": "Necropile Cuffs",
         "dps": 920.99,
         "loss": 10.2,
-        "note": "Scholomance bosses (Necropile set)"
+        "note": "Scholomance bosses (Necropile set)",
+        "source": "Scholomance bosses",
+        "detail": "Necropile set"
       }
     ],
     "hands": [
@@ -1156,7 +1382,9 @@
         "name": "Deathmist Wraps",
         "dps": 931.47,
         "loss": -0.28,
-        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Wraps + Dreadmist Belt · after the 20g bracer quest, like the Five Thunders gloves and belt quest · or bought from the set vendor after"
+        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Wraps + Dreadmist Belt · after the 20g bracer quest, like the Five Thunders gloves and belt quest · or bought from the set vendor after",
+        "source": "Dungeon Set 2 quest",
+        "detail": "Dreadmist Wraps + Dreadmist Belt · after the 20g bracer quest, like the Five Thunders gloves and belt quest · or bought from the set vendor after"
       },
       {
         "id": 18407,
@@ -1165,7 +1393,9 @@
         "loss": 0,
         "bis": true,
         "enchant": 1254966,
-        "note": "Tailoring 280 · pattern from Knot Thimblejack's Cache (Dire Maul) 16% · BoP · 12 Runecloth bolts · 20 Felcloth · 8 Essence of Undeath"
+        "note": "Tailoring 280 · pattern from Knot Thimblejack's Cache (Dire Maul) 16% · BoP · 12 Runecloth bolts · 20 Felcloth · 8 Essence of Undeath",
+        "source": "Tailoring 280",
+        "detail": "pattern from Knot Thimblejack's Cache (Dire Maul) 16% · BoP · 12 Runecloth bolts · 20 Felcloth · 8 Essence of Undeath"
       },
       {
         "id": 20716,
@@ -1173,7 +1403,9 @@
         "dps": 930.4,
         "loss": 0.79,
         "avail": "doubtful",
-        "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges"
+        "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges",
+        "source": "Quest: Armaments of War",
+        "detail": "end of the Roman'khan chain (Geologist Larksbane) · no badges"
       },
       {
         "id": 14333,
@@ -1181,7 +1413,9 @@
         "name": "Eternal Gloves of Shadow Wrath",
         "dps": 928.98,
         "loss": 2.21,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10251,
@@ -1189,7 +1423,9 @@
         "name": "Master's Gloves of Shadow Wrath",
         "dps": 928.98,
         "loss": 2.21,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10140,
@@ -1197,7 +1433,9 @@
         "name": "High Councillor's Gloves of Shadow Wrath",
         "dps": 928.25,
         "loss": 2.94,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14323,
@@ -1205,14 +1443,17 @@
         "name": "Resplendent Gauntlets of Shadow Wrath",
         "dps": 928.25,
         "loss": 2.94,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 13253,
         "name": "Hands of Power",
         "dps": 927.63,
         "loss": 3.56,
-        "note": "Quartermaster Zigris (Lower Blackrock Spire)"
+        "note": "Quartermaster Zigris (Lower Blackrock Spire)",
+        "source": "Lower Blackrock Spire - Quartermaster Zigris"
       },
       {
         "id": 14314,
@@ -1220,7 +1461,9 @@
         "name": "Celestial Handwraps of Shadow Wrath",
         "dps": 926.77,
         "loss": 4.42,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10214,
@@ -1228,14 +1471,17 @@
         "name": "Elegant Gloves of Shadow Wrath",
         "dps": 926.77,
         "loss": 4.42,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14302,
         "suffix": 1854,
         "name": "Bonecaster's Gloves of Shadow Wrath",
         "dps": 926.04,
-        "loss": 5.15
+        "loss": 5.15,
+        "source": "World drop"
       },
       {
         "id": 10099,
@@ -1243,94 +1489,113 @@
         "name": "Councillor's Gloves of Shadow Wrath",
         "dps": 926.04,
         "loss": 5.15,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 254101,
         "name": "Black Gloves",
         "dps": 925.23,
-        "loss": 5.96
+        "loss": 5.96,
+        "source": "Tailoring"
       },
       {
         "id": 287018,
         "name": "Compound Gloves",
         "dps": 925.18,
         "loss": 6.01,
-        "note": "On AH ~26g"
+        "note": "On AH ~26g",
+        "source": "Auction House",
+        "caveat": "~26g"
       },
       {
         "id": 10176,
         "suffix": 1853,
         "name": "Mystical Gloves of Shadow Wrath",
         "dps": 924.56,
-        "loss": 6.63
+        "loss": 6.63,
+        "source": "World drop"
       },
       {
         "id": 18306,
         "name": "Gloves of Shadowy Mist",
         "dps": 924.07,
-        "loss": 7.12
+        "loss": 7.12,
+        "source": "Dire Maul - Zevrim Thornhoof"
       },
       {
         "id": 14294,
         "suffix": 1852,
         "name": "Arachnidian Gloves of Shadow Wrath",
         "dps": 923.83,
-        "loss": 7.36
+        "loss": 7.36,
+        "source": "No known source"
       },
       {
         "id": 10062,
         "suffix": 1852,
         "name": "Duskwoven Gloves of Shadow Wrath",
         "dps": 923.83,
-        "loss": 7.36
+        "loss": 7.36,
+        "source": "No known source"
       },
       {
         "id": 14282,
         "suffix": 1852,
         "name": "Opulent Gloves of Shadow Wrath",
         "dps": 923.83,
-        "loss": 7.36
+        "loss": 7.36,
+        "source": "No known source"
       },
       {
         "id": 22256,
         "name": "Mana Shaping Handwraps",
         "dps": 923.31,
         "loss": 7.88,
-        "note": "Watchman Doomgrip and the Secret Safe (Blackrock Depths)"
+        "note": "Watchman Doomgrip and the Secret Safe (Blackrock Depths)",
+        "source": "Blackrock Depths - Watchman Doomgrip and the Secret Safe"
       },
       {
         "id": 21318,
         "name": "Earth Warder's Gloves",
         "dps": 923.1,
         "loss": 8.09,
-        "note": "Quest: Winterfall Activity (Timbermaw Hold)"
+        "note": "Quest: Winterfall Activity (Timbermaw Hold)",
+        "source": "Quest: Winterfall Activity",
+        "detail": "Timbermaw Hold"
       },
       {
         "id": 272097,
         "name": "Raider Handwraps",
         "dps": 922.78,
         "loss": 8.41,
-        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens) · breaks Devilsaur set"
+        "note": "Darkspear Raiders Revered · Revered per the item data, not Exalted · Creeg Bothunk (Barrens) · breaks Devilsaur set",
+        "source": "Darkspear Raiders Revered",
+        "detail": "Revered per the item data, not Exalted · Creeg Bothunk (Barrens) · breaks Devilsaur set"
       },
       {
         "id": 18369,
         "name": "Gordok's Handwraps",
         "dps": 921.24,
         "loss": 9.95,
-        "note": "Quest reward, Dire Maul · quest not identified in our data, like Gordok's Gauntlets · seen in game Nov 24"
+        "note": "Quest reward, Dire Maul · quest not identified in our data, like Gordok's Gauntlets · seen in game Nov 24",
+        "source": "Quest reward, Dire Maul",
+        "detail": "quest not identified in our data, like Gordok's Gauntlets · seen in game Nov 24"
       },
       {
         "id": 16705,
         "name": "Dreadmist Wraps",
         "dps": 921.15,
-        "loss": 10.04
+        "loss": 10.04,
+        "source": "Scholomance - Lorekeeper Polkelt"
       },
       {
         "id": 16684,
         "name": "Magister's Gloves",
         "dps": 918.68,
-        "loss": 12.51
+        "loss": 12.51,
+        "source": "Scholomance - Doctor Theolen Krastinov"
       }
     ],
     "waist": [
@@ -1340,20 +1605,26 @@
         "dps": 931.19,
         "loss": 0,
         "bis": true,
-        "note": "Needs Tailoring to wear, the search checks it · Meilosh · Wisdom of the Timbermaw + Mooncloth + 20 Winterfall Spirit Beads"
+        "note": "Needs Tailoring to wear, the search checks it · Meilosh · Wisdom of the Timbermaw + Mooncloth + 20 Winterfall Spirit Beads",
+        "source": "Meilosh",
+        "caveat": "needs Tailoring",
+        "detail": "Wisdom of the Timbermaw + Mooncloth + 20 Winterfall Spirit Beads"
       },
       {
         "id": 18405,
         "name": "Belt of the Archmage",
         "dps": 923.6,
         "loss": 7.59,
-        "note": "Tailoring 295 · pattern on AH ~131g · Loom on AH ~10g"
+        "note": "Tailoring 295 · pattern on AH ~131g · Loom on AH ~10g",
+        "source": "Tailoring 295",
+        "caveat": "pattern ~131g · Loom ~10g"
       },
       {
         "id": 11662,
         "name": "Ban'thok Sash",
         "dps": 919.19,
-        "loss": 12
+        "loss": 12,
+        "source": "Blackrock Depths - Ok'thor the Breaker"
       },
       {
         "id": 14337,
@@ -1361,7 +1632,9 @@
         "name": "Eternal Cord of Shadow Wrath",
         "dps": 919.14,
         "loss": 12.05,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10144,
@@ -1369,7 +1642,9 @@
         "name": "High Councillor's Sash of Shadow Wrath",
         "dps": 919.14,
         "loss": 12.05,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10255,
@@ -1377,7 +1652,9 @@
         "name": "Master's Belt of Shadow Wrath",
         "dps": 919.14,
         "loss": 12.05,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10216,
@@ -1385,7 +1662,9 @@
         "name": "Elegant Belt of Shadow Wrath",
         "dps": 917.69,
         "loss": 13.5,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14327,
@@ -1393,7 +1672,9 @@
         "name": "Resplendent Belt of Shadow Wrath",
         "dps": 917.69,
         "loss": 13.5,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14304,
@@ -1401,7 +1682,9 @@
         "name": "Bonecaster's Belt of Shadow Wrath",
         "dps": 916.97,
         "loss": 14.22,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14309,
@@ -1409,14 +1692,19 @@
         "name": "Celestial Belt of Shadow Wrath",
         "dps": 916.97,
         "loss": 14.22,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 272393,
         "name": "Magician's Cord",
         "dps": 916.94,
         "loss": 14.25,
-        "note": "Pix Xizzix · 100 Reals · mage, priest and warlock (Dec 1 hotfix)"
+        "note": "Pix Xizzix · 100 Reals · mage, priest and warlock (Dec 1 hotfix)",
+        "source": "Pix Xizzix",
+        "caveat": "100 Reals",
+        "detail": "mage, priest and warlock (Dec 1 hotfix)"
       },
       {
         "id": 20163,
@@ -1424,7 +1712,10 @@
         "dps": 916.69,
         "loss": 14.5,
         "avail": "doubtful",
-        "note": "Defilers Honored · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+        "note": "Defilers Honored · Rutherford Twing · Arathi Basin in Forever unconfirmed",
+        "source": "Defilers Honored",
+        "caveat": "AB unconfirmed",
+        "detail": "Rutherford Twing"
       },
       {
         "id": 10103,
@@ -1432,34 +1723,40 @@
         "name": "Councillor's Sash of Shadow Wrath",
         "dps": 915.52,
         "loss": 15.67,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10180,
         "suffix": 1853,
         "name": "Mystical Belt of Shadow Wrath",
         "dps": 915.52,
-        "loss": 15.67
+        "loss": 15.67,
+        "source": "No known source"
       },
       {
         "id": 254087,
         "name": "Black Waistcord",
         "dps": 915.07,
-        "loss": 16.12
+        "loss": 16.12,
+        "source": "Tailoring"
       },
       {
         "id": 14289,
         "suffix": 1852,
         "name": "Arachnidian Girdle of Shadow Wrath",
         "dps": 914.8,
-        "loss": 16.39
+        "loss": 16.39,
+        "source": "No known source"
       },
       {
         "id": 14286,
         "suffix": 1852,
         "name": "Opulent Belt of Shadow Wrath",
         "dps": 914.8,
-        "loss": 16.39
+        "loss": 16.39,
+        "source": "No known source"
       },
       {
         "id": 19090,
@@ -1467,53 +1764,64 @@
         "dps": 913.81,
         "loss": 17.38,
         "avail": "doubtful",
-        "note": "Frostwolf Honored · AV queue unconfirmed · unsure, used by standards 42"
+        "note": "Frostwolf Honored · AV queue unconfirmed · unsure, used by standards 42",
+        "source": "Frostwolf Honored",
+        "caveat": "AV unconfirmed"
       },
       {
         "id": 13956,
         "name": "Clutch of Andros",
         "dps": 912.22,
-        "loss": 18.97
+        "loss": 18.97,
+        "source": "Scholomance - Kirtonos the Herald"
       },
       {
         "id": 18740,
         "name": "Thuzadin Sash",
         "dps": 911.43,
         "loss": 19.76,
-        "note": "Nerub'enkan (Stratholme)"
+        "note": "Nerub'enkan (Stratholme)",
+        "source": "Stratholme - Nerub'enkan"
       },
       {
         "id": 17755,
         "name": "Satyrmane Sash",
         "dps": 910.9,
         "loss": 20.29,
-        "note": "Lord Vyletongue · Maraudon"
+        "note": "Lord Vyletongue · Maraudon",
+        "source": "Maraudon - Lord Vyletongue"
       },
       {
         "id": 19047,
         "name": "Wisdom of the Timbermaw",
         "dps": 910.79,
         "loss": 20.4,
-        "note": "Tailoring 255 · pattern from Meilosh (Timbermaw Hold Honored)"
+        "note": "Tailoring 255 · pattern from Meilosh (Timbermaw Hold Honored)",
+        "source": "Tailoring 255",
+        "detail": "pattern from Meilosh (Timbermaw Hold Honored)"
       },
       {
         "id": 226905,
         "name": "Deathmist Belt",
         "dps": 910.76,
         "loss": 20.43,
-        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Wraps + Dreadmist Belt · after the 20g bracer quest, like the Five Thunders gloves and belt quest · or bought from the set vendor after"
+        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Wraps + Dreadmist Belt · after the 20g bracer quest, like the Five Thunders gloves and belt quest · or bought from the set vendor after",
+        "source": "Dungeon Set 2 quest",
+        "detail": "Dreadmist Wraps + Dreadmist Belt · after the 20g bracer quest, like the Five Thunders gloves and belt quest · or bought from the set vendor after"
       },
       {
         "id": 12083,
         "name": "Valconian Sash",
         "dps": 910.46,
-        "loss": 20.73
+        "loss": 20.73,
+        "source": "Quest: A Taste of Flame"
       },
       {
         "id": 18475,
         "name": "Oddly Magical Belt",
         "dps": 909.74,
-        "loss": 21.45
+        "loss": 21.45,
+        "source": "Dire Maul - Tribute"
       }
     ],
     "legs": [
@@ -1523,7 +1831,9 @@
         "name": "Eternal Sarong of Shadow Wrath",
         "dps": 931.97,
         "loss": -0.78,
-        "note": "Prince Tortheldrin (Dire Maul West) · also random world drop · BoE"
+        "note": "Prince Tortheldrin (Dire Maul West) · also random world drop · BoE",
+        "source": "Dire Maul West - Prince Tortheldrin",
+        "detail": "also random world drop · BoE"
       },
       {
         "id": 10141,
@@ -1531,7 +1841,9 @@
         "name": "High Councillor's Pants of Shadow Wrath",
         "dps": 931.97,
         "loss": -0.78,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10252,
@@ -1539,7 +1851,9 @@
         "name": "Master's Leggings of Shadow Wrath",
         "dps": 931.97,
         "loss": -0.78,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10217,
@@ -1547,7 +1861,9 @@
         "name": "Elegant Leggings of Shadow Wrath",
         "dps": 931.24,
         "loss": -0.05,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 22342,
@@ -1556,14 +1872,18 @@
         "loss": 0,
         "bis": true,
         "enchant": 2544,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Lord Valthalak",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 22747,
         "name": "Outrider's Silk Leggings",
         "dps": 930.28,
         "loss": 0.91,
-        "note": "Warsong Gulch Exalted"
+        "note": "Warsong Gulch Exalted",
+        "source": "Warsong Gulch Exalted"
       },
       {
         "id": 14315,
@@ -1571,7 +1891,9 @@
         "name": "Celestial Kilt of Shadow Wrath",
         "dps": 929.77,
         "loss": 1.42,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14324,
@@ -1579,7 +1901,9 @@
         "name": "Resplendent Sarong of Shadow Wrath",
         "dps": 929.77,
         "loss": 1.42,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14305,
@@ -1587,7 +1911,9 @@
         "name": "Bonecaster's Sarong of Shadow Wrath",
         "dps": 929.04,
         "loss": 2.15,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10101,
@@ -1595,14 +1921,17 @@
         "name": "Councillor's Pants of Shadow Wrath",
         "dps": 929.04,
         "loss": 2.15,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 13170,
         "name": "Skyshroud Leggings",
         "dps": 928.19,
         "loss": 3,
-        "note": "Highlord Omokk (Lower Blackrock Spire)"
+        "note": "Highlord Omokk (Lower Blackrock Spire)",
+        "source": "Lower Blackrock Spire - Highlord Omokk"
       },
       {
         "id": 14295,
@@ -1610,21 +1939,26 @@
         "name": "Arachnidian Legguards of Shadow Wrath",
         "dps": 927.57,
         "loss": 3.62,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10177,
         "suffix": 1860,
         "name": "Mystical Leggings of Shadow Wrath",
         "dps": 927.57,
-        "loss": 3.62
+        "loss": 3.62,
+        "source": "No known source"
       },
       {
         "id": 226910,
         "name": "Deathmist Leggings",
         "dps": 927.47,
         "loss": 3.72,
-        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Mantle, Leggings and Sandals · Anthion chain (Strat, Dire Maul), step gold unknown · or bought from the set vendor after"
+        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Mantle, Leggings and Sandals · Anthion chain (Strat, Dire Maul), step gold unknown · or bought from the set vendor after",
+        "source": "Dungeon Set 2 quest",
+        "detail": "Dreadmist Mantle, Leggings and Sandals · Anthion chain (Strat, Dire Maul), step gold unknown · or bought from the set vendor after"
       },
       {
         "id": 10064,
@@ -1632,75 +1966,88 @@
         "name": "Duskwoven Pants of Shadow Wrath",
         "dps": 926.84,
         "loss": 4.35,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14283,
         "suffix": 1859,
         "name": "Opulent Leggings of Shadow Wrath",
         "dps": 926.84,
-        "loss": 4.35
+        "loss": 4.35,
+        "source": "No known source"
       },
       {
         "id": 14274,
         "suffix": 1858,
         "name": "Gaea's Leggings of Shadow Wrath",
         "dps": 925.37,
-        "loss": 5.82
+        "loss": 5.82,
+        "source": "No known source"
       },
       {
         "id": 14107,
         "name": "Felcloth Pants",
         "dps": 925.24,
-        "loss": 5.95
+        "loss": 5.95,
+        "source": "Tailoring"
       },
       {
         "id": 9942,
         "suffix": 1857,
         "name": "Abjurer's Pants of Shadow Wrath",
         "dps": 924.64,
-        "loss": 6.55
+        "loss": 6.55,
+        "source": "No known source"
       },
       {
         "id": 14144,
         "name": "Ghostweave Pants",
         "dps": 924.25,
         "loss": 6.94,
-        "note": "Tailoring 245 · pattern from Spectral Citizen (Stratholme) 4.8% drop · 6 Runecloth bolts · 4 Ghost Dye"
+        "note": "Tailoring 245 · pattern from Spectral Citizen (Stratholme) 4.8% drop · 6 Runecloth bolts · 4 Ghost Dye",
+        "source": "Tailoring 245",
+        "detail": "pattern from Spectral Citizen (Stratholme) 4.8% drop · 6 Runecloth bolts · 4 Ghost Dye"
       },
       {
         "id": 9484,
         "name": "Spellshock Leggings",
         "dps": 923.52,
         "loss": 7.67,
-        "note": "Drop: Zul'Farrak trash"
+        "note": "Drop: Zul'Farrak trash",
+        "source": "Zul'Farrak - Trash"
       },
       {
         "id": 12965,
         "name": "Spiritshroud Leggings",
         "dps": 921.43,
         "loss": 9.76,
-        "note": "The Beast (Upper Blackrock Spire)"
+        "note": "The Beast (Upper Blackrock Spire)",
+        "source": "Upper Blackrock Spire - The Beast"
       },
       {
         "id": 16687,
         "name": "Magister's Leggings",
         "dps": 920.66,
         "loss": 10.53,
-        "note": "Baron Rivendare (Stratholme)"
+        "note": "Baron Rivendare (Stratholme)",
+        "source": "Stratholme - Baron Rivendare"
       },
       {
         "id": 18346,
         "name": "Threadbare Trousers",
         "dps": 919.51,
-        "loss": 11.68
+        "loss": 11.68,
+        "source": "Dire Maul - Tsu'zee"
       },
       {
         "id": 13389,
         "name": "The Postmaster's Trousers",
         "dps": 919.36,
         "loss": 11.83,
-        "note": "Postmaster Malown (Stratholme)"
+        "note": "Postmaster Malown (Stratholme)",
+        "source": "Stratholme - Postmaster Malown"
       }
     ],
     "feet": [
@@ -1712,7 +2059,9 @@
         "loss": 0,
         "bis": true,
         "enchant": 1254966,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10137,
@@ -1720,7 +2069,9 @@
         "name": "High Councillor's Boots of Shadow Wrath",
         "dps": 931.19,
         "loss": 0,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10247,
@@ -1728,7 +2079,9 @@
         "name": "Master's Boots of Shadow Wrath",
         "dps": 931.19,
         "loss": 0,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14310,
@@ -1736,7 +2089,9 @@
         "name": "Celestial Slippers of Shadow Wrath",
         "dps": 930.45,
         "loss": 0.74,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10211,
@@ -1744,7 +2099,9 @@
         "name": "Elegant Boots of Shadow Wrath",
         "dps": 930.45,
         "loss": 0.74,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14319,
@@ -1752,7 +2109,9 @@
         "name": "Resplendent Boots of Shadow Wrath",
         "dps": 930.45,
         "loss": 0.74,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10095,
@@ -1760,32 +2119,39 @@
         "name": "Councillor's Boots of Shadow Wrath",
         "dps": 928.25,
         "loss": 2.94,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 22231,
         "name": "Kayser's Boots of Precision",
         "dps": 928.23,
-        "loss": 2.96
+        "loss": 2.96,
+        "source": "Blackrock Spire - War Master Voone"
       },
       {
         "id": 18102,
         "name": "Dragonrider Boots",
         "dps": 927.98,
-        "loss": 3.21
+        "loss": 3.21,
+        "source": "Blackrock Spire - Warchief Rend Blackhand"
       },
       {
         "id": 11822,
         "name": "Omnicast Boots",
         "dps": 927.55,
-        "loss": 3.64
+        "loss": 3.64,
+        "source": "Blackrock Depths - Golem Lord Argelmach"
       },
       {
         "id": 254113,
         "name": "Black Sandals",
         "dps": 926.99,
         "loss": 4.2,
-        "note": "Tailoring 235 · pattern from Jim'bek for 90 Merchant's Favor (Honored) · 14 Black Pearl · BoP"
+        "note": "Tailoring 235 · pattern from Jim'bek for 90 Merchant's Favor (Honored) · 14 Black Pearl · BoP",
+        "source": "Tailoring 235",
+        "detail": "pattern from Jim'bek for 90 Merchant's Favor (Honored) · 14 Black Pearl · BoP"
       },
       {
         "id": 14299,
@@ -1793,28 +2159,34 @@
         "name": "Bonecaster's Boots of Shadow Wrath",
         "dps": 926.77,
         "loss": 4.42,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 10179,
         "suffix": 1853,
         "name": "Mystical Boots of Shadow Wrath",
         "dps": 926.77,
-        "loss": 4.42
+        "loss": 4.42,
+        "source": "No known source"
       },
       {
         "id": 275606,
         "name": "Venomspew Footpads",
         "dps": 926.56,
         "loss": 4.63,
-        "note": "Tailoring 295 · pattern from Mishta (Silithus) 7.5g"
+        "note": "Tailoring 295 · pattern from Mishta (Silithus) 7.5g",
+        "source": "Tailoring 295",
+        "detail": "pattern from Mishta (Silithus) 7.5g"
       },
       {
         "id": 14290,
         "suffix": 1852,
         "name": "Arachnidian Footpads of Shadow Wrath",
         "dps": 926.04,
-        "loss": 5.15
+        "loss": 5.15,
+        "source": "No known source"
       },
       {
         "id": 10058,
@@ -1822,67 +2194,80 @@
         "name": "Duskwoven Sandals of Shadow Wrath",
         "dps": 926.04,
         "loss": 5.15,
-        "note": "Random world drop · BoE"
+        "note": "Random world drop · BoE",
+        "source": "World drop",
+        "detail": "BoE"
       },
       {
         "id": 14285,
         "suffix": 1852,
         "name": "Opulent Boots of Shadow Wrath",
         "dps": 926.04,
-        "loss": 5.15
+        "loss": 5.15,
+        "source": "No known source"
       },
       {
         "id": 18735,
         "name": "Maleki's Footwraps",
         "dps": 924.38,
-        "loss": 6.81
+        "loss": 6.81,
+        "source": "Stratholme - Maleki the Pallid"
       },
       {
         "id": 226908,
         "name": "Deathmist Sandals",
         "dps": 923.92,
         "loss": 7.27,
-        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Mantle, Leggings and Sandals · Anthion chain (Strat, Dire Maul), step gold unknown · or bought from the set vendor after"
+        "note": "Forever's Dungeon Set 2 copy (set 1681) · quest · Dreadmist Mantle, Leggings and Sandals · Anthion chain (Strat, Dire Maul), step gold unknown · or bought from the set vendor after",
+        "source": "Dungeon Set 2 quest",
+        "detail": "Dreadmist Mantle, Leggings and Sandals · Anthion chain (Strat, Dire Maul), step gold unknown · or bought from the set vendor after"
       },
       {
         "id": 14631,
         "name": "Necropile Boots",
         "dps": 923.07,
         "loss": 8.12,
-        "note": "Scholomance bosses (Necropile set)"
+        "note": "Scholomance bosses (Necropile set)",
+        "source": "Scholomance bosses",
+        "detail": "Necropile set"
       },
       {
         "id": 254129,
         "name": "Ghostweave Boots",
         "dps": 922.59,
-        "loss": 8.6
+        "loss": 8.6,
+        "source": "Tailoring"
       },
       {
         "id": 22311,
         "name": "Ironweave Boots",
         "dps": 922.57,
-        "loss": 8.62
+        "loss": 8.62,
+        "source": "Blackrock Spire - The Beast"
       },
       {
         "id": 16682,
         "name": "Magister's Boots",
         "dps": 922.39,
         "loss": 8.8,
-        "note": "Hearthsinger Forresten (Stratholme)"
+        "note": "Hearthsinger Forresten (Stratholme)",
+        "source": "Stratholme - Hearthsinger Forresten"
       },
       {
         "id": 13282,
         "name": "Ogreseer Tower Boots",
         "dps": 921.96,
         "loss": 9.23,
-        "note": "Spirestone Lord Magus · Lower Blackrock Spire"
+        "note": "Spirestone Lord Magus · Lower Blackrock Spire",
+        "source": "Lower Blackrock Spire - Spirestone Lord Magus"
       },
       {
         "id": 13391,
         "name": "The Postmaster's Treads",
         "dps": 921.25,
         "loss": 9.94,
-        "note": "Drop: Postmaster Malown, Stratholme"
+        "note": "Drop: Postmaster Malown, Stratholme",
+        "source": "Stratholme - Postmaster Malown"
       }
     ],
     "finger": [
@@ -1892,7 +2277,9 @@
         "dps": 931.19,
         "loss": 0,
         "bis": true,
-        "note": "Pix Xizzix · 75 Reals"
+        "note": "Pix Xizzix · 75 Reals",
+        "source": "Pix Xizzix",
+        "caveat": "75 Reals"
       },
       {
         "id": 22339,
@@ -1900,7 +2287,10 @@
         "dps": 931.19,
         "loss": 0,
         "bis": true,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Lord Valthalak",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 19325,
@@ -1908,28 +2298,35 @@
         "dps": 928.29,
         "loss": 2.9,
         "avail": "doubtful",
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed"
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed",
+        "source": "Frostwolf Exalted",
+        "caveat": "AV unconfirmed"
       },
       {
         "id": 12545,
         "name": "Eye of Orgrimmar",
         "dps": 927.34,
         "loss": 3.86,
-        "note": "Quest: The Princess Saved? (Horde), Blackrock Depths"
+        "note": "Quest: The Princess Saved? (Horde), Blackrock Depths",
+        "source": "Quest: The Princess Saved?",
+        "detail": "Horde · Blackrock Depths"
       },
       {
         "id": 13001,
         "name": "Maiden's Circle",
         "dps": 927.03,
         "loss": 4.17,
-        "note": "On AH ~80g"
+        "note": "On AH ~80g",
+        "source": "Auction House",
+        "caveat": "~80g"
       },
       {
         "id": 18314,
         "name": "Ring of Demonic Guile",
         "dps": 926.3,
         "loss": 4.9,
-        "note": "Drop: Alzzin the Wildshaper, Dire Maul East"
+        "note": "Drop: Alzzin the Wildshaper, Dire Maul East",
+        "source": "Dire Maul East - Alzzin the Wildshaper"
       },
       {
         "id": 275738,
@@ -1937,54 +2334,63 @@
         "dps": 926.27,
         "loss": 4.93,
         "avail": "doubtful",
-        "note": "Quest: Return to Jereman"
+        "note": "Quest: Return to Jereman",
+        "source": "Quest: Return to Jereman"
       },
       {
         "id": 22433,
         "name": "Don Mauricio's Band of Domination",
         "dps": 926.17,
-        "loss": 5.02
+        "loss": 5.02,
+        "source": "Scholomance - Darkmaster Gandling"
       },
       {
         "id": 276073,
         "name": "Band of the Damned",
         "dps": 926.08,
         "loss": 5.12,
-        "note": "Drop: Vectus, Scholomance"
+        "note": "Drop: Vectus, Scholomance",
+        "source": "Scholomance - Vectus"
       },
       {
         "id": 19518,
         "name": "Advisor's Ring",
         "dps": 923.67,
         "loss": 7.52,
-        "note": "Warsong Outriders Honored, Kelm Hargunth, Barrens"
+        "note": "Warsong Outriders Honored, Kelm Hargunth, Barrens",
+        "source": "Warsong Outriders Honored, Kelm Hargunth, Barrens"
       },
       {
         "id": 13392,
         "name": "The Postmaster's Seal",
         "dps": 922.75,
         "loss": 8.44,
-        "note": "Drop: Postmaster Malown, Stratholme"
+        "note": "Drop: Postmaster Malown, Stratholme",
+        "source": "Stratholme - Postmaster Malown"
       },
       {
         "id": 16058,
         "name": "Fordring's Seal",
         "dps": 922.65,
         "loss": 8.55,
-        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands"
+        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands",
+        "source": "Quest: In Dreams, Plaguelands",
+        "detail": "Tirion Fordring chain"
       },
       {
         "id": 280015,
         "name": "Venomvessel Ring",
         "dps": 922.58,
-        "loss": 8.61
+        "loss": 8.61,
+        "source": "World drop"
       },
       {
         "id": 17045,
         "name": "Blood of the Martyr",
         "dps": 922.43,
         "loss": 8.77,
-        "note": "Quest: Aurius' Reckoning, Stratholme"
+        "note": "Quest: Aurius' Reckoning, Stratholme",
+        "source": "Quest: Aurius' Reckoning, Stratholme"
       },
       {
         "id": 19109,
@@ -1993,41 +2399,51 @@
         "loss": 8.77,
         "unsourced": true,
         "avail": "doubtful",
-        "note": "No known source · Forever item with no source on wowhead yet"
+        "note": "No known source · Forever item with no source on wowhead yet",
+        "source": "No known source"
       },
       {
         "id": 19519,
         "name": "Advisor's Ring",
         "dps": 922.21,
         "loss": 8.99,
-        "note": "Warsong Outriders Honored, Kelm Hargunth, Barrens"
+        "note": "Warsong Outriders Honored, Kelm Hargunth, Barrens",
+        "source": "Warsong Outriders Honored, Kelm Hargunth, Barrens"
       },
       {
         "id": 13345,
         "name": "Seal of Rivendare",
         "dps": 921.82,
         "loss": 9.37,
-        "note": "Drop: Baron Rivendare, Stratholme"
+        "note": "Drop: Baron Rivendare, Stratholme",
+        "source": "Stratholme - Baron Rivendare"
       },
       {
         "id": 22334,
         "name": "Band of Mending",
         "dps": 921.16,
         "loss": 10.03,
-        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Sothos and Jarien",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 22326,
         "name": "Amalgam's Band",
         "dps": 920.96,
         "loss": 10.23,
-        "note": "Kormok · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Kormok · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Kormok",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 11824,
         "name": "Cyclopean Band",
         "dps": 920.62,
-        "loss": 10.57
+        "loss": 10.57,
+        "source": "Blackrock Depths - Ok'thor the Breaker"
       },
       {
         "id": 11980,
@@ -2035,14 +2451,17 @@
         "name": "Opal Ring of the Elder",
         "dps": 920.07,
         "loss": 11.13,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 272407,
         "name": "Blessed Band of Light",
         "dps": 920,
         "loss": 11.19,
-        "note": "Pix Xizzix · Reals (price not in data)"
+        "note": "Pix Xizzix · Reals (price not in data)",
+        "source": "Pix Xizzix",
+        "detail": "Reals (price not in data)"
       },
       {
         "id": 862,
@@ -2050,7 +2469,8 @@
         "name": "Runed Ring of Intellect",
         "dps": 919.9,
         "loss": 11.29,
-        "note": "Drop: Zul'Farrak trash"
+        "note": "Drop: Zul'Farrak trash",
+        "source": "Zul'Farrak - Trash"
       },
       {
         "id": 21563,
@@ -2058,7 +2478,9 @@
         "dps": 918.06,
         "loss": 13.13,
         "avail": "doubtful",
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed"
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed",
+        "source": "Frostwolf Exalted",
+        "caveat": "AV unconfirmed"
       },
       {
         "id": 284102,
@@ -2067,7 +2489,8 @@
         "loss": 14.47,
         "unsourced": true,
         "avail": "doubtful",
-        "note": "No known source · Forever item with no source on wowhead yet"
+        "note": "No known source · Forever item with no source on wowhead yet",
+        "source": "No known source"
       }
     ],
     "trinket": [
@@ -2081,7 +2504,8 @@
           "rank": 20,
           "loss": 14.41
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
+        "source": "Quest reward, Blackrock Spire"
       },
       {
         "id": 272438,
@@ -2093,7 +2517,9 @@
           "rank": 3,
           "loss": 3.7
         },
-        "note": "Pix Xizzix · 125 Reals · unique with ACA"
+        "note": "Pix Xizzix · 125 Reals · unique with ACA",
+        "source": "Pix Xizzix",
+        "caveat": "125 Reals · unique with ACA"
       },
       {
         "id": 10455,
@@ -2117,14 +2543,18 @@
         "cooldown": {
           "loss": 16.85
         },
-        "note": "Quest: The Essence of Eranikus, Sunken Temple"
+        "note": "Quest: The Essence of Eranikus, Sunken Temple",
+        "source": "Quest: The Essence of Eranikus",
+        "detail": "Sunken Temple"
       },
       {
         "id": 18467,
         "name": "Royal Seal of Eldre'Thalas",
         "dps": 927.43,
         "loss": 3.76,
-        "note": "Quest: Harnessing Shadows (Warlock), Dire Maul"
+        "note": "Quest: Harnessing Shadows (Warlock), Dire Maul",
+        "source": "Quest: Harnessing Shadows, Dire Maul",
+        "detail": "Warlock"
       },
       {
         "id": 11819,
@@ -2143,7 +2573,8 @@
           "rank": 20,
           "loss": 13.18
         },
-        "note": "Drop: Golem Lord Argelmach, Blackrock Depths"
+        "note": "Drop: Golem Lord Argelmach, Blackrock Depths",
+        "source": "Blackrock Depths - Golem Lord Argelmach"
       },
       {
         "id": 12930,
@@ -2158,14 +2589,16 @@
             "bis": true
           }
         ],
-        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire"
+        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire",
+        "source": "Lower Blackrock Spire - Jed Runewatcher"
       },
       {
         "id": 13213,
         "name": "Smolderweb's Eye",
         "dps": 924.39,
         "loss": 6.8,
-        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire"
+        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire",
+        "source": "Lower Blackrock Spire - Mother Smolderweb"
       },
       {
         "id": 270225,
@@ -2180,7 +2613,9 @@
             "bis": true
           }
         ],
-        "note": "Quest: Job Opening: Guard Captain of Revantusk Village (Horde), Hinterlands"
+        "note": "Quest: Job Opening: Guard Captain of Revantusk Village (Horde), Hinterlands",
+        "source": "Quest: Job Opening: Guard Captain of Revantusk Village",
+        "detail": "Horde · Hinterlands"
       },
       {
         "id": 22268,
@@ -2194,7 +2629,8 @@
             "loss": 2.84
           }
         ],
-        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
+        "note": "Drop: General Drakkisath, Upper Blackrock Spire",
+        "source": "Upper Blackrock Spire - General Drakkisath"
       },
       {
         "id": 13965,
@@ -2212,14 +2648,16 @@
         "cooldown": {
           "loss": 16.11
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
+        "source": "Quest reward, Blackrock Spire"
       },
       {
         "id": 276744,
         "name": "Zarla's Snack Pouch",
         "dps": 922.28,
         "loss": 8.91,
-        "note": "Drop: Blazeroar (Forever rare, zone not in our data)"
+        "note": "Drop: Blazeroar (Forever rare, zone not in our data)",
+        "source": "Blazeroar"
       },
       {
         "id": 274759,
@@ -2229,7 +2667,8 @@
         "cooldown": {
           "loss": 16.11
         },
-        "note": "Zippie Fizzbolt, Everlook"
+        "note": "Zippie Fizzbolt, Everlook",
+        "source": "Zippie Fizzbolt, Everlook"
       },
       {
         "id": 14022,
@@ -2239,7 +2678,9 @@
         "cooldown": {
           "loss": 16.96
         },
-        "note": "Quest: The Last Barov (Horde), Western Plaguelands"
+        "note": "Quest: The Last Barov (Horde), Western Plaguelands",
+        "source": "Quest: The Last Barov",
+        "detail": "Horde · Western Plaguelands"
       },
       {
         "id": 280032,
@@ -2254,7 +2695,9 @@
           }
         ],
         "avail": "doubtful",
-        "note": "Drop: Bolt · zone unknown"
+        "note": "Drop: Bolt · zone unknown",
+        "source": "Bolt",
+        "caveat": "source unknown"
       },
       {
         "id": 11832,
@@ -2265,7 +2708,8 @@
           "rank": 23,
           "loss": 15.19
         },
-        "note": "Drop: Ambassador Flamelash, Blackrock Depths"
+        "note": "Drop: Ambassador Flamelash, Blackrock Depths",
+        "source": "Blackrock Depths - Ambassador Flamelash"
       },
       {
         "id": 274760,
@@ -2275,7 +2719,8 @@
         "cooldown": {
           "loss": 17.01
         },
-        "note": "Zippie Fizzbolt, Everlook"
+        "note": "Zippie Fizzbolt, Everlook",
+        "source": "Zippie Fizzbolt, Everlook"
       },
       {
         "id": 19120,
@@ -2289,7 +2734,9 @@
             "loss": 9.71
           }
         ],
-        "note": "Quest: Job Opening: Guard Captain of Revantusk Village, Hinterlands"
+        "note": "Quest: Job Opening: Guard Captain of Revantusk Village, Hinterlands",
+        "source": "Quest: Job Opening: Guard Captain of Revantusk Village",
+        "detail": "Hinterlands"
       },
       {
         "id": 272439,
@@ -2300,14 +2747,17 @@
           "rank": 18,
           "loss": 11.78
         },
-        "note": "Pix Xizzix · 125 Reals"
+        "note": "Pix Xizzix · 125 Reals",
+        "source": "Pix Xizzix",
+        "caveat": "125 Reals"
       },
       {
         "id": 13382,
         "name": "Cannonball Runner",
         "dps": 918.93,
         "loss": 12.26,
-        "note": "Drop: Cannon Master Willey, Stratholme"
+        "note": "Drop: Cannon Master Willey, Stratholme",
+        "source": "Stratholme - Cannon Master Willey"
       },
       {
         "id": 11302,
@@ -2315,7 +2765,8 @@
         "dps": 918.59,
         "loss": 12.6,
         "avail": "doubtful",
-        "note": "No known source"
+        "note": "No known source",
+        "source": "No known source"
       },
       {
         "id": 13171,
@@ -2337,21 +2788,26 @@
         "cooldown": {
           "loss": 20.73
         },
-        "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick"
+        "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick",
+        "source": "Quest: The Great Ezra Grimm",
+        "detail": "Strat"
       },
       {
         "id": 18354,
         "name": "Pimgib's Collar",
         "dps": 916.45,
         "loss": 14.74,
-        "note": "Drop: Pimgib, Dire Maul (Warlock)"
+        "note": "Drop: Pimgib, Dire Maul (Warlock)",
+        "source": "Dire Maul - Pimgib",
+        "detail": "Warlock"
       },
       {
         "id": 18371,
         "name": "Mindtap Talisman",
         "dps": 916,
         "loss": 15.19,
-        "note": "Drop: Magister Kalendris, Dire Maul"
+        "note": "Drop: Magister Kalendris, Dire Maul",
+        "source": "Dire Maul - Magister Kalendris"
       }
     ],
     "mainhand": [
@@ -2364,7 +2820,10 @@
         "bis": true,
         "enchant": 1248805,
         "avail": "doubtful",
-        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed",
+        "source": "Defilers Exalted",
+        "caveat": "AB unconfirmed",
+        "detail": "Rutherford Twing"
       },
       {
         "id": 18372,
@@ -2372,7 +2831,8 @@
         "dps": 924.85,
         "loss": 6.34,
         "with": 19309,
-        "note": "Immol'thar · Dire Maul"
+        "note": "Immol'thar · Dire Maul",
+        "source": "Dire Maul - Immol'thar"
       },
       {
         "id": 20220,
@@ -2380,7 +2840,10 @@
         "dps": 918.91,
         "loss": 12.28,
         "avail": "doubtful",
-        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed"
+        "note": "Defilers Exalted · Rutherford Twing · Arathi Basin in Forever unconfirmed",
+        "source": "Defilers Exalted",
+        "caveat": "AB unconfirmed",
+        "detail": "Rutherford Twing"
       },
       {
         "id": 287034,
@@ -2389,7 +2852,8 @@
         "loss": 13.65,
         "with": 19309,
         "avail": "doubtful",
-        "note": "No known source"
+        "note": "No known source",
+        "source": "No known source"
       },
       {
         "id": 272083,
@@ -2397,7 +2861,9 @@
         "dps": 915.94,
         "loss": 15.25,
         "with": 19309,
-        "note": "Vendor Creeg Bothunk · The Barrens"
+        "note": "Vendor Creeg Bothunk · The Barrens",
+        "source": "Vendor: Creeg Bothunk",
+        "detail": "The Barrens"
       },
       {
         "id": 13964,
@@ -2405,7 +2871,8 @@
         "dps": 915.54,
         "loss": 15.65,
         "with": 19309,
-        "note": "Darkmaster Gandling · Scholomance"
+        "note": "Darkmaster Gandling · Scholomance",
+        "source": "Scholomance - Darkmaster Gandling"
       },
       {
         "id": 22332,
@@ -2414,21 +2881,26 @@
         "loss": 18,
         "with": 19309,
         "avail": "doubtful",
-        "note": "Kormok · Scholomance, summoned boss, summon not confirmed open"
+        "note": "Kormok · Scholomance, summoned boss, summon not confirmed open",
+        "source": "Kormok",
+        "caveat": "summon unconfirmed",
+        "detail": "Scholomance, summoned boss"
       },
       {
         "id": 18396,
         "name": "Mind Carver",
         "dps": 913.19,
         "loss": 18,
-        "with": 19309
+        "with": 19309,
+        "source": "Dire Maul - Prince Tortheldrin"
       },
       {
         "id": 11784,
         "name": "Arbiter's Blade",
         "dps": 912.83,
         "loss": 18.36,
-        "with": 19309
+        "with": 19309,
+        "source": "Blackrock Depths - Warder Stilgiss"
       },
       {
         "id": 17780,
@@ -2436,21 +2908,24 @@
         "dps": 912.74,
         "loss": 18.45,
         "with": 19309,
-        "note": "Princess Theradras · Maraudon"
+        "note": "Princess Theradras · Maraudon",
+        "source": "Maraudon - Princess Theradras"
       },
       {
         "id": 17719,
         "name": "Inventor's Focal Sword",
         "dps": 910.56,
         "loss": 20.63,
-        "with": 19309
+        "with": 19309,
+        "source": "Maraudon - Tinkerer Gizlock"
       },
       {
         "id": 11922,
         "name": "Blood-Etched Blade",
         "dps": 908.8,
         "loss": 22.39,
-        "with": 19309
+        "with": 19309,
+        "source": "Blackrock Depths - Chest of The Seven"
       },
       {
         "id": 13937,
@@ -2468,7 +2943,8 @@
           "rank": 16,
           "loss": 28.26
         },
-        "note": "Darkmaster Gandling · Scholomance"
+        "note": "Darkmaster Gandling · Scholomance",
+        "source": "Scholomance - Darkmaster Gandling"
       },
       {
         "id": 15221,
@@ -2478,78 +2954,93 @@
         "loss": 26.65,
         "unsourced": true,
         "with": 19309,
-        "note": "Random world drop · green BoE, of the Hierophant and of the Physician rolls · Forever item with no source on wowhead yet"
+        "note": "Random world drop · green BoE, of the Hierophant and of the Physician rolls · Forever item with no source on wowhead yet",
+        "source": "World drop",
+        "detail": "green BoE, of the Hierophant and of the Physician rolls"
       },
       {
         "id": 280082,
         "name": "Staff of Sorrow",
         "dps": 903.63,
         "loss": 27.56,
-        "note": "Mopes · Blackmaw Hold"
+        "note": "Mopes · Blackmaw Hold",
+        "source": "Blackmaw Hold - Mopes"
       },
       {
         "id": 22335,
         "name": "Lord Valthalak's Staff of Command",
         "dps": 903.46,
         "loss": 27.73,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Lord Valthalak",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 18534,
         "name": "Rod of the Ogre Magi",
         "dps": 901.74,
         "loss": 29.45,
-        "note": "Tribute run, King Gordok · Dire Maul"
+        "note": "Tribute run, King Gordok · Dire Maul",
+        "source": "Dire Maul - Tribute run, King Gordok"
       },
       {
         "id": 280023,
         "name": "Nanaya's Control Spire",
         "dps": 900.93,
         "loss": 30.26,
-        "note": "Nanaya"
+        "note": "Nanaya",
+        "source": "Nanaya"
       },
       {
         "id": 18353,
         "name": "Stoneflower Staff",
         "dps": 900.63,
         "loss": 30.56,
-        "note": "Tendris Warpwood · Dire Maul"
+        "note": "Tendris Warpwood · Dire Maul",
+        "source": "Dire Maul - Tendris Warpwood"
       },
       {
         "id": 19101,
         "name": "Whiteout Staff",
         "dps": 896.98,
-        "loss": 34.21
+        "loss": 34.21,
+        "source": "Frostwolf Clan, Revered"
       },
       {
         "id": 13161,
         "name": "Trindlehaven Staff",
         "dps": 895.04,
-        "loss": 36.15
+        "loss": 36.15,
+        "source": "Blackrock Spire - Overlord Wyrmthalak"
       },
       {
         "id": 11750,
         "name": "Kindling Stave",
         "dps": 890.98,
-        "loss": 40.21
+        "loss": 40.21,
+        "source": "Blackrock Depths - Pyromancer Loregrain"
       },
       {
         "id": 15854,
         "name": "Dancing Sliver",
         "dps": 890.75,
-        "loss": 40.44
+        "loss": 40.44,
+        "source": "Quest: Dawn's Gambit"
       },
       {
         "id": 274420,
         "name": "Wisepaw Totem",
         "dps": 890.12,
-        "loss": 41.07
+        "loss": 41.07,
+        "source": "World drop"
       },
       {
         "id": 12532,
         "name": "Spire of the Stoneshaper",
         "dps": 886.2,
-        "loss": 44.99
+        "loss": 44.99,
+        "source": "Blackrock Depths - Trash"
       }
     ],
     "offhand": [
@@ -2562,7 +3053,9 @@
         "bis": true,
         "enchant": 1219579,
         "avail": "doubtful",
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed · unsure, used by standards 42"
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed · unsure, used by standards 42",
+        "source": "Frostwolf Exalted",
+        "caveat": "AV unconfirmed"
       },
       {
         "id": 19315,
@@ -2571,7 +3064,9 @@
         "loss": 1.46,
         "with": 20214,
         "avail": "doubtful",
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed · unsure, used by standards 42"
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed · unsure, used by standards 42",
+        "source": "Frostwolf Exalted",
+        "caveat": "AV unconfirmed"
       },
       {
         "id": 18316,
@@ -2579,7 +3074,8 @@
         "dps": 926.75,
         "loss": 4.44,
         "with": 20214,
-        "note": "Pusillin · Dire Maul"
+        "note": "Pusillin · Dire Maul",
+        "source": "Dire Maul - Pusillin"
       },
       {
         "id": 13353,
@@ -2587,7 +3083,8 @@
         "dps": 926.18,
         "loss": 5.01,
         "with": 20214,
-        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme"
+        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme",
+        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar"
       },
       {
         "id": 15989,
@@ -2597,7 +3094,8 @@
         "loss": 5.89,
         "unsourced": true,
         "with": 20214,
-        "note": "Random world drop · Forever item with no source on wowhead yet"
+        "note": "Random world drop · Forever item with no source on wowhead yet",
+        "source": "World drop"
       },
       {
         "id": 15941,
@@ -2606,7 +3104,8 @@
         "dps": 925.3,
         "loss": 5.89,
         "with": 20214,
-        "note": "Gyth · Blackrock Spire"
+        "note": "Gyth · Blackrock Spire",
+        "source": "Blackrock Spire - Gyth"
       },
       {
         "id": 15942,
@@ -2616,7 +3115,8 @@
         "loss": 5.89,
         "unsourced": true,
         "with": 20214,
-        "note": "Random world drop · Forever item with no source on wowhead yet"
+        "note": "Random world drop · Forever item with no source on wowhead yet",
+        "source": "World drop"
       },
       {
         "id": 22253,
@@ -2624,7 +3124,8 @@
         "dps": 924.16,
         "loss": 7.03,
         "with": 20214,
-        "note": "General Drakkisath · Blackrock Spire"
+        "note": "General Drakkisath · Blackrock Spire",
+        "source": "Blackrock Spire - General Drakkisath"
       },
       {
         "id": 11904,
@@ -2632,7 +3133,8 @@
         "dps": 923.84,
         "loss": 7.35,
         "with": 20214,
-        "note": "Quest: It's Dangerous to Go Alone"
+        "note": "Quest: It's Dangerous to Go Alone",
+        "source": "Quest: It's Dangerous to Go Alone"
       },
       {
         "id": 15987,
@@ -2641,7 +3143,8 @@
         "dps": 923.83,
         "loss": 7.36,
         "with": 20214,
-        "note": "Tar Lurker"
+        "note": "Tar Lurker",
+        "source": "Tar Lurker"
       },
       {
         "id": 15986,
@@ -2650,7 +3153,8 @@
         "dps": 923.83,
         "loss": 7.36,
         "with": 20214,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15939,
@@ -2659,7 +3163,8 @@
         "dps": 923.83,
         "loss": 7.36,
         "with": 20214,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 10796,
@@ -2668,7 +3173,8 @@
         "dps": 923.83,
         "loss": 7.36,
         "with": 20214,
-        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple"
+        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple",
+        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas, Morphaz"
       },
       {
         "id": 15940,
@@ -2677,7 +3183,8 @@
         "dps": 923.83,
         "loss": 7.36,
         "with": 20214,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15938,
@@ -2685,7 +3192,8 @@
         "name": "Mystical Orb of Shadow Wrath",
         "dps": 923.83,
         "loss": 7.36,
-        "with": 20214
+        "with": 20214,
+        "source": "No known source"
       },
       {
         "id": 15988,
@@ -2694,7 +3202,8 @@
         "dps": 923.83,
         "loss": 7.36,
         "with": 20214,
-        "note": "Gordok Warlock · Dire Maul"
+        "note": "Gordok Warlock · Dire Maul",
+        "source": "Dire Maul - Gordok Warlock"
       },
       {
         "id": 22329,
@@ -2702,7 +3211,10 @@
         "dps": 923.63,
         "loss": 7.56,
         "with": 20214,
-        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
+        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Sothos and Jarien",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 15985,
@@ -2711,7 +3223,8 @@
         "dps": 923.09,
         "loss": 8.1,
         "with": 20214,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15936,
@@ -2719,7 +3232,8 @@
         "name": "Duskwoven Branch of Shadow Wrath",
         "dps": 923.09,
         "loss": 8.1,
-        "with": 20214
+        "with": 20214,
+        "source": "World drop"
       },
       {
         "id": 15984,
@@ -2727,7 +3241,8 @@
         "name": "Opulent Scepter of Shadow Wrath",
         "dps": 923.09,
         "loss": 8.1,
-        "with": 20214
+        "with": 20214,
+        "source": "No known source"
       },
       {
         "id": 9944,
@@ -2736,14 +3251,16 @@
         "dps": 922.35,
         "loss": 8.84,
         "with": 20214,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 13261,
         "name": "Globe of D'sak",
         "dps": 921.42,
         "loss": 9.77,
-        "with": 20214
+        "with": 20214,
+        "source": "Blackrock Spire - Spirestone Lord Magus"
       },
       {
         "id": 19312,
@@ -2752,7 +3269,9 @@
         "loss": 11.52,
         "with": 20214,
         "avail": "doubtful",
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed · unsure, used by standards 42"
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · AV queue unconfirmed · unsure, used by standards 42",
+        "source": "Frostwolf Exalted",
+        "caveat": "AV unconfirmed"
       },
       {
         "id": 17737,
@@ -2760,7 +3279,8 @@
         "dps": 919.31,
         "loss": 11.88,
         "with": 20214,
-        "note": "Landslide · Maraudon"
+        "note": "Landslide · Maraudon",
+        "source": "Maraudon - Landslide"
       },
       {
         "id": 13524,
@@ -2768,7 +3288,8 @@
         "dps": 918.47,
         "loss": 12.72,
         "with": 20214,
-        "note": "Maleki the Pallid · Stratholme"
+        "note": "Maleki the Pallid · Stratholme",
+        "source": "Stratholme - Maleki the Pallid"
       }
     ],
     "ranged": [
@@ -2777,7 +3298,8 @@
         "name": "Bonecreeper Stylus",
         "dps": 932.61,
         "loss": -1.42,
-        "note": "Darkmaster Gandling · Scholomance"
+        "note": "Darkmaster Gandling · Scholomance",
+        "source": "Scholomance - Darkmaster Gandling"
       },
       {
         "id": 13396,
@@ -2785,7 +3307,8 @@
         "dps": 931.19,
         "loss": 0,
         "bis": true,
-        "note": "Skul · Stratholme"
+        "note": "Skul · Stratholme",
+        "source": "Stratholme - Skul"
       },
       {
         "id": 15283,
@@ -2793,7 +3316,8 @@
         "name": "Lunar Wand of Shadow Wrath",
         "dps": 930.45,
         "loss": 0.74,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 18761,
@@ -2801,14 +3325,18 @@
         "dps": 930.07,
         "loss": 1.12,
         "avail": "doubtful",
-        "note": "Death Knight Darkreaver · Scholomance, summoned boss, summon not confirmed open"
+        "note": "Death Knight Darkreaver · Scholomance, summoned boss, summon not confirmed open",
+        "source": "Death Knight Darkreaver",
+        "caveat": "summon unconfirmed",
+        "detail": "Scholomance, summoned boss"
       },
       {
         "id": 22408,
         "name": "Ritssyn's Wand of Bad Mojo",
         "dps": 928.99,
         "loss": 2.2,
-        "note": "Baron Rivendare · Stratholme"
+        "note": "Baron Rivendare · Stratholme",
+        "source": "Stratholme - Baron Rivendare"
       },
       {
         "id": 15282,
@@ -2816,7 +3344,8 @@
         "name": "Dragon Finger of Shadow Wrath",
         "dps": 928.98,
         "loss": 2.21,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15281,
@@ -2824,7 +3353,8 @@
         "name": "Glowstar Rod of Shadow Wrath",
         "dps": 928.98,
         "loss": 2.21,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15279,
@@ -2832,7 +3362,8 @@
         "name": "Ivory Wand of Shadow Wrath",
         "dps": 928.25,
         "loss": 2.94,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 15280,
@@ -2840,7 +3371,8 @@
         "name": "Wizard's Hand of Shadow Wrath",
         "dps": 928.25,
         "loss": 2.94,
-        "note": "Random world drop"
+        "note": "Random world drop",
+        "source": "World drop"
       },
       {
         "id": 249237,
@@ -2848,20 +3380,24 @@
         "dps": 927.51,
         "loss": 3.68,
         "avail": "doubtful",
-        "note": "Enchanting craft, formula Greater Eternal Wand has no known source"
+        "note": "Enchanting craft, formula Greater Eternal Wand has no known source",
+        "source": "Enchanting",
+        "detail": "formula Greater Eternal Wand has no known source"
       },
       {
         "id": 18301,
         "name": "Lethtendris's Wand",
         "dps": 927.51,
         "loss": 3.68,
-        "note": "Lethtendris · Dire Maul"
+        "note": "Lethtendris · Dire Maul",
+        "source": "Dire Maul - Lethtendris"
       },
       {
         "id": 276735,
         "name": "Tidesong Wand",
         "dps": 927.46,
-        "loss": 3.73
+        "loss": 3.73,
+        "source": "World drop"
       },
       {
         "id": 279246,
@@ -2869,7 +3405,9 @@
         "dps": 926.88,
         "loss": 4.31,
         "avail": "doubtful",
-        "note": "Enchanting 300 craft, epic · Formula: Torch of Light has no known source"
+        "note": "Enchanting 300 craft, epic · Formula: Torch of Light has no known source",
+        "source": "Enchanting 300",
+        "detail": "Formula: Torch of Light has no known source"
       },
       {
         "id": 275837,
@@ -2877,7 +3415,9 @@
         "dps": 926.78,
         "loss": 4.41,
         "avail": "doubtful",
-        "note": "Quest: A Revenge Now Bitter · Hyjal, zone not confirmed open"
+        "note": "Quest: A Revenge Now Bitter · Hyjal, zone not confirmed open",
+        "source": "Quest: A Revenge Now Bitter",
+        "detail": "Hyjal, zone not confirmed open"
       },
       {
         "id": 249232,
@@ -2885,45 +3425,55 @@
         "dps": 926.78,
         "loss": 4.41,
         "avail": "doubtful",
-        "note": "Enchanting 245 craft · formula from Muculent Ooze (Un'Goro) 0.8% drop, one drop sample only"
+        "note": "Enchanting 245 craft · formula from Muculent Ooze (Un'Goro) 0.8% drop, one drop sample only",
+        "source": "Enchanting 245",
+        "detail": "formula from Muculent Ooze (Un'Goro) 0.8% drop, one drop sample only"
       },
       {
         "id": 22254,
         "name": "Wand of Eternal Light",
         "dps": 926.5,
         "loss": 4.69,
-        "note": "Drop: Watchman Doomgrip and the Secret Safe (Dark Coffer), Blackrock Depths"
+        "note": "Drop: Watchman Doomgrip and the Secret Safe (Dark Coffer), Blackrock Depths",
+        "source": "Blackrock Depths - Watchman Doomgrip and the Secret Safe",
+        "detail": "Dark Coffer"
       },
       {
         "id": 287036,
         "name": "Satyr's Touch",
         "dps": 925.66,
-        "loss": 5.53
+        "loss": 5.53,
+        "source": "No known source"
       },
       {
         "id": 280031,
         "name": "Sparklance Wand",
         "dps": 925.09,
         "loss": 6.1,
-        "note": "Drop: Bolt or Vitrix (AtlasLoot) · Forever rares, zone not in our data · seen in game Nov 21"
+        "note": "Drop: Bolt or Vitrix (AtlasLoot) · Forever rares, zone not in our data · seen in game Nov 21",
+        "source": "Bolt or Vitrix",
+        "detail": "Forever rares, zone not in our data · seen in game Nov 21"
       },
       {
         "id": 17745,
         "name": "Noxious Shooter",
         "dps": 924.56,
-        "loss": 6.63
+        "loss": 6.63,
+        "source": "Maraudon - Noxxion"
       },
       {
         "id": 19118,
         "name": "Nature's Breath",
         "dps": 923.97,
-        "loss": 7.22
+        "loss": 7.22,
+        "source": "Quest: Dark Vessels"
       },
       {
         "id": 11748,
         "name": "Pyric Caduceus",
         "dps": 921.53,
-        "loss": 9.66
+        "loss": 9.66,
+        "source": "Blackrock Depths - Pyromancer Loregrain"
       }
     ]
   },

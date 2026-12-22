@@ -771,6 +771,9 @@ jq --slurpfile pool "$pool" --arg choices "$choices" '([$pool[0].items[] | {key:
 		+ (if $note != "" then {note: $note} else {} end)))' \
 	"$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
+# The short lines the BiS views show for each entry (source, caveat, detail), cut out of its
+# note (tools/rotopt/bis_source.py).
+python3 tools/rotopt/bis_source.py "$out"
 
 # The unchecked items and enchants: picks and top 5s the content checks don't list (see above).
 unlisted="$(jq -r --slurpfile content "$content" --slurpfile enchants "$enchants" '
