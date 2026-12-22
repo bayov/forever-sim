@@ -58,13 +58,18 @@ streams so they share their fights. The score is docs/tank_sim.md's objective (T
 x healing needed / HealerHPS, w = 1/3, 1, 3; f(x) = E[min(x, D)], D tools/tankscore/threat_need.json; SafeDPS the 5th
 percentile of the fights'; tools/tankscore's constants, which bench_races.py reads) and a preset's score is the mean over
 the four, all scored. What the page shows is each preset's gap to the best of its setup, with the paired error of
-the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary.
+the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary. The presets play ideally (the user's
+ruling of 2026-12-21: no log-execution variants), with every raid buff and debuff up, each boss at its logs' median
+kill, the stand-in healer's stream, and the emergency buttons (TankScoring.*_below: Last Stand, Shield Wall, Barkskin,
+Templar's Bulwark, Stoneform) pressed by the survival replay; the Method cards (tankheal_text/tank.md) say so.
 Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid -iters 1000 -encounter <boss>`
 (files ending _raid are raid healers), at the logs' median kill, the bench's seed (101) on labeled random streams, each
-preset one healer of a mixed team at the logs' healer count (docs/healing_sim.md, The score, 2026-12-13): the score is the
+preset one healer of the split team (docs/healing_sim.md, The score: split teams, 2026-12-21: a 20-player raid's 4
+healers, 1 on the tanks and 3 on the raid, the stand-ins healscore.DefaultStandIns): the score is the
 damage carried at the role's fixed deaths line (healscore.TankLineDeaths, RaidLineDeaths), with its error and the paired errors of the gaps between presets (the same
 fights), and the presets rank by the normalized mean (each boss's carry over the role's median carry there, averaged
-over the four boss files); the plain mean carry and the worst boss ride along.
+over the four boss files); the plain mean carry and the worst boss ride along, and so do the mana left and the share of
+the fight spent casting at the carry (manaAtCarry, activeAtCarry), which say when mana is not what decides.
 Races (bench_races.py, into <mode>/races.jsonl): each preset at every race its class can be (run_build.CLASS_RACES),
 with every racial left out (off) and each racial part left out (off:<part>), per-fight values from seed 1 with labeled
 random streams so every side fights the same fights, sized by adaptive.py's BENCH_GOALS (paired pilots; tank up to
@@ -1185,7 +1190,10 @@ def heal_rows(text):
             # the damage at which 2% of fights have a death in the role (healbench -safe): how far from deathless the team
             # is, shown, not scored; '>=1.8' / '<=0.5' when its search never crossed (capped, the bound kept)
             'safeCarry': _num(r.get('Safe carry', '').lstrip('<>=')), 'safeCarrySe': _num(r.get('Safe carry SE', '')),
-            'safeCarryCapped': {'>': 'saturated', '<': 'floored'}.get(r.get('Safe carry', '')[:1])}
+            'safeCarryCapped': {'>': 'saturated', '<': 'floored'}.get(r.get('Safe carry', '')[:1]),
+            # at the carry, between the lattice's two bracketing sims: the healer's mana left at the end over its mana at the
+            # start, and the share of the fight it spent casting (%): a high mana share says mana is not what decides there
+            'manaAtCarry': _num(r.get('Mana at carry', '')), 'activeAtCarry': _num(r.get('Active at carry', ''))}
     return out
 
 
@@ -1458,6 +1466,9 @@ def method_rows(md2html, mode, T, encs):
 LEAK = re.compile(r'\btools/|\bdocs/|orchestration/|\.(?:json|go|md|py)\b|\brotopt\b|tankbench|healbench|\bbench|\bthe user\b|\bAPLs?\b|'
                   r'cmangos|\biterations?\b|\bseeds?\b|\bknobs?\b|\btemplates?\b|\brequests?\b|<code>|`|scoring run|stand-in|'
                   r'\bstandards? \d|\bclient \d{5}|\b[a-z]+_[a-z]+-\d{8}\b', re.I)
+# Game names that hold a LEAK word, taken out before the check: items and spells such as Seed of Eternity (a trinket the
+# Warden wears) and Seed of Corruption.
+GAME_NAMES = re.compile(r'\bSeeds? of [A-Z][a-z]+')
 LEAK_SKIP = {'icon', 'url', 'key', 'build', 'builds', 'id', 'talents', 'raceIcon', 'classIcon', 'specIcon', 'boss', 'preset', 'specKey',
              'role', 'talentsString', 'bg', 'href'}
 
@@ -1475,8 +1486,9 @@ def leak_check(mode, sets):
             for i, x in enumerate(v):
                 walk(x, f'{where}[{i}]')
         elif isinstance(v, str) and not v.startswith('data:'):
-            for m in LEAK.finditer(re.sub(r'<a [^>]*>', '', v)):
-                hits.append(f'{where}: "{m.group(0)}" in ...{v[max(0, m.start() - 50):m.end() + 50]}...')
+            t = GAME_NAMES.sub('', re.sub(r'<a [^>]*>', '', v))
+            for m in LEAK.finditer(t):
+                hits.append(f'{where}: "{m.group(0)}" in ...{t[max(0, m.start() - 50):m.end() + 50]}...')
     for name, rows in sets.items():
         walk(rows, name)
     if hits:
@@ -1875,7 +1887,8 @@ def build():
                 spec = HEAL_SPEC[s[:-5] if role == 'raid' else s]
                 sc = [rows[b] for b in BOSSES if b in rows]
                 agg = {k: mean([r[k] for r in sc]) for k in ('carry', 'hps', 'ehps', 'overheal', 'ehPerMana', 'manaLeft', 'oomAt', 'tankDied', 'otherDied',
-                                                             'tankDeaths', 'otherDeaths', 'carrySlope', 'carryScares', 'safeCarry')}
+                                                             'tankDeaths', 'otherDeaths', 'carrySlope', 'carryScares', 'safeCarry',
+                                                             'manaAtCarry', 'activeAtCarry')}
                 agg.update(heal_agg(sc))
                 agg['oomInFight'] = sum(1 for r in sc if r['oomInFight'])
                 agg['utility'] = ' '.join(T.get('Utility', {}).get(cls, '').split())

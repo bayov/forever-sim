@@ -3614,7 +3614,7 @@ export function startReport(dash, events) {
     heal: {
       pickLabel: 'Role', picks: [['tank', 'Tank healer'], ['raid', 'Raid healer']], def: 'tank', ownPick: (b) => b.role,
       scoreKey: () => 'carry',
-      metrics: [['score', 'Score'], ['carry', 'Damage carried', '', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths a fight', 'low', 'd'], ['carrySlope', 'Slope at the score'], ['carryScares', 'Scares at the score', '', 'd'], ['safeCarry', 'Safe damage', '', '×']],
+      metrics: [['score', 'Score'], ['carry', 'Damage carried', '', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths a fight', 'low', 'd'], ['carrySlope', 'Slope at the score'], ['carryScares', 'Scares at the score', '', 'd'], ['safeCarry', 'Safe damage', '', '×'], ['manaAtCarry', 'Mana left at the score', '', '%'], ['activeAtCarry', 'Casting at the score', '', '%']],
       meanName: 'Average of four bosses', unit: '×', what: 'healer',
       // what 1.00× means, for the role picked and the boss (none: the average)
       noteFor: (pick, e) => {
@@ -3637,6 +3637,8 @@ export function startReport(dash, events) {
         carrySlope: 'Slope at the score: how fast deaths climb with the damage where the score is set, in percent more deaths for each percent more damage. Steep means a cliff: the team holds, then runs out of mana and loses many at once. Gentle means spikes: a few die at any damage, to hits no heal arrives in time for. Not part of the score.',
         carryScares: 'Scares at the score: how often a fight someone the healer looks after drops under 20% health and lives, at the damage where the score is set. Many scares at the same score means the team catches spikes late but in time. Not part of the score.',
         safeCarry: 'Safe damage: how many times real raids\' damage the team takes with a death in only 2% of fights (a tank\'s for tank healers, anyone\'s for raid healers): how far the team is from deathless. Information, not part of the score.',
+        manaAtCarry: 'Mana left at the score: the healer\'s mana at the end of the fight as a share of its mana at the start, at the damage where the score is set. High means mana isn\'t what limits this healer there: spikes or cast time are. Not part of the score.',
+        activeAtCarry: 'Casting at the score: the share of the fight the healer spends casting, at the damage where the score is set. A heal cancelled before it lands counts its whole cast, so a healer that cancels often reads a little high. Not part of the score.',
       },
     },
   };
@@ -3913,7 +3915,7 @@ export function startReport(dash, events) {
   // the preset on each boss, the average last; a header's tip says what it is (ROLE help)
   const ROLE_COLS = {
     tank: [['score', 'Gap to the best'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken'], ['healingNeeded', 'Healing needed'], ['death', 'Died %', '%'], ['deathElasticity', 'Deaths per healing'], ['biggestHit', 'Biggest hit']],
-    heal: [['score', 'Score', '×'], ['carryNorm', 'Over the middle', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd'], ['carrySlope', 'Slope', 'd'], ['carryScares', 'Scares', 'd'], ['safeCarry', 'Safe', '×']],
+    heal: [['score', 'Score', '×'], ['carryNorm', 'Over the middle', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd'], ['carrySlope', 'Slope', 'd'], ['carryScares', 'Scares', 'd'], ['safeCarry', 'Safe', '×'], ['manaAtCarry', 'Mana at score', '%'], ['activeAtCarry', 'Casting at score', '%']],
   };
   const COL_HELP = {
     score: 'The score on this boss.', biggestHit: 'The biggest single hit the tank took.',
