@@ -275,46 +275,6 @@
                   }
                 },
                 {
-                  "notes": "Lacerate when it is down.",
-                  "action": {
-                    "condition": {
-                      "and": {
-                        "vals": [
-                          {
-                            "not": {
-                              "val": {
-                                "dotIsActive": {
-                                  "spellId": {
-                                    "spellId": 1299332
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGe",
-                              "lhs": {
-                                "currentManaPercent": {}
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0.2"
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1299332
-                      }
-                    }
-                  }
-                },
-                {
                   "notes": "Wing Clip as a filler with the mana to spare, held when an opened Mongoose Bite is about ready.",
                   "action": {
                     "condition": {

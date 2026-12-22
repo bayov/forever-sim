@@ -25,10 +25,12 @@ func (rogue *Rogue) registerEviscerate() {
 		1: 2098, 8: 6760, 16: 6761, 24: 6762, 32: 8623, 40: 8624, 48: 11299, 56: 11300,
 		60: core.TernaryInt32(rogue.Env.IncludeAQRanks(), 31016, 11300),
 	})
-	// Each combo point adds 3% of attack power in Era. Forever's is 4%, as wowsims/forever's
-	// in-game tests put it (eviscerate.go, "Estimated from in-game tests"; the user's ruling of
-	// 2026-10-30, to verify in game, notes.md Rogue).
-	apPerComboPoint := core.TernaryFloat64(rogue.Env.IsForever(), 0.04, 0.03)
+	// Each combo point adds 3% of attack power in Era. Forever's is 3.33%, Era's 3% with the Dec 7
+	// +11% (user ruling 2026-12-22, replacing 2026-10-30's 4%, which came from wowsims/forever's
+	// "Estimated from in-game tests" that they dropped on 2026-12-05): Forever's Warcraft Logs read
+	// 3.34% a point (95% 3.25 to 3.45; 119 hits in 14 player-fights after Dec 7), where 4% leaves 48 of
+	// 125 hits outside the rank's roll; wowsims/forever's own count after Dec 7 reads 3.33 (3.22 to 3.45).
+	apPerComboPoint := core.TernaryFloat64(rogue.Env.IsForever(), 0.0333, 0.03)
 	// Dec 7: Eviscerate damage +11% (Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7) is the
 	// client's base and per point values of server hotfix push 114623 (class_tuning_1207.go); the
 	// attack power part stays. Coup de Grace and Aggression multiply on top of it.

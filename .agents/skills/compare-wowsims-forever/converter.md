@@ -70,6 +70,11 @@ gives a wrong result. A new class or rotation may need more of the same kind.
   Improved as Libram of Fervor's 194. Ours gives 161 for Regular and Improved alike under Forever
   (`sim/core/debuffs.go:38-46`; our requests say Improved), so `convert.py` (:189-190) sends theirs
   `TristateEffectRegular`, or `TristateEffectMissing` when ours has none.
+- **Natural flasks' zone:** theirs gives their zone bonus (crit, hit) only in its zones (616,
+  16597, 16871; `consumables_natural_flasks.go`, since 824ed46039). Ours has only the
+  `naturalFlaskZone` switch, so the converter sends `encounter.zoneId` 616 when it is on (the
+  request's own `zoneId` if it has one). Without it theirs dropped the flask's 2% crit, 19 to 24
+  DPS on every hunter (2026-12-22).
 - **Sunder Armor:** both ramp the raid's copy to 5 stacks at 6 s, so ours keeps its ramp.
 - **Raid damage taken:** theirs has none. `--no-raid-damage` turns ours off. For shamans their
   `shieldProcrate` is set to the same hits a minute, spending Lightning and Water Shield charges
@@ -77,6 +82,9 @@ gives a wrong result. A new class or rotation may need more of the same kind.
 
 ## Rotation
 
+- **Summon Hawk's count:** our "fewer than 2 hawks" (`not(dotIsActive 1293527 tag 1 and tag 2)`)
+  becomes their `hunterActiveHawks < 2`. Untranslated, theirs cast Summon Hawk on every cooldown
+  it shares with Arcane Shot and Arcane Shot never (16.1 DPS on Beast Mastery, 2026-12-22).
 - **Values theirs lacks:** `spellUsesRemaining` (also `<= k`) and `spellUsesLostByDelay` are
   rewritten from `remainingTime` with cooldowns in `CD`; `moveTime` and `inMeleeRange` from
   `unitDistance` and `unitMovementSpeed`. `autoTimeToNext` and `autoTimeSinceLast` take

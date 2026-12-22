@@ -224,11 +224,12 @@ var foreverPetAttackSpeedPercent = map[proto.Hunter_Options_PetAttackSpeed]float
 }
 
 // Beast Training's Cobra Reflexes (25076, which 25077 on skill line 261 teaches): 30% attack speed.
-// The tooltip's "but reduces damage" states no number. It cuts nothing (user ruling 2026-12-21, which
-// replaces 2026-10-23's hits that shrink with the speed): in Forever's Warcraft Logs of 2026-12-21
-// four Cats of four hunters, with no Frenzy, swing every 0.75 to 0.78 sec, a 1.0 sec beast's 1/1.3,
-// and hit 1.00 of what 1.0 sec Cats hit (95% 0.98 to 1.03; 703 hits in 10 Hyjal Summit fights
-// against 7 pets), where shrinking with the speed gives 0.77.
+// The tooltip's "but reduces damage" states no number. Report assumption hunter_pet_speed's reading
+// (user ruling 2026-10-23, back since 2026-12-22) has its hits shrink with the speed, as a faster
+// beast's do. From 2026-12-21 to 2026-12-22 the sim cut nothing, from four Cats of Forever's Warcraft
+// Logs that swing every 0.77 sec and hit like 1.0 sec Cats; a re-check found them plain 1.0 sec Cats
+// sped up by their owners' Quick Strikes (0.75 to 0.78 sec with it up, 0.97 to 1.0 without), so the
+// logs show no Cobra Reflexes pet and can't tell its cut (user ruling 2026-12-22).
 const foreverCobraReflexesSpeedPercent = 30.0
 
 // The pet's swing under Forever: 2.0 sec sped up by the beast's passive and Cobra Reflexes.
@@ -279,16 +280,15 @@ func (hp *HunterPet) applyForeverRules() {
 	if !scales {
 		hitSeconds = 2
 	}
-	if hp.hunterOwner.Options.CobraReflexes {
-		// Cobra Reflexes speeds the swing without shrinking the hit (foreverCobraReflexesSpeedPercent)
-		if scales {
-			hitSeconds *= 1 + foreverCobraReflexesSpeedPercent/100
-		}
+	if v, ok := core.AssumeOk("hunter_cobra_damage"); ok && hp.hunterOwner.Options.CobraReflexes {
 		// DPS Report assumption knob: a Cobra Reflexes hit is v of the hit the pet has without it
-		// (wowsims/forever's 0.85, TBC's cut; 1/1.3 for the hits that shrink with the speed)
-		if v, ok := core.AssumeOk("hunter_cobra_damage"); ok {
-			hitSeconds *= v
+		// (wowsims/forever's 0.85, TBC's cut), not a hit that shrinks with the faster swing. The faster
+		// SwingSpeed shrinks both the base above and the attack power's share (attack power / 14 x
+		// SwingSpeed), so the whole hit is scaled back up by the speed gain first.
+		if scales {
+			v *= 1 + foreverCobraReflexesSpeedPercent/100
 		}
+		hp.AutoAttacks.MHConfig().DamageMultiplier *= v
 	}
 	mh := hp.AutoAttacks.MH()
 	mh.BaseDamageMin = foreverPetSwingAverage * (1 - 0.2) * hitSeconds / 2

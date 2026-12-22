@@ -1,6 +1,7 @@
 package hunter
 
 import (
+	"math"
 	"testing"
 	"time"
 )
@@ -14,8 +15,9 @@ func TestForeverHotfix20261208PetAutoAttack(t *testing.T) {
 	if hunter.pet == nil {
 		t.Fatal("no pet")
 	}
-	if got := hunter.pet.AutoAttacks.MHAuto().DamageMultiplier; got != 0.83 {
-		t.Errorf("pet auto attack damage multiplier %v, want 0.83", got)
+	want := 0.83
+	if got := hunter.pet.AutoAttacks.MHAuto().DamageMultiplier; math.Abs(got-want) > 1e-9 {
+		t.Errorf("pet auto attack damage multiplier %v, want %v", got, want)
 	}
 	for _, spell := range hunter.pet.Spellbook {
 		if spell != hunter.pet.AutoAttacks.MHAuto() && spell.DamageMultiplier != 1 && spell.DamageMultiplier != 0 {

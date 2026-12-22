@@ -3602,8 +3602,8 @@ func init() {
 	// procs. The shock is a magic attack with no spell power coefficient, so it can miss and crit
 	// like a spell.
 	//
-	// In the same log, 36 of the 117 shocks hit us and 81 hit the target, so we send 30% of the
-	// shocks at us (the log's 95% range is 22 to 39%). A shock
+	// In the same log, 36 of the 117 shocks hit us and 81 hit the target (30%, 95% 22 to 39%). We send
+	// 25% of the shocks at us since 2026-12-22 (the Handler below). A shock
 	// that hits us only costs the 60 damage it would have dealt, because the DPS sim does not
 	// track our health against it, so we skip it.
 	//
@@ -3646,7 +3646,9 @@ func init() {
 			ProcChance:        0.075,
 			ICD:               time.Second * 3,
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
-				if sim.Proc(0.3, "Grounded Electroshock hits the wielder") {
+				// 25% of procs hit the wielder (user ruling 2026-12-22): Forever's Warcraft Logs read 25.7%
+				// (20.6 to 31.6) and wowsims/forever's EV-0202 26.3% of 6,831; it was 30%.
+				if sim.Proc(0.25, "Grounded Electroshock hits the wielder") {
 					return
 				}
 				shock.Cast(sim, character.CurrentTarget)
@@ -4782,8 +4784,10 @@ func init() {
 	// sec apart. Each shot also hits the mobs next to its target, up to 5 in our logs, so we hit
 	// every enemy.
 	//
-	// The cannon's crit doesn't come from us. Over the 146 hits in both sources, 7 crit (4.8%),
-	// for twice the damage (206 from 103). None of them missed or lost damage to a resist, on mobs
+	// The cannon's crit doesn't come from us, and crits deal twice the damage (206 from 103). It
+	// crits 0.5% of the time (user ruling 2026-12-22): Forever's Warcraft Logs of 2026-12-22 read 12
+	// crits in 2,597 dungeon hits (0.46%) and 4 in 131 raid hits (3.1%), and wowsims/forever's count
+	// 11 in 2,243. It was 4.8%, 7 of the 146 hits in our logs and the first Warcraft Logs reports. None of them missed or lost damage to a resist, on mobs
 	// up to level 62. Our damage bonuses don't count, since the cannon deals the damage. The
 	// target's debuffs do.
 	//
@@ -4800,7 +4804,7 @@ func init() {
 			shots       = 6
 			firstShot   = 1300 * time.Millisecond
 			shotGap     = 1625 * time.Millisecond
-			critChance  = 7.0 / 146
+			critChance  = 0.005
 			critDamage  = 2.0
 			undeadBonus = 2.0
 		)

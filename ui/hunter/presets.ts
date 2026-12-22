@@ -166,13 +166,14 @@ export const APLLoneWolf = PresetUtils.makePresetAPLRotation('Lone Wolf', LoneWo
 });
 // Melee: Mongoose Bite whenever Expose Prey opens it, Strider Kick and Immolation Trap on
 // cooldown (the trap ahead of Raptor Strike since it scales with ranged attack power,
-// hunter_trap_ap), Raptor Strike, Lacerate kept up and Wing Clip in every free global cooldown,
+// hunter_trap_ap), Raptor Strike and Wing Clip in every free global cooldown,
 // held only for an opened Mongoose Bite (rotation audit pass 23: +3.5 to +3.8 over the old order
 // with a Strider Kick hold too). The Wing Clip filler was the knob search's one change (+31 at 180
 // sec), and since Wing Clip rolls Windfury Totem it has no mana floor (+1.0 at 180 sec, +3.6 at 300). It walks in 6 sec before the
-// pull, since the fight starts at range.
+// pull, since the fight starts at range. No Lacerate (2026-12-22, user ruling): no Forever log shows a hunter
+// casting it, and Wowhead lists no trainer for any of its ranks, so it is likely not trainable.
 export const APLSurvival = PresetUtils.makePresetAPLRotation('Survival', SurvivalAPL, {
-	tooltip: 'Melee: Mongoose Bite, Strider Kick, Immolation Trap, Raptor Strike, Lacerate, Wing Clip filler.' + markTooltip,
+	tooltip: 'Melee: Mongoose Bite, Strider Kick, Immolation Trap, Raptor Strike, Wing Clip filler.' + markTooltip,
 	group: 'Synthetic',
 });
 
