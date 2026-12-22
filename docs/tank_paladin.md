@@ -133,7 +133,7 @@ Through rotopt's objective (the template's defaults, 2,000 iterations) it is 334
 | Benediction (Retribution) | 2% off instant costs a rank | the same | client | right |
 | Improved Judgement (Retribution) | -1 sec a rank | the same | client | right |
 | Deflection (Retribution) | 1% parry a rank | the same | client | right |
-| Eye for an Eye (Retribution) | 5% of a crit taken back, a rank | not simmed | client | live since 2026-12-21: a raid boss crits at Classic's 5.6% (docs/tank_sim.md, Forever's boss crit), so its value is the paladin's talent search's to settle (the wave 4 re-search, tank_behavior TB8); before, it was worth nothing under the 0.6% rule |
+| Eye for an Eye (Retribution) | 5% of a crit taken back, a rank | not simmed | client | live since 2026-12-21 (a raid boss crits at Classic's 5.6% less 0.04% a Defense point past 300, docs/tank_sim.md), but small: Max threat, the lowest Defense (366, 3.0% crits), takes about 7 DTPS from crits, so 2/2 would hand back about 0.7 DPS, near 1 TPS under Righteous Fury, for 2 points behind Retribution's 15 point row (the presets spend 10 to 13 there). Not simmed, so the talent search can't take it, and it wouldn't pay ([The wave 4 re-search](#the-wave-4-re-search-2026-12-21)) |
 | Pursuit of Justice (Retribution) | movement speed | not simmed | client | worth nothing in the score; a call (below) |
 
 ### Relics
@@ -291,6 +291,60 @@ preset's own weight:
 
 The step 1 rules alone, on the old presets: 5,065 / 4,373 / 2,762; the re-tune adds +159 / +117 / +25.
 
+## The wave 4 re-search (2026-12-21)
+
+Every preset was searched again after the tank and heal fixes of the Warcraft Logs comparison
+(`orchestration/tankheal_logs_plan`, tank_behavior TB8): raid bosses crit at Classic's rate (Defense counts to 440), and
+Templar's Bulwark is pressed by the survival replay when health drops (`TankScoring.templars_bulwark_below`,
+[Emergency buttons](tank_sim.md#emergency-buttons-2026-12-21)). On the four Hyjal bosses at the final objective, in the
+spec's order: consumables, gear, talents, knobs, then the button's threshold. Screens with paired `abtest` (1,500 to 3,000
+fights, seed 1), the searches with rotopt and `bis_phase0.sh` (below), and every change paired against the shipped
+request at 10,000 fights on seeds 1 and 2, as the re-tune of 2026-12-14. The four-boss mean, shipped → now:
+
+| Preset | Score, seed 1 | Paired gain, seed 1 / 2 | What changed |
+|---|---|---|---|
+| Max threat | 2,770 → **2,806** | +36.2 (0.5) / +36.0 (0.5) | Bulwark button, Elixir of Holy Power |
+| Balanced (default) | 2,309 → **2,400** | +91.3 (1.9) / +96.1 (2.0) | Bulwark button, Elixir of Holy Power |
+| Max survival | 1,216 → **1,511** | +295.0 (5.7) / +287.2 (5.9) | Bulwark button, Elixir of Holy Power, Flask of Supreme Power, talents |
+
+- **Templar's Bulwark under 25% health** at every preset, its timer line gone from the requests (with the button set,
+  the timer line is dead: dropping it moved nothing, 0.0 paired). Thresholds at 2,000 fights, the button against the
+  shipped timer: Balanced +72.6 (15%), +78.2 (20%), **+80.8 (25%)**, +77.1 (30%), +76.2 (35%), +71.7 (40%), ± about 4;
+  Max survival +151 to +163 over 15 to 40% (± 9.5); Max threat +25.1 at 25% (+19.1 at 40%, ± 1.2). Rechecked on the
+  final requests (3,000): 25% stays best or tied at all three (20%: Balanced −3.1 (1.8), Max survival −5.6 (3.9), Max threat
+  +0.1 (0.5)). The UI's APLs press it under 25% health (`currentHealthPercent`), since the UI has no replay.
+- **Elixir of Holy Power** (`firePowerBuff: ElixirOfGreaterFirepower`, Forever's +40 Holy on the Greater Firepower's
+  item) on top of the Greater Arcane Elixir: Balanced +18.2 (0.9), Max survival +28.6 over Supreme Power alone. In place
+  of the Arcane Elixir it only ties it (+0.8 (0.5)), so both are taken. It was in no tank request before.
+- **Flask of Supreme Power at Max survival** (was the Titans since the Phase 0 set): +42.1 (6.7); the Titans lose −54.1
+  (2.8) at Balanced and −42.5 (1.1) at Max threat. Every Natural flask and Distilled Wisdom lose at every preset
+  (−18 to −104). The logs' paladins mostly ran the Titans (11 of 13, R-AUDIT/TB2), so the bench's Holy damage being higher
+  than theirs is partly the bench's choice of flask and elixirs, which the search confirms is the better one. Nothing else
+  moved: Superior Defense for the Phalanx −1.4 to −2.6, Elixir of Giants, Greater Agility, Ground Scorpok Assay and
+  R.O.I.D.S. all lose, Dirge's Chops tie the soup at Balanced (+1.1 (2.5)) and Max survival keeps them (the soup −14.9).
+  The Brilliant Wizard Oil scores +6.8 (Balanced) and +20.6 (Max survival) but is raid-sourced, which the consumables
+  standard still rules out, so the Wizard Oil stays.
+- **Gear: unchanged.** `PHASE=1 tools/rotopt/bis_phase0.sh` for each preset (the scored shortlist at 500 fights, then
+  the search at 400 a candidate, a screen at 150 keeping 6, the ranking of 15 a slot confirmed at 1,500; lighter than the
+  script's tank defaults, for a machine shared by several searches). It proposed Basaltus' Seal and Superior Defense on
+  the cloak for Balanced and Gorget of Remorse for Max threat, and nothing for Max survival. Paired at 3,000 none held:
+  Balanced +11.3 (4.1) / +0.2 (3.4), Max threat −1.3 (1.3) / −0.9 (1.3). Max survival's ranking put 29 items ahead of
+  their picks (up to 50 at 400 fights), and none was ahead paired at 3,000 (best +11.5 (10.4)). The lists and sets stay
+  the 2026-12-18 ones. Defense is worth something now, though not enough to move a pick: per point, on the current sets
+  (the shortlist's weights), Balanced 1.60 (Stamina 0.48, Dodge 9.0 a percent), Max threat 0.42, Max survival 4.98 (Stamina
+  1.96). The sets sit at 398, 366 and 414 Defense (434 with Max survival's new Anticipation 5).
+- **Talents.** rotopt `-talent-search` (500 a candidate, 2,000 to confirm) on the new consumables and button. Max
+  survival takes **`01-25300102513501531-50233`**: Anticipation 5 for Improved Seals 5 (+86 in the search), Toughness 1
+  and Sanctified Judgement 3 for four points of Divine Strength; paired +49.0 (10.7) / +48.5 (9.7) (and the search's
+  second round, `04-25300102513501531-5023`, +46.5 (10.7) / +41.8 (9.5), ties it, +2.5 (6.9)). Balanced's search
+  offered Shield Specialization for Reckoning (+5.1 (4.1)) or for Improved Judgement (+2.7 (3.9)): noise, so it keeps its
+  string. Max threat's found nothing. Eye for an Eye is not simmed (about 1 TPS, see the Talents audit).
+- **Knobs.** rotopt from the shipped knobs, Bulwark's timer frozen off (1,000 a candidate, 3,000 to confirm): every
+  preset keeps its knobs (Max threat's best +0.1, Max survival's and Balanced's the start).
+
+Max threat and Max survival no longer share a string: `TalentsLevel60` is Max threat's, `TalentsLevel60MaxSurvival`
+Max survival's (`ui/protection_paladin/presets.ts`). The 2026-12-14 tables below are history.
+
 ## The shipped presets now (re-tune of 2026-12-14)
 
 Every preset was re-searched on the final objective; the method and gains are in [The re-tune of 2026-12-14](tank_sim.md#the-re-tune-of-2026-12-14). Scores below the re-tune were measured on the old objective (a hard threat ceiling of 1,150, a DPS slot of 900, healing needed on the flat stream); the model now is the [threat curve](tank_sim.md#the-threat-curve) f(x) = E[min(x, D)], a DPS slot of 1,030 and [healing needed on the reactive shape](tank_sim.md#healing-needed-on-the-reactive-shape) (k95 times the mean stand-in rate), so old scores and healing-needed figures in this file are not comparable with today's.
@@ -302,6 +356,8 @@ The tables below are the history. Where one disagrees with this list, this list 
 | Max threat | `05005-25300102413001531-5023` (Shield Specialization 2 for Anticipation 2; Max survival's string) | **Seal of Fury** (was Righteousness since the Dec 7 tuning: it wins Kathris, Anara and Dusksong and loses Gharalis), put back under 3 s left | +16.3 / +19.6 |
 | Balanced (default) | `05005-25300100413201531-5023` (the 2026-12-04 string; its talent search gained nothing significant; it is no longer Max survival's build) | Seal of Fury put back under 2 s left; Templar's Bulwark from 9 s (was 10) | +8.7 / +10.3 |
 | Max survival | `05005-25300102413001531-5023` (unchanged) | unchanged | none (knobs about 0, talents -36) |
+
+**Since 2026-12-21** ([the wave 4 re-search](#the-wave-4-re-search-2026-12-21)) all three press Templar's Bulwark under 25% health in place of its timer and take the Elixir of Holy Power; Max survival also takes the Flask of Supreme Power and `01-25300102513501531-50233`.
 
 All three seal Fury now, one seal on every boss. In the UI, `TalentsLevel60` is the string of Max survival and Max threat and
 `TalentsLevel60Balanced` Balanced's. The "Balanced is Max threat's whole build" and "Seal of Righteousness" lines in the

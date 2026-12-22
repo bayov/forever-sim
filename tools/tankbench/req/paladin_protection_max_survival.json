@@ -7,7 +7,7 @@
             "inFrontOfTarget": true,
             "race": "RaceUndead",
             "class": "ClassPaladin",
-            "talentsString": "05005-25300102413001531-5023",
+            "talentsString": "01-25300102513501531-50233",
             "equipment": {
               "items": [
                 {
@@ -116,29 +116,6 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 1311015
-                      }
-                    },
-                    "condition": {
-                      "cmp": {
-                        "lhs": {
-                          "currentTime": {}
-                        },
-                        "op": "OpGe",
-                        "rhs": {
-                          "const": {
-                            "val": "10s"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "notes": "Templar's Bulwark on cooldown from 10 sec in, on a timer (a scoring run reads no health). Off the global cooldown. Without the talent ignore the warning on this line."
-                },
-                {
-                  "action": {
-                    "castSpell": {
-                      "spellId": {
                         "spellId": 20423
                       }
                     },
@@ -242,7 +219,7 @@
               ]
             },
             "consumes": {
-              "flask": "FlaskOfTheTitans",
+              "flask": "FlaskOfSupremePower",
               "food": "FoodDirgesKickChimaerokChops",
               "agilityElixir": "ElixirOfTheMongoose",
               "armorElixir": "ElixirOfThePhalanx",
@@ -255,7 +232,8 @@
               "dragonBreathChili": true,
               "zanzaBuff": "SpiritOfZanza",
               "alcohol": "AlcoholRumseyRumBlackLabel",
-              "sapperExplosive": "SapperGoblinSapper"
+              "sapperExplosive": "SapperGoblinSapper",
+              "firePowerBuff": "ElixirOfGreaterFirepower"
             },
             "buffs": {
               "blessingOfKings": true,
@@ -272,7 +250,10 @@
             "reactionTimeMs": 200,
             "distanceFromTarget": 5,
             "profession1": "Engineering",
-            "profession2": "Blacksmithing"
+            "profession2": "Blacksmithing",
+            "tankScoring": {
+              "templarsBulwarkBelow": 0.25
+            }
           }
         ],
         "buffs": {}

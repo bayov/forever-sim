@@ -8,6 +8,7 @@ import {
 	Consumes,
 	Debuffs,
 	Encounter,
+	FirePowerBuff,
 	Flask,
 	Food,
 	HealingModel,
@@ -117,13 +118,21 @@ export const P5ProtTalents = {
 	}),
 };
 
-// Max survival's string (since the 2026-12-04 class tuning round: Improved Seals and Divine Strength 5 over
-// Anticipation and a point of Toughness, docs/tank_paladin.md), and Max threat's since its re-search on the final tank
-// objective (2026-12-14: Shield Specialization 2 over Anticipation 2).
+// Max threat's string since its re-search on the final tank objective (2026-12-14: Shield Specialization 2 over
+// Anticipation 2; docs/tank_paladin.md). Max survival wore it too until the wave 4 re-search (2026-12-21).
 export const TalentsLevel60 = {
-	name: 'Level 60 Protection (Max survival, Max threat)',
+	name: 'Level 60 Protection (Max threat)',
 	data: SavedTalents.create({
 		talentsString: '05005-25300102413001531-5023',
+	}),
+};
+
+// Max survival's string since the wave 4 re-search (2026-12-21, docs/tank_paladin.md): with raid bosses critting,
+// Anticipation 5 (20 Defense) for Improved Seals 5, a point of Toughness and Sanctified Judgement 3 for Divine Strength 4.
+export const TalentsLevel60MaxSurvival = {
+	name: 'Level 60 Protection (Max survival)',
+	data: SavedTalents.create({
+		talentsString: '01-25300102513501531-50233',
 	}),
 };
 
@@ -137,7 +146,7 @@ export const TalentsLevel60Balanced = {
 };
 
 export const TalentPresets = {
-	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60Balanced],
+	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60Balanced, TalentsLevel60MaxSurvival],
 	[Phase.Phase2]: [],
 	[Phase.Phase3]: [],
 	[Phase.Phase4]: [P4ProtTalents],
@@ -167,6 +176,9 @@ export const BalancedConsumes = Consumes.create({
 	attackPowerBuff: AttackPowerBuff.JujuMight,
 	defaultPotion: Potions.MajorManaPotion,
 	dragonBreathChili: true,
+	// Forever's Elixir of Holy Power (the Greater Firepower's item, +40 Holy) on top of the Greater Arcane Elixir: +18 at
+	// Balanced, +29 at Max survival (wave 4 re-search, 2026-12-21, docs/tank_paladin.md).
+	firePowerBuff: FirePowerBuff.ElixirOfGreaterFirepower,
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodNightfinSoup,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
@@ -185,12 +197,11 @@ export const MaxThreatConsumes = Consumes.create({
 	...BalancedConsumes,
 });
 
-// Max survival eats Dirge's Kickin' Chimaerok Chops (25 Stamina). On the synthetic set Supreme Power led the Titans by
-// 13.0 / 10.2 (tank_fairness-20261111-1). On the Phase 0 set the Flask of the Titans leads Supreme Power by +108.5 /
-// +131.2 (3,000 iterations, seeds 1 / 2, tank_fairness-20261126-1), so it takes the Titans.
+// Max survival eats Dirge's Kickin' Chimaerok Chops (25 Stamina). It took the Flask of the Titans on the Phase 0 set
+// (tank_fairness-20261126-1); with raid bosses critting and Templar's Bulwark pressed at low health, Supreme Power leads
+// the Titans by +42 on the Phase 1 set (wave 4 re-search, 2026-12-21, docs/tank_paladin.md), as at the other presets.
 export const MaxSurvivalConsumes = Consumes.create({
 	...BalancedConsumes,
-	flask: Flask.FlaskOfTheTitans,
 	food: Food.FoodDirgesKickChimaerokChops,
 });
 
@@ -311,7 +322,7 @@ const Level60TankOptions = { primarySeal: PaladinSeal.Fury, righteousFury: true,
 
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
 	tooltip:
-		"Scored with survival weighed at 1/3 (docs/tank_sim.md). Seal of Fury, put back under 3 sec left; Max survival's talents (Shield Specialization 2 over Anticipation). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
+		"Scored with survival weighed at 1/3 (docs/tank_sim.md). Seal of Fury, put back under 3 sec left; Shield Specialization 2 over Anticipation; Templar's Bulwark under 25% health. Consumables: Flask of Supreme Power, Greater Arcane Elixir and Elixir of Holy Power, Nightfin Soup, Wizard Oil.",
 	gear: GearLevel60SyntheticMaxThreat,
 	talents: TalentsLevel60,
 	rotation: APLLevel60MaxThreat,
@@ -321,7 +332,7 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 	encounter: EncounterLevel60TankMaxThreat,
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
-	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's gear and Consecration at any mana, with Seal of Fury put back under 2 sec left and Templar's Bulwark from 9 sec in; the 2026-12-04 talents (Anticipation 2). Consumables: Flask of Supreme Power, Nightfin Soup, Wizard Oil.",
+	tooltip: "Scored with survival weighed at 1 (docs/tank_sim.md). Max threat's gear and Consecration at any mana, with Seal of Fury put back under 2 sec left and Templar's Bulwark under 25% health; the 2026-12-04 talents (Anticipation 2). Consumables: Flask of Supreme Power, Greater Arcane Elixir and Elixir of Holy Power, Nightfin Soup, Wizard Oil.",
 	gear: GearLevel60SyntheticMaxThreat,
 	talents: TalentsLevel60Balanced,
 	rotation: APLLevel60Balanced,
@@ -331,9 +342,9 @@ export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 
 	encounter: EncounterLevel60Tank,
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
-	tooltip: "Scored with survival weighed at 3 (docs/tank_sim.md). Seal of Fury (its absorb) and Consecration above 60% mana; Improved Seals and Divine Strength 5 since the 2026-12-04 class tuning round; its own enchants (Necklace Agility); Dirge's Kickin' Chimaerok Chops for the soup (Flask of Supreme Power and Wizard Oil).",
+	tooltip: "Scored with survival weighed at 3 (docs/tank_sim.md). Seal of Fury (its absorb) and Consecration above 60% mana; Templar's Bulwark under 25% health; Anticipation 5 and Sanctified Judgement 3 since the 2026-12-21 re-search; its own enchants (Necklace Agility); Dirge's Kickin' Chimaerok Chops for the soup (Flask of Supreme Power, Greater Arcane Elixir and Elixir of Holy Power, Wizard Oil).",
 	gear: GearLevel60SyntheticMaxSurvival,
-	talents: TalentsLevel60,
+	talents: TalentsLevel60MaxSurvival,
 	rotation: APLLevel60MaxSurvival,
 	race: Race.RaceUndead,
 	professions: [Profession.Engineering, Profession.Blacksmithing],

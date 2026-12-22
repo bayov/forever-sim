@@ -713,8 +713,10 @@ func TestBlessingOfSanctuaryGone(t *testing.T) {
 }
 
 // TestForeverProtTankScore runs the tank bench's Max survival request (Seal of Fury, the paladin_tank
-// rotation; Balanced and Max threat seal Righteousness since the 2026-12-04 class tuning) as a scored tank: the replay agrees with the run, and the rotation keeps
-// Holy Shield up, casts Seal of Fury's hits and Judgement of Fury, and Templar's Bulwark on its timer.
+// rotation) as a scored tank: the replay agrees with the run, and the rotation keeps Holy Shield up and casts Seal of
+// Fury's hits and Judgement of Fury. Templar's Bulwark is the survival replay's button since 2026-12-21
+// (TankScoring.templars_bulwark_below, core/tank_score_reactive.go), so the request has no line for it and the live
+// run never casts it.
 func TestForeverProtTankScore(t *testing.T) {
 	data, err := os.ReadFile("../../../tools/tankbench/req/paladin_protection_max_survival.json")
 	if err != nil {
@@ -754,7 +756,7 @@ func TestForeverProtTankScore(t *testing.T) {
 		}
 	}
 	// Holy Shield every 10 sec, Holy Strike every 6, Judgement every 8 and Swift Judgement's every 60
-	// (both judge Seal of Fury), Bulwark once in 2 min.
+	// (both judge Seal of Fury), and no Bulwark.
 	for _, c := range []struct {
 		name     string
 		id       int32
@@ -763,7 +765,7 @@ func TestForeverProtTankScore(t *testing.T) {
 		{"Holy Shield rank 4", 1239570, 10, 13},
 		{"Holy Strike", 10333, 16, 21},
 		{"Judgement of Fury", 20414, 15, 19},
-		{"Templar's Bulwark", 1311015, 1, 1},
+		{"Templar's Bulwark", 1311015, 0, 0},
 		{"Seal of Fury's hits", 20418, 40, 200},
 	} {
 		if got := casts[c.id]; got < c.min || got > c.max {
