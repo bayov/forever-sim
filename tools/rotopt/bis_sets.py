@@ -255,13 +255,23 @@ class Screen:
             sim = json.load(open(meta)).get("sim") if os.path.exists(meta) else None
             if sim and sim != sim_commit():
                 log(f"{path}: screened on sim {sim}, not {sim_commit()} (reused anyway: the caller vouches it's the same sim)")
+            rows = json.load(open(path))
+            # Each loss is against that run's picks. When the list was ranked again since, the
+            # picks moved (2026-12-22: Drape of the Black March and Destructive Bindings came in),
+            # so we measure every loss again from our picks: the same seed and iterations give
+            # the same numbers, so the earlier run's loss of our picks is the shift. Without our
+            # picks in it, the earlier run can't be lined up, and we screen again.
+            base = next((r["loss"] for r in rows if key(r["gear"]) == key(c.picks)), None)
+            if base is None:
+                log(f"{path}: never screened our picks, not reused")
+                continue
             n = 0
-            for r in json.load(open(path)):
+            for r in rows:
                 g = tuple(r["gear"])
                 if key(g) not in self.res:
-                    self.res[key(g)] = (g, r["loss"], r["hit"])
+                    self.res[key(g)] = (g, r["loss"] - base, r["hit"])
                     n += 1
-            log(f"{path}: {n} screened sets from an earlier run")
+            log(f"{path}: {n} screened sets from an earlier run" + (f" (losses moved by {base:+.2f} to our picks)" if base else ""))
 
     def run(self, sets, label):
         c = self.c
@@ -509,8 +519,20 @@ def search_and_confirm(c, args):
         if any(m.get(f) != getattr(args, f) for f in ("confirm_iters", "seeds", "seed_gap")):
             log(f"{path}: confirmed at other iterations or seeds, not reused")
             continue
-        for r in json.load(open(path)):
-            cached.setdefault(key(r.pop("gear")), r)
+        rows = {key(r.pop("gear")): r for r in json.load(open(path))}
+        # Its losses are against its own picks: line them up with ours, seed by seed (see Screen).
+        base = rows.get(key(c.picks))
+        if base is None:
+            log(f"{path}: never confirmed our picks, not reused")
+            continue
+        for k, r in rows.items():
+            if k in cached:
+                continue
+            diffs = [d - b for d, b in zip(r["diffs"], base["diffs"])]
+            n = len(diffs)
+            loss = sum(diffs) / n
+            loss_se = math.sqrt(sum((d - loss) ** 2 for d in diffs) / (n - 1)) / math.sqrt(n) if n > 1 else 0.0
+            cached[k] = dict(r, diffs=diffs, loss=loss, loss_se=loss_se)
     reuse = {g: cached[key(g)] for g in todo if key(g) in cached and g != tuple(c.picks)}
     log(f"confirming {len(todo)} sets ({len(reuse)} confirmed by an earlier run)")
     conf = confirm(c, sorted(g for g in todo if g not in reuse))
