@@ -41,8 +41,13 @@ func TestEmergencyButtonsInReplay(t *testing.T) {
 					}
 				}
 			}
-			// Without the button, the preset's rotation casts it on its timer.
-			if (below > 0) != (casts == 0) {
+			// Without the button, a preset whose rotation keeps a timer line for it casts it on that
+			// timer; a preset whose button replaced the line (TB8, 2026-12-21) casts it never.
+			timerLine := false
+			for _, item := range tank.Rotation.PriorityList {
+				timerLine = timerLine || item.GetAction().GetCastSpell().GetSpellId().GetSpellId() == c.spellID
+			}
+			if below > 0 && casts != 0 || below == 0 && timerLine && casts == 0 {
 				t.Errorf("%s: below %v, the live run cast %d %d times", c.path, below, c.spellID, casts)
 			}
 			threat[i] = m.Threat.Avg
