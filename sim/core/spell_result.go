@@ -504,10 +504,10 @@ func (dot *Dot) CalcSnapshotDamage(sim *Simulation, target *Unit, outcomeApplier
 // multipliers and crit chance when it lands, as wowsims/forever's dots do (36cfc5832, from a Rend log; the
 // bleeds tick live in their own code). The tick keeps what its spell set in the snapshot and moves it by
 // what changed since Snapshot read those values, so a spell that sets its own snapshot base each tick
-// (Consecration, Serpent Sting) keeps working. A dot whose snapshot Snapshot didn't take (Bane of Agony,
-// Ignite) stays as it is.
+// (Consecration, Serpent Sting) keeps working. A dot whose snapshot Snapshot didn't take (Ignite) or
+// that keeps its cast's (DotConfig.KeepsSnapshot: Bane of Agony) stays as it is.
 func (dot *Dot) liveTick(sim *Simulation, target *Unit) (base, mult, crit float64, ok bool) {
-	if !sim.IsForever() || dot.snapMult == 0 || dot.Spell.SchoolIndex == stats.SchoolIndexPhysical || dot.Spell.Flags.Matches(SpellFlagHelpful) {
+	if !sim.IsForever() || dot.KeepsSnapshot || dot.snapMult == 0 || dot.Spell.SchoolIndex == stats.SchoolIndexPhysical || dot.Spell.Flags.Matches(SpellFlagHelpful) {
 		return 0, 0, 0, false
 	}
 	base = dot.SnapshotBaseDamage

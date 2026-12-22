@@ -20,13 +20,21 @@ func (warlock *Warlock) getSiphonLifeBaseConfig(rank int) core.SpellConfig {
 	actionID := core.ActionID{SpellID: spellId}
 	healthMetrics := warlock.NewHealthMetrics(actionID)
 
+	// Binary in Classic. Under Forever its ticks are partly resisted in tenths like the other
+	// damage over time spells, and its cast's hit roll is a plain spell's (user ruling 2026-12-22:
+	// 9 of its ticks on resisting mobs lost exactly 9 to 10%, Warcraft Logs).
+	binary := core.SpellFlagBinary
+	if warlock.Env.IsForever() {
+		binary = core.SpellFlagNone
+	}
+
 	return core.SpellConfig{
 		ActionID:      actionID,
 		SpellCode:     SpellCode_WarlockSiphonLife,
 		SpellSchool:   core.SpellSchoolShadow,
 		DefenseType:   core.DefenseTypeMagic,
 		ProcMask:      core.ProcMaskSpellDamage,
-		Flags:         core.SpellFlagAPL | core.SpellFlagResetAttackSwing | core.SpellFlagBinary | WarlockFlagAffliction,
+		Flags:         core.SpellFlagAPL | core.SpellFlagResetAttackSwing | binary | WarlockFlagAffliction,
 		RequiredLevel: level,
 		Rank:          rank,
 
