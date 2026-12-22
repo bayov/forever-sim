@@ -69,6 +69,13 @@ func (warlock *Warlock) getBaneOfAgonyBaseConfig(rank int) core.SpellConfig {
 			NumberOfTicks:    numTicks,
 			TickLength:       tickLength,
 			BonusCoefficient: data.Coef,
+			// Under Forever the bane keeps its cast's spell power and damage multipliers, where the
+			// other damage over time spells read them at each tick (user ruling 2026-12-22). Our raw
+			// logs, Nov 5 to Dec 13: with a buff gained or lost between two ticks, Corruption's next
+			// tick changes in 90 to 97% of pairs (Blood Fury gained 140, faded 179, Prayer of Spirit
+			// removed 62, Master Demonologist lost 40) and the bane's in 3 to 10%, near the 4.8% its
+			// ramp steps alone give.
+			KeepsSnapshot: true,
 
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				baseDmg := baseDamage

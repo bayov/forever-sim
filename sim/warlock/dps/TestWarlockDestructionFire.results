@@ -53,7 +53,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.07321
+  weights: 0.07421
   weights: 0
   weights: 0.78429
   weights: 0
@@ -63,8 +63,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 8.40547
-  weights: 6.95414
+  weights: 8.42046
+  weights: 6.95567
   weights: 0
   weights: 0
   weights: 0
@@ -99,206 +99,206 @@ stat_weights_results: {
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Champion'sDreadgear"
  value: {
-  dps: 838.937
-  tps: 726.30849
+  dps: 839.13233
+  tps: 726.46317
   hps: 1.239
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Champion'sThreads"
  value: {
-  dps: 794.12567
-  tps: 690.84308
+  dps: 794.38067
+  tps: 691.04769
   hps: 1.80117
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-DeathmistRaiment"
  value: {
-  dps: 783.03617
-  tps: 679.48055
+  dps: 783.29333
+  tps: 679.6861
   hps: 1.4
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-DeathmistRaiment-1681"
  value: {
-  dps: 782.59617
-  tps: 678.4445
+  dps: 782.84
+  tps: 678.63936
   hps: 1.40017
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-DemonheartRaiment"
  value: {
-  dps: 917.14133
-  tps: 788.78393
+  dps: 917.47667
+  tps: 789.05298
   hps: 1.23983
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Demoniac'sThreads"
  value: {
-  dps: 870.81217
-  tps: 751.67104
+  dps: 870.73667
+  tps: 751.61085
   hps: 1.21967
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Doomcaller'sAttire"
  value: {
-  dps: 941.80283
-  tps: 807.76325
+  dps: 942.138
+  tps: 808.03168
   hps: 1.86017
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-FelheartRaiment"
  value: {
-  dps: 785.3595
-  tps: 680.94267
+  dps: 785.5245
+  tps: 681.07581
   hps: 1.47133
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-FieldMarshal'sThreads"
  value: {
-  dps: 825.10033
-  tps: 714.84593
+  dps: 825.36
+  tps: 715.05466
   hps: 1.959
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Hazza'rah'sCharmofDestruction-19957"
  value: {
-  dps: 946.622
-  tps: 812.09322
+  dps: 946.56033
+  tps: 812.04404
   hps: 2.46133
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 706.0945
-  tps: 619.09317
+  dps: 706.43567
+  tps: 619.36615
   hps: 2.12017
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-LieutenantCommander'sDreadgear"
  value: {
-  dps: 838.937
-  tps: 726.30849
+  dps: 839.13233
+  tps: 726.46317
   hps: 1.239
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-LieutenantCommander'sThreads"
  value: {
-  dps: 794.12567
-  tps: 690.84308
+  dps: 794.38067
+  tps: 691.04769
   hps: 1.80117
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-NemesisRaiment"
  value: {
-  dps: 849.44067
-  tps: 632.74005
+  dps: 849.79967
+  tps: 633.02741
   hps: 1.58933
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-PlagueheartRaiment"
  value: {
-  dps: 954.298
-  tps: 761.17275
+  dps: 954.5895
+  tps: 761.34826
   hps: 1.82817
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-TheBlackBook-19337"
  value: {
-  dps: 941.825
-  tps: 808.25624
+  dps: 941.76333
+  tps: 808.20707
   hps: 2.46133
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 961.41483
-  tps: 824.02153
+  dps: 961.60317
+  tps: 824.17224
   hps: 2.17567
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-AllItems-Warlord'sThreads"
  value: {
-  dps: 822.698
-  tps: 712.87894
+  dps: 822.992
+  tps: 713.11496
   hps: 1.13867
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Average-Default"
  value: {
-  dps: 974.66866
-  tps: 834.6519
+  dps: 974.99259
+  tps: 834.91106
   hps: 1.73011
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Fire Warlock-level60_destruction_fire-FullBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 962.45483
-  tps: 824.71676
+  dps: 962.73617
+  tps: 824.94205
   hps: 0.91417
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Fire Warlock-level60_destruction_fire-FullBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 962.45483
-  tps: 824.71676
+  dps: 962.73617
+  tps: 824.94205
   hps: 0.91417
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Fire Warlock-level60_destruction_fire-FullBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 997.71417
-  tps: 831.73376
+  dps: 990.635
+  tps: 826.07317
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Fire Warlock-level60_destruction_fire-NoBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 810.16433
-  tps: 707.59327
+  dps: 810.4805
+  tps: 707.84597
   hps: 0.7675
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Fire Warlock-level60_destruction_fire-NoBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 810.16433
-  tps: 707.59327
+  dps: 810.4805
+  tps: 707.84597
   hps: 0.7675
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Fire Warlock-level60_destruction_fire-NoBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 879.09
-  tps: 728.4123
+  dps: 872.78083
+  tps: 723.36624
  }
 }
 dps_results: {
  key: "TestWarlockDestructionFire-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 966.11933
-  tps: 827.69139
+  dps: 966.39933
+  tps: 827.91668
   hps: 2.46133
  }
 }

@@ -40,37 +40,9 @@ func TestWarlockShadowAndFlame70753(t *testing.T) {
 	runSim(sim)
 }
 
-// TestWarlockBaneOfAgonyLive checks that Bane of Agony's ticks read spell damage when they land
-// ("now correctly dynamically updates its damage"): Shadow damage gained after the cast raises
-// the next tick by the rank's coefficient.
-func TestWarlockBaneOfAgonyLive(t *testing.T) {
-	sim, lock := newWarlockSim(t, "", &proto.WarlockOptions{})
-	target := lock.CurrentTarget
-	agony := last(lock.BaneOfAgony)
-	tick := func() float64 {
-		return agony.Dot(target).CalcSnapshotDamage(sim, target, agony.OutcomeExpectedMagicAlwaysHit).Damage
-	}
-	var before float64
-
-	at(sim, 0.5, func(sim *core.Simulation) {
-		lock.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
-		castNow(t, sim, lock, agony)
-	})
-	at(sim, 1, func(sim *core.Simulation) {
-		before = tick()
-		lock.AddStatDynamic(sim, stats.ShadowPower, 300)
-	})
-	at(sim, 1.5, func(sim *core.Simulation) {
-		after := tick()
-		if after <= before {
-			t.Errorf("Bane of Agony's tick %.1f before +300 Shadow damage and %.1f after, want it to grow", before, after)
-		}
-		if got, want := after-before, 300*agony.Dot(target).BonusCoefficient*before/agony.Dot(target).SnapshotBaseDamage; math.Abs(got-want) > 1e-6 {
-			t.Errorf("Bane of Agony's tick grew %.3f with +300 Shadow damage, want %.3f", got, want)
-		}
-	})
-	runSim(sim)
-}
+// The notes' "Bane of Agony now correctly dynamically updates its damage" is not what the logs show:
+// since the user's ruling of 2026-12-22 the bane keeps its cast's spell power and multipliers
+// (TestWarlockBaneOfAgonyKeepsItsSnapshot in mechanics_test.go).
 
 // TestWarlockAmplifyCurseAgony checks that Amplify Curse raises Bane of Agony's base damage by 50%
 // ("now correctly affects Curse of Exhaustion and Bane of Agony", the 2026-11-02 notes), not its

@@ -128,6 +128,71 @@ func TestWarlockSiphonLifeCrits(t *testing.T) {
 	}
 }
 
+// TestWarlockBaneOfAgonyKeepsItsSnapshot checks that under Forever Bane of Agony's ticks keep the
+// spell power and damage multipliers of its cast, while Corruption's read them at each tick (user
+// ruling 2026-12-22, from the user's logs, Nov 5 to Dec 13, against the 2026-11-02 notes' "now
+// correctly dynamically updates its damage"). Shadow power and a Shadow damage multiplier gained
+// mid-DoT leave the bane's next tick as it was and raise Corruption's.
+func TestWarlockBaneOfAgonyKeepsItsSnapshot(t *testing.T) {
+	sim, lock := newWarlockSim(t, "", &proto.WarlockOptions{})
+	target := lock.CurrentTarget
+	agony := last(lock.BaneOfAgony)
+	corruption := last(lock.Corruption)
+	nextTick := func(spell *core.Spell) float64 {
+		dot := spell.Dot(target)
+		if !dot.IsActive() {
+			t.Fatalf("at %s: %s is not up", sim.CurrentTime, spell.ActionID)
+		}
+		return dot.CalcSnapshotDamage(sim, target, spell.OutcomeExpectedMagicAlwaysHit).Damage
+	}
+
+	at(sim, 0.5, func(sim *core.Simulation) {
+		lock.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
+		castNow(t, sim, lock, agony)
+	})
+	at(sim, 2, func(sim *core.Simulation) { castNow(t, sim, lock, corruption) })
+	at(sim, 7, func(sim *core.Simulation) {
+		agonyBefore, corruptionBefore := nextTick(agony), nextTick(corruption)
+		lock.AddStatDynamic(sim, stats.ShadowPower, 1000)
+		lock.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexShadow] *= 1.2
+		agonyAfter, corruptionAfter := nextTick(agony), nextTick(corruption)
+		if math.Abs(agonyAfter-agonyBefore) > 1e-9 {
+			t.Errorf("Bane of Agony's next tick moved from %.2f to %.2f, want it kept", agonyBefore, agonyAfter)
+		}
+		if corruptionAfter < 1.2*corruptionBefore+100 {
+			t.Errorf("Corruption's next tick went from %.2f to %.2f, want it to read the new spell power and multiplier", corruptionBefore, corruptionAfter)
+		}
+	})
+	runSim(sim)
+}
+
+// TestWarlockSiphonLifePartialResists checks that under Forever Siphon Life's ticks are partly
+// resisted in tenths like the other damage over time spells, not resisted whole on the cast (user
+// ruling 2026-12-22: 9 of its ticks on resisting mobs lost exactly 9 to 10%).
+func TestWarlockSiphonLifePartialResists(t *testing.T) {
+	sim, lock := newWarlockSim(t, "00000000000001", &proto.WarlockOptions{})
+	siphonLife := last(lock.SiphonLife)
+	if siphonLife.Flags.Matches(core.SpellFlagBinary) {
+		t.Fatalf("Siphon Life is binary under Forever")
+	}
+
+	for i := range 4 {
+		at(sim, 0.5+30*float64(i), func(sim *core.Simulation) {
+			if i == 0 {
+				lock.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
+				lock.CurrentTarget.AddStatDynamic(sim, stats.ShadowResistance, 300)
+			}
+			castNow(t, sim, lock, siphonLife)
+		})
+	}
+	runSim(sim)
+
+	metrics := siphonLife.SpellMetrics()[lock.CurrentTarget.UnitIndex]
+	if metrics.ResistedTicks+metrics.ResistedCritTicks == 0 {
+		t.Errorf("Siphon Life on a target with 300 Shadow resistance: no tick of %d partly resisted", metrics.Ticks+metrics.CritTicks)
+	}
+}
+
 // TestWarlockCurseOfRecklessnessLands checks that the warlock's own Curse of Recklessness goes on
 // the target and stays for its 2 min (the Curse of Recklessness duty presets keep it up).
 func TestWarlockCurseOfRecklessnessLands(t *testing.T) {

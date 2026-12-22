@@ -29,6 +29,11 @@ type DotConfig struct {
 	// period) times, ending on the last tick (wowsims/forever's Hurricane). See hastedTicks.
 	KeepsDurationUnderHaste bool
 
+	// Under Forever the ticks keep the spell power, damage multipliers and crit chance that
+	// Snapshot read at the cast, where every other spell dot reads them at each tick (liveTick).
+	// Bane of Agony (user ruling 2026-12-22, Forever's logs).
+	KeepsSnapshot bool
+
 	OnSnapshot OnSnapshot
 	OnTick     OnTick
 
@@ -50,6 +55,8 @@ type Dot struct {
 	AffectedByCastSpeed bool
 	// See DotConfig.KeepsDurationUnderHaste.
 	KeepsDurationUnderHaste bool
+	// See DotConfig.KeepsSnapshot.
+	KeepsSnapshot bool
 
 	OnSnapshot OnSnapshot
 	OnTick     OnTick
@@ -458,6 +465,7 @@ func (spell *Spell) createDots(config DotConfig, isHot bool) {
 		TickLength:              config.TickLength,
 		AffectedByCastSpeed:     config.AffectedByCastSpeed,
 		KeepsDurationUnderHaste: config.KeepsDurationUnderHaste,
+		KeepsSnapshot:           config.KeepsSnapshot,
 
 		OnSnapshot: config.OnSnapshot,
 		OnTick:     config.OnTick,
