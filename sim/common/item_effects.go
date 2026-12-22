@@ -3602,8 +3602,8 @@ func init() {
 	// procs. The shock is a magic attack with no spell power coefficient, so it can miss and crit
 	// like a spell.
 	//
-	// In the same log, 36 of the 117 shocks hit us and 81 hit the target, so we send 30% of the
-	// shocks at us (the log's 95% range is 22 to 39%). A shock
+	// In the same log, 36 of the 117 shocks hit us and 81 hit the target (30%, 95% 22 to 39%). We send
+	// 25% of the shocks at us since 2026-12-22 (the Handler below). A shock
 	// that hits us only costs the 60 damage it would have dealt, because the DPS sim does not
 	// track our health against it, so we skip it.
 	//
@@ -3646,7 +3646,9 @@ func init() {
 			ProcChance:        0.075,
 			ICD:               time.Second * 3,
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
-				if sim.Proc(0.3, "Grounded Electroshock hits the wielder") {
+				// 25% of procs hit the wielder (user ruling 2026-12-22): Forever's Warcraft Logs read 25.7%
+				// (20.6 to 31.6) and wowsims/forever's EV-0202 26.3% of 6,831; it was 30%.
+				if sim.Proc(0.25, "Grounded Electroshock hits the wielder") {
 					return
 				}
 				shock.Cast(sim, character.CurrentTarget)

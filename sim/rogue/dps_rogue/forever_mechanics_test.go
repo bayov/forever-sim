@@ -167,10 +167,10 @@ func TestForeverDeadlyPoisonAttackPower(t *testing.T) {
 	}
 }
 
-// Forever's Eviscerate adds 4% of attack power per combo point (wowsims/forever's in-game tests;
-// Era's is 3%). The Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971): Eviscerate damage
+// Forever's Eviscerate adds 3.33% of attack power per combo point (Era's 3% with the Dec 7 +11%,
+// from Forever's Warcraft Logs, user ruling 2026-12-22). The Dec 7 tuning (Blizzard 2026-12-04 class tuning (t/2438971): Eviscerate damage
 // +11%) raised the client's base and per point values only (server hotfix push 114623), so the share
-// stays. The same seed gives the same rolls, so 2000 more attack power adds 400 to every 5 point hit
+// stays. The same seed gives the same rolls, so 2000 more attack power adds 333 to every 5 point hit
 // before the multipliers, and twice that on a crit. The target has no armor.
 func TestForeverEviscerateAttackPower(t *testing.T) {
 	const casts = 300
@@ -195,7 +195,7 @@ func TestForeverEviscerateAttackPower(t *testing.T) {
 	if metrics.Hits+metrics.Crits < casts/2 {
 		t.Fatalf("only %d of %d Eviscerates landed", metrics.Hits+metrics.Crits, casts)
 	}
-	want := 0.04 * 5 * 2000 * eviscerate.DamageMultiplier * (float64(metrics.Hits) + 2*float64(metrics.Crits))
+	want := 0.0333 * 5 * 2000 * eviscerate.DamageMultiplier * (float64(metrics.Hits) + 2*float64(metrics.Crits))
 	if got := more - base; math.Abs(got-want) > 0.01*want {
 		t.Errorf("2000 attack power added %.1f Eviscerate damage over %d casts, want %.1f", got, casts, want)
 	}
