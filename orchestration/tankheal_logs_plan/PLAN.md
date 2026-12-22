@@ -123,6 +123,13 @@ Dark Sacrifice was never cast. It now is (mana under 30%, health 50%+), and the 
 healing fights. Tank half: the tanks' autocast already fires their racials; left is only whether Stoneform
 does better as an emergency button than on cooldown, a small check for the tank re-rank.
 
+TB8 done (2026-12-22), all four tanks merged. Bear: Barkskin as the replay's button in all three presets,
+Nordrassil's Ward and Frenzied Regeneration from 90 Rage in Max survival (+13 / +35 / +89). 440 Defense loses at
+every bear preset. Left open: the `*_horde` bear lists weren't re-ranked (Tauren rows). Paladin: Templar's Bulwark
+button at 25%, Elixir of Holy Power, Flask of Supreme Power and an Anticipation talent build for Max survival,
+gear unchanged (+36 / +94 / +291). Left open: a fuller paladin RANK_ONLY run on a quiet machine. Every search ran
+before the 2:50 change, which doesn't touch the tank benches.
+
 The wave 5 regeneration also re-sims the DPS mode, and must record these changes that landed on master meanwhile
 (from the user, 2026-12-21):
 - Touch of the Grave (6ecfe4d, merged in 3af5ae5): the Undead racial now rolls on each landed direct hit, once
