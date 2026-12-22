@@ -11773,6 +11773,17 @@
      ]
     },
     {
+     "title": "Warden tanks are Tauren in every preset: Tauren beats Troll in the Max threat and Balanced presets",
+     "kind": "race",
+     "classes": [
+      "Shaman"
+     ],
+     "note": "Max survival was already Tauren. In the race tables Tauren gains about 13 over Troll in the Max threat and Balanced presets.",
+     "commits": [
+      "9a0d28a2ff60c36089a8f810d87fbebc3881fac4"
+     ]
+    },
+    {
      "title": "Healer presets re-tuned for the four-healer raid: Flask of Distilled Wisdom and Insight for every healer, and racials used as a player would",
      "kind": "rotation",
      "classes": [
