@@ -103,6 +103,7 @@ type Warrior struct {
 	Devastate         *WarriorSpell
 	ThunderClap       *WarriorSpell
 	Whirlwind         *WarriorSpell
+	whirlwindOH       *core.Spell // Forever's off-hand Whirlwind strike, nil unless dual wielding
 	DeepWounds        *WarriorSpell
 	ConcussionBlow    *WarriorSpell
 	Hamstring         *WarriorSpell

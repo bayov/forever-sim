@@ -764,6 +764,41 @@ func TestForeverWarriorSweepingStrikesWhirlwindUsesOneCharge(t *testing.T) {
 	}
 }
 
+// TestForeverWarriorSweepingStrikesDualWieldWhirlwind checks that under Forever a dual wielder's
+// Whirlwind brings one 26654 and a 462890 for each off-hand strike, each using a charge until none
+// are left (user ruling 2026-12-22; Warcraft Logs, wowsims/forever EV-0216).
+func TestForeverWarriorSweepingStrikesDualWieldWhirlwind(t *testing.T) {
+	sim, war := newForeverWarriorTargets(t, "00000000000010000", 991014, 991015, 3)
+	war.AutoAttacks.CancelAutoSwing(sim)
+	ss := war.GetAura("Sweeping Strikes")
+	ss.Activate(sim)
+	first := sim.Encounter.TargetUnits[0]
+	whirlwind := war.Whirlwind.Spell
+	strikes := func(spellID int32) int32 {
+		n := int32(0)
+		for _, metrics := range war.GetSpell(core.ActionID{SpellID: spellID}).SpellMetrics() {
+			n += metrics.Hits + metrics.Crits + metrics.Misses + metrics.Dodges + metrics.Parries
+		}
+		return n
+	}
+
+	// 5 charges: the 26654 and 3 of 462890, one for each target's off-hand strike.
+	whirlwind.ApplyEffects(sim, first, whirlwind)
+	if normalized, offHand, charges := strikes(26654), strikes(462890), ss.GetStacks(); normalized != 1 || offHand != 3 || charges != 1 {
+		t.Errorf("first Whirlwind brought %d of 26654 and %d of 462890, leaving %d charges, want 1, 3 and 1", normalized, offHand, charges)
+	}
+	// 1 charge, a cast later: the 26654 alone.
+	core.StartDelayedAction(sim, core.DelayedActionOptions{
+		DoAt:     time.Second,
+		OnAction: func(sim *core.Simulation) { whirlwind.ApplyEffects(sim, first, whirlwind) },
+	})
+	for sim.CurrentTime <= time.Second && !sim.Step() {
+	}
+	if normalized, offHand, charges := strikes(26654), strikes(462890), ss.GetStacks(); normalized != 2 || offHand != 3 || charges != 0 {
+		t.Errorf("after the second Whirlwind %d of 26654 and %d of 462890, leaving %d charges, want 2, 3 and 0", normalized, offHand, charges)
+	}
+}
+
 // TestForeverWarriorSweepingStrikesExecuteOnHealthyTarget checks that under Forever an Execute's
 // copy onto a target above execute range is the normalized hit (Warcraft Logs, 2026-12-21).
 func TestForeverWarriorSweepingStrikesExecuteOnHealthyTarget(t *testing.T) {

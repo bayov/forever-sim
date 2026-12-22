@@ -70,6 +70,31 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 		},
 	})
 
+	// A dual wielder's Whirlwind under Forever also brings 462890, the off-hand's normalized hit:
+	// its client row is 26654's with the off-hand attribute (Attributes_3 0x1000000) added, so it
+	// is the off-hand's normalized weapon damage at the off-hand's damage multiplier, a melee strike
+	// that can crit and is never avoided (wowsims/forever EV-0216: 76 hits and 17 crits, no
+	// avoidance; Warcraft Logs: its unmitigated damage over an off-hand Whirlwind hit has median
+	// 0.99 over 53 casts), and as 26654 is a main-hand special, it is an off-hand one.
+	var hitOffHandNormalized *core.Spell
+	if warrior.Env.IsForever() && warrior.AutoAttacks.IsDualWielding {
+		hitOffHandNormalized = warrior.RegisterSpell(AnyStance, core.SpellConfig{
+			ActionID:    core.ActionID{SpellID: 462890},
+			SpellSchool: core.SpellSchoolPhysical,
+			DefenseType: core.DefenseTypeMelee,
+			ProcMask:    core.ProcMaskMeleeOHSpecial,
+			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagNoOnCastComplete,
+
+			DamageMultiplier: warrior.AutoAttacks.OHConfig().DamageMultiplier,
+			ThreatMultiplier: 1,
+
+			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+				damage := spell.Unit.OHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
+				spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMeleeSpecialCritOnly)
+			},
+		}).Spell
+	}
+
 	actionID := core.ActionID{SpellID: 12292}
 
 	// Forever's Sweeping Strikes lasts 20 sec (client row 12292, DurationMs 20000; Wowhead's Forever
@@ -89,11 +114,37 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 			aura.SetStacks(sim, 5)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if aura.GetStacks() == 0 || result.Damage <= 0 || !spell.ProcMask.Matches(core.ProcMaskMelee) || spell == hitSpecialNormalized.Spell {
+			if aura.GetStacks() == 0 || !spell.ProcMask.Matches(core.ProcMaskMelee) || spell == hitSpecialNormalized.Spell || spell == hitOffHandNormalized {
 				return
 			}
 
-			// Both hands' Whirlwind hits are spell 1680.
+			// Under Forever a dual wielder's Whirlwind brings its one 26654 and then a 462890 for each
+			// off-hand strike, landed or not, each using a charge while any are left (user ruling
+			// 2026-12-22; Warcraft Logs, 303 Sweeping Strikes from 8 dual-wield warriors: one 26654 on
+			// 60 of 61 casts with charges up, and this count fits 54 of 61, though 6 of the 11 casts
+			// that ended with charges left brought fewer). A two-hander's Whirlwind brings the 26654 alone.
+			if spell == warrior.whirlwindOH {
+				target := warrior.sweepingStrikesTarget(sim, result.Target)
+				if target == nil {
+					return
+				}
+				if whirlwindSpentAt != sim.CurrentTime {
+					// No main-hand strike landed to bring the 26654.
+					whirlwindSpentAt = sim.CurrentTime
+					warrior.castSweepingStrike(sim, aura, hitSpecialNormalized.Spell, target)
+					if aura.GetStacks() == 0 {
+						return
+					}
+				}
+				warrior.castSweepingStrike(sim, aura, hitOffHandNormalized, target)
+				return
+			}
+
+			if result.Damage <= 0 {
+				return
+			}
+
+			// Whirlwind's main-hand hits; a dual wielder's off-hand strikes, also 1680, are taken above.
 			whirlwind := spell.SpellID == 1680
 			// Under Forever a Whirlwind uses one charge however many targets it hits (Warcraft Logs,
 			// 2026-12-21: 31 casts landing on two or more targets used one, none more, where Cleave's
@@ -127,9 +178,7 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 				whirlwindSpentAt = sim.CurrentTime
 			}
 
-			spellToUse.Cast(sim, target)
-			spellToUse.SpellMetrics()[target.UnitIndex].Casts--
-			aura.RemoveStack(sim)
+			warrior.castSweepingStrike(sim, aura, spellToUse.Spell, target)
 		},
 	})
 
@@ -163,6 +212,14 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 			return sim.Encounter.AoETargetCount(0) >= 2
 		},
 	})
+}
+
+// castSweepingStrike strikes target with one of Sweeping Strikes' hits, uncounted as a cast, and
+// uses a charge.
+func (warrior *Warrior) castSweepingStrike(sim *core.Simulation, aura *core.Aura, spell *core.Spell, target *core.Unit) {
+	spell.Cast(sim, target)
+	spell.SpellMetrics()[target.UnitIndex].Casts--
+	aura.RemoveStack(sim)
 }
 
 // sweepingStrikesTarget is the second target a hit on first strikes too, nil when there's none. In
