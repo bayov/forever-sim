@@ -240,7 +240,7 @@ export const OtherDefaults = {
 	profession1: Profession.Engineering,
 	profession2: Profession.Blacksmithing,
 	// Balanced's race (the default build).
-	race: Race.RaceTroll,
+	race: Race.RaceTauren,
 };
 
 // The tank bench's boss (docs/tank_sim.md, The bench; tools/tankbench/req/shaman_warden_*.json): the shared Level 60
@@ -286,22 +286,22 @@ export const EncounterLevel60TankMaxSurvival = benchEncounter('Generic boss, tan
 // The three Level 60 tank presets (threat against survival as weights, Balanced the default; docs/tank_sim.md).
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
 	tooltip:
-		'Scored with survival weighed at 1/3 (docs/tank_sim.md). Troll, Maelstrom Weapon 5 and Lightning Bolt at 5 stacks, Mana Spring Totem, Searing Totem and Fire Nova all fight, the attack power trinket on cooldown. Consumables: Natural Precision, Ground Scorpok Assay, the Demonic Rune, Greater Stoneshield Potion on cooldown.',
+		'Scored with survival weighed at 1/3 (docs/tank_sim.md). Tauren, Maelstrom Weapon 5 and Lightning Bolt at 5 stacks, Mana Spring Totem, Searing Totem and Fire Nova all fight, the attack power trinket on cooldown. Consumables: Natural Precision, Ground Scorpok Assay, the Demonic Rune, Greater Stoneshield Potion on cooldown.',
 	gear: GearLevel60Synthetic,
 	talents: TalentsLevel60TankMaxThreat,
 	rotation: APLLevel60MaxThreat,
 	encounter: EncounterLevel60TankMaxThreat,
-	race: Race.RaceTroll,
+	race: Race.RaceTauren,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
 	tooltip:
-		'Scored with survival weighed at 1 (docs/tank_sim.md). Troll, Lightning Shield, Lightning Bolt at 5 Maelstrom Weapon stacks, Mana Spring Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown, no Demonic Rune.',
+		'Scored with survival weighed at 1 (docs/tank_sim.md). Tauren, Lightning Shield, Lightning Bolt at 5 Maelstrom Weapon stacks, Mana Spring Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown, no Demonic Rune.',
 	gear: GearLevel60SyntheticArmorTrinketBalanced,
 	talents: TalentsLevel60Tank,
 	rotation: APLLevel60Balanced,
 	encounter: EncounterLevel60Tank,
-	race: Race.RaceTroll,
+	race: Race.RaceTauren,
 	professions: [Profession.Engineering, Profession.Blacksmithing],
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
