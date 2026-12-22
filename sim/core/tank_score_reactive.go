@@ -5,7 +5,8 @@ import (
 )
 
 // The survival replay's emergency buttons (TankScoring.*_below, docs/tank_sim.md, Emergency
-// buttons): a tank presses Last Stand, Shield Wall, Barkskin or Templar's Bulwark when its health
+// buttons): a tank presses Last Stand, Shield Wall, Barkskin, Templar's Bulwark or the Dwarf's
+// Stoneform when its health
 // drops, which the live run can't follow (nothing there may read the tank's health, since the score
 // replays the iteration at other healing). So the replay presses them: after a hit that leaves the
 // replayed health under the button's share of max health, a button that is ready fires at once, as
@@ -23,11 +24,14 @@ import (
 //   - Barkskin (22812): Physical damage taken × 0.8 for 15 s, the same way.
 //   - Templar's Bulwark (1311015): an absorb of the max health for 8 s, taking damage before the
 //     health does.
+//   - Stoneform (20594, the Dwarf racial, core/racials_forever.go): Physical damage taken × 0.9 for
+//     8 s, as Barkskin. A race without it never presses it, so a class's presets can carry the
+//     threshold for their Dwarf rows.
 //
 // The cooldowns are the live spells' (with their talents and set bonuses: Improved Shield Wall's 5.5
 // min a point, Sacred Duty's 30 s, the warrior T-set 5-piece's 60 s off Last Stand), read when the
 // fight starts, each ready at the pull. Only damage the boss deals is cut, not a health cost the tank
-// pays (Bloodrage). What the replay leaves out: the global cooldown Shield Wall and Barkskin take in
+// pays (Bloodrage). What the replay leaves out: the global cooldown Shield Wall, Barkskin and Stoneform take in
 // the live run (a press costs its GCD's threat there, about one a fight for Shield Wall and one a
 // minute for Barkskin), Templar's Bulwark's 110 mana, and Forbearance (no tank rotation casts the
 // paladin's other Forbearance spells).
@@ -63,6 +67,7 @@ const (
 	shieldWallSpellID      = 871
 	barkskinSpellID        = 22812
 	templarsBulwarkSpellID = 1311015
+	stoneformSpellID       = 20594
 )
 
 func newTankButtons(scoring *proto.TankScoring) []*tankButton {
@@ -76,6 +81,7 @@ func newTankButtons(scoring *proto.TankScoring) []*tankButton {
 	// Damage cuts first, so a hit that crosses two thresholds puts the cut on before Last Stand.
 	add(scoring.ShieldWallBelow, tankButton{spellID: shieldWallSpellID, duration: 12, damageTaken: 0.4})
 	add(scoring.BarkskinBelow, tankButton{spellID: barkskinSpellID, duration: 15, damageTaken: 0.8, schools: SpellSchoolPhysical})
+	add(scoring.StoneformBelow, tankButton{spellID: stoneformSpellID, duration: 8, damageTaken: 0.9, schools: SpellSchoolPhysical})
 	add(scoring.TemplarsBulwarkBelow, tankButton{spellID: templarsBulwarkSpellID, duration: 8, absorb: 1})
 	add(scoring.LastStandBelow, tankButton{spellID: lastStandSpellID, duration: 20, maxHealth: 0.3})
 	return buttons

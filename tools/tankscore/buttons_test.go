@@ -16,15 +16,20 @@ func TestEmergencyButtonsInReplay(t *testing.T) {
 		path    string
 		spellID int32
 		set     func(s *proto.TankScoring, below float64)
+		race    proto.Race // a race row in place of the preset's race (Stoneform: a Dwarf's)
 	}{
-		{"../tankbench/req/warrior_protection_balanced.json", 871, func(s *proto.TankScoring, below float64) { s.ShieldWallBelow = below }},
-		{"../tankbench/req/druid_bear_balanced.json", 22812, func(s *proto.TankScoring, below float64) { s.BarkskinBelow = below }},
-		{"../tankbench/req/paladin_protection_balanced.json", 1311015, func(s *proto.TankScoring, below float64) { s.TemplarsBulwarkBelow = below }},
+		{"../tankbench/req/warrior_protection_balanced.json", 871, func(s *proto.TankScoring, below float64) { s.ShieldWallBelow = below }, 0},
+		{"../tankbench/req/druid_bear_balanced.json", 22812, func(s *proto.TankScoring, below float64) { s.BarkskinBelow = below }, 0},
+		{"../tankbench/req/paladin_protection_balanced.json", 1311015, func(s *proto.TankScoring, below float64) { s.TemplarsBulwarkBelow = below }, 0},
+		{"../tankbench/req/shaman_warden_balanced.json", 20594, func(s *proto.TankScoring, below float64) { s.StoneformBelow = below }, proto.Race_RaceDwarf},
 	} {
 		var threat, needed [3]float64
 		for i, below := range []float64{1e-12, 0.5, 0} {
 			rsr := scoredRequest(t, c.path, 600)
 			tank := rsr.Raid.Parties[0].Players[0]
+			if c.race != 0 {
+				tank.Race = c.race
+			}
 			// A preset that has the button (the request's tankScoring) has no timer line for it.
 			timer := false
 			for _, item := range tank.Rotation.GetPriorityList() {

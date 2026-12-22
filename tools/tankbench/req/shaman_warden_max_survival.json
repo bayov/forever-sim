@@ -426,6 +426,9 @@
                   "notes": "Lightning Bolt at enough Maelstrom Weapon stacks. Without the talent ignore the warning on this line."
                 }
               ]
+            },
+            "tankScoring": {
+              "stoneformBelow": 0.35
             }
           }
         ],

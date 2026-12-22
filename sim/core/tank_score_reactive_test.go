@@ -77,6 +77,8 @@ func TestTankScoreButtonCuts(t *testing.T) {
 		{"Barkskin, Physical", &proto.TankScoring{BarkskinBelow: 0.5}, SpellSchoolPhysical, 0.8*600 - 100},
 		{"Barkskin, Frost", &proto.TankScoring{BarkskinBelow: 0.5}, SpellSchoolFrost, 500},
 		{"Templar's Bulwark", &proto.TankScoring{TemplarsBulwarkBelow: 0.5}, SpellSchoolPhysical, 0},
+		{"Stoneform, Physical", &proto.TankScoring{StoneformBelow: 0.5}, SpellSchoolPhysical, 0.9*600 - 100},
+		{"Stoneform, Shadow", &proto.TankScoring{StoneformBelow: 0.5}, SpellSchoolShadow, 500},
 	} {
 		ts, unit, _ := buttonScore(c.scoring, 60)
 		hit(ts, unit, 1, 600, 0, SpellSchoolPhysical) // 400 left: under 50%, the button fires
@@ -138,6 +140,7 @@ func TestTankScoreButtonLowersLeastHps(t *testing.T) {
 			"Shield Wall": {ShieldWallBelow: 0.3},
 			"Barkskin":    {BarkskinBelow: 0.3},
 			"Bulwark":     {TemplarsBulwarkBelow: 0.3},
+			"Stoneform":   {StoneformBelow: 0.3},
 		} {
 			ts, unit, m := buttonScore(scoring, 600)
 			guess := ts.hps
