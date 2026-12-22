@@ -11399,14 +11399,23 @@
    "endData": null,
    "lines": [
     {
-     "title": "Client 71542 items: 26 new items, and new stats on the Premier PvP gear and Warden's Signet of Vigilance",
+     "title": "Client 71542 items: 26 new items, and new stats on the Premier PvP gear, Warden's Signet of Vigilance and 25 more items",
      "kind": "gear",
-     "note": "Tusks of Umbrinoth, Felclaw Gauntlets, Warhide Vest and Pauldrons of Shattered Summits now do what their tooltips say.",
+     "note": "Tusks of Umbrinoth, Felclaw Gauntlets, Warhide Vest and Pauldrons of Shattered Summits now do what their tooltips say. Read from the game on build 71542: the Premier PvP boots are item level 68 with more armor and Agility, Bough of the World Tree and Taldramir, the Whispering Wood hit harder and give more stats, Demonheart Robes are item level 72, and Quel'Serrar, Frozen Shoulderpads, Garb of Endless Gleam, Ring of Binding and a few more changed stats. The mage, Beast Mastery hunter, Fire warlock, Bear tanking and healer builds were re-simmed: no one moves more than 3 DPS (the Fire warlock gains about 2), and no rank changes.",
      "commits": [
       "f99822eace93ff6b961b0da9b3e2b66375972617",
       "7da149bfb302e9446d0a561c6e2e3db625e79995",
       "ab85636cbfe68d09fef70d3d084ab29ff4b6aa65",
-      "cdcc73727aea32bce53a348732fb95ef6bc89b08"
+      "cdcc73727aea32bce53a348732fb95ef6bc89b08",
+      "ee9fc1ddaae342c75ac99f0168d36ae7d253e54d"
+     ]
+    },
+    {
+     "title": "Enhancement Shaman Phase 1 best in slot, re-picked on the build 71542 items",
+     "kind": "gear",
+     "note": "Destructive Bindings replace Vambraces of Echoing Stone on the wrists, and Darkmoon Card: Maelstrom takes Prism of Duality's trinket slot next to Heart of Wyrmthalak. The raid list does 1,227.0 DPS, up from 1,224.8, and 24 sets now sit within 0.5% of it. The neck enchant is Spell Power and the boots Greater Agility (both within 0.2 DPS of the old ones). The dungeon list takes Blackhand's Breadth with Heart and Destructive Bindings. Warhide Vest and Felclaw Gauntlets show their conditional ranks, and Right Tusk of Umbrinoth beats the old picks against Demons by 14.9 DPS.",
+     "commits": [
+      "1786abeaca18544b738d0a1fbd0f8030f59f279a"
      ]
     },
     {
@@ -11874,6 +11883,18 @@
     {
      "commit": "3e350531518fee33d60743663a2a9ece68799a5b",
      "why": "a gear search tool setting, no list changed"
+    },
+    {
+     "commit": "a0e2bf00055903b353e1fe5dfd1bc210a5bf858a",
+     "why": "loot-table tool fix; the map data, not the stats"
+    },
+    {
+     "commit": "d20f9e2da9de297aba7a262f7a4b4bc3698dbfba",
+     "why": "developer tool output only"
+    },
+    {
+     "commit": "0a4f16e1d4524d6692505da3524b47851ab6b7df",
+     "why": "developer tool ordering only"
     }
    ],
    "source": {
