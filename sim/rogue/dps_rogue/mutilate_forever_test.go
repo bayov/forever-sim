@@ -171,7 +171,8 @@ func TestForeverColdBloodKeptOnDodge(t *testing.T) {
 // Mutilate's +50% counts any poison on the target, from anyone, under Forever (user ruling
 // 2026-12-23, Forever's Warcraft Logs: a hunter's Serpent Sting alone made 123 of the rogue's
 // Mutilates hit poisoned, another rogue's poison 7): the given Serpent Sting (Debuffs.serpent_sting)
-// and another unit's poison debuff count; the given Scorpid Sting, a debuff the UI keeps off, doesn't.
+// the given Scorpid Sting (Debuffs.scorpid_sting, user ruling 2026-12-23) and another unit's poison
+// debuff count.
 func TestForeverMutilateAnyPoison(t *testing.T) {
 	// A main hand half's damage on the first Mutilate of a fresh sim, with no crit, armor or weapon
 	// damage range.
@@ -219,7 +220,7 @@ func TestForeverMutilateAnyPoison(t *testing.T) {
 	}{
 		{"a hunter's Serpent Sting (given)", &proto.Debuffs{SerpentSting: true}, false, 1.5},
 		{"another unit's poison", &proto.Debuffs{}, true, 1.5},
-		{"the given Scorpid Sting", &proto.Debuffs{ScorpidSting: true}, false, 1},
+		{"the given Scorpid Sting", &proto.Debuffs{ScorpidSting: true}, false, 1.5},
 	} {
 		// The game rounds each hit, so the ratio is off by up to 0.5 of a ~300 damage hit.
 		if got := firstHit(c.debuffs, c.other) / clean; math.Abs(got-c.want) > 0.005 {
