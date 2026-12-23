@@ -263,10 +263,10 @@ func TestForeverInfernalLassoSharesBurstCooldown(t *testing.T) {
 	}
 }
 
-// Prism of Duality procs 2.8 times a minute on the cast time of the harmful spell that lands, at
-// least 1.5 sec (wowsims/forever EV-0297). So an instant Earth Shock procs it 7% of the time. With
-// 4000 shocks 1 sec apart (past the 100 ms cooldown) we expect 280 procs, and the bounds are
-// about 3 standard deviations wide.
+// Prism of Duality procs 2.6 times a minute on the cast time of the harmful spell that lands, at
+// least 1.5 sec (wowsims/forever EV-0297, user ruling 2026-12-23). So an instant Earth Shock procs
+// it 6.5% of the time. With 4000 shocks 1 sec apart (past the 100 ms cooldown) we expect 260
+// procs, and the bounds are about 3 standard deviations wide.
 func TestForeverPrismOfDualityRate(t *testing.T) {
 	sim, enh := newTrinketSim(t, 1, 100000, common.PrismOfDuality)
 	target := enh.CurrentTarget
@@ -283,8 +283,8 @@ func TestForeverPrismOfDualityRate(t *testing.T) {
 		sim.CurrentTime += time.Second
 		landHit(sim, earthShock, target, false)
 	}
-	if got := procs(); got < 232 || got > 328 {
-		t.Errorf("%d Prism of Duality procs from 4000 Earth Shocks, want about 280", got)
+	if got := procs(); got < 213 || got > 307 {
+		t.Errorf("%d Prism of Duality procs from 4000 Earth Shocks, want about 260", got)
 	}
 }
 

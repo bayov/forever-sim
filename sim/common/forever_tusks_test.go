@@ -12,7 +12,7 @@ import (
 )
 
 // The Left Tusk of Umbrinoth's Shadowflame proc only goes off against Demons. 2000 Fire Blasts
-// at 2.8 PPM on the 1.5 sec global cooldown give about 140 procs against a Demon, and none against
+// at 2.6 PPM on the 1.5 sec global cooldown give about 130 procs against a Demon, and none against
 // anything else.
 func TestForeverLeftTuskOfUmbrinoth(t *testing.T) {
 	for _, c := range []struct {

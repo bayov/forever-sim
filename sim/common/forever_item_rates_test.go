@@ -105,6 +105,8 @@ func TestForeverWeaponProcRates(t *testing.T) {
 		{"Iceblade Hacker (EV-0136)", common.IcebladeHacker, 2, 0, []int32{1298414}},
 		{"Heart of Wyrmthalak (EV-0133)", common.HeartOfWyrmthalak, 1.95, 0.4, nil},
 		{"The Chief's Enforcer (EV-0136, user ruling 2026-12-01)", common.TheChiefsEnforcer, 1, 0, nil},
+		{"Secare'alas (EV-0293, user ruling 2026-12-23)", common.SecarealasEdgeOfShattering, 2.9, 0, nil},
+		{"Malown's Slam (EV-0150, user ruling 2026-12-23)", common.MalownsSlam, 2, 0, nil},
 		// Weapons the sim had no effect for (forever_item_procs_ev.go).
 		{"Ripsaw (EV-0022)", 9478, 2, 0, nil},
 		{"Sword of Dismemberment (EV-0024)", 287005, 0.6, 0, nil},
@@ -227,5 +229,35 @@ func TestForeverItemDetails(t *testing.T) {
 		if math.Abs(got[i]/n-want[i]/20) > 1e-9 {
 			t.Errorf("Shahram spell %d: %v, want %v", i, got[i]/n, want[i]/20)
 		}
+	}
+}
+
+// Soulrip Staff procs 2 times a minute on the cast time of the harmful spell that lands, at least
+// 1.5 sec (wowsims/forever EV-0297, user ruling 2026-12-23). So an instant Fire Blast that lands
+// procs it 5% of the time.
+func TestForeverSoulripStaffRate(t *testing.T) {
+	s, m := newForeverMageWearing(t, proto.ItemSlot_ItemSlotMainHand, common.SoulripStaff)
+	proc := m.GetSpell(core.ActionID{SpellID: 1307288})
+	if proc == nil {
+		t.Fatal("no Soulrip Staff proc spell")
+	}
+	var fireBlast *core.Spell
+	for _, rank := range m.FireBlast {
+		if rank != nil {
+			fireBlast = rank
+		}
+	}
+	refill := &core.ResourceMetrics{Type: proto.ResourceType_ResourceTypeMana}
+	for range 4000 {
+		s.CurrentTime += 10 * time.Second
+		m.AddMana(s, m.MaxMana(), refill)
+		if !fireBlast.Cast(s, m.CurrentTarget) {
+			t.Fatal("Fire Blast didn't cast")
+		}
+	}
+	fb := fireBlast.SpellMetrics()[m.CurrentTarget.UnitIndex]
+	want := float64(fb.Hits+fb.Crits) * 0.05
+	if got := float64(proc.SpellMetrics()[m.CurrentTarget.UnitIndex].Casts); math.Abs(got-want) > 4*math.Sqrt(want) {
+		t.Errorf("%.0f Soulrip Staff procs from %d landed Fire Blasts, want about %.0f", got, fb.Hits+fb.Crits, want)
 	}
 }
