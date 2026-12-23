@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.21049
+  weights: 0.20975
   weights: 0
-  weights: 0.78624
-  weights: 0
-  weights: 0
+  weights: 0.7843
   weights: 0
   weights: 0
   weights: 0
   weights: 0
   weights: 0
-  weights: 8.13641
-  weights: 10.30441
+  weights: 0
+  weights: 0
+  weights: 8.10936
+  weights: 10.25257
   weights: 0
   weights: 0
   weights: 0
@@ -99,7 +99,7 @@ stat_weights_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Champion'sDreadgear"
  value: {
-  dps: 892.182
+  dps: 887.54467
   tps: 707.81055
   hps: 1.75367
  }
@@ -107,7 +107,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Champion'sThreads"
  value: {
-  dps: 828.07183
+  dps: 823.63983
   tps: 658.66055
   hps: 1.6965
  }
@@ -115,7 +115,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-DeathmistRaiment"
  value: {
-  dps: 821.397
+  dps: 816.96733
   tps: 650.68322
   hps: 2.24133
  }
@@ -123,7 +123,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-DeathmistRaiment-1681"
  value: {
-  dps: 818.87
+  dps: 814.434
   tps: 647.94709
   hps: 1.94567
  }
@@ -131,7 +131,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-DemonheartRaiment"
  value: {
-  dps: 956.79933
+  dps: 952.02967
   tps: 757.27961
   hps: 2.46783
  }
@@ -139,7 +139,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Demoniac'sThreads"
  value: {
-  dps: 914.398
+  dps: 909.77317
   tps: 724.95095
   hps: 1.74683
  }
@@ -147,7 +147,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Doomcaller'sAttire"
  value: {
-  dps: 1013.14533
+  dps: 1008.28167
   tps: 794.9334
   hps: 2.887
  }
@@ -155,7 +155,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-FelheartRaiment"
  value: {
-  dps: 842.96233
+  dps: 838.55567
   tps: 661.58134
   hps: 2.18583
  }
@@ -163,7 +163,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-FieldMarshal'sThreads"
  value: {
-  dps: 867.55483
+  dps: 863.0085
   tps: 688.22103
   hps: 1.95567
  }
@@ -171,7 +171,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Hazza'rah'sCharmofDestruction-19957"
  value: {
-  dps: 988.6735
+  dps: 983.77533
   tps: 781.39949
   hps: 2.7005
  }
@@ -179,7 +179,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 737.0695
+  dps: 732.90833
   tps: 586.4677
   hps: 2.12433
  }
@@ -187,7 +187,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-LieutenantCommander'sDreadgear"
  value: {
-  dps: 892.182
+  dps: 887.54467
   tps: 707.81055
   hps: 1.75367
  }
@@ -195,7 +195,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-LieutenantCommander'sThreads"
  value: {
-  dps: 828.07183
+  dps: 823.63983
   tps: 658.66055
   hps: 1.6965
  }
@@ -203,7 +203,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-NemesisRaiment"
  value: {
-  dps: 886.20667
+  dps: 881.53567
   tps: 614.78941
   hps: 1.927
  }
@@ -211,7 +211,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-PlagueheartRaiment"
  value: {
-  dps: 1014.889
+  dps: 1009.841
   tps: 743.57839
   hps: 2.14217
  }
@@ -219,7 +219,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-TheBlackBook-19337"
  value: {
-  dps: 987.9655
+  dps: 982.58683
   tps: 774.80877
   hps: 2.7005
  }
@@ -227,7 +227,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 1000.939
+  dps: 995.974
   tps: 790.91105
   hps: 1.89167
  }
@@ -235,7 +235,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Warlord'sThreads"
  value: {
-  dps: 867.30783
+  dps: 862.76017
   tps: 688.15363
   hps: 1.90533
  }
@@ -243,7 +243,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Average-Default"
  value: {
-  dps: 1015.79986
+  dps: 1010.80421
   tps: 802.22434
   hps: 1.98965
  }
@@ -251,7 +251,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Shadow Bolt Warlock-level60_affliction_shadow_bolt-FullBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 1001.12083
+  dps: 996.16217
   tps: 790.88061
   hps: 1.9085
  }
@@ -259,7 +259,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Shadow Bolt Warlock-level60_affliction_shadow_bolt-FullBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 1001.12083
+  dps: 996.16217
   tps: 790.88061
   hps: 1.9085
  }
@@ -267,7 +267,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Shadow Bolt Warlock-level60_affliction_shadow_bolt-FullBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 1056.54333
+  dps: 1051.51667
   tps: 811.61242
   hps: 12.985
  }
@@ -275,7 +275,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Shadow Bolt Warlock-level60_affliction_shadow_bolt-NoBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 838.80333
+  dps: 834.831
   tps: 679.26499
   hps: 1.36933
  }
@@ -283,7 +283,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Shadow Bolt Warlock-level60_affliction_shadow_bolt-NoBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 838.80333
+  dps: 834.831
   tps: 679.26499
   hps: 1.36933
  }
@@ -291,7 +291,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Shadow Bolt Warlock-level60_affliction_shadow_bolt-NoBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 900.38583
+  dps: 896.29917
   tps: 698.08064
   hps: 3.1875
  }
@@ -299,7 +299,7 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1004.96733
+  dps: 1000.00917
   tps: 794.11194
   hps: 2.7005
  }

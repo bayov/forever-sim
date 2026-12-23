@@ -57,7 +57,12 @@ const summonHawkDiveTime = time.Second
 // alone) times the announced 1.8.
 const hawkLogDamageMultiplier = 1.15 * 1.02
 
-var hawkSwingAverage = 0.121 * creatureAutoAttackDps60 * 2.5 / hawkLogDamageMultiplier
+// The fit above is stated against the client's level 60 creature auto attack dps, 60.4529, from before
+// hotfix push 114504 raised ExpectedStat to 72.5435 (pet.go creatureAutoAttackDps60). Its logs are all
+// from after that push, so the hawk keeps the share of the old value it was fitted on: the same swing.
+const hawkFitCreatureAutoAttackDps60 = 60.4529
+
+var hawkSwingAverage = 0.121 * hawkFitCreatureAutoAttackDps60 * 2.5 / hawkLogDamageMultiplier
 
 const (
 	hawkSwingSpread          = 0.2

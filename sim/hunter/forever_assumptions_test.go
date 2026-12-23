@@ -87,9 +87,9 @@ func TestForeverPetTakesNoConsumables(t *testing.T) {
 
 // A pet's hit and its speed (user ruling 2026-10-15, settled by logs 2026-12-09): under Forever a pet's white hit
 // scales with its attack speed as in Classic, so a 1.0 sec pet hits half as hard as a 2.0 sec pet.
-// A 2.0 sec pet's hit is the creature dps for level 60 less the pet's own attack power's share (0.7 of
-// it) over 2 sec (wowsims/forever 71d4f46012), times 1.20 from Forever's Warcraft Logs (user ruling
-// 2026-12-21), 20% either side. The swing is 2.0 sec sped up by the beast's passive's row: Faster Attack VII 100%,
+// A 2.0 sec pet's hit is the creature dps for level 60 (72.5435 since hotfix push 114504, which
+// Forever's Warcraft Logs read as the swing's x1.20, user ruling 2026-12-21) less the pet's own attack
+// power's share (0.7 of it) over 2 sec (wowsims/forever 71d4f46012), 20% either side. The swing is 2.0 sec sped up by the beast's passive's row: Faster Attack VII 100%,
 // III 33%, Slower Attack III -26%. Classic keeps its 18.17 to 27.66 a second and round speeds.
 func TestForeverPetHitScalesWithSpeed(t *testing.T) {
 	for _, c := range []struct {
@@ -106,7 +106,7 @@ func TestForeverPetHitScalesWithSpeed(t *testing.T) {
 			min, max float64
 			seconds  float64
 		}{
-			{proto.Ruleset_RulesetForever, 1.2 * 0.7 * 60.4529 * 0.8, 1.2 * 0.7 * 60.4529 * 1.2, c.forever},
+			{proto.Ruleset_RulesetForever, 0.7 * 72.5435 * 0.8, 0.7 * 72.5435 * 1.2, c.forever},
 			{proto.Ruleset_RulesetClassic, 18.17, 27.66, c.classic},
 		} {
 			_, hunter := newHunterPetSim(t, c.speed, r.ruleset)
@@ -384,15 +384,15 @@ func TestForeverPetRunsIn(t *testing.T) {
 	}
 }
 
-// Under Forever a pet's attack power is its own 30% of the creature dps as attack power (254 at 60)
-// and 10% of the hunter's ranged attack power, with none from Strength (wowsims/forever 643d636345).
-// Its crit is the hunter's with none from Agility (e56aaeb1a9, 684209eb0a), and it takes the
+// Under Forever a pet's attack power is its own 30% of the creature dps as attack power (304.7 at 60,
+// on hotfix push 114504's 72.5435, user ruling 2026-12-23) and 10% of the hunter's ranged attack
+// power, with none from Strength (wowsims/forever 643d636345). Its crit is the hunter's with none from Agility (e56aaeb1a9, 684209eb0a), and it takes the
 // hunter's hit as melee hit and 17/8 of it as spell hit (9ce48b6aba). Classic's pet keeps 2 attack
 // power a point of Strength and its Agility crit.
 func TestForeverPetStats(t *testing.T) {
 	sim, hunter := newHunterPetSim(t, proto.Hunter_Options_Two, proto.Ruleset_RulesetForever)
 	pet := hunter.pet
-	if got, want := pet.GetStat(stats.AttackPower), 0.3*14*60.4529+0.1*hunter.GetStat(stats.RangedAttackPower); math.Abs(got-want) > 1e-6 {
+	if got, want := pet.GetStat(stats.AttackPower), 0.3*14*72.5435+0.1*hunter.GetStat(stats.RangedAttackPower); math.Abs(got-want) > 1e-6 {
 		t.Errorf("pet attack power %.2f, want %.2f", got, want)
 	}
 	if got, want := pet.GetStat(stats.MeleeCrit), hunter.GetStat(stats.MeleeCrit); math.Abs(got-want) > 1e-9 {

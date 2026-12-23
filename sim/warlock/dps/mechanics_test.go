@@ -345,12 +345,21 @@ func TestWarlockDemonStatInheritance(t *testing.T) {
 }
 
 // TestWarlockDemonAttackPower checks a demon's own attack power and swing under Forever (user ruling
-// 2026-12-23, our advanced combat logs): the Succubus, Voidwalker and Felhunter sit on 283 at level 60
-// past the warlock's 0.17 share (236 to Dec 1, 283 from Dec 2), none from the Felhunter's Strength,
-// and their melee swing is the Dec 8 hotfix's 0.83 times the server's x1.2 (the Succubus's hits from Dec 9).
+// 2026-12-23, our advanced combat logs and Forever's Warcraft Logs): the Succubus, Voidwalker and
+// Felhunter sit on 283 at level 60 past the warlock's 0.17 share (236 to Dec 1, 283 from Dec 2), none
+// from the Felhunter's Strength; hotfix push 114504's x1.2 (ExpectedStat 60.4529 to 72.5435) goes on
+// the weapon alone, and the swing is the Dec 8 hotfix's 0.83 (the Succubi's hits from Dec 9).
 func TestWarlockDemonAttackPower(t *testing.T) {
 	near := func(a, b float64) bool { return math.Abs(a-b) < 1e-6 }
-	for _, summon := range []proto.WarlockOptions_Summon{proto.WarlockOptions_Succubus, proto.WarlockOptions_Voidwalker, proto.WarlockOptions_Felhunter} {
+	for _, c := range []struct {
+		summon   proto.WarlockOptions_Summon
+		min, max float64
+	}{
+		{proto.WarlockOptions_Succubus, 0.698 * 72.5435 * 2 * (1 - 0.215), 0.698 * 72.5435 * 2 * (1 + 0.215)},
+		{proto.WarlockOptions_Voidwalker, 0.494 * 72.5435 * 2 * (1 - 0.264), 0.494 * 72.5435 * 2 * (1 + 0.264)},
+		{proto.WarlockOptions_Felhunter, 70 * 72.5435 / 60.4529, 97 * 72.5435 / 60.4529},
+	} {
+		summon := c.summon
 		sim, lock := newWarlockSim(t, "", &proto.WarlockOptions{Summon: summon})
 		pet := lock.ActivePet
 		owner := lock.GetStats()
@@ -358,8 +367,11 @@ func TestWarlockDemonAttackPower(t *testing.T) {
 		if got := pet.GetStat(stats.AttackPower) - share; !near(got, 283) {
 			t.Errorf("%s: own attack power %.2f, want 283", summon, got)
 		}
-		if got, want := pet.AutoAttacks.MHAuto().DamageMultiplier, 0.83*1.2; !near(got, want) {
+		if got, want := pet.AutoAttacks.MHAuto().DamageMultiplier, 0.83; !near(got, want) {
 			t.Errorf("%s: swing multiplier %.4f, want %.4f", summon, got, want)
+		}
+		if mh := pet.AutoAttacks.MH(); !near(mh.BaseDamageMin, c.min) || !near(mh.BaseDamageMax, c.max) {
+			t.Errorf("%s: weapon %.2f to %.2f, want %.2f to %.2f", summon, mh.BaseDamageMin, mh.BaseDamageMax, c.min, c.max)
 		}
 		before := pet.GetStat(stats.AttackPower)
 		at(sim, 1, func(sim *core.Simulation) { pet.AddStatDynamic(sim, stats.Strength, 50) })

@@ -93,6 +93,7 @@ func (warlock *Warlock) makeFelhunter() *WarlockPet {
 		}
 		cfg.AutoAttacks = core.AutoAttackOptions{
 			MainHand: core.Weapon{
+				// Never read; under Forever x1.2, 84 to 116 (ForeverCreatureAutoAttackDpsHotfix).
 				BaseDamageMin: 70,
 				BaseDamageMax: 97,
 				SwingSpeed:    2,

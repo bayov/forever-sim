@@ -172,16 +172,21 @@ const ForeverPetHitScalesWithSpeed = true
 // hotfix push 114915 (2026-12-09, -20% since the hotfixes of 2026-12-08; applyForeverRules).
 const ForeverPetAutoAttackMultiplier = 0.83
 
-// The creature auto attack dps for level 60 in the client's ExpectedStat table (ExpansionID -2).
-const creatureAutoAttackDps60 = 60.4529
+// The creature auto attack dps for level 60 in ExpectedStat (ExpansionID -2), as Blizzard's hotfix of
+// 2026-12-01 (server push 114504) set it: 72.5435, 1.2 of the client's 60.4529 (wowsims/forever
+// 4f9dcac2b1 takes the same row). A pet's weapon and its own attack power both come from it.
+const creatureAutoAttackDps60 = 72.5435
 
 // A Forever pet's own attack power is 30% of the creature dps for its level as attack power (14 a
-// point of dps), 254 at 60, with nothing from Strength: beta pet sheets read 36, 61 and 103 at
+// point of dps), 304.7 at 60, with nothing from Strength: beta pet sheets read 36, 61 and 103 at
 // levels 11, 17 and 30, each the creature dps x 4.2, beside the hunter's 10% (wowsims/forever
-// 643d636345).
+// 643d636345). Forever's Warcraft Logs show the push 114504 step (user ruling 2026-12-23): level 60
+// pets' logged attack power rose about 362 to 430 on Dec 2, +55 after the hunter's share against
+// the +51 that 0.3 x 14 x (72.5435 - 60.4529) predicts, with Claw and Bite unchanged. Before, the
+// sim took the client's 60.4529, 253.9 at 60.
 //
 // Its swing before attack power, at 2.0 sec, is the rest of the creature dps: (dps - own attack
-// power / 14) x 2, 20% either side, 84.6 on average at 60 (68 to 102). The creature dps is the
+// power / 14) x 2, 20% either side, 101.56 on average at 60 (81 to 122). The creature dps is the
 // whole of a creature's damage, its own attack power included, so counting it all as the weapon and
 // adding the attack power on top counted the pet's own attack power twice. wowsims/forever's fit to
 // 152 logged swings of a level 30 Cat (71d4f46012: 42-55 and 46-59 before armor at 119 and 146 attack
@@ -189,19 +194,17 @@ const creatureAutoAttackDps60 = 60.4529
 // the whole creature dps as the weapon put 131 of them above it, about 32% high. The pet sheets'
 // damage range shows the whole creature dps, so they fit both. User ruling 2026-11-01.
 //
-// At level 60 the swing is 1.20 of that, about 102 (user ruling 2026-12-21). Forever's Warcraft Logs
-// of 2026-12-21 (after hotfix push 114915): 1,488 non-crit white hits, before armor, of 12 level 60
-// Cats in 24 Hyjal Summit kills, outside Bestial Wrath, Intimidation, Furious Howl and Hyjal's
-// Guidance buffs, read 1.12 of the sim's hit with Happy, the Cat's 1.10, the 0.83, Unleashed Fury
-// and Focused Fire all applied (11 pets 1.10 to 1.16, 95% 1.11 to 1.14), at each pet's logged
-// attack power, which matches the sim's. The hits' spread, at 20% either side, puts the whole gap
-// in the swing (1.20, sd 0.08 across pets) and none in the attack power (1.01). The pets are taken
-// as Happy: logs can't show it, and one pet's 0.94 reads as a Content one.
-const foreverPetSwingLogScale = 1.20
-
+// The hotfix's x1.2 is what Forever's Warcraft Logs of 2026-12-21 found in the swing (user ruling
+// 2026-12-21, after push 114915): 1,488 non-crit white hits, before armor, of 12 level 60 Cats in 24
+// Hyjal Summit kills, outside Bestial Wrath, Intimidation, Furious Howl and Hyjal's Guidance buffs,
+// read 1.12 of the sim's hit on 60.4529 with Happy, the Cat's 1.10, the 0.83, Unleashed Fury and
+// Focused Fire all applied (11 pets 1.10 to 1.16, 95% 1.11 to 1.14). The hits' spread, at 20% either
+// side, put the whole gap in the swing (1.20, sd 0.08 across pets, which the sim took as a fitted
+// x1.20 until 2026-12-23) and none in the attack power (1.01). The pets are taken as Happy: logs
+// can't show it, and one pet's 0.94 reads as a Content one.
 const (
 	foreverPetAttackPower  = 0.3 * 14 * creatureAutoAttackDps60
-	foreverPetSwingAverage = (creatureAutoAttackDps60 - foreverPetAttackPower/14) * 2 * foreverPetSwingLogScale
+	foreverPetSwingAverage = (creatureAutoAttackDps60 - foreverPetAttackPower/14) * 2
 )
 
 // Under Forever every pet swings every 2.0 sec, and the beast's Faster Attack or Slower Attack

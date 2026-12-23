@@ -45,18 +45,20 @@ type PetConfig struct {
 }
 
 // A demon's own weapon is a fixed share of the creature auto attack dps for its level (ExpectedStat,
-// ExpansionID -2: 60.4529 at level 60), read off naked-warlock pet sheets at levels 20 and 30 by
-// wowsims/forever (pets.go). The level 60 weapons follow from those shares; they are not yet read at 60.
-// The other levels keep 1.12's weapons.
+// ExpansionID -2: the client's 60.4529 at level 60), read off naked-warlock pet sheets at levels 20 and
+// 30 by wowsims/forever (pets.go) in October, before hotfix push 114504 raised the table by 1.2
+// (ForeverCreatureAutoAttackDpsHotfix, which Initialize applies under Forever). The level 60 weapons
+// follow from those shares; they are not yet read at 60. The other levels keep 1.12's weapons.
 const creatureAutoAttackDps60 = 60.4529
 
 // The Sayaad's average swing before attack power: 0.698 of the creature dps at 2.0 sec, spanning 21.5%
-// either side (b207517048: 22.8% at level 20, 20.7% at 30), 66 to 103 at 60 (1.12 95 to 131).
+// either side (b207517048: 22.8% at level 20, 20.7% at 30), 66 to 103 at 60 on the client's table
+// (1.12 95 to 131), 79.5 to 123.1 under Forever on push 114504's 72.5435.
 const sayaadSwingAverage = 0.698 * creatureAutoAttackDps60 * 2
 
 // The Voidwalker's average swing before its melee is halved: 0.494 of the creature dps at 2.0 sec,
 // spanning 26.4% either side (43fce5a834, the best fit to three level 30 sheets at attack power 96, 108
-// and 116), 44 to 76 at 60 (1.12 31 to 46).
+// and 116), 44 to 76 at 60 on the client's table (1.12 31 to 46), 52.7 to 90.6 under Forever.
 const voidwalkerSwingAverage = 0.494 * creatureAutoAttackDps60 * 2
 
 // The Sayaad's and the Voidwalker's own attack power is 3 x level + 6, with none from Strength
@@ -67,28 +69,34 @@ func demonAttackPower(level int32) float64 {
 	return 3*float64(level) + 6
 }
 
-// ForeverDemonServerBonus: a x1.2 on every demon that the server switched on 2026-12-02, with no client
-// row and no patch note behind it (user ruling 2026-12-23, our 151 advanced combat logs and Warcraft Logs
-// from Dec 10 on). Each demon's own attack power, its logged total less 0.17 of the warlock's spell
-// damage, read 236 to Dec 1 and 283 from Dec 2 on the Succubus, Voidwalker and Felhunter (the Imp 185 to
-// 222), the same x1.2 on the same date for every demon and owner, still there Dec 13; 81 to 99% of the
-// rows sit on those bases. The Succubus's melee rose by a further x1.2 (Dec 2 to 8, hits about 1.2 x
-// (84.4 + attack power / 7) with Unholy Power and Soul Link), which the 2026-12-08 hotfix's -20%, then
-// -17%, cancelled (from Dec 9, 0.93 to 1.06 over 5 Succubi against 0.83 x 1.2 = 0.996). Lash of Pain
-// shows no x1.2. It may be the bug the Dec 8 note says pets "unintentionally receive", which Blizzard
-// could still fix on the attack power side.
-const ForeverDemonServerBonus = 1.2
+// ForeverCreatureAutoAttackDpsHotfix: Blizzard's hotfix of 2026-12-01 (server push 114504) raised
+// ExpectedStat's creature auto attack dps by 1.2 at every level, 60.4529 to 72.5435 at 60
+// (wowsims/forever 4f9dcac2b1 takes the same row), and a demon's weapon and own attack power come from
+// it (user ruling 2026-12-23, Forever's Warcraft Logs and our 151 advanced combat logs). Each demon's
+// own attack power, its logged total less 0.17 of the warlock's spell damage, read 236 to Dec 1 and
+// 283 from Dec 2 on the Succubus, Voidwalker and Felhunter (the Imp 185 to 222), the same x1.2 on the
+// same date for every demon and owner; 81 to 99% of the rows sit on those bases. Its swing takes the
+// x1.2 on the weapon alone: Succubi from Dec 9 hit 1.002 (95% 0.985 to 1.025) of (101.3 + attack power
+// / 7) x 0.83 x talents, 5 owners and 804 non-crit hits, against 0.939 (0.926 to 0.961) for the whole
+// swing x 1.2 x 0.83, under whose lowest roll 4 of the 5 hit; Dec 2 to 8, 2 owners and 350 hits read
+// 1.000 on the raised weapon. The first fix of 2026-12-23 (ae9a3f79b) put the x1.2 on the whole swing,
+// from 5 Succubi of which 3 were one raid and with Soul Link wrongly taken as up. Lash of Pain shows
+// no x1.2.
+const ForeverCreatureAutoAttackDpsHotfix = 72.5435 / creatureAutoAttackDps60
 
 // foreverDemonAttackPower is a demon's own attack power under Forever, the same for the Succubus,
 // Voidwalker and Felhunter (none from the Felhunter's Strength, user ruling 2026-12-23): 283 at level 60,
-// as logged. 236 before the bonus, not 3 x level + 6's 186, so the October sheets' rule doesn't reach 60.
-// Below 60, with no log, it is that rule, read at levels 20 and 30, times the same bonus, since the step
-// came on every demon at once and nothing ties it to a level.
+// as logged (wowsims/forever keeps 186). 236 before push 114504, not 3 x level + 6's 186, so the
+// October sheets' rule doesn't reach 60. Both readings sit on 3.9 x the creature dps (235.8 and 282.9),
+// as the October sheets do (66.7 and 96.3 at levels 20 and 30 on the client's 17.10 and 24.69), where a
+// hunter pet's is 0.3 x 14 = 4.2 x it, 304.7 at 60; the sim keeps the logged 283, with no row behind
+// the 3.9. Below 60, with no log, it is the October rule, read at levels 20 and 30, times the hotfix's
+// 1.2, which raised the table at every level (3.9 x the dps would give more at 50: 230 against 187).
 func foreverDemonAttackPower(level int32) float64 {
 	if level == 60 {
 		return 283
 	}
-	return demonAttackPower(level) * ForeverDemonServerBonus
+	return demonAttackPower(level) * ForeverCreatureAutoAttackDpsHotfix
 }
 
 func (warlock *Warlock) setDefaultActivePet() {
@@ -224,11 +232,10 @@ func (wp *WarlockPet) GetPet() *core.Pet {
 // spells or abilities. Push 114915 (2026-12-09 22:09 UTC, no Blizzard note) sends the same row at -17.
 const ForeverDemonAutoAttackHotfix = 0.83
 
-// ForeverDemonAutoAttackMultiplier is the demon's melee swing under Forever: the hotfix's 0.83 times the
-// server's x1.2 (ForeverDemonServerBonus), 0.996, as the Succubus's hits from Dec 9 read (user ruling
-// 2026-12-23). The x1.2 is measured on the Succubus's swings; the Voidwalker's and Felhunter's take it
-// too, as they took the attack power step on the same date (their melee samples predate Dec 2).
-const ForeverDemonAutoAttackMultiplier = ForeverDemonAutoAttackHotfix * ForeverDemonServerBonus
+// ForeverDemonAutoAttackMultiplier is the demon's melee swing under Forever, the hotfix's 0.83 alone:
+// push 114504's x1.2 goes on the weapon (ForeverCreatureAutoAttackDpsHotfix), not on the swing
+// (user ruling 2026-12-23).
+const ForeverDemonAutoAttackMultiplier = ForeverDemonAutoAttackHotfix
 
 func (wp *WarlockPet) Initialize() {
 	// Here rather than at construction, which doesn't know the ruleset yet.
@@ -236,6 +243,16 @@ func (wp *WarlockPet) Initialize() {
 
 	if wp.Env.IsForever() {
 		if wp.AutoAttacks.AutoSwingMelee {
+			// The weapon takes push 114504's x1.2: the Succubus's and Voidwalker's level 60 weapons are
+			// their shares of 72.5435. The Felhunter's 70 to 97 becomes 84 to 116, an extrapolation: its
+			// weapon was never read, and the one Felhunter logged since (Dec 16) hits as if on a weapon
+			// of about 75 before the x1.2, not 83.5, one pet the sim doesn't follow. The Voidwalker and
+			// Felhunter take the x1.2 as the Succubus did, since their attack power took it on the same
+			// date (their melee samples predate Dec 2), and so do the weapons below 60, as the table rose
+			// at every level.
+			mh := wp.AutoAttacks.MH()
+			mh.BaseDamageMin *= ForeverCreatureAutoAttackDpsHotfix
+			mh.BaseDamageMax *= ForeverCreatureAutoAttackDpsHotfix
 			wp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverDemonAutoAttackMultiplier
 			wp.AddStat(stats.AttackPower, foreverDemonAttackPower(wp.owner.Level)-wp.ownAttackPower)
 		}
