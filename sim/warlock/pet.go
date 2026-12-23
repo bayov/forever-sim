@@ -28,6 +28,9 @@ type WarlockPet struct {
 	LifeTapManaMetrics *core.ResourceMetrics
 
 	manaPooling bool
+
+	ownAttackPower float64 // the PetConfig's fixed attack power, in its Stats
+	apPerStrength  float64 // the PetConfig's APPerStrength, outside Forever only
 }
 
 type PetConfig struct {
@@ -37,7 +40,7 @@ type PetConfig struct {
 	AutoAttacks      core.AutoAttackOptions
 
 	MP5PerOwnerIntellect float64 // MP5 a point of the warlock's Intellect (makeStatInheritance)
-	APPerStrength        float64 // attack power a point of the demon's Strength, 0 for a fixed attack power in Stats
+	APPerStrength        float64 // attack power a point of the demon's Strength outside Forever, 0 for a fixed attack power in Stats
 	DamageMultiplier     float64 // on everything the demon deals, 0 for none
 }
 
@@ -58,9 +61,34 @@ const voidwalkerSwingAverage = 0.494 * creatureAutoAttackDps60 * 2
 
 // The Sayaad's and the Voidwalker's own attack power is 3 x level + 6, with none from Strength
 // (b207517048: "Attack Power 103 (96 + 7)" at level 30 and 66 at 20; 43fce5a834: 96 on a level 30
-// Voidwalker). Not yet read at 60, where it gives 186.
+// Voidwalker, both October sheets). Outside Forever it stays that, 186 at 60; under Forever
+// foreverDemonAttackPower replaces it.
 func demonAttackPower(level int32) float64 {
 	return 3*float64(level) + 6
+}
+
+// ForeverDemonServerBonus: a x1.2 on every demon that the server switched on 2026-12-02, with no client
+// row and no patch note behind it (user ruling 2026-12-23, our 151 advanced combat logs and Warcraft Logs
+// from Dec 10 on). Each demon's own attack power, its logged total less 0.17 of the warlock's spell
+// damage, read 236 to Dec 1 and 283 from Dec 2 on the Succubus, Voidwalker and Felhunter (the Imp 185 to
+// 222), the same x1.2 on the same date for every demon and owner, still there Dec 13; 81 to 99% of the
+// rows sit on those bases. The Succubus's melee rose by a further x1.2 (Dec 2 to 8, hits about 1.2 x
+// (84.4 + attack power / 7) with Unholy Power and Soul Link), which the 2026-12-08 hotfix's -20%, then
+// -17%, cancelled (from Dec 9, 0.93 to 1.06 over 5 Succubi against 0.83 x 1.2 = 0.996). Lash of Pain
+// shows no x1.2. It may be the bug the Dec 8 note says pets "unintentionally receive", which Blizzard
+// could still fix on the attack power side.
+const ForeverDemonServerBonus = 1.2
+
+// foreverDemonAttackPower is a demon's own attack power under Forever, the same for the Succubus,
+// Voidwalker and Felhunter (none from the Felhunter's Strength, user ruling 2026-12-23): 283 at level 60,
+// as logged. 236 before the bonus, not 3 x level + 6's 186, so the October sheets' rule doesn't reach 60.
+// Below 60, with no log, it is that rule, read at levels 20 and 30, times the same bonus, since the step
+// came on every demon at once and nothing ties it to a level.
+func foreverDemonAttackPower(level int32) float64 {
+	if level == 60 {
+		return 283
+	}
+	return demonAttackPower(level) * ForeverDemonServerBonus
 }
 
 func (warlock *Warlock) setDefaultActivePet() {
@@ -140,9 +168,10 @@ func (warlock *Warlock) makePet(cfg PetConfig, enabledOnStart bool) *WarlockPet 
 	// for the Imp and 11 for the Voidwalker and Sayaad, nothing from the demon's own stats).
 	wp.PseudoStats.SpiritRegenMultiplier = 0
 
-	if cfg.APPerStrength > 0 {
-		wp.AddStatDependency(stats.Strength, stats.AttackPower, cfg.APPerStrength)
-	}
+	// Applied in Initialize, which knows the ruleset: under Forever a melee demon's own attack power is
+	// foreverDemonAttackPower's, and none comes from Strength.
+	wp.ownAttackPower = cfg.Stats[stats.AttackPower]
+	wp.apPerStrength = cfg.APPerStrength
 	if cfg.DamageMultiplier > 0 {
 		wp.PseudoStats.DamageDealtMultiplier *= cfg.DamageMultiplier
 	}
@@ -188,19 +217,30 @@ func (wp *WarlockPet) GetPet() *core.Pet {
 	return &wp.Pet
 }
 
-// ForeverDemonAutoAttackMultiplier: Blizzard's hotfixes of 2026-12-08, "Pet auto attack damage reduced
+// ForeverDemonAutoAttackHotfix: Blizzard's hotfixes of 2026-12-08, "Pet auto attack damage reduced
 // by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase". Server
 // hotfix push 114854 (build 71346, wago.tools) gives Warlock Pet Scaling (416189) a new aura 344 effect
 // (SpellEffect 1377933) of -20, mod auto attack damage percent: the demon's melee swing only, not its
 // spells or abilities. Push 114915 (2026-12-09 22:09 UTC, no Blizzard note) sends the same row at -17.
-const ForeverDemonAutoAttackMultiplier = 0.83
+const ForeverDemonAutoAttackHotfix = 0.83
+
+// ForeverDemonAutoAttackMultiplier is the demon's melee swing under Forever: the hotfix's 0.83 times the
+// server's x1.2 (ForeverDemonServerBonus), 0.996, as the Succubus's hits from Dec 9 read (user ruling
+// 2026-12-23). The x1.2 is measured on the Succubus's swings; the Voidwalker's and Felhunter's take it
+// too, as they took the attack power step on the same date (their melee samples predate Dec 2).
+const ForeverDemonAutoAttackMultiplier = ForeverDemonAutoAttackHotfix * ForeverDemonServerBonus
 
 func (wp *WarlockPet) Initialize() {
 	// Here rather than at construction, which doesn't know the ruleset yet.
 	core.ApplyPetConsumeEffects(&wp.Character, wp.Owner.Consumes)
 
-	if wp.Env.IsForever() && wp.AutoAttacks.AutoSwingMelee {
-		wp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverDemonAutoAttackMultiplier
+	if wp.Env.IsForever() {
+		if wp.AutoAttacks.AutoSwingMelee {
+			wp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverDemonAutoAttackMultiplier
+			wp.AddStat(stats.AttackPower, foreverDemonAttackPower(wp.owner.Level)-wp.ownAttackPower)
+		}
+	} else if wp.apPerStrength > 0 {
+		wp.AddStatDependency(stats.Strength, stats.AttackPower, wp.apPerStrength)
 	}
 }
 

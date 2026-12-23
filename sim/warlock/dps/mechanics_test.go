@@ -344,6 +344,34 @@ func TestWarlockDemonStatInheritance(t *testing.T) {
 	}
 }
 
+// TestWarlockDemonAttackPower checks a demon's own attack power and swing under Forever (user ruling
+// 2026-12-23, our advanced combat logs): the Succubus, Voidwalker and Felhunter sit on 283 at level 60
+// past the warlock's 0.17 share (236 to Dec 1, 283 from Dec 2), none from the Felhunter's Strength,
+// and their melee swing is the Dec 8 hotfix's 0.83 times the server's x1.2 (the Succubus's hits from Dec 9).
+func TestWarlockDemonAttackPower(t *testing.T) {
+	near := func(a, b float64) bool { return math.Abs(a-b) < 1e-6 }
+	for _, summon := range []proto.WarlockOptions_Summon{proto.WarlockOptions_Succubus, proto.WarlockOptions_Voidwalker, proto.WarlockOptions_Felhunter} {
+		sim, lock := newWarlockSim(t, "", &proto.WarlockOptions{Summon: summon})
+		pet := lock.ActivePet
+		owner := lock.GetStats()
+		share := 0.17 * (owner[stats.SpellPower] + owner[stats.SpellDamage] + max(owner[stats.FirePower], owner[stats.ShadowPower]))
+		if got := pet.GetStat(stats.AttackPower) - share; !near(got, 283) {
+			t.Errorf("%s: own attack power %.2f, want 283", summon, got)
+		}
+		if got, want := pet.AutoAttacks.MHAuto().DamageMultiplier, 0.83*1.2; !near(got, want) {
+			t.Errorf("%s: swing multiplier %.4f, want %.4f", summon, got, want)
+		}
+		before := pet.GetStat(stats.AttackPower)
+		at(sim, 1, func(sim *core.Simulation) { pet.AddStatDynamic(sim, stats.Strength, 50) })
+		at(sim, 2, func(sim *core.Simulation) {
+			if got := pet.GetStat(stats.AttackPower); !near(got, before) {
+				t.Errorf("%s: +50 Strength moved attack power %.2f to %.2f", summon, before, got)
+			}
+		})
+		runSim(sim)
+	}
+}
+
 // TestWarlockDemonSchoolPowerInheritance checks that a demon's share of its master's spell damage is
 // worked out from the master's totals, as wowsims/forever does (af11e5e9ff): it takes the larger of
 // Fire and Shadow power, so +100 Shadow power with a Firestone's 21 Fire power up is worth 79, and a
