@@ -93,6 +93,32 @@ func TestForeverShank(t *testing.T) {
 	}
 }
 
+// Shank strikes for 50% of the off hand's weapon damage at the weapon's own speed, not normalized
+// (user ruling 2026-12-23, Forever's Warcraft Logs: a 1.3 speed dagger's Shanks read an implied speed
+// of 1.31, a 1.8 sword's 1.79). The off hand here is a 3.0 speed weapon of 100 damage.
+func TestForeverShankWeaponSpeed(t *testing.T) {
+	sim, rogue := newForeverRogueSim(t, "", 18832, 18805, 1)
+	target := rogue.CurrentTarget
+	target.AddStatsDynamic(sim, stats.Stats{stats.Armor: -target.GetStat(stats.Armor)})
+	rogue.Shank.BonusCritRating -= 1000 * core.CritRatingPerCritChance
+	rogue.PseudoStats.InFrontOfTarget = false
+	oh := rogue.AutoAttacks.OH()
+	oh.BaseDamageMin, oh.BaseDamageMax, oh.SwingSpeed = 100, 100, 3.0
+	ap := rogue.Shank.MeleeAttackPower(target)
+	rogue.SetGCDTimer(sim, sim.CurrentTime)
+	if !rogue.Shank.Cast(sim, target) {
+		t.Fatal("Shank didn't cast")
+	}
+	// The attacker multiplier holds the spell's own: 50%, the off hand's Dual Wield Specialization.
+	got := rogue.Shank.SpellMetrics()[target.UnitIndex].TotalDamage /
+		rogue.Shank.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeOffHand], false)
+	want := 0.5 * (100 + 3.0*ap/oh.AttackPowerPerDPS) // the off hand's halving
+	if math.Abs(got-want) > 1 {                       // the hit is rounded
+		t.Errorf("Shank's base damage is %.2f, want %.2f at the weapon's speed (%.2f normalized)", got, want,
+			0.5*(100+oh.NormalizedSwingSpeed*ap/oh.AttackPowerPerDPS))
+	}
+}
+
 // Venom is a passive now: a Shank gives 30% more poison damage for 6 sec, and 20% more procs to Deadly
 // Wound and Instant Poison (server hotfix push 113483, 1310703 effect 2's class mask 268558336 holds
 // Instant's bit 8192).

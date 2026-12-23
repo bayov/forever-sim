@@ -222,6 +222,7 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 func (rogue *Rogue) registerWoundPoisonSpell() {
 	woundPoisonDebuffAura := core.Aura{
 		Label:     "WoundPoison-" + strconv.Itoa(int(rogue.Index)),
+		Tag:       core.PoisonDebuffTag, // Deadly Poison's dot is tagged as a SpellFlagPoison dot (dot.go)
 		ActionID:  core.ActionID{SpellID: 13219},
 		MaxStacks: 5,
 		Duration:  time.Second * 15,

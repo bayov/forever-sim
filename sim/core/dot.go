@@ -484,6 +484,10 @@ func (spell *Spell) createDots(config DotConfig, isHot bool) {
 	if auraConfig.Label == "" {
 		panic("DoT aura label (Dot.Aura.Label) is empty for spell " + config.Spell.ActionID.String())
 	}
+	// A poison's dot is a Poison debuff on its target (PoisonDebuffTag, for Mutilate).
+	if auraConfig.Tag == "" && config.Spell.Flags.Matches(SpellFlagPoison) {
+		auraConfig.Tag = PoisonDebuffTag
+	}
 
 	caster := dot.Spell.Unit
 	if config.IsAOE || config.SelfOnly {

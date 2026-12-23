@@ -114,7 +114,17 @@ func (rogue *Rogue) mutilateDamage(target *core.Unit, flatDamage float64, weapon
 	return baseDamage
 }
 
-// Instant Poison leaves nothing behind, so only the two lingering poisons count.
+// Instant Poison leaves nothing behind, so only the lingering poisons count. Under Forever that is
+// any Poison debuff on the target from anyone (core.PoisonDebuffTag): another rogue's Deadly or Wound
+// Poison, a hunter's Serpent Sting (cast in a raid sim, or Debuffs.serpent_sting) or Scorpid Sting, a
+// poison weapon's proc (user ruling 2026-12-23, Forever's Warcraft Logs: with the rogue's own Deadly
+// Poison down, Mutilates hit poisoned 123 times and clean none under a hunter's Serpent Sting alone, 7
+// and none under another rogue's poison, 5 and 378 under neither; wowsims/forever counts only the
+// rogue's own).
+// Outside Forever only the rogue's own Deadly and Wound Poison count.
 func (rogue *Rogue) isPoisoned(target *core.Unit) bool {
+	if rogue.Env.IsForever() {
+		return target.HasActiveAuraWithTag(core.PoisonDebuffTag)
+	}
 	return rogue.deadlyPoisonTick.Dot(target).IsActive() || rogue.woundPoisonDebuffAuras.Get(target).IsActive()
 }

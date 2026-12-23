@@ -782,6 +782,15 @@ export const ScorpidSting = makeBooleanDebuffInput({
 	fieldName: 'scorpidSting',
 });
 
+// A hunter keeping Serpent Sting up. It deals none of our damage: under Forever a rogue's Mutilate
+// does 50% more to a poisoned target, and any poison on the target counts, a hunter's Serpent Sting
+// too (user ruling 2026-12-23). So only a Forever rogue sees it.
+export const SerpentSting = makeBooleanDebuffInput({
+	actionId: () => ActionId.fromSpellId(25295),
+	fieldName: 'serpentSting',
+	showWhen: player => isForever(player) && player.getClass() === Class.ClassRogue,
+});
+
 export const curseOfWeaknessDebuff = makeTristateDebuffInput({
 	actionId: () => ActionId.fromSpellId(11708),
 	impId: ActionId.fromSpellId(18181),
@@ -1184,6 +1193,7 @@ export const OFFENSIVE_DEBUFF_SUBSECTIONS: Array<IconSubsection> = [
 			{ config: JudgementOfTheCrusader, stats: [Stat.StatHolyPower] },
 			{ config: JudgementOfTheCrusaderForever, stats: [Stat.StatHolyPower] },
 			{ config: GiftOfArthas, stats: [Stat.StatAttackPower, Stat.StatRangedAttackPower] },
+			{ config: SerpentSting, stats: [] },
 			{ config: HuntersMark, stats: [Stat.StatRangedAttackPower] },
 			{ config: HuntersMarkForever, stats: [Stat.StatRangedAttackPower] },
 			{ config: JudgementOfWisdom, stats: [Stat.StatMP5, Stat.StatIntellect] },

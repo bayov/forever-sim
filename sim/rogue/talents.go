@@ -118,7 +118,10 @@ func (rogue *Rogue) registerColdBloodCD() {
 			if spell == rogue.Mutilate {
 				return
 			}
-			if spell.Flags.Matches(SpellFlagColdBlooded) {
+			// Under Forever only a strike that lands spends it: a dodged or parried one keeps it
+			// (user ruling 2026-12-23, Forever's Warcraft Logs: 5 dodged or parried Mutilates and 2
+			// Eviscerates kept the buff; wowsims/forever checks Landed too).
+			if spell.Flags.Matches(SpellFlagColdBlooded) && (result.Landed() || !rogue.Env.IsForever()) {
 				aura.Deactivate(sim)
 			}
 		},
