@@ -7,6 +7,7 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/core/stats"
 	googleProto "google.golang.org/protobuf/proto"
 )
 
@@ -41,7 +42,14 @@ func retSimOptions(t *testing.T, talents string, items map[proto.ItemSlot]int32,
 // retSimRaidBuffs is retSimOptions with the raid's buffs.
 func retSimRaidBuffs(t *testing.T, talents string, items map[proto.ItemSlot]int32, n int, mobType proto.MobType, options *proto.PaladinOptions, raidBuffs *proto.RaidBuffs) (*core.Simulation, *RetributionPaladin) {
 	t.Helper()
+	return retSimConsumes(t, talents, items, n, mobType, options, raidBuffs, &proto.Consumes{})
+}
+
+// retSimConsumes is retSimRaidBuffs with the paladin's consumables.
+func retSimConsumes(t *testing.T, talents string, items map[proto.ItemSlot]int32, n int, mobType proto.MobType, options *proto.PaladinOptions, raidBuffs *proto.RaidBuffs, consumes *proto.Consumes) (*core.Simulation, *RetributionPaladin) {
+	t.Helper()
 	player := &proto.Player{
+		Consumes:      consumes,
 		Race:          proto.Race_RaceHuman,
 		Class:         proto.Class_ClassPaladin,
 		Level:         60,
@@ -86,19 +94,37 @@ func landedHit(sim *core.Simulation, ret *RetributionPaladin, spell *core.Spell)
 }
 
 // TestHolyStrikeDamage checks Holy Strike rank 8 against the client's spell (10333): 50% of
-// (normalized weapon damage at Forever's 3.6 for a two-hander, plus 93 Holy with a 25%
-// spread). Arcanite Reaper's 153 - 256 and the paladin's attack power give the range a normal
-// hit must fall in. The old model (50% of the weapon at its own 3.8 speed, plus the whole 93)
-// lands at least 38 higher.
+// (normalized weapon damage at the standard speeds, 3.3 for a two-hander and 2.4 for a
+// one-hander, plus 93 Holy with a 25% spread). The weapon's damage range and the paladin's
+// attack power give the range a normal hit must fall in. The old model (50% of the weapon at its
+// own 3.8 speed, plus the whole 93) lands at least 38 higher, and Stormstrike's 0.3 higher speeds
+// (3.6 / 2.7, the sim's until 2026-12-23) about 9 higher at this attack power.
 func TestHolyStrikeDamage(t *testing.T) {
-	sim, ret := retSim(t, "", arcaniteReaper)
+	cases := []struct {
+		name            string
+		weapon          int32
+		minDmg, maxDmg  float64
+		normalizedSpeed float64
+	}{
+		{"two-hander", arcaniteReaper, 153, 256, 3.3},
+		{"one-hander", thunderfury, 44, 115, 2.4},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			holyStrikeDamage(t, c.weapon, c.minDmg, c.maxDmg, c.normalizedSpeed)
+		})
+	}
+}
+
+func holyStrikeDamage(t *testing.T, weapon int32, minDmg, maxDmg, speed float64) {
+	sim, ret := retSim(t, "", weapon)
 	holyStrike := ret.GetSpell(core.ActionID{SpellID: 10333})
 	if holyStrike == nil {
 		t.Fatalf("no Holy Strike rank 8")
 	}
 	ap := holyStrike.MeleeAttackPower(ret.CurrentTarget)
-	lo := 0.5 * (153 + 3.6*ap/14 + 93*0.875)
-	hi := 0.5 * (256 + 3.6*ap/14 + 93*1.125)
+	lo := 0.5 * (minDmg + speed*ap/14 + 93*0.875)
+	hi := 0.5 * (maxDmg + speed*ap/14 + 93*1.125)
 	minHit, maxHit, hits := hi+1000, 0.0, 0
 	for range 2000 {
 		if hit, ok := landedHit(sim, ret, holyStrike); ok {
@@ -114,6 +140,72 @@ func TestHolyStrikeDamage(t *testing.T) {
 	}
 	if minHit > lo+5 || maxHit < hi-5 {
 		t.Errorf("hits %.1f to %.1f do not span %.1f to %.1f", minHit, maxHit, lo, hi)
+	}
+}
+
+// TestHolyStrikeCrusaderWhole checks that Holy Strike takes the target's Holy damage taken
+// (Judgement of the Crusader's 161) at the whole 42.9%, about 69, after the done multipliers,
+// though its own spell power goes through the weapon percent (user ruling 2026-12-23, Forever's
+// Warcraft Logs: 328 of 391 normal hits and 46 of 56 crits within 1.6 of 69; it was 0.429 x 50%).
+func TestHolyStrikeCrusaderWhole(t *testing.T) {
+	sim, ret := retSim(t, "", arcaniteReaper)
+	holyStrike := ret.GetSpell(core.ActionID{SpellID: 10333})
+	if holyStrike == nil {
+		t.Fatalf("no Holy Strike rank 8")
+	}
+	if got, want := holyStrike.BonusCoefficient, 0.429*0.5; math.Abs(got-want) > 1e-9 {
+		t.Errorf("Holy Strike spell power coefficient = %.4f, want %.4f (through the weapon percent)", got, want)
+	}
+	holyStrike.DamageMultiplier *= 1.2 // a done multiplier (Sacred Arbiter's), which must leave the judgement's share alone
+	target := ret.CurrentTarget
+	damage := func() float64 {
+		return holyStrike.CalcDamage(sim, target, 100, holyStrike.OutcomeAlwaysHit).Damage
+	}
+	without := damage()
+	target.PseudoStats.SchoolBonusDamageTaken[stats.SchoolIndexHoly] += 161
+	if got, want := damage()-without, 161*0.429; math.Abs(got-want) > 1e-6 {
+		t.Errorf("Judgement of the Crusader's 161 adds %.2f to a Holy Strike, want %.2f", got, want)
+	}
+}
+
+// TestDragonbreathChiliSkipsSealOfRighteousness checks that under Forever a Seal of Righteousness
+// proc rolls no Dragonbreath Chili, where a Seal of Command proc does (user ruling 2026-12-23,
+// Forever's Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits against 10 of 337 Seal of
+// Command hits).
+func TestDragonbreathChiliSkipsSealOfRighteousness(t *testing.T) {
+	sim, ret := retSimConsumes(t, "", map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotMainHand: arcaniteReaper}, 1,
+		proto.MobType_MobTypeUnknown, &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Righteousness}, &proto.RaidBuffs{},
+		&proto.Consumes{DragonBreathChili: true})
+	chili := ret.GetAura("Dragonbreath Chili")
+	chiliHit := ret.GetSpell(core.ActionID{SpellID: 15851})
+	if chili == nil || chiliHit == nil {
+		t.Fatal("no Dragonbreath Chili")
+	}
+	casts := func() int32 { return chiliHit.SpellMetrics()[ret.CurrentTarget.UnitIndex].Casts }
+	roll := func(spell *core.Spell) {
+		for range 1000 { // 5% a hit: the first chili comes within 1000 hits but for 1 in 10^22
+			result := spell.NewResult(ret.CurrentTarget)
+			result.Outcome = core.OutcomeHit
+			chili.OnSpellHitDealt(chili, sim, spell, result)
+		}
+	}
+	sor := ret.GetSpell(core.ActionID{SpellID: 25713})
+	if sor == nil {
+		t.Fatal("no Seal of Righteousness rank 9 proc")
+	}
+	roll(sor)
+	if got := casts(); got != 0 {
+		t.Errorf("1000 Seal of Righteousness hits rolled %d chili, want 0", got)
+	}
+	soc := ret.RegisterSpell(core.SpellConfig{ // stands in for the Seal of Command proc (20424): a main hand special
+		ActionID:    core.ActionID{SpellID: 20424},
+		SpellSchool: core.SpellSchoolHoly,
+		DefenseType: core.DefenseTypeMelee,
+		ProcMask:    core.ProcMaskMeleeMHSpecial,
+	})
+	roll(soc)
+	if got := casts(); got != 1 {
+		t.Errorf("1000 Seal of Command hits rolled %d chili, want 1 (one, for its 10 sec cooldown)", got)
 	}
 }
 

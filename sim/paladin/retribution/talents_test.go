@@ -253,8 +253,10 @@ func TestSealOfRighteousnessSpellPowerOnce(t *testing.T) {
 			if proc == nil {
 				t.Fatalf("no Seal of Righteousness rank 9 proc")
 			}
-			if proc.BonusCoefficient != c.coeff {
-				t.Errorf("proc spell power coefficient = %.4f, want %.4f", proc.BonusCoefficient, c.coeff)
+			// The proc adds its spell power share inside its base damage itself, beside the target's
+			// Holy damage taken (TestSealOfRighteousnessCrusaderInBase), so it keeps no coefficient.
+			if proc.BonusCoefficient != 0 {
+				t.Errorf("proc spell power coefficient = %.4f, want 0 (added by hand)", proc.BonusCoefficient)
 			}
 			proc.BonusCritRating = -10000 // no crits, so every proc is a plain hit
 			metrics := &proc.SpellMetrics()[target.UnitIndex]
@@ -264,7 +266,7 @@ func TestSealOfRighteousnessSpellPowerOnce(t *testing.T) {
 				return metrics.TotalDamage - before
 			}
 			spellPowerPart := func() float64 {
-				return proc.CalcDamage(sim, target, 0, proc.OutcomeAlwaysHit).Damage
+				return proc.CalcDamage(sim, target, c.coeff*proc.GetBonusDamage(target), proc.OutcomeAlwaysHit).Damage
 			}
 			lowHit, lowPart := hit(), spellPowerPart()
 			ret.AddStatDynamic(sim, stats.SpellPower, 2000)
@@ -280,6 +282,48 @@ func TestSealOfRighteousnessSpellPowerOnce(t *testing.T) {
 			speed := ret.MainHand().SwingSpeed
 			if got, want := lowHit-lowPart, 18.8*speed*c.hand; got < want-1 || got > want+1 {
 				t.Errorf("the proc's weapon part = %.2f, want %.2f (%.2f at %.1f speed)", got, want, c.hand, speed)
+			}
+		})
+	}
+}
+
+// TestSealOfRighteousnessCrusaderInBase checks that under Forever the target's Holy damage
+// taken (Judgement of the Crusader's 161) reaches a Seal of Righteousness proc inside its base
+// damage at the spell power share, 12% with a two-hander and 10% with a one-hander, so the done
+// multipliers (Improved Seals, Two-Handed Weapon Specialization, Vengeance) scale it, and the hit
+// takes none of it again afterwards (user ruling 2026-12-23, Forever's Warcraft Logs: about 24-27
+// on proc hits; it was a flat 19.3 after the done multipliers).
+func TestSealOfRighteousnessCrusaderInBase(t *testing.T) {
+	cases := []struct {
+		name   string
+		weapon int32
+		coeff  float64
+	}{
+		{"two-hander", arcaniteReaper, 0.12},
+		{"one-hander", thunderfury, 0.1},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			sim, ret := retSim(t, "", c.weapon)
+			target := ret.CurrentTarget
+			proc := ret.GetSpell(core.ActionID{SpellID: 25713})
+			if proc == nil {
+				t.Fatalf("no Seal of Righteousness rank 9 proc")
+			}
+			proc.BonusCritRating = -10000 // no crits, so every proc is a plain hit
+			proc.DamageMultiplier *= 1.5  // a done multiplier, which must scale the judgement's share
+			metrics := &proc.SpellMetrics()[target.UnitIndex]
+			hit := func() float64 {
+				before := metrics.TotalDamage
+				proc.ApplyEffects(sim, target, proc)
+				return metrics.TotalDamage - before
+			}
+			without := hit()
+			target.PseudoStats.SchoolBonusDamageTaken[stats.SchoolIndexHoly] += 161
+			with := hit()
+			// The procs deal whole points of damage, so allow 1 either way.
+			if got, want := with-without, c.coeff*161*proc.DamageMultiplier; got < want-1 || got > want+1 {
+				t.Errorf("Judgement of the Crusader's 161 adds %.2f to a proc, want %.2f (%.2f of it, times the done multipliers, once)", got, want, c.coeff)
 			}
 		})
 	}

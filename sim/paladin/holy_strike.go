@@ -26,9 +26,9 @@ import (
 // the percent, so the flat part and its spell power are halved at rank 8 too, the same
 // rule that gives Backstab its 150% of the flat bonus. The tooltip shows the flat part
 // before the percent ("plus 93"), the way Forever's Backstab tooltip does. The beta has not
-// shown a Holy Strike hit yet, see notes.md. Normalized damage uses Forever's speeds, which
-// the beta's Stormstrike (the same effect) showed are 0.3 above the usual ones: 3.6 for a
-// two-hander and 2.7 for a one-hander (see sim/shaman/stormstrike.go).
+// shown a Holy Strike hit yet, see notes.md. Normalized damage uses the standard speeds, 3.3 for
+// a two-hander and 2.4 for a one-hander (holyStrikeWeaponDamage), not Stormstrike's 0.3 higher
+// ones.
 var HolyStrikeLevel = [...]int{0, 6, 12, 20, 28, 36, 44, 52, 60}
 var HolyStrikeSpellId = [...]int32{0, 679, 678, 1866, 680, 2495, 5569, 10332, 10333}
 
@@ -111,9 +111,14 @@ func (paladin *Paladin) registerHolyStrike() {
 			BonusCritRating:  paladin.holyPowerCrit(),
 			DamageMultiplier: damageMultiplier,
 			ThreatMultiplier: threatMultiplier,
-			// The flat part's 42.9% goes through the weapon percent too.
 			BonusHitRating:   paladin.divinePrecisionHitRating(core.MeleeHitRatingPerHitChance),
-			BonusCoefficient: 0.429 * rank.weaponPercent,
+			// The flat part's 42.9% of the paladin's own spell power goes through the weapon percent
+			// too. The target's Holy damage taken (Judgement of the Crusader) is added whole at 42.9%,
+			// after the done multipliers (user ruling 2026-12-23, Forever's Warcraft Logs: 328 of 391
+			// normal hits and 46 of 56 crits within 1.6 of a flat 161 x 0.429 = 69 under the judgement;
+			// it was 0.429 x the weapon percent, about 34.5). wowsims/forever has it the same.
+			BonusCoefficient:      0.429 * rank.weaponPercent,
+			TakenBonusCoefficient: 0.429,
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				flat := holy * (0.875 + 0.25*sim.RandomFloat("Holy Strike"))
@@ -132,10 +137,16 @@ func (paladin *Paladin) registerHolyStrike() {
 	}
 }
 
-// holyStrikeWeaponDamage is the main hand's normalized weapon damage at Forever's speeds.
+// holyStrikeWeaponDamage is the main hand's normalized weapon damage at the standard speeds: 3.3
+// for a two-hander, 2.4 for a one-hander, 1.7 for a dagger (user ruling 2026-12-23, Forever's
+// Warcraft Logs: one-handers' Holy Strikes against the same player's white swings imply 2.48
+// [2.44, 2.51] from 18 players and about 1460 hits, and fast swords fit 2.4 too, so it isn't the
+// weapon's own speed; two-handers can't tell 3.3 from 3.6, and take the standard speed for
+// consistency with one-handers and Forever's other normalized abilities). It was Stormstrike's
+// 0.3 higher speeds (3.6 and 2.7) before.
 func (paladin *Paladin) holyStrikeWeaponDamage(sim *core.Simulation, attackPower float64) float64 {
 	weapon := paladin.AutoAttacks.MH()
-	return weapon.BaseDamage(sim) + (weapon.NormalizedSwingSpeed+0.3)*attackPower/weapon.AttackPowerPerDPS
+	return weapon.BaseDamage(sim) + weapon.NormalizedSwingSpeed*attackPower/weapon.AttackPowerPerDPS
 }
 
 // registerIronCreed is Iron Creed's second half: with Righteous Fury on, a Holy Strike takes 2% a rank off all damage taken for 6 sec (the trigger spell 1311033, aura 87 on all schools;

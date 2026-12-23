@@ -61,6 +61,11 @@ type SpellConfig struct {
 
 	BonusDamage      float64 // Bonus scaling power e.g. Idol of the Moon "Increases the damage of X spell by N" https://www.wowhead.com/classic/item=23197/idol-of-the-moon
 	BonusCoefficient float64 // EffectBonusCoefficient in SpellEffect client DB table, "SP mod" on Wowhead (not necessarily shown there even if > 0)
+	// TakenBonusCoefficient, when above 0, is the coefficient a direct hit takes the target's flat
+	// school bonus damage taken at (Judgement of the Crusader), after the done multipliers, in place
+	// of BonusCoefficient. Forever's Holy Strike takes the whole 42.9% though its own spell power goes
+	// through the weapon percent (user ruling 2026-12-23, Forever's Warcraft Logs).
+	TakenBonusCoefficient float64
 
 	ThreatMultiplier float64
 
@@ -176,6 +181,11 @@ type Spell struct {
 
 	BonusDamage      float64 // Bonus scaling power e.g. Idol of the Moon "Increases the damage of X spell by N" https://www.wowhead.com/classic/item=23197/idol-of-the-moon
 	BonusCoefficient float64 // EffectBonusCoefficient in SpellEffect client DB table, "SP mod" on Wowhead (not necessarily shown there even if > 0)
+	// TakenBonusCoefficient, when above 0, is the coefficient a direct hit takes the target's flat
+	// school bonus damage taken at (Judgement of the Crusader), after the done multipliers, in place
+	// of BonusCoefficient. Forever's Holy Strike takes the whole 42.9% though its own spell power goes
+	// through the weapon percent (user ruling 2026-12-23, Forever's Warcraft Logs).
+	TakenBonusCoefficient float64
 
 	CritDamageBonus float64
 
@@ -315,7 +325,8 @@ func (unit *Unit) RegisterSpell(config SpellConfig) *Spell {
 		ImpactDamageMultiplierAdditive:   config.ImpactDamageMultiplierAdditive,
 		PeriodicDamageMultiplierAdditive: config.PeriodicDamageMultiplierAdditive,
 
-		BonusCoefficient: config.BonusCoefficient,
+		BonusCoefficient:      config.BonusCoefficient,
+		TakenBonusCoefficient: config.TakenBonusCoefficient,
 
 		ThreatMultiplier: config.ThreatMultiplier,
 		FlatThreatBonus:  config.FlatThreatBonus,

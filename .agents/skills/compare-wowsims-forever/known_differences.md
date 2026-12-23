@@ -234,8 +234,6 @@ The miss floor is in the Mage table.
 | Wrath rank 8 | Base x1.085 (`druid_wrath8_tuning`) | Client's | Ruling. Balance Wrath 3.1 (2026-12-01) |
 | Insect Swarm on Balance Wrath | 3.3 more | 1.2 misses in 13.3 casts | Not traced (2026-12-01) |
 | Innervate | Autocast at low mana | Only a rotation line | Choice. Balance about 0.6 for ours (2026-11-22) |
-| Judgement of the Crusader on weapon strikes | 161 Holy taken through the coefficient (Holy Strike via weapon percent 0.429 x 50%, Seal of Righteousness inside its base) | Full coefficient, added before the done multipliers (unit tests only) | Open, notes.md To Verify. For theirs (2026-12-01): Retribution 6.8, Sub Holy 6.8, Holy Shock Ret 5.3; Smite 5.3 (2026-11-15) |
-| Dragonbreath Chili from Seal of Righteousness | Any landed melee hit rolls it | Seal hits are procs; 15852 lacks Can Proc From Procs | Open for the seals, notes.md To Verify (Retribution 3.6, Sub Holy 2.5 for ours, 2026-12-01). An item's strike: matched since 2026-12-07 by a user ruling (none from it, by the pattern of Maelstrom Weapon, Flurry and Judgement of Wisdom; the logs had no chili wearer with such a weapon). Enhancement imp-gw 2.0 for ours before |
 | Omen of Clarity on Windfury Totem's attack | Procs (a white swing, the 2026-11-15 totem ruling) | None, though their EV-0136 counts it | Ours right, settled 2026-12-07 by the user's logs (28 procs in 859 clean strikes against 29.7 at the white rate, 96 druids; notes.md All classes). Their bug, not reported. Part of Feral's totem bundle, 4.7 for theirs (2026-12-03) |
 | Judgement's cooldown and the rotation | Judgement is off the GCD; the rotation sees it ready only at the next GCD or swing, drifting about 0.02 s a cycle and later behind Consecration | Wakes the rotation at Judgement's cooldown end (`sim/paladin/judgement.go:50-56`) | Engine, a candidate fix in ours (any off-GCD spell wakes the rotation at its cooldown end). Judgement of Command 16.2 casts to 17.2 on Retribution, 22.3 to 23.0 on Holy Shock Ret (2026-12-01); Holy Shock Ret 6.6 for theirs (2026-11-22) |
 | Hammer of Wrath's 0.4 s cast | A swing due during the cast waits | The cast resets the swing | Engine. About 4 for ours on Holy Shock Ret (2026-11-22; 5.39 casts to 4.96) |
@@ -322,6 +320,18 @@ A gap on one of these is a regression.
   since 2026-11-15, Holy Strike since 2026-11-15 (their 58 of 277).
 - Judgement of Command rolls the main hand's weapon and equip procs once since push 114399 (EV-0155, 0.91
   rolls, 45 wearers). Ours since e59cadba3; before, twice, 3.2 to 4.7 for ours on the paladins.
+- Judgement of the Crusader's 161 Holy taken: Holy Strike adds it at the whole 0.429 (69) after the done
+  multipliers, its own spell power through the weapon percent; the Seal of Righteousness proc has it inside
+  its base at 0.12 / 0.1, scaled by the done multipliers (Forever's Warcraft Logs, 328 of 391 Holy Strikes
+  within 1.6 of 69). Ours since 2026-12-23 (user ruling); before, Holy Strike 0.429 x 50% and the proc 0.12 x
+  161 after the done multipliers, about 5 to 8 for theirs on the level 60 paladins.
+- Seal of Righteousness procs roll no Dragonbreath Chili; Seal of Command's hit, Holy Strike and Judgement of
+  Command do (Forever's Warcraft Logs: 0 of 319 against 10 of 337). Ours since 2026-12-23 (user ruling,
+  `SpellFlagNoDragonbreathChili`); before, 2.4 to 5.0 for ours on the presets that twist into Righteousness.
+  An item's strike: none in either since 2026-12-07 (user ruling, assumed).
+- Holy Strike's normalized speed is the standard 3.3 / 2.4 / 1.7 (Forever's Warcraft Logs: one-handers 2.48
+  [2.44, 2.51], 18 players; two-handers by consistency). Ours since 2026-12-23 (user ruling); before, 0.3
+  higher, about 3.4 to 3.7 for ours.
 - Windfury Weapon's attacks roll no Windfury Totem (EV-0008: 0 of 13,207; the user's logs 0 of 1,174 from
   Nov 17). Ours since c52117249 (2026-12-02, user ruling); before, Enhancement 16.6 to 20.4 for ours.
 - Shank rolls Windfury Totem once, and the totem's hit is a main-hand one (EV-0155, EV-0230). Ours since
