@@ -321,8 +321,8 @@ func (warlock *Warlock) applyShadowMastery() {
 //     cannot split it, EV-0085), and a dot cast or refreshed mid-channel starts on the half-point
 //     grid from its application.
 //   - Wrack's own ticks are unaffected, and the ticks deal their usual damage.
-//   - Bane of Agony's damage still steps up every 4 ticks but stops at the last step (150%); ticks
-//     past its 12th stay there.
+//   - Bane of Agony's damage steps up by elapsed thirds of its duration, not by tick number, so the
+//     added ticks do not speed its ramp (user ruling 2026-12-23, see getBaneOfAgonyBaseConfig).
 func (warlock *Warlock) applyWrack() {
 	if !warlock.Talents.Wrack {
 		return

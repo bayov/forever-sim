@@ -37,6 +37,10 @@ func (warlock *Warlock) getBaneOfAgonyBaseConfig(rank int) core.SpellConfig {
 	// The client's points are the average tick.
 	baseDamage := data.damageAt(warlock.Level)
 	snapshotBaseDmgNoBonus := 0.0
+	// Under Forever, each target's bane's average tick base and its spell power part, as cast.
+	isForever := warlock.Env.IsForever()
+	rampBase := map[int32]float64{}
+	spellPowerPart := map[int32]float64{}
 
 	return core.SpellConfig{
 		SpellCode:   SpellCode_WarlockBaneOfAgony,
@@ -86,14 +90,30 @@ func (warlock *Warlock) getBaneOfAgonyBaseConfig(rank int) core.SpellConfig {
 				}
 
 				// The bane starts at half its average tick, the spell power part is not
-				// ramped. Every 4 ticks the base damage is added again, so the last 4 ticks
-				// do 150% of it. Ticks past the 12th (Wrack's faster ticks, see applyWrack)
-				// stay at 150%.
+				// ramped. Every 4 ticks (Forever: every third of its duration, see OnTick) the
+				// base damage is added again, so the last third does 150% of it.
 				snapshotBaseDmgNoBonus = baseDmg * 0.5
 
 				dot.Snapshot(target, snapshotBaseDmgNoBonus, isRollover)
+				if !isRollover {
+					rampBase[target.UnitIndex] = baseDmg * dot.Spell.BaseDamageMultiplierAdditive
+					spellPowerPart[target.UnitIndex] = dot.SnapshotBaseDamage - 0.5*rampBase[target.UnitIndex]
+				}
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
+				if isForever {
+					// Under Forever the ramp steps by the time since the bane landed, in thirds of its
+					// duration, not by tick number, so Wrack's added ticks do not move it faster: up to
+					// 8 s 50%, up to 16 s 100%, then 150% (user ruling 2026-12-23; Forever's Warcraft
+					// Logs, 9,181 ticks of 547 full banes from 12 warlocks: a tick at 8 s is still low and
+					// at 9 s mid, the second step at 16/17 s, and on the 2,698 ticks where the two rules
+					// differ time fits all and tick count none; wowsims/forever's baneOfAgonyRamp). A
+					// recast restarts it, as the application restarts the aura.
+					ramp := baneOfAgonyRamp(sim.CurrentTime-dot.StartedAt(), dot.Duration)
+					dot.SnapshotBaseDamage = spellPowerPart[target.UnitIndex] + ramp*rampBase[target.UnitIndex]
+					dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
+					return
+				}
 				dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
 				if dot.TickCount%4 == 0 && dot.TickCount < 12 {
 					dot.SnapshotBaseDamage += snapshotBaseDmgNoBonus
@@ -110,6 +130,20 @@ func (warlock *Warlock) getBaneOfAgonyBaseConfig(rank int) core.SpellConfig {
 			}
 			spell.DealOutcome(sim, result)
 		},
+	}
+}
+
+// baneOfAgonyRamp is the share of its average tick base a Forever Bane of Agony tick deals, by the
+// third of the duration its time since the bane landed falls in; a tick on a third's end deals that
+// third's share.
+func baneOfAgonyRamp(elapsed time.Duration, duration time.Duration) float64 {
+	switch {
+	case 3*elapsed <= duration:
+		return 0.5
+	case 3*elapsed <= 2*duration:
+		return 1
+	default:
+		return 1.5
 	}
 }
 
