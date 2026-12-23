@@ -74,7 +74,16 @@ func (rogue *Rogue) registerGhostlyStrikeSpell() {
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			rogue.BreakStealth(sim)
-			baseDamage := spell.Unit.MHWeaponDamage(sim, spell.MeleeAttackPower(target))
+			// Under Forever the weapon damage is normalized (user ruling 2026-12-23): client spell
+			// 14278 has E_NORMALIZED_WEAPON_DMG beside its weapon percent effect, as Hemorrhage does,
+			// and wowsims/forever uses it. That is the client data alone, no log evidence. Classic
+			// keeps the weapon's own speed, as we have no Classic spell data to check it against.
+			var baseDamage float64
+			if rogue.Env.IsForever() {
+				baseDamage = spell.Unit.MHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
+			} else {
+				baseDamage = spell.Unit.MHWeaponDamage(sim, spell.MeleeAttackPower(target))
+			}
 
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeWeaponSpecialHitAndCrit)
 

@@ -562,18 +562,35 @@ const JudgementAuraTag = "Judgement"
 // a hit that deals no damage, which pays Judgement of Wisdom once for each enemy that has it; the
 // waves pay none, as periodic ticks don't (EV-0116: Rain of Fire paid 67 times in 139 casts on one
 // debuffed enemy, 31 in 29 on two and 16 in 8 on three, and none of 1,406 channel waves paid).
-// Hellfire's cast lands on the warlock and pays none.
+// Hellfire's cast lands on the warlock and pays none. The caster's OnAreaChannelCastHit handlers
+// hear each landing too (Soulrip Staff's proc).
 func AreaChannelCastHits(sim *Simulation, spell *Spell) {
 	if !sim.IsForever() {
 		return
 	}
 	for _, target := range sim.Encounter.ActiveTargetUnits {
+		for _, handler := range spell.Unit.areaCastHit {
+			handler(sim, spell, target)
+		}
 		aura := target.GetAura("Judgement of Wisdom")
 		if aura == nil || !aura.IsActive() || aura.OnSpellHitTaken == nil {
 			continue
 		}
 		aura.OnSpellHitTaken(aura, sim, spell, &SpellResult{Target: target, Outcome: OutcomeHit, areaCastHit: true})
 	}
+}
+
+// OnAreaChannelCastHit calls handler for each enemy the cast of the unit's Blizzard or Rain of Fire
+// lands on, under Forever (AreaChannelCastHits). The landing deals no damage and reaches no
+// OnSpellHitDealt.
+func (unit *Unit) OnAreaChannelCastHit(handler func(sim *Simulation, spell *Spell, target *Unit)) {
+	unit.areaCastHit = append(unit.areaCastHit, handler)
+}
+
+// IsAreaChannel is whether the spell is an area channel like Blizzard or Rain of Fire, whose waves
+// strike each enemy in the area.
+func (spell *Spell) IsAreaChannel() bool {
+	return spell.Flags.Matches(SpellFlagChanneled) && spell.AOEDot() != nil
 }
 
 func JudgementOfWisdomAura(target *Unit) *Aura {
@@ -619,7 +636,7 @@ func newJudgementOfWisdomAura(target *Unit, jowMana *float64) *Aura {
 
 			// EV-0116: an area channel's waves (Rain of Fire's) pay nothing under Forever; its
 			// cast pays (AreaChannelCastHits).
-			if target.Env.IsForever() && spell.Flags.Matches(SpellFlagChanneled) && spell.AOEDot() != nil && spell.ProcMask.Matches(ProcMaskSpellDamage) && !result.areaCastHit {
+			if target.Env.IsForever() && spell.IsAreaChannel() && spell.ProcMask.Matches(ProcMaskSpellDamage) && !result.areaCastHit {
 				return
 			}
 

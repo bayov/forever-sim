@@ -99,6 +99,8 @@ type Unit struct {
 	tankScore *tankScore
 	// Called after each loss of health, for a tank a boss trades by health (tank_swap_stretches.go).
 	swapDamaged []func(sim *Simulation, amount float64)
+	// Called for each enemy an area channel's cast lands on, under Forever (AreaChannelCastHits).
+	areaCastHit []func(sim *Simulation, spell *Spell, target *Unit)
 
 	MovementHandler *MovementHandler
 

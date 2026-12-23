@@ -203,6 +203,41 @@ func TestForeverGhostlyStrikeOpener(t *testing.T) {
 	}
 }
 
+// Ghostly Strike's weapon damage is normalized under Forever (client spell 14278's
+// E_NORMALIZED_WEAPON_DMG, user ruling 2026-12-23): with Brutality Blade, a 2.5 sec sword, it adds
+// attack power at 2.4 sec. The added attack power keeps the two speeds' ranges apart.
+func TestForeverGhostlyStrikeNormalized(t *testing.T) {
+	sim, rogue := newForeverRogueSim(t, subtletyPresetTalents, 18832, 18805, 1)
+	if rogue.GhostlyStrike == nil {
+		t.Fatal("the talents give no Ghostly Strike")
+	}
+	target := rogue.CurrentTarget
+	target.AddStatsDynamic(sim, stats.Stats{stats.Armor: -target.GetStat(stats.Armor)})
+	rogue.GhostlyStrike.BonusCritRating -= 1000 * core.CritRatingPerCritChance
+	rogue.PseudoStats.InFrontOfTarget = false
+	rogue.AddStatDynamic(sim, stats.AttackPower, 28000)
+	rogue.AddStatDynamic(sim, stats.MeleeHit, 20*core.MeleeHitRatingPerHitChance)
+	rogue.AddStatDynamic(sim, stats.Expertise, 20*core.ExpertiseRatingPerExpertiseChance)
+	rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+	rogue.SetGCDTimer(sim, sim.CurrentTime)
+	mh := rogue.AutoAttacks.MH()
+	if mh.NormalizedSwingSpeed != 2.4 || mh.SwingSpeed != 2.5 {
+		t.Fatalf("Brutality Blade swings at %v, normalized %v, want 2.5 and 2.4", mh.SwingSpeed, mh.NormalizedSwingSpeed)
+	}
+	ap := rogue.GhostlyStrike.MeleeAttackPower(target)
+	low := mh.BaseDamageMin + mh.NormalizedSwingSpeed*ap/mh.AttackPowerPerDPS
+	high := mh.BaseDamageMax + mh.NormalizedSwingSpeed*ap/mh.AttackPowerPerDPS
+	rogue.GhostlyStrike.Cast(sim, target)
+	metrics := rogue.GhostlyStrike.SpellMetrics()[target.UnitIndex]
+	if metrics.Hits != 1 {
+		t.Fatalf("Ghostly Strike landed %d hits, want 1", metrics.Hits)
+	}
+	got := metrics.TotalDamage / rogue.GhostlyStrike.AttackerDamageMultiplier(rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand], false)
+	if got < low-1e-6 || got > high+1e-6 {
+		t.Errorf("Ghostly Strike hit for %.2f before multipliers, want between %.2f and %.2f", got, low, high)
+	}
+}
+
 // Hemorrhage raises the rogue's Garrote too: by 40% since the Dec 7 tuning (Blizzard 2026-12-04 class
 // tuning (t/2438971), was 15%), on Garrote's tick of 109 (server hotfix push 114623).
 func TestForeverHemorrhageGarrote(t *testing.T) {

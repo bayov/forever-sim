@@ -243,7 +243,7 @@ func init() {
 		newForeverSpellcastProc(SoulripStaff, foreverSpellcastProc{Name: "Soulrip Staff", SpellID: 1307288,
 			Schools: []core.SpellSchool{core.SpellSchoolShadow},
 			DmgMin:  82, DmgRange: 32, PPM: soulripStaffPPM, ICD: time.Second,
-			VsMultiplier: 3, Vs: isMobType(proto.MobType_MobTypeUndead)})
+			VsMultiplier: 3, Vs: isMobType(proto.MobType_MobTypeUndead), RollsOnAreaCast: true})
 	})
 
 	// The Tusks of Umbrinoth (Barrow Deeps, revealed on build 71542). Both are unique-equipped in one
@@ -390,8 +390,8 @@ const (
 // foreverSpellcastProc is a Forever "chance on harmful spellcast" to deal DmgMin to DmgMin +
 // DmgRange in one of Schools, picked at random, VsMultiplier times as much against a target Vs
 // matches. Like Blade of Eternal Darkness's (EV-0025), each harmful spell that lands rolls it at
-// PPM a minute, priced on its cast time and at least the global cooldown. Ticks and spells that a
-// proc fires don't roll.
+// PPM a minute, priced on its cast time and at least the global cooldown. Ticks, an area channel's
+// waves and spells that a proc fires don't roll.
 type foreverSpellcastProc struct {
 	Name    string
 	SpellID int32
@@ -406,6 +406,10 @@ type foreverSpellcastProc struct {
 	// OnlyVs is for a proc that only goes off against a target Vs matches (the Left Tusk of
 	// Umbrinoth's against Demons). VsMultiplier doesn't apply then.
 	OnlyVs bool
+
+	// RollsOnAreaCast is for a proc that the cast of Blizzard or Rain of Fire rolls once for each
+	// enemy it lands on, priced on 1 sec (Soulrip Staff's).
+	RollsOnAreaCast bool
 }
 
 func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
@@ -434,27 +438,47 @@ func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
 			})
 		}
 		icd := core.Cooldown{Timer: character.NewTimer(), Duration: p.ICD}
+		roll := func(sim *core.Simulation, target *core.Unit, castTime time.Duration) {
+			if !icd.IsReady(sim) || (p.OnlyVs && !p.Vs(target)) {
+				return
+			}
+			if !sim.Proc(p.PPM*castTime.Seconds()/60, p.Name) {
+				return
+			}
+			icd.Use(sim)
+			proc := spells[0]
+			if len(spells) > 1 {
+				proc = spells[int(sim.RandomFloat(p.Name+" School")*float64(len(spells)))%len(spells)]
+			}
+			proc.Cast(sim, target)
+		}
 		core.MakePermanent(character.RegisterAura(core.Aura{
 			Label: p.Name + " Trigger",
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				// An area channel's waves roll nothing (user ruling 2026-12-23): Rain of Fire's are
+				// hits, but no Soulrip Staff proc in 54 channels of the logs needs one (rolling on
+				// their ~1,430 waves would give dozens).
 				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskSpellDamage) ||
 					spell.ProcMask.Matches(core.ProcMaskProc|core.ProcMaskSpellDamageProc) ||
-					spell.Flags.Matches(core.SpellFlagPassiveSpell) || !icd.IsReady(sim) ||
-					(p.OnlyVs && !p.Vs(result.Target)) {
+					spell.Flags.Matches(core.SpellFlagPassiveSpell) || spell.IsAreaChannel() {
 					return
 				}
-				chance := p.PPM * max(spell.CurCast.CastTime, core.GCDDefault).Seconds() / 60
-				if !sim.Proc(chance, p.Name) {
-					return
-				}
-				icd.Use(sim)
-				proc := spells[0]
-				if len(spells) > 1 {
-					proc = spells[int(sim.RandomFloat(p.Name+" School")*float64(len(spells)))%len(spells)]
-				}
-				proc.Cast(sim, result.Target)
+				roll(sim, result.Target, max(spell.CurCast.CastTime, core.GCDDefault))
 			},
 		}))
+		// The cast of Blizzard or Rain of Fire rolls Soulrip Staff once for each enemy it lands on,
+		// priced on 1 sec, as wowsims/forever has it (EV-0297, Moonshadow Stave's pricing on Hurricane
+		// in EV-0115), and its 1 sec cooldown keeps that to one proc a cast (user ruling 2026-12-23;
+		// Forever's Warcraft Logs: 54 channels on 222 enemies read 0.22 procs a cast in the cast's
+		// window against 2 in all in an equal window before, and each proc during a channel followed
+		// another hit of the wearer's). Before it, the waves rolled it and the cast rolled nothing.
+		// wowsims/forever's data has Prism of Duality roll nothing on that cast; the Left Tusk has
+		// none, so it takes Prism's rule.
+		if p.RollsOnAreaCast {
+			character.OnAreaChannelCastHit(func(sim *core.Simulation, spell *core.Spell, target *core.Unit) {
+				roll(sim, target, time.Second)
+			})
+		}
 	})
 }
 

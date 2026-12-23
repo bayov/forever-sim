@@ -13,6 +13,7 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/mage"
 )
 
 // A level 60 talentless warrior on ruleset holding weapon in the main hand, against a target of family.
@@ -259,5 +260,92 @@ func TestForeverSoulripStaffRate(t *testing.T) {
 	want := float64(fb.Hits+fb.Crits) * 0.05
 	if got := float64(proc.SpellMetrics()[m.CurrentTarget.UnitIndex].Casts); math.Abs(got-want) > 4*math.Sqrt(want) {
 		t.Errorf("%.0f Soulrip Staff procs from %d landed Fire Blasts, want about %.0f", got, fb.Hits+fb.Crits, want)
+	}
+}
+
+// A Forever mage on three targets, wearing item in slot.
+func newForeverMageOnThree(t *testing.T, slot proto.ItemSlot, item int32) (*core.Simulation, *mage.Mage) {
+	t.Helper()
+	specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
+	for i := range specs {
+		specs[i] = &proto.ItemSpec{}
+	}
+	specs[slot].Id = item
+	player := &proto.Player{
+		Race:      proto.Race_RaceGnome,
+		Class:     proto.Class_ClassMage,
+		Level:     60,
+		Equipment: &proto.EquipmentSpec{Items: specs},
+		Spec:      &proto.Player_Mage{Mage: &proto.Mage{Options: &proto.Mage_Options{}}},
+		Rotation:  &proto.APLRotation{},
+	}
+	s := core.NewSim(&proto.RaidSimRequest{
+		Raid: core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+		Encounter: &proto.Encounter{Duration: 100000,
+			Targets: []*proto.Target{core.NewDefaultTarget(), core.NewDefaultTarget(), core.NewDefaultTarget()}},
+		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+	}, simsignals.CreateSignals())
+	s.Reset()
+	s.PrePull()
+	return s, s.Raid.Parties[0].Players[0].(*mage.Mage)
+}
+
+// An area channel's waves roll no chance on harmful spellcast proc. Its cast rolls Soulrip Staff once
+// for each enemy it lands on, priced on 1 sec, and the 1 sec cooldown keeps that to one proc a
+// cast; it rolls no Prism of Duality (user ruling 2026-12-23).
+func TestForeverSpellcastProcsOnAreaChannels(t *testing.T) {
+	const n = 4000
+	for _, c := range []struct {
+		name   string
+		slot   proto.ItemSlot
+		item   int32
+		procID int32
+		chance float64 // a proc on each enemy the cast lands on
+	}{
+		{"Soulrip Staff", proto.ItemSlot_ItemSlotMainHand, common.SoulripStaff, 1307288, 2.0 / 60},
+		{"Prism of Duality", proto.ItemSlot_ItemSlotTrinket1, common.PrismOfDuality, 1308128, 0},
+	} {
+		s, m := newForeverMageOnThree(t, c.slot, c.item)
+		var blizzard *core.Spell
+		for _, rank := range m.Blizzard {
+			if rank != nil {
+				blizzard = rank
+			}
+		}
+		procs := func() (total int32) {
+			for _, spell := range m.Spellbook {
+				if spell.ActionID.SpellID == c.procID {
+					for _, metric := range spell.SpellMetrics() {
+						total += metric.Casts
+					}
+				}
+			}
+			return total
+		}
+		for range n {
+			s.CurrentTime += 10 * time.Second
+			for _, target := range s.Encounter.ActiveTargetUnits {
+				m.OnSpellHitDealt(s, blizzard, &core.SpellResult{Target: target, Outcome: core.OutcomeHit})
+			}
+		}
+		if got := procs(); got != 0 {
+			t.Errorf("%s: %d procs from %d waves on 3 enemies, want none", c.name, got, n)
+		}
+		manyProcCasts := 0
+		for range n {
+			s.CurrentTime += 10 * time.Second
+			before := procs()
+			core.AreaChannelCastHits(s, blizzard)
+			if procs()-before > 1 {
+				manyProcCasts++
+			}
+		}
+		if manyProcCasts > 0 {
+			t.Errorf("%s: %d casts procced more than once", c.name, manyProcCasts)
+		}
+		want := n * (1 - math.Pow(1-c.chance, 3))
+		if got := float64(procs()); math.Abs(got-want) > 4*math.Sqrt(want)+0.5 {
+			t.Errorf("%s: %.0f procs from %d casts on 3 enemies, want about %.0f", c.name, got, n, want)
+		}
 	}
 }
