@@ -17,8 +17,12 @@ import (
 // "Found in the game": "Shank can now apply your Poisons and trigger weapon enchantments and other
 // chance-on-hit effects") clears both bits (Attributes[3] 0x01070000 -> 0x01040000, Attributes[4]
 // 0x800000 -> 0), so Shank now procs poisons, weapon enchants, chance-on-hit and equip effects, and
-// Hack and Slash, which reads the same suppress flag. Venom and Boot Knife go off as before. Assumed (notes.md, Rogue): the 50% is of the off-hand's normalized weapon damage
-// after the usual off-hand halving, like the other off-hand strikes.
+// Hack and Slash, which reads the same suppress flag. Venom and Boot Knife go off as before. The 50%
+// is of the off hand's weapon damage at its own speed, not normalized, after the usual off-hand halving
+// and Dual Wield Specialization (user ruling 2026-12-23, Forever's Warcraft Logs: 13 players' ~360
+// non-crit Shanks read a median 0.96 of that, 0.87-1.02 a player, against 0.64-1.01 normalized; a
+// 1.3 speed dagger reads an implied speed of 1.31, not 2.4, and a 1.8 sword 1.79). wowsims/forever
+// uses the real speed too (OHWeaponDamage).
 var ShankActionID = core.ActionID{SpellID: 1329549}
 
 func (rogue *Rogue) registerShank() {
@@ -77,7 +81,7 @@ func (rogue *Rogue) registerShank() {
 			if rogue.VenomAura != nil {
 				rogue.VenomAura.Activate(sim)
 			}
-			baseDamage := rogue.OHNormalizedWeaponDamage(sim, spell.MeleeAttackPower(target))
+			baseDamage := rogue.OHWeaponDamage(sim, spell.MeleeAttackPower(target))
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialCritOnly)
 
 			if result.Landed() {

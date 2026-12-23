@@ -75,8 +75,8 @@ func (hunter *Hunter) getSerpentStingConfig(rank int) core.SpellConfig {
 
 		Dot: core.DotConfig{
 			Aura: core.Aura{
+				// Tagged a poison (core.PoisonDebuffTag) as a SpellFlagPoison dot.
 				Label: "SerpentSting" + hunter.Label + strconv.Itoa(rank),
-				Tag:   "SerpentSting",
 			},
 			NumberOfTicks: 5,
 			TickLength:    time.Second * 3,

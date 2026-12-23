@@ -1000,6 +1000,10 @@ message Debuffs {
 
 	bool insect_swarm = 17;
 	bool scorpid_sting = 18;
+	// A hunter keeping Serpent Sting up on the target. Forever only. It deals none of our damage; it
+	// makes the target poisoned for a rogue's Mutilate, which counts any poison on the target (user
+	// ruling 2026-12-23).
+	bool serpent_sting = 28;
 
 	TristateEffect hunters_mark = 19;
 

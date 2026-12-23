@@ -199,6 +199,12 @@ func applyDebuffEffects(target *Unit, targetIdx int, debuffs *proto.Debuffs, rai
 		}
 	}
 
+	// A hunter's Serpent Sting, given: it only makes the target poisoned (PoisonDebuffTag), for a
+	// rogue's Mutilate. Forever only, like the rule that reads it.
+	if debuffs.SerpentSting && targetIdx == 0 && forever {
+		MakePermanent(GivenSerpentStingAura(target))
+	}
+
 	// Forever took out the talents that raised these three, so we give the rank for the raid's
 	// level and ignore "improved".
 	if debuffs.CurseOfWeakness != proto.TristateEffect_TristateEffectMissing {
@@ -1530,6 +1536,26 @@ func InsectSwarmAura(target *Unit) *Aura {
 	return aura
 }
 
+// PoisonDebuffTag marks a debuff of the Poison dispel type: the dots of SpellFlagPoison spells (dot.go)
+// and the poisons that aren't dots (Wound Poison, a hunter's Scorpid Sting). Under Forever a rogue's
+// Mutilate does 50% more to a target with any poison on it, from anyone: another rogue's poison or a
+// hunter's Serpent Sting counts, not only the rogue's own (user ruling 2026-12-23, Forever's Warcraft
+// Logs: of the Mutilates with the rogue's own Deadly Poison down, 123 hit poisoned and none clean under
+// a hunter's Serpent Sting alone, 7 and none under another rogue's poison alone, 5 and 378 under
+// neither).
+const PoisonDebuffTag = "Poison"
+
+// GivenSerpentStingAura is a hunter's Serpent Sting from the settings (Debuffs.serpent_sting). It
+// deals no damage here: it is only there to make the target poisoned (PoisonDebuffTag).
+func GivenSerpentStingAura(target *Unit) *Aura {
+	return target.GetOrRegisterAura(Aura{
+		Label:    "Serpent Sting (given)",
+		Tag:      PoisonDebuffTag,
+		ActionID: ActionID{SpellID: 25295},
+		Duration: time.Second * 15,
+	})
+}
+
 func ScorpidStingAura(target *Unit) *Aura {
 	aura := target.GetOrRegisterAura(Aura{
 		Label:    "Scorpid Sting",
@@ -1541,10 +1567,15 @@ func ScorpidStingAura(target *Unit) *Aura {
 
 // ForeverScorpidStingAura is the Scorpid Sting a hunter casts under Forever (standards 23: a hunter
 // on Scorpid Sting duty casts it with the raid's debuff off): 2% off the target's chance to hit, in
-// the slot it shares with Insect Swarm. Its length is the hunter's (Improved Stings adds to it).
+// the slot it shares with Insect Swarm. Its length is the hunter's (Improved Stings adds to it). It
+// is a poison (SpellCategories DispelType 4), so a rogue's Mutilate counts it. The given Scorpid
+// Sting (Debuffs.scorpid_sting, ScorpidStingAura) doesn't: the UI keeps it off as a defensive debuff
+// (normalizeDebuffs) while the report's presets carry it on, so counting it would move their
+// Mutilate in the report only; Debuffs.serpent_sting is the given hunter's poison.
 func ForeverScorpidStingAura(target *Unit, duration time.Duration) *Aura {
 	aura := target.GetOrRegisterAura(Aura{
 		Label:    "Scorpid Sting (cast)",
+		Tag:      PoisonDebuffTag,
 		ActionID: ActionID{SpellID: 3043},
 		Duration: duration,
 	})
