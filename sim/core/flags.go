@@ -231,6 +231,8 @@ const (
 	SpellFlagArmoredTicks                                  // Its physical ticks go through the target's armor, where other physical ticks (bleeds) ignore it. Under Forever a boss's physical damage over time does (Encounter.raid_damage, registerRaidDamage): the logs' Boiling Scream ticks on the raid kept 0.70 of their unmitigated amount, as its hits kept 0.69, and on armored tanks 0.30 (tools/encounters/logs/forever_hyjal_*.json, docs/tank_sim.md Hyjal Summit)
 	SpellFlagBinaryPartialTicks                            // Under Forever a binary spell whose ticks still meet a tenth of the resistance as a partial resist roll, where a binary spell's ticks otherwise take none: binary is its direct hit's (Flamestrike, whose ground ticks are the area trigger's own spells; user ruling 2026-12-22)
 
+	SpellFlagNoDragonbreathChili // Under Forever its landed melee hits don't roll Dragonbreath Chili: a proc hit, which the chili's aura (no Can Proc From Procs) doesn't hear (the Seal of Righteousness proc; user ruling 2026-12-23, Forever's Warcraft Logs: 0 of 319 eligible hits against 10 of 337 Seal of Command hits)
+
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1
 	SpellFlagAgentReserved2

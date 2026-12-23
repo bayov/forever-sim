@@ -129,6 +129,13 @@ func (paladin *Paladin) registerSealOfRighteousness() {
 		// Season of Discovery's tests found the proc's spell power and the target's damage taken
 		// bonus counted twice.
 		countTwice := true
+		// Under Forever the target's Holy damage taken (Judgement of the Crusader) sits inside the
+		// base damage at the spell power share, 12% or 10% of 161, so Improved Seals, Two-Handed
+		// Weapon Specialization and Vengeance scale it, and the hit takes none after the done
+		// multipliers (user ruling 2026-12-23, Forever's Warcraft Logs: proc hits under the
+		// judgement fit about 24-27; wowsims/forever has it the same). The proc's spell power then
+		// goes in by hand beside it. It was a flat 19.3 added after the done multipliers before.
+		takenInBase := false
 		if paladin.Env.IsForever() {
 			// Forever's seal tooltip (client 1.60.1.70425, description variables 1023) adds
 			// spell power once, flat per swing, while the proc spells' own coefficient is 0 since
@@ -143,6 +150,7 @@ func (paladin *Paladin) registerSealOfRighteousness() {
 			// eighteen weapons from 1.7 to 3.7 at level 20, ranks 1-3). Two-handers are 1.2 at every
 			// speed. The fast weapon penalty leaves the spell power part alone.
 			countTwice = false
+			takenInBase = true
 			if paladin.has2hEquipped() {
 				coeff = 0.12
 			} else {
@@ -156,8 +164,8 @@ func (paladin *Paladin) registerSealOfRighteousness() {
 			ActionID:    core.ActionID{SpellID: rank.proc.spellID},
 			SpellSchool: core.SpellSchoolHoly,
 			DefenseType: core.DefenseTypeMelee,
-			ProcMask:    core.ProcMaskMeleeMHSpecial,                                                                   //changed to ProcMaskMeleeMHSpecial, to allow procs from weapons/oils which do proc from SoR,
-			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem, // but Wild Strikes does not proc, nor equip procs
+			ProcMask:    core.ProcMaskMeleeMHSpecial,                                                                                                       //changed to ProcMaskMeleeMHSpecial, to allow procs from weapons/oils which do proc from SoR,
+			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem | core.SpellFlagNoDragonbreathChili, // but Wild Strikes does not proc, nor equip procs
 
 			// Holy Power's list (client 5923) leaves the procs out under Forever.
 			BonusCritRating: core.TernaryFloat64(paladin.Env.IsForever(), 0, paladin.holyPowerCrit()),
@@ -165,11 +173,14 @@ func (paladin *Paladin) registerSealOfRighteousness() {
 			DamageMultiplier: paladin.getWeaponSpecializationModifier() * improvedSoR,
 			ThreatMultiplier: 1,
 
-			BonusCoefficient: coeff,
+			BonusCoefficient: core.TernaryFloat64(takenInBase, 0, coeff),
 			DownrankLevel:    int(rank.level),
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				baseDamage := damage
+				if takenInBase {
+					baseDamage += coeff * (spell.GetBonusDamage(target) + target.GetSchoolBonusDamageTaken(spell))
+				}
 				if countTwice {
 					// effectively scales with coeff x 2, and damage dealt multipliers affect half the damage taken bonus
 					baseDamage += spell.BonusCoefficient * (spell.GetBonusDamage(target) + target.GetSchoolBonusDamageTaken(spell))

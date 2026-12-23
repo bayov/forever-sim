@@ -837,8 +837,12 @@ func (result *SpellResult) applyTargetModifiers(spell *Spell, attackTable *Attac
 		// bonus (9 of 9 rank 1 Retribution Aura hits under the paladin's Judgement of the Crusader
 		// dealt the flat 5).
 		damageShield := spell.Flags.Matches(SpellFlagNoPartialResist) && spell.Flags.Matches(SpellFlagPassiveSpell) && spell.Unit.Env.IsForever()
-		if spell.BonusCoefficient > 0 && !damageShield {
-			result.Damage += attackTable.Defender.GetSchoolBonusDamageTaken(spell) * spell.BonusCoefficient
+		coefficient := spell.BonusCoefficient
+		if spell.TakenBonusCoefficient > 0 {
+			coefficient = spell.TakenBonusCoefficient
+		}
+		if coefficient > 0 && !damageShield {
+			result.Damage += attackTable.Defender.GetSchoolBonusDamageTaken(spell) * coefficient
 		}
 	}
 

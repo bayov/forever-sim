@@ -51,11 +51,11 @@ stat_weights_results: {
  key: "TestRetribution-Phase5-StatWeights-Default"
  value: {
   weights: 0.20435
-  weights: 0.11826
+  weights: 0.12135
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.32532
+  weights: 0.30858
   weights: 0
   weights: 0
   weights: 0
@@ -63,13 +63,13 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 3.20882
-  weights: 2.18274
+  weights: 3.16045
+  weights: 2.2219
   weights: 0
   weights: 0
-  weights: 0.08515
-  weights: 3.20882
-  weights: 2.18274
+  weights: 0.08514
+  weights: 3.16045
+  weights: 2.2219
   weights: 0
   weights: 0
   weights: 0
@@ -99,211 +99,211 @@ stat_weights_results: {
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Avenger'sBattlegear"
  value: {
-  dps: 358.78883
-  tps: 388.19607
+  dps: 355.865
+  tps: 385.27158
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-BattlegearofEternalJustice"
  value: {
-  dps: 316.4785
-  tps: 337.45861
+  dps: 314.84867
+  tps: 335.82984
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Champion'sAegis"
  value: {
-  dps: 277.09933
-  tps: 306.45669
+  dps: 276.049
+  tps: 305.40715
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Champion'sVindication"
  value: {
-  dps: 291.57483
-  tps: 321.66325
+  dps: 290.75083
+  tps: 320.83384
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-FieldMarshal'sAegis"
  value: {
-  dps: 292.44233
-  tps: 321.49711
+  dps: 290.80833
+  tps: 319.8626
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-FieldMarshal'sVindication"
  value: {
-  dps: 311.38933
-  tps: 341.47135
+  dps: 310.03283
+  tps: 340.12649
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Freethinker'sArmor"
  value: {
-  dps: 273.283
-  tps: 303.11144
+  dps: 273.30617
+  tps: 303.13117
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-HolySynthetic(Phase1)"
  value: {
-  dps: 258.4495
-  tps: 288.53287
+  dps: 258.44233
+  tps: 288.52711
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JudgementArmor"
  value: {
-  dps: 366.42083
-  tps: 395.37126
+  dps: 361.821
+  tps: 390.76341
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JusticeArmor"
  value: {
-  dps: 308.23933
-  tps: 338.01135
+  dps: 306.25767
+  tps: 336.0222
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JusticeBattlegear"
  value: {
-  dps: 345.84483
-  tps: 376.29191
+  dps: 344.00767
+  tps: 374.4589
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JusticeBattleplate"
  value: {
-  dps: 317.33617
-  tps: 347.62116
+  dps: 314.535
+  tps: 344.8251
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Knight-Lieutenant'sLamellarGauntlets-16410"
  value: {
-  dps: 249.01383
-  tps: 279.10896
+  dps: 249.5035
+  tps: 279.58923
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Knight-Lieutenant'sLamellarGauntlets-23274"
  value: {
-  dps: 251.262
-  tps: 281.35393
+  dps: 251.8055
+  tps: 281.887
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LawbringerArmor"
  value: {
-  dps: 296.65017
-  tps: 325.95276
+  dps: 295.53117
+  tps: 324.83582
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LieutenantCommander'sAegis"
  value: {
-  dps: 277.09933
-  tps: 306.45669
+  dps: 276.049
+  tps: 305.40715
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LieutenantCommander'sRedoubt"
  value: {
-  dps: 325.66567
-  tps: 355.74593
+  dps: 323.32033
+  tps: 353.40948
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LieutenantCommander'sVindication"
  value: {
-  dps: 291.57483
-  tps: 321.66325
+  dps: 290.75083
+  tps: 320.83384
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Marshal'sLamellarGloves-16471"
  value: {
-  dps: 256.32217
-  tps: 286.39787
+  dps: 256.6625
+  tps: 286.74693
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-ProtectionPaladinSynthetic(Phase1)"
  value: {
-  dps: 252.94567
-  tps: 283.02743
+  dps: 253.4255
+  tps: 283.50768
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-ProtectionPaladinSyntheticStrengthOn-UseTrinket(Phase1)-990716"
  value: {
-  dps: 245.948
-  tps: 276.04233
+  dps: 246.44017
+  tps: 276.52263
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-RedemptionArmor"
  value: {
-  dps: 308.69967
-  tps: 335.83412
+  dps: 306.77617
+  tps: 333.9067
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-RetributionSynthetic(Phase1)"
  value: {
-  dps: 271.11933
-  tps: 300.56042
+  dps: 270.46017
+  tps: 299.91546
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-RetributionSyntheticSpellPowerOn-UseTrinket(Phase1)-992015"
  value: {
-  dps: 245.948
-  tps: 276.04233
+  dps: 246.44017
+  tps: 276.52263
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-SanctifiedOrb-20512"
  value: {
-  dps: 250.86883
-  tps: 280.95635
+  dps: 251.10583
+  tps: 281.19463
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-SoulforgeArmor"
  value: {
-  dps: 342.418
-  tps: 371.77545
+  dps: 339.8265
+  tps: 369.19021
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-TenetsoftheSilverHand-249397"
  value: {
-  dps: 245.948
-  tps: 276.04233
+  dps: 246.44017
+  tps: 276.52263
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Warlord'sAegis"
  value: {
-  dps: 292.44233
-  tps: 321.49711
+  dps: 290.80833
+  tps: 319.8626
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Warlord'sVindication"
  value: {
-  dps: 311.38933
-  tps: 341.47135
+  dps: 310.03283
+  tps: 340.12649
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Average-Default"
  value: {
-  dps: 246.37693
-  tps: 276.48852
+  dps: 246.58323
+  tps: 276.69452
  }
 }
 dps_results: {
@@ -435,7 +435,7 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 217.82783
-  tps: 246.90844
+  dps: 217.4015
+  tps: 246.48298
  }
 }

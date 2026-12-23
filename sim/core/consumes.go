@@ -787,6 +787,13 @@ func DragonBreathChiliAura(character *Character) *Aura {
 			if sim.IsForever() && spell.Flags.Matches(SpellFlagItemProcHit) {
 				return
 			}
+			// Nor does a Seal of Righteousness proc (SpellFlagNoDragonbreathChili), where the Seal of
+			// Command proc, Holy Strike and Judgement of Command do (user ruling 2026-12-23, Forever's
+			// Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits against 10 of 337 Seal of
+			// Command hits, Fisher p about 0.001; wowsims/forever has it the same).
+			if sim.IsForever() && spell.Flags.Matches(SpellFlagNoDragonbreathChili) {
+				return
+			}
 			if icd.IsReady(sim) && sim.RandomFloat("Dragonbreath Chili") < procChance {
 				icd.Use(sim)
 				procSpell.Cast(sim, result.Target)
