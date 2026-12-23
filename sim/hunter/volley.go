@@ -11,6 +11,9 @@ import (
 // live Dec 4 (none before).
 const VolleyCooldown = 30 * time.Second
 
+// VolleyRAPPerTick is the ranged attack power share of each Forever Volley tick (getVolleyConfig).
+const VolleyRAPPerTick = 0.03
+
 func (hunter *Hunter) registerVolleySpell() {
 	for rank := 3; rank >= 1; rank-- {
 		config := hunter.getVolleyConfig(rank)
@@ -25,20 +28,25 @@ func (hunter *Hunter) registerVolleySpell() {
 // Forever's Volley (beta client, build 1.60.1.70338) had no cooldown (Classic 1 min); Blizzard
 // 2026-12-04 class tuning (t/2438971), live Dec 4, gives it a 30 sec cooldown. It hits
 // harder: 70/91/112 a second by rank (Classic 50/65/80), from the spells it fires each tick
-// (1279721, 1279719 and 1279715). Each tick is a ranged attack that can crit, so Mortal Shots and
-// Barrage count. The spell power coefficient is Classic's, a hunter has no spell power.
+// (1279721, 1279719 and 1279715), plus 0.03 x ranged attack power, the client's coefficient on
+// the cast spell's first effect, read when the channel starts as the base is (user ruling
+// 2026-12-23, Forever's Warcraft Logs: 11 hunters, 120 channels, 1,901 ticks fit within 0.6%, 10
+// of 11; before, it took Classic's 0.056 x spell power, which a hunter doesn't have). Each tick is
+// a ranged attack that can crit, so Mortal Shots and Barrage count; Ranged Weapon Specialization
+// doesn't (talents.go).
 // Volley activates no procs (Blizzard hotfix 2026-11-11), its cast or its ticks: before it, Touch
 // of the Grave (CallbackOnCastComplete, ProcMaskDirect) could go off on the cast. It keeps
-// ProcMaskRangedSpecial, which Ranged Weapon Specialization reads. Moving cancels the channel
-// (movement.go), as the hotfix says.
+// ProcMaskRangedSpecial. Moving cancels the channel (movement.go), as the hotfix says.
 func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 	spellId := [4]int32{0, 1510, 14294, 14295}[rank]
 	baseDamage := [4]float64{0, 70, 91, 112}[rank]
 	manaCost := [4]float64{0, 350, 420, 490}[rank]
 	level := [4]int{0, 40, 50, 58}[rank]
 	cd := core.Cooldown{}
+	bonusCoefficient, rapPerTick := .056, 0.0
 	if hunter.Env.IsForever() {
 		cd = core.Cooldown{Timer: hunter.NewTimer(), Duration: VolleyCooldown}
+		bonusCoefficient, rapPerTick = 0, VolleyRAPPerTick
 	}
 
 	return core.SpellConfig{
@@ -81,9 +89,9 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 			// volley.go (HasteReducesDuration), the 6 waves stayed and the channel ended sooner.
 			AffectedByCastSpeed:     hunter.Env.IsForever(),
 			KeepsDurationUnderHaste: true,
-			BonusCoefficient:        .056,
+			BonusCoefficient:        bonusCoefficient,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
-				dot.Snapshot(target, baseDamage, isRollover)
+				dot.Snapshot(target, baseDamage+rapPerTick*dot.Spell.RangedAttackPower(target, false), isRollover)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				for _, aoeTarget := range sim.Encounter.ActiveTargetUnits {
