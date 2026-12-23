@@ -140,7 +140,9 @@ func (paladin *Paladin) registerSealOfFury() {
 			SpellSchool: core.SpellSchoolHoly,
 			DefenseType: core.DefenseTypeMelee,
 			ProcMask:    core.ProcMaskMeleeMHSpecial,
-			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem,
+			// A proc hit: it rolls no Dragonbreath Chili under Forever (user ruling 2026-12-23,
+			// Forever's Warcraft Logs: 0 of 2,931 hits from 48 paladins, where 45 to 90 were due).
+			Flags: core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem | core.SpellFlagNoDragonbreathChili,
 
 			DamageMultiplier: paladin.improvedSeals() * paladin.getWeaponSpecializationModifier(),
 			ThreatMultiplier: 1,

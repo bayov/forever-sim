@@ -783,14 +783,17 @@ func DragonBreathChiliAura(character *Character) *Aura {
 			}
 			// Under Forever an item's chance on hit strike doesn't roll it. Assumed from the
 			// pattern of Maelstrom Weapon, Flurry and Judgement of Wisdom, which such hits don't
-			// set off either (user ruling 2026-12-07; notes.md To Verify).
+			// set off either (user ruling 2026-12-07). Forever's Warcraft Logs lean to it
+			// (2026-12-23: 15 player-logs, 568 strike clusters, 32 chilis with a strike against
+			// 28.9 due if it doesn't roll and about 55 if it does; notes.md).
 			if sim.IsForever() && spell.Flags.Matches(SpellFlagItemProcHit) {
 				return
 			}
-			// Nor does a Seal of Righteousness proc (SpellFlagNoDragonbreathChili), where the Seal of
-			// Command proc, Holy Strike and Judgement of Command do (user ruling 2026-12-23, Forever's
-			// Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits against 10 of 337 Seal of
-			// Command hits, Fisher p about 0.001; wowsims/forever has it the same).
+			// Nor does a Seal of Righteousness or Seal of Fury proc (SpellFlagNoDragonbreathChili),
+			// where the Seal of Command proc, Holy Strike and Judgement of Command do (user rulings
+			// 2026-12-23, Forever's Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits
+			// against 10 of 337 Seal of Command hits, Fisher p about 0.001; Seal of Fury 0 of 2,931
+			// hits from 48 paladins, 45 to 90 due; wowsims/forever has both the same).
 			if sim.IsForever() && spell.Flags.Matches(SpellFlagNoDragonbreathChili) {
 				return
 			}

@@ -353,7 +353,7 @@ func (wa *WeaponAttack) castExtraAttacks(sim *Simulation, numExtraAttacks int32,
 		for i := int32(startIndex); i < numExtraAttacks; i++ {
 			// use original attacks for subsequent extra Attacks
 			wa.extraSource = extraSourceAt(sources, i)
-			wa.spell.Cast(sim, wa.unit.CurrentTarget)
+			wa.castExtraAttack(sim, wa.spell)
 		}
 		wa.extraSource = ActionID{}
 
@@ -452,8 +452,10 @@ func (wa *WeaponAttack) swing(sim *Simulation) time.Duration {
 		}
 		if isExtraAttack {
 			wa.extraSource = extraSourceAt(wa.extraSources, 0)
+			wa.castExtraAttack(sim, attackSpell)
+		} else {
+			attackSpell.Cast(sim, wa.unit.CurrentTarget)
 		}
-		attackSpell.Cast(sim, wa.unit.CurrentTarget)
 		wa.extraSource = ActionID{}
 		wa.unit.swingSpellThroughCast = nil
 
@@ -492,6 +494,49 @@ func (wa *WeaponAttack) swing(sim *Simulation) time.Duration {
 	}
 
 	return wa.swingAt
+}
+
+// extraAttackBonus is attack power that a main hand extra attack from source gets for its own hit.
+type extraAttackBonus struct {
+	source      ActionID
+	attackPower float64
+}
+
+// SetExtraAttackBonusAP gives each main hand extra attack from source (the actionID given to
+// ExtraMHAttack) attackPower while that attack is cast, and takes it away right after, so it
+// reaches the attack's own hit and nothing else. A white hit's damage and outcome are rolled at
+// its cast, though it lands a batch later. Windfury Totem's attack power under Forever uses it.
+func (unit *Unit) SetExtraAttackBonusAP(source ActionID, attackPower float64) {
+	for i := range unit.extraAttackBonuses {
+		if unit.extraAttackBonuses[i].source == source {
+			unit.extraAttackBonuses[i].attackPower = attackPower
+			return
+		}
+	}
+	unit.extraAttackBonuses = append(unit.extraAttackBonuses, extraAttackBonus{source, attackPower})
+}
+
+// ExtraAttackBonusAP is the attack power a main hand extra attack from source gets for its own hit.
+func (unit *Unit) ExtraAttackBonusAP(source ActionID) float64 {
+	for _, e := range unit.extraAttackBonuses {
+		if e.source == source {
+			return e.attackPower
+		}
+	}
+	return 0
+}
+
+// castExtraAttack casts spell as the main hand extra attack from wa.extraSource, with that
+// source's bonus attack power for the cast (SetExtraAttackBonusAP).
+func (wa *WeaponAttack) castExtraAttack(sim *Simulation, spell *Spell) {
+	bonus := wa.unit.ExtraAttackBonusAP(wa.extraSource)
+	if bonus == 0 {
+		spell.Cast(sim, wa.unit.CurrentTarget)
+		return
+	}
+	wa.unit.AddStatsDynamic(sim, stats.Stats{stats.AttackPower: bonus})
+	spell.Cast(sim, wa.unit.CurrentTarget)
+	wa.unit.AddStatsDynamic(sim, stats.Stats{stats.AttackPower: -bonus})
 }
 
 func extraSourceAt(sources []ActionID, i int32) ActionID {

@@ -162,6 +162,10 @@ type Unit struct {
 	// Must be enabled to use, with "EnableAutoAttacks()".
 	AutoAttacks AutoAttacks
 
+	// extraAttackBonuses is the attack power main hand extra attacks from each source get for their
+	// own hit (SetExtraAttackBonusAP). Kept here, since EnableAutoAttacks replaces AutoAttacks.
+	extraAttackBonuses []extraAttackBonus
+
 	Rotation *APLRotation
 
 	// ManualControl stops the rotation from ever acting for this unit, because a player presses

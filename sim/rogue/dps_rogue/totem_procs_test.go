@@ -38,11 +38,12 @@ func newTotemRogueSim(level int32, totem proto.TotemWeaponBuff, seconds float64)
 	return sim, sim.Raid.Parties[0].Players[0].(*DpsRogue)
 }
 
-// TestOrcRogueFlametongueTotemOffHand checks that our off-hand white swings proc Flametongue
-// Totem under Forever, by the off hand's speed.
+// TestOrcRogueFlametongueTotemOffHand checks that under Forever only our main-hand white swings
+// proc Flametongue Totem, by the main hand's speed, and off-hand swings never do (user ruling
+// 2026-12-23, Forever's Warcraft Logs: main hand 34 of 37 white swings, off hand 7 of 138).
 //
-// Rank 1 adds 548 / 100 per second of weapon speed, so 13.70 for the main hand and 9.86 for
-// the off hand. The target is level 30, so a normal hit isn't partly resisted.
+// Rank 1 adds 548 / 100 per second of weapon speed, so 13.70 for the 2.5 speed main hand. The
+// target is level 30, so a normal hit isn't partly resisted.
 func TestOrcRogueFlametongueTotemOffHand(t *testing.T) {
 	sim, rogue := newTotemRogueSim(30, proto.TotemWeaponBuff_TotemWeaponBuffFlametongue, 120)
 
@@ -50,7 +51,6 @@ func TestOrcRogueFlametongueTotemOffHand(t *testing.T) {
 	if buff == nil {
 		t.Fatalf("no Flametongue Totem rank 1")
 	}
-	speeds := map[core.ProcMask]float64{core.ProcMaskMeleeMHAuto: 2.5, core.ProcMaskMeleeOHAuto: 1.8}
 	hits := map[core.ProcMask]int{}
 	var hand core.ProcMask
 	onHit := buff.OnSpellHitDealt
@@ -63,7 +63,7 @@ func TestOrcRogueFlametongueTotemOffHand(t *testing.T) {
 		if result.Outcome != core.OutcomeHit {
 			return
 		}
-		if want := 548.0 / 100 * speeds[hand]; math.Abs(result.Damage-want) > 1e-9 {
+		if want := 548.0 / 100 * 2.5; math.Abs(result.Damage-want) > 1e-9 {
 			t.Errorf("at %s: Flametongue Totem from %v hit for %.2f, want %.2f", sim.CurrentTime, hand, result.Damage, want)
 		}
 		hits[hand]++
@@ -71,10 +71,11 @@ func TestOrcRogueFlametongueTotemOffHand(t *testing.T) {
 	for !sim.Step() {
 	}
 
-	for mask, name := range map[core.ProcMask]string{core.ProcMaskMeleeMHAuto: "main hand", core.ProcMaskMeleeOHAuto: "off hand"} {
-		if hits[mask] < 20 {
-			t.Errorf("only %d normal Flametongue Totem hits from the %s", hits[mask], name)
-		}
+	if n := hits[core.ProcMaskMeleeMHAuto]; n < 20 {
+		t.Errorf("only %d normal Flametongue Totem hits from the main hand", n)
+	}
+	if n := hits[core.ProcMaskMeleeOHAuto]; n != 0 {
+		t.Errorf("%d Flametongue Totem hits from the off hand, want none", n)
 	}
 }
 

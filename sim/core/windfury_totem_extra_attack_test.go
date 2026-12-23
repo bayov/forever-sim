@@ -6,6 +6,7 @@ import (
 
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/core/stats"
 )
 
 func init() {
@@ -210,5 +211,65 @@ func TestWindfuryTotemSwingDoesNotChain(t *testing.T) {
 	}
 	if swings < 20 {
 		t.Fatalf("only %d Windfury Totem swings in 590 sec", swings)
+	}
+}
+
+// Under Forever Windfury Totem's +246 attack power reaches only the totem's own swing (user ruling
+// 2026-12-23, Forever's Warcraft Logs: since the Nov 13-14 hotfixes the sheet attack power never
+// rises with the strike, while its damage carries about +246). The extra swing is cast with it, and
+// the character's attack power stays where it was, before and after: no ability, off-hand swing or
+// next white swing gets it, whether a white swing or an ability procced the totem (until 2026-12-23
+// an ability's proc kept a second charge for the next white swing within 1 sec).
+func TestWindfuryTotemAttackPowerOwnHitOnly(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		spell func(fw *FakeWindfuryUser) *Spell
+	}{
+		{"white swing", func(fw *FakeWindfuryUser) *Spell { return fw.AutoAttacks.MHAuto() }},
+		{"Heroic Strike", func(fw *FakeWindfuryUser) *Spell {
+			return &Spell{ActionID: ActionID{SpellID: 11567}, ProcMask: ProcMaskMeleeMHSpecial, Unit: &fw.Unit}
+		}},
+		{"Heroic Strike with a stop attack macro", func(fw *FakeWindfuryUser) *Spell {
+			return &Spell{ActionID: ActionID{SpellID: 11567}, ProcMask: ProcMaskMeleeMHSpecial, Flags: SpellFlagBatchStopAttackMacro, Unit: &fw.Unit}
+		}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			sim, fw := setupWindfurySim(t)
+			base := fw.GetStat(stats.AttackPower)
+			mh := fw.AutoAttacks.MHAuto()
+			applyEffects := mh.ApplyEffects
+			totemSwings, otherSwings := 0, 0
+			mh.ApplyEffects = func(sim *Simulation, target *Unit, spell *Spell) {
+				bonus := fw.GetStat(stats.AttackPower) - base
+				if fw.AutoAttacks.IsWindfuryTotemAttack() {
+					totemSwings++
+					if bonus != WindfuryBuffBonusAP[3] {
+						t.Errorf("a Windfury Totem swing at %v is cast with %+.0f attack power, want %+.0f", sim.CurrentTime, bonus, WindfuryBuffBonusAP[3])
+					}
+				} else {
+					otherSwings++
+					if bonus != 0 {
+						t.Errorf("a swing from %v at %v is cast with %+.0f attack power, want none", fw.AutoAttacks.ExtraAttackSource(), sim.CurrentTime, bonus)
+					}
+				}
+				applyEffects(sim, target, spell)
+			}
+			for proc := 0; proc < 5; proc++ {
+				if !rollWindfury(t, sim, fw, c.spell(fw), ActionID{}) {
+					t.Fatalf("no Windfury Totem proc in 200 landed hits")
+				}
+				if got := fw.GetStat(stats.AttackPower) - base; got != 0 {
+					t.Errorf("at the proc at %v the attack power is %+.0f, want none", sim.CurrentTime, got)
+				}
+				// Past the totem's swing (stored ones wait for the next swing) and its landing.
+				stepSwingSim(t, sim, max(sim.CurrentTime, fw.AutoAttacks.MainhandSwingAt())+50*time.Millisecond)
+				if got := fw.GetStat(stats.AttackPower) - base; got != 0 {
+					t.Errorf("after the Windfury Totem swing at %v the attack power is %+.0f, want none", sim.CurrentTime, got)
+				}
+			}
+			if totemSwings < 5 || otherSwings == 0 {
+				t.Errorf("%d Windfury Totem swings and %d others, want 5 and some", totemSwings, otherSwings)
+			}
+		})
 	}
 }
