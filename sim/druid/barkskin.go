@@ -33,10 +33,9 @@ func (druid *Druid) registerBarkskinSpell() {
 
 	druid.Barkskin = druid.RegisterSpell(Any, core.SpellConfig{
 		ActionID: actionID,
-		Flags:    core.SpellFlagAPL,
+		Flags:    core.SpellFlagAPL | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{GCD: core.GCDDefault},
-			IgnoreHaste: true,
 			CD: core.Cooldown{
 				Timer:    druid.NewTimer(),
 				Duration: time.Minute,

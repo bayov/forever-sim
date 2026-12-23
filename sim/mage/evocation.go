@@ -33,7 +33,7 @@ func (mage *Mage) registerEvocationCD() {
 
 	mage.Evocation = mage.GetOrRegisterSpell(core.SpellConfig{
 		ActionID: actionID,
-		Flags:    core.SpellFlagHelpful | core.SpellFlagChanneled | core.SpellFlagAPL,
+		Flags:    core.SpellFlagHelpful | core.SpellFlagChanneled | core.SpellFlagAPL | core.SpellFlagMagicGCD, // Arcane in the client (12051): a spell's hasted GCD
 
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{

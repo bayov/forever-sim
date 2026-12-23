@@ -46,6 +46,7 @@ func (druid *Druid) registerInnervateCD() {
 
 	druid.Innervate = druid.RegisterSpell(Humanoid|Moonkin, core.SpellConfig{
 		ActionID: actionID,
+		Flags:    core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 
 		ManaCost: core.ManaCostOptions{
 			BaseCost: 0.05,

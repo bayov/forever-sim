@@ -73,8 +73,14 @@ func (cast *Cast) EffectiveTime() time.Duration {
 // a magic spell (1.5 / 1.15 = 1.304s) and 1.52s apart without it, while after Stormstrike they stay
 // 1.40s or more apart (2026-11-18). Physical abilities keep theirs, as the client's rule has it
 // (melee and ranged damage classes). The sim tells them apart by defense type and school: a
-// spell is a cast with no melee or ranged defense type and a magic school, so shouts and
-// aspects (no school) keep 1.5s. The 1 sec floor is wowsims/forever's rule (user ruling 2026-11-18,
+// spell is a cast with no melee or ranged defense type and a magic school, so shouts (physical
+// in the client) keep 1.5s. Buffs whose casts the sim gives no school but the client a magic one
+// carry SpellFlagMagicGCD instead, so that a school doesn't switch on school-matched effects
+// (user ruling 2026-12-23, Forever's Warcraft Logs: with Warchief's Blessing up the GCD after
+// Water Shield, Lightning Shield, Holy Shield, the totem recalls, the aspects, Hunter's Mark,
+// Innervate, Barkskin and Shadowform reads 1.25 to 1.30s, where the sim kept 1.5s before). Arcane
+// Shot, Serpent Sting and the other shots (ranged), shouts and forms (physical) stay at 1.5s in
+// the logs too. The 1 sec floor is wowsims/forever's rule (user ruling 2026-11-18,
 // untested in a log): every hasted GCD above 0 ends at 1 sec or more, so the totems' 1s GCD stays
 // 1s and a base GCD under 1 sec rises to 1s (no spell of ours has one).
 func (spell *Spell) hastedGCD(gcd time.Duration) time.Duration {
@@ -85,9 +91,17 @@ func (spell *Spell) hastedGCD(gcd time.Duration) time.Duration {
 	return max(GCDMin, hasted)
 }
 
+// HastesGCD reports whether haste shortens the spell's GCD under Forever (hastedGCD).
+func (spell *Spell) HastesGCD() bool {
+	return spell.hasSpellGCD()
+}
+
 // hasSpellGCD: the cast is a spell, not a physical ability, for the hasted GCD.
 func (spell *Spell) hasSpellGCD() bool {
-	return spell.DefenseType != DefenseTypeMelee && spell.DefenseType != DefenseTypeRanged &&
+	if spell.DefenseType == DefenseTypeMelee || spell.DefenseType == DefenseTypeRanged {
+		return false
+	}
+	return spell.Flags.Matches(SpellFlagMagicGCD) ||
 		spell.SpellSchool != SpellSchoolNone && !spell.SpellSchool.Matches(SpellSchoolPhysical)
 }
 

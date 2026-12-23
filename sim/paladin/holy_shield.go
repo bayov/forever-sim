@@ -119,7 +119,7 @@ func (paladin *Paladin) registerHolyShield() {
 		paladin.RegisterSpell(core.SpellConfig{
 			ActionID:      core.ActionID{SpellID: spellID},
 			SpellCode:     SpellCode_PaladinHolyShield,
-			Flags:         core.SpellFlagAPL,
+			Flags:         core.SpellFlagAPL | core.SpellFlagMagicGCD, // Holy in the client: a spell's hasted GCD
 			RequiredLevel: int(level),
 			Rank:          rank,
 			ManaCost: core.ManaCostOptions{

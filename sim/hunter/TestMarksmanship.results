@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestMarksmanship-Phase1-StatWeights-Default"
  value: {
   weights: 0
-  weights: 0.87294
+  weights: 0.87701
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.00352
-  weights: 7.83527
-  weights: 11.4886
+  weights: 0.00357
+  weights: 8.40462
+  weights: 11.45874
   weights: 0
   weights: 0
   weights: 0
@@ -77,7 +77,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.28868
+  weights: 0.28848
   weights: 0
   weights: 0
   weights: 0
@@ -115,17 +115,17 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1234.1595
-  tps: 1091.56222
-  dtps: 1.48367
+  dps: 1233.46167
+  tps: 1090.98299
+  dtps: 1.57483
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1236.50533
-  tps: 1093.708
-  dtps: 1.422
+  dps: 1234.86833
+  tps: 1092.38865
+  dtps: 1.498
  }
 }
 dps_results: {
@@ -155,17 +155,17 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1263.3285
-  tps: 1116.87827
-  dtps: 1.53167
+  dps: 1262.739
+  tps: 1116.45725
+  dtps: 1.66167
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1255.06667
-  tps: 1108.37767
-  dtps: 1.53167
+  dps: 1254.42483
+  tps: 1107.89048
+  dtps: 1.66167
  }
 }
 dps_results: {
@@ -187,9 +187,9 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-General'sChainGloves-16571"
  value: {
-  dps: 1253.2425
-  tps: 1109.08286
-  dtps: 1.553
+  dps: 1251.81783
+  tps: 1107.74165
+  dtps: 1.59017
  }
 }
 dps_results: {
@@ -203,33 +203,33 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1258.48417
-  tps: 1112.49225
-  dtps: 1.36283
+  dps: 1256.54433
+  tps: 1110.81828
+  dtps: 1.6515
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1232.3875
-  tps: 1089.48174
-  dtps: 1.4215
+  dps: 1232.30267
+  tps: 1089.71552
+  dtps: 1.44883
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1234.1595
-  tps: 1091.56222
-  dtps: 1.48367
+  dps: 1233.46167
+  tps: 1090.98299
+  dtps: 1.57483
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1236.50533
-  tps: 1093.708
-  dtps: 1.422
+  dps: 1234.86833
+  tps: 1092.38865
+  dtps: 1.498
  }
 }
 dps_results: {
@@ -251,25 +251,25 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Marshal'sChainGrips-16463"
  value: {
-  dps: 1253.2425
-  tps: 1109.08286
-  dtps: 1.553
+  dps: 1251.81783
+  tps: 1107.74165
+  dtps: 1.59017
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1205.40683
-  tps: 1069.47691
-  dtps: 1.445
+  dps: 1206.6875
+  tps: 1070.89985
+  dtps: 1.53983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 1245.22733
-  tps: 1098.61003
-  dtps: 1.57817
+  dps: 1243.549
+  tps: 1096.57883
+  dtps: 1.57617
  }
 }
 dps_results: {
@@ -283,9 +283,9 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1270.62867
-  tps: 1124.34564
-  dtps: 1.53167
+  dps: 1270.03883
+  tps: 1123.92368
+  dtps: 1.66167
  }
 }
 dps_results: {
@@ -299,33 +299,33 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1255.32067
-  tps: 1112.8679
+  dps: 1254.77817
+  tps: 1112.21018
   dtps: 1.69983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Average-Default"
  value: {
-  dps: 1265.66182
-  tps: 1119.86223
-  dtps: 1.5893
+  dps: 1265.91844
+  tps: 1120.15735
+  dtps: 1.58394
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1288.02167
-  tps: 1149.44318
-  dtps: 1.82083
+  dps: 1290.58383
+  tps: 1151.61485
+  dtps: 1.7905
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1260.16467
-  tps: 1121.28002
-  dtps: 1.609
+  dps: 1263.00867
+  tps: 1123.79363
+  dtps: 1.61083
  }
 }
 dps_results: {
@@ -339,17 +339,17 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 772.75683
-  tps: 660.33121
-  dtps: 1.11767
+  dps: 772.90167
+  tps: 660.47729
+  dtps: 1.1175
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 758.13383
-  tps: 645.49949
-  dtps: 1.1825
+  dps: 757.93833
+  tps: 645.20764
+  dtps: 1.18217
  }
 }
 dps_results: {
@@ -363,17 +363,17 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1287.96717
-  tps: 1142.98222
-  dtps: 1.72833
+  dps: 1292.1275
+  tps: 1147.18719
+  dtps: 1.79433
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1262.32783
-  tps: 1116.96185
-  dtps: 1.49333
+  dps: 1266.01333
+  tps: 1120.58735
+  dtps: 1.641
  }
 }
 dps_results: {
@@ -387,17 +387,17 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 769.50783
-  tps: 651.78486
-  dtps: 0.7045
+  dps: 768.60583
+  tps: 650.85405
+  dtps: 0.54667
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 759.67817
-  tps: 642.05642
-  dtps: 0.82633
+  dps: 759.638
+  tps: 641.92324
+  dtps: 0.73767
  }
 }
 dps_results: {
@@ -411,8 +411,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1269.20567
-  tps: 1122.60561
-  dtps: 1.53167
+  dps: 1268.7185
+  tps: 1122.29848
+  dtps: 1.66167
  }
 }

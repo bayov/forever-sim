@@ -233,6 +233,8 @@ const (
 
 	SpellFlagNoDragonbreathChili // Under Forever its landed melee hits don't roll Dragonbreath Chili: a proc hit, which the chili's aura (no Can Proc From Procs) doesn't hear (the Seal of Righteousness proc; user ruling 2026-12-23, Forever's Warcraft Logs: 0 of 319 eligible hits against 10 of 337 Seal of Command hits)
 
+	SpellFlagMagicGCD // Under Forever its GCD is hasted as a spell's though the sim gives its cast no school: a magic spell in the client (a non-physical school, no melee or ranged damage class) that only applies a buff or an effect, such as Water Shield, Hunter's Mark or Innervate (see hasSpellGCD; user ruling 2026-12-23, Forever's Warcraft Logs)
+
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1
 	SpellFlagAgentReserved2

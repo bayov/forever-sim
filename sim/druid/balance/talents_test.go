@@ -146,6 +146,86 @@ func TestBalanceEclipse(t *testing.T) {
 	}
 }
 
+// TestEclipseChargesAtCast checks that under Forever a Wrath gives its Eclipse charges when its
+// cast ends, from its hit roll, before the bolt lands (user ruling 2026-12-23, Forever's Warcraft
+// Logs), that the Starfire cast right behind it is the shorter one and spends a charge, and that
+// a Wrath that misses gives none.
+func TestEclipseChargesAtCast(t *testing.T) {
+	sim, moonkin := newMoonkinSim(t, P1Talents)
+	if moonkin.Talents.Eclipse != 3 {
+		t.Fatalf("Eclipse %d/3 in the build, want 3", moonkin.Talents.Eclipse)
+	}
+	moonkin.DistanceFromTarget = 30
+	target := sim.GetTargetUnit(0)
+	eclipse := moonkin.EclipseAura
+	advance := func(until time.Duration) {
+		sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+		for sim.CurrentTime < until && !sim.Step() {
+		}
+	}
+	wrath := topRank(moonkin.Wrath)
+	starfire := topRank(moonkin.Starfire)
+	base := starfire.DefaultCast.CastTime
+
+	wrath.BonusHitRating += 100 * core.SpellHitRatingPerHitChance
+	start := sim.CurrentTime
+	wrath.Cast(sim, target)
+	castEnd := start + wrath.CurCast.CastTime
+	if wrath.TravelTime() < time.Second {
+		t.Fatalf("Wrath travels %s, want a travel time to test", wrath.TravelTime())
+	}
+	advance(castEnd + time.Millisecond)
+	if !eclipse.IsActive() || eclipse.GetStacks() != 2 {
+		t.Fatalf("at the Wrath's cast end Eclipse is up %v with %d charges, want 2 before the bolt lands", eclipse.IsActive(), eclipse.GetStacks())
+	}
+	if got := starfire.DefaultCast.CastTime; got != base-500*time.Millisecond {
+		t.Errorf("Starfire behind the Wrath casts in %s, want %s", got, base-500*time.Millisecond)
+	}
+	advance(castEnd + wrath.TravelTime() + 10*time.Millisecond)
+	if got := eclipse.GetStacks(); got != 2 {
+		t.Errorf("the Wrath's impact left %d charges, want 2 (no more at the impact)", got)
+	}
+
+	moonkin.SetGCDTimer(sim, sim.CurrentTime)
+	sfStart := sim.CurrentTime
+	starfire.Cast(sim, target)
+	advance(sfStart + starfire.CurCast.CastTime + time.Millisecond)
+	if got := eclipse.GetStacks(); got != 1 {
+		t.Errorf("after the Starfire Eclipse has %d charges, want 1", got)
+	}
+
+	eclipse.Deactivate(sim)
+	wrath.BonusHitRating -= 300 * core.SpellHitRatingPerHitChance
+	moonkin.SetGCDTimer(sim, sim.CurrentTime)
+	start = sim.CurrentTime
+	wrath.Cast(sim, target)
+	advance(start + wrath.CurCast.CastTime + wrath.TravelTime() + 10*time.Millisecond)
+	if eclipse.IsActive() {
+		t.Errorf("a Wrath that missed gave Eclipse %d charges, want none", eclipse.GetStacks())
+	}
+}
+
+// TestInnervateHastedGCD checks that under Forever haste shortens Innervate's GCD (Nature in the
+// client; user ruling 2026-12-23, Forever's Warcraft Logs: 1.25 to 1.30s with Warchief's
+// Blessing), while Moonkin Form's (physical) stays 1.5s.
+func TestInnervateHastedGCD(t *testing.T) {
+	sim, moonkin := newMoonkinSim(t, P1Talents)
+	moonkin.MultiplyCastSpeed(1.15)
+	for _, c := range []struct {
+		name  string
+		spell *druid.DruidSpell
+		want  time.Duration
+	}{{"Innervate", moonkin.Innervate, 1304 * time.Millisecond}, {"Moonkin Form", moonkin.MoonkinForm, core.GCDDefault}} {
+		moonkin.SetGCDTimer(sim, sim.CurrentTime)
+		if !c.spell.Cast(sim, &moonkin.Unit) {
+			t.Fatalf("%s not cast", c.name)
+		}
+		if got := moonkin.GCD.ReadyAt() - sim.CurrentTime; got != c.want {
+			t.Errorf("%s with 15%% haste: GCD %s, want %s", c.name, got, c.want)
+		}
+	}
+}
+
 // TestClearcastingMidCast checks that a Starfire that started before Clearcasting procs pays
 // its full mana cost and leaves Clearcasting up for the next spell.
 func TestClearcastingMidCast(t *testing.T) {

@@ -116,7 +116,7 @@ func (shaman *Shaman) registerNewLightningShieldSpell(rank int) {
 		ActionID:  core.ActionID{SpellID: spellId},
 		SpellCode: SpellCode_ShamanLightningShield,
 		ProcMask:  core.ProcMaskEmpty,
-		Flags:     core.SpellFlagAPL | SpellFlagShaman | SpellFlagLightning,
+		Flags:     core.SpellFlagAPL | SpellFlagShaman | SpellFlagLightning | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 
 		RequiredLevel: level,
 		Rank:          rank,

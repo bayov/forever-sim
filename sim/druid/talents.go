@@ -283,7 +283,13 @@ func (druid *Druid) applyNaturesGrace() {
 }
 
 // Eclipse (408248, 408255): each Wrath that lands gives 2 charges, at most 4, for 15 sec.
-// Each charge takes 0.17, 0.33 or 0.5 sec off one Starfire's cast. Since hotfix push 114344 it
+// Each charge takes 0.17, 0.33 or 0.5 sec off one Starfire's cast. Under Forever the charges come
+// when the Wrath is cast, from its hit roll, not when the bolt lands (user ruling 2026-12-23,
+// Forever's Warcraft Logs: 95 of 95 landed Wraths with over 150 ms of travel put the buff up
+// within 60 ms of the cast, 8 of 8 misses gave none, and the raw logs show 339 at the cast only
+// and 0 at the impact only, where Nature's Grace in the same fights waits for the impact; as
+// wowsims/forever has it). Before, the sim gave them when the Wrath landed (its proc flag is a
+// magic damage hit), so a Starfire begun while a Wrath flew kept its full cast. Since hotfix push 114344 it
 // also gives Wrath 7, 13 or 20% crit at all times (its new effect 4, row 1375522: aura 107, misc 7,
 // Wrath's class mask 1).
 func (druid *Druid) applyEclipse() {
@@ -320,22 +326,31 @@ func (druid *Druid) applyEclipse() {
 		},
 		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
 			// A charge goes with the Starfire it made shorter. One that started before the
-			// charges came (a Wrath landing mid-cast) keeps them for the next.
+			// charges came (outside Forever, a Wrath landing mid-cast) keeps them for the next.
 			if spell.SpellCode == SpellCode_DruidStarfire && sim.CurrentTime-spell.CurCast.CastTime >= aura.StartedAt() {
 				aura.RemoveStack(sim)
 			}
 		},
 	})
 
+	// Under Forever Wrath's cast gives them (newWrathSpellConfig).
+	if druid.Env.IsForever() {
+		return
+	}
 	core.MakePermanent(druid.RegisterAura(core.Aura{
 		Label: "Eclipse Trigger",
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 			if spell.SpellCode == SpellCode_DruidWrath && result.Landed() {
-				druid.EclipseAura.Activate(sim)
-				druid.EclipseAura.SetStacks(sim, min(druid.EclipseAura.MaxStacks, druid.EclipseAura.GetStacks()+2))
+				druid.gainEclipseCharges(sim)
 			}
 		},
 	}))
+}
+
+// gainEclipseCharges gives the 2 charges a Wrath that lands brings, at most 4.
+func (druid *Druid) gainEclipseCharges(sim *core.Simulation) {
+	druid.EclipseAura.Activate(sim)
+	druid.EclipseAura.SetStacks(sim, min(druid.EclipseAura.MaxStacks, druid.EclipseAura.GetStacks()+2))
 }
 
 // Savage Fury: 5% a point more damage from Claw, Rake and Shred, and from Rake's bleed (two

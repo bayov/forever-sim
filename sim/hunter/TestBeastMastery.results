@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestBeastMastery-Phase1-StatWeights-Default"
  value: {
   weights: 0
-  weights: 0.80962
+  weights: 0.79993
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.02018
-  weights: 6.20616
-  weights: 10.58032
+  weights: 0.02027
+  weights: 6.06988
+  weights: 10.43159
   weights: 0
   weights: 0
   weights: 0
@@ -77,7 +77,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.24455
+  weights: 0.24439
   weights: 0
   weights: 0
   weights: 0
@@ -115,16 +115,16 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1171.226
-  tps: 912.79277
+  dps: 1171.81417
+  tps: 912.59389
   dtps: 1.74
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1176.35667
-  tps: 917.057
+  dps: 1176.1965
+  tps: 916.67097
   dtps: 1.74
  }
 }
@@ -155,16 +155,16 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1201.0495
-  tps: 935.85575
+  dps: 1199.35233
+  tps: 934.08726
   dtps: 1.77233
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1194.117
-  tps: 928.4607
+  dps: 1193.1795
+  tps: 927.56102
   dtps: 1.77233
  }
 }
@@ -187,8 +187,8 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-General'sChainGloves-16571"
  value: {
-  dps: 1190.39267
-  tps: 928.67952
+  dps: 1191.49183
+  tps: 929.47565
   dtps: 1.74
  }
 }
@@ -203,32 +203,32 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1196.31083
-  tps: 932.49171
+  dps: 1196.12417
+  tps: 932.42281
   dtps: 1.77233
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1177.55183
-  tps: 917.78984
+  dps: 1176.24583
+  tps: 915.5629
   dtps: 1.74
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1171.226
-  tps: 912.79277
+  dps: 1171.81417
+  tps: 912.59389
   dtps: 1.74
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1176.35667
-  tps: 917.057
+  dps: 1176.1965
+  tps: 916.67097
   dtps: 1.74
  }
 }
@@ -251,24 +251,24 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-Marshal'sChainGrips-16463"
  value: {
-  dps: 1190.39267
-  tps: 928.67952
+  dps: 1191.49183
+  tps: 929.47565
   dtps: 1.74
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1119.92983
-  tps: 867.76045
+  dps: 1119.354
+  tps: 865.95896
   dtps: 1.68983
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 1191.099
-  tps: 926.09915
+  dps: 1192.4265
+  tps: 927.75306
   dtps: 1.77233
  }
 }
@@ -283,8 +283,8 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1206.97683
-  tps: 942.06057
+  dps: 1205.29633
+  tps: 940.30429
   dtps: 1.77233
  }
 }
@@ -299,32 +299,32 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1191.45817
-  tps: 930.01438
+  dps: 1187.21733
+  tps: 925.30587
   dtps: 1.7485
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Average-Default"
  value: {
-  dps: 1202.42223
-  tps: 935.15779
+  dps: 1202.28342
+  tps: 935.0161
   dtps: 1.72696
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1217.94533
-  tps: 963.74158
+  dps: 1216.38
+  tps: 962.8637
   dtps: 1.76517
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1196.4945
-  tps: 942.30217
+  dps: 1194.948
+  tps: 941.42429
   dtps: 1.74333
  }
 }
@@ -339,16 +339,16 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 763.12883
-  tps: 561.12673
+  dps: 762.78767
+  tps: 560.79741
   dtps: 1.92933
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 739.20733
-  tps: 537.594
+  dps: 739.03967
+  tps: 536.91839
   dtps: 1.91267
  }
 }
@@ -363,16 +363,16 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1226.09383
-  tps: 960.6982
+  dps: 1225.31667
+  tps: 960.75001
   dtps: 1.76533
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1204.60333
-  tps: 939.25879
+  dps: 1203.82683
+  tps: 939.3106
   dtps: 1.74333
  }
 }
@@ -387,16 +387,16 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 770.40283
-  tps: 560.48141
+  dps: 770.20533
+  tps: 560.17582
   dtps: 1.9305
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 750.1465
-  tps: 540.24998
+  dps: 749.05333
+  tps: 539.16098
   dtps: 1.88317
  }
 }
@@ -411,8 +411,8 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1198.92183
-  tps: 933.36486
+  dps: 1198.61267
+  tps: 933.593
   dtps: 1.77233
  }
 }

@@ -132,7 +132,7 @@ func (shaman *Shaman) registerTotemicRecallSpell() {
 	manaMetrics := shaman.NewManaMetrics(actionID)
 	shaman.TotemicRecall = shaman.RegisterSpell(core.SpellConfig{
 		ActionID: actionID,
-		Flags:    SpellFlagShaman | core.SpellFlagAPL,
+		Flags:    SpellFlagShaman | core.SpellFlagAPL | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 
 		RequiredLevel: 20,
 
@@ -172,7 +172,7 @@ func (shaman *Shaman) registerTotemicProjectionSpell() {
 	}
 	shaman.TotemicProjection = shaman.RegisterSpell(core.SpellConfig{
 		ActionID: core.ActionID{SpellID: 437009},
-		Flags:    SpellFlagShaman | core.SpellFlagAPL,
+		Flags:    SpellFlagShaman | core.SpellFlagAPL | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 
 		RequiredLevel: 22,
 

@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestLoneWolf-Phase1-StatWeights-Default"
  value: {
   weights: 0
-  weights: 0.92996
+  weights: 0.93189
   weights: 0
   weights: 0
   weights: 0
@@ -67,17 +67,17 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.00325
+  weights: 0.00326
   weights: 0
-  weights: 11.48377
-  weights: 0
-  weights: 0
+  weights: 11.45573
   weights: 0
   weights: 0
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.31247
+  weights: 0
+  weights: 0
+  weights: 0.31262
   weights: 0
   weights: 0
   weights: 0
@@ -115,17 +115,17 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1202.81083
-  tps: 1229.08208
-  dtps: 1.99467
+  dps: 1203.31683
+  tps: 1229.60135
+  dtps: 1.99483
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1198.7265
-  tps: 1225.07977
-  dtps: 1.7575
+  dps: 1200.21867
+  tps: 1226.57897
+  dtps: 1.757
  }
 }
 dps_results: {
@@ -155,17 +155,17 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1223.24683
-  tps: 1249.7585
-  dtps: 1.78783
+  dps: 1223.686
+  tps: 1250.19681
+  dtps: 1.7875
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1214.19467
-  tps: 1240.70917
-  dtps: 1.78783
+  dps: 1214.61167
+  tps: 1241.12336
+  dtps: 1.7875
  }
 }
 dps_results: {
@@ -187,9 +187,9 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-General'sChainGloves-16571"
  value: {
-  dps: 1209.45517
-  tps: 1235.84001
-  dtps: 1.6745
+  dps: 1210.55783
+  tps: 1236.94454
+  dtps: 1.67417
  }
 }
 dps_results: {
@@ -203,33 +203,33 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1221.05333
-  tps: 1247.57036
-  dtps: 1.7045
+  dps: 1220.091
+  tps: 1246.60904
+  dtps: 1.78733
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1192.6185
-  tps: 1219.06164
-  dtps: 1.511
+  dps: 1191.37517
+  tps: 1217.81732
+  dtps: 1.51117
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1202.81083
-  tps: 1229.08208
-  dtps: 1.99467
+  dps: 1203.31683
+  tps: 1229.60135
+  dtps: 1.99483
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1198.7265
-  tps: 1225.07977
-  dtps: 1.7575
+  dps: 1200.21867
+  tps: 1226.57897
+  dtps: 1.757
  }
 }
 dps_results: {
@@ -251,24 +251,24 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-Marshal'sChainGrips-16463"
  value: {
-  dps: 1209.45517
-  tps: 1235.84001
-  dtps: 1.6745
+  dps: 1210.55783
+  tps: 1236.94454
+  dtps: 1.67417
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1177.19083
-  tps: 1203.16874
-  dtps: 1.89233
+  dps: 1177.34067
+  tps: 1203.30682
+  dtps: 1.80917
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 1208.0975
-  tps: 1234.60471
+  dps: 1206.77233
+  tps: 1233.28827
   dtps: 1.78783
  }
 }
@@ -283,9 +283,9 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1231.163
-  tps: 1257.67643
-  dtps: 1.78783
+  dps: 1231.6285
+  tps: 1258.1378
+  dtps: 1.7875
  }
 }
 dps_results: {
@@ -299,33 +299,33 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1228.06033
-  tps: 1254.49034
-  dtps: 1.21133
+  dps: 1228.95233
+  tps: 1255.38174
+  dtps: 1.21117
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Average-Default"
  value: {
-  dps: 1228.33954
-  tps: 1254.7037
-  dtps: 1.714
+  dps: 1228.27207
+  tps: 1254.63603
+  dtps: 1.71395
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-lw-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1272.45367
-  tps: 1298.9746
+  dps: 1271.82567
+  tps: 1298.33895
   dtps: 1.88383
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-lw-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1243.25083
-  tps: 1269.77682
-  dtps: 1.788
+  dps: 1243.371
+  tps: 1269.89089
+  dtps: 1.78767
  }
 }
 dps_results: {
@@ -339,17 +339,17 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-lw-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 733.914
-  tps: 748.70816
-  dtps: 1.73
+  dps: 733.941
+  tps: 748.73532
+  dtps: 1.72983
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-lw-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 713.39383
-  tps: 728.19634
-  dtps: 1.62667
+  dps: 713.55333
+  tps: 728.35599
+  dtps: 1.6265
  }
 }
 dps_results: {
@@ -363,17 +363,17 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-lw-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1265.01967
-  tps: 1291.53022
+  dps: 1267.14117
+  tps: 1293.65269
   dtps: 1.884
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-lw-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1236.66867
-  tps: 1263.18169
-  dtps: 1.78783
+  dps: 1237.16683
+  tps: 1263.67655
+  dtps: 1.7875
  }
 }
 dps_results: {
@@ -387,16 +387,16 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-lw-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 730.30483
-  tps: 745.09781
+  dps: 730.15217
+  tps: 744.9469
   dtps: 1.792
  }
 }
 dps_results: {
  key: "TestLoneWolf-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-lw-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 709.245
-  tps: 724.03579
+  dps: 708.91433
+  tps: 723.70571
   dtps: 1.80983
  }
 }
@@ -411,8 +411,8 @@ dps_results: {
 dps_results: {
  key: "TestLoneWolf-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1235.9035
-  tps: 1262.39031
-  dtps: 1.78783
+  dps: 1236.74733
+  tps: 1263.24011
+  dtps: 1.7875
  }
 }
