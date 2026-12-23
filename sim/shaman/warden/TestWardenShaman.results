@@ -50,7 +50,7 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestWardenShaman-Phase1-StatWeights-Default"
  value: {
-  weights: 0.18542
+  weights: 0.17931
   weights: 0
   weights: 0
   weights: 0
@@ -67,7 +67,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.08428
+  weights: 0.0815
   weights: 0
   weights: 0
   weights: 0
@@ -99,315 +99,315 @@ stat_weights_results: {
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 247.11917
-  tps: 476.15256
+  dps: 243.8635
+  tps: 471.91402
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Champion'sStormcaller"
  value: {
-  dps: 258.55467
-  tps: 496.80433
+  dps: 255.17633
+  tps: 492.40583
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Champion'sThunderfist"
  value: {
-  dps: 243.9155
-  tps: 481.12059
+  dps: 241.0715
+  tps: 477.4167
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Champion'sWartide"
  value: {
-  dps: 236.55683
-  tps: 465.36426
+  dps: 233.77233
+  tps: 461.74054
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 244.86867
-  tps: 483.91098
+  dps: 242.04417
+  tps: 480.23131
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 224.68517
-  tps: 444.90375
+  dps: 222.074
+  tps: 441.50063
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 241.25233
-  tps: 472.34655
+  dps: 238.34567
+  tps: 468.56472
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 226.8135
-  tps: 444.55527
+  dps: 223.97717
+  tps: 440.85969
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 224.68517
-  tps: 444.90375
+  dps: 222.074
+  tps: 441.50063
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 258.3435
-  tps: 494.71411
+  dps: 254.81383
+  tps: 490.11639
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 253.07433
-  tps: 496.21321
+  dps: 250.09583
+  tps: 492.33394
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 244.12
-  tps: 479.2502
+  dps: 241.19983
+  tps: 475.44903
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 410.8325
-  tps: 833.65297
+  dps: 405.845
+  tps: 827.15828
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 247.11917
-  tps: 476.15256
+  dps: 243.8635
+  tps: 471.91402
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 243.9155
-  tps: 481.12059
+  dps: 241.0715
+  tps: 477.4167
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 236.55683
-  tps: 465.36426
+  dps: 233.77233
+  tps: 461.74054
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 227.74367
-  tps: 447.23338
+  dps: 225.01033
+  tps: 443.67571
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 244.59517
-  tps: 475.94129
+  dps: 241.62833
+  tps: 472.07888
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 271.14833
-  tps: 519.77386
+  dps: 267.72217
+  tps: 515.31025
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheEarthfury"
  value: {
-  dps: 244.646
-  tps: 472.60987
+  dps: 241.5105
+  tps: 468.52855
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheEarthshatterer"
  value: {
-  dps: 244.7335
-  tps: 468.30517
+  dps: 241.439
+  tps: 464.01601
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheFiveThunders"
  value: {
-  dps: 264.96417
-  tps: 509.23504
+  dps: 261.53983
+  tps: 504.78
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 266.08233
-  tps: 511.31529
+  dps: 262.658
+  tps: 506.86025
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 283.37633
-  tps: 539.67752
+  dps: 279.40617
+  tps: 534.50534
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 264.1575
-  tps: 518.13501
+  dps: 261.09267
+  tps: 514.13967
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-TheTenStorms"
  value: {
-  dps: 259.2225
-  tps: 501.71757
+  dps: 255.973
+  tps: 497.48539
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 234.33983
-  tps: 454.22795
+  dps: 231.37083
+  tps: 450.36301
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 220.97533
-  tps: 436.95518
+  dps: 218.36417
+  tps: 433.55205
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 258.3435
-  tps: 494.71411
+  dps: 254.81383
+  tps: 490.11639
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 253.07433
-  tps: 496.21321
+  dps: 250.09583
+  tps: 492.33394
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-AllItems-Warlord'sWartide"
  value: {
-  dps: 244.12
-  tps: 479.2502
+  dps: 241.19983
+  tps: 475.44903
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Average-Default"
  value: {
-  dps: 220.28525
-  tps: 434.1259
+  dps: 217.68894
+  tps: 430.74513
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Orc-blank-Default-default-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 137.32017
-  tps: 291.69764
+  dps: 134.72467
+  tps: 288.31763
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Orc-blank-Default-default-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 128.2485
-  tps: 280.02816
+  dps: 125.64483
+  tps: 276.63494
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Orc-blank-Default-default-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 156.47583
-  tps: 358.61638
+  dps: 153.44833
+  tps: 354.67106
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Orc-blank-Default-default-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 53.86433
-  tps: 84.71696
+  dps: 52.63933
+  tps: 83.12409
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Orc-blank-Default-default-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 45.20883
-  tps: 73.17946
+  dps: 43.9835
+  tps: 71.58659
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Orc-blank-Default-default-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 94.87
-  tps: 209.02588
+  dps: 93.50083
+  tps: 207.2434
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Troll-blank-Default-default-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 135.49667
-  tps: 286.83908
+  dps: 132.949
+  tps: 283.52441
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Troll-blank-Default-default-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 128.676
-  tps: 281.72612
+  dps: 126.1325
+  tps: 278.41583
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Troll-blank-Default-default-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 156.04583
-  tps: 357.9619
+  dps: 153.10083
+  tps: 354.12171
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Troll-blank-Default-default-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 53.81433
-  tps: 84.82545
+  dps: 52.6185
+  tps: 83.26756
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Troll-blank-Default-default-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 45.1105
-  tps: 73.12957
+  dps: 43.91583
+  tps: 71.57168
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-Settings-Troll-blank-Default-default-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 93.455
-  tps: 205.48533
+  dps: 92.12833
+  tps: 203.75677
  }
 }
 dps_results: {
  key: "TestWardenShaman-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 206.33167
-  tps: 413.25859
+  dps: 204.12833
+  tps: 410.39066
  }
 }

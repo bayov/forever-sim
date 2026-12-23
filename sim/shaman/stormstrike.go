@@ -28,21 +28,20 @@ const StormstrikeForeverBonus = 1.2
 // StormstrikeWeaponDamagePercent is the share of normalized weapon damage the strike deals.
 const StormstrikeWeaponDamagePercent = 1.0
 
-// StormstrikeSpeed is the speed Forever's Stormstrike multiplies AP / 14 by.
+// StormstrikeSpeed is the speed Forever's Stormstrike multiplies AP / 14 by: the weapon type's
+// standard normalized speed, 3.3 for a two-hander, 2.4 for a one-hander and 1.7 for a dagger, as
+// for every other normalized-speed ability (user ruling 2026-12-23, Forever's Warcraft Logs).
 //
 // Forever's spell data says "Normalized Weapon Damage" (Classic's says "Deal Weapon Damage"),
 // so the bonus is AP / 14 times a fixed speed for the weapon type instead of the weapon's own
-// speed. Beta tests on a level 30 Orc hit harder than the usual 3.3 for two-handers and 2.4 for
-// one-handers, and fit 3.6 and 2.7 (see shaman_audit.md 4.1). That's 0.3 more than the usual
-// normalized speed.
-//
-// Daggers don't follow that rule. 27 Stormstrikes with Poniard fit 1.79 +- 0.02, where 1.7 +
-// 0.3 would be 2.0 (beta_results.txt, 2026-10-11). So daggers get 1.8.
+// speed. The game's standard speeds were 3.6 / 2.6 / 1.8 until Dec 3-4 and are 3.3 / 2.4 / 1.7
+// since. The sim gave Stormstrike 3.6 / 2.7 / 1.8 as its own rule, from the beta and the user's
+// logs of Nov 5 to Dec 2 (two-handers 3.55 to 3.61), all before the change. The same character's
+// Brain Hacker read 3.56 (1,712 hits) before Dec 4 and 3.31 (1,916) after, every two-hander Dec 4
+// to 13 3.31 (2,709 hits, 9 players), and Warcraft Logs of Dec 21-22 3.28 +- 0.04. One-handers
+// and daggers since Dec 4 are not measured. wowsims/forever uses the plain normalized damage.
 func StormstrikeSpeed(weapon *core.Weapon) float64 {
-	if weapon.NormalizedSwingSpeed == 1.7 {
-		return 1.8
-	}
-	return weapon.NormalizedSwingSpeed + 0.3
+	return weapon.NormalizedSwingSpeed
 }
 
 func (shaman *Shaman) registerStormstrikeSpell() {

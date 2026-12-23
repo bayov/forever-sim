@@ -69,21 +69,14 @@ func (shaman *Shaman) newEarthShockSpellConfig(rank int, shockTimer *core.Timer)
 		shockTimer,
 	)
 
-	// Earth Shock is binary, so a target's resistance makes it miss in full more often. Under
-	// Classic it never loses part of its damage.
-	//
-	// Under Forever a binary spell that lands still rolls a partial resist. The beta's Elder Cloud
-	// Serpents fully resisted 3 of 9 Earth Shocks (logged RESIST) and took 30% off every one that
-	// landed, as they did with our other Nature spells, where no orb or Lightning Bolt was fully
-	// resisted (shaman_audit.md 5.2 and 7.8). wowsims/forever's logs show the same (78adad9607).
-	//
-	// EV-0142 (live realms, 2026-11-19 to 21) has binary spells take no partial when they land,
-	// Earth Shock 0 of 310 against 306.6 expected, and the sim now does that for the others. Earth
-	// Shock keeps the partial here, since it rests on the user's own beta log; the user decides.
+	// Earth Shock is binary: a target's resistance makes it miss in full more often, and one that
+	// lands is never partly resisted, under Forever too (user ruling 2026-12-23, Forever's Warcraft
+	// Logs). 0 partials in about 6,200 Earth Shocks; on Nature-resisting targets, where Lightning
+	// Bolt and Chain Lightning were partly resisted 251 times in 280, Earth Shock was resisted in
+	// full 3 times and landed whole 4 times. The user's log of 2026-11-08 had 77 whole, 0 partial
+	// and 31 resisted, and wowsims/forever's EV-0142 0 partials in 310. Until then it rolled a
+	// partial once it landed, from the beta's Elder Cloud Serpents (all 6 that landed partial).
 	spell.Flags |= core.SpellFlagBinary
-	if shaman.Env.IsForever() {
-		spell.Flags |= core.SpellFlagBinaryPartialResist
-	}
 
 	spell.SpellCode = SpellCode_ShamanEarthShock
 	spell.RequiredLevel = level
