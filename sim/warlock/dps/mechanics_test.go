@@ -166,6 +166,47 @@ func TestWarlockBaneOfAgonyKeepsItsSnapshot(t *testing.T) {
 	runSim(sim)
 }
 
+// TestWarlockBaneOfAgonyRampByTime checks that under Forever Bane of Agony's base steps by elapsed
+// thirds of its 24 sec, not by tick number, so Wrack's added ticks leave the steps where they were
+// (user ruling 2026-12-23, Forever's Warcraft Logs: a tick at 8 s still low and at 9 s mid, the
+// second step at 16/17 s). Two Wracks run through the second to the eighteenth second, so the bane
+// ticks every second there and its 4th tick comes at 7 s, its 8th at 11 s. A recast starts it over.
+func TestWarlockBaneOfAgonyRampByTime(t *testing.T) {
+	sim, lock := newWarlockSim(t, "00000000000000001", &proto.WarlockOptions{})
+	target := lock.CurrentTarget
+	agony := last(lock.BaneOfAgony)
+	dot := agony.Dot(target)
+	base := func() float64 {
+		return dot.SnapshotBaseDamage - dot.BonusCoefficient*agony.GetBonusDamage(target)
+	}
+
+	first := 0.0
+	at(sim, 0.5, func(sim *core.Simulation) {
+		lock.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
+		castNow(t, sim, lock, agony)
+	})
+	at(sim, 2.6, func(sim *core.Simulation) { first = base() })
+	at(sim, 6.6, func(sim *core.Simulation) { castNow(t, sim, lock, lock.Wrack) })
+	at(sim, 12.7, func(sim *core.Simulation) { castNow(t, sim, lock, lock.Wrack) })
+	for _, c := range []struct {
+		seconds float64 // just after the tick at elapsed seconds - 0.6
+		want    float64 // the base as a share of the first tick's
+	}{{8.6, 1}, {9.6, 2}, {16.6, 2}, {17.6, 3}, {24.6, 3}} {
+		at(sim, c.seconds, func(sim *core.Simulation) {
+			if got := base() / first; math.Abs(got-c.want) > 1e-9 {
+				t.Errorf("at %.1fs (tick %d): Bane of Agony's base is %.3f of its first tick's, want %.0f", c.seconds, dot.TickCount, got, c.want)
+			}
+		})
+	}
+	at(sim, 26, func(sim *core.Simulation) { castNow(t, sim, lock, agony) })
+	at(sim, 28.1, func(sim *core.Simulation) {
+		if got := base() / first; math.Abs(got-1) > 1e-9 {
+			t.Errorf("after a recast: Bane of Agony's base is %.3f of its first tick's, want 1", got)
+		}
+	})
+	runSim(sim)
+}
+
 // TestWarlockSiphonLifePartialResists checks that under Forever Siphon Life's ticks are partly
 // resisted in tenths like the other damage over time spells, not resisted whole on the cast (user
 // ruling 2026-12-22: 9 of its ticks on resisting mobs lost exactly 9 to 10%).
