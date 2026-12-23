@@ -11,7 +11,9 @@ func (warlock *Warlock) makeFelhunter() *WarlockPet {
 		Name:                 "Felhunter",
 		ManaPerIntellect:     11.5,
 		MP5PerOwnerIntellect: 0.10,
-		APPerStrength:        2,
+		// Outside Forever only: under Forever its attack power is the other demons' fixed one
+		// (foreverDemonAttackPower, 283 at 60 in our logs, user ruling 2026-12-23).
+		APPerStrength: 2,
 		// The pet model sheet's (wowsims/forever pets.go); the Felhunter's melee is unmeasured.
 		DamageMultiplier: 0.8,
 	}
