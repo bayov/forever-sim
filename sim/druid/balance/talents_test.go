@@ -81,14 +81,14 @@ func TestBalanceRankValues(t *testing.T) {
 	}
 }
 
-// TestBalanceWrathRankTuning checks the report assumption the user ruled on 2026-10-15: Wrath
-// rank 8 deals 8.5% more than the client's 91.57 to 102.43, and rank 7 is unchanged.
+// TestBalanceWrathRankTuning checks that Wrath rank 8 deals the client's 91.57 to 102.43 at 60 (user
+// ruling 2026-12-23, Forever's Warcraft Logs; x1.085 from 2026-10-15), as rank 7 deals its own.
 func TestBalanceWrathRankTuning(t *testing.T) {
 	for _, c := range []struct {
 		rank      int
 		low, high float64
 	}{
-		{8, 91.57 * 1.085, 102.43 * 1.085},
+		{8, 91.57, 102.43},
 		{7, 69.34, 77.46},
 	} {
 		low, high := druid.WrathBaseDamageAt(c.rank, 60)

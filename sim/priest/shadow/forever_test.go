@@ -181,14 +181,14 @@ func TestDownrankCoefficient(t *testing.T) {
 	}
 }
 
-// TestSmiteRankTuning checks the report assumption the user ruled on 2026-10-15: Smite rank 8
-// deals 9% more than the client's 166.62 to 186.38, and rank 7 is unchanged.
+// TestSmiteRankTuning checks that Smite rank 8 deals the client's 166.62 to 186.38 at 60 (user
+// ruling 2026-12-23, Forever's Warcraft Logs; x1.09 from 2026-10-15), as rank 7 deals its own.
 func TestSmiteRankTuning(t *testing.T) {
 	for _, c := range []struct {
 		rank      int
 		low, high float64
 	}{
-		{8, 166.62 * 1.09, 186.38 * 1.09},
+		{8, 166.62, 186.38},
 		{7, 123.74, 139.26},
 	} {
 		low, high := priest.SmiteBaseDamageAt(c.rank, 60)

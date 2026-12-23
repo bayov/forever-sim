@@ -21,11 +21,6 @@ var WrathManaCost = [WrathRanks + 1]float64{0, 10, 20, 40, 50, 70, 80, 100, 120}
 var WrathCastTime = [WrathRanks + 1]int{0, 1500, 1700, 2000, 2000, 2000, 2000, 2000, 2000}
 var WrathLevel = [WrathRanks + 1]int{0, 1, 6, 14, 22, 30, 38, 46, 54}
 
-// Report assumption druid_wrath8_tuning, user ruling 2026-10-15: rank 8's base damage x1.085,
-// half the raise that would bring it to the level 30 rank's 0.42 of Era (beta build 70291
-// retuned ranks 1 to 5 only, and the higher ranks keep 0.34 to 0.36).
-const WrathRank8DamageScale = 1.085
-
 func (druid *Druid) registerWrathSpell() {
 	druid.Wrath = make([]*DruidSpell, WrathRanks+1)
 
@@ -38,15 +33,13 @@ func (druid *Druid) registerWrathSpell() {
 	}
 }
 
-// WrathBaseDamageAt is a rank's damage range at a level, before spell power.
+// WrathBaseDamageAt is a rank's damage range at a level, before spell power. Rank 8 deals the
+// client's 92 to 102 at 60 (user ruling 2026-12-23, Forever's Warcraft Logs: 4,728 hits from 50
+// players read x0.996 [0.989, 1.012] of it, in and out of Moonkin Form); it was x1.085 since
+// 2026-10-15.
 func WrathBaseDamageAt(rank int, level int32) (float64, float64) {
 	low := WrathScaling[rank].At(WrathBaseDamage[rank][0], level)
 	high := WrathScaling[rank].At(WrathBaseDamage[rank][1], level)
-	if rank == 8 {
-		scale := core.Assume("druid_wrath8_tuning", WrathRank8DamageScale) // DPS Report assumption knob
-		low *= scale
-		high *= scale
-	}
 	return low, high
 }
 

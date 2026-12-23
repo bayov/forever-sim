@@ -400,8 +400,8 @@ func TestMageAreaCoefficientsAndCombustion(t *testing.T) {
 }
 
 // Ice Lance takes 0.11 of spell power on every rank (wowsims/forever's EV-0171 logs, user ruling
-// 2026-11-22, replacing SoD's 0.429), and Frostbolt rank 10 deals 4% more than the client (rank 9 is
-// unchanged; user ruling 2026-10-15).
+// 2026-11-22, replacing SoD's 0.429), and Frostbolt ranks 9 and 10 deal the client's damage (rank 10 was
+// x1.04 from 2026-10-15 until the user's ruling of 2026-12-23, Forever's Warcraft Logs).
 func TestMageRankTuning(t *testing.T) {
 	_, mage := newMageSim(t, "--05350003010130122")
 	for rank, spell := range mage.IceLance {
@@ -419,7 +419,7 @@ func TestMageRankTuning(t *testing.T) {
 		rank      int
 		low, high float64
 	}{
-		{10, 382.44 * 1.04, 412.76 * 1.04},
+		{10, 382.44, 412.76}, // the client's, user ruling 2026-12-23 (Forever's Warcraft Logs)
 		{9, 305.42, 331.38},
 	} {
 		low, high := FrostboltBaseDamageAt(c.rank, 60)

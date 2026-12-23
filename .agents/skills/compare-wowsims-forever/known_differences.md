@@ -173,7 +173,7 @@ Totem's rate (theirs 2.425 s, ours 2.5 s, equal hits). Since 2026-11-22 the Nov 
 
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
-| Frostbolt rank 10 | Base x1.04 (`mage_frostbolt10`) | Client's | Ruling. Frost 8.8 (2026-12-01); Frost -7.8 without raid damage (2026-12-03) |
+| Frostbolt rank 10 | Client's since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/mage/frostbolt.go`); x1.04 before (`mage_frostbolt10`, ruling 2026-10-15) | Client's | **Settled 2026-12-23: ours changed to match.** 2,951 level 60 hits from 20 players read x0.998 [0.997, 1.001] of the client's base. Before, for ours: Frost 8.8 (2026-12-01); Frost -7.8 without raid damage (2026-12-03); the fix moved our Frost request -9.0 (829.5 to 820.5) |
 | Evocation | Rotation line only; the Arcane rotation has none (`orchestration/apl_intent_audit.md:79`: loses at every length) | Autocast below 10% mana (`sim/mage/evocation.go:~31`), 0.7 casts | Choice. With the opener about 30 for ours (2026-12-01); 2026-12-03 Arcane Wrath 13.4 casts to 11.8 |
 | Presence of Mind opener | Instant Arcane Wrath at 0 | The prepull Blast ends at 0, the GCD frees 1 ns later, Blast queued at 1 ns eats Presence of Mind; first Wrath at 7.45 s | Engine timing. Arcane about 8 for ours (2026-11-22) |
 | Raid damage taken | Breaks Ice Barrier, pushes casts back | None | Choice. 2026-12-01: Frost 31.8, Frostfire 13.6, Fire 7.0, Arcane 6.7 |
@@ -218,7 +218,7 @@ Searing Pain (Demonic Brand, EV-0201) or Hellfire (EV-0229). The demon's crit is
 | Mind Flay's tick crit | 17.9% with the Revelation rows flipped | 15.7% | Not traced (2026-12-01, before ours took Revelation's first-tick rule): Shadow about 6 for ours. Damage per non-crit tick equal |
 | Raid damage taken | Pushes back Smite and Mind Flay (a channel loses 1.0, 0.8 ... s, `sim/core/cast.go:215-218`) | None; EV-0240 (13 druid logs) has a channel lose a quarter of its duration a hit | Choice for the damage; the channel step is ours against their log (small, not flipped). Shadow 3.8, Shadow/Holy 3.5, Smite 3.1 (2026-12-01) |
 | Inner Focus after a DoT (Smite) | Goes off inside Shadow Word: Pain's GCD, so Devouring Plague after it is free | Next GCD check, Shadow Word: Pain takes it | Choice. 2.4 for ours (2026-11-15; mana keeps rank 8 Smite longer). Reordering on purpose gains nothing |
-| Smite rank 8 | Base x1.09 (`priest_smite8_tuning`) | Client's | Ruling (2026-10-15). Smite 8.5 for ours (2026-12-01) |
+| Smite rank 8 | Client's since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/priest/smite.go`); x1.09 before (`priest_smite8_tuning`, ruling 2026-10-15) | Client's | **Settled 2026-12-23: ours changed to match.** 15 level 60 priests read a median x1.02 [0.97, 1.05] once Spiritual Guidance, which the log's spell power leaves out, is added back. Before, Smite 8.5 for ours (2026-12-01); the fix moved our Smite request -8.6 (721.4 to 712.8) |
 | Chained Essence of Eranikus's cloud | 1,488 damage a fight | 1,291 | Not traced. 1.1 for ours on Shadow (one tick more in ours, 2026-12-01) |
 
 The miss floor is in the Mage table.
@@ -231,7 +231,7 @@ The miss floor is in the Mage table.
 | Raid damage taken | Pushes back Starfire and Wrath | None | Choice. Balance 5.0, Balance Wrath 3.6 (2026-11-22); Feral, Retribution 0 |
 | Shadowmeld into Ravage | Night Elf Shadowmeld in combat opens Ravage | Ravage and Pounce need Prowl (no source) | Closed 2026-12-05: the sim now follows Blizzard's 2026-11-10 hotfix ("Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce") and wowsims/forever, and Shadowmeld no longer opens the rogue's Ambush or Garrote either (client 71309: they need the Stealth form). Still "confirm in game" in notes.md. The earlier Feral 19.3 and Subtlety about 11 gaps from this are gone |
 | Darkmoon Card: Maelstrom on Feral | Cat specials roll it at the item's 3.9 speed: 5.5 hits a fight | At the 1.0 paw: 3.0 | Open (EV-0122 is about a weapon). Feral 6.7 for ours (2026-12-03) |
-| Wrath rank 8 | Base x1.085 (`druid_wrath8_tuning`) | Client's | Ruling. Balance Wrath 3.1 (2026-12-01) |
+| Wrath rank 8 | Client's since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/druid/wrath.go`); x1.085 before (`druid_wrath8_tuning`, ruling 2026-10-15) | Client's | **Settled 2026-12-23: ours changed to match.** 4,728 level 60 hits from 50 players read x0.996 [0.989, 1.012], in and out of Moonkin Form. Before, Balance Wrath 3.1 for ours (2026-12-01); the fix moved our Wrath request -8.2 (920.1 to 911.9), Balance -2.2 |
 | Insect Swarm on Balance Wrath | 3.3 more | 1.2 misses in 13.3 casts | Not traced (2026-12-01) |
 | Innervate | Autocast at low mana | Only a rotation line | Choice. Balance about 0.6 for ours (2026-11-22) |
 | Judgement of the Crusader on weapon strikes | 161 Holy taken through the coefficient (Holy Strike via weapon percent 0.429 x 50%, Seal of Righteousness inside its base) | Full coefficient, added before the done multipliers (unit tests only) | Open, notes.md To Verify. For theirs (2026-12-01): Retribution 6.8, Sub Holy 6.8, Holy Shock Ret 5.3; Smite 5.3 (2026-11-15) |

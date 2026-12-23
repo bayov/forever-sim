@@ -30,17 +30,17 @@ Sources, all read-only:
 | Class | Assumptions | Keys |
 |---|---|---|
 | All classes | 5 | `wf_totem_offhand` (one value), `raid_hits`, `land_mine_swing` (one value, 2026-10-23), `natural_flask_zone` (2026-10-23), `bleed_tick_crit` (one value, resolved 2026-10-25) (`flat_bonus_inside_pct` settled 2026-10-16, `wf_totem_nodamage` and `orc_bf_weapon` and `flurry_batch` settled 2026-12-09) |
-| Priest | 2 | `priest_sf_tick_crit` and `priest_smite8_tuning` (one value each, resolved 2026-10-25) |
+| Priest | 1 | `priest_sf_tick_crit` (one value, resolved 2026-10-25) (`priest_smite8_tuning` settled 2026-12-23) |
 | Warlock | 5 | `lock_pet_scaling` and `lock_demon_melee` (one value each, resolved 2026-10-23), `lock_bod_coef` (one value, resolved 2026-10-25), `lock_incinerate_bonus` (one value, kept for reference), `lock_stone_with_oil` (`lock_pet_crit` settled 2026-12-09) |
 | Paladin | 1 | `pal_31plus_ranks` (one value, resolved 2026-10-25) (`pal_2h_spec_holy` retired 2026-11-22: Blizzard's November 19 hotfix, `pal_soc_wf` and `pal_soc_ppm` settled 2026-12-09) |
 | Warrior | 1 (+ shared) | `warr_dt_rage_k` (one value, resolved 2026-10-25) (+ `wf_totem_offhand`, `land_mine_swing`, `natural_flask_zone`, `bleed_tick_crit` for Arms), `warr_crit_rage` settled 2026-10-16, `warr_exec_wf2`, `warr_rend_ap`, `warr_rage_k` and `warr_rage_oh` settled 2026-12-09, `warr_uw_queued`, `warr_rs_landed`, `warr_dt_rage_mods` settled 2026-12-09 |
 | Hunter | 6 (+ shared) | `hunter_pet_scaling` (one value, resolved 2026-10-23), `hunter_cobra_damage`, `hunter_crit_per_agi` and `hunter_raptor_31plus` (one value each, resolved 2026-10-25), `hunter_tsa_hm_rank` (one value since 2026-10-28), `hunter_trap_ap` (one value, resolved 2026-10-23) (+ `wf_totem_offhand` for Survival, `land_mine_swing`, `natural_flask_zone`); `hunter_pet_speed` settled 2026-12-09 |
-| Mage | 5 | `mage_ice_lance_coef` (one value, 0.11, since 2026-11-22: wowsims/forever's logs), `mage_frostbolt10` and `mage_cone_of_cold` (one value each, resolved 2026-10-25), `mage_imbue_scrolls`, `mage_am_missile_barrage` (one value, 2026-10-27) |
+| Mage | 4 | `mage_ice_lance_coef` (one value, 0.11, since 2026-11-22: wowsims/forever's logs), `mage_cone_of_cold` (one value, resolved 2026-10-25), `mage_imbue_scrolls`, `mage_am_missile_barrage` (one value, 2026-10-27) (`mage_frostbolt10` settled 2026-12-23) |
 | Shaman | 0 | (`sham_mw_ppm` settled 2026-12-09, `sham_ftt_stack` removed 2026-11-08, `sham_lb_31plus` and `sham_es7_tuning` retired 2026-11-03: the November 2 notes retune both spells) |
-| Druid | 3 | `druid_rip_31plus`, `druid_wrath8_tuning` (one value, resolved 2026-10-25), `druid_predatory_discipline` (one value, added 2026-11-01) (`druid_ooc_rate` settled 2026-12-09) |
+| Druid | 2 | `druid_rip_31plus`, `druid_predatory_discipline` (one value, added 2026-11-01) (`druid_ooc_rate` settled 2026-12-09, `druid_wrath8_tuning` 2026-12-23) |
 | Rogue | 0 (+ shared) | `wf_totem_offhand`, `land_mine_swing`, `natural_flask_zone`, `bleed_tick_crit` (Subtlety) |
 
-That makes 39 assumptions in `assumptions_def.py` (58 before 2026-12-09, when newer logs settled `wf_totem_nodamage`, `pal_soc_wf`, `warr_exec_wf2`, `sham_mw_ppm` and `warr_rend_ap`, then the user's own logs `haste_gcd`, `dot_live_ticks`, `warr_rage_k`, `warr_rage_oh`, `hunter_pet_speed`, `druid_bite_miss`, `pal_soc_ppm`, `druid_ooc_rate` and `orc_bf_weapon`, then the Forever log rules behind `warr_uw_queued`, `warr_rs_landed`, `flurry_batch`, `warr_dt_rage_mods` and `lock_pet_crit`, and they left the report, see "Settled, not a scenario"). Earlier, since round 70753 (2026-11-08: `level_partial_resist` and `sham_ftt_stack` removed as confirmed, user ruling, 2026-11-04: `warr_rs_landed` added as one value, 2026-11-03: `druid_rip_31plus`, `sham_lb_31plus` and `sham_es7_tuning` retired, the November 2 notes set those spells), none pending, 46 of them one-value reference rows (`mage_ice_lance_coef` collapsed to 0.11 by the user's ruling of 2026-11-22, wowsims/forever's EV-0171 logs, `flurry_batch`, `warr_uw_queued` and `wf_totem_nodamage` added as one value by the user's rulings of 2026-11-02, `mage_am_missile_barrage` collapsed to "No proc" by the user's ruling of 2026-10-27, `hunter_tsa_hm_rank` to rank 5 at 50 by the ruling of 2026-10-28). The user's rulings of 2026-10-25 collapsed 16 rows to one value: 14 to the sim's value (`priest_sf_tick_crit`, `priest_smite8_tuning`, `lock_bod_coef`, `pal_31plus_ranks`, `warr_rend_ap`, `hunter_cobra_damage`, `hunter_raptor_31plus`, `mage_frostbolt10`, `mage_cone_of_cold`, `sham_lb_31plus`, `sham_es7_tuning`, `bleed_tick_crit`, `warr_dt_rage_k`, `druid_wrath8_tuning`) and two to a new one the sim now uses (`warr_rage_k` flat, `hunter_crit_per_agi` Classic's at 60), and changed the settings of `hunter_tsa_hm_rank` (Trueshot Aura only) and `mage_ice_lance_coef` (Low 1/7), each section says why. The rows that still vary are `mage_imbue_scrolls`, `raid_hits`, `natural_flask_zone`, `lock_stone_with_oil` and `druid_rip_31plus`. Earlier (2026-10-23: the six that were pending got their knobs on 2026-10-16, the alignment round with wowsims/forever resolved `lock_pet_scaling`, `lock_demon_melee`, `hunter_pet_scaling`, `hunter_trap_ap`, `pal_2h_spec_holy` and `warr_dt_rage_mods` to one value each, wired `mage_cone_of_cold`, and added `hunter_cobra_damage`, `natural_flask_zone` and the one-value `land_mine_swing`, see orchestration/alignment_round_2026-10-23.md) (PR #54 removed `pal_sor_sp_double`, `pal_sor_sp_speed` and `pal_consecration_coef`, and the assumptions audit, orchestration/assumptions_audit.md, removed `flat_bonus_inside_pct`, `druid_shred_flat` and `warr_crit_rage`, all settled 2026-10-16). The 2026-10-15 review removed `mage_ab_on_missiles`, `lock_decimation`, `oil_proc_damage` and `hunter_shot_ap_shares`, and added `pal_sor_sp_speed` (user rulings 2026-10-15). An assumption left with one value stays in the report as a reference row (user ruling 2026-10-15). The rogue has no material assumption of its own: the rank tuning audit found its spells Era-identical or client-tuned, and its open items are under 0.5% or client-sourced (see "Considered and left out"). Its two scenarios are the shared ones.
+That makes 36 assumptions in `assumptions_def.py` (39 before 2026-12-23, when Forever's Warcraft Logs settled `priest_smite8_tuning`, `mage_frostbolt10` and `druid_wrath8_tuning` to the client's values; 58 before 2026-12-09, when newer logs settled `wf_totem_nodamage`, `pal_soc_wf`, `warr_exec_wf2`, `sham_mw_ppm` and `warr_rend_ap`, then the user's own logs `haste_gcd`, `dot_live_ticks`, `warr_rage_k`, `warr_rage_oh`, `hunter_pet_speed`, `druid_bite_miss`, `pal_soc_ppm`, `druid_ooc_rate` and `orc_bf_weapon`, then the Forever log rules behind `warr_uw_queued`, `warr_rs_landed`, `flurry_batch`, `warr_dt_rage_mods` and `lock_pet_crit`, and they left the report, see "Settled, not a scenario"). Earlier, since round 70753 (2026-11-08: `level_partial_resist` and `sham_ftt_stack` removed as confirmed, user ruling, 2026-11-04: `warr_rs_landed` added as one value, 2026-11-03: `druid_rip_31plus`, `sham_lb_31plus` and `sham_es7_tuning` retired, the November 2 notes set those spells), none pending, 46 of them one-value reference rows (`mage_ice_lance_coef` collapsed to 0.11 by the user's ruling of 2026-11-22, wowsims/forever's EV-0171 logs, `flurry_batch`, `warr_uw_queued` and `wf_totem_nodamage` added as one value by the user's rulings of 2026-11-02, `mage_am_missile_barrage` collapsed to "No proc" by the user's ruling of 2026-10-27, `hunter_tsa_hm_rank` to rank 5 at 50 by the ruling of 2026-10-28). The user's rulings of 2026-10-25 collapsed 16 rows to one value: 14 to the sim's value (`priest_sf_tick_crit`, `priest_smite8_tuning`, `lock_bod_coef`, `pal_31plus_ranks`, `warr_rend_ap`, `hunter_cobra_damage`, `hunter_raptor_31plus`, `mage_frostbolt10`, `mage_cone_of_cold`, `sham_lb_31plus`, `sham_es7_tuning`, `bleed_tick_crit`, `warr_dt_rage_k`, `druid_wrath8_tuning`) and two to a new one the sim now uses (`warr_rage_k` flat, `hunter_crit_per_agi` Classic's at 60), and changed the settings of `hunter_tsa_hm_rank` (Trueshot Aura only) and `mage_ice_lance_coef` (Low 1/7), each section says why. The rows that still vary are `mage_imbue_scrolls`, `raid_hits`, `natural_flask_zone`, `lock_stone_with_oil` and `druid_rip_31plus`. Earlier (2026-10-23: the six that were pending got their knobs on 2026-10-16, the alignment round with wowsims/forever resolved `lock_pet_scaling`, `lock_demon_melee`, `hunter_pet_scaling`, `hunter_trap_ap`, `pal_2h_spec_holy` and `warr_dt_rage_mods` to one value each, wired `mage_cone_of_cold`, and added `hunter_cobra_damage`, `natural_flask_zone` and the one-value `land_mine_swing`, see orchestration/alignment_round_2026-10-23.md) (PR #54 removed `pal_sor_sp_double`, `pal_sor_sp_speed` and `pal_consecration_coef`, and the assumptions audit, orchestration/assumptions_audit.md, removed `flat_bonus_inside_pct`, `druid_shred_flat` and `warr_crit_rage`, all settled 2026-10-16). The 2026-10-15 review removed `mage_ab_on_missiles`, `lock_decimation`, `oil_proc_damage` and `hunter_shot_ap_shares`, and added `pal_sor_sp_speed` (user rulings 2026-10-15). An assumption left with one value stays in the report as a reference row (user ruling 2026-10-15). The rogue has no material assumption of its own: the rank tuning audit found its spells Era-identical or client-tuned, and its open items are under 0.5% or client-sourced (see "Considered and left out"). Its two scenarios are the shared ones.
 
 ### The ones that matter most
 
@@ -111,7 +111,6 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 | Key | Label | Builds | Sim now | Low | Expected | High | Sensitivity |
 |---|---|---|---|---|---|---|---|
 | `priest_sf_tick_crit` | Shadowform's 200% crit on ticks | Shadow, Shadow + Holy | 200% on SW:P, Mind Flay, DP ticks (one value, resolved 2026-10-25) | = Expected | 200% | = Expected | none left (one value; Low 150% last measured −3.7 to −3.8%) |
-| `priest_smite8_tuning` | Smite VIII 31+ tuning | Smite | ×1.09 (one value, resolved 2026-10-25) | = Expected | ×1.09 | = Expected | none left (one value; ×1.00 / ×1.18 last measured −1.1% / +1.1%) |
 
 ### `priest_sf_tick_crit`: Shadowform's double crit bonus on ticks (resolved 2026-10-25, one value)
 
@@ -129,20 +128,9 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 - **Sensitivity (est., at Low):** ticks are about 69% of Shadow's damage (Mind Flay 44%, Shadow Word: Pain 20%, Devouring Plague 5%; rank tuning audit), with about 10% crit. Halving their crit bonus costs about 0.69 × 0.10 × 0.5, about −3.5%; call it −3%, since Shadow Weaving and the other multipliers stay.
 - **Knob:** `sim/priest/talents.go:361`. Give the periodic spells `CritDamageBonus += Assume(...)` (0.5 or 1) and keep Mind Blast at 1. That needs a split of `critSpell` into direct and periodic.
 
-### `priest_smite8_tuning`: Smite VIII looks partly untuned (resolved 2026-10-25, one value)
+### `priest_smite8_tuning`: Smite VIII (resolved 2026-10-25, one value; settled 2026-12-23)
 
-- **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** ×1.09, the sim's value; the client's ×1.00 and the full ×1.18 (last measured −1.1% / +1.1%) are dropped. The knob `priest_smite8_tuning` stays in patch 0004. The history below is kept for reference.
-
-- **Builds:** Smite.
-- **Sim now:** rank 8's base damage ×1.09 (`SmiteRank8DamageScale`, applied in `SmiteBaseDamageAt`, `sim/priest/smite.go`; user ruling 2026-10-15, PR #21). The client's rank 8 is 166.62 to 186.38 base.
-- **Source:** client 1.60.1.70338.
-- **Why uncertain:** Smite's ratio to Era is 0.51 at rank 4 (level 30) but 0.42 / 0.41 / 0.43 at ranks 6 to 8. Build 70291 retuned ranks 1 to 4 and no 31+ rank (rank tuning audit).
-- **Settings:**
-  - **Low, ×1.00.** The client as is: no 31+ rank has changed in 16 beta builds.
-  - **Expected, ×1.09 (Sim now, user ruling 2026-10-15).** Halfway. Blizzard's level-curve passes have moved the top playable rank 0 to 12%, so a partial retune before release is likely but its size is not known.
-  - **High, ×1.18.** Held at rank 4's 0.51 ratio to Era.
-- **Sensitivity (assumption sims, 180 s, against the ×1.09 default):** Low −0.9%, High +0.9%.
-- **Knob:** `core.Assume("priest_smite8_tuning", SmiteRank8DamageScale)` in `SmiteBaseDamageAt` (patch 0004); the setting is the whole multiplier on the client value.
+- **Settled 2026-12-23 by Forever's Warcraft Logs (user ruling 2026-12-23):** rank 8 deals the client's 166.62 to 186.38, and the row left the report, see "Settled, not a scenario". The ×1.09 write-up is in this file's history.
 
 ---
 
@@ -409,7 +397,6 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 | Key | Label | Builds | Sim now | Low | Expected | High | Sensitivity |
 |---|---|---|---|---|---|---|---|
 | `mage_ice_lance_coef` | Ice Lance spell power coefficient | Frostfire, Frost | 0.11, cast on every Fingers of Frost charge (one value, resolved 2026-11-22) | = Expected | 0.11 | = Expected | none left (one value; 0.429 to 0.11 moved the frostfire goldens −2 to −8%) |
-| `mage_frostbolt10` | Frostbolt X gets 70291's raise | Frost | ×1.04 (one value, resolved 2026-10-25) | = Expected | ×1.04 | = Expected | none left (one value; ×1.00 / ×1.08 last measured −0.5% / +0.5%) |
 | `mage_imbue_scrolls` | Mage staff imbue scrolls | all four mages | used | not available | used | = Expected | −0.8 to −1.5% at Low (assumption sims, 180 s) |
 | `mage_cone_of_cold` | Frost at melee range with Cone of Cold | Frost | 30 yards (25 before 2026-11-02), no Cone of Cold (one value, resolved 2026-10-25) | = Expected | 30 yards | = Expected | none left (one value; 10 yards with the cone last measured +0.1%) |
 
@@ -434,20 +421,9 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Sensitivity (assumption sims, 180 s):** Low Frost −19.12% (−181.3 DPS), Frostfire −9.42% (−95.3); Mid Frost −10.86%, Frostfire −7.34%.
 - **Knob:** `core.Assume("mage_ice_lance_coef", IceLanceSpellCoeff)` (patch 0004).
 
-### `mage_frostbolt10`: does build 70291's Frostbolt raise reach rank 10? (resolved 2026-10-25, one value)
+### `mage_frostbolt10`: Frostbolt X (resolved 2026-10-25, one value; settled 2026-12-23)
 
-- **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** ×1.04, the sim's value; ×1.00 and ×1.08 (last measured −0.5% / +0.5%) are dropped. The knob `mage_frostbolt10` stays in patch 0004. The history below is kept for reference.
-
-- **Builds:** Frost (Frostbolt 98% of its damage).
-- **Sim now:** rank 10's base damage ×1.04 (`FrostboltRank10DamageScale` in `FrostboltBaseDamageAt`, `sim/mage/frostbolt.go`; user ruling 2026-10-15, PR #21). The client's rank 10 is 382 to 413 at 60.
-- **Source:** client 70338.
-- **Why uncertain:** 70291 raised the level 20 and 26 Frostbolt ranks (+8% at 26's cap) and left 31+ alone. The 31+ ratios to Era already sit above the playable one, so it's unclear whether the raise should carry (rank tuning audit, "mild lag").
-- **Settings:**
-  - **Low, ×1.00.** The client.
-  - **Expected, ×1.04 (Sim now, user ruling 2026-10-15).** Halfway; the evidence points both ways.
-  - **High, ×1.08.** 70291's raise applied to rank 10.
-- **Sensitivity (assumption sims, 180 s, against ×1.04):** Low −1.0%, High +1.0%.
-- **Knob:** `core.Assume("mage_frostbolt10", FrostboltRank10DamageScale)` in `FrostboltBaseDamageAt` (patch 0004); the setting is the whole multiplier on the client value.
+- **Settled 2026-12-23 by Forever's Warcraft Logs (user ruling 2026-12-23):** rank 10 deals the client's 382.44 to 412.76, and the row left the report, see "Settled, not a scenario". The ×1.04 write-up is in this file's history.
 
 ### `mage_imbue_scrolls`: the mage staff imbue scrolls
 
@@ -542,7 +518,6 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 | Key | Label | Builds | Sim now | Low | Expected | High | Sensitivity |
 |---|---|---|---|---|---|---|---|
 | `druid_rip_31plus` | Rip's level 31+ ranks | Feral | client | = Expected | client | Era; ≤30 trend ×1.13 (Higher) | +1.2% Era, +1.6% ≤30 trend (assumption sims, 180 s) |
-| `druid_wrath8_tuning` | Wrath VIII tuning | Balance Wrath, Balance | ×1.085 (one value, resolved 2026-10-25) | = Expected | ×1.085 | = Expected | none left (one value; ×1.00 / ×1.17 last measured −0.2 to −0.8% / +0.2 to +0.8%) |
 | `druid_predatory_discipline` | Predatory Discipline's Bite (added 2026-11-01) | Feral | the extra Energy's damage, none of it spent (one value) | = Expected | the tooltip, literally | = Expected | one value, kept for reference |
 
 ### `druid_rip_31plus`: Rip's level 31+ ranks
@@ -560,20 +535,9 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Sensitivity (assumption sims, 180 s):** Era +1.2%, the ≤30 trend +1.6%.
 - **Knob:** `druid_rip_scale` scales `dmgTickPerCombo` of the ranks from level 36 in Rip's `tickDamage` (patch 0004; the ticks read attack power live since 2026-10-23, 20e6ce9f0f). ×1.13 gives +13.3 (+1.7%) on the old Feral request (3,000 iterations, seed 1, 180 s).
 
-### `druid_wrath8_tuning`: Wrath VIII (resolved 2026-10-25, one value)
+### `druid_wrath8_tuning`: Wrath VIII (resolved 2026-10-25, one value; settled 2026-12-23)
 
-- **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** ×1.085, the sim's value; ×1.00 and ×1.17 (last measured −0.2 to −0.8% and +0.2 to +0.8%) are dropped. The knob `druid_wrath8_tuning` stays in patch 0004. The history below is kept for reference.
-
-- **Builds:** Balance Wrath (Wrath 59% of the damage) and Balance (14%).
-- **Sim now:** rank 8's base damage ×1.085 (`WrathRank8DamageScale` in `WrathBaseDamageAt`, `sim/druid/wrath.go`; user ruling 2026-10-15, PR #21). The client's rank 8 is 91.57 to 102.43.
-- **Source:** client 70338.
-- **Why uncertain:** build 70009 multiplied every Wrath rank by 1.5, then 70291 retuned only ranks 1 to 5. Forever over Era is 0.42 at level 30 and then 0.36 / 0.34 / 0.36 (rank tuning audit).
-- **Settings:**
-  - **Low, ×1.00.** The client.
-  - **Expected, ×1.085 (Sim now, user ruling 2026-10-15).** Halfway.
-  - **High, ×1.17.** Held at 0.42.
-- **Sensitivity (assumption sims, 180 s, against ×1.085):** Low −0.8% Balance Wrath, −0.2% Balance, High +0.8% / +0.2%.
-- **Knob:** `core.Assume("druid_wrath8_tuning", WrathRank8DamageScale)` in `WrathBaseDamageAt` (patch 0004).
+- **Settled 2026-12-23 by Forever's Warcraft Logs (user ruling 2026-12-23):** rank 8 deals the client's 91.57 to 102.43, and the row left the report, see "Settled, not a scenario". The ×1.085 write-up is in this file's history.
 
 ### `druid_predatory_discipline`: what Predatory Discipline does to Ferocious Bite (added 2026-11-01, one value)
 
@@ -625,6 +589,10 @@ These were pending when added, c3c8167f20 (2026-10-16) gave them their knobs. `l
 
 ## Settled, not a scenario
 
+- **Settled 2026-12-23 by Forever's Warcraft Logs, three top ranks at the client's damage, removed from the report** (user ruling 2026-12-23). Non-crit, unpartial level 60 hits: the unmitigated hit over the talent and buff multipliers, less the coefficient times the spell power at the cast, against the rank's base midpoint, bootstrapped over players. The knobs are gone from the code (`FrostboltRank10DamageScale`, `WrathRank8DamageScale`, `SmiteRank8DamageScale`), and wowsims/forever uses the client's values too. At the report requests (20,000 iterations): Frost 829.5 to 820.5 (−1.1%), Smite 721.4 to 712.8 (−1.2%), Balance Wrath 920.1 to 911.9 (−0.9%), Balance 986.1 to 983.9 (−0.2%). The earlier write-ups are in this file's history before that date.
+  - **Frostbolt X deals the client's 382.44 to 412.76** (was `mage_frostbolt10`, ×1.04). 2,951 hits, 20 players, 22 reports: ×0.998 [0.997, 1.001]; a free fit gives the coefficient 0.815 against the client's 0.814, and Frigid Power's 1.15 and the Ice Barrier shield's 1.05 multiply, as the sim has them.
+  - **Wrath VIII deals the client's 91.57 to 102.43** (was `druid_wrath8_tuning`, ×1.085). 4,728 hits, 50 players, 45 reports: ×0.996 [0.989, 1.012], about 1.0 both in and out of Moonkin Form.
+  - **Smite VIII deals the client's 166.62 to 186.38** (was `priest_smite8_tuning`, ×1.09). 15 priests: a median ×1.02 [0.97, 1.05] once Spiritual Guidance's spell power is added back, which the logged spell power leaves out; priests without the talent read 1.0 to 1.05, and ×1.09 is above every large group.
 - **Settled 2026-12-09 by the user's own logs, removed from the report.** bayov/wow-combat-logs, `forever/`: 72 logs of 2026-10-21 to 12-08, build 1.60.1, every player in range. Each rule stays in the sim as it was, so no number moves. The `pal_soc_ppm`, `warr_rage_s` and `orc_bf_weapon` knobs stay in the code as `DASH_ASSUME` switches nothing sets, at 7, 0 and 1. The earlier write-ups are in this file's history before that date.
   - **Haste shortens a spell's GCD, not a physical ability's** (was `haste_gcd`). 234,878 back-to-back instant pairs, 67,536 of them under Warchief's Blessing (15% haste): the 10th percentile spell GCD drops from 1.44 to 1.48 sec to 1.27 to 1.28 (Earth Shock, Flame Shock, Lightning Bolt, Fire Nova, Water Shield, Holy Shield, about 1,000 to 2,500 pairs each). Stormstrike stays at 1.45 to 1.46 (11,285 and 3,940 pairs), and the 1 sec totems at 0.99 to 1.00. The 1 sec floor itself and haste other than Warchief's Blessing are still untested (notes.md).
   - **DoT ticks read spell power when they land, except Bane of Agony** (was `dot_live_ticks`). Logs of Nov 22 to Dec 8: of 104 tick pairs with a spell power change between them (Flame Shock, Corruption, Siphon Life, Shadow Word: Pain, Immolate), 101 moved with spell power. Bane of Agony's 5 such pairs had no tick change, and a fit over 324 ticks in 89 dots takes the cast's spell power (0.159 ± 0.020) over the tick's (0.065 ± 0.019).
@@ -708,9 +676,9 @@ These are below the 0.5% threshold, client-sourced, or have no sensible range.
 
 These entries have only two sensible settings (High = Expected): either the evidence gives two readings and nothing beyond them, or the higher value is the sim's own.
 - Two settings, a Low and Expected: `mage_imbue_scrolls`, `lock_stone_with_oil`, `natural_flask_zone`. `druid_rip_31plus` has no Low (the client is Expected) and two above.
-- One value (reference rows): `wf_totem_offhand`, `lock_incinerate_bonus`, `land_mine_swing`, the six resolved 2026-10-23 (`lock_pet_scaling`, `lock_demon_melee`, `hunter_pet_scaling`, `hunter_trap_ap`, `pal_2h_spec_holy` (retired 2026-11-22), `warr_dt_rage_mods` (settled 2026-12-09)), and the 16 resolved by the user's rulings of 2026-10-25: `priest_sf_tick_crit`, `priest_smite8_tuning`, `lock_bod_coef`, `pal_31plus_ranks`, `warr_rage_k` (flat, settled 2026-12-09), `warr_rend_ap` (settled 2026-12-09), `warr_dt_rage_k`, `hunter_cobra_damage`, `hunter_crit_per_agi` (Classic's at 60), `hunter_raptor_31plus`, `mage_frostbolt10`, `mage_cone_of_cold`, `sham_lb_31plus` and `sham_es7_tuning` (both retired 2026-11-03), `bleed_tick_crit`, `druid_wrath8_tuning`, and `mage_ice_lance_coef` (0.11, wowsims/forever's logs, user ruling 2026-11-22).
+- One value (reference rows): `wf_totem_offhand`, `lock_incinerate_bonus`, `land_mine_swing`, the six resolved 2026-10-23 (`lock_pet_scaling`, `lock_demon_melee`, `hunter_pet_scaling`, `hunter_trap_ap`, `pal_2h_spec_holy` (retired 2026-11-22), `warr_dt_rage_mods` (settled 2026-12-09)), and the 16 resolved by the user's rulings of 2026-10-25: `priest_sf_tick_crit`, `priest_smite8_tuning` (settled 2026-12-23), `lock_bod_coef`, `pal_31plus_ranks`, `warr_rage_k` (flat, settled 2026-12-09), `warr_rend_ap` (settled 2026-12-09), `warr_dt_rage_k`, `hunter_cobra_damage`, `hunter_crit_per_agi` (Classic's at 60), `hunter_raptor_31plus`, `mage_frostbolt10` (settled 2026-12-23), `mage_cone_of_cold`, `sham_lb_31plus` and `sham_es7_tuning` (both retired 2026-11-03), `bleed_tick_crit`, `druid_wrath8_tuning` (settled 2026-12-23), and `mage_ice_lance_coef` (0.11, wowsims/forever's logs, user ruling 2026-11-22).
 
 Weakly grounded values:
-- The halfway values of the rank-tuning entries (`priest_smite8_tuning`, `hunter_raptor_31plus`, `mage_frostbolt10`, `sham_es7_tuning`, `druid_wrath8_tuning`): a judgement between "client as is" and "held at the ≤30 ratio", kept as their one value by the user's ruling of 2026-10-25.
+- The halfway values of the rank-tuning entries (`hunter_raptor_31plus`; `sham_es7_tuning` retired 2026-11-03, and `priest_smite8_tuning`, `mage_frostbolt10` and `druid_wrath8_tuning` settled to the client's values 2026-12-23): a judgement between "client as is" and "held at the ≤30 ratio", kept as their one value by the user's ruling of 2026-10-25.
 
 No sensible range at all: Ferocious Bite attack power (Rip's measured since 2026-11-22), and the untested 31-point capstones (listed above).

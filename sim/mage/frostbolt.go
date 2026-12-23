@@ -20,11 +20,6 @@ var FrostboltCastTime = [FrostboltRanks + 1]int32{0, 1500, 1800, 2200, 2600, 300
 var FrostboltManaCost = [FrostboltRanks + 1]float64{0, 25, 35, 50, 65, 100, 130, 160, 195, 225, 260, 290}
 var FrostboltLevel = [FrostboltRanks + 1]int{0, 4, 8, 14, 20, 26, 32, 38, 44, 50, 56, 60}
 
-// Report assumption mage_frostbolt10, user ruling 2026-10-15: rank 10's base damage x1.04, half
-// of the 8% beta build 70291 gave the level 20 and 26 ranks, as the high ranks already sit closer
-// to Era and the evidence points both ways.
-const FrostboltRank10DamageScale = 1.04
-
 func (mage *Mage) registerFrostboltSpell() {
 	mage.Frostbolt = make([]*core.Spell, FrostboltRanks+1)
 
@@ -38,15 +33,12 @@ func (mage *Mage) registerFrostboltSpell() {
 	}
 }
 
-// FrostboltBaseDamageAt is a rank's damage range at a level, before spell power.
+// FrostboltBaseDamageAt is a rank's damage range at a level, before spell power. Rank 10 deals the
+// client's 382 to 413 at 60 (user ruling 2026-12-23, Forever's Warcraft Logs: 2,951 hits from 20
+// players read x0.998 [0.997, 1.001] of it, coefficient 0.815); it was x1.04 since 2026-10-15.
 func FrostboltBaseDamageAt(rank int, level int32) (float64, float64) {
 	low := FrostboltScaling[rank].At(FrostboltBaseDamage[rank][0], level)
 	high := FrostboltScaling[rank].At(FrostboltBaseDamage[rank][1], level)
-	if rank == 10 {
-		scale := core.Assume("mage_frostbolt10", FrostboltRank10DamageScale) // DPS Report assumption knob
-		low *= scale
-		high *= scale
-	}
 	return low, high
 }
 
