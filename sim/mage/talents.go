@@ -336,8 +336,8 @@ func (mage *Mage) applyArcaneConcentration() {
 }
 
 // Missile Barrage (2 points since 1.60.1.70425, Arcane row 1): per point, Arcane Blast has a 20%
-// chance, every Arcane Missiles missile that hits 5%, and Arcane Wrath, Fireball, Frostbolt and
-// Frostfire Bolt 10%, to make the next Arcane Missiles within 15 sec free, with its missiles every
+// chance, every Arcane Missiles missile that hits 5% (not under Forever), and Arcane Wrath,
+// Fireball, Frostbolt and Frostfire Bolt 10%, to make the next Arcane Missiles within 15 sec free, with its missiles every
 // 0.5 sec (the channel takes half as long). The roll is on the finished cast, as in the SoD sim,
 // and on the hit for the missiles.
 func (mage *Mage) applyMissileBarrage() {
