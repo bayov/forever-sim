@@ -353,27 +353,36 @@ func init() {
 // Abysswalker Greathammer is 1.5 PPM: wowsims/forever counted 11,391 procs on 126,717 hits of 90
 // wearers on Forever's Warcraft Logs, 29 of them shamans (their EV-0286, 1.50 [1.47, 1.53],
 // 2026-12-09 to 12-16), and our count of one shaman in the 2026-12-12 logs reads 1.56 (60 procs on
-// 643 hits). Soulrip Staff is 0.61 per minute of casting from 39 procs (2 warlocks, Need to
-// Verify: wowsims/forever reads 2.1 on cast time from 2,369 procs, their EV-0297). Secare'alas had
-// no wearers, so it stays at the 1 PPM of a usual Classic proc (Need to Verify).
+// 643 hits).
 //
-// Prism of Duality is 2.8 procs a minute on the cast time of the spell that lands, at least 1.5
-// sec. Our own sample had no wearers, but wowsims/forever's EV-0297 counted every wearer in 8,515
-// Forever raid reports of 2026-12-09 to 12 (25 wearers, 2,709 procs on 37,122 landings). Their two
-// counts read 2.67 [2.51, 2.85] and 2.83 [2.74, 2.93], and a rate on cast time fit the procs better
-// than a flat chance a landing (7.3%). The five shamans read 2.45 from 121 procs, inside the
-// interval. We take 2.8, as they do.
+// Secare'alas is 2.9 PPM (user ruling 2026-12-23), as wowsims/forever measured it (EV-0293: 3,331
+// procs of 20 wearers). Our own count of one warrior over 23 fights reads 2.8 to 3.4 PPM: 309
+// procs, on about 9% of white swings and 7.5% of Heroic Strikes with a 1.6 sec dagger, with gaps
+// down to 25 ms, so no cooldown. Shield Slam (3 of 428) and Thunder Clap (2 of 186) don't roll it,
+// as ours has it: Shield Slam suppresses weapon procs and Thunder Clap is a spell. It was 1 PPM,
+// the rate of a usual Classic proc, while no log had a wearer.
+//
+// Soulrip Staff is 2 procs a minute of cast time (user ruling 2026-12-23), as wowsims/forever
+// measured it (EV-0297: 7,714 procs of 115 casters, 1.978 [1.935, 2.021]). Our own count of 8
+// wearers reads 1.80 [1.22, 2.32] (214 procs on 4,701 landings). It was 0.6, from 39 procs of 2
+// warlocks.
+//
+// Prism of Duality is 2.6 procs a minute on the cast time of the spell that lands, at least 1.5
+// sec (user ruling 2026-12-23), wowsims/forever's current count (8,850 procs; EV-0297). It was 2.8,
+// their first count (25 wearers, 2,709 procs on 37,122 landings, 2026-12-09 to 12), which also
+// found that a rate on cast time fits the procs better than a flat chance a landing. We haven't
+// measured it ourselves: our logs have had no wearer.
 //
 // The Tusks of Umbrinoth came on 2026-12-21 with no logs yet (Need to Verify). The Left Tusk is a
 // chance on harmful spellcast with a 100ms cooldown like Prism of Duality's, so we take Prism's
 // rate. The Right Tusk is a chance on melee and ranged hits, so it takes the 1 PPM of a usual
-// Classic proc, like Secare'alas.
+// Classic proc.
 const (
 	abysswalkerPPM    = 1.5
 	wyrraendorPPM     = 2.0
-	secarealasPPM     = 1.0
-	prismOfDualityPPM = 2.8
-	soulripStaffPPM   = 0.6
+	secarealasPPM     = 2.9
+	prismOfDualityPPM = 2.6
+	soulripStaffPPM   = 2.0
 	leftTuskPPM       = prismOfDualityPPM
 	rightTuskPPM      = 1.0
 )
