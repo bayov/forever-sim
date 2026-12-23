@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestP1DPSWarrior-Phase1-StatWeights-Default"
  value: {
   weights: 0.69802
-  weights: 0.64061
+  weights: 0.64254
   weights: 0
   weights: 0
   weights: 0
@@ -68,8 +68,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.31728
-  weights: 7.26663
-  weights: 9.97587
+  weights: 7.17319
+  weights: 9.87709
   weights: 0
   weights: 0
   weights: 0
@@ -99,141 +99,141 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofGlory"
  value: {
-  dps: 994.28233
-  tps: 872.97857
+  dps: 989.80783
+  tps: 869.36402
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism"
  value: {
-  dps: 856.50583
-  tps: 751.11866
+  dps: 852.71367
+  tps: 748.04731
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism-1778"
  value: {
-  dps: 880.38233
-  tps: 775.41247
+  dps: 876.6535
+  tps: 772.38768
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofMight"
  value: {
-  dps: 794.2495
-  tps: 697.89251
+  dps: 790.853
+  tps: 695.13701
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofWrath"
  value: {
-  dps: 778.34267
-  tps: 685.40111
+  dps: 774.78417
+  tps: 682.52442
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattleplateofGlory"
  value: {
-  dps: 895.75767
-  tps: 785.48399
+  dps: 891.641
+  tps: 782.13657
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Champion'sBattlearmor"
  value: {
-  dps: 898.84617
-  tps: 787.14351
+  dps: 895.22117
+  tps: 784.20583
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Champion'sBattlegear"
  value: {
-  dps: 853.13733
-  tps: 748.05691
+  dps: 848.72333
+  tps: 744.48073
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Conqueror'sBattlegear"
  value: {
-  dps: 948.72683
-  tps: 829.63326
+  dps: 944.23817
+  tps: 825.9977
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Dreadnaught'sBattlegear"
  value: {
-  dps: 791.51833
-  tps: 695.40474
+  dps: 787.82283
+  tps: 692.3961
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-FieldMarshal'sBattlegear"
  value: {
-  dps: 886.59483
-  tps: 776.82274
+  dps: 882.99417
+  tps: 773.90014
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-LieutenantCommander'sBattlearmor"
  value: {
-  dps: 898.84617
-  tps: 787.14351
+  dps: 895.22117
+  tps: 784.20583
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-LieutenantCommander'sBattlegear"
  value: {
-  dps: 853.13733
-  tps: 748.05691
+  dps: 848.72333
+  tps: 744.48073
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionSyntheticBulwarkTrinket(Phase1)-990617"
  value: {
-  dps: 929.7935
-  tps: 814.45673
+  dps: 925.58733
+  tps: 811.04207
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionWarriorSynthetic(Phase1)"
  value: {
-  dps: 891.13933
-  tps: 782.68528
+  dps: 886.77667
+  tps: 779.16216
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Vindicator'sBattlegear"
  value: {
-  dps: 904.1215
-  tps: 795.07063
+  dps: 899.9115
+  tps: 791.65034
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Warlord'sBattlegear"
  value: {
-  dps: 886.59483
-  tps: 776.82274
+  dps: 882.99417
+  tps: 773.90014
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSynthetic(Phase1)"
  value: {
-  dps: 934.85433
-  tps: 819.36877
+  dps: 930.35117
+  tps: 815.7389
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSyntheticBattleTrinket(Phase1)-991018"
  value: {
-  dps: 951.62117
-  tps: 832.12851
+  dps: 947.41467
+  tps: 828.71385
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Average-Default"
  value: {
-  dps: 946.65115
-  tps: 828.83551
+  dps: 942.45592
+  tps: 825.43055
  }
 }
 dps_results: {
@@ -1079,7 +1079,7 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 744.64533
-  tps: 652.2453
+  dps: 741.654
+  tps: 649.82215
  }
 }

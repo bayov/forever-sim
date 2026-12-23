@@ -79,7 +79,6 @@ assumption key), **Evidence** (ours on evidence), **Choice** (engine or fight, n
 |---|---|---|---|
 | Which hits roll Windfury Totem | Every landed main-hand melee hit, white or special, extra attacks too (since 22d2cf952), and Shank (`SpellFlagRollsWindfuryTotem`, 746cead3f; the totem's hit is a main-hand one, EV-0230); never off-hand strikes, Windfury Weapon's attacks (since c52117249) or spells flagged `SpellFlagNoWindfuryTotem` (`windfuryTotemRollsOnForever`, `sim/core/buffs.go`). The Seal of Command hit rolls it since e59cadba3 | The same set (EV-0008 after the Nov 13 hotfix: Seal of Command 0.89, Judgement of Command 1.01, Retaliation 0.95 of a white swing; Windfury Weapon 0 of 13,207; Shank once, EV-0155), landed hits with no damage too (at 67af8b9e3b, `sim/core/buffs/drivers.go:302`) | Matched since 2026-12-02, no-damage hits included: Warcraft Logs, 2026-12-22, has Rupture, Garrote, Rend and Sunder Armor roll it (13 to 19%, controls under 1%). Windfury Weapon: the user's logs have its hits roll the totem through Nov 16 (47 of 162 on Nov 13) and 0 of 1,174 from Nov 17 (user ruling 2026-12-02). Before (2026-12-01): Enhancement 16.6 to 20.4 for ours; Seal of Command 10.2 to 22.8 and Shank 6.0 to 11.5 for theirs |
 | Windfury Totem's attack, after the Nov 13-14 hotfixes | A white extra swing: glances, procs Unbridled Wrath, Reckless Swings and Omen of Clarity; since 2026-11-22 it spends no Flurry and opens no Bloodthrill (Settled) | A main-hand special: never glances, spends no Flurry, procs none of those but Unbridled Wrath (their 91aeeeebb3, push 114060; Unbridled Wrath hears it as a swing, EV-0136, `talents_fury.go:75-89`) | Glancing and the hit table matched since 2026-12-07: the user's logs (Nov 14 to Dec 1) have the strike never glance, so ours takes the special table (notes.md All classes). The procs stay white in ours, and the logs agree: Reckless Swings and Omen of Clarity follow it like a white swing's (settled 2026-12-07, ours right). Before (the whole bundle) for theirs: 2026-12-03 Survival 25.7, Seal Fate Swords 20.3, Feral 4.7 (the whole bundle: no glance, Flurry, Omen, +246); 2026-12-01 Fury 48.3, Fury 2H 28.8, Arms 20.0, Combat Swords 24.5, Subtlety 23.0, Seal Fate Daggers 17.6, Mutilate 17.5, Combat Daggers 16.3, Retribution about 10, Holy Shock Ret 7.6, Enhancement 6.4 |
-| Windfury Totem's +246 attack power | A buff with 2 charges, so the next swing or ability after the extra attack takes it too (`sim/core/buffs.go:2112-2117`) | On the extra strike only (`sim/core/buffs/drivers.go:253-320`) | Ruling (2026-11-15, kept 2026-12-01), Open for a log. For ours (2026-12-01): Fury 3.8, Fury 2H 2.8, Arms 2.9, Dragonkin 2.7, rogues 1.6 to 2.6, Survival 3.0. With Blood Fury's weapon damage it is the "physical hits bigger in ours" of the 2026-11-22 gaps: flipped, Subtlety's white hits went from 0.66% bigger to 0.02%, Fury's and Arms' from 1.2% to 0.2% |
 | Raid damage taken | 2 hits a minute of 1,500 (standards 24) | None | Choice. `--no-raid-damage`. For ours 2026-12-22: Fury 23.5, Fury 2H 23.5, Arms 28.3, Dragonkin 21.4 (much above 2026-12-01's Fury 19.3, Fury 2H 23.0, Arms 16.5, Dragonkin 18.3; cause of the rise not traced). Casters and hunters in their tables |
 | A level 63 boss's dodge at full weapon skill | 4.6% (6a3431b8, 2026-12-13, Warcraft Logs: 47 parses, 17,798 attacks; 2026-12-21: 4.46%, 88 players, 12,479 swings) | Classic's 6.5% (`sim/core/target.go:589`), no evidence of their own | Their bug (the logs), not reported. Expertise stays 1% a point in ours (logs 0.79, 0.65 to 0.97, 2026-12-22). 2026-12-22, patched into theirs (+ for theirs): Fury 29.3, Fury 2H 32.6, Arms 8.1, Dragonkin 13.4. 2026-12-20: Enhancement 22.0 to 23.8 for ours |
 | Off-GCD items (Thistle Tea, Cold Blood, Bloodrage) | Fire when the rotation says | Only at the next GCD check; Thistle Tea at energy <= 0 never fires | Choice. For ours (2026-12-01): Thistle Tea Feral 18.7, Seal Fate Daggers 15.9, Combat Swords 12.8, about 1 elsewhere; Bloodrage on Arms about 6 (2.7 casts to 2.1). Cold Blood's 1.0 a fight to 0.35 was the converter (fixed 2026-11-15, now 1.0 both) |
@@ -315,6 +314,12 @@ A gap on one of these is a regression.
   theirs.
 - Explosive reach 10 yd.
 - Windfury Totem ICD 100 ms, extra attacks don't reset the swing.
+- Windfury Totem's +246 attack power reaches the totem's hit alone (Forever's Warcraft Logs: since the Nov
+  13-14 hotfixes the sheet attack power never rises with the strike, 2 of about 14,300 events, while the
+  strike's damage fits +230 to +300 in most of 29 warrior-logs). Ours since 2026-12-23 (user ruling,
+  `SetExtraAttackBonusAP`); before, a 1 s buff whose second charge, after an ability's proc, reached the
+  next white swing too: 2026-12-01, Fury 3.8, Fury 2H 2.8, Arms 2.9, Dragonkin 2.7, rogues 1.6 to 2.6,
+  Survival 3.0 for ours.
 - Mutilate rolls Windfury Totem once, as the user's 2026-11-15 ruling had ours (Blizzard's Nov 13
   note). Theirs since bd717cfa80 (2026-11-21, EV-0155, push 114313: the cast's mask is
   ProcMaskEmpty); before, 8.4 on Mutilate for theirs.
@@ -331,7 +336,9 @@ A gap on one of these is a regression.
 - Seal of Righteousness procs roll no Dragonbreath Chili; Seal of Command's hit, Holy Strike and Judgement of
   Command do (Forever's Warcraft Logs: 0 of 319 against 10 of 337). Ours since 2026-12-23 (user ruling,
   `SpellFlagNoDragonbreathChili`); before, 2.4 to 5.0 for ours on the presets that twist into Righteousness.
-  An item's strike: none in either since 2026-12-07 (user ruling, assumed).
+  Seal of Fury's proc rolls none either (0 of 2,931 hits, 48 paladins, 45 to 90 due); ours since
+  2026-12-23 (user ruling). An item's strike: none in either since 2026-12-07 (user ruling, assumed; the
+  logs lean to it since 2026-12-23, 32 chilis with a strike against 28.9 due if it doesn't roll).
 - Holy Strike's normalized speed is the standard 3.3 / 2.4 / 1.7 (Forever's Warcraft Logs: one-handers 2.48
   [2.44, 2.51], 18 players; two-handers by consistency). Ours since 2026-12-23 (user ruling); before, 0.3
   higher, about 3.4 to 3.7 for ours.

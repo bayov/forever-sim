@@ -169,9 +169,9 @@ func TestHolyStrikeCrusaderWhole(t *testing.T) {
 }
 
 // TestDragonbreathChiliSkipsSealOfRighteousness checks that under Forever a Seal of Righteousness
-// proc rolls no Dragonbreath Chili, where a Seal of Command proc does (user ruling 2026-12-23,
-// Forever's Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits against 10 of 337 Seal of
-// Command hits).
+// or Seal of Fury proc rolls no Dragonbreath Chili, where a Seal of Command proc does (user rulings
+// 2026-12-23, Forever's Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits against 10 of
+// 337 Seal of Command hits; Seal of Fury 0 of 2,931 hits from 48 paladins, 45 to 90 due).
 func TestDragonbreathChiliSkipsSealOfRighteousness(t *testing.T) {
 	sim, ret := retSimConsumes(t, "", map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotMainHand: arcaniteReaper}, 1,
 		proto.MobType_MobTypeUnknown, &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Righteousness}, &proto.RaidBuffs{},
@@ -196,6 +196,14 @@ func TestDragonbreathChiliSkipsSealOfRighteousness(t *testing.T) {
 	roll(sor)
 	if got := casts(); got != 0 {
 		t.Errorf("1000 Seal of Righteousness hits rolled %d chili, want 0", got)
+	}
+	sof := ret.GetSpell(core.ActionID{SpellID: 20418})
+	if sof == nil {
+		t.Fatal("no Seal of Fury rank 7 proc")
+	}
+	roll(sof)
+	if got := casts(); got != 0 {
+		t.Errorf("1000 Seal of Fury hits rolled %d chili, want 0", got)
 	}
 	soc := ret.RegisterSpell(core.SpellConfig{ // stands in for the Seal of Command proc (20424): a main hand special
 		ActionID:    core.ActionID{SpellID: 20424},

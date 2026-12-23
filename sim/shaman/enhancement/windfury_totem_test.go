@@ -15,7 +15,8 @@ import (
 // and its wait between procs (shaman_audit.md 7.19).
 //
 // The extra swing gets 95, 179 or 246 attack power at levels 32, 42 and 52, as in the Forever
-// client. Each landed white hit has a 20% chance to proc it, so 500 hits 2 sec apart should
+// client, in its own hit alone: the Windfury Attack buff adds none to the character (user ruling
+// 2026-12-23; sim/core's TestWindfuryTotemAttackPowerOwnHitOnly swings it). Each landed white hit has a 20% chance to proc it, so 500 hits 2 sec apart should
 // proc it about 100 times. The sim waits 100 ms between procs under Forever, the client's
 // internal cooldown on the raid aura 10612 (Era's sim had 1.5 sec), so hits 0.5 sec apart
 // proc it as often as hits 2 sec apart; notes.md asks to check the 100 ms in game. The totem
@@ -38,9 +39,13 @@ func TestOrcShamanWindfuryTotem(t *testing.T) {
 		sim, enh := start(c.level, 2)
 		at(sim, 1, func(sim *core.Simulation) {
 			before := enh.GetStat(stats.AttackPower)
-			enh.GetAura("Windfury Attack").Activate(sim)
-			if got := enh.GetStat(stats.AttackPower) - before; got != c.ap {
-				t.Errorf("level %d: Windfury Totem gave %.0f attack power, want %.0f", c.level, got, c.ap)
+			buff := enh.GetAura("Windfury Attack")
+			buff.Activate(sim)
+			if got := enh.GetStat(stats.AttackPower) - before; got != 0 {
+				t.Errorf("level %d: the Windfury Attack buff gave the character %.0f attack power, want none", c.level, got)
+			}
+			if got := enh.ExtraAttackBonusAP(buff.ActionID); got != c.ap {
+				t.Errorf("level %d: Windfury Totem's swing gets %.0f attack power, want %.0f", c.level, got, c.ap)
 			}
 		})
 		runSim(sim)

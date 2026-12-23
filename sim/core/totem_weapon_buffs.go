@@ -42,15 +42,19 @@ var WindfuryTotemLevel = [WindfuryRanks + 1]int{0, 32, 42, 52}
 
 // FlametongueTotemBuffAura gives our landed white swings extra Fire damage, by weapon speed.
 //
-// Under Forever only white swings proc it, extra swings included. The Forever client
+// Under Forever only main hand white swings proc it, extra swings included. The Forever client
 // (70291) makes the totem's buff a proc aura that triggers on melee swings alone
 // (ProcTypeMask 0x4), where Windfury Totem and the Forever imbues also take melee abilities
 // (0x14). On the beta Stormstrike never procced it (the user, 2026-10-10), and the user
 // remembers one proc for each Windfury Weapon proc, from the swing and not the two attacks.
 // In Era the totem put an enchant on the main hand, which procced on every main hand hit.
 //
-// Nothing in the Forever client ties the aura to a weapon, so off-hand swings proc it too,
-// as the user expects (2026-10-10). We assume an off-hand proc goes by the off hand's speed.
+// Off-hand swings don't proc it under Forever (user ruling 2026-12-23, Forever's Warcraft Logs),
+// though nothing in the Forever client ties the aura to a weapon: in raw logs of Dec 5 and Dec 11,
+// five dual wielders' main hand white swings procced it 34 times in 37, their off-hand swings 7 in
+// 138 (likely main hand hits the log missed), and yellow abilities alone never did. wowsims/forever
+// masks it to the main hand too. Before, off-hand swings procced it at the off hand's speed (the
+// user's expectation of 2026-10-10).
 //
 // Spell power adds nothing to it, unlike Flametongue Weapon. On the beta a level 30 shaman
 // with 55 spell power hit 20 with rank 1 on a 3.6 speed axe (2026-10-08), the 19.73 of the
@@ -86,7 +90,7 @@ func FlametongueTotemBuffAura(character *Character, rank int, label string, tag 
 
 	procMask := ProcMaskMeleeMH
 	if character.Env.IsForever() {
-		procMask = ProcMaskMeleeWhiteHit
+		procMask = ProcMaskMeleeMHAuto
 	}
 
 	return character.RegisterAura(Aura{
@@ -98,9 +102,6 @@ func FlametongueTotemBuffAura(character *Character, rank int, label string, tag 
 				return
 			}
 			weaponSpeed = character.MainHand().SwingSpeed
-			if spell.ProcMask.Matches(ProcMaskMeleeOH) {
-				weaponSpeed = character.OffHand().SwingSpeed
-			}
 			procSpell.Cast(sim, result.Target)
 		},
 	})

@@ -2127,13 +2127,15 @@ func BattleSquawkAura(character *Unit, stackcount int32) *Aura {
 // match procMask roll for a proc. The aura reports its metrics under actionID (none when
 // empty), and each proc's short attack power buff is buffLabel, under buffActionID.
 func CreateExtraAttackAuraCommon(character *Character, actionID ActionID, buffActionID ActionID, auraLabel string, buffLabel string, rank int32, getBonusAP func(aura *Aura, rank int32) float64, blocked func() bool, rollsOn func(spell *Spell) bool) *Aura {
-	aura, _ := createExtraAttackAura(character, actionID, buffActionID, auraLabel, buffLabel, rank, getBonusAP, blocked, rollsOn)
+	aura, _ := createExtraAttackAura(character, actionID, buffActionID, auraLabel, buffLabel, rank, getBonusAP, blocked, rollsOn, false)
 	return aura
 }
 
 // createExtraAttackAura is CreateExtraAttackAuraCommon, and also returns the proc's roll for a
-// spell's hit that counts, which the aura calls on each landed hit it hears.
-func createExtraAttackAura(character *Character, actionID ActionID, buffActionID ActionID, auraLabel string, buffLabel string, rank int32, getBonusAP func(aura *Aura, rank int32) float64, blocked func() bool, rollsOn func(spell *Spell) bool) (*Aura, func(sim *Simulation, spell *Spell)) {
+// spell's hit that counts, which the aura calls on each landed hit it hears. With apInOwnHit the
+// bonus attack power goes into the proc's own extra attack alone (SetExtraAttackBonusAP), and the
+// buff aura only marks the proc, with one charge that the next white swing to land takes.
+func createExtraAttackAura(character *Character, actionID ActionID, buffActionID ActionID, auraLabel string, buffLabel string, rank int32, getBonusAP func(aura *Aura, rank int32) float64, blocked func() bool, rollsOn func(spell *Spell) bool, apInOwnHit bool) (*Aura, func(sim *Simulation, spell *Spell)) {
 	var bonusAP float64
 
 	apBuffAura := character.GetOrRegisterAura(Aura{
@@ -2142,10 +2144,16 @@ func createExtraAttackAura(character *Character, actionID ActionID, buffActionID
 		Duration:  time.Millisecond * 1500,
 		MaxStacks: 2,
 		OnGain: func(aura *Aura, sim *Simulation) {
+			if apInOwnHit {
+				return
+			}
 			bonusAP = getBonusAP(aura, rank)
 			aura.Unit.AddStatsDynamic(sim, stats.Stats{stats.AttackPower: bonusAP})
 		},
 		OnExpire: func(aura *Aura, sim *Simulation) {
+			if apInOwnHit {
+				return
+			}
 			aura.Unit.AddStatsDynamic(sim, stats.Stats{stats.AttackPower: -bonusAP})
 		},
 	})
@@ -2166,6 +2174,9 @@ func createExtraAttackAura(character *Character, actionID ActionID, buffActionID
 	}
 
 	apBuffAura.Icd = &icd
+	if apInOwnHit {
+		character.SetExtraAttackBonusAP(buffActionID, getBonusAP(apBuffAura, rank))
+	}
 
 	// roll is the proc's chance for a hit that counts: landed, and one the proc hears.
 	roll := func(sim *Simulation, spell *Spell) {
@@ -2180,7 +2191,7 @@ func createExtraAttackAura(character *Character, actionID ActionID, buffActionID
 			icd.Use(sim)
 			apBuffAura.Activate(sim)
 			// aura is up _before_ the triggering swing lands, so if triggered by an auto attack, the aura fades right after the extra attack lands.
-			if spell.ProcMask == ProcMaskMeleeMHAuto || spell.ProcMask == ProcMaskMeleeOHAuto {
+			if apInOwnHit || spell.ProcMask == ProcMaskMeleeMHAuto || spell.ProcMask == ProcMaskMeleeOHAuto {
 				apBuffAura.SetStacks(sim, 1)
 			} else {
 				apBuffAura.SetStacks(sim, 2)
@@ -2247,9 +2258,9 @@ func GetWindfuryAP(aura *Aura, rank int32) float64 {
 // Each keeps its own chance and internal cooldown, since the post says nothing of a shared one
 // (report assumption wf_weapon_totem_icd).
 // It reports its metrics under actionID (none when empty: a shaman's own totem reports its
-// party aura instead, see air_totems.go). Each proc's 1 sec attack power buff is "Windfury
-// Attack" (with the label's rank), so it doesn't read as the totem's uptime. The label
-// itself stays: tests roll each label's own random stream.
+// party aura instead, see air_totems.go). Each proc's attack power buff is "Windfury Attack"
+// (with the label's rank), so it doesn't read as the totem's uptime. The label itself stays:
+// tests roll each label's own random stream.
 //
 // Only main hand hits proc it, in Era and under Forever. Forever's totem is a raid aura with
 // nothing in its proc data that ties it to a weapon (ProcTypeMask 0x14), but client 70425
@@ -2285,15 +2296,20 @@ func WindfuryTotemBuffAura(character *Character, rank int32, label string, actio
 	if character.Env.IsForever() {
 		rollsOn = windfuryTotemRollsOnForever
 	}
-	aura, roll := createExtraAttackAura(character, actionID, buffActionID, label, buffLabel, rank, GetWindfuryAP, nil, rollsOn)
+	aura, roll := createExtraAttackAura(character, actionID, buffActionID, label, buffLabel, rank, GetWindfuryAP, nil, rollsOn, character.Env.IsForever())
 	if character.Env.IsForever() {
 		character.addWindfuryTotemCastRoll(aura, roll)
-		// The attack power lasts 1 sec under Forever.
-		//
-		// The Forever client (70291) gives the buff spells 8516, 10608 and 10610 a 1 sec
-		// duration, where the Era client (1.15.9) has 1.5 sec. The extra swing comes right
-		// away and gets it either way. The second charge, when a yellow attack triggered the
-		// proc, only reaches a white swing that comes within the window.
+		// Under Forever the attack power reaches only the totem's own hit: that extra swing gets it
+		// for its cast alone (createExtraAttackAura's apInOwnHit), and the "Windfury Attack" buff
+		// only marks the proc, so no ability, off-hand swing or later white swing gets it (user
+		// ruling 2026-12-23, Forever's Warcraft Logs). Up to Nov 13 the logs show a real 1 sec buff that abilities got; since the
+		// Nov 13-14 hotfixes the hit is a SPELL_DAMAGE strike (10610) and the sheet attack power
+		// never rises with it (2 of about 14,300 later events show the +246), while the strike's
+		// damage over the same warrior's white hits fits +230 to +300 attack power in most of 29
+		// warrior logs (ranks 1 and 2 add none). wowsims/forever adds it inside the strike alone
+		// (buffs/drivers.go newWindfuryTotemStrike). Before, a proc off an ability kept a second
+		// charge for the next white swing within 1 sec (user rulings 2026-11-15, replaced).
+		// Era keeps Classic's 1.5 sec buff with its charges.
 		buff := character.GetAura(buffLabel)
 		buff.Duration = time.Second
 		// The proc's internal cooldown is 100 ms under Forever, the raid aura 10612's in the
@@ -2306,8 +2322,8 @@ func WindfuryTotemBuffAura(character *Character, rank int32, label string, actio
 		// Client 70959 also reshapes the buff spells (8516 / 10608 / 10610): no duration, no
 		// charges, no extra-attack effect, and effect 0 is a weapon damage strike on the enemy;
 		// the attack power moved to the raid auras' second effect. The sim keeps its white extra
-		// swing with the bonus attack power and this 1 sec window (user rulings 2026-11-15, "keep
-		// the AP" and "keep the sim as it is" until a log shows how the attack strikes).
+		// swing, which never glances (spell_outcome.go), with the bonus attack power in that swing
+		// alone (above).
 		buff.Icd.Duration = time.Millisecond * 100
 	}
 	return aura

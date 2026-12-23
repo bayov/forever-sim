@@ -198,7 +198,7 @@ stat_weights_results: {
  key: "TestEnhancement-Phase1-StatWeights-Default"
  value: {
   weights: 0.54298
-  weights: 0.36214
+  weights: 0.36326
   weights: 0
   weights: 0
   weights: 0
@@ -215,8 +215,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.24681
-  weights: 10.05741
-  weights: 9.7724
+  weights: 10.00351
+  weights: 9.76897
   weights: 0
   weights: 0
   weights: 0
@@ -247,7 +247,7 @@ stat_weights_results: {
  key: "TestEnhancement-Phase2-StatWeights-Default"
  value: {
   weights: 0.5504
-  weights: 0.36846
+  weights: 0.37096
   weights: 0
   weights: 0
   weights: 0
@@ -265,7 +265,7 @@ stat_weights_results: {
   weights: 0
   weights: 0.25018
   weights: 0
-  weights: 10.34017
+  weights: 10.29499
   weights: 0
   weights: 0
   weights: 0
@@ -296,7 +296,7 @@ stat_weights_results: {
  key: "TestEnhancement-Phase3-StatWeights-Default"
  value: {
   weights: 0.53139
-  weights: 0.46307
+  weights: 0.45651
   weights: 0
   weights: 0
   weights: 0
@@ -313,8 +313,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.24154
-  weights: 19.72967
-  weights: 10.70037
+  weights: 19.61874
+  weights: 10.61911
   weights: 0
   weights: 0
   weights: 0
@@ -345,7 +345,7 @@ stat_weights_results: {
  key: "TestEnhancement-Phase5-StatWeights-Default"
  value: {
   weights: 0.53616
-  weights: 0.45424
+  weights: 0.45472
   weights: 0
   weights: 0
   weights: 0
@@ -362,8 +362,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.24371
-  weights: 16.50632
-  weights: 10.73917
+  weights: 16.44062
+  weights: 10.71264
   weights: 0
   weights: 0
   weights: 0
@@ -393,232 +393,232 @@ stat_weights_results: {
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 954.33833
-  tps: 738.40347
+  dps: 952.07017
+  tps: 736.8155
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1006.43983
-  tps: 777.12903
+  dps: 1003.7305
+  tps: 775.23225
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sThunderfist"
  value: {
-  dps: 956.40717
-  tps: 742.06846
+  dps: 953.9985
+  tps: 740.38244
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Champion'sWartide"
  value: {
-  dps: 925.37767
-  tps: 718.56514
+  dps: 922.7775
+  tps: 716.74505
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1045.4805
-  tps: 804.65196
+  dps: 1042.0745
+  tps: 802.26764
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1048.68967
-  tps: 805.55314
+  dps: 1045.361
+  tps: 803.2233
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1057.20183
-  tps: 813.1828
+  dps: 1053.69933
+  tps: 810.73179
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1056.6655
-  tps: 810.13104
+  dps: 1053.3365
+  tps: 807.80119
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1048.68967
-  tps: 805.55314
+  dps: 1045.361
+  tps: 803.2233
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 988.97217
-  tps: 763.53866
+  dps: 986.443
+  tps: 761.76868
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 986.27617
-  tps: 764.50695
+  dps: 983.9645
+  tps: 762.88889
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 954.1385
-  tps: 739.91447
+  dps: 951.79417
+  tps: 738.27329
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 817.7475
-  tps: 650.06948
+  dps: 815.17467
+  tps: 648.2684
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 954.33833
-  tps: 738.40347
+  dps: 952.07017
+  tps: 736.8155
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 956.40717
-  tps: 742.06846
+  dps: 953.9985
+  tps: 740.38244
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 925.37767
-  tps: 718.56514
+  dps: 922.7775
+  tps: 716.74505
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1010.8005
-  tps: 778.10416
+  dps: 1007.6065
+  tps: 775.86816
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-RoyalSealofEldre'Thalas-18471"
  value: {
-  dps: 1051.3245
-  tps: 807.61398
+  dps: 1047.99583
+  tps: 805.28413
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 969.13917
-  tps: 750.74481
+  dps: 966.484
+  tps: 748.88617
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1059.24167
-  tps: 815.67833
+  dps: 1056.31583
+  tps: 813.63044
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheEarthfury"
  value: {
-  dps: 932.79567
-  tps: 720.59362
+  dps: 929.96467
+  tps: 718.61218
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheEarthshatterer"
  value: {
-  dps: 905.66667
-  tps: 702.15885
+  dps: 903.60333
+  tps: 700.7149
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheFiveThunders"
  value: {
-  dps: 975.22583
-  tps: 755.26742
+  dps: 972.27567
+  tps: 753.2024
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 986.08167
-  tps: 762.48643
+  dps: 983.61067
+  tps: 760.75674
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 1082.06583
-  tps: 832.62791
+  dps: 1078.434
+  tps: 830.08556
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 1026.23333
-  tps: 793.90903
+  dps: 1023.19033
+  tps: 791.77823
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-TheTenStorms"
  value: {
-  dps: 983.472
-  tps: 760.76161
+  dps: 980.7225
+  tps: 758.8373
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1053.51517
-  tps: 808.9286
+  dps: 1050.07033
+  tps: 806.51713
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1039.82633
-  tps: 798.34445
+  dps: 1036.49767
+  tps: 796.0146
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 988.97217
-  tps: 763.53866
+  dps: 986.443
+  tps: 761.76868
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 986.27617
-  tps: 764.50695
+  dps: 983.9645
+  tps: 762.88889
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-AllItems-Warlord'sWartide"
  value: {
-  dps: 954.1385
-  tps: 739.91447
+  dps: 951.79417
+  tps: 738.27329
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase1-Average-Default"
  value: {
-  dps: 1061.73646
-  tps: 814.93467
+  dps: 1058.67278
+  tps: 812.79008
  }
 }
 dps_results: {
@@ -1128,239 +1128,239 @@ dps_results: {
 dps_results: {
  key: "TestEnhancement-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 871.266
-  tps: 679.79105
+  dps: 869.2705
+  tps: 678.39434
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 987.20233
-  tps: 763.94067
+  dps: 984.224
+  tps: 761.85571
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1032.61617
-  tps: 797.15118
+  dps: 1029.836
+  tps: 795.20544
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sThunderfist"
  value: {
-  dps: 983.50833
-  tps: 765.01727
+  dps: 980.41067
+  tps: 762.84853
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Champion'sWartide"
  value: {
-  dps: 962.5065
-  tps: 746.72094
+  dps: 960.0005
+  tps: 744.96662
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1051.24667
-  tps: 810.30275
+  dps: 1047.842
+  tps: 807.9192
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1084.42183
-  tps: 832.45211
+  dps: 1081.05183
+  tps: 830.09362
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1066.385
-  tps: 821.23007
+  dps: 1063.028
+  tps: 818.88024
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1092.62717
-  tps: 837.1977
+  dps: 1089.25733
+  tps: 834.8392
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1084.42183
-  tps: 832.45211
+  dps: 1081.05183
+  tps: 830.09362
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 1026.2425
-  tps: 792.54939
+  dps: 1023.4515
+  tps: 790.59565
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 1023.0555
-  tps: 794.17047
+  dps: 1019.89467
+  tps: 791.95757
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 1002.24633
-  tps: 779.13157
+  dps: 999.389
+  tps: 777.13164
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 843.382
-  tps: 669.70572
+  dps: 840.403
+  tps: 667.62098
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 987.20233
-  tps: 763.94067
+  dps: 984.224
+  tps: 761.85571
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 983.50833
-  tps: 765.01727
+  dps: 980.41067
+  tps: 762.84853
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 962.5065
-  tps: 746.72094
+  dps: 960.0005
+  tps: 744.96662
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1048.77383
-  tps: 807.44718
+  dps: 1045.766
+  tps: 805.34132
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-RoyalSealofEldre'Thalas-18471"
  value: {
-  dps: 1086.86183
-  tps: 834.38787
+  dps: 1083.49183
+  tps: 832.02938
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 1006.699
-  tps: 780.00756
+  dps: 1003.541
+  tps: 777.79686
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1099.829
-  tps: 847.83851
+  dps: 1096.38833
+  tps: 845.42919
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheEarthfury"
  value: {
-  dps: 970.81417
-  tps: 752.77855
+  dps: 967.73883
+  tps: 750.62562
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheEarthshatterer"
  value: {
-  dps: 926.058
-  tps: 717.83661
+  dps: 923.48383
+  tps: 716.03449
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheFiveThunders"
  value: {
-  dps: 1002.0045
-  tps: 774.778
+  dps: 999.25233
+  tps: 772.85087
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 1011.44
-  tps: 782.07232
+  dps: 1008.41683
+  tps: 779.95626
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 1118.59867
-  tps: 860.62247
+  dps: 1115.06217
+  tps: 858.1471
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 1051.62
-  tps: 814.72057
+  dps: 1048.45583
+  tps: 812.50526
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-TheTenStorms"
  value: {
-  dps: 1016.57333
-  tps: 787.76366
+  dps: 1013.49133
+  tps: 785.60682
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1067.92017
-  tps: 820.01156
+  dps: 1064.55267
+  tps: 817.65406
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1075.03617
-  tps: 824.88272
+  dps: 1071.66617
+  tps: 822.52422
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 1026.2425
-  tps: 792.54939
+  dps: 1023.4515
+  tps: 790.59565
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 1023.0555
-  tps: 794.17047
+  dps: 1019.89467
+  tps: 791.95757
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-AllItems-Warlord'sWartide"
  value: {
-  dps: 1002.24633
-  tps: 779.13157
+  dps: 999.389
+  tps: 777.13164
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase2-Average-Default"
  value: {
-  dps: 1092.72871
-  tps: 838.5397
+  dps: 1089.58302
+  tps: 836.33771
  }
 }
 dps_results: {
@@ -1534,239 +1534,239 @@ dps_results: {
 dps_results: {
  key: "TestEnhancement-Phase2-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 902.94083
-  tps: 701.89268
+  dps: 901.0285
+  tps: 700.55444
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 988.71567
-  tps: 760.85599
+  dps: 986.36233
+  tps: 759.20835
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1044.76533
-  tps: 804.23847
+  dps: 1041.77917
+  tps: 802.14819
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sThunderfist"
  value: {
-  dps: 984.01283
-  tps: 762.45875
+  dps: 981.26083
+  tps: 760.53213
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Champion'sWartide"
  value: {
-  dps: 968.24283
-  tps: 749.78682
+  dps: 965.58617
+  tps: 747.92695
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1117.06967
-  tps: 856.82489
+  dps: 1114.12767
+  tps: 854.76604
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1108.42767
-  tps: 848.92983
+  dps: 1105.261
+  tps: 846.71303
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1125.031
-  tps: 863.34065
+  dps: 1122.15867
+  tps: 861.32932
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1116.25433
-  tps: 853.41236
+  dps: 1113.08733
+  tps: 851.19556
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1108.42767
-  tps: 848.92983
+  dps: 1105.261
+  tps: 846.71303
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 1023.5495
-  tps: 787.66315
+  dps: 1021.16967
+  tps: 785.997
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 1026.70767
-  tps: 793.18444
+  dps: 1024.1895
+  tps: 791.42177
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 995.63733
-  tps: 770.22444
+  dps: 992.8975
+  tps: 768.30641
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 864.81217
-  tps: 685.60158
+  dps: 862.22783
+  tps: 683.79328
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 988.71567
-  tps: 760.85599
+  dps: 986.36233
+  tps: 759.20835
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 984.01283
-  tps: 762.45875
+  dps: 981.26083
+  tps: 760.53213
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 968.24283
-  tps: 749.78682
+  dps: 965.58617
+  tps: 747.92695
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1066.90517
-  tps: 819.35664
+  dps: 1064.10267
+  tps: 817.39499
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-RoyalSealofEldre'Thalas-18471"
  value: {
-  dps: 1110.52083
-  tps: 850.58947
+  dps: 1107.35417
+  tps: 848.37267
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 1009.8755
-  tps: 781.07243
+  dps: 1007.008
+  tps: 779.06558
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1107.94117
-  tps: 850.92217
+  dps: 1105.35733
+  tps: 849.11259
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheEarthfury"
  value: {
-  dps: 982.78417
-  tps: 759.29705
+  dps: 980.29133
+  tps: 757.55265
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheEarthshatterer"
  value: {
-  dps: 950.24683
-  tps: 734.39578
+  dps: 947.78033
+  tps: 732.6691
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheFiveThunders"
  value: {
-  dps: 1017.61683
-  tps: 783.90399
+  dps: 1015.1735
+  tps: 782.19371
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 1019.74567
-  tps: 786.4779
+  dps: 1017.149
+  tps: 784.66014
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 1119.5115
-  tps: 859.611
+  dps: 1116.60167
+  tps: 857.57429
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 1068.16917
-  tps: 824.33704
+  dps: 1065.1395
+  tps: 822.21588
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-TheTenStorms"
  value: {
-  dps: 1024.08983
-  tps: 790.85771
+  dps: 1021.31983
+  tps: 788.91866
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1124.88933
-  tps: 861.33699
+  dps: 1121.9495
+  tps: 859.27906
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1099.246
-  tps: 841.50469
+  dps: 1096.07933
+  tps: 839.28789
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 1023.5495
-  tps: 787.66315
+  dps: 1021.16967
+  tps: 785.997
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 1026.70767
-  tps: 793.18444
+  dps: 1024.1895
+  tps: 791.42177
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-AllItems-Warlord'sWartide"
  value: {
-  dps: 995.63733
-  tps: 770.22444
+  dps: 992.8975
+  tps: 768.30641
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase3-Average-Default"
  value: {
-  dps: 1121.88994
-  tps: 857.5685
+  dps: 1118.90457
+  tps: 855.47872
  }
 }
 dps_results: {
@@ -1940,239 +1940,239 @@ dps_results: {
 dps_results: {
  key: "TestEnhancement-Phase3-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 917.1905
-  tps: 713.44158
+  dps: 915.03617
+  tps: 711.93314
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 1016.07017
-  tps: 782.55434
+  dps: 1013.2485
+  tps: 780.58004
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sStormcaller"
  value: {
-  dps: 1074.88233
-  tps: 826.49014
+  dps: 1072.25833
+  tps: 824.65249
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sThunderfist"
  value: {
-  dps: 1014.16383
-  tps: 785.406
+  dps: 1011.33217
+  tps: 783.42398
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Champion'sWartide"
  value: {
-  dps: 995.11917
-  tps: 770.27918
+  dps: 992.17717
+  tps: 768.22004
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 1138.92833
-  tps: 872.90436
+  dps: 1135.58917
+  tps: 870.56624
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-ElementalSyntheticOn-UseTrinket(Phase1)-990115"
  value: {
-  dps: 1120.30867
-  tps: 855.28761
+  dps: 1117.05383
+  tps: 853.01006
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 1138.33667
-  tps: 871.74337
+  dps: 1135.148
+  tps: 869.51068
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 1128.27817
-  tps: 859.93793
+  dps: 1125.024
+  tps: 857.66038
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 1120.30867
-  tps: 855.28761
+  dps: 1117.05383
+  tps: 853.01006
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 1050.031
-  tps: 809.32995
+  dps: 1047.36417
+  tps: 807.46341
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 1050.5805
-  tps: 813.21871
+  dps: 1047.70517
+  tps: 811.20494
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 1021.423
-  tps: 789.4456
+  dps: 1018.626
+  tps: 787.48658
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 856.24317
-  tps: 677.22947
+  dps: 853.732
+  tps: 675.46995
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 1016.07017
-  tps: 782.55434
+  dps: 1013.2485
+  tps: 780.58004
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 1014.16383
-  tps: 785.406
+  dps: 1011.33217
+  tps: 783.42398
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 995.11917
-  tps: 770.27918
+  dps: 992.17717
+  tps: 768.22004
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 1078.27033
-  tps: 826.87521
+  dps: 1075.13267
+  tps: 824.67987
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-RoyalSealofEldre'Thalas-18471"
  value: {
-  dps: 1122.74533
-  tps: 857.25239
+  dps: 1119.4905
+  tps: 854.97484
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 1030.78467
-  tps: 796.39006
+  dps: 1028.15483
+  tps: 794.55007
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 1139.85683
-  tps: 876.93769
+  dps: 1136.88633
+  tps: 874.85836
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheEarthfury"
  value: {
-  dps: 986.36633
-  tps: 763.05861
+  dps: 983.9485
+  tps: 761.36657
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheEarthshatterer"
  value: {
-  dps: 972.40117
-  tps: 751.96871
+  dps: 970.25667
+  tps: 750.46702
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheFiveThunders"
  value: {
-  dps: 1024.28217
-  tps: 790.85907
+  dps: 1021.5195
+  tps: 788.92664
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 1032.4145
-  tps: 796.74729
+  dps: 1029.61083
+  tps: 794.78437
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 1151.967
-  tps: 884.09441
+  dps: 1149.00067
+  tps: 882.0186
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 1104.656
-  tps: 850.99227
+  dps: 1101.635
+  tps: 848.87649
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-TheTenStorms"
  value: {
-  dps: 1035.835
-  tps: 801.72002
+  dps: 1033.35517
+  tps: 799.98523
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 1134.46033
-  tps: 867.03621
+  dps: 1130.9965
+  tps: 864.61238
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 1111.57117
-  tps: 848.24453
+  dps: 1108.31633
+  tps: 845.96698
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 1050.031
-  tps: 809.32995
+  dps: 1047.36417
+  tps: 807.46341
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 1050.5805
-  tps: 813.21871
+  dps: 1047.70517
+  tps: 811.20494
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-AllItems-Warlord'sWartide"
  value: {
-  dps: 1021.423
-  tps: 789.4456
+  dps: 1018.626
+  tps: 787.48658
  }
 }
 dps_results: {
  key: "TestEnhancement-Phase5-Average-Default"
  value: {
-  dps: 1135.33413
-  tps: 866.6609
+  dps: 1132.36116
+  tps: 864.57981
  }
 }
 dps_results: {
@@ -2346,7 +2346,7 @@ dps_results: {
 dps_results: {
  key: "TestEnhancement-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 915.024
-  tps: 709.19882
+  dps: 912.95217
+  tps: 707.74798
  }
 }
