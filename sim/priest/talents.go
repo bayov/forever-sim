@@ -517,7 +517,7 @@ func (priest *Priest) registerShadowform() {
 
 	priest.Shadowform = priest.RegisterSpell(core.SpellConfig{
 		ActionID: actionID,
-		Flags:    SpellFlagPriest | core.SpellFlagNoOnCastComplete | core.SpellFlagAPL,
+		Flags:    SpellFlagPriest | core.SpellFlagNoOnCastComplete | core.SpellFlagAPL | core.SpellFlagMagicGCD, // Shadow in the client: a spell's hasted GCD
 
 		ManaCost: core.ManaCostOptions{
 			BaseCost: 0.4,

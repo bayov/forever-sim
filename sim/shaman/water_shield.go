@@ -85,7 +85,7 @@ func (shaman *Shaman) registerWaterShieldSpell() {
 		SpellCode: SpellCode_ShamanWaterShield,
 		ActionID:  actionID,
 		ProcMask:  core.ProcMaskEmpty,
-		Flags:     core.SpellFlagAPL | SpellFlagShaman,
+		Flags:     core.SpellFlagAPL | SpellFlagShaman | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{

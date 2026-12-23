@@ -48,6 +48,18 @@ func TestHastedGCD(t *testing.T) {
 			t.Errorf("%s: GCD %v, want %v", c.name, got, c.want)
 		}
 	}
+
+	// A buff with no school in the sim that the client makes a magic spell (Water Shield,
+	// Hunter's Mark, Innervate) carries SpellFlagMagicGCD (user ruling 2026-12-23).
+	buff := hasteGCDSpell(1.15, SpellSchoolNone, DefenseTypeNone)
+	buff.Flags = SpellFlagMagicGCD
+	if got := buff.hastedGCD(GCDDefault); got != 1304*time.Millisecond {
+		t.Errorf("buff with SpellFlagMagicGCD: GCD %v, want 1.304s", got)
+	}
+	buff.DefenseType = DefenseTypeRanged
+	if got := buff.hastedGCD(GCDDefault); got != GCDDefault {
+		t.Errorf("ranged cast with SpellFlagMagicGCD: GCD %v, want 1.5s", got)
+	}
 }
 
 func warchiefsSim(ruleset proto.Ruleset) *Simulation {

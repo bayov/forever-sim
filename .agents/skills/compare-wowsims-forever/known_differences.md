@@ -228,7 +228,7 @@ The miss floor is in the Mage table.
 
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
-| Eclipse charges | Granted when Wrath lands; a Starfire begun before keeps them (`sim/druid/talents.go:278-315`, notes.md:276, proc flag is a magic damage hit) | Granted at Wrath's cast; every Starfire spends one (`talents_balance.go:~165`, 7c70ac16e3) | Open: a log with a Wrath in flight. For theirs (2026-11-22): Balance 2.3, Balance Wrath 0 |
+| Eclipse charges | Granted at Wrath's cast, from its hit roll, since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/druid/wrath.go` ApplyEffects); before, when Wrath landed, and a Starfire begun before kept them (`sim/druid/talents.go` applyEclipse, the proc flag a magic damage hit) | Granted at Wrath's cast; every Starfire spends one (`talents_balance.go:~165`, 7c70ac16e3) | **Settled 2026-12-23: ours changed to match.** 95 of 95 landed Wraths with over 150 ms of travel put the buff up within 60 ms of the cast, 8 of 8 misses gave none, raw logs 339 at the cast only and 0 at the impact only. Ours still lets a Starfire keep the charges if it began before them, which under Forever no Wrath can do. Before, Balance 2.3, Balance Wrath 0 for theirs (2026-11-22); the fix moved our Balance golden's Average-Default +1.9 (957.7 to 959.7) |
 | Raid damage taken | Pushes back Starfire and Wrath | None | Choice. Balance 5.0, Balance Wrath 3.6 (2026-11-22); Feral, Retribution 0 |
 | Shadowmeld into Ravage | Night Elf Shadowmeld in combat opens Ravage | Ravage and Pounce need Prowl (no source) | Closed 2026-12-05: the sim now follows Blizzard's 2026-11-10 hotfix ("Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce") and wowsims/forever, and Shadowmeld no longer opens the rogue's Ambush or Garrote either (client 71309: they need the Stealth form). Still "confirm in game" in notes.md. The earlier Feral 19.3 and Subtlety about 11 gaps from this are gone |
 | Darkmoon Card: Maelstrom on Feral | Cat specials roll it at the item's 3.9 speed: 5.5 hits a fight | At the 1.0 paw: 3.0 | Open (EV-0122 is about a weapon). Feral 6.7 for ours (2026-12-03) |
@@ -309,6 +309,11 @@ A gap on one of these is a regression.
   notes.md). Before, ours kept 1.5 s (`haste_gcd`): Elemental 5.6, Enhancement 0.9, Affliction 0.3,
   Balance 4.0, Balance Wrath 4.4 for theirs. On 2026-11-22 it's worth 4.0 to ours and 4.8 to theirs
   on Elemental, 8.8 and 2.3 to ours on Balance and Balance Wrath; Destruction differs (Warlock table).
+  Since 2026-12-23 ours also hastes the buffs the client makes magic spells, which it gave no school
+  (`SpellFlagMagicGCD`: Water Shield, Lightning Shield, Holy Shield, Totemic Recall and Call, the
+  aspects, Hunter's Mark, Innervate, Barkskin, Shadowform, Soul Link, Evocation; user ruling, Forever's
+  Warcraft Logs: 1.25 to 1.30 s with Warchief's Blessing). Theirs hastes Hunter's Mark's and Barkskin's
+  too (no `IgnoreHaste`, `hastedGCD` takes no school); the others weren't checked.
 - Flame Shock's GCD shortens with spell haste like any spell's. Ours since 2026-11-22 (56e5f070d:
   its `IgnoreHaste` was a Season of Discovery carryover, kept for Classic); before, Elemental 1.0 for
   theirs.

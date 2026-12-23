@@ -83,6 +83,12 @@ func (druid *Druid) newWrathSpellConfig(rank int) core.SpellConfig {
 			baseDamage := sim.Roll(baseDamageLow, baseDamageHigh)
 			result := spell.CalcDamage(sim, target, baseDamage, spell.OutcomeMagicHitAndCrit)
 
+			// Under Forever Eclipse's charges come from the cast's hit roll, not the bolt's impact
+			// (applyEclipse).
+			if sim.IsForever() && result.Landed() && druid.EclipseAura != nil {
+				druid.gainEclipseCharges(sim)
+			}
+
 			// Outside Forever Nature's Grace procs when the cast finishes, not when the bolt lands.
 			if !sim.IsForever() && result.DidCrit() && druid.NaturesGraceProcAura != nil {
 				druid.NaturesGraceProcAura.Activate(sim)

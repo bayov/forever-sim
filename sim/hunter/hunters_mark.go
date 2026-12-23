@@ -37,7 +37,7 @@ func (hunter *Hunter) registerHuntersMarkSpell() {
 	config := core.SpellConfig{
 		ActionID:      core.ActionID{SpellID: spellID},
 		ProcMask:      core.ProcMaskEmpty,
-		Flags:         core.SpellFlagAPL,
+		Flags:         core.SpellFlagAPL | core.SpellFlagMagicGCD, // Arcane in the client: a spell's hasted GCD
 		Rank:          rank,
 		RequiredLevel: int(levels[rank]),
 
@@ -48,7 +48,6 @@ func (hunter *Hunter) registerHuntersMarkSpell() {
 			DefaultCast: core.Cast{
 				GCD: core.GCDDefault,
 			},
-			IgnoreHaste: true, // Hunter GCD is locked at 1.5s
 		},
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {

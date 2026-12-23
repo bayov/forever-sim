@@ -91,7 +91,7 @@ func (hunter *Hunter) registerAspectOfTheHawkSpell() {
 
 	hunter.RegisterSpell(core.SpellConfig{
 		ActionID:      actionID,
-		Flags:         core.SpellFlagAPL,
+		Flags:         core.SpellFlagAPL | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 		Rank:          rank,
 		RequiredLevel: 10,
 
@@ -172,7 +172,7 @@ func (hunter *Hunter) registerAspectOfTheBeastSpell() {
 
 	hunter.RegisterSpell(core.SpellConfig{
 		ActionID:      actionID,
-		Flags:         core.SpellFlagAPL,
+		Flags:         core.SpellFlagAPL | core.SpellFlagMagicGCD, // Nature in the client: a spell's hasted GCD
 		Rank:          rank,
 		RequiredLevel: 30,
 

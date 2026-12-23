@@ -599,7 +599,7 @@ func (warlock *Warlock) applySoulLink() {
 
 	warlock.RegisterSpell(core.SpellConfig{
 		ActionID: actionID,
-		Flags:    core.SpellFlagAPL,
+		Flags:    core.SpellFlagAPL | core.SpellFlagMagicGCD, // Shadow and magic in the client (19028): a spell's hasted GCD
 
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{
