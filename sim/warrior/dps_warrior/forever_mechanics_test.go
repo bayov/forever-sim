@@ -126,9 +126,9 @@ func TestForeverWarriorNormalizedRage(t *testing.T) {
 	near("an off hand hit", whiteRage(sim, war, oh, core.OutcomeHit, 150), 0.5*l60*3.46*2.9)
 	near("an off hand crit", whiteRage(sim, war, oh, core.OutcomeCrit, 300), 2*0.5*l60*3.46*2.9)
 
-	// Dual Wield Specialization's off hand Rage (10% a point) stays on top.
+	// Dual Wield Specialization adds no off hand Rage (logs, user ruling 2026-12-23).
 	sim, war = newForeverWarriorArmed(t, "-000000005", 991014, 991015)
-	near("an off hand hit with Dual Wield Specialization 5/5", whiteRage(sim, war, war.AutoAttacks.OHAuto(), core.OutcomeHit, 150), 1.5*0.5*l60*3.46*2.9)
+	near("an off hand hit with Dual Wield Specialization 5/5", whiteRage(sim, war, war.AutoAttacks.OHAuto(), core.OutcomeHit, 150), 0.5*l60*3.46*2.9)
 
 	sim, war = newForeverWarriorArmed(t, "", 991016, 0)
 	near("a two-hander hit", whiteRage(sim, war, war.AutoAttacks.MHAuto(), core.OutcomeHit, 500), l60*4.5*3.7)

@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestP1DPSWarrior-Phase1-StatWeights-Default"
  value: {
-  weights: 0.69802
-  weights: 0.64254
+  weights: 0.68391
+  weights: 0.65206
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.31728
-  weights: 7.17319
-  weights: 9.87709
+  weights: 0.31087
+  weights: 5.44364
+  weights: 15.01162
   weights: 0
   weights: 0
   weights: 0
@@ -99,141 +99,141 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofGlory"
  value: {
-  dps: 989.80783
-  tps: 869.36402
+  dps: 970.53967
+  tps: 847.05423
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism"
  value: {
-  dps: 852.71367
-  tps: 748.04731
+  dps: 832.06433
+  tps: 725.92771
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism-1778"
  value: {
-  dps: 876.6535
-  tps: 772.38768
+  dps: 844.64767
+  tps: 740.12409
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofMight"
  value: {
-  dps: 790.853
-  tps: 695.13701
+  dps: 758.38533
+  tps: 662.33608
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofWrath"
  value: {
-  dps: 774.78417
-  tps: 682.52442
+  dps: 752.21417
+  tps: 659.27108
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattleplateofGlory"
  value: {
-  dps: 891.641
-  tps: 782.13657
+  dps: 864.97483
+  tps: 754.42963
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Champion'sBattlearmor"
  value: {
-  dps: 895.22117
-  tps: 784.20583
+  dps: 863.35083
+  tps: 751.55691
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Champion'sBattlegear"
  value: {
-  dps: 848.72333
-  tps: 744.48073
+  dps: 816.01
+  tps: 712.31894
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Conqueror'sBattlegear"
  value: {
-  dps: 944.23817
-  tps: 825.9977
+  dps: 924.83617
+  tps: 804.3344
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Dreadnaught'sBattlegear"
  value: {
-  dps: 787.82283
-  tps: 692.3961
+  dps: 770.27317
+  tps: 673.09978
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-FieldMarshal'sBattlegear"
  value: {
-  dps: 882.99417
-  tps: 773.90014
+  dps: 851.49517
+  tps: 740.58
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-LieutenantCommander'sBattlearmor"
  value: {
-  dps: 895.22117
-  tps: 784.20583
+  dps: 863.35083
+  tps: 751.55691
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-LieutenantCommander'sBattlegear"
  value: {
-  dps: 848.72333
-  tps: 744.48073
+  dps: 816.01
+  tps: 712.31894
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionSyntheticBulwarkTrinket(Phase1)-990617"
  value: {
-  dps: 925.58733
-  tps: 811.04207
+  dps: 897.1945
+  tps: 781.48655
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionWarriorSynthetic(Phase1)"
  value: {
-  dps: 886.77667
-  tps: 779.16216
+  dps: 858.62617
+  tps: 748.84154
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Vindicator'sBattlegear"
  value: {
-  dps: 899.9115
-  tps: 791.65034
+  dps: 869.48617
+  tps: 760.22805
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Warlord'sBattlegear"
  value: {
-  dps: 882.99417
-  tps: 773.90014
+  dps: 851.49517
+  tps: 740.58
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSynthetic(Phase1)"
  value: {
-  dps: 930.35117
-  tps: 815.7389
+  dps: 903.56633
+  tps: 788.06152
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSyntheticBattleTrinket(Phase1)-991018"
  value: {
-  dps: 947.41467
-  tps: 828.71385
+  dps: 917.8295
+  tps: 798.22956
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Average-Default"
  value: {
-  dps: 942.45592
-  tps: 825.43055
+  dps: 913.62039
+  tps: 795.53713
  }
 }
 dps_results: {
@@ -1079,7 +1079,7 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 741.654
-  tps: 649.82215
+  dps: 705.73583
+  tps: 614.84048
  }
 }

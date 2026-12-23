@@ -282,8 +282,11 @@ func (warrior *Warrior) applyUnbridledWrath() {
 	})
 }
 
-// 5% off-hand damage and 10% off-hand Rage a point. The hit chance it had went to Furious
-// Precision on 1 October (client 70338 curves, and Aidan Moon's 50% at 5 points).
+// 5% off-hand damage a point. The hit chance it had went to Furious Precision on 1 October
+// (client 70338 curves, and Aidan Moon's 50% at 5 points). The tooltip's 10% off-hand Rage a point
+// isn't given on Forever (user ruling 2026-12-23): in the logs 0/5 and 5/5 off hands both read
+// 0.5 x 3.46 x speed (4 dual wielders at 0/5, 74 of 74 swings; 26 at 5/5, 99% of 16,477), one
+// warrior kept the same rate after a respec to 5/5, and no separate energize shows it.
 func (warrior *Warrior) applyDualWieldSpecialization() {
 	points := warrior.Talents.DualWieldSpecialization
 	if points == 0 {
@@ -291,8 +294,6 @@ func (warrior *Warrior) applyDualWieldSpecialization() {
 	}
 
 	multiplier := 1 + 0.05*float64(points)
-
-	warrior.AddOffHandDealtRageMultiplier(1 + 0.1*float64(points))
 
 	warrior.OnSpellRegistered(func(spell *core.Spell) {
 		if isOffHandWeaponAttack(spell) && spell.BonusCoefficient > 0 {
