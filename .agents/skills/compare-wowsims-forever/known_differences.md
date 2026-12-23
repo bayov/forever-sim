@@ -149,7 +149,6 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 |---|---|---|---|
 | Flametongue Totem beside Windfury Weapon | Works (`sham_ftt_stack`) | Nothing while any Windfury Totem stands | Ours right (the user, 2026-12-07, with Blizzard's 2026-11-10 hotfix "Weapon imbues and Weapon totems can now be used at the same time"). Moot for the report: Flametongue Totem takes the weapon's totem slot from Windfury Totem (settled 2026-11-08), and groups need Windfury Totem, so no build uses it. Enhancement 16.2 back when ours carried it |
 | Flametongue Weapon rank 6 damage | 2810/25/4 x speed - 6.8 + 10% spell power, x Elemental Weapons (`FlametongueWeaponCut`, `sim/shaman/flametongue_weapon.go`; 5.5 before 2026-12-22) | No cut: 16344's 2810/100 x speed + 10% spell power (`sim/shaman/weapon_imbues.go:168-182`), no evidence file | **Logs favour ours, cut 6.8 since 2026-12-22 (user ruling):** Warcraft Logs re-check of 2026-12-22, spell power from each hit's cast event, 11 shamans and 488 hits, cut 6.8 (95% 6.45 to 7.5), 0 ruled out, flat across 1.5 to 3.8 speed. Earlier: Logs favour ours (our Nov 12/13 logs; Warcraft Logs 2026-12-21 median cut 5.1, 98.8% -0.6 to 7.5, spell power from set bonuses left out; 0 not firmly excluded by Warcraft Logs alone). No report preset uses it; Enhancement level60 with the imbue swapped to Flametongue about 4 for theirs (1,000 iterations: 195 to 202 a landed hit) |
-| Stormstrike's weapon speed | Normalized + 0.3 (3.6 two-hander), fitted to beta (shaman_audit.md 4.1) | Normalized | Settled 2026-12-09 on the user's live logs (notes.md Shaman): 3.6, ours. Stormstrike against the white swings beside it, and an absolute fit with the corrected attack power (3.59 to 3.63 per weapon; 3.3 times any multiplier ruled out). The earlier 'lean 3.3' read the log's attack power field as attack power, which it isn't (notes.md All classes). Their bug, not reported. Enhancement 4.6 (2026-11-22); Holy Strike the same, Holy Shock Ret 2.8, Retribution 2.7 |
 | Warchief's Blessing | 15% melee and cast speed, so the spell GCD shortens to 1.304 s (`sim/core/buffs.go` ApplyWarchiefsBlessing) | Melee haste only (A_MOD_MELEE_HASTE_3, `spells_auto_gen.go:23600`) | Evidence: a beta log (Lightning Bolt 1.30 s with it, 1.505 s without, notes.md), so theirs is wrong. Outside a raid only: since 2026-11-25 ours gives no world buff in a raid fight (Settled, the user citing Blizzard: "No effect while in a raid instance", `sim/core/buffs.go` ForeverRaidInstance), as theirs, which ticks none. No report preset turns it on. Live logs agree (2026-12-09, Nov 12 to 30): Lightning Bolt 2.155 s with it (n=9) against 2.500 s without (n=31), and instant-cast GCD gaps at 1.30 s with it (125) against 1.5 s (27) |
 | Greater Blessing of Might and Wisdom | Rank 2's 133 AP, 40 MP5 (standards 8a) | Rank 1's 112, 36 | Ruling. `align.py` closes it (the AP +21, MP5 +4 of most runs) |
 | Crusader beside Windfury Weapon's strikes | Holy Strength lands at once, reaching both strikes | 10 ms later | Matched since 2026-12-07 (the user's go): ours lands Holy Strength 10 ms after the hit too. The user's logs (Nov 26 to 30) have the strikes show 0.38 of the bonus when the aura logs about 21 ms late (two thirds of cases) and all of it when it logs in the swing's ms; both sims now give none (notes.md "Server batch window"). Enhancement 0.6 for ours before |
@@ -162,6 +161,7 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 | Totem ranks | Trainer (Strength of Earth 42, Grace of Air 77) | AQ books' (53, 89) | No AQ books at launch (assumed) |
 | Totem of the Maelstrom's Maelstrom Weapon stacks | A stack on 12.5% of landed Lightning Bolts (`sim/shaman/talents.go:680-704`, Warcraft Logs 248 of 1,998, 2026-12-19) | Half the talent's PPM priced on the main hand's speed, about 31% on a 3.7 s weapon (`sim/shaman/item_totems.go:85-94`), no evidence file | Their bug (the logs), not reported. 2026-12-20: Enhancement 3.7 to 4.9 for theirs |
 
+Gone since 2026-12-23: Stormstrike's weapon speed (ours the standard normalized speed now, as theirs: Settled list).
 Gone since 2026-12-01: Windfury Weapon beside Windfury Totem (its hits roll no totem now, Melee table),
 Revelation on the fire totems' attacks and on Lightning Overload's copies, and Magma Totem's last pulse
 (theirs 20 pulses since b33fdebc26); all in the Settled list. Gone since 2026-11-12: Lightning Bolt rank 10
@@ -390,8 +390,9 @@ A gap on one of these is a regression.
 - Frostfire Bolt's ticks take Spell Piercing (EV-0092). Ours since f3c57e33d.
 - Revelation under the 2026-11-25 hotfix (EV-0149): an area spell rolls once a wave, a channel's first tick
   spends the charge (Mind Flay, Wrack, the drains), an Arcane Missile spends it by its launch, the fire
-  totems' attacks neither roll nor spend it, Lightning Overload's copies roll it (Fire Nova stays out, the
-  user's log). Ours since 9c69e1c64 and b8a4afd7e; before, Shadow 7.5 and Elemental 14.5 for ours,
+  totems' attacks neither roll nor spend it, Lightning Overload's copies roll it, and Fire Nova rolls and
+  spends it (ours since 2026-12-23, user ruling: Warcraft Logs 13 of 157 waves gave it, 8 of 8 spent it;
+  ours kept it out before, from the user's pre-hotfix sighting). Ours since 9c69e1c64 and b8a4afd7e; before, Shadow 7.5 and Elemental 14.5 for ours,
   Elemental 5.1 for theirs (2026-12-01).
 - castSpell Shoot (wand) fires the same in both (2026-12-01: Fire 12.4 and 12.7, Shadow 24.1 and 24.0, Smite
   7.5 and 7.4); the 2026-11-22 row is gone.
@@ -400,6 +401,11 @@ A gap on one of these is a regression.
 - Lightning Overload's copies proc, but Judgement of Wisdom, Elemental Devastation and Water
   Shield don't hear them.
 - Magma Totem: 20 pulses per 40 s totem, theirs since b33fdebc26; before, about 19 (Enhancement 2.7 to 5.8).
+- Stormstrike's weapon speed: the standard normalized speed (3.3 / 2.4 / 1.7). Ours since 2026-12-23 (user
+  ruling, Forever's Warcraft Logs): the game's standard speeds were 3.6 / 2.6 / 1.8 until Dec 3-4, so the 3.6
+  ours fitted on Nov 5 to Dec 2 logs (Settled 2026-12-09) was that, not a Stormstrike rule. Two-handers read
+  3.31 since Dec 4 (2,709 hits, 9 players; Warcraft Logs Dec 21-22 3.28 ± 0.04). Before, Enhancement 4.6
+  (2026-11-22) and about 0.5% on the goldens for ours.
 - Stormstrike 100% weapon damage on an 8 s cooldown, and Maelstrom Weapon at 6 to 10 PPM by rank:
   client 1.60.1.70959 carries both (theirs reads it, `talents_enhancement.go:244`; ours cites it
   since 2026-11-17, 30a645072). Mental Dexterity: no gap on the 2026-11-22 sheets (the aligned

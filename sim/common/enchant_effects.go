@@ -409,9 +409,14 @@ func init() {
 	// Overload's copies roll apart from their bolt. Periodic ticks, damage shields and melee or
 	// ranged attacks (the paladin's judgements) roll nothing. The user saw an enhancement shaman's
 	// Windfury and Flametongue Weapon procs, its totems and Fire Nova neither roll nor spend it
-	// (2026-10-05), so the sim keeps the shaman's imbue procs and the spells that go off from a
-	// totem (Fire Nova, the Searing and Magma Totem attacks) out, though EV-0149 counts Fire Nova
-	// at 7.6% (left to the user).
+	// (2026-10-05), so the sim keeps the shaman's imbue procs and the Searing and Magma Totem
+	// attacks out.
+	//
+	// Fire Nova rolls it and spends it under Forever (user ruling 2026-12-23, Forever's Warcraft
+	// Logs, over the user's sighting, which came before the hotfix of 2026-11-25): a wave rolls once
+	// with its first hit deciding, as Chain Lightning does. 13 of 157 waves whose first hit didn't
+	// crit gave it within 32 ms (7.6%), and all 8 waves cast with it up spent it, 7 of them critting
+	// on every target. EV-0149 has 7.63% over 32,900 hits.
 	//
 	// What spends the charge (EV-0028, EV-0149): the cast of a spell it reaches, as the cast
 	// completes, so every target an area spell hits crits and a spell in flight keeps its crit.
@@ -430,9 +435,33 @@ func init() {
 			return
 		}
 
-		// The spells the buff reaches: the wearer's own damage spells and a channel's missiles,
-		// not item procs, imbue procs, totems or spells that only tick.
+		// Fire Nova's cast and its hits. The cast goes off from the fire totem as one of the
+		// wearer's own casts (SpellFlagCastFromTotem with SpellFlagAPL, where the totems' attacks
+		// have no APL flag), and its hits are a proc that reports under the cast's spell id,
+		// tagged 1.
+		fireNovas := map[*core.Spell]bool{}
+		fireNova := func(spell *core.Spell) bool {
+			if spell.Flags.Matches(core.SpellFlagCastFromTotem) {
+				return spell.Flags.Matches(core.SpellFlagAPL)
+			}
+			if spell.ActionID.Tag != 1 || spell.ActionID.SpellID == 0 {
+				return false
+			}
+			is, ok := fireNovas[spell]
+			if !ok {
+				cast := character.GetSpell(core.ActionID{SpellID: spell.ActionID.SpellID})
+				is = cast != nil && cast.Flags.Matches(core.SpellFlagCastFromTotem) && cast.Flags.Matches(core.SpellFlagAPL)
+				fireNovas[spell] = is
+			}
+			return is
+		}
+
+		// The spells the buff reaches: the wearer's own damage spells, Fire Nova and a channel's
+		// missiles, not item procs, imbue procs, totems or spells that only tick.
 		buffed := func(spell *core.Spell) bool {
+			if fireNova(spell) {
+				return true
+			}
 			if !spell.ProcMask.Matches(core.ProcMaskSpellDamage) || spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged) {
 				return false
 			}
@@ -449,9 +478,12 @@ func init() {
 			if spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged | core.ProcMaskSpellHealing) {
 				return false
 			}
-			// Flametongue Weapon's and Flametongue Totem's procs (the imbues) and Fire Nova's hits,
-			// not the item procs that carry the damage proc mask beside the spell proc one
-			// (Thunderfury, Dragonbreath Chili) or Lightning Overload's copies (EV-0149).
+			if fireNova(spell) {
+				return true
+			}
+			// Flametongue Weapon's and Flametongue Totem's procs (the imbues), not the item procs
+			// that carry the damage proc mask beside the spell proc one (Thunderfury, Dragonbreath
+			// Chili), Lightning Overload's copies (EV-0149) or Fire Nova's hits (above).
 			if spell.ProcMask.Matches(core.ProcMaskDamageProc) && !spell.ProcMask.Matches(core.ProcMaskSpellProc) && !spell.Flags.Matches(core.SpellFlagOverload) {
 				return false
 			}
