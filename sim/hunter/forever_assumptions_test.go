@@ -12,11 +12,12 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
-// The report assumptions the user ruled on 2026-10-15 (hunter_shot_ap_shares, hunter_raptor_31plus):
+// The report assumption the user ruled on 2026-10-15 (hunter_shot_ap_shares):
 // Arcane Shot took 10% of ranged attack power and Serpent Sting 3% a tick (the forever-hunter
 // wiki); Blizzard's 11-02 notes raise them to 15% and 5%, and the level 60 logs show Arcane Shot's
-// cut 30% with its damage since Dec 4, to 10.5% (Warcraft Logs, 2026-12-21). Raptor Strike rank 8 adds 96 (the
-// client's 70 raised halfway to 123).
+// cut 30% with its damage since Dec 4, to 10.5% (Warcraft Logs, 2026-12-21). Raptor Strike adds the
+// client's 35 / 40 / 55 / 70 from rank 5 up (rank 8: user ruling 2026-12-23, Forever's Warcraft Logs
+// read 75 [72, 78]; it was 96, hunter_raptor_31plus, since 2026-10-15).
 func TestHunterShotSharesAndRaptorStrike(t *testing.T) {
 	if arcaneShotRAPCoefficient != 0.105 {
 		t.Errorf("Arcane Shot takes %v of ranged attack power, want 0.105", arcaneShotRAPCoefficient)
@@ -24,7 +25,7 @@ func TestHunterShotSharesAndRaptorStrike(t *testing.T) {
 	if serpentStingRAPPerTick != 0.05 {
 		t.Errorf("Serpent Sting takes %v of ranged attack power a tick, want 0.05", serpentStingRAPPerTick)
 	}
-	for rank, want := range map[int]float64{7: 55, 8: 96} {
+	for rank, want := range map[int]float64{5: 35, 6: 40, 7: 55, 8: 70} {
 		if got := RaptorStrikeBaseDamage[rank]; got != want {
 			t.Errorf("Raptor Strike rank %d adds %v, want %v", rank, got, want)
 		}

@@ -104,10 +104,15 @@ func (hunter *Hunter) applyMarksmanshipTalents() {
 
 	// Ranged Weapon Specialization leaves Serpent Sting's ticks alone: in Forever's Warcraft Logs a
 	// tick over the same hunter's Arcane Shot is 1/1.05 as large with 5/5 as without (15 and 10
-	// hunters, 2026-12-21).
+	// hunters, 2026-12-21). Under Forever it leaves Volley alone too (user ruling 2026-12-23,
+	// Forever's Warcraft Logs: 5/5 hunters' ticks read 0.996 to 1.000 of base + 0.03 x ranged attack
+	// power without it).
 	if hunter.Talents.RangedWeaponSpecialization > 0 {
 		mult := 1 + 0.01*float64(hunter.Talents.RangedWeaponSpecialization)
 		hunter.OnSpellRegistered(func(spell *core.Spell) {
+			if spell.SpellCode == SpellCode_HunterVolley && hunter.Env.IsForever() {
+				return
+			}
 			if spell.ProcMask.Matches(core.ProcMaskRanged) && spell.SpellCode != SpellCode_HunterSerpentSting {
 				spell.DamageMultiplier *= mult
 			}

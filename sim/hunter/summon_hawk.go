@@ -51,10 +51,12 @@ const summonHawkDiveTime = time.Second
 // 2026-11-25; EV-0073, wowsims/forever: 7,352 swings of 24 level 60 hunters after the 2026-11-10
 // hotfix, which raised it by about 80%) the swing was 0.153 of the creature dps, 22% either side,
 // plus 2.5/60 of the attack power; the cut takes off about 35% at today's attack power (39% of the
-// attack power's part, 21% of the fixed part). The sim takes the level 60 creature dps at every
-// level, as the tamed pet does (pet.go). Before 2026-11-25, the sim took the level 30 pre-hotfix
-// fit (0.0815 of the creature dps, 112 attack power a point of dps, 80% of ranged attack power
-// alone) times the announced 1.8.
+// attack power's part, 21% of the fixed part). Below level 60 the fixed part scales with the
+// creature auto attack dps of the hawk's level (hawkSwingAverageAt; user ruling 2026-12-23, our
+// logs of Nov 6-9 at levels 19 to 35 read the fixed part at 0.15 to 0.24 of its level's creature
+// dps with no trend in level, which rules out the level 60 value at every level the sim took
+// before). Before 2026-11-25, the sim took the level 30 pre-hotfix fit (0.0815 of the creature
+// dps, 112 attack power a point of dps, 80% of ranged attack power alone) times the announced 1.8.
 const hawkLogDamageMultiplier = 1.15 * 1.02
 
 // The fit above is stated against the client's level 60 creature auto attack dps, 60.4529, from before
@@ -63,6 +65,26 @@ const hawkLogDamageMultiplier = 1.15 * 1.02
 const hawkFitCreatureAutoAttackDps60 = 60.4529
 
 var hawkSwingAverage = 0.121 * hawkFitCreatureAutoAttackDps60 * 2.5 / hawkLogDamageMultiplier
+
+// creatureAutoAttackDpsByLevel is ExpectedStat's creature auto attack dps (ExpansionID -2,
+// ContentSetID 0) at levels 1 to 60, index 0 is level 1, after hotfix push 114504's x1.2 at every
+// level (wowsims/forever's sim/core/base_stats_auto_gen.go, 7e370962df, generated from the game
+// files); level 60's is pet.go's creatureAutoAttackDps60. Only its shape over the levels is used.
+var creatureAutoAttackDpsByLevel = [60]float64{
+	0.9244, 1.3890, 1.9549, 2.7009, 3.6076, 4.8048, 6.2203, 7.2289, 8.2868, 9.1435,
+	10.3194, 11.8030, 12.8553, 14.1699, 15.4258, 16.3045, 17.4766, 18.3036, 19.4186, 20.5234,
+	21.2945, 22.3184, 23.0720, 24.0629, 24.9942, 25.7822, 26.8176, 27.5954, 28.5862, 29.6325,
+	30.3788, 31.3011, 32.0871, 33.0130, 33.9068, 34.7332, 35.8228, 36.7512, 37.9072, 39.1027,
+	40.9711, 43.5431, 46.4490, 50.2965, 52.7910, 53.8745, 55.2256, 56.3150, 57.6356, 59.0420,
+	60.1920, 61.6622, 62.8429, 64.2751, 65.6194, 66.9154, 68.3277, 69.6379, 71.0582, creatureAutoAttackDps60,
+}
+
+// hawkSwingAverageAt is the hawk's average swing before attack power at a level: the level 60 fit
+// times the creature auto attack dps of that level over level 60's.
+func hawkSwingAverageAt(level int32) float64 {
+	level = min(max(level, 1), 60)
+	return hawkSwingAverage * creatureAutoAttackDpsByLevel[level-1] / creatureAutoAttackDps60
+}
 
 const (
 	hawkSwingSpread          = 0.2
@@ -151,8 +173,8 @@ func (hunter *Hunter) newHawks() []*HawkPet {
 		hawk.PseudoStats.HitTakesAllAvoidance = true
 		hawk.EnableAutoAttacks(hawk, core.AutoAttackOptions{
 			MainHand: core.Weapon{
-				BaseDamageMin:     hawkSwingAverage * (1 - hawkSwingSpread),
-				BaseDamageMax:     hawkSwingAverage * (1 + hawkSwingSpread),
+				BaseDamageMin:     hawkSwingAverageAt(hunter.Level) * (1 - hawkSwingSpread),
+				BaseDamageMax:     hawkSwingAverageAt(hunter.Level) * (1 + hawkSwingSpread),
 				SwingSpeed:        2.5,
 				AttackPowerPerDPS: hawkLogAttackPowerPerDPS * hawkLogDamageMultiplier,
 			},
