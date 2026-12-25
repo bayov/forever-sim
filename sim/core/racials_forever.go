@@ -582,9 +582,9 @@ func applyEureka(spell *Spell, scope uint8, sign float64) {
 //   - A spell with a cast time or a travel time rolls when it lands: 0 of 954 cast events of
 //     Frostbolt, Fireball, Pyroblast, Shadow Bolt and the like drained, and 21% of their hits did.
 //   - An area attack rolls on each target it lands on: Arcane Explosion, Thunder Clap, Flamestrike,
-//     Cleave and Cone of Cold drain after 38% of casts that land on one target and 61% of those
-//     that land on two, above one roll's 20 or 30% (the one-target rate also reads above a single
-//     roll; open).
+//     Cleave and Cone of Cold drain after 18.6% of casts that land on one target (95% 9 to 31%,
+//     14 Mages), 40% of those on two and 70.6% of those on three or more (corrected 2026-12-25; the
+//     first count merged mobs of the same kind).
 //   - A damage over time spell rolls on its cast, when it lands (Corruption 23%, Wrack 21%, Bane of
 //     Agony 21 to 23%), and its ticks roll nothing (0 of 4,772 ticks with the cooldown ready).
 //   - A Judgement's damage rolls (19 to 23%), its cast doesn't, and buffs, heals and utility casts

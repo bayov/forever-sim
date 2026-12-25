@@ -264,6 +264,9 @@ What we learned from SoD logs (they should hold for Forever, which reuses the cl
   on SoD crits it is smaller than `amount`, so check it before trusting it.
 - White swings of both hands are ability 1 ("Melee") with no hand flag.
 - Extra attacks (Thrash, and maybe Forever's Windfury) are `extraattacks` events.
+- Pitfall: a `filterExpression` with `type="damage"` silently drops the miss events (report
+  6dq1DGVaHftAhNxM fight 34, Auto Shot: 3 misses without it, 0 with it), so never read a miss
+  rate from such a query.
 - With the `Buffs` data type, the API reads `sourceID` as the unit that has the aura. So to
   get the buffs on a player we pass the player as `sourceID`.
 - combatantinfo has item IDs and enchants but no weapon speeds.
