@@ -11,6 +11,14 @@ import (
 
 // newLongMageSim is newMageSim with a fight long enough for thousands of casts.
 func newLongMageSim(t *testing.T, talents string) (*core.Simulation, *Mage) {
+	return newLongMageSimTargets(t, talents, 1)
+}
+
+func newLongMageSimTargets(t *testing.T, talents string, numTargets int) (*core.Simulation, *Mage) {
+	targets := make([]*proto.Target, numTargets)
+	for i := range targets {
+		targets[i] = core.NewDefaultTarget()
+	}
 	player := &proto.Player{
 		Race:          proto.Race_RaceGnome,
 		Class:         proto.Class_ClassMage,
@@ -22,7 +30,7 @@ func newLongMageSim(t *testing.T, talents string) (*core.Simulation, *Mage) {
 	}
 	sim := core.NewSim(&proto.RaidSimRequest{
 		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
-		Encounter:  &proto.Encounter{Duration: 20000, Targets: []*proto.Target{core.NewDefaultTarget()}},
+		Encounter:  &proto.Encounter{Duration: 20000, Targets: targets},
 		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 	}, simsignals.CreateSignals())
 	sim.Reset()
@@ -114,5 +122,32 @@ func TestMageBlizzardRollsArcaneConcentrationOnce(t *testing.T) {
 	}
 	if afterCast != 0 {
 		t.Errorf("Blizzard's ticks gave Clearcasting %d times, want never", afterCast)
+	}
+}
+
+// An area spell rolls Arcane Concentration once a cast however many enemies it hits, not once an
+// enemy (user ruling 2026-12-25, Forever's logs: 14.6% on 1 target, 9.5% on 8 or more).
+func TestMageArcaneExplosionRollsArcaneConcentrationOnce(t *testing.T) {
+	// Arcane Concentration 5.
+	sim, mage := newLongMageSimTargets(t, "000005", 8)
+	explosion := topRank(t, "Arcane Explosion", mage.ArcaneExplosion)
+	explosion.Cost.Multiplier = 0
+
+	const casts = 3000
+	procced := 0
+	for i := 0; i < casts; i++ {
+		mage.ClearcastingAura.Deactivate(sim)
+		mage.SetGCDTimer(sim, sim.CurrentTime)
+		if !explosion.Cast(sim, mage.CurrentTarget) {
+			t.Fatalf("Arcane Explosion didn't cast (cast %d at %v)", i, sim.CurrentTime)
+		}
+		if mage.ClearcastingAura.IsActive() {
+			procced++
+		}
+		advanceMageSim(sim, 1500*time.Millisecond) // past the 1 s internal cooldown
+	}
+	// About 10%; a roll on each of 8 targets was about 57%.
+	if rate := float64(procced) / casts; rate < 0.07 || rate > 0.12 {
+		t.Errorf("Clearcasting after %.1f%% of Arcane Explosions on 8 targets, want about 10%%", 100*rate)
 	}
 }

@@ -135,3 +135,28 @@ func TestForeverRobeOfTheArchmage(t *testing.T) {
 		t.Error("Replenish Mana cast again while on cooldown")
 	}
 }
+
+// Robe of the Archmage waits for no mana gem or rune, nor they for it: Forever's logs have gem and
+// robe uses within 60 s of each other (user ruling 2026-12-25).
+func TestForeverRobeOfTheArchmageSharesNoCooldown(t *testing.T) {
+	s, m := newForeverMageWearing(t, proto.ItemSlot_ItemSlotChest, common.RobeOfTheArchmage)
+	spell := m.GetSpell(core.ActionID{SpellID: 18385})
+	if spell.SharedCD.Timer != nil {
+		t.Error("Replenish Mana has a shared cooldown")
+	}
+	// A gem or rune just used.
+	m.GetReplenishCategoryCD().Set(s.CurrentTime + time.Minute)
+	m.GetConjuredCD().Set(s.CurrentTime + 2*time.Minute)
+	if !spell.Cast(s, &m.Unit) {
+		t.Fatal("Replenish Mana didn't cast right after a mana gem")
+	}
+	m.GetReplenishCategoryCD().Reset()
+	m.GetConjuredCD().Reset()
+	s.CurrentTime += 5 * time.Minute
+	if !spell.Cast(s, &m.Unit) {
+		t.Fatal("Replenish Mana didn't cast off cooldown")
+	}
+	if !m.GetReplenishCategoryCD().IsReady(s) || !m.GetConjuredCD().IsReady(s) {
+		t.Error("Replenish Mana put the mana gems and runes on cooldown")
+	}
+}

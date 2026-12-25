@@ -139,11 +139,13 @@ func init() {
 
 	// https://www.wowhead.com/forever/item=14152/robe-of-the-archmage
 	// Use: Replenish Mana (18385) restores 500 mana with variance 0.5, 375 to 625. 5 min cooldown,
-	// the same as Classic (client 1.60.1.71037 ItemEffect 99905). The spell itself is in category 30
-	// with a 60 s category cooldown (SpellCategories row 75807, SpellCooldowns row 55362), the one
-	// the mana gems, Healthstones and Demonic Rune share, so they wait 60 s for each other
-	// (GetReplenishCategoryCD; the gems' own 2 min item category doesn't hold the robe). It's
-	// off the GCD, so we press it once we're 625 mana short.
+	// the same as Classic (client 1.60.1.71037 ItemEffect 99905). The client puts the spell in
+	// category 30 with a 60 s category cooldown (SpellCategories row 75807, SpellCooldowns row
+	// 55362), the one the mana gems, Healthstones and Demonic Rune have, but in game it waits for
+	// none of them: Forever's logs have 160 gem and robe uses within 60 s of each other, both ways
+	// round and down to 0.2 s (53 players), and rune and robe uses 20 to 47 s apart (user ruling
+	// 2026-12-25; wowsims/forever's robe is a plain on-use too). So it has only its own cooldown.
+	// It's off the GCD, so we press it once we're 625 mana short.
 	core.NewItemEffect(RobeOfTheArchmage, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		if !character.HasManaBar() {
@@ -159,10 +161,6 @@ func init() {
 				CD: core.Cooldown{
 					Timer:    character.NewTimer(),
 					Duration: time.Minute * 5,
-				},
-				SharedCD: core.Cooldown{
-					Timer:    character.GetReplenishCategoryCD(),
-					Duration: time.Minute,
 				},
 			},
 			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {

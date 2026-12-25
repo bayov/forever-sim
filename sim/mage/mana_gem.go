@@ -63,8 +63,9 @@ func (mage *Mage) newManaGemCooldown(rank int) core.SpellConfig {
 				Timer:    mage.GetConjuredCD(),
 				Duration: time.Minute * 2,
 			},
-			// Replenish Mana's spell category 30: 60 s with Robe of the Archmage, Demonic Rune and
-			// the Healthstones.
+			// Replenish Mana's spell category 30: 60 s with Demonic Rune and the Healthstones (the
+			// runes already wait the 2 min above). Robe of the Archmage doesn't share it: Forever's
+			// logs have 160 gem and robe uses within 60 s (user ruling 2026-12-25).
 			SharedCD: core.Cooldown{
 				Timer:    mage.GetReplenishCategoryCD(),
 				Duration: time.Minute,
