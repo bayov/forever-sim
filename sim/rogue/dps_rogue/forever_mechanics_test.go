@@ -22,6 +22,10 @@ func newForeverRogueSimItems(t *testing.T, talents string, itemIDs map[proto.Ite
 }
 
 func newForeverRogueSimRace(t *testing.T, race proto.Race, talents string, itemIDs map[proto.ItemSlot]int32, numTargets int) (*core.Simulation, *DpsRogue) {
+	return newForeverRogueSimBuffs(t, race, talents, itemIDs, numTargets, &proto.RaidBuffs{})
+}
+
+func newForeverRogueSimBuffs(t *testing.T, race proto.Race, talents string, itemIDs map[proto.ItemSlot]int32, numTargets int, raidBuffs *proto.RaidBuffs) (*core.Simulation, *DpsRogue) {
 	items := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotOffHand+1)
 	for i := range items {
 		items[i] = &proto.ItemSpec{Id: itemIDs[proto.ItemSlot(i)]}
@@ -40,7 +44,7 @@ func newForeverRogueSimRace(t *testing.T, race proto.Race, talents string, itemI
 		targets[i] = &proto.Target{Level: 63, MobType: proto.MobType_MobTypeHumanoid}
 	}
 	sim := core.NewSim(&proto.RaidSimRequest{
-		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, raidBuffs, &proto.Debuffs{}),
 		Encounter:  &proto.Encounter{Duration: 600, Targets: targets},
 		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
 	}, simsignals.CreateSignals())

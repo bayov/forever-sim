@@ -307,8 +307,9 @@ func TestForeverFlawlessExecutionAndAggression(t *testing.T) {
 // Death Mark (client 1325758 at 60): 12% of the rogue's damage to the target a combo point is
 // stored for 6 sec, Rupture and Garrote twice and nothing of the poisons or other magic (EV-0192),
 // then dealt up to (156 + 245 a point + 4% attack power
-// a point) x (1 + the sheet's melee crit), the current tooltip. Coup de Grace 3/3 raises the rate and
-// the damage by 20%.
+// a point) x (1 + the sheet's melee crit) x 1.5, the current tooltip. Coup de Grace 3/3 raises the
+// rate and the cap by 20%, once: the payout is min(stored, cap), not min(stored, cap) x 1.2 again
+// (user ruling 2026-12-25, Forever's Warcraft Logs: 205 of 249 marks exactly 1.200, none 1.44).
 func TestForeverDeathMark(t *testing.T) {
 	// Death Mark and Coup de Grace 3/3, nothing else.
 	sim, rogue := newForeverRogueSim(t, "-3-000000000000000001", 18805, 18805, 1)
@@ -343,7 +344,7 @@ func TestForeverDeathMark(t *testing.T) {
 			sim.Step()
 		}
 		got := detonation.SpellMetrics()[target.UnitIndex].TotalDamage - before
-		want := min(dealt*2*0.12*float64(points)*1.2, damageCap) * 1.2
+		want := min(dealt*2*0.12*float64(points)*1.2, damageCap*1.2)
 		if math.Abs(got-want) > 1 { // damage is whole numbers
 			t.Errorf("a %d point Death Mark dealt %.2f, want %.2f (stored from %.1f, cap %.1f)", points, got, want, dealt, damageCap)
 		}
@@ -388,6 +389,106 @@ func TestForeverDeathMarkAlwaysHitsAndPaysTheCap(t *testing.T) {
 	if crits := detonation.SpellMetrics()[target.UnitIndex].Crits; crits != 0 {
 		t.Errorf("Death Mark's payout crit %d times at 50%% more crit, want never", crits)
 	}
+}
+
+// Death Mark stores none of Windfury Totem's strikes (user ruling 2026-12-25, Forever's Warcraft
+// Logs: of 467 marks with totem hits in the window, 334 match exactly without them and 0 with them).
+// With the totem up and only white swings, each payout is 12% x 5 x 1.2 of the physical damage the
+// rogue dealt the target in the window less the totem's.
+func TestForeverDeathMarkSkipsWindfuryTotem(t *testing.T) {
+	sim, rogue := newForeverRogueSimBuffs(t, proto.Race_RaceOrc, "-3-000000000000000001",
+		map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotMainHand: 18832, proto.ItemSlot_ItemSlotOffHand: 18805}, 1,
+		&proto.RaidBuffs{TotemWeaponBuff: proto.TotemWeaponBuff_TotemWeaponBuffWindfury})
+	target := rogue.CurrentTarget
+	detonation := rogue.GetSpell(core.ActionID{SpellID: 1325758, Tag: 1})
+	storage := rogue.GetAura("Death Mark Storage")
+	var physical, totem float64
+	totemHits := 0
+	onHit := storage.OnSpellHitDealt
+	storage.OnSpellHitDealt = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+		if result.Damage > 0 && spell != detonation && spell != rogue.DeathMark && spell.SpellSchool.Matches(core.SpellSchoolPhysical) &&
+			rogue.DeathMarkAuras.Get(result.Target).IsActive() {
+			if spell.ProcMask == core.ProcMaskMeleeMHAuto && rogue.AutoAttacks.IsWindfuryTotemAttack() {
+				totem += result.Damage
+				totemHits++
+			} else {
+				physical += result.Damage
+			}
+		}
+		onHit(aura, sim, spell, result)
+	}
+	for sim.CurrentTime <= 0 {
+		sim.Step()
+	}
+	windows := 0
+	for windows < 5 && sim.CurrentTime < 500*time.Second {
+		rogue.AddComboPoints(sim, 5-rogue.ComboPoints(), target, rogue.DeathMark.ComboPointMetrics())
+		rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+		rogue.SetGCDTimer(sim, sim.CurrentTime)
+		rogue.DeathMark.CD.Reset()
+		physical, totem, totemHits = 0, 0, 0
+		if !rogue.DeathMark.Cast(sim, target) {
+			t.Fatal("Death Mark didn't cast")
+		}
+		before := detonation.SpellMetrics()[target.UnitIndex].TotalDamage
+		for rogue.DeathMarkAuras.Get(target).IsActive() {
+			sim.Step()
+		}
+		got := detonation.SpellMetrics()[target.UnitIndex].TotalDamage - before
+		want := physical * 0.12 * 5 * 1.2
+		if math.Abs(got-want) > 1 {
+			t.Fatalf("Death Mark paid %.2f, want %.2f (physical %.0f, totem %.0f in %d strikes)", got, want, physical, totem, totemHits)
+		}
+		if totemHits > 0 {
+			windows++
+		}
+	}
+	if windows < 5 {
+		t.Fatalf("only %d marks saw a Windfury Totem strike", windows)
+	}
+}
+
+// Death Mark's cap reads attack power and crit live: each store is clamped to the cap as it stands
+// then, as wowsims/forever's death_mark.go has it (user ruling 2026-12-25, Forever's Warcraft Logs:
+// where attack power changed or Leader of the Pack dropped inside the mark, the payout fit the later
+// value). A store made after attack power rose is capped at the higher cap; a store already at the
+// cap gets nothing from a later rise.
+func TestForeverDeathMarkCapIsLive(t *testing.T) {
+	sim, rogue := newForeverRogueSim(t, "-3-000000000000000001", 18805, 18805, 1)
+	target := rogue.CurrentTarget
+	for sim.CurrentTime <= 0 {
+		sim.Step()
+	}
+	rogue.AutoAttacks.CancelAutoSwing(sim)
+	detonation := rogue.GetSpell(core.ActionID{SpellID: 1325758, Tag: 1})
+	capNow := func() float64 {
+		ap := rogue.DeathMark.MeleeAttackPower(target)
+		crit := rogue.GetStat(stats.MeleeCrit) / core.CritRatingPerCritChance
+		return (156 + 245*5 + 0.04*5*ap) * (1 + crit/100) * 1.5 * 1.2
+	}
+	mark := func(name string, beforeStore, afterStore float64) {
+		rogue.AddComboPoints(sim, 5-rogue.ComboPoints(), target, rogue.DeathMark.ComboPointMetrics())
+		rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+		rogue.SetGCDTimer(sim, sim.CurrentTime)
+		rogue.DeathMark.CD.Reset()
+		if !rogue.DeathMark.Cast(sim, target) {
+			t.Fatalf("%s: Death Mark didn't cast", name)
+		}
+		rogue.AddStatDynamic(sim, stats.AttackPower, beforeStore)
+		want := capNow()
+		rogue.Garrote.CalcAndDealPeriodicDamage(sim, target, 100000, rogue.Garrote.OutcomeAlwaysHitNoHitCounter)
+		rogue.AddStatDynamic(sim, stats.AttackPower, afterStore)
+		before := detonation.SpellMetrics()[target.UnitIndex].TotalDamage
+		for rogue.DeathMarkAuras.Get(target).IsActive() {
+			sim.Step()
+		}
+		rogue.AddStatDynamic(sim, stats.AttackPower, -beforeStore-afterStore)
+		if got := detonation.SpellMetrics()[target.UnitIndex].TotalDamage - before; math.Abs(got-want) > 1 {
+			t.Errorf("%s: Death Mark paid %.2f, want %.2f", name, got, want)
+		}
+	}
+	mark("attack power +2000 after the cast", 2000, 0)
+	mark("attack power +2000 after the store", 0, 2000)
 }
 
 // Boot Knife 5/5 makes every Shank add 2 combo points; Flash of Steel 5/5 adds 15 Energy and takes
