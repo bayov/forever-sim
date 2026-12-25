@@ -34,7 +34,7 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
 - **Rogue (2026-12-22, screening):** Combat Swords -52.9, Combat Daggers -40.0, Seal Fate Swords -38.4, Seal Fate
   Daggers -45.9, Mutilate -41.6, Subtlety -100.6. Boss dodge (4.6% vs 6.5%) is 12 to 14 of each, the 12-21 poison
   and bleed shares 9 to 23, Eviscerate 0.7 to 9.5. Left after dodge and Eviscerate: -34, -21, -17, -23, -22, -87,
-  not traced. Subtlety's Death Mark is 277 DPS in ours and 234 in theirs (Death Mark row). On 12-01, every row
+  not traced. Subtlety's Death Mark was 277 DPS in ours and 234 in theirs (Death Mark row); 250 in ours since 2026-12-25 (Coup de Grace once, no Windfury Totem strikes, live cap), the 16 left not traced. On 12-01, every row
   flipped: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate +0.3 and +1.8, Subtlety
   -22.6 (Shadowmeld's Ambush about 11, Death Mark's payouts 14.6 bigger in ours, Hemorrhage 4.7 for theirs).
 - **Paladin:** Retribution +11.0 (duty +14.4, +12.2), Holy Shock Ret +14.8 (+14.1, +13.7), Sub Holy +10.5
@@ -494,7 +494,7 @@ A gap on one of these is a regression.
 - Immolation and Explosive Trap roll with the hunter's spell hit, Survival Tactics on top. Ours since
   2026-11-17 (their `sim/hunter/traps.go`).
 - Death Mark always hits (Attributes_3 0x40000); its cap is (156 + 245 a combo point + 0.04 AP a
-  combo point) x (1 + sheet melee crit/100) x Coup de Grace, and the payout never crits. Ours since
+  combo point) x (1 + sheet melee crit/100) x 1.5 (2026-12-07) x Coup de Grace, and the payout never crits. Ours since
   2026-11-17 (their e370277695, f64fef4df4). When it reads attack power and crit is a row (Rogue
   table).
 - Rake's direct hit: 6.5% AP at every rank, read at the hit. Ours since 2026-11-12, outside the Nov 2 scale (their 0384d8f98c, 70862 log).
