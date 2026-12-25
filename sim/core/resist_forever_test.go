@@ -301,3 +301,44 @@ func TestForeverNoFullResistOnPlainSpells(t *testing.T) {
 		t.Errorf("expected damage against 100 resistance = %v, want %v", got, want)
 	}
 }
+
+// TestForeverBinaryMissPenetration: under Forever, Spell Penetration beyond the target's resistance
+// takes 1/6% a point off a binary spell's miss, before spell hit and down to 0, the penetration under
+// the 1% cut of the average resist included (user ruling 2026-12-25, Warcraft Logs; EV-0301). A
+// non-binary spell's miss, and a binary spell's against resistance left over, don't change.
+func TestForeverBinaryMissPenetration(t *testing.T) {
+	const k = 8*60 + 19
+	for _, c := range []struct {
+		name                         string
+		resistance, penetration, hit float64
+		flags                        SpellFlag
+		want                         float64
+	}{
+		{"binary, no penetration", 0, 0, 0, SpellFlagBinary, 0.17},
+		{"binary, 5 penetration", 0, 5, 0, SpellFlagBinary, 0.17 - 5.0/600},
+		{"binary, 25 penetration, 10% hit", 0, 25, 10, SpellFlagBinary, 0.17 - 25.0/600 - 0.10},
+		{"binary, 15 penetration, 9% hit", 0, 15, 9, SpellFlagBinary, 0.17 - 15.0/600 - 0.09},
+		{"binary, 25 penetration, 16% hit", 0, 25, 16, SpellFlagBinary, 0},
+		{"binary, penetration matches resistance", 20, 20, 5, SpellFlagBinary, 0.12},
+		{"binary, 30 penetration against 20", 20, 30, 5, SpellFlagBinary, 0.12 - 10.0/600},
+		{"binary, 20 penetration against 100", 100, 20, 5, SpellFlagBinary, 1 - 0.83*(1-80.0/(80+k)) - 0.05},
+		{"binary, no piercing", 0, 25, 10, SpellFlagBinary | SpellFlagNoSpellPiercing, 0.07},
+		{"not binary, 25 penetration, 10% hit", 0, 25, 10, 0, 0.07},
+	} {
+		attacker, defender := foreverResistUnits(c.resistance)
+		attacker.stats[stats.SpellPenetration] = c.penetration
+		attacker.stats[stats.SpellHit] = c.hit
+		attackTable := NewAttackTable(attacker, defender, nil)
+		if got := shadowSpell(attacker, c.flags).SpellChanceToMiss(attackTable); math.Abs(got-c.want) > 1e-12 {
+			t.Errorf("%s: miss %v, want %v", c.name, got, c.want)
+		}
+	}
+
+	// Holy has no resistance and takes no penetration.
+	attacker, defender := foreverResistUnits(0)
+	attacker.stats[stats.SpellPenetration] = 25
+	holy := &Spell{Unit: attacker, SpellSchool: SpellSchoolHoly, SchoolIndex: stats.SchoolIndexHoly, Flags: SpellFlagBinary}
+	if got := holy.SpellChanceToMiss(NewAttackTable(attacker, defender, nil)); math.Abs(got-0.17) > 1e-12 {
+		t.Errorf("binary Holy spell with 25 penetration: miss %v, want 0.17", got)
+	}
+}

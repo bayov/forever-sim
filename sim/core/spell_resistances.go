@@ -269,10 +269,7 @@ func (unit *Unit) foreverAverageResist(spell *Spell, attacker *Unit, isPeriodic 
 		return 0
 	}
 
-	resistance := max(0, unit.schoolResistance(spell))
-	if !spell.Flags.Matches(SpellFlagNoSpellPiercing) {
-		resistance -= attacker.stats[stats.SpellPenetration]
-	}
+	resistance := unit.foreverResistanceAfterPenetration(spell, attacker)
 	averageResist := resistance / (math.Abs(resistance) + 8*float64(attacker.Level) + 19)
 	if averageResist < 0 && averageResist > -0.01 {
 		averageResist = 0
@@ -282,6 +279,20 @@ func (unit *Unit) foreverAverageResist(spell *Spell, attacker *Unit, isPeriodic 
 		averageResist = max(0, averageResist) / 10
 	}
 	return averageResist
+}
+
+// foreverResistanceAfterPenetration is the target's resistance to the spell under Forever less the
+// caster's Spell Penetration, unless the spell is flagged SpellFlagNoSpellPiercing: negative where
+// the penetration goes beyond it. The target's own resistance stops at 0, and Holy has none.
+func (unit *Unit) foreverResistanceAfterPenetration(spell *Spell, attacker *Unit) float64 {
+	if spell.SchoolIndex <= stats.SchoolIndexPhysical || spell.SpellSchool.Matches(SpellSchoolHoly) {
+		return 0
+	}
+	resistance := max(0, unit.schoolResistance(spell))
+	if !spell.Flags.Matches(SpellFlagNoSpellPiercing) {
+		resistance -= attacker.stats[stats.SpellPenetration]
+	}
+	return resistance
 }
 
 // resistTenthsChances is the chance of each step of Forever's partial resist roll, in tenths of the

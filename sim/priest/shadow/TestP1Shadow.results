@@ -155,17 +155,17 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-GarmentsoftheOracle"
  value: {
-  dps: 991.601
-  tps: 711.35746
+  dps: 992.42333
+  tps: 711.94463
   dtps: 1.76183
  }
 }
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 842.56717
-  tps: 607.78333
-  dtps: 1.75
+  dps: 845.284
+  tps: 609.48618
+  dtps: 1.70083
  }
 }
 dps_results: {
@@ -187,8 +187,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Shadow-Phase1-AllItems-RaimentsofConviction"
  value: {
-  dps: 989.60983
-  tps: 710.56634
+  dps: 990.41983
+  tps: 711.15833
   dtps: 1.61433
  }
 }

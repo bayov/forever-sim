@@ -131,9 +131,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-DemonheartRaiment"
  value: {
-  dps: 952.02967
-  tps: 757.27961
-  hps: 2.46783
+  dps: 951.36583
+  tps: 756.72515
+  hps: 2.4425
  }
 }
 dps_results: {
@@ -147,9 +147,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-Doomcaller'sAttire"
  value: {
-  dps: 1008.28167
-  tps: 794.9334
-  hps: 2.887
+  dps: 1007.326
+  tps: 794.2587
+  hps: 2.32383
  }
 }
 dps_results: {
@@ -179,9 +179,9 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 732.90833
-  tps: 586.4677
-  hps: 2.12433
+  dps: 737.6885
+  tps: 590.41698
+  hps: 1.7445
  }
 }
 dps_results: {
@@ -211,8 +211,8 @@ dps_results: {
 dps_results: {
  key: "TestWarlockAfflictionShadowBolt-Phase1-AllItems-PlagueheartRaiment"
  value: {
-  dps: 1009.841
-  tps: 743.57839
+  dps: 1012.6765
+  tps: 745.77211
   hps: 2.14217
  }
 }
