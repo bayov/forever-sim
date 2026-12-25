@@ -280,12 +280,13 @@ func TestHolyShieldAndShieldsworn(t *testing.T) {
 	}
 	castByID(sim, ret, 20928)
 	shield := ret.GetAuraByID(core.ActionID{SpellID: 20928})
-	proc := ret.GetSpell(core.ActionID{SpellID: 20957})
+	// The hit is Shieldsworn's own spell 456544, not the block damage (holy_shield.go).
+	proc := ret.GetSpell(core.ActionID{SpellID: 456544})
 	holyStrike.BonusHitRating = 10000
 	before := proc.SpellMetrics()[ret.CurrentTarget.UnitIndex].Casts
 	holyStrike.ApplyEffects(sim, ret.CurrentTarget, holyStrike)
 	if got := proc.SpellMetrics()[ret.CurrentTarget.UnitIndex].Casts - before; got != 1 {
-		t.Errorf("Holy Shield procs from a Shieldsworn Holy Strike = %d, want 1", got)
+		t.Errorf("Shieldsworn strikes from a Shieldsworn Holy Strike = %d, want 1", got)
 	}
 	if got := shield.GetStacks(); got != 4 {
 		t.Errorf("Holy Shield charges after the Holy Strike = %d, want 4", got)

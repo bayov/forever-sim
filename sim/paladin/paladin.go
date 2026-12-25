@@ -89,8 +89,12 @@ type Paladin struct {
 	judgement      *core.Spell
 	holyShieldAura [4]*core.Aura
 	holyShieldProc [4]*core.Spell
-	redoubtAura    *core.Aura
-	holyWrath      []*core.Spell
+	// Each rank's block damage, and Shieldsworn's strike (456544), which deals the active rank's.
+	holyShieldDamage        [4]float64
+	shieldswornStrikeSpell  *core.Spell
+	shieldswornStrikeDamage float64
+	redoubtAura             *core.Aura
+	holyWrath               []*core.Spell
 
 	// highest rank seal spell if available
 	sealOfRighteousness *core.Spell
