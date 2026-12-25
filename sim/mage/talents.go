@@ -497,12 +497,23 @@ func (mage *Mage) registerArcanePowerCD() {
 
 	mage.ArcanePowerAura = mage.RegisterAura(core.Aura{
 		Label:    "Arcane Power",
+		Tag:      core.ArcanePowerAuraTag,
 		ActionID: actionID,
 		Duration: time.Second * 15,
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			for _, spell := range affectedSpells {
 				mage.changeDamagePercent(spell, 0.3, true)
 				mage.changeCostPercent(spell, 30, true)
+			}
+			// Under Forever, Arcane Power removes the mage's Power Infusion (10060) and runs its
+			// full 15 s (user ruling 2026-12-25, Forever's Warcraft Logs: 7 AP casts under PI in
+			// 5 reports, PI gone on the same millisecond in all 7, 0.9 to 12.4 s into it; PI ran
+			// full on AP mages 44 times, every early end on an AP cast). An external PI waits for
+			// AP to end (an assumption, registerPowerInfusionCD in sim/core/buffs.go).
+			if sim.Environment.IsForever() {
+				for _, pi := range mage.GetAurasWithTag(core.PowerInfusionAuraTag) {
+					pi.Deactivate(sim)
+				}
 			}
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
