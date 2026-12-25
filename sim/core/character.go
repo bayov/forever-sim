@@ -884,10 +884,11 @@ func (character *Character) GetConjuredCD() *Timer {
 	return character.GetOrInitTimer(&character.conjuredCD)
 }
 
-// GetReplenishCategoryCD is spell category 30's timer: a 60 s cooldown that Replenish Mana (the
-// mana gems and Robe of the Archmage), Demonic Rune and the Healthstones share (client
-// 1.60.1.71037 SpellCategories and SpellCooldowns). The gems' and runes' own 2 min item category is
-// the conjured timer.
+// GetReplenishCategoryCD is spell category 30's timer: a 60 s cooldown that the mana gems, Demonic
+// Rune and the Healthstones share (client 1.60.1.71037 SpellCategories and SpellCooldowns). The
+// client puts Robe of the Archmage's Replenish Mana in it too, but Forever's logs show the robe
+// waiting for none of them (user ruling 2026-12-25). The gems' and runes' own 2 min item category
+// is the conjured timer.
 func (character *Character) GetReplenishCategoryCD() *Timer {
 	return character.GetOrInitTimer(&character.replenishCategoryCD)
 }

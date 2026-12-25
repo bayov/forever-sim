@@ -187,7 +187,7 @@ Totem's rate (theirs 2.425 s, ours 2.5 s, equal hits). Since 2026-11-22 the Nov 
 | Fire Power on Flamestrike's burn | None (`sim/mage/talents.go:~600`); its DoT is no effect | The DoT is no effect either (`talents_fire.go:282`), but the burn's tick hits take the bonus: the attack table rule reads every Fire spell-damage hit (`:291-292`, `flamestrike.go:19`) | Settled, ours right (2026-12-21: -0.09 ± 0.03% an effect on 1279990). Their bug (code read, not run), not reported. No report build casts Flamestrike |
 | Ancient Cornerstone Grimoire's skeleton (17067, 17490) | Not modelled (`sim/common/item_effects.go:~4133` names only Book of the Dead) | A guardian, 60 s (`sim/common/forever/item_guardians_auto_gen.go:18`, swing from EV-0217) | Open, theirs has the logs for the creature (summoned by Book of the Dead there); the Grimoire's own cooldown not checked. Worn by the Arcane build: theirs' pet line 14.9 |
 
-Both have Arcane Concentration's split across an Arcane Missiles channel (theirs 5ad9515c15).
+Both have Arcane Concentration's split across an Arcane Missiles channel (theirs 5ad9515c15), and since 2026-12-25 both roll it once an area cast however many targets it hits (ours `talents.go` applyArcaneConcentration; theirs `talents_arcane.go:127-143`). Both give Robe of the Archmage no shared cooldown with the mana gems and runes (ours since 2026-12-25).
 Arcane's sheet at the pull shows spell crit 16.995 in ours to 19.995; crit per ability agrees (display
 only). Theirs files Fireball's and Pyroblast's DoT as tag 1 of the spell, ours in tag 0: read the two
 together.

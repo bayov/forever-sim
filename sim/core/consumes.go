@@ -1698,7 +1698,8 @@ func makePotionActivation(potionType proto.Potions, character *Character, potion
 }
 
 // replenishCategoryCD is the 60 s spell category cooldown (30) a Healthstone or Demonic Rune shares
-// with the mana gems and Robe of the Archmage (Character.GetReplenishCategoryCD); none for a potion.
+// with the mana gems (Character.GetReplenishCategoryCD); none for a potion. Robe of the Archmage
+// doesn't share it in game (user ruling 2026-12-25).
 func replenishCategoryCD(character *Character, itemId int32) Cooldown {
 	switch itemId {
 	case 5509, 5510, 9421, 12662:

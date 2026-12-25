@@ -289,6 +289,16 @@ func (mage *Mage) applyArcaneConcentration() {
 	// chance and the cast none.
 	forever := mage.Env.IsForever()
 	missileChance := procChance
+	// Under Forever an area spell (Arcane Explosion, Flamestrike, Frost Nova, Cone of Cold, Blast
+	// Wave) rolls once a cast, at the first enemy it lands on, however many it hits: in 15 reports'
+	// logs of 26 mages with 5/5, those casts gave Clearcasting 14.6% of the time on 1 target and
+	// 9.5% on 8 or more, not 1-0.9^n (user ruling 2026-12-25; wowsims/forever also rolls once per
+	// spell and timestamp). Elsewhere every enemy hit rolls.
+	var rolledSpell *core.Spell
+	var rolledAt time.Duration
+	mage.RegisterResetEffect(func(_ *core.Simulation) {
+		rolledSpell = nil
+	})
 	roll := func(sim *core.Simulation, chance float64) {
 		if icd.IsReady(sim) && sim.Proc(chance, "Arcane Concentration") {
 			icd.Use(sim)
@@ -329,6 +339,12 @@ func (mage *Mage) applyArcaneConcentration() {
 			chance := procChance
 			if forever && spell.SpellCode == SpellCode_MageArcaneMissilesTick {
 				chance = missileChance
+			}
+			if forever {
+				if spell == rolledSpell && sim.CurrentTime == rolledAt {
+					return
+				}
+				rolledSpell, rolledAt = spell, sim.CurrentTime
 			}
 			roll(sim, chance)
 		},
