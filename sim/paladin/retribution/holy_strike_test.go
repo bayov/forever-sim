@@ -168,6 +168,45 @@ func TestHolyStrikeCrusaderWhole(t *testing.T) {
 	}
 }
 
+// TestHolyStrikeSealOfTheCrusader checks that Seal of the Crusader leaves Holy Strike 1/1.4 of its
+// weapon damage and that damage's attack power share, its flat 93 whole (user ruling 2026-12-25,
+// Forever's Warcraft Logs: 53 Holy Strikes under the seal read 1.02 [1.00, 1.04] of that, 0.80 of
+// an uncut weapon part). Before, only the white swing was cut.
+func TestHolyStrikeSealOfTheCrusader(t *testing.T) {
+	sim, ret := retSim(t, "", arcaniteReaper)
+	holyStrike := ret.GetSpell(core.ActionID{SpellID: 10333})
+	if holyStrike == nil {
+		t.Fatalf("no Holy Strike rank 8")
+	}
+	holyStrike.BonusHitRating = 1e6
+	holyStrike.BonusCritRating = -1e6
+	target := ret.CurrentTarget
+	// Everything after the base damage: a base of 100 with no spell power or damage taken.
+	factor := holyStrike.CalcDamage(sim, target, 100, holyStrike.OutcomeAlwaysHit).Damage / 100
+	weapon := ret.AutoAttacks.MH()
+	// average deals n Holy Strikes and returns their mean hit, and the mean that the weapon part
+	// cut by cut predicts at the attack power of the moment.
+	average := func(cut float64) (got, want float64) {
+		const n = 20000
+		m := &holyStrike.SpellMetrics()[target.UnitIndex]
+		before, hits := m.TotalDamage, m.Hits
+		for range n {
+			holyStrike.ApplyEffects(sim, target, holyStrike)
+		}
+		ap := holyStrike.MeleeAttackPower(target)
+		weaponPart := weapon.AverageDamage() + weapon.NormalizedSwingSpeed*ap/weapon.AttackPowerPerDPS
+		// The mean of the hits that weren't dodged or parried.
+		return (m.TotalDamage - before) / float64(m.Hits-hits), 0.5 * (weaponPart*cut + 93) * factor
+	}
+	if got, want := average(1); math.Abs(got/want-1) > 0.005 {
+		t.Errorf("Holy Strike without a seal averages %.1f, want %.1f", got, want)
+	}
+	castByID(sim, ret, 20308) // Seal of the Crusader rank 6
+	if got, want := average(1 / 1.4); math.Abs(got/want-1) > 0.005 {
+		t.Errorf("Holy Strike under Seal of the Crusader averages %.1f, want %.1f (weapon part / 1.4)", got, want)
+	}
+}
+
 // TestDragonbreathChiliSkipsSealOfRighteousness checks that under Forever a Seal of Righteousness
 // or Seal of Fury proc rolls no Dragonbreath Chili, where a Seal of Command proc does (user rulings
 // 2026-12-23, Forever's Warcraft Logs: 0 of 319 eligible Seal of Righteousness hits against 10 of

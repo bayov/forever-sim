@@ -53,6 +53,18 @@ func (paladin *Paladin) registerHolyShield() {
 	// The ranks share one category cooldown (931).
 	cdTimer := paladin.NewTimer()
 
+	// Under Forever the block damage rolls ordinary spell hit and never crits (user ruling
+	// 2026-12-25, Forever's Warcraft Logs: 0 crits in 8,831 Warcraft Logs and 14,571 raw log block
+	// hits; full resists 9.4% at target level 63, 157 of 1,670, 1.3% at 62 and about none at 61 or
+	// lower, as the same players' Retribution Aura's 10.0% at 63). wowsims/forever has it the same.
+	// It was a spell crit roll that couldn't miss, which Classic keeps.
+	blockOutcome := func(spell *core.Spell) core.OutcomeApplier {
+		if paladin.Env.IsForever() {
+			return spell.OutcomeMagicHit
+		}
+		return spell.OutcomeMagicCrit
+	}
+
 	for i, values := range HolyShieldValues {
 		rank := i + 1
 		level := values.level
@@ -89,10 +101,10 @@ func (paladin *Paladin) registerHolyShield() {
 			BonusCoefficient: core.TernaryFloat64(paladin.Env.IsForever(), HolyShieldForeverCoefficient, 0.05),
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				// Spell damage from Holy Shield can crit, but does not miss.
-				spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicCrit)
+				spell.CalcAndDealDamage(sim, target, damage, blockOutcome(spell))
 			},
 		})
+		paladin.holyShieldDamage[i] = damage
 
 		paladin.holyShieldAura[i] = paladin.RegisterAura(core.Aura{
 			Label:     "Holy Shield" + paladin.Label + strconv.Itoa(rank),
@@ -146,4 +158,33 @@ func (paladin *Paladin) registerHolyShield() {
 			},
 		})
 	}
+
+	if paladin.Talents.Shieldsworn {
+		paladin.registerShieldswornStrike()
+	}
+}
+
+// registerShieldswornStrike is the hit a Shieldsworn Holy Strike deals with an active Holy Shield
+// (holy_strike.go, shieldswornStrike): spell 456544, a spell of its own (Holy, magic defense,
+// Holy Shield's 6.5% of spell power, no base points, so the active rank's damage). Unlike the block
+// damage it rolls spell hit and crit (user ruling 2026-12-25, Forever's Warcraft Logs: 17.2% crits
+// at 1.5 times, near the same players' melee and Holy Strike crit, 10.7% misses at target level 63,
+// no dodges or parries). wowsims/forever has it the same. It was the block damage spell before,
+// a crit roll that couldn't miss.
+func (paladin *Paladin) registerShieldswornStrike() {
+	paladin.shieldswornStrikeSpell = paladin.RegisterSpell(core.SpellConfig{
+		ActionID:    core.ActionID{SpellID: 456544},
+		SpellCode:   SpellCode_PaladinHolyShieldProc,
+		SpellSchool: core.SpellSchoolHoly,
+		DefenseType: core.DefenseTypeMagic,
+		ProcMask:    core.ProcMaskSpellDamage,
+
+		DamageMultiplier: 1,
+		ThreatMultiplier: 1.2,
+		BonusCoefficient: core.TernaryFloat64(paladin.Env.IsForever(), HolyShieldForeverCoefficient, 0.05),
+
+		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+			spell.CalcAndDealDamage(sim, target, paladin.shieldswornStrikeDamage, spell.OutcomeMagicHitAndCrit)
+		},
+	})
 }

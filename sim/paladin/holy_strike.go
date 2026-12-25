@@ -122,7 +122,9 @@ func (paladin *Paladin) registerHolyStrike() {
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				flat := holy * (0.875 + 0.25*sim.RandomFloat("Holy Strike"))
-				baseDamage := rank.weaponPercent * (paladin.holyStrikeWeaponDamage(sim, spell.MeleeAttackPower(target)) + flat)
+				// Seal of the Crusader cuts the weapon part, not the flat one (sotc.go).
+				weapon := paladin.holyStrikeWeaponDamage(sim, spell.MeleeAttackPower(target)) * paladin.crusaderWeaponDamage()
+				baseDamage := rank.weaponPercent * (weapon + flat)
 				result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialHitAndCrit)
 				// Any Holy Strike gives Iron Creed's cut, landed or not: wowsims/forever checked in game
 				// that one that misses or is avoided still does (talents_protection.go, applyIronCreed).
@@ -173,13 +175,15 @@ func (paladin *Paladin) registerIronCreed() *core.Aura {
 // shieldswornStrike is Shieldsworn's shield on a Holy Strike that lands (spell 1328544 in
 // 1.60.1.70707+hf): "Holy Strike now strikes with your shield, triggering your active Holy Shield
 // and Shield Specialization talents without consuming their charges or triggering their
-// cooldowns". So an active Holy Shield deals the damage a block would and keeps its charges, and
+// cooldowns". So an active Holy Shield deals its block's damage as spell 456544, which rolls hit
+// and crit (holy_shield.go, registerShieldswornStrike), and keeps its charges, and
 // Shield Specialization rolls its mana with no 3 sec cooldown. Its spell block (1328551) is not
 // modelled.
 func (paladin *Paladin) shieldswornStrike(sim *core.Simulation, target *core.Unit) {
 	for i, aura := range paladin.holyShieldAura {
 		if aura != nil && aura.IsActive() {
-			paladin.holyShieldProc[i].Cast(sim, target)
+			paladin.shieldswornStrikeDamage = paladin.holyShieldDamage[i]
+			paladin.shieldswornStrikeSpell.Cast(sim, target)
 		}
 	}
 	if paladin.shieldSpecializationMana != nil {

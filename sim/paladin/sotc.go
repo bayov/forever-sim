@@ -16,6 +16,22 @@ func (paladin *Paladin) sealOfTheCrusaderActive() bool {
 	return paladin.currentSeal != nil && paladin.currentSeal.IsActive() && slices.Contains(paladin.aurasSotC, paladin.currentSeal)
 }
 
+// crusaderWeaponDamage is what Seal of the Crusader leaves of a weapon strike's weapon damage
+// under Forever: 1/1.4 of the weapon damage and its attack power share, the flat parts whole (user
+// ruling 2026-12-25, Forever's Warcraft Logs: 53 Holy Strikes under the seal, 10 player and log
+// pairs with known weapons, read 1.02 [1.00, 1.04] of that against 0.80 of an uncut weapon part and
+// 0.99 to 1.02 under the other seals; the logged attack power at seal swaps rises by 325 less 2/7 of
+// the weapon's attack power term, so the weapon's damage itself is lowered; 5 Seal of Command hits
+// under the seal lean cut too). The white swing takes the cut through its own multiplier (below).
+// wowsims/forever has it the same, as a weapon speed multiplier on its weapon damage helpers.
+// Before, only the white swing was cut.
+func (paladin *Paladin) crusaderWeaponDamage() float64 {
+	if paladin.Env.IsForever() && paladin.sealOfTheCrusaderActive() {
+		return 1 / sealOfTheCrusaderSpeed
+	}
+	return 1
+}
+
 func (paladin *Paladin) registerSealOfTheCrusader() {
 	type judge struct {
 		spellID int32

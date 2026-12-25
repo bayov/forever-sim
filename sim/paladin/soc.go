@@ -149,7 +149,8 @@ func (paladin *Paladin) registerSealOfCommand() {
 			DownrankLevel:    int(rank.level),
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				baseDamage := spell.Unit.MHWeaponDamage(sim, spell.MeleeAttackPower(target))
+				// Under Seal of the Crusader (an Unsealed Wrath Echo's hit) 1/1.4 of it (sotc.go).
+				baseDamage := spell.Unit.MHWeaponDamage(sim, spell.MeleeAttackPower(target)) * paladin.crusaderWeaponDamage()
 				result := spell.CalcDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialHitAndCrit)
 
 				core.StartDelayedAction(sim, core.DelayedActionOptions{

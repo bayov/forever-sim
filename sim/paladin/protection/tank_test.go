@@ -120,16 +120,16 @@ func TestHolyShieldRank4(t *testing.T) {
 	if proc == nil {
 		t.Fatalf("no rank 4 block damage spell")
 	}
-	// A crit-free reading of the damage: base 181 plus 6.5% of spell power since Blizzard's Dec 4
-	// class tuning (live Dec 7; hotfix push 114696, was 221 and 8%).
+	// A reading of the damage that can't miss (it never crits): base 181 plus 6.5% of spell power
+	// since Blizzard's Dec 4 class tuning (live Dec 7; hotfix push 114696, was 221 and 8%).
 	pal.AddStatDynamic(sim, stats.SpellPower, 100)
-	proc.BonusCritRating = -1e6
+	proc.BonusHitRating = 1e6
 	m := &proc.SpellMetrics()[pal.CurrentTarget.UnitIndex]
 	before := m.TotalDamage
 	proc.ApplyEffects(sim, pal.CurrentTarget, proc)
 	near(t, "Holy Shield block damage", m.TotalDamage-before,
 		(181+0.065*pal.GetStat(stats.SpellPower))*pal.CurrentTarget.PseudoStats.SchoolDamageTakenMultiplier[stats.SchoolIndexHoly], 1)
-	proc.BonusCritRating = 0
+	proc.BonusHitRating = 0
 	result := proc.CalcDamage(sim, pal.CurrentTarget, 181, proc.OutcomeAlwaysHit)
 	// Threat: 1.2 for the shield, 1.9 for Righteous Fury's Holy threat, 1.8 for its all threat.
 	near(t, "Holy Shield threat a point", result.Threat/result.Damage, 1.2*1.9*1.8, 1e-9)
@@ -621,14 +621,61 @@ func TestIronCreedAndShieldsworn(t *testing.T) {
 	}
 	spell(t, sw, 1239570).Cast(sim, sw.CurrentTarget)
 	proc := sw.GetSpell(core.ActionID{SpellID: 1239570, Tag: 1})
+	shield := spell(t, sw, 456544)
 	strike.BonusHitRating = 100000
 	casts := proc.SpellMetrics()[sw.CurrentTarget.UnitIndex].Casts
+	strikes := shield.SpellMetrics()[sw.CurrentTarget.UnitIndex].Casts
 	strike.ApplyEffects(sim, sw.CurrentTarget, strike)
-	if got := proc.SpellMetrics()[sw.CurrentTarget.UnitIndex].Casts - casts; got != 1 {
-		t.Errorf("Shieldsworn Holy Strike cast Holy Shield's damage %d times, want 1", got)
+	if got := shield.SpellMetrics()[sw.CurrentTarget.UnitIndex].Casts - strikes; got != 1 {
+		t.Errorf("Shieldsworn Holy Strike cast its shield strike (456544) %d times, want 1", got)
+	}
+	if got := proc.SpellMetrics()[sw.CurrentTarget.UnitIndex].Casts - casts; got != 0 {
+		t.Errorf("Shieldsworn Holy Strike cast the block damage %d times, want 0 (its own spell 456544)", got)
 	}
 	if got := sw.GetAuraByID(core.ActionID{SpellID: 1239570}).GetStacks(); got != 4 {
 		t.Errorf("Holy Shield has %d charges after a Shieldsworn Holy Strike, want 4", got)
+	}
+}
+
+// TestHolyShieldOutcomes checks the rolls of Holy Shield's damage under Forever (user ruling
+// 2026-12-25, Forever's Warcraft Logs): the block damage rolls spell hit and never crits (0 crits in
+// 8,831 + 14,571 landed block hits, 9.4% full resists at level 63), while Shieldsworn's strike
+// (456544) rolls spell hit and crit (17.2% crits, 10.7% misses at 63). Classic keeps a block crit
+// roll that can't miss.
+func TestHolyShieldOutcomes(t *testing.T) {
+	const n = 20000
+	// rolls casts by (s itself if by is nil) n times and reads s's crit and miss rates.
+	rolls := func(sim *core.Simulation, pal *ProtectionPaladin, s, by *core.Spell) (crits, misses float64) {
+		if by == nil {
+			by = s
+		}
+		m := &s.SpellMetrics()[pal.CurrentTarget.UnitIndex]
+		for range n {
+			by.ApplyEffects(sim, pal.CurrentTarget, by)
+		}
+		return float64(m.Crits) / n, float64(m.Misses) / n
+	}
+
+	sim, pal := protSim(t, "-00000000000001031", nil)
+	spell(t, pal, 1239570).Cast(sim, pal.CurrentTarget)
+	block := pal.GetSpell(core.ActionID{SpellID: 1239570, Tag: 1})
+	strike := spell(t, pal, 456544)
+	holyStrike := spell(t, pal, 10333)
+	holyStrike.BonusHitRating = 1e6
+	want := block.SpellChanceToMiss(block.Unit.AttackTables[pal.CurrentTarget.UnitIndex][block.CastType])
+	if want <= 0.03 {
+		t.Fatalf("the spell miss chance against the level 63 boss is %v, want a few percent", want)
+	}
+	if crits, misses := rolls(sim, pal, block, nil); crits != 0 || math.Abs(misses-want) > 0.01 {
+		t.Errorf("Forever block damage: %.3f crits, %.3f misses, want 0 and %.3f", crits, misses, want)
+	}
+	if crits, misses := rolls(sim, pal, strike, holyStrike); crits < 0.03 || math.Abs(misses-want) > 0.01 {
+		t.Errorf("Shieldsworn's strike: %.3f crits, %.3f misses, want some crits and %.3f misses", crits, misses, want)
+	}
+
+	sim, classic := protSimRuleset(t, proto.Ruleset_RulesetClassic, "-00000000000001", nil)
+	if crits, misses := rolls(sim, classic, spell(t, classic, 20957), nil); crits < 0.03 || misses != 0 {
+		t.Errorf("Classic block damage: %.3f crits, %.3f misses, want some crits and none", crits, misses)
 	}
 }
 
