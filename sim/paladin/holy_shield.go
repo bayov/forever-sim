@@ -90,6 +90,10 @@ func (paladin *Paladin) registerHolyShield() {
 			SpellSchool: core.SpellSchoolHoly,
 			DefenseType: core.DefenseTypeMagic,
 			ProcMask:    core.ProcMaskSpellDamage,
+			// It sets off no Touch of the Grave (user ruling 2026-12-25, Forever's Warcraft Logs: 0
+			// drains after 1,120 lone, ready block hits of 25 Undead paladins). wowsims/forever gives
+			// it ProcMaskEmpty, which would also silence the spell damage item procs it sets off here.
+			Flags: core.SpellFlagNoTouchOfTheGrave,
 
 			RequiredLevel: int(level),
 			Rank:          rank,

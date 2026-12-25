@@ -32,6 +32,12 @@ func protSim(t *testing.T, talents string, options *proto.PaladinOptions, items 
 // protSimRuleset is protSim under the ruleset given.
 func protSimRuleset(t *testing.T, ruleset proto.Ruleset, talents string, options *proto.PaladinOptions, items ...int32) (*core.Simulation, *ProtectionPaladin) {
 	t.Helper()
+	return protSimRace(t, ruleset, proto.Race_RaceHuman, talents, options, items...)
+}
+
+// protSimRace is protSim under the ruleset given, of the race given.
+func protSimRace(t *testing.T, ruleset proto.Ruleset, race proto.Race, talents string, options *proto.PaladinOptions, items ...int32) (*core.Simulation, *ProtectionPaladin) {
+	t.Helper()
 	if options == nil {
 		options = &proto.PaladinOptions{PrimarySeal: proto.PaladinSeal_Fury, RighteousFury: true}
 	}
@@ -47,7 +53,7 @@ func protSimRuleset(t *testing.T, ruleset proto.Ruleset, talents string, options
 		equipment[proto.ItemSlot_ItemSlotOffHand].Id = items[1]
 	}
 	player := &proto.Player{
-		Race:          proto.Race_RaceHuman,
+		Race:          race,
 		Class:         proto.Class_ClassPaladin,
 		Level:         60,
 		Equipment:     &proto.EquipmentSpec{Items: equipment},
@@ -676,6 +682,42 @@ func TestHolyShieldOutcomes(t *testing.T) {
 	sim, classic := protSimRuleset(t, proto.Ruleset_RulesetClassic, "-00000000000001", nil)
 	if crits, misses := rolls(sim, classic, spell(t, classic, 20957), nil); crits < 0.03 || misses != 0 {
 		t.Errorf("Classic block damage: %.3f crits, %.3f misses, want some crits and none", crits, misses)
+	}
+}
+
+// TestHolyShieldSetsOffNoTouchOfTheGrave checks that Holy Shield's block damage never sets off an
+// Undead paladin's Touch of the Grave (user ruling 2026-12-25, Forever's Warcraft Logs: 0 drains
+// after 1,120 lone, ready block hits of 25 Undead paladins, whose other hits drain about 20%), while
+// a landed Holy Strike does. With the 15 sec cooldown ready, 200 block hits drain never and 200
+// Holy Strikes drain once.
+func TestHolyShieldSetsOffNoTouchOfTheGrave(t *testing.T) {
+	sim, pal := protSimRace(t, proto.Ruleset_RulesetForever, proto.Race_RaceUndead, "-00000000000001", nil)
+	spell(t, pal, 1239570).Cast(sim, pal.CurrentTarget)
+	block := pal.GetSpell(core.ActionID{SpellID: 1239570, Tag: 1})
+	drain := spell(t, pal, 1260189)
+	block.BonusHitRating = 1e6
+	drains := func() (n int) {
+		for _, m := range drain.SpellMetrics() {
+			n += int(m.Casts)
+		}
+		return n
+	}
+	for range 200 {
+		block.Cast(sim, pal.CurrentTarget)
+	}
+	if hits := block.SpellMetrics()[pal.CurrentTarget.UnitIndex].Hits; hits != 200 {
+		t.Fatalf("%d of 200 block hits landed, want all", hits)
+	}
+	if got := drains(); got != 0 {
+		t.Errorf("Holy Shield's block damage set off Touch of the Grave %d times, want 0", got)
+	}
+	holyStrike := spell(t, pal, 10333)
+	holyStrike.BonusHitRating = 1e6
+	for range 200 {
+		holyStrike.ApplyEffects(sim, pal.CurrentTarget, holyStrike)
+	}
+	if got := drains(); got != 1 {
+		t.Errorf("200 landed Holy Strikes set off Touch of the Grave %d times, want 1 (the 15 sec cooldown)", got)
 	}
 }
 
