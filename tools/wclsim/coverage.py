@@ -5,8 +5,8 @@ coverage-adjusted ratio (README, "Time off the boss").
     python3 tools/wclsim/coverage.py players.json -o players_cov.json --budget 100
 
 For each kill in players.json it fetches every friendly's casts and begincasts and every
-melee swing and Auto Shot (one events query per kill, a point or three on Forever; cached by
-tools/warcraftlogs/wcl.py), then gives each DPS player:
+melee swing and Auto Shot, landed or avoided (one events query per kill, a point or three on
+Forever; cached by tools/warcraftlogs/wcl.py), then gives each DPS player:
 
   - coverage: the share of the kill their events cover, 0 to 1;
   - coverage_kind: how it was measured:
@@ -37,10 +37,13 @@ CHANNELS = {'Mind Flay': 3, 'Arcane Missiles': 5, 'Drain Life': 5, 'Drain Soul':
             'Blizzard': 8, 'Hurricane': 10, 'Volley': 6, 'Rain of Fire': 8, 'Hellfire': 15,
             'Evocation': 8, 'Tranquility': 10, 'Health Funnel': 10, 'Wrack': 6}
 SMALL_GAP = 1.0
+SWING = ('damage', 'miss')  # a landed and an avoided swing or Auto Shot
 
 Q = '''query($code:String!,$f:[Int],$start:Float,$end:Float,$fe:String){reportData{report(code:$code){
  events(fightIDs:$f,startTime:$start,endTime:$end,limit:10000,filterExpression:$fe){data nextPageTimestamp}}}}'''
-FE = "type in ('cast', 'begincast') or (type = 'damage' and ability.id in (1, 75))"
+# A swing or shot that misses, is dodged or parried is a 'miss' event, which a 'damage' filter drops:
+# leaving them out stretched the swing gaps of players who rarely swing (batch 9, 2026-12-25).
+FE = "type in ('cast', 'begincast') or (type in ('damage', 'miss') and ability.id in (1, 75))"
 
 
 def kill_events(code, fight):
@@ -134,12 +137,12 @@ def main():
                 t = lambda e: (e['timestamp'] - start) / 1000
                 casts = [(t(e), e['type'], e.get('abilityGameID')) for e in ev if e['type'] in ('cast', 'begincast')]
                 if (cls, spec) in MELEE:
-                    swings = [t(e) for e in ev if e['type'] == 'damage' and e.get('abilityGameID') == 1]
+                    swings = [t(e) for e in ev if e['type'] in SWING and e.get('abilityGameID') == 1]
                     cov = melee_coverage(swings + [c[0] for c in casts if c[1] == 'cast'], swings, dur)
                     kind = 'melee'
                 elif cls == 'hunter':
-                    shots = [t(e) for e in ev if e['type'] == 'damage' and e.get('abilityGameID') == 75]
-                    melee = [t(e) for e in ev if e['type'] == 'damage' and e.get('abilityGameID') == 1]
+                    shots = [t(e) for e in ev if e['type'] in SWING and e.get('abilityGameID') == 75]
+                    melee = [t(e) for e in ev if e['type'] in SWING and e.get('abilityGameID') == 1]
                     cov = melee_coverage(shots + melee + [c[0] for c in casts if c[1] == 'cast'], shots, dur)
                     kind = 'ranged'
                 else:

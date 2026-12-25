@@ -113,8 +113,8 @@ log auras we couldn't map.
 ## Time off the boss
 
 `coverage.py` measures how much of each kill a player spent on the boss, from one events query
-per kill (every friendly's casts and begincasts, melee swings and Auto Shots; one to three points
-on Forever, cached). It stops on a BudgetError and never retries a 429.
+per kill (every friendly's casts and begincasts, melee swings and Auto Shots, landed or avoided;
+one to three points on Forever, cached). It stops on a BudgetError and never retries a 429.
 
 - Melee specs: melee swings and casts, each covering the next max(2.5 s, 1.5 times the median
   swing gap). A gap past that is time off the boss (moving, dead, out of range).

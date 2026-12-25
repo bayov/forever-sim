@@ -235,6 +235,8 @@ const (
 
 	SpellFlagMagicGCD // Under Forever its GCD is hasted as a spell's though the sim gives its cast no school: a magic spell in the client (a non-physical school, no melee or ranged damage class) that only applies a buff or an effect, such as Water Shield, Hunter's Mark or Innervate (see hasSpellGCD; user ruling 2026-12-23, Forever's Warcraft Logs)
 
+	SpellFlagNoTouchOfTheGrave // Under Forever its hits roll no Touch of the Grave though they are direct spell damage: Holy Shield's block damage (user ruling 2026-12-25, Forever's Warcraft Logs: 0 drains after 1,120 lone block hits of 25 Undead paladins with the cooldown ready, where their other hits drain about 20%; registerTouchOfTheGrave)
+
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1
 	SpellFlagAgentReserved2

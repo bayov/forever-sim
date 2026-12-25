@@ -610,6 +610,13 @@ func applyEureka(spell *Spell, scope uint8, sign float64) {
 // 100 Hellfire casts (EV-0116). Their periodic ticks and waves roll nothing either. Where such a
 // spell also hits on its cast (Flamestrike), the hits dealt at the moment of the cast roll.
 //
+// Holy Shield's block damage is direct spell damage in the sim but rolls nothing
+// (SpellFlagNoTouchOfTheGrave; user ruling 2026-12-25, Forever's Warcraft Logs: 0 drains after
+// 1,120 lone block hits of 25 Undead paladins with the cooldown ready, where their other hits drain
+// about 20%). Ignite (0 of 401), Deep Wound (0 of 103), shield spikes (0 of 329) and Consecration's
+// ticks (0 of 4,276) roll nothing as well, as the sim had them: Ignite, Deep Wound and the spikes
+// carry no direct proc mask and deal no direct hit, and Consecration's ticks are an area dot's.
+//
 // The Blizzard hotfix of 2026-12-01 ("can no longer activate on targets affected by breakable
 // crowd control or roots, such as Frost Nova") has nothing to act on here: the sim never roots or
 // crowd-controls a target (raid bosses are immune, and a leveling Charge's stun breaks on nothing).
@@ -677,7 +684,7 @@ func (character *Character) registerTouchOfTheGrave() {
 		Callback: CallbackOnSpellHitDealt,
 		ProcMask: ProcMaskDirect,
 		Handler: func(sim *Simulation, spell *Spell, result *SpellResult) {
-			if spell.DamageMultiplier == 0 {
+			if spell.DamageMultiplier == 0 || spell.Flags.Matches(SpellFlagNoTouchOfTheGrave) {
 				return
 			}
 			dealtAt[spell] = sim.CurrentTime
@@ -700,7 +707,7 @@ func (character *Character) registerTouchOfTheGrave() {
 		Callback: CallbackOnCastComplete,
 		ProcMask: ProcMaskDirect,
 		Handler: func(sim *Simulation, spell *Spell, result *SpellResult) {
-			if spell.DamageMultiplier == 0 || spell.AOEDot() != nil || spell.MissileSpeed != 0 {
+			if spell.DamageMultiplier == 0 || spell.AOEDot() != nil || spell.MissileSpeed != 0 || spell.Flags.Matches(SpellFlagNoTouchOfTheGrave) {
 				return
 			}
 			if at, ok := dealtAt[spell]; ok && at == sim.CurrentTime {
