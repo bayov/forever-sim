@@ -264,9 +264,14 @@ What we learned from SoD logs (they should hold for Forever, which reuses the cl
   on SoD crits it is smaller than `amount`, so check it before trusting it.
 - White swings of both hands are ability 1 ("Melee") with no hand flag.
 - Extra attacks (Thrash, and maybe Forever's Windfury) are `extraattacks` events.
-- Pitfall: a `filterExpression` with `type="damage"` silently drops the miss events (report
-  6dq1DGVaHftAhNxM fight 34, Auto Shot: 3 misses without it, 0 with it), so never read a miss
-  rate from such a query.
+- Pitfall: a `filterExpression` with `type="damage"`, or any `type in (...)` list that names
+  "damage", silently drops every fully avoided outcome: hitType 0 miss, 7 dodge, 8 parry, 10
+  immune and 14 full resist (13 evade and deflect too). Warcraft Logs files them under
+  `type="miss"`, though their JSON says type "damage" (report 6dq1DGVaHftAhNxM fight 34, Auto
+  Shot: 3 misses without the filter, 0 with it). Use no type clause, `type != "cast"`, or
+  `type in ("damage","miss")`. Never read a miss, dodge or parry rate from the other queries.
+  (The "0 white misses against 1,598 dodges" once read in `verify_hunter/fresh.pkl` was a
+  misreading: it has 6,451 misses.)
 - With the `Buffs` data type, the API reads `sourceID` as the unit that has the aura. So to
   get the buffs on a player we pass the player as `sourceID`.
 - combatantinfo has item IDs and enchants but no weapon speeds.

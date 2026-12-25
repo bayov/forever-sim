@@ -34,7 +34,12 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
 - **Rogue (2026-12-22, screening):** Combat Swords -52.9, Combat Daggers -40.0, Seal Fate Swords -38.4, Seal Fate
   Daggers -45.9, Mutilate -41.6, Subtlety -100.6. Boss dodge (4.6% vs 6.5%) is 12 to 14 of each, the 12-21 poison
   and bleed shares 9 to 23, Eviscerate 0.7 to 9.5. Left after dodge and Eviscerate: -34, -21, -17, -23, -22, -87,
-  not traced. Subtlety's Death Mark was 277 DPS in ours and 234 in theirs (Death Mark row); 250 in ours since 2026-12-25 (Coup de Grace once, no Windfury Totem strikes, live cap), the 16 left not traced. On 12-01, every row
+  not traced. Subtlety's Death Mark was 277 DPS in ours and 234 in theirs (Death Mark row); 250 in ours since 2026-12-25 (Coup de Grace once, no Windfury Totem strikes, live cap), with matched settings (20,000 iterations)
+  Death Mark is 249.3 in ours and 235.4 in theirs, and the rule now matches: about 6.4 is Thistle Tea (ours casts
+  it once a fight, theirs never; Off-GCD items row), about 1.6 the boss's dodge, 4.6% against 6.5% (the logs
+  favour ours; dodge row), and about 5.9 rotation timing (more 5 combo point Ruptures inside a mark window in
+  ours), not traced. Eskhandar's Rake ticks about half as often in ours (3.6 a fight against 6.9,
+  `sim/common/item_effects.go:1294`), not investigated. On 12-01, every row
   flipped: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate +0.3 and +1.8, Subtlety
   -22.6 (Shadowmeld's Ambush about 11, Death Mark's payouts 14.6 bigger in ours, Hemorrhage 4.7 for theirs).
 - **Paladin:** Retribution +11.0 (duty +14.4, +12.2), Holy Shock Ret +14.8 (+14.1, +13.7), Sub Holy +10.5
@@ -142,7 +147,7 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 | Rotation re-checks, Heroic Strike during a cast | Re-checks at once on Rage gain; queued Heroic Strike goes off on a swing during Slam's cast | Re-checks 200 ms after Rage gain or swing; drops it during a cast (`hardcastRuns`); holds major cooldowns during a sequence step | Choice. Moves casts, nets 0 |
 | Explosives' hit | 1% miss at most (Era comment, `sim/core/consumes.go`) | Normal spell hit table | Open: client row 13241. Sapper +0.3 |
 | Sweeping Strikes off an Execute | The normalized strike 26654 only if the SECOND target is above 20% health, else a copy of the Execute (`sim/warrior/sweeping_strikes.go:~113`) | Checks the FIRST target (`result.Target.IsExecutePhase20()`, `sim/warrior/talents_arms.go:494`), which is always true when Execute is usable, so every Execute brings 26654 | Their bug (our Warcraft Logs 2026-12-21: 9 of 9 second targets above 20% got 26654, 5 of 5 below copied the Execute), not reported. Small sample. No preset has two targets |
-| Sweeping Strikes off a dual-wield Whirlwind | One 26654, then one 462890 per off-hand strike, landed or not, each using a charge while any are left (since 2026-12-22, user ruling; Warcraft Logs, 8 dual-wield streams: one 26654 on 60 of 61 casts, the count fits 54 of 61) (`sim/warrior/sweeping_strikes.go`) | One charge a cast, the main-hand strike only (`talents_arms.go:485-491`, `warrior.go:207-217`), with a TODO citing their EV-0216 | Ours follows their EV-0216's best model. Theirs short by the 462890s (0.75% of a dual wielder's damage in EV-0216's fights). Two-handers agree (their EV-0054: one hit and one charge in 43 casts). No preset has two targets |
+| Sweeping Strikes off a dual-wield Whirlwind | One 26654, then one 462890 per off-hand strike, landed or not, each using a charge while any are left (since 2026-12-22, user ruling; Warcraft Logs, 8 dual-wield streams: one 26654 on 60 of 61 casts, the count fits 54 of 61; refetched with the avoided strikes, 2026-12-25: one 26654 on 61 of 63, the count fits 57 of 63) (`sim/warrior/sweeping_strikes.go`) | One charge a cast, the main-hand strike only (`talents_arms.go:485-491`, `warrior.go:207-217`), with a TODO citing their EV-0216 | Ours follows their EV-0216's best model. Theirs short by the 462890s (0.75% of a dual wielder's damage in EV-0216's fights). Two-handers agree (their EV-0054: one hit and one charge in 43 casts). No preset has two targets |
 | Unexplained (2026-12-03) | | | Not traced: Fury +5.3, Fury 2H -6.7, Arms -13.5, Dragonkin -10.0. After every flip on 2026-12-01: Fury -3.6 (Ironfoe), Arms -8.1 (Bloodrage off the GCD about 6), Dragonkin -2.3 |
 
 ## Shaman
@@ -564,4 +569,4 @@ Agility +17 to +18 of the 2026-12-01 runs was the elixir rule (Settled).
   landed direct hit, once a target, and on a DoT cast that lands, not on ticks (`sim/core/racials_forever.go:616`,
   6ecfe4d08), as theirs (`sim/core/racials.go:448-500`). Drain DPS equal on the Undead builds (Affliction 11.7 and
   11.7, Destruction Fire 16.0 and 16.2, Shadow 12.4 and 12.4, Smite 11.6 and 11.6). Both use the client's 30% for
-  casters; logs read Mage 25.4% (2026-12-25, leaving out targets that never receive the drain; melee reads low alike), so the 30% stays. Apart: theirs also rolls on the Arcane Missiles channel cast (`sim/mage/arcane_missiles.go:45`), ours only on the waves; lone channel casts drain 0 of 485, so ours is right.
+  casters; our raw logs read casters 30.7% and melee 19.6% right after the cooldown is ready (2026-12-25), the client's rates. Apart: theirs also rolls on the Arcane Missiles channel cast (`sim/mage/arcane_missiles.go:45`), ours only on the waves; the channel cast drains 1 of 1,625 times, so ours is right.
