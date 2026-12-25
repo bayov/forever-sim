@@ -410,6 +410,9 @@ A gap on one of these is a regression.
 - Arcane Blast's charge comes before its damage; the cost reads the charges held before the cast (EV-0190,
   203 of 212 hits). Ours since fd9f5cb1a (2026-12-01); before, 8.1 for theirs on Arcane.
 - Frostfire Bolt's ticks take Spell Piercing (EV-0092). Ours since f3c57e33d.
+- Spell Piercing beyond the target's resistance takes 1/6% a point off a binary spell's miss (EV-0301). Ours
+  since 2026-12-25 (user ruling, Warcraft Logs: 58 mages' 1,322 binary casts on level 63 bosses missed 2.9%,
+  theirs 2.7%, our old rule 6.6%); before, ours left the miss at 17% - hit.
 - Revelation under the 2026-11-25 hotfix (EV-0149): an area spell rolls once a wave, a channel's first tick
   spends the charge (Mind Flay, Wrack, the drains), an Arcane Missile spends it by its launch, the fire
   totems' attacks neither roll nor spend it, Lightning Overload's copies roll it, and Fire Nova rolls and

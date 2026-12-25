@@ -298,12 +298,22 @@ func (spell *Spell) SpellHitChance(target *Unit) float64 {
 	return hitRating / (SpellHitRatingPerHitChance * 100)
 }
 func (spell *Spell) SpellChanceToMiss(attackTable *AttackTable) float64 {
+	hitChance := spell.SpellHitChance(attackTable.Defender)
 	var missChance float64
 	if spell.Flags.Matches(SpellFlagBinary) {
-		baseHitChance := (1 - attackTable.BaseSpellMissChance) * attackTable.GetBinaryHitChance(spell)
-		missChance = 1 - baseHitChance - spell.SpellHitChance(attackTable.Defender)
+		missChance = 1 - (1-attackTable.BaseSpellMissChance)*attackTable.GetBinaryHitChance(spell) - hitChance
+		// Under Forever, each point of Spell Penetration beyond the target's resistance takes 1/6% off
+		// a binary spell's miss, the penetration under foreverAverageResist's 1% cut included (user
+		// ruling 2026-12-25; Warcraft Logs: 58 mages' 1,322 binary casts on level 63 bosses with no
+		// resistance, mean penetration 25 and hit 10.4%, missed 2.9% against 6.6% without the rule and
+		// 2.7% with it, while their non-binary casts fit; wowsims/forever's EV-0301).
+		if spell.Unit.foreverResists() {
+			if resistance := attackTable.Defender.foreverResistanceAfterPenetration(spell, attackTable.Attacker); resistance <= 0 {
+				missChance = attackTable.BaseSpellMissChance + resistance/600 - hitChance
+			}
+		}
 	} else {
-		missChance = attackTable.BaseSpellMissChance - spell.SpellHitChance(attackTable.Defender)
+		missChance = attackTable.BaseSpellMissChance - hitChance
 	}
 
 	// Always a 1% chance to miss in Classic. Forever has no such floor: the user's level 60
