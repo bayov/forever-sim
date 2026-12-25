@@ -24,13 +24,20 @@ import (
 // melee crit the character sheet shows; rank 1's base is 63 + 102 a point.
 //
 // Modelled: the rogue's physical damage to the marked target (direct, periodic and auto attacks,
-// Rupture and Garrote twice; no poison or other magic, EV-0192) is stored at 12% a combo point;
-// after 6 sec the store, up to the cap
-// (attack power and crit read at the cast), is dealt as one physical hit that cannot crit (the
-// crit is in the cap; wowsims/forever's death_mark.go) and that no armor or modifier touches again,
-// since the stored damage already went through them. Coup de Grace raises the storage rate and the
-// damage by 7/13/20%. Assumed (notes.md, Rogue): ranks 2 and 3 use rank 1's cap (their tooltips give
-// none), and the mark's own hit isn't stored.
+// Rupture and Garrote twice; no poison or other magic, EV-0192, and no Windfury Totem strike) is
+// stored at 12% a combo point; after 6 sec the store is dealt as one physical hit that cannot crit
+// (the crit is in the cap; wowsims/forever's death_mark.go) and that no armor or modifier touches
+// again, since the stored damage already went through them. Each store is clamped to the cap as it
+// stands at that moment, attack power and crit read live (wowsims/forever's death_mark.go). Coup de
+// Grace raises the storage rate and the cap by 7/13/20%, once. Assumed (notes.md, Rogue): ranks 2
+// and 3 use rank 1's cap (their tooltips give none), and the mark's own hit isn't stored.
+//
+// Forever's Warcraft Logs (user ruling 2026-12-25; 845 paid marks in our logs, 663 in cached
+// Warcraft Logs): the store carries Coup de Grace's 1.2 once (205 of 249 marks exactly 1.200, none
+// 1.44), where the sim multiplied it at the store and again at the payout; Windfury Totem's strikes
+// are not stored (of 467 marks with totem hits in the window, 334 match exactly without them and 0
+// with them); and the cap follows attack power and Leader of the Pack as they change inside the
+// mark, rather than as they stood at the cast.
 func (rogue *Rogue) registerDeathMark() {
 	if !rogue.Talents.DeathMark || rogue.Level < 40 {
 		return
@@ -45,7 +52,16 @@ func (rogue *Rogue) registerDeathMark() {
 	const capAPPerPoint = 0.04
 	coupDeGrace := rogue.coupDeGraceMultiplier()
 
-	var storeRate, stored, damageCap float64
+	var storeRate, capPoints, stored float64
+
+	// The cap as it stands now: (base + a point + 4% of attack power a point) x (1 + sheet crit),
+	// x 1.5 from the Dec 7 class tuning (t/2438971, the tooltip's $coup of server hotfix push 114623,
+	// class_tuning_1207.go), x Coup de Grace.
+	currentCap := func(target *core.Unit) float64 {
+		sheetCrit := rogue.GetStat(stats.MeleeCrit) / core.CritRatingPerCritChance
+		return (capBase + capPerPoint*capPoints + capAPPerPoint*capPoints*rogue.DeathMark.MeleeAttackPower(target)) *
+			(1 + sheetCrit/100) * rogue.hotfix1207(hotfix1207DeathMarkCap) * coupDeGrace
+	}
 
 	detonate := rogue.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: spellID, Tag: 1},
@@ -58,8 +74,7 @@ func (rogue *Rogue) registerDeathMark() {
 		ThreatMultiplier: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			damage := min(stored, damageCap) * coupDeGrace
-			spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeAlwaysHit)
+			spell.CalcAndDealDamage(sim, target, stored, spell.OutcomeAlwaysHit)
 		},
 	})
 
@@ -85,6 +100,10 @@ func (rogue *Rogue) registerDeathMark() {
 		if result.Damage <= 0 || spell == detonate || spell == rogue.DeathMark || !spell.SpellSchool.Matches(core.SpellSchoolPhysical) {
 			return
 		}
+		// Windfury Totem's strike (10610) isn't stored (Forever's Warcraft Logs, above).
+		if spell.ProcMask == core.ProcMaskMeleeMHAuto && rogue.AutoAttacks.IsWindfuryTotemAttack() {
+			return
+		}
 		aura := rogue.DeathMarkAuras.Get(result.Target)
 		if !aura.IsActive() {
 			return
@@ -93,7 +112,10 @@ func (rogue *Rogue) registerDeathMark() {
 		if spell.SpellCode == SpellCode_RogueRupture || spell.SpellCode == SpellCode_RogueGarrote {
 			rate *= 2
 		}
-		stored += result.Damage * rate
+		// Clamped to the live cap at each store; a store already at or above it takes nothing more.
+		if limit := currentCap(result.Target); stored < limit {
+			stored = min(stored+result.Damage*rate, limit)
+		}
 	}
 
 	core.MakePermanent(rogue.RegisterAura(core.Aura{
@@ -145,12 +167,7 @@ func (rogue *Rogue) registerDeathMark() {
 			points := float64(rogue.ComboPoints())
 			aura := rogue.DeathMarkAuras.Get(target) // the 10 sec cooldown outlasts the 6 sec mark
 			storeRate = storedPerPoint * points * coupDeGrace
-			sheetCrit := rogue.GetStat(stats.MeleeCrit) / core.CritRatingPerCritChance
-			// Blizzard 2026-12-04 class tuning (t/2438971), live Dec 7: the cap +50%, on the whole
-			// cap, as the tooltip's $coup of server hotfix push 114623 has it (class_tuning_1207.go).
-			// Coup de Grace multiplies the payout on top of it.
-			damageCap = (capBase + capPerPoint*points + capAPPerPoint*points*spell.MeleeAttackPower(target)) * (1 + sheetCrit/100) *
-				rogue.hotfix1207(hotfix1207DeathMarkCap)
+			capPoints = points
 			stored = 0
 			aura.Activate(sim)
 			rogue.SpendComboPoints(sim, spell)
