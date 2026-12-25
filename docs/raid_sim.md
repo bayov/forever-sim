@@ -375,7 +375,7 @@ is no given form yet:
 | Mana Spring Totem | any shaman, water; ×1.25 with Restorative Totems | party, 30 yd | open (shaman_audit 8.45) | the shaman's other water totems, Mana Tide included | 5 min | `mana_spring_totem` |
 | Mana Tide Totem | Restoration shaman; the "+ Mana Tide" builds | party | unverified | the shaman's own Mana Spring (settled: the same water slot). Dropping Mana Tide destroys it, and it must be dropped again. Another shaman's Mana Spring stays. | 12 s by the tooltip, 13 s in the sim; 5 min cooldown, at min(fight/2, 60 s) today | `PartyBuffs.mana_tide_totems` (it paid a party of 5 five times before B) |
 | Dark Inspiration (+15% Spirit) | Shadow talent, row 4 (16 points; 20 for 15%) | party | unverified | | 10 s, from the priest's Mind Blast or a fully channeled Mind Flay; only a Shadow priest has it | `PartyBuffs.dark_inspiration` (M1b; a given form at 99.9% uptime), not yet a package in the search |
-| Power Infusion (+20% magic damage) | Discipline, 31 points | one target | unverified | Arcane Power on the target (an Era server rule, unverified) | 15 s, 3 min cooldown, off the GCD; fires as soon as ready | `IndividualBuffs.power_infusions` |
+| Power Infusion (+20% magic damage) | Discipline, 31 points | one target | unverified | Arcane Power on the target: under Forever AP removes PI when it comes (settled 2026-12-25, Forever's Warcraft Logs: 7 of 7); PI waits while AP is up (an assumption: the logs have no PI cast under AP) | 15 s, 3 min cooldown, off the GCD; fires as soon as ready, unless the target's Arcane Power is up | `IndividualBuffs.power_infusions` |
 | Innervate | any druid | one target | unverified | | 20 s, 6 min cooldown; below a mana threshold | `IndividualBuffs.innervates` |
 | Retribution Aura, Thorns | paladin, druid | the tank's party, the tank | | | only when the boss hits a member: ignored until tanks are simmed | |
 
@@ -444,8 +444,9 @@ them moves any base build (a done-when of M1).
   Might and Wisdom for every class, the result shows who misses out.
 - **What stacks from several providers** follows the tables above. Where the client can't say, the raid sim
   uses the sim's current rule and lists it as an assumption: Mana Spring, the other totems, Hunter's Mark,
-  Judgement of the Crusader, the pets' effects, and Power Infusion against Arcane Power. notes.md (Need to
-  Verify, At 60) has the launch checks.
+  Judgement of the Crusader, the pets' effects, and Power Infusion cast onto a mage whose Arcane Power is up
+  (the sim waits; Arcane Power removing Power Infusion is settled). notes.md (Need to Verify, At 60) has the
+  launch checks.
 
 ### Sunder Armor
 

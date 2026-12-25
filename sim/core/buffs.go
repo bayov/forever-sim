@@ -967,6 +967,10 @@ type externalConsecutiveCDApproximation struct {
 	// Callback for extra activation conditions.
 	ShouldActivate CooldownActivationCondition
 
+	// Holds the buff back while it returns true, whatever the cooldown's timings say: the source
+	// waits rather than casts it then. Optional.
+	Hold func(sim *Simulation, character *Character) bool
+
 	// Applies the buff.
 	AddAura CooldownActivation
 }
@@ -1003,6 +1007,10 @@ func registerExternalConsecutiveCDApproximation(agent Agent, config externalCons
 			}
 
 			if character.HasActiveAuraWithTag(config.AuraTag) {
+				return false
+			}
+
+			if config.Hold != nil && config.Hold(sim, character) {
 				return false
 			}
 
@@ -1114,6 +1122,10 @@ var PowerInfusionAuraTag = "PowerInfusion"
 const PowerInfusionDuration = time.Second * 15
 const PowerInfusionCD = time.Minute * 3
 
+// ArcanePowerAuraTag tags a mage's Arcane Power aura (12042), which removes Power Infusion under
+// Forever (see registerArcanePowerCD in sim/mage/talents.go).
+const ArcanePowerAuraTag = "ArcanePower"
+
 func registerPowerInfusionCD(agent Agent, numPowerInfusions int32) {
 	if numPowerInfusions == 0 {
 		return
@@ -1130,6 +1142,15 @@ func registerPowerInfusionCD(agent Agent, numPowerInfusions int32) {
 			AuraDuration:     PowerInfusionDuration,
 			AuraCD:           PowerInfusionCD,
 			Type:             CooldownTypeDPS,
+
+			// Under Forever, Arcane Power removes Power Infusion (user ruling 2026-12-25, Forever's
+			// Warcraft Logs: 7 of 7 AP casts under PI removed it on the same millisecond). An
+			// assumption, not seen in the logs (0 cases): a priest doesn't cast PI onto a mage whose
+			// Arcane Power is up, but waits until it ends (7 PIs landed within 5 s after AP, the
+			// closest 0.15 s). So the external PI holds while AP is up rather than being wasted.
+			Hold: func(sim *Simulation, character *Character) bool {
+				return sim.Environment.IsForever() && character.HasActiveAuraWithTag(ArcanePowerAuraTag)
+			},
 
 			AddAura: func(sim *Simulation, character *Character) { piAura.Activate(sim) },
 		},

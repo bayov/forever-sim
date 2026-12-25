@@ -1350,3 +1350,61 @@ func TestMageBlizzardCastSpeed(t *testing.T) {
 		}
 	}
 }
+
+// Under Forever, Arcane Power removes the mage's Power Infusion (user ruling 2026-12-25, Forever's
+// Warcraft Logs: 7 of 7 AP casts under PI). An external Power Infusion waits while Arcane Power is
+// up rather than being cast onto it (an assumption: the logs have no such cast).
+func TestMageArcanePowerRemovesPowerInfusion(t *testing.T) {
+	newSim := func() (*core.Simulation, *Mage, *core.Spell, *core.Aura) {
+		player := &proto.Player{
+			Race: proto.Race_RaceGnome, Class: proto.Class_ClassMage, Level: 60,
+			TalentsString: "050205203100301531", // the Arcane preset's tree, Arcane Power with it
+			Equipment:     &proto.EquipmentSpec{},
+			Spec:          &proto.Player_Mage{Mage: &proto.Mage{Options: &proto.Mage_Options{}}},
+			Rotation:      &proto.APLRotation{},
+			Buffs:         &proto.IndividualBuffs{PowerInfusions: 1},
+		}
+		sim := core.NewSim(&proto.RaidSimRequest{
+			Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+			Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+		}, simsignals.CreateSignals())
+		sim.Reset()
+		mage := sim.Raid.Parties[0].Players[0].(*Mage)
+		pi := mage.GetSpell(core.PowerInfusionActionID.WithTag(-1))
+		if pi == nil {
+			t.Fatal("no external Power Infusion")
+		}
+		return sim, mage, pi, mage.GetAurasWithTag(core.PowerInfusionAuraTag)[0]
+	}
+
+	sim, mage, pi, piAura := newSim()
+	if !pi.CanCast(sim, mage.CurrentTarget) {
+		t.Fatal("the external Power Infusion can't be cast at the pull")
+	}
+	pi.Cast(sim, &mage.Unit)
+	if !piAura.IsActive() {
+		t.Fatal("Power Infusion isn't up after its cast")
+	}
+	mage.ArcanePowerAura.Activate(sim)
+	if piAura.IsActive() {
+		t.Error("Power Infusion stayed up when Arcane Power came")
+	}
+	if !mage.ArcanePowerAura.IsActive() || mage.ArcanePowerAura.Duration != 15*time.Second {
+		t.Error("Arcane Power didn't run its 15 s")
+	}
+
+	sim, mage, pi, piAura = newSim()
+	mage.ArcanePowerAura.Activate(sim)
+	if pi.CanCast(sim, mage.CurrentTarget) {
+		t.Error("the external Power Infusion can be cast while Arcane Power is up")
+	}
+	mage.ArcanePowerAura.Deactivate(sim)
+	if !pi.CanCast(sim, mage.CurrentTarget) {
+		t.Fatal("the external Power Infusion can't be cast once Arcane Power ends")
+	}
+	pi.Cast(sim, &mage.Unit)
+	if !piAura.IsActive() {
+		t.Error("Power Infusion isn't up after its cast once Arcane Power ended")
+	}
+}
