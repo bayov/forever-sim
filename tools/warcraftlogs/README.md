@@ -272,6 +272,12 @@ What we learned from SoD logs (they should hold for Forever, which reuses the cl
   `type in ("damage","miss")`. Never read a miss, dodge or parry rate from the other queries.
   (The "0 white misses against 1,598 dodges" once read in `verify_hunter/fresh.pkl` was a
   misreading: it has 6,451 misses.)
+- Pitfall: filter abilities by `ability.id`, never by `ability.name in (...)`. Some reports name
+  abilities with the rank ("Frostbolt (Rank 10)"), and the name filter silently drops them.
+- Pitfall: `characterRankings(includeCombatantInfo: true)` sometimes returns empty gear, which
+  reads as 0 spell hit and penetration. Confirm with the fight's combatantinfo.
+- Pitfall: a cached sample that holds damage for sampled players only (like the
+  `b4_resist/rows*.pkl` ones) must not be divided by all players' casts.
 - With the `Buffs` data type, the API reads `sourceID` as the unit that has the aura. So to
   get the buffs on a player we pass the player as `sourceID`.
 - combatantinfo has item IDs and enchants but no weapon speeds.

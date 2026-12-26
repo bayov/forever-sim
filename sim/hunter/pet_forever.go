@@ -402,9 +402,10 @@ func (hp *HunterPet) newForeverDot(abilityType PetAbilityType) *core.Spell {
 // Furious Howl (24597 at 56 to 60: 82 and 0.4 a level, 83 at 60 rounded down as Battle Shout's are)
 // gives melee attack power for 60 sec on a 30 sec cooldown to the pet and its allies within 15 yd.
 // It targets the caster's raid (client 70685: implicit target 56), and the raid sim takes every
-// player to be in reach. It has no players-only flag, but it doesn't reach other pets until a
-// launch check says so (docs/raid_sim.md, Hunter pets). Under Forever it shares Battle Shout's
-// slot. The pet howls again when its own buff runs out.
+// player to be in reach. It has no players-only flag, but it gives other pets nothing: in Forever's
+// Warcraft Logs it lands on other hunters' pets (257) and warlock demons (17), is removed within
+// 0.1 s and never moves their attack power (settled 2026-12-26). Under Forever it shares Battle
+// Shout's slot. The pet howls again when its own buff runs out.
 func (hp *HunterPet) newForeverFuriousHowl() (*core.Spell, func(*core.Simulation, *core.Unit) bool) {
 	rank, ok := foreverPetRankAt(hp.Owner.Level, foreverPetRanks[FuriousHowl])
 	if !ok {
