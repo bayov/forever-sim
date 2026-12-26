@@ -38,8 +38,9 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   Death Mark is 249.3 in ours and 235.4 in theirs, and the rule now matches: about 6.4 is Thistle Tea (ours casts
   it once a fight, theirs never; Off-GCD items row), about 1.6 the boss's dodge, 4.6% against 6.5% (the logs
   favour ours; dodge row), and about 5.9 rotation timing (more 5 combo point Ruptures inside a mark window in
-  ours), not traced. Eskhandar's Rake ticks about half as often in ours (3.6 a fight against 6.9,
-  `sim/common/item_effects.go:1294`), not investigated. On 12-01, every row
+  ours), not traced. Eskhandar's Rake ticked about half as often in ours (3.6 a fight against 6.9);
+  since 2026-12-26 ours matches theirs, 2 procs a minute and 21 every 1 sec for 5 sec (Forever's Warcraft
+  Logs, user ruling), so Subtlety and Seal Fate Daggers here are measured before that. On 12-01, every row
   flipped: Combat Daggers -9.5 (Poised), Combat Swords -2.8, Mutilate +1.7, Seal Fate +0.3 and +1.8, Subtlety
   -22.6 (Shadowmeld's Ambush about 11, Death Mark's payouts 14.6 bigger in ours, Hemorrhage 4.7 for theirs).
 - **Paladin:** Retribution +11.0 (duty +14.4, +12.2), Holy Shock Ret +14.8 (+14.1, +13.7), Sub Holy +10.5

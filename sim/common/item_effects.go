@@ -1288,8 +1288,19 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=18202/eskhandars-left-claw
 	// Chance on hit: Slows enemy's movement by 60% and causes them to bleed for 150 damage over 30 sec.
-	// TODO: Proc rate untested
-	itemhelpers.CreateWeaponProcSpell(EskhandarsLeftClaw, "Eskhandar's Left Claw", 1.0, func(character *core.Character) *core.Spell {
+	//
+	// Forever: 2 procs a minute, rolled only by the claw's own (off hand) hits, and a bleed of 21 every
+	// 1 sec for 5 sec (the Forever tooltip "105 damage over 5 sec"; user ruling 2026-12-26). Forever's
+	// Warcraft Logs (20 wearers): 2.13 PPM on white swings, a lone 1.5 speed Shank procs it 5.6% of the
+	// time (2 PPM gives 5.0%), main hand yellows 0 of 11,712; 677 of about 740 unrefreshed rakes ticked 5
+	// times; a new rake restarts the duration; the strike is dodged or parried 4.5%; and the ticks crit
+	// for double, 31.5% of 4,455 (OutcomeTick crits under Forever). wowsims/forever: 2 PPM (EV-0293,
+	// 2.018 on 129 wearers) and 21 x 5 from the client row.
+	itemhelpers.CreateWeaponProcSpellByRuleset(EskhandarsLeftClaw, "Eskhandar's Left Claw", 1.0, 2.0, func(character *core.Character) *core.Spell {
+		tick, ticks, tickLength := 15.0, int32(10), time.Second*3
+		if character.Env.IsForever() {
+			tick, ticks, tickLength = 21.0, int32(5), time.Second
+		}
 		return character.GetOrRegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 22639},
 			SpellSchool: core.SpellSchoolPhysical,
@@ -1300,11 +1311,11 @@ func init() {
 				Aura: core.Aura{
 					Label: "Eskhandar's Rake",
 				},
-				TickLength:    time.Second * 3,
-				NumberOfTicks: 10,
+				TickLength:    tickLength,
+				NumberOfTicks: ticks,
 
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
-					dot.Snapshot(target, 15, isRollover)
+					dot.Snapshot(target, tick, isRollover)
 				},
 
 				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
