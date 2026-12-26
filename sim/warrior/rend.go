@@ -24,6 +24,14 @@ func (warrior *Warrior) registerRendSpell() {
 	rendAPPerTick := core.Assume("warr_rend_ap", ForeverRendAPPerTick) // DPS Report assumption knob
 
 	damageMultiplier := []float64{1, 1.12, 1.23, 1.35}[warrior.Talents.ImprovedRend] // client 70338: 12, 23 and 35%
+	// Under Forever Rend's ticks skip Two-Handed Weapon Specialization, which the Physical school
+	// multiplier carries (user ruling 2026-12-26; Forever's Warcraft Logs: 29 two-handed Arms
+	// warriors at 3/3, 849 non-crit rank 7 ticks, per player 1.0007 of (21 + 0.02 x attack power) x
+	// Improved Rend without the talent; within a player 0.0193 a tick a point of attack power, against
+	// 0.020 without it and 0.0212 with it). Death Wish and Enrage do reach it (our logs).
+	if warrior.Env.IsForever() && warrior.twoHandSpecPhysical > 0 {
+		damageMultiplier /= warrior.twoHandSpecPhysical
+	}
 
 	warrior.Rend = warrior.RegisterSpell(BattleStance|DefensiveStance, core.SpellConfig{
 		SpellCode:   SpellCode_WarriorRend,
