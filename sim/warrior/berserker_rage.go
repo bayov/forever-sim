@@ -6,6 +6,10 @@ import (
 	"github.com/wowsims/classic/sim/core"
 )
 
+// ForeverBerserkerRageHitTakenRage is the Rage Berserker Rage adds to each landed Physical melee
+// hit taken under Forever (registerBerserkerRageSpell).
+const ForeverBerserkerRageHitTakenRage = 0.4
+
 func (warrior *Warrior) registerBerserkerRageSpell() {
 	// Forever trains it at 30 (Classic 32).
 	if !warrior.KnowsRank(18499, core.TernaryInt32(warrior.Env.IsForever(), 30, 32)) {
@@ -16,19 +20,28 @@ func (warrior *Warrior) registerBerserkerRageSpell() {
 	rageMetrics := warrior.NewRageMetrics(actionID)
 	instantRage := 5 * float64(warrior.Talents.ImprovedBerserkerRage) // client 70338: 5 and 10
 
-	// Under Forever every hit and tick taken gives double Rage while it is up (wowsims/forever
-	// f9f9f21883; the game files state no amount, so the double is an assumption theirs keeps a
-	// TODO on). Classic adds about 2 Rage a melee hit.
+	// Under Forever it gives no double Rage from damage taken (user ruling 2026-12-26; Forever's
+	// logs: a white swing taken reads 1.008 of the same mob's unbuffed Rage, 95% 1.00 to 1.025 over
+	// 485 hits on 63 players, spells 1.002 and ticks 1.00; wowsims/forever doubles it, a TODO).
+	// Instead each landed Physical melee hit taken while it is up gives about 0.4 Rage more, on
+	// its own: 93% of buffed swings against 23% are followed by a gain, median 0.4 (0.4 to 0.5)
+	// over 93 hits on 37 players, flat from 50 to 1,400 damage and across level, stance and
+	// Improved Berserker Rage; Warcraft Logs pairs +0.40. Spells and ticks give none. A blocked
+	// or crushing hit counts like any landed hit, since the gain doesn't scale with the damage
+	// (unchecked, as are the mobs' Physical specials). It makes no threat, like Rage from hits
+	// taken.
 	if warrior.Env.IsForever() {
+		hitTakenMetrics := warrior.NewRageMetrics(actionID.WithTag(1))
+		hitTakenMetrics.NoThreat = true
 		warrior.BerserkerRageAura = warrior.RegisterAura(core.Aura{
 			Label:    "Berserker Rage",
 			ActionID: actionID,
 			Duration: time.Second * 10,
-			OnGain: func(aura *core.Aura, sim *core.Simulation) {
-				warrior.AddDamageTakenRageMultiplier(2)
-			},
-			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-				warrior.AddDamageTakenRageMultiplier(0.5)
+			OnSpellHitTaken: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskMelee) || spell.SpellSchool != core.SpellSchoolPhysical {
+					return
+				}
+				warrior.AddRage(sim, ForeverBerserkerRageHitTakenRage, hitTakenMetrics)
 			},
 		})
 	} else {

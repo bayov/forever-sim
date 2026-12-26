@@ -72,9 +72,9 @@ func (warrior *Warrior) applyTwoHandedWeaponSpecialization() {
 	}
 
 	multiplier := 1 + 0.01*float64(warrior.Talents.TwoHandedWeaponSpecialization)
-	// Under Forever it raises all Physical damage while a two-hander is equipped, Rend, Deep
-	// Wounds and Thunder Clap included (client 70425, spell 12163: A_MOD_DAMAGE_PERCENT_DONE on
-	// school 1, equip class two-handers), by 2/4/6% (development notes post 9, 2026-11-02: "was
+	// Under Forever it raises all Physical damage while a two-hander is equipped, Deep Wounds and
+	// Thunder Clap included (client 70425, spell 12163: A_MOD_DAMAGE_PERCENT_DONE on school 1, equip
+	// class two-handers), but not Rend's ticks (registerRendSpell, user ruling 2026-12-26), by 2/4/6% (development notes post 9, 2026-11-02: "was
 	// 1/2/3%"; hotfix push 113539, curve 83308 2/4/6; client 70755 still has the 1% curve).
 	if warrior.Env.IsForever() {
 		multiplier = 1 + 0.02*float64(min(warrior.Talents.TwoHandedWeaponSpecialization, 3))

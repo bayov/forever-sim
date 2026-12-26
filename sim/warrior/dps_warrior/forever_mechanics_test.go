@@ -169,8 +169,9 @@ func TestForeverWarriorNormalizedRageLevels(t *testing.T) {
 // damage taken modifier of ours, before armor and the block, as the user's Forever logs show
 // (build 1.60.1: Shield Wall 0.411 of the same mob's rate against a damage share of 0.401, blocked
 // hits 1.000): Defensive Stance gives 0.9 of Battle Stance's Rage, Berserker Stance 1.1, Shield
-// Wall its share. A block and an absorb take no Rage away. A crushing blow counts at 1.5, and
-// Berserker Rage doubles it.
+// Wall its share. A block and an absorb take no Rage away. A crushing blow counts at 1.5.
+// Berserker Rage doubles nothing: it adds 0.4 to each landed Physical melee hit, white or special,
+// and nothing to a spell or a tick (user ruling 2026-12-26, Forever's Warcraft Logs).
 //
 // An attacker that uses mana gives 0.57 of it, but the full amount for a Physical special (the
 // user's Forever logs, build 1.60.1).
@@ -204,7 +205,7 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		takenMulti float64 // our damage taken multiplier past the stance's while the hit lands
 		absorbed   bool    // an absorb takes all that landed
 		berserker  bool    // Berserker Rage up
-		want       float64 // Rage, for 1000 attacker damage
+		want       float64 // Rage, for 1000 attacker damage, before Berserker Rage's flat Rage
 		attacker   float64 // the attacker's damage in place of 1000
 	}{
 		{"a hit in Battle Stance", white, battle, core.OutcomeHit, 600, 1, false, false, 1000 * perPoint, 0},
@@ -217,7 +218,13 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 		{"a blocked hit in Defensive Stance", white, defensive, core.OutcomeBlock, 240, 1, false, false, 0.9 * 1000 * perPoint, 0},
 		{"a crushing blow", white, battle, core.OutcomeCrush, 900, 1, false, false, 1500 * perPoint, 0},
 		{"a dodge", white, battle, core.OutcomeDodge, 0, 1, false, false, 0, 0},
-		{"a hit under Berserker Rage", white, battle, core.OutcomeHit, 600, 1, false, true, 2 * 1000 * perPoint, 0},
+		{"a hit under Berserker Rage", white, battle, core.OutcomeHit, 600, 1, false, true, 1000 * perPoint, 0},
+		{"a crushing blow under Berserker Rage", white, battle, core.OutcomeCrush, 900, 1, false, true, 1500 * perPoint, 0},
+		{"a blocked hit under Berserker Rage", white, battle, core.OutcomeBlock, 300, 1, false, true, 1000 * perPoint, 0},
+		{"a dodge under Berserker Rage", white, battle, core.OutcomeDodge, 0, 1, false, true, 0, 0},
+		{"a special under Berserker Rage", special, battle, core.OutcomeHit, 600, 1, false, true, 2 * 600 * perPoint, 0},
+		{"a Fire hit under Berserker Rage", fire, battle, core.OutcomeHit, 1000, 1, false, true, 2 * 1000 * perPoint, 0},
+		{"a Physical tick under Berserker Rage", physicalTick, battle, core.OutcomeHit, 1000, 1, false, true, 2 * 1000 * perPoint, 0},
 		{"a Fire hit in Battle Stance", fire, battle, core.OutcomeHit, 1000, 1, false, false, 2 * 1000 * perPoint, 0},
 		{"a Fire hit in Berserker Stance", fire, berserker, core.OutcomeHit, 1100, 1, false, false, 2 * 1.1 * 1000 * perPoint, 0},
 		{"a Fire hit under Shield Wall in Defensive Stance", fire, defensive, core.OutcomeHit, 360, 0.4, false, false, 2 * 0.4 * 0.9 * 1000 * perPoint, 0},
@@ -249,6 +256,10 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 			if mana && c.kind != special {
 				c.want *= core.ForeverManaAttackerRageFactor
 				c.name += " from a mana user"
+			}
+			// Berserker Rage's 0.4 for a landed Physical melee hit, past the mana user's share.
+			if c.berserker && (c.kind == white || c.kind == special) && c.outcome != core.OutcomeDodge {
+				c.want += warrior.ForeverBerserkerRageHitTakenRage
 			}
 			eventSpell := func(i int) *core.Spell {
 				return boss.GetSpell(core.ActionID{OtherID: proto.OtherAction_OtherActionDamageTaken, Tag: int32(i + 1)})
@@ -653,8 +664,9 @@ func TestForeverWarriorProtectionValues(t *testing.T) {
 }
 
 // TestForeverWarriorTwoHandedSpecialization checks that under Forever Two-Handed Weapon
-// Specialization raises all Physical damage with a two-hander, Rend included, and nothing else
-// (client 70425, spell 12163).
+// Specialization raises all Physical damage with a two-hander and nothing else (client 70425, spell
+// 12163), but not Rend's ticks (user ruling 2026-12-26, Forever's Warcraft Logs: 849 rank 7 ticks
+// of 29 two-handed Arms warriors at 3/3 read 1.0007 of the tick without it).
 func TestForeverWarriorTwoHandedSpecialization(t *testing.T) {
 	// 2/4/6% (development notes post 9, 2026-11-02; was 1/2/3%).
 	_, war := newForeverWarriorArmed(t, "0000000003", 991016, 0)
@@ -664,8 +676,9 @@ func TestForeverWarriorTwoHandedSpecialization(t *testing.T) {
 	if got := war.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexFire]; got != 1 {
 		t.Errorf("3 points raise Fire damage by %.3f, want nothing", got)
 	}
-	if got := war.Rend.DamageMultiplier; got != 1 {
-		t.Errorf("Rend's own multiplier is %.3f; the talent belongs on the school", got)
+	physical := war.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexPhysical]
+	if got := war.Rend.DamageMultiplier * physical; math.Abs(got-1) > 1e-9 {
+		t.Errorf("Rend's ticks get %.3f from the talent, want none", got)
 	}
 }
 
