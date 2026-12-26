@@ -23,7 +23,8 @@ func (paladin *Paladin) ApplyTalents() {
 	}
 	// Conviction: 2% crit a rank with all spells and attacks since the October 30 hotfix (spell
 	// 20117 in 1.60.1.70707+hf: aura 290, A_MOD_CRIT_PCT, 3 ranks; it was 1% melee crit a rank,
-	// aura 52, 5 ranks), so Hammer of Wrath, Holy Shock and the consumables' spells get it too.
+	// aura 52, 5 ranks), so Holy Shock and the consumables' spells get it too. Forever's server
+	// leaves it off Hammer of Wrath and the ranged judgements (convictionRangedCritRating).
 	paladin.AddStat(stats.MeleeCrit, 2*float64(paladin.Talents.Conviction)*core.CritRatingPerCritChance)
 	paladin.AddStat(stats.SpellCrit, 2*float64(paladin.Talents.Conviction)*core.SpellCritRatingPerCritChance)
 
@@ -79,6 +80,22 @@ func (paladin *Paladin) improvedSeals() float64 {
 // Holy Strike, 1% for the rest); holyPowerCrit stays as the hook those spells read, at 0.
 func (paladin *Paladin) holyPowerCrit() float64 {
 	return 0
+}
+
+// convictionRangedCritRating takes Conviction's crit back off Hammer of Wrath, Judgement of
+// Righteousness and Judgement of Fury under Forever, the paladin's ranged attacks: the server
+// doesn't give them the talent's crit, likely a server bug (user ruling 2026-12-26, Forever's
+// Warcraft Logs). At Conviction 3/3 they crit 5.31 points (4.39 to 6.18) less than the same
+// paladins' Holy Strike and Seal of Command procs (132 players, 9,571 hits, Dec 5-24: Hammer 5.05,
+// Righteousness 6.23, Fury 4.75), where Judgement of Command reads -1.13 and Holy Strike -0.30; at
+// 0/3 the gap is 0.95 (-0.70 to 2.63, our raw logs). wowsims/forever does the same (EV-0249,
+// forever-bugs #643). Whether a Human's 2% crit misses them too is not split. Recheck after patches
+// (notes.md, Paladin).
+func (paladin *Paladin) convictionRangedCritRating() float64 {
+	if !paladin.Env.IsForever() {
+		return 0
+	}
+	return -2 * float64(paladin.Talents.Conviction) * core.CritRatingPerCritChance
 }
 
 // Benediction takes 2% per point off instant spells and abilities.

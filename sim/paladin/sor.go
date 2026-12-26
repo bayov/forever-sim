@@ -111,6 +111,8 @@ func (paladin *Paladin) registerSealOfRighteousness() {
 			// (talents.go, applyWeaponSpecialization).
 			paladin.rangedJudgement(&judgeConfig)
 			judgeConfig.Flags = core.SpellFlagMeleeMetrics | core.SpellFlagBinary
+			// Conviction's crit doesn't reach it (convictionRangedCritRating).
+			judgeConfig.BonusCritRating = paladin.holyPowerCrit() + paladin.convictionRangedCritRating()
 			judgeConfig.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				baseDamage := sim.Roll(minDamage, maxDamage)
 				spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialNoBlockDodgeParry)

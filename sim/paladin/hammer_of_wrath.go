@@ -95,9 +95,9 @@ func (paladin *Paladin) hammerOfWrathHitRating() float64 {
 	return -float64(paladin.Talents.Precision) * core.MeleeHitRatingPerHitChance
 }
 
-// Conviction reaches Hammer of Wrath since the October 30 hotfix: spell 20117 is A_MOD_CRIT_PCT
-// (aura 290, all spells and attacks) in 1.60.1.70707+hf, where it was A_MOD_WEAPON_CRIT_PERCENT on
-// melee weapons (aura 52), which left Hammer of Wrath out (wowsims/forever conviction_test.go).
+// Conviction (spell 20117, A_MOD_CRIT_PCT, all spells and attacks since the October 30 hotfix) is in
+// the crit stat, but Forever's server leaves it off Hammer of Wrath (convictionRangedCritRating,
+// user ruling 2026-12-26).
 func (paladin *Paladin) hammerOfWrathCritRating() float64 {
-	return paladin.holyPowerCrit()
+	return paladin.holyPowerCrit() + paladin.convictionRangedCritRating()
 }

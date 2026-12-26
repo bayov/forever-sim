@@ -26,8 +26,8 @@ import (
 //     pal_seal_of_fury_shield).
 //   - Judgement of Fury (20414 at rank 7): 125 Holy plus 3.03 a level from 58 to 64, a 8.76%
 //     spread, 35.2% of spell power (153, 3.69 and 42.9% before Dec 7), a ranged attack since the November 11 hotfixes (rangedJudgement
-//     in judgement.go): it rolls ranged hit and crit, never dodged, parried or blocked, as
-//     Judgement of Righteousness does. Then the 3 sec taunt
+//     in judgement.go): it rolls ranged hit and crit, without Conviction's crit
+//     (convictionRangedCritRating), never dodged, parried or blocked, as Judgement of Righteousness does. Then the 3 sec taunt
 //     (20232), which the sim doesn't model: a taunt only matters to a tank that isn't on top.
 //   - Improved Seals reaches the hit and the judgement (its mask names both, as wowsims/forever's
 //     talents_holy.go has it); the seal costs what the other seals cost (Benediction).
@@ -125,6 +125,8 @@ func (paladin *Paladin) registerSealOfFury() {
 			BonusCoefficient: JudgementOfFuryCoefficient,
 			// Forever's downranking penalty reads the seal rank's learn level (core/downrank.go).
 			DownrankLevel: int(rank.level),
+			// Conviction's crit doesn't reach it (convictionRangedCritRating).
+			BonusCritRating: paladin.convictionRangedCritRating(),
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				spell.CalcAndDealDamage(sim, target, sim.Roll(judgeMin, judgeMax), spell.OutcomeMeleeSpecialNoBlockDodgeParry)

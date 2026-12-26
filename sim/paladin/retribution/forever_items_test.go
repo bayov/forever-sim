@@ -55,7 +55,8 @@ func TestTenetsOfTheSilverHand(t *testing.T) {
 
 // TestLibramOfInvocation checks the libram's 5% off the seals with Benediction 5/5 (and Unsealed
 // Wrath, which has no cost cut): Seal of Righteousness rank 8 costs 200 x 0.9 x 0.95 = 171, and
-// Sanctified Judgement 3/3 returns 60% of 200 x (2 - 0.855) = 137.4.
+// Sanctified Judgement 3/3 returns 60% of that, 102.6 (the libram's cut counting like Benediction's
+// is not checked in a log).
 func TestLibramOfInvocation(t *testing.T) {
 	sim, ret := retSimGear(t, "--05003000000000001", withWeapon(map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotRanged: 249442}), 1, proto.MobType_MobTypeUnknown)
 	seal := ret.GetSpell(core.ActionID{SpellID: 20293})
@@ -66,8 +67,8 @@ func TestLibramOfInvocation(t *testing.T) {
 	ret.SpendMana(sim, 0.5*ret.MaxMana(), ret.NewManaMetrics(core.ActionID{OtherID: 1}))
 	before := ret.CurrentMana()
 	castByID(sim, ret, 20271)
-	if got := ret.CurrentMana() - before; got < 137.39 || got > 137.41 {
-		t.Errorf("Judgement refunded %.2f mana, want 137.4", got)
+	if got := ret.CurrentMana() - before; got < 102.59 || got > 102.61 {
+		t.Errorf("Judgement refunded %.2f mana, want 102.6", got)
 	}
 }
 

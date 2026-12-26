@@ -58,21 +58,21 @@ func (paladin *Paladin) castSpecificJudgement(sim *core.Simulation, target *core
 	}
 }
 
-// The seal cost Sanctified Judgement refunds a share of. Under Forever it is the seal's base
-// cost with its percent cost cut added on top instead of taken off: Benediction 5/5 makes a
-// 90 mana seal cost 81 and Sanctified Judgement 3/3 return 60% of 99, 59.4, measured in game
-// at Benediction 0, 1, 3 and 5 (wowsims/forever 04b40b17b8). Percent cuts on the seal (the
-// Libram of Invocation's) are multiplied before the flip, as wowsims/forever has it; no log has
-// checked that. Classic refunds a share of the discounted cost.
+// The seal cost Sanctified Judgement refunds a share of: what the seal costs now, after its cost
+// cuts (Benediction, the Libram of Invocation's 5%), under Forever as in Classic. Changed
+// 2026-12-26 (user ruling, Forever's Warcraft Logs and our raw logs): since the December 3 hotfix
+// the refund is the share of the discounted cost, so a 200 mana seal at Benediction 5/5 returns
+// 108 at Sanctified Judgement 3/3 (Dec 4-13 raw logs all 108, 113 for Command; Warcraft Logs 108,
+// 72 and 36 at 3/3, 2/3 and 1/3 of 180), as wowsims/forever EV-0063 has it. From Nov 13 to Dec 2
+// it was the base cost with the cut added on top (200 x 1.1 x 0.6 = 132; wowsims/forever
+// 04b40b17b8), which the sim gave until then. That the libram's cut counts like Benediction's is
+// not checked in a log.
 func (paladin *Paladin) sanctifiedJudgementBase(sim *core.Simulation) float64 {
 	seal := paladin.currentSealSpell
 	if !sim.IsForever() {
 		return seal.DefaultCast.Cost
 	}
-	cost := seal.Cost
-	baseCost := max(0, cost.BaseCost+float64(cost.FlatModifier))
-	percent := float64(paladin.GetSchoolCostModifier(seal)) / 100 * float64(cost.Multiplier) / 100 * cost.Factor
-	return baseCost * (2 - percent)
+	return seal.Cost.GetCurrentCost()
 }
 
 // rangedJudgement makes a judgement's damage spell a ranged attack under Forever (Righteousness

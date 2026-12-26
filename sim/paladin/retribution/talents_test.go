@@ -6,6 +6,7 @@ import (
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/stats"
+	"github.com/wowsims/classic/sim/paladin"
 )
 
 // TestHolyPowerNoDamageCrit checks Holy Power since the October 30 hotfix (spell 5923 in
@@ -35,8 +36,10 @@ func TestHolyPowerNoDamageCrit(t *testing.T) {
 		if spell == nil {
 			t.Fatalf("%s (%d) is not registered", c.name, c.spellID)
 		}
-		if spell.BonusCritRating != 0 {
-			t.Errorf("%s bonus crit = %.1f, want 0", c.name, spell.BonusCritRating)
+		// Conviction 3/3 (in both builds) takes its crit back off Judgement of Righteousness
+		// (TestConvictionMissesRangedAttacks); Holy Power adds none.
+		if got, want := spell.BonusCritRating, without.GetSpell(core.ActionID{SpellID: c.spellID}).BonusCritRating; got != want {
+			t.Errorf("%s bonus crit = %.1f with Holy Power, want %.1f", c.name, got, want)
 		}
 	}
 }
@@ -110,19 +113,19 @@ func TestJudgementOfRighteousnessPhysical(t *testing.T) {
 	}
 }
 
-// TestSanctifiedJudgementRefund checks Sanctified Judgement 3/3 under Forever against
-// wowsims/forever's measurement (04b40b17b8): the refund is 60% of the seal's base cost with the
-// percent cost cut added on top, so Seal of Righteousness rank 8 (200 mana) returns
-// 200 x 1.1 x 0.6 = 132 with Benediction 5/5. Unsealed Wrath has no seal cost cut (Twist of
-// Light's 20% gave 153.6), so it returns the same.
+// TestSanctifiedJudgementRefund checks Sanctified Judgement 3/3 under Forever since the December 3
+// hotfix (user ruling 2026-12-26, our raw logs and Forever's Warcraft Logs): the refund is 60% of
+// what the seal costs after its cuts, so Seal of Righteousness rank 8 (200 mana) returns
+// 200 x 0.9 x 0.6 = 108 with Benediction 5/5 (132, the cut added on top, before). Unsealed Wrath
+// has no seal cost cut, so it returns the same.
 func TestSanctifiedJudgementRefund(t *testing.T) {
 	for _, c := range []struct {
 		name    string
 		talents string
 		want    float64
 	}{
-		{"Benediction", "--05003", 132},
-		{"Benediction and Unsealed Wrath", "--05003000000000001", 132},
+		{"Benediction", "--05003", 108},
+		{"Benediction and Unsealed Wrath", "--05003000000000001", 108},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			sim, ret := retSim(t, c.talents, arcaniteReaper)
@@ -139,9 +142,10 @@ func TestSanctifiedJudgementRefund(t *testing.T) {
 
 // TestHammerOfWrathHitAndCrit checks Precision and Conviction on Hammer of Wrath under Forever:
 // Precision (client 20189, aura 54) is unscoped hit, so the ranged Hammer keeps it, and since the
-// October 30 hotfix Conviction (20117, aura 290) is crit with all spells and attacks, so the Hammer
-// gets its 6% through the crit stat with nothing taken back off. Champion of the Light takes 0.2
-// sec a rank off its 1 sec cast.
+// October 30 hotfix Conviction (20117, aura 290) is crit with all spells and attacks, but since
+// 2026-12-26 (user ruling, Forever's Warcraft Logs) the sim takes its 6% back off the Hammer, as the
+// server does (TestConvictionMissesRangedAttacks). Champion of the Light takes 0.2 sec a rank off
+// its 1 sec cast.
 func TestHammerOfWrathHitAndCrit(t *testing.T) {
 	_, ret := retSim(t, "-003-0003", arcaniteReaper)
 	_, base := retSim(t, "-003", arcaniteReaper)
@@ -149,8 +153,8 @@ func TestHammerOfWrathHitAndCrit(t *testing.T) {
 	if hammer.BonusHitRating != 0 {
 		t.Errorf("Hammer of Wrath bonus hit = %.1f, want 0 (Precision kept)", hammer.BonusHitRating)
 	}
-	if got := hammer.BonusCritRating; got != 0 {
-		t.Errorf("Hammer of Wrath bonus crit = %.1f, want 0 (Conviction is in the crit stat)", got)
+	if got, want := hammer.BonusCritRating, -6*float64(core.CritRatingPerCritChance); got != want {
+		t.Errorf("Hammer of Wrath bonus crit = %.1f, want %.1f (Conviction's crit taken back off)", got, want)
 	}
 	if got, want := ret.GetStat(stats.MeleeCrit)-base.GetStat(stats.MeleeCrit), 6*float64(core.CritRatingPerCritChance); got < want-1e-9 || got > want+1e-9 {
 		t.Errorf("Conviction 3/3 melee and ranged crit = %.2f, want %.2f", got, want)
@@ -168,6 +172,51 @@ func TestHammerOfWrathHitAndCrit(t *testing.T) {
 		_, ret := retSim(t, c.talents, arcaniteReaper)
 		if got := ret.GetSpell(core.ActionID{SpellID: 24239}).DefaultCast.CastTime; got != c.want {
 			t.Errorf("%s: Hammer of Wrath cast %v, want %v", c.talents, got, c.want)
+		}
+	}
+}
+
+// TestConvictionMissesRangedAttacks checks Conviction under Forever since 2026-12-26 (user ruling,
+// Forever's Warcraft Logs, likely a server bug): its 6% at 3/3 reaches the melee attacks (Judgement
+// of Command, Holy Strike, the Seal of Command proc) but not Hammer of Wrath, Judgement of
+// Righteousness or Judgement of Fury, which crit about 5.3 points less than the same paladins'
+// Holy Strikes and Seal of Command procs in the logs.
+func TestConvictionMissesRangedAttacks(t *testing.T) {
+	_, base := retSim(t, "--00000001", arcaniteReaper) // Seal of Command
+	_, ret := retSim(t, "--00030001", arcaniteReaper)
+	holyStrike := func(p *RetributionPaladin) *core.Spell {
+		var top *core.Spell
+		for _, spell := range p.Spellbook {
+			if spell.SpellCode == paladin.SpellCode_PaladinHolyStrike && (top == nil || spell.Rank > top.Rank) {
+				top = spell
+			}
+		}
+		return top
+	}
+	byID := func(id int32) func(p *RetributionPaladin) *core.Spell {
+		return func(p *RetributionPaladin) *core.Spell { return p.GetSpell(core.ActionID{SpellID: id}) }
+	}
+	crit := func(p *RetributionPaladin, spell *core.Spell) float64 {
+		return spell.PhysicalCritChance(p.AttackTables[p.CurrentTarget.UnitIndex][spell.CastType])
+	}
+	for _, c := range []struct {
+		name  string
+		spell func(p *RetributionPaladin) *core.Spell
+		want  float64
+	}{
+		{"Hammer of Wrath", byID(24239), 0},
+		{"Judgement of Righteousness", byID(20286), 0},
+		{"Judgement of Fury", byID(20414), 0},
+		{"Judgement of Command", byID(20966), 0.06},
+		{"Holy Strike", holyStrike, 0.06},
+		{"Seal of Command proc", byID(20947), 0.06},
+	} {
+		with, without := c.spell(ret), c.spell(base)
+		if with == nil || without == nil {
+			t.Fatalf("%s is not registered", c.name)
+		}
+		if got := crit(ret, with) - crit(base, without); got < c.want-1e-9 || got > c.want+1e-9 {
+			t.Errorf("Conviction 3/3 on %s: crit +%.4f, want +%.2f", c.name, got, c.want)
 		}
 	}
 }

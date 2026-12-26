@@ -93,7 +93,7 @@ EV-0059 | differs (small, was match) | class | log (beta) | [2026-12-01] Seal of
 EV-0060 | match (shallow) | class | log | sor.go coefficient table per rank | -
 EV-0061 | n/a | class | reasoning (tester reading) | open question | -
 EV-0062 | missing | class | log | Vindication proc rate 5/min on weapon speed and Seal of the Crusader /1.4 not found | small
-EV-0063 | match (shallow) | class | log | judgement.go refund 20/40/60% of cost; Benediction-added-to-refund not checked | tiny
+EV-0063 | match | class | log | judgement.go refund 20/40/60% of the seal's discounted cost under Forever (our logs, Dec 4-13, and WCL; changed 2026-12-26) | tiny
 EV-0064 | ours-wins | class | log (official Nov 19 hotfix) | sim/paladin/talents.go:280-322 Holy school 2H spec cites the hotfix; theirs says it misses Judgement of Righteousness | -
 EV-0065 | missing | class | log | Unsealed Wrath weapon-swap removal not modelled | tiny
 EV-0066 | differs | class | log | Retribution Aura takes Judgement of the Crusader share vs theirs none | tiny: levels 1-19
