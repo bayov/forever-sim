@@ -492,12 +492,13 @@ stacks with its player counterpart (the user, 2026-10-29).
   keeping Faerie Fire up, it adds nothing. Its value is in a raid without one: the slot gets filled without
   a druid, or without a warlock spending its curse on Recklessness.
 - **A wolf's Furious Howl** shares Battle Shout's slot (`battleShoutCategory`), so with a warrior shouting
-  it adds nothing to players. But it has no players-only flag, and pets never get Battle Shout. If it
-  reaches other pets, a wolf gives 83 attack power to every hunter pet and demon nearby even with a warrior
-  shouting. The cast one reaches the raid's players (M1b), not other pets.
+  it adds nothing to players. Pets never get Battle Shout, and the howl gives them nothing either: it lands
+  on other hunters' pets and on demons but the game removes it within 0.1 s, and their attack power never
+  moves (settled from logs 2026-12-26, notes.md). The cast one reaches the raid's players (M1b) and the
+  wolf itself.
 
 The launch checks are in notes.md (Need to Verify, At 60): what stacks, and whether the pets' buffs reach
-other parties and other pets.
+other parties.
 
 Both pets cost the hunter some of their own DPS, since the usual pet is picked for it. Each hunter build
 with a pet (Beast Mastery, Marksmanship, Survival) gets variants with a Tallstrider and with a wolf (the
