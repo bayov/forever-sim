@@ -42,8 +42,7 @@
         "dps": -50.07,
         "loss": 32.65,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Trash",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -179,8 +178,7 @@
         "loss": 68.97,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Hyjal Summit - The Wild King"
       },
       {
         "id": 280957,
@@ -272,8 +270,7 @@
         "dps": -44.18,
         "loss": 26.76,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Sylvestris Dusksong",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -281,7 +278,7 @@
         "name": "Hunter's Trophy",
         "dps": -45.71,
         "loss": 28.29,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 11755,
@@ -320,8 +317,7 @@
         "dps": -67.61,
         "loss": 50.19,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Elder Minderel",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -493,8 +489,7 @@
         "loss": 13.23,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Barrow Deeps - Umbrinoth"
       },
       {
         "id": 20158,
@@ -684,7 +679,7 @@
         "loss": 68.13,
         "avail": "doubtful",
         "note": "Revealed in game Nov 9 · source unknown",
-        "source": "No known source",
+        "source": "Dire Maul - Pusillin",
         "detail": "revealed in game Nov 9"
       },
       {
@@ -716,8 +711,7 @@
         "bis": true,
         "enchant": 1889,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Hyjal Summit - Council of Thorns"
       },
       {
         "id": 278550,
@@ -820,7 +814,7 @@
         "dps": -52.92,
         "loss": 35.5,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Time-Lost Battalion",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -962,8 +956,7 @@
         "dps": -59.2,
         "loss": 41.77,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Elder Minderel",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1004,8 +997,9 @@
         "dps": -75.16,
         "loss": 57.73,
         "note": "Hyjal Summit tier set (item level 65, set 2110) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Hyjal Summit - The Wild King",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Chestguard token"
       },
       {
         "id": 278931,
@@ -1022,8 +1016,9 @@
         "dps": -88.12,
         "loss": 70.7,
         "note": "Hyjal Summit tier set (item level 65, set 2111) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Hyjal Summit - The Wild King",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Chestguard token"
       },
       {
         "id": 280084,
@@ -1049,8 +1044,9 @@
         "dps": -94.53,
         "loss": 77.11,
         "note": "Hyjal Summit tier set (item level 65, set 2109) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Hyjal Summit - The Wild King",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Chestguard token"
       },
       {
         "id": 278314,
@@ -1085,8 +1081,7 @@
         "dps": -101.09,
         "loss": 83.67,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Hyjal Summit - The Wild King"
       },
       {
         "id": 14611,
@@ -1169,7 +1164,7 @@
         "bis": true,
         "enchant": 1248665,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Sylvestris Dusksong",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1187,8 +1182,7 @@
         "dps": -42.76,
         "loss": 25.34,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Council of Thorns",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1207,8 +1201,7 @@
         "dps": -45.4,
         "loss": 27.98,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Elder Minderel",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1227,8 +1220,7 @@
         "loss": 32.04,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 227017,
@@ -1244,7 +1236,7 @@
         "name": "Bracers of Elsewhere",
         "dps": -54.24,
         "loss": 36.81,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 19587,
@@ -1269,8 +1261,7 @@
         "dps": -59.19,
         "loss": 41.77,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Barrow Deeps - Trash",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1394,7 +1385,7 @@
         "loss": 0,
         "bis": true,
         "enchant": 1306532,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 279257,
@@ -1413,8 +1404,9 @@
         "dps": -52.15,
         "loss": 34.73,
         "note": "Hyjal Summit tier set (item level 65, set 2110) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Gloves token"
       },
       {
         "id": 278205,
@@ -1458,8 +1450,9 @@
         "dps": -55.18,
         "loss": 37.76,
         "note": "Hyjal Summit tier set (item level 65, set 2109) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Gloves token"
       },
       {
         "id": 280958,
@@ -1467,8 +1460,9 @@
         "dps": -59.91,
         "loss": 42.49,
         "note": "Hyjal Summit tier set (item level 65, set 2111) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Gloves token"
       },
       {
         "id": 278438,
@@ -1568,8 +1562,7 @@
         "loss": 52.09,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Barrow Deeps - Umbrinoth"
       },
       {
         "id": 280209,
@@ -1578,8 +1571,7 @@
         "loss": 52.31,
         "unsourced": true,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Hyjal Summit - The Wild King"
       },
       {
         "id": 272099,
@@ -1614,7 +1606,7 @@
         "loss": 0,
         "bis": true,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Ancient of Decay",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1650,7 +1642,7 @@
         "dps": -84.33,
         "loss": 66.91,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Time-Lost Battalion",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1659,7 +1651,7 @@
         "dps": -84.89,
         "loss": 67.47,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Anara Chillwind",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1678,8 +1670,7 @@
         "loss": 76.75,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Barrow Deeps - Ravus and Darlissa"
       },
       {
         "id": 279489,
@@ -1705,8 +1696,7 @@
         "dps": -103.38,
         "loss": 85.96,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Council of Thorns",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -1968,8 +1958,7 @@
         "loss": 75.99,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Barrow Deeps - Ravus and Darlissa"
       },
       {
         "id": 280954,
@@ -2057,8 +2046,7 @@
         "bis": true,
         "enchant": 1306532,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Nythus the Dreambound",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -2096,8 +2084,7 @@
         "dps": -53.45,
         "loss": 36.02,
         "note": "Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client (2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Hyjal Summit - Council of Thorns"
       },
       {
         "id": 280945,
@@ -2140,7 +2127,7 @@
         "name": "Flickerstep Treads",
         "dps": -55.57,
         "loss": 38.15,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 276541,
@@ -2285,7 +2272,7 @@
         "dps": -17.42,
         "loss": 0,
         "bis": true,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 275984,
@@ -2312,8 +2299,7 @@
         "dps": -22.91,
         "loss": 5.49,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Trash",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -2428,7 +2414,7 @@
         "dps": -60.94,
         "loss": 43.52,
         "note": "Hyjal Summit, Council of Thorns (foreverchanges.pro, Wowhead Forever's Vaelorian), wowtbc.gg says Time-Lost Battalion · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit - Council of Thorns",
+        "source": "Hyjal Summit - Time-Lost Battalion",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -2490,8 +2476,7 @@
         "loss": 50.03,
         "unsourced": true,
         "note": "likely Barrow Deeps or Hyjal Summit loot, but nothing in our data says so",
-        "source": "Raid loot",
-        "caveat": "source unknown"
+        "source": "Hyjal Summit - The Wild King"
       },
       {
         "id": 278927,
@@ -2840,7 +2825,7 @@
         "loss": 328.58,
         "with": 278992,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Elder Minderel",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -2859,7 +2844,7 @@
         "dps": -351.53,
         "loss": 334.11,
         "with": 278992,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 22317,
@@ -2948,8 +2933,7 @@
         "loss": 374.41,
         "with": 278992,
         "note": "Forever raid loot, boss not known yet (item ID among Hyjal, Barrow and Onyxia loot) (no source in our data yet) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Raid loot",
-        "caveat": "source unknown",
+        "source": "Hyjal Summit - Trash",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -2991,7 +2975,7 @@
         "loss": 16.35,
         "with": 13952,
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Hyjal Summit",
+        "source": "Hyjal Summit - Ancient of Decay",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -3001,7 +2985,7 @@
         "loss": 44.03,
         "with": 13952,
         "note": "Barrow Deeps (Barrow raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
-        "source": "Barrow Deeps",
+        "source": "Barrow Deeps - Amethrax",
         "detail": "revealed by 2026-12-10"
       },
       {

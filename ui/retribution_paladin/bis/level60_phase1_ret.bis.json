@@ -156,7 +156,8 @@
         "name": "Justice Crown",
         "dps": 1116.63,
         "loss": 32.4,
-        "source": "Onyxia's Lair - Onyxia +1 more"
+        "source": "Onyxia's Lair - Onyxia",
+        "caveat": "token"
       },
       {
         "id": 278247,
@@ -307,7 +308,7 @@
         "name": "Hunter's Trophy",
         "dps": 1130.29,
         "loss": 18.74,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 14558,
@@ -342,7 +343,7 @@
         "name": "Sentimental Locket",
         "dps": 1128.96,
         "loss": 20.07,
-        "source": "World drop"
+        "source": "Alcaz Prison - Katerina the Cleaner"
       },
       {
         "id": 22340,
@@ -404,7 +405,8 @@
         "name": "Justice Spaulders",
         "dps": 1140.2,
         "loss": 8.82,
-        "source": "Hyjal Summit - Kathris the Haunted +1 more"
+        "source": "Hyjal Summit - Kathris the Haunted",
+        "caveat": "token"
       },
       {
         "id": 279482,
@@ -524,7 +526,8 @@
         "name": "Justice Epaulets",
         "dps": 1131.6,
         "loss": 17.43,
-        "source": "Hyjal Summit - Kathris the Haunted +1 more"
+        "source": "Hyjal Summit - Kathris the Haunted",
+        "caveat": "token"
       },
       {
         "id": 20203,
@@ -662,7 +665,7 @@
         "name": "Tattered Kirin Tor Cloak",
         "dps": 1131.13,
         "loss": 17.9,
-        "source": "World drop"
+        "source": "City of Dalaran - Trash"
       },
       {
         "id": 278514,
@@ -718,7 +721,7 @@
         "name": "Regal Direhorn Drape",
         "dps": 1126.12,
         "loss": 22.91,
-        "source": "World drop"
+        "source": "The Shaper's Terrace - Direhorn Matriarch"
       },
       {
         "id": 10258,
@@ -745,7 +748,8 @@
         "loss": 0,
         "bis": true,
         "enchant": 1891,
-        "source": "Hyjal Summit - The Wild King +1 more"
+        "source": "Hyjal Summit - The Wild King",
+        "caveat": "token"
       },
       {
         "id": 278500,
@@ -982,7 +986,7 @@
         "name": "Bracers of Unending Watch",
         "dps": 1145.24,
         "loss": 3.79,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 278322,
@@ -1025,8 +1029,7 @@
         "dps": 1142.77,
         "loss": 6.26,
         "unsourced": true,
-        "source": "Barrow Deeps - Cache of the Warden",
-        "detail": "Sonya Darkhallow"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 19587,
@@ -1117,14 +1120,14 @@
         "name": "Gargantuan Wristguards",
         "dps": 1138.91,
         "loss": 10.12,
-        "source": "World drop"
+        "source": "The Shaper's Terrace - Titanosaur"
       },
       {
         "id": 280061,
         "name": "Spike Crested Bracers",
         "dps": 1138.84,
         "loss": 10.19,
-        "source": "World drop"
+        "source": "Blackmaw Hold - Bonesnout the Unbroken"
       }
     ],
     "hands": [
@@ -1135,7 +1138,7 @@
         "loss": 0,
         "bis": true,
         "enchant": 931,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 278537,
@@ -1163,14 +1166,15 @@
         "name": "Songwood Grasps",
         "dps": 1146.57,
         "loss": 2.46,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 280925,
         "name": "Justice Gauntlets",
         "dps": 1146.14,
         "loss": 2.89,
-        "source": "Barrow Deeps - Ravus and Darlissa +1 more"
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "caveat": "token"
       },
       {
         "id": 278988,
@@ -1312,7 +1316,7 @@
         "name": "Talons of the Iron Raven",
         "dps": 1137.41,
         "loss": 11.62,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 18367,
@@ -1394,7 +1398,7 @@
         "name": "Frost Giant Belt",
         "dps": 1138.76,
         "loss": 10.27,
-        "source": "Hyjal Summit - Trash mobs"
+        "source": "Hyjal Summit - Trash"
       },
       {
         "id": 278392,
@@ -1547,7 +1551,7 @@
         "dps": 1139.36,
         "loss": 9.67,
         "unsourced": true,
-        "source": "Hyjal Summit - Tracker Stillwind"
+        "source": "Hyjal Summit - Council of Thorns"
       },
       {
         "id": 278486,
@@ -1664,7 +1668,7 @@
         "name": "Overgrowth Leggings",
         "dps": 1133.37,
         "loss": 15.66,
-        "source": "Hyjal Summit - Trash mobs"
+        "source": "Hyjal Summit - Trash"
       },
       {
         "id": 278663,
@@ -1711,7 +1715,8 @@
         "loss": 0,
         "bis": true,
         "enchant": 1887,
-        "source": "Hyjal Summit - Tracker Stillwind +1 more"
+        "source": "Hyjal Summit - Tracker Stillwind",
+        "caveat": "token"
       },
       {
         "id": 278459,
@@ -1775,7 +1780,8 @@
         "name": "Justice Treads",
         "dps": 1131.22,
         "loss": 17.81,
-        "source": "Hyjal Summit - Tracker Stillwind +1 more"
+        "source": "Hyjal Summit - Tracker Stillwind",
+        "caveat": "token"
       },
       {
         "id": 14616,
@@ -1789,7 +1795,7 @@
         "name": "Flickerstep Treads",
         "dps": 1130.56,
         "loss": 18.47,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 278919,
@@ -1936,7 +1942,7 @@
         "name": "Signet of Darkhallow",
         "dps": 1140.34,
         "loss": 8.69,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Sonya Darkhallow"
       },
       {
         "id": 278426,
@@ -1999,7 +2005,7 @@
         "name": "Ring of Feral Hunger",
         "dps": 1134.92,
         "loss": 14.11,
-        "source": "Barrow Deeps - Trash mobs"
+        "source": "Barrow Deeps - Trash"
       },
       {
         "id": 272406,
@@ -2213,7 +2219,7 @@
         "name": "Inverted Stopwatch",
         "dps": 1142.91,
         "loss": 6.12,
-        "source": "Barrow Deeps"
+        "source": "Barrow Deeps - Del'lynar Songwood"
       },
       {
         "id": 272438,
@@ -2269,7 +2275,7 @@
         "name": "Behemoth Bones",
         "dps": 1141.07,
         "loss": 7.96,
-        "source": "World drop"
+        "source": "Blackmaw Hold - Blackmaw Behemoth"
       },
       {
         "id": 270225,
@@ -2349,7 +2355,7 @@
         "name": "Lucky Shovelnose Tuft",
         "dps": 1138.78,
         "loss": 10.25,
-        "source": "World drop"
+        "source": "Blackmaw Hold - Bonesnout the Unbroken"
       },
       {
         "id": 18370,
@@ -2373,7 +2379,7 @@
         "name": "Scalding Flamehoof",
         "dps": 1138.28,
         "loss": 10.75,
-        "source": "World drop"
+        "source": "Blackmaw Hold - Varrox Bleakhoof"
       },
       {
         "id": 13382,
@@ -2597,7 +2603,7 @@
         "name": "Flameslash Crescent",
         "dps": 1070.48,
         "loss": 78.55,
-        "source": "World drop"
+        "source": "Blackmaw Hold - Impaan the Imprisoner"
       },
       {
         "id": 13393,
