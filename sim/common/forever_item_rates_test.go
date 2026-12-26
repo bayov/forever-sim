@@ -13,6 +13,7 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/core/stats"
 	"github.com/wowsims/classic/sim/mage"
 )
 
@@ -24,6 +25,12 @@ func newWarriorWith(t *testing.T, ruleset proto.Ruleset, weapon int32, family pr
 		specs[i] = &proto.ItemSpec{}
 	}
 	specs[proto.ItemSlot_ItemSlotMainHand].Id = weapon
+	return newWarriorWearing(t, ruleset, specs, family)
+}
+
+// A level 60 talentless warrior on ruleset wearing specs (one per slot), against a target of family.
+func newWarriorWearing(t *testing.T, ruleset proto.Ruleset, specs []*proto.ItemSpec, family proto.MobFamily) (*core.Simulation, *core.Character) {
+	t.Helper()
 	player := &proto.Player{
 		Race:      proto.Race_RaceHuman,
 		Class:     proto.Class_ClassWarrior,
@@ -124,6 +131,94 @@ func TestForeverWeaponProcRates(t *testing.T) {
 			if math.Abs(got-want)*n > 4*math.Sqrt(want*n)+1 {
 				t.Errorf("%s on %v: procs on %.4f of hits, want %.4f (%.2f PPM)", c.name, r.ruleset, got, want, r.ppm)
 			}
+		}
+	}
+}
+
+// Eskhandar's Left Claw procs 2 times a minute under Forever (EV-0293, user ruling 2026-12-26) and 1
+// on Classic, on the off hand's own hits; the main hand's never proc it.
+func TestForeverEskhandarsLeftClawRate(t *testing.T) {
+	const n = 40000
+	for _, c := range []struct {
+		ruleset proto.Ruleset
+		ppm     float64
+	}{{proto.Ruleset_RulesetForever, 2}, {proto.Ruleset_RulesetClassic, 1}} {
+		specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
+		for i := range specs {
+			specs[i] = &proto.ItemSpec{}
+		}
+		specs[proto.ItemSlot_ItemSlotMainHand].Id = 19352 // Chromatically Tempered Sword, no effect
+		specs[proto.ItemSlot_ItemSlotOffHand].Id = common.EskhandarsLeftClaw
+		s, ch := newWarriorWearing(t, c.ruleset, specs, proto.MobFamily_MobFamilyUnknown)
+		rake := ch.GetSpell(core.ActionID{SpellID: 22639})
+		if rake == nil || ch.AutoAttacks.OH().SwingSpeed == 0 {
+			t.Fatalf("%v: no Eskhandar's Rake or no off hand", c.ruleset)
+		}
+		target := s.GetTargetUnit(0)
+		casts := func() int32 { return rake.SpellMetrics()[target.UnitIndex].Casts }
+		for range n {
+			ch.OnSpellHitDealt(s, ch.AutoAttacks.MHAuto(), &core.SpellResult{Target: target, Outcome: core.OutcomeHit})
+		}
+		if got := casts(); got != 0 {
+			t.Errorf("%v: %d procs from main hand hits, want none", c.ruleset, got)
+		}
+		for range n {
+			ch.OnSpellHitDealt(s, ch.AutoAttacks.OHAuto(), &core.SpellResult{Target: target, Outcome: core.OutcomeHit})
+		}
+		want := c.ppm * ch.AutoAttacks.OH().SwingSpeed / 60 * n
+		if got := float64(casts()); math.Abs(got-want) > 4*math.Sqrt(want) {
+			t.Errorf("%v: %.0f procs from %d off hand hits, want about %.0f (%.0f PPM)", c.ruleset, got, n, want, c.ppm)
+		}
+	}
+}
+
+// Eskhandar's Rake bleeds for 21 every 1 sec for 5 sec under Forever (user ruling 2026-12-26), its
+// ticks crit, and a new rake restarts it; on Classic it bleeds for 15 every 3 sec for 30 sec.
+func TestForeverEskhandarsRake(t *testing.T) {
+	for _, c := range []struct {
+		ruleset    proto.Ruleset
+		tick       float64
+		ticks      int32
+		tickLength time.Duration
+	}{
+		{proto.Ruleset_RulesetForever, 21, 5, time.Second},
+		{proto.Ruleset_RulesetClassic, 15, 10, 3 * time.Second},
+	} {
+		s, ch := newWarriorWith(t, c.ruleset, common.EskhandarsLeftClaw, proto.MobFamily_MobFamilyUnknown)
+		rake := ch.GetSpell(core.ActionID{SpellID: 22639})
+		if rake == nil {
+			t.Fatalf("%v: no Eskhandar's Rake", c.ruleset)
+		}
+		target := s.GetTargetUnit(0)
+		dot := rake.Dot(target)
+		if dot.NumberOfTicks != c.ticks || dot.TickLength != c.tickLength {
+			t.Errorf("%v: %d ticks every %v, want %d every %v", c.ruleset, dot.NumberOfTicks, dot.TickLength, c.ticks, c.tickLength)
+		}
+		dot.Apply(s)
+		if dot.SnapshotBaseDamage != c.tick {
+			t.Errorf("%v: ticks for %v, want %v", c.ruleset, dot.SnapshotBaseDamage, c.tick)
+		}
+		s.CurrentTime += 2 * c.tickLength
+		dot.Apply(s)
+		if got, want := dot.RemainingDuration(s), time.Duration(c.ticks)*c.tickLength; got != want {
+			t.Errorf("%v: a new rake leaves %v, want %v", c.ruleset, got, want)
+		}
+		dot.Deactivate(s)
+
+		// Ticks crit under Forever only: tick 4,000 times at 50% crit.
+		ch.AddStatDynamic(s, stats.MeleeCrit, 50*core.CritRatingPerCritChance)
+		dot.Apply(s)
+		const n = 4000
+		for range n {
+			dot.TickOnce(s)
+		}
+		m := rake.SpellMetrics()[target.UnitIndex]
+		crits := float64(m.CritTicks) / n
+		if c.ruleset == proto.Ruleset_RulesetForever && math.Abs(crits-0.5) > 0.05 {
+			t.Errorf("Forever: %.3f of ticks crit, want about 0.5", crits)
+		}
+		if c.ruleset == proto.Ruleset_RulesetClassic && m.CritTicks != 0 {
+			t.Errorf("Classic: %d ticks crit, want none", m.CritTicks)
 		}
 	}
 }
