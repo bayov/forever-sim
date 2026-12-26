@@ -25,7 +25,14 @@ foreverchanges.pro, Wowhead, Warcraft Logs, guide sites): the user doesn't care
 which site said where an item drops, so a part that is only about a site goes.
 The note itself stays as it was, since bis.py reads prices and quests out of it.
 
-When the note says nothing about the source (or there is no note), the item
+The hand check's notes froze around 2026-12-11, while the loot data kept
+learning bosses: King's Covenant's note says "source not known yet", but the
+loot data now says The Wild King drops it. So where an item drops comes from the
+current item db and loot inputs when they know (Drops: zone and in-game boss
+name, by majority of the sources), and from the note only when they don't.
+Drops leaves a note alone that says a quest, a craft or a vendor.
+
+When neither says anything about the source (or there is no note), the item
 pool's sources give it ("Scholomance - Darkmaster Gandling").
 
 The rules read the notes as the hand check writes them. A part no rule knows
@@ -337,6 +344,145 @@ def pool_source(row):
     return None
 
 
+# Instances whose boss we take from the loot data (Drops) even when the note names
+# one: Forever's raids, where the hand check's notes froze on 2026-12-11 while the
+# loot data kept growing.
+RAIDS = {"Hyjal Summit", "Barrow Deeps", "Onyxia's Lair"}
+
+# The names other sites give some raid bosses, with the game's name for each. The
+# same map as otherBossNames in raid_loot.go (user ruling 2026-12-11: in-game names).
+OTHER_BOSS_NAMES = {
+    "Priestess of the Eclipse": "Anara Chillwind",
+    "Sylvestris and Stormwraith": "Sylvestris Dusksong",
+    "The Restoration of Ala'ro": "Elder Minderel",
+}
+
+
+class Drops:
+    """Where each item drops by the current item db and loot inputs: the zone and
+    the in-game boss name, by majority of the sources (user ruling 2026-12-11).
+
+    The votes are the hand check's note (AllTheThings, foreverchanges.pro at the
+    time), wowtbc.gg's raid loot, foreverchanges.pro's loot dump, AtlasLoot and
+    Wowhead Forever. Wowhead names the NPC or chest that holds the loot ("Darlissa",
+    "Cache of the Warden"), so we map those to the encounter wowtbc.gg names for the
+    same items ("Ravus and Darlissa", "Sonya Darkhallow"). A source that names more
+    than one boss for an item has no vote. Ties go to wowtbc.gg, then the note,
+    since wowtbc.gg uses the game's names. The item db votes only when no other
+    source does, since it is built from them.
+    """
+
+    ORDER = ('wowtbc', 'note', 'foreverchanges', 'atlasloot', 'wowhead', 'db')
+
+    def __init__(self, root=ROOT):
+        def read(*path):
+            path = os.path.join(root, *path)
+            if not os.path.exists(path):
+                return {}
+            with open(path) as f:
+                return json.load(f)
+        db = read('assets', 'database', 'db.json')
+        atlas = read('assets', 'db_inputs', 'atlasloot_db.json')
+        self.zone_names = {z['id']: z['name'] for z in db.get('zones', []) + atlas.get('zones', [])}
+        npcs = {n['id']: n['name'] for n in db.get('npcs', []) + atlas.get('npcs', [])}
+        self.votes = {}  # item id -> {source: (zone, boss)}
+
+        def vote(iid, src, zone, bosses):
+            bosses = {self.boss_name(b) for b in bosses if b}
+            if zone and len(bosses) == 1 and None not in bosses:
+                self.votes.setdefault(iid, {})[src] = (ALIAS.get(zone, zone), bosses.pop())
+
+        for row in read('assets', 'db_inputs', 'wowtbc_raid_loot.json').get('items', []):
+            if row.get('boss') and row['boss'] != 'Unknown':
+                vote(row['id'], 'wowtbc', row['raid'], [row['boss']])
+        fc = {}
+        for row in read('assets', 'db_inputs', 'foreverchanges_loot.json').get('items', []):
+            if row.get('kind') in ('boss', 'trash', 'object', 'rare'):
+                fc.setdefault(row['id'], []).append(row)
+        for iid, rows in fc.items():
+            # An item a boss and trash both drop is the boss's.
+            named = [r for r in rows if r['kind'] != 'trash'] or rows
+            zones = {r['zoneName'] for r in named}
+            if len(zones) == 1:
+                vote(iid, 'foreverchanges', zones.pop(), ['Trash' if r['kind'] == 'trash' else r['boss'] for r in named])
+        for item in atlas.get('items', []):
+            drops = [s['drop'] for s in item.get('sources') or [] if 'drop' in s]
+            names = [d.get('otherName') or npcs.get(d.get('npcId')) for d in drops]
+            zones = {d.get('zoneId') for d in drops}
+            if drops and len(zones) == 1 and all(names):
+                vote(item['id'], 'atlasloot', self.zone_names.get(zones.pop()), names)
+        wowhead = {}
+        for item in read('assets', 'db_inputs', 'forever_wowhead_items.json').get('items', []):
+            # Only drops (source kind 2): an NPC there can also be a vendor (5) or a
+            # quest giver.
+            holders = [s for s in item.get('sourcemore') or [] if s.get('t') in (1, 2) and s.get('n')]
+            if item.get('source') == [2] and len(holders) == 1 and holders[0].get('z'):
+                wowhead[item['id']] = (self.zone_names.get(holders[0]['z']), holders[0]['n'])
+        # Wowhead's NPC or chest name -> the encounter, where wowtbc.gg names the
+        # same items' boss: at least two items and three in four of them agree.
+        pairs = {}
+        for iid, (zone, name) in wowhead.items():
+            other = self.votes.get(iid, {}).get('wowtbc')
+            if other:
+                pairs.setdefault(name, []).append(other[1])
+        bosses = {v['wowtbc'][1] for v in self.votes.values() if 'wowtbc' in v}
+        self.encounter = {}
+        for name, seen in pairs.items():
+            best = max(set(seen), key=seen.count)
+            if name not in bosses and seen.count(best) >= 2 and seen.count(best) * 4 >= len(seen) * 3:
+                self.encounter[name] = best
+        for iid, (zone, name) in wowhead.items():
+            vote(iid, 'wowhead', zone, [self.encounter.get(name, name)])
+        # The item db's own drops, which name the boss of the raid tier tokens
+        # ("Corrupted Gloves of the Harbinger" from Ravus and Darlissa). The db is
+        # built from the sources above, so it votes only when none of them does.
+        self.db = {}
+        self.token = {}  # item id -> the token it comes from
+        for item in db.get('items', []):
+            drops = [s['drop'] for s in item.get('sources') or [] if 'drop' in s]
+            names = {self.boss_name(d.get('otherName') or npcs.get(d.get('npcId')) or '') for d in drops}
+            zones = {d.get('zoneId') for d in drops}
+            zone = self.zone_names.get(next(iter(zones))) if len(zones) == 1 else None
+            if zone and len(names) == 1 and None not in names and '' not in names:
+                self.db[item['id']] = (ALIAS.get(zone, zone), names.pop())
+            tokens = [d['tokenName'] for d in drops if d.get('tokenName')]
+            if tokens:
+                self.token[item['id']] = tokens[0]
+
+    @staticmethod
+    def boss_name(name):
+        """The game's name for a boss, "Trash", or None for a group that names no
+        boss (AtlasLoot's "Quest Rewards", "Class books", "All bosses")."""
+        name = re.sub(r'\s*\(Bonus Boss\)$', '', name.strip())
+        if re.fullmatch(r'(?i)class books|quest rewards.*|enchants|all bosses|plans|unconfirmed.*|unknown|boss not known.*', name):
+            return None
+        if re.fullmatch(r'(?i)trash( mobs)?', name):
+            return 'Trash'
+        return OTHER_BOSS_NAMES.get(name, name)
+
+    def drop(self, iid, note=None):
+        """(zone, boss, how many sources agree) by majority, or None. note is the
+        (zone, boss) the hand check's note names, if any."""
+        votes = dict(self.votes.get(iid, {}))
+        if not votes and iid in self.db:
+            votes['db'] = self.db[iid]
+        if note and self.boss_name(note[1]):
+            votes['note'] = (note[0], self.boss_name(note[1]))
+        if not votes:
+            return None
+        tally = {}
+        for src in self.ORDER:
+            if src in votes:
+                tally.setdefault(votes[src][1], []).append(src)
+        # The most votes, then the earliest source in ORDER (dicts keep the order we
+        # added them in).
+        boss = max(tally, key=lambda b: len(tally[b]))
+        # The note's zone when it agrees, since it can say "Upper Blackrock Spire"
+        # where the data has "Blackrock Spire".
+        zone = votes['note' if 'note' in tally[boss] else tally[boss][0]][0]
+        return zone, boss, len(tally[boss])
+
+
 # Sources that say less than the pool's: "Quest", "Trash", "Zone drop".
 WEAK = re.compile(r'^(Quest|Quest reward|Trash|Trash drop|Zone drop|Dungeon set|Drop, boss not in our data)$')
 
@@ -426,8 +572,40 @@ def tidy(source, known):
     return s.strip(' ,'), more, why
 
 
-def split(entry, row, known):
-    """(source, caveat, detail) for a list entry and its pool row."""
+def from_drops(source, iid, drops, known, row=None):
+    """The source line the loot data gives (Drops), in place of the note's, and how
+    many sources agree on it. (source, 0) keeps the note's source.
+
+    The data wins when the note names no boss ("Raid loot", "No known source", a
+    zone alone), and for Forever's raids, where it may name another boss. A note
+    that says a quest, a craft or a vendor keeps it, and so does a Classic dungeon
+    drop the note already places (it can say "Upper Blackrock Spire"). So does an
+    item the pool knows from more than one place, like a Dungeon Set 1 piece that
+    drops in Scholomance, Stratholme and Blackrock Spire, since one source naming one
+    boss says less than that."""
+    note = None
+    if source and ' - ' in source:
+        zone, boss = source.split(' - ', 1)
+        if zone in known:
+            note = (zone, boss)
+    got = drops.drop(iid, note)
+    if not got:
+        return source, 0
+    zone, boss, n = got
+    token = drops.token.get(iid)
+    places = {x['where'] for x in (row or {}).get('sources') or [] if x.get('kind') in ('raid', 'dungeon', 'world boss')}
+    if len(places) > 1 and zone not in RAIDS:
+        return source, 0
+    weak = (source is None or bool(WEAK.match(source)) or source in ('Raid loot', 'No known source')
+            or source in known or ALIAS.get(source, source) in known or bool(token and source.endswith(' tier set')))
+    if not weak and (note is None or note[0] not in RAIDS):
+        return source, 0
+    return dash(zone, boss), n
+
+
+def split(entry, row, known, drops=None):
+    """(source, caveat, detail) for a list entry and its pool row. drops (a Drops)
+    gives the source from the current loot data, when it knows one."""
     note = entry.get('note') or ''
     parts = [p.strip() for p in note.split(SEP) if p.strip()] if note else []
     source, caveats, details = None, [], []
@@ -481,6 +659,19 @@ def split(entry, row, known):
             add_caveat(pr)
             continue
         details += detail_of(part)
+    if drops is not None:
+        before = source
+        source, agree = from_drops(source, entry['id'], drops, known, row)
+        if agree:
+            # The data knows where it drops now, so the note's doubt about that goes.
+            caveats = [c for c in caveats if c not in ('source unknown', 'token source unknown')
+                       and not (c == 'unconfirmed' and agree >= 2)]
+            token = drops.token.get(entry['id'])
+            if token and source != before:
+                # "Hyjal Summit tier set · Corrupted Gloves token", like a note's token part.
+                add_caveat('token')
+                if before and before.endswith(' tier set'):
+                    details.insert(0, f"{before} · {re.sub(r' of the [A-Z][a-z]+$', '', token)} token")
     if source is None or WEAK.match(source):
         better = pool_source(row)
         if better and (source is None or ' - ' in better or better.startswith('Quest: ')):
@@ -506,11 +697,11 @@ def split(entry, row, known):
     return source, SEP.join(caveats[:3]), SEP.join(details)
 
 
-def apply(lst, pool, known):
+def apply(lst, pool, known, drops=None):
     changed = 0
     for entries in lst.get('slots', {}).values():
         for e in entries:
-            source, caveat, detail = split(e, pool.get(e['id']), known)
+            source, caveat, detail = split(e, pool.get(e['id']), known, drops)
             before = (e.get('source'), e.get('caveat'), e.get('detail'))
             e['source'] = source
             for k, v in (('caveat', caveat), ('detail', detail)):
@@ -529,12 +720,13 @@ def load_pool():
 def main(paths):
     pool = load_pool()
     known = zones(pool)
+    drops = Drops()
     paths = paths or sorted(glob.glob(os.path.join(ROOT, 'ui', '*', 'bis', '*.bis.json')))
     for path in paths:
         with open(path) as f:
             text = f.read()
         lst = json.loads(text)
-        n = apply(lst, pool, known)
+        n = apply(lst, pool, known, drops)
         if n:
             # The lists are written by jq with two space indents, so we keep that.
             out = json.dumps(lst, indent=2, ensure_ascii=False) + '\n'

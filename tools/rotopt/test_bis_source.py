@@ -85,5 +85,64 @@ class Split(unittest.TestCase):
                          ('Barrow Deeps - Umbrinoth', 'unconfirmed'))
 
 
+class FakeDrops(bis_source.Drops):
+    """A Drops with votes we give, not the repo's loot data."""
+
+    def __init__(self, votes, db=None, token=None):
+        self.votes, self.db, self.token = votes, db or {}, token or {}
+
+
+class FromDrops(unittest.TestCase):
+    def split(self, note, votes, sources=None, iid=1, db=None, token=None):
+        e = {'id': iid, 'note': note}
+        row = {'sources': sources} if sources is not None else None
+        return bis_source.split(e, row, KNOWN, FakeDrops({iid: votes}, {iid: db} if db else {}, {iid: token} if token else {}))
+
+    def test_tier_token_boss(self):
+        got = self.split('Hyjal Summit tier set (item level 65, set 2110) · token for this slot not known yet', {},
+                         db=('Barrow Deeps', 'Ravus and Darlissa'), token='Corrupted Gloves of the Harbinger')
+        self.assertEqual(got, ('Barrow Deeps - Ravus and Darlissa', 'token', 'Hyjal Summit tier set · Corrupted Gloves token'))
+
+    def test_unknown_raid_loot_gets_its_boss(self):
+        got = self.split('Forever raid loot by its item ID (among Hyjal, Barrow and Onyxia loot), source not known yet: '
+                         'no boss, trash, quest, craft or vendor on foreverchanges.pro, Wowhead Forever or the client '
+                         "(2026-12-11) · stats from Wowhead's Forever listing (2026-12-10)",
+                         {'wowtbc': ('Hyjal Summit', 'The Wild King'), 'atlasloot': ('Hyjal Summit', 'The Wild King')})
+        self.assertEqual(got, ('Hyjal Summit - The Wild King', '', ''))
+
+    def test_majority_and_game_names(self):
+        votes = {'wowtbc': ('Barrow Deeps', 'Ravus and Darlissa'), 'foreverchanges': ('The Barrow Deeps', 'Trash'),
+                 'wowhead': ('Barrow Deeps', 'Ravus and Darlissa')}
+        self.assertEqual(self.split('The Barrow Deeps, boss not known yet (foreverchanges.pro)', votes)[0],
+                         'Barrow Deeps - Ravus and Darlissa')
+        # The note's own boss is one vote, and a raid's majority wins over it.
+        votes = {'wowtbc': ('Hyjal Summit', 'Sylvestris Dusksong'), 'atlasloot': ('Hyjal Summit', 'Sylvestris and Stormwraith')}
+        self.assertEqual(self.split('Hyjal Summit, Kathris the Haunted (AllTheThings)', votes)[0],
+                         'Hyjal Summit - Sylvestris Dusksong')
+
+    def test_two_sources_settle_unconfirmed(self):
+        votes = {'wowtbc': ('Barrow Deeps', 'Umbrinoth'), 'wowhead': ('Barrow Deeps', 'Umbrinoth')}
+        got = self.split('The Barrow Deeps, Umbrinoth (wowtbc.gg only, 2026-12-17), not confirmed elsewhere yet', votes)
+        self.assertEqual(got[:2], ('Barrow Deeps - Umbrinoth', ''))
+
+    def test_other_sources_stay(self):
+        votes = {'atlasloot': ('Blackrock Spire', 'Pyroguard Emberseer')}
+        self.assertEqual(self.split('Drop: Pyroguard Emberseer, Upper Blackrock Spire', votes)[0],
+                         'Upper Blackrock Spire - Pyroguard Emberseer')
+        self.assertEqual(self.split('Quest: For All To See', {'wowhead': ('Onyxia\'s Lair', 'Onyxia')})[0],
+                         'Quest: For All To See')
+        # An item the pool knows from more than one place keeps that.
+        got = self.split('', {'foreverchanges': ('Scholomance', 'The Ravenian')},
+                         [{'kind': 'dungeon', 'where': 'Blackrock Spire, Trash'}, {'kind': 'dungeon', 'where': 'Scholomance, Trash'}])
+        self.assertEqual(got[0], 'Blackrock Spire - Trash +1 more')
+
+    def test_repo_data(self):
+        drops = bis_source.Drops()
+        self.assertEqual(drops.drop(278495)[:2], ('Hyjal Summit', 'The Wild King'))  # King's Covenant
+        self.assertEqual(drops.drop(279498)[:2], ('Barrow Deeps', 'Ravus and Darlissa'))  # Locket of Forbidden Love
+        self.assertEqual(drops.encounter.get('Valdrus Blackthorne'), 'The Wild King')
+        self.assertEqual(drops.drop(280952)[:2], ('Barrow Deeps', 'Ravus and Darlissa'))  # Spiritcaller Grips, by token
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -539,8 +539,12 @@ can be filled in.
 - `source`, `caveat` and `detail` are the note cut short for the BiS views (BayovCore and the
   Enhancement page), by `tools/rotopt/bis_source.py` (user, 2026-12-22: the whole note under
   each item was far too long). `source` is only where the item comes from ("Barrow Deeps -
-  Ravus and Darlissa", "Quest: For All To See", "Leatherworking 300"), from the pool's sources
-  when the note says nothing of it. `caveat` is a few words on what changes whether we can get
+  Ravus and Darlissa", "Quest: For All To See", "Leatherworking 300"). A drop's zone and boss
+  come from the current item db and loot inputs when they know it (wowtbc.gg, foreverchanges.pro,
+  AtlasLoot, Wowhead Forever and the note's boss, by majority, with the game's boss names), so a
+  note frozen at "source not known yet" still gets the boss once the data has it. The note's
+  source stays for a quest, craft or vendor, and the pool's sources fill in when neither says
+  anything. `caveat` is a few words on what changes whether we can get
   it ("AB unconfirmed", "source unknown", "75 Reals"), shown dim after the source. `detail` is
   the bookkeeping for the tooltip ("revealed 2026-12-15 · stats from client build 71427"). None
   of them name the site that said where an item drops. The note stays whole, since BayovCore's
