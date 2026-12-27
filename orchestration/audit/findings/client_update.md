@@ -4,14 +4,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### client_update-20261227-1: Wildstalker Armor's 4-piece 36 attack power against Beasts now counts for shots (Dec 17); the sim gives it to melee only
-- severity: low (estimate, not measured: 36 ranged attack power is about 1.5-2% of a level 60 hunter's, so under 1% of hunter DPS, and only against Beasts; the report's requests have no creature type, and the race tables' Beast target moves every race alike)
-- affects: hunter requests with 4 or more Wildstalker pieces (beast-mastery, survival and lone-wolf wear 5) against a Beast target; `sim/hunter/item_sets_pve.go`
-- found: 2026-12-27, master b0fbf9381
-- evidence: client 71619 (`db2diff.py 71542 71619`, Hunter): 1301078 "Item - Tier 1 - Hunter 4P Bonus - AP vs. Beasts" gains effect 1 (SpellEffect 1380440, aura 131 ranged AP vs. creature, bp 36, misc 1 = Beast) beside effect 0 (aura 102, melee). foreverchanges.pro, hotfix of December 17 (server data, then the client): "For hunters, Wildstalker Armor's bonus against Beasts now counts for their shots"; it adds that Blizzard's notes later named the fix. `sim/hunter/item_sets_pve.go:321-335` adds 36 to `BonusAttackPowerTaken` of the MainHand and OffHand attack tables only, so the ranged attack table gets nothing. The other five Tier 1 sets (druid, paladin, rogue, shaman, warrior) gain the same aura 131, which none of them uses. Ledger HUN-HF-22.
-- proposed fix: under Forever also add 36 to the hunter's `CastType_CastTypeRanged` attack table against Beasts (and the pet's, see client_update-20261227-2), with a test.
-- needs: worker fix
-
 ### client_update-20261227-2: Pets and the Summon Hawk hawk share the master's attack power (and demons its spell damage) against a creature type since Dec 23; the sim's pets get none
 - severity: low (estimate, not measured: only against a typed target; with the Tier 1 4-piece 36 AP against Beasts, a few tenths of a percent of pet damage for Beast targets; Beastslayer scopes, Argent Avenger or Blessed Wizard Oil against Undead would add more, and no request wears those)
 - affects: hunter pets and the hawk, warlock demons, against a typed target (race tables' Beast and Elemental columns, any user sim with a mob type); `sim/hunter/pet.go`, `sim/hunter/summon_hawk.go`, `sim/warlock/pet.go`
@@ -92,6 +84,15 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-10-30: the 70707 port (client_update-20261030-1) kept the sim's five missiles in half the time.
 
 ## Resolved
+
+### client_update-20261227-1: Wildstalker Armor's 4-piece 36 attack power against Beasts now counts for shots (Dec 17); the sim gives it to melee only
+- severity: low (estimate, not measured: 36 ranged attack power is about 1.5-2% of a level 60 hunter's, so under 1% of hunter DPS, and only against Beasts; the report's requests have no creature type, and the race tables' Beast target moves every race alike)
+- affects: hunter requests with 4 or more Wildstalker pieces (beast-mastery, survival and lone-wolf wear 5) against a Beast target; `sim/hunter/item_sets_pve.go`
+- found: 2026-12-27, master b0fbf9381
+- evidence: client 71619 (`db2diff.py 71542 71619`, Hunter): 1301078 "Item - Tier 1 - Hunter 4P Bonus - AP vs. Beasts" gains effect 1 (SpellEffect 1380440, aura 131 ranged AP vs. creature, bp 36, misc 1 = Beast) beside effect 0 (aura 102, melee). foreverchanges.pro, hotfix of December 17 (server data, then the client): "For hunters, Wildstalker Armor's bonus against Beasts now counts for their shots"; it adds that Blizzard's notes later named the fix. `sim/hunter/item_sets_pve.go:321-335` adds 36 to `BonusAttackPowerTaken` of the MainHand and OffHand attack tables only, so the ranged attack table gets nothing. The other five Tier 1 sets (druid, paladin, rogue, shaman, warrior) gain the same aura 131, which none of them uses. Ledger HUN-HF-22.
+- proposed fix: under Forever also add 36 to the hunter's `CastType_CastTypeRanged` attack table against Beasts (and the pet's, see client_update-20261227-2), with a test.
+- needs: worker fix
+- resolved: 2026-12-27, 870d6bafb (the hunter 4P adds the ranged attack table; TestWildstalkerBeastAttackPowerIsRangedToo. The pet side is client_update-20261227-2, still open)
 
 ### client_update-20261209-1: Blizzard's Dec 8 hotfix cuts pet auto attack damage by 20%; the sim's pet swings are fit to logs from before the fix
 - severity: high (measured: hunter__beast-mastery -5.31%, survival -2.57%, marksmanship -1.95%; warlock__demonology -1.11%, warlock__destruction -1.00%; lone-wolf 0)

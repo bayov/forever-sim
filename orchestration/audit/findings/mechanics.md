@@ -4,30 +4,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### mechanics-20261227-1: Forever's Warchief's Blessing and Might of Stormwind haste ranged attacks too (aura 342); the sim hastes melee and casts only
-- severity: medium (measured: +83.6 DPS, +7.3%, Marksmanship 1140.9 -> 1224.5 and +57.4, +4.9%, Beast Mastery 1165.3 -> 1222.7 with the buff on in an outside-raid fight; 5k iterations, seed 1, paired, master b0fbf9381. No report request applies it: world buffs are off in raid instances)
-- affects: shared raid buffs (sim/core/buffs.go ApplyWarchiefsBlessing); hunters, and any ranged attacker, wherever world buffs work (leveling, outdoor, outside_raid, PvP, user sims)
-- found: 2026-12-27, master b0fbf9381
-- evidence: tier 1, client 1.60.1.71619: the Forever buffs 1304594 (Warchief's Blessing) and 1304678 (Might of Stormwind) are #0 aura 34 bp 300, #1 aura 342 bp 15, #2 aura 85 bp 10, #3 aura 65 bp 15 (16609 is all dummy auras on Forever). Aura 342 is melee and ranged attack speed, as the sim reads it for Arcanum of Rapidity and Minor Haste (character.go:331-337, RangedSpeedMultiplier). buffs.go:2509-2522 multiplies MeleeSpeedMultiplier by 1.15 and, under Forever, the cast speed; RangedSpeedMultiplier is untouched. The 2026-11-18 log behind the cast speed part showed Lightning Bolt only.
-- proposed fix: under Forever also multiply and divide `PseudoStats.RangedSpeedMultiplier` by 1.15 in ExtraOnGain / ExtraOnExpire ($AUDIT_WORK/mechanics/wcb_ranged_haste.patch, the A/B above). Re-run hunter leveling weights afterwards if they use the buff.
-- needs: orchestrator fix
-
-### mechanics-20261227-2: The aura 65 no-stack rule (43f2904bd) leaves out Spellstone, Nature's Grace and Warchief's Blessing, which still multiply with the other aura 65 effects
-- severity: low (measured, Troll with Berserking: Destruction 1015.83 -> 1014.06 (-0.17%), Balance 978.52 -> 974.72 (-0.39%), Affliction 987.29 unchanged; 10k iterations, seed 1, paired, master b0fbf9381; the main report rows have no second aura 65 source beside these)
-- affects: shared engine and raid buffs (Unit.AddCastSpeedNotStack, buffs.go ApplyWarchiefsBlessing); warlock (Spellstone), druid (Balance, Nature's Grace); Troll race rows of both
-- found: 2026-12-27, master b0fbf9381
-- evidence: tier 1, client 1.60.1.71619 SpellEffect: Forever Spellstone's haste is aura 65 (1237162 bp 1, 1237164 and 1237165 bp 2, effect 1, "Increase Shadow Dam"; sim spellstoneRanks critOrHast 1 / 2 / 2), Nature's Grace 16886 aura 65 bp 10, Warchief's Blessing 1304594 and Might of Stormwind 1304678 #3 aura 65 bp 15. 43f2904bd says it "carries every aura-65 source the sim has", but sim/warlock/talents.go:155, sim/druid/talents.go:238/244 and sim/core/buffs.go:2514/2520 still call MultiplyCastSpeed, so under Berserking (now not stacking) a Troll keeps Spellstone's 2% or Nature's Grace's 10% on top, and Warchief's Blessing stacks with Berserking, Mind Quickening and the gear 1%. Hand of Edward's Focus (18803, aura 65 bp 100000) also multiplies, but an instant cast comes out the same either way.
-- proposed fix: AddCastSpeedNotStack / RemoveCastSpeedNotStack in those three places under Forever ($AUDIT_WORK/mechanics/aura65_rest_not_stack.patch; gate the druid change on IsForever). The rule itself rests on the aura type's name, A_MOD_CASTING_SPEED_NOT_STACK, not on a Forever log; a Troll's Berserking cast times beside a Spellstone or the gear 1% would confirm it.
-- needs: orchestrator fix
-
-### mechanics-20261227-3: Tier 1 4-piece attack power against a creature type now reaches ranged attack power (aura 131, client 71619 and the Dec 18 hotfix); the sim adds it to melee only
-- severity: low (estimate, not measured: 36 ranged attack power is about 2% of a level 60 hunter's, so about 1% DPS against Beasts; the report's main target has no creature type, so only the race tables' beast target rows of the 5-piece hunters (Beast Mastery, Survival, Lone Wolf) and user sims against Beasts move)
-- affects: hunter (Wildstalker Armor 4P, 1301078, against Beasts); the other classes' Tier 1 4P only through a ranged weapon (warrior and rogue throws)
-- found: 2026-12-27, master b0fbf9381
-- evidence: tier 1 both ways. Client 1.60.1.71619 adds effect 1, aura 131 (ranged attack power against a creature type) bp 36, to 1301075 / 1301078 / 1301084 / 1301088 / 1301090 / 1301095 beside effect 0 aura 102 (71346 and 71542 had aura 102 alone). Hotfix post t/2403040/29 (December 18): "Fixed a bug preventing some creature-specific Attack Power set bonuses from correctly affecting Ranged Attack Power." sim/hunter/item_sets_pve.go:321-343 adds 36 to the main and off hand attack tables only and its comment says "aura 102, melee only"; the paladin, rogue, warrior and shaman 4Ps (item_sets_pve.go 196 / 414 / 805 / 289) the same.
-- proposed fix: in each Tier 1 4P also add 36 to `AttackTables[target.UnitIndex][proto.CastType_CastTypeRanged].BonusAttackPowerTaken` (the ranged table debuffs.go:1343 already uses), and fix the hunter comment. TASKS.md 2026-12-27 ("Check the 71619 spell changes") already names these rows.
-- needs: worker fix
-
 ### mechanics-20261227-4: Power Infusion now also buffs the priest who casts it on someone else (Dec 15 tuning, client 71619 effects 2 and 3); the sim doesn't model the caster's half
 - severity: low (no report request casts Power Infusion on another player; priest__smite carries 10060 but a 1.44 self-PI patch moved it 0.00 DPS, 10k iterations; self-cast stacking is the open part)
 - affects: priest (Power Infusion talent), raid sim (a priest who casts PI on another member)
@@ -35,14 +11,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: tier 1. Post t/2403040/26 (December 15): "Power Infusion: This talent now also always applies its effect to the Priest as well as the Priest's target." Client 1.60.1.71619 10060: effects 0 / 1 aura 136 and 79 bp 20 on ImplicitTarget 21 (the target ally), new effects 2 / 3 the same auras on ImplicitTarget 1 (the caster). sim/priest/power_infusion.go puts PowerInfusionAura on the priest only (self-cast), and core's external PI (power_infusions) gives the receiver only; nothing gives a casting priest the 20% when it goes on another. A self-cast now holds both pairs on one unit; whether the server then gives 1.2 or 1.44 is not in the rows.
 - proposed fix: when a modelled priest casts PI on another unit under Forever (ForeverDec15Tuning), activate PowerInfusionAura on the priest too; keep a self-cast at 1.2 (the post's intent) unless a self-cast log shows 1.44.
 - needs: worker fix
-
-### mechanics-20261227-5: notes.md still says Eureka! skips Arcane Wrath, after client 71619 and 1799a38f6 gave it the cost and damage bonus
-- severity: low (stale doc, no number moves)
-- affects: docs (notes.md, Mage); mage
-- found: 2026-12-27, master b0fbf9381
-- evidence: notes.md:334 "Eureka! (Gnome) on Arcane Wrath (sim: no bonus, the client's) ... leaves 1326079 to 1326082 out ... Likely an oversight". Client 1.60.1.71619 1259817 effects 0 / 1 mask 1 4096 -> 36864 (0x8000 added, Arcane Wrath's bit), hotfix post t/2403040/28 (December 17): "Arcane Wrath now correctly benefits from the Gnome racial Eureka!", and racials_forever_eureka.go now lists 1326079-1326082 for cost and direct damage.
-- proposed fix: replace notes.md:334 with a settled line citing the post, client 71619 and 1799a38f6.
-- needs: orchestrator fix
 
 ### mechanics-20261209-1: notes.md still lists the Succubus crit after the Dec 1 hotfix as Need to Verify, citing EV-0081, after 5d35304c4 settled it from the user's logs
 - severity: low (stale doc, no number moves)
@@ -118,6 +86,42 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-05 (pass 67, master a07941531): the Energy part is fixed. ff56f8ddc takes 0.7 / 1.2 / 1.8 / 2.5 / 3.1 / 3.3 a point of extra Energy under Forever (`ferocious_bite.go` foreverDmgPerEnergy), which matches 70790 SpellEffect #1 of 1328618 / 22568 / 22827 / 22828 / 22829 / 31018 (bp 70 / 120 / 180 / 250 / 310 / 330, tier 1). Still open: the base and per combo point parts (sim 1.25 x 147 = 183.75 against 181 at r6, and the other ranks), Starfire's growth a level (3.36 against 3.4) and the stale "None of it is in the client" comment in `tuning_70753.go`.
 
 ## Resolved
+
+### mechanics-20261227-1: Forever's Warchief's Blessing and Might of Stormwind haste ranged attacks too (aura 342); the sim hastes melee and casts only
+- severity: medium (measured: +83.6 DPS, +7.3%, Marksmanship 1140.9 -> 1224.5 and +57.4, +4.9%, Beast Mastery 1165.3 -> 1222.7 with the buff on in an outside-raid fight; 5k iterations, seed 1, paired, master b0fbf9381. No report request applies it: world buffs are off in raid instances)
+- affects: shared raid buffs (sim/core/buffs.go ApplyWarchiefsBlessing); hunters, and any ranged attacker, wherever world buffs work (leveling, outdoor, outside_raid, PvP, user sims)
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1, client 1.60.1.71619: the Forever buffs 1304594 (Warchief's Blessing) and 1304678 (Might of Stormwind) are #0 aura 34 bp 300, #1 aura 342 bp 15, #2 aura 85 bp 10, #3 aura 65 bp 15 (16609 is all dummy auras on Forever). Aura 342 is melee and ranged attack speed, as the sim reads it for Arcanum of Rapidity and Minor Haste (character.go:331-337, RangedSpeedMultiplier). buffs.go:2509-2522 multiplies MeleeSpeedMultiplier by 1.15 and, under Forever, the cast speed; RangedSpeedMultiplier is untouched. The 2026-11-18 log behind the cast speed part showed Lightning Bolt only.
+- proposed fix: under Forever also multiply and divide `PseudoStats.RangedSpeedMultiplier` by 1.15 in ExtraOnGain / ExtraOnExpire ($AUDIT_WORK/mechanics/wcb_ranged_haste.patch, the A/B above). Re-run hunter leveling weights afterwards if they use the buff.
+- needs: orchestrator fix
+- resolved: 2026-12-27, 870d6bafb (Forever also hastes ranged attacks; report hashes unchanged)
+
+### mechanics-20261227-2: The aura 65 no-stack rule (43f2904bd) leaves out Spellstone, Nature's Grace and Warchief's Blessing, which still multiply with the other aura 65 effects
+- severity: low (measured, Troll with Berserking: Destruction 1015.83 -> 1014.06 (-0.17%), Balance 978.52 -> 974.72 (-0.39%), Affliction 987.29 unchanged; 10k iterations, seed 1, paired, master b0fbf9381; the main report rows have no second aura 65 source beside these)
+- affects: shared engine and raid buffs (Unit.AddCastSpeedNotStack, buffs.go ApplyWarchiefsBlessing); warlock (Spellstone), druid (Balance, Nature's Grace); Troll race rows of both
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1, client 1.60.1.71619 SpellEffect: Forever Spellstone's haste is aura 65 (1237162 bp 1, 1237164 and 1237165 bp 2, effect 1, "Increase Shadow Dam"; sim spellstoneRanks critOrHast 1 / 2 / 2), Nature's Grace 16886 aura 65 bp 10, Warchief's Blessing 1304594 and Might of Stormwind 1304678 #3 aura 65 bp 15. 43f2904bd says it "carries every aura-65 source the sim has", but sim/warlock/talents.go:155, sim/druid/talents.go:238/244 and sim/core/buffs.go:2514/2520 still call MultiplyCastSpeed, so under Berserking (now not stacking) a Troll keeps Spellstone's 2% or Nature's Grace's 10% on top, and Warchief's Blessing stacks with Berserking, Mind Quickening and the gear 1%. Hand of Edward's Focus (18803, aura 65 bp 100000) also multiplies, but an instant cast comes out the same either way.
+- proposed fix: AddCastSpeedNotStack / RemoveCastSpeedNotStack in those three places under Forever ($AUDIT_WORK/mechanics/aura65_rest_not_stack.patch; gate the druid change on IsForever). The rule itself rests on the aura type's name, A_MOD_CASTING_SPEED_NOT_STACK, not on a Forever log; a Troll's Berserking cast times beside a Spellstone or the gear 1% would confirm it.
+- needs: orchestrator fix
+- resolved: 2026-12-27, 870d6bafb (all three go through AddCastSpeedNotStack under Forever; TestSpellstoneDoesNotStackWithBerserking)
+
+### mechanics-20261227-3: Tier 1 4-piece attack power against a creature type now reaches ranged attack power (aura 131, client 71619 and the Dec 18 hotfix); the sim adds it to melee only
+- severity: low (estimate, not measured: 36 ranged attack power is about 2% of a level 60 hunter's, so about 1% DPS against Beasts; the report's main target has no creature type, so only the race tables' beast target rows of the 5-piece hunters (Beast Mastery, Survival, Lone Wolf) and user sims against Beasts move)
+- affects: hunter (Wildstalker Armor 4P, 1301078, against Beasts); the other classes' Tier 1 4P only through a ranged weapon (warrior and rogue throws)
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1 both ways. Client 1.60.1.71619 adds effect 1, aura 131 (ranged attack power against a creature type) bp 36, to 1301075 / 1301078 / 1301084 / 1301088 / 1301090 / 1301095 beside effect 0 aura 102 (71346 and 71542 had aura 102 alone). Hotfix post t/2403040/29 (December 18): "Fixed a bug preventing some creature-specific Attack Power set bonuses from correctly affecting Ranged Attack Power." sim/hunter/item_sets_pve.go:321-343 adds 36 to the main and off hand attack tables only and its comment says "aura 102, melee only"; the paladin, rogue, warrior and shaman 4Ps (item_sets_pve.go 196 / 414 / 805 / 289) the same.
+- proposed fix: in each Tier 1 4P also add 36 to `AttackTables[target.UnitIndex][proto.CastType_CastTypeRanged].BonusAttackPowerTaken` (the ranged table debuffs.go:1343 already uses), and fix the hunter comment. TASKS.md 2026-12-27 ("Check the 71619 spell changes") already names these rows.
+- needs: worker fix
+- resolved: 2026-12-27, 870d6bafb (the hunter 4P adds the ranged table; the paladin, rogue, warrior and shaman 4Ps already looped over every attack table, ranged included, so only their comments changed)
+
+### mechanics-20261227-5: notes.md still says Eureka! skips Arcane Wrath, after client 71619 and 1799a38f6 gave it the cost and damage bonus
+- severity: low (stale doc, no number moves)
+- affects: docs (notes.md, Mage); mage
+- found: 2026-12-27, master b0fbf9381
+- evidence: notes.md:334 "Eureka! (Gnome) on Arcane Wrath (sim: no bonus, the client's) ... leaves 1326079 to 1326082 out ... Likely an oversight". Client 1.60.1.71619 1259817 effects 0 / 1 mask 1 4096 -> 36864 (0x8000 added, Arcane Wrath's bit), hotfix post t/2403040/28 (December 17): "Arcane Wrath now correctly benefits from the Gnome racial Eureka!", and racials_forever_eureka.go now lists 1326079-1326082 for cost and direct damage.
+- proposed fix: replace notes.md:334 with a settled line citing the post, client 71619 and 1799a38f6.
+- needs: orchestrator fix
+- resolved: 2026-12-27, 870d6bafb (notes.md has a Settled 2026-12-27 line)
 
 ### mechanics-20261207-1: notes.md still lists "can Windfury Totem's attack glance?" as To Verify and says the sim lets it glance, after 105545876 settled it
 - severity: low (stale doc, no number moves)
