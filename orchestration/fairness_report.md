@@ -4,7 +4,65 @@ From the fairness auditor. The question this answers: is every DPS spec simmed u
 
 Method: each class's shipped Level 60 build (gear, talents, APL), built with mksettings and run with wowsimcli. I read code and logs and did not use rotopt. Measurements change one input at a time against the same seed. Two switches existed only in my local worktrees and were never pushed: one turns weapon racials off, one skips set-bonus tiers.
 
-## 1. Cross-spec table (master bdc5bc098: six rules settled by the user's Forever logs (5d35304c4): Unbridled Wrath only on white swings, Heroic Strike and Cleave; warrior Flurry one charge a white swing; Reckless Swings keeps its charge on a full miss; Rage from hits taken after every damage taken modifier, 0.57 from mana users (the generic boss has none); a demon's melee crit is the warlock's spell crit; warrior and warlock builds re-simmed and published (9380ad279); client 1.60.1.71309; pass 88, 2026-12-09)
+## 1. Cross-spec table (master 092384d94: Phase 1 sets (standards 43, 2026-12-10), 170 ± 20 s fights (standards 46), client 1.60.1.71619 and the Dec 16-24 hotfixes, Warcraft Logs batches 4-11, aura-65 casting-speed no-stack (43f2904bd, 870d6bafb), Enhancement Stormstrike hold (1e3c0144a), Shadow 115 ms channel delay (a52c7907a); full report re-sim at bcb7af55a, published 092384d94; pass 89, 2026-12-27)
+
+No race sweep this pass: the table is the publish itself, ui/dps_report/data/builds.json (main runs at 20,000 iterations, race tables at 10,000, each race on its faction's set). "Before" is the previous publish, fa9a1d54a (also 170 s and Phase 1). Duty and encounter builds are left out. The earlier tables below are 180 s on Phase 0 sets and don't compare with this one (standards 46).
+
+| # | Build | Report race | DPS (published) | Best race (+gap) | Best Horde / Alliance | Before (fa9a1d54a) | Move |
+|---|---|---|---|---|---|---|---|
+| 1 | Rogue Subtlety | Undead | 1239.9 | Undead | Undead 1239.9 / Night Elf 1232.2 | 1276.5 | -2.9% |
+| 2 | Rogue Seal Fate Swords | Undead | 1192.0 | Gnome | Undead 1192.0 / Gnome 1192.0 | 1191.0 | +0.1% |
+| 3 | Warrior Fury | Orc | 1181.5 | Orc | Orc 1181.5 / High Order 1178.7 | 1208.9 | -2.3% |
+| 4 | Warrior Fury 2H | Orc | 1177.9 | Orc | Orc 1177.9 / High Order 1168.5 | 1187.3 | -0.8% |
+| 5 | Rogue Combat Swords | Undead | 1171.7 | Orc (+0.8) | Orc 1172.5 / Gnome 1168.3 | 1165.2 | +0.6% |
+| 6 | Warrior Arms | Orc | 1165.1 | Orc | Orc 1165.1 / High Order 1162.4 | 1171.1 | -0.5% |
+| 7 | Shaman Enhancement | Orc | 1162.9 | Orc | Orc 1162.9 / Dwarf 1153.3 | 1210.9 | -4.0% |
+| 8 | Druid Feral | Night Elf | 1158.6 | Windshaper (+2.0) | Windshaper 1160.6 / Night Elf 1158.6 | 1175.7 | -1.5% |
+| 9 | Shaman Enh Imp GW | Orc | 1152.6 | Orc | Orc 1152.6 / Dwarf 1143.8 | 1200.2 | -4.0% |
+| 10 | Hunter Survival | Orc | 1131.2 | Orc | Orc 1131.2 / High Order 1129.0 | 1124.8 | +0.6% |
+| 11 | Rogue Seal Fate Daggers | Undead | 1129.9 | Gnome (+0.7) | Undead 1129.9 / Gnome 1130.6 | 1140.6 | -0.9% |
+| 12 | Hunter Beast Mastery | Orc | 1125.9 | Orc | Orc 1125.9 / High Order 1124.7 | 1113.3 | +1.1% |
+| 13 | Hunter Marksmanship | Orc | 1124.1 | High Order (+0.6) | Orc 1124.1 / High Order 1124.7 | 1121.2 | +0.3% |
+| 14 | Hunter Lone Wolf | Night Elf | 1112.7 | High Order (+4.4) | Windshaper 1114.5 / High Order 1117.1 | 1115.1 | -0.2% |
+| 15 | Hunter Survival Wolf | Orc | 1104.8 | Orc | Orc 1104.8 / High Order 1102.9 | 1098.9 | +0.5% |
+| 16 | Rogue Combat Daggers | Undead | 1097.4 | Undead | Undead 1097.4 / Gnome 1096.0 | 1098.0 | -0.1% |
+| 17 | Shaman Enh Water Shield | Orc | 1096.4 | Orc | Orc 1096.4 / Dwarf 1087.1 | 1142.6 | -4.0% |
+| 18 | Hunter Survival Tallstrider | Orc | 1096.3 | Orc | Orc 1096.3 / High Order 1095.2 | 1090.3 | +0.6% |
+| 19 | Hunter Marksmanship Wolf | Orc | 1094.1 | High Order (+1.6) | Orc 1094.1 / High Order 1095.7 | 1091.6 | +0.2% |
+| 20 | Hunter Marksmanship Tallstrider | Orc | 1087.6 | High Order (+2.0) | Orc 1087.6 / High Order 1089.6 | 1085.1 | +0.2% |
+| 21 | Paladin Ret twist | Undead | 1080.6 | Undead | Undead 1080.6 / Human 1077.3 | 1131.7 | -4.5% |
+| 22 | Rogue Mutilate | Undead | 1076.6 | Gnome (+0.6) | Undead 1076.6 / Gnome 1077.2 | 1081.4 | -0.4% |
+| 23 | Hunter Beast Mastery Wolf | Orc | 1074.5 | High Order (+0.5) | Orc 1074.5 / High Order 1075.0 | 1062.8 | +1.1% |
+| 24 | Hunter Beast Mastery Tallstrider | Orc | 1063.0 | High Order (+0.5) | Orc 1063.0 / High Order 1063.5 | 1051.3 | +1.1% |
+| 25 | Warlock Demonology | Orc | 1054.4 | Orc | Orc 1054.4 / Human 1050.0 | 1041.6 | +1.2% |
+| 26 | Mage Fire | Human | 1052.0 | Gnome (+4.9) | Undead 1055.2 / Gnome 1056.9 | 1004.2 | +4.8% |
+| 27 | Shaman Enh Mana Tide | Orc | 1048.9 | Orc | Orc 1048.9 / Dwarf 1039.8 | 1094.9 | -4.2% |
+| 28 | Paladin Ret sub-Holy | Undead | 1042.4 | Dwarf (+2.0) | Undead 1042.4 / Dwarf 1044.4 | 1090.3 | -4.4% |
+| 29 | Priest Shadow | Undead | 1025.9 | Troll (+0.7) | Troll 1026.6 / Human 1021.9 | 1040.5 | -1.4% |
+| 30 | Warlock Destruction | Orc | 1023.2 | Orc | Orc 1023.2 / Human 1019.2 | 1014.1 | +0.9% |
+| 31 | Shaman Elemental | Windshaper | 1015.5 | Windshaper | Windshaper 1015.5 / Dwarf 1001.3 | 1018.6 | -0.3% |
+| 32 | Paladin Ret Shock | Undead | 1006.6 | Dwarf (+1.2) | Undead 1006.6 / Dwarf 1007.8 | 1042.5 | -3.4% |
+| 33 | Warlock Affliction | Undead | 999.3 | Orc (+1.9) | Orc 1001.2 / Human 995.5 | 1013.4 | -1.4% |
+| 34 | Shaman Elemental Mana Tide | Windshaper | 998.3 | Windshaper | Windshaper 998.3 / Dwarf 984.3 | 1001.5 | -0.3% |
+| 35 | Mage Frostfire | Human | 982.4 | Undead (+0.9) | Undead 983.3 / Gnome 983.1 | 963.5 | +2.0% |
+| 36 | Warlock Affliction Shadow Bolt | Orc | 982.4 | Orc | Orc 982.4 / Human 978.6 | 972.2 | +1.0% |
+| 37 | Priest Shadow + Holy | Undead | 980.7 | Troll (+0.2) | Troll 980.9 / Human 976.3 | 994.7 | -1.4% |
+| 38 | Druid Balance | Night Elf | 977.6 | High Order (+0.5) | Windshaper 977.3 / High Order 978.1 | 985.8 | -0.8% |
+| 39 | Mage Arcane | Gnome | 955.5 | Gnome | Undead 953.5 / Gnome 955.5 | 907.8 | +5.3% |
+| 40 | Warlock Destruction Fire | Undead | 942.4 | Undead | Undead 942.4 / Human 933.4 | 949.3 | -0.7% |
+| 41 | Druid Balance Wrath | Night Elf | 905.7 | High Order (+0.7) | Windshaper 905.7 / High Order 906.4 | 919.4 | -1.5% |
+| 42 | Mage Frost | High Order | 828.9 | Undead (+1.1) | Undead 830.0 / High Order 828.9 | 829.2 | -0.0% |
+| 43 | Priest Smite | Undead | 711.5 | Undead | Undead 711.5 / Gnome 697.8 | 721.4 | -1.4% |
+
+Top over bottom (base builds): 1.74x
+
+- What moved: 40 of 68 builds by 1% or more, each from its own class's commits (pass 89 report): mages up (Dec 22 nuke damage 492e8298f; Arcane +5.3%, Fire +4.8%), paladins down 3.4% to 4.5% and Enhancement 4% (log fixes, Shadow Oil and chili without spell power aa73820ae, casting-speed no-stack), Subtlety -2.9%, Fury DW -2.3%, Feral, Balance, Shadow, Affliction and Smite about -1.4%, pets up about 1% for hunters and demon warlocks alike (b84b46873). No class without a change moved.
+- Ranking (the 37 builds without a duty, encounter or pet variant): Subtlety stays 1st; Enhancement falls 2nd -> 7th, Ret twist 12th -> 17th, Ret Shock 21st -> 26th; Fire rises 27th -> 20th, Arcane 35th -> 33rd (past Destruction Fire and Balance Wrath).
+- Shared checks: every request has the same encounter, target, raid hits and reaction time; the only class-specific setting is the priests' 115 ms channel delay (fairness-20261227-1, needs a user ruling: Arcane -5.4, Frost -3.4, Fire -1.4 with it). The casting-speed no-stack rule reaches every aura-65 source the sim has; the builds that stack Arcanum still gain from the second one (Ret +3.5, Enhancement +2.9).
+- Races (1 or more over the report race): Fire Gnome +4.9, Lone Wolf High Order +4.5, Ret sub-Holy Dwarf +2.0 to +2.2, Feral Windshaper +2.0, Balance FF duties High Order +1.3 / +2.0, Affliction Orc +1.9, MM variants High Order +1.6 / +1.9, Ret Shock Dwarf +1.2, Frost Undead +1.1 (fairness-20261227-2 and the older race findings). Demonology, Destruction and Shadow Bolt are Orc-best again; Frostfire's Gnome gap closed with 156044b6e.
+
+<details><summary>Previous §1 (bdc5bc098, 2026-12-09)</summary>
+### 1 (superseded 2026-12-27, 092384d94) Cross-spec table (master bdc5bc098: six rules settled by the user's Forever logs (5d35304c4): Unbridled Wrath only on white swings, Heroic Strike and Cleave; warrior Flurry one charge a white swing; Reckless Swings keeps its charge on a full miss; Rage from hits taken after every damage taken modifier, 0.57 from mana users (the generic boss has none); a demon's melee crit is the warlock's spell crit; warrior and warlock builds re-simmed and published (9380ad279); client 1.60.1.71309; pass 88, 2026-12-09)
 
 Full pass: 5k race sweep (seed 1, every race, report requests with only the race changed) of all 43 base requests on the bdc5bc098 CLI. "Report's published" is ui/dps_report/data/builds.json (table.py with BUILDS=; the metas' published.dps lag, results-20261206-1).
 
@@ -64,6 +122,8 @@ Top over bottom: 1.53x
 - Published against current: every build within 1.3 at 20k (shared run) and within 2.1 at 5k (Destruction, as before).
 - Races: Fire Undead +12.5, Demonology +4.3, Fury DW +3.8 (was +5.9), Destruction +3.8, Frost +3.6, Arms +1.8, Arcane +1.7, Shadow Bolt +5.5 (fairness-20261203-3); Lone Wolf High Order +3.2 (-20261207-1); Frostfire Gnome +2.8 (-20261205-1); MM variants High Order +1.6 / +1.9 (-20261125-1).
 - Asymmetry checked: warrior Flurry now spends a charge a swing while Enhancement keeps one a 0.5 sec window; each rests on its own class's logs (the user's 345 of 353 pairs; EV-0010), so not a finding. The mana attacker Rage factor does not touch the generic boss.
+
+</details>
 
 <details><summary>Previous §1 (a557c7f2e, 2026-12-08)</summary>
 

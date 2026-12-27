@@ -4,6 +4,22 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### fairness-20261227-1: The 115 ms channel delay (a52c7907a) is on the priest requests only; the mages' Arcane Missiles still wait 50 ms, worth 5.4 to Arcane and 3.4 to Frost
+- severity: medium (0.57% on mage__arcane, 0.41% on mage__frost, 0.13% on mage__fire; no place in the ranking changes: Arcane stays 33rd, 22 under Balance, and Frost 36th)
+- affects: mage__arcane, mage__frost, mage__fire (Arcane Missiles is a channel, `sim/mage/arcane_missiles.go:61`, 33.6% / 17.9% / 7.5% of their damage); priest__shadow, priest__shadow-holy, priest__smite carry 115 ms (Smite has no channel, so no effect); every other request 50 ms
+- found: 2026-12-27, master 092384d94 (sims at bcb7af55a)
+- evidence: a52c7907a sets `channelClipDelayMs` 115 on the three priest requests and ui/shadow_priest/presets.ts from Warcraft Logs Mind Flay timing, and says why: "the client queues a spell behind a hard cast but not behind a channel". That reason is the client's, not Mind Flay's, and `sim/core/cast.go:260` applies the same wait after every class's channel. notes.md (same commit) leaves it open: "whether other channels (Arcane Missiles, Drain Life) show the same floor; the other classes' presets keep 50 ms." It is the only request setting that differs by class since bdc5bc098: the request survey of all 68 at 092384d94 shows the same encounter, raid hits, target, reaction time (200 ms) and fight length (170 ± 20 s) everywhere. Paired A/B, CLI 092384d94 (/tmp/audit-cache/cli/092384d94bd2), report request with only `channelClipDelayMs` changed, 4000 iterations, seeds 1 / 1000003: Arcane 50 ms 956.4 / 956.0, 115 ms 950.8 / 950.7 (-5.42); Frost 830.0 / 828.8 -> 826.3 / 825.7 (-3.39); Fire 1052.9 / 1051.3 -> 1051.0 / 1050.5 (-1.36). No warlock, druid or hunter report rotation channels (abilities.json of the re-sim: no Drain, Volley or Hurricane casts). To reproduce: copy tools/dps_report/req/mage__arcane.json, set the player's `channelClipDelayMs` to 115 and `simOptions` to 4000 iterations at each seed, and run `wowsimcli sim --infile`.
+- proposed fix: (a) 115 ms for every channel, the mage requests and presets too (Arcane -5.4, Frost -3.4, Fire -1.4, measured above); (b) keep it on Shadow only until a mage log shows the floor after a full Arcane Missiles, the open item in notes.md, and say on the page that only Shadow carries it; (c) measure the Arcane Missiles gap on Warcraft Logs the way a52c7907a measured Mind Flay, then apply the mage's own number.
+- needs: user ruling
+
+### fairness-20261227-2: The re-sim's race tables put another race first by 1.2 to 2.2 on Ret sub-Holy and Shock Ret (Dwarf), Feral (Windshaper) and Affliction (Orc)
+- severity: low (0.1% to 0.2% per build; no place in the ranking changes)
+- affects: paladin__level_60_sub_holy and its two duties and paladin__level_60_sub_holy_undead (report race Undead), paladin__level_60_shock_ret (Undead), druid__feral-cat and its FF duty (Night Elf), warlock__affliction and its two duties (Undead)
+- found: 2026-12-27, master 092384d94
+- evidence: ui/dps_report/data/builds.json at 092384d94 (race sims at 10,000 iterations, each race on its faction's set, standards 29) and the per-race paired SE in the re-sim's out/*.json: Ret sub-Holy Dwarf +2.0 (pse 0.32), duties +2.1 / +1.7, the vs Undead encounter build +2.2; Shock Ret Dwarf +1.2 (duties +0.8); Feral Windshaper +2.0 (pse 0.31), FF duty +1.6; Affliction Orc +1.9 (pse 0.29), duties +1.8 / +1.3. At fa9a1d54a none of these was more than 1 behind. Affliction moved to Undead at pass 80 when Undead led by 5.3; cc497ea14 (Revelation rolls no Touch of the Grave) is the likely reason it flipped back, not checked further.
+- proposed fix: re-pick the race (standards 16, 29) for these builds on their faction sets with a race rotation check and move the ones that hold, or record why each stays.
+- needs: orchestrator fix
+
 ### fairness-20261207-1: Lone Wolf's report race (Night Elf) is no longer its best after the hunter re-rank; Skyborne High Order sims 2.9 higher
 - severity: low (0.3% on hunter__lone-wolf; LW stays 5th, 0.7 under High Order would not change its place)
 - affects: hunter__lone-wolf (report race Night Elf, Alliance list level60_phase0_hunter_lw)
@@ -11,32 +27,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: 5k sweep (tools/audit/fairness/sweep.py, CLI /tmp/audit-cache/cli/d20ea619ba7b): High Order 1020.7, Windshaper 1018.1, Night Elf 1017.3 (+3.4; was +1.3 at 3d9be5f2b before the re-rank a988fe6f7 / aa8a7993f). Paired 20k, report request with only the race changed, seeds 1 / 1000003: Night Elf 1017.63 / 1017.48, High Order 1020.64 / 1020.33 (+2.9). Same faction, so the same set; the list was ranked at Night Elf.
 - 2026-12-07 (pass 84, 86100bc47, 5k sweep after the every-slot re-rank dc5da2403): High Order 1031.4, Windshaper 1028.4, Night Elf 1028.2 (+3.2). Still open.
 - 2026-12-08 (pass 85, a557c7f2e, 5k sweep): High Order 1031.8, Windshaper 1028.7, Night Elf 1028.6 (+3.2). Still open.
+- 2026-12-27 (pass 89, 092384d94, the re-sim's race table at 10k): High Order 1117.1 vs Night Elf 1112.7 (+4.5, pse 0.29), Windshaper +1.8. Still open.
 - proposed fix: re-pick LW's race (standards 16, 29) with a High Order race rotation check and move the request, meta and preset if it holds; or record why Night Elf stays.
-- needs: orchestrator fix
-
-### fairness-20261205-1: The mana gem / Robe of the Archmage shared cooldown (9855e5fac) cost Frostfire 9.5 and made Gnome its best race, 2.6 over Human
-- severity: low (0.3% on mage__frostfire; no place in the ranking changes)
-- affects: mage__frostfire (report race Human)
-- found: 2026-12-05, master fb177b9
-- evidence: 9855e5fac puts the mana gems on spell category 30 with Robe of the Archmage (sim/mage/mana_gem.go, Character.GetReplenishCategoryCD); Frostfire 862.6 -> 853.1 at Human in the 5k sweep, Fire 919.7 -> 915.5 (both wear the Robe and use gems; Arcane, gems without the Robe, and Frost, the Robe without gems, don't move). Paired 20k, seeds 1 / 1000003, report request with only the race changed, CLI fb177b9: Human 852.5 / 853.1, Gnome 855.0 / 855.9 (+2.62), Undead 851.6 / 851.6 (-1.20). Before the change Human was best (39c0f8df0 sweep: Human 862.6, Undead 861.2). The Robe still holds the chest after the change (paired 20k: Frostfire Robes of Dark Summons -6.2, Alanna's Embrace -5.6; Fire -4.9 / -8.0), so the list is not stale. Script: $AUDIT_WORK/fairness/robe/race.py (scratch).
-- 2026-12-05 (pass 75, dcd34ff): the Manaflare 5P redesign (0b5449ddb) moves no mage build (no Phase 0 set wears 5 pieces); 5k sweep Gnome 855.7 vs Human 853.1, unchanged. Still open.
-- 2026-12-05 (pass 76, 001cdfc3c): no mage change; the published race table (report re-sim) has Gnome 854.8 vs Human 852.4 (+2.4). Still open.
-- 2026-12-06 (pass 79, 6069ef8be): after the Frostfire re-rank (3289048df, searched at Human), paired 20k seeds 1 / 1000003: Human 865.5 / 867.4, Gnome 868.7 / 868.9 (+2.35). Still open.
-- 2026-12-06 (pass 80, ba4bd132d, 5k sweep): after Don Julio's Band replaced the Warden's signet (ddda4b4e6) Gnome 867.6 vs Human 864.8 (+2.8). Still open.
-- 2026-12-07 (pass 84, 86100bc47, 5k sweep): no mage change; Gnome 867.6 vs Human 864.8 (+2.8). Still open.
-- 2026-12-08 (pass 85, a557c7f2e, 5k sweep): Gnome 868.9, Human 866.1 (+2.8). Still open.
-- proposed fix: re-pick Frostfire's race (standards 16, 29) with a Gnome race rotation check and move the request if Gnome holds; or record why Human stays.
-- needs: orchestrator fix
-
-### fairness-20261204-1: warlock__affliction_shadow_bolt wears the Affliction set but wants Revelation, which the set no longer has
-- severity: low (no number is wrong now; a request rebuilt from the set would lose 26.7, 3.3%)
-- affects: warlock__affliction_shadow_bolt and its Gnome and Human race rows
-- found: 2026-12-04, e3c3c5e45
-- evidence: the shadow bolt build shares level60_phase0_affliction(_alliance) item for item. 20k seed 1 on the same CLI: Revelation 814.2, Mighty Intellect 787.5. Its request and race rows were left on Revelation, so they no longer match the set's enchant.
-- 2026-12-05 (pass 74, fb177b9): unchanged; the request still wears Revelation on the shared set (no own set). Still open.
-- 2026-12-05 (pass 75, dcd34ff): no warlock change; unchanged. Still open.
-- 2026-12-05 (pass 76, 001cdfc3c): unchanged. Still open.
-- proposed fix: give the shadow bolt build its own gear set (a copy with Revelation) and point its meta's gearSet at it, or rank the build's enchants on its own row in bis_phase0.sh.
 - needs: orchestrator fix
 
 ### fairness-20261203-3: The Dec 1 Stamina hotfix (15 health a point) makes Undead the best race for eight specs whose report race is another; Touch of the Grave drains 5% of max health, so it grew with it
@@ -55,23 +47,10 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-08 (pass 85, a557c7f2e, 5k sweep): Undead over the report race: Fire +12.5 (937.2 vs Human 924.7), Fury DW +5.9 (1065.6 vs Orc 1059.7, was +3.2), Demonology +4.6, Destruction +4.0, Frost +3.6 (over High Order), Arms +2.5, Arcane +1.7 (over Gnome); Fury 2H is now Orc-best. Still open.
 - 2026-12-09 (pass 88, bdc5bc098, 5k sweep after the six log rules 5d35304c4): Undead over the report race: Fire +12.5, Demonology +4.3, Fury DW +3.8 (Undead 1048.7 vs Orc 1044.9, was +5.9), Destruction +3.8, Frost +3.6, Arms +1.8 (was +2.5), Arcane +1.7; warlock__affliction_shadow_bolt Undead 846.7 vs Orc 841.2 (+5.5). Still open.
 - 2026-12-10 (after the Dec 8 hotfixes, CLI 15437725, paired 20k, seeds 1 / 1000003, report request with only the race changed, Arcane and Frost on their Horde race rows): Touch of the Grave now drains 4%. Undead over the report race: Fire +7.6 (was +12.5), Demonology +4.2, Destruction +3.1, warlock__affliction_shadow_bolt +2.5 (was +5.5). No longer Undead-best: Fury DW +0.4, Frost +0.8 (noise), Arms -0.7, Arcane -1.8, Fury 2H -6.7. Still open for Fire and the three Orc warlock builds.
+- 2026-12-27 (pass 89, 092384d94, the re-sim's race tables at 10k, Phase 1 sets, 170 s): the warlock parts are settled: Demonology, Destruction and Affliction Shadow Bolt are Orc-best (Undead behind). Fury, Fury 2H and Arms Orc-best; Arcane Gnome-best. Fire now leads with Gnome: Gnome +4.9 (pse 0.18), Undead +3.2 over Human 1052.0 (Gnome 1056.9 on the Alliance set, Undead 1055.2 on the Horde set). Frost Undead +1.1 over High Order (pse 0.30). Still open for Fire, and Frost at the 1 DPS line.
 - proposed fix: re-run the race pick (standards 16, 29) for the eight specs on the current sim with their Horde Phase 0 set, move the ones where Undead holds, and re-sim with the pending report re-sim (results-20261202-1); or record why each stays.
 - needs: orchestrator fix
 - 2026-12-04 (report regenerated and deployed, master 6107065cd1): the published race tables now show Undead first for all eight (Fury 982.1 vs Orc 976.8, Arms 939.1 vs 935.1, Demonology 897.8 vs 891.5, Destruction 872.2 vs 867.5, Arcane 835.6 vs Gnome 831.0, Fire 920.8 vs Human 917.0, Frost 725.1 vs High Order 724.2, Subtlety 798.2 vs Night Elf 794.9). The preset races are unchanged: the race pick (standards 16, 29) with each spec's Horde set is class work. Still open.
-
-### fairness-20261125-3: Demonology's report race (Orc) is no longer its best; Undead sims 5.7 higher (Destruction +2.2)
-- severity: medium (0.6% on warlock__demonology; no place in the ranking changes)
-- affects: warlock__demonology (and its duty variants, not simmed), warlock__destruction (low)
-- found: 2026-11-25, master 85691655a
-- evidence: paired 20k, seeds 1 / 1000003, report request with only the race changed (no Undead race rotation exists): Demonology Orc 885.2 / 884.5, Undead 890.4 / 890.7 (+5.7); Destruction Orc 870.0 / 869.9, Undead 871.9 / 872.4 (+2.2). 5k sweep agrees (Demonology Undead 891.1, Orc 885.4; Destruction Undead 871.7, Orc 870.2). At 0404484fb Human / Orc / Undead were within 1.6 on Demonology. The likely cause is efeb06b95 (resist constant 8L+19 raises the boss's resist, which makes Undead's racial worth more; Shadow priest's Undead also overtook Troll), not checked further. Script: $AUDIT_WORK/fairness/paired/race.py (scratch).
-- 2026-11-26 (pass 61, bfbee78fc): after the warlock re-rank, paired 20k: Demonology Orc 877.6 / 876.5, Undead 882.6 / 883.3 (+5.9); Destruction Orc 868.4 / 867.9, Undead 869.8 / 870.2 (+1.85). Still open.
-- 2026-11-26 (pass 62, ab3fff700): no warlock change; 5k sweep Demonology Undead 882.1 vs Orc 877.9, Destruction 870.9 vs 869.2. Still open.
-- 2026-11-26 (pass 63, 2af970d74): no warlock change; 5k sweep unchanged (Demonology Undead +4.2, Destruction +1.7). Still open.
-- 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Demonology Undead 895.7 vs Orc 891.3 (+4.4), Destruction Undead 870.0 vs Orc 868.4 (+1.6). Still open.
-- 2026-12-03 (pass 72, 39c0f8df0): widened by the Stamina hotfix: paired 20k, Demonology Undead +6.55 over Orc, Destruction +4.71; tracked with six more specs in fairness-20261203-3. Still open.
-- 2026-12-05 (pass 76, 001cdfc3c): published race table Demonology Undead +6.3, Destruction +4.7 (tracked in fairness-20261203-3). Still open.
-- proposed fix: move Demonology (and Destruction if the +2.2 holds with a race rotation check, standards 29) to Undead and re-sim; or record why Orc stays.
-- needs: orchestrator fix
 
 ### fairness-20261125-1: Marksmanship's report race (Orc) is no longer its best on the Phase 0 set; Skyborne High Order sims 6.1 higher
 - severity: medium (0.56% on hunter__marksmanship, 0.65% on the wolf variant; MM keeps 2nd place)
@@ -92,6 +71,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-07 (pass 82, d20ea619b, 5k sweep after the hunter re-rank without the skipped helm and legs): base MM Orc 1017.9 is best again (High Order 1017.7, Night Elf 1017.2); variants High Order over Orc: tallstrider 984.8 vs 982.4 (+2.4), wolf 991.5 vs 990.1 (+1.4). The base part is settled; the variants are near noise. Lone Wolf now has its own race gap (fairness-20261207-1).
 - 2026-12-07 (pass 84, 86100bc47, 5k sweep after dc5da2403): base MM Orc 1047.6 still best (High Order 1047.1); variants High Order over Orc: tallstrider 1013.5 vs 1011.1 (+2.4), wolf 1020.1 vs 1018.7 (+1.4). Still open for the variants.
 - 2026-12-08 (pass 85, a557c7f2e, 5k sweep): base MM High Order 1047.6, Orc 1047.3 (tie); variants High Order over Orc: tallstrider 1014.2 vs 1012.6 (+1.6), wolf 1020.5 vs 1018.6 (+1.9). Still open for the variants.
+- 2026-12-27 (pass 89, 092384d94, the re-sim's race tables): base MM High Order +0.6 (noise); tallstrider +1.9, wolf +1.6 over Orc. Still open for the variants.
 - proposed fix: move the three Marksmanship requests, metas and preset to Skyborne High Order on level60_phase0_hunter_mm_alliance (or check a High Order race rotation first, standards 29) and re-sim; or record why Orc stays.
 - needs: orchestrator fix
 
@@ -107,6 +87,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Fire Gnome 918.4 vs Human 917.2 (+1.2), edge of noise. Still open (low).
 - 2026-12-05 (pass 76, 001cdfc3c): published race table Fire Undead 916.4 vs Human 913.1 (+3.3; Undead overlaps fairness-20261203-3). Still open (low).
 - 2026-12-06 (pass 79, 6069ef8be): Fire Undead +10.35 over Human, Gnome +2.8 (paired 20k); the numbers are under fairness-20261203-3. Still open.
+- 2026-12-27 (pass 89, 092384d94): Shadow Troll +0.7 over Undead (under the 1 DPS line); Fire is Gnome-best by 4.9, tracked in fairness-20261203-3. Still open for Fire.
 - proposed fix: re-pick the report race (standards 16 / 29), Fire to Undead and Shadow to Troll, with a race rotation check; or note in the metas why Human / Undead stay.
 - needs: orchestrator fix
 
@@ -128,10 +109,53 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-05 (pass 76, 001cdfc3c): published race table Balance High Order 840.8 vs Night Elf 836.8 (+4.0), Wrath +6.4. Still open.
 - 2026-12-07 (pass 82, d20ea619b, 5k sweep, base rotation, after the Balance re-rank 59c8c23bd): Balance Night Elf 856.6 best (High Order 853.9); Wrath High Order 807.3 vs Night Elf 798.3 (+9.0, was +7.1). The base build is fine; the Wrath variant (and its FF duty) is the open part.
 - 2026-12-07 (pass 83, aae89c250, 5k sweep, after Ironfeather came back 0990776bb): Balance Night Elf 870.1 best (High Order 866.7); Wrath High Order 819.6 vs Night Elf 811.0 (+8.6). Still open for Wrath.
+- 2026-12-27 (pass 89, 092384d94, the re-sim's race tables): High Order over Night Elf: Balance +0.5, Wrath +0.7, Balance FF duty +1.3, Wrath FF duty +2.0 (Windshaper +1.4). Base and Wrath are now under the 1 DPS line; still open for the two FF duty variants.
 - proposed fix: set the four Balance requests' and presets' race to Skyborne High Order (Balance and Balance FF duty with the race-tuned rotation the race table already uses) and re-sim them; or record in standards why Night Elf stays.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261125-3: Demonology's report race (Orc) is no longer its best; Undead sims 5.7 higher (Destruction +2.2)
+- severity: medium (0.6% on warlock__demonology; no place in the ranking changes)
+- affects: warlock__demonology (and its duty variants, not simmed), warlock__destruction (low)
+- found: 2026-11-25, master 85691655a
+- evidence: paired 20k, seeds 1 / 1000003, report request with only the race changed (no Undead race rotation exists): Demonology Orc 885.2 / 884.5, Undead 890.4 / 890.7 (+5.7); Destruction Orc 870.0 / 869.9, Undead 871.9 / 872.4 (+2.2). 5k sweep agrees (Demonology Undead 891.1, Orc 885.4; Destruction Undead 871.7, Orc 870.2). At 0404484fb Human / Orc / Undead were within 1.6 on Demonology. The likely cause is efeb06b95 (resist constant 8L+19 raises the boss's resist, which makes Undead's racial worth more; Shadow priest's Undead also overtook Troll), not checked further. Script: $AUDIT_WORK/fairness/paired/race.py (scratch).
+- 2026-11-26 (pass 61, bfbee78fc): after the warlock re-rank, paired 20k: Demonology Orc 877.6 / 876.5, Undead 882.6 / 883.3 (+5.9); Destruction Orc 868.4 / 867.9, Undead 869.8 / 870.2 (+1.85). Still open.
+- 2026-11-26 (pass 62, ab3fff700): no warlock change; 5k sweep Demonology Undead 882.1 vs Orc 877.9, Destruction 870.9 vs 869.2. Still open.
+- 2026-11-26 (pass 63, 2af970d74): no warlock change; 5k sweep unchanged (Demonology Undead +4.2, Destruction +1.7). Still open.
+- 2026-12-02 (pass 70, 1a6cd9c6e, 5k sweep): Demonology Undead 895.7 vs Orc 891.3 (+4.4), Destruction Undead 870.0 vs Orc 868.4 (+1.6). Still open.
+- 2026-12-03 (pass 72, 39c0f8df0): widened by the Stamina hotfix: paired 20k, Demonology Undead +6.55 over Orc, Destruction +4.71; tracked with six more specs in fairness-20261203-3. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): published race table Demonology Undead +6.3, Destruction +4.7 (tracked in fairness-20261203-3). Still open.
+- proposed fix: move Demonology (and Destruction if the +2.2 holds with a race rotation check, standards 29) to Undead and re-sim; or record why Orc stays.
+- needs: orchestrator fix
+- resolved: 2026-12-27, 092384d94 (the re-sim's race tables: Demonology and Destruction are Orc-best on the Phase 1 sets; Touch of the Grave at 4% since the Dec 8 hotfixes).
+
+### fairness-20261204-1: warlock__affliction_shadow_bolt wears the Affliction set but wants Revelation, which the set no longer has
+- severity: low (no number is wrong now; a request rebuilt from the set would lose 26.7, 3.3%)
+- affects: warlock__affliction_shadow_bolt and its Gnome and Human race rows
+- found: 2026-12-04, e3c3c5e45
+- evidence: the shadow bolt build shares level60_phase0_affliction(_alliance) item for item. 20k seed 1 on the same CLI: Revelation 814.2, Mighty Intellect 787.5. Its request and race rows were left on Revelation, so they no longer match the set's enchant.
+- 2026-12-05 (pass 74, fb177b9): unchanged; the request still wears Revelation on the shared set (no own set). Still open.
+- 2026-12-05 (pass 75, dcd34ff): no warlock change; unchanged. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): unchanged. Still open.
+- proposed fix: give the shadow bolt build its own gear set (a copy with Revelation) and point its meta's gearSet at it, or rank the build's enchants on its own row in bis_phase0.sh.
+- needs: orchestrator fix
+- resolved: 2026-12-27, d46ae672a (the build has its own Phase 1 list and set, level60_phase1_affliction_shadow_bolt, with Revelation; builds.json gearSet matches).
+
+### fairness-20261205-1: The mana gem / Robe of the Archmage shared cooldown (9855e5fac) cost Frostfire 9.5 and made Gnome its best race, 2.6 over Human
+- severity: low (0.3% on mage__frostfire; no place in the ranking changes)
+- affects: mage__frostfire (report race Human)
+- found: 2026-12-05, master fb177b9
+- evidence: 9855e5fac puts the mana gems on spell category 30 with Robe of the Archmage (sim/mage/mana_gem.go, Character.GetReplenishCategoryCD); Frostfire 862.6 -> 853.1 at Human in the 5k sweep, Fire 919.7 -> 915.5 (both wear the Robe and use gems; Arcane, gems without the Robe, and Frost, the Robe without gems, don't move). Paired 20k, seeds 1 / 1000003, report request with only the race changed, CLI fb177b9: Human 852.5 / 853.1, Gnome 855.0 / 855.9 (+2.62), Undead 851.6 / 851.6 (-1.20). Before the change Human was best (39c0f8df0 sweep: Human 862.6, Undead 861.2). The Robe still holds the chest after the change (paired 20k: Frostfire Robes of Dark Summons -6.2, Alanna's Embrace -5.6; Fire -4.9 / -8.0), so the list is not stale. Script: $AUDIT_WORK/fairness/robe/race.py (scratch).
+- 2026-12-05 (pass 75, dcd34ff): the Manaflare 5P redesign (0b5449ddb) moves no mage build (no Phase 0 set wears 5 pieces); 5k sweep Gnome 855.7 vs Human 853.1, unchanged. Still open.
+- 2026-12-05 (pass 76, 001cdfc3c): no mage change; the published race table (report re-sim) has Gnome 854.8 vs Human 852.4 (+2.4). Still open.
+- 2026-12-06 (pass 79, 6069ef8be): after the Frostfire re-rank (3289048df, searched at Human), paired 20k seeds 1 / 1000003: Human 865.5 / 867.4, Gnome 868.7 / 868.9 (+2.35). Still open.
+- 2026-12-06 (pass 80, ba4bd132d, 5k sweep): after Don Julio's Band replaced the Warden's signet (ddda4b4e6) Gnome 867.6 vs Human 864.8 (+2.8). Still open.
+- 2026-12-07 (pass 84, 86100bc47, 5k sweep): no mage change; Gnome 867.6 vs Human 864.8 (+2.8). Still open.
+- 2026-12-08 (pass 85, a557c7f2e, 5k sweep): Gnome 868.9, Human 866.1 (+2.8). Still open.
+- proposed fix: re-pick Frostfire's race (standards 16, 29) with a Gnome race rotation check and move the request if Gnome holds; or record why Human stays.
+- needs: orchestrator fix
+- resolved: 2026-12-27, 156044b6e (Robe of the Archmage shares no cooldown with the mana gems again). The re-sim's race table (092384d94): Undead +0.9, Gnome +0.7 over Human, under the 1 DPS line.
 
 ### fairness-20261125-2: The explosive re-pick after EV-0088 reached only the hunters and Feral; every other melee build still takes no filler explosive and loses 2.7 to 7.3 DPS to Goblin Land Mine
 - severity: high (0.3% to 0.9%; Mutilate with the mine (802.1) passes Subtlety (798.1), which already carries it)

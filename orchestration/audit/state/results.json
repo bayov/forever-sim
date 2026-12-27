@@ -1,12 +1,12 @@
 {
  "last": {
-  "master": "092384d94bd254dcd789aacab521d90fb72ed2c0"
+  "master": "be9e6c0274e4744130c98ca426ed21b0be2f9fcd"
  },
  "last_pass_at": "2026-12-27T22:33:31Z",
  "pass": 138,
  "result": "findings",
  "note": "pass 138: full re-sim 092384d94 against fa9a1d54a. Every move over 1% traced to a commit from the raw breakdowns. New: results-20261227-1..4 (Shadow Oil no longer the best imbue; two Changes lines; spell haste display).",
  "client_build": "1.60.1.71619",
- "checked_at": "2026-12-09T19:02:49Z",
+ "checked_at": "2026-12-27T22:40:49Z",
  "baseline": "a80418a23c"
 }
