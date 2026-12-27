@@ -2511,13 +2511,15 @@ func ApplyWarchiefsBlessing(unit *Unit, category string) {
 		ExtraOnGain: func(aura *Aura, sim *Simulation) {
 			aura.Unit.PseudoStats.MeleeSpeedMultiplier *= 1.15
 			if aura.Unit.Env.IsForever() {
-				aura.Unit.MultiplyCastSpeed(1.15)
+				aura.Unit.PseudoStats.RangedSpeedMultiplier *= 1.15
+				aura.Unit.AddCastSpeedNotStack(1.15)
 			}
 		},
 		ExtraOnExpire: func(aura *Aura, sim *Simulation) {
 			aura.Unit.PseudoStats.MeleeSpeedMultiplier /= 1.15
 			if aura.Unit.Env.IsForever() {
-				aura.Unit.MultiplyCastSpeed(1 / 1.15)
+				aura.Unit.PseudoStats.RangedSpeedMultiplier /= 1.15
+				aura.Unit.RemoveCastSpeedNotStack(1.15)
 			}
 		},
 	})

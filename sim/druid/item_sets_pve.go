@@ -266,6 +266,8 @@ var grovekeeperFerocityBonuses = map[int32]core.ApplyEffect{
 	},
 	// +36 Attack Power against Demons, and +24 Attack Power since push 114864
 	// (core.ForeverTier1AttackPower).
+	// Melee and ranged: client 1.60.1.71619 added aura 131 (ranged) beside aura 102, the December
+	// 18 hotfix "creature-specific Attack Power set bonuses". The loop covers every attack table.
 	4: func(agent core.Agent) {
 		agent.GetCharacter().AddStats(core.ForeverTier1AttackPower)
 		mobTypeBonus(agent.GetCharacter(), "Attack Power against Demons", proto.MobType_MobTypeDemon, 36, 0)

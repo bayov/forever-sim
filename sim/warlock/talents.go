@@ -152,7 +152,11 @@ func (warlock *Warlock) applyWeaponImbue() {
 					warlock.AddStat(stats.FirePower, r.damage)
 				}
 				warlock.AddStat(stats.ShadowPower, r.damage)
-				warlock.MultiplyCastSpeed(1 + r.critOrHast/100)
+				if warlock.Env.IsForever() {
+					warlock.AddCastSpeedNotStack(1 + r.critOrHast/100)
+				} else {
+					warlock.MultiplyCastSpeed(1 + r.critOrHast/100)
+				}
 				return
 			}
 		}
