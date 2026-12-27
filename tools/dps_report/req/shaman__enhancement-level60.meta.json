@@ -45,7 +45,7 @@
     "Magma Totem when it is down, with at least 2s left",
     "Rage of the Farseer with the on-use trinket, and Blood Fury with them",
     "Other cooldowns (Sapper, Goblin Land Mine, Demonic Rune, Major Mana Potion)",
-    "Stormstrike once Windfury Weapon's 1.5s cooldown is back, so its main-hand strike can proc the weapon (and Windfury Totem); the lines below go meanwhile",
+    "Stormstrike once Windfury Weapon's 1.5s cooldown is back, so its main-hand strike can proc the weapon (and Windfury Totem); the lines below go meanwhile, but none of them starts when Stormstrike's cooldown is back within 0.2s (a shorter global cooldown from casting haste would push Stormstrike later)",
     "Fire Nova while Clearcasting is up",
     "Flame Shock when its DoT is down",
     "Earth Shock otherwise",

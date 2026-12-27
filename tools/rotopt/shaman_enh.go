@@ -148,6 +148,17 @@ func (shamanEnh) Knobs() []Knob {
 		// before the next swing either, 4 the totem's cooldown and not within 100 ms before the next
 		// swing.
 		{Name: "stormstrikeTotemGate", Default: 0, Min: 0, Max: 4, Step: 1},
+		// Hold the GCD for Stormstrike: no line below it starts while its cooldown comes back within
+		// this many seconds, 0 never. With casting haste the spell GCD is under 1.5 sec, so a shock or
+		// Fire Nova started just before Stormstrike is back pushes it later every time, and over a
+		// fight that costs a Stormstrike or more.
+		{Name: "stormstrikeCdHold", Default: 0, Min: 0, Max: 1.5, Step: 0.1},
+		// With stormstrikeCdHold: 1 holds the Maelstrom Weapon Lightning Bolt too, 0 lets it go,
+		// since a bolt held at 5 stacks loses the procs meanwhile.
+		{Name: "stormstrikeCdHoldBolt", Default: 1, Min: 0, Max: 1, Step: 1},
+		// With stormstrikeCdHold and stormstrikeWfHold: 1 holds only when Windfury Weapon's cooldown
+		// is back by the time Stormstrike is, since Stormstrike waits for it anyway.
+		{Name: "stormstrikeCdHoldWf", Default: 0, Min: 0, Max: 1, Step: 1},
 	}
 }
 
@@ -287,6 +298,8 @@ func (shamanEnh) Build(k Knobs) *proto.APLRotation {
 		}
 		items = append(items, cast(stormstrike, when, notes))
 	}
+	// The lines from here on are below Stormstrike, and stormstrikeCdHold holds them for it.
+	belowStormstrike := len(items)
 	if k["fireNova"] > 0 && k["fireNovaClearcast"] == 2 {
 		// The sim drops a condition on an aura the build does not have, which would leave
 		// this line casting Fire Nova on cooldown ahead of everything. The false keeps the
@@ -418,6 +431,9 @@ func (shamanEnh) Build(k Knobs) *proto.APLRotation {
 	if maxTalentPoints < 31 {
 		items = append(items, autocastOtherCooldowns(nil, "Racials and trinkets on a free GCD."))
 	}
+	if hold := k["stormstrikeCdHold"]; hold > 0 && maxTalentPoints >= 16 {
+		holdForStormstrike(items[belowStormstrike:], k, lightningBolt)
+	}
 	rot := rotation(items...)
 	if k["prepullTotems"] == 0 {
 		totems = nil
@@ -449,6 +465,35 @@ func (shamanEnh) Build(k Knobs) *proto.APLRotation {
 		rot.PrepullActions = append([]*proto.APLPrepullAction{prepull(shieldID, float64(len(totems))+1.5)}, rot.PrepullActions...)
 	}
 	return rot
+}
+
+// holdForStormstrike adds the stormstrikeCdHold condition to the casts below the Stormstrike line:
+// each goes only while Stormstrike is ready or its cooldown is more than the hold away. While it is
+// ready the lines go as before, so the Windfury Weapon hold (stormstrikeWfIdle 0) still lets them.
+func holdForStormstrike(below []*proto.APLListItem, k Knobs, lightningBolt *proto.ActionID) {
+	toReady := spellTimeToReady(stormstrike)
+	free := or(eq(toReady, seconds(0)), gt(toReady, seconds(k["stormstrikeCdHold"])))
+	if k["stormstrikeCdHoldWf"] == 1 && k["stormstrikeWfHold"] > 0 {
+		// Stormstrike waits for Windfury Weapon's cooldown too, so there is nothing to hold for
+		// while that is further away than Stormstrike's.
+		icd := auraInternalCooldown(rankID(shaman.WindfuryWeaponLevel[:], shaman.WindfuryWeaponSpellId[:]))
+		free = or(eq(toReady, seconds(0)), gt(toReady, seconds(k["stormstrikeCdHold"])), gt(icd, toReady))
+	}
+	for _, item := range below {
+		c, ok := item.Action.Action.(*proto.APLAction_CastSpell)
+		if !ok {
+			continue
+		}
+		if k["stormstrikeCdHoldBolt"] == 0 && c.CastSpell.SpellId.GetSpellId() == lightningBolt.GetSpellId() {
+			continue
+		}
+		if item.Action.Condition == nil {
+			item.Action.Condition = free
+		} else {
+			item.Action.Condition = andAlso(item.Action.Condition, free)
+		}
+		item.Notes += " Not while Stormstrike's cooldown is about to come back."
+	}
 }
 
 // andAlso adds conditions to when, into the same and when it already is one, so the rotation
