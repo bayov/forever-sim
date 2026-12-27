@@ -3428,7 +3428,12 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=19901/zulian-slicer
 	// Chance on hit: Slices the enemy for 72 to 96 Nature damage.
-	itemhelpers.CreateWeaponCoHProcDamage(ZulianSlicer, "Zulian Slicer", 1.2, 467738, core.SpellSchoolNature, 72, 24, 0.35, core.DefenseTypeMelee)
+	// The Forever item casts the original Zulian Slice (24251, ItemEffect 102799), not Season of
+	// Discovery's 467738, and client 1.60.1.71619 dropped its spell power coefficient (1 to 0).
+	itemhelpers.CreateWeaponCoHProcByRuleset(ZulianSlicer, "Zulian Slicer", core.SpellSchoolNature,
+		itemhelpers.WeaponProc{PPM: 1.2, SpellID: 467738, DmgMin: 72, DmgRange: 24},
+		itemhelpers.WeaponProc{PPM: 1.2, SpellID: 24251, DmgMin: 72, DmgRange: 24, NoSpellPower: true},
+		0.35, core.DefenseTypeMelee)
 
 	///////////////////////////////////////////////////////////////////////////
 	//                                 Trinkets

@@ -17,7 +17,9 @@ func CreateWeaponProcDamage(itemId int32, itemName string, ppm float64, spellId 
 
 // WeaponProc is a damage proc's rate, spell and damage, DmgMin to DmgMin + DmgRange. A non-zero
 // ExecuteMultiplier multiplies the damage on a target below 25% health. With NoSelfProc, the
-// proc's own melee hit can't trigger it again.
+// proc's own melee hit can't trigger it again. With NoSpellPower, spell power adds nothing to
+// it, whatever bonus coefficient the item's other ruleset uses (a client EffectBonusCoefficient
+// of 0).
 type WeaponProc struct {
 	PPM               float64
 	SpellID           int32
@@ -25,6 +27,7 @@ type WeaponProc struct {
 	DmgRange          float64
 	ExecuteMultiplier float64
 	NoSelfProc        bool
+	NoSpellPower      bool
 }
 
 // Creates a "Chance on Hit" weapon proc whose damage the Forever client changed: classic and
@@ -61,6 +64,9 @@ func createWeaponProcDamage(itemId int32, itemName string, school core.SpellScho
 			return
 		}
 		ppm, spellId, dmgMin, dmgRange := proc.PPM, proc.SpellID, proc.DmgMin, proc.DmgRange
+		if proc.NoSpellPower {
+			bonusCoef = 0
+		}
 		rollDamage := func(sim *core.Simulation) float64 {
 			dmg := dmgMin + core.TernaryFloat64(dmgRange > 0, sim.RandomFloat(itemName)*dmgRange, 0)
 			if proc.ExecuteMultiplier > 0 && sim.IsExecutePhase25() {
