@@ -1,18 +1,17 @@
 {
  "last": {
-  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
+  "master": "b0fbf9381eb9632daeb2e70c4d6ed98ee460b9fa"
  },
- "last_pass_at": "2026-12-09T17:30:00Z",
- "pass": 133,
+ "last_pass_at": "2026-12-27T17:16:20Z",
+ "pass": 134,
  "result": "findings",
- "note": "5d35304c4 (six log rules: damage-taken Rage all multipliers + mana attackers 0.57, Unbridled Wrath white mask only, Reckless Swings landed HS/Cleave, warrior Flurry per swing, demon melee crit = warlock spell crit) checked, all log-sourced; 1 low finding (notes.md:313 stale). Dec 8 hotfix post read; its shared rows are client_update-20261209-1..4. Blue tracker not read.",
- "client_build": "1.60.1.71346",
+ "note": "b0fbf9381 (71619: Arcanum and Minor Haste casting haste, aura 65 no-stack, Eureka! on Arcane Wrath, Zulian Slice) checked against 71619+hf; 5 new findings (20261227-1 medium: Warchief's Blessing ranged haste; -2..-5 low); 5 resolved. Gate's 1.60.2.71567 is PTR, excluded. Dev notes thread t/2360696 now 404s.",
+ "client_build": "1.60.1.71619",
  "checked_at": "2026-12-09T19:02:49Z",
  "dev_notes_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2360696/10",
+  "url": "https://us.forums.blizzard.com/en/wow/t/2360696",
   "date": "2026-11-04T19:35:16Z",
-  "edited": "2026-11-04T19:35:27Z",
-  "post1_edited": "2026-11-03T03:20:46Z"
+  "note": "thread answers not found on 2026-12-27"
  },
  "hotfixes_seen": {
   "builds": [
@@ -29,22 +28,18 @@
   "tool": "tools/sources/hotfixes.py (fetch --refresh is slow; wago.tools/hotfixes?product=wowf&search=70707+spell pages, newest first, are quicker)",
   "note": "114597/114623/114696 (Dec 4/7 class tuning) checked by the dec7-verify session (findings 20261206-1..4); no shared-mechanic row beyond Trueshot Aura and Hunter's Mark"
  },
- "blue_tracker_seen": "2026-12-07T19:16:00Z",
+ "blue_tracker_seen": "2026-12-27T00:00:00Z",
  "hotfix_post_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/21",
-  "date": "2026-12-09T01:09:16Z",
-  "edited": "2026-12-09T01:09:16Z",
-  "note": "notes dated December 8 (pet hit, pet auto attack -20%, Touch of the Grave 4%, +25% heals/absorbs, weapon-proc fix)"
+  "url": "https://us.forums.blizzard.com/en/wow/t/2403040/29",
+  "date": "2026-12-19T01:17:00Z",
+  "edited": "2026-12-19T01:17:00Z",
+  "note": "notes dated December 18 (camping buffs, creature AP set bonuses on ranged AP); posts 22-29 read"
  },
  "blue_post_seen": {
-  "url": "https://us.forums.blizzard.com/en/wow/t/2438971",
-  "date": "2026-12-04T19:36:21Z",
-  "edited": "2026-12-04T21:11:10Z",
-  "title": "Class Tuning Incoming \u2013 December 4, 7",
-  "reply_seen": {
-   "post_number": 537,
-   "date": "2026-12-04T21:13:46Z",
-   "note": "Garrote typo fix"
-  }
+  "url": "https://us.forums.blizzard.com/en/wow/t/2457893",
+  "date": "2026-12-21T18:54:00Z",
+  "edited": "2026-12-21T18:59:00Z",
+  "title": "Mage Tuning Incoming - December 22",
+  "also_read": "t/2455660 A Letter From the WoW Forever Team (2026-12-19)"
  }
 }

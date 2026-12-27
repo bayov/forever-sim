@@ -4,6 +4,46 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
+### mechanics-20261227-1: Forever's Warchief's Blessing and Might of Stormwind haste ranged attacks too (aura 342); the sim hastes melee and casts only
+- severity: medium (measured: +83.6 DPS, +7.3%, Marksmanship 1140.9 -> 1224.5 and +57.4, +4.9%, Beast Mastery 1165.3 -> 1222.7 with the buff on in an outside-raid fight; 5k iterations, seed 1, paired, master b0fbf9381. No report request applies it: world buffs are off in raid instances)
+- affects: shared raid buffs (sim/core/buffs.go ApplyWarchiefsBlessing); hunters, and any ranged attacker, wherever world buffs work (leveling, outdoor, outside_raid, PvP, user sims)
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1, client 1.60.1.71619: the Forever buffs 1304594 (Warchief's Blessing) and 1304678 (Might of Stormwind) are #0 aura 34 bp 300, #1 aura 342 bp 15, #2 aura 85 bp 10, #3 aura 65 bp 15 (16609 is all dummy auras on Forever). Aura 342 is melee and ranged attack speed, as the sim reads it for Arcanum of Rapidity and Minor Haste (character.go:331-337, RangedSpeedMultiplier). buffs.go:2509-2522 multiplies MeleeSpeedMultiplier by 1.15 and, under Forever, the cast speed; RangedSpeedMultiplier is untouched. The 2026-11-18 log behind the cast speed part showed Lightning Bolt only.
+- proposed fix: under Forever also multiply and divide `PseudoStats.RangedSpeedMultiplier` by 1.15 in ExtraOnGain / ExtraOnExpire ($AUDIT_WORK/mechanics/wcb_ranged_haste.patch, the A/B above). Re-run hunter leveling weights afterwards if they use the buff.
+- needs: orchestrator fix
+
+### mechanics-20261227-2: The aura 65 no-stack rule (43f2904bd) leaves out Spellstone, Nature's Grace and Warchief's Blessing, which still multiply with the other aura 65 effects
+- severity: low (measured, Troll with Berserking: Destruction 1015.83 -> 1014.06 (-0.17%), Balance 978.52 -> 974.72 (-0.39%), Affliction 987.29 unchanged; 10k iterations, seed 1, paired, master b0fbf9381; the main report rows have no second aura 65 source beside these)
+- affects: shared engine and raid buffs (Unit.AddCastSpeedNotStack, buffs.go ApplyWarchiefsBlessing); warlock (Spellstone), druid (Balance, Nature's Grace); Troll race rows of both
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1, client 1.60.1.71619 SpellEffect: Forever Spellstone's haste is aura 65 (1237162 bp 1, 1237164 and 1237165 bp 2, effect 1, "Increase Shadow Dam"; sim spellstoneRanks critOrHast 1 / 2 / 2), Nature's Grace 16886 aura 65 bp 10, Warchief's Blessing 1304594 and Might of Stormwind 1304678 #3 aura 65 bp 15. 43f2904bd says it "carries every aura-65 source the sim has", but sim/warlock/talents.go:155, sim/druid/talents.go:238/244 and sim/core/buffs.go:2514/2520 still call MultiplyCastSpeed, so under Berserking (now not stacking) a Troll keeps Spellstone's 2% or Nature's Grace's 10% on top, and Warchief's Blessing stacks with Berserking, Mind Quickening and the gear 1%. Hand of Edward's Focus (18803, aura 65 bp 100000) also multiplies, but an instant cast comes out the same either way.
+- proposed fix: AddCastSpeedNotStack / RemoveCastSpeedNotStack in those three places under Forever ($AUDIT_WORK/mechanics/aura65_rest_not_stack.patch; gate the druid change on IsForever). The rule itself rests on the aura type's name, A_MOD_CASTING_SPEED_NOT_STACK, not on a Forever log; a Troll's Berserking cast times beside a Spellstone or the gear 1% would confirm it.
+- needs: orchestrator fix
+
+### mechanics-20261227-3: Tier 1 4-piece attack power against a creature type now reaches ranged attack power (aura 131, client 71619 and the Dec 18 hotfix); the sim adds it to melee only
+- severity: low (estimate, not measured: 36 ranged attack power is about 2% of a level 60 hunter's, so about 1% DPS against Beasts; the report's main target has no creature type, so only the race tables' beast target rows of the 5-piece hunters (Beast Mastery, Survival, Lone Wolf) and user sims against Beasts move)
+- affects: hunter (Wildstalker Armor 4P, 1301078, against Beasts); the other classes' Tier 1 4P only through a ranged weapon (warrior and rogue throws)
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1 both ways. Client 1.60.1.71619 adds effect 1, aura 131 (ranged attack power against a creature type) bp 36, to 1301075 / 1301078 / 1301084 / 1301088 / 1301090 / 1301095 beside effect 0 aura 102 (71346 and 71542 had aura 102 alone). Hotfix post t/2403040/29 (December 18): "Fixed a bug preventing some creature-specific Attack Power set bonuses from correctly affecting Ranged Attack Power." sim/hunter/item_sets_pve.go:321-343 adds 36 to the main and off hand attack tables only and its comment says "aura 102, melee only"; the paladin, rogue, warrior and shaman 4Ps (item_sets_pve.go 196 / 414 / 805 / 289) the same.
+- proposed fix: in each Tier 1 4P also add 36 to `AttackTables[target.UnitIndex][proto.CastType_CastTypeRanged].BonusAttackPowerTaken` (the ranged table debuffs.go:1343 already uses), and fix the hunter comment. TASKS.md 2026-12-27 ("Check the 71619 spell changes") already names these rows.
+- needs: worker fix
+
+### mechanics-20261227-4: Power Infusion now also buffs the priest who casts it on someone else (Dec 15 tuning, client 71619 effects 2 and 3); the sim doesn't model the caster's half
+- severity: low (no report request casts Power Infusion on another player; priest__smite carries 10060 but a 1.44 self-PI patch moved it 0.00 DPS, 10k iterations; self-cast stacking is the open part)
+- affects: priest (Power Infusion talent), raid sim (a priest who casts PI on another member)
+- found: 2026-12-27, master b0fbf9381
+- evidence: tier 1. Post t/2403040/26 (December 15): "Power Infusion: This talent now also always applies its effect to the Priest as well as the Priest's target." Client 1.60.1.71619 10060: effects 0 / 1 aura 136 and 79 bp 20 on ImplicitTarget 21 (the target ally), new effects 2 / 3 the same auras on ImplicitTarget 1 (the caster). sim/priest/power_infusion.go puts PowerInfusionAura on the priest only (self-cast), and core's external PI (power_infusions) gives the receiver only; nothing gives a casting priest the 20% when it goes on another. A self-cast now holds both pairs on one unit; whether the server then gives 1.2 or 1.44 is not in the rows.
+- proposed fix: when a modelled priest casts PI on another unit under Forever (ForeverDec15Tuning), activate PowerInfusionAura on the priest too; keep a self-cast at 1.2 (the post's intent) unless a self-cast log shows 1.44.
+- needs: worker fix
+
+### mechanics-20261227-5: notes.md still says Eureka! skips Arcane Wrath, after client 71619 and 1799a38f6 gave it the cost and damage bonus
+- severity: low (stale doc, no number moves)
+- affects: docs (notes.md, Mage); mage
+- found: 2026-12-27, master b0fbf9381
+- evidence: notes.md:334 "Eureka! (Gnome) on Arcane Wrath (sim: no bonus, the client's) ... leaves 1326079 to 1326082 out ... Likely an oversight". Client 1.60.1.71619 1259817 effects 0 / 1 mask 1 4096 -> 36864 (0x8000 added, Arcane Wrath's bit), hotfix post t/2403040/28 (December 17): "Arcane Wrath now correctly benefits from the Gnome racial Eureka!", and racials_forever_eureka.go now lists 1326079-1326082 for cost and direct damage.
+- proposed fix: replace notes.md:334 with a settled line citing the post, client 71619 and 1799a38f6.
+- needs: orchestrator fix
+
 ### mechanics-20261209-1: notes.md still lists the Succubus crit after the Dec 1 hotfix as Need to Verify, citing EV-0081, after 5d35304c4 settled it from the user's logs
 - severity: low (stale doc, no number moves)
 - affects: docs (notes.md); warlock
@@ -19,31 +59,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: 105545876, sim/core/spell_outcome.go:288 routes the totem strike to outcomeMeleeSpecialHitAndCrit (spell_outcome.go:406, in front: crit roll first, then block on the same strike, BlockedCrits). The engine's own comment at :439 says weapon-damage attacks use outcomeMeleeWeaponSpecialHitAndCrit, where a block prevents the crit, and client 70959 made the totem's proc a weapon-damage strike (notes.md, scope check). From behind (every DPS preset) the two functions are identical, so no DPS report number moves. The log ruling (notes.md:67) settles no glance and no dual wield penalty, not the block/crit order.
 - proposed fix: in spell_outcome.go:288 call spell.outcomeMeleeWeaponSpecialHitAndCrit(sim, result, attackTable, countHits) instead of outcomeMeleeSpecialHitAndCrit; or confirm the current choice in the comment.
 - needs: orchestrator fix
-
-### mechanics-20261207-1: notes.md still lists "can Windfury Totem's attack glance?" as To Verify and says the sim lets it glance, after 105545876 settled it
-- severity: low (stale doc, no number moves)
-- affects: docs (notes.md)
-- found: 2026-12-07, master 86100bc47
-- evidence: notes.md:186 "To Verify in-game (user ruling 2026-11-15, kept 2026-11-22): can Windfury Totem's attack glance? The sim swings it as a white main-hand extra swing, so it can glance on a boss like any white swing", while notes.md:67 ("Settled 2026-12-07 ... never glances") and sim/core/spell_outcome.go:284-291 now give it the special table under Forever.
-- proposed fix: delete the To Verify item at notes.md:186 or mark it superseded by the 2026-12-07 settled entry.
-- needs: orchestrator fix
-
-### mechanics-20261206-2: Improved Mind Flay uses the client's 35% at rank 2 where the post says 25%, compounding
-- severity: medium (estimate, not measured: a three-tick Mind Flay at 2/2 sums 4.17 plain ticks at 35% compounding, 4.05 at 35% added, 3.81 at the post's 25% compounding, so Mind Flay damage is 9% above the post's value)
-- affects: priest (Shadow builds with Improved Mind Flay 2/2)
-- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
-- evidence: tier 1 both ways. Push 114623 CurvePoint 241339/241340, curve 83151 (trait 135355 -> 1225139 effect 0): 18/35, was 10/20 in 71309; the post: "18/25% (was 10/20%)". 1225139's effect is a dummy (aura 4), so the client row is only what the tooltip shows and the server holds the value it uses; Blizzard has posted one number and pushed another. The tooltip text, "deals $s1% more damage than its previous instance of damage", reads as compounding (each tick against the tick before), which sim/priest/talents.go:219 does (math.Pow). The sim's use of 35 follows the round's rule that the client row wins; it is right if the server matches its tooltip.
-- proposed fix: none until a Shadow log after Dec 7 at 2/2: the third tick over the first of one Mind Flay is 1.82 (35% compounding), 1.70 (35% added) or 1.56 (25% compounding).
-- 2026-12-09 (pass 132, master cf33db416): client 1.60.1.71346 bakes the push: CurvePoint 241339/241340 (curve 83151) are 18/35. Still the tooltip's row only (dummy effect); no new evidence on the server's value.
-- needs: user ruling (keep 35 until a log, or take the post's 25)
-
-### mechanics-20261206-3: Rogue Dec 7 tuning leaves the attack power shares unscaled; the post's percentages may mean the whole hit
-- severity: medium (estimate, not measured; the AP part is a large share of Eviscerate and Rupture at 60, so the two readings differ by several percent of those spells)
-- affects: rogue (all Forever builds: Eviscerate, Rupture, Garrote, Instant and Deadly Poison)
-- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
-- evidence: tier 1. Push 114623 raises every rank's EffectBasePointsF and EffectPointsPerResource by the post's percent (Eviscerate 96 -> 107, 151 -> 168 a point, +11%; Deadly 23 -> 31, +35%; Instant 88 -> 106, +20%; Garrote 92 -> 109 and Rupture 35 -> 41, 4.73 -> 5.58, +18%) and no coefficient: these spells carry no client AP field (BonusCoefficientFromAP and EffectBonusCoefficient give none), the shares are server side. So the client can't say whether the server scaled them too. Against unscaled: the same round's Summon Hawk had its AP share in a client field ($s4) and push 114597 cut it with the base (5% -> 4%, base x0.75), so where Blizzard could show the share it moved with the damage. For unscaled: the base values alone account for each percent exactly. The sim reads base only (sim/rogue/class_tuning_1207.go, eviscerate.go, rupture.go, garrote.go, poisons.go); 586f25227 scaled both.
-- proposed fix: settle from a log after Dec 7: Eviscerate's 5 point range at a known attack power (base 107 x (1 +- 0.5) + 5 x 168 plus the AP part, unscaled or x1.11). Until then keep base only, the reading the rows support.
-- needs: user ruling
 
 ### mechanics-20261206-4: Righteous Fury's two threat rows multiply (Holy 1.9 x 1.8 = 3.42); confirmed reading, no change
 - severity: low (tank threat only; no DPS request)
@@ -72,15 +87,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - 2026-12-25 (Forever's Warcraft Logs): moot. Healthstones share the full 2 min conjured cooldown (category 1153) with the runes and gems (116 Healthstone and rune pairs in 20 reports, none under 120 s; 25 pairs in raw logs, the shortest 120.8 s), so the 60 s timer does nothing either way (notes.md, the mana gem item).
 - needs: orchestrator fix
 
-### mechanics-20261204-1: Sanctified Judgement still refunds the Benediction-inflated cost Blizzard fixed on December 3
-- severity: low (estimate, not measured: at Benediction 5/5 and Sanctified Judgement 3/3 the refund drops by 5.4 to 10.8 mana a judgement on a 90 mana seal, about 100 to 200 mana in 180 s; Ret DPS moves only where a build runs dry)
-- affects: paladin (Retribution builds with Benediction and Sanctified Judgement: paladin__level_60*, paladin__level_60_shock_ret*, paladin__level_60_sub_holy*)
-- found: 2026-12-04, master bebbff3ab
-- evidence: tier 1, hotfix post t/2403040/18 (notes dated December 3), Retribution: "Fixed an issue where the Sanctified Judgements talent was restoring more Mana than intended when talented into Benediction." Sim: sim/paladin/judgement.go:61-77 `sanctifiedJudgementBase` returns `baseCost * (2 - percent)`, the measured pre-fix bug (60% of 99 = 59.4 on a 90 mana seal at Benediction 5/5). TASKS.md (2026-12-04, "Rule on Sanctified Judgement's refund") tracks it; the post gives no number, and no wago push from 114511 to 114670 touches 1311074.
-- 2026-12-04 (hotfix follow-up, master 39e4bce88): still open; the fixed refund value wants a Ret log after Dec 3 (TASKS.md).
-- proposed fix: under Forever refund a share of the discounted cost, as the Classic branch does (`seal.DefaultCast.Cost`, 60% of 81 = 48.6), or of the base cost (60% of 90 = 54) if a Ret log after Dec 3 shows that; fix the comment at :61-66 and notes.md line 155. The bug is settled by the hotfix (standards 41); only the fixed value wants the log.
-- needs: worker fix
-
 ### mechanics-20261127-1: Talisman of Ascendance's use has no charges in the client (ProcCharges 0 on 28200, Forever 71139 and Classic 1.15.7.61186); the sim ends it at the 6th cast on the tooltip alone, and its comment cites a 6-charge count the tables don't hold
 - severity: high (+13 to +22 DPS, 1.4 to 2.7%, on all 19 wearers if the use runs its 20 s; size of the question, not yet a known error)
 - affects: Affliction, Demonology, Destruction, Destruction Fire warlock (13 builds), Balance (4), Elemental (2): every request wearing 22678
@@ -101,14 +107,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 - 2026-11-26 (pass 107): client 71139 turns every Sayge fortune (23735-23738, 23766-23769) into a dummy aura (EffectAura 4, misc 0); 23768 keeps bp 10. The client no longer carries the effect, so the halving can only be checked in game or in hotfix rows.
 
-### mechanics-20261118-2: The hasted spell GCD tells spells from physical abilities by school, not by the client's damage class, so shouts and aspects keep 1.5s
-- severity: low (estimate, not measured: a warrior's Battle Shout or a hunter's aspect is one or two casts a fight; 0.2s back each under Warchief's Blessing is under 0.05% DPS)
-- affects: shared engine (sim/core/cast.go hasSpellGCD); warriors, hunters, rogues under Warchief's Blessing, Berserking or Wind Blessed cast speed
-- found: 2026-11-18, master a6677362fc
-- evidence: ee35da473 / c2efe4ae3 haste a Forever spell's GCD (1.5 / (1 + cast speed), floor 1s) and say physical abilities keep theirs "as the client's rule has it (melee and ranged damage classes)"; Warchief's Blessing now adds 15% cast speed to every class under Forever. But `hasSpellGCD` excludes any spell with `SpellSchoolNone` or physical school too. Client 70959 SpellCategories.DefenseType (tier 1 data; the rule itself is from the 2026-11-18 log, tier 1, which shows only magic spells against Stormstrike, DefenseType 2): Battle Shout 25289 and Demoralizing Shout 27579, Aspect of the Hawk 25296 / Monkey 13163 / Wild 20190 are 1 (magic), as Earth Shock 10414; Death Wish 12328, Berserker Rage 18499, Slice and Dice 6774, Blade Flurry 13877, Hunter's Mark 1213268 are 0 (none); Stormstrike 17364, Recklessness 13847 are 2 (melee). Under the stated damage-class rule the first group, and maybe the second, would be hasted; the sim hastes neither. The log doesn't show a shout or aspect, so which way the game goes is unverified.
-- proposed fix: a ruling: (a) keep the school test (document it as a sim choice in standards 27), or (b) follow the damage class: haste every spell whose client DefenseType is magic (and decide on none), e.g. a per-spell flag set from the client value instead of `SpellSchoolNone`. A log of a warrior or hunter under Warchief's Blessing casting Battle Shout or an aspect settles it.
-- needs: user ruling
-
 ### mechanics-20261104-1: Client 70790 carries the November 2 druid values; the sim's "about 25% / 40%" scales differ from them, Ferocious Bite's Energy part most
 - severity: low (estimated, not measured: under 0.5% on the cat presets, under 0.1% on Balance)
 - affects: druid (Feral cat presets, Balance)
@@ -120,6 +118,53 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-05 (pass 67, master a07941531): the Energy part is fixed. ff56f8ddc takes 0.7 / 1.2 / 1.8 / 2.5 / 3.1 / 3.3 a point of extra Energy under Forever (`ferocious_bite.go` foreverDmgPerEnergy), which matches 70790 SpellEffect #1 of 1328618 / 22568 / 22827 / 22828 / 22829 / 31018 (bp 70 / 120 / 180 / 250 / 310 / 330, tier 1). Still open: the base and per combo point parts (sim 1.25 x 147 = 183.75 against 181 at r6, and the other ranks), Starfire's growth a level (3.36 against 3.4) and the stale "None of it is in the client" comment in `tuning_70753.go`.
 
 ## Resolved
+
+### mechanics-20261207-1: notes.md still lists "can Windfury Totem's attack glance?" as To Verify and says the sim lets it glance, after 105545876 settled it
+- severity: low (stale doc, no number moves)
+- affects: docs (notes.md)
+- found: 2026-12-07, master 86100bc47
+- evidence: notes.md:186 "To Verify in-game (user ruling 2026-11-15, kept 2026-11-22): can Windfury Totem's attack glance? The sim swings it as a white main-hand extra swing, so it can glance on a boss like any white swing", while notes.md:67 ("Settled 2026-12-07 ... never glances") and sim/core/spell_outcome.go:284-291 now give it the special table under Forever.
+- proposed fix: delete the To Verify item at notes.md:186 or mark it superseded by the 2026-12-07 settled entry.
+- needs: orchestrator fix
+- resolved: 2026-12-27, b2875b804 (notes.md marks the To Verify item superseded by the 2026-12-07 settled entry)
+
+### mechanics-20261206-2: Improved Mind Flay uses the client's 35% at rank 2 where the post says 25%, compounding
+- severity: medium (estimate, not measured: a three-tick Mind Flay at 2/2 sums 4.17 plain ticks at 35% compounding, 4.05 at 35% added, 3.81 at the post's 25% compounding, so Mind Flay damage is 9% above the post's value)
+- affects: priest (Shadow builds with Improved Mind Flay 2/2)
+- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
+- evidence: tier 1 both ways. Push 114623 CurvePoint 241339/241340, curve 83151 (trait 135355 -> 1225139 effect 0): 18/35, was 10/20 in 71309; the post: "18/25% (was 10/20%)". 1225139's effect is a dummy (aura 4), so the client row is only what the tooltip shows and the server holds the value it uses; Blizzard has posted one number and pushed another. The tooltip text, "deals $s1% more damage than its previous instance of damage", reads as compounding (each tick against the tick before), which sim/priest/talents.go:219 does (math.Pow). The sim's use of 35 follows the round's rule that the client row wins; it is right if the server matches its tooltip.
+- proposed fix: none until a Shadow log after Dec 7 at 2/2: the third tick over the first of one Mind Flay is 1.82 (35% compounding), 1.70 (35% added) or 1.56 (25% compounding).
+- 2026-12-09 (pass 132, master cf33db416): client 1.60.1.71346 bakes the push: CurvePoint 241339/241340 (curve 83151) are 18/35. Still the tooltip's row only (dummy effect); no new evidence on the server's value.
+- needs: user ruling (keep 35 until a log, or take the post's 25)
+- resolved: 2026-12-27, aa459da50 (notes.md settled 2026-12-23 from Forever's Warcraft Logs: third tick / first reads 1.811 from Dec 5, 35% compounding as the sim has it; no code change)
+
+### mechanics-20261206-3: Rogue Dec 7 tuning leaves the attack power shares unscaled; the post's percentages may mean the whole hit
+- severity: medium (estimate, not measured; the AP part is a large share of Eviscerate and Rupture at 60, so the two readings differ by several percent of those spells)
+- affects: rogue (all Forever builds: Eviscerate, Rupture, Garrote, Instant and Deadly Poison)
+- found: 2026-12-06, claude/dec7-verify-1206 427c661b3
+- evidence: tier 1. Push 114623 raises every rank's EffectBasePointsF and EffectPointsPerResource by the post's percent (Eviscerate 96 -> 107, 151 -> 168 a point, +11%; Deadly 23 -> 31, +35%; Instant 88 -> 106, +20%; Garrote 92 -> 109 and Rupture 35 -> 41, 4.73 -> 5.58, +18%) and no coefficient: these spells carry no client AP field (BonusCoefficientFromAP and EffectBonusCoefficient give none), the shares are server side. So the client can't say whether the server scaled them too. Against unscaled: the same round's Summon Hawk had its AP share in a client field ($s4) and push 114597 cut it with the base (5% -> 4%, base x0.75), so where Blizzard could show the share it moved with the damage. For unscaled: the base values alone account for each percent exactly. The sim reads base only (sim/rogue/class_tuning_1207.go, eviscerate.go, rupture.go, garrote.go, poisons.go); 586f25227 scaled both.
+- proposed fix: settle from a log after Dec 7: Eviscerate's 5 point range at a known attack power (base 107 x (1 +- 0.5) + 5 x 168 plus the AP part, unscaled or x1.11). Until then keep base only, the reading the rows support.
+- needs: user ruling
+- resolved: 2026-12-27, 48de4da6f (Forever's Warcraft Logs, 2026-12-21: the server raised the poisons', Garrote's and Rupture's attack power shares with their damage, and the sim scales them)
+
+### mechanics-20261204-1: Sanctified Judgement still refunds the Benediction-inflated cost Blizzard fixed on December 3
+- severity: low (estimate, not measured: at Benediction 5/5 and Sanctified Judgement 3/3 the refund drops by 5.4 to 10.8 mana a judgement on a 90 mana seal, about 100 to 200 mana in 180 s; Ret DPS moves only where a build runs dry)
+- affects: paladin (Retribution builds with Benediction and Sanctified Judgement: paladin__level_60*, paladin__level_60_shock_ret*, paladin__level_60_sub_holy*)
+- found: 2026-12-04, master bebbff3ab
+- evidence: tier 1, hotfix post t/2403040/18 (notes dated December 3), Retribution: "Fixed an issue where the Sanctified Judgements talent was restoring more Mana than intended when talented into Benediction." Sim: sim/paladin/judgement.go:61-77 `sanctifiedJudgementBase` returns `baseCost * (2 - percent)`, the measured pre-fix bug (60% of 99 = 59.4 on a 90 mana seal at Benediction 5/5). TASKS.md (2026-12-04, "Rule on Sanctified Judgement's refund") tracks it; the post gives no number, and no wago push from 114511 to 114670 touches 1311074.
+- 2026-12-04 (hotfix follow-up, master 39e4bce88): still open; the fixed refund value wants a Ret log after Dec 3 (TASKS.md).
+- proposed fix: under Forever refund a share of the discounted cost, as the Classic branch does (`seal.DefaultCast.Cost`, 60% of 81 = 48.6), or of the base cost (60% of 90 = 54) if a Ret log after Dec 3 shows that; fix the comment at :61-66 and notes.md line 155. The bug is settled by the hotfix (standards 41); only the fixed value wants the log.
+- needs: worker fix
+- resolved: 2026-12-27, 18a4b13be (user ruling 2026-12-26 from Forever's Warcraft Logs and raw logs: under Forever the refund is the share of the discounted cost, seal.Cost.GetCurrentCost())
+
+### mechanics-20261118-2: The hasted spell GCD tells spells from physical abilities by school, not by the client's damage class, so shouts and aspects keep 1.5s
+- severity: low (estimate, not measured: a warrior's Battle Shout or a hunter's aspect is one or two casts a fight; 0.2s back each under Warchief's Blessing is under 0.05% DPS)
+- affects: shared engine (sim/core/cast.go hasSpellGCD); warriors, hunters, rogues under Warchief's Blessing, Berserking or Wind Blessed cast speed
+- found: 2026-11-18, master a6677362fc
+- evidence: ee35da473 / c2efe4ae3 haste a Forever spell's GCD (1.5 / (1 + cast speed), floor 1s) and say physical abilities keep theirs "as the client's rule has it (melee and ranged damage classes)"; Warchief's Blessing now adds 15% cast speed to every class under Forever. But `hasSpellGCD` excludes any spell with `SpellSchoolNone` or physical school too. Client 70959 SpellCategories.DefenseType (tier 1 data; the rule itself is from the 2026-11-18 log, tier 1, which shows only magic spells against Stormstrike, DefenseType 2): Battle Shout 25289 and Demoralizing Shout 27579, Aspect of the Hawk 25296 / Monkey 13163 / Wild 20190 are 1 (magic), as Earth Shock 10414; Death Wish 12328, Berserker Rage 18499, Slice and Dice 6774, Blade Flurry 13877, Hunter's Mark 1213268 are 0 (none); Stormstrike 17364, Recklessness 13847 are 2 (melee). Under the stated damage-class rule the first group, and maybe the second, would be hasted; the sim hastes neither. The log doesn't show a shout or aspect, so which way the game goes is unverified.
+- proposed fix: a ruling: (a) keep the school test (document it as a sim choice in standards 27), or (b) follow the damage class: haste every spell whose client DefenseType is magic (and decide on none), e.g. a per-spell flag set from the client value instead of `SpellSchoolNone`. A log of a warrior or hunter under Warchief's Blessing casting Battle Shout or an aspect settles it.
+- needs: user ruling
+- resolved: 2026-12-27, 051386411 (user ruling 2026-12-23 from Forever's Warcraft Logs: buffs the client makes magic, aspects and Hunter's Mark included, get a hasted GCD through SpellFlagMagicGCD; shouts, shots and forms keep 1.5 s)
 
 ### mechanics-20261206-1: Hotfix push 114623 doubles Dual Wield Specialization to 50/100% off-hand damage; the post doesn't list it and the sim kept 25/50%
 - severity: high (Combat goldens +6.9% DPS: TestCombatSinisterStrike 638.9 -> 683.0, Combat Daggers moves too; Mutilate builds take no points)

@@ -1,11 +1,11 @@
 {
  "last": {
-  "master": "bdc5bc098fb5b754bf01ef07fd9d4044be4b0413"
+  "master": "b0fbf9381eb9632daeb2e70c4d6ed98ee460b9fa"
  },
- "last_pass_at": "2026-12-09T07:00:40Z",
- "client_build": "1.60.1.71346",
+ "last_pass_at": "2026-12-27T17:11:09Z",
+ "client_build": "1.60.1.71619",
  "result": "findings",
- "note": "71346: client copy of the Dec 7 tuning pushes (all landed) plus Dec 7 talent-node removals (none in the sim). Dec 8 hotfix (server): pet auto -20% (20261209-1, high, BM -5.3%), pet hit (-2), Summon Hawk partial revert (-3), Touch of the Grave 4% (-4).",
- "pass": 20,
+ "note": "71542 and 71619 (PTR 1.60.2.71567 left out): client copies of the Dec 1-22 hotfixes, every preset-relevant number already on master. Dec 17 Tier 1 4P ranged AP vs. creature type missing for hunters (20261227-1, low); Dec 23 pets share creature-type AP/SP missing (-2, low). Five older findings resolved.",
+ "pass": 21,
  "checked_at": "2026-12-09T19:02:49Z"
 }

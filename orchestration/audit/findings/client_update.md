@@ -4,13 +4,21 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### client_update-20261209-1: Blizzard's Dec 8 hotfix cuts pet auto attack damage by 20%; the sim's pet swings are fit to logs from before the fix
-- severity: high (measured: hunter__beast-mastery -5.31%, survival -2.57%, marksmanship -1.95%; warlock__demonology -1.11%, warlock__destruction -1.00%; lone-wolf 0)
-- affects: every hunter request with a pet, warlock requests with a demon (Succubus, Voidwalker); `sim/hunter/pet.go`, `sim/warlock/pet.go`
-- found: 2026-12-09, master cf33db4164
-- evidence: Blizzard hotfixes December 8 (t/2403040 post 21, Kaivax 2026-12-09 01:09 UTC, tier 1), Hunter and Warlock: "Pet auto attack damage reduced by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase to the damage they dealt." Server side (client 71346 has no pet change). `sim/hunter/pet.go:178-190`: the swing is wowsims/forever's fit to logged Cat swings (71d4f46012, user ruling 2026-11-01), so it carries the bug; `sim/warlock/pet.go:48-57` Sayaad / Voidwalker swings likewise from pre-fix logs. Sized with a scratch CLI that multiplies every pet's main-hand auto damage (weapon and attack power part) by 0.8 (`sim/core/attack.go` MH ApplyEffects), `dps_beforeafter.sh`, 180 s, 20k iterations, seeds 1 and 1000003; table in `reports/client_update.md`. Ledger SHR-HF-25.
-- proposed fix: under Forever, x0.8 on hunter-pet and demon auto attack damage (the whole swing, attack power included, as Blizzard words it), with a test; whether the hawk (HUN-HF-19) shares it is unknown. A post-12-08 pet log would confirm the factor.
-- needs: worker fix (a Blizzard note; retires the pre-fix fit for the level 60 numbers, standards 41)
+### client_update-20261227-1: Wildstalker Armor's 4-piece 36 attack power against Beasts now counts for shots (Dec 17); the sim gives it to melee only
+- severity: low (estimate, not measured: 36 ranged attack power is about 1.5-2% of a level 60 hunter's, so under 1% of hunter DPS, and only against Beasts; the report's requests have no creature type, and the race tables' Beast target moves every race alike)
+- affects: hunter requests with 4 or more Wildstalker pieces (beast-mastery, survival and lone-wolf wear 5) against a Beast target; `sim/hunter/item_sets_pve.go`
+- found: 2026-12-27, master b0fbf9381
+- evidence: client 71619 (`db2diff.py 71542 71619`, Hunter): 1301078 "Item - Tier 1 - Hunter 4P Bonus - AP vs. Beasts" gains effect 1 (SpellEffect 1380440, aura 131 ranged AP vs. creature, bp 36, misc 1 = Beast) beside effect 0 (aura 102, melee). foreverchanges.pro, hotfix of December 17 (server data, then the client): "For hunters, Wildstalker Armor's bonus against Beasts now counts for their shots"; it adds that Blizzard's notes later named the fix. `sim/hunter/item_sets_pve.go:321-335` adds 36 to `BonusAttackPowerTaken` of the MainHand and OffHand attack tables only, so the ranged attack table gets nothing. The other five Tier 1 sets (druid, paladin, rogue, shaman, warrior) gain the same aura 131, which none of them uses. Ledger HUN-HF-22.
+- proposed fix: under Forever also add 36 to the hunter's `CastType_CastTypeRanged` attack table against Beasts (and the pet's, see client_update-20261227-2), with a test.
+- needs: worker fix
+
+### client_update-20261227-2: Pets and the Summon Hawk hawk share the master's attack power (and demons its spell damage) against a creature type since Dec 23; the sim's pets get none
+- severity: low (estimate, not measured: only against a typed target; with the Tier 1 4-piece 36 AP against Beasts, a few tenths of a percent of pet damage for Beast targets; Beastslayer scopes, Argent Avenger or Blessed Wizard Oil against Undead would add more, and no request wears those)
+- affects: hunter pets and the hawk, warlock demons, against a typed target (race tables' Beast and Elemental columns, any user sim with a mob type); `sim/hunter/pet.go`, `sim/hunter/summon_hawk.go`, `sim/warlock/pet.go`
+- found: 2026-12-27, master b0fbf9381
+- evidence: foreverchanges.pro, hotfix of December 23 (server cache for client 71619, US 01:15 UTC, EU 04:48 UTC; no Blizzard note): "Hunter and warlock pets, and the hawk of the hunter talent Summon Hawk, now share their master's attack power against a type of creature ... Warlock pets also share their master's spell damage against a type of creature"; Hunter Pet Scaling, Warlock Pet Scaling and the hawk's scaling gain eight effects, one per creature type, with no amount (the server fills in the master's bonus). Server data (data_sources.md, "Which source wins"), so not ambiguous. In the sim, creature-type bonuses go into the owner's attack tables (`BonusAttackPowerTaken`, e.g. `sim/hunter/item_sets_pve.go:331-333`), and no pet code reads them. Ledger SHR-HF-55.
+- proposed fix: under Forever, when a pet or the hawk is created, copy the owner's per-target `BonusAttackPowerTaken` (and, for demons, `BonusSpellDamageTaken` or the sim's per-mob-type spell damage) into the pet's attack tables, at the share the pet takes of the rest of its master's attack power if the server applies one (unknown; a typed-target pet log would tell).
+- needs: worker fix
 
 ### client_update-20261209-2: Hunter pets' hit now comes from the hunter's ranged hit chance (Dec 8); the sim excludes ranged-only hit and gives 17/8 of it as spell hit
 - severity: medium (estimate, not measured: the direction is unclear. Blizzard says pets "were gaining too much hit chance"; if the 17/8 spell hit is what went, Lightning Breath and other pet spells miss more; if ranged-only hit such as Biznick's Accurascope 3% now reaches the pet, melee hit rises)
@@ -26,23 +34,8 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - found: 2026-12-09, master cf33db4164
 - evidence: Blizzard hotfixes December 8 (t/2403040 post 21, tier 1): "Fixed an issue where Summon Hawk's damage was previously reduced by too much." Client 71346 still carries the Dec 7 rows (1293241/1293525/1293526/1293527 effect 0 base 24/35/64/81, effect 3 share 4), which the sim has (`sim/hunter/summon_hawk.go:25` 0.04, `forever_tuning_1204_test.go:96-105`). No number given. Ledger HUN-HF-19.
 - proposed fix: find the new values in wago.tools hotfix rows (product wowf, pushes after 114804, SpellEffect rows 1313789/1314233/1314236/1314239/1314335-8) or the next client build; until then leave the Dec 7 values.
+- update 2026-12-27 (pass 21, master b0fbf9381): clients 71542 and 71619 still carry the Dec 7 rows (1293527 effect 0 base 81, effect 3 share 4), and foreverchanges lists no Summon Hawk number through Dec 23; the hawk's swing is now fit to post-Dec 6 logs (`summon_hawk.go:40-64`). The dive bomb's revert amount is still unknown.
 - needs: worker fix (number first)
-
-### client_update-20261209-4: Touch of the Grave drains 4% of max health since Dec 8; the sim still drains 5%
-- severity: low (estimate, not measured: 20% of the drain, a few DPS on Undead requests; it undoes the gain from the Dec 1 Stamina hotfix that fairness-20261203-3 measured, so Undead race picks may move back)
-- affects: Undead requests; fairness-20261203-3
-- found: 2026-12-09, master cf33db4164
-- evidence: Blizzard hotfixes December 8 (t/2403040 post 21, Races, tier 1): "Touch of the Grave now does 4% of the Undead's maximum health as damage (was 5%) ... making the damage dealt the same as before". `sim/core/racials_forever.go:630` `character.MaxHealth() * 0.05`. Ledger SHR-HF-26.
-- proposed fix: under Forever, 0.04 (keep the heal; only healing grows); re-run the fairness race swap afterwards.
-- needs: worker fix
-
-### client_update-20261126-2: Demons' melee crit was 0% until Blizzard's November 25 hotfix; the sim's 0.7% comes from those pre-fix logs, and the Succubus crit fix has no number
-- severity: medium (estimate, not measured: a Succubus melee crit moving from 0.7% to about 5% or to the warlock's crit is several percent more pet melee damage on 7 warlock requests that summon a Succubus; the "5% higher crit" fix pulls the other way on whichever crit it means; net under 1% of warlock DPS, sign unclear)
-- affects: warlock (the 7 tools/dps_report/req/warlock__*.json requests with `"summon": "Succubus"`; any demon build)
-- found: 2026-11-26, master bfbee78fcc
-- evidence: Blizzard hotfixes November 25 (t/2403040 post 16, tier 1), Warlock: "Fixed an issue where pets had 0% critical strike chance on melee basic attacks." and "Fixed an issue where Succubus and Incubus had 5% higher critical strike chance than intended." `sim/warlock/pet.go:258-283`: `demonMeleeCritPercent = 0.7` from wowsims/forever EV-0081 (three level 30 Succubus logs, 12 crits in 1,718 swings), adopted by the user's ruling of 2026-11-25; those logs predate the fix, so they measured the bug. Lash of Pain's 6.3% beside the warlock's 4.58% spell crit may be what the second line trims. Ledger WL-HF-07, WL-HF-08. Server side (nothing in client 71139).
-- proposed fix: the hotfix retires the 0.7% (standards 41: a Blizzard note settles it without a ruling) but gives no new value. Get a post-11-25 Succubus log (log-audit) for melee and Lash of Pain crit; until then, the closest reading is the demon's own base melee crit (about 5%) for melee and the warlock's spell crit with no extra for Lash of Pain. Size with `dps_beforeafter.sh` on the Succubus requests.
-- needs: worker fix (verify the number first)
 
 ### client_update-20261120-1: Execute's cast spell becomes Always Hit and suppresses procs in 71037; the sim's "avoided Execute keeps its extra rage" may no longer hold
 - severity: low until verified (an estimate: if the extra rage is now spent on every Execute, Fury and Arms in execute phase lose a little rage on the 5-8% of Executes that are dodged or missed; well under 0.5%)
@@ -62,15 +55,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-20 (pass 15, master e6eaa94706): not fixed. Client 71037 puts the proc spells 8516/10608/10610 in a new category 2619 "Windfury Totem Attack" with a 100 ms category cooldown (the 100 ms the sim has, SHR-HF-04). Blizzard's 11-17 hotfix (post 12) adds that Windfury Totem attacks no longer cost the shaman a Flurry stack, filed as mechanics-20261118-1.
 - needs: worker fix
 
-### client_update-20261117-2: Heroic Strike and Cleave still spend Flurry stacks; Blizzard's 11-16 hotfix says they no longer do
-- severity: medium (estimate, not measured: Fury presets that queue Heroic Strike every swing lose a Flurry stack per strike in the sim; about 1% on dual-wield Fury is plausible)
-- affects: warrior Fury and Arms with Flurry (every warrior request that queues Heroic Strike or Cleave)
-- found: 2026-11-17, master 5f20dfdf4c
-- evidence: Blizzard 11-16 (t/2403040/11, posted 2026-11-17 02:17 UTC): "Fury: Fixed an issue where Flurry stacks were consumed by Cleave or Heroic Strike." `sim/warrior/talents.go:412-418` (makeFlurryConsumptionTrigger) removes a stack on any ProcMaskMeleeWhiteHit, which includes Heroic Strike and Cleave; ad1d7f469 kept that on wowsims/forever's EV-0138 log, build 70938, recorded 2026-11-16, before the hotfix was posted. Push 114097's ProcTypeMask 20 on Flurry 12966 does not settle it either way. Ledger WAR-HF-02.
-- proposed fix: under Forever, only true white swings spend a Flurry stack; confirm with a warrior log after 2026-11-17 if one exists, then size with `dps_beforeafter.sh` on the warrior requests.
-- update 2026-11-20 (pass 15): client 71037 carries push 114097 (Flurry 12966 ProcTypeMask_0 4 -> 20); no new evidence on which abilities spend a stack. Not fixed on master.
-- needs: worker fix
-
 ### client_update-20261117-4: The 11-13 item stat corrections are in client 70959 but not in the db
 - severity: low (gear search only; no request or preset wears these items)
 - affects: Darkspear Signet 272068-71, Bad Hat 260212, Channeler's Ring 272406, Blessed Band of Light 272407, Souvenir Sea Shell 274749, Militant's Band 271913/5, Pristine Scorpid Leggings 252606, the Premier PvP mail pieces
@@ -78,6 +62,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: `items_diff.py 70938 70959`: Darkspear Signet StatPercentEditor_1 4316 -> 2000/1764/2142 (Mp5); `assets/database/db.json` still has 272068 at 9 Mp5 (expect about 4). Bad Hat bonusStat_4 88 removed, Channeler's Ring bonusStat_2 6 -> 45, Blessed Band bonusStat_4 31 removed. Blizzard 11-13 items section names the same corrections. Ledger SHR-U-24.
 - proposed fix: re-pull the client items for 70959 (`update-sources`) and regenerate the db (together with client_update-20261110-2).
 - update 2026-11-20 (pass 15, master e6eaa94706): still not in the db. Client 71037 adds more (`items_diff.py 70959 71037`, Blizzard 11-17 items): Whiteout Staff 19101 and Crackling Staff 19102 now the same stats (Crackling bonusStat_2 45 -> 7), Onyxia Blood Talisman 18406, Old Guard Retaliator 208222 (quality 2 -> 3), Spiritcaller Kilt/Gloves/Mantle/Boots 276538-41 gain stats, and 74 new ilvl 55-66 dungeon set pieces (Feralheart 226815-22, Darkmantle, Heroism, Beastmaster's, Deathmist, Soulforge, The Five Thunders). No request wears any of them. Ledger SHR-U-25.
+- update 2026-12-27 (pass 21, master b0fbf9381): partly fixed. db.json now gives Darkspear Signet 272068 4 Mp5; Weakness Analyzer 272438 still 18 spell power and Serenity Field 272439 7 / 14 (client_update-20261110-2).
 - needs: orchestrator fix
 
 ### client_update-20261110-2: Three ilvl 65 trinkets lose stats and Flamebreak Talisman's use weakens in 70888; the db still has the old values
@@ -106,6 +91,45 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: verify (combat log)
 - 2026-10-30: the 70707 port (client_update-20261030-1) kept the sim's five missiles in half the time.
 
+## Resolved
+
+### client_update-20261209-1: Blizzard's Dec 8 hotfix cuts pet auto attack damage by 20%; the sim's pet swings are fit to logs from before the fix
+- severity: high (measured: hunter__beast-mastery -5.31%, survival -2.57%, marksmanship -1.95%; warlock__demonology -1.11%, warlock__destruction -1.00%; lone-wolf 0)
+- affects: every hunter request with a pet, warlock requests with a demon (Succubus, Voidwalker); `sim/hunter/pet.go`, `sim/warlock/pet.go`
+- found: 2026-12-09, master cf33db4164
+- evidence: Blizzard hotfixes December 8 (t/2403040 post 21, Kaivax 2026-12-09 01:09 UTC, tier 1), Hunter and Warlock: "Pet auto attack damage reduced by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase to the damage they dealt." Server side (client 71346 has no pet change). `sim/hunter/pet.go:178-190`: the swing is wowsims/forever's fit to logged Cat swings (71d4f46012, user ruling 2026-11-01), so it carries the bug; `sim/warlock/pet.go:48-57` Sayaad / Voidwalker swings likewise from pre-fix logs. Sized with a scratch CLI that multiplies every pet's main-hand auto damage (weapon and attack power part) by 0.8 (`sim/core/attack.go` MH ApplyEffects), `dps_beforeafter.sh`, 180 s, 20k iterations, seeds 1 and 1000003; table in `reports/client_update.md`. Ledger SHR-HF-25.
+- proposed fix: under Forever, x0.8 on hunter-pet and demon auto attack damage (the whole swing, attack power included, as Blizzard words it), with a test; whether the hawk (HUN-HF-19) shares it is unknown. A post-12-08 pet log would confirm the factor.
+- needs: worker fix (a Blizzard note; retires the pre-fix fit for the level 60 numbers, standards 41)
+- resolved: 2026-12-27 (pass 21), 2ceb89b47 (2026-12-09) with push 114915's -17%: `ForeverPetAutoAttackMultiplier = 0.83` (`sim/hunter/pet.go:171-173`) and `ForeverDemonAutoAttackHotfix = 0.83` (`sim/warlock/pet.go:233`).
+
+### client_update-20261209-4: Touch of the Grave drains 4% of max health since Dec 8; the sim still drains 5%
+- severity: low (estimate, not measured: 20% of the drain, a few DPS on Undead requests; it undoes the gain from the Dec 1 Stamina hotfix that fairness-20261203-3 measured, so Undead race picks may move back)
+- affects: Undead requests; fairness-20261203-3
+- found: 2026-12-09, master cf33db4164
+- evidence: Blizzard hotfixes December 8 (t/2403040 post 21, Races, tier 1): "Touch of the Grave now does 4% of the Undead's maximum health as damage (was 5%) ... making the damage dealt the same as before". `sim/core/racials_forever.go:630` `character.MaxHealth() * 0.05`. Ledger SHR-HF-26.
+- proposed fix: under Forever, 0.04 (keep the heal; only healing grows); re-run the fairness race swap afterwards.
+- needs: worker fix
+- resolved: 2026-12-27 (pass 21), 2ceb89b47 (2026-12-09): `character.MaxHealth() * 0.04` (`sim/core/racials_forever.go:660`). Client 71542 writes the 4% into the tooltip (1260189, 1260201; ledger SHR-71542-01).
+
+### client_update-20261126-2: Demons' melee crit was 0% until Blizzard's November 25 hotfix; the sim's 0.7% comes from those pre-fix logs, and the Succubus crit fix has no number
+- severity: medium (estimate, not measured: a Succubus melee crit moving from 0.7% to about 5% or to the warlock's crit is several percent more pet melee damage on 7 warlock requests that summon a Succubus; the "5% higher crit" fix pulls the other way on whichever crit it means; net under 1% of warlock DPS, sign unclear)
+- affects: warlock (the 7 tools/dps_report/req/warlock__*.json requests with `"summon": "Succubus"`; any demon build)
+- found: 2026-11-26, master bfbee78fcc
+- evidence: Blizzard hotfixes November 25 (t/2403040 post 16, tier 1), Warlock: "Fixed an issue where pets had 0% critical strike chance on melee basic attacks." and "Fixed an issue where Succubus and Incubus had 5% higher critical strike chance than intended." `sim/warlock/pet.go:258-283`: `demonMeleeCritPercent = 0.7` from wowsims/forever EV-0081 (three level 30 Succubus logs, 12 crits in 1,718 swings), adopted by the user's ruling of 2026-11-25; those logs predate the fix, so they measured the bug. Lash of Pain's 6.3% beside the warlock's 4.58% spell crit may be what the second line trims. Ledger WL-HF-07, WL-HF-08. Server side (nothing in client 71139).
+- proposed fix: the hotfix retires the 0.7% (standards 41: a Blizzard note settles it without a ruling) but gives no new value. Get a post-11-25 Succubus log (log-audit) for melee and Lash of Pain crit; until then, the closest reading is the demon's own base melee crit (about 5%) for melee and the warlock's spell crit with no extra for Lash of Pain. Size with `dps_beforeafter.sh` on the Succubus requests.
+- needs: worker fix (verify the number first)
+- resolved: 2026-12-27 (pass 21), 5d35304c4: demons take the warlock's spell crit as melee and spell crit, from the user's post-hotfix logs (Succubus 10.28% of 2,888 swings), `sim/warlock/pet.go:340-369`.
+
+### client_update-20261117-2: Heroic Strike and Cleave still spend Flurry stacks; Blizzard's 11-16 hotfix says they no longer do
+- severity: medium (estimate, not measured: Fury presets that queue Heroic Strike every swing lose a Flurry stack per strike in the sim; about 1% on dual-wield Fury is plausible)
+- affects: warrior Fury and Arms with Flurry (every warrior request that queues Heroic Strike or Cleave)
+- found: 2026-11-17, master 5f20dfdf4c
+- evidence: Blizzard 11-16 (t/2403040/11, posted 2026-11-17 02:17 UTC): "Fury: Fixed an issue where Flurry stacks were consumed by Cleave or Heroic Strike." `sim/warrior/talents.go:412-418` (makeFlurryConsumptionTrigger) removes a stack on any ProcMaskMeleeWhiteHit, which includes Heroic Strike and Cleave; ad1d7f469 kept that on wowsims/forever's EV-0138 log, build 70938, recorded 2026-11-16, before the hotfix was posted. Push 114097's ProcTypeMask 20 on Flurry 12966 does not settle it either way. Ledger WAR-HF-02.
+- proposed fix: under Forever, only true white swings spend a Flurry stack; confirm with a warrior log after 2026-11-17 if one exists, then size with `dps_beforeafter.sh` on the warrior requests.
+- update 2026-11-20 (pass 15): client 71037 carries push 114097 (Flurry 12966 ProcTypeMask_0 4 -> 20); no new evidence on which abilities spend a stack. Not fixed on master.
+- needs: worker fix
+- resolved: 2026-12-27 (pass 21), settled by the user's ruling of 2026-11-22 (a rule measured from a Forever log after the hotfix wins): a queued Heroic Strike or Cleave spends one charge a cast, `sim/warrior/talents.go:491-510`.
+
 ### client_update-20261030-4: Fengus' Ferocity has only dummy effects in 70707
 - severity: low (no report request uses Dire Maul world buffs)
 - affects: any build that turns on Fengus' Ferocity
@@ -115,8 +139,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - update 2026-11-24 (pass 16): Blizzard's November 23 hotfix fixes it "granting twice as much Spell Power as intended", and foreverchanges.pro (71091, "Found in the game") reads 115 spell damage and healing (was 230) with 200 AP unchanged, so the buff is live. In flight on `forever-update/2026-11-24-71091` (3f1c2708d: 115 spell damage and healing under Forever). Ledger SHR-HF-07.
 - update 2026-11-26 (pass 18, master bfbee78fcc): client 71139 now carries the halving (22817 and 1304759 effects 2-3 230 -> 115 spell power). Still not on master: the fix (3f1c2708d) sits on `forever-update/2026-11-24-71091`, unmerged; `sim/core/buffs.go` ApplyFengusFerocity gives 200 AP and no spell power.
 - needs: verify (in game)
-
-## Resolved
+- resolved: 2026-12-27 (pass 21): the buff is live (foreverchanges 71091) and master gives 200 AP, 200 RAP and 115 spell power under Forever (`sim/core/buffs.go` ApplyFengusFerocity, around line 2540).
 
 ### client_update-20261126-1: Summoned Hawks get about 5% more crit since Blizzard's November 25 hotfix; the sim keeps the pre-fix log value
 - severity: medium (estimate, not measured: a hawk crit chance 5 points higher is roughly +3-4% hawk damage; with hawks a sizable share of a hawk build's damage that is about +0.3-1% on those requests)

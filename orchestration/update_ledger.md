@@ -41,17 +41,17 @@ Every change announced for the WoW Forever beta, from build 1.60.1.70009 (the fi
 
 | Class / system | Rows | Landed | In flight | Missing | Partial | Wrong | Not simulated on purpose | Ambiguous | n/a | Other |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Warrior | 90 | 54 | 0 | 2 | 0 | 3 | 0 | 6 | 25 | 0 |
+| Warrior | 92 | 56 | 0 | 2 | 0 | 3 | 0 | 6 | 25 | 0 |
 | Paladin | 77 | 46 | 5 | 2 | 0 | 4 | 1 | 3 | 14 | 2 superseded |
-| Hunter | 108 | 55 | 2 | 13 | 1 | 6 | 3 | 3 | 24 | 1 info |
+| Hunter | 110 | 56 | 2 | 14 | 1 | 6 | 3 | 3 | 24 | 1 info |
 | Rogue | 74 | 43 | 0 | 1 | 2 | 2 | 1 | 3 | 22 | 0 |
 | Priest | 57 | 21 | 15 | 2 | 0 | 2 | 1 | 1 | 15 | 0 |
-| Shaman | 115 | 67 | 12 | 4 | 0 | 3 | 2 | 2 | 24 | 1 not checked |
-| Mage | 69 | 19 | 9 | 9 | 0 | 2 | 5 | 7 | 18 | 0 |
-| Warlock | 99 | 50 | 5 | 0 | 0 | 4 | 3 | 2 | 34 | 1 covered by another row |
+| Shaman | 116 | 68 | 12 | 4 | 0 | 3 | 2 | 2 | 24 | 1 not checked |
+| Mage | 70 | 20 | 9 | 9 | 0 | 2 | 5 | 7 | 18 | 0 |
+| Warlock | 100 | 51 | 5 | 0 | 0 | 4 | 3 | 2 | 34 | 1 covered by another row |
 | Druid | 82 | 34 | 1 | 5 | 3 | 2 | 2 | 0 | 34 | 1 not checked |
-| Shared (races, mechanics, items) | 99 | 38 | 2 | 8 | 3 | 7 | 4 | 9 | 27 | 1 not checked |
-| **Total** | **870** | **427** | **51** | **46** | **9** | **35** | **22** | **36** | **237** | **7** |
+| Shared (races, mechanics, items) | 105 | 43 | 2 | 9 | 3 | 7 | 4 | 9 | 27 | 1 not checked |
+| **Total** | **883** | **438** | **51** | **48** | **9** | **35** | **22** | **36** | **237** | **7** |
 
 The counts are as audited, before this audit's own PRs. A row that touches two scopes, such as Eureka!, Touch of the Grave or Grace of Air, appears under each class it affects.
 
@@ -805,7 +805,7 @@ Nothing modelled, so no preset moved and no paired run was needed.
 
 ## Build 1.60.1.71619 and hotfix pushes 115234 and 115238: data inputs (2026-12-27)
 
-Inputs only. The 268 spells `db2diff.py 71542 71619` lists are not audited against the sim yet (TASKS.md, 2026-12-27).
+Inputs only. The 268 spells `db2diff.py 71542 71619` lists are audited in the next section.
 
 | ID | Source | Spell / item | Change | Player-relevant | Sim | Where |
 |---|---|---|---|---|---|---|
@@ -817,6 +817,42 @@ Inputs only. The 268 spells `db2diff.py 71542 71619` lists are not audited again
 | SHR-71619-06 | client 71619 | Zulian Slice 24251 (Zulian Slicer 19901, ItemEffect 102799) | EffectBonusCoefficient 1 to 0 | yes | landed | `sim/common/item_effects.go` (Forever ruleset casts 24251, no spell power; was 467738 at 0.35) |
 | SHR-71619-07 | client 71619 | Bloodfang 23580, Blessing of Shahram 16599, Lightning Shield 27635, Chain Lightning 15117, Arcane Detonation 23722, Serpent's Hiss 24254, Venomhide Poison 14795 (0.25), Frostbolt 11538 | EffectBonusCoefficient to 0 | minor | no change | Bloodfang and Blessing of Shahram already have none in the sim; the others are not modelled |
 | SHR-71619-08 | client 70938 on | Minor Haste 931 (spell 13928), Arcanum of Rapidity 2543 (22841) | Aura 65 is A_MOD_CASTING_SPEED_NOT_STACK: the casting haste of all aura-65 sources doesn't stack, the largest counts (tier 2-pieces 1%, Wind Blessed 2%, Flask of Swiftness 2%, Berserking 10%, Mind Quickening Gem 33%) | yes | landed | `Unit.AddCastSpeedNotStack` (`sim/core/unit.go`), Minor Haste 1% casting in `enchant_overrides.go` |
+
+## Builds 1.60.1.71542 (first seen 2026-12-18) and 1.60.1.71619 (2026-12-22): spell changes and the hotfixes of December 16 to 23 (audited 2026-12-27)
+
+client_update pass 21, master b0fbf9381. Method: `db2diff.py 71427 71542` (210 spells) and `db2diff.py 71542 71619` (268 spells, the
+first section's inputs), `table_summary.py` for both, `enchant_diff.py`; foreverchanges.pro's patch-notes feed for the hotfixes of
+December 16 to 23 (Blizzard's thread t/2403040 refused the fetch as rate-limited twice; foreverchanges quotes Blizzard's notes of Dec 16,
+17, 18 and 21). 1.60.2.71567 is the PTR and is left out. The 71346 to 71427 changes are in the 71427 sections above.
+
+Both clients mostly write in server hotfixes the sim already has: the December 15 class tuning (warrior, paladin, priest, shaman rows
+above), the December 11 Drain Life ranks, the December 14 item stats and, in 71619, the December 22 pushes. Not in the table, because
+they don't touch level 60 DPS: the boss and NPC spells (Anara Chillwind, Broodweaver Arrax, the Warden, Sonya Darkhallow and the
+rest of the December 16 raid cuts, re-mined for the bench in eaf415a17), the heals and absorbs (Holy Shock, Penance, Power Word:
+Shield, Riptide, Purification, Infusion of Light, the mage wards, Ice Barrier and Mana Shield), the potion and food healing and mana
+(+25%), the elixirs' longer DurationIndex (30 to 42) and cheaper reagents, Iron Will (fear and stun, MaxRanks 5 to 3), Bastion's
+tooltip (its effect was already Physical only, `talents.go:669`), Volley and Blizzard needing line of sight (Attributes_5 0x4000000),
+Sniper Shot's three ranks sharing category 2630 (the sim registers one rank with its 15 sec cooldown), Arcane Focus and Arcane
+Subtlety masks adding Counterspell and Arcane Wrath (hit for Counterspell, threat), the resurrection and camping spell flags, Winter
+Veil, mounts, the Magic Candle and Sprouted Frond spells, and three new dummy auras (Reckless Swings 1337215, Death Wish 1337225,
+Arcane Blast 1337226) beside Attributes_8 0x1000 on their spells, which change no number. The Tier 1 four-piece AP vs. a creature
+type of the druid, paladin, rogue, shaman and warrior sets also gains ranged AP (aura 131), which none of them uses.
+
+| ID | Source | Change | L60 DPS? | Client check | Sim status | Code location / note |
+|---|---|---|---|---|---|---|
+| MAGE-71619-01 | FC 12-22 update 3 (Blizzard 12-21), client 71619 | Fireball, Pyroblast, Scorch, Fire Blast, Arcane Missiles, Arcane Blast and Arcane Wrath direct damage +9 to 19% | yes | e.g. Fireball 25306 base 483 -> 546, per level 3 -> 3.4; Arcane Wrath 1326082 451 -> 537; Arcane Blast 1239700 236 -> 269; Arcane Missiles 25346 209 -> 236 | landed | 492e8298f, `TestMageDec22HotfixDamage` (`sim/mage/forever_test.go:457`) pins the client's values |
+| WAR-71619-01 | FC 12-22, client 71619 | Reckless Swings 1329555 global cooldown 1.0 -> 1.5 sec | yes | SpellCooldowns 102442 StartRecoveryTime 1000 -> 1500 | landed | `sim/warrior/reckless_swings.go:82` (user ruling 2026-12-27) |
+| WAR-71542-01 | client 71542 (push 114967) | December 15 warrior tuning written in: Mortal Strike 150% weapon damage (new effect 2 on 12294 to 21553), Spearing Strike generates 15 Rage with a 15 sec cooldown, Enrage's crit branch | yes | SpellEffect 1378984-8 bp 150; 1310222 RecoveryTime 20000 -> 15000, ManaCost 150 -> 0, effect 3 energize 150; 12317 ProcChance 30 -> 100 with effects 1-2 | landed | `mortal_strike.go:20-28`, `spearing_strike.go:16-29`, `talents.go:337-365` (`ForeverDec15Tuning`) |
+| HUN-HF-22 | FC hotfix 12-17 (Blizzard named it 12-18) | Tier 1 four-piece AP vs. a creature type also gives ranged AP: Wildstalker Armor's 36 against Beasts now counts for the hunter's shots | yes (Beast targets only) | 1301078 new effect 1 (SpellEffect 1380440): aura 131, bp 36, misc 1 (Beast), beside effect 0 aura 102 | missing | `sim/hunter/item_sets_pve.go:321-335` adds 36 to the main- and off-hand attack tables only; client_update-20261227-1 |
+| SHR-HF-55 | FC hotfix 12-23 (no Blizzard note) | Hunter pets, the Summon Hawk hawk and warlock demons share the master's attack power against a creature type; demons also its spell damage | minor (creature-type targets only) | server: the pet scaling spells gain eight effects with no amount, the server fills in the master's bonus | missing | no pet reads `BonusAttackPowerTaken` (`sim/hunter/pet.go`, `sim/warlock/pet.go`); client_update-20261227-2 |
+| SHR-71619-09 | FC 12-22 update 5, client 71619 | Shadow Oil's Shadow Bolt 350026, Frost Oil's Frostbolt 350025, Dragonbreath Chili 15851 lose spell power | yes | EffectBonusCoefficient 0.56, 0.269, 1 -> 0 | landed | `sim/core/consumes.go:452,509,768` (notes.md ruling 2026-12-27) |
+| SHR-71542-01 | client 71542 (Dec 1 race hotfix) | Touch of the Grave 1260189 / 1260201 text: deals up to 4% and heals 1.25 times that | yes (Undead) | effect 0 bp 4 | landed | `sim/core/racials_forever.go:660` (0.04, 2ceb89b47) |
+| SHR-71542-02 | client 71542 | Legwraps of Gathering Flame 278970 equip (1309241, 1309243): healing 25 -> 44, spell damage 8 -> 15 | minor | SpellEffect 1338175-80 | landed | db.json 278970: 15 spell power, 29 extra healing |
+| SHR-71542-03 | client 71542 | Loop of Lingering Echoes 278433 (1318328): 36 -> 38 attack power | minor | SpellEffect 1351746-7 | landed | db.json 278433: 38 AP and 38 RAP |
+| SHR-71542-04 | client 71542 | Featherstorm Longbow's Storm Shot 1306765: 105 -> 112 Nature | minor | SpellEffect 1334310 | landed | `sim/common/forever_phase1_items.go:327-332` |
+| WL-71542-01 | client 71542 (push 114738) | Drain Life ranks 1-5 base up (rank 5 11699 39 -> 43) | minor | SpellEffect 679110 to 690580 | landed | `sim/warlock/spell_data.go:78-87` |
+| SHA-71542-01 | client 71542 (Dec 15 tuning) | Mana Tide Totem a tick +25% (rank 4 290 -> 363) | minor | 1325257 effect 0 290 -> 363 | landed | `sim/core/buffs.go:1620-1625` |
+| HUN-71619-01 | FC 12-22, client 71619 | Sniper Shot 1310687/1310785/1310786: RecoveryTime 15000 -> CategoryRecoveryTime 15000, category 2630 | minor | SpellCooldowns 101042-9, SpellCategories 187498-523 | landed (no change needed) | `sim/hunter/sniper_shot.go:64-66` registers the talent's one rank |
 
 ## Per-class ledgers
 
