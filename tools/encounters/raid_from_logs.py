@@ -124,7 +124,12 @@ def event_of(row, fights, fill, kill, schools):
         share = (share or 1) * want / once
         every = 0
     else:
-        lo_e, hi_e = 0.05, 1e6
+        # A ticking event deals most at some rate and less at a faster one, whose casts restart its DoTs before they
+        # tick: bisect on the slow side of that peak (Gharalis's 24-tick Boiling Scream of the 71619 kills went to
+        # the fast side, a cast every 0.05 s that never ticked).
+        grid = [0.05 * 1.05 ** k for k in range(int(math.log(1e6 / 0.05) / math.log(1.05)) + 1)]
+        lo_e = max(grid, key=lambda e: per_target(ev['firstAt'], e, kill, share, ticks, tick_s)) if ticks else 0.05
+        hi_e = 1e6
         for _ in range(100):
             mid = (lo_e * hi_e) ** 0.5
             got = per_target(ev['firstAt'], mid, kill, share, ticks, tick_s) * hit / kill
