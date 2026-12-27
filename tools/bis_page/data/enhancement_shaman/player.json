@@ -1,0 +1,88 @@
+{
+ "char": "Bayov-EU PvP",
+ "class": "SHAMAN",
+ "date": "2026-12-11 19:12:37",
+ "export": "Player-6940-0038ED1A.jsonl:67910 (history, logout)",
+ "guid": "Player-6940-0038ED1A",
+ "level": 60,
+ "notes": [
+  "enchant 8737 on Treads of The Five Thunders (Speed Increase) does more than add stats, left off",
+  "not in the sim's database, left off: Primitive Mantle (154), Scout's Tabard (272449)"
+ ],
+ "player": {
+  "name": "Bayov",
+  "race": "RaceOrc",
+  "class": "ClassShaman",
+  "consumes": {},
+  "talentsString": "053303102-055030110051012251-02",
+  "level": 60,
+  "profession1": "Engineering",
+  "profession2": "Leatherworking",
+  "rotation": {},
+  "enhancementShaman": {
+   "options": {
+    "syncType": "Auto"
+   }
+  },
+  "equipment": {
+   "items": [
+    {
+     "id": 227021,
+     "enchant": 2543
+    },
+    {
+     "id": 22403
+    },
+    {
+     "id": 227019
+    },
+    {
+     "id": 272411,
+     "enchant": 849
+    },
+    {
+     "id": 227024,
+     "enchant": 928
+    },
+    {
+     "id": 227017,
+     "enchant": 1220624
+    },
+    {
+     "id": 20133,
+     "enchant": 931
+    },
+    {
+     "id": 227008
+    },
+    {
+     "id": 227005,
+     "enchant": 2543
+    },
+    {
+     "id": 227023
+    },
+    {
+     "id": 19325
+    },
+    {
+     "id": 272406
+    },
+    {
+     "id": 13965
+    },
+    {
+     "id": 22321
+    },
+    {
+     "id": 1263,
+     "enchant": 1900
+    },
+    {},
+    {
+     "id": 22395
+    }
+   ]
+  }
+ }
+}
