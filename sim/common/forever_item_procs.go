@@ -71,6 +71,10 @@ type foreverProc struct {
 	VsMultiplier float64
 	Vs           func(target *core.Unit) bool
 
+	// FrontMultiplier multiplies the damage and the ticks when the wearer stands in front of the
+	// target (Amalgamation Splitter's).
+	FrontMultiplier float64
+
 	// OnEquip adds the item's other effects.
 	OnEquip func(character *core.Character)
 }
@@ -79,6 +83,12 @@ func newForeverWeaponProc(itemID int32, name string, p foreverProc) {
 	itemhelpers.CreateWeaponProcSpellByRuleset(itemID, name, 0, p.PPM, func(character *core.Character) *core.Spell {
 		if p.OnEquip != nil {
 			p.OnEquip(character)
+		}
+		front := func() float64 {
+			if p.FrontMultiplier > 0 && character.PseudoStats.InFrontOfTarget {
+				return p.FrontMultiplier
+			}
+			return 1
 		}
 		config := core.SpellConfig{
 			ActionID:         core.ActionID{SpellID: p.SpellID},
@@ -99,7 +109,7 @@ func newForeverWeaponProc(itemID int32, name string, p foreverProc) {
 				NumberOfTicks: p.Ticks,
 				TickLength:    p.TickLength,
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
-					dot.Snapshot(target, p.Tick, isRollover)
+					dot.Snapshot(target, p.Tick*front(), isRollover)
 				},
 				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 					dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
@@ -125,6 +135,7 @@ func newForeverWeaponProc(itemID int32, name string, p foreverProc) {
 			if p.Vs != nil && p.Vs(target) {
 				damage *= p.VsMultiplier
 			}
+			damage *= front()
 			result := spell.CalcAndDealDamage(sim, target, damage, foreverProcOutcome(spell, p.DefenseType, true))
 			if p.Ticks > 0 && result.Landed() {
 				spell.Dot(target).Apply(sim)
