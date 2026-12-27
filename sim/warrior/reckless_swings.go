@@ -12,7 +12,11 @@ import (
 // 2026-11-02). Hotfix push 113539 (2026-11-03) brings the spells: 1329555 is the cast and the buff
 // (talent definition 145966), 1329554 the Rage. From its rows:
 //   - 15 sec cooldown and a 1 sec global cooldown (SpellCooldowns 102442: StartRecoveryTime 1000,
-//     category 133). The sim had it off the GCD before the hotfix.
+//     category 133). The sim had it off the GCD before the hotfix. The Dec 22 hotfix (build
+//     1.60.1.71542) makes the global cooldown 1.5 sec (wowsims/forever's spells_auto_gen.go:
+//     GCDMs 1500), as the sim has it since (user ruling 2026-12-27). Forever's Warcraft Logs, the
+//     gap to the next ability on the GCD: before Dec 21 at least 977 ms, 5th percentile 990 (17
+//     players); from Dec 23 at least 1281 ms, 5th percentile 1483 (14 players).
 //   - 8 sec, 4 charges, proc type 4 (the melee auto attack, as Flurry's and Unbridled Wrath's), so
 //     Heroic Strike and Cleave use a charge as they do for those (SpellAuraOptions 249144).
 //   - Each charge is a flat 5 Rage (1329554 effect 0, energize 50 tenths), which a crit doesn't double.
@@ -75,7 +79,7 @@ func (warrior *Warrior) registerRecklessSwingsCD() {
 		Flags:    core.SpellFlagAPL,
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{
-				GCD: time.Second,
+				GCD: core.GCDDefault, // 1.5 sec since the Dec 22 hotfix, see above
 			},
 			CD: core.Cooldown{
 				Timer:    warrior.NewTimer(),

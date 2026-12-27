@@ -139,7 +139,8 @@ func TestForeverWarriorFlurrySpeed(t *testing.T) {
 }
 
 // Reckless Swings (development notes post 9, 2026-11-02; hotfix push 113539, spells 1329555 and
-// 1329554): 15 sec cooldown, a 1 sec GCD, and the next 4 landed melee swings in 8 sec give 5 more
+// 1329554): 15 sec cooldown, a 1.5 sec GCD since the Dec 22 hotfix (1 sec before it; Forever's
+// Warcraft Logs, user ruling 2026-12-27), and the next 4 landed melee swings in 8 sec give 5 more
 // Rage each.
 func TestForeverWarriorRecklessSwings(t *testing.T) {
 	sim, war := newForeverWarriorArmed(t, "-"+strings.Repeat("0", 9)+"1", 991014, 991015)
@@ -165,8 +166,8 @@ func TestForeverWarriorRecklessSwings(t *testing.T) {
 	if got := war.RecklessSwings.CD.Duration; got != 15*time.Second {
 		t.Errorf("Reckless Swings has a %s cooldown, want 15s", got)
 	}
-	if got := war.GCD.TimeToReady(sim); got != time.Second {
-		t.Errorf("Reckless Swings put the GCD at %s, want 1s", got)
+	if got := war.GCD.TimeToReady(sim); got != 1500*time.Millisecond {
+		t.Errorf("Reckless Swings put the GCD at %s, want 1.5s", got)
 	}
 	if got := swing(mh, core.OutcomeMiss); got != 0 {
 		t.Errorf("a miss gave %g Rage, want 0", got)

@@ -63,6 +63,11 @@ func (warrior *Warrior) registerExecuteSpell() {
 			if castRollsTotem {
 				warrior.RollWindfuryTotemOnCast(sim, spell)
 			}
+			// The cast's strike rolls Weaponmaster's sword extra attack too, landed or not
+			// (registerWeaponmasterExtraAttack, user ruling 2026-12-27).
+			if forever && warrior.rollWeaponmasterOnCast != nil {
+				warrior.rollWeaponmasterOnCast(sim, spell)
+			}
 
 			extraRage := spell.Unit.CurrentRage()
 			baseDamage := flatDamage + convertedRageDamage*(extraRage)

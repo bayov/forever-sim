@@ -20,7 +20,10 @@ fixes after the 2026-12-01 sweep (in the Settled list) moved every class closer 
   attacks), Fury 2H +4.3 (Destiny, fixed since), Arms -8.1 (about 6 of it Bloodrage off the GCD),
   Dragonkin -2.3. The 2026-11-22 Fury Heroic Strike gap was raid damage, Unbridled Wrath on abilities
   and Flurry batching. Those two rows, the demon's melee crit and Rage from hits taken closed on
-  2026-12-09 (9380ad279, Settled), so the warrior and warlock gaps above want a rerun.
+  2026-12-09 (9380ad279, Settled), so the warrior and warlock gaps above want a rerun. Stale since
+  2026-12-27: theirs has since added Execute's second Weaponmaster roll (EV-0272) and Reckless Swings'
+  1.5 s GCD (the Dec 22 hotfix), and ours now models both (Settled), moving ours Arms +4.1, Dragonkin
+  -7.3, Fury -6.0, Fury 2H -4.5 (20,000 iterations), so the 12-03 gaps no longer describe either sim.
 - **Hunter (2026-12-22, 3,000 iterations, ALIGN attack power +21, converter gaps since fixed):** Beast Mastery
   -31.0, all of it Cobra Reflexes (33.6 for ours; without it +2.4, the hawk's fit 2.8 of that for ours).
   Marksmanship -53.9, -6.2 against a Giant: Cobra Reflexes 18.6 for ours, Ranged Weapon Specialization on
@@ -152,7 +155,8 @@ Pet focus agrees: both regain 10 a second times the hunter's ranged haste auras 
 | Explosives' hit | 1% miss at most (Era comment, `sim/core/consumes.go`) | Normal spell hit table | Open: client row 13241. Sapper +0.3 |
 | Sweeping Strikes off an Execute | The normalized strike 26654 only if the SECOND target is above 20% health, else a copy of the Execute (`sim/warrior/sweeping_strikes.go:~113`) | Checks the FIRST target (`result.Target.IsExecutePhase20()`, `sim/warrior/talents_arms.go:494`), which is always true when Execute is usable, so every Execute brings 26654 | Their bug (our Warcraft Logs 2026-12-21: 9 of 9 second targets above 20% got 26654, 5 of 5 below copied the Execute), not reported. Small sample. No preset has two targets |
 | Sweeping Strikes off a dual-wield Whirlwind | One 26654, then one 462890 per off-hand strike, landed or not, each using a charge while any are left (since 2026-12-22, user ruling; Warcraft Logs, 8 dual-wield streams: one 26654 on 60 of 61 casts, the count fits 54 of 61; refetched with the avoided strikes, 2026-12-25: one 26654 on 61 of 63, the count fits 57 of 63) (`sim/warrior/sweeping_strikes.go`) | One charge a cast, the main-hand strike only (`talents_arms.go:485-491`, `warrior.go:207-217`), with a TODO citing their EV-0216 | Ours follows their EV-0216's best model. Theirs short by the 462890s (0.75% of a dual wielder's damage in EV-0216's fights). Two-handers agree (their EV-0054: one hit and one charge in 43 casts). No preset has two targets |
-| Unexplained (2026-12-03) | | | Not traced: Fury +5.3, Fury 2H -6.7, Arms -13.5, Dragonkin -10.0. After every flip on 2026-12-01: Fury -3.6 (Ironfoe), Arms -8.1 (Bloodrage off the GCD about 6), Dragonkin -2.3 |
+| Enrage's proc on a non-Physical spell hit taken | 30%, as on a swing (`sim/warrior/talents.go` applyEnrage; the game files) | 25% (EV-0050: 268 of 1,087, 24.7%; `talents_fury.go:178-184`) | Their bug (settled 2026-12-27 on Forever's Warcraft Logs: 876 of 3,083, 28.4% [26.9, 30.3], against 29.4% for Physical melee; some spells never proc it: Thorns, Haunt, Fire Shield, Frost Aura, Lightning Aura and more), not reported. Size not measured: only non-Physical hits taken |
+| Unexplained (2026-12-03, stale) | | | Not traced: Fury +5.3, Fury 2H -6.7, Arms -13.5, Dragonkin -10.0. After every flip on 2026-12-01: Fury -3.6 (Ironfoe), Arms -8.1 (Bloodrage off the GCD about 6), Dragonkin -2.3. Stale since 2026-12-27: ours now models Execute's second Weaponmaster roll and Reckless Swings' 1.5 s GCD, which theirs added after 12-03 (Settled); want a rerun |
 
 ## Shaman
 
@@ -371,6 +375,16 @@ A gap on one of these is a regression.
   1.68 and 2.09 on 89 warriors where two rolls give 1.81; EV-0002 31.6% of landed Executes). It
   flips with pushes: one roll on 2026-11-20 before 114313 (1.01 to 1.05 on 112 warriors). Before,
   for theirs Arms 25.2, Fury 12.7, Fury 2H 24.
+- Execute's cast strike rolls Weaponmaster's sword extra attack, landed or not, and a landed Execute's
+  damage rolls it again (`rollWeaponmasterOnCast`, sim/warrior/talents.go; theirs `execute.go:35-47`,
+  `talents_arms.go:322-354`, EV-0272: 758 extras on 9,076 landed, 26 on 597 avoided). Ours since
+  2026-12-27 (user ruling, Forever's Warcraft Logs: 2.38 times one roll [1.71, 3.45], 38 players, 978
+  landed Executes); ours keeps its 200 ms cooldown (the logs can't tell). Before, one roll on a landed
+  Execute: for ours Arms +7.9, Dragonkin +6.0 (20,000 iterations).
+- Reckless Swings' GCD is 1.5 s since the Dec 22 hotfix (theirs `spells_auto_gen.go:40301`). Ours since
+  2026-12-27 (user ruling, Forever's Warcraft Logs: the gap to the next GCD ability, minimum 977 ms
+  before Dec 21, 1281 from Dec 23); before, 1 s: for ours Fury -6.0, Fury 2H -4.5, Arms -3.8,
+  Dragonkin -13.3 (20,000 iterations).
 - Windfury Totem's attack opens no Bloodthrill. Ours since 2026-11-22, though ours still swings it
   white (their `talents_arms.go:~268-273`; EV-0056, EV-0136: 10 of 1,633 totem hits, 0.61%, no more
   than the 0.74% the ability before gives alone, against 3.5% a white swing). Before, Arms 16.3 for

@@ -1134,3 +1134,63 @@ func TestForeverRecklessSwingsHeroicStrikeAvoided(t *testing.T) {
 		}
 	}
 }
+
+// TestForeverWarriorExecuteRollsWeaponmasterTwice: under Forever an Execute's cast makes a strike
+// of its own that rolls Weaponmaster's sword extra attack whether or not the Execute lands, and
+// the landed damage rolls it again (user ruling 2026-12-27; Forever's Warcraft Logs: 2.38 times
+// one roll's rate on landed Executes, 38 players; wowsims/forever's EV-0272: 26 extras on 597
+// avoided ones). Within the 200 ms cooldown a landed Execute gives 1 - 0.95^2 at 5 points, about
+// twice another special's 5%, and an avoided one 5%.
+func TestForeverWarriorExecuteRollsWeaponmasterTwice(t *testing.T) {
+	sim, war := newForeverWarriorArmed(t, "00000000000005", 991014, 0)
+	war.AutoAttacks.CancelAutoSwing(sim)
+	if war.WeaponmasterAura == nil || war.WeaponmasterAura.Icd == nil {
+		t.Fatal("no Weaponmaster sword extra attack with the talent and a sword")
+	}
+	target := war.CurrentTarget
+	// rate casts spell n times, 1 sec apart, and returns the share of landed and of avoided casts
+	// that gave an extra attack (the cooldown is busy right after one).
+	rate := func(spell *core.Spell, n int) (landedRate, avoidedRate float64) {
+		metrics := &spell.SpellMetrics()[target.UnitIndex]
+		var landed, avoided, landedProcs, avoidedProcs int
+		for range n {
+			sim.CurrentTime += time.Second
+			war.AddRage(sim, 30, war.RageRefundMetrics)
+			before := *metrics
+			spell.ApplyEffects(sim, target, spell)
+			proc := !war.WeaponmasterAura.Icd.IsReady(sim)
+			if metrics.Hits+metrics.Crits+metrics.Blocks > before.Hits+before.Crits+before.Blocks {
+				landed++
+				if proc {
+					landedProcs++
+				}
+			} else {
+				avoided++
+				if proc {
+					avoidedProcs++
+				}
+			}
+		}
+		if landed == 0 || avoided == 0 {
+			t.Fatalf("%s: %d landed and %d avoided casts, want some of each", spell.ActionID, landed, avoided)
+		}
+		return float64(landedProcs) / float64(landed), float64(avoidedProcs) / float64(avoided)
+	}
+	const n = 30000
+	execLanded, execAvoided := rate(war.Execute.Spell, n)
+	hamLanded, hamAvoided := rate(war.Hamstring.Spell, n)
+	t.Logf("extra attack a cast: Execute %.4f landed, %.4f avoided; Hamstring %.4f landed, %.4f avoided",
+		execLanded, execAvoided, hamLanded, hamAvoided)
+	if want := 1 - 0.95*0.95; math.Abs(execLanded-want) > 0.01 {
+		t.Errorf("a landed Execute gave an extra attack %.4f of the time, want %.4f (two rolls)", execLanded, want)
+	}
+	if math.Abs(execAvoided-0.05) > 0.015 {
+		t.Errorf("an avoided Execute gave an extra attack %.4f of the time, want 0.05 (the cast's roll)", execAvoided)
+	}
+	if math.Abs(hamLanded-0.05) > 0.01 || hamAvoided != 0 {
+		t.Errorf("Hamstring gave an extra attack %.4f landed and %.4f avoided, want 0.05 and 0", hamLanded, hamAvoided)
+	}
+	if ratio := execLanded / hamLanded; ratio < 1.6 || ratio > 2.3 {
+		t.Errorf("a landed Execute's extra attack rate is %.2f times Hamstring's, want about 2", ratio)
+	}
+}

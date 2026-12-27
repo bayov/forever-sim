@@ -155,7 +155,30 @@ func (warrior *Warrior) registerWeaponmasterExtraAttack(procMask core.ProcMask, 
 		Duration: time.Millisecond * 200,
 	}
 
-	warrior.RegisterAura(core.Aura{
+	roll := func(sim *core.Simulation, spell *core.Spell) {
+		if !icd.IsReady(sim) {
+			return
+		}
+		if sim.RandomFloat("Weaponmaster") < procChance {
+			icd.Use(sim)
+			warrior.AutoAttacks.ExtraMHAttack(sim, 1, core.ActionID{SpellID: 12815}, spell.ActionID)
+		}
+	}
+
+	// Under Forever Execute's cast makes a strike of its own that always lands and rolls the
+	// extra attack, before the damage rolls it again if it lands (user ruling 2026-12-27, as
+	// wowsims/forever's execute.go and talents_arms.go have it). Forever's Warcraft Logs: a landed
+	// Execute procs it 2.38 times each player's own rate for one roll [1.71, 3.45] (38 players,
+	// 978 landed Executes); their EV-0272 has 26 extra attacks off 597 avoided Executes, the one
+	// roll of the cast's strike. The 200 ms cooldown stays (the shortest gap the logs show is 326
+	// ms, none of 563 under 300), so the two rolls give at most one attack.
+	warrior.rollWeaponmasterOnCast = func(sim *core.Simulation, spell *core.Spell) {
+		if spell.ProcMask.Matches(procMask) {
+			roll(sim, spell)
+		}
+	}
+
+	warrior.WeaponmasterAura = warrior.RegisterAura(core.Aura{
 		Label:    "Weaponmaster",
 		Duration: core.NeverExpires,
 		OnReset: func(aura *core.Aura, sim *core.Simulation) {
@@ -173,15 +196,10 @@ func (warrior *Warrior) registerWeaponmasterExtraAttack(procMask core.ProcMask, 
 			if isShieldStrike(spell) {
 				return
 			}
-			if !icd.IsReady(sim) {
-				return
-			}
-			if sim.RandomFloat("Weaponmaster") < procChance {
-				icd.Use(sim)
-				warrior.AutoAttacks.ExtraMHAttack(sim, 1, core.ActionID{SpellID: 12815}, spell.ActionID)
-			}
+			roll(sim, spell)
 		},
 	})
+	warrior.WeaponmasterAura.Icd = &icd
 }
 
 // Bloodthrill hands out Overpower charges off the back of Rend instead of waiting for a dodge.

@@ -59,9 +59,14 @@ type Warrior struct {
 	// twoHandSpecPhysical is Two-Handed Weapon Specialization's Physical damage multiplier under
 	// Forever, 0 without the talent or a two-hander.
 	twoHandSpecPhysical float64
-	OverpowerAura       *core.Aura
-	BloodthrillAura     *core.Aura
-	GoreDrinkerAura     *core.Aura
+	// rollWeaponmasterOnCast rolls Weaponmaster's sword extra attack for a cast's own strike
+	// (Execute's under Forever), nil without a sword and the talent.
+	rollWeaponmasterOnCast func(sim *core.Simulation, spell *core.Spell)
+	// WeaponmasterAura is the sword extra attack's aura, its Icd the 200 ms cooldown.
+	WeaponmasterAura *core.Aura
+	OverpowerAura    *core.Aura
+	BloodthrillAura  *core.Aura
+	GoreDrinkerAura  *core.Aura
 
 	// Enrage Auras
 	BerserkerRageAura  *core.Aura

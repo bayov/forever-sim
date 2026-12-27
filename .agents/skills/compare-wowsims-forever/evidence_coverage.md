@@ -81,7 +81,7 @@ EV-0045 | differs (shallow) | core | log | same rage-gain threat (Master of Defe
 EV-0047 | missing | class | log | no Mithril Shield Spike / Scarlet Retribution on-block procs found | small, only those items
 EV-0048 | differs (updated 2026-12-01) | class+core | log | [2026-12-01] Concussion Blow makes no threat; ours not checked (warrior/warrior.go:106). [2026-11-25] sim/warrior/thunder_clap.go ThreatMultiplier 2.5 vs 1x damage; armor table partly ported (EV-0048 cited) | tiny
 EV-0049 | match | class | log | 0.25 AP after hotfix | -
-EV-0050 | differs (updated 2026-12-01) | class | log | [2026-12-01] Shield Slam rank 4 254.28, Cleave rank 5 100, Heroic Strike rank 8 145; ours Heroic Strike 142 (warrior/heroic_strike_cleave.go:17). [2026-11-25] sim/warrior/shield_slam.go FlatThreatBonus threat*2 (508) vs their rank-own flat (255) | tank threat <1%
+EV-0050 | differs (updated 2026-12-01) | class | log | [2026-12-27] Enrage 25% on non-Physical spell hits taken: theirs' number is wrong, ours keeps 30% (Forever's Warcraft Logs: 876 of 3,083, 28.4%; known_differences Warrior). [2026-12-01] Shield Slam rank 4 254.28, Cleave rank 5 100, Heroic Strike rank 8 145; ours Heroic Strike 142 (warrior/heroic_strike_cleave.go:17). [2026-11-25] sim/warrior/shield_slam.go FlatThreatBonus threat*2 (508) vs their rank-own flat (255) | tank threat <1%
 EV-0052 | match | core | log | core/rage.go ForeverDamageTakenRage 2x spells/ticks, cites EV-0052 | -
 EV-0053 | match | core | log | cites EV-0053 | -
 EV-0054 | differs (small) | class | log | [2026-12-01] Weaponmaster (Sword) rolls per landed Whirlwind strike, at most one extra attack a cast; Sweeping Strikes hits don't roll. Ours per hit, 200 ms ICD (warrior/talents.go:138-170). [2026-11-25] no Gore Drinker heal; Whirlwind OH Flurry/charge rule not confirmed | tiny (not traced)
@@ -440,7 +440,7 @@ EV-0268 | n/a | druid feral specials | [2026-12-07] druid only | - | -
 EV-0269 | n/a | rogue Preparation and Shank | [2026-12-07] rogue only | - | -
 EV-0270 | missing | item (Arcanite Dragonling, Flame Buffet +80 fire damage taken per stack) | log | ours leaves it unmodelled (sim/common/item_effects.go:4119-4123, "client has neither creature's spells"); theirs models guardian, Flame Buffet debuff | wearer only; Elemental fire spells/Searing gain from the debuff, so ours low
 EV-0271 | n/a | Treant's Bane 1.8 PPM | [2026-12-07] weapon not on shaman builds | - | -
-EV-0272 | n/a | warrior Execute cast attack | [2026-12-07] warrior only (its totem recount: no shaman effect) | - | -
+EV-0272 | match (since 2026-12-27) | class (warrior Execute cast attack) | log | [2026-12-27] Weaponmaster (Sword) rolls on the cast attack, landed or not, and again on landed damage (758 extras on 9,076 landed, 26 on 597 avoided): ours `rollWeaponmasterOnCast` (sim/warrior/talents.go:175, execute.go:68) vs their execute.go:35-47, talents_arms.go:322-354; Forever's Warcraft Logs agree (2.38x one roll, 38 players). Ours keeps a 200 ms ICD. Totem rolls match since 2026-11-22. Iceblade Hacker, Old Guard Retaliator, Overpower not checked. [2026-12-07] warrior only (its totem recount: no shaman effect) | Arms +7.9, Dragonkin +6.0 for ours
 EV-0273 | n/a | paladin Holy Strike under Seal of the Crusader | [2026-12-07] paladin only | - | -
 EV-0274 | n/a | Restoration druid heals | [2026-12-07] druid only | - | -
 R-0062 | n/a | warrior Sunder/Expose Armor | [2026-12-07] warrior APL | - | -
