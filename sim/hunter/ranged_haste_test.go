@@ -7,6 +7,7 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/core/stats"
 	googleProto "google.golang.org/protobuf/proto"
 )
 
@@ -137,6 +138,10 @@ func TestCastingHasteDoesNotStack(t *testing.T) {
 	sim, hunter := newHasteSim(t, enchanted)
 	if got := hunter.PseudoStats.CastSpeedMultiplier / base.PseudoStats.CastSpeedMultiplier; math.Abs(got-1.01) > 1e-9 {
 		t.Errorf("two Arcanums and Minor Haste make the casting speed x%.6f, want x1.01", got)
+	}
+	// The SpellHaste stat, which the stat sheets show, counts them once too.
+	if got := hunter.GetStat(stats.SpellHaste) - base.GetStat(stats.SpellHaste); got != 1 {
+		t.Errorf("two Arcanums and Minor Haste show %.1f%% spell haste, want 1%%", got)
 	}
 	if got, want := hunter.SwingSpeed()/base.SwingSpeed(), 1.01*1.01*1.01; math.Abs(got-want) > 1e-9 {
 		t.Errorf("two Arcanums and Minor Haste make the melee speed x%.6f, want x%.6f", got, want)

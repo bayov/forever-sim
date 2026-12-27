@@ -180,11 +180,15 @@ def faction_set(meta, race):
     """The other faction's copy of the build's gear set, for a race of the other faction from the preset race's: a Phase 0
     set holds the preset race's faction rewards, which that race can't wear, so `<gearSet>_<horde|alliance>.gear.json`
     beside it has those slots re-ranked at that faction's race (bis_phase0.sh RANK_ONLY SLOTS, ADDED 2026-11-24, Phase 0
-    step 4). None when the race is the preset's faction or no such file exists."""
+    step 4). A preset on a `_<faction>` copy takes the unsuffixed set as the other faction's. None when the race is the
+    preset's faction or no such file exists."""
     gs, mine, theirs = meta.get('gearSet'), FACTION.get(meta['race']), FACTION.get(race)
     if not gs or not mine or not theirs or mine == theirs:
         return None
     files = sorted(glob.glob(os.path.join(TREE, 'ui', '*', 'gear_sets', f'{gs}_{theirs.lower()}.gear.json')))
+    if not files and gs.endswith(f'_{mine.lower()}'):
+        # the preset moved to the race of the other faction's copy, so the unsuffixed set is the other faction's
+        files = sorted(glob.glob(os.path.join(TREE, 'ui', '*', 'gear_sets', f'{gs[:-len(mine) - 1]}.gear.json')))
     if len(files) != 1:
         return None
     return {'name': os.path.basename(files[0])[:-len('.gear.json')], 'faction': theirs, 'presetFaction': mine,
