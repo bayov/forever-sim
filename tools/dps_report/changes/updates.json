@@ -11396,7 +11396,7 @@
    "title": "Client 71542, checks against Forever's combat logs, 2:50 fights, and the tank and healer re-tune",
    "date": "2026-12-21",
    "baselineData": "608450458c661239fbca3a49001debb2c7c6995e",
-   "endData": null,
+   "endData": "fa9a1d54a329c37d975d77ea5ed2d83bea3e5658",
    "lines": [
     {
      "title": "Client 71542 items: 26 new items, and new stats on the Premier PvP gear, Warden's Signet of Vigilance and 25 more items",
@@ -11911,6 +11911,20 @@
    "source": {
     "label": "wago.tools hotfixes",
     "url": "https://wago.tools/hotfixes?product=wowf"
+   }
+  },
+  {
+   "id": "2026-12-27-build-71619",
+   "type": "game",
+   "title": "Client 71619 and the December 22–24 hotfixes",
+   "date": "2026-12-27",
+   "baselineData": "fa9a1d54a329c37d975d77ea5ed2d83bea3e5658",
+   "endData": null,
+   "lines": [],
+   "internal": [],
+   "source": {
+    "label": "foreverchanges.pro patch notes",
+    "url": "https://foreverchanges.pro/patch-notes"
    }
   }
  ]
