@@ -652,23 +652,69 @@
                   }
                 },
                 {
-                  "notes": "Lightning Bolt once Maelstrom Weapon has stacked enough to make it quick. Without the talent ignore the warning on this line.",
+                  "notes": "Lightning Bolt once Maelstrom Weapon has stacked enough to make it quick. Without the talent ignore the warning on this line. Not while Stormstrike's cooldown is about to come back.",
                   "action": {
                     "condition": {
-                      "cmp": {
-                        "op": "OpGe",
-                        "lhs": {
-                          "auraNumStacks": {
-                            "auraId": {
-                              "spellId": 408505
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "op": "OpGe",
+                              "lhs": {
+                                "auraNumStacks": {
+                                  "auraId": {
+                                    "spellId": 408505
+                                  }
+                                }
+                              },
+                              "rhs": {
+                                "const": {
+                                  "val": "5"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "op": "OpEq",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 17364
+                                        }
+                                      }
+                                    },
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0s"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "op": "OpGt",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 17364
+                                        }
+                                      }
+                                    },
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.3s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
                             }
                           }
-                        },
-                        "rhs": {
-                          "const": {
-                            "val": "5"
-                          }
-                        }
+                        ]
                       }
                     },
                     "castSpell": {
@@ -679,29 +725,115 @@
                   }
                 },
                 {
-                  "notes": "Earth Shock otherwise.",
+                  "notes": "Earth Shock otherwise. Not while Stormstrike's cooldown is about to come back.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 10414
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "op": "OpEq",
+                              "lhs": {
+                                "spellTimeToReady": {
+                                  "spellId": {
+                                    "spellId": 17364
+                                  }
+                                }
+                              },
+                              "rhs": {
+                                "const": {
+                                  "val": "0s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "op": "OpGt",
+                              "lhs": {
+                                "spellTimeToReady": {
+                                  "spellId": {
+                                    "spellId": 17364
+                                  }
+                                }
+                              },
+                              "rhs": {
+                                "const": {
+                                  "val": "0.3s"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   }
                 },
                 {
-                  "notes": "Fire Nova on cooldown. It goes off around the fire totem, so it needs one in place.",
+                  "notes": "Fire Nova on cooldown. It goes off around the fire totem, so it needs one in place. Not while Stormstrike's cooldown is about to come back.",
                   "action": {
                     "condition": {
-                      "cmp": {
-                        "op": "OpGe",
-                        "lhs": {
-                          "currentManaPercent": {}
-                        },
-                        "rhs": {
-                          "const": {
-                            "val": "0.2"
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "op": "OpGe",
+                              "lhs": {
+                                "currentManaPercent": {}
+                              },
+                              "rhs": {
+                                "const": {
+                                  "val": "0.2"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "op": "OpEq",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 17364
+                                        }
+                                      }
+                                    },
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0s"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "op": "OpGt",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 17364
+                                        }
+                                      }
+                                    },
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.3s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
                           }
-                        }
+                        ]
                       }
                     },
                     "castSpell": {
@@ -712,17 +844,63 @@
                   }
                 },
                 {
-                  "notes": "Lightning Shield whenever it is down.",
+                  "notes": "Lightning Shield whenever it is down. Not while Stormstrike's cooldown is about to come back.",
                   "action": {
                     "condition": {
-                      "not": {
-                        "val": {
-                          "auraIsActive": {
-                            "auraId": {
-                              "spellId": 10432
+                      "and": {
+                        "vals": [
+                          {
+                            "not": {
+                              "val": {
+                                "auraIsActive": {
+                                  "auraId": {
+                                    "spellId": 10432
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "cmp": {
+                                    "op": "OpEq",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 17364
+                                        }
+                                      }
+                                    },
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0s"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "op": "OpGt",
+                                    "lhs": {
+                                      "spellTimeToReady": {
+                                        "spellId": {
+                                          "spellId": 17364
+                                        }
+                                      }
+                                    },
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0.3s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
                             }
                           }
-                        }
+                        ]
                       }
                     },
                     "castSpell": {
