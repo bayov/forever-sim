@@ -159,6 +159,7 @@ type Unit struct {
 	DynamicStatsPets       []*Pet
 	DynamicMeleeSpeedPets  []*Pet
 	DynamicRangedSpeedPets []*Pet
+	DynamicCastSpeedPets   []*Pet
 
 	// AutoAttacks is the manager for auto attack swings.
 	// Must be enabled to use, with "EnableAutoAttacks()".
@@ -463,6 +464,10 @@ func (unit *Unit) updateCastSpeed() {
 func (unit *Unit) MultiplyCastSpeed(amount float64) {
 	unit.PseudoStats.CastSpeedMultiplier *= amount
 	unit.updateCastSpeed()
+
+	for _, pet := range unit.DynamicCastSpeedPets {
+		pet.dynamicCastSpeedInheritance(amount)
+	}
 }
 func (unit *Unit) ApplyCastSpeed(dur time.Duration) time.Duration {
 	return time.Duration(float64(dur) * unit.CastSpeed)
@@ -649,6 +654,7 @@ func (unit *Unit) reset(sim *Simulation, _ Agent) {
 	unit.DynamicStatsPets = unit.DynamicStatsPets[:0]
 	unit.DynamicMeleeSpeedPets = unit.DynamicMeleeSpeedPets[:0]
 	unit.DynamicRangedSpeedPets = unit.DynamicRangedSpeedPets[:0]
+	unit.DynamicCastSpeedPets = unit.DynamicCastSpeedPets[:0]
 
 	if unit.Type != PetUnit {
 		sim.addTracker(&unit.auraTracker)

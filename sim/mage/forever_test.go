@@ -270,6 +270,32 @@ func TestMageArcaneWrath(t *testing.T) {
 	}
 }
 
+// The Gnome's Eureka! takes 10% off Arcane Wrath's cost and adds 10% to its damage, since hotfix
+// push 115188 widened Eureka!'s class masks to Arcane Wrath (user ruling 2026-12-27; wowsims/forever
+// 2d4b96fd2d).
+func TestMageEurekaArcaneWrath(t *testing.T) {
+	sim, mage := newMageSim(t, "00000520310001")
+	eureka := mage.GetAura("Eureka!")
+	if eureka == nil {
+		t.Fatal("the Gnome mage has no Eureka!")
+	}
+	for rank := 1; rank <= ArcaneWrathRanks; rank++ {
+		arcaneWrath := mage.ArcaneWrath[rank]
+		if arcaneWrath == nil {
+			t.Fatalf("no Arcane Wrath rank %d", rank)
+		}
+		cost, damage := arcaneWrath.Cost.GetCurrentCost(), arcaneWrath.DamageMultiplier
+		eureka.Activate(sim)
+		if got, want := arcaneWrath.Cost.GetCurrentCost(), cost*0.9; math.Abs(got-want) > 1e-6 {
+			t.Errorf("rank %d costs %.1f with Eureka!, want %.1f", rank, got, want)
+		}
+		if got, want := arcaneWrath.DamageMultiplier, damage*1.1; math.Abs(got-want) > 1e-9 {
+			t.Errorf("rank %d does %.4f times the damage with Eureka!, want %.4f", rank, got, want)
+		}
+		eureka.Deactivate(sim)
+	}
+}
+
 // Fire Power: 1% more Fire damage per point for each of the mage's own Fire effects on the
 // target, at most 4. Frostfire Bolt's DoT is two schools and doesn't count, nor does
 // Flamestrike's.

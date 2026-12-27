@@ -4,11 +4,14 @@ package core
 
 import (
 	"encoding/json"
+	"math"
 	"os"
 	"regexp"
 	"strconv"
 	"testing"
 
+	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/sim/core/simsignals"
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
@@ -94,5 +97,58 @@ func TestMeleeOnlyHasteEnchants(t *testing.T) {
 	}
 	if checked == 0 {
 		t.Error("no haste enchant in the database")
+	}
+}
+
+// Arcanum of Rapidity (2543) and Minor Haste (931) each give 1% attack, ranged and cast speed, and
+// the two multiply (user ruling 2026-12-27; Warcraft Logs rank 10 Frostbolt casts 2505 ms bare, 2479
+// with the Arcanum, 2456 with both).
+func TestForeverHasteEnchantsCastSpeed(t *testing.T) {
+	speeds := func(head, hands int32) (float64, float64, float64) {
+		// Netherwind Crown and Netherwind Gloves.
+		equipment := &proto.EquipmentSpec{Items: make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)}
+		for i := range equipment.Items {
+			equipment.Items[i] = &proto.ItemSpec{}
+		}
+		equipment.Items[proto.ItemSlot_ItemSlotHead] = &proto.ItemSpec{Id: 16914, Enchant: head}
+		equipment.Items[proto.ItemSlot_ItemSlotHands] = &proto.ItemSpec{Id: 16913, Enchant: hands}
+		sim := NewSim(&proto.RaidSimRequest{
+			SimOptions: &proto.SimOptions{RandomSeed: 100, Ruleset: proto.Ruleset_RulesetForever},
+			Raid: &proto.Raid{Parties: []*proto.Party{{
+				Players: []*proto.Player{{
+					Name:      "Caster",
+					Class:     proto.Class_ClassShaman,
+					Level:     60,
+					Buffs:     &proto.IndividualBuffs{},
+					Spec:      &proto.Player_ElementalShaman{},
+					Consumes:  &proto.Consumes{},
+					Equipment: equipment,
+				}},
+				Buffs: &proto.PartyBuffs{},
+			}}},
+			Encounter: &proto.Encounter{Duration: 180, Targets: []*proto.Target{{Name: "target", Level: 63}}},
+		}, simsignals.CreateSignals())
+		sim.Reset()
+		ps := sim.Raid.Parties[0].Players[0].GetCharacter().PseudoStats
+		return ps.MeleeSpeedMultiplier, ps.RangedSpeedMultiplier, ps.CastSpeedMultiplier
+	}
+	cases := []struct {
+		name        string
+		head, hands int32
+		want        float64
+	}{
+		{"none", 0, 0, 1},
+		{"Arcanum of Rapidity", 2543, 0, 1.01},
+		{"Minor Haste", 0, 931, 1.01},
+		{"both", 2543, 931, 1.01 * 1.01},
+	}
+	for _, c := range cases {
+		melee, ranged, cast := speeds(c.head, c.hands)
+		for _, got := range []float64{melee, ranged, cast} {
+			if math.Abs(got-c.want) > 1e-9 {
+				t.Errorf("%s: melee, ranged and cast speed x%.4f, x%.4f, x%.4f, want x%.4f", c.name, melee, ranged, cast, c.want)
+				break
+			}
+		}
 	}
 }

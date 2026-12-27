@@ -242,6 +242,14 @@ func (wp *WarlockPet) Initialize() {
 	core.ApplyPetConsumeEffects(&wp.Character, wp.Owner.Consumes)
 
 	if wp.Env.IsForever() {
+		// A demon casts at the warlock's cast speed and swings at its melee speed on top of its own
+		// (user ruling 2026-12-27, Forever's Warcraft Logs): the Imp's Firebolt casts x0.91 under the
+		// owner's Berserking (4 owners, 10 windows; wowsims/forever's EV-0302, 155 windows), and with
+		// Minor Haste (931) on the owner Firebolt casts in 1983 ms against 2002 and the demons swing
+		// every 1984 ms against 2000. wowsims/forever: pets.go HasDynamicMeleeSpeedInheritance and
+		// HasDynamicCastSpeedInheritance. Before, a demon had neither.
+		wp.FollowsOwnerCastSpeed = true
+		wp.FollowsOwnerMeleeSpeed = wp.AutoAttacks.AutoSwingMelee
 		if wp.AutoAttacks.AutoSwingMelee {
 			// The weapon takes push 114504's x1.2: the Succubus's and Voidwalker's level 60 weapons are
 			// their shares of 72.5435. The Felhunter's 70 to 97 becomes 84 to 116, an extrapolation: its
@@ -342,6 +350,8 @@ func (wp *WarlockPet) ExecuteCustomRotation(sim *core.Simulation) {
 //     (10.28%, 1.00% before), a Voidwalker 7.82% and a Felhunter 7.60%, beside the same owners' Lash
 //     of Pain at 7.9%. wowsims/forever models it the same (pets.go). Before the hotfix wowsims/forever's
 //     EV-0081 read a level 30 Succubus's own 0.70% (fc9e608630), which the sim used from 2026-11-25.
+//   - Haste: the warlock's melee and cast speed, as multipliers rather than stats (Initialize; user
+//     ruling 2026-12-27, EV-0302).
 //
 // notes.md lists what is still unmeasured.
 func (warlock *Warlock) makeStatInheritance(mp5PerOwnerIntellect float64) core.PetStatInheritance {

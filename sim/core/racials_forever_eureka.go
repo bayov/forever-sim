@@ -10,7 +10,14 @@ import "github.com/wowsims/classic/sim/core/proto"
 // (ranks and NPC copies included). The 2026-10-01 development notes: "Eureka! no longer
 // benefits periodic effects at all. Channeled spells do not count as periodics."
 //
-// Generated; do not edit by hand.
+// Generated from the client's tables (no generator in this repo; edit by hand only to carry a
+// server change the client tables don't have yet, like the one below).
+//
+// Hand-added: Arcane Wrath (1326079 to 1326082) in the mage's cost and direct damage scopes.
+// Hotfix push 115188 widened 1259817's cost and damage masks to word 1 bits 36864 (was 4096),
+// which takes Arcane Wrath's bit 32768 (wowsims/forever 2d4b96fd2d, racials.go:355); user ruling
+// 2026-12-27, Warcraft Logs Gnome Arcane Wrath hits under Eureka! x1.074 [0.97, 1.18]. The same
+// bit also covers the Season of Discovery Arcane Barrage (400610), which Forever doesn't have.
 
 const (
 	eurekaCost     = 1 << iota // misc 14: 10% less cost
@@ -40,6 +47,7 @@ var eurekaScopes = map[proto.Class]map[int32]uint8{
 			434443, 460858, 460860, 461896, 469055, 469056, 469057, 469058, 469161, 1235318, 1236173, 1236291,
 			1237312, 1237313, 1239696, 1239697, 1239699, 1239700, 1240044, 1240045, 1240046, 1240047, 1279949, 1279976,
 			1279977, 1279978, 1279979, 1279980, 1308651, 1312002, 1318432, 1326053, 1326054, 1326055,
+			1326079, 1326080, 1326081, 1326082,
 		},
 		eurekaDirect: {
 			7268, 7269, 7270, 8418, 8419, 10273, 10274, 25346, 31751, 1308937,

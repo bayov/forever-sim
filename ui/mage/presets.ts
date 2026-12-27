@@ -459,7 +459,11 @@ export const DistanceFire = 30;
 export const DistanceFrost = 30;
 export const DistanceArcane = 20;
 export const OtherDefaults = {
-	channelClipDelay: 50,
+	// The gap from a channel's end to the next cast. The client queues a spell behind a hard cast but not behind a
+	// channel, so even the top players wait: Warcraft Logs, 19 top-ranked mages after a full Arcane Missiles, median
+	// 146 ms [117, 183], while the same players chain hard casts at 0 ms. 115 ms is the user's ruling of 2026-12-27,
+	// as for Shadow; it was 50. wowsims/forever draws 100-250 ms (EV-0255).
+	channelClipDelay: 115,
 	distanceFromTarget: DistanceFrostfire,
 	profession1: Profession.Engineering,
 	profession2: Profession.Tailoring,
