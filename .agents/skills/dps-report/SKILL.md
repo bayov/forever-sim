@@ -172,7 +172,8 @@ page is rebuilt; then the user gets the PC hand-off as one list (`reference.md` 
 - **Full pass** (new build, hotfix, patch notes, "re-audit everything"): first
   `changes.py new game <id> "<title>"` with the announcement as source. Then B1,
   `update-sources` on a new build, a client update pass (B5, `--force client_update`) on a
-  new build, B3 for the classes the post touches (with B4 first for shared code), B6 if gear
+  new build, B3 for the classes the post touches (with B4 first for shared code) and for
+  the bench bosses it touches (`reference.md` "Encounters"), B6 if gear
   moved, B7, B9, B5, B11, B14.
 - **Audit findings**: B1, B13, B3/B4, B7, B5, B11.
 - **One class** ("re-check druids"): B1 for it, B3, B7 for it, B5, B11.

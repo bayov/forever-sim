@@ -75,6 +75,18 @@ The Dec 5 round (`orchestration/round_notes_2026-11-11/class_tuning_1205.md`) is
   never publish, run `build_data.py` or `changes.py`, or deploy: B7 does that once.
 - Classes whose presets use a shared change regenerate goldens and re-run finals.
 
+## Encounters (with B3 on a build or hotfix)
+
+The tank and healer benches' bosses (`tools/encounters/*.json`) are mined from Warcraft Logs
+kills. When the client diff or the hotfix rows change a bench boss's spells (damage, targets,
+tick rate, durations; match by spell id), one Opus subagent re-mines those bosses from kills
+after the patch with the repo's miner (`tools/encounters/from_logs.py`, `raid_from_logs.py`):
+a few kills a boss, inside the shared Warcraft Logs budget (1000 points an hour, never retry
+a 429). The logs also show what the client can't: whether the server deals the new numbers,
+and boss melee. Scale by the client's ratios only as a stopgap when too few kills exist, and
+mark the boss as scaled. `check_files` must pass on every side; fix the miner, not the check.
+Then the bench tests; the bench scores move at B7.
+
 ## Gear round (B6)
 
 Every DPS, tank and healer preset wears a real list made by `tools/rotopt/bis_phase0.sh`.
@@ -102,7 +114,9 @@ grinds included.
 `python3 tools/audit/gate.py --changes-only` and `--changes-only --json > $AUDIT_WORK/gate.json`.
 Due means a watched file changed since its last pass or a new client build; the old
 safety-net reasons don't count. When most auditors are due from a backlog (the first pass
-since the loop stopped), ask the user which to run.
+since the loop stopped), ask the user which to run; propose the ones the pass tests:
+client_update and mechanics on a new build, results and fairness after a re-sim (the user's
+choice for the 71619 pass, 2026-12-27).
 - Run each due auditor as a subagent with the registry's model and the prompt in
   `orchestration/audit/README.md` "A run" step 5. Passes without sims in parallel; sim
   passes one at a time.
@@ -126,7 +140,8 @@ Scripts, so no agent has to remember them:
   Tanking or Healing presets (a tank mode once stayed stale behind a DPS publish).
   `DASH_ALLOW_STALE=<reason>` only when the user scoped the pass to some classes.
 - **Before a commit and a deploy:** `changes.py check --strict && changes.py build`.
-- **After any merge touching `proto/`:** regenerate before you build, test or push:
+- **After any merge or pull touching `proto/`** (a pull in the main checkout too: the
+  generated files are gitignored, so a pull leaves them stale): regenerate before you build, test or push:
   `PATH=$PATH:$HOME/go/bin protoc -I=./proto --go_out=./sim/core ./proto/*.proto` and
   `make ui/core/proto/api.ts` (the TypeScript protos), then `go build ./...` and the tests
   below.
