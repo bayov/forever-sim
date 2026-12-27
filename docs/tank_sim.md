@@ -154,9 +154,13 @@ kills each of Dec 16, after the Dec 15 hotfix (last item). Rotting Spit is now S
   fit to a tank's first six) stands in for it, at the new kills' rate (a bolt reaching a tank every 40.9 s, 26.8 s
   before). Dusksong's Shoot and Charged Shot and Anara's Starfall on the tank now take the logs' rates (the miner sees
   them). Anara's and Kathris's tank events with under 8 hits take the raid side's new damage (Lunar Fire, with no raid
-  event, its old roll times 65/75, which its 2 new hits bear out). check_files: the non-tank sides within 1%;
-  Gharalis's tank side -1.2%, Kathris's -6.0%, Dusksong's -5.4%, Anara's -7.3%, the last three past 5% from the melee
-  roll (tools/encounters/README.md).
+  event, its old roll times 65/75, which its 2 new hits bear out). Gharalis hands over at no health threshold now
+  (`handoffBelow` 0: the bench's tanks end his stretches as healthy as the logs' did, 0.91 against 0.86 the median,
+  and a threshold only shortened the stretches), with his gaps' 90th percentile at 40 s for the logs' 42% of the kill
+  in melee. Kathris keeps `tankSwapSeconds` 63, the hold in the 3 kills that swapped, to switch on the kill-long fight
+  of stretches and gaps; every stretch goes to the main tank, as in the median kill. check_files: the non-tank sides
+  within 1%, the tank sides within 2.1% (tools/encounters/README.md, after centring the melee roll on the median, a
+  Boiling Scream hit on Gharalis's tank and a third Rupture bleed on Dusksong's).
 
 **How a file is written** (`tools/encounters/from_logs.py --site forever`, README there): the melee as for the
 Classic set below; each of the boss's abilities on the tank that the file keeps at the logs' rate (its hits or
@@ -245,7 +249,9 @@ each file's `source`, `reports` and `warcraftLogs` say which kills.
   Tank swaps, Onyxia's air phase and Ragnaros's knockbacks fall outside.
 - **The melee** is the median normal hit's `unmitigatedAmount` (before armor and before the crit or
   crushing multiplier), with the spread of each hit over its own kill's median (about 0.8 to 1.2 of it, close
-  to Classic's ±14%: across kills the raids' debuffs on the boss differ). The swing gap is the mean while he's on
+  to Classic's ±14%: across kills the raids' debuffs on the boss differ), an even roll of that width centred on the
+  median (since client 1.60.1.71619, whose kills' lopsided spreads moved a roll centred on the percentiles 6 to 10%
+  off the logs' damage). The swing gap is the mean while he's on
   the tank, parry haste and Frenzy in. Both are taken back through the debuffs the bench puts on him
   (`tankbench -boss-stats`: attack power 805 to 601, −37 a swing, attack speed 0.833), so under them he
   swings as in the logs. That assumes the logged raids had about the bench's debuffs.
@@ -929,7 +935,7 @@ shares, from_logs.py `fit_gaps`, 2026-12-14): Gharalis 43%, Kathris 27%, Duskson
 percentiles alone Dusksong's held 97% of her kill (the heal bench's tank role, which trades her too), Gharalis
 49%. Without stretches and
 gaps in the file the old timer turns him every `tankSwapSeconds`. A `share` on a `BossTarget` event is the chance a
-cast lands on the holder (`raidDamageTargets`), melee hits and DoTs included. Dusksong's `addTank` stays out: it
+cast lands on the holder (`raidDamageTargets`), melee hits and DoTs included. An `addTank` (Dusksong's before client 1.60.1.71619) stays out: it
 is what the tank of an add took, not the boss's tank, and the proto has no `who` for it.
 
 **A tank low on health hands him over** (`Target.tank_swap_handoff_health`, the file's `tankSwaps.handoffBelow`,
@@ -945,7 +951,12 @@ setting) to the logs' `handoffHealth` and `stretchSeconds`: Gharalis 0.1, with s
 8.0 a kill, and handoff health 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3 and 23.6 s, 8, and 0.24, 0.57 and 0.89);
 his gaps' 90th percentile is 76 s to keep his melee at 43% of the kill. The sim's tanks run lower than the logs'
 whatever the threshold; a higher one ended stretches early and passed him back and forth. On Kathris and Anara no
-threshold moved the fit, so they have none, and Dusksong's tank never handed her over.
+threshold moved the fit, so they have none, and Dusksong's tank never handed her over. Refit on the kills of client
+1.60.1.71619 (150 fights a setting), which cut his damage: Gharalis has none now (0). The bench's tanks end his
+stretches at 0.75, 0.91 and 1.00 of their health with no threshold (the logs: 0.55, 0.86 and 0.98), in stretches of
+6.4, 10.0 and 27.3 s, 5 a kill (7.0, 10.0 and 27.2 s, 6); a threshold under 0.5 never fired, and 0.7 handed him over
+0.6 times a kill and shortened the stretches to 5.7, 9.4 and 22.9 s. His gaps' 90th percentile is 40 s, for 42% of
+the kill in melee (the logs' 0.42; their own 43 s gave 0.39 in the bench).
 
 The second tank has no healer and isn't scored, so it can't die. The scored tank's stand-in healer keeps healing it off
 the boss and in the gaps, as raids keep healing the tank waiting to taunt back. So healing needed and the chance of

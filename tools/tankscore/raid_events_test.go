@@ -94,16 +94,9 @@ func TestInGapsAndStacks(t *testing.T) {
 // health (the health the logs' healing keeps it at), and Kathris's bolts in a gap go to the tank
 // with fewer of their stacks, so both tanks take them.
 func TestHandoffAndFewestStacks(t *testing.T) {
-	enc, err := LoadEncounter("../encounters/gharalis.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if enc.TankSwaps.HandoffBelow <= 0 {
-		t.Fatalf("gharalis.json has no handoffBelow")
-	}
-	// Since client 1.60.1.71619 cut his damage, a hit rarely leaves the bench's tank under the file's 0.1, so the
-	// rule is tested on a copy with a higher threshold.
-	const below = 0.5
+	// Since client 1.60.1.71619 cut his damage, the bench's tank stays as healthy as the logs' with no threshold, so
+	// the file has none (handoffBelow 0) and the rule is tested on a copy with one.
+	const below = 0.8
 	file := withHandoff(t, "../encounters/gharalis.json", below)
 	hand := regexp.MustCompile(`\[Target 1\] Hands off \(.* at ([\d.]+) health\)`)
 	handoffs := 0

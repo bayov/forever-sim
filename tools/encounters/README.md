@@ -57,9 +57,9 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   time between one stretch's end and the next's start (he melees nobody: casting, moving, an intermission), and
   the wait before his first stretch and after his last when over 2 s, with its 90th percentile set so the engine's
   model melees the logs' share of the kill (`gapSecondsLogs` the logs' own percentiles, `meleeShare` the logs' share
-  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set with his handoffs on, `gap90`, which this model
-  doesn't have: his `meleeShare` is the model's without them, and `meleeShareHandoffs` says the share with them is
-  assumed to be the logs', from the bench fit, not measured); `handoffBelow`
+  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set in the tank bench, `gap90`, since the engine
+  melees less of his kill than this model at the same gaps: his `meleeShare` is the model's, and `meleeShareHandoffs`
+  says the bench's is the logs'); `handoffBelow`
   the health share under which a stretch's tank hands him over at once (`Target.tank_swap_handoff_health`, fit in the
   tank bench, from_logs.py `HANDOFF_TEXT`);
   `meleeSeconds` his stretches' total a kill (Gharalis melees 90 s of a 210 s kill); `mainTankShare` the main tank's
@@ -75,8 +75,9 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   from `--bleed`), `off` the boss and `offBleeding`. A state the logs held under 60 s is 0 and heals at the clean
   rate. The tank bench's Death column, the report's "dies at real raid healing", heals at these
   (docs/tank_sim.md); healing needed stays on `healing`'s flat stream.
-- **`addTank`** (Dusksong): what the add tanks took (the tank of an enemy the logs don't mark a boss: Sylvestris
-  herself, given a tank of her own in 2 of 6 kills), as events with `who` Tanks at the logs' rate over every kill's
+- **`addTank`** (none since client 1.60.1.71619): what the add tanks took (the tank of an enemy the logs don't mark a
+  boss: Sylvestris herself, given a tank of her own in 2 of 6 kills of 2026-12-12 and 13), its abilities in a fifth
+  of the kills or more, as events with `who` Tanks at the logs' rate over every kill's
   time, `dtps` landed and `dtpsUnmitigated` a second. The proto has no `who` for one tank but the boss's target, so
   they stay out of `encounter.raidDamage`: a bench with a tank for her gives that tank these; the tank bench leaves
   them out.
@@ -106,7 +107,7 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   `tools/warcraftlogs/wclcli.py tank` reads a boss's damage on its main tank and the tank's
   healing from logs.
 - **What the miner can't express** is fixed by hand in the template and said in `notes`: a
-  stacking DoT is one event a stack (Rupture's two), a tank swap is the target's
+  stacking DoT is one event a stack (Rupture's three), a tank swap is the target's
   `tankSwapSeconds` (the heal bench's tank role then has two tanks, and the tank bench trades the boss between the
   tank and a copy of it) with the logs' swaps in `tankSwaps`, and Kathris's Shrouding Bolt (in the gaps, stacking)
   and Gharalis's Vicious Bite (with its bleed) are set by hand.
@@ -170,17 +171,21 @@ python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_
 
   | Boss | Non-tank | logs | Tank | logs |
   |---|---|---|---|---|
-  | Gharalis | 91.2 | 90.8 | 2,527 (-1.2%) | 2,557 |
-  | Kathris | 64.0 | 63.5 | 2,112 (-6.0%) | 2,248 |
-  | Dusksong | 85.5 | 85.3 | 2,172 (-5.4%) | 2,297 |
-  | Anara | 84.5 | 84.4 | 1,883 (-7.3%) | 2,030 |
+  | Gharalis | 91.2 | 90.8 | 2,504 (-2.1%) | 2,557 |
+  | Kathris | 64.0 | 63.5 | 2,247 (-0.1%) | 2,248 |
+  | Dusksong | 85.5 | 85.3 | 2,291 (-0.2%) | 2,297 |
+  | Anara | 84.5 | 84.4 | 2,019 (-0.6%) | 2,030 |
 
-  Three tank sides are past 5%, all in the melee: the new kills' hits spread unevenly around each kill's median
-  (Anara's hits sat at about 3,600 and 4,600 in the same kill), so the even roll from_logs.py stretches from each
-  hit over its kill's median (5th to 95th percentile) centres 6 to 8% under the median that check_files counts at,
-  and Gharalis's 10% over it, which his tank abilities, 14% light, offset. Dusksong's abilities are 7% light too:
-  her Rupture's two bleeds on 8 s timers restart before their 4 ticks land, now that it starts 53 s into the main
-  tank's 124 s. Not fixed here.
+  The first pass had three tank sides past 5% (Kathris -6.0%, Dusksong -5.4%, Anara -7.3%), and all three were
+  the melee: the new kills' hits spread unevenly around each kill's median (Anara's hits sat at about 3,600 and
+  4,600 in the same kill), so the even roll from_logs.py stretched from each hit over its kill's median (5th to 95th
+  percentile) centred 6 to 8% under the median, and Gharalis's 10% over it. The roll keeps that width now and is
+  centred on the median over all kills, the hit check_files counts each logged swing at, so the bench's melee deals
+  the logs' normal hits a second; the percentiles' centre was the spread's shape, not the hits' level. Two
+  abilities were short too: Gharalis's Boiling Scream hit on the tank had no event (it was left to the raid side,
+  whose events reach only the non-tanks: 45 a second of tanking), and Dusksong's Rupture's two bleed events on 8 s
+  timers restarted before their 4 ticks landed (53 ticks a fight, the logs' 73), which three events every 11.9 s
+  fix.
 - **The mitigation gap.** The logs' non-tanks kept (`schoolsEachOther.landedShare`): Physical 0.69 on Gharalis
   and 0.56 on Dusksong, Nature 0.97, Shadow 0.80 on Kathris and 0.88 on Anara, Arcane 0.98. The heal bench
   (`-role raid`, 2 holy priests and 7 affliction warlocks, which absorb nothing) lands 99.1, 60.9, 74.9 and 94.2 a
