@@ -170,17 +170,20 @@ One branch at a time, merged locally and pushed to master. No PRs.
 **Cloud part**, one Sonnet subagent (≤20 lines: commits, what each builder changed, any
 builder that stopped):
 1. A fresh clone of bayov/wow `main` (add the repo to the session if it lacks it); read its
-   `CLAUDE.md`. A clone has no game client (`.build.info`): use the builders' cloud-run
-   option (see `bayovui/docs/data_sources.md`).
+   `CLAUDE.md`. A clone has no game client (`.build.info`): the builders then take the
+   client version from `WOW_VERSION` (set it to the build being taken in, like
+   `WOW_VERSION=1.60.1.71619`), else from the newest version in our generated headers; set
+   `FOREVER_SIM=<sim>` too. `jj` isn't installed in the cloud: commit with git.
 2. With this repo's master checkout as the forever-sim path, from the wow clone's root:
    `uv run bayovui/build/bis.py <sim>` (BiS lists, and the dungeon ranks Auto Swap reads),
    `uv run bayovui/build/weights.py <sim>` (level 60 weights; never the leveling ones),
    `uv run bayovui/build/rotation.py <sim>` (Enhancement, the Rotation HUD),
    `uv run bayovui/build/reveals.py <sim>`, `uv run bayovui/build/hudspells.py`, and
-   `uv run bayovui/build/consumes.py <sim>` (consumes seeds; **pending**, being written:
-   skip it with a note while it doesn't exist). A builder that stops is reported, not
-   patched around.
-3. Test what changed (`uv run bayovui/test/run_addon.py core --changed --quiet`), commit only
+   `uv run bayovui/build/consumes.py <sim>` (the Raid consumes seeds for each spec). A
+   builder that stops is reported, not patched around.
+3. Test what changed (`--changed` needs jj, so name the test files of the changed modules:
+   `uv run bayovui/test/run_addon.py --quiet core <files>`, plus `bayovui/test/build/test_*.py`
+   for the builders that ran), commit only
    the files the builders wrote and push `main`, as the wow repo's `CLAUDE.md` and its `cm`
    skill say.
 
