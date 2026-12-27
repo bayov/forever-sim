@@ -1110,3 +1110,29 @@ func TestBearSpecialsRollNoWeaponProcs(t *testing.T) {
 		t.Error("the bear's white swing rolls no weapon procs")
 	}
 }
+
+// Under Forever an equip proc's PPM on a Bear Form special goes by the paw's 2.5 sec, as on the
+// white swing (EV-0291 prices Dire Bear Form's hits on 2.5 sec; user ruling 2026-12-27), and out
+// of form by the weapon's speed.
+func TestBearSpecialPPMOnPawSpeed(t *testing.T) {
+	const ppm = 6.0
+	sim, bear := newBear(t, bearOpts{armor: 0})
+	ppmm := bear.AutoAttacks.NewPPMManager(ppm, core.ProcMaskMelee)
+	weapon := bear.WeaponFromMainHand().SwingSpeed
+	if near(weapon, 2.5, 1e-9) {
+		t.Fatal("the test weapon swings at the paw's 2.5 sec")
+	}
+	check := func(speed float64, where string) {
+		t.Helper()
+		for _, mask := range []core.ProcMask{core.ProcMaskMeleeMHSpecial, core.ProcMaskMeleeMHAuto} {
+			if got := ppmm.ChanceWithWeaponSpecials(sim, mask); !near(got, speed*ppm/60, 1e-9) {
+				t.Errorf("%s: chance %.4f for %v, want %.4f (%.1f sec)", where, got, mask, speed*ppm/60, speed)
+			}
+		}
+	}
+	check(2.5, "Dire Bear Form")
+	bear.CancelShapeshift(sim)
+	check(weapon, "out of form")
+	bear.BearFormAura.Activate(sim)
+	check(2.5, "Dire Bear Form again")
+}

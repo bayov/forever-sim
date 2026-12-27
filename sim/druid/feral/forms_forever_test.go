@@ -447,3 +447,35 @@ func TestForeverCatWeaponProcsOnWhiteSwingsOnly(t *testing.T) {
 			procs[special], hits[special], procs[totem], hits[totem])
 	}
 }
+
+// Under Forever an equip proc's PPM on a form special goes by the paw's 1.0 sec, as on the white
+// swing, and follows a form swap: out of form both go by the weapon's 3.5 sec (Heart of
+// Wyrmthalak 2.11 PPM on lone specials priced on the paw, Forever's Warcraft Logs; user ruling
+// 2026-12-27). Classic keeps the weapon's speed on specials.
+func TestForeverCatSpecialPPMOnPawSpeed(t *testing.T) {
+	const ppm = 6.0
+	check := func(sim *core.Simulation, cat *FeralDruid, ppmm *core.PPMManager, special, white float64, where string) {
+		t.Helper()
+		if got := ppmm.ChanceWithWeaponSpecials(sim, core.ProcMaskMeleeMHSpecial); !near(got, special*ppm/60) {
+			t.Errorf("%s: a special's chance %.4f, want %.4f (%.1f sec)", where, got, special*ppm/60, special)
+		}
+		if got := ppmm.ChanceWithWeaponSpecials(sim, core.ProcMaskMeleeMHAuto); !near(got, white*ppm/60) {
+			t.Errorf("%s: a white swing's chance %.4f, want %.4f (%.1f sec)", where, got, white*ppm/60, white)
+		}
+	}
+
+	sim, cat := newFormSim(t, proto.Ruleset_RulesetForever, &proto.Consumes{})
+	ppmm := cat.AutoAttacks.NewPPMManager(ppm, core.ProcMaskMelee)
+	check(sim, cat, &ppmm, 1, 1, "Forever Cat Form")
+	cat.CancelShapeshift(sim)
+	if cat.InForm(druid.Cat) {
+		t.Fatal("CancelShapeshift left the cat in its form")
+	}
+	check(sim, cat, &ppmm, 3.5, 3.5, "Forever out of form")
+	cat.CatFormAura.Activate(sim)
+	check(sim, cat, &ppmm, 1, 1, "Forever Cat Form again")
+
+	sim, era := newFormSim(t, proto.Ruleset_RulesetClassic, &proto.Consumes{})
+	ppmm = era.AutoAttacks.NewPPMManager(ppm, core.ProcMaskMelee)
+	check(sim, era, &ppmm, 3.5, 1, "Classic Cat Form")
+}

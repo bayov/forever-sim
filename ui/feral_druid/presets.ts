@@ -110,7 +110,7 @@ export const DefaultGear = GearLevel60Phase1SyntheticHitMinus4;
 // runs, +1.1 / +0.6 / +0.8 on top (20,000 iterations, seeds 1 and 1000003). The Faerie Fire duty
 // takes the Bite at 65 (+1.6 / +1.7 / +2.5) but not the wait, which is noise there.
 export const APLLevel60 = PresetUtils.makePresetAPLRotation('Feral', Level60APLJSON, {
-	tooltip: "The optimizer's best level 60 rotation: Rip at 4 combo points, Rake kept up, Shred, Shadowmeld into Ravage, Shifting Power, and Ferocious Bite at 65 Energy. Its abilities wait out Windfury Totem's 100 ms cooldown.",
+	tooltip: "The optimizer's best level 60 rotation: Rip at 4 combo points, Rake kept up, Shred, Shifting Power, and Ferocious Bite at 65 Energy. Its abilities wait out Windfury Totem's 100 ms cooldown.",
 	group: 'Synthetic',
 });
 
@@ -191,7 +191,9 @@ export const DefaultTalents = TalentsLevel60;
 
 // Clearcasting fished for before the pull (standards 13 allows pre-pull casts; wowsims/forever
 // b324dba843), so the fight opens with it and Omen's cooldown running: 4.6 ahead for the Night Elf
-// (its Shadowmeld into Ravage spends it) and 1.2 for the Tauren at 180 sec, before the Rake change.
+// (its Shadowmeld into Ravage spent it then) and 1.2 for the Tauren at 180 sec, before the Rake
+// change. Shadowmeld opens no Ravage since Blizzard's 2026-11-10 hotfix, and the APL dropped the
+// line on 2026-12-05.
 export const DefaultOptions = FeralDruidOptions.create({
 	latencyMs: 100,
 	prepullClearcasting: true,
@@ -373,7 +375,8 @@ export const EncounterLevel60FaerieFireDuty = PresetUtils.makePresetEncounter('F
 //
 // The Night Elf's Shadowmeld into Ravage (on Clearcasting, which the pre-pull fishing and Rake's
 // extra Omen rolls make more of) and Elune's Light put it 5.2 ahead of the Tauren at 180 sec on both
-// seed sets. No racial goes by weapon type.
+// seed sets. No racial goes by weapon type. (Since Blizzard's 2026-11-10 hotfix Shadowmeld opens no
+// Ravage, and the APL dropped the line on 2026-12-05, so only Elune's Light is left of that lead.)
 // Round 70753 (2026-11-03, the November 2 development notes on client 1.60.1.70753: Shred 200%,
 // Claw 140%, Ravage 435%, Rip, Rake and Ferocious Bite base and attack power x1.25, Rend and Tear
 // 3% a point, Poised; with the round's race base stats): 1142.4 / 1131.1 / 1116.8 at 120 / 180 /

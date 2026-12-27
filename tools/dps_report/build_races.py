@@ -30,7 +30,7 @@ PART_INFO = {
     'precision': ("Artisan's Precision", '+1% hit chance with spells and attacks.'),
     'command': ('Command', 'Damage dealt by Hunter and Warlock pets increased by 5%.'),
     'elune': ("Elune's Light", '+10% critical strike chance for 15s, 3 min cooldown.'),
-    'shadowmeld': ('Shadowmeld', 'Slip into the shadows, 2 min cooldown in combat. The next stealth ability (Ravage, Ambush, Garrote) can follow it.'),
+    'shadowmeld': ('Shadowmeld', 'Slip into the shadows, 2 min cooldown in combat. It is not stealth: Ravage, Pounce, Ambush and Garrote cannot follow it.'),
     'leyline': ('Read Leyline', 'A 2s cast that raises health and mana regeneration by 50% for 15s away from a Ley Line, 2 min cooldown.'),
     'mind': ('Expansive Mind', 'Maximum Mana, Rage or Energy increased by 5%.'),
     'eureka': ('Eureka!', 'For 8s, direct damage abilities cost 10% less and deal 10% more damage (DoTs too for Warlocks, heals too for Priests), 2 min cooldown.'),
