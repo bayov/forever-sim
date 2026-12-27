@@ -91,6 +91,19 @@ func (druid *Druid) damageSpells() []*DruidSpell {
 	return druid.balanceSpells(druid.Wrath, druid.Moonfire, druid.Starfire, druid.InsectSwarm, druid.Hurricane)
 }
 
+// addPercentMod puts one of the client's percent damage rows (SPELLMOD_DAMAGE or SPELLMOD_DOT,
+// 0.1 for 10%) on a spell's multiplier. Under Forever each row is its own factor (user ruling
+// 2026-10-23 on wowsims/forever fef2bcaebd and 810101380a; user ruling 2026-12-27 for the druid's,
+// from the 2026-12-26 comparison), so Moon and Stars 2 and Genesis 5 make Moonfire's ticks 1.1 x 1.1
+// = 1.21, not 1.20. Elsewhere the rows add, as they did under Forever before 2026-12-27.
+func (druid *Druid) addPercentMod(multiplier *float64, bonus float64) {
+	if druid.Env.IsForever() {
+		*multiplier *= 1 + bonus
+	} else {
+		*multiplier += bonus
+	}
+}
+
 func (druid *Druid) onInit(label string, apply func()) {
 	druid.RegisterAura(core.Aura{
 		Label: label,
@@ -135,10 +148,10 @@ func (druid *Druid) applyGenesis() {
 	druid.onInit("Genesis", func() {
 		spells := druid.balanceSpells(druid.Moonfire, druid.InsectSwarm, []*DruidSpell{druid.Rake, druid.Rip})
 		for _, spell := range spells {
-			spell.PeriodicDamageMultiplierAdditive += 0.02 * float64(points)
+			druid.addPercentMod(&spell.PeriodicDamageMultiplierAdditive, 0.02*float64(points))
 		}
 		for _, spell := range druid.balanceSpells(druid.Hurricane) {
-			spell.DamageMultiplierAdditive += 0.02 * float64(points)
+			druid.addPercentMod(&spell.DamageMultiplierAdditive, 0.02*float64(points))
 		}
 	})
 }
@@ -175,7 +188,7 @@ func (druid *Druid) applyMoonglow() {
 // Moon and Stars (16821, Improved Moonfire before hotfix push 114344): 5% a point more crit chance,
 // hit damage and periodic damage on Moonfire, and since the push a 50% chance a point that a hit
 // taken doesn't push back Starfire (row 1375503: aura 108, misc 9, Starfire's class mask 4). It adds
-// to Nature's Focus's chance.
+// to Nature's Focus's chance. Its damage rows multiply with Genesis's under Forever (addPercentMod).
 func (druid *Druid) applyMoonAndStars() {
 	points := float64(druid.Talents.MoonAndStars)
 	if points == 0 {
@@ -184,8 +197,8 @@ func (druid *Druid) applyMoonAndStars() {
 	druid.onInit("Moon and Stars", func() {
 		for _, spell := range druid.balanceSpells(druid.Moonfire) {
 			spell.BonusCritRating += 5 * points * core.SpellCritRatingPerCritChance
-			spell.ImpactDamageMultiplierAdditive += 0.05 * points
-			spell.PeriodicDamageMultiplierAdditive += 0.05 * points
+			druid.addPercentMod(&spell.ImpactDamageMultiplierAdditive, 0.05*points)
+			druid.addPercentMod(&spell.PeriodicDamageMultiplierAdditive, 0.05*points)
 		}
 		for _, spell := range druid.balanceSpells(druid.Starfire) {
 			spell.PushbackReduction = min(1, spell.PushbackReduction+0.5*points)
@@ -362,7 +375,8 @@ func (druid *Druid) gainEclipseCharges(sim *core.Simulation) {
 }
 
 // Savage Fury: 5% a point more damage from Claw, Rake and Shred, and from Rake's bleed (two
-// modifiers in the client, one for the hits and one for the periodic part).
+// modifiers in the client, one for the hits and one for the periodic part). Under Forever the bleed's
+// row multiplies with Genesis's (addPercentMod).
 func (druid *Druid) applySavageFury() {
 	points := float64(druid.Talents.SavageFury)
 	if points == 0 {
@@ -371,11 +385,11 @@ func (druid *Druid) applySavageFury() {
 	druid.onInit("Savage Fury", func() {
 		for _, spell := range []*DruidSpell{druid.Claw, druid.Rake, druid.Shred, druid.Maul, druid.SwipeBear} {
 			if spell != nil {
-				spell.ImpactDamageMultiplierAdditive += 0.05 * points
+				druid.addPercentMod(&spell.ImpactDamageMultiplierAdditive, 0.05*points)
 			}
 		}
 		if druid.Rake != nil {
-			druid.Rake.PeriodicDamageMultiplierAdditive += 0.05 * points
+			druid.addPercentMod(&druid.Rake.PeriodicDamageMultiplierAdditive, 0.05*points)
 		}
 	})
 }

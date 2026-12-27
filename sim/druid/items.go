@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/wowsims/classic/sim/core"
+	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
@@ -25,6 +26,7 @@ const (
 	IdolOfTheUrsineTwins = 279251
 	TalonsOfWrath        = 249441
 	MysticMushroom       = 249396
+	IdolOfTheWildCourt   = 278460
 )
 
 func init() {
@@ -74,6 +76,66 @@ func init() {
 	core.NewItemEffect(SwarmingIdol, func(agent core.Agent) {
 		druid := agent.(DruidAgent).GetDruid()
 		druid.InsectSwarmBonusDuration += time.Second * 2
+	})
+
+	// https://www.wowhead.com/forever/item=278460/idol-of-the-wild-court
+	// Equip: Wrath critical strikes extend the duration of your Insect Swarm on the target by 1 sec.
+	// Against Beasts, this duration is extended by an additional 2 sec.
+	//
+	// The client (1307400) has the two as dummy auras of 1000 and 2000 ms. The sim takes it since
+	// 2026-12-27 (user ruling 2026-12-27, from the 2026-12-26 comparison) as wowsims/forever's
+	// EV-0306 measured it (Warcraft Logs, 4 wearers' boss fights, Dec 9 to 15): every Wrath crit on a
+	// target with our Insect Swarm moves its end later, up to the Swarm's full duration left after
+	// the crit (Nature's Splendor's 2 sec included, 14 sec), and a Swarm that then ends between two
+	// ticks deals one whole tick at its end. The ticks keep their 2 sec rhythm.
+	core.RegisterItemConditions(IdolOfTheWildCourt, core.MobTypeCondition(proto.MobType_MobTypeBeast))
+	core.NewItemEffect(IdolOfTheWildCourt, func(agent core.Agent) {
+		druid := agent.(DruidAgent).GetDruid()
+		// The end a crit gave each Swarm, when it falls between two ticks.
+		shortEnds := map[*core.Dot]time.Duration{}
+		core.MakePermanent(druid.RegisterAura(core.Aura{
+			Label: "Idol of the Wild Court",
+			OnInit: func(aura *core.Aura, sim *core.Simulation) {
+				for _, swarm := range druid.balanceSpells(druid.InsectSwarm) {
+					for _, target := range druid.Env.Encounter.TargetUnits {
+						dot := swarm.Dot(target)
+						dot.ApplyOnExpire(func(_ *core.Aura, sim *core.Simulation) {
+							end, ok := shortEnds[dot]
+							delete(shortEnds, dot)
+							// A recast before the end takes the Swarm off early and deals no tick.
+							if ok && sim.CurrentTime >= end && dot.NextTickAt() > end {
+								dot.TickCount++
+								dot.TickOnce(sim)
+							}
+						})
+					}
+				}
+			},
+			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if spell.SpellCode != SpellCode_DruidWrath || !result.DidCrit() {
+					return
+				}
+				extension := time.Second
+				if result.Target.MobType == proto.MobType_MobTypeBeast {
+					extension += 2 * time.Second
+				}
+				for _, swarm := range druid.balanceSpells(druid.InsectSwarm) {
+					dot := swarm.Dot(result.Target)
+					if dot == nil || !dot.IsActive() {
+						continue
+					}
+					end := sim.CurrentTime + min(dot.RemainingDuration(sim)+extension, dot.Duration)
+					dot.UpdateExpires(sim, end)
+					if (end-dot.NextTickAt())%dot.TickPeriod() != 0 {
+						shortEnds[dot] = end
+						// Auras run out at the next event, so one at the end puts the tick there.
+						sim.AddPendingAction(&core.PendingAction{NextActionAt: end, OnAction: func(*core.Simulation) {}})
+					} else {
+						delete(shortEnds, dot)
+					}
+				}
+			},
+		}))
 	})
 
 	// Idol of the Dream, Forever. Equip: Increases the duration of your Rip by 2 sec (spell 446212,

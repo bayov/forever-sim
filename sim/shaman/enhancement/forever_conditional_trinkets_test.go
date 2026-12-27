@@ -9,6 +9,7 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
+	"github.com/wowsims/classic/sim/shaman"
 )
 
 // withTargets sets the family and level of every target. A level 60 target has no resistance
@@ -262,7 +263,7 @@ func TestForeverUseTrinketsAutocast(t *testing.T) {
 }
 
 // Eye of the Beast's use gives 7% spell hit for 20 sec. Weakness Analyzer's gives 5% crit with
-// everything until our first crit that isn't a tick.
+// everything until our first crit that isn't a tick or a totem's.
 func TestForeverEyeOfTheBeastAndWeaknessAnalyzer(t *testing.T) {
 	sim, enh := newTrinketSim(t, 1, 100, common.EyeOfTheBeast, common.WeaknessAnalyzer)
 	eye := enh.GetSpell(core.ActionID{ItemID: common.EyeOfTheBeast})
@@ -311,6 +312,15 @@ func TestForeverEyeOfTheBeastAndWeaknessAnalyzer(t *testing.T) {
 	deal(flameShock, core.OutcomeCrit, true)
 	if !buff.IsActive() {
 		t.Fatal("Analyzing Weaknesses went on a hit or a crit tick")
+	}
+	// A Searing Totem bolt's crit is the totem's, so it leaves the charge too (user ruling 2026-12-27).
+	totemBolt := enh.GetSpell(core.ActionID{SpellID: shaman.SearingTotemAttackSpellId[6]})
+	if totemBolt == nil {
+		t.Fatal("no Searing Totem rank 6 bolt")
+	}
+	deal(totemBolt, core.OutcomeCrit, false)
+	if !buff.IsActive() {
+		t.Fatal("Analyzing Weaknesses went on a Searing Totem crit")
 	}
 	deal(enh.Stormstrike, core.OutcomeCrit, false)
 	if buff.IsActive() {

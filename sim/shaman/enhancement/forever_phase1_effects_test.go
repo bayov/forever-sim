@@ -118,6 +118,7 @@ func TestForeverPhase1MobTypePower(t *testing.T) {
 		{"Eskhandar's Pelt", proto.ItemSlot_ItemSlotBack, common.EskhandarsPelt, proto.MobType_MobTypeHumanoid, false, 15, 0},
 		{"Flickerstep Treads", proto.ItemSlot_ItemSlotFeet, common.FlickerstepTreads, proto.MobType_MobTypeElemental, false, 33, 33},
 		{"Webwoven Sash", proto.ItemSlot_ItemSlotWaist, common.WebwovenSash, proto.MobType_MobTypeBeast, true, 28, 28},
+		{"Eventide Blade", proto.ItemSlot_ItemSlotMainHand, common.EventideBlade, proto.MobType_MobTypeUndead, true, 26, 26},
 	} {
 		for _, ruleset := range []proto.Ruleset{proto.Ruleset_RulesetForever, proto.Ruleset_RulesetClassic} {
 			_, enh := newTrinketSimWith(t, withItems(map[proto.ItemSlot]int32{tc.slot: tc.item}, withMobType(tc.mobType),

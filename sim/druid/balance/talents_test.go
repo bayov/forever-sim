@@ -556,6 +556,13 @@ func TestMoonAndStars(t *testing.T) {
 	if got := moonfire.ImpactDamageMultiplierAdditive; math.Abs(got-1.1) > 1e-9 {
 		t.Errorf("Moonfire hit multiplier %.2f, want 1.10", got)
 	}
+
+	// Under Forever its tick row and Genesis's multiply (user ruling 2026-12-27): Moon and Stars 2
+	// with Genesis 5 is 1.1 x 1.1 on Moonfire's ticks, not 1.2.
+	_, both := newMoonkinSim(t, "0502")
+	if got := topRank(both.Moonfire).PeriodicDamageMultiplierAdditive; math.Abs(got-1.21) > 1e-9 {
+		t.Errorf("Moonfire tick multiplier with Moon and Stars 2 and Genesis 5 %.4f, want 1.21", got)
+	}
 }
 
 // TestEclipseWrathCrit checks that since hotfix push 114344 Eclipse gives Wrath 7, 13 or 20% crit
@@ -657,6 +664,86 @@ func TestDreamstate(t *testing.T) {
 			if math.Abs(d.got-d.want) > 1e-9 {
 				t.Errorf("%s: %s +%.2f, want +%.2f", c.name, d.what, d.got, d.want)
 			}
+		}
+	}
+}
+
+// TestIdolOfTheWildCourt checks the idol (278460, user ruling 2026-12-27, wowsims/forever's
+// EV-0306): a Wrath crit moves Insect Swarm's end 1 sec later, 3 sec on a Beast, up to the Swarm's
+// full 12 sec left, and a Swarm that then ends between two ticks deals a whole tick at its end.
+func TestIdolOfTheWildCourt(t *testing.T) {
+	for _, c := range []struct {
+		name    string
+		idol    bool
+		mobType proto.MobType
+		critAt  time.Duration // after the cast
+		crits   int
+		end     time.Duration // after the cast
+		ticks   int32
+	}{
+		{"no idol", false, proto.MobType_MobTypeHumanoid, 4 * time.Second, 1, 12 * time.Second, 6},
+		{"1 sec", true, proto.MobType_MobTypeHumanoid, 4 * time.Second, 1, 13 * time.Second, 7},
+		{"3 sec on a Beast", true, proto.MobType_MobTypeBeast, 4 * time.Second, 1, 15 * time.Second, 8},
+		{"capped at 12 sec left", true, proto.MobType_MobTypeBeast, 1 * time.Second, 1, 13 * time.Second, 7},
+		// Two crits end it on a tick, so no tick of its own at the end.
+		{"two crits", true, proto.MobType_MobTypeHumanoid, 4 * time.Second, 2, 14 * time.Second, 7},
+	} {
+		specs := make([]*proto.ItemSpec, 17)
+		for i := range specs {
+			specs[i] = &proto.ItemSpec{}
+		}
+		if c.idol {
+			specs[proto.ItemSlot_ItemSlotRanged].Id = druid.IdolOfTheWildCourt
+		}
+		target := core.NewDefaultTarget()
+		target.MobType = c.mobType
+		player := &proto.Player{
+			Race:          proto.Race_RaceTauren,
+			Class:         proto.Class_ClassDruid,
+			Level:         60,
+			Equipment:     &proto.EquipmentSpec{Items: specs},
+			TalentsString: "000000001",
+			Rotation:      &proto.APLRotation{},
+			Spec:          &proto.Player_BalanceDruid{BalanceDruid: &proto.BalanceDruid{Options: &proto.BalanceDruid_Options{}}},
+		}
+		sim := core.NewSim(&proto.RaidSimRequest{
+			Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+			Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{target}},
+			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+		}, simsignals.CreateSignals())
+		sim.Reset()
+		sim.PrePull()
+		moonkin := sim.Raid.Parties[0].Players[0].(*BalanceDruid)
+		advance := func(until time.Duration) {
+			sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+			for sim.CurrentTime < until && !sim.Step() {
+			}
+		}
+		unit := moonkin.CurrentTarget
+		swarm, wrath := topRank(moonkin.InsectSwarm), topRank(moonkin.Wrath)
+		swarm.BonusHitRating += 100 * core.SpellHitRatingPerHitChance
+		advance(time.Second)
+		start := sim.CurrentTime
+		moonkin.SetGCDTimer(sim, sim.CurrentTime)
+		if !swarm.Cast(sim, unit) || !swarm.Dot(unit).IsActive() {
+			t.Fatalf("%s: Insect Swarm not up", c.name)
+		}
+		advance(start + c.critAt)
+		for range c.crits {
+			crit := wrath.NewResult(unit)
+			crit.Outcome = core.OutcomeCrit
+			crit.Damage = 100
+			wrath.DealDamage(sim, crit)
+		}
+		if got := swarm.Dot(unit).ExpiresAt() - start; got != c.end {
+			t.Errorf("%s: Insect Swarm ends %s after the cast, want %s", c.name, got, c.end)
+		}
+		advance(start + c.end + time.Millisecond)
+		if swarm.Dot(unit).IsActive() {
+			t.Errorf("%s: Insect Swarm still up after its end", c.name)
+		}
+		if got := swarm.SpellMetrics()[unit.UnitIndex].Ticks; got != c.ticks {
+			t.Errorf("%s: Insect Swarm ticked %d times, want %d", c.name, got, c.ticks)
 		}
 	}
 }

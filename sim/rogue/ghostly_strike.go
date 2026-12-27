@@ -27,8 +27,8 @@ func (rogue *Rogue) registerGhostlyStrikeSpell() {
 
 	// Blizzard's November 2 development notes: Ghostly Strike "now also causes your next Ambush or
 	// Garrote cast within 7 seconds to not require Stealth". No client spell for it yet (1.60.1.70753),
-	// so the aura borrows Ghostly Strike's ID with a tag, and is taken to start on the cast like the
-	// dodge buff. Forever only: Classic's Ghostly Strike has no opener (standards 37).
+	// so the aura borrows Ghostly Strike's ID with a tag, and comes with the dodge buff. Forever only:
+	// Classic's Ghostly Strike has no opener (standards 37).
 	if rogue.Env.IsForever() {
 		rogue.GhostlyStrikeOpenerAura = rogue.RegisterAura(core.Aura{
 			Label:    "Ghostly Strike Opener",
@@ -87,9 +87,15 @@ func (rogue *Rogue) registerGhostlyStrikeSpell() {
 
 			result := spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeWeaponSpecialHitAndCrit)
 
-			ghostlyStrikeAura.Activate(sim)
-			if rogue.GhostlyStrikeOpenerAura != nil {
-				rogue.GhostlyStrikeOpenerAura.Activate(sim)
+			// Under Forever the dodge buff and the opener come only with a strike that lands, not one
+			// the target misses, dodges or parries (user ruling 2026-12-27, as wowsims/forever has it:
+			// the buff is an effect of the strike, which an avoided strike doesn't apply). Classic keeps
+			// the buff on every strike.
+			if result.Landed() || !rogue.Env.IsForever() {
+				ghostlyStrikeAura.Activate(sim)
+				if rogue.GhostlyStrikeOpenerAura != nil {
+					rogue.GhostlyStrikeOpenerAura.Activate(sim)
+				}
 			}
 
 			if result.Landed() {
