@@ -116,12 +116,14 @@ func (hunter *Hunter) hawkWeaponAP() float64 {
 // (pet.go), none from Agility, plus Ferocity whole (EV-0074: 407 Warcraft Logs reports of
 // 2026-11-25 to 11-26, after the hotfix that raised it; at Ferocity 5 hawks crit 22.8% of 119,911
 // and tamed pets 23.8% under 60, 27.7% and 28.9% at 60, 0.2 to 2.5 points under the tamed pet at
-// every rank. It was half the hunter's before, b89878e6f9). Its melee hit is the hunter's, as the
-// tamed pet's is, and takes the hawk's misses, dodges and parries off by the same share
-// (HitTakesAllAvoidance; EV-0074: 455,452 swings of 1,334 characters). The hunter's expertise,
-// which the tamed pet takes, doesn't reach it: the hawks of 13 owners with 1% or 2% expertise were
-// dodged 1.47% of 7,621 swings, as without it (1.41%), where full expertise gives 0.56%.
-// 30% of the hunter's armor, as the tamed pet; its health (5% of the creature's) is
+// every rank. It was half the hunter's before, b89878e6f9). Its melee hit and expertise are the
+// hunter's, as the tamed pet's are, on the usual table: since the 2026-12-08 hotfix hit takes off
+// only misses and expertise only dodges (user ruling 2026-12-27; wowsims/forever's EV-0074
+// recount, 1,430 reports of 2026-12-08 to 24; our Forever logs: hawks missed 0.22% and were
+// dodged 4.80% of 13,104 swings, the dodges flat with hit). Before, the sim took the earlier
+// EV-0074 reading: hit took misses, dodges and parries off alike, and no expertise. Hawks are
+// parried in the logs (1.25% of swings) and the sim's aren't: left for a later check of pets'
+// base miss. 30% of the hunter's armor, as the tamed pet; its health (5% of the creature's) is
 // left out, as nothing hits it. The hunter's ranged attack power, crit and hit reach it live; Hunter's
 // Mark, a bonus to ranged attackers of the target, does not, as the hawk attacks in melee.
 func (hunter *Hunter) hawkStatInheritance(ownerStats stats.Stats) stats.Stats {
@@ -129,6 +131,7 @@ func (hunter *Hunter) hawkStatInheritance(ownerStats stats.Stats) stats.Stats {
 		stats.AttackPower: 0.8 * (ownerStats[stats.RangedAttackPower] + hunter.hawkWeaponAP()),
 		stats.MeleeCrit:   ownerStats[stats.MeleeCrit],
 		stats.MeleeHit:    ownerStats[stats.MeleeHit],
+		stats.Expertise:   ownerStats[stats.Expertise],
 		stats.Armor:       0.3 * ownerStats[stats.Armor],
 	}
 }
@@ -170,7 +173,6 @@ func (hunter *Hunter) newHawks() []*HawkPet {
 			Pet: core.NewPet("Hawk "+strconv.Itoa(i+1), &hunter.Character, stats.Stats{}, hunter.hawkStatInheritance, false, true),
 		}
 		hawk.FollowsOwnerRangedSpeed = true
-		hawk.PseudoStats.HitTakesAllAvoidance = true
 		hawk.EnableAutoAttacks(hawk, core.AutoAttackOptions{
 			MainHand: core.Weapon{
 				BaseDamageMin:     hawkSwingAverageAt(hunter.Level) * (1 - hawkSwingSpread),

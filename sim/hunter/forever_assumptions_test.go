@@ -10,6 +10,7 @@ import (
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
 	"github.com/wowsims/classic/sim/core/stats"
+	googleProto "google.golang.org/protobuf/proto"
 )
 
 // The report assumption the user ruled on 2026-10-15 (hunter_shot_ap_shares):
@@ -595,11 +596,11 @@ func TestSummonHawkHawks(t *testing.T) {
 			t.Errorf("hawk crit %.4f, want the tamed pet's %.4f (EV-0074)", got, want)
 		}
 	}
-	if got := hawk1.GetStat(stats.Expertise); got != 0 {
-		t.Errorf("hawk expertise %.2f, want none of the hunter's (EV-0074)", got)
+	if got, want := hawk1.GetStat(stats.Expertise), hunter.GetStat(stats.Expertise); got != want {
+		t.Errorf("hawk expertise %.2f, want the hunter's %.2f (EV-0074 recount, user ruling 2026-12-27)", got, want)
 	}
-	if !hawk1.PseudoStats.HitTakesAllAvoidance {
-		t.Error("the hawk's hit takes its misses alone, want its misses, dodges and parries (EV-0074)")
+	if hawk1.PseudoStats.HitTakesAllAvoidance {
+		t.Error("the hawk's hit takes its misses, dodges and parries, want its misses alone (EV-0074 recount, user ruling 2026-12-27)")
 	}
 	if got, want := hawk1.GetStat(stats.MeleeHit), hunter.GetStat(stats.MeleeHit); got != want {
 		t.Errorf("hawk hit %.4f, want the hunter's %.4f", got, want)
@@ -851,11 +852,12 @@ func TestForeverPetWhiteSwingTakesInheritedCrit(t *testing.T) {
 	}
 }
 
-// A hawk's hit takes its misses, dodges and parries off by the same share (EV-0074): against the
-// level 63 boss from behind (8% miss, and Forever's 4.6% boss dodge), 12% hit leaves 0.6% of its
-// swings avoided, 8/12.6 of that missed and 4.6/12.6 dodged, where the usual table would leave
-// 4.6% dodged. Below the miss chance it avoids as often as the usual table.
-func TestHawkHitTakesAllAvoidance(t *testing.T) {
+// A hawk's hit takes off only its misses and the hunter's expertise only its dodges, since the
+// 2026-12-08 hotfix (user ruling 2026-12-27; wowsims/forever's EV-0074 recount, our logs' 0.22% miss
+// and 4.80% dodge of 13,104 swings): against the level 63 boss from behind (8% miss, Forever's 4.6%
+// boss dodge), 12% hit leaves no misses and the whole 4.6% dodged, 4% hit 4% missed, and 1% expertise
+// takes the dodges to 3.6%.
+func TestHawkHitTable(t *testing.T) {
 	sim, hunter := newHunterSim(t, BeastMasteryHawkTalents, &proto.Debuffs{})
 	hawk := hunter.hawks[0]
 	target := hunter.CurrentTarget
@@ -864,10 +866,14 @@ func TestHawkHitTakesAllAvoidance(t *testing.T) {
 	if math.Abs(table.BaseMissChance-0.08) > 1e-9 || math.Abs(table.BaseDodgeChance-0.046) > 1e-9 || hawk.PseudoStats.InFrontOfTarget {
 		t.Fatalf("the hawk's table is %.4f miss, %.4f dodge, in front %v; want 0.08, 0.046 from behind", table.BaseMissChance, table.BaseDodgeChance, hawk.PseudoStats.InFrontOfTarget)
 	}
+	if got := hunter.hawkStatInheritance(stats.Stats{stats.Expertise: 100})[stats.Expertise]; got != 100 {
+		t.Errorf("the hunter's 1%% expertise gives the hawk %.2f expertise, want all of it", got)
+	}
 	for _, c := range []struct {
-		hit, miss, dodge float64
-	}{{0.12, 0.006 * 8 / 12.6, 0.006 * 4.6 / 12.6}, {0.04, 0.086 * 8 / 12.6, 0.086 * 4.6 / 12.6}} {
+		hit, expertise, miss, dodge float64
+	}{{0.12, 0, 0, 0.046}, {0.04, 0, 0.04, 0.046}, {0.12, 0.01, 0, 0.036}} {
 		hawk.AddStatDynamic(sim, stats.MeleeHit, c.hit*100*core.MeleeHitRatingPerHitChance-hawk.GetStat(stats.MeleeHit))
+		hawk.AddStatDynamic(sim, stats.Expertise, c.expertise*100-hawk.GetStat(stats.Expertise))
 		const n = 200000
 		misses, dodges := 0, 0
 		for i := 0; i < n; i++ {
@@ -883,9 +889,32 @@ func TestHawkHitTakesAllAvoidance(t *testing.T) {
 			name      string
 			got, want float64
 		}{{"missed", float64(misses) / n, c.miss}, {"dodged", float64(dodges) / n, c.dodge}} {
-			if math.Abs(o.got-o.want) > 4*math.Sqrt(o.want*(1-o.want)/n) {
-				t.Errorf("at %.0f%% hit the hawk %s %.4f of its swings, want %.4f", c.hit*100, o.name, o.got, o.want)
+			if math.Abs(o.got-o.want) > 4*math.Sqrt(o.want*(1-o.want)/n)+1e-9 {
+				t.Errorf("at %.0f%% hit and %.0f%% expertise the hawk %s %.4f of its swings, want %.4f", c.hit*100, c.expertise*100, o.name, o.got, o.want)
 			}
+		}
+	}
+}
+
+// Lacerating Strikes bleeds 0.367 of the landed bite against a level 63 target (0.4 x 0.9175, a
+// measured fit: user ruling 2026-12-27, 3,343 non-crit ticks of 18 hunters in the Dec 11 to 21
+// raids) and the full 0.4 below it (level 60 targets read about 0.40).
+func TestLaceratingStrikesShareByTargetLevel(t *testing.T) {
+	for _, c := range []struct {
+		level int32
+		want  float64
+	}{{63, 0.367}, {62, 0.4}, {60, 0.4}} {
+		target := googleProto.Clone(core.NewDefaultTarget()).(*proto.Target)
+		target.Level = c.level
+		sim, hunter := newHunterSimAgainst(t, SurvivalTalents, &proto.Debuffs{}, target)
+		if hunter.LaceratingStrikes == nil {
+			t.Fatal("the Survival talents have no Lacerating Strikes")
+		}
+		bite := &core.SpellResult{Target: hunter.CurrentTarget, Damage: 700}
+		hunter.procLaceratingStrikes(sim, bite)
+		dot := hunter.LaceratingStrikes.Dot(hunter.CurrentTarget)
+		if got := dot.SnapshotBaseDamage * float64(dot.NumberOfTicks) / bite.Damage; math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("against a level %d target the bleed is %.4f of the bite, want %.4f", c.level, got, c.want)
 		}
 	}
 }
