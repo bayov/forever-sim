@@ -266,6 +266,7 @@ The miss floor is in the Mage table.
 | Soulrip Staff on Hurricane's cast | Rolls nothing: Hurricane has no cast landing in ours (`sim/druid/hurricane.go`); Blizzard's and Rain of Fire's cast roll it once an enemy on 1 s since 2026-12-23 (`sim/common/forever_phase1_items.go` RollsOnAreaCast, `core.AreaChannelCastHits`), and no wave rolls it | Hurricane's cast rolls it like Blizzard's (`spelldata.RegisterAreaCastLanding` in `sim/druid/hurricane.go:37`, `castTimePPM` in `sim/common/forever/items_weapons.go:~1384`) | Open: Blizzard and Rain of Fire match since 2026-12-23 (user ruling, Forever's Warcraft Logs: 54 channels on 222 enemies). No druid build wears the staff, so no DPS |
 | Bolt's Charged Eyeball's share on the wearer | 25% since 2026-12-22 (`sim/common/item_effects.go`, user ruling 2026-12-22); 30% before (36 of the user's 117) | 25% (`sim/common/forever/items_trinkets.go:466`, EV-0202: 26.3% [25.3, 27.4] of 6,831) | **Settled 2026-12-22: ours changed to match.** Open, theirs' evidence is far stronger and excludes 30%; our 2026-12-21 logs (25.7%, 20.6 to 31.6) agree with theirs. About 0.45 on Enhancement wearing it (from notes.md's 0.9 per 10 points); no caster build wears it |
 | Cannonball Runner's Cannon Fire crits | 0.5% crit for double since 2026-12-22 (`sim/common/item_effects.go`, user ruling; 4.8%, 7/146, before) | None: crits deal a normal hit (`sim/common/forever/items_cannonball_runner.go:35`, EV-0288) | Re-check 2026-12-22: every crit reads amount = 2.0 x unmitigatedAmount (about 2,600 hits); crit rate 12/2,597 in dungeons (0.46%), 4/131 in raids, which their 11/2,243 matches, so ours dropped to 0.5%. Settled for the bonus, ours right: EV-0288 reads `unmitigatedAmount`, which leaves the crit bonus out. 2 crits on Hyjal bosses (2026-12-21) read `amount`/`unmitigated` 2.20 and 1.91 against 1.10 and 0.95 on normal hits on the same targets. Their bug, not reported. The rate is open (theirs counts 11 of 2,243, 0.5%; ours 4.8%). About 0.1 DPS |
+| Right Tusk of Umbrinoth's rate and damage | 1 PPM, a usual Classic proc's, on landed melee and ranged hits against Demons, 368 to 416 (the Wowhead Forever tooltip; `sim/common/forever_phase1_items.go`, `rightTuskPPM`) | 1.75 PPM, Demons only, and hits that deal no damage roll it (EV-0337); damage from the spell row 1309323, 392 with variance 0.25 (343 to 441) | Open (2026-12-27, user ruling to keep ours): EV-0337 is one rogue, 1.76 [1.42, 2.18] from 87 procs. No build wears it against Demons, so no DPS |
 
 ## Target
 
@@ -402,6 +403,11 @@ A gap on one of these is a regression.
   3.75, Seeping Willow 2.1, Witchfury 1, Electrified Dagger 1.35, Sword of Zeal 2, Shimmering Platinum
   Warhammer 2.05, Felstriker 0.5 (8d1ed0568), and The Chief's Enforcer 1 (0df86fdb9, user ruling
   2026-12-01, over the 1.14 of the user's Nov 10 log). Frightskull Shaft keeps ours (the user's log).
+  Since 2026-12-27 (user ruling, our counts on Forever's Warcraft Logs): Deathbringer 2 (EV-0292),
+  Destiny 1, Teebu's Blazing Longsword 1.95, Doombringer 0.95 (EV-0318), and the procs ours had none
+  of: Yjn'raathma 2 (its Fire in Snowy areas only), Amalgamation Splitter 2.25 (ticks crit, 3 times
+  from the front, EV-0299), Buriza-Do Kyanon 3 (spell miss less ranged hit, ranged crit for 1.5,
+  chain A, B, A or A, B, C, EV-0314) and Featherstorm Longbow 1.95.
 - Crusader's Wrath and The Furious Storm: 1 PPM, rolled by a landed white swing or a mana-costing cast, never
   by a Windfury Totem hit or a cast the client marks an ability (Templar's Bulwark, Attributes[0] 0x10;
   EV-0144, 0 of 1,031). Ours since c3500b402 and e90ebb4b8 (2026-12-02, user ruling); before, 0.9 PPM.

@@ -1067,18 +1067,22 @@ func init() {
 	// Chance on hit: Sends a shadowy bolt at the enemy causing 110 to 140 Shadow damage.
 	//
 	// Forever: its chance on hit is 1305398, 140 Shadow with variance 0.5, 105 to 175 (client
-	// 1.60.1.70790 SpellEffect, and the Forever tooltip).
+	// 1.60.1.70790 SpellEffect, and the Forever tooltip), at 2 procs a minute (user ruling
+	// 2026-12-27): our count of 6 wearers on Forever's Warcraft Logs reads 1.93 [1.81, 2.14] (464
+	// procs), and wowsims/forever's EV-0292 reads 1.988 over 118 wearers. It was 1.
 	itemhelpers.CreateWeaponCoHProcByRuleset(Deathbringer, "Deathbringer", core.SpellSchoolShadow,
 		itemhelpers.WeaponProc{PPM: 1, SpellID: 18138, DmgMin: 110, DmgRange: 30},
-		itemhelpers.WeaponProc{PPM: 1, SpellID: 1305398, DmgMin: 105, DmgRange: 70},
+		itemhelpers.WeaponProc{PPM: 2, SpellID: 1305398, DmgMin: 105, DmgRange: 70},
 		0, core.DefenseTypeMagic)
 
 	// https://www.wowhead.com/classic/item=647/destiny
-	// EV-0132: under Forever it procs 1.05 times a minute (wowsims/forever, Warcraft Logs).
+	// Under Forever it procs 1 time a minute (user ruling 2026-12-27): our count of 14 wearers on
+	// Forever's Warcraft Logs reads 0.98 (1,442 procs), in line with wowsims/forever's EV-0132. It
+	// was 1.05.
 	// Under Forever the buff lasts 12 sec: SpellMisc of 17152 has DurationIndex 29 (12 sec) in
 	// clients 70938 and 71091, where Classic's is 10 sec, and Forever's tooltip says "for 12 sec"
 	// (tools/dps_report/forever_tt_cache/forever/spell/17152.json).
-	itemhelpers.CreateWeaponProcAuraByRuleset(Destiny, "Destiny", 1.0, 1.05, func(character *core.Character) *core.Aura {
+	itemhelpers.CreateWeaponProcAuraByRuleset(Destiny, "Destiny", 1.0, 1.0, func(character *core.Character) *core.Aura {
 		return character.RegisterAura(core.Aura{
 			ActionID: core.ActionID{SpellID: 17152},
 			Label:    "Destiny",
@@ -1093,12 +1097,13 @@ func init() {
 	})
 
 	// https://www.wowhead.com/forever/item=13053/doombringer
-	// Forever: Chance on hit: Shadow Bolt (18211), 231 with variance 0.609, 161 to 301, at the 0.75
-	// PPM the item's chance-on-hit entry carries (wowsims/forever's client store and db.json). Not
-	// simulated under Classic.
+	// Forever: Chance on hit: Shadow Bolt (18211), 231 with variance 0.609, 161 to 301, at 0.95 PPM
+	// (user ruling 2026-12-27): our count of 3 wearers on Forever's Warcraft Logs reads 0.97 (160
+	// procs), and wowsims/forever's EV-0318 has 0.95. It was 0.75, the rate the item's chance-on-hit
+	// entry carried in their db.json. Not simulated under Classic.
 	itemhelpers.CreateWeaponCoHProcByRuleset(Doombringer, "Doombringer", core.SpellSchoolShadow,
 		itemhelpers.WeaponProc{},
-		itemhelpers.WeaponProc{PPM: 0.75, SpellID: 18211, DmgMin: 161, DmgRange: 140},
+		itemhelpers.WeaponProc{PPM: 0.95, SpellID: 18211, DmgMin: 161, DmgRange: 140},
 		0, core.DefenseTypeMagic)
 
 	// https://www.wowhead.com/classic/item=10847/dragons-call
@@ -2971,11 +2976,12 @@ func init() {
 	// https://www.wowhead.com/classic/item=1728/teebus-blazing-longsword
 	// Chance on hit: Blasts a target for 150 Fire damage.
 	// Chance on Hit Assumed: 1 PPM
-	// Forever: the item casts a new Firebolt, 1300753, for 140, at 1 PPM (wowsims/forever's client
-	// store and db.json).
+	// Forever: the item casts a new Firebolt, 1300753, for 140 (wowsims/forever's client store), at
+	// 1.95 PPM (user ruling 2026-12-27): our count of 4 wearers on Forever's Warcraft Logs reads 1.91
+	// (344 procs), and wowsims/forever has 1.95. It was 1.
 	itemhelpers.CreateWeaponCoHProcByRuleset(TeebusBlazingLongsword, "Teebu's Blazing Longsword", core.SpellSchoolFire,
 		itemhelpers.WeaponProc{PPM: 1.0, SpellID: 18086, DmgMin: 150},
-		itemhelpers.WeaponProc{PPM: 1.0, SpellID: 1300753, DmgMin: 140},
+		itemhelpers.WeaponProc{PPM: 1.95, SpellID: 1300753, DmgMin: 140},
 		0, core.DefenseTypeMagic)
 
 	// https://www.wowhead.com/forever/item=9477/the-chiefs-enforcer

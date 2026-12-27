@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/wowsims/classic/sim/common/itemhelpers"
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
@@ -71,6 +72,10 @@ const (
 	FelclawGauntlets            = 278655
 	WarhideVest                 = 278973
 	PauldronsOfShatteredSummits = 278915
+	Yjnraathma                  = 278224
+	AmalgamationSplitter        = 280207
+	BurizaDoKyanon              = 278957
+	FeatherstormLongbow         = 278219
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -222,6 +227,109 @@ func init() {
 			SpellID: 1307696, School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic,
 			DmgMin: 61 * (1 - 0.33/2), DmgRange: 61 * 0.33,
 			VsMultiplier: 3, Vs: isMobType(proto.MobType_MobTypeDragonkin)})
+	})
+
+	// Yjn'raathma, Sword of the Still Wind: "Chance on hit: Blasts a target for 84 Frost damage. In
+	// Snowy areas, also deals an additional 84 Fire damage." The Frost is 1306933, 84 with no
+	// variance, and the Fire 1306934, 84 with variance 1.97 (1.3 to 166.7), both spells on the magic
+	// table (wowsims/forever's spell data at 38e7a8bce8). The game files tie the Fire to no area, so
+	// like wowsims/forever we take the tooltip's Snowy areas: the encounter's outdoor terrain.
+	// Forever's Warcraft Logs show the Frost at 83.5 on average (75 to 96), crits at about 11%, the
+	// wearer's spell crit (user ruling 2026-12-27).
+	registerIfKnown(Yjnraathma, func() {
+		core.RegisterItemConditions(Yjnraathma, core.ConditionInSnow)
+		itemhelpers.CreateWeaponProcSpellByRuleset(Yjnraathma, "Yjn'raathma, Sword of the Still Wind", 0, yjnraathmaPPM, func(character *core.Character) *core.Spell {
+			var fire *core.Spell
+			if character.Env.Encounter.OutdoorTerrain == proto.OutdoorTerrain_OutdoorTerrainSnow {
+				fire = character.RegisterSpell(core.SpellConfig{
+					ActionID:         core.ActionID{SpellID: 1306934},
+					SpellSchool:      core.SpellSchoolFire,
+					DefenseType:      core.DefenseTypeMagic,
+					ProcMask:         core.ProcMaskEmpty,
+					Flags:            core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell,
+					DamageMultiplier: 1,
+					ThreatMultiplier: 1,
+					ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+						damage := 84*(1-1.97/2) + sim.RandomFloat("Yjn'raathma Fire")*84*1.97
+						spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHitAndCrit)
+					},
+				})
+			}
+			return character.RegisterSpell(core.SpellConfig{
+				ActionID:         core.ActionID{SpellID: 1306933},
+				SpellSchool:      core.SpellSchoolFrost,
+				DefenseType:      core.DefenseTypeMagic,
+				ProcMask:         core.ProcMaskEmpty,
+				DamageMultiplier: 1,
+				ThreatMultiplier: 1,
+				ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+					spell.CalcAndDealDamage(sim, target, 84, spell.OutcomeMagicHitAndCrit)
+					if fire != nil {
+						fire.Cast(sim, target)
+					}
+				},
+			})
+		})
+	})
+
+	// Amalgamation Splitter: "Chance on hit: Split the target in two, inflicting 70 Shadow damage
+	// over 5s. Deals 3 times as much damage if applied while in front of the target." Split
+	// (1308463) is 14 Shadow every sec for 5 sec on the magic table, and its second effect is the 3
+	// (wowsims/forever's spell data at 38e7a8bce8, and their EV-0299 for the front bonus). Forever's
+	// Warcraft Logs show 5 ticks of 14, 42 from the front, and ticks that crit (user ruling
+	// 2026-12-27).
+	registerIfKnown(AmalgamationSplitter, func() {
+		newForeverWeaponProc(AmalgamationSplitter, "Amalgamation Splitter", foreverProc{PPM: amalgamationSplitterPPM, SpellID: 1308463,
+			School: core.SpellSchoolShadow, DefenseType: core.DefenseTypeMagic,
+			Tick: 14, Ticks: 5, TickLength: time.Second, FrontMultiplier: 3})
+	})
+
+	// Buriza-Do Kyanon: "Chance on hit: Deal 54 Frost damage and slow movement speed by 40% for 5s.
+	// Strikes up to 2 additional nearby enemies, may strike the original target multiple times."
+	// Buriza-Do Spike (1309005) is 54 Frost with variance 0.23 (47.8 to 60.2), up to 3 strikes
+	// (wowsims/forever's spell data at 38e7a8bce8). As wowsims/forever's EV-0314 read it off
+	// Forever's Warcraft Logs, each strike lands on an enemy other than the one it struck last, so
+	// one enemy takes one strike, two take A, B, A and three take A, B, C; and a strike misses as a
+	// spell does, the level's spell miss less the wearer's ranged hit, and crits at the wearer's
+	// ranged crit for 1.5 times a hit. Our own logs read the same (user ruling 2026-12-27): about 7%
+	// misses on bosses, crits at the ranged rate, 57.5 on average (46 to 72).
+	registerIfKnown(BurizaDoKyanon, func() {
+		itemhelpers.CreateWeaponProcSpellByRuleset(BurizaDoKyanon, "Buriza-Do Kyanon", 0, burizaDoKyanonPPM, func(character *core.Character) *core.Spell {
+			var outcome core.OutcomeApplier
+			spell := character.RegisterSpell(core.SpellConfig{
+				ActionID:         core.ActionID{SpellID: 1309005},
+				SpellSchool:      core.SpellSchoolFrost,
+				DefenseType:      core.DefenseTypeMagic,
+				ProcMask:         core.ProcMaskEmpty,
+				CastType:         proto.CastType_CastTypeRanged,
+				DamageMultiplier: 1,
+				ThreatMultiplier: 1,
+				ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+					struck := target
+					for strike := range 3 {
+						if strike > 0 {
+							next := sim.Environment.NextTargetUnit(struck)
+							if next == struck {
+								return
+							}
+							struck = next
+						}
+						damage := 54*(1-0.23/2) + sim.RandomFloat("Buriza-Do Kyanon")*54*0.23
+						spell.CalcAndDealDamage(sim, struck, damage, outcome)
+					}
+				},
+			})
+			outcome = spellMissRangedCrit(spell)
+			return spell
+		})
+	})
+
+	// Featherstorm Longbow: "Chance on hit: Storm Shot" (1306765), 112 Nature with variance 0.39 (90
+	// to 134) on the magic table (wowsims/forever's spell data at 38e7a8bce8). Forever's Warcraft
+	// Logs show 119 on average (86 to 150), with rare crits (user ruling 2026-12-27).
+	registerIfKnown(FeatherstormLongbow, func() {
+		newForeverWeaponProc(FeatherstormLongbow, "Featherstorm Longbow", foreverProc{PPM: featherstormLongbowPPM, SpellID: 1306765,
+			School: core.SpellSchoolNature, DefenseType: core.DefenseTypeMagic, DmgMin: 112 * (1 - 0.39024388790/2), DmgRange: 112 * 0.39024388790})
 	})
 
 	// Prism of Duality: "Chance on harmful spellcast to deal 123 to 185 Nature or Arcane damage.
@@ -376,7 +484,17 @@ func init() {
 // The Tusks of Umbrinoth came on 2026-12-21 with no logs yet (Need to Verify). The Left Tusk is a
 // chance on harmful spellcast with a 100ms cooldown like Prism of Duality's, so we take Prism's
 // rate. The Right Tusk is a chance on melee and ranged hits, so it takes the 1 PPM of a usual
-// Classic proc.
+// Classic proc. It stays at 1 (user ruling 2026-12-27): wowsims/forever's EV-0337 reads 1.76 [1.42,
+// 2.18] from one rogue's 87 procs, too few to move it (notes.md, to verify).
+// The weapons below came with no rate in ours until the 2026-12-27 log check (user ruling
+// 2026-12-27). Each is per landed hit of the weapon, priced on its speed: white swings and melee
+// abilities for the melee ones, a main hand's never on the off hand's swings, and shots for the
+// ranged ones.
+//
+// Yjn'raathma is 2 PPM and Amalgamation Splitter 2.25, as wowsims/forever has them, which our counts
+// on Forever's Warcraft Logs fit. Buriza-Do Kyanon is 3 PPM, each proc one chain, as
+// wowsims/forever's EV-0314 counts it, priced on the gun's 3.1 sec. Featherstorm Longbow is 1.95,
+// wowsims/forever's count of 46 hunters; our own count of 3 reads 2.41.
 const (
 	abysswalkerPPM    = 1.5
 	wyrraendorPPM     = 2.0
@@ -385,7 +503,43 @@ const (
 	soulripStaffPPM   = 2.0
 	leftTuskPPM       = prismOfDualityPPM
 	rightTuskPPM      = 1.0
+
+	yjnraathmaPPM           = 2.0
+	amalgamationSplitterPPM = 2.25
+	burizaDoKyanonPPM       = 3.0
+	featherstormLongbowPPM  = 1.95
 )
+
+// spellMissRangedCrit is Buriza-Do Spike's hit table (wowsims/forever's EV-0314): the spell
+// table's miss for the target's level less the wearer's ranged hit, with no floor under Forever,
+// then the wearer's ranged crit for the spell's 1.5 times a hit. It has no dodge, parry or block.
+func spellMissRangedCrit(spell *core.Spell) core.OutcomeApplier {
+	return func(sim *core.Simulation, result *core.SpellResult, attackTable *core.AttackTable) {
+		metrics := &spell.SpellMetrics()[result.Target.UnitIndex]
+		resisted := result.DidResist()
+		miss := max(0, attackTable.BaseSpellMissChance-spell.PhysicalHitChance(attackTable))
+		if !sim.Proc(1-miss, "Magical Hit Roll") {
+			result.Outcome = core.OutcomeMiss
+			result.Damage = 0
+			metrics.Misses++
+			return
+		}
+		if spell.PhysicalCritCheck(sim, attackTable) {
+			result.Outcome = core.OutcomeCrit
+			result.Damage *= spell.CritMultiplier(attackTable)
+			metrics.Crits++
+			if resisted {
+				metrics.ResistedCrits++
+			}
+			return
+		}
+		result.Outcome = core.OutcomeHit
+		metrics.Hits++
+		if resisted {
+			metrics.ResistedHits++
+		}
+	}
+}
 
 // foreverSpellcastProc is a Forever "chance on harmful spellcast" to deal DmgMin to DmgMin +
 // DmgRange in one of Schools, picked at random, VsMultiplier times as much against a target Vs

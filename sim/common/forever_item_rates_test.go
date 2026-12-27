@@ -100,7 +100,12 @@ func TestForeverWeaponProcRates(t *testing.T) {
 	}{
 		{"Felstriker (EV-0136)", common.Felstriker, 0.5, 1, nil},
 		{"Brain Hacker (EV-0132)", common.BrainHacker, 0.95, 0, nil},
-		{"Destiny (EV-0132)", common.Destiny, 1.05, 1, nil},
+		{"Destiny (user ruling 2026-12-27)", common.Destiny, 1, 1, nil},
+		{"Deathbringer (EV-0292, user ruling 2026-12-27)", common.Deathbringer, 2, 1, nil},
+		{"Teebu's Blazing Longsword (user ruling 2026-12-27)", common.TeebusBlazingLongsword, 1.95, 1, nil},
+		{"Doombringer (EV-0318, user ruling 2026-12-27)", common.Doombringer, 0.95, 0, nil},
+		{"Yjn'raathma (user ruling 2026-12-27)", common.Yjnraathma, 2, 0, nil},
+		{"Amalgamation Splitter (user ruling 2026-12-27)", common.AmalgamationSplitter, 2.25, 0, nil},
 		{"Sword of Zeal (EV-0175)", common.SwordOfZeal, 2, 1, nil},
 		{"Alcor's Sunrazor (EV-0221)", common.AlcorsSunrazor, 1.95, 1, nil},
 		{"Ebon Hilt of Marduk (EV-0234)", common.EbonHiltOfMarduk, 1.95, 1, nil},
