@@ -129,12 +129,19 @@ func (rogue *Rogue) registerDeathMark() {
 	}))
 
 	rogue.DeathMark = rogue.RegisterSpell(core.SpellConfig{
-		SpellCode:    SpellCode_RogueDeathMark,
-		ActionID:     core.ActionID{SpellID: spellID},
-		SpellSchool:  core.SpellSchoolPhysical,
-		DefenseType:  core.DefenseTypeMelee,
-		ProcMask:     core.ProcMaskMeleeMHSpecial,
-		Flags:        rogue.finisherFlags(),
+		SpellCode:   SpellCode_RogueDeathMark,
+		ActionID:    core.ActionID{SpellID: spellID},
+		SpellSchool: core.SpellSchoolPhysical,
+		DefenseType: core.DefenseTypeMelee,
+		ProcMask:    core.ProcMaskMeleeMHSpecial,
+		// The mark rolls no weapon proc, combat enchant or poison: all four ranks have Suppress
+		// Weapon Procs (Attributes[4] 0x800000 in wowsims/forever's client data, their
+		// SpellFlagSuppressWeaponProcs). User ruling 2026-12-27, Forever's Warcraft Logs over 14
+		// rogues: Instant Poison 0 of 508 marks against 75.6 due, Deadly Poison 0 of 507 against
+		// 41.8, Crusader 0 of 183 against 8.0, where Rupture rolls Instant Poison on 16%. It deals
+		// no damage, so Hand of Justice and Heart of Wyrmthalak don't roll on it either
+		// (item_effects.go).
+		Flags:        rogue.finisherFlags() | core.SpellFlagSuppressWeaponProcs,
 		MetricSplits: 6,
 
 		EnergyCost: core.EnergyCostOptions{

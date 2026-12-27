@@ -225,6 +225,7 @@ func TestDragonbreathChiliSkipsSealOfRighteousness(t *testing.T) {
 		for range 1000 { // 5% a hit: the first chili comes within 1000 hits but for 1 in 10^22
 			result := spell.NewResult(ret.CurrentTarget)
 			result.Outcome = core.OutcomeHit
+			result.Damage = 100 // under Forever only a hit that deals damage rolls the chili
 			chili.OnSpellHitDealt(chili, sim, spell, result)
 		}
 	}

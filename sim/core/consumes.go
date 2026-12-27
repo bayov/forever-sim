@@ -781,6 +781,13 @@ func DragonBreathChiliAura(character *Character) *Aura {
 			if !result.Landed() || !spell.ProcMask.Matches(ProcMaskMelee) {
 				return
 			}
+			// Under Forever only a hit that deals damage rolls it, so Sunder Armor or a bleed's
+			// landing doesn't (user ruling 2026-12-27, as Hand of Justice and Heart of Wyrmthalak;
+			// wowsims/forever decodes its proc the same way). A lean: the logs don't show the buff,
+			// and 0 chilis followed 655 lone landings that deal no damage, against 1.4 due.
+			if sim.IsForever() && result.Damage <= 0 {
+				return
+			}
 			// Under Forever an item's chance on hit strike doesn't roll it. Assumed from the
 			// pattern of Maelstrom Weapon, Flurry and Judgement of Wisdom, which such hits don't
 			// set off either (user ruling 2026-12-07). Forever's Warcraft Logs lean to it

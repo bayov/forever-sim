@@ -51,8 +51,8 @@ func newWarriorWearing(t *testing.T, ruleset proto.Ruleset, specs []*proto.ItemS
 	return s, s.Raid.Parties[0].Players[0].GetCharacter()
 }
 
-// The share of n landed main hand white swings that cast a spell, other than those ignored, or put up
-// an aura.
+// The share of n landed main hand white swings, each dealing damage, that cast a spell, other than
+// those ignored, or put up an aura.
 func procShare(s *core.Simulation, c *core.Character, n int, ignore ...int32) float64 {
 	mhAuto := c.AutoAttacks.MHAuto()
 	casts := func() (total int32) {
@@ -74,7 +74,7 @@ func procShare(s *core.Simulation, c *core.Character, n int, ignore ...int32) fl
 			}
 		}
 		before := casts()
-		c.OnSpellHitDealt(s, mhAuto, &core.SpellResult{Target: s.GetTargetUnit(0), Outcome: core.OutcomeHit})
+		c.OnSpellHitDealt(s, mhAuto, &core.SpellResult{Target: s.GetTargetUnit(0), Outcome: core.OutcomeHit, Damage: 1})
 		proc := casts() > before
 		for _, aura := range c.GetAuras() {
 			if aura.IsActive() && !aura.IsPermanent() {

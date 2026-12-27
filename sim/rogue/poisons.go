@@ -196,8 +196,9 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 			TickLength:    time.Second * 3,
 
 			// Every application takes a new snapshot of the whole stack, so a buff that comes up
-			// later (Venom, Blood Fury) reaches a poison that is already at 5 stacks. Taking it
-			// on the first stack only, as we did, kept Venom off the poison for the whole fight.
+			// later reaches a poison that is already at 5 stacks. Taking it on the first stack
+			// only, as we did, kept Venom off the poison for the whole fight. Under Forever OnTick
+			// reads the multiplier again at each tick.
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, applyStack bool) {
 				if !applyStack {
 					return
@@ -208,6 +209,16 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 			},
 
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
+				// Under Forever each tick reads the damage multipliers as they stand, not as the
+				// last dose found them, as wowsims/forever's ticks do (user ruling 2026-12-27;
+				// Forever's Warcraft Logs: ticks 3 to 9 sec after Venom faded came to 0.770 of the
+				// Venom-up ticks, 66 ticks from 8 rogues, and only 6 of 190 were above 0.9). The logs
+				// tested Venom only; the rest of the multiplier (Sayge's, a school bonus) goes live
+				// with it, and attack power already did.
+				if sim.IsForever() {
+					attackTable := dot.Spell.Unit.AttackTables[target.UnitIndex][dot.Spell.CastType]
+					dot.SnapshotAttackerMultiplier = dot.Spell.AttackerDamageMultiplier(attackTable, true)
+				}
 				if apPerTick > 0 {
 					dot.SnapshotBaseDamage = (baseDamageTick + apPerTick*dot.Spell.MeleeAttackPower(target)) * float64(dot.GetStacks())
 				}

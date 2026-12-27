@@ -4384,6 +4384,13 @@ func init() {
 				if spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
 					return
 				}
+				// Under Forever only a landed hit that deals damage rolls it, so Sunder Armor, Rend's,
+				// Rupture's and Garrote's landings and Death Mark don't (user ruling 2026-12-27;
+				// Forever's Warcraft Logs: 0 of 971 lone Sunder Armors against 13.8 due, 0 of 118
+				// Rends; wowsims/forever's RequireDamageDealt, EV-0195).
+				if sim.IsForever() && result.Damage <= 0 {
+					return
+				}
 				if result.Landed() && spell.ProcMask.Matches(core.ProcMaskMelee) && icd.IsReady(sim) && sim.Proc(handOfJusticeChance(sim, result.Target), "HandOfJustice") {
 					icd.Use(sim)
 					aura.Unit.AutoAttacks.ExtraMHAttackProc(sim, 1, core.ActionID{SpellID: 15600}, spell)
@@ -4468,6 +4475,12 @@ func init() {
 			Outcome:           core.OutcomeLanded,
 			ProcMask:          core.Ternary(forever, core.ProcMaskMeleeOrRanged, core.ProcMaskMelee),
 			SpellFlagsExclude: core.SpellFlagSuppressEquipProcs,
+			// Under Forever only a landed hit that deals damage rolls it (user ruling 2026-12-27;
+			// Forever's Warcraft Logs, lone casts: Sunder Armor 3 of 405 against 37.5 due and 2 from
+			// the background, Rupture 0 of 255 against 21.7, Death Mark 0 of 420 against 35.9;
+			// wowsims/forever's RequireDamageDealt, EV-0133). Weapon procs and enchants still roll on
+			// those landings.
+			Harmful: forever,
 			// EV-0133: 1.95 procs a minute under Forever, measured on 256 Warcraft Logs reports.
 			PPM: core.TernaryFloat64(forever, 1.95, 0.4),
 			Handler: func(sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
