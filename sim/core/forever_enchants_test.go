@@ -7,6 +7,7 @@ import (
 	"os"
 	"regexp"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/wowsims/classic/sim/core/stats"
@@ -94,5 +95,47 @@ func TestMeleeOnlyHasteEnchants(t *testing.T) {
 	}
 	if checked == 0 {
 		t.Error("no haste enchant in the database")
+	}
+}
+
+// Every enchant whose client spell has aura 65 (A_MOD_CASTING_SPEED_NOT_STACK) gives casting
+// speed, its SpellHaste, and no other enchant does: Arcanum of Rapidity (2543) and Minor Haste
+// (931) at 1% (forever_enchants.json). applyEquipment puts it on through AddCastSpeedNotStack,
+// so only the largest counts (TestCastingHasteDoesNotStack in sim/hunter).
+func TestCastingHasteEnchants(t *testing.T) {
+	raw, err := os.ReadFile("../../assets/db_inputs/forever_enchants.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var file struct {
+		Enchants map[string]struct {
+			Enchant int32    `json:"enchant"`
+			Other   []string `json:"other"`
+		} `json:"enchants"`
+	}
+	if err := json.Unmarshal(raw, &file); err != nil {
+		t.Fatal(err)
+	}
+	casting := map[int32]bool{}
+	for _, e := range file.Enchants {
+		for _, o := range e.Other {
+			if strings.HasSuffix(o, " aura 65") {
+				casting[e.Enchant] = true
+			}
+		}
+	}
+	for _, id := range []int32{931, 2543} {
+		if !casting[id] {
+			t.Errorf("enchant %d has no aura 65 in forever_enchants.json", id)
+		}
+	}
+	for id, enchant := range EnchantsByEffectID {
+		got := enchant.Stats[stats.SpellHaste]
+		if casting[id] && got != 1 {
+			t.Errorf("enchant %d casts an aura 65 spell but gives %.1f%% casting speed, want 1%%", id, got)
+		}
+		if !casting[id] && got != 0 {
+			t.Errorf("enchant %d gives %.1f%% casting speed with no aura 65", id, got)
+		}
 	}
 }

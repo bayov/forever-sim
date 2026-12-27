@@ -267,7 +267,7 @@ var spiritcallersRageBonuses = map[int32]core.ApplyEffect{
 		c := agent.GetCharacter()
 		c.PseudoStats.MeleeSpeedMultiplier *= 1.01
 		c.PseudoStats.RangedSpeedMultiplier *= 1.01
-		c.PseudoStats.CastSpeedMultiplier *= 1.01
+		c.AddCastSpeedNotStack(1.01) // aura 65, which doesn't stack
 	},
 	// Increases the radius of effect of your beneficial Air and Earth totems by 10 yds.
 	3: func(agent core.Agent) {

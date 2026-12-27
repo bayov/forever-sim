@@ -303,7 +303,7 @@ var wildstalkerArmorBonuses = map[int32]core.ApplyEffect{
 		c := agent.GetCharacter()
 		c.PseudoStats.MeleeSpeedMultiplier *= 1.01
 		c.PseudoStats.RangedSpeedMultiplier *= 1.01
-		c.PseudoStats.CastSpeedMultiplier *= 1.01
+		c.AddCastSpeedNotStack(1.01) // aura 65, which doesn't stack
 	},
 	// Trap cooldowns 3 sec shorter. Client 71309 (finding mechanics-20261205-3) widens spell 1301012's
 	// class mask (mask_0 0 -> 128) from Frost and Freezing Trap to all four traps, so Immolation and

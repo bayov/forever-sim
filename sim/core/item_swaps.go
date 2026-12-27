@@ -249,6 +249,17 @@ func (swap *ItemSwap) swapItems(sim *Simulation, slots []proto.ItemSlot, reset b
 	if castAfter != castBefore {
 		character.MultiplyCastSpeed(castAfter / castBefore)
 	}
+	// An enchant's casting speed is aura 65, which doesn't stack (applyEquipment).
+	for slot := proto.ItemSlot_ItemSlotMainHand; slot <= proto.ItemSlot_ItemSlotRanged; slot++ {
+		if old, cur := before[slot].Enchant.Stats[stats.SpellHaste], character.Equipment[slot].Enchant.Stats[stats.SpellHaste]; old != cur {
+			if old != 0 {
+				character.RemoveCastSpeedNotStack(1 + old/100)
+			}
+			if cur != 0 {
+				character.AddCastSpeedNotStack(1 + cur/100)
+			}
+		}
+	}
 	newStats[stats.SpellHaste] = 0
 
 	character.AddStatsDynamic(sim, newStats)
@@ -304,8 +315,9 @@ func itemRangedAttackSpeed(item Item) float64 {
 	return speed
 }
 
+// itemCastSpeed is an item's own spell haste. An enchant's is aura 65, put on apart (swapItems).
 func itemCastSpeed(item Item) float64 {
-	return (1 + item.Stats[stats.SpellHaste]/100) * (1 + item.Enchant.Stats[stats.SpellHaste]/100)
+	return 1 + item.Stats[stats.SpellHaste]/100
 }
 
 func (swap *ItemSwap) swapItem(slot proto.ItemSlot, has2H bool) (bool, stats.Stats) {
