@@ -816,6 +816,7 @@ Inputs only. The 268 spells `db2diff.py 71542 71619` lists are not audited again
 | SHR-71619-05 | client 71619 | Eureka! (Gnome, mage 1259817) SpellEffect misc 14 and misc 0 | Class mask word 1 adds 0x8000: Arcane Wrath (1326079 to 1326082) gets 10% less cost and 10% more direct damage | yes | landed | `sim/core/racials_forever_eureka.go`, now written by `tools/sources/eureka.py 71619+hf` |
 | SHR-71619-06 | client 71619 | Zulian Slice 24251 (Zulian Slicer 19901, ItemEffect 102799) | EffectBonusCoefficient 1 to 0 | yes | landed | `sim/common/item_effects.go` (Forever ruleset casts 24251, no spell power; was 467738 at 0.35) |
 | SHR-71619-07 | client 71619 | Bloodfang 23580, Blessing of Shahram 16599, Lightning Shield 27635, Chain Lightning 15117, Arcane Detonation 23722, Serpent's Hiss 24254, Venomhide Poison 14795 (0.25), Frostbolt 11538 | EffectBonusCoefficient to 0 | minor | no change | Bloodfang and Blessing of Shahram already have none in the sim; the others are not modelled |
+| SHR-71619-08 | client 70938 on | Minor Haste 931 (spell 13928), Arcanum of Rapidity 2543 (22841) | Aura 65 is A_MOD_CASTING_SPEED_NOT_STACK: the casting haste of all aura-65 sources doesn't stack, the largest counts (tier 2-pieces 1%, Wind Blessed 2%, Flask of Swiftness 2%, Berserking 10%, Mind Quickening Gem 33%) | yes | landed | `Unit.AddCastSpeedNotStack` (`sim/core/unit.go`), Minor Haste 1% casting in `enchant_overrides.go` |
 
 ## Per-class ledgers
 
