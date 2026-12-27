@@ -4,7 +4,7 @@
       {
         "players": [
           {
-            "race": "RaceUndead",
+            "race": "RaceDwarf",
             "class": "ClassPaladin",
             "equipment": {
               "items": [
@@ -70,16 +70,15 @@
             },
             "consumes": {
               "flask": "FlaskOfSupremePower",
-              "food": "FoodLobsterStew",
+              "food": "FoodSmokedDesertDumpling",
               "agilityElixir": "ElixirOfCunning",
               "manaRegenElixir": "GreaterMagebloodElixir",
               "strengthBuff": "JujuPower",
               "fillerExplosive": "ExplosiveGoblinLandMine",
               "attackPowerBuff": "JujuMight",
               "spellPowerBuff": "GreaterArcaneElixir",
-              "shadowPowerBuff": "ElixirOfShadowPower",
               "firePowerBuff": "ElixirOfGreaterFirepower",
-              "mainHandImbue": "ShadowOil",
+              "mainHandImbue": "WizardOil",
               "defaultPotion": "DragonfirePotion",
               "defaultConjured": "ConjuredDemonicRune",
               "dragonBreathChili": true,

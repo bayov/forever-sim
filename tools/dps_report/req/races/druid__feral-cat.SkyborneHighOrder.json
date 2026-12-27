@@ -1,5 +1,5 @@
 {
- "gearSet": "level60_phase1_feral_horde",
+ "gearSet": "level60_phase1_feral",
  "equipment": {
   "items": [
    {
@@ -11,7 +11,7 @@
     "enchant": 1249059
    },
    {
-    "id": 272105
+    "id": 271955
    },
    {
     "id": 278259,
@@ -47,7 +47,7 @@
     "id": 278945
    },
    {
-    "id": 13965
+    "id": 10455
    },
    {
     "id": 22321
@@ -62,6 +62,6 @@
    }
   ]
  },
- "note": "Horde: wears level60_phase1_feral_horde, the set without the Alliance rewards",
- "how": "race_gear.py: SkyborneWindshaper is Horde, so it can't wear the Alliance rewards of the preset's level60_phase1_feral. It wears level60_phase1_feral_horde, the same set with those slots re-ranked at a Horde race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+ "note": "Alliance: wears level60_phase1_feral, the set without the Horde rewards",
+ "how": "race_gear.py: SkyborneHighOrder is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_feral_horde. It wears level60_phase1_feral, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }

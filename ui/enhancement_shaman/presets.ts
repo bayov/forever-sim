@@ -22,7 +22,6 @@ import {
 	Race,
 	RaidBuffs,
 	SapperExplosive,
-	ShadowPowerBuff,
 	SpellPowerBuff,
 	SpiritElixir,
 	Stat,
@@ -663,6 +662,9 @@ const PresetBuildOptions = { shamanImbue: WeaponImbue.WindfuryWeapon };
 // 120, 180 and 300 sec on all four Level 60 builds. Since the one-elixir-per-stat rule (2026-12-01)
 // Ferocity's Agility adds nothing beside Cunning, so Juju Power is back in the Strength slot since
 // 2026-12-07 (+5.3, paired 10k, fairness-20261207-4).
+// Since the Dec 22 hotfix Shadow Oil's proc gains no spell power. Re-picked 2026-12-27 (10000
+// iterations on each report request): Wizard Oil is +2.3 to +3.6 over Shadow Oil and +0.2 to +1.0
+// over the Dense Sharpening Stone, and the Elixir of Shadow Power, which was only for the oil, is out.
 export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfCunning,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
@@ -685,11 +687,10 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodGrilledSquid,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.ShadowOil,
+	mainHandImbue: WeaponImbue.WizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	naturePowerBuff: NaturePowerBuff.ElixirOfNaturePower,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
-	shadowPowerBuff: ShadowPowerBuff.ElixirOfShadowPower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	spiritElixir: SpiritElixir.ElixirOfSages,
 	strengthBuff: StrengthBuff.JujuPower,

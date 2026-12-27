@@ -311,7 +311,7 @@ export const OtherDefaults = {
 	distanceFromTarget: 5,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,
-	race: Race.RaceNightElf,
+	race: Race.RaceSkyborneWindshaper,
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -392,14 +392,16 @@ export const EncounterLevel60FaerieFireDuty = PresetUtils.makePresetEncounter('F
 // 300 sec (seed 1, 20,000 iterations; +7.6 / +7.7 / +7.5 on seed 1000003), almost all from the
 // bomb line, 1139.0 at 180 sec. Rip clipping, Shred at the Energy cap at 5 combo points, Bite at 4,
 // the builder at 5 on Clearcasting and the Poised opener lost or tied.
+// The Windshaper since 2026-12-27 (report request with its Horde set, paired 20000 iterations: +1.7 over
+// the Night Elf, on both builds).
 export const PresetBuildLevel60 =PresetUtils.makePresetBuild('Feral', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Night Elf on the synthetic Phase 1 gear with the Feral rotation, in a 2:50 raid fight.',
+	tooltip: 'Level 60 Windshaper on the synthetic Phase 1 gear with the Feral rotation, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1SyntheticHitMinus4,
 	talents: TalentsLevel60,
 	rotation: APLLevel60,
 	encounter: EncounterLevel60,
-	race: Race.RaceNightElf,
+	race: Race.RaceSkyborneWindshaper,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -413,7 +415,7 @@ export const PresetBuildLevel60FaerieFire = PresetUtils.makePresetBuild('Feral Â
 	talents: TalentsLevel60,
 	rotation: APLLevel60FaerieFire,
 	encounter: EncounterLevel60FaerieFireDuty,
-	race: Race.RaceNightElf,
+	race: Race.RaceSkyborneWindshaper,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],

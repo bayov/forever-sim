@@ -501,7 +501,7 @@ export const OtherDefaults = {
 	// median 128 ms [105, 150], while the same players chain hard casts at 0 ms. 115 ms is the user's ruling of
 	// 2026-12-27, as for Shadow; it was 50. wowsims/forever draws 100-250 ms (EV-0255).
 	channelClipDelay: 115,
-	race: Race.RaceUndead,
+	race: Race.RaceOrc,
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -609,14 +609,15 @@ export const PresetBuildLevel60Destruction = PresetUtils.makePresetBuild('Destru
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
 	options: PresetBuildOptionsSuccubus,
 });
+// The Orc since 2026-12-27 (report request, paired 20000 iterations: +2.2 over the Undead).
 export const PresetBuildLevel60Affliction = PresetUtils.makePresetBuild('Affliction', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead Affliction warlock on the synthetic Phase 1 gear, the Imp sacrificed, in a 2:50 raid fight.',
+	tooltip: 'Level 60 Orc Affliction warlock on the synthetic Phase 1 gear, the Imp sacrificed, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60Affliction,
 	rotation: RotationLevel60Affliction,
 	encounter: EncounterLevel60,
-	race: Race.RaceUndead,
+	race: Race.RaceOrc,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],

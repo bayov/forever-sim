@@ -5,7 +5,7 @@
   "build": "Level 60 (sub Holy, vs Undead)",
   "isDefault": false,
   "pr": 111,
-  "race": "Undead",
+  "race": "Dwarf",
   "talents": "0501520022-3-05233101201301351",
   "treeNames": [
     "Holy",
@@ -61,14 +61,13 @@
     "Juju Might",
     "Elixir of Greater Firepower (Forever's Holy Power elixir)",
     "Greater Arcane Elixir",
-    "Elixir of Shadow Power",
     "Elixir of the Owl",
     "Elixir of Greater Spirit",
     "Greater Mageblood Elixir",
     "R.O.I.D.S.",
     "Lobster Stew",
     "Dragonbreath Chili",
-    "Shadow Oil",
+    "Wizard Oil",
     "Goblin Sapper",
     "Dragonfire Potion",
     "Demonic Rune",
@@ -85,7 +84,7 @@
     "No filler explosive, because each 1s cast resets the swing.",
     "Wears Rune of the Dawn (+48 spell power vs Undead, Stratholme quest) for Blackhand's Breadth (+11.9 DPS at 180s) and Tenets of the Silver Hand (+1% damage vs Undead, Enchanting libram) for Libram of Law (+7.9)."
   ],
-  "notes": "Request from mksettings with the same arguments as paladin__level_60_sub_holy except talents and APL, then the target's mobType set to MobTypeUndead, as the class preset's encounter does. Undead since the 2026-10-27 race re-pick (the race sweep with each race's own rotation and gear, standards 29), was Human (follows its base build, paladin__level_60_sub_holy). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Talents, rotation and its notes re-searched on 2026-11-01 for the launch realms' October 30 hotfix trees (1.60.1.70707+hf); the request is the earlier one with the new talentsString and rotation (tools/rotopt/paladin_presets.sh). 2026-11-15 (Judgement of Command melee again, rolling Windfury Totem and on-hit procs): rotation re-searched with tools/rotopt over 120 / 180 / 300 sec, kept only where it won all six cells (seeds 1 and 1000003, 20,000 iterations); see tools/rotopt/paladin_presets.sh. Swap to Seal of Command on 2 Righteousness copies (was 3): +1.6 / +1.0 / +1.4 (seed 1), +1.2 / +1.2 / +1.3 (seed 1000003). The published and verify numbers predate it. Re-checked after Two-Handed Weapon Specialization was ruled to reach the seals, Holy Strike, Judgement of Command and Consecration: the same pick wins +2.6 / +1.9 / +2.2 (seed 1), +2.1 / +2.1 / +2.1 (seed 1000003). 2026-11-22 (Blizzard's November 19 hotfix: Two-Handed Weapon Specialization raises all Holy damage, +1.15% here): rotation knobs re-searched (29 candidates: copies, twist window, mana rules, seal, Consecration, Hammer of Wrath, Exorcism and Holy Wrath placement and floors), kept only where it won all six cells (seeds 1 and 1000003, 120 / 180 / 300 sec, 20,000 iterations). Holy Strike ahead of the seal and twist lines (holyStrikeFirst=1): +0.4 / +0.6 / +0.2 (seed 1), +0.4 / +0.6 / +0.4 (seed 1000003). The published and verify numbers predate it. 2026-11-24 (Phase 0 step 4, orchestration/round_notes_2026-11-11/phase0_step4_shaman_ret.md): gear moved from the synthetic set (level60_phase1_synthetic_undead, published 1151.0) to the Phase 0 set (level60_phase0_ret_undead); request from mksettings -gear level60_phase0_ret_undead with the same edits as above. Talents re-searched on the Phase 0 set (melee hit 5% from gear) and kept. Its set is the ret list's with Rune of the Dawn in the second trinket (a trinket rank of this build vs Undead, RANK_ONLY SLOTS=trinket: Breadth 4.1 behind) and Tenets of the Silver Hand in the relic slot (open, Enchanting formula from the same vendors as the Forever enchants).",
+  "notes": "Request from mksettings with the same arguments as paladin__level_60_sub_holy except talents and APL, then the target's mobType set to MobTypeUndead, as the class preset's encounter does. Undead since the 2026-10-27 race re-pick (the race sweep with each race's own rotation and gear, standards 29), was Human (follows its base build, paladin__level_60_sub_holy). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Talents, rotation and its notes re-searched on 2026-11-01 for the launch realms' October 30 hotfix trees (1.60.1.70707+hf); the request is the earlier one with the new talentsString and rotation (tools/rotopt/paladin_presets.sh). 2026-11-15 (Judgement of Command melee again, rolling Windfury Totem and on-hit procs): rotation re-searched with tools/rotopt over 120 / 180 / 300 sec, kept only where it won all six cells (seeds 1 and 1000003, 20,000 iterations); see tools/rotopt/paladin_presets.sh. Swap to Seal of Command on 2 Righteousness copies (was 3): +1.6 / +1.0 / +1.4 (seed 1), +1.2 / +1.2 / +1.3 (seed 1000003). The published and verify numbers predate it. Re-checked after Two-Handed Weapon Specialization was ruled to reach the seals, Holy Strike, Judgement of Command and Consecration: the same pick wins +2.6 / +1.9 / +2.2 (seed 1), +2.1 / +2.1 / +2.1 (seed 1000003). 2026-11-22 (Blizzard's November 19 hotfix: Two-Handed Weapon Specialization raises all Holy damage, +1.15% here): rotation knobs re-searched (29 candidates: copies, twist window, mana rules, seal, Consecration, Hammer of Wrath, Exorcism and Holy Wrath placement and floors), kept only where it won all six cells (seeds 1 and 1000003, 120 / 180 / 300 sec, 20,000 iterations). Holy Strike ahead of the seal and twist lines (holyStrikeFirst=1): +0.4 / +0.6 / +0.2 (seed 1), +0.4 / +0.6 / +0.4 (seed 1000003). The published and verify numbers predate it. 2026-11-24 (Phase 0 step 4, orchestration/round_notes_2026-11-11/phase0_step4_shaman_ret.md): gear moved from the synthetic set (level60_phase1_synthetic_undead, published 1151.0) to the Phase 0 set (level60_phase0_ret_undead); request from mksettings -gear level60_phase0_ret_undead with the same edits as above. Talents re-searched on the Phase 0 set (melee hit 5% from gear) and kept. Its set is the ret list's with Rune of the Dawn in the second trinket (a trinket rank of this build vs Undead, RANK_ONLY SLOTS=trinket: Breadth 4.1 behind) and Tenets of the Silver Hand in the relic slot (open, Enchanting formula from the same vendors as the Forever enchants). 2026-12-27 (fairness-20261227-2): race Dwarf (was Undead), paired A/B on the request, 20 x 1,000 iterations: +2.06 ± 0.20 DPS.",
   "encounter": "Undead",
   "baseBuild": "paladin__level_60_sub_holy"
 }

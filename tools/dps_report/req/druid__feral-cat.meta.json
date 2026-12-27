@@ -5,14 +5,14 @@
   "build": "Feral cat",
   "isDefault": true,
   "pr": 8,
-  "race": "NightElf",
+  "race": "SkyborneWindshaper",
   "talents": "050022-53200032023012125001-055",
   "treeNames": [
     "Balance",
     "Feral Combat",
     "Restoration"
   ],
-  "gearSet": "level60_phase1_feral",
+  "gearSet": "level60_phase1_feral_horde",
   "apl": "level60",
   "published": {
     "dps": 1045.0,
@@ -39,9 +39,9 @@
     "Feral Swiftness"
   ],
   "rotation": [
-    "Opener: plain Cat Form, no Prowl. Shadowmeld opens no Ravage (Blizzard 2026-11-10 hotfix).",
+    "Opener: plain Cat Form, no Prowl.",
     "Goblin Land Mine right after a main hand swing (its throw keeps the swing timer since 2026-11-25; the APL still waits for a swing) at 60 Energy or less, so the cast wastes no Energy at the cap",
-    "Racials, trinkets and potions on cooldown. Elune's Light with the on-use trinket, unless waiting for it would lose a use.",
+    "Racials, trinkets and potions on cooldown.",
     "Shifting Power at 60 Energy or less",
     "Ferocious Bite at any combo points in the last 2s",
     "Rip at 4 combo points or more when it is down (not in the last 8s)",
@@ -67,9 +67,7 @@
   "caveats": [
     "Predatory Discipline's tooltip gives no number. The sim reads it literally: Ferocious Bite keeps its extra Energy and still deals 2.5 damage a point of it.",
     "Shred 200%, Claw 140%, Ravage 435%, and Rip, Rake and Ferocious Bite base and attack power ×1.25 are the November 2 development notes' values. Client 70753 still has the old ones (155%, 110%, 350%, ×1).",
-    "Poised (−10 Energy on the first ability at full Energy) adds nothing: the opener is a Ravage that Clearcasting already makes free.",
     "Idol of the Dream (Rip lasts 2s longer) is 3.0 DPS ahead of Howling Idol at 180s.",
-    "Clearcasting is fished for before the pull. It's worth 4.6 DPS to the Night Elf.",
     "Unverified: Shred's flat bonus, attack power on Rip and Ferocious Bite, and what Rend and Tear affects.",
     "Rake's 5.5% of attack power a tick is fit to testers' rank 1 ticks. Keeping Rake up is 38-42 DPS ahead of skipping it.",
     "Only one +2% crit elixir. Grizzly instead of Ferocity adds only its 25 Strength.",
@@ -78,5 +76,5 @@
     "The melee group has Windfury Totem and a second shaman's Grace of Air. No Elemental Sharpening Stone, since its recipe comes from Molten Core.",
     "Takes Feral Swiftness 2 (movement speed). It costs nothing: the points it needs above Shredding Attacks would otherwise go to Furor, which does nothing for a cat that stays in Cat Form."
   ],
-  "notes": "Request from mksettings -spec feral (melee group: Strength of Earth and Windfury Totem, all blessings, own Leader of the Pack; latency 100 ms). Duration 180s, durationVariation 20. Forever lets the cat drink in form, so Mighty Rage Potion and Thistle Tea are used. Feral options: prepull Clearcasting on. No edits needed. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. 2026-11-01: on the launch realms' 2026-10-30 hotfix trees (tools/forever_talents/client/druid.json): talents and rotation from tools/rotopt/druid_presets.sh, the request's talentsString and rotation edited to match. 2026-11-04 (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/druid.md): talents 050022-53200032023012125001-055 (Nature's Reach 2 for Natural Shapeshifter 2) on the hit-4 step (level60_phase1_synthetic_hit-4, 40 hit rating less re-spent on Agility, Strength and crit), melee hit still 8% = cap; 1176.5 / 1164.9 / 1146.4 at 120 / 180 / 300 s (+26.0 / +25.9 / +22.0), not yet re-verified here. Goblin Sapper Charge since 2026-11-04 (tank_mechanics-15: it works in Cat Form): +3.8 / +3.1 / +2.4 at 120 / 180 / 300 s over the explosive alone (the EZ-Thro Dark Bomb until 2026-11-25, 20,000 iterations, paired, two seeds). Since 2026-11-25 the Goblin Land Mine is the explosive (the Dark Bomb does nothing to a raid boss). Windfury re-tune 2026-11-15 (every landed main hand melee hit, white or special, rolls the totem): the knob search moved the Bite's Energy 45 -> 65 and added the totem cooldown gate (wfGate=2); talents unchanged. Phase 0 gear since 2026-11-24: level60_phase0_feral (tools/rotopt/bis_phase0.sh, orchestration/round_notes_2026-11-11/phase0_step4_druid_priest.md), was level60_phase1_synthetic_hit-4 at 1185.9. The Phase 0 set has 1% gear hit, 5% with Nature's Reach 2, 3% under the 8% cap. The talent search at that hit kept the talents (2026-11-24). The hit-4 step is gone."
+  "notes": "Request from mksettings -spec feral (melee group: Strength of Earth and Windfury Totem, all blessings, own Leader of the Pack; latency 100 ms). Duration 180s, durationVariation 20. Forever lets the cat drink in form, so Mighty Rage Potion and Thistle Tea are used. Feral options: prepull Clearcasting on. No edits needed. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. 2026-11-01: on the launch realms' 2026-10-30 hotfix trees (tools/forever_talents/client/druid.json): talents and rotation from tools/rotopt/druid_presets.sh, the request's talentsString and rotation edited to match. 2026-11-04 (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/druid.md): talents 050022-53200032023012125001-055 (Nature's Reach 2 for Natural Shapeshifter 2) on the hit-4 step (level60_phase1_synthetic_hit-4, 40 hit rating less re-spent on Agility, Strength and crit), melee hit still 8% = cap; 1176.5 / 1164.9 / 1146.4 at 120 / 180 / 300 s (+26.0 / +25.9 / +22.0), not yet re-verified here. Goblin Sapper Charge since 2026-11-04 (tank_mechanics-15: it works in Cat Form): +3.8 / +3.1 / +2.4 at 120 / 180 / 300 s over the explosive alone (the EZ-Thro Dark Bomb until 2026-11-25, 20,000 iterations, paired, two seeds). Since 2026-11-25 the Goblin Land Mine is the explosive (the Dark Bomb does nothing to a raid boss). Windfury re-tune 2026-11-15 (every landed main hand melee hit, white or special, rolls the totem): the knob search moved the Bite's Energy 45 -> 65 and added the totem cooldown gate (wfGate=2); talents unchanged. Phase 0 gear since 2026-11-24: level60_phase0_feral (tools/rotopt/bis_phase0.sh, orchestration/round_notes_2026-11-11/phase0_step4_druid_priest.md), was level60_phase1_synthetic_hit-4 at 1185.9. The Phase 0 set has 1% gear hit, 5% with Nature's Reach 2, 3% under the 8% cap. The talent search at that hit kept the talents (2026-11-24). The hit-4 step is gone. 2026-12-27 (fairness-20261227-2): race SkyborneWindshaper (was NightElf), paired A/B on the request, 20 x 1,000 iterations: +1.73 ± 0.16 DPS. Horde, so it wears level60_phase1_feral_horde. Rotation kept (its Shadowmeld line does nothing for a Windshaper)."
 }
