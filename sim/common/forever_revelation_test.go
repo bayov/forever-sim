@@ -135,11 +135,12 @@ func TestForeverRevelationRollsAndSpends(t *testing.T) {
 	buff.Deactivate(sim)
 	sim.CurrentTime += time.Second
 
-	// A hit that lands without a crit gives the charge; its own cast doesn't spend it.
+	// A hit that lands without a crit gives the charge; its own cast doesn't spend it. The crit
+	// goes on a spell only while its effects run.
 	bolt.Cast(sim, m.CurrentTarget)
 	settle(sim)
-	if !buff.IsActive() || bolt.BonusCritRating != full {
-		t.Fatalf("after a landed hit: Revelation %v and %.0f crit rating, want it up and %.0f", buff.IsActive(), bolt.BonusCritRating, full)
+	if !buff.IsActive() || bolt.BonusCritRating != 0 {
+		t.Fatalf("after a landed hit: Revelation %v and %.0f crit rating, want it up and 0 outside a cast", buff.IsActive(), bolt.BonusCritRating)
 	}
 
 	// The next cast crits on every target, and spends the charge as it completes.
@@ -264,5 +265,187 @@ func TestForeverRevelationMissileInFlight(t *testing.T) {
 	}
 	if spends == 0 {
 		t.Error("no missile spent Revelation")
+	}
+}
+
+// TestForeverRevelationDirectHitOnly checks that the crit reaches a cast's direct hit and not the
+// ticks of a dot, its own or one already up, and that a cast that only puts up a dot (Corruption,
+// Siphon Life, Insect Swarm) doesn't spend the charge (user ruling 2026-12-27, Forever's Warcraft
+// Logs: ticks crit 14.73% with it up against 14.96% with it down; Corruption 0 of 51, Siphon Life
+// 0 of 10).
+func TestForeverRevelationDirectHitOnly(t *testing.T) {
+	sim, m := newRevelationMage(t, 1)
+	buff := m.GetAura("Revelation")
+	var fireball *core.Spell
+	for _, spell := range m.Fireball {
+		if spell != nil {
+			fireball = spell
+		}
+	}
+	metrics := func() core.SpellMetrics { return fireball.SpellMetrics()[m.CurrentTarget.UnitIndex] }
+	// Runs the sim until Fireball's dot has come and gone.
+	runDot := func() {
+		dot := fireball.Dot(m.CurrentTarget)
+		for !dot.IsActive() && !sim.Step() {
+		}
+		for dot.IsActive() && !sim.Step() {
+		}
+	}
+
+	// The cast that spends it crits, and its dot ticks as usual.
+	sim.CurrentTime = time.Second
+	buff.Activate(sim)
+	if !fireball.Cast(sim, m.CurrentTarget) {
+		t.Fatal("Fireball did not cast")
+	}
+	runDot()
+	if got := metrics(); got.Crits != 1 || got.CritTicks == got.Ticks+got.CritTicks {
+		t.Errorf("Fireball under Revelation: %d direct crits and %d of %d ticks crit, want 1 and not all", got.Crits, got.CritTicks, got.Ticks+got.CritTicks)
+	}
+	if buff.IsActive() || fireball.BonusCritRating != 0 {
+		t.Errorf("after the cast: Revelation %v and %.0f crit rating, want it spent", buff.IsActive(), fireball.BonusCritRating)
+	}
+
+	// A dot that ticks while it is up gets no crit from it.
+	critTicks, ticks := metrics().CritTicks, metrics().Ticks
+	buff.Deactivate(sim)
+	sim.CurrentTime += 20 * time.Second
+	if !fireball.Cast(sim, m.CurrentTarget) {
+		t.Fatal("Fireball did not cast")
+	}
+	dot := fireball.Dot(m.CurrentTarget)
+	for !dot.IsActive() && !sim.Step() {
+	}
+	buff.Activate(sim)
+	runDot()
+	if !buff.IsActive() {
+		t.Fatal("Revelation went while a dot ticked, want only casts to spend it")
+	}
+	if got := metrics(); got.CritTicks-critTicks == got.CritTicks-critTicks+got.Ticks-ticks {
+		t.Errorf("Fireball's dot under Revelation: %d of %d ticks crit, want not all", got.CritTicks-critTicks, got.CritTicks-critTicks+got.Ticks-ticks)
+	}
+
+	// A cast that only puts up a dot keeps the charge.
+	for _, c := range []struct {
+		name  string
+		id    int32
+		flags core.SpellFlag
+	}{{"Corruption", 9202, core.SpellFlagPureDot}, {"Siphon Life", 18881, 0}, {"Insect Swarm", 24977, 0}} {
+		sim.CurrentTime += time.Second
+		m.RegisterSpell(core.SpellConfig{
+			ActionID:    core.ActionID{SpellID: c.id},
+			SpellSchool: core.SpellSchoolShadow,
+			DefenseType: core.DefenseTypeMagic,
+			ProcMask:    core.ProcMaskSpellDamage,
+			Flags:       core.SpellFlagAPL | c.flags,
+
+			DamageMultiplier: 1,
+			ThreatMultiplier: 1,
+			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+				spell.CalcAndDealOutcome(sim, target, alwaysHit)
+			},
+		}).Cast(sim, m.CurrentTarget)
+		settle(sim)
+		if !buff.IsActive() {
+			t.Errorf("%s spent Revelation, want a dot-only cast to keep it", c.name)
+			buff.Activate(sim)
+		}
+	}
+}
+
+// TestForeverRevelationSpendsAtOnce checks that under Forever a hard cast spends the charge at
+// once, so an instant in the same ms gets no crit from it, except after Fireball or Pyroblast, where
+// it does (user ruling 2026-12-27, Forever's Warcraft Logs: the same ms instant crit 8 of 8 after
+// Fireball and 13 of 15 after Pyroblast, 10 of 18 after Frostbolt and 13 of 42 after Scorch).
+func TestForeverRevelationSpendsAtOnce(t *testing.T) {
+	full := float64(100 * core.SpellCritRatingPerCritChance)
+	for _, c := range []struct {
+		name  string
+		spell func(*mage.Mage) []*core.Spell
+		want  float64
+	}{
+		{"Frostbolt", func(m *mage.Mage) []*core.Spell { return m.Frostbolt }, 0},
+		{"Fireball", func(m *mage.Mage) []*core.Spell { return m.Fireball }, full},
+	} {
+		sim, m := newRevelationMage(t, 1)
+		buff := m.GetAura("Revelation")
+		var hardCast *core.Spell
+		for _, spell := range c.spell(m) {
+			if spell != nil {
+				hardCast = spell
+			}
+		}
+		var instant []float64
+		fireBlast := m.RegisterSpell(core.SpellConfig{
+			ActionID:    core.ActionID{SpellID: 9301},
+			SpellSchool: core.SpellSchoolFire,
+			DefenseType: core.DefenseTypeMagic,
+			ProcMask:    core.ProcMaskSpellDamage,
+			Flags:       core.SpellFlagAPL,
+
+			DamageMultiplier: 1,
+			ThreatMultiplier: 1,
+			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+				instant = append(instant, spell.BonusCritRating)
+				spell.CalcAndDealDamage(sim, target, 100, alwaysCrit)
+			},
+		})
+
+		sim.CurrentTime = time.Second
+		buff.Activate(sim)
+		sim.CurrentTime = 2 * time.Second
+		if !hardCast.Cast(sim, m.CurrentTarget) {
+			t.Fatalf("%s did not cast", c.name)
+		}
+		metrics := hardCast.SpellMetrics()[m.CurrentTarget.UnitIndex]
+		for metrics.Casts == 0 && !sim.Step() {
+			metrics = hardCast.SpellMetrics()[m.CurrentTarget.UnitIndex]
+		}
+		if want := c.want == full; buff.IsActive() != want {
+			t.Errorf("%s: Revelation up %v as the cast completes, want %v", c.name, buff.IsActive(), want)
+		}
+		fireBlast.Cast(sim, m.CurrentTarget)
+		if len(instant) != 1 || instant[0] != c.want {
+			t.Errorf("%s: the instant in the same ms had crit rating %v, want %.0f", c.name, instant, c.want)
+		}
+		settle(sim)
+		if buff.IsActive() {
+			t.Errorf("%s: Revelation still up after the moment", c.name)
+		}
+	}
+}
+
+// TestForeverRevelationTouchOfTheGrave checks that Touch of the Grave's drain and procs roll no
+// Revelation (user ruling 2026-12-27, Forever's Warcraft Logs: 2 of 552 drains, about 50 at the full
+// chance), where another spell with no rank keeps the full chance.
+func TestForeverRevelationTouchOfTheGrave(t *testing.T) {
+	defer func(old float64) { common.RevelationProcChance = old }(common.RevelationProcChance)
+	common.RevelationProcChance = 1
+
+	sim, m := newRevelationMage(t, 1)
+	buff := m.GetAura("Revelation")
+	for _, c := range []struct {
+		id   int32
+		want bool
+	}{{1260189, false}, {1260198, false}, {1260201, false}, {9401, true}} {
+		buff.Deactivate(sim)
+		sim.CurrentTime += time.Second
+		m.RegisterSpell(core.SpellConfig{
+			ActionID:    core.ActionID{SpellID: c.id},
+			SpellSchool: core.SpellSchoolShadow,
+			DefenseType: core.DefenseTypeMagic,
+			ProcMask:    core.ProcMaskEmpty,
+			Flags:       core.SpellFlagPassiveSpell | core.SpellFlagNoOnCastComplete,
+
+			DamageMultiplier: 1,
+			ThreatMultiplier: 1,
+			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+				spell.CalcAndDealDamage(sim, target, 100, alwaysHit)
+			},
+		}).Cast(sim, m.CurrentTarget)
+		settle(sim)
+		if buff.IsActive() != c.want {
+			t.Errorf("spell %d gives Revelation: %v, want %v", c.id, buff.IsActive(), c.want)
+		}
 	}
 }

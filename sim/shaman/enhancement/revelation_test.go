@@ -27,7 +27,6 @@ func TestOrcShamanFireNovaRevelation(t *testing.T) {
 	fireNova := topRank(t, "Fire Nova", enh.FireNova)
 	hits := topRank(t, "Fire Nova", enh.FireNovaHits)
 	searingAttack := lastSpell(enh, shaman.SearingTotemAttackSpellId[:], 0)
-	full := float64(100 * core.SpellCritRatingPerCritChance)
 
 	check := func(seconds float64, what string, want bool) {
 		at(sim, seconds, func(sim *core.Simulation) {
@@ -52,14 +51,17 @@ func TestOrcShamanFireNovaRevelation(t *testing.T) {
 	check(2.5, "after a Fire Nova crit", false)
 	deal(3, hits, core.OutcomeHit)
 	check(3.5, "after a Fire Nova hit without a crit", true)
-	at(sim, 3.5, func(sim *core.Simulation) {
-		if hits.BonusCritRating != full {
-			t.Errorf("Fire Nova's hits have %.0f crit rating under Revelation, want %.0f", hits.BonusCritRating, full)
-		}
-	})
 	deal(4, searingAttack, core.OutcomeHit)
 	check(4.5, "after a Searing Totem hit under it", true)
-	at(sim, 5, func(sim *core.Simulation) { castNow(t, sim, enh, fireNova) })
+	// The next Fire Nova's hits crit by it (the crit goes on a spell only while its effects run).
+	critsBefore := 0
+	at(sim, 5, func(sim *core.Simulation) {
+		critsBefore = int(hits.SpellMetrics()[enh.CurrentTarget.UnitIndex].Crits)
+		castNow(t, sim, enh, fireNova)
+		if crits := int(hits.SpellMetrics()[enh.CurrentTarget.UnitIndex].Crits); crits != critsBefore+1 {
+			t.Errorf("Fire Nova's hit under Revelation: %d crits, want %d", crits, critsBefore+1)
+		}
+	})
 	check(5.5, "after the next Fire Nova cast", false)
 	at(sim, 5.5, func(sim *core.Simulation) {
 		if hits.BonusCritRating != 0 {
