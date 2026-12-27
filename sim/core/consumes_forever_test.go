@@ -239,6 +239,42 @@ func TestForeverConsumeProcDamage(t *testing.T) {
 	}
 }
 
+// Since the Dec 22 hotfix (client 71542; user ruling 2026-12-27, Forever's Warcraft Logs) Forever's
+// Shadow Oil, Frost Oil and Dragonbreath Chili gain no spell power: with 1000 spell power their
+// hits stay in the base range. Classic keeps the coefficients 0.56, 0.269 and 1.
+func TestForeverConsumeProcsIgnoreSpellPower(t *testing.T) {
+	cases := []struct {
+		name        string
+		consumes    *proto.Consumes
+		spellID     int32
+		ruleset     proto.Ruleset
+		coefficient float64
+		min, max    float64
+	}{
+		{"Shadow Oil", &proto.Consumes{MainHandImbue: proto.WeaponImbue_ShadowOil}, 350026, proto.Ruleset_RulesetForever, 0, 63, 71},
+		{"Frost Oil", &proto.Consumes{MainHandImbue: proto.WeaponImbue_FrostOil}, 350025, proto.Ruleset_RulesetForever, 0, 39, 43},
+		{"Dragonbreath Chili", &proto.Consumes{DragonBreathChili: true}, 15851, proto.Ruleset_RulesetForever, 0, 61, 69},
+		{"Classic Shadow Oil", &proto.Consumes{MainHandImbue: proto.WeaponImbue_ShadowOil}, 1382, proto.Ruleset_RulesetClassic, 0.56, 52 + 560, 61 + 560},
+		{"Classic Frost Oil", &proto.Consumes{MainHandImbue: proto.WeaponImbue_FrostOil}, 1191, proto.Ruleset_RulesetClassic, 0.269, 33 + 269, 38 + 269},
+		{"Classic Dragonbreath Chili", &proto.Consumes{DragonBreathChili: true}, 15851, proto.Ruleset_RulesetClassic, 1, 1060, 1060},
+	}
+	for _, c := range cases {
+		sim, character := setupProcSim(t, c.ruleset, c.consumes)
+		character.AddStatDynamic(sim, stats.SpellPower, 1000)
+		spell := character.GetSpell(ActionID{SpellID: c.spellID})
+		if spell == nil {
+			t.Fatalf("%s: no proc spell %d", c.name, c.spellID)
+		}
+		if spell.BonusCoefficient != c.coefficient {
+			t.Errorf("%s: spell power coefficient %v, want %v", c.name, spell.BonusCoefficient, c.coefficient)
+		}
+		lo, hi := procDamageRange(t, sim, spell)
+		if lo < c.min-1e-6 || hi > c.max+1e-6 || lo > c.min+0.5 || hi < c.max-0.5 {
+			t.Errorf("%s: hits did %.2f to %.2f with 1000 spell power, want %.0f to %.0f", c.name, lo, hi, c.min, c.max)
+		}
+	}
+}
+
 // A level 60 shaman with the consumes, against targets copies of a level 63 boss, under Forever.
 func newForeverConsumeSim(t *testing.T, consumes *proto.Consumes, encounter *proto.Encounter, targets int, profession proto.Profession) (*Simulation, *Character) {
 	t.Helper()

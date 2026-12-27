@@ -99,29 +99,29 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-BalanceSynthetic(Phase1)"
  value: {
-  dps: 1007.64067
-  tps: 737.69972
+  dps: 1004.04067
+  tps: 735.1439
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-BalanceSyntheticSpellPowerTrinket(Phase1)-998015"
  value: {
-  dps: 1049.66433
-  tps: 767.66963
+  dps: 1048.238
+  tps: 766.65733
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-CenarionRaiment"
  value: {
-  dps: 800.93117
-  tps: 588.68381
+  dps: 799.66483
+  tps: 587.78304
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Champion'sRefuge"
  value: {
-  dps: 848.7925
-  tps: 624.47301
+  dps: 846.1455
+  tps: 622.59416
  }
 }
 dps_results: {
@@ -134,8 +134,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Champion'sWildhide"
  value: {
-  dps: 854.94933
-  tps: 629.31152
+  dps: 851.442
+  tps: 626.82084
  }
 }
 dps_results: {
@@ -162,22 +162,22 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralheartRaiment"
  value: {
-  dps: 901.33883
-  tps: 660.51789
+  dps: 897.07217
+  tps: 657.48813
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralheartRaiment-1667"
  value: {
-  dps: 911.60667
-  tps: 667.69731
+  dps: 906.8975
+  tps: 664.35398
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FieldMarshal'sRefuge"
  value: {
-  dps: 849.788
-  tps: 624.86418
+  dps: 846.1525
+  tps: 622.28416
  }
 }
 dps_results: {
@@ -190,15 +190,15 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FieldMarshal'sWildhide"
  value: {
-  dps: 866.62117
-  tps: 637.48063
+  dps: 861.69183
+  tps: 633.9798
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-GrovekeeperEclipse"
  value: {
-  dps: 869.08833
-  tps: 638.8534
+  dps: 861.225
+  tps: 633.26925
  }
 }
 dps_results: {
@@ -218,8 +218,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-GrovekeeperRaiment"
  value: {
-  dps: 855.02683
-  tps: 627.8523
+  dps: 851.45483
+  tps: 625.31624
  }
 }
 dps_results: {
@@ -232,8 +232,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-LieutenantCommander'sRefuge"
  value: {
-  dps: 848.7925
-  tps: 624.47301
+  dps: 846.1455
+  tps: 622.59416
  }
 }
 dps_results: {
@@ -246,15 +246,15 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-LieutenantCommander'sWildhide"
  value: {
-  dps: 854.94933
-  tps: 629.31152
+  dps: 851.442
+  tps: 626.82084
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-RestorationDruidSynthetic(Phase1)"
  value: {
-  dps: 996.45217
-  tps: 729.70443
+  dps: 995.194
+  tps: 728.81096
  }
 }
 dps_results: {
@@ -267,15 +267,15 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-SymbolsofUnendingLife"
  value: {
-  dps: 937.80217
-  tps: 687.71377
+  dps: 932.2075
+  tps: 683.74179
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Warlord'sRefuge"
  value: {
-  dps: 849.788
-  tps: 624.86418
+  dps: 846.1525
+  tps: 622.28416
  }
 }
 dps_results: {
@@ -288,8 +288,8 @@ dps_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Warlord'sWildhide"
  value: {
-  dps: 866.62117
-  tps: 637.48063
+  dps: 861.69183
+  tps: 633.9798
  }
 }
 dps_results: {

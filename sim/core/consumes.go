@@ -449,10 +449,13 @@ func registerShadowOil(character *Character, isMh bool, icd Cooldown) {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
-		// 0.56 is the coefficient in the game files (wowsims/forever EV-0257, also wowsims/sod).
-		// The user's own logs agree: 1679 normal Shadow Oil hits from 11/11 to 11/21 against the
-		// Shadow spell damage on the BayovCore sheet give a slope of 0.53 to 0.57.
-		BonusCoefficient: 0.56,
+		// Under Forever the bolt gains no spell power since the Dec 22 hotfix (client 71542,
+		// wowsims/forever fc562e6d15 drops its 0.56; user ruling 2026-12-27, Forever's Warcraft
+		// Logs: from Dec 23 on, 384 hits fit a slope of 0.004 [-0.001, 0.024] on spell power,
+		// all in 63 to 71). Before it the coefficient was 0.56, as Classic keeps it (676 hits
+		// from 10 players with slopes of 0.40 to 0.57, and the user's own 1679 hits of 11/11
+		// to 11/21 at 0.53 to 0.57).
+		BonusCoefficient: Ternary(character.Env.IsForever(), 0.0, 0.56),
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
 			damage := sim.Roll(minDamage, maxDamage)
@@ -503,7 +506,11 @@ func registerFrostOil(character *Character, isMh bool) {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
-		BonusCoefficient: 0.269,
+		// Under Forever the bolt gains no spell power since the Dec 22 hotfix (client 71542,
+		// wowsims/forever fc562e6d15 drops its 0.269; user ruling 2026-12-27). That rests on the
+		// hotfix's client file alone: Forever's Warcraft Logs have no Frost Oil hits after it.
+		// Before it the bolt scaled (one paladin's hits 56 to 128 against a flat 39 to 43).
+		BonusCoefficient: Ternary(character.Env.IsForever(), 0.0, 0.269),
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
 			damage := sim.Roll(minDamage, maxDamage)
@@ -758,13 +765,12 @@ func DragonBreathChiliAura(character *Character) *Aura {
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
-		// We take wowsims/sod's full coefficient, but it isn't measured.
-		//
-		// The logs we have (2026-12-08) hold no chili hits from a character with known spell
-		// power. A warrior's hits stay inside 61-69. Another player's hits run 66-75, which fits
-		// some spell power or a Fire damage debuff on the target. wowsims/forever reads the
-		// coefficient from the client, and its test expects the chili to gain spell power.
-		BonusCoefficient: 1,
+		// Under Forever the chili gains no spell power since the Dec 22 hotfix (client 71542,
+		// wowsims/forever fc562e6d15 drops its 1; user ruling 2026-12-27, Forever's Warcraft
+		// Logs: from Dec 23 on, 742 hits fit a slope of -0.003 on spell power, median 65, all
+		// in 60 to 69). The logs before the hotfix fit about 1 (one paladin, a slope of 1.19
+		// within the player), as Classic keeps it.
+		BonusCoefficient: Ternary(character.Env.IsForever(), 0.0, 1.0),
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
 			for _, aoeTarget := range sim.Encounter.TargetsNear(sim, nil, levelingAreaReach) {
