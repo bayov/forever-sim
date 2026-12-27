@@ -78,11 +78,11 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: -0.20398
+  weights: -0.20586
   weights: 0
   weights: 0.3435
-  weights: -0.64628
-  weights: -0.18774
+  weights: -0.64404
+  weights: -0.18968
   weights: 0
   weights: 0
   weights: 0
@@ -99,142 +99,142 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-BattlegearofGlory"
  value: {
-  dps: 286.75467
-  tps: 728.32555
+  dps: 286.73717
+  tps: 728.28706
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-BattlegearofHeroism"
  value: {
-  dps: 255.98017
-  tps: 640.8862
+  dps: 255.9695
+  tps: 640.8625
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-BattlegearofHeroism-1778"
  value: {
-  dps: 258.981
-  tps: 651.79286
+  dps: 258.97717
+  tps: 651.7852
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-BattlegearofMight"
  value: {
-  dps: 244.05267
-  tps: 610.87693
+  dps: 244.05483
+  tps: 610.87996
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-BattlegearofWrath"
  value: {
-  dps: 248.98467
-  tps: 625.71633
+  dps: 248.98383
+  tps: 625.71205
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-BattleplateofGlory"
  value: {
-  dps: 250.73617
-  tps: 631.8688
+  dps: 250.71633
+  tps: 631.82639
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-Champion'sBattlearmor"
  value: {
-  dps: 253.11133
-  tps: 634.15506
+  dps: 253.099
+  tps: 634.12922
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-Champion'sBattlegear"
  value: {
-  dps: 239.73467
-  tps: 603.38889
+  dps: 239.72533
+  tps: 603.36929
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-Conqueror'sBattlegear"
  value: {
-  dps: 264.87183
-  tps: 660.5615
+  dps: 264.87533
+  tps: 660.56845
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-Dreadnaught'sBattlegear"
  value: {
-  dps: 277.88083
-  tps: 688.89966
+  dps: 277.8595
+  tps: 688.85529
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-FieldMarshal'sBattlegear"
  value: {
-  dps: 252.12517
-  tps: 631.42595
+  dps: 252.10833
+  tps: 631.38817
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-LieutenantCommander'sBattlearmor"
  value: {
-  dps: 253.11133
-  tps: 634.15506
+  dps: 253.099
+  tps: 634.12922
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-LieutenantCommander'sBattlegear"
  value: {
-  dps: 239.73467
-  tps: 603.38889
+  dps: 239.72533
+  tps: 603.36929
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-ProtectionSyntheticBulwarkTrinket(Phase1)-990617"
  value: {
-  dps: 249.061
-  tps: 627.6244
+  dps: 249.06667
+  tps: 627.63723
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-ProtectionWarriorSynthetic(Phase1)"
  value: {
-  dps: 241.22183
-  tps: 610.21225
+  dps: 241.22783
+  tps: 610.22508
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-Vindicator'sBattlegear"
  value: {
-  dps: 258.9435
-  tps: 649.51314
+  dps: 258.9295
+  tps: 649.48178
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-Warlord'sBattlegear"
  value: {
-  dps: 252.12517
-  tps: 631.42595
+  dps: 252.10833
+  tps: 631.38817
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-WarriorSynthetic(Phase1)"
  value: {
-  dps: 259.845
-  tps: 656.6408
+  dps: 259.86267
+  tps: 656.68
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-AllItems-WarriorSyntheticBattleTrinket(Phase1)-991018"
  value: {
-  dps: 249.061
-  tps: 627.6244
+  dps: 249.06667
+  tps: 627.63723
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Average-Default"
  value: {
-  dps: 480.26795
-  tps: 1584.63052
-  dtps: 523.81386
+  dps: 480.26434
+  tps: 1584.61418
+  dtps: 523.81388
  }
 }
 dps_results: {
@@ -258,22 +258,19 @@ dps_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Settings-Human-p0.bis_sword_board-Protection-protection-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1.50483
-  tps: 24.9315
+  tps: 21.68178
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Settings-Human-p0.bis_sword_board-Protection-protection-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 0.06983
-  tps: 21.83212
+  tps: 21.68178
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Settings-Human-p0.bis_sword_board-Protection-protection-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 0.1025
-  tps: 23.16994
+  tps: 22.948
  }
 }
 dps_results: {
@@ -297,29 +294,26 @@ dps_results: {
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Settings-Orc-p0.bis_sword_board-Protection-protection-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 1.50483
-  tps: 24.95278
+  tps: 21.70306
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Settings-Orc-p0.bis_sword_board-Protection-protection-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 0.06983
-  tps: 21.85339
+  tps: 21.70306
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-Settings-Orc-p0.bis_sword_board-Protection-protection-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 0.1025
-  tps: 23.19154
+  tps: 22.9696
  }
 }
 dps_results: {
  key: "TestP1TankWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 406.149
-  tps: 1341.25103
+  dps: 406.1665
+  tps: 1341.33849
   dtps: 577.2805
  }
 }
