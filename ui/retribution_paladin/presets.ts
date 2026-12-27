@@ -411,7 +411,9 @@ export const DefaultConsumes = Consumes.create({
 	// The fight is in a natural flask zone (standards 11), but the best natural flask, Precision, is 19
 	// to 26 behind the Flask of Supreme Power at 180 sec (Aggression 48 to 52 behind on Shock).
 	flask: Flask.FlaskOfSupremePower,
-	food: Food.FoodLobsterStew,
+	// The twist and sub Holy builds gain 0.8 to 1.1 from the Dumpling over Lobster Stew; Shock loses 1.2
+	// and vs Undead 1.8 to it, so they keep the Stew (ShockConsumes; 2026-12-27, paired 20000 iterations).
+	food: Food.FoodSmokedDesertDumpling,
 	intellectElixir: IntellectElixir.ElixirOfTheOwl,
 	mainHandImbue: WeaponImbue.WizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
@@ -424,6 +426,7 @@ export const DefaultConsumes = Consumes.create({
 	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.ROIDS,
 });
+export const LobsterConsumes = Consumes.create({ ...DefaultConsumes, food: Food.FoodLobsterStew });
 
 // The level 60 raid (tools/rotopt/mksettings): both paladin blessings, Kings, Judgement of the
 // Crusader and of Wisdom from another paladin, every debuff, Curse of the Elements (10% Holy
@@ -537,6 +540,11 @@ export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 // Undead / Human / Dwarf: Ret twist 1039.0 / 1032.8 / 1029.2, sub-Holy 1038.1 / 1033.0 / 1029.5, Ret
 // Shock 974.9 / 968.0 / 964.8, sub-Holy vs Undead 1151.4 / 1145.8 / 1138.1. Human is the best Alliance
 // paladin. The duty builds follow their base builds.
+// Re-picked 2026-12-27 on the Phase 1 report requests (paired 20000 iterations): the Dwarf is ahead on
+// sub Holy (+2.2), Shock (+1.2) and sub Holy vs Undead (+2.1), so those builds and their duties are
+// Dwarf. Twist stays Undead.
+// EncounterLevel60 with the Shock builds' food.
+export const EncounterLevel60ShockRet = { ...EncounterLevel60, consumes: LobsterConsumes };
 export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Ret twist', {
 	group: 'Synthetic',
 	tooltip: 'Level 60 Undead on the synthetic Phase 1 gear with the Ret twist talents and rotation, in a 2:50 raid fight.',
@@ -553,12 +561,12 @@ export const PresetBuildLevel60 = PresetUtils.makePresetBuild('Ret twist', {
 // Level 60 (sub Holy): the same with the sub Holy talents.
 export const PresetBuildLevel60SubHoly = PresetUtils.makePresetBuild('Ret sub-Holy', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead with the side talent points in Holy instead of Protection.',
+	tooltip: 'Level 60 Dwarf with the side talent points in Holy instead of Protection.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60SubHoly,
 	rotation: APLLevel60SubHoly,
 	encounter: EncounterLevel60,
-	race: Race.RaceUndead,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -569,12 +577,12 @@ export const PresetBuildLevel60SubHoly = PresetUtils.makePresetBuild('Ret sub-Ho
 // twist builds' consumes.
 export const PresetBuildLevel60ShockRet = PresetUtils.makePresetBuild('Ret Shock', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead Holy Shock build with most points in Retribution, on the synthetic Phase 1 gear.',
+	tooltip: 'Level 60 Dwarf Holy Shock build with most points in Retribution, on the synthetic Phase 1 gear.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60ShockRet,
 	rotation: APLLevel60ShockRet,
-	encounter: EncounterLevel60,
-	race: Race.RaceUndead,
+	encounter: EncounterLevel60ShockRet,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -594,6 +602,8 @@ export const EncounterLevel60CrusaderDuty = PresetUtils.makePresetEncounter('Jud
 	buffs: DefaultIndividualBuffs,
 	consumes: DefaultConsumes,
 });
+// EncounterLevel60CrusaderDuty with the Shock builds' food.
+export const EncounterLevel60ShockRetCrusaderDuty = { ...EncounterLevel60CrusaderDuty, consumes: LobsterConsumes };
 // The Judgement of the Crusader duty presets: each base build with its duty rotation and talents and
 // the duty encounter. Undead, 20000 iterations, seed 1, 120 / 180 / 300 sec (against the base build on
 // the base encounter at 180): twist 1029.9 / 1033.3 / 1026.1 (-6.0), sub Holy 1028.4 / 1032.1 / 1031.6
@@ -613,12 +623,12 @@ export const PresetBuildLevel60CrusaderDuty = PresetUtils.makePresetBuild('Ret t
 });
 export const PresetBuildLevel60SubHolyCrusaderDuty = PresetUtils.makePresetBuild('Ret sub-Holy · Judgement of the Crusader duty', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead with the sub Holy talents that keeps Judgement of the Crusader on the boss for the raid.',
+	tooltip: 'Level 60 Dwarf with the sub Holy talents that keeps Judgement of the Crusader on the boss for the raid.',
 	gear: GearLevel60Phase1SyntheticCrusaderDuty,
 	talents: TalentsLevel60SubHoly,
 	rotation: APLLevel60CrusaderDuty,
 	encounter: EncounterLevel60CrusaderDuty,
-	race: Race.RaceUndead,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -630,8 +640,8 @@ export const PresetBuildLevel60ShockRetCrusaderDuty = PresetUtils.makePresetBuil
 	gear: GearLevel60Phase1SyntheticCrusaderDuty,
 	talents: TalentsLevel60ShockRet,
 	rotation: APLLevel60ShockRetCrusaderDuty,
-	encounter: EncounterLevel60CrusaderDuty,
-	race: Race.RaceUndead,
+	encounter: EncounterLevel60ShockRetCrusaderDuty,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -650,6 +660,8 @@ export const EncounterLevel60WisdomDuty = PresetUtils.makePresetEncounter('Judge
 	buffs: DefaultIndividualBuffs,
 	consumes: DefaultConsumes,
 });
+// EncounterLevel60WisdomDuty with the Shock builds' food.
+export const EncounterLevel60ShockRetWisdomDuty = { ...EncounterLevel60WisdomDuty, consumes: LobsterConsumes };
 // The Judgement of Wisdom duty presets: each base build with its Wisdom duty rotation and the duty
 // encounter, on the base build's gear.
 export const PresetBuildLevel60WisdomDuty = PresetUtils.makePresetBuild('Ret twist · Judgement of Wisdom duty', {
@@ -667,12 +679,12 @@ export const PresetBuildLevel60WisdomDuty = PresetUtils.makePresetBuild('Ret twi
 });
 export const PresetBuildLevel60SubHolyWisdomDuty = PresetUtils.makePresetBuild('Ret sub-Holy · Judgement of Wisdom duty', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead with the sub Holy talents that keeps Judgement of Wisdom on the boss for the raid.',
+	tooltip: 'Level 60 Dwarf with the sub Holy talents that keeps Judgement of Wisdom on the boss for the raid.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60SubHoly,
 	rotation: APLLevel60WisdomDuty,
 	encounter: EncounterLevel60WisdomDuty,
-	race: Race.RaceUndead,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -684,8 +696,8 @@ export const PresetBuildLevel60ShockRetWisdomDuty = PresetUtils.makePresetBuild(
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60ShockRet,
 	rotation: APLLevel60ShockRetWisdomDuty,
-	encounter: EncounterLevel60WisdomDuty,
-	race: Race.RaceUndead,
+	encounter: EncounterLevel60ShockRetWisdomDuty,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
@@ -708,7 +720,7 @@ export const EncounterLevel60Undead = PresetUtils.makePresetEncounter(
 		raidBuffs: DefaultRaidBuffs,
 		debuffs: DefaultDebuffs,
 		buffs: DefaultIndividualBuffs,
-		consumes: DefaultConsumes,
+		consumes: LobsterConsumes,
 	},
 );
 const OptionsRighteousness = RetributionPaladinOptions.create({
@@ -726,12 +738,12 @@ const OptionsRighteousness = RetributionPaladinOptions.create({
 // 1046.3, Dwarf 1058.1 / 1055.2 / 1045.2. The best build against an Undead boss.
 export const PresetBuildLevel60SubHolyUndead = PresetUtils.makePresetBuild('Ret sub-Holy · vs Undead', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead with the sub Holy talents against an Undead or Demon boss, with Exorcism and Holy Wrath.',
+	tooltip: 'Level 60 Dwarf with the sub Holy talents against an Undead or Demon boss, with Exorcism and Holy Wrath.',
 	gear: GearLevel60Phase1SyntheticUndead,
 	talents: TalentsLevel60SubHolyUndead,
 	rotation: APLLevel60Undead,
 	encounter: EncounterLevel60Undead,
-	race: Race.RaceUndead,
+	race: Race.RaceDwarf,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],

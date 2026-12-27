@@ -497,7 +497,7 @@ export const OtherDefaults = {
 	profession1: Profession.Engineering,
 	profession2: Profession.Tailoring,
 	channelClipDelay: 50,
-	race: Race.RaceUndead,
+	race: Race.RaceOrc,
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -605,14 +605,15 @@ export const PresetBuildLevel60Destruction = PresetUtils.makePresetBuild('Destru
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],
 	options: PresetBuildOptionsSuccubus,
 });
+// The Orc since 2026-12-27 (report request, paired 20000 iterations: +2.2 over the Undead).
 export const PresetBuildLevel60Affliction = PresetUtils.makePresetBuild('Affliction', {
 	group: 'Synthetic',
-	tooltip: 'Level 60 Undead Affliction warlock on the synthetic Phase 1 gear, the Imp sacrificed, in a 2:50 raid fight.',
+	tooltip: 'Level 60 Orc Affliction warlock on the synthetic Phase 1 gear, the Imp sacrificed, in a 2:50 raid fight.',
 	gear: GearLevel60Phase1Synthetic,
 	talents: TalentsLevel60Affliction,
 	rotation: RotationLevel60Affliction,
 	encounter: EncounterLevel60,
-	race: Race.RaceUndead,
+	race: Race.RaceOrc,
 	level: 60,
 	bonusTalentPoints: 0,
 	professions: [OtherDefaults.profession1, OtherDefaults.profession2],

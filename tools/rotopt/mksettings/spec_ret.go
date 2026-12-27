@@ -37,11 +37,13 @@ func retSpec() *specSetup {
 				DragonBreathChili: true,
 				FirePowerBuff:     proto.FirePowerBuff_ElixirOfGreaterFirepower,
 				Flask:             proto.Flask_FlaskOfSupremePower,
-				Food:              proto.Food_FoodLobsterStew,
-				IntellectElixir:   proto.IntellectElixir_ElixirOfTheOwl,
-				MainHandImbue:     proto.WeaponImbue_WizardOil,
-				ManaRegenElixir:   proto.ManaRegenElixir_GreaterMagebloodElixir,
-				SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
+				// The Shock and vs Undead requests keep Lobster Stew (they lose 1.2 and 1.8 to the Dumpling),
+				// so set it by hand after making them.
+				Food:            proto.Food_FoodSmokedDesertDumpling,
+				IntellectElixir: proto.IntellectElixir_ElixirOfTheOwl,
+				MainHandImbue:   proto.WeaponImbue_WizardOil,
+				ManaRegenElixir: proto.ManaRegenElixir_GreaterMagebloodElixir,
+				SapperExplosive: proto.SapperExplosive_SapperGoblinSapper,
 				// Goblin Land Mine since 2026-12-07 (fairness-20261125-2, paired 10k): Ret +7.6, Shock
 				// +7.2, Sub Holy +6.7.
 				FillerExplosive: proto.Explosive_ExplosiveGoblinLandMine,

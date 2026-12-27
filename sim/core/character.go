@@ -351,6 +351,14 @@ func (character *Character) applyEquipment() {
 		equipStats = character.addEquipRatings(equipStats)
 		equipStats = character.unifyEquipHitAndCrit(equipStats)
 	}
+	// The enchants' casting speed doesn't stack (AddCastSpeedNotStack below), so the SpellHaste
+	// stat, which only shows it, counts the largest one too.
+	sum, largest := 0.0, 0.0
+	for _, item := range character.Equipment {
+		sum += item.Enchant.Stats[stats.SpellHaste]
+		largest = max(largest, item.Enchant.Stats[stats.SpellHaste])
+	}
+	equipStats[stats.SpellHaste] -= sum - largest
 	character.AddStats(equipStats)
 	character.equipStatsApplied = true
 
