@@ -11,10 +11,12 @@ const FireBlastRanks = 7
 var FireBlastSpellId = [FireBlastRanks + 1]int32{0, 2136, 2137, 2138, 8412, 8413, 10197, 10199}
 
 // Damage at each rank's cap and its growth per level up to there, from the Forever client
-// (1.60.1.70338). Rank 7 is 415 to 491 (Classic 446 to 524), and every rank has the full 42.9%
-// coefficient (Classic 20.4% and 33.2% on ranks 1 and 2).
-var FireBlastBaseDamage = [FireBlastRanks + 1][]float64{{0}, {26.57, 35.43}, {56.11, 69.89}, {95.83, 118.17}, {156.19, 187.81}, {224.71, 269.29}, {314.62, 373.38}, {415.41, 490.59}}
-var FireBlastScaling = [FireBlastRanks + 1]core.RankScaling{{}, {11, 0.6}, {19, 1}, {27, 1.4}, {35, 1.8}, {43, 2.2}, {51, 2.6}, {59, 3}}
+// (1.60.1.71542). Rank 7 is 453 to 534 (Classic 446 to 524), and every rank has the full 42.9%
+// coefficient (Classic 20.4% and 33.2% on ranks 1 and 2). The Dec 22 hotfix (71542) raised every
+// rank's damage and growth per level: rank 7 was 415 to 491 (user ruling 2026-12-27, Forever's
+// Warcraft Logs: 455 -> 496.6 at 60).
+var FireBlastBaseDamage = [FireBlastRanks + 1][]float64{{0}, {29.57, 39.43}, {61.01, 75.99}, {104.34, 128.66}, {170.72, 205.28}, {244.72, 293.28}, {342.97, 407.02}, {452.54, 534.46}}
+var FireBlastScaling = [FireBlastRanks + 1]core.RankScaling{{}, {11, 0.7}, {19, 1.1}, {27, 1.5}, {35, 2}, {43, 2.4}, {51, 2.8}, {59, 3.3}}
 var FireBlastSpellCoeff = [FireBlastRanks + 1]float64{0, .429, .429, .429, .429, .429, .429, .429}
 var FireBlastManaCost = [FireBlastRanks + 1]float64{0, 40, 75, 115, 165, 220, 280, 340}
 var FireBlastLevel = [FireBlastRanks + 1]int{0, 6, 14, 22, 30, 38, 46, 54}

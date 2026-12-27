@@ -12,11 +12,13 @@ var ArcaneWrathSpellId = [ArcaneWrathRanks + 1]int32{0, 1326079, 1326080, 132608
 
 // Arcane Wrath is a talent from the Forever client 1.60.1.70425 (Arcane, row 4, behind Arcane
 // Blast), with trainer ranks behind it. Damage at each rank's cap (or at 60) and its growth per
-// level up to there are the client's: base points plus 20.1% variance, so rank 4 is 406 to 496 at
-// 60, at a full coefficient. 5% of the mage's maximum mana counts as extra spell damage (the
-// client's second effect), so it goes through the same coefficient. 3.5 sec cast, 6 sec cooldown.
-var ArcaneWrathBaseDamage = [ArcaneWrathRanks + 1][]float64{{0}, {120.53, 147.47}, {190.96, 233.64}, {293.6, 359.2}, {405.67, 496.33}}
-var ArcaneWrathScaling = [ArcaneWrathRanks + 1]core.RankScaling{{}, {35, 1.4}, {47, 2.3}, {59, 2.4}, {}}
+// level up to there are the client's (1.60.1.71542): base points plus 20.1% variance, so rank 4 is
+// 483 to 591 at 60, at a full coefficient. 5% of the mage's maximum mana counts as extra spell
+// damage (the client's second effect), so it goes through the same coefficient. 3.5 sec cast, 6 sec
+// cooldown. The Dec 22 hotfix (71542) raised every rank's damage and growth per level: rank 4 was
+// 406 to 496 (user ruling 2026-12-27, Forever's Warcraft Logs: 460 -> 538.7 at 60).
+var ArcaneWrathBaseDamage = [ArcaneWrathRanks + 1][]float64{{0}, {143.92, 176.08}, {227.3, 278.1}, {349.82, 427.98}, {483.03, 590.97}}
+var ArcaneWrathScaling = [ArcaneWrathRanks + 1]core.RankScaling{{}, {35, 1.7}, {47, 2.7}, {59, 2.9}, {}}
 var ArcaneWrathManaCost = [ArcaneWrathRanks + 1]float64{0, 140, 220, 305, 395}
 var ArcaneWrathLevel = [ArcaneWrathRanks + 1]int{0, 25, 36, 48, 60}
 

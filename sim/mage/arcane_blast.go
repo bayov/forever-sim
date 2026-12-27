@@ -12,11 +12,15 @@ const ArcaneBlastRanks = 5
 var ArcaneBlastSpellId = [ArcaneBlastRanks + 1]int32{0, 400574, 1239696, 1239697, 1239699, 1239700}
 
 // Arcane Blast is a talent under Forever (Arcane, row 3), with trainer ranks behind it. Damage at
-// each rank's cap (or at 60), its growth per level up to there and the 42.9% coefficient are the
-// Forever client's (1.60.1.70425): base points plus 15.1% variance, so rank 5 is 218 to 254 at
-// 60. Every rank costs 15% of base mana and casts in 1.5 sec (2.5 sec and 71.4% before 70425).
-var ArcaneBlastBaseDamage = [ArcaneBlastRanks + 1][]float64{{0}, {33.28, 38.72}, {78.03, 90.77}, {100.77, 117.23}, {164.93, 191.87}, {218.18, 253.82}}
-var ArcaneBlastScaling = [ArcaneBlastRanks + 1]core.RankScaling{{}, {28, 0.5}, {38, 0.8}, {48, 1.0}, {58, 1.3}, {}}
+// each rank's cap (or at 60) and its growth per level up to there are the Forever client's
+// (1.60.1.71542): base points plus 15.1% variance, so rank 5 is 249 to 289 at 60, with a 42.9%
+// coefficient (1.60.1.70425). Every rank costs 15% of base mana and casts in 1.5 sec (2.5 sec and
+// 71.4% before 70425). The Dec 22 hotfix (71542, live with each region's weekly reset) raised the
+// damage of every rank and its growth per level: rank 5 was 218 to 254, and 36 reports (about 48k
+// non-crit mage hits) matched the old values before it and these after (user ruling 2026-12-27,
+// Forever's Warcraft Logs: 236 -> 268.4 at 60).
+var ArcaneBlastBaseDamage = [ArcaneBlastRanks + 1][]float64{{0}, {37.72, 43.88}, {88.94, 103.46}, {114.45, 133.15}, {188.6, 219.4}, {248.69, 289.31}}
+var ArcaneBlastScaling = [ArcaneBlastRanks + 1]core.RankScaling{{}, {28, 0.6}, {38, 0.9}, {48, 1.1}, {58, 1.5}, {}}
 var ArcaneBlastLevel = [ArcaneBlastRanks + 1]int{0, 20, 30, 40, 50, 60}
 
 // Each Arcane Blast puts a stack of 400573 on the mage, up to 4: 12% of Intellect as spell

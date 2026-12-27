@@ -12,12 +12,14 @@ const ArcaneMissilesRanks = 8
 var ArcaneMissilesSpellId = [ArcaneMissilesRanks + 1]int32{0, 5143, 5144, 5145, 8416, 8417, 10211, 10212, 25345}
 
 // Damage per missile at each rank's cap (or at 60) and its growth per level up to there, from the
-// missile spells in the Forever client (1.60.1.70338, 7268 to 25346). Every rank has 28.6% per
+// missile spells in the Forever client (1.60.1.71542, 7268 to 25346). Every rank has 28.6% per
 // missile, 143% for a full channel (Classic 24% per missile, less on ranks 1 and 2). Rank 8 is
-// 209 a missile (Classic 230). Rank 8's missile spell is learned at 60, so a level 56 to 59 mage
-// has rank 7.
-var ArcaneMissilesBaseTickDamage = [ArcaneMissilesRanks + 1]float64{0, 24.8, 35.2, 48.6, 68.4, 97.8, 133.2, 174.6, 209}
-var ArcaneMissilesScaling = [ArcaneMissilesRanks + 1]core.RankScaling{{}, {12, 0.2}, {20, 0.3}, {28, 0.4}, {36, 0.6}, {44, 0.7}, {52, 0.8}, {60, 0.9}, {}}
+// 236 a missile (Classic 230). Rank 8's missile spell is learned at 60, so a level 56 to 59 mage
+// has rank 7. The Dec 22 hotfix (71542) raised every rank's damage and most ranks' growth per
+// level: rank 7 was 174.6 and rank 8 209 (user ruling 2026-12-27, Forever's Warcraft Logs: rank 7
+// 174 -> 196.3 at 60; rank 8 not measured).
+var ArcaneMissilesBaseTickDamage = [ArcaneMissilesRanks + 1]float64{0, 27.8, 39.2, 55, 77.8, 110.2, 150.6, 197, 236}
+var ArcaneMissilesScaling = [ArcaneMissilesRanks + 1]core.RankScaling{{}, {12, 0.2}, {20, 0.3}, {28, 0.5}, {36, 0.7}, {44, 0.8}, {52, 0.9}, {60, 1}, {}}
 var ArcaneMissilesSpellCoeff = [ArcaneMissilesRanks + 1]float64{0, .286, .286, .286, .286, .286, .286, .286, .286}
 var ArcaneMissilesCastTime = [ArcaneMissilesRanks + 1]int32{0, 3, 4, 5, 5, 5, 5, 5, 5}
 var ArcaneMissilesManaCost = [ArcaneMissilesRanks + 1]float64{0, 85, 140, 235, 320, 410, 500, 595, 655}
