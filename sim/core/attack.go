@@ -529,6 +529,16 @@ func (unit *Unit) ExtraAttackBonusAP(source ActionID) float64 {
 // castExtraAttack casts spell as the main hand extra attack from wa.extraSource, with that
 // source's bonus attack power for the cast (SetExtraAttackBonusAP).
 func (wa *WeaponAttack) castExtraAttack(sim *Simulation, spell *Spell) {
+	// Under Forever a druid's Windfury Totem hit in Cat or Bear Form rolls no weapon procs or
+	// combat enchants, like the form's specials (sim/druid/druid.go RegisterSpell; user ruling
+	// 2026-12-27, wowsims/forever EV-0311: Crusader on 0 of 3,489 specials with a totem hit beside
+	// them where 77 were due, and white swings with one at about the lone swing's rate). Other
+	// extra attacks are white swings and roll them.
+	if sim.IsForever() && !spell.Flags.Matches(SpellFlagSuppressWeaponProcs) &&
+		wa.unit.AutoAttacks.IsWindfuryTotemAttack() && wa.agent.GetCharacter().IsShapeshifted() {
+		spell.Flags |= SpellFlagSuppressWeaponProcs
+		defer func() { spell.Flags &^= SpellFlagSuppressWeaponProcs }()
+	}
 	bonus := wa.unit.ExtraAttackBonusAP(wa.extraSource)
 	if bonus == 0 {
 		spell.Cast(sim, wa.unit.CurrentTarget)

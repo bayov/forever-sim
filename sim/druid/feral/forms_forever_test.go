@@ -351,3 +351,99 @@ func TestForeverOmenOfClaritySwingSpeed(t *testing.T) {
 		}
 	}
 }
+
+// In Cat Form only the paw's white swings roll weapon procs and combat enchants: Crusader procs
+// off them and never off Shred or Claw, and a Windfury Totem hit rolls none either. A game bug
+// (forever-bugs #562) the sim models (user ruling 2026-12-27; wowsims/forever EV-0311: Crusader
+// on 0 of 18,132 lone form specials where 392 were due). Holy Strength comes a batch window
+// after the hit that procs it, so each gain is credited to that hit.
+func TestForeverCatWeaponProcsOnWhiteSwingsOnly(t *testing.T) {
+	items := make([]*proto.ItemSpec, 17)
+	for i := range items {
+		items[i] = &proto.ItemSpec{}
+	}
+	items[proto.ItemSlot_ItemSlotMainHand] = &proto.ItemSpec{Id: earthshaker, Enchant: 1900}
+	player := &proto.Player{
+		Race:      proto.Race_RaceTauren,
+		Class:     proto.Class_ClassDruid,
+		Level:     60,
+		Equipment: &proto.EquipmentSpec{Items: items},
+		Rotation:  &proto.APLRotation{},
+		Spec: &proto.Player_FeralDruid{FeralDruid: &proto.FeralDruid{Options: &proto.FeralDruid_Options{
+			InnervateTarget: &proto.UnitReference{},
+		}}},
+	}
+	buffs := &proto.RaidBuffs{TotemWeaponBuff: proto.TotemWeaponBuff_TotemWeaponBuffWindfury}
+	sim := core.NewSim(&proto.RaidSimRequest{
+		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, buffs, &proto.Debuffs{}),
+		Encounter:  &proto.Encounter{Duration: 3600, Targets: []*proto.Target{core.NewDefaultTarget()}},
+		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+	}, simsignals.CreateSignals())
+	sim.Reset()
+	sim.PrePull()
+	cat := sim.Raid.Parties[0].Players[0].(*FeralDruid)
+	for _, spell := range []*druid.DruidSpell{cat.Shred, cat.Claw, cat.Rake, cat.Rip, cat.FerociousBite} {
+		if !spell.Flags.Matches(core.SpellFlagSuppressWeaponProcs) {
+			t.Errorf("%v rolls weapon procs in Cat Form", spell.ActionID)
+		}
+	}
+
+	trigger := cat.GetAura("Crusader Enchant")
+	holy := cat.GetAura("Crusader Enchant MH")
+	const (
+		white = iota
+		totem
+		special
+	)
+	hits, procs := [3]int{}, [3]int{}
+	hitAt := map[time.Duration][]int{}
+	onHit := trigger.OnSpellHitDealt
+	trigger.OnSpellHitDealt = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+		if result.Landed() && spell.ProcMask.Matches(core.ProcMaskMelee) {
+			kind := special
+			if spell.ProcMask.Matches(core.ProcMaskMeleeMHAuto) {
+				kind = core.Ternary(cat.AutoAttacks.IsWindfuryTotemAttack(), totem, white)
+				if got := spell.Flags.Matches(core.SpellFlagSuppressWeaponProcs); got != (kind == totem) {
+					t.Errorf("white swing (Windfury Totem %v) suppresses weapon procs %v", kind == totem, got)
+				}
+			}
+			hits[kind]++
+			hitAt[sim.CurrentTime] = append(hitAt[sim.CurrentTime], kind)
+		}
+		onHit(aura, sim, spell, result)
+	}
+	holy.ApplyOnGain(func(aura *core.Aura, sim *core.Simulation) {
+		if kinds := hitAt[sim.CurrentTime-core.SpellBatchWindow]; len(kinds) == 1 {
+			procs[kinds[0]]++
+		}
+	})
+
+	// A special each second, apart from the swings: the cat swings every 1.0 sec, so a cast
+	// 0.5 sec past the last swing lands alone.
+	target := cat.CurrentTarget
+	var next time.Duration
+	for sim.CurrentTime < 3500*time.Second && !sim.Step() {
+		if sim.CurrentTime < next || sim.CurrentTime-cat.AutoAttacks.MainhandSwingAt()+time.Second < 400*time.Millisecond {
+			continue
+		}
+		next = sim.CurrentTime + time.Second
+		holy.Deactivate(sim)
+		cat.AddEnergy(sim, cat.MaxEnergy(), cat.Claw.EnergyMetrics())
+		cat.SetGCDTimer(sim, sim.CurrentTime)
+		spell := core.Ternary(cat.Shred.CanCast(sim, target), cat.Shred, cat.Claw)
+		if !spell.Cast(sim, target) {
+			t.Fatalf("%v didn't cast at %v", spell.ActionID, sim.CurrentTime)
+		}
+	}
+
+	if hits[special] < 2000 || hits[white] < 2000 || hits[totem] < 100 {
+		t.Fatalf("too few hits: %d white, %d Windfury Totem, %d specials", hits[white], hits[totem], hits[special])
+	}
+	if procs[white] < 10 {
+		t.Errorf("Crusader procced %d times off %d white swings, want about 1 in 60", procs[white], hits[white])
+	}
+	if procs[special] != 0 || procs[totem] != 0 {
+		t.Errorf("Crusader procced %d times off %d Shreds and Claws and %d off %d Windfury Totem hits, want none",
+			procs[special], hits[special], procs[totem], hits[totem])
+	}
+}

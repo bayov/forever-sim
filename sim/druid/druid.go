@@ -176,6 +176,18 @@ func (druid *Druid) RegisterSpell(formMask DruidForm, config core.SpellConfig) *
 		}
 	}
 
+	// Under Forever a druid in Cat, Bear or Dire Bear Form rolls weapon chance-on-hit effects and
+	// combat enchants (Crusader, Fiery Weapon, a weapon's own proc) off the paw's white swings only:
+	// no form special rolls them (Claw, Shred, Rake, Rip, Ferocious Bite, Ravage, Maul, Swipe...).
+	// Equip procs, Omen of Clarity, Windfury Totem's roll and Recovery still hear the specials. It is
+	// a game bug (forever-bugs #562) that the sim models until it is fixed (user ruling 2026-12-27,
+	// replacing that of 2026-11-27; wowsims/forever R-0064 / EV-0311, 205 druids' Warcraft Logs:
+	// Crusader on 0 of 18,132 lone specials where 392 were due, five weapons' procs on 0 of 35,499
+	// where 244 were, Cat and Bear Form alike). The totem's hit in a form is in castExtraAttack.
+	if druid.Env.IsForever() && formMask&^(Cat|Bear) == 0 && config.ProcMask.Matches(core.ProcMaskMelee) {
+		config.Flags |= core.SpellFlagSuppressWeaponProcs
+	}
+
 	ds.Spell = druid.Unit.RegisterSpell(config)
 	druid.DruidSpells = append(druid.DruidSpells, ds)
 

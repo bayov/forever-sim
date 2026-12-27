@@ -485,6 +485,11 @@ A gap on one of these is a regression.
   points kept. Ours since 2026-11-15 (their 0384d8f98c, 70862 log).
 - Sharpened Claws: 3% a point to melee and spell crit in the feral forms (aura 290). Ours since
   2026-11-15 (about 0 DPS).
+- In Cat, Bear and Dire Bear Form only the paw's white swing rolls weapon procs and combat enchants: no
+  form special and no Windfury Totem hit does (their R-0064, EV-0311: Crusader 0 of 18,132 lone specials
+  where 392 were due; a game bug, forever-bugs #562). Ours since 2026-12-27 (user ruling, reversing
+  that of 2026-11-27; `sim/druid/druid.go` RegisterSpell, `castExtraAttack` in `sim/core/attack.go`);
+  before, Feral about 8.9 (duty 7.7) for ours, plus 4.4 (4.0) on the totem's hits.
 - Shifting Power's casts: 21.6 and 21.7 a fight (2026-12-01).
 - Seal Fate: 500 ms ICD in both.
 - Shank is an off-hand special: poisons, Dual Wield Specialization and procs reach it. Ours since

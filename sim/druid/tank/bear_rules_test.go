@@ -1090,3 +1090,23 @@ func TestBearBloodFrenzyRageThreat(t *testing.T) {
 		t.Error("Blood Frenzy never procced at 2/2")
 	}
 }
+
+// In Bear and Dire Bear Form no special rolls weapon procs or combat enchants, only the paw's
+// white swings: a game bug (forever-bugs #562) the sim models (user ruling 2026-12-27;
+// wowsims/forever EV-0311: Dreampiercer's proc on 0 of 19,080 lone bear specials where 70 were
+// due). Equip procs still hear them (SpellFlagSuppressEquipProcs stays off).
+func TestBearSpecialsRollNoWeaponProcs(t *testing.T) {
+	_, bear := newBear(t, bearOpts{armor: -1})
+	for _, spell := range []*druid.DruidSpell{bear.Maul, bear.SwipeBear, bear.Lacerate, bear.PrimalBite, bear.Bash} {
+		if spell == nil {
+			continue // a talent's
+		}
+		if !spell.Flags.Matches(core.SpellFlagSuppressWeaponProcs) || spell.Flags.Matches(core.SpellFlagSuppressEquipProcs) {
+			t.Errorf("%v: suppresses weapon procs %v, equip procs %v; want true, false", spell.ActionID,
+				spell.Flags.Matches(core.SpellFlagSuppressWeaponProcs), spell.Flags.Matches(core.SpellFlagSuppressEquipProcs))
+		}
+	}
+	if bear.AutoAttacks.MHAuto().Flags.Matches(core.SpellFlagSuppressWeaponProcs) {
+		t.Error("the bear's white swing rolls no weapon procs")
+	}
+}
