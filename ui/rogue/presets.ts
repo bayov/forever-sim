@@ -487,7 +487,7 @@ export const DefaultDebuffs = {
 
 export const P1OtherDefaults = {
 	distanceFromTarget: 5,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	profession1: Profession.Engineering,
 	profession2: Profession.Leatherworking,
 	race: Race.RaceUndead,
