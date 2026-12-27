@@ -11920,8 +11920,603 @@
    "date": "2026-12-27",
    "baselineData": "fa9a1d54a329c37d975d77ea5ed2d83bea3e5658",
    "endData": null,
-   "lines": [],
-   "internal": [],
+   "lines": [
+    {
+     "title": "Gnome Mages: Eureka! now also makes Arcane Wrath cost 10% less and hit 10% harder.",
+     "kind": "game",
+     "classes": [
+      "Mage"
+     ],
+     "races": [
+      "Gnome"
+     ],
+     "commits": [
+      "1799a38f6ddbf580bdd2ac9391578cf59dd9b68c",
+      "becd6682faa37e317ef3497c1d94df40f27a1f3b"
+     ]
+    },
+    {
+     "title": "Zulian Slicer: its proc no longer scales with spell power.",
+     "kind": "game",
+     "commits": [
+      "f184701643ab792dbe4a1c52c4c55b59e24997f5"
+     ]
+    },
+    {
+     "title": "Casting-speed bonuses of 1% from Arcanum of Rapidity and Minor Haste no longer stack",
+     "kind": "game",
+     "note": "Arcanum of Rapidity and Minor Haste also give 1% casting speed. Casting-speed bonuses of this kind don't stack, so only the largest counts: two Arcanums, Minor Haste and a tier set's 1% give 1% together, and Berserking, a Flask of Natural Swiftness, Spellstone, Nature's Grace or Warchief's Blessing replaces them while active.",
+     "commits": [
+      "d2f7cc98410ea45c51baa8a6c84ccc6d247a9ae1",
+      "43f2904bd5cddfc75080874228197432e7fcf8d7",
+      "870d6bafb5b4d825872ab3df16aa3650326527b5"
+     ]
+    },
+    {
+     "title": "Warchief's Blessing and Might of Stormwind now also speed up ranged attacks.",
+     "kind": "game",
+     "commits": [
+      "870d6bafb5b4d825872ab3df16aa3650326527b5"
+     ]
+    },
+    {
+     "title": "Hunters: the Tier 1 4-piece bonus attack power against Beasts now also counts for shots.",
+     "kind": "game",
+     "classes": [
+      "Hunter"
+     ],
+     "commits": [
+      "870d6bafb5b4d825872ab3df16aa3650326527b5"
+     ]
+    },
+    {
+     "title": "Enhancement waits for Stormstrike in the last moment of its cooldown",
+     "kind": "rotation",
+     "note": "Enhancement no longer starts a shock, Lightning Bolt or Fire Nova in the last moment before Stormstrike's cooldown is back, so Stormstrike doesn't slip later.",
+     "classes": [
+      "Shaman"
+     ],
+     "commits": [
+      "1e3c0144ae161b3a8822897c0bdf294554ebfb71"
+     ]
+    },
+    {
+     "title": "Hyjal bosses updated for the latest damage cuts",
+     "kind": "game",
+     "note": "Hyjal bosses updated for the latest damage cuts, measured from kills since the patch: Gharalis's bite, bleed, Boiling Scream and melee hit softer (his melee about 30% lower), and his tanks no longer hand him over early. Kathris, Dusksong and Anara are re-measured the same way. Every boss's tank and raid damage now matches the logs within about 2%.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "eaf415a17c894f48753bcf6e44ed5bdbd29d3871",
+      "d078fa228947758cfae8a3916efebc6d690c5a66"
+     ]
+    },
+    {
+     "title": "Mages: the December 22 hotfix damage for the Fire and Arcane spells",
+     "kind": "game",
+     "note": "Fireball, Pyroblast, Scorch, Fire Blast, Arcane Blast, Arcane Missiles and Arcane Wrath hit 9 to 19% harder at every rank.",
+     "classes": [
+      "Mage"
+     ],
+     "commits": [
+      "492e8298f7ac3a97641e1a40398c306175e98df5"
+     ]
+    },
+    {
+     "title": "Shadow Oil, Frost Oil and Dragonbreath Chili no longer gain spell power",
+     "kind": "game",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "aa73820ae91c249e483ef820c6cdaef9670aecbd"
+     ]
+    },
+    {
+     "title": "Warriors: Reckless Swings has a 1.5 sec global cooldown, and Execute can proc Weaponmaster twice",
+     "kind": "game",
+     "note": "A sword's extra attack rolls on Execute's strike, landed or not, and again on its damage.",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "d9ad734f072f67f43edf5fbb8b95a1fb60abeb5c"
+     ]
+    },
+    {
+     "title": "Revelation's crit reaches direct hits only, and the next cast spends it at once",
+     "kind": "sim",
+     "note": "Damage over time ticks no longer get it, damage-over-time-only casts keep the charge, and Touch of the Grave no longer triggers Revelation.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "cc497ea1409a5d24b81d41dbb0658bf068b4cfb3"
+     ]
+    },
+    {
+     "title": "Hand of Justice and Heart of Wyrmthalak need a hit that deals damage; Death Mark rolls no weapon procs; Deadly Poison follows Venom",
+     "kind": "sim",
+     "note": "Dragonbreath Chili follows the same damage rule. Death Mark triggers no poison, weapon proc or weapon enchant. Venom's bonus applies to Deadly Poison's ticks only while Venom is up.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "02999cb9db86f8814af13ca6053332a2973a789f"
+     ]
+    },
+    {
+     "title": "Rogues: Death Mark counts Coup de Grace once, ignores Windfury Totem and reads its limit live",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "abef055012a811c084045f114c84c09e8bd4e25e"
+     ]
+    },
+    {
+     "title": "Weapon proc rates measured for Deathbringer, Destiny, Teebu's Blazing Longsword and Doombringer, and four weapons get their procs",
+     "kind": "sim",
+     "note": "Yjn'raathma, Amalgamation Splitter, Buriza-Do Kyanon and Featherstorm Longbow now proc.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "710476e8d43532a9b66d8c77fc1ee76befde66ed"
+     ]
+    },
+    {
+     "title": "Weapon and item proc rates measured for Secare'alas, Malown's Slam, Soulrip Staff and Prism of Duality",
+     "kind": "sim",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "f588829ea43a43174c8e0f1ced3aebeaabcd8ab7"
+     ]
+    },
+    {
+     "title": "Eskhandar's Left Claw procs twice as often and its bleed ticks every second",
+     "kind": "sim",
+     "note": "2 procs a minute, 21 damage every second for 5 seconds.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "8a653d255ae3a73c7b8397ee364e7cd9a98d6fb6"
+     ]
+    },
+    {
+     "title": "Feral Druids: attacks and totem hits in Cat or Bear Form no longer trigger weapon procs or enchants",
+     "kind": "sim",
+     "note": "Only the form's regular swings do. It looks like a game bug.",
+     "classes": [
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "79038043071bbeda8ddca3c3777888788557ee42",
+      "2fbb2d9f06efbead470bac381e7fd91f8af5f679"
+     ]
+    },
+    {
+     "title": "Shadow Priests wait a little longer after channeling Mind Flay",
+     "kind": "rotation",
+     "note": "Top players start the next spell about 0.1 sec after a channel ends, so the Shadow builds now do too.",
+     "classes": [
+      "Priest"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "a52c7907a76f02f4008102c411fe44e48f9442a9"
+     ]
+    },
+    {
+     "title": "Paladins: Conviction misses Hammer of Wrath and two Judgements, and Sanctified Judgement refunds the discounted seal cost",
+     "kind": "sim",
+     "classes": [
+      "Paladin"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "18a4b13be6b52dfce312638c7e2352f98afb6b09"
+     ]
+    },
+    {
+     "title": "Paladins: Holy Shield never crits, and Seal of the Crusader lowers Holy Strike's weapon damage",
+     "kind": "sim",
+     "classes": [
+      "Paladin"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "eb1802fc63373f000172b452f5bc7671b4d9899c"
+     ]
+    },
+    {
+     "title": "Holy Shield's block damage no longer triggers Touch of the Grave",
+     "kind": "sim",
+     "classes": [
+      "Paladin"
+     ],
+     "races": [
+      "Undead"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "28b1da6b9077193a03253561b357a90fcfda9492"
+     ]
+    },
+    {
+     "title": "Paladins: Judgement of the Crusader's bonus on Holy Strike and Seal of Righteousness, and Holy Strike's weapon speed, corrected",
+     "kind": "sim",
+     "note": "Seal of Righteousness also no longer triggers Dragonbreath Chili.",
+     "classes": [
+      "Paladin"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "1fc3cd6c65deb62cb3afdc11b34d088fc6aea41a"
+     ]
+    },
+    {
+     "title": "Warriors: Berserker Rage gives 0.4 Rage per melee hit taken instead of doubling Rage, and Rend skips Two-Handed Weapon Specialization",
+     "kind": "sim",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "f1ce547912139b7c62d41300edfc50a2e144944b"
+     ]
+    },
+    {
+     "title": "Warriors: Dual Wield Specialization gives no extra off-hand Rage",
+     "kind": "sim",
+     "note": "The server doesn't give the bonus its tooltip says.",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "9f18ca9cffe75f9dac3b10a9077274967d451336"
+     ]
+    },
+    {
+     "title": "Warriors: a dual wielder's Whirlwind with Sweeping Strikes copies each off-hand strike too",
+     "kind": "sim",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "1d4b370cd4c37613e28c6e2d409149f7bf6ad06e"
+     ]
+    },
+    {
+     "title": "Spell Penetration lowers the miss chance of spells that can only be resisted whole",
+     "kind": "sim",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "9fd0576fa06d484524dd0badacc682ecf0e664dd"
+     ]
+    },
+    {
+     "title": "Mages: Arcane Power removes Power Infusion",
+     "kind": "sim",
+     "classes": [
+      "Mage"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "38203a77716fb776372dea1b19b197ad7a0a5ba3"
+     ]
+    },
+    {
+     "title": "Mages: Robe of the Archmage shares no cooldown, and area spells roll Arcane Concentration once per cast",
+     "kind": "sim",
+     "classes": [
+      "Mage"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "156044b6e6406d0449c3dd9db43e0e3f7a844a66"
+     ]
+    },
+    {
+     "title": "Mages: Ignite ignores resistances, Flamestrike's hit is resisted whole or not at all, and casting speed speeds up Blizzard",
+     "kind": "sim",
+     "classes": [
+      "Mage"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "d77cb995407783f9e6087fba7270981793aae3db"
+     ]
+    },
+    {
+     "title": "Druids get Eclipse when Wrath's cast ends, and casting speed shortens more global cooldowns",
+     "kind": "sim",
+     "note": "Shields, aspects, Hunter's Mark and other magic buffs now have a shorter global cooldown with casting speed.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "051386411ce2595bd687b798cb42f94ff2cf9253"
+     ]
+    },
+    {
+     "title": "Windfury Totem's attack power only boosts its own extra swing; Flametongue Totem procs only from the main hand",
+     "kind": "sim",
+     "note": "Seal of Fury also no longer triggers Dragonbreath Chili.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "f9ffe80633572acbe67d22afbcd972eff6762c5a"
+     ]
+    },
+    {
+     "title": "Hunters: Raptor Strike, Volley and Summon Hawk damage corrected",
+     "kind": "sim",
+     "note": "Raptor Strike rank 8 adds 70, Volley scales with ranged attack power instead of spell power, and the hawk's base damage below level 60 scales with its level.",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "5d0872abb2c15f5f1ab8f87b740e579eced3d696"
+     ]
+    },
+    {
+     "title": "Hunters: casting speed makes Volley tick faster without ending the channel early",
+     "kind": "sim",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "20206af150f7d4ee45905d3142b690098168d20e"
+     ]
+    },
+    {
+     "title": "Soulrip Staff rolls once per area cast, and Ghostly Strike uses normalized weapon damage",
+     "kind": "sim",
+     "note": "The Soulrip Staff rule comes from combat logs, the Ghostly Strike one from the game's data.",
+     "commits": [
+      "2d2b95ab4217239255c5ce2c3f1da89b65e97ece"
+     ]
+    },
+    {
+     "title": "Rogues: Shank uses the weapon's own speed, Cold Blood survives a dodge or parry, and Mutilate counts any poison",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "f688acc532cf4da3467206f6d75df51f2d5a4fd3",
+      "70dfa5f49ffac7d164c60b5ebc153e2bacd80e4a"
+     ]
+    },
+    {
+     "title": "Warlock demons hit harder from their own attack power, and demon and Hunter pets use the December 1 hotfix's creature damage",
+     "kind": "sim",
+     "classes": [
+      "Warlock",
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "ae9a3f79ba845dd4c9fdf8dd350a269cc529058d",
+      "b84b46873354bb1c8bad5a3d006d546ccaafda09"
+     ]
+    },
+    {
+     "title": "Shamans: Stormstrike weapon speed, Earth Shock resists and Revelation on Fire Nova corrected",
+     "kind": "sim",
+     "note": "Stormstrike uses the standard weapon speeds, Earth Shock is never partly resisted, and Fire Nova can trigger and use Revelation.",
+     "classes": [
+      "Shaman"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "9b2bf8b73a427608b417b77e3f6dc3faf9f41a93"
+     ]
+    },
+    {
+     "title": "Warlocks: Bane of Agony keeps the stats from its cast and ramps by time, and Siphon Life can be partly resisted",
+     "kind": "sim",
+     "classes": [
+      "Warlock"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "a3bce45df9c0ff3c5d6bed77692c2f103c10fdae",
+      "f467f5867e5cd30de241d2bb6f96a4e001ec9a3f"
+     ]
+    },
+    {
+     "title": "Frostbolt, Wrath and Smite's top ranks deal the damage in the game's data",
+     "kind": "sim",
+     "note": "Combat logs show the higher damage we assumed for these three isn't there.",
+     "classes": [
+      "Mage",
+      "Druid",
+      "Priest"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "c26a35e0783b27752ebd4ddfc51ad25309f4ff63"
+     ]
+    },
+    {
+     "title": "Protection Warrior: the max threat and balanced tank builds are Tauren",
+     "kind": "race",
+     "classes": [
+      "Warrior"
+     ],
+     "races": [
+      "Tauren"
+     ],
+     "commits": [
+      "9a0d28a2ff60c36089a8f810d87fbebc3881fac4"
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "commit": "7564280710cfa0cdd63102b0f9bab9a47cccb086",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "8dff0e8585c3fb0717e0e27b947322ede1e9e172",
+     "why": "client item facts and ability text, no result changes"
+    },
+    {
+     "commit": "4bf15f925d2c13f03b882a2be2e73e7eca9c859f",
+     "why": "loot sources in the item data"
+    },
+    {
+     "commit": "1f84f4268e501a2c68fa119f4c8fec203dfa941c",
+     "why": "BiS list source text only"
+    },
+    {
+     "commit": "0ef350b9cbbd00f9ef2ba47586a3fdc038744b7f",
+     "why": "BiS list source text only"
+    },
+    {
+     "commit": "4a2abbd872568bf8d36f0749025d73770abd4abc",
+     "why": "BiS list source text only"
+    },
+    {
+     "commit": "de00bad5756ed66f5c16b5c2124092fd142ad8b3",
+     "why": "test expectations and report hashes only"
+    },
+    {
+     "commit": "8377c993b98bf16f3a6e71f8b7080da48d9169dd",
+     "why": "test expectations and report hashes only"
+    },
+    {
+     "commit": "0e7e91eb3cfdbc59f7d80fb69511ab036bc65a60",
+     "why": "developer notes only"
+    },
+    {
+     "commit": "0aa13c81e4592f07182021bc14b0e3326390274c",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "a4fa00b58509ac9b8c2003fb1865f95c4c06c1a7",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "0adee5bda5b1d0bd3b67cdebab4927dc92a7f6f9",
+     "why": "developer notes only"
+    },
+    {
+     "commit": "58b2cb7f6a1f24f07d651120dfb62ad02d45cd39",
+     "why": "report hashes and test expectations only"
+    },
+    {
+     "commit": "6f915012422dfd40da2ec6feb358d4c62afd4599",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "b3a509d04a9e360f3a96a586749b904f47af7bce",
+     "why": "developer notes only"
+    },
+    {
+     "commit": "0be0b8dcdab7bebbf365a3a0acddf81abc0fcb64",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "dbef75c4a1e8e03189195950d30922cf819470e2",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "cb5ad2bd07277d0d9c22677251bfccf9a64c6417",
+     "why": "developer notes and report text only"
+    }
+   ],
    "source": {
     "label": "foreverchanges.pro patch notes",
     "url": "https://foreverchanges.pro/patch-notes"
