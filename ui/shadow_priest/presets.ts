@@ -399,7 +399,11 @@ export const DefaultDebuffs = Debuffs.create({
 export const DistanceShadow = 22;
 export const DistanceSmite = 30;
 export const OtherDefaults = {
-	channelClipDelay: 50,
+	// The gap from a channel's end to the next cast. The client queues a spell behind a hard cast but not behind a
+	// channel, so even the top players wait: Warcraft Logs, 24 top-ranked Shadow priests, 660 full Mind Flays, median
+	// 116 ms [101, 129] (90th-percentile ranks 190, the fastest quarter 72), while the same players chain hard casts at
+	// a 1 ms median. 115 ms is the user's ruling of 2026-12-27; it was 50. wowsims/forever draws 100-250 ms (EV-0255).
+	channelClipDelay: 115,
 	distanceFromTarget: DistanceShadow,
 	profession1: Profession.Engineering,
 	profession2: Profession.Tailoring,
