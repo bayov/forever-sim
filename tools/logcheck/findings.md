@@ -56,7 +56,8 @@ sections 2 and 6 have the format).
 - **What we think**: the sim gives 63 to 71 plus 0.56 of spell power (`shadowOilDamageRange` in `sim/core/consumes.go`), from client 70338 with scaling capped at level 17. The log's 122 to 140 needs about 11 more: a higher base, a bigger coefficient, or scaling past 17.
 - **Next step**: more hits, and read 350026's SpellEffect and SpellLevels in the latest client tables.
 - **Dec 23 update**: `122226_121949` `16:28:13 to 17:32:37` (Dec 22): Shadow Bolt (350026) raw 298.0 vs the sim's 229.3 at level 61 (20 hits, 1.30) and 306.8 vs 224.1 at 62 (6 hits, 1.37). The gap is far bigger than the 1.09 of Nov 13, so it isn't only the base. The sim's value is 229 to 224 against 118 in November, so spell power or the oil's coefficient changed in between. The log's range (277 to 348) is wide for a hit that had a flat 63 to 71 base.
-- **Status**: open, first seen 2026-11-13, last updated 2026-12-23.
+- **Dec 27 update**: that Dec 22 log came before the Dec 22 hotfix reached the realm (US go-live between 06:32 and 18:48 UTC Dec 22, at the weekly reset; client 71542), which took the bolt's 0.56 spell power coefficient away. Forever's Warcraft Logs from Dec 23 on: 384 hits, a slope of 0.004 [-0.001, 0.024] on spell power, intercept 65.7, all in 63 to 71. The sim gives it none under Forever since 2026-12-27 (user ruling; `registerShadowOil` in `sim/core/consumes.go`), so the next log should read flat 63 to 71 on both sides.
+- **Status**: open, first seen 2026-11-13, last updated 2026-12-27.
 
 ### Dungeon mobs take about 2 less spell damage per hit
 
