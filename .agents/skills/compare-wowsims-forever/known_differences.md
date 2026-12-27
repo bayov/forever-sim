@@ -249,7 +249,7 @@ The miss floor is in the Mage table.
 | Eclipse charges | Granted at Wrath's cast, from its hit roll, since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/druid/wrath.go` ApplyEffects); before, when Wrath landed, and a Starfire begun before kept them (`sim/druid/talents.go` applyEclipse, the proc flag a magic damage hit) | Granted at Wrath's cast; every Starfire spends one (`talents_balance.go:~165`, 7c70ac16e3) | **Settled 2026-12-23: ours changed to match.** 95 of 95 landed Wraths with over 150 ms of travel put the buff up within 60 ms of the cast, 8 of 8 misses gave none, raw logs 339 at the cast only and 0 at the impact only. Ours still lets a Starfire keep the charges if it began before them, which under Forever no Wrath can do. Before, Balance 2.3, Balance Wrath 0 for theirs (2026-11-22); the fix moved our Balance golden's Average-Default +1.9 (957.7 to 959.7) |
 | Raid damage taken | Pushes back Starfire and Wrath | None | Choice. Balance 5.0, Balance Wrath 3.6 (2026-11-22); Feral, Retribution 0 |
 | Shadowmeld into Ravage | Night Elf Shadowmeld in combat opens Ravage | Ravage and Pounce need Prowl (no source) | Closed 2026-12-05: the sim now follows Blizzard's 2026-11-10 hotfix ("Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce") and wowsims/forever, and Shadowmeld no longer opens the rogue's Ambush or Garrote either (client 71309: they need the Stealth form). Still "confirm in game" in notes.md. The earlier Feral 19.3 and Subtlety about 11 gaps from this are gone |
-| Darkmoon Card: Maelstrom on Feral | Cat specials roll it at the item's 3.9 speed: 5.5 hits a fight | At the 1.0 paw: 3.0 | Open (EV-0122 is about a weapon). Feral 6.7 for ours (2026-12-03) |
+| Darkmoon Card: Maelstrom on Feral | Cat specials roll it on the main-hand auto attack's speed, the 1.0 paw, since 2026-12-27 (user ruling, Forever's Warcraft Logs; `sim/core/attack.go` PPMManager `druidSpecialsOnSwing`); before, at the item's 3.9 speed: 5.5 hits a fight | At the 1.0 paw: 3.0 | **Settled 2026-12-27: ours changed to match** (Settled list: equip procs on form specials). Before, Feral 6.7 for ours (2026-12-03) |
 | Wrath rank 8 | Client's since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/druid/wrath.go`); x1.085 before (`druid_wrath8_tuning`, ruling 2026-10-15) | Client's | **Settled 2026-12-23: ours changed to match.** 4,728 level 60 hits from 50 players read x0.996 [0.989, 1.012], in and out of Moonkin Form. Before, Balance Wrath 3.1 for ours (2026-12-01); the fix moved our Wrath request -8.2 (920.1 to 911.9), Balance -2.2 |
 | Insect Swarm on Balance Wrath | 3.3 more | 1.2 misses in 13.3 casts | Not traced (2026-12-01) |
 | Innervate | Autocast at low mana | Only a rotation line | Choice. Balance about 0.6 for ours (2026-11-22) |
@@ -490,6 +490,11 @@ A gap on one of these is a regression.
   where 392 were due; a game bug, forever-bugs #562). Ours since 2026-12-27 (user ruling, reversing
   that of 2026-11-27; `sim/druid/druid.go` RegisterSpell, `castExtraAttack` in `sim/core/attack.go`);
   before, Feral about 8.9 (duty 7.7) for ours, plus 4.4 (4.0) on the totem's hits.
+- An equip proc's PPM on a Cat or Bear Form special goes by the main-hand auto attack's speed, the paw's
+  1.0 or 2.5 s, as on the white swing (theirs `procs.go:372`, EV-0291, EV-0340). Ours since 2026-12-27
+  (user ruling; Heart of Wyrmthalak, 3 Feral wearers: lone specials 2.11 PPM on the paw against 0.86 on
+  the weapon's speed, the proc's 1.95), following form swaps (`sim/core/attack.go` PPMManager); before,
+  the equipped weapon's speed. Feral cat -5.4, the Faerie Fire duty -5.8 with Heart of Wyrmthalak.
 - Shifting Power's casts: 21.6 and 21.7 a fight (2026-12-01).
 - Seal Fate: 500 ms ICD in both.
 - Shank is an off-hand special: poisons, Dual Wield Specialization and procs reach it. Ours since

@@ -25,7 +25,7 @@
     "ok": true,
     "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-06, after the Phase 0 gear re-rank (gear set and request re-made)"
   },
-  "summary": "Cat with Shred, Rake and Rip, plus Shifting Power and Shadowmeld into Ravage. Predatory Discipline lets Ferocious Bite keep its extra Energy. In Forever, Cat Form swings every 1.0s with the weapon's DPS. Stones, potions, Thistle Tea and Windfury Totem all work in Cat Form.",
+  "summary": "Cat with Shred, Rake and Rip, plus Shifting Power. Predatory Discipline lets Ferocious Bite keep its extra Energy. In Forever, Cat Form swings every 1.0s with the weapon's DPS. Stones, potions, Thistle Tea and Windfury Totem all work in Cat Form.",
   "keyTalents": [
     "Shifting Power",
     "Predatory Discipline",
@@ -39,17 +39,16 @@
     "Feral Swiftness"
   ],
   "rotation": [
-    "Opener: plain Cat Form, no Prowl. A Night Elf uses Shadowmeld in the fight for Ravage.",
+    "Opener: plain Cat Form, no Prowl. Shadowmeld opens no Ravage (Blizzard 2026-11-10 hotfix).",
     "Goblin Land Mine right after a main hand swing (its throw keeps the swing timer since 2026-11-25; the APL still waits for a swing) at 60 Energy or less, so the cast wastes no Energy at the cap",
     "Racials, trinkets and potions on cooldown. Elune's Light with the on-use trinket, unless waiting for it would lose a use.",
     "Shifting Power at 60 Energy or less",
     "Ferocious Bite at any combo points in the last 2s",
     "Rip at 4 combo points or more when it is down (not in the last 8s)",
     "Ferocious Bite at 5 combo points and 65 Energy while Rip has 4s or more left (or in the last 8s). Predatory Discipline keeps the extra Energy, which still adds damage",
-    "Shadowmeld into Ravage from behind on Clearcasting (even at 5 combo points: a free Ravage beats the wasted point), or below 5 combo points in the last 10s with the Energy for it",
     "Rake when it is down, at 5 combo points too (not in the last 6s)",
     "Shred below 5 combo points",
-    "Shred, Rake, Rip, Ferocious Bite and Ravage wait while Windfury Totem's 100 ms cooldown runs (after a swing or ability that procced it), so they can roll it"
+    "Shred, Rake, Rip and Ferocious Bite wait while Windfury Totem's 100 ms cooldown runs (after a swing or ability that procced it), so they can roll it"
   ],
   "consumes": [
     "Flask of Natural Aggression",

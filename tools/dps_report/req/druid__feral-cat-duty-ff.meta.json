@@ -39,7 +39,7 @@
     "Feral Swiftness"
   ],
   "rotation": [
-    "Opener: plain Cat Form, no Prowl. A Night Elf uses Shadowmeld in the fight for Ravage.",
+    "Opener: plain Cat Form, no Prowl. Shadowmeld opens no Ravage (Blizzard 2026-11-10 hotfix).",
     "Goblin Land Mine right after a main hand swing (its throw keeps the swing timer since 2026-11-25; the APL still waits for a swing) at 60 Energy or less, so the cast wastes no Energy at the cap",
     "Racials, trinkets and potions on cooldown. Elune's Light with the on-use trinket, unless waiting for it would lose a use.",
     "Faerie Fire first after the cooldowns, and again at under 7s left. In Cat Form it's free, with a 1.5s GCD and no cooldown, so a miss is retried on the next GCD",
@@ -47,7 +47,6 @@
     "Ferocious Bite at any combo points in the last 2s",
     "Rip at 4 combo points or more when it is down (not in the last 8s)",
     "Ferocious Bite at 5 combo points and 65 Energy while Rip has 4s or more left (or in the last 8s). Predatory Discipline keeps the extra Energy, which still adds damage",
-    "Shadowmeld into Ravage from behind on Clearcasting (even at 5 combo points: a free Ravage beats the wasted point), or below 5 combo points in the last 10s with the Energy for it",
     "Rake when it is down, at 5 combo points too (not in the last 6s)",
     "Shred below 5 combo points"
   ],

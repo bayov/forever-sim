@@ -1209,23 +1209,33 @@ type PPMManager struct {
 	procMasks   []ProcMask
 	procChances []float64
 
-	// For feral druids, certain PPM effects use their equipped weapon speed
-	// instead of their paw attack speed.
+	// Outside Forever a feral druid's specials (ProcWithWeaponSpecials) price an equip proc on
+	// the equipped weapon's speed instead of the paw's.
 	mhSpecialProcChance float64
 	ohSpecialProcChance float64
 
+	// Under Forever a druid's specials price it on the main-hand auto attack's current speed: the
+	// paw's in Cat Form (1.0 s) and Bear Form (2.5 s), the weapon's out of form. Heart of
+	// Wyrmthalak's Flame Lash (1.95 PPM) reads 2.11 PPM [1.48, 2.83] on lone Cat Form specials
+	// priced on the 1.0 s paw against 0.86 on the weapon's speed, and 2.22 against 0.92 on white
+	// swings (Forever's Warcraft Logs, 3 wearers, 37 fights, 220 procs); EV-0291 and EV-0340
+	// price form hits on the paw too, as wowsims/forever does (procs.go:372). User ruling 2026-12-27.
+	druidSpecialsOnSwing bool
+
 	// What we built it from. A weapon swap changes the weapons' speeds, and for an item's proc
-	// which hands hold the item, so the first use after a swap builds it again (refresh).
+	// which hands hold the item, so the first use after a swap builds it again (refresh). So does
+	// a change of the main hand's swing speed, a druid's form swap.
 	aa       *AutoAttacks
 	procMask ProcMask
 	itemID   int32
 	swaps    int32
+	mhSpeed  float64
 }
 
-// refresh builds the chances again when a weapon swap happened since we last built them. Without
-// item swaps it never does.
+// refresh builds the chances again when a weapon swap or a druid's form swap happened since we
+// last built them. Without either it never does.
 func (ppmm *PPMManager) refresh() {
-	if ppmm.aa != nil && ppmm.swaps != ppmm.aa.weaponSwaps {
+	if ppmm.aa != nil && (ppmm.swaps != ppmm.aa.weaponSwaps || ppmm.mhSpeed != ppmm.aa.mh.SwingSpeed) {
 		*ppmm = ppmm.aa.newPPMManager(ppmm.ppm, ppmm.procMask, ppmm.itemID)
 	}
 }
@@ -1245,14 +1255,24 @@ func (ppmm *PPMManager) Proc(sim *Simulation, procMask ProcMask, label string) b
 // This is different from Proc() in that yellow melee hits use a proc chance based on the equipped
 // weapon speed rather than the base attack speed. This distinction matters for feral druids.
 func (ppmm *PPMManager) ProcWithWeaponSpecials(sim *Simulation, procMask ProcMask, label string) bool {
+	if procMask.Matches(ProcMaskMeleeMHSpecial) || procMask.Matches(ProcMaskMeleeOHSpecial) {
+		return sim.RandomFloat(label) < ppmm.ChanceWithWeaponSpecials(sim, procMask)
+	}
+	return ppmm.Proc(sim, procMask, label)
+}
+
+// ChanceWithWeaponSpecials is ProcWithWeaponSpecials' chance for a hit of procMask.
+func (ppmm *PPMManager) ChanceWithWeaponSpecials(sim *Simulation, procMask ProcMask) float64 {
 	ppmm.refresh()
 	if procMask.Matches(ProcMaskMeleeMHSpecial) {
-		return sim.RandomFloat(label) < ppmm.mhSpecialProcChance
+		if ppmm.druidSpecialsOnSwing && sim.IsForever() {
+			return ppmm.aa.mh.SwingSpeed * ppmm.ppm / 60
+		}
+		return ppmm.mhSpecialProcChance
 	} else if procMask.Matches(ProcMaskMeleeOHSpecial) {
-		return sim.RandomFloat(label) < ppmm.ohSpecialProcChance
-	} else {
-		return ppmm.Proc(sim, procMask, label)
+		return ppmm.ohSpecialProcChance
 	}
+	return ppmm.Chance(procMask)
 }
 
 func (ppmm *PPMManager) Chance(procMask ProcMask) float64 {
@@ -1285,7 +1305,7 @@ func (aa *AutoAttacks) newPPMManager(ppm float64, procMask ProcMask, itemID int3
 	}
 
 	ppmm := PPMManager{ppm: ppm, procMasks: make([]ProcMask, 0, 2), procChances: make([]float64, 0, 2),
-		aa: aa, procMask: procMask, itemID: itemID, swaps: aa.weaponSwaps}
+		aa: aa, procMask: procMask, itemID: itemID, swaps: aa.weaponSwaps, mhSpeed: aa.mh.SwingSpeed}
 	if itemID != 0 {
 		procMask = aa.mh.agent.GetCharacter().GetProcMaskForItem(itemID)
 	}
@@ -1323,6 +1343,7 @@ func (aa *AutoAttacks) newPPMManager(ppm float64, procMask ProcMask, itemID int3
 	character := aa.mh.agent.GetCharacter()
 	if procMask.Matches(ProcMaskMeleeMH) {
 		if character != nil {
+			ppmm.druidSpecialsOnSwing = character.Class == proto.Class_ClassDruid
 			if mhWeapon := character.GetMHWeapon(); mhWeapon != nil {
 				ppmm.mhSpecialProcChance = mhWeapon.SwingSpeed * ppm / 60
 			}
