@@ -21,7 +21,8 @@ presets). The page rebuilds any update's before and after from genesis plus the 
 
 Usage (from anywhere):
   changes.py build                    write the page's datasets changes and changes_snap (pipeline.sh publish runs it)
-  changes.py check                    list the live update's commits that change build inputs and no public line covers
+  changes.py check [--strict]         list the live update's commits that change build inputs and no public line covers
+                                      (--strict exits 1 when there is one: run it before a commit or deploy)
   changes.py new game|sim <id> "<title>" [--date YYYY-MM-DD] [--source-label L --source-url U]
                                       finish the live update at the current data and start a new one
   changes.py diff <old ref> [<new ref>]
@@ -333,9 +334,11 @@ if __name__ == '__main__':
         cmd_build()
     elif a[:1] == ['check']:
         try:
-            check(updates())
+            out = check(updates())
         except NoBaseline as e:
             sys.exit(str(e))
+        if out and '--strict' in a:
+            sys.exit(1)  # changes.py check --strict && changes.py build: no commit or deploy with an uncovered change
     elif a[:1] == ['new'] and len(a) >= 4:
         cmd_new(a[1], a[2], a[3], opt('--date'), opt('--source-label'), opt('--source-url'))
     elif a[:1] == ['diff'] and len(a) >= 2:

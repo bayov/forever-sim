@@ -14,7 +14,9 @@
 #                                       publish records the ones it cleared (default ids: what stale.mjs lists)
 #   pipeline.sh publish [ids...]        build_data.py, the sample fights of [ids] and their variants (events.py),
 #                                       every dataset into ui/dps_report/data, and provenance and raw packs for them;
-#                                       after a probe, it checks the audit first and records the cleared builds
+#                                       after a probe, it checks the audit first and records the cleared builds;
+#                                       it stops when a build outside [ids] changed against origin/master, or when
+#                                       anything is still stale after the records (publish_guard.py)
 #   pipeline.sh shard <k> <n> [ids...]  the ids of shard k of n (0-based): each build with its variants, balanced by
 #                                       estimated cost (parallel.py shard; parallel.py plan shards a run this way)
 #   pipeline.sh pack  <tgz> <ids...>    these builds' raw outputs, to merge on another machine (a shard's hand-back)
@@ -108,8 +110,12 @@ publish)
 	fi
 	python3 $T/tankheal.py build >tankheal.log || { tail -20 tankheal.log; exit 1; }  # the tank_* and heal_* datasets
 	python3 $T/rawstore.py copy
-	if [ $# -gt 0 ]; then (cd "$R" && node tools/dps_report/stale.mjs --record "$@" --iterations 20000 ${SIM_COMMIT:+--commit $SIM_COMMIT}); fi
 	BENCHED=$(python3 $T/tankheal.py fresh)  # the Tanking and Healing modes simmed since the last publish
+	# before anything is recorded: every build outside the re-simmed ids keeps origin/master's rows (a stale $DASH_DIR
+	# once republished old numbers for unrelated builds). DASH_GUARD_SKIP=<reason> when the change is meant to.
+	git -C "$R" fetch -q origin master 2>/dev/null || echo "publish: fetch failed; checking against the local origin/master"
+	python3 $T/publish_guard.py --base "${DASH_GUARD_BASE:-origin/master}" --bench "$BENCHED" "$@"
+	if [ $# -gt 0 ]; then (cd "$R" && node tools/dps_report/stale.mjs --record "$@" --iterations 20000 ${SIM_COMMIT:+--commit $SIM_COMMIT}); fi
 	if [ -n "$BENCHED" ]; then
 		(cd "$R" && node tools/dps_report/stale.mjs --record-bench $BENCHED --iterations 1000 ${SIM_COMMIT:+--commit $SIM_COMMIT})
 		python3 $T/tankheal.py pack && python3 $T/tankheal.py fresh --clear
@@ -121,6 +127,7 @@ publish)
 	if [ $# -gt 0 ]; then python3 $T/rawstore.py pack "$@"; fi
 	python3 $T/changes.py build  # the Changes tab: the live update against the report's new data
 	python3 $T/timing_cli.py phase publish $T0
+	python3 $T/publish_guard.py --stale  # no build and no Tanking or Healing preset left stale (DASH_ALLOW_STALE=<reason>)
 	echo "next: give the live update public lines for what changed (changes.py check, then changes.py build), check the report (make dps-report-artifact), commit ui/dps_report, tools/dps_report/raw and tools/dps_report/changes together, push, then deploy"
 	;;
 plan | run | resume)
