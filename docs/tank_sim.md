@@ -97,8 +97,8 @@ encounter if it's special. Use logs to choose"), every one scored in the tank an
 (`tools/dps_report/tankheal.py` BOSSES). Picked from the first kills' profiles (`wclcli.py --site forever`,
 zone 3002, 20 players, kills of 2026-12-12 and 13, 4 to 6 raids a boss; `tools/encounters/logs/forever_hyjal_*`):
 
-- **Gharalis the Abyssal** (3345): Vicious Bite, 11,700 to 12,300 Physical before armor, a melee hit with a
-  bleed of about 1,400 a second for 20 s (before armor), and Boiling Scream's DoT on the tanks too. Two or three tanks trade him
+- **Gharalis the Abyssal** (3345): Vicious Bite, 11,700 to 12,300 Physical before armor (7,000 to 7,400 since
+  client 1.60.1.71619, below), a melee hit with a bleed of about 1,400 a second for 20 s (before armor; 700 since), and Boiling Scream's DoT on the tanks too. Two or three tanks trade him
   (stints of 12 to 38 s), the hardest on his tank (990 damage taken a second, the logs' highest of the kills).
 - **Kathris the Haunted** (3346): Shrouding Bolt, 6,000 to 6,800 Shadow, each raising the damage the target
   takes from the next (cumulative to 10 stacks in the client); tanks swap every 10 to 18 s. In for his tank
@@ -136,6 +136,27 @@ kills each of Dec 16, after the Dec 15 hotfix (last item). Rotting Spit is now S
   and Anara's Gravity Well on the tank, with one hit before and none after. Gharalis's tank-side abilities now deal
   14% less than the new logs (6% less before). His melee and the total stay within check_files' 5%. The table
   below is of the first kills.
+- **Client 1.60.1.71619** (live 2026-12-22) cut most of the four bosses' spell damage in the client's spell data
+  (base points): Gharalis's Vicious Bite 40% and its bleed 50%, Boiling Scream 30%; Kathris's Tortured Mind 30% on 5
+  targets (7 before) and Shrouding Bolt's debuff 25 s to 15 s; Dusksong's Shoot and Ricochet 40%, Storm Leap 30%;
+  Anara's Lunar Fire 13%, both Expulsions 20%, Lunar Venting 22%, Umbral Mark and Starfall 30%, Singularity ticking
+  every 1 s (0.5 s), Lunar Mark on 3 (4). All four files are mined again, with the method above, from kills of
+  2026-12-26 and 27 (`tools/encounters/logs/forever_hyjal_*_dec23*.json`: 10 kills of Gharalis, 15 of Kathris, 6 each
+  of Dusksong and Anara). The server deals the new numbers: every cut spell landed within a few percent of its old
+  value times the client's ratio (`test_check_files.py` TestClient71619). Boss melee isn't in the spell data, and
+  only Gharalis's changed: his median normal hit before armor fell 4,800 to 3,365 (-30%, 50 hits in 10 kills); the
+  others' stayed within 4% (Kathris 4,685 to 4,840, Dusksong 3,603 to 3,669, Anara 3,867 to 3,860). The kills are
+  shorter (Gharalis 178 to 170 s, Kathris 255 to 196, Dusksong 310 to 197, Anara 139 to 131) and the raids hold
+  them differently: Kathris mostly on one tank now (no swap in the median kill, he melees 30 s of it), Dusksong's main
+  tank from the pull (124 s, with a second tank for part of it), so her timers count from the pull and her Rupture
+  starts 53 s in. Kathris's Shrouding Bolt still grows over the kill though its debuff falls off before the next bolt
+  on a tank, on the raid's bolts as on the tanks': a growth by the cast. Its `stackMultiplier` (0.09 a landed bolt,
+  fit to a tank's first six) stands in for it, at the new kills' rate (a bolt reaching a tank every 40.9 s, 26.8 s
+  before). Dusksong's Shoot and Charged Shot and Anara's Starfall on the tank now take the logs' rates (the miner sees
+  them). Anara's and Kathris's tank events with under 8 hits take the raid side's new damage (Lunar Fire, with no raid
+  event, its old roll times 65/75, which its 2 new hits bear out). check_files: the non-tank sides within 1%;
+  Gharalis's tank side -1.2%, Kathris's -6.0%, Dusksong's -5.4%, Anara's -7.3%, the last three past 5% from the melee
+  roll (tools/encounters/README.md).
 
 **How a file is written** (`tools/encounters/from_logs.py --site forever`, README there): the melee as for the
 Classic set below; each of the boss's abilities on the tank that the file keeps at the logs' rate (its hits or

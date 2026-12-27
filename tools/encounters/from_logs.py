@@ -60,21 +60,23 @@ BOSSES = {
                  'handoff': 0.1, 'gap90': 76.0,
                  # raid_from_logs.py leaves this off the non-tanks: the tank side has his swings.
                  'raid_skip': {1: 'his melee on players the logs don\'t call tanks (a third tank taking him for a few '
-                                  'swings at a swap, in 3 of the 6 kills of 2026-12-16): his swings are the tank side\'s'}},
+                                  'swings at a swap: 1% of the non-tanks\' damage in the 10 kills of client 1.60.1.71619): his '
+                                  'swings are the tank side\'s'}},
     # Rotting Spit (1263733, 1263738) takes Warcraft Logs' school, Shadow: the 1.60.1.71427 client's SpellMisc
     # SchoolMask is 32 for both (1263733 was 8, Nature, in 71346; 1263738 was already 32), and every kill since
     # 2026-12-12 logs both as Shadow. Until 2026-12-16 'schools' set both to Nature from the tooltip text.
     # Kathris's Shrouding Bolt is set by hand (not in 'log'): 60% of the bolts on his tanks came while he meleed nobody,
     # so its rate is the kill's, not a minute of tanking, and each landed bolt raised the next on that tank by about 10%
     # (kathris.json abilitiesSource).
+    # Shriek 1269546 is set by hand too (not in 'log'): it reached his main tank twice in the 24 kills of 2026-12-13
+    # and never in the 15 since client 1.60.1.71619, which didn't change it, so it keeps the 24 kills' hit and share.
     'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True,
-                'log': [1269546, 1289435, 1269554]},
-    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962],
-                 # What the logs' main tanks took from the hand-set events the miner can't see (she isn't marked a boss),
-                 # for check_files.py: landed uses a minute of tanking and the unmitigated hit (dusksong.json abilitiesSource).
-                 'tank_extra': {1272941: (5.88, 2413, 'Shoot: 137 of 151 uses landed in 23.3 minutes of tanking'),
-                                1272771: (0.386, 9303, 'Charged Shot: 9 landed in 23.3 minutes of tanking')},
-                 # raid_from_logs.py leaves these off the non-tanks. Her Shoot and Charged Shot are on the tank by hand.
+                'log': [1289435, 1269554]},
+    # Her own Shoot 1272941 and Charged Shot 1272771 take the logs' rates too: the miner has seen them on her main tanks
+    # since the kills of client 1.60.1.71619 (its boss abilities left them out before, and they were set by hand).
+    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {},
+                 'log': [1272982, 1307008, 1272962, 1272941, 1272771],
+                 # raid_from_logs.py leaves these off the non-tanks.
                  'raid_skip': {
                      1272771: 'it hits her target (in the logs 47 of 81 on a tank and most of the rest on paladins and '
                               'druids, her first target before the Stormwraith comes), so it is a BossTarget event of the tank side',
@@ -85,7 +87,9 @@ BOSSES = {
               # Gravity Well 1294928 is set by hand (not in 'log'): it hit her main tank once in the 6 kills of
               # 2026-12-12 and 13 and never in the 6 after the December 15 hotfix (which didn't change it), so it
               # keeps the first kills' hit and rate (anara.json abilitiesSource).
-              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352]},
+              # Starfall 1294728 reached her main tank in the kills of client 1.60.1.71619 (3 in 6), so it has an event too.
+              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352,
+                      1294728]},
     # The Classic bosses the benches used until 2026-12-13 (tools/encounters/classic).
     'magmadar': {'ids': {'sod': 100664, 'anniversary': 50664, 'era': 50664}, 'length': 'fight', 'weapon': {}},
     'golemagg': {'ids': {'sod': 100670, 'anniversary': 50670, 'era': 50670}, 'length': 'fight',

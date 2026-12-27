@@ -1,44 +1,35 @@
 {
  "name": "Kathris the Haunted",
- "source": "[logs: Forever] Melee 3,902 to 5,769 before armor under the bench's raid debuffs, a swing every 2.17 s on the tank: Warcraft Logs, 24 kills on WoW Forever (Normal, 2026-12-12 to 2026-12-13): the median of 120 normal hits' unmitigatedAmount (4,685), the 5th to 95th percentile of each hit over its own kill's median (107 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,170 weapon damage, spread 0.589, a 1.81 s swing. Length: the main tank's time on him a kill, median 51 s (10th to 90th percentile 35 to 73). Abilities from the logs: the logs' abilities on the tank that no event stands for (Aura of Fear ticks 1, Aura of Fear 0: 0.9 of 317 landed a second) spread over the logged ones, their rates times 1.029; Shriek 1269546 0.19 a minute of tanking (3 hit, 1 resist: 75% of them land, the event's share), first at 32 s once, reaching the tank 13% of the time (share) (0.13 hits landing a fight on average, the logs' 0.13), the template's 2,791 to 4,074 (4 hits, unmitigated 2,791, 3,070, 4,074 at the 5th, 50th and 95th percentile); Tortured Mind 1289435 0.29 a minute of tanking, first at 15 s once, reaching the tank 25% of the time (share) (0.25 hits landing a fight on average, the logs' 0.25), the template's 1,863 to 3,749 (6 hits, unmitigated not logged); Haunt 1269554 1.97 a minute of tanking, first at 22 s then every 22.8 s (1.73 hits landing a fight on average, the logs' 1.73), 958 to 1,048 unmitigated from 41 hits; tank swaps every 56 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 11 to 139 s; 3 swaps a kill, tankSwaps). Abilities: Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). On a tank it is a bigger bolt than the rest of the raid's 2,680 (median, 1,025 to 3,974): a tank's first bolt of the kill, with no stack on it, was 6,260 unmitigated (median). Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074), Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs. Shrouding Bolt 1269404 on the tanks is set by hand from the 24 kills' events (tools/encounters/logs/forever_hyjal_sample_kathris.json): 9.5 bolts a kill reached a tank (5 a tank, the median), 142 of 236 of them while he meleed nobody, so it comes every 26.8 s of the 255 s kill, in the gaps too (inGaps): in a stretch on the tank he melees, in a gap on the tank with fewer of its stacks, ties to the tank he last meleed (inGapsFewestStacks). In the logs' gaps a bolt went to the tank with fewer stacks 90 times and more 47 (55 ties, half to each), and 133 of the 236 tank bolts (56%) to the main tank; here 53% (73% on the tank he last meleed), first at 5 s, landing on 64% (16 hits and 2 blocks of 28 on the main tanks, the rest full resists: share). Its damage grew with each bolt on the same tank, the median unmitigated 6,260, 6,316, 6,998, 7,678, 8,190 for a tank's first to fifth, which 10% more a landed bolt before it fits (stackMultiplier 0.1, up to the client's 10 stacks), so the roll is the first bolt's, 5,730 to 6,790. The logs' tanks died to it: 8 tank deaths in 24 kills, 7 to a bolt, all past 189 s, at 4,800 to 10,600 landed.",
- "abilitiesSource": "Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). On a tank it is a bigger bolt than the rest of the raid's 2,680 (median, 1,025 to 3,974): a tank's first bolt of the kill, with no stack on it, was 6,260 unmitigated (median). Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074), Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs. Shrouding Bolt 1269404 on the tanks is set by hand from the 24 kills' events (tools/encounters/logs/forever_hyjal_sample_kathris.json): 9.5 bolts a kill reached a tank (5 a tank, the median), 142 of 236 of them while he meleed nobody, so it comes every 26.8 s of the 255 s kill, in the gaps too (inGaps): in a stretch on the tank he melees, in a gap on the tank with fewer of its stacks, ties to the tank he last meleed (inGapsFewestStacks). In the logs' gaps a bolt went to the tank with fewer stacks 90 times and more 47 (55 ties, half to each), and 133 of the 236 tank bolts (56%) to the main tank; here 53% (73% on the tank he last meleed), first at 5 s, landing on 64% (16 hits and 2 blocks of 28 on the main tanks, the rest full resists: share). Its damage grew with each bolt on the same tank, the median unmitigated 6,260, 6,316, 6,998, 7,678, 8,190 for a tank's first to fifth, which 10% more a landed bolt before it fits (stackMultiplier 0.1, up to the client's 10 stacks), so the roll is the first bolt's, 5,730 to 6,790. The logs' tanks died to it: 8 tank deaths in 24 kills, 7 to a bolt, all past 189 s, at 4,800 to 10,600 landed.",
+ "source": "[logs: Forever] Melee 3,956 to 5,140 before armor under the bench's raid debuffs, a swing every 2.17 s on the tank: Warcraft Logs, 15 kills on WoW Forever (Normal, 2026-12-26 to 2026-12-27): the median of 39 normal hits' unmitigatedAmount (4,840), the 5th to 95th percentile of each hit over its own kill's median (26 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,213 weapon damage, spread 0.369, a 1.81 s swing. Length: the main tank's time on him a kill, median 31 s (10th to 90th percentile 17 to 73). Abilities from the logs: every ability the logs show on the tank has an event; Tortured Mind 1289435 0.62 a minute of tanking, first at 15 s once, reaching the tank 32% of the time (share) (0.32 hits landing a fight on average, the logs' 0.32), the template's 1,242 to 2,601 (6 hits, unmitigated not logged); Haunt 1269554 1.34 a minute of tanking, first at 16 s once, reaching the tank 69% of the time (share) (0.69 hits landing a fight on average, the logs' 0.69), the template's 958 to 1,048 (13 hits, unmitigated not logged); tank swaps every 63 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 29 to 85 s; 0 swaps a kill, tankSwaps). Abilities: Mined from 15 kills of 2026-12-26 and 27 (12 with the boss's swings, which the tank side and tankSwaps need), after client 1.60.1.71619 (live 2026-12-22), which cut Tortured Mind 30% (base points 60 to 42) and its targets 7 to 5, and Shrouding Bolt's debuff from 25 s to 15 s (its damage the same). Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). On a tank it is a bigger bolt than the rest of the raid's: a tank's first landed bolt of the kill, the boss's target's, was 6,062 to 7,330 unmitigated (5th to 95th percentile, median 6,882), here stretched to 5,992 to 7,400. Since the patch the debuff never lasts to the next bolt on the same tank (36 of 36 removed at 15 s or sooner, the bolts on one tank 21 s or more apart), yet the bolts still grow over the kill, on the raid as on the tanks (the raid's 2,592 in the first 30 s to 3,960 at 180 s, the median; a tank's 6,882, 7,644, 8,313 and 9,523 for its first to fourth landed): a growth by the cast, not the debuff. The event's stackMultiplier, 0.09 a landed bolt on the same tank up to 10 (the least-squares fit to a tank's first six landed bolts; 0.1 before), stands in for it, as Kathris's bolts mostly go to one tank. 68 bolts reached a tank in the 12 kills (5.7 a kill, 53 of them the main tank's), so it comes every 40.9 ± 8.2 s from 5.2 s over the 196 s kill (1 + (kill - first) / every casts), in the gaps too (inGaps): in a stretch on the tank he melees, in a gap on the tank with fewer of its stacks, ties to the tank he last meleed (inGapsFewestStacks; the 3 kills with two tanks split their bolts 19 to 15), landing on 76% (52 of 68; the rest full resists and misses: share). The logs' main tanks died once in the 15 kills. Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074) keeps the 24 kills of 2026-12-13: it reached the main tank twice there and never in the 15 since the patch, which didn't change it. Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none; Haunt the 24 kills', unchanged on the raid): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs.",
+ "abilitiesSource": "Mined from 15 kills of 2026-12-26 and 27 (12 with the boss's swings, which the tank side and tankSwaps need), after client 1.60.1.71619 (live 2026-12-22), which cut Tortured Mind 30% (base points 60 to 42) and its targets 7 to 5, and Shrouding Bolt's debuff from 25 s to 15 s (its damage the same). Shrouding Bolt 1269404: Shadow, on the boss's target. The client: it inflicts Shadow damage \"and increas[es] the amount of damage taken by Shrouding Bolt by s2% per stack\" (cumulative to 10 stacks). On a tank it is a bigger bolt than the rest of the raid's: a tank's first landed bolt of the kill, the boss's target's, was 6,062 to 7,330 unmitigated (5th to 95th percentile, median 6,882), here stretched to 5,992 to 7,400. Since the patch the debuff never lasts to the next bolt on the same tank (36 of 36 removed at 15 s or sooner, the bolts on one tank 21 s or more apart), yet the bolts still grow over the kill, on the raid as on the tanks (the raid's 2,592 in the first 30 s to 3,960 at 180 s, the median; a tank's 6,882, 7,644, 8,313 and 9,523 for its first to fourth landed): a growth by the cast, not the debuff. The event's stackMultiplier, 0.09 a landed bolt on the same tank up to 10 (the least-squares fit to a tank's first six landed bolts; 0.1 before), stands in for it, as Kathris's bolts mostly go to one tank. 68 bolts reached a tank in the 12 kills (5.7 a kill, 53 of them the main tank's), so it comes every 40.9 ± 8.2 s from 5.2 s over the 196 s kill (1 + (kill - first) / every casts), in the gaps too (inGaps): in a stretch on the tank he melees, in a gap on the tank with fewer of its stacks, ties to the tank he last meleed (inGapsFewestStacks; the 3 kills with two tanks split their bolts 19 to 15), landing on 76% (52 of 68; the rest full resists and misses: share). The logs' main tanks died once in the 15 kills. Shriek 1269546 (\"Deals $s1 Shadow damage to enemies within $a1 yds, interrupting any spells being cast\", 2,791 to 4,074) keeps the 24 kills of 2026-12-13: it reached the main tank twice there and never in the 15 since the patch, which didn't change it. Tortured Mind 1289435 and Haunt 1269554 (Shadow, their damage the raid's unmitigated, as the logs give the tank none; Haunt the 24 kills', unchanged on the raid): on the boss's target at the logs' rate on the main tanks. School from Warcraft Logs.",
  "reports": [
-  "V862v1RxmgZcPX9D:68",
-  "tWbAZaprjR2m9gBT:73",
-  "t2X7NCwg9bn4vPZ3:18",
-  "6GJfdCFnAcv3HNha:46",
-  "CdxTVj2JDwArgQNp:45",
-  "LVAqPJ63Q1BnDNjv:77",
-  "CPbyHdxJQwnaR9VZ:42",
-  "rRDhfFnqPXJ1z8Gy:6",
-  "748bL1kjwB6z9cPf:16",
-  "ANYt6kqHfmTn2vCK:27",
-  "XGwKN6VyJ9pHM1DR:18",
-  "mk6anNHdhq8G9BwK:30",
-  "HmTdt8DCjp1937aJ:23",
-  "G9FcWAhq2R4ydBYV:30",
-  "JgmzDw6VxNByQ4Mp:5",
-  "LF4BbCVjWfQDc9d2:45",
-  "txkVCDapLBn9MQTY:4",
-  "K7nwQLmRbYPrhFkf:25",
-  "BXCQAzHyPmFGnZ2D:10",
-  "m1zPJv4X2bnHZNcd:20",
-  "ANRW3MDzFQhkJYmp:56",
-  "8yQJTxBv7qLbGcZC:30",
-  "RxrMd3HZGc17gbmQ:34",
-  "KqbZvcCBWMtVTy2N:43"
+  "Dr4T2X7N3tHfCm8j:37",
+  "6NTymkVGBb714xhP:16",
+  "LHFqmynPYRjZw2fM:34",
+  "VjYL42Z9Fk3acWrD:22",
+  "CM1BwanJdjpDTgNP:14",
+  "z6DRk1bMYKndwmqr:45",
+  "J7kq4GbacCVrjXmA:18",
+  "waCnAWqjbhKXJDRV:17",
+  "J8L62dVrvf7bkRnD:22",
+  "BCxyKb2DNw71dk6P:13",
+  "hY7jBTWbwL6fa4tr:18",
+  "NtKD36xqvTHMVyZ1:28",
+  "9yvWFtqmXcTxjGpH:15",
+  "WfgA2vCBz3HJGnpZ:10",
+  "N3W1BtdrLGyv6ATH:33"
  ],
  "warcraftLogs": {
   "site": "forever",
   "encounter": 3346,
   "zone": "Hyjal Summit",
   "difficulty": "Normal",
-  "mined": "tools/encounters/logs/forever_hyjal_tank_kathris.json"
+  "mined": "tools/encounters/logs/forever_hyjal_tank_dec23.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,740 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The tank side is from 24 kills (logs/forever_hyjal_tank_kathris.json), the raid side from 4 (logs/forever_hyjal_raid.json). Shrouding Bolt stacks: each landed bolt raises the next on that tank by 10% for the rest of the kill (stackMultiplier), as the logs' bolts grew, and it lands while he melees nobody too (inGaps), on the tank he last meleed, at the kill's rate; its share (0.64) stands for the full resists (10 of the main tanks' 28 bolts), which the engine's events can't roll. The logs' tanks died 8 times in 24 kills, 7 to a bolt past 189 s. Two tanks trade him (tankSwaps: 3 swaps a kill, a hold of about 56 s), and he melees only 68 s of a 255 s kill. Shriek (on the main tank twice in 24 kills), Tortured Mind and Haunt reach the tank rarely: each comes once at the logs' first use with a share that lands the logs' rate. On the raid, Shriek came once, at 274 s of the one kill of 4 that had it, after the 261 s median kill: it is moved to 235 s on the share of the raid that makes its damage. His raid damage is the lowest of the Hyjal kills (57 a second landed on each non-tank).",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,740 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The tank side and the raid side are from the same 15 kills (logs/forever_hyjal_tank_dec23.json, logs/forever_hyjal_raid_dec23.json). Shrouding Bolt grows over the kill: each landed bolt raises the next on that tank by 9% for the rest of the kill (stackMultiplier), a stand-in for a growth the logs show by the cast (its 15 s debuff no longer reaches the next bolt), and it lands while he melees nobody too (inGaps), at the kill's rate; its share (0.76) stands for the full resists, which the engine's events can't roll. Since the patch most raids hold him on one tank (tankSwaps: 1 tank and no swap, the median; two tanks in 3 of the 12 kills), and he melees only 30 s of a 196 s kill; the file keeps tankSwapSeconds, the median hold (63 s), so the benches still trade him. Shriek (on the main tank twice in the 24 kills before the patch, never since), Tortured Mind and Haunt reach the tank rarely: each comes once at the logs' first use with a share that lands the logs' rate. His raid damage is the lowest of the Hyjal kills (52 a second landed on each non-tank).",
  "encounter": {
-  "duration": 51,
-  "durationVariation": 19,
+  "duration": 31,
+  "durationVariation": 15,
   "naturalFlaskZone": true,
   "targets": [
    {
@@ -92,25 +83,25 @@
      0,
      0
     ],
-    "minBaseDamage": 3170.2,
-    "damageSpread": 0.589,
+    "minBaseDamage": 3213.4,
+    "damageSpread": 0.3686,
     "swingSpeed": 1.81,
-    "tankSwapSeconds": 56
+    "tankSwapSeconds": 63
    }
   ],
   "raidDamage": [
    {
     "spellId": 1269404,
     "school": "SpellSchoolShadow",
-    "minDamage": 5730,
-    "maxDamage": 6790,
+    "minDamage": 5992,
+    "maxDamage": 7400,
     "who": "BossTarget",
     "firstAt": 5.2,
-    "share": 0.643,
-    "everySeconds": 26.8,
-    "spreadSeconds": 5.4,
+    "share": 0.765,
+    "everySeconds": 40.9,
+    "spreadSeconds": 8.2,
     "inGaps": true,
-    "stackMultiplier": 0.1,
+    "stackMultiplier": 0.09,
     "maxStacks": 10,
     "inGapsFewestStacks": true
    },
@@ -126,11 +117,11 @@
    {
     "spellId": 1289435,
     "school": "SpellSchoolShadow",
-    "minDamage": 1863,
-    "maxDamage": 3749,
+    "minDamage": 1242,
+    "maxDamage": 2601,
     "who": "BossTarget",
     "firstAt": 14.6,
-    "share": 0.253
+    "share": 0.319
    },
    {
     "spellId": 1269554,
@@ -138,29 +129,17 @@
     "minDamage": 958,
     "maxDamage": 1048,
     "who": "BossTarget",
-    "firstAt": 21.9,
-    "everySeconds": 22.8,
-    "spreadSeconds": 4.6
+    "firstAt": 16.0,
+    "share": 0.692
    },
    {
     "spellId": 1269554,
     "school": "SpellSchoolShadow",
-    "minDamage": 654,
-    "maxDamage": 1050,
+    "minDamage": 647,
+    "maxDamage": 1053,
     "who": "NotTanks",
-    "firstAt": 23.3,
-    "everySeconds": 19.06,
-    "randomTiming": true
-   },
-   {
-    "spellId": 1289435,
-    "school": "SpellSchoolShadow",
-    "minDamage": 1863,
-    "maxDamage": 3749,
-    "who": "NotTanks",
-    "share": 0.333,
-    "firstAt": 17.2,
-    "everySeconds": 88.33,
+    "firstAt": 23.0,
+    "everySeconds": 23.22,
     "randomTiming": true
    },
    {
@@ -169,32 +148,67 @@
     "minDamage": 556,
     "maxDamage": 762,
     "who": "NotTanks",
-    "share": 0.199,
-    "firstAt": 59.4,
-    "ticks": 3,
+    "share": 0.056,
+    "firstAt": 52.4,
+    "ticks": 2,
     "tickSeconds": 1.0,
-    "everySeconds": 54.97,
+    "everySeconds": 4.7,
+    "randomTiming": true
+   },
+   {
+    "spellId": 1289435,
+    "school": "SpellSchoolShadow",
+    "minDamage": 1242,
+    "maxDamage": 2601,
+    "who": "NotTanks",
+    "share": 0.263,
+    "firstAt": 15.7,
+    "everySeconds": 109.65,
     "randomTiming": true
    },
    {
     "spellId": 1269404,
     "school": "SpellSchoolShadow",
-    "minDamage": 861,
-    "maxDamage": 4138,
+    "minDamage": 853,
+    "maxDamage": 3941,
     "who": "NotTanks",
-    "share": 0.111,
-    "firstAt": 6.3,
-    "everySeconds": 106.08,
+    "share": 0.105,
+    "firstAt": 6.2,
+    "everySeconds": 203.18,
     "randomTiming": true
    },
    {
     "spellId": 1269546,
     "school": "SpellSchoolShadow",
-    "minDamage": 4074,
-    "maxDamage": 4075,
+    "minDamage": 2720,
+    "maxDamage": 4146,
     "who": "NotTanks",
-    "share": 0.187,
-    "firstAt": 234.9
+    "share": 0.104,
+    "firstAt": 132.0
+   },
+   {
+    "spellId": 1270427,
+    "school": "SpellSchoolShadow",
+    "minDamage": 687,
+    "maxDamage": 687,
+    "who": "NotTanks",
+    "share": 0.146,
+    "firstAt": 143.8,
+    "ticks": 5,
+    "tickSeconds": 1.0
+   },
+   {
+    "spellId": 1294620,
+    "school": "SpellSchoolShadow",
+    "minDamage": 502,
+    "maxDamage": 764,
+    "who": "NotTanks",
+    "share": 0.056,
+    "firstAt": 68.4,
+    "ticks": 3,
+    "tickSeconds": 1.0,
+    "everySeconds": 69.76,
+    "randomTiming": true
    }
   ],
   "reach": {
@@ -205,9 +219,9 @@
  },
  "healing": {
   "healers": 4,
-  "hpsEach": 192,
-  "castSeconds": 3.55,
-  "notes": "From WoW Forever's logs (24 kills): while the boss was on the main tank, 4 healers had 5% or more of its healing (the median kill), and the healing it took from others was 768 a second with overheal and absorbs (67% of the heals effective), 1.13 heals and HoT ticks a second, against 607 damage taken a second. The tank's own heals (3% of its healing) are left out. Main tanks: Warrior 11, Paladin 9, Druid 4."
+  "hpsEach": 227,
+  "castSeconds": 3.06,
+  "notes": "From WoW Forever's logs (15 kills): while the boss was on the main tank, 4 healers had 5% or more of its healing (the median kill), and the healing it took from others was 907 a second with overheal and absorbs (58% of the heals effective), 1.31 heals and HoT ticks a second, against 734 damage taken a second. The tank's own heals (2% of its healing) are left out. Main tanks: Warrior 11, Paladin 2, Druid 2."
  },
  "raidHealing": {
   "raidSize": 20,
@@ -216,116 +230,127 @@
   "dtpsAddTanks": 0,
   "healers": 4,
   "healersRange": [
-   3,
-   4
+   4,
+   5
   ],
   "healerClasses": {
-   "Priest": 1.25,
-   "Druid": 1.0,
-   "Paladin": 0.75,
-   "Shaman": 0.5
+   "Priest": 1.87,
+   "Druid": 1.4,
+   "Shaman": 0.73,
+   "Paladin": 0.47
   },
-  "hpsEachHealer": 739,
-  "raidHps": 1761,
-  "raidHpsWithOverheal": 3110,
-  "hpsOnTanks": 473,
-  "hpsOnOthers": 1284,
-  "hpsOnOthersWithOverheal": 2225,
-  "dtpsEachOther": 57.1,
-  "dtpsEachOtherUnmitigated": 70.9,
-  "dtpsEachOtherModeled": 70.9,
+  "hpsEachHealer": 661,
+  "raidHps": 1650,
+  "raidHpsWithOverheal": 3330,
+  "hpsOnTanks": 397,
+  "hpsOnOthers": 1251,
+  "hpsOnOthersWithOverheal": 2451,
+  "dtpsEachOther": 51.5,
+  "dtpsEachOtherUnmitigated": 63.5,
+  "dtpsEachOtherModeled": 63.5,
   "schoolsEachOther": {
    "Shadow": {
-    "landed": 56.5,
-    "unmitigated": 70.9,
+    "landed": 50.8,
+    "unmitigated": 63.4,
     "landedShare": 0.8
    }
   },
-  "dtpsTanks": 444,
-  "deathsOthersPerKill": 2,
-  "deathsTanksPerKill": 0.25,
-  "killsWithoutDeath": "2/4",
+  "dtpsTanks": 378,
+  "deathsOthersPerKill": 1.2,
+  "deathsTanksPerKill": 0.47,
+  "killsWithoutDeath": "5/15",
   "fightSeconds": [
-   212,
-   261,
-   297
+   148,
+   187,
+   250
   ],
-  "notes": "What WoW Forever raids had on Kathris the Haunted (4 kills, Warcraft Logs): the median kill's raid of 20 with 2 tanks (0 of them on adds, who took 0 a second together, not in the events), 4 healers by Warcraft Logs' healer role (83% of the healing), each 739 HPS with overheal. The raid healed 1,761 a second (473 on the tanks, 1,284 on the rest, 42% overheal on the rest). Each non-tank took 57.1 a second after mitigation, 70.9 before it (dtpsEachOtherUnmitigated: the unmitigated amount of what landed), 70.9 of that in the events (dtpsEachOtherModeled: without the abilities left out); schoolsEachOther is each school's landed and unmitigated damage a second on each, and the share that landed (the logs' armor and resistances, which the bench's players have their own of). Fight length is the 10th percentile, median and 90th percentile kill. For the healing sim to check its healer counts against."
+  "notes": "What WoW Forever raids had on Kathris the Haunted (15 kills, Warcraft Logs): the median kill's raid of 20 with 2 tanks (0 of them on adds, who took 0 a second together, not in the events), 4 healers by Warcraft Logs' healer role (90% of the healing), each 661 HPS with overheal. The raid healed 1,650 a second (397 on the tanks, 1,251 on the rest, 49% overheal on the rest). Each non-tank took 51.5 a second after mitigation, 63.5 before it (dtpsEachOtherUnmitigated: the unmitigated amount of what landed), 63.5 of that in the events (dtpsEachOtherModeled: without the abilities left out); schoolsEachOther is each school's landed and unmitigated damage a second on each, and the share that landed (the logs' armor and resistances, which the bench's players have their own of). Fight length is the 10th percentile, median and 90th percentile kill. For the healing sim to check its healer counts against."
  },
- "raidSource": "[logs: WoW Forever] The raidDamage events with who NotTanks: Warcraft Logs, 4 kills (tools/warcraftlogs/wclcli.py raid, tools/encounters/logs/forever_hyjal_raid.json): the abilities that dealt 0.5% or more of the non-tanks' damage taken in 10% or more of the kills, 100.0% of its unmitigated amount together, their rates scaled by 1.000 for the rest. Each is a share of the non-tanks, so the file fits any raid size. Each rate is the one at which the engine's casts (one at the first cast, then waits at random) deal the logs' unmitigated damage a second on each non-tank over the bench's 261 s fight, the logs' median kill; what lands is the bench players' armor and resistances' to say. Haunt 1269554 from Kathris (58% of the non-tanks' damage, in 4 of 4 kills): 654 to 1,050 unmitigated, the 5th to 95th percentile stretched to an even roll; 100% of the non-tanks a cast (10th to 90th percentile 89 to 100), 44.0 unmitigated a second on each (75% of it landing in the logs), so a cast every 19.06 s at random after the first (the logs count 1.3 casts a minute), the first at 23 s (median) of a 261 s kill. Tortured Mind 1289435 from Kathris (17% of the non-tanks' damage, in 4 of 4 kills): 1,863 to 3,749 unmitigated, the 5th to 95th percentile stretched to an even roll; 33% of the non-tanks a cast (10th to 90th percentile 33 to 39), 13.5 unmitigated a second on each (73% of it landing in the logs), so a cast every 88.33 s at random after the first (the logs count 0.9 casts a minute), the first at 17 s (median) of a 261 s kill. Shadow Vent 1289433 ticks from Kathris (12% of the non-tanks' damage, in 4 of 4 kills): 556 to 762 unmitigated, the 5th to 95th percentile stretched to an even roll; 20% of the non-tanks a cast (10th to 90th percentile 6 to 39), 6.9 unmitigated a second on each (102% of it landing in the logs), so a cast every 54.97 s at random after the first (the logs count 1.2 casts a minute), the first at 59 s (median) of a 261 s kill, 3 ticks 1.0 s apart. Shrouding Bolt 1269404 from Kathris (6% of the non-tanks' damage, in 4 of 4 kills): 861 to 4,138 unmitigated, the 5th to 95th percentile stretched to an even roll; 11% of the non-tanks a cast (10th to 90th percentile 6 to 12), 3.6 unmitigated a second on each (100% of it landing in the logs), so a cast every 106.08 s at random after the first (the logs count 1.8 casts a minute), the first at 6 s (median) of a 261 s kill. Shriek 1269546 from Kathris (5% of the non-tanks' damage, in 1 of 4 kills): 4,074 to 4,075 unmitigated, the 5th to 95th percentile stretched to an even roll; 100% of the non-tanks a cast (10th to 90th percentile 100 to 100), 2.9 unmitigated a second on each (101% of it landing in the logs), so one cast a kill on 19% of them (under one cast a kill in the logs) (the logs count 0.1 casts a minute), the first at 274 s (median) of a 261 s kill, moved to 235 s so it comes in the median kill. Together they deal 70.9 unmitigated a second on each non-tank over a median kill, against 70.9 in the logs without the abilities left out (70.9 with them; 57.1 landed).",
+ "raidSource": "[logs: WoW Forever] The raidDamage events with who NotTanks: Warcraft Logs, 15 kills (tools/warcraftlogs/wclcli.py raid, tools/encounters/logs/forever_hyjal_raid_dec23.json): the abilities that dealt 0.5% or more of the non-tanks' damage taken in 10% or more of the kills, 99.9% of its unmitigated amount together, their rates scaled by 1.001 for the rest. Each is a share of the non-tanks, so the file fits any raid size. Each rate is the one at which the engine's casts (one at the first cast, then waits at random) deal the logs' unmitigated damage a second on each non-tank over the bench's 187 s fight, the logs' median kill; what lands is the bench players' armor and resistances' to say. Haunt 1269554 from Kathris (52% of the non-tanks' damage, in 15 of 15 kills): 647 to 1,053 unmitigated, the 5th to 95th percentile stretched to an even roll; 95% of the non-tanks a cast (10th to 90th percentile 94 to 100), 36.6 unmitigated a second on each (73% of it landing in the logs), so a cast every 23.22 s at random after the first (the logs count 1.1 casts a minute), the first at 23 s (median) of a 187 s kill. Shadow Vent 1289433 ticks from Kathris (22% of the non-tanks' damage, in 15 of 15 kills): 556 to 762 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 5 to 33), 11.3 unmitigated a second on each (101% of it landing in the logs), so a cast every 4.7 s at random after the first (the logs count 2.6 casts a minute), the first at 52 s (median) of a 187 s kill, 2 ticks 1.0 s apart. Tortured Mind 1289435 from Kathris (10% of the non-tanks' damage, in 15 of 15 kills): 1,242 to 2,601 unmitigated, the 5th to 95th percentile stretched to an even roll; 26% of the non-tanks a cast (10th to 90th percentile 21 to 28), 6.9 unmitigated a second on each (71% of it landing in the logs), so a cast every 109.65 s at random after the first (the logs count 0.9 casts a minute), the first at 16 s (median) of a 187 s kill. Shrouding Bolt 1269404 from Kathris (5% of the non-tanks' damage, in 15 of 15 kills): 853 to 3,941 unmitigated, the 5th to 95th percentile stretched to an even roll; 11% of the non-tanks a cast (10th to 90th percentile 6 to 11), 2.5 unmitigated a second on each (100% of it landing in the logs), so a cast every 203.18 s at random after the first (the logs count 1.4 casts a minute), the first at 6 s (median) of a 187 s kill. Shriek 1269546 from Kathris (4% of the non-tanks' damage, in 2 of 15 kills): 2,720 to 4,146 unmitigated, the 5th to 95th percentile stretched to an even roll; 100% of the non-tanks a cast (10th to 90th percentile 100 to 100), 1.9 unmitigated a second on each (99% of it landing in the logs), so one cast a kill on 10% of them (under one cast a kill in the logs) (the logs count 0.0 casts a minute), the first at 132 s (median) of a 187 s kill. Malady 1270427 ticks from Fragmented Soul (4% of the non-tanks' damage, in 3 of 15 kills): 687 to 687 unmitigated, the 5th to 95th percentile stretched to an even roll; 95% of the non-tanks a cast (10th to 90th percentile 90 to 99), 2.7 unmitigated a second on each (69% of it landing in the logs), so one cast a kill on 15% of them (under one cast a kill in the logs) (the logs count 0.1 casts a minute), the first at 144 s (median) of a 187 s kill, 5 ticks 1.0 s apart. Aura of Fear 1294620 ticks from Kathris (3% of the non-tanks' damage, in 15 of 15 kills): 502 to 764 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 5 to 11), 1.5 unmitigated a second on each (102% of it landing in the logs), so a cast every 69.76 s at random after the first (the logs count 0.9 casts a minute), the first at 68 s (median) of a 187 s kill, 3 ticks 1.0 s apart. Together they deal 63.6 unmitigated a second on each non-tank over a median kill, against 63.5 in the logs without the abilities left out (63.5 with them; 51.5 landed).",
  "raidReports": [
-  "1WAw4a2t9nHYMzdy:44",
-  "6GJfdCFnAcv3HNha:46",
-  "t2X7NCwg9bn4vPZ3:18",
-  "tWbAZaprjR2m9gBT:73"
+  "6NTymkVGBb714xhP:16",
+  "9yvWFtqmXcTxjGpH:15",
+  "BCxyKb2DNw71dk6P:13",
+  "CM1BwanJdjpDTgNP:14",
+  "Dr4T2X7N3tHfCm8j:37",
+  "J7kq4GbacCVrjXmA:18",
+  "J8L62dVrvf7bkRnD:22",
+  "LHFqmynPYRjZw2fM:34",
+  "N3W1BtdrLGyv6ATH:33",
+  "NtKD36xqvTHMVyZ1:28",
+  "VjYL42Z9Fk3acWrD:22",
+  "WfgA2vCBz3HJGnpZ:10",
+  "hY7jBTWbwL6fa4tr:18",
+  "waCnAWqjbhKXJDRV:17",
+  "z6DRk1bMYKndwmqr:45"
  ],
  "tankSwaps": {
-  "kills": 23,
+  "kills": 12,
   "killSeconds": [
-   207.0,
-   254.0,
-   297.0
+   156.0,
+   196.0,
+   251.0
   ],
-  "tanks": 2,
+  "tanks": 1.0,
   "stretches": [
-   4.2,
-   6,
-   9.0
+   1.1,
+   3.0,
+   5.0
   ],
   "stretchSeconds": [
-   5.3,
-   9.9,
-   15.0
+   6.0,
+   12.1,
+   20.7
   ],
   "gapSeconds": [
-   2.5,
-   17.4,
-   76.2
+   5.9,
+   45.8,
+   422.6
   ],
   "meleeSeconds": [
-   42.0,
-   68.0,
-   84.0
+   13.0,
+   30.0,
+   86.0
   ],
-  "mainTankShare": 0.65,
+  "mainTankShare": 1.0,
   "swaps": [
    0.0,
-   3,
-   5.8
+   0.0,
+   2.0
   ],
   "holdSeconds": [
-   10.6,
-   56.3,
-   138.7
+   28.6,
+   63.4,
+   84.6
   ],
   "retakeHealth": [
-   0.73,
-   0.97,
+   0.94,
+   1,
    1.0
   ],
   "handoffHealth": [
-   0.35,
-   0.77,
+   0.58,
+   0.81,
    0.88
   ],
   "gapSecondsLogs": [
-   2.5,
-   17.4,
-   58.7
+   5.9,
+   45.8,
+   121.0
   ],
   "meleeShare": [
-   0.27,
-   0.27
+   0.15,
+   0.15
   ],
-  "source": "Warcraft Logs, 24 kills (tools/encounters/logs/forever_hyjal_tank_kathris.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps). handoffBelow is the health share under which the stretch's tank hands the boss over at once (the engine's Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 100 to 150 fights a setting, 2026-12-14) to the logs' handoffHealth and stretchSeconds: on Gharalis 0.1, which gives stretches of 4.1, 10.4 and 19.2 s, 8.0 a kill, and handoff health of 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3, 23.6 s, 8 a kill, and 0.24, 0.57, 0.89; the sim's tanks run lower, which no threshold moves), with the gaps' 90th percentile raised to 76 s to keep his melee at the logs' 43% of the kill (handoffs come with no gap). A higher threshold ended stretches too early and handed him back and forth. On Kathris and Anara no threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill), so they have none; Dusksong's tank never handed her over.",
+  "source": "Warcraft Logs, 15 kills (tools/encounters/logs/forever_hyjal_tank_dec23.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps). handoffBelow is the health share under which the stretch's tank hands the boss over at once (the engine's Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 100 to 150 fights a setting, 2026-12-14) to the logs' handoffHealth and stretchSeconds: on Gharalis 0.1, which gives stretches of 4.1, 10.4 and 19.2 s, 8.0 a kill, and handoff health of 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3, 23.6 s, 8 a kill, and 0.24, 0.57, 0.89; the sim's tanks run lower, which no threshold moves), with the gaps' 90th percentile raised to 76 s to keep his melee at the logs' 43% of the kill (handoffs come with no gap). A higher threshold ended stretches too early and handed him back and forth. On Kathris and Anara no threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill), so they have none; Dusksong's tank never handed her over.",
   "handoffBelow": 0
  },
  "reactiveHealing": {
-  "tanking": 684,
+  "tanking": 808,
   "tankingBleeding": 0,
-  "off": 343,
+  "off": 468,
   "offBleeding": 0,
   "bleedSpellIds": [],
-  "source": "Warcraft Logs, 24 kills (tools/encounters/logs/forever_hyjal_tank_kathris.json, wclcli.py tank --swaps, heal_states): the healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. off 4608 s, tanking 1500 s. The tank bench's death chance heals at these."
+  "source": "Warcraft Logs, 15 kills (tools/encounters/logs/forever_hyjal_tank_dec23.json, wclcli.py tank --swaps, heal_states): the healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. tanking 702 s, off 2232 s. The tank bench's death chance heals at these."
  }
 }

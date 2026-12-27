@@ -1,6 +1,9 @@
 package tankscore
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -95,14 +98,17 @@ func TestHandoffAndFewestStacks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	below := enc.TankSwaps.HandoffBelow
-	if below <= 0 {
+	if enc.TankSwaps.HandoffBelow <= 0 {
 		t.Fatalf("gharalis.json has no handoffBelow")
 	}
+	// Since client 1.60.1.71619 cut his damage, a hit rarely leaves the bench's tank under the file's 0.1, so the
+	// rule is tested on a copy with a higher threshold.
+	const below = 0.5
+	file := withHandoff(t, "../encounters/gharalis.json", below)
 	hand := regexp.MustCompile(`\[Target 1\] Hands off \(.* at ([\d.]+) health\)`)
 	handoffs := 0
 	for seed := int64(1); seed <= 8; seed++ {
-		for _, line := range strings.Split(encounterLog(t, "../encounters/gharalis.json", seed), "\n") {
+		for _, line := range strings.Split(encounterLog(t, file, seed), "\n") {
 			if m := hand.FindStringSubmatch(line); m != nil {
 				handoffs++
 				if share, _ := strconv.ParseFloat(m[1], 64); share > below+0.005 {
@@ -131,4 +137,27 @@ func TestHandoffAndFewestStacks(t *testing.T) {
 	if mt, other := on["#1"], on["#2"]; other == 0 || float64(mt)/float64(mt+other) > 0.65 {
 		t.Errorf("Kathris's bolts: %d on the main tank, %d on the other; the fewest-stacks rule spreads them about evenly", mt, other)
 	}
+}
+
+// withHandoff writes a copy of an encounter file with tankSwaps.handoffBelow set to below.
+func withHandoff(t *testing.T, file string, below float64) string {
+	t.Helper()
+	data, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var d map[string]any
+	if err := json.Unmarshal(data, &d); err != nil {
+		t.Fatal(err)
+	}
+	d["tankSwaps"].(map[string]any)["handoffBelow"] = below
+	out, err := json.Marshal(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), filepath.Base(file))
+	if err := os.WriteFile(path, out, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return path
 }

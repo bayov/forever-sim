@@ -399,14 +399,14 @@ func PooledDeaths(dir string) (tank, other float64, err error) {
 }
 
 // PooledTankDeaths is the tanks' deaths a kill pooled over the scored bosses in dir (PooledDeaths):
-// the logs' tanks died 4 times in the 22 Hyjal kills, 0 times on two of the four bosses.
+// the logs' tanks died 9 times in the 37 Hyjal kills since client 1.60.1.71619, 0 times on two of the four bosses.
 func PooledTankDeaths(dir string) (float64, error) {
 	tank, _, err := PooledDeaths(dir)
 	return tank, err
 }
 
 // PooledOtherDeaths is the others' deaths a kill pooled over the scored bosses in dir, net of the
-// unhealable kills (PooledDeaths): (9 + 8 + 29 + 28) / 22 = 3.36 on the Hyjal files.
+// unhealable kills (PooledDeaths): (12 + 18 + 10 + 12) / 37 = 1.41 on the Hyjal files.
 func PooledOtherDeaths(dir string) (float64, error) {
 	_, other, err := PooledDeaths(dir)
 	return other, err
@@ -415,13 +415,13 @@ func PooledOtherDeaths(dir string) (float64, error) {
 // UnhealableKillers are, by encounter file, the abilities its raid side leaves out as damage no
 // healer can keep anyone through (from_logs.py's raid_skip), whose kills leave the raid line too, so
 // the line counts only deaths of the damage the bench deals (the coordinator's call, 2026-12-14):
-// Dusksong's Ruination, 9,471 to 11,027 Shadow, killed 11 non-tanks in 6 kills (6.67 a kill, 4.83
-// without them).
+// Dusksong's Ruination, 9,471 to 11,027 Shadow, killed 11 non-tanks in her first 6 kills (6.67 a kill, 4.83
+// without them) and 3 in the 6 since client 1.60.1.71619 (2.17 a kill, 1.67 without them).
 var UnhealableKillers = map[string][]string{"dusksong": {"Ruination"}}
 
 // RaidLogsFile is the Warcraft Logs raid pull beside the encounter files (raid_from_logs.py's input),
 // whose killers count each boss's deaths by the ability that dealt the killing blow.
-const RaidLogsFile = "logs/forever_hyjal_raid.json"
+const RaidLogsFile = "logs/forever_hyjal_raid_dec23.json"
 
 // killedBy is the deaths a kill the raid pull beside path counts to these killers on the boss of
 // this name. An error, never 0, when the pull is missing, has no such boss, or counts other kills
