@@ -4,14 +4,6 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 
 ## Open
 
-### fairness-20261227-1: The 115 ms channel delay (a52c7907a) is on the priest requests only; the mages' Arcane Missiles still wait 50 ms, worth 5.4 to Arcane and 3.4 to Frost
-- severity: medium (0.57% on mage__arcane, 0.41% on mage__frost, 0.13% on mage__fire; no place in the ranking changes: Arcane stays 33rd, 22 under Balance, and Frost 36th)
-- affects: mage__arcane, mage__frost, mage__fire (Arcane Missiles is a channel, `sim/mage/arcane_missiles.go:61`, 33.6% / 17.9% / 7.5% of their damage); priest__shadow, priest__shadow-holy, priest__smite carry 115 ms (Smite has no channel, so no effect); every other request 50 ms
-- found: 2026-12-27, master 092384d94 (sims at bcb7af55a)
-- evidence: a52c7907a sets `channelClipDelayMs` 115 on the three priest requests and ui/shadow_priest/presets.ts from Warcraft Logs Mind Flay timing, and says why: "the client queues a spell behind a hard cast but not behind a channel". That reason is the client's, not Mind Flay's, and `sim/core/cast.go:260` applies the same wait after every class's channel. notes.md (same commit) leaves it open: "whether other channels (Arcane Missiles, Drain Life) show the same floor; the other classes' presets keep 50 ms." It is the only request setting that differs by class since bdc5bc098: the request survey of all 68 at 092384d94 shows the same encounter, raid hits, target, reaction time (200 ms) and fight length (170 ± 20 s) everywhere. Paired A/B, CLI 092384d94 (/tmp/audit-cache/cli/092384d94bd2), report request with only `channelClipDelayMs` changed, 4000 iterations, seeds 1 / 1000003: Arcane 50 ms 956.4 / 956.0, 115 ms 950.8 / 950.7 (-5.42); Frost 830.0 / 828.8 -> 826.3 / 825.7 (-3.39); Fire 1052.9 / 1051.3 -> 1051.0 / 1050.5 (-1.36). No warlock, druid or hunter report rotation channels (abilities.json of the re-sim: no Drain, Volley or Hurricane casts). To reproduce: copy tools/dps_report/req/mage__arcane.json, set the player's `channelClipDelayMs` to 115 and `simOptions` to 4000 iterations at each seed, and run `wowsimcli sim --infile`.
-- proposed fix: (a) 115 ms for every channel, the mage requests and presets too (Arcane -5.4, Frost -3.4, Fire -1.4, measured above); (b) keep it on Shadow only until a mage log shows the floor after a full Arcane Missiles, the open item in notes.md, and say on the page that only Shadow carries it; (c) measure the Arcane Missiles gap on Warcraft Logs the way a52c7907a measured Mind Flay, then apply the mage's own number.
-- needs: user ruling
-
 ### fairness-20261227-2: The re-sim's race tables put another race first by 1.2 to 2.2 on Ret sub-Holy and Shock Ret (Dwarf), Feral (Windshaper) and Affliction (Orc)
 - severity: low (0.1% to 0.2% per build; no place in the ranking changes)
 - affects: paladin__level_60_sub_holy and its two duties and paladin__level_60_sub_holy_undead (report race Undead), paladin__level_60_shock_ret (Undead), druid__feral-cat and its FF duty (Night Elf), warlock__affliction and its two duties (Undead)
@@ -114,6 +106,16 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - needs: orchestrator fix
 
 ## Resolved
+
+### fairness-20261227-1: The 115 ms channel delay (a52c7907a) is on the priest requests only; the mages' Arcane Missiles still wait 50 ms, worth 5.4 to Arcane and 3.4 to Frost
+- severity: medium (0.57% on mage__arcane, 0.41% on mage__frost, 0.13% on mage__fire; no place in the ranking changes: Arcane stays 33rd, 22 under Balance, and Frost 36th)
+- affects: mage__arcane, mage__frost, mage__fire (Arcane Missiles is a channel, `sim/mage/arcane_missiles.go:61`, 33.6% / 17.9% / 7.5% of their damage); priest__shadow, priest__shadow-holy, priest__smite carry 115 ms (Smite has no channel, so no effect); every other request 50 ms
+- found: 2026-12-27, master 092384d94 (sims at bcb7af55a)
+- evidence: a52c7907a sets `channelClipDelayMs` 115 on the three priest requests and ui/shadow_priest/presets.ts from Warcraft Logs Mind Flay timing, and says why: "the client queues a spell behind a hard cast but not behind a channel". That reason is the client's, not Mind Flay's, and `sim/core/cast.go:260` applies the same wait after every class's channel. notes.md (same commit) leaves it open: "whether other channels (Arcane Missiles, Drain Life) show the same floor; the other classes' presets keep 50 ms." It is the only request setting that differs by class since bdc5bc098: the request survey of all 68 at 092384d94 shows the same encounter, raid hits, target, reaction time (200 ms) and fight length (170 ± 20 s) everywhere. Paired A/B, CLI 092384d94 (/tmp/audit-cache/cli/092384d94bd2), report request with only `channelClipDelayMs` changed, 4000 iterations, seeds 1 / 1000003: Arcane 50 ms 956.4 / 956.0, 115 ms 950.8 / 950.7 (-5.42); Frost 830.0 / 828.8 -> 826.3 / 825.7 (-3.39); Fire 1052.9 / 1051.3 -> 1051.0 / 1050.5 (-1.36). No warlock, druid or hunter report rotation channels (abilities.json of the re-sim: no Drain, Volley or Hurricane casts). To reproduce: copy tools/dps_report/req/mage__arcane.json, set the player's `channelClipDelayMs` to 115 and `simOptions` to 4000 iterations at each seed, and run `wowsimcli sim --infile`.
+- proposed fix: (a) 115 ms for every channel, the mage requests and presets too (Arcane -5.4, Frost -3.4, Fire -1.4, measured above); (b) keep it on Shadow only until a mage log shows the floor after a full Arcane Missiles, the open item in notes.md, and say on the page that only Shadow carries it; (c) measure the Arcane Missiles gap on Warcraft Logs the way a52c7907a measured Mind Flay, then apply the mage's own number.
+- needs: user ruling
+- resolved: 2026-12-27, 4d74bac52 (user ruling 2026-12-27: the 115 ms wait after a channeled spell applies to every class's channels, fix (a)). Report, healing bench requests and UI presets carry 115 ms; hashes moved on the four mage builds and the three Affliction builds (Drain Soul / Drain Life).
+
 
 ### fairness-20261125-3: Demonology's report race (Orc) is no longer its best; Undead sims 5.7 higher (Destruction +2.2)
 - severity: medium (0.6% on warlock__demonology; no place in the ranking changes)
