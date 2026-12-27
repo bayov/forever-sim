@@ -803,6 +803,17 @@ those changed. Sources: client 71427 (tier 2), hotfix rows (tier 1) where named.
 
 Nothing modelled, so no preset moved and no paired run was needed.
 
+## Build 1.60.1.71619 and hotfix pushes 115234 and 115238: data inputs (2026-12-27)
+
+Inputs only. The 268 spells `db2diff.py 71542 71619` lists are not audited against the sim yet (TASKS.md, 2026-12-27).
+
+| ID | Source | Spell / item | Change | Player-relevant | Sim | Where |
+|---|---|---|---|---|---|---|
+| SHR-71619-01 | hotfix push 115234 | Arcanum of Rapidity: SpellEffect 699498, 699499 (spell 22841), SpellItemEnchantment 2543 | Auras 319 and 140 become 342 and 65: 1% melee, ranged and casting haste | yes | landed | `tools/database/enchant_overrides.go`, `forever_enchants.json` |
+| SHR-71619-02 | hotfix push 115238 | Scarlet Judge's Mace 284072 | Item rows re-sent; item level and stat shares as our client cache had them | no | no change | the item stays in `leftover_db.json` |
+| SHR-71619-03 | client 71619 | Reliquary of Tyr 286415 | Quality 4 to 3 | no | no change | quest item, not in the database |
+| SHR-71619-04 | client 71619 | ItemEffect 97190 (Magic Candle 1399), 97921 (Sprouted Frond 5205) | Use spells become 1337177 (Fireball rank 1) and 1337178 (Lesser Heal rank 2) | no | no change | neither item is in the database |
+
 ## Per-class ledgers
 
 Each section below has five parts:
