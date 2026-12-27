@@ -19,7 +19,6 @@ import {
 	RaidBuffs,
 	Explosive,
 	SapperExplosive,
-	ShadowPowerBuff,
 	SpellPowerBuff,
 	SpiritElixir,
 	Stat,
@@ -392,6 +391,9 @@ export const DefaultOptions = RetributionPaladinOptions.create({
 // takes Greater Agility's place, +8.9 / +9.4 / +7.3 at 180 sec on twist / sub Holy / Shock and
 // +10.5 on sub Holy vs Undead. The Major Frenzy Potion loses to the Major Mana Potion and
 // Mightfish Steak to Lobster Stew.
+// Since the Dec 22 hotfix Shadow Oil's proc gains no spell power. Re-picked 2026-12-27 (10000
+// iterations on each report request): Wizard Oil is +2.7 to +4.9 over Shadow Oil and +1.3 to +3.5
+// over the Dense Weightstone, and the Elixir of Shadow Power, which was only for the oil, is out.
 export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfCunning,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
@@ -411,13 +413,12 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodLobsterStew,
 	intellectElixir: IntellectElixir.ElixirOfTheOwl,
-	mainHandImbue: WeaponImbue.ShadowOil,
+	mainHandImbue: WeaponImbue.WizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	// Goblin Land Mine since 2026-12-07: a throw keeps the swing since EV-0088, +7.6 Ret, +7.2 Shock,
 	// +6.7 Sub Holy on the report requests (paired 10k, fairness-20261125-2).
 	fillerExplosive: Explosive.ExplosiveGoblinLandMine,
-	shadowPowerBuff: ShadowPowerBuff.ElixirOfShadowPower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	spiritElixir: SpiritElixir.ElixirOfGreaterSpirit,
 	strengthBuff: StrengthBuff.JujuPower,
