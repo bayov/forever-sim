@@ -1,6 +1,10 @@
 # The audit loop routine
 
-One scheduled routine runs the loop (`README.md`, "A run"). Its prompt stays thin on purpose:
+**Not scheduled.** The routine last ran on 2026-12-09; passes now run on demand at the end of a
+dps-report pass (its B5: `gate.py --changes-only`, due auditors only). This file is kept for
+bringing the routine back.
+
+One scheduled routine ran the loop (`README.md`, "A run"). Its prompt stays thin on purpose:
 everything it does is in the repo, so changing the loop is a commit, not a routine edit.
 
 ## Settings

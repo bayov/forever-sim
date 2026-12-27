@@ -2,7 +2,7 @@
 """Decide which auditors need a pass, without a model: git diffs on each auditor's watched paths,
 new Forever client builds, and periodic checks of outside sources.
 
-usage: gate.py [--advance] [--force ID[,ID]] [--all] [--json] [--movement <shared run summary.tsv>]
+usage: gate.py [--advance] [--changes-only] [--force ID[,ID]] [--all] [--json] [--movement <shared run summary.tsv>]
 
 Reads orchestration/audit/auditors.json (the registry) and orchestration/audit/state/<id>.json (what
 each auditor last audited). Run it after `git fetch origin --prune`.
@@ -19,6 +19,9 @@ An auditor is due when one of these holds:
 because of master file changes is skipped when no report build moved more than 0.5 DPS against the
 previous shared run (orchestration/audit/ref/shared/summary.tsv) and none of its changed files match
 its "always_pass" globs. With no previous run, everything counts as moved.
+
+--changes-only drops the last two reasons: the loop is no longer scheduled, so a pass the dps-report skill
+starts runs only the auditors a changed watched path or a new client build makes due.
 
 --advance moves each auditor that isn't due up to the current heads, so its next diff starts there.
 It changes state files only; commit them with commit_state.sh. Prints a short table, or JSON with --json.
@@ -190,6 +193,8 @@ for a in reg['auditors']:
         reasons.append(f'periodic outside-source check ({h:.0f} h since last pass)')
     if h >= 24 * a.get('max_quiet_days', 7):
         reasons.append(f'no pass for {h / 24:.1f} days')
+    if '--changes-only' in args:  # an on-demand pass: only a changed watched file or a new client build makes it due
+        reasons = [r for r in reasons if not r.startswith(('periodic outside-source check', 'no pass for'))]
     if a['id'] in force or '--all' in args:
         reasons.append('forced')
     if (moved == 0 and a.get('skip_if_no_movement') and reasons and all(r.startswith('master:') for r in reasons)
