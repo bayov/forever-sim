@@ -202,8 +202,16 @@ builder that stopped):
    the files the builders wrote and push `main`, as the wow repo's `CLAUDE.md` and its `cm`
    skill say.
 
-**BiS page**: one artifact for every spec in "Our specs", with a spec selector. Rebuild it
-with `tools/bis_page/` command, TBD.
+**BiS page**: one artifact for every spec in "Our specs", with a spec selector ("Phase 1
+BiS", slug fd9cf68d-e946-4233-b14e-d5428c5ebf12; Enhancement only until the Warrior and
+Priest tabs land). After B6's re-rank is merged, one Sonnet subagent builds it with the wow
+clone from step 1: `python3 tools/bis_page/build.py --spec <spec> --out tmp/bis_page/out/<spec>
+--wow <wow clone> --live-files <the live artifact's file list>` per spec (`tools/bis_page/README.md`:
+`make sim/core/proto/api.pb.go` first in a fresh checkout; first run needs Wowhead and
+wago.tools, then about 8 s cached, 15–30 min when its sims rerun). It checks the build
+against the live page with `compare.py` and `screenshot.sh`, and hands back the out folder
+and the differences. The main session republishes the same artifact with the manifest's files,
+removing the listed ones in the same publish.
 
 Then set state.json `bayovCore` (`simCommit`, `wowCommit`, `date`).
 
