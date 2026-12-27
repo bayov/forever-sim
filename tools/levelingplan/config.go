@@ -165,7 +165,7 @@ func (c *planConfig) request(dir string) (*proto.LevelingPlanSearchRequest, erro
 	}
 
 	player := &proto.Player{
-		ReactionTimeMs: 200, ChannelClipDelayMs: 50, DistanceFromTarget: 5, InFrontOfTarget: true,
+		ReactionTimeMs: 200, ChannelClipDelayMs: 115, DistanceFromTarget: 5, InFrontOfTarget: true,
 		Consumes: &proto.Consumes{}, Buffs: &proto.IndividualBuffs{}, Equipment: &proto.EquipmentSpec{},
 		Rotation: &proto.APLRotation{Type: proto.APLRotation_TypeAPL},
 	}

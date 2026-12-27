@@ -769,7 +769,7 @@ export const OtherDefaults = {
 	profession2: Profession.Leatherworking,
 	race: Race.RaceOrc,
 	distanceFromTarget: 5,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 };
 
 ///////////////////////////////////////////////////////////////////////////

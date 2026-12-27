@@ -293,7 +293,7 @@ export const DefaultDebuffs = Debuffs.create({
 // reaches (standards 33: 30 yd, 20% more with Nature's Reach 2/2), so it does not melee between
 // casts. The channel clip delay is the DPS Report's.
 export const OtherDefaults = {
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	distanceFromTarget: 36,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,

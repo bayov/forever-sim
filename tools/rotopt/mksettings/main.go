@@ -187,7 +187,7 @@ func main() {
 		Rotation:           core.GetAplRotation(setup.uiDir+"/apls", *apl).Rotation,
 		DistanceFromTarget: 5,
 		ReactionTimeMs:     200,
-		ChannelClipDelayMs: 50,
+		ChannelClipDelayMs: 115,
 	}
 	if setup.professions[0] != proto.Profession_ProfessionUnknown {
 		player.Profession1, player.Profession2 = setup.professions[0], setup.professions[1]
